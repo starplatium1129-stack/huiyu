@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "specter_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3152,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.488962600+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "specter_arknights_lingerie_whisper",
     "characterId": "specter_arknights",
-    "title": "幽灵鲨 · 雕刻刀歇时的狂想独舞",
+    "title": "雕刻夜室 · 苍白大理石旁的静谧歇息",
     "category": "私密内衣",
-    "action": "单手握着未完成的白理石雕像，修长双腿在长椅上优雅交叠，沾着石粉的发丝轻贴锁骨，猩红眼眸带着狂乱褪去后的清醒与戏谑，优雅歪头注视博士。",
-    "location": "罗德岛个人艺术雕刻工作室，四处陈列着带有深海触须扭曲风格的大理石雕像",
+    "action": "坐在雕刻工作室的木长椅上，指尖轻搭白理石雕像，侧目望向窗边月光",
+    "location": "个人艺术雕刻工作室，陈列深海风格大理石雕像",
     "timeOfDay": "午夜灵感爆发后的静谧",
-    "lighting": "顶射聚光灯将苍白强光打在雕塑与少女身上，在深色地面投下拉长的戏剧性阴影",
-    "camera": "low angle, three quarter view, medium shot",
-    "mood": "疯癫与优雅的绝妙平衡，修女回归艺术家的自傲与深不可测的迷人魅力",
+    "lighting": "顶灯暖光与月夜冷蓝光斜照石粉与雕塑棱角",
+    "camera": "略高机位斜侧广角构图，艺术质感景深",
+    "mood": "冷冽优雅、狂想褪去后的静谧专注",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
-    "description": "罗德岛个人艺术雕刻工作室，四处陈列着带有深海触须扭曲风格的大理石雕像。单手握着未完成的白理石雕像，修长双腿在长椅上优雅交叠，沾着石粉的发丝轻贴锁骨，猩红眼眸带着狂乱褪去后的清醒与戏谑，优雅歪头注视博士。 她微微抬眸轻语——“理智的回归真是令人扫兴……不过，博士，既然你来了，何不成为我下一件作品唯一的模特呢？”",
+    "description": "午夜静谧的艺术雕刻工作室内，她坐在低矮木质工作长椅上，单手轻扶未完成的深海纹大理石雕像，视线安静望向窗外微弱月光下的石粉浮尘。",
     "outfitId": "coral_lace_bralette",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -43,24 +43,38 @@
     ],
     "promptTokens": [
       "sitting",
-      "bench",
-      "crossed legs",
-      "holding chisel",
-      "marble statue",
-      "head tilt",
-      "playful smile",
-      "looking at viewer",
-      "sculpture studio",
-      "stained glass",
-      "spotlight",
-      "night",
-      "low angle",
-      "three quarter view",
-      "medium shot"
+      "looking away",
+      "off-camera gaze",
+      "sculpting studio",
+      "timber bench",
+      "unfinished marble statue",
+      "oceanic sculpture",
+      "wooden mallet",
+      "steel chisels",
+      "folded linen cloth",
+      "stone basin",
+      "marble dust",
+      "stone chips",
+      "charcoal sketch",
+      "scarred worktable",
+      "tall arched window",
+      "night clouds",
+      "tree branches",
+      "wooden floorboards",
+      "pedestal base",
+      "warm task lamp",
+      "cool moonlight",
+      "dust motes",
+      "white marble texture",
+      "midnight quiet",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Specter sits with her legs elegantly crossed on a wooden bench inside her midnight sculpture studio, wearing a gothic ink-black sheer coral-lace underwire bralette and strappy cutout briefs. Resting a chisel lightly against an unfinished marble bust with dust clinging to a strand of hair, she tilts her head with a lucid, teasing smile beneath a dramatic overhead spotlight.",
-    "animaCaption": "Seated with long legs crossed on a studio bench in gothic black coral-lace lingerie, she rests a steel chisel against an unfinished marble bust and tilts her head with a knowing, playful smile. A pale overhead spotlight carves sharp highlights across her skin and powdered stone.",
+    "promptProse": "She sits gracefully on a sturdy timber bench in a midnight sculpting studio, resting one hand on an unfinished marble statue while looking toward the moonlit window. On the scarred worktable nearby lie a wooden mallet, several steel chisels arranged on a folded linen cloth, and a stone basin filled with cloudy rinse water. Fine white marble dust coats the floorboards, tiny stone chips gather around the pedestal base, and a smudged charcoal sketch sheet curls softly at the table edge. Left, oceanic marble statues rest in shadow; right, an arched window frames blue night clouds. Cool lunar beams intersect warm amber task light as drifting stone dust glimmers in the air, framed in an angled candid wide shot with depth of field.",
+    "animaCaption": "She sits on a timber bench inside a quiet sculpting studio at night, resting one hand on an unfinished white marble statue while looking away toward the window. A wooden mallet, steel chisels on a folded linen cloth, and a cloudy rinse basin sit on the worktable nearby. Marble dust coats the floorboards, small stone chips surround the pedestal, and a curled charcoal sketch rests at the edge. Shadowed oceanic statues line the left wall, while a tall arched window reveals deep blue night clouds on the right. Cool moonlight meets warm lamp glow amid floating dust in a slightly elevated candid wide shot.",
     "nsfwTokens": [
       "black lingerie",
       "black lace bra",
@@ -70,6 +84,41 @@
       "cutout",
       "bare shoulders"
     ],
-    "nsfwProse": "She wears a gothic ink-black sheer coral-lace underwire bralette and strappy hip-cutout briefs trimmed with fine black mesh."
+    "nsfwProse": "She wears a gothic ink-black sheer coral-lace underwire bralette and strappy hip-cutout briefs trimmed with fine black mesh.",
+    "mossCharacterBox": [
+      0.13,
+      0.28,
+      0.87,
+      0.69
+    ],
+    "mossObjects": [
+      {
+        "caption": "unfinished white marble sculpture resting on a dusty carved pedestal",
+        "bbox": [
+          0.34,
+          0.05,
+          0.84,
+          0.25
+        ]
+      },
+      {
+        "caption": "wooden mallet and steel chisels arranged neatly on a folded linen cloth",
+        "bbox": [
+          0.58,
+          0.72,
+          0.85,
+          0.94
+        ]
+      },
+      {
+        "caption": "tall arched industrial window filled with cool blue moonlight at night",
+        "bbox": [
+          0.06,
+          0.72,
+          0.52,
+          0.95
+        ]
+      }
+    ]
   }
 }

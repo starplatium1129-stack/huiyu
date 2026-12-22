@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3270,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T11:36:10.393289100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "tsukatsuki_rio_lingerie_whisper",
     "characterId": "tsukatsuki_rio",
-    "title": "调月莉音 · 全知密室里的理性溃败",
+    "title": "调月莉音 · 全知密室的深夜演算",
     "category": "私密内衣",
-    "action": "坐在全景监控指挥椅中，双手交叉托着下巴，黑色长直发垂落在露肩睡衣上，赤红双眸透过细框眼镜冷静地注视着老师，胸口起伏暴露了心律的失控。",
-    "location": "千禧年未公开深层地下中枢指挥室，数百面全息监视荧幕环绕四周",
+    "action": "端坐在高背指挥椅中，双手交叉轻抵下颌，视线落向正前方浮动的蓝色监控数据阵列",
+    "location": "近未来地下深层中枢指挥室，环绕式弧形全息监控屏与冷灰金属控制台",
     "timeOfDay": "深夜全城防卫监控演算间歇",
-    "lighting": "荧幕矩阵散发的幽蓝与品红冷光勾勒出修长身形，操作台指示灯在镜片上泛起微光",
-    "camera": "from below, medium shot",
-    "mood": "绝对理性的大小姐会长被情感攻破防线，知性、严谨与致命诱惑",
+    "lighting": "多面全息屏冷青蓝辉光环绕四周，控制台红色微弱指示灯点缀暗部",
+    "camera": "略低角度斜侧广角取景，纵深电影景深",
+    "mood": "冷静、精密、孤独、紧张",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",
-    "description": "千禧年未公开深层地下中枢指挥室，数百面全息监视荧幕环绕四周。坐在全景监控指挥椅中，双手交叉托着下巴，黑色长直发垂落在露肩睡衣上，赤红双眸透过细框眼镜冷静地注视着老师，胸口起伏暴露了心律的失控。 她微微抬眸轻语——“老师，我的心率从你步入房间的那一刻起提升了42%。从逻辑上看……这显然不是理性的表现。”",
+    "description": "地下深层中枢指挥室内数百面全息荧幕幽幽发亮，她坐在全景指挥椅中双手轻托下颌，专注审视跳动的数据流。",
     "outfitId": "obsidian_mesh_bustier",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -42,21 +42,33 @@
     "promptTokens": [
       "sitting",
       "command chair",
-      "chin on hands",
-      "glasses",
-      "blush",
-      "looking at viewer",
+      "hands under chin",
+      "looking to the side",
+      "command center",
       "holographic screens",
-      "monitors",
-      "command room",
-      "blue lighting",
-      "night",
-      "from below",
-      "medium shot"
+      "telemetry graphs",
+      "steel console",
+      "tablet displays",
+      "ceramic coffee mug",
+      "folded linen cloth",
+      "thin-framed glasses",
+      "blueprint sheets",
+      "fiber cables",
+      "metal stylus",
+      "server racks",
+      "amber indicator lights",
+      "cyan glow",
+      "cooling haze",
+      "underground sci-fi interior",
+      "dramatic lighting",
+      "low-angle wide shot",
+      "three-quarter framing",
+      "depth of field",
+      "high detail"
     ],
     "negativeTokens": [],
-    "promptProse": "Viewed from a low angle inside the deep Millennium underground command hub surrounded by hundreds of floating blue holographic screens, Rio rests her chin on her folded fingers and meets the viewer's gaze behind slim glasses with composed yet faintly flustered honesty.",
-    "animaCaption": "Seated in her subterranean command chair encircled by glowing blue holographic surveillance monitors, she props her chin over interlaced hands behind thin-rimmed glasses with a faint flush in a sleek matte-black faux-leather and sheer tech-mesh bustier with matching boy-shorts.",
+    "promptProse": "She sits deep in an ergonomic dark command chair with her fingers interlocked thoughtfully beneath her chin, looking off to the side at cascading blue telemetry graphs hovering ahead. A sweeping curved steel console holds two glowing tablet displays, a matte ceramic mug of black coffee, and a folded linen cloth. A pair of thin-framed spare glasses resting on a blueprint sheet, loose fiber-optic patch cables, and a brushed aluminum stylus clutter the workspace edge. Towering walls of illuminated holographic surveillance screens curve across the left perimeter, while recessed server racks blinking faint amber LEDs stretch into the right background. Cold cyan screen radiance clashes with tiny pulsing amber lights as faint cooling-fan haze drifts across the floor in a low-angle wide shot, candid three-quarter framing, depth of field.",
+    "animaCaption": "She sits in an ergonomic command chair with fingers beneath her chin, looking aside at floating blue telemetry screens. A curved steel console holds twin tablet displays, a ceramic coffee mug, and a folded linen cloth. Spare thin-framed glasses, blueprint sheets, loose cables, and a metal stylus clutter the console edge. Curved holographic monitors tower on the left, while blinking server racks fade into the right background. Cold cyan glow contrasts with tiny amber LEDs as haze drifts in a low-angle wide shot, candid framing.",
     "nsfwTokens": [
       "black lingerie",
       "leather bustier",
@@ -67,6 +79,41 @@
       "bare shoulders"
     ],
     "nsfwProse": "She wears a structured matte-black faux-leather and translucent geometric tech-mesh underwire bustier set with a sleek collar strap and matching low-rise boy-shorts.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.26,
+      0.87,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "Curved wall of glowing blue holographic monitors",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.25
+        ]
+      },
+      {
+        "caption": "Steel console desk with ceramic mug and blueprints",
+        "bbox": [
+          0.6,
+          0.05,
+          0.88,
+          0.27
+        ]
+      },
+      {
+        "caption": "Dark server racks with blinking amber LED indicators",
+        "bbox": [
+          0.12,
+          0.76,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

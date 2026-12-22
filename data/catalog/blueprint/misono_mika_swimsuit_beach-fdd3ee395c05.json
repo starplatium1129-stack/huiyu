@@ -1,60 +1,124 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_swimsuit_beach",
-  "revision": 7,
+  "revision": 9,
   "sortOrder": 899,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-23T01:05:00.000000000+00:00",
   "data": {
-    "action": "戴遮阳帽站在海边回眸",
+    "action": "蹲在海边木棚台阶上低头翻动炭火烤串",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium shot, backlight",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "泳装夏日",
     "characterId": "misono_mika",
     "coverageTags": [
       "daily"
     ],
-    "description": "阳光灿烂的圣三一专属海滩上，未花换上了可爱的粉白荷叶边比基尼，戴着草帽在浪花边欢快地蹦跳。洁白的羽翼在海风中舒展，金眸在波光中闪耀——「老师快看快看！这套泳装可爱吗？今天一整天，老师的视线都不准从未花身上移开哦☆」",
+    "description": "烈日当空的崔尼蒂海滨，木质遮阳棚里飘起阵阵炭火香气。换上泳装的未花蹲在木台阶上，低头全神贯注地翻动烤架上的海鲜串，身旁铁盘里铺着碎冰鲜鱼，脚边搁着手机与装满冰镇饮料的蓝冰桶，棚外则是耀眼的碧海与摇曳椰林。",
     "id": "misono_mika_swimsuit_beach",
     "kreaStyleHint": "",
-    "lighting": "强烈夏日阳光",
-    "location": "崔尼蒂夏日海边",
-    "mood": "清爽优雅",
+    "lighting": "棚内柔和阴影与棚外刺眼海滨日光强烈反差",
+    "location": "崔尼蒂海滨遮阳木棚与炭火烤架旁",
+    "mood": "松弛生活感与仲夏烟火气",
+    "mossCharacterBox": [
+      0.08,
+      0.47,
+      0.99,
+      0.99
+    ],
+    "mossObjects": [
+      {
+        "caption": "Rectangular charcoal grill densely covered with skewers of grilled shrimp, whole fish, and meat, with thin smoke rising.",
+        "bbox": [
+          0.47,
+          0.2,
+          1,
+          0.59
+        ]
+      },
+      {
+        "caption": "Shallow metal tray of whole raw fish laid neatly on crushed ice beside the left edge of the grill.",
+        "bbox": [
+          0.57,
+          0.08,
+          0.88,
+          0.27
+        ]
+      },
+      {
+        "caption": "Open blue plastic cooler filled with chilled drink cans at the lower left on the sand.",
+        "bbox": [
+          0.8,
+          0.1,
+          1,
+          0.31
+        ]
+      },
+      {
+        "caption": "Small pale portable icebox resting on the wooden deck behind the grill.",
+        "bbox": [
+          0.41,
+          0.36,
+          0.56,
+          0.5
+        ]
+      }
+    ],
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "swimsuit",
-    "promptProse": "Mika turns toward the viewer in the shallow waves, her visor shading her smile. Summer backlight shines through the spray around her and along the edges of her wings.",
+    "promptProse": "She crouches on the weathered wooden step beside a charcoal grill inside a shaded beachfront shelter, looking down intently as she turns a wooden skewer over the glowing grates. Directly in front of her, the rectangular grill is packed with skewered shrimp, whole fish, and meat with pale smoke drifting upward, while a metal tray of fresh fish packed on crushed ice sits to the left above an open blue cooler filled with cold drink cans. A small pale icebox rests just behind the grill and a smartphone lies casually on the wooden planks near her sandals. Bright sunlit turquoise ocean, white sand, and leaning palm trunks open up to the left beyond the shelter posts, while stacked cardboard supply boxes fill the warm dark shade behind her. Strong coastal daylight spills across the sand and contrasts with the cool interior shadow; framed from a slightly elevated, close three-quarter candid angle.",
     "promptTokens": [
-      "standing",
-      "wading",
-      "splashing",
-      "spread wings",
-      "white wings",
-      "smile",
-      "looking at viewer",
+      "squatting",
+      "crouching",
+      "looking down",
+      "holding skewer",
+      "grilling",
+      "cooking",
+      "charcoal grill",
+      "skewer",
+      "fish (food)",
+      "shrimp",
+      "meat",
+      "smoke",
+      "metal tray",
+      "crushed ice",
+      "cooler",
+      "drink can",
+      "smartphone",
+      "cardboard box",
+      "wooden deck",
+      "beach hut",
       "beach",
-      "shallow water",
-      "water spray",
-      "sunlight",
-      "backlighting",
-      "rim light",
+      "ocean",
+      "sand",
+      "palm tree",
+      "outdoors",
+      "day",
+      "bright daylight",
+      "dappled sunlight",
+      "high contrast",
+      "from above",
       "three-quarter view",
-      "medium shot"
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "trinity",
       "beach",
       "summer",
       "swimsuit",
-      "blue_archive"
+      "blue_archive",
+      "barbecue"
     ],
     "timeOfDay": "白天",
-    "title": "圣园未花 · 夏日海滩的可爱泳装",
-    "animaCaption": "Wading in the shallow surf as sea spray kicks up around her, she turns toward the viewer with a bright smile beneath her sun visor. Strong summer sunlight backlights her spread wings and glints off the water."
+    "title": "圣园未花 · 海边木棚的夏日烧烤",
+    "animaCaption": "Crouching on a weathered wooden step beside a charcoal grill under a shaded beach hut, she looks down intently while turning a skewer over the grates. Skewered shrimp, grilled fish, and meat sizzle on the rack with thin smoke drifting upward, flanked on the left by a metal tray of raw fish on crushed ice and an open blue cooler packed with chilled cans. A small pale icebox sits behind the grill and a smartphone rests casually on the wooden deck near her feet. Sun-bleached sand, turquoise waves, and palm trees brighten the far left beyond the timber posts, while stacked cardboard boxes clutter the shaded interior behind her. Framed from a slightly elevated close three-quarter angle with natural daylight contrast."
   }
 }

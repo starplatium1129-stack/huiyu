@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "entelechia_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3149,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.488962600+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "entelechia_arknights_swimsuit_allure",
     "characterId": "entelechia_arknights",
@@ -14,7 +14,7 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "nocturne_cutout_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -29,14 +29,14 @@
       "bare midriff"
     ],
     "nsfwProse": "She wears a matte-black cutout bikini accented with burnished gold ring hardware and crossing torso straps beneath an open sheer black linen duster.",
-    "title": "隐德来希 · 废弃海岸灯塔阴影下的古卷独酌",
-    "action": "倚靠在斑驳的灯塔石砌基座边，单手转动一支盛有冰镇黑加仑酒的高脚杯，眼眸冷冽洞察海潮起伏",
-    "location": "狂风呼啸的孤悬海岬废弃石造灯塔基座",
+    "title": "隐德来希 · 海岸灯塔的傍晚独酌",
+    "action": "斜倚坐于斑驳的灯塔石质基座边，单手轻转高脚杯，侧脸望向翻涌的暮色海潮",
+    "location": "孤悬海岬的废弃石造灯塔基座旁",
     "timeOfDay": "傍晚",
-    "lighting": "日落将残存的灯塔与波涛染上暗红晚霞，冷硬的石壁阴影与暖色夕照交织成深邃的明暗对照",
-    "camera": "low angle, medium shot",
-    "mood": "深邃理智、神秘莫测与哲思式的居高临下",
-    "description": "荒废灯塔的阴影横跨整片礁石滩。隐德来希斜倚在剥落的石墙上，黑色的轻纱长衫在穿堂风中低沉起伏，极简的黑金色镂空泳装勾勒出高挑冷峻的身线。她轻轻晃动杯中的深红浆果酒，银发在暗金夕光下如刀锋般锐利。她没有回头，却准确地叫出了你的代号——「浪潮每一次拍打礁石，都是物质与理念的重塑。坐下吧，不必拘谨，海浪的轰鸣正好可以遮蔽我们关于深海本质的讨论。」",
+    "lighting": "海天尽头最后一抹琥珀夕照与冷蓝海雾剧烈对撞，酒液折射微红幽光",
+    "camera": "微低角度广角构图，凸显高耸石塔压迫感与辽阔海岬",
+    "mood": "冷峻、孤高、暗流涌动",
+    "description": "傍晚狂风呼啸的孤悬海岬上，她倚坐在斑驳灯塔石砌基座边，单手轻转盛着深红果酒的高脚杯，目光冷冽望向海潮。",
     "sceneTags": [
       "abandoned_lighthouse",
       "stone_ruins",
@@ -48,22 +48,71 @@
       "aloof"
     ],
     "promptTokens": [
-      "standing",
-      "leaning against wall",
+      "leaning against stone",
+      "sitting",
       "holding wine glass",
-      "dark wine",
-      "aloof gaze",
-      "wind",
-      "stone lighthouse",
-      "coastal ruins",
-      "cliff",
-      "ocean",
-      "sunset",
-      "hard shadows",
-      "low angle",
-      "medium shot"
+      "looking away",
+      "abandoned lighthouse",
+      "sea cliff",
+      "berry wine",
+      "dark glass bottle",
+      "old book",
+      "lichen",
+      "stone rubble",
+      "wind-bent grass",
+      "sea spray",
+      "churning tide",
+      "storm clouds",
+      "sunset horizon",
+      "amber twilight",
+      "deep blue shadows",
+      "warm cool contrast",
+      "dramatic sky",
+      "fierce wind",
+      "solitary mood",
+      "weathered granite",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Entelechia leans against the weathered stone base of an abandoned coastal lighthouse at sunset, wearing a matte-black cutout bikini with burnished gold ring clasps and crossing torso straps under an open sheer obsidian linen duster. Swirling a stemmed glass of dark wine with cool, poised composure, she stands framed by crimson dusk light and hard cliff shadows.",
-    "animaCaption": "Leaning against the weathered stone base of a ruined coastal lighthouse in a matte-black gold-ring cutout bikini and billowing sheer black linen duster, she swirls dark berry wine in a stemmed glass with a cool, composed gaze. Deep crimson dusk light carves stark shadows across the cliff wall."
+    "promptProse": "She sits leaned calmly against the weathered masonry base of an abandoned coastal lighthouse, slowly swirling a long-stemmed glass of dark chilled berry wine while looking away across surging twilight tides. Cracked stone rubble, wild wind-bent sea grass, and salty spray anchor the foreground and midground. Quiet solitary details include an old leather-bound book weighed by a pebble, a dark glass bottle resting beside her, and lichen clinging to pitted granite. Steep jagged sea cliffs plunge wildly into dark foam on the left, the towering lighthouse cylinder climbs above the right corner, and brooding slate storm clouds sweep across a burning sunset horizon behind. Last streaks of amber twilight clash dramatically with deep oceanic blue shadows as gusts lash sea grass, shot as a low-angle three-quarter candid wide view.",
+    "animaCaption": "She sits leaned calmly against a weathered stone lighthouse base, swirling dark chilled berry wine while looking away across churning evening ocean tides. Cracked stone rubble, wild wind-bent sea grass, and salty sea spray fill the foreground. Solitary details include an old leather-bound book, dark glass bottle, and pale lichen on pitted granite. Steep jagged cliffs plunge wildly left, the towering stone lighthouse rises right, and brooding storm clouds glow above sunset behind. Amber twilight clashes dramatically with cold blue shadows in fierce coastal wind, in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered towering stone lighthouse wall rising into storm clouds",
+        "bbox": [
+          0.04,
+          0.66,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "old leather book and dark glass bottle resting on mossy stone ledge",
+        "bbox": [
+          0.64,
+          0.08,
+          0.9,
+          0.28
+        ]
+      },
+      {
+        "caption": "surging foaming ocean waves crashing beneath jagged cliff edge",
+        "bbox": [
+          0.36,
+          0.04,
+          0.64,
+          0.28
+        ]
+      }
+    ]
   }
 }

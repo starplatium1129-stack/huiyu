@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3243,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.130917+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "skadi_arknights_swimsuit_allure",
     "characterId": "skadi_arknights",
     "title": "斯卡蒂 · 潮汐归途的无言守望",
     "category": "夏日海滩",
-    "action": "驻足在及膝潮涌中，单手立起冲浪板插入湿砂，侧身远眺",
+    "action": "安静坐在微湿的深色砂砾上，一手轻扶插立身旁的冲浪板边缘，侧头远眺暮光染金的海岸线",
     "location": "深海悬崖天然凹湾沙砾滩",
     "timeOfDay": "黄昏",
-    "lighting": "暮色天际清冷的灰紫晚霞与潮水微光",
-    "camera": "low angle, wide shot",
-    "mood": "孤寂深邃",
+    "lighting": "灼热黄昏斜阳将湿砂与礁石染上赤金光泽，背光崖壁沉入深紫暮影",
+    "camera": "略低的斜侧三分之二宽幅构图，展现孤悬崖湾的壮丽与宁静",
+    "mood": "静谧、壮美、带着潮汐退却余温的黄昏守望",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "冷冽巨浪翻涌的深海峭壁之下，退潮后的砂砾滩泛着湿漉的水光。斯卡蒂赤足驻足在及膝的潮涌中，单手立起重型冲浪板插入黑砂。暮色渐深，灰紫色的晚霞与她的红瞳相互映衬，海风吹拂着她微湿的银发，她沉默地守在身侧，静听潮汐退去。",
+    "description": "黄昏深海悬崖凹湾沙砾滩，她坐在斜插湿砂的冲浪板旁，侧首静望落日余晖下的涌浪。",
     "outfitId": "abyssal_cutout_monokini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -40,25 +40,38 @@
       "wide_shot"
     ],
     "promptTokens": [
-      "standing",
-      "in water",
-      "holding",
-      "surfboard",
-      "looking away",
-      "calm",
-      "waves",
-      "sea foam",
-      "cliff",
-      "wet sand",
-      "outdoors",
-      "dusk",
+      "cliff cove",
       "sunset",
-      "low angle",
-      "wide shot"
+      "sitting",
+      "looking away",
+      "looking out",
+      "surfboard",
+      "volcanic sand",
+      "wet shingle",
+      "lapping surf",
+      "mesh bag",
+      "aluminum bottle",
+      "soft blanket",
+      "kelp",
+      "sea glass",
+      "foam rim",
+      "jagged sea cliffs",
+      "twilight ocean",
+      "lavender clouds",
+      "gold horizon",
+      "copper sunset",
+      "indigo shadows",
+      "evening breeze",
+      "serene coast",
+      "slightly low angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Standing barefoot knee-deep in surging twilight surf beneath dark coastal cliffs, Skadi wears a matte-black tactical monokini with asymmetric side cutouts and gunmetal alloy rings. Planting one hand steadily atop a heavy surfboard driven upright into the wet black gravel sand, she gazes silently across the foaming tide as sea spray dampens her hair. Cool grey-violet dusk light settles across the rolling waves and towering cliff face.",
-    "animaCaption": "Standing knee-deep in foaming surf beneath dark sea cliffs in her matte-black side-cutout monokini, Skadi rests one hand on a heavy surfboard planted in the wet sand and gazes quietly across the tide. Cool violet-grey twilight washes over the waves.",
+    "promptProse": "She sits calmly on damp volcanic shingle near the lapping tide line of a secluded cliff cove, one hand resting lightly against a sleek surfboard planted firmly in wet sand gazing out at glowing surf. Nearby rest a mesh beach bag, an aluminum bottle beside basalt rock, and a dry soft blanket. Natural cove clutter includes wet kelp ribbons curling gracefully along foam rims, scattered smooth sea glass flecks catching sunset fire, and faint sliding water trails near her feet. On the left, jagged dark sea cliffs tower upward catching warm crimson highlights, while on the right vast twilight ocean glimmers brightly under streaky gold and lavender clouds. Rich copper sunset light clashes with cool indigo cliff shadows as gentle evening breeze cools spray overhead, captured in a slightly low three-quarter candid wide shot with sweeping depth of field.",
+    "animaCaption": "She sits on damp volcanic shingle beside lapping tides, resting one hand on a sleek surfboard planted upright while gazing out at glowing surf. A mesh beach bag, aluminum bottle, and dry soft blanket rest nearby. Curling kelp, smooth sea glass flecks, and fading water trails scatter near her feet. Jagged cliffs glow red on the left while golden twilight waves roll rightward beneath lavender clouds. Copper sunset light contrasts deep cliff shadows in a slightly low candid wide shot.",
     "nsfwTokens": [
       "black swimsuit",
       "one-piece swimsuit",
@@ -70,6 +83,41 @@
       "barefoot"
     ],
     "nsfwProse": "She wears a matte-black tactical cutout monokini swimsuit accented with asymmetric side openings, gunmetal alloy rings, and a shark-tooth cord.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "sleek fiberglass surfboard planted upright in damp volcanic sand",
+        "bbox": [
+          0.14,
+          0.62,
+          0.82,
+          0.84
+        ]
+      },
+      {
+        "caption": "soft blanket and aluminum bottle resting above wet tide line",
+        "bbox": [
+          0.58,
+          0.08,
+          0.82,
+          0.32
+        ]
+      },
+      {
+        "caption": "jagged dark sea cliffs catching warm crimson sunset light",
+        "bbox": [
+          0.06,
+          0.04,
+          0.42,
+          0.28
+        ]
+      }
+    ]
   }
 }

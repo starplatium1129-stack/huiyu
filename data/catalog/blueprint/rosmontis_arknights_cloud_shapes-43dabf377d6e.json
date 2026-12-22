@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "rosmontis_arknights_cloud_shapes",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2964,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "rosmontis_arknights_cloud_shapes",
     "characterId": "rosmontis_arknights",
     "outfitId": "cloud_windbreaker",
     "title": "迷迭香 · 像猫的云",
     "category": "泰拉日常",
-    "description": "她指着一朵云，说它有点像睡着的猫。风把云吹散之前，她又找到一朵像耳朵的。",
-    "location": "屋顶花园",
-    "action": "抬头观察云朵",
+    "description": "屋顶花园午后微风轻拂，她倚靠在木质长椅靠背上，仰首望着天空缓缓聚拢的云团。",
+    "location": "高楼屋顶花园与低矮花圃之间",
+    "action": "斜坐在屋顶长椅上，双手轻扶座椅边缘，抬头凝视天空中酷似猫咪轮廓的积云",
     "timeOfDay": "白日",
-    "lighting": "晴天自然光",
-    "camera": "远景，天空与花园同框",
-    "mood": "轻松",
+    "lighting": "明亮清透的午后阳光穿透高积云，在石板与叶片间洒下柔和光斑",
+    "camera": "微仰角度三分之二侧面宽幅抓拍，浅景深",
+    "mood": "宁静、轻盈、带着片刻遐想的午后惬意",
     "sceneTags": [
       "standing",
       "pointing at sky",
@@ -26,29 +26,82 @@
       "daylight",
       "wide shot"
     ],
-    "promptProse": "Standing on an open rooftop greenhouse terrace overlooking rolling mountain peaks, Rosmontis points a small, pale hand upward at drifting cumulus clouds shaped like sleeping kittens. Warm golden sunlight kisses her silver hair and floating psychokinetic debris, with potted sky-lilies and glass railings framing the boundless azure sky.",
-    "animaCaption": "Standing on the open rooftop greenhouse terrace, she gazes up and points one small hand toward drifting cumulus clouds shaped like sleeping kittens. Golden sunlight warms the glass railings, potted lilies, and hovering debris.",
+    "promptProse": "She lounges diagonally on a weathered timber rooftop bench with both hands resting on the slatted seat, tilting her head upward to trace drifting clouds shaped like a curled cat far off to the sky. Beside her sit a ceramic watering can with beaded droplets, a terracotta planter blooming with white daisies, and an open spiral sketchbook weighed down by a flat river pebble. Everyday details scatter across the ledge, including a half-empty tin mug, two clipped pruning shears, and a fallen dry leaf resting near her feet. On the left, stepped cedar flower boxes frame a metal pipe trellis, while on the right a painted steel railing opens toward distant city towers under bright blue sky. Crisp afternoon sunlight contrasts cool bench shadows as a gentle breeze stirs tall grasses, captured in a low-angle candid wide shot with soft depth of field.",
+    "animaCaption": "She sits back on a weathered timber rooftop bench with hands on the slats, tilting her head upward to study cat-shaped clouds across the sky. A ceramic watering can, blooming daisy planter, and open sketchbook held by a pebble rest beside her. A tin mug, small pruning shears, and dry fallen leaf sit near her feet. Cedar flower boxes rise on the left while a painted railing overlooks distant skyline buildings on the right. Bright afternoon sunlight cuts across cool shade as wind bends rooftop grasses, framed in a low-angle candid wide shot.",
     "promptTokens": [
-      "standing",
-      "rooftop greenhouse terrace",
-      "pointing up",
+      "rooftop garden",
+      "wooden bench",
+      "sitting",
+      "reclining",
+      "looking up",
+      "looking away",
       "clouds",
-      "kitten shaped clouds",
-      "golden sunlight",
-      "floating psychokinetic debris",
-      "silver hair",
-      "potted sky-lilies",
-      "glass railings",
-      "endless blue sky",
-      "wide shot"
+      "cat shaped cloud",
+      "blue sky",
+      "watering can",
+      "terracotta planter",
+      "white daisies",
+      "sketchbook",
+      "pebble",
+      "tin mug",
+      "pruning shears",
+      "fallen leaf",
+      "cedar planter box",
+      "metal trellis",
+      "steel railing",
+      "distant skyline",
+      "stone tiles",
+      "afternoon sunlight",
+      "dappled shadows",
+      "gentle breeze",
+      "swaying grass",
+      "low angle",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered ceramic watering can on timber slats",
+        "bbox": [
+          0.58,
+          0.64,
+          0.78,
+          0.8
+        ]
+      },
+      {
+        "caption": "terracotta planter overflowing with white daisies",
+        "bbox": [
+          0.44,
+          0.05,
+          0.82,
+          0.27
+        ]
+      },
+      {
+        "caption": "painted steel railing overlooking distant buildings",
+        "bbox": [
+          0.3,
+          0.76,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

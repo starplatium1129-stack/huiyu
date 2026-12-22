@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "arcueid_brunestud_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3306,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "arcueid_brunestud_lingerie_whisper",
     "characterId": "arcueid_brunestud",
-    "title": "爱尔奎特 · 月光穿透天窗的纯白梦呓",
+    "title": "爱尔奎特 · 天窗月光下的纯白梦呓",
     "category": "私密内衣",
-    "action": "趴在铺着纯白床单的大床上，双肘撑着床垫双手捧脸，两截雪白小腿在空中俏皮晃荡，血红眼眸纯真明亮，像猫咪一样好奇地盯着你看",
-    "location": "远野宅客房天窗洒落月光的大床",
+    "action": "俯卧在松软白床单上双肘轻撑双手捧颊，仰起侧脸安静望向高处天窗外的月影",
+    "location": "天窗洒落银白月光的宽阔客房大床",
     "timeOfDay": "午后至午夜",
-    "lighting": "满月冷白月华从倾斜天窗瀑布般倾泻而入，在纯白丝绸睡裙与金发上晕染出如梦似幻的银辉",
-    "camera": "轻盈纯真俯视角，捕捉真祖吸血鬼超脱世俗的无瑕美貌与天然纯稚",
-    "mood": "天真烂漫、空灵魅惑与月夜专属的纯真依恋",
+    "lighting": "清冷明亮的银白月光铺满床面，四周暗色木梁与墙角沉入静谧深蓝",
+    "camera": "略低机位的斜侧广角构图，突出斜顶天窗光束与床面柔软留白",
+    "mood": "空灵、纯净、带着猫般好奇与宁静的深夜氛围",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@reDrop",
-    "description": "远野宅客房被月色盈满。真祖吸血鬼爱尔奎特脱下白毛衣与紫色长裙，换上一件剪裁贴身的纯白真丝高领吊带睡裙。她像初生的小猫一样趴在柔软的被褥上，双手托住脸颊，小腿在身后一翘一翘。那双如红宝石般清澈的大眼睛凝视着你，金发随动作在床单上舒展——「呐，志贵！晚上的时间这么长，一直睡觉多可惜啊？快坐过来，陪我聊聊天嘛～如果无聊的话，我也可以借你摸摸头发哦？」",
+    "description": "清朗月光从斜顶天窗直泻大床中央，她趴在松软的纯白床单上双手轻托脸颊，目光好奇地落在窗外飘过的银白夜云上。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,29 +38,74 @@
     ],
     "promptTokens": [
       "lying on stomach",
-      "on bed",
-      "white sheets",
-      "white silk slip",
-      "lingerie",
-      "elbows on bed",
-      "chin on hands",
-      "feet up",
-      "barefoot",
-      "looking at viewer",
-      "playful smile",
-      "skylight",
-      "moonlight",
-      "night",
-      "medium shot",
-      "high angle"
+      "propping chin",
+      "looking up away",
+      "off-camera gaze",
+      "white mattress",
+      "angled skylight",
+      "night clouds",
+      "down pillows",
+      "folded linen blanket",
+      "brass hourglass",
+      "saucer of grapes",
+      "paper bookmark",
+      "glass tumbler",
+      "side cabinet",
+      "timber roof beams",
+      "shadowed paneling",
+      "tall bookshelves",
+      "silvery moonlight",
+      "navy shadows",
+      "lighting contrast",
+      "shimmering dust",
+      "low-angle view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "gothic bedroom"
     ],
     "negativeTokens": [],
-    "promptProse": "Arcueid Brunestud lounging playfully across a white linen bed beneath an expansive rooftop skylight washed in luminous lunar light. Wearing a sleek, pristine white high-neck silk slip chemise, she props her cheeks within both hands while kicking her bare feet up lazily. Her mesmerizing ruby-red eyes lock onto the viewer with untamed, cat-like innocence and irresistible charm.",
-    "animaCaption": "Full moonlight pours through the skylight onto her pure-white silk slip as she lies on her stomach across white sheets, cupping her cheeks with bare feet kicked playfully up. Curious ruby eyes lock onto the viewer.",
+    "promptProse": "She lies playfully on her stomach across the wide white mattress beneath the angled skylight, propping her chin lightly in both hands while looking up and away toward drifting night clouds. Soft down pillows cluster nearby beside a folded linen blanket and a brass hourglass resting on the low windowsill ledge. A small saucer of grapes, a fallen paper bookmark, and a tilted glass tumbler sit carelessly along the side cabinet. On the left, dark timber roof beams angle down toward shadowed paneling, while on the right tall recessed bookshelves vanish into dim indigo tones in the background. Pure silvery moonlight carves bright geometric edges against deep navy shadows as faint dust motes shimmer in the beam, captured in a low-angle three-quarter wide view.",
+    "animaCaption": "She lies on her stomach on the white mattress under a skylight, propping her chin while looking up at night clouds. Down pillows cluster beside a folded linen blanket and a brass hourglass on the windowsill ledge. A saucer of grapes, a paper bookmark, and a glass tumbler clutter the side cabinet casually. Dark roof beams angle down on the left, while tall bookshelves vanish into indigo shadow on the right background. Silvery moonlight contrasts with deep navy shadows as dust motes shimmer in a low-angle three-quarter wide shot.",
     "nsfwTokens": [
       "bare back",
       "bare thighs"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.22,
+      0.85,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass hourglass on low windowsill ledge",
+        "bbox": [
+          0.5,
+          0.7,
+          0.82,
+          0.92
+        ]
+      },
+      {
+        "caption": "dark angled timber roof beams on left",
+        "bbox": [
+          0.04,
+          0.02,
+          0.62,
+          0.24
+        ]
+      },
+      {
+        "caption": "recessed bookshelves fading into indigo shadow",
+        "bbox": [
+          0.08,
+          0.68,
+          0.46,
+          0.96
+        ]
+      }
+    ]
   }
 }

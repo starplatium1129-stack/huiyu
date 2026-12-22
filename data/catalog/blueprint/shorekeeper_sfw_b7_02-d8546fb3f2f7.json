@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shorekeeper_sfw_b7_02",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1640,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "shorekeeper_sfw_b7_02",
     "title": "守岸人 · 观测记录的书写",
     "category": "日常生活",
     "characterId": "shorekeeper",
     "outfitId": "sfw_records",
-    "description": "观测站内，她在微光屏幕前记录潮汐与世界数据，指尖划过的地方泛起光纹；写到与某个人相关的条目时，笔迹出现了一丝只有数据才能看出的停顿。",
-    "location": "观测站记录屏前",
-    "action": "观测站内，她在微光屏幕前记录潮汐与世界数据，指尖划过的地方泛起光纹",
+    "description": "日间静谧的星海观测站内，她坐在流线型控制台前，指尖轻滑微光数据屏细心记录潮汐轨迹。",
+    "location": "观测站微光记录屏前",
+    "action": "端坐在悬浮感金属工作椅上，一手轻触泛着淡蓝光纹的弧形数据屏，垂眼专注审阅潮汐波形",
     "timeOfDay": "日间",
-    "lighting": "screen_light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "半透明光屏散发柔和青白冷光，与高窗外洒落的纯净天光优雅融汇",
+    "camera": "微高俯角三分之二侧面宽幅构图，空间通透且富有科幻韵律",
+    "mood": "专注、沉静、充满秩序美感与守护使命的日间",
     "sceneTags": [
       "observation_station",
       "display",
@@ -30,26 +30,39 @@
       "screen_light",
       "medium_shot"
     ],
-    "promptProse": "Shorekeeper pauses with a fingertip beside the tide chart at an entry about someone familiar; its blue display lights her hand and emerging smile.",
+    "promptProse": "She sits composed in a sleek pale console chair before a curved glowing observation terminal, fingertips gliding gently across translucent glass screens looking down at shimmering tide waveforms. On the desk rest a glowing crystal stylus, a metallic data prism, and a glass vessel of blue water. Crisp workstation details include delicate holographic grid lines floating lightly, engraved numeric bevels bordering matte white panels, and soft glowing floor markers running near her feet. On the left, towering curved panoramic windows reveal endless sunlit ocean horizons, while on the right tall fluted pillars frame receding rows of silent crystalline consoles fading into calm haze. Luminous cyan interface glow balances bright natural daylight shadows as drifting light particles orbit softly above the screen, captured in a slightly elevated three-quarter candid wide shot with clean depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "standing",
-      "observation station",
-      "hologram",
-      "floating screen",
-      "pointing",
-      "fingertip",
-      "gentle smile",
-      "serene expression",
-      "blue screen light",
-      "soft lighting",
-      "indoors",
-      "medium shot",
-      "three-quarter view"
+      "observatory",
+      "sci-fi interior",
+      "sitting",
+      "looking down",
+      "glowing screen",
+      "holographic interface",
+      "tide waveform",
+      "curved terminal",
+      "crystal stylus",
+      "data prism",
+      "glass vessel",
+      "matte white desk",
+      "console chair",
+      "panoramic window",
+      "sunlit ocean",
+      "fluted pillars",
+      "floor beacons",
+      "light particles",
+      "grid lines",
+      "cyan glow",
+      "bright daylight",
+      "cool shadows",
+      "clean atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,6 +70,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Inside the quiet observation station, her fingertip hovers beside a familiar entry on the holographic tide chart as a tender smile surfaces. Cool blue display light washes gently across her poised hand and face."
+    "animaCaption": "She sits in a sleek console chair before a curved glowing terminal, tracing translucent glass screens while looking down at tide waveforms. A crystalline stylus, metallic data prism, and glass water vessel sit neatly on the matte desk. Faint grid lines, bevel engravings, and soft floor beacons add crisp sci-fi precision. Panoramic windows frame sunlit ocean on the left while fluted pillars line silent terminals on the right. Soft cyan interface light blends with clean daylight in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "curved translucent glass terminal displaying glowing blue waveforms",
+        "bbox": [
+          0.36,
+          0.56,
+          0.68,
+          0.9
+        ]
+      },
+      {
+        "caption": "faceted crystal stylus beside glass water vessel on desk",
+        "bbox": [
+          0.58,
+          0.12,
+          0.78,
+          0.32
+        ]
+      },
+      {
+        "caption": "tall panoramic window overlooking bright distant ocean",
+        "bbox": [
+          0.08,
+          0.04,
+          0.44,
+          0.28
+        ]
+      }
+    ]
   }
 }

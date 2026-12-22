@@ -1,45 +1,95 @@
 {
   "kind": "blueprint",
   "id": "acheron_sword_in_rain",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2061,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "acheron_sword_in_rain",
     "title": "黄泉 · 雨幕中的刀鞘",
     "category": "巡游战影",
     "outfitId": "wanderer",
-    "description": "雨水沿刀鞘滑落。黄泉站在积水的街道中央，一手按住刀柄，视线越过画面外的来路。",
-    "location": "积水的街道",
-    "action": "按住刀柄注视前方",
+    "description": "雨夜积水的石板街边，她倚靠在潮湿的木质廊柱旁，低头看着轻按在漆面刀鞘上的指节。",
+    "location": "雨夜积水的旧街廊下",
+    "action": "斜倚潮湿廊柱，低头端详按在漆面刀鞘上的手",
     "timeOfDay": "夜晚",
-    "lighting": "路灯映在水面",
-    "camera": "cowboy shot",
-    "mood": "蓄势",
-    "promptProse": "On a rain-soaked street, Acheron rests one hand on the hilt of her sheathed sword and looks down the road as lamplight reflects in the water.",
+    "lighting": "冷青色雨夜天光与远处纸灯笼的琥珀色倒影在积水上形成强烈冷暖对比",
+    "camera": "低角度四分之三宽幅构图，景深清晰突出雨丝与水波",
+    "mood": "冷峻、沉静且带着雨夜张力",
+    "promptProse": "She leans her shoulder against a damp dark timber pillar beneath narrow eaves, looking down at her hand resting on a black lacquered scabbard beside her hip. Raindrops stream off curved clay roof tiles into a deep puddle scattered with bruised camellia petals and wet fallen leaves. A rusted iron lantern hook, chipped curb stones, and a discarded bamboo twig clutter the slick pavement near her feet. On the left, shuttered wooden facades recede into blue mist; on the right, a wide flooded alley mirrors distant amber lantern glow under heavy storm clouds. Cold slate rainlight clashes with warm rippling reflections as raindrops break the water surface, shot from a low-angle three-quarter wide view with shallow depth of field.",
     "promptTokens": [
-      "standing",
-      "rain",
-      "rainy street",
-      "wet pavement",
-      "puddle",
-      "hand on sword hilt",
-      "sheathed sword",
-      "serious",
-      "street light",
-      "rim light",
-      "night",
-      "cowboy shot",
-      "low angle"
+      "leaning against pillar",
+      "looking down",
+      "off-camera gaze",
+      "black lacquered scabbard",
+      "dark timber pillar",
+      "narrow eaves",
+      "clay roof tiles",
+      "heavy rain",
+      "falling raindrops",
+      "deep puddle",
+      "water ripples",
+      "camellia petals",
+      "wet cobblestones",
+      "rusted iron hook",
+      "shuttered facade",
+      "flooded alley",
+      "amber lantern glow",
+      "blue mist",
+      "water reflection",
+      "stormy night",
+      "cold slate light",
+      "warm reflection contrast",
+      "damp wood texture",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cinematic atmosphere"
     ],
-    "animaCaption": "Rain streams down the dark scabbard as she stands amid pooled street water, fingers poised firmly on the hilt. Cold night drizzle and amber streetlight reflections glint across the wet asphalt ahead.",
+    "animaCaption": "She leans against a damp dark timber pillar under narrow eaves, looking down at her hand resting on a black lacquered scabbard. Rain pours from curved clay tiles into a wide puddle holding fallen petals and dark leaves. Chipped curb stones, a rusted iron hook, and wet twigs clutter the slick ground near her feet. Shuttered wooden walls vanish into mist on the left, while flooded cobblestones mirror distant amber lanterns on the right. Cold rainlight contrasts with warm water reflections as raindrops ripple the puddle, framed in a low-angle three-quarter wide shot.",
     "characterId": "acheron",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.22,
+      0.89,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "black lacquered scabbard resting beside damp timber pillar",
+        "bbox": [
+          0.46,
+          0.34,
+          0.86,
+          0.58
+        ]
+      },
+      {
+        "caption": "wide rain puddle reflecting distant amber lantern light",
+        "bbox": [
+          0.68,
+          0.48,
+          0.96,
+          0.94
+        ]
+      },
+      {
+        "caption": "wet clay roof eaves dripping heavy rain",
+        "bbox": [
+          0.09,
+          0.04,
+          0.28,
+          0.72
+        ]
+      }
+    ]
   }
 }

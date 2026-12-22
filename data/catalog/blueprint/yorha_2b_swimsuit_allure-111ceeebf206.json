@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3292,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "yorha_2b_swimsuit_allure",
     "characterId": "yorha_2b",
     "title": "2B · 沉没都市浅湾的作战休整",
     "category": "夏日海滩",
-    "action": "踩在大楼边缘被海水淹没的铁栏杆旁，单手扶着插在水中的纯白契约大剑剑柄，微风吹拂着盲目眼罩下的银白短发，神情冰冷沉稳，机械躯体在晨光下泛出冷冽的光泽",
-    "location": "浸泡在蔚蓝海水中的废弃沉没都市摩天大楼天台",
+    "action": "轻坐在被清澈海水轻拍的天台边沿，单手扶住直插浅水中的纯白巨剑剑柄，侧首静望海天一色的清晨波光",
+    "location": "浸泡在蔚蓝海水中的沉没都市天台",
     "timeOfDay": "清晨",
-    "lighting": "晨曦初生的冷金光辉打在黑色战术泳衣与白发上",
-    "camera": "宏大电影感中景，淹没的高楼大厦废墟与湛蓝海水形成末世唯美",
-    "mood": "冰冷军武、末世孤独、克制而深沉的羁绊",
+    "lighting": "清晨明亮清冷的淡金阳光洒在透明浅海与金属剑身上，折射出晶莹波光与青蓝影调",
+    "camera": "略微抬高的辽阔斜侧广角，突出水天相接的寂静沉没都市氛围",
+    "mood": "清冷、澄澈、废墟浸入蔚蓝浅海的静谧休整时刻",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "沉没都市天台漫布浅海的拂晓清晨。2B身着寄叶战斗用极简战术黑曜高叉连体泳衣，单手扶住插入水面的大型战剑。盲目眼罩下的容颜清冷如霜，晨光掠过银白短发与机械装甲。在辽阔无垠的废墟海景前，她安静地守护在侧，冰冷的作战指令下流动着难以言喻的克制依恋。",
+    "description": "清晨阳光照耀着半浸在蔚蓝海水中的沉没高楼天台，她轻坐在被海水漫过的石质护栏边缘，单手扶着插入浅水中的纯白大剑剑柄，安静望向泛起粼粼碎光的晨海。",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,21 +37,71 @@
       "stoic_android"
     ],
     "promptTokens": [
-      "blindfold",
-      "tactical black leotard swimsuit",
-      "standing",
-      "flooded rooftop",
-      "sunken city",
-      "sword in water",
-      "short silver hair",
-      "post-apocalyptic ocean",
-      "morning",
-      "soft lighting"
+      "sitting on submerged ledge",
+      "hand on greatsword hilt",
+      "looking away at horizon",
+      "upright white greatsword",
+      "sunken skyscraper rooftop",
+      "shallow turquoise water",
+      "barnacle-crusted rails",
+      "wet concrete slab",
+      "drifting seaweed ribbons",
+      "white salt rings",
+      "caustic water ripples",
+      "submerged building roofs",
+      "clear azure ocean",
+      "pale morning clouds",
+      "dawn coastal mist",
+      "distant ruined towers",
+      "crisp morning sunlight",
+      "cool teal ocean depths",
+      "sparkling surface glints",
+      "gently lapping waves",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "serene flooded city",
+      "sci-fi ruin landscape"
     ],
     "negativeTokens": [],
-    "promptProse": "2B standing vigilant on the flooded terrace of a sunken skyscraper engulfed by the calm ocean at dawn. She wears an aerodynamic YoRHa combat-grade tactical black high-cut leotard swimsuit detailed with subtle white feather embroidery. Resting one gloved hand upon the pommel of her greatsword embedded in the shallow tide, her iconic black blindfold conceals emotions of profound, quiet devotion beneath a solitary morning sky.",
-    "animaCaption": "2B stands on the flooded terrace of a sunken skyscraper, one hand resting on the sword planted in the shallow water.",
+    "promptProse": "She sits along the submerged stone ledge of a sunken skyscraper rooftop bathed in shallow turquoise seawater, resting one hand firmly against the white hilt of a greatsword planted upright in the water while looking away toward the morning horizon. Around her ripple gentle translucent swells, rusted railing posts crusted with barnacles, and a smooth tilted concrete slab glistening wet in the sun. Details include tiny drifting seaweed ribbons, faint white salt rings drying above the waterline, and sparkling caustic patterns shimmering across the sunken tiles. To the left, submerged building roofs rise peacefully like quiet steel islands; to the right, clear azure sea stretches uninterrupted beneath pale clouds; behind, faint dawn mist softens distant ruined towers. Crisp morning sunlight contrasts with cool teal ocean depths as ripples lap against the blade, in a selevated three-quarter wide shot.",
+    "animaCaption": "She sits on a submerged skyscraper rooftop ledge in shallow turquoise water, resting one hand on an upright greatsword hilt while looking toward the horizon. Gentle swells, barnacle-crusted rail posts, and wet concrete slabs frame the scene. Drifting seaweed, salt rings, and caustic water ripples enrich the sunken tiles. Submerged roofs rise like islands left, azure sea opens right, and misty ruined towers fade behind. Crisp morning light meets cool teal depths in a slightly elevated three-quarter wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.86,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "upright greatsword planted in water",
+        "bbox": [
+          0.16,
+          0.56,
+          0.84,
+          0.72
+        ]
+      },
+      {
+        "caption": "barnacle-crusted iron rail post",
+        "bbox": [
+          0.54,
+          0.1,
+          0.86,
+          0.26
+        ]
+      },
+      {
+        "caption": "submerged distant tower silhouette",
+        "bbox": [
+          0.12,
+          0.74,
+          0.44,
+          0.94
+        ]
+      }
+    ]
   }
 }

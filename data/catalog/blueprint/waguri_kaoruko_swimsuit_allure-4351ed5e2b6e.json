@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "waguri_kaoruko_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3321,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "waguri_kaoruko_swimsuit_allure",
     "characterId": "waguri_kaoruko",
-    "title": "和栗薰子 · 遮阳伞下的夏日甜点品鉴",
+    "title": "和栗薰子 · 遮阳伞下的夏日甜点时光",
     "category": "夏日海滩",
-    "action": "双手捧着插着小勺的草莓刨冰玻璃碗，双颊鼓鼓地嚼着刨冰，嘴角还粘着一抹白奶油，黑眸睁得大大的满是幸福，被你看得不好意思地红了脸",
+    "action": "坐在木质露台椅上，双手捧着盛有草莓刨冰与金属小勺的玻璃碗，微微低头看着融化的糖浆与冰沙，嘴角带着满足而恬静的笑意",
     "location": "海滨木质甜品小屋外的露天遮阳伞餐桌",
     "timeOfDay": "上午",
-    "lighting": "晨间温暖而透明的光线，刨冰晶体闪烁五彩糖芒",
-    "camera": "治愈系近景特写，强调少女甜美可爱的吃相与无瑕容颜",
-    "mood": "甜美治愈、天然呆可爱、初恋般的纯情悸动",
+    "lighting": "明亮上午阳光穿透半透明遮阳伞布，在桌面与玻璃器皿上形成斑驳柔光与通透高光",
+    "camera": "微俯拍四分之三侧面广角构图，浅景深，背景海平面略微虚化",
+    "mood": "清新、惬意、充满夏日甜美气息",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "海滨甜品屋外的露天餐桌。和栗薰子身穿甜品师蜂蜜淡黄与草莓格纹系带泳装，双手捧着草莓奶油刨冰大口大口地吃着。鼓起的双颊像小仓鼠一样可爱，对上你的目光后，她慌慌张张地红了脸想擦去嘴角的奶油，纯真甜美的模样让空气中都弥漫着草莓的香气。",
+    "description": "海风轻拂的上午，遮阳伞在浅色木桌上投下柔和阴影，草莓刨冰与冷饮杯散发着清凉水汽，远处的沙滩与碧海在阳光下闪烁。",
     "outfitId": "black_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,31 +37,77 @@
       "innocent_romance"
     ],
     "promptTokens": [
-      "sitting",
-      "gingham bikini",
-      "yellow bikini",
-      "frilled bikini",
-      "holding bowl",
-      "shaved ice",
-      "spoon",
-      "cream on lip",
-      "puffed cheeks",
-      "blush",
-      "looking at viewer",
-      "beach umbrella",
-      "seaside cafe",
-      "morning",
-      "sunlight",
-      "close-up",
-      "high angle"
+      "sitting at wooden table",
+      "looking down",
+      "off-camera gaze",
+      "strawberry shaved ice",
+      "glass bowl",
+      "metal spoon",
+      "iced tea glass",
+      "condensation droplets",
+      "porcelain saucer",
+      "paper napkin",
+      "sunglasses",
+      "woven bag",
+      "canvas parasol",
+      "boardwalk cafe",
+      "slatted wood table",
+      "pastel kiosk",
+      "rope railing",
+      "sandy beach",
+      "turquoise ocean",
+      "morning sunlight",
+      "dappled shadows",
+      "sea breeze",
+      "drifting hair",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "natural colors",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Kaoruko Waguri enjoying a towering glass bowl of strawberry shaved ice at an outdoor seaside cafe under a cheerful striped umbrella. She wears a sweet honey-yellow and strawberry-pink gingham bikini decorated with dainty sugar-bow ties. With her cheeks delightfully puffed and a stray dab of whipped cream at her lip, she blushes bashfully when caught savoring her treat. Bright cheerful summer sunlight sparkles through the glass bowl of shaved ice, scattering crystalline rainbow glints across her delighted smile.",
-    "animaCaption": "Under a seaside umbrella in a frilled honey-yellow gingham bikini, she holds a bowl of strawberry shaved ice with puffed cheeks and cream on her lip. Caught mid-bite, she blushes as morning sunlight sparkles on the glass.",
+    "promptProse": "She sits on a timber chair under a canvas parasol, holding a glass bowl of strawberry shaved ice and looking down at the spoon. On the slatted table stand a condensation-beaded iced tea glass, a small porcelain saucer holding extra fruit slices, and a striped paper napkin tucked beneath a wooden menu block. A pair of sunglasses, a woven straw bag resting on the edge of an empty chair, and paper wrappers add seaside clutter. To the left sits the bright pastel counter of the boardwalk dessert kiosk, to the right stretches a low rope railing overlooking pale sand, and in the background gentle whitecaps roll across the turquoise sea. Bright morning sunlight filters softly through the overhead canopy while a coastal breeze stirs loose hair strands, framed from a slightly elevated three-quarter wide shot with depth of field.",
+    "animaCaption": "She sits at a wooden patio table under a beach parasol, cradling a glass bowl of strawberry shaved ice while looking down at the dessert spoon. A chilled tea glass, a small ceramic dish of sliced strawberries, and folded paper napkins sit near the bowl. Sunglasses, a woven bag on the neighboring chair, and droplets of condensation mark the table surface. Left shows the painted dessert hut window, right reveals a wooden fence, and the sparkling ocean fills the background. Filtered morning sun creates crisp shadows as a breeze drifts by, captured in a slightly elevated three-quarter wide shot.",
     "nsfwTokens": [
       "cleavage",
       "midriff"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.12,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass bowl of strawberry shaved ice with spoon",
+        "bbox": [
+          0.48,
+          0.36,
+          0.66,
+          0.56
+        ]
+      },
+      {
+        "caption": "iced tea glass with condensation",
+        "bbox": [
+          0.5,
+          0.59,
+          0.72,
+          0.7
+        ]
+      },
+      {
+        "caption": "open beach parasol canopy overhead",
+        "bbox": [
+          0.02,
+          0.05,
+          0.28,
+          0.92
+        ]
+      }
+    ]
   }
 }

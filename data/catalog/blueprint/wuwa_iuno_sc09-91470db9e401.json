@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_iuno_sc09",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3709,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "跪坐丝绒软垫双臂被宝蓝丝带轻绕，双颊潮红含泪喘息",
+    "action": "跪坐在深蓝色星纹软垫上，双手轻扶展开在膝前的古老星盘卷轴，仰望斜上方拱窗外倾泻而下的银色月华",
     "adult": true,
-    "animaCaption": "Kneeling nude on velvet cushions wearing only her crescent hair ornament, white thigh-highs, and blue silk ribbons draped across her arms, she gazes at the viewer with teary eyes and a deep blush.",
-    "camera": "中景，平视",
+    "animaCaption": "She kneels on a midnight-blue cushion over marble inlay, resting her hands on an unrolled star chart while looking up and aside at the tall window. A brass pedestal holds an armillary sphere, a glass prism, and an inkwell with a feather quill. Brass calipers, coiled blue cord near her knees, and a folded linen cloth clutter the quiet floor. Painted stone walls curve on the left, a moonlit gothic arch opens on the right, and high rafters fill the background. Silver moonlight meets warm oil-lamp glow as sparkling dust floats in a low-angle three-quarter wide shot.",
+    "camera": "微低角度斜角广角构图，烘托高塔穹顶的庄严与星辉纵深",
     "category": "深层欢愉",
     "characterId": "iuno_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "月光如水倾泻的私密观星寝阁软垫上，尤诺神装尽褪，仅戴新月发冠、白丝过膝袜与缠绕臂间的宝蓝星纱丝带，雪白双峰在月光下泛起红晕。",
+    "description": "高耸的观星塔寝阁静谧而神圣，地面刻画着精致的黄铜星轨，宝蓝色丝绸软垫与浮空烛盏映照出淡淡星辉。",
     "id": "wuwa_iuno_sc09",
-    "lighting": "清冷月光直照雪白肌肤与蓝丝带幽光",
+    "lighting": "清冷的银白月柱穿透高窗洒在星图上，与角落暖金油灯柔和相融",
     "location": "月轮观星塔私密神官寝阁",
     "mature": true,
-    "mood": "神官破戒",
+    "mood": "圣洁、神秘、充满星辰运转的宿命感",
     "negativeTokens": [
       "censored",
       "mosaic"
@@ -33,29 +33,37 @@
       "pussy"
     ],
     "outfitId": "unfastened_oracle_ribbons_r18",
-    "promptProse": "Having shed her oracle vestments in the moonlit chamber, Iuno kneels bare on velvet cushions wearing only her silver crescent tiara, white thigh-highs, and trailing blue silk ribbons.",
+    "promptProse": "She kneels on a plush midnight-blue velvet cushion set atop an inlaid marble floor, resting both palms lightly on a partially unrolled parchment star chart while looking upward and aside toward the tall lancet window. On a tripod brass pedestal nearby rest an intricate armillary sphere, a clear crystal prism catching silver light, and a slender glass inkwell paired with a pale feather quill. Scattered brass divider calipers, a coiled strand of royal-blue cord near her knees, and a folded linen cloth resting neatly along the edge add quiet scholarly detail. Painted stone walls curve left, a gothic arch reveals the moon right, and rafters climb behind. Luminous silver moonlight meets gentle golden oil-lamp glow as fine dust sparkles in the beam, framed from a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "twin tails",
-      "long hair",
-      "crescent hair ornament",
-      "nude",
-      "blue ribbons",
-      "white thighhighs",
-      "bare breasts",
-      "nipples",
-      "kneeling",
-      "velvet cushions",
-      "spread legs",
-      "heavy blush",
-      "teary eyes",
-      "parted lips",
-      "looking at viewer",
-      "observatory bedroom",
-      "moonlight",
-      "blue glow",
-      "medium shot"
+      "kneeling on cushion",
+      "looking upward",
+      "looking aside",
+      "off-camera gaze",
+      "midnight-blue cushion",
+      "inlaid marble floor",
+      "parchment star chart",
+      "armillary sphere",
+      "brass pedestal",
+      "crystal prism",
+      "glass inkwell",
+      "feather quill",
+      "brass calipers",
+      "folded linen cloth",
+      "celestial mural",
+      "lancet window",
+      "crescent moon",
+      "misty clouds",
+      "timber rafters",
+      "silver moonlight",
+      "warm oil-lamp glow",
+      "sparkling dust motes",
+      "observatory tower",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "mystical ambiance"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -73,6 +81,41 @@
       "medium shot"
     ],
     "timeOfDay": "深夜",
-    "title": "尤诺 · 月光祭坛榻上褪去神装仅留星月丝带与白丝"
+    "title": "尤诺 · 月轮观星塔的星图与蓝丝微光",
+    "mossCharacterBox": [
+      0.15,
+      0.28,
+      0.87,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass armillary sphere on tripod pedestal",
+        "bbox": [
+          0.34,
+          0.68,
+          0.82,
+          0.9
+        ]
+      },
+      {
+        "caption": "unrolled parchment star chart with calipers",
+        "bbox": [
+          0.6,
+          0.34,
+          0.86,
+          0.64
+        ]
+      },
+      {
+        "caption": "tall moonlit gothic arch window",
+        "bbox": [
+          0.06,
+          0.72,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

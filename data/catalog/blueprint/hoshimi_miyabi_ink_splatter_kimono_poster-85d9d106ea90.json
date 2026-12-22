@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "hoshimi_miyabi_ink_splatter_kimono_poster",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19164,
-  "createdAt": "2026-12-20T06:40:00.000000000+00:00",
-  "updatedAt": "2026-12-20T06:40:00.000000000+00:00",
+  "createdAt": "2026-12-20T06:40:00+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "hoshimi_miyabi_ink_splatter_kimono_poster",
     "characterId": "hoshimi_miyabi",
-    "title": "星见雅 · 泼墨朱彩溶衣概念海报",
+    "title": "星见雅 · 泼墨朱彩概念海报",
     "category": "艺术海报",
-    "action": "在浓墨、冰蓝与朱红泼彩交织的抽象空间里侧身微弓背脊，手按胸口冷眸回望，和风丝绸衣袖随墨彩消散",
+    "action": "静坐于浓墨、冰蓝与朱红泼彩交织的抽象空间里微弓背脊，侧颜凝望墨韵流光",
     "location": "浓墨、朱砂与霜蓝颜料飞溅的东方先锋海报空间",
     "timeOfDay": "不限",
-    "lighting": "冷青剑意轮廓光与朱红高对比反光",
-    "camera": "from side, arched back portrait, blurry foreground ink and crimson splatter",
-    "mood": "凛冽惊艳、东方水墨与当代泼彩碰撞的高概念张力",
+    "lighting": "宣纸留白漫射冷光与朱砂高饱和侧光强烈对冲，飞墨边缘锐利发亮",
+    "camera": "slightly low vertical three-quarter view, dramatic graphic wide shot, crisp focus",
+    "mood": "凛冽、锋锐、东方水墨与先锋构成张力",
     "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "ink_wash_darkbrush",
     "animaStyleHint": "ink_wash_darkbrush",
-    "description": "将东方水墨与高饱和现代泼彩融为一体的先锋概念海报。浓墨、冰青与朱砂在多色抽象背景上肆意飞溅，星见雅身着织金真丝短浴衣，肩袖边缘在空气中化作流动颜料与墨雾；她侧身轻弓背脊、一手抵在胸前，狐耳警觉立起，赤红双眸穿透前景虚化的泼墨直视镜头。",
+    "description": "浓墨、冰蓝与朱红颜料交织飞溅的东方先锋竖幅海报空间里，她静坐微弓背脊，侧颜凝望眼前流转的墨韵光迹。",
     "outfitId": "moonlight_yukata",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "traditional"
     ],
@@ -34,20 +34,32 @@
       "convenient_censoring"
     ],
     "promptTokens": [
-      "paint splatter",
-      "ink splash",
-      "blurry foreground",
-      "multicolored background",
-      "colorful",
-      "dissolving clothes",
-      "kimono",
-      "arched back",
-      "hand on own chest",
-      "from side",
-      "looking at viewer",
-      "cool intense crimson gaze",
-      "convenient censoring",
-      "high contrast graphic poster"
+      "sitting poised",
+      "looking sideways in profile",
+      "slightly arched spine",
+      "sheathed katana blade",
+      "eastern ink splatter poster",
+      "black sumi-e washes",
+      "vermilion brush strokes",
+      "frost-blue pigment",
+      "crystalline ice shards",
+      "floating ink droplets",
+      "textured ivory paper",
+      "silver calligraphy splatters",
+      "abstract vertical composition",
+      "negative space balance",
+      "sweeping paint arcs",
+      "sharp graphic contrast",
+      "matte ink pigment",
+      "gleaming metallic fittings",
+      "high-contrast rim light",
+      "suspended mid-air motion",
+      "dynamic diagonal balance",
+      "slightly low angle",
+      "vertical three-quarter view",
+      "crisp editorial focus",
+      "avant-garde poster design",
+      "no text"
     ],
     "negativeTokens": [
       "modern office",
@@ -55,10 +67,45 @@
       "cluttered background",
       "explicit"
     ],
-    "promptProse": "A striking high-contrast anime concept poster fusing traditional sumi ink wash with vivid crimson, icy cyan, and gold paint splatters across a multicolored abstract background. Seen from the side with a taut arched back, Hoshimi Miyabi rests one hand on her chest and fixes her composed crimson eyes on the viewer as the dark silk sleeves of her kimono dissolve into swirling ink and color mist, with blurred foreground paint streaks providing natural depth and artistic convenient censoring.",
-    "animaCaption": "In a high-contrast ink-and-paint splatter concept poster against a vivid multicolored crimson and icy-cyan background, Hoshimi Miyabi arches her back from the side with one hand on her chest looking at the viewer as her dark kimono dissolves into flowing ink splashes behind a blurry foreground.",
+    "promptProse": "She sits poised with a slightly arched spine amid suspended ribbons of black ink and frost-blue pigment, turning her profile sideways to gaze calmly toward a swirling arc of luminous ink light. A sheathed katana rests diagonally beside her knees, framed by bold floating vermilion brush strokes and sharp crystalline ice shards. Fine scattered ink droplets, wispy torn paper flecks, and thin silver calligraphy splatters radiate outward across the pale textured background. On the left, thick cascading sumi-e washes sweep downward into heavy contrast shadows; on the right, translucent ice-blue geometry cuts cleanly across bright cinnabar arcs; far behind, stark empty ivory space balances the dramatic vertical composition. Crisp high-contrast studio light slices across matte ink pigment and gleaming metallic sword fittings as droplets freeze mid-air, framed in a slightly low vertical three-quarter graphic composition.",
+    "animaCaption": "She sits quietly with a slightly arched back within a graphic abstract space of black ink and frost-blue splashes, looking sideways at drifting luminous ink strokes. A sheathed blade rests diagonally beside her while sweeping vermilion brush marks and slender ice shards float nearby. Scattered ink speckles, fine paper grain, and silver pigment droplets radiate through the empty margins. Heavy black sumi-e sweeps down the left, crisp cyan geometry cuts across red arcs on the right, and raw ivory paper frames the upper background. High-contrast lighting sharpens matte ink against cold metallic sheen in a slightly low vertical three-quarter composition.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.8,
+      0.75
+    ],
+    "mossObjects": [
+      {
+        "caption": "a sheathed katana resting diagonally in the lower foreground",
+        "bbox": [
+          0.68,
+          0.14,
+          0.86,
+          0.82
+        ]
+      },
+      {
+        "caption": "sweeping vermilion brush strokes arching across the right side",
+        "bbox": [
+          0.16,
+          0.68,
+          0.54,
+          0.94
+        ]
+      },
+      {
+        "caption": "cascading black sumi-e ink splashes along the left margin",
+        "bbox": [
+          0.28,
+          0.04,
+          0.72,
+          0.26
+        ]
+      }
+    ]
   }
 }

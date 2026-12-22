@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_takarada_rikka_boudoir_bed_headphones",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19058,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "pc_takarada_rikka_boudoir_bed_headphones",
     "characterId": "takarada_rikka",
     "outfitId": "nsfw_boudoir",
     "title": "宝多六花 · 空调房午后的蓝灰发呆",
-    "description": "盛夏午后拉起半截遮光帘的二楼小卧室里，空调送出清凉微风。六花穿着克制又精致的蓝灰黑边蕾丝内衣，赤脚半靠在松软床垫与懒人抱枕间，颈边挂着常戴的耳机，手里漫不经心地划着手机屏幕，被你轻唤时才抬起眼尾嘟囔着让你把门关好。",
-    "location": "半掩遮光帘的盛夏午后二楼少女卧室",
-    "action": "半靠床边抱枕轻握手机，抬眼带着慵懒又微窘的神情",
+    "description": "半掩遮光帘的盛夏午后少女卧室里，她半靠在床头抱枕间轻握手机，眼神带着午后慵懒静静望向窗帘缝隙外的光斑。",
+    "location": "半掩遮光帘、凉意舒适的盛夏午后二楼卧室",
+    "action": "半靠床边软枕屈膝而坐，单手轻握手机放于身侧，视线懒洋洋望向帘缝渗入的午后蓝光",
     "timeOfDay": "盛夏午后",
-    "lighting": "窗帘缝隙漏进的一束清亮夏日光斑与室内凉爽阴影",
-    "camera": "略俯四分之三中景，呈现随意自然的日常私密感",
-    "mood": "慵懒、真实、毫不做作的少女微羞",
+    "lighting": "酷暑午后的强烈日光被灰蓝遮光帘柔化，留下一条明亮光缝照亮尘埃",
+    "camera": "略高斜侧广角构图，透过前景耳机线与饮料罐虚化取景",
+    "mood": "慵懒、清凉、日常、松弛",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -33,19 +33,37 @@
       "afternoon"
     ],
     "promptTokens": [
-      "cozy upstairs bedroom",
-      "lounging on bed pillows",
-      "holding smartphone",
-      "headphones around neck",
-      "curtain sunlight slit",
-      "lazy slight blush",
-      "looking at viewer",
+      "leaning on pillows",
+      "looking away",
+      "off-camera gaze",
       "summer afternoon",
-      "medium shot",
-      "indoors"
+      "blackout curtains",
+      "sunlight sliver",
+      "smartphone",
+      "over-ear headphones",
+      "soda bottle",
+      "condensation",
+      "crumpled soft blanket",
+      "open notebook",
+      "charging cable",
+      "wooden desk",
+      "wall calendar",
+      "slate blue shadows",
+      "warm sun stripe",
+      "dust sparkles",
+      "cool indoor air",
+      "modern bedroom",
+      "casual atmosphere",
+      "realistic clutter",
+      "high contrast",
+      "depth of field",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "photo background"
     ],
-    "promptProse": "Lounging against soft pillows in her dim, air-conditioned upstairs bedroom with the curtains half drawn against the summer heat, Rikka Takarada pauses while scrolling on her phone. A narrow strip of daylight crosses her restrained slate-blue lace lingerie as she glances up with a lazy, mildly flustered expression.",
-    "animaCaption": "Lounging on her shaded bedroom bed with a phone in hand, she glances up lazily through a slit of afternoon sunlight.",
+    "promptProse": "She leans lazily sideways against plush pillows piled along a sunlit bedframe, looking away toward a bright sliver of summer afternoon light slipping through half-drawn blackout curtains. On the foreground mattress rest a sleek smartphone in her loose grip, a pair of over-ear headphones resting coiled beside her, and a chilled glass soda bottle beading with condensation. Authentic teenage clutter surrounds the bedside with a crumpled soft blanket near her feet, an open school notebook, and a tangled charging cable drooping over the table edge. To the left hang dark slate curtains backlit by blazing July heat, while a compact wooden desk and wall calendar sit quietly in the cool shadowed right background. Cool shaded blue-gray tones collide sharply with the hot white window stripe as dust sparkles gently in the air from a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She leans sideways against plush pillows on a bedframe, looking away toward summer light slipping through half-drawn blackout curtains. A smartphone, coiled over-ear headphones, and a chilled condensation-covered soda bottle rest in the foreground. A crumpled soft blanket near her feet, an open notebook, and a drooping charging cable add natural clutter. Slate curtains backlit by bright sun line the left while a wooden desk and wall calendar fill the right background. Cool blue-gray shadows meet the sharp sunlit stripe with sparkling dust in a slightly elevated three-quarter wide shot.",
     "negativeTokens": [],
     "nsfwTokens": [
       "slate-blue lace lingerie",
@@ -56,6 +74,41 @@
     "nsfwProse": "The understated slate-blue lingerie with fine black lace edging and a small ribbon rests naturally against her relaxed posture.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.86,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "blackout curtains with bright afternoon light sliver",
+        "bbox": [
+          0.04,
+          0.02,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "coiled headphones and condensation soda bottle",
+        "bbox": [
+          0.58,
+          0.72,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "wooden desk and wall calendar",
+        "bbox": [
+          0.12,
+          0.76,
+          0.5,
+          0.96
+        ]
+      }
     ]
   }
 }

@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_carlotta_sc08",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3208,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "斜倚红丝绒沙发单手托腮，微醺脸红凝视",
+    "action": "斜倚红丝绒沙发单手托腮，侧目凝望烛光下的晶簇酒架",
     "adult": false,
-    "animaCaption": "Reclining against plush cushions on a velvet sofa in a dimly lit cellar, she wears a crystal-trimmed wine-red velvet lingerie set and white garter stockings, gazing up with flushed cheeks and parted lips.",
-    "camera": "中景，微俯视斜角",
+    "animaCaption": "She reclines along a tufted crimson velvet sofa resting her chin on one hand, gazing sideways toward crystal-lit wine racks. A dark stone table holds a faceted wine decanter, a stemmed crystal glass, and a glowing brass candle holder. A pulled cork stopper, a silver coaster, and faint mineral flecks sit near the table edge. Vaulted stone arches and bottle racks fill the right background, while violet crystal veins gleam on the left wall. Warm amber candlelight cuts through deep burgundy shadows as light glints over glass in a low-angle candid wide shot.",
+    "camera": "低角度斜侧宽景，酒杯与烛台虚化前景",
     "category": "索拉里斯私密",
     "characterId": "carlotta_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "r15_intimate"
     ],
-    "description": "私人晶簇酒窖的红丝绒沙发上，珂莱塔卸下外衣仅着酒红丝绒水晶镶边内衣与白丝吊袜带，微醺倚靠在靠垫上轻晃酒杯。",
+    "description": "晶簇微光闪烁的私人酒窖里，她斜倚在深红丝绒沙发上单手托腮，侧目安静凝望烛光映照的酒架与晶体折射。",
     "id": "wuwa_carlotta_sc08",
-    "lighting": "琥珀壁灯暖光与紫晶微光反射",
-    "location": "莫塔里私人晶簇酒窖",
+    "lighting": "暖橙烛光与酒窖晶簇淡紫微光交织，暗部酒瓶折射细碎星芒",
+    "location": "私人晶簇酒窖",
     "mature": false,
-    "mood": "微醺娇矜",
+    "mood": "幽暗、微醺、典雅",
     "negativeTokens": [
       "nude",
       "explicit"
@@ -29,30 +29,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "crystal_garters_lingerie_r15",
-    "promptProse": "Lounging across a velvet sofa inside a candlelit private cellar, Carlotta wears a burgundy velvet balconette bra, lace panties, and white garter stockings, resting her cheek in one hand with a flushed, tipsy gaze.",
+    "promptProse": "She reclines sideways across a tufted crimson velvet sofa propping her chin on one palm, looking off to the side at glowing crystal clusters tucked among the wine racks. A low carved obsidian coffee table displays a faceted wine decanter, a half-filled stemmed crystal glass, and a dripping tallow candle in a brass holder. A damp cork stopper, a small silver coaster, and fine crystalline dust flecks rest casually along the dark stone tabletop. Vaulted limestone arches and stacked oak bottle racks fill the right background, while glowing violet mineral veins glimmer inside stone crevices on the left wall. Warm amber candlelight contrasts dramatically against deep burgundy shadows as flame reflections shimmer in a low-angle candid wide shot.",
     "promptTokens": [
-      "long hair",
-      "earrings",
-      "red bra",
-      "velvet",
-      "lace panties",
-      "garter belt",
-      "white thighhighs",
-      "cleavage",
-      "reclining",
-      "velvet sofa",
-      "hand on cheek",
-      "blush",
-      "parted lips",
-      "looking at viewer",
+      "reclining on sofa",
+      "chin on palm",
+      "looking sideways",
+      "off-camera gaze",
       "private wine cellar",
-      "wine racks",
-      "dim lighting",
-      "warm amber light",
-      "from above",
-      "medium shot"
+      "crimson velvet sofa",
+      "obsidian coffee table",
+      "wine decanter",
+      "crystal wine glass",
+      "brass candle holder",
+      "dripping candle wax",
+      "cork stopper",
+      "silver coaster",
+      "crystal clusters",
+      "violet mineral veins",
+      "vaulted limestone arches",
+      "oak wine racks",
+      "glass bottles",
+      "amber candlelight",
+      "burgundy shadows",
+      "shimmering reflections",
+      "intimate cellar",
+      "refined stillness",
+      "gothic vault",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid composition",
+      "depth of field",
+      "rich chiaroscuro",
+      "night interior"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "reclining",
@@ -68,6 +78,41 @@
       "medium shot"
     ],
     "timeOfDay": "深夜",
-    "title": "珂莱塔 · 酒窖秘室水晶丝绒内衣微醺倚靠"
+    "title": "珂莱塔 · 酒窖秘室的烛光微醺倚靠",
+    "mossCharacterBox": [
+      0.19,
+      0.28,
+      0.89,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing violet crystal cluster embedded in left cellar wall",
+        "bbox": [
+          0.1,
+          0.02,
+          0.64,
+          0.26
+        ]
+      },
+      {
+        "caption": "vaulted oak wine racks lined with dark glass bottles",
+        "bbox": [
+          0.06,
+          0.7,
+          0.8,
+          0.97
+        ]
+      },
+      {
+        "caption": "wine decanter and lit brass candle holder on stone table",
+        "bbox": [
+          0.64,
+          0.04,
+          0.95,
+          0.28
+        ]
+      }
+    ]
   }
 }

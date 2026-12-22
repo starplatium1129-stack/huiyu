@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_high_heels_bondage",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 890,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "坐在皮质扶手椅上，双手搭在扶手，穿红底黑色高跟鞋抬眼凝视",
+    "action": "安静坐在黑色皮质扶手椅中，双手轻搭在扶手边缘，视线垂向侧方桌面微亮的金属台灯",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium shot, dramatic light",
+    "camera": "略高角度四分之三广角取景，克制浅景深",
     "category": "成人私密",
     "characterId": "tsukatsuki_rio",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "秘密控制室的皮质扶手椅上，莉音脚踩纤细的黑色红底高跟鞋，双手轻轻搭在扶手上。她扬起动人而傲慢的下颌，红瞳直勾勾地锁住你的视线——「在这个封闭的房间里，权力的天平完全倾斜到了你的手上……来吧，老师，让我看看你会如何行使你的特权。」",
+    "description": "深夜幽暗的私人房间内，她端坐在深色皮质扶手椅上，双手轻搭扶手，侧眸望向地面投射的微光。",
     "id": "tsukatsuki_rio_high_heels_bondage",
     "kreaStyleHint": "",
-    "lighting": "顶部暖灯",
-    "location": "秘密房间",
-    "mood": "傲慢受缚",
+    "lighting": "极简暖白侧光自低处洒开，深灰墙面与地面保留大面积利落阴影",
+    "location": "极简现代私密房间，哑光深灰墙面、皮质扶手椅与隐约的落地百叶窗",
+    "mood": "冷峻、克制、深邃、静谧",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -29,24 +29,36 @@
       "pussy"
     ],
     "outfitId": "black_red_sole_heels",
-    "promptProse": "Rio sits upright in the leather armchair, both hands on its armrests and black red-soled heels on the floor, meeting the viewer’s gaze in warm overhead light.",
+    "promptProse": "She sits upright in a sleek black leather armchair with her hands resting calmly along the smooth padded armrests, looking off to the side toward a faint shaft of light across the matte floor. A minimalist smoked-glass side table beside her holds a geometric chrome desk lamp, a half-full crystal water tumbler, and a folded linen cloth. A dark leather portfolio slightly unzipped, a silver stylus, and a neat stack of printed charts clutter the lower shelf near her feet. Matte charcoal acoustic wall panels stretch along the left wall behind the chair, while half-open vertical blinds reveal distant glowing city towers in the right background. Stark directional warm-white lighting carves crisp shadows across cool slate tones as dust floats faintly inside the beam in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "red soles",
-      "adult",
-      "1girl",
-      "solo",
-      "nude",
-      "black high heels",
-      "sitting",
-      "armchair",
-      "smirk",
-      "lamplight",
+      "sitting upright",
+      "leather armchair",
       "hands on armrests",
-      "looking at viewer",
-      "overhead light",
-      "medium shot"
+      "looking to the side",
+      "minimalist room",
+      "smoked-glass table",
+      "chrome lamp",
+      "crystal tumbler",
+      "folded linen cloth",
+      "leather portfolio",
+      "silver stylus",
+      "printed charts",
+      "acoustic wall panels",
+      "charcoal wall",
+      "vertical blinds",
+      "city towers",
+      "night view",
+      "directional lighting",
+      "crisp shadows",
+      "cool slate tones",
+      "dust motes",
+      "minimalist interior",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "room",
@@ -56,7 +68,42 @@
       "intimate"
     ],
     "timeOfDay": "深夜",
-    "title": "调月莉音 · 高跟鞋与红瞳凝视",
-    "animaCaption": "Both hands rest on the armrests and both red-soled heels stay on the floor."
+    "title": "调月莉音 · 密室皮椅的冷寂沉思",
+    "animaCaption": "She sits upright in a black leather armchair with hands resting on the armrests, looking aside toward floor shadows. A smoked-glass side table holds a chrome lamp, a crystal water glass, and a folded linen cloth. A leather portfolio, a silver stylus, and stacked charts rest on the lower shelf near her feet. Charcoal acoustic panels line the left wall, while vertical blinds show distant night towers in the right background. Crisp directional light meets cool slate shadow as dust drifts in a slightly elevated three-quarter view, candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.25,
+      0.87,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "Smoked-glass table with chrome lamp and water glass",
+        "bbox": [
+          0.48,
+          0.05,
+          0.84,
+          0.24
+        ]
+      },
+      {
+        "caption": "Matte charcoal acoustic panels along left wall",
+        "bbox": [
+          0.05,
+          0.02,
+          0.44,
+          0.2
+        ]
+      },
+      {
+        "caption": "Vertical blinds revealing distant lit night towers",
+        "bbox": [
+          0.08,
+          0.75,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

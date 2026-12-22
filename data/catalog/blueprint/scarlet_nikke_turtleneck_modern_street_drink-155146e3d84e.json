@@ -1,49 +1,97 @@
 {
   "kind": "blueprint",
   "id": "scarlet_nikke_turtleneck_modern_street_drink",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2704,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "scarlet_nikke_turtleneck_modern_street_drink",
     "characterId": "scarlet_nikke",
     "outfitId": "modern_turtleneck_shorts",
-    "title": "红莲 · 都会街角的露肩高领微醺",
+    "title": "红莲 · 都会街角的微醺夜色",
     "category": "街头日常",
-    "description": "方舟霓虹闪耀的夜市街头，红莲一身干练利落的无袖高领黑衫与短裤打扮，外披浅色薄风衣。她单手拎着刚买的烈酒瓶，倚在街角砖墙前。白发在夜市彩灯映照下泛着斑斓微芒，她仰头喝了一口烈酒，抹了抹嘴角，朝你挑了挑眉，潇洒不羁中透着只对你一人的肆意娇宠。",
-    "action": "一身干练利落的无袖高领黑衫与短裤打扮，外披浅色薄风衣，单手拎着刚买的烈酒瓶",
-    "recommendedSize": "832x1216",
-    "location": "lively urban street corner lined with neon Izakaya signs at night",
+    "description": "深夜热闹喧嚣的都会街角，居酒屋霓虹招牌映亮湿润石板路。她斜倚在砖墙矮阶上，单手拎着酒瓶侧目欣赏热闹夜景。",
+    "action": "斜倚在霓虹居酒屋街角砖墙矮阶上，单手拎着酒瓶侧目欣赏热闹夜景",
+    "recommendedSize": "1536x960",
+    "location": "霓虹居酒屋林立的夜晚都会街角",
     "timeOfDay": "night",
-    "lighting": "vibrant crimson and violet neon reflections on brick and white hair",
-    "camera": "cowboy_shot",
-    "mood": "浪漫温存",
-    "promptProse": "Leaning against a brick wall in a bustling neon night market, Scarlet holds a glass liquor bottle in a sleeveless turtleneck top. Her white ponytail flutters as she wipes her lips with a bold, charming smirk.",
+    "lighting": "暖橙纸灯笼光与青红霓虹街牌高反差夜景",
+    "camera": "略低斜侧街角广角，远端人群与灯牌散景虚化",
+    "mood": "洒脱微醺、烟火喧嚣",
+    "promptProse": "She leans relaxed sideways against a weathered red brick corner beside low concrete street steps, letting one hand hold the neck of a chilled dark green glass bottle loosely while glancing sideways at lively neon tavern alleys with a quiet amused smile. A small metal folding crate holding two glowing glass cups rests casually near her knee beneath a dangling paper lantern. Damp sidewalk puddles, fluttering corner menu slips, and faint chalk scratches detail the lively urban stone pavement. On the left, warm glowing vermilion izakaya curtains frame smoky doorway depth along the busy narrow lane, while on the right tall vertical cyan and amber signs stretch down glistening asphalt into soft night haze. Rich warm lantern glow cuts boldly against cool wet indigo shadows as steam drifts faintly from distant stalls, captured from a slightly low candid wide angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "ponytail",
-      "yellow eyes",
-      "sleeveless turtleneck",
-      "bare arms",
-      "bare shoulders",
-      "collarbone",
-      "bottle",
-      "alley",
-      "neon lights",
-      "night",
-      "smirk",
-      "looking at viewer",
-      "cowboy shot"
+      "leaning on brick wall",
+      "low concrete steps",
+      "holding glass bottle",
+      "looking to the side",
+      "relaxed smile",
+      "off-camera gaze",
+      "dark green glass bottle",
+      "weathered red brick",
+      "metal folding crate",
+      "glowing paper lantern",
+      "vermilion izakaya curtain",
+      "narrow tavern alley",
+      "wet stone pavement",
+      "puddle reflections",
+      "vertical neon signs",
+      "cyan and amber lights",
+      "distant stall steam",
+      "late night city",
+      "fluttering paper flyers",
+      "smoky doorway glow",
+      "high contrast night",
+      "indigo shadow tones",
+      "warm lantern bounce",
+      "lively urban vibe",
+      "slightly low angle",
+      "corner wide shot",
+      "candid framing",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Scarlet leaning on a neon-lit street wall holding a liquor bottle, smirking charismatically.",
+    "animaCaption": "She leans against a worn brick wall atop low concrete steps, holding a dark glass bottle loosely while looking aside across glowing tavern alleys. A stacked plastic crate beside her supports a warm glowing paper lantern. Wet pavement reflections, curled flyer corners, and puddle rings mark the late-night curb. Leftward narrow lanes glow with crimson lanterns and timber stalls, while cyan and amber neon brighten damp asphalt rightward. Bold warm streetlamp contrast meets cool indigo night shadows as vapor drifts past, shot in a low candid wide view.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.13,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glossy dark green glass bottle held loosely near weathered brick corner",
+        "bbox": [
+          0.54,
+          0.56,
+          0.82,
+          0.7
+        ]
+      },
+      {
+        "caption": "glowing crimson paper lantern hanging beside vermilion izakaya entrance curtain",
+        "bbox": [
+          0.08,
+          0.04,
+          0.58,
+          0.28
+        ]
+      },
+      {
+        "caption": "wet urban asphalt shimmering brightly with cyan and amber vertical neon signs",
+        "bbox": [
+          0.46,
+          0.7,
+          0.94,
+          0.96
+        ]
+      }
+    ]
   }
 }

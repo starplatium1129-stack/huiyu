@@ -1,44 +1,92 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_ballroom_wine_toast",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2120,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "kurodate_haruna_ballroom_wine_toast",
     "characterId": "kurodate_haruna",
     "outfitId": "gourmet_banquet_qipao",
-    "title": "黑馆晴奈 · 迎宾舞厅的红酒祝酒回眸",
+    "title": "黑馆晴奈 · 宴会大厅的红酒微光",
     "category": "礼服名流",
-    "description": "政商名流云集的迎宾宴会厅，金碧辉煌的宫殿穹顶下乐声悠扬。晴奈换上一袭深蓝近夜色、带金色牡丹刺绣的高叉露背旗袍，美背白皙耀目，曲线高挑迷人。她单手举起盛着醇厚红酒的高脚杯向身侧的老师侧身祝酒，猩红美眸中闪烁着致命的诱惑与心动。",
-    "recommendedSize": "832x1216",
-    "location": "opulent royal palace ballroom banquet",
-    "action": "她单手举起盛着醇厚红酒的高脚杯向身侧的老师侧身祝酒，猩红美眸中闪烁着致命的诱惑与心动",
+    "description": "夜晚的宫廷迎宾舞厅金碧辉煌，她斜倚在雕花白石栏杆旁的矮桌边，指尖轻摇盛着醇厚红酒的高脚杯，目光优雅偏望远方水晶吊灯。",
+    "recommendedSize": "1536x960",
+    "location": "灯火辉煌的古典宫廷宴会舞厅",
+    "action": "斜倚在宴会大厅的白石栏杆边，单手轻举并轻晃红酒高脚杯，侧首优雅望向远处辉煌吊灯",
     "timeOfDay": "night",
-    "lighting": "dazzling golden palace chandeliers casting rich warm highlights",
-    "camera": "cowboy_shot",
-    "mood": "柔媚诱人",
-    "promptProse": "Inside a grand golden banquet hall, Kurodate Haruna turns gracefully in her backless midnight-blue silk dress, raising a crystal wine glass with an intoxicating gaze.",
+    "lighting": "高悬的巨型水晶吊灯洒下璀璨琥珀金光，深红酒液在光影折射中宛如流动宝石",
+    "camera": "略微抬高的广角横幅构图，将穹顶华灯、宾客虚影与前景高脚杯层次融入",
+    "mood": "优雅华贵、夜宴微醺、从容高贵",
+    "promptProse": "She leans gracefully beside a velvet-draped balcony rail inside an opulent palace ballroom, looking away toward glittering chandeliers while lifting a crystal wineglass filled with deep ruby liquid. Foreground details feature the long-stemmed glass catching golden facets, a silver serving salver, and a folded linen cloth resting neatly near the marble base. Subtle banquet clutter marks the side table with gilded dessert forks, scattered white rose petals, and a cooling ice bucket gleaming wetly. Tall gilded columns anchor the left gallery while blurred evening guests and towering arched mirrors shimmer across the right background. Radiant amber chandelier brilliance contrasts richly with deep burgundy shadows as tiny bubbles shimmer quietly inside the glass, captured in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "holding wine glass",
-      "red wine",
-      "toast",
-      "looking back",
-      "bare back",
-      "seductive smile",
-      "ballroom",
-      "chandelier",
-      "warm lighting",
-      "night",
-      "cowboy shot",
-      "three-quarter view"
+      "leaning against rail",
+      "looking away",
+      "palace ballroom",
+      "crystal wineglass",
+      "ruby red wine",
+      "silver salver",
+      "folded linen cloth",
+      "dessert forks",
+      "white rose petals",
+      "ice bucket",
+      "gilded columns",
+      "arched mirrors",
+      "crystal chandeliers",
+      "blurred guests",
+      "balcony rail",
+      "amber brilliance",
+      "burgundy shadows",
+      "luxury evening",
+      "elegant poise",
+      "shimmering glass",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "warm reflections",
+      "grand interior"
     ],
     "negativeTokens": [],
-    "animaCaption": "Beneath the opulent golden chandeliers of the palace banquet hall, Haruna turns over her bare shoulder and raises a crystal glass of red wine in an alluring toast. Warm ballroom light glints across her midnight-blue embroidered qipao.",
+    "animaCaption": "She leans beside a balcony rail in a grand palace ballroom, looking away toward chandeliers while raising a ruby wineglass. A silver salver and folded linen cloth rest on the marble table. Dessert forks, white rose petals, and an ice bucket add elegant detail. Gilded columns line the left while blurred guests and mirrors gleam on the right. Warm amber crystal chandelier light contrasts richly with deep burgundy shadows as glass surfaces shimmer quietly, framed in a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "crystal wineglass with deep ruby wine",
+        "bbox": [
+          0.34,
+          0.56,
+          0.54,
+          0.72
+        ]
+      },
+      {
+        "caption": "silver serving salver and ice bucket",
+        "bbox": [
+          0.64,
+          0.66,
+          0.92,
+          0.92
+        ]
+      },
+      {
+        "caption": "glowing crystal chandelier overhead",
+        "bbox": [
+          0.09,
+          0.04,
+          0.34,
+          0.36
+        ]
+      }
+    ]
   }
 }

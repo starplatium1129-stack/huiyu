@@ -1,58 +1,63 @@
 {
   "kind": "blueprint",
   "id": "wuwa_cantarella_sc01",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3401,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "斜倚丝绒贵妃榻轻摇银匙，慵懒微笑",
+    "action": "斜倚丝绒贵妃榻轻摇银匙，仰望玻璃穹顶下漂浮的发光水母",
     "adult": false,
-    "animaCaption": "Reclining languidly on a velvet chaise lounge beneath a glass dome where translucent jellyfish drift overhead, she stirs a porcelain teacup with a knowing, alluring smile.",
-    "camera": "中景，微俯视，水母光影环绕",
+    "animaCaption": "She reclines elegantly along a velvet chaise longue inside a glass dome conservatory, turning a silver teaspoon gently while gazing upward at glowing translucent jellyfish floating overhead. A delicate glass teapot, violet macarons on porcelain, and tiny silver tongs sit on a round marble side table. Potted silver ferns, stray white blossoms, and misty window droplets dot the surrounding tiles. Tall arched glass panes frame twilight lavender clouds on the left, while warm iron floor lamps shine beside drifting jellyfish on the right. Bioluminescent violet-cyan glow contrasts with warm brass lamplight in a low-angle wide view.",
+    "camera": "low-angle wide shot showcasing the arched glass dome, luminous depth of field",
     "category": "索拉里斯日常",
     "characterId": "cantarella_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "半透明海月水母游弋的深海玻璃穹顶花房中，坎特蕾拉斜倚珍珠丝绒贵妃榻，指尖轻捏银匙搅动紫罗兰花茶，眼角泪痣微挑。",
+    "description": "黄昏的翡萨烈玻璃花房笼罩在柔和蓝紫微光中，穹顶之下发光水母轻盈飘荡。她斜倚在深色丝绒贵妃榻上轻摇银匙，仰望上方静静游弋的幻光水母。",
     "id": "wuwa_cantarella_sc01",
-    "lighting": "穹顶水母生物蓝紫微光与落日余晖",
+    "lighting": "ethereal bioluminescent violet-cyan jellyfish glow blending with warm brass floor-lamp light",
     "location": "翡萨烈水母穹顶玻璃花房",
     "mature": false,
-    "mood": "慵懒魅惑",
+    "mood": "dreamlike, aristocratic, ethereal dusk",
     "negativeTokens": [
       "harsh sunlight"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "fisalia_jellyfish_gown",
-    "promptProse": "Lounging across a plush chaise inside the Fisalia conservatory as luminous jellyfish float beneath the glass dome, Cantarella cradles a delicate teacup in her jellyfish-ruffled violet gown.",
+    "promptProse": "She reclines languidly along a curved midnight-blue velvet chaise longue inside a vaulted glass conservatory, gently swirling a silver spoon in her teacup while tilting her head upward to watch translucent bioluminescent jellyfish drifting overhead. Beside the chaise on a marble-topped guéridon table sit an ornate glass teapot, a saucer of violet macarons, and a silver sugar tongs. Quiet botanical details cluster around the ornate tile floor, including curled silver ferns, stray fallen jasmine blooms, and dewy glass condensation beading down the iron mullions. To the left, tall iron-framed windows reveal dusky lavender skies above mossy stone, while the right glows with cascading luminescent tendrils and warm wrought-iron floor lanterns in the distance. Shimmering cyan-violet radiance mixes effortlessly with soft honey lamp light across the wet tiles from a low-angle wide shot.",
     "promptTokens": [
-      "very long hair",
-      "wavy hair",
-      "mole under eye",
-      "large breasts",
-      "purple dress",
-      "off-shoulder dress",
-      "sheer ruffles",
-      "organza",
-      "deep cleavage",
-      "pearl jewelry",
-      "reclining",
-      "chaise lounge",
-      "holding teacup",
-      "seductive smile",
-      "looking at viewer",
-      "glass conservatory",
-      "glowing jellyfish",
-      "purple flowers",
-      "twilight",
-      "soft lighting",
-      "medium shot"
+      "reclining on chaise longue",
+      "holding silver spoon",
+      "looking upward",
+      "watching jellyfish",
+      "bioluminescent jellyfish",
+      "vaulted glass dome",
+      "iron conservatory mullions",
+      "midnight velvet chaise",
+      "marble side table",
+      "ornate glass teapot",
+      "porcelain teacup",
+      "violet macarons",
+      "silver sugar tongs",
+      "potted silver ferns",
+      "fallen jasmine blooms",
+      "condensation droplets",
+      "patterned conservatory tiles",
+      "wrought-iron floor lamp",
+      "lavender twilight sky",
+      "glowing tendrils",
+      "violet cyan glow",
+      "warm brass contrast",
+      "low-angle shot",
+      "wide angle composition",
+      "depth of field",
+      "ethereal fantasy mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "reclining",
@@ -67,6 +72,41 @@
       "medium shot"
     ],
     "timeOfDay": "黄昏",
-    "title": "坎特蕾拉 · 翡萨烈水母穹顶玻璃花房品茗"
+    "title": "坎特蕾拉 · 翡萨烈水母穹顶玻璃花房品茗",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "translucent glowing violet-cyan jellyfish drifting beneath a vaulted glass dome",
+        "bbox": [
+          0.04,
+          0.14,
+          0.36,
+          0.84
+        ]
+      },
+      {
+        "caption": "a marble-topped side table holding a glass teapot and plate of violet macarons",
+        "bbox": [
+          0.56,
+          0.64,
+          0.8,
+          0.84
+        ]
+      },
+      {
+        "caption": "a warm wrought-iron floor lamp nestled among lush potted conservatory ferns",
+        "bbox": [
+          0.22,
+          0.04,
+          0.78,
+          0.22
+        ]
+      }
+    ]
   }
 }

@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "horn_arknights_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3146,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.488962600+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "horn_arknights_lingerie_whisper",
     "characterId": "horn_arknights",
-    "title": "号角 · 军用水壶洗漱后的挺拔站立",
+    "title": "号角 · 清晨营房水槽边的洗漱整备",
     "category": "私密内衣",
-    "action": "单手用粗麻毛巾擦拭湿漉漉的金发，身姿如旗杆般挺拔，白狼耳微动，眼神充满军人的坚毅与可靠",
-    "location": "罗德岛风暴突击队简易训练营房水槽旁",
+    "action": "微微俯身营房铁皮水槽前拧干粗麻洗脸布整理水壶",
+    "location": "罗德岛训练营房铁皮水槽旁",
     "timeOfDay": "清晨",
-    "lighting": "清晨破晓时凛冽清爽的白光穿透高窗，在军用白棉工字背心与迷彩短裤上切割出硬朗有力的线条",
-    "camera": "low angle, full body",
-    "mood": "军人风骨、刚毅沉着、毫不做作的帅气与绝对信任",
+    "lighting": "清晨冷白日光穿过高侧窗，与头顶昏黄防潮灯形成硬朗克制的军事质感",
+    "camera": "略高角度三分之二侧面抓拍宽幅构图，纪实浅景深",
+    "mood": "自律沉稳、清晨清冽、简洁坚毅",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
-    "description": "伦蒂尼姆战区简易营房的破晓时分。风暴突击队中队长号角（白狼）准时在晨曦中醒来。她穿着一件极简的维多利亚军用白棉工字背心与迷彩工装平角睡裤，修长结实的肩膀与锁骨在晨风中毫无避讳地展露。她单手抓着粗麻军巾擦拭微湿的金色长卷发，白色狼耳警觉地微微转动。看向推门查哨的指挥官，她立刻放下毛巾，笔直站定行了一个标准的注视礼——「指挥官，晨间整备完毕。维多利亚白狼随时可以归队出战……放心吧，只要风暴突击队还在，阵线就不会后退半步。」",
+    "description": "黎明初晓的清冷光影洒入简易训练营房，她微微俯身铁皮水槽前拧干粗麻洗脸布，整齐码放水壶与搪瓷杯。",
     "outfitId": "barracks_ribbed_set",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,23 +37,38 @@
       "resolute_soldier"
     ],
     "promptTokens": [
-      "standing",
-      "drying hair",
-      "towel",
-      "wet hair",
-      "determined",
-      "looking at viewer",
-      "barracks",
-      "sink",
-      "high window",
-      "morning",
-      "white light",
-      "low angle",
-      "full body"
+      "1girl",
+      "solo",
+      "leaning forward",
+      "looking down",
+      "wringing cloth",
+      "linen cloth",
+      "metal washbasin",
+      "metal canteen",
+      "enamel mug",
+      "soap dish",
+      "wooden hairbrush",
+      "concrete ledge",
+      "water droplets",
+      "splashes",
+      "cinderblock wall",
+      "supply crates",
+      "barracks interior",
+      "slatted window",
+      "morning light",
+      "cool daylight",
+      "warm ceiling bulb",
+      "chalk notes",
+      "disciplined mood",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Horn stands upright beside a bare washbasin inside a field barracks at dawn, wearing a regulation white ribbed cotton tank top and desert camouflage sleep shorts. Drying her damp blonde hair with a coarse military towel, she meets the viewer with clear, resolute eyes as crisp morning light cuts down from a high window.",
-    "animaCaption": "Standing straight beside the barracks washbasin in a ribbed white cotton tank top and camouflage sleep shorts, she lowers a coarse towel from her damp blonde hair to meet the viewer's gaze with soldierly composure. Crisp dawn light streams through the high window.",
+    "promptProse": "She leans slightly over a galvanized washbasin in a quiet barracks at dawn, looking down calmly while wringing water from a coarse linen cloth beside a scratched metal canteen. On the concrete ledge sit a chipped enamel mug, soap in a tin tray, and a wooden hairbrush. Subtle splashes glistening along the rim, damp spots near her feet, and chalk duty notes frame disciplined routine. Stacked olive supply crates line the dim cinderblock wall to the left, while a high slatted window pours crisp morning daylight from the right. Cool pale sunrise highlights steel edges against muted warm bulb glow as droplets drip steadily into the drain in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She leans over a galvanized washbasin in a quiet barracks at dawn, looking down while wringing a coarse linen cloth beside a metal canteen. An enamel mug, tin soap dish, and wooden hairbrush line the ledge. Water splashes, damp floor spots, and chalk wall notes show disciplined routine. Stacked supply crates anchor the cinderblock wall to the left, while a high slatted window admits dawn light on the right. Cool morning light contrasts with a dim ceiling bulb as droplets fall in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "nsfwTokens": [
       "white tank top",
       "ribbed tank top",
@@ -62,6 +77,41 @@
       "bare legs",
       "athletic wear"
     ],
-    "nsfwProse": "She wears a regulation ribbed white cotton tank top and desert camouflage stretch sleep shorts."
+    "nsfwProse": "She wears a regulation ribbed white cotton tank top and desert camouflage stretch sleep shorts.",
+    "mossCharacterBox": [
+      0.15,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "galvanized washbasin with metal canteen and enamel mug",
+        "bbox": [
+          0.54,
+          0.44,
+          0.86,
+          0.78
+        ]
+      },
+      {
+        "caption": "stacked olive supply crates beside cinderblock wall",
+        "bbox": [
+          0.22,
+          0.03,
+          0.88,
+          0.27
+        ]
+      },
+      {
+        "caption": "high slatted window pouring pale morning daylight",
+        "bbox": [
+          0.05,
+          0.72,
+          0.38,
+          0.96
+        ]
+      }
+    ]
   }
 }

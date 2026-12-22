@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "virtuosa_arknights_record_listen",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3097,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-11-06T14:56:43.165Z",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "virtuosa_arknights_record_listen",
     "characterId": "virtuosa_arknights",
     "outfitId": "vinyl_tailoring",
-    "title": "塑心 · 唱片的前奏",
+    "title": "塑心 · 唱片店试听的前奏",
     "category": "泰拉日常",
-    "description": "前奏刚响起，她便闭上眼听了一会儿。曲子结束后，她把唱片封套翻过来寻找演奏者的名字。",
-    "location": "唱片店",
-    "action": "试听一张唱片",
+    "description": "下午的复古唱片店里旋律流淌，她坐在试听台前的高脚圆凳上，轻轻扶着贴在耳畔的头戴式耳机，微微侧首望向旋转的黑胶唱盘。",
+    "location": "复古温润的午后唱片店试听台",
+    "action": "坐在高脚凳上轻扶耳机听唱片，目光安静偏向旋转中的黑胶唱盘",
     "timeOfDay": "下午",
-    "lighting": "店内暖光",
-    "camera": "中景，唱片架与耳机同框",
-    "mood": "欣赏",
+    "lighting": "店铺温暖射灯与临街橱窗午后阳光在黑胶光泽与木架间层层叠加",
+    "camera": "略微抬高的四分之三角度广角构图，唱片墙与试听台纵深丰富",
+    "mood": "惬意、沉醉、音符流淌的午后",
     "sceneTags": [
       "standing",
       "headphones",
@@ -26,31 +26,79 @@
       "warm light",
       "medium shot"
     ],
-    "promptProse": "Virtuosa stands beside a turntable listening booth in a vintage record shop, wearing cushioned leather headphones while gently holding a classical album sleeve in both hands. Rows of wooden vinyl crates and soft incandescent bulb light surround her as she tilts her head, savoring the subtle acoustic overture.",
-    "animaCaption": "With headphones resting over her ears, she closes her eyes to absorb the record's prelude, her fingertips tracing the edges of the illustrated vinyl sleeve.",
+    "promptProse": "She sits slightly turned on a cushioned stool at a narrow wooden listening counter, lightly touching the edge of retro headphones while looking down to the side at a glossy vinyl disc spinning smoothly on the turntable. A printed paper album cover leans beside a coiled black audio cord and a small brass volume dial. Stray promotional postcards, a chipped glass tumbler, and stacked plastic dividers rest along the timber surface. Floor-to-ceiling wooden record bins crowd the left aisle while bright streetfront glass catches passing shadows along the far right wall. Golden afternoon window glow mingles softly with warm shop spotlights in a slightly elevated three-quarter candid wide shot with lush depth of field.",
+    "animaCaption": "She sits on a stool at a wooden listening counter touching retro headphones, looking aside at a spinning vinyl turntable. A paper album cover, coiled audio cord, and brass dial sit close by. Stray postcards, a glass tumbler, and plastic dividers dot the wood. Tall record bins crowd the left aisle, while sunlit windows line the right. Golden afternoon window glow mixes smoothly with warm shop spotlights across spinning vinyl in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "standing",
-      "wearing headphones",
-      "over-ear headphones",
-      "holding vinyl record",
-      "vintage album sleeve",
-      "listening booth",
-      "turntable",
-      "vinyl crates",
-      "wooden shelves",
-      "record store",
-      "warm indoor lighting",
-      "eyes closed",
-      "gentle smile",
-      "medium shot"
+      "1girl",
+      "sitting on stool",
+      "looking to the side",
+      "headphones",
+      "spinning turntable",
+      "vinyl record",
+      "album cover",
+      "audio cord",
+      "brass dial",
+      "listening counter",
+      "postcards",
+      "glass tumbler",
+      "record bins",
+      "record shop",
+      "streetfront window",
+      "warm spotlights",
+      "afternoon sunlight",
+      "glossy vinyl",
+      "retro interior",
+      "cozy mood",
+      "warm wood",
+      "serene listening",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a spinning black vinyl turntable beside a leaning paper album cover",
+        "bbox": [
+          0.46,
+          0.56,
+          0.74,
+          0.82
+        ]
+      },
+      {
+        "caption": "tall wooden record bins packed with vintage vinyl covers on the left",
+        "bbox": [
+          0.08,
+          0.02,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "bright streetfront windows casting warm afternoon shadows along the wall",
+        "bbox": [
+          0.12,
+          0.76,
+          0.68,
+          0.97
+        ]
+      }
+    ]
   }
 }

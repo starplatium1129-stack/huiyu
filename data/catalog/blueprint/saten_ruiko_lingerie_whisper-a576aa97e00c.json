@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3417,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:31:32.803642+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "saten_ruiko_lingerie_whisper",
     "characterId": "saten_ruiko",
-    "title": "佐天泪子 · 夜风天台的微风掀裙",
+    "title": "佐天泪子 · 夏夜天台的凉风",
     "category": "私密内衣",
-    "action": "双手压住险些被夜风掀起的睡裙下摆，头上的白梅花发饰轻颤，迎着风回过头来爽朗大笑，眼底闪烁着夏夜特有的清透与活泼。",
-    "location": "学园都市学生宿舍屋顶平台，栏杆外是远近交错的巨大风力发电风车与璀璨灯火",
+    "action": "轻快坐在天台栏杆旁的混凝土矮墩上，双手按住随风轻扬的软毯边角，侧首望向远方旋转的巨大风车",
+    "location": "学园都市学生宿舍屋顶平台，栏杆外是远近交错的风力风车与灯火",
     "timeOfDay": "夏日微风习习的凉夜",
-    "lighting": "城市天际线的蓝白霓虹与楼顶暖黄防空灯相映，风车阴影随夜风缓缓掠过",
-    "camera": "side view, medium shot",
-    "mood": "元气无能力者少女的爽朗治愈，随性、健康而充满青春悸动",
+    "lighting": "蓝紫色夏夜与暖黄都市灯火交织，在铁丝网与天台水泥上洒下通透微光",
+    "camera": "微仰角三分之二侧面宽幅构图，远方风车与星空开阔延展",
+    "mood": "爽朗、自由、浸透着夏夜凉风与轻盈笑意的夜晚",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "学园都市学生宿舍屋顶平台，栏杆外是远近交错的巨大风力发电风车与璀璨灯火。双手压住险些被夜风掀起的睡裙下摆，头上的白梅花发饰轻颤，迎着风回过头来爽朗大笑，眼底闪烁着夏夜特有的清透与活泼。 她微微抬眸轻语——“哇啊！晚上的风好大好舒服！哈哈，初春如果在的话又要说我不知检点了呢！”",
+    "description": "夏日凉夜风车缓缓旋转，她坐在天台水泥矮墩上双手按住飘起的薄毯边角，笑着望向远方灯火。",
     "outfitId": "plum_blossom_cotton_slip",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,25 +40,39 @@
       "side_view"
     ],
     "promptTokens": [
-      "standing",
-      "holding skirt",
-      "looking back",
-      "laughing",
-      "open mouth",
-      "wind",
-      "floating hair",
       "rooftop",
-      "railing",
-      "wind turbine",
+      "summer night",
+      "perching",
+      "sitting",
+      "looking away",
+      "looking out",
+      "soft blanket",
+      "chain-link fence",
+      "wind turbines",
       "city lights",
-      "outdoors",
-      "night",
-      "side view",
-      "medium shot"
+      "soda cans",
+      "camping lantern",
+      "folded linen cloth",
+      "concrete block",
+      "conduit pipes",
+      "water tank",
+      "parapet",
+      "drifting petals",
+      "night sky",
+      "violet twilight",
+      "amber lantern glow",
+      "cool breeze",
+      "distant bokeh",
+      "slightly low angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Out on the open dormitory rooftop terrace on a breezy summer night, Ruiko wears a lightweight pure white cotton spaghetti-strap slip dress with tiny plum-blossom embroidery along its ruffled hem. Pressing both hands down to keep the billowing fabric from lifting in the warm gusts, she turns back toward the viewer with a bright, carefree laugh. Neon Academy City lights and towering spinning wind turbines glitter across the dark skyline behind the rooftop railing.",
-    "animaCaption": "Standing by the breezy dormitory rooftop railing in her white ruffled cotton slip dress, Ruiko holds down the wind-lifted hem with both hands and laughs brightly back toward the viewer. Neon city lights and distant wind turbines glow across the summer night sky.",
+    "promptProse": "She sits perched on a low concrete block beside the chain-link rooftop fence, holding down the fluttering edge of a soft blanket gazing out at wind turbines and glowing avenues. Nearby sit two cold soda cans, a warm camping lantern, and a white plum ornament on a folded linen cloth. Realistic rooftop details include painted conduit pipes running along parapet seams, faint chalk marks on weathered concrete, and stray dried petals swirling near her feet. On the left, towering white wind turbine blades cut softly across deep navy sky, while on the right rooftop water tanks overlook dazzling strings of distant district lights. Cool violet night air contrasts warm lantern glow as brisk summer breezes sweep loose wisps across the rail, framed in a slightly low three-quarter candid wide shot with soft bokeh depth of field.",
+    "animaCaption": "She perches on a concrete block beside a chain-link rooftop fence, steadying a fluttering soft blanket while looking out at distant wind turbines and city lights. Two cold soda cans, a warm camping lantern, and a folded linen cloth rest beside her. Conduit pipes, faint concrete scuffs, and drifting petals scatter near her feet. White turbines rise on the left while water tanks frame glowing avenues on the right. Warm lantern light contrasts cool night air in a slightly low candid wide shot.",
     "nsfwTokens": [
       "white nightgown",
       "cotton slip dress",
@@ -69,6 +83,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a breezy pure white cotton spaghetti-strap slip dress embroidered with tiny plum blossoms and finished with a light ruffled hem.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm glowing camping lantern beside chilled soda cans",
+        "bbox": [
+          0.6,
+          0.66,
+          0.84,
+          0.86
+        ]
+      },
+      {
+        "caption": "distant giant wind turbines rising against night sky",
+        "bbox": [
+          0.06,
+          0.04,
+          0.44,
+          0.28
+        ]
+      },
+      {
+        "caption": "chain-link rooftop fence overlooking glowing city skyline",
+        "bbox": [
+          0.22,
+          0.72,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

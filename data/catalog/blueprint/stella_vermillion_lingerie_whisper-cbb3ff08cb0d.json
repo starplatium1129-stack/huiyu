@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "stella_vermillion_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3455,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:46.154516500+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "stella_vermillion_lingerie_whisper",
     "characterId": "stella_vermillion",
-    "title": "史黛菈·法米利昂 · 皇女红莲的高贵防线",
+    "title": "合宿夜灯 · 骑士木桌旁的羞涩守夜",
     "category": "私密内衣",
-    "action": "坐在双人床边，双手拉过枕头挡在身前，酒红色的瑰丽长发如火般在肩头流转，赤红美眸怒瞪却掩不住满脸通红，胸口随急促的呼吸起伏。",
-    "location": "破军学园男女合宿宿舍卧室，桌上放着骑士资格证与火系魔剑剑鞘",
+    "action": "坐在双人床沿轻抱软枕，略微偏头望向书桌上的魔剑剑鞘与台灯",
+    "location": "合宿宿舍卧室，木桌陈列骑士资格证与魔剑剑鞘",
     "timeOfDay": "宿舍同居第一夜的熄灯时刻",
-    "lighting": "窗外微弱月光与床头暖橙色小夜灯交织，映照出少女如白玉雕琢般发烫的肌肤",
-    "camera": "front view, eye level, close-up",
-    "mood": "傲娇皇女的绝顶纯情与高贵炽热，极度羞赧却又在心底悄悄期待",
+    "lighting": "书桌微弱暖黄小夜灯与窗外冷蓝星光形成安静对比",
+    "camera": "略高机位斜侧广角构图，幽静叙事景深",
+    "mood": "青涩傲娇、带着微弱紧张感的静谧熄灯时刻",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "破军学园男女合宿宿舍卧室，桌上放着骑士资格证与火系魔剑剑鞘。坐在双人床边，双手拉过枕头挡在身前，酒红色的瑰丽长发如火般在肩头流转，赤红美眸怒瞪却掩不住满脸通红，胸口随急促的呼吸起伏。 她微微抬眸轻语——“一、一辉！为什么你睡觉不穿上衣啊！不准看过来！虽然是同居室友……但绝对不准跨过这条界线！”",
+    "description": "熄灯后的学园合宿卧室内，她坐在双人床边沿，双手轻抱松软白枕靠在身前，侧转视线望向书桌边缘安静陈列的火系魔剑剑鞘与微光台灯。",
     "outfitId": "honeymoon_sheer_camisole",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,24 +41,38 @@
     ],
     "promptTokens": [
       "sitting",
-      "on bed",
       "hugging pillow",
-      "pillow",
-      "angry",
-      "heavy blush",
-      "looking at viewer",
-      "bedroom",
-      "dormitory",
-      "night light",
-      "moonlight",
-      "night",
-      "warm lighting",
-      "front view",
-      "close-up"
+      "looking away",
+      "off-camera gaze",
+      "academy bedroom",
+      "double bed",
+      "soft pillow",
+      "study desk",
+      "sword scabbard",
+      "ornate brass",
+      "knight certificate",
+      "water glass",
+      "folded linen cloth",
+      "desk clock",
+      "bronze paperweight",
+      "wooden wardrobe",
+      "casement window",
+      "academy spires",
+      "starlight",
+      "half-drawn curtains",
+      "wool rug",
+      "wooden floorboards",
+      "warm nightlamp",
+      "cool indigo shadows",
+      "quiet midnight",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Seated on the edge of the shared dorm bed at lights-out, Stella wears a crimson silk underwire bralette embroidered with gold rose motifs and scalloped lace trim. Pulling a feather pillow hastily against her chest as a barrier, she glares straight ahead with fiery flustered indignation while her cheeks and shoulders flush deep red. Cool window moonlight mingles with the warm orange glow of a bedside nightlamp across the dorm room.",
-    "animaCaption": "Seated at the dorm bed edge in a gold-embroidered crimson silk bralette, Stella hugs a pillow tightly across her chest and glares forward with a vivid flustered blush. Warm bedside nightlamp light blends with cool moonlight in the bedroom.",
+    "promptProse": "She sits along the edge of a tidy double bed in a dim academy bedroom after lights out, holding a pillow while looking toward the desk sword scabbard. Beside the ornate crimson-and-brass scabbard lie an embossed knight certificate, a glass tumbler half filled with water, and a folded linen cloth draped over the chair back. A small desk clock ticks softly in faint amber glow, scattered notes sit clipped beneath a bronze paperweight, and a wool rug curls slightly near the bedpost. Left, a wardrobe sits in shadow; right, casement windows frame distant starlit spires. Warm tiny nightlamp rays intersect cool indigo moonlit tones across the floorboards in a slightly elevated candid wide shot with depth of field.",
+    "animaCaption": "She sits on the edge of a quiet academy bedroom bed after lights out, hugging a soft pillow while looking away toward the desk scabbard. An ornate sword scabbard, a knight certificate, and a water glass rest neatly on the dark wooden study table. A glowing desk clock sits beside pinned notes, a bronze paperweight anchors papers, and a rug corner curls gently. A wooden wardrobe rests shadowed on the left, while casement windows show distant academy spires under starlight on the right. Warm nightlamp glow meets cool indigo moonlight in a slightly elevated candid wide shot.",
     "nsfwTokens": [
       "lingerie",
       "red bra",
@@ -69,6 +83,41 @@
       "bare shoulders"
     ],
     "nsfwProse": "She wears a royal crimson silk underwire bralette intricately embroidered with fine gold rose vines and scalloped lace borders.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.87,
+      0.69
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden study desk displaying an ornate sword scabbard, knight certificate, and small lamp",
+        "bbox": [
+          0.46,
+          0.72,
+          0.86,
+          0.95
+        ]
+      },
+      {
+        "caption": "tall wooden wardrobe resting deep in cool blue shadow on the left",
+        "bbox": [
+          0.08,
+          0.04,
+          0.84,
+          0.24
+        ]
+      },
+      {
+        "caption": "casement window framing starlit distant academy spires and half-drawn drapes",
+        "bbox": [
+          0.06,
+          0.72,
+          0.42,
+          0.95
+        ]
+      }
+    ]
   }
 }

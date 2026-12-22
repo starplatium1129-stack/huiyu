@@ -1,49 +1,56 @@
 {
   "kind": "blueprint",
   "id": "shinano_knitted_loungewear_tatami_pillow_nap",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2708,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "shinano_knitted_loungewear_tatami_pillow_nap",
     "characterId": "shinano",
     "outfitId": "soft_knitted_loungewear",
-    "title": "信浓 · 和室榻榻米的落肩针织午憩",
+    "title": "信浓 · 和室榻榻米的午后暖阳小憩",
     "category": "私密温存",
-    "description": "午后阳光暖融融的和室内，信浓身着宽松柔软的浅灰落肩针织毛衣与短裙。毛衣领口微偏，露出柔嫩修长的颈项与锁骨。九条毛茸茸的白狐尾充当了最舒服的天然靠垫，她怀抱着绣花抱枕半卧在草席上，银发如丝垂散。金眸半阖半睁，带着慵懒甜美的睡意，柔声呼唤着你一同入眠。",
-    "action": "身着宽松柔软的浅灰落肩针织毛衣与短裙，毛衣领口微偏",
-    "recommendedSize": "832x1216",
-    "location": "traditional Japanese tatami room in warm sunlit afternoon",
+    "description": "阳光慵懒斜洒的午后和室内，她蜷坐着将头轻枕在松软的布艺圆枕上，蓬松狐尾安静舒展在温暖草席间，目光柔和地望向窗边摇曳的树影。",
+    "action": "慵懒蜷靠在松软的布艺软枕上，脸颊轻贴柔暖枕面，双眼微垂安静地望着草席上缓缓移动的树影阳光",
+    "recommendedSize": "1536x960",
+    "location": "温暖午后阳光铺满的传统日式和室榻榻米房间",
     "timeOfDay": "afternoon",
-    "lighting": "warm dappled afternoon sunbeams streaming through paper shoji screens",
-    "camera": "medium shot, slightly high-angle three-quarter view over the sunlit afternoon tatami",
-    "mood": "宁静与神圣",
-    "promptProse": "Captured from a tranquil slightly high three-quarter perspective overlooking a sunlit tatami room in the afternoon, Shinano reclines amidst a plush cushion of her nine white fox tails in a slipping off-shoulder grey knit sweater, hugging a pillow with drowsy, affectionate eyes.",
+    "lighting": "明媚柔和的午后金光铺满大半草席，微尘在暖色光柱中悠然漂浮",
+    "camera": "略高角度的四分之三斜侧广角抓拍，利用前景低矮木几营造安逸舒缓的日常纵深",
+    "mood": "暖融融、慵懒、适合午后打盹的安心惬意",
+    "promptProse": "She lounges curled on her side across a sunlit tatami floor with her cheek resting snugly against a plump linen floor pillow, curling plush fluffy white tails loosely around her while gazing sleepily toward shifting leaf shadows on the window. On the low pale cedar table nearby sit a small ceramic teapot, two matching teacups, and a small dish holding sweet wagashi confections. Nearby sit a folded soft blanket, a half-closed paper fan, and a brass wind chime. To the left, bright open shoji doors admit warm afternoon sun across a wooden engawa hallway, while calm shadowed alcove shelves with flower vases balance the right background. Golden afternoon light wraps the room in gentle warmth as faint dust drifts lazily upward, captured in a slightly elevated three-quarter candid wide shot with soft dreamy depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "fox ears",
-      "multiple tails",
-      "nine tails",
-      "sweater",
-      "off-shoulder sweater",
-      "bare shoulders",
-      "collarbone",
-      "reclining",
-      "tatami",
-      "pillow",
-      "sunlight",
-      "afternoon",
-      "blush",
-      "gentle smile",
-      "looking at viewer",
-      "slightly high angle",
+      "lounging on tatami",
+      "resting cheek on pillow",
+      "looking to the side",
+      "off-camera gaze",
+      "plush white fox tails",
+      "plump linen pillow",
+      "soft folded blanket",
+      "sunlit tatami mats",
+      "low cedar table",
+      "ceramic teapot",
+      "matching teacups",
+      "wagashi confections",
+      "half-closed paper fan",
+      "brass wind chime",
+      "open shoji doors",
+      "wooden engawa veranda",
+      "shifting leaf shadows",
+      "shadowed alcove shelves",
+      "ceramic flower vase",
+      "warm golden afternoon",
+      "floating dust motes",
+      "cozy serene atmosphere",
+      "slightly elevated angle",
       "three-quarter view",
-      "medium shot"
+      "candid wide shot",
+      "depth of field",
+      "peaceful afternoon nap"
     ],
     "negativeTokens": [],
-    "animaCaption": "Framed from a warm slightly high three-quarter angle across the sunlit afternoon tatami, Shinano reclines in an off-shoulder grey knit sweater cushioned by her nine fluffy white fox tails. Hugging a soft pillow with a faint blush, she offers a sleepy, gentle smile.",
+    "animaCaption": "She lounges curled on a sunlit tatami floor, resting her cheek on a plump linen pillow while looking sleepily toward window leaf shadows. A cedar table holds a ceramic teapot, two teacups, and a dish of sweet confections. A soft folded blanket, half-closed paper fan, and dangling brass wind chime dot the warm corner. Open shoji doors pour sunlight from the left veranda, while shadowed alcove shelves and flower vases sit in the right background. Warm golden light bathes dust motes drifting softly in stillness, framed in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -58,6 +65,41 @@
       "sunlight",
       "high_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.12,
+      0.24,
+      0.87,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "low cedar table with ceramic teapot and sweet dish",
+        "bbox": [
+          0.6,
+          0.66,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "open shoji doors flooding warm afternoon sunlight",
+        "bbox": [
+          0.06,
+          0.02,
+          0.78,
+          0.22
+        ]
+      },
+      {
+        "caption": "ceramic flower vase resting inside shadowed alcove",
+        "bbox": [
+          0.28,
+          0.74,
+          0.62,
+          0.9
+        ]
+      }
     ]
   }
 }

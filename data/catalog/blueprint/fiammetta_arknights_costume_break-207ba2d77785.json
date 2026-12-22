@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "fiammetta_arknights_costume_break",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2979,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "fiammetta_arknights_costume_break",
     "characterId": "fiammetta_arknights",
     "outfitId": "divine_oath",
-    "title": "菲亚梅塔 · 演出间隙",
+    "title": "菲亚梅塔 · 后台小憩",
     "category": "泰拉日常",
-    "description": "演出间隙，她对着镜子把披风搭好。有人又提起角色的夸张称号，她抬眼瞪了一下，自己也忍不住笑了。",
-    "location": "小剧场后台",
-    "action": "整理红色披风",
+    "description": "傍晚小剧场后台安静下来，她坐在木质折叠凳上微侧身靠着化妆台边缘，低头理顺手边叠好的深红织物与节目册。",
+    "location": "灯泡微亮的小剧场后台与木框化妆镜前",
+    "action": "坐在后台矮凳上，一手轻托下巴，另一手整理台边叠好的深红布料与折角节目单",
     "timeOfDay": "傍晚",
-    "lighting": "后台镜灯",
-    "camera": "中景，披风与镜子同框",
-    "mood": "无奈",
+    "lighting": "化妆镜环绕暖黄灯泡映亮桌面，身后帘幕退入冷青暮影",
+    "camera": "略低斜三分之二广角构图，带后台道具纵深",
+    "mood": "松弛、微倦却依旧认真规整的演出间隙",
     "sceneTags": [
       "standing",
       "adjusting cape",
@@ -25,29 +25,79 @@
       "vanity lights",
       "medium shot"
     ],
-    "promptProse": "Inside a backstage dressing room, Fiammetta stands before a vanity mirror surrounded by bright marquee bulbs, adjusting the folds of her vibrant red performance cape with an amused smile. Costume racks laden with theater attire, stage props, and script pages on the table frame her reflection in the glass.",
-    "animaCaption": "Standing before a brightly lit backstage vanity mirror, she straightens the folds of her red cape with an amused smile. Marquee bulbs frame her reflection amid racks of stage costumes and scattered script pages.",
+    "promptProse": "She sits sideways on a padded backstage stool beside a lighted vanity table, smoothing a folded square of crimson fabric while looking down toward a creased paper program. Crowding the wooden tabletop are round mirror bulbs, wooden hairbrushes, and a steaming ceramic teacup with a brass coaster. Loose coiled cables, scattered bobby pins, and taped stage cue sheets clutter the corners near her elbow. Heavy velvet curtain wings hang down the left wall, stacked wooden prop crates fill the right, and a dimly lit hallway doorway opens far behind her. Warm tungsten bulb glow contrasts softly with cool blue corridor shadow as dust settles in a gently angled candid wide shot.",
+    "animaCaption": "She sits sideways on a backstage stool by a lighted vanity, smoothing folded crimson fabric while looking down at a paper program. Glowing round bulbs, wooden brushes, and a steaming teacup crowd the narrow table surface. Coiled cables, stray pins, and taped cue sheets scatter around the wooden edges. Velvet curtains drape the left wall, prop crates stack on the right, and a dim doorway opens behind. Warm bulb light meets cool shadow in a gently angled three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "backstage dressing room",
-      "vanity mirror",
-      "mirror reflection",
-      "adjusting red cape",
-      "costume racks",
-      "stage props",
-      "amused smile",
-      "warm vanity lighting",
-      "bulb light",
+      "sitting on stool",
+      "looking down",
+      "off-camera gaze",
+      "vanity table",
+      "mirror bulbs",
+      "crimson fabric",
+      "paper program",
+      "wooden brushes",
+      "ceramic teacup",
+      "brass coaster",
+      "coiled cables",
+      "cue sheets",
+      "velvet curtains",
+      "prop crates",
+      "backstage room",
+      "dim doorway",
+      "rising steam",
+      "tungsten glow",
+      "cool blue shadow",
+      "warm cool contrast",
+      "theater interior",
+      "wooden floor",
+      "quiet break",
+      "slightly angled view",
       "three-quarter view",
-      "medium shot"
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "bulb-framed backstage vanity mirror",
+        "bbox": [
+          0.14,
+          0.06,
+          0.6,
+          0.31
+        ]
+      },
+      {
+        "caption": "folded crimson cloth and teacup on table",
+        "bbox": [
+          0.58,
+          0.14,
+          0.82,
+          0.34
+        ]
+      },
+      {
+        "caption": "stacked wooden theater prop crates",
+        "bbox": [
+          0.22,
+          0.72,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

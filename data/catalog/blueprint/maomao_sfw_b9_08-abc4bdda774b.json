@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "maomao_sfw_b9_08",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1719,
   "createdAt": "2026-10-26T09:10:15.020Z",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "maomao_sfw_b9_08",
-    "title": "猫猫 · 园游会的惊艳盛装",
+    "title": "猫猫 · 宫廷园游会的回廊赏灯",
     "category": "节日盛宴",
     "characterId": "maomao",
     "outfitId": "sfw_garden_party",
-    "description": "宫廷园游会灯火阑珊的楼阁间，猫猫褪去假雀斑，薄施粉黛，额点朱砂。身着华丽刺绣宽袖汉服，绿发挽成垂云髻，金步摇流苏随步微晃，在宫灯暖光下回眸浅笑。",
-    "location": "宫廷园游会楼阁与长廊",
-    "action": "身着华丽汉服漫步于宫廷园游会长廊，回眸轻扶金步摇，神情端庄从容",
+    "description": "黄昏入夜的宫廷园游会华灯初上，朱漆长廊倒映在静谧的莲花池水中。她轻倚在木雕美人靠上，手指轻触身旁灯柱，侧目静望水面上摇曳的暖色灯影。",
+    "location": "imperial garden banquet pavilion and vermilion corridor at dusk",
+    "action": "轻倚在宫廷园游会朱漆长廊美人靠上，手扶栏杆侧目望向池塘水面上摇曳的灯影。",
     "timeOfDay": "黄昏/入夜",
-    "lighting": "warm_lantern_light",
-    "camera": "medium shot",
-    "mood": "端庄惊艳",
+    "lighting": "twilight sapphire sky contrasted with luminous warm amber glow from painted palace silk lanterns reflected on dark lotus pond water",
+    "camera": "slightly elevated diagonal wide shot along the receding vermilion gallery toward the lit pavilion，宽画幅",
+    "mood": "tranquil, festive, poetic evening twilight",
     "sceneTags": [
       "imperial_palace",
       "garden_party",
@@ -32,25 +32,35 @@
       "warm_lighting",
       "medium_shot"
     ],
-    "promptProse": "Maomao walks along the palace garden corridor at dusk in an embroidered silk hanfu with wide sleeves. She turns her head back toward the viewer with a quiet smile, resting her fingertips against a golden tassel hairpin in her ornate green bun. Her clear skin is accented with a red forehead mark, blush, and crimson lipstick. Warm lantern light illuminates her face and the pavilion corridor behind her.",
+    "promptProse": "She leans her forearm gently along a curved vermilion balustrade, resting her other hand against the painted timber while gazing sideways over lantern reflections on the dark lotus pond. Positioned on the lacquered ledge are a celadon wine flask, a tiny porcelain cup, and a folded painted silk fan beside a peony petal. Quiet evening remnants linger along the boards, including a fallen gold-leaf blossom, fine dew on the rail edge, and two scattered lotus petals near the pillar base. To the left crimson columns and hexagonal silk lanterns lead toward an illuminated pavilion, to the right floating water lanterns dot the glassy pond, and weeping willows silhouette dusk hills in the background. Warm amber lantern light shimmers over midnight blue water as floating candles drift in a slightly elevated diagonal wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "imperial palace corridor",
-      "garden pavilion",
-      "walking",
-      "looking back",
-      "looking at viewer",
-      "touching golden hairpin",
-      "poised gentle smile",
-      "red forehead mark",
-      "wide hanfu sleeves",
-      "dusk",
-      "hanging palace lanterns",
-      "warm lantern light",
-      "soft twilight shadows",
-      "medium shot",
-      "three-quarter view",
+      "leaning on balustrade",
+      "arm resting on rail",
+      "looking over water",
+      "off-camera gaze",
+      "vermilion balustrade",
+      "lacquered gallery",
+      "hanging silk lanterns",
+      "floating water lanterns",
+      "lotus pond",
+      "lotus leaves",
+      "celadon wine flask",
+      "porcelain cup",
+      "folded silk fan",
+      "fallen lotus petals",
+      "evening dew",
+      "crimson pillars",
+      "tiered pavilion",
+      "weeping willow",
+      "dusk hills",
+      "sapphire twilight sky",
+      "warm amber glow",
+      "water reflections",
+      "drifting candles",
+      "imperial garden",
+      "slightly elevated angle",
+      "diagonal framing",
+      "wide shot",
       "depth of field"
     ],
     "negativeTokens": [
@@ -63,7 +73,7 @@
       "underwear",
       "see-through"
     ],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -72,6 +82,41 @@
       "iconic",
       "event"
     ],
-    "animaCaption": "In a three-quarter medium shot along a lantern-lit palace garden corridor at dusk, she walks looking back with a poised smile while touching her golden tassel hairpin in warm lantern glow."
+    "animaCaption": "She leans casually against a curved vermilion balustrade along an imperial garden corridor, looking sideways across the dark lotus pond glowing with lantern reflections. A celadon wine flask, a tiny porcelain cup, and a folded silk fan rest beside her on the rail. Scattered lotus petals, fine evening dew, and a stray gold-leaf flake soften the polished gallery. Crimson pillars and hanging silk lanterns recede toward a glowing pavilion on the left, floating pond lanterns sparkle on the right, and weeping willows silhouette dusk hills behind. Warm amber lantern glow meets deep sapphire twilight in a slightly elevated wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "celadon wine flask and folded silk fan on vermilion railing",
+        "bbox": [
+          0.56,
+          0.52,
+          0.86,
+          0.78
+        ]
+      },
+      {
+        "caption": "hanging hexagonal silk lanterns recessed along crimson gallery",
+        "bbox": [
+          0.04,
+          0.02,
+          0.56,
+          0.26
+        ]
+      },
+      {
+        "caption": "dark lotus pond rippling with glowing floating water lanterns",
+        "bbox": [
+          0.36,
+          0.66,
+          0.9,
+          0.98
+        ]
+      }
+    ]
   }
 }

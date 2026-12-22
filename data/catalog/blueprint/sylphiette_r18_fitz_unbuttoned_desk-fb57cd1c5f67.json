@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_r18_fitz_unbuttoned_desk",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 468,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "半解白色执事衬衫坐在书桌沿，墨镜滑落鼻梁",
+    "action": "侧坐在书桌沿，轻扶滑落鼻梁的墨镜，低头望向羊皮手稿与油灯",
     "adult": true,
     "adultArtistHint": "@rella",
     "adultEligibility": "adult",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "medium shot, side view",
+    "camera": "略高机位斜侧广角构图，古典学院景深",
     "category": "私密写真",
     "characterId": "sylphiette",
-    "description": "魔法大学空无一人的书房里，希露菲半解开白色的执事衬衫坐在厚重的书桌边缘，平日遮掩身份的墨镜滑落至鼻梁。她胸前雪白的风光因剧烈的喘息而起伏——「在这里被别人撞见的话……菲兹学长的身份就彻底暴露了……鲁迪，快抱紧我……」",
+    "description": "深夜幽静的古典宅邸书房内，她侧坐在宽大橡木书桌边缘，鼻梁上的细框墨镜微微滑落，视线低垂望向桌面上摊开的羊皮手稿与暖光油灯。",
     "id": "sylphiette_r18_fitz_unbuttoned_desk",
     "kreaStyleHint": "",
-    "lighting": "desk_lamp_light",
-    "location": "宅邸书房宽大书桌",
-    "mood": "柔媚诱人",
+    "lighting": "黄铜桌灯散发暖黄光圈，满墙书架沉入安静阴影",
+    "location": "深夜宅邸书房宽大橡木书桌旁",
+    "mood": "文静含蓄、带着墨香与烛灯余温的深夜书房",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -29,23 +29,39 @@
       "parted lips"
     ],
     "outfitId": "silent_fitz_uniform",
-    "promptProse": "Sylphiette sits on the heavy desk’s edge, white shirt partly unbuttoned and sunglasses low on her nose, looking toward the viewer in lamplight.",
+    "promptProse": "She sits sideways along the polished edge of a broad oak study desk late at night, nudging dark-tinted glasses gently down her nose while looking down toward an open parchment manuscript bathed in warm lamplight. Nearby on the cluttered desktop sit a glowing brass oil lamp, a glass inkwell with a white feather quill, and a folded linen cloth under a teacup. Wax seals lie scattered beside rolled scrolls, faint ink smudges mark the leather blotter, and a tall leather-bound tome stays propped open by a small wooden weight. Left, tall bookshelves recede into shadow; right, leaded windows spill moonlight across the rug. Rich golden lamp pools contrast crisply with muted indigo night hues as fine dust sparkles in a slightly elevated candid wide shot with depth of field.",
     "promptTokens": [
-      "sitting",
-      "desk",
-      "white shirt",
-      "white shorts",
-      "sunglasses",
-      "looking at viewer",
-      "study room",
-      "indoors",
-      "night",
-      "desk lamp",
-      "warm lighting",
-      "medium shot",
-      "from side"
+      "sitting sideways",
+      "perching on desk",
+      "looking down",
+      "off-camera gaze",
+      "oak study desk",
+      "dark-tinted glasses",
+      "parchment manuscript",
+      "brass oil lamp",
+      "glass inkwell",
+      "feather quill",
+      "folded linen cloth",
+      "ceramic teacup",
+      "wax seals",
+      "rolled scrolls",
+      "leather blotter",
+      "leather-bound tome",
+      "wooden bookshelves",
+      "antique books",
+      "leaded-glass window",
+      "patterned rug",
+      "warm golden light",
+      "cool indigo moonlight",
+      "dust motes",
+      "classical study",
+      "midnight quiet",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "study_room",
@@ -58,7 +74,42 @@
       "sunglasses"
     ],
     "timeOfDay": "night",
-    "title": "希露菲叶特 · 书房课桌·半解执事衬衫与私密暴露",
-    "animaCaption": "Perched on the study desk under a warm lamp, she lets her unbuttoned white shirt fall open to bare her breasts as her sunglasses slip down her nose. Flushed and breathless, she looks up at you through parted lips."
+    "title": "书房夜灯 · 宽大木桌沿的静谧小憩",
+    "animaCaption": "She sits sideways on a broad oak study desk at night, looking down toward an open parchment manuscript as tinted glasses slip softly lower. A glowing brass oil lamp, an inkwell with a feather quill, and a folded linen cloth beside a teacup clutter the surface. Wax seals lie near rolled scrolls, ink specks mark the blotter, and a leather tome rests open under a weight. Tall wooden bookshelves fade into left shadows, while leaded-glass windows let cool moonlight cross the right rug. Golden lamp light contrasts with indigo night shadows in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.87,
+      0.69
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing brass oil lamp beside a glass inkwell, feather quill, and open parchment",
+        "bbox": [
+          0.46,
+          0.72,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "floor-to-ceiling antique wooden bookshelves receding deep into warm brown shadows",
+        "bbox": [
+          0.05,
+          0.04,
+          0.84,
+          0.24
+        ]
+      },
+      {
+        "caption": "tall leaded-glass window admitting cool silver moonlight across the far corner",
+        "bbox": [
+          0.06,
+          0.72,
+          0.42,
+          0.95
+        ]
+      }
+    ]
   }
 }

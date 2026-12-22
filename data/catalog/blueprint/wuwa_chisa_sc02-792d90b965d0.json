@@ -1,58 +1,67 @@
 {
   "kind": "blueprint",
   "id": "wuwa_chisa_sc02",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3902,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "坐于长木桌前手持红笔记录手账，抬头恬静微笑",
+    "action": "坐于长木桌前手持红笔认真记录手账，低头专注思索",
     "adult": false,
-    "animaCaption": "Seated at a long wooden table inside a sunlit academy library with an open notebook and fountain pen, she looks up from her notes with a calm, polite smile.",
-    "camera": "中景，平视，书架与翻开的笔记本前景",
+    "animaCaption": "She sits at a broad oak library table holding a slender red pen, looking down attentively as she writes in an open notebook. Stacked thick reference books, a brass study lamp, and a glass tumbler of water sit neatly nearby. Sticky page flags, a clear ruler, and a capped highlighter scatter loosely beside the notebook. Multi-tier bookshelves line the left background, while a soaring glass dome brightens the upper right sky. Clean morning skylight contrasts gently with soft warm timber shadows in a slightly elevated three-quarter candid wide shot.",
+    "camera": "略高角度斜侧宽景，书架与穹顶钢构纵深",
     "category": "索拉里斯日常",
     "characterId": "chisa_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "阳光透过拱形玻璃穹顶洒进星炬学院资料图书馆，千咲身着红黑菱格针织背心学院装，坐在长木桌前用红笔整理观测手账。",
+    "description": "明亮通透的玻璃穹顶图书馆里，她坐在长木桌前手持红笔认真记录手账，低头专注思索着纸页上的频率曲线。",
     "id": "wuwa_chisa_sc02",
-    "lighting": "玻璃穹顶洒下的明亮晨光与桌案黄铜台灯",
-    "location": "星炬学院玻璃穹顶图书馆",
+    "lighting": "高挑穹顶透入柔和均匀的上午天光，桌面与书页泛出清新明亮质感",
+    "location": "玻璃穹顶图书馆",
     "mature": false,
-    "mood": "知性专注",
+    "mood": "专注、明净、知性",
     "negativeTokens": [
       "messy room"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "library_argyle_vest_uniform",
-    "promptProse": "At a polished wooden study table in Startorch Academy's library, Chisa wears a crimson-and-black argyle knit vest over her ribboned blouse, pausing with a pen over her handwritten observation notebook.",
+    "promptProse": "She sits leaning slightly forward at a broad pale-oak reading table gripping a slender red pen, looking down intently while annotating an open grid notebook. Three stacked thick reference volumes, a brushed brass desk lamp, and a small glass tumbler of water sit neatly spaced across the sunlit tabletop. Colorful paper page tabs, a small plastic ruler, and a capped black highlighter clutter the wooden margin near her forearm. Multi-tiered glass-and-steel book balconies rise along the left background wall, while a curved glazed dome lets bright morning sky pour across the right side. Crisp cool skylight balances warm oak wood shadows as faint dust floats above the open pages in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "long hair",
-      "blunt bangs",
-      "red hair ribbon",
-      "white shirt",
-      "red ribbon",
-      "knit vest",
-      "argyle",
-      "plaid skirt",
-      "pleated skirt",
-      "sitting",
-      "wooden library table",
-      "holding pen",
-      "open notebook",
-      "stacked books",
-      "gentle smile",
-      "looking at viewer",
-      "library",
-      "bookshelves",
-      "morning",
-      "window light",
-      "medium shot"
+      "sitting at library table",
+      "writing with red pen",
+      "looking down",
+      "off-camera gaze",
+      "photo background",
+      "glass dome library",
+      "oak reading table",
+      "open grid notebook",
+      "stacked reference books",
+      "brass desk lamp",
+      "water tumbler",
+      "paper page tabs",
+      "plastic ruler",
+      "black highlighter",
+      "tiered bookshelves",
+      "curved glazed dome",
+      "morning skylight",
+      "steel rafters",
+      "warm wood tones",
+      "focused study",
+      "floating dust motes",
+      "airy interior",
+      "academic calm",
+      "clean reflections",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "soft natural contrast",
+      "realistic architecture"
     ],
-    "recommendedSize": "1344x768",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",
@@ -67,6 +76,41 @@
       "medium shot"
     ],
     "timeOfDay": "上午",
-    "title": "千咲 · 玻璃穹顶资料图书馆翻阅频率笔记"
+    "title": "千咲 · 玻璃穹顶资料图书馆的频率笔记",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "stacked reference volumes beside brass lamp on oak table",
+        "bbox": [
+          0.56,
+          0.04,
+          0.92,
+          0.28
+        ]
+      },
+      {
+        "caption": "soaring curved glass dome skylight above steel rafters",
+        "bbox": [
+          0.04,
+          0.69,
+          0.42,
+          0.97
+        ]
+      },
+      {
+        "caption": "multi-tier oak bookshelf balcony filling left background",
+        "bbox": [
+          0.06,
+          0.02,
+          0.54,
+          0.27
+        ]
+      }
+    ]
   }
 }

@@ -1,46 +1,95 @@
 {
   "kind": "blueprint",
   "id": "nakano_ichika_intimate_morning_sunlight",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1956,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "nakano_ichika_intimate_morning_sunlight",
-    "title": "中野一花 · 晨曦微光中的初醒凝视",
+    "title": "中野一花 · 晨曦微光中的慵懒初醒",
     "outfitId": "silky_negligee",
     "category": "私密温存",
-    "description": "清晨柔和阳光洒在凌乱的白色床单上，一花初醒慵懒地侧躺在软枕边，双臂轻展伸着懒腰，嘴角挂着无防备的甜蜜浅笑。",
-    "recommendedSize": "832x1216",
+    "description": "晨光洒满的温馨卧室内，她慵懒地侧躺在蓬松白色软枕边，轻揉睡眼望向窗外初升的金色晨曦。",
+    "recommendedSize": "1536x960",
     "location": "cozy sunlit bedroom",
-    "action": "清晨柔和阳光洒在凌乱的白色床单上，一花初醒慵懒地侧躺在软枕边，双臂轻展伸着懒腰",
+    "action": "慵懒侧躺在晨光洒满的白色软枕边，轻揉睡眼望向窗外晨曦",
     "timeOfDay": "morning",
-    "lighting": "soft golden morning sunlight filtering through sheer curtains",
-    "camera": "close-up",
-    "mood": "温存与治愈",
-    "promptProse": "Lying lazily in a soft white bed bathed in gentle morning sunshine, Nakano Ichika slowly wakes up in her pink silk negligee. Her messy pink hair frames her face as she rubs her sleepy eyes and smiles warmly up at the viewer.",
+    "lighting": "清透柔和的晨曦透过薄纱窗帘铺洒整张大床，将空气中的细小微尘照得通透发光",
+    "camera": "low-angle side-three-quarter wide shot, creamy bright highlights, depth of field",
+    "mood": "慵懒、温存、充满成熟柔美的晨间静谧感",
+    "promptProse": "She reclines languidly on her side across plush white pillows on a sunlit bed, rubbing one eye drowsily while gazing out sideways toward the glowing morning window. A lightweight cotton blanket folds loosely over the mattress beside a ceramic mug resting on a small round birch nightstand. An open magazine, a pair of delicate reading glasses, and a tangled charging wire lie casually near the bedside lamp base. Bright sheer linen curtains sweep down the left wall, a warm framed botanical sketch hangs on the right, and softly lit cream bedroom walls recede calmly into the peaceful background. Clear pale-gold sunrise light melts softly into cool airy blue shadows while sheer curtains shift gently in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "lying on side",
-      "stretching",
-      "sleepy smile",
-      "blush",
-      "looking at viewer",
-      "bed",
-      "white sheets",
-      "pillow",
-      "bedroom",
-      "morning",
-      "morning light",
-      "window light",
-      "sunbeams",
-      "slightly high angle",
-      "close-up"
+      "reclining on side",
+      "rubbing sleepy eye",
+      "looking toward window",
+      "off-camera gaze",
+      "drowsy expression",
+      "plush white pillows",
+      "soft cotton blanket",
+      "birch wood nightstand",
+      "ceramic coffee mug",
+      "open magazine",
+      "reading glasses",
+      "bedside lamp",
+      "charging wire",
+      "sheer linen curtains",
+      "botanical wall print",
+      "cream plaster walls",
+      "morning sunrise light",
+      "pale-gold highlights",
+      "cool airy shadows",
+      "gentle curtain motion",
+      "peaceful bedroom",
+      "warm minimalist decor",
+      "soft bright bokeh",
+      "natural daylight",
+      "low-angle view",
+      "three-quarter angle",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Curled on her side amid rumpled white sheets and soft pillows, she stretches both arms lazily with an unguarded, sleepy smile. Golden morning sunlight filters through sheer curtains across her bare shoulders.",
+    "animaCaption": "She lies comfortably on her side among fluffy white pillows, rubbing one sleepy eye while looking sideways toward bright morning light at the window. A soft cotton blanket gathers naturally across the bed near a birch nightstand holding a ceramic mug. An open magazine, thin reading glasses, and a charging cable add realistic morning ease beside the bedside lamp. Sheer white curtains frame the bright left window, a botanical print hangs on the right, and quiet cream walls close the airy background. Soft pale-gold sunlight meets cool delicate shadows as curtains stir gently in a low-angle three-quarter wide shot.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "characterId": "nakano_ichika"
+    "characterId": "nakano_ichika",
+    "mossCharacterBox": [
+      0.22,
+      0.22,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "birch wood nightstand holding ceramic mug and lamp",
+        "bbox": [
+          0.4,
+          0.72,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "bright sheer linen curtains blowing softly on the left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.68,
+          0.22
+        ]
+      },
+      {
+        "caption": "framed botanical print mounted on the cream wall",
+        "bbox": [
+          0.1,
+          0.74,
+          0.36,
+          0.94
+        ]
+      }
+    ]
   }
 }

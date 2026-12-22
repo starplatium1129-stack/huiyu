@@ -1,45 +1,59 @@
 {
   "kind": "blueprint",
   "id": "momo_deviluke_formal_palace_gown",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1246,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:48:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
-    "action": "手执香槟杯倚在观景玻璃前侧身而立，抹胸礼裙展露丰满曲线，爱心尾巴优雅卷曲",
-    "camera": "three-quarter cowboy shot beside panoramic starship observation dome framing nebula and champagne glass",
+    "action": "斜倚星舰全景大厅酒桌轻晃香槟杯仰望星云",
+    "camera": "略低仰角广角抓拍，突出宏大透明穹顶与星海纵深，横图构图",
     "category": "星际盛装",
     "characterId": "momo_velia_deviluke",
     "coverageTags": [
       "formal"
     ],
-    "description": "星光璀璨的戴比路克皇家飞舰顶层全景星空大厅内，浩瀚的星云在透明穹顶外缓慢旋转。梦梦身着戴比路克王女浅紫抹胸鸡尾酒礼裙，深V领口与分层荷叶边相得益彰。她单手托着高脚香槟杯，黑色的爱心恶魔尾巴在裙边优雅地蜷成一个可爱的弧度，在星海的见证下展露出兼具王族高贵与小恶魔娇媚的倾城之姿。",
+    "description": "皇家星际飞舰的全景透明观景大厅内，她斜倚在低矮酒桌旁轻晃香槟高脚杯，目光投向穹顶外绚烂的星云。",
     "id": "momo_deviluke_formal_palace_gown",
-    "lighting": "全景星海透入的幽紫浩瀚天光与大厅香槟色水晶吊灯暖光",
+    "lighting": "外太空蓝紫星云微光与厅内鎏金吊灯暖辉交织出华丽对比",
     "location": "皇家星际飞舰全景透明观景大厅",
-    "mood": "高贵迷离",
+    "mood": "华美梦幻，悠然惬意的星际晚宴",
     "negativeTokens": [],
     "outfitId": "deviluke_dress",
-    "promptProse": "Framed in a glamorous three-quarter cowboy shot beside the panoramic glass dome of a royal starship hall, Momo stands gracefully holding a tall champagne flute while her heart-tipped tail curls playfully at her side, gazing toward the viewer with regal poise and charm. Deep violet nebula light from the starry expanse meets warm champagne highlights from the crystal chandeliers.",
+    "promptProse": "She leans elegantly against the curved edge of a gold-trimmed lounge table beneath the panoramic starship dome, looking up toward the swirling nebula outside while gently swirling a tall champagne flute. A crystal decanter, a tiered silver tray of petite macarons, and a small holographic invitation card rest on the polished obsidian tabletop. A discarded velvet ribbon menu, sparkling condensation rings, and a stray glass stirrer sit near her feet on the reflective marble floor. Sweeping brass observatory ribs curve upward to the left, while vast crimson and violet nebulae stretch endlessly across the right glass dome. Cool cosmic starlight clashes with warm golden hall sconces as tiny champagne bubbles shimmer upward in a low-angle three-quarter wide shot with depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "leaning",
+      "lounge table",
+      "looking up",
+      "composed smile",
+      "holding champagne flute",
       "starship interior",
-      "panoramic window",
-      "space nebula",
-      "standing",
-      "turning slightly",
-      "holding champagne glass",
-      "demon tail",
-      "looking at viewer",
-      "confident playful smile",
+      "panoramic dome",
+      "nebula",
+      "outer space",
+      "stars",
+      "crystal decanter",
+      "macaron tray",
+      "holographic card",
+      "obsidian table",
+      "brass ribs",
+      "marble floor",
+      "golden sconces",
+      "violet glow",
+      "blue starlight",
+      "luxury hall",
+      "bubbles",
       "night",
-      "crystal chandelier",
-      "violet nebula light",
-      "warm champagne highlights",
-      "cowboy shot",
+      "cosmic view",
+      "low-angle wide shot",
       "three-quarter view",
-      "depth of field"
+      "depth of field",
+      "sci-fi palace",
+      "cinematic lighting"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "starship",
       "cockpit",
@@ -51,7 +65,42 @@
       "cleavage"
     ],
     "timeOfDay": "夜晚",
-    "title": "梦梦 · 戴比路克星际晚宴的王女风范",
-    "animaCaption": "In a three-quarter cowboy shot beside a panoramic starship dome, she stands holding a champagne glass with a poised playful smile as violet nebula light meets warm crystal chandelier glow."
+    "title": "梦梦 · 星际舰厅全景穹顶的观景品酒",
+    "animaCaption": "Leaning against a gold-trimmed lounge table under the starship dome, she gazes upward at nebulae while swirling a champagne flute. A crystal decanter, a silver macaron tray, and a holographic invitation rest on the obsidian surface. A menu ribbon, moisture rings, and a glass stirrer lie near her feet on reflective marble. Brass observatory ribs arch up the left, while swirling violet nebulae fill the right glass dome. Cool starlight contrasts against warm golden sconces as bubbles rise in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "crystal decanter and silver macaron tray on obsidian table",
+        "bbox": [
+          0.54,
+          0.06,
+          0.82,
+          0.3
+        ]
+      },
+      {
+        "caption": "panoramic glass dome framing glowing violet nebulae",
+        "bbox": [
+          0.05,
+          0.64,
+          0.62,
+          0.98
+        ]
+      },
+      {
+        "caption": "sweeping brass structural arch ribs",
+        "bbox": [
+          0.03,
+          0.01,
+          0.5,
+          0.22
+        ]
+      }
+    ]
   }
 }

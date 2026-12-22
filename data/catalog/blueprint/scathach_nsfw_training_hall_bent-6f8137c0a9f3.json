@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "scathach_nsfw_training_hall_bent",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 249,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "scathach_nsfw_training_hall_bent",
-    "title": "斯卡哈 · 静谧道场的战后休憩",
+    "title": "斯卡哈 · 幽暗地下道场的战后休憩",
     "category": "单人成人",
     "characterId": "scathach_fate",
-    "description": "酣畅淋漓的特训结束后，深夜的道场归于沉寂，火盆炭火静静跳动。斯卡哈手持朱红魔枪倚立在一根古朴的木桩旁，身着标志性的深紫色贴身战衣，银色护甲与曼妙起伏的紧致线条在火光下分外夺目。颈项与锁骨上沁着剧烈交手留下的晶莹汗珠，猩红双眸透着对弟子武艺精进的由衷赞许，以及战士独有的高傲与无双魅力——「今宵的武艺切磋令人愉悦。但若想真正跟上影之国女王的步伐，明早可不准迟到。」",
-    "location": "影之国地下道场",
-    "action": "手持魔枪挺立倚靠于道场木柱旁，正对前方，神态高傲而赞许地凝视观众",
+    "description": "课后寂静的影之国地下道场内，她斜倚坐在粗糙的木柱基座旁，手边靠放着赤红魔枪，微偏过头静静望向空旷训练场尽头跳跃的火把余烬。",
+    "location": "影之国幽暗辽阔的古老地下木石道场",
+    "action": "安静斜倚在粗大木柱旁坐憩，一手轻扶靠置身侧的枪杆，目光沉静地望向道场远方渐弱的火把光影",
     "timeOfDay": "课后深夜",
-    "lighting": "道场火盆跳跃的橙红烈焰与阴影对比",
-    "camera": "from front, facing viewer, standing, eye level medium shot",
-    "mood": "武艺巅峰者的从容、战意余温与女王威严",
+    "lighting": "墙壁高处的铁制火盆散发浓烈橘红火光，在满地木屑与幽暗石柱间拉开极富张力的光影纵深",
+    "camera": "略低角度的四分之三斜侧广角视角，前景散落的训练木靶与远端石柱凸显宏大空间感",
+    "mood": "肃穆、孤寂、经历严酷修炼后的沉静余韵",
     "sceneTags": [
       "dojo",
       "training_hall",
@@ -27,37 +27,43 @@
       "sweat",
       "facing_viewer"
     ],
-    "promptProse": "Scathach rests on the polished dojo floor facing the viewer after intense training, the collar of her skintight suit loosened to reveal her delicate collarbone, cleavage, and a light sheen of sweat; leaning against her crimson spear, she watches with a serene, knowing smile under the moonlight.",
+    "promptProse": "She sits resting back against the broad base of a scarred timber pillar inside a cavernous underground training hall, keeping one hand casually near the shaft of a dark crimson spear while gazing away toward flickering wall braziers. Across the scuffed plank floor sit a splintered wooden practice post, a coiled rope resting beside stone weights, and a faint scattering of pale sawdust. Grounded training clutter includes a small clay water jug, a folded linen cloth draped over a low bench, and chalk markings dusted along the floor edge. Carved stone arches recede left into shadow, while iron braziers blaze right near a distant archway. Fiery amber torchlight cuts deeply across cool slate darkness as faint ash motes drift slowly upward, captured in a low-angle three-quarter candid wide shot with cinematic depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking at viewer",
-      "eye contact",
-      "purple bodysuit",
-      "silver armor accents",
-      "unzipped collar",
-      "plunging neckline",
-      "cleavage",
-      "delicate collarbone",
-      "bare shoulders",
-      "curved waist",
-      "sitting on dojo floor",
-      "leaning on red spear",
-      "sweat sheen",
-      "flushed cheeks",
-      "composed smile",
-      "traditional dojo",
-      "sliding doors",
-      "moonlight beams",
-      "cowboy shot"
+      "sitting against pillar",
+      "looking away",
+      "off-camera gaze",
+      "hand near spear shaft",
+      "scarred timber pillar",
+      "crimson spear",
+      "underground training hall",
+      "scuffed wooden planks",
+      "splintered practice post",
+      "coiled hemp rope",
+      "stone weights",
+      "scattered sawdust",
+      "clay water jug",
+      "folded linen cloth",
+      "low wooden bench",
+      "chalk floor markings",
+      "carved stone arches",
+      "iron wall braziers",
+      "flickering amber torchlight",
+      "cool slate shadows",
+      "floating ash motes",
+      "cavernous space",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "solemn atmosphere"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -67,6 +73,41 @@
       "iconic"
     ],
     "nsfwTokens": [],
-    "animaCaption": "Sitting on the dojo floor facing the viewer, her loosened bodysuit reveals her collarbone, cleavage, and athletic curves in the moonlight."
+    "animaCaption": "She rests seated against a thick scarred timber pillar, hand near a dark crimson spear while looking away toward flickering braziers. A splintered practice post, coiled rope, and scattered sawdust cross the scuffed floor. A clay water jug, folded linen cloth on a bench, and chalk marks clutter the corner. Carved stone arches recede left into cool shadow, while blazing iron braziers line the right background wall. Warm amber torchlight clashes against slate darkness as faint ash drifts upward, seen in a low-angle three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.1,
+      0.22,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "splintered wooden practice post with scattered sawdust",
+        "bbox": [
+          0.34,
+          0.68,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "clay water jug and folded linen cloth on low wooden bench",
+        "bbox": [
+          0.64,
+          0.04,
+          0.9,
+          0.22
+        ]
+      },
+      {
+        "caption": "blazing iron brazier mounted against carved stone wall",
+        "bbox": [
+          0.1,
+          0.74,
+          0.44,
+          0.94
+        ]
+      }
+    ]
   }
 }

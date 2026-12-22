@@ -1,42 +1,95 @@
 {
   "kind": "blueprint",
   "id": "nakano_ichika_warehouse_rainy_warmth",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1952,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "nakano_ichika_warehouse_rainy_warmth",
-    "title": "中野一花 · 雨夜林间仓库的避雨独处",
+    "title": "中野一花 · 雨夜林间仓库的避雨炉火",
     "outfitId": "asahi_high_school_uniform",
     "category": "核心剧情",
-    "description": "深山仓库外暴雨倾盆，柴火堆旁摇曳着橘暖的火光。微带倦意的一花席地靠在木箱旁，双手环抱膝盖，目光柔和地倾听着身边少年的呼吸。",
-    "recommendedSize": "832x1216",
+    "description": "雨夜微寒的林间木质仓库里，她席地靠在干燥木箱与干草垛旁，双手伸向跳动的篝火取暖并低头静思。",
+    "recommendedSize": "1536x960",
     "location": "rustic wooden barn",
-    "action": "微带倦意的一花席地靠在木箱旁，双手环抱膝盖，目光柔和地倾听着身边少年的呼吸",
+    "action": "席地靠在木箱与干草旁，双手伸向跳动的篝火取暖并低头静思",
     "timeOfDay": "night",
-    "lighting": "warm flickering campfire glow",
-    "camera": "medium_shot",
-    "mood": "动情与治愈",
-    "promptProse": "Inside a rustic log warehouse during a heavy rainstorm, Nakano Ichika sits beside a cozy flickering campfire on a bed of hay. Her pink short hair is slightly damp from the rain, and she warms her hands over the fire with an introspective, gentle blush.",
+    "lighting": "跳动的橙红篝火照亮面庞与周围木纹，与高窗外冰冷的蓝灰雨夜形成强烈冷暖反差",
+    "camera": "low-angle diagonal wide shot, cozy ember bokeh, shallow depth of field",
+    "mood": "脆弱、温暖、带着雨夜避风港般珍贵的依偎与静思",
+    "promptProse": "She sits curled slightly against a rough timber crate and golden straw bales inside a rain-sheltered wooden barn, stretching both hands gently toward a crackling small campfire while looking down at the glowing embers in quiet thought. A dented enamel kettle warms on flat stones beside the blaze next to a folded wool blanket and a pair of tin camping mugs. Scattered twigs, damp rain footprints near the doorway, and stray wisps of hay litter the worn earthen planks. Stacked farm crates anchor the left wall, an ajar timber barn door reveals pouring night rain on the right, and dark exposed rafters fade softly into smoky warmth across the background. Vibrant amber firelight contrasts intensely against icy blue rain-soaked shadows as bright sparks drift upward in a low-angle diagonal wide shot.",
     "promptTokens": [
-      "wooden shed",
-      "rainy night",
       "sitting on floor",
-      "hugging knees",
-      "firelight",
-      "campfire",
-      "warm lighting",
-      "gentle smile",
-      "blush",
-      "looking at viewer",
-      "medium shot"
+      "warming hands by fire",
+      "looking down",
+      "thoughtful expression",
+      "off-camera gaze",
+      "rustic wooden barn",
+      "crackling campfire",
+      "glowing embers",
+      "enamel kettle",
+      "flat hearth stones",
+      "folded wool blanket",
+      "tin camping mugs",
+      "golden straw bales",
+      "weathered wooden crates",
+      "loose hay wisps",
+      "damp wooden planks",
+      "ajar barn door",
+      "pouring night rain",
+      "exposed dark rafters",
+      "rising smoke",
+      "floating fire sparks",
+      "amber firelight glow",
+      "cold blue rain contrast",
+      "intimate shelter mood",
+      "low-angle view",
+      "diagonal framing",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Sitting by the cozy hearth in the rain-sheltered wooden barn, she looks up with flushed cheeks.",
+    "animaCaption": "She sits close to weathered wooden crates and straw bales inside a rustic barn, warming both hands toward a small campfire while looking thoughtfully downward. An enamel kettle rests beside hot stones near a folded blanket and two tin mugs. Loose hay, fallen twigs, and damp plank stains near the doorway ground the cozy interior. Crates fill the left, pouring rain glistens through the ajar door on the right, and dark rafters vanish into smoke behind her. Warm orange firelight meets cold blue rain shadows as embers float upward in a low-angle diagonal wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "characterId": "nakano_ichika"
+    "characterId": "nakano_ichika",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "crackling small campfire surrounded by flat stones and kettle",
+        "bbox": [
+          0.56,
+          0.64,
+          0.94,
+          0.94
+        ]
+      },
+      {
+        "caption": "weathered timber crates stacked behind golden straw bales",
+        "bbox": [
+          0.18,
+          0.02,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "ajar wooden barn door revealing glistening night rain outside",
+        "bbox": [
+          0.08,
+          0.74,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

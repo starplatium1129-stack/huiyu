@@ -1,40 +1,54 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_rooftop_dusk",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 538,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "凭栏远眺城市灯火",
-    "camera": "cowboy shot, front three-quarter view",
+    "action": "背微倚金属护栏侧身远眺，单手搭在栏杆顶边，视线落向暮色渐浓的城市",
+    "camera": "微低角度广角构图，拉阔护栏线条与辽阔城市天际",
     "category": "泰拉都市",
     "characterId": "chen_arknights",
-    "description": "傍晚的近卫局大楼天台顶端，晚风吹拂着陈墨绿色的利落双马尾与红色发绳。她凭栏远眺龙门核心城璀璨的万家灯火，神情坚定中带着一丝疲倦——「守护这片灯火的代价虽然沉重，但只要看到市民平安的笑容……一切就都是值得的。」",
+    "description": "黄昏余晖洒满高楼天台，她倚靠在金属防护栏边双手轻搭栏杆，远眺渐渐亮起万家灯火的现代都市天际线。",
     "id": "chen_arknights_rooftop_dusk",
-    "lighting": "orange dusk and city lights",
-    "location": "龙门高楼天台",
-    "mood": "心事重重",
+    "lighting": "深橘与暮紫晚霞铺满西天，高楼玻璃幕墙与天台地面被夕阳染上冷暖交错余光",
+    "location": "俯瞰城市灯火的高楼天台",
+    "mood": "沉静、辽阔、暮色余韵",
     "negativeTokens": [],
     "outfitId": "wanderer",
-    "promptProse": "She rests against the railing overlooking Lungmen, her tired gaze following the emerging city lights. Orange dusk edges the cape lifted by the evening wind.",
+    "promptProse": "She leans calmly against a sturdy galvanized rooftop railing, resting one forearm atop the cool bar while looking out across the glowing twilight skyline below. An industrial ventilation unit, a concrete utility ledge, and a pair of small rooftop warning beacons frame the foreground and midground. Quiet everyday details include a half-empty canned tea, scattered pebbles blown near the drain, and faint rainwater stains streaking the concrete deck. Glass-and-steel skyscrapers tower densely along the left horizon, a lit rooftop stairwell housing anchors the right edge, and shimmering traffic streams snake far below in the background. Deep amber sunset bands collide with twilight cobalt shadows as warm wind drifts across the deck, shot as a slightly low three-quarter candid wide view.",
     "promptTokens": [
-      "rooftop",
-      "railing",
-      "standing",
       "leaning on railing",
-      "cityscape",
-      "wind",
-      "flowing hair",
-      "tired expression",
-      "looking afar",
-      "dusk",
-      "orange sky",
-      "evening glow",
+      "looking out",
+      "rooftop",
+      "city skyline",
+      "twilight",
+      "galvanized railing",
+      "ventilation unit",
+      "warning beacon",
+      "concrete deck",
+      "canned tea",
+      "scattered pebbles",
+      "water stains",
+      "skyscrapers",
+      "stairwell housing",
+      "traffic lights",
+      "orange sunset",
+      "cobalt twilight",
+      "warm cool contrast",
+      "glowing windows",
+      "evening breeze",
+      "urban expanse",
+      "calm solitude",
+      "high elevation",
+      "low-angle view",
       "three-quarter view",
-      "cowboy shot"
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "rooftop",
       "cityscape",
@@ -44,6 +58,41 @@
     ],
     "timeOfDay": "黄昏",
     "title": "陈 · 天台暮色",
-    "animaCaption": "Leaning against the high-rise rooftop railing above sprawling Lungmen, she gazes out across the skyline with steadfast, weary eyes. Warm orange dusk light edges her wind-blown hair and teal tunic."
+    "animaCaption": "She leans calmly against a sturdy galvanized steel rooftop railing, looking out over the glowing twilight skyline below. An industrial ventilation box, concrete utility ledge, and red warning beacon define the midground. Small details include a half-empty canned tea, scattered pebbles, and weathered rainwater stains near the drain. Glass skyscrapers rise densely left, a lit stairwell housing anchors the right, and distant traffic streams glimmer far below. Amber sunset fades smoothly into cobalt twilight shadows as evening wind passes, in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "boxy industrial rooftop ventilation unit beside warning beacon",
+        "bbox": [
+          0.46,
+          0.68,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "half-empty canned tea resting on weathered concrete parapet ledge",
+        "bbox": [
+          0.56,
+          0.14,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "glowing distant skyscraper towers reflecting sunset clouds",
+        "bbox": [
+          0.06,
+          0.04,
+          0.44,
+          0.38
+        ]
+      }
+    ]
   }
 }

@@ -1,53 +1,97 @@
 {
   "kind": "blueprint",
   "id": "ayase_private_resort_balcony_moonlight_kiss",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2260,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "ayase_private_resort_balcony_moonlight_kiss",
     "characterId": "ayase_aragaki",
     "outfitId": "summer_resort_pure_white_bikini",
     "title": "新垣绫濑 · 滨海套房阳台的月光独倚",
     "category": "私密温存",
-    "description": "夏夜海风习习的度假套房独立阳台，清冷如霜的月光洒满白色栏杆与浪花。绫濑身穿一袭纯白色的露肩挂脖比基尼，下身系着轻柔的半透白纱。她单手扶着栏杆，任由清凉的夜风吹拂着乌黑的长发与裙带。她微红着双颊转过身来，眼眸中盛满了月光与羞怯的笑意，散发出时尚模特兼纯情少女的绝顶魅力。",
-    "recommendedSize": "832x1216",
-    "location": "luxury high-rise oceanfront hotel balcony",
-    "action": "她微红着双颊转过身来，眼眸中盛满了月光与羞怯的笑意，散发出时尚模特兼纯情少女的绝顶魅力",
+    "description": "银色月光洒满高层滨海套房阳台，她侧身坐在软垫藤椅上轻扶玻璃杯，静望海面波光。",
+    "recommendedSize": "1536x960",
+    "location": "高层滨海度假酒店私人阳台",
+    "action": "侧身坐在阳台软椅上轻扶玻璃杯望向月光海面",
     "timeOfDay": "night",
-    "lighting": "bright silver moonlight blending with ocean waves below",
-    "camera": "cowboy_shot",
-    "mood": "温存与神圣",
-    "promptProse": "Standing on a seaside resort balcony beneath silver moonlight, Ayase Aragaki wears a chic white halter bikini and sheer sarong. The night ocean breeze flutters her long hair as she looks back with an enchanting blush.",
+    "lighting": "清冽银白月光与套房玻璃门透出的暖金室内光交融，勾勒玻璃杯反光",
+    "camera": "略高角度三分之二侧面抓拍宽幅构图，浪漫浅景深",
+    "mood": "微凉浪漫、宁静放松、月海相映",
+    "promptProse": "She sits sideways in a cushioned rattan lounge chair on a high-rise oceanfront balcony at night, looking out over the shimmering waves as one hand rests gently around a chilled crystal glass on the small glass side table. Beside her drink sit a folded white linen cloth, a tiny ceramic dish with lime wedges, and a softly glowing cordless table lamp. Damp sea-breeze condensation glistening on the glass, a light wicker footrest angled slightly askew, and faint reflections across the tiled balcony deck ground the evening retreat. Tall sliding glass doors revealing the softly lit warm suite interior anchor the left, while the sleek glass balcony railing opens onto silver-lit ocean waves on the right. Cool moonlight shimmers against warm amber interior spill as faint sea mist drifts past in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "aragaki ayase",
-      "long hair",
-      "brown eyes",
-      "bikini",
-      "halter bikini",
-      "sarong",
-      "bare shoulders",
-      "collarbone",
-      "balcony",
-      "railing",
-      "ocean",
-      "moonlight",
-      "night",
-      "wind",
-      "blush",
-      "sweet smile",
-      "looking at viewer",
-      "cowboy shot"
+      "sitting",
+      "sideways",
+      "rattan lounge chair",
+      "looking away",
+      "looking at sea",
+      "crystal glass",
+      "condensation",
+      "side table",
+      "linen cloth",
+      "lime wedges",
+      "table lamp",
+      "sliding glass door",
+      "hotel balcony",
+      "glass railing",
+      "moonlit ocean",
+      "shimmering waves",
+      "tiled deck",
+      "warm indoor glow",
+      "cool silver moonlight",
+      "night breeze",
+      "relaxing atmosphere",
+      "photo background",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Ayase standing on a moonlit resort balcony in a white bikini, looking back with a sweet blush.",
+    "animaCaption": "She sits sideways in a cushioned rattan chair on a high-rise oceanfront balcony, looking out at the moonlit sea while holding a crystal glass on the side table. A folded linen cloth, lime wedges on a dish, and a glowing cordless lamp sit nearby. Condensation beads on the glass, an angled footrest, and shimmering floor reflections add relaxed realism. Warmly lit sliding glass doors anchor the left, while the clear balcony railing overlooks moonlit waves on the right. Cool silver moonlight meets soft indoor warmth in a slightly elevated three-quarter candid wide shot with shallow depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.87,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall sliding glass doors glowing with warm suite light",
+        "bbox": [
+          0.06,
+          0.03,
+          0.88,
+          0.25
+        ]
+      },
+      {
+        "caption": "glass side table with crystal glass and glowing table lamp",
+        "bbox": [
+          0.56,
+          0.54,
+          0.86,
+          0.76
+        ]
+      },
+      {
+        "caption": "silver moonlit ocean waves beyond the glass balcony railing",
+        "bbox": [
+          0.1,
+          0.68,
+          0.58,
+          0.97
+        ]
+      }
+    ]
   }
 }

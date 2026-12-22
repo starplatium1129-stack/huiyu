@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3170,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "goldenglow_arknights_lingerie_whisper",
     "characterId": "goldenglow_arknights",
     "title": "澄闪 · 静电炸毛后的慌乱梳理",
     "category": "私密内衣",
-    "action": "坐在镜子前拿着塑料小梳子，头顶的小粉毛和猫耳因为静电噼里啪啦地全部炸开，泪眼汪汪地向你求救",
-    "location": "罗德岛理发沙龙兼澄闪个人温馨卧室梳妆台前",
+    "action": "坐在软垫圆凳上微蹙眉头，手里握着一把小梳子低头仔细梳理因静电蓬起的发丝",
+    "location": "罗德岛个人理发沙龙兼卧室的梳妆台前",
     "timeOfDay": "睡前",
-    "lighting": "梳妆镜周围缠绕的花朵彩灯串发出橘粉色暖光，将炸毛的粉色猫耳照得像一团毛茸茸的棉花糖",
-    "camera": "惹人怜爱又无比滑稽的正面微俯近景，突显菲林理发师的笨手笨脚与娇憨可爱",
-    "mood": "手足无措、天然呆萌、让人忍不住揉头安抚的治愈感",
+    "lighting": "暖色台灯与头顶柔光灯打亮桌面工具与发梢，背景卧室沐浴在静谧蓝夜微光中",
+    "camera": "略高斜侧角度广角抓拍，清楚带出梳妆台细节与身后温馨床角",
+    "mood": "可爱、手忙脚乱、温暖治愈",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
-    "description": "罗德岛沙龙打烊后的私密时刻。年轻的理发师兼源石技艺师苏西（澄闪），换上一套鹅黄色小雏菊碎花纯棉吊带短裤睡衣。刚洗完头吹干，由于她体质极其容易积蓄静电源石技艺，头顶柔顺的粉色短发和两只毛茸茸的菲林猫耳瞬间“噼里啪啦”地炸成了蓬松大蒲公英！手里的小梳子被电得粘在头发上拔不出来，她转过身泪眼汪汪地吸着鼻子向博士求助——「呜……博士！救、救命啊！静电又失控了，梳子拔不下来了呜呜……明天还要帮大家做发型呢，要是被大家看到这副爆炸头的样子就太丢人啦！」",
+    "description": "温馨的个人沙龙梳妆台前，她坐在圆凳上拿着小木梳，耳尖微抖着低头对付蓬松炸开的发丝。",
     "outfitId": "buttercup_daisy_sleep_set",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,24 +37,38 @@
       "adorable_barber"
     ],
     "promptTokens": [
-      "sitting",
-      "salon bedroom",
-      "vanity mirror",
-      "frizzy pink hair",
-      "fluffy cat ears",
-      "static electricity",
-      "hairbrush stuck in hair",
-      "teary eyes",
-      "flustered",
-      "looking at viewer",
-      "fairy lights",
-      "warm peach lighting",
-      "front view",
-      "high angle"
+      "sitting on stool",
+      "holding comb",
+      "looking down",
+      "tilting head",
+      "grooming hair",
+      "wooden comb",
+      "round vanity mirror",
+      "hairpin tray",
+      "coiled cord",
+      "spray bottle",
+      "scattered hairpins",
+      "small notebook",
+      "plush cushion",
+      "wooden desk",
+      "salon corner",
+      "hanging potted vines",
+      "narrow window",
+      "shelving rack",
+      "glass bottles",
+      "cozy bed corner",
+      "warm desk lamp",
+      "cool evening light",
+      "subtle static glow",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "intimate warmth"
     ],
     "negativeTokens": [],
-    "promptProse": "Susie (Goldenglow) in a state of comical despair inside her personal styling salon quarters. Dressed in a charming buttercup-yellow floral cotton camisole set, her pastel pink hair and feline ears have exploded into an enormous frizzy puffball of static electricity. Clutching a hairbrush stuck in her static mane with tearful golden eyes, she whines cutely for the Doctor's rescue. A string of warm fairy lights wrapped around the vanity mirror casts a soft peach glow over her fluffy pink feline ears and flustered smile.",
-    "animaCaption": "Seated at her salon vanity in a yellow daisy camisole and shorts, Goldenglow looks up tearfully as static puffs her pink hair and cat ears around a stuck hairbrush. Warm fairy lights frame her flustered face.",
+    "promptProse": "She sits perched on a cushioned salon stool before a compact vanity, gripping a small wooden comb as she tilts her head down to tame static-fluffed strands while looking obliquely at the counter. A rounded mirror, ceramic trays of hairpins, and a coiled pink dryer cord crowd the foreground edge of the wooden desk. A half-used spray bottle, stray bobby pins, and a small plush cushion sit scattered beside a neat notebook. Hanging potted vines sway near a narrow window on the left, a low shelving rack holding bottles sits on the right, and a soft bed corner recedes quietly into the background. Cozy amber desk lamp light contrasts with cool evening blue outside the glass as tiny stray static sparks blink faintly near the comb, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She sits on a cushioned stool at a cozy vanity, holding a small wooden comb while leaning down to smooth static-fluffed hair away from the camera. A round mirror, trays of hairpins, and a coiled cord clutter the warm wooden desk. A mist spray bottle, scattered pins, and a tiny notebook rest beside her elbow. Potted vines hang near a window on the left, bottle shelves rise on the right, and a soft bed glows dimly behind. Warm amber lamplight meets cool evening tones as faint static crackles softly, captured in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [
       "yellow floral camisole",
       "daisy print",
@@ -62,6 +76,41 @@
       "matching shorts",
       "bare shoulders"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.12,
+      0.32,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "round vanity mirror and hairpin trays on wooden desk",
+        "bbox": [
+          0.14,
+          0.04,
+          0.8,
+          0.3
+        ]
+      },
+      {
+        "caption": "bottle shelving rack beside cozy background corner",
+        "bbox": [
+          0.1,
+          0.72,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "spray bottle and small notebook near foreground edge",
+        "bbox": [
+          0.64,
+          0.24,
+          0.92,
+          0.44
+        ]
+      }
+    ]
   }
 }

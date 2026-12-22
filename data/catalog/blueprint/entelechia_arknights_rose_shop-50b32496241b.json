@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "entelechia_arknights_rose_shop",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3016,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "entelechia_arknights_rose_shop",
     "characterId": "entelechia_arknights",
     "outfitId": "rose_ink",
     "title": "隐德来希 · 玫瑰花店",
     "category": "泰拉日常",
-    "description": "她比较了几枝玫瑰，最后选了一朵还未完全盛开的，请店主单独包好。",
-    "location": "花店",
-    "action": "挑选一枝玫瑰",
+    "description": "上午阳光明媚的花店里花香四溢，她坐在木质工作台边的高凳上轻捧一枝带露深红玫瑰，目光温柔低垂。",
+    "location": "满溢花香的上午街角玫瑰花店",
+    "action": "坐于靠窗高脚木凳上，指尖轻拈一枝带水珠的深红玫瑰，低头安静审视花瓣",
     "timeOfDay": "上午",
-    "lighting": "店窗柔光",
-    "camera": "中近景，玫瑰与手部清晰",
-    "mood": "从容",
+    "lighting": "通透玻璃橱窗引进清亮上午阳光，照亮深红花瓣上的露珠与绿色枝叶",
+    "camera": "略高的侧面四分之三广角构图，带出层层花桶与明亮橱窗",
+    "mood": "温柔、静谧、充满生机",
     "sceneTags": [
       "standing",
       "holding rose",
@@ -25,30 +25,79 @@
       "window light",
       "medium close-up"
     ],
-    "promptProse": "Inside a fragrant, sun-drenched flower boutique filled with tiered buckets of fresh blooms, Entelechia carefully inspects a single deep crimson rose with velvety petals, holding its thornless stem between slender fingers. Mist from floral sprayers glints like diamond dust in the morning light, while cascading ferns and bundles of eucalyptus frame a lush, romantic scene.",
-    "animaCaption": "Standing among tiered flower buckets in a sunlit boutique, she holds a deep crimson rose by its slender stem to inspect the velvety petals. Fine water mist glints in the morning window light beside cascading ferns.",
+    "promptProse": "She sits gracefully on a tall slatted wooden stool beside a sunlit florist bench, lifting a single velvety crimson rose with sparkling dew on its petals while looking down calmly at its delicate curl. Galvanized flower buckets overflowing with roses, kraft wrapping paper rolls, and twine spools anchor the foreground and midground. Everyday florist details include snipped green stems, damp water droplets streaking zinc pails, and small chalk price tags tucked among blooms. Bright glass display windows frame the left wall, tiered wooden flower shelves climb the right side, and lush green street trees shimmer softly beyond the sunlit pane behind. Fresh morning daylight illuminates translucent crimson petals beside cool shop shadows, framed in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She sits gracefully on a tall slatted wooden stool beside a sunlit florist bench, looking down calmly at a dewy crimson rose in her hand. Galvanized zinc flower buckets, kraft wrapping paper rolls, and twine spools anchor the midground. Small florist details include trimmed green stems, beaded water droplets, and tiny chalk price tags. Bright glass display windows line the left wall, tiered wooden flower shelves rise right, and sunlit green street trees glow outside. Crisp morning light illuminates translucent crimson petals against cool shop shadows, in a candid wide shot.",
     "promptTokens": [
-      "standing",
+      "sitting on stool",
+      "holding rose",
+      "looking down",
       "flower shop",
-      "holding red rose",
-      "velvety petals",
-      "flower buckets",
-      "ferns",
-      "eucalyptus",
-      "water mist",
-      "calm smile",
-      "morning window light",
-      "soft sunlight",
+      "crimson rose",
+      "water droplets",
+      "galvanized buckets",
+      "kraft paper roll",
+      "twine spool",
+      "trimmed stems",
+      "chalk price tags",
+      "display window",
+      "wooden flower shelf",
+      "bouquets",
+      "street trees",
+      "morning sunlight",
+      "cool shop shadows",
+      "translucent petals",
+      "fresh foliage",
+      "romantic calm",
+      "cozy interior",
+      "rustic wood",
+      "slightly elevated angle",
       "three-quarter view",
-      "eye level"
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "galvanized zinc buckets overflowing with fresh crimson roses",
+        "bbox": [
+          0.46,
+          0.62,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "kraft wrapping paper roll and twine spool on wooden florist bench",
+        "bbox": [
+          0.58,
+          0.06,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "sunlit glass storefront window framing green trees outside",
+        "bbox": [
+          0.06,
+          0.04,
+          0.48,
+          0.26
+        ]
+      }
+    ]
   }
 }

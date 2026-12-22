@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "ereshkigal_pool_blue_frills",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 267,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "ereshkigal_pool_blue_frills",
     "title": "埃列什基伽勒 · 泳池边的蓝色休暇",
     "category": "海滨度假",
     "characterId": "ereshkigal_fate",
-    "description": "黑蓝褶边的比基尼衬着女王窈窕的身段，她坐在泳池边把双腿浸在水里——这座泳池是她瞒着所有神明偷偷造的。水面的幽光映着她的红瞳——「冥界没有泳池，所以我偷偷造了一个。……这个地方，除了你，谁都不知道哦。要、要替我保密哦？」",
+    "description": "冥界幽暗静谧的秘造泳池泛起柔和蓝光。她双手撑在池沿坐在水光里，双腿轻浸水中，低头注视漂浮在水面上的幽蓝光球。",
     "location": "冥界秘造泳池",
-    "action": "池边浸腿坐水光里，褶边比基尼红瞳认真",
+    "action": "双手撑池边浸腿坐于水光里，低头看着浮动的幽蓝光球",
     "timeOfDay": "冥界幽暗的休憩时刻",
-    "lighting": "池水幽光与照明球的柔光",
-    "camera": "full-body shot",
-    "mood": "分享秘密、幽界清凉",
+    "lighting": "bioluminescent cyan water caustics reflecting upward against dark obsidian stone shadows",
+    "camera": "slightly elevated three-quarter wide shot across pool edge, shallow depth of field",
+    "mood": "dreamy, serene, otherworldly",
     "sceneTags": [
       "underworld_pool",
       "sitting_on_pool_edge",
@@ -29,21 +29,39 @@
       "dark_cavern",
       "medium_shot"
     ],
-    "promptProse": "She sits at the hidden pool with both hands on the rim and her lower legs immersed, looking earnestly toward the viewer. Floating orbs soften the light above the blue-lit water.",
+    "promptProse": "Sitting at the wet edge of a secluded subterranean pool with both hands braced behind her on pale stone tiles, she dips her legs into the water and looks down at a floating cerulean orb. Luminous blue energy spheres drift over the rippled surface while a carved obsidian basin and a folded linen cloth rest on the stone deck beside her. Scattered glistening water droplets, small smooth quartz pebbles, and a stray wooden hairbrush clutter the damp tile rim. Towering carved basalt pillars anchor the left arcade, recessed glowing rune lanterns line the right wall, and misty vaulted cavern arches dissolve into the dark background. Cool bioluminescent cyan caustics shimmer upward against deep charcoal shadows as concentric ripples spread across the pool, framed in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "sitting",
-      "poolside",
-      "cavern",
-      "glowing",
-      "full body",
-      "hands on rim",
-      "feet in water",
-      "looking at viewer",
-      "floating light orbs",
-      "blue light"
+      "sitting on pool edge",
+      "hands braced back",
+      "legs in water",
+      "looking down",
+      "off-camera gaze",
+      "floating blue orb",
+      "subterranean pool",
+      "wet stone tiles",
+      "water ripples",
+      "caustic light reflections",
+      "obsidian basin",
+      "folded linen cloth",
+      "water droplets",
+      "quartz pebbles",
+      "wooden brush",
+      "basalt pillars",
+      "glowing rune lanterns",
+      "cavern arches",
+      "drifting mist",
+      "bioluminescent cyan",
+      "charcoal shadows",
+      "underworld fantasy",
+      "atmospheric lighting",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "moody contrast"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -53,6 +71,41 @@
       "daily",
       "summer"
     ],
-    "animaCaption": "Both hands rest on the pool rim while her lower legs remain beneath the water."
+    "animaCaption": "She sits on the wet stone rim of a hidden subterranean pool, hands braced behind her and legs dipped downward as she watches a glowing cerulean orb. Floating blue light spheres hover above the water alongside a carved obsidian basin and a folded linen cloth. Glistening droplets, smooth quartz pebbles, and a small wooden brush rest across the damp tiles. Carved basalt pillars rise on the left, recessed rune lanterns glow on the right, and misty cavern arches fade into darkness behind. Bright cyan water caustics flicker against obsidian shadows while expanding ripples shimmer in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.89,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "floating glowing cerulean energy spheres above rippled pool water",
+        "bbox": [
+          0.46,
+          0.66,
+          0.78,
+          0.92
+        ]
+      },
+      {
+        "caption": "carved obsidian basin and folded linen cloth on wet deck",
+        "bbox": [
+          0.58,
+          0.08,
+          0.86,
+          0.29
+        ]
+      },
+      {
+        "caption": "carved basalt stone pillars framing the left cavern arcade",
+        "bbox": [
+          0.03,
+          0.02,
+          0.56,
+          0.24
+        ]
+      }
+    ]
   }
 }

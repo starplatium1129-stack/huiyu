@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_sfw_b8_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1542,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "shinjou_akane_sfw_b8_04",
-    "title": "新条茜 · 怪兽模型礼堂的粉色花嫁",
+    "title": "新条茜 · 怪兽模型礼堂的捧花整理",
     "category": "圣洁花嫁",
     "characterId": "shinjou_akane",
     "outfitId": "sfw_bridal",
-    "description": "茜穿着粉紫婚纱坐在模型展示台边，捧花由她亲手做成小怪兽与花朵的组合；她把一只迷你怪兽摆正，朝镜头露出完美笑容，眼底却藏着只在私人时刻出现的柔软。",
-    "location": "Akane’s model workshop arranged as a ceremony room",
-    "action": "模型展示台边整理藏在花束里的小怪兽，完美微笑转成柔软注视",
+    "description": "黄昏暖金光线洒入布满手工模型的工作室，她坐在展示台旁低头认真整理藏在白玫瑰捧花里的小怪兽模型，四周摆满精细工具与彩绘颜料。",
+    "location": "Akane's model workshop arranged as a ceremony room",
+    "action": "坐在模型展示台旁低头仔细调整藏在玫瑰捧花里的小怪兽模型",
     "timeOfDay": "黄昏",
-    "lighting": "pink-gold studio light through a high window",
-    "camera": "medium full shot, vertical framing",
-    "mood": "创世少女把世界做成花嫁模型",
+    "lighting": "黄昏低斜窗光与暖色工作台灯交融，突出白色花瓣与模型涂装光泽",
+    "camera": "slightly elevated three-quarter candid wide shot, rich workshop depth",
+    "mood": "专注、俏皮、温馨而富有匠心",
     "sceneTags": [
       "wedding_dress",
       "bridal_veil",
@@ -30,26 +30,41 @@
       "soft_gaze",
       "sunset"
     ],
-    "promptProse": "Seated beside the model display, Akane adjusts a miniature monster among her bouquet's roses in pink-gold light through the high window.",
+    "promptProse": "She sits beside a long wooden workbench decorated with white bunting, looking down intently while adjusting a tiny painted monster figurine nestled inside a bouquet of cream roses. A coiled roll of floral tape, precision silver tweezers, and a glass vase of spare baby's breath sit neatly in the foreground. Everyday workshop clutter includes scattered paint pots, clipped green stem ends, and a small plastic glue bottle tipped slightly sideways. Tall display shelves crowded with miniature cityscapes and model boxes rise along the left wall, while a window glowing with amber sunset light frames the soft-focus right background. Warm dusk sunbeams mix with focused desk-lamp glow as fine dust sparkles in the air, composed from a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
       "sitting",
-      "wedding bouquet",
-      "roses",
-      "miniature monster figure",
-      "adjusting",
-      "looking at viewer",
-      "soft smile",
-      "workshop",
-      "dusk",
-      "window light",
-      "warm lighting",
-      "cowboy shot",
-      "eye level"
+      "leaning slightly",
+      "looking down",
+      "focused on hands",
+      "rose bouquet",
+      "cream roses",
+      "monster figurine",
+      "floral tape",
+      "precision tweezers",
+      "glass vase",
+      "baby's breath",
+      "workbench",
+      "paint pots",
+      "snipped stems",
+      "glue bottle",
+      "display shelves",
+      "miniature cityscape",
+      "model boxes",
+      "white bunting",
+      "desk lamp",
+      "sunset window",
+      "amber light",
+      "warm contrast",
+      "dust sparkles",
+      "workshop interior",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -59,6 +74,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "Beside her model display in a lavender-pink wedding gown, she straightens a tiny kaiju tucked inside her rose bouquet with a softening smile. Pink-gold dusk light pours through the high window."
+    "animaCaption": "She sits beside a decorated workbench, looking down intently as she adjusts a tiny monster figurine tucked inside a rose bouquet. Floral tape, silver tweezers, and a glass vase of baby's breath lie nearby. Paint pots, snipped flower stems, and a glue bottle scatter across the tabletop. Display shelves full of miniature models line the left wall while a sunset window glows softly on the right. Warm dusk light meets desk-lamp highlights in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "a bouquet of cream roses with precision tweezers and floral tape",
+        "bbox": [
+          0.58,
+          0.14,
+          0.88,
+          0.42
+        ]
+      },
+      {
+        "caption": "tall shelves crowded with miniature model boxes and figurines",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "a workshop window glowing with warm amber sunset light",
+        "bbox": [
+          0.08,
+          0.72,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

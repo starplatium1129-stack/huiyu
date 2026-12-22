@@ -1,55 +1,96 @@
 {
   "kind": "blueprint",
   "id": "nymph_steamy_bath_wet_wings_intimacy",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2272,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "nymph_steamy_bath_wet_wings_intimacy",
     "characterId": "nymph",
     "outfitId": "strawberry_frilled_summer_swimsuit",
-    "title": "妮姆芙 · 浴室水汽中的湿漉光翼",
+    "title": "妮姆芙 · 浴室水汽中的微光涟漪",
     "category": "私密温存",
-    "description": "热气升腾的浴室内飘荡着苹果香氛浴盐的味道。妮姆芙抱着双膝坐在宽大浴缸边缘，淡蓝色的双马尾发梢被温水浸湿贴在小巧白皙的肩头。身后的透明光翼因水汽折射出七彩微光，她双手护在胸前裹着的粉色小浴巾上，脸颊被蒸汽熏得如熟透的苹果，娇嗔又羞涩地转头注视着你。",
-    "recommendedSize": "832x1216",
-    "location": "steamy home cedar bathtub with swirling fragrant water",
-    "action": "抱着双膝坐在宽大浴缸边缘",
+    "description": "白雾氤氲的木质家庭浴池畔，她抱膝静坐在宽大桧木浴缸边缘，低头注视水面泛起的温暖涟漪与漂浮花瓣。",
+    "recommendedSize": "1536x960",
+    "location": "热气缭绕、桧木香四溢的私密家庭浴室",
+    "action": "抱膝坐在温热桧木浴缸边缘，指尖轻拨微晃的水面，目光低垂望向飘散水汽中的暖波",
     "timeOfDay": "night",
-    "lighting": "warm steamy bathroom light creating rainbow refractions on wet wings",
-    "camera": "cowboy_shot",
-    "mood": "娇羞动情",
-    "promptProse": "Perched on the edge of a steaming bathtub hugging her knees in a pink towel, Nymph blushes deeply. Her wet blue twintails glisten while her translucent wings refract soft rainbows through the rising vapor.",
+    "lighting": "暖色防雾壁灯透过浓密蒸汽形成柔光晕圈，水面折射出细碎波光",
+    "camera": "略高斜侧广角构图，透过水雾与浴缸沿木纹虚化取景",
+    "mood": "氤氲、亲密、温润、舒缓",
+    "promptProse": "She perches with knees hugged close along the wide rim of a warm cedar bathtub, looking downward at gentle ripples shimmering across fragrant steaming water. On the foreground wooden ledge sit a smooth pumice stone, a ceramic bath salt jar with a tiny scoop, and a frosted glass bottle glowing under muted light. Realistic bath clutter gathers beside her with a neatly folded linen cloth, two floating petals stuck near the drain edge, and a wet wooden bucket resting near her feet. To the left extends the dark tiled shower wall glazed with droplets, while a fogged mirror and recessed amber sconce glow softly in the right background. Golden wall lamp light softens through thick curling steam as droplets trickle down cedar slats from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "twintails",
-      "mecha musume",
-      "wings",
-      "energy wings",
-      "towel",
-      "bare shoulders",
-      "collarbone",
-      "bathtub",
-      "steam",
-      "bathroom",
-      "wet skin",
-      "wet hair",
-      "sitting",
+      "perching on rim",
       "hugging knees",
-      "heavy blush",
-      "pouting",
-      "looking at viewer",
-      "cowboy shot",
-      "glow",
-      "warm lighting"
+      "looking down",
+      "off-camera gaze",
+      "cedar bathtub",
+      "warm water",
+      "steaming water",
+      "water ripples",
+      "wooden ledge",
+      "pumice stone",
+      "bath salt jar",
+      "frosted glass bottle",
+      "folded linen cloth",
+      "floating petals",
+      "wooden bucket",
+      "dark tiled wall",
+      "water droplets",
+      "fogged mirror",
+      "amber sconce",
+      "curling steam",
+      "soft diffusion",
+      "warm glow",
+      "cozy bathroom",
+      "depth of field",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Nymph hugging her knees beside a steamy bathtub in a pink towel with glowing wings.",
+    "animaCaption": "She perches with knees hugged close along a wide cedar bathtub rim, looking down at gentle ripples across fragrant steaming water. A pumice stone, a ceramic bath salt jar, and a frosted glass bottle sit on the wooden ledge. A folded linen cloth, floating petals, and a wet wooden bucket rest near her feet. Droplet-glazed dark tiles line the left wall while a fogged mirror and amber sconce glow in the right background. Warm light diffuses through curling steam with trickling water droplets in a slightly elevated three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden bucket and folded linen cloth",
+        "bbox": [
+          0.64,
+          0.04,
+          0.9,
+          0.26
+        ]
+      },
+      {
+        "caption": "ceramic bath salt jar and glass bottle",
+        "bbox": [
+          0.58,
+          0.74,
+          0.86,
+          0.95
+        ]
+      },
+      {
+        "caption": "amber wall sconce and fogged mirror",
+        "bbox": [
+          0.06,
+          0.74,
+          0.44,
+          0.95
+        ]
+      }
+    ]
   }
 }

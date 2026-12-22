@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "muelsyse_arknights_garden_bench",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2884,
   "createdAt": "2026-11-04T04:14:35.971176500+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "muelsyse_arknights_garden_bench",
     "characterId": "muelsyse_arknights",
     "outfitId": "garden_twilight",
     "title": "缪尔赛思 · 花园长椅",
     "category": "亲密时刻",
-    "description": "花园快关门了，她却拍拍紧挨着自己的座位，让你再陪她听一会儿水声。你坐下后，她侧头笑着看你。",
+    "description": "傍晚金光与庭园灯火交映的石喷泉旁，她坐在复古铸铁花园长椅上轻拍身旁木条，侧头望向流淌的水幕露出温柔微笑。",
     "location": "夜间花园",
-    "action": "轻拍身旁座位，歪头微笑",
+    "action": "坐在石喷泉旁的铸铁花园长椅上轻拍木条，侧头望向金色水幕微笑",
     "timeOfDay": "傍晚",
-    "lighting": "花园灯与暮色",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "暖金色庭园地灯穿透喷泉水雾，与暮蓝天空冷色余晖形成迷人的冷暖梦幻对比",
+    "camera": "diagonal three-quarter wide shot, sparkling fountain bokeh, depth of field",
+    "mood": "浪漫、清灵、宛如林间水精灵般的温柔暮色邀约",
     "sceneTags": [
       "sitting",
       "patting seat",
@@ -29,31 +29,81 @@
       "dusk",
       "medium close-up"
     ],
-    "promptProse": "Sitting on an ornate cast-iron garden bench beside a cascading stone fountain at twilight, Muelsyse pats the wooden slats beside her, tilting her head with an irresistible, affectionate smile. Golden pathway lanterns turn on along winding gravel trails, illuminating blossoming hydrangeas, misty water spray, and her shimmering translucent green hair.",
-    "animaCaption": "Seated on the cast-iron bench beside a trickling stone fountain, she pats the slats next to her and tilts her head with a warm smile. Golden garden lanterns and twilight mist soften the blooming hydrangeas behind her.",
+    "promptProse": "She sits gracefully on a curved cast-iron garden bench beside a carved stone fountain, resting one palm softly against the worn wooden slats while glancing sideways toward the glittering curtain of falling water. A small glass lantern glowing with amber light stands at the end of the bench beside a folded pale linen cloth and a stray sprig of white jasmine. Damp fallen leaves cling to the cobblestone walkway near shimmering water droplets splashed onto the mossy stone curb. Lush trimmed hedges and glowing fairy-lit trellises frame the left side, the tiered fountain basin sparkles prominently to the right, and dark cypress silhouettes rise against a deep twilight sky in the background. Warm golden garden lamps contrast cleanly with cool cobalt dusk shadows as fine water mist drifts across a diagonal three-quarter wide shot.",
+    "animaCaption": "She sits on a cast-iron garden bench near a carved stone fountain, patting the wooden slats while smiling sideways toward the shimmering water curtain. A small amber lantern, a folded linen cloth, and a jasmine sprig rest beside her. Wet fallen leaves dot the cobblestone path where tiny droplets dampen the mossy curb. Lit trellises and hedges frame the left, the tiered fountain rises on the right, and dark cypress trees outline the twilight sky. Warm lantern light contrasts with cool cobalt dusk shadows as gentle mist drifts in a diagonal three-quarter wide shot.",
     "promptTokens": [
-      "sitting",
-      "head tilt",
-      "affectionate smile",
-      "looking at viewer",
-      "bench",
-      "fountain",
-      "hydrangea",
-      "garden",
-      "lantern",
-      "dusk",
-      "warm lighting",
+      "sitting on garden bench",
+      "hand on wooden slats",
+      "looking to the side",
+      "gentle smile",
+      "off-camera gaze",
+      "cast-iron bench",
+      "carved stone fountain",
+      "shimmering water curtain",
+      "amber glass lantern",
+      "folded linen cloth",
+      "white jasmine sprig",
+      "wet fallen leaves",
+      "cobblestone walkway",
+      "mossy stone curb",
+      "trimmed garden hedges",
+      "fairy-lit trellis",
+      "dark cypress silhouettes",
+      "deep twilight sky",
+      "golden garden lamps",
+      "cool cobalt dusk",
+      "floating water mist",
+      "sparkling bokeh",
+      "romantic atmosphere",
+      "evening garden",
+      "diagonal framing",
       "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "soft fantasy mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tiered carved stone fountain spilling glittering water",
+        "bbox": [
+          0.14,
+          0.66,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "small amber glass lantern sitting on the bench corner",
+        "bbox": [
+          0.56,
+          0.04,
+          0.8,
+          0.22
+        ]
+      },
+      {
+        "caption": "fairy-lit garden trellis draped with lush green hedges",
+        "bbox": [
+          0.06,
+          0.02,
+          0.5,
+          0.26
+        ]
+      }
+    ]
   }
 }

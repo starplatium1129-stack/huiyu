@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "pozyomka_arknights_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3131,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:29:48.202513500+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "pozyomka_arknights_swimsuit_allure",
     "characterId": "pozyomka_arknights",
-    "title": "鸿雪 · 海蚀凉亭下倚靠藤编沙发书写童话的惬意片刻",
+    "title": "鸿雪 · 海蚀凉亭下倚榻书写的惬意午后",
     "category": "夏日海滩",
-    "action": "侧卧在面朝大海的白色藤编软榻上，羽毛笔点在翻开的精装笔记本边缘，狼耳轻颤，侧眸含情注视",
-    "location": "热带绝壁之上的私人露天白色穹顶观景凉亭",
+    "action": "侧卧在面朝大海的白色藤编软榻上，羽毛笔轻停笔记本页缘，目光安然望向远方海浪",
+    "location": "热带绝壁上的私人露天白色穹顶观景凉亭",
     "timeOfDay": "午后微风",
-    "lighting": "穿透白色纱幔的柔美漫射光线，海平面的微光给粉色长发与华丽披风染上一层珍珠般的温润光泽",
-    "camera": "high angle, cowboy shot",
-    "mood": "文雅高贵、慵懒惬意与沉浸在诗意中的温存",
+    "lighting": "午后明亮阳光被白色穹顶与轻纱柔化，海面反射出碎金波光",
+    "camera": "微低斜侧广角构图，透过前景白纱幔帐与热带叶影虚化取景",
+    "mood": "惬意、诗意、明朗、海风轻拂",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "海风将凉亭垂挂的纯白纱幔吹得如烟似雾。鸿雪优雅地斜倚在堆满丝绒靠枕的藤榻上，蓬松的鲁珀长尾在裙边惬意地微微扫动。她放下手中的特制羽毛笔，在写满娟秀文字的羊皮纸旁合上书页，唇角泛起温柔如蜜的笑意——「大海与杜林的孩子们一样纯真，让人忍不住写下新的诗句。不过……在完成这篇故事之前，博士，能请你坐到我身边，为我的下一段乐章提供一些灵感吗？」",
+    "description": "热带绝壁之上的白色穹顶观景凉亭内，她侧卧于藤编软榻上，羽毛笔轻点翻开的精装笔记，侧眸静望海天相接的碧蓝远景。",
     "outfitId": "durin_embroidery_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -40,24 +40,38 @@
       "romantic"
     ],
     "promptTokens": [
-      "reclining",
-      "rattan daybed",
-      "holding quill",
+      "reclining sideways",
+      "looking out to sea",
+      "off-camera gaze",
+      "white rattan daybed",
+      "coastal gazebo",
+      "feather quill",
       "open notebook",
-      "gentle smile",
-      "looking at viewer",
-      "white gazebo",
-      "white curtains",
-      "ocean view",
-      "afternoon",
-      "soft sunlight",
-      "breeze",
-      "high angle",
-      "cowboy shot"
+      "woven side table",
+      "citrus water carafe",
+      "chilled glass",
+      "sliced tropical fruit",
+      "folded linen cloth",
+      "seashell paperweights",
+      "loose pages",
+      "wooden deck",
+      "white drapes",
+      "cliffside rocks",
+      "turquoise waves",
+      "sea mist",
+      "ocean horizon",
+      "filtered sunlight",
+      "ocean breeze",
+      "airy summer",
+      "depth of field",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Pozyomka reclines gracefully on a pillowed white rattan daybed beneath a cliffside coastal pavilion, wearing a dusty-rose and champagne-gold embroidered bikini with sheer chiffon sleeves and a gold-trimmed wrap skirt. Resting a feather quill on her open hardcover notebook as sea breezes lift the sheer white drapes, she offers a serene, affectionate smile.",
-    "animaCaption": "Reclining languidly on a cushioned white rattan daybed in her dusty-rose gold-embroidered bikini, sheer chiffon sleeves, and wrap skirt, she pauses with a feather quill poised over her open notebook and smiles warmly toward the viewer. Sheer white cabana drapes billow softly against the afternoon sea horizon.",
+    "promptProse": "She reclines sideways across a cushioned white rattan daybed beneath an airy coastal gazebo, holding a slender feather quill near an open hardcover notebook while gazing serenely out across the sunlit ocean horizon. On the foreground woven side table sit a crystal carafe of citrus water, a chilled glass beaded with droplets, and a fresh plate of sliced tropical fruit. Relaxed afternoon clutter appears around her with a folded linen cloth near her feet, a pair of seashell paperweights holding down loose pages, and a woven straw tray resting flat on the deck. To the left billow translucent white gazebo drapes over jagged cliffside rocks, while sparkling turquoise waves and distant sea mist stretch across the right background. Warm filtered sunlight plays off crisp cool ocean breeze shadows as wispy drapes sway gently from a low-angle three-quarter wide shot.",
+    "animaCaption": "She reclines sideways on a cushioned white rattan daybed under a coastal gazebo, holding a feather quill by an open notebook while gazing at the ocean horizon. A crystal carafe of citrus water, a chilled glass, and sliced tropical fruit sit on the woven table. A folded linen cloth near her feet, seashell paperweights, and fluttering pages add relaxed clutter. Translucent white drapes and cliff rocks frame the left while turquoise waves stretch across the right background. Filtered sunlight meets crisp sea-breeze shadows with swaying drapes in a low-angle three-quarter wide shot.",
     "nsfwTokens": [
       "pink bikini",
       "gold embroidery",
@@ -67,6 +81,41 @@
       "pareo",
       "bare shoulders"
     ],
-    "nsfwProse": "She wears a dusty-rose and champagne-gold embroidered resort bikini paired with flowing sheer chiffon sleeves and a gold-trimmed wrap skirt."
+    "nsfwProse": "She wears a dusty-rose and champagne-gold embroidered resort bikini paired with flowing sheer chiffon sleeves and a gold-trimmed wrap skirt.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.85,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "citrus carafe and tropical fruit plate on side table",
+        "bbox": [
+          0.56,
+          0.72,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "billowing white gazebo drapes over cliff edge",
+        "bbox": [
+          0.04,
+          0.02,
+          0.68,
+          0.24
+        ]
+      },
+      {
+        "caption": "open notebook and seashell paperweights",
+        "bbox": [
+          0.64,
+          0.06,
+          0.88,
+          0.26
+        ]
+      }
+    ]
   }
 }

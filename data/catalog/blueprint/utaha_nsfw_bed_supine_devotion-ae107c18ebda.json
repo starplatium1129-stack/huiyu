@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "utaha_nsfw_bed_supine_devotion",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1438,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:25:37.899333700+00:00",
   "data": {
     "id": "utaha_nsfw_bed_supine_devotion",
-    "title": "霞之丘诗羽 · 卸下毒舌的床褥真心",
+    "title": "霞之丘诗羽 · 深夜卧榻的静谧沉思",
     "category": "成人私密",
     "characterId": "kasumigaoka_utaha",
-    "description": "毒舌作家在床上意外地安静。诗羽仰卧在大床上，黑发铺散成夜色，双腿轻微分开展露诱人身段。她只是仰着头，红瞳湿润地望着你，一言不发。到最后才气若游丝地补上一句——「……只有今晚，不毒舌了。因为……说不出口的话，全部都……在这里面了……」",
-    "location": "公寓卧室大床",
-    "action": "仰卧床榻双腿轻微分开自抚，黑发如夜色铺散，红瞳含水凝望动情无言",
+    "description": "深夜安静的公寓卧室内，她仰卧在深色床褥与软毯之间，乌黑长发铺散在枕面，侧眸望向床头暖黄微光。",
+    "location": "现代简洁公寓卧室，深色木质床头板、浅灰棉麻床品与暖黄台灯",
+    "action": "安静仰卧在铺着软毯的宽大床榻上，指尖轻搭在身旁合上的文库本封皮，视线偏往右侧昏黄床头灯",
     "timeOfDay": "深夜",
-    "lighting": "卧室幽暗暖光与湿润高光",
-    "camera": "vertical POV, supine, touching own body, emotional soft lighting, silent devotion",
-    "mood": "无言深情、卸下毒舌",
+    "lighting": "低照度暖黄床头灯洒出柔和光圈，四周墙壁渐暗成静谧靛灰阴影",
+    "camera": "略高角度四分之三广角取景，柔焦浅景深，宽画幅",
+    "mood": "静谧、温润、文艺、深邃",
     "sceneTags": [
       "nsfw",
       "lying_on_back",
@@ -27,21 +27,38 @@
       "bare_breasts",
       "tears"
     ],
-    "promptProse": "Utaha touches herself on the bed, looking toward the viewer with a tender expression in the dim warm light.",
+    "promptProse": "She reclines calmly on her back across rumpled dark cotton bedding beside a soft blanket, turning her gaze quietly to the side toward a low glowing bedside lamp. A narrow wooden nightstand holds a warm linen-shaded table lamp, a ceramic teacup on a saucer, and a neatly folded linen cloth. Two stacked paperback novels, a slim brass pen resting atop a manuscript page, and a half-empty glass water bottle clutter the corner edge of the table. Half-drawn curtains cover a tall window overlooking faint amber streetlights along the left wall, while a tall wooden bookshelf stuffed with paperbacks fills the right background. Warm tungsten lamp light blends softly into deep cool night shadows as sheer fabric barely shifts in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "nsfwProse": "",
     "promptTokens": [
+      "reclining",
       "on back",
-      "loose hair",
-      "bed",
-      "night",
-      "warm light",
-      "masturbation",
-      "looking at viewer",
-      "tender expression",
-      "pov"
+      "looking to the side",
+      "bedroom",
+      "dark bedding",
+      "soft blanket",
+      "pillow",
+      "wooden nightstand",
+      "linen-shaded lamp",
+      "ceramic teacup",
+      "folded linen cloth",
+      "paperback novels",
+      "brass pen",
+      "manuscript pages",
+      "water bottle",
+      "curtains",
+      "night window",
+      "streetlights",
+      "crowded bookshelf",
+      "warm tungsten light",
+      "cool night shadows",
+      "literary atmosphere",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R18",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -58,6 +75,41 @@
       "nipples",
       "pussy"
     ],
-    "animaCaption": "Lying on her back with her legs parted, she looks toward the viewer with a tender expression beneath the dim bedroom light."
+    "animaCaption": "She reclines on her back across dark bedding and a soft blanket, looking sideways toward a low bedside lamp. A wooden nightstand holds a linen-shaded lamp, a ceramic teacup, and a folded linen cloth. Two stacked paperbacks, a brass pen on manuscript pages, and a water bottle clutter the tabletop corner. Half-drawn curtains frame streetlights on the left, while a crowded wooden bookshelf fills the right background. Warm lamp light eases into cool shadows as sheer fabric shifts in a slightly elevated three-quarter view, candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.22,
+      0.86,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "Wooden nightstand with glowing linen-shaded lamp and teacup",
+        "bbox": [
+          0.36,
+          0.78,
+          0.76,
+          0.96
+        ]
+      },
+      {
+        "caption": "Half-drawn curtains framing distant amber streetlamps",
+        "bbox": [
+          0.04,
+          0.02,
+          0.48,
+          0.2
+        ]
+      },
+      {
+        "caption": "Tall bookshelf crowded with paperback novels",
+        "bbox": [
+          0.06,
+          0.76,
+          0.34,
+          0.96
+        ]
+      }
+    ]
   }
 }

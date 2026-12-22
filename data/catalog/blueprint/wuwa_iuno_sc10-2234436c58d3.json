@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_iuno_sc10",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3710,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "全裸仰卧深蓝丝绸床单，双手抓紧丝绸喘息",
+    "action": "斜倚在织有细碎银星暗纹的深蓝床榻软垫上，指尖轻抚床边搁着的月光石摆件，视线望向无垠的深夜星幕",
     "adult": true,
-    "animaCaption": "Lying completely nude on dark blue silk sheets with her blue twin tails fanned out around her, she bites her lip and gazes up with teary eyes and a crimson blush in the moonlight.",
-    "camera": "中近景，俯视视角",
+    "animaCaption": "She reclines on pillows beneath navy star-patterned blankets, brushing her fingers over a pale moonstone while looking away toward the open gallery. A brass telescope, a low inlaid table with a silver goblet, and a carved lunar chest stand nearby. Pressed wildflowers, a resting hourglass, and a folded linen cloth near her feet add serene detail. Indigo drapes sway on the left, a stone balcony overlooks clouds on the right, and a starry dome fills the background. Cool silver moonlight stretches long shadows as clouds drift slowly past in a slightly elevated wide shot.",
+    "camera": "微俯拍斜角广角构图，突出月光与深蓝织物的细腻层次",
     "category": "深层欢愉",
     "characterId": "iuno_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "深蓝星夜丝绸床单上，全裸的尤诺双马尾散开在枕畔，月光倾泻在她剧烈起伏的雪白胸口，她咬紧下唇泪眼迷离仰望镜头。",
+    "description": "观星塔顶层的圆形寝室宛如浮在云端，月华如同轻雾铺满深蓝丝绸床面，黄铜望远镜静立在露台边缘。",
     "id": "wuwa_iuno_sc10",
-    "lighting": "窗外银月与星空蓝辉勾勒纤细曲线",
+    "lighting": "柔和皎洁的银蓝月光笼罩床榻与地面，暗部泛着深邃靛青光泽",
     "location": "观星塔深蓝星绸寝床",
     "mature": true,
-    "mood": "星月沉沦",
+    "mood": "宁静、梦幻、星夜般深邃悠远",
     "negativeTokens": [
       "clothes",
       "censored"
@@ -34,31 +34,37 @@
       "sweat"
     ],
     "outfitId": "moonlit_silk_bed_nude_r18",
-    "promptProse": "Stretched completely nude across midnight-blue silk sheets beneath a starry window, Iuno spreads her long blue twin tails across the pillows, biting her lower lip with a deep crimson blush.",
+    "promptProse": "She reclines against stacked pillows covered in deep navy star-patterned blankets, tracing her fingertips gently over a glowing pale moonstone sphere while looking away toward the open arched gallery. Set near the curved bed stand a slender brass telescope angled skyward, a low inlaid table holding a silver water goblet, and a lidded dark wooden chest etched with lunar phases. A few scattered pressed wildflowers, a delicate hourglass resting sideways with halted sand, and a folded linen cloth near her feet complete the serene sanctuary. To the left hang translucent indigo canopy drapes stirred by high-altitude air, to the right spans a panoramic stone balcony overlooking clouds and distant peaks, and the star-lit dome arches smoothly behind her. Pure silver-blue moonlight casts long calm shadows across the navy blankets as distant clouds drift slowly past, captured in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "twin tails",
-      "long hair",
-      "hair spread out",
-      "crescent hair ornament",
-      "nude",
-      "completely nude",
-      "bare breasts",
-      "nipples",
-      "lying",
-      "on back",
-      "spread legs",
-      "heavy blush",
-      "teary eyes",
-      "biting lip",
-      "looking at viewer",
-      "bed",
-      "dark blue silk sheets",
-      "moonlight",
-      "starry sky",
-      "from above",
-      "medium close-up"
+      "reclining on bed",
+      "looking away",
+      "off-camera gaze",
+      "navy blanket",
+      "star-patterned bedding",
+      "moonstone sphere",
+      "brass telescope",
+      "inlaid table",
+      "silver goblet",
+      "carved wooden chest",
+      "pressed wildflowers",
+      "hourglass",
+      "folded linen cloth",
+      "indigo canopy drapes",
+      "stone balcony",
+      "cloud sea",
+      "distant peaks",
+      "star-lit dome",
+      "silver-blue moonlight",
+      "long shadows",
+      "drifting clouds",
+      "high altitude breeze",
+      "celestial sanctuary",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "dreamy mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -77,6 +83,41 @@
       "medium close-up"
     ],
     "timeOfDay": "深夜",
-    "title": "尤诺 · 深蓝星绸床榻全裸仰躺月华倾泻"
+    "title": "尤诺 · 深蓝星绸床榻的月华倾泻",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.85,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "slender brass telescope angled skyward",
+        "bbox": [
+          0.22,
+          0.68,
+          0.78,
+          0.9
+        ]
+      },
+      {
+        "caption": "inlaid table with silver water goblet",
+        "bbox": [
+          0.56,
+          0.1,
+          0.84,
+          0.3
+        ]
+      },
+      {
+        "caption": "open balcony overlooking moonlit clouds",
+        "bbox": [
+          0.06,
+          0.64,
+          0.44,
+          0.98
+        ]
+      }
+    ]
   }
 }

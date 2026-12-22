@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_ramen_night",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 79,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:55:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "tokisaki_kurumi_ramen_night",
     "title": "时崎狂三 · 深夜拉面",
     "category": "现代日常",
     "characterId": "tokisaki_kurumi",
-    "description": "深夜街角温暖的拉面摊里，狂三坐在吧台高脚凳上，双手捧着热气腾腾的豚骨拉面大碗，眼神里满是少女般的满足与好奇。她转过脸狡黠地向你眨眨眼——「深夜的平民美食果然有一种难以抗拒的魔力呢……怎么，难道精灵就不能喜欢吃拉面吗？」",
-    "location": "街角拉面店",
-    "action": "坐在高脚凳上双手捧住刚端来的拉面碗，转脸眨眼，筷子留在吧台上",
+    "description": "深夜温暖的街角拉面店里，热腾腾的豚骨香气弥漫在木质吧台前。她坐在高脚圆凳上双手轻轻捧起瓷碗，低头细闻热气袅袅的汤香，露出满足浅笑。",
+    "location": "intimate late-night corner ramen shop counter",
+    "action": "坐在街角拉面店高脚凳上双手捧起热腾腾的豚骨拉面碗，低头闻香浅笑",
     "timeOfDay": "深夜",
-    "lighting": "暖黄灯光与蒸汽",
-    "camera": "cozy three-quarter medium shot across late-night street ramen counter through warm steam",
-    "mood": "静谧烟火气",
+    "lighting": "warm amber pendant lamps glowing over steaming broth against cool blue alley outside",
+    "camera": "slightly elevated three-quarter wide shot along counter, candid framing, rich bokeh，宽画幅",
+    "mood": "cozy, appetizing, nocturnal",
     "sceneTags": [
       "ramen_counter",
       "tall_stool",
@@ -31,35 +31,81 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "Framed in a cozy three-quarter medium shot at a warm street-corner ramen counter late at night, Kurumi sits on a tall stool cupping a steaming tonkotsu ramen bowl in both hands with unused chopsticks resting neatly beside her, turning to flash the viewer a playful, delighted wink through the rising steam. Warm pendant lighting bathes the counter in inviting amber glow.",
+    "promptProse": "She sits perched on a worn red vinyl barstool at a narrow wooden ramen counter, lifting a steaming ceramic bowl of tonkotsu ramen with both hands while smiling softly downward into the aromatic rising steam. A small dish of pickled ginger, a squat bottle of chili oil, and a wooden box holding bamboo chopsticks rest directly beside her elbow on the glossy counter. Authentic late-night diner clutter includes damp condensation rings under an iced water glass, crumpled paper napkins inside a metal dispenser, and hand-painted wooden menu plaques hanging overhead. Steaming stainless steel pots and a darkened kitchen curtain anchor the left side, while a misty glass storefront window on the right looks out onto wet blue neon street reflections. Warm tungsten pendant glow contrasts warmly with cool rainy night outside as steam ribbons curl upward in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "street corner ramen shop",
-      "wooden ramen counter",
-      "tall bar stool",
-      "sitting",
-      "cupping hot ramen bowl",
-      "both hands",
-      "rising steam",
-      "chopsticks on counter",
-      "turning head",
-      "looking at viewer",
-      "playful cheeky wink",
-      "satisfied smile",
-      "late night",
-      "warm pendant lamp",
-      "cozy golden light",
-      "medium shot",
+      "sitting on barstool",
+      "holding ramen bowl",
+      "looking down",
+      "gentle smile",
+      "off-camera gaze",
+      "late-night ramen shop",
+      "wooden diner counter",
+      "tonkotsu ramen",
+      "rising steam ribbons",
+      "chili oil bottle",
+      "pickled ginger dish",
+      "chopstick box",
+      "iced water glass",
+      "napkin dispenser",
+      "wooden menu plaques",
+      "stainless steel pots",
+      "kitchen fabric curtain",
+      "misty storefront window",
+      "blue neon reflections",
+      "warm pendant lamps",
+      "cool night contrast",
+      "glossy worn wood",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "rich bokeh",
+      "photo background",
+      "cozy nocturnal mood",
+      "red vinyl stool"
     ],
     "negativeTokens": [
       "chopsticks in hands"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "casual",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In a cozy three-quarter medium shot at a late-night ramen counter, she sits on a stool cupping a steaming bowl in both hands and turning to flash a playful wink through warm lamp-lit steam."
+    "animaCaption": "She sits on a worn red barstool at a wooden ramen counter, cradling a steaming bowl of tonkotsu ramen while smiling down into the fragrant mist. A chili oil bottle, pickled ginger dish, and chopstick box rest beside her. Water glass condensation, crumpled paper napkins, and hanging wooden menu plaques enrich the intimate diner. Steaming steel kitchen pots line the left, while a misty glass window reveals cool blue street neon on the right. Warm pendant lamps illuminate curling steam ribbons in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.89,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden counter with ramen bowl, chili oil, and chopstick box",
+        "bbox": [
+          0.56,
+          0.52,
+          0.96,
+          0.9
+        ]
+      },
+      {
+        "caption": "steaming stainless steel pots beneath kitchen menu plaques",
+        "bbox": [
+          0.06,
+          0,
+          0.72,
+          0.22
+        ]
+      },
+      {
+        "caption": "misty storefront window reflecting cool blue street neon",
+        "bbox": [
+          0.08,
+          0.66,
+          0.54,
+          0.99
+        ]
+      }
+    ]
   }
 }

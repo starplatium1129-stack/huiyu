@@ -1,40 +1,53 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_snowy_wall",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 993,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "披袍立于雪中眺望",
-    "camera": "cowboy shot",
+    "action": "坐在覆雪的城垛石台边缘，单手轻扶冰冷砖石墙面，偏头安静望向远方白茫茫的雪原",
+    "camera": "略低角度的广角横幅构图，强调绵延城墙与茫茫雪野的广阔空间感",
     "category": "日常羁绊",
     "characterId": "krista_lenz",
     "coverageTags": [],
-    "description": "落雪的城墙垛口，希斯特里亚披着加冕的白袍与斗篷望向墙外的雪原，金发上落满细雪，王冠在阴沉的雪光里静静发光——「墙外的雪，和墙内一样白。总有一天，大家都能一起看到。」",
+    "description": "落雪的城墙高处辽阔安静，她坐在覆满厚雪的城垛石台上，一手轻轻扶住冰冷石墙，偏头安静眺望银装素裹的无垠荒原。",
     "id": "krista_lenz_snowy_wall",
-    "lighting": "雪光阴沉",
-    "location": "落雪的城墙",
-    "mood": "悲悯坚定",
+    "lighting": "铅灰雪空漫射出纯净柔和的冷白光，与城墙角落微弱跳动的火把暖光形成对比",
+    "location": "雪花飘落的古老城墙垛口",
+    "mood": "宁静苍茫、冬日纯净、坚韧温柔",
     "negativeTokens": [],
     "outfitId": "coronation_winter_wall",
-    "promptProse": "Historia stands wrapped in her cloak among the snowy battlements, gazing beyond the wall. Overcast snowlight catches her crown above the muted snowfield.",
+    "promptProse": "She sits quietly perched on the broad snowy sill of a weathered fortress battlement, bracing one hand on frosted stone while looking away across endless pale snowfields. Foreground details feature thick drifted snow caps, an iron brazier glowing softly nearby, and crisp frost crystals lining mortar grooves. Subtle guard-post clutter includes a coiled hemp rope, a rusted steel bucket with frozen rim, and wind-blown pine needles. Massive stone crenellations recede deeply along the left wall while misty pine forests and grey winter horizons stretch across the right background. Soft overcast silver daylight balances warm amber embers as delicate snowflakes drift steadily, captured in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "battlement",
-      "stone wall",
-      "snow",
-      "snowing",
-      "snowflakes in hair",
-      "white cloak",
-      "crown",
+      "sitting on battlement",
       "looking away",
-      "solemn expression",
-      "overcast",
-      "overcast light",
-      "cowboy shot"
+      "snowy fortress wall",
+      "snowfields",
+      "frosted stone",
+      "iron brazier",
+      "ember glow",
+      "frost crystals",
+      "coiled hemp rope",
+      "rusted bucket",
+      "pine needles",
+      "stone crenellations",
+      "misty pine forest",
+      "winter horizon",
+      "falling snowflakes",
+      "overcast silver light",
+      "warm fire contrast",
+      "quiet endurance",
+      "ancient wall",
+      "cold purity",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "subtle mist",
+      "fantasy winter"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "snow",
       "wall",
@@ -46,6 +59,41 @@
     ],
     "timeOfDay": "白天",
     "title": "希斯特里亚 · 雪原眺望",
-    "animaCaption": "Wrapped in her white coronation cloak atop the snowy battlements, Historia gazes calmly across the distant frozen plain with fine snow dusting her blonde hair. Muted overcast light catches the rim of her crown."
+    "animaCaption": "She sits on a snowy stone battlement ledge, bracing one hand on frosted brick while looking away across pale snowfields. Thick snow caps and a glowing iron brazier sit nearby. Coiled rope, a frosted bucket, and pine needles mark the post. Massive stone walls recede along the left while misty snowy forests spread across the right. Soft overcast winter skylight balances warm glowing brazier embers as delicate snowflakes drift steadily down, framed in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "iron brazier glowing warmly in snow",
+        "bbox": [
+          0.54,
+          0.06,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "massive stone crenellations along wall",
+        "bbox": [
+          0.1,
+          0.02,
+          0.5,
+          0.24
+        ]
+      },
+      {
+        "caption": "misty snow-blanketed pine forest below",
+        "bbox": [
+          0.34,
+          0.68,
+          0.72,
+          0.96
+        ]
+      }
+    ]
   }
 }

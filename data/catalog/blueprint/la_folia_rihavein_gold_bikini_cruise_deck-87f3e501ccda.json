@@ -1,49 +1,97 @@
 {
   "kind": "blueprint",
   "id": "la_folia_rihavein_gold_bikini_cruise_deck",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2743,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "la_folia_rihavein_gold_bikini_cruise_deck",
     "characterId": "la_folia_rihavein",
     "outfitId": "cruise_ship_gold_bikini",
-    "title": "拉·芙利亚 · 游轮甲板的灿金比基尼回眸",
+    "title": "拉·芙利亚 · 游轮柚木甲板躺椅品饮",
     "category": "盛夏海滨",
-    "description": "巡航于热带蔚蓝海域的皇家游轮私人阳光甲板上，海风吹拂着白帆。拉·芙利亚身穿华丽耀眼的金色系带比基尼倚在木质甲板护栏旁。银白长发在阳光下散发着钻石般的璀璨光华，无可挑剔的皇女身段在海天一色间尽情舒展。她微微侧过脸颊回首轻笑，祖母绿眼眸中尽是高贵从容与撩人心弦的调皮神色。",
-    "action": "身穿金色系带比基尼倚在甲板护栏旁，长发随风飞扬，举杯优雅微笑",
-    "recommendedSize": "832x1216",
-    "location": "private sun deck of luxury cruise ship with panoramic ocean views",
+    "description": "午后海风轻拂豪华游轮私人日光甲板，她斜倚在柚木躺椅上轻举高脚冷饮杯，悠然眺望海天一线。",
+    "action": "斜倚游轮柚木躺椅上轻举高脚冷饮杯眺望海面",
+    "recommendedSize": "1536x960",
+    "location": "豪华游轮私人柚木日光甲板",
     "timeOfDay": "afternoon",
-    "lighting": "brilliant tropical sunlight glistening on azure water and gold bikini fabric",
-    "camera": "full_body",
-    "mood": "俏皮与端庄",
-    "promptProse": "Leaning on the polished teak railing of a luxury cruise ship, La Folia dazzles in a shimmering gold bikini. The ocean wind whips her long silver hair as she glances over her shoulder with an enchanting, aristocratic smile.",
+    "lighting": "明媚午后海面反射璀璨阳光，在遮阳伞下与柚木甲板上交织明暗光影",
+    "camera": "略高角度三分之二侧面抓拍宽幅构图，开阔清爽景深",
+    "mood": "华丽悠然、夏日假期、海阔天空",
+    "promptProse": "She reclines comfortably on a cushioned teak sun lounger on a private cruise deck, looking out lazily toward the glittering sea horizon while lifting a chilled stemmed goblet of citrus spritz. On the brass side table sit tortoiseshell sunglasses, a glistening silver ice bucket, and an open hardcover novel. A folded cream linen cloth draped over the armrest, condensation trails, and sea-spray sheen on deck planks add summer warmth. A tall cream canvas umbrella casts diagonal shade over the cabin bulkhead to the left, while the glass railing opens onto panoramic azure ocean waves on the right. Crisp midday sunlight dazzles across sparkling water against cool shade as breezes stir the umbrella fringe in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "long hair",
-      "bikini",
-      "gold bikini",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "deck",
-      "ship",
-      "ocean",
-      "sunlight",
-      "wind",
-      "aristocratic smile",
-      "looking at viewer",
-      "full body"
+      "reclining",
+      "sun lounger",
+      "teak deck",
+      "looking away",
+      "looking at ocean",
+      "stemmed glass",
+      "citrus drink",
+      "brass side table",
+      "ice bucket",
+      "sunglasses",
+      "open book",
+      "linen cloth",
+      "canvas umbrella",
+      "glass railing",
+      "cruise ship",
+      "azure ocean",
+      "horizon",
+      "sparkling water",
+      "afternoon sunlight",
+      "cool shade",
+      "summer breeze",
+      "photo background",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "La Folia standing on a cruise ship deck in a gold bikini, smiling with silver hair in the wind.",
+    "animaCaption": "She reclines on a cushioned teak sun lounger on a private cruise ship deck, looking out toward the glittering horizon while lifting a chilled stemmed glass. A brass side table holds sunglasses, a glistening ice bucket, and an open hardcover book. A cream linen cloth on the armrest and condensation drops add breezy realism. A tall cream umbrella casts diagonal shade to the left, while a clear deck railing reveals panoramic azure ocean on the right. Bright midday sunlight balances cool umbrella shade as sea breezes stir the fringe in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "cream canvas umbrella casting diagonal shade on deck",
+        "bbox": [
+          0.04,
+          0.03,
+          0.56,
+          0.3
+        ]
+      },
+      {
+        "caption": "brass side table with silver ice bucket and sunglasses",
+        "bbox": [
+          0.56,
+          0.6,
+          0.86,
+          0.82
+        ]
+      },
+      {
+        "caption": "panoramic azure ocean horizon beyond glass railing",
+        "bbox": [
+          0.08,
+          0.66,
+          0.52,
+          0.97
+        ]
+      }
+    ]
   }
 }

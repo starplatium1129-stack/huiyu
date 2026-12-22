@@ -1,43 +1,58 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_ship_deck_night",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 608,
   "createdAt": null,
-  "updatedAt": "2026-11-22T01:48:55.068887900+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "手扶船舷侧身回眸，毛毯拢于肩头迎风伫立",
-    "camera": "from behind, three quarter view, cowboy shot",
+    "action": "舒适斜倚在厚重钢制船舷护栏旁，一手轻拢垂落的软毯边缘，侧首望向船尾泛起的苍白浪花",
+    "camera": "略低的斜侧三分之二宽幅构图，拉长钢铁甲板透视与海天纵深",
     "category": "泰拉日常",
     "characterId": "skadi_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "夜航中破浪前行的甲板船舷旁，刺骨的夜风吹动深海风衣的衣角与及膝银发。察觉到身后走近的脚步，斯卡蒂微微侧身回眸，将肩上的毛毯稍稍拢紧，眼神中浮现出一丝难得的温和。",
+    "description": "罗德岛舰船外甲板夜风飒飒，她轻倚在冰凉船舷旁，肩边松搭毛毯远望深邃星海。",
     "id": "skadi_arknights_ship_deck_night",
-    "lighting": "贴壁黄铜灯照暖甲板和拢住的毛毯，冷月光照出船尾白色航迹",
+    "lighting": "甲板低矮警示灯洒下暖橘微光，与头顶清冷星夜形成沉稳对比",
     "location": "罗德岛舰船外甲板船舷",
-    "mood": "柔和依恋",
+    "mood": "沉静、辽阔、伴着发动机低鸣与海风的夜航时刻",
     "negativeTokens": [],
     "outfitId": "deep_sea_hunter_trench_coat",
-    "promptProse": "On the aft deck at night, Skadi looks back over one shoulder as she gathers a charcoal wool blanket in both hands and lifts it toward the collar of her dark hunter coat. Salt air lifts her long white hair. The railing runs through the middle distance above the silver wake, with a low deck lantern warming the closest boards. A rear three-quarter view leaves space beyond her to see the wake narrowing toward the horizon.",
+    "promptProse": "She leans casually against a heavy riveted steel ship railing along the dark outer deck, fingers holding a soft blanket loosely over her arm gazing out at foaming wakes below. Nearby rest a metal thermos beside coiled ropes, a caged amber bulkhead lamp, and a steel ventilation grate. Authentic vessel clutter includes faint salt crust tracing painted seams, chipped safety stripes along steel plates, and water droplets glistening near her feet. On the left, towering ship superstructure decks glow with sparse cabin portholes, while on the right infinite night ocean spreads smoothly under brilliant stars and faint horizon mist. Warm amber bulkhead light contrasts cool midnight blue shadows as steady sea winds sweep across open railings, captured in a slightly low three-quarter candid wide shot with cinematic depth of field.",
     "promptTokens": [
-      "standing",
-      "looking back",
-      "from behind",
-      "blanket",
       "ship deck",
-      "railing",
-      "wall lamp",
-      "lantern",
-      "ocean",
-      "waves",
-      "night sky",
-      "moonlight",
-      "wind",
-      "cowboy shot"
+      "night voyage",
+      "leaning on railing",
+      "looking away",
+      "looking out",
+      "soft blanket",
+      "riveted steel",
+      "ship railing",
+      "metal thermos",
+      "coiled ropes",
+      "bulkhead lamp",
+      "ventilation grate",
+      "salt crust",
+      "yellow stripes",
+      "water droplets",
+      "superstructure",
+      "cabin portholes",
+      "foaming wake",
+      "night ocean",
+      "starry sky",
+      "horizon mist",
+      "amber light",
+      "midnight blue shadows",
+      "sea wind",
+      "slightly low angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "ship deck",
       "railing",
@@ -48,7 +63,42 @@
       "ocean"
     ],
     "timeOfDay": "夜晚",
-    "title": "斯卡蒂 · 夜航甲板的披风回眸",
-    "animaCaption": "She looks back while drawing the plain wool blanket up with both hands behind the collar of her coat. A deck lantern warms the boards near the rail, and the broad wake is bright with moonlight astern."
+    "title": "斯卡蒂 · 夜航甲板的披毯守望",
+    "animaCaption": "She leans against a riveted steel ship railing on an outer deck, holding a soft blanket while looking out at foaming wakes. A metal thermos, coiled mooring ropes, and a caged amber bulkhead lamp sit nearby. Salt crust, chipped yellow stripes, and damp droplets mark steel plates near her feet. Cabin portholes glow on the superstructure leftward while endless starry ocean spreads rightward. Warm amber lamp light contrasts cool night shadows in a slightly low candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "coiled heavy mooring ropes beside metal deck thermos",
+        "bbox": [
+          0.6,
+          0.66,
+          0.86,
+          0.88
+        ]
+      },
+      {
+        "caption": "warm amber caged bulkhead lamp mounted on steel wall",
+        "bbox": [
+          0.16,
+          0.08,
+          0.38,
+          0.24
+        ]
+      },
+      {
+        "caption": "foaming pale ship wake trailing across dark night ocean",
+        "bbox": [
+          0.36,
+          0.72,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

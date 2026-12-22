@@ -1,43 +1,59 @@
 {
   "kind": "blueprint",
   "id": "hoshino_ai_r18_dressing_room",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 960,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "晴空阳台边微敞薄衫回眸浅笑",
+    "action": "斜倚在玻璃门框旁手持冰镇柑橘玻璃杯，侧头望向湛蓝天际与轻风吹拂的绿植",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "medium shot",
+    "camera": "微低斜三分之二广角构图，明亮清爽通透景深",
     "category": "成人",
     "characterId": "hoshino_ai",
     "coverageTags": [],
-    "description": "私密公寓阳光露台上，明媚海风轻拂星野爱的紫色发丝，身上宽大的薄白衬衫滑落肩头，俯瞰着蔚蓝海天侧身回眸，星瞳闪烁，充沛阳光勾勒着白皙锁骨与曼妙侧胸。",
+    "description": "白天晴空湛蓝无云，她斜倚在明亮阳光露台的推拉玻璃门框边，一手轻握盛着冰柑橘饮品的玻璃杯，侧头望向远处舒展的白云。",
     "id": "hoshino_ai_r18_dressing_room",
     "kreaStyleHint": "",
-    "lighting": "clear morning sunlight across the balcony and open curtains",
-    "location": "私密公寓阳光露台",
-    "mood": "晴空浪漫",
+    "lighting": "明澈高空阳光映亮透明玻璃杯与露台瓷砖，门框内侧泛着微凉蓝影",
+    "location": "阳光洒满的高层公寓晴空露台与玻璃门框",
+    "mood": "明媚、自由而闪闪发光的午后片刻",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_balcony_blouse",
-    "promptProse": "Adult Ai stands beside the balcony railing and looks back, her lightweight oversized white blouse resting off one shoulder above a lavender short skirt. Morning light enters past the curtains, with the sea beyond the railing.",
+    "promptProse": "She leans lazily against a sunlit sliding glass balcony door frame high above the city, holding a chilled glass of pale citrus water while looking sideways toward drifting bright clouds. On a small white iron bistro table rest a folded glossy magazine, ceramic coasters, and a potted lavender bush swaying softly in the breeze. Tiny condensation droplets, dappled leaf patterns, and crisp warm sunlight bands cross the pale terrace tiles near her feet. Sheer indoor curtains billow softly on the left side, sleek steel terrace railings frame the right, and an endless cerulean sky stretches far across the bright distant skyline. Brilliant midday sunlight sparkles through clear glass against cool indoor shadows in a low-angle candid three-quarter wide shot.",
     "promptTokens": [
-      "adult",
-      "open oversized white blouse",
-      "off shoulder",
-      "lavender short skirt",
-      "standing",
-      "looking back",
-      "balcony",
-      "curtains",
-      "morning",
-      "sea",
-      "window light"
+      "leaning on doorframe",
+      "looking to the side",
+      "off-camera gaze",
+      "sliding glass door",
+      "citrus water glass",
+      "condensation beads",
+      "white bistro table",
+      "folded magazine",
+      "ceramic coasters",
+      "potted lavender",
+      "terrace tiles",
+      "sheer curtains",
+      "steel railing",
+      "cerulean sky",
+      "bright clouds",
+      "distant skyline",
+      "sunlit balcony",
+      "midday sunlight",
+      "cool indoor shade",
+      "gentle breeze",
+      "sparkling glass",
+      "airy atmosphere",
+      "low-angle view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "balcony",
@@ -51,7 +67,42 @@
       "daylight"
     ],
     "timeOfDay": "白天",
-    "title": "星野爱 · 阳台晴空薄衫微敞",
-    "animaCaption": "She looks back beside the railing with the sea beyond it."
+    "title": "星野爱 · 晴空露台的午后微风",
+    "animaCaption": "She leans against a sunlit sliding glass terrace door frame, holding chilled citrus water while looking sideways at bright drifting clouds. A folded magazine, ceramic coasters, and potted lavender sit on a white iron bistro table. Condensation beads and sunlit bands scatter across the pale balcony tiles. Billowing sheer curtains soften the left, steel railings frame the right, and cerulean sky fills the rear. Bright midday sun sparkles through glass in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.19,
+      0.34,
+      0.85,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "sheer white curtains billowing indoors",
+        "bbox": [
+          0.06,
+          0.03,
+          0.78,
+          0.27
+        ]
+      },
+      {
+        "caption": "white iron bistro table with lavender pot",
+        "bbox": [
+          0.56,
+          0.62,
+          0.86,
+          0.88
+        ]
+      },
+      {
+        "caption": "cerulean sky over bright city skyline",
+        "bbox": [
+          0.08,
+          0.66,
+          0.48,
+          0.97
+        ]
+      }
+    ]
   }
 }

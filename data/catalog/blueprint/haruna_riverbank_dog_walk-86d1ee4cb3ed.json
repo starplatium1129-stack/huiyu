@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "haruna_riverbank_dog_walk",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1763,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:12:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "haruna_riverbank_dog_walk",
-    "title": "西连寺春菜 · 黄昏河堤与爱犬马隆的悠闲散步",
+    "title": "西连寺春菜 · 黄昏河堤与爱犬马隆的悠闲时光",
     "characterId": "sairenji_haruna",
     "outfitId": "casual_summer",
     "category": "温情日常",
-    "action": "沿河堤草坡牵着小狗散步，一手握住连接狗项圈的牵引绳，另一手拢住耳边被晚风吹乱的短发，回眸温柔微笑",
-    "camera": "medium shot, slightly low angle, warm sunset framing",
-    "lighting": "夕阳黄金时刻柔和漫射光与河面金色波光倒影",
+    "action": "蹲坐在河堤青草斜坡上牵着牵引绳轻抚爱犬，侧头沐浴黄昏晚风",
+    "camera": "low-angle three-quarter candid wide shot across grassy slope, shallow depth of field，宽画幅",
+    "lighting": "warm golden-orange dusk backlight with soft cool emerald shadows across sloped grass",
     "location": "彩南町平缓的河堤青草斜坡",
-    "mood": "恬静治愈",
+    "mood": "heartwarming, peaceful, nostalgic",
     "timeOfDay": "傍晚",
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "riverbank",
       "grass",
@@ -30,33 +30,79 @@
     "coverageTags": [
       "iconic"
     ],
-    "description": "落日熔金的彩南町河堤上，春菜穿着清爽的浅粉短袖上衣与洁白长裙。她一手牵着欢快小跑的波士顿梗犬马隆，一手轻挽被晚风吹乱的耳边短发。夕阳将她温柔的侧颜与眼眸染上一层暖橙色光晕，转过身来展颜微笑，画面充满了宁静而惬意的生活气息。",
+    "description": "傍晚的河堤青草斜坡被晚霞染成温暖金橙色。她蹲坐在草坡上轻抚身旁爱犬，手里牵着牵引绳，侧头安静沐浴黄昏晚风。",
     "promptTokens": [
-      "grassy riverbank",
-      "river background",
-      "walking dog",
-      "small boston terrier",
-      "holding dog leash",
-      "tucking hair behind ear",
-      "looking back",
-      "looking at viewer",
-      "warm gentle smile",
+      "crouching pose",
+      "petting dog",
+      "holding slack leash",
+      "looking to the side",
+      "off-camera gaze",
+      "fluffy golden dog",
+      "grassy riverbank slope",
+      "canvas tote bag",
+      "collapsible pet bowl",
+      "white clover blossoms",
+      "tall dry grass",
+      "dirt path edge",
+      "small pebbles",
+      "sparkling river",
+      "paved bike path",
+      "utility poles",
+      "distant town rooftops",
+      "sunset clouds",
+      "dandelion fluff",
+      "golden dusk backlight",
+      "emerald grass shadows",
       "evening breeze",
-      "sunset",
-      "golden hour",
-      "amber water reflections",
-      "warm rim light",
-      "medium shot",
-      "slightly low angle",
-      "depth of field"
+      "warm nostalgia",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
-    "promptProse": "Captured in a warm slightly low horizontal medium shot along a grassy riverside slope at golden hour, Haruna walks with her small Boston terrier trotting happily ahead on its leash while her free hand tucks windblown hair behind her ear, turning back toward the viewer with a gentle smile. Rich sunset gold warms her face and shimmers across the river behind.",
+    "promptProse": "Crouching gently on a soft grassy riverbank slope, she strokes a fluffy golden dog seated beside her while holding a slack woven leash and gazing sideways into the warm evening breeze. A small canvas tote bag, a metal collapsible water bowl, and a dandelion stem resting on the clover patch sit near her knee. Scattered wild white clover blossoms, bent blades of tall dry grass, and tiny smooth pebbles dot the dirt path rim near her feet. A wide sparkling river curves gently along the left embankment, wooden power poles and a paved bike path rise along the right crest, and glowing town rooftops fade beneath amber clouds in the background. Warm sunset backlight rims the grass blades against cool emerald ground shadows while dandelion fluff drifts slowly sideways, captured in a low-angle three-quarter candid wide shot.",
     "negativeTokens": [
       "nsfw",
       "nude"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "In a warm slightly low horizontal medium shot on a grassy riverbank at sunset, she walks her small dog on a leash while tucking windblown hair behind her ear and looking back with a gentle smile in golden-hour light."
+    "animaCaption": "She crouches warmly on a grassy riverbank slope, gently petting a fluffy golden dog beside her while holding a slack leash and gazing sideways into the breeze. A small canvas tote bag, a collapsible pet bowl, and clover tufts rest close by on the grass. White clover blossoms, tall dry grass blades, and small pebbles scatter along the dirt path rim. A gleaming river bends across the left, a paved crest and utility poles line the right, and distant rooftops glow beneath sunset clouds. Golden dusk backlight contrasts against cool green shadows as fluff floats gently sideways in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "fluffy golden dog sitting calmly beside canvas tote on grassy slope",
+        "bbox": [
+          0.54,
+          0.64,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "wide sparkling river curving peacefully along left embankment",
+        "bbox": [
+          0.16,
+          0.02,
+          0.62,
+          0.26
+        ]
+      },
+      {
+        "caption": "utility poles and sunset clouds above distant town skyline",
+        "bbox": [
+          0.05,
+          0.66,
+          0.36,
+          0.97
+        ]
+      }
+    ]
   }
 }

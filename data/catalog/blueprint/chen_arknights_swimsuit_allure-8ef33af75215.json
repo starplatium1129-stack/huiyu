@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3227,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:06:35.024069500+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "chen_arknights_swimsuit_allure",
     "characterId": "chen_arknights",
@@ -14,7 +14,7 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "lungmen_cyan_zip_monokini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -30,14 +30,14 @@
       "tassel"
     ],
     "nsfwProse": "She wears a dark-cyan high-collar one-piece swimsuit with black seams, a front zipper and a small red tassel at the hip.",
-    "title": "陈 · 观海栈桥上的休假警戒巡视",
-    "action": "背手立于悬崖观海栈桥尽头，海风猛烈吹拂深蓝高马尾，单手下意识按在腰间常挂配剑的位置",
-    "location": "海滨悬崖木质步道观景台尽头",
+    "title": "陈 · 观海栈桥的傍晚海风",
+    "action": "轻坐于栈桥木栏旁的长凳边缘，单手按住木质扶手，侧脸平静望向翻涌海浪",
+    "location": "海滨悬崖木质栈桥观景台尽头",
     "timeOfDay": "傍晚",
-    "lighting": "落日橙边扫亮栏杆和龙角，蓝紫海面与深青泳装分出两层",
-    "camera": "three quarter view, from below, cowboy shot",
-    "mood": "英姿飒爽、习惯性警觉与放下重担后的坦然舒缓",
-    "description": "天际的晚霞如同一幅烧透的锦缎。陈督察站在栈桥的最前哨，深蓝色的高马尾在暴烈海风中肆意狂舞，高领泳衣勾勒出长年严苛操练所铸造的紧致线条。察觉到熟悉的脚步声，她紧绷的肩线终于放松了半分，侧过脸无奈地轻笑了一声——「别总无声无息地走在别人背后。……这里的视野确实很好，没有公文，没有呼叫器。既然你特意跟上来了，就陪我站到天黑吧。」",
+    "lighting": "低垂夕阳将海面与栈桥木板映照得金红璀璨，浪花边缘泛着冷白反光",
+    "camera": "略高的侧向广角构图，舒展木栈道透视与悬崖海景",
+    "mood": "洒脱、警觉、暮海宁静",
+    "description": "傍晚的悬崖观海栈桥海风呼啸，她坐在木质观景台长凳边缘回望海天交界处，夕阳余晖将木栈板染成温暖琥珀色。",
     "sceneTags": [
       "pier",
       "railing",
@@ -49,23 +49,36 @@
       "wind"
     ],
     "promptTokens": [
-      "standing",
-      "looking back",
-      "hand on own hip",
-      "pier",
-      "railing",
-      "cliff",
-      "ocean",
-      "waves",
-      "sunset",
-      "backlighting",
-      "wind",
-      "from below",
-      "three quarter view",
-      "cowboy shot"
+      "perching on bench",
+      "looking out",
+      "cliffside pier",
+      "wooden boardwalk",
+      "lookout rail",
+      "brass telescope",
+      "rope bollard",
+      "sea spray",
+      "windblown sand",
+      "water bottle",
+      "peeling paint",
+      "rocky cliffs",
+      "foaming surf",
+      "sea stacks",
+      "evening waves",
+      "fiery sunset",
+      "gold reflections",
+      "slate shadows",
+      "brisk sea wind",
+      "coastal horizon",
+      "weathered timber",
+      "peaceful evening",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "A low view runs along the weathered clifftop boardwalk toward Ch’en at the final railing. She faces the open sea and turns her eyes over her shoulder, her right palm staying at the hip where she usually carries her sword. The wind lifts her high blue ponytail and flutters the small red cord at the seam of her dark-cyan swimwear. Beyond the rail, stepped cliffs fall away to violet water edged with white breakers. One band of late sun runs along the top rail and catches the curve of her horns.",
-    "animaCaption": "At the far end of the boardwalk she looks back over her shoulder, one hand resting at her hip and her high ponytail blowing out over the railing. The rail leads the eye toward the cliff and the surf breaking far below.",
+    "promptProse": "She perches thoughtfully on a weathered timber bench beside the edge of a cliffside wooden lookout pier, pressing one hand calmly against the rail while looking out toward rolling evening waves. A brass coin-operated telescope, thick rope bollards, and salty sea spray occupy the foreground and midground. Everyday coastal details include dry windblown sand grains, a small unopened water bottle, and peeling sea-blue paint on the balustrade. Steep rocky cliffs drop sharply into foaming surf on the left, the long plank boardwalk trails inland on the right, and a fiery orange sun sinks behind misty sea stacks in the background. Blazing sunset gold contrasts with cool slate ocean shadows as brisk gusts ripple the horizon, framed in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She perches thoughtfully on a weathered wooden bench beside a cliffside pier rail, looking out over rolling evening waves and shimmering foam. A mounted brass telescope, heavy rope bollards, and salty sea spray anchor the midground. Small details include dry windblown sand, an unopened water bottle, and peeling sea-blue paint. Steep rocky cliffs plunge into surf on the left, the long boardwalk leads inland right, and misty sea stacks glow afar. Fiery sunset gold meets cool slate ocean shadows in brisk wind, in a candid wide shot.",
     "identityTokensOverride": [
       "ch'en (arknights)",
       "1girl",
@@ -78,6 +91,41 @@
       "dragon tail",
       "arknights"
     ],
-    "identityProseOverride": "Ch'en from Arknights, with blue hair tied into a high ponytail with a red ribbon, amber eyes, dragon horns and a dragon tail."
+    "identityProseOverride": "Ch'en from Arknights, with blue hair tied into a high ponytail with a red ribbon, amber eyes, dragon horns and a dragon tail.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "mounted brass coin-operated lookout telescope near wooden railing",
+        "bbox": [
+          0.24,
+          0.68,
+          0.72,
+          0.88
+        ]
+      },
+      {
+        "caption": "thick timber bollard wrapped with weathered hemp mooring rope",
+        "bbox": [
+          0.56,
+          0.06,
+          0.9,
+          0.24
+        ]
+      },
+      {
+        "caption": "small plastic water bottle resting on wooden lookout slat",
+        "bbox": [
+          0.68,
+          0.56,
+          0.84,
+          0.66
+        ]
+      }
+    ]
   }
 }

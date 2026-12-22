@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_river_walk",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2993,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "hoshiguma_arknights_river_walk",
     "characterId": "hoshiguma_arknights",
     "outfitId": "river_jacket",
-    "title": "星熊 · 河边慢走",
+    "title": "星熊 · 河边慢走歇息",
     "category": "亲密时刻",
-    "description": "她停下来向你伸手，等你追上便笑着与你并肩。河风吹来时，她仍留着刚好能碰到肩膀的距离。",
-    "location": "河滨步道",
-    "action": "回头伸手，邀请并肩同行",
+    "description": "夜晚河滨步道灯影温柔，她随性地坐在微凉混凝土栏沿上，一手轻搭在身后温润石台上，侧头望向沿河泛起涟漪的碎灯倒影。",
+    "location": "夜晚微风拂面的河滨步道与灯笼石栏",
+    "action": "随性坐在河滨石栏边缘，侧头望向灯光映照的步道与静谧水面",
     "timeOfDay": "夜晚",
-    "lighting": "沿岸灯光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "沿河暖黄步道灯映亮栏沿与发梢，河心倒映冷蓝城市星火",
+    "camera": "略低斜三分之二广角构图，拉阔河滨灯影透视",
+    "mood": "惬意、可靠而带着淡淡温柔的夏夜散步",
     "sceneTags": [
       "looking back",
       "reaching toward viewer",
@@ -27,31 +27,77 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "Walking along a paved riverside promenade at dusk, Hoshiguma turns back with an open, affectionate smile, extending her hand toward the viewer. The deep indigo evening sky meets the wide river, reflecting the glittering skyline of Lungmen skyscrapers, while cool river breezes rustle the willows along the illuminated stone balustrade.",
-    "animaCaption": "Pausing along the riverside walkway, she turns back with an affectionate smile and extends a hand toward the viewer. Distant skyline lights and balustrade lamps ripple across the dark river beside swaying willows.",
+    "promptProse": "She perches casually sideways along a broad concrete promenade railing beside the night river, resting one palm on the smooth stone ledge while looking back toward softly glowing walkway lamps. On the wide curb sit a chilled metal drink can, a small folded paper map, and damp evening leaves. Faint water splashes, tiny paving cracks, and long amber lamp reflections stretch across the quiet path near her feet. A row of warm bollard lights curves away along the left promenade, dark shimmering river water spans the right, and distant illuminated skyline bridges sparkle across the far horizon. Golden lamp warmth contrasts gently with deep slate-blue night ripples in a low-angle candid three-quarter wide shot.",
+    "animaCaption": "She perches sideways on a broad promenade railing by the night river, palm resting on stone while looking back toward glowing walkway lamps. A chilled drink can, folded map, and damp leaves rest along the stone curb. Subtle cracks and amber lamp streaks line the quiet evening pavement. Bollard lights curve left, shimmering river water spans right, and lit bridges sparkle behind. Warm lantern gold meets cool slate-blue ripples in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "upper body",
-      "eye level",
-      "over-the-shoulder",
-      "standing",
-      "looking back",
-      "reaching toward viewer",
-      "warm smile",
-      "riverside promenade",
-      "stone balustrade",
-      "willow trees",
-      "river reflections",
+      "perching on railing",
+      "looking away",
+      "off-camera gaze",
+      "concrete railing",
+      "river promenade",
+      "walkway lamps",
+      "drink can",
+      "folded map",
+      "damp leaves",
+      "amber reflections",
+      "bollard lights",
+      "night river",
+      "illuminated bridge",
       "city skyline",
-      "city lights",
-      "warm night lighting"
+      "evening breeze",
+      "warm lamp gold",
+      "slate-blue water",
+      "warm cool contrast",
+      "calm evening",
+      "relaxed mood",
+      "low-angle view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.85,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "row of glowing riverside bollard lamps",
+        "bbox": [
+          0.16,
+          0.04,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "chilled drink can and folded paper map",
+        "bbox": [
+          0.6,
+          0.6,
+          0.84,
+          0.82
+        ]
+      },
+      {
+        "caption": "sparkling illuminated skyline bridge",
+        "bbox": [
+          0.2,
+          0.68,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

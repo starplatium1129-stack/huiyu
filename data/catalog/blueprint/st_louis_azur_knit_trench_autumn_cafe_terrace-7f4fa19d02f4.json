@@ -1,50 +1,97 @@
 {
   "kind": "blueprint",
   "id": "st_louis_azur_knit_trench_autumn_cafe_terrace",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2720,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "st_louis_azur_knit_trench_autumn_cafe_terrace",
     "characterId": "st_louis_azur",
     "outfitId": "cozy_casual_knit_trench",
-    "title": "圣路易斯 · 露天咖啡馆的暖阳风衣漫步",
+    "title": "圣路易斯 · 露天咖啡馆的秋日暖阳",
     "category": "约会日常",
-    "description": "秋日阳光斑驳的林荫大道旁，露天咖啡馆红白遮阳棚下。圣路易斯披着敞开的米色毛呢风衣，内穿贴身白色针织打底衫与修身裙，尽显高挑优雅的超模身材。她端起咖啡小啜一口，冰蓝发丝掠过精致锁骨，微笑着向你倾身倾听，散发出知性成熟与亲密恋人间的绝佳氛围。",
-    "action": "披着敞开的米色毛呢风衣，内穿贴身白色针织打底衫与修身裙",
-    "recommendedSize": "832x1216",
+    "description": "秋日午后暖阳透过金黄梧桐叶洒落在巴黎风情街角，她坐在露天藤编咖啡座前轻捧瓷杯，侧首微笑欣赏街头缓缓飘落的秋叶。",
+    "action": "坐在金色秋叶下的露天咖啡座前轻捧瓷杯，侧目欣赏街头落叶",
+    "recommendedSize": "1536x960",
     "location": "charming Parisian style outdoor sidewalk cafe under golden autumn trees",
     "timeOfDay": "afternoon",
-    "lighting": "warm dappled autumn sunlight streaming through tree foliage",
-    "camera": "cowboy_shot",
-    "mood": "浪漫温存",
-    "promptProse": "Sitting at a sidewalk cafe under golden autumn foliage, St. Louis wears an open trench coat over a fitted knit top. She cradles a porcelain coffee cup, leaning in with a radiant, deeply fond gaze in the dappled sunlight.",
+    "lighting": "秋日低斜暖阳穿过金黄树冠形成斑驳光影，瓷杯与金属桌沿闪耀暖亮高光",
+    "camera": "slightly elevated three-quarter candid wide shot down the autumn sidewalk",
+    "mood": "惬意、优雅、浓郁秋日电影感",
+    "promptProse": "She sits gracefully in a curved rattan bistro chair at an outdoor sidewalk cafe, gazing sideways with a relaxed smile toward drifting autumn leaves while holding a delicate white porcelain cup. On the round marble-topped table sit a tiny silver teapot, a flaky croissant resting on a small rimmed plate, and a brass spoon. Realistic street-cafe clutter includes folded paper napkins tucked beneath the saucer, a couple of golden plane leaves resting near the table leg, and faint coffee rings on the marble. Ornate cafe awnings and glowing glass frontage frame the left edge, while cobblestone lanes lined with golden autumn trees recede along the right background. Warm afternoon sunlight dapples through swaying branches against crisp cool shadows, composed from a slightly elevated three-quarter candid wide view.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "purple eyes",
-      "trench coat",
-      "open coat",
-      "sweater",
-      "collarbone",
       "sitting",
-      "cafe",
-      "table",
-      "coffee cup",
-      "autumn leaves",
-      "sunlight",
-      "sweet smile",
-      "looking at viewer",
-      "cowboy shot"
+      "rattan chair",
+      "looking sideways",
+      "relaxed smile",
+      "porcelain cup",
+      "marble bistro table",
+      "silver teapot",
+      "flaky croissant",
+      "brass spoon",
+      "paper napkins",
+      "coffee rings",
+      "golden autumn leaves",
+      "sidewalk cafe",
+      "cafe awning",
+      "glass storefront",
+      "cobblestone lane",
+      "plane trees",
+      "drifting leaves",
+      "autumn sunlight",
+      "dappled light",
+      "crisp shadows",
+      "warm tones",
+      "outdoor terrace",
+      "parisian street",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "St. Louis at an outdoor cafe in an open trench coat holding coffee, smiling warmly.",
+    "animaCaption": "She sits in a rattan bistro chair at an outdoor sidewalk cafe, smiling sideways at drifting autumn leaves while holding a porcelain cup. A silver teapot, flaky croissant plate, and brass spoon rest on the marble tabletop. Folded napkins, stray golden leaves, and faint cup rings add lived-in detail. Ornate awnings and cafe glass anchor the left while cobblestone lanes and autumn trees trail right. Dappled golden sunlight meets crisp shadows in a slightly elevated three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "a round marble bistro table with a silver teapot and croissant plate",
+        "bbox": [
+          0.58,
+          0.14,
+          0.88,
+          0.42
+        ]
+      },
+      {
+        "caption": "an ornate sidewalk cafe awning framing glowing storefront windows",
+        "bbox": [
+          0.02,
+          0.02,
+          0.56,
+          0.26
+        ]
+      },
+      {
+        "caption": "golden autumn trees lining a receding cobblestone street",
+        "bbox": [
+          0.06,
+          0.7,
+          0.62,
+          0.98
+        ]
+      }
+    ]
   }
 }

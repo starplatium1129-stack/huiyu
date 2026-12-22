@@ -1,50 +1,100 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_rainy_window_slip_morning",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2652,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "ushio_noa_rainy_window_slip_morning",
     "characterId": "ushio_noa",
     "outfitId": "silk_slip_nightdress",
-    "title": "生盐诺亚 · 雨窗晨光的真丝侧影",
+    "title": "生盐诺亚 · 晨雨落地窗边的咖啡与笔记",
     "category": "私密温存",
-    "description": "清晨的细雨在落地窗上织出连绵的水珠。诺亚赤着双足站在窗前，纤薄的真丝睡裙勾勒出曼妙窈窕的身段。她单手轻按在微凉的玻璃上，白发在晨光微澜中散发着温润的光泽。转眸回望的瞬间，从容知性的书记官眼角泛着毫无戒备的娇柔笑意。",
-    "recommendedSize": "832x1216",
-    "location": "modern apartment bedroom by rainy floor-to-ceiling glass window",
-    "action": "转眸回望的瞬间，从容知性的书记官眼角泛着毫无戒备的娇柔笑意",
+    "description": "绵绵晨雨滑落落地窗的安静现代公寓里，她屈膝坐在窗边矮榻上双手轻捧温热咖啡杯，低头浏览摊开的晨间笔记，清冷雨光与暖杯热气构成极致的静谧知性美。",
+    "recommendedSize": "1536x960",
+    "location": "现代公寓卧室雨幕落地窗旁的窗边矮榻",
+    "action": "屈膝坐在雨滴滑落的落地窗边矮榻上，轻捧热咖啡杯低头阅读摊开的晨间笔记",
     "timeOfDay": "morning",
-    "lighting": "diffused cool rainy morning light outlining feminine silhouette",
-    "camera": "cowboy_shot",
-    "mood": "柔媚诱人",
-    "promptProse": "Standing barefoot beside a rain-streaked glass window in the early morning, Ushio Noa wears a fitted silk slip dress. Soft daylight outlines her slender silhouette as she turns with a serene, loving expression.",
+    "lighting": "窗外阴雨清晨的冷灰柔光透过水痕玻璃洒入，与台角暖白阅读灯形成温和反差",
+    "camera": "略高角度四分之三侧视，清冷通透宽幅景深镜头",
+    "mood": "知性、静谧、微凉、惬意",
+    "promptProse": "She sits with knees drawn on a low cushioned bench beside a rain-streaked floor-to-ceiling window, looking down while holding a warm coffee mug over an open notebook. A fountain pen rests beside a steel coaster and a glass carafe of water along the wide wooden sill. Page marker tabs, a folded linen cloth near her feet, and reading glasses beside an alarm clock soften the minimalist room. Sheer curtains and a low wooden bookshelf fill the calm interior wall to the left, while silver rain streaks blur misty trees outside on the right. Cool overcast morning light softens cream shadows as delicate steam rises off the coffee, captured from a slightly elevated three-quarter view in a candid wide shot with depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "long hair",
+      "sitting",
+      "knees up",
+      "looking down",
       "halo",
-      "nightgown",
-      "slip dress",
-      "bare shoulders",
-      "collarbone",
-      "standing",
-      "barefoot",
-      "window",
-      "rain",
-      "water droplets",
-      "morning light",
-      "gentle smile",
-      "looking at viewer",
-      "cowboy shot"
+      "coffee mug",
+      "open notebook",
+      "fountain pen",
+      "reading glasses",
+      "water carafe",
+      "sticky notes",
+      "linen cloth",
+      "window bench",
+      "floor-to-ceiling window",
+      "raindrops on window",
+      "rainy morning",
+      "sheer curtains",
+      "wooden bookshelf",
+      "alarm clock",
+      "city trees",
+      "overcast light",
+      "cool gray tones",
+      "steam",
+      "modern apartment",
+      "quiet atmosphere",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Noa standing barefoot beside a rainy window in a sleek silk slip dress, looking back warmly.",
+    "animaCaption": "She sits with knees drawn by a rain-streaked floor-to-ceiling window, looking down while holding a warm coffee mug over an open notebook. A fountain pen, steel coaster, and glass carafe rest on the windowsill. Marker tabs, a linen cloth near her feet, and reading glasses beside a clock add quiet warmth. Sheer curtains and a low bookshelf line the left wall, while misty rain-blurred trees show outside on the right. Cool overcast light softens shadows as gentle steam rises, in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.11,
+      0.27,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "rain-streaked floor-to-ceiling window overlooking misty trees",
+        "bbox": [
+          0.02,
+          0.62,
+          0.66,
+          0.98
+        ]
+      },
+      {
+        "caption": "low wooden bookshelf and sheer window curtain on left",
+        "bbox": [
+          0.14,
+          0.02,
+          0.82,
+          0.24
+        ]
+      },
+      {
+        "caption": "open handwritten notebook with fountain pen and carafe",
+        "bbox": [
+          0.68,
+          0.58,
+          0.92,
+          0.88
+        ]
+      }
+    ]
   }
 }

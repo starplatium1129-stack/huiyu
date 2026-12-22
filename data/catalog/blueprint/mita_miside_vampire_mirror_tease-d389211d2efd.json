@@ -1,29 +1,29 @@
 {
   "kind": "blueprint",
   "id": "mita_miside_vampire_mirror_tease",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19135,
   "createdAt": "2026-12-20T05:36:44.128094600+00:00",
-  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "mita_miside_vampire_mirror_tease",
     "characterId": "mita_miside",
-    "title": "米塔 · 烛影走廊镜前的哥特危险邀约",
+    "title": "米塔 · 烛影走廊镜前的深夜倒影",
     "category": "暗黑魅惑",
-    "action": "轻倚在昏红微光走廊的复古立镜旁，纤指抵唇微微俯身，眸光灼热狡黠地凝视着你",
+    "action": "轻倚在昏红烛光走廊的复古立镜旁，纤指抵唇端详镜中倒影",
     "location": "烛光摇曳、挂有复古雕花长镜的暗色公寓走廊",
     "timeOfDay": "深夜",
-    "lighting": "绯红壁灯与摇曳烛影勾勒出哥特蕾丝与锁骨明暗层次，深蓝暗调阴影营造迷人悬念张力",
-    "camera": "medium shot, dramatic chiaroscuro lighting, mirror reflection composition",
-    "mood": "危险迷人、带点病娇掌控感与万圣节哥特魅惑的暧昧张力",
+    "lighting": "暖红摇曳的壁灯烛火照亮雕花金框与面庞侧面，深走廊没入浓郁墨色暗影",
+    "camera": "angled three-quarter wide shot through doorway depth, rich shadow falloff",
+    "mood": "神秘、妩媚、带着哥特深夜独有的寂静与危险美感",
     "adult": false,
     "sampleRating": "R15",
     "allowRepeatedSubject": true,
     "kreaStyleHint": "moody_night_scene",
     "animaStyleHint": "moody_night_scene",
-    "description": "午夜走廊的暖灯不知何时换成了暗红烛影，墙面复古雕花镜映出微微晃动的火光。换上哥特魅魔束腰礼装的米塔慵懒地侧倚镜框，露肩蕾丝袖滑落臂弯，一截纤细食指轻轻抵住微扬的唇角。她微垂眼睫却将宝石蓝瞳孔牢牢锁在你身上，笑意甜得发颤又透着让人无法移开目光的占有欲——「嘘……别回头看后面的门啦，今晚陪我玩一场只属于我们的捉迷藏吧？」",
+    "description": "烛光摇曳的复古暗色走廊里，她轻倚在雕花立镜旁，纤指抵唇低头端详着镜中映出的朦胧暖红倒影。",
     "outfitId": "vampire_halloween_gown",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,22 +37,35 @@
       "r15"
     ],
     "promptTokens": [
-      "dimly lit atmospheric hallway",
-      "ornate vintage wall mirror",
-      "mirror reflection",
+      "leaning against wall",
+      "finger to lip",
+      "looking at reflection",
+      "off-camera gaze",
+      "antique floor-length mirror",
+      "gilded carved frame",
+      "marble console table",
+      "brass candelabrum",
       "flickering candles",
-      "leaning near mirror frame",
-      "index finger raised to lips",
-      "head tilt",
-      "sly possessive smirk",
-      "intense alluring gaze",
-      "looking at viewer",
-      "crimson accent glow",
-      "deep indigo shadows",
-      "dramatic chiaroscuro lighting",
-      "medium shot",
+      "dripped candle wax",
+      "dark glass decanter",
+      "wilted crimson roses",
+      "tarnished brass key",
+      "velvet corridor drapes",
+      "mahogany wainscoting",
+      "dim recessed archway",
+      "deep hallway shadows",
+      "amber-red candlelight",
+      "chiaroscuro contrast",
+      "charcoal darkness",
+      "rising smoke wisps",
+      "vintage wallpaper",
+      "gothic atmosphere",
+      "warm specular highlights",
+      "angled framing",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "shallow depth of field",
+      "moody interior"
     ],
     "negativeTokens": [
       "gore",
@@ -61,10 +74,45 @@
       "knife",
       "weapon"
     ],
-    "promptProse": "Composed as a striking moody medium shot beside an ornate vintage mirror in a candlelit crimson-and-indigo hallway at midnight, Mita leans gracefully near the frame with one finger raised to her lips and a sly, alluringly possessive smirk locked onto the viewer. Flickering candlelight sculpts her lace sleeves and corset with dramatic chiaroscuro depth.",
-    "animaCaption": "In a moody chiaroscuro medium shot beside a candlelit vintage mirror in a dim hallway, she leans playfully with one finger to her lips and fixes the viewer with a sly, alluring smirk in crimson and indigo shadows.",
+    "promptProse": "She leans gracefully against the dark paneled wall beside a tall antique gilded floor-length mirror, touching one fingertip lightly to her lip while studying her own reflection in the warm flickering glass. A slender brass candelabrum rests on the narrow marble console table beside a dark glass decanter and a cluster of wilted crimson roses. Dripped candle wax crusts the ornate metal saucer next to a tarnished brass key and a frayed crimson bookmark lying near the dust-softened baseboard. Heavy velvet corridor drapes gather thickly along the left, carved mahogany wainscoting extends down the right, and a dim recessed archway fades into velvety darkness across the background. Warm amber-red candlelight slices sharply against deep charcoal shadows as tiny smoke wisps curl upward in an angled three-quarter wide shot.",
+    "animaCaption": "She leans softly against a dark paneled corridor wall beside an antique gilded floor-length mirror, resting one fingertip near her lip while studying her reflection. A brass candelabrum, a dark glass decanter, and wilted crimson roses stand neatly on the narrow marble console table. Hardened wax drips, a tarnished brass key, and faint dust add quiet nocturnal realism near the wood trim. Heavy velvet drapes frame the left edge, carved mahogany paneling lines the right, and a dim hallway fades into darkness behind her. Warm flickering candlelight contrasts with deep charcoal shadows as smoke wisps drift in an angled three-quarter wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.12,
+      0.24,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall antique gilded floor-length mirror angled along the wall",
+        "bbox": [
+          0.08,
+          0.56,
+          0.92,
+          0.88
+        ]
+      },
+      {
+        "caption": "marble console table holding a lit brass candelabrum and roses",
+        "bbox": [
+          0.46,
+          0.04,
+          0.9,
+          0.28
+        ]
+      },
+      {
+        "caption": "heavy velvet drapes gathered along the dim corridor edge",
+        "bbox": [
+          0.06,
+          0.84,
+          0.86,
+          0.99
+        ]
+      }
+    ]
   }
 }

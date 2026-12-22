@@ -1,41 +1,57 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_backless_gown_balcony_breeze",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2656,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "amau_ako_backless_gown_balcony_breeze",
     "characterId": "amau_ako",
     "outfitId": "midnight_backless_gown",
-    "title": "天雨亚子 · 迎宾露台的大胆露背晚礼服",
+    "title": "天雨亚子 · 月色露台与夜风",
     "category": "私享时刻",
-    "description": "政务宴会退场后的夜风露台，月光如银倾泻在雕花石栏上。亚子身穿一袭惊艳的深黑丝绒露背晚礼服，白皙无瑕的整个美背在夜色中完全舒展。晚风拂起她灰色的卷发马尾，她单手扶着栏杆回眸望来，湛蓝眼眸在夜色中显得深沉而勾人心魄，展现出独当一面的高官冷艳与隐藏的炽热。",
-    "action": "晚风拂起她灰色的卷发马尾，她单手扶着栏杆回眸望来，湛蓝眼眸在夜色中显得深沉而勾人心魄",
-    "recommendedSize": "832x1216",
-    "location": "grand classical palace balcony under full moon",
+    "description": "满月之夜的古典宫殿露台上，她斜倚着雕刻精致的大理石栏杆，侧头远眺下方灯火点点的花园喷泉。",
+    "action": "斜倚大理石露台栏杆，侧头远眺月光下的庭院与远山",
+    "recommendedSize": "1536x960",
+    "location": "满月之下的古典宫殿大理石露台",
     "timeOfDay": "night",
-    "lighting": "dramatic moonlit backlighting contrasting with warm stone sconces",
-    "camera": "three quarter view, cowboy shot",
-    "mood": "典雅端庄",
-    "promptProse": "Standing on a grand classical marble balcony beneath the full moon, Amau Ako rests one hand on the stone balustrade in a midnight-blue backless evening gown with a high side slit and silver necklace. Turning over her bare shoulder with a composed, deep gaze as cool night wind stirs her hair, she is edged in silver moonlight and warm wall sconces.",
+    "lighting": "清冷皎洁的银白月光与拱门内透出的暖琥珀色吊灯光辉形成鲜明冷暖对比",
+    "camera": "略低角度四分之三宽幅构图，囊括夜空满月与露台透视",
+    "mood": "高雅、静谧而微凉",
+    "promptProse": "She leans calmly against the carved white marble balustrade of an elevated classical terrace, looking away across the moonlit gardens toward distant rolling hills. A slender fluted crystal glass rests on the wide stone ledge beside a small silver coaster and a single pale gardenia bloom. Subtle terrace details include fine weathered cracks in the stone floor, wind-scattered petals, and a soft woven throw resting across a curved iron bench. To the left, tall arched glass doors glow warmly from a distant chandelier interior; to the right, manicured cypress alleys and a shimmering marble fountain stretch beneath the full moon. Cool silver moonlight contrasts sharply with amber doorway warmth as night breeze ripples the garden foliage, framed in a low-angle three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "standing",
-      "hand on railing",
-      "looking over shoulder",
-      "wind",
-      "marble balcony",
-      "palace",
+      "leaning against balustrade",
+      "looking away",
+      "off-camera gaze",
+      "marble terrace",
+      "carved balustrade",
       "full moon",
-      "moonlight",
-      "wall sconce",
-      "night",
-      "three quarter view",
-      "cowboy shot"
+      "crystal glass",
+      "silver coaster",
+      "gardenia bloom",
+      "iron bench",
+      "woven throw",
+      "fallen petals",
+      "arched glass doors",
+      "chandelier glow",
+      "cypress trees",
+      "marble fountain",
+      "moonlit garden",
+      "distant hills",
+      "silver moonlight",
+      "amber doorway light",
+      "warm and cool contrast",
+      "night breeze",
+      "classical architecture",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "elegant atmosphere"
     ],
     "negativeTokens": [],
-    "animaCaption": "Resting one hand along the marble palace balcony railing in a midnight-blue backless evening gown, she glances back over her bare shoulder as night wind lifts her hair. Silver full-moon backlighting contrasts with warm stone wall sconces.",
+    "animaCaption": "She leans against the carved marble balustrade of a classical terrace, looking away toward moonlit gardens and distant hills. A fluted crystal glass rests on the stone ledge beside a silver coaster and a white bloom. Fine stone cracks, fallen petals, and a woven throw on an iron bench add quiet detail. Arched doors glow warmly on the left, while cypress alleys surround a fountain on the right. Cool moonlight contrasts with amber interior warmth as breeze moves the leaves in a low-angle wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -50,6 +66,41 @@
       "high-slit dress",
       "high heels"
     ],
-    "nsfwProse": "She wears a midnight-blue backless evening gown with a dramatic bare back, high side slit, and a slender silver necklace."
+    "nsfwProse": "She wears a midnight-blue backless evening gown with a dramatic bare back, high side slit, and a slender silver necklace.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.86,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "crystal glass and pale gardenia bloom on stone ledge",
+        "bbox": [
+          0.46,
+          0.58,
+          0.64,
+          0.74
+        ]
+      },
+      {
+        "caption": "arched glass doors glowing with warm amber light",
+        "bbox": [
+          0.1,
+          0.04,
+          0.78,
+          0.24
+        ]
+      },
+      {
+        "caption": "moonlit marble fountain nestled among cypress trees",
+        "bbox": [
+          0.36,
+          0.68,
+          0.66,
+          0.96
+        ]
+      }
+    ]
   }
 }

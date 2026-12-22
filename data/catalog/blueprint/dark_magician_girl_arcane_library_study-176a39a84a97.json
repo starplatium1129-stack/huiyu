@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_arcane_library_study",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19105,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "dark_magician_girl_arcane_library_study",
     "characterId": "dark_magician_girl",
     "title": "黑魔导女孩 · 魔导书阁悬浮典籍与午后偷闲",
     "category": "奇幻",
-    "action": "坐在高叠古旧魔导书上单手托腮俏皮眨眼，周身漂浮发光咒文书页",
+    "action": "坐在高叠古旧魔导书上单手托腮，侧目打量身旁漂浮的发光咒文书页",
     "location": "穹顶彩窗高耸的古老星象魔导书阁",
     "timeOfDay": "午后",
-    "lighting": "高窗斜射而下的金色午后丁达尔光束，照亮空气中漂浮的尘埃与淡青符文微光",
-    "camera": "high angle, medium shot, natural framing",
-    "mood": "俏皮灵动、带着魔法学徒偷偷摸鱼的轻松惬意",
+    "lighting": "warm amber stained-glass sunbeams meeting radiant teal arcane rune glow inside deep library shadows",
+    "camera": "slightly elevated three-quarter wide view across towering shelves, cinematic depth of field，宽画幅",
+    "mood": "whimsical, scholarly, warm magical curiosity",
     "adult": false,
     "sampleRating": "All",
     "kreaStyleHint": "light_novel_cover",
     "animaStyleHint": "light_novel_cover",
-    "description": "本该老老实实背诵师父留下的高阶咒文，她却早已用漂浮术把厚重的皮面典籍摞成柔软高座。午后阳光穿过彩绘拱窗洒在书阁深处，十几张写满金纹的羊皮纸在半空悠然打转。黑魔导女孩歪着宽檐尖顶魔导师帽，托腮朝你俏皮地眨了眨左眼，一副“帮我瞒着师父哦”的狡黠神色。",
+    "description": "穹顶彩窗高耸的古老星象魔导书阁中，她坐在高叠古旧魔导书上单手托腮，侧目好奇地打量着身旁漂浮的发光咒文书页。",
     "outfitId": "standard",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -36,28 +36,75 @@
       "grimoires"
     ],
     "promptTokens": [
-      "vaulted arcane library",
-      "tall arched bookshelves",
-      "stack of antique books",
-      "sitting on books",
-      "chin resting on hand",
-      "playful wink",
-      "looking up",
-      "looking at viewer",
-      "floating open spellbooks",
-      "glowing rune pages",
-      "afternoon",
-      "golden window sunbeams",
+      "arcane wizard library",
+      "high domed ceiling",
+      "stained-glass sunlight",
+      "perched on book stack",
+      "chin on palm",
+      "looking sideways",
+      "curious expression",
+      "leather-bound grimoires",
+      "floating glowing runes",
+      "hovering spell page",
+      "brass astrolabe",
+      "carved wooden lectern",
+      "crystal ink bottles",
+      "crumpled parchment notes",
+      "beeswax candle",
+      "feathered quill",
+      "ribbon bookmarks",
+      "curved spiral staircase",
+      "towering oak bookshelves",
       "floating dust motes",
-      "high angle",
-      "medium shot",
-      "depth of field"
+      "warm amber sunbeams",
+      "teal arcane glow",
+      "deep library shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "cinematic depth of field",
+      "whimsical magical mood"
     ],
     "negativeTokens": [],
-    "promptProse": "Viewed from a playful slightly elevated angle framed by hovering open grimoires inside a sunlit vaulted arcane library, Dark Magician Girl perches atop a tall stack of leather-bound tomes, propping her chin on one palm and giving the viewer a mischievous wink beneath the wide brim of her tilted wizard hat.",
-    "animaCaption": "Seen from a gentle high angle surrounded by floating rune-lit spellbooks in a sunlit vaulted library, she perches on stacked grimoires resting her chin on her hand with a mischievous wink.",
+    "promptProse": "She perches casually atop a tall uneven stack of leather-bound grimoires, propping her chin on one palm while glancing sideways with amused curiosity at a hovering sheet of glowing spell runes. Brass astrolabes, an open mahogany reading lectern, and softly rotating crystalline ink bottles crowd the circular wooden study platform around her. Lived-in archive clutter adds crumpled parchment notes, a stubby beeswax candle stuck in dripped wax, and a feathered quill resting beside scattered ribbon bookmarks. Soaring arched stained-glass windows pour golden dust shafts from the left while curved spiral staircases and towering oak bookshelves disappear into the deep right dome. Warm afternoon sunbeams mingle with sparkling teal arcane light over rich library shadows as glowing pages drift slowly upward, captured from a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She perches casually on a high stack of thick leather grimoires, resting her chin in one hand while gazing sideways at a floating page of glowing runes. A brass astrolabe, a carved reading lectern, and hovering crystal inkwells surround her polished timber perch. Crumpled parchment notes, a melted beeswax candle, and a feathered quill clutter the desk corner nearby. Tall stained-glass arches spill warm sunlight from the left while spiral stairs and towering bookshelves fade into the right dome. Golden dust beams contrast glowing teal magic against deep oak shadows as pages float upward, framed in a slightly elevated three-quarter wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall stained-glass library arch casting warm sunbeams",
+        "bbox": [
+          0.04,
+          0.02,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "brass astrolabe and beeswax candle on carved wooden lectern",
+        "bbox": [
+          0.58,
+          0.68,
+          0.92,
+          0.96
+        ]
+      },
+      {
+        "caption": "curved spiral staircase rising beside towering oak bookshelves",
+        "bbox": [
+          0.1,
+          0.72,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

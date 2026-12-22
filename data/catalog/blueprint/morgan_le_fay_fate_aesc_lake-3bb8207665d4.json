@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "morgan_le_fay_fate_aesc_lake",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 192,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "negativeTokens": [
       "readable spell text"
@@ -13,13 +13,13 @@
     "title": "摩根 · 湖畔咏唱",
     "category": "奇幻",
     "characterId": "morgan_le_fay_fate",
-    "description": "妖精湖畔，救世主形态的梣站在齐膝的浅水里咏唱古老的咒语，蓝袍下摆浸在水中，指尖泛起细碎的光——「以救世之名，让这片湖记住今天的风。」",
-    "location": "妖精湖",
-    "action": "站在齐膝浅水中咏唱，一手稳住法杖，另一手指尖聚起细光",
+    "description": "白昼的妖精湖水清如镜，浮光轻摇岸边白石，她跪坐在湖畔平滑青石上，一手稳持古老法杖，另一手指尖凝聚微光，目光垂落荡漾水纹。",
+    "location": "白昼静谧清澈的妖精湖畔青石岸",
+    "action": "轻盈跪坐在湖水轻拍的平滑青石台边，一手稳握竖靠石面的法杖，另一手指尖凝起幽蓝细光，目光低垂望向湖面波纹",
     "timeOfDay": "白天",
-    "lighting": "水面反光",
-    "camera": "medium-full shot, knee-deep waterline and both hands visible",
-    "mood": "空灵神圣",
+    "lighting": "清朗天光穿过薄雾倾泻湖面，幽蓝魔法光晕映亮石苔与水面涟漪",
+    "camera": "略低机位广角斜拍，前景荷叶水波与远处雾中古塔交织如诗",
+    "mood": "空灵、庄重、蕴含古老神秘的妖精乡气息",
     "sceneTags": [
       "faerie_lake",
       "standing_in_water",
@@ -32,28 +32,75 @@
       "daylight_reflections",
       "medium_shot"
     ],
-    "promptProse": "Aesc steadies her staff in the knee-deep lake, light gathering at her free fingertips. Ripples reflect on the submerged folds and staff.",
+    "promptProse": "She kneels serenely on a smooth moss-rimmed stone slab beside the crystal-clear fairy lake, steadying a tall silver-inlaid staff with one hand while gathering tiny luminous azure sparks near her other fingertips and looking down at the rippling shallows. Floating white water lilies and submerged river pebbles shimmer gently beside the curved shoreline edge. Scattered pale flower petals, damp moss tufts, and a folded linen cloth rest quietly behind her on the flat rock. On the left, delicate weeping willow branches dip toward mirrored mist along the bank; on the right, distant ethereal stone arches rise softly from glowing fog across the water under pale daylight clouds. Crisp sky light mingles with cool arcane luminescence as widening ripples drift outward in a low-angle candid wide shot with luminous depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "standing",
-      "wading",
-      "holding staff",
-      "magic",
-      "raised hand",
-      "calm expression",
-      "lake",
-      "shallow water",
-      "ripples",
-      "daylight",
-      "sunlight",
-      "water reflections",
+      "kneeling on stone",
+      "gathering arcane sparks",
+      "looking down",
+      "fairy lake",
+      "silver-inlaid staff",
+      "mossy stone slab",
+      "azure light motes",
+      "white water lilies",
+      "river pebbles",
+      "rippling shallows",
+      "pale flower petals",
+      "folded linen cloth",
+      "weeping willow",
+      "distant stone arches",
+      "misty horizon",
+      "pale daylight clouds",
+      "clear reflection",
+      "cool arcane glow",
+      "soft misty shadows",
+      "fantasy landscape",
+      "ethereal atmosphere",
+      "tranquil water",
+      "mystical light",
+      "low-angle view",
       "three-quarter view",
-      "cowboy shot"
+      "candid wide shot",
+      "luminous depth of field",
+      "poetic framing"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "aesc_savior",
     "coverageTags": [],
-    "animaCaption": "Standing knee-deep in the fairy lake with her blue hem soaking in the ripples, she steadies her staff while faint spell light gathers at her free fingertips. Bright daylight reflects off the water onto her serene face."
+    "animaCaption": "She kneels on a smooth stone slab beside the fairy lake, steadying a silver-inlaid staff while gathering azure sparks and looking down at the water. White water lilies and river pebbles shimmer along the shore. Pale petals, moss tufts, and a folded linen cloth rest nearby. Weeping willow branches dip on the left, while distant stone arches rise through mist on the right. Soft daylight blends with cool arcane glow in a low-angle candid wide shot with depth of field.",
+    "mossCharacterBox": [
+      0.18,
+      0.35,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall silver-inlaid magic staff resting against stone",
+        "bbox": [
+          0.1,
+          0.24,
+          0.86,
+          0.36
+        ]
+      },
+      {
+        "caption": "white water lilies floating in clear shallow water",
+        "bbox": [
+          0.62,
+          0.66,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "distant stone arches emerging from lake mist",
+        "bbox": [
+          0.14,
+          0.64,
+          0.44,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,29 +1,29 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_mirror_ear_grooming",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19125,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-08T12:55:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_mirror_ear_grooming",
     "characterId": "tamamo_no_mae_fate",
-    "title": "玉藻前 · 梳妆铜镜前轻理狐尾与蕾丝系带",
+    "title": "玉藻前 · 梳妆铜镜前轻理狐尾",
     "category": "亲密时刻",
-    "action": "坐于古典漆木梳妆镜前轻梳蓬松大狐尾，从镜面撞见你的目光时红着脸回眸轻笑",
-    "location": "烛光摇曳的古典和风木造寝室梳妆台前",
+    "action": "跪坐于古典漆木梳妆镜前低头轻梳蓬松尾毛，烛光映照镜面",
+    "location": "candlelit classical Japanese wooden bedroom vanity",
     "timeOfDay": "深夜",
-    "lighting": "梳妆台两侧暖金烛火在镜面反射柔光，映出蕾丝细节与柔滑肩背曲线",
-    "camera": "medium shot, mirror reflection composition, warm candlelight",
-    "mood": "私密娇羞、镜中对视间满溢撒娇情调的心动一刻",
+    "lighting": "warm swaying candlelight reflected in bronze mirror against cool shadowed shoji screens",
+    "camera": "angled side three-quarter wide shot, candid intimate framing, shallow depth of field，宽画幅",
+    "mood": "intimate, tranquil, nostalgic",
     "adult": false,
     "sampleRating": "R15",
     "allowRepeatedSubject": true,
     "kreaStyleHint": "moody_night_scene",
     "animaStyleHint": "moody_night_scene",
-    "description": "深夜寝室烛影轻晃，古典红漆梳妆台镜面泛着柔和微光。刚沐浴完毕的玉藻前穿着半敞的绯红真丝薄纱寝衣与象牙白蕾丝内衣，正端坐在镜前用木梳仔细打理怀里毛茸茸的樱粉大狐尾。冷不防从镜中看见倚在门边微笑注视着她的你，她头顶两只狐耳“唰”地竖起，耳尖与双颊瞬间染上桃红，却故意往后靠了靠——「偷看这么久，作为惩罚……今晚要帮小玉把尾巴梳到发亮才行哦♡」",
+    "description": "古典和风木造寝室内烛火轻轻摇曳，漆木梳妆台前摆着青铜圆镜。她跪坐在软垫上微微低头，手持细齿木梳轻柔梳理蓬松尾毛，暖光映亮镜面。",
     "outfitId": "fox_silk_negligee",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -38,33 +38,79 @@
       "r15"
     ],
     "promptTokens": [
-      "traditional japanese bedroom",
-      "antique lacquered dressing mirror",
-      "mirror reflection",
-      "sitting",
+      "kneeling on cushion",
       "holding wooden comb",
-      "combing fluffy pink fox tail",
-      "tail in lap",
-      "perked fox ears",
-      "looking in mirror",
-      "looking at viewer",
-      "flustered teasing smile",
-      "warm blush",
-      "night",
-      "flickering bedside candles",
-      "warm golden candlelight",
-      "medium shot",
-      "depth of field"
+      "looking down",
+      "off-camera gaze",
+      "black-lacquered vanity",
+      "round bronze mirror",
+      "brass candle stand",
+      "flickering candlelight",
+      "ceramic oil jar",
+      "folded linen cloth",
+      "melted tallow drips",
+      "woven floor cushion",
+      "tatami floor",
+      "sliding shoji screens",
+      "cedar wooden shelves",
+      "lacquered storage boxes",
+      "antique Japanese bedroom",
+      "warm amber light",
+      "cool moonlit shadows",
+      "warm cool contrast",
+      "mirror reflection",
+      "dusty wood grain",
+      "angled perspective",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "tranquil intimate mood",
+      "soft trembling shadows"
     ],
     "negativeTokens": [
       "straw hat",
       "bikini",
       "armor"
     ],
-    "promptProse": "Composed as an intimate widescreen mirror-reflection medium shot inside a candlelit traditional Japanese bedroom at night, Tamamo-no-Mae sits before an antique lacquered dressing mirror gently combing her plush pink fox tail across her lap, pausing with perked ears and a flustered, teasing blush as her eyes meet the viewer in the glass. Warm flickering candles glow softly across the room.",
-    "animaCaption": "In a widescreen mirror-reflection medium shot before a candlelit antique Japanese dressing mirror, she sits combing her fluffy pink fox tail in her lap and meets the viewer gaze in the glass with a flustered teasing blush.",
+    "promptProse": "She kneels gently on a woven floor cushion in front of a low black-lacquered Japanese vanity, bowing her head slightly while guiding a fine-toothed wooden comb carefully beside her side. A polished round bronze mirror, a small brass candle holder with melting tallow, and a ceramic jar of camellia oil rest together on the gleaming tabletop. Subtle lived-in details include a folded linen cloth draped by the tray, several stray white hairs near the comb edge, and faint dust gleaming along the lacquered drawers. Closed sliding shoji screens tinted pale blue by moonlight line the left wall, while shadowed cedar shelving holding stacked boxes anchors the far right corner. Warm flickering candle glow contrasts intimately with cool night shadows as shadows tremble gently across the mirror in an angled three-quarter wide shot.",
+    "animaCaption": "She kneels on a woven cushion before a low black-lacquered vanity, bowing her head slightly while slowly drawing a fine-toothed wooden comb downward. A round bronze mirror, brass candle stand, and ceramic oil jar occupy the lacquered tabletop. A folded linen cloth, tallow drips, and softly gleaming dust enrich the quiet antique corner. Moonlit shoji screens close off the left side, while cedar shelves and storage boxes fade into shade on the right. Warm amber candlelight flickers against cool night shadows in an angled three-quarter candid wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "black-lacquered vanity table with bronze mirror and candle",
+        "bbox": [
+          0.22,
+          0.08,
+          0.86,
+          0.33
+        ]
+      },
+      {
+        "caption": "moonlit sliding shoji screens along left wall",
+        "bbox": [
+          0.04,
+          0,
+          0.64,
+          0.22
+        ]
+      },
+      {
+        "caption": "cedar shelving holding stacked wooden storage boxes",
+        "bbox": [
+          0.14,
+          0.72,
+          0.88,
+          0.98
+        ]
+      }
+    ]
   }
 }

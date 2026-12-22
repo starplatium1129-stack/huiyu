@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "mikan_boyfriend_shirt_morning_glance",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1778,
   "createdAt": "2026-10-21T15:20:00.000000000+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "mikan_boyfriend_shirt_morning_glance",
-    "title": "结城美柑 · 展会纪念宽大白衬衫与晨光回眸",
+    "title": "结城美柑 · 晨光窗台的羞怯回眸",
     "characterId": "yuuki_mikan",
     "outfitId": "boyfriend_shirt_lingerie",
     "adult": false,
     "category": "展会纪念",
-    "action": "卧室窗边偷偷套上宽大白衬衫，两手缩在长袖内轻扯下摆，被撞见时侧头娇嗔脸红",
-    "camera": "three-quarter view, eye-level, intimate soft focus",
-    "lighting": "百叶窗透入的金色斜射晨光，衬衫薄纱轮廓与发丝泛起柔光",
+    "action": "抱膝坐靠在暖阳铺满的卧室窗台下方木地板上，下巴轻蹭膝侧，偏头望向窗外亮光与一侧阴影",
+    "camera": "略微俯拍的四分之三侧面广角，前景软垫与窗帘营造私密居家感",
+    "lighting": "金色朝阳斜穿窗纱铺开大片柔光，木纹地板与浅色墙面温暖明亮",
     "location": "洒满柔美晨光的卧室窗台木地板",
-    "mood": "傲娇娇羞",
+    "mood": "温柔、明快、充满刚苏醒的松弛感",
     "timeOfDay": "早晨",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bedroom",
       "window",
@@ -34,29 +34,77 @@
     "coverageTags": [
       "character_featured"
     ],
-    "description": "晨风拂动百叶窗，金色朝阳在地板上映出横向光斑。美柑偷偷套上哥哥那件宽大松垮的男士白衬衫，双手缩在长长的袖口里，正打量镜中的自己，忽然听到开门声，立刻像触电般侧身回眸，小脸红得像番茄，气鼓鼓娇嗔抗议——「进门前要先敲门啦，笨蛋哥哥！」",
+    "description": "洒满柔美晨光的卧室窗台木地板，轻纱被微风轻轻托起，她抱膝坐在温暖光斑里，侧过头望向房门外走廊，神色带着晨间的娇嗔与困倦。",
     "promptTokens": [
-      "bedroom",
-      "window",
-      "blinds",
-      "standing",
-      "side view",
-      "hands in sleeves",
-      "short hair",
-      "single side bun",
-      "heavy blush",
-      "pout",
-      "embarrassed",
-      "morning light",
-      "sunbeam",
+      "sitting on floor",
+      "hugging knee",
+      "looking to the side",
+      "oak floorboards",
+      "bedroom window",
+      "sheer white curtains",
+      "woven cushion",
+      "wooden bedside stool",
+      "water glass",
+      "plush charm",
+      "hair clip",
+      "folded linen cloth",
+      "slatted shutters",
+      "timber bookcase",
+      "ajar doorway",
+      "golden morning light",
+      "sunlight patches",
       "soft shadows",
-      "looking back",
-      "surprised"
+      "drifting dust motes",
+      "billowing fabric",
+      "cozy bedroom",
+      "warm wood tones",
+      "peaceful morning",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "airy light",
+      "photo background"
     ],
-    "promptProse": "Standing beside the sunlit bedroom window with her hands tucked inside the long cuffs of an oversized white shirt, Mikan turns in surprise to glare back at the viewer. Golden morning light filters across her flushed cheeks and chestnut hair as she pouts in adorable bashfulness.",
+    "promptProse": "She sits curled on the sunlit oak floorboards beneath the low bedroom window, hugging one knee lightly while turning her face to the side toward the swaying white curtain. A soft woven cushion and a low wooden bedside stool holding a glass of water rest neatly beside her elbow. A small plush charm, a scattered hair clip, and a folded linen cloth lie near the baseboard corner. To the left, open slatted shutters let bright morning rays spill over billowing sheer fabric; to the right, a tidy timber bookcase and a slightly ajar bedroom door frame the calm shaded interior. Warm golden sunlight catches drifting dust motes and rippling curtains in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Her hands remain inside the long cuffs as she glances back from the window."
+    "animaCaption": "She sits on the sunlit oak floor beneath the bedroom window, hugging one knee while looking to the side toward the swaying curtain. A woven cushion and bedside stool with a water glass rest nearby. A plush charm, hair clip, and folded linen cloth scatter along the baseboard. Open shutters spill morning light across sheer fabric on the left, while a bookcase and doorway anchor the right interior. Golden sunlight illuminates drifting dust in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "mossCharacterBox": [
+      0.18,
+      0.35,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden bedside stool holding a clear glass of water",
+        "bbox": [
+          0.58,
+          0.12,
+          0.84,
+          0.3
+        ]
+      },
+      {
+        "caption": "sheer white curtains billowing over sunlit shutters",
+        "bbox": [
+          0.06,
+          0.04,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "tidy timber bookcase along shaded bedroom wall",
+        "bbox": [
+          0.18,
+          0.72,
+          0.78,
+          0.94
+        ]
+      }
+    ]
   }
 }

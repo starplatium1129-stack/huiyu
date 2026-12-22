@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "artoria_moonlit_city",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 137,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "artoria_moonlit_city",
-    "title": "阿尔托莉雅 · 月下誓约",
+    "title": "阿尔托莉雅 · 庭院月阵静守",
     "category": "现代奇幻",
     "characterId": "artoria_pendragon",
-    "description": "皎洁月光穿透云层洒在幽暗的街道上，银蓝相间的铠甲在夜色中闪烁着威严的寒芒。手握不可视之剑的骑士王伫立于月光之下，碧绿的眼眸如湖水般清澈而坚定，向你立下誓言——「试问，你就是我的御主吗？从此吾剑将与汝同在，汝之命运亦与吾共存。」",
-    "location": "冬木市卫宫宅月光庭院",
-    "action": "立于清冷月光与魔术阵中，身着蓝银骑士重铠，手握无形之剑，碧眸如霜凝视着你",
+    "description": "冬木市月夜庭院清冷寂静，阿尔托莉雅单膝跪落在发光的湛蓝魔术阵边缘，双手握住无形剑柄，凝眸注视身前微颤的石灯与水波。",
+    "location": "夜间清冷月色下的日式木构宅邸石庭院",
+    "action": "单膝跪于月光庭院魔术阵内，双手紧握无形之剑剑柄，垂眸凝视阵纹微光",
     "timeOfDay": "夜晚",
-    "lighting": "清冽皎洁的满月银光与地面淡蓝魔术光轨，空气中光尘流淌",
-    "camera": "full-body shot, low angle",
-    "mood": "庄严神圣而史诗",
+    "lighting": "银白月光与地面湛蓝魔术辉光形成双色冷调对比，边缘屋檐留有暖微残灯",
+    "camera": "略高三四分广角镜头，完整展现庭院石径与光阵几何",
+    "mood": "庄严、澄澈、克制",
     "sceneTags": [
       "courtyard",
       "magic_circle",
@@ -27,27 +27,80 @@
       "blonde_hair",
       "braid"
     ],
-    "promptProse": "She stands in the moonlit courtyard of the Emiya residence, firmly gripping the invisible sword hilt as she looks toward the viewer. Silver moonlight outlines the courtyard while blue magic traces the ground at her feet.",
+    "promptProse": "Artoria kneels on one knee within the glowing blue rings of a lunar magic circle in the quiet courtyard, gripping the invisible sword hilt firmly while looking down toward the shimmering geometric lines. Near her feet sit a carved granite water basin, a bamboo ladle resting crookedly on its rim, and wet stepping stones scattered with dark maple leaves. Dew glistens along manicured moss mounds, tiny windblown pebbles trace the carved threshold, and faint scuffs mark the damp veranda timber. A dark wooden engawa porch with sliding shoji doors lines the residence to the left, while a weathered stone lantern rests beneath swaying bamboo stalks on the right. Silvery moonlight clashes with luminous cyan rune glow as shimmering dust motes drift across a slightly elevated three-quarter wide shot with soft depth of field.",
     "promptTokens": [
-      "courtyard",
+      "1girl",
+      "solo",
+      "kneeling",
+      "one knee down",
+      "looking down",
+      "gripping hilt",
       "invisible sword",
-      "full moon",
       "magic circle",
-      "wind",
-      "full body",
-      "from below",
-      "standing",
-      "holding sword",
-      "looking at viewer",
-      "moonlight",
-      "blue light"
+      "blue glowing runes",
+      "moonlit courtyard",
+      "japanese garden",
+      "granite water basin",
+      "bamboo ladle",
+      "stepping stones",
+      "maple leaves",
+      "moss mounds",
+      "wooden engawa",
+      "shoji doors",
+      "stone lantern",
+      "bamboo stalks",
+      "night sky",
+      "silver moonlight",
+      "cyan magic glow",
+      "floating motes",
+      "color contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "mystical atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "knight_dress",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She grips the invisible sword hilt above the blue magic circle."
+    "animaCaption": "Artoria kneels on one knee inside a glowing blue magic circle in the moonlit courtyard, gripping the invisible sword hilt while looking down at the rune lines. A granite water basin, a bamboo ladle, and wet stepping stones lie near her feet. Dew shines on moss mounds beside dark maple leaves and faint scuffs on the wooden porch. Shoji doors line the dark engawa to the left, while a stone lantern sits beneath bamboo on the right. Silver moonlight meets bright cyan magic glow as dust motes drift in a three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved granite water basin with bamboo ladle",
+        "bbox": [
+          0.6,
+          0.66,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "weathered stone lantern beneath swaying bamboo stalks",
+        "bbox": [
+          0.22,
+          0.74,
+          0.62,
+          0.96
+        ]
+      },
+      {
+        "caption": "glowing blue geometric magic circle across damp stones",
+        "bbox": [
+          0.68,
+          0.16,
+          0.94,
+          0.78
+        ]
+      }
+    ]
   }
 }

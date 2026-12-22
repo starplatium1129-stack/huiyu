@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yumiko_breakwater_summer_sea_wind_confession",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1784,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "yumiko_breakwater_summer_sea_wind_confession",
     "title": "榊由美子 · 防波堤海风中的别扭袒露",
@@ -12,14 +12,14 @@
     "outfitId": "casual_black_red_dress",
     "adult": false,
     "category": "心灵共振",
-    "description": "盛夏明澈的碧海蓝天之下，延伸向辽阔大海的灰色水泥防波堤旁。海风轻拂，激起浪花碎屑与咸涩湿润的气息。由美子身穿黑红相衬的修身便服洋装，双手在身后轻轻交叠，如墨长发与细软的发丝在风中起伏翻卷。她微微别过头看着脚下翻涌的浪花，修长白皙的双腿并拢，长长的睫毛在阳光下微颤，向雄二袒露着自己藏在冷酷外壳下那份沉重而笨拙的依恋。",
-    "location": "夏日碧空万里、蔚蓝翻涌的海边防波堤",
-    "action": "双手背在身后立于防波堤边缘，长发被海风吹拂飞扬，眼神别扭又温柔地侧目倾诉",
+    "description": "夏日碧空下的海边防波堤上，她轻坐在厚重的水泥护栏边缘，双手轻撑身侧石面，长发被海风拂起，别扭又温柔地侧头望向无边蔚蓝。",
+    "location": "夏日碧空下的海边防波堤",
+    "action": "坐在粗糙的水泥防波堤边缘，双手撑着石面微微后仰，侧头避开视线望向海浪拍打消波块的蔚蓝海面",
     "timeOfDay": "下午",
-    "lighting": "盛夏海面澄澈耀眼的波光反射与通透日光",
-    "camera": "wide cinematic landscape shot, eye-level, ocean horizon sweep",
-    "mood": "真挚动人",
-    "recommendedSize": "1536x1152",
+    "lighting": "盛夏午后通透强烈的阳光照亮洁白浪花与蔚蓝海面，水泥堤面留下利落清澈的浅蓝阴影",
+    "camera": "略低视角的辽阔斜侧广角，沿着笔直防波堤与消波块向海天交界延伸",
+    "mood": "坦率、清爽、带着些许傲娇与夏风咸味的青春海边",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "emotional",
       "character_featured"
@@ -42,32 +42,71 @@
       "slender"
     ],
     "promptTokens": [
-      "breakwater",
-      "coastal",
-      "ocean",
-      "sea horizon",
-      "crashing waves",
-      "summer sky",
-      "clear sky",
-      "wind",
-      "standing",
-      "hands behind back",
-      "looking away",
-      "soft blush",
-      "gentle look",
-      "very long hair",
-      "hime cut",
-      "blunt bangs",
-      "sidelocks",
-      "wind blown hair",
-      "detailed background",
-      "cinematic lighting",
-      "wide shot"
+      "sitting on breakwater edge",
+      "palms resting on stone",
+      "looking away at sea",
+      "flowing long dark hair",
+      "concrete harbor breakwater",
+      "tetrapod wave breakers",
+      "rusted steel ladder",
+      "painted distance marker",
+      "dried salt rings",
+      "barnacle shells",
+      "white sea foam",
+      "distant red lighthouse",
+      "deep cerulean ocean",
+      "crisp white clouds",
+      "distant coastal islands",
+      "bright midday sunlight",
+      "cobalt ocean shadows",
+      "sparkling sea spray",
+      "strong summer sea wind",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "shallow depth of field",
+      "fresh summer breeze",
+      "photo background"
     ],
-    "promptProse": "Standing gracefully along the coastal breakwater above sparkling azure waves under the bright summer sky, Yumiko clasps her hands behind her back while looking aside with a subtle, affectionate blush. Warm sea winds billow her knee-length hime-cut black hair as the ocean horizon stretches behind her.",
+    "promptProse": "She sits sturned on the weathered edge of a concrete harbor breakwater, resting both palms flat against the warm stone while looking away toward sparkling blue waves as sea wind sweeps her long dark hair. Beside her rest a row of chunky tetrapod wave breakers, a rusted steel ladder bolted into the wall, and a white-painted distance marker number. Details include pale dried salt rings along lower concrete blocks, tiny empty barnacle shells clinging to wet shadows, and crisp foam flecks blowing upward across the rim. To the left, sunlit breakwater concrete recedes toward a distant red lighthouse; to the right, deep cerulean ocean rolls beneath crisp white clouds; behind, faint green coastal islands shimmer through summer brightness. Brilliant midday sunlight contrasts against cool cobalt sea shadows as sparkling spray dances above the tetrapods, in a low-angle three-quarter wide shot.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both hands clasp behind her back as she looks aside above the wind-bright breakwater."
+    "animaCaption": "She sits on the edge of a concrete breakwater, palms resting on warm stone while looking away over sparkling blue waves as wind sweeps her long dark hair. Tetrapod wave breakers, a rusted ladder, and a painted marker sit nearby. Salt rings, dry barnacles, and blown foam add detail. Concrete recedes toward a red lighthouse left, cerulean ocean rolls right, and distant islands shimmer behind. Bright summer sun meets cobalt shadows as spray glints in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "chunky concrete tetrapod breakers",
+        "bbox": [
+          0.56,
+          0.62,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "distant red harbor lighthouse",
+        "bbox": [
+          0.22,
+          0.08,
+          0.48,
+          0.22
+        ]
+      },
+      {
+        "caption": "rusted steel seawall ladder",
+        "bbox": [
+          0.58,
+          0.14,
+          0.88,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_misono_mika_starlight_babydoll_window_moon",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19047,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "pc_misono_mika_starlight_babydoll_window_moon",
     "characterId": "misono_mika",
     "outfitId": "starlight_chiffon_babydoll",
-    "title": "圣园未花 · 星纱窗台的月下许愿",
-    "description": "圣三一寝室的拱形高窗正对着清澈夜空，未花赤足轻坐在铺着天鹅绒垫的宽窗台上，双臂环抱膝盖微微侧首望月。缀着银色星点的粉紫双层薄纱睡裙在月色下宛如一片晚霞，听见你唤她名字时，她回过头露出灿烂又带着一点撒娇的甜笑。",
-    "location": "可望见星河的圣三一寝室拱形高窗台",
-    "action": "抱膝坐于拱窗软垫上侧首望月，回头展露灿烂甜笑",
+    "title": "圣园未花 · 星纱窗台的月下轻语",
+    "description": "清澈星夜的拱形高窗台前，她抱膝静坐于柔软坐垫上，侧首望向窗外静谧流转的星河与明月，嘴角带着温柔微弧。",
+    "location": "可望见星河与明月的拱形高窗台",
+    "action": "抱膝坐于拱形窗台软垫上，指尖轻搭窗棂石沿，侧首仰望夜空星河与柔和月色",
     "timeOfDay": "清澈星夜",
-    "lighting": "窗外银白月辉与室内柔暖粉金台灯勾勒星纱光点",
-    "camera": "侧面中景，拱窗星夜与羽饰薄纱构成梦幻画面",
-    "mood": "梦幻、甜美、卸下心防后的依恋",
+    "lighting": "清冷银蓝月光与室内微弱暖金蜡烛辉光交织，石窗框边缘泛起柔和轮廓光",
+    "camera": "微低斜侧广角构图，透过前景窗台花瓶与轻纱虚化取景",
+    "mood": "梦幻、宁静、温柔、浪漫",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "arched_window",
       "window_seat",
@@ -33,19 +33,37 @@
       "night"
     ],
     "promptTokens": [
-      "arched bedroom window",
-      "cushioned window seat",
-      "hugging knees",
-      "barefoot",
-      "looking at viewer",
-      "sweet bright smile",
-      "starry night sky",
-      "moonlight",
-      "soft warm lamp",
-      "medium shot"
+      "sitting on window seat",
+      "knees tucked",
+      "looking out window",
+      "off-camera gaze",
+      "arched window",
+      "gothic stonework",
+      "crescent moon",
+      "starry sky",
+      "glass vase",
+      "wildflowers",
+      "brass candle holder",
+      "taper candle",
+      "leather diary",
+      "folded soft blanket",
+      "trinket dish",
+      "loose ribbon",
+      "stone mullion",
+      "drifting gauze",
+      "velvet drapes",
+      "silver moonlight",
+      "warm candle flicker",
+      "warm cool contrast",
+      "dreamy fantasy",
+      "depth of field",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "cinematic lighting"
     ],
-    "promptProse": "Perched barefoot on the velvet-cushioned sill of her tall arched window beneath a glittering night sky, Mika hugs her knees and turns toward the viewer with a radiant, affectionate smile. Moonlight sparkles across the tiny silver stars scattered over her sheer pastel pink and lilac chiffon babydoll.",
-    "animaCaption": "Sitting barefoot on the arched window seat beneath the stars, she hugs her knees and smiles warmly.",
+    "promptProse": "She sits with knees tucked gracefully atop a cushioned stone window seat inside a grand arched opening, turning her head sideways to gaze out toward a luminous crescent moon and dense starfield. On the foreground ledge sit a delicate glass vase holding pale wildflowers, a small brass candle holder with a warm taper, and an open leather-bound diary. Soft bedtime clutter rests nearby with a folded soft blanket near her feet, a tiny porcelain trinket dish, and a stray silk-like ribbon resting beside the stone mullion. To the left spans the sweeping starry sky framed by carved gothic stonework, while tall velvet drapes and a warm gilded room glow softly in the right background. Silver-blue moonlight contrasts against the intimate candle flicker as sheer gauze drifts gently inside the frame from a low-angle three-quarter wide shot.",
+    "animaCaption": "She sits with knees tucked on a cushioned arched window seat, turning her head aside to gaze at the crescent moon and starry sky. A glass vase of pale wildflowers, a lit brass candle holder, and an open diary rest on the foreground ledge. A folded soft blanket near her feet, a porcelain trinket dish, and a loose ribbon sit by the stone mullion. Carved stonework frames the starry left sky while dark drapes and a gilded chamber sit in the right background. Cool silver moonlight meets warm candle glow with drifting gauze in a low-angle three-quarter wide shot.",
     "negativeTokens": [],
     "nsfwTokens": [
       "sheer chiffon babydoll",
@@ -55,6 +73,41 @@
     "nsfwProse": "Translucent pastel chiffon layers and feather-trimmed straps drape airily over her shoulders and thighs in the moonlight.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "arched window with crescent moon and starfield",
+        "bbox": [
+          0.04,
+          0.02,
+          0.66,
+          0.26
+        ]
+      },
+      {
+        "caption": "glass vase of wildflowers and lit brass candle",
+        "bbox": [
+          0.54,
+          0.72,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "open leather diary and porcelain dish",
+        "bbox": [
+          0.68,
+          0.06,
+          0.9,
+          0.26
+        ]
+      }
     ]
   }
 }

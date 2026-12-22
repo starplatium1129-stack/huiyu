@@ -1,52 +1,98 @@
 {
   "kind": "blueprint",
   "id": "prinz_eugen_oversized_knit_coffee_porch",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2713,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "prinz_eugen_oversized_knit_coffee_porch",
     "characterId": "prinz_eugen",
     "outfitId": "cozy_oversized_knit",
-    "title": "欧根亲王 · 假期阳台的落肩毛衣晨光",
+    "title": "欧根亲王 · 海景木阳台的清晨咖啡",
     "category": "私享时刻",
-    "description": "海景公寓阳台被清晨温暖的初阳洒满，空气中带着淡淡的海风与咖啡醇香。欧根穿着极其宽大厚实的米白落肩毛衣，衣摆下露出白皙光洁的长腿。她双手抱着热气蒸腾的马克杯，赤足踩在温热木地板上。银白长发略带蓬松，她微笑着歪着头，眼角泪痣在晨光中透着居家的慵懒与极尽宠溺。",
-    "action": "银白长发略带蓬松，她微笑着歪着头，眼角泪痣在晨光中透着居家的慵懒与极尽宠溺",
-    "recommendedSize": "832x1216",
-    "location": "sunlit seaside apartment wooden balcony with tropical plants",
+    "description": "阳光明媚的海边木阳台上，她惬意斜靠在藤编扶手椅里轻晃温热咖啡杯，望向远处波光粼粼的海面。",
+    "action": "斜靠在海景木阳台藤椅上轻晃温热咖啡杯眺海",
+    "recommendedSize": "1536x960",
+    "location": "点缀热带盆栽的海边公寓阳光木阳台",
     "timeOfDay": "morning",
-    "lighting": "bright cheerful morning sunlight bathing white wool and bare skin",
-    "camera": "cowboy_shot",
-    "mood": "俏皮与明媚",
-    "promptProse": "Standing barefoot on a sunny seaside balcony, Prinz Eugen holds a warm mug wearing a slouchy off-shoulder knit sweater. Morning light catches her bare legs and red hair streak as she winks with relaxed, teasing affection.",
+    "lighting": "清晨清透金色海风阳光洒满木质地板，与遮阳棚阴影层次分明",
+    "camera": "略高斜侧广角抓拍，将藤椅、热带绿植与远处海湾连成一线",
+    "mood": "慵懒惬意，度假般的轻松明亮",
+    "promptProse": "She lounges comfortably back into a woven rattan armchair on the sunlit wooden balcony, looking out toward the sparkling ocean while lazily swirling a warm ceramic coffee mug. A small round mosaic side table holding sunglasses, a half-read paperback novel, and a glass carafe of iced water sits right beside her chair. A fallen hibiscus petal, a slightly tilted straw coaster, and soft diagonal handrail shadows stretch across the cedar deck boards near her feet. Lush potted palms and blooming hibiscus shrubs frame the left corner, while the turquoise coastal bay and bright morning sky open wide across the right. Crisp golden morning sunlight contrasts against cool pergola shade as a light sea breeze sways the palm fronds in a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "red hair streak",
-      "side tail",
-      "mole under eye",
-      "sweater",
-      "oversized sweater",
-      "off-shoulder sweater",
-      "bare shoulders",
-      "collarbone",
-      "bare legs",
-      "holding mug",
-      "balcony",
-      "morning light",
-      "sunbeam",
-      "winking",
-      "playful smile",
-      "looking at viewer",
-      "cowboy shot"
+      "sitting",
+      "reclining",
+      "rattan chair",
+      "looking out",
+      "relaxed smile",
+      "coffee mug",
+      "wooden balcony",
+      "seaside terrace",
+      "mosaic table",
+      "sunglasses",
+      "paperback novel",
+      "water carafe",
+      "coaster",
+      "hibiscus flower",
+      "potted palm",
+      "cedar deck",
+      "turquoise ocean",
+      "coastal bay",
+      "morning",
+      "golden sunlight",
+      "pergola shadow",
+      "sea breeze",
+      "vacation mood",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Prinz Eugen on a sunny balcony in an off-shoulder knit sweater holding coffee, winking.",
+    "animaCaption": "Lounging in a rattan armchair on the wooden balcony, she gazes toward the sea while swirling a coffee mug. Sunglasses, a paperback novel, and a carafe of iced water rest on the mosaic side table. A fallen hibiscus petal and tilted coaster lie across the cedar boards near her feet. Potted palms and hibiscus frame the left corner, while a turquoise bay stretches open to the right. Bright morning sunlight meets cool pergola shade as sea breeze sways fronds in a slightly elevated wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "lush potted palm and blooming hibiscus shrubs",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.25
+        ]
+      },
+      {
+        "caption": "mosaic side table with sunglasses, book, and carafe",
+        "bbox": [
+          0.54,
+          0.62,
+          0.86,
+          0.88
+        ]
+      },
+      {
+        "caption": "sparkling turquoise ocean bay beyond wooden railing",
+        "bbox": [
+          0.1,
+          0.64,
+          0.46,
+          0.98
+        ]
+      }
+    ]
   }
 }

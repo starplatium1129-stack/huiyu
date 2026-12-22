@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_moon_garden",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 159,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:12:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "illyasviel_moon_garden",
-    "title": "伊莉雅丝菲尔 · 月夜庭院",
+    "title": "伊莉雅丝菲尔 · 月夜雪庭堆雪兔",
     "category": "现代魔术",
     "characterId": "illyasviel_von_einzbern",
-    "description": "银装素裹的城堡后庭院在冷月清辉下静谧如画，伊莉雅穿着厚厚的紫色连帽斗篷在深雪中踩出串串小巧的脚印。她转过身张开双臂像一只快乐的雪蝶——「大哥哥快看！雪地好软好舒服！不快点跟上来的话，我可是要让狂战士把你抓起来咯！」",
-    "location": "城堡庭院",
-    "action": "在雪地踩出脚印后转身张开双臂，厚斗篷闭合保暖，笑着等待同行者",
+    "description": "晴朗冬夜月光铺满的古堡庭院里，她蹲在松软积雪中，专心用双手捏造一只小巧的雪兔。",
+    "location": "明月照耀的古堡积雪庭院",
+    "action": "蹲伏于庭院雪地上，双手轻塑小雪兔，垂眸认真端详",
     "timeOfDay": "夜晚",
-    "lighting": "清冷月光",
-    "camera": "enchanting eye-level full-body night shot in moonlit snowy castle garden",
-    "mood": "天真与幽暗",
+    "lighting": "清冷银白月光勾勒雪面起伏，古堡远处窗棂透出暖黄微光",
+    "camera": "微俯三分之二广角抓拍，突出雪地脚印与庭院景深，横图构图",
+    "mood": "纯净、童趣、静谧冬夜的柔和暖意",
     "sceneTags": [
       "snowy_castle_garden",
       "footprints",
@@ -29,30 +29,80 @@
       "moonlight",
       "full_body"
     ],
-    "promptProse": "Framed in an enchanting eye-level full-body shot in the snow-blanketed castle garden under a clear winter moon, Illya turns around at the end of her trail of small footprints and opens her arms wide with a joyful, playful smile, wrapped snugly in her closed hooded cloak and winter boots. Crisp silver moonlight sparkles across the fresh snow and pine boughs.",
+    "promptProse": "Crouching low in the powdery snow blanket of the quiet castle garden beneath a brilliant winter moon, she carefully presses two tiny red berries into the face of a small rounded snow rabbit while looking down at her creation. A small cluster of fallen evergreen sprigs and a weathered stone garden lantern capped with thick snow sit nearby in the foreground. Crisp small footprints, scattered loose snow clumps, and a tiny wooden twig basket rest near her feet along the curved stone path. Snow-laden hedges and bare birch trunks curve toward a frozen fountain to the left, while the towering dark castle silhouette glows with warm amber window squares on the right. Silvery blue moonlight carves crisp shadows across sparkling snow as faint mist drifts over the cold air, captured in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "snowy castle garden",
-      "deep snow",
-      "trail of footprints",
-      "pine branches",
-      "standing",
-      "turning around",
-      "outstretched arms",
-      "closed hooded cloak",
-      "looking at viewer",
-      "playful happy smile",
-      "night",
-      "cool silver moonlight",
-      "sparkling snow",
-      "full body",
-      "eye level",
+      "1girl",
+      "solo",
+      "crouching",
+      "looking down",
+      "side view",
+      "snow rabbit",
+      "red berries",
+      "fresh snow",
+      "castle garden",
+      "winter moon",
+      "stone lantern",
+      "evergreen sprigs",
+      "footprints in snow",
+      "twig basket",
+      "stone path",
+      "birch trees",
+      "snowy hedges",
+      "frozen fountain",
+      "castle silhouette",
+      "warm windows",
+      "winter night",
+      "fantasy",
+      "silver moonlight",
+      "cool blue shadows",
+      "amber window glow",
+      "cold mist",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
       "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "purple_hooded_cloak",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "In an eye-level full-body shot in a moonlit snowy castle garden, she turns at the end of her footprint trail opening her arms wide with a playful smile wrapped in a closed cloak under silver moonlight."
+    "animaCaption": "She crouches in fresh snow inside the moonlit castle garden, pressing tiny red berries onto a small snow rabbit while looking down. Evergreen sprigs and a snow-capped stone lantern sit in the foreground. Small footprints, loose snow clumps, and a twig basket rest near her feet. Bare birch trees and hedges curve to the left, while the dark castle glows with warm windows on the right. Cool silver moonlight casts crisp snow shadows as cold mist drifts past in a slightly elevated wide candid shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "snow-capped weathered stone garden lantern",
+        "bbox": [
+          0.36,
+          0.06,
+          0.78,
+          0.24
+        ]
+      },
+      {
+        "caption": "small rounded snow rabbit with red berries",
+        "bbox": [
+          0.64,
+          0.44,
+          0.84,
+          0.62
+        ]
+      },
+      {
+        "caption": "dark castle silhouette with glowing amber windows",
+        "bbox": [
+          0.06,
+          0.66,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

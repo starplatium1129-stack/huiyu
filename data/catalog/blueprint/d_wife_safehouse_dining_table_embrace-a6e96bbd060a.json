@@ -1,51 +1,97 @@
 {
   "kind": "blueprint",
   "id": "d_wife_safehouse_dining_table_embrace",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2175,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "d_wife_safehouse_dining_table_embrace",
     "characterId": "d_killer_wife",
     "outfitId": "cozy_bridal_apron",
-    "title": "D · 安全屋餐桌旁的围裙回眸",
+    "title": "D · 安全屋烛光餐桌的深夜备餐",
     "category": "私密温存",
-    "description": "掩藏在普通民居里的安全屋内，餐桌上摆着冒着热气的家常晚餐。D卸下战术风衣，只穿着宽松的居家白色围裙与内衬。她双手轻扶着实木餐椅靠背，金棕色的长发垂落在白皙光洁的香肩上。这位冷酷无情的顶级暗杀者，在只有两人的安全屋中，眉眼间化作专属于“人妻”身份的极致温柔与心跳张力。",
-    "recommendedSize": "832x1216",
-    "location": "safehouse dining room illuminated by warm candlelight",
-    "action": "双手轻扶实木餐椅靠背，身着宽松居家围裙，眉眼间化作专属于人妻的极致温柔",
+    "description": "深夜静谧安全屋餐厅内暖黄烛火摇曳，她微微俯身实木餐桌前点燃长蜡烛并摆正红酒杯。",
+    "recommendedSize": "1536x960",
+    "location": "烛光温馨的安全屋实木餐厅",
+    "action": "微微俯身烛光实木餐桌前点燃长蜡烛并摆好红酒杯",
     "timeOfDay": "night",
-    "lighting": "warm hanging dining pendant lamp creating a golden circle of home warmth",
-    "camera": "cowboy_shot",
-    "mood": "温存与宁静",
-    "promptProse": "Standing beside a cozy dining table in a quiet safehouse, D wears a simple white apron over bare shoulders. Warm pendant light illuminates her brown hair as she turns with a soft, affectionate expression.",
+    "lighting": "低垂吊灯与长蜡烛摇曳暖光集中桌面，四周角落退入深沉静谧暗影",
+    "camera": "略高角度三分之二侧面抓拍宽幅构图，映画感浅景深",
+    "mood": "微醺亲密、低语暖意、深夜静好",
+    "promptProse": "She leans softly forward beside a sturdy dark wood dining table inside a quiet safehouse at night, looking down carefully as she lights a tall taper candle while steadying a stemmed crystal wine glass nearby. Across the polished surface sit a second wine glass, a folded ivory linen cloth, and an open dark bottle breathing quietly beside ceramic dinner plates. A spent wooden match resting inside a small saucer, wax beading faintly down the brass candlestick, and slightly angled dining chairs add intimate everyday realism. Deep louvered cabinet doors line the shadowed wall to the left, while rain-misted apartment blinds glow faintly with distant city bokeh on the right. Warm flickering candlelight illuminates rich wood grain against cool charcoal night shadows as slender wisps of candle smoke curl upward in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "brown hair",
-      "long hair",
-      "red eyes",
-      "apron",
-      "bare shoulders",
-      "collarbone",
-      "standing",
+      "leaning forward",
+      "looking down",
+      "taper candle",
+      "candlelight",
+      "brass candlestick",
+      "wine glasses",
+      "wine bottle",
       "dining table",
-      "chair",
-      "indoor",
-      "kitchen",
-      "warm lighting",
-      "blush",
-      "gentle smile",
-      "looking at viewer",
-      "cowboy shot"
+      "dark wood",
+      "ceramic plates",
+      "linen cloth",
+      "wooden match",
+      "melted wax",
+      "smoke wisp",
+      "louvered cabinets",
+      "window blinds",
+      "city bokeh",
+      "night interior",
+      "warm amber glow",
+      "deep shadows",
+      "cozy safehouse",
+      "photo background",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "D standing beside a dining table in an apron, her killer facade melting into gentle warmth.",
+    "animaCaption": "She leans forward beside a dark wood dining table in a quiet night safehouse, looking down while lighting a tall taper candle next to a crystal wine glass. A second wine glass, a folded linen cloth, and an open dark bottle rest beside ceramic plates. A spent match in a saucer, dripping candle wax, and angled chairs lend intimate authenticity. Louvered wood cabinets recede into shadow to the left, while window blinds show faint night bokeh on the right. Warm flickering candlelight contrasts with deep charcoal shadows as smoke wisps curl upward in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.85,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "lit brass candlestick with wine glasses and open bottle on table",
+        "bbox": [
+          0.54,
+          0.44,
+          0.86,
+          0.8
+        ]
+      },
+      {
+        "caption": "shadowed louvered kitchen cabinets along dark wall",
+        "bbox": [
+          0.06,
+          0.03,
+          0.82,
+          0.27
+        ]
+      },
+      {
+        "caption": "night window blinds with distant city lights bokeh",
+        "bbox": [
+          0.08,
+          0.72,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

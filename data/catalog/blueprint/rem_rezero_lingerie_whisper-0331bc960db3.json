@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3221,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "rem_rezero_lingerie_whisper",
     "characterId": "rem_rezero",
-    "title": "雷姆 · 烛影摇曳的无悔奉献",
+    "title": "雷姆 · 烛影摇曳的深夜祈愿",
     "category": "私密内衣",
-    "action": "跪在床铺中央，双手在胸前交扣成祈祷姿势，水蓝短发微掩单眼，澄澈蓝眸泛着幸福的泪光，脸上挂着纯粹至极的依恋微笑。",
-    "location": "罗兹瓦尔宅邸客房床榻，黄铜烛台上的白色蜡烛正静静淌下烛泪",
+    "action": "安静跪坐在柔和床铺中央，双手在身前轻扣交握，目光清澈而柔和地垂向床头微光烛火",
+    "location": "黄铜烛台燃着白蜡的安静宅邸客房床榻",
     "timeOfDay": "深夜万籁俱寂的私密倾诉",
-    "lighting": "单支蜡烛的温润暖光投射在水蓝发丝与泪珠上，折射出钻石般的璀璨微光",
-    "camera": "medium shot, slightly high-angle three-quarter side view beside the glowing brass candlestick",
-    "mood": "世界级女主角的绝对深情，无保留的献祭般温柔与至高幸福感",
+    "lighting": "一盏黄铜烛台在深沉夜色中映出温暖橙金光圈，四周沉入温柔静谧的蓝灰暗影",
+    "camera": "略高斜侧广角构图，透过前景雕花木椅背与垂帘虚化取景",
+    "mood": "虔诚、温柔、静谧、纯真依恋",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "罗兹瓦尔宅邸客房床榻，黄铜烛台上的白色蜡烛正静静淌下烛泪。跪在床铺中央，双手在胸前交扣成祈祷姿势，水蓝短发微掩单眼，澄澈蓝眸泛着幸福的泪光，脸上挂着纯粹至极的依恋微笑。 她微微抬眸轻语——“能够像现在这样，只为了昴一个人换上最美丽的衣裳……雷姆的整个世界，都已经被昴填满了。”",
+    "description": "万籁俱寂的古典客房床榻上，黄铜烛台的白蜡烛静静淌泪，她安稳跪坐在床铺中央，双手轻扣祈愿，垂眸望向跳动的烛光。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -43,25 +43,38 @@
       "high_angle"
     ],
     "promptTokens": [
-      "kneeling",
-      "on bed",
+      "kneeling on bed",
       "clasped hands",
-      "teary eyes",
-      "gentle smile",
-      "looking at viewer",
-      "guest bedroom",
+      "looking down",
+      "off-camera gaze",
+      "plush guest bed",
       "brass candlestick",
-      "dripping candle",
-      "warm candlelight",
-      "night",
-      "side view",
-      "medium shot",
-      "slightly high angle",
-      "three-quarter view"
+      "white taper candle",
+      "wax tears",
+      "wooden nightstand",
+      "match saucer",
+      "ceramic pitcher",
+      "folded soft blanket",
+      "handkerchief",
+      "leather book",
+      "mullioned windows",
+      "midnight drapes",
+      "floral wallpaper",
+      "oak door",
+      "amber candlelight",
+      "slate shadows",
+      "wax smoke",
+      "quiet night",
+      "tender atmosphere",
+      "depth of field",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "cinematic lighting"
     ],
     "negativeTokens": [],
-    "promptProse": "Captured from an intimate slightly high three-quarter side perspective inside the quiet midnight guest chamber, Rem kneels on the bed in a translucent sky-blue floral-lace babydoll with white satin ribbon bows, clasping both hands at her heart with tear-bright, wholly devoted eyes in warm candlelight.",
-    "animaCaption": "Viewed from a tender slightly high three-quarter side angle across the candlelit mansion guest bed, Rem kneels with both hands clasped at her chest in a sky-blue sheer floral-lace babydoll tied with white satin bows. Happy, glistening tears catch the amber light of a dripping brass candlestick as she looks up in quiet devotion.",
+    "promptProse": "She kneels serenely in the center of a plush guest room bed with both hands clasped gently together, looking downward peacefully toward the warm steady flame of a bedside brass candlestick. On the foreground dark wooden nightstand sit the white taper candle dripping smooth wax tears, a small porcelain saucer holding matches, and a tidy ceramic water pitcher. Quiet evening details rest nearby with a folded soft blanket near her feet, a tiny linen handkerchief embroidered subtly, and a closed leather prayer book. To the left loom tall mullioned windows veiled by dim midnight drapes, while floral wallpaper and a carved oak door recede calmly into the shadowy right background. Warm amber candlelight glows gently against cool slate blue night shadows as soft wax smoke wisps upward in the quiet room from a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She kneels serenely on a plush guest bed with hands clasped gently, looking downward toward a bedside brass candlestick. A white taper candle dripping wax, a porcelain match saucer, and a ceramic water pitcher rest on the nightstand. A folded soft blanket near her feet, a small handkerchief, and a leather book add quiet detail. Dark draped windows frame the left while floral wallpaper and an oak door recede into the right background. Warm amber candlelight meets cool blue night shadows in a slightly elevated three-quarter wide shot.",
     "nsfwTokens": [
       "light blue babydoll",
       "sheer floral lace",
@@ -72,6 +85,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a sky-blue semi-sheer floral-lace babydoll nightdress tied at the ruffled empire waist with pure white satin ribbon bows.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.86,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass candlestick with dripping white candle",
+        "bbox": [
+          0.24,
+          0.74,
+          0.62,
+          0.94
+        ]
+      },
+      {
+        "caption": "ceramic water pitcher and match saucer",
+        "bbox": [
+          0.64,
+          0.72,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "dark draped mullioned bedroom window",
+        "bbox": [
+          0.04,
+          0.02,
+          0.68,
+          0.24
+        ]
+      }
+    ]
   }
 }

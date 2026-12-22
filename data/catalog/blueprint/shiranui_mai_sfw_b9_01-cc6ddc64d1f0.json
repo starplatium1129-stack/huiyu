@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shiranui_mai_sfw_b9_01",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1737,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "shiranui_mai_sfw_b9_01",
     "title": "不知火舞 · 道场晨训的扇舞",
     "category": "日常生活",
     "characterId": "shiranui_mai",
     "outfitId": "sfw_training",
-    "description": "清晨道场，不知火舞穿着系好的红色训练上衣与白色长裤，完成一遍受控扇舞后利落合扇。高马尾随着收势轻摆，脚步站稳，画面没有对手或火焰。",
+    "description": "清晨宁静的木质道场内，她跪坐在抛光地板中央轻合折扇，垂眸平复气息享受晨光。",
     "location": "清晨不知火流道场",
-    "action": "清晨道场，不知火舞穿着系好的红色训练上衣与白色长裤，完成一遍受控扇舞后利落合扇",
+    "action": "端正跪坐在泛着晨光的抛光木地板中央，一手利落合拢赤红纸扇轻放膝前，低首凝神静息",
     "timeOfDay": "清晨",
-    "lighting": "morning_light",
-    "camera": "three quarter view, full body",
-    "mood": "自然日常",
+    "lighting": "清透清晨阳光自敞开拉门斜铺室内，与道场深处木匾暗影交织",
+    "camera": "略低的斜侧三分之二宽幅构图，展现开阔庄严的道场空间",
+    "mood": "沉稳、飒爽、刚柔并济的清晨修行气息",
     "sceneTags": [
       "dojo",
       "folding_fan",
@@ -30,28 +30,44 @@
       "morning_light",
       "medium_full_shot"
     ],
-    "promptProse": "Centered on the polished timber floorboards of the Shiranui-ryu dojo in the crisp morning air, Mai settles cleanly into a balanced martial stance after completing her solo fan kata. Dressed in her securely tied red cotton training top, broad white belt, and loose white trousers, she snaps her paper folding fan shut with poised precision as her ponytail comes to rest. Pale early sunlight slants through the tall shoji screens, throwing clean geometric bands across the quiet training hall.",
+    "promptProse": "She kneels poised on the gleaming hardwood floor of a quiet traditional martial arts dojo, folding a crisp painted paper fan neatly onto her hand looking down to steady her breath. Nearby sit a wooden fan rack with two spare fans, a ceramic water pitcher, and a folded linen cloth. Authentic dojo details include pale wax scuffs marking sweeping footwork arcs, stray maple leaves blown over the wooden threshold, and dust motes dancing near her feet. On the left, wide sliding doors open directly onto a sunlit mossy courtyard bathed in gold, while on the right dark cedar walls display framed calligraphy scrolls above low weapon racks. Crisp golden morning shafts carve bright planks against cool timber shadows as quiet breeze stirs garden pines outside, captured in a slightly low three-quarter candid wide shot with crisp depth of field.",
     "promptTokens": [
-      "standing",
-      "martial arts",
-      "holding fan",
-      "folding fan",
-      "composed",
-      "looking ahead",
-      "dojo",
-      "wooden floor",
-      "shoji",
-      "sunlight",
+      "martial arts dojo",
       "morning",
-      "indoors",
-      "three quarter view",
-      "full body"
+      "kneeling",
+      "looking down",
+      "folding fan",
+      "paper fan",
+      "polished wood floor",
+      "wooden stand",
+      "ceramic pitcher",
+      "folded linen cloth",
+      "footwork scuffs",
+      "maple leaf",
+      "dust motes",
+      "sliding doors",
+      "mossy courtyard",
+      "cedar walls",
+      "calligraphy scrolls",
+      "weapon rack",
+      "pine trees",
+      "morning sunlight",
+      "warm shafts",
+      "cool shadows",
+      "disciplined calm",
+      "traditional architecture",
+      "slightly low angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "opponent",
       "flames"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -60,7 +76,42 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "Standing in a poised, balanced stance on the sunlit dojo floor in her red training top and white trousers, Mai snaps her folding fan crisply shut at the close of her morning kata. Early daylight slants through the shoji screens behind her across the empty hall.",
-    "compositionIntent": "single"
+    "animaCaption": "She kneels calmly on polished dojo floorboards, snapping a painted paper fan closed while looking down to steady her breath. A wooden stand with spare fans, ceramic pitcher, and folded linen cloth sit nearby. Faint footwork scuffs, a stray maple leaf, and floating dust motes scatter near her feet. Open sliding doors reveal a sunlit mossy courtyard on the left while framed calligraphy hangs on dark cedar walls on the right. Crisp morning sunlight contrasts cool interior shadows in a slightly low candid wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden display stand holding two spare paper fans",
+        "bbox": [
+          0.54,
+          0.66,
+          0.78,
+          0.86
+        ]
+      },
+      {
+        "caption": "ceramic water pitcher and tray resting on floor edge",
+        "bbox": [
+          0.58,
+          0.12,
+          0.78,
+          0.3
+        ]
+      },
+      {
+        "caption": "framed brushed calligraphy hanging across dark cedar wall",
+        "bbox": [
+          0.1,
+          0.7,
+          0.34,
+          0.94
+        ]
+      }
+    ]
   }
 }

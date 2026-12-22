@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_hitachi_mako_summer_paddle_rinse",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19008,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "pc_hitachi_mako_summer_paddle_rinse",
     "characterId": "hitachi_mako",
     "outfitId": "summer_bikini",
     "title": "常陆茉子 · 把桨上的沙冲干净",
-    "description": "茉子在溪边把租来的短桨举起来，顺着桨叶浇下一勺清水。砂粒被冲进石缝，钩在桨柄上的收绳也跟着晃了一下。",
-    "location": "溪畔的浅滩和划艇归还处",
-    "action": "举起短桨，用一勺水冲掉附着的沙粒",
+    "description": "午后清凉的溪水在浅滩泛起碎金波光，她半蹲在卵石岸边轻提木质短桨，舀起一勺清澈溪水冲净桨叶上的细沙。",
+    "location": "溪畔浅滩与木质划艇归还处",
+    "action": "半蹲在溪边圆润卵石上，一手斜托沾沙的木短桨，另一手用木勺泼水冲洗桨面，低头专心查看",
     "timeOfDay": "午后",
-    "lighting": "碎光透过树叶照亮溪水和桨面",
-    "camera": "岸边平视全身，足部和桨叶入镜",
-    "mood": "俐落，完成后稍显轻松",
+    "lighting": "透亮午后阳光穿过溪畔绿荫，在水花与湿润卵石上折射晶莹高光",
+    "camera": "低角度斜侧广角拍摄，捕捉飞溅水珠与清澈溪流纵深",
+    "mood": "清爽惬意、夏日光影、自然放松",
     "category": "日常",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "river",
       "outdoors",
@@ -35,24 +35,77 @@
       "full_body"
     ],
     "promptTokens": [
-      "river",
-      "outdoors",
-      "water",
-      "splashing",
-      "paddle",
-      "forest",
-      "barefoot",
-      "standing",
-      "sunlight",
-      "full body"
+      "crouching",
+      "looking down",
+      "wooden paddle",
+      "pouring water",
+      "wooden ladle",
+      "shallow stream",
+      "smooth river pebbles",
+      "moored rowboat",
+      "timber dock post",
+      "coiled hemp rope",
+      "small bucket",
+      "drifting leaves",
+      "wet sand streaks",
+      "overhanging branches",
+      "swaying reeds",
+      "misty valley hills",
+      "splashing water",
+      "sparkling sunlight",
+      "cool stone shadows",
+      "clear current",
+      "summer afternoon",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "candid framing",
+      "refreshing nature",
+      "natural textures",
+      "peaceful shore"
     ],
-    "promptProse": "Mako rinses a short paddle at the creekside return rack, tipping a scoop of clear water over the blade. The cropped mesh hoodie lies above her forest-green swimsuit. Both feet are steady on flat pebbles as the paddle strap swings free.",
-    "animaCaption": "Her free hand pours a narrow ribbon of water down the blade while the strap swings beneath the grip.",
+    "promptProse": "She crouches lightly along the smooth pebble bank of the shallow mountain stream, looking down intently as one hand tilts a weathered wooden paddle and the other pours clear water from a small ladle to rinse off clinging sand. A resting wooden rowboat rests moored beside a low timber dock post and a coiled hemp rope sitting damp near the bank. Wet river stones shimmer beside drifting green leaves, a tiny plastic bucket, and faint sand streaks washed down into the current. Shady overhanging cedar branches dip from the upper left edge, sun-drenched tall reeds sway along the right shore, and bright misty valley hills curve quietly across the background. Crisp afternoon sunlight sparkles through splashing water arcs against cool river-stone shadows, framed in a low-angle three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She crouches on smooth river pebbles by a shallow stream, gazing down while rinsing sand from a wooden paddle using a small ladle of clear water. A moored timber rowboat, a weathered dock post, and coiled hemp rope rest nearby at the edge. Glistening wet stones, drifting leaves, and a small bucket sit beside faint streaks of washed sand. Green cedar branches arch across the upper left, swaying reeds line the right bank, and misty hills rise in the distance. Bright afternoon sun sparkles on splashing water against cool stone shadows, captured in a low-angle wide shot.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered wooden paddle rinsed with splashing water",
+        "bbox": [
+          0.54,
+          0.3,
+          0.78,
+          0.56
+        ]
+      },
+      {
+        "caption": "moored wooden rowboat resting beside the dock",
+        "bbox": [
+          0.34,
+          0.64,
+          0.68,
+          0.92
+        ]
+      },
+      {
+        "caption": "coiled hemp rope and small bucket on pebbles",
+        "bbox": [
+          0.66,
+          0.08,
+          0.88,
+          0.28
+        ]
+      }
     ]
   }
 }

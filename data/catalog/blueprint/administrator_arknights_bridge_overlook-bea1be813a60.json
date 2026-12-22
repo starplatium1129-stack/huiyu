@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_bridge_overlook",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 750,
   "createdAt": null,
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
     "id": "administrator_arknights_bridge_overlook",
     "characterId": "administrator_arknights",
-    "title": "管理员 · 周末露台替你留一把椅子",
-    "description": "周末露台咖啡店，管理员换上石墨短夹克与奶油白直筒裤，露出面部。她站在圆桌旁替你拉开椅子，回头笑着招呼；两杯饮料与一份共享蛋糕摆在桌上，栏边绿植轻轻晃动。",
+    "title": "管理员 · 周末露台咖啡桌的午后小聚",
+    "description": "周末午后的高空城市露台咖啡座洒满斑驳树影，管理员坐在藤编椅上微微前倾，低头用银叉分切一角草莓千层蛋糕，神情松弛自然。铁艺圆桌上摆着两杯冰美式与未喝完的拿铁，桌面角落散落着墨镜、翻开的纸质书、手机与压着风吹纸巾的方糖罐，左侧遮阳伞与绿植盆栽挡出柔和阴影，右侧露台栏杆外则是辽阔的晴空城市天际线。",
     "category": "相伴日常",
-    "location": "城市露台咖啡店",
-    "action": "拉开空椅子，露出面部回头迎接镜头",
-    "mood": "轻松自在的约会笑意",
-    "lighting": "露台遮阳伞下明亮柔光",
+    "location": "高空城市露台咖啡座与藤编桌椅旁",
+    "action": "坐在露台藤椅上微微前倾，低头用银叉分切桌面上的草莓蛋糕",
+    "mood": "惬意舒缓的周末露台午后",
+    "lighting": "遮阳伞筛落的午后斑驳暖阳与通透晴空反光",
     "timeOfDay": "午后",
-    "camera": "approaching first-person slightly low three-quarter angle on terrace, cowboy shot",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "outfitId": "graphite_city_layers",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "terrace",
       "cafe",
@@ -37,32 +37,78 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "outdoors",
-      "cafe",
+      "sitting",
+      "leaning forward",
+      "looking down",
+      "holding fork",
+      "cutting cake",
+      "strawberry cake",
+      "iced coffee",
+      "latte",
+      "condensation",
+      "cafe table",
+      "rattan chair",
+      "sunglasses",
+      "open book",
+      "smartphone",
+      "sugar jar",
+      "paper napkin",
+      "patio umbrella",
+      "potted plant",
       "terrace",
-      "standing",
-      "smile",
-      "chair",
-      "drink",
-      "cake",
-      "cowboy shot",
-      "round table",
-      "hand on chair",
-      "looking at viewer",
-      "soft lighting",
+      "glass railing",
+      "city skyline",
+      "outdoors",
       "afternoon",
-      "parasol",
-      "shade",
-      "pov",
+      "dappled sunlight",
+      "bright daylight",
+      "slightly elevated angle",
       "three-quarter view",
-      "slightly low angle",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "Captured from an approaching, slightly low three-quarter first-person perspective across the terrace cafe, she pulls back the empty chair for the viewer with a small smile while parasol-filtered afternoon light crosses the two drinks and shared cake.",
+    "promptProse": "She sits in a woven rattan chair at a round café terrace table, leaning slightly forward and looking down with a relaxed smile as she slices a corner of a layered strawberry cake with a small silver fork. Across the sunlit iron tabletop sit two frosted glasses of iced coffee with condensation beads, a ceramic saucer, and a half-finished latte. A pair of folded sunglasses, an open paperback held flat by a ceramic sugar jar, a smartphone, and a crumpled paper napkin rest casually near the table edge. Canvas patio umbrellas and potted olive trees shade the warm stone deck to the left, while a sleek glass railing opens onto a bright sunlit city skyline and distant river on the right. Dappled afternoon sunlight filters through the umbrella canopy across the glassware and stoneware; captured from a slightly elevated three-quarter candid wide angle.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Captured from an approaching first-person three-quarter angle on the cafe terrace, she draws back the empty chair toward you with a gentle afternoon smile."
+    "animaCaption": "Seated in a woven rattan chair at a terrace café table, she leans forward and looks down calmly while cutting a slice of strawberry cake with a silver fork. Two iced coffees beaded with condensation, a latte cup, folded sunglasses, an open paperback weighted by a sugar jar, and a smartphone clutter the iron tabletop. Canvas parasols and potted greenery shade the stone terrace to the left while a glass balustrade overlooks a sunlit city skyline on the right. Dappled afternoon sunlight glints off the glasses and plates, framed from a slightly elevated three-quarter candid wide angle.",
+    "mossCharacterBox": [
+      0.07,
+      0.46,
+      0.97,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Round iron café table topped with a layered strawberry cake on a white plate, two iced coffees, and a ceramic latte cup.",
+        "bbox": [
+          0.54,
+          0.12,
+          0.98,
+          0.62
+        ]
+      },
+      {
+        "caption": "Open paperback book held down by a small sugar jar beside folded sunglasses and a smartphone on the table edge.",
+        "bbox": [
+          0.64,
+          0.04,
+          0.9,
+          0.34
+        ]
+      },
+      {
+        "caption": "Canvas patio umbrella and potted green plants casting dappled shade along the left side of the terrace.",
+        "bbox": [
+          0.04,
+          0.02,
+          0.56,
+          0.32
+        ]
+      }
+    ]
   }
 }

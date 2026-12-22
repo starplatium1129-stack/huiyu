@@ -1,29 +1,29 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_mirror_wardrobe_ribbon",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19110,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-08T12:02:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "dark_magician_girl_mirror_wardrobe_ribbon",
     "characterId": "dark_magician_girl",
-    "title": "黑魔导女孩 · 魔导更衣室镜前的蓝粉系带",
+    "title": "黑魔导女孩 · 暖灯梳妆镜前",
     "category": "私密内衣",
-    "action": "立于雕花暖灯梳妆镜前正系紧胸前丝带，从镜中撞见你的视线时微红着脸回眸",
+    "action": "坐于雕花梳妆台前软凳上，指尖轻理桌面蓝粉晶饰发带，垂眸凝视暖灯镜面",
     "location": "铺着柔绒地毯的典雅法式魔导更衣间",
     "timeOfDay": "夜晚",
-    "lighting": "镜框一圈暖金灯泡与室内淡紫微光交映，勾勒出蕾丝边缘与柔润肩背曲线",
-    "camera": "medium shot, mirror reflection composition, intimate vanity framing",
-    "mood": "羞赧撩人、意外撞破私密换装时刻的心跳张力",
+    "lighting": "梳妆镜环绕暖黄灯泡柔光，与窗外深邃午夜蓝光形成温馨反差",
+    "camera": "略高三四分广角构图，借雕花镜面呈现双层空间景深，横图构图",
+    "mood": "柔美、私密、精致梦幻",
     "adult": false,
     "sampleRating": "R15",
     "allowRepeatedSubject": true,
     "kreaStyleHint": "vn_event_cg",
     "animaStyleHint": "vn_event_cg",
-    "description": "更衣间梳妆镜四周亮起柔和的暖黄灯泡，一旁衣架上整齐挂着脱下的蓝粉魔导帽与披风。正换上深蓝玫粉蕾丝寝衣的黑魔导女孩垂手调整着胸口细丝带，半透粉色薄纱外袍顺着一侧肩头滑落。镜面映出她纤细锁骨与吊袜丝带，冷不防在镜中与推门进来的你四目相对时，她双颊瞬间染上一抹羞红，却没有急着遮掩，只是抿唇轻嗔地望向镜里的你。",
+    "description": "夜间铺着柔绒地毯的法式魔导更衣室内，黑魔导女孩坐在雕花软凳上，轻轻抚弄梳妆台前的金属发卡与晶饰丝带，低眸注视镜中柔光。",
     "outfitId": "velvet_silk_lingerie",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -38,32 +38,81 @@
       "r15"
     ],
     "promptTokens": [
-      "dressing room",
-      "ornate vanity mirror",
+      "1girl",
+      "solo",
+      "sitting",
+      "vanity stool",
+      "looking down",
+      "gilded mirror",
       "mirror reflection",
-      "standing",
-      "adjusting ribbon",
-      "looking in mirror",
-      "looking at viewer",
-      "flustered blush",
-      "shy teasing expression",
-      "vanity light bulbs",
-      "night",
-      "warm golden glow",
-      "soft intimate shadows",
-      "medium shot",
+      "ornate vanity",
+      "satin hair tie",
+      "perfume bottles",
+      "trinket tray",
+      "star pins",
+      "jewelry box",
+      "hand mirror",
+      "powder dust",
+      "velvet rug",
+      "plush drapes",
+      "arched window",
+      "recessed shelves",
+      "apothecary jars",
+      "glowing bulbs",
+      "warm vanity light",
+      "cool moonlight",
+      "soft shadows",
+      "intimate mood",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "wide shot",
+      "depth of field",
+      "ornate dressing room"
     ],
     "negativeTokens": [
       "wizard hat",
       "witch hat",
       "magic staff"
     ],
-    "promptProse": "Composed as an intimate medium mirror-reflection shot inside a plush dressing room at night, Dark Magician Girl stands before an ornate gilded vanity ringed with glowing warm bulbs, pausing mid-motion as her fingers adjust a satin ribbon and her eyes meet the viewer in the mirror with a flustered, shyly teasing blush. Soft warm vanity light sculpts gentle shadows across the room.",
-    "animaCaption": "In a medium mirror-reflection shot before a warm bulb-lit vanity mirror, she pauses adjusting a satin ribbon and glances shyly at the viewer through the reflection with flushed cheeks in soft golden light.",
+    "promptProse": "Dark Magician Girl sits sideways on a tufted velvet vanity stool before the ornate gilded mirror, smoothing a curled blue-and-pink satin hair tie across her fingers while looking down into the warm glowing reflection. Cut glass perfume bottles, a brass trinket tray filled with star pins, and an open ivory jewelry box clutter the marble tabletop near her elbow. Dusted powder specks haze the edge of a ceramic saucer, a loose pearl bead rests caught on the rug fringe, and a small hand mirror lies tilted face-up beside the lamp cord. Heavy tasseled midnight drapes frame a dark arched window to the left, while carved recessed shelves display stacked wooden hatboxes and glowing apothecary jars on the right. Golden bulb glow contrasts softly against cool moonlight edging the windowpane as faint dust sparkles in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "Dark Magician Girl sits on a velvet vanity stool before a gilded mirror, smoothing a satin hair tie while looking down into the reflection. Perfume bottles, a brass trinket tray, and an open jewelry box sit across the marble vanity. Light powder dust, a stray pearl on the rug, and a tilted hand mirror clutter the edge. Heavy drapes frame a dark window to the left, while recessed shelves hold glowing glass jars on the right. Warm vanity bulbs contrast with cool moonlight in a slightly elevated three-quarter wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.32,
+      0.89,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "cut glass perfume bottles and brass trinket tray on vanity",
+        "bbox": [
+          0.5,
+          0.08,
+          0.74,
+          0.32
+        ]
+      },
+      {
+        "caption": "ornate gilded mirror frame glowing with warm vanity bulbs",
+        "bbox": [
+          0.06,
+          0.14,
+          0.48,
+          0.56
+        ]
+      },
+      {
+        "caption": "glowing apothecary glass jars on carved wall shelves",
+        "bbox": [
+          0.22,
+          0.74,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,42 +1,57 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_daily_stationery_test",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2011,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "sawamura_spencer_eriri_daily_stationery_test",
     "title": "英梨梨 · 这支笔的线更细",
-    "description": "文具店的试写台前，英梨梨把两支针管笔的线条并排画下。她低头比较墨线的边缘，连你凑近都没马上察觉。",
+    "description": "放学后明亮的文具店试笔台前，她坐于圆凳上俯身画线比对针管笔，眼神专注挑剔。",
     "promptTokens": [
-      "safe",
-      "1girl",
-      "solo",
-      "standing",
-      "stationery store",
-      "testing pen",
-      "drawing",
-      "paper",
-      "pen",
-      "focused",
-      "counter",
-      "daylight",
-      "high angle",
+      "stationery shop",
+      "test counter",
+      "sitting",
+      "leaning forward",
+      "looking down",
+      "fineliner pen",
+      "test paper",
+      "ink lines",
+      "acrylic trays",
+      "brass ruler",
+      "spiral pad",
+      "eraser shavings",
+      "wooden stool",
+      "pastel markers",
+      "sketchbook stacks",
+      "display racks",
+      "price stickers",
+      "glass window",
+      "street trees",
+      "afternoon light",
+      "track lighting",
+      "metallic glints",
+      "soft shadows",
+      "creative mood",
+      "slightly elevated angle",
       "three-quarter view",
-      "medium shot"
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Framed from a clean high three-quarter angle beside a shop-window stationery display, Eriri wears her navy school blazer and gray skirt as she tests a fine-liner on sample paper. Clear daylight catches her focused expression, drawing hand, and the tidy rows of pens.",
-    "animaCaption": "Viewed from a crisp high three-quarter angle over a sunlit stationery-store test counter, Eriri leans slightly forward in her navy school blazer, drawing fine test lines with an uncapped pen while a second pen waits beside the pad.",
-    "camera": "high angle, three-quarter view, medium shot",
-    "recommendedSize": "1216x832",
-    "lighting": "shop-window daylight",
-    "location": "文具店试笔台",
+    "promptProse": "She sits on a compact wooden stool hunched slightly over a brightly lit stationery test counter, drawing crisp parallel ink strokes onto scrap paper while looking down critically at the fine tip. Spread before her stand clear acrylic trays crowded with numbered fineliners, a brass ruler gleaming beside sticky swatch tabs, and an open spiral pad speckled with test curls. Everyday shop details include stray rubber eraser shavings, a small woven basket holding clipped caps, and price stickers taped along timber edges near her feet. On the left, tiered display racks glow with pastel markers and sketchbook stacks, while on the right tall glass store windows overlook warm late-afternoon street trees. Crisp neutral track lighting contrasts softer shelf shadows as air conditioning gently lifts one corner of test paper, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She sits on a wooden stool over a bright stationery test counter, drawing fine ink lines onto test paper while looking down closely. Acrylic trays of fineliners, a brass ruler, and a spiral test pad crowd the surface. Tiny eraser shavings, a basket of spare caps, and shelf stickers add realistic detail. Colorful marker racks rise on the left while sunlit glass windows face street trees on the right. Crisp track lighting contrasts soft shelf shadows in a slightly elevated candid wide shot.",
+    "camera": "微高俯角三分之二侧面宽幅构图，展现满架色彩斑斓的文具",
+    "recommendedSize": "1536x960",
+    "lighting": "店铺暖白射灯聚焦在试写纸面与透明笔筒上，金属笔夹闪烁清亮高光",
+    "location": "文具店木质试笔台前",
     "characterId": "sawamura_spencer_eriri",
     "outfitId": "school_blazer",
-    "action": "在试写纸上画线比较针管笔",
+    "action": "坐在圆木高凳上微倾身体，手持黑色针管笔在试写纸上细致划出线条，垂眼比对粗细",
     "timeOfDay": "放学后",
-    "mood": "挑剔而专注",
+    "mood": "认真、细致、带着创作小执念的放学后时光",
     "category": "日常相处",
     "sceneTags": [
       "standing",
@@ -55,6 +70,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear acrylic trays filled with numbered fineliner pens",
+        "bbox": [
+          0.46,
+          0.08,
+          0.68,
+          0.32
+        ]
+      },
+      {
+        "caption": "open test paper sheet marked with fine ink strokes",
+        "bbox": [
+          0.58,
+          0.62,
+          0.78,
+          0.84
+        ]
+      },
+      {
+        "caption": "tiered store shelves displaying pastel markers and sketchbooks",
+        "bbox": [
+          0.1,
+          0.04,
+          0.42,
+          0.28
+        ]
+      }
     ]
   }
 }

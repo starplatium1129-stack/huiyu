@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "ayase_aragaki_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3468,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "ayase_aragaki_lingerie_whisper",
     "characterId": "ayase_aragaki",
-    "title": "新垣绫濑 · 靠垫后的羞恼质问",
+    "title": "新垣绫濑 · 抱枕后的微羞静坐",
     "category": "私密内衣",
-    "action": "双腿跪坐在床上，双手死死抱住一只心形大抱枕挡在胸前，脸颊绯红，眼神半是戒备半是害羞，语气又羞又急地发出警告",
-    "location": "高坂家桐乃房间客宿地毯上",
+    "action": "跪坐在柔软床榻上双手抱紧心形软枕，略微偏头把视线投向床头桌面",
+    "location": "柔和暖灯映照的少女房间地毯与床榻一角",
     "timeOfDay": "晚间",
-    "lighting": "桐乃卧室明朗温馨的少女粉色吊灯光晕，照映在整洁的淡粉莫代尔睡衣上",
-    "camera": "青春生活化平视中景，完美再现正义感拉满却动辄害羞傲娇的女中学生日常",
-    "mood": "纯情羞恼、正义傲娇、充满防备却让人想要捉弄的悸动",
+    "lighting": "柔和的吸顶暖白光与床头粉调台灯叠加，阴影轻浅自然",
+    "camera": "略高于视平线的侧向三分之二广角，前景地毯绒毛微虚",
+    "mood": "略带羞涩戒备、清新日常的晚间居所氛围",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "桐乃房间借宿的周末夜晚。作为兼职模特的绫濑换上了一套淡粉色蕾丝滚边的莫代尔贴身睡衣裤。正准备吹头发时，推门而入的京介让她瞬间炸毛。她像受惊的小猫一样跳上床榻，双手死死抱紧心形大靠垫护住胸口，脸颊红得几乎要滴出血来，水润的眼眸怒视着门口——「变态！差劲！人渣！……进女孩子的房间之前绝对要先敲门是常识吧？！要是敢把刚才看到的事情告诉桐乃……我绝对不会饶了你的！」",
+    "description": "柔和的室内暖灯照亮铺着厚绒地毯的客宿角落，她屈膝跪坐在床榻边缘，双手轻轻抱住一只心形软枕挡在身前，微红的脸颊略微别向一旁，目光落在床头闹钟与散落的杂志上。",
     "outfitId": "sheer_violet_silk_slip_nightgown",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,28 +37,74 @@
       "tsundere_warning"
     ],
     "promptTokens": [
-      "kneeling",
-      "on bed",
-      "bedroom",
-      "pink camisole",
-      "lace trim",
-      "sleepwear",
-      "bare shoulders",
+      "kneeling on bed",
       "hugging pillow",
-      "heart pillow",
-      "heavy blush",
-      "angry",
-      "looking at viewer",
-      "ceiling light",
-      "warm lighting",
-      "night",
-      "medium shot",
-      "eye level"
+      "looking sideways",
+      "looking away",
+      "gazing aside",
+      "heart-shaped pillow",
+      "pastel quilt",
+      "folded throw blanket",
+      "cream headboard",
+      "fashion magazines",
+      "digital alarm clock",
+      "ceramic tray",
+      "shag rug",
+      "wooden study desk",
+      "pencil cup",
+      "cream window blinds",
+      "bedside nightstand",
+      "warm indoor light",
+      "pastel color palette",
+      "soft shadows",
+      "cozy bedroom",
+      "neat clutter",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "evening",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Ayase Aragaki caught completely off guard in a pastel-themed bedroom during a sleepover. Dressed in a dusty-rose modal camisole edged with white lace and matching sleep capris, she scrambles onto the mattress clutching an oversized pink heart cushion defensively against her chest. Her face flushes bright red as she glares with adorable, panicked indignation at the intruder. A warm pastel ceiling light casts a soft rosy glow across the bedroom, illuminating the neat cotton folds of her nightwear and her blushing expression.",
-    "animaCaption": "Flushing crimson on the bed in a lace-trimmed dusty-rose camisole and sleep capris, she clutches a pink heart pillow defensively to her chest. Warm pastel bedroom light catches her panicked glare toward the doorway.",
+    "promptProse": "She kneels carefully on the cushioned bed edge, hugging a plush heart-shaped pillow close against her chest while turning her face sideways to look toward a cluttered nightstand. Softly pleated pastel quilts and a folded woven throw blanket rest behind her along the cream headboard. Everyday bedroom details include a stack of glossy fashion magazines, a small digital alarm clock, and a ceramic hairbrush tray. On the left a plush shag rug meets a low wooden study desk holding a pastel pencil cup, while to the right cream blinds cover a dark evening window. Gentle warm room light softens the pastel tones against subtle corner shadows as a loose magazine page curls slightly in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She kneels on the soft bed edge, hugging a plush heart-shaped pillow while turning her head away toward the bedside table. Pastel quilted bedding and a folded throw blanket gather behind her along the cream headboard. Everyday clutter includes stacked fashion magazines, a digital alarm clock, and a small ceramic tray. On the left a thick shag rug borders a low wooden desk, while closed cream blinds frame the dark window on the right. Soft warm indoor lighting balances gentle shadows as a magazine page lifts slightly in a slightly elevated candid wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.32,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "nightstand with magazines and digital clock",
+        "bbox": [
+          0.46,
+          0.69,
+          0.9,
+          0.96
+        ]
+      },
+      {
+        "caption": "low wooden study desk with pencil cup",
+        "bbox": [
+          0.34,
+          0.04,
+          0.82,
+          0.28
+        ]
+      },
+      {
+        "caption": "closed cream window blinds",
+        "bbox": [
+          0.04,
+          0.72,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

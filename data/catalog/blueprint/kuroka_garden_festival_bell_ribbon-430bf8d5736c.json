@@ -1,61 +1,95 @@
 {
   "kind": "blueprint",
   "id": "kuroka_garden_festival_bell_ribbon",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2204,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-08T12:28:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "kuroka_garden_festival_bell_ribbon",
     "characterId": "kuroka",
     "outfitId": "sensual_modern_cheongsam",
-    "title": "黑歌 · 夏夜祭典的红绳铜铃",
+    "title": "黑歌 · 夏夜祭典灯廊的铜铃小憩",
     "category": "浪漫约会",
-    "description": "夏夜神社红灯笼小道上，身穿高开衩旗袍的黑歌牵着你的手快步漫步。她的猫尾巴上系着清脆的红色铜铃缎带，随着步伐叮咚作响，转过头对你吐舌眨眼喵喵叫。",
-    "recommendedSize": "832x1216",
+    "description": "夏夜神社参道两旁挂满朱红灯笼，晚风带着木香与蝉鸣吹过石阶。她坐在石阶边缘轻轻晃动，侧目欣赏随风微微摇曳的灯火与铜铃微光。",
+    "recommendedSize": "1536x960",
     "location": "traditional summer festival lantern path at night",
-    "action": "牵着你的手快步漫步，的猫尾巴上系着清脆的红色铜铃缎带，随着步伐叮咚作响",
+    "action": "坐在挂满红灯笼的神社石阶边缘，指尖轻碰石面，侧目欣赏随夜风摇曳的红灯笼。",
     "timeOfDay": "night",
-    "lighting": "warm scarlet paper lantern glow creating vibrant festive shadows",
-    "camera": "lively three-quarter cowboy shot along scarlet lantern-lit festival path at night",
-    "mood": "浪漫温存",
-    "promptProse": "Framed in a lively three-quarter cowboy shot along a summer shrine path glowing with scarlet paper lanterns at night, Kuroka steps briskly ahead while reaching one hand playfully back toward the viewer, turning over her shoulder with a cheeky wink and mischievous tongue-out smile as her twin cat tails sway with red bell ribbons. Warm crimson lantern light casts vibrant festive highlights across her silhouette.",
+    "lighting": "warm vermilion and amber glow from swaying paper lanterns contrasted against deep indigo night sky and cool stone shadows",
+    "camera": "slightly elevated diagonal wide shot looking down the lantern-lined stone stairs, shallow depth of field，宽画幅",
+    "mood": "enchanted, leisurely, warm summer night festival",
+    "promptProse": "She sits perched on the cool edge of a wide stone staircase, resting one palm against the mossy riser while looking sideways at the swaying vermilion festival lanterns. Beside her sit a painted wooden fan, a small brass bell on braided cord, and a paper cone holding candy apples. Casual festival remnants dot the step, including fallen bamboo leaves, a stray ticket stub, and damp patches from evening mist. To the left cedar posts hold glowing chochin lanterns, to the right mossy stone lanterns border dark shrubs, and the winding path descends toward wooden stall roofs in the background. Warm amber lantern light glows against indigo night air as paper shades sway gently in a slightly elevated diagonal wide shot.",
     "promptTokens": [
-      "summer festival",
-      "shrine lantern path",
-      "red paper lanterns",
-      "walking",
-      "looking back",
-      "looking at viewer",
-      "reaching hand toward viewer",
-      "cheeky wink",
-      "tongue out",
-      "twin cat tails",
-      "red ribbon bell on tail",
-      "night",
-      "warm scarlet lantern glow",
-      "festive shadows",
-      "cowboy shot",
-      "three-quarter view",
-      "depth of field"
+      "sitting on stone steps",
+      "perched pose",
+      "looking to the side",
+      "off-camera gaze",
+      "granite staircase",
+      "vermilion paper lanterns",
+      "chochin lanterns",
+      "wooden folding fan",
+      "brass bell",
+      "braided cord",
+      "candy apple",
+      "bamboo leaves",
+      "mossy stone lantern",
+      "cedar posts",
+      "garden shrubs",
+      "festival stall roofs",
+      "summer night",
+      "deep indigo sky",
+      "warm amber glow",
+      "swaying motion",
+      "stone texture",
+      "lantern reflections",
+      "warm-cool contrast",
+      "atmospheric haze",
+      "slightly elevated angle",
+      "diagonal composition",
+      "candid wide shot",
+      "shallow depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "In a lively three-quarter cowboy shot along a red lantern-lit festival path at night, she looks back with a cheeky wink reaching one hand toward the viewer as twin cat tails with red bell ribbons sway.",
+    "animaCaption": "She sits perched on a weathered stone staircase edge, resting one hand on the mossy step while looking to the side at swaying vermilion festival lanterns. Beside her lie a painted folding fan, a small brass bell on braided cord, and a paper cone of candy apples. Fallen bamboo leaves, a damp stone patch, and a stray ticket clutter the step. Cedar posts with glowing paper lanterns line the left, stone moss lanterns border shrubs on the right, and distant festival roofs recede downhill. Warm amber lantern glow meets deep indigo shadows as paper lamps sway in a slightly elevated wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "sceneTags": [
-      "summer_festival",
-      "lantern_path",
-      "night",
-      "walking",
-      "looking_back",
-      "cheeky_wink",
-      "cat_ears",
-      "two_tails",
-      "red_bell_ribbon",
-      "cowboy_shot"
+    "mossCharacterBox": [
+      0.13,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "painted wooden fan and small brass bell on stone step",
+        "bbox": [
+          0.64,
+          0.56,
+          0.9,
+          0.86
+        ]
+      },
+      {
+        "caption": "row of glowing vermilion paper lanterns on cedar posts",
+        "bbox": [
+          0.05,
+          0.02,
+          0.64,
+          0.3
+        ]
+      },
+      {
+        "caption": "carved mossy stone garden lantern beside dark foliage",
+        "bbox": [
+          0.24,
+          0.72,
+          0.8,
+          0.97
+        ]
+      }
     ]
   }
 }

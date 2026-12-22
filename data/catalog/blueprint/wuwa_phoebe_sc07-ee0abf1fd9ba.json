@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phoebe_sc07",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3307,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "抱膝坐于床榻领口微敞，双手轻抓睡裙下摆脸红",
+    "action": "抱膝坐于烛光映照的亚麻床榻上，安静凝视床头摇曳烛火",
     "adult": false,
-    "animaCaption": "Sitting on her bed with knees drawn up in a candlelit stone room, her sheer white cotton nightgown is unbuttoned at the collar as she blushes deeply and looks toward the viewer.",
-    "camera": "中近景，平视",
+    "animaCaption": "She sits tucked on a pale linen bed wrapping her arms gently around her knees, looking sideways at a flickering bedside candle. A wooden stool holds a cream pillar candle on a brass dish beside a closed leather book and a glass water carafe. Soft wax drops, a brass candle snuffer, and a folded linen cloth rest quietly near the stool rim. A narrow moonlit lancet window glows on the left stone wall, while dark recessed alcoves line the right background. Warm amber candlelight balances cool slate-blue shadows in a low-angle candid wide shot.",
+    "camera": "低角度斜侧宽景，暖烛光晕柔焦",
     "category": "索拉里斯私密",
     "characterId": "phoebe_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "r15_intimate"
     ],
-    "description": "深夜修道院静谧寝室内，烛台暖光映照着半透纯白棉纱蕾丝睡裙，领口纽扣解开露出白皙锁骨，菲比抱膝坐在床榻上羞红了脸。",
+    "description": "深夜静谧的修道院寝室内，她抱膝坐在烛光摇曳的亚麻床榻上，侧头安静凝视着床头柔和跳动的暖黄烛火。",
     "id": "wuwa_phoebe_sc07",
-    "lighting": "床头黄铜烛台暖黄柔光穿透薄纱轮廓",
+    "lighting": "床头蜡烛暖橙微光轻抚白亚麻床褥，四周拱石墙面隐入清冷夜色",
     "location": "修道院烛光静谧寝室",
     "mature": false,
-    "mood": "纯情羞涩",
+    "mood": "静谧、温柔、安宁",
     "negativeTokens": [
       "nude",
       "explicit"
@@ -29,27 +29,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "sheer_cotton_nightgown_r15",
-    "promptProse": "In the quiet warmth of a candlelit dormitory chamber, Phoebe sits on her linen bed with knees tucked close, wearing an unbuttoned sheer white eyelet nightgown that glows softly against the candlelight.",
+    "promptProse": "She sits curled on a simple linen-draped mattress with her arms wrapped softly around her drawn knees, looking sideways toward a flickering bedside candle. A carved wooden side stool supports a tall cream pillar candle in a brass saucer beside a closed leather-bound prayer book and a small glass carafe. Melted wax teardrops, a slender brass snuffer, and folded linen cloth scraps rest quietly near the edge of the timber stool. Thick vaulted stone arches wrap the left wall around a narrow moonlit lancet window, while simple recessed alcoves line the dim right background. Tender amber candlelight contrasts softly against cool slate-blue shadows as thin smoke curls upward in a low-angle candid wide shot.",
     "promptTokens": [
-      "long hair",
-      "white nightgown",
-      "sheer",
-      "lace trim",
-      "ruffles",
-      "unbuttoned",
-      "bare shoulders",
-      "sitting on bed",
-      "knees up",
-      "blushing",
-      "embarrassed",
-      "looking at viewer",
-      "stone bedroom",
-      "wooden bed",
-      "candlelight",
-      "warm lighting",
-      "medium close-up"
+      "sitting hugging knees",
+      "gazing at candle",
+      "looking sideways",
+      "off-camera gaze",
+      "monastery bedroom",
+      "linen mattress",
+      "wooden bedside stool",
+      "cream pillar candle",
+      "brass candle dish",
+      "dripping wax",
+      "leather prayer book",
+      "glass water carafe",
+      "brass candle snuffer",
+      "folded linen cloth",
+      "vaulted stone arches",
+      "lancet window",
+      "recessed stone alcoves",
+      "flickering amber light",
+      "slate-blue shadows",
+      "curling smoke",
+      "quiet prayer",
+      "midnight stillness",
+      "gentle warmth",
+      "humble sanctuary",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid composition",
+      "depth of field",
+      "soft candle glow",
+      "medieval interior"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "sitting on bed",
@@ -64,6 +77,41 @@
       "medium close-up"
     ],
     "timeOfDay": "深夜",
-    "title": "菲比 · 烛光修道院寝室半透白纱睡裙羞涩"
+    "title": "菲比 · 烛光修道院寝室的静夜祈思",
+    "mossCharacterBox": [
+      0.19,
+      0.29,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "lit pillar candle and leather book on wooden bedside stool",
+        "bbox": [
+          0.54,
+          0.69,
+          0.94,
+          0.95
+        ]
+      },
+      {
+        "caption": "narrow arched lancet window glowing with cool moonlight",
+        "bbox": [
+          0.05,
+          0.02,
+          0.56,
+          0.25
+        ]
+      },
+      {
+        "caption": "simple stone alcove recessed in dim upper right wall",
+        "bbox": [
+          0.08,
+          0.72,
+          0.42,
+          0.96
+        ]
+      }
+    ]
   }
 }

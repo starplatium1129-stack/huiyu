@@ -1,47 +1,96 @@
 {
   "kind": "blueprint",
   "id": "belfast_balcony_dawn",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2077,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "belfast_balcony_dawn",
     "title": "贝尔法斯特 · 黎明的阳台",
     "category": "私密时光",
     "outfitId": "silk_robe",
-    "description": "天还未亮透，贝尔法斯特穿着居家袍站在阳台，双手捧杯，目送第一艘船离港。",
-    "location": "港区卧室阳台",
-    "action": "捧杯目送船离港",
+    "description": "微凉的黎明时分，她倚在港区阳台雕花栏杆边双手捧着温热茶杯，安静地望向渐渐苏醒的远海航道。",
+    "location": "临海的港区卧室石质阳台",
+    "action": "轻倚白色石质阳台栏杆，双手捧着冒热气的陶瓷杯，视线望向海平面晨曦",
     "timeOfDay": "黎明",
-    "lighting": "海面微亮的晨光",
-    "camera": "three quarter view, medium shot",
-    "mood": "安静",
-    "promptProse": "Before full sunrise on her quiet port bedroom balcony, Belfast stands beside the painted railing wrapped in her belted pale silver-blue satin robe. She cradles a steaming porcelain cup between both palms, gazing calmly out across the steel-blue harbor as the first vessel clears the breakwater in the distance. Pale dawn light breaks along the horizon, tinting the sea mist and the soft sheen of her sleeves.",
+    "lighting": "天际粉橙与淡蓝交汇的晨光柔柔照亮海面，阳台室内侧仍保留静谧冷影",
+    "camera": "侧后方微低广角构图，兼顾人物姿态与辽阔港湾",
+    "mood": "宁静、柔和、含蓄守望",
+    "promptProse": "She leans gently against a carved white stone balcony balustrade, cradling a warm porcelain mug in both hands while looking out toward the pale horizon over the quiet harbor. A round iron café table, a small glass bud vase, and a saucer sit in the immediate foreground. Beside the vase rest a folded wool blanket draped over a chair, an unopened envelope, and cool morning dew beaded on the railing ledge. The calm sea channel stretches wide across the left side, an open wooden balcony door glows softly on the right, and distant harbor breakwaters emerge from mist in the background. Soft peach-and-slate dawn light paints glistening streaks across water as faint mist rises from the mug, shot as a slightly low three-quarter candid wide view.",
     "promptTokens": [
-      "standing",
+      "leaning on railing",
+      "holding mug",
+      "looking out",
       "balcony",
-      "railing",
-      "holding cup",
-      "mug",
-      "steam",
-      "looking away",
-      "harbor",
-      "ship",
-      "ocean",
-      "dawn",
-      "sunrise",
-      "three quarter view",
-      "medium shot"
+      "stone balustrade",
+      "dawn harbor",
+      "calm sea",
+      "porcelain mug",
+      "rising steam",
+      "iron cafe table",
+      "glass bud vase",
+      "folded blanket",
+      "paper envelope",
+      "morning dew",
+      "wooden balcony door",
+      "distant breakwater",
+      "peach sunrise",
+      "slate blue sky",
+      "misty horizon",
+      "soft water reflections",
+      "cool shadows",
+      "warm interior glow",
+      "quiet dawn",
+      "three-quarter view",
+      "low-angle view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Standing by the balcony railing in her pale satin robe, Belfast cradles a steaming cup with both hands and watches the first ship depart across the harbor. Early dawn light softly rims the sea horizon and her shoulders.",
+    "animaCaption": "She leans against a carved stone balcony railing, looking out over the quiet dawn harbor while holding a warm mug. An iron café table, glass bud vase, and saucer rest nearby. Small clutter includes a folded blanket on a chair, an envelope, and morning dew on stone. The sea channel spreads left, an open wooden door sits right, and breakwaters fade into mist behind. Soft dawn hues meet cool shadows with curling steam, in a candid wide shot.",
     "characterId": "belfast_azur",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "small round iron balcony table with glass bud vase and saucer",
+        "bbox": [
+          0.56,
+          0.08,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "open wooden balcony door showing warm dim room interior",
+        "bbox": [
+          0.12,
+          0.72,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "carved stone railing ledge dusted with beads of morning dew",
+        "bbox": [
+          0.46,
+          0.14,
+          0.66,
+          0.68
+        ]
+      }
+    ]
   }
 }

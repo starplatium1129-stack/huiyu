@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "scathach_bridal_verdant_vow",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 248,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:45:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "scathach_bridal_verdant_vow",
-    "title": "斯卡哈 · 绿野花环的永恒誓约",
+    "title": "斯卡哈 · 绿野花海中的花环编织",
     "category": "圣洁花嫁",
     "characterId": "scathach_fate",
-    "description": "影之国罕见地开满了白花，身着素白婚纱的斯卡哈立于花海中央，头纱之下紫色的长发编成温柔的花环发辫。她向你伸出手，赤红的眼眸罕见地湿润——「不死者本没有资格站在这里……但我把永恒还了回去，换来了这个会结束的、独一无二的今日。」",
+    "description": "影之国边缘的翠绿谷地开满白花，她轻坐在青石上低头细致整理手中的纯白捧花。",
     "location": "影之国边缘翠绿谷地花海",
-    "action": "立于花海中央向你伸出手，头纱花环编发，赤瞳罕见湿润",
+    "action": "轻坐在盛放白花的谷地青石上低头整理白花捧花",
     "timeOfDay": "花时午后",
-    "lighting": "柔白花光与穿过花枝的暖阳光斑",
-    "camera": "wide shot, environmental portrait, flower field bridal, extended hand invitation",
-    "mood": "永恒落幕、深情倾城",
+    "lighting": "柔和清透的午后天光穿过轻云，勾勒花瓣与青苔的温润质感",
+    "camera": "略高俯角三分之四广角抓拍，浅景深，横图构图",
+    "mood": "圣洁澄澈而安宁",
     "sceneTags": [
       "white_flower_valley",
       "standing",
@@ -29,27 +29,41 @@
       "afternoon_light",
       "full_body"
     ],
-    "promptProse": "Framed in a luminous wide full-body shot at the center of a quiet valley blanketed in white blossoms, Scathach stands in her bridal gown and veil with her purple hair woven into a floral crown braid, reaching one hand out toward the viewer as rare, glistening emotion softens her crimson eyes. Warm branch-filtered afternoon sunlight dapples the flowers and flowing veil.",
+    "promptProse": "Sitting poised on a wide pale-moss boulder nestled in a sweeping meadow of white blossoms, she looks down softly while arranging a lush bouquet of white lilies and delicate wildflowers in her hands. A coiled roll of pale satin ribbon and a small willow basket of freshly snipped blooms rest beside her on the stone near her feet. Stray fallen petals, tiny clover clusters, and fine dew specks cling to the sunlit grass tufts surrounding the boulder base. Rolling emerald ridges carpeted in white flowers rise gracefully to the left, while distant silver mist and pine-lined cliffs frame the open valley horizon on the right. Soft diffused afternoon sunlight warms the ivory petals against cool sage-green hillside shadows as drifting blossom petals float across the breeze, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "white flower valley",
-      "blooming meadow",
-      "standing",
-      "reaching hand toward viewer",
-      "bridal veil",
-      "floral crown braid",
-      "looking at viewer",
-      "soft teary crimson eyes",
-      "tender restrained smile",
-      "afternoon breeze",
+      "1girl",
+      "sitting",
+      "on rock",
+      "looking down",
+      "bouquet",
+      "white flowers",
+      "white lilies",
+      "flower field",
+      "green valley",
+      "meadow",
+      "mossy boulder",
+      "willow basket",
+      "satin ribbon",
+      "clover",
+      "fallen petals",
+      "mist",
+      "distant cliffs",
+      "pine trees",
+      "soft sunlight",
       "afternoon",
-      "dappled warm sunlight",
-      "soft luminous flower glow",
+      "overcast light",
+      "floating petals",
+      "breeze",
+      "serene",
+      "ethereal",
+      "fantasy landscape",
+      "slightly elevated",
+      "three-quarter view",
       "wide shot",
-      "full body",
       "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -60,6 +74,41 @@
       "iconic",
       "romance"
     ],
-    "animaCaption": "In a luminous wide full-body shot in a valley of white blossoms, she stands in her bridal veil and floral crown braid reaching one hand toward the viewer with glistening tender eyes in dappled afternoon light."
+    "animaCaption": "Sitting on a mossy stone in a verdant valley covered in white flowers, she looks down gently while arranging a bouquet of white lilies and wild blossoms. A small willow basket of cut flowers and a spool of pale ribbon rest on the rock near her feet. Stray white petals and clover tufts scatter naturally through the tall grass below. Blossom-strewn emerald slopes climb gently to the left, while misty valley cliffs fade softly along the right horizon. Diffused afternoon daylight illuminates pale petals against cool green shadows as loose blossoms drift on the breeze, viewed from a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.15,
+      0.36,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "willow basket filled with freshly cut white blooms",
+        "bbox": [
+          0.64,
+          0.66,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "lush bouquet of white lilies held carefully",
+        "bbox": [
+          0.46,
+          0.38,
+          0.64,
+          0.56
+        ]
+      },
+      {
+        "caption": "carpet of white blossoms across emerald valley",
+        "bbox": [
+          0.56,
+          0.03,
+          0.96,
+          0.34
+        ]
+      }
+    ]
   }
 }

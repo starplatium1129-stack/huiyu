@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3189,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:43.307622700+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "mikasa_ackerman_lingerie_whisper",
     "characterId": "mikasa_ackerman",
-    "title": "三笠 · 壁炉炭火前的红巾温存",
+    "title": "壁炉炭火前的静夜营房",
     "category": "私密内衣",
-    "action": "坐在木床沿边，单手整理着枕边的红色围巾，腹部隐约可见流畅优美的马甲线，黑短发垂落，眼眸只专注地映出眼前一人的身影，神情沉静如水。",
-    "location": "兵团旧石砌营房宿舍，粗糙的木床与壁炉中渐渐微弱的红炭火光",
+    "action": "安静坐在木床边缘，双手轻轻整理枕边叠放的厚布，低眸凝视手中细微纹路",
+    "location": "粗糙木床与壁炉炭火微光的旧石砌营房宿舍",
     "timeOfDay": "战役前夕的沉寂夜晚",
-    "lighting": "壁炉残火映出深红暖光，在充满健康肌肉线条的腹部与锁骨处投下立体阴影",
-    "camera": "from side, medium shot",
-    "mood": "硬朗战士外壳下最纯粹无私的深情，坚毅、静默而不可撼动",
+    "lighting": "壁炉渐弱的暗红炭光映暖石墙与木床角，窄小木窗外寒夜星光冷冽清寂",
+    "camera": "略低斜角广角取景，凸显石砌墙面质感与炭火明暗对比的厚重氛围",
+    "mood": "沉静、克制、带着战前短暂安宁的微暖力量感",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "兵团旧石砌营房宿舍，粗糙的木床与壁炉中渐渐微弱的红炭火光。坐在木床沿边，单手整理着枕边的红色围巾，腹部隐约可见流畅优美的马甲线，黑短发垂落，眼眸只专注地映出眼前一人的身影，神情沉静如水。 她微微抬眸轻语——“只要有你在……无论身处何地，我都能安然入睡。艾伦，今晚也留在我的视线里。”",
+    "description": "战役前夕沉寂的石砌营房里，壁炉余炭微亮，她坐在粗糙木床沿边，双手轻轻抚平叠放在枕畔的暗红布巾，视线低垂沉静。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,27 +40,41 @@
       "side_view"
     ],
     "promptTokens": [
-      "sitting",
-      "on bed",
-      "red scarf",
-      "holding scarf",
-      "looking at viewer",
-      "serene",
-      "pillow",
-      "fireplace",
-      "firelight",
-      "stone wall",
-      "night",
-      "indoors",
-      "from side",
-      "medium shot"
+      "sitting on bed edge",
+      "looking down",
+      "off-camera gaze",
+      "wooden bunk bed",
+      "folded red cloth",
+      "stone hearth",
+      "glowing embers",
+      "tin oil lantern",
+      "metal canteen",
+      "wooden stool",
+      "folded linen cloth",
+      "split firewood",
+      "wood ash",
+      "rough stone wall",
+      "recessed window",
+      "cold night mist",
+      "timber shelves",
+      "ration tins",
+      "wooden rafters",
+      "warm ember light",
+      "icy indigo moonlight",
+      "thin smoke wisps",
+      "old stone barracks",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "stoic atmosphere"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Seated quietly on the edge of a rustic wooden bunk inside a stone Survey Corps barracks room on the eve of a campaign, Mikasa wears a fitted charcoal-grey ribbed knit crop camisole and matching shorts highlighting her toned midriff. Smoothing her treasured red scarf neatly beside the pillow with one hand, she turns a steady, fiercely devoted gaze toward the viewer as dying embers from the stone fireplace cast deep amber shadows.",
-    "animaCaption": "Seated on the wooden barracks bed edge in her charcoal ribbed crop camisole and athletic shorts, Mikasa smooths her red scarf beside the pillow and holds a steady, devoted gaze. Warm embers from the stone fireplace trace her toned midriff and bare shoulders.",
+    "promptProse": "She sits quietly on the edge of a weathered wooden bunk bed, resting her hands on a neatly folded dark red cloth beside the pillow while looking downward in calm thought. A rugged stone hearth burns down to glowing embers in the midground next to a tin oil lantern and a dented metal canteen resting on a crude wooden stool. A folded linen cloth sits near the footboard alongside a small stack of firewood and faint ash dusting the stone hearth ledge. To the left rough mortar walls enclose a deeply recessed window revealing cold night mist, on the right simple timber shelves hold ration tins, and heavy rafters recede into shadowed ceiling beams above. Warm crimson ember light contrasts with icy indigo moonlight as thin wisps of chimney smoke curl slowly, captured in a low-angle candid wide shot with rich depth of field.",
+    "animaCaption": "She sits on the weathered wooden bunk, smoothing a folded dark red cloth beside the pillow while looking down quietly. A stone hearth glows with low embers next to a tin oil lantern and metal canteen on a stool. A folded linen cloth, stacked firewood, and light wood ash scatter across the stone floor. A recessed window shows cold mist on the left, ration shelves stand on the right, and dark beams fill the background. Warm red ember glow offsets chilly indigo night light as smoke drifts gently, framed from a low-angle wide perspective.",
     "nsfwTokens": [
       "grey camisole",
       "crop top",
@@ -72,6 +86,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a minimalist charcoal-grey ribbed knit crop camisole and matching fitted athletic shorts that accentuate her toned athletic midriff, bare shoulders, and slender legs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a rough stone fireplace glowing with low red embers and stacked firewood",
+        "bbox": [
+          0.34,
+          0.04,
+          0.84,
+          0.3
+        ]
+      },
+      {
+        "caption": "a tin oil lantern and dented metal canteen on a small wooden stool",
+        "bbox": [
+          0.56,
+          0.7,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "a recessed stone window showing cold night mist on the upper left",
+        "bbox": [
+          0.06,
+          0.08,
+          0.32,
+          0.28
+        ]
+      }
+    ]
   }
 }

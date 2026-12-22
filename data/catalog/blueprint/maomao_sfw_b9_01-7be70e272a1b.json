@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "maomao_sfw_b9_01",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1705,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:42:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "maomao_sfw_b9_01",
     "title": "猫猫 · 药房的调配",
     "category": "日常生活",
     "characterId": "maomao",
     "outfitId": "sfw_pharmacy",
-    "description": "药房抽屉柜与工作台之间，猫猫核对封好的草药包与小秤，鼻尖沾着一点植物粉末。绿衣袖口束起，蓝瞳专注，木抽屉和整齐器具映着窗光；画面不展示可读配方或剂量。",
-    "location": "药房抽屉柜与工作台",
-    "action": "药房抽屉柜与工作台之间，猫猫核对封好的草药包与小秤，鼻尖沾着一点植物粉末",
+    "description": "日间明亮的药房中草药清香扑鼻，她坐在木质工作台前低头核对封好的草药包与黄铜小秤，鼻尖沾着一丝淡绿粉末，神情全神贯注。",
+    "location": "古色古香的药房抽屉柜与工作台前",
+    "action": "端坐在木凳上微微前倾，双手细致托着黄铜小秤与纸包核对分量，目光低垂专注落在秤盘药材上",
     "timeOfDay": "日间",
-    "lighting": "window_light",
-    "camera": "three-quarter medium shot beside wooden apothecary workbench and herb drawers",
-    "mood": "自然日常",
+    "lighting": "清朗日间天光自木格窗洒入，精准照亮桌面粉末、麻纸纹理与铜秤微光",
+    "camera": "略微俯拍的四分之三角度广角，前景药罐与后方百子柜形成丰富层次，宽画幅",
+    "mood": "安静、专注、井井有条的匠心日常",
     "sceneTags": [
       "apothecary",
       "wooden_drawers",
@@ -30,31 +30,42 @@
       "window_light",
       "medium_shot"
     ],
-    "promptProse": "Framed in a crisp three-quarter medium shot between tall wooden medicine drawers and the apothecary workbench, Maomao stands placing a sealed paper herb packet onto a brass balance scale, watching the beam intently with a smudge of plant powder on her nose. Soft daytime window light illuminates the tidy drawers, mortar, and dried herbs.",
+    "promptProse": "She sits forward on a low wooden stool at the apothecary workbench, carefully balancing a tiny brass hand scale over folded paper herb packets while looking down intently at the measured dried leaves. Stone mortars, glazed porcelain jars, and neat bundles of cinnamon bark crowd the mid-section of the sturdy desk. Fine green powder specks, a coiled roll of hemp twine, and an inkstone with a resting brush lie scattered beside an open ledger. On the left, tall rows of dark wood medicine drawers line the plaster wall; on the right, sunlit paper lattice windows glow warmly beside hanging bunches of drying mugwort. Even daytime light slices across the dusty air as tiny particles shimmer above the scale in a slightly elevated three-quarter candid wide shot with crisp depth of field.",
     "promptTokens": [
-      "apothecary",
-      "wooden medicine cabinet",
-      "wooden workbench",
-      "standing",
-      "balance scale",
-      "herb packets",
-      "dried herbs",
-      "placing packet",
+      "sitting on stool",
+      "balancing hand scale",
       "looking down",
-      "focused expression",
-      "powder on nose",
-      "daytime",
-      "soft window sunlight",
-      "warm wood tones",
-      "medium shot",
+      "brass scale",
+      "herb packets",
+      "wooden workbench",
+      "stone mortar",
+      "glazed porcelain jars",
+      "cinnamon bundles",
+      "green powder",
+      "hemp twine",
+      "inkstone and brush",
+      "open ledger",
+      "medicine drawers",
+      "plaster wall",
+      "lattice window",
+      "drying mugwort",
+      "bright daylight",
+      "crisp shadows",
+      "wood grain texture",
+      "floating dust",
+      "ancient pharmacy",
+      "organized clutter",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "quiet focus"
     ],
     "negativeTokens": [
       "readable dosage",
       "readable prescription"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -63,6 +74,41 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "In a three-quarter medium shot at the apothecary workbench, she stands placing a sealed herb packet onto a balance scale, watching intently with plant powder on her nose in soft window daylight."
+    "animaCaption": "She sits on a low wooden stool at the workbench, balancing a brass scale over paper herb packets while looking down at the dried leaves. Stone mortars, porcelain jars, and cinnamon bundles fill the desk midground. Green powder specks, hemp twine, and an inkstone scatter beside an open ledger. Dark medicine drawers line the left wall, while sunlit lattice windows frame drying herbs on the right. Bright daylight catches shimmering dust in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.35,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "stone mortar and glazed porcelain jars",
+        "bbox": [
+          0.56,
+          0.1,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "open ledger beside inkstone and brush",
+        "bbox": [
+          0.68,
+          0.7,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "hanging bunches of drying herbs near window",
+        "bbox": [
+          0.08,
+          0.74,
+          0.42,
+          0.94
+        ]
+      }
+    ]
   }
 }

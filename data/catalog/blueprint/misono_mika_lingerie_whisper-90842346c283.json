@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3185,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T11:36:10.393289100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "misono_mika_lingerie_whisper",
     "characterId": "misono_mika",
-    "title": "圣园未花 · 白垩露台的星愿坠落",
+    "title": "白垩露台的星愿夜色",
     "category": "私密内衣",
-    "action": "坐在汉白玉雕花长椅上，天使羽翼温顺收拢在身后，单手托着腮帮，粉金长发倾泻，淡金十字瞳孔深情凝望老师，带着撒娇般的微嗔浅笑。",
-    "location": "圣三一学园大教堂顶层私密露台，汉白玉回廊外是夜空流星划过的星海",
+    "action": "坐在汉白玉雕花长椅上，单手轻托腮帮，抬头望向回廊外划过夜空的流星",
+    "location": "汉白玉回廊外星海璀璨的大教堂顶层私密露台",
     "timeOfDay": "繁星密布的静夜",
-    "lighting": "冷白星光倾泻在金粉长发与羽翼上，露台立柱悬挂的水晶提灯散发粉晶色暖光",
-    "camera": "low angle, full body",
-    "mood": "童话公主般的璀璨浪漫与内心救赎渴望，甜美而极度深情",
+    "lighting": "清冷星辉洒满白色石栏与雕花长椅，回廊壁灯散出微弱温金暖光柔化边缘",
+    "camera": "微低仰角宽画幅斜向取景，凸显壮丽汉白玉拱廊与辽阔流星夜空的纵深感",
+    "mood": "纯净、梦幻、带着祈愿与静夜温柔期待的童话诗意",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",
-    "description": "圣三一学园大教堂顶层私密露台，汉白玉回廊外是夜空流星划过的星海。坐在汉白玉雕花长椅上，天使羽翼温顺收拢在身后，单手托着腮帮，粉金长发倾泻，淡金十字瞳孔深情凝望老师，带着撒娇般的微嗔浅笑。 她微微抬眸轻语——“哇~老师真的来了呀！你看这件睡衣，像不像童话里的落难小公主？今晚……可以只当未花一人的王子吗？”",
+    "description": "繁星密布的静夜里，大教堂顶层汉白玉露台洁白无瑕，她坐在雕花石椅上，单手托腮静静仰望划过深蓝夜空的微弱流星。",
     "outfitId": "starlight_chiffon_babydoll",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,24 +41,37 @@
       "full_body"
     ],
     "promptTokens": [
-      "sitting",
-      "marble balustrade",
-      "chin on hand",
-      "gentle smile",
-      "looking at viewer",
-      "cathedral terrace",
-      "marble pillars",
-      "crystal lantern",
-      "starry sky",
-      "shooting star",
-      "moonlight",
-      "night",
-      "low angle",
-      "full body"
+      "sitting on marble bench",
+      "cheek in hand",
+      "looking up",
+      "off-camera gaze",
+      "white marble terrace",
+      "alabaster balustrade",
+      "shooting stars",
+      "starry night sky",
+      "brass lantern",
+      "ceramic plate",
+      "pink macarons",
+      "folded linen cloth",
+      "open sketchbook",
+      "silver pen",
+      "gothic arches",
+      "climbing roses",
+      "stone pillar",
+      "cathedral spires",
+      "drifting rose petals",
+      "cool silver starlight",
+      "warm lantern glow",
+      "fantasy cathedral",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "ethereal mood"
     ],
     "negativeTokens": [],
-    "promptProse": "Seated on the white marble balustrade of Trinity Cathedral's highest terrace beneath a starry night sky, Mika wears a pearly pink-and-lilac star-dusted sheer chiffon babydoll with feather-trimmed straps. Propping her chin on one hand with folded wings and a tender, longing smile, she glows between cool starlight and a pink crystal lantern.",
-    "animaCaption": "Seated along the white marble terrace balustrade with her wings tucked behind her in a star-dusted pink-and-lilac sheer chiffon babydoll, she props her chin in one hand and gazes at the viewer with a fond, wistful smile. Shooting stars and pink crystal lantern light glow over the cathedral colonnade.",
+    "promptProse": "She sits sideways on a carved white marble terrace bench, resting her cheek softly in one hand as she gazes upward toward bright shooting stars crossing the night sky. Ornate alabaster balustrades curve across the foreground beside a brass lantern resting on the stone floor and a small ceramic plate holding pink macarons. A folded linen cloth lies neatly next to an open silver sketchbook and a tiny fountain pen resting across the page crease. To the left soaring gothic arches open directly onto a vast sea of constellations, on the right blooming climbing roses drape along a stone pillar, and distant cathedral spires shimmer under pale moonlight in the background. Cool silver starlight contrasts gracefully with warm golden lantern rays as rose petals drift gently across the terrace floor, captured in a low-angle three-quarter wide shot with airy depth of field.",
+    "animaCaption": "She sits on a carved white marble terrace bench, resting her cheek on one hand while gazing upward at shooting stars in the night sky. Carved alabaster balustrades border the terrace next to a glowing brass lantern and a small plate of pink macarons. A folded linen cloth, an open sketchbook, and a silver pen rest quietly beside the bench edge. Gothic arches reveal starry skies on the left, climbing roses climb a stone pillar on the right, and cathedral spires pierce the background. Cool silver starlight blends with warm golden lantern light as rose petals drift softly, framed in a low-angle wide view.",
     "nsfwTokens": [
       "pink babydoll",
       "lilac sheer dress",
@@ -69,6 +82,41 @@
       "barefoot"
     ],
     "nsfwProse": "She wears a pearly pink-and-lilac double-layered sheer chiffon babydoll dusted with tiny silver stars and trimmed with white feathers along the straps.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing brass lantern and ceramic plate of pink macarons on marble",
+        "bbox": [
+          0.58,
+          0.68,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "soaring gothic arches framing a starry night sky with shooting stars",
+        "bbox": [
+          0.06,
+          0.04,
+          0.56,
+          0.3
+        ]
+      },
+      {
+        "caption": "climbing pink roses cascading down a carved white stone pillar",
+        "bbox": [
+          0.08,
+          0.72,
+          0.52,
+          0.96
+        ]
+      }
+    ]
   }
 }

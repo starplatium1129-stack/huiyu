@@ -1,47 +1,56 @@
 {
   "kind": "blueprint",
   "id": "shinano_after_bath_tail_grooming",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2146,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "shinano_after_bath_tail_grooming",
     "characterId": "shinano",
     "outfitId": "hazy_moon_sheer_nightgown",
-    "title": "信浓 · 浴后和室的狐尾轻抚",
+    "title": "信浓 · 浴后和室水汽中的狐尾轻抚",
     "category": "私密温存",
-    "description": "浴后的重樱卧房内水汽未散，清雅的熏香弥漫四周。信浓侧倚在榻榻米靠垫上，仅裹着轻软的浴袍，湿润的银发垂散腰际。她单手轻抚怀中抱着的蓬松狐尾，狐耳尖泛着淡淡粉红，眼帘低垂微微轻颤，展现出平日不可多见的青涩与敏感神态。",
-    "recommendedSize": "832x1216",
-    "location": "warm tatami chamber with steam drifting from nearby bath",
-    "action": "裹着浴袍侧倚在靠垫上，银发垂落腰际，单手轻抚怀中蓬松狐尾",
+    "description": "温润水汽萦绕的浴后和室内，她慵懒地侧倚在厚软织锦靠垫上，指尖缓慢梳理着身旁蓬松洁白的尾梢，低垂双眸望向空中渐散的暖雾。",
+    "recommendedSize": "1536x960",
+    "location": "邻近汤池、温润白雾缭绕的古典和室休憩间",
+    "action": "慵懒侧倚在松软的靠垫堆间，指尖轻柔抚顺蓬松柔软的雪白狐尾，低垂目光静静注视雾气中柔和的灯影",
     "timeOfDay": "night",
-    "lighting": "warm amber paper lamp glow creating soft intimate contrast",
-    "camera": "cowboy shot, slightly high-angle three-quarter view over the lantern-lit tatami",
-    "mood": "动情与宁静",
-    "promptProse": "Captured from an intimate slightly high three-quarter perspective across the warm lantern-lit tatami room, Shinano reclines after her bath in an open robe revealing her bare shoulders and collarbones, cradling a plush white tail against her chest with shy, pink-tinged ears and a tender blush.",
+    "lighting": "半透纸门后透入柔和琥珀暖光，水汽在光束中泛出朦胧柔美的珍珠光泽",
+    "camera": "略高角度的四分之三斜侧广角视角，前景木桶与薄雾营造如梦似幻的柔和景深",
+    "mood": "慵懒、温软、梦境般水汽氤氲的静谧夜憩",
+    "promptProse": "She reclines lazily against plump silk-brocade floor cushions inside a steam-softened tatami chamber, gently smoothing plush fluffy white tails across her lap while looking downward through drifting bath vapor. On the low polished wood tray beside her sit a hinoki wooden water bucket, a neatly folded linen cloth, and a warm porcelain teacup resting on a round saucer. Nearby lie a carved wooden comb, a small glass oil vial, and door condensation. To the left, translucent shoji panels glow softly with amber light drifting from an adjoining bathhouse, while hanging indigo curtains and deep shadowed beams frame the calm background on the right. Soft misty amber warmth contrasts gently against cool twilight corners as wispy steam rises slowly across the room, captured in a slightly elevated three-quarter candid wide shot with dreamy depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "fox ears",
-      "multiple tails",
-      "bathrobe",
-      "open robe",
-      "bare shoulders",
-      "collarbone",
-      "reclining",
-      "tatami",
-      "holding tail",
-      "lantern",
-      "warm lighting",
-      "blush",
-      "looking at viewer",
-      "slightly high angle",
+      "reclining on cushions",
+      "looking down",
+      "off-camera gaze",
+      "grooming fluffy tails",
+      "plush white fox tails",
+      "brocade floor cushions",
+      "tatami resting chamber",
+      "drifting bath steam",
+      "warm water",
+      "hinoki wooden bucket",
+      "folded linen cloth",
+      "porcelain teacup",
+      "carved wooden comb",
+      "small glass oil vial",
+      "translucent shoji panels",
+      "water condensation",
+      "indigo hanging curtains",
+      "dark ceiling beams",
+      "hazy amber glow",
+      "pearl-like steam haze",
+      "cool twilight shadows",
+      "dreamy fantasy mood",
+      "slightly elevated angle",
       "three-quarter view",
-      "cowboy shot"
+      "candid wide shot",
+      "depth of field",
+      "tranquil atmosphere"
     ],
     "negativeTokens": [],
-    "animaCaption": "Viewed from a slightly high three-quarter angle in warm lantern light after her bath, Shinano reclines on woven tatami in a loosely parted bathrobe exposing her bare shoulders as she hugs one fluffy white fox tail to her chest. A soft pink blush tints her cheeks and fox ears as she meets the viewer's gaze.",
+    "animaCaption": "She reclines against plump brocade cushions in a misty tatami room, gently smoothing soft white tails while gazing down through warm vapor. A hinoki wooden bucket, folded linen cloth, and warm teacup sit on a nearby low tray. A carved wooden comb, small oil vial, and beaded condensation decorate the edge. Glowing translucent shoji panels brighten the left side, while indigo curtains and shadowed beams recede into the right background. Hazy amber warmth softens cool twilight shadows as steam drifts softly, seen in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -57,6 +66,41 @@
       "warm_lighting",
       "high_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.12,
+      0.24,
+      0.87,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "hinoki wooden bucket and folded linen cloth on tray",
+        "bbox": [
+          0.62,
+          0.68,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "glowing translucent shoji screen veiled in soft bath steam",
+        "bbox": [
+          0.06,
+          0.02,
+          0.78,
+          0.22
+        ]
+      },
+      {
+        "caption": "carved wooden comb and glass oil vial near saucer",
+        "bbox": [
+          0.68,
+          0.08,
+          0.9,
+          0.26
+        ]
+      }
     ]
   }
 }

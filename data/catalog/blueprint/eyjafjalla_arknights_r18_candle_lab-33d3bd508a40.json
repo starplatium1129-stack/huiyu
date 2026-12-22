@@ -1,45 +1,60 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_r18_candle_lab",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 555,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "穿宽大白衬衫侧身坐在实验桌沿，烛火摇曳",
+    "action": "侧身坐在实验桌沿，手扶打开的实验手稿，专注低头望向玻璃样本皿",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "medium shot",
+    "camera": "略高斜侧广角抓拍，前景玻璃烧杯微虚，景深丰富",
     "category": "成人",
     "characterId": "eyjafjalla_arknights",
-    "description": "实验室内跳跃的烛光在石壁上投下摇曳的阴影，只穿着一件宽大白衬衫的艾雅法拉侧身坐在桌沿，修长细腻的双腿毫无防备地展露在外。她眼眸泛着水光轻声呼唤——「前辈……今晚的火山数据已经全部记录完了，接下来的时间……全部都是属于前辈的。」",
+    "description": "停电或夜深静谧的研究所实验室里，摇曳的烛光照亮摆满玻璃烧瓶与手稿的实验长桌。她侧身坐在实验桌沿，一手轻扶桌面实验记录本，目光专注落在玻璃皿中泛着微光的样本与跳动烛火上。",
     "id": "eyjafjalla_arknights_r18_candle_lab",
     "kreaStyleHint": "",
-    "lighting": "flickering candlelight",
-    "location": "罗德岛实验室",
-    "mood": "明昧交叠",
+    "lighting": "数支白色蜡烛散发出暖橙摇曳火光，与窗外深蓝夜色交织出柔和对比",
+    "location": "点着摇曳烛火的深夜安静实验室",
+    "mood": "静谧专注、微光温暖却带有一丝私密感的深夜研究氛围",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_oversized_shirt",
-    "promptProse": "Seated sideways on the laboratory table, she looks toward the viewer with her hands beside the notebook. Candlelight catches her face and casts soft shadows onto the stone wall.",
+    "promptProse": "She sits sideways along the sturdy edge of a wooden laboratory bench, resting one hand on an open spiral notebook while looking down closely at a glass petri dish glowing softly in candlelight. Several flickering wax candles in shallow dishes illuminate a row of rounded glass flasks, brass calipers, and tidy handwritten index cards. Everyday desk clutter includes a ceramic teacup resting on folded papers, a wooden pencil tray, and a labeled volcanic rock specimen resting near her elbow. On the left towering metal storage shelves recede into dark amber shadow, while to the right tall frosted windows glow faintly with midnight blue city light. Warm dancing candle flames contrast crisply against cool indigo window light as tiny smoke ribbons twist upward in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "adult",
-      "oversized white shirt",
-      "long sleeves",
-      "sitting",
-      "table",
-      "notebook",
-      "looking at viewer",
-      "laboratory",
-      "candlelight",
-      "blush",
-      "hands on table",
-      "stone wall",
-      "medium shot"
+      "sitting on lab bench",
+      "leaning over desk",
+      "looking down",
+      "gazing aside",
+      "wooden lab bench",
+      "flickering candles",
+      "glass flasks",
+      "petri dish",
+      "open spiral notebook",
+      "brass calipers",
+      "handwritten index cards",
+      "volcanic rock specimen",
+      "ceramic teacup",
+      "wooden pencil tray",
+      "metal storage shelves",
+      "frosted window",
+      "midnight blue light",
+      "warm candle flames",
+      "indigo shadows",
+      "smoke ribbons",
+      "quiet laboratory",
+      "focused intimate mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "night",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "laboratory",
@@ -49,7 +64,42 @@
       "warm_glow"
     ],
     "timeOfDay": "夜晚",
-    "title": "艾雅法拉 · 烛光实验",
-    "animaCaption": "Both hands rest beside the notebook as she sits sideways on the laboratory table."
+    "title": "艾雅法拉 · 烛光实验台的深夜研读",
+    "animaCaption": "She sits sideways on a wooden laboratory bench, resting one hand beside an open notebook while gazing down at a small sample dish in candlelight. Flickering wax candles warm rows of rounded glass flasks, brass calipers, and handwritten cards. Desk clutter includes a ceramic teacup, wooden pencil tray, and volcanic rock specimen. Tall storage shelves fade into warm darkness on the left, while frosted windows glow indigo on the right. Warm orange flames balance cool midnight blue window light as faint smoke wisps curl upward in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass flasks and flickering wax candles",
+        "bbox": [
+          0.54,
+          0.62,
+          0.86,
+          0.95
+        ]
+      },
+      {
+        "caption": "tall metal storage shelves in shadow",
+        "bbox": [
+          0.06,
+          0.02,
+          0.78,
+          0.24
+        ]
+      },
+      {
+        "caption": "frosted window glowing midnight blue",
+        "bbox": [
+          0.08,
+          0.72,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

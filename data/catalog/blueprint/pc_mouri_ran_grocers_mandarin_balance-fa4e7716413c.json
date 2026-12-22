@@ -1,41 +1,55 @@
 {
   "kind": "blueprint",
   "id": "pc_mouri_ran_grocers_mandarin_balance",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3932,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "pc_mouri_ran_grocers_mandarin_balance",
     "characterId": "mouri_ran",
     "outfitId": "sfw_casual",
     "title": "毛利兰 · 橘子要轻一点放",
     "category": "都市日常",
-    "description": "商店街的果蔬摊快收摊了，小兰替家里选了两颗橘子。她浅俯着身，把橘子轻轻放进蔬菜纸袋的空隙，米白粗花呢的短外套松松搭在冰蓝衣领外。放到最上面那颗橘子还连着一片硬挺的叶子。",
-    "location": "商店街果蔬摊前",
-    "action": "用手托住两颗橘子，俯身把它们放入装好菜的纸袋。",
+    "description": "下午温暖的阳光照亮商店街果蔬摊，她半蹲在装满蔬果的木箱旁轻捧两颗橘子，俯身小心地放进牛皮纸袋顶部。",
+    "location": "下午热闹温和的商店街果蔬摊前",
+    "action": "半蹲在果蔬摊木箱旁，双手稳稳托起两颗鲜亮橘子，低头小心地放进装好蔬菜的牛皮纸袋",
     "timeOfDay": "下午",
-    "lighting": "filtered daylight",
-    "camera": "cowboy shot, from side",
-    "mood": "亲切",
+    "lighting": "温暖斜阳洒满鲜橘、绿叶菜与老木箱，店棚阴影清澈柔和",
+    "camera": "低角度斜侧广角拍摄，纳入层叠果筐与商店街延伸透视",
+    "mood": "贴心温柔、市井烟火、明快暖心",
     "promptTokens": [
-      "standing",
-      "leaning forward",
+      "crouching",
       "looking down",
-      "holding fruit",
-      "tangerine",
-      "paper bag",
-      "market stall",
+      "ripe mandarins",
+      "kraft paper bag",
+      "wooden produce crates",
+      "neighborhood grocer",
+      "red tomatoes",
+      "leafy greens",
+      "price cards",
+      "striped awnings",
+      "concrete pavement",
+      "citrus leaves",
+      "paper receipt",
+      "resting bicycle",
       "shopping street",
-      "gentle smile",
-      "outdoors",
-      "afternoon",
-      "filtered light",
-      "cowboy shot",
-      "from side"
+      "golden afternoon light",
+      "cool awning shadows",
+      "vibrant fruit colors",
+      "warm highlights",
+      "gentle breeze",
+      "daily life",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "candid framing",
+      "photo background",
+      "cozy market",
+      "gentle warmth"
     ],
-    "promptProse": "At a produce stall, she leans over the counter and lowers two mandarins into a gap in the paper grocery bag. Filtered daylight falls on the fruit between her hand and the mouth of the bag.",
-    "animaCaption": "Leaning gently over the corner produce stall, she cups two leafy mandarins and lowers them into a full paper grocery bag with careful fingers. Soft filtered afternoon light warms the street awning.",
+    "promptProse": "She crouches carefully beside stacked wooden produce crates in front of the neighborhood grocer, looking down warmly while both hands lower two bright ripe mandarins into the top of a sturdy kraft paper bag. Overflowing baskets of leafy greens, glossy red tomatoes, and hanging hand-lettered cardboard price signs line the tilted wooden display. Tiny stray citrus leaves, a crumpled receipt stub, and damp mist specks dot the concrete pavement near her feet. Striped fabric awnings shade the left storefront, a rusted bicycle rests casually along the right edge, and warm sunlit arcade shops stretch into the lively background street. Golden late-afternoon sun illuminates vibrant fruit skins against cool shop shadows as gentle breeze flutters paper tags, captured in a low-angle three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She crouches neatly by wooden fruit crates outside a local grocer, gazing down carefully while placing two ripe mandarins into a kraft paper bag. Baskets of green vegetables, bright tomatoes, and handwritten price cards fill the wooden display rack. Loose leaves, a small paper receipt, and faint water drops rest along the concrete edge near her feet. Striped awnings cover the left shop, a bicycle leans right, and a sunlit shopping street fades softly behind. Warm afternoon sun brightens crisp produce colors over cool awning shadows, framed in a low-angle wide shot.",
     "sceneTags": [
       "market",
       "market_stall",
@@ -56,6 +70,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open kraft paper bag filled with fresh groceries",
+        "bbox": [
+          0.58,
+          0.34,
+          0.84,
+          0.56
+        ]
+      },
+      {
+        "caption": "stacked wooden crate overflowing with bright mandarins",
+        "bbox": [
+          0.52,
+          0.62,
+          0.82,
+          0.9
+        ]
+      },
+      {
+        "caption": "handwritten cardboard price sign hanging near crates",
+        "bbox": [
+          0.22,
+          0.08,
+          0.48,
+          0.28
+        ]
+      }
+    ]
   }
 }

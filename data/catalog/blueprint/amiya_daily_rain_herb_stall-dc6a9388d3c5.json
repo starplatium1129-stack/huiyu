@@ -1,43 +1,55 @@
 {
   "kind": "blueprint",
   "id": "amiya_daily_rain_herb_stall",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1998,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-08T11:55:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "amiya_daily_rain_herb_stall",
     "title": "阿米娅 · 雨棚下的薄荷香",
-    "description": "街市突然下起小雨，阿米娅停在香草摊的雨棚下。她拢住围巾，低头闻一小束薄荷，摊外的石板路映着水光。",
+    "description": "雨天白昼的街市香草摊下，她屈膝蹲在木质花架旁，低头细嗅手中刚选出的一小束新鲜薄荷。",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "market stall",
-      "under awning",
-      "standing",
-      "holding mint",
-      "smelling herbs",
-      "gentle closed-eye smile",
-      "light rain",
-      "wet cobblestone street",
-      "puddle reflections",
-      "overcast daylight",
-      "cool diffused light",
-      "medium shot",
+      "crouching",
+      "looking down",
+      "off-camera gaze",
+      "market herb stall",
+      "canvas awning",
+      "fresh mint bundle",
+      "wooden crate",
+      "clay pots",
+      "rosemary",
+      "thyme",
+      "damp soil",
+      "slatted shelves",
+      "twine roll",
+      "chalk price marker",
+      "wet cobblestones",
+      "shallow puddle",
+      "rain streaks",
+      "hanging herb bundles",
+      "timber stalls",
+      "amber lanterns",
+      "market alley",
+      "diffused rainlight",
+      "warm lamp glow",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "cozy atmosphere"
     ],
-    "promptProse": "Framed in a soft three-quarter medium shot beneath the dry canvas awning of a street herb stall during a light shower, Amiya stands tucking her scarf close while lifting a small bunch of fresh mint beneath her nose with softened eyes. Cool overcast daylight shimmers off the wet cobblestone street and falling rain just beyond the stall.",
-    "animaCaption": "In a three-quarter medium shot under a dry market awning, she stands lifting a small bunch of fresh mint to smell with a gentle expression as light rain falls on the wet street behind.",
-    "camera": "gentle three-quarter medium shot beneath dry herb-stall awning with rainy street behind",
-    "recommendedSize": "832x1216",
-    "lighting": "overcast reflected daylight",
-    "location": "街市的香草摊",
+    "promptProse": "She crouches beside a low wooden herb crate beneath a sagging canvas market awning, looking down softly at a small freshly tied bundle of green mint sprigs held near her face. Clay pots packed with rosemary, thyme, and damp dark soil sit in tidy rows along slatted timber shelves. Everyday market clutter includes damp twine rolls, wooden chalk price markers, and scattered water droplets pooling near her feet on the slick cobblestones. To the left, rain streaks downward off the scalloped tarp edge into shallow street puddles; to the right, shaded timber stalls and glowing amber lanterns stretch deeper down the bustling alley. Cool diffused rainlight contrasts with warm stall lamps as breeze nudges the hanging herb bundles, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She crouches beside a wooden herb crate under a canvas awning, looking down at a fresh bundle of green mint sprigs. Clay pots of rosemary and thyme line slatted timber shelves nearby. Damp twine, chalk price markers, and small puddles clutter the cobblestones near her feet. Rain streaks off the awning edge on the left, while lantern-lit stalls stretch down the alley on the right. Cool rainlight contrasts with warm stall lamps as breeze sways hanging herbs, captured in an elevated wide shot.",
+    "camera": "略高角度四分之三宽幅构图，突出湿润石板与翠绿香草，宽画幅",
+    "recommendedSize": "1536x960",
+    "lighting": "阴雨天柔和漫射自然光穿透浅色帆布棚，与摊位内悬挂的暖色小灯交融",
+    "location": "挂着帆布雨棚的街市香草摊",
     "characterId": "amiya",
     "outfitId": "rain_walk",
-    "action": "在雨棚下低头闻一小束薄荷",
+    "action": "屈膝蹲在木质花架边，低头闻着新鲜翠绿的薄荷枝叶",
     "timeOfDay": "雨天白昼",
-    "mood": "片刻舒展",
+    "mood": "质朴、清新且充满市井温度",
     "category": "日常相处",
     "sceneTags": [
       "standing",
@@ -57,6 +69,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden crate filled with clay pots of rosemary and thyme",
+        "bbox": [
+          0.5,
+          0.56,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "sagging canvas market awning dripping steady rain",
+        "bbox": [
+          0.09,
+          0.04,
+          0.28,
+          0.82
+        ]
+      },
+      {
+        "caption": "hanging dry herb bundles beneath warm amber stall lamp",
+        "bbox": [
+          0.22,
+          0.66,
+          0.48,
+          0.92
+        ]
+      }
     ]
   }
 }

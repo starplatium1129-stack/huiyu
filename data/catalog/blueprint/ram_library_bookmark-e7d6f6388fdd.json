@@ -1,46 +1,96 @@
 {
   "kind": "blueprint",
   "id": "ram_library_bookmark",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2050,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ram_library_bookmark",
     "title": "拉姆 · 书页里的书签",
     "category": "宅邸日常",
     "outfitId": "roswaal_maid",
-    "description": "拉姆在书架旁翻到夹着书签的一页，指尖停在纸边。走廊有人叫她，她先抬头应了一声。",
-    "location": "宅邸书架旁",
-    "action": "翻书并抬眼回应",
+    "description": "傍晚静谧的宅邸书架旁，夕阳余晖从高窗斜洒而入，她坐在软垫阅读椅扶手边，指尖夹着丝带书签翻阅精装典籍，侧首望向窗外暮色。",
+    "location": "古典宅邸书房书架旁，高耸书柜、深色书桌与彩绘傍晚天光",
+    "action": "坐在高背木椅边缘，翻开厚重典籍指尖轻捏书签，微微侧首望向斜照的暮光",
     "timeOfDay": "傍晚",
-    "lighting": "书架旁的暖色壁灯",
-    "camera": "three quarter view, upper body",
-    "mood": "闲适",
-    "promptProse": "Standing beside the tall leather-lined bookshelves of the mansion in the quiet evening, Ram holds an open volume in one hand with her fingertip resting atop a silk ribbon bookmark. Interrupted by a voice down the corridor, she lifts her eyes calmly from the page without losing her place. A warm brass wall lamp mounted beside the shelves casts soft golden light across the paper edges and her frilled maid headdress.",
+    "lighting": "傍晚暖金夕照斜切过书架棱角，在暗褐木纹与书页上留出柔和亮斑",
+    "camera": "略高的侧前方广角构图，兼顾书架纵深与柔和光影过渡",
+    "mood": "端庄、沉静、微带思索余韵",
+    "promptProse": "She sits poised on the tufted edge of a carved wooden reading chair beside the towering study shelves, looking softly to the side toward the sunset window while tucking a slender ribbon bookmark between yellowed pages. A brass magnifier, a small porcelain saucer holding tea, and two stacked leather volumes rest on the narrow side table beside her elbow. Authentic study clutter adds charm through tiny ink stains beside a glass inkwell, a coiled feather quill resting in a shallow tray, and stray paper slips peeking from upper shelf books. Towering mahogany bookshelves packed with gold-tooled spines anchor the left wall, while the right reveals draped velvet curtains parted toward glowing amber clouds. Low slanted evening sunlight illuminates drifting dust motes across polished dark wood, captured in a slightly elevated three-quarter wide shot with soft depth of field.",
     "promptTokens": [
-      "standing",
-      "holding book",
-      "open book",
-      "bookmark",
-      "looking up",
-      "library",
-      "bookshelf",
-      "wall lamp",
-      "warm lighting",
-      "evening",
-      "indoors",
-      "three quarter view",
-      "upper body"
+      "sitting on chair",
+      "looking to the side",
+      "off-camera gaze",
+      "holding bookmark",
+      "open hardcover book",
+      "ribbon bookmark",
+      "carved reading chair",
+      "brass magnifier",
+      "porcelain teacup",
+      "stacked leather volumes",
+      "narrow side table",
+      "glass inkwell",
+      "feather quill",
+      "paper slips",
+      "mahogany bookshelves",
+      "gold-tooled spines",
+      "velvet curtains",
+      "amber sunset clouds",
+      "slanted evening sunlight",
+      "floating dust motes",
+      "classical study interior",
+      "rich wood grain",
+      "warm shadowed contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "refined calm mood"
     ],
-    "animaCaption": "Beside the mansion bookshelves, Ram keeps her fingertip resting on a ribbon bookmark inside an open book as she looks up calmly toward a voice in the corridor. A warm wall sconce lights the open pages and the dark rows of bindings behind her.",
+    "animaCaption": "She sits on the edge of a carved reading chair by the study shelves, looking sideways toward sunset while placing a ribbon bookmark in an open book. A brass magnifier, porcelain teacup, and stacked leather volumes rest on the side table. A glass inkwell, feather quill, and sticking paper slips add detail. Mahogany shelves fill the left while velvet curtains frame glowing amber clouds on the right. Slanted evening sun lights drifting dust in a slightly elevated three-quarter wide shot.",
     "characterId": "ram",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "side table with brass magnifier and teacup",
+        "bbox": [
+          0.58,
+          0.58,
+          0.86,
+          0.88
+        ]
+      },
+      {
+        "caption": "mahogany bookshelves packed with leather spines",
+        "bbox": [
+          0.1,
+          0.03,
+          0.84,
+          0.26
+        ]
+      },
+      {
+        "caption": "parted velvet curtains framing sunset sky",
+        "bbox": [
+          0.1,
+          0.66,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

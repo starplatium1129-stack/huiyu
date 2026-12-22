@@ -1,36 +1,55 @@
 {
   "kind": "blueprint",
   "id": "pc_hatsune_miku_bus_stop_dance_step",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3922,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "pc_hatsune_miku_bus_stop_dance_step",
     "characterId": "hatsune_miku",
     "outfitId": "street",
     "title": "初音未来 · 公交站等到了副歌",
     "category": "现代日常",
-    "description": "初音未来把一边耳机拨离耳朵，听见公交尚未到站。她脚尖点进地砖的亮格，把副歌的最后一步悄悄走完。站台玻璃把青绿短外套拉链上的洋红色反到路面。",
-    "location": "街角的玻璃公交站",
-    "action": "摘下一边耳机，脚尖踏上站牌旁的亮格练习副歌舞步。",
+    "description": "傍晚霞光染亮玻璃公交站亭，她轻靠在站牌旁的玻璃边摘下一侧耳机，随着旋律轻点路面光格，目光望向街角晚霞。",
+    "location": "傍晚霞光映照的街角玻璃公交站",
+    "action": "轻倚在玻璃公交站柱旁，一手轻轻托起耳边耳机，侧头望向晚霞洒满的街角亮格路面",
     "timeOfDay": "傍晚",
-    "lighting": "sunset backlighting",
-    "camera": "full body",
-    "mood": "轻松欢快",
+    "lighting": "粉橘暮色与站亭清透白光交织，玻璃板反射出明亮流动的晚霞与车灯",
+    "camera": "低角度斜侧广角拍摄，纳入玻璃站亭、人行道光影与远处城市天际",
+    "mood": "轻盈雀跃、青春律动、暮色浪漫",
     "promptTokens": [
-      "bus stop",
-      "city",
+      "leaning against glass frame",
+      "looking to the side",
+      "looking away",
       "headphones",
-      "dancing",
-      "full body",
-      "standing",
-      "sunset",
-      "sneakers",
-      "backlighting"
+      "glass bus shelter",
+      "bus route display",
+      "portable music player",
+      "canvas bag",
+      "yellow tactile paving",
+      "metal bus sign",
+      "pastel sunset",
+      "reflective glass",
+      "damp pavement",
+      "fallen petals",
+      "evening traffic bokeh",
+      "coral dusk light",
+      "cyan LED glow",
+      "warm and cool contrast",
+      "evening breeze",
+      "city street corner",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "candid framing",
+      "photo background",
+      "youthful rhythm",
+      "bright twilight",
+      "modern city"
     ],
-    "promptProse": "At a glass bus shelter, she lifts one side of her headphones and steps into a sunlit square of pavement to finish a dance count. The shelter glass reflects the last sunlight onto the pavement.",
-    "animaCaption": "She keeps one side of her headphones lifted so she can hear the bus arrive.",
+    "promptProse": "She perches casually against the steel frame of the glass bus shelter, turning her gaze sideways away from the viewer toward glowing evening pavement squares while lifting one white earcup slightly away from her ear. A glowing bus route display board, a sleek portable music player resting on the rail bench, and a canvas crossbody bag occupy the sheltered corner. Fallen petal specks, faint damp reflections along the curb, and crisp yellow tactile paving tiles line the edge near her feet. Illuminated glass shelter panels catch pastel sunset streaks on the left, a painted metal signpost anchors the right edge, and warm dusk traffic blurs softly across the wide background avenue. Coral-orange sunset light fuses with cool cyan station LEDs as gentle evening breeze sweeps across the street, framed in a low-angle three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She leans lightly against a glass bus stop frame, looking sideways at sunset-lit pavement while easing one headphone earcup away from her ear. A glowing route map panel, a portable music player, and a small canvas bag sit neatly on the narrow bench. Tiny petals, damp curb streaks, and yellow tactile paving mark the bright corner near her feet. Reflective glass panels glow pastel on the left, a metal bus sign borders the right, and evening cars blur softly behind. Coral dusk light meets cool cyan shelter glow as breeze passes the curb, captured in a low-angle wide shot.",
     "sceneTags": [
       "bus_stop",
       "city",
@@ -49,6 +68,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing glass bus route display panel",
+        "bbox": [
+          0.16,
+          0.06,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "portable music player and canvas bag on the bench",
+        "bbox": [
+          0.6,
+          0.64,
+          0.8,
+          0.84
+        ]
+      },
+      {
+        "caption": "painted metal bus stop signpost on the right",
+        "bbox": [
+          0.12,
+          0.78,
+          0.84,
+          0.9
+        ]
+      }
+    ]
   }
 }

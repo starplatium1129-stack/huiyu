@@ -1,56 +1,64 @@
 {
   "kind": "blueprint",
   "id": "wuwa_carlotta_sc06",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3206,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "坐于铸铁花椅端起骨瓷茶杯，明媚微笑",
+    "action": "坐于阳光花架铸铁椅上端起骨瓷茶杯，侧目欣赏柑橘花影",
     "adult": false,
-    "animaCaption": "Seated at a wrought-iron garden table beneath blooming citrus trees, she raises a porcelain teacup with a bright smile beside a tiered tray of pastries.",
-    "camera": "中景，平视，前景点心架与茶具",
+    "animaCaption": "She sits poised on a white wrought-iron garden chair under a vine-covered pergola, raising a dainty bone-china teacup while looking sideways to enjoy dappled citrus blossom shadows. A tiered silver stand of lemon tarts and macarons, a porcelain teapot, and a small creamer occupy the marble tabletop. A folded linen napkin, a silver dessert fork, and fallen white citrus blooms add soft everyday detail. Lush fruiting orange trees brighten the cream stucco wall on the left, while sunlit balustrades overlook distant terraced hills on the right. Warm golden afternoon light shimmers through green vine leaves in a slightly elevated three-quarter wide view.",
+    "camera": "slightly elevated three-quarter wide shot, airy sunlit botanical depth of field",
     "category": "索拉里斯日常",
     "characterId": "carlotta_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "阳光明媚的庄园柑橘花园藤架下，白色铸铁圆桌上摆满三层银质点心架与红茶，珂莱塔戴着丝带遮阳帽端起瓷杯轻笑。",
+    "description": "下午的拉古那庄园柑橘花园藤架下光影斑驳，微风带着清甜橘香。她坐于白色铸铁椅上端起骨瓷茶杯，侧目微笑着欣赏洒满阳光的柑橘花影。",
     "id": "wuwa_carlotta_sc06",
-    "lighting": "穿过藤叶与柑橘枝桠的斑驳阳光",
+    "lighting": "warm dappled Mediterranean afternoon sunlight filtering through green citrus vines and blossoms",
     "location": "拉古那庄园柑橘花园藤架",
     "mature": false,
-    "mood": "明媚甜美",
+    "mood": "charming, fragrant, afternoon leisure",
     "negativeTokens": [
       "night"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "villa_sunlit_organza",
-    "promptProse": "Under a sunlit pergola framed by fragrant citrus trees, Carlotta enjoys afternoon tea in a pastel rose organza dress and ribbon-trimmed sunhat, lifting a porcelain cup with a warm smile.",
+    "promptProse": "She sits gracefully on a white scrolled wrought-iron chair beneath a sunlit citrus pergola, lifting a delicate bone-china teacup near her chin while gazing sideways with a gentle smile at trembling blossom shadows across the stone path. On the round marble bistro table stand a tiered silver dessert stand laden with lemon tarts and macarons, a matching porcelain teapot, and a tiny sugar bowl. Realistic garden tea details linger beside the centerpiece, including a linen napkin folded neatly, a silver pastry fork, and two bright fallen citrus blossoms resting on the tabletop. To the left, flowering orange trees rise against a cream stucco garden wall bathed in golden light, while the right opens toward sun-bleached terrace balustrades overlooking misty valley vineyards in the distance. Bright afternoon sunbeams dance through fluttering vine leaves across porcelain glaze from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "long hair",
-      "earrings",
-      "pink dress",
-      "organza",
-      "puff sleeves",
-      "waist ribbon",
-      "sunhat",
-      "ribbon",
-      "sitting",
+      "sitting in wrought-iron chair",
       "holding teacup",
-      "smile",
-      "looking at viewer",
-      "garden pergola",
-      "tea table",
-      "cake stand",
-      "citrus trees",
-      "afternoon",
-      "dappled sunlight",
-      "medium shot"
+      "looking sideways",
+      "gentle smile",
+      "bone-china teacup",
+      "porcelain teapot",
+      "tiered dessert stand",
+      "lemon tarts",
+      "macarons",
+      "marble bistro table",
+      "silver pastry fork",
+      "folded linen napkin",
+      "fallen citrus blossoms",
+      "white pergola trellis",
+      "flowering orange trees",
+      "green citrus vines",
+      "cream stucco wall",
+      "terrace stone balustrade",
+      "distant valley vineyards",
+      "dappled afternoon sunlight",
+      "leaf shadow patterns",
+      "breezy garden atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "warm sunlit colors"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",
@@ -65,6 +73,41 @@
       "medium shot"
     ],
     "timeOfDay": "下午",
-    "title": "珂莱塔 · 柑橘园花架下午茶甜点时光"
+    "title": "珂莱塔 · 柑橘园花架下午茶甜点时光",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tiered silver stand laden with lemon tarts and macarons beside a porcelain teapot",
+        "bbox": [
+          0.46,
+          0.6,
+          0.78,
+          0.86
+        ]
+      },
+      {
+        "caption": "flowering orange trees with bright citrus fruit beside a sunlit cream stucco wall",
+        "bbox": [
+          0.06,
+          0.02,
+          0.76,
+          0.28
+        ]
+      },
+      {
+        "caption": "a bone-china teacup and saucer resting near fallen white citrus blossoms on marble",
+        "bbox": [
+          0.52,
+          0.36,
+          0.68,
+          0.5
+        ]
+      }
+    ]
   }
 }

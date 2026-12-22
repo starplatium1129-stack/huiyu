@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_shoji_lantern_negligee",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19124,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-08T12:55:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_shoji_lantern_negligee",
     "characterId": "tamamo_no_mae_fate",
-    "title": "玉藻前 · 纸灯和室微解绯纱的良妻侍奉",
+    "title": "玉藻前 · 纸灯和室的深夜温酒",
     "category": "私密内衣",
-    "action": "跪坐于暖黄纸灯映照的榻榻米矮几旁，绯红半透纱袍滑落双肩，手执酒壶含羞斟酒",
-    "location": "障子木门微掩、点着柔和行灯的静谧传统和室",
+    "action": "跪坐于暖黄行灯映照的榻榻米矮几旁，低头执瓷壶缓缓斟酒",
+    "location": "quiet traditional Japanese tatami room lit by glowing paper floor lantern",
     "timeOfDay": "深夜",
-    "lighting": "低矮木框和纸行灯散发暖橘柔光，将半透绯纱与蕾丝边勾勒得朦胧撩人",
-    "camera": "medium shot, eye-level tatami framing, warm paper lantern glow",
-    "mood": "微醺暧昧、温柔顺从又暗藏撩人诱惑的和室静夜",
+    "lighting": "soft warm amber lantern glow contrasting with cool moonlit garden shadows outside shoji",
+    "camera": "slightly elevated diagonal wide shot, candid serene framing, shallow depth of field，宽画幅",
+    "mood": "calm, cozy, nocturnal",
     "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "vn_event_cg",
     "animaStyleHint": "vn_event_cg",
-    "description": "静谧和室内飘荡着淡淡清酒与线香气息，一盏和纸行灯在榻榻米上铺开温暖琥珀光晕。玉藻前换下繁复和服，只披着一件松松系带的半透绯红真丝纱袍，双肩衣襟自然滑落，露出内里点缀红丝带的象牙白蕾丝内衣与精致锁骨。她跪坐在矮几旁，纤手执白瓷酒壶为你斟满清酒，微醺的脸颊泛起动人绯红，轻声笑着抬眸看你。",
+    "description": "障子木门微掩的传统和室里，柔和的纸面行灯散发出琥珀色暖光。她跪坐在榻榻米矮几旁低头轻执瓷壶，缓缓将温热清酒斟入白玉小盏。",
     "outfitId": "fox_silk_negligee",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,34 +37,79 @@
       "r15"
     ],
     "promptTokens": [
+      "kneeling on cushion",
+      "pouring sake",
+      "porcelain flask",
+      "looking down",
+      "off-camera gaze",
       "traditional tatami room",
-      "shoji sliding doors",
-      "low wooden table",
-      "seiza",
-      "kneeling",
-      "holding porcelain sake flask",
-      "pouring sake into cup",
-      "looking up",
-      "looking at viewer",
-      "coy alluring smile",
-      "warm tipsy blush",
-      "night",
-      "andon paper floor lamp",
-      "warm amber lantern glow",
-      "intimate shadows",
-      "medium shot",
-      "eye level",
-      "depth of field"
+      "low dark-wood table",
+      "paper floor lantern",
+      "cedar lantern frame",
+      "shallow sake cup",
+      "salted plums dish",
+      "folded linen cloth",
+      "rising warm steam",
+      "sliding shoji doors",
+      "bamboo leaf shadows",
+      "moonlit garden stones",
+      "plaster alcove",
+      "ceramic vase",
+      "warm amber glow",
+      "cool indigo night",
+      "warm cool contrast",
+      "woven tatami texture",
+      "slightly elevated angle",
+      "diagonal wide shot",
+      "candid framing",
+      "shallow depth of field",
+      "quiet nocturnal mood",
+      "intimate warmth"
     ],
     "negativeTokens": [
       "straw hat",
       "bikini",
       "armor"
     ],
-    "promptProse": "Framed in an intimate eye-level medium shot inside a hushed tatami room lit by a low paper andon floor lamp at midnight, Tamamo-no-Mae kneels gracefully beside a low wooden table pouring sake from a white porcelain flask, glancing up at the viewer with a warm tipsy blush and coy, alluring smile. Soft amber lantern light glows against the shoji doors.",
-    "animaCaption": "In an intimate eye-level medium shot in a lantern-lit tatami room, she kneels beside a low table pouring sake from a porcelain flask and glancing up with a warm tipsy blush and coy alluring smile.",
+    "promptProse": "She kneels gently on a woven cushion beside a low dark-wood table in a quiet tatami room, looking downward intently as both hands tilt a slender porcelain flask to pour clear sake into a shallow cup. A tall cedar-framed paper floor lantern glows warmly beside the table corner opposite a matching resting saucer and a tiny dish of salted plums. Authentic nocturnal details include subtle glistening liquid ripples inside the cup, a folded linen cloth resting near the flask base, and stray shadows of bamboo leaves falling across the paper lattice. Slightly ajar sliding shoji doors reveal cool moonlit stone steps on the left, while an unadorned plaster alcove with a single ceramic vase recedes into shade on the right. Warm amber paper light contrasts softly against deep indigo night tones as thin steam rises in a slightly elevated diagonal wide shot.",
+    "animaCaption": "She kneels on a cushion beside a low wooden table on tatami mats, gazing down calmly while tilting a porcelain flask to pour warm sake into a small cup. A glowing paper floor lantern stands beside a resting saucer and dish of salted plums. A folded linen cloth, tiny cup ripples, and faint bamboo shadows on the paper doors add intimate texture. Partly open shoji screens reveal moonlit garden stones on the left, while a shaded alcove with a vase anchors the right. Warm amber lantern glow meets cool night shadows in an elevated diagonal wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.89,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing cedar-framed paper floor lantern beside low table",
+        "bbox": [
+          0.24,
+          0.66,
+          0.84,
+          0.88
+        ]
+      },
+      {
+        "caption": "low wooden table with porcelain sake flask and small cup",
+        "bbox": [
+          0.58,
+          0.52,
+          0.92,
+          0.82
+        ]
+      },
+      {
+        "caption": "partly open shoji screens revealing moonlit garden stones",
+        "bbox": [
+          0.04,
+          0,
+          0.64,
+          0.23
+        ]
+      }
+    ]
   }
 }

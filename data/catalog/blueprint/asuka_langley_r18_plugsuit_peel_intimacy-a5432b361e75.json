@@ -1,52 +1,63 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_r18_plugsuit_peel_intimacy",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1031,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "红色战斗服褪至腰间被按在金属舱壁上，双手被按在墙上，丰满双乳挺立被抚摸揉捏，面泛高潮潮红娇喘",
+    "action": "坐在钢制维护平台边缘轻倚舱壁，侧头端详墙面数据面板",
     "adult": true,
     "adultArtistHint": "@urushihara satoshi",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "slightly low angle, three-quarter view, cowboy shot",
+    "camera": "略低角度四分之三宽幅构图，强调庞大机械结构与深邃纵深",
     "category": "私密情欲",
     "characterId": "asuka_langley",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "昏暗隐蔽的二号机机库隔间里，猩红色的紧身战斗服被粗暴地褪下一半，勒在盈盈一握的纤腰与饱满翘臀之间。明日香双颊烧得滚烫，挺拔坚挺的雪白双乳完全露出，娇艳欲滴的粉红乳头在粗重的喘息中剧烈颤动。她被按在冰冷的金属舱壁上，承受着伴侣大力的胸部揉捏与深吻爱抚，咬紧下唇却压抑不住喉间的甜美娇吟——「混、混蛋……手往哪里摸呢……本小姐的身体，才不是随随便便能让你碰的……啊嗯……」",
+    "description": "夜晚安静的机甲格纳库整备舱内，她靠坐在重型钢制维护平台上，侧头望向金属墙壁上闪烁的橙色状态指示灯。",
     "id": "asuka_langley_r18_plugsuit_peel_intimacy",
     "kreaStyleHint": "",
-    "lighting": "机库暖黄警示灯与深邃阴影对比",
-    "location": "二号机格纳库暗处整备舱",
-    "mood": "娇羞欲拒",
+    "lighting": "工业琥珀色警示灯与地面冷蓝色维护灯带在拉丝金属表面形成强烈对比",
+    "location": "夜晚低光照明的格纳库金属整备舱",
+    "mood": "冷峻、科幻且张力十足",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "plugsuit_red",
-    "promptProse": "Captured from a heated slightly low three-quarter angle beside a dark maintenance bay wall, Asuka braces both raised hands against the cool metal with her red plugsuit lowered to her waist, exposing her bare flushed breasts. Amber warning light glints across the sheen of sweat as she glances back with heavy blush.",
+    "promptProse": "She sits on the raised edge of a heavy brushed-steel maintenance platform inside a dimly lit hangar bay, leaning one shoulder back against riveted bulkhead plating while looking to the side toward glowing diagnostic monitors. Thick insulated hydraulic cables coil neatly along the grated deck beside a rolling aluminum tool cart and a digital diagnostic tablet. Realistic industrial clutter includes chalk inspection marks on the steel wall, coiled zip ties inside a magnetic dish, and faint oil sheen near a recessed floor hatch. To the left, towering hydraulic gantries fade into cool blue hangar haze; to the right, armored blast doors frame pulsing amber warning beacons and steep service stairways. Stark amber beacon light contrasts sharply with icy steel shadows as faint coolant mist drifts downward, framed in a low-angle three-quarter wide shot with dramatic depth of field.",
     "promptTokens": [
-      "hangar",
-      "red plugsuit",
-      "open clothes",
-      "topless",
-      "bare breasts",
-      "standing",
-      "metal wall",
-      "raised arms",
-      "hands against wall",
-      "sweat",
-      "heavy blush",
-      "warning light",
-      "looking over shoulder",
-      "turning head",
-      "slightly low angle",
+      "sitting on platform",
+      "leaning against wall",
+      "looking to the side",
+      "off-camera gaze",
+      "hangar bay",
+      "maintenance platform",
+      "brushed steel",
+      "riveted bulkhead",
+      "diagnostic monitors",
+      "hydraulic cables",
+      "grated deck",
+      "aluminum tool cart",
+      "digital tablet",
+      "magnetic dish",
+      "floor hatch",
+      "hydraulic gantry",
+      "armored blast doors",
+      "amber warning beacons",
+      "service stairway",
+      "coolant mist",
+      "industrial lighting",
+      "cold blue haze",
+      "high contrast",
+      "sci-fi interior",
+      "low-angle view",
       "three-quarter view",
-      "cowboy shot"
+      "candid wide shot",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "hangar_compartment",
@@ -60,7 +71,42 @@
       "cowboy_shot"
     ],
     "timeOfDay": "夜晚",
-    "title": "惣流·明日香 · 红色胶衣剥落的炽热征服",
-    "animaCaption": "Framed from an intense slightly low three-quarter angle against a dim hangar bulkhead under amber warning lights, Asuka presses both palms to the metal wall with her red plugsuit peeled to her waist, baring her flushed breasts as she turns a breathless, sweat-beaded glare toward her companion."
+    "title": "惣流·明日香 · 格纳库整备舱的夜灯",
+    "animaCaption": "She sits on a brushed-steel maintenance platform in a dim hangar bay, leaning against riveted plating while looking sideways at glowing monitors. Thick hydraulic cables coil beside a rolling aluminum tool cart and diagnostic tablet. Chalk marks, a magnetic dish, and a floor hatch add gritty industrial clutter. Tall gantries fade into blue haze left, while blast doors and amber beacons anchor the right. Warm warning light clashes with cold steel shadows as coolant mist drifts in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.86,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing diagnostic monitor console beside riveted steel wall",
+        "bbox": [
+          0.22,
+          0.66,
+          0.6,
+          0.94
+        ]
+      },
+      {
+        "caption": "rolling aluminum tool cart and coiled hydraulic cables",
+        "bbox": [
+          0.58,
+          0.04,
+          0.9,
+          0.3
+        ]
+      },
+      {
+        "caption": "amber warning beacon gleaming near armored blast doors",
+        "bbox": [
+          0.1,
+          0.72,
+          0.28,
+          0.92
+        ]
+      }
+    ]
   }
 }

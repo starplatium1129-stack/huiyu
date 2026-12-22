@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "yuigahama_yui_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3254,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:31:57.988721700+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "yuigahama_yui_lingerie_whisper",
     "characterId": "yuigahama_yui",
-    "title": "由比滨结衣 · 微风团子发间的真心情意",
+    "title": "由比滨结衣 · 粉白卧室地毯上的温柔时光",
     "category": "私密内衣",
-    "action": "盘腿坐在小地毯上，双手抱膝，标志性的团子发髻微微歪着，微红着脸咬着嘴唇，清亮明快的大眼睛闪烁着泪花，鼓起全部勇气注视着面前的比企谷。",
-    "location": "由比滨家明亮的粉白少女卧室，床头摆着心形抱枕与爱犬萨布鲁的照片",
+    "action": "盘腿坐在毛茸茸的浅米色圆地毯上，双手轻轻环抱一只柔软的心形抱枕，低眉看着床头相框里可爱的小狗照片",
+    "location": "温馨明亮的粉白少女卧室",
     "timeOfDay": "侍奉部活动结束后的黄昏",
-    "lighting": "夕阳的蜜糖橙光穿透窗纱，将整个粉色系房间与少女柔润的肌肤烘托得暖意融融",
-    "camera": "front view, medium close-up",
-    "mood": "元气团子少女卸下社交迎合后的真心决堤，温柔、执着而令人心碎的纯真爱意",
+    "lighting": "温和的粉橘色黄昏余光透过白纱窗帘，与床头小夜灯融成一片柔暖",
+    "camera": "微俯拍斜角广角构图，贴近地毯高度展现温馨生活细节",
+    "mood": "明快、温暖、充满少女特有的细腻真情",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "由比滨家明亮的粉白少女卧室，床头摆着心形抱枕与爱犬萨布鲁的照片。盘腿坐在小地毯上，双手抱膝，标志性的团子发髻微微歪着，微红着脸咬着嘴唇，清亮明快的大眼睛闪烁着泪花，鼓起全部勇气注视着面前的比企谷。 她微微抬眸轻语——“自私一点也没关系的吧……？小企……我不想只当善解人意的由比滨同学……我想要属于我的全部！”",
+    "description": "黄昏后的少女卧室温馨治愈，床头摆着心形抱枕与宠物相框，柔和暖灯洒在绒面地毯与书架上的毛绒挂件之间。",
     "outfitId": "peach_ruffled_camisole",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,24 +41,37 @@
       "medium_close_up"
     ],
     "promptTokens": [
-      "sitting",
-      "on bed",
-      "hugging pillow",
-      "heart pillow",
-      "biting lip",
-      "teary eyes",
-      "blush",
-      "looking at viewer",
-      "framed photo",
-      "bedroom",
-      "sunset",
-      "warm lighting",
-      "front view",
-      "medium close-up"
+      "sitting cross-legged",
+      "hugging cushion",
+      "looking down",
+      "off-camera gaze",
+      "plush circular rug",
+      "heart-shaped cushion",
+      "dog photo frame",
+      "pastel side table",
+      "ceramic mug",
+      "open magazine",
+      "trinket dish",
+      "sticker sheets",
+      "wicker basket",
+      "plush charms",
+      "single bed",
+      "folded blanket",
+      "white desk",
+      "light curtains",
+      "apricot dusk light",
+      "bedside lamp glow",
+      "soft shadows",
+      "cozy pastel bedroom",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "warm cheerful mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Inside her warm pastel bedroom bathed in golden sunset light with a framed photo of her dog on the nightstand, Yui hugs a plush heart cushion close and looks forward with tearful courage and a genuine, flushed expression.",
-    "animaCaption": "Sitting on her pastel-pink bedroom bed clutching a soft heart-shaped pillow in warm twilight glow beside her dog's framed photo, she bites her lip with bright teary eyes and an earnest blush wearing a peach-pink ruffled cotton camisole and sleep shorts.",
+    "promptProse": "She sits cross-legged on a plush cream circular rug beside her bed, holding a soft heart-shaped cushion gently in her arms while looking down toward a framed snapshot of a cheerful dog on the nightstand. Nearby sit a low round pastel table holding a ceramic strawberry mug, an open fashion magazine, and a bright pink hairbrush lying next to a small porcelain trinket dish. Colorful sticker sheets, neatly tucked plush charms dangling off a basket rim, and a folded blanket on the bed foot add clutter. A pillow-lined bed sits left, a white desk rests right, and light curtains glow in the background. Warm apricot dusk light blends seamlessly with gentle bedside lamp glow as soft shadows stretch across the rug, framed from a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits cross-legged on a plush cream rug beside her bed, hugging a soft heart cushion while looking down at a dog photo frame. A pastel side table holds a strawberry ceramic mug, an open magazine, and a small trinket dish. Sticker sheets, plush charms on a basket, and a folded blanket across the bed add cozy clutter. A pillow-lined bed occupies the left, a white stationery desk rests right, and glowing curtains fill the background. Soft apricot dusk light mixes with gentle bedside lamplight in a slightly elevated three-quarter wide shot.",
     "nsfwTokens": [
       "pink camisole",
       "cotton",
@@ -68,6 +81,41 @@
       "cleavage"
     ],
     "nsfwProse": "She wears a soft peach-pink double-cotton camisole edged with dainty lettuce-edge ruffles and matching elastic paperbag sleep shorts.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.87,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "pastel side table with mug and magazine",
+        "bbox": [
+          0.54,
+          0.68,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "wooden nightstand with framed dog photograph",
+        "bbox": [
+          0.36,
+          0.08,
+          0.68,
+          0.26
+        ]
+      },
+      {
+        "caption": "glowing light window curtains at dusk",
+        "bbox": [
+          0.04,
+          0.56,
+          0.42,
+          0.96
+        ]
+      }
+    ]
   }
 }

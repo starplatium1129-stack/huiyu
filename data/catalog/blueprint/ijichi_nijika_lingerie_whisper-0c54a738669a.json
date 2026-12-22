@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3406,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "ijichi_nijika_lingerie_whisper",
     "characterId": "ijichi_nijika",
-    "title": "伊地知虹夏 · 架子鼓前喝奶茶的元气鼓励",
+    "title": "伊地知虹夏 · 架子鼓凳上的奶茶休憩",
     "category": "私密内衣",
-    "action": "坐在鼓凳上晃悠双腿，手里拿着插着粗吸管的珍珠奶茶，呆毛随动作跳动，笑容如同夏日阳光",
-    "location": "STARRY下北泽Livehouse排练房架子鼓鼓凳上",
+    "action": "坐在圆鼓凳上双脚离地轻轻晃动，双手捧着插有吸管的珍珠奶茶，侧首微笑着望向架子鼓钹片",
+    "location": "下北泽Livehouse排练房的架子鼓鼓凳上",
     "timeOfDay": "晚间",
-    "lighting": "排练室内舞台练习射灯散发的暖黄与明橙色灯束，照亮亮黄无袖连帽运动棉质家居服与清爽活力的身姿",
-    "camera": "充满阳光能量与亲密感的平视近景，将‘下北泽大天使’无私照亮每个人的圣母元气完美传达",
-    "mood": "元气大天使、爽朗乐观、永远带来希望的明亮笑容",
+    "lighting": "头顶暖黄排练灯洒落在金属鼓架与木地板上，墙角音响与霓虹灯牌泛出微弱冷光",
+    "camera": "略低斜侧广角抓拍，将前景鼓具金属质感、后排吉他架与空间纵深完整呈现",
+    "mood": "元气、松弛、青春洋溢",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "STARRY地下排练室打烊后的晚间加练。团结乐队的真正支柱伊地知虹夏，换上了一套明亮如向日葵的亮黄色无袖连帽运动棉质家居套。她随性地倒坐在黑色皮鼓凳上，手里捧着从楼上买来的大杯黑糖珍珠奶茶。头顶标志性的三角形小呆毛随着她晃荡双腿的节拍欢快跳动。她咬着吸管吸了一大口，转头对着累趴下的波奇酱和推门进来的你绽放出治愈一切阴霾的耀眼笑容——「辛苦啦！今天的排练超有默契的哦！来，黑糖奶茶分你一大半，喝完这杯我们一起去吃下北泽最棒的咖喱饭吧！」",
+    "description": "晚间排练间隙的Livehouse内灯光暖黄，她坐在架子鼓鼓凳上捧着珍珠奶茶，微笑着侧望闪亮钹片。",
     "outfitId": "yellow_terry_lounge_hoodie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,26 +37,76 @@
       "shimokitazawa_angel"
     ],
     "promptTokens": [
-      "medium shot",
-      "eye level",
-      "yellow sleeveless hoodie",
-      "grey shorts",
-      "bare legs",
-      "sitting",
-      "drum stool",
+      "sitting on drum throne",
       "holding boba tea",
-      "drinking straw",
-      "bright smile",
-      "looking at viewer",
-      "drum set",
-      "rehearsal room",
-      "spotlight",
-      "warm lighting"
+      "looking sideways",
+      "relaxed smile",
+      "drum kit",
+      "brass cymbals",
+      "wooden drumsticks",
+      "snare drum",
+      "thick straw",
+      "boba tea cup",
+      "coiled cables",
+      "band setlist",
+      "water bottle",
+      "floor monitor",
+      "guitar amplifiers",
+      "brick wall",
+      "guitar rack",
+      "concert posters",
+      "soundproof panels",
+      "rehearsal studio",
+      "overhead studio bulbs",
+      "purple accent light",
+      "warm and cool contrast",
+      "floating dust",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "youthful upbeat mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Nijika Ijichi radiating pure warmth behind her drum kit in the STARRY rehearsal studio late at night. She sports a sporty sunny-yellow sleeveless cotton lounge hoodie over grey shorts, with her iconic Dorito-shaped ahoge bouncing atop her blonde side ponytail. Sipping boba milk tea with an infectious, sunny grin, she embodies the tireless, uplifting heart of the band. Warm amber and orange practice spotlights in the rehearsal room illuminate the drum kit, wrapping her bright sleeveless hoodie in an energetic golden haze.",
-    "animaCaption": "Sitting backward on her drum stool in a yellow sleeveless hoodie and grey shorts, she holds up a cup of boba milk tea with a radiant smile. Warm amber practice spotlights brighten the rehearsal studio.",
+    "promptProse": "She sits casually atop a padded round drum throne inside a snug rehearsal studio, gently letting her lower legs dangle above the floor while cradling a cold boba tea cup with a thick straw and looking sideways toward the brass cymbals. Polished drum shells, gleaming cymbal stands, and a worn pair of wooden drumsticks resting across the snare fill the foreground. Coiled instrument cables, a crumpled band setlist sheet, and a small bottle of water sit scattered beside a scuffed floor monitor. Stacked amplifier cabinets line the left brick wall, wooden guitar racks lean along the right side, and faded concert posters cover the back soundproof panels. Warm overhead studio bulbs contrast gently with cool purple accent glow from a corner sign as floating dust specks glint in the beams, framed in a low-angle three-quarter candid wide shot with natural depth of field.",
+    "animaCaption": "She sits on a cushioned drum throne holding a cold boba tea cup with a thick straw, smiling sideways toward gleaming brass cymbals. Shiny drum shells, tall cymbal stands, and wooden drumsticks resting on the snare crowd the foreground. Coiled audio cables, a folded setlist page, and a water bottle clutter the scuffed studio floor. Guitar amplifiers stack along the left, instrument racks sit right, and concert posters line the rear panels. Warm studio bulbs contrast with cool corner accent lights as dust glints softly, captured in a low-angle three-quarter candid wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.15,
+      0.32,
+      0.87,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "drum kit snare and gleaming brass cymbals in foreground",
+        "bbox": [
+          0.46,
+          0.04,
+          0.9,
+          0.36
+        ]
+      },
+      {
+        "caption": "stacked guitar amplifiers beside faded concert posters",
+        "bbox": [
+          0.14,
+          0.72,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "scuffed floor monitor with coiled cables and water bottle",
+        "bbox": [
+          0.72,
+          0.24,
+          0.96,
+          0.56
+        ]
+      }
+    ]
   }
 }

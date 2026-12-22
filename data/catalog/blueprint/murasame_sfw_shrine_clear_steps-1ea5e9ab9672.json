@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "murasame_sfw_shrine_clear_steps",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3297,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "murasame_sfw_shrine_clear_steps",
     "characterId": "murasame",
     "outfitId": "shrine_miko",
     "title": "丛雨 · 金铃响在扫帚之后",
     "category": "神社值日",
-    "description": "早晨的石阶上落了一层叶子。丛雨把宽袖往手肘收了收，握着竹帚从上往下扫。绯袴随步子展开一线，红绳上的金铃轻响。最后一片叶子赶在日光照到台阶前滑进了簸箕。",
+    "description": "清晨的石阶铺满薄霜与枯叶，她停坐在石阶中段侧身挥动竹帚清扫落叶，抬眼望向风中轻晃的檐下金铃。",
     "location": "神乐殿旁的清晨石阶",
-    "action": "握竹帚顺石阶清扫落叶",
+    "action": "侧坐在石阶旁的手扶石栏边，双手顺着石阶清扫落叶，目光随风声偏向檐下金铃",
     "timeOfDay": "清晨",
-    "lighting": "从鸟居后斜射过来的朝阳逐级照亮石面",
-    "camera": "石阶下方略侧的全身远景",
-    "mood": "安稳尽责",
+    "lighting": "清冷晨光从树梢斜落石面，金铃边缘泛出明亮暖辉",
+    "camera": "自下而上的斜侧广角拍摄，凸显石阶纵深与檐角比例",
+    "mood": "清幽庄严、晨意微凉、宁静悠远",
     "sceneTags": [
       "miko",
       "kimono",
@@ -34,35 +34,82 @@
       "sunlight",
       "full_body"
     ],
-    "promptProse": "Murasame sweeps leaves down the stone steps before the shrine opens. The wide white kimono sleeves are gathered back from the broom handle, red hakama pleats part as she moves, and the little gold bells at her waist jingle on their cords. The last leaf slides into the dustpan before the stair catches the sun.",
-    "animaCaption": "Her lacquered geta stop above the dustpan as the broom nudges the last leaf off the step.",
+    "promptProse": "She pauses seated sideways on a broad moss-edged stone step, resting both hands along a slender bamboo broom while turning her gaze upward away from the viewer toward a swaying brass bell under the eaves. Golden ginkgo leaves gather in a neat swept arc beside a carved stone lantern and a weathered cedar broom bucket. Damp grit, pine needles, and fallen cedar twigs cling inside the shallow crevices along the stone risers. A vermilion wooden balustrade climbs the left side, ancient cedar trunks rise on the right slope, and the shadowed kagura hall facade anchors the upper background. Crisp early sunlight rims the swaying bell against cool blue shadow as drifting leaves tumble down the steps, captured in a low-angle three-quarter wide shot with depth of field.",
+    "animaCaption": "She sits sideways on a broad stone shrine step, holding a bamboo broom while glancing upward and away toward a swaying brass bell. Swept yellow ginkgo leaves curl near a moss-grown stone lantern and a wooden dust bucket. Damp grit, pine needles, and small twigs collect in the weathered cracks along the stone edges. A vermilion wooden railing climbs the left side, tall cedars frame the right, and the timber hall rises softly behind. Cool morning shadow contrasts with warm rim light on the bell as loose leaves drift downward, framed in a low-angle wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "miko",
-      "kimono",
-      "hakama",
-      "tabi",
-      "geta",
-      "standing",
-      "holding",
-      "broom",
-      "stairs",
-      "shrine",
-      "autumn leaves",
-      "morning",
-      "sunlight",
-      "full body"
+      "sitting on stone steps",
+      "looking up",
+      "looking away",
+      "bamboo broom",
+      "brass shrine bell",
+      "stone staircase",
+      "ginkgo leaves",
+      "stone lantern",
+      "wooden bucket",
+      "moss-covered stone",
+      "pine needles",
+      "cedar twigs",
+      "vermilion railing",
+      "ancient cedar trees",
+      "kagura hall eaves",
+      "morning mist",
+      "cool blue shadows",
+      "warm rim light",
+      "early sunrise",
+      "drifting leaves",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "candid framing",
+      "weathered granite",
+      "shrine courtyard",
+      "quiet dawn",
+      "atmospheric depth"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.36,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "slender bamboo broom sweeping golden ginkgo leaves",
+        "bbox": [
+          0.56,
+          0.24,
+          0.88,
+          0.44
+        ]
+      },
+      {
+        "caption": "moss-grown stone lantern beside the steps",
+        "bbox": [
+          0.34,
+          0.72,
+          0.76,
+          0.9
+        ]
+      },
+      {
+        "caption": "hanging brass bell beneath the wooden eaves",
+        "bbox": [
+          0.1,
+          0.14,
+          0.28,
+          0.28
+        ]
+      }
     ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_winter_street",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 339,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
     "id": "yukinoshita_yukino_winter_street",
-    "title": "雪之下雪乃 · 冬季街头",
+    "title": "雪之下雪乃 · 冬日飘雪街角热饮贩卖机旁",
     "category": "现代日常",
     "characterId": "yukinoshita_yukino",
-    "description": "冬日黄昏的寒风穿过街道，雪乃将格子围巾向上拉住，遮好口鼻。她穿着海军蓝牛角扣大衣，侧头望向落后半步的同行者，蓝色眼眸里透出克制的关切。路灯已亮，细雪落在围巾边缘。",
-    "location": "飘雪的冬夜街道",
-    "action": "一手拉住格子围巾遮好口鼻，另一手放大衣口袋，侧头关切地看同行者",
+    "description": "冬日黄昏细雪纷飞在安静的都市街道转角，雪之下雪乃侧身倚靠在散发暖光的饮料自动贩卖机旁，微微低头单手轻握温热的红茶罐贴近指尖，另一手轻理被雪花沾湿的发丝，呼出淡淡白雾。贩卖机取物口旁小护栏上搁着书店牛皮纸袋与一把收拢的透明塑料伞，地面薄雪覆盖的砖面上映出贩卖机柔和暖光，左侧冷蓝暮色街道上行人稀疏、雪花飘落，右侧暖黄路灯照亮挂着雪花的铁艺护栏与书店招牌。",
+    "location": "冬日黄昏飘雪都市街角自动贩卖机旁",
+    "action": "侧身倚靠发光饮料自动贩卖机旁，低头轻握温热红茶罐取暖并呼出淡淡白雾",
     "timeOfDay": "冬日黄昏",
-    "lighting": "暖色路灯照雪",
-    "camera": "cowboy shot, wrapping scarf in falling snow",
-    "mood": "清冷温柔",
+    "lighting": "自动贩卖机与暖黄街灯近光映衬冷蓝飘雪黄昏",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
+    "mood": "清冷静谧中透着一丝温热的冬日傍晚",
     "sceneTags": [
       "winter_street",
       "dusk",
@@ -29,31 +29,70 @@
       "streetlamp_light",
       "medium_shot"
     ],
-    "promptProse": "Yukino lifts her plaid scarf over her mouth and nose, her other hand tucked into her coat pocket. She turns a concerned glance toward the viewer as small snowflakes gather in the warm streetlight.",
+    "promptProse": "She leans lightly with one shoulder against the side of a glowing roadside beverage vending machine as evening snow falls, looking down quietly while warming her fingers around a hot metal can of milk tea with faint white breath misting in the air. Resting beside her against the low steel guardrail are a crisp brown bookstore paper bag and a furled clear vinyl umbrella beaded with melting flakes. Light snow dusts the dark sidewalk pavers and catches stray reflections from the lit coin slot and vending display. Quiet twilight traffic lights and softly blurred winter pedestrians recede down the cold blue avenue to the left, while an amber streetlamp illuminates snow-flocked iron railings and a small neighborhood bookstore sign on the right. Warm vending-machine light contrasts gently with the drifting snowflakes and deep winter dusk; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "standing",
-      "street",
-      "scarf over mouth",
-      "adjusting scarf",
-      "hand in pocket",
-      "concerned",
-      "looking at viewer",
+      "leaning",
+      "looking down",
+      "holding drink can",
+      "hot drink",
+      "breath vapor",
+      "vending machine",
+      "glowing machine",
+      "paper bag",
+      "clear umbrella",
+      "guardrail",
+      "sidewalk",
       "falling snow",
+      "snowflakes",
+      "streetlamp",
+      "bookstore sign",
+      "city street",
       "winter",
+      "outdoors",
       "dusk",
-      "streetlight",
-      "warm lighting",
-      "cowboy shot",
-      "three-quarter view"
+      "twilight",
+      "warm and cool contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "snow_dress",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "On a snowy street at dusk, she pulls her tartan scarf over her mouth with one hand and tucks the other into her coat pocket. Warm streetlight catches drifting flakes as she turns a concerned glance back."
+    "animaCaption": "Leaning one shoulder beside a glowing street beverage vending machine as snow falls at dusk, she looks down calmly while warming her hands around a hot can of milk tea with faint breath vapor. A crisp bookstore paper bag and a furled clear plastic umbrella lean against the low guardrail above snow-dusted sidewalk pavers. Softly blurred winter twilight streets and distant traffic lights recede to the left while an amber streetlamp glows over a bookstore sign on the right. Warm machine illumination contrasts delicately with falling snowflakes and cold blue evening air, shot from a slightly elevated three-quarter candid wide angle.",
+    "mossCharacterBox": [
+      0.08,
+      0.46,
+      0.97,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Brightly lit roadside beverage vending machine dusted with fresh snow along its top edge.",
+        "bbox": [
+          0.06,
+          0.04,
+          0.94,
+          0.42
+        ]
+      },
+      {
+        "caption": "Brown bookstore paper bag and furled clear vinyl umbrella leaning beside a snow-frosted street guardrail.",
+        "bbox": [
+          0.58,
+          0.72,
+          0.98,
+          0.96
+        ]
+      }
+    ]
   }
 }

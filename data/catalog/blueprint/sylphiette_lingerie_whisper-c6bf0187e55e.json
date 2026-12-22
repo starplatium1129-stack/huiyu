@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3252,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:32:54.561858100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "sylphiette_lingerie_whisper",
     "characterId": "sylphiette",
-    "title": "希露菲叶特 · 阿斯拉新居的林间温语",
+    "title": "林间新居 · 午后微风中的浅绿窗帘",
     "category": "私密内衣",
-    "action": "坐在床头整理着浅绿色的窗帘，双手收在胸前，白发（已渐转白）短发下精灵尖耳微微抖动，红着脸转头看向鲁迪，眼眸盈满了小鸟依人般的柔顺与幸福。",
-    "location": "夏隆王国阿斯拉风格新婚洋房卧室，木质窗外是葱茏林木与清澈溪流",
+    "action": "坐在床头轻扶浅绿色窗帘，侧首望向窗外微风拂过的林木与溪流",
+    "location": "木质新婚洋房卧室，窗外为葱茏林木与清澈溪流",
     "timeOfDay": "微风轻拂的静谧午后",
-    "lighting": "透过树影斑驳的下午阳光在木质地板与少女白皙颈项上洒下跳动的碎金光点",
-    "camera": "front view, medium shot",
-    "mood": "新婚初期的甜蜜娇羞，青梅竹马终成眷属的极致幸福与温顺依赖",
+    "lighting": "柔和午后阳光透过嫩绿叶隙洒进温暖木质房间",
+    "camera": "略高机位斜侧广角构图，温柔治愈景深",
+    "mood": "柔顺幸福、宛如林间童话般的静谧午后",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "夏隆王国阿斯拉风格新婚洋房卧室，木质窗外是葱茏林木与清澈溪流。坐在床头整理着浅绿色的窗帘，双手收在胸前，白发（已渐转白）短发下精灵尖耳微微抖动，红着脸转头看向鲁迪，眼眸盈满了小鸟依人般的柔顺与幸福。 她微微抬眸轻语——“鲁迪……新家的床很舒服哦。今晚……我也换上了新买的睡衣……你会喜欢吗？”",
+    "description": "微风轻拂的静谧午后，欧风木质新居卧室内，她安静坐在床头轻拢被风吹起的浅绿窗帘，精灵尖耳微微轻颤，眼神温柔望向窗外葱茏溪林。",
     "outfitId": "asura_clover_slip",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -42,22 +42,38 @@
     ],
     "promptTokens": [
       "sitting",
-      "on bed",
-      "hands on chest",
-      "gentle smile",
-      "blush",
-      "looking at viewer",
-      "wooden window",
-      "curtains",
-      "forest",
-      "afternoon",
-      "sunlight",
-      "front view",
-      "medium shot"
+      "holding curtain",
+      "looking out window",
+      "off-camera gaze",
+      "elf ears",
+      "cottage bedroom",
+      "timber bed",
+      "pale green curtain",
+      "round nightstand",
+      "ceramic teapot",
+      "wildflowers jar",
+      "folded linen cloth",
+      "wooden comb",
+      "wool throw",
+      "open storybook",
+      "ribbon bookmarks",
+      "botanical sketches",
+      "plaster wall",
+      "casement window",
+      "emerald forest",
+      "clear brook",
+      "pollen motes",
+      "warm afternoon light",
+      "mossy shadows",
+      "gentle breeze",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "In the peaceful timber bedroom of a forest cottage bathed in warm afternoon sunlight, Sylphiette sits on the bed beside pale-green curtains and turns toward the viewer with affectionate, blushing warmth.",
-    "animaCaption": "Seated on the sunlit bed beside the open wooden window overlooking green forest trees, she folds her hands gently to her chest with a warm newlywed blush in a sheer pale-mint chiffon camisole slip edged with white clover lace.",
+    "promptProse": "She sits calmly at the head of a cozy timber bed in a sunlit cottage bedroom, lifting a pale green curtain while looking out toward the breezy forest and brook. On the round wooden nightstand sit a painted ceramic teapot, a glass jar holding freshly picked wildflowers, and a neatly folded linen cloth resting beside a small wooden comb. Warm sunlight highlights floating pollen motes, a knitted wool throw drapes softly over the foot rail, and two tiny ribbon bookmarks peek out of an open storybook. Left, botanical sketches line the plaster wall; right, open casement windows frame emerald forest views. Soft golden daylight balances cool mossy green shadows as thin curtains ripple gracefully in a slightly elevated candid wide shot with soft focus.",
+    "animaCaption": "She sits at the head of a cozy timber cottage bed during a breezy afternoon, holding a pale green curtain while looking out toward the sunlit forest. A ceramic teapot, a jar of wildflowers, and a folded linen cloth beside a wooden comb rest on the round nightstand. Pollen glows in sunbeams, a wool throw drapes along the foot rail, and bookmarks peek from an open storybook. Botanical sketches hang on the left plaster wall, while open casement windows frame lush green trees on the right. Soft daylight meets cool green shadows in a slightly elevated candid wide shot.",
     "nsfwTokens": [
       "green camisole",
       "chiffon dress",
@@ -68,6 +84,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a delicate pale-mint sheer double-chiffon camisole slip with thin double straps, white clover lace applique at the bust, and a scalloped short hem.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.87,
+      0.69
+    ],
+    "mossObjects": [
+      {
+        "caption": "round wooden nightstand with ceramic teapot, wildflowers jar, and wooden comb",
+        "bbox": [
+          0.54,
+          0.05,
+          0.85,
+          0.25
+        ]
+      },
+      {
+        "caption": "tall open wooden casement window revealing lush emerald forest foliage and breeze",
+        "bbox": [
+          0.06,
+          0.72,
+          0.56,
+          0.96
+        ]
+      },
+      {
+        "caption": "framed botanical sketches on the plaster wall",
+        "bbox": [
+          0.08,
+          0.06,
+          0.38,
+          0.24
+        ]
+      }
+    ]
   }
 }

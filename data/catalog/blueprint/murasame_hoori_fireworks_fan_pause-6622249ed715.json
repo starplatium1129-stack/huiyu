@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "murasame_hoori_fireworks_fan_pause",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1163,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:48:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "characterId": "murasame",
     "outfitId": "summer_yukata",
@@ -13,31 +13,43 @@
     "category": "和风日常",
     "location": "穗织河畔祭典步道",
     "timeOfDay": "夜晚",
-    "mood": "期待雀跃",
-    "description": "穗织河畔的祭典灯笼次第亮起，丛雨穿着金鱼与水纹图案的棉浴衣，绯红腰带在背后结成蝴蝶结。她一手拿团扇轻轻扇风，另一手扶着河边栏杆，抬头等着第一朵烟花——「快看那边！马上就要开始了，可别错过呀！」",
-    "action": "站在河畔栏杆边，一手拿团扇扇风，另一手扶栏，抬头看花火",
-    "promptProse": "Framed in a lively three-quarter medium shot beside the lantern-lined riverside railing during a summer festival night, Murasame stands resting one hand on the rail while lifting a paper uchiwa fan in the other, gazing eagerly upward as the first fireworks bloom above the water. Warm golden festival lanterns illuminate her face and sleeves against the glowing night river.",
+    "mood": "夏夜期待、微风徐来、静谧温暖",
+    "description": "夜风拂过穗织河畔的祭典木栏，她斜倚在栏杆上轻摇竹骨团扇，抬头望向即将亮起花火的河面夜空。",
+    "action": "斜倚在河畔木栏上，一手摇动竹骨团扇，另一手轻按栏杆，抬头望向远方夜空",
+    "promptProse": "She leans sideways against the weathered timber railing along the festival walkway, tilting her gaze upward away from the viewer toward the dark sky while resting one hand on a round bamboo fan. Beside her elbow sit a paper lantern glowing amber and a ceramic cup of chilled barley tea on the wide rail ledge. A folded paper schedule, a stray wooden charm, and scattered blossom petals gather along the damp plank edge near her feet. Red festival lanterns string across the left walkway, stone riverbanks slope down toward black water on the right, and distant cedar hills frame the night horizon. Warm lantern glow contrasts sharply against cool indigo sky as evening breezes stir hanging tassels, captured in a slightly low-angle three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "riverside",
-      "wooden railing",
-      "standing",
-      "holding uchiwa",
-      "hand on railing",
+      "leaning against railing",
       "looking up",
-      "excited smile",
-      "festival",
-      "night",
-      "fireworks in sky",
-      "hanging lanterns",
-      "warm lantern glow",
-      "river reflections",
-      "medium shot",
+      "looking away",
+      "round bamboo fan",
+      "paper lantern",
+      "festival walkway",
+      "wooden railing",
+      "ceramic cup",
+      "folded paper schedule",
+      "wooden charm",
+      "blossom petals",
+      "river water",
+      "cedar hills",
+      "night sky",
+      "amber glow",
+      "indigo dusk",
+      "warm and cool contrast",
+      "evening breeze",
+      "hanging tassels",
+      "weathered timber",
+      "stone riverbank",
+      "rippling reflections",
+      "low-angle wide shot",
       "three-quarter view",
-      "depth of field"
+      "depth of field",
+      "candid framing",
+      "summer festival night",
+      "atmospheric lighting"
     ],
-    "camera": "medium shot, paper fan and resting hand visible against the river",
-    "lighting": "河畔祭典灯笼暖光与远处花火",
-    "recommendedSize": "1152x1536",
+    "camera": "微低角度斜侧广角拍摄，景深层次分明，前景栏杆与灯笼自然虚化，宽画幅",
+    "lighting": "暖红纸灯笼映亮栏杆与木纹，远处河面反射幽蓝夜色与初绽金辉",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -61,6 +73,41 @@
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "In a three-quarter medium shot by the riverside festival railing, she stands with one hand on the rail and a paper fan in the other, looking up excitedly at night fireworks under warm lantern light."
+    "animaCaption": "She leans casually against a riverfront timber railing, gazing upward toward the night sky while gently holding a round bamboo fan. A glowing paper lantern and a small ceramic teacup rest close beside her on the wooden ledge. Scattered petals, a folded festival leaflet, and a wooden charm lie along the weathered railing planks. Hanging red lanterns line the left promenade, dark river water ripples on the right, and forested hills rise in the background. Warm amber light meets deep indigo dusk as breeze lifts the lantern cords, framed in a candid low-angle wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing red paper lantern hanging beside the walkway",
+        "bbox": [
+          0.12,
+          0.08,
+          0.42,
+          0.25
+        ]
+      },
+      {
+        "caption": "round bamboo fan held near the railing",
+        "bbox": [
+          0.42,
+          0.52,
+          0.62,
+          0.68
+        ]
+      },
+      {
+        "caption": "ceramic cup resting on the wooden rail ledge",
+        "bbox": [
+          0.54,
+          0.24,
+          0.66,
+          0.33
+        ]
+      }
+    ]
   }
 }

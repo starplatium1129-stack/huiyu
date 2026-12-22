@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3425,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:31:57.988721700+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "iino_miko_lingerie_whisper",
     "characterId": "iino_miko",
-    "title": "伊井野弥子 · 戴耳机听助眠自然音的蜷缩",
+    "title": "伊井野弥子 · 耳机与助眠自然音的蜷缩",
     "category": "私密内衣",
-    "action": "蜷缩在床角，戴着大包耳耳机听着海浪助眠ASMR，手里紧紧抱着用泰迪熊改造的治愈抱枕",
-    "location": "秀知院伊井野公寓卧室单人床角落床单上",
+    "action": "安静蜷缩在床角软被间，戴着大包耳耳机紧紧怀抱小熊抱枕，双眸轻阖面露安心神态",
+    "location": "秀知院公寓卧室单人床角落床单上",
     "timeOfDay": "睡前",
-    "lighting": "床头小夜灯泛着极微弱的暖橙光芒，在规整纯白的双层棉布保守长睡衣上晕开安谧的光影",
-    "camera": "from above, medium close-up",
-    "mood": "脆弱纤柔、神经紧绷后的舒缓、让人想要呵护的小动物感",
+    "lighting": "床角小夜灯泛出柔和暖橘微光，房间其余处沉入静谧青蓝夜影",
+    "camera": "略高斜侧广角抓拍，利用床角墙面与暖色夜灯营造包裹感与安全感",
+    "mood": "治愈、安心、安静柔软",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "秀知院学生会执纪一整天后的寂静夜晚。严苛恪守校规的伊井野弥子，换上了一件扣子严整地扣到最顶端的规整纯白双层棉布长睡衣。她把自己像只小兔子一样缩在床角最深处的枕头堆里，头上戴着巨大的隔音耳机，里面正播放着大自然海浪与细雨的ASMR白噪音。怀里死死搂着那只破旧的小熊玩偶，睫毛在灯光下轻颤。察觉到有人走近，她怯生生地摘下半边耳机，警惕而又带着依赖——「……石上？不对……是你啊。抱歉……只有听着这个，脑子里的杂音才能停下来……可以坐在旁边，陪我一会儿吗？」",
+    "description": "深夜的公寓单人床角落，她戴着大包耳耳机紧紧抱着毛绒小熊抱枕，闭眼蜷缩在被窝里享受海浪声。",
     "outfitId": "white_pintuck_nightdress",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,23 +37,39 @@
       "vulnerable_innocence"
     ],
     "promptTokens": [
-      "curled up",
-      "on bed",
-      "headphones",
-      "holding stuffed toy",
-      "teddy bear",
-      "shy",
-      "looking at viewer",
-      "bedroom",
-      "pillows",
-      "nightlight",
-      "warm lighting",
-      "from above",
-      "medium close-up"
+      "curling on bed",
+      "hugging plush bear",
+      "over-ear headphones fitted",
+      "eyes closed",
+      "looking away",
+      "over-ear headphones",
+      "teddy bear pillow",
+      "single bed",
+      "knitted blanket",
+      "pastel cushions",
+      "globe nightlight",
+      "coiled audio cable",
+      "music player",
+      "study notebooks",
+      "bedside tray",
+      "sheer night curtains",
+      "wooden study desk",
+      "cream wallpaper",
+      "apartment bedroom",
+      "warm amber nightlight",
+      "cool indigo shadows",
+      "cozy nook",
+      "still air",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "soothing peaceful mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Viewed from slightly above in the quiet corner of her darkened bedroom, Miko tucks herself among soft pillows with oversized headphones over her ears and a cherished teddy bear hugged close. A soft amber bedside nightlight gently traces her guarded yet trusting gaze.",
-    "animaCaption": "Curled deep among the pillows in the corner of her bed wearing oversized headphones and clutching a worn teddy bear to her chest, she wears a modest buttoned white pintuck cotton nightdress and peeks up shyly in the dim amber nightlight.",
+    "promptProse": "She curls up peacefully in the corner of a cozy single bed, with large over-ear studio headphones fitted softly over her ears while hugging a plush teddy bear pillow tightly with eyes closed and face turned away toward the quiet wall. Soft knitted throw blankets, clustered pastel cushions, and a tiny warm globe nightlight enclose the comforting sleeping nook. A coiled headphone cable, a glowing music player screen, and a stack of neatly aligned study notebooks clutter the small bedside tray. Sheer night curtains drift silently on the left beside city shadows, a slim wooden study desk rises on the right, and soft cream wallpaper borders the back corner. Warm amber nightlight contrasts delicately with cool indigo room shadows as fine dust hangs motionless in the air, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She curls in the corner of a single bed with large headphones over her ears, hugging a plush bear pillow closely with her face turned away peacefully. Knitted throw blankets, soft cushions, and a tiny globe nightlight create a cozy nook. A coiled audio cable, a lit music player, and tidy notebooks clutter the bedside tray. Night curtains fall quietly on the left, a wooden desk stands right, and cream walls frame the back. Gentle amber light contrasts with cool indigo shadows in calm stillness, captured in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [
       "white nightgown",
       "long sleeves",
@@ -63,6 +79,41 @@
       "pajamas"
     ],
     "nsfwProse": "She wears a prim, double-layered white cotton nightdress with delicate chest pintucks, frilled cuffs, and a modest high collar buttoned neatly to her throat.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.87,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "bedside tray with globe nightlight and neat notebooks",
+        "bbox": [
+          0.46,
+          0.72,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "sheer night curtain hanging beside dark window",
+        "bbox": [
+          0.06,
+          0.03,
+          0.78,
+          0.25
+        ]
+      },
+      {
+        "caption": "folded knitted blanket resting near bed edge",
+        "bbox": [
+          0.66,
+          0.14,
+          0.92,
+          0.36
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_city_night",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 44,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "sakurajima_mai_city_night",
-    "title": "樱岛麻衣 · 湘南街角·大衣与私服漫步",
+    "title": "樱岛麻衣 · 湘南街角·夜幕钟楼广场",
     "category": "现代都市",
     "characterId": "sakurajima_mai",
-    "description": "璀璨灯火映亮了繁华都市的钟楼广场，站在巨大时钟前的国民女演员拉低了帽檐，在璀璨夜色次回眸浅笑。她向你伸出一只手，眼里盛满了温柔的星光——「趁着没有被狗仔和粉丝认出来，今天最后的约会时间……可要抓紧牵好我的手哦。」",
-    "location": "城市钟楼广场",
-    "action": "站在钟楼前，一手轻压贝雷帽檐，另一手伸向同行者",
+    "description": "夜色下的城市钟楼广场灯光璀璨，她斜倚在铸铁栏杆旁，侧目望向车流光带与温暖橱窗。",
+    "location": "城市钟楼广场街角",
+    "action": "侧身倚靠在石质护栏边缘，一手轻搭冰凉扶手，另一手轻触掌中的热饮纸杯，转头望向广场另一端",
     "timeOfDay": "夜晚",
-    "lighting": "街边复古路灯暖光与商店橱窗霓虹交相辉映，散景光斑梦幻",
-    "camera": "cowboy shot, shallow depth of field",
-    "mood": "浪漫私密",
+    "lighting": "复古街灯洒下暖金色光晕，与夜空中冷蓝霓虹和湿润石板反光交错",
+    "camera": "微仰角三分之二侧面宽幅构图，钟楼塔身在后方高耸",
+    "mood": "成熟、从容、流淌着都市夜色浪漫的松弛感",
     "sceneTags": [
       "clock_tower_square",
       "standing",
@@ -30,23 +30,79 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "She holds her beret with one hand, offering the other to the off-frame viewer beneath the clock tower; warm streetlights catch her backward smile while shop-window neon forms soft bokeh in the shallow background.",
+    "promptProse": "She leans casually against a dark iron railing bordering the quiet stone plaza, fingertips cradling a warm takeaway paper cup while she gazes off to the side toward passing headlight trails. Beside her sit a small canvas shopping bag resting on the stone curb, a folded umbrella hooked over the post, and scattered golden ginkgo leaves hugging the base. Urban details include a weathered brass plaque bolted to the wall, glowing cafe chalkboard menus across the walk, and tiny rainwater reflections glistening near her feet. On the left, a towering illuminated clock tower rises above dark evergreens, while on the right warmly lit storefront windows cast amber bands over damp cobblestones. Golden streetlamp glow balances cool slate night shadows as autumn breeze drifts leaves slowly past, captured in a slightly low three-quarter candid wide shot with soft bokeh depth of field.",
     "promptTokens": [
-      "reaching out",
-      "clock tower",
+      "city plaza",
       "night",
-      "cowboy shot",
-      "standing",
-      "hand on hat brim",
-      "small smile",
-      "streetlight",
-      "depth of field"
+      "clock tower",
+      "leaning on railing",
+      "looking away",
+      "looking to the side",
+      "iron railing",
+      "paper cup",
+      "shopping bag",
+      "folded umbrella",
+      "ginkgo leaves",
+      "stone curb",
+      "brass plaque",
+      "cafe chalkboard",
+      "damp cobblestones",
+      "puddle reflections",
+      "storefront windows",
+      "headlight trails",
+      "streetlamps",
+      "amber glow",
+      "cool night sky",
+      "blue neon",
+      "bokeh lights",
+      "autumn breeze",
+      "slightly low angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "readable signs"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "sfw_clock_square_coat",
-    "animaCaption": "One hand holds her beret while the other reaches toward the off-frame viewer."
+    "animaCaption": "She leans against a dark iron plaza railing, cradling a warm paper cup while looking away toward passing city lights. A canvas shopping bag, folded umbrella, and fallen ginkgo leaves rest along the stone curb. A brass plaque, distant cafe board, and glistening puddles appear near her feet. An illuminated clock tower rises on the left while warm storefront windows glow across damp cobblestones on the right. Amber streetlamps contrast cool night shadows with soft bokeh in a slightly low candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "small canvas shopping bag resting on stone plaza curb",
+        "bbox": [
+          0.64,
+          0.14,
+          0.84,
+          0.32
+        ]
+      },
+      {
+        "caption": "folded umbrella hooked over dark iron railing",
+        "bbox": [
+          0.54,
+          0.68,
+          0.82,
+          0.84
+        ]
+      },
+      {
+        "caption": "illuminated clock tower rising against night sky",
+        "bbox": [
+          0.06,
+          0.04,
+          0.38,
+          0.24
+        ]
+      }
+    ]
   }
 }

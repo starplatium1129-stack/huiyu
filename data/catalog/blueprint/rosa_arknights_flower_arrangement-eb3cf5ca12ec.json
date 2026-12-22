@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "rosa_arknights_flower_arrangement",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2955,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "rosa_arknights_flower_arrangement",
     "characterId": "rosa_arknights",
     "outfitId": "flower_collar",
     "title": "早露 · 桌上的白花",
     "category": "泰拉日常",
-    "description": "白花刚插进瓶里，枝条便朝一边散开。早露旋转花瓶，找到一个大家都能看见的位置。",
-    "location": "餐厅",
-    "action": "把白花放进花瓶",
+    "description": "上午清亮优雅的餐厅内，晨光透过长窗轻抚洁白桌布，她端坐在木椅边缘，指尖温柔托起一枝带露白花缓缓放入透明玻璃花瓶中。",
+    "location": "明亮典雅的古典餐厅，长木餐桌、白桌布与清澈晨光",
+    "action": "端坐在餐桌木椅边缘，一手轻扶透明玻璃花瓶瓶颈，一手将新鲜白花缓缓插入瓶中并垂眸端详",
     "timeOfDay": "上午",
-    "lighting": "餐桌侧光",
-    "camera": "中景，花瓶和桌面同框",
-    "mood": "舒心",
+    "lighting": "清透上午日光从侧窗洒入，打亮透明花瓶折射与洁白花瓣肌理",
+    "camera": "略高的侧前方广角构图，突出桌面精致留白与光影通透感",
+    "mood": "恬静、优雅、充满晨间清新气息",
     "sceneTags": [
       "arranging flowers",
       "white flowers",
@@ -26,28 +26,80 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "Inside a bright, airy workshop, Rosa delicately arranges a variety of fresh winter flowers—white lilies, holly, and blue-tinted seasonal blooms—into a crystalline glass vase. Sunbeams stream through a large window, creating sparkling refractions on the vase, while scattered green stems, floral shears, and ribbons litter the wooden workbench, bathed in crisp, clean morning light.",
-    "animaCaption": "Standing at the wooden flower workshop bench, she gently sets fresh white lilies and winter blooms into a clear glass vase with calm artistic focus. Crisp morning sunbeams refract brightly through the vase onto shears and ribbons.",
+    "promptProse": "She sits poised on a carved wooden dining chair beside the crisp linen-draped table, looking down thoughtfully as she guides a fresh stem of dew-kissed white blossoms into a tall clear glass vase. Resting beside the vase sit small silver floral shears, a folded cream napkin, and two spare leafy stems lying cleanly on a porcelain tray. Morning details enliven the room: water droplets clinging to glass, sunlit caustics shimmering across white cloth, and a fallen petal near the edge. Along the left wall, cream wainscot paneling supports a framed botanical watercolor, while the right opens through tall paned windows toward sunlit garden bushes gently stirring in the breeze. Crisp natural morning sunlight illuminates luminous white petals and sparkling glass refractions, captured in a slightly elevated three-quarter wide shot with clean depth of field.",
+    "animaCaption": "She sits on a carved dining chair at the linen table, looking down while placing a stem of white blossoms into a tall glass vase. Silver floral shears, a cream napkin, and spare stems on a porcelain tray sit nearby. Water droplets, sparkling glass caustics, and a fallen petal detail the cloth. A botanical watercolor hangs on the left while tall panes show sunlit garden bushes on the right. Crisp morning sunlight lights white petals in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "flower workshop",
-      "flower arrangement",
-      "glass vase",
-      "winter flowers",
-      "floral shears and ribbons",
-      "wooden workbench",
-      "sparkling sunbeam refractions",
-      "crisp morning light",
-      "artistic focused expression",
-      "medium shot"
+      "sitting on chair",
+      "looking down",
+      "off-camera gaze",
+      "arranging flowers",
+      "tall glass vase",
+      "white floral blossoms",
+      "silver floral shears",
+      "folded cream napkin",
+      "porcelain tray",
+      "spare green stems",
+      "linen tablecloth",
+      "carved dining chair",
+      "water droplets",
+      "glass caustics",
+      "fallen white petal",
+      "cream wainscoting",
+      "botanical watercolor",
+      "tall paned windows",
+      "sunlit garden bushes",
+      "crisp morning sunlight",
+      "luminous white petals",
+      "sparkling glass refraction",
+      "refined dining interior",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "serene morning mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall glass vase filled with white blossoms on tray",
+        "bbox": [
+          0.46,
+          0.56,
+          0.86,
+          0.86
+        ]
+      },
+      {
+        "caption": "framed botanical watercolor on cream paneled wall",
+        "bbox": [
+          0.16,
+          0.04,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "tall paned windows overlooking sunlit garden bushes",
+        "bbox": [
+          0.1,
+          0.64,
+          0.52,
+          0.96
+        ]
+      }
+    ]
   }
 }

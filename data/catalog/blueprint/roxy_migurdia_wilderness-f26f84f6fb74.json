@@ -1,37 +1,58 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_wilderness",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 454,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "握法杖独行于荒野",
-    "camera": "wide shot",
+    "action": "屈膝坐在粗糙的扁平岩石上，双手交叠握住斜靠肩旁的木质法杖，望向远方渐沉的橙红地平线",
+    "camera": "斜后侧宽幅远景构图，人物与苍茫地平线形成尺度对比",
     "category": "奇幻",
     "characterId": "roxy_migurdia",
-    "description": "魔大陆荒野上，洛琪希紧握着比自己还高的魔杖，蓝色魔女帽与裙摆被风扬起，白色衬衫的褶边映着落日。她擦去脸颊上的尘土，坚定地望向地平线——「这片土地虽然严酷，但只要手中还有魔杖和对前方的向往，就没有克服不了的迷宫。」",
+    "description": "黄昏暮色笼罩广袤荒野，她暂歇于风化岩块之上，扶着长杖静望落日余晖下的峡谷小径。",
     "id": "roxy_migurdia_wilderness",
-    "lighting": "金色夕照",
-    "location": "异世界荒野",
-    "mood": "坚韧孤旅",
+    "lighting": "低角度夕阳将荒草与岩面染成琥珀金色，背光面沉入冷紫暮影",
+    "location": "异世界荒野高地岩坡",
+    "mood": "辽阔、孤独、蕴含旅途韧性的黄昏意境",
     "negativeTokens": [
       "travel robe",
       "long ears"
     ],
     "outfitId": "witch_outfit",
-    "promptProse": "Roxy plants her staff, taller than herself, in the plain and watches the horizon; golden-hour light casts long shadows over the grass while wind lifts her hat and skirt hem.",
+    "promptProse": "She sits perched on a flat windswept boulder along an unpaved highland ridge, both hands loosely gripping a weathered wooden staff while she looks out across the vast dusk valley. Close beside her sit a brass oil lantern resting unlit on gravel, a canteen strap coiled beside a smooth stone, and a folded linen cloth draped over a small canvas pack. Ground clutter includes sparse thorny scrub, chipped shale fragments, and faint dusty trails near her feet. On the left, jagged sandstone mesas catch the last crimson streaks, while on the right a narrow caravan track winds beneath darkening violet cloud banks. Burning amber sunset light carves sharp rim highlights against deep twilight shadows as dry wind whips loose grass stems, captured in a low-angle three-quarter candid wide shot with sweeping depth of field.",
     "promptTokens": [
-      "grassland",
-      "sunset",
+      "fantasy wilderness",
+      "highland ridge",
+      "boulder",
+      "perching",
+      "sitting",
+      "looking away",
+      "looking out",
+      "wooden staff",
+      "brass lantern",
+      "canvas pack",
+      "canteen",
+      "folded linen cloth",
+      "shale fragments",
+      "dry scrub",
+      "gravel",
+      "sandstone mesa",
+      "caravan track",
+      "sunset horizon",
+      "violet clouds",
+      "amber light",
+      "rim lighting",
+      "twilight shadows",
+      "windswept grass",
+      "dusty trail",
+      "low angle",
+      "three-quarter view",
       "wide shot",
-      "holding staff",
-      "standing",
-      "looking at horizon",
-      "wind",
-      "long shadows"
+      "candid",
+      "depth of field"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "wilderness",
       "travel",
@@ -44,6 +65,41 @@
     ],
     "timeOfDay": "黄昏",
     "title": "洛琪希 · 荒野旅行",
-    "animaCaption": "She plants the staff in the grass beside her and watches the horizon as wind lifts her hat and hem."
+    "animaCaption": "She perches on a flat windswept boulder, gripping a weathered wooden staff while looking out across a wide twilight valley. An unlit brass oil lantern, water canteen, and canvas pack with folded linen cloth rest beside her. Sparse scrub, shale chips, and dusty gravel surround her feet. Sandstone mesas glow red on the left while a winding caravan track disappears into violet clouds on the right. Low amber sunset light contrasts deep indigo shadows as wind bends dry grass in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.36,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "unlit brass oil lantern resting on dusty gravel",
+        "bbox": [
+          0.64,
+          0.66,
+          0.84,
+          0.8
+        ]
+      },
+      {
+        "caption": "canvas travel pack topped with folded linen cloth",
+        "bbox": [
+          0.6,
+          0.14,
+          0.82,
+          0.33
+        ]
+      },
+      {
+        "caption": "distant jagged sandstone mesas under sunset glow",
+        "bbox": [
+          0.18,
+          0.04,
+          0.44,
+          0.28
+        ]
+      }
+    ]
   }
 }

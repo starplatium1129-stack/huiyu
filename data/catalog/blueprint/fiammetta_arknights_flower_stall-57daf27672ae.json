@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "fiammetta_arknights_flower_stall",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2981,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-08T12:12:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "fiammetta_arknights_flower_stall",
     "characterId": "fiammetta_arknights",
     "outfitId": "flower_sand",
     "title": "菲亚梅塔 · 花摊前",
     "category": "泰拉日常",
-    "description": "她在花摊前选了很久，最后挑了颜色明亮的一束。店主问要写什么卡片，她想了想，只留下自己的名字。",
-    "location": "街头花摊",
-    "action": "挑选一束花",
+    "description": "白日街角花摊微风拂过，她俯蹲在阶梯式木花架前，低头认真挑选沾着露水的浅色花束，金属花桶泛着柔和光影。",
+    "location": "阳光遮棚下的街头花摊与阶梯花架",
+    "action": "半蹲在木质阶梯花架旁，指尖轻拨一束新鲜浅色花枝，低头对比花瓣色泽",
     "timeOfDay": "白日",
-    "lighting": "晴朗日光",
-    "camera": "bright three-quarter medium shot beside sunlit street flower stall framing bouquet and baskets",
-    "mood": "温和",
+    "lighting": "帆布遮棚滤出斑驳柔和日光，照亮水珠与花瓣纹理",
+    "camera": "微高斜角广角构图，突出缤纷花桶层次，宽画幅",
+    "mood": "鲜活、细致又带着明朗日光气息的街头日常",
     "sceneTags": [
       "standing",
       "holding bouquet",
@@ -25,34 +25,79 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "Framed in a bright three-quarter medium shot beside a lively street flower stall, Fiammetta stands holding a freshly wrapped bouquet of sunflowers and lavender, tilting the blooms gently to inspect them with a soft, focused gaze. Clear daytime sunlight brings out the vivid petals and rustic woven flower baskets behind her.",
-    "animaCaption": "In a bright three-quarter medium shot at a sunlit street flower stall, she stands holding a wrapped bouquet of sunflowers and lavender with a soft focused gaze beside colorful woven baskets.",
+    "promptProse": "She crouches beside a tiered wooden street flower stall, selecting a fresh bundle of pale blooms from a galvanized bucket while looking down at the crisp petals. Nearby sit brown wrapping paper rolls, steel floral shears, and a spool of natural jute twine resting on a narrow plank. Snipped green stems, damp puddle rings, and fallen petals speckle the pale cobblestone pavement near her feet. A striped canvas awning shades the left upper edge, sunlit terracotta storefronts line the right street, and distant pedestrians drift softly down the cobbled lane. Filtered daylight glints off water droplets while a gentle breeze sways overhead fronds in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She crouches beside a tiered wooden flower stall, lifting a pale bouquet from a metal bucket while looking down at the fresh petals. Brown wrapping paper, steel shears, and jute twine rest on a narrow plank nearby. Trimmed stems, damp rings, and fallen petals scatter across sunlit cobblestones. A striped awning shades the left, terracotta shops line the right, and a soft street recedes behind. Filtered daylight sparkles on water beads in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "street flower stall",
-      "woven baskets",
-      "colorful flowers",
-      "standing",
-      "holding bouquet",
-      "sunflowers",
-      "lavender",
-      "paper wrapping",
-      "looking at flowers",
-      "soft focused expression",
-      "sunny market street",
-      "daytime",
-      "bright sunlight",
-      "vibrant colors",
-      "medium shot",
+      "crouching",
+      "looking down",
+      "off-camera gaze",
+      "flower stall",
+      "galvanized bucket",
+      "pale blooms",
+      "wrapping paper",
+      "floral shears",
+      "jute twine",
+      "trimmed stems",
+      "fallen petals",
+      "cobblestone street",
+      "striped awning",
+      "terracotta facade",
+      "water droplets",
+      "tiered wooden rack",
+      "fresh greenery",
+      "street market",
+      "filtered daylight",
+      "soft shadows",
+      "gentle breeze",
+      "vibrant botanicals",
+      "slightly elevated view",
       "three-quarter view",
-      "depth of field"
+      "wide shot",
+      "depth of field",
+      "natural light"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.87,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "galvanized buckets filled with fresh flowers",
+        "bbox": [
+          0.46,
+          0.05,
+          0.86,
+          0.34
+        ]
+      },
+      {
+        "caption": "striped canvas market awning overhead",
+        "bbox": [
+          0.04,
+          0.04,
+          0.24,
+          0.62
+        ]
+      },
+      {
+        "caption": "sunlit cobbled street and shopfront",
+        "bbox": [
+          0.16,
+          0.7,
+          0.74,
+          0.96
+        ]
+      }
+    ]
   }
 }

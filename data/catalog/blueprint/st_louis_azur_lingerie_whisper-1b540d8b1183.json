@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "st_louis_azur_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3448,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:31:32.803642+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "st_louis_azur_lingerie_whisper",
     "characterId": "st_louis_azur",
-    "title": "圣路易斯 · 敞篷跑车后的微风私约",
+    "title": "海岸夜泊 · 敞篷跑车旁的港口星光",
     "category": "私密内衣",
-    "action": "背靠着跑车真皮座椅侧过身，一手搭在车门上，一手拨弄着浅蓝波浪长卷发，紫罗兰眼眸饱含深情与暗示，丰腴饱满的尤物身段在薄衫下一览无余。",
-    "location": "海滨沿海公路观景停车点，远处是繁星点点的港区夜景与平静浪潮",
+    "action": "斜倚在敞篷跑车真皮座椅上，一手搭着车门，视线侧望向远处港区夜景",
+    "location": "海滨沿海公路观景停车点，远处港区夜景与平静海浪",
     "timeOfDay": "午夜兜风后的私密停车时光",
-    "lighting": "车内氛围灯的淡紫冷光与远方港湾灯火在车窗镀膜上反射出朦胧的流光溢彩",
-    "camera": "eye level, medium close-up",
-    "mood": "绝对成熟诱人的都市佳人魅力，温柔从容又极具侵略性的成人罗曼史",
+    "lighting": "暖色路灯与仪表盘微光映照出夜海冷蓝背景",
+    "camera": "微高机位斜侧广角构图，城市夜景散景",
+    "mood": "慵懒优雅、微风拂面的私密夜游氛围",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",
-    "description": "海滨沿海公路观景停车点，远处是繁星点点的港区夜景与平静浪潮。背靠着跑车真皮座椅侧过身，一手搭在车门上，一手拨弄着浅蓝波浪长卷发，紫罗兰眼眸饱含深情与暗示，丰腴饱满的尤物身段在薄衫下一览无余。 她微微抬眸轻语——“指挥官，兜风结束了……但夜晚才刚刚开始呢。把车窗摇上去吧，接下来的时间……只属于我们两个人。”",
+    "description": "午夜安静的沿海公路观景停车点，她侧靠在敞篷跑车柔软的真皮座椅上，一手轻搭微凉车门边缘，目光望向远处繁星点点的港区灯火与浪潮。",
     "outfitId": "ice_blue_watered_silk_slip",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -36,24 +36,40 @@
       "eye_level"
     ],
     "promptTokens": [
-      "sitting",
-      "car interior",
+      "leaning",
+      "sitting sideways",
+      "looking away",
+      "off-camera gaze",
+      "convertible car",
       "leather seat",
-      "hand in hair",
-      "seductive smile",
-      "looking at viewer",
-      "car window",
-      "ocean",
-      "city lights",
-      "night",
-      "purple lighting",
-      "cool lighting",
-      "eye level",
-      "medium close-up"
+      "open car door",
+      "coastal overlook",
+      "center console",
+      "glass bottles",
+      "key pouch",
+      "sunglasses",
+      "navigation screen",
+      "dew droplets",
+      "polished fender",
+      "folded paper map",
+      "pine needles",
+      "asphalt ground",
+      "concrete guardrail",
+      "ocean waves",
+      "harbor lights",
+      "night skyline",
+      "warm streetlamp",
+      "cyan dashboard glow",
+      "city bokeh",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Parked at a quiet coastal overlook overlooking the glittering port lights at midnight, St. Louis turns sideways against the plush leather seat of a sports car in an ice-blue watered-silk slip gown with a plunging V-neckline and sheer side panels. Resting one arm along the car door frame while brushing her fingers lightly through her hair, she meets the viewer's eyes with a languid, inviting smile. Soft violet cabin ambient light blends with distant harbor reflections across the dark car window.",
-    "animaCaption": "Turned sideways on the sports car's leather seat in a plunging ice-blue watered-silk slip gown, St. Louis rests one arm on the door and brushes her hair with an inviting smile. Soft violet cabin light mixes with distant harbor lights outside the window.",
+    "promptProse": "She leans sideways against the supple leather seat of a parked convertible sports car at a coastal overlook at night, resting her arm on the door frame while looking toward harbor lights. On the center console sit two chilled glass bottles, a small leather key pouch, and a pair of dark sunglasses resting beside a glowing navigation screen. Coastal dew droplets bead along the polished fender, a folded paper map peeks from the door pocket, and dry pine needles scatter on the asphalt near the tire edge. Left, a guardrail overlooks moonlit waves; right, harbor towers glitter across the bay. Soft dashboard cyan meets amber streetlamp highlights as night wind stirs loose strands in a slightly elevated candid wide shot with creamy bokeh.",
+    "animaCaption": "She leans sideways against the leather seat of a parked convertible car at a coastal overlook at night, resting one arm on the door while looking out toward harbor lights. Two chilled glass bottles, a leather key pouch, and dark sunglasses sit on the glowing center console. Dew droplets bead across the fender, a folded map pokes from the door pocket, and pine needles scatter on the asphalt. A concrete guardrail overlooks dark moonlit waves on the left, while bright harbor lights shimmer across the bay on the right. Cool moonlight meets warm streetlamp glow in a slightly elevated candid wide shot.",
     "nsfwTokens": [
       "blue nightgown",
       "silk slip dress",
@@ -64,6 +80,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears an ice-blue watered-silk slip gown with a deep plunging V-neckline and sheer gossamer side panels clinging smoothly to her curves.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "car center console holding two chilled glass bottles and dark sunglasses",
+        "bbox": [
+          0.54,
+          0.72,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "concrete coastal guardrail overlooking moonlit sea waves at night",
+        "bbox": [
+          0.46,
+          0.04,
+          0.84,
+          0.25
+        ]
+      },
+      {
+        "caption": "distant illuminated harbor skyline glittering above the dark bay water",
+        "bbox": [
+          0.08,
+          0.68,
+          0.34,
+          0.96
+        ]
+      }
+    ]
   }
 }

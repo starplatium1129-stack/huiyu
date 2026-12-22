@@ -1,41 +1,53 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_daily_plush_repair",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1994,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "hiuchidani_mei_daily_plush_repair",
-    "title": "火打谷爱衣 · 小熊的围巾歪了",
-    "description": "杂货店的玩偶架前，爱衣托住一只小熊，仔细把它歪到一边的围巾理正。平时大大咧咧的动作，这会儿放得很轻。",
+    "title": "火打谷爱衣 · 小熊的领结歪了",
+    "description": "午后街边杂货店的玩偶角落安静温暖，她半跪在矮木货架前轻抱毛绒小熊，低头细心地把小熊脖间歪掉的细格织带系正。",
     "promptTokens": [
-      "safe",
-      "1girl",
-      "solo",
-      "standing",
-      "gift shop",
+      "kneeling",
+      "looking down",
+      "off-camera gaze",
       "plush bear",
-      "holding plush",
-      "adjusting clothes",
-      "gentle smile",
-      "shelves",
-      "warm lighting",
-      "slightly high angle",
+      "woven neck band",
+      "cedar shelf",
+      "variety shop",
+      "stitched dolls",
+      "kraft gift boxes",
+      "button jar",
+      "price cards",
+      "wicker basket",
+      "plank floor",
+      "tin canisters",
+      "glass shopfront",
+      "cozy interior",
+      "afternoon sunlight",
+      "rim light fur",
+      "soft shadows",
+      "gentle warmth",
+      "tidy clutter",
+      "slightly elevated view",
       "three-quarter view",
-      "cowboy shot"
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Captured from a slightly high three-quarter angle along toy-lined gift-shop shelves, Mei wears a lime hoodie and beige cargo skirt while cradling a soft plush bear against her arm. Warm display lighting highlights her gentle downward smile as her fingertips straighten the miniature scarf around the bear's neck.",
-    "animaCaption": "Seen from a warm slightly high three-quarter angle inside a cozy gift shop, Mei cradles a plush bear on her forearm in her lime hoodie and beige skirt, smiling softly as she straightens the bear's tiny scarf.",
-    "camera": "slightly high angle, three-quarter view, cowboy shot",
-    "recommendedSize": "832x1216",
-    "lighting": "warm shop lighting",
-    "location": "街边杂货店的玩偶区",
+    "promptProse": "She kneels gently beside a low cedar display shelf in a cozy neighborhood variety shop, cradling a soft plush bear while looking down to straighten its tiny checkered woven neck band. Crowding the wooden tiers sit stitched cotton dolls, stacked kraft gift boxes, and a tin jar of wooden buttons. Stray cotton lint, hand-lettered price cards, and a small wicker basket rest along the scuffed plank floor near her feet. Sunlit painted shelves fill the left alcove, colorful tin canisters brighten the right counter, and a warm glass shopfront door blurs softly in the background. Soft afternoon window light highlights plush textures against gentle interior shadows in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She kneels beside a low cedar shelf in a cozy variety shop, holding a plush bear while looking down to straighten its woven neck band. Stitched dolls, kraft gift boxes, and a tin jar of buttons fill the wooden tiers. Hand-lettered price cards and a wicker basket rest neatly on the plank floor. Painted shelves line the left, bright tin canisters rest right, and the glass door softens behind. Warm afternoon window light glows along soft plush fur in a slightly elevated wide shot.",
+    "camera": "微俯斜三分之二广角构图，贴近货架温馨层次",
+    "recommendedSize": "1536x960",
+    "lighting": "临街木窗透进柔和午后暖光，绒毛边缘泛起温暖轮廓光",
+    "location": "街边温暖杂货店的木架玩偶区",
     "characterId": "hiuchidani_mei",
     "outfitId": "plush_weekend",
-    "action": "抱住小熊玩偶，理正它的围巾",
+    "action": "半跪在货架前抱稳毛绒小熊，低头用指尖仔细理正小熊脖颈上的细格织带",
     "timeOfDay": "下午",
-    "mood": "难得轻柔",
+    "mood": "柔软、治愈而充满细微善意的午后时光",
     "category": "日常相处",
     "sceneTags": [
       "standing",
@@ -53,6 +65,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "cedar shelf lined with stitched plush toys",
+        "bbox": [
+          0.12,
+          0.03,
+          0.78,
+          0.3
+        ]
+      },
+      {
+        "caption": "wicker basket and kraft boxes on floor",
+        "bbox": [
+          0.64,
+          0.68,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "colorful tin canisters on shop counter",
+        "bbox": [
+          0.18,
+          0.72,
+          0.56,
+          0.96
+        ]
+      }
     ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_moon_clocktower",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 74,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:55:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "tokisaki_kurumi_moon_clocktower",
     "title": "时崎狂三 · 月下钟楼",
     "category": "哥特暗黑",
     "characterId": "tokisaki_kurumi",
-    "description": "巨大的金色时钟表盘在绯红满月下缓缓逆转，狂三立于高耸入云的哥特钟楼之巅。黑色哥特萝莉蓬蓬裙随夜风猎猎作响，左眼的金色时钟刻盘幽光流转，红唇勾起妖异而优雅的弧度——「啊啦啊啦，今夜的月色可真是诱人呢。这位先生，准备好将您的一切……献给刻刻帝了吗？」",
-    "location": "月夜钟楼",
-    "action": "立于钟楼顶端，身后金色时钟表盘旋转",
+    "description": "血月高悬的午夜哥特钟楼石沿上，她侧身坐着轻抚手中怀表，仰望散发金光的巨型钟面。",
+    "location": "午夜血月照耀、金色钟面熠熠生辉的宏伟哥特钟楼顶部",
+    "action": "侧身坐在哥特钟楼石质檐口上，一手轻抚敞开的复古怀表，仰望金色巨钟与血月",
     "timeOfDay": "夜晚",
-    "lighting": "冷月与金色时钟光",
-    "camera": "full body, low angle",
-    "mood": "危险优雅",
+    "lighting": "绯红满月冷艳背光与金色钟面暖辉交叠，石雕边缘泛起戏剧性轮廓光",
+    "camera": "略低机位广角仰拍，凸显巨钟压迫感与悬空石沿的哥特氛围，横图构图",
+    "mood": "神秘诡丽、华丽危险",
     "sceneTags": [
       "clock_tower",
       "tower_ledge",
@@ -30,35 +30,79 @@
       "wind",
       "full_body"
     ],
-    "promptProse": "Captured from a dramatic low full-body angle atop the stone crown of a towering gothic clock tower at midnight, Kurumi stands with her gothic skirt billowing in the night wind before a colossal glowing golden clock face and crimson full moon, tilting her head with an enigmatic, alluring smile. Warm golden clock radiance meets cool silver moonlight along the ledge.",
+    "promptProse": "She perches sideways on the weathered stone ledge crowning a towering gothic clock tower at midnight, gently resting her fingers on an open antique gold pocket watch while tilting her head upward to look at the colossal glowing clock face and crimson moon. Intricate carved stone gargoyles and iron maintenance brackets line the ledge beside a heavy rusted gear ring. Coils of dark tarnishing clockwork chain pile near her feet, flakes of dry lichen cling to pitted stonework, and a small black lantern sits unlit against the parapet corner. The towering luminous Roman-numeral clock dial dominates the left side, while jagged gothic spires and cloud-wrapped crimson moonlight open across the night sky on the right. Cold scarlet lunar light slices against warm amber dial glow as wispy night clouds race past in a dramatic low-angle candid wide shot with deep gothic atmosphere.",
     "promptTokens": [
-      "gothic clock tower crown",
+      "gothic clock tower",
       "stone ledge",
-      "giant golden clock dial behind",
+      "perching on ledge",
+      "looking up",
+      "antique pocket watch",
+      "glowing clock face",
+      "roman numerals",
       "crimson full moon",
-      "standing",
-      "tilting head",
-      "looking at viewer",
-      "enigmatic alluring smile",
-      "golden clock left eye",
-      "night wind",
-      "billowing gothic skirt",
-      "night",
-      "cool moonlight",
-      "warm golden clock glow",
-      "low angle",
-      "full body",
-      "depth of field"
+      "carved gargoyles",
+      "iron brackets",
+      "rusted gear ring",
+      "clockwork chain",
+      "stone lichen",
+      "unlit iron lantern",
+      "jagged spires",
+      "midnight sky",
+      "drifting clouds",
+      "scarlet moonlight",
+      "warm amber dial glow",
+      "dramatic rim light",
+      "chiaroscuro",
+      "dark gothic mood",
+      "low-angle wide shot",
+      "candid shot",
+      "depth of field",
+      "epic scale"
     ],
     "negativeTokens": [
       "cropped feet",
       "readable lettering"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "gothic_dress",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "From a dramatic low full-body angle atop a gothic clock tower under a red full moon, she stands before a giant glowing golden clock dial tilting her head with an enigmatic smile in wind and moonlight."
+    "animaCaption": "She perches sideways on the weathered stone ledge of a towering gothic clock tower at midnight, gently touching an open antique pocket watch while looking up toward the glowing clock face and crimson moon. Carved stone gargoyles and a heavy rusted gear ring anchor the narrow parapet foreground. Coiled clockwork chains near her feet, dry stone lichen, and an unlit iron lantern add eerie gothic realism. The massive illuminated Roman-numeral clock fills the left side, while jagged spires and the crimson full moon blaze across the right sky. Amber dial glow contrasts with scarlet lunar shadows as drifting clouds cross a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.37,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "colossal glowing golden Roman-numeral clock face behind carved masonry",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.36
+        ]
+      },
+      {
+        "caption": "heavy rusted iron gear ring beside coiled dark clockwork chains on stone ledge",
+        "bbox": [
+          0.62,
+          0.66,
+          0.89,
+          0.88
+        ]
+      },
+      {
+        "caption": "weathered carved stone gargoyle jutting out over midnight abyss",
+        "bbox": [
+          0.46,
+          0.72,
+          0.76,
+          0.96
+        ]
+      }
+    ]
   }
 }

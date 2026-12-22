@@ -1,50 +1,100 @@
 {
   "kind": "blueprint",
   "id": "st_louis_penthouse_balcony_deep_kiss",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2163,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "st_louis_penthouse_balcony_deep_kiss",
     "characterId": "st_louis_azur",
     "outfitId": "luxurious_wheels_cocktail",
-    "title": "圣路易斯 · 顶层公寓落地窗前的侧颜",
+    "title": "圣路易斯 · 顶层公寓落地窗边的夜酌侧颜",
     "category": "私密温存",
-    "description": "都会高空顶层公寓内，璀璨的都市霓虹在巨大的落地窗外如星河延展。圣路易斯身着一袭贴身的深蓝色深V开衩晚礼服，优雅地单手倚在玻璃窗前。手中轻摇着马提尼酒杯，冰蓝色的长发倾泻在光洁裸背上，转过头来的眼神深邃而充满成熟女性从容的诱惑魅力。",
-    "recommendedSize": "832x1216",
-    "location": "private penthouse bedroom with dark city panorama",
-    "action": "身着一袭贴身的深蓝色深V开衩晚礼服，优雅地单手倚在玻璃窗前，手中轻摇着马提尼酒杯",
+    "description": "静谧奢华的顶层公寓落地窗前，她侧身坐在丝绒软椅上轻晃着透亮的马提尼酒杯，目光静静俯瞰脚下流光溢彩的都市夜景，暗调氛围深邃而极具张力。",
+    "recommendedSize": "1536x960",
+    "location": "俯瞰璀璨都市夜景的顶层公寓落地窗前",
+    "action": "侧身坐在顶层公寓落地窗前的软椅上，轻晃马提尼杯脚并低垂视线俯瞰璀璨城市夜景",
     "timeOfDay": "night",
-    "lighting": "vibrant multicolored city neon backlighting paired with subtle indoor mood light",
-    "camera": "cowboy_shot",
-    "mood": "都市魅惑",
-    "promptProse": "Standing before a vast penthouse glass window with a sparkling cityscape below, St. Louis wears an elegant backless navy evening gown. She sips a cocktail, turning with an alluring, confident smile.",
+    "lighting": "窗外冷蓝与琥珀交织的都市霓虹虚化光斑，与室内微弱暖黄壁灯形成高级暗调对比",
+    "camera": "略高角度四分之三侧视，电影感宽幅暗调景深镜头",
+    "mood": "微醺、深邃、私密、奢华",
+    "promptProse": "She perches sideways in a plush dark armchair before a soaring penthouse window, looking out across the glittering night skyline while swirling a stemmed martini glass. A marble cocktail table holds a frosted silver ice bucket, green olives in crystal, and a smoked-glass candle. Faint water rings on marble, a folded dark linen cloth near the armrest, and a leather key tray add quiet evening realism. Heavy curtains and warm recessed sconces frame the shadowed room to the left, while glowing skyscraper lights stretch below on the right. Cool neon skyline glow meets warm candlelight as tiny bubbles shift inside the drink, framed from a slightly elevated three-quarter view in a candid wide shot with depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "long hair",
-      "purple eyes",
-      "evening gown",
-      "backless dress",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "cocktail glass",
-      "window",
-      "city lights",
+      "sitting",
+      "looking out window",
+      "side view",
+      "martini glass",
+      "armchair",
       "penthouse",
+      "floor-to-ceiling window",
+      "night cityscape",
+      "skyscrapers",
+      "city lights",
+      "bokeh",
+      "marble table",
+      "ice bucket",
+      "olives",
+      "candle",
+      "smoked glass",
+      "wall sconce",
+      "heavy curtains",
+      "linen cloth",
+      "key tray",
       "night",
-      "seductive smile",
-      "looking at viewer",
-      "cowboy shot"
+      "cool blue glow",
+      "warm candlelight",
+      "luxury interior",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "St. Louis holding a cocktail in an evening gown before a dazzling city view from a penthouse window.",
+    "animaCaption": "She sits sideways in a dark armchair before a tall penthouse window, looking out over the night skyline while holding a martini glass. A marble side table holds an ice bucket, green olives, and a smoked-glass candle. Water rings, a folded linen cloth, and a leather key tray add subtle evening realism. Heavy drapes and warm sconces frame the left, while glowing city towers unfold on the right. Cool skyline bokeh contrasts with amber candlelight as bubbles catch the glow, in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.12,
+      0.25,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "marble cocktail table with silver ice bucket and burning candle",
+        "bbox": [
+          0.56,
+          0.05,
+          0.89,
+          0.24
+        ]
+      },
+      {
+        "caption": "vast night skyline of glowing skyscrapers through glass",
+        "bbox": [
+          0.08,
+          0.62,
+          0.84,
+          0.98
+        ]
+      },
+      {
+        "caption": "warm recessed wall sconce beside heavy dark drapes",
+        "bbox": [
+          0.12,
+          0.02,
+          0.42,
+          0.16
+        ]
+      }
+    ]
   }
 }

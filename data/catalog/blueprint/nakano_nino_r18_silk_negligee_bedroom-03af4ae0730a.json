@@ -1,41 +1,56 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_r18_silk_negligee_bedroom",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1863,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-22T03:25:49.757873800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "nakano_nino_r18_silk_negligee_bedroom",
     "characterId": "nakano_nino",
-    "title": "中野二乃 · 深夜闺房丝绸睡裙的失控沉溺",
+    "title": "中野二乃 · 深夜闺房暖灯下的静谧依枕",
     "category": "私密情欲",
     "outfitId": "cozy_night_negligee",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tony taka",
-    "description": "深夜柔和昏暗的温馨卧室内，二乃身上的浅紫真丝睡裙细吊带滑落至双臂，胸前半遮半掩的饱满双峰剧烈起伏。少女侧卧在松软的鹅绒大床中央，纤细手指在湿润透湿的底裤边缘轻抚，眼波流转中满是抑制不住的渴求——「明明是你先撩拨我的……今晚休想逃走哦……」",
-    "action": "侧卧在双人床上，丝绸睡裙滑落露出双胸，手指探入内裤自抚挑逗",
-    "location": "中野家二乃私享温馨卧室大床",
+    "description": "深夜私密卧室里，她侧卧于柔软双人床的枕堆之间，视线低垂望向床头暖灯与散开的杂志页，静谧柔和。",
+    "action": "侧卧在蓬松软枕上，单手轻抚床沿折起的薄毯，目光垂向侧方桌面与窗帘微光",
+    "location": "温馨私密的现代少女卧室大床",
     "timeOfDay": "深夜",
-    "mood": "极度渴求",
-    "lighting": "床头欧式台灯流淌的昏黄暖光与窗外夜色",
-    "camera": "from above, cowboy shot",
+    "mood": "慵懒、私密、柔和、静谧",
+    "lighting": "床头琥珀暖灯低照，窗外都市微光透过薄纱形成冷暖柔边对比",
+    "camera": "略高三分之二侧角广角构图，前景枕缘虚化，景深层次分明",
     "promptTokens": [
-      "lying",
-      "on side",
-      "spread legs",
-      "looking at viewer",
-      "heavy blush",
-      "parted lips",
-      "bedroom",
-      "bed",
-      "white sheets",
-      "night",
-      "warm lighting",
-      "from above",
-      "cowboy shot"
+      "reclining sideways",
+      "looking down",
+      "off-camera gaze",
+      "wide bed",
+      "plush pillows",
+      "folded soft blanket",
+      "ceramic bedside lamp",
+      "amber warm light",
+      "glass of water",
+      "open magazine",
+      "charging cable",
+      "vanity mirror",
+      "wooden headboard",
+      "sheer curtains",
+      "night window",
+      "city glow",
+      "cool blue shadows",
+      "dust motes",
+      "warm cool contrast",
+      "intimate bedroom",
+      "cozy interior",
+      "depth of field",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "soft bokeh",
+      "cinematic lighting",
+      "photo background"
     ],
     "sceneTags": [
       "bedroom",
@@ -49,13 +64,13 @@
       "seductive",
       "night"
     ],
-    "promptProse": "Viewed from above on a soft goose-down bed in a dimly lit bedroom at night, Nino turns toward the viewer with parted lips and a heated, insistent blush.",
+    "promptProse": "She reclines sideways across layered plush pillows on a wide bed, looking softly downward toward the corner of the nightstand while one hand rests lightly against a folded soft blanket. On the foreground bedside table sit a glowing amber ceramic lamp, a half-empty glass of water, and an open fashion magazine resting flat beside a ceramic dish. Everyday clutter fills the edge of the room with a charging cable trailing behind the table, a small lip balm tube, and two rumpled cushions near her feet. To the left, sheer curtains soften dark city lights behind a narrow balcony pane, while the right frames a tall vanity mirror and a wooden headboard in the background. Warm amber lamp light collides with cool midnight blue rim light as faint dust drifts across the frame from a slightly elevated three-quarter wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Lying back across the plush bedroom bed under dim warm lamplight, she lets the thin straps of her lilac silk negligee slip down her arms to bare her breasts while her fingers slide beneath the damp edge of her panties between her parted thighs.",
+    "animaCaption": "She reclines sideways across layered plush pillows on a wide bed, looking softly down toward the nightstand while resting one hand on a folded soft blanket. A glowing amber ceramic lamp, a glass of water, and an open magazine rest on the bedside table. A trailing charging cable, a small cosmetic tube, and rumpled cushions sit near her feet. Sheer curtains and night lights frame the left window while a vanity mirror and headboard occupy the right background. Warm amber glow meets cool blue shadows with drifting dust in a slightly elevated three-quarter wide shot.",
     "compositionIntent": "single",
     "nsfwTokens": [
       "purple negligee",
@@ -67,6 +82,41 @@
       "panties",
       "masturbation"
     ],
-    "nsfwProse": "Her lilac silk negligee with eyelash-lace trim has both spaghetti straps slipped down her arms to bare her breasts and pink nipples while her fingers trace beneath her panties between her spread legs."
+    "nsfwProse": "Her lilac silk negligee with eyelash-lace trim has both spaghetti straps slipped down her arms to bare her breasts and pink nipples while her fingers trace beneath her panties between her spread legs.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.84,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing amber ceramic bedside lamp",
+        "bbox": [
+          0.24,
+          0.74,
+          0.56,
+          0.92
+        ]
+      },
+      {
+        "caption": "open magazine and water glass on table",
+        "bbox": [
+          0.58,
+          0.72,
+          0.82,
+          0.96
+        ]
+      },
+      {
+        "caption": "sheer curtains framing dark night window",
+        "bbox": [
+          0.04,
+          0.02,
+          0.68,
+          0.22
+        ]
+      }
+    ]
   }
 }

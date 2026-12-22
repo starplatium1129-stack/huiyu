@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ceobe_arknights_hat_wind",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3059,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ceobe_arknights_hat_wind",
     "characterId": "ceobe_arknights",
     "outfitId": "unfettered",
-    "title": "刻俄柏 · 帽子差点飞走",
+    "title": "刻俄柏 · 阵风吹过的林荫道",
     "category": "泰拉日常",
-    "description": "一阵风吹来，她赶紧按住帽子，发现朋友差点笑出声，自己也跟着笑了。",
-    "location": "公园小路",
-    "action": "按住被风吹起的帽子",
+    "description": "下午的公园小路忽起一阵清风，她坐在木制长椅上微微前倾伸手按住被风掀起的随身草编小筐，笑着望向飞舞的落叶。",
+    "location": "林荫斑驳的下午公园小路",
+    "action": "坐在公园木长椅上单手轻按被吹斜的野餐纸袋与落叶，侧头望向随风盘旋的枝叶",
     "timeOfDay": "下午",
-    "lighting": "晴朗日光",
-    "camera": "全身，树木和小路同框",
-    "mood": "活泼",
+    "lighting": "午后斜阳穿过摇曳树冠，在砂石小路和绿草坪上洒下跳跃的碎金光斑",
+    "camera": "略低的侧向广角构图，捕捉风动曲线与公园纵深",
+    "mood": "轻快、俏皮、充满风感",
     "sceneTags": [
       "standing",
       "holding hat",
@@ -26,28 +26,80 @@
       "daylight",
       "full body"
     ],
-    "promptProse": "Along a breezy, tree-lined cobblestone park promenade, a sudden gust of wind catches Ceobe's straw sunhat, causing her to press both hands to her head with a burst of surprised, ringing laughter. Swirling emerald leaves flutter through the air around her, while sunlight dapples across blooming hydrangeas and park benches under the bright blue sky.",
-    "animaCaption": "Along a breezy tree-lined park path, she presses both hands onto her straw hat to keep a sudden gust from blowing it away, bursting into surprised laughter. Swirling leaves dance in dappled sunlight under the clear blue sky.",
+    "promptProse": "She sits forward on a sun-dappled wooden park bench as a lively afternoon breeze sweeps past, bracing one hand over a fluttering paper map while looking sideways at swirling leaves tumbling down the gravel path. A wicker picnic basket, swaying park shrubbery, and dappled fallen leaves fill the foreground and midground. Scattered near her feet lie a shiny aluminum tumbler, tiny dandelion seeds, and a wooden sign post leaning subtly into the grass. Lush green oaks arch along the left side, a curving gravel trail recedes toward the right, and sunlit open lawns stretch across the calm background. Warm afternoon light bursts between tossing branches as wind carries golden dust across crisp shadows, shot as a slightly low three-quarter candid wide view with lively depth of field.",
+    "animaCaption": "She sits forward on a sun-dappled wooden park bench, holding down a fluttering paper map while looking sideways at swirling autumn leaves. A woven wicker basket, park shrubs, and fallen leaves frame the midground. Small items include a shiny aluminum tumbler, tiny dandelion seeds, and a leaning wooden signpost. Lush green oaks arch left, the curving gravel path trails right, and sunlit lawns open behind. Warm afternoon sunbeams flicker vibrantly across swaying branches and rushing leaves, in a low-angle candid wide shot.",
     "promptTokens": [
-      "standing",
-      "holding hat against wind",
-      "surprised joyful laughter",
-      "breezy park promenade",
-      "swirling leaves in wind",
-      "tree-lined cobblestone path",
-      "blooming hydrangeas",
+      "sitting on bench",
+      "leaning forward",
+      "looking away",
+      "park path",
+      "gust of wind",
+      "swirling leaves",
+      "wooden park bench",
+      "wicker basket",
+      "paper map",
+      "aluminum tumbler",
+      "dandelion seeds",
+      "gravel trail",
+      "oak trees",
+      "sunlit lawn",
       "dappled sunlight",
-      "bright blue sky",
-      "lively full body",
-      "full body"
+      "swaying branches",
+      "afternoon breeze",
+      "wooden signpost",
+      "green foliage",
+      "playful energy",
+      "fresh outdoors",
+      "crisp shadows",
+      "motion blur leaves",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.86,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven wicker picnic basket resting beside fluttering paper map",
+        "bbox": [
+          0.56,
+          0.62,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "swirling cluster of dry fallen leaves lifted by wind",
+        "bbox": [
+          0.22,
+          0.04,
+          0.56,
+          0.26
+        ]
+      },
+      {
+        "caption": "metallic tumbler resting on gravel beside wooden bench leg",
+        "bbox": [
+          0.72,
+          0.6,
+          0.92,
+          0.74
+        ]
+      }
+    ]
   }
 }

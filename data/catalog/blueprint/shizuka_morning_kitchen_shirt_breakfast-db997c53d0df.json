@@ -1,53 +1,100 @@
 {
   "kind": "blueprint",
   "id": "shizuka_morning_kitchen_shirt_breakfast",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2249,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "shizuka_morning_kitchen_shirt_breakfast",
     "characterId": "shizuka_hiratsuka",
     "outfitId": "relaxing_home_oversized_sweatshirt",
-    "title": "平冢静 · 晨光厨房落肩卫衣的从容人妻",
+    "title": "平冢静 · 晨光厨房煎锅旁的咖啡时光",
     "category": "私密温存",
-    "description": "晨光明媚的公寓厨房内，煎锅散发着焦香。平冢静身穿舒适随性的大号灰白卫衣与居家短裤，长发随意盘成慵懒的早晨发髻。宽大领口滑落露出一侧光洁的肩膀与锁骨，修长双腿在清晨光影中匀称修美。她一手端着温热的黑咖啡，一手握着锅铲转过身来，唇角含着沉稳而极具包容力的人妻微笑。",
-    "recommendedSize": "832x1216",
-    "location": "bright sunlit apartment kitchen with steaming frying pan",
-    "action": "身穿舒适随性的大号灰白卫衣与居家短裤",
+    "description": "明亮通透的清晨公寓厨房里，她单肘靠在操作台边端着温热的黑咖啡马克杯，低头注视着平底锅里滋滋作响的煎培根，带着刚醒来的慵懒与干练气质。",
+    "recommendedSize": "1536x960",
+    "location": "阳光充沛的现代公寓清晨厨房操作台前",
+    "action": "单肘倚靠在阳光厨房操作台边，一手轻握热黑咖啡马克杯低头注视锅里煎得微卷的培根",
     "timeOfDay": "morning",
-    "lighting": "bright morning sunlight pouring through kitchen window illuminating room",
-    "camera": "medium_shot",
-    "mood": "温存与治愈",
-    "promptProse": "Standing in a sunlit kitchen in an oversized grey sweatshirt slipping off one shoulder and comfy shorts, Shizuka holds a steaming coffee mug. Her hair is loosely pinned up as she smiles with warm, mature affection.",
+    "lighting": "柔和明亮的侧逆晨光穿过玻璃杯与炊烟，在金属厨具上泛起干净高光",
+    "camera": "略高角度四分之三侧视，自然纪实宽幅景深镜头",
+    "mood": "慵懒、清爽、干练、日常",
+    "promptProse": "She leans her elbow against a sunlit apartment kitchen counter while holding a ceramic mug of black coffee, looking down at bacon sizzling in a dark frying pan. A toast dish, metal cooking tongs, and a pepper grinder sit neatly beside the gas burner. A folded morning newspaper, a crumpled napkin, and a damp linen cloth near the faucet add relaxed weekend clutter. A brushed steel refrigerator dotted with memo notes anchors the left wall, while sunlit balcony glass doors overlooking greenery brighten the right. Clear morning light cuts across cool stainless shadows as fragrant steam curls upward from mug and pan, framed from a slightly elevated three-quarter view in a candid wide shot with depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "hiratsuka shizuka",
-      "hair bun",
-      "brown eyes",
-      "sweatshirt",
-      "grey sweatshirt",
-      "oversized sweater",
-      "off-shoulder sweater",
-      "bare shoulders",
-      "collarbone",
-      "shorts",
-      "bare legs",
-      "standing",
-      "kitchen",
+      "leaning on counter",
+      "looking down",
       "coffee mug",
-      "morning light",
-      "gentle smile",
-      "looking at viewer",
-      "medium shot"
+      "black coffee",
+      "frying pan",
+      "bacon",
+      "cooking tongs",
+      "pepper grinder",
+      "toast plate",
+      "kitchen counter",
+      "gas stove",
+      "newspaper",
+      "linen cloth",
+      "refrigerator",
+      "memo notes",
+      "balcony glass door",
+      "morning",
+      "sunlight",
+      "steam",
+      "smoke wisps",
+      "apartment kitchen",
+      "modern interior",
+      "warm highlights",
+      "cool shadows",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shizuka standing in a morning kitchen in an off-shoulder sweatshirt holding coffee, smiling warmly.",
+    "animaCaption": "She leans an elbow on a sunlit kitchen counter holding a mug of black coffee, looking down at sizzling bacon in a frying pan. A toast plate, metal tongs, and pepper grinder sit beside the burner. A folded newspaper, crumpled napkin, and linen cloth near the faucet add morning clutter. A steel refrigerator with memo notes anchors the left, while sunlit balcony glass doors open on the right. Crisp morning light meets cool shadows as steam rises upward, in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.1,
+      0.27,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy dark frying pan with sizzling bacon and metal tongs",
+        "bbox": [
+          0.56,
+          0.58,
+          0.78,
+          0.8
+        ]
+      },
+      {
+        "caption": "brushed steel refrigerator with small magnetic memo notes",
+        "bbox": [
+          0.06,
+          0.03,
+          0.78,
+          0.23
+        ]
+      },
+      {
+        "caption": "folded newspaper and pepper grinder on sunlit stone counter",
+        "bbox": [
+          0.64,
+          0.74,
+          0.88,
+          0.96
+        ]
+      }
+    ]
   }
 }

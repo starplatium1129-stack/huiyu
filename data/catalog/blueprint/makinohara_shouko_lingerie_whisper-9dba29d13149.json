@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "makinohara_shouko_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3200,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T17:40:57.147763+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "makinohara_shouko_lingerie_whisper",
     "characterId": "makinohara_shouko",
-    "title": "牧之原翔子 · 海潮私语的时光誓约",
+    "title": "牧之原翔子 · 晨雾海窗的时光私语",
     "category": "私密内衣",
-    "action": "站在被海风拂动的轻纱窗帘旁，赤足踩在木地板上，双手轻挽被吹散的紫褐长发，回眸露出令人心碎的治愈笑容，眼神温润如春水。",
-    "location": "湘南海岸边的木造老屋二楼阳台门前，窗外是晨雾弥漫的辽阔大海与江之岛",
+    "action": "侧身轻倚在二楼敞开的阳台木门框边，双手轻拢被晨风拂乱的长发，目光柔和地投向晨雾笼罩的海面",
+    "location": "湘南海岸木造老屋二楼阳台门前",
     "timeOfDay": "初夏破晓晨曦",
-    "lighting": "地平线升起的第一缕金白晨光，穿透海雾在少女周身勾勒出梦幻的金色轮廓",
-    "camera": "close-up, side view, 逆光侧身回眸特写，微风托起发丝与薄纱衣角，构图极具空气感",
-    "mood": "超越时空的温柔眷恋，治愈、圣洁又带着一丝淡淡的宿命伤感",
+    "lighting": "破晓淡金晨曦穿透轻纱与海雾，在旧木地板上铺开微凉柔和的逆光与细碎光斑",
+    "camera": "斜向广角抓拍，利用轻纱窗帘作为前景虚化框住海天远景",
+    "mood": "静谧、治愈、带着淡淡怀旧气息",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "湘南海岸边的木造老屋二楼阳台门前，窗外是晨雾弥漫的辽阔大海与江之岛。站在被海风拂动的轻纱窗帘旁，赤足踩在木地板上，双手轻挽被吹散的紫褐长发，回眸露出令人心碎的治愈笑容，眼神温润如春水。 她微微抬眸轻语——“咲太君，人生无论重来多少次……我最珍惜的，始终是能够像这样迎着朝阳与你相视的清晨。”",
+    "description": "初夏破晓的湘南海岸木造老屋，晨雾弥漫辽阔大海与远处岛影，她倚坐在敞开的木质阳台门边，轻拢被海风吹散的发丝，眼神温柔望向海平线。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,28 +39,74 @@
       "side_view"
     ],
     "promptTokens": [
-      "close-up",
-      "side view",
-      "balcony",
-      "railing",
-      "window",
-      "morning",
-      "sunlight",
-      "dim lighting",
-      "standing",
-      "smile",
-      "curtains",
-      "bare feet",
-      "delicate flutter sleeves",
-      "double layered sheer hemline",
-      "soft lighting",
-      "warm lighting",
-      "window light"
+      "sitting on threshold",
+      "gathering hair",
+      "looking out window",
+      "wooden balcony doorway",
+      "sheer curtains",
+      "worn cedar floor",
+      "wooden stool",
+      "glass flower vase",
+      "coastal wildflowers",
+      "paperback novels",
+      "brass alarm clock",
+      "folded linen cloth",
+      "timber wall paneling",
+      "misty dawn sea",
+      "distant island",
+      "pale turquoise waves",
+      "morning fog",
+      "amber sunrise",
+      "backlit mist",
+      "gentle shadows",
+      "sea breeze",
+      "billowing curtains",
+      "nostalgic interior",
+      "three-quarter view",
+      "candid wide shot",
+      "luminous depth of field",
+      "soft glow",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Shouko Makinohara stands by sheer fluttery balcony curtains, wearing a pearl white ruffled silk slip dress. Adult version, looking back over shoulder with tender smile, long dark purple hair blowing in ocean breeze amidst bare feet on sunny wooden floor, morning sea horizon outside, ethereal nostalgic atmosphere. Gentle, nostalgic evening lamplight filters through sheer curtains, enveloping her mature, serene features in a comforting golden glow.",
-    "animaCaption": "Shouko Makinohara stands by sheer fluttery balcony curtains, wearing a pearl white ruffled silk slip dress.",
+    "promptProse": "She sits casually on the low wooden threshold of the open balcony doorway, gathering windblown strands of hair softly behind her ear while looking out toward the misty dawn sea. Sheer white curtains billow inward beside a small round wooden stool and a tall glass vase holding pale coastal wildflowers. Stacked paperback novels, an old brass alarm clock, and a folded linen cloth rest along the worn cedar floorboards near her feet. On the left, weathered timber wall paneling absorbs soft indoor shadow; on the right, the distant island silhouette emerges across pale turquoise waves fading into morning fog. Soft amber sunrise filters through salt-kissed haze as curtains sway gently in a candid three-quarter wide shot with luminous depth of field.",
+    "animaCaption": "She sits on the low threshold of the open balcony door, gathering windblown hair behind her ear while looking out at the misty sea. Sheer curtains billow beside a wooden stool and a glass vase of wildflowers. Paperback novels, a brass alarm clock, and a folded linen cloth rest along the cedar floorboards. Weathered timber paneling lines the left, while a distant island rises from pale turquoise waves on the right. Soft dawn light filters through fog and swaying curtains in a candid three-quarter wide shot with depth of field.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.14,
+      0.36,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "small wooden stool and glass vase of wildflowers",
+        "bbox": [
+          0.58,
+          0.14,
+          0.88,
+          0.32
+        ]
+      },
+      {
+        "caption": "billowing sheer white curtain beside wooden frame",
+        "bbox": [
+          0.06,
+          0.04,
+          0.8,
+          0.28
+        ]
+      },
+      {
+        "caption": "distant island silhouette across misty dawn sea",
+        "bbox": [
+          0.22,
+          0.68,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

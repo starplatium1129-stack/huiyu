@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "ishtar_modern_street_date",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 254,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:20:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "ishtar_modern_street_date",
-    "title": "伊什塔尔 · 现代街头的女神考察",
+    "title": "伊什塔尔 · 现代街头的甜甜圈考察",
     "category": "都市日常",
     "characterId": "ishtar_fate",
-    "description": "牛仔外套与白色短上衣搭配高腰短裤，伊什塔尔举起吃了一半的甜甜圈，眼睛亮得像发现了宝藏。今天王冠换成星形发夹，她边走边得意地宣布，下一份考察清单还要多加几种甜点。",
+    "description": "明朗午后的现代都市街头，她坐在露天木质长椅上高举咬了一口的糖霜甜甜圈，满眼欣喜地仔细端详甜点细节。",
     "location": "现代都市街头",
-    "action": "举甜甜圈眼睛发亮，牛仔外套短上衣，边走边咬",
+    "action": "坐在街头露天长椅上举起咬了一口的糖霜甜甜圈，满眼欣喜地端详",
     "timeOfDay": "午后",
-    "lighting": "明亮的街市午后阳光",
-    "camera": "lively three-quarter medium shot along sunlit modern shopping street",
-    "mood": "女神好奇心、人间日常",
+    "lighting": "明亮柔和午后阳光透过行道树叶洒落斑驳暖光，橱窗玻璃折射清爽街景高光",
+    "camera": "slightly elevated three-quarter street view, candid wide shot, shallow depth of field，宽画幅",
+    "mood": "俏皮、明快、都市午后逛吃的新鲜趣味",
     "sceneTags": [
       "modern_street",
       "walking",
@@ -29,28 +29,42 @@
       "afternoon_light",
       "medium_shot"
     ],
-    "promptProse": "Framed in a lively three-quarter medium shot strolling down a bright modern shopping street in the afternoon, Ishtar holds up a half-eaten glazed donut with sparkling, delighted eyes while gesturing excitedly with her free hand toward the viewer. Warm afternoon sunlight highlights the lively storefronts and her confident smile.",
+    "promptProse": "She sits delighted on a weathered wooden bench along a modern city sidewalk, raising a half-eaten pink-frosted donut while examining the bright sprinkles sideways with pleased eyes. A waxed bakery bag, an iced coffee cup with a clear straw, and a folded paper menu sit beside her on the slatted bench. Tiny sugar flakes, dappled leaf shadows, and a small cardboard coaster litter the clean paving stones near her feet. On the left, a storefront awning shades bakery display glass and potted shrubs; on the right, tree-lined asphalt lanes show blurred sedans and crosswalk stripes; in the background, modern glass towers rise into clear blue sky. Crisp dappled afternoon sun gleams on icing glaze against cool awning shade as breeze rustles leaves, captured from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "modern shopping street",
-      "storefronts",
-      "walking",
-      "holding donut",
-      "half-eaten donut",
-      "offering donut",
-      "gesturing excitedly",
-      "looking at viewer",
-      "delighted sparkling smile",
-      "afternoon",
-      "bright street sunlight",
-      "warm urban colors",
-      "medium shot",
+      "sitting on wooden bench",
+      "looking at frosted donut",
+      "holding half-eaten donut",
+      "rainbow sprinkles icing",
+      "modern city sidewalk",
+      "waxed bakery paper bag",
+      "iced coffee cup",
+      "clear plastic straw",
+      "folded paper napkin",
+      "slatted wooden planks",
+      "dappled leaf shadows",
+      "stone paving tiles",
+      "near her feet",
+      "storefront cafe awning",
+      "bakery glass window",
+      "potted sidewalk shrubs",
+      "blurred passing cars",
+      "crosswalk stripes",
+      "modern glass towers",
+      "clear afternoon sky",
+      "warm dappled sunlight",
+      "cool awning shade",
+      "gentle street breeze",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "playful urban afternoon"
     ],
     "negativeTokens": [
       "readable shop signs"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -60,6 +74,41 @@
       "daily",
       "girlfriend"
     ],
-    "animaCaption": "In a lively three-quarter medium shot on a sunlit modern shopping street, she walks holding up a half-eaten donut with sparkling delighted eyes and gesturing excitedly in bright afternoon sunlight."
+    "animaCaption": "She sits happily on a slatted wooden sidewalk bench, holding up a half-eaten frosted donut with rainbow sprinkles while looking sideways closely at the treat. A bakery paper bag, an iced coffee cup, and a folded napkin sit neatly beside her on the wood planks. Light sugar flakes and crisp dappled leaf shadows scatter across stone pavers near her feet. A cozy storefront awning and potted shrubs sit left, blurred city cars pass on the right, and bright glass buildings fill the background sky. Warm afternoon sunlight contrasts cool awning shade in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a bakery bag and iced coffee cup on the wooden bench",
+        "bbox": [
+          0.58,
+          0.63,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "caption": "a sunlit bakery storefront awning with potted shrubs",
+        "bbox": [
+          0.1,
+          0.04,
+          0.64,
+          0.25
+        ]
+      },
+      {
+        "caption": "blurred city buildings rising behind green street trees",
+        "bbox": [
+          0.12,
+          0.72,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

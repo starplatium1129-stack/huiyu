@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "entelechia_arknights_hat_mirror",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3017,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "entelechia_arknights_hat_mirror",
     "characterId": "entelechia_arknights",
     "outfitId": "dazzling_blue",
-    "title": "隐德来希 · 帽檐的角度",
+    "title": "隐德来希 · 镜前的静谧午后",
     "category": "泰拉日常",
-    "description": "她把帽檐压低一点，对着镜子看了看，又重新抬高到合适的角度。",
-    "location": "更衣镜前",
-    "action": "调整白色帽檐",
+    "description": "白日明亮的室内更衣角安静舒适，她坐在圆形丝绒矮凳上轻触木质镜框，目光侧向镜中折射的温柔窗光与桌面花器。",
+    "location": "柔和采光的室内落地镜旁",
+    "action": "轻坐于圆形木凳上，单手轻触雕花落地镜边框，视线斜向镜面折射出的窗景",
     "timeOfDay": "白日",
-    "lighting": "镜前灯光",
-    "camera": "中景，镜子与帽子同框",
-    "mood": "专注",
+    "lighting": "明亮白日天光自侧窗温柔洒入，在镀金镜框与抛光地板上映出洁净反光",
+    "camera": "略高的侧面四分之三广角构图，借由镜面拓宽空间纵深",
+    "mood": "冷静、精致、优雅从容",
     "sceneTags": [
       "standing",
       "adjusting hat",
@@ -25,28 +25,79 @@
       "vanity lights",
       "medium shot"
     ],
-    "promptProse": "Standing gracefully before a full-length gilded mirror inside a quiet, classical boutique, Entelechia adjusts the tilted brim of her elegant hat with poised fingertips. Warm, glowing vanity sconces illuminate the polished parquet flooring, velvet fitting curtains, and antique wooden millinery stands, reflecting her serene, calculating appraisal in the crystal glass.",
-    "animaCaption": "Standing before a full-length gilded mirror in a quiet boutique, she adjusts the tilted brim of her hat with poised fingertips. Warm vanity sconces illuminate the parquet floor and her calm, appraising reflection.",
+    "promptProse": "She sits neatly on a cushioned round oak stool angled beside a tall arched floor mirror, resting one fingertip gently on the antique brass frame while looking away toward sunlit reflections inside the glass. A small side table holding a ceramic vase, a coiled pearl-toned cord, and a polished wood comb occupy the foreground and midground. Everyday room details include a folded white linen cloth, a tiny glass perfume tray, and soft dust motes catching side light. Billowing sheer curtains frame the left window opening, pale plaster walls line the right corner, and a quiet sunlit armchair rests in the deep background. Clear neutral daylight balances soft cool shadows across warm oak grain, captured in a slightly elevated three-quarter candid wide shot with calm depth of field.",
+    "animaCaption": "She sits on a round oak stool beside a tall arched floor mirror, looking sideways at reflections in the glass. A side table with a ceramic vase, folded linen cloth, and wood comb anchor the midground. Small items include a glass perfume tray and delicate dust motes. Sheer curtains line the left window, pale walls frame the right, and an armchair sits behind. Soft daylight balances cool shadows on warm oak, in a candid wide shot.",
     "promptTokens": [
-      "standing",
-      "full-length gilded mirror",
-      "classical boutique",
-      "adjusting hat brim",
-      "poised fingertips",
-      "vanity sconce lighting",
-      "polished parquet floor",
-      "velvet curtains",
-      "antique millinery stands",
-      "serene calculating gaze",
-      "medium shot"
+      "sitting on stool",
+      "looking away",
+      "floor mirror",
+      "brass frame",
+      "arched mirror",
+      "ceramic vase",
+      "wooden comb",
+      "folded linen cloth",
+      "perfume tray",
+      "side table",
+      "sheer curtain",
+      "side window",
+      "pale plaster wall",
+      "sunlit armchair",
+      "oak floor",
+      "daylight",
+      "soft shadows",
+      "dust motes",
+      "clean reflection",
+      "elegant calm",
+      "minimalist room",
+      "refined interior",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched floor mirror framed in antique brushed brass",
+        "bbox": [
+          0.08,
+          0.62,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "small wooden side table holding ceramic vase and glass perfume tray",
+        "bbox": [
+          0.56,
+          0.06,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "sunlit tall window draped softly in pale sheer curtains",
+        "bbox": [
+          0.06,
+          0.04,
+          0.48,
+          0.22
+        ]
+      }
+    ]
   }
 }

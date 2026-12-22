@@ -1,51 +1,63 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_r18_sword_king_dawn",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 480,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
-    "action": "旅店木桌边解衣立姿回眸娇喘",
+    "action": "侧身坐在旅店木桌边低头擦拭短剑并翻看冒险地图",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "full-length shot, full body view, sunbeams through wooden window",
+    "camera": "略高角度三分之二侧面抓拍宽幅构图，明快写实景深",
     "category": "成人",
     "characterId": "eris_greyrat",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "冒险者旅店的阳光木桌旁，艾莉丝解开上衣搭在椅背上，修长健美的全身身姿立于晨光中，金辉穿透木格窗洒在白皙紧致的平坦小腹、修长美腿与挺拔双峰上，红卷发如烈火散落，红眸带着罕见的娇羞依偎。",
+    "description": "清晨阳光透过木格窗洒满冒险者旅店卧室，她侧身坐在木桌边，低头仔细擦拭短剑并翻看泛黄地图。",
     "id": "eris_greyrat_r18_sword_king_dawn",
     "kreaStyleHint": "",
-    "lighting": "高窗倾泻的明亮淡金晨光与漫射天光",
-    "location": "冒险者旅店阳光卧室木桌旁",
-    "mood": "野性娇羞",
+    "lighting": "清亮晨光透过木格窗斜射桌面，锐利勾勒钢刃反光与暖棕木纹",
+    "location": "冒险者旅店阳光木桌旁",
+    "mood": "朝气干练、整装待发、晨风清冽",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "inn_rest_shirt",
-    "promptProse": "She stands beside the wooden inn table and looks back toward the viewer, her removed cream shirt draped over the chair. Morning light through the lattice window reaches her brown trousers and boots, with the table casting a clear shadow onto the floor.",
+    "promptProse": "She sits sideways on a wooden chair beside a sunlit inn table at dawn, looking down sharply as she wipes a short sword blade with a folded linen cloth beside an unrolled parchment map. Next to her rest a wooden oil bottle, a leather whetstone pouch, and a gleaming tin mug. Curled map corners weighted by copper coins, a canvas satchel leaning against the leg, and chalk scuff marks add traveler realism. An unmade timber bed under a wool blanket sits in shadow to the left, while the bright lattice window opening onto morning mist glows warmly on the right. Crisp golden dawn light cuts across cool timber shadows as dust motes float above the blade in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "adult",
-      "topless",
-      "shirt on chair",
-      "brown pants",
-      "brown boots",
-      "standing",
-      "looking back",
+      "sitting",
+      "sideways",
+      "wooden chair",
+      "looking down",
+      "short sword",
+      "steel blade",
+      "linen cloth",
+      "parchment map",
+      "copper coins",
+      "oil bottle",
+      "whetstone pouch",
+      "tin mug",
+      "canvas satchel",
       "wooden table",
-      "inn",
-      "dawn",
-      "blush",
-      "looking at viewer",
-      "window light",
-      "full body"
+      "inn room",
+      "lattice window",
+      "morning mist",
+      "golden sunrise",
+      "dust motes",
+      "cool shadows",
+      "fantasy inn",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid",
+      "wide shot",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "inn",
@@ -62,7 +74,42 @@
       "daylight"
     ],
     "timeOfDay": "清晨",
-    "title": "艾莉丝 · 旅店木桌前晨光解带",
-    "animaCaption": "Her removed cream shirt hangs on the chair beside the inn table."
+    "title": "艾莉丝 · 旅店木桌前的晨光整备",
+    "animaCaption": "She sits sideways at a sunlit inn table at dawn, looking down while wiping a short sword blade with a linen cloth beside an open parchment map. A wooden oil bottle, a whetstone pouch, and a tin mug rest nearby. Curled map corners weighted with copper coins and a leaning canvas satchel add traveler grit. A shadowed wooden bed sits to the left, while a bright lattice window overlooking morning mist glows on the right. Crisp golden sunrise slices across cool wood shadows with floating dust motes in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open parchment map with copper coins and tin mug on table",
+        "bbox": [
+          0.56,
+          0.44,
+          0.86,
+          0.78
+        ]
+      },
+      {
+        "caption": "wooden lattice window flooding room with golden dawn light",
+        "bbox": [
+          0.06,
+          0.72,
+          0.58,
+          0.96
+        ]
+      },
+      {
+        "caption": "rustic timber bed with wool blanket in dim left corner",
+        "bbox": [
+          0.24,
+          0.03,
+          0.84,
+          0.28
+        ]
+      }
+    ]
   }
 }

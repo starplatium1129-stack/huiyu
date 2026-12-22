@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "texas_r18_candlelight_bed_wolf_passion",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 668,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "独自侧卧在深色丝绸床榻上，黑色暗纹长袖衬衫微敞，狼耳与尾巴轻搭床面，琥珀双眸在柔和烛火下卸去防备凝视近处",
+    "action": "侧卧在深色床榻与软毯间，狼耳微微放松，视线垂向床头摇曳的烛焰与搁置的茶杯",
     "adult": true,
     "adultArtistHint": "@mizuryu kei",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "cowboy shot, lying on side, eye level, intimate warm lighting",
+    "camera": "略高角度四分之三俯拍，自然广角构图，浅景深",
     "category": "卧室温存",
     "characterId": "texas_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "静谧的私人卧室内，德克萨斯侧卧在微凉的深色真丝床褥间。宽松的黑色暗纹男友风衬衫自然滑落半边香肩，露出冷白精致的锁骨。尖耸的狼耳与毛茸茸的尾巴随平稳呼吸轻缓微颤，琥珀色的眼眸在床头摇曳烛光中褪去白日的清冷与警惕，带着只为眼前人流露的深切柔情。",
+    "description": "深夜私人卧室里，她侧卧在深色丝绸床榻边，烛光与窗外微光交织出沉静而温柔的氛围。",
     "id": "texas_r18_candlelight_bed_wolf_passion",
     "kreaStyleHint": "r18_elegant_boudoir",
-    "lighting": "床头摇曳烛光与柔和暗金泛光",
-    "location": "罗德岛私人典雅卧室大床",
-    "mood": "深情极乐",
+    "lighting": "低照度暖色烛火与窗帘缝隙漏入的冷蓝夜色形成柔和冷暖对比",
+    "location": "现代典雅私人卧室，深色木质床架、厚重遮光窗帘与床头烛台",
+    "mood": "静谧、放松、温润、私密",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -30,31 +30,40 @@
       "partially unbuttoned"
     ],
     "outfitId": "black_lounge_shirt",
-    "promptProse": "Texas relaxes on her side atop dark silk bedsheets in a quiet bedroom, her oversized black pinstripe shirt unbuttoned and slipping off one bare shoulder while her wolf ears and tail rest calmly against the bedding. Flickering bedside candlelight softens her subtle blush and warm amber gaze directed at the viewer.",
+    "promptProse": "She reclines on her side across dark silk bedding with relaxed wolf ears resting gently against a plush pillow, looking down toward a flickering beeswax candle on the nightstand. A heavy brass candlestick, a half-empty porcelain teacup on a saucer, and a folded linen cloth sit on the dark walnut bedside table beside the bed. A scattered hardcover paperback with a ribbon bookmark, a glass carafe of water, and an unlit matchbox rest on the lower tray next to a draped soft blanket. Heavy velvet curtains hang along the far left wall around a tall window overlooking distant city lights, while a wooden headboard and framed monochrome print anchor the right background. Warm amber candlelight casts trembling shadows against cool moonlight edges as fine smoke curls upward in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
+      "reclining",
+      "on side",
       "wolf ears",
-      "wolf tail",
-      "medium hair",
-      "black pinstripe shirt",
-      "unbuttoned shirt",
-      "off-shoulder",
-      "collarbone",
-      "bare shoulders",
-      "lying on side",
-      "resting head on arm",
-      "hand on pillow",
-      "looking at viewer",
-      "soft blush",
-      "silk sheets",
-      "dark bedding",
+      "looking down",
       "bedroom",
-      "bedside candle",
-      "warm lighting",
-      "soft shadows",
-      "cinematic lighting",
-      "cowboy shot"
+      "dark silk bedding",
+      "soft blanket",
+      "pillow",
+      "wooden headboard",
+      "brass candlestick",
+      "candlelight",
+      "flickering flame",
+      "rising smoke",
+      "porcelain teacup",
+      "glass carafe",
+      "walnut nightstand",
+      "open book",
+      "matchbox",
+      "folded linen cloth",
+      "velvet curtains",
+      "night window",
+      "distant city lights",
+      "framed print",
+      "warm amber lighting",
+      "cool moonlight",
+      "chiaroscuro",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -69,8 +78,43 @@
       "lying_on_side"
     ],
     "timeOfDay": "深夜",
-    "title": "德克萨斯 · 烛火罗帐中的孤狼柔情",
-    "animaCaption": "She lies gently on her side on dark silk sheets with her black shirt slipping off one shoulder.",
-    "compositionIntent": "single"
+    "title": "德克萨斯 · 烛火卧室的孤狼静夜",
+    "animaCaption": "She reclines sideways across dark silk bedding with relaxed wolf ears resting on a pillow, looking down at a lit candle on the nightstand. A brass candlestick, a ceramic teacup on a saucer, and a folded linen cloth sit on the dark wood bedside table. An open paperback, a glass water carafe, and a matchbox clutter the table edge near a soft blanket. Thick curtains frame a window on the left revealing dim night lights, while the headboard and a wall print fill the right background. Warm candlelight contrasts with cool blue shadow as smoke drifts in a slightly elevated three-quarter view, candid wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.86,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "Brass candlestick with lit flame on dark nightstand",
+        "bbox": [
+          0.36,
+          0.06,
+          0.62,
+          0.21
+        ]
+      },
+      {
+        "caption": "Ceramic teacup and glass carafe on wooden tray",
+        "bbox": [
+          0.58,
+          0.05,
+          0.78,
+          0.23
+        ]
+      },
+      {
+        "caption": "Velvet curtains framing dark window with city lights",
+        "bbox": [
+          0.04,
+          0.02,
+          0.45,
+          0.22
+        ]
+      }
+    ]
   }
 }

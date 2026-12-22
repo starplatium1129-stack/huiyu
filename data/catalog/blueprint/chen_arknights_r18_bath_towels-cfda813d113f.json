@@ -1,43 +1,61 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_r18_bath_towels",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 543,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
-    "action": "裹着浴巾擦拭墨绿湿发",
+    "action": "坐在浴间木凳上低头用柔软棉布轻拭湿润发梢",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "cowboy shot",
+    "camera": "略高角度三分之二侧面抓拍宽幅构图，柔和浅景深",
     "category": "成人",
     "characterId": "chen_arknights",
-    "description": "浴室的大理石镜前弥漫着温热白汽，裹着大浴巾的陈正用毛巾轻轻擦拭着湿漉漉的墨绿秀发。水珠沿着饱满的胸部与紧致修长的大腿滑落，她转过脸娇嗔地瞪了你一眼——「敲门之后不马上说话……看傻了吗？还不快点拿吹风机过来帮我吹头发。」",
+    "description": "柔和灯光与氤氲水汽弥漫现代浴间，她坐在木凳上低头用柔软棉布轻拭湿润发梢。",
     "id": "chen_arknights_r18_bath_towels",
     "kreaStyleHint": "",
-    "lighting": "soft warm bathroom light",
-    "location": "龙门近卫局浴间",
-    "mood": "慵懒湿润",
+    "lighting": "镜面灯带暖白光柔照面部与发丝，与半透明雾气背景形成温馨反差",
+    "location": "龙门近卫局灯带镜前浴间",
+    "mood": "放松舒缓、暖雾微醺、居家静谧",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "bath_towel_wrap",
-    "promptProse": "Before the bathroom mirror, she dries her hair with a small towel held in both hands. A large white cotton towel with a navy border stays secured around her body. Warm light reaches her face through the steam as she glances toward the viewer.",
+    "promptProse": "She sits comfortably on a low hinoki wood stool inside a steam-softened bathroom, looking down gently as both hands press a soft folded linen cloth against the damp ends of her hair. Along the pale marble vanity sit a glass facial mist bottle, a wooden wide-tooth comb, and a ceramic soap dish glistening under warm light. Faint condensation streaking the backlit mirror edges, a couple of stray droplets near her feet on the slate tiles, and a wicker basket holding neatly rolled spare linen cloths add authentic quietness. A frosted glass shower partition holds wisps of fading steam to the left, while the illuminated wall mirror and floating stone counter anchor the right. Soft warm mirror lighting glows through misty air against cool slate shadows as delicate steam curls dissolve slowly in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "sitting",
+      "wooden stool",
+      "looking down",
+      "linen cloth",
+      "damp hair",
       "bathroom",
-      "mirror",
-      "white bath towel",
-      "navy trim",
-      "wet hair",
-      "drying hair",
-      "standing",
-      "steam",
-      "both hands",
-      "looking at viewer",
-      "warm lighting"
+      "illuminated mirror",
+      "condensation",
+      "marble vanity",
+      "mist bottle",
+      "wooden comb",
+      "soap dish",
+      "wicker basket",
+      "frosted glass",
+      "shower partition",
+      "rising steam",
+      "slate tiles",
+      "water droplets",
+      "warm backlighting",
+      "soft glow",
+      "cool shadows",
+      "photo background",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid",
+      "wide shot",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -47,7 +65,42 @@
       "steam"
     ],
     "timeOfDay": "夜晚",
-    "title": "陈 · 浴后",
-    "animaCaption": "The large towel stays secured while both hands dry her hair."
+    "title": "陈 · 浴后镜前木凳的轻拭湿发",
+    "animaCaption": "She sits on a low hinoki stool in a steam-softened bathroom, looking down while pressing a folded linen cloth against her damp hair. A glass mist bottle, a wooden comb, and a ceramic soap dish rest on the marble vanity. Condensation streaks on the mirror, tiny droplets near her feet, and a wicker basket of linen cloths feel lived-in. A frosted glass shower partition glows faintly to the left, while the illuminated wall mirror anchors the right. Warm mirror light softens misty air as steam wisps fade in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "mossCharacterBox": [
+      0.15,
+      0.34,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "illuminated wall mirror streaked with soft steam condensation",
+        "bbox": [
+          0.06,
+          0.62,
+          0.56,
+          0.96
+        ]
+      },
+      {
+        "caption": "frosted glass shower partition holding fading mist",
+        "bbox": [
+          0.05,
+          0.03,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "wooden comb and glass mist bottle on marble vanity",
+        "bbox": [
+          0.58,
+          0.64,
+          0.86,
+          0.88
+        ]
+      }
+    ]
   }
 }

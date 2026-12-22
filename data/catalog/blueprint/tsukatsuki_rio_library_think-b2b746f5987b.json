@@ -1,51 +1,62 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_library_think",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 881,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:55:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
-    "action": "靠书架沉思",
+    "action": "斜倚在书架旁的金属矮梯上沉思，视线略微偏向侧方长廊",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium shot, shallow depth of field",
+    "camera": "略微抬高的四分之三角度广角构图，几何线条干净冷峻，宽画幅",
     "category": "研讨会日常",
     "characterId": "tsukatsuki_rio",
     "coverageTags": [
       "daily"
     ],
-    "description": "千年中央绝密档案馆幽暗的书架前，莉音靠在金属隔板旁翻阅着古老的记录晶片，手腕上的银色腕表折射着冷光。她低声自语——「世人都以为我冷酷自负……但为了保护所有人，即便成为大家口中的‘大笨蛋’，我也必须做那个背负一切的观测者。」",
+    "description": "下午的千年图书馆安静肃穆，她倚坐在高耸的数据书架旁，指尖轻抵下颌，目光沉静地望向悬浮于半空的数据微光与远方长廊。",
     "id": "tsukatsuki_rio_library_think",
     "kreaStyleHint": "",
-    "lighting": "soft recessed ceiling lights",
-    "location": "千年图书馆",
-    "mood": "深不可测",
+    "lighting": "顶置冷白科技灯带与玻璃幕墙透入的下午柔光交织出理性氛围",
+    "location": "千年图书馆绝密档案区",
+    "mood": "理性、冷静、深谋远虑",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "seminar_uniform",
-    "promptProse": "Framed in a cool three-quarter medium shot amid the tall metallic stacks of Millennium central classified archive, Rio stands leaning lightly against a steel shelf partition examining an ancient record chip in her fingers, cold recessed ceiling light glinting off her silver wristwatch and deeply pensive expression.",
+    "promptProse": "She perches quietly against the side rail of a sleek metallic library ladder beside towering glass-fronted archive stacks, resting one hand thoughtfully near her chin while looking away down the aisle. Stacked tablet readers sit on a narrow floating shelf beside translucent data folders and a brushed steel stylus. Loose stylus caps, tiny printed index cards, and a dark thermal tumbler gather along the polished slate floor ledge. Floor-to-ceiling luminous shelves fill the left corridor while cool glass partitions and geometric ceiling beams extend far to the right. Crisp afternoon light meets cool cyan accent glow in a slightly elevated three-quarter candid wide shot with crisp depth of field.",
     "promptTokens": [
-      "high-tech central archive",
-      "tall metal bookshelves",
-      "standing",
-      "leaning against metal shelf",
-      "holding glowing data record chip",
-      "silver wristwatch",
-      "looking down",
-      "deep pensive expression",
-      "cool serious gaze",
-      "afternoon",
-      "soft recessed ceiling lights",
-      "subtle metallic reflections",
-      "cool quiet shadows",
-      "medium shot",
+      "1girl",
+      "perching",
+      "looking away",
+      "hand near chin",
+      "library ladder",
+      "archive stacks",
+      "tablet reader",
+      "translucent folders",
+      "metal stylus",
+      "index cards",
+      "thermal tumbler",
+      "slate floor",
+      "glass partitions",
+      "ceiling beams",
+      "cyan accent light",
+      "cool white light",
+      "geometric architecture",
+      "futuristic library",
+      "minimalist interior",
+      "calm focus",
+      "soft shadows",
+      "clean composition",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "sci-fi library"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "millennium",
@@ -54,7 +65,42 @@
       "thinking"
     ],
     "timeOfDay": "下午",
-    "title": "调月莉音 · 绝密档案馆深思",
-    "animaCaption": "In a cool three-quarter medium shot inside a classified metal archive library, she leans against a steel shelf examining an old record chip with a deeply pensive expression under soft recessed ceiling lights."
+    "title": "调月莉音 · 绝密档案馆的沉思",
+    "animaCaption": "She perches against a metallic ladder beside tall archive stacks, resting one hand near her chin while looking away down the aisle. Tablet readers, translucent folders, and a steel stylus sit close by. Index cards, a stylus cap, and a dark tumbler rest along the ledge. Luminous shelves fill the left corridor, while glass partitions and beams stretch right. Cool diffused afternoon light blends softly with glowing cyan accent strips in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "towering luminous glass-fronted archive stacks lining the left aisle",
+        "bbox": [
+          0.08,
+          0.02,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "stacked tablet readers and translucent data folders on a sleek shelf",
+        "bbox": [
+          0.46,
+          0.6,
+          0.72,
+          0.86
+        ]
+      },
+      {
+        "caption": "cool geometric glass partitions receding into the right corridor",
+        "bbox": [
+          0.1,
+          0.74,
+          0.78,
+          0.97
+        ]
+      }
+    ]
   }
 }

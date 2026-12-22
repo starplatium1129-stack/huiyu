@@ -1,52 +1,62 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_r18_tracksuit_unzipped",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1010,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "拉开运动服拉链展露爆乳，双手羞耻半遮半掩，面红娇喘",
+    "action": "屈膝蜷坐在器械箱旁低头望向脚边的吉他盒与踏板效果器，耳尖微红",
     "adult": true,
     "adultArtistHint": "@asakura maru",
     "animaStyleHint": "r18_sensual_art",
-    "camera": "cowboy shot, slightly low-angle three-quarter view beside the studio amplifiers",
+    "camera": "微俯斜三分之二广角构图，营造安静局促空间感",
     "category": "私密情欲",
     "characterId": "gotoh_hitori",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "排练结束后的隔音室角落，粉色运动服拉链被一路拉到底，露出毫无内衣束缚的极品爆乳。沉甸甸的雪乳随着心跳微微晃动，粉嫩的乳晕在阴影中若隐若现。波奇酱满脸通红地想要伸手遮掩却欲拒还迎，娇喘连连地看着视线前方的恋人——「请、请不要一直盯着看……我的身材……真的没有那么奇怪啦……」",
+    "description": "夜晚排练室灯影微暗，她蜷坐在低矮器械木箱旁抱紧双臂，低头望着脚边敞开的吉他盒与盘绕连接线，神情腼腆局促。",
     "id": "gotoh_hitori_r18_tracksuit_unzipped",
     "kreaStyleHint": "",
-    "lighting": "排练室昏暗顶灯与阴影边缘对比",
-    "location": "排练室昏暗器械角落",
-    "mood": "羞耻诱惑",
+    "lighting": "角落一盏暖黄落地灯映亮木箱与琴盒，远端排练室沉入冷蓝阴影",
+    "location": "夜晚昏暗的排练室器械与音箱角落",
+    "mood": "内敛、安静、略带害羞的深夜独处",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "pink_tracksuit_shorts",
-    "promptProse": "Viewed from a slightly low three-quarter perspective beside the amplifiers in a dim soundproof rehearsal room, adult Hitori stands wearing black shorts with her white-striped pink tracksuit unzipped wide open, topless and blushing furiously as both trembling hands hover before her large bare breasts.",
+    "promptProse": "She sits curled slightly beside a scuffed black equipment crate in a dim rehearsal room corner, hugging her arms softly together while looking down at an open hard-shell guitar case. On the worn wooden floorboards rest a dark electric guitar neck, coiled audio cables, and a metal effects pedalboard glowing with tiny amber LEDs. Stray guitar picks, taped floor markings, and a half-full plastic water bottle clutter the shadow near her feet. A tall stack of mesh-front amplifiers anchors the left wall, acoustic foam panels line the right edge, and a closed padded door recedes into the dark rear room. Warm low corner lamp light meets cool midnight blue shadow as faint dust hangs still in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "adult",
-      "pink tracksuit",
-      "open jacket",
-      "topless",
-      "black shorts",
-      "covering breasts",
-      "blush",
-      "amplifier",
-      "white stripes",
-      "standing",
-      "ceiling light",
-      "embarrassed",
+      "sitting curled",
+      "looking down",
+      "off-camera gaze",
+      "equipment crate",
+      "guitar case",
+      "electric guitar",
+      "audio cables",
+      "effects pedalboard",
+      "amber indicator lights",
+      "guitar picks",
+      "floor tape",
+      "water bottle",
+      "wooden floorboards",
+      "stacked amplifiers",
+      "acoustic foam",
+      "padded door",
       "rehearsal room",
-      "dim lighting",
-      "cowboy shot",
+      "night interior",
+      "warm corner lamp",
+      "cool blue shadow",
+      "high contrast",
+      "quiet solitude",
+      "slightly elevated view",
       "three-quarter view",
-      "slightly low angle"
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "rehearsal_room",
@@ -64,7 +74,42 @@
       "low_angle"
     ],
     "timeOfDay": "夜晚",
-    "title": "后藤一里 · 运动服下的隐藏巨乳",
-    "animaCaption": "Framed from a slightly low three-quarter angle inside the dimly lit soundproof rehearsal studio beside stacked amplifiers, adult Bocchi stands in black shorts with her pink tracksuit jacket unzipped wide, exposing her large bare breasts and pink nipples. Both hands hover flustered in front of her chest as a deep blush floods her face under overhead studio light."
+    "title": "后藤一里 · 昏暗排练室的安静角落",
+    "animaCaption": "She sits curled beside a black equipment crate in the dim rehearsal room, arms tucked gently while looking down at an open guitar case. An electric guitar neck, coiled audio cables, and a lit pedalboard rest on the floorboards. Stray picks, floor tape, and a water bottle scatter nearby in soft shadow. Stacked amplifiers fill the left wall, acoustic foam panels line the right, and a padded door sits behind. Warm lamp glow meets cool midnight shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.23,
+      0.34,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "open guitar case with coiled cables",
+        "bbox": [
+          0.6,
+          0.56,
+          0.88,
+          0.86
+        ]
+      },
+      {
+        "caption": "tall stack of mesh-front amplifiers",
+        "bbox": [
+          0.1,
+          0.03,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "dark acoustic foam wall panels",
+        "bbox": [
+          0.12,
+          0.72,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

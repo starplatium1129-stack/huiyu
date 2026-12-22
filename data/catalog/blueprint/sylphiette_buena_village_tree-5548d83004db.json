@@ -1,47 +1,59 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_buena_village_tree",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 464,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:45:09.309283800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
-    "action": "双手捧着晶莹水球，绿发在阳光与微风中扬起",
+    "action": "坐在古树盘根草坡上，低头凝视掌心上方旋转的晶莹魔法水球",
     "adult": false,
-    "camera": "three quarter view, medium shot",
+    "camera": "略高机位四分之三广角抓拍，将树冠、村庄远景与魔法水光一并收入画面",
     "category": "日常羁绊",
     "characterId": "sylphiette",
     "coverageTags": [
       "iconic",
       "daily"
     ],
-    "description": "布耶纳村绿草如茵的小丘上，巨大的古树在微风中沙沙作响。希露菲双手捧起晶莹的水球，翠绿短发与尖尖的精灵耳迎着阳光和微风。她向你露出开心的笑容——「鲁迪你看！按照你教我的方法，我真的不用念咒语就能凝聚出水球了！」",
+    "description": "布耶纳村口古树树荫下的草坡上，她盘腿坐在盘根错节的树根间，双手轻捧一枚晶莹浮空的魔法水球。",
     "id": "sylphiette_buena_village_tree",
-    "lighting": "dappled_sunlight",
-    "location": "布耶纳村口巨大古树下",
-    "mood": "温柔细腻",
+    "lighting": "日间明亮日光透过层叠树叶洒下斑驳碎影，水球内部折射出清透青蓝微光",
+    "location": "布耶纳村外开阔草坡上的巨大古橡树树荫下",
+    "mood": "纯真宁静、奇幻温柔",
     "negativeTokens": [],
     "outfitId": "default_mage_robe",
-    "promptProse": "Standing beneath the wide leafy branches of the ancient oak tree on the grassy hillside outside Buena Village, Sylphiette wears her hooded sage-green capelet over her ivory shirt and pleated skirt. She cups both hands gently together to hold a clear, shimmering sphere of conjured water floating just above her palms, smiling brightly toward the viewer to share her silent-casting progress. Filtered daylight breaks through the swaying foliage above, refracting cleanly through the floating water orb onto her fingers.",
+    "promptProse": "She sits on the thick moss-covered roots of an ancient oak tree on a grassy hillside outside a quiet village, looking down gently as she cups her hands around a hovering translucent sphere of swirling magical water. A small carved wooden practice staff leans against the furrowed bark beside her alongside a woven picnic basket with a partially tied cloth cover. Clover blossoms and stray oak leaves dot the sunlit grass, a scuffed leather satchel rests near her feet, and tiny droplets of mist bead on the blades below the floating orb. The massive knotted tree trunk fills the left side of the frame, while winding dirt paths and timber-roofed village cottages stretch across green meadows on the right. Cool leafy shade contrasts against warm afternoon meadow light as glowing water ripples scatter soft reflections in an elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "standing",
+      "ancient oak tree",
+      "mossy tree roots",
+      "sitting on roots",
+      "looking down",
+      "elf ears",
+      "floating water sphere",
+      "water magic",
       "cupped hands",
-      "water",
-      "magic",
-      "orb",
-      "happy smile",
-      "looking at viewer",
-      "tree",
-      "grass",
-      "hill",
-      "outdoors",
-      "day",
+      "glowing ripples",
+      "wooden staff",
+      "woven basket",
+      "leather satchel",
+      "clover field",
+      "fallen oak leaves",
+      "mist droplets",
+      "grassy hillside",
+      "winding dirt path",
+      "fantasy village",
+      "timber cottages",
+      "green meadows",
       "dappled sunlight",
-      "three quarter view",
-      "medium shot"
+      "cool tree shade",
+      "cyan light reflection",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "fantasy landscape"
     ],
     "recommendedEngine": "anima-miaomiao-v1.2",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "tree",
       "countryside",
@@ -64,7 +76,42 @@
       "mushoku tensei"
     ],
     "identityProseOverride": "Adult Sylphiette from Mushoku Tensei, with short green hair, red eyes and pointed elf ears.",
-    "animaCaption": "Beneath the ancient village oak tree in her sage-green capelet, Sylphiette cups a glowing conjured water sphere between her palms and smiles happily toward the viewer. Dappled daylight filters through the leaves and refracts brightly across her hands.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits on the mossy roots of an ancient oak tree outside a rural village, gazing down at a shimmering sphere of magical water floating between her cupped palms. A wooden practice staff leans beside the furrowed bark next to a small woven basket. Wild clover, scattered oak leaves, glistening mist droplets, and a worn leather satchel near her feet ground the hillside spot. The wide oak trunk anchors the left side, while sunlit green fields and rustic village cottages unfold on the right. Dappled tree shade contrasts with bright meadow sun and soft cyan water glow in an elevated three-quarter candid wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.36,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved wooden practice staff leaning against furrowed oak tree bark",
+        "bbox": [
+          0.22,
+          0.14,
+          0.82,
+          0.31
+        ]
+      },
+      {
+        "caption": "woven picnic basket resting on sunlit clover grass near hillside slope",
+        "bbox": [
+          0.6,
+          0.68,
+          0.85,
+          0.88
+        ]
+      },
+      {
+        "caption": "ancient oak tree trunk with mossy exposed roots spreading across grass",
+        "bbox": [
+          0.05,
+          0.02,
+          0.9,
+          0.34
+        ]
+      }
+    ]
   }
 }

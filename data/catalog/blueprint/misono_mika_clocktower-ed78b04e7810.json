@@ -1,50 +1,65 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_clocktower",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 893,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
-    "action": "站在钟楼俯瞰学院",
+    "action": "斜倚钟楼石栏俯瞰夕阳下的崔尼蒂学院",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "wide shot, low angle",
+    "camera": "略低仰角斜侧广角抓拍，突出宏伟钟面与天际线",
     "category": "茶会权谋",
     "characterId": "misono_mika",
     "coverageTags": [
       "daily"
     ],
-    "description": "古老钟楼的最顶层，轻柔的微风吹拂着未花的浅粉连衣裙与象牙白开衫与粉色长发。她倚着石雕护栏俯瞰着下方的学园，回过头对你展颜一笑——「从这里看下去景色超棒对吧？但是对我来说……能和老师一起站在这里，才是最棒的奇迹哦。」",
+    "description": "黄昏的余晖笼罩崔尼蒂钟楼顶端，她斜倚在雕花石栏上望向远处的学院尖塔，微风拂动发梢。",
     "id": "misono_mika_clocktower",
     "kreaStyleHint": "",
-    "lighting": "夕光与机械阴影",
-    "location": "崔尼蒂钟楼",
-    "mood": "俯瞰众生",
+    "lighting": "浓烈金色夕阳斜照与钟楼机械阴影形成温暖而深邃的对比",
+    "location": "崔尼蒂钟楼顶层观景露台",
+    "mood": "舒展自由，黄昏里带着一丝沉思",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "casual_pink",
-    "promptProse": "Mika turns a smile toward the viewer from the clocktower balustrade, the academy spread below. Sunset catches her hair while the clock mechanism casts long shadows over the stone.",
+    "promptProse": "She leans comfortably sideways against the carved stone balustrade of the clocktower terrace, looking down across the distant academy rooftops while her fingers trace the weathered railing edge. A small silver hand mirror, a ribbon-wrapped parcel box, and an unlit brass lantern rest on the flat parapet beside her elbow. Wind-blown dry leaves, tiny pebbles from crumbling mortar, and a folded paper note sit near her feet on the stone floor tiles. The giant bronze clock face and interlocking gears loom heavily to the left, while sunlit gothic spires and drifting evening clouds stretch far out to the right. Blazing amber sunset light clashes with deep indigo clockwork shadows as wisps of hair and loose leaves flutter in a low-angle three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "standing",
-      "leaning on railing",
-      "looking back",
-      "looking at viewer",
-      "smile",
-      "wind",
-      "floating hair",
+      "1girl",
+      "solo",
+      "leaning",
+      "stone balustrade",
+      "looking down",
+      "serene expression",
+      "gold halo",
       "clocktower",
-      "stone railing",
-      "cityscape",
+      "balcony terrace",
       "sunset",
-      "warm lighting",
-      "long shadows",
-      "low angle",
-      "wide shot"
+      "bronze clock face",
+      "giant gears",
+      "hand mirror",
+      "parcel box",
+      "brass lantern",
+      "dry leaves",
+      "folded note",
+      "gothic spires",
+      "academy skyline",
+      "orange clouds",
+      "amber sunlight",
+      "deep shadows",
+      "golden hour",
+      "wind",
+      "high altitude",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "cinematic lighting",
+      "atmospheric"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "trinity",
@@ -54,7 +69,42 @@
       "sunset"
     ],
     "timeOfDay": "黄昏",
-    "title": "圣园未花 · 钟楼顶端的清风",
-    "animaCaption": "Leaning on the stone balustrade atop the clocktower, she glances back with a bright smile as dusk wind lifts her hair. Golden sunset light and long clockwork shadows stretch over the academy below."
+    "title": "圣园未花 · 钟楼栏杆边的黄昏微风",
+    "animaCaption": "Leaning against the stone balustrade of the clocktower, she looks down over the academy rooftops while touching the railing. A silver hand mirror, a wrapped parcel, and a brass lantern sit on the parapet nearby. Dry leaves, stone dust, and a folded note rest near her feet on the terrace tiles. Giant bronze gears loom to the left, while gothic spires and glowing sunset clouds spread across the right. Amber dusk light contrasts against deep mechanical shadows as wind stirs loose leaves in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.38,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "giant bronze clock mechanism and interlocking gears",
+        "bbox": [
+          0.05,
+          0.02,
+          0.78,
+          0.31
+        ]
+      },
+      {
+        "caption": "unlit brass lantern and parcel box on parapet",
+        "bbox": [
+          0.56,
+          0.68,
+          0.78,
+          0.88
+        ]
+      },
+      {
+        "caption": "distant gothic spires bathed in golden sunset",
+        "bbox": [
+          0.18,
+          0.72,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,47 +1,97 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_after_night_map",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2498,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "rena_liechtenauer_after_night_map",
     "characterId": "rena_liechtenauer",
     "outfitId": "blue_cardigan",
     "title": "蕾娜·莉希特娜瓦 · 一起画的地图",
     "category": "恋爱后日谈",
-    "description": "你们把去过的地方标在地图上。蕾娜又在空白处画了一个小圈，问下次能不能一起去那里；这回她特意把路线也记清楚了。",
-    "location": "home table",
-    "action": "又在空白处画了一个小圈，问下次能不能一起去那里；这回她特意把路线也记清楚了",
+    "description": "傍晚家中温暖木桌，台灯光圈里铺着一张手绘旅行地图。她坐在木桌前俯身摊开地图，执笔在空白处微笑着画下小圈路线。",
+    "location": "傍晚温暖灯光的居家木桌前",
+    "action": "坐在温暖木桌前俯身摊开手绘地图，执笔在空白处画下小圈路线",
     "timeOfDay": "evening",
-    "lighting": "desk lamp",
-    "camera": "three quarter view, medium shot",
-    "mood": "期待",
-    "promptProse": "Seated comfortably at a warm wooden table in the evening in her light blue cardigan and white shirt, Lena leans over a wide unfolded paper map already dotted with small hand-drawn notes. Resting the tip of a wooden pencil beside a freshly circled spot along the margin, she looks up toward the viewer with an eager, expectant smile. A shaded desk lamp casts a cozy golden circle across the folded route lines and her hands.",
+    "lighting": "暖黄吊灯局部聚焦与室内柔和暗影",
+    "camera": "略高斜俯桌面三分之二广角，前景茶杯微虚",
+    "mood": "亲昵期待、温馨烟火气",
+    "promptProse": "She sits bent softly over a scarred pine dining table, steadying the curling corner of a hand-drawn travel map with one palm while looking down intently to sketch small inked route circles along its blank margin. A wooden tray holding two ceramic mugs of warm cocoa and a brass pencil sharpener sits cleanly to the right of the open chart. Short colored pencil stubs, crumbled white eraser dust, tiny folded paper markers, and a vintage brass compass crowd the worn tabletop. On the left, dark dusk settles past lace-trimmed window glass overlooking quiet garden shrubs, while on the right pale kitchen shelves stacked with stoneware bowls glow dimly in the background. Intimate amber pendant lighting shapes rich wooden warmth against cool twilight blue shadows as her pen tip glides gently across textured grain, shot from a slightly elevated candid wide angle.",
     "promptTokens": [
-      "sitting",
-      "table",
-      "map",
-      "holding pencil",
-      "writing",
-      "looking at viewer",
-      "smile",
-      "desk lamp",
-      "warm lighting",
-      "indoors",
-      "evening",
-      "room",
-      "three quarter view",
-      "medium shot"
+      "sitting at dining table",
+      "leaning forward",
+      "drawing on map",
+      "looking down",
+      "off-camera gaze",
+      "hand-drawn travel map",
+      "curled paper corner",
+      "ink pen",
+      "colored pencil stubs",
+      "brass compass",
+      "eraser shavings",
+      "ceramic cocoa mugs",
+      "wooden serving tray",
+      "brass pencil sharpener",
+      "scarred pine table",
+      "lace window curtains",
+      "dusk garden shrubs",
+      "stoneware bowls",
+      "warm kitchen shelves",
+      "cozy home interior",
+      "amber pendant light",
+      "cool twilight shadows",
+      "textured paper grain",
+      "intimate warmth",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Leaning over an unfolded travel map at the wooden table, Lena rests her pencil beside a freshly circled destination and looks up at the viewer with an eager smile. Warm desk lamplight pools over the paper route and her light blue cardigan.",
+    "animaCaption": "She sits leaning over a cozy wooden dining table holding down a large hand-drawn map, looking downward closely while sketching tiny pencil route loops across an open corner. Two steaming ceramic cocoa mugs and a tiny brass compass rest nearby along the table edge. Colored pencil stubs, curled eraser shavings, and folded paper scraps lie scattered beside the chart. On the left, twilight darkens past soft lace curtains framing quiet bushes, while warm ceramic kitchen shelves fade into soft glow on the right. Golden overhead light creates gentle contrast against cool evening shadows as warm vapor lifts faintly, framed from an elevated candid wide view.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open hand-drawn travel map marked with small inked route circles and compass",
+        "bbox": [
+          0.56,
+          0.26,
+          0.88,
+          0.64
+        ]
+      },
+      {
+        "caption": "wooden tray holding two steaming ceramic cocoa mugs along tabletop edge",
+        "bbox": [
+          0.54,
+          0.66,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "soft lace-trimmed window glass overlooking quiet twilight garden foliage",
+        "bbox": [
+          0.08,
+          0.04,
+          0.56,
+          0.24
+        ]
+      }
+    ]
   }
 }

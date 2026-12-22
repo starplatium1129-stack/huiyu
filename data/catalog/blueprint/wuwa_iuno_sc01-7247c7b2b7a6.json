@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_iuno_sc01",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3701,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "立于黄铜浑天仪旁轻拨星环，微抬下巴傲娇浅笑",
+    "action": "微微俯身在露天观星石台前，低头用指尖拨动黄铜浑天仪星环推演星象",
     "adult": false,
-    "animaCaption": "Standing beside a spinning brass astrolabe atop an open-air mountain observatory under a full moon, she touches a celestial ring with a composed, knowing smile.",
-    "camera": "中景，微仰视，璀璨银河与天文仪器背景",
+    "animaCaption": "Leaning forward over a carved stone plinth at an open-air night observatory, she looks down intently while turning the nested brass rings of an armillary astrolabe. Hand-drawn star charts, brass dividers, a warm glass oil lamp, charcoal pencils, indigo ink, and a moonstone paperweight clutter the stone surface. A deep starry sky and glowing crescent moon open beyond the marble rail to the left while carved columns and a brass telescope anchor the shadowed right. Cool silver moonlight meets warm amber lamplight across the engraved brass, framed from a slightly elevated three-quarter candid wide angle.",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "索拉里斯日常",
     "characterId": "iuno_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "七丘最高处的露天月轮观星塔台上，悬浮着精密的黄铜天文星盘，尤诺身着银蓝星纱百褶神装，指尖轻拨旋转星环，清冷双眸望向镜头。",
+    "description": "清朗星夜下的七丘露天月轮观星塔微风轻拂，尤诺微微俯身靠近刻满星轨的石质观测台，低头指尖轻拨大型黄铜浑天仪的嵌套星环，眉梢带着认真又略显倔强的神采。观测台上铺着泛黄手绘星图羊皮卷、黄铜分规与一盏散发柔光的玻璃防风油灯，台角散落着几支削尖炭笔、蓝墨水瓶与镇纸月光石，左侧开阔露台外繁星与弯月低垂深蓝夜空，右侧则是雕刻月相浮雕的大理石柱与望远镜支架。",
     "id": "wuwa_iuno_sc01",
-    "lighting": "满月银辉与星盘蓝白全息星轨微光",
-    "location": "七丘露天月轮观星塔",
+    "lighting": "清冷银白月光星辉与观测台暖黄玻璃油灯对比",
+    "location": "七丘露天月轮观星塔黄铜浑天仪观测台",
     "mature": false,
-    "mood": "清冷神秘",
+    "mood": "神秘静谧又专注认真的星夜观测感",
     "negativeTokens": [
       "daylight",
       "clouds"
@@ -29,28 +29,37 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "lunar_oracle_chiton",
-    "promptProse": "High atop Septimont's open-air lunar observatory beneath a starry sky, Iuno rests her fingertips on a rotating brass astrolabe in her white-and-sapphire oracle attire.",
+    "promptProse": "She leans slightly forward over a carved stone observation plinth atop the open-air lunar observatory at night, looking down with focused pride as her fingertips rotate the nested brass rings of an intricate armillary astrolabe. Spread across the stone ledger beside the instrument are hand-drawn star-chart parchments, brass dividers, and a small glass storm oil lamp casting a warm amber pool. Sharpened charcoal pencils, a stoppered bottle of indigo ink, and a smooth moonstone paperweight sit casually along the ledge. A vast deep-indigo starry sky and glowing crescent moon open beyond the marble balustrade to the left, while lunar-relief stone columns and a brass telescope mount frame the shadowed terrace on the right. Crisp silver moonlight glints along the etched brass against the warm oil-lamp glow; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "twin tails",
-      "long hair",
-      "crescent hair ornament",
-      "white and blue dress",
-      "pleated dress",
-      "blue ribbons",
-      "detached sleeves",
-      "standing",
-      "touching brass astrolabe",
-      "slight smile",
-      "looking at viewer",
-      "open-air observatory",
+      "leaning forward",
+      "looking down",
+      "adjusting astrolabe",
+      "brass astrolabe",
+      "armillary sphere",
+      "star chart",
+      "parchment",
+      "brass dividers",
+      "oil lamp",
+      "charcoal pencils",
+      "ink bottle",
+      "stone table",
+      "telescope",
+      "marble balustrade",
+      "marble columns",
+      "observatory",
+      "crescent moon",
       "starry sky",
-      "full moon",
+      "outdoors",
       "night",
       "moonlight",
-      "blue glow",
-      "medium shot"
+      "warm and cool contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -65,6 +74,41 @@
       "medium shot"
     ],
     "timeOfDay": "夜晚",
-    "title": "尤诺 · 月轮观星塔黄铜星盘星象推演"
+    "title": "尤诺 · 月轮观星塔伏案拨动黄铜星盘",
+    "mossCharacterBox": [
+      0.08,
+      0.48,
+      0.97,
+      0.9
+    ],
+    "mossObjects": [
+      {
+        "caption": "Intricate rotating brass armillary astrolabe standing beside unfurled hand-drawn star-chart parchments on stone.",
+        "bbox": [
+          0.36,
+          0.1,
+          0.94,
+          0.52
+        ]
+      },
+      {
+        "caption": "Warm glowing glass storm oil lamp beside brass dividers, charcoal pencils, and an indigo ink bottle.",
+        "bbox": [
+          0.6,
+          0.02,
+          0.94,
+          0.28
+        ]
+      },
+      {
+        "caption": "Glowing crescent moon and dense constellations across a deep indigo night sky on the upper left.",
+        "bbox": [
+          0.02,
+          0.02,
+          0.38,
+          0.42
+        ]
+      }
+    ]
   }
 }

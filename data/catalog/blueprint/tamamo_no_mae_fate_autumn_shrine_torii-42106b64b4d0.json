@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_autumn_shrine_torii",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19119,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-08T11:48:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_autumn_shrine_torii",
     "characterId": "tamamo_no_mae_fate",
-    "title": "玉藻前 · 红叶千本鸟居的狡黠回眸",
+    "title": "玉藻前 · 红叶千本鸟居石阶小憩",
     "category": "和风奇幻",
-    "action": "拾级而上红叶映照的千本鸟居石阶，驻足回眸比出经典小狐狸手势俏皮一笑",
-    "location": "红枫如火、光影斑驳的古山神社千本鸟居长阶",
+    "action": "侧身坐在红叶覆盖的古神社石阶边缘，轻轻晃动半开的折扇望向远处枫林",
+    "location": "午后光影斑驳、朱红千本鸟居绵延的古山神社长阶",
     "timeOfDay": "午后",
-    "lighting": "秋日暖阳穿透朱红鸟居与红枫叶隙洒下斑驳金色斜光，烘托灵动温暖氛围",
-    "camera": "medium full shot, looking back over shoulder, leading-lines perspective",
-    "mood": "轻快俏皮、充满「Mikon♪」亲切活力的秋日参拜同行",
+    "lighting": "午后斜阳穿透红枫与鸟居间隙形成明暗交替的暖金光带",
+    "camera": "略低机位广角斜拍，沿千本鸟居纵深展开层层红叶与石阶，横图构图",
+    "mood": "华丽悠然、秋意盎然",
     "adult": false,
     "sampleRating": "All",
     "kreaStyleHint": "light_novel_cover",
     "animaStyleHint": "light_novel_cover",
-    "description": "深秋午后的山间神社铺满火红枫叶，一重重朱红鸟居沿着青苔石阶蜿蜒通向山顶。走在前头带路的玉藻前忽然轻快地转过身来，青蓝和风振袖随转身划出柔美弧线，蓬松樱粉大狐尾在身后俏皮晃动。她扬起手指比出标志性的小狐狸手势，亮晶晶的琥珀金瞳弯成月牙——「发什么呆呀御主，再走慢一点，小玉可要跑去前面偷吃团子咯♪」",
+    "description": "红枫如火的古山神社千本鸟居石阶途中，她侧身坐在铺满落叶的石阶边轻晃折扇赏看飘落红叶。",
     "outfitId": "standard",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -36,29 +36,73 @@
       "sunlight"
     ],
     "promptTokens": [
-      "vermilion torii tunnel",
+      "vermilion torii gates",
+      "senbon torii",
       "mossy stone steps",
+      "sitting on steps",
+      "looking to the side",
+      "fox ears",
+      "animal ears",
+      "painted folding fan",
+      "autumn maple leaves",
+      "japanese maple",
+      "falling leaves",
+      "stone lantern",
+      "lichen",
+      "cloth pouch",
+      "damp moss",
+      "fallen twigs",
+      "afternoon sunlight",
+      "dappled shadows",
+      "warm crimson palette",
+      "deep gate shadows",
       "mountain shrine",
-      "autumn",
-      "falling maple leaves",
-      "standing",
-      "looking back",
-      "looking at viewer",
-      "fox shadow puppet",
-      "playful smile",
-      "small fang",
-      "fluffy fox tail",
-      "dappled golden sunlight",
-      "afternoon",
-      "cowboy shot",
-      "leading lines",
-      "depth of field"
+      "mystical atmosphere",
+      "low-angle wide shot",
+      "candid shot",
+      "depth of field",
+      "cinematic perspective"
     ],
     "negativeTokens": [],
-    "promptProse": "Framed in a dynamic three-quarter cowboy shot partway up mossy stone steps winding through an endless tunnel of vermilion torii gates framed by fiery autumn maples, Tamamo-no-Mae pauses and turns playfully back over her shoulder toward the viewer. Raising one hand in a cheeky fox gesture with a bright smile and tiny fang, dappled golden afternoon light dances across her kimono and swaying tail.",
-    "animaCaption": "In a cowboy shot on mossy shrine steps inside a vermilion torii tunnel with drifting red maple leaves, she turns back over her shoulder making a playful fox hand gesture with a bright smile in dappled golden light.",
+    "promptProse": "She sits sideways along the edge of worn mossy stone steps winding beneath towering vermilion torii gates, turning her head to the side with a relaxed smile as she lightly waves a painted folding fan toward drifting maple leaves. Thick drifts of crimson and copper autumn leaves blanket the lower risers beside an old lichen-speckled stone lantern. A small lacquered hand mirror rests tucked into a soft cloth pouch on the step next to her, damp moss clings to stone fissures, and fallen twigs settle near her feet. A soaring curve of closely spaced vermilion pillars recedes uphill to the left, while gnarled scarlet Japanese maple branches arch across sunlit stone balustrades on the right. Rich afternoon sunlight alternates with deep cool gate shadows as swirling crimson leaves cut across a slightly low-angle candid wide shot with cinematic depth of field.",
+    "animaCaption": "She sits sideways on mossy stone steps beneath vermilion torii gates, looking to the side as she gently waves a painted folding fan toward falling autumn leaves. Thick drifts of crimson maple leaves and a weathered stone lantern anchor the foreground stairs. A small cloth pouch holding a lacquered hand mirror sits beside her, while damp moss and fallen twigs rest near her feet. A curved tunnel of vermilion torii pillars climbs to the left, and fiery maple branches overhang the stone edge on the right. Golden afternoon beams break through deep shadowed arches as leaves whirl across a low-angle candid wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.36,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered stone lantern dusted with lichen and fallen crimson maple leaves",
+        "bbox": [
+          0.34,
+          0.68,
+          0.82,
+          0.89
+        ]
+      },
+      {
+        "caption": "curving row of tall vermilion torii gate pillars climbing mossy steps",
+        "bbox": [
+          0.06,
+          0.02,
+          0.82,
+          0.3
+        ]
+      },
+      {
+        "caption": "thick pile of scarlet and copper maple leaves resting across foreground step",
+        "bbox": [
+          0.72,
+          0.14,
+          0.94,
+          0.44
+        ]
+      }
+    ]
   }
 }

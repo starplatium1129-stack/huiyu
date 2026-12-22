@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "horn_arknights_flower_shop",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3000,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "horn_arknights_flower_shop",
     "characterId": "horn_arknights",
     "outfitId": "flower_olive",
     "title": "号角 · 一束白花",
     "category": "泰拉日常",
-    "description": "店主替白花系好纸绳，她接过来，仔细护住花瓣。回程路上，她打算先去探望一位老朋友。",
-    "location": "花店",
-    "action": "接过包装好的花",
+    "description": "上午花店里清香弥漫，她轻倚在涂漆木工作台边接过用牛皮纸包裹的白百合花束，低头审视湿润柔嫩的花瓣。",
+    "location": "上午阳光通透的木质花店工作台前",
+    "action": "倚在工作台边双手稳稳接过包扎整齐的白花花束，低头静看花瓣上的水珠",
     "timeOfDay": "上午",
-    "lighting": "店窗日光",
-    "camera": "中景，花束与柜台同框",
-    "mood": "温柔",
+    "lighting": "明亮上午天光从临街大窗洒入，照亮浅白花瓣与牛皮纸折痕",
+    "camera": "略低斜三分之二广角构图，带前景花瓶与木架纵深",
+    "mood": "素净、温柔而带着怀念意味的晨间",
     "sceneTags": [
       "standing",
       "holding bouquet",
@@ -25,27 +25,78 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "Standing outside a cobblestone street corner florist, Horn accepts a neat, kraft-paper wrapped bouquet of white lilies and silver eucalyptus with a gentle, appreciative nod. Buckets of colorful seasonal blooms, iron plant stands, and bright morning sunbeams bouncing off shop windows surround her structured military coat with crisp botanical freshness.",
-    "animaCaption": "Standing outside a cobblestone corner florist, she receives a kraft-paper bouquet of white lilies with a composed, appreciative nod. Bright morning sunbeams bounce off the shop window and colorful buckets of fresh blooms.",
+    "promptProse": "She leans gently against a painted timber florist workbench, receiving a neatly wrapped bouquet of white lilies in crisp kraft paper while looking down at the dewy petals. On the worn wood table sit clear glass vases, steel trimming shears, and coiled green floral ribbon spools. Freshly snipped stems, scattered pale leaves, and tiny water droplets speckle the tabletop near her forearm. Tall sunlit flower shelves rise along the left wall, dark ceramic urns cluster on the right, and a bright glass garden doorway blurs peacefully behind her. Cool crisp morning daylight catches glistening water beads against warm wood shadows in a low-angle candid three-quarter wide shot.",
+    "animaCaption": "She leans against a painted wooden workbench, holding a kraft-wrapped white lily bouquet while looking down gently at the dewy petals. Clear glass vases, steel shears, and ribbon spools crowd the bright florist table. Snipped stems, pale leaves, and tiny water droplets dot the plank surface nearby. Flower shelves climb the left wall, ceramic urns cluster right, and a garden doorway glows behind. Crisp morning light sparkles on glistening water beads in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "cobblestone street flower shop",
-      "receiving white lily bouquet",
-      "kraft paper wrapping",
-      "iron plant stands",
-      "colorful flower buckets",
-      "bright morning sunbeams",
-      "appreciative nod",
-      "crisp floral atmosphere",
-      "medium shot"
+      "leaning on table",
+      "looking down",
+      "off-camera gaze",
+      "white lily bouquet",
+      "kraft paper wrap",
+      "wooden workbench",
+      "glass vases",
+      "steel shears",
+      "ribbon spools",
+      "snipped stems",
+      "water droplets",
+      "pale petals",
+      "flower shelves",
+      "ceramic urns",
+      "garden doorway",
+      "florist shop",
+      "morning daylight",
+      "soft shadows",
+      "fresh botanical",
+      "quiet elegance",
+      "timber workbench",
+      "cool shadows",
+      "low-angle view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.34,
+      0.85,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "kraft-wrapped white lily bouquet",
+        "bbox": [
+          0.46,
+          0.54,
+          0.72,
+          0.76
+        ]
+      },
+      {
+        "caption": "tall wooden flower shop shelves",
+        "bbox": [
+          0.08,
+          0.03,
+          0.76,
+          0.28
+        ]
+      },
+      {
+        "caption": "dark ceramic floral urns near doorway",
+        "bbox": [
+          0.48,
+          0.74,
+          0.86,
+          0.96
+        ]
+      }
+    ]
   }
 }

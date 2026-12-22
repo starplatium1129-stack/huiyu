@@ -1,40 +1,54 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_new_year_scroll_selection",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 693,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "characterId": "dusk_arknights",
     "outfitId": "dying_dust",
     "id": "dusk_arknights_new_year_scroll_selection",
     "title": "夕 · 新春画轴挑选",
     "category": "雅趣日常",
-    "location": "挂着画轴的室内长廊",
+    "location": "灯笼微明的古风画轴长廊",
     "timeOfDay": "夜晚",
-    "mood": "安静端详",
-    "description": "暖灯照着室内长廊，夕穿着黑金旗袍和毛边短披肩，站在几幅新挂好的水墨画前。她一手垂握细长烟管，另一手轻扶卷轴下缘，眯起眼判断留白是否合适——「这幅就放这里。空出来的地方，也是画的一部分。」",
-    "action": "站在画轴前，一手垂握烟管，另一手轻扶画轴下缘",
-    "promptProse": "Viewed from a refined slightly low three-quarter side perspective inside the dim painting gallery at night, Dusk steadies a hanging scroll’s bottom edge while loosely cradling her long pipe as warm paper-lamp light brings out the ink grain.",
+    "mood": "雅致、悠闲、岁末余韵",
+    "description": "夜晚的室内长廊挂满墨香浓郁的新春画轴，她坐在低矮木墩上微微仰头端详悬垂的卷轴，一手轻扶卷轴下端木杆。",
+    "action": "坐在低矮雕花木墩上，单手轻触垂挂画轴的木质卷杆，目光侧仰审视墨色笔触",
+    "promptProse": "She sits leisurely on a carved dark wood stool inside a lantern-lit corridor lined with hanging scrolls, gently lifting the weighted wooden roller of a painted parchment scroll while looking up sideways at the brushwork. Warm glowing paper lanterns, dark lacquered railings, and rolled scroll tubes define the foreground and midground. Quiet studio details include a slender brass pipe resting on a ceramic tray, a folded red-stamped envelope, and faint ink smudges along a low side table. Vertical landscape scrolls hang evenly along the left wall, latticed cedar doors open onto dark night bamboo on the right, and warm glowing eaves trail into quiet distance behind. Rich golden lantern light warms aged ivory parchment against cool indigo courtyard shadows, framed in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "gallery",
-      "hanging scroll",
-      "pipe",
-      "paper lamp",
-      "night",
-      "standing",
-      "holding pipe",
-      "warm lighting",
-      "medium shot",
-      "from side",
-      "slightly low angle",
+      "sitting on stool",
+      "touching scroll",
+      "looking up",
+      "scroll corridor",
+      "hanging scrolls",
+      "landscape ink painting",
+      "wooden roller",
+      "paper lantern",
+      "lacquered railing",
+      "rolled scroll tubes",
+      "brass pipe",
+      "ceramic tray",
+      "red envelope",
+      "side table",
+      "cedar lattice door",
+      "night bamboo",
+      "golden lantern glow",
+      "ivory parchment",
+      "indigo shadows",
+      "warm cool contrast",
+      "classic interior",
+      "calm evening",
+      "cultural atmosphere",
+      "slightly elevated angle",
       "three-quarter view",
+      "candid wide shot",
       "depth of field"
     ],
-    "camera": "refined three-quarter side gallery angle capturing unrolled hanging ink scroll, steadying hand, and glowing paper lamp at night, medium shot",
-    "lighting": "室内纸灯映出画纸纹理的暖光",
-    "recommendedSize": "1152x1536",
+    "camera": "略高的四分之三自然广角构图，突出纵向画轴韵律与廊道纵深",
+    "lighting": "廊下红纸灯笼与暖黄木格窗光柔柔照亮画轴宣纸，阴影深邃雅致",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -59,6 +73,41 @@
       "depth_of_field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Viewed from a refined slightly low three-quarter side angle inside the warm night gallery, Dusk steadies the lower roller of a hanging ink scroll with one hand while loosely holding her pipe in soft paper-lamp glow."
+    "animaCaption": "She sits leisurely on a carved dark wood stool inside a lantern-lit corridor, looking up sideways while gently touching a hanging scroll's wooden roller. Warm paper lanterns, dark lacquered railings, and rolled scroll tubes frame the midground. Small studio details include a slender brass pipe on a ceramic tray, a red-stamped envelope, and faint ink smudges. Vertical landscape scrolls line the left wall, latticed cedar doors sit right, and dark night bamboo fades behind. Warm golden lantern light illuminates aged ivory parchment against indigo shadows, in a candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall hanging painted landscape scroll with dark wooden roller",
+        "bbox": [
+          0.08,
+          0.04,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "glowing warm paper lantern suspended beneath dark timber eaves",
+        "bbox": [
+          0.06,
+          0.68,
+          0.36,
+          0.88
+        ]
+      },
+      {
+        "caption": "low wooden side table with brass pipe, ceramic tray, and scroll tubes",
+        "bbox": [
+          0.62,
+          0.66,
+          0.9,
+          0.94
+        ]
+      }
+    ]
   }
 }

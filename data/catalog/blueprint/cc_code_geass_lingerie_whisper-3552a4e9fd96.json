@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "cc_code_geass_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3303,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:44:26.342520+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "cc_code_geass_lingerie_whisper",
     "characterId": "cc_code_geass",
-    "title": "C.C. · 披萨盒旁的赤足托腮",
+    "title": "C.C. · 披萨盒旁的懒散夜宵",
     "category": "私密内衣",
-    "action": "趴在起居室长毛地毯上，手里拿着芝士拉丝的披萨，怀里抱着芝士君玩偶，琥珀色眼眸带着戏谑与洞悉一切的淡然注视着鲁路修",
-    "location": "阿什弗德学园俱乐部起居室厚地毯上",
+    "action": "俯身趴在长毛地毯上轻托脸颊，手持一块披萨淡然望向一侧微光",
+    "location": "铺着长毛地毯的俱乐部起居室深夜角落",
     "timeOfDay": "深夜",
-    "lighting": "电视机暖光与单盏地灯的温馨黄光，在纯白拘束服风睡袍与碧绿长发上洒下柔光",
-    "camera": "high angle, medium shot",
-    "mood": "慵懒超脱、神秘戏谑、充满烟火气的生活质感",
+    "lighting": "房间角落的暖黄落地灯与屏幕散落的淡蓝微光交错，层次慵懒",
+    "camera": "低角度略斜广角抓拍，前景披萨盒角微虚，景深自然",
+    "mood": "慵懒随性、带着一丝洞悉与松弛感的深夜氛围",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "阿什弗德学园深夜的学生会起居室。不老不死的魔女C.C.换上一件改良自收容服的纯白极简系带纯棉睡袍，松垮的布料半掩着修长锁骨。她毫无防备地趴在软毛地毯上，双手搂着巨大的黄色芝士君玩偶，嘴里咬着一口热气腾腾的玛格丽特披萨。琥珀色眸子微微挑起，戏谑地瞥向推门的鲁路修——「鲁路修，太慢了。披萨的芝士冷掉可就全怪你了……作为契约的一部分，今晚也乖乖给芝士君买单吧。」",
+    "description": "深夜安静的俱乐部起居室厚绒地毯上，落地暖灯勾勒出散落着纸盒与靠垫的慵懒角落。她俯身趴在软毛地毯上托腮侧望，指尖捏着一块温热披萨，另一手轻搂一只柔软的黄色玩偶，目光淡然停留在电视微光与窗外夜色间。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,24 +37,39 @@
       "lazy_witch"
     ],
     "promptTokens": [
-      "lying",
-      "on stomach",
-      "shag rug",
-      "eating pizza",
-      "holding plush",
-      "yellow plushie",
-      "lazy smile",
-      "looking at viewer",
-      "living room",
-      "floor lamp",
-      "warm lighting",
+      "lounging on rug",
+      "resting chin on hand",
+      "holding pizza slice",
+      "looking sideways",
+      "gazing aside",
+      "thick shag rug",
+      "open pizza box",
+      "cheese pizza",
+      "yellow plush toy",
+      "soda cans",
+      "folded napkins",
+      "glass coffee table",
+      "remote control",
+      "leather sofa",
+      "framed print",
+      "window blinds",
+      "distant streetlights",
+      "warm lamp glow",
+      "cool blue reflection",
+      "faint steam",
+      "cozy clubroom",
+      "relaxed clutter",
+      "lazy midnight mood",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
       "night",
-      "high angle",
-      "medium shot"
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Sprawled across a plush cream rug in a dim club lounge late at night, C.C. wears a relaxed pure-white cotton wrap nightgown accented with long draping restraint ribbons and loose sleeves. Tucking a Cheese-kun plushie under one arm while eating a slice of melted pizza, she casts a wry, knowing glance beneath warm floor-lamp glow.",
-    "animaCaption": "Sprawled lazily across a thick cream rug in a pure white ribbon-tied wrap nightgown, she hugs a yellow Cheese-kun plushie under one arm while lifting a cheesy slice of pizza with a wry golden glance. Soft floor-lamp warmth and dim screen light wash across the quiet lounge.",
+    "promptProse": "She lounges on her stomach across a thick cream shag rug, propping her chin on one palm while holding a warm slice of cheese pizza and gazing lazily sideways toward the window. An open cardboard pizza box and a soft round yellow plush mascot rest immediately beside her folded elbow. Everyday living room clutter includes two half-empty soda cans, scattered folded napkins, and a low glass coffee table holding a remote control. On the left a worn leather sofa anchors the dim corner beneath a framed cityscape print, while to the right dark floor-to-ceiling blinds show faint city streetlights glimmering outside. Warm tungsten floor lamp glow blends into cool blue screen reflection as faint steam curls from the pizza crust in a low-angle candid wide shot.",
+    "animaCaption": "She lounges on a thick shag rug, resting her chin in one hand while holding a slice of cheese pizza and looking lazily sideways toward the dark window. An open cardboard pizza box and a round yellow plush toy lie right beside her. Clutter includes two soda cans, crumpled paper napkins, and a television remote on a low glass table. A worn leather sofa rests on the left, while dark window blinds filter distant streetlights on the right. Warm lamp light mixes with cool blue reflection as gentle steam drifts upward in a low-angle candid wide shot.",
     "nsfwTokens": [
       "white wrap nightgown",
       "restraint ribbons",
@@ -65,6 +80,41 @@
       "barefoot"
     ],
     "nsfwProse": "She wears a pure white relaxed cotton wrap nightgown styled with long trailing restraint ribbons and wide loose sleeves.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "open cardboard pizza box with slices",
+        "bbox": [
+          0.66,
+          0.04,
+          0.92,
+          0.3
+        ]
+      },
+      {
+        "caption": "worn leather sofa in dim corner",
+        "bbox": [
+          0.12,
+          0.02,
+          0.62,
+          0.24
+        ]
+      },
+      {
+        "caption": "window blinds with faint streetlights",
+        "bbox": [
+          0.06,
+          0.74,
+          0.58,
+          0.96
+        ]
+      }
+    ]
   }
 }

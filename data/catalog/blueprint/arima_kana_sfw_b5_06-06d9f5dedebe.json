@@ -1,46 +1,60 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_sfw_b5_06",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 972,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "双手调好贝雷帽帽檐，露出满意的小笑容。",
+    "action": "坐在圆木凳上，低头微笑着端详木托盘里的复古小物件",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot, environmental portrait",
+    "camera": "略高角度四分之三宽幅构图，展现温暖木质陈列空间",
     "category": "日常生活",
     "characterId": "arima_kana",
     "coverageTags": [
       "daily"
     ],
-    "description": "帽子店的木架前，加奈穿棕色格纹外套和藏蓝阔腿裤，双手调整刚试上的贝雷帽。她用余光检查帽檐位置，原本挑剔的表情慢慢变成藏不住的满意，红色短发从帽沿露出。",
+    "description": "午后安静的复古木架小店内，她坐在展示柜旁的圆木凳上，低头仔细端详摆在木托盘上的棕褐色小饰品。",
     "id": "arima_kana_sfw_b5_06",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "warm diffuse shop light",
-    "location": "帽子店木架旁",
-    "mood": "自然日常、细腻表情",
+    "lighting": "斜射午后阳光透过临街玻璃窗，照亮木架纹理与黄铜装饰细节",
+    "location": "午后暖阳洒入的复古木质精品店",
+    "mood": "俏皮、明朗且富有复古气息",
     "negativeTokens": [],
     "outfitId": "sfw_refined_daily",
-    "promptProse": "She adjusts the beret with both hands and checks its brim beside the wooden hat racks. Warm shop light reveals the felt texture.",
+    "promptProse": "She sits happily on a turned wooden shop stool beside a tall oak display shelf, looking down at a small round brass mirror and handcrafted walnut keepsake resting in her hands. Neat tiers of ceramic trinket dishes, dried flower bundles, and amber glass jars fill the warm shelving behind the counter. Everyday boutique clutter includes folded brown wrapping paper, a spool of cotton twine, and a tiny wooden price block angled beside the woven display tray. To the left, a sunlit storefront window casts crisp diagonal bars across oiled plank flooring; to the right, a vintage counter with an antique brass bell recedes toward the quiet rear alcove. Warm sunlit oak contrasts with cool shadowed display corners as floating dust sparkles gently in the beam, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "standing",
-      "hat shop",
-      "wooden shelf",
-      "display hats",
-      "beret",
-      "adjusting headwear",
-      "both hands",
-      "pleased smile",
-      "looking to the side",
-      "warm lighting",
-      "soft lighting",
-      "afternoon",
-      "medium shot",
-      "three-quarter view"
+      "sitting on stool",
+      "looking down",
+      "off-camera gaze",
+      "vintage boutique",
+      "oak display shelf",
+      "wooden stool",
+      "brass mirror",
+      "walnut keepsake",
+      "ceramic trinket dish",
+      "dried flowers",
+      "amber glass jars",
+      "wrapping paper",
+      "cotton twine",
+      "wooden price block",
+      "woven tray",
+      "storefront window",
+      "oiled plank floor",
+      "antique brass bell",
+      "rear alcove",
+      "afternoon sunbeams",
+      "dust motes",
+      "warm oak tones",
+      "cool shadow contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "hat_shop",
@@ -53,7 +67,42 @@
       "medium_shot"
     ],
     "timeOfDay": "afternoon",
-    "title": "有马加奈 · 棕色贝雷帽的试戴",
-    "animaCaption": "In front of the wooden hat racks, she steadies the brim of a brown felt beret with both hands and checks its angle with a quietly satisfied smile. Warm diffuse shop lighting highlights the felt and tweed textures."
+    "title": "有马加奈 · 精品木架店的午后",
+    "animaCaption": "She sits on a wooden shop stool beside an oak display shelf, looking down at a small brass mirror and walnut keepsake. Ceramic dishes, dried flowers, and amber jars fill the tiered shelves nearby. Wrapping paper, cotton twine, and a wooden price block clutter the tray edge. A sunny window casts bright bars on the left, while a vintage counter with a bell recedes right. Warm wood light contrasts with cool shadows as dust motes gleam in an elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.85,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "tiered oak display shelf filled with amber jars and dried flowers",
+        "bbox": [
+          0.12,
+          0.64,
+          0.78,
+          0.96
+        ]
+      },
+      {
+        "caption": "woven display tray with wrapping paper and twine on counter",
+        "bbox": [
+          0.58,
+          0.06,
+          0.86,
+          0.3
+        ]
+      },
+      {
+        "caption": "sunlit storefront window casting diagonal floor beams",
+        "bbox": [
+          0.1,
+          0.04,
+          0.54,
+          0.24
+        ]
+      }
+    ]
   }
 }

@@ -1,51 +1,65 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_apron_only",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 865,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "只穿围裙慌乱遮掩",
+    "action": "坐在低矮木方凳上微侧身体，双手轻握叠放的洁净亚麻布，略显局促地将视线转向窗外夕阳",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "slightly high three-quarter doorway angle catching flustered turn, medium shot, depth of field",
+    "camera": "微俯斜侧广角构图，前景自然虚化烘焙纸箱与面粉罐",
     "category": "成人私密",
     "characterId": "kyouyama_kazusa",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "甜点部更衣室里，换装发生意外的和纱身上只套着一件雪白的烘焙围裙，光洁无暇的肩头与修长双腿毫无防备地暴露在外。她慌乱地按紧围裙下摆，头顶猫耳紧紧贴在发间，粉瞳水汪汪地泛着羞愤红晕——「老、老师？！为什么不敲门就进来了……！不许看……呜，绝对不准当成甜点一样盯着我看啦……！」",
+    "description": "放学后安静的甜点部储物与准备室内，斜阳照亮整齐的木质置物柜与料理台，她坐在低矮方凳上微微侧身，双手轻握折好的亚麻布，目光避开一侧。",
     "id": "kyouyama_kazusa_apron_only",
     "kreaStyleHint": "",
-    "lighting": "更衣室暖灯",
-    "location": "崔尼蒂甜点部更衣室",
-    "mood": "慌乱羞耻",
+    "lighting": "放学后的暖橙斜阳从高窗洒落瓷砖与木柜，营造温暖安静的校园余晖",
+    "location": "放学后的甜点部准备室与木质置物柜旁",
+    "mood": "局促、含羞、温暖而带有放学后私密感",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_apron_only",
-    "promptProse": "Caught from a slightly elevated three-quarter doorway angle inside the warmly lit changing room, adult Kazusa presses both hands over the hem of her white baking apron and turns back with wide pink eyes and a deep flustered blush.",
+    "promptProse": "She sits slightly turned on a low wooden utility stool inside a quiet after-school bakery prep room, clutching a folded cream linen cloth gently in her hands while looking away shyly toward the sunlit high window. Nearby rest a stainless steel counter holding a sugar jar, a mixing bowl, and a rolling pin. Everyday club-room clutter includes stacked pastry boxes, a clipboard timer, and a stained tea mug. To the left rise tall pale-wood locker cabinets with labeled brass tags, to the right frosted upper windows allow golden late-afternoon rays to slant across tiled floors, and an empty hallway doorway recedes into the background. Warm golden-orange sunset beams contrast with cool tiled shadows as faint flour dust glitters subtly in the air, in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "white apron",
-      "1girl",
-      "solo",
-      "adult Kazusa",
-      "naked apron",
-      "blush",
-      "changing room",
-      "hands on apron",
-      "looking at viewer",
-      "flustered",
-      "warm lamp",
+      "sitting on stool",
+      "holding linen cloth",
+      "looking away",
+      "shy mood",
+      "averted gaze",
+      "wooden utility stool",
+      "prep room",
+      "stainless steel counter",
+      "sugar jar",
+      "mixing bowl",
+      "rolling pin",
+      "pastry boxes",
+      "twine",
+      "clipboard checklist",
+      "kitchen timer",
+      "tea mug",
+      "wooden lockers",
+      "frosted high windows",
+      "tiled floor",
+      "hallway doorway",
+      "golden afternoon light",
+      "cool tiled shadows",
+      "flour dust",
+      "after school",
+      "photo background",
+      "slightly elevated angle",
       "three-quarter view",
-      "slightly high angle",
-      "looking back",
-      "medium shot",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "quiet warm"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "trinity",
@@ -58,7 +72,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "放学后",
-    "title": "杏山和纱 · 甜点部更衣室·裸身围裙的害羞契约",
-    "animaCaption": "Caught from a slightly elevated three-quarter doorway angle, adult Kazusa presses both hands over her white baking apron edge and turns back in flustered embarrassment."
+    "title": "杏山和纱 · 放学后甜点部准备室的羞涩整理",
+    "animaCaption": "She sits on a low wooden stool in a quiet bakery prep room, holding a folded cream linen cloth while gazing away toward a sunlit high window. A steel counter holds a sugar jar, a mixing bowl, and a rolling pin. Clutter includes stacked pastry boxes, a clipboard timer, and a tea mug. Tall wooden lockers line the left, golden afternoon rays pierce frosted right windows, and a dim doorway fades behind her. Warm sunset light meets cool tile shadows as faint flour dust glints, framed in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a stainless steel prep counter holding a mixing bowl, sugar jar, and rolling pin",
+        "bbox": [
+          0.56,
+          0.62,
+          0.94,
+          0.95
+        ]
+      },
+      {
+        "caption": "tall pale-wood storage lockers with small brass number tags",
+        "bbox": [
+          0.06,
+          0.02,
+          0.86,
+          0.24
+        ]
+      },
+      {
+        "caption": "high frosted glass windows letting in golden late-afternoon sunlight",
+        "bbox": [
+          0.05,
+          0.7,
+          0.38,
+          0.97
+        ]
+      }
+    ]
   }
 }

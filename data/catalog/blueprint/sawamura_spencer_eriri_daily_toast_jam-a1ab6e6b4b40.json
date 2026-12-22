@@ -1,42 +1,59 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_daily_toast_jam",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2014,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "sawamura_spencer_eriri_daily_toast_jam",
     "title": "英梨梨 · 果酱别涂到稿子上",
-    "description": "休息日的早餐摆在远离画稿的一侧。英梨梨拿着抹刀给吐司涂果酱，看你望向另一边的速写本，立刻把盘子推到你面前。",
+    "description": "休息日清晨温暖的餐桌旁，她坐在木椅上小心用抹刀涂抹果酱，视线却不忘护住旁边的草稿。",
     "promptTokens": [
-      "safe",
-      "1girl",
-      "solo",
-      "standing",
-      "kitchen",
+      "breakfast table",
+      "morning",
+      "sitting",
+      "looking down",
       "toast",
-      "jam",
+      "strawberry jam",
       "butter knife",
-      "plate",
-      "looking aside",
-      "slight blush",
-      "morning light",
+      "ceramic plate",
+      "glass jar",
+      "steaming mug",
+      "milk tea",
+      "draft pages",
+      "pencil cup",
+      "folded linen cloth",
+      "bread crumbs",
+      "oak table",
+      "slatted blinds",
+      "potted basil",
+      "kitchen cabinets",
+      "kettle",
+      "stovetop",
+      "clip lamp",
+      "morning sunlight",
+      "rising steam",
+      "warm shadows",
+      "cozy home",
+      "slightly elevated angle",
       "three-quarter view",
-      "side angle",
-      "medium shot"
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Framed from a sunlit three-quarter side angle beside a clean kitchen counter, Eriri wears her rolled-sleeve pale blue shirt, jeans, and cream apron. Spreading berry jam onto toast with a blunt butter knife, she nudges the plate forward with a shy, slightly embarrassed glance away from her closed sketchbook.",
-    "animaCaption": "Viewed from a bright three-quarter side angle across a morning kitchen counter, Eriri spreads berry jam onto toast in her pale blue shirt and cream apron, glancing over with a faint blush while her closed sketchbook rests safely aside.",
-    "camera": "three-quarter side angle, medium shot",
-    "recommendedSize": "1216x832",
-    "lighting": "morning kitchen light",
-    "location": "家中的早餐台",
+    "promptProse": "She sits at a sunlit oak breakfast table leaning slightly toward a ceramic plate, spreading glossy strawberry jam onto toasted bread with a flat butter knife looking down cautiously near draft pages. Beside her plate sit a strawberry jam jar, a steaming mug of milk tea, and a cup of pens. Realistic morning clutter includes toasted crumbs scattered over a folded linen cloth, a tilted clip lamp still switched off, and a wooden chair rung scratched near her feet. On the left, bright slatted window blinds glow golden above potted basil herbs, while on the right pale kitchen cabinets frame a kettle resting lightly on a stovetop. Crisp morning sun contrasts cozy interior shadow as thin steam rises steadily from the warm mug, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She sits at a sunlit oak breakfast table, spreading strawberry jam on toast while looking down carefully near draft pages. A glass jam jar, steaming mug of milk tea, and cup of pens sit close by. Toast crumbs, a folded linen cloth, and an unlit desk lamp add everyday charm. Bright blinds glow over potted basil on the left while kitchen cabinets and a kettle appear on the right. Crisp morning sunlight highlights rising tea steam in a slightly elevated candid wide shot.",
+    "camera": "微高斜侧三分之二宽幅构图，桌面美食与草稿形成有趣对照",
+    "recommendedSize": "1536x960",
+    "lighting": "柔和晨光透过厨房百叶窗洒在桌面，果酱瓶折射出晶莹宝石红光",
+    "location": "家中阳光洒满的木质早餐台",
     "characterId": "sawamura_spencer_eriri",
     "outfitId": "weekend_apron",
-    "action": "用抹刀给吐司涂果酱",
+    "action": "坐在餐桌木椅上侧倾上身，一手握抹刀轻涂烤吐司果酱，垂眼谨慎避开旁边摊开的线稿纸",
     "timeOfDay": "休息日清晨",
-    "mood": "有些不好意思的照顾",
+    "mood": "轻松、可爱、带着生活烟火与赶稿日常的小确幸",
     "category": "日常相处",
     "sceneTags": [
       "standing",
@@ -56,6 +73,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass strawberry jam jar and toast plate on oak table",
+        "bbox": [
+          0.56,
+          0.64,
+          0.78,
+          0.86
+        ]
+      },
+      {
+        "caption": "steaming white mug beside potted green basil on sill",
+        "bbox": [
+          0.36,
+          0.08,
+          0.6,
+          0.28
+        ]
+      },
+      {
+        "caption": "draft sketch pages weighted by pencil cup",
+        "bbox": [
+          0.58,
+          0.14,
+          0.8,
+          0.34
+        ]
+      }
     ]
   }
 }

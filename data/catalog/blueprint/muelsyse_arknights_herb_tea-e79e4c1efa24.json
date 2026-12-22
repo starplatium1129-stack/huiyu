@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "muelsyse_arknights_herb_tea",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2879,
   "createdAt": "2026-11-04T04:14:35.971176500+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "muelsyse_arknights_herb_tea",
     "characterId": "muelsyse_arknights",
     "outfitId": "herb_apron",
     "title": "缪尔赛思 · 香草茶配方",
     "category": "泰拉日常",
-    "description": "她把刚洗净的香草放进杯中，先闻了闻，再倒入热水。等茶色慢慢变深，她才把另一只杯子推向你。",
-    "location": "厨房",
-    "action": "向杯中放入新鲜香草",
+    "description": "下午阳光温润的现代厨房，微风轻吹窗台盆栽，她轻倚在原木料理台边，双手细致捏起新鲜香草叶放入清透玻璃茶杯，垂眸微笑。",
+    "location": "下午阳光柔和的厨房原木料理台前",
+    "action": "轻盈侧倚在木质料理台边，双手捏着一株新鲜薄荷香草轻放入透明玻璃茶杯，目光专注低垂注视水中舒展的叶片",
     "timeOfDay": "下午",
-    "lighting": "厨房窗光",
-    "camera": "近景，茶杯与香草清晰",
-    "mood": "惬意",
+    "lighting": "午后斜阳穿过百叶窗洒满台面，玻璃茶壶与琥珀色茶汤通透折射出柔亮光斑",
+    "camera": "略高角度的四分之三侧面广角，前景香草盆栽与烘焙器皿温馨满溢",
+    "mood": "清新、治愈、弥漫着草木清香的午后时光",
     "sceneTags": [
       "standing",
       "herbal tea",
@@ -27,33 +27,81 @@
       "window light",
       "close-up"
     ],
-    "promptProse": "In a bright, cheerful modern kitchen filled with potted culinary herbs on the windowsill, Muelsyse drops sprigs of fresh garden mint into a clear glass teapot, creating swirls of chartreuse as boiling water is poured. Steam rises gently against sun-bleached tiles, while ceramic mugs, honey jars, and her bright emerald eyes radiate wholesome, homely warmth.",
-    "animaCaption": "Standing by the sunlit kitchen counter, she drops fresh mint sprigs into a clear glass teapot as hot water sends steam rising upward. Potted windowsill herbs and honey jars catch the warm afternoon window light.",
+    "promptProse": "She leans gently against the warm oak kitchen counter in the bright afternoon sun, dropping a fresh sprig of green mint into a clear glass teacup while looking down fondly at the swirling amber infusion. A glass teapot filled with chamomile blossoms sits beside a wooden honey dipper and a tiny ceramic saucer on the slate prep mat. Stray crushed thyme leaves, scattered water droplets, and a handwritten recipe index card clutter the sunny workspace corner. On the left, sunlit window ledges crowd with small terracotta pots of rosemary and lavender; on the right, clean white kitchen shelves hold labeled spice jars and stacked ceramic mugs in the background. Golden afternoon beams slice gracefully through rising herbal steam in a slightly elevated three-quarter candid wide shot with soft luminous depth of field.",
+    "animaCaption": "She leans against the oak kitchen counter, dropping a fresh mint sprig into a glass teacup while looking down at the swirling amber tea. A glass teapot of chamomile sits beside a honey dipper and saucer. Crushed thyme, droplets, and a recipe card clutter the corner. Terracotta herb pots crowd the sunlit windowsill on the left, while shelves of spice jars and mugs line the right. Golden sunbeams shine through rising steam in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "standing",
-      "pouring",
-      "teapot",
+      "leaning against counter",
+      "dropping mint sprig",
+      "looking down",
+      "oak kitchen counter",
+      "glass teacup",
+      "amber herbal tea",
       "glass teapot",
-      "mint",
-      "herbs",
-      "steam",
-      "kitchen",
-      "potted plant",
-      "gentle smile",
-      "afternoon",
-      "window light",
-      "sunlight",
-      "slightly high angle",
+      "chamomile blossoms",
+      "wooden honey dipper",
+      "ceramic saucer",
+      "crushed thyme leaves",
+      "water droplets",
+      "recipe index card",
+      "slate prep mat",
+      "terracotta herb pots",
+      "rosemary and lavender",
+      "sunlit windowsill",
+      "white kitchen shelves",
+      "spice jars",
+      "stacked ceramic mugs",
+      "golden afternoon sun",
+      "rising herbal steam",
+      "transparent refraction",
+      "slightly elevated angle",
       "three-quarter view",
-      "close-up"
+      "candid wide shot",
+      "soft depth of field",
+      "cozy mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.35,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear glass teapot filled with chamomile blossoms",
+        "bbox": [
+          0.58,
+          0.14,
+          0.82,
+          0.36
+        ]
+      },
+      {
+        "caption": "terracotta pots of fresh herbs on sunlit windowsill",
+        "bbox": [
+          0.18,
+          0.04,
+          0.56,
+          0.26
+        ]
+      },
+      {
+        "caption": "white shelves holding labeled spice jars and mugs",
+        "bbox": [
+          0.14,
+          0.72,
+          0.64,
+          0.94
+        ]
+      }
+    ]
   }
 }

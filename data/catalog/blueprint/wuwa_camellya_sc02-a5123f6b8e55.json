@@ -1,57 +1,63 @@
 {
   "kind": "blueprint",
   "id": "wuwa_camellya_sc02",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3102,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "倚靠木柱手持漆器茶盏，唇角含笑",
+    "action": "坐倚木廊朱漆柱旁手持漆器茶盏，侧首望向纸灯与夜樱",
     "adult": false,
-    "animaCaption": "Leaning casually against a wooden veranda pillar beneath glowing paper lanterns, she holds a lacquered teacup with a knowing smirk as moonlight touches the blooming camellia trees behind her.",
-    "camera": "中近景，平视，廊柱与夜色庭院构图",
+    "animaCaption": "She sits leaning beside a vermilion wooden veranda pillar, holding a dark lacquer teacup while looking sideways toward warm paper lanterns and falling night cherry blossoms. A cast-iron teapot, a small plate of delicate sweets, and a folded linen cloth rest on the polished cedar boards. Scattered pink petals, a bamboo scoop, and faint evening dew settle along the deck edge. Glowing paper lanterns brighten the stone garden path on the left, while moonlit sakura boughs hang over a dark pond on the right. Amber lantern glow meets cool silver moonlight across drifting blossoms in a slightly elevated diagonal wide view.",
+    "camera": "slightly elevated diagonal wide shot, drifting blossom foreground blur",
     "category": "索拉里斯日常",
     "characterId": "camellya_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "庭院回廊的纸灯笼下，椿身着织金绯椿黑丝和服斜倚木柱，端起漆器茶盏轻嗅花香，眼尾微挑。",
+    "description": "夜晚的黑海岸东方庭院木廊宁静幽美，纸灯暖光照亮随风飘散的夜樱花瓣。她坐倚在朱漆木柱旁手持温热漆器茶盏，侧首轻望庭院里的灯影与樱雪。",
     "id": "wuwa_camellya_sc02",
-    "lighting": "暖色纸灯笼与月光交织的檐下光影",
+    "lighting": "warm amber paper lantern light contrasting against cool silver-blue moonlit cherry blossoms",
     "location": "黑海岸东方庭院木廊",
     "mature": false,
-    "mood": "慵懒魅惑",
+    "mood": "poetic, serene, moonlit night",
     "negativeTokens": [
       "daylight"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "crimson_botanical_kimono",
-    "promptProse": "Under the warm amber glow of hanging paper lanterns on a wooden veranda, Camellya leans against a timber column in an off-shoulder crimson camellia kimono, raising a teacup with an alluring smirk.",
+    "promptProse": "She sits leaning comfortably against a smooth vermilion-lacquered veranda pillar, cradling a dark wooden lacquer teacup between both hands while turning her head sideways toward the glowing garden lanterns and drifting cherry petals. On the polished cedar floorboards beside her rest a cast-iron teapot on a woven trivet, a shallow porcelain dish of wagashi sweets, and a neatly folded linen cloth. Quiet courtyard clutter dots the veranda edge, including fallen pink cherry petals, a resting bamboo scoop, and faint damp dew glinting along the timber grain. To the left, hanging paper andon lanterns cast soft honey-gold halos over dark stone steps, while the right opens onto a moonlit garden pond framed by blossoming sakura branches drifting in the breeze. Warm amber lantern light threads through cool indigo shadows and floating petals from a slightly elevated diagonal wide shot.",
     "promptTokens": [
-      "two-tone hair",
-      "long hair",
-      "ahoge",
-      "black kimono",
-      "floral print",
-      "red obi",
-      "off-shoulder kimono",
-      "wide sleeves",
-      "gold trim",
+      "sitting on wooden veranda",
       "leaning against pillar",
-      "holding teacup",
-      "smirk",
-      "looking at viewer",
-      "wooden veranda",
-      "paper lanterns",
-      "camellia tree",
-      "night",
-      "warm lighting",
-      "moonlight",
-      "medium close-up"
+      "looking sideways",
+      "watching falling petals",
+      "vermilion lacquer pillar",
+      "dark lacquer teacup",
+      "cast-iron teapot",
+      "woven trivet",
+      "porcelain sweet dish",
+      "folded linen cloth",
+      "bamboo tea scoop",
+      "polished cedar floorboards",
+      "glowing paper lanterns",
+      "night cherry blossoms",
+      "falling sakura petals",
+      "moonlit garden pond",
+      "dark stepping stones",
+      "eastern courtyard architecture",
+      "amber lantern light",
+      "cool silver moonlight",
+      "drifting blossom blur",
+      "evening dew",
+      "slightly elevated angle",
+      "diagonal wide shot",
+      "shallow depth of field",
+      "poetic night mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "leaning against pillar",
@@ -65,6 +71,41 @@
       "medium close-up"
     ],
     "timeOfDay": "夜晚",
-    "title": "椿 · 绯椿廊下夜樱茶席"
+    "title": "椿 · 绯椿廊下夜樱茶席",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a warm glowing paper andon lantern hung beside dark mossy stepping stones",
+        "bbox": [
+          0.12,
+          0.04,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "a cast-iron teapot and porcelain dish of sweets on a cedar veranda",
+        "bbox": [
+          0.6,
+          0.52,
+          0.8,
+          0.72
+        ]
+      },
+      {
+        "caption": "blossoming night cherry branches overhanging a dark moonlit garden pond",
+        "bbox": [
+          0.06,
+          0.68,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

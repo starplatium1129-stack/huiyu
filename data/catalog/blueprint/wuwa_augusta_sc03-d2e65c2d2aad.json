@@ -1,56 +1,67 @@
 {
   "kind": "blueprint",
   "id": "wuwa_augusta_sc03",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3603,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "立于沙盘长桌前双手展开烫金卷轴，沉稳微笑",
+    "action": "双手撑在沙盘长桌边缘微微俯身，低头审阅摊开的烫金城邦卷轴",
     "adult": false,
-    "animaCaption": "Standing beside a carved map table inside a grand marble council hall, she holds an unfurled gilded scroll in her crimson velvet toga and meets the viewer's gaze with composed authority.",
-    "camera": "中景，平视，地图沙盘与大理石雕像背景",
+    "animaCaption": "Leaning forward with both hands braced on an engraved marble strategy table, she looks down intently while reading an unfurled gilt parchment scroll held down by brass weights. Terracotta map markers, crimson sealing wax, a signet stamp, a quill inkwell, a water goblet, and opened letters clutter the wide tabletop. Tall arched windows cast diagonal afternoon light beams through dust motes on the left while timber archive shelves and banners anchor the shadowed hall on the right. Golden sunlight highlights the parchment and brass against deep interior stone shadows, framed from a slightly elevated three-quarter candid wide angle.",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "索拉里斯日常",
     "characterId": "augusta_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "壁画环绕的七丘元老院议事厅内，奥古斯塔身着暗红金边单肩托加礼袍，立于青铜沙盘与长桌前审阅烫金城邦盟约卷轴。",
+    "description": "午后斜阳透过高耸拱窗洒进七丘元老院议事长厅，奥古斯塔双手撑在雕花大理石沙盘长桌边缘微微俯身，低头专注审阅摊开的烫金城邦盟约卷轴。桌面四周压着黄铜镇纸、红蜡火漆印章与成堆标记着军事路线的小陶棋，桌角放着羽毛笔砚台、半杯清水与几封拆开的信笺，左侧长窗透入明亮斜阳与光柱尘埃，右侧则是高大木质典籍书架与壁挂城邦旗帜。",
     "id": "wuwa_augusta_sc03",
-    "lighting": "拱顶天窗倾泻的温暖日光束",
-    "location": "七丘元老院议事长厅",
+    "lighting": "高拱窗斜射午后日光光柱与深沉室内石影",
+    "location": "七丘元老院议事长厅大理石沙盘桌前",
     "mature": false,
-    "mood": "睿智果断",
+    "mood": "沉稳笃定的城邦执政日常感",
     "negativeTokens": [
       "modern office"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "senate_velvet_toga",
-    "promptProse": "Beside an engraved strategy table inside Septimont's senate chamber, Augusta wears a one-shoulder crimson velvet toga over a pleated ivory gown, holding an unfurled parchment treaty.",
+    "promptProse": "She leans forward with both palms braced against the edge of an engraved marble strategy table inside the senate chamber, looking down with composed focus as she reads an unfurled gilt-edged parchment treaty held flat by brass paperweights. Clustered across the tabletop map beside the scroll are terracotta troop markers, a bronze magnifying lens, and a stick of crimson sealing wax beside a metal signet stamp. A silver inkwell with a white quill pen, a half-full glass goblet of water, and several unsealed letters lie casually along the near corner of the table. Tall arched clerestory windows send diagonal shafts of afternoon sunlight through drifting dust motes on the left, while towering timber archive shelves and woven civic banners recede into cool stone shade on the right. Warm golden window beams illuminate the parchment and polished brass against shadowed marble; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "long hair",
-      "gold laurel crown",
-      "tall",
-      "one-shoulder dress",
-      "red toga",
-      "velvet",
-      "gold brooch",
-      "white dress",
-      "gold bracelet",
-      "standing",
-      "holding open scroll",
-      "map table",
-      "composed smile",
-      "looking at viewer",
-      "grand council hall",
-      "marble statues",
-      "afternoon",
+      "leaning forward",
+      "hands on table",
+      "looking down",
+      "reading scroll",
+      "parchment scroll",
+      "strategy table",
+      "map markers",
+      "brass paperweight",
+      "sealing wax",
+      "signet stamp",
+      "quill pen",
+      "inkwell",
+      "goblet",
+      "letters",
+      "arched windows",
       "sunbeams",
-      "medium shot"
+      "dust motes",
+      "bookshelves",
+      "banners",
+      "senate hall",
+      "marble interior",
+      "indoors",
+      "afternoon",
+      "warm sunlight",
+      "dramatic shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background"
     ],
-    "recommendedSize": "1344x768",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -64,6 +75,41 @@
       "medium shot"
     ],
     "timeOfDay": "下午",
-    "title": "奥古斯塔 · 元老院议事厅审阅烫金城邦卷轴"
+    "title": "奥古斯塔 · 元老院议事厅俯案审阅卷轴",
+    "mossCharacterBox": [
+      0.08,
+      0.48,
+      0.96,
+      0.9
+    ],
+    "mossObjects": [
+      {
+        "caption": "Unfurled gilt-edged parchment treaty weighted with brass paperweights beside terracotta map markers on a marble table.",
+        "bbox": [
+          0.52,
+          0.1,
+          0.96,
+          0.56
+        ]
+      },
+      {
+        "caption": "Silver inkwell with white quill pen, crimson sealing wax, signet stamp, and unsealed letters at the table corner.",
+        "bbox": [
+          0.64,
+          0.02,
+          0.94,
+          0.28
+        ]
+      },
+      {
+        "caption": "Tall arched stone windows pouring diagonal golden sunbeams through drifting dust motes on the left.",
+        "bbox": [
+          0.02,
+          0.02,
+          0.52,
+          0.3
+        ]
+      }
+    ]
   }
 }

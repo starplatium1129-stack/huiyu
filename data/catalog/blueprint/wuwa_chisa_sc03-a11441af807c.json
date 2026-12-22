@@ -1,57 +1,65 @@
 {
   "kind": "blueprint",
   "id": "wuwa_chisa_sc03",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3903,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "立于祭典灯笼摊前双手轻握红色苹果糖，温柔浅笑",
+    "action": "侧身坐在祭典路旁红布木凳上，低头端详并轻轻转动手中红色苹果糖",
     "adult": false,
-    "animaCaption": "Standing along a lantern-lit festival walkway beneath crimson maple leaves in a patterned kimono blouse and maroon hakama, she holds a glossy candy apple with a shy, happy smile.",
-    "camera": "全身镜头，祭典摊位纵深虚化",
+    "animaCaption": "Sitting sideways on a red-draped wooden bench beside a stone lantern at an evening autumn festival, she looks down smiling softly while turning a glossy red candy apple in her hand. A paper sleeve of taiyaki, a clear goldfish water bag, and pocket tissues rest beside her above maple-strewn flagstones. Glowing paper lanterns and warm food stalls line the lively path to the left while crimson maple branches overhang the lit stone lantern on the right. Amber lantern glow contrasts with cool violet dusk, shot from a slightly elevated three-quarter candid wide angle.",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "索拉里斯日常",
     "characterId": "chisa_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "红叶掩映的学园祭灯笼参道上，千咲换上红椿矢絣纹二尺袖袴装，双手捧着晶莹的红苹果糖，眼眸弯起露出一丝羞涩欢喜。",
+    "description": "傍晚暮色浸染星炬学园祭的红叶石灯笼参道，千咲侧身坐在路旁覆着红布的木长凳上，低头轻轻转动手里晶莹透亮的红色苹果糖，唇边带着温柔浅笑。长凳一侧搁着透明袋装鲷鱼烧、纸抽巾与刚捞到的金鱼塑料水袋，青石路面上飘落着火红枫叶与零散糖纸，左侧是暖橘灯笼成排亮起的热闹章鱼烧摊位，右侧石灯笼旁垂下成簇红叶在晚风中轻颤。",
     "id": "wuwa_chisa_sc03",
-    "lighting": "祭典屋台暖橙灯笼光与暮色蓝调天空",
-    "location": "星炬学园祭红叶灯笼参道",
+    "lighting": "暖橘纸灯笼与石灯笼微光映衬冷紫傍晚暮色",
+    "location": "星炬学园祭红叶石灯笼参道与红布长凳旁",
     "mature": false,
-    "mood": "节日喜悦",
+    "mood": "温柔鲜活的秋日学园祭傍晚气息",
     "negativeTokens": [
       "modern traffic"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "taisho_hakama_festival",
-    "promptProse": "Along an evening festival path lined with glowing paper lanterns and red maple trees, Chisa wears an arrow-feather patterned kimono top and maroon hakama, holding a shiny crimson candy apple.",
+    "promptProse": "She sits sideways on a red-cloth-draped wooden festival bench beside a carved stone lantern, looking down with a gentle smile as she turns a glossy crimson candy apple on its wooden stick to inspect the sugar glaze. Resting beside her on the bench are a warm paper sleeve of taiyaki, a clear plastic bag holding a small goldfish, and a crumpled pack of pocket tissues. Fallen scarlet maple leaves and a stray cellophane wrapper scatter across the dark paving stones near her feet. Glowing paper lanterns and lively wooden food stalls stretch down the crowded autumn path to the left, while overhanging crimson maple branches sway beside the lit stone lantern on the right. Warm amber lantern light glints off the candied apple against the cool violet dusk sky; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "long hair",
-      "blunt bangs",
-      "red hair ribbon",
-      "hakama",
-      "red kimono",
-      "pleated hakama",
-      "lace-up boots",
-      "wide sleeves",
-      "standing",
+      "sitting",
+      "wooden bench",
+      "looking down",
       "holding candy apple",
+      "candy apple",
       "gentle smile",
-      "slight blush",
-      "looking at viewer",
-      "autumn festival",
-      "glowing paper lanterns",
+      "taiyaki",
+      "goldfish bag",
+      "pocket tissues",
+      "stone lantern",
+      "paper lanterns",
+      "festival stall",
       "red maple leaves",
+      "fallen leaves",
+      "autumn",
+      "school festival",
+      "flagstones",
+      "outdoors",
       "evening",
-      "warm lighting",
-      "bokeh",
-      "full body"
+      "dusk",
+      "amber glow",
+      "warm and cool contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -66,6 +74,41 @@
       "full body"
     ],
     "timeOfDay": "傍晚",
-    "title": "千咲 · 学园祭红叶石灯笼参道手持苹果糖"
+    "title": "千咲 · 学园祭红叶石灯笼下的苹果糖小憩",
+    "mossCharacterBox": [
+      0.08,
+      0.46,
+      0.97,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Carved moss-touched stone lantern glowing warmly beneath overhanging crimson autumn maple branches.",
+        "bbox": [
+          0.14,
+          0.72,
+          0.84,
+          0.98
+        ]
+      },
+      {
+        "caption": "Paper sleeve of warm taiyaki, clear water bag with a small goldfish, and pocket tissues on the red-draped bench.",
+        "bbox": [
+          0.58,
+          0.14,
+          0.92,
+          0.44
+        ]
+      },
+      {
+        "caption": "Glowing rows of paper festival lanterns and wooden snack stalls receding down the dusk path on the left.",
+        "bbox": [
+          0.08,
+          0.02,
+          0.56,
+          0.36
+        ]
+      }
+    ]
   }
 }

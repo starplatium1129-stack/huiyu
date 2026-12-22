@@ -1,44 +1,57 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_locker",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2443,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "arihara_nanami_locker",
     "characterId": "arihara_nanami",
     "outfitId": "support_uniform",
-    "title": "在原七海 · 出发前的手套",
+    "title": "在原七海 · 储物室的整备时刻",
     "category": "任务准备",
-    "description": "七海在储物柜前戴好手套，又检查了一遍随身的联络设备。柜门合上后，她确认帽檐没有挡住视线。",
-    "location": "locker room",
-    "action": "柜门合上后，她确认帽檐没有挡住视线",
+    "description": "傍晚安静的储物间内，她坐在金属储物柜前的长条木凳上，低头仔细检查放在膝侧的随身装备包扣环。",
+    "location": "傍晚微凉灯光的金属储物室",
+    "action": "坐在木质长凳上，低头整理准备带走的帆布装备包与钥匙挂扣",
     "timeOfDay": "evening",
-    "lighting": "indoor light",
-    "camera": "three-quarter side angle peering past open metal locker door as she tightens crisp white glove, medium shot",
-    "mood": "准备",
-    "promptProse": "Shot from a crisp three-quarter side angle framed past the edge of an open metallic locker door, Nanami pulls on and straightens a white glove before departure while neatly hung gear and rows of industrial lockers recede behind her.",
+    "lighting": "顶部白色冷光灯管与门缝外透入的傍晚暖橙余晖形成清爽对比",
+    "camera": "略高角度四分之三宽幅构图，透视延伸出整齐的储物柜排，宽画幅",
+    "mood": "利落、专注且冷静",
+    "promptProse": "She sits neatly on a solid timber locker bench in front of a row of pale gray steel storage cabinets, looking down as her hands test the metal buckle of a compact dark canvas pack beside her. A small matte flashlight rests next to a coiled lanyard, a folded clipboard checklist, and a thermos bottle placed upright along the bench end. Realistic utility clutter includes scuffed linoleum floor marks, a plastic crate holding spare labels, and an open brass padlock resting against the locker rim. To the left, tall numbered locker doors recede along a clean painted wall; to the right, a frosted corridor doorway glows softly with amber sunset light filtering through the glass. Cool overhead fluorescent lighting contrasts with warm doorway haze as subtle dust lingers in the quiet room, framed in a slightly elevated three-quarter wide shot with clean depth of field.",
     "promptTokens": [
-      "prep locker room",
-      "open metal locker door",
-      "industrial lockers",
-      "operational gear",
-      "standing",
-      "putting on white glove",
-      "calm focused expression",
-      "evening",
-      "cool ambient indoor light",
-      "crisp reflections",
-      "from side",
+      "sitting on bench",
+      "looking down",
+      "off-camera gaze",
+      "locker room",
+      "steel storage lockers",
+      "timber bench",
+      "canvas pack",
+      "metal buckle",
+      "matte flashlight",
+      "coiled lanyard",
+      "clipboard checklist",
+      "thermos bottle",
+      "brass padlock",
+      "plastic crate",
+      "linoleum floor",
+      "numbered doors",
+      "frosted glass door",
+      "corridor light",
+      "overhead fluorescent",
+      "warm dusk glow",
+      "cool and warm contrast",
+      "focused preparation",
+      "slightly elevated angle",
       "three-quarter view",
-      "blurred foreground",
-      "medium shot",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "natural realism"
     ],
-    "animaCaption": "Shot from a crisp three-quarter side angle past the open metal locker door, she pulls on and straightens a white glove with calm operational focus under cool ambient light.",
+    "animaCaption": "She sits on a timber bench before steel storage lockers, looking down to test the buckle of a dark canvas pack. A matte flashlight, coiled lanyard, checklist clipboard, and thermos bottle rest nearby. Scuffed linoleum marks, a label crate, and an open brass padlock add realistic clutter. Numbered locker doors line the left wall, while a frosted doorway glows amber on the right. Cool overhead fluorescent light contrasts with warm corridor dusk in an elevated three-quarter wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -54,6 +67,41 @@
       "from_side",
       "three_quarter_view",
       "blurred_foreground"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "row of pale gray numbered steel storage lockers",
+        "bbox": [
+          0.1,
+          0.04,
+          0.72,
+          0.3
+        ]
+      },
+      {
+        "caption": "thermos bottle, flashlight, and clipboard on timber bench",
+        "bbox": [
+          0.58,
+          0.56,
+          0.82,
+          0.84
+        ]
+      },
+      {
+        "caption": "frosted glass doorway glowing with amber sunset haze",
+        "bbox": [
+          0.14,
+          0.72,
+          0.76,
+          0.96
+        ]
+      }
     ]
   }
 }

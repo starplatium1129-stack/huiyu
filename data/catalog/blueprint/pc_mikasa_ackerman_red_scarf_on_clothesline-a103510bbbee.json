@@ -1,38 +1,55 @@
 {
   "kind": "blueprint",
   "id": "pc_mikasa_ackerman_red_scarf_on_clothesline",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3931,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "pc_mikasa_ackerman_red_scarf_on_clothesline",
     "characterId": "mikasa_ackerman",
     "outfitId": "casual",
-    "title": "三笠 · 绳上的围巾该收了",
+    "title": "三笠 · 午后小院的晾绳微风",
     "category": "日常生活",
-    "description": "午后院墙挡住了风，晾衣绳上的红围巾已经干透。三笠穿着扣好的长袖白衫和黑短裤，先托住围巾垂下来的一端，再伸手去掰木夹。她收得很轻，免得掸到绳上刚晾好的其他衣物。",
-    "location": "帕拉迪岛民宅小院",
-    "action": "用一只手托住红围巾折起的一端，另一手掰开晾衣夹。",
+    "description": "午后温暖的阳光洒满安静的民宅小院，她靠坐在晾衣绳旁的木凳上抬头伸手捏开木晾衣夹，轻托住刚晒干的深红折叠织物。",
+    "location": "午后阳光和煦的民宅小院",
+    "action": "坐在院中矮木凳上微微倾身向上，一手捏开木质晾衣夹，另一手轻托柔软折叠的红色织物",
     "timeOfDay": "午后",
-    "lighting": "soft daylight",
-    "camera": "cowboy shot, from side",
-    "mood": "宁静",
+    "lighting": "午后柔和斜阳穿过庭院枝叶，在泥土小径与红布纹理上洒下温润暖光",
+    "camera": "低角度斜侧广角拍摄，捕捉院墙、木屋与微风晾绳的日常诗意",
+    "mood": "安详温暖、岁月静好、细致珍重",
     "promptTokens": [
-      "garden",
-      "outdoors",
-      "clothesline",
-      "scarf",
-      "clothes pin",
-      "holding",
-      "long sleeves",
-      "standing",
-      "sunlight",
-      "cowboy shot",
-      "from side"
+      "sitting on stool",
+      "looking up",
+      "looking away",
+      "wooden clothespin",
+      "crimson wool wrap",
+      "courtyard clothesline",
+      "woven basket",
+      "ceramic water pitcher",
+      "wooden bench",
+      "plaster cottage wall",
+      "stone garden wall",
+      "cracked cobblestones",
+      "dry leaves",
+      "orchard branches",
+      "green hillside",
+      "hemp line",
+      "golden afternoon light",
+      "backlit fibers",
+      "cool garden shadows",
+      "gentle breeze",
+      "rustic courtyard",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "candid framing",
+      "peaceful afternoon",
+      "warm nostalgia",
+      "natural textures"
     ],
-    "promptProse": "In a quiet yard she supports one end of the red scarf with her palm and opens the wooden clothespin with her other hand. The dry fabric falls onto her arm as the other laundry stays in place.",
-    "animaCaption": "She lets the scarf fall gently onto her forearm before folding it.",
+    "promptProse": "She perches slightly upward on a low weathered wooden stool beneath the courtyard clothesline, looking upward away from the viewer as one hand pinches open a small wooden peg and the other gently cradles a folded crimson wool wrap. A shallow woven laundry basket, a ceramic pitcher of cool water, and a wooden bench sit neatly beside the sunny stone wall. Drifting dry leaves, tiny grass tufts along cracked cobblestones, and two spare wooden pegs rest quietly inside the basket edge. Sun-warmed plaster cottage walls frame the left corner, leafy orchard branches arch across the right sky, and rolling green hillside meadows fade gently into the bright background. Golden afternoon sunlight backlights soft wool fibers against cool garden shade as gentle breeze sways the hemp line, captured in a low-angle three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She sits on a low wooden stool under a sunny courtyard line, gazing upward while pinching a wooden clothespin and cradling a crimson wool wrap. A woven basket, a ceramic water pitcher, and a rustic bench sit neatly beside the stone garden wall. Spare wooden pegs, dry leaves, and small grass tufts dot the cracked cobblestone path. Warm plaster cottage walls anchor the left, leafy branches arc right, and distant green hills soften behind. Backlit golden sunlight warms floating dust against cool wall shadows as breeze sways the line, framed in a low-angle wide shot.",
     "sceneTags": [
       "garden",
       "outdoors",
@@ -53,6 +70,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "crimson wool wrap held gently under the clothesline",
+        "bbox": [
+          0.24,
+          0.42,
+          0.46,
+          0.62
+        ]
+      },
+      {
+        "caption": "shallow woven basket resting beside spare wooden pegs",
+        "bbox": [
+          0.66,
+          0.64,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "ceramic water pitcher on the rustic bench",
+        "bbox": [
+          0.54,
+          0.12,
+          0.78,
+          0.28
+        ]
+      }
+    ]
   }
 }

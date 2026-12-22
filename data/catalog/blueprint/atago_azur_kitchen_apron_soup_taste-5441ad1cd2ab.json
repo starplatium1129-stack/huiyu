@@ -1,49 +1,98 @@
 {
   "kind": "blueprint",
   "id": "atago_azur_kitchen_apron_soup_taste",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2717,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "atago_azur_kitchen_apron_soup_taste",
     "characterId": "atago_azur",
     "outfitId": "cozy_domestic_apron",
-    "title": "爱宕 · 晨曦厨房的围裙甜羹试尝",
+    "title": "爱宕 · 晨曦厨房试汤",
     "category": "私享时刻",
-    "description": "早晨温馨明亮的厨房内，锅中炖着香气四溢的日式高汤。爱宕系着可爱的棉麻围裙，内穿贴身无袖针织，长黑发挽成温柔的侧马尾。她手持木勺尝过汤汁后，转过身来微笑着将勺子轻轻吹凉递向前方。犬耳随心跳欢快摇晃，眼眸中盛满了宛如温柔娇妻般无尽的宠爱。",
-    "action": "系着围裙手持木勺尝过汤汁，轻轻吹凉递向前方",
-    "recommendedSize": "832x1216",
-    "location": "bright airy modern kitchen with warm wooden countertops",
+    "description": "阳光明亮的现代厨房中，爱宕微俯身靠着温暖的木质料理台，轻轻吹凉木勺中的热汤，低头温柔审视升腾的白雾。",
+    "action": "单手倚靠木质料理台，略微俯身轻吹木勺中的热汤，垂眸微笑",
+    "recommendedSize": "1536x960",
+    "location": "晨光通透的现代原木风家庭厨房",
     "timeOfDay": "morning",
-    "lighting": "cheerful morning sunbeams illuminating kitchen steam and glossy hair",
-    "camera": "cowboy_shot",
-    "mood": "温存与治愈",
-    "promptProse": "Standing in a sunlit kitchen with steam rising from a soup pot, Atago holds forward a tasting spoon with an apron over her knit top. Her black dog ears perk cheerfully as she offers an adoring, wifely smile.",
+    "lighting": "清亮晨光从右侧窗台洒入，穿透汤锅升腾的热气形成通透逆光",
+    "camera": "略高三四分生活感广角镜头，前景料理器具柔和虚化",
+    "mood": "温暖、居家、烟火气",
+    "promptProse": "Atago leans one hip lightly against the warm oak kitchen counter, cradling a long wooden tasting spoon near her lips while looking down gently at the steaming porcelain soup pot. A speckled ceramic ladle rest, a halved onion on a scarred cutting board, and a folded linen cloth sit within easy reach along the butcher-block surface. Fine herb flecks cling to the blade of a chef knife, faint water droplets bead beside the stainless sink, and a handwritten recipe card leans slightly damp against the spice jar rack. Hanging copper pans and tiled shelving fill the cozy wall to the left, while bright sunlit curtains flutter beside potted basil plants on the windowsill to the right. Crisp morning daylight illuminates curling wisps of rising steam against warm interior shadows in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
       "1girl",
       "solo",
       "dog ears",
-      "golden eyes",
-      "apron",
-      "bare arms",
-      "collarbone",
-      "cleavage",
-      "spoon",
-      "tasting",
-      "kitchen",
-      "morning light",
-      "sunbeam",
-      "sweet smile",
-      "looking at viewer",
-      "cowboy shot"
+      "leaning against counter",
+      "looking down",
+      "tasting soup",
+      "wooden spoon",
+      "steaming pot",
+      "modern kitchen",
+      "oak countertop",
+      "cutting board",
+      "chef knife",
+      "chopped onions",
+      "linen cloth",
+      "ceramic ladle rest",
+      "recipe card",
+      "spice jars",
+      "copper pans",
+      "tiled wall",
+      "windowsill",
+      "potted basil",
+      "sheer curtains",
+      "morning sunlight",
+      "rising steam",
+      "warm shadows",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Atago offering a tasting spoon in an apron in a sunny kitchen, dog ears perking happily.",
+    "animaCaption": "Atago leans against the oak kitchen counter, holding a wooden tasting spoon while looking down at the steaming soup pot. A ceramic ladle rest, a cutting board with halved onions, and a linen cloth sit on the counter. Herb flecks dot the chef knife beside water droplets and a leaning recipe card. Copper pans hang along the tiled wall to the left, while sunlit curtains frame potted herbs on the right. Bright morning light glows through curling steam in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.12,
+      0.3,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming soup pot resting on induction burner",
+        "bbox": [
+          0.54,
+          0.08,
+          0.84,
+          0.36
+        ]
+      },
+      {
+        "caption": "wooden cutting board with halved onions and chef knife",
+        "bbox": [
+          0.64,
+          0.6,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "potted basil plants on sunlit windowsill",
+        "bbox": [
+          0.18,
+          0.72,
+          0.48,
+          0.94
+        ]
+      }
+    ]
   }
 }

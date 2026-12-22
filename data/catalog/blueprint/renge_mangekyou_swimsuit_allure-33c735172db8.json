@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "renge_mangekyou_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3486,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:53:39.052011800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "renge_mangekyou_swimsuit_allure",
     "characterId": "renge_mangekyou",
-    "title": "莲华 · 幽暗海湾万华镜倒影前的神秘低语",
+    "title": "莲华 · 幽暗海湾万华镜倒影前的低语",
     "category": "夏日海滩",
-    "action": "静坐在退潮后泛着深紫晚霞的浅滩光滑黑曜石上，指尖悬在水面上方，红眸幽深地注视着水面泛起的万花筒光斑",
-    "location": "连接现世与异界、黄昏永不落幕的神秘古老海滩",
+    "action": "静坐在被潮水浸润的光滑黑曜石上，指尖轻悬于浅水面之上，低垂目光注视水面漾开的彩色光斑",
+    "location": "连接现世与异界、黄昏永不落幕的神秘古老海滩与黑曜石浅湾",
     "timeOfDay": "逢魔时刻",
-    "lighting": "天边泛着不可思议的紫粉色落日余晖，海水里倒映着如同万华镜般流转的奇幻几何光斑，清冷神秘",
-    "camera": "eye level, medium shot",
-    "mood": "神秘莫测、宿命纠缠与摄人心魄的幽暗美感",
+    "lighting": "深紫与绛红交融的暮色霞光倾泻在镜面浅滩上，折射出梦幻冷冽的万花筒反光",
+    "camera": "略低角度的四分之三斜侧广角构图，浅景深凸显指尖涟漪与虚化的暮色海面",
+    "mood": "神秘、幽邃、超然静谧的逢魔余晖",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "这里的海水没有温度，波纹中流转着千百世的人生幻影。莲华拢着墨黑色的哥特蕾丝裙摆端坐在平整黑石上，苍白无暇的肌肤在紫红霞光下宛若冷玉。她指尖轻点水面，一圈圈万花筒般的彩色光纹随之荡开，朱唇微启，吐出令人迷醉的轻声叹息——「海浪也是万华镜的一面啊……沉溺在这片夏日幻梦里的人，又何尝想要醒来呢？你……也是为了窥探梦境的深处而来的吗？」",
+    "description": "逢魔时刻的古老海滩上，她静坐在光滑的黑色礁石边缘，指尖轻悬在泛着紫暮光斑的浅水上方，低头凝视水面碎裂的万花筒倒影。",
     "outfitId": "black_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,23 +39,37 @@
       "mysterious"
     ],
     "promptTokens": [
-      "sitting",
-      "obsidian rock",
-      "hand over water",
-      "faint smile",
-      "looking at viewer",
-      "tide pool",
-      "kaleidoscope reflections",
-      "beach",
-      "purple twilight",
-      "surreal sky",
-      "dusk",
-      "eye level",
-      "medium shot"
+      "sitting on rock",
+      "looking down",
+      "off-camera gaze",
+      "fingertips above water",
+      "smooth obsidian stone",
+      "shallow tide pool",
+      "iridescent reflections",
+      "kaleidoscope light ripples",
+      "twilight beach",
+      "otherworldly coast",
+      "deep purple sky",
+      "crimson sunset glow",
+      "rounded wet pebbles",
+      "driftwood fragments",
+      "glass prism",
+      "sea shells",
+      "pale sea foam",
+      "jagged sea stacks",
+      "mirror-like water",
+      "layered dusk clouds",
+      "dark volcanic sand",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "mystical atmosphere",
+      "dramatic twilight contrast"
     ],
     "negativeTokens": [],
-    "promptProse": "Seated calmly upon a smooth black obsidian rock at the edge of an otherworldly twilight shore, Renge wears an ornate jet-black and midnight-violet gothic corset swimdress with sheer spiderweb lace ruffles and a velvet choker. Hovering one pale fingertip above shifting kaleidoscopic water reflections, she offers a haunting, faint smile under purple dusk skies.",
-    "animaCaption": "Seated gracefully on a smooth obsidian tide rock in her black-and-violet gothic corset swimdress and velvet choker, she hovers one pale fingertip above kaleidoscopic water ripples with an enigmatic faint smile. Surreal violet-and-rose twilight paints the quiet ancient beach.",
+    "promptProse": "She sits calmly on a smooth wet obsidian rock at the edge of the shallow tide, hovering her fingertips just above the surface while gazing downward at the fractured dusk reflections. In the foreground, shallow rippling seawater scatters iridescent crimson and violet light across rounded pebbles and small driftwood fragments. Scattered nearby sit a weathered glass prism resting on flat stone, translucent sea shells tucked into crevices, and a faint line of pale foam clinging to the dark sand. Dark jagged sea stacks rise on the left framing the glowing lagoon, while on the right the endless twilight ocean recedes beneath layered purple clouds in the deep background. Deep magenta twilight contrasts with obsidian shadow as subtle ripples spread outward from her lowered fingers, framed in a low-angle three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She sits quietly on a smooth wet obsidian rock, hovering her fingertips over shallow water while looking down at shimmering twilight reflections. Rippling tide pools scatter crimson and violet glints across dark pebbles and pale driftwood. A small glass prism, scattered sea shells, and damp foam clutter the rocky shore. Jagged sea stacks frame the left edge while the endless dusk ocean stretches right beneath heavy purple clouds in the background. Rich magenta twilight contrasts with dark stone as gentle ripples drift outward, captured in a low-angle three-quarter candid wide shot.",
     "nsfwTokens": [
       "black and purple swimdress",
       "gothic swimsuit",
@@ -66,6 +80,41 @@
       "bare shoulders"
     ],
     "nsfwProse": "She wears an ornate jet-black and midnight-violet gothic corset swimdress with antique spiderweb lace hem ruffles and a velvet spider-lily choker.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.11,
+      0.34,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "small glass prism resting on dark wet flat stone",
+        "bbox": [
+          0.72,
+          0.14,
+          0.9,
+          0.31
+        ]
+      },
+      {
+        "caption": "jagged dark sea stack rising along the left shoreline",
+        "bbox": [
+          0.06,
+          0.02,
+          0.64,
+          0.25
+        ]
+      },
+      {
+        "caption": "pale driftwood branch and wet pebbles in shallow water",
+        "bbox": [
+          0.74,
+          0.69,
+          0.94,
+          0.95
+        ]
+      }
+    ]
   }
 }

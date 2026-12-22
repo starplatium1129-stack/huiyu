@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "ishtar_christmas_underworld_visit",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 257,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:12:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "ishtar_christmas_underworld_visit",
     "title": "伊什塔尔 · 冥界圣诞的来访",
     "category": "专属羁绊",
     "characterId": "ishtar_fate",
-    "description": "以「慰问妹妹」之名，伊什塔尔拎着一大袋圣诞礼物踏进了冥界的雪原。她把包装精美的盒子塞到你手里，红瞳别向一边——「给、给你的。人类世界流行这个……本女神只是入乡随俗！啊，艾蕾要是问起来，就说是一半的一半，分她的那半另算！」",
-    "location": "冥界雪原",
-    "action": "礼物袋放在脚边，双手递出包装好的礼盒，红瞳别向一边",
+    "description": "圣诞夜的冥界雪原寂静辽阔，她坐在覆盖薄霜的古老石阶上，身旁放着鼓鼓的礼物袋，双手捧着系好金丝带的礼盒轻轻别开视线。",
+    "location": "飘着细雪的冥界石阶雪原",
+    "action": "坐在覆雪的古老石阶上，礼物袋靠在脚边，双手托着包装精致的礼盒，目光微微偏开",
     "timeOfDay": "圣诞夜",
-    "lighting": "冥界幽蓝雪光与礼物缎带的暖金",
-    "camera": "atmospheric three-quarter full-body shot on blue-lit snowy plain framing bashful gift offering",
-    "mood": "姐妹情谊、傲娇送礼",
+    "lighting": "幽蓝星夜与微弱漂浮金光灯笼冷暖交映，雪花在灯晕中化作细碎星斑",
+    "camera": "略微抬高的广角斜侧视角，前景石阶雪迹清晰，远方雪原延展至夜幕地平线，宽画幅",
+    "mood": "傲娇温柔、奇幻冬夜、静谧浪漫",
     "sceneTags": [
       "underworld_snowfield",
       "christmas_gift",
@@ -29,28 +29,39 @@
       "blue_snow_light",
       "medium_shot"
     ],
-    "promptProse": "Framed in a charming three-quarter full-body shot across the quiet blue-lit snowfield of the underworld on Christmas night, Ishtar stands with a bulging sack of presents resting at her feet, thrusting a ribbon-wrapped gift box forward with both gloved hands while looking bashfully aside with a flustered tsundere blush. Cool eerie blue snow glow contrasts with warm golden ribbon highlights.",
+    "promptProse": "She sits neatly on a frost-dusted ancient stone step across the snowy underworld plains, looking slightly away while cradling a neatly wrapped gift box tied with golden ribbon. Foreground details feature a bulging canvas gift sack near her feet, a tiny brass lantern glowing amber, and a sprig of dark evergreen needles. Scattered snow clutter shows crisp untouched drifts, fallen crystalline frost twigs, and faint footprints fading down the terrace. Carved obsidian pillars rise along the left while vast pale snowfields sparkle beneath a starry indigo sky in the right background. Cool moonlight clashes softly with warm golden lantern rays as snowflakes drift steadily, captured in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "snowy underworld plain",
-      "falling snow",
-      "gift sack on snow",
-      "standing",
-      "offering wrapped gift box",
-      "both hands",
-      "red ribbon",
+      "sitting on stone step",
       "looking away",
-      "bashful tsundere blush",
-      "christmas night",
-      "cool blue snow glow",
-      "warm golden ribbon highlights",
-      "full body",
+      "snowy underworld",
+      "wrapped gift box",
+      "golden ribbon",
+      "canvas gift sack",
+      "brass lantern",
+      "evergreen sprig",
+      "frost twigs",
+      "snow drifts",
+      "obsidian pillars",
+      "starry indigo sky",
+      "ancient terrace",
+      "falling snowflakes",
+      "cool moonlight",
+      "warm amber glow",
+      "fantasy winter",
+      "quiet night",
+      "crystalline frost",
+      "soft vignette",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "sparkling snow",
+      "magical atmosphere"
     ],
     "negativeTokens": [
       "readable gift labels"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -60,6 +71,41 @@
       "daily",
       "story"
     ],
-    "animaCaption": "In a three-quarter full-body shot on a blue-lit underworld snowfield, she stands beside a gift sack offering a wrapped Christmas box with both hands while looking bashfully aside in cool blue snow light."
+    "animaCaption": "She sits on a frost-dusted stone step in a snowy underworld, looking slightly away while holding a ribbon-tied gift box. A bulging canvas sack and a small amber lantern sit near her feet. Evergreen sprigs and frost twigs speckle the snow drifts. Obsidian pillars rise on the left while starry indigo skies loom over the right plains. Cool starry moonlight contrasts softly with warm golden lantern glow as snowflakes drift downward, framed in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "bulging canvas gift sack on snow step",
+        "bbox": [
+          0.64,
+          0.08,
+          0.92,
+          0.34
+        ]
+      },
+      {
+        "caption": "small glowing brass lantern on stone",
+        "bbox": [
+          0.7,
+          0.68,
+          0.9,
+          0.84
+        ]
+      },
+      {
+        "caption": "carved obsidian pillar in background",
+        "bbox": [
+          0.09,
+          0.03,
+          0.58,
+          0.24
+        ]
+      }
+    ]
   }
 }

@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "haruna_r18_mirror_reflection_blush",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1769,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:44:26.342520+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "haruna_r18_mirror_reflection_blush",
-    "title": "西连寺春菜 · 落地穿衣镜前的侧影对视",
+    "title": "西连寺春菜 · 穿衣镜前的微红侧影",
     "characterId": "sairenji_haruna",
     "outfitId": "tender_lingerie",
     "adult": true,
     "category": "镜前心动",
-    "action": "侧身站在落地镜前轻抚耳后短发，镜中反射与门外视线相触，慌忙侧头双手轻收",
-    "camera": "three quarter view, medium shot",
-    "lighting": "窗外傍晚暮色柔光与室内落地灯交融，镜面映出双重光影",
-    "location": "春菜卧室角落的木框椭圆落地穿衣镜前",
-    "mood": "心跳瞬间",
+    "action": "跪坐在镜前编织地毯上，一手轻抚耳后短发，微侧过头避开镜中倒影",
+    "camera": "微俯斜角广角构图，巧妙纳入镜框侧面层次",
+    "lighting": "夕阳从侧面百叶窗透入暖金光条，在镜面与木地板上折射柔辉",
+    "location": "铺着编织地毯的卧室木框椭圆落地镜前",
+    "mood": "含蓄、柔软而略带心动的黄昏卧室",
     "timeOfDay": "黄昏",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bedroom",
       "full_length_mirror",
@@ -32,24 +32,37 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "黄昏的卧房角落，椭圆形落地镜前。春菜侧立在木地板上正整理衣着，镜子清晰映照出她轻挽耳发的身影。突然在镜中与站在门边的观众视线相撞，她像受惊的小鹿般僵在原地，整个人从耳垂红到脖颈。",
+    "description": "黄昏暖光洒满卧室角落，她轻跪在椭圆形木框落地穿衣镜前的编织地毯上，指尖轻拢耳后碎发，羞怯地微微侧开视线。",
     "promptTokens": [
-      "standing",
-      "tucking hair behind ear",
-      "surprised",
-      "heavy blush",
-      "embarrassed",
-      "mirror",
-      "mirror reflection",
-      "bedroom",
-      "wooden frame",
-      "evening",
-      "window light",
-      "floor lamp",
-      "three quarter view",
-      "medium shot"
+      "kneeling",
+      "looking away",
+      "off-camera gaze",
+      "oval floor mirror",
+      "braided rug",
+      "tucking hair",
+      "wooden stool",
+      "perfume bottle",
+      "wooden hairbrush",
+      "ceramic dish",
+      "hairpins",
+      "paper bookmarks",
+      "warm floorboards",
+      "slatted blinds",
+      "bedroom desk",
+      "cozy bedroom",
+      "dusk light",
+      "amber sunset bands",
+      "cool room shade",
+      "floating dust",
+      "soft reflections",
+      "gentle mood",
+      "slightly elevated view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Standing barefoot in three-quarter profile before a wooden-framed oval dressing mirror at dusk, Haruna Sairenji wears delicate pale-blue cotton-and-lace lingerie with tiny ribbon bows. Raising one hand to tuck her hair behind her ear, she tenses in startled bashful surprise the instant her eyes meet the viewer's reflection in the glass.",
+    "promptProse": "She kneels softly on a round braided cotton rug beside a tall oval wooden floor mirror, tucking a loose lock behind her ear while looking shyly away toward the shadowed doorway. On the low oak vanity stool nearby sit a glass perfume bottle, a wooden hairbrush, and a small ceramic trinket dish. Folded paper bookmarks, scattered hairpins, and soft slatted window shadows rest across the warm floorboards near her feet. The tilted oval mirror catches golden dusk light on the left, cream slatted window blinds brighten the right, and a neat wooden desk sits softly blurred behind her. Warm amber sunset bands clash gently with cool evening corners as dust floats idly in a slightly elevated three-quarter wide shot.",
     "negativeTokens": [],
     "nsfwTokens": [
       "light blue lingerie",
@@ -61,8 +74,43 @@
       "barefoot"
     ],
     "nsfwProse": "She wears delicate pale-blue cotton-and-lace lingerie accented with dainty ribbon bows on the bra and matching panties, standing barefoot before the glass.",
-    "animaCaption": "Standing sideways barefoot before her tall oval mirror in dainty pale-blue lace-and-ribbon lingerie, she freezes mid-tuck behind her ear with a startled crimson blush as her eyes meet the viewer's reflection in the glass. Soft dusk window light blends with warm floor-lamp glow.",
+    "animaCaption": "She kneels on a braided rug beside an oval wooden floor mirror, tucking hair behind her ear while looking shyly toward the side. A glass perfume bottle, wooden brush, and ceramic dish rest on a low stool nearby. Scattered hairpins, paper bookmarks, and window light stripes cover the warm floorboards. The tilted mirror anchors the left, slatted blinds brighten the right, and a wooden desk blurs behind. Golden sunset light contrasts with cool room shade in a slightly elevated three-quarter wide shot.",
     "sampleRating": "R15",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.35,
+      0.87,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall oval wooden frame floor mirror",
+        "bbox": [
+          0.1,
+          0.06,
+          0.84,
+          0.32
+        ]
+      },
+      {
+        "caption": "wooden stool with perfume bottle and brush",
+        "bbox": [
+          0.58,
+          0.68,
+          0.84,
+          0.88
+        ]
+      },
+      {
+        "caption": "warm sunlit slatted window blinds",
+        "bbox": [
+          0.12,
+          0.72,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

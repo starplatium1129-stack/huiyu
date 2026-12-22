@@ -1,46 +1,62 @@
 {
   "kind": "blueprint",
   "id": "himeragi_yukina_knit_apron_lunchbox_handover",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2740,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-08T14:51:10.930272700+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "himeragi_yukina_knit_apron_lunchbox_handover",
     "characterId": "himeragi_yukina",
     "outfitId": "cozy_domestic_knit_apron",
-    "title": "姬柊雪菜 · 公寓玄关的便当递出微笑",
+    "title": "姬柊雪菜 · 公寓玄关晨间便当",
     "category": "日常约会",
-    "description": "清晨公寓玄关处，朝阳在地板上投下明亮的方格光斑。雪菜身穿米色软糯针织衫与碎花小围裙，乌黑长发扎成利落灵动的高马尾。她双手端正地捧着包好的双层日式便当盒递向前，脸颊泛着淡淡粉红，认真叮嘱着前辈中午一定要全部吃完，洋溢着新婚般温馨贤惠的动人神态。",
-    "action": "双手前递方巾包裹的便当盒，微仰面庞认真叮嘱微笑",
-    "recommendedSize": "1152x1536",
-    "location": "公寓向阳玄关木地板前",
+    "description": "清晨阳光洒入的公寓玄关木地板前，她蹲坐于矮木柜换座处，双手细心整理布艺方巾包裹的便当盒。",
+    "action": "微跪于玄关木阶边，双手系紧方巾便当盒，垂眸检查绳结",
+    "recommendedSize": "1536x960",
+    "location": "向阳的日式公寓玄关木地板前",
     "timeOfDay": "清晨",
-    "lighting": "玄关大门微开透进来的纯净晨曦顺光与光斑",
-    "camera": "第一人称中近景，便当盒精致纹理与少女面庞并重",
-    "mood": "温馨甜蜜，贤惠人妻感",
-    "promptProse": "Standing in a sun-drenched apartment entryway on a crisp morning, Yukina happily presents a neatly wrapped cloth bento box with both hands. Her long dark hair is tied up in a neat bouncy ponytail, and she wears a cute floral apron over a cozy cream knit sweater. Beaming with an earnest, wifely blush, she looks up with pure loving affection.",
+    "lighting": "清爽晨光自磨砂门窗斜洒玄关，木质暖棕与门外冷白光线自然过渡",
+    "camera": "微俯三分之二宽广斜角抓拍，浅景深",
+    "mood": "温暖、居家、细致的清晨日常",
+    "promptProse": "Kneeling neatly on the warm wooden step of a sun-drenched apartment entryway, she uses both hands to tie the corners of a checkered linen cloth wrapped around a stacked bento box while looking down carefully at the knot. A small ceramic key dish holding brass house keys and a compact potted ivy plant sit on the low wooden cabinet top in the foreground. A folded canvas tote, a stray grocery receipt, and neatly aligned mail envelopes clutter the tiled genkan alcove near her feet. A cream plaster hallway with a narrow framed print leads deeper into the apartment to the left, while bright frosted glass beside the front door lets golden dawn pour across the threshold on the right. Crisp morning sunbeams cut soft shadows across pale oak grain as stray dust motes float gently, captured in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
+      "1girl",
       "solo",
-      "standing",
-      "holding bento",
-      "holding box",
-      "wrapped bento",
-      "ponytail",
-      "sweater",
-      "apron",
-      "looking at viewer",
-      "smile",
-      "blush",
-      "entryway",
-      "apartment",
-      "morning light",
+      "kneeling",
+      "looking down",
+      "side view",
+      "apartment entryway",
+      "genkan",
+      "wooden step",
+      "bento box",
+      "linen cloth",
+      "tying knot",
+      "key dish",
+      "house keys",
+      "potted ivy",
+      "low cabinet",
+      "canvas tote",
+      "mail envelopes",
+      "grocery receipt",
+      "cream hallway",
+      "frosted glass",
+      "front door",
+      "early morning",
       "sunbeams",
-      "bright lighting",
-      "medium shot"
+      "warm oak",
+      "cool tile shadows",
+      "dust motes",
+      "domestic",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Handing forward a wrapped bento box with a cheerful smile and blushing cheeks in the bright morning entryway.",
+    "animaCaption": "She kneels on the wooden step of a sunny apartment entryway, tying a checkered linen cloth around a bento box while looking down. A ceramic key dish and a potted ivy rest on the low cabinet top ahead. A canvas tote, a stray receipt, and mail envelopes sit near her feet on the tiled step. A cream hallway leads deeper indoors to the left, while bright frosted door glass pours sunlight on the right. Warm morning rays brighten wood grain against soft hallway shade in a slightly elevated wide candid shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -49,6 +65,41 @@
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.32,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic key dish and potted ivy on cabinet top",
+        "bbox": [
+          0.42,
+          0.04,
+          0.68,
+          0.24
+        ]
+      },
+      {
+        "caption": "checkered linen cloth wrapped around stacked bento box",
+        "bbox": [
+          0.56,
+          0.42,
+          0.76,
+          0.6
+        ]
+      },
+      {
+        "caption": "frosted glass front door glowing with morning sun",
+        "bbox": [
+          0.06,
+          0.72,
+          0.78,
+          0.98
+        ]
+      }
+    ]
   }
 }

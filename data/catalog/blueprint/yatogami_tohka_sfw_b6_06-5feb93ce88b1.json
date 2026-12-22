@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "yatogami_tohka_sfw_b6_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 89,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "yatogami_tohka_sfw_b6_06",
     "title": "夜刀神十香 · 樱花树下的命名纪念",
     "category": "日常生活",
     "characterId": "yatogami_tohka",
     "outfitId": "sfw_school",
-    "description": "盛开的樱花树下，她仰头看着花瓣飘落，轻声念着自己的名字；「十香」这个被赋予的名字，是她与这个世界最初的契约。",
-    "location": "春日樱花树下",
-    "action": "盛开的樱花树下，她仰头看着花瓣飘落，轻声念着自己的名字",
+    "description": "春日盛开的樱花树下，她轻坐在木质公园长椅上，微微仰头望向随风飘落的粉白花瓣，眼底闪烁着珍重而温柔的光彩。",
+    "location": "春日盛开的樱花公园长椅",
+    "action": "端坐在樱花树下的木质长椅上，一手轻接飘落的花瓣，仰头望向层叠繁茂的樱枝与随风飞舞的花雨",
     "timeOfDay": "日间",
-    "lighting": "afternoon_light",
-    "camera": "three quarter view, medium shot",
-    "mood": "自然日常",
+    "lighting": "春日清透阳光透过厚重樱花树冠洒下斑驳柔粉光影，将木椅与草坡烘托得温暖柔和",
+    "camera": "略低视角的斜侧广角，让飘散花瓣穿梭前景与高大花树之间",
+    "mood": "纯粹、温暖、如春日初遇般充满希望与纪念意义",
     "sceneTags": [
       "cherry_blossoms",
       "falling_petals",
@@ -29,28 +29,40 @@
       "afternoon_light",
       "medium_shot"
     ],
-    "promptProse": "Standing beneath a wide canopy of full-bloom sakura boughs on a clear spring afternoon, Tohka wears her crisp navy-jacket school uniform with ribbon tie and pleated skirt. She tilts her face gently upward with softly parted lips and a tender, wondering expression, quietly mouthing her own name as pale pink cherry petals drift past her shoulders. Warm afternoon sunlight filters through the blossoms against the blue sky.",
+    "promptProse": "She sits on a weathered wooden park bench beneath a sprawling cherry tree in full bloom, resting one open palm upward while looking up and away through drifting pale pink petals. Surrounding the bench lie thick carpets of fallen blossoms, a low stone pathway border, and a small wicker basket tucked loosely at the seat corner. Details include tiny damp clover shoots pushing through moss, pale petals stuck along the painted armrest grain, and faint pollen glow warming the air. To the left, gnarled dark cherry trunks rise solidly toward sunlit canopies; to the right, gentle grassy slopes stretch beside a quiet gravel trail; behind, distant park trees blend into bright hazy spring sky. Warm golden sunshine filters through cool rose-tinted blossom shadows as thousands of petals drift diagonally in the breeze, in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "looking up",
-      "parted lips",
-      "gentle smile",
-      "cherry blossoms",
-      "falling petals",
-      "sakura",
-      "tree",
-      "blue sky",
-      "sunlight",
-      "afternoon",
-      "outdoors",
-      "three quarter view",
-      "medium shot"
+      "sitting on park bench",
+      "looking up away",
+      "open palm upward",
+      "falling cherry petals",
+      "blooming cherry blossom tree",
+      "weathered wooden bench",
+      "carpet of pink petals",
+      "stone pathway border",
+      "small wicker basket",
+      "damp green clover",
+      "tree moss",
+      "gnarled dark trunks",
+      "grassy park slope",
+      "gravel walking trail",
+      "distant blooming trees",
+      "hazy spring sky",
+      "warm golden sunshine",
+      "rose-tinted shadows",
+      "sunlit flower canopy",
+      "drifting blossom rain",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "shallow depth of field",
+      "hopeful spring mood",
+      "photo background"
     ],
     "negativeTokens": [
       "extra people",
       "battle costume"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -58,7 +70,42 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Standing beneath full-bloom cherry boughs in her navy school uniform, Tohka tilts her face upward with parted lips and a gentle smile as pink sakura petals drift around her. Warm afternoon sunlight filters through the flowering branches against the spring sky.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits on a wooden park bench under a blooming cherry tree, lifting one palm slightly while gazing up through drifting pink petals. Fallen blossom carpets, a stone border, and a small wicker basket frame the seat. Damp clover, petals along the armrest, and warm air glow add gentle detail. Dark cherry trunks rise left, grassy slopes meet a gravel path right, and bright spring trees fade behind. Golden sun filters through rose shadows as petals float past in a low-angle wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "small wicker basket on bench",
+        "bbox": [
+          0.58,
+          0.62,
+          0.78,
+          0.8
+        ]
+      },
+      {
+        "caption": "gnarled dark cherry trunk",
+        "bbox": [
+          0.1,
+          0.08,
+          0.84,
+          0.26
+        ]
+      },
+      {
+        "caption": "carpet of fallen cherry petals",
+        "bbox": [
+          0.76,
+          0.14,
+          0.94,
+          0.92
+        ]
+      }
+    ]
   }
 }

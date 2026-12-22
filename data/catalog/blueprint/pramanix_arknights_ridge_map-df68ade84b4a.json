@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "pramanix_arknights_ridge_map",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2849,
   "createdAt": "2026-11-04T04:07:12.451480400+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "pramanix_arknights_ridge_map",
     "characterId": "pramanix_arknights",
     "outfitId": "hymn_to_sunbreak",
     "title": "初雪 · 山脊上的地图",
     "category": "泰拉日常",
-    "description": "风把地图的一角掀了起来。她按住纸面，沿着山脊指出一条绕开积雪的旧路，等同行的人看清后才收起地图。",
-    "location": "雪山观景台",
-    "action": "展开地图辨认远处的山路",
+    "description": "白日澄明的雪山观景台上，群峰层叠隐入薄雾，她屈膝坐在石砌观景台矮墙旁，将折叠地图平铺在石面上，侧眸对照远山小径。",
+    "location": "高海拔雪山石砌观景台，木质护栏外是层叠雪峰与云海",
+    "action": "坐在低矮石墙边缘，将展开的地形地图压在石面上，侧首辨认远处山脊小径",
     "timeOfDay": "白日",
-    "lighting": "晴朗天光",
-    "camera": "远景，地图和起伏山脊同框",
-    "mood": "开阔",
+    "lighting": "清冽高山日光洒亮雪面，蓝白阴影与暖木护栏形成明朗层次",
+    "camera": "略高的宽幅俯斜视角，将人物、地图与壮阔雪山尽收画面",
+    "mood": "开阔、清朗、沉静致远",
     "sceneTags": [
       "standing",
       "holding map",
@@ -27,29 +27,80 @@
       "daylight",
       "wide shot"
     ],
-    "promptProse": "Standing at a windswept mountain pass overlook atop the snowy crags of Kjerag, Pramanix unfolds a heavy canvas topographical map against a weathered stone cairn. Swirling white snowflakes dance through the crisp alpine air, while dramatic azure peaks and sunlit glacier valleys stretch boundlessly beneath an awe-inspiring northern sky.",
-    "animaCaption": "Standing beside a snowy stone cairn atop a windswept mountain pass, she spreads a heavy canvas map open to trace the distant ridge trails. Clear sunlight breaks across sweeping glacier valleys and azure peaks through swirling snow.",
+    "promptProse": "She sits perched on the low stone parapet of the high-altitude lookout terrace, looking off across the distant ridges while holding open a folded topographic map flat beside her palm. A brass pocket compass, a small weathered leather notebook, and an insulated steel flask rest on the flat granite cap beside the fluttering map corners. Light everyday remnants appear along the deck: windblown snow powder wedged in stone crevices, a painted wooden trail marker post, and faint dusty scuffs along the clear flagstone path. To the left rises the carved timber lookout railing lightly dusted with frost, while the right and background sweep across sunlit snow peaks and rolling valley cloud banks. Crisp bright mountain daylight casts crisp blue shadows across wind-rippled paper edges, framed in a candid slightly elevated wide shot with deep focus.",
+    "animaCaption": "She sits on the low stone parapet of the lookout terrace, looking away across the peaks while holding a folded topographic map. A brass compass, weathered notebook, and steel flask rest beside the fluttering paper. Windblown snow, a wooden trail post, and flagstone scuffs mark the deck. Frosted timber railing lines the left while sunlit snow peaks and valley clouds fill the right background. Crisp alpine light casts blue shadows in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "windswept mountain pass",
-      "snowy stone cairn",
-      "holding canvas map",
-      "swirling snowflakes",
-      "dramatic azure peaks",
-      "sunlit glacier valley",
-      "boundless northern sky",
-      "fluffy fur coat",
-      "majestic alpine view",
-      "soft daylight",
-      "wide shot"
+      "sitting on stone wall",
+      "looking away",
+      "looking to the side",
+      "off-camera gaze",
+      "topographic map",
+      "brass pocket compass",
+      "weathered notebook",
+      "steel flask",
+      "mountain lookout terrace",
+      "stone parapet",
+      "snowy mountain peaks",
+      "valley cloud banks",
+      "timber railing",
+      "trail marker post",
+      "windblown snow",
+      "flagstone path",
+      "fluttering paper",
+      "crisp alpine daylight",
+      "blue snow shadows",
+      "granite texture",
+      "clear high-altitude air",
+      "epic mountain vista",
+      "quiet exploration",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "natural crisp lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.88,
+      0.52
+    ],
+    "mossObjects": [
+      {
+        "caption": "open topographic map and brass compass on stone",
+        "bbox": [
+          0.62,
+          0.48,
+          0.86,
+          0.78
+        ]
+      },
+      {
+        "caption": "sunlit snowy peaks above rolling valley clouds",
+        "bbox": [
+          0.1,
+          0.54,
+          0.58,
+          0.96
+        ]
+      },
+      {
+        "caption": "frosted timber railing and trail marker post",
+        "bbox": [
+          0.16,
+          0.03,
+          0.8,
+          0.22
+        ]
+      }
+    ]
   }
 }

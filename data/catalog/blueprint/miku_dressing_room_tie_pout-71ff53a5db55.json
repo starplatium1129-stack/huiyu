@@ -1,46 +1,97 @@
 {
   "kind": "blueprint",
   "id": "miku_dressing_room_tie_pout",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2216,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "miku_dressing_room_tie_pout",
     "characterId": "izayoi_miku",
     "outfitId": "diva_astral_dress",
-    "title": "诱宵美九 · 演出后台更衣室的壁咚索吻",
+    "title": "诱宵美九 · 演出后台梳妆镜前的整妆",
     "category": "浪漫约会",
-    "description": "演唱会开场前空无一人的豪华后台化妆室里，盛装打扮的美九把你堵在墙角。她轻拽着你的领带，紫眸闪烁，气鼓鼓又娇滴滴地宣称不给幸运之吻就不登台。",
-    "recommendedSize": "832x1216",
-    "location": "backstage VIP dressing room before concert",
-    "action": "她轻拽着你的领带，紫眸闪烁，气鼓鼓又娇滴滴地宣称不给幸运之吻就不登台",
+    "description": "演唱会开始前的后台VIP休息室里，她坐在发光梳妆镜前微微噘嘴，手里轻持耳麦准备最后的登台确认。",
+    "recommendedSize": "1536x960",
+    "location": "演唱会后台VIP梳妆休息室",
+    "action": "坐在后台梳妆台软凳上轻抿唇彩并调整手持耳麦",
     "timeOfDay": "night",
-    "lighting": "glamorous illuminated dressing mirror bulbs casting brilliant warm light",
-    "camera": "cowboy_shot",
-    "mood": "温存与俏皮",
-    "promptProse": "Pinning partner against the dressing room wall before her concert, Miku Izayoi tugs his necktie cutely, demanding a lucky kiss.",
+    "lighting": "暖白梳妆灯泡主光与门缝漏入的冷紫舞台光形成戏剧对比",
+    "camera": "略高斜侧广角抓拍，利用镜面反射扩展空间纵深",
+    "mood": "俏皮自信，演出前的期待感",
+    "promptProse": "She sits angled on a cushioned vanity stool before a glowing mirror, looking slightly to the side into the glass with a playful pout while holding a slim headset microphone. A wrapped bouquet of pink lilies, an uncapped lip gloss tube, and a laminated backstage pass clutter the marble vanity counter before her. Tangled earphone cords, a half-empty bottled water with condensation, and scattered tissue sheets rest near her feet on the low plush rug. Warm vanity bulbs and a framed acoustic setlist brighten the left side, while a velvet-draped doorway and glowing corridor lights fade into the right background. Bright tungsten mirror bulbs contrast with cool violet hallway light as a tiny wisp of hairspray mist lingers in a candid three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "standing",
-      "against wall",
-      "holding necktie",
-      "pulling necktie",
-      "pouting",
-      "playful smirk",
-      "looking at viewer",
-      "dressing room",
+      "1girl",
+      "solo",
+      "sitting",
+      "vanity stool",
+      "looking to the side",
+      "pout",
+      "holding microphone",
+      "headset microphone",
+      "backstage room",
       "vanity mirror",
-      "indoors",
+      "mirror bulbs",
+      "pink lilies",
+      "bouquet",
+      "lip gloss",
+      "backstage pass",
+      "marble counter",
+      "earphone cords",
+      "water bottle",
+      "plush rug",
+      "velvet curtain",
       "warm lighting",
-      "lamp",
+      "violet backlight",
       "night",
-      "cowboy shot"
+      "candid",
+      "reflection",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Cornering her partner against the VIP dressing-room wall before curtain call, Miku tugs playfully on their necktie with a sweet pout in her ruffled stage gown. Warm vanity mirror bulbs cast a golden theater glow across her teasing eyes.",
+    "animaCaption": "Sitting on a cushioned stool at the vanity, she gazes sideways into the mirror with a playful pout holding a headset microphone. Pink lilies, an uncapped lip gloss tube, and a backstage pass sit across the marble counter. Tangled earphone cords, a damp water bottle, and tissue sheets rest near her feet on the rug. Lit vanity bulbs fill the left side, while a velvet doorway leads to a violet hallway on the right. Warm mirror light contrasts with cool backstage glow as fine mist fades in a candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.15,
+      0.36,
+      0.87,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "illuminated vanity mirror with round warm bulbs",
+        "bbox": [
+          0.06,
+          0.04,
+          0.62,
+          0.3
+        ]
+      },
+      {
+        "caption": "wrapped bouquet of pink lilies on marble counter",
+        "bbox": [
+          0.46,
+          0.08,
+          0.72,
+          0.32
+        ]
+      },
+      {
+        "caption": "heavy velvet curtain flanking backstage doorway",
+        "bbox": [
+          0.08,
+          0.74,
+          0.88,
+          0.97
+        ]
+      }
+    ]
   }
 }

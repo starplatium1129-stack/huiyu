@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "entelechia_arknights_museum_audio",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3020,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "entelechia_arknights_museum_audio",
     "characterId": "entelechia_arknights",
     "outfitId": "gallery_monochrome",
     "title": "隐德来希 · 展厅里的讲解",
     "category": "泰拉日常",
-    "description": "导览器讲到一半，她停在展柜前，将没听清的那一段重新播放。",
-    "location": "博物馆",
-    "action": "拿着语音导览器",
+    "description": "安静的博物馆展厅内光线克制，她坐在展厅中央皮质长凳上拿着语音导览器，侧脸专注凝望前方玻璃展柜里的古代器物。",
+    "location": "光线柔和的现代博物馆展厅",
+    "action": "端坐于宽大深色长凳上，指尖轻握黑色语音导览器，目光安静投向玻璃展柜",
     "timeOfDay": "白日",
-    "lighting": "展厅柔光",
-    "camera": "中景，展柜与导览器可见",
-    "mood": "认真",
+    "lighting": "精准柔和的射灯打亮玻璃展柜中的文物，与周围宽阔昏暗的展厅形成层次分明的聚焦感",
+    "camera": "略高的侧面四分之三广角构图，带出高挑展厅与文物队列",
+    "mood": "沉静、知性、专注探索",
     "sceneTags": [
       "standing",
       "holding audio guide",
@@ -25,27 +25,79 @@
       "soft lighting",
       "medium shot"
     ],
-    "promptProse": "In the hushed, cavernous hall of an antiquities museum, Entelechia presses a sleek audio guide receiver to her ear, standing before an illuminated glass display case containing an ancient ornate chalice. Recessed spotlighting casts dramatic, geometric shadows across the polished marble floor, while towering classical pillars and oil paintings recede into the dignified gloom.",
-    "animaCaption": "Standing in a hushed antiquities hall before a lit glass display case holding an ancient chalice, she presses a sleek audio guide receiver to her ear. Recessed spotlights carve crisp shadows across the polished marble floor.",
+    "promptProse": "She sits thoughtfully on a sleek dark leather gallery bench inside a quiet museum hall, holding a slim matte-black audio guide in one hand while looking away toward an illuminated glass display case. Glowing ceramic antiquities, clean brass placard pedestals, and gleaming terrazzo floors occupy the foreground and midground. Subtle visitor details include a folded exhibition brochure, a small canvas tote resting near her feet, and soft reflections rippling across glass panes. Tall minimalist concrete walls line the left aisle, illuminated relic pedestals stretch down the right side, and high recessed gallery skylights cast gentle ambient glow from behind. Focused warm spotlights pierce cool slate shadows across the hushed room, seen from a slightly elevated three-quarter candid wide shot with crisp depth of field.",
+    "animaCaption": "She sits thoughtfully on a sleek dark leather museum bench, looking away calmly toward a lit glass display case while holding a black audio guide. Glowing ancient ceramic relics, clean brass placard pedestals, and gleaming terrazzo floors anchor the midground. Small visitor details include a folded exhibition brochure, small canvas tote, and soft glass reflections. Tall minimalist concrete walls line the left aisle, illuminated pedestals stretch right, and high gallery skylights glow softly above. Focused warm spotlights pierce cool slate shadows across the hushed room, in a candid wide shot.",
     "promptTokens": [
-      "standing",
-      "antiquities museum hall",
+      "sitting on bench",
       "holding audio guide",
-      "display case",
-      "ancient chalice exhibit",
-      "recessed spotlighting",
-      "marble floor shadows",
-      "towering classical pillars",
-      "dignified contemplative mood",
-      "medium shot"
+      "looking away",
+      "museum gallery",
+      "glass display case",
+      "ancient ceramics",
+      "brass placard",
+      "leather bench",
+      "terrazzo floor",
+      "exhibition brochure",
+      "canvas tote",
+      "concrete wall",
+      "relic pedestals",
+      "skylight",
+      "warm spotlight",
+      "cool slate shadows",
+      "glass reflection",
+      "quiet hall",
+      "intellectual mood",
+      "minimalist interior",
+      "modern architecture",
+      "cultural visit",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "illuminated glass museum display case housing ancient ceramic vessel",
+        "bbox": [
+          0.18,
+          0.64,
+          0.82,
+          0.94
+        ]
+      },
+      {
+        "caption": "sleek brass information placard pedestal beside terrazzo aisle",
+        "bbox": [
+          0.58,
+          0.08,
+          0.88,
+          0.24
+        ]
+      },
+      {
+        "caption": "folded exhibition brochure and canvas tote resting beside bench",
+        "bbox": [
+          0.7,
+          0.54,
+          0.92,
+          0.72
+        ]
+      }
+    ]
   }
 }

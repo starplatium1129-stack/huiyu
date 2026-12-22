@@ -1,48 +1,96 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_silver_bikini_poolside_rest",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2765,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "rossweisse_silver_bikini_poolside_rest",
     "characterId": "rossweisse",
     "outfitId": "summer_silver_blue_bikini",
-    "title": "罗丝薇瑟 · 泳池边银蓝比基尼的修长微倚",
+    "title": "罗丝薇瑟 · 无边泳池躺椅的午后清凉",
     "category": "High School DxD",
-    "description": "盛夏度假酒店泳池畔，罗丝薇瑟身穿银蓝色细带比基尼微倚在躺椅扶手上，高挑的身材与饱满曲线在水光波纹下无比耀眼。",
-    "recommendedSize": "832x1216",
+    "description": "晴空与湛蓝海面在无边泳池边缘相接，她斜倚在躺椅上轻摘墨镜望向粼粼海平线。",
+    "recommendedSize": "1536x960",
     "location": "豪华度假酒店无边际泳池边",
-    "action": "侧身倚在池畔躺椅旁，银色长发垂落胸前，单手轻拨遮阳墨镜，略带知性害羞地轻笑",
+    "action": "斜倚在泳池边躺椅上单手轻摘墨镜望向海平线",
     "timeOfDay": "午后艳阳",
-    "lighting": "波光粼粼的水面反射在雪白肌肤上，形成律动微光",
-    "camera": "全身侧角机位，完美衬托九头身完美女武神体态",
-    "mood": "成熟高雅，清凉养眼",
-    "promptProse": "Rossweisse pauses gracefully alongside a sun lounger beside an infinity pool overlooking the ocean at a premier summer resort. Wearing a sleek metallic silver-blue string bikini that showcases her tall, sculpted Valkyrie proportions, water caustics dance across her fair skin. Pushing down her designer sunglasses with one slender finger, she offers a poised, slightly self-conscious smile under the radiant sun.",
+    "lighting": "明朗午后骄阳在水面折射出跃动波光，与遮阳伞下清爽蓝影对照",
+    "camera": "略高俯角三分之四广角抓拍，浅景深",
+    "mood": "明快舒展的夏日假期",
+    "promptProse": "Reclining comfortably on a teak sun lounger cushioned with crisp off-white linen, she looks to the side toward the sparkling ocean horizon while lightly slipping off a pair of dark sunglasses. A low slatted side table holds a condensation-beaded iced citrus glass, a folded straw sun visor, and a neatly rolled linen cloth. Wet droplet trails mark the pale travertine deck beside her sunglasses case and a half-read paperback book resting near her feet. A wide canvas resort umbrella casts shade to the left, while the glassy infinity pool edge merges seamlessly into the turquoise sea on the right. Bright afternoon sunlight ignites dancing turquoise water caustics against cool shaded teak tones as gentle sea breeze rustles nearby palm fronds, framed from a slightly elevated three-quarter candid wide angle with depth of field.",
     "promptTokens": [
-      "standing",
-      "leaning",
-      "deck chair",
-      "adjusting eyewear",
+      "1girl",
+      "reclining",
+      "sun lounger",
+      "looking to the side",
       "sunglasses",
-      "looking at viewer",
-      "light smile",
-      "blush",
       "infinity pool",
+      "ocean horizon",
       "resort",
-      "outdoors",
-      "afternoon",
+      "iced drink",
+      "side table",
+      "linen cloth",
+      "open book",
+      "straw visor",
+      "umbrella",
+      "palm fronds",
+      "travertine deck",
+      "water caustics",
+      "turquoise water",
       "sunlight",
-      "water reflection",
-      "full body",
-      "from side"
+      "afternoon",
+      "clear sky",
+      "summer",
+      "poolside",
+      "shade contrast",
+      "slightly elevated",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Nudging her sunglasses down beside a resort infinity-pool lounger, she leans lightly against the frame with a poised, shy smile. Warm afternoon sunlight casts rippling water reflections across her fair skin.",
+    "animaCaption": "Reclining on a teak poolside sun lounger, she looks to the side toward the ocean horizon while easing off dark sunglasses with one hand. An iced citrus drink, folded straw visor, and rolled linen cloth rest on a low wooden side table. Water droplets glisten on pale travertine stone beside an open paperback book near her feet. A cream resort umbrella shades the deck to the left, while the infinity pool spills smoothly toward the bright sea on the right. Crisp afternoon sun throws shimmering caustics against cool shade as palm leaves sway gently, captured in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.85,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden side table with iced citrus glass and linen cloth",
+        "bbox": [
+          0.52,
+          0.69,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "wide canvas resort umbrella shading the deck",
+        "bbox": [
+          0.02,
+          0.02,
+          0.44,
+          0.36
+        ]
+      },
+      {
+        "caption": "turquoise infinity pool edge merging with ocean",
+        "bbox": [
+          0.16,
+          0.56,
+          0.52,
+          0.98
+        ]
+      }
+    ]
   }
 }

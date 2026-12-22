@@ -1,33 +1,33 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3493,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:25:37.899333700+00:00",
   "data": {
     "id": "yarai_miu_lingerie_whisper",
     "characterId": "yarai_miu",
-    "title": "矢来美羽 · 吸血冲动前的银月低喘",
+    "title": "矢来美羽 · 满月海景卧室的深夜微喘",
     "category": "私密内衣",
-    "action": "坐在欧式大床沿边，双手紧紧抓着床单，金色眼瞳隐约泛着血色饥渴的光芒，两颗尖尖的小虎牙咬着下唇，银红发丝垂落，因忍耐渴望而呼吸急促地凝视着你。",
-    "location": "海上特区现代化公寓卧室，落地窗外是满月照耀下翻滚着银浪的浩瀚大海",
+    "action": "坐在欧式软包床沿上，双手轻抓身侧雪白的棉质床单，侧首望向落地窗外被满月照耀得银波翻滚的大海",
+    "location": "海上特区现代化公寓卧室",
     "timeOfDay": "午夜吸血饥渴期发作之时",
-    "lighting": "满月无暇的银白冷光如巨幅幕布洒满全身，在银红双色发丝与雪白锁骨上形成冰冷反光",
-    "camera": "from below, medium shot",
-    "mood": "真祖吸血鬼少女的隐秘饥渴与反差娇羞，危险致命中透着极致的纯情依赖",
+    "lighting": "强劲的银蓝满月光辉穿透落地玻璃洒满室内，形成锐利冷调光影",
+    "camera": "微俯拍斜角广角构图，突出窗外辽阔海面与室内静谧对比，宽画幅",
+    "mood": "冷艳、克制、带着午夜满月下的紧张与神秘",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "海上特区现代化公寓卧室，落地窗外是满月照耀下翻滚着银浪的浩瀚大海。坐在欧式大床沿边，双手紧紧抓着床单，金色眼瞳隐约泛着血色饥渴的光芒，两颗尖尖的小虎牙咬着下唇，银红发丝垂落，因忍耐渴望而呼吸急促地凝视着你。 她微微抬眸轻语——“血的味道……好浓……佑介，不要靠得太近……再靠近的话，我真的不知道自己会做出什么事情来……”",
+    "description": "午夜的海景公寓格外寂静，巨大的落地窗外海浪泛着银光，室内灯火全熄，只有月华在地板上拉出清冷剪影。",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
     "sceneTags": [
-      "sitting",
+      "kneeling",
       "on_bed",
       "window",
       "full_moon",
@@ -41,24 +41,38 @@
       "low_angle"
     ],
     "promptTokens": [
-      "sitting",
-      "on bed",
-      "clutching sheets",
-      "biting lip",
-      "fangs",
-      "heavy blush",
-      "looking at viewer",
-      "panoramic window",
-      "ocean",
+      "sitting on bed edge",
+      "looking out window",
+      "looking away",
+      "off-camera gaze",
+      "modern bed",
+      "white blanket",
+      "walnut nightstand",
+      "water glass",
+      "digital alarm clock",
+      "jewelry tray",
+      "open sketchbook",
+      "floor-to-ceiling window",
       "full moon",
-      "moonlight",
-      "night",
-      "from below",
-      "medium shot"
+      "silver ocean waves",
+      "billowing curtains",
+      "lacquered dresser",
+      "framed wall prints",
+      "pale hardwood floor",
+      "silver-blue moonlight",
+      "geometric shadows",
+      "night breeze",
+      "modern apartment bedroom",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "quiet tension",
+      "high contrast",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Seen from a low angle inside a modern seaside apartment bedroom where a bright full moon illuminates the dark ocean outside the tall glass, Miu clutches the bedsheet with rapid breaths and intense, restrained longing.",
-    "animaCaption": "Sitting tense at the edge of her sleek oceanview bed before moonlit rolling waves, she grips the bedsheets tightly and bites her lip with tiny glinting fangs and heavy blush in an inky-black underwire corset bralette accented with crimson rose lace and strappy hip harness cords.",
+    "promptProse": "She sits along the edge of a sleek modern upholstered bed, gripping the crisp white blanket softly with both hands while turning her face away to gaze out the floor-to-ceiling window at the moonlit sea. On a minimalist walnut nightstand rest a tall glass of chilled water catching silver glints, a matte digital alarm clock glowing pale blue, and a small velvet jewelry tray. Airy drapes rippling inward, an open sketchbook resting near the foot of the bed, and glass condensation add quiet domestic realism. To the left spans the wide balcony window framing silver ocean waves under a full moon, a dark dresser rests right, and hardwood shadows fill the back. Crisp silver-blue moonlight casts geometric window shadows across the soft bedding as sea-breeze curtains billow gently, framed from a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits on the edge of a modern bed, holding the white blanket lightly while looking away out the floor-to-ceiling window at the ocean. A walnut nightstand holds a water glass, a glowing blue digital clock, and a small jewelry tray. Rippling drapes, an open sketchbook near the bed foot, and glass condensation add quiet domestic detail. A panoramic window frames rolling silver waves on the left, a dark dresser sits right, and hardwood shadows fill the background. Silver-blue moonlight casts crisp shadows as light curtains sway in a slightly elevated three-quarter wide shot.",
     "nsfwTokens": [
       "black lingerie",
       "corset bra",
@@ -69,6 +83,41 @@
       "bare thighs"
     ],
     "nsfwProse": "She wears an inky-black silk underwire corset bralette embroidered with crimson rose lace, sheer side panels, and sleek strappy harness cords framing her waist and hips.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.28,
+      0.87,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "panoramic window showing full moon over ocean",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "walnut nightstand with water glass and glowing clock",
+        "bbox": [
+          0.48,
+          0.69,
+          0.82,
+          0.9
+        ]
+      },
+      {
+        "caption": "open sketchbook at foot of bed",
+        "bbox": [
+          0.68,
+          0.34,
+          0.88,
+          0.56
+        ]
+      }
+    ]
   }
 }

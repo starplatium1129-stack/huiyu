@@ -1,58 +1,94 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_plum_garden_tea_nap",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2112,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-08T12:45:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "sunohara_shun_plum_garden_tea_nap",
     "characterId": "sunohara_shun",
     "outfitId": "plum_garden_qipao_robe",
     "title": "春原瞬 · 梅花园庭院的午后品茗",
     "category": "日常相处",
-    "description": "山海经梅花园充满古典韵味的阳光庭院，翠竹摇曳，微风送来清雅的花香。瞬端坐在雕花木石凳前，深红刺绣高叉旗袍勾勒出绝美的曼妙身段。她单手轻托青瓷茶杯，美眸含情脉脉地望向老师，嘴角漾开一抹极致包容与慈爱的成熟笑意。",
-    "recommendedSize": "832x1216",
+    "description": "落英缤纷的古典梅花庭院里，暗红梅瓣随微风落在青石板与木桌表面。她端坐在雕花圆桌旁单手轻托青瓷茶杯，侧首欣赏缓缓飘落的梅瓣。",
+    "recommendedSize": "1536x960",
     "location": "traditional Shanhaijing plum blossom courtyard garden",
-    "action": "她单手轻托青瓷茶杯，美眸含情脉脉地望向老师，嘴角漾开一抹极致包容与慈爱的成熟笑意",
+    "action": "端坐梅花庭院雕花木桌旁，单手轻托青瓷茶杯欣赏飘落梅瓣",
     "timeOfDay": "afternoon",
-    "lighting": "bright natural daylight filtering through green bamboo leaves",
-    "camera": "graceful eye-level medium shot in sunlit plum-blossom and bamboo courtyard garden",
-    "mood": "宁静祥和",
-    "promptProse": "Framed in a graceful eye-level medium shot inside a tranquil Shanhaijing plum-blossom courtyard ringed by swaying bamboo, Shun sits poised at a carved table gently cradling a celadon teacup in one hand, gazing toward the viewer with a warm, doting, mature smile. Natural afternoon daylight filters through green bamboo leaves across the garden.",
+    "lighting": "soft golden afternoon light filtering through flowering plum branches",
+    "camera": "slightly elevated three-quarter wide shot, candid composition, shallow depth of field，宽画幅",
+    "mood": "poetic, gentle, peaceful",
+    "promptProse": "She sits on a smooth carved wooden stool beside a round garden table, gently lifting a celadon teacup in one hand while turning her gaze sideways to watch drifting plum blossoms. A clay teapot with a coiled handle, a bamboo tea caddy, and a ceramic plate of sesame pastries sit on the weathered table surface. Authentic outdoor details include pink petals scattered across the wood grain, a damp tea stain beneath a bamboo coaster, and mossy flagstone pavers near her feet. On the left, gnarled plum branches heavy with blossoms arch gracefully overhead; in the right background, a curving stone walkway leads toward a tiled pavilion roof. Warm golden afternoon sun meets cool courtyard stone shade as petals drift steadily through a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "traditional courtyard garden",
-      "plum blossoms",
-      "swaying green bamboo",
-      "carved stone table",
-      "sitting",
+      "sitting on wooden stool",
       "holding celadon teacup",
-      "looking at viewer",
-      "warm doting mature smile",
-      "graceful serene posture",
-      "afternoon",
-      "dappled bamboo sunlight",
-      "soft garden breeze",
-      "warm peaceful glow",
-      "medium shot",
-      "eye level",
-      "depth of field"
+      "looking sideways",
+      "off-camera gaze",
+      "round garden table",
+      "plum blossom courtyard",
+      "clay teapot",
+      "bamboo tea caddy",
+      "sesame pastries plate",
+      "bamboo coaster",
+      "fallen plum petals",
+      "mossy flagstones",
+      "gnarled plum branches",
+      "stone garden path",
+      "tiled pavilion roof",
+      "drifting petals",
+      "traditional oriental garden",
+      "weathered wood grain",
+      "golden afternoon light",
+      "cool stone shadow",
+      "warm cool contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "poetic mood",
+      "breezy atmosphere",
+      "handcrafted ceramics"
     ],
     "negativeTokens": [],
-    "animaCaption": "In a graceful eye-level medium shot in a sunlit plum-blossom and bamboo courtyard, she sits cradling a celadon teacup and gazing forward with a warm doting smile in dappled afternoon light.",
+    "animaCaption": "She sits on a carved wooden stool at a round courtyard table, holding a celadon teacup as she looks sideways toward falling plum petals. A clay teapot, bamboo tea caddy, and plate of sesame pastries rest neatly on the weathered tabletop. Scattered petals, a bamboo coaster, and mossy flagstones near her feet add natural outdoor detail. Gnarled flowering plum branches curve across the left, while a stone path and tiled pavilion roof recede into the right background. Golden afternoon light illuminates drifting petals against cool shaded stone in an elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "sceneTags": [
-      "plum_garden",
-      "courtyard",
-      "bamboo",
-      "sitting",
-      "holding_teacup",
-      "doting_smile",
-      "dappled_sunlight",
-      "afternoon",
-      "medium_shot"
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.89,
+      0.55
+    ],
+    "mossObjects": [
+      {
+        "caption": "round carved wooden table with teapot, caddy, and pastries",
+        "bbox": [
+          0.56,
+          0.52,
+          0.94,
+          0.88
+        ]
+      },
+      {
+        "caption": "gnarled flowering plum branches arching over left side",
+        "bbox": [
+          0.02,
+          0,
+          0.54,
+          0.26
+        ]
+      },
+      {
+        "caption": "stone walkway and tiled pavilion roof in background",
+        "bbox": [
+          0.1,
+          0.62,
+          0.54,
+          0.99
+        ]
+      }
     ]
   }
 }

@@ -1,45 +1,59 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_sfw_b5_04",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1408,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "双脚站稳反复练习广播体操，双臂平伸而神情认真。",
+    "action": "坐在庭院石凳上，双臂平稳伸展并微微侧倾身体，目视前侧绿树",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "full-body shot",
+    "camera": "微高斜角广角构图，舒展通透景深",
     "category": "日常生活",
     "characterId": "hayasaka_ai",
     "coverageTags": [
       "daily"
     ],
-    "description": "（名场面延展）清晨无人的庭院，她穿着运动服认真到近乎悲壮地反复练习广播体操动作，汗水湿透了 T 恤；表情严肃得像在备战奥运，反差感拉满。",
+    "description": "露水未散的清晨庭院空气清新，她坐在低矮石凳上舒展双臂并微微侧弯腰身，神情认真地做着晨间伸展。",
     "id": "hayasaka_ai_sfw_b5_04",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "sunrise",
-    "location": "四宫宅清晨庭院",
-    "mood": "自然日常、细腻表情",
+    "lighting": "清朗早光透过修剪整齐的树篱洒下明亮光斑",
+    "location": "晨露微凉的四宫宅石径庭院",
+    "mood": "清新、自律而带有淡淡反差可爱的清晨",
     "negativeTokens": [],
     "outfitId": "sfw_sports",
-    "promptProse": "Feet planted in the empty courtyard, she holds both arms level to the sides with solemn concentration in the sunrise.",
+    "promptProse": "She sits straight on a low carved stone garden bench in the crisp morning courtyard, extending both arms overhead in a careful side stretch while looking quietly across the trimmed hedges. On the bench corner rest a small insulated sports bottle, a neatly folded white handkerchief, and a pocket timer. Damp fallen camellia petals, faint dew drops, and smooth gravel rake marks surround the stone path near her feet. Clipped boxwood hedges border the left lawn, a sunlit stone lantern sits near the right maple, and warm cream mansion eaves rise calmly behind the foliage. Fresh golden morning rays sparkle on dewy leaves against cool blue garden shadows in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "calisthenics",
-      "outstretched arms",
-      "side ponytail",
-      "sweat",
-      "serious expression",
-      "focused",
-      "empty mansion courtyard",
+      "sitting on bench",
+      "stretching arms",
+      "looking to the side",
+      "off-camera gaze",
+      "stone garden bench",
+      "morning courtyard",
+      "insulated bottle",
+      "folded handkerchief",
+      "pocket timer",
+      "camellia petals",
+      "dewy gravel",
+      "boxwood hedges",
+      "stone lantern",
+      "maple tree",
+      "mansion eaves",
+      "clean lawn",
       "morning sunlight",
-      "dawn light",
-      "long shadows",
+      "cool garden shade",
+      "sparkling dew",
+      "fresh air",
+      "disciplined mood",
+      "quiet morning",
+      "slightly elevated view",
       "three-quarter view",
-      "full body"
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "garden",
@@ -55,9 +69,44 @@
       "medium_full_shot"
     ],
     "timeOfDay": "清晨",
-    "title": "早坂爱 · 广播体操的秘密特训",
+    "title": "早坂爱 · 清晨庭院的舒展练习",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Feet planted in the empty courtyard at dawn, Hayasaka stretches both arms level in dead-serious calisthenics, sweat dampening her top. Low morning sunlight casts crisp shadows across the stone yard."
+    "animaCaption": "She sits on a low carved stone bench in the morning courtyard, extending both arms overhead in a careful stretch while looking sideways across the hedges. An insulated bottle, folded handkerchief, and pocket timer rest neatly beside her. Dewy camellia petals and raked pale gravel trace the quiet stone walkway. Trimmed hedges border the left, a stone lantern sits beneath a maple on the right, and cream eaves rise behind. Fresh golden sunlight catches dewy leaves in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.85,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "insulated bottle and timer on stone bench",
+        "bbox": [
+          0.58,
+          0.66,
+          0.78,
+          0.84
+        ]
+      },
+      {
+        "caption": "trimmed green boxwood garden hedge",
+        "bbox": [
+          0.16,
+          0.03,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "carved stone lantern beneath maple tree",
+        "bbox": [
+          0.18,
+          0.72,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

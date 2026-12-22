@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3159,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.130917+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "mon3tr_arknights_swimsuit_allure",
     "characterId": "mon3tr_arknights",
-    "title": "Mon3tr · 幽邃潮汐海蚀洞中的静默伏击休整",
+    "title": "潮汐海蚀洞的荧光夜息",
     "category": "夏日海滩",
-    "action": "单膝半蹲在海浪冲刷的黑色玄武岩洞穴边缘，单手按在湿冷岩石上，冷冽目光注视着洞外翻涌的墨绿海潮",
-    "location": "人迹罕至的深海潮汐溶洞与荧光藻暗礁",
+    "action": "单膝半蹲在海浪拍打的黑色玄武岩洞穴边缘，一手稳按湿冷岩面，凝望洞外墨绿海潮",
+    "location": "布满荧光藻暗礁的深海潮汐玄武岩溶洞",
     "timeOfDay": "月蚀深夜",
-    "lighting": "幽暗洞窟内，水底发光藻类与泳装脊线散发出幽绿磷光，微弱月光从洞顶天窗垂直洒下冷冽白柱",
-    "camera": "low angle, cowboy shot",
-    "mood": "冷酷警觉、非人异质美与绝对的忠诚守护",
+    "lighting": "暗礁荧光海藻泛起冷冽幽绿微光，月蚀微光自洞口斜洒在潮湿岩壁与浪花上",
+    "camera": "低机位仰拍宽画幅斜角构图，借溶洞拱顶轮廓与飞溅潮雾构建宏大奇幻空间感",
+    "mood": "冷冽、神秘、充满荒野深海寂静张力的夜间伏击感",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "潮水轰鸣着灌入玄武岩溶洞，碎沫在黑暗中被幽绿荧光点亮。Mon3tr半蹲在岩石突出部，黑色晶体质感的泳装上流转着源石般的翡翠微光，银白发丝在水汽中轻轻飘动。它转动眼眸，在水滴滴落的寂静间发出低沉的警惕共鸣，唯有在感知到熟悉信物时，冰冷的神情才稍显平息。",
+    "description": "月蚀深夜人迹罕至的海蚀洞内，荧光海藻沿湿润暗礁发出幽绿微光，她单膝半蹲在黑色玄武岩边，单手按住湿石望向洞外翻涌墨潮。",
     "outfitId": "crystalline_emerald_aquatic_suit",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,24 +39,37 @@
       "sci_fi"
     ],
     "promptTokens": [
-      "crouching",
-      "one knee",
+      "crouching on one knee",
       "hand on rock",
-      "sharp gaze",
-      "looking at viewer",
+      "looking out to sea",
+      "off-camera gaze",
+      "black basalt ledge",
       "sea cave",
-      "basalt rocks",
-      "tide pool",
-      "bioluminescent water",
-      "green glow",
-      "moonlight",
-      "night",
-      "low angle",
-      "cowboy shot"
+      "bioluminescent algae",
+      "emerald glow",
+      "tide pools",
+      "wet rocks",
+      "near her feet",
+      "driftwood splinters",
+      "smooth pebbles",
+      "seashells",
+      "natural rock arch",
+      "moonlit waves",
+      "dripping stalactites",
+      "misty horizon",
+      "deep cavern shadows",
+      "lunar highlights",
+      "drifting sea spray",
+      "dark coastal fantasy",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "cinematic tension"
     ],
     "negativeTokens": [],
-    "promptProse": "Mon3tr crouches on one knee atop a slick basalt ledge inside a dark coastal cavern at night, wearing a textured black high-leg aquatic one-piece swimsuit traced with glowing emerald conduits and geometric cutouts. With one hand braced on the wet stone and sharp green eyes scanning the dark tide, she is lit by bioluminescent ripples and a narrow shaft of moonlight.",
-    "animaCaption": "Crouching on one knee with a palm pressed to wet black basalt inside a tidal cavern, she watches alertly in a black high-leg swimsuit traced with glowing emerald lines. Bioluminescent green water ripples below while pale moonlight drops through a ceiling fissure.",
+    "promptProse": "She crouches on one knee atop the slick black basalt ledge of a sea cave, pressing one palm flat against the wet stone while gazing outward across the surging dark tide. Jagged tide pools shimmer in the foreground ringed by luminous emerald algae clinging to barnacle-encrusted rocks and glistening salt spray. Driftwood splinters, smooth sea-worn pebbles, and a cluster of pale seashells lodge in the rocky crevices near her feet. To the left a towering natural rock arch opens toward churning moonlit ocean waves, on the right dripping stalactites descend into deep cavern shadows, and misty sea horizons recede into the dark background. Cold bioluminescent green light contrasts sharply with pale lunar highlights as frothy sea spray drifts inward, captured in a low-angle three-quarter wide shot with dramatic depth of field.",
+    "animaCaption": "She crouches on one knee along a slick black basalt ledge, bracing one palm on wet rock while gazing out over the surging night tide. Foreground tide pools glow with bioluminescent green algae beside barnacle-covered stones and damp sea spray. Driftwood fragments, worn pebbles, and pale seashells settle into rocky crevices near her feet. A jagged cave arch frames moonlit waves on the left, dripping stalactites hang on the right, and misty sea horizons darken the background. Emerald algae glow contrasts against pale lunar light as ocean mist drifts inside, framed in a low-angle wide view.",
     "nsfwTokens": [
       "black one-piece swimsuit",
       "highleg",
@@ -65,6 +78,41 @@
       "tight swimsuit",
       "bare legs"
     ],
-    "nsfwProse": "She wears a form-fitting black textured high-leg aquatic one-piece suit traced with luminescent emerald seams and geometric cutouts."
+    "nsfwProse": "She wears a form-fitting black textured high-leg aquatic one-piece suit traced with luminescent emerald seams and geometric cutouts.",
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing emerald bioluminescent tide pools across dark basalt rocks",
+        "bbox": [
+          0.64,
+          0.06,
+          0.9,
+          0.36
+        ]
+      },
+      {
+        "caption": "a jagged natural rock arch revealing churning moonlit ocean waves",
+        "bbox": [
+          0.08,
+          0.04,
+          0.56,
+          0.34
+        ]
+      },
+      {
+        "caption": "dripping dark stalactites framing the shadowed cavern wall on the right",
+        "bbox": [
+          0.06,
+          0.72,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

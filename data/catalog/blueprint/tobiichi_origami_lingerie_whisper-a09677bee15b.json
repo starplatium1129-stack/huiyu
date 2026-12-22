@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3333,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:33:33.025688300+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "tobiichi_origami_lingerie_whisper",
     "characterId": "tobiichi_origami",
-    "title": "鸢一折纸 · 战术级恋人攻略的绝对攻势",
+    "title": "鸢一折纸 · 深夜卧室的静默注视",
     "category": "私密内衣",
-    "action": "双手平举托着一件半透明蕾丝头纱，身着纯白婚纱风内衣端坐在床铺正中，面无表情却眼神灼热，用毫无起伏的语调直球发起恋爱强袭。",
-    "location": "士道隔壁卧室，墙上密密麻麻贴着士道的日常生活作息调查表",
+    "action": "端坐在整洁床铺中央，双手轻捧折好的白色信笺与硬壳笔记本，视线垂向纸面",
+    "location": "简洁现代卧室，墙面贴着整齐排列的日常作息手写便签与时间表",
     "timeOfDay": "深夜突击夜袭时刻",
-    "lighting": "纯白吸顶灯的光晕宛如教堂圣光，照亮了纯白蕾丝与少女毫无瑕疵的瓷白身躯",
-    "camera": "front view, medium shot",
-    "mood": "三无电波系少女的极致反差，冷静到极点的狂热爱意，既好笑又让人心跳过载",
+    "lighting": "床头台灯投下柔和暖黄光晕，与房间阴影角落的冷灰月光形成层次",
+    "camera": "略高角度四分之三广角取景，自然浅景深",
+    "mood": "冷静、专注、克制、安静",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tsunako",
-    "description": "士道隔壁卧室，墙上密密麻麻贴着士道的日常生活作息调查表。双手平举托着一件半透明蕾丝头纱，身着纯白婚纱风内衣端坐在床铺正中，面无表情却眼神灼热，用毫无起伏的语调直球发起恋爱强袭。 她微微抬眸轻语——“士道，作战方案已经确立。今夜进行婚前身体契约演练，抗拒无效，请立刻就位。”",
+    "description": "深夜简洁的日式卧室中，她端坐在床铺中央，神情平静地低头检视手中折好的纸笺与笔记本。",
     "outfitId": "metatron_bridal_corset",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,23 +37,38 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "sitting",
+      "sitting upright",
       "on bed",
-      "holding veil",
-      "bridal veil",
-      "expressionless",
-      "looking at viewer",
+      "looking down",
+      "folded paper note",
       "bedroom",
-      "papers on wall",
-      "photos on wall",
-      "bedside lamp",
-      "warm lighting",
-      "front view",
-      "medium shot"
+      "soft blanket",
+      "pillow",
+      "oak nightstand",
+      "ceramic lamp",
+      "hardcover notebook",
+      "ballpoint pen",
+      "digital alarm clock",
+      "tape dispenser",
+      "paperclips",
+      "schedule sheets",
+      "pinned papers",
+      "plaster wall",
+      "sliding window",
+      "window blinds",
+      "night sky",
+      "warm lamplight",
+      "cool blue shadows",
+      "soft shadows",
+      "quiet atmosphere",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "In a tidy bedroom whose walls are lined with meticulously arranged schedules and photos, Origami sits bolt upright on the mattress offering a translucent lace veil with completely deadpan tactical intensity under soft bedroom lamplight.",
-    "animaCaption": "Seated rigidly upright at the center of her bed before walls plastered with surveillance schedules and photos, she holds out a sheer white lace bridal veil with an unwavering deadpan gaze wearing a pure white bridal lace bralette, garters, and sheer tulle fingerless gloves.",
+    "promptProse": "She sits upright near the center of a neatly made bed with her legs folded neatly underneath a soft blanket, looking down at a crisp folded paper note held in both hands. A small matte ceramic lamp, a stacked pair of hardcover notebooks, and a silver ballpoint pen rest atop the pale oak bedside cabinet. An alarm clock glowing softly, a roll of clear tape, and a small plastic tray containing paperclips clutter the corner of the desk beside the mattress. Dense rows of neatly pinned handwritten schedule sheets cover the pale plaster wall on the left, while a sliding window with half-drawn blinds reveals dark suburban rooftops in the right background. Warm desk lamp glow cuts across cool indigo window light as sheer curtain edges sway faintly in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "She sits upright in the middle of a tidy bed near a soft blanket, looking down at a folded white note in her hands. A ceramic lamp, two hardcover notebooks, and a metal pen sit on the pale oak nightstand. A digital alarm clock, a tape dispenser, and a small tray of paperclips clutter the adjacent desk. Rows of pinned schedule sheets cover the left wall, while a window with blinds shows dark rooftops in the right background. Warm lamplight meets cool night blue as the curtain trembles in a slightly elevated three-quarter view, candid wide shot.",
     "nsfwTokens": [
       "white lingerie",
       "lace bra",
@@ -64,6 +79,41 @@
       "bare thighs"
     ],
     "nsfwProse": "She wears a pure white scalloped bridal lace bralette set with matching sheer panties, lace leg garters, and sheer white tulle fingerless gloves.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "Rows of handwritten schedule sheets pinned to pale wall",
+        "bbox": [
+          0.06,
+          0.03,
+          0.56,
+          0.25
+        ]
+      },
+      {
+        "caption": "Ceramic bedside lamp and notebooks on oak cabinet",
+        "bbox": [
+          0.46,
+          0.74,
+          0.78,
+          0.95
+        ]
+      },
+      {
+        "caption": "Half-drawn window blinds showing night sky",
+        "bbox": [
+          0.04,
+          0.75,
+          0.42,
+          0.97
+        ]
+      }
+    ]
   }
 }

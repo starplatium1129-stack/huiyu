@@ -1,47 +1,59 @@
 {
   "kind": "blueprint",
   "id": "yuuka_seminar_late_night_accounting",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 912,
   "createdAt": null,
-  "updatedAt": "2026-12-08T13:07:00.000Z",
+  "updatedAt": "2026-12-22T18:12:16.562366400+00:00",
   "data": {
-    "action": "端坐在现代办公桌前微俯身核对账目，单手持计算器，微蹙眉头看向镜头",
-    "camera": "cowboy shot, slightly high angle",
+    "action": "端坐在现代办公桌前微俯身核对账目，单手敲击计算器低头微蹙眉头",
+    "camera": "略高角度四分之三侧拍，报表堆虚化前景，横图构图",
     "category": "办公日常",
     "characterId": "hayase_yuuka",
     "coverageTags": [
       "iconic"
     ],
-    "description": "千年科学学园研讨会宽敞现代的办公室内，窗外是基沃托斯璀璨的霓虹夜景。优香端坐在堆满发票与预算表的宽大办公桌前，单手飞速敲击着特制数字计算器，深蓝色的双马尾在柔和的台灯光晕下微微晃动——「老师！这个月夏莱的账单赤字又超标了！不许装傻，现在就跟我一笔笔核对清楚！」",
+    "description": "深夜安静的现代化研讨会办公室内，她端坐在办公桌前微俯身核对账目，单手敲击计算器低头微蹙眉头。",
     "id": "yuuka_seminar_late_night_accounting",
-    "lighting": "暖色现代办公台灯与窗外全息霓虹泛光",
-    "location": "千年科学学园研讨会核心办公室",
-    "mood": "专注认真",
+    "lighting": "冷白双屏显示器微光与暖黄桌面台灯交错，落地窗外城市夜色深沉",
+    "location": "研讨会核心办公室",
+    "mood": "严谨、认真、深夜疲惫",
     "negativeTokens": [],
     "outfitId": "millennium_uniform",
-    "promptProse": "Framed from a slightly high cowboy angle across her wide modern Seminar office desk piled with receipts and budget sheets at midnight, Yuuka leans forward tapping a digital calculator with one hand while pinning an invoice flat with the other, fixing the viewer with an exasperated, stern frown. Warm desk lamplight contrasts with Kivotos neon skyline glowing beyond the tall windows.",
+    "promptProse": "She sits upright leaning slightly forward in a sleek black mesh office chair tapping a desktop calculator, looking down with a focused slight furrow at printed budget spreadsheets. Dual glowing frameless monitors, thick spiral ledger binders, and a steaming ceramic mug of coffee sit organized across the broad white laminate desk. Sticky neon flag markers, a small stapler, and crumpled receipt slips clutter the edge beside her calculator hand casually. Floor-to-ceiling tinted windows overlook twinkling midnight skyline towers along the left background, while clean glass partitions and steel cabinets line the right side. Cool pale-blue monitor light mixes sharply with warm amber desk lamp glow in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
+      "sitting at modern desk",
+      "tapping calculator",
+      "looking down",
+      "slight furrow",
+      "off-camera gaze",
+      "photo background",
       "modern seminar office",
-      "wide wooden desk",
-      "stacked invoices",
-      "budget sheets",
-      "sitting",
-      "leaning forward",
-      "using calculator",
-      "hand on invoice",
-      "stern exasperated frown",
-      "looking up",
-      "looking at viewer",
-      "neon city skyline",
-      "midnight",
-      "warm desk lamp",
-      "cyan window neon",
-      "cowboy shot",
-      "slightly high angle",
-      "depth of field"
+      "late night accounting",
+      "mesh office chair",
+      "desktop calculator",
+      "printed spreadsheets",
+      "dual monitors",
+      "spiral ledger binders",
+      "steaming coffee mug",
+      "sticky flag markers",
+      "compact stapler",
+      "receipt slips",
+      "tinted glass windows",
+      "night skyline towers",
+      "glass partitions",
+      "steel cabinets",
+      "cool blue screen light",
+      "amber task lamp",
+      "curling steam",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "crisp contrast",
+      "realistic workspace"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "office",
       "desk",
@@ -59,6 +71,41 @@
     "title": "早濑优香 · 研讨会深夜清算",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "From a slightly high cowboy angle at a midnight office desk piled with invoices, she leans forward tapping a calculator with a stern exasperated frown between warm desk lamplight and neon city windows."
+    "animaCaption": "She sits forward in a mesh office chair tapping keys on a desktop calculator, looking down closely with a slight frown at printed spreadsheets. Dual glowing monitors, thick ledger binders, and a steaming coffee mug sit arrayed across the wide modern desk. Colorful sticky flags, a compact stapler, and folded receipt slips clutter the tabletop corner. Large dark glass windows reveal glowing night towers on the left, while sleek cabinets and glass walls frame the right. Cool blue screen glow balances warm amber desk lamplight in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.17,
+      0.29,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "dual glowing frameless monitors displaying spreadsheet rows",
+        "bbox": [
+          0.16,
+          0.68,
+          0.66,
+          0.96
+        ]
+      },
+      {
+        "caption": "floor-to-ceiling night window showing twinkling skyline lights",
+        "bbox": [
+          0.05,
+          0.02,
+          0.68,
+          0.26
+        ]
+      },
+      {
+        "caption": "thick ledger binders and stapler stacked on lower left",
+        "bbox": [
+          0.64,
+          0.04,
+          0.94,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "claire_kagenou_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3510,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "claire_kagenou_lingerie_whisper",
     "characterId": "claire_kagenou",
-    "title": "克莱尔 · 弟弟门前的强行夜袭检查",
+    "title": "克莱尔 · 宅邸深夜的廊灯微查",
     "category": "私密内衣",
-    "action": "双手叉腰站在房门口，睡裙在走廊穿堂风中微晃，眼神充满身为姐姐的过度溺爱与查岗式的威严",
-    "location": "卡盖诺男爵宅邸希德卧房门口",
+    "action": "侧身倚靠在老式木门框边，一手轻扶门把，侧目望向走廊另一端的暖黄壁灯",
+    "location": "深夜烛光摇曳的木质宅邸走廊",
     "timeOfDay": "深夜",
-    "lighting": "走廊摇曳的烛火投下修长的暗影，照亮墨黑与绯红细带交织的真丝吊带裙",
-    "camera": "充满压迫感的中景微仰角，将过度保护欲的姐姐形象刻画得霸道又可爱",
-    "mood": "过度保护、独占欲爆发、傲慢霸道下的深层姐弟羁绊",
+    "lighting": "壁灯暖橘火光在深色橡木护墙板上投下修长柔影，与深夜门缝暗影形成强烈对比",
+    "camera": "略低的侧向广角构图，拉深古典木走廊的纵深层次",
+    "mood": "矜持、关切、深夜静谧",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "男爵领宅邸夜半的突击搜查。作为王都魔剑士选拔赛优胜者的克莱尔，换上一件墨黑与绯红细带交织的真丝吊带睡裙。她一脚踢开弟弟希德的房门，双手叉在纤细的腰肢上，赤足踏在地板上。猩红色的眼眸在烛光下熠熠生辉，带着令人窒息的‘管教威严’与溺爱——「希德！这么晚了竟然还没睡在捣鼓什么？！……是不是又在看那些奇怪的魔法三流杂志？作为你唯一的亲姐姐，今晚必须由我来亲自监督你睡觉！」",
+    "description": "深夜的男爵宅邸走廊安静幽暗，她轻倚在木门框边缘一手轻搭黄铜门把，微侧着脸望向门缝里透出的微弱灯火。",
     "outfitId": "crimson_cord_silk_slip",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,28 +37,76 @@
       "overprotective_sister"
     ],
     "promptTokens": [
-      "doorway",
-      "hallway",
-      "night",
-      "standing",
-      "hands on hips",
-      "black silk slip",
-      "crimson straps",
-      "barefoot",
-      "scolding",
-      "glaring",
-      "candlelight",
-      "dim lighting",
-      "low angle",
-      "medium shot"
+      "leaning against doorway",
+      "looking away",
+      "wooden hallway",
+      "mahogany doorframe",
+      "brass doorknob",
+      "wall sconces",
+      "brass candlestick",
+      "woven runner",
+      "wainscoting",
+      "framed portrait",
+      "wax saucer",
+      "oak doors",
+      "leaded glass window",
+      "staircase",
+      "midnight interior",
+      "amber candlelight",
+      "cool moonlight",
+      "warm cool contrast",
+      "flickering shadows",
+      "quiet draft",
+      "noble mansion",
+      "classic architecture",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "architectural backdrop"
     ],
     "negativeTokens": [],
-    "promptProse": "Claire Kagenou barging into her brother's bedroom unannounced in the dead of night. Wearing an alluring onyx-black silk slip dress with striking crimson straps, she plants both hands firmly on her hips in the doorway. Her long dark tresses flutter in the corridor draft while her intense crimson eyes flash with fierce, overbearing elder-sister authority. Flickering hallway candlelight casts dancing elongated shadows against the stone corridor walls, outlining her sharp aristocratic posture and crimson ribbons.",
-    "animaCaption": "Standing barefoot in the bedroom doorway with hands planted on her hips, she glares in a black silk slip laced with crimson straps. Flickering hallway candlelight casts dramatic shadows across her bare shoulders.",
+    "promptProse": "She leans casually against a carved mahogany doorway frame along a quiet midnight corridor, resting one hand atop the tarnished brass doorknob while looking away toward flickering amber sconces farther down the hall. A tall brass candlestick, woven hallway runner, and dark paneled wainscoting define the foreground and midground. Quiet household details include a small framed portrait tilted slightly, dried wax beads inside a saucer, and soft shadows pooling near the skirting board. Closed oak doors recede evenly along the left wall, moonlight filters through a leaded glass corridor window on the right, and a sweeping carpeted staircase fades into shadow behind. Warm candle-glow flickers gently against cool blue moonlight as drafts sway the flame, shot as a slightly low three-quarter candid wide view.",
+    "animaCaption": "She leans casually against a carved mahogany doorway frame along a quiet midnight corridor, looking away toward warm glowing wall sconces. A tall brass candlestick, woven hallway runner, and dark oak wainscoting frame the midground. Small household details include a slightly tilted framed portrait, dried wax saucer, and deep shadows along skirting boards. Closed oak doors recede evenly left, cool moonlight filters through a leaded glass window right, and dark stairs fade behind. Warm candlelight flicker meets cool moonlight in quiet drafts, in a low-angle candid wide shot.",
     "nsfwTokens": [
       "side slit",
       "bare shoulders"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing amber wall sconce mounted on dark paneled corridor wall",
+        "bbox": [
+          0.14,
+          0.68,
+          0.42,
+          0.9
+        ]
+      },
+      {
+        "caption": "woven patterned corridor carpet runner leading toward shadowed stairs",
+        "bbox": [
+          0.68,
+          0.08,
+          0.96,
+          0.42
+        ]
+      },
+      {
+        "caption": "small brass handheld candlestick resting on wooden console table",
+        "bbox": [
+          0.52,
+          0.66,
+          0.82,
+          0.88
+        ]
+      }
+    ]
   }
 }

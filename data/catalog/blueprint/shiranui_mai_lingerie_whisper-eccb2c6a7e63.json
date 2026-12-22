@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "shiranui_mai_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3360,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:46.154516500+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "shiranui_mai_lingerie_whisper",
     "characterId": "shiranui_mai",
-    "title": "不知火舞 · 折扇轻掩的火炎香气",
+    "title": "不知火舞 · 樱夜内庭折扇半掩的温婉歇息",
     "category": "私密内衣",
-    "action": "侧身斜倚在日式雕花榻榻米围栏上，单手用红白折扇半遮朱唇，红绳束起的棕发高马尾垂至后背，媚眼如丝，傲人身段在轻纱下呼之欲出。",
-    "location": "不知火流古风和室道场内庭，庭院石灯笼在樱花树下散发暖红火光",
+    "action": "侧身斜倚坐在雕花木栏边，单手轻执打开的红白折扇掩在唇畔，侧目凝望庭院夜樱随风飘落的花雨",
+    "location": "不知火流古风和室道场内庭，庭院石灯笼在夜樱树下散发暖红火光",
     "timeOfDay": "春夜忍术修习后的月下微凉",
-    "lighting": "庭院石灯笼的暖红火苗投射出流动的光影，与银亮月光交织，将肌肤衬得如凝脂般诱人",
-    "camera": "three quarter view, low angle, medium shot",
-    "mood": "格斗女王的极致艳丽与致命诱惑，传统日式忍道美人的热烈狂野",
+    "lighting": "庭院石灯笼散发温柔暖红火光，映照夜樱粉瓣与暗色回廊木梁，形成妖娆而典雅的夜景反差",
+    "camera": "略低角度的四分之三斜侧广角视角，前景飘落樱瓣与远方石灯构建出极具东方韵味的景深",
+    "mood": "妩媚、典雅、樱吹雪与春夜石灯交融的古典风情",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "不知火流古风和室道场内庭，庭院石灯笼在樱花树下散发暖红火光。侧身斜倚在日式雕花榻榻米围栏上，单手用红白折扇半遮朱唇，红绳束起的棕发高马尾垂至后背，媚眼如丝，傲人身段在轻纱下呼之欲出。 她微微抬眸轻语——“安迪总是像个木头人……那么你呢？在不知火流的女忍面前，你的眼睛能从我身上移开吗？”",
+    "description": "春夜微凉的古风道场内庭，她斜倚坐在雕花木质回廊栏杆边，单手轻展红白折扇半遮唇角，目光柔和地望向石灯笼暖光下缓缓飘落的夜樱花瓣。",
     "outfitId": "crimson_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,25 +38,37 @@
       "low_angle"
     ],
     "promptTokens": [
-      "reclining",
-      "folding fan",
-      "covered mouth",
-      "seductive smile",
-      "looking at viewer",
-      "japanese room",
-      "tatami",
-      "cherry blossoms",
-      "stone lantern",
-      "night",
-      "moonlight",
-      "warm lighting",
-      "three quarter view",
-      "low angle",
-      "medium shot"
+      "perching on veranda rail",
+      "looking to the side",
+      "off-camera gaze",
+      "holding folding fan",
+      "red and white fan",
+      "carved wooden railing",
+      "traditional dojo veranda",
+      "drifting cherry petals",
+      "night cherry blossoms",
+      "stone garden lantern",
+      "lacquer tea tray",
+      "steaming ceramic teapot",
+      "small clay teacups",
+      "folded linen cloth",
+      "mossy stepping stones",
+      "scattered pink petals",
+      "illuminated shoji panels",
+      "gnarled cherry branches",
+      "indigo spring night",
+      "vermilion lantern glow",
+      "cool spring moonlight",
+      "gentle night breeze",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "elegant classical mood"
     ],
     "negativeTokens": [],
-    "promptProse": "Reclining sideways against the carved wooden veranda railing of the Shiranui dojo tatami room at night, Mai wears a scarlet silk halter dudou nightgown laced at the sides with gold cords and sheer high-slit panels. Lifting an open red-and-white folding fan to veil her lips, she gazes down with playful sultry confidence as cherry blossom petals drift through the courtyard air. Warm red glow from a garden stone lantern blends with cool silver moonlight over her curves.",
-    "animaCaption": "Reclining against the tatami veranda railing in her scarlet silk halter dudou nightgown with sheer high-slit panels, Mai partly hides her lips behind a folding fan and gives a sultry gaze. Warm stone lantern glow and moonlight mix among drifting cherry blossoms.",
+    "promptProse": "She perches gracefully sideways against the carved wooden railing of a traditional veranda, holding a partially opened red-and-white folding fan near her chin while gazing off to the side at drifting cherry blossom petals. On the weathered timber floor behind her sit a dark lacquer tray with a steaming ceramic teapot, two small cups, and a glowing stone lantern just beyond the eaves. Pink petals scatter across dark planks beside a folded linen cloth and mossy stones. To the left, illuminated sliding shoji panels radiate soft golden warmth, while gnarled cherry branches heavy with blossoms arch gracefully across the cool indigo night sky in the right background. Warm vermilion lantern fire contrasts richly against cool spring moonlight as petals drift slowly on the night breeze, captured in a low-angle three-quarter candid wide shot with lush depth of field.",
+    "animaCaption": "She sits sideways against a carved wooden veranda rail, holding a red-and-white folding fan near her chin while looking at drifting petals. A lacquer tea tray, ceramic teapot, and glowing garden stone lantern anchor the midground. Scattered pink petals, a folded linen cloth, and mossy stepping stones add seasonal detail. Glowing shoji panels brighten the left wall, while cherry blossom branches arch across the cool night sky in the right background. Warm red-gold lantern light contrasts with spring moonlight as blossoms fall softly, seen in a low-angle three-quarter candid wide shot.",
     "nsfwTokens": [
       "red lingerie",
       "silk",
@@ -69,6 +81,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a scarlet silk open-back halter dudou nightgown tied at the waist with fine gold cords and flowing into sheer high-slit side panels.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.1,
+      0.28,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing stone garden lantern beneath cherry blossom branches",
+        "bbox": [
+          0.34,
+          0.72,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "dark lacquer tea tray with teapot on wooden veranda",
+        "bbox": [
+          0.68,
+          0.08,
+          0.92,
+          0.26
+        ]
+      },
+      {
+        "caption": "illuminated shoji screen radiating soft warm light",
+        "bbox": [
+          0.06,
+          0.02,
+          0.66,
+          0.2
+        ]
+      }
+    ]
   }
 }

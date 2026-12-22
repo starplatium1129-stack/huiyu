@@ -1,43 +1,58 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_r18_coronation_night",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 999,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "王宫阳光长廊微扶王冠展露露背白裙",
+    "action": "斜倚在白石廊柱边，一手轻抚放在石栏上的金色小王冠，侧首安静望向廊外辽阔云空",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "medium shot",
+    "camera": "低角度广角纵深构图，展现连绵拱门与壮丽云天的宏伟比例",
     "category": "成人",
     "characterId": "krista_lenz",
     "coverageTags": [],
-    "description": "阳光穿透王宫高大白理石拱廊，希斯特里亚身着挂脖露背纯白王女礼服，微扶王冠回眸微笑，明媚天光将她娇小纤细的玉背、迷人侧乳与娇柔胸线勾勒得分外圣洁动人。",
+    "description": "白日的王宫阳光长廊恢弘明亮，她轻靠在雕刻精致的白石柱旁，指尖轻扶栏杆上放着的金色小王冠，偏头望向长廊外的晴空云海。",
     "id": "krista_lenz_r18_coronation_night",
     "kreaStyleHint": "",
-    "lighting": "宽幅拱廊透入的明亮纯净阳光与室内通透漫射光",
-    "location": "王宫阳光长廊",
-    "mood": "圣洁王女",
+    "lighting": "强烈午后日光斜穿透雕拱门，在光洁如镜的大理石长廊地面铺开整齐金色光带",
+    "location": "高挑通透的王宫阳光大理石长廊",
+    "mood": "庄严优雅、明净光辉、沉静自信",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_halter_gown",
-    "promptProse": "Historia steadies her crown and looks back in the marble colonnade, wearing a white backless halter gown. Sunlight outlines her back; pale stone reflects soft fill into the shade.",
+    "promptProse": "She leans gracefully against a fluted white marble column in a grand sunlit colonnade, looking away toward distant rolling clouds while resting her fingers beside a slender golden crown on the stone parapet. Foreground details feature polished veined marble tiles, carved floral relief stone, and a small velvet cushion supporting the gleaming diadem. Subtle royal clutter includes faint dust motes floating in sunbeams, fallen white blossom petals drifted inside, and a rolled parchment scroll sealed with wax. Towering sunlit arches stretch deeply along the left corridor while manicured palace rooftops and open bright sky extend across the right background. Radiant daylight cuts cleanly into cool marble shadows as light wind glides through the arches, captured in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "white halter dress",
-      "backless dress",
-      "crown",
-      "looking back",
-      "standing",
-      "colonnade",
-      "sunlight",
-      "holding crown",
-      "reflected light"
+      "leaning against pillar",
+      "looking away",
+      "sunlit colonnade",
+      "white marble column",
+      "golden crown",
+      "velvet cushion",
+      "stone parapet",
+      "veined marble floor",
+      "carved floral relief",
+      "blossom petals",
+      "sealed parchment scroll",
+      "grand arches",
+      "palace rooftops",
+      "rolling clouds",
+      "radiant daylight",
+      "cool marble shadows",
+      "floating dust motes",
+      "light breeze",
+      "royal grandeur",
+      "quiet dignity",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "crisp highlights",
+      "classical fantasy"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "palace",
@@ -52,7 +67,42 @@
       "daylight"
     ],
     "timeOfDay": "白天",
-    "title": "希斯特里亚 · 王宫阳光长廊白裙回眸",
-    "animaCaption": "She steadies the crown while looking back between the marble columns."
+    "title": "希斯特里亚 · 王宫阳光长廊的静谧",
+    "animaCaption": "She leans against a white marble column in a sunlit colonnade, looking away at bright clouds while touching a golden crown resting on the parapet. Veined marble tiles and a velvet cushion hold the spotlight in front. Drifted blossom petals and a sealed parchment scroll rest nearby. Grand carved arches recede along the left while palace rooftops and bright sky open across the right. Radiant sun carves deep marble shadows, framed in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "golden crown resting on velvet cushion",
+        "bbox": [
+          0.54,
+          0.54,
+          0.72,
+          0.74
+        ]
+      },
+      {
+        "caption": "fluted white marble colonnade arch",
+        "bbox": [
+          0.09,
+          0.02,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "sunlit palace rooftops under bright clouds",
+        "bbox": [
+          0.14,
+          0.7,
+          0.52,
+          0.96
+        ]
+      }
+    ]
   }
 }

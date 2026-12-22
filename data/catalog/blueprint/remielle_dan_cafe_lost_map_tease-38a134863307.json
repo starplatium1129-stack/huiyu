@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_cafe_lost_map_tease",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19144,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "remielle_dan_cafe_lost_map_tease",
     "characterId": "remielle_dan",
     "title": "蕾米埃尔·丹 · 咖啡馆摊开地图的路痴反差",
     "category": "现代日常",
-    "action": "在阳光咖啡馆木桌前拿反了手绘街区地图，被看穿后轻轻抿唇偏头掩饰尴尬",
-    "location": "新艾利都街角充满绿植与黑胶唱片的复古露天咖啡馆",
+    "action": "坐在阳光咖啡馆木桌前低头研究拿反的手绘街区地图，微红着脸抿唇",
+    "location": "摆满绿植与黑胶唱片的复古露天咖啡馆",
     "timeOfDay": "午后",
-    "lighting": "树影斑驳的温暖午后日光洒落咖啡杯与奶白针织毛衣，柔和自然充满松弛日常感",
-    "camera": "close-up, across cafe table, warm sunlit bokeh",
-    "mood": "轻松诙谐、打破高冷虚狩滤镜的可爱路痴反差萌",
+    "lighting": "明亮斑驳的树荫午后日光与暖色木桌反光",
+    "camera": "略高斜俯三分之二广角，前景植物叶虚化",
+    "mood": "俏皮可爱、阳光明快",
     "adult": false,
     "sampleRating": "All",
     "kreaStyleHint": "kyotoani_style",
     "animaStyleHint": "kyotoani_style",
-    "description": "六分街转角的复古咖啡馆午后飘着烘焙香气，桌面上摊开着一张折叠街区地图和两杯拉花拿铁。平日里步步为营、令强敌胆寒的初代虚狩正穿着温柔的露肩白针织衫，一本正经地把地图上下颠倒举在眼前研究路线。被你含笑戳破之后，她微红着耳尖迅速把地图一折，仍努力端出神秘从容的笑颜——「咳……这叫换个视角审视地形，不许笑出声哦？」",
+    "description": "午后阳光洒满绿植与黑胶唱片的复古露天咖啡馆。她坐在木桌前低头研究拿反了的手绘街区地图，微红着脸抿起双唇。",
     "outfitId": "sixth_street_casual",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -36,19 +36,35 @@
       "cozy"
     ],
     "promptTokens": [
-      "cozy retro street corner cafe",
-      "wooden tabletop",
-      "latte art coffee cup",
-      "potted greenery and sunlit window",
-      "sitting at table",
-      "holding folded city map upside down",
-      "slightly flustered cute smirk",
-      "faint blush on cheeks and pointy ears",
-      "looking at viewer",
-      "dappled warm afternoon sunlight",
-      "close-up",
-      "upper body",
-      "shallow depth of field"
+      "sitting at patio table",
+      "holding open map",
+      "upside-down map",
+      "looking down",
+      "flushed cheeks",
+      "off-camera gaze",
+      "hand-drawn street map",
+      "round wooden table",
+      "iced matcha glass",
+      "condensation droplets",
+      "brass straw",
+      "almond croissant",
+      "ceramic plate",
+      "pastry crumbs",
+      "vinyl record cover",
+      "wooden menu clipboard",
+      "terracotta plant pots",
+      "trailing ivy",
+      "brick cafe wall",
+      "striped awning",
+      "outdoor retro cafe",
+      "dappled afternoon sunlight",
+      "leaf shadows",
+      "breezy atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "swords",
@@ -56,10 +72,45 @@
       "battle",
       "dark"
     ],
-    "promptProse": "Captured in a charming sunlit close-up across a wooden table inside a cozy New Eridu corner cafe, Remielle Dan holds a folded city map slightly askew while sporting a faint blush across her cheeks and pointed ears, flashing a subtly flustered yet playful smile at the viewer beside a warm latte cup.",
-    "animaCaption": "In a warm sunlit cafe close-up across a wooden table with a latte cup, she sits holding a folded city map with a faint blush on her cheeks and pointed ears, giving the viewer a cute slightly flustered smirk.",
+    "promptProse": "She sits at a round weathered bistro table on a leafy patio cafe, pinching both corners of an upside-down hand-drawn neighborhood map while looking down with furrowed brows and lightly flushed cheeks. A chilled glass of iced matcha layered over pale milk sweats gently beside a brass straw and a ceramic plate holding a flaky almond croissant. A small vintage vinyl cover, scattered flaky crumbs, a clipped wooden menu board, and folded sunglasses rest haphazardly across the tabletop. On the left, terracotta pots overflowing with trailing ivy frame a tiled courtyard awning, while on the right brick cafe walls display framed record covers beside sunlit sidewalk railing. Dappled golden afternoon sunbeams flicker across cool leafy shadows as a soft breeze lifts the loose map edge, captured from a slightly elevated candid wide angle.",
+    "animaCaption": "She sits at a wooden cafe table holding an upside-down neighborhood map, gazing down intently with a shy flushed expression. A frosted glass of iced matcha and a flaky croissant sit on a small ceramic dish nearby. Pastry crumbs, a vintage vinyl cover, and a wooden clipboard menu crowd the table rim. On the left, potted ferns and ivy lean beneath a striped awning, while brick walls with record covers border the right. Dappled afternoon light balances green shade as a breeze flutters the map edge, shot in an elevated candid wide frame.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.13,
+      0.28,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open folded hand-drawn neighborhood map lifting slightly in a warm breeze",
+        "bbox": [
+          0.54,
+          0.3,
+          0.78,
+          0.6
+        ]
+      },
+      {
+        "caption": "tall iced matcha glass with water droplets beside flaky croissant on ceramic plate",
+        "bbox": [
+          0.54,
+          0.64,
+          0.82,
+          0.88
+        ]
+      },
+      {
+        "caption": "terracotta flowerpots overflowing with bright green trailing ivy beside striped awning",
+        "bbox": [
+          0.1,
+          0.04,
+          0.68,
+          0.24
+        ]
+      }
+    ]
   }
 }

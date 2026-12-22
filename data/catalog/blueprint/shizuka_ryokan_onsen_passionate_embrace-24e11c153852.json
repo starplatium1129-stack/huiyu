@@ -1,54 +1,98 @@
 {
   "kind": "blueprint",
   "id": "shizuka_ryokan_onsen_passionate_embrace",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2248,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "shizuka_ryokan_onsen_passionate_embrace",
     "characterId": "shizuka_hiratsuka",
     "outfitId": "summer_resort_black_bikini",
-    "title": "平冢静 · 温泉旅馆水汽的成熟娇颜",
+    "title": "温泉旅馆夜色 · 柏木池畔的温热雾气",
     "category": "私密温存",
-    "description": "箱根温泉旅馆幽静的私人露天石池，热气在微凉的晚风中冉冉升腾。平冢静倚在池边的古朴岩石上，清澈的温泉水波漫至胸口。被水汽打湿的黑发柔顺贴在她成熟优美的后颈与脊背上，池水映出月光。她端起浮水木盘里的清酒杯轻抿一口，侧眸望向身旁，眼神中尽是看透世事的豁达与独对心上人的温存柔情。",
-    "recommendedSize": "832x1216",
-    "location": "secluded traditional ryokan cedarwood hot spring bath",
-    "action": "倚在池边的古朴岩石上",
+    "description": "深夜私密日式旅馆的柏木露天温泉池，她倚靠在温热的青灰岩石边沿，目光安静望向水面漂浮的木桶与竹筒，暖黄纸灯笼在缭绕水汽中晕开柔光。",
+    "recommendedSize": "1536x960",
+    "location": "静谧日式温泉旅馆的柏木露天汤池",
+    "action": "倚靠在池边温润的青石上，低垂视线望向水面涟漪与木质酒托",
     "timeOfDay": "night",
-    "lighting": "soft stone lantern glow reflecting on ripples under moonlit night sky",
-    "camera": "cowboy_shot",
-    "mood": "温存与宁静",
-    "promptProse": "Soaking in a private outdoor hot spring beneath a starry night sky, Shizuka Hiratsuka rests against a smooth rock holding a sake cup. Steam rises around her bare shoulders and wet black hair as she smiles with serene maturity.",
+    "lighting": "暖黄纸灯笼与微弱月光穿透厚重水汽形成冷暖对比",
+    "camera": "略高机位四分之三侧视广角构图，浅景深",
+    "mood": "温热静谧、微醺放松的深夜私密感",
+    "promptProse": "She reclines against the mossy stone rim of a secluded cedarwood hot spring bath at night, her gaze turned downward toward the steaming water ripples and a floating cypress tray beside her hand. On the cedar ledge rest a ceramic sake flask, two small tasting cups, and a neatly folded linen cloth above the waterline. A faint ring of mineral condensation clings to the dark slats, a bamboo ladle leans crookedly against the spout, and a stray wooden hair comb sits near her fingertips. Left, a paper lantern glows under eaves; right, bamboo stalks frame the misty garden fence. Warm amber lantern light cuts through cool blue-tinted steam curling across the surface, framed in an angled candid wide shot with depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "hiratsuka shizuka",
-      "long hair",
-      "brown eyes",
-      "onsen",
-      "hot spring",
-      "soaking",
-      "steam",
-      "sake cup",
-      "wet skin",
-      "wet hair",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "rocks",
-      "lantern",
-      "moonlight",
-      "gentle smile",
-      "looking at viewer",
-      "cowboy shot"
+      "reclining",
+      "leaning against rock",
+      "looking down",
+      "off-camera gaze",
+      "hot spring bath",
+      "cedarwood ledger",
+      "mossy stones",
+      "steaming water",
+      "water ripples",
+      "floating wooden tray",
+      "ceramic sake flask",
+      "sake cups",
+      "folded linen cloth",
+      "bamboo water spout",
+      "bamboo ladle",
+      "wooden comb",
+      "paper lantern",
+      "warm amber lighting",
+      "cool night mist",
+      "steam haze",
+      "dark bamboo stalks",
+      "wooden fence",
+      "night sky",
+      "condensation droplets",
+      "wet stone texture",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shizuka relaxing in an outdoor hot spring with a cup of sake, smiling with mature warmth.",
+    "animaCaption": "She reclines against the smooth wet stone rim of a cedarwood hot spring bath at night, looking downward toward the floating tray and ripples. A sake carafe, two cups, and a folded linen cloth sit on the dry ledge. Mineral droplets streak the dark cedar boards, a bamboo dipper leans beside the trickling spout, and a wooden comb sits nearby. On the left a warm paper lantern glows beneath the eaves, while bamboo stems rise on the right against the dark garden wall. Amber lantern glow pierces cool curling steam in a slightly elevated candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "floating cypress tray holding a ceramic sake flask and two small cups on steaming water",
+        "bbox": [
+          0.58,
+          0.08,
+          0.84,
+          0.3
+        ]
+      },
+      {
+        "caption": "warm glowing paper lantern hanging under a dark cedar eave",
+        "bbox": [
+          0.06,
+          0.05,
+          0.36,
+          0.22
+        ]
+      },
+      {
+        "caption": "bamboo water spout dripping into the hot spring pool beside dark stalks",
+        "bbox": [
+          0.34,
+          0.74,
+          0.78,
+          0.95
+        ]
+      }
+    ]
   }
 }

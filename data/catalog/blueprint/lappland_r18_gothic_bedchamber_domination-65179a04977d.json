@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "lappland_r18_gothic_bedchamber_domination",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 678,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:20:28.393381800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "独自跨坐木椅咬住腿带，一手抓椅背、一手腿间自抚，黑蕾丝褪至胸下",
+    "action": "斜倚在高背雕花木椅上，一手搭在扶手边缘，侧目望向桌角燃尽的红烛",
     "adult": true,
     "adultArtistHint": "@asakura shou",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "low angle, cowboy shot",
+    "camera": "略低机位偏轴广角构图，借前侧椅背与挂毯边沿营造压迫而华美的哥特纵深",
     "category": "豪门极乐",
     "characterId": "lappland_arknights",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "成年拉普兰德独自跨坐雕花木椅，破损黑外套与蕾丝上衣褪至胸下。她咬住腿带，一手抓紧椅背，另一手在腿间自抚；白发、狼耳与躁动尾巴被红月勾出锋利轮廓。",
+    "description": "深夜古堡卧室内暗红床幔低垂，她斜坐在厚重雕花胡桃木高背椅上，手指轻扣扶手木纹，目光冷淡转向摇曳的铁艺烛灯。",
     "id": "lappland_r18_gothic_bedchamber_domination",
     "kreaStyleHint": "",
-    "lighting": "red moonlight from the side outlines hair and tail; low warm candlelight fills the carved chair and nearby curtains",
-    "location": "叙拉古古堡卧室内雕花木椅旁，深红床幔在后方",
-    "mood": "狂暴支配",
+    "lighting": "昏暗铁艺壁灯与高桌烛火在深红帷幔与暗色木地板间投下戏剧性斜影",
+    "location": "后方垂落深红床幔的叙拉古古堡雕花卧室",
+    "mood": "冷冽、危殆、华丽而暗潮涌动的哥特夜色",
     "negativeTokens": [],
     "nsfwProse": "Her ragged black coat and lace bustier are dragged down below her chest to bare her breasts and nipples, while she wears black thighhighs and masturbates astride the carved chair.",
     "nsfwTokens": [
@@ -36,23 +36,38 @@
       "masturbation"
     ],
     "outfitId": "black_lace_coat",
-    "promptProse": "Straddling a carved wooden chair inside a gothic castle bedchamber with crimson canopy drapes behind her, Lappland has pushed her distressed black duster and lace bustier down below her bare breasts. Clenching a leather thigh strap between her sharp teeth and gripping the carved chair back with one hand, she reaches between her parted legs with the other to masturbate with feral poise. Red moonlight from the side window edges her wild hair and tail while low candlelight warms the wood and crimson curtains.",
+    "promptProse": "She leans back at an angle in a tall carved walnut armchair, resting one hand on the curved wooden armrest while gazing sideways toward a flickering iron candelabra. Deep crimson bed curtains frame the midground behind her, paired with a dark oak side table holding a faceted crystal decanter and a heavy silver goblet. Melted red wax puddles along the candle plate beside an unsealed wax-stamped envelope and a small folded parchment note resting on the worn rug. To the left narrow gothic lancet windows reveal drifting night fog, on the right dark stone pillars rise into vaulted darkness, and ornate carved paneling anchors the background chamber. Warm scarlet candle glow cuts across cold violet moonlight as faint wisps of smoke curl upward, captured in a low-angle three-quarter wide shot with dramatic depth of field.",
     "promptTokens": [
-      "straddling",
-      "chair",
-      "biting",
-      "leather strap",
-      "heavy blush",
-      "looking at viewer",
-      "canopy bed",
-      "red curtains",
-      "candlelight",
-      "red moon",
-      "night",
-      "from below",
-      "cowboy shot"
+      "leaning back",
+      "looking to the side",
+      "off-camera gaze",
+      "carved walnut armchair",
+      "wooden armrest",
+      "crimson bed curtains",
+      "iron candelabra",
+      "oak side table",
+      "crystal decanter",
+      "silver goblet",
+      "melted red wax",
+      "stamped envelope",
+      "parchment note",
+      "woven rug",
+      "gothic lancet window",
+      "night fog",
+      "stone pillars",
+      "vaulted ceiling",
+      "dark wood paneling",
+      "warm candlelight",
+      "violet moonlight",
+      "curling smoke motion",
+      "gothic castle chamber",
+      "low-angle wide shot",
+      "three-quarter view",
+      "dramatic chiaroscuro",
+      "depth of field",
+      "cinematic mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -68,8 +83,43 @@
       "candlelight"
     ],
     "timeOfDay": "深夜",
-    "title": "拉普兰德 · 恶兆红帐中的反客为主",
-    "animaCaption": "Straddling the carved wooden chair with her black coat and lace bustier pulled below her bare breasts, Lappland bites a leather strap between her teeth and grips the chair back while masturbating. Red moonlight rims her wild hair and tail above warm candlelit crimson drapes.",
-    "compositionIntent": "single"
+    "title": "恶兆红帐的古堡雕椅",
+    "animaCaption": "She leans back inside a carved walnut armchair, resting her hand on the armrest while gazing sideways at a flickering iron candelabra. Deep crimson bed curtains hang behind her next to an oak side table bearing a crystal decanter and silver goblet. Melted red wax, an unsealed stamped envelope, and a folded parchment note sit quietly near the woven rug edge. Gothic lancet windows show night fog on the left, shadowed stone pillars rise on the right, and dark wood paneling fills the background. Warm crimson candlelight clashes with cold violet moonlight as candle smoke rises, shot from a low-angle wide perspective.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a dark oak side table with a crystal decanter and silver goblet",
+        "bbox": [
+          0.5,
+          0.68,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "a flickering iron candelabra dripping wax near the left window",
+        "bbox": [
+          0.18,
+          0.08,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "narrow gothic lancet windows filled with drifting night fog",
+        "bbox": [
+          0.06,
+          0.04,
+          0.44,
+          0.22
+        ]
+      }
+    ]
   }
 }

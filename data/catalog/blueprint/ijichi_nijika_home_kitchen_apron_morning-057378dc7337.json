@@ -1,49 +1,100 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_home_kitchen_apron_morning",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2638,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "ijichi_nijika_home_kitchen_apron_morning",
     "characterId": "ijichi_nijika",
     "outfitId": "home_apron",
-    "title": "伊地知虹夏 · 清晨厨房的围裙元气晨光",
+    "title": "伊地知虹夏 · 清晨厨房元气备餐",
     "category": "私享时刻",
-    "description": "晨光照亮的小巧公寓厨房，平底锅里煎蛋滋滋作响。虹夏穿着简单的白T恤，外系着可爱的明黄色棉麻围裙。她转过身单手端着盛好早餐的餐盘，耳尖微红，元气满满的大眼睛里闪烁着期待夸奖的灵动光彩。",
-    "recommendedSize": "832x1216",
-    "location": "bright compact kitchen filled with sunny morning air",
-    "action": "她转过身单手端着盛好早餐的餐盘，耳尖微红，元气满满的大眼睛里闪烁着期待夸奖的灵动光彩",
+    "description": "阳光洒满的紧凑居家厨房里，她靠在亮木餐台边俯身将煎蛋与吐司摆盘，低头检查早餐摆相。",
+    "recommendedSize": "1536x960",
+    "location": "采光通透的紧凑公寓早晨厨房",
+    "action": "微倚厨房操作台边俯身，双手摆盘温热早餐，垂眸浅笑",
     "timeOfDay": "morning",
-    "lighting": "fresh morning sunbeams pouring through small kitchen window",
-    "camera": "cowboy_shot",
-    "mood": "神圣与治愈",
-    "promptProse": "Standing in a sunlit kitchen, Nijika holds a breakfast plate with an apron tied over a simple t-shirt. Morning light illuminates her blonde side ponytail as she turns with a bright, blushing smile full of care.",
+    "lighting": "明亮清透的晨光从百叶窗倾泻而入，暖木色调与阴影形成清爽层次",
+    "camera": "微俯三分之二宽广斜角抓拍，浅景深",
+    "mood": "明亮、元气、温馨的居家早晨",
+    "promptProse": "Leaning lightly against the bright wooden countertop of a sunlit compact kitchen, she carefully arranges a golden fried egg and buttered toast onto a ceramic plate using wooden tongs while looking down with focused cheer. A steaming enamel drip kettle and two patterned ceramic mugs sit beside a folded linen cloth on the counter in the foreground. A small spice rack, crumpled paper napkin corners, and a wooden step stool tuck snugly along the tiled floor near her feet. White tiled backsplash shelves lined with glass jars and ladles rise to the left, while slanted morning sunlight streams through open kitchen window blinds on the right. Crisp bright morning light sparkles off rising steam curls against cool cupboard shadows, captured in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
       "1girl",
       "solo",
-      "side ponytail",
-      "ahoge",
-      "apron",
-      "t-shirt",
-      "bare arms",
-      "breakfast",
-      "plate",
-      "kitchen",
-      "morning light",
-      "sunbeam",
-      "blush",
-      "bright smile",
-      "looking at viewer",
-      "cowboy shot"
+      "leaning against counter",
+      "looking down",
+      "side view",
+      "kitchen countertop",
+      "wooden tongs",
+      "ceramic plate",
+      "fried egg",
+      "toast",
+      "enamel kettle",
+      "rising steam",
+      "ceramic mugs",
+      "linen cloth",
+      "spice rack",
+      "step stool",
+      "tiled floor",
+      "white tile backsplash",
+      "glass jars",
+      "window blinds",
+      "morning",
+      "compact kitchen",
+      "domestic",
+      "bright morning sunlight",
+      "cool cupboard shadows",
+      "warm wood tones",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Nijika standing in a sunlit kitchen in an apron holding breakfast, smiling brightly.",
+    "animaCaption": "She leans against a bright kitchen countertop, using wooden tongs to place toast and an egg onto a ceramic plate while looking down. A steaming enamel kettle and two ceramic mugs sit beside a folded linen cloth ahead. A spice rack, napkin scraps, and a wooden step stool sit near her feet on tiled flooring. Shelves of glass jars line the white tile wall to the left, while sunny window blinds glow on the right. Crisp morning light catches rising steam against soft shadows in a slightly elevated wide candid shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming enamel drip kettle and ceramic mugs",
+        "bbox": [
+          0.52,
+          0.08,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "white tile wall shelves holding glass jars",
+        "bbox": [
+          0.06,
+          0.02,
+          0.44,
+          0.24
+        ]
+      },
+      {
+        "caption": "sunlit kitchen window blinds pouring morning rays",
+        "bbox": [
+          0.08,
+          0.68,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "w_arknights_photo_booth",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2938,
   "createdAt": "2026-11-04T04:28:09.832851600+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
     "id": "w_arknights_photo_booth",
     "characterId": "w_arknights",
     "outfitId": "protagonist",
-    "title": "W / 维什戴尔 · 照片亭里的表情",
+    "title": "W / 维什戴尔 · 电玩城大头贴亭外端详四连拍",
     "category": "泰拉日常",
-    "description": "照片条刚从出口滑出来，她就抢先拿起端详。看到其中一格的表情，维什戴尔笑了半天，最后还是把照片分给了你。",
-    "location": "商场照片亭",
-    "action": "举着刚打印的照片条",
+    "description": "热闹缤纷的商场电玩城内霓虹闪烁，维什戴尔微倾身斜倚在大头贴拍立得机器的彩绘外壳旁，双手拉平刚从出片口吐出的四格光泽照片条，低头看着照片里搞怪表情忍不住咧嘴坏笑。出片口旁小托盘放着彩色涂鸦马克笔、硬币零钱杯与半瓶汽水，脚边地毯上搁着斜挎背包与几张掉落地面的小贴纸，左侧大头贴厚重暗红布帘半掀露出一角补光灯，右侧则是蓝粉霓虹闪烁的抓娃娃机与像素街机屏幕。",
+    "location": "商场电玩城大头贴照片亭出片口旁",
+    "action": "微倾身斜倚大头贴机外壳，低头看着刚打印出的四格照片条忍不住坏笑",
     "timeOfDay": "白日",
-    "lighting": "照片亭明亮灯光",
-    "camera": "中近景，照片条位于前景",
-    "mood": "活泼",
+    "lighting": "粉蓝霓虹街机彩光与大头贴机身冷白灯箱交织",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
+    "mood": "跳脱搞怪的电玩城鲜活日常",
     "sceneTags": [
       "standing",
       "holding photo strip",
@@ -25,32 +25,70 @@
       "bright indoor light",
       "medium close-up"
     ],
-    "promptProse": "Stepping out from behind the velvet curtain of an arcade photo booth, W holds up a freshly printed strip of four glossy candid photos, giggling uncontrollably at their silly poses. The vibrant neon glow of arcade cabinets, claw machines, and flashing pixel marquees fills the background with vivid pink and cyan highlights.",
-    "animaCaption": "Stepping past the photo booth curtain, she holds up a freshly printed strip of candid snapshots in the foreground and laughs at the goofy poses. Bright booth lighting and colorful arcade reflections fill the mall corner.",
+    "promptProse": "She leans sideways with one shoulder against the bright decal-covered casing of an arcade photo booth, looking down with an irrepressible mischievous grin as she holds a freshly printed strip of four glossy candid photos in both hands. Sitting on the narrow plastic shelf beside the dispenser slot are colorful doodle markers, a small plastic cup of game tokens, and a half-finished soda bottle. A casual backpack and a couple of peeled sticker backing sheets lie on the patterned arcade carpet near her feet. The heavy dark velvet booth curtain hangs half-parted to the left, showing a glimpse of the bright ring flash inside, while glowing pink and cyan claw machines and flashing pixel marquees blur energetically on the right. Vivid neon arcade highlights bounce off the glossy photo strip against the dim colorful hall; framed from a slightly elevated three-quarter candid wide angle.",
+    "animaCaption": "Leaning one shoulder against a colorful arcade photo booth, she looks down with a mischievous grin while holding a freshly printed four-frame glossy photo strip. Doodle markers, a cup of game tokens, and a soda bottle rest on the narrow dispenser shelf above a backpack on patterned arcade carpet. A parted dark velvet booth curtain reveals bright interior flash light to the left while glowing pink and cyan claw machines blur on the right. Vibrant neon arcade lights glint across the glossy photos in the dim hall, shot from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "standing",
+      "leaning against wall",
+      "looking down",
+      "holding photo strip",
+      "mischievous grin",
+      "photo strip",
       "photo booth",
-      "curtains",
-      "holding photo",
-      "laughing",
-      "open mouth",
-      "looking at viewer",
-      "arcade",
+      "velvet curtain",
+      "markers",
+      "coin cup",
+      "soda bottle",
+      "backpack",
+      "arcade carpet",
       "claw machine",
+      "arcade cabinet",
+      "neon signs",
+      "pink and cyan lighting",
+      "shopping arcade",
       "indoors",
-      "daylight",
-      "bright lighting",
-      "upper body",
-      "dutch angle",
-      "foreground"
+      "day",
+      "colorful lighting",
+      "neon glow",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.09,
+      0.46,
+      0.98,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Arcade photo booth dispenser shelf holding colorful doodle markers, a cup of game tokens, and a soda bottle.",
+        "bbox": [
+          0.46,
+          0.08,
+          0.84,
+          0.44
+        ]
+      },
+      {
+        "caption": "Glowing pink and cyan plushie claw machines and flashing arcade cabinets receding in the right background.",
+        "bbox": [
+          0.08,
+          0.72,
+          0.78,
+          0.99
+        ]
+      }
+    ]
   }
 }

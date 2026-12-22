@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3428,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "ushio_noa_swimsuit_allure",
     "characterId": "ushio_noa",
-    "title": "生盐诺亚 · 阳伞长椅的微风记录",
+    "title": "生盐诺亚 · 白木回廊的午后记录",
     "category": "夏日海滩",
-    "action": "侧身并拢双腿坐在白木长椅上，单手拿着轻薄数码记录笔轻触下唇，淡紫色眼眸盈盈含笑，耳边银白长发被微风拂起，带着知性温柔的神情凝视着你",
-    "location": "千禧海滨休养所的白木遮阳回廊",
+    "action": "侧身并拢双腿安静坐在白木长椅上，单手轻持细长数码记录笔停留在唇侧，视线望向远处闪耀的海湾波光",
+    "location": "海滨休养所白木遮阳回廊，长条木椅、白色遮阳帆布与湛蓝海湾",
     "timeOfDay": "午后",
-    "lighting": "遮阳棚透下的斑驳柔和光影，淡雅高贵",
-    "camera": "柔和半身中景平视，白木构架与淡紫长椅勾勒出清新知性氛围",
-    "mood": "知性优雅、从容调侃、令人心跳加速的小恶魔书记",
+    "lighting": "明亮午后阳光穿透白色遮阳篷形成通透柔和的漫射自然光",
+    "camera": "略高角度四分之三广角取景，明亮浅景深",
+    "mood": "清新、温柔、知性、惬意",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "千禧度假回廊微风轻抚的午后。生盐诺亚身着千禧书记优雅淡丁香镂空连身泳装，姿态端庄地侧坐在白木长椅上。数码笔抵在唇边，淡紫色的眼眸盈盈含笑，从容不迫地记录着你在她泳装前的心跳与视线，温柔而又带着恰到好处的捉弄情趣。",
+    "description": "午后海风轻拂的白色木质遮阳回廊上，她侧坐在长椅边缘，头顶淡光环微浮，手持记录笔望向远处碧蓝海面。",
     "outfitId": "lilac_cutout_monokini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,29 +37,76 @@
       "soft_afternoon"
     ],
     "promptTokens": [
-      "sitting",
-      "on bench",
-      "halo",
-      "holding stylus",
-      "stylus to lips",
-      "teasing smile",
-      "looking at viewer",
-      "pergola",
-      "outdoors",
-      "afternoon",
-      "dappled sunlight",
-      "medium shot",
-      "eye level"
+      "sitting sideways",
+      "white wooden bench",
+      "digital stylus",
+      "looking out",
+      "coastal veranda",
+      "metal side table",
+      "slate tablet",
+      "iced water",
+      "mint leaf",
+      "folded linen cloth",
+      "canvas tote bag",
+      "index cards",
+      "seashell",
+      "timber columns",
+      "white shade cloth",
+      "turquoise ocean",
+      "headland cliffs",
+      "sea breeze",
+      "afternoon sunlight",
+      "airy shadows",
+      "bright coastal tones",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Noa Ushio seated with immaculate poise on a sun-dappled white timber bench beneath an open pergola overlooking the sea. She wears a graceful pale lilac and ivory-white monokini featuring delicate architectural side cutouts and a sheer lavender sarong. Touching a high-tech recording stylus pensively to her lips, she observes the viewer with an amused, tenderly teasing secretary's smile. Sunlight filtering through poolside foliage casts gentle dappled patterns of light and shadow across the white timber bench and her poised posture.",
-    "animaCaption": "Poised on a white timber bench in a pale lilac cutout monokini and sheer sarong, she touches a slim stylus to her lower lip with a teasing smile. Dappled afternoon sunlight drifts through the pergola.",
+    "promptProse": "She sits sideways with her legs neatly together on a whitewashed wooden bench beneath a bright coastal veranda, holding a slim digital stylus thoughtfully as she looks out toward the sparkling turquoise bay. A small round metal table beside her carries a sleek slate tablet, a tall glass of iced water with mint, and a folded linen cloth. A light canvas tote bag resting near her feet, a pair of paper index cards weighted by a smooth seashell, and damp condensation rings add breezy realism. Tall painted timber columns draped in fluttering white shade cloth line the left side, while shimmering ocean swells and distant headland cliffs stretch across the right background. Crisp afternoon sunlight filters softly into airy cool shadows as sea breeze ripples the overhead canopy in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "She sits sideways on a white wooden bench under a veranda, holding a stylus and looking out toward the turquoise bay. A round metal table carries a slate tablet, iced mint water, and a folded linen cloth. A canvas tote near her feet, paper cards under a seashell, and water rings add breezy detail. White timber columns and shade cloth frame the left, while ocean waves and cliffs fill the right background. Crisp afternoon sun softens cool shade as breeze stirs the canopy in a slightly elevated three-quarter view, candid wide shot.",
     "nsfwTokens": [
       "lilac swimsuit",
       "cutout swimsuit",
       "sheer sarong",
       "thighs"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.87,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "Small round metal table with tablet and iced water glass",
+        "bbox": [
+          0.54,
+          0.74,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "White timber column with billowing linen shade cloth",
+        "bbox": [
+          0.04,
+          0.02,
+          0.64,
+          0.22
+        ]
+      },
+      {
+        "caption": "Canvas tote bag resting quietly on white veranda boards",
+        "bbox": [
+          0.76,
+          0.08,
+          0.94,
+          0.25
+        ]
+      }
+    ]
   }
 }

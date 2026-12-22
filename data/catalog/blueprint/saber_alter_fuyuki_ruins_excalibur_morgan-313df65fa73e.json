@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "saber_alter_fuyuki_ruins_excalibur_morgan",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 220,
   "createdAt": null,
-  "updatedAt": "2026-11-08T16:14:52.666436200+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "saber_alter_fuyuki_ruins_excalibur_morgan",
     "title": "阿尔托莉雅·Alter · 冬木废墟的黑极光之誓",
     "category": "身份高光",
     "characterId": "artoria_pendragon_alter",
-    "description": "赤雷翻涌的冬木废墟中心，阿尔托莉雅·Alter屹立在崩塌的石柱顶端。手中高高举起黑红魔力奔流缠绕的‘誓约胜利之剑·Morgan’。暗金色的冷峻眼眸俯瞰战场，气魄凌厉——「宣告。卑王铁槌，反转极光……在此吞噬一切吧！」",
+    "description": "血月深夜的废墟核心赤雷交织，她单膝跪伏于断裂石柱之上，双手压住剑柄，冷然俯瞰燃烧的残骸。",
     "location": "赤雷与残火交织的冬木市废墟决战核心",
-    "action": "立于宽阔断柱顶端，双手高举黑红魔剑，在斩落前俯视战场",
+    "action": "单膝跪在宽阔断裂混凝土柱边缘，双手紧握插入石缝的黑红巨剑剑柄，低首凝视前方跳动的余烬",
     "timeOfDay": "血月深夜",
-    "lighting": "黑剑释放的赤黑魔力激流与废墟残火，与深黑夜空对冲",
-    "camera": "full body, low angle, 仰视全景，崩塌石柱与高举魔剑的霸气身姿",
-    "mood": "暴烈威严",
+    "lighting": "猩红月光与裂隙电弧映亮烟尘，与残火橙光在焦黑石面形成强烈对比",
+    "camera": "低机位大仰角宽幅构图，突出压迫感与纵深烟幕",
+    "mood": "凛冽、沉重、充满宿命感的决战前夜氛围",
     "sceneTags": [
       "standing",
       "holding_sword",
@@ -34,33 +34,81 @@
       "full_body",
       "low_angle"
     ],
-    "promptProse": "Standing atop a shattered stone pillar in the burning ruins of Fuyuki, Saber Alter raises Excalibur Morgan high with both hands. Raging crimson energy wraps the dark blade, casting a fierce red glow across drifting smoke and glowing embers against the dark night sky.",
+    "promptProse": "She kneels on one knee atop a broad fractured concrete pillar overlooking glowing ruins, both hands locked on the hilt of a blackened crimson greatsword wedged firmly into cracked stone as she looks down at drifting embers. Scattered around the broken ledge lie jagged rebar rods bent outward, shattered masonry chunks, and scorched asphalt slabs crusted with pale ash. Near her feet, glowing cinders pulse inside shallow fissures beside wispy smoke ribbons and scattered gravel shards. On the left, collapsed steel girders slice across a turbulent storm sky, while on the right burning distant shells illuminate billowing charcoal plumes under a huge crimson moon. Jagged scarlet lightning clashes with orange firelight across dark soot-covered surfaces as sparks rush sideways in gale-force gusts, framed in a dramatic low-angle candid wide shot with layered depth of field.",
     "promptTokens": [
-      "standing",
-      "holding sword",
-      "two-handed",
-      "excalibur morgan",
-      "raised arms",
-      "ruins",
-      "pillar",
-      "smoke",
-      "embers",
-      "fire",
-      "red sky",
-      "magic",
-      "night",
-      "full body",
-      "low angle"
+      "battlefield ruins",
+      "concrete pillar",
+      "kneeling",
+      "looking down",
+      "black greatsword",
+      "crimson blade",
+      "rebar",
+      "shattered masonry",
+      "ash",
+      "glowing embers",
+      "cracked stone",
+      "steel girders",
+      "collapsed building",
+      "blood moon",
+      "red lightning",
+      "storm clouds",
+      "billowing smoke",
+      "orange firelight",
+      "scarlet glow",
+      "flying sparks",
+      "heavy wind",
+      "gothic atmosphere",
+      "dark fantasy",
+      "dramatic contrast",
+      "low angle",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
     "negativeTokens": [
       "cropped sword"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "official_black_armor",
     "coverageTags": [
       "iconic",
       "combat"
     ],
-    "animaCaption": "Excalibur Morgan blazes with brilliant crimson light atop the shattered pillar amidst the burning ruins of Fuyuki."
+    "animaCaption": "She kneels on one knee atop a fractured concrete pillar, gripping a blackened crimson greatsword embedded in stone while looking down at drifting embers. Bent rebar rods, shattered masonry, and ash-dusted rubble cover the ledge. Glowing fissures and fine gravel scatter near her feet. Collapsed steel girders pierce stormy air on the left while burning shells glow beneath a crimson moon on the right. Scarlet lightning clashes with orange firelight as wind drives sparks across smoke in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "blackened crimson greatsword wedged into cracked concrete",
+        "bbox": [
+          0.22,
+          0.64,
+          0.8,
+          0.82
+        ]
+      },
+      {
+        "caption": "twisted steel rebar rods protruding from shattered rubble",
+        "bbox": [
+          0.56,
+          0.06,
+          0.86,
+          0.3
+        ]
+      },
+      {
+        "caption": "glowing crimson moon behind billowing storm smoke",
+        "bbox": [
+          0.06,
+          0.72,
+          0.28,
+          0.94
+        ]
+      }
+    ]
   }
 }

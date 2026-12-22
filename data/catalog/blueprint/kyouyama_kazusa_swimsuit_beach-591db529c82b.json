@@ -1,53 +1,67 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_swimsuit_beach",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 901,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "拿冰淇淋站在海边",
+    "action": "侧身坐在海滨遮阳伞下的折叠椅上，低头专注品尝双球薄荷巧克力冰淇淋",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "slightly low tilted three-quarter shoreline angle, sunlit ocean waves and parasol behind, medium shot",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "泳装夏日",
     "characterId": "kyouyama_kazusa",
     "coverageTags": [
       "daily"
     ],
-    "description": "阳光灿烂的夏日沙滩上，和纱换上了别致的黑色比基尼泳装与可爱的猫耳遮阳帽，手里举着双球薄荷巧克力冰淇淋。黑发在海风中轻扬，粉瞳在粼粼波光下闪闪发亮——「这可是好不容易排队买到的限定冰淇淋！老师要是想吃的话……就乖乖陪我坐在遮阳伞下吃完再走。」",
+    "description": "盛夏晴空下的海滨沙滩微风徐徐，杏山和纱侧身坐在彩条遮阳伞下的帆布折叠椅上，低头小口舔着双球薄荷巧克力冰淇淋甜筒，耳尖微红神情惬意。身旁白色塑料小边桌放着墨镜、防晒霜瓶与一杯插吸管的冰汽水，脚边沙滩铺着叠半开的条纹浴巾、草编手提袋与一只人字拖，左侧蔚蓝海面泛起碎银浪花，右侧则是热闹却虚化的海滨木屋与成排遮阳伞。",
     "id": "kyouyama_kazusa_swimsuit_beach",
     "kreaStyleHint": "",
-    "lighting": "夏日阳光",
-    "location": "夏日海边",
-    "mood": "可爱冒失",
+    "lighting": "遮阳伞柔和清凉阴影与耀眼盛夏海面日光反差",
+    "location": "盛夏海滨沙滩彩条遮阳伞与折叠椅下",
+    "mood": "慵懒清爽的盛夏海边甜品时刻",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "swimsuit",
-    "promptProse": "Captured from a bright, slightly low gently tilted three-quarter angle near the sunlit summer surf, Kazusa holds up a double-scoop mint-chocolate ice cream cone in her black red-ribbon bikini and cat-ear swim hood, glancing toward the camera with a shy blush against sparkling turquoise waves and a beach umbrella.",
+    "promptProse": "She sits tucked slightly sideways in a low canvas folding beach chair beneath a striped parasol, looking down with a quiet, pleased blush as she takes a bite of a double-scoop mint-chocolate ice cream cone. Beside her on a low white plastic side table sit a tube of sunscreen, a pair of sunglasses, and a sweating plastic cup of lemon soda with a striped straw. Scattered on the pale sand around the chair legs are a woven straw tote bag, a bunched striped beach towel, and a smartphone resting on a folded magazine. Sparkling turquoise ocean waves and sun-bleached surf open wide to the left under a vivid summer sky, while distant beach huts and colorful parasols soften into bokeh on the right. Bright coastal sunlight blazes across the sand and contrasts with the cool shade under the umbrella; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "standing",
-      "holding food",
-      "ice cream",
+      "sitting",
+      "beach chair",
+      "looking down",
+      "eating ice cream",
+      "mint chocolate ice cream",
       "ice cream cone",
-      "looking at viewer",
-      "slight blush",
+      "blush",
+      "striped umbrella",
+      "plastic side table",
+      "sunscreen bottle",
+      "sunglasses",
+      "iced soda",
+      "straw bag",
+      "beach mat",
+      "smartphone",
+      "sand",
+      "turquoise ocean",
+      "waves",
+      "beach hut",
       "beach",
-      "ocean",
-      "beach umbrella",
-      "blue sky",
-      "sunlight",
       "summer",
-      "medium shot",
-      "from below",
-      "slightly low angle",
-      "dutch angle",
+      "outdoors",
+      "day",
+      "bright sunlight",
+      "umbrella shade",
+      "high contrast",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "beach",
@@ -62,8 +76,43 @@
       "depth_of_field"
     ],
     "timeOfDay": "白天",
-    "title": "杏山和纱 · 夏日海滩·猫耳泳装与冰淇淋",
-    "animaCaption": "Captured from a bright, slightly low tilted three-quarter beach angle, Kazusa holds a double-scoop mint-chocolate ice cream cone in her black bikini and cat-ear swim hood with a faint blush.",
-    "compositionIntent": "single"
+    "title": "杏山和纱 · 遮阳伞下折叠椅的薄荷冰淇淋",
+    "animaCaption": "Seated sideways in a canvas folding chair under a striped beach umbrella, she looks down with a soft blush while enjoying a double-scoop mint-chocolate ice cream cone. A low plastic side table holds sunscreen, sunglasses, and an iced lemon soda, while a straw tote bag, bunched beach towel, and smartphone rest on the pale sand below. Sparkling turquoise waves stretch across the left horizon and distant beach huts blur on the right. Intense midday beach sunlight contrasts sharply with the cool umbrella shadow, captured from a slightly elevated three-quarter candid wide angle.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.09,
+      0.46,
+      0.98,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Low white plastic beach side table holding a tube of sunscreen, sunglasses, and a condensation-beaded cup of lemon soda.",
+        "bbox": [
+          0.58,
+          0.14,
+          0.92,
+          0.44
+        ]
+      },
+      {
+        "caption": "Woven straw beach tote bag and bunched striped towel resting on sun-warmed pale sand.",
+        "bbox": [
+          0.74,
+          0.66,
+          0.99,
+          0.96
+        ]
+      },
+      {
+        "caption": "Bright striped beach parasol canopy casting cool shadow across the upper frame.",
+        "bbox": [
+          0,
+          0.18,
+          0.24,
+          0.84
+        ]
+      }
+    ]
   }
 }

@@ -1,50 +1,58 @@
 {
   "kind": "blueprint",
   "id": "texas_penguin_logistics_lungmen_rooftop",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 659,
   "createdAt": null,
-  "updatedAt": "2026-11-22T01:44:28.428547400+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "雨中伫立天台，一手扶刀柄，嘴叼巧克力棒，两柄光剑悬浮身后。",
-    "camera": "wide shot, from below",
+    "action": "单膝半跪在雨湿的天台水泥矮墙旁，一手轻搭剑柄，侧望都市霓虹雨幕",
+    "camera": "戏剧性低角度广角构图，雨丝斜掠前景画面，高楼纵深拉满",
     "category": "城市夜巡",
     "characterId": "texas_arknights",
     "coverageTags": [
       "iconic"
     ],
-    "description": "暴雨如注的龙门摩天大楼天台上，五彩斑斓的巨型霓虹灯在雨幕中泛起耀眼的晕光。德克萨斯身着企鹅物流风衣，嘴里叼着一根巧克力棒，单手扶在刀柄上迎风伫立，身后的两柄光能剑雨在雨滴击打下发出嗡鸣——「能天使，后方视野确认完毕。目标货车将在三十秒后进入包围圈……准备动手。」",
+    "description": "暴雨倾盆的夜晚，她半蹲在摩天大楼天台边缘的女儿墙旁，指尖轻搭剑柄，两柄微光浮动的光剑静悬身侧，目光冷静地投向脚下霓虹雨幕。",
     "id": "texas_penguin_logistics_lungmen_rooftop",
-    "lighting": "贴近楼顶的品红广告映在积水里，青色楼灯穿过雨幕，两柄剑另有细窄金光",
+    "lighting": "城市上空冷蓝雨雾与下方涌动的紫红霓虹光晕在天台积水中激烈反光",
     "location": "龙门商业区摩天大楼雨夜天台",
-    "mood": "冷峻沉着",
+    "mood": "飒爽、冷冽、疾雨夜巡",
     "negativeTokens": [
       "wings"
     ],
     "outfitId": "penguin_logistics",
-    "promptProse": "From just below the edge of a rain-slick Lungmen roof, Texas stands beside the parapet in her black-and-white Penguin Logistics jacket, yellow piping bright with rain. A thin chocolate biscuit stick sits at the corner of her mouth, and her gloved hand rests on the hilt of the sword still in its scabbard. Behind her, two long golden blades hang point down at different heights with clear space between them. Magenta from a nearby holographic sign runs along the flooded coping, while ranks of teal-lit towers fade into the rain across the street.",
+    "promptProse": "She kneels on one knee beside a rain-slicked concrete rooftop parapet, one hand resting lightly on a dark sword hilt as she looks away down toward the neon abyss below. Two faintly glowing energy blades hover softly above the wet ledge beside a battered steel antenna base and a soaked cardboard courier box. Blowing rain streaks, floating ash specks, and rippling dark puddles scatter unevenly across the tarred roof surface. Glowing rooftop signage and AC units frame the left skyline while misty skyscraper spires and shimmering cyan billboards stretch far to the right. Piercing night rain contrasts vividly with electric magenta and teal reflections in a dramatic low-angle wide shot with deep focus.",
     "promptTokens": [
-      "standing",
-      "pocky in mouth",
-      "sword",
-      "scabbard",
-      "sheathed",
-      "floating sword",
-      "multiple swords",
+      "1girl",
+      "kneeling",
+      "looking away",
+      "sword hilt",
+      "hovering blades",
       "energy sword",
-      "rooftop",
-      "cityscape",
-      "skyscraper",
-      "night",
-      "rain",
-      "neon lights",
-      "hologram",
-      "puddle",
-      "reflection",
-      "wide shot",
-      "from below"
+      "rainy night",
+      "skyscraper rooftop",
+      "concrete parapet",
+      "antenna base",
+      "courier box",
+      "rippling puddles",
+      "blowing rain",
+      "AC units",
+      "rooftop signage",
+      "neon skyline",
+      "misty towers",
+      "magenta glow",
+      "teal neon",
+      "wet reflections",
+      "dark clouds",
+      "dramatic night",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "sci-fi city"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "rooftop",
       "cityscape",
@@ -57,6 +65,41 @@
     ],
     "timeOfDay": "夜晚暴雨",
     "title": "德克萨斯 · 龙门天台雨夜信使",
-    "animaCaption": "The rain-slick parapet cuts across the foreground. She rests a gloved hand on her sheathed sword as two narrow golden blades hang separately at different heights behind her, against rain-veiled neon signs."
+    "animaCaption": "She kneels on one knee by a wet rooftop parapet, resting one hand on a sword hilt while looking away over the neon city. Two hovering luminous blades float near a steel antenna base and a soaked courier box. Blowing rain and rippling puddles cover the tarred roof. Glowing signs and AC units anchor the left, while misty skyscrapers stretch right. Cold rain clashes with magenta and teal neon glow in a dramatic low-angle wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "two faintly glowing energy blades hovering above the wet ledge",
+        "bbox": [
+          0.22,
+          0.56,
+          0.52,
+          0.78
+        ]
+      },
+      {
+        "caption": "a battered steel antenna base and wet AC units on the left roof",
+        "bbox": [
+          0.16,
+          0.03,
+          0.76,
+          0.26
+        ]
+      },
+      {
+        "caption": "misty skyscraper spires glowing with electric teal and magenta neon",
+        "bbox": [
+          0.12,
+          0.72,
+          0.68,
+          0.97
+        ]
+      }
+    ]
   }
 }

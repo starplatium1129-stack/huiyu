@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "swire_arknights_shop_window",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3110,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "swire_arknights_shop_window",
     "characterId": "swire_arknights",
     "outfitId": "rhythmic_blocks",
-    "title": "诗怀雅 · 橱窗里的手袋",
+    "title": "诗怀雅 · 橱窗陈列前的驻足",
     "category": "泰拉日常",
-    "description": "她看了看橱窗里的手袋，先评价配色，再注意到旁边的设计说明，凑近读了起来。",
-    "location": "商店橱窗",
-    "action": "观察橱窗陈列",
+    "description": "下午的商业街微风轻拂，她倚靠在石砌花坛边缘微微前倾，目光越过玻璃倒影落在橱窗内精致的皮革手袋上。",
+    "location": "龙门商业街精品店橱窗外",
+    "action": "斜倚在橱窗外的低矮石沿上，目光偏向玻璃后的皮质手袋陈列",
     "timeOfDay": "下午",
-    "lighting": "店窗暖光",
-    "camera": "sleek three-quarter medium shot outside illuminated luxury boutique display window",
-    "mood": "挑剔",
+    "lighting": "晴朗午后日光洒在人行道与玻璃橱窗上，内外暖灯映出重叠倒影",
+    "camera": "偏侧面的四分之三角度广角抓拍，街头纵深与橱窗细节并存，宽画幅",
+    "mood": "惬意、精致、带着购物兴致",
     "sceneTags": [
       "standing",
       "shop window",
@@ -25,32 +25,79 @@
       "warm light",
       "medium shot"
     ],
-    "promptProse": "Outside a high-end fashion boutique, Swire stands before an illuminated display window, critically evaluating an avant-garde leather handbag poised on a black velvet pedestal. Polished brass trim and focused gallery spotlights reflect off the pristine plate glass.",
-    "animaCaption": "Arms crossed with an appraising eye, she studies the artisan stitching on the handbag through the boutique glass with confident discernment.",
+    "promptProse": "She perches lightly against the low stone planter curb outside a boutique storefront, looking to the side past faint glass reflections toward a structured leather handbag inside the window. Brass display pedestals hold folded silk boxes beside small ceramic perfume vials and velvet price tags behind the pane. A paper shopping bag rests near her feet alongside scattered dry leaves and a stray parking receipt on the paving stones. Storefront framing and arched awnings anchor the left edge while tree-lined promenade tiles and passing shadows recede down the right street. Bright afternoon sun mingles with warm boutique spotlights and shimmering window reflections in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She perches on a low stone curb outside a boutique, looking aside past window reflections at a displayed leather handbag. Brass pedestals hold boxed goods, perfume vials, and small tags behind the glass. A paper shopping bag sits near her feet beside dry leaves and a receipt. Awnings frame the left side, while tree-lined pavement stretches to the right. Afternoon sun meets warm showcase light across the pane in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "luxury fashion boutique",
-      "plate glass shop window",
-      "designer handbag display",
-      "black velvet pedestal",
-      "brass trim fixtures",
-      "standing",
-      "arms crossed",
-      "looking at display",
-      "confident appraising expression",
-      "late afternoon",
-      "focused gallery spotlights",
-      "warm glass reflections",
-      "medium shot",
+      "1girl",
+      "perching",
+      "looking to the side",
+      "shop window",
+      "leather handbag",
+      "display pedestal",
+      "glass reflection",
+      "perfume vials",
+      "price tags",
+      "paper shopping bag",
+      "stone curb",
+      "dry leaves",
+      "paving stones",
+      "boutique storefront",
+      "awning",
+      "tree-lined street",
+      "sidewalk",
+      "warm showcase light",
+      "afternoon sunlight",
+      "urban shadows",
+      "city promenade",
+      "refined mood",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.89,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "a structured leather handbag resting on a brass pedestal behind glass",
+        "bbox": [
+          0.28,
+          0.58,
+          0.62,
+          0.8
+        ]
+      },
+      {
+        "caption": "a crisp paper shopping bag resting on the sidewalk near the curb",
+        "bbox": [
+          0.68,
+          0.14,
+          0.92,
+          0.3
+        ]
+      },
+      {
+        "caption": "a tree-lined sunlit promenade extending down the right street",
+        "bbox": [
+          0.1,
+          0.78,
+          0.74,
+          0.97
+        ]
+      }
+    ]
   }
 }

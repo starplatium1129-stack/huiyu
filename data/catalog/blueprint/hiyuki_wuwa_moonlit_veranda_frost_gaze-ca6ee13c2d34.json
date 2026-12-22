@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_moonlit_veranda_frost_gaze",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19155,
   "createdAt": "2026-12-20T05:54:21.967297500+00:00",
-  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "hiyuki_wuwa_moonlit_veranda_frost_gaze",
     "characterId": "hiyuki_wuwa",
-    "title": "绯雪 · 月夜回廊寒霜凝眸的回身邀约",
+    "title": "绯雪 · 月夜回廊寒霜凝眸",
     "category": "盛装礼宴",
-    "action": "在银月如水的宴会石廊边轻扶汉白玉栏杆回身侧立，高开叉丝绸裙摆映出修长玉腿与微红侧眸",
+    "action": "轻倚汉白玉露台石栏，侧身凝望满月与霜花点缀的夜色庭院",
     "location": "满月悬空、霜花点缀的典雅星辉晚宴露台石廊",
     "timeOfDay": "夜晚",
-    "lighting": "清辉满月冷银逆光与殿内琥珀水晶灯暖光交错，勾勒出露背银白丝绸与冰晶珠绣的绝美光泽",
-    "camera": "cowboy shot, graceful side-back turn, luminous moonlight rim light",
-    "mood": "冷艳绝尘、在静谧月色下悄然向你递出柔情缝隙的高贵撩人",
+    "lighting": "清冷银蓝月光斜洒汉白玉栏杆，远处回廊壁灯透出微弱琥珀暖光形成冷暖对比",
+    "camera": "angled low-three-quarter view, candid wide shot, shallow depth of field",
+    "mood": "清冷、典雅、月夜星辉中的幽微寂静",
     "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "light_novel_cover",
     "animaStyleHint": "light_novel_cover",
-    "description": "银白满月高悬夜空，将高空石廊照得宛如冰晶雕琢。远离宴会喧嚣的绯雪换上冰晶银白露背高开叉礼裙，戴着半透白长手套的纤手轻搭栏杆，微风吹动高开叉裙摆与银白高马尾。听见你追来的脚步声，她缓缓回身半侧望向你，清冷绯红双眸在月色下泛起几分罕见的柔和微光——「宴席太吵了……若是你不介意夜风微凉，不妨在此多陪我站一会儿。」",
+    "description": "满月悬空的星辉晚宴露台石廊上，细密霜花沿着汉白玉石栏蔓延，她轻倚栏杆侧身凝望银辉浸染的夜色庭院。",
     "outfitId": "frost_silk_evening_dress",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "formal"
     ],
@@ -36,29 +36,77 @@
       "r15"
     ],
     "promptTokens": [
-      "grand moonlit marble terrace corridor",
-      "bright full moon and drifting winter mist",
-      "warm ballroom crystal chandelier glow behind",
-      "standing by stone balustrade",
-      "graceful over-shoulder side turn",
-      "high skirt slit showing slender thigh",
-      "gloved hand resting on railing",
-      "alluring calm crimson gaze",
-      "faint rosy blush",
-      "looking at viewer",
-      "silvery moonlight rim light and warm amber accents",
-      "cowboy shot",
-      "shallow depth of field"
+      "leaning on marble balustrade",
+      "looking sideways at courtyard",
+      "forearm on stone ledge",
+      "moonlit stone terrace",
+      "carved white marble",
+      "crystalline frost patterns",
+      "silver lantern",
+      "crystal goblet",
+      "frost-dusted branch",
+      "fallen pale leaves",
+      "near her feet",
+      "fluted stone columns",
+      "warm wall sconces",
+      "dark reflecting pond",
+      "full moon",
+      "wispy night clouds",
+      "silver-blue moonlight",
+      "amber lantern glow",
+      "floating frost motes",
+      "night courtyard garden",
+      "cold stone texture",
+      "angled low-three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "cold-warm lighting contrast",
+      "elegant fantasy terrace"
     ],
     "negativeTokens": [
       "katana",
       "sword",
       "crowd"
     ],
-    "promptProse": "Composed as an arresting moonlit cowboy shot along a marble banquet terrace, Hiyuki rests one gloved hand on the balustrade in her backless high-slit pearl-white silk gown, turning gracefully over her bare shoulder to meet the viewer's eyes with a cool yet softly alluring crimson gaze bathed in silver moonlight.",
-    "animaCaption": "In a luminous moonlit terrace cowboy shot, she rests a gloved hand on the marble railing in a backless high-slit white silk gown and turns gracefully over her shoulder toward the viewer with a serene, alluring crimson gaze.",
+    "promptProse": "She leans sideways against a carved white marble balustrade on a grand night terrace, resting one forearm on the frosted stone edge as she gazes out toward the moonlit garden. A glowing silver lantern, a crystal goblet of pale tea, and a frost-dusted branch sit along the stone ledge. Fine crystalline rime traces the stone joints while fallen silver leaves rest on the terrace tiles near her feet. On the left, fluted columns frame warm wall sconces along the colonnade; on the right, dark shrubs glow above a reflecting pond; overhead in the background, a bright full moon hangs among night clouds. Crisp silver-blue moonlight contrasts distant amber warmth as frost motes drift through the air, framed in an angled low three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She leans against a frosted white marble terrace balustrade, looking sideways out over a quiet moonlit courtyard. A glowing silver lantern, a delicate crystal goblet, and a frost-dusted branch rest along the carved ledge beside her. Thin ice crystals trace the stone seams, and pale fallen leaves gather near her feet. Fluted columns lit by warm amber sconces recede along the left, dark shrubs and a quiet pond lie to the right, and a bright full moon shines in the background sky. Cold silver moonlight meets soft lantern warmth as shimmering frost motes drift past, captured in an angled three-quarter wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.61
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing silver lantern resting on the marble balustrade",
+        "bbox": [
+          0.46,
+          0.14,
+          0.67,
+          0.25
+        ]
+      },
+      {
+        "caption": "a delicate crystal goblet on the frosted stone ledge",
+        "bbox": [
+          0.54,
+          0.62,
+          0.66,
+          0.7
+        ]
+      },
+      {
+        "caption": "a luminous full moon behind wispy night clouds",
+        "bbox": [
+          0.06,
+          0.72,
+          0.26,
+          0.9
+        ]
+      }
+    ]
   }
 }

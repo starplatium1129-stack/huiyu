@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "furina_r18_steamy_fontaine_bath",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 18,
   "createdAt": null,
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "furina_r18_steamy_fontaine_bath",
     "title": "芙宁娜 · 大理石玫瑰温汤与水波流光",
     "category": "成人单人",
     "characterId": "furina",
-    "description": "枫丹宫殿典雅私密的大理石温泉浴室内，温热的水汽与深红玫瑰花瓣在水面蒸腾。芙宁娜身裹一袭轻薄贴体的白色丝绸浴裙，侧身斜倚在温热的大理石池阶边缘。温水将丝绸濡湿，贴合出少女优雅起伏的轮廓；双色长发随水波轻盈漂浮，她一手搭在池沿，另一手轻拨清波，双眸在水雾与烛光映照下波光流转，展颜浅笑。",
-    "location": "枫丹大理石温泉浴室内浮着玫瑰花瓣的温水池中",
-    "action": "斜倚于大理石浴池台阶，一手轻搭池畔大理石沿，一手拂动清波，长发浮水，回眸浅笑",
+    "description": "氤氲雾气弥漫的枫丹大理石浴室内，她斜倚在温水池台阶边轻拨漂浮的玫瑰花瓣，神色放松。",
+    "location": "枫丹大理石温泉浴室浮满玫瑰花瓣的温水池",
+    "action": "斜倚于大理石浴池台阶上，一手轻搭微湿池沿，一手拂动漂浮的玫瑰花瓣，低头注视水面荡开的波纹",
     "timeOfDay": "深夜",
-    "lighting": "暖金烛光与水面漫反射柔光",
-    "camera": "high poolside angle looking down through steam and rose petals, looking up, medium shot",
-    "mood": "典雅温汤中的舒展与诗意美感",
+    "lighting": "暖色壁挂灯笼与高窗漏入的清冷月光在水面交织，蒸腾水汽折射出柔亮光晕",
+    "camera": "略高斜侧广角抓拍，利用前景水雾与池沿形成自然景深层次",
+    "mood": "温润、松弛、朦胧优雅",
     "sceneTags": [
       "marble_bath",
       "rose_petals",
@@ -29,43 +29,43 @@
       "looking_up",
       "depth_of_field"
     ],
-    "promptProse": "Seen from a high poolside angle looking down across the rippling marble bath and floating rose petals, Furina rests her hand on the rim and glances up through warm steam as her sheer wet white camisole clings translucently over her delicate collarbone, cleavage, and beaded shoulders.",
+    "promptProse": "She rests seated on the submerged marble steps of a steaming bath pool, leaning one arm along the cool stone rim while trailing her fingertips through floating rose petals and gazing down at the ripples. Pale veined marble columns, drifting crimson petals, and flickering glass votive candles frame the tranquil water surface. A folded linen cloth, two ceramic bath oil bottles, and a small brass dish of bath salts sit slightly askew on the broad ledge nearby. Steamed arched windows line the upper left wall, a curved brass faucet pours a thin trickle on the right, and dark blue tiled alcoves dissolve into mist in the background. Amber candle reflections shimmer across cool moonlight on the rippling water as pale steam curls upward, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "looking at viewer",
-      "eye contact",
-      "white camisole dress",
-      "silk sheen",
-      "thin shoulder straps",
-      "wet clothes",
-      "translucent shirt",
-      "see-through",
-      "sheer fabric",
-      "wet skin",
-      "water droplets",
-      "plunging neckline",
-      "cleavage",
-      "bare shoulders",
-      "delicate collarbone",
-      "bare legs",
-      "submerged in marble bath",
-      "rose petals",
-      "steam",
-      "hand on bath rim",
-      "heterochromia",
-      "wet hair",
-      "warm bath lighting",
-      "medium shot",
-      "from above",
-      "high angle",
-      "looking up",
-      "depth of field"
+      "sitting on steps",
+      "leaning on stone rim",
+      "looking down",
+      "touching water",
+      "marble bath pool",
+      "floating rose petals",
+      "warm water",
+      "water ripples",
+      "rising steam",
+      "veined marble columns",
+      "votive candles",
+      "folded linen cloth",
+      "ceramic bottles",
+      "brass dish",
+      "bath salts",
+      "fogged arched window",
+      "brass faucet",
+      "blue tiled alcove",
+      "candlelight reflections",
+      "cool moonlight",
+      "misty atmosphere",
+      "trickling water",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "serene mood",
+      "soft glow"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -77,6 +77,41 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Seen from a high poolside angle looking down through rising steam and rose petals, her wet translucent camisole reveals her collarbone and glistening shoulders as she looks up."
+    "animaCaption": "She sits on the wet marble steps of a warm bath, resting one arm on the rim while brushing floating rose petals and looking down at the water. Veined marble pillars, scattered crimson petals, and glowing votive candles surround the steaming pool. A folded linen cloth, ceramic oil bottles, and a small brass dish clutter the dry stone ledge beside her. Foggy arched windows glow on the left, a brass faucet trickles on the right, and tiled alcoves fade into mist behind. Warm candlelight meets cool blue reflections as delicate steam rises, captured in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.15,
+      0.3,
+      0.85,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "marble ledge with folded linen cloth and ceramic bottles",
+        "bbox": [
+          0.44,
+          0.7,
+          0.84,
+          0.96
+        ]
+      },
+      {
+        "caption": "steamed arched window glowing with cool night light",
+        "bbox": [
+          0.06,
+          0.03,
+          0.62,
+          0.25
+        ]
+      },
+      {
+        "caption": "floating rose petals and flickering votive candles on water rim",
+        "bbox": [
+          0.68,
+          0.1,
+          0.94,
+          0.42
+        ]
+      }
+    ]
   }
 }

@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3354,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:43.307622700+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "maria_mikhailovna_kujou_lingerie_whisper",
     "characterId": "maria_mikhailovna_kujou",
-    "title": "玛夏 · 暖炉初雪的怀抱温存",
+    "title": "暖炉初雪的羊毛地毯",
     "category": "私密内衣",
-    "action": "跪坐在软绵绵的羊毛地毯上，双手温柔地拍了拍身旁的空位，金褐大波浪卷发垂落胸前，眼眸盈满宠溺的母性柔光，浅浅微笑着发出邀请。",
-    "location": "欧式典雅卧室，壁炉中木柴哔剥燃烧，双层玻璃窗外雪花纷飞",
+    "action": "跪坐在厚实的米白羊毛地毯上，双手捧着温热茶杯，视线柔和地望向壁炉火光",
+    "location": "壁炉木柴燃烧且窗外雪花纷飞的欧式典雅卧室",
     "timeOfDay": "冬夜初雪围炉时",
-    "lighting": "壁炉跃动的金红炭火与暖白顶灯交融，室内满溢着驱散严冬的烘暖橙光",
-    "camera": "front view, high angle, medium shot",
-    "mood": "极致包容的年上姐姐温暖，安心、绵软而充满深切依恋",
+    "lighting": "壁炉橘红火光温暖映亮地毯与雕花护板，双层玻璃窗外深蓝飘雪形成鲜明冷暖对比",
+    "camera": "略俯角斜向广角构图，借地毯纹理与炉边柴架营造包裹感极强的冬夜室内氛围",
+    "mood": "柔和、温暖、充满安全感与包容力的冬夜围炉感",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "欧式典雅卧室，壁炉中木柴哔剥燃烧，双层玻璃窗外雪花纷飞。跪坐在软绵绵的羊毛地毯上，双手温柔地拍了拍身旁的空位，金褐大波浪卷发垂落胸前，眼眸盈满宠溺的母性柔光，浅浅微笑着发出邀请。 她微微抬眸轻语——“今天在学校也很努力了呢~来，小政近，把头靠在玛夏姐姐的怀里，好好休息一下吧。”",
+    "description": "冬夜初雪悄然飘落窗外，欧式卧室内壁炉木柴轻响，她跪坐在厚软羊毛地毯上，双手轻覆温热瓷杯，垂眸望向跳动的炉火。",
     "outfitId": "white_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,27 +40,41 @@
       "front_view"
     ],
     "promptTokens": [
-      "kneeling",
-      "rug",
-      "gentle smile",
-      "looking at viewer",
-      "fireplace",
-      "firelight",
-      "window",
-      "snowing",
-      "candlelight",
-      "bedroom",
-      "warm lighting",
-      "night",
-      "front view",
-      "medium shot"
+      "kneeling on rug",
+      "looking to the side",
+      "off-camera gaze",
+      "cream wool rug",
+      "stone fireplace",
+      "crackling flames",
+      "ceramic mug",
+      "birch log basket",
+      "brass fireplace tools",
+      "soft blanket",
+      "open paperback book",
+      "knitted coaster",
+      "cinnamon stick",
+      "double-paned window",
+      "falling winter snow",
+      "upholstered bed",
+      "wainscot paneling",
+      "orange hearth glow",
+      "icy blue snowlight",
+      "rising ember sparks",
+      "cozy winter bedroom",
+      "european interior",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "warm atmosphere",
+      "photo background"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Kneeling comfortably on a plush white sheepskin rug before a crackling stone fireplace on a snowy winter night, Masha wears a flowing mist-blue double-layered chiffon nightgown with a deep ruffled V-neckline. Gently patting the soft rug beside her with an affectionate, warmly welcoming smile, she gazes up toward the viewer as golden firelight fills the cozy bedroom against snowflakes drifting past the dark window.",
-    "animaCaption": "Kneeling on the white sheepskin rug before the crackling fireplace in her mist-blue ruffled chiffon nightgown, Masha gently pats the space beside her with a warm, inviting smile. Golden firelight glows across the room while snow drifts outside the dark window.",
+    "promptProse": "She kneels comfortably on a thick cream wool rug before the hearth, cradling a warm ceramic mug gently while gazing sideways into the crackling fireplace flames. A carved stone mantelpiece anchors the foreground edge beside a woven basket of split birch logs and a brass poker set gleaming in the firelight. A soft blanket sits loosely folded beside her knees, next to an open paperback novel and a small knitted coaster holding a cinnamon stick. To the left double-paned arched windows frame gently falling winter snow, on the right a tufted upholstered bed sits in warm dimness, and classic wainscot paneling lines the background wall. Rich orange hearth light contrasts warmly with frosty blue snowlight outside as glowing embers drift upward, captured in a slightly elevated candid wide shot with soft depth of field.",
+    "animaCaption": "She kneels on a plush cream wool rug beside the hearth, holding a warm ceramic mug while gazing softly into the fireplace flames. A carved stone mantel stands nearby with a woven basket of birch logs and a brass fireplace tool set. A folded soft blanket, an open paperback novel, and a knitted coaster rest casually near the rug corner. Double-paned windows reveal falling snow on the left, a shadowed upholstered bed fills the right, and paneled walls span the background. Warm amber firelight meets icy blue winter night as embers flicker upward, captured in a slightly elevated candid wide shot.",
     "nsfwTokens": [
       "blue nightgown",
       "chiffon",
@@ -72,6 +86,41 @@
       "long dress"
     ],
     "nsfwProse": "She wears a soft mist-blue double-layered chiffon nightgown with a deep-V ruffled neckline, empire waist, and flowing floor-length hem showing her bare shoulders and cleavage.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a carved stone fireplace filled with warm flickering flames",
+        "bbox": [
+          0.26,
+          0.04,
+          0.78,
+          0.3
+        ]
+      },
+      {
+        "caption": "a woven basket holding split birch logs and brass tools",
+        "bbox": [
+          0.62,
+          0.68,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "a double-paned window showing falling winter snow against a blue night",
+        "bbox": [
+          0.06,
+          0.68,
+          0.44,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "maomao_sfw_b9_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1708,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:42:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "maomao_sfw_b9_04",
-    "title": "猫猫 · 后宫药房的草木花嫁",
+    "title": "猫猫 · 后宫药房的草木花束检验",
     "category": "圣洁花嫁",
     "characterId": "maomao",
     "outfitId": "sfw_bridal",
-    "description": "猫猫穿着带草木刺绣的淡绿色婚服坐在药草温室，头纱被她别在发髻后，捧花里混着能闻出药性的花叶；她先凑近确认无毒，随后抬眼向镜头露出难得坦率的好奇。",
+    "description": "午后的宫廷药草温室清香扑鼻，阳光透过雕花木格窗洒满摆满陶罐与干草的木桌。她坐在矮木凳上，低头逐朵仔细端详手中的草木捧花，神情专注又带着一丝挑剔。",
     "location": "imperial palace medicinal greenhouse",
-    "action": "温室里逐朵确认捧花无毒，最后抬眼向镜头露出坦率好奇",
+    "action": "坐在药草温室矮木凳上，指尖轻拨花瓣与草叶，低头逐朵端详手中的草木捧花。",
     "timeOfDay": "午后",
-    "lighting": "warm filtered light through leaves and glass",
-    "camera": "three-quarter cowboy shot inside sunlit glass botanical greenhouse with leaf shadows",
-    "mood": "药师也会认真准备一场花嫁",
+    "lighting": "warm honeyed afternoon sunlight diffused through translucent paper lattice windows, gentle earthy green shadows inside",
+    "camera": "slightly elevated three-quarter wide shot across the drying herb worktable, natural depth of field，宽画幅",
+    "mood": "curious, analytical, serene botanical afternoon",
     "sceneTags": [
       "wedding_dress",
       "bridal_veil",
@@ -29,27 +29,39 @@
       "curious_smile",
       "botanical_light"
     ],
-    "promptProse": "Framed in a three-quarter cowboy shot inside a sunlit palace medicinal greenhouse, Maomao sits with her veil pinned neatly behind her bun, cradling a bouquet of fragrant herbs and blossoms near her chest as she looks up toward the viewer with frank, bright curiosity. Warm afternoon sunlight filters through glass panes and foliage, casting delicate leaf shadows.",
+    "promptProse": "She sits on a low cedar stool beside a broad herbal worktable, cradling a hand-tied bouquet of medicinal blossoms and herbs while looking down to inspect each delicate petal with keen focus. Crowding the surface are a carved stone mortar and pestle, two stoppered celadon jars, and an open botanical scroll weighted by a smooth pebble. Apothecary clutter dots the planks, including crushed flower stems, a brass measuring scoop dusted with pale pollen, and loose hemp twine curling off a wooden spool. To the left translucent wooden lattice screens glow with warm sunlight, to the right tiered cedar racks overflow with hanging dried mugwort and chrysanthemum, and potted camellia shrubs recede into the greenhouse background. Soft golden sunbeams highlight drifting pollen against cool sage shadows as leaves sway lightly in a slightly elevated wide shot.",
     "promptTokens": [
-      "botanical greenhouse",
-      "glass roof",
-      "medicinal plants",
-      "sitting",
-      "holding bouquet",
-      "herb bouquet",
-      "looking up",
-      "looking at viewer",
-      "curious honest smile",
-      "leaf shadows",
-      "afternoon",
-      "warm filtered sunlight",
-      "soft botanical glow",
-      "cowboy shot",
+      "sitting on wooden stool",
+      "inspecting bouquet",
+      "looking down",
+      "off-camera gaze",
+      "medicinal herb bouquet",
+      "cedar worktable",
+      "stone mortar and pestle",
+      "celadon jars",
+      "botanical scroll",
+      "smooth paperweight",
+      "crushed stems",
+      "brass measuring scoop",
+      "hemp twine spool",
+      "dried herb bundles",
+      "hanging mugwort",
+      "chrysanthemum flowers",
+      "potted camellia shrubs",
+      "wooden lattice windows",
+      "paper screen glow",
+      "floating pollen",
+      "earthy wood grain",
+      "warm afternoon light",
+      "cool sage shadows",
+      "botanical atmosphere",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "shallow depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -59,6 +71,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "In a three-quarter cowboy shot inside a sunlit glass greenhouse, she sits holding a herbal bouquet with her veil pinned behind her bun, looking up curiously at the viewer in warm leaf-filtered light."
+    "animaCaption": "She sits on a low cedar stool beside an herbal worktable, cradling a tied bouquet of medicinal blossoms and leaves while looking down intently to inspect each stem. A stone mortar and pestle, celadon apothecary jars, and an open botanical scroll lie before her. Crushed flower stems, a dusty brass scoop, and loose hemp twine clutter the table edge. Warm lattice screens shine on the left, racks of hanging dried herbs line the right, and potted shrubs fill the calm greenhouse background. Honeyed afternoon sunbeams catch floating pollen specks in a slightly elevated wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "herbal worktable with stone mortar, celadon jars, and scroll",
+        "bbox": [
+          0.56,
+          0.5,
+          0.94,
+          0.92
+        ]
+      },
+      {
+        "caption": "translucent wooden lattice window glowing with afternoon sun",
+        "bbox": [
+          0.06,
+          0.02,
+          0.66,
+          0.24
+        ]
+      },
+      {
+        "caption": "tiered cedar drying racks filled with hanging herbal bundles",
+        "bbox": [
+          0.06,
+          0.72,
+          0.68,
+          0.98
+        ]
+      }
+    ]
   }
 }

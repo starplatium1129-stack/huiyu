@@ -1,50 +1,95 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_cafe_apron_morning_baking",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2648,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "sumizome_nozomi_cafe_apron_morning_baking",
     "characterId": "sumizome_nozomi",
     "outfitId": "stella_yellow",
-    "title": "墨染希 · 晨光烘焙坊的围裙甜点",
+    "title": "墨染希 · 晨光烘焙坊摆盘出炉甜点",
     "category": "私享时刻",
-    "description": "晨光柔和的咖啡馆操作间内飘溢着刚出炉烤饼的奶油香气。希系着浅黄色围裙，袖口挽至臂弯，露出如白玉般细腻的小臂。她捧着刚出炉的精美点心转过身，黑瞳中盛满了晨曦暖意与毫无保留的宠溺微笑，脸颊上还可爱地带着一小抹面粉。",
-    "recommendedSize": "832x1216",
-    "location": "bright cozy bakery preparation kitchen with warm wooden counters",
-    "action": "她捧着刚出炉的精美点心转过身，黑瞳中盛满了晨曦暖意与毫无保留的宠溺微笑",
+    "description": "清晨阳光洒进温馨烘焙坊，她俯身倚在木质备餐台前，专注地用烘焙夹把刚出炉的金黄点心摆上木托盘。",
+    "recommendedSize": "1536x960",
+    "location": "晨光通透、摆满木质工作台的温馨烘焙坊后厨",
+    "action": "俯身倚在烘焙木台前，低头用金属夹将刚出炉的金黄点心逐一夹至木托盘",
     "timeOfDay": "morning",
-    "lighting": "warm cheerful morning sunlight flooding through kitchen glass",
-    "camera": "cowboy_shot",
-    "mood": "温存与神圣",
-    "promptProse": "Standing in a sunlit bakery kitchen, Nozomi holds a tray of fresh golden pastries with an apron tied over a simple top. A touch of white flour dots her blushing cheek as she offers a warm, affectionate smile.",
+    "lighting": "柔和清晨斜射窗光勾勒出面粉微尘与点心酥皮的温暖金边",
+    "camera": "略高机位四分之三广角抓拍，浅景深凸显前台糕点与操作手势",
+    "mood": "温暖治愈、充满日常烟火气",
+    "promptProse": "She leans forward over a warm wooden bakery counter, looking down in quiet focus as she uses steel pastry tongs to arrange freshly baked golden pastries onto a wooden serving tray. A dark wire cooling rack covered in flaky croissants and a small ceramic bowl of powdered sugar sit directly in front of the tray. Fine flour dusts the tabletop, crumpled parchment baking liners stack beside a wooden rolling pin, and a folded linen cloth rests near her feet against the lower cabinet. Sunlit prep shelves lined with glass flour jars rise to the left, while a wide multi-pane kitchen window opens onto the bright morning street on the right. Crisp morning sunlight cuts through warm shadowed wood tones as drifting flour motes shimmer in a slightly elevated three-quarter candid wide shot with natural depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "black hair",
-      "long hair",
-      "red eyes",
-      "apron",
-      "bare arms",
-      "pastries",
-      "tray",
-      "kitchen",
-      "bakery",
-      "morning light",
-      "sunbeam",
-      "blush",
-      "sweet smile",
-      "looking at viewer",
-      "cowboy shot"
+      "bakery kitchen",
+      "wooden counter",
+      "leaning forward",
+      "looking down",
+      "pastry tongs",
+      "fresh golden pastries",
+      "wooden serving tray",
+      "wire cooling rack",
+      "croissants",
+      "powdered sugar bowl",
+      "flour dust",
+      "parchment paper",
+      "wooden rolling pin",
+      "linen cloth",
+      "glass flour jars",
+      "kitchen shelves",
+      "multi-pane window",
+      "morning sunlight",
+      "floating dust motes",
+      "warm wood tones",
+      "cozy interior",
+      "soft shadows",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "natural lighting",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Nozomi in an apron holding fresh pastries in a sunny bakery kitchen, smiling with a flour smudge.",
+    "animaCaption": "She leans over a wooden bakery counter, gazing down as she places fresh golden pastries onto a wooden tray with steel tongs. A wire cooling rack of croissants and a ceramic dish of powdered sugar occupy the foreground worktop. Dusted flour, crinkled parchment liners, a wooden rolling pin, and a linen cloth resting on the edge clutter the counter naturally. Storage shelves packed with glass jars fill the left side, while bright morning windows frame the right wall. Warm golden window light meets soft interior shadows as tiny flour motes float through an elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.12,
+      0.36,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wire cooling rack holding freshly baked golden croissants on wooden counter",
+        "bbox": [
+          0.58,
+          0.12,
+          0.84,
+          0.34
+        ]
+      },
+      {
+        "caption": "wooden rolling pin beside dusted flour and crinkled parchment baking liners",
+        "bbox": [
+          0.62,
+          0.68,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "wooden prep shelves stocked with glass jars of flour and baking supplies",
+        "bbox": [
+          0.1,
+          0.03,
+          0.56,
+          0.28
+        ]
+      }
+    ]
   }
 }

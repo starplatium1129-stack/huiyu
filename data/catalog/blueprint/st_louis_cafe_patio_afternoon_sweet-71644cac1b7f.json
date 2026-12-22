@@ -1,61 +1,96 @@
 {
   "kind": "blueprint",
   "id": "st_louis_cafe_patio_afternoon_sweet",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2162,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-08T12:45:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "st_louis_cafe_patio_afternoon_sweet",
     "characterId": "st_louis_azur",
     "outfitId": "cozy_casual_knit_trench",
-    "title": "圣路易斯 · 街角咖啡馆的甜点投喂",
+    "title": "圣路易斯 · 街角咖啡馆的草莓蛋糕时光",
     "category": "日常约会",
-    "description": "梧桐树荫下的欧式街角露天咖啡馆，微风徐徐。圣路易斯优雅地撑着下巴，用小银叉叉起一小块草莓蛋糕轻送到你唇边，歪着头带着调皮的笑意注视着你。",
-    "recommendedSize": "832x1216",
+    "description": "绿荫斑驳的街角露天咖啡馆里，微风拂过白色的遮阳伞与花箱。她坐在藤编圆桌旁单手托腮，低头用小银叉轻舀瓷盘里的草莓蛋糕，嘴角带着松弛笑意。",
+    "recommendedSize": "1536x960",
     "location": "chic Parisian-style sidewalk cafe in the afternoon",
-    "action": "优雅地撑着下巴，用小银叉叉起一小块草莓蛋糕轻送到你唇边，歪着头带着调皮的笑意注视着你",
+    "action": "坐在绿荫街角咖啡桌前单手托腮，用小银叉轻舀草莓蛋糕低头微笑",
     "timeOfDay": "afternoon",
-    "lighting": "pleasant dappled afternoon sunlight filtered through leafy trees",
-    "camera": "alluring eye-level POV cowboy shot across sunlit European sidewalk cafe table",
-    "mood": "温存与俏皮",
-    "promptProse": "Framed in a charming eye-level POV cowboy shot across a chic European sidewalk cafe table shaded by leafy trees in the afternoon, St. Louis sits resting her chin gracefully on one hand while extending a bite of strawberry shortcake on a silver fork toward the viewer, tilting her head with a playful, fond smile. Warm dappled sunlight dances across the table.",
+    "lighting": "dappled golden afternoon sunlight filtering through plane tree leaves",
+    "camera": "slightly elevated three-quarter view, candid wide shot, soft bokeh，宽画幅",
+    "mood": "sweet, leisurely, sunlit",
+    "promptProse": "She sits at a round marble bistro table resting her chin on one hand while smiling down and gently lifting a bite of strawberry cake with a small silver fork. A scalloped ceramic plate holds the layered cake beside a fluted iced coffee glass and a brass sugar bowl. Realistic table details include a crumpled paper napkin, a tiny brass teaspoon, a folded cafe menu card, and condensation rings pooling on the cool stone tabletop. Wrought-iron chairs and terracotta planters filled with geraniums occupy the left side, while sunlit cobblestone pavement and a blurred tree-lined street stretch across the right background. Dappled afternoon sun contrasts with cool canopy shade as stray leaves sway gently in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "parisian sidewalk cafe",
-      "round cafe table",
-      "leafy plane trees",
-      "sitting",
-      "chin resting on hand",
+      "sitting at bistro table",
+      "chin in hand",
       "holding silver fork",
-      "strawberry cake bite",
-      "offering food toward viewer",
-      "tilting head",
-      "looking at viewer",
-      "teasing fond smile",
-      "afternoon",
-      "dappled afternoon sunlight",
-      "warm patio shadows",
-      "cowboy shot",
-      "eye level",
-      "depth of field"
+      "looking down",
+      "gentle smile",
+      "off-camera gaze",
+      "marble tabletop",
+      "strawberry cake",
+      "ceramic plate",
+      "iced coffee glass",
+      "brass sugar bowl",
+      "paper napkin",
+      "cafe menu card",
+      "condensation rings",
+      "wrought-iron chair",
+      "terracotta planter",
+      "red geraniums",
+      "sidewalk cafe",
+      "cobblestone pavement",
+      "plane tree shade",
+      "dappled sunlight",
+      "soft bokeh",
+      "swaying leaves",
+      "warm afternoon light",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "photo background",
+      "outdoor seating"
     ],
     "negativeTokens": [],
-    "animaCaption": "In an eye-level POV cowboy shot at a sunlit sidewalk cafe table, she sits resting her chin on one hand and offering a bite of strawberry cake on a fork with a playful fond smile in dappled afternoon light.",
+    "animaCaption": "She sits at a round marble cafe table, chin resting in one hand as she looks down with a soft smile, lifting strawberry cake on a silver fork. A scalloped plate, fluted iced coffee glass, and brass sugar bowl crowd the center. Condensation rings, a folded paper napkin, a small spoon, and a printed menu add casual realism. Wrought-iron seating and geranium planters frame the left, with cobblestone pavement and a shaded street stretching behind on the right. Dappled leaf shadows play across bright stone as breezy sunlight glows in a candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "sceneTags": [
-      "sidewalk_cafe",
-      "cafe_table",
-      "sitting",
-      "strawberry_cake",
-      "holding_fork",
-      "offering_food",
-      "teasing_smile",
-      "dappled_sunlight",
-      "afternoon",
-      "cowboy_shot"
+    "mossCharacterBox": [
+      0.15,
+      0.24,
+      0.9,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "round marble bistro table with strawberry cake and iced coffee",
+        "bbox": [
+          0.56,
+          0.52,
+          0.96,
+          0.88
+        ]
+      },
+      {
+        "caption": "terracotta planters with red geraniums beside wrought-iron chairs",
+        "bbox": [
+          0.46,
+          0.02,
+          0.92,
+          0.23
+        ]
+      },
+      {
+        "caption": "sunlit cobblestone street and tree canopy in background",
+        "bbox": [
+          0.05,
+          0.6,
+          0.54,
+          0.99
+        ]
+      }
     ]
   }
 }

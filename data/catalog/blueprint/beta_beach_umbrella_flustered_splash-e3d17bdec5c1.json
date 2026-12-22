@@ -1,42 +1,95 @@
 {
   "kind": "blueprint",
   "id": "beta_beach_umbrella_flustered_splash",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2510,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "beta_beach_umbrella_flustered_splash",
     "characterId": "beta_shadow",
     "outfitId": "waterfront_bikini",
-    "title": "贝塔 · 浅滩波光间的羞怯相邀",
+    "title": "贝塔 · 浅滩波光间的夏日海韵",
     "category": "夏日清凉",
-    "description": "阳光明媚的海滨白沙滩上，浪花漫过脚背。贝塔双手轻按在粉白荷叶边泳装前，双颊飞起微红的羞涩，回眸看向走来的暗影大人，既期待被注视又手足无措。",
-    "recommendedSize": "832x1216",
+    "description": "阳光明媚的热带白沙滩上，她坐在退潮礁石与浅滩边缘轻拨微凉海水，发梢沾着细碎水珠，侧头望向波光粼粼的海面。",
+    "recommendedSize": "1536x960",
     "location": "sun-drenched tropical white sand beach with turquoise waves lapping the shore",
-    "action": "双手轻按在粉白荷叶边泳装前，双颊飞起微红的羞涩，回眸看向走来的暗影大人",
+    "action": "坐在退潮礁石与浅滩边缘轻拨海水，侧头望向阳光海面",
     "timeOfDay": "morning",
-    "lighting": "bright clear morning sunlight casting brilliant azure reflections across gentle sea waves",
-    "camera": "full_body",
-    "mood": "温存与俏皮",
-    "promptProse": "Beta stands in turquoise shallow sea waves on a white sandy beach, blushing shyly with hands near her chest as ocean foam splashes around her ankles.",
+    "lighting": "bright morning tropical sun, crisp shimmering sea reflections, cool pale umbrella shade",
+    "camera": "low slightly elevated three-quarter view, candid wide shot, depth of field",
+    "mood": "bright, lively, playful seaside morning",
+    "promptProse": "She perches on a smooth flat tidepool rock along the glistening shallows, trailing her fingertips across the clear water while turning her head sideways toward the sparkling morning horizon. Lacy white foam arcs past smooth volcanic pebbles beside a pastel wooden beach umbrella staked firmly into the wet sand behind her. Small seaside items sit grouped on a nearby boulder, including a clear mineral water bottle, two iridescent seashells, and a folded linen cloth. Rolling turquoise surf sweeps inward from the left while swaying coconut palms and sunlit dunes sweep around the curved right bay. Crisp morning sun ignites dazzling water sparkles against cooler shadowed rock hollows as fine spray flickers up, framed from a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "beach",
-      "ocean",
-      "waves",
-      "sea foam",
-      "sand",
-      "blushing",
-      "flustered",
-      "looking at viewer",
-      "sunlight",
-      "full body"
+      "photo background",
+      "tropical white sand beach",
+      "sunny morning",
+      "sitting on coastal rock",
+      "brushing seawater",
+      "looking sideways",
+      "looking at ocean",
+      "tidepool rock",
+      "turquoise shallow waves",
+      "lacy white foam",
+      "wet beach pebbles",
+      "pastel beach umbrella",
+      "mineral water bottle",
+      "iridescent seashells",
+      "folded linen cloth",
+      "smooth boulder",
+      "coconut palm trees",
+      "curved sunlit bay",
+      "distant dunes",
+      "splashing water droplets",
+      "bright morning sunlight",
+      "specular sea sparkle",
+      "cool rock shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "lively summer mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Beta blushing in shallow coastal waves in her ruffled pink bikini.",
+    "animaCaption": "She sits on a smooth flat rock along the shallow tideline, brushing her fingertips through clear seawater while gazing sideways at the sparkling sea. Delicate white foam washes over rounded pebbles near a pastel beach umbrella planted in damp sand. A clear water bottle, iridescent shells, and a folded linen cloth rest on a nearby boulder. Turquoise surf sweeps across the left foreground while swaying coconut palms line the sunny right cove. Bright morning glare plays against cool rock shadows as tiny splashes sparkle aloft, captured in a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "pastel beach umbrella staked into damp white sand",
+        "bbox": [
+          0.06,
+          0.7,
+          0.52,
+          0.96
+        ]
+      },
+      {
+        "caption": "boulder holding clear water bottle and folded linen cloth",
+        "bbox": [
+          0.64,
+          0.68,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "turquoise waves foaming past rounded coastal pebbles",
+        "bbox": [
+          0.46,
+          0.02,
+          0.9,
+          0.28
+        ]
+      }
+    ]
   }
 }

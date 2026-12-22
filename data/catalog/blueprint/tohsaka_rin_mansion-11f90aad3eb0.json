@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_mansion",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 147,
   "createdAt": null,
-  "updatedAt": "2026-11-08T16:14:52.666436200+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "tohsaka_rin_mansion",
-    "title": "远坂凛 · 远坂邸工坊的红宝石法阵",
+    "title": "远坂凛 · 工坊法阵前的红宝石",
     "category": "魔术日常",
     "characterId": "tohsaka_rin",
-    "description": "远坂家地下魔术工坊里，悬浮的红宝石在繁复的召唤法阵上空散发出灼热红芒。凛双手抱臂端立于魔术阵前，高傲又自信地扬起下巴——「远坂家的魔术可是毫无破绽的完美主义。既然你成为了我的协力者，就做好拼上性命跟上我步伐的觉悟吧！」",
+    "description": "深夜的远坂邸地下魔术工坊静谧深沉，她斜倚在雕花石柱旁的木桌边，双手环胸，目光锐利而专注地落在悬浮于法阵上方的红宝石上。",
     "location": "远坂邸地下神秘魔术工坊",
-    "action": "双臂交叠站在工坊法阵前，红宝石独立悬浮于法阵上方，神态高傲自信",
+    "action": "斜倚在石案旁双臂交叠，凝视前方悬浮于发光法阵上方的红宝石",
     "timeOfDay": "深夜",
-    "lighting": "召唤法阵与悬浮红宝石散发的红光，伴随工坊桌案烛光与壁灯",
-    "camera": "medium shot, eye level, 中景平视，人物、悬浮红宝石与地面法阵同框",
-    "mood": "高傲自信",
+    "lighting": "法阵与红宝石散发出的炽烈深红辉光与工坊四周烛火摇曳呼应",
+    "camera": "略微抬高的四分之三角度广角构图，古董书柜与石柱层次分明",
+    "mood": "高傲、神秘、魔力涌动",
     "sceneTags": [
       "standing",
       "arms_crossed",
@@ -33,32 +33,81 @@
       "medium_shot",
       "eye_level"
     ],
-    "promptProse": "Rin folds her arms before the glowing magic circle, chin raised with confident poise toward the viewer. An independently floating ruby casts deep crimson light across ancient open manuscripts and the wooden workshop shelves.",
+    "promptProse": "She leans poised against the edge of a carved dark oak worktable with arms folded loosely, looking down to the side at a faceted crimson jewel hovering silently above an etched chalk circle. Brass astrolabe rings stand near tall iron candelabras dripping pale wax and open leather grimoires pinned open by bronze weights. Scattered dried herbs, loose crystal shards, and curled parchment scrolls crowd the stone floor margin. Arched mahogany bookshelves line the left recess while cold masonry pillars and flickering wall sconces vanish into the right cavern shadow. Rich ruby magic radiance collides with warm trembling candle flames in a slightly elevated three-quarter candid wide shot with crisp depth of field.",
     "promptTokens": [
-      "standing",
-      "arms crossed",
+      "1girl",
+      "leaning on table",
+      "looking to the side",
+      "folded arms",
+      "floating jewel",
+      "ruby gem",
       "magic circle",
-      "floating",
-      "gem",
-      "ruby",
-      "workshop",
-      "smirk",
+      "chalk runes",
+      "magic workshop",
+      "oak worktable",
+      "astrolabe",
+      "iron candelabra",
+      "melting wax",
+      "leather grimoire",
+      "dried herbs",
+      "crystal shards",
+      "parchment scrolls",
+      "mahogany bookshelves",
+      "stone pillars",
+      "wall sconces",
       "candlelight",
-      "lamp",
-      "bookshelf",
-      "sparkle",
-      "medium shot",
-      "eye level"
+      "crimson glow",
+      "deep shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "fantasy gothic"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "red_turtleneck",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "The ruby floats above the glowing magic circle, separate from her folded arms, casting crimson light across the open manuscripts in the workshop.",
+    "animaCaption": "She leans against a carved oak worktable with folded arms, looking aside at a crimson jewel floating above an etched chalk circle. Brass astrolabe rings, iron candelabras, and weighted grimoires sit close by. Dried herbs, crystal shards, and curled scrolls dot the stone margin. Mahogany shelves line the left wall, while masonry pillars and sconces fade into shadow on the right. Ruby glow meets flickering candle flames in a slightly elevated three-quarter candid wide shot.",
     "adult": false,
     "sampleRating": "All",
-    "animaStyleHint": ""
+    "animaStyleHint": "",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a faceted crimson jewel floating above an etched chalk magic circle",
+        "bbox": [
+          0.44,
+          0.44,
+          0.72,
+          0.64
+        ]
+      },
+      {
+        "caption": "tall iron candelabras dripping wax beside brass astrolabe rings",
+        "bbox": [
+          0.18,
+          0.68,
+          0.72,
+          0.9
+        ]
+      },
+      {
+        "caption": "arched mahogany bookshelves packed with dark leather grimoires",
+        "bbox": [
+          0.08,
+          0.02,
+          0.82,
+          0.28
+        ]
+      }
+    ]
   }
 }

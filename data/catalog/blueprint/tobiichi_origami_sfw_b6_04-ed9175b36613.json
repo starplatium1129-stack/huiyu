@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_sfw_b6_04",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 93,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "tobiichi_origami_sfw_b6_04",
     "title": "鸢一折纸 · 白色花园的精确誓约",
     "category": "圣洁花嫁",
     "characterId": "tobiichi_origami",
     "outfitId": "sfw_bridal",
-    "description": "折纸换下作战装备，穿着线条利落的白色婚纱站在整齐的玫瑰拱门下；她先精准调整头纱角度，再把一朵白玫瑰别到胸前，冰蓝色眼神在看向镜头时罕见地显出柔软。",
-    "location": "quiet memorial rose garden",
-    "action": "玫瑰拱门下调整头纱并别上白玫瑰，转向镜头时露出罕见柔软微笑",
+    "description": "黄昏清冷光线中的纪念玫瑰花园拱门下，她坐在白石长凳上细致修剪最后一朵带露白玫瑰。",
+    "location": "黄昏时分安静幽美的白色玫瑰纪念花园拱门下",
+    "action": "坐在玫瑰拱门下白石长凳上，低头用花艺剪仔细修剪手中最后一朵白玫瑰枝叶",
     "timeOfDay": "黄昏",
-    "lighting": "cool morning light with silver dew highlights",
-    "camera": "cowboy shot",
-    "mood": "克制表情里的温柔誓约",
+    "lighting": "清冷银蓝黄昏微光与远端微弱暖色余晖交错，花瓣露珠泛起清亮反光",
+    "camera": "略高机位四分之三广角抓拍，将攀援白玫瑰拱门与石子小径展开",
+    "mood": "冷静肃穆、纯净克制",
     "sceneTags": [
       "wedding_dress",
       "short_veil",
@@ -29,26 +29,38 @@
       "small_smile",
       "morning_light"
     ],
-    "promptProse": "Origami pins the last white rose to her gown and gives a small smile beneath the garden arch in cool morning light, silver dew highlights around her.",
+    "promptProse": "She sits upright on a carved white stone bench beneath a quiet memorial rose garden arch, looking down calmly as she trims the stem of a single dew-covered white rose with small silver floral shears. A neat bundle of freshly cut white roses wrapped in pale kraft paper rests beside her alongside a woven shallow basket holding spare twine. Snipped green leaves and a few stray ivory petals scatter across the smooth bench seat, fine moisture beads on the wrought-iron arch overhead, and neat gravel crunches lightly near her feet. Climbing white rose vines shroud the tall arched trellis to the left, while clipped boxwood hedges and a quiet misty gravel walkway extend away on the right. Cool silver-blue twilight light contrasts faintly against soft amber horizon glow as evening mist drifts in an elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "standing",
-      "rose garden",
-      "flower arch",
-      "white rose",
-      "pinning flower",
-      "gentle smile",
-      "looking at viewer",
-      "dew",
-      "outdoors",
-      "morning",
-      "morning light",
-      "cool lighting",
-      "soft sunlight",
-      "cowboy shot",
-      "eye level"
+      "white rose garden",
+      "memorial garden",
+      "wrought-iron arch",
+      "white stone bench",
+      "sitting on bench",
+      "looking down",
+      "white roses",
+      "silver dew drops",
+      "floral shears",
+      "kraft paper wrap",
+      "woven basket",
+      "twine",
+      "snipped leaves",
+      "scattered petals",
+      "gravel walkway",
+      "boxwood hedges",
+      "climbing vines",
+      "evening mist",
+      "cool twilight",
+      "faint amber dusk",
+      "serene solemn mood",
+      "minimalist composition",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "natural light",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -58,6 +70,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "Beneath a quiet rose-covered arch, she pins a single white rose to her satin gown and turns toward you with a rare, soft smile. Cool morning light glints off silver dew on the petals and veil."
+    "animaCaption": "She sits on a white stone bench under a rose arch, looking down while trimming a dew-beaded white rose with silver shears. A wrapped bundle of white roses and a shallow woven basket with twine rest beside her on the stone seat. Snipped green leaves, loose ivory petals, and fine gravel beneath her feet add subtle realism to the quiet spot. Climbing rose vines frame the tall iron arch to the left, while trimmed hedges and a misty gravel path stretch to the right. Cool twilight light meets faint dusk glow as dew sparkles softly in an elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.13,
+      0.35,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "bundle of freshly cut white roses wrapped in pale kraft paper on stone bench",
+        "bbox": [
+          0.56,
+          0.14,
+          0.78,
+          0.35
+        ]
+      },
+      {
+        "caption": "shallow woven basket containing spare twine and small gardening clip",
+        "bbox": [
+          0.58,
+          0.64,
+          0.8,
+          0.84
+        ]
+      },
+      {
+        "caption": "tall wrought-iron trellis arch overgrown with climbing white roses and dew",
+        "bbox": [
+          0.06,
+          0.02,
+          0.76,
+          0.32
+        ]
+      }
+    ]
   }
 }

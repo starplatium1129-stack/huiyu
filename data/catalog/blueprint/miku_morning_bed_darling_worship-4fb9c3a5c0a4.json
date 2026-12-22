@@ -1,51 +1,97 @@
 {
   "kind": "blueprint",
   "id": "miku_morning_bed_darling_worship",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2219,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "miku_morning_bed_darling_worship",
     "characterId": "izayoi_miku",
     "outfitId": "sheer_lavender_nightgown",
-    "title": "诱宵美九 · 晨曦真丝床榻的歌姬浅笑",
+    "title": "晨曦寝室的浅紫床榻",
     "category": "私密温存",
-    "description": "清晨的第一缕微金晨光洒在真丝大床上，泛着淡紫色的温润光泽。美九趴在柔软的丝绒被褥间，薄透的薰衣草色真丝睡裙勾勒出极其惹火的曲线。她两手托着精致小巧的下巴，小腿在身后轻快地前后晃动，银紫色的眼眸盈满了甜蜜与依赖，用只对你一人倾诉的娇柔歌声呼唤着你的名字。",
-    "recommendedSize": "832x1216",
-    "location": "sunlit penthouse master bed with lavender silk sheets",
-    "action": "她两手托着精致小巧的下巴，小腿在身后轻快地前后晃动，银紫色的眼眸盈满了甜蜜与依赖",
+    "description": "明媚晨光洒满高层顶层卧室，浅紫被褥柔和如云，她俯卧在叠层软枕上双手轻托下颌，微偏头望向落地窗边轻晃的纱帘。",
+    "recommendedSize": "1536x960",
+    "location": "阳光充沛且铺着淡紫床品的顶层主卧",
+    "action": "俯卧在松软的淡紫被褥间，双手轻托下颌，柔和目光望向窗边摇曳的薄纱与花瓶",
     "timeOfDay": "morning",
-    "lighting": "pure morning sunbeams illuminating sheer lavender silk and silver hair",
-    "camera": "medium_shot",
-    "mood": "温存与俏皮",
-    "promptProse": "Lying playfully on her stomach on a lavish silk bed, Miku rests her chin in her hands in a sheer lavender nightgown. Her silver-purple hair shimmers in morning sunbeams as her feet kick gently in the air with pure love.",
+    "lighting": "通透温暖的晨光铺满浅紫被面与浅木地板，空气中浮现轻盈明亮的高调层次",
+    "camera": "略高斜角广角取景，以软枕起伏和前景玻璃花瓶烘托轻快甜美的晨间质感",
+    "mood": "明快、温柔、满溢着甜美晨光的舒展气息",
+    "promptProse": "She lounges comfortably on her front across lavender bedding and plush pillows, resting her chin lightly in her hands as she gazes sideways toward sunlit sheer curtains. A white lacquered nightstand sits beside the bed holding a crystal bud vase with fresh lilac stems, a porcelain teacup, and a delicate rose-gold desk clock. A folded linen cloth rests near the edge alongside an open sheet-music notebook and a silver bookmark gleaming softly in the sun. Floor-to-ceiling windows flood the left wall with morning sky light, on the right a sleek vanity mirror catches bright room reflections, and pale tufted headboard panels anchor the background. Airy golden daylight contrasts gently with soft lavender shadows as sheer curtains billow in a breeze, captured in a slightly elevated three-quarter wide shot with luminous depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "silver hair",
-      "long hair",
-      "nightgown",
-      "sheer clothing",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "lying on bed",
-      "bare feet",
-      "bedroom",
-      "morning light",
-      "sunbeam",
-      "blush",
-      "loving smile",
-      "looking at viewer",
-      "medium shot"
+      "lounging on bed",
+      "chin in hands",
+      "looking to the side",
+      "off-camera gaze",
+      "lavender bedding",
+      "plush pillows",
+      "soft blanket",
+      "white nightstand",
+      "crystal bud vase",
+      "lilac flowers",
+      "porcelain teacup",
+      "rose-gold clock",
+      "folded linen cloth",
+      "sheet-music notebook",
+      "silver bookmark",
+      "floor-to-ceiling window",
+      "sheer curtains",
+      "vanity mirror",
+      "tufted headboard",
+      "golden morning light",
+      "lavender shadows",
+      "billowing fabric motion",
+      "sunlit penthouse",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "airy mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Miku lying on a silk bed in a sheer lavender nightgown, smiling adoringly in the morning sun.",
+    "animaCaption": "She lounges across soft lavender bedding, propping her chin on her hands while gazing sideways toward bright sunlit sheer curtains. A white lacquered nightstand carries a crystal vase of lilac stems, a porcelain teacup, and a rose-gold clock. A folded linen cloth, an open sheet-music notebook, and a silver bookmark rest neatly near the bedside corner. Tall windows fill the left wall with sky light, a bright vanity mirror sits on the right, and a tufted headboard spans the background. Luminous morning sunlight softens lavender shadows as curtains sway gently, shot from a slightly elevated wide angle.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.28,
+      0.28,
+      0.84,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "a white nightstand with a crystal vase of lilacs and porcelain teacup",
+        "bbox": [
+          0.46,
+          0.7,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "billowing sheer morning curtains illuminated by floor-to-ceiling windows",
+        "bbox": [
+          0.06,
+          0.04,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "a sleek vanity mirror reflecting morning light along the right wall",
+        "bbox": [
+          0.1,
+          0.76,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

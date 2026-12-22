@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "murasame_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3293,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:32:54.561858100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "murasame_swimsuit_allure",
     "characterId": "murasame",
-    "title": "丛雨 · 溪流石桥边把脚丫浸入凉水时的惊喜轻呼",
+    "title": "溪流红桥的盛夏初晨",
     "category": "夏日海滩",
-    "action": "坐在山涧朱红色小木桥边缘，双脚在清冽山溪里欢快地拍打水花，小手按在桥板上晃动身子",
-    "location": "千恋神社后山清凉透彻的林间高山溪流",
+    "action": "安静坐在朱红色小木桥沿边，双手按住桥板，垂眸望向双足激起的清澈水花",
+    "location": "清凉透彻且架着朱红木桥的神社后山林间溪流",
     "timeOfDay": "盛夏初晨",
-    "lighting": "清晨山岚初散，金色朝阳穿透苍老杉树林，在朱红小桥与潺潺溪流上洒下斑驳暖光",
-    "camera": "low angle, cowboy shot",
-    "mood": "天真烂漫、古灵精怪与神明少女的夏日欢歌",
+    "lighting": "穿透翠绿林荫的斑驳朝阳洒在红桥漆面与清冽溪流上，水光潋滟跳跃",
+    "camera": "略低斜角广角取景，贴近水面捕捉飞溅水花与朱红拱桥的林间纵深",
+    "mood": "清凉、活泼、充满盛夏山林朝露气息的治愈画卷",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "远离山下暑气，深山溪水冰爽沁骨。身为神刀之灵的丛雨将小脚丫伸进哗哗流淌的溪水里，激起一串串晶亮的水珠，金黄双髻上的朱红发带欢快摇晃。她兴奋地晃着小腿，回过头向桥头的人大声招手——「吾之主人！快过来快过来！这里的溪水好凉快呀！丛雨的脚丫都要被小鱼啄痒啦，快下来陪丛雨一起踩水嘛！」",
+    "description": "盛夏初晨神社后山溪流清冽透彻，她坐在朱红色小木桥边缘，双脚浸入冰凉溪水轻轻晃动水花，低头含笑看着波光倒影。",
     "outfitId": "murasamemaru_shrine_swimdress",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -40,23 +40,37 @@
       "forest"
     ],
     "promptTokens": [
-      "sitting",
-      "red wooden bridge",
-      "feet in water",
-      "splashing",
-      "water drop",
-      "happy smile",
-      "looking at viewer",
-      "mountain stream",
-      "cedar forest",
-      "morning",
-      "dappled sunlight",
-      "low angle",
-      "cowboy shot"
+      "sitting on bridge edge",
+      "looking down",
+      "off-camera gaze",
+      "vermilion wooden bridge",
+      "near her feet",
+      "clear mountain stream",
+      "splashing water droplets",
+      "mossy river stones",
+      "bamboo leaves",
+      "cedar twig",
+      "folded linen cloth",
+      "bamboo water flask",
+      "camellia petals",
+      "emerald cedar forest",
+      "misty hillside",
+      "stone lanterns",
+      "winding brook",
+      "dappled morning sunlight",
+      "cool teal shadows",
+      "sparkling ripples",
+      "shrine mountain woods",
+      "summer morning",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "refreshing mood"
     ],
     "negativeTokens": [],
-    "promptProse": "Sitting along the edge of a vermilion wooden bridge spanning a clear mountain creek, Murasame wears a crisp white-and-crimson shrine-maiden swimdress with sheer shoulder frills and miniature rope waist cords. Splashing her bare feet happily through the sparkling stream, she grins cheerfully beneath dappled morning sunlight filtering through tall cedars.",
-    "animaCaption": "Perched on the edge of a vermilion wooden bridge in her white-and-crimson shrine-maiden swimdress, she kicks her bare feet enthusiastically through the cold forest stream and laughs brightly toward the camera. Dappled morning sunlight sparkles across the rushing water.",
+    "promptProse": "She sits happily along the weathered edge of a vermilion wooden footbridge, pressing both hands lightly onto the planks while looking down at ripples splashing gently around her feet. Crystal-clear mountain water rushes over smooth mossy river stones in the foreground beneath dangling bamboo leaves and a floating cedar twig. A folded linen cloth rests safely behind her on the dry red railing beside a bamboo water flask and two fallen camellia petals clinging to the damp timber. To the left lush emerald cedar trunks climb a misty sunlit hillside, on the right ancient moss-covered stone lanterns stand quietly beside the bank, and the winding brook vanishes under sunlit foliage in the background. Warm dappled morning sunlight contrasts with cool teal stream shadows as sparkling water droplets hang in midair, captured in a low-angle candid wide shot with crisp depth of field.",
+    "animaCaption": "She sits on the edge of a vermilion bridge, bracing her hands while looking down at clear water splashing near her feet. Mountain stream water flows over mossy stones below bamboo leaves and a floating cedar twig. A folded linen cloth, a bamboo flask, and fallen camellia petals rest cleanly beside her. Cedar trees rise on the left slope, mossy stone lanterns stand on the right, and sunlit foliage frames the brook behind. Dappled morning rays meet cool teal shadows as droplets jump upward, framed in a low-angle wide shot.",
     "nsfwTokens": [
       "white and red swimdress",
       "one-piece swimsuit",
@@ -67,6 +81,41 @@
       "barefoot"
     ],
     "nsfwProse": "She wears a crisp snow-white and crimson shrine-maiden swimdress detailed with sheer shoulder frills, miniature rope waist cords, and tiny white paper tassels.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a moss-covered stone lantern beside the sunlit right stream bank",
+        "bbox": [
+          0.2,
+          0.72,
+          0.64,
+          0.94
+        ]
+      },
+      {
+        "caption": "a bamboo water flask and folded linen cloth on the red bridge railing",
+        "bbox": [
+          0.54,
+          0.06,
+          0.82,
+          0.28
+        ]
+      },
+      {
+        "caption": "clear rushing mountain water foaming over mossy smooth stones",
+        "bbox": [
+          0.72,
+          0.04,
+          0.96,
+          0.96
+        ]
+      }
+    ]
   }
 }

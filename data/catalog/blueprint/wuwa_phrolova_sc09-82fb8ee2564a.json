@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phrolova_sc09",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3509,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "坐于钢琴琴凳敞开白衬衫衣襟，双腿微张喘息仰望",
+    "action": "侧坐在黑色三角钢琴前的琴凳上，一只手轻触象牙琴键，微仰下颌望向洒满月光的高耸彩绘玻璃窗",
     "adult": true,
-    "animaCaption": "Sitting on a grand piano bench in moonlight with her unbuttoned white shirt falling open off her shoulders, she exposes her bare breasts and black thigh-highs while gazing at the viewer with teary eyes and parted lips.",
-    "camera": "中景，平视",
+    "animaCaption": "She sits sideways on a black bench beside a grand piano, brushing her fingers along the ivory keys while looking up and away at the tall window. Handwritten score sheets, a brass metronome, and a crimson spider lily rest on the lacquered piano ledge. Loose sheet music on the floor, a rosin block, and a folded linen cloth near the bench add rehearsal detail. The glossy piano curve extends left, leaning cello cases line the right, and dark acoustic walls fill the background. Silver moonlight slices diagonally across deep shadows as dust motes drift above the keys in a low-angle wide shot.",
+    "camera": "微低角度斜侧面广角构图，拉长钢琴线条与光影纵深",
     "category": "深层欢愉",
     "characterId": "phrolova_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "深夜月光洒进排练厅，弗洛洛坐在三角钢琴琴凳上，宽大的指挥白衬衫纽扣尽数解开滑落双肩，露出雪白双峰与黑色过膝袜，异色赤瞳迷离含泪。",
+    "description": "空旷的弦乐排练厅万籁俱寂，月光顺着琴盖滑落在泛黄的乐谱纸上，角落放着大提琴盒与散落的红色彼岸花。",
     "id": "wuwa_phrolova_sc09",
-    "lighting": "高窗银色月光与地上烛台暖辉",
+    "lighting": "银白月光形成斜向光柱照亮钢琴与琴凳，其余空间隐入深沉阴影",
     "location": "月光弦乐排练厅钢琴前",
     "mature": true,
-    "mood": "克制崩解",
+    "mood": "忧郁、优雅、充满孤独的艺术张力",
     "negativeTokens": [
       "censored",
       "mosaic"
@@ -33,31 +33,37 @@
       "pussy"
     ],
     "outfitId": "unbuttoned_conductor_shirt_r18",
-    "promptProse": "Seated on the bench before a moonlit grand piano, Phrolova lets her unbuttoned white Victorian shirt slip off her shoulders, baring her breasts and black thigh-highs as her composure melts into a breathless blush.",
+    "promptProse": "She perches sideways on a tufted black piano bench beside a grand piano, resting her fingertips softly over the ivory keys while looking upward and away toward the towering arched glass window. On the lacquered music stand lie open handwritten score sheets dotted with pencil marks, a brass metronome sitting upright, and a single crimson spider lily placed delicately on the closed key cover edge. A wooden rosin block, stray loose sheet music slipped onto the parquet floor, and a folded linen cloth near the piano leg add lived-in rehearsal texture. The glossy piano curves left, upright cello cases lean right, and acoustic walls recede into shadow. Dramatic silver moonlight cuts diagonally against dark velvet-black corners as faint dust floats above the soundboard, framed from a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "long hair",
-      "eyepatch",
-      "red flower",
-      "unbuttoned shirt",
-      "white shirt",
-      "open clothes",
-      "black thighhighs",
-      "nude",
-      "bare breasts",
-      "nipples",
-      "sitting",
-      "piano bench",
+      "sitting on piano bench",
+      "touching piano keys",
+      "looking upward",
+      "looking away",
+      "off-camera gaze",
       "grand piano",
-      "spread legs",
-      "heavy blush",
-      "teary eyes",
-      "parted lips",
-      "looking at viewer",
+      "ivory keys",
+      "tufted piano bench",
+      "handwritten sheet music",
+      "brass metronome",
+      "crimson spider lily",
+      "rosin block",
+      "folded linen cloth",
+      "parquet floor",
+      "cello cases",
+      "folding chairs",
+      "arched glass window",
+      "acoustic wall panels",
+      "silver moonlight",
+      "deep shadows",
+      "floating dust motes",
+      "glossy reflections",
       "rehearsal hall",
-      "moonlight",
-      "medium shot"
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "melancholic mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -77,6 +83,41 @@
       "medium shot"
     ],
     "timeOfDay": "深夜",
-    "title": "弗洛洛 · 排练厅琴凳敞开指挥白衬衫与彼岸红花眼罩"
+    "title": "弗洛洛 · 月光排练厅琴凳上的低吟乐章",
+    "mossCharacterBox": [
+      0.15,
+      0.28,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "open handwritten score and brass metronome",
+        "bbox": [
+          0.4,
+          0.08,
+          0.68,
+          0.34
+        ]
+      },
+      {
+        "caption": "upright cello cases leaning against wall",
+        "bbox": [
+          0.28,
+          0.72,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "single crimson spider lily on piano rim",
+        "bbox": [
+          0.56,
+          0.38,
+          0.72,
+          0.52
+        ]
+      }
+    ]
   }
 }

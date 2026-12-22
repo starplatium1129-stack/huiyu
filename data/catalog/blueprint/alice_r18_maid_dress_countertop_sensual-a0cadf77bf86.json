@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "alice_r18_maid_dress_countertop_sensual",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1897,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-11-01T06:42:08.449845+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "alice_r18_maid_dress_countertop_sensual",
     "characterId": "alice_nikke",
-    "title": "爱丽丝 · 打烊吧台女仆裙裾轻解的微热依恋",
-    "description": "打烊后的咖啡馆吧台，爱丽丝坐在光滑的木质吧台边缘。粉白女仆裙摆向两侧微微拂开，恒温紧身面料勾勒出饱满纤细的身段，粉颊染上迷蒙红晕，纤指轻扯着围裙细带，眼神满是毫无防备的爱慕与依恋。",
+    "title": "爱丽丝 · 打烊吧台的深夜余韵",
+    "description": "打烊后的咖啡厅只留一盏低垂吊灯，她轻倚坐在木质吧台边缘，低头注视着台面上倒扣的瓷杯与尚带余温的玻璃壶。",
     "category": "成人",
-    "location": "打烊后的咖啡厅昏暗吧台",
-    "action": "坐在吧台边缘，女仆裙摆拂开，手拉围裙细带轻喘凝望",
-    "mood": "迷离纯欲",
-    "lighting": "吧台昏暗暖橙色吊灯与微弱反光",
+    "location": "打烊后的昏暗木质咖啡厅吧台",
+    "action": "坐在深色胡桃木吧台边缘，指尖轻抚桌面水痕，目光安静地停留在手边瓷杯上",
+    "mood": "静谧、慵懒、略带微热的深夜独处氛围",
+    "lighting": "头顶低悬琥珀吊灯洒下暖光池，远处落地窗透入清冷街灯反光",
     "timeOfDay": "深夜",
-    "camera": "cowboy shot, slightly low angle",
+    "camera": "略低视角的斜侧广角构图，带出吧台延伸线与后方咖啡机层次",
     "outfitId": "sweet_rabbit_maid",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "maid_dress",
       "counter",
@@ -31,24 +31,35 @@
       "dim_lighting"
     ],
     "promptTokens": [
-      "bar counter",
-      "sitting on counter",
-      "sweet rabbit maid",
-      "apron untied",
-      "open neckline",
-      "collarbone",
-      "bare legs",
-      "heavy blush",
-      "parted lips",
-      "sweat drops",
-      "looking at viewer",
-      "flushed face",
-      "cowboy shot",
-      "dim ambient lighting",
-      "warm amber rim light"
+      "perching on counter",
+      "looking down",
+      "off-camera gaze",
+      "walnut counter",
+      "porcelain cup",
+      "espresso machine",
+      "folded linen cloth",
+      "glass syrup bottle",
+      "damp coaster",
+      "receipt stub",
+      "metal spoon",
+      "wooden barstools",
+      "rain-speckled windows",
+      "streetlamp reflection",
+      "amber pendant light",
+      "cool blue reflections",
+      "lighting contrast",
+      "fading steam",
+      "low-angle view",
+      "wide shot",
+      "candid framing",
+      "depth of field",
+      "cafe interior",
+      "late night",
+      "photo background",
+      "polished wood"
     ],
-    "promptProse": "Sitting on the polished mahogany bar after closing hours, her maid apron loosened at the waist. Amber spotlight gleams along her flushed skin and collarbone as she looks at the viewer with breathless warmth.",
-    "animaCaption": "She sits on the bar counter with loosened apron ribbons, looking at the viewer with heavy blush.",
+    "promptProse": "She perches lightly on the edge of the polished walnut cafe counter after closing time, gazing down softly at an overturned porcelain cup beside her fingertips. A brushed-steel espresso machine gleams in the midground next to a folded linen cloth and a tall glass syrup bottle. A damp coaster, a handwritten receipt stub, and a small metal spoon lie scattered near the counter corner. On the left, neatly stacked wooden barstools recede into shadow, while on the right rain-speckled glass storefront windows reflect blue streetlamps in the background. Warm amber pendant light clashes with cool urban reflections as a thin wisp of residual steam fades, framed in a low-angle candid wide shot with shallow depth of field.",
+    "animaCaption": "She perches on the walnut cafe counter after closing, looking down at an overturned porcelain cup near her hand. A steel espresso machine gleams beside a folded linen cloth and a glass syrup bottle. A damp coaster, a receipt stub, and a small metal spoon rest casually near the corner. Stacked barstools recede along the left, while rain-speckled windows reflect blue streetlamps in the right background. Warm amber pendant light meets cool street reflections with fading steam in a low-angle candid wide shot.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -56,6 +67,41 @@
     "animaStyleHint": "r18_sensual_cg",
     "adultArtistHint": "@yoneyama_mai",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.15,
+      0.25,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "brushed-steel espresso machine on back counter",
+        "bbox": [
+          0.24,
+          0.68,
+          0.62,
+          0.94
+        ]
+      },
+      {
+        "caption": "stacked wooden barstools receding on the left",
+        "bbox": [
+          0.46,
+          0.04,
+          0.9,
+          0.24
+        ]
+      },
+      {
+        "caption": "rain-speckled storefront window with streetlamp glow",
+        "bbox": [
+          0.06,
+          0.68,
+          0.4,
+          0.98
+        ]
+      }
+    ]
   }
 }

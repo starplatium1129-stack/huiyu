@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "ereshkigal_nsfw_bath_blue_solo",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 274,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "ereshkigal_nsfw_bath_blue_solo",
-    "title": "埃列什基伽勒 · 魂泉的幽蓝独奏",
+    "title": "埃列什基伽勒 · 冥界魂泉的幽蓝静坐",
     "category": "单人成人",
     "characterId": "ereshkigal_fate",
-    "description": "冥界库尔深处那片只属于女主人的清幽泉眼旁，闪烁着幽蓝荧光的冥府灵魂之笼静静漂浮。埃列什基伽勒坐在泛着蓝光的泉水石阶上，身着一袭深红色的丝绒吊带睡裙，金色的长双马尾被泉水打湿几缕，头顶的王冠金饰泛着微光。看到你跨越冥河走来，她紧张得双颊通红，急忙将双臂环在膝头，红眸中满是害羞却舍不得移开的深情——「笨、笨蛋！为什么突然来这里……不过，既然你来了……今晚就留在这里陪我说说话吧。」",
-    "location": "冥界魂泉池",
-    "action": "屈膝坐在幽蓝泉水边，双手抱膝，深红吊带红裙微透，金发双马尾，红眸羞赧深情直视观众",
+    "description": "幽邃宁静的冥界魂泉池畔，清澈的幽蓝泉水倒映着漂浮的点点灵魂微光。她屈膝安静坐在微湿的深色池边石台上，双手轻抱双膝，双颊泛起淡粉，目光略带羞赧地垂向水面上荡开的细碎涟漪。",
+    "location": "幽蓝荧光流转的冥界魂泉池畔",
+    "action": "屈膝坐在幽蓝泉水石阶边缘轻抱双膝，低垂眼眸望向水面荡开的涟漪",
     "timeOfDay": "深夜",
-    "lighting": "冥府灵魂笼幽蓝冷光与泉水荧光",
-    "camera": "from front, facing viewer, looking directly at viewer, eye contact, cowboy shot, eye level",
-    "mood": "冥府女主人独处的羞涩纯情与渴望陪伴",
+    "lighting": "池底涌起的幽蓝冷光映亮轮廓，四周石壁隐约泛起微弱紫金岩脉光晕",
+    "camera": "略低斜侧广角抓拍，前景水面荧光微虚，空间空灵深邃",
+    "mood": "孤高柔和、幽蓝清冷却暗含羞涩温情的冥界夜景",
     "sceneTags": [
       "underworld",
       "soul_spring",
@@ -27,33 +27,44 @@
       "facing_viewer",
       "eye_contact"
     ],
-    "promptProse": "Ereshkigal sits by the glowing subterranean spring facing the viewer in a crimson lace slip with thin straps, revealing her delicate collarbone, cleavage, and bare thighs beaded with water droplets; floating soul cages illuminate her golden twintails and bashful blush.",
+    "promptProse": "She sits hugging her knees carefully along the wet basalt ledge of a glowing underworld spring, tilting her head downward to watch delicate concentric ripples spread across the luminous water. Pale floating soul wisps drift gently above the sapphire surface near smooth obsidian stepping stones. Mythic surroundings include small clusters of crystalline blue moss, a carved stone lantern resting near her feet, and scattered amber resin shards glistening on damp rock. On the left towering cavernous limestone arches disappear into quiet mist, while to the right distant cascading waterfalls emit a soft cyan haze. Luminous sapphire water light splits sharply against deep charcoal cavern shadows as faint steam rises cleanly upward in a low-angle candid wide shot with serene depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "sitting",
-      "knees up",
+      "sitting by water",
       "hugging knees",
-      "looking at viewer",
-      "shy gaze",
-      "blush",
-      "underworld spring",
-      "stone steps",
-      "floating blue soul cages",
-      "wet hair",
-      "water droplets",
-      "blue lighting",
-      "ambient lighting",
-      "rim light",
-      "cowboy shot",
-      "front view",
-      "eye level"
+      "looking down",
+      "gazing aside",
+      "basalt pool ledge",
+      "glowing underworld spring",
+      "sapphire water",
+      "concentric ripples",
+      "floating soul wisps",
+      "obsidian stepping stones",
+      "crystalline blue moss",
+      "carved stone lantern",
+      "amber resin shards",
+      "cavernous limestone arches",
+      "quiet mist",
+      "distant glowing waterfall",
+      "cyan haze",
+      "rising vapor",
+      "charcoal shadows",
+      "mythic cavern",
+      "serene intimate mood",
+      "dramatic lighting",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "late night",
+      "fantasy underworld"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -72,7 +83,42 @@
       "bare thighs",
       "wet skin"
     ],
-    "animaCaption": "Hugging her knees on the stone steps of the underworld spring, she wears a sheer crimson lace slip showing her cleavage and bare thighs. Cool blue light from floating soul cages glints across her wet skin and shy blush.",
-    "adultArtistHint": ""
+    "animaCaption": "She sits on the wet basalt rim of a glowing underworld spring, hugging her knees while gazing down at gentle ripples spreading over sapphire water. Faint soul wisps float above smooth obsidian stones. Surrounding details include blue crystalline moss, a carved stone lantern near her feet, and tiny amber shards on damp rock. Towering limestone arches vanish into mist on the left, while distant glowing waterfalls shimmer on the right. Bright sapphire water light contrasts against charcoal cavern darkness as soft vapor rises in a low-angle candid wide shot.",
+    "adultArtistHint": "",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved stone lantern on damp basalt rock",
+        "bbox": [
+          0.54,
+          0.68,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "cavernous limestone arch fading in mist",
+        "bbox": [
+          0.04,
+          0.02,
+          0.62,
+          0.24
+        ]
+      },
+      {
+        "caption": "distant cyan waterfall shimmering",
+        "bbox": [
+          0.1,
+          0.72,
+          0.46,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shorekeeper_sfw_b7_01",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1639,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "shorekeeper_sfw_b7_01",
     "title": "守岸人 · 黑海岸的潮起",
     "category": "日常生活",
     "characterId": "shorekeeper",
     "outfitId": "sfw_coast",
-    "description": "黎明的黑海岸，她赤足站在浅滩上，头纱与蓝色长发被海风托起；掌心悬浮的发光蝴蝶照亮她的侧脸——五千年的守望从每天第一个潮起开始。",
+    "description": "黎明前的黑海岸浅滩静谧如镜，她轻坐在浅水黑礁上，指尖轻触冰凉潮水静听浪声。",
     "location": "黎明黑海岸浅滩",
-    "action": "黎明的黑海岸，她赤足站在浅滩上，头纱与蓝色长发被海风托起",
+    "action": "安静坐在微湿的黑色礁石边缘，一手轻点缓缓漫过的浅水涟漪，侧首远眺星光未褪的海天交界",
     "timeOfDay": "清晨",
-    "lighting": "dawn_light",
-    "camera": "full body, shoreline and bare feet visible",
-    "mood": "自然日常",
+    "lighting": "清幽蓝紫黎明微光映亮黑砂与荧光海浪，闪烁着如梦似幻的星屑光泽",
+    "camera": "微仰角三分之二侧面宽幅构图，水面倒映广袤星海与云影",
+    "mood": "空灵、孤寂、蕴含永恒守望之意的黎明海岸",
     "sceneTags": [
       "shoreline",
       "shallow_water",
@@ -31,22 +31,39 @@
       "profile",
       "medium_shot"
     ],
-    "promptProse": "In the dawn shallows, Shorekeeper holds a glowing butterfly above one palm, its light reaching her cheek, and lifts her veil clear of her face with the other hand. Sunrise catches blue embroidery as a wave washes her bare feet.",
+    "promptProse": "She sits gracefully on a smooth dark volcanic rock at the edge of calm shallow tides, fingertips dipping lightly into cool glistening water gazing away across the twilight horizon. Scattered nearby lie faintly glowing crystal pebbles, a translucent glass staff on stone, and ribbons of sea foam. Natural coastal textures include wet ripples fanning outward softly, fine glistening black silt shimmering between stones, and tiny bioluminescent specks drifting near her feet. On the left, jagged dark sea stacks rise gently through translucent morning mist, while on the right endless mirror water reflects fading starlight beneath sweeping pale violet dawn clouds. Ethereal cyan wave glow balances deep obsidian rock shadows as calm breeze ripples shallow sheets smoothly, captured in a slightly low three-quarter candid wide shot with dreamy depth of field.",
     "promptTokens": [
-      "barefoot",
-      "butterfly",
-      "palm",
-      "shoreline",
+      "black beach",
       "dawn",
-      "full body",
-      "standing",
-      "glowing butterfly",
-      "veil lift",
-      "dawn light",
-      "water ripples"
+      "sitting",
+      "looking away",
+      "looking out",
+      "volcanic rock",
+      "shallow tide",
+      "mirror water",
+      "ripples",
+      "glass staff",
+      "crystal pebbles",
+      "sea foam",
+      "bioluminescent specks",
+      "black sand",
+      "sea stacks",
+      "morning mist",
+      "violet clouds",
+      "fading stars",
+      "ethereal cyan glow",
+      "obsidian shadows",
+      "calm breeze",
+      "fantasy coast",
+      "serene mood",
+      "slightly low angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -55,6 +72,41 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "One palm holds the glowing butterfly while her other hand lifts the veil clear of her face."
+    "animaCaption": "She sits on a smooth dark volcanic rock beside mirror-like shallow tides, dipping fingers gently while gazing out at twilight horizon. Glowing pale pebbles, a translucent glass staff, and trailing sea foam accent the dark shoal. Wet expanding ripples, glistening black sand, and tiny glowing sea specks scatter near her feet. Misty sea stacks rise on the left while starry water mirrors violet dawn clouds on the right. Soft cyan wave glow contrasts obsidian shadows in a slightly low candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "slender translucent glass staff resting across dark rock",
+        "bbox": [
+          0.28,
+          0.62,
+          0.82,
+          0.82
+        ]
+      },
+      {
+        "caption": "jagged dark volcanic sea stacks rising through pale mist",
+        "bbox": [
+          0.12,
+          0.04,
+          0.44,
+          0.28
+        ]
+      },
+      {
+        "caption": "mirror-like black shoal glowing with tiny blue specks",
+        "bbox": [
+          0.74,
+          0.64,
+          0.94,
+          0.94
+        ]
+      }
+    ]
   }
 }

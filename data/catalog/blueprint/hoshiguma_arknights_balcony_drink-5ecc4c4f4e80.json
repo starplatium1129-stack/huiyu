@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_balcony_drink",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2994,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "hoshiguma_arknights_balcony_drink",
     "characterId": "hoshiguma_arknights",
     "outfitId": "balcony_olive",
     "title": "星熊 · 露台上的冰饮",
     "category": "亲密时刻",
-    "description": "碰杯后她没有坐回去，而是手肘撑在桌边看你，笑说今晚没安排，足够把想听的话听完。",
+    "description": "高楼夜风轻拂的露台边，她手扶金属护栏倚靠月夜栏杆，单手轻摇杯中冰块发出微响，远眺灯火璀璨的都市天际线。",
     "location": "露台",
-    "action": "举杯倾身，带笑直视镜头",
+    "action": "手扶金属护栏倚靠月夜露台，单手轻摇冰饮杯远眺都市灯海",
     "timeOfDay": "夜晚",
-    "lighting": "露台暖灯",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "室内暖黄门廊光勾勒侧背轮廓，都市霓虹冷蓝紫散光洒满夜空与金属栏杆",
+    "camera": "angled rear-three-quarter view, candid wide shot, shallow depth of field",
+    "mood": "豪爽、松弛、夜风高处的静谧微醺感",
     "sceneTags": [
       "sitting",
       "holding glass",
@@ -28,30 +28,79 @@
       "warm light",
       "medium close-up"
     ],
-    "promptProse": "On a moonlit balcony overlooking the sprawling city skyline, Hoshiguma leans forward, a chilled glass in hand, her confident smile illuminated by soft, warm lantern light. The metal railing is silhouetted against the vibrant city lights below, creating a relaxed and intimate atmosphere.",
-    "animaCaption": "Leaning forward on a moonlit balcony with a chilled glass lifted in hand, she meets the viewer's gaze with a confident smile. Warm lantern light softens her features against the dark railing and sparkling skyline below.",
+    "promptProse": "She leans solidly with one forearm along the cool dark metal railing of a high-rise balcony, swirling an iced glass drink while looking outward sideways across the glowing city skyline. A low aluminum table beside her holds a chilled glass bottle, a small dish of snacks, and a damp paper coaster. Condensation rings mark the tabletop alongside a potted trailing plant and a folded receipt tucked under the dish. On the left, sliding glass doors glow with warm interior light reflecting across tiled flooring; on the right, concrete dividers open toward distant highway ribbons below; in the background, layered skyscrapers shimmer with cyan and amber lights beneath a hazy sky. Warm doorway light meets neon city reflections across wet metal as cool night wind drifts past, framed from an angled rear three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She leans against a dark metal high-rise balcony railing, casually swirling a glass of iced drink while looking sideways over the night city lights. A small metal table beside her carries a chilled bottle, a ceramic dish of snacks, and a damp paper coaster. Water rings dot the table near a small potted plant and a folded receipt. Warmly lit sliding glass doors sit on the left, open concrete dividers face distant highway glow on the right, and shimmering skyscrapers fill the background sky. Interior amber light contrasts cool neon city haze as wind ripples the potted leaves, shot from an angled three-quarter wide view.",
     "promptTokens": [
-      "sitting",
-      "balcony table",
-      "leaning forward",
-      "holding chilled glass",
-      "looking at viewer",
-      "confident smile",
-      "metal railing",
-      "city skyline",
-      "night",
-      "warm lantern light",
-      "moonlight",
-      "three-quarter view",
-      "eye level"
+      "leaning on metal railing",
+      "looking sideways at skyline",
+      "swirling iced glass drink",
+      "high-rise night balcony",
+      "dark steel balustrade",
+      "small aluminum table",
+      "chilled glass bottle",
+      "ceramic snack dish",
+      "damp paper coaster",
+      "condensation water rings",
+      "potted trailing plant",
+      "sliding glass doors",
+      "warm interior doorway glow",
+      "concrete balcony divider",
+      "city skyline bokeh",
+      "highway light ribbons",
+      "hazy night sky",
+      "neon blue-violet ambient",
+      "amber rim light",
+      "reflective balcony tiles",
+      "cool night breeze",
+      "angled rear-three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "relaxed late-night mood",
+      "urban rooftop atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.3,
+      0.88,
+      0.61
+    ],
+    "mossObjects": [
+      {
+        "caption": "a small aluminum balcony table with a bottle and snacks",
+        "bbox": [
+          0.58,
+          0.12,
+          0.86,
+          0.29
+        ]
+      },
+      {
+        "caption": "a small potted plant resting on the balcony tiles",
+        "bbox": [
+          0.64,
+          0.66,
+          0.87,
+          0.8
+        ]
+      },
+      {
+        "caption": "shimmering high-rise skyscrapers across the night horizon",
+        "bbox": [
+          0.14,
+          0.62,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

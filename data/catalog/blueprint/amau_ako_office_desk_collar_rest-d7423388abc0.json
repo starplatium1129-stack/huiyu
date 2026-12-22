@@ -1,51 +1,98 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_office_desk_collar_rest",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2657,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "amau_ako_office_desk_collar_rest",
     "characterId": "amau_ako",
     "outfitId": "prefect_duty_vestment",
     "title": "天雨亚子 · 办公室深夜的疲惫托腮",
     "category": "职场日常",
-    "description": "歌赫娜风纪委深夜办公室，台灯将文件堆照亮。亚子坐在实木高背椅上，单手托着泛红的脸颊。露胸制服与标志性颈圈在灯光下格外显眼，发丝略有散乱。看着进门端来热咖啡的老师，她长长舒了一口气，唇角露出一丝难得松懈的苦笑与深深的依恋。",
-    "recommendedSize": "832x1216",
-    "location": "high-ceiling prefect team office with towering stacks of paperwork",
-    "action": "看着进门端来热咖啡的老师，她长长舒了一口气，唇角露出一丝难得松懈的苦笑与深深的依恋",
+    "description": "高挑的风纪办公室里，她深夜坐在宽大办公桌前伏肘托腮小憩，目光低垂落在冒热气的黑咖啡与堆叠的文件页边。",
+    "recommendedSize": "1536x960",
+    "location": "挑高天花板与成摞文件环绕的风纪委办公室",
+    "action": "深夜伏肘坐在办公桌前托腮小憩，低头看着手边热咖啡与文件",
     "timeOfDay": "night",
-    "lighting": "intense warm desk lamp casting long shadows against dark office room",
-    "camera": "medium_shot",
-    "mood": "宁静与私密",
-    "promptProse": "Sitting at her paperwork-laden desk late at night, Amau Ako rests her cheek on her hand. Her distinctive prefect uniform and choker catch the warm lamplight as she offers a weary yet deeply fond smile.",
+    "lighting": "暖黄台灯照亮桌面一隅，与高耸书架及深夜冷蓝窗景形成反差",
+    "camera": "斜侧略高宽景，深焦与前景书摞虚化",
+    "mood": "疲惫、静谧、坚守",
+    "promptProse": "She sits slumped at a broad mahogany desk resting her cheek in one hand, looking downward at a steaming porcelain mug of black coffee. Towering stacks of bound folders, a warm green-shaded banker lamp, and an inked fountain pen spread across the blotter in the midground. Crumpled sticky notes, a crooked rubber stamp, and loose clipped receipts scatter carelessly beside her forearm. Tall dark wood cabinets pack the right background wall, while high arched windows reveal cool midnight city lights along the left edge. Focused amber desk light contrasts sharply with cavernous indigo shadows as faint coffee steam curls upward in a slightly elevated candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "twintails",
-      "horns",
-      "halo",
-      "choker",
-      "cleavage cutout",
-      "cleavage",
-      "collarbone",
-      "sitting",
-      "desk",
-      "office",
-      "lamp",
-      "paper",
-      "night",
-      "gentle smile",
-      "looking at viewer",
-      "medium shot"
+      "sitting at office desk",
+      "resting cheek on hand",
+      "looking down",
+      "off-camera gaze",
+      "photo background",
+      "late night office",
+      "high ceiling room",
+      "mahogany desk",
+      "steaming coffee mug",
+      "green banker lamp",
+      "bound folder stacks",
+      "fountain pen",
+      "leather desk blotter",
+      "sticky notes",
+      "rubber stamp",
+      "clipped receipts",
+      "tall wood cabinets",
+      "arched night windows",
+      "midnight city lights",
+      "warm desk light",
+      "indigo office shadows",
+      "curling steam",
+      "weary stillness",
+      "quiet overtime",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "atmospheric contrast",
+      "realistic interior"
     ],
     "negativeTokens": [],
-    "animaCaption": "Ako resting at her paperwork desk at night in her prefect uniform, smiling tiredly and fondly.",
+    "animaCaption": "She sits hunched forward at a wide mahogany desk propping her cheek on one palm, gazing down at a steaming coffee mug. High stacks of bound folders, a green-shaded desk lamp, and a fountain pen sit across the leather blotter. Loose sticky notes, an angled rubber stamp, and clipped slips clutter the desk corner. Dark storage cabinets fill the right background, while tall windows show cool midnight city lights on the left. Warm amber lamplight contrasts with deep indigo office shadows as thin steam drifts upward in a slightly elevated candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.9,
+      0.69
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall stack of bound office folders beside green banker lamp",
+        "bbox": [
+          0.36,
+          0.7,
+          0.92,
+          0.96
+        ]
+      },
+      {
+        "caption": "high arched office window overlooking midnight city lights",
+        "bbox": [
+          0.05,
+          0.02,
+          0.64,
+          0.27
+        ]
+      },
+      {
+        "caption": "rubber stamp and scattered sticky notes on foreground corner",
+        "bbox": [
+          0.68,
+          0.04,
+          0.94,
+          0.28
+        ]
+      }
+    ]
   }
 }

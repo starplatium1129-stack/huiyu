@@ -1,56 +1,66 @@
 {
   "kind": "blueprint",
   "id": "wuwa_augusta_sc05",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3605,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "高举黄金双耳酒杯微笑致意，火炬火星飞舞",
+    "action": "单肘倚靠庆典石栏，低头轻晃手中锤纹黄金双耳酒杯静听夜风",
     "adult": false,
-    "animaCaption": "Raising an ornate golden goblet beneath a starry sky lit by festival torches, she beams with a warm, celebratory smile in her gold-and-crimson silk evening gown.",
-    "camera": "中近景，微仰视",
+    "animaCaption": "Leaning one elbow against a carved stone terrace balustrade at night, she looks down smiling softly while swirling a hammered gold chalice. A bronze wine ewer, a silver platter of dark grapes and figs, a brass candle stand, a folded napkin, and scattered petals rest along the stone ledge. Blazing bronze braziers send sparks drifting above glowing festival lights on the left while marble temple silhouettes rise under a starry night sky on the right. Warm flickering torchlight contrasts vividly with the deep blue night, shot from a slightly elevated three-quarter candid wide angle.",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "索拉里斯日常",
     "characterId": "augusta_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "火炬与星光交映的七丘夏至庆典露台宴会上，奥古斯塔身着金丝高开衩露背晚礼服，高举盛满蜜酒的黄金双耳圣爵致意。",
+    "description": "星空璀璨的夏至之夜，七丘庆典露台燃起成排青铜火炬，奥古斯塔单肘倚靠在温热的雕花石栏上，低头轻轻晃动手中锤纹黄金双耳酒杯，火星在夜风中轻舞。身旁石台放着青铜酒壶、盛满紫葡萄与无花果的银盘与燃着蜡油的烛台，石栏边缘搭着折起的绣边餐巾与几枚散落花瓣，左侧火炬摇曳映照欢庆人群的模糊灯海，右侧则是深邃星夜下的大理石神殿轮廓。",
     "id": "wuwa_augusta_sc05",
-    "lighting": "庆典火炬跃动暖金光与璀璨星空",
-    "location": "七丘夏至火炬庆典露台",
+    "lighting": "跳动火炬暖橘火光与深蓝星空冷色夜幕反差",
+    "location": "七丘夏至火炬庆典大理石露台石栏边",
     "mature": false,
-    "mood": "热烈欢庆",
+    "mood": "华美热烈中带着从容松弛的夏夜庆典",
     "negativeTokens": [
       "daylight"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "solstice_banquet_gown",
-    "promptProse": "At Septimont's torchlit solstice banquet under a clear starry sky, Augusta lifts a hammered gold chalice in toast, wearing a draped gold-and-crimson backless silk gown.",
+    "promptProse": "She leans one elbow casually against the carved stone balustrade of a torchlit solstice terrace under the night sky, looking down with a warm, relaxed smile as she swirls wine inside a hammered gold two-handled chalice. Resting on a low stone plinth beside her are a tall bronze wine ewer, a shallow silver platter piled with dark grapes and split figs, and a dripping brass candle stand. A folded embroidered linen napkin, a stray laurel sprig, and scattered red petals lie casually along the balustrade ledge. Flickering bronze braziers send drifting golden embers above the blurred festival lights of the courtyard to the left, while marble temple silhouettes rise against a deep starry indigo sky on the right. Dancing firelight paints warm amber highlights against the cool nocturnal blue; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "long hair",
-      "gold laurel crown",
-      "tall",
-      "evening gown",
-      "gold and red dress",
-      "backless dress",
-      "high slit",
-      "armlet",
-      "cleavage",
-      "standing",
-      "raising golden goblet",
-      "joyful smile",
-      "looking at viewer",
-      "festival terrace",
-      "flaming torches",
-      "glowing embers",
-      "starry night",
-      "warm lighting",
-      "medium close-up"
+      "leaning on railing",
+      "looking down",
+      "swirling wine",
+      "gold chalice",
+      "warm smile",
+      "stone balustrade",
+      "bronze ewer",
+      "silver platter",
+      "grapes",
+      "figs",
+      "candle stand",
+      "linen napkin",
+      "flower petals",
+      "brazier",
+      "torchlight",
+      "floating embers",
+      "sparks",
+      "starry sky",
+      "temple silhouette",
+      "festival lights",
+      "terrace",
+      "outdoors",
+      "night",
+      "warm and cool contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -66,6 +76,32 @@
       "medium close-up"
     ],
     "timeOfDay": "夜晚",
-    "title": "奥古斯塔 · 夏至火炬庆典高举黄金圣爵"
+    "title": "奥古斯塔 · 夏至火炬庆典露台轻倚品酒",
+    "mossCharacterBox": [
+      0.08,
+      0.46,
+      0.97,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Bronze wine ewer, silver platter of dark grapes and split figs, and a warm brass candle stand on a stone plinth.",
+        "bbox": [
+          0.54,
+          0.1,
+          0.94,
+          0.44
+        ]
+      },
+      {
+        "caption": "Blazing bronze festival brazier casting warm firelight and drifting golden embers into the night air on the left.",
+        "bbox": [
+          0.1,
+          0.04,
+          0.56,
+          0.3
+        ]
+      }
+    ]
   }
 }

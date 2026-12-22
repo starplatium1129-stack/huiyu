@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "tachibana_mikari_sfw_b8_05",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1679,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "tachibana_mikari_sfw_b8_05",
-    "title": "橘美花莉 · 海滨主题咖啡的限定造型",
+    "title": "橘美花莉 · 海滨主题咖啡的限定冰饮",
     "category": "海滨度假",
     "characterId": "tachibana_mikari",
     "outfitId": "sfw_beach",
-    "description": "美花莉穿着金色系泳装与半透明罩衫坐在主题咖啡摊旁，手里端着印有米莉艾拉图案的冰饮；她把栗棕长发拨到肩后面对镜头摆出宣传姿势，海风让小翅膀配件与粉色发带轻轻晃动。",
-    "location": "comic-con themed beach café set",
-    "action": "主题海滩咖啡摊旁举限定冰饮摆宣传姿势，海风吹拂栗棕发与粉色缎带后笑场",
+    "description": "明朗海风吹拂着色彩明快的海滨主题咖啡摊，木桌上摆着清爽的蓝色苏打冰饮。她坐在木凳上，一手轻拢被海风吹乱的长发，一手捧着冰饮低头轻笑。",
+    "location": "bright seaside-themed pop-up cafe set with pastel awning",
+    "action": "坐在海滨主题咖啡摊木凳上，一手轻拢被海风吹乱的长发一手捧着限定冰饮",
     "timeOfDay": "日间",
-    "lighting": "warm afternoon sun on gold fabric and water",
-    "camera": "medium shot, horizontal framing",
-    "mood": "把角色扮演活成真正的夏日舞台",
+    "lighting": "vibrant clear coastal sunlight softened by striped shade canopy",
+    "camera": "slightly elevated three-quarter wide shot, candid framing, crisp depth of field",
+    "mood": "bright, summery, joyful",
     "sceneTags": [
       "swimsuit",
       "gold_swimsuit",
@@ -32,26 +32,41 @@
       "sea_breeze",
       "afternoon_light"
     ],
-    "promptProse": "Seated beside the sunlit beach stall, Mikari brushes her hair back for the camera while holding a Miriella-printed iced drink.",
+    "promptProse": "She sits on a painted wooden barstool at a seaside cafe counter, tucking windblown hair behind her ear with one hand while smiling down at a tall layered iced soda cupped in the other. A small plastic cup of citrus sorbet, a striped paper straw dispenser, and a pastel tabletop chalkboard menu stand close beside her elbow. Casual cafe clutter includes glistening condensation puddles on the planks, a crumpled paper coaster, tiny seashell decorations, and stray sugar packets tucked by a napkin holder. Pastel striped awnings and wooden signboard menus anchor the left side, while sunlit sandy beach space, gentle ocean surf, and bright blue sky stretch across the right background. Crisp coastal daylight contrasts with cool canopy shade as breeze tugs at loose paper menus in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "sitting",
-      "holding drink",
-      "iced drink",
-      "hair tuck",
-      "playful smile",
-      "looking at viewer",
-      "windblown hair",
-      "beach cafe",
-      "ocean",
-      "outdoors",
-      "afternoon",
-      "warm sunlight",
-      "dappled light",
-      "medium shot",
-      "three-quarter view"
+      "sitting on wooden stool",
+      "brushing hair back",
+      "holding iced soda",
+      "looking down",
+      "gentle smile",
+      "off-camera gaze",
+      "seaside cafe counter",
+      "layered blue soda",
+      "citrus sorbet cup",
+      "straw dispenser",
+      "chalkboard menu",
+      "condensation puddles",
+      "paper coaster",
+      "small seashells",
+      "sugar packets",
+      "napkin holder",
+      "pastel striped awning",
+      "painted signboards",
+      "sandy beach background",
+      "gentle ocean surf",
+      "bright summer sky",
+      "coastal breeze",
+      "vibrant daylight",
+      "cool canopy shade",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "crisp depth of field",
+      "photo background",
+      "summery mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -61,6 +76,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "Beside the beach cafe stall, she holds up a printed iced drink and brushes windblown hair behind her shoulder with a bright, playful smile. Warm afternoon sunlight shimmers across her gold swimsuit and sheer wrap."
+    "animaCaption": "She sits on a wooden stool at a beach cafe counter, brushing windblown hair back with one hand while smiling down at a chilled layered soda. A citrus sorbet cup, straw dispenser, and miniature chalkboard menu sit nearby. Condensation puddles, a paper coaster, small seashells, and sugar packets scatter casually on the counter. Pastel awnings and painted signboards border the left, while sunlit sand and gentle ocean waves stretch along the right background. Vivid coastal sun balances cool shade beneath the canopy in a candid three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.15,
+      0.25,
+      0.89,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "cafe counter with iced soda, sorbet cup, and chalkboard menu",
+        "bbox": [
+          0.56,
+          0.54,
+          0.94,
+          0.9
+        ]
+      },
+      {
+        "caption": "pastel striped awning and painted menu signboards on left",
+        "bbox": [
+          0.02,
+          0,
+          0.62,
+          0.24
+        ]
+      },
+      {
+        "caption": "sunlit sandy beach and gentle ocean waves in background",
+        "bbox": [
+          0.16,
+          0.64,
+          0.54,
+          0.99
+        ]
+      }
+    ]
   }
 }

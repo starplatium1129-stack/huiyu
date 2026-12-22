@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "rapi_nikke_sfw_depot_supply_check",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3377,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "rapi_nikke_sfw_depot_supply_check",
     "characterId": "rapi_nikke",
     "outfitId": "classic_shooting_stance_combat",
     "title": "拉毗 · 仓库门口的两列清单",
     "category": "前哨勤务",
-    "description": "前哨仓库刚开门，拉毗把收货夹板搁到最上层木箱，用戴半指手套的手把受潮的一页压平。她抬头确认箱身上的刻号，耳麦的指示灯还亮着，晨光从半开的门外照到靴面。",
-    "location": "前哨物资仓库卸货门口",
-    "action": "一手压平夹板清单，抬头比对叠箱刻号",
+    "description": "清晨凉爽的前哨物资仓库卸货门口，金属卷帘门高高卷起，她蹲坐在木质托盘旁，一手压平夹板上的两列清单，侧首比对叠放货箱刻号。",
+    "location": "前哨基地物资仓库卸货门口，金属货箱、木托盘与清晨斜阳",
+    "action": "半蹲在木质货盘旁，一手按住金属夹板清单，微微侧首认真比对身后叠箱上的喷涂编号",
     "timeOfDay": "清晨",
-    "lighting": "仓门切入一道浅白晨光，照亮靴面和木箱棱角",
-    "camera": "微仰斜侧全身（full body, three-quarter view, slightly low angle），仓库门光与堆叠货箱拉出纵深",
-    "mood": "有条不紊",
+    "lighting": "低角度清晨金色阳光斜打在混凝土坡道上，金属箱棱角折射清爽高光",
+    "camera": "沿卸货坡道斜拍的低角度广角，突出纵深箱阵与作业节奏",
+    "mood": "干练、认真、清晨井然有序",
     "sceneTags": [
       "black_crop_top",
       "tactical_clothes",
@@ -36,37 +36,82 @@
       "three_quarter_view",
       "low_angle"
     ],
-    "promptProse": "Framed from a grounded slightly low three-quarter full-body perspective at the open warehouse door at dawn, Rapi wears her headset and tactical harness over a red-piped black crop top, flattening a damp sheet onto her clipboard with one fingerless glove as she glances up to verify numbers on the stacked wooden crates.",
-    "animaCaption": "Shot from a crisp slightly low three-quarter full-body angle at the open dawn depot doorway, Rapi wears her headset, black crop top, tactical shorts, and combat boots while comparing a damp clipboard checklist against stacked supply crates overhead. Early daylight catches the red harness piping and her scuffed boots.",
+    "promptProse": "She crouches briskly beside a stacked wooden pallet at the open loading bay threshold, looking to the side toward stenciled crate serials while pressing a double-column checklist flat against her clipboard. Two heavy latched olive supply cases, a bright yellow tape dispenser, and a rugged handheld scanner sit right beside her on the concrete slab. Gritty depot details ground the scene: stray packing straps curled near the pallet corner, faint forklift tire streaks across dusty concrete, and crumpled manifest slips tucked behind a metal clip. On the left, the corrugated steel shutter frame holds mounted warning decals and a blinking amber beacon, while the right looks down rows of towering cargo stacks glowing beneath pale dawn haze. Crisp golden morning sunlight slices diagonally across brushed metal corners and floating dust, captured in a low-angle three-quarter wide shot with deep focus.",
+    "animaCaption": "She crouches beside a wooden pallet at the loading bay, looking sideways at stenciled crate numbers while flattening a checklist on her clipboard. Heavy latched supply cases, a yellow tape dispenser, and a handheld scanner sit nearby. Curled packing straps, forklift streaks, and manifest slips mark the concrete. A corrugated shutter and amber beacon frame the left while cargo stacks recede into dawn haze on the right. Crisp morning sunlight cuts diagonally in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "black crop top",
-      "tactical clothes",
-      "shorts",
-      "fingerless gloves",
-      "headset",
-      "combat boots",
-      "standing",
-      "clipboard",
-      "paper",
-      "box",
-      "warehouse",
-      "door",
-      "dawn",
-      "full body",
+      "crouching",
+      "looking to the side",
+      "off-camera gaze",
+      "checking clipboard",
+      "metal clipboard",
+      "double-column checklist",
+      "wooden cargo pallet",
+      "latched supply cases",
+      "yellow tape dispenser",
+      "handheld scanner",
+      "packing straps",
+      "forklift tire streaks",
+      "manifest slips",
+      "loading bay slab",
+      "corrugated steel shutter",
+      "warning decals",
+      "amber beacon",
+      "towering cargo stacks",
+      "dawn haze",
+      "crisp morning sunlight",
+      "brushed metal highlights",
+      "concrete texture",
+      "outpost depot exterior",
+      "low-angle wide shot",
       "three-quarter view",
-      "slightly low angle"
+      "candid framing",
+      "depth of field",
+      "orderly morning work"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "latched olive supply cases with stenciled serials",
+        "bbox": [
+          0.44,
+          0.56,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "corrugated shutter frame and warning decals",
+        "bbox": [
+          0.1,
+          0.03,
+          0.78,
+          0.24
+        ]
+      },
+      {
+        "caption": "rows of towering cargo stacks under dawn haze",
+        "bbox": [
+          0.14,
+          0.62,
+          0.54,
+          0.96
+        ]
+      }
     ]
   }
 }

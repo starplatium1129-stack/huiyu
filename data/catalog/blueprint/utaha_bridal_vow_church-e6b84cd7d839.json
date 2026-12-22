@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "utaha_bridal_vow_church",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1431,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "utaha_bridal_vow_church",
-    "title": "霞之丘诗羽 · 白纱下的作家誓言",
+    "title": "霞之丘诗羽 · 教堂圣坛前的誓词",
     "category": "圣洁花嫁",
     "characterId": "kasumigaoka_utaha",
-    "description": "以毒舌恋爱小说家闻名的霞诗子，第一次把真实的心写进了别人的誓词里。诗羽披着纯白婚纱站在圣坛前，白发箍换成了头纱，红瞳里的讥诮化成了认真的光——「我写过的故事里，女主角总在最后一步胆怯。所以这一次的结局，由我亲自执笔——我愿意。」",
-    "location": "教堂圣坛前",
-    "action": "白纱立于圣坛，红瞳讥诮化认真，手执誓词",
+    "description": "上午的阳光透过教堂彩绘窗洒落在圣坛前，她坐在长椅最前排边缘微微转身，双手轻执折叠整齐的誓词卡，目光专注而认真地垂落在字里行间。",
+    "location": "彩窗日光倾泻的庄严教堂圣坛前",
+    "action": "坐在教堂前排长椅边缘双手执起誓词卡片，低头认真凝视文字",
     "timeOfDay": "婚礼上午",
-    "lighting": "彩窗光瀑洒落白纱",
-    "camera": "wide shot, environmental portrait, altar bride, stained glass cascade, resolute tenderness",
-    "mood": "执笔结局、认真动人",
+    "lighting": "高挑彩绘玻璃窗将上午阳光滤成绚丽金蓝光束，轻盈洒满白花与长椅",
+    "camera": "略微抬高的四分之三角度广角构图，教堂穹顶与彩窗纵深尽显",
+    "mood": "神圣、认真、平日讥诮尽化深情",
     "sceneTags": [
       "wedding_dress",
       "bridal_veil",
@@ -26,26 +26,38 @@
       "smile",
       "romance"
     ],
-    "promptProse": "Utaha holds the vow paper before the altar and looks up with a steady expression. Colored window light falls over her veil and gown.",
+    "promptProse": "She sits poised at the very edge of a carved wooden front pew beside a sunlit stone altar step, looking down earnestly while holding a cream folded vow card delicately in both hands. Tall brass candle stands flank white rose arrangements and a gleaming wooden lectern along the raised sanctuary. Fallen pale petals, drifting sunlit dust motes, and a ribboned silk bookmark rest near the polished floor runner. Towering stained-glass lancet windows brighten the left nave while stone arches and rows of quiet pews stretch back along the right hall. Golden morning sunbeams mingle with soft sanctuary shadows in a slightly elevated three-quarter candid wide shot with serene depth of field.",
     "promptTokens": [
-      "standing",
-      "holding paper",
-      "loose hair",
-      "looking up",
-      "earnest expression",
-      "gentle smile",
-      "altar",
-      "church",
+      "1girl",
+      "sitting on pew",
+      "looking down",
+      "vow card",
+      "church interior",
+      "sanctuary",
+      "stone altar",
+      "wooden pew",
+      "brass candlestick",
+      "white roses",
+      "wooden lectern",
+      "fallen petals",
+      "silk bookmark",
+      "floor runner",
       "stained glass",
-      "indoors",
-      "morning",
-      "light rays",
-      "colorful light",
-      "wide shot",
-      "eye level"
+      "stone arches",
+      "sunbeams",
+      "dust motes",
+      "morning sunlight",
+      "golden blue light",
+      "serene shadows",
+      "solemn mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -56,6 +68,41 @@
       "iconic",
       "romance"
     ],
-    "animaCaption": "Before the church altar in white satin and sheer veil, she lifts earnest eyes from the vow paper held in her hands. Morning light pours through stained glass in soft shafts across her gown."
+    "animaCaption": "She sits at the edge of a carved front pew beside an altar step, looking down earnestly at a cream vow card held in both hands. Brass candle stands, white roses, and a wooden lectern line the raised sanctuary. Fallen petals, dust motes, and a silk bookmark dot the runner. Stained-glass windows illuminate the left nave, while stone arches and pews stretch right. Golden rays pierce soft shadows in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall brass candle stands beside lush white rose arrangements on the altar",
+        "bbox": [
+          0.22,
+          0.6,
+          0.72,
+          0.88
+        ]
+      },
+      {
+        "caption": "towering stained-glass lancet windows streaming golden light on the left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.76,
+          0.28
+        ]
+      },
+      {
+        "caption": "a cream folded vow card held carefully in both hands",
+        "bbox": [
+          0.44,
+          0.44,
+          0.6,
+          0.58
+        ]
+      }
+    ]
   }
 }

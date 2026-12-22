@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ines_arknights_curtain_call",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2874,
   "createdAt": "2026-11-04T04:12:12.440020100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ines_arknights_curtain_call",
     "characterId": "ines_arknights",
     "outfitId": "curtain_black_suit",
     "title": "伊内丝 · 幕布之后",
     "category": "亲密时刻",
-    "description": "幕布遮住了外面的喧闹。她回身向你伸手，等你跟上才低声说，另一条路只有你们知道。",
-    "location": "剧院侧幕",
-    "action": "掀开侧幕，回望并向镜头伸手",
+    "description": "夜晚的剧院后台安静下来，她倚靠在厚重暗红侧幕旁的木柱上，指尖轻撩幕布边缘，侧身望向远处被聚光灯照亮的空舞台。",
+    "location": "夜晚演出落幕后的剧院侧幕",
+    "action": "倚靠在剧院后台木柱上，一手轻掀起厚重丝绒侧幕，侧首望向远处微光浮动的舞台中央",
     "timeOfDay": "夜晚",
-    "lighting": "舞台余光与暗处形成层次",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "来自舞台方向的强烈暖金逆光勾勒幕布褶皱，侧后台则沉入深邃靛蓝暗部",
+    "camera": "略低机位的斜向广角视角，前景暗红幕布自然框景并延伸出舞台纵深",
+    "mood": "戏剧张力、安静余韵、神秘优雅",
     "sceneTags": [
       "holding curtain",
       "reaching toward viewer",
@@ -27,32 +27,78 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "Backstage in the dramatic, shadow-filled theater wings, Ines peeks from behind heavy velvet stage curtains, watching the vibrant, energetic performance on stage. Beams of blue and white spotlight light spill into the gloom, casting sharp silhouettes of stage scenery, rigging equipment, and her own poised, observing figure.",
-    "animaCaption": "Holding back a heavy velvet wing curtain backstage, she turns toward the viewer and extends a quiet, inviting hand. Cool blue-white stage spotlights cut across the shadowed rigging behind her poised silhouette.",
+    "promptProse": "She leans back softly against a timber wing pillar beside heavy crimson theater curtains, looking away toward the luminous empty stage beyond the drape. Foreground details feature the thick velvet curtain folds, coiled braided rigging ropes, and a scuffed wooden cue box on the floorboards. Realistic backstage clutter includes coiled black extension cables, strips of glowing neon floor tape, and a dusty folding metal chair. Deep shadowy dressing corridors recede along the left while drifting dust motes glow over the bright hardwood stage in the right background. Dramatic warm spotlight beams cut starkly into cool indigo backstage darkness as dust drifts slowly, captured in a low-angle three-quarter wide shot.",
+    "animaCaption": "She leans against a backstage timber pillar, holding aside heavy crimson curtains and looking away toward the glowing empty stage. Braided rigging ropes and a wooden cue box sit in the foreground. Extension cables, floor tape strips, and a folding chair clutter the boards. Shadowy corridors vanish on the left while golden spotlights light the right stage. High-contrast warm spotlight backlight pierces cool indigo backstage shadows as tiny dust motes float slowly, framed in a candid low-angle three-quarter wide shot.",
     "promptTokens": [
-      "upper body",
-      "eye level",
-      "three-quarter view",
-      "standing",
-      "holding curtain",
-      "velvet curtain",
-      "looking back",
-      "reaching toward viewer",
-      "slight smile",
+      "leaning against pillar",
+      "looking away",
       "theater backstage",
-      "stage rigging",
-      "spotlight",
-      "rim light",
-      "dramatic shadows",
-      "night"
+      "crimson velvet curtains",
+      "empty wooden stage",
+      "rigging ropes",
+      "wooden cue box",
+      "extension cables",
+      "neon floor tape",
+      "folding metal chair",
+      "timber wing pillar",
+      "hardwood floorboards",
+      "floating dust motes",
+      "dramatic backlight",
+      "warm spotlight beam",
+      "indigo shadows",
+      "quiet afterglow",
+      "theatrical depth",
+      "natural framing",
+      "rich textures",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "cinematic contrast",
+      "hazy glow"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy crimson velvet theater curtain folds",
+        "bbox": [
+          0.1,
+          0.04,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "coiled rigging ropes and wooden cue box",
+        "bbox": [
+          0.68,
+          0.68,
+          0.92,
+          0.92
+        ]
+      },
+      {
+        "caption": "illuminated empty stage floor",
+        "bbox": [
+          0.46,
+          0.64,
+          0.72,
+          0.96
+        ]
+      }
+    ]
   }
 }

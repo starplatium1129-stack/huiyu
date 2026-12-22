@@ -1,48 +1,63 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_corridor_instrument",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 859,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:42:14.601948+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "抱贝斯盒匆匆赶路",
+    "action": "倚靠在阳光走廊窗台旁，一手轻扶立放的贝斯琴盒，侧目望向窗外明媚庭院。",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "three quarter view, medium shot",
+    "camera": "slightly low three-quarter wide shot along the receding hallway arches, soft depth of field",
     "category": "乐队日常",
     "characterId": "kyouyama_kazusa",
     "coverageTags": [
       "daily"
     ],
-    "description": "圣三一明亮的教学楼走廊上，和纱单肩背着厚重的贝斯盒快步走过，黑色短发与猫耳在微风中轻颤。迎面撞见你时，她脚步猛地一顿，有些害羞地压了压头顶——「……巧遇呢，老师。接下来要去甜点部集合……要是你有空的话，要不要一起来尝尝刚出炉的司康？」",
+    "description": "午后斜阳透过崔尼蒂学院高挑的拱窗洒满光洁走廊，远处庭院枝叶微动。她倚靠在暖融融的窗台边，一手轻扶身旁厚实的贝斯琴盒，侧目望向窗外静谧庭院。",
     "id": "kyouyama_kazusa_corridor_instrument",
     "kreaStyleHint": "",
-    "lighting": "走廊窗户光",
-    "location": "崔尼蒂校园走廊",
-    "mood": "匆忙努力",
+    "lighting": "warm diagonal afternoon sunbeams streaming through tall mullioned corridor windows across polished pale stone floors",
+    "location": "sunlit Trinity Academy school corridor",
+    "mood": "calm, nostalgic, gently melodic school afternoon",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "trinity_uniform",
-    "promptProse": "Hurrying down a sun-drenched Trinity school hallway in the afternoon wearing her navy blazer and gray plaid skirt, Kazusa carries a bulky dark bass guitar case slung across one shoulder. Stopping short in mild fluster when she spots the viewer ahead, she grips the padded shoulder strap firmly with one hand while blushing faintly beneath her bangs. Bright afternoon sunlight streams through the tall corridor windows across the polished tile floor.",
+    "promptProse": "She leans her shoulder against a sun-warmed window sill in the quiet hallway, resting one hand atop a matte black bass guitar case while looking sideways toward the leafy courtyard. Set near the case are a scuffed canvas pouch, a coiled instrument cable peeking out, and a cold carton of strawberry milk on the ledge. Everyday school touches remain nearby, including chalk dust near a bulletin edge, a spare guitar pick beside the carton, and slight scuff marks on the waxed tile. To the left tall arched windows reveal garden hedges and stone walkways, to the right cream plaster walls display framed notices and oak doors, and repeating gothic arches fade into golden dust in the background. Warm amber sunbeams cut across cool shaded tile as sheer curtains stir lightly in a slightly low candid wide shot.",
     "promptTokens": [
-      "walking",
-      "instrument case",
-      "holding strap",
-      "looking at viewer",
-      "blush",
-      "surprised",
-      "school hallway",
-      "window",
-      "sunlight",
-      "afternoon",
-      "indoors",
-      "three quarter view",
-      "medium shot"
+      "leaning against windowsill",
+      "hand on instrument case",
+      "looking out window",
+      "off-camera gaze",
+      "bass guitar case",
+      "school corridor",
+      "tall arched windows",
+      "courtyard greenery",
+      "wooden window ledge",
+      "milk carton",
+      "guitar pick",
+      "coiled cable",
+      "canvas pouch",
+      "classroom doors",
+      "plaster walls",
+      "bulletin board",
+      "sheer curtains",
+      "polished tile floor",
+      "diagonal sunbeams",
+      "golden hour haze",
+      "cool corridor shadows",
+      "gentle breeze",
+      "slightly low angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "leading lines",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "trinity",
@@ -52,8 +67,43 @@
       "walking"
     ],
     "timeOfDay": "午后",
-    "title": "杏山和纱 · 校园走廊里的偶遇",
-    "animaCaption": "Halting mid-stride in the sunlit school corridor with a heavy bass case slung over her shoulder, Kazusa grips the strap and looks ahead at the viewer with a faint startled blush. Warm afternoon window light stretches across the hallway floor.",
-    "compositionIntent": "single"
+    "title": "杏山和纱 · 校园走廊窗畔的贝斯盒小憩",
+    "animaCaption": "She leans against a warm wooden window sill in a sunlit school corridor, resting one hand on a matte black bass guitar case while gazing out to the side toward the courtyard. A canvas pouch, a coiled instrument cable, and a strawberry milk carton rest on the broad ledge. A spare guitar pick, faint floor scuffs, and a corner bulletin board add realistic detail. Tall arched windows line the left wall, oak classroom doors sit on the right, and receding arches glow softly in the background. Warm diagonal sunbeams cross cool shaded tile as sheer curtains lift gently in a slightly low wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.22,
+      0.9,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "matte black upright bass guitar case leaning by window",
+        "bbox": [
+          0.44,
+          0.48,
+          0.94,
+          0.72
+        ]
+      },
+      {
+        "caption": "tall sunlit arched corridor windows overlooking green courtyard",
+        "bbox": [
+          0.04,
+          0.02,
+          0.68,
+          0.26
+        ]
+      },
+      {
+        "caption": "oak classroom doorway along cream plaster hallway wall",
+        "bbox": [
+          0.14,
+          0.72,
+          0.8,
+          0.96
+        ]
+      }
+    ]
   }
 }

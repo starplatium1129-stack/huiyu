@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "jeanne_nsfw_bath_white_lace_solo",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 241,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "jeanne_nsfw_bath_white_lace_solo",
-    "title": "圣女贞德 · 圣泉湿身的白蕾丝独奏",
+    "title": "圣女贞德 · 圣泉岩洞的静夜祈祷",
     "category": "单人成人",
     "characterId": "jeanne_d_arc",
-    "description": "远离战火的古老岩窟圣泉之中，清泉自岩缝潺潺涌出，泛着神圣澄澈的幽蓝光泽。贞德解下厚重的银白胸甲，仅着一身洁白的刺绣蕾丝吊带衬裙浸入泉中。清泉将薄薄的白蕾丝彻底湿透，紧密贴合着她匀称柔美的身躯与神圣曲线。金色的麻花辫被打湿贴在颈侧，她双手合十按在胸前，紫眸清澈纯洁，带着无暇的虔诚与温情凝视着守护身旁的你。",
-    "location": "教堂后院圣泉池",
-    "action": "浸入清澈圣泉岩洞中，湿水白蕾丝小衣贴身，双手合十按胸，紫眸虔诚圣洁凝望观众",
+    "description": "教堂后院清澈的圣泉岩洞静谧神圣，她静坐于浅水岩阶上双手合十按于胸前，轻垂眼帘虔诚默祷。",
+    "location": "教堂后院清澈幽静的圣泉岩洞池",
+    "action": "静坐于清澈圣泉的天然岩阶上，双手合十轻按胸前，眼帘微垂侧首望向水波映出的点点烛光",
     "timeOfDay": "深夜",
-    "lighting": "圣泉水底微光与洞窟上方透下的神圣天光",
-    "camera": "from front, facing viewer, looking directly at viewer, eye contact, cowboy shot, eye level",
-    "mood": "圣女的纯洁圣美与澄澈动人",
+    "lighting": "岩壁龛内白烛散发出暖柔圣光，与岩洞上方洒入的银蓝月辉在清澈水面交融",
+    "camera": "略高斜侧广角抓拍，借前景水波光斑与岩洞拱顶营造庄严景深",
+    "mood": "圣洁、静谧、庄严温柔",
     "sceneTags": [
       "cave",
       "holy_spring",
@@ -27,28 +27,43 @@
       "facing_viewer",
       "eye_contact"
     ],
-    "promptProse": "Jeanne sits at the edge of the sacred spring facing the viewer, wearing a delicate white lace camisole that clings translucently to her wet skin, revealing her delicate collarbone, cleavage, and shoulders beaded with water droplets; heavenly sunbeams filter through chapel arches onto her serene expression.",
+    "promptProse": "She sits peacefully on a smooth wet stone ledge within a secluded cavern spring behind an old stone chapel, clasping her hands serenely before her heart while looking gently downward at floating candle reflections. Crystal-clear turquoise spring water, mossy granite walls, and delicate flickering white taper candles tucked in carved alcoves frame the sacred pool. A neatly folded linen cloth, a few fallen white lilies, and smooth river pebbles rest cleanly along a dry stone shelf nearby. An arched mossy opening reveals deep starry night sky on the left, a tiny trickle cascades gently down wet stone on the right, and shadowed vaulted rock rises quietly behind. Warm golden candle glow contrasts delicately against cool silver moonlight pouring through the cave roof as faint steam curls upward, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "cowboy shot",
-      "eye level",
-      "facing viewer",
-      "looking at viewer",
-      "in water",
-      "sacred spring",
-      "hands clasped",
-      "silver cross",
-      "gentle blush",
-      "chapel grotto",
-      "shafts of light",
-      "moonlight"
+      "sitting on stone ledge",
+      "clasped hands",
+      "looking down",
+      "serene prayer pose",
+      "cavern spring pool",
+      "clear turquoise water",
+      "warm water",
+      "mossy granite walls",
+      "white taper candles",
+      "carved stone alcoves",
+      "folded linen cloth",
+      "white lilies",
+      "river pebbles",
+      "mossy cavern arch",
+      "night stars",
+      "cascading water trickle",
+      "vaulted stone ceiling",
+      "sacred grotto",
+      "golden candle glow",
+      "silver moonlight",
+      "warm and cool contrast",
+      "rising mist",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "solemn peaceful mood"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -57,7 +72,7 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Immersed in the clear grotto spring, she clasps a silver cross at her chest as her soaked white lace camisole clings transparently over her cleavage. Soft moonlight shafts through the stone arch onto her blush.",
+    "animaCaption": "She sits serenely on a wet stone ledge inside a quiet cavern spring, clasping her hands gently while gazing downward at candlelit ripples. Clear spring water, mossy rock walls, and glowing white candles in small alcoves surround the sacred pool. A folded linen cloth, fallen white lilies, and smooth pebbles rest on a dry ledge beside her. A mossy cavern arch shows night stars on the left, a stream trickles right, and vaulted stone recedes behind. Golden candle glow meets cool silver moonlight as light mist drifts upward, captured in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [
       "white lace camisole",
       "wet clothes",
@@ -67,6 +82,41 @@
       "cleavage",
       "bare shoulders"
     ],
-    "adultArtistHint": ""
+    "adultArtistHint": "",
+    "mossCharacterBox": [
+      0.15,
+      0.3,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved rock alcove holding flickering white taper candles",
+        "bbox": [
+          0.18,
+          0.72,
+          0.64,
+          0.95
+        ]
+      },
+      {
+        "caption": "mossy cavern arch opening to deep starry night sky",
+        "bbox": [
+          0.04,
+          0.03,
+          0.62,
+          0.26
+        ]
+      },
+      {
+        "caption": "dry rock ledge with folded linen cloth and white lilies",
+        "bbox": [
+          0.64,
+          0.08,
+          0.94,
+          0.32
+        ]
+      }
+    ]
   }
 }

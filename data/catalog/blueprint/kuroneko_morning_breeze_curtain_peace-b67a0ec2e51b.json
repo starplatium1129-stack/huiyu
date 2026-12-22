@@ -1,50 +1,98 @@
 {
   "kind": "blueprint",
   "id": "kuroneko_morning_breeze_curtain_peace",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2267,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kuroneko_morning_breeze_curtain_peace",
     "characterId": "kuroneko",
     "outfitId": "sheer_black_lace_babydoll",
-    "title": "五更琉璃 · 晨风窗纱下的安宁凝眸",
+    "title": "五更琉璃 · 晨风窗纱下的安宁红茶",
     "category": "私密温存",
-    "description": "清晨的薄风吹起窗前轻柔的白纱，淡金色的朝阳洒在少女白皙如瓷的脸庞上。琉璃靠坐在窗边的软垫上，只穿着一件略显宽大的黑色印花长T恤，露出一侧圆润的雪肩与光洁锁骨。手中端着温热的红茶杯，姬发式齐刘海在晨风中轻轻晃动，嘴角泛着难得恬淡舒心的温柔微笑，眼眸清澈明亮。",
-    "recommendedSize": "832x1216",
-    "location": "sun-drenched bedroom with billowing white sheer curtains",
-    "action": "手中端着温热的红茶杯，姬发式齐刘海在晨风中轻轻晃动，嘴角泛着难得恬淡舒心的温柔微笑",
+    "description": "阳光充沛的卧室里，白色窗纱被晨风吹得高高扬起，她安静坐在窗边矮凳上，双手捧着温热的红茶杯，侧眸望向随风晃动的树影。",
+    "recommendedSize": "1536x960",
+    "location": "晨风吹动白色窗纱的阳光卧室窗畔",
+    "action": "安静坐在窗边低矮木凳上，双手捧着温热红茶杯，微微侧头望向窗外晃动的晨风树影",
     "timeOfDay": "morning",
-    "lighting": "pure cool early morning daylight warming into golden sunbeam",
-    "camera": "medium_shot",
-    "mood": "温存与宁静",
-    "promptProse": "Sitting beside an open window with sheer curtains dancing in the breeze, Kuroneko holds a cup of hot tea in an oversized black shirt. Her bare shoulder catches morning light as she smiles with peaceful contentment.",
+    "lighting": "清澈明朗的晨光穿透半透明白纱，柔和照亮屋内木地板与茶杯热气",
+    "camera": "微俯斜侧广角构图，前景自然虚化飘起的窗纱边角",
+    "mood": "恬淡、舒心、清爽而富有晨间宁静感",
+    "promptProse": "She sits peacefully on a small wooden bench beside a sunlit bedroom window, cradling a warm porcelain teacup of black tea in both hands looking off-camera toward tree branches shifting outside. Nearby rest a low round stool carrying a toast plate and a folded dark linen cloth. Clutter includes an open hardcover novel, a silver teaspoon, and a ceramic coaster. To the left stands a neat desk lined with stacked notebooks and a sleeping mug warmer, to the right tall open windows spill breezy golden daylight through billowing white sheer curtains, and a tidy bookshelf fades behind her. Bright airy morning light contrasts softly with cool indoor wood shadows as delicate tea steam rises into the moving curtain breeze, in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "hime cut",
-      "oversized t-shirt",
-      "bare shoulders",
-      "collarbone",
-      "sitting",
-      "window",
-      "curtains",
-      "wind",
-      "teacup",
-      "morning light",
-      "sunbeam",
-      "blush",
-      "gentle smile",
-      "looking at viewer",
-      "medium shot"
+      "sitting calmly",
+      "holding teacup",
+      "looking out window",
+      "averted gaze",
+      "wooden bench",
+      "black tea",
+      "porcelain teacup",
+      "tea steam",
+      "low round stool",
+      "buttered toast",
+      "folded linen cloth",
+      "hardcover novel",
+      "silver teaspoon",
+      "ceramic coaster",
+      "neat desk",
+      "stacked notebooks",
+      "open window",
+      "sheer white curtains",
+      "swaying trees",
+      "tidy bookshelf",
+      "bright morning light",
+      "cool wood shadows",
+      "billowing curtain",
+      "morning",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "peaceful mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kuroneko sitting by a morning window with tea in an oversized t-shirt, smiling serenely.",
+    "animaCaption": "She sits calmly on a wooden bench beside a sunny window, holding a warm black teacup and gazing out at swaying trees. A low stool holds buttered toast and a folded dark linen cloth near her feet. Clutter includes an open hardcover novel, a silver teaspoon, and a ceramic coaster. A neat desk stands on the left, billowing white sheer curtains fill the right, and a bookshelf fades behind her. Bright morning light softens cool indoor shadows as tea steam drifts upward, framed in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall open bedroom windows with billowing white sheer curtains in the breeze",
+        "bbox": [
+          0.05,
+          0.72,
+          0.82,
+          0.98
+        ]
+      },
+      {
+        "caption": "a low round wooden stool holding a plate of toast and open hardcover novel",
+        "bbox": [
+          0.62,
+          0.04,
+          0.94,
+          0.28
+        ]
+      },
+      {
+        "caption": "a neat wooden desk holding stacked notebooks along the left wall",
+        "bbox": [
+          0.2,
+          0.03,
+          0.58,
+          0.22
+        ]
+      }
+    ]
   }
 }

@@ -1,58 +1,99 @@
 {
   "kind": "blueprint",
   "id": "la_folia_royal_garden_promenade",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2197,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-08T12:28:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "la_folia_royal_garden_promenade",
     "characterId": "la_folia_rihavein",
     "outfitId": "aldikia_royal_uniform",
-    "title": "拉·芙利亚 · 皇家花园的霸道挽臂",
+    "title": "拉·芙利亚 · 皇家玫瑰园的午后小憩",
     "category": "浪漫约会",
-    "description": "王宫喷泉环绕的凡尔赛式玫瑰花园中，拉·芙利亚当着满朝亲贵大臣的面大大方方挽紧你的手臂，昂着下巴向全天下宣布你就是她唯一的准夫婿。",
-    "recommendedSize": "832x1216",
-    "location": "grand palace rose garden with marble fountains",
-    "action": "当着满朝亲贵大臣的面大大方方挽紧你的手臂，昂着下巴向全天下宣布你就是她唯一的准夫婿",
+    "description": "凡尔赛式皇家玫瑰花园里喷泉轻响，少女轻坐在雕花白石长凳上，指尖轻捻一枝带露粉玫瑰，侧首望向波光粼粼的水池与远方花廊。",
+    "recommendedSize": "1536x960",
+    "location": "皇家宫廷玫瑰花园喷泉边",
+    "action": "轻坐在白石长凳上指尖轻捻玫瑰，侧首望向喷泉水池",
     "timeOfDay": "afternoon",
-    "lighting": "regal golden afternoon sunshine pouring over classical marble statues",
-    "camera": "regal three-quarter medium shot in sunlit palace rose garden framed by marble fountains",
-    "mood": "温存与端庄",
-    "promptProse": "Framed in a stately three-quarter medium shot along a Versailles-style palace rose garden surrounded by sparkling marble fountains and classical statues, La Folia stands with her chin lifted proudly and a triumphant, radiant royal smile directed toward the viewer. Warm golden afternoon sunlight bathes the blooming roses and carved stone.",
+    "lighting": "明媚暖金午后日光穿透枝叶洒在石凳与花瓣上，喷泉水雾折射清辉",
+    "camera": "微俯斜侧宽景抓拍，花篱与喷泉水景铺展优雅纵深，横图构图",
+    "mood": "典雅、明朗、宫廷浪漫",
+    "promptProse": "Sitting poised on a sculpted white marble garden bench beneath a blooming trellis, she gently twists the stem of a freshly clipped pale rose between her fingers while looking off to the side toward the sparkling fountain pool. A dainty silver tea service on a low wrought-iron side table and a folded silk-ribboned parasol occupy the foreground beside the bench. Scattered fallen petals along the pale gravel path, faint lichen dusting the bench base, and tiny water droplets shimmering on broad rose leaves enrich the regal courtyard. Clipped boxwood parterres and towering limestone balustrades rise gracefully to the left, while tiered marble fountains, classical statues, and sunlit palace arches stretch across the right. Warm golden afternoon sunlight contrasts against cool emerald garden shadows, delicate spray drifts across the basin surface, photographed from a slightly elevated three-quarter candid wide angle with soft floral depth of field.",
     "promptTokens": [
-      "royal palace garden",
-      "blooming rose beds",
+      "1girl",
+      "solo",
+      "sitting",
+      "looking to the side",
+      "gentle smile",
+      "marble bench",
+      "rose stem",
+      "white roses",
+      "pink roses",
+      "trellis",
+      "tea service",
+      "wrought-iron table",
+      "parasol",
+      "gravel path",
+      "fallen petals",
+      "garden lichen",
+      "boxwood hedge",
+      "balustrade",
       "marble fountain",
-      "classical statues",
-      "standing",
-      "proud regal posture",
-      "hand on hip",
-      "chin raised",
-      "looking at viewer",
-      "triumphant playful smile",
+      "classical statue",
+      "palace arches",
+      "water spray",
       "afternoon",
-      "golden afternoon sunlight",
-      "warm palace reflections",
-      "medium shot",
+      "warm sunlight",
+      "cool green shadows",
+      "warm and cool contrast",
+      "fantasy royal garden",
+      "slightly elevated angle",
       "three-quarter view",
+      "wide shot",
+      "candid",
       "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "In a stately three-quarter medium shot in a sunlit palace rose garden by marble fountains, she stands with chin raised and a triumphant royal smile bathed in golden afternoon sunlight.",
+    "animaCaption": "Seated poised on a white marble bench beneath a floral trellis, she twirls a pale rose stem and looks sideways toward the sunlit fountain. A silver tea service on a low wrought-iron table and a closed parasol sit nearby. Fallen rose petals on pale gravel, subtle bench lichen, and leaf droplets enrich the garden edge. Trimmed boxwood hedges and limestone walls rise to the left, while marble fountains and distant palace arches open on the right. Golden afternoon beams meet cool leafy shadows through fine fountain spray, framed in an elevated candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "sceneTags": [
-      "palace_garden",
-      "marble_fountain",
-      "roses",
-      "standing",
-      "proud_smile",
-      "regal_posture",
-      "afternoon_sunlight",
-      "medium_shot"
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.85,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "silver tea service arranged on a small wrought-iron garden side table",
+        "bbox": [
+          0.54,
+          0.08,
+          0.82,
+          0.3
+        ]
+      },
+      {
+        "caption": "tiered white marble fountain sparkling with fine afternoon water spray",
+        "bbox": [
+          0.22,
+          0.68,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "blooming trellis arch draped with pale pink and white climbing roses",
+        "bbox": [
+          0.06,
+          0.04,
+          0.38,
+          0.32
+        ]
+      }
     ]
   }
 }

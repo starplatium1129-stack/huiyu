@@ -1,42 +1,52 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_matcha_bakery_trial",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1846,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "nakano_miku_matcha_bakery_trial",
     "characterId": "nakano_miku",
     "title": "中野三玖 · 烘焙工坊的抹茶试吃",
     "category": "现代日常",
     "outfitId": "matcha_bakery_apron",
-    "description": "温馨明亮的烘焙工坊操作台前，系着抹茶绿围裙的三玖脸颊上沾着些许雪白的面粉。她小心翼翼地捧起刚刚出炉的翠绿抹茶面包凑到你嘴边，眼神里交织着期待与一丝难为情——「这是照着新配方烤的……能、能帮我试吃一口吗？难吃的话……也可以直说的。」",
-    "action": "脸颊沾着面粉，双手捧着抹茶面包往前递，眼神羞涩期待",
+    "description": "午后阳光铺满烘焙工坊的不锈钢操作台，她坐在高脚圆凳上俯身托着烤盘里的抹茶面包，目光略带腼腆地垂落到面点上。",
+    "action": "坐在操作台前的木凳上，双手稳稳托住放着抹茶面包的瓷盘，低头仔细查看面包的烤色",
     "location": "阳光烘焙工坊操作间",
     "timeOfDay": "午后",
-    "mood": "温馨羞涩",
-    "lighting": "操作台上方暖黄吊灯与柔和窗光",
-    "camera": "sweet first-person slightly high three-quarter counter angle with foreshortened warm matcha bread offered in both hands, medium shot",
+    "mood": "温柔腼腆、认真细致、茶香四溢",
+    "lighting": "大面落地窗午后暖光均匀洒在白面粉与翠绿抹茶粉上，阴影清澈柔和",
+    "camera": "斜侧微俯广角拍摄，纳入操作台上的烘焙器具与窗外绿意",
     "promptTokens": [
-      "bakery",
-      "flour on cheek",
-      "holding bread",
-      "green bread",
-      "feeding",
-      "blush",
-      "shy",
-      "warm lighting",
-      "medium shot",
-      "standing",
-      "both hands",
-      "window light",
-      "pendant light",
-      "pov",
-      "slightly high angle",
-      "three-quarter view",
-      "foreshortening",
-      "depth of field"
+      "sitting on stool",
+      "leaning forward",
+      "looking down",
+      "matcha buns",
+      "ceramic plate",
+      "bakery counter",
+      "stainless steel table",
+      "bamboo tea whisk",
+      "matcha powder bowl",
+      "wire cooling rack",
+      "measuring spoons",
+      "parchment paper",
+      "glass sugar jar",
+      "white flour dusting",
+      "industrial windows",
+      "baking tray rack",
+      "potted herbs",
+      "floating flour motes",
+      "afternoon sunlight",
+      "cool steel reflections",
+      "bright daylight",
+      "soft shadows",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "warm bakery",
+      "gentle mood"
     ],
     "sceneTags": [
       "bakery",
@@ -53,12 +63,47 @@
       "foreshortening",
       "depth_of_field"
     ],
-    "promptProse": "Captured from a sweet first-person slightly high three-quarter angle across the warm wooden bakery counter, Miku offers freshly baked green matcha bread forward in both hands with subtle foreshortening and a shy flour-dusted blush.",
+    "promptProse": "She perches forward on a round wooden stool at the sunlit bakery counter, gazing shyly downward away from the viewer as both hands gently steady a ceramic plate holding two fresh matcha buns. A bamboo tea whisk, a tiny ceramic dish of green powder, and a cooling wire rack rest across the flour-dusted stainless surface in front of her. Fine smudges of white flour scatter around measuring spoons, crumpled parchment paper, and a small glass jar of sugar. Tall industrial windows spill bright daylight across the left wall, tiered metal baking trays line the right edge, and potted herbs sit softly out of focus along the rear sill. Crisp afternoon sunlight highlights floating flour specks against cool brushed steel shadows, composed in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Captured from a sweet first-person slightly high three-quarter angle across the bakery counter, she holds out fresh matcha bread in both hands with a cute speck of flour on her blushing cheek."
+    "animaCaption": "She sits leaning forward on a wooden stool at a bright bakery counter, looking down shyly while steadying a ceramic plate of freshly baked matcha buns. A bamboo whisk, a small bowl of green powder, and a wire cooling rack sit across the flour-dusted table. Scattered flour smears surround measuring spoons, crinkled baking paper, and a small sugar jar. Broad windows flood the left wall with daylight, metal tray racks border the right, and potted herbs line the background sill. Warm afternoon rays illuminate drifting flour dust over cool steel reflections, captured in an elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic plate with two fresh green matcha buns",
+        "bbox": [
+          0.56,
+          0.34,
+          0.72,
+          0.56
+        ]
+      },
+      {
+        "caption": "wire cooling rack with baked bread on the right",
+        "bbox": [
+          0.54,
+          0.66,
+          0.78,
+          0.9
+        ]
+      },
+      {
+        "caption": "bamboo whisk and small dish of matcha powder",
+        "bbox": [
+          0.64,
+          0.14,
+          0.8,
+          0.3
+        ]
+      }
+    ]
   }
 }

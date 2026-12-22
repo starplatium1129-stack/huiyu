@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "reed_arknights_museum_label",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3087,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-11-06T14:56:43.110Z",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "reed_arknights_museum_label",
     "characterId": "reed_arknights",
     "outfitId": "archive_vest",
     "title": "焰影苇草 · 展柜说明牌",
     "category": "泰拉日常",
-    "description": "她在展柜前读完说明，又回头确认标本的名字，认真记在随身的小本子里。",
-    "location": "博物馆",
-    "action": "阅读展柜的说明牌",
+    "description": "上午安静的博物馆长廊内，高挑玻璃展柜内陈列着古老陶片与金属遗物，她俯身轻倚在展柜低台旁，垂眸静静阅读玻璃旁的说明牌。",
+    "location": "沉静庄重的古典博物馆展厅，玻璃展柜、暖白射灯与抛光石材地面",
+    "action": "轻倚在展柜低矮石质基座旁，双手轻轻交叠身前，垂眸仔细阅读铜制说明牌文字",
     "timeOfDay": "上午",
-    "lighting": "展厅柔光",
-    "camera": "中景，展柜和说明牌同框",
-    "mood": "专注",
+    "lighting": "顶部暖白定向射灯打亮玻璃展品，在暗灰石地上形成柔和漫反射光斑",
+    "camera": "沿展廊中轴略斜的广角画面，凸显馆藏肃穆与安静空间感",
+    "mood": "沉静、庄重、若有所思",
     "sceneTags": [
       "standing",
       "reading exhibit label",
@@ -26,27 +26,79 @@
       "soft lighting",
       "medium shot"
     ],
-    "promptProse": "Inside a tranquil museum gallery, Reed stands thoughtfully before an illuminated glass vitrine housing antique Victorian bronze relics. Holding a small leather notebook and fountain pen, she studies the historical inscription card with focused, gentle eyes beneath focused ceiling spotlights.",
-    "animaCaption": "Standing beside the glass case, she jots down a brief note in her booklet before gazing once more at the ancient artifact.",
+    "promptProse": "She leans gently forward beside the low granite rim of a softly lit glass museum display case, looking down thoughtfully as she reads the angled brass placard text. Inside the spotless glass enclosure rest ancient clay vessel fragments, a tarnished bronze brooch, and miniature numbered acrylic risers. Quiet gallery details add authenticity: velvet stanchion cords stretched smoothly along the floor, faint light reflections on polished travertine slabs, and a folded museum pamphlet tucked under her forearm. Along the left wall, dark olive plaster showcases framed archival ink sketches beneath warm picture lights, while the right corridor recedes smoothly past arched doorways toward additional glowing exhibit halls. Focused overhead gallery spotlights cut crisply through dim ambient shadows, captured in a slightly elevated three-quarter wide shot with clean depth of field.",
+    "animaCaption": "She leans beside the granite rim of a lit glass display case, looking down to read an angled brass placard. Ancient clay fragments, a bronze brooch, and numbered risers rest inside the glass. Velvet stanchion cords, travertine floor reflections, and a folded pamphlet ground the hall. Olive walls with ink sketches line the left while arched doorways lead to glowing halls on the right. Overhead spotlights cut dim shadows in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "reading display label",
+      "leaning against counter",
+      "looking down",
+      "off-camera gaze",
+      "reading plaque",
       "glass display case",
-      "antique artifacts",
-      "holding leather notebook",
-      "small pen",
-      "museum hall",
-      "soft museum spotlights",
-      "quiet gallery",
-      "medium shot"
+      "angled brass placard",
+      "granite case rim",
+      "clay vessel fragments",
+      "bronze brooch",
+      "numbered risers",
+      "velvet stanchion cords",
+      "polished travertine floor",
+      "folded pamphlet",
+      "dark olive wall",
+      "framed ink sketches",
+      "picture lights",
+      "arched museum doorway",
+      "distant exhibit hall",
+      "focused overhead spotlight",
+      "dim ambient shadows",
+      "subtle glass reflection",
+      "serene gallery mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "classical museum interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "lit glass display case holding ancient clay fragments",
+        "bbox": [
+          0.22,
+          0.54,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "framed archival ink sketches under picture lights",
+        "bbox": [
+          0.14,
+          0.03,
+          0.62,
+          0.25
+        ]
+      },
+      {
+        "caption": "velvet stanchion cord along polished travertine floor",
+        "bbox": [
+          0.68,
+          0.05,
+          0.9,
+          0.32
+        ]
+      }
+    ]
   }
 }

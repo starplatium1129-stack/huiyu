@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jalter_throne_hall_meditation",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 181,
   "createdAt": null,
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "jalter_throne_hall_meditation",
     "title": "贞德[Alter] · 王座厅沉思",
@@ -12,13 +12,13 @@
     "characterId": "jeanne_alter",
     "outfitId": "avenger_black_armor",
     "adult": false,
-    "description": "空旷昏暗的王座厅内唯有两旁的火把在无声燃烧，黑贞孤身坐在高高台阶的扶手旁，指尖无聊地敲击着剑柄。察觉到你的脚步声，她眼底的戾气悄然散去——「这么晚了还不去睡觉……算了，反正我也睡不着。过来坐下，陪我说会儿话。」",
+    "description": "幽暗庄严的漆黑王座厅内火光摇曳，她坐在宽阔王座扶手上，一手稳住横在腿上的带鞘剑，指尖轻叩剑柄侧望火光。",
     "location": "漆黑王座厅",
-    "action": "坐在宽阔王座扶手上，一手稳住横在腿上的带鞘剑，另一手指尖轻叩剑柄",
+    "action": "坐在宽阔王座扶手上，一手稳住横在腿上的带鞘剑，另一手指尖轻叩剑柄望向火光",
     "timeOfDay": "night",
-    "lighting": "warm torchlight along the otherwise dark hall",
-    "camera": "medium_shot",
-    "mood": "沉郁幽思",
+    "lighting": "两侧炽热火盆燃起高饱和橙红火光，冷峻月光从高窗微弱洒落在黑石地面",
+    "camera": "low-angle dramatic three-quarter view, candid wide shot, depth of field",
+    "mood": "冷冽、孤独、王座火光下的深沉思绪",
     "sceneTags": [
       "throne_hall",
       "sitting_on_armrest",
@@ -31,26 +31,74 @@
       "torchlight",
       "medium_shot"
     ],
-    "promptProse": "Jeanne Alter sits on the throne armrest, one hand steadying the sheathed sword across her knees while the other taps its hilt. Torchlight catches her face as she looks toward the viewer; the banner stands beside the steps. Warm flickering torchlight along the blackened stone pillars barely pierces the cavernous gloom of the throne hall, casting long dancing shadows behind her.",
+    "promptProse": "She sits perched with composed tension on the broad carved armrest of a dark obsidian throne, steadying a sheathed sword across her lap while tapping the pommel and gazing sideways at firelight. An ornate iron brazier beside the dais burns with curling embers, casting reflections onto stone steps and torn dark banners behind. Drifting ash specks, soot streaks across the black marble floor, and wax drips beside the throne base ground the grim hall. On the left, colossal gothic pillars soar into darkness bathed in orange firelight; on the right, a tall arched lancet window leaks cold silver moonlight onto flagstones; in the background, shadowed colonnades vanish into drifting smoke. Fierce ember orange slashes against icy moonlight across dark metal as sparks drift upward, framed from a low-angle dramatic three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "throne",
-      "sheathed sword",
-      "torch",
-      "medium shot",
-      "sitting on armrest",
-      "boot on step",
-      "looking at viewer",
-      "banner",
-      "firelight",
-      "dim lighting"
+      "sitting on throne armrest",
+      "looking sideways at firelight",
+      "holding sheathed sword",
+      "tapping steel pommel",
+      "black obsidian throne",
+      "dark gothic throne hall",
+      "blazing iron brazier",
+      "rising glowing embers",
+      "torn velvet banners",
+      "carved stone dais",
+      "drifting ash specks",
+      "black marble floor",
+      "near her feet",
+      "ribbed gothic pillars",
+      "tall lancet window",
+      "cold silver moonlight",
+      "fierce orange firelight",
+      "deep charcoal shadows",
+      "floating fire sparks",
+      "dark smoke haze",
+      "solemn solitary mood",
+      "low-angle view",
+      "dramatic three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "dark fantasy interior"
     ],
     "negativeTokens": [
       "banner in hands"
     ],
-    "recommendedSize": "1152x1536",
-    "animaCaption": "The sheathed sword rests across her knees as one hand taps its hilt. Warm flickering torchlight along the blackened stone pillars barely pierces the cavernous gloom of the throne hall, casting long dancing shadows behind her."
+    "recommendedSize": "1536x960",
+    "animaCaption": "She sits perched on the carved armrest of a massive black stone throne, steadying a sheathed sword across her lap while tapping the hilt and gazing sideways at firelight. A blazing iron brazier burns beside the dais, throwing warm reflections over torn dark banners and weathered stone steps. Tiny drifting ash flakes and soot scuffs mark the dark marble floor near her feet. Tall gothic pillars blaze orange on the left, a narrow arched window casts silver moonlight right, and shadowed vaults fade into smoke behind. Hot firelight contrasts cold moonlight as sparks rise upward in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "a blazing iron brazier throwing warm orange sparks",
+        "bbox": [
+          0.36,
+          0.08,
+          0.84,
+          0.28
+        ]
+      },
+      {
+        "caption": "a tall gothic arched window leaking pale silver moonlight",
+        "bbox": [
+          0.06,
+          0.74,
+          0.54,
+          0.94
+        ]
+      },
+      {
+        "caption": "the towering carved black throne behind her",
+        "bbox": [
+          0.1,
+          0.42,
+          0.76,
+          0.72
+        ]
+      }
+    ]
   }
 }

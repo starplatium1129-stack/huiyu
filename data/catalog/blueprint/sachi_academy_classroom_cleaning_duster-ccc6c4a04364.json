@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sachi_academy_classroom_cleaning_duster",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1187,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:36:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "sachi_academy_classroom_cleaning_duster",
     "title": "小岭幸 · 放学后的一尘不染大扫除",
@@ -14,13 +14,13 @@
     "coverageTags": [
       "daily"
     ],
-    "description": "放学后夕阳余晖染红的空教室里，所有课桌椅整齐划一得如同用尺子量过。幸手持羽毛除尘掸，正踮起脚尖仔细拂去黑板顶槽的最后一抹微尘。围裙带在身后系成完美的蝴蝶结，丰满匀称的身段在紧身女仆装包裹下勾勒出诱人弧度，脸上带着对一尘不染的执着与开朗满足。",
+    "description": "夕阳斜照空旷教室，她跪坐在讲台木椅边仔细擦拭黑板槽缝，神情专注认真。",
     "location": "夕阳斜照整洁空教室内",
-    "action": "踮脚举起羽毛掸仔细打扫黑板顶框，女仆围裙勾勒出曼妙腰身，神态认真虔诚",
+    "action": "单膝蹲跪在课桌旁微倾身体，手持羽毛掸轻轻拂去黑板底槽与讲台边缘的粉笔灰",
     "timeOfDay": "日落",
-    "lighting": "教室窗外透入的浓郁金色夕阳与黑板微尘光带",
-    "camera": "full body, three-quarter view, raised duster and feet visible",
-    "mood": "认真治愈",
+    "lighting": "金黄日落透过高窗斜铺地板，扬起的细微粉尘在光柱中闪烁",
+    "camera": "略低的斜侧宽幅构图，课桌列队延伸出深邃透视，宽画幅",
+    "mood": "认真、安静、带着放学后余温的治愈日常",
     "sceneTags": [
       "classroom",
       "cleaning",
@@ -31,28 +31,75 @@
       "diligence",
       "sunset"
     ],
-    "promptProse": "Framed in a warm three-quarter full-body shot inside an immaculately tidy after-school classroom bathed in sunset gold, Sachi rises onto her tiptoes stretching one arm high to sweep the upper blackboard frame with a feather duster, her face lit with earnest, cheerful diligence. Low amber sunset rays illuminate a shimmering trail of dust above the orderly desks.",
+    "promptProse": "She crouches beside the wooden teacher podium inside a quiet sunlit classroom, guiding a feather duster carefully along the chalk tray while looking down at pale powder gathering on the rail. Nearby rest a tin bucket half-filled with clear water, a neatly folded linen cloth on the desk corner, and a stack of colorful chalk boxes aligned by length. Small everyday details include chalk smudges along the slate edge, a discarded paper note tucked inside a desk cubby, and stray dust motes drifting near her feet. On the left, tall sliding windows glow orange beneath half-drawn cream curtains, while on the right rows of pale wood student desks recede toward a sliding rear door. Warm sunset beams carve bright geometric patches across cool corridor shadows as floating dust glimmers softly, shot in a slightly low three-quarter candid wide shot with crisp depth of field.",
     "promptTokens": [
-      "empty school classroom",
-      "orderly wooden desks",
-      "green blackboard",
-      "standing",
-      "tiptoes",
-      "reaching high",
-      "holding feather duster",
-      "dusting blackboard top frame",
-      "diligent cheerful smile",
-      "floating dust motes",
-      "late afternoon",
+      "classroom",
       "sunset",
-      "rich golden window light",
-      "slanted sunbeams",
-      "full body",
+      "crouching",
+      "looking down",
+      "feather duster",
+      "chalkboard",
+      "chalk tray",
+      "wooden podium",
+      "tin bucket",
+      "folded linen cloth",
+      "chalk boxes",
+      "wooden desks",
+      "sliding windows",
+      "cream curtains",
+      "chalk dust",
+      "paper note",
+      "polished wood floor",
+      "floating dust motes",
+      "golden hour",
+      "long shadows",
+      "warm sunlight",
+      "cool shade",
+      "quiet school",
+      "slightly low angle",
       "three-quarter view",
-      "depth of field"
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
-    "animaCaption": "In a warm three-quarter full-body shot in a sunset-lit empty classroom, she rises on tiptoes sweeping the top blackboard frame with a feather duster in earnest cheerfulness amid golden dust-lit sunbeams."
+    "recommendedSize": "1536x960",
+    "animaCaption": "She crouches beside a wooden podium in a sunlit classroom, sweeping a feather duster along the chalk tray while looking down at fine dust. A tin water bucket, folded linen cloth, and neat chalk boxes sit nearby. Chalk marks, a tucked paper note, and stray dust motes appear near her feet. Tall sliding windows glow orange on the left while rows of wooden desks stretch toward a rear door on the right. Warm sunset light illuminates drifting dust against cool shadows in a slightly low candid wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tin cleaning bucket filled with clear water",
+        "bbox": [
+          0.64,
+          0.14,
+          0.86,
+          0.3
+        ]
+      },
+      {
+        "caption": "stack of chalk boxes and folded linen cloth on desk",
+        "bbox": [
+          0.46,
+          0.66,
+          0.66,
+          0.86
+        ]
+      },
+      {
+        "caption": "rows of empty wooden school desks receding rightward",
+        "bbox": [
+          0.42,
+          0.72,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

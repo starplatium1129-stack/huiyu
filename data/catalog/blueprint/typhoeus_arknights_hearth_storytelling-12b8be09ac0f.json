@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "typhoeus_arknights_hearth_storytelling",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19087,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-11-27T02:39:02.455123100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "typhoeus_arknights_hearth_storytelling",
     "characterId": "typhoeus_arknights",
     "title": "提弗洛斯 · 壁炉软毯边轻述萨米旧事",
     "category": "相伴日常",
-    "action": "盘腿坐在壁炉前毛毯上翻开旧笔记本轻声讲述",
+    "action": "盘腿坐在壁炉前编织毯上，低头翻开膝头的旧野外笔记本",
     "location": "前哨木屋壁炉休息室",
     "timeOfDay": "夜晚",
-    "lighting": "温暖跃动的壁炉橙红火光映亮侧脸",
-    "camera": "cowboy shot",
-    "mood": "静谧悠远",
-    "description": "木柴在石砌壁炉里发出细碎的噼啪声。提弗洛斯盘腿坐在厚实的编织毛毯上，膝头摊开一本贴满雪松干叶的旧笔记本，橙红火光映在她粉紫色的眼底。她压低嗓音，像萨米老猎人那样娓娓道来风雪深处的古老传闻。",
+    "lighting": "warm crackling fireplace glow balanced by cool blue night shadow along the log walls",
+    "camera": "low-angle three-quarter wide shot, intimate depth of field",
+    "mood": "nostalgic, snug, fireside quiet",
+    "description": "夜晚的前哨木屋壁炉休息室被跳动柴火染上琥珀暖光。她盘腿坐在壁炉前的厚实编织毯上，低头翻开膝头微微泛黄的旧野外笔记本，安静回味过往见闻。",
     "outfitId": "hearth_cable_knit",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily",
       "story"
@@ -32,21 +32,73 @@
       "storytelling"
     ],
     "promptTokens": [
-      "cowboy shot",
-      "sitting on rug",
-      "open notebook on lap",
-      "fireplace in background",
+      "photo background",
+      "sitting cross-legged",
+      "looking down",
+      "reading notebook",
+      "weathered field journal",
+      "stone fireplace",
+      "crackling embers",
+      "iron grate",
+      "woven wool rug",
+      "enamel kettle",
+      "brass compass",
+      "ceramic tea mug",
+      "split firewood logs",
+      "log cabin interior",
+      "wooden bookshelf",
+      "woolen cushion",
+      "frosted night window",
       "warm firelight",
-      "soft glow on face",
-      "looking at viewer",
-      "storytelling expression",
-      "gentle smile",
-      "wooden cabin lounge"
+      "cool indigo shadows",
+      "floating ash motes",
+      "flickering glow",
+      "cozy cabin atmosphere",
+      "low-angle shot",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "natural film grain"
     ],
     "negativeTokens": [],
-    "promptProse": "Sitting cross-legged on a woven rug in front of a crackling stone fireplace, Typhoeus rests an open field notebook across her lap and looks up at the viewer with warm firelight dancing across her face.",
-    "animaCaption": "She sits on a woven rug before the warm glow of the fireplace with an open notebook on her lap, speaking softly to the viewer.",
+    "promptProse": "She sits cross-legged on a thick woven rug before a stone hearth, angling her head downward as her fingers turn the yellowed pages of a weathered field notebook resting in her lap. Directly beside her sit a tin enamel kettle, a battered brass compass, and a ceramic mug of cooling tea. Scattered around the floor lie two stacked pine logs, a coiled hemp cord, and a tucked woolen cushion crumpled from use. On the left the broad fieldstone fireplace radiates orange embers behind an iron grate, while the right reveals dark timber walls, a low bookshelf, and a frosted cabin window fading into night. Flickering firelight carves warm highlights against deep indigo room shadows as fine ash specks drift upward in a low-angle three-quarter wide shot.",
+    "animaCaption": "She sits cross-legged on a thick woven rug in front of a stone fireplace, looking down to turn the pages of a worn field notebook in her lap. An enamel kettle, a small brass compass, and a steaming tea mug rest on the rug beside her knee. Nearby lie split firewood logs, a folded woolen cushion, and a short stub pencil. The glowing hearth anchors the left frame, while log cabin shelves and a dark snowy window recede to the right. Warm orange embers contrast with cool night shadows in a low-angle three-quarter wide view.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "a stone fieldstone fireplace with glowing logs and embers behind an iron grate",
+        "bbox": [
+          0.16,
+          0.03,
+          0.8,
+          0.31
+        ]
+      },
+      {
+        "caption": "an open yellowed field notebook with handwritten sketches and notes",
+        "bbox": [
+          0.6,
+          0.42,
+          0.78,
+          0.61
+        ]
+      },
+      {
+        "caption": "a tin enamel kettle and ceramic mug resting on the woven rug",
+        "bbox": [
+          0.64,
+          0.69,
+          0.84,
+          0.86
+        ]
+      }
+    ]
   }
 }

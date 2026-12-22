@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "platinum_bedside_candle_whisper",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3108,
   "createdAt": "2026-11-08T12:40:12.822104+00:00",
-  "updatedAt": "2026-11-22T02:42:52.758299500+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "platinum_bedside_candle_whisper",
     "characterId": "platinum_arknights",
     "outfitId": "midnight_silk_slip",
-    "title": "白金 · 烛影摇曳的榻上依偎",
+    "title": "白金 · 烛影摇曳的榻上静倚",
     "category": "闺房温存",
-    "description": "【静谧深闺卧室·深夜】暖调香薰烛光在丝绒软榻旁静静摇曳。白金侧卧在深色床单上，单手支着下巴，冰蓝细吊带衬托出优美的腰线与背部线条。她指尖轻轻勾弄着你的衣襟，低声诉说着卸下刺客面具后的真实心事。",
-    "location": "丝绒寝居双人床榻",
-    "action": "侧卧倚枕伸手轻勾衣襟低语",
+    "description": "夜深人静的古典丝绒寝居中，她侧卧倚靠着深色软枕，指尖轻搭枕畔缎带边缘，安静望向床头微晃的烛火。",
+    "location": "垂挂深色丝绒幔帐的古典双人床榻",
+    "action": "侧卧倚在厚实软枕上，单手轻触床畔烛台旁的木沿，视线柔和望向摇曳的金色火苗",
     "timeOfDay": "夜深人静",
-    "lighting": "床头琥珀色香薰烛光跳动弱光",
-    "camera": "high angle, medium close-up",
-    "mood": "深情依恋",
+    "lighting": "黄铜烛台散发出温暖摇曳的橙金微光，将深色丝绒帷幔映衬得浓郁深邃",
+    "camera": "略高斜侧广角构图，透过前景帷幔边角与花瓶虚化取景",
+    "mood": "静谧、幽暗、典雅、温存",
     "sceneTags": [
       "lying on side",
       "on bed",
@@ -27,26 +27,40 @@
       "tender smile",
       "intimate"
     ],
-    "promptProse": "Lying gracefully on her side across dark velvet bedding in a quiet bedroom at night, Platinum rests her cheek on a pillow and reaches gently toward the viewer with an unguarded smile. Warm flickering candlelight glints over her ice-blue silk slip dress with slender spaghetti straps, scalloped lace trim, and high side slit.",
-    "animaCaption": "Lying on her side on dark bedding in an ice-blue lace-trimmed silk slip dress, she rests her cheek against the pillow and reaches out with a soft, intimate smile. Flickering bedside candlelight traces warm amber highlights along her collarbone and silk folds.",
+    "promptProse": "She reclines sideways against deep velvet pillows on a grand draped bed, looking quietly aside toward the gentle trembling flame of a bedside brass taper candle. On the foreground dark oak nightstand sit the glowing candlestick dripping amber wax, a crystal goblet holding dark ruby liquid, and a folded handwritten note. Subtle nocturnal clutter settles at the corner with a soft blanket pooled loosely near her feet, a small pearl-inlaid hairpin, and a single dried white rose. To the left cascade heavy velvet bed curtains catching golden highlights, while carved dark wood paneling and shadowed arches fade into the silent right background. Rich amber candlelight brushes softly across cool obsidian shadows as faint wax smoke drifts upward in the still air from a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She reclines sideways against velvet pillows on a draped bed, looking aside toward the trembling flame of a brass taper candle. The glowing candlestick, a crystal goblet of ruby liquid, and a folded note rest on the dark oak nightstand. A soft blanket near her feet, a pearl-inlaid hairpin, and a dried white rose add subtle detail. Heavy velvet curtains hang on the left while carved wood paneling and shadowed arches recede into the right background. Warm amber candlelight meets deep obsidian shadows with rising smoke in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "lying",
-      "on side",
-      "on bed",
-      "pillow",
-      "reaching towards viewer",
-      "tender smile",
-      "looking at viewer",
-      "bedroom",
-      "dark sheets",
+      "reclining sideways",
+      "looking aside",
+      "off-camera gaze",
+      "velvet pillows",
+      "draped bed",
+      "brass candlestick",
+      "taper candle",
+      "amber wax",
+      "crystal goblet",
+      "dark oak nightstand",
+      "folded note",
+      "soft blanket",
+      "pearl hairpin",
+      "dried white rose",
+      "velvet curtains",
+      "wood paneling",
+      "shadowed arches",
       "candlelight",
-      "dim lighting",
-      "warm shadows",
-      "high angle",
-      "medium close-up"
+      "obsidian shadows",
+      "wax smoke",
+      "classical boudoir",
+      "intimate night",
+      "rich textures",
+      "depth of field",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "cinematic lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R18",
     "coverageTags": [
@@ -63,6 +77,41 @@
       "side slit",
       "bare shoulders"
     ],
-    "nsfwProse": "She wears an ice-blue silk slip dress with slender spaghetti straps, scalloped lace neckline trim, an open back, and a high side slit."
+    "nsfwProse": "She wears an ice-blue silk slip dress with slender spaghetti straps, scalloped lace neckline trim, an open back, and a high side slit.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.85,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass candlestick with flickering taper flame",
+        "bbox": [
+          0.22,
+          0.74,
+          0.58,
+          0.92
+        ]
+      },
+      {
+        "caption": "crystal goblet and dried white rose on nightstand",
+        "bbox": [
+          0.6,
+          0.72,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "heavy velvet bed curtains in warm highlight",
+        "bbox": [
+          0.04,
+          0.02,
+          0.74,
+          0.24
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakura_school_library_reading",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 186,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "sakura_school_library_reading",
     "title": "间桐樱 · 图书室窗边",
@@ -12,13 +12,13 @@
     "characterId": "matou_sakura",
     "outfitId": "homurahara_uniform",
     "adult": false,
-    "description": "午后放学后的图书室角落，樱安静地倚靠在窗边的长桌旁翻看着花卉种植图册，金色光尘在她的紫发间缓缓跳跃。察觉到你在对面坐下，她将食指轻轻按在唇上——「嘘……图书室要保持安静哦。不过能和学长坐在一起看书，真的好开心。」",
-    "location": "学校图书室",
-    "action": "倚在窗边长桌旁，将花卉种植图册摊在桌上，一手压页另一手食指抵唇提醒安静",
+    "description": "午后阳光透过百叶窗洒在长桌上，她倚桌翻阅花卉图册，指尖轻压书页专注阅读。",
+    "location": "学校图书室窗边阅览区",
+    "action": "坐在窗边厚重木椅上，身体前倾轻倚长桌，双手压住摊开的花卉图册，垂眼细读插图与笔记",
     "timeOfDay": "afternoon",
-    "lighting": "window_light",
-    "camera": "medium_portrait",
-    "mood": "恬淡平静",
+    "lighting": "明朗午后日光经百叶窗切成细长光带，与书架深处的静谧阴影形成对比",
+    "camera": "斜侧三分之二宽幅构图，书架纵列拉出安静透视",
+    "mood": "恬静、知性、散发着纸张与阳光气息的午后",
     "sceneTags": [
       "school_library",
       "window_table",
@@ -32,22 +32,79 @@
       "afternoon_light",
       "medium_shot"
     ],
-    "promptProse": "Sakura holds the gardening album open with her left hand, her right index finger at her lips toward the viewer across the table. Afternoon light reaches the page.",
+    "promptProse": "She leans comfortably forward on a solid oak reading table beside tall library windows, fingertips resting gently on the open pages of an illustrated botanical atlas while she looks down in absorbed reading. Beside the volume lie a glass tumbler of amber iced tea, a slender brass bookmark resting beside colored pencils, and a folded linen cloth tucked beneath a small ceramic saucer. Quiet clutter includes stacked hardcover encyclopedias tilted slightly, sticky notes peeking from reference tabs, and stray eraser crumbs scattered near her feet. On the left, sunlit slatted blinds paint crisp golden stripes over pale floorboards, while on the right towering walnut bookshelves recede into hushed dim aisles filled with numbered spines. Bright window light contrasts rich brown timber shadows as a gentle breeze stirs sheer curtain hems, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "book",
-      "finger to mouth",
-      "library",
-      "medium shot",
-      "standing",
-      "hand on page",
-      "gentle smile",
-      "window light"
+      "school library",
+      "reading table",
+      "sitting",
+      "leaning on table",
+      "looking down",
+      "open book",
+      "botanical atlas",
+      "oak table",
+      "iced tea glass",
+      "brass bookmark",
+      "colored pencils",
+      "folded linen cloth",
+      "ceramic saucer",
+      "hardcover stack",
+      "sticky notes",
+      "tall windows",
+      "slatted blinds",
+      "walnut bookshelves",
+      "book spines",
+      "light stripes",
+      "warm afternoon light",
+      "cool shadows",
+      "dust motes",
+      "sheer curtain",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her left hand holds the gardening album open while her right index finger rests at her lips."
+    "animaCaption": "She sits leaning forward over an oak library table beside bright windows, fingers holding open a botanical atlas while looking down at the illustrations. A glass of iced tea, brass bookmark, colored pencils, and folded linen cloth sit nearby. Tilted hardcover books, peeking sticky notes, and tiny scuffs add realism near the table base. Sunlit blinds streak light leftward while tall walnut bookshelves vanish into quiet aisles on the right. Crisp afternoon light contrasts warm wood shadows in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.85,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "open illustrated botanical atlas laid flat on oak table",
+        "bbox": [
+          0.64,
+          0.08,
+          0.86,
+          0.32
+        ]
+      },
+      {
+        "caption": "glass of iced tea beside ceramic saucer and colored pencils",
+        "bbox": [
+          0.46,
+          0.68,
+          0.66,
+          0.86
+        ]
+      },
+      {
+        "caption": "towering walnut bookshelf filled with colorful book spines",
+        "bbox": [
+          0.12,
+          0.74,
+          0.76,
+          0.96
+        ]
+      }
+    ]
   }
 }

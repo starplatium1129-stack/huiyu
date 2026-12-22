@@ -1,45 +1,94 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_intimate_suite_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2122,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "kurodate_haruna_intimate_suite_whisper",
     "characterId": "kurodate_haruna",
     "outfitId": "gourmet_executive_fur_coat",
-    "title": "黑馆晴奈 · 私密套房的红晕索吻",
+    "title": "黑馆晴奈 · 高空夜景窗畔的静谧微醺",
     "category": "私密温存",
-    "description": "只有城市夜景反光的高级套房落地玻璃幕墙前，晴奈被温柔抵在玻璃边缘。外衣领口被拉扯微开，向来高高在上的贵族大小姐双手紧紧抓着老师的领带，猩红美眸泛起从未见过的滚烫泪花与极致心动。近在咫尺的急促呼吸中，她微启双唇，等待着最终的亲吻。",
-    "recommendedSize": "832x1216",
+    "description": "夜幕低垂，高层套房的全景落地窗外铺展着如星河般的都市霓虹。她轻倚在窗边软榻上，手执晶莹的高脚杯，侧颜静静凝望窗外流转的车流与夜海。",
+    "recommendedSize": "1536x960",
     "location": "luxury high-rise suite before panoramic night cityscape window",
-    "action": "近在咫尺的急促呼吸中，她微启双唇，等待着最终的亲吻",
+    "action": "轻倚在全景落地窗边软榻上，单手轻握高脚杯，侧首凝望窗外繁华的都市夜海。",
     "timeOfDay": "night",
-    "lighting": "ambient city nightscape reflections from floor-to-ceiling windows",
-    "camera": "close-up",
-    "mood": "柔媚诱人",
-    "promptProse": "Pressed gently against the high-rise panoramic night window, Kurodate Haruna clutches the viewer necktie with flushed cheeks and melting ruby eyes, breathless with romantic passion.",
+    "lighting": "dim warm recessed suite lighting contrasted with shimmering cyan and amber city skyline glow through floor-to-ceiling glass",
+    "camera": "low-angle wide shot from slightly behind the lounge sofa, cinematic depth of field",
+    "mood": "hushed, serene, nocturnal luxury",
+    "promptProse": "She reclines gracefully against a plush charcoal chaise lounge beside a panoramic window, cradling a stemmed crystal wine glass loosely in one hand while gazing out to the side over the sprawling night cityscape. On the smoked-glass side table rest a chilled wine bottle, a heavy cut-glass tumbler, and a small slate tray holding dark chocolate squares. Lived-in suite details appear nearby, including a rumpled cream soft blanket draped across the corner, a flat room-service menu, and an unlit brass wick trimmer. To the left dark walnut cabinetry anchors a recessed amber bar alcove, across the right and background tower floor-to-ceiling windows framing golden highway traffic and glowing skyscrapers. Cool midnight city shimmer plays along the glass against warm dimness as distant headlights drift in a low-angle candid wide shot.",
     "promptTokens": [
-      "against glass",
-      "floor-to-ceiling window",
-      "holding necktie",
-      "parted lips",
-      "heavy blush",
-      "teary eyes",
-      "looking up",
-      "looking at viewer",
-      "city lights",
-      "night",
-      "ambient lighting",
-      "dim lighting",
-      "portrait",
-      "high angle"
+      "reclining on chaise",
+      "leaning back",
+      "holding wine glass",
+      "looking out window",
+      "off-camera gaze",
+      "panoramic window",
+      "floor-to-ceiling glass",
+      "night cityscape",
+      "city bokeh",
+      "charcoal sofa",
+      "soft blanket",
+      "smoked-glass table",
+      "wine bottle",
+      "crystal stemware",
+      "slate tray",
+      "dark chocolate",
+      "walnut cabinetry",
+      "bar alcove",
+      "highway light trails",
+      "recessed lighting",
+      "warm interior glow",
+      "cool midnight blue",
+      "glass reflection",
+      "amber highlights",
+      "low-angle view",
+      "candid wide shot",
+      "cinematic depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Pressed lightly against the panoramic night window, Haruna grips the viewer's necktie in gloved hands and gazes up with glistening eyes and parted lips. Soft reflections from the distant city skyline wash over her flushed cheeks.",
+    "animaCaption": "She reclines on a plush charcoal chaise lounge beside a panoramic window, holding a stemmed crystal glass while gazing out to the side at the night skyline. A smoked-glass table holds a chilled bottle, a slate tray, and dark chocolate squares. A rumpled soft blanket, a flat room-service menu, and a faint coaster mark lie nearby. Walnut cabinetry sits on the left, while vast floor-to-ceiling windows sweep across the right and background over glowing city towers and traffic lines. Warm suite lamplight meets cool midnight neon as distant lights drift in a low-angle wide shot.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.22,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "smoked-glass side table with wine bottle and slate tray",
+        "bbox": [
+          0.58,
+          0.56,
+          0.92,
+          0.88
+        ]
+      },
+      {
+        "caption": "panoramic night cityscape glowing through tall glass window",
+        "bbox": [
+          0.04,
+          0.42,
+          0.66,
+          0.98
+        ]
+      },
+      {
+        "caption": "dark walnut bar alcove with warm recessed shelf lighting",
+        "bbox": [
+          0.08,
+          0.02,
+          0.68,
+          0.22
+        ]
+      }
+    ]
   }
 }

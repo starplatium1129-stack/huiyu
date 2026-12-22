@@ -1,45 +1,55 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_weekend_bookstore_shojo_manga",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1257,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:20:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
-    "action": "双手捧着纯爱少女漫画翻阅，满脸通红沉浸在浪漫幻想中，眼神含情脉脉",
-    "camera": "cowboy shot, eye-level",
+    "action": "屈膝蹲坐在木地板的书架前，双手捧起一本粉色封面的漫画细细翻看，低头沉浸阅读",
+    "camera": "略高的过道斜角广角抓拍，两侧高耸书架形成安静包覆的私密景深，宽画幅",
     "category": "少女心事",
     "characterId": "kotegawa_yui",
     "coverageTags": [
       "manga"
     ],
-    "description": "安静的街角书店中，唯穿象牙色开衫、浅紫衬衫与藏青百褶裙，双手捧着纯爱漫画站在木书架间。柔和暖白灯光照着书页，她读得入神，脸颊泛红。",
+    "description": "下午的街角书店温暖安静，她蹲坐在少女漫画书架前的木地板上，双手捧着一本粉色封面漫画翻阅，脸颊微热沉浸在纸页故事里。",
     "id": "kotegawa_weekend_bookstore_shojo_manga",
-    "lighting": "书店头顶柔和暖白日光灯与木质书架的温润书卷光感",
-    "location": "街角书店少女漫画书架前通道",
-    "mood": "纯情心动",
+    "lighting": "柔和暖白吸顶灯洒下均匀光晕，把五彩缤纷的书脊与光面封套照得明亮温和",
+    "location": "街角书店少女漫画书架前的过道",
+    "mood": "纯情软萌、闲适午后、阅读沉浸",
     "negativeTokens": [],
     "outfitId": "casual_sweater",
-    "promptProse": "Framed in a warm eye-level cowboy shot in the quiet shojo-manga aisle of a corner bookstore, Yui stands completely absorbed between tall wooden bookshelves, holding an open romance manga in both hands with a deep crimson blush and dreamy, entranced eyes. Soft warm-white overhead shop lights illuminate the open pages and timber shelves.",
+    "promptProse": "She sits tucked low on a small cushioned wooden stool in the manga aisle, looking down intently with absorbed wonder as both hands cradle an open pastel comic volume. Foreground details feature neat rows of shrink-wrapped paperbacks, small handwritten recommendation cards, and a canvas tote resting beside her knee. Realistic bookstore clutter includes tiny price label stickers, angled plastic bookends, and a stepped wooden kick-stool tucked under the bay. Brightly colored shelves packed with glossy volumes wall off the left side while sunlit glass storefront doors shimmer at the far right end. Soft warm fluorescent light balances gentle afternoon street glare as pages flutter lightly, captured in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "corner bookstore",
-      "wooden bookshelves",
-      "narrow aisle",
-      "standing",
-      "holding open manga",
-      "both hands",
-      "reading",
+      "sitting on low stool",
       "looking down",
-      "heavy blush",
-      "absorbed dreamy expression",
-      "afternoon",
-      "warm white ceiling lights",
-      "cozy wooden glow",
-      "cowboy shot",
-      "eye level",
-      "depth of field"
+      "corner bookstore",
+      "open manga book",
+      "pastel comic cover",
+      "canvas tote bag",
+      "recommendation cards",
+      "shrink-wrapped books",
+      "price stickers",
+      "plastic bookends",
+      "wooden aisle",
+      "colorful bookshelves",
+      "kick-stool",
+      "sunlit storefront",
+      "warm fluorescent glow",
+      "soft shadows",
+      "cozy weekend",
+      "absorbed reading",
+      "quiet nook",
+      "gentle atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "natural grain",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bookstore",
       "bookshelf",
@@ -54,7 +64,42 @@
       "navy_skirt"
     ],
     "timeOfDay": "下午",
-    "title": "古手川唯 · 休日书店的纯情少女漫画",
-    "animaCaption": "In an eye-level cowboy shot between wooden bookstore shelves, she stands holding an open romance manga in both hands, blushing deeply in absorbed concentration under warm white shop lights."
+    "title": "古手川唯 · 假日书店的少女漫画",
+    "animaCaption": "She sits on a low cushioned stool in the manga aisle, looking down intently at an open pastel comic held in both hands. Shrink-wrapped volumes, recommendation cards, and a canvas tote rest nearby. Price stickers and plastic bookends clutter the wooden bay. Colorful tall shelves line the left while sunlit storefront glass glows at the right end. Warm indoor fluorescent light blends softly with bright afternoon street glare as thin comic pages flutter lightly, framed in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "open pastel manga volume held in hands",
+        "bbox": [
+          0.46,
+          0.4,
+          0.68,
+          0.62
+        ]
+      },
+      {
+        "caption": "canvas tote bag resting on aisle floor",
+        "bbox": [
+          0.68,
+          0.68,
+          0.94,
+          0.92
+        ]
+      },
+      {
+        "caption": "colorful tall wooden bookshelves",
+        "bbox": [
+          0.1,
+          0.02,
+          0.86,
+          0.28
+        ]
+      }
+    ]
   }
 }

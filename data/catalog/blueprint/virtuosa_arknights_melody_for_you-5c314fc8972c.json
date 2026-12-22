@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "virtuosa_arknights_melody_for_you",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3103,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "virtuosa_arknights_melody_for_you",
     "characterId": "virtuosa_arknights",
     "outfitId": "bow_velvet",
-    "title": "塑心 · 留给你的旋律",
+    "title": "塑心 · 音乐室的大提琴余韵",
     "category": "亲密时刻",
-    "description": "她停下演奏，倾身问你最喜欢哪一段。听完回答，她笑着说，下一遍只演奏给你听。",
+    "description": "傍晚的音乐室被斜阳染成温柔琥珀色，琴弦余韵仿佛仍在空气中回荡。她坐于木质乐谱架前轻抱大提琴，垂落琴弓，低头细致翻看手写乐谱。",
     "location": "音乐室",
-    "action": "轻扶琴弓，倾身注视镜头",
+    "action": "怀抱大提琴坐于乐谱架前，轻垂琴弓低头翻看手写乐谱",
     "timeOfDay": "傍晚",
-    "lighting": "暖色侧光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "warm amber evening window light cutting across dark walnut wood grain and dust motes",
+    "camera": "slightly elevated three-quarter wide shot, resonant shallow depth of field",
+    "mood": "lyrical, reflective, lingering dusk",
     "sceneTags": [
       "holding violin bow",
       "leaning toward viewer",
@@ -27,32 +27,79 @@
       "warm light",
       "medium close-up"
     ],
-    "promptProse": "Sitting with her cello in an intimate music salon, Virtuosa lowers her bow slightly and leans forward toward the viewer with an inviting, conspiratorial smile. An ornate brass music stand bearing handwritten scores and the rich glow of shaded floor lamps frame her poised figure.",
-    "animaCaption": "Pausing beside her cello with the bow resting lightly near the strings, she leans forward past the wooden music stand with an amused, inviting smile. Warm amber side light wraps the quiet evening salon around her.",
+    "promptProse": "She sits poised on a cushioned wooden bench in a quiet evening music room, resting a warm varnished cello beside her knee while lowering her bow and turning her gaze down to handwritten sheet music. Directly ahead stand a wrought-iron music stand, a brass metronome ticking softly, and a small block of amber rosin on the polished oak floor. Lived-in practice clutter gathers naturally, including dog-eared score booklets, a tucked cedar pencil behind the stand ledge, and an open velvet-lined instrument case. On the left, tall paneled windows let in slanted golden sunset rays through billowing curtains, while the right shows an upright piano, framed concert posters, and dark bookshelves in shadow. Warm amber shafts illuminate floating rosin dust drifting above the polished wood from a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits on a cushioned wooden bench cradling a gleaming varnished cello, holding her bow low while looking downward to turn handwritten sheet music. An iron music stand, a ticking brass metronome, and a block of amber rosin sit close at hand. Extra score sheets, a short cedar pencil, and an open velvet instrument case rest near the edge. Tall sunlit evening windows brighten the left wall, while a quiet upright piano and dark shelves recede to the right. Golden dusk shafts light swirling dust motes above warm wood grain in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "sitting",
-      "cello",
-      "holding bow",
-      "leaning forward",
-      "looking at viewer",
-      "inviting smile",
-      "music stand",
-      "sheet music",
-      "music room",
-      "indoors",
-      "evening",
-      "warm lighting",
-      "side light",
-      "medium close-up",
-      "three-quarter view"
+      "photo background",
+      "sitting on bench",
+      "holding cello",
+      "looking down",
+      "reading sheet music",
+      "varnished wooden cello",
+      "wooden cello bow",
+      "wrought-iron music stand",
+      "handwritten musical scores",
+      "brass metronome",
+      "amber rosin block",
+      "open velvet case",
+      "cedar pencil",
+      "polished oak floor",
+      "tall paneled windows",
+      "billowing curtains",
+      "upright piano",
+      "framed concert prints",
+      "dark wooden bookshelves",
+      "amber sunset rays",
+      "floating rosin dust",
+      "deep warm shadows",
+      "quiet music room",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.92,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a warm varnished wooden cello and horsehair bow resting beside a wooden bench",
+        "bbox": [
+          0.28,
+          0.44,
+          0.88,
+          0.66
+        ]
+      },
+      {
+        "caption": "an iron music stand holding handwritten sheet music and a wooden pencil",
+        "bbox": [
+          0.26,
+          0.08,
+          0.78,
+          0.3
+        ]
+      },
+      {
+        "caption": "a brass metronome and open velvet instrument case on the oak floor",
+        "bbox": [
+          0.64,
+          0.68,
+          0.9,
+          0.92
+        ]
+      }
+    ]
   }
 }

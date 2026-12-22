@@ -1,41 +1,59 @@
 {
   "kind": "blueprint",
   "id": "kamome_attic_sunbeams_pinafore_unbuttoned_union",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2351,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-22T03:52:17.365591300+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kamome_attic_sunbeams_pinafore_unbuttoned_union",
     "characterId": "kushima_kamome",
     "outfitId": "traveler_bohemian_dress",
-    "title": "久岛鸥 · 阁楼木地板上的终极宝藏",
+    "title": "久岛鸥 · 阁楼木地板上的晨光与旧日宝藏",
     "category": "私密温存",
-    "description": "阳光从阁楼天窗倾泻而下，照亮空气中漂浮的微尘。背心裙的排扣被悉数解开，鸥双膝微分跪坐在木地板上，眼角带着喜悦的泪花，把最珍贵的自己作为唯一的宝藏献出。",
-    "recommendedSize": "832x1216",
-    "location": "high attic loft with circular stained glass window and warm cedar floorboards",
-    "action": "背心裙的排扣被悉数解开，鸥双膝微分跪坐在木地板上，眼角带着喜悦的泪花",
+    "description": "高高的木质阁楼内，圆形彩绘玻璃窗洒下斑驳光柱，她跪坐在温暖的雪松木地板上，双手轻抚身前打开的旧木箱，目光柔和垂落。",
+    "recommendedSize": "1536x960",
+    "location": "高挑的阁楼空间，圆形彩绘玻璃窗与温暖雪松木地板",
+    "action": "跪坐在温暖的木地板上微微前倾，指尖轻触敞开的旧木箱与泛黄地图边缘，低头安静凝视",
     "timeOfDay": "morning",
-    "lighting": "dazzling golden god-rays cutting through dust motes enveloping both in celestial warmth",
-    "camera": "medium shot, eye level",
-    "mood": "神圣纯洁",
-    "promptProse": "Inside a sun-drenched wooden attic where drifting dust motes gleam in beams from the skylight, Kamome kneels with her knees slightly parted and looks forward through shining, joyful tears.",
+    "lighting": "斜射晨光穿过圆形彩绘玻璃窗，在空气浮尘与木纹间投射出清透暖光柱",
+    "camera": "微俯斜侧广角取景，柔化前景木箱边角与梁柱暗部",
+    "mood": "怀旧、纯净、温暖而充满故事感",
+    "promptProse": "She kneels gently on warm cedar floorboards inside a sunlit attic loft, leaning forward to rest her fingertips along the rim of an open wooden treasure chest while looking down at a faded paper map inside. Nearby rest a folded cream blanket near her feet, a weathered brass compass, and a jar of sea stones. Clutter includes tied bundles of yellowed letters, a wooden stool supporting an old lantern, and curled parchment scrolls leaning against the chest. To the left rise slanted timber rafters lined with stacked cardboard boxes, to the right a large circular stained-glass window casts colorful sunbeams across the grain of the floor, and a narrow trapdoor ladder recedes into the background. Bright golden shafts of light cut through soft attic shadows as dust motes float steadily across the beams, in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
       "kneeling",
-      "teary eyes",
-      "happy tears",
-      "gentle smile",
-      "blush",
-      "looking at viewer",
-      "attic",
-      "wooden floor",
-      "skylight",
-      "sunbeam",
-      "dust motes",
-      "medium shot"
+      "leaning forward",
+      "looking down",
+      "averted gaze",
+      "wooden treasure chest",
+      "faded map",
+      "cedar floorboards",
+      "folded cream blanket",
+      "brass compass",
+      "glass jar",
+      "sea stones",
+      "tied letters",
+      "vintage lantern",
+      "wooden stool",
+      "parchment scrolls",
+      "timber rafters",
+      "cardboard boxes",
+      "stained glass window",
+      "sunbeams",
+      "attic ladder",
+      "golden light shafts",
+      "floating dust motes",
+      "warm shadows",
+      "morning",
+      "nostalgic atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cinematic"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kneeling on the dusty wooden attic floor beneath a bright shaft of skylight sunbeams, she gazes warmly through happy tears as the buttons of her dark-green pinafore dress and ivory puff-sleeve blouse hang completely undone over her bare shoulders.",
+    "animaCaption": "She kneels on warm cedar floorboards in a bright attic, resting her fingers on an open wooden chest while looking down at a faded map. A folded cream blanket, a brass compass, and a jar of sea stones sit nearby. Clutter includes tied letters, an old lantern on a stool, and curled scrolls. Slanted timber beams and stacked boxes line the left, a circular stained-glass window glows on the right, and a narrow attic ladder recedes behind her. Golden sunbeams contrast with soft shadows as dust motes drift across the light, framed in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -51,6 +69,41 @@
       "cleavage",
       "white kneehighs"
     ],
-    "nsfwProse": "Her dark forest-green pinafore dress and ivory puff-sleeve blouse are fully unbuttoned and parted open at the front, baring her shoulders and chest above white knee-high socks."
+    "nsfwProse": "Her dark forest-green pinafore dress and ivory puff-sleeve blouse are fully unbuttoned and parted open at the front, baring her shoulders and chest above white knee-high socks.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.87,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "an open weathered wooden chest holding a faded paper map and curled scrolls",
+        "bbox": [
+          0.58,
+          0.3,
+          0.94,
+          0.66
+        ]
+      },
+      {
+        "caption": "a large circular stained-glass window casting golden sunbeams",
+        "bbox": [
+          0.06,
+          0.72,
+          0.62,
+          0.97
+        ]
+      },
+      {
+        "caption": "a wooden stool holding an antique metal lantern beside stacked boxes",
+        "bbox": [
+          0.46,
+          0.04,
+          0.88,
+          0.24
+        ]
+      }
+    ]
   }
 }

@@ -1,43 +1,58 @@
 {
   "kind": "blueprint",
   "id": "atago_tangled_sheets_morning_passion",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2159,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-11-22T03:44:26.342520+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "atago_tangled_sheets_morning_passion",
     "characterId": "atago_azur",
     "outfitId": "silk_peignoir_nightgown",
-    "title": "爱宕 · 晨曦微澜的白被娇颜",
+    "title": "爱宕 · 晨曦微澜的柔白床榻",
     "category": "私密温存",
-    "description": "假日清晨明亮的阳光洒在纯白床单上，黑发如墨缎般在枕间铺散。爱宕俯身趴在被褥上，雪白双肩与锁骨在晨光中泛着温润的珍珠色泽。犬耳兴奋地轻轻翘起，眼角泛着幸福的动人红晕，她双手托腮，向你展露出毫无保留、令人彻底融化的甜美笑容。",
-    "recommendedSize": "832x1216",
-    "location": "sun-drenched morning bedroom with soft white linen",
-    "action": "俯身趴在凌乱被褥上双手托腮，犬耳翘起，甜美微笑",
+    "description": "清透的晨光透过百叶与薄纱窗帘铺满整张白床，她俯身倚在松软的被褥间，单手轻托脸颊，侧目望向窗台玻璃花瓶与浮动的晨尘，嘴角浮现宁静放松的微微笑意。",
+    "recommendedSize": "1536x960",
+    "location": "洒满晨光的明亮卧室与松软白色亚麻床褥",
+    "action": "俯身倚在凌乱松软的白色被褥上轻托脸颊，侧目望向窗畔微光",
     "timeOfDay": "morning",
-    "lighting": "brilliant morning sunbeams filling the bedroom with warm golden light",
-    "camera": "eye level, medium shot",
-    "mood": "温存与神圣",
-    "promptProse": "Lying on her stomach across rumpled white linen sheets in a sunlit morning bedroom, Atago props her chin in both hands while her lace-trimmed black silk peignoir parts loosely over a sheer nightgown. With her dark hair spreading across the pillows and a warm, affectionate blush, she basks in golden morning sunbeams.",
+    "lighting": "明亮清新的清晨日光自左侧窗扇斜切入室，勾勒白色织物褶皱与光斑",
+    "camera": "略高于床面的侧向广角抓拍， foreground 枕角轻虚，浅景深",
+    "mood": "清爽明媚、柔软慵懒的清晨唤醒氛围",
+    "promptProse": "She reclines on her stomach across rumpled white bedding, resting her chin lightly on her folded hands while gazing sideways toward the bright morning window. Softly bunched linen sheets and plump down pillows form deep sunlit valleys around a woven bed tray resting near her feet. Cluttered morning details include a ceramic mug of cooled tea, a brass alarm clock tilted at an angle, and two open paperback volumes stacked on the wooden floor edge. On the left tall sheer drapes glow brilliantly in early sunlight, while to the right a minimalist bedside cabinet and framed botanical print anchor the calm bedroom wall. Crisp pale gold beams carve bright ridges against cool blue-white sheet shadows as faint dust motes drift across the frame in a slightly elevated angled candid wide shot.",
     "promptTokens": [
-      "lying",
-      "on stomach",
-      "on bed",
-      "chin on hands",
-      "sweet smile",
-      "blush",
-      "looking at viewer",
-      "rumpled white sheets",
-      "pillow",
-      "bedroom",
+      "reclining on bed",
+      "resting chin on hands",
+      "looking sideways",
+      "gazing aside",
+      "white linen bedding",
+      "rumpled sheets",
+      "down pillows",
+      "woven bed tray",
+      "ceramic tea mug",
+      "brass alarm clock",
+      "paperback books",
+      "sheer curtains",
+      "morning sunlight",
+      "bedside cabinet",
+      "framed botanical print",
+      "wooden floor",
+      "dust motes",
+      "pale gold light",
+      "cool sheet shadows",
+      "bright bedroom",
+      "soft folds",
+      "natural texture",
+      "calm morning mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
       "morning",
-      "sunbeams",
-      "eye level",
-      "medium shot"
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Lying on her stomach amid tangled white morning sheets with her chin propped in both hands, she smiles warmly toward the viewer as her lace-trimmed black silk peignoir slips loosely off her bare shoulders. Bright golden morning sunbeams fill the cozy bedroom.",
+    "animaCaption": "She reclines on soft rumpled white bedding, chin resting on folded hands while looking sideways toward the sunlit window. Deep folds of white linen and plump pillows surround a small woven tray near the lower mattress. Everyday details include a ceramic tea mug, a brass alarm clock, and stacked paperback books near the bed edge. Glowing sheer drapes brighten the left side, while a wooden bedside cabinet and framed botanical print sit on the right. Crisp morning sunlight cuts soft blue shadows across the sheets as dust motes float in a slightly elevated candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -53,6 +68,41 @@
       "cleavage",
       "barefoot"
     ],
-    "nsfwProse": "She wears a loose black silk peignoir trimmed with floral lace draped open over a sheer matching nightgown."
+    "nsfwProse": "She wears a loose black silk peignoir trimmed with floral lace draped open over a sheer matching nightgown.",
+    "mossCharacterBox": [
+      0.24,
+      0.22,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall sunlit window with sheer drapes",
+        "bbox": [
+          0.04,
+          0.02,
+          0.68,
+          0.26
+        ]
+      },
+      {
+        "caption": "wooden bedside cabinet with ceramic mug",
+        "bbox": [
+          0.38,
+          0.74,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "woven tray resting near mattress edge",
+        "bbox": [
+          0.74,
+          0.06,
+          0.96,
+          0.3
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "maomao_r18_b9_03",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1717,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "maomao_r18_b9_03",
-    "title": "猫猫 · 宫女襦裙系带被药柜抽屉夹住的更衣事故",
+    "title": "猫猫 · 黄昏药柜抽屉前的微慌整理",
     "category": "更衣事故",
     "characterId": "maomao",
-    "description": "搬运沉重的百味药斗时，宽大的汉服襦裙系带不慎被药柜抽屉死死卡死。猫猫双手撑在药柜台面上，身体前倾塌腰，襦裙被强行拉扯得高高扬起，露出白皙光洁的娇小翘臀与半透明的丝绸衬裤。胸前交领被拉扯得向外散开，露出毫无防备的小巧双乳。她急得回头跳脚——「不要光在那里发呆傻笑啦！要是被宦官们看到……我们两个都要掉脑袋的！」",
-    "location": "太医院药柜前·黄昏",
-    "action": "俯身撑住药柜台面，裙带卡在抽屉内牵起衣裙，回头望向画外来人求助",
+    "description": "黄昏时的太医院药房木香弥漫，斜阳将百子柜抽屉染成暗金暖色，她俯身撑在药柜台面上，回头侧望卡住的木抽屉与药纸，神情专注又略带懊恼。",
+    "location": "太医院黄昏百子药柜台面前",
+    "action": "倾身俯靠在厚重药柜台面上，一手稳撑木台边缘，另一手小心翼翼地轻拉卡住的黄铜抽屉拉环，目光偏望抽屉缝隙",
     "timeOfDay": "黄昏",
-    "lighting": "warm_cinematic_lighting",
-    "camera": "three-quarter rear view, medium shot",
-    "mood": "意外失控与羞赧",
+    "lighting": "夕阳余晖自格栅高窗斜切而下，照亮飞扬药尘与古旧黄铜拉环的温润反光",
+    "camera": "略低机位的侧面四分之三广角，突出百子柜整面木格纵深",
+    "mood": "生动、生活化、古色古香中透出轻喜剧感",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -30,22 +30,36 @@
       "stuck_clothes",
       "clothes_pull"
     ],
-    "promptProse": "Seen from a clean three-quarter rear view at sunset, Maomao stands beside the wooden medicine cabinet with both palms braced firmly on the counter. Her green hanfu sash hangs loosely undone, letting her outer collar slip slightly off one shoulder as she looks back with flustered eyes.",
+    "promptProse": "She leans awkwardly over the worn timber counter beside the towering apothecary cabinet, steadying one palm on the smooth wood while carefully tugging a slightly jammed brass drawer pull and looking to the side at the stuck seam. Ceramic mortar bowls, tied paper packets of dried roots, and a wooden abacus occupy the middle ledge. Loose dried chrysanthemum petals, spilled herbal powder, and a small bamboo brush scatter across the workspace corner. On the left, neatly labeled dark medicine drawers rise tightly from floor to ceiling; on the right, a slatted wooden window opens onto amber dusk shadows in the quiet courtyard. Low golden sunset pours across floating herbal dust as warm rim light catches the brass handles in a low-angle three-quarter candid wide shot with rich depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "green hanfu",
-      "cream long skirt",
-      "open clothes",
-      "standing",
-      "leaning forward",
-      "looking back",
-      "medicine cabinet",
-      "sunset",
-      "hands on counter",
-      "blush",
-      "three-quarter rear view",
-      "medium shot"
+      "leaning over counter",
+      "tugging drawer pull",
+      "looking to the side",
+      "apothecary cabinet",
+      "brass drawer handles",
+      "worn timber counter",
+      "ceramic mortar",
+      "paper herb packets",
+      "wooden abacus",
+      "dried chrysanthemums",
+      "spilled herbal powder",
+      "bamboo brush",
+      "labeled wood drawers",
+      "slatted wooden window",
+      "courtyard dusk",
+      "amber sunset",
+      "golden light beams",
+      "warm rim light",
+      "deep wood shadows",
+      "drifting herb dust",
+      "ancient pharmacy",
+      "textured wood grain",
+      "warm palette",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cinematic composition"
     ],
     "negativeTokens": [
       "extra arms",
@@ -53,7 +67,7 @@
       "disconnected limb",
       "floating hand"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -66,7 +80,42 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Standing at the apothecary counter with both palms planted firmly on the wood, Maomao glances back over her shoulder with flushed cheeks as her loose green hanfu slips down her back in sunset light.",
-    "compositionIntent": "single"
+    "animaCaption": "She leans over the worn timber counter beside the apothecary cabinet, tugging a jammed brass drawer handle while looking to the side at the stuck seam. Ceramic mortars, tied herb packets, and a wooden abacus crowd the ledge. Dried chrysanthemum petals, spilled powder, and a bamboo brush scatter across the corner. Towering labeled medicine drawers fill the left, while a slatted window glows with dusk on the right. Golden sunset illuminates drifting dust in a low-angle three-quarter candid wide shot with depth of field.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.35,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall wooden apothecary cabinet with brass pulls",
+        "bbox": [
+          0.06,
+          0.04,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "ceramic mortar and tied paper herb packets",
+        "bbox": [
+          0.58,
+          0.66,
+          0.8,
+          0.88
+        ]
+      },
+      {
+        "caption": "wooden abacus resting near edge of counter",
+        "bbox": [
+          0.76,
+          0.68,
+          0.92,
+          0.86
+        ]
+      }
+    ]
   }
 }

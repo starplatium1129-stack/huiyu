@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "vivy_sfw_b9_03",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1697,
   "createdAt": null,
-  "updatedAt": "2026-11-08T06:08:54.590238100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "vivy_sfw_b9_03",
     "title": "Vivy · 雨中的伞与流浪狗",
     "category": "日常生活",
     "characterId": "vivy",
     "outfitId": "sfw_rain",
-    "description": "游乐园闭园后的雨，她蹲在屋檐下为一只湿淋淋的流浪狗撑伞，裙摆浸在水里也不管；轻声哼着歌安抚它，伞全倾向了狗那边。",
-    "location": "闭园后的避雨屋檐",
-    "action": "游乐园闭园后的雨，她蹲在屋檐下为一只湿淋淋的流浪狗撑伞，裙摆浸在水里也不管",
+    "description": "闭园后的细雨落在避雨屋檐下，她蹲在微湿的水泥台阶旁，倾斜透明雨伞替一只蜷缩的流浪狗挡住溅落的水花。",
+    "location": "闭园后的避雨屋檐与湿润台阶",
+    "action": "稳稳蹲在屋檐下的石阶边，单手举着透明长柄伞向身旁倾斜，低头温柔看着脚边躲雨的流浪狗",
     "timeOfDay": "日间",
-    "lighting": "doorway_light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "阴雨傍晚的清冷青蓝天光映在积水路面，与檐下暖白壁灯交织出湿润高光",
+    "camera": "贴近地面的略低四分之三斜侧广角，突出雨滴涟漪与檐下空间纵深",
+    "mood": "温柔、安静、雨幕里的微小守护",
     "sceneTags": [
       "rain",
       "awning",
@@ -30,20 +30,39 @@
       "doorway_light",
       "medium_shot"
     ],
-    "promptProse": "Standing center stage in an open amphitheater bathed in dynamic spotlights, Vivy holds her microphone close as she sings. Brilliant stage lights cut through theatrical haze, illuminating the vast auditorium before her.",
+    "promptProse": "She crouches beside the damp concrete steps beneath a park awning, tilting a clear umbrella downward to shelter a small damp stray dog curled near her feet while looking down at the animal. Across the foreground gather beaded puddles, a folded paper flyer weighted by a smooth pebble, and a dripping wooden gutter edge overhead. Details include a shallow plastic food saucer pushed against the pillar, muddy paw prints fading near the doorway, and stray pine needles stuck to wet tiles. To the left, a dark painted wooden shutter stays latched closed; to the right, a rain-slicked asphalt path stretches toward dimmed lamp posts; behind, blurred park trees base beneath steady gray rain. Cool bluish dusk light mixes with a warm overhead wall sconce as ripples bloom across the puddles, captured in a low three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "standing",
-      "stage",
-      "holding microphone",
-      "singing",
-      "stage lighting",
-      "spotlight",
-      "concert hall",
-      "confetti",
-      "wide shot"
+      "crouching under awning",
+      "looking down",
+      "holding clear umbrella",
+      "sheltering stray dog",
+      "small stray dog",
+      "damp concrete steps",
+      "rainy evening",
+      "rippling puddles",
+      "wooden awning eaves",
+      "dripping gutter edge",
+      "smooth pebble",
+      "damp paper flyer",
+      "shallow plastic saucer",
+      "muddy paw prints",
+      "wet pine needles",
+      "closed wooden shutters",
+      "asphalt walkway",
+      "dimmed lamp posts",
+      "blurred park trees",
+      "warm wall sconce",
+      "cool blue dusk light",
+      "wet tile reflections",
+      "rain streaks",
+      "low three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "quiet rainy mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -51,6 +70,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She tilts the umbrella over the soaked dog beneath the amusement-park eaves."
+    "animaCaption": "She crouches under a sheltering park awning, angling a clear umbrella over a damp stray dog curled near her feet while looking downward. Foreground puddles show concentric ripples beside a wet wooden gutter edge and a smooth pebble pinning a damp flyer. A small plastic saucer, faint paw prints, and wet pine needles clutter the concrete edge. Closed wooden shutters sit on the left, a slick asphalt path runs right, and blurred trees fade into gray rain behind. Cool dusk light meets a warm sconce glow in a low three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.22,
+      0.86,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear umbrella canopy",
+        "bbox": [
+          0.12,
+          0.34,
+          0.44,
+          0.78
+        ]
+      },
+      {
+        "caption": "small damp stray dog",
+        "bbox": [
+          0.6,
+          0.52,
+          0.84,
+          0.74
+        ]
+      },
+      {
+        "caption": "shallow plastic saucer",
+        "bbox": [
+          0.7,
+          0.74,
+          0.86,
+          0.88
+        ]
+      }
+    ]
   }
 }

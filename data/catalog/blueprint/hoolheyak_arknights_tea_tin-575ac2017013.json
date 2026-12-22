@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "hoolheyak_arknights_tea_tin",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2898,
   "createdAt": "2026-11-04T04:19:24.444282600+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "hoolheyak_arknights_tea_tin",
     "characterId": "hoolheyak_arknights",
     "outfitId": "teahouse_jade",
-    "title": "霍尔海雅 · 茶罐里的标签",
+    "title": "霍尔海雅 · 茶罐上的旧标签",
     "category": "泰拉日常",
-    "description": "她从架子上取下一只茶罐，把标签从头读到尾，笑着问店主这款茶的名字是谁取的。",
-    "location": "茶叶店",
-    "action": "拿起一只茶罐阅读标签",
+    "description": "上午茶叶铺里茶香清冽，她斜倚在温润雪松木柜台边拿起一只金属茶罐，低头细细辨认贴纸上优雅的手写产地与年份。",
+    "location": "木架环绕的上午茶叶铺雪松柜台前",
+    "action": "倚在雪松柜台边缘双手捧起圆柱形金属茶罐，低头仔细阅读纸质标签",
     "timeOfDay": "上午",
-    "lighting": "店窗日光",
-    "camera": "中近景，茶罐和标签可见",
-    "mood": "好奇",
+    "lighting": "斜射上午阳光透过格子窗洒在锡罐表面与细小茶叶沫上",
+    "camera": "微俯斜三分之二广角构图，突出细腻包装文字与木纹",
+    "mood": "雅致、从容而充满清香的上午时光",
     "sceneTags": [
       "standing",
       "holding tea tin",
@@ -26,29 +26,77 @@
       "window light",
       "medium close-up"
     ],
-    "promptProse": "In a wooden tea merchant's apothecary lined with rows of small apothecary drawers, Ho'olheyak lifts a painted lacquer tea tin, reading the calligraphic label with curious delight. Sunbeams piercing through vintage window glass illuminate jars of dried tea leaves, brass weighing scales, and ceramic canisters in the warm boutique.",
-    "animaCaption": "Before rows of wooden apothecary drawers in the tea shop, she lifts a painted lacquer tea tin to eye level, reading its calligraphic label with curious delight. Window sunbeams glint off brass scales and ceramic jars nearby.",
+    "promptProse": "She leans one elbow casually on a warm cedar tea shop counter, lifting a matte cylindrical metal caddy while looking down to read its small cream paper label. Grouped neatly along the wood surface sit a bamboo tea scoop, stacked porcelain tasting cups, and a tiny brass balance scale. A few stray dried tea leaves, twine offcuts, and crumpled tissue scraps dot the counter edge near her wrist. Grid-shelved walls packed with painted canisters climb the left side, bright lattice windows frame the right street, and hanging paper scrolls soften the quiet rear alcove. Crisp morning sunbeams glint softly across satin metal tins against warm wood shadows in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She leans an elbow on a cedar tea counter, lifting a matte metal tea caddy while looking down at its small paper label. A bamboo scoop, porcelain tasting cups, and a brass scale rest neatly beside her. Stray dried tea leaves and short twine snips dot the wooden ledge. Shelves of painted canisters rise left, lattice windows glow right, and hanging scrolls fill the rear. Crisp morning light catches satin metal surfaces in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "tea shop",
-      "wooden drawers",
-      "holding tea tin",
-      "reading label",
-      "curious smile",
-      "brass scale",
-      "ceramic jars",
-      "sunbeams",
-      "morning window light",
+      "leaning on counter",
+      "looking down",
+      "off-camera gaze",
+      "metal tea caddy",
+      "paper label",
+      "cedar counter",
+      "bamboo scoop",
+      "porcelain cups",
+      "brass balance scale",
+      "dried tea leaves",
+      "twine scraps",
+      "painted canisters",
+      "wooden shelves",
+      "lattice window",
+      "hanging scrolls",
+      "tea shop interior",
+      "morning sunbeams",
+      "satin reflections",
+      "warm wood tones",
+      "cool shadows",
+      "aromatic calm",
+      "slightly elevated view",
       "three-quarter view",
-      "eye level"
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.34,
+      0.85,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "wall shelves packed with painted tea canisters",
+        "bbox": [
+          0.08,
+          0.03,
+          0.72,
+          0.29
+        ]
+      },
+      {
+        "caption": "bamboo scoop and porcelain cups on counter",
+        "bbox": [
+          0.58,
+          0.58,
+          0.82,
+          0.86
+        ]
+      },
+      {
+        "caption": "bright wooden lattice street window",
+        "bbox": [
+          0.12,
+          0.72,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

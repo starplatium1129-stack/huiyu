@@ -1,40 +1,57 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_daily_lost_property",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2015,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "shirai_kuroko_daily_lost_property",
     "title": "白井黑子 · 失物袋上的小蝴蝶结",
-    "description": "支部桌面上摆着刚送来的失物。黑子把一枚蝴蝶结发夹装进透明袋，抬头耐心问你还记不记得在哪里捡到的。",
+    "description": "白昼日光透过办公室百叶窗整齐落在桌面，她坐在风纪委员支部的办公桌前，低头认真将捡到的钥匙串装入透明登记袋并仔细系上标签绳。",
     "promptTokens": [
-      "safe",
-      "1girl",
-      "solo",
       "sitting",
-      "office",
-      "desk",
-      "gold wristwatch",
-      "transparent bag",
-      "lost property",
-      "looking at viewer",
-      "attentive",
-      "window light",
-      "medium shot"
+      "upright posture",
+      "looking down",
+      "focused on hands",
+      "clear zip bag",
+      "brass keyring",
+      "wooden clipboard",
+      "inventory sheet",
+      "ink stamp pad",
+      "tag spool",
+      "office desk",
+      "paperclip dish",
+      "water bottle",
+      "stacked binders",
+      "filing cabinets",
+      "index cards",
+      "window blinds",
+      "potted fern",
+      "striped daylight",
+      "cool shadows",
+      "neat workspace",
+      "subtle contrast",
+      "swinging string",
+      "daytime office",
+      "slightly elevated angle",
+      "diagonal view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Kuroko sits at the Judgment branch desk in her beige school vest and brown skirt, placing a small lost gold wristwatch into a clear lost-property bag under bright window daylight.",
-    "animaCaption": "Seated neatly at the Judgment desk in daylight, Kuroko places a small lost gold wristwatch into a clear plastic evidence bag while looking attentively toward the viewer.",
-    "camera": "medium shot",
-    "recommendedSize": "1216x832",
-    "lighting": "office window daylight",
+    "promptProse": "She sits neatly upright at a tidy steel-and-wood office desk, looking down intently while placing a brass keyring into a clear zip-lock evidence bag. Beside the bag rest a wooden clipboard with a printed inventory sheet, an ink stamp pad, and a small cardboard tag spool. Realistic desk clutter includes a paperclip dish spilled slightly at the corner, a half-full plastic water bottle, and a stack of color-coded binders. Tall metal filing cabinets labeled with tidy index cards anchor the left wall, while sunlit horizontal window blinds and a potted fern fill the right background. Bright daytime slats of light contrast against cool desk shadows as a tiny tag string swings lightly, captured in a slightly elevated diagonal three-quarter candid wide shot.",
+    "animaCaption": "She sits at a tidy office desk, looking down carefully while sealing a brass keyring inside a clear registration bag. A wooden clipboard, stamp pad, and tag spool rest beside her hands. Clutter includes spilled paperclips, a plastic water bottle, and stacked color-coded binders. Metal filing cabinets line the left side while sunlit window blinds and a potted fern anchor the right background. Striped daylight cuts across cool office shadows in a slightly elevated diagonal wide shot.",
+    "camera": "slightly elevated diagonal three-quarter candid wide shot, office depth of field",
+    "recommendedSize": "1536x960",
+    "lighting": "白昼透过百叶窗的清透斜光，桌面明亮干净，阴影呈现出规整条纹",
     "location": "风纪委员支部的办公桌",
     "characterId": "shirai_kuroko",
     "outfitId": "tokiwadai_uniform",
-    "action": "把蝴蝶结发夹装入透明失物袋",
+    "action": "坐在风纪委员支部办公桌前，低头认真地将失物装入透明登记袋",
     "timeOfDay": "白昼",
-    "mood": "工作中的耐心",
+    "mood": "认真、井然有序、带一点日常小确幸",
     "category": "日常相处",
     "sceneTags": [
       "sitting",
@@ -58,6 +75,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.12,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall metal filing cabinets with neatly labeled index cards",
+        "bbox": [
+          0.06,
+          0.02,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "a wooden clipboard and clear registration bag on the desk",
+        "bbox": [
+          0.58,
+          0.14,
+          0.88,
+          0.42
+        ]
+      },
+      {
+        "caption": "horizontal window blinds glowing in daytime light above a potted fern",
+        "bbox": [
+          0.08,
+          0.72,
+          0.62,
+          0.96
+        ]
+      }
     ]
   }
 }

@@ -1,56 +1,63 @@
 {
   "kind": "blueprint",
   "id": "wuwa_cantarella_sc03",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3403,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "立于水廊柱旁半转身回眸，指尖轻抚珍珠链",
+    "action": "侧身轻倚洁白大理石廊柱，指尖轻抚垂在身前的温润珍珠链，目光温柔垂落向身旁静谧的海面月影",
     "adult": false,
-    "animaCaption": "Pausing along a moonlit marble colonnade above the sea, she glances back over her bare shoulder while trailing her gloved fingers along the pearl chains of her lavender mermaid gown.",
-    "camera": "全身镜头，三分之二背影回眸",
+    "animaCaption": "She leans gently against a white marble column in a seaside colonnade, fingertips touching a strand of pearls while looking downward toward the sea. A carved balustrade, bronze wall lantern, and rainwater basin sit nearby. Faint salt crystals, damp mist sheen, and a fallen pale blossom mark the stonework. Vaulted arches recede into lantern light left, railings face dark waves right, and cliff lights glow beneath a crescent moon behind. Silver moonlight meets warm amber in a slightly elevated three-quarter wide shot.",
+    "camera": "略微抬高的斜侧广角，透过连续拱券框取海天一色的月夜回廊",
     "category": "索拉里斯日常",
     "characterId": "cantarella_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "海浪轻拍柱基的月夜大理石水廊上，坎特蕾拉身着露背紫罗兰人鱼尾礼服，背对海月回眸轻抚肩头珍珠串链。",
+    "description": "月光如水的临海大理石回廊里，她斜靠在雕花廊柱旁，低头用指尖轻捻垂落的珍珠串，海风将廊外水波碎光映上石柱。",
     "id": "wuwa_cantarella_sc03",
-    "lighting": "清冷海月银辉与廊柱壁灯暖光",
+    "lighting": "清冷皎洁的银白月光铺满临海水面与石栏，与回廊内侧暖琥珀壁灯交织出华贵幽静的层次",
     "location": "翡萨烈临海珍珠大理石回廊",
     "mature": false,
-    "mood": "华贵魅惑",
+    "mood": "典雅、幽静、似梦似雾的临海月夜",
     "negativeTokens": [
       "daylight"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "pearl_mermaid_evening_dress",
-    "promptProse": "Along a sea-facing marble colonnade bathed in full moonlight, Cantarella turns her head over a pearl-draped bare shoulder, the train of her lavender satin mermaid dress pooling on the stone floor.",
+    "promptProse": "She leans gracefully against a carved white marble column along a seaside colonnade, lightly tracing a strand of lustrous pearls between her fingertips while looking down toward the moonlit water. Beside her rest a low fluted stone balustrade, an ornate bronze wall lantern, and a shallow pearl-inlaid stone basin filled with still rainwater. Details include tiny salt-crystal speckles along the rail underside, damp sea-mist sheen coating the floor tiles, and a fallen pale camellia resting against the column plinth. To the left, vaulted marble arches recede into soft warm lantern light; to the right, open coastal railings overlook shimmering dark sea waves; behind, distant cliff lights twinkle beneath a silver crescent moon. Cool silvery moonlight contrasts delicately with warm bronze lantern amber as gentle ripples shimmer below the gallery, in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "very long hair",
-      "wavy hair",
-      "mole under eye",
-      "mermaid dress",
-      "purple dress",
-      "backless dress",
-      "pearl chains",
-      "sheer gloves",
-      "standing",
-      "from behind",
-      "looking back",
-      "hand on shoulder",
-      "gentle smile",
-      "marble colonnade",
-      "ocean",
-      "full moon",
-      "night",
-      "moonlight",
-      "full body"
+      "leaning against marble column",
+      "looking down at sea",
+      "touching strand of pearls",
+      "lustrous pearl chain",
+      "seaside marble colonnade",
+      "carved white column",
+      "fluted stone balustrade",
+      "bronze wall lantern",
+      "stone rainwater basin",
+      "salt crystal speckles",
+      "damp sea-mist sheen",
+      "fallen pale flower",
+      "vaulted marble arches",
+      "dark moonlit sea",
+      "distant cliff lights",
+      "silver crescent moon",
+      "silvery moonlight",
+      "warm amber lantern",
+      "cool warm contrast",
+      "rippling sea reflections",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "serene night mood",
+      "elegant stone architecture",
+      "coastal night haze"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -65,6 +72,41 @@
       "full body"
     ],
     "timeOfDay": "夜晚",
-    "title": "坎特蕾拉 · 月夜珍珠回廊回眸轻抚珍珠链"
+    "title": "坎特蕾拉 · 月夜珍珠回廊回眸轻抚珍珠链",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "bronze wall lantern on arch",
+        "bbox": [
+          0.18,
+          0.08,
+          0.48,
+          0.24
+        ]
+      },
+      {
+        "caption": "pearl-inlaid stone rainwater basin",
+        "bbox": [
+          0.64,
+          0.68,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "carved marble balustrade rail",
+        "bbox": [
+          0.54,
+          0.56,
+          0.72,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,44 +1,55 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_daily_canteen_noodles",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1999,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-08T11:42:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "chen_qianyu_daily_canteen_noodles",
     "title": "陈千语 · 食堂的新口味",
-    "description": "午间食堂还空着几张桌子。面碗稳稳放在桌上，千语一手夹起刚拌好的面条，另一只手朝你竖起拇指，示意这道新口味很值得试试。",
+    "description": "午间的基地食堂长桌前，她坐在金属圆凳上用筷子夹起热气腾腾的拌面，低头看着碗中香浓配料，满眼期待。",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "cafeteria",
-      "wooden table",
-      "noodle bowl",
-      "holding chopsticks",
+      "sci-fi base canteen",
+      "midday dining hall",
+      "sitting on steel stool",
       "lifting noodles",
-      "thumbs up",
-      "looking at viewer",
-      "cheerful smile",
-      "broad windows",
-      "midday sunlight",
-      "bright indoor lighting",
-      "medium shot",
-      "eye level",
-      "depth of field"
+      "looking down",
+      "eager expression",
+      "bamboo chopsticks",
+      "ceramic noodle bowl",
+      "seasoned mixed noodles",
+      "molded meal tray",
+      "pickled vegetables dish",
+      "chili oil saucer",
+      "insulated metal flask",
+      "paper napkin",
+      "metal spoon",
+      "laminate dining table",
+      "reinforced glass windows",
+      "serving counter",
+      "glowing menu boards",
+      "rising food steam",
+      "cool overhead strips",
+      "amber broth reflection",
+      "steel surface shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cheerful daily mood"
     ],
-    "promptProse": "Framed in a bright eye-level medium shot across an Endfield base canteen table, Chen Qianyu sits leaning slightly forward, lifting a bite of freshly tossed noodles with chopsticks in one hand while giving the viewer a cheerful thumbs-up with the other. Broad midday windows fill the tidy cafeteria with crisp natural light.",
-    "animaCaption": "In a bright eye-level medium shot at the canteen table, she sits lifting noodles with chopsticks in one hand while giving the viewer a cheerful thumbs-up in crisp midday window light.",
-    "camera": "eye-level medium shot across bright canteen table framing lifted noodles and cheerful thumbs-up",
-    "recommendedSize": "1216x832",
-    "lighting": "midday window light",
+    "promptProse": "She sits perched on a brushed-steel canteen stool at a clean laminate table, lifting a glossy bundle of seasoned noodles with bamboo chopsticks while looking down eagerly at the steaming bowl. A molded industrial meal tray holds the deep ceramic bowl, a small dish of pickled vegetables, and a tiny saucer of chili oil. Practical table clutter includes a crumpled paper napkin, a refillable insulated canteen flask, and an empty metal spoon resting diagonally on the tray edge. Tall reinforced observation windows brighten the left wall while sleek serving counters and glowing menu boards recede across the busy right background. Cool overhead lighting contrasts warm amber broth reflections as thick white steam billows softly upward, captured from a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She sits on a steel stool before a clean canteen table, lifting glossy seasoned noodles on bamboo chopsticks while peering down eagerly at her bowl. A molded meal tray holds the steaming ceramic bowl, a dish of pickled greens, and a small chili oil saucer. A paper napkin, a matte insulated flask, and a metal spoon rest along the tray border. Reinforced base windows brighten the left while illuminated serving counters and menu screens span the right background. Crisp industrial lights meet warm amber broth glow as fragrant steam curls upward, framed in a slightly elevated three-quarter wide shot.",
+    "camera": "slightly elevated three-quarter view across dining table, candid wide shot, depth of field，宽画幅",
+    "recommendedSize": "1536x960",
+    "lighting": "bright overhead industrial daylight strips, warm food steam highlights, clean cool steel shadows",
     "location": "终末地基地食堂",
     "characterId": "chen_qianyu",
     "outfitId": "endfield_work",
-    "action": "夹起一口拌面，朝你竖起拇指",
+    "action": "坐在食堂餐桌前用筷子夹起一口拌面，低头满眼期待",
     "timeOfDay": "中午",
-    "mood": "爽快满意",
+    "mood": "cheerful, hungry, grounded sci-fi daily life",
     "category": "日常相处",
     "sceneTags": [
       "sitting",
@@ -57,6 +68,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming noodle bowl and side dishes on molded meal tray",
+        "bbox": [
+          0.58,
+          0.06,
+          0.92,
+          0.34
+        ]
+      },
+      {
+        "caption": "glowing digital menu boards over sleek base serving counter",
+        "bbox": [
+          0.12,
+          0.7,
+          0.56,
+          0.98
+        ]
+      },
+      {
+        "caption": "matte insulated metal flask resting on laminate tabletop",
+        "bbox": [
+          0.64,
+          0.72,
+          0.88,
+          0.9
+        ]
+      }
     ]
   }
 }

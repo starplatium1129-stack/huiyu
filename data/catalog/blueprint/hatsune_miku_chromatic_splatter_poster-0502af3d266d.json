@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_chromatic_splatter_poster",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19161,
-  "createdAt": "2026-12-20T06:40:00.000000000+00:00",
-  "updatedAt": "2026-12-20T06:40:00.000000000+00:00",
+  "createdAt": "2026-12-20T06:40:00+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "hatsune_miku_chromatic_splatter_poster",
     "characterId": "hatsune_miku",
     "title": "初音未来 · 荧光泼彩与花瓣解构海报",
     "category": "艺术海报",
-    "action": "在纯青与荧光泼彩的抽象视觉空间中比出俏皮手势回望镜头，发梢与肩侧绽放出撞色花瓣与颜料流光",
+    "action": "侧坐于荧光泼彩与漂浮花瓣交织的潮流抽象空间中，伸手轻触飞溅颜料流光",
     "location": "高饱和青绿底色与荧光粉黄泼彩构成的潮流艺术海报空间",
     "timeOfDay": "不限",
-    "lighting": "通透高对比霓虹轮廓光与清爽平面插画受光",
-    "camera": "medium close-up, dynamic graphic poster framing, blurry foreground paint droplets",
-    "mood": "先锋绚丽、高饱和潮流电子歌姬视觉张力",
+    "lighting": "high-energy neon magenta and electric lemon rim highlights against saturated teal wash",
+    "camera": "vertical art-poster composition, dynamic slightly tilted three-quarter framing, vivid depth",
+    "mood": "vibrant, kinetic, pop-art",
     "adult": false,
     "sampleRating": "All",
     "kreaStyleHint": "neon_abstract",
     "animaStyleHint": "neon_abstract",
-    "description": "完全脱离写实舞台的高饱和平面概念海报：明快青绿底色上炸开荧光品红、柠檬黄与钴蓝泼彩，鲜艳花朵与液态颜料从双马尾和肩线旁解构迸发。初音未来扬起灵动笑意望向镜头，前景虚化的彩滴拉出强烈景深，像一张限量版电子单曲封面。",
+    "description": "高饱和青绿底色与荧光粉黄泼彩构成极具冲击力的潮流艺术海报空间。她侧坐于漂浮花瓣与颜料流光之间，伸手轻触飞溅的色彩。",
     "outfitId": "stage",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "stage"
     ],
@@ -34,19 +34,32 @@
       "pop_art"
     ],
     "promptTokens": [
-      "paint splatter",
-      "blurry foreground",
-      "multicolored background",
-      "vibrant turquoise graphic background",
-      "colorful",
-      "pop art flowers bursting around silhouette",
-      "dynamic paint streaks in magenta yellow and cyan",
-      "playful hand gesture near face",
-      "bright confident smile",
-      "looking at viewer",
-      "high contrast",
-      "artbook cover composition",
-      "medium close-up"
+      "sitting sideways",
+      "reaching hand",
+      "looking to the side",
+      "off-camera gaze",
+      "neon paint stream",
+      "teal backdrop",
+      "magenta petals",
+      "electric lemon splash",
+      "hot pink strokes",
+      "acrylic droplets",
+      "geometric prism shards",
+      "halftone dots",
+      "ink spray flecks",
+      "paint drips",
+      "cyan halftone field",
+      "high saturation",
+      "fluorescent highlights",
+      "deep teal shadows",
+      "pop art poster",
+      "dynamic motion",
+      "spinning petals",
+      "abstract art space",
+      "vertical composition",
+      "tilted angle",
+      "three-quarter view",
+      "vivid depth"
     ],
     "negativeTokens": [
       "realistic room",
@@ -54,10 +67,45 @@
       "cluttered stage equipment",
       "muted dull colors"
     ],
-    "promptProse": "A bold, high-contrast anime pop-art poster set against a vivid turquoise graphic background fractured by explosive magenta, lemon-yellow, and cobalt paint splatters. Hatsune Miku flashes a playful smile toward the viewer with dynamic hand gestures as bright stylized blossoms and fluid streaks of neon pigment burst around her flowing teal twintails and stage outfit, framed by blurred foreground color droplets for crisp editorial depth.",
-    "animaCaption": "In a bold high-contrast graphic poster against a vibrant turquoise background streaked with magenta and yellow paint splatters and stylized flowers, Hatsune Miku poses playfully looking at the viewer with blurred color droplets sweeping across the foreground.",
+    "promptProse": "Sitting sideways with one knee drawn close against a vivid burst of teal pigment, she reaches out gracefully and gazes sideways toward floating ribbons of neon paint. Glossy translucent acrylic droplets, shattered geometric prism shards, and drifting magenta flower petals hover sharply across the foreground plane. Raw halftone dot clusters, crisp ink spray flecks, and sharp brush-edge drips scatter playfully across the bottom corner canvas. Electric lemon splatters erupt up the left margin, hot pink diagonal sweeps cut across the right border, and a saturated cyan halftone field fills the upper background. High-energy fluorescent highlights pop boldly against deep teal shadow planes as floating petals spin midair, framed in a vertical dynamic three-quarter art-poster composition.",
+    "animaCaption": "She sits sideways against a bold teal backdrop, reaching gently toward floating neon paint streams while gazing off to the side. Glossy acrylic droplets, geometric prism shards, and magenta petals drift brightly across the foreground. Halftone dot patterns, fine ink sprays, and bold pigment drips clutter the bottom edge of the paper. Electric lemon splashes burst on the left, hot pink diagonal strokes cut across the right, and saturated cyan halftone fills the top behind. Vibrant neon rim light pops against deep teal shadows as spinning petals sweep past in a vertical three-quarter poster shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.22,
+      0.84,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "electric lemon acrylic paint splatters bursting along left border",
+        "bbox": [
+          0.14,
+          0.03,
+          0.68,
+          0.22
+        ]
+      },
+      {
+        "caption": "hot pink diagonal strokes and drifting petals on right side",
+        "bbox": [
+          0.18,
+          0.76,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "geometric prism shards and ink drips near bottom canvas edge",
+        "bbox": [
+          0.85,
+          0.08,
+          0.97,
+          0.92
+        ]
+      }
+    ]
   }
 }

@@ -1,49 +1,66 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_swimsuit_pool",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 900,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "披薄外套巡视泳池",
+    "action": "坐在泳池边躺椅沿上，低头按住被海风吹动的夹板巡查表认真核对",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "slightly low three-quarter poolside angle, sparkling water foreground, medium shot",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "泳装夏日",
     "characterId": "sorasaki_hina",
     "coverageTags": [
       "daily"
     ],
-    "description": "夏日波光粼粼的度假泳池边，日奈穿着深蓝白褶分体泳装与白色防晒开衫，头顶恶魔角在阳光下闪着黑曜石般的光泽。虽然依旧板着小脸巡视，但看见你走过来时背部翅膀便不自觉地轻颤——「老师，泳池边地滑，要小心走路……要是累了，就过来我身边的遮阳伞下休息吧。」",
+    "description": "晴朗午后的歌赫娜露天泳池波光粼粼，空崎日奈坐在泳池畔遮阳伞下的白色躺椅边缘，低头核对膝头夹板上的泳池巡查记录表，一只手轻扶被微风吹动的纸页。身旁白色小圆桌放着防晒喷雾、哨子与一杯插吸管的冰镇柠檬水，脚边池砖上搁着折起的条纹浴巾、太阳镜盒与一只充气浮板，左侧湛蓝泳池水面折射出耀眼银光，右侧则是白墙更衣亭与随风摇曳的棕榈叶。",
     "id": "sorasaki_hina_swimsuit_pool",
     "kreaStyleHint": "",
-    "lighting": "泳池水光与阳光",
-    "location": "歌赫娜夏日泳池",
-    "mood": "严肃又可爱",
+    "lighting": "泳池水面耀眼折射日光与遮阳伞下清凉阴影",
+    "location": "歌赫娜露天泳池畔遮阳躺椅与池边小桌旁",
+    "mood": "盛夏晴空下认真又难得松弛的片刻",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "summer_pool_patrol",
-    "promptProse": "Shot from a slightly low three-quarter angle along the sunlit swimming pool deck, Hina pauses mid-patrol and notices the approaching teacher as dazzling water reflections and summer breeze play across her sheer cardigan and silver hair.",
+    "promptProse": "She sits perched near the edge of a white slatted poolside lounger under a wide sun umbrella, looking down calmly as she presses one hand over the fluttering pages of a wooden patrol clipboard resting on her lap. On a low white poolside table beside her sit a silver whistle on a lanyard, a bottle of sunscreen mist, and a tall plastic cup of iced lemonade beaded with condensation. Folded neatly on the tiled pool deck near her feet are a striped beach towel, a hard sunglasses case, and a foam kickboard leaning against the lounger frame. Sun-drenched turquoise pool water ripples with bright caustic reflections across the left side, while whitewashed changing cabanas and swaying palm fronds soften into the sunny right background. Crisp midday sunlight glints across the water and contrasts with the cool umbrella shadow; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "pool",
-      "standing",
-      "medium shot",
-      "looking at viewer",
-      "sunlight",
-      "water reflection",
-      "three-quarter view",
-      "slightly low angle",
+      "sitting",
+      "pool lounger",
+      "looking down",
+      "clipboard",
+      "reading",
+      "windblown paper",
+      "whistle",
+      "sunscreen",
+      "iced lemonade",
+      "side table",
+      "folded cloth",
+      "sunglasses case",
+      "kickboard",
+      "swimming pool",
       "poolside",
-      "sheer white cardigan",
-      "windblown hair",
-      "sparkling water",
-      "summer afternoon",
-      "depth of field"
+      "water reflections",
+      "caustics",
+      "sun umbrella",
+      "palm fronds",
+      "cabana",
+      "summer",
+      "outdoors",
+      "day",
+      "bright sunlight",
+      "umbrella shade",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "gehenna",
@@ -58,7 +75,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "白天",
-    "title": "空崎日奈 · 泳池边的海滩风纪",
-    "animaCaption": "Shot from a slightly low three-quarter poolside angle across sunlit water reflections, she turns mid-patrol as summer breeze lifts her sheer cardigan and silver hair."
+    "title": "空崎日奈 · 泳池木椅上的盛夏风纪巡查",
+    "animaCaption": "Sitting near the edge of a white poolside lounger under a sun umbrella, she looks down calmly while holding steady the fluttering pages of a wooden clipboard on her lap. A silver lanyard whistle, sunscreen bottle, and iced lemonade cup rest on the small side table, while a folded towel, sunglasses case, and foam kickboard sit along the tiled pool deck. Sparkling turquoise pool water fills the left side with bright ripples and white changing cabanas with palm leaves recede on the right. Intense summer sunlight reflects off the pool against cool umbrella shade, shot from a slightly elevated three-quarter candid wide angle.",
+    "mossCharacterBox": [
+      0.09,
+      0.46,
+      0.98,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Low white poolside table holding a silver lanyard whistle, sunscreen spray bottle, and condensation-beaded iced lemonade.",
+        "bbox": [
+          0.56,
+          0.14,
+          0.92,
+          0.44
+        ]
+      },
+      {
+        "caption": "Sparkling sunlit turquoise swimming pool water rippling with bright light patterns on the left.",
+        "bbox": [
+          0.22,
+          0.02,
+          0.72,
+          0.36
+        ]
+      },
+      {
+        "caption": "Folded striped beach towel, hard sunglasses case, and blue foam kickboard resting on the tiled pool deck.",
+        "bbox": [
+          0.74,
+          0.68,
+          0.99,
+          0.96
+        ]
+      }
+    ]
   }
 }

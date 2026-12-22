@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_academy_window_talisman",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19152,
   "createdAt": "2026-12-20T05:54:21.967297500+00:00",
-  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "hiyuki_wuwa_academy_window_talisman",
     "characterId": "hiyuki_wuwa",
     "title": "绯雪 · 星炬学院冬窗前的佑考符与折纸猫",
     "category": "校园日常",
-    "action": "在落雪的学院长廊窗边安静站立，掌心托着一只棱角分明、神似小老虎的白色折纸猫与红绳佑考符望向你",
+    "action": "倚靠在落雪学院长廊窗台旁，低头轻托掌心中的白色折纸猫与红绳佑考符",
     "location": "雪花轻敲玻璃、充满宁静学术气息的星炬学院暖灯长廊",
     "timeOfDay": "午后",
-    "lighting": "窗外清透雪光与室内柔暖吊灯交织，柔和映亮雪白长风衣与她一本正经的呆萌侧颜",
-    "camera": "medium close-up, by snowy corridor window, soft natural bokeh",
-    "mood": "清雅静谧又带着高冷巫女一本正经折纸的绝妙反差萌",
+    "lighting": "warm amber corridor lamp glow contrasting against crisp icy-blue snowy daylight outside",
+    "camera": "slightly angled three-quarter candid wide shot down snowy hallway, shallow depth of field",
+    "mood": "serene, delicate, wintry",
     "adult": false,
     "sampleRating": "All",
     "kreaStyleHint": "kyotoani_style",
     "animaStyleHint": "kyotoani_style",
-    "description": "星炬学院的冬日长廊安静无人，细雪落在高大的拱形玻璃窗外。换上雪白长风衣制服的绯雪悄然立于窗台前，刚放下一枚系着红绳的灵验佑考符，又一本正经地向走近的你托起掌心新折好的白色纸役——一只耳朵尖锐、气势威严得活像小老虎的「小白猫」。她神情依旧清冷端庄，绯红眼眸微微一眨，认真解释道：「……是猫。顺手折的，拿去吧。」",
+    "description": "冬日午后的星炬学院暖灯长廊里，雪花轻敲高窗玻璃。她倚靠在窗台旁，低头轻托掌心中的白色折纸猫与红绳佑考符，安静温柔。",
     "outfitId": "torch_academy_coat",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -35,17 +35,33 @@
       "winter_afternoon"
     ],
     "promptTokens": [
-      "quiet academy corridor",
-      "tall snowy glass windows",
-      "standing by window ledge",
-      "holding small white origami paper cat and red-corded charm in palm",
-      "offering origami gently toward viewer",
-      "calm deadpan serious expression with faint blush",
-      "looking at viewer",
-      "soft crisp winter window light and warm indoor lamp glow",
-      "medium close-up",
-      "upper body",
-      "shallow depth of field"
+      "leaning on windowsill",
+      "cupped palm",
+      "looking down",
+      "off-camera gaze",
+      "white origami cat",
+      "red-cord talisman",
+      "wooden charm plaque",
+      "oak windowsill",
+      "brass window latch",
+      "leather textbook",
+      "condensation streaks",
+      "multi-pane windows",
+      "falling snowflakes",
+      "academy corridor",
+      "dark oak paneling",
+      "warm wall sconces",
+      "arched hallway",
+      "icy blue daylight",
+      "amber lamp glow",
+      "temperature contrast",
+      "winter afternoon",
+      "quiet academic mood",
+      "slightly angled view",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "katana",
@@ -53,10 +69,45 @@
       "battle",
       "blood"
     ],
-    "promptProse": "Framed in a tender winter medium close-up beside a tall snow-dusted window inside the quiet Torchlight Academy corridor, Hiyuki wears her crisp white trench coat and gently holds out a small white folded origami paper cat and red-corded talisman in her palm, looking at the viewer with an earnestly calm, subtly endearing expression.",
-    "animaCaption": "In a soft winter medium close-up by a snowy academy corridor window, she holds out a tiny white origami paper cat and red-corded charm in her palm, gazing at the viewer with an earnestly calm expression in crisp window light.",
+    "promptProse": "Leaning softly against a wide polished oak windowsill along a quiet academy corridor, she looks gently downward at a tiny white origami cat and a red-cord talisman resting in her cupped palm. A small wooden charm plaque, a frost-edged brass window latch, and a leather-bound textbook sit neatly along the sunlit ledge beside her elbow. Melted condensation streaks, a stray dried cedar needle, and faint pencil marks decorate the warm timber sill grain. Tall multi-pane windows reveal falling snow outside along the left wall, dark arched oak paneling and warm sconces line the right corridor, and distant library doors recede softly into the background. Warm amber lamp glow meets crisp icy-blue snow light as delicate flakes drift past the glass, framed in a slightly angled three-quarter candid wide shot.",
+    "animaCaption": "She leans calmly against an oak windowsill inside a quiet academy hallway, looking softly down at a white origami cat and red-cord talisman in her palm. A wooden charm plaque, a brass window latch, and a leather textbook rest beside her on the sill. Thin condensation streaks and tiny pencil scuffs mark the polished wooden edge. Falling snow fills the tall left windows, warm wall sconces line the right paneling, and shadowed corridor arches recede behind. Warm amber indoor glow contrasts with cool icy daylight as snowflakes drift past in a slightly angled three-quarter wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.32,
+      0.9,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall multi-pane window covered with falling snow on the left",
+        "bbox": [
+          0.05,
+          0.02,
+          0.7,
+          0.28
+        ]
+      },
+      {
+        "caption": "leather-bound textbook and wooden charm plaque on oak windowsill",
+        "bbox": [
+          0.58,
+          0.68,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "warm glowing brass wall sconce along dark corridor paneling",
+        "bbox": [
+          0.1,
+          0.74,
+          0.38,
+          0.94
+        ]
+      }
+    ]
   }
 }

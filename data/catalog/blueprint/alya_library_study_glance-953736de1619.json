@@ -1,39 +1,59 @@
 {
   "kind": "blueprint",
   "id": "alya_library_study_glance",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 776,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "怀抱厚厚精装书倚在书架旁，透过书架空隙不经意回眸",
-    "camera": "medium shot, standing beside library shelves and peeking between books",
+    "action": "怀抱精装书倚坐书架旁的矮木梯上，侧目查看书脊标签",
+    "camera": "低角度沿走廊斜向宽拍，书架纵深虚化",
     "category": "现代日常",
     "characterId": "alisa_mikhailovna_kujou",
     "coverageTags": [
       "daily"
     ],
-    "description": "午后静谧的图书馆深处，艾莉怀抱着厚厚的精装参考书穿梭在书架之间。透过书册的缝隙，她悄悄打量着对面正抓耳挠腮做题的你，唇角泛起一抹藏不住的笑意——「这道数学题有那么难吗？真是个让人放不下心的家伙……」",
+    "description": "午后静谧的图书馆走廊里，她抱着精装书倚坐在木质书架旁的矮梯上，侧目仔细翻看书脊上的分类标签。",
     "id": "alya_library_study_glance",
-    "lighting": "warm dust motes in sunbeams filtering between bookshelves",
+    "lighting": "高窗自然日光穿过书架间隙，形成安静柔和的明暗纵深",
     "location": "学校图书馆书架走廊",
-    "mood": "静谧知性与心跳加速",
+    "mood": "知性、安静、专注",
     "negativeTokens": [],
     "outfitId": "seirei_uniform",
-    "promptProse": "Holding the books against her chest, she peeks through a shelf gap toward the viewer studying beyond it, a small smile at her lips. The viewer remains outside the frame as afternoon sunlight catches her hair and the book edges.",
+    "promptProse": "She perches on the second step of a sturdy wooden library stool clutching a clothbound hardcover book, looking sideways at the spine labels along the shelf. Stacked reference volumes, a brass bookend, and a sleek wooden index card tray occupy the shelf directly beside her shoulder. A thin bookmark slip, a dropped yellow pencil, and a slightly askew paperback rest on the lower step near her feet. Towering oak bookshelves stretch along the left wall and narrow into the distant sunlit aisle, while a quiet reading table sits in the right background. Cool diffused afternoon daylight filters between rich timber shadows as faint dust swirls in a low-angle candid wide shot with deep perspective.",
     "promptTokens": [
-      "library",
-      "holding books",
-      "peeking",
-      "smile",
-      "afternoon",
-      "medium shot",
-      "bookshelf",
-      "looking at viewer",
-      "sunlight",
-      "window light"
+      "perching on stool",
+      "holding hardcover book",
+      "looking sideways",
+      "off-camera gaze",
+      "photo background",
+      "school library",
+      "tall oak bookshelves",
+      "wooden step stool",
+      "book spine labels",
+      "reference volumes",
+      "brass bookend",
+      "index card tray",
+      "bookmark slip",
+      "yellow pencil",
+      "askew paperback",
+      "quiet reading table",
+      "library aisle",
+      "distant high window",
+      "diffused daylight",
+      "warm timber shadows",
+      "floating dust",
+      "calm atmosphere",
+      "academic quiet",
+      "polished wood floor",
+      "low-angle wide shot",
+      "corridor perspective",
+      "candid composition",
+      "depth of field",
+      "natural lighting",
+      "realistic interior"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "library",
       "bookshelves",
@@ -43,8 +63,43 @@
       "quiet"
     ],
     "timeOfDay": "午后",
-    "title": "艾莉莎·米哈伊洛夫娜·九条 · 图书馆午后·书架后的凝视",
+    "title": "艾莉莎·米哈伊洛夫娜·九条 · 图书馆书架午后",
     "compositionIntent": "single",
-    "animaCaption": "She peeks through a shelf gap toward the viewer, who remains outside the frame."
+    "animaCaption": "She perches on a wooden library step stool holding a clothbound hardcover book, looking sideways at the labeled book spines. Tall stacked reference volumes and a brass bookend fill the adjacent shelf beside a wooden card tray. A bookmark slip, a wooden pencil, and an angled paperback rest on the lower step near her feet. Soaring oak bookshelves line the left aisle toward a bright distant window, while a quiet reading table sits on the right. Diffused afternoon light cuts softly through warm timber shadows in a low-angle candid wide shot with deep corridor depth.",
+    "mossCharacterBox": [
+      0.18,
+      0.31,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall oak bookshelf packed with labeled hardcover books",
+        "bbox": [
+          0.04,
+          0.02,
+          0.92,
+          0.29
+        ]
+      },
+      {
+        "caption": "quiet wooden reading table with open pages in right background",
+        "bbox": [
+          0.44,
+          0.7,
+          0.9,
+          0.96
+        ]
+      },
+      {
+        "caption": "wooden step stool edge holding bookmark and stray pencil",
+        "bbox": [
+          0.74,
+          0.7,
+          0.95,
+          0.94
+        ]
+      }
+    ]
   }
 }

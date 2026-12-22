@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_cantarella_sc06",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3406,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "肩扛蕾丝遮阳伞漫步紫藤花廊，回眸浅笑",
+    "action": "安稳坐在花廊白色锻铁长椅上，肩侧轻靠雕花长柄遮阳伞，偏头静望紫藤垂穗后方的晴朗海岬",
     "adult": false,
-    "animaCaption": "Strolling beneath a cascading pergola of blooming wisteria overlooking the sea, she rests a frilled lace parasol on her shoulder and looks back with a serene, graceful smile.",
-    "camera": "全身镜头，花廊纵深构图",
+    "animaCaption": "She sits on a white wrought-iron bench beneath a wisteria pergola, tilting a lace parasol while looking sideways toward the bright blue sea. A ceramic tea tray, vine-painted teapot, and thin book with a bookmark rest beside her. Fallen lavender petals dot the warm limestone alongside curling vines and trembling tea reflections. Gnarled wisteria trunks climb left, cypress hedges line the cliff edge right, and turquoise sea haze glows behind. Golden sun filters through violet shade in a slightly elevated three-quarter wide shot.",
+    "camera": "略微俯拍的斜侧广角，让垂落的花串在前景虚化出浪漫纵深",
     "category": "索拉里斯日常",
     "characterId": "cantarella_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "盛开着垂坠紫藤花串的海岬花廊下，阳光透过花穗洒下斑驳光影，坎特蕾拉肩扛蕾丝遮阳伞缓步回眸，珍珠腰链轻晃。",
+    "description": "午后海风穿过开满紫藤的花廊，她轻坐在白色锻铁长椅上，斜倾着遮阳伞挡住斑驳碎阳，侧目望向花穗下闪耀的湛蓝海面。",
     "id": "wuwa_cantarella_sc06",
-    "lighting": "穿过紫藤花穗的柔和午后阳光",
+    "lighting": "午后明媚日光透过层层紫藤花瀑洒下细碎紫影，与石地上明亮的海风高光交错",
     "location": "翡萨烈庄园海岬紫藤花廊",
     "mature": false,
-    "mood": "优雅闲适",
+    "mood": "慵懒、明净、散发海风与花香的贵族午后",
     "negativeTokens": [
       "rain",
       "night"
@@ -29,30 +29,37 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "sea_breeze_lace_parasol_set",
-    "promptProse": "Under a sunlit arbor dripping with fragrant violet wisteria blossoms above the coast, Cantarella strolls in a lilac Chantilly lace dress with a frilled parasol resting over her shoulder.",
+    "promptProse": "She sits relaxed on a curved white wrought-iron bench beneath a lush wisteria pergola, tilting a wooden-handled lace parasol against dappled afternoon sunlight while looking away toward the shimmering blue headland. Beside her sit a small ceramic tea tray, a porcelain teapot painted with delicate vines, and a woven ribbon bookmarker tucked into a thin book. Details include fallen lavender petals carpeting the warm limestone pavers, tiny curling tendrils hanging from iron rafters, and faint breeze ripples across the poured teacup. To the left, thick gnarled wisteria trunks climb a cream stucco wall; to the right, low cypress hedges frame expansive coastal views; behind, sunlit cliffs curve gently into turquoise ocean haze. Bright golden sunlight filters through cool violet floral shadows as cascading blossoms sway softly in the sea breeze, in a selevated three-quarter wide shot.",
     "promptTokens": [
-      "very long hair",
-      "wavy hair",
-      "mole under eye",
-      "large breasts",
-      "lilac dress",
-      "lace dress",
-      "bell sleeves",
-      "waist chain",
-      "parasol",
-      "pearl necklace",
-      "standing",
-      "holding parasol",
-      "looking back",
-      "gentle smile",
-      "wisteria trellis",
-      "hanging purple flowers",
-      "sea view",
-      "afternoon",
-      "dappled sunlight",
-      "full body"
+      "sitting on wrought-iron bench",
+      "looking away at sea",
+      "holding lace parasol",
+      "wooden-handled parasol",
+      "wisteria pergola",
+      "cascading purple blossoms",
+      "ceramic tea tray",
+      "porcelain teapot",
+      "thin open book",
+      "woven bookmark",
+      "fallen lavender petals",
+      "limestone pavers",
+      "curling vine tendrils",
+      "gnarled wisteria trunks",
+      "cream stucco wall",
+      "cypress hedges",
+      "sunlit coastal cliffs",
+      "turquoise ocean haze",
+      "dappled afternoon sunlight",
+      "violet floral shadows",
+      "swaying flower clusters",
+      "sea breeze",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "tranquil afternoon mood",
+      "elegant garden scenery"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -67,6 +74,41 @@
       "full body"
     ],
     "timeOfDay": "下午",
-    "title": "坎特蕾拉 · 海岬紫藤花廊手持蕾丝遮阳伞"
+    "title": "坎特蕾拉 · 海岬紫藤花廊手持蕾丝遮阳伞",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "lace parasol canopy",
+        "bbox": [
+          0.1,
+          0.14,
+          0.42,
+          0.56
+        ]
+      },
+      {
+        "caption": "porcelain teapot on ceramic tray",
+        "bbox": [
+          0.58,
+          0.64,
+          0.78,
+          0.86
+        ]
+      },
+      {
+        "caption": "cascading purple wisteria blossoms",
+        "bbox": [
+          0.09,
+          0.6,
+          0.38,
+          0.94
+        ]
+      }
+    ]
   }
 }

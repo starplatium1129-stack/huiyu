@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "mikan_yuuki_kitchen_breakfast_cooking",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1776,
   "createdAt": "2026-10-21T15:20:00.000000000+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "mikan_yuuki_kitchen_breakfast_cooking",
-    "title": "结城美柑 · 结城家厨房的元气早餐料理",
+    "title": "结城美柑 · 晨光开放厨房的元气早餐",
     "characterId": "yuuki_mikan",
     "outfitId": "casual_home_apron",
     "adult": false,
     "category": "日常生活",
-    "action": "在晨光厨房的料理台前单手握着平底锅熟练煎蛋，回头展颜微笑唤哥哥吃早餐",
-    "camera": "medium shot, slightly low angle, warm domestic composition",
-    "lighting": "明净晨光穿过厨房百叶窗，灶台与发梢泛起柔和金芒",
-    "location": "洒满金色朝阳的结城家开放式厨房",
-    "mood": "温馨能干",
+    "action": "侧身轻倚在开放式厨房料理台前，一手稳握平底锅手柄翻煎朝食，另一手轻搭台沿，目光柔和望向餐桌一侧",
+    "camera": "略高角度的四分之三侧面广角，前景烤面包与餐具充满生活气息",
+    "lighting": "金亮晨光透过大窗横扫原木餐桌与银色厨具，腾起的热气在逆光下泛着微光",
+    "location": "洒满金色朝阳的开放式家宅厨房料理台",
+    "mood": "明亮、元气、极具家庭温暖感",
     "timeOfDay": "早晨",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "kitchen",
       "cooking",
@@ -33,27 +33,77 @@
     "coverageTags": [
       "character_featured"
     ],
-    "description": "清晨的结城家厨房里飘出烤面包与煎蛋的香气。美柑穿着暖黄色围裙熟练地翻动平底锅，听到楼梯上传来哥哥迷迷糊糊的脚步声，她微微侧头露出甜美又带着一丝小恶魔调侃的笑容——「再慢吞吞的话，早餐可就要被菈菈吃光了哦，哥哥？」",
+    "description": "洒满金色朝阳的开放式厨房香气四溢，她轻倚在料理台前单手稳握平底锅轻晃煎蛋，偏头望向餐桌方向，嘴角扬起温暖笑容。",
     "promptTokens": [
-      "kitchen",
-      "counter",
-      "cooking",
+      "leaning beside stove",
       "holding frying pan",
-      "standing",
-      "turning around",
-      "short hair",
-      "single side bun",
-      "gentle smile",
-      "morning light",
-      "sunbeam",
-      "warm tones",
-      "medium shot",
-      "low angle"
+      "looking to the side",
+      "open kitchen",
+      "gas range",
+      "golden eggs",
+      "bamboo tray",
+      "warm toast",
+      "miso soup bowls",
+      "ceramic teapot",
+      "island counter",
+      "chopsticks",
+      "glass milk pitcher",
+      "folded linen cloth",
+      "balcony plants",
+      "wooden dining table",
+      "dining chairs",
+      "large window",
+      "golden morning light",
+      "curling steam",
+      "warm reflections",
+      "soft shadows",
+      "cheerful home",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "clean framing",
+      "photo background"
     ],
-    "promptProse": "Standing by the sunlit kitchen counter in the Yuuki residence, Mikan holds a frying pan with an easy, practiced grip while turning to look back with a warm, mildly mischievous smile. Bright morning light streams across her chestnut bangs and the kitchen tiles.",
+    "promptProse": "She leans comfortably beside the bright gas range in the sunlit open kitchen, holding the wooden handle of a frying pan over golden eggs while looking to the side toward the breakfast table. A bamboo tray bearing warm toast slices, two miso soup bowls, and a ceramic teapot sits neatly across the island counter. Scattered chopsticks on rests, a tiny glass milk pitcher, and a folded linen cloth organize the lively prep edge. On the left, expansive windows spill morning light over lush balcony plants; on the right, a wooden dining table with tucked chairs waits in soft shade behind the counter in the background. Cheerful golden sunlight illuminates curling cooking steam above the pan in a slightly elevated three-quarter candid wide shot with bright depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She turns back from the kitchen counter while keeping a practiced grip on the frying pan."
+    "animaCaption": "She leans beside the gas range in the open kitchen, holding a skillet over golden eggs while looking to the side toward the table. A bamboo tray holds toast, soup bowls, and a teapot on the island counter. Chopsticks, a milk pitcher, and a folded linen cloth clutter the edge. Big windows light balcony plants on the left, while a dining table sits softly shaded on the right. Morning sunlight glows through curling steam in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "mossCharacterBox": [
+      0.14,
+      0.35,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "frying pan with sizzling eggs on gas range",
+        "bbox": [
+          0.58,
+          0.14,
+          0.8,
+          0.38
+        ]
+      },
+      {
+        "caption": "bamboo tray with toast bowls and teapot",
+        "bbox": [
+          0.6,
+          0.66,
+          0.84,
+          0.9
+        ]
+      },
+      {
+        "caption": "sunlit window framing green balcony plants",
+        "bbox": [
+          0.08,
+          0.04,
+          0.48,
+          0.28
+        ]
+      }
+    ]
   }
 }

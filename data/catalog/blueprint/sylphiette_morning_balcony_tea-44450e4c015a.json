@@ -1,47 +1,57 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_morning_balcony_tea",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 466,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:55:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
-    "action": "端着热气腾腾的红茶，害羞地露出幸福微笑",
+    "action": "坐在二楼木质露台圆桌旁藤椅上，双手捧热红茶杯望向晨雾远山",
     "adult": false,
-    "camera": "warm eye-level medium shot on sunlit second-floor balcony overlooking morning mountains",
+    "camera": "略高机位四分之三广角抓拍，将桌面早茶细节与远山晨雾同时呈现，横图构图",
     "category": "日常羁绊",
     "characterId": "sylphiette",
     "coverageTags": [
       "daily"
     ],
-    "description": "拉诺亚王国新婚宅邸洒满晨曦的二楼阳台上，换上温婉便服的希露菲双手端着热气腾腾的红茶，白皙的脸颊在晨光中泛着幸福的绯红——「早上好，鲁迪。今天的天气非常好呢……红茶已经泡好了，无论未来发生什么，我都会一直守护在你身边。」",
+    "description": "二楼木质露台圆桌边，她安坐在藤椅上双手捧着冒热气的白瓷茶杯，静静望向远处晨雾缭绕的山脊。",
     "id": "sylphiette_morning_balcony_tea",
-    "lighting": "soft_morning_light",
-    "location": "格雷拉特家清晨露台",
-    "mood": "温柔绻绻",
+    "lighting": "清透琥珀色晨曦斜照桌面与白瓷杯缘，背阴栏杆处呈柔和蓝灰调",
+    "location": "俯瞰远山与晨雾谷地的欧式奇幻住宅二楼木质露台",
+    "mood": "柔和静谧、安心自在",
     "negativeTokens": [],
     "outfitId": "casual_day_dress",
-    "promptProse": "Framed in a tender eye-level medium shot on the sunlit second-floor balcony of a cozy home overlooking distant morning mountains, Sylphiette stands cradling a steaming porcelain teacup in both hands, her cheeks softly flushed in a shy, blissful smile toward the viewer. Warm golden morning light illuminates the rising steam and balcony railing.",
+    "promptProse": "She sits comfortably in a woven wooden chair at a small round balcony table, holding a steaming white porcelain teacup with both hands while gazing out toward the mist-layered mountains beyond the railing. A matching ceramic teapot resting on a woven coaster and a small saucer with a half-eaten buttered scone occupy the sunlit tabletop before her. A folded linen napkin lies askew beside an open hardcover book held down by a small brass bookmark, and a terracotta planter of trailing ivy sits near her feet. Timber balcony pillars and a half-open glass garden door frame the left side, while carved wooden railings open onto pale green hills and drifting valley fog on the right. Warm low morning sun clashes gently with cool mountain shadow as translucent tea steam curls upward in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "second-floor balcony",
-      "stone railing",
-      "distant mountains",
-      "standing",
-      "holding steaming teacup",
-      "both hands",
-      "rising tea steam",
-      "looking at viewer",
-      "shy blissful smile",
-      "soft blush",
-      "early morning",
-      "warm morning sunlight",
-      "gentle golden rim light",
-      "medium shot",
-      "eye level",
-      "depth of field"
+      "wooden balcony",
+      "second-floor terrace",
+      "sitting at table",
+      "looking out",
+      "elf ears",
+      "porcelain teacup",
+      "steaming tea",
+      "ceramic teapot",
+      "woven coaster",
+      "buttered scone",
+      "linen napkin",
+      "open hardcover book",
+      "brass bookmark",
+      "terracotta planter",
+      "trailing ivy",
+      "wooden railing",
+      "misty mountains",
+      "valley fog",
+      "glass garden door",
+      "morning sunrise",
+      "warm amber light",
+      "cool blue shadows",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "peaceful fantasy morning"
     ],
     "recommendedEngine": "anima-miaomiao-v1.2",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "balcony",
       "morning_light",
@@ -51,7 +61,42 @@
       "distant_mountains"
     ],
     "timeOfDay": "morning",
-    "title": "希露菲叶特 · 清晨阳台·新婚红茶与温柔晨曦",
-    "animaCaption": "In a warm eye-level medium shot on a sunlit morning balcony overlooking distant mountains, she stands cradling a steaming teacup in both hands with a shy blissful smile and soft blush in morning sunlight."
+    "title": "希露菲叶特 · 清晨阳台的红茶与晨曦",
+    "animaCaption": "She sits in a woven chair at a round wooden balcony table, holding a steaming porcelain teacup while looking out toward misty mountains. A matching teapot and a small plate with a buttered scone sit on the tabletop in the foreground. A folded linen napkin, an open hardcover book with a brass bookmark, and a trailing ivy planter near her feet add lived-in warmth. Timber pillars and an open glass door anchor the left, while wooden railings overlook pale hills and valley fog on the right. Warm sunrise light contrasts with cool shadow as rising steam drifts across an elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.13,
+      0.31,
+      0.87,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "matching ceramic teapot and saucer with buttered scone on round wooden table",
+        "bbox": [
+          0.54,
+          0.56,
+          0.78,
+          0.8
+        ]
+      },
+      {
+        "caption": "terracotta planter filled with trailing green ivy resting on balcony planks",
+        "bbox": [
+          0.64,
+          0.08,
+          0.9,
+          0.25
+        ]
+      },
+      {
+        "caption": "open hardcover book weighed down by a small brass bookmark beside napkin",
+        "bbox": [
+          0.6,
+          0.36,
+          0.8,
+          0.55
+        ]
+      }
+    ]
   }
 }

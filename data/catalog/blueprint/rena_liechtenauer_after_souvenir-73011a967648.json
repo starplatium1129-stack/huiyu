@@ -1,60 +1,95 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_after_souvenir",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2497,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "rena_liechtenauer_after_souvenir",
     "characterId": "rena_liechtenauer",
     "outfitId": "blue_cardigan",
     "title": "蕾娜·莉希特娜瓦 · 给你的手信",
     "category": "恋爱后日谈",
-    "description": "蕾娜把小小的布包递给你，故意让你先猜里面是什么。她只憋住一会儿就笑着揭晓：是你上次在店里多看了两眼的饰物。",
-    "location": "quiet shopfront",
-    "action": "把小小的布包递给你，故意让你先猜里面是什么，只憋住一会儿就笑着揭晓",
+    "description": "温泉老街的石板路飘着微温白雾，她坐在木店门外的长凳上认真系紧伴手礼布包。",
+    "location": "温泉老街木造伴手礼店门前",
+    "action": "坐在温泉老街木店门外长凳上低头系紧伴手礼布包",
     "timeOfDay": "afternoon",
-    "lighting": "soft daylight",
-    "camera": "warm eye-level medium shot outside wooden souvenir shop in steamy hot-spring lane",
-    "mood": "欣喜",
-    "promptProse": "Framed in a warm eye-level medium shot outside a charming wooden souvenir shop on a cobblestone hot-spring lane, Rena holds out a neatly wrapped cloth package with both hands toward the viewer, beaming with an eager, playful smile as light steam drifts from the street behind her in soft afternoon daylight.",
+    "lighting": "午后柔和斜阳穿过檐廊木格，与暖色店灯和白雾交织",
+    "camera": "略高俯角三分之四广角抓拍，浅景深，横图构图",
+    "mood": "惬意暖心",
+    "promptProse": "Sitting on a weathered cedar bench outside a quiet wooden souvenir shop, she looks down with focused warmth while tying a knot on a cloth-wrapped gift bundle resting on her lap. Beside her sit a twine-tied paper carrier bag and a small bamboo tray holding boxed sweets. A wooden chalkboard sign displays chalked characters, dry cedar leaves lie along the curb, and damp cobblestone crevices glisten near her feet. Slatted shoji doors and hanging noren curtains frame the shopfront to the left, while the sloped hot-spring lane and stone drain channels curve away on the right. Soft afternoon sunlight slices past warm interior glow as pale steam drifts lazily across the lane, shot from a slightly elevated three-quarter candid wide angle with natural depth of field.",
     "promptTokens": [
-      "hot spring town street",
-      "traditional wooden storefronts",
-      "cobblestone lane",
-      "standing",
-      "offering wrapped souvenir",
-      "both hands",
-      "looking at viewer",
-      "eager playful smile",
-      "rising hot spring steam",
-      "colorful shop banners",
+      "1girl",
+      "sitting",
+      "on bench",
+      "looking down",
+      "tying knot",
+      "wrapped gift",
+      "souvenir shop",
+      "wooden bench",
+      "paper bag",
+      "bamboo tray",
+      "chalkboard sign",
+      "cobblestone street",
+      "hot spring town",
+      "shoji",
+      "noren",
+      "sliding door",
+      "steam",
       "afternoon",
-      "warm soft daylight",
-      "crisp air",
-      "medium shot",
-      "eye level",
-      "depth of field"
+      "dappled sunlight",
+      "warm lighting",
+      "street scene",
+      "fallen leaves",
+      "wood grain",
+      "slightly elevated",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "In a warm eye-level medium shot outside a wooden hot-spring town shop, she stands offering a small cloth-wrapped souvenir with both hands and a playful eager smile in soft afternoon daylight.",
+    "animaCaption": "Sitting on a cedar bench outside a wooden souvenir shop, she looks down gently while knotting a cloth-wrapped gift bundle on her lap. A paper carrier bag and a bamboo tray of boxed sweets rest beside her on the plank seat. A small chalkboard sign, damp cobblestone joints, and stray dry leaves clutter the threshold near her feet. Shoji doors and hanging curtains line the shopfront to the left, while the cobblestone hot-spring lane winds downhill on the right. Warm afternoon sun meets soft shop lighting as drifting white steam curls upward, framed in a slightly elevated three-quarter candid wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "sceneTags": [
-      "hot_spring_town",
-      "shopfront",
-      "cobblestone_street",
-      "standing",
-      "offering_gift",
-      "both_hands",
-      "happy_smile",
-      "steam",
-      "soft_daylight",
-      "medium_shot"
+    "mossCharacterBox": [
+      0.16,
+      0.36,
+      0.87,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "cloth-wrapped souvenir gift bundle being tied",
+        "bbox": [
+          0.55,
+          0.39,
+          0.72,
+          0.56
+        ]
+      },
+      {
+        "caption": "paper carrier bag and bamboo tray of sweets on bench",
+        "bbox": [
+          0.56,
+          0.64,
+          0.83,
+          0.84
+        ]
+      },
+      {
+        "caption": "wooden shop chalkboard sign beside doorway",
+        "bbox": [
+          0.46,
+          0.08,
+          0.88,
+          0.27
+        ]
+      }
     ]
   }
 }

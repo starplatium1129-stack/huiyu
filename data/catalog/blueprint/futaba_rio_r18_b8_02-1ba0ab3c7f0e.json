@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "futaba_rio_r18_b8_02",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 69,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "futaba_rio_r18_b8_02",
-    "title": "双叶理央 · 实验楼淋浴间的水光湿身透肉",
+    "title": "双叶理央 · 暮色水雾中的静谧独处",
     "category": "水光湿身",
     "characterId": "futaba_rio",
-    "description": "试图用冷水冷却身体的理性。理央站在淋浴头下，湿透的白衬衫与深色胸罩完全透明地贴在极具肉感的身体上。水珠沿着饱满的乳晕滑落，她摘下眼镜仰起头，单手顺着平坦的小腹探入双腿之间——「梓川那个笨蛋……到底对我的大脑下了什么催化剂……」",
-    "location": "校舍淋浴房·黄昏",
-    "action": "淋浴水流冲刷湿透白衬衫透肉，摘镜仰头手探腿间自抚，巨乳水光微颤",
+    "description": "黄昏光线透过实验楼洗浴间磨砂玻璃洒进满屋温热蒸汽，她坐在瓷砖矮凳上，轻摘下眼镜放在水汽台沿，微微仰头闭目感受静谧。",
+    "location": "黄昏磨砂窗边水汽氤氲的瓷砖房间",
+    "action": "坐在瓷砖矮凳上，将眼镜轻放在身旁石台，微仰头望向洒满暮光的磨砂高窗",
     "timeOfDay": "afternoon",
-    "lighting": "liquid_reflection_lighting",
-    "camera": "intimate vertical medium shot",
-    "mood": "湿身水光与私密自持",
+    "lighting": "夕阳金橙斜穿磨砂玻璃与白色蒸汽，在浅蓝瓷砖上折射出柔和光晕",
+    "camera": "略低斜三分之二广角构图，透过微雾景深取景",
+    "mood": "安静、朦胧而富有电影感的黄昏时刻",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,25 +30,38 @@
       "water_droplets",
       "wet_clothes"
     ],
-    "promptProse": "Standing beneath the shower with her head tilted up, she reaches beneath her wet skirt while the water runs over her shirt.",
+    "promptProse": "She sits quietly on a low white tiled bench inside a steam-softened washroom at dusk, leaning back gently while tilting her head sideways toward the glowing frosted window. On the narrow marble ledge beside her rest folded thin-frame spectacles, a clear glass bottle, and a neatly folded cream linen cloth. Condensation streaks, stray water beads, and soft white steam drift over pale ceramic drain grates near her feet. Tall frosted glass panes brighten the left wall, brushed steel wall valves catch highlights on the right, and dim misted tiles fade gently behind her. Golden late-afternoon light filters softly through rising warm water vapor in a low-angle candid three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "shower room",
-      "showerhead",
-      "running water",
-      "steam",
-      "glasses removed",
-      "head tilted back",
-      "heavy blush",
-      "water droplets",
-      "window sunlight",
-      "water reflections",
-      "soft warm lighting",
+      "sitting on bench",
+      "looking to the side",
+      "off-camera gaze",
+      "tiled bench",
+      "frosted window",
+      "warm steam",
+      "thin-frame spectacles",
+      "glass bottle",
+      "folded linen cloth",
+      "marble ledge",
+      "condensation streaks",
+      "water beads",
+      "ceramic tiles",
+      "steel valves",
+      "drain grate",
+      "dusk sunlight",
+      "amber glow",
+      "cool tile shadows",
+      "soft haze",
+      "calm atmosphere",
+      "drifting vapor",
+      "misty room",
+      "low-angle view",
       "three-quarter view",
-      "medium shot"
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -70,6 +83,41 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "Under the running shower without glasses, her wet white shirt turns see-through over her dark bra as she tilts her head back. Flushed in steamy light, she slips one hand beneath her wet skirt to touch herself."
+    "animaCaption": "She sits on a low white tiled bench inside a misty washroom at dusk, tilting her head sideways toward the glowing frosted window. Thin-frame spectacles, a glass bottle, and folded cream linen sit neatly on the ledge. Condensation streaks, water beads, and drifting steam cross the ceramic floor tiles. Bright frosted panes fill the left wall, steel valves glint right, and dim mist fades behind. Warm amber dusk filters softly through rising vapor in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.86,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "folded spectacles and bottle on marble ledge",
+        "bbox": [
+          0.54,
+          0.64,
+          0.76,
+          0.86
+        ]
+      },
+      {
+        "caption": "glowing frosted glass window panes",
+        "bbox": [
+          0.1,
+          0.03,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "brushed steel plumbing valves on wall",
+        "bbox": [
+          0.22,
+          0.74,
+          0.52,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,42 +1,56 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_bookshop",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2395,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-08T13:25:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "yarai_miu_bookshop",
     "characterId": "yarai_miu",
     "outfitId": "lavender_knit",
     "title": "矢来美羽 · 书架间的停留",
     "category": "休息",
-    "description": "休日的书店里，她从架上抽出一本书，翻到夹着书签的那一页。",
-    "location": "bookshop aisle",
-    "action": "休日的书店里，她从架上抽出一本书，翻到夹着书签的那一页",
+    "description": "午后安静的书店通道里，她靠着深色木书架坐在矮踏凳上，翻开一本夹着丝带书签的厚书，沉浸在纸墨微香中。",
+    "location": "书架夹道的安静书店走廊",
+    "action": "轻靠木质书架坐在木制小踏凳上，双手摊开厚实精装书，低头细读夹着书签的那一页",
     "timeOfDay": "afternoon",
-    "lighting": "bookshop light",
-    "camera": "quiet three-quarter side aisle angle past blurred foreground book stacks in slanted afternoon window light, medium shot",
-    "mood": "好奇",
-    "promptProse": "Caught from a quiet three-quarter side angle framed past blurred stacks of secondhand books, Miu slides a novel free from a tall wooden shelf and smiles softly as afternoon sun streams across the pages.",
+    "lighting": "高窗柔和午后光穿透书架顶部，在书脊与纸页间投射温暖琥珀光斑与幽静暗角",
+    "camera": "略微抬高的斜侧纵深广角，沿两侧书架通道自然延伸视角，宽画幅",
+    "mood": "安静、沉稳、带着假日午后缓慢翻书声的惬意感",
+    "promptProse": "She sits comfortably on a small wooden step stool tucked against a tall bookshelf aisle, leaning back while looking down attentively at an open hardcover book marked with a narrow ribbon bookmark. Beside her rest stacked paperbacks on the lower shelf ledge, a neat brass shelf label holder, and a simple cloth bookbag slumped against the aisle corner. Details include suneven paperback spines, faint dust resting on top edges, and small handwritten recommendation cards pinned to the wood. To the left, floor-to-ceiling cedar shelves recede into quiet amber shadow; to the right, warm afternoon sunbeams stripe across wooden floorboards; behind, a distant reading table glows beneath a soft green glass lamp. Warm natural window glow contrasts with cool shaded shelves as tiny dust motes float steadily through the aisle, in a selevated three-quarter wide shot.",
     "promptTokens": [
-      "secondhand bookshop",
+      "sitting on step stool",
+      "leaning against bookshelf",
+      "looking down reading",
+      "open hardcover book",
+      "ribbon bookmark",
       "tall wooden bookshelves",
-      "standing",
-      "pulling book from shelf",
-      "opening novel",
-      "stacked books foreground",
-      "afternoon window sunlight",
-      "gentle relaxed smile",
-      "from side",
-      "three-quarter view",
-      "blurred foreground",
-      "medium shot",
-      "depth of field"
+      "bookshop aisle",
+      "stacked paperbacks",
+      "brass label holder",
+      "cloth bookbag",
+      "uneven book spines",
+      "handwritten note cards",
+      "faint shelf dust",
+      "cedar wood shelves",
+      "wooden floorboards",
+      "reading table",
+      "green glass lamp",
+      "afternoon window sunbeams",
+      "floating dust motes",
+      "warm cool contrast",
+      "shaded shelf corners",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "quiet weekend mood",
+      "cozy bookstore interior",
+      "photo background"
     ],
-    "animaCaption": "Caught from a quiet three-quarter side angle past foreground book stacks in slanted afternoon sunlight, she draws a novel from the tall wooden shelf and opens its first page with a gentle smile.",
+    "animaCaption": "She sits on a low wooden step stool in a quiet bookshop aisle, leaning against the shelf while looking down at an open hardcover with a ribbon bookmark. Stacked paperbacks, a brass label holder, and a slumped cloth bag sit nearby. Uneven spines, faint shelf dust, and handwritten note cards add realism. Cedar bookshelves recede left, afternoon light stripes floorboards right, and a distant green lamp glows behind. Warm sunbeams meet cool shadows as dust floats in a slightly elevated three-quarter wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -52,6 +66,41 @@
       "three_quarter_view",
       "blurred_foreground",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "open hardcover book with ribbon",
+        "bbox": [
+          0.46,
+          0.36,
+          0.68,
+          0.56
+        ]
+      },
+      {
+        "caption": "stacked paperbacks on lower shelf",
+        "bbox": [
+          0.64,
+          0.66,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "caption": "distant green glass reading lamp",
+        "bbox": [
+          0.34,
+          0.72,
+          0.52,
+          0.84
+        ]
+      }
     ]
   }
 }

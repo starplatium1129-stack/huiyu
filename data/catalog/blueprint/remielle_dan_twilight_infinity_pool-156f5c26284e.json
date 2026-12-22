@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_twilight_infinity_pool",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19147,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "remielle_dan_twilight_infinity_pool",
     "characterId": "remielle_dan",
-    "title": "蕾米埃尔·丹 · 暮色高空泳池畔的羽影微醺",
+    "title": "蕾米埃尔·丹 · 暮色高空泳池畔的水光微醺",
     "category": "夏日海滩",
-    "action": "赤足立于晚霞染紫的高空无边泳池浅水阶梯，抬手轻撩微湿粉发回头含笑望向你",
-    "location": "俯瞰玫瑰金云海与都市天际线的私密高空无边泳池",
+    "action": "坐在晚霞染紫的高空无边泳池浅水石阶上，抬手轻撩微湿发丝望向云海",
+    "location": "俯瞰玫瑰金云海的高空无边泳池",
     "timeOfDay": "黄昏",
-    "lighting": "玫瑰金与暮紫夕阳斜照荡漾池面，晶莹水珠沿锁骨与羽梢折射璀璨高光",
-    "camera": "cowboy shot, low angle, warm sunset backlit rim light",
-    "mood": "华美明艳、带着水汽微风与轻度撩人笑意的黄昏度假时光",
+    "lighting": "玫瑰金暮霞水面镜面反射与泳池底蓝光微明",
+    "camera": "略低贴水面广角构图，天际线层云柔和延展",
+    "mood": "梦幻松弛、暮色微醺",
     "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "anime_key_visual",
     "animaStyleHint": "anime_key_visual",
-    "description": "黄昏把高空无边泳池的水面染成融化的玫瑰金与淡薰衣草紫。换上紫白羽饰系带比基尼的蕾米埃尔·丹赤足站在浅水石阶上，微湿的腰间薄纱随晚风轻扬，晶莹水珠顺着圆润肩头与白皙腰线滑落。她微微侧身收拢半展的洁白羽翼，抬手轻拨耳畔微湿的樱粉发丝，回眸冲你扬起狡黠而明艳的笑意——「风景确实不错……不过你的视线，好像一直在看别处呢？」",
+    "description": "黄昏晚霞染紫高空无边泳池与玫瑰金云海。她坐在泳池浅水石阶上，抬手轻撩微湿粉发望向远处都市天际线。",
     "outfitId": "lavender_resort_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "swimsuit"
     ],
@@ -37,30 +37,80 @@
       "r15"
     ],
     "promptTokens": [
-      "private rooftop infinity pool",
-      "shimmering rose-gold and lavender sunset water",
-      "standing ankle-deep on shallow pool steps",
-      "brushing damp pink hair behind pointy ear",
-      "glistening water droplets on shoulders",
-      "wet skin highlights",
-      "playful teasing smile",
-      "slight blush",
-      "looking at viewer",
-      "rose-gold and violet twilight sky",
-      "warm backlit rim light",
-      "cowboy shot",
-      "low angle",
-      "depth of field"
+      "sitting on pool steps",
+      "brushing wet hair",
+      "looking away",
+      "looking at clouds",
+      "off-camera gaze",
+      "rooftop infinity pool",
+      "submerged slate step",
+      "calm rippling water",
+      "floating acrylic tray",
+      "tall frosted glasses",
+      "folded linen cloth",
+      "drifting blossom petals",
+      "underwater cyan light",
+      "recessed deck lanterns",
+      "pink-gold twilight clouds",
+      "distant skyline spires",
+      "mirror water reflection",
+      "smooth stone coping",
+      "wet surface droplets",
+      "faint warm vapor",
+      "luxury rooftop pool",
+      "magenta sunset glow",
+      "cool blue contrast",
+      "dreamy dusk atmosphere",
+      "low water-level angle",
+      "candid wide shot",
+      "horizon depth",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "swords",
       "boots",
       "coat"
     ],
-    "promptProse": "Framed from a flattering low-angle cowboy shot on the shallow steps of a private rooftop infinity pool at twilight, Remielle Dan brushes damp pink hair behind her pointed ear as sunlit water droplets glisten across her shoulders and wings, offering the viewer a playful, teasing smile against a rose-gold and violet sky.",
-    "animaCaption": "From a low-angle cowboy shot on the shallow steps of a twilight infinity pool, she brushes damp pink hair behind her pointed ear with glistening water droplets on her skin and gives the viewer a playful teasing smile.",
+    "promptProse": "She sits peacefully on a submerged slate step inside a rooftop infinity pool, raising one hand gently to brush damp hair back from her temple while looking out across a sweeping sea of pink-gold twilight clouds. A sleek acrylic tray floating just beside her knee carries two tall chilled mocktail glasses glowing violet under underwater LED strips. Fine shimmering water rings, a tiny pink blossom petal, and wet droplets beading along the cool ceramic pool lip scatter subtly nearby. On the left, mirror-still infinity water spills smoothly toward misty skyscraper spires fading into dusk, while on the right pale stone deck tiles hold recessed floor lanterns and a softly folded linen cloth. Warm apricot sunset hues collide gently with cool cyan pool illumination as faint vapor curls off the calm surface, photographed from a low water-level candid wide angle.",
+    "animaCaption": "She sits on submerged stone steps of a rooftop infinity pool, brushing damp hair back while gazing away toward rosy dusk clouds and towers. A floating tray nearby supports two frosted tall glasses catching twilight reflections over calm water. Delicate ripples, drifting petals, and glossy droplets bead across the smooth stone ledge. On the left, glass-like water vanishes into glowing pink-gold clouds, while recessed lanterns line damp tiles on the right. Sunset magenta meets cool turquoise underwater light as gentle steam drifts sideways, captured in a low water-level wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.3,
+      0.87,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear floating acrylic pool tray holding two frosted twilight-lit glasses",
+        "bbox": [
+          0.58,
+          0.56,
+          0.8,
+          0.82
+        ]
+      },
+      {
+        "caption": "smooth infinity pool edge reflecting sweeping pink-gold dusk clouds and towers",
+        "bbox": [
+          0.14,
+          0.04,
+          0.56,
+          0.3
+        ]
+      },
+      {
+        "caption": "neatly folded pale linen cloth resting beside recessed warm stone deck lantern",
+        "bbox": [
+          0.62,
+          0.78,
+          0.88,
+          0.96
+        ]
+      }
+    ]
   }
 }

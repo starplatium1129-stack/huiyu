@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "asuna_nsfw_bedroom_missionary_sweet",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1374,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:21:23.951428600+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "asuna_nsfw_bedroom_missionary_sweet",
-    "title": "结城明日奈 · 毛衣褪半与开档蕾丝战袍床褥仰卧",
+    "title": "结城明日奈 · 木屋二楼枕畔的深夜温存",
     "category": "成人私密",
     "characterId": "asuna_yuuki",
-    "description": "米白色的居家针织毛衣被推高堆在锁骨之上，露出一对饱满粉润、青筋微透的丰盈双乳与挺立粉红乳头。下身身着半透明细带开档蕾丝内裤，双腿曲起大开，毫无保留地展现着水汽润泽的粉嫩小穴。亚丝娜双手轻捧丰乳，指尖陷进软肉，栗色长发散成一泓春水铺满羽绒枕，双眸蒙着迷离泪光与极致纯爱的深情。",
-    "location": "22层木屋二楼私人卧室羽绒大床",
-    "action": "毛衣推高露乳身着开档蕾丝，仰卧大开双腿展示粉嫩花瓣，双手捧乳抚弄，深情迷离含泪",
+    "description": "木屋二楼的卧室安静温暖，她侧倚在松软的羽绒枕间轻拢柔软薄被，目光温柔地望向床头暖灯投下的柔和木影。",
+    "location": "温馨双层木屋二楼私人卧室羽绒大床",
+    "action": "侧倚于羽绒大床枕褥间，手指轻抚温暖被角，视线安静地落在床畔台灯微光上",
     "timeOfDay": "深夜",
-    "lighting": "床头昏暗壁灯投射下的温暖蜜色光芒，香汗在肌肤上闪耀",
-    "camera": "from above, pov, cowboy shot",
-    "mood": "新婚初夜般的纯爱眷恋、极致柔情奉献",
+    "lighting": "暖琥珀色床头小灯映亮原木墙面与白色床品，窗外森林夜色沉静",
+    "camera": "微俯角四分之三广角取景，凸显木屋斜顶的包裹感与暖调层次",
+    "mood": "温柔、安心、宁静而甜蜜的深夜氛围",
     "sceneTags": [
       "nsfw",
       "solo",
@@ -29,25 +29,39 @@
       "pink_nipples",
       "hand_on_breast"
     ],
-    "promptProse": "Viewed from above across the white linen cabin bed warmed by a bedside lamp, Asuna lies on her back with her long hair fanned over the pillow and her knees bent apart, gazing upward with tearful, tender affection.",
+    "promptProse": "She reclines softly against stacked down pillows on the wide feather bed inside the upstairs wooden cabin bedroom, resting one hand gently on the soft blanket while gazing sideways toward a glowing bedside lantern. A chunky woven throw drapes warmly beside a carved timber headboard and a folded linen cloth on the nightstand. A ceramic mug of cooling tea, a closed wooden jewelry box, and a small framed snapshot add cozy lived-in evening clutter. On the left, sloped cedar walls border a neat timber railing, while on the right tall framed windows look out onto dark forested treetops under faint moonlight in the background. Warm amber lantern glow contrasts comfortably with cool midnight forest blue as gentle steam fades above the mug, photographed from a slightly elevated three-quarter wide view.",
     "nsfwProse": "Her oversized cream ribbed turtleneck sweater is pushed high above her bare breasts and erect nipples while sheer crotchless lace panties frame her spread thighs and exposed pussy.",
     "promptTokens": [
-      "lying",
-      "on back",
-      "knees up",
-      "hands on chest",
-      "teary eyes",
-      "heavy blush",
-      "looking at viewer",
-      "bedroom",
-      "white sheets",
-      "bedside lamp",
-      "warm lighting",
-      "from above",
-      "cowboy shot"
+      "reclining on bed",
+      "looking to the side",
+      "off-camera gaze",
+      "down pillows",
+      "feather bed",
+      "wooden cabin",
+      "soft blanket",
+      "bedside lantern",
+      "woven throw",
+      "timber headboard",
+      "folded linen cloth",
+      "ceramic mug",
+      "wooden jewelry box",
+      "framed snapshot",
+      "cedar walls",
+      "timber railing",
+      "tall windows",
+      "dark treetops",
+      "amber glow",
+      "midnight blue",
+      "lighting contrast",
+      "fading steam",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -77,7 +91,42 @@
       "brown_eyes"
     ],
     "identityProseOverride": "Asuna Yuuki from Sword Art Online, with waist-length chestnut hair worn loose and hazel-brown eyes.",
-    "animaCaption": "Lying back across the white bedroom sheets with knees raised wide apart and a chunky cream knit sweater bunched above her bare breasts, she cups her chest tenderly with tear-misted eyes while sheer crotchless lace panties leave her pussy openly exposed.",
-    "compositionIntent": "single"
+    "animaCaption": "She reclines against down pillows in the wooden cabin bedroom, looking sideways at a glowing bedside lantern. A woven throw drapes beside a timber headboard and folded linen cloth on the nightstand. A ceramic tea mug, wooden jewelry box, and framed snapshot add cozy evening clutter. Sloped cedar walls border a railing on the left, while tall windows face dark treetops in the right background. Amber lantern glow meets cool forest blue as faint steam fades in a slightly elevated three-quarter wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing bedside lantern and tea mug on nightstand",
+        "bbox": [
+          0.48,
+          0.68,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "sloped cedar wall and timber railing on left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.86,
+          0.22
+        ]
+      },
+      {
+        "caption": "tall window facing dark moonlit forest treetops",
+        "bbox": [
+          0.08,
+          0.68,
+          0.46,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,44 +1,59 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_canteen_routine",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 715,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:36:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
-    "action": "端着餐盘，认真挑选菜色",
-    "camera": "clean eye-level medium shot at bright ship cafeteria serving window",
+    "action": "坐在舰内食堂长桌边端正整理营养餐盘与汤勺",
+    "camera": "略高斜侧广角抓拍，呈现食堂长排座椅与舷窗纵深，横图构图",
     "category": "塔罗斯科幻",
     "characterId": "perlica_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "中午秩序井然的舰内配餐中心窗口前，佩丽卡端着标准的合成营养餐盘，极其认真地比对着热量与维生素摄入配比。看到你走过来，她微红着脸轻声开口——「作为管理员，长期的野外勘探对体能消耗极大，请务必保证充分的蛋白质与热量摄入。」",
+    "description": "正午整洁明亮的终末地舰内食堂里，她端正坐在金属长桌旁，低头整理营养餐盘与冒着微弱热气的汤碗。",
     "id": "perlica_arknights_canteen_routine",
-    "lighting": "bright interior light",
-    "location": "终末地舰内食堂",
-    "mood": "日常安稳",
+    "lighting": "顶部均质冷白舱顶灯与舷窗斜射日光构成明快科幻日常感",
+    "location": "终末地舰船明亮整洁的员工食堂",
+    "mood": "条理分明，短暂而安定的休息时光",
     "negativeTokens": [],
     "outfitId": "supervisor_lounge_knitwear",
-    "promptProse": "Framed in a clean eye-level medium shot before the orderly serving window of the ship cafeteria at noon, Perlica stands supporting a balanced nutrition tray with both hands, looking toward the viewer with a faint earnest blush and conscientious warmth. Bright, even interior lighting illuminates the tidy meal portions and metallic counter.",
+    "promptProse": "She sits upright on a brushed-metal bench at the orderly ship cafeteria table, looking down neatly as her hands straighten a compartmented nutrition tray and ceramic soup bowl. A stainless steel soup spoon, a small sealed condiment packet, and a clear cup of chilled water stand lined up precisely on the matte surface. A docked wrist communicator note, a faint condensation ring, and an empty folded napkin sit neatly tucked near the table corner near her feet. Wide reinforced viewport windows frame passing daylight clouds to the left, while sleek automated food dispensers and quiet empty booths stretch along the right wall. Clean overhead cabin illumination contrasts with cool blue window light as faint soup steam drifts softly in a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "sci-fi ship cafeteria",
-      "serving window",
-      "standing",
-      "holding food tray",
-      "both hands",
-      "measured nutrition meal",
-      "looking at viewer",
-      "earnest slight blush",
-      "calm caring expression",
+      "1girl",
+      "solo",
+      "sitting",
+      "cafeteria table",
+      "looking down",
+      "calm expression",
+      "feather ears",
+      "nutrition tray",
+      "soup bowl",
+      "steaming soup",
+      "ship cafeteria",
+      "sci-fi interior",
+      "metal bench",
+      "steel spoon",
+      "water cup",
+      "condiment packet",
+      "napkin",
+      "viewport window",
+      "food dispenser",
+      "clean design",
       "noon",
-      "bright clean interior lighting",
-      "soft reflections",
-      "medium shot",
-      "eye level",
-      "depth of field"
+      "overhead lighting",
+      "cool daylight",
+      "minimalist",
+      "orderly",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "high-tech"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "cafeteria",
       "ship",
@@ -47,9 +62,44 @@
       "endfield"
     ],
     "timeOfDay": "中午",
-    "title": "佩丽卡 · 舰内食堂",
+    "title": "佩丽卡 · 终末地舰内食堂的午间简餐",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "In a clean eye-level medium shot at a ship cafeteria serving window, she stands holding a balanced lunch tray with both hands and looking earnestly toward the viewer with a slight blush in bright midday light."
+    "animaCaption": "Sitting at the orderly ship cafeteria table, she looks down while aligning a nutrition tray and steaming soup bowl. A steel spoon, a sealed condiment packet, and a cup of water sit precisely lined up. A slight condensation ring and folded napkin rest near the table edge by her feet. Reinforced viewport windows brighten the left side, while automated food dispensers line the right wall. Crisp overhead cabin light meets cool window daylight as faint steam curls in a slightly elevated wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.32,
+      0.87,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "compartmented nutrition tray with steaming soup bowl",
+        "bbox": [
+          0.54,
+          0.44,
+          0.78,
+          0.72
+        ]
+      },
+      {
+        "caption": "wide reinforced ship viewport window glowing with daylight",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.25
+        ]
+      },
+      {
+        "caption": "sleek automated food dispenser along right cafeteria wall",
+        "bbox": [
+          0.16,
+          0.74,
+          0.74,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "tachibana_mikari_sfw_b8_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1678,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:48:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "tachibana_mikari_sfw_b8_04",
-    "title": "橘美花莉 · 摄影棚的金色花嫁",
+    "title": "橘美花莉 · 摄影棚休整中的捧花细看",
     "category": "圣洁花嫁",
     "characterId": "tachibana_mikari",
     "outfitId": "sfw_bridal",
-    "description": "美花莉穿着细节华丽的白金婚纱站在柔光背景前，微卷的栗棕长发绕过头纱，手里捧着圣洁的花束；她熟练摆出镜头角度后，忽然收起营业笑容，给镜头一个真实的害羞眨眼。",
-    "location": "comic-con photo studio after setup",
-    "action": "柔光棚下完成镜头角度后收起营业笑，给镜头真实害羞眨眼",
+    "description": "展会结束后的柔和摄影棚里，她坐在高脚木凳上低头细致调整怀中白色捧花的丝带与花瓣。",
+    "location": "布景完毕、架设柔光箱与灯架的柔和浅色摄影棚内",
+    "action": "坐在摄影棚高脚木凳上，微微低头整理怀中白色花嫁捧花的丝带与花枝",
     "timeOfDay": "黄昏",
-    "lighting": "golden studio light with soft pastel backdrop",
-    "camera": "medium full shot, vertical framing",
-    "mood": "职业偶像也会为花嫁心动",
+    "lighting": "黄昏自然窗光与柔光箱漫反射暖光叠加，阴影柔和清透",
+    "camera": "略高机位四分之三广角抓拍，将背景灯架与反光板纳入画面，横图构图",
+    "mood": "细致认真、轻松惬意",
     "sceneTags": [
       "wedding_dress",
       "bridal_veil",
@@ -31,27 +31,37 @@
       "shy_wink",
       "softbox_light"
     ],
-    "promptProse": "Captured in a polished vertical cowboy shot against a soft pastel photo-studio backdrop, Mikari stands cradling a bridal bouquet in both hands and drops her practiced pose to give the camera a genuine, slightly shy wink with a soft blush. Warm golden softbox light wraps evenly around her lace folds, veil, and bright eyes.",
+    "promptProse": "She perches on a tall wooden studio stool inside a pastel photography studio, looking down attentively as she adjusts the satin ribbons and fresh white petals of a compact bridal bouquet resting in her lap. A sturdy tripod softbox angled toward the center and a folded white reflector board sit nearby across the matte studio floor. Coiled black power cables snake neatly around sandbags, a plastic water bottle and loose hairpins rest on a rolling utility cart, and a pair of spare floral shears lies on a kraft wrap near her feet. A curved seamless paper backdrop illuminated softly frames the left side, while tall light stands and a cluttered equipment table fill the right side of the room. Warm dusk light mixes with diffused softbox glow as tiny floating dust specks catch the rim light in an elevated three-quarter wide shot with soft blur.",
     "promptTokens": [
       "photo studio",
-      "pastel backdrop",
-      "standing",
-      "holding bouquet",
-      "both hands",
-      "shy wink",
-      "soft blush",
-      "looking at viewer",
-      "bridal bouquet",
-      "softbox lighting",
-      "golden studio light",
+      "wooden studio stool",
+      "perching on stool",
+      "looking down",
+      "white bridal bouquet",
+      "flower ribbons",
+      "tripod softbox",
+      "light stand",
+      "white reflector board",
+      "coiled power cables",
+      "sandbags",
+      "rolling utility cart",
+      "water bottle",
+      "floral shears",
+      "seamless paper backdrop",
+      "pastel studio wall",
+      "equipment table",
+      "dusk light",
+      "diffused lighting",
       "warm rim light",
-      "gentle shadows",
-      "cowboy shot",
-      "frontal view",
-      "depth of field"
+      "behind the scenes",
+      "candid wide shot",
+      "elevated three-quarter view",
+      "depth of field",
+      "realistic clutter",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -61,6 +71,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "In a vertical cowboy shot against a pastel photo-studio backdrop, she stands holding a bridal bouquet in both hands and gives the viewer a genuine shy wink under warm golden softbox lighting."
+    "animaCaption": "She perches on a tall wooden stool in a pastel studio, looking down while tidying ribbons on a bridal bouquet in her lap. A tripod softbox and a leaning white reflector board frame the matte studio floor around her. Coiled cables beside canvas sandbags, a rolling utility cart holding pins and a water bottle, and spare floral shears near her feet fill the space realistically. A softly lit seamless paper backdrop sweeps across the left, while light stands and equipment tables sit on the right. Diffused softbox light blends with dusk rim glow as dust specks drift in an elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.12,
+      0.35,
+      0.89,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "large tripod softbox light stand angled on matte studio floor",
+        "bbox": [
+          0.12,
+          0.06,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "rolling utility cart stocked with pins, water bottle, and floral wrap",
+        "bbox": [
+          0.46,
+          0.68,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "coiled black studio cables weighted down by heavy canvas sandbags",
+        "bbox": [
+          0.74,
+          0.18,
+          0.93,
+          0.38
+        ]
+      }
+    ]
   }
 }

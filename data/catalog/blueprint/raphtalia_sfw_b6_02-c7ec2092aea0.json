@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "raphtalia_sfw_b6_02",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1564,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "raphtalia_sfw_b6_02",
-    "title": "拉芙塔莉雅 · 市集里的围巾试色",
+    "title": "拉芙塔莉雅 · 市集里的织物试色",
     "category": "日常生活",
     "characterId": "raphtalia",
     "outfitId": "sfw_refined_daily",
-    "description": "市集布摊前，拉芙塔莉雅穿青绿长衫和米白马甲，将一条赭色围巾比在肩上。她低头看布料，再伸手摸摸毛绒耳边的边线，认真挑选不会扎人的织法，尾巴安静垂在身后。",
-    "location": "市集布料摊",
-    "action": "把围巾比在肩上，摸摸织边是否柔软。",
+    "description": "午后热闹的古镇市集布料摊前，彩色遮阳布在微风中轻晃，她坐在木箱矮凳上，低头轻轻抚摸手上两块柔软的手工织布比较纹理。",
+    "location": "中世纪奇幻古镇露天市集布料摊，木质摊桌、织布卷轴与帆布顶棚",
+    "action": "轻坐在摊前的木质矮凳上，双手捧起两卷柔软的染色织布，垂眸细细感受织边手感",
     "timeOfDay": "afternoon",
-    "lighting": "diffuse awning daylight",
-    "camera": "three quarter view, medium shot",
-    "mood": "自然日常",
+    "lighting": "午后阳光穿透米白帆布遮阳棚，在彩色布匹与木桌上铺开柔和暖光",
+    "camera": "沿市集摊位斜向拉开的略高广角，保留远处行人虚化与遮阳棚动感",
+    "mood": "轻快、温暖、洋溢日常烟火气",
     "sceneTags": [
       "market_stall",
       "scarf",
@@ -29,25 +29,39 @@
       "awning",
       "medium_shot"
     ],
-    "promptProse": "Standing before an open-air fabric stall in a bustling afternoon market wearing her teal tunic and cream laced waistcoat, Raphtalia drapes a woven ochre scarf carefully across one shoulder. Looking down at the cloth with a thoughtful gentle smile, she rubs the hem lightly between her fingers near her ear to test how soft the weave feels. Diffuse daylight beneath the canvas stall awning brightens the bolts of colored textiles behind her.",
+    "promptProse": "She sits comfortably on a small wooden crate stool beside the bustling market textile stall, looking down gently as her fingers test the soft woven edge of a folded dyed cloth swatch. Rolled bolts of indigo, ochre, and cream fabric line the plank tabletop beside a shallow woven basket filled with carved wooden buttons. Authentic stall clutter adds life through dangling braided cords, brass balance weights tucked by the corner, and stray chalk marks dusting the dark timber edge. On the left, stacked wicker crates hold dyed wool skeins beneath hanging paper pennants, while the right opens down the cobblestone market lane lined with softly blurred wooden stalls and canvas awnings. Warm afternoon sunlight filters evenly through swaying overhead canvas, illuminating fuzzy natural fibers and dusty air, captured in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "standing",
-      "holding scarf",
-      "scarf",
-      "fabric",
+      "sitting on stool",
       "looking down",
-      "slight smile",
-      "market",
-      "stall",
-      "awning",
-      "outdoors",
-      "afternoon",
-      "diffused sunlight",
-      "three quarter view",
-      "medium shot"
+      "off-camera gaze",
+      "touching woven cloth",
+      "folded fabric swatch",
+      "rolled fabric bolts",
+      "wooden button basket",
+      "market textile stall",
+      "braided cords",
+      "brass balance weights",
+      "chalk marks",
+      "plank tabletop",
+      "wicker crates",
+      "dyed wool skeins",
+      "paper pennants",
+      "cobblestone market lane",
+      "canvas awning",
+      "blurred market crowd",
+      "warm afternoon sunlight",
+      "filtered canvas light",
+      "natural fiber texture",
+      "fantasy medieval town",
+      "cozy daytime bustle",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "swaying awning motion"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,7 +71,42 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Standing before the sunlit market fabric stall in her teal tunic and cream waistcoat, Raphtalia holds an ochre scarf against her shoulder and tests the softness of its woven edge with her free hand. Diffuse daylight under the canvas awning lights the surrounding bolts of cloth.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits on a wooden crate stool by the market textile stall, looking down while testing the woven edge of a folded cloth swatch. Rolled bolts of indigo, ochre, and cream fabric sit beside a basket of wooden buttons. Braided cords, brass weights, and chalk marks clutter the plank edge. Wicker crates of yarn rest on the left under pennants while cobblestone lanes and awnings stretch right. Sunlight filters through swaying canvas in a slightly elevated three-quarter wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "plank table stacked with rolled dyed fabric bolts",
+        "bbox": [
+          0.54,
+          0.54,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "wicker crates holding colorful yarn skeins",
+        "bbox": [
+          0.46,
+          0.04,
+          0.86,
+          0.26
+        ]
+      },
+      {
+        "caption": "canvas market awning with hanging pennants",
+        "bbox": [
+          0.09,
+          0.52,
+          0.34,
+          0.94
+        ]
+      }
+    ]
   }
 }

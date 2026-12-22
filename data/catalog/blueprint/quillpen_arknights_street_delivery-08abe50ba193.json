@@ -1,37 +1,55 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_street_delivery",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 617,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "手持巨型斩首机械镰刀警戒站立",
-    "camera": "dynamic full-body shot, low angle",
+    "action": "单膝蹲踞在金属货箱边缘，双手稳稳横握巨型机械镰刀，侧首警惕注视巷口动静",
+    "camera": "低角度斜冲的电影感广角构图，凸显机械镰刃张力与街巷纵深",
     "category": "战斗前线",
     "characterId": "quillpen_arknights",
-    "description": "深夜阴暗潮湿的街巷角落，羽毛笔单手扛着比自己还要巨大的多索雷斯重型机械斩首镰刀警戒伫立。微风吹动她黑色的短发和耳侧的浅色羽毛，眼神瞬间褪去困意变得锐利——「虽然平时很想睡觉……但如果有敌人敢靠近博士，这把镰刀可是一下子就能把他们切断的。」",
+    "description": "深夜霓虹闪烁的多索雷斯窄巷内，潮湿石阶泛着青品红光晕，她单膝半蹲在集装箱平台边缘，手握巨型机械镰刀横置身侧，冷眸警戒巷道深处。",
     "id": "quillpen_arknights_street_delivery",
-    "lighting": "dramatic neon rim light, cool blue and magenta street glow",
-    "location": "多索雷斯霓虹街巷",
-    "mood": "专注冷冽",
+    "lighting": "青蓝与洋红霓虹灯光在湿滑地砖上强烈对冲，金属刃口泛着冷冽高光",
+    "location": "多索雷斯深夜霓虹街巷，积水石地、铁网围栏与闪烁招牌",
+    "mood": "冷峻、紧张、极具夜巡压迫感",
     "negativeTokens": [],
     "outfitId": "standard",
-    "promptProse": "La Pluma stands alert with the mechanical scythe at her shoulder, cyan and magenta lights reflected along the wet alley.",
+    "promptProse": "She crouches on one knee atop a low rusted shipping crate in the neon-drenched alley, looking sharply to the side toward the shadowed corner while bracing the heavy shaft of a massive mechanical scythe across her thigh. Beside the crate rest a dented warning traffic cone, a coiled power cable bundle, and a waterproof dispatch case sealed with steel latches. Gritty street clutter scatters across the wet concrete: crushed soda cans floating in magenta puddles, peeling neon poster scraps, and steam drifting lazily from a grated floor vent. On the left, chain-link fencing meets stacked utility pipes and blinking red junction boxes, while the right plunges deep into narrow alleyways glowing with cyan and pink vertical signs. High-contrast neon reflections slash across damp metal edges and drifting steam, captured in a dynamic low-angle three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "scythe",
-      "standing",
-      "alley",
-      "wet pavement",
-      "neon lights",
-      "midnight",
-      "full body",
-      "low angle",
-      "holding scythe",
-      "alert",
-      "rim light"
+      "crouching",
+      "kneeling",
+      "looking to the side",
+      "off-camera gaze",
+      "massive mechanical scythe",
+      "sharp metallic blade",
+      "rusted shipping crate",
+      "neon alley",
+      "dented traffic cone",
+      "coiled power cable",
+      "dispatch case",
+      "wet concrete",
+      "magenta puddles",
+      "crushed cans",
+      "peeling posters",
+      "steam vent",
+      "chain-link fence",
+      "utility pipes",
+      "red junction box",
+      "cyan pink neon signs",
+      "high contrast lighting",
+      "metallic specular highlight",
+      "gritty cyberpunk street",
+      "drifting steam",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "tense night mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "alley",
       "neon_city",
@@ -45,6 +63,41 @@
     "title": "羽毛笔 · 镰刃夜巡",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "The mechanical scythe rests at her shoulder above the wet neon alley."
+    "animaCaption": "She crouches on a rusted shipping crate in the neon alley, looking sideways toward the shadows while gripping a massive mechanical scythe across her thigh. A dented traffic cone, coiled cable, and latched dispatch case sit beside her. Crushed cans in magenta puddles, peeling posters, and vent steam litter the concrete. Chain-link fencing and red junction boxes line the left while cyan and pink signs illuminate the right alley. High-contrast neon cuts through steam in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "massive mechanical scythe resting across shipping crate",
+        "bbox": [
+          0.34,
+          0.48,
+          0.86,
+          0.84
+        ]
+      },
+      {
+        "caption": "chain-link fence and blinking red junction box",
+        "bbox": [
+          0.12,
+          0.03,
+          0.8,
+          0.24
+        ]
+      },
+      {
+        "caption": "neon vertical signs glowing down narrow wet alley",
+        "bbox": [
+          0.1,
+          0.66,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

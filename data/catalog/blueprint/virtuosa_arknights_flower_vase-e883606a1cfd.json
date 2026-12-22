@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "virtuosa_arknights_flower_vase",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3101,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-11-06T14:56:43.160Z",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "virtuosa_arknights_flower_vase",
     "characterId": "virtuosa_arknights",
     "outfitId": "ivory_black",
-    "title": "塑心 · 琴旁的花",
+    "title": "塑心 · 琴旁插花的上午",
     "category": "泰拉日常",
-    "description": "她把花枝剪短一点，插进琴旁的花瓶。调整好位置后，她坐下来继续练习。",
-    "location": "音乐室",
-    "action": "把花放入花瓶",
+    "description": "上午的音乐室清澈安静，她坐在窗边的矮凳上微微前倾，双手将一枝淡色鲜花轻轻插入透明玻璃花瓶中，目光温柔停驻在花瓣与水面波纹上。",
+    "location": "晨光通透的安静音乐室",
+    "action": "坐在木凳上俯身将鲜花放入玻璃花瓶，视线垂落在枝叶与水面",
     "timeOfDay": "上午",
-    "lighting": "柔和日光",
-    "camera": "中景，花瓶与乐器同框",
-    "mood": "平和",
+    "lighting": "窗外洒入的上午柔光穿透透明瓶身，在木桌上折射出粼粼水光",
+    "camera": "略微抬高的四分之三角度广角构图，花枝与乐器自然呼应",
+    "mood": "静谧、柔美、充满生活诗意",
     "sceneTags": [
       "standing",
       "arranging flowers",
@@ -26,28 +26,79 @@
       "soft daylight",
       "medium shot"
     ],
-    "promptProse": "Virtuosa stands beside her upright cello in a quiet conservatory room, gently arranging deep purple blooms and fresh foliage into a fluted crystal vase. Garden scissors and snipped stems lie on the mahogany side table, while filtered sunlight through sheer linen curtains warms the parquet floor.",
-    "animaCaption": "Adjusting a slender flower stem in the crystal vase beside her cello, she takes a quiet breath of floral scent before resuming her afternoon practice.",
+    "promptProse": "She sits forward on a simple wooden stool beside a sunlit music room table, looking down attentively as she lowers a pale blooming stem delicately into a clear glass vase filled with water. A wooden music stand holding open violin sheets stands near a brass watering pitcher and a small pair of garden shears. Stray trimmed green leaves, tiny water droplets, and a damp folded linen cloth scatter across the smooth timber tabletop. Tall draped windows fill the left wall with crisp morning air while an upright wooden instrument cabinet and framed sketches recede toward the right side. Bright diffused daylight dances across refractive glass water ripples in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She sits forward on a stool in a sunlit music room, looking down while placing a pale flower stem into a clear glass vase. A wooden music stand, a brass pitcher, and small shears sit close by. Trimmed leaves, water drops, and a folded linen cloth dot the table. Draped windows brighten the left wall, while a cabinet and sketches fade right. Morning light dances across glass ripples in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "standing",
+      "1girl",
+      "sitting on stool",
+      "leaning forward",
+      "looking down",
+      "glass vase",
+      "flower stem",
       "arranging flowers",
-      "cut flowers",
-      "crystal vase",
-      "floral shears",
-      "beside upright cello",
       "music room",
-      "wooden parquet floor",
-      "sheer curtains",
-      "soft daylight",
-      "medium shot"
+      "music stand",
+      "sheet music",
+      "brass pitcher",
+      "garden shears",
+      "trimmed leaves",
+      "water droplets",
+      "folded linen cloth",
+      "timber table",
+      "draped window",
+      "instrument cabinet",
+      "framed sketches",
+      "morning daylight",
+      "glass reflection",
+      "serene mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a clear glass vase filled with rippling water and pale flowers",
+        "bbox": [
+          0.4,
+          0.44,
+          0.66,
+          0.6
+        ]
+      },
+      {
+        "caption": "a wooden music stand holding open printed violin sheets",
+        "bbox": [
+          0.16,
+          0.64,
+          0.78,
+          0.88
+        ]
+      },
+      {
+        "caption": "tall sunlit draped windows flooding the left music room wall",
+        "bbox": [
+          0.06,
+          0.02,
+          0.78,
+          0.28
+        ]
+      }
+    ]
   }
 }

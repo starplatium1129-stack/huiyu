@@ -1,43 +1,57 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_q_ruins_patrol",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1024,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "身穿黄色连体泳装赤足在浅滩踩水戏水，双手撩起水花，长双马尾飞舞开怀大笑",
-    "camera": "slightly low angle, three-quarter view, full body",
+    "action": "坐在平滑海边礁石上，低头看着脚边被太阳照得透亮的浪花",
+    "camera": "低角度四分之三宽幅构图，前景浪花与远方海平线呼应",
     "category": "海滨夏日",
     "characterId": "asuka_langley",
     "coverageTags": [
       "daily"
     ],
-    "description": "阳光普照的晴朗海滩浅水区，碧蓝的海浪卷着洁白的泡沫涌上沙滩。明日香身着元气满满的明黄色系带连体泳衣，展现出青春健美的完美身姿。她赤着双足涉水在浪花之中，两只小手撩起清澈的海水向你泼来。橘红色的长双马尾在海风中如烈火般欢快飞舞，清澈的蓝色双眸笑得像月牙一样明媚，毫无阴霾地大喊——「笨蛋真嗣！动作这么慢，快点跟上本小姐啦！」",
+    "description": "阳光明媚的浅海沙滩水边，她坐在平滑的大块礁石边缘，低头轻拨脚边清澈翻涌的白色浅浪。",
     "id": "asuka_langley_q_ruins_patrol",
-    "lighting": "海面闪烁着无数碎金般的光斑与明澈透亮夏日晴空",
-    "location": "阳光明媚的浅海沙滩水边",
-    "mood": "活力灿烂",
+    "lighting": "明媚强烈的午后海面日光洒满沙滩，水面波纹折射出耀眼银光",
+    "location": "阳光明媚的浅海沙滩与透明水边",
+    "mood": "灿烂、肆意而充满夏日活力",
     "negativeTokens": [],
     "outfitId": "sfw_yellow_beach_onepiece",
-    "promptProse": "Captured from a radiant slightly low three-quarter angle in ankle-deep surf, Asuka wears her yellow beach one-piece swimsuit and scoops a spray of sparkling seawater toward the viewer with both hands. Bright summer sunlight flashes across the airborne droplets and her triumphant grin.",
+    "promptProse": "She sits cheerfully on a flat sun-warmed coastal boulder right where clear shallow waves lap the sand, looking down as ripples swirl brightly near her feet. A colorful woven beach mat sits tucked higher up the dry shore beside a frosted water bottle and a pair of rounded pale sea stones. Realistic shoreline clutter includes scattered broken shell fragments, small trails of sea foam, and a folded linen cloth resting over a driftwood branch. To the left, shallow sparkling water stretches cleanly toward sunlit rocky headlands; to the right, golden beach sand rises gently toward green coastal pines under towering summer clouds. Crisp afternoon sunlight contrasts cleanly with cool teal surf shadows as glistening spray catches the breeze, framed in a low-angle three-quarter wide shot with crisp depth of field.",
     "promptTokens": [
-      "beach",
-      "yellow one-piece swimsuit",
-      "splashing water",
-      "laughing",
-      "standing",
-      "ocean",
-      "waves",
-      "barefoot",
-      "both hands",
-      "sunlight",
-      "water droplets",
-      "slightly low angle",
+      "sitting on boulder",
+      "looking down",
+      "off-camera gaze",
+      "sunny beach",
+      "shallow waves",
+      "clear turquoise water",
+      "coastal boulder",
+      "golden sand",
+      "woven beach mat",
+      "frosted water bottle",
+      "pale sea stones",
+      "shell fragments",
+      "sea foam",
+      "driftwood branch",
+      "folded linen cloth",
+      "rocky headlands",
+      "coastal pines",
+      "summer clouds",
+      "bright afternoon light",
+      "cool teal shadow",
+      "water sparkle",
+      "ocean breeze",
+      "low-angle view",
       "three-quarter view",
-      "full body"
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "summer atmosphere"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "beach",
       "ocean",
@@ -50,7 +64,42 @@
       "full_body"
     ],
     "timeOfDay": "午后",
-    "title": "惣流·明日香 · 第三村海滩黄色泳装戏水",
-    "animaCaption": "Shot from a lively slightly low three-quarter full-body angle along sparkling ocean surf, Asuka stands barefoot in her yellow one-piece swimsuit and scoops a bright splash of seawater forward with both hands and a beaming laugh."
+    "title": "惣流·明日香 · 海滩浅浪的夏日午后",
+    "animaCaption": "She sits on a flat coastal boulder beside clear shallow waves, looking down at bright ripples swirling near her feet. A woven beach mat, frosted water bottle, and smooth pale stones rest higher on the dry sand. Shell fragments, sea foam trails, and a folded linen cloth on driftwood add coastal detail. Sparkling surf stretches toward headlands left, while golden sand climbs toward pines right. Bright sunlight contrasts with cool teal wave shadows as spray lifts in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.86,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven beach mat and frosted water bottle on dry sand",
+        "bbox": [
+          0.56,
+          0.66,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "clear shallow waves with white foam lapping coastal boulder",
+        "bbox": [
+          0.68,
+          0.08,
+          0.94,
+          0.64
+        ]
+      },
+      {
+        "caption": "sunlit rocky headlands framed by summer cumulus clouds",
+        "bbox": [
+          0.12,
+          0.04,
+          0.44,
+          0.34
+        ]
+      }
+    ]
   }
 }

@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_bridal_shrine_vow",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19120,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-08T12:55:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_bridal_shrine_vow",
     "characterId": "tamamo_no_mae_fate",
-    "title": "玉藻前 · 樱雨神社的白无垢良妻誓约",
+    "title": "玉藻前 · 樱雨神社廊下的朱伞静待",
     "category": "圣洁花嫁",
-    "action": "在漫天樱雨中轻撑朱红和伞立于古神社拜殿前，眼眶微润满怀深情地凝望向你",
-    "location": "春樱盛放、阳光清透的古朴木造神社婚礼庭院",
+    "action": "端坐在古木神社缘侧走廊边，双手轻扶朱红和伞长柄仰望飘落樱瓣",
+    "location": "春樱盛放、晨光清透的古朴木造神社婚礼庭院",
     "timeOfDay": "清晨",
-    "lighting": "清透柔美的春日晨光穿过樱花枝桠洒在纯白织锦上，泛起珍珠般圣洁微光",
-    "camera": "cowboy shot, soft front-three-quarter angle, gentle backlighting",
-    "mood": "圣洁深情、千年夙愿终得圆满的动人花嫁时刻",
+    "lighting": "柔和清亮的清晨日光穿过樱花树冠洒在深色木廊与朱红油纸伞上",
+    "camera": "略高机位四分之三广角抓拍，将缘侧木廊、庭院白砂与满树春樱尽收眼底，横图构图",
+    "mood": "庄严柔美、清净浪漫",
     "adult": false,
     "sampleRating": "All",
     "kreaStyleHint": "shoujo_manga",
     "animaStyleHint": "shoujo_manga",
-    "description": "春日晨风拂过古朴神社庭院，漫天淡粉樱瓣如祝福之雪缓缓飘落。终于换上梦寐以求的纯白刺绣白无垢、内衬一抹惊艳绯红的玉藻前收起了平日的打趣胡闹，毛茸茸的狐耳微微前倾，手中轻握朱白和伞柄。她迎着柔和晨光望向站在眼前的你，琥珀金瞳闪烁着近乎落泪的欢喜与坚定——「从今往后的每一个清晨与四季，都请一直留在小玉身边哦，旦那様。」",
+    "description": "春樱盛开的清晨古木神社缘侧走廊边，她端坐木廊边缘轻扶朱红和伞仰望漫天飘落的樱花瓣。",
     "outfitId": "bridal_shiromuku",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic",
       "daily"
@@ -37,31 +37,76 @@
       "morning_light"
     ],
     "promptTokens": [
-      "wooden shinto shrine courtyard",
-      "blossoming sakura trees",
-      "falling cherry petals",
-      "standing",
-      "holding red wagasa parasol",
-      "perked fox ears",
-      "looking at viewer",
-      "tearful joyful smile",
-      "soft blush",
-      "early morning",
-      "luminous morning backlighting",
-      "pearlescent highlights",
-      "soft ceremonial glow",
-      "cowboy shot",
-      "three-quarter view",
-      "depth of field"
+      "shinto shrine veranda",
+      "engawa",
+      "sitting on veranda",
+      "looking up",
+      "fox ears",
+      "animal ears",
+      "japanese paper parasol",
+      "crimson and white parasol",
+      "cherry blossoms",
+      "falling petals",
+      "cedar tray",
+      "porcelain sake vessel",
+      "ceremonial cups",
+      "polished dark wood",
+      "raked gravel courtyard",
+      "wooden lattice doors",
+      "stone water basin",
+      "morning dew",
+      "early spring dawn",
+      "luminous sunlight",
+      "cool timber shadows",
+      "tranquil sacred mood",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "fantasy japan"
     ],
     "negativeTokens": [
       "blue kimono",
       "modern clothes"
     ],
-    "promptProse": "Framed in a luminous three-quarter cowboy shot beneath blossoming cherry boughs in a quiet traditional wooden Shinto shrine courtyard at dawn, Tamamo-no-Mae stands holding a crimson-and-white Japanese paper parasol as pale sakura petals drift past her perked fox ears, gazing at the viewer with tender, tear-bright devotion in pearlescent morning backlighting.",
-    "animaCaption": "In a luminous three-quarter cowboy shot in a sunlit shrine courtyard under drifting sakura petals, she holds a red paper parasol and gazes at the viewer with a tear-bright joyful smile in pearlescent morning backlighting.",
+    "promptProse": "She sits neatly on the polished dark wood edge of an elevated Shinto shrine veranda, holding the slender bamboo handle of a crimson-and-white Japanese paper parasol while looking upward toward drifting spring cherry blossoms. A small low cedar tray bearing a porcelain sake vessel and two flat ceremonial cups sits beside her on the smooth floorboards. Delicate pink petals scatter across the wood grain, tiny raked pebbles ripple across the courtyard below, and faint morning dew glistens along the edge of the veranda step near her feet. Aged sliding wooden lattice doors and hanging paper talismans line the shaded shrine hall to the left, while gnarled cherry boughs arch above the bright gravel courtyard and stone basin on the right. Luminous dawn light contrasts gently with deep interior timber shadows as petals spiral past in an elevated three-quarter candid wide shot.",
+    "animaCaption": "She sits neatly along the polished wood edge of a shrine veranda, holding a crimson-and-white paper parasol as she looks up at falling blossoms. A low cedar tray holding a porcelain sake vessel and two ceremonial cups rests beside her on the floorboards. Scattered pink petals, neatly raked courtyard gravel, and faint morning dew near her feet soften the timber lines. Shaded wooden lattice doors anchor the left wall, while blossoming cherry trees and a stone water basin brighten the right courtyard. Clear dawn sunlight meets cool hall shadow as petals drift through an elevated three-quarter candid wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.87,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "crimson-and-white Japanese paper parasol held diagonally above wooden veranda",
+        "bbox": [
+          0.1,
+          0.24,
+          0.48,
+          0.56
+        ]
+      },
+      {
+        "caption": "low cedar tray holding porcelain sake vessel and two ceremonial cups",
+        "bbox": [
+          0.6,
+          0.66,
+          0.84,
+          0.86
+        ]
+      },
+      {
+        "caption": "mossy stone water basin nestled beneath blooming cherry branches in courtyard",
+        "bbox": [
+          0.44,
+          0.72,
+          0.86,
+          0.96
+        ]
+      }
+    ]
   }
 }

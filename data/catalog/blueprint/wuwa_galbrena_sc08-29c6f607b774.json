@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_galbrena_sc08",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3808,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "坐于床沿双手撑床微倾向前，冷峻面容染上绯红",
+    "action": "坐于雨夜落地窗边床沿双手撑床微倾，侧望雨幕下的城市远灯",
     "adult": false,
-    "animaCaption": "Sitting on the edge of the bed before a rain-streaked window in a blue-embroidered black lace lingerie set, leather thigh strap, and black thigh-highs, she leans forward with a deep blush.",
-    "camera": "中景，微俯视",
+    "animaCaption": "She sits along the edge of a low bed bracing both hands against the dark sheet, gazing sideways out the rain-streaked panoramic window. A wooden crate nightstand holds a ceramic mug beside a folded soft blanket and a dim wall sconce. Condensation fog, trembling raindrops, and a small matchbox sit quietly along the sill. Blurred city lights glimmer through wet glass across the left side, while bare concrete walls and shelving anchor the right. Cool slate-blue rainlight contrasts against soft amber interior tones in a slightly elevated three-quarter candid wide shot.",
+    "camera": "斜侧略高宽景，玻璃雨滴虚化前景",
     "category": "索拉里斯私密",
     "characterId": "galbrena_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "r15_intimate"
     ],
-    "description": "雨夜落地窗旁的深灰床榻边缘，嘉贝莉娜身着幽蓝焰纹黑蕾丝内衣与皮质腿环黑丝，双手撑在身侧微倾上身，冰蓝双眸含水微颤。",
+    "description": "暴雨敲打落地窗的深夜安全屋里，她坐在床沿双手撑着床褥微微前倾，侧目望向雨幕中闪烁的远方城市霓虹。",
     "id": "wuwa_galbrena_sc08",
-    "lighting": "窗外霓虹冷蓝夜色与床头小灯暖辉",
+    "lighting": "窗外冷蓝雨夜与远方零星暖色灯火映在玻璃雨痕上，室内昏暗宁静",
     "location": "雨夜安全屋落地窗床榻边缘",
     "mature": false,
-    "mood": "冷傲破防",
+    "mood": "幽静、孤冷、夜雨深沉",
     "negativeTokens": [
       "nude",
       "explicit"
@@ -29,31 +29,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "midnight_blue_lace_set_r15",
-    "promptProse": "Seated on the edge of her bed beside a rain-streaked window overlooking distant city lights, Galbrena wears a black lace lingerie set with azure flame embroidery, a leather thigh strap, and black thigh-highs.",
+    "promptProse": "She sits leaning slightly forward on the edge of a low mattress with both palms braced against the dark linen sheet, looking sideways out the rain-lashed floor-to-ceiling window. A dim bedside sconce, a thick folded soft blanket, and a ceramic mug of cold tea rest neatly on the wooden crate nightstand beside her. Beading rain trails, a faint condensation patch on the glass corner, and a stray matchbox clutter the quiet window ledge. Sprawling misty night city lights glitter beyond the rain-streaked panes across the left background, while bare concrete walls and a metal rack frame the right interior. Cool electric-blue rain light contrasts softly with faint amber interior warmth as water streaks slowly downward in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "blue streaks",
-      "medium hair",
-      "black bra",
-      "lace",
-      "blue embroidery",
-      "black panties",
-      "thigh strap",
-      "black thighhighs",
-      "cleavage",
-      "sitting on bed",
-      "leaning forward",
-      "hands on bed",
-      "heavy blush",
-      "parted lips",
-      "looking at viewer",
-      "bedroom",
-      "rainy window",
-      "city lights",
-      "night",
-      "from above",
-      "medium shot"
+      "sitting on bed edge",
+      "bracing hands",
+      "looking out window",
+      "off-camera gaze",
+      "photo background",
+      "rainy night safehouse",
+      "floor-to-ceiling window",
+      "rain-streaked glass",
+      "dark linen sheet",
+      "folded soft blanket",
+      "crate nightstand",
+      "ceramic mug",
+      "dim wall sconce",
+      "matchbox",
+      "condensation fog",
+      "distant city lights",
+      "bare concrete wall",
+      "metal storage rack",
+      "electric-blue rainlight",
+      "soft amber glow",
+      "sliding raindrops",
+      "nocturnal solitude",
+      "quiet shelter",
+      "moody atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "wet glass bokeh",
+      "realistic interior"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "sitting on bed",
@@ -68,6 +77,41 @@
       "medium shot"
     ],
     "timeOfDay": "深夜",
-    "title": "嘉贝莉娜 · 床沿幽蓝焰纹黑蕾丝内衣与皮质腿环"
+    "title": "嘉贝莉娜 · 雨夜安全屋落地窗畔的静望",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "rain-streaked glass window overlooking blurred night city glow",
+        "bbox": [
+          0.05,
+          0.02,
+          0.82,
+          0.28
+        ]
+      },
+      {
+        "caption": "wooden crate nightstand with ceramic mug and dim sconce",
+        "bbox": [
+          0.54,
+          0.69,
+          0.92,
+          0.95
+        ]
+      },
+      {
+        "caption": "metal storage rack set against bare right concrete wall",
+        "bbox": [
+          0.08,
+          0.72,
+          0.48,
+          0.97
+        ]
+      }
+    ]
   }
 }

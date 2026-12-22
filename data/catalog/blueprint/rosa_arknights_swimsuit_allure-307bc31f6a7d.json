@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "rosa_arknights_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3135,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:29:48.202513500+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "rosa_arknights_swimsuit_allure",
     "characterId": "rosa_arknights",
-    "title": "早露 · 露台阴凉处转动遮阳伞柄的优雅品茗",
+    "title": "早露 · 临海露台遮阳伞下的午后品茗",
     "category": "夏日海滩",
-    "action": "端坐在遮阳伞下的白色铸铁雕花圆椅上，单手优雅地转动蕾丝遮阳伞的木柄，含笑注视着端送红茶而来的身影",
-    "location": "临海欧式庄园私家庭院白石露台",
+    "action": "安静端坐在白色铸铁圆椅上，手指轻扶遮阳伞光滑的木质手柄，偏头望向露台栏杆外的午后海面",
+    "location": "临海欧式庄园私家庭院白石露台，阳光穿透蕾丝遮阳伞洒落斑驳碎影",
     "timeOfDay": "午后阳光",
-    "lighting": "遮阳伞透落斑驳细腻的花影，背景蔚蓝的大海波光粼粼，为贵族少女高挑白皙的身姿勾勒出清贵的光晕",
-    "camera": "eye level, cowboy shot",
-    "mood": "高贵端庄、历经风霜后的从容从容与深层信任",
+    "lighting": "明亮通透的午后海边日光被遮阳伞柔化成清凉碎影，白石地面泛出轻盈的反光",
+    "camera": "略高角度的四分之三斜侧广角视角，前景石栏花盆形成自然框景与通透景深",
+    "mood": "从容、明媚、海风轻拂的优雅午后",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "乌萨斯寒冬的苦痛早已随罗德岛的航程远去。早露一袭深蓝金边泳装，优雅修长的双腿并拢斜放，熊耳在微风吹拂的蕾丝伞影下微微颤动。她轻巧地转动着手中的骨瓷茶杯，琥珀色双眸中荡漾着柔和宁静的微光，温声致意——「真是一段美好的夏日时光。在切尔诺伯格时，贵族们总将夏日聚会视作虚荣的赛场……但在这里，唯有与博士共享的这杯红茶，才是真正宁静的心灵归宿。」",
+    "description": "午后阳光柔和洒满白石露台，她端坐在白色铸铁雕花圆椅上，单手轻转遮阳伞的木柄，侧首望向栏杆外波光粼粼的碧蓝海湾。",
     "outfitId": "imperial_navy_bandeau",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,23 +39,38 @@
       "regal"
     ],
     "promptTokens": [
-      "sitting",
-      "crossed legs",
-      "patio chair",
-      "lace parasol",
-      "teacup",
-      "gentle smile",
-      "looking at viewer",
-      "white terrace",
-      "ocean view",
+      "sitting on iron chair",
+      "looking out to sea",
+      "off-camera gaze",
+      "hand on parasol handle",
+      "white wrought-iron chair",
+      "wooden parasol shaft",
+      "garden shade umbrella",
+      "mosaic round table",
+      "iced tea pitcher",
+      "porcelain teacup",
+      "silver tray",
+      "sliced citrus",
+      "open paperback book",
+      "folded linen napkin",
+      "tortoiseshell sunglasses",
+      "limestone balustrade",
+      "blooming bougainvillea",
+      "turquoise ocean bay",
+      "scattered white clouds",
       "dappled sunlight",
-      "afternoon",
-      "eye level",
-      "cowboy shot"
+      "airy patio shadows",
+      "coastal breeze",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "seaside manor terrace",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Rosa sits with aristocratic poise on a white wrought-iron chair upon a seaside manor terrace, wearing an imperial-navy and ivory bandeau bikini accented with gold braid, white trim, and pearl strands. Resting one hand on the wooden handle of a lace parasol while holding her porcelain teacup, she smiles calmly under dappled afternoon sunlight overlooking the sparkling sea.",
-    "animaCaption": "Seated with ankles neatly angled on a white wrought-iron terrace chair in her imperial-navy and ivory bandeau bikini, she rests one hand on a lace parasol handle beside her teacup and smiles warmly. Dappled afternoon shade falls over the bright stone terrace above the sparkling sea.",
+    "promptProse": "She sits poised on a white wrought-iron terrace chair beneath a wide garden parasol, turning its smooth wooden shaft lightly with one hand while looking off to the side toward the sunlit bay. Across the round mosaic tabletop rest a frosted glass iced tea pitcher, two porcelain cups on saucers, and a small silver tray holding sliced citrus. Relaxed afternoon clutter includes a half-read paperback weighted down by a smooth pebble, a folded linen napkin fluttering slightly, and tortoiseshell sunglasses near the rim. To the left, pale limestone balustrades draped in blooming bougainvillea border the patio, while on the right sunlit turquoise sea stretches beneath scattered white clouds in the background. Bright coastal sunlight filters through the canopy into cool dappled shadows as leaves tremble in the breeze, captured from a slightly elevated three-quarter candid wide shot with airy depth of field.",
+    "animaCaption": "She sits on a white wrought-iron chair under a terrace parasol, holding its wooden shaft while looking sideways toward the bright bay. A round mosaic table holds an iced tea pitcher, two porcelain cups, and a silver tray of citrus slices. A weighted paperback, a fluttering linen napkin, and tortoiseshell sunglasses sit nearby. Limestone balustrades lined with flowers frame the left edge, while sunlit turquoise waves meet white clouds across the right background. Crisp afternoon light creates soft dappled shade under the parasol, shot in a slightly elevated three-quarter candid wide view.",
     "nsfwTokens": [
       "blue bikini",
       "bandeau bikini",
@@ -65,6 +80,41 @@
       "bare shoulders",
       "bare midriff"
     ],
-    "nsfwProse": "She wears an imperial-navy and ivory bandeau bikini accented with gold frogging braids, soft white trim, and delicate pearl strands."
+    "nsfwProse": "She wears an imperial-navy and ivory bandeau bikini accented with gold frogging braids, soft white trim, and delicate pearl strands.",
+    "mossCharacterBox": [
+      0.1,
+      0.28,
+      0.88,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "round mosaic table with iced tea pitcher and porcelain cups",
+        "bbox": [
+          0.58,
+          0.6,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "limestone balustrade draped in pink blooming flowers",
+        "bbox": [
+          0.18,
+          0.02,
+          0.82,
+          0.24
+        ]
+      },
+      {
+        "caption": "small silver tray with citrus slices and sunglasses",
+        "bbox": [
+          0.64,
+          0.72,
+          0.8,
+          0.92
+        ]
+      }
+    ]
   }
 }

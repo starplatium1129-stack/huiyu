@@ -1,43 +1,57 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_breakfast",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2447,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "arihara_nanami_breakfast",
     "characterId": "arihara_nanami",
     "outfitId": "home_apron",
     "title": "在原七海 · 早餐快好了",
     "category": "厨房日常",
-    "description": "锅里的汤快好了，七海把火调小，转身去拿碗。桌上已经摆好了筷子，只等最后一道菜。",
-    "location": "home kitchen",
-    "action": "桌上已经摆好了筷子，只等最后一道菜",
+    "description": "清晨阳光通透的居家厨房里，她倚靠在浅木色厨台旁，低头翻看刚刚煎好冒着热气的早点托盘。",
+    "location": "晨光洒入的整洁居家厨房",
+    "action": "斜倚厨房台面边缘，低头确认热气腾腾的早餐餐盘与筷具",
     "timeOfDay": "morning",
-    "lighting": "morning window light",
-    "camera": "candid three-quarter side kitchen angle past simmering soup steam and morning window sunbeams, medium shot",
-    "mood": "平静",
-    "promptProse": "Caught from a bright three-quarter side perspective beside the stove in an airy morning kitchen, Nanami reaches for a ceramic bowl as soft steam curls from the simmering soup pot and crisp window sunlight catches organized counter jars.",
+    "lighting": "清透的金色晨光穿过水槽上方小窗，在瓷砖与餐具上映出明亮反光",
+    "camera": "略高角度四分之三宽幅构图，囊括晨光厨房与前景餐台，宽画幅",
+    "mood": "明快、温暖且充满朝气",
+    "promptProse": "She leans comfortably against the bright laminate edge of a tidy home kitchen counter, looking down with quiet focus as she steadies a wooden tray holding morning dishes beside neatly laid chopsticks. A matte ceramic teapot rests next to two speckled mugs, a golden toast rack, and a small glass jar of pale marmalade. Everyday kitchen clutter includes a folded linen cloth draped near the toaster, a wooden cutting board leaning upright, and a small ceramic salt pinch bowl. To the left, a sunlit window above the stainless sink frames green garden leaves; to the right, a tiled backsplash leads past hanging ladles toward the warm dining nook. Crisp golden morning rays contrast with cool tile shadows as wisps of steam drift gently from the teapot, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "bright airy kitchen",
-      "stove",
-      "simmering soup pot",
-      "curling steam",
-      "standing",
-      "reaching for ceramic bowl",
-      "glass spice jars",
-      "morning",
-      "crisp morning window sunlight",
-      "warm domestic glow",
-      "from side",
+      "leaning against counter",
+      "looking down",
+      "off-camera gaze",
+      "home kitchen",
+      "wooden breakfast tray",
+      "ceramic teapot",
+      "speckled mugs",
+      "toast rack",
+      "marmalade jar",
+      "wooden chopsticks",
+      "folded linen cloth",
+      "cutting board",
+      "salt bowl",
+      "toaster",
+      "sunlit window",
+      "stainless sink",
+      "garden greenery",
+      "tiled backsplash",
+      "hanging ladles",
+      "dining nook",
+      "morning sunbeams",
+      "cool tile shadow",
+      "rising steam",
+      "slightly elevated angle",
       "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Caught from a bright three-quarter side angle past curling pot steam in the sunlit kitchen, she reaches for a ceramic bowl beside the simmering breakfast stove.",
+    "animaCaption": "She leans against a tidy home kitchen counter, looking down while steadying a wooden tray holding warm morning dishes. A ceramic teapot sits beside speckled mugs, a toast rack, and a jar of marmalade. A folded linen cloth, wooden cutting board, and salt bowl add natural kitchen clutter. A sunlit window shows garden greenery on the left, while hanging utensils line the right. Golden morning light contrasts with cool tile shadows as steam rises gently in an elevated wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -53,6 +67,41 @@
       "from_side",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.85,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden tray with ceramic teapot, mugs, and toast rack",
+        "bbox": [
+          0.54,
+          0.46,
+          0.82,
+          0.86
+        ]
+      },
+      {
+        "caption": "sunlit kitchen window above stainless sink with greenery",
+        "bbox": [
+          0.1,
+          0.04,
+          0.52,
+          0.28
+        ]
+      },
+      {
+        "caption": "wooden cutting board and folded linen cloth beside toaster",
+        "bbox": [
+          0.42,
+          0.72,
+          0.68,
+          0.94
+        ]
+      }
     ]
   }
 }

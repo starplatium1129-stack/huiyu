@@ -1,36 +1,53 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_snowfield",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 517,
   "createdAt": null,
-  "updatedAt": "2026-11-08T16:14:52.666436200+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "双手扶剑柄将重剑直插雪地，热浪蒸腾，迎风伫立",
-    "camera": "low angle, wide shot, 仰视全景，白雪茫茫中一抹绯红与升腾热汽",
+    "action": "单膝半跪于雪地双手扶住插入冰层的重剑柄，侧首望向远方风雪",
+    "camera": "低角度广角抓拍，将广袤雪原与升腾热雾一并收入画面",
     "category": "泰拉自然",
     "characterId": "surtr_arknights",
-    "description": "风雪呼啸的萨米寒冷荒原上，积雪在狂风中飞旋。史尔特尔将那柄炽热的‘莱瓦汀’重剑直插雪地，剑锋散发的高温让周围的积雪瞬间融化沸腾，化作白色的蒸汽升腾而起。她迎着暮光伫立，金红双眸毫无动摇。",
+    "description": "黄昏的极北风雪荒原寒风呼啸，她单膝半跪在厚雪之中，双手扶住深深插入雪地的炽热重剑剑柄，视线偏向远方翻涌的雪雾。",
     "id": "surtr_arknights_snowfield",
-    "lighting": "风雪中地平线微弱的灰冷暮光与剑刃隐隐泛出的地火暗红",
-    "location": "萨米极北风雪荒原",
-    "mood": "凛冽孤傲",
+    "lighting": "冷蓝暮色与剑身四周蒸腾的橙红余烬热浪形成强烈冷暖对冲",
+    "location": "萨米极北的黄昏风雪荒原",
+    "mood": "孤傲、凛冽、炽烈而不屈",
     "negativeTokens": [],
     "outfitId": "standard",
-    "promptProse": "Standing tall amidst a howling winter snowfield, Surtr plants her scorching greatsword blade-first into deep snowdrifts. Billowing steam rises as intense heat melts the ice around the weapon, set against bleak horizon dusk light and drifting snowflakes.",
+    "promptProse": "She kneels on one knee in deep wind-carved snow, gripping the pommel of a colossal dark blade planted upright in the drift while looking away into the storm. Melted slush rings the glowing steel edge beside cracked black rock slabs and a small metal field flask resting in the crust. Drifted snow crust, scattered charred embers, and frost-covered twigs ripple around the shallow crater. Jagged ice ridges dominate the left horizon while low pine silhouettes and bruised twilight clouds stretch across the far right expanse. Piercing blue dusk collides with rising orange steam and whipping spindrift, captured in a dramatic low-angle wide shot with sharp depth of field.",
     "promptTokens": [
-      "standing",
-      "holding sword",
-      "greatsword",
-      "sword in ground",
-      "snow",
-      "steam",
-      "wind",
-      "dusk",
-      "low angle",
-      "wide shot"
+      "1girl",
+      "kneeling",
+      "looking away",
+      "massive sword",
+      "planted blade",
+      "snowfield",
+      "deep snow",
+      "melted slush",
+      "glowing embers",
+      "rising steam",
+      "black rocks",
+      "metal flask",
+      "frosted twigs",
+      "ice ridges",
+      "pine silhouettes",
+      "twilight clouds",
+      "blowing snow",
+      "spindrift",
+      "cold blue light",
+      "warm orange glow",
+      "dramatic contrast",
+      "wilderness",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "fantasy landscape"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "standing",
       "holding_sword",
@@ -44,7 +61,42 @@
       "wide_shot"
     ],
     "timeOfDay": "黄昏",
-    "title": "史尔特尔 · 风雪荒原的灼热插剑",
-    "animaCaption": "With her greatsword planted into the snow, steam billows around her as she stands unwavering in the freezing winter dusk."
+    "title": "史尔特尔 · 风雪荒原的灼热余温",
+    "animaCaption": "She kneels on one knee in deep snow, gripping a massive dark blade planted upright while looking away into the wind. Melted slush circles the glowing edge beside cracked dark rocks and a metal flask. Drifted snow, faint embers, and frosted twigs scatter around her. Jagged ice ridges rise on the left, while pines and twilight clouds stretch across the right. Cold blue dusk meets orange steam and blowing snow in a low-angle wide shot with deep focus.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a colossal dark blade planted upright in melting snow with rising steam",
+        "bbox": [
+          0.16,
+          0.56,
+          0.86,
+          0.72
+        ]
+      },
+      {
+        "caption": "jagged ice ridges rising beneath dark twilight clouds on the left",
+        "bbox": [
+          0.12,
+          0.03,
+          0.56,
+          0.32
+        ]
+      },
+      {
+        "caption": "cracked black rocks and a metal flask half buried in snow",
+        "bbox": [
+          0.72,
+          0.08,
+          0.92,
+          0.34
+        ]
+      }
+    ]
   }
 }

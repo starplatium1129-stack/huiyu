@@ -1,47 +1,98 @@
 {
   "kind": "blueprint",
   "id": "belfast_rain_umbrella",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2072,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "belfast_rain_umbrella",
-    "title": "贝尔法斯特 · 雨中的伞",
+    "title": "贝尔法斯特 · 港区雨阶静候",
     "category": "港区日常",
     "outfitId": "harbor_coat",
-    "description": "港区突然下雨，贝尔法斯特停在台阶旁撑开伞，侧身为身旁画外的人留出一半伞面。",
-    "location": "港区石阶",
-    "action": "撑伞侧身留出位置",
+    "description": "绵密细雨打湿港区花岗岩石阶，贝尔法斯特半坐于廊柱下的干爽矮墩上，倾斜着深色长伞庇护身旁空位，侧眸望向雨幕中的水面。",
+    "location": "细雨笼罩的沿海港区花岗岩石阶与防波堤边",
+    "action": "侧坐于石阶旁干燥石墩，单手稳握撑开的深色长柄雨伞向旁侧倾斜，目光投向雨中港区",
     "timeOfDay": "雨天",
-    "lighting": "雨幕中的柔和天光",
-    "camera": "three quarter view, medium shot",
-    "mood": "体贴",
-    "promptProse": "Caught in a sudden port shower beside wet granite steps, Belfast pauses in her slate-blue harbor coat and dark long skirt beneath an open dark umbrella. Holding the curved handle steady, she tilts the canopy slightly to one side and turns toward the viewer with a gentle, inviting smile, leaving generous dry shelter beside her shoulder. Cool overcast daylight shimmers across the falling rain streaks and wet stone treads.",
+    "lighting": "阴雨天冷青漫射光与远方码头暖黄灯柱形成柔和湿润反光",
+    "camera": "略高三四分广角构图，突出湿润石面倒影与雨丝动感",
+    "mood": "优雅、守候、微凉湿润",
+    "promptProse": "Belfast sits poised on a dry granite bollard beside the rain-slick port steps, angling an open dark umbrella smoothly over the empty stone beside her while looking out toward the misty harbor water. A folded linen cloth, a slender silver pocket watch tucked beside a damp brass lantern, and glossy puddles reflecting iron chains rest near her feet. Clinging wet leaves flatten along the lower stair riser, dark water streaks seep down the mossy seawall, and a single coiled mooring rope lies heavy in the rain. Stout harbor warehouses fade into soft gray drizzle to the left, while glistening bollards and moored launch hulls ripple in the bay on the right. Cool overcast rainlight reflects warm dockside lamp glow as diagonal rain streaks cut across a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "standing",
+      "1girl",
+      "solo",
+      "sitting",
+      "granite bollard",
+      "looking away",
       "holding umbrella",
-      "umbrella",
-      "rain",
-      "raindrops",
-      "wet",
-      "stairs",
-      "stone stairs",
-      "harbor",
-      "looking at viewer",
-      "gentle smile",
-      "overcast",
-      "three quarter view",
-      "medium shot"
+      "open dark umbrella",
+      "rainy day",
+      "wet stone steps",
+      "harbor pier",
+      "glossy puddles",
+      "reflections",
+      "linen cloth",
+      "brass lantern",
+      "wet leaves",
+      "mooring rope",
+      "iron chains",
+      "mossy seawall",
+      "harbor warehouse",
+      "moored boats",
+      "misty bay",
+      "overcast sky",
+      "diagonal rain streaks",
+      "cool blue light",
+      "warm lamp reflection",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
-    "animaCaption": "Pausing beside the wet harbor stone steps in her slate-blue coat, Belfast holds her open umbrella angled slightly aside to share its shelter with the viewer. Soft overcast daylight catches raindrops gleaming off the umbrella rim and her gentle smile.",
+    "animaCaption": "Belfast sits on a dry granite bollard by wet port steps, angling a dark umbrella while looking out across the misty harbor. A folded linen cloth and a damp brass lantern sit beside glossy puddles near her feet. Wet leaves stick to stair edges beside mossy seawall streaks and a coiled mooring rope. Harbor warehouses fade into gray rain to the left, while moored hulls ripple along the bay on the right. Cool rainlight meets warm dock lamp reflections in a slightly elevated three-quarter wide shot.",
     "characterId": "belfast_azur",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "open dark long-handled umbrella tilted gently over empty space",
+        "bbox": [
+          0.06,
+          0.14,
+          0.44,
+          0.68
+        ]
+      },
+      {
+        "caption": "coiled heavy mooring rope on wet granite steps",
+        "bbox": [
+          0.7,
+          0.68,
+          0.94,
+          0.94
+        ]
+      },
+      {
+        "caption": "damp brass lantern reflecting glow inside glossy puddle",
+        "bbox": [
+          0.68,
+          0.08,
+          0.9,
+          0.26
+        ]
+      }
+    ]
   }
 }

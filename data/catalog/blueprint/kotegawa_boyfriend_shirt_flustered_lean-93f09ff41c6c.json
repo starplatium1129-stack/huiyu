@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_boyfriend_shirt_flustered_lean",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1774,
   "createdAt": "2026-10-21T13:45:00.000000000+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "kotegawa_boyfriend_shirt_flustered_lean",
-    "title": "古手川唯 · 更衣室前的敞怀白衬衫与拘谨微倾",
+    "title": "古手川唯 · 更衣室晨光前的微倾思忖",
     "characterId": "kotegawa_yui",
     "outfitId": "boyfriend_shirt_lingerie",
     "adult": false,
     "category": "展会纪念",
-    "action": "更衣镜前解开纽扣的白衬衫自然敞开，双手按在黑色连裤袜大腿上，身子微前倾，咬唇满面通红不敢直视",
-    "camera": "medium shot, front three-quarter view, focus on blushing expression",
-    "lighting": "更衣室内高亮柔光灯与窗外透入的晨曦交织",
-    "location": "学园部室旁带有落地穿衣镜的木地板更衣室",
-    "mood": "傲娇娇羞",
+    "action": "坐在木凳上微微前倾，双手轻搭在身旁木箱边缘，目光微微偏开避开穿衣镜中央",
+    "camera": "略微抬高的斜向广角视角，巧妙纳入木地板纹理与高挑落地镜反光",
+    "lighting": "清澈晨光斜穿过高处气窗，在浅色木地板与镜面边缘拉出纤长光影条纹",
+    "location": "学园部室旁带有落地镜的木地板更衣室",
+    "mood": "羞涩拘谨、晨间宁静、清新柔和",
     "timeOfDay": "早晨",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "dressing_room",
       "mirror",
@@ -34,31 +34,74 @@
     "coverageTags": [
       "special_character_art"
     ],
-    "description": "穿衣镜前，换衣中途的唯套着敞怀的大码白衬衫。黑发白发箍衬托下，整张清丽面庞早已红透至耳根。双手无措地按在透肉黑丝大腿上，身子略微拘谨前倾，咬着下唇偏过头不敢正视你，结结巴巴斥责却全无平日风纪委员的威严。",
+    "description": "早晨的木地板更衣室安静温暖，她坐在落地穿衣镜旁的矮木凳上微微前倾，双手轻轻搭在膝侧桌面，偏开视线难为情地低头。",
     "promptTokens": [
-      "dressing room",
-      "mirror",
-      "standing",
-      "leaning forward",
-      "hands on thighs",
-      "long hair",
-      "straight hair",
-      "white headband",
-      "amber eyes",
-      "heavy blush",
-      "biting lip",
-      "looking away",
-      "indoor lighting",
-      "embarrassed",
-      "bright lighting",
-      "morning light",
-      "medium shot",
-      "front three-quarter view"
+      "sitting on stool",
+      "looking down",
+      "wooden dressing room",
+      "tall floor mirror",
+      "oak floorboards",
+      "woven basket",
+      "folded linen cloth",
+      "locker stool",
+      "tally boards",
+      "ceramic mug",
+      "metal lockers",
+      "slatted window",
+      "morning sunbeams",
+      "dust motes",
+      "cool shadows",
+      "warm wood tones",
+      "quiet shy mood",
+      "school clubroom",
+      "gentle contrast",
+      "clean lines",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "natural grain",
+      "photo background"
     ],
-    "promptProse": "Leaning forward with both palms pressed shyly against her sheer-black-pantyhose-clad thighs before the mirror, Yui blushes deeply as her unbuttoned white dress shirt hangs open, averting her golden-brown eyes in bashful, flustered mortification.",
+    "promptProse": "She sits slightly forward on a low cedar stool beside a tall wooden floor mirror, looking down shyly away from the glass while steadying both hands on a nearby bench edge. Foreground props include the polished oak floorboards, a woven storage basket, and a folded linen cloth resting neatly atop a locker stool. Realistic clubroom clutter dots the corner with wooden tally boards, a chipped ceramic mug, and dusty chalk dust beneath a low shelf. Tall metal lockers anchor the left wall while morning sunbeams pour across a slatted high window in the right background. Soft golden morning light contrasts gently with cool interior shadows as dust motes float slowly, captured in a slightly elevated three-quarter wide shot.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both palms rest on her pantyhose-clad thighs before the mirror."
+    "animaCaption": "She sits slightly forward on a low wooden stool by a tall mirror, looking down shyly toward the floor. A woven basket and folded linen cloth rest neatly on a bench. Tally boards and a ceramic mug clutter the corner shelf. Metal lockers line the left while morning sunlight streams from a high window on the right. Soft golden morning beams contrast gently with cool interior room shadows as tiny dust motes float slowly, framed in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall wooden-framed floor mirror",
+        "bbox": [
+          0.1,
+          0.04,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "woven storage basket and folded linen cloth",
+        "bbox": [
+          0.66,
+          0.68,
+          0.94,
+          0.92
+        ]
+      },
+      {
+        "caption": "row of gray metal lockers",
+        "bbox": [
+          0.12,
+          0.72,
+          0.66,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,62 +1,98 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_steps",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2409,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-08T11:55:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_steps",
     "characterId": "bazett_fraga_mcremitz",
     "outfitId": "dark_suit",
     "title": "巴泽特·弗拉加·马克雷米兹 · 教会前的台阶",
     "category": "行动之后",
-    "description": "她走下教会台阶，把外套领口整理好。门后的灯还亮着，街上已经没有声音。",
-    "location": "church steps",
-    "action": "门后的灯还亮着，街上已经没有声音",
+    "description": "深夜的石阶寂静无声，她坐在教会门前中段台阶上，目光望向门缝漏出的暖黄灯光与沉睡的街巷。",
+    "location": "老街石砌教会门前的台阶",
+    "action": "坐在微凉的石质台阶上，单手轻撑石面，侧脸望向门后透出的微弱灯影",
     "timeOfDay": "night",
-    "lighting": "light from the church doorway",
-    "camera": "atmospheric three-quarter full-body night shot on church steps backlit by warm doorway light",
-    "mood": "沉着",
-    "promptProse": "Framed in an atmospheric three-quarter full-body shot descending the quiet stone steps outside a church late at night, Bazett pauses to straighten her dark coat collar with a calm, stoic expression as the empty street sleeps below. Warm amber light spills from the open church doorway behind her, outlining her silhouette and the weathered granite steps against cool night shadows.",
+    "lighting": "门廊暖黄壁灯倾泻在旧石阶上，与街灯冷蓝暗影形成鲜明冷暖对比",
+    "camera": "稍低侧向广角构图，突出纵向石阶与深邃夜街，宽画幅",
+    "mood": "孤寂、警觉、短暂歇息",
+    "promptProse": "She sits quietly on the middle tier of worn stone church steps, one palm braced on the cool granite while looking away toward the glowing wooden doorway. A wrought-iron lantern, a heavy oak door with brass knockers, and weathered stone balustrades frame the midground. Scattered across the lower steps are damp fallen leaves, a small brass key resting near her feet, and a folded paper map weighed down by a pebble. Shadowed iron railings edge the left side, a narrow cobbled lane curves away to the right, and dark slate rooftops fade into the night sky behind. Warm amber doorway light clashes with cool indigo streetlamp haze as night mist drifts gently, seen from a low-angle candid wide shot with rich depth of field.",
     "promptTokens": [
-      "church stone steps",
-      "wooden church doorway",
-      "standing",
-      "walking down stairs",
-      "adjusting coat collar",
-      "looking to the side",
-      "calm stoic expression",
-      "quiet night street",
-      "night",
+      "sitting on steps",
+      "looking away",
+      "stone church steps",
+      "granite texture",
+      "oak doorway",
+      "brass knocker",
+      "iron lantern",
+      "stone balustrade",
+      "fallen leaves",
+      "folded paper map",
+      "brass key",
+      "wrought iron railing",
+      "cobblestone street",
+      "night sky",
+      "slate rooftops",
       "warm doorway light",
-      "backlighting",
-      "long shadows",
-      "cool night shadows",
-      "full body",
+      "cool streetlamp",
+      "amber shadows",
+      "indigo haze",
+      "drifting mist",
+      "quiet night",
+      "solitude",
+      "weathered stone",
+      "low-angle wide shot",
       "three-quarter view",
-      "depth of field"
+      "candid framing",
+      "depth of field",
+      "architectural backdrop"
     ],
-    "animaCaption": "In a three-quarter full-body night shot on stone church steps, she walks down straightening her coat collar with a calm expression as warm light from the church doorway illuminates her silhouette against the quiet dark street.",
+    "animaCaption": "She sits quietly on worn stone church steps, looking sideways toward a warmly lit oak doorway. An iron lantern, carved stone balustrade, and brass door knocker define the midground. Small details include damp fallen leaves, a small pebble on a folded map, and a brass key. Shadowed iron railings border the left, a cobbled lane opens right, and dark slate rooftops recede behind. Warm amber doorway glow meets cool blue night shadows with drifting mist, framed in a low-angle candid wide shot with depth of field.",
     "negativeTokens": [
       "underexposed",
       "silhouette"
     ],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "sceneTags": [
-      "church_steps",
-      "night",
-      "standing",
-      "walking_down_stairs",
-      "adjusting_collar",
-      "calm_expression",
-      "doorway_light",
-      "shadows",
-      "full_body"
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing wrought-iron wall lantern mounted beside the oak door",
+        "bbox": [
+          0.12,
+          0.64,
+          0.38,
+          0.82
+        ]
+      },
+      {
+        "caption": "carved stone balustrade along the left stair edge",
+        "bbox": [
+          0.36,
+          0.04,
+          0.9,
+          0.28
+        ]
+      },
+      {
+        "caption": "cluster of damp fallen leaves and folded paper map on stone step",
+        "bbox": [
+          0.74,
+          0.6,
+          0.93,
+          0.82
+        ]
+      }
     ]
   }
 }

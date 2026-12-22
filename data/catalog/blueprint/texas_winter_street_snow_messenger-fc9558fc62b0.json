@@ -1,44 +1,59 @@
 {
   "kind": "blueprint",
   "id": "texas_winter_street_snow_messenger",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 663,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "漫步在积雪街道旁驻足，单手端热咖啡，微吐白雾，目光温柔看向镜头",
-    "camera": "medium shot, slightly low angle",
+    "action": "倚靠覆雪铁艺邮筒低头核对物流快递单，指尖呼出淡淡白雾",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "冬日日常",
     "characterId": "texas_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "白雪皑皑的龙门老街街头，雪花在路灯的光晕中静静飘落。德克萨斯裹着军绿色厚毛领派克大衣与米白围巾，单手拎着皮质邮差包，另一手端着冒着热气的纸杯咖啡。她驻足在街角复古红砖墙边，呼出一口淡淡的白气——「下雪了。送完这一单，一起去吃热拉面吧。」",
+    "description": "冬日傍晚细雪飘落在红砖老街转角，德克萨斯单肩倚靠在覆雪的铁艺邮筒旁，低头翻看手里贴满物流标签的牛皮纸快递单，另一手握着冒热气的纸杯咖啡。邮筒顶盖堆着薄雪与一盒刚拆封的巧克力棒，脚边积雪台阶放着鼓鼓的皮质邮差包与半掩的折伞，左侧暖橘街灯照亮飘雪路面，右侧则是雾气氤氲的烘焙坊橱窗。",
     "id": "texas_winter_street_snow_messenger",
-    "lighting": "暖黄色复古路灯与漫天落雪的冷色微光",
-    "location": "冬日落雪的城市红砖老街转角",
-    "mood": "冬日宁静",
+    "lighting": "暖橘街灯与烘焙坊橱窗光映衬冷蓝雪夜暮色",
+    "location": "冬日落雪的红砖老街转角与铁艺邮筒旁",
+    "mood": "微寒雪夜里的从容与片刻暖意",
     "negativeTokens": [],
     "outfitId": "willpower_winter",
-    "promptProse": "Texas pauses at the red-brick corner, messenger bag in one hand and hot coffee in the other, looking toward the viewer through snow in amber streetlight.",
+    "promptProse": "She leans one shoulder against a snow-dusted cast-iron pillar mailbox at a red-brick street corner, looking down calmly as she flips through a sheaf of stamped delivery slips while cradling a steaming paper coffee cup in her other hand. Resting atop the curved mailbox lid sit a thin cap of fresh snow and a half-opened cardboard box of chocolate biscuit sticks. beside her feet on the salted stone curb rest a worn leather messenger satchel stuffed with kraft envelopes, a folded compact umbrella, and a crumpled paper receipt. Warm amber streetlamps and blurred headlights line the snowy avenue to the left, while the steamed-up glass window of a corner bakery glows softly behind her on the right. Falling snowflakes catch the golden streetlamp glow against the deep cobalt winter dusk; shot from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "standing",
-      "holding cup",
-      "coffee",
-      "holding bag",
-      "looking at viewer",
-      "visible breath",
-      "snowing",
-      "brick wall",
-      "street",
-      "outdoors",
-      "evening",
-      "warm lighting",
+      "leaning against mailbox",
+      "looking down",
+      "reading paper",
+      "holding paper cup",
+      "coffee cup",
+      "steam",
+      "breath vapor",
+      "cast-iron mailbox",
+      "leather messenger bag",
+      "kraft envelopes",
+      "snack box",
+      "folded umbrella",
+      "snowflakes",
+      "falling snow",
+      "snowy street",
+      "red brick wall",
       "streetlamp",
-      "medium shot",
-      "low angle"
+      "bakery window",
+      "city street",
+      "winter",
+      "outdoors",
+      "dusk",
+      "amber glow",
+      "warm and cool contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "snow",
       "winter",
@@ -53,7 +68,42 @@
       "boots"
     ],
     "timeOfDay": "傍晚黄昏",
-    "title": "德克萨斯 · 冬日落雪的街角信使",
-    "animaCaption": "Pausing at a snowy red-brick corner, she carries a messenger bag in one hand and steaming coffee in the other, breath fogging the chilly air. Warm amber streetlamp light catches falling snow as she meets your eyes."
+    "title": "德克萨斯 · 冬日落雪街角的信使小憩",
+    "animaCaption": "Leaning one shoulder against a snow-dusted iron mailbox at a brick corner, she looks down quietly while checking stamped delivery slips with a steaming paper coffee cup in her other hand. A small box of chocolate biscuit sticks rests on the snowy mailbox top, and a stuffed leather messenger bag with kraft envelopes sits on the curb near a folded umbrella. Glowing amber streetlamps illuminate the snowy avenue to the left while a warm bakery window shines behind her on the right. Drifting snowflakes and faint breath vapor catch the warm-cool winter twilight contrast, framed from a slightly elevated three-quarter candid wide angle.",
+    "mossCharacterBox": [
+      0.09,
+      0.44,
+      0.98,
+      0.84
+    ],
+    "mossObjects": [
+      {
+        "caption": "Snow-dusted cast-iron street mailbox with a small opened snack box resting on its curved top.",
+        "bbox": [
+          0.38,
+          0.16,
+          0.98,
+          0.44
+        ]
+      },
+      {
+        "caption": "Worn brown leather messenger satchel overflowing with kraft envelopes resting on the snowy stone curb.",
+        "bbox": [
+          0.7,
+          0.66,
+          0.99,
+          0.96
+        ]
+      },
+      {
+        "caption": "Steamed-up warm yellow bakery shopfront window glowing through falling snow on the right.",
+        "bbox": [
+          0.12,
+          0.72,
+          0.64,
+          0.99
+        ]
+      }
+    ]
   }
 }

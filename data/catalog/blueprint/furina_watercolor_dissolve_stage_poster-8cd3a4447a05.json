@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "furina_watercolor_dissolve_stage_poster",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19163,
-  "createdAt": "2026-12-20T06:40:00.000000000+00:00",
-  "updatedAt": "2026-12-20T06:40:00.000000000+00:00",
+  "createdAt": "2026-12-20T06:40:00+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "furina_watercolor_dissolve_stage_poster",
     "characterId": "furina",
     "title": "芙宁娜 · 水彩溶纱与多色舞台概念海报",
     "category": "艺术海报",
-    "action": "在多色水彩泼溅的抽象舞台光幕中轻盈后仰回眸，蓝白薄纱裙摆与缎带在边缘化作流光水彩飞溅",
+    "action": "斜倚于水彩泼溅的抽象舞台光幕中轻盈舒展侧身，仰望流光水彩",
     "location": "群青、鎏金与湖蓝水彩泼溅交织的戏剧抽象海报空间",
     "timeOfDay": "不限",
-    "lighting": "戏剧性冷暖撞色轮廓光与水彩通透反光",
-    "camera": "three-quarter side view, graceful arched posture, blurry foreground watercolor droplets",
-    "mood": "华丽轻盈、剧场谢幕般的浪漫梦幻感",
+    "lighting": "radiant golden watercolor backlight dissolving into cool ultramarine and turquoise wash",
+    "camera": "vertical art-poster composition, dynamic low-angle three-quarter framing, painterly depth",
+    "mood": "whimsical, dramatic, luminous",
     "adult": false,
     "sampleRating": "All",
     "kreaStyleHint": "soft_watercolor",
     "animaStyleHint": "soft_watercolor",
-    "description": "宛如歌剧画集封面的水彩概念海报：没有实体幕布，只有群青、湖蓝与暖金水彩在空中飞溅晕染。芙宁娜身着蓝白薄纱舞台裙，裙尾与缎带在光影中逐渐溶化为半透明水色粒子，她侧身优雅后仰，一手轻按胸口望向镜头，异色双眸闪烁着剧场星芒。",
+    "description": "群青、鎏金与湖蓝水彩泼溅交织成戏剧性的抽象海报空间。她斜倚在水彩光幕中轻盈舒展侧身，仰望空中流动的璀璨色彩。",
     "outfitId": "blue_white_chiffon_gown",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "formal"
     ],
@@ -34,19 +34,32 @@
       "colorful"
     ],
     "promptTokens": [
-      "paint splatter",
-      "watercolor splashes",
-      "blurry foreground",
-      "multicolored background",
-      "colorful",
-      "dissolving ribbons and sheer hem",
-      "arched back",
-      "hand on own chest",
-      "from side",
-      "looking at viewer",
-      "sparkling heterochromia eyes",
-      "luminous water droplets",
-      "theatrical artbook poster"
+      "reclining pose",
+      "looking up diagonally",
+      "off-camera gaze",
+      "swirling watercolor wash",
+      "ultramarine pigment",
+      "turquoise splash",
+      "gold leaf flecks",
+      "floating glass droplets",
+      "cerulean ink bloom",
+      "wet-on-wet rings",
+      "paint splatters",
+      "textured cotton paper",
+      "dissolving light halo",
+      "abstract stage light",
+      "radiant golden backlight",
+      "indigo shadows",
+      "color contrast",
+      "shimmering specks",
+      "dynamic flow",
+      "dramatic poster",
+      "painterly illustration",
+      "vertical composition",
+      "low-angle view",
+      "three-quarter view",
+      "expressive brushwork",
+      "artistic concept"
     ],
     "negativeTokens": [
       "realistic theater seats",
@@ -54,10 +67,45 @@
       "cluttered props",
       "dull grey"
     ],
-    "promptProse": "A luminous watercolor anime poster set against an abstract multicolored field of sapphire, cyan, pearl-white, and gold splashes. Captured in a graceful side-turned arched pose, Furina rests one hand lightly over her chest and looks back toward the viewer with sparkling mismatched eyes as the sheer ribbons and hem of her blue-and-white chiffon stage gown dissolve into radiant water droplets and painted mist, with blurred foreground splashes creating airy theatrical depth.",
-    "animaCaption": "In a luminous watercolor art poster against multicolored blue, cyan, and gold paint splashes, Furina arches gracefully from the side with one hand on her chest looking at the viewer while the sheer ribbons of her blue-and-white stage gown dissolve into glowing watercolor droplets behind a blurry foreground.",
+    "promptProse": "Reclining lightly against an ethereal curtain of swirling watercolor washes, she stretches her side gracefully and looks upward diagonally toward cascading ribbons of liquid pigment. Floating translucent glass droplets, drifting shimmering gold-leaf specks, and dissolving cerulean ink blooms suspend dynamically around the foreground. Fine rough-edged splatter marks, delicate wet-on-wet bleed rings, and crisp white paper textures remain visible along the lower corners. Deep ultramarine strokes sweep vertically up the left edge, vibrant turquoise and amber splatters splash along the right margin, and a bright pale spotlight halo fades into the upper background. Radiant golden backlight contrasts smoothly against cool indigo pigment shadows as shimmering specks arc across the air, framed in a vertical low-angle three-quarter art-poster composition.",
+    "animaCaption": "She reclines gracefully inside swirling watercolor stage light, stretching slightly sideways while gazing upward toward cascading streams of luminous pigment. Floating glass droplets, glittering gold-leaf flecks, and blooming cerulean ink clouds suspend across the foreground. Wet-on-wet bleed rings, delicate splatters, and raw textured cotton paper show along the bottom edge. Deep ultramarine washes climb the left side, turquoise and amber splashes fill the right, and a bright luminous halo dissolves upward behind. Golden backlight meets cool indigo watercolor shadows as luminous specks drift upward in a vertical low-angle three-quarter shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.22,
+      0.84,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "deep ultramarine watercolor bloom sweeping along the left edge",
+        "bbox": [
+          0.12,
+          0.03,
+          0.64,
+          0.22
+        ]
+      },
+      {
+        "caption": "vibrant amber and turquoise paint splatters drifting on the right",
+        "bbox": [
+          0.2,
+          0.76,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "textured paper edge with wet ink drips along bottom border",
+        "bbox": [
+          0.85,
+          0.06,
+          0.97,
+          0.94
+        ]
+      }
+    ]
   }
 }

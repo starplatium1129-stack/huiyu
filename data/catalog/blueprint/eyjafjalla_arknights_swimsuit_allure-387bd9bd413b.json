@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3234,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.130917+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "eyjafjalla_arknights_swimsuit_allure",
     "characterId": "eyjafjalla_arknights",
-    "title": "艾雅法拉 · 暖沙滩涂上的微温贝壳收集",
+    "title": "艾雅法拉 · 暖沙滩涂上的贝壳收集",
     "category": "夏日海滩",
-    "action": "小心翼翼地捧着盛满彩色小贝壳与光滑海玻璃的编织小篮子，微侧过头贴近聆听海浪的大声呢喃",
-    "location": "阳光温热平缓的火山砂细软浅海沙滩",
+    "action": "跪坐在温暖细软的深色海砂上，双手捧着盛满贝壳与海玻璃的编织篮，微侧头倾听浪声",
+    "location": "阳光平缓的火山砂浅海沙滩与潮汐线",
     "timeOfDay": "午后四点",
-    "lighting": "日光由水面反射到篮沿和珊瑚粉荷叶边，潮沟与黑砂保留柔和明暗",
-    "camera": "from side, medium shot",
-    "mood": "温柔纤弱、纯真依赖与心满意足的宁静幸福",
+    "lighting": "斜射金色午后日光映亮细沙水膜与透明浪花边缘",
+    "camera": "微低斜三分之二广角构图，温柔浅景深",
+    "mood": "柔和、宁静、充满海风温度的午后时光",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "午后的沙滩被太阳晒得温热松软。艾雅法拉把针织小斗篷拢在肩上，小心地护着篮子里五颜六色的贝壳与海玻璃。因为听觉不便，她微微倾过身躯，努力辨识着海浪击打沙岸的震动。看见你走近，她脸上绽放出毫无保留的安心笑靥，轻声唤道——「前辈……！快看，这些贝壳被地热温泉冲刷过，摸起来暖暖的。这一颗最圆最光滑的海玻璃，我想做成挂坠……送给前辈。」",
+    "description": "午后四点的火山砂浅滩细腻温热，她跪坐在湿润沙线上小心捧起编织小篮，微侧过头聆听海浪与风声。",
     "outfitId": "volcanic_coral_swimsuit",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -38,27 +38,40 @@
       "golden_light"
     ],
     "promptTokens": [
-      "standing",
-      "holding basket",
-      "basket",
-      "seashell",
-      "head tilt",
-      "smile",
-      "blush",
-      "beach",
-      "black sand",
-      "shallow water",
-      "ripples",
-      "sunlight",
-      "from side",
-      "medium shot"
+      "kneeling",
+      "looking to the side",
+      "off-camera gaze",
+      "volcanic sand",
+      "woven basket",
+      "seashells",
+      "sea glass",
+      "conch shell",
+      "brass loupe",
+      "folded cream cloth",
+      "tide line",
+      "sea foam",
+      "sand ripples",
+      "dried kelp",
+      "volcanic rocks",
+      "gentle waves",
+      "summer clouds",
+      "amber horizon",
+      "afternoon sunlight",
+      "water glint",
+      "sea breeze",
+      "calm beach",
+      "soft shadows",
+      "low-angle view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Eyjafjalla pauses where the shallow tide has drawn thin channels in the dark volcanic sand. Her coral-peach swimsuit has cream ruffles beneath a loosely crocheted capelet. She cradles a small wicker basket with both hands, tilting her head toward the breaking waves. Sunlight catches the ridges of pale scallop shells and a few smooth pieces of sea glass in the basket. From the side, follow the diagonal of the beach behind her through the shallow channels to a strip of bright water.",
-    "animaCaption": "Pausing along the dark volcanic sand in her coral-pink ruffled bikini and loose cream crochet capelet, she cradles a wicker basket of seashells and sea glass and tilts her head toward the gentle waves with a warm smile.",
+    "promptProse": "She kneels gently on warm dark volcanic sand along the quiet tide line, cradling a small woven basket filled with pastel shells while tilting her head sideways toward the surf. Smooth sea glass shards, a curled conch shell, and a brass field loupe sit on a folded cream cloth beside her knee. Damp foam ribbons, tiny sand ripples, and stray bits of dried kelp trace the wet shore near her feet. Low rounded volcanic stones rise on the left, gentle white-capped waves sweep from the right, and a shimmering amber horizon fades under drifting summer clouds. Warm four-o'clock sunlight glints off retreating tidewater while light sea breeze stirs fine grains in a softly angled candid wide shot.",
+    "animaCaption": "She kneels on warm volcanic sand by the tide line, holding a woven basket of small shells while tilting her head toward the surf. Sea glass shards, a conch shell, and a brass loupe rest on a folded cream cloth nearby. Foam ribbons, sand ripples, and flecks of dried kelp dot the damp shore. Rounded volcanic rocks mark the left edge, curling waves roll in from the right, and sunlit clouds drift behind. Golden afternoon light glints across retreating tidewater in a low-angle three-quarter wide shot.",
     "nsfwTokens": [
       "pink bikini",
       "frilled bikini",
@@ -68,6 +81,41 @@
       "shawl"
     ],
     "nsfwProse": "She wears a coral-pink two-piece ruffled bikini with side-tie strings, baring her shoulders and midriff under a loose cream crochet beach capelet.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven basket filled with pastel shells",
+        "bbox": [
+          0.54,
+          0.56,
+          0.78,
+          0.76
+        ]
+      },
+      {
+        "caption": "rounded dark volcanic shore rocks",
+        "bbox": [
+          0.26,
+          0.04,
+          0.66,
+          0.27
+        ]
+      },
+      {
+        "caption": "curling white-capped ocean waves",
+        "bbox": [
+          0.34,
+          0.72,
+          0.72,
+          0.97
+        ]
+      }
+    ]
   }
 }

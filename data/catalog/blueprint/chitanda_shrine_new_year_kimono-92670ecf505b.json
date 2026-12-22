@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "chitanda_shrine_new_year_kimono",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1482,
   "createdAt": null,
-  "updatedAt": "2026-11-22T01:48:55.068887900+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "chitanda_shrine_new_year_kimono",
-    "title": "千反田爱瑠 · 神社初诣振袖和服的端庄回眸",
+    "title": "千反田爱瑠 · 雪晨鸟居绘马",
     "category": "传统和风",
     "characterId": "chitanda_eru",
     "outfitId": "sfw_new_year_crane_furisode",
-    "description": "新年参拜的清晨。爱瑠身穿淡紫色印花高档振袖和服，宽大的织锦腰带勾勒出端庄身段，黑发挽成典雅发髻并插着精致花簪。在朱红鸟居与白雪之间，她双手交叠于腹前微微回眸，尽显豪农名门千金的贵气与娇羞。",
-    "location": "古神社红鸟居与雪景石阶前",
-    "action": "身着振袖和服双手叠腹回眸微躬，花簪微晃，紫眸含笑祝福",
+    "description": "冬日清晨积雪未融的古神社石阶旁，千反田爱瑠半跪坐在清扫过的木台矮阶上，双手轻捧木制绘马，低眸仔细端详上面的祈愿文字。",
+    "location": "冬日清晨覆雪的古神社朱红鸟居与石阶前",
+    "action": "微跪坐于积雪神社木阶边缘，双手捧着红绳木制绘马低头端详",
     "timeOfDay": "冬日清晨",
-    "lighting": "初雪石阶反光与神社晨曦相映",
-    "camera": "three quarter view, full body",
-    "mood": "端庄典雅、豪农千金",
+    "lighting": "清冽冬日晨光穿透林间薄雾，照亮朱红鸟居与白雪冷暖反差",
+    "camera": "略高三四分广角构图，借鸟居纵深与飘雪营造仪式感",
+    "mood": "澄净、庄重、温润新年感",
     "sceneTags": [
       "shrine",
       "torii",
@@ -31,26 +31,41 @@
       "dignified",
       "elegant"
     ],
-    "promptProse": "Under the vermilion torii of the shrine, Chitanda stands with both hands overlapping just below her obi and turns her face toward the viewer for a small, deferential New Year greeting. Her silk furisode is wrapped closed and its long sleeves hang in one clean line, with gold cranes woven near the edges. An early shaft of daylight catches the gold obi and her plum-blossom hairpin. Snow caps the old stone lanterns beside the steps, and the shrine path recedes beneath a thick straw rope.",
+    "promptProse": "Chitanda kneels gracefully on a swept wooden ledge beside the snowy shrine steps, cradling a small wooden ema plaque tied with red cord while looking down softly at the hand-brushed wish. A woven bamboo offertory tray, a small folded linen cloth, and a fresh green pine sprig sit cleanly near her feet atop the dry timber step. Crisp footprints dent the powdery snow drift below, dried cedar needles speck the red lacquered pillar base, and frost crystals glaze the edge of the hanging brass bell rope. The towering vermilion torii gate frames frosted cedar trees to the left, while rows of hanging wooden prayer plaques sway gently beside the shaded pavilion on the right. Cool morning sky glow contrasts with bright snow-reflected crimson light as sparse snowflakes drift past in a slightly elevated three-quarter wide shot with soft depth of field.",
     "promptTokens": [
-      "shrine",
-      "torii",
-      "shimenawa",
-      "stone lantern",
-      "snow",
-      "morning",
-      "standing",
-      "own hands together",
-      "looking at viewer",
-      "shy",
-      "smile",
-      "hair bun",
-      "kanzashi",
-      "three quarter view",
-      "full body"
+      "1girl",
+      "solo",
+      "kneeling",
+      "looking down",
+      "holding ema",
+      "wooden plaque",
+      "red cord",
+      "shinto shrine",
+      "vermilion torii",
+      "snowy steps",
+      "winter morning",
+      "bamboo tray",
+      "linen cloth",
+      "pine sprig",
+      "snow footprints",
+      "cedar needles",
+      "frosted rope",
+      "cedar trees",
+      "hanging plaques",
+      "wooden pavilion",
+      "powdery snow",
+      "cold sunlight",
+      "crimson reflection",
+      "falling snowflakes",
+      "serene mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "new year"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -71,6 +86,41 @@
       "hair_bun"
     ],
     "identityProseOverride": "Eru Chitanda from Hyouka, with black hair pinned in a bun, bangs and large purple eyes.",
-    "animaCaption": "Both hands overlap low in front of her closed kimono below the broad obi. She turns her face back beneath the red torii, with snow on the stone lanterns beyond the gate."
+    "animaCaption": "Chitanda kneels on a swept wooden shrine ledge, holding a wooden ema plaque with red cord while looking down at the wish. A bamboo tray, a folded linen cloth, and a pine sprig sit near her feet. Footprints dent powdery snow beside dry cedar needles and frost along the brass bell rope. A vermilion torii frames frosted cedars to the left, while swaying prayer plaques line the pavilion on the right. Cool winter morning light meets crimson reflections as sparse snow drifts in a three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "small wooden ema plaque tied with braided red cord",
+        "bbox": [
+          0.48,
+          0.34,
+          0.62,
+          0.54
+        ]
+      },
+      {
+        "caption": "rows of hanging wooden prayer plaques swaying gently",
+        "bbox": [
+          0.22,
+          0.7,
+          0.68,
+          0.96
+        ]
+      },
+      {
+        "caption": "snow-dusted base of towering vermilion torii pillar",
+        "bbox": [
+          0.1,
+          0.04,
+          0.78,
+          0.24
+        ]
+      }
+    ]
   }
 }

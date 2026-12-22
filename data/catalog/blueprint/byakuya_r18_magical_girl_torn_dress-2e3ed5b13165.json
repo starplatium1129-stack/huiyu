@@ -1,47 +1,61 @@
 {
   "kind": "blueprint",
   "id": "byakuya_r18_magical_girl_torn_dress",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 833,
   "createdAt": null,
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "破碎战服半挂，无防备地跌坐",
+    "action": "疲惫地斜坐在残破石阶上轻撑地面，低垂眼眸望向身旁黯淡的水晶",
     "adult": true,
     "adultArtistHint": "@rella",
     "adultEligibility": "adult",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "cowboy shot",
+    "camera": "略高斜侧广角俯拍，前景碎石瓦砾虚化，空间纵深开阔",
     "category": "私密写真",
     "characterId": "mimori_byakuya",
-    "description": "激烈战斗后的硝烟废墟中，魔法成年女性的战服被魔力余波撕裂大半，白夜无力地跌坐在碎石堆上，大片雪白滑腻的肌肤与贴身衣物完全暴露在外。她喘息着抬头望向走近的你——「敌人……终于被击退了……但是战服坏成这副模样，根本没办法走出去了啦……」",
+    "description": "硝烟渐散的战后石造废墟里，月光穿过断裂穹顶照亮满地碎砾。她疲惫地斜坐在残破石阶上，单手轻撑地面，低垂视线望着身旁黯淡下来的星光水晶与散落花瓣，神情安静而释然。",
     "id": "byakuya_r18_magical_girl_torn_dress",
     "kreaStyleHint": "",
-    "lighting": "moonlight",
-    "location": "战后废墟",
-    "mood": "炽热深沉",
+    "lighting": "清冷月光自上方破洞倾泻，与远处零星未熄的微红余烬形成冷暖对冲",
+    "location": "硝烟渐散、月色洒满碎砾的战后废墟石阶",
+    "mood": "劫后余生、苍凉却带有微光抚慰的深夜氛围",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "magical_girl_dress",
-    "promptProse": "Adult Byakuya sits exhausted on rubble, one hand braced beside her, the other holding the cracked wand. She looks toward the viewer as moonlight edges the torn dress through smoke.",
+    "promptProse": "She sits exhausted on fractured stone steps amid quiet post-battle ruins, steadying herself with one palm against the gritty masonry while looking down at a dimming crystal shard beside her hand. Shattered marble pillars and drifted gray ash surround a cracked stone archway near her feet. Scattered aftermath details include frayed ribbon scraps on the rubble, a fallen glass vial with residual shimmer, and tiny pale dust clouds caught in the moonbeams. On the left collapsed concrete beams frame glowing ember specks in the distant alley, while to the right a gaping broken roof opens to a starry midnight sky. Cool silver moonlight cuts sharply across warm fading embers as drifting ash settles downward in a slightly elevated angled candid wide shot with broad depth of field.",
     "promptTokens": [
-      "adult",
-      "ruins",
-      "torn pink and white magical girl dress",
-      "topless",
-      "ripped black stocking",
-      "wand",
-      "sitting",
-      "rubble",
-      "exhausted",
-      "looking at viewer",
-      "hand on rubble",
-      "holding wand",
-      "moonlight",
-      "smoke"
+      "sitting on stone steps",
+      "leaning hand on ground",
+      "looking down",
+      "gazing aside",
+      "post-battle ruins",
+      "fractured masonry",
+      "dimming crystal shard",
+      "shattered marble pillars",
+      "drifted ash",
+      "cracked archway",
+      "fallen glass vial",
+      "pale dust clouds",
+      "collapsed beams",
+      "glowing embers",
+      "starry night sky",
+      "broken roof opening",
+      "cool moonlight",
+      "warm ember contrast",
+      "deep shadows",
+      "quiet aftermath",
+      "somber cinematic mood",
+      "layered debris",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "night",
+      "fantasy ruins"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "ruins",
@@ -55,7 +69,42 @@
       "exhausted_blush"
     ],
     "timeOfDay": "night",
-    "title": "深森白夜 · 战后废墟·破碎战服与无防备私密",
-    "animaCaption": "One hand supports her on the rubble; the other holds the cracked wand."
+    "title": "深森白夜 · 战后废墟的余烬静坐",
+    "animaCaption": "She sits tiredly on broken stone steps in quiet ruins, bracing one hand on the rough masonry while looking down at a fading crystal shard. Cracked marble pillars and scattered ash surround the fractured archway. Aftermath details include a fallen glass vial, chipped masonry fragments, and delicate white petals resting in the dust. On the left collapsed beams frame distant glowing embers, while the shattered roof opens to a starry night sky on the right. Cool moonlight clashes against faint ember orange as ash drifts slowly downward in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "shattered marble pillar and ash pile",
+        "bbox": [
+          0.1,
+          0.04,
+          0.8,
+          0.28
+        ]
+      },
+      {
+        "caption": "broken archway with glowing distant embers",
+        "bbox": [
+          0.22,
+          0.68,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "fallen glass vial and crystal shards",
+        "bbox": [
+          0.72,
+          0.66,
+          0.94,
+          0.88
+        ]
+      }
+    ]
   }
 }

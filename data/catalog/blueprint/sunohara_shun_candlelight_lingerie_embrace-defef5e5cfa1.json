@@ -1,52 +1,97 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_candlelight_lingerie_embrace",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2667,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "sunohara_shun_candlelight_lingerie_embrace",
     "characterId": "sunohara_shun",
     "outfitId": "silk_lingerie_nightdress",
-    "title": "春原瞬 · 居室烛光下的黑丝绒睡裙",
+    "title": "红烛锦寝 · 雕花紫檀房的温柔夜色",
     "category": "私密温存",
-    "description": "梅花园后院静谧雅致的卧室内，红烛摇曳流淌出温暖香气。瞬身穿黑色高开衩真丝绒吊带睡裙坐在雕花木榻上，黑亮如丝的及腰长发垂落在饱满白皙的胸脯前。头顶毛茸茸的虎耳因动情而微微泛粉轻颤，她抬起修长玉指轻拢鬓发，琥珀色美眸中流波荡漾，展现出成熟大姐姐极致的温存与包容诱惑。",
-    "action": "头顶毛茸茸的虎耳因动情而微微泛粉轻颤，她抬起修长玉指轻拢鬓发，琥珀色美眸中流波荡漾",
-    "recommendedSize": "832x1216",
-    "location": "traditional oriental master bedroom with carved rosewood furniture and red candles",
+    "description": "古典东方风格主卧的红烛摇曳间，她斜倚在雕花紫檀床榻的软枕上，轻抬手指拢起鬓发，琥珀色眼眸温柔望向案几跳动的红烛暖焰。",
+    "action": "倚靠在雕花木床软枕间，轻拢鬓边碎发，侧目望向桌案跳动的红烛",
+    "recommendedSize": "1536x960",
+    "location": "古典东方风格主卧，雕花紫檀家具与红烛微光",
     "timeOfDay": "night",
-    "lighting": "intense warm amber candlelight dancing across glossy silk and bare skin",
-    "camera": "medium_shot",
-    "mood": "温存与柔媚",
-    "promptProse": "Seated upon an antique rosewood daybed in warm candlelight, Sunohara Shun wears a black silk velvet nightdress with a high side slit. Her tiger ears twitch softly as her green eyes gaze forward with deep, pampering affection.",
+    "lighting": "成双暖红烛光在紫檀木雕与窗纸间晕开朦胧暖雾",
+    "camera": "微高机位斜侧广角构图，温柔古典景深",
+    "mood": "温婉柔和、带着东方木香与红烛暖意的静夜",
+    "promptProse": "She reclines softly against embroidered crimson cushions on a carved rosewood bed in a traditional bedroom at night, brushing back loose hair while looking sideways at twin red candles. On the lacquered low table sit a celadon teapot with two tiny bowls, a brass incense pot releasing thin white curls, and a neatly folded linen cloth beside a wooden tray. A carved jade pendant rests quietly on the table corner, soft wax trails down the bronze candlestick stem, and a pair of scattered plum petals sit near the bed rail. To the left dark rosewood lattice panels reveal faint courtyard moonlight behind delicate paper screens, while on the right a tall ceramic vase holding plum branches rises silhouetted against the warm glowing wall. Intimate crimson candlelight softens cool indigo shadows as delicate smoke swirls upward in a slightly elevated candid wide shot with lush bokeh.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "animal ears",
+      "reclining",
+      "touching hair",
+      "looking to the side",
+      "off-camera gaze",
       "tiger ears",
       "halo",
-      "nightgown",
-      "negligee",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "side slit",
-      "sitting on bed",
-      "candlelight",
-      "bedroom",
-      "mature female",
-      "alluring",
-      "looking at viewer",
-      "medium shot"
+      "carved rosewood bed",
+      "crimson cushions",
+      "twin red candles",
+      "lacquered table",
+      "celadon teapot",
+      "tiny bowls",
+      "brass incense pot",
+      "incense smoke",
+      "folded linen cloth",
+      "jade pendant",
+      "melted wax",
+      "plum petals",
+      "lattice paper screens",
+      "ceramic vase",
+      "plum branches",
+      "warm candlelight",
+      "cool indigo shadows",
+      "traditional chamber",
+      "drifting smoke",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shun sitting on a carved daybed in a black velvet nightdress with twitching tiger ears.",
+    "animaCaption": "She reclines against crimson cushions on a carved rosewood bed at night, brushing back her hair while looking sideways at twin red candles. A celadon teapot with two bowls, a smoking brass incense pot, and a folded linen cloth rest on the lacquered table. A jade pendant sits at the corner, wax trails down the holder, and fallen plum petals dot the rail. Lattice paper panels show faint moonlight on the left, while a tall vase of plum branches graces the right wall. Warm red candlelight meets cool shadows in a slightly elevated candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.11,
+      0.29,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "twin red candles burning on bronze holders beside a celadon teapot and incense pot",
+        "bbox": [
+          0.46,
+          0.72,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "carved rosewood lattice screen glowing softly with cool midnight light",
+        "bbox": [
+          0.08,
+          0.04,
+          0.74,
+          0.24
+        ]
+      },
+      {
+        "caption": "tall porcelain floor vase holding delicate dark plum blossom branches",
+        "bbox": [
+          0.08,
+          0.74,
+          0.42,
+          0.94
+        ]
+      }
+    ]
   }
 }

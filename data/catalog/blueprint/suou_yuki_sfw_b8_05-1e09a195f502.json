@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "suou_yuki_sfw_b8_05",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 788,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:55:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
-    "action": "海边祭典摊位举起捞到的星星面具，半扎发在灯笼与海风里轻摇",
+    "action": "坐在海边祭典摊位木凳上举起刚捞到的星星面具，侧头迎着海风端详",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "lively horizontal eye-level medium shot beside lantern-lit seaside festival stall",
+    "camera": "low-angle three-quarter wide shot, candid framing, crisp depth of field，宽画幅",
     "category": "海滨度假",
     "characterId": "suou_yuki",
     "coverageTags": [
@@ -17,35 +17,47 @@
       "summer",
       "beach"
     ],
-    "description": "有希穿着紫白泳装外搭轻薄浴衣短衫，坐在海边祭典的捞面具摊旁挑选纪念品；她把捞到的星星面具举给镜头，半扎发被灯笼和海风照得轻轻摇曳。",
+    "description": "阳光明媚的海滨夏日祭典摊位前，木质彩棚下挂满彩绘面具与纸灯笼。她坐在摊位木凳上轻轻举起刚得到的星星面具，侧头迎着海风端详。",
     "id": "suou_yuki_sfw_b8_05",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "lantern glow mixed with blue evening sea light",
-    "location": "seaside summer festival stall",
-    "mood": "宅系少女的海滨约会活力",
+    "lighting": "bright coastal daylight balanced with cool shade beneath striped canvas canopy",
+    "location": "seaside summer festival stall overlooking sparkling ocean bay",
+    "mood": "breezy, cheerful, vibrant",
     "negativeTokens": [],
     "outfitId": "sfw_beach",
-    "promptProse": "Framed horizontally in a lively eye-level medium shot beside a seaside summer festival mask stall at dusk, Yuki sits raising her newly won star mask happily toward the viewer with a bright, playful smile as sea breeze stirs her half-up hair. Warm paper stall lanterns glow against the deep blue evening sea light.",
+    "promptProse": "She sits perched on a low wooden stool outside a seaside festival stall, tilting her head sideways to admire a painted star-shaped paper mask held up toward the coastal breeze. A bamboo display rack strung with assorted hand-painted masks, a tub of floating plastic scoops, and a wooden coin box rest along the stall counter beside her. Festival clutter includes damp water splashes on the boardwalk, tangled paper price tags, a half-empty soda bottle, and coiled string hanging from the counter edge. Striped canvas awnings and stacked wooden crates frame the left side, while sparkling turquoise ocean waves and distant white sailboats stretch brightly across the right background. Cool awning shade contrasts sharply with dazzling midday sunlight as hanging paper tags flutter in a low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "seaside festival stall",
-      "festival lanterns",
-      "ocean background",
-      "sitting",
+      "sitting on wooden stool",
       "holding star mask",
-      "raising mask toward viewer",
-      "looking at viewer",
-      "playful excited smile",
-      "sea breeze",
-      "windblown hair",
-      "evening",
-      "warm lantern glow",
-      "blue twilight sea light",
-      "warm cool contrast",
-      "medium shot",
-      "eye level",
-      "depth of field"
+      "head tilted sideways",
+      "off-camera gaze",
+      "seaside festival stall",
+      "bamboo mask rack",
+      "painted paper masks",
+      "wooden coin box",
+      "striped canvas awning",
+      "weathered boardwalk",
+      "water splashes",
+      "paper price tags",
+      "plastic soda bottle",
+      "wooden crates",
+      "hanging twine",
+      "coastal breeze",
+      "turquoise ocean waves",
+      "distant sailboats",
+      "summer blue sky",
+      "bright coastal sunlight",
+      "cool canopy shade",
+      "fluttering tags",
+      "low angle",
+      "three-quarter view",
+      "candid wide shot",
+      "crisp depth of field",
+      "photo background",
+      "cheerful summer mood",
+      "natural wood grain"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "swimsuit",
@@ -60,7 +72,42 @@
       "evening"
     ],
     "timeOfDay": "日间",
-    "title": "周防有希 · 海滨捞面具的夏日约会",
-    "animaCaption": "In a lively horizontal eye-level medium shot at a seaside festival stall, she sits raising a star mask toward the viewer with a playful smile between warm lantern glow and blue evening sea light."
+    "title": "周防有希 · 海滨祭典的星星面具",
+    "animaCaption": "She sits on a wooden stool beside a seaside festival stall, tilting her head sideways to examine a painted star-shaped mask in the breeze. A bamboo rack of colorful masks, a wooden coin box, and plastic scoops fill the nearby counter. Water splashes on the planks, tangled price tags, a soda bottle, and hanging twine add lively clutter. Striped canvas awnings and crates stand on the left, while bright turquoise waves and distant sailboats shine on the right. Cool canopy shade meets vivid coastal sunlight as paper tags flutter in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.27,
+      0.89,
+      0.59
+    ],
+    "mossObjects": [
+      {
+        "caption": "bamboo festival rack filled with hand-painted paper masks",
+        "bbox": [
+          0.06,
+          0.01,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "wooden stall counter with coin box and soda bottle",
+        "bbox": [
+          0.56,
+          0.56,
+          0.94,
+          0.84
+        ]
+      },
+      {
+        "caption": "sparkling turquoise ocean bay with distant white sailboats",
+        "bbox": [
+          0.14,
+          0.65,
+          0.66,
+          0.99
+        ]
+      }
+    ]
   }
 }

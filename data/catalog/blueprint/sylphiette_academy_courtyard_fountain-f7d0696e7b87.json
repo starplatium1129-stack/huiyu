@@ -1,47 +1,60 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_academy_courtyard_fountain",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 471,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:45:09.309283800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "坐在喷泉边沿短暂小憩，墨镜挂在衣领",
+    "action": "坐在大理石庭院喷泉池沿短暂小憩，手拿太阳镜侧望阳光水花",
     "adult": false,
-    "camera": "three quarter view, medium shot",
+    "camera": "slightly elevated angled wide shot, candid composition, soft background bokeh",
     "category": "日常羁绊",
     "characterId": "sylphiette",
     "coverageTags": [
       "daily"
     ],
-    "description": "拉诺亚魔法大学开满鲜花的中庭喷泉旁，希露菲将墨镜挂在白衬衫衣领上，坐在大理石喷泉沿上享受着片刻的宁静。微风拂过她柔顺的白发，她转头对你露出治愈的微笑——「偶尔像这样什么也不思考地晒晒太阳，感觉心底所有的不安都被洗净了呢。」",
+    "description": "魔法学院古典石砌庭院里，中央大理石喷泉正喷洒着细碎晶莹的水花。她坐在温热的石质池沿稍作歇息，手拿太阳镜侧望阳光下的水花与拱廊。",
     "id": "sylphiette_academy_courtyard_fountain",
-    "lighting": "sunlight",
-    "location": "夏亚魔法大学庭院喷泉",
-    "mood": "恬淡平静",
+    "lighting": "bright clear afternoon sunlight sparkling off leaping water droplets",
+    "location": "classic stone courtyard fountain of a grand magic academy",
+    "mood": "refreshing, scholarly, peaceful",
     "negativeTokens": [
       "sunglasses worn"
     ],
     "outfitId": "silent_fitz_uniform_no_sunglasses",
-    "promptProse": "Seated unhurriedly on the carved marble rim of the Ranoa Magic University courtyard fountain in her white academic tailcoat and ruffled blouse, Sylphiette hooks her dark sunglasses onto her open shirt collar so her eyes remain uncovered. Turning toward the viewer with a calm, restorative smile, she rests one hand lightly on the cool stone edge beside blooming courtyard flowerbeds. Warm afternoon sunlight sparkles off the fountain spray and throws bright water reflections across her sleeve.",
+    "promptProse": "She sits sideways along the wide carved marble rim of a courtyard fountain, holding folded tinted sunglasses loosely in one hand while turning her gaze toward sunlit arcs of splashing water. A leather-bound spellbook, a folded parchment map, and a glass flask of citrus water rest beside her hip on the sun-warmed stone ledge. Everyday academy clutter includes damp splash marks across the marble, a few fallen ivy leaves floating in the basin, and a brass quill clip pinned to her notebook edge. Tall stone colonnade arches draped in green ivy frame the left courtyard edge, while sunlit tower spires and drifting white clouds rise above the far right roofline. Bright midday sunlight sparkles sharply through water spray against cool stone archway shadows in a slightly elevated angled wide shot.",
     "promptTokens": [
-      "sitting",
-      "fountain",
-      "sunglasses",
-      "gentle smile",
-      "looking at viewer",
-      "courtyard",
-      "flowers",
-      "flowerbed",
-      "water",
-      "sparkle",
-      "outdoors",
-      "afternoon",
-      "sunlight",
-      "three quarter view",
-      "medium shot"
+      "sitting on fountain rim",
+      "holding sunglasses",
+      "looking sideways",
+      "off-camera gaze",
+      "marble courtyard fountain",
+      "splashing water arcs",
+      "leather-bound book",
+      "parchment map",
+      "glass water flask",
+      "floating ivy leaves",
+      "water splash marks",
+      "brass notebook clip",
+      "stone colonnade arches",
+      "climbing green ivy",
+      "magic academy courtyard",
+      "distant tower spires",
+      "white cumulus clouds",
+      "bright afternoon sun",
+      "sparkling water spray",
+      "cool archway shade",
+      "warm cool contrast",
+      "carved pale stone",
+      "slightly elevated angle",
+      "candid wide shot",
+      "soft background bokeh",
+      "refreshing scholarly mood",
+      "open sunlit plaza",
+      "natural reflections"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "academy_courtyard",
       "fountain_rim",
@@ -53,7 +66,42 @@
     ],
     "timeOfDay": "afternoon",
     "title": "希露菲叶特 · 学院庭院喷泉",
-    "animaCaption": "Seated on the marble courtyard fountain rim with her sunglasses hooked at her shirt collar and eyes uncovered, Sylphiette turns toward the viewer with a gentle smile. Afternoon sunlight glints off the fountain water and dapples her white academic coat.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits on the wide marble rim of a magic academy fountain, holding sunglasses in one hand while looking sideways at sparkling water arcs. A leather-bound book, folded parchment map, and glass water flask sit beside her. Splash marks on the ledge, floating ivy leaves, and a brass notebook clip add authentic detail. Ivy-covered stone arches line the left courtyard, while distant tower spires and white clouds rise on the right. Clear afternoon sunlight glints off leaping spray against shaded colonnades in a slightly elevated wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.28,
+      0.89,
+      0.59
+    ],
+    "mossObjects": [
+      {
+        "caption": "tiered marble fountain spraying sparkling water arcs",
+        "bbox": [
+          0.16,
+          0.58,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "ivy-covered stone colonnade arches along left courtyard",
+        "bbox": [
+          0.04,
+          0,
+          0.62,
+          0.26
+        ]
+      },
+      {
+        "caption": "leather-bound book and glass flask resting on stone ledge",
+        "bbox": [
+          0.64,
+          0.08,
+          0.88,
+          0.29
+        ]
+      }
+    ]
   }
 }

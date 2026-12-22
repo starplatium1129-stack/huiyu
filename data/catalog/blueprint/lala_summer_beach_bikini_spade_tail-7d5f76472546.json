@@ -1,43 +1,61 @@
 {
   "kind": "blueprint",
   "id": "lala_summer_beach_bikini_spade_tail",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1233,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
-    "action": "踩在清凉海水中向镜头开朗招手，鹅黄比基尼勾勒极品身段，爱心尾巴撩拨水花",
-    "camera": "full body, three-quarter view, vibrant beach depth",
+    "action": "蹲在清澈浅浪边缘捧起水花，侧首望向水珠欢笑",
+    "camera": "略低角度斜侧宽景抓拍，冻结飞扬水花与开阔海平线",
     "category": "盛夏海滨",
     "characterId": "lala_satalin_deviluke",
     "coverageTags": [
       "summer"
     ],
-    "description": "热带碧海蓝天的细白沙滩浪花边，阳光将海水照得如同剔透翡翠。菈菈身穿一袭鲜亮夺目的鹅黄色荷叶边分体比基尼，沉甸甸的饱满双峰呼之欲出。她光着白嫩小脚踩在浅海浪花中，单手向镜头挥手欢呼，身后黑色的爱心尾巴尖端顽皮地撩拨着清凉的海水泡沫，水珠顺着白皙滑嫩的肌肤滚落，洋溢着无限的青春活力。",
+    "description": "正午阳光洒满热带海岛细白沙滩与碧蓝浅海，少女蹲在清凉浪花边缘捧起晶莹水花，侧头看向飞散在阳光里的水珠欢快大笑。",
     "id": "lala_summer_beach_bikini_spade_tail",
-    "lighting": "万里晴空的强日光与海面反射的跳跃焦散水波光斑",
-    "location": "热带海岛细白沙滩与碧蓝浅海浪花处",
-    "mood": "开朗热情",
+    "lighting": "明澈正午日光穿透浅蓝海水，在白沙与飞溅水花上折射出璀璨钻石高光",
+    "location": "热带海岛细白沙滩浅海浪花处",
+    "mood": "灿烂、活力、盛夏清凉",
     "negativeTokens": [],
     "outfitId": "summer_bikini",
-    "promptProse": "Lala waves toward the viewer with one hand from the clear shallows. Her tail tip flicks a small spray above the incoming foam, bright droplets catching the noon sun.",
+    "promptProse": "Crouching low in the sunlit crystal shallows as frothy surf curls past her knees, she scoops up a double handful of sparkling seawater and laughs warmly while looking off to the side at the splashing spray. A scalloped seashell, translucent water ribbons suspended midair, and delicate white foam rings sharpen the immediate foreground. Half-buried coral fragments, tiny wet footprints trailing toward the dry sandbar, and a colorful inflatable ring drifting lightly near the shore add playful beachside realism. Sun-bleached shoreline palms and low coastal boulders anchor the bright sandy bend to the left, while endless turquoise lagoons and puffy noon cumulus clouds sweep out across the horizon on the right. Brilliant white noon glare bounces vividly off cool aquamarine shallows, crisp water droplets freeze brilliantly in mid-splash, photographed from a slightly low three-quarter candid wide angle with bright depth of field.",
     "promptTokens": [
-      "standing",
-      "waving",
+      "1girl",
+      "solo",
+      "tail",
+      "crouching",
+      "looking to the side",
+      "laughing",
+      "open mouth",
+      "water splash",
+      "water droplets",
+      "seashell",
+      "tropical beach",
       "shallow water",
-      "beach",
-      "ocean",
-      "water spray",
-      "wet skin",
-      "heart-shaped tail",
-      "bright smile",
-      "looking at viewer",
-      "sunlight",
+      "white foam",
+      "white sand",
+      "footprints",
+      "coral fragments",
+      "inflatable ring",
+      "palm trees",
+      "coastal rocks",
+      "turquoise sea",
+      "cumulus clouds",
+      "horizon",
+      "summer",
       "noon",
-      "full body",
-      "three-quarter view"
+      "bright sunlight",
+      "cool water shadows",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "beach",
       "ocean_waves",
@@ -49,7 +67,42 @@
       "beaming_smile"
     ],
     "timeOfDay": "正午",
-    "title": "菈菈 · 耀阳金沙的鹅黄比基尼欢跃",
-    "animaCaption": "Wading barefoot through crystal turquoise shallows in her ruffled yellow bikini, Lala waves cheerfully toward the viewer while her tail tip flicks bright sea spray into the air. Crisp noon sunlight sparkles across the wet sand and droplets."
+    "title": "菈菈 · 浅滩浪花的夏日飞溅",
+    "animaCaption": "Crouching in clear sunlit shallows with foam curling around her knees, she scoops sparkling water and laughs while looking sideways at the spray. A pale seashell and suspended water arcs glint sharply in the foreground. Coral fragments, wet footprints on the sandbar, and a bobbing beach ring bring lively summer texture. Sandy palms and coastal rocks frame the left shoreline, while turquoise water stretches beneath bright cumulus clouds on the right. Bright noon sunlight reflects off aquamarine waves with frozen flying droplets, shot in a low candid wide angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "sparkling translucent splash of seawater frozen above white shoreline foam",
+        "bbox": [
+          0.34,
+          0.54,
+          0.62,
+          0.82
+        ]
+      },
+      {
+        "caption": "colorful inflatable beach ring floating gently near the wet sandbar",
+        "bbox": [
+          0.58,
+          0.06,
+          0.82,
+          0.28
+        ]
+      },
+      {
+        "caption": "sun-bleached palm trees curving above pale tropical sand and boulders",
+        "bbox": [
+          0.06,
+          0.02,
+          0.52,
+          0.26
+        ]
+      }
+    ]
   }
 }

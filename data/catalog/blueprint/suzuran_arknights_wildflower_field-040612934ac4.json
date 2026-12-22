@@ -1,45 +1,59 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_wildflower_field",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 639,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:45:09.309283800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "蹲在铃兰花丛中轻嗅",
-    "camera": "three quarter view, wide shot",
+    "action": "蹲在漫山白色铃兰花丛中，低头闭眼轻嗅清甜花香",
+    "camera": "low-angle wide shot from among the flowers, candid framing, dreamy foreground bokeh",
     "category": "泰拉自然",
     "characterId": "suzuran_arknights",
     "coverageTags": [
       "iconic"
     ],
-    "description": "开满白色铃兰花的清幽山谷间，丽萨蹲在花丛中，小巧的鼻尖轻轻嗅着花瓣的清香，九条蓬松的尾巴在花海中如浪花般舒展。她采下一朵开得最美的铃兰花捧给你——「铃兰花的花语是‘幸福归来’。博士，愿这朵花能永远带给你好运与快乐！」",
+    "description": "澄澈午后阳光铺满辽阔的野外花田，无数洁白铃兰随微风轻盈摇曳。她蹲坐在花丛之间，轻轻闭上眼睛低头轻嗅清甜花香，身旁放着藤编小篮。",
     "id": "suzuran_arknights_wildflower_field",
-    "lighting": "bright field light",
-    "location": "泰拉花田",
-    "mood": "清新美好",
+    "lighting": "bright translucent afternoon sunlight backlighting delicate white petals and green stems",
+    "location": "expansive wildflower meadow filled with white lily-of-the-valley blossoms",
+    "mood": "pure, airy, serene",
     "negativeTokens": [
       "indoor room"
     ],
     "outfitId": "wasteland_bloom",
-    "promptProse": "Crouched down in a sunlit mountain valley carpeted with white lily-of-the-valley blossoms, Suzuran wears her moss-green field coat, bucket hat, and canvas backpack as her nine fluffy tails fan out across the bright green grass behind her. She cups a freshly picked white flower stem carefully in both hands and lifts it toward the viewer with a beaming, pure smile. Clear afternoon sunlight bathes the wide flower meadow and casts bright highlights across the delicate bell-shaped petals.",
+    "promptProse": "She crouches gently amidst a dense cluster of white lily-of-the-valley blossoms, tilting her head downward with closed eyes to inhale the delicate fragrance of a stem cupped between her hands. A woven wicker basket lined with soft cloth and overflowing with freshly gathered bell-shaped flowers sits directly beside her knee on the grassy earth. Natural field clutter includes crushed clover blades, a fallen wooden plant tag, tiny dewdrops clinging to broad green leaves, and a stray dandelion puff drifting past. Rolling flower-carpeted hills rise smoothly on the left toward scattered pine trees, while distant sunlit mountain ridges and puffy cumulus clouds fill the right horizon. Backlit golden afternoon sunlight gives petals a translucent glow against cool leaf shadows as grass sways across a low-angle candid wide shot.",
     "promptTokens": [
-      "crouching",
-      "holding flower",
-      "lily of the valley",
-      "flower field",
-      "grass",
-      "valley",
-      "hill",
-      "gentle smile",
-      "looking at viewer",
-      "outdoors",
-      "afternoon",
-      "sunlight",
-      "three quarter view",
-      "wide shot"
+      "crouching in flowers",
+      "closed eyes",
+      "smelling blossom",
+      "head tilted down",
+      "off-camera gaze",
+      "lily-of-the-valley",
+      "white bell blossoms",
+      "woven wicker basket",
+      "broad green leaves",
+      "sparkling dewdrops",
+      "wildflower meadow",
+      "wooden plant tag",
+      "floating dandelion seed",
+      "clover blades",
+      "rolling green hills",
+      "pine trees",
+      "distant mountain ridges",
+      "cumulus clouds",
+      "afternoon blue sky",
+      "backlit sunlight",
+      "translucent petals",
+      "foreground bokeh",
+      "swaying grass",
+      "low-angle perspective",
+      "candid wide shot",
+      "dreamy atmosphere",
+      "cool leaf shadows",
+      "pure tranquil mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "flower_field",
       "lily_of_the_valley",
@@ -49,7 +63,42 @@
     ],
     "timeOfDay": "午后",
     "title": "铃兰 · 花田铃兰",
-    "animaCaption": "Crouching amid a valley of white lily-of-the-valley blooms in her moss-green field coat, Suzuran holds a picked blossom stem out toward the viewer as her tails spread across the sunlit grass behind her. Bright afternoon daylight fills the open hillside meadow.",
-    "compositionIntent": "single"
+    "animaCaption": "She crouches among dense white lily-of-the-valley flowers, eyes gently closed and head tilted down as she smells a cupped blossom. A wicker basket overflowing with gathered bell-shaped blooms rests on the grass beside her. Crushed clover, a tiny wooden tag, sparkling dewdrops, and a floating dandelion seed add natural detail. Rolling flower hills and scattered pines frame the left, while sunlit distant mountains and cumulus clouds span the right horizon. Backlit afternoon sun illuminates translucent white petals in a low-angle wide shot with dreamy foreground bokeh.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven wicker basket filled with gathered white flowers",
+        "bbox": [
+          0.62,
+          0.6,
+          0.92,
+          0.85
+        ]
+      },
+      {
+        "caption": "dense foreground cluster of lily-of-the-valley blossoms",
+        "bbox": [
+          0.68,
+          0.03,
+          0.98,
+          0.34
+        ]
+      },
+      {
+        "caption": "distant sunlit mountain ridges and cumulus clouds",
+        "bbox": [
+          0.04,
+          0.62,
+          0.42,
+          0.99
+        ]
+      }
+    ]
   }
 }

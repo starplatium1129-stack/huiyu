@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "maomao_sfw_b9_02",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1706,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:42:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "maomao_sfw_b9_02",
     "title": "猫猫 · 晒架上的最后一缕日光",
     "category": "日常生活",
     "characterId": "maomao",
     "outfitId": "sfw_refined_daily",
-    "description": "傍晚药房后院，猫猫穿靛蓝工作衣和米色长裙，把空竹筛叠好收进架子。她忽然发现筛边停着一只小瓢虫，便停住手等它爬开，雀斑间的神情从专注变成一点好奇。",
-    "location": "药房后院晒架",
-    "action": "发现竹筛边的瓢虫后停手，耐心等它爬开。",
+    "description": "傍晚的药房后院沐浴在暖橙斜阳中，她轻蹲在低矮竹筛晒架旁停住动作，屏息低头观察一只爬过筛边的红壳瓢虫，神色难得柔和。",
+    "location": "药房后院木制草药晒架旁",
+    "action": "安稳蹲在药房后院青石地砖上，双手轻搭膝前暂缓翻晒动作，目光柔和地低垂注视竹筛边缘缓慢爬行的小瓢虫",
     "timeOfDay": "evening",
-    "lighting": "soft reflected late-afternoon light",
-    "camera": "quiet three-quarter medium shot in herb courtyard catching evening light on bamboo sieve",
-    "mood": "自然日常",
+    "lighting": "傍晚最后一缕斜阳镀亮竹编纹理与草药碎叶，青石庭院拉出修长温柔的阴影",
+    "camera": "低角度微斜广角，将前景竹筛细节与后院泥墙檐角尽收画中，宽画幅",
+    "mood": "宁静、细腻、充满自然小确幸",
     "sceneTags": [
       "courtyard",
       "bamboo_tray",
@@ -29,27 +29,39 @@
       "sunset",
       "medium_shot"
     ],
-    "promptProse": "Framed in a quiet three-quarter medium shot beside the herb drying racks of the apothecary courtyard at dusk, Maomao pauses with both hands holding an empty woven bamboo sieve completely still, watching a tiny ladybug perched on its rim with gentle curiosity. Soft reflected late-afternoon gold warms the courtyard wood and her face.",
+    "promptProse": "She crouches quietly beside the low wooden drying rack in the sunlit back courtyard, pausing her hands near her knees while looking down at a tiny ladybug crawling along the woven bamboo rim. Wide shallow bamboo trays filled with drying camellia petals, sliced roots, and pale blossoms stretch across the wooden sawhorses. Fallen dried leaves, a small woven basket, and a porcelain water jug sit carelessly along the mossy flagstone path. On the left, rough earthen walls and stacked terracotta jars rest beneath tilted clay roof tiles; on the right, wild garden greenery glows gold against the fading evening sky. Low amber sunlight casts long soft shadows as warm breeze rustles the leaves in a low-angle candid wide shot with intimate depth of field.",
     "promptTokens": [
-      "courtyard",
-      "herb drying rack",
-      "standing",
-      "holding bamboo sieve",
-      "both hands",
-      "ladybug",
+      "crouching on flagstones",
       "looking down",
-      "curious gentle expression",
-      "evening",
-      "late afternoon sunlight",
-      "warm golden light",
-      "soft shadows",
-      "wooden rack",
-      "medium shot",
+      "bamboo drying rack",
+      "woven bamboo tray",
+      "tiny ladybug",
+      "dried petals",
+      "sliced herbal roots",
+      "wooden sawhorses",
+      "fallen leaves",
+      "woven basket",
+      "porcelain water jug",
+      "mossy courtyard",
+      "earthen wall",
+      "terracotta jars",
+      "clay roof tiles",
+      "garden greenery",
+      "evening sunlight",
+      "amber glow",
+      "long soft shadows",
+      "rustling leaves",
+      "rustic texture",
+      "ancient courtyard",
+      "peaceful atmosphere",
+      "low-angle view",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "warm tones"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,6 +69,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In a three-quarter medium shot in the apothecary courtyard, she stands holding an empty bamboo sieve still with both hands, watching a ladybug on its rim in soft late-afternoon golden light."
+    "animaCaption": "She crouches beside the low wooden drying rack, pausing her hands while looking down at a tiny ladybug on the bamboo tray rim. Shallow woven trays hold drying petals, sliced roots, and pale blossoms across the sawhorses. Fallen leaves, a small basket, and a water jug scatter on the mossy flagstones. Earthen walls and terracotta jars line the left, while sunlit greenery borders the right yard. Golden evening light stretches soft shadows across gently moving leaves in a low-angle candid wide shot with depth of field.",
+    "mossCharacterBox": [
+      0.2,
+      0.36,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "bamboo tray filled with drying flower petals",
+        "bbox": [
+          0.5,
+          0.08,
+          0.78,
+          0.34
+        ]
+      },
+      {
+        "caption": "stacked terracotta jars beside earthen wall",
+        "bbox": [
+          0.34,
+          0.72,
+          0.76,
+          0.94
+        ]
+      },
+      {
+        "caption": "porcelain water jug resting on mossy stone",
+        "bbox": [
+          0.74,
+          0.66,
+          0.92,
+          0.84
+        ]
+      }
+    ]
   }
 }

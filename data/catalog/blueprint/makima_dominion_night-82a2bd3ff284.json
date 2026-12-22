@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "makima_dominion_night",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 414,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:28:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "makima_dominion_night",
-    "title": "玛奇玛 · 暴雨神社的支配者",
+    "title": "玛奇玛 · 暴雨神社的石阶俯瞰",
     "category": "现代都市",
     "characterId": "makima",
-    "description": "暴雨倾盆的神社鸟居长阶之上，玛奇玛撑着一把黑伞静静伫立在漫天雨幕中。她优雅地摘下黑色皮手套，身后缠绕着令人窒息的无形支配气场——「无论恶魔还是人类，在绝对的支配面前皆一视同仁。跪伏在我的脚下吧，这是你唯一的归宿。」",
+    "description": "黄昏暴雨席卷暗沉天空，少女在神社湿滑石阶的石栏旁微微倾斜黑伞，单手扶栏俯瞰雨幕笼罩的参道与朱红鸟居长阶。",
     "location": "暴雨中的神社鸟居长阶",
-    "action": "撑着黑伞站在暴雨中的神社长阶上，俯视前方",
+    "action": "在暴雨神社石栏旁微微倾伞俯瞰雨幕长阶",
     "timeOfDay": "黄昏",
-    "lighting": "暴雨中的阴晦天光与湿润反光",
-    "camera": "full-body shot, low angle",
-    "mood": "冰冷威严与危险魅惑",
+    "lighting": "铅灰暴雨雷云透下冷青微光，两侧石灯笼微弱暖焰在雨水中颤动",
+    "camera": "微俯斜侧宽景抓拍，将雨帘与纵深鸟居石阶拉出压迫美感，横图构图",
+    "mood": "冷静、威压、暴雨沉寂",
     "sceneTags": [
       "torii_gate",
       "rain",
@@ -27,32 +27,80 @@
       "red_braid",
       "suit"
     ],
-    "promptProse": "Captured from an imposing low full-body angle looking up the rain-drenched stone steps of a shrine beneath a dark storm sky at dusk, Makima stands completely unruffled beneath a black umbrella, gazing coldly down at the viewer with quiet, absolute authority. Gloomy storm light glints across the slick wet steps and torrential rain.",
+    "promptProse": "Leaning calmly against the rain-slicked granite balustrade beside the upper shrine landing, she tilts a wide black umbrella slightly backward over her shoulder while looking down across the storm-washed stone steps. Streaming rain curtains dripping off the umbrella spokes, a wet stone fox statue plinth, and moss-rimmed water puddles occupy the immediate foreground. Soggy cedar needles piled along the stair gutters, chipped lichen across weathered risers, and faint mud tracks clinging near her feet add heavy storm realism. Towering dark cedar trunks and flickering amber stone lanterns recede down the left slope, while a long corridor of glistening vermilion torii gates plunges into mist-choked storm dusk on the right. Cold slate stormlight presses heavily against tiny warm lantern flames, wind-driven rain streaks cut diagonally through rising mist, captured from a slightly elevated three-quarter candid wide angle with atmospheric depth of field.",
     "promptTokens": [
-      "shrine stone steps",
-      "vermilion torii gate",
-      "pouring rain",
-      "heavy storm",
-      "standing",
-      "holding black umbrella",
+      "1girl",
+      "solo",
+      "leaning",
       "looking down",
-      "looking at viewer",
-      "calm cold commanding gaze",
-      "wet stone steps",
-      "dusk",
-      "gloomy overcast storm light",
-      "wet reflections",
-      "from below",
-      "low angle",
-      "full body",
-      "depth of field"
+      "calm expression",
+      "black umbrella",
+      "heavy rain",
+      "stone balustrade",
+      "shrine steps",
+      "vermilion torii",
+      "stone lantern",
+      "fox statue",
+      "cedar trees",
+      "cedar needles",
+      "mossy stone",
+      "puddles",
+      "rain streaks",
+      "mist",
+      "dark clouds",
+      "storm dusk",
+      "cool blue stormlight",
+      "warm lantern glow",
+      "warm and cool contrast",
+      "tense atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "work_suit",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "From an imposing low full-body angle on rain-drenched shrine steps, she stands beneath a black umbrella gazing coldly down through pouring dusk rain as wet granite reflects gloomy storm light."
+    "animaCaption": "Leaning calmly on a rain-soaked shrine balustrade, she tilts a black umbrella over her shoulder and looks down along the flooded stone steps. Rain sheets pour off the spokes near a wet stone statue base and mossy puddles. Clumped cedar needles, damp stair lichen, and faint mud near her feet ground the heavy downpour. Dark cedars and dim stone lanterns line the left slope, while glossy vermilion torii gates descend into mist on the right. Cold blue stormlight crushes warm lantern flames through slanting rain streaks, framed in an elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.85,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide black umbrella streaming with heavy diagonal rain curtains",
+        "bbox": [
+          0.06,
+          0.24,
+          0.34,
+          0.68
+        ]
+      },
+      {
+        "caption": "flickering stone lantern tucked beside wet dark cedar trunks",
+        "bbox": [
+          0.28,
+          0.04,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "long row of glistening vermilion torii gates descending into rain mist",
+        "bbox": [
+          0.18,
+          0.68,
+          0.84,
+          0.98
+        ]
+      }
+    ]
   }
 }

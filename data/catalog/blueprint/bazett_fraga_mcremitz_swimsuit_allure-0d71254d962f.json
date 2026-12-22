@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3494,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_swimsuit_allure",
     "characterId": "bazett_fraga_mcremitz",
@@ -14,7 +14,7 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "crimson_band_athletic_swimsuit",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -24,14 +24,14 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "title": "巴泽特 · 晨跑终点处的海岸伸展拉筋",
-    "action": "单脚踩在防波石上进行压腿侧身拉伸，双臂高举舒展紧实身形，海风将湿透的短发紧贴额际",
-    "location": "外海防波石堤与空旷水泥堤道交界处",
+    "title": "巴泽特 · 晨跑终点处的海岸拉伸",
+    "action": "坐在粗糙的防波石堤边缘，单脚轻抵石面伸展肩背，视线望向海平线晨光",
+    "location": "外海防波石堤与水泥堤道交界处",
     "timeOfDay": "清晨",
-    "lighting": "初升红日的侧光照亮凌厉挺拔的肌肉线条，空气中弥漫着清新的海雾与晨光红晕",
-    "camera": "three-quarter view, full body",
-    "mood": "严谨自律、充满爆发力与卸除西装后的率真自然",
-    "description": "晨跑十公里的终点是海浪不断击打的防波堤。巴泽特踏上海堤石阶，双手向后拉伸舒展肩背肌群，微喘的呼吸在海风里迅速平复。看到走来的你，她爽快地立正点头，眼眸里充满晨起后的神采——「早上好！晨跑的配速比平时快了三分钟，这里的海风阻力正适合体能锻炼。走吧，早餐前还可以再做两百次击水挥拳练习！」",
+    "lighting": "低角度破晓日光铺满海面，在湿润混凝土与海浪泡沫上折射出柔和金边",
+    "camera": "略高侧向广角构图，舒展海堤线条与广阔天际",
+    "mood": "清爽、松弛、晨间静谧",
+    "description": "清晨的海风带着微咸水汽，她坐在水泥防波堤边缘屈膝伸展双臂，目光平静地望向泛着银光的远海。",
     "sceneTags": [
       "breakwater",
       "morning_mist",
@@ -43,25 +43,72 @@
       "sunrise_rays"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short purple hair",
-      "black athletic swimsuit",
-      "red bands",
-      "wristbands",
-      "standing",
-      "hand on hip",
-      "stretching arm",
-      "breakwater stones",
+      "perching on seawall",
+      "stretching",
+      "looking away",
+      "coastal breakwater",
+      "concrete pier",
+      "basalt tetrapods",
+      "mooring rope",
+      "sea spray",
+      "aluminum flask",
+      "folded linen cloth",
+      "wet pebbles",
       "ocean waves",
-      "early morning light",
-      "toned physique",
-      "confident smile",
+      "morning horizon",
+      "coastal headlands",
+      "pale blue sea",
+      "dawn sunlight",
+      "silver reflections",
+      "golden rim light",
+      "sea mist",
+      "crisp breeze",
+      "weathered cement",
+      "ocean foam",
+      "calm energy",
+      "slightly elevated angle",
       "three-quarter view",
-      "full body"
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Bazett Fraga McRemitz stretches her athletic physique against the sea breeze on a concrete breakwater at dawn, wearing her black-and-crimson sport swimsuit with quiet, disciplined strength.",
-    "animaCaption": "Standing on the sunlit stone breakwater in her athletic swimsuit, Bazett rests one hand firmly on her hip while lifting her other arm overhead in a clean shoulder stretch.",
-    "compositionIntent": "single"
+    "promptProse": "She perches on the dry edge of a weathered concrete seawall, bracing one hand beside her hip while leaning into a gentle side stretch and looking out across the glittering morning horizon. Wet basalt tetrapods, a coiled mooring rope, and splashes of white sea spray dominate the foreground. Nearby rest a brushed aluminum flask, a folded linen cloth, and damp pebbles scattered across cracked cement. Rolling pale-blue surf stretches across the left expanse, the straight breakwater pier leads to the right, and low coastal headlands dissolve into silver mist behind. Low dawn sunlight sparks silver reflections off churning water as sea breeze lifts fine mist, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She sits perched on the dry edge of a weathered concrete seawall, looking out across the sparkling morning horizon. Wet basalt tetrapods, coiled rope, and foaming sea spray anchor the foreground. Small items include a brushed aluminum flask, folded linen cloth, and scattered wet pebbles. Pale blue surf spreads left, the straight breakwater pier runs right, and misty coastal headlands sit afar. Golden dawn light glints brightly on rippling waves as sea wind sweeps fine spray, in a slightly elevated three-quarter candid wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.84,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered basalt tetrapods washed by foaming sea spray",
+        "bbox": [
+          0.46,
+          0.62,
+          0.9,
+          0.96
+        ]
+      },
+      {
+        "caption": "aluminum water flask and folded linen cloth on concrete ledge",
+        "bbox": [
+          0.64,
+          0.08,
+          0.88,
+          0.26
+        ]
+      },
+      {
+        "caption": "coiled thick mooring rope beside cracked seawall edge",
+        "bbox": [
+          0.58,
+          0.54,
+          0.8,
+          0.72
+        ]
+      }
+    ]
   }
 }

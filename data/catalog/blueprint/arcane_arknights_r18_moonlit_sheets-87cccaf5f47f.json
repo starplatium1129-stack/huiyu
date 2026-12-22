@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "arcane_arknights_r18_moonlit_sheets",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19102,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "arcane_arknights_r18_moonlit_sheets",
     "characterId": "arcane_arknights",
-    "title": "诀 · 月影素床卸甲相拥",
+    "title": "诀 · 月影素床的静谧凝思",
     "category": "成人",
-    "action": "半卧月光素白床榻轻抬下颌呼吸微促",
-    "location": "月夜私密卧房床榻",
+    "action": "半卧于素白床榻轻倚雕花靠背，指尖轻搭薄被，目光越过床帷望向窗外月影",
+    "location": "月夜清辉洒入的中式私密卧房床榻",
     "timeOfDay": "深夜",
-    "lighting": "清冷银白月光透过纱帘勾勒肌肤与发丝",
-    "camera": "cowboy shot",
-    "mood": "脆弱动情",
+    "lighting": "清冷银白月光倾泻床前，内室角落微弱琉璃灯盏映出淡淡暖晕",
+    "camera": "略低视角的斜侧广角构图，层叠纱帐与窗格形成东方留白",
+    "mood": "清冷、克制、幽微而深邃的月夜氛围",
     "adult": true,
     "sampleRating": "R18",
-    "description": "月色顺着薄纱窗帘铺在素白床单上，将她灰白渐青的长发与头侧羽翼映出柔和银边。彻底卸下防备与衣物的李织烟半倚枕间，冷白肌肤在夜色里微微泛红，胸口随着略微急促的呼吸轻伏。向来习惯独自硬撑的应龙队长伸出手，轻声让你留在这个只属于两人的夜晚。",
+    "description": "月光穿透雕花木格窗洒落素白床榻，她半卧在微凉的枕席间微抬下颌，视线安静地望向窗外云影与庭院竹影。",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [],
     "sceneTags": [
       "bedroom",
@@ -32,28 +32,75 @@
       "sensual"
     ],
     "promptTokens": [
-      "adult",
-      "r18",
-      "cowboy shot",
-      "bedroom",
-      "lying on bed",
-      "partially covered by white sheet",
-      "bare breasts",
-      "blush",
-      "parted lips",
-      "heavy breathing",
-      "looking at viewer",
-      "soft moonlight",
-      "white silk sheets",
-      "intimate"
+      "half-reclined",
+      "looking out window",
+      "off-camera gaze",
+      "platform bed",
+      "wooden bolsters",
+      "white linen sheets",
+      "folded blanket",
+      "celadon incense holder",
+      "porcelain lid",
+      "bamboo leaf",
+      "paper taper",
+      "lacquer tray",
+      "gauze curtains",
+      "lattice window",
+      "geometric shadows",
+      "bamboo courtyard",
+      "silvery moonlight",
+      "amber night lamp",
+      "lighting contrast",
+      "curling smoke",
+      "slightly low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "ancient chamber",
+      "serene night"
     ],
     "negativeTokens": [],
-    "promptProse": "Resting back against pale silk pillows bathed in cool silver moonlight, Arcane lies unadorned with a white sheet loosely draped across her lower hips, flushed cheeks and parted lips betraying rare vulnerability as she looks at the viewer.",
-    "animaCaption": "She rests naked among moonlit white sheets with a soft flush across her skin, gazing warmly up at the viewer with parted lips.",
+    "promptProse": "She reclines half-upright against carved wooden bolsters on the moonlit platform bed, lifting her chin slightly while gazing away toward silver clouds framed by the lattice window. Crisp white linen sheets pool smoothly beside a folded silk-textured blanket and a small celadon incense holder on the low side table. A porcelain tea lid, a stray dry bamboo leaf, and a coiled paper taper rest quietly near the lacquer tray edge. On the left, translucent gauze bed curtains hang in still folds, while on the right intricate wooden window screens cast geometric shadows toward a bamboo courtyard background. Cool silvery moonlight contrasts sharply with a faint amber night lamp as delicate smoke curls upward, photographed from a slightly low three-quarter wide view.",
+    "animaCaption": "She reclines half-upright against wooden bolsters on the moonlit bed, gazing toward clouds beyond the lattice window. White linen sheets pool beside a folded blanket and a celadon incense holder on the side table. A porcelain lid, a dry bamboo leaf, and a coiled paper taper rest on the lacquer tray edge. Gauze bed curtains hang on the left, while wooden screens cast shadows toward a bamboo courtyard in the right background. Silvery moonlight contrasts with a faint amber lamp as smoke curls in a slightly low three-quarter wide shot.",
     "nsfwTokens": [
       "nude",
       "nipples"
     ],
-    "nsfwProse": "Her bare upper body and collarbones catch the soft silver moonlight above the loosely draped white sheet."
+    "nsfwProse": "Her bare upper body and collarbones catch the soft silver moonlight above the loosely draped white sheet.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.85,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "celadon incense holder and lacquer tray",
+        "bbox": [
+          0.54,
+          0.68,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "translucent gauze bed curtains on left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.88,
+          0.2
+        ]
+      },
+      {
+        "caption": "lattice window casting moonlight onto courtyard",
+        "bbox": [
+          0.08,
+          0.66,
+          0.48,
+          0.98
+        ]
+      }
+    ]
   }
 }

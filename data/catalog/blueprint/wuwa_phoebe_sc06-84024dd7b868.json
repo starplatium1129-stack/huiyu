@@ -1,54 +1,62 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phoebe_sc06",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3306,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "立于灯塔石栏边手提黄铜风灯，微风拂动斗篷",
+    "action": "侧身倚靠古石灯塔观景石栏，低头小心拨开黄铜风灯灯门调整灯芯",
     "adult": false,
-    "animaCaption": "Standing on the stone balcony of a coastal lighthouse at dusk, she holds a glowing brass lantern in her midnight-blue velvet cloak as evening breezes stir her blonde hair.",
-    "camera": "中景，平视，海天晚霞背景",
+    "animaCaption": "Leaning sideways against a weathered stone lighthouse parapet at twilight, she looks down gently while adjusting the glowing wick inside an open brass storm lantern on the ledge. A matchbox, a folded sea chart weighted by a pebble, and a wicker basket rest beside the lantern above stone flagstones dotted with a seagull feather. Deep blue evening waves and a fading coral sunset horizon stretch to the left while the curved stone lighthouse tower rises on the right. Warm amber lantern light illuminates her hands against the cool blue maritime dusk, shot from a slightly elevated three-quarter candid wide angle.",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "索拉里斯日常",
     "characterId": "phoebe_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "落日沉入海平线的古老石砌灯塔观景台上，菲比披着深蓝天鹅绒金扣连帽斗篷，双手提着暖光黄铜风灯望向归航船影。",
+    "description": "黄昏暮色渐渐笼罩拉古那外海的古石灯塔观景台，菲比侧身倚靠在厚重海风石栏旁，微低头小心拨开黄铜风灯的玻璃灯门调整暖黄灯芯，海风轻拂发丝。石栏宽台上放着一小盒长柄木火柴、折起的航海海图与一只编织提篮，脚边风化石砖散落着几枚干海草与白色海鸥羽毛，左侧无垠暮色海面上翻涌着深蓝海浪与落日残霞，右侧则是厚重白石灯塔塔身与旋转玻璃灯室。",
     "id": "wuwa_phoebe_sc06",
-    "lighting": "暮色晚霞紫橙渐变与风灯暖光",
-    "location": "拉古那外海古石灯塔观景台",
+    "lighting": "黄铜风灯暖金近光与冷蓝暮色海风天光强烈对比",
+    "location": "拉古那外海古石灯塔暮色观景台石栏边",
     "mature": false,
-    "mood": "温暖守望",
+    "mood": "温柔守望的暮色海风灯塔氛围",
     "negativeTokens": [
       "noon"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "lighthouse_velvet_cloak",
-    "promptProse": "High on the stone gallery of a seaside lighthouse as twilight deepens over the waves, Phoebe wraps herself in a midnight-blue velvet cloak fastened with a gold sun clasp, holding a warm brass lantern.",
+    "promptProse": "She leans sideways against the wide weathered stone parapet of the seaside lighthouse gallery at twilight, looking down gently as she opens the glass door of a warm brass storm lantern resting on the ledge to trim its glowing wick. Beside the lantern on the salt-worn masonry sit a small cardboard box of long wooden matches, a folded coastal chart weighted with a smooth pebble, and a woven wicker basket. A stray white seagull feather and dried wisps of coastal grass rest on the stone flagstones near her feet. Deep indigo twilight waves and a fading coral band along the horizon stretch wide to the left, while the curved whitewashed stone tower and faceted glass lamp room rise behind her on the right. Warm golden flamelight bathes her hands and contrasts richly with the cool dusk sea breeze; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "long hair",
-      "blue cloak",
-      "hooded cloak",
-      "gold clasp",
-      "white blouse",
-      "pleated skirt",
-      "standing",
-      "holding brass lantern",
-      "gentle smile",
-      "looking at viewer",
-      "lighthouse balcony",
-      "stone railing",
+      "leaning on parapet",
+      "looking down",
+      "adjusting lantern",
+      "brass lantern",
+      "warm flame",
+      "matchbox",
+      "folded map",
+      "wicker basket",
+      "stone parapet",
+      "seagull feather",
+      "windblown hair",
+      "lighthouse",
       "ocean",
+      "waves",
+      "horizon",
+      "outdoors",
       "twilight",
-      "sunset glow",
-      "wind",
-      "medium shot"
+      "dusk",
+      "coral sky",
+      "warm and cool contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -62,6 +70,41 @@
       "medium shot"
     ],
     "timeOfDay": "黄昏",
-    "title": "菲比 · 暮色灯塔观景台手提黄铜风灯"
+    "title": "菲比 · 暮色灯塔石栏点燃黄铜风灯",
+    "mossCharacterBox": [
+      0.08,
+      0.46,
+      0.97,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Glowing brass storm lantern with open glass door beside a cardboard matchbox and folded sea chart on stone.",
+        "bbox": [
+          0.48,
+          0.14,
+          0.88,
+          0.48
+        ]
+      },
+      {
+        "caption": "Woven wicker basket resting against the weathered stone lighthouse wall on the lower right.",
+        "bbox": [
+          0.68,
+          0.72,
+          0.98,
+          0.98
+        ]
+      },
+      {
+        "caption": "Deep indigo twilight ocean waves beneath a fading coral horizon stretching across the left.",
+        "bbox": [
+          0.08,
+          0.02,
+          0.56,
+          0.38
+        ]
+      }
+    ]
   }
 }

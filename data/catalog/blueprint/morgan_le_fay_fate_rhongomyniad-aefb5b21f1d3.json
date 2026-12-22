@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "morgan_le_fay_fate_rhongomyniad",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 190,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "negativeTokens": [
       "readable inscription"
@@ -13,13 +13,13 @@
     "title": "摩根 · 圣枪誓约",
     "category": "哥特暗黑",
     "characterId": "morgan_le_fay_fate",
-    "description": "冬宫的高台上，摩根单手拄着圣枪伦戈米尼亚德，长裙被晚风拂动，冰蓝瞳仁映着天边的最后一缕光——「圣枪之下，我将以这片土地为誓，守护到底。」",
-    "location": "冬宫高台",
-    "action": "站在冬宫高台上，一手稳住竖立的圣枪，另一手垂在裙侧，望向余晖",
+    "description": "黄昏时的冬宫高台寒风凛冽，冰晶石柱折射深蓝紫暮色，她端坐于石质王座扶手沿，一手轻扶竖立的辉光圣枪，目光冷冽投向天际余晖。",
+    "location": "黄昏寒风拂过的冬宫高台石阶上",
+    "action": "冷峻侧坐在冬宫高台的冰冷石座边缘，一手稳扶斜靠石阶的辉光圣枪，另一手轻搭石沿，目光淡漠投向远方黄昏云海",
     "timeOfDay": "黄昏",
-    "lighting": "金色余晖",
-    "camera": "full-body shot, upright lance and palace platform visible",
-    "mood": "肃穆决然",
+    "lighting": "冷蓝银灰暮光与远处暗金残霞激烈对撞，圣枪散发清冽白蓝辉光",
+    "camera": "略低机位广角仰拍，高耸冰晶石柱与辽阔天幕彰显威严气场",
+    "mood": "冷酷、威严、孤高绝伦的冬之女王气韵",
     "sceneTags": [
       "palace_terrace",
       "standing",
@@ -32,22 +32,75 @@
       "sunset_light",
       "full_body"
     ],
-    "promptProse": "Morgan steadies the upright Rhongomyniad with one hand, the other beside her skirt, watching beyond the battlements. Sunset catches the lance and windblown hem.",
+    "promptProse": "She perches regally on the carved granite plinth of the winter palace balcony, resting one hand steadily against the tall luminous spear leaning beside her shoulder while looking away toward the cold dusk horizon. Frosted iron braziers glow faintly with pale blue embers beside drifted snow corners and etched stone balustrades. Crumbled frost crystals, wind-swept ice shards, and delicate rime patterns cover the weathered marble terrace. On the left, towering gothic ice spires rise sharply against dark slate storm clouds; on the right, vast snow-dusted courtyards fall away toward fading amber twilight across distant frozen peaks. Piercing wintry twilight meets gleaming silver-blue spear light as snow flurries streak diagonally across the frame in a low-angle candid wide shot with dramatic depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "Rhongomyniad",
-      "standing",
-      "terrace",
-      "battlements",
-      "sunset",
-      "holding lance",
+      "perching on stone plinth",
+      "holding luminous spear",
       "looking away",
-      "wind"
+      "winter palace balcony",
+      "carved granite",
+      "iron braziers",
+      "blue embers",
+      "drifted snow",
+      "etched stone balustrade",
+      "frost crystals",
+      "ice shards",
+      "rime patterns",
+      "weathered marble",
+      "gothic ice spires",
+      "slate storm clouds",
+      "snowy courtyards",
+      "frozen peaks",
+      "amber twilight",
+      "silver-blue glow",
+      "dramatic contrast",
+      "blowing snow flurries",
+      "cold atmosphere",
+      "regal grandeur",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "dramatic depth of field",
+      "cinematic composition"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "winter_queen",
     "coverageTags": [],
-    "animaCaption": "One hand steadies the upright lance while the other rests beside her skirt."
+    "animaCaption": "She perches on the carved granite plinth of the winter palace balcony, steadying a tall luminous spear while looking away toward the dusk horizon. Frosted iron braziers glow softly with blue embers beside drifted snow. Ice shards and rime cover the marble terrace. Gothic spires rise against dark clouds on the left, while snowy courtyards drop toward amber twilight on the right. Wintry dusk clashes with silver-blue light amid blowing snow in a low-angle candid wide shot with depth of field.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall luminous spear leaning beside carved stone plinth",
+        "bbox": [
+          0.08,
+          0.24,
+          0.88,
+          0.36
+        ]
+      },
+      {
+        "caption": "frosted iron brazier glowing with pale blue embers",
+        "bbox": [
+          0.54,
+          0.08,
+          0.86,
+          0.26
+        ]
+      },
+      {
+        "caption": "towering gothic ice spires piercing storm clouds",
+        "bbox": [
+          0.06,
+          0.68,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

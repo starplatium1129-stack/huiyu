@@ -1,51 +1,96 @@
 {
   "kind": "blueprint",
   "id": "miku_vip_dressing_couch_seduction",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2217,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "miku_vip_dressing_couch_seduction",
     "characterId": "izayoi_miku",
     "outfitId": "casual_diva_off_shoulder_knit",
-    "title": "诱宵美九 · 后台休息室的露肩紫裙",
+    "title": "后台休息室的丝绒长榻",
     "category": "私密温存",
-    "description": "演唱会落幕后的专属贵宾休息室，灯光调成了梦幻的深紫与暖金交织色调。美九侧卧在奢华的天鹅绒长椅上，身上换下了华丽的灵装，穿着一袭轻柔随性的淡紫色露肩针织衫。银紫色的长马尾垂落在光洁如脂的裸肩上，她修长美指轻轻卷着发尾，紫眸流转着摄人心魄的歌姬魅力，含情脉脉地凝视着你。",
-    "recommendedSize": "832x1216",
-    "location": "private locked VIP dressing suite with plush velvet couch",
-    "action": "银紫色的长马尾垂落在光洁如脂的裸肩上，她修长美指轻轻卷着发尾，紫眸流转着摄人心魄的歌姬魅力",
+    "description": "私人 VIP 后台休息室内灯光柔和，她斜倚在深紫丝绒长榻上，指尖轻绕发梢，视线含笑望向梳妆镜前排列整齐的暖光灯泡。",
+    "recommendedSize": "1536x960",
+    "location": "摆放丝绒长榻的私密 VIP 后台休息室",
+    "action": "斜倚在深紫丝绒长榻扶手旁，一手轻抚长发发梢，侧目望向亮着灯带的梳妆镜",
     "timeOfDay": "night",
-    "lighting": "dreamy ambient purple and gold backstage dressing room lights",
-    "camera": "cowboy_shot",
-    "mood": "浪漫温存",
-    "promptProse": "Reclining on a plush velvet sofa in her private backstage dressing room, Miku wears a soft lavender off-shoulder knit top. Her silver-purple ponytail spills over bare shoulders as she smiles with irresistible pop-star allure.",
+    "lighting": "梳妆镜环形暖灯泡映亮丝绒纹理与玻璃桌面，后景深紫帷幔沉入温润暗影",
+    "camera": "略低斜角广角构图，借花束前景与镜面反光拉出优雅华丽的后台空间层次",
+    "mood": "华美、从容、散发着演出间隙独处星光的柔和魅力",
+    "promptProse": "She reclines diagonally along a plush velvet chaise lounge, gently twirling a lock of hair between her fingers while glancing sideways toward the glowing vanity mirror bulbs. A sleek glass coffee table sits in the midground holding a crystal water pitcher, a silver microphone on a velvet pad, and a bouquet of purple orchids wrapped in kraft paper. Scattered cosmetic brushes, a closed velvet jewelry case, and a backstage laminate pass rest neatly along the vanity counter edge. To the left a tall arched mirror framed by warm globe bulbs reflects soft highlights, on the right heavy draped acoustic curtains hush the room, and matte charcoal wall panels fill the background. Warm amber vanity lights contrast with cool plum sofa shadows as subtle sparkle catches the crystal pitcher, captured in a low-angle three-quarter wide shot with velvety depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "silver hair",
-      "long hair",
-      "side ponytail",
-      "off-shoulder sweater",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "reclining",
-      "couch",
-      "dressing room",
-      "backstage",
-      "dim lighting",
-      "purple lighting",
-      "alluring smile",
-      "looking at viewer",
-      "cowboy shot"
+      "reclining on chaise",
+      "looking to the side",
+      "off-camera gaze",
+      "velvet chaise lounge",
+      "glass coffee table",
+      "crystal water pitcher",
+      "silver microphone",
+      "purple orchids",
+      "bouquet wrap",
+      "vanity mirror",
+      "globe bulbs",
+      "cosmetic brushes",
+      "velvet jewelry case",
+      "backstage pass",
+      "acoustic curtains",
+      "charcoal wall panels",
+      "soft cushions",
+      "warm amber light",
+      "plum shadows",
+      "subtle lens bokeh",
+      "VIP dressing suite",
+      "luxury backstage",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "cinematic glamour",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Miku reclining on a dressing room couch in an off-shoulder lavender top, smiling enchantingly.",
+    "animaCaption": "She reclines along a plush velvet chaise lounge, lightly curling her hair near her fingers while looking sideways at the glowing vanity mirror. A glass coffee table displays a crystal water pitcher, a silver microphone on a pad, and a bouquet of purple orchids. Cosmetic brushes, a closed velvet case, and a backstage pass sit neatly along the vanity shelf edge. An illuminated arched mirror brightens the left wall, heavy acoustic curtains hang on the right, and charcoal panels span the background. Warm amber bulb light offsets rich plum shadows across the velvet textures, framed from a low-angle wide perspective.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall illuminated vanity mirror lined with glowing warm globe bulbs",
+        "bbox": [
+          0.08,
+          0.04,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "a glass table with a crystal pitcher, microphone, and orchid bouquet",
+        "bbox": [
+          0.56,
+          0.68,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "heavy draped acoustic curtains hanging along the right wall",
+        "bbox": [
+          0.08,
+          0.74,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

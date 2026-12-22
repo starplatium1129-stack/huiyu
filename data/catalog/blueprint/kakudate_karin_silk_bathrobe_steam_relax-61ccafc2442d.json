@@ -1,52 +1,98 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_silk_bathrobe_steam_relax",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2659,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kakudate_karin_silk_bathrobe_steam_relax",
     "characterId": "kakudate_karin",
     "outfitId": "navy_silk_bathrobe",
-    "title": "角楯花凛 · 浴后套房的深蓝真丝浴袍",
+    "title": "角楯花凛 · 雾气缭绕的套房休憩角落",
     "category": "私密温存",
-    "description": "高级套房热气蒸腾的更衣室外，刚沐浴完毕的花凛身披一袭深蓝真丝长浴袍靠坐在长椅上。深色系带松松系在腰间，若隐若现展现出如黑曜石般匀称健美的小麦色肌肤与深邃锁骨。湿漉的黑发搭在肩头，金色兽瞳中漾着难得的惬意与动情，少言寡语的王牌女仆在只有两人的空间里展露着极致的诱惑。",
-    "recommendedSize": "832x1216",
-    "location": "luxurious suite dressing lounge beside steamy bathroom",
-    "action": "湿漉的黑发搭在肩头，金色兽瞳中漾着难得的惬意与动情",
+    "description": "浴室旁微暖湿润的套房休息区，玻璃门后水雾未散，她坐在低矮的软包梳妆凳上微微后靠，目光安静落在手边温水杯上。",
+    "recommendedSize": "1536x960",
+    "location": "套房浴室旁的私密休憩角落与梳妆台前",
+    "action": "侧坐在软包梳妆凳上，一手放松搭在台面边缘，低头轻抿身旁温水玻璃杯里的水汽",
     "timeOfDay": "night",
-    "lighting": "warm amber downlighting reflecting off glossy silk and dewy skin",
-    "camera": "cowboy_shot",
-    "mood": "温存与宁静",
-    "promptProse": "Reclining on a lounge chair after a hot bath, Kakudate Karin wears a deep navy silk bathrobe tied loosely at the waist. Her dark skin glistens in warm lamplight as she gazes forward with calm, sultry golden eyes.",
+    "lighting": "浴室磨砂玻璃透出柔和白暖雾光，与休息区低矮台灯形成细腻的冷暖过渡",
+    "camera": "微俯三分之二侧角广角构图，轻雾虚化背景玻璃门框",
+    "mood": "松弛、温暖、静谧而富有呼吸感",
+    "promptProse": "She sits slightly angled on a padded low ottoman beside a stone vanity counter, resting one forearm casually along the marble edge while gazing down at the warm glass of water held in her other hand. Nearby sit a small ceramic diffuser releasing delicate mist, a folded cream linen cloth, and a dark glass carafe near her feet. Clutter includes a wooden wide-tooth comb, two amber skincare bottles with damp droplets, and a small brass dish holding a resting watch. To the left stands a frosted glass bathroom door softened by lingering steam, to the right a large frameless mirror reflects the warm recessed wall sconces, and a softly shadowed hallway retreats into the background. Diffused milky steam light balances warm vanity illumination as faint vapor curls upward, in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "dark skin",
-      "halo",
-      "bathrobe",
-      "robe",
-      "open collar",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "sitting",
-      "lounge",
-      "wet skin",
-      "wet hair",
-      "warm lighting",
-      "alluring",
-      "looking at viewer",
-      "cowboy shot"
+      "sitting sideways",
+      "resting forearm",
+      "looking down",
+      "holding water glass",
+      "averted gaze",
+      "padded ottoman",
+      "stone vanity",
+      "marble counter",
+      "ceramic diffuser",
+      "folded linen cloth",
+      "water carafe",
+      "wooden comb",
+      "amber glass bottles",
+      "brass dish",
+      "frosted glass door",
+      "lingering steam",
+      "frameless mirror",
+      "wall sconces",
+      "dim hallway",
+      "warm mist",
+      "soft diffused light",
+      "amber glow",
+      "vapor curling",
+      "night",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "relaxing mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Karin reclining in a dark silk bathrobe after a bath, her dark skin glistening softly.",
+    "animaCaption": "She sits sideways on a padded ottoman beside a stone vanity, resting one arm on the marble and looking down at a glass of water. A ceramic diffuser, a folded cream linen cloth, and a dark water carafe sit nearby. Everyday details include a wooden comb, amber glass bottles, and a small brass dish with a watch. A steamy frosted glass door anchors the left, a wide mirror reflects warm sconces on the right, and a dim hallway recedes behind her. Soft misty light meets warm vanity glow as faint steam drifts upward, framed in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a frosted glass bathroom door softened by lingering white steam",
+        "bbox": [
+          0.06,
+          0.03,
+          0.88,
+          0.24
+        ]
+      },
+      {
+        "caption": "a stone vanity counter with amber glass bottles and a ceramic diffuser",
+        "bbox": [
+          0.38,
+          0.72,
+          0.86,
+          0.97
+        ]
+      },
+      {
+        "caption": "a dark glass water carafe and neatly folded cream linen cloth on a low stool",
+        "bbox": [
+          0.68,
+          0.06,
+          0.94,
+          0.26
+        ]
+      }
+    ]
   }
 }

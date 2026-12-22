@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "cinderella_mirror_hall_glass_slippers_refinement",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1812,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "cinderella_mirror_hall_glass_slippers_refinement",
-    "title": "灰姑娘 · 水晶镜廊中的玻璃鞋高洁回眸",
+    "title": "灰姑娘 · 镜廊晶刃映辉",
     "category": "核心标志",
     "characterId": "cinderella_nikke",
     "outfitId": "glass_slippers_combat_form",
     "adult": false,
-    "description": "地表极夜之下一座由纯净寒冰与透明结晶构筑的镜面回廊里，无数镜面折射出冷冽璀璨的月影。灰姑娘身穿珍珠白与冷银交织的战斗礼服，及腰的银白长波浪卷发如瀑布般在空中轻盈飘动。她身旁环绕悬浮着晶莹剔透、散发着幽蓝光辉的高科技玻璃鞋兵装。灰姑娘微微侧身回眸，红宝石般的清澈双眸流露出与生俱来的高傲与专注，镜中的千万倒影无一不在映衬她对绝对之美的执念与决心。",
-    "location": "冰晶与镜面构成的极夜遗迹长廊",
-    "action": "侧身站立回眸，玻璃鞋兵装如水晶飞刃在身侧悬浮泛光，银发飘逸",
+    "description": "无垠冰晶与镜面交织的极夜遗迹长廊中，灰姑娘优雅斜坐于悬空冰晶棱台上，轻抚身侧悬浮的折射晶刃，侧眸凝视镜中倒影。",
+    "location": "极夜中由冰晶与镜面构成的无限遗迹长廊",
+    "action": "斜坐于冰晶镜面棱台，指尖轻触悬浮水晶飞刃，侧眸凝视无限镜廊折射",
     "timeOfDay": "极夜",
-    "lighting": "柔和中性主光照亮人物面部，冷蓝月光与晶体光保留在背景",
-    "camera": "cinematic medium-full tracking shot, capturing her floating weapons and infinite mirror reflections",
-    "mood": "高洁冷冽",
-    "recommendedSize": "1152x1536",
+    "lighting": "深邃极夜幽蓝辉光与悬浮棱镜折射出的冷银彩斑交错",
+    "camera": "略低三四分广角构图，利用对称镜面反射拉出无限纵深，横图构图",
+    "mood": "圣洁、冷艳、孤高",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic",
       "action",
@@ -46,24 +46,36 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "hall of mirrors",
-      "crystal reflections",
-      "frost crystals",
-      "standing",
-      "looking back",
-      "looking at viewer",
-      "composed proud gaze",
-      "floating glass slippers",
-      "floating crystal weapons",
-      "night",
-      "soft neutral key light",
-      "natural skin tone",
-      "cool blue background",
-      "cowboy shot",
+      "sitting",
+      "perching",
+      "looking to the side",
+      "touching floating crystal",
+      "floating weapon pods",
+      "mirror hall",
+      "infinite reflections",
+      "crystal prism",
+      "ice buttresses",
+      "dark mirror floor",
+      "glass shards",
+      "silver petals",
+      "frost cracks",
+      "prism dust",
+      "condensation mist",
+      "mirror arches",
+      "midnight sky",
+      "starlight",
+      "silver cyan light",
+      "iridescent motes",
+      "deep indigo shadows",
+      "high contrast",
+      "ethereal mood",
+      "low angle",
       "three-quarter view",
-      "depth of field"
+      "wide shot",
+      "depth of field",
+      "sci-fi fantasy"
     ],
-    "promptProse": "Standing in a transcendent hall of infinite crystalline mirrors beneath the midnight sky, Cinderella gazes back with piercing ruby-red eyes. Her cascading silver-white wavy hair floats on the crisp air around her corseted white-and-silver combat garb, while her iconic high-tech glass slipper armament hovers beside her in an ethereal sapphire glow.",
+    "promptProse": "Cinderella perches gracefully on a low crystalline prism ledge inside the endless mirrored corridor, brushing her fingertips against a hovering glass blade pod while looking sideways into the fractured reflections. Several faceted crystal shards float cleanly beside her shoulder, while frosted silver petals and delicate ice dust rest near her feet on the flawless dark mirror floor. Tiny hairline frost fractures trace the mirror seams, faint prism dust collects in recessed floor bevels, and condensation mists the lowest edge of the nearest glass pillar. Infinite echoing mirror arches stretch deep into indigo darkness to the left, while soaring translucent ice buttresses catch sharp starlight on the right. Luminous silver-cyan rim glow clashes with deep midnight shadows as faint iridescent motes drift across a low-angle three-quarter wide shot with crisp depth of field.",
     "negativeTokens": [
       "blue skin",
       "monochrome blue",
@@ -72,6 +84,41 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "allowRepeatedSubject": true,
-    "animaCaption": "She stands in the dry mirror hall among floating crystal weapons, looking back over her shoulder. A soft neutral-white spotlight lights her face and silver armor, while cool blue crystal reflections remain on the glass walls behind her."
+    "animaCaption": "Cinderella perches on a low crystal prism ledge inside the mirrored hall, touching a hovering glass pod while looking sideways into reflections. Faceted crystal shards float beside her above frosted silver petals near her feet. Hairline frost cracks trace mirror seams beside faint dust in floor bevels and misty pillar bases. Infinite mirror arches recede into dark indigo to the left, while ice buttresses catch starlight on the right. Silver-cyan rim light meets midnight shadows as iridescent motes drift in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "hovering crystalline glass blade pod radiating cold glow",
+        "bbox": [
+          0.28,
+          0.68,
+          0.68,
+          0.9
+        ]
+      },
+      {
+        "caption": "faceted ice prism shards drifting beside mirror pillar",
+        "bbox": [
+          0.22,
+          0.08,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "frosted silver petals scattered across dark mirror floor",
+        "bbox": [
+          0.76,
+          0.16,
+          0.96,
+          0.78
+        ]
+      }
+    ]
   }
 }

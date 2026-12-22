@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_r18_gem_bath",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 154,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "tohsaka_rin_r18_gem_bath",
-    "title": "远坂凛 · 宝石汤浴",
+    "title": "远坂凛 · 宝石汤浴的氤氲夜色",
     "category": "成人",
     "characterId": "tohsaka_rin",
-    "description": "热气缭绕的奢华大理石浴缸中，赤裸的凛将后背靠在浴缸边缘，修长的双腿抬出水面，指尖把玩着一颗折射着水光的红色宝石。她双颊滚烫地转过头——「偷看魔术师沐浴可是死罪哦！……不过，如果只是你的话，本小姐可以破例允许你进来帮我擦背。」",
-    "location": "远坂宅浴室",
-    "action": "泡在浴缸里把玩宝石",
+    "description": "古典洋馆石砌浴室内水汽缭绕，她倚在温热浴池边缘，低头端详掌心折射烛光的水晶宝石。",
+    "location": "古典洋馆典雅石砌浴室，深色瓷砖、铜制水龙头与浮着花瓣的温热浴缸",
+    "action": "倚靠在装满温热清水的古典浴缸内缘，指尖轻拈一枚透亮水晶宝石，视线垂向水面上闪烁的折射光斑",
     "timeOfDay": "夜晚",
-    "lighting": "warm candles and faint gem glow",
-    "camera": "side view, medium shot, horizontal framing",
-    "mood": "傲娇大小姐的松弛",
+    "lighting": "暖色蜡烛光穿透升腾水雾，与高窗透入的幽蓝夜色柔美交织",
+    "camera": "略高角度四分之三广角俯拍，自然浅景深",
+    "mood": "氤氲、松弛、奢雅、静谧",
     "sceneTags": [
       "mansion_bathroom",
       "clawfoot_tub",
@@ -25,22 +25,36 @@
       "night",
       "intimate"
     ],
-    "promptProse": "Rin reclines at the marble tub rim, turning a red jewel between her fingers and looking toward the viewer; candlelight and gem reflections ripple through steam.",
+    "promptProse": "She reclines back against the curved rim of a deep porcelain soaking tub filled with steaming warm water and drifting pale petals, looking down at a faceted crystal gemstone lifted delicately between her fingers. An antique brass floor tray beside the bath holds three flickering pillar candles, a folded linen cloth, and a frosted glass bottle of bath oil. A small ceramic dish of translucent polished pebbles, a wooden bath brush, and a half-melted beeswax taper sit cluttered near the tiled lip. Tall arched tiles framed by a hanging fern dominate the left wall, while a narrow frosted transom window glows deep indigo above carved cabinetry in the right background. Warm amber candlelight refracts through rising steam against cool blue night tones as ripples widen slowly in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "nude",
-      "ruby",
-      "bathtub",
-      "steam",
-      "candlelight",
       "reclining",
-      "holding gem",
-      "looking at viewer",
-      "water reflection",
-      "medium shot",
-      "from side"
+      "in bathtub",
+      "warm water",
+      "looking down",
+      "crystal gemstone",
+      "classical bathroom",
+      "porcelain soaking tub",
+      "floating petals",
+      "rising steam",
+      "brass tray",
+      "pillar candles",
+      "folded linen cloth",
+      "bath oil bottle",
+      "polished pebbles",
+      "wooden bath brush",
+      "ceramic tile",
+      "hanging fern",
+      "frosted window",
+      "carved cabinetry",
+      "warm candlelight",
+      "cool blue tones",
+      "water ripples",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -52,6 +66,41 @@
     "adultArtistHint": "@kousaki rui",
     "outfitId": "nsfw_nude",
     "sampleRating": "R15",
-    "animaCaption": "She turns the ruby between her fingers from the marble tub rim and looks toward the viewer."
+    "animaCaption": "She reclines against the rim of a porcelain tub filled with warm water and petals, looking down at a gemstone. A brass tray holds flickering pillar candles, a folded linen cloth, and a frosted glass bath oil bottle. A ceramic dish of smooth pebbles, a wooden brush, and a taper candle rest along the tiled lip. Arched tiles and a hanging fern occupy the left wall, while a frosted window glows above cabinets on the right. Warm candlelight cuts through rising steam and blue night glow as water ripples in a slightly elevated three-quarter view, candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.85,
+      0.74
+    ],
+    "mossObjects": [
+      {
+        "caption": "Brass tray with burning candles and bath oil bottle",
+        "bbox": [
+          0.46,
+          0.04,
+          0.78,
+          0.24
+        ]
+      },
+      {
+        "caption": "Hanging green fern against dark ceramic wall tiles",
+        "bbox": [
+          0.05,
+          0.04,
+          0.36,
+          0.21
+        ]
+      },
+      {
+        "caption": "Frosted arched window glowing blue above wood cabinet",
+        "bbox": [
+          0.06,
+          0.75,
+          0.52,
+          0.96
+        ]
+      }
+    ]
   }
 }

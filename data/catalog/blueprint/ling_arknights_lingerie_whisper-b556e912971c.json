@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3187,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.130917+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ling_arknights_lingerie_whisper",
     "characterId": "ling_arknights",
-    "title": "令 · 月下水榭的醉龙长吟",
+    "title": "令 · 月下水榭的醉意清吟",
     "category": "私密内衣",
-    "action": "侧倚在雕花木栏杆边，单手斜拎着白瓷酒盏，青丝任由夜风拂乱，龙角在月下泛着温润微光，醉眼迷离笑看人间，尽显洒脱不羁的风流意趣。",
-    "location": "江南水乡湖心古亭，池中荷叶微卷，月光倒映在荡漾水面上",
+    "action": "慵懒斜倚在雕花木栏杆上，一手轻拎白瓷酒盏悬于栏外，另一手随意搭着木柱，目光微垂望向水面荷影",
+    "location": "江南水乡湖心古亭雕花木栏旁",
     "timeOfDay": "中秋月圆子夜",
-    "lighting": "清冷皎洁的浩大满月洒下万顷银霜，与亭角一盏昏红风灯形成诗意映衬",
-    "camera": "low angle, wide shot",
-    "mood": "豪迈豁达、飘逸如仙的国风醉意与旷达浪漫",
+    "lighting": "饱满月光洒满亭台与湖面，暖橙色纸灯笼自檐角晕开柔光，冷暖映照层次分明",
+    "camera": "略微俯拍的四分之三侧面广角，水面月影与木柱纵深自然舒展",
+    "mood": "微醺、闲适、诗意洒脱",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
-    "description": "江南水乡湖心古亭，池中荷叶微卷，月光倒映在荡漾水面上。侧倚在雕花木栏杆边，单手斜拎着白瓷酒盏，青丝任由夜风拂乱，龙角在月下泛着温润微光，醉眼迷离笑看人间，尽显洒脱不羁的风流意趣。 她微微抬眸轻语——“今朝有酒今朝醉……小家伙，这良辰美景皆在盏中，何不卸下心防，与我同醉一场？”",
+    "description": "中秋月圆子夜的湖心古亭静谧幽深，荷叶微卷映照破碎银光，她斜倚雕花木栏，手执白瓷酒盏望向荡漾水面，夜风轻扬发梢，意境疏朗潇洒。",
     "outfitId": "celadon_silk_open_robe",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -42,27 +42,41 @@
       "low_angle"
     ],
     "promptTokens": [
-      "standing",
-      "leaning",
-      "railing",
-      "holding cup",
-      "sake cup",
-      "smile",
-      "chinese pavilion",
-      "lake",
-      "lotus",
-      "full moon",
-      "moonlight",
-      "paper lantern",
-      "low angle",
-      "wide shot"
+      "leaning against railing",
+      "looking down",
+      "porcelain wine cup",
+      "lakeside pavilion",
+      "carved wood railing",
+      "celadon wine flask",
+      "lotus seeds tray",
+      "osmanthus blossoms",
+      "folded paper slip",
+      "brass hairpin",
+      "wooden bench",
+      "vermilion pillars",
+      "upturned eaves",
+      "paper lanterns",
+      "curled lotus leaves",
+      "weeping willows",
+      "full moon reflection",
+      "rippling pond",
+      "golden lantern glow",
+      "silver moonlight",
+      "cool shadows",
+      "night breeze",
+      "misty background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "tranquil atmosphere"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Leaning effortlessly against the carved timber railing of a lakeside pavilion on a full-moon night, Ling wears a billowing celadon-green silk open robe draped over an embroidered jade-teal bandeau. Lifting a delicate white porcelain wine cup in one hand as night breeze tosses her long hair, she smiles with poetic, slightly tipsy ease while silver moonlight floods the lotus pond beside the pavilion's warm red lantern.",
-    "animaCaption": "Leaning against the carved pavilion railing in her open celadon silk robe and jade embroidered bandeau, Ling raises a white porcelain wine cup with a poetic, tipsy smile. Bright full moonlight silvers the lotus pond beside a warm red pavilion lantern.",
+    "promptProse": "She reclines gracefully against the carved wooden railing of the lakeside pavilion, holding a slender white porcelain wine cup while looking down at the rippling moonlit water. A round celadon flask and a tray of peeled lotus seeds rest beside her elbow on the smooth timber bench. Scattered dried osmanthus blossoms, a folded paper poem slip, and a small brass hairpin sit near the bench edge. On the left, dark vermilion pillars rise beneath upturned eaves glowing with warm paper lanterns; on the right, curled lotus leaves drift across the mirrored lake toward distant misty weeping willows. Golden lantern glow mingles with cool silver moonlight as night breeze ripples the pond in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She leans lazily against the carved pavilion railing, holding a white porcelain cup while looking down at the moonlit pond. A celadon flask and a tray of lotus seeds sit on the wooden bench beside her. Dried osmanthus blossoms, a folded poem slip, and a brass hairpin rest nearby. Lantern-lit vermilion pillars anchor the left, while lotus leaves float toward misty willows on the right. Warm lantern light blends with silver moonlight over rippling water in a slightly elevated three-quarter candid wide shot with depth of field.",
     "nsfwTokens": [
       "green robe",
       "silk robe",
@@ -74,6 +88,41 @@
       "cleavage"
     ],
     "nsfwProse": "She wears a flowing celadon-green wide-sleeved silk robe parted open in front over a jade-teal embroidered bandeau bra, exposing her pale collarbone and graceful curves.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "celadon wine flask and lotus seed tray",
+        "bbox": [
+          0.6,
+          0.12,
+          0.8,
+          0.32
+        ]
+      },
+      {
+        "caption": "warm glowing paper lantern hanging under eaves",
+        "bbox": [
+          0.08,
+          0.08,
+          0.3,
+          0.24
+        ]
+      },
+      {
+        "caption": "curled lotus leaves floating on moonlit pond",
+        "bbox": [
+          0.58,
+          0.68,
+          0.92,
+          0.96
+        ]
+      }
+    ]
   }
 }

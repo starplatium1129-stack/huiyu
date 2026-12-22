@@ -1,47 +1,95 @@
 {
   "kind": "blueprint",
   "id": "archetto_arknights_chapel_song",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2060,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "archetto_arknights_chapel_song",
     "title": "空弦 · 礼拜堂的赞歌",
     "category": "银河旅途",
     "outfitId": "chapel_choir",
-    "description": "空弦在礼拜堂诵读赞歌。",
-    "location": "礼拜堂",
-    "action": "诵读赞歌",
+    "description": "午后安静的石砌礼拜堂内，她坐在前排橡木长椅上，低头轻翻摊开的羊皮纸乐谱。",
+    "location": "阳光斜射的古老石砌礼拜堂",
+    "action": "坐在橡木长椅上，低头看着手中摊开的乐谱轻轻默诵",
     "timeOfDay": "午后",
-    "lighting": "阳光柔光",
-    "camera": "medium shot",
-    "mood": "庄重",
-    "promptProse": "Standing in a quiet, solemn chapel, Archetto holds an open songbook with both hands. Soft, golden sunbeams stream through the stained glass windows, illuminating delicate dust motes dancing in the air and casting vibrant colors across the stone floor.",
+    "lighting": "高侧拱窗洒下倾斜的金色午后光柱，照亮空气中漂浮的细小尘埃",
+    "camera": "略高角度四分之三宽幅构图，展现礼拜堂对称纵深",
+    "mood": "安详、肃穆且温暖",
+    "promptProse": "She sits peacefully near the center edge of a weathered oak chapel pew, looking down softly at an open hymnbook resting against her folded hands. A carved stone lectern stands ahead beside a low brass candle stand holding three steadily glowing beeswax tapers. Quiet sanctuary details include worn wooden kneelers, a small ceramic vase of white lilies, and fine golden dust motes drifting across the aisle. To the left, tall arched lancet windows cast warm angled beams across pale limestone tiles; to the right, shaded stone arches frame a quiet wooden confessional booth. Golden afternoon sunbeams contrast with cool stone alcove shadows as candle flames flicker gently, framed in a slightly elevated three-quarter wide shot with soft depth of field.",
     "promptTokens": [
-      "standing",
-      "holding book",
-      "open book",
-      "singing",
-      "serene expression",
-      "chapel",
-      "stained glass",
-      "stone floor",
-      "sunlight",
-      "sunbeam",
-      "window light",
+      "sitting on pew",
+      "looking down",
+      "off-camera gaze",
+      "stone chapel",
+      "oak pew",
+      "open hymnbook",
+      "stone lectern",
+      "brass candle stand",
+      "beeswax tapers",
+      "wooden kneelers",
+      "white lilies",
+      "ceramic vase",
       "dust motes",
-      "afternoon",
-      "medium shot",
-      "three-quarter view"
+      "lancet windows",
+      "limestone tiles",
+      "stone arches",
+      "candle flame",
+      "afternoon sunbeams",
+      "cool alcove shadow",
+      "warm and cool contrast",
+      "serene sanctuary",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "classical stonework",
+      "peaceful atmosphere",
+      "natural light"
     ],
-    "animaCaption": "Holding an open hymnal in both hands inside the quiet chapel, she sings with serene devotion. Golden afternoon sunlight pours through stained glass, scattering colored patterns across the stone floor.",
+    "animaCaption": "She sits on a weathered oak chapel pew, looking down at an open hymnbook resting gently across her hands. A carved stone lectern stands near a brass stand holding three lit beeswax tapers. Wooden kneelers, white lilies in a ceramic vase, and drifting dust motes fill the aisle. Tall lancet windows stream warm beams from the left, while stone arches curve toward deep shade on the right. Golden sunlight contrasts with cool alcove shadows in a slightly elevated three-quarter wide shot.",
     "characterId": "archetto_arknights",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass candle stand holding three glowing beeswax tapers",
+        "bbox": [
+          0.42,
+          0.68,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "tall arched lancet window streaming golden sunlight",
+        "bbox": [
+          0.09,
+          0.04,
+          0.56,
+          0.26
+        ]
+      },
+      {
+        "caption": "ceramic vase of white lilies resting beside stone lectern",
+        "bbox": [
+          0.54,
+          0.08,
+          0.84,
+          0.28
+        ]
+      }
+    ]
   }
 }

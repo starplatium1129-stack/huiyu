@@ -1,47 +1,55 @@
 {
   "kind": "blueprint",
   "id": "shinano_deep_night_soul_entwine",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2147,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "shinano_deep_night_soul_entwine",
     "characterId": "shinano",
     "outfitId": "hazy_moon_sheer_nightgown",
     "title": "信浓 · 罗帐深宵的幽梦凝睇",
     "category": "私密温存",
-    "description": "幽深的紫藤纱幔低垂，层叠的真丝被褥之上，信浓宛如梦境神姬般侧卧。九条雪白的狐尾如同最柔软的屏障将外界隔绝，营造出专属于两人的静谧空间。金色眸子倒映着微弱烛火，唇边扬起恬淡安然的微笑，仿佛在邀请心上人一同沉入永不褪色的美梦。",
-    "recommendedSize": "832x1216",
-    "location": "intimate traditional bedchamber with gossamer silk canopy",
-    "action": "宛如梦境神姬般侧卧，九条雪白的狐尾如同最柔软的屏障将外界隔绝",
+    "description": "轻纱帷幔低垂的深宵寝殿内，她如梦中人般侧卧在松软云纹软榻间，蓬松的雪白尾梢环绕身侧，偏头静望罗帐外清幽的月光微尘。",
+    "recommendedSize": "1536x960",
+    "location": "轻薄白纱罗帐环绕的梦幻古典神殿寝室",
+    "action": "静静侧卧在云纹软榻与蓬松雪白狐尾之间，指尖轻触垂落的薄纱边缘，目光悠远地望向纱帐外浮动的银色月尘",
     "timeOfDay": "night",
-    "lighting": "soft candlelight glowing through lavender silk canopy curtains",
-    "camera": "medium shot, high-angle intimate view from above through the sheer canopy curtains",
-    "mood": "温存与神圣",
-    "promptProse": "Framed from an intimate high three-quarter angle peering down between sheer canopy curtains, Shinano lies languidly upon a silk bed nested in her nine fluffy white fox tails, her translucent nightgown draping off delicate bare shoulders as she looks up tenderly in warm candlelight.",
+    "lighting": "清冽银紫月光透过层叠薄纱洒入，与寝殿角落暖金香炉火光交织出如幻梦境",
+    "camera": "略高角度的四分之三斜侧广角构图，前景垂坠纱幔形成柔焦画框，层次深远",
+    "mood": "空灵、梦幻、仿佛时间停滞般的深宵静谧",
+    "promptProse": "She reclines dreamily on her side amid soft billowing white fox tails and layered satin pillows under a flowing sheer canopy, touching the edge of a hanging translucent curtain lightly while gazing off into the dim room. On a delicate carved side stand beside the bed rest a bronze incense burner trailing thin silver smoke, a small lacquered box, and a cool crystal water vessel. Nearby rest silver tassels, a folded soft blanket, and glowing dust in light shafts. To the left, sweeping gossamer drapes filter luminous violet-blue moonlight across the floor, while ornate dark wooden screens fade into serene midnight depths in the right background. Silvery moonlight contrasts softly with the subtle ember glow of the incense burner as sheer fabric billows in a whisper of air, captured in a slightly elevated three-quarter candid wide shot with luminous depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "fox ears",
-      "multiple tails",
-      "nightgown",
-      "silk",
-      "bare shoulders",
-      "collarbone",
-      "lying on bed",
-      "canopy bed",
-      "curtains",
-      "candlelight",
-      "serene",
-      "looking at viewer",
-      "high angle",
-      "from above",
+      "reclining dreamily",
+      "looking away",
+      "off-camera gaze",
+      "touching sheer curtain",
+      "plush white fox tails",
+      "layered satin pillows",
+      "flowing sheer canopy",
+      "gossamer bed drapes",
+      "bronze incense burner",
+      "thin silver smoke",
+      "lacquered box",
+      "crystal water vessel",
+      "silver tassels",
+      "soft folded blanket",
+      "dark carved screens",
+      "blue-violet moonlight",
+      "floating dust motes",
+      "subtle ember glow",
+      "midnight fantasy bedchamber",
+      "billowing sheer fabric",
+      "dreamy ethereal mood",
+      "slightly elevated angle",
       "three-quarter view",
-      "medium shot"
+      "candid wide shot",
+      "depth of field",
+      "luminous soft contrast"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seen from an intimate high angle looking down through parted sheer canopy curtains, Shinano lies across silk sheets in a diaphanous nightgown cradling bare shoulders amidst her nine plush white tails. Flickering candlelight illuminates her serene, deeply devoted gaze upward.",
+    "animaCaption": "She reclines on her side surrounded by soft white fox tails under a sheer canopy, fingers touching a curtain edge while looking away. A bronze incense burner, lacquered box, and crystal vessel stand nearby. Silver tassels, a curled soft blanket, and glowing dust motes add delicate texture. Sweeping gossamer drapes filter blue-violet moonlight from the left, while dark carved screens dissolve into calm midnight shadows on the right background. Cool moonlit haze meets faint warm embers as sheer silk sways gently, framed in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -57,6 +65,41 @@
       "high_angle",
       "from_above",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.12,
+      0.24,
+      0.87,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "bronze incense burner trailing thin silver smoke on stand",
+        "bbox": [
+          0.54,
+          0.72,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "sweeping gossamer bed curtain catching violet moonlight",
+        "bbox": [
+          0.04,
+          0.02,
+          0.86,
+          0.23
+        ]
+      },
+      {
+        "caption": "folded soft blanket and crystal vessel near bed corner",
+        "bbox": [
+          0.68,
+          0.68,
+          0.92,
+          0.92
+        ]
+      }
     ]
   }
 }

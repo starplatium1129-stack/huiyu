@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "cartethyia_r18_b9_03",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1665,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "cartethyia_r18_b9_03",
-    "title": "卡提希娅 · 骑士礼装锁扣卡死在佩剑绑带上的事故",
+    "title": "卡提希娅 · 午后器物室的整理",
     "category": "更衣事故",
     "characterId": "cartethyia",
-    "description": "更换仪式礼服时，后背的白银锁甲搭扣死死咬住了重剑佩带。卡提希娅一手撑在武器架上，另一手伸向背后卡住的搭扣，身体前倾塌腰，紧绷的战袍将丰满的胸部勒得高高隆起，后背银甲滑脱露出一整片雪白背脊与圆润翘臀。她回头满面通红咬唇抗议——「漂泊者……请以骑士的名义立誓闭上双眼……再帮我把锁扣解开！」",
-    "location": "骑士团更衣室·午后",
-    "action": "一手撑武器架前倾回眸，另一手伸到背后解卡住的锁甲搭扣，银甲滑脱，咬唇羞赧",
+    "description": "午后阳光照入宁静的石砌器物室，她倚靠在厚重的橡木武器架边缘微微前倾，目光侧向架上整齐陈列的银质剑具。",
+    "location": "骑士团石砌器物室·午后",
+    "action": "单手轻撑橡木架面微微前倾，侧身低头整理桌面细绳与黄铜小扣，视线望向器物架",
     "timeOfDay": "afternoon",
-    "lighting": "warm_cinematic_lighting",
-    "camera": "three-quarter rear view, cowboy shot",
-    "mood": "意外失控与羞赧",
+    "lighting": "高处窄窗透入金色午后斜光，照亮悬浮微尘、抛光木纹与暗哑金属反光",
+    "camera": "略高的四分之三自然广角构图，突出木架纵深与光束层次",
+    "mood": "专注、轻巧、午后闲适",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -30,33 +30,42 @@
       "clothes_pull",
       "hand_behind_back"
     ],
-    "promptProse": "She braces one hand on the weapon rack while the other reaches behind for the armor buckle caught in her scabbard straps. Afternoon window light reaches the silver armor and open back.",
+    "promptProse": "She leans softly with one palm braced on a heavy carved oak equipment rack, tilting slightly sideways while looking away toward neatly aligned silver sword hilts mounted along the wall. A tall arched window, a weathered wooden table, and a coiled leather cord occupy the foreground and midground. Everyday clutter includes a folded linen cloth, a small tin of polishing wax, and a brass tray holding loose pins. Rough limestone walls stacked with oak crates line the left side, vertical racks of practice staves rise along the right, and warm arched stone alcoves stretch quietly into the background. Golden afternoon shafts cut diagonally across cool stone shadows as dust motes drift slowly, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "armory",
-      "silver armor",
-      "white tunic",
-      "open back",
-      "bare back",
-      "standing",
-      "bent over",
-      "looking back",
-      "hands on weapon rack",
-      "weapon rack",
-      "biting lip",
-      "blush",
-      "window light",
-      "afternoon",
-      "three-quarter rear view",
-      "cowboy shot"
+      "leaning on rack",
+      "looking away",
+      "oak weapon rack",
+      "limestone wall",
+      "arched window",
+      "silver sword hilts",
+      "wooden table",
+      "coiled cord",
+      "folded linen cloth",
+      "polishing wax tin",
+      "brass tray",
+      "wooden crates",
+      "practice staves",
+      "stone alcove",
+      "golden afternoon light",
+      "diagonal sunbeam",
+      "floating dust",
+      "cool shadows",
+      "warm wood grain",
+      "metal glint",
+      "fantasy interior",
+      "quiet room",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "architectural backdrop"
     ],
     "negativeTokens": [
       "extra arms",
       "asymmetric armor",
       "glitched armor"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -69,7 +78,42 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Standing in the sunlit armory with both palms braced neatly on the wooden weapon rack, Cartethyia glances back over her shoulder blushing as her loosened back armor clasps hang open.",
-    "compositionIntent": "single"
+    "animaCaption": "She leans softly with one palm braced on a carved oak rack, looking sideways away toward mounted silver sword hilts. A tall arched limestone window, weathered wooden table, and coiled cord define the midground. Small items include a folded linen cloth, polishing wax tin, and brass pin tray. Rough limestone walls and wooden crates fill the left, practice staves line the right, and arched stone alcoves recede behind. Slanted golden sunlight slices cool stone shadows with drifting dust motes, in a candid wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy oak rack holding aligned silver sword hilts",
+        "bbox": [
+          0.16,
+          0.64,
+          0.72,
+          0.94
+        ]
+      },
+      {
+        "caption": "wooden side table with wax tin, brass tray, and folded linen cloth",
+        "bbox": [
+          0.62,
+          0.06,
+          0.9,
+          0.28
+        ]
+      },
+      {
+        "caption": "tall arched limestone window letting in golden dust beams",
+        "bbox": [
+          0.06,
+          0.04,
+          0.48,
+          0.22
+        ]
+      }
+    ]
   }
 }

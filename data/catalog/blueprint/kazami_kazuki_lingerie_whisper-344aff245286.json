@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "kazami_kazuki_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3297,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:17.365591300+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kazami_kazuki_lingerie_whisper",
     "characterId": "kazami_kazuki",
-    "title": "风见一姬 · 素银残局的深思独白",
+    "title": "风见一姬 · 素银残局的冷月深思",
     "category": "私密内衣",
-    "action": "半靠在深色绒面躺椅上，修长指尖托着一枚黑曜石棋子，银白发丝垂散在肩侧，透光薄纱随呼吸微起伏，清冷美眸静静审视着棋盘对面的来客。",
-    "location": "私人书斋躺椅畔，百叶窗透入冷色月光与黑白棋盘相伴",
+    "action": "半靠在深色绒面躺椅上，指尖轻托一枚黑曜石棋子，低垂目光静静审视身前棋盘残局",
+    "location": "私人书斋的深色绒面躺椅畔与黑白棋盘旁",
     "timeOfDay": "深宵静谧时刻",
-    "lighting": "银白冷月穿过百叶窗格投下黑白相间的条纹光影，轮廓光勾勒修长身段",
-    "camera": "from above, medium shot",
-    "mood": "清冷知性，沉着神秘而充满支配感",
+    "lighting": "百叶窗漏入的清冷银白月光在木地板与棋盘上切割出利落光栅，角落微灯低暖点缀",
+    "camera": "微俯三分之二侧角广角构图，浅景深虚化前景棋盒",
+    "mood": "清冷、理性、静谧而充满悬念",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "私人书斋躺椅畔，百叶窗透入冷色月光与黑白棋盘相伴。半靠在深色绒面躺椅上，修长指尖托着一枚黑曜石棋子，银白发丝垂散在肩侧，透光薄纱随呼吸微起伏，清冷美眸静静审视着棋盘对面的来客。 她微微抬眸轻语——“将死之前还有三步，雄二。这盘棋……你还要继续看下去，还是直接认输投降呢？”",
+    "description": "深宵静谧的私人书斋内，冷色月光透过百叶窗条缝切过棋盘，她半靠在深色绒面躺椅上，修长指尖轻拈一枚黑曜石棋子，垂眸审视残局。",
     "outfitId": "white_silk_camisole",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,22 +41,39 @@
     ],
     "promptTokens": [
       "reclining",
-      "chaise lounge",
       "holding chess piece",
-      "chessboard",
-      "looking at viewer",
-      "calm",
-      "study",
-      "window blinds",
-      "moonlight",
-      "shadow",
-      "night",
-      "from above",
-      "medium shot"
+      "looking down",
+      "averted gaze",
+      "velvet chaise lounge",
+      "inlaid chessboard",
+      "obsidian chess piece",
+      "mahogany table",
+      "wooden piece box",
+      "silver pen",
+      "scorecard",
+      "glass tumbler",
+      "melting ice",
+      "folded linen cloth",
+      "tall bookshelves",
+      "hardcover volumes",
+      "venetian blinds",
+      "silver moonlight",
+      "arched doorway",
+      "polished floor",
+      "cool blue shadows",
+      "warm dim accent",
+      "striped light beams",
+      "late night",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "contemplative"
     ],
     "negativeTokens": [],
-    "promptProse": "Seen from a high oblique angle inside a quiet private study, Kazuki lounges across a dark velvet chaise holding an obsidian chess piece as cold moonlight through venetian blinds casts crisp striped shadows over the chessboard.",
-    "animaCaption": "Reclining on a dark velvet chaise lounge beside a moonlit chessboard barred with venetian-blind shadows, she balances an obsidian chess piece between slender fingers wearing a minimalist charcoal-grey silk camisole slip with a sheer mesh chest panel.",
+    "promptProse": "She reclines partially on a dark velvet chaise lounge inside a quiet private study, lifting one obsidian chess piece lightly between her fingertips while looking down intently at the unfinished game board. Nearby rest a low mahogany side table holding an inlaid black-and-white chessboard and two open wooden piece boxes. Clutter includes a slender silver fountain pen beside a ruled scorecard, a glass tumbler containing melting ice, and a folded slate linen cloth near her feet. To the left rise floor-to-ceiling bookshelves packed with dark cloth-bound volumes, to the right horizontal Venetian blinds filter cool silver moonlight across the polished floor, and a tall arched doorway recedes behind her. Crisp blue-silver moonbeams slice through warm dim reading shadows as faint chill vapor rises from the glass, in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "animaCaption": "She reclines on a dark velvet chaise lounge, holding an obsidian chess piece while gazing down at the chessboard before her. A low mahogany table supports the inlaid board and wooden piece boxes in the midground. Clutter includes a silver pen, a ruled scorecard, a glass tumbler with ice, and a folded linen cloth. Dark bookshelves line the left wall, moonlit Venetian blinds cross the right side, and an arched doorway recedes behind her. Cool silver light cuts across warm shadows, captured in a slightly elevated three-quarter candid wide shot with depth of field.",
     "nsfwTokens": [
       "grey camisole",
       "silk slip",
@@ -67,6 +84,41 @@
       "collarbone"
     ],
     "nsfwProse": "She wears an understated charcoal-grey silk slip nightdress with ultra-thin spaghetti straps, a silver clasp, and geometric sheer-mesh chest cutouts over her bare collarbones.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.25,
+      0.87,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a low mahogany table with a black-and-white chessboard and piece boxes",
+        "bbox": [
+          0.58,
+          0.62,
+          0.94,
+          0.94
+        ]
+      },
+      {
+        "caption": "horizontal Venetian blinds filtering crisp streaks of silver moonlight",
+        "bbox": [
+          0.06,
+          0.74,
+          0.62,
+          0.97
+        ]
+      },
+      {
+        "caption": "floor-to-ceiling wooden bookshelves filled with dark cloth-bound volumes",
+        "bbox": [
+          0.04,
+          0.02,
+          0.88,
+          0.22
+        ]
+      }
+    ]
   }
 }

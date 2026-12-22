@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "swire_arknights_umbrella_share",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3114,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "swire_arknights_umbrella_share",
     "characterId": "swire_arknights",
     "outfitId": "rain_cape",
-    "title": "诗怀雅 · 伞下慢一点",
+    "title": "诗怀雅 · 雨夜伞下的放慢脚步",
     "category": "亲密时刻",
-    "description": "她把伞往你这边偏，又伸手将你拉近，嘴上仍催你跟上，唇角却忍不住扬起来。",
-    "location": "龙门街头",
-    "action": "撑伞回眸，伸手拉近对方",
+    "description": "雨夜的龙门街头霓虹迷离，她斜倚在街灯旁的金属护栏边，指尖轻握透明雨伞伞柄，侧首望向被雨水打湿的石板路面与灯影。",
+    "location": "霓虹映照的龙门雨夜街头",
+    "action": "斜倚街边护栏倾斜透明雨伞，侧目望向雨夜长街的积水倒影",
     "timeOfDay": "雨夜",
-    "lighting": "霓虹与雨光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "暖黄路灯与街边店铺霓虹在湿润柏油路与伞面雨滴间晕开迷人光斑",
+    "camera": "略低的四分之三角度广角抓拍，前景水洼倒映绚烂夜色",
+    "mood": "温柔、缱绻、雨夜里的安心",
     "sceneTags": [
       "holding umbrella",
       "reaching toward viewer",
@@ -28,32 +28,79 @@
       "neon reflections",
       "medium close-up"
     ],
-    "promptProse": "Under a steady Lungmen drizzle, Swire holds a wide canopy umbrella and looks back over her shoulder, extending an impatient yet caring hand to pull the viewer into the dry space. Vivid neon reflections streak across the rain-slicked asphalt around them.",
-    "animaCaption": "Tilting her wide black umbrella over you on a rain-slicked street, she glances back over her shoulder and tugs your sleeve with a teasing pout softening into a warm smile beneath the night lights.",
+    "promptProse": "She leans gently against a wet dark metal street railing beneath a clear domed umbrella, looking to the side toward shimmering neon puddles stretching down the avenue. Raindrops bead heavily across the arched canopy beside a glowing streetlamp post and a damp paper takeaway cup tucked onto the ledge. Fallen wet petals, drifting mist, and crumpled ticket stubs cling along the dark asphalt curb. Illuminated shopfronts and glass awnings fill the left sidewalk while glowing traffic reflections and blurred city towers fade into the far right night. Cool rainlight clashes against rich amber and cyan neon reflections in a low-angle three-quarter candid wide shot with soft bokeh.",
+    "animaCaption": "She leans against a wet metal railing under a clear umbrella, looking aside toward neon puddles along the street. Raindrops cling to the canopy beside a glowing lamp post and a damp takeaway cup on the ledge. Wet petals and ticket stubs dot the asphalt curb. Lit shopfronts fill the left sidewalk, while blurred city lights recede into the right night. Cool rain meets amber and cyan neon reflections in a low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "standing",
-      "holding umbrella",
-      "black umbrella",
-      "looking back",
-      "reaching out",
-      "playful smile",
-      "rain",
-      "wet street",
-      "puddle reflection",
-      "city lights",
-      "outdoors",
-      "night",
-      "warm lighting",
-      "medium close-up",
-      "over-the-shoulder"
+      "1girl",
+      "leaning on railing",
+      "looking to the side",
+      "clear umbrella",
+      "raindrops",
+      "rainy night",
+      "wet asphalt",
+      "neon reflection",
+      "puddles",
+      "streetlamp",
+      "metal railing",
+      "takeaway cup",
+      "wet petals",
+      "ticket stub",
+      "lit shopfront",
+      "glass awning",
+      "city skyline",
+      "night mist",
+      "amber light",
+      "cyan neon",
+      "bokeh",
+      "urban atmosphere",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.12,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a clear domed umbrella covered in glistening raindrops",
+        "bbox": [
+          0.1,
+          0.22,
+          0.34,
+          0.7
+        ]
+      },
+      {
+        "caption": "a glowing streetlamp illuminating wet awnings on the left sidewalk",
+        "bbox": [
+          0.14,
+          0.03,
+          0.82,
+          0.24
+        ]
+      },
+      {
+        "caption": "shimmering neon puddles along the dark asphalt curb",
+        "bbox": [
+          0.72,
+          0.56,
+          0.96,
+          0.92
+        ]
+      }
+    ]
   }
 }

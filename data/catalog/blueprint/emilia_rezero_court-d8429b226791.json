@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_court",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 443,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "emilia_rezero_court",
-    "title": "爱蜜莉雅 · 王选宫廷",
+    "title": "爱蜜莉雅 · 王选宫廷的晨光",
     "category": "奇幻",
     "characterId": "emilia_rezero",
-    "description": "卢格尼卡王国庄严宏伟的王选大殿之上，爱蜜莉雅身着端庄华贵的王选正装伫立于王座之下，身旁的微精灵化作璀璨的光环流转。她挺直脊背目光清澈坚定——「我的名字叫爱蜜莉雅，只是一个普通的半精灵。但我想要创造一个所有人都能平视彼此、不再有歧视与悲伤的国家！」",
-    "location": "卢格尼卡王城",
-    "action": "在庄严宫廷中身着礼服",
+    "description": "白日的卢格尼卡王城大厅恢宏庄严，她安静坐在高背雕花石椅上，双手轻交叠在扶手上，目光坚定侧望洒满光影的大厅。",
+    "location": "恢宏庄严的王城石柱议事大厅",
+    "action": "端坐于大厅侧翼的雕花高背椅上，双手轻搭光滑石质扶手，侧脸平静望向高窗",
     "timeOfDay": "白天",
-    "lighting": "高窗圣光",
-    "camera": "dignified slightly low three-quarter hall angle framing towering stained-glass columns, glowing lesser spirits, and poised royal stance, medium shot",
-    "mood": "端庄凛然",
+    "lighting": "高耸彩绘长窗将澄澈日光洒满棋盘格大理石地砖，大厅庄重而不失通透温柔",
+    "camera": "略高的侧面四分之三广角构图，拉阔大厅柱阵与长廊纵深",
+    "mood": "端庄、坚定、温柔大气",
     "sceneTags": [
       "palace",
       "court",
@@ -31,30 +31,77 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Shot from a dignified slightly low three-quarter perspective within the grand columned palace hall, Emilia stands poised beneath the throne addressing the assembly as high stained-glass light and glowing spirits frame her silver hair.",
+    "promptProse": "She sits composedly on a carved ivory-and-gold ceremonial chair along the side of a grand royal council hall, resting one hand gently upon the smooth armrest while looking away toward towering arched windows. Polished marble checker tiles, tall white stone columns, and billowing royal banners define the foreground and midground. Quiet stately details include a rolled parchment scroll sealed with red wax, a silver goblet resting on a side pedestal, and glistening sunbeams reflecting off inlaid floor motifs. Sun-drenched colonnades stretch impressively along the left side, gilded wall reliefs rise steeply on the right, and a vaulted palace dais glows calmly in the bright background. Clear daylight creates crisp architectural highlights beside soft indigo column shadows, framed in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "standing",
-      "palace",
-      "columns",
-      "stained glass",
-      "medium shot",
-      "throne",
-      "composed expression",
-      "glowing spirits",
-      "window light",
-      "from below",
-      "slightly low angle",
+      "sitting on chair",
+      "looking away",
+      "royal court",
+      "marble floor",
+      "grand hall",
+      "ceremonial chair",
+      "stone columns",
+      "arched windows",
+      "royal banners",
+      "parchment scroll",
+      "wax seal",
+      "silver goblet",
+      "side pedestal",
+      "gilded reliefs",
+      "vaulted dais",
+      "bright daylight",
+      "sunlight shafts",
+      "indigo shadows",
+      "dignified mood",
+      "fantasy palace",
+      "clean architecture",
+      "stately interior",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "architectural backdrop"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "white_dress",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Shot from a dignified slightly low three-quarter perspective inside the columned Royal Selection hall, high stained-glass light illuminates Emilia’s composed face and hovering glowing spirits beneath the throne."
+    "animaCaption": "She sits composedly on a carved ivory ceremonial chair inside a grand royal hall, looking away peacefully toward tall sunlit arched windows. Polished marble checker tiles, tall white stone columns, and billowing royal banners anchor the midground. Small stately details include a wax-sealed parchment scroll, gleaming silver goblet, and bright floor reflections. Sun-drenched colonnades stretch impressively left, gilded wall reliefs climb right, and a vaulted palace dais glows calmly behind. Crisp clear daylight balances soft indigo shadows between soaring pillars, in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "rolled parchment scroll sealed in red wax beside silver goblet on pedestal",
+        "bbox": [
+          0.52,
+          0.68,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "towering carved white stone column framed by fluttering banner",
+        "bbox": [
+          0.06,
+          0.04,
+          0.88,
+          0.24
+        ]
+      },
+      {
+        "caption": "tall sunlit arched royal window flooding marble floor with daylight",
+        "bbox": [
+          0.06,
+          0.64,
+          0.44,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "archetto_arknights_rooftop_chime",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2925,
   "createdAt": "2026-11-04T04:23:37.003933500+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "archetto_arknights_rooftop_chime",
     "characterId": "archetto_arknights",
     "outfitId": "rooftop_bell",
-    "title": "空弦 · 钟声之后",
+    "title": "空弦 · 钟声之后的夜色天台",
     "category": "亲密时刻",
-    "description": "钟声停后，她侧过头问你要不要再待一会儿。风吹得她靠近了些，她却只是笑着继续看你。",
-    "location": "屋顶露台",
-    "action": "倚栏侧头，靠近镜头轻声交谈",
+    "description": "微风轻拂的夜晚屋顶露台上，她倚坐在石砌护栏边沿，偏头安静仰望繁星点点的夜空与远处闪烁的城市灯火。",
+    "location": "俯瞰城市灯火的夜晚屋顶露台",
+    "action": "倚坐在天台护栏边沿，侧头望向星空夜景与远方灯火",
     "timeOfDay": "夜晚",
-    "lighting": "远处灯火与柔和侧光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "头顶清冷星月微光与远方暖金灯海交错，近景栏杆泛着淡淡微光",
+    "camera": "低角度广角斜侧拍，城市灯海虚化",
+    "mood": "悠远、宁静、微凉",
     "sceneTags": [
       "leaning on railing",
       "leaning toward viewer",
@@ -28,32 +28,82 @@
       "soft light",
       "medium close-up"
     ],
-    "promptProse": "High on a breezy rooftop terrace under a vast, star-studded night sky, Archetto leans closely against the metal railing, offering a warm, inviting smile to the viewer. The distant, shimmering city lights create a beautiful bokeh effect in the background, while soft, ambient side-lighting gently contours her features, highlighting her intimate expression and the peaceful, nocturnal atmosphere of the terrace.",
-    "animaCaption": "After the bells fade on the breezy rooftop, she leans against the railing and tilts her head closer with a quiet, affectionate smile. Soft side lighting frames her face against starry sky and distant city bokeh.",
+    "promptProse": "She leans seated sideways on the low ledge beside a steel rooftop railing with one palm resting on the cool stone, looking away toward the starry night skyline. A delicate bronze wind chime hangs gently from an overhead beam beside a small wooden crate holding a battery lantern in the midground. A half-empty canned drink, a stray fallen leaf, and shallow puddles reflecting distant amber lights mark the weathered concrete deck. Glowing golden city blocks stretch across the deep left horizon, while a dark rooftop stairwell door and string lights anchor the right background. Cool midnight indigo shadows contrast softly with warm scattered city bokeh as breeze sways the chime in a low-angle candid wide shot.",
+    "animaCaption": "She sits leaning sideways along a low rooftop stone ledge resting one hand on the steel rail, gazing off toward the glowing skyline. A small bronze wind chime hangs overhead next to a wooden crate carrying a softly lit lantern. An empty drink can, a dry leaf, and a faint reflective puddle rest casually on the concrete floor. Warm sparkling city lights fill the distant left horizon, while string lights and a rooftop doorway frame the right. Cool starry indigo contrasts with warm amber bokeh as night breeze stirs gently in a low-angle candid wide shot.",
     "promptTokens": [
-      "leaning on railing",
-      "head tilt",
-      "leaning toward viewer",
-      "looking at viewer",
-      "gentle smile",
-      "rooftop",
-      "railing",
-      "night",
-      "starry sky",
-      "city lights",
-      "bokeh",
-      "soft lighting",
-      "rim light",
-      "medium close-up",
-      "eye level"
+      "sitting on ledge",
+      "leaning on rail",
+      "looking at skyline",
+      "off-camera gaze",
+      "photo background",
+      "night rooftop terrace",
+      "steel railing",
+      "starry night sky",
+      "city lights bokeh",
+      "bronze wind chime",
+      "wooden crate",
+      "glowing lantern",
+      "drink can",
+      "reflective puddle",
+      "weathered concrete",
+      "warm string lights",
+      "rooftop doorway",
+      "cool indigo shadows",
+      "amber horizon glow",
+      "gentle night breeze",
+      "quiet aftermath",
+      "peaceful solitude",
+      "crisp evening air",
+      "open night sky",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid composition",
+      "depth of field",
+      "cinematic night",
+      "realistic outdoor"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.29,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "sparkling city skyline glowing across the deep left horizon",
+        "bbox": [
+          0.16,
+          0.02,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "wooden crate holding a glowing lantern beside steel railing",
+        "bbox": [
+          0.58,
+          0.69,
+          0.94,
+          0.95
+        ]
+      },
+      {
+        "caption": "bronze wind chime hanging beneath warm rooftop string lights",
+        "bbox": [
+          0.05,
+          0.68,
+          0.38,
+          0.96
+        ]
+      }
+    ]
   }
 }

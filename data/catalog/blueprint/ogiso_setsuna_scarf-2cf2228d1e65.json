@@ -1,44 +1,95 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_scarf",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2371,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ogiso_setsuna_scarf",
     "characterId": "ogiso_setsuna",
     "outfitId": "winter_coat",
-    "title": "小木曾雪菜 · 围巾里的晚风",
+    "title": "小木曾雪菜 · 晚风街口的绿灯",
     "category": "冬日漫步",
-    "description": "街口的风有些冷，雪菜把围巾往上拢了拢，站在行道树旁等绿灯。",
-    "location": "winter street crossing",
-    "action": "街口的风有些冷，雪菜把围巾往上拢了拢，站在行道树旁等绿灯",
+    "description": "冬日傍晚的微风吹过街口行道树，她轻靠在金属护栏旁安静等候红绿灯，侧头望向渐渐亮起的橱窗暖光与车灯流影。",
+    "location": "冬日傍晚的街口行道树与路口护栏旁",
+    "action": "轻靠在路口金属护栏边，微缩肩膀抵御晚风，侧头望向远处亮起暖光的街角与斑马线",
     "timeOfDay": "evening",
-    "lighting": "streetlamp light",
-    "camera": "medium shot",
-    "mood": "安静",
-    "promptProse": "Waiting beside a busy pedestrian crosswalk on a snowy winter evening, Setsuna buries her chin into the thick folds of her white cable-knit scarf, looking up with wide, sparkling eyes at the viewer. Blurred car taillights and shop windows create a dazzling sea of crimson and gold bokeh in the falling snow, framing her breathtaking, festive warmth.",
+    "lighting": "暮蓝夜色渐浓，路口红绿信号灯与店铺暖光在柏油路映出斑斓倒影",
+    "camera": "低角度斜侧广角拍摄，捕捉街头光影与车灯拖影",
+    "mood": "微凉诗意、都市静夜、安静等待",
+    "promptProse": "She leans lightly against a dark painted pedestrian barrier beside a leafless street tree, turning her gaze sideways away from the viewer toward glowing crosswalk lights down the breezy avenue. A soft folded wool wrap rests over her resting forearm next to a sleek commuter bag hung gently along the rail. Fallen dry leaves, damp pavement streaks, and faint white crosswalk paint gather along the granite curb near her feet. Glowing convenience store glass illuminates the left corner, leafless winter branches arch across the right sky, and soft passing headlight trails blur across the background intersection. Cool twilight blue contrasts with warm amber window glow as crisp evening wind stirs stray leaves, captured in a low-angle three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "standing",
-      "pedestrian crosswalk in snow",
-      "chin buried in cable-knit scarf",
-      "sparkling happy eyes",
-      "falling snowflakes",
-      "blurred car taillights bokeh",
-      "shop window illuminations",
-      "festive winter evening",
-      "medium shot",
-      "lamp",
-      "street light",
-      "warm lighting"
+      "leaning against barrier",
+      "looking to the side",
+      "looking away",
+      "winter street crossing",
+      "pedestrian barrier",
+      "leafless street tree",
+      "folded wool wrap",
+      "commuter bag",
+      "crosswalk signals",
+      "dry leaves",
+      "damp asphalt",
+      "granite curb",
+      "convenience store glow",
+      "headlight trails",
+      "twilight blue",
+      "amber window light",
+      "warm and cool contrast",
+      "evening breeze",
+      "city intersection",
+      "reflective road",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "candid framing",
+      "photo background",
+      "winter evening",
+      "quiet wait",
+      "urban bokeh"
     ],
-    "animaCaption": "Waiting by a snowy crosswalk at night, she tucks her chin into her cable-knit scarf and looks up at the viewer with bright, sparkling eyes. Streetlamps and car taillights dissolve into warm red and gold bokeh through falling snow.",
+    "animaCaption": "She leans casually against a dark metal curb barrier near a winter street tree, gazing sideways toward distant glowing crosswalk signals. A folded wool wrap rests along her forearm beside a sleek bag propped quietly on the rail. Scattered dry leaves, damp asphalt spots, and faded crosswalk paint mark the granite curb near her feet. A bright shopfront glows on the left, leafless branches reach across the right, and blurred car lights streak softly behind. Deep twilight blue meets warm amber street light as brisk wind shifts leaves, framed in a low-angle wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark painted pedestrian barrier along the street curb",
+        "bbox": [
+          0.54,
+          0.06,
+          0.72,
+          0.9
+        ]
+      },
+      {
+        "caption": "leafless winter tree trunk rising on the right edge",
+        "bbox": [
+          0.06,
+          0.72,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "glowing street corner convenience store window",
+        "bbox": [
+          0.22,
+          0.04,
+          0.56,
+          0.28
+        ]
+      }
+    ]
   }
 }

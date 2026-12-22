@@ -1,43 +1,95 @@
 {
   "kind": "blueprint",
   "id": "kuroneko_night_festival_fireworks_handhold",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2264,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "kuroneko_night_festival_fireworks_handhold",
     "characterId": "kuroneko",
     "outfitId": "queen_of_nightmare_gothic_lolita",
-    "title": "五更琉璃 · 夏夜祭典花火下的日记誓言",
+    "title": "五更琉璃 · 夏夜祭典花火下的石阶仰望",
     "category": "假日出行",
-    "description": "夏夜神社高耸的石阶之上，漫天花火绽放。黑猫双手死死抓着你的手掌，眼泛晶莹热泪，姬发式黑发在风中舞动。在轰鸣与火光中，她用全部灵魂倾吐出日记里写下的永恒爱慕。",
-    "recommendedSize": "832x1216",
+    "description": "高处的神社石阶远离了山下的人潮喧嚣，远方夜空骤然绽开层层金色与绯红的花火。她抱着旧皮面日记本坐在石阶上，安静仰望漫天流光与山下灯海。",
+    "recommendedSize": "1536x960",
     "location": "elevated Shinto shrine stone staircase overlooking illuminated night festival",
-    "action": "在轰鸣与火光中，她用全部灵魂倾吐出日记里写下的永恒爱慕",
+    "action": "坐在高处神社石阶上怀抱皮面日记本，抬头仰望夜空中绽放的盛大烟火。",
     "timeOfDay": "night",
-    "lighting": "multicolored bursts of festival fireworks illuminating the dark summer sky",
-    "camera": "wide_shot",
-    "mood": "浪漫温存",
-    "promptProse": "On shrine stairs under exploding summer festival fireworks, Ruri Gokou clutches partner hand tightly with both hands, crying tears of passionate joy. Brilliant blooming fireworks burst across the midnight sky above, their multi-colored flashes harmonizing with warm red paper lanterns along the stone shrine steps.",
+    "lighting": "brilliant intermittent bursts of golden, rose, and teal fireworks lighting the night sky above warm distant festival lanterns",
+    "camera": "low-angle wide shot behind and slightly to the side on the stone steps, expansive night sky framing",
+    "mood": "wistful, poetic, luminous summer night",
+    "promptProse": "She sits on an upper step of a steep shrine staircase, hugging a worn leather-bound diary close while tilting her head upward to watch blooming fireworks off-camera. Beside her on the stone ledge rest a wooden hand lantern, a chilled canned tea, and a silver bookmark peeking from the diary. Outdoor details scatter along the steps, including dry pine needles, a bronze coin near a crack, and scuffed moss clinging to the risers. To the left gnarled cedar trunks frame a carved torii railing, to the right stone balustrades drop toward glowing festival stalls below, and radial bursts of gold and rose fireworks fill the night sky background. Shifting firework glare washes warm highlights across cool slate steps as smoke curls skyward in a low-angle candid wide shot.",
     "promptTokens": [
-      "shrine",
-      "stairs",
-      "night",
-      "fireworks",
-      "holding hands",
-      "tears of joy",
-      "blushing",
-      "looking at viewer",
+      "sitting on stone steps",
+      "hugging leather diary",
+      "looking up",
+      "off-camera gaze",
+      "shrine stone staircase",
+      "fireworks display",
+      "starry night sky",
+      "drifting smoke trails",
+      "worn leather journal",
+      "wooden hand lantern",
+      "canned tea",
+      "pine needles",
+      "mossy granite",
+      "cedar trees",
+      "stone balustrade",
+      "distant festival stalls",
+      "lantern bokeh",
+      "golden bursts",
+      "rose sparks",
+      "cool slate shadows",
+      "dynamic sky glow",
+      "warm rim light",
+      "summer night",
+      "low-angle view",
       "wide shot",
-      "lantern",
-      "night sky"
+      "candid composition",
+      "depth of field",
+      "cinematic atmosphere"
     ],
     "negativeTokens": [],
-    "animaCaption": "Ruri Gokou crying joyful tears under fireworks holding partner hands. Brilliant blooming fireworks burst across the midnight sky above, their multi-colored flashes harmonizing with warm red paper lanterns along the stone shrine steps.",
+    "animaCaption": "She sits on a high stone shrine staircase, hugging a worn leather-bound diary while looking upward off-camera at blooming summer fireworks. A wooden hand lantern and a cold canned tea rest beside her on the stone riser. Dry pine needles, patches of damp moss, and faint grit line the cracked granite steps. Dark cedar trees frame the left, low stone railings overlook distant glowing festival stalls on the right, and golden fireworks burst across the vast night sky behind. Bright firework flashes illuminate cool slate stone as drifting smoke curls overhead in a low-angle wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.9,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "blooming golden fireworks across dark starry night sky",
+        "bbox": [
+          0.02,
+          0.34,
+          0.44,
+          0.96
+        ]
+      },
+      {
+        "caption": "small wooden hand lantern and canned tea on stone step",
+        "bbox": [
+          0.64,
+          0.56,
+          0.88,
+          0.8
+        ]
+      },
+      {
+        "caption": "distant illuminated festival stalls nestled below shrine ridge",
+        "bbox": [
+          0.46,
+          0.66,
+          0.78,
+          0.98
+        ]
+      }
+    ]
   }
 }

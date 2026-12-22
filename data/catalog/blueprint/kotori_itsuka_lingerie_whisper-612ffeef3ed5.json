@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "kotori_itsuka_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3467,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:33:33.025688300+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kotori_itsuka_lingerie_whisper",
     "characterId": "kotori_itsuka",
-    "title": "五河琴里 · 贵妃软榻上的任性私心",
+    "title": "五河琴里 · 午后贵妃软榻上的惬意甜点时光",
     "category": "私密内衣",
-    "action": "侧躺在沙发贵妃榻上，单手拿着珍宝珠棒棒糖含在唇间，白缎带双马尾散落，白皙小巧的脚尖在空中轻晃，眼神软糯又带着小小的霸道。",
-    "location": "温馨客厅的长绒贵妃沙发上，散落着草莓靠垫与卡通毯子",
+    "action": "侧倚在长绒贵妃沙发上，一手轻拿糖果细棍，微微偏头望向阳光洒落的客厅茶几",
+    "location": "温馨客厅的长绒贵妃沙发上，散落着草莓造型靠垫与柔软毛毯",
     "timeOfDay": "午后惬意阳光斜照",
-    "lighting": "暖金色的斜阳斜斜切入客厅，在地板上拉长柔和的树影与光斑",
-    "camera": "from side, medium shot",
-    "mood": "妹妹模式的娇憨可爱与任性依赖，午后甜美慵懒",
+    "lighting": "午后暖金色斜阳穿过窗帘缝隙，在绒面沙发与地毯上投射出柔和亮斑",
+    "camera": "微俯三分之二侧角广角构图，前景自然虚化茶几果盘",
+    "mood": "慵懒、惬意、甜暖而略带孩子气",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tsunako",
-    "description": "温馨客厅的长绒贵妃沙发上，散落着草莓靠垫与卡通毯子。侧躺在沙发贵妃榻上，单手拿着珍宝珠棒棒糖含在唇间，白缎带双马尾散落，白皙小巧的脚尖在空中轻晃，眼神软糯又带着小小的霸道。 她微微抬眸轻语——“司令官模式下班了啦……笨蛋哥哥，现在就只是琴里一个人，还不快点过来坐？”",
+    "description": "午后惬意阳光斜照进温馨客厅，她侧躺在长绒贵妃沙发上，单手轻握棒棒糖纸棍，目光慵懒地落在茶几果盘与暖阳投影之间。",
     "outfitId": "strawberry_linen_babydoll",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,23 +40,40 @@
       "side_view"
     ],
     "promptTokens": [
-      "reclining",
-      "sofa",
-      "lollipop",
-      "hugging pillow",
-      "white hair ribbon",
-      "pout",
-      "smirk",
-      "looking at viewer",
-      "living room",
+      "reclining sideways",
+      "holding lollipop stick",
+      "looking to the side",
+      "averted gaze",
+      "plush chaise sofa",
+      "strawberry cushion",
+      "soft blanket",
+      "oak coffee table",
+      "iced tea pitcher",
+      "fresh strawberries",
+      "ceramic dish",
+      "candy wrappers",
+      "remote control",
+      "open comic book",
+      "floor lamp",
+      "potted indoor plant",
+      "slatted blinds",
+      "woven rug",
+      "kitchen counter",
+      "afternoon sunbeams",
+      "warm honey light",
+      "lilac shadows",
+      "dust motes",
       "afternoon",
-      "window light",
-      "from side",
-      "medium shot"
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cozy mood"
     ],
     "negativeTokens": [],
-    "promptProse": "Viewed from the side across a sunlit living-room sofa strewn with cushions and cozy throws, Kotori lounges lazily with a lollipop between her lips and her white hair ribbons splayed out, looking over with a spoiled, affectionate pout.",
-    "animaCaption": "Stretched sideways across the plush living-room chaise sofa hugging a strawberry cushion with a lollipop tucked in her mouth, she kicks her bare feet playfully and gives a spoiled glance in her crimson strawberry-print linen babydoll with white satin ribbons.",
+    "promptProse": "She reclines sideways across a plush cream chaise sofa in a cozy afternoon living room, cradling a candy lollipop stick lightly in one hand looking off-camera toward sunlit fruit on the coffee table. Nearby rest a low oak table holding an iced tea pitcher and dish of strawberries. Clutter includes crumpled candy wrappers, a colorful remote control beside a folded wool blanket near her feet, and an open comic beside a cushion. To the left stands a decorative floor lamp and a potted indoor plant, to the right slatted window blinds spill striped golden afternoon sun across the woven rug, and an open kitchen counter fades behind her. Warm honey sunlight contrasts with soft lilac-tinted indoor shadows as tiny dust motes shimmer along the beams, in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "animaCaption": "She reclines sideways on a plush chaise sofa, holding a lollipop stick lightly while looking away toward the coffee table. A low oak table holds an iced tea pitcher and a dish of strawberries in the midground. Clutter includes candy wrappers, a remote control, a folded blanket, and an open comic book. A floor lamp and potted plant sit on the left, slatted blinds cast golden stripes on the right, and a kitchen counter fades behind her. Warm afternoon sun meets soft indoor shadows, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
     "nsfwTokens": [
       "red babydoll",
       "strawberry print",
@@ -66,6 +83,41 @@
       "barefoot"
     ],
     "nsfwProse": "She wears a short crimson strawberry-print linen babydoll nightdress laced with criss-cross white satin ribbons at the bust and a ruffled hem revealing her bare legs and bare feet.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.25,
+      0.87,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a low oak coffee table with a glass iced tea pitcher and bowl of strawberries",
+        "bbox": [
+          0.6,
+          0.04,
+          0.94,
+          0.3
+        ]
+      },
+      {
+        "caption": "slatted window blinds casting striped golden afternoon sunlight",
+        "bbox": [
+          0.06,
+          0.74,
+          0.66,
+          0.97
+        ]
+      },
+      {
+        "caption": "a potted indoor plant placed beside a minimalist floor lamp",
+        "bbox": [
+          0.14,
+          0.02,
+          0.56,
+          0.2
+        ]
+      }
+    ]
   }
 }

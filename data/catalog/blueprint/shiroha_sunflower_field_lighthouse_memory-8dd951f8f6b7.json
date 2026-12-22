@@ -1,42 +1,97 @@
 {
   "kind": "blueprint",
   "id": "shiroha_sunflower_field_lighthouse_memory",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2573,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "shiroha_sunflower_field_lighthouse_memory",
     "title": "鸣濑白羽 · 盛夏向日葵海与白色灯塔",
     "category": "日常陪伴",
     "outfitId": "island_white_sundress",
-    "description": "鸟白岛怒放的金黄向日葵花田尽头矗立着洁白灯塔。白羽伫立在花海中央回首凝望，银白发丝在微风中飞舞，宛如夏日梦境中的孤岛精灵。",
-    "location": "vast blooming yellow sunflower meadow on coastal hill leading to a white lighthouse",
-    "action": "白羽伫立在花海中央回首凝望，银白发丝在微风中飞舞，宛如夏日梦境中的孤岛精灵",
+    "description": "午后海岛山坡向日葵金黄一片，她坐在花海边的木质台阶上，侧首望向远方洁白灯塔。",
+    "location": "通往白色灯塔的海边山坡向日葵花海",
+    "action": "坐在花海小径旁的旧木踏板上，双手轻搭膝侧，微微转头望向远方蔚蓝海岸线上矗立的白色灯塔",
     "timeOfDay": "下午",
-    "lighting": "盛夏明媚艳阳与向日葵花海金光",
-    "camera": "wide shot, landscape composition",
-    "mood": "梦幻空灵",
-    "promptProse": "Shiroha stands amid a vibrant sea of blooming sunflowers below a white coastal lighthouse, looking back with a serene, gentle gaze.",
+    "lighting": "明亮盛夏阳光直泻花盘，在叶影与花瓣间跃动出浓郁金黄光彩",
+    "camera": "略低的斜侧三分之二宽幅构图，花海与晴空层次舒展",
+    "mood": "耀眼、纯粹、宛如盛夏梦境般温柔辽阔的午后",
+    "promptProse": "She sits quietly on a low weathered wooden step beside a narrow path threading a sunflower hill, fingertips brushing broad green leaves gazing away toward a white coastal lighthouse. Beside her rise golden flower heads, a straw basket with a folded linen cloth, and a chilled glass bottle. Summer clutter includes fine yellow pollen dusting broad stems, small white butterflies hovering around blossoms, and smooth pale pebbles peeking out near her feet. On the left, endless waves of yellow sunflowers roll up gently sloping turf, while on the right dazzling cobalt ocean sparkles far below drifting cumulus clouds and the gleaming white tower. Brilliant summer sunlight carves vivid emerald shadows beneath drooping leaves as sea wind ripples golden fields smoothly, captured in a slightly low three-quarter candid wide shot with bright depth of field.",
     "promptTokens": [
       "sunflower field",
-      "sunflowers",
-      "lighthouse",
-      "blue sky",
-      "standing",
-      "looking over shoulder",
-      "faint smile",
+      "summer afternoon",
+      "sitting",
+      "looking away",
+      "looking out",
+      "golden sunflowers",
+      "white lighthouse",
+      "wooden step",
+      "straw basket",
+      "folded linen cloth",
+      "glass bottle",
+      "pollen",
+      "white butterflies",
+      "pebbles",
+      "dirt path",
+      "green leaves",
+      "coastal hill",
+      "cobalt ocean",
+      "cumulus clouds",
       "bright sunlight",
-      "golden light",
-      "wide shot"
+      "emerald shadows",
+      "vivid yellow",
+      "sea breeze",
+      "dreamy summer",
+      "slightly low angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Golden sunlight bathes the tall sunflowers as she turns with a faint, peaceful smile.",
+    "animaCaption": "She sits on a weathered wooden step beside a sunflower meadow path, lightly touching broad leaves while gazing away toward a coastal white lighthouse. Towering golden sunflowers, a straw basket with folded linen cloth, and a cool glass bottle rest nearby. Yellow pollen, tiny butterflies, and smooth path pebbles appear near her feet. Endless blooms climb the left slope while cobalt ocean gleams below clouds and the lighthouse on the right. Bright summer sun ripples golden petals in a slightly low candid wide shot.",
     "characterId": "naruse_shiroha",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall blooming golden sunflower heads swaying in breeze",
+        "bbox": [
+          0.16,
+          0.04,
+          0.64,
+          0.3
+        ]
+      },
+      {
+        "caption": "woven straw basket holding folded linen cloth on grass",
+        "bbox": [
+          0.6,
+          0.66,
+          0.82,
+          0.86
+        ]
+      },
+      {
+        "caption": "gleaming white lighthouse rising above cobalt ocean horizon",
+        "bbox": [
+          0.14,
+          0.72,
+          0.44,
+          0.94
+        ]
+      }
+    ]
   }
 }

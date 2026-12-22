@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "cc_street_trench_sunhat_stroll",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1309,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:30:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
-    "action": "一手轻按宽檐草帽防风吹落，侧身漫步在落叶大道上回眸浅笑",
-    "camera": "cowboy shot, slightly high angle, romantic street stroll",
+    "action": "坐在落满金黄梧桐叶的欧式铸铁长椅上，单手扶腮望向飘落秋叶",
+    "camera": "slightly elevated three-quarter street-level view, candid wide shot, shallow depth of field，宽画幅",
     "category": "街头约会",
     "characterId": "cc_code_geass",
     "coverageTags": [
@@ -15,33 +15,44 @@
       "elegant",
       "autumn"
     ],
-    "description": "秋日落叶金黄的林荫大道旁，微风卷起片片泛黄的梧桐叶。C.C.身着一件米色英伦风衣，头戴一顶优雅的大檐黑色缎带遮阳草帽，修长身姿亭亭玉立。她用手轻轻按住微风拂起的草帽边缘，翠绿发丝在阳光下闪烁着温润光泽，微微侧过身望向你，眼眸平静中透着只有你看得懂的柔软——「走慢一点。这么好的天气，可不要浪费了难得的约会。」",
+    "description": "落满金黄梧桐落叶的欧式林荫道旁，她坐在铸铁雕花长椅上，单手托腮悠闲地望向随午后微风飘落的秋叶。",
     "id": "cc_street_trench_sunhat_stroll",
-    "lighting": "穿过梧桐树冠的金色斑驳秋日光斑",
+    "lighting": "warm golden autumn afternoon sun filtering through sycamore canopy, crisp long shadows",
     "location": "落满金黄梧桐落叶的欧式林荫道步道",
-    "mood": "知性优雅",
+    "mood": "languid, nostalgic, crisp autumn charm",
     "negativeTokens": [],
     "outfitId": "beige_trench_sunhat",
-    "promptProse": "Captured in a slightly high cowboy shot along a European plane-tree promenade carpeted with golden autumn leaves, C.C. walks forward while lightly steadying her wide-brimmed sunhat with one hand and looking back toward the viewer with a calm, tender smile. Warm afternoon sunlight filters through the yellowing canopy, casting dappled gold across the walkway.",
+    "promptProse": "She sits leisurely on an ornate European wrought-iron park bench carpeted with golden sycamore leaves, propping her chin on one hand while looking off to the side at drifting autumn foliage. Curved cast-iron armrests, weathered timber slats, and cobblestone paving anchor the quiet tree-lined promenade. Small afternoon details sit beside her, including a folded greaseproof paper box, a ceramic takeaway cup, and a fallen cluster of dry maple leaves piled near the bench legs. A row of glowing amber plane trees borders the left walkway while classic stone cafe facades and vintage streetlamps recede down the right avenue. Warm filtered sunlight splashes golden patches across cool cobblestone shadows as leaves twirl slowly past, captured from a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "walking",
-      "tree-lined promenade",
-      "autumn",
-      "fallen leaves",
-      "plane trees",
-      "holding hat brim",
-      "looking back",
-      "looking at viewer",
-      "gentle smile",
-      "windblown hair",
-      "golden afternoon light",
+      "photo background",
+      "european autumn boulevard",
+      "golden afternoon sun",
+      "sitting on park bench",
+      "chin on palm",
+      "looking to the side",
+      "languid gaze",
+      "wrought-iron bench",
+      "weathered wood slats",
+      "golden sycamore leaves",
+      "cobblestone pavement",
+      "greaseproof paper box",
+      "takeaway coffee cup",
+      "piled autumn leaves",
+      "plane tree canopy",
+      "classic stone facades",
+      "vintage streetlamp",
+      "falling leaves motion",
       "dappled sunlight",
-      "warm shadows",
-      "cowboy shot",
-      "slightly high angle",
-      "depth of field"
+      "long autumn shadows",
+      "warm amber tones",
+      "cool cobblestone shade",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "nostalgic autumn mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "street",
       "autumn_leaves",
@@ -54,7 +65,42 @@
       "romantic_stroll"
     ],
     "timeOfDay": "午后晴天",
-    "title": "C.C. · 梧桐树下的遮阳帽漫步",
-    "animaCaption": "In a slightly high cowboy shot on an autumn plane-tree promenade, she walks among fallen golden leaves steadying her sunhat brim with one hand and looking back with a gentle smile in dappled afternoon sunlight."
+    "title": "C.C. · 梧桐树下的落叶长椅小憩",
+    "animaCaption": "She relaxes on an ornate wrought-iron bench dusted with golden sycamore leaves, resting her chin in one palm while watching falling leaves to the side. Aged wood slats, curved cast-iron arms, and damp cobblestones line the quiet European boulevard. A greaseproof paper box, a warm takeaway cup, and piled dry leaves rest along the bench corner. Tall golden plane trees arch along the left sidewalk while classic stone storefronts and vintage lamps fade down the right street. Rich autumn sunlight dapples cool cobblestone shade as leaves drift gently downward, framed in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall golden sycamore trees lining cobblestone boulevard",
+        "bbox": [
+          0.04,
+          0.02,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "vintage cast-iron streetlamp outside classic stone cafe",
+        "bbox": [
+          0.1,
+          0.72,
+          0.68,
+          0.96
+        ]
+      },
+      {
+        "caption": "paper box and takeaway cup resting on leaf-strewn bench",
+        "bbox": [
+          0.64,
+          0.7,
+          0.88,
+          0.92
+        ]
+      }
+    ]
   }
 }

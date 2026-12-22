@@ -1,42 +1,57 @@
 {
   "kind": "blueprint",
   "id": "d_wife_hotel_balcony_night_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2176,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-11-22T03:44:26.342520+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "d_wife_hotel_balcony_night_whisper",
     "characterId": "d_killer_wife",
     "outfitId": "covert_honeymoon_gown",
-    "title": "D · 蜜月露台的晚礼服凝睇",
+    "title": "D · 蜜月露台的午夜海风",
     "category": "私密温存",
-    "description": "伪装成蜜月度假的高级海景套房阳台，夜幕下一片宁静。D身着一袭优雅性感的黑色深V丝绸晚礼服，倚靠在雕花铁艺栏杆旁。夜风吹拂起她鬓边的发丝，平日里隐藏杀机的眼眸此刻倒映着海面碎浪与星辉，神情优雅从容，透出假戏真做般的深切眷恋。",
-    "recommendedSize": "832x1216",
-    "location": "high-rise hotel suite balcony at midnight",
-    "action": "夜风吹拂起她鬓边的发丝，平日里隐藏杀机的眼眸此刻倒映着海面碎浪与星辉，神情优雅从容",
+    "description": "午夜的高层海景露台静谧浪漫，她轻倚在玻璃栏杆旁一手轻托细长高脚杯，侧脸望向倒映着星辉与碎浪的漆黑海面。",
+    "recommendedSize": "1536x960",
+    "location": "午夜高层海景酒店私人露台",
+    "action": "斜倚在无框玻璃露台栏杆边，单手轻持水晶高脚杯，视线静静落向远海星辉",
     "timeOfDay": "night",
-    "lighting": "soft starlight and warm balcony wall sconce illumination",
-    "camera": "three quarter view, medium shot",
-    "mood": "浪漫温存",
-    "promptProse": "Standing beside the stone railing of a high-rise hotel balcony at midnight, D wears a sleek backless black satin evening gown with a high side slit and gold pendant. Turning back toward the viewer with serene, understated affection as night air stirs her dark-grey hair, she glows between starlight and warm balcony wall sconces.",
+    "lighting": "室内柔和暖灯透过落地窗洒在露台边缘，与清冷深蓝海夜形成优雅光影对比",
+    "camera": "略高的侧面四分之三广角构图，舒展无边海景与露台空间",
+    "mood": "优雅、深沉、微醺静谧",
+    "promptProse": "She leans gracefully against a sleek frameless glass balcony railing high above the midnight sea, delicately holding a slender crystal flute while looking away toward starlight shimmering across distant black waves. A low marble café table, a glowing glass votive candle, and dark woven lounge chairs define the foreground and midground. Quiet evening details include a chilled silver ice bucket, a tiny folded linen napkin, and faint sea condensation sparkling along the glass edge. Warm recessed terrace lights illuminate the left sliding glass door, sweeping coastline city lights twinkle far along the right, and a vast starry indigo sky stretches quietly behind. Amber candle highlights contrast richly with cool oceanic darkness as night wind brushes across water, captured in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "standing",
-      "looking back",
-      "calm smile",
-      "wind",
+      "leaning on railing",
+      "holding glass",
+      "looking away",
       "hotel balcony",
-      "railing",
-      "city lights",
-      "starry sky",
-      "wall sconce",
-      "warm lighting",
-      "night",
-      "three quarter view",
-      "medium shot"
+      "glass railing",
+      "crystal flute",
+      "marble table",
+      "votive candle",
+      "lounge chair",
+      "ice bucket",
+      "folded linen napkin",
+      "sea condensation",
+      "sliding glass door",
+      "coastal city lights",
+      "starry night",
+      "dark ocean",
+      "midnight sky",
+      "warm interior glow",
+      "indigo shadows",
+      "elegant contrast",
+      "gentle night wind",
+      "luxury terrace",
+      "calm mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Standing beside the high-rise hotel balcony railing in a backless black satin evening gown and delicate pendant, she turns back with a calm, affectionate smile as night wind brushes her hair. Starlight and a warm balcony wall sconce frame her against the glittering city below.",
+    "animaCaption": "She leans against a frameless glass balcony rail high above the midnight sea, looking out over shimmering waves while holding a crystal flute. A marble table, votive candle, and lounge chairs anchor the midground. Small details include a silver ice bucket, linen napkin, and dewdrops on glass. A glowing glass door sits left, distant city lights sparkle right, and starry sky spans behind. Warm candlelight meets deep indigo ocean night, in a candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -52,6 +67,41 @@
       "bare shoulders",
       "gold necklace"
     ],
-    "nsfwProse": "She wears a sleek backless black satin evening gown with a deep side slit and a slender gold diamond pendant necklace."
+    "nsfwProse": "She wears a sleek backless black satin evening gown with a deep side slit and a slender gold diamond pendant necklace.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "low marble terrace table holding silver ice bucket and glowing candle",
+        "bbox": [
+          0.56,
+          0.08,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "warmly lit floor-to-ceiling sliding glass hotel door",
+        "bbox": [
+          0.1,
+          0.72,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "twinkling coastal city shoreline curving far below dark ocean",
+        "bbox": [
+          0.36,
+          0.04,
+          0.56,
+          0.34
+        ]
+      }
+    ]
   }
 }

@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_flooded_city_waterfall_rest",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1112,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "yorha_2b_flooded_city_waterfall_rest",
-    "title": "2B · 废墟小屋清晨大号男友白衬衫",
+    "title": "2B · 绿植小屋的清晨热咖啡时光",
     "category": "居家女友",
     "characterId": "yorha_2b",
     "outfitId": "sfw_morning_white_cotton_shirt",
     "coverageTags": [
       "water"
     ],
-    "description": "绿植环绕的废墟温室小木屋内，温暖明澈的金色晨光透过木窗玻璃斜射进室内。2B 仅穿着一件宽大松垮的男士纯白棉质衬衫，下摆堪堪遮到大腿根，单侧肩头微微滑落露出光洁锁骨。她没有佩戴战斗眼罩，银白短发略带晨起的微乱，双手捧着一只冒着热气的暖咖啡杯坐在床沿边。她看着刚刚苏醒的你，蓝宝石般的双眸泛起晨雾般的柔光与浅浅的依恋——「早上好……今天……想和你多待一会儿。」",
+    "description": "清晨阳光柔和洒入的绿植小屋里，她坐在原木床沿双手捧着冒热气的白瓷咖啡杯，侧目安静望向透入晨光的绿意窗景。",
     "location": "绿植小屋床边晨光木地板",
-    "action": "身穿大号白衬衫双手捧热咖啡杯坐在床沿，发丝微乱，单侧露肩，眼眸温柔凝视",
+    "action": "坐在清晨绿植小屋床沿双手捧着热咖啡杯，侧目望向晨光窗景",
     "timeOfDay": "清晨",
-    "lighting": "薄纱窗帘透入的柔和金黄丁达尔晨曦光束与微尘飘拂",
-    "camera": "medium shot, seated intimacy, domestic warmth framing",
-    "mood": "慵懒温馨",
+    "lighting": "清晨金白阳光穿过绿植叶片与木框窗洒满床褥，空气清透温润",
+    "camera": "略高角度四分之三侧拍，前景绿植轻虚化",
+    "mood": "安宁、治愈、晨间温柔",
     "sceneTags": [
       "bedroom",
       "sunlight",
@@ -32,21 +32,41 @@
       "mole_under_mouth",
       "morning"
     ],
-    "promptProse": "Wearing the viewer's oversized white shirt slipped from one shoulder, 2B cradles hot coffee in both hands at the bed edge, her uncovered blue eyes resting on the waking viewer. Gentle greenhouse-window light passes through the steam beside her tousled white hair.",
+    "promptProse": "She sits quietly along the edge of a low pale-wood bed cradling a steaming white ceramic coffee mug with both hands, looking sideways out toward the sunlit greenery beyond the window. Lush potted monstera plants, trailing ivy vines, and a woven rattan basket beside a soft blanket line the sunlit timber floorboards. A resting wooden coaster, tiny water droplets on nearby leaves, and a folded linen cloth clutter the low wooden crate beside her. Tall open wooden-framed windows pour crisp golden morning light across the left side, while warm plastered walls and hanging botanical shelves fill the right background. Radiant pale gold daylight contrasts softly against cool leafy jade shadows as thin coffee steam curls upward in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "coffee",
-      "bed",
-      "morning",
-      "medium shot",
-      "holding coffee",
-      "both hands",
-      "looking at viewer",
-      "uncovered eyes",
-      "steam",
-      "window light"
+      "sitting on bed edge",
+      "cupping coffee mug",
+      "looking out window",
+      "off-camera gaze",
+      "photo background",
+      "plant-filled cottage",
+      "morning sunlight",
+      "pale-wood bed",
+      "white ceramic mug",
+      "curling coffee steam",
+      "potted monstera",
+      "trailing ivy vines",
+      "rattan basket",
+      "soft blanket",
+      "folded linen cloth",
+      "wooden coaster",
+      "timber floorboards",
+      "open wood window",
+      "hanging plant shelves",
+      "pale gold rays",
+      "leafy jade shadows",
+      "dewy foliage",
+      "peaceful morning",
+      "domestic warmth",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "airy soft focus",
+      "realistic interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "identityTokensOverride": [
       "2b (nier:automata)",
       "1girl",
@@ -58,6 +78,41 @@
       "nier:automata"
     ],
     "identityProseOverride": "YoRHa No.2 Type B from NieR:Automata, an adult android with a silver-white bob, uncovered sapphire-blue eyes and a beauty mark below the left corner of her lips.",
-    "animaCaption": "She sits at the bed edge in the viewer's shirt above the steaming coffee."
+    "animaCaption": "She sits calmly on the edge of a low wooden bed cupping a steaming white coffee mug, looking sideways out toward the sunlit window greenery. Potted monstera leaves, trailing ivy, and a folded soft blanket brighten the pale timber floorboards beside her. A cork coaster, dewy leaf tips, and a folded linen cloth rest casually on the nearby crate. Bright open wood-framed windows flood the left wall, while plastered shelves with hanging plants anchor the right background. Clear morning gold sunlight balances cool leafy shadows as thin steam drifts upward in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.29,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "open wood-framed window revealing bright morning foliage",
+        "bbox": [
+          0.05,
+          0.02,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "potted monstera plant and trailing vines on right floorboards",
+        "bbox": [
+          0.46,
+          0.69,
+          0.94,
+          0.96
+        ]
+      },
+      {
+        "caption": "hanging wooden plant shelf mounted along right plaster wall",
+        "bbox": [
+          0.06,
+          0.71,
+          0.42,
+          0.97
+        ]
+      }
+    ]
   }
 }

@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "haruna_morning_boyfriend_shirt_blush",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1770,
   "createdAt": "2026-10-21T13:40:00.000000000+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "haruna_morning_boyfriend_shirt_blush",
-    "title": "西连寺春菜 · 晨光窗边的白衬衫与羞涩回眸",
+    "title": "西连寺春菜 · 晨光窗边的轻风纱帘",
     "characterId": "sairenji_haruna",
     "outfitId": "boyfriend_shirt_lingerie",
     "adult": false,
     "category": "展会纪念",
-    "action": "立在晨光洒满的窗边，双手轻拢宽大的白衬衫衣襟，侧身回眸，双颊晕红",
-    "camera": "three-quarter view, eye-level, intimate composition, soft depth of field",
-    "lighting": "百叶窗透入的温暖晨曦形成柔美斜射逆光，发丝与肩颈泛起金色微芒",
-    "location": "洒满明亮晨光的卧室窗边木地板",
-    "mood": "温存羞涩",
+    "action": "屈膝坐于窗台木边，指尖轻拢透光白纱帘，偏头望向窗外晨光",
+    "camera": "微俯三分之二宽广侧角抓拍，浅景深",
+    "lighting": "斜射温暖晨曦穿过纱帘洒在木地板上，与室内柔和冷调阴影交错",
+    "location": "洒满晨光的卧室木地板窗边",
+    "mood": "清新、安静、带着晨间微羞暖意",
     "timeOfDay": "早晨",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bedroom",
       "window",
@@ -34,28 +34,80 @@
     "coverageTags": [
       "special_character_art"
     ],
-    "description": "清晨微风轻拂窗纱，百叶窗的金色晨光在地板上映出一道道暖影。春菜套着略显宽松的白衬衫，两只长袖垂在手边，侧身站在窗前。察觉到视线，她双手护在身前轻拢衣襟，回头望来，整张清秀面庞泛起动人的羞涩红晕。",
+    "description": "洒满明亮晨光的木地板卧室窗边，她轻坐于矮木窗台边撩开白色纱帘望向窗外晴空。",
     "promptTokens": [
-      "standing",
+      "1girl",
+      "solo",
+      "sitting",
+      "window ledge",
+      "looking out window",
+      "profile",
+      "sheer white curtain",
+      "morning sunlight",
       "bedroom",
-      "window blinds",
-      "sheer curtains",
-      "holding oversized shirt",
-      "both hands",
-      "looking back",
-      "looking at viewer",
-      "heavy blush",
-      "shy smile",
-      "morning light",
-      "sunbeams",
-      "backlighting",
+      "oak floorboards",
+      "ceramic mug",
+      "steaming milk",
+      "potted succulent",
+      "open paperback",
+      "hair elastic",
+      "dust specks",
+      "unmade bed",
+      "linen sheets",
+      "green branches",
+      "open window",
+      "morning breeze",
+      "diagonal sunbeams",
+      "backlit",
+      "warm highlights",
+      "cool indoor shadows",
+      "billowing curtain",
+      "slightly elevated angle",
       "three-quarter view",
-      "eye level"
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Standing in profile beside the sunlit bedroom window with sheer white curtains stirring in the morning breeze, Haruna clutches the draped white shirt close to her chest with both hands. Warm diagonal sunbeams rim her shoulder and hair as she turns to glance back at the viewer with an endearing, flushed blush.",
+    "promptProse": "Sitting lightly on the low wooden window ledge beside a sunlit bedroom casement, she draws back a sheer white curtain with one hand while looking out the window at the bright morning street below. A small ceramic mug of steaming milk and a tiny potted succulent rest on the wide sill beside her in the foreground. An open paperback novel, a coiled hair elastic, and sunlit dust specks scatter across the warm oak floorboards near her feet. An unmade linen bed frame sits tucked into soft shadow to the left, while leafy green tree branches sway outside the bright pane on the right. Crisp diagonal morning sunbeams illuminate translucent fabric folds against cool indoor corners as the curtain billows gently, captured in a slightly elevated three-quarter candid wide shot.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Beside the sunlit bedroom window with sheer curtains stirring, Haruna clutches the loose white shirt to her chest and glances back with a deep blush. Diagonal morning sunbeams through the blinds rim her hair."
+    "animaCaption": "She sits on a low wooden window ledge, drawing back a sheer white curtain while looking out at the sunny morning street. A ceramic mug of warm milk and a potted succulent sit on the sill nearby. An open paperback book and a hair elastic rest on the oak floorboards near her feet. An unmade bed sits in soft shadow to the left, while green tree branches sway outside the window on the right. Diagonal morning sunbeams light the fluttering curtain against cool indoor shade in a slightly elevated wide candid shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic mug of milk and small succulent on sill",
+        "bbox": [
+          0.54,
+          0.64,
+          0.72,
+          0.82
+        ]
+      },
+      {
+        "caption": "unmade bed with soft linen sheets in shadow",
+        "bbox": [
+          0.5,
+          0.02,
+          0.92,
+          0.32
+        ]
+      },
+      {
+        "caption": "billowing sheer white curtain catching morning sun",
+        "bbox": [
+          0.06,
+          0.68,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

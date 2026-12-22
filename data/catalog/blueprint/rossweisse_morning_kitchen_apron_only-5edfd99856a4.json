@@ -1,49 +1,99 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_morning_kitchen_apron_only",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2231,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "rossweisse_morning_kitchen_apron_only",
     "characterId": "rossweisse",
     "outfitId": "bargain_shopper_apron",
-    "title": "罗丝薇瑟 · 晨曦厨房的围裙私语",
+    "title": "罗丝薇瑟 · 晨曦厨房灶台的早餐翻炒",
     "category": "私密温存",
-    "description": "清晨明媚的公寓厨房内飘着味噌汤与烤鱼的香气。罗丝薇瑟系着特价买来的绿色棉麻围裙，内衬是简单的浅灰无袖背心。她单手拿着尝味木勺，转过身来向你展示煮好的早餐，泛红的双颊带着初为人妇般的温柔娇羞，认真叮嘱着今天也要好好吃饱出门。",
-    "recommendedSize": "832x1216",
-    "location": "sun-drenched morning kitchen counter",
-    "action": "系着特价买来的绿色棉麻围裙，内衬是简单的浅灰无袖背心，单手拿着尝味木勺",
+    "description": "阳光洒满的清晨公寓厨房里，她微微俯身站在灶台前用木铲翻动平底锅里的早餐煎蛋，晨光、热气与整齐却带有生活痕迹的备餐台面营造出柔和温馨的日常感。",
+    "recommendedSize": "1536x960",
+    "location": "阳光洒满的现代公寓清晨厨房操作台",
+    "action": "微微俯身靠在晨光灶台前，视线低垂专注地用木铲翻动平底锅里的早餐煎蛋",
     "timeOfDay": "morning",
-    "lighting": "cheerful morning sunlight flooding through kitchen window",
-    "camera": "cowboy_shot",
-    "mood": "神圣纯洁",
-    "promptProse": "Standing in a bright morning kitchen holding a cooking spoon, Rossweisse wears a neat apron over a sleeveless top. Sunbeams highlight her silver hair tied in a loose bun as she smiles warmly with an affectionate blush.",
+    "lighting": "右侧百叶窗倾泻而入的金色晨光穿透锅中升腾的热气",
+    "camera": "略高角度四分之三侧视，自然宽幅景深构图",
+    "mood": "温暖、舒缓、居家、惬意",
+    "promptProse": "She leans slightly against a pale stone kitchen counter beside the gas range, looking down while turning a fried egg in a sizzling skillet with a wooden spatula. A ceramic plate, an olive oil bottle, and a cutting board holding halved cherry tomatoes sit along the sunlit worktop. Cracked eggshells in a corner bowl, a damp linen cloth near the sink, and an open recipe notebook add lived-in morning clutter. Hanging copper utensils and spice jars line the tiled wall to the left, while bright shuttered windows revealing green trees open on the right. Golden morning sun cuts across cooler room shadows as delicate steam rises, captured from a slightly elevated three-quarter view in a candid wide shot with depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "hair bun",
-      "apron",
-      "tank top",
-      "bare shoulders",
-      "collarbone",
-      "standing",
-      "kitchen",
-      "cooking spoon",
-      "morning light",
-      "sunbeam",
-      "blush",
-      "sweet smile",
-      "looking at viewer",
-      "cowboy shot"
+      "leaning forward",
+      "looking down",
+      "wooden spatula",
+      "frying pan",
+      "fried egg",
+      "kitchen counter",
+      "gas stove",
+      "cherry tomatoes",
+      "cutting board",
+      "olive oil bottle",
+      "ceramic plate",
+      "eggshells",
+      "linen cloth",
+      "recipe notebook",
+      "spice jars",
+      "tiled backsplash",
+      "shuttered window",
+      "morning",
+      "sunlight",
+      "steam",
+      "warm lighting",
+      "soft shadows",
+      "modern kitchen",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Rossweisse in an apron tasting soup in a sunlit kitchen, smiling with sweet domestic warmth.",
+    "animaCaption": "She leans over a pale stone counter by the stove, looking down while flipping a fried egg with a wooden spatula. A ceramic plate, olive oil bottle, and cutting board with cherry tomatoes sit on the worktop. Eggshells in a bowl, a folded linen cloth, and an open recipe notebook add morning clutter. Copper utensils and spice jars line the left wall, while bright shuttered windows open on the right. Golden morning sun meets soft shadows as steam curls upward, in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.1,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "sizzling dark skillet with fried egg on the gas stove",
+        "bbox": [
+          0.56,
+          0.58,
+          0.78,
+          0.8
+        ]
+      },
+      {
+        "caption": "wooden cutting board with cherry tomatoes and ceramic plate",
+        "bbox": [
+          0.64,
+          0.74,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "hanging copper utensils and glass spice jars along tiled wall",
+        "bbox": [
+          0.16,
+          0.04,
+          0.56,
+          0.25
+        ]
+      }
+    ]
   }
 }

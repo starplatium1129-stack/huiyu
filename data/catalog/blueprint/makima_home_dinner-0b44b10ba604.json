@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "makima_home_dinner",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 418,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "makima_home_dinner",
-    "title": "玛奇玛 · 居家晚餐",
+    "title": "玛奇玛 · 居家晚餐的红酒微光",
     "category": "温馨日常",
     "characterId": "makima",
-    "description": "温馨整洁的高级公寓餐厅里，餐桌上摆满了精致可口的家常料理。玛奇玛解下围裙坐在对面，单手托腮微笑着为你斟满红酒——「忙碌了一整天辛苦了。尝尝看我的手艺吧……如果全部吃完的话，待会儿或许会有意想不到的特别奖励哦。」",
-    "location": "公寓餐厅",
-    "action": "坐在餐桌旁，一手托腮，另一手为对面斟红酒",
+    "description": "安静的现代公寓餐厅里，低垂的暖灯笼罩着深木餐桌与双人餐具。她端坐于餐桌旁，一手轻托腮边，另一手缓缓倾倒红酒入高脚杯，垂眸注视深绯色酒液。",
+    "location": "minimalist modern apartment dining room at night",
+    "action": "坐在暖灯餐桌旁一手托腮，另一手缓缓将红酒倾入高脚杯，低头注视晃动的深红酒液。",
     "timeOfDay": "夜晚",
-    "lighting": "暖色吊灯",
-    "camera": "medium shot",
-    "mood": "温暖沉静",
+    "lighting": "focused warm overhead pendant light illuminating the dark wood table and ruby wine glass against shadowed modern walls",
+    "camera": "slightly angled three-quarter wide shot from across the dining table corner, rich moody depth of field",
+    "mood": "calm, poised, subtly magnetic evening",
     "sceneTags": [
       "dining_room",
       "dinner_table",
@@ -25,29 +25,79 @@
       "apartment",
       "indoor"
     ],
-    "promptProse": "With her chin resting on one hand, she tilts the wine bottle in the other toward the viewer's glass on the near side of the dinner table. Prepared dishes sit between them under the warm pendant light.",
+    "promptProse": "She sits poised at a dark walnut dining table with her cheek in one hand, pouring a smooth ruby stream of red wine into a crystal glass while looking down at the rising liquid. On the spotless tabletop sit two porcelain dinner plates, brushed-steel cutlery, and a small white dish of sliced baguette. Understated home realism marks the setting, including a corkscrew beside damp bottle foil, an unevenly folded linen cloth, and a tiny water droplet near the stemware base. To the left wide windows frame distant city glow behind slatted blinds, to the right dark kitchen cabinets house sleek steel appliances, and framed abstract art hangs above a low sideboard in the background. Warm pendant light sparks crimson highlights against cool charcoal shadows in a slightly angled three-quarter wide shot.",
     "promptTokens": [
-      "sitting",
-      "dining table",
-      "hand on own chin",
-      "pouring wine",
+      "sitting at dining table",
+      "chin in hand",
+      "pouring red wine",
+      "looking down at glass",
+      "off-camera gaze",
+      "dark walnut table",
+      "crystal wine glass",
       "wine bottle",
-      "wine glass",
-      "home-cooked meal",
-      "gentle smile",
-      "looking at viewer",
-      "pendant light",
-      "warm lighting",
-      "night",
-      "medium shot",
-      "eye level"
+      "ruby wine stream",
+      "porcelain dinner plates",
+      "steel cutlery",
+      "sliced baguette",
+      "corkscrew",
+      "bottle foil",
+      "linen cloth",
+      "pendant lamp",
+      "slatted window blinds",
+      "city night bokeh",
+      "dark kitchen cabinets",
+      "low sideboard",
+      "framed abstract art",
+      "warm overhead light",
+      "crimson refraction",
+      "charcoal shadows",
+      "slightly angled view",
+      "three-quarter framing",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "casual",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Propping her chin lightly on one hand across the home-cooked dinner table, Makima tilts a wine bottle with the other to pour red wine into the viewer's glass. Warm pendant lamplight softens her composed, inviting smile."
+    "animaCaption": "She sits poised at a dark walnut dining table, resting her cheek on one hand while pouring ruby red wine into a crystal glass with the other and looking down intently. Porcelain dinner plates, brushed-steel cutlery, and a small dish of sliced baguette occupy the table. A corkscrew, removed bottle foil, and an unevenly folded linen cloth add realistic quietness. Blinded night windows glow faintly on the left, modern dark cabinetry borders the right, and a low sideboard with framed art sits behind. Focused warm pendant light contrasts with cool charcoal shadows as wine swirls in a candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "walnut tabletop with wine glass, porcelain plates, and bread",
+        "bbox": [
+          0.58,
+          0.36,
+          0.94,
+          0.9
+        ]
+      },
+      {
+        "caption": "warm low-hanging pendant lamp above dining area",
+        "bbox": [
+          0.02,
+          0.4,
+          0.22,
+          0.66
+        ]
+      },
+      {
+        "caption": "dark modern kitchen cabinetry and dim night apartment wall",
+        "bbox": [
+          0.14,
+          0.74,
+          0.78,
+          0.98
+        ]
+      }
+    ]
   }
 }

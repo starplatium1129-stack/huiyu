@@ -1,44 +1,58 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_snowy_station_departure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1980,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "aozaki_aoko_snowy_station_departure",
     "characterId": "aozaki_aoko",
-    "title": "苍崎青子 · 雪夜车站的旅人回眸",
+    "title": "苍崎青子 · 雪夜车站的远行",
     "outfitId": "traveler_trench_coat",
     "category": "旅途日常",
-    "description": "北国深夜飘着密集雪花的火车站台上，昏黄街灯将积雪照得格外晶亮。青子一手按在深棕色复古皮箱上转过身来，围巾与发梢在寒风中微扬，眼底闪烁着坦然从容的笑意。",
-    "recommendedSize": "832x1216",
-    "location": "snowy train platform",
-    "action": "青子一手按在深棕色复古皮箱上转过身来，围巾与发梢在寒风中微扬，眼底闪烁着坦然从容的笑意",
+    "description": "飘雪的深夜铁道站台上，她坐在落雪微沾的木质候车长椅上，一手轻按深棕色复古皮箱，安静望向远方亮起的进站灯轨。",
+    "recommendedSize": "1536x960",
+    "location": "灯光微黄的雪夜火车站台",
+    "action": "坐在雪夜站台木椅上，一手按在复古皮箱上望向进站灯轨",
     "timeOfDay": "night",
-    "lighting": "warm platform lanterns glowing amid gentle falling snow",
-    "camera": "cowboy shot, three-quarter view looking back along the snowy station platform, slightly low angle",
-    "mood": "宁静祥和",
-    "promptProse": "Captured from a slightly low three-quarter angle along a snow-dusted train station platform at night, Aozaki Aoko rests one hand on her vintage leather suitcase and turns back beneath warm lantern light with a calm, confident smile.",
+    "lighting": "站台暖黄灯柱与幽蓝雪夜及远方列车车灯形成鲜明冷暖对比",
+    "camera": "低角度沿铁轨斜向宽拍，落雪景深散景",
+    "mood": "清冷、告别、诗意",
+    "promptProse": "She sits on a frosted wooden platform bench resting one palm firmly on a dark brown leather suitcase beside her, looking sideways down the glowing snowy tracks. A cast-iron station lamp post, a metal trash bin dusted with snow, and yellow tactile paving tiles line the edge of the concrete platform. Damp melted footprints, a stray train ticket stub tucked near the bench slats, and drifted snow clumps clutter the ground near her feet. Twin steel rails curve past a dark signal box on the left background, while frosted overhead wires and a softly lit timetable shelter frame the right side. Warm golden station lamps cut through cold cobalt snowfall as snowflakes streak softly downward in a low-angle candid wide shot.",
     "promptTokens": [
-      "train station",
-      "platform",
-      "snow",
-      "falling snow",
-      "vintage suitcase",
-      "leaning on luggage",
-      "turning back",
-      "looking back",
-      "soft smile",
-      "blush",
-      "looking at viewer",
-      "street lamp",
-      "lantern light",
+      "sitting on bench",
+      "hand on suitcase",
+      "looking down tracks",
+      "off-camera gaze",
+      "photo background",
+      "snowy train platform",
+      "night railway",
+      "frosted wooden bench",
+      "brown leather suitcase",
+      "cast-iron lamp post",
+      "falling snowflakes",
+      "yellow tactile tiles",
+      "steel railway tracks",
+      "signal box",
+      "timetable shelter",
+      "overhead wires",
+      "snowdrifts",
+      "melted footprints",
+      "warm station light",
+      "cobalt night shadows",
+      "winter stillness",
+      "travel departure",
+      "crisp cold air",
+      "reflective wet stone",
+      "low-angle wide shot",
       "three-quarter view",
-      "slightly low angle",
-      "cowboy shot"
+      "candid composition",
+      "depth of field",
+      "glowing snow bokeh",
+      "realistic outdoor"
     ],
-    "animaCaption": "Framed from a slightly low three-quarter angle down the snow-dusted station platform, Aoko leans by her leather suitcase and looks back over her shoulder with a warm, poised smile. Warm street-lamp lantern glow catches drifting snowflakes in the night air.",
+    "animaCaption": "She sits on a snow-dusted wooden platform bench resting one hand on a vintage leather suitcase, gazing sideways down the lit railway tracks. A cast-iron lamp post, a snow-capped bin, and yellow platform paving run along the snowy concrete edge. Faint footprints, small snowdrifts, and a damp ticket stub rest near the bench feet. Steel rails curve into the dark left distance, while a lit timetable shelter and overhead wires stand on the right. Warm amber platform lights contrast with cold cobalt snow as flakes drift downward in a low-angle candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -54,6 +68,41 @@
       "three_quarter_view",
       "low_angle",
       "cowboy_shot"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.29,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "vintage brown leather suitcase resting on frosted wooden bench",
+        "bbox": [
+          0.56,
+          0.67,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "cast-iron station lamp glowing over falling snow on left",
+        "bbox": [
+          0.04,
+          0.03,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "lit glass timetable shelter situated in the right background",
+        "bbox": [
+          0.12,
+          0.72,
+          0.56,
+          0.97
+        ]
+      }
     ]
   }
 }

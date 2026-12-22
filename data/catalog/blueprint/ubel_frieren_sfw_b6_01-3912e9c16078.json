@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ubel_frieren_sfw_b6_01",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 127,
   "createdAt": null,
-  "updatedAt": "2026-12-08T13:05:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "ubel_frieren_sfw_b6_01",
-    "title": "尤贝尔 · 考试会场的缠人精",
+    "title": "尤贝尔 · 考试会场的等候长椅",
     "category": "日常生活",
     "characterId": "ubel_frieren",
     "outfitId": "sfw_travel",
-    "description": "一级魔法使考试等候区，她整个人凑到别人面前叽叽喳喳地问个不停，半睁的眼睛里没有恶意也没有分寸；对方后退半步她就前进半步，是她的社交距离。",
+    "description": "日间的魔法使考试等候廊里阳光斜照，空气安静而略带紧张。她斜靠在厚重木长椅上单手托腮，半睁眼眸低垂着打量手边摊开的羊皮报名表。",
     "location": "魔法使考试等候长椅",
-    "action": "一级魔法使考试等候区，她整个人凑到别人面前叽叽喳喳地问个不停，半睁的眼睛里没有恶意也没有分寸",
+    "action": "斜靠在考试等候区木长椅上单手托腮，半睁眼眸打量手边报名表",
     "timeOfDay": "日间",
-    "lighting": "daylight",
-    "camera": "close eye-level POV medium shot on exam waiting bench capturing intrusive leaning posture",
-    "mood": "自然日常",
+    "lighting": "crisp angled afternoon daylight through tall stone arches contrasting with cool corridor shade",
+    "camera": "slightly low oblique three-quarter wide shot, architectural depth of field，宽画幅",
+    "mood": "lazy, sharp, quiet anticipation",
     "sceneTags": [
       "waiting_room",
       "bench",
@@ -31,30 +31,39 @@
       "daylight",
       "medium_shot"
     ],
-    "promptProse": "Captured in an eye-level POV medium shot on the wooden waiting bench of the First-Class Mage exam hall, Ubel leans comfortably into the viewer space beside registration papers, tilting her head with a raised questioning hand and half-lidded, unbothered eyes in soft diffused daylight.",
+    "promptProse": "She reclines lazily across a long carved oak bench in the exam waiting hall, propping her chin on one palm while casting a half-lidded sideways gaze down at a parchment registration sheet beside her. On the worn bench sit a waxed envelope seal, a wooden inkwell, and a scratched brass pen nib holder. Everyday corridor details scatter nearby, including a fallen brass ticket stub, a dusty stack of exam notices on the side table, and stray chalk marks across the flagstones. To the left stretch towering gothic stone arches framing a sunlit courtyard, while the right recedes along a shadowed timber hallway toward closed double oak doors in the background. Slanted golden shafts of daylight illuminate drifting chalk dust across her desk area from a slightly low oblique three-quarter wide shot.",
     "promptTokens": [
-      "exam waiting hall",
-      "wooden bench",
-      "registration papers",
-      "sitting",
-      "leaning forward",
-      "tilting head",
-      "raised questioning hand",
-      "half-closed eyes",
-      "unbothered curious grin",
-      "looking at viewer",
-      "daytime",
-      "soft diffused daylight",
-      "clean hall shadows",
-      "pov",
-      "medium shot",
-      "eye level",
-      "depth of field"
+      "reclining on bench",
+      "chin on hand",
+      "looking down",
+      "half-lidded gaze",
+      "carved oak bench",
+      "parchment registration form",
+      "wax seal envelope",
+      "glass inkwell",
+      "wooden dip pen",
+      "gothic stone arches",
+      "limestone flagstones",
+      "sunlit courtyard",
+      "shadowed stone hallway",
+      "closed double oak doors",
+      "exam notice papers",
+      "ticket stub",
+      "chalk dust",
+      "slanted afternoon sunlight",
+      "dramatic stone shadows",
+      "dust motes",
+      "quiet hall atmosphere",
+      "slightly low angle",
+      "oblique composition",
+      "three-quarter view",
+      "candid wide shot",
+      "architectural depth of field"
     ],
     "negativeTokens": [
       "extra people"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -63,6 +72,41 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "In an eye-level POV medium shot on an exam hall waiting bench, she leans boldly close beside registration papers raising a questioning hand with half-closed curious eyes in soft diffused daylight."
+    "animaCaption": "She leans back along a heavy carved oak bench, resting her chin in one hand as she gazes half-lidded downward at an open parchment registration form beside her. A wax-sealed envelope, a glass inkpot, and a wooden dip pen rest on the bench seat. Nearby lie a dropped ticket stub, neat stacks of paper notices, and scuffed limestone flagstones. Tall sunlit stone arches rise on the left, while a dim corridor leads to thick oak doors on the right. Angled afternoon light catches drifting dust motes against deep stone shadows in a slightly low oblique wide view.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "an open parchment registration form with a wax seal and wooden dip pen",
+        "bbox": [
+          0.58,
+          0.48,
+          0.75,
+          0.66
+        ]
+      },
+      {
+        "caption": "tall gothic stone arches framing a bright sunlit courtyard",
+        "bbox": [
+          0.05,
+          0.02,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "closed double oak doors at the far end of a shadowed stone corridor",
+        "bbox": [
+          0.22,
+          0.74,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

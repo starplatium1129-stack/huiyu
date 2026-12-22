@@ -1,41 +1,55 @@
 {
   "kind": "blueprint",
   "id": "ao_futon_oversized_shirt_morning_daze",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2343,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-22T02:45:10.022381400+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "ao_futon_oversized_shirt_morning_daze",
     "characterId": "sorakado_ao",
     "outfitId": "oversized_sleep_shirt",
-    "title": "空门苍 · 清晨榻榻米上的无防备诱惑",
+    "title": "空门苍 · 清晨榻榻米被窝的慵懒初醒",
     "category": "私密温存",
-    "description": "山间偏房的和室里，宽大的男士衬衫扣子崩开了好几颗。苍趴在被褥上揉着睡眼惺忪的双眼，衬衫下摆堆积在大腿根部，半梦半醒间嘟囔着蹭了过来。",
-    "recommendedSize": "832x1216",
-    "location": "sunlit airy mountain tatami bedroom with rumpled blue-and-white futon",
-    "action": "苍趴在被褥上揉着睡眼惺忪的双眼，衬衫下摆堆积在大腿根部，半梦半醒间嘟囔着蹭了过来",
+    "description": "山间清晨空气通透，她趴卧在蓝白相间的柔软被褥上轻眨睡眼，目光漫无目的地停留在榻榻米边缘跳动的光影上。",
+    "recommendedSize": "1536x960",
+    "location": "阳光通透的山间榻榻米卧室",
+    "action": "俯卧在微乱的蓝白被褥上轻撑下巴，睡眼惺忪地望着纸门外明亮的绿意光斑",
     "timeOfDay": "morning",
-    "lighting": "bright cheerful morning sunshine pouring across tatami illuminating porcelain bare skin",
-    "camera": "cowboy shot, eye level",
-    "mood": "温存与柔媚",
-    "promptProse": "In a quiet tatami guest room washed in morning sunlight, Ao lies across the tousled futon rubbing her half-open eyes with a drowsy expression. Soft beams from the sliding window warm the bedding and wooden floor.",
+    "lighting": "通透温暖的清晨阳光透过格窗洒满草席，阴影清浅柔和",
+    "camera": "略低机位斜侧广角构图，凸显榻榻米肌理与山间庭院纵深",
+    "mood": "慵懒、自在、带着草木清香的夏日清晨",
+    "promptProse": "She lies lazily on her stomach across a rumpled blue-and-white futon on the sunlit tatami floor, resting her chin in her hand while looking away toward sunlit greenery outside. A plump buckwheat pillow sits next to a folded linen blanket and a low wooden tray holding a glass of barley tea. A paperback book laid face down, a wooden fan, and a tiny saucer clutter the woven mat beside the bedding. On the left, a plastered alcove holds a neat wooden shelf, while on the right sliding glass doors open onto a bright timber veranda in the leafy background. Warm morning sunbeams stripe across cool indoor shade as leaves rustle faintly beyond the eaves, framed in a low-angle three-quarter wide view with shallow depth of field.",
     "promptTokens": [
-      "futon",
-      "tatami",
-      "lying",
-      "on stomach",
-      "rubbing eyes",
-      "sleepy",
-      "looking at viewer",
-      "morning",
-      "window",
-      "sunlight",
-      "warm lighting",
-      "cowboy shot"
+      "lying on stomach",
+      "looking away",
+      "off-camera gaze",
+      "blue-and-white futon",
+      "tatami floor",
+      "buckwheat pillow",
+      "folded linen blanket",
+      "wooden tray",
+      "barley tea",
+      "paperback book",
+      "wooden fan",
+      "small saucer",
+      "plastered alcove",
+      "wooden shelf",
+      "sliding glass doors",
+      "timber veranda",
+      "leafy greenery",
+      "morning sunbeams",
+      "cool shade",
+      "lighting contrast",
+      "rustling leaves",
+      "low-angle view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Sprawled on her stomach across the morning futon, she rubs one sleepy eye as her oversized pale-blue shirt hangs unbuttoned off her shoulder and bunches high around her bare thighs in the sunlight.",
+    "animaCaption": "She lies on her stomach across a blue-and-white futon, resting her chin and looking away toward sunlit greenery. A buckwheat pillow sits next to a folded blanket and a wooden tray holding barley tea. A face-down paperback, a wooden fan, and a small saucer clutter the tatami mat edge. A plastered alcove sits on the left, while sliding glass doors open to a bright veranda in the right background. Morning sunbeams stripe cool shade as leaves rustle outside in a low-angle three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -51,6 +65,41 @@
       "bare thighs",
       "bare legs"
     ],
-    "nsfwProse": "Several buttons of her oversized pale-blue men's shirt have come undone, exposing her bare shoulders, collarbones, and upper thighs with no bottoms visible beneath the rumpled hem."
+    "nsfwProse": "Several buttons of her oversized pale-blue men's shirt have come undone, exposing her bare shoulders, collarbones, and upper thighs with no bottoms visible beneath the rumpled hem.",
+    "mossCharacterBox": [
+      0.22,
+      0.22,
+      0.84,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden tray with glass of barley tea",
+        "bbox": [
+          0.56,
+          0.7,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "plastered alcove and wooden shelf on left",
+        "bbox": [
+          0.12,
+          0.02,
+          0.84,
+          0.2
+        ]
+      },
+      {
+        "caption": "sliding glass doors opening onto timber veranda",
+        "bbox": [
+          0.06,
+          0.68,
+          0.48,
+          0.98
+        ]
+      }
+    ]
   }
 }

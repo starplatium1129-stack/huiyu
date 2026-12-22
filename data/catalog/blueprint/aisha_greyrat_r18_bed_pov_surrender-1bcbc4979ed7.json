@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_r18_bed_pov_surrender",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 493,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:25:37.899333700+00:00",
   "data": {
     "id": "aisha_greyrat_r18_bed_pov_surrender",
-    "title": "爱夏·锦衾微醺献媚",
+    "title": "爱夏 · 锦衾夜半的静谧倚靠",
     "outfitId": "nsfw_nude",
-    "action": "主观视角仰卧在凌乱的白色丝绸大床上，修长双腿大开呈M字姿态，完全展露润泽私密处，胸脯剧烈起伏，眼眸含泪羞怯承迎",
-    "location": "宅邸主卧丝绸大床",
+    "action": "半卧在蓬松被褥间轻拉柔软薄被边缘，侧过脸庞安静望向床畔烛台",
+    "location": "古典宅邸主卧宽大木柱床铺",
     "timeOfDay": "深夜",
-    "lighting": "床头罩壁灯投射的浓郁暖金聚光与床单阴影",
-    "mood": "极度娇羞、奉献与情欲交织",
-    "camera": "full-body shot, first-person view from above",
+    "lighting": "低照度暖黄烛光自床头柜漫开，深木色床帷阴影深沉温和",
+    "mood": "温存、恬静、微醺柔和的深夜氛围",
+    "camera": "低角度侧前方广角取景，浅景深凸显被褥纹理与远端纱帘，宽画幅",
     "category": "成人",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "adult_only",
       "pov",
@@ -31,23 +31,35 @@
       "night",
       "lamp"
     ],
-    "description": "深夜卧房的主卧大床上，第一人称主观视角（POV）俯视着卸下所有防线的爱夏。她全裸仰卧在微乱的象牙白真丝床单上，修长丰润的双腿顺应着视线大大敞开呈诱人的M字曲膝姿态，毫无遮掩地将晶莹润泽的花径幽谷全然奉献在明亮视线下。饱满高耸的雪峰随急促喘息剧烈起伏，粉嫩乳尖挺立颤动。她满面红霞、泪眼汪汪地仰视着镜头，双手紧紧抓着两侧的褶皱床单，唇瓣微启，低吟溢出。",
-    "promptProse": "She lies on the bed gripping the sheets with both hands and looking up toward the viewer, her knees raised and apart. Warm bedside light falls across the ivory sheets, leaving the canopy in shadow.",
+    "description": "深夜的主卧安静柔和，她侧身倚靠在蓬松的白色羽绒枕间，视线偏转望向床边晃动的烛影，指尖轻拢被角。",
+    "promptProse": "She lounges sideways among rumpled white pillows on the wide canopy bed, looking off to the side toward a flickering brass candlestick on the nightstand. A soft quilted blanket pools across the mattress beside a carved wooden headboard and a draped sheer canopy. An open leather-bound journal, a half-filled glass of water, and scattered dried flower petals rest near the bedside corner. On the left, heavy timber bedposts frame an arched stone hearth, while on the right tall leaded windows reveal a quiet garden in the dark background. Warm candlelight contrasts against cool midnight shadows as the sheer curtain sways gently, shot from a low-angle three-quarter wide view with shallow depth of field.",
     "promptTokens": [
-      "bedroom",
+      "lounging on bed",
+      "looking to the side",
+      "off-camera gaze",
       "canopy bed",
-      "ivory silk sheets",
-      "nude",
-      "lying",
-      "on back",
-      "knees up",
-      "spread legs",
-      "night",
-      "lying on back",
-      "grabbing sheets",
-      "looking up",
-      "looking at viewer",
-      "bedside lamp"
+      "white pillows",
+      "soft quilted blanket",
+      "carved wooden headboard",
+      "sheer canopy",
+      "brass candlestick",
+      "flickering candle",
+      "leather-bound journal",
+      "glass of water",
+      "dried flower petals",
+      "timber bedposts",
+      "arched stone hearth",
+      "leaded windows",
+      "night garden",
+      "candlelight",
+      "midnight shadows",
+      "lighting contrast",
+      "swaying curtain",
+      "low-angle view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "intimate bedroom"
     ],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -63,6 +75,41 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Lying on her back with her knees raised, her hands grip the sheets while she looks up toward the viewer."
+    "animaCaption": "She lounges sideways among white pillows on the canopy bed, looking to the side at a flickering brass candlestick. A soft quilted blanket pools beside the carved wooden headboard and a draped sheer canopy. An open leather journal, a glass of water, and dried flower petals add everyday evening clutter. Timber bedposts frame an arched hearth on the left, while tall leaded windows face a dark garden on the right background. Warm candlelight contrasts with cool midnight shadows as curtains sway slightly in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.85,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "flickering brass candlestick and glass of water",
+        "bbox": [
+          0.46,
+          0.74,
+          0.82,
+          0.94
+        ]
+      },
+      {
+        "caption": "arched stone hearth on the far left wall",
+        "bbox": [
+          0.18,
+          0.02,
+          0.78,
+          0.22
+        ]
+      },
+      {
+        "caption": "tall leaded window facing dark garden",
+        "bbox": [
+          0.06,
+          0.74,
+          0.44,
+          0.97
+        ]
+      }
+    ]
   }
 }

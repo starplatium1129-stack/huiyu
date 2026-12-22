@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_r18_lava_pool",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 735,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "赤身伫立在沸腾熔池边，红光勾勒身姿",
+    "action": "斜坐在高出熔池边缘的黑曜岩台上，单手撑住微热玄武岩面，偏头安静眺望翻涌的岩浆脉络",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate dramatic angle",
+    "camera": "低角度仰拍广角构图，放大炽热岩浆与巍峨黑石溶洞的宏大史诗比例",
     "category": "成人",
     "characterId": "laevatain_arknights",
-    "description": "地热工坊沸腾的红光照亮了整座岩洞，赤身伫立在池边的莱万汀身姿婀娜挺拔，火光在她紧致无暇的胴体上勾勒出动人心魄的完美轮廓。她向你张开双臂——「这里没有寒冷也没有顾虑……来吧，管理员，让我们在这片熔光之中尽情燃烧！」",
+    "description": "夜晚的炽热熔池岩岸赤红映天，她斜坐在黑曜岩峭壁边微靠岩柱，单手轻撑微烫石面，偏头静静凝望池中缓慢翻涌的橘红流光。",
     "id": "laevatain_arknights_r18_lava_pool",
     "kreaStyleHint": "",
-    "lighting": "deep lava glow",
-    "location": "塔罗斯熔池",
-    "mood": "危险旖旎",
+    "lighting": "炙热熔池自下方仰射出强烈橘红与金黄火光，在黑曜石断面勾勒出炽烈冷暖边缘",
+    "location": "赤焰翻涌的塔罗斯黑曜岩熔池岸边",
+    "mood": "炽烈庄严、末世史诗、沉静力量",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -26,20 +26,36 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Laevatain opens both arms toward the viewer from the basalt beside the molten pool. Low red lava glow outlines her figure and the near rock edge against the shadowed cavern walls.",
+    "promptProse": "She sits poised atop a flat basalt shelf overlooking a glowing pool of molten magma, bracing one hand against warm obsidian while looking away toward luminous drifting embers. Foreground details feature fractured volcanic glass slabs, glowing orange fissures, and curls of heat-shimmering ash near her feet. Dramatic cavern clutter includes jagged cooling slag boulders, powdery grey pumice dust, and crackling sparks rising from tiny vents. Towering striated rock pillars anchor the left cavern wall while blinding rivers of molten gold and crimson weave across the dark right horizon. Intense fiery under-lighting clashes fiercely against deep charcoal cavern shadows as sparks drift upward steadily, captured in a sweeping low-angle wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
-      "standing",
-      "open arms",
-      "lava",
-      "basalt",
-      "cavern",
-      "red glow",
-      "rim light"
+      "sitting on basalt ledge",
+      "looking away",
+      "molten lava pool",
+      "obsidian rock",
+      "glowing magma fissures",
+      "volcanic glass",
+      "drifting embers",
+      "ash dust",
+      "cooling slag boulders",
+      "pumice fragments",
+      "cavern pillars",
+      "crimson rivers",
+      "heat shimmer",
+      "rising sparks",
+      "fiery under-light",
+      "charcoal shadows",
+      "volcanic cavern",
+      "intense warmth",
+      "epic fantasy",
+      "dramatic solitude",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "high contrast",
+      "molten reflections"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "lava",
@@ -49,7 +65,42 @@
       "standing"
     ],
     "timeOfDay": "夜晚",
-    "title": "莱万汀 · 熔池畔",
-    "animaCaption": "She opens both arms toward the viewer from the basalt beside the molten pool."
+    "title": "莱万汀 · 熔池畔的炽焰沉思",
+    "animaCaption": "She sits on a flat basalt shelf overlooking a molten lava pool, bracing one hand on obsidian and looking away toward rising embers. Fractured volcanic glass, orange fissures, and ash dust mark the foreground. Cooling slag boulders and pumice fragments line the edge. Striated rock pillars tower on the left while glowing crimson rivers wind across the right cavern. Intense fiery under-light cuts through charcoal shadows as sparks float upward, framed in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing orange fissures across obsidian rock",
+        "bbox": [
+          0.68,
+          0.06,
+          0.95,
+          0.4
+        ]
+      },
+      {
+        "caption": "molten crimson lava river with sparks",
+        "bbox": [
+          0.46,
+          0.66,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "towering striated basalt cavern pillar",
+        "bbox": [
+          0.09,
+          0.02,
+          0.62,
+          0.28
+        ]
+      }
+    ]
   }
 }

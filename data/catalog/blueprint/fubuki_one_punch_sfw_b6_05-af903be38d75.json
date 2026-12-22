@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "fubuki_one_punch_sfw_b6_05",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1593,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "fubuki_one_punch_sfw_b6_05",
     "title": "吹雪 · 海滨俱乐部的冰镇提案",
     "category": "海滨度假",
     "characterId": "fubuki_one_punch",
     "outfitId": "sfw_beach",
-    "description": "吹雪穿着祖母绿连体泳装坐在遮阳篷下，桌上摆着冰镇饮料与一份被海风吹乱的企划；她按住纸张后抬眼微笑，仿佛连度假也能变成一场优雅而有利的谈判。",
+    "description": "日间的城市海滨私人俱乐部微风轻拂。她坐在遮阳篷下的休闲椅中，一手按住被海风吹起的企划书与冰饮，侧目专注审视文件内容。",
     "location": "city waterfront private club",
-    "action": "遮阳篷下按住被风吹乱的企划与冰饮，抬眼把度假变成优雅谈判",
+    "action": "坐在遮阳篷下按住被风吹起的企划书与冰饮，侧目审视文件内容",
     "timeOfDay": "日间",
-    "lighting": "warm afternoon light under a striped canopy",
-    "camera": "medium shot, horizontal framing",
-    "mood": "连海风都被她纳入行程管理",
+    "lighting": "bright coastal sun softened by striped canvas awning with cool teal sea reflections",
+    "camera": "slightly angled three-quarter candid wide shot across terrace table, shallow depth of field",
+    "mood": "composed, breezy, upscale",
     "sceneTags": [
       "swimsuit",
       "emerald_one_piece",
@@ -30,25 +30,39 @@
       "composed_smile",
       "afternoon_light"
     ],
-    "promptProse": "She pins the windblown proposal against the table beside the chilled drink and looks up toward the viewer; afternoon light filtered through the canopy softens her composed smile.",
+    "promptProse": "Sitting poised in a woven teak lounge chair under a shaded club canopy, she rests one hand firmly on curling printed pages and looks sideways to inspect the document lines. A frosted highball glass filled with amber iced drink and a lime wedge, a heavy chrome paperweight, and a leather portfolio folder sit across the slatted glass-top table. Scattered stainless paperclips, condensation rings on a cork coaster, and a tilted brass pen rest beside the breeze-ruffled sheets. Tall glass windbreaks edge the left deck, white linen pergola drapes billow along the right column, and shimmering turquoise harbor water stretches across the sunlit background. Bright coastal sun bounces teal water reflections beneath cool canopy shade as sheets flutter at their corners, framed in a slightly angled three-quarter candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "papers",
-      "drink",
-      "canopy",
-      "seaside",
-      "afternoon",
-      "medium shot",
-      "hand on papers",
-      "looking at viewer",
-      "smile",
-      "wind",
-      "filtered sunlight"
+      "sitting in lounge chair",
+      "pressing paper sheets",
+      "looking to the side",
+      "off-camera gaze",
+      "printed proposal pages",
+      "frosted iced glass",
+      "lime wedge",
+      "chrome paperweight",
+      "leather portfolio",
+      "glass-top table",
+      "brass pen",
+      "stainless paperclips",
+      "cork coaster",
+      "condensation rings",
+      "teak furniture",
+      "striped canvas awning",
+      "glass windbreak",
+      "billowing white drapes",
+      "turquoise harbor water",
+      "coastal sunlight",
+      "teal water reflections",
+      "shaded terrace",
+      "breeze motion",
+      "slightly angled view",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -58,6 +72,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "She pins the windblown proposal against the table beside the chilled drink and looks up."
+    "animaCaption": "She sits upright in a teak lounge chair beneath a shaded waterfront awning, pressing down curling pages while looking sideways to read them. A frosted glass of amber iced drink, a chrome paperweight, and a leather portfolio folder rest on the glass-top table. Loose paperclips, a damp cork coaster, and a brass pen clutter the corner beside the breeze-lifted papers. Glass windbreaks line the left deck, billowing white drapes frame the right pillar, and sparkling harbor water fills the far horizon. Cool awning shade contrasts with sunlit sea reflections while paper edges flutter in a slightly angled three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "frosted glass with lime wedge and chrome paperweight on glass table",
+        "bbox": [
+          0.58,
+          0.66,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "glass windbreak overlooking sparkling harbor water on left",
+        "bbox": [
+          0.1,
+          0.02,
+          0.62,
+          0.27
+        ]
+      },
+      {
+        "caption": "billowing white pergola drapes along right deck pillar",
+        "bbox": [
+          0.06,
+          0.74,
+          0.56,
+          0.97
+        ]
+      }
+    ]
   }
 }

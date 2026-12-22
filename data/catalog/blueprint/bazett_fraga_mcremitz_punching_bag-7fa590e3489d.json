@@ -1,40 +1,96 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_punching_bag",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2401,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_punching_bag",
     "characterId": "bazett_fraga_mcremitz",
     "outfitId": "training_wear",
     "title": "巴泽特·弗拉加·马克雷米兹 · 训练室的节奏",
     "category": "训练",
-    "description": "训练室里，沙袋还在轻轻晃动。她站稳脚步，抬手准备下一次练习。",
-    "location": "training room",
-    "action": "她站稳脚步，抬手准备下一次练习",
+    "description": "清晨的训练室里，她坐在长凳边缘活动手腕，目光落在一旁的沙袋与计时器上，调整着呼吸节奏。",
+    "location": "晨光透入的室内训练室",
+    "action": "坐在木质长凳边缘，微微前倾检查缠绕的手部护带，视线低垂望向地板与沙袋",
     "timeOfDay": "morning",
-    "lighting": "overhead gym light",
-    "camera": "full body",
-    "mood": "专注",
-    "promptProse": "Inside a boxing gym, Bazett stands in a focused southpaw stance before a heavy leather punching bag with wrapped hands raised. Overhead lights illuminate the gym mats and training gear around her.",
+    "lighting": "高窗斜射入清冷晨光，在橡胶地板与金属支架上勾出清晰明暗分界",
+    "camera": "略高的四分之三俯角，自然广角构图，浅景深",
+    "mood": "专注、克制、蓄势待发",
+    "promptProse": "She sits on the edge of a worn timber bench, leaning slightly forward while looking down at her raised wrists beside a heavy hanging leather bag. A brushed steel timer, a ceramic water bottle, and chalk dust rest on a low rubber mat in the foreground. Beside the bench sit a coiled jump rope, a folded linen cloth, and scuffed wooden tape dispensers left from earlier drills. Heavy mirror panels line the left wall, an arched rack of iron kettlebells fills the right side, and frosted clerestory windows span the quiet background. Crisp morning daylight cuts diagonally across floating chalk motes, framed from a slightly elevated three-quarter view as a candid wide shot with soft depth of field.",
     "promptTokens": [
-      "standing",
-      "boxing stance",
-      "punching bag",
-      "hand wraps",
-      "boxing gym",
-      "fluorescent lighting",
-      "focused expression",
-      "full body"
+      "sitting on bench",
+      "leaning forward",
+      "looking down",
+      "training room",
+      "heavy punching bag",
+      "leather texture",
+      "timber bench",
+      "rubber mat",
+      "steel timer",
+      "water bottle",
+      "chalk dust",
+      "jump rope",
+      "folded linen cloth",
+      "tape roll",
+      "wall mirror",
+      "iron kettlebells",
+      "clerestory window",
+      "morning daylight",
+      "diagonal sunbeam",
+      "floating dust",
+      "cool shadows",
+      "indoor gym",
+      "scuffed floor",
+      "quiet atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Set in a balanced southpaw stance before a heavy leather punching bag, she raises her wrapped fists with sharp, steady concentration. Bright overhead gym lights illuminate the mats and training gear surrounding her.",
+    "animaCaption": "She sits on a worn timber bench, looking down at her hands beside a heavy leather bag. A steel timer, water bottle, and chalk bowl rest on the rubber mat ahead. Nearby clutter includes a coiled jump rope, folded linen cloth, and adhesive tape rolls. Mirrors line the left wall, iron weights fill the right, and clerestory windows glow behind. Diagonal morning light illuminates drifting chalk dust, captured in a slightly elevated three-quarter candid wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy suspended leather punching bag hanging from iron chain",
+        "bbox": [
+          0.1,
+          0.62,
+          0.78,
+          0.86
+        ]
+      },
+      {
+        "caption": "brushed steel timer and water bottle resting on rubber mat",
+        "bbox": [
+          0.68,
+          0.1,
+          0.9,
+          0.27
+        ]
+      },
+      {
+        "caption": "row of dark iron kettlebells along the right rack",
+        "bbox": [
+          0.56,
+          0.78,
+          0.92,
+          0.96
+        ]
+      }
+    ]
   }
 }

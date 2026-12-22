@@ -1,56 +1,60 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_sofa_sweater",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 891,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "侧身斜倚在研讨会休息室真皮沙发上，黑色毛衣领口自然拉至肩侧，修长双腿包裹黑丝优雅交叠于沙发，金红光环微倾，目光含蓄凝望",
+    "action": "侧身斜倚在真皮沙发扶手旁，双腿优雅交叠在靠垫侧边，视线垂向茶几上热气微升的玻璃茶壶",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "cowboy shot, reclining on sofa, eye level, soft warm lighting",
+    "camera": "略高角度四分之三广角取景，柔和浅景深",
     "category": "成人私密",
     "characterId": "tsukatsuki_rio",
     "coverageTags": [
       "daily"
     ],
-    "description": "研讨会高层专属休息室内，莉音神态从容地斜倚在深色真皮沙发上。宽松的黑色针织毛衣滑落单侧香肩，展现出优雅分明的锁骨与白皙肌肤。黑色百褶短裙下，包裹在透肉黑丝中的修长双腿在沙发边缘自然交叠，黑色高跟鞋轻搭垫旁。红宝石般的眼眸在落地暖灯与窗外城市霓虹交错下，卸去白日的锐利防备，流露出只属于此刻的温柔。",
+    "description": "夜间安静的研讨会休息室内，她斜倚在深色真皮沙发一端，头顶微光光环轻倾，侧眸望向茶几上的热茶。",
     "id": "tsukatsuki_rio_sofa_sweater",
     "kreaStyleHint": "",
-    "lighting": "暖色落地灯",
-    "location": "研讨会休息室沙发",
-    "mood": "慵懒支配",
+    "lighting": "角落暖黄落地灯洒出柔和光晕，窗外冷灰夜色轻笼沙发背部",
+    "location": "现代极简研讨会休息室，深棕真皮沙发、低矮玻璃茶几与落地灯",
+    "mood": "松弛、安静、优雅、微暖",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "charcoal_offshoulder_knit",
-    "promptProse": "Tsukatsuki Rio reclining gracefully on a sleek black leather sofa, black knit sweater slipping off one shoulder revealing her delicate collarbone, wearing a black pleated skirt and sheer black pantyhose with crossed legs, red geometric halo glowing softly, ruby-red eyes, looking at viewer with calm affection, panoramic city night view, warm ambient floor lamp.",
+    "promptProse": "She reclines sideways along a supple dark leather lounge sofa with her legs folded comfortably to one side and a soft glowing halo tilted above her hair, looking down at a clear glass teapot on the low table. A smoked-glass coffee table holds two ceramic teacups, a wooden coaster set, and a neatly folded linen cloth beside an amber jar. A forgotten tablet propped against a soft blanket, a slim notebook, and an overturned silver teaspoon add relaxed late-night clutter near the cushion edge. A tall brushed-brass floor lamp glows warmly in the left corner next to framed minimalist prints, while wide horizontal windows overlook quiet dark rooftops across the right background. Warm golden lamp illumination wraps across deep cool slate shadows as wisps of tea steam curl upward in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "halo",
-      "very long hair",
-      "hairclip",
-      "black sweater",
-      "off-shoulder sweater",
-      "collarbone",
-      "bare shoulders",
-      "cleavage",
-      "black pleated skirt",
-      "black pantyhose",
-      "high heels",
-      "crossed legs",
-      "reclining on sofa",
-      "hand on cushion",
-      "looking at viewer",
-      "subtle blush",
-      "floor lamp",
-      "panoramic window",
-      "city lights at night",
-      "warm ambient lighting",
-      "cowboy shot"
+      "reclining sideways",
+      "leather sofa",
+      "soft glowing halo",
+      "looking down",
+      "lounge room",
+      "glass teapot",
+      "ceramic teacups",
+      "wooden coasters",
+      "folded linen cloth",
+      "smoked-glass table",
+      "tablet",
+      "soft blanket",
+      "slim notebook",
+      "teaspoon",
+      "brass floor lamp",
+      "framed prints",
+      "wide window",
+      "dark rooftops",
+      "tea steam",
+      "warm lamplight",
+      "cool slate shadows",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "lounge",
@@ -63,8 +67,43 @@
       "intimate"
     ],
     "timeOfDay": "夜晚",
-    "title": "调月莉音 · 沙发高领毛衣半褪",
-    "animaCaption": "She reclines on the dark leather sofa in an off-shoulder black sweater with crossed pantyhose legs.",
-    "compositionIntent": "single"
+    "title": "调月莉音 · 休息室沙发的夜色小憩",
+    "animaCaption": "She reclines sideways on a dark leather sofa with a glowing halo tilted above, looking down at a glass teapot. A smoked-glass coffee table holds two ceramic teacups, wooden coasters, and a folded linen cloth. A tablet beside a soft blanket, a slim notebook, and a teaspoon clutter the cushion edge. A brass floor lamp glows beside framed prints on the left, while dark rooftops appear past right windows. Warm lamplight softens cool slate shadows as steam curls in a slightly elevated three-quarter view, candid wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.17,
+      0.24,
+      0.85,
+      0.75
+    ],
+    "mossObjects": [
+      {
+        "caption": "Brushed-brass floor lamp glowing beside minimalist wall print",
+        "bbox": [
+          0.06,
+          0.03,
+          0.62,
+          0.21
+        ]
+      },
+      {
+        "caption": "Smoked-glass coffee table with steaming glass teapot",
+        "bbox": [
+          0.64,
+          0.28,
+          0.9,
+          0.64
+        ]
+      },
+      {
+        "caption": "Horizontal night window overlooking dark urban rooftops",
+        "bbox": [
+          0.1,
+          0.76,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

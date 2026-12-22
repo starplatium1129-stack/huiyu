@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "platinum_amusement_park_carousel",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3101,
   "createdAt": "2026-11-08T12:40:12.822104+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "platinum_amusement_park_carousel",
     "characterId": "platinum_arknights",
     "outfitId": "amusement_park_casual",
-    "title": "白金 · 游乐园的回眸浅笑",
+    "title": "白金 · 游乐园旋转木马前的微光",
     "category": "日常约会",
-    "description": "【卡西米尔主题乐园·黄昏】旋转木马的金色灯带在薄暮中次第亮起，白金一只手拿着印有天马图案的草莓可丽饼，另一只手轻轻拉住身侧同行者的衣角，难得露出毫无防备的温柔微笑：“博士，说好了今天不谈公事。”",
-    "location": "卡西米尔主题乐园旋转木马前",
-    "action": "手持可丽饼回首牵衣角微笑",
+    "description": "黄昏薄暮的卡西米尔主题乐园内，旋转木马暖黄灯串次第亮起，她轻坐在木质长椅扶手旁，手持纸卷可丽饼侧首望向缓缓转动的华盖。",
+    "location": "卡西米尔主题乐园旋转木马前，铺砖广场与暖黄灯串",
+    "action": "坐在旋转木马外的长椅边缘，手持纸卷可丽饼微微侧首，含笑望向旋转的彩灯木马",
     "timeOfDay": "黄昏薄暮",
-    "lighting": "旋转木马金色暖光灯带与暮色晚霞",
-    "camera": "平视半身特写，背景暖色光斑虚化",
-    "mood": "温情轻松",
+    "lighting": "木马琥珀色灯串与天际紫粉暮色交织，映出柔和轮廓光",
+    "camera": "略微侧后的 candid 广角构图，虚化前景灯串营造浪漫景深",
+    "mood": "轻快、温柔、带着难得放松的笑意",
     "sceneTags": [
       "standing",
       "holding food",
@@ -27,31 +27,81 @@
       "twilight",
       "gentle smile"
     ],
-    "promptProse": "At an amusement park during dusk, warm golden lights illuminate a vintage merry-go-round in the soft blurred background. Platinum holds a sweet strawberry crepe wrapped in decorative paper, turning around with a gentle relaxed smile. Her long silver hair catches the twilight reflections, looking affectionately at the viewer.",
-    "animaCaption": "Pausing at a twilight amusement park with a paper-wrapped strawberry crepe in hand, she turns back toward the viewer with a gentle blush and soft smile. Warm golden carousel lights bloom into rich bokeh behind her.",
+    "promptProse": "She sits casually on the slatted edge of a wrought-iron park bench outside the glowing carousel, looking to the side toward the turning horses while holding a paper-wrapped crepe. A striped popcorn cup, a folded park map, and a ribboned string bag rest beside her on the warm wood planks. Scattered along the cobblestone border are fallen blossom petals, a discarded ticket stub, and a brass trash receptacle catching stray lantern reflections. On the left, leafy ornamental shrubs and a decorative lamp post frame the walkway, while the right and background burst with the ornate golden carousel canopy and blurred evening crowds. Warm amber carnival bulbs contrast softly with fading lavender twilight sky as lights shimmer across the tiles, captured in a candid three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She sits on the edge of a wrought-iron bench near the carousel, looking sideways at the turning lights while holding a paper-wrapped crepe. A striped popcorn cup, folded map, and string bag sit on the wooden slats. Blossom petals, a ticket stub, and a brass bin dot the cobblestones. Ornamental shrubs and a lamp post anchor the left while the golden carousel canopy fills the right background. Amber carnival bulbs meet lavender twilight in a candid three-quarter wide shot.",
     "promptTokens": [
-      "solo",
-      "standing",
-      "turning around",
-      "holding food",
-      "crepe",
-      "amusement park",
-      "carousel",
-      "bokeh",
-      "twilight",
-      "warm lights",
+      "sitting on bench",
+      "looking to the side",
+      "off-camera gaze",
       "gentle smile",
-      "happy",
-      "blush",
-      "medium shot"
+      "paper wrapped crepe",
+      "amusement park carousel",
+      "golden canopy lights",
+      "wrought iron bench",
+      "striped popcorn cup",
+      "folded park map",
+      "string bag",
+      "cobblestone plaza",
+      "fallen petals",
+      "ticket stub",
+      "brass receptacle",
+      "ornamental shrubs",
+      "decorative lamp post",
+      "evening crowd bokeh",
+      "warm carnival bulbs",
+      "lavender twilight sky",
+      "amber reflections",
+      "photo background",
+      "modern theme park",
+      "soft motion blur",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "romantic dusk lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.9,
+      0.52
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing ornate carousel canopy with amber bulbs",
+        "bbox": [
+          0.1,
+          0.54,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "striped popcorn cup and folded park map",
+        "bbox": [
+          0.64,
+          0.52,
+          0.86,
+          0.74
+        ]
+      },
+      {
+        "caption": "ornamental lamp post beside leafy shrubs",
+        "bbox": [
+          0.12,
+          0.03,
+          0.76,
+          0.21
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "waguri_fireworks_yukata_wishing_gaze",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1506,
   "createdAt": null,
-  "updatedAt": "2026-12-08T13:05:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "waguri_fireworks_yukata_wishing_gaze",
     "title": "和栗薰子 · 烟花下收好的金鱼袋",
     "category": "街头约会",
     "characterId": "waguri_kaoruko",
     "outfitId": "festive_summer_yukata",
-    "description": "夏祭河岸，薰子穿蓝色朝颜花浴衣与黄色腰带，黑紫长发别着小花簪。她双手小心托住金鱼袋，听见烟花升空后抬起头，蓝色眼睛映着一瞬光亮，笑容因为惊喜变得更灿烂。",
-    "location": "夏祭河岸",
-    "action": "双手托稳金鱼袋，听见烟花升空后惊喜抬头。",
+    "description": "夏祭河岸的石阶上，她安稳坐下，双手小心托着装着小金鱼的透明水袋，听见远处烟花升空后惊喜地侧仰起头望向夜空。",
+    "location": "夏祭河岸石阶与夜空",
+    "action": "坐在河岸石阶上，双手温柔护住透明金鱼袋，听到呼啸声后惊喜抬头望向河面上空绽放的烟花",
     "timeOfDay": "night",
-    "lighting": "warm lantern fill and distant fireworks",
-    "camera": "heartwarming three-quarter medium shot along night festival riverbank framing upturned gaze and fireworks",
-    "mood": "盛夏誓言、深情不移",
+    "lighting": "远处烟花绽放的暖金与淡粉光辉照亮水波与侧脸，与河岸深蓝夜色交相辉映",
+    "camera": "略低角度的斜侧广角，将河岸石阶、粼粼水光与高空烟花自然收纳进画面，宽画幅",
+    "mood": "欣喜、纯粹、带着夏日夜晚温柔心愿的浪漫时刻",
     "sceneTags": [
       "summer_festival",
       "riverbank",
@@ -31,26 +31,38 @@
       "lantern_light",
       "medium_shot"
     ],
-    "promptProse": "Framed in a heartwarming three-quarter medium shot along the lantern-lit summer festival riverbank at night, Kaoruko stands carefully cradling a clear goldfish bag in both hands and looks up in delighted surprise as bright fireworks blossom across the sky, reflecting warmly in her blue eyes. Soft golden lantern light fills her joyful smile.",
+    "promptProse": "She sits on a smooth stone riverbank step during a summer festival, cradling a clear water bag with a tiny orange goldfish in both hands while looking up and away toward blossoming fireworks over the river. Resting beside her on the stone sit a folding paper fan, a wooden drink cup holder, and a small knotted paper lantern glow casting warm light across the steps. Details include damp grass blades sprouting along the concrete seam, faint confetti flecks near her feet, and tiny condensation droplets beading inside the goldfish bag. To the left, tall reeds lean beside glowing lantern poles; to the right, calm dark water reflects shimmering streaks of gold and rose; behind, distant wooden bridge silhouettes rest beneath bursting sparks. Warm amber firework light contrasts with deep indigo river shadows as ripples spread across the surface, in a low-angle three-quarter wide shot.",
     "promptTokens": [
+      "sitting on stone steps",
+      "looking up away",
+      "cradling goldfish bag",
+      "clear water bag",
+      "small orange goldfish",
       "summer festival riverbank",
-      "wooden festival rail",
-      "standing",
-      "holding goldfish bag",
-      "both hands cradling bag",
-      "looking up",
-      "sparkling delighted smile",
-      "floral hair ornament",
-      "night",
-      "blooming fireworks in sky",
-      "warm festival lantern glow",
-      "colored sky reflections",
-      "medium shot",
+      "folding paper fan",
+      "paper lantern glow",
+      "damp grass blades",
+      "confetti flecks",
+      "condensation droplets",
+      "tall river reeds",
+      "lantern poles",
+      "dark reflective water",
+      "distant wooden bridge",
+      "blossoming fireworks",
+      "falling golden sparks",
+      "water ripples",
+      "deep indigo night",
+      "warm amber glow",
+      "rose firework light",
+      "low-angle wide shot",
       "three-quarter view",
-      "depth of field"
+      "candid framing",
+      "shallow depth of field",
+      "romantic festival mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -58,6 +70,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In a heartwarming three-quarter medium shot at a night festival riverbank, she stands cradling a goldfish bag in both hands and looking up with a delighted smile as fireworks bloom above warm lantern light."
+    "animaCaption": "She sits on a stone riverbank step, cradling a clear water bag containing a small goldfish while looking up and away toward fireworks above the water. A folding paper fan, a wooden cup holder, and a glowing lantern sit beside her. Damp grass shoots, scattered confetti flecks, and water droplets inside the bag add detail. Reeds and lantern poles line the left, dark reflective water stretches right, and a distant bridge rests beneath falling sparks. Golden firework light meets indigo night in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.26,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear goldfish water bag",
+        "bbox": [
+          0.46,
+          0.36,
+          0.7,
+          0.56
+        ]
+      },
+      {
+        "caption": "folding paper fan on stone step",
+        "bbox": [
+          0.72,
+          0.14,
+          0.88,
+          0.34
+        ]
+      },
+      {
+        "caption": "glowing festival paper lantern",
+        "bbox": [
+          0.22,
+          0.1,
+          0.52,
+          0.24
+        ]
+      }
+    ]
   }
 }

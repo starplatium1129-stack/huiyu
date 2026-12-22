@@ -1,52 +1,98 @@
 {
   "kind": "blueprint",
   "id": "power_devil_hunter_shirt_unbutton_sweat",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2688,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "power_devil_hunter_shirt_unbutton_sweat",
     "characterId": "power",
     "outfitId": "public_safety_devil_hunter_suit",
-    "title": "帕瓦 · 恶魔讨伐后的白衬衫微敞",
+    "title": "帕瓦 · 恶魔讨伐后的废墟得意小憩",
     "category": "战斗高光",
-    "description": "激战过后的城市雨后废墟中，巨大的血之大槌化为血汽消散。帕瓦一把扯掉公安制服外套与黑领带，单手叉腰站在碎石之上。白衬衫纽扣崩开两颗，露出精致白皙的锁骨与小巧起伏的胸脯。尖锐的犬齿微露，一头淡金色长发在硝烟与晚风中狂舞，血之恶魔神情狂傲嚣张，却把信任的后背完完全全留给了你。",
-    "action": "一把扯掉公安制服外套与黑领带，单手叉腰站在碎石之上，白衬衫纽扣崩开两颗",
-    "recommendedSize": "832x1216",
-    "location": "post-battle urban alleyway with cracked concrete and steam vents",
+    "description": "硝烟未散的黄昏战后小巷里，她豪放地盘腿坐在破裂混凝土石块上，单手高举赤红锤柄仰天大笑。",
+    "action": "盘腿坐在战后碎石混凝土块上单手举着锤柄大笑",
+    "recommendedSize": "1536x960",
+    "location": "战后弥漫蒸汽与碎石的黄昏都市小巷",
     "timeOfDay": "sunset",
-    "lighting": "smoky dramatic sunset backlighting figure through industrial dust",
-    "camera": "cowboy_shot",
-    "mood": "坚毅与野性",
-    "promptProse": "Standing triumphantly atop urban rubble after a fierce devil battle, Power yanks open her white collared shirt at the throat. Her red horns glow in the smoky sunset as she bares sharp fangs in an ecstatic, cocky grin.",
+    "lighting": "浓烈橘红晚霞逆光穿透蒸汽，与废墟深灰阴影形成粗粝反差",
+    "camera": "略低仰角斜侧广角抓拍，增强胜利张力与碎石前景层次",
+    "mood": "狂放得意，战后释放的张扬活力",
+    "promptProse": "She sits cross-legged atop a jagged chunk of cracked concrete rubble in the smoky alley, looking off to the side with a triumphant grin while thrusting the handle of a crimson mallet upward. A dented metal trash can, snapped rebar rods, and a discarded wooden crate splinter clutter the ruined pavement beside the slab. Loose gravel dust, scorch marks from battle, and a knocked-over traffic cone rest near her feet beneath the broken curb. Hissing steam vents and scarred brick walls rise steeply to the left, while burning orange sunset clouds pour between tilted apartment blocks on the right. Fiery sunset backlighting contrasts sharply with gritty cool alley shadows as warm steam curls rapidly upward in a low-angle three-quarter wide shot with depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "long hair",
+      "sitting",
+      "cross-legged",
+      "on rubble",
+      "looking to the side",
       "red horns",
-      "horns",
-      "yellow eyes",
-      "fangs",
-      "white shirt",
-      "open collar",
-      "loosened necktie",
-      "collarbone",
-      "standing",
-      "rubble",
-      "ruins",
+      "triumphant grin",
+      "laughing",
+      "crimson mallet",
+      "post-battle",
+      "urban alleyway",
+      "cracked concrete",
+      "steam vents",
+      "bent rebar",
+      "dented trash can",
+      "broken crate",
+      "traffic cone",
+      "scorch marks",
+      "gravel dust",
+      "brick walls",
       "sunset",
-      "wind",
-      "smirk",
-      "looking at viewer",
-      "cowboy shot"
+      "orange backlight",
+      "dark shadows",
+      "rising steam",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "gritty atmosphere",
+      "cinematic"
     ],
     "negativeTokens": [],
-    "animaCaption": "Power standing proudly on rubble in an open white shirt, baring fangs in victory.",
+    "animaCaption": "Sitting cross-legged on cracked concrete rubble, she grins sideways triumphantly while raising a crimson mallet handle high. A dented trash can, bent rebar, and splintered wooden crates surround the broken slab. Gravel dust, scorch marks, and a fallen traffic cone lie near her feet. Hissing steam vents and scarred brick walls climb the left, while sunset clouds glow between buildings on the right. Fiery dusk backlight meets dark alley shadows as thick steam rises in a low-angle wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "dented metal trash can and bent rebar on pavement",
+        "bbox": [
+          0.56,
+          0.04,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "hissing steam vent along scarred brick alley wall",
+        "bbox": [
+          0.12,
+          0.02,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "fallen orange traffic cone and shattered concrete chunks",
+        "bbox": [
+          0.64,
+          0.68,
+          0.9,
+          0.94
+        ]
+      }
+    ]
   }
 }

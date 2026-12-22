@@ -1,42 +1,58 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_mansion_tea_reunion",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1982,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "aozaki_aoko_mansion_tea_reunion",
     "characterId": "aozaki_aoko",
-    "title": "苍崎青子 · 久远寺洋馆的午后重逢",
+    "title": "苍崎青子 · 洋馆午后红茶时光",
     "outfitId": "misaki_school_uniform",
     "category": "昔日回忆",
-    "description": "阳光明媚的洋馆大厅雕花落地窗前，青子舒舒服服地陷在丝绒扶手椅里，优雅翘起修长的双腿。双手端着冒热气的红茶瓷杯，嘴角浮现出一抹久别重逢的温柔。",
-    "recommendedSize": "832x1216",
-    "location": "victorian mansion living room",
-    "action": "双手端着冒热气的红茶瓷杯，嘴角浮现出一抹久别重逢的温柔",
+    "description": "典雅的维多利亚风洋馆客厅里，她倚坐在古董扶手椅上交叠双腿，双手端着冒热气的红茶瓷杯安静望向窗外庭院。",
+    "recommendedSize": "1536x960",
+    "location": "阳光柔和的维多利亚风格洋馆客厅",
+    "action": "倚坐古董扶手椅交叠双腿，双手端着热红茶望向窗景",
     "timeOfDay": "day",
-    "lighting": "golden afternoon rays streaming through arched window",
-    "camera": "medium shot, side-angled three-quarter parlor view beside the tall sunlit window",
-    "mood": "幽微与治愈",
-    "promptProse": "Captured from a side-angled three-quarter perspective in the sunlit Victorian parlor of Kuonji mansion, Aozaki Aoko sits back with crossed legs in a plush antique armchair, holding a steaming ornate teacup with a calm, gently nostalgic smile.",
+    "lighting": "午后天光透过拱形格栅窗柔和洒落，茶杯瓷釉与铜器泛出温润光泽",
+    "camera": "略高角度斜侧宽景，古典室内景深",
+    "mood": "典雅、怀旧、从容",
+    "promptProse": "She settles deeply into an antique tufted velvet armchair with her legs crossed, holding a steaming porcelain teacup and looking sideways out the garden window. A carved mahogany tea table displays a matching silver teapot, a two-tiered pastry stand, and a small cream pitcher in the midground. A tarnished teaspoon, scattered biscuit crumbs on a lace doily, and a folded linen napkin rest carelessly beside the saucer. High multipane windows framed by dark green drapes occupy the right background, while paneled wainscot walls and a grandfather clock stand on the left. Soft cream afternoon light contrasts gently with rich espresso shadows as delicate tea steam rises in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "mansion",
-      "living room",
-      "armchair",
-      "sitting",
+      "sitting in armchair",
       "crossed legs",
-      "teacup",
-      "steam",
-      "gentle smile",
-      "looking at viewer",
-      "sunlight",
-      "window light",
+      "holding teacup",
+      "looking out window",
+      "off-camera gaze",
+      "photo background",
+      "victorian living room",
+      "antique velvet armchair",
+      "porcelain teacup",
+      "curling tea steam",
+      "mahogany tea table",
+      "silver teapot",
+      "tiered pastry stand",
+      "cream pitcher",
+      "silver teaspoon",
+      "lace doily",
+      "linen napkin",
+      "multipane windows",
+      "dark green drapes",
+      "grandfather clock",
+      "wainscot wall panels",
+      "garden view",
+      "soft cream daylight",
+      "espresso shadows",
+      "slightly elevated angle",
       "three-quarter view",
-      "side angle",
-      "medium shot"
+      "candid wide shot",
+      "depth of field",
+      "classic elegance",
+      "realistic interior"
     ],
-    "animaCaption": "Framed from a side-angled three-quarter perspective inside the Victorian parlor of Kuonji mansion, Aoko lounges with crossed legs in an antique armchair holding a steaming teacup. Bright afternoon window light softens her relaxed, welcoming smile.",
+    "animaCaption": "She relaxes in an antique tufted armchair with crossed legs, cradling a warm porcelain teacup while looking sideways out the garden window. A carved mahogany tea table holds a silver teapot, a two-tier cake stand, and a cream pitcher. A silver teaspoon, a lace doily, and a folded linen cloth rest casually near the cup saucer. Tall multipane windows brighten the right background, while paneled walls and a grandfather clock anchor the left side. Soft afternoon daylight blends with deep walnut shadows as thin steam drifts upward in a slightly elevated candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -51,6 +67,41 @@
       "window_light",
       "three_quarter_view",
       "side_angle"
+    ],
+    "mossCharacterBox": [
+      0.17,
+      0.29,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved mahogany tea table with silver teapot and cake stand",
+        "bbox": [
+          0.56,
+          0.69,
+          0.94,
+          0.96
+        ]
+      },
+      {
+        "caption": "tall grandfather clock set against paneled left wall",
+        "bbox": [
+          0.06,
+          0.03,
+          0.82,
+          0.23
+        ]
+      },
+      {
+        "caption": "multipane garden window framed by dark drapes on upper right",
+        "bbox": [
+          0.05,
+          0.7,
+          0.48,
+          0.97
+        ]
+      }
     ]
   }
 }

@@ -1,51 +1,63 @@
 {
   "kind": "blueprint",
   "id": "alya_r18_sofa_morning_shirt",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 786,
   "createdAt": null,
-  "updatedAt": "2026-11-01T06:42:08.449845+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "倚着阳台栏杆，晨风吹起银发与睡裙下摆",
+    "action": "坐在藤编椅上轻倚栏杆，侧头静看城市初醒的晨曦",
     "adult": true,
     "adultArtistHint": "@rella",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "medium shot",
+    "camera": "略高角度四分之三宽幅构图，透视展现阳台与远方城市",
     "category": "成人",
     "characterId": "alisa_mikhailovna_kujou",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "清晨的高层公寓阳台，晨风把晾着的衬衫吹得鼓起。艾莉莎只穿着那件大号睡衣倚在栏杆边，银发被风扬起，睡裙下摆轻轻翻飞。她眯起眼眺望晨光中的城市，回头时语气依然逞强——「……才不是特意早起等你。只是、只是阳台的风很舒服而已！」",
+    "description": "清晨的高层公寓阳台上，她坐在藤编单人椅上倚靠着玻璃栏杆，侧头远眺天际线泛起的淡金晨光。",
     "id": "alya_r18_sofa_morning_shirt",
     "kreaStyleHint": "",
-    "lighting": "soft golden morning light, gentle breeze, hazy city skyline glow",
-    "location": "高层公寓晨光阳台",
-    "mood": "清爽娇矜",
+    "lighting": "柔和的淡金色晨光从城市楼宇间斜射而来，与室内冷灰阴影柔和过渡",
+    "location": "高层公寓的清晨玻璃阳台",
+    "mood": "清新、开阔而带晨间松弛感",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "oversized_nightshirt",
-    "promptProse": "She leans against the balcony railing and looks back from the hazy city skyline in golden morning light. The breeze lifts her hair and nightshirt hem while a shirt billows on the drying line behind her.",
+    "promptProse": "She sits comfortably in a low woven rattan chair beside the clear glass balcony railing, looking away toward the pale golden dawn breaking over distant apartment towers. A small matte ceramic mug rests on a compact metal bistro table next to a terracotta pot of trailing rosemary and an open notebook. Realistic balcony clutter includes a folded soft blanket draped over the chair corner, a cork coaster, and a wooden clothespin resting on the tiled sill. To the left, sliding aluminum glass doors lead back into a cool quiet living room; to the right, crisp morning sky opens over wide city rooftops and drifting cirrus clouds. Warm sunrise edge light contrasts with cool blue urban shade as gentle breeze sways the herb leaves, framed in a slightly elevated three-quarter wide shot with soft depth of field.",
     "promptTokens": [
-      "balcony",
-      "railing",
-      "standing",
-      "leaning",
-      "light blue silk nightshirt",
-      "oversized shirt",
-      "white piping",
-      "pearl buttons",
-      "wind",
-      "cityscape",
-      "morning",
-      "medium shot",
-      "looking back",
-      "clothesline",
-      "billowing shirt",
-      "sunlight"
+      "sitting in chair",
+      "looking away",
+      "off-camera gaze",
+      "apartment balcony",
+      "woven rattan chair",
+      "glass railing",
+      "ceramic mug",
+      "metal bistro table",
+      "potted rosemary",
+      "open notebook",
+      "soft blanket",
+      "cork coaster",
+      "wooden clothespin",
+      "sliding glass doors",
+      "living room interior",
+      "city skyline",
+      "morning rooftops",
+      "cirrus clouds",
+      "pale golden sunrise",
+      "cool urban shadow",
+      "gentle breeze",
+      "swaying leaves",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "morning atmosphere"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "balcony",
@@ -57,7 +69,42 @@
       "silver_hair"
     ],
     "timeOfDay": "清晨",
-    "title": "艾莉莎·九条 · 晨光阳台的凉风与银发",
-    "animaCaption": "The breeze lifts her hair and hem; a shirt billows on the clothesline behind her."
+    "title": "艾莉莎 · 晨光阳台的凉风",
+    "animaCaption": "She sits in a woven rattan chair beside the glass balcony railing, looking away at pale golden dawn over distant towers. A ceramic mug rests on a small metal table beside potted rosemary and an open notebook. A folded soft blanket, cork coaster, and wooden clothespin add quiet balcony clutter. Sliding glass doors open toward a dim living room on the left, while city rooftops stretch right. Warm sunrise contrasts with cool morning shade as breeze moves the leaves, captured in an elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.85,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "metal bistro table with ceramic mug and notebook",
+        "bbox": [
+          0.56,
+          0.56,
+          0.86,
+          0.82
+        ]
+      },
+      {
+        "caption": "terracotta pot of rosemary swaying in morning breeze",
+        "bbox": [
+          0.42,
+          0.72,
+          0.64,
+          0.9
+        ]
+      },
+      {
+        "caption": "glass balcony railing overlooking hazy sunrise skyline",
+        "bbox": [
+          0.16,
+          0.58,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

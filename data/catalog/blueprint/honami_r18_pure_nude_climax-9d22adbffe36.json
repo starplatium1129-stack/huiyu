@@ -1,49 +1,55 @@
 {
   "kind": "blueprint",
   "id": "honami_r18_pure_nude_climax",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1894,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "honami_r18_pure_nude_climax",
     "characterId": "ichinose_honami",
-    "title": "一之濑帆波 · 纯白被褥里的深情绝顶",
+    "title": "一之濑帆波 · 纯白被褥间的静夜柔光",
     "category": "私密情欲",
     "outfitId": "nsfw_nude",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tony taka",
-    "description": "温暖安静的卧室大床上，一之濑帆波温柔地侧卧在整洁的白色床单间。草莓金色长发如云朵般散落枕上，白皙肌肤在床头暖灯下染着淡淡的粉晕。她双手微微环抱着柔软的白羽枕头，水润的眼眸泛着动人的水汽与羞红，带着无与伦比的体贴与爱意微笑着注视你。",
-    "action": "侧卧在纯白床单之间，长发如暖阳般散落枕畔，双手微抱着松软抱枕遮掩娇躯，水蓝眸子含着羞怯泪花与动情笑意，呼吸微促地注视着眼前之人",
-    "location": "深夜主卧室纯白大床",
+    "description": "深夜主卧室柔和安静，她侧卧于松软的纯白床单间怀抱软枕，双眸微垂静听窗外微风。",
+    "action": "侧卧于松软的纯白被褥之间，双手轻环怀中的抱枕，长发散落枕畔，目光柔顺望向低垂的台灯",
+    "location": "深夜主卧室铺着纯白软被的大床",
     "timeOfDay": "深夜",
-    "mood": "深情绝顶",
-    "lighting": "床头台灯洒在雪白肌肤上的暖黄光芒",
-    "camera": "cowboy shot, slightly high-angle three-quarter bedside view under warm lamplight",
+    "mood": "柔和、安详、温暖细腻",
+    "lighting": "床头柔暖夜灯映亮白棉褶皱，远端窗帘处透进清浅蓝灰月光",
+    "camera": "略高斜侧广角抓拍，利用前景软被褶皱与暖光晕染出柔和景深",
     "promptTokens": [
-      "strawberry blonde hair",
-      "long hair",
-      "bare shoulders",
-      "collarbone",
-      "lying on side",
-      "hugging pillow",
-      "pillows",
-      "blush",
-      "teary eyes",
-      "gentle smile",
-      "looking at viewer",
-      "white sheets",
-      "bed",
-      "bedroom",
-      "bedside lamp",
-      "warm lighting",
-      "soft shadows",
-      "cowboy shot",
-      "slightly high angle",
+      "reclining on side",
+      "hugging bolster pillow",
+      "looking sideways",
+      "peaceful expression",
+      "white cotton bedding",
+      "soft blanket",
+      "rumpled sheets",
+      "feather pillows",
+      "wooden headboard",
+      "glass water carafe",
+      "analog clock",
+      "scented candle jar",
+      "floating nightstand",
+      "pleated curtains",
+      "minimalist wall print",
+      "neutral wallpaper",
+      "cozy master bedroom",
+      "warm night lamp",
+      "cool silver moonlight",
+      "gentle contrast",
+      "floating dust motes",
+      "slightly elevated angle",
       "three-quarter view",
-      "from above"
+      "candid wide shot",
+      "depth of field",
+      "soft intimate mood",
+      "photo background"
     ],
     "sceneTags": [
       "bedroom",
@@ -58,17 +64,52 @@
       "three_quarter_view",
       "from_above"
     ],
-    "promptProse": "Framed from a tender slightly high three-quarter bedside perspective under warm amber lamplight, Ichinose Honami lies nude on her side across white sheets clutching a fluffy pillow against her chest, bare shoulders and legs glowing softly as she gazes up with shimmering tear-touched eyes.",
+    "promptProse": "She reclines softly on her side across freshly rumpled white cotton bedding, cradling a plush cream bolster pillow against herself while gazing quietly sideways toward the warm bedside lamp. Layered soft blankets, feather pillows, and pale wooden headboard slats form a gentle, inviting sleeping space. A clear water carafe, an analog alarm clock, and a small scented candle jar sit casually on the floating nightstand nearby. Tall pleated curtains catch faint blue moonlight along the left wall, a framed minimalist canvas hangs on the right, and warm neutral wallpaper fills the quiet background. Gentle golden night-lamp light contrasts softly with cool silver shadows across the cotton folds as fine dust drifts slowly upward, framed in a slightly elevated three-quarter candid wide shot with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Viewed from an intimate slightly high three-quarter angle looking down over her rumpled white bedsheets, adult Honami lies nude on her side hugging a soft white pillow against her cleavage and bare shoulders with bare legs tangled in the linen. Warm bedside lamplight glints in her tear-shimmering blue eyes and flushed, tender smile.",
+    "animaCaption": "She lies on her side amid soft white bedding, hugging a cream bolster pillow lightly while looking away toward a warm bedside lamp. Fluffy blankets, stacked pillows, and a pale wooden headboard define the peaceful bedroom center. A glass carafe, a small analog clock, and a ceramic candle jar clutter the simple nightstand. Moonlit pleated curtains line the left, a minimalist wall print hangs right, and soft beige walls enclose the rear. Warm amber lamp glow meets cool silver moonlight across rumpled folds, captured in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [
       "cleavage",
       "bare legs"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.85,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "floating nightstand with water carafe and warm candle jar",
+        "bbox": [
+          0.4,
+          0.72,
+          0.82,
+          0.96
+        ]
+      },
+      {
+        "caption": "pleated curtains filtering pale moonlight on left wall",
+        "bbox": [
+          0.06,
+          0.03,
+          0.76,
+          0.24
+        ]
+      },
+      {
+        "caption": "layered corner blanket folds and feather pillow",
+        "bbox": [
+          0.64,
+          0.12,
+          0.92,
+          0.36
+        ]
+      }
+    ]
   }
 }

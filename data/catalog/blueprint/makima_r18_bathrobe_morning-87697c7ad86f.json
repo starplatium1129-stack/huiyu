@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "makima_r18_bathrobe_morning",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 420,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "makima_r18_bathrobe_morning",
-    "title": "玛奇玛 · 晨袍沙发",
+    "title": "清晨客厅的浅光沙发",
     "category": "成人",
     "characterId": "makima",
-    "description": "清晨第一缕阳光洒在公寓客厅的真皮沙发上，玛奇玛靠在软枕间，宽松的白色丝绸晨袍从香肩滑落，露出大片白皙细腻的雪肤与诱人的锁骨。她微眯起金色的眼眸——「早安。昨晚你的表现非常出色……今天一整天，我都允许你留在我的身边。」",
-    "location": "公安配给公寓客厅",
-    "action": "坐在沙发上松开浴袍",
+    "description": "安静公寓客厅迎来柔和晨光，她侧坐在浅灰布艺沙发边缘，偏头望向落地窗边微微晃动的绿植叶影。",
+    "location": "晨光洒入的极简公安配给公寓客厅",
+    "action": "安静侧坐在布艺沙发扶手旁，一手轻搭软垫，目光转向窗边摇曳的盆栽叶片",
     "timeOfDay": "清晨",
-    "lighting": "bright morning light",
-    "camera": "cowboy shot",
-    "mood": "慵懒从容",
+    "lighting": "清透的斜射晨光照亮白纱帘与浅色地板，茶几器物投下细长而安静的影子",
+    "camera": "略高斜角宽画幅构图，以浅色百叶窗光影和简洁家具线条营造日常松弛感",
+    "mood": "平淡、清澄、暗藏静默秩序的清晨时光",
     "sceneTags": [
       "living_room",
       "leather_sofa",
@@ -25,24 +25,39 @@
       "balcony",
       "intimate"
     ],
-    "promptProse": "Makima rests against the leather sofa cushions, her white silk robe off one shoulder. She smiles toward the viewer in the first morning light.",
+    "promptProse": "She sits calmly on a pale gray fabric sofa, resting one hand on the cushion while looking sideways toward swaying plant leaves by the window. A light oak coffee table occupies the foreground with a white ceramic mug, a small plate with a butter knife, and a glass pitcher. A folded linen cloth sits on the sofa arm beside a folded newspaper and keys resting on a ceramic tray. To the left sheer white drapes filter bright sunlight, on the right a kitchen counter recedes into shade, and a monochrome print hangs behind. Crisp morning sunlight contrasts with soft room shadows as faint steam rises from the mug, captured in a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "white silk robe",
-      "off shoulder",
-      "sitting",
-      "sofa",
-      "cushions",
-      "morning",
-      "reclining",
-      "leather sofa",
-      "smile",
-      "looking at viewer",
-      "morning light"
+      "sitting calmly",
+      "looking to the side",
+      "off-camera gaze",
+      "gray fabric sofa",
+      "soft cushion",
+      "light oak table",
+      "ceramic mug",
+      "glass water pitcher",
+      "small plate",
+      "butter knife",
+      "folded linen cloth",
+      "folded newspaper",
+      "ceramic key tray",
+      "balcony door",
+      "sheer white drapes",
+      "potted green plant",
+      "minimalist kitchen counter",
+      "monochrome wall print",
+      "crisp morning sunlight",
+      "cool indoor shadows",
+      "faint steam motion",
+      "quiet apartment",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "airy mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -51,6 +66,41 @@
     "adultArtistHint": "@xinzoruo",
     "outfitId": "white_silk_robe",
     "sampleRating": "R15",
-    "animaCaption": "Her silk robe rests off one shoulder against the leather cushions."
+    "animaCaption": "She sits calmly on a pale gray sofa, resting one hand on the cushion while gazing sideways at sunlit plant leaves. A light oak coffee table sits nearby with a white ceramic mug, a small plate, and a glass pitcher. A folded linen cloth rests on the armrest alongside a newspaper and keys in a ceramic tray. Sheer white drapes glow on the left, a shadowed counter sits on the right, and a print hangs behind. Bright morning rays meet soft shadows as faint steam rises, framed in a slightly elevated wide angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a light oak coffee table with a white mug and glass water pitcher",
+        "bbox": [
+          0.6,
+          0.1,
+          0.9,
+          0.44
+        ]
+      },
+      {
+        "caption": "a sunlit potted green plant beside sheer white balcony drapes",
+        "bbox": [
+          0.14,
+          0.04,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "a framed monochrome print hanging above the shadowed right counter",
+        "bbox": [
+          0.14,
+          0.72,
+          0.44,
+          0.94
+        ]
+      }
+    ]
   }
 }

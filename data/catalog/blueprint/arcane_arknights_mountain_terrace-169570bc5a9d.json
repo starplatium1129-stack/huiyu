@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "arcane_arknights_mountain_terrace",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19093,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-08T11:55:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "arcane_arknights_mountain_terrace",
     "characterId": "arcane_arknights",
-    "title": "诀 · 应龙关雾山石台巡望",
+    "title": "诀 · 应龙关云海石台",
     "category": "剧情任务",
-    "action": "立于云雾石台边缘迎风回眸目光冷峻",
-    "location": "宏山应龙关外围石台",
+    "action": "单膝半蹲于风化石台界碑旁，指尖轻按铜制罗盘，侧目俯瞰谷底翻涌云雾",
+    "location": "清晨云雾缭绕的宏山应龙关外围石台",
     "timeOfDay": "清晨",
-    "lighting": "清冷柔和的阴天高地散射光与雾气轮廓光",
-    "camera": "atmospheric three-quarter cowboy shot on misty highland stone terrace in cool morning wind",
-    "mood": "冷峻克制",
-    "description": "山雾在青石栏杆外缓慢翻涌，李织烟一袭黑衣青衬的应龙特勤长外套被山风掀起衣角。她收起望向北部禁区方向的视线，微微侧身看过来，眉心细长的红印在冷白晨雾间显得格外清晰——「风势稳了。你若随行，便跟紧我的步距。」",
+    "lighting": "清冷破晓天光穿透薄雾，山脊泛起淡青与淡金边缘光",
+    "camera": "略高三四分广角构图，突出峭壁纵深与云海气势，横图构图",
+    "mood": "冷峻、警惕、辽阔",
+    "description": "清晨薄雾翻涌的山关石台边缘，诀单膝蹲在残破界碑旁，手按古旧铜镜罗盘，冷峻目光越过石栏俯察谷底云流。",
     "outfitId": "standard",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "combat",
       "story"
@@ -32,28 +32,76 @@
       "overcast"
     ],
     "promptTokens": [
-      "stone mountain terrace",
-      "carved stone railing",
-      "misty mountain peaks",
-      "standing",
-      "turning slightly",
-      "looking at viewer",
-      "calm composed gaze",
-      "mountain wind",
-      "flowing coat",
-      "windblown hair",
+      "1girl",
+      "solo",
+      "bird ears",
+      "crouching",
+      "one knee down",
+      "looking out",
+      "holding compass",
+      "brass compass",
+      "mountain terrace",
+      "boundary stone",
+      "cracked slate",
+      "bamboo scroll tube",
+      "map pouch",
+      "iron lantern",
+      "pine needles",
+      "damp moss",
+      "hemp rope",
+      "wooden watchtower",
+      "jagged peaks",
+      "sea of clouds",
+      "churning mist",
       "early morning",
-      "thick mountain mist",
-      "overcast highland light",
-      "cool rim light",
-      "cowboy shot",
+      "dawn light",
+      "pale gold light",
+      "slate blue shadows",
+      "streaming fog",
+      "slightly elevated angle",
       "three-quarter view",
+      "wide shot",
       "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Framed in a crisp three-quarter cowboy shot at the edge of a weathered stone mountain terrace above churning valley clouds, Arcane turns slightly toward the viewer with a cool, composed gaze as highland wind lifts the hem of her long dark coat and ponytail. Soft overcast morning light and atmospheric mist carve clean silvery rim light along her silhouette.",
-    "animaCaption": "In a three-quarter cowboy shot on a misty highland stone terrace, she stands turning calmly toward the viewer as mountain wind lifts her long coat and ponytail in cool overcast morning light.",
+    "promptProse": "Arcane crouches on one knee beside a weathered boundary stone along the high mountain terrace, steadying a brass surveying compass on her palm while looking out across the churning valley clouds. A bamboo scroll tube, a weathered leather map pouch, and a dark iron trail lantern rest on the cracked slate near her feet. Damp pine needles clog the stone drainage groove, wind-scoured moss patches grip the lower parapet, and a knotted hemp rope dangles loosely from an iron ring. A heavy timber watchtower corner rises through mist to the left, while layered jagged peaks pierce the glowing sea of clouds on the right. Pale dawn gold cuts across cool slate-blue shadows as thin mist wisps stream past in a slightly elevated three-quarter candid wide shot with deep focus.",
+    "animaCaption": "Arcane crouches on one knee by a weathered boundary stone on the mountain terrace, steadying a brass compass while looking over the valley clouds. A bamboo scroll tube, a map pouch, and an iron lantern sit on the slate near her feet. Pine needles clog the drain groove beside damp moss and a loose hemp rope. A timber watchtower rises in mist to the left, while jagged peaks break through cloud seas on the right. Pale dawn gold cuts cool slate shadows as mist streams past in a three-quarter wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "bamboo scroll tube and dark iron lantern on slate",
+        "bbox": [
+          0.68,
+          0.66,
+          0.92,
+          0.92
+        ]
+      },
+      {
+        "caption": "weathered stone boundary marker on terrace edge",
+        "bbox": [
+          0.4,
+          0.06,
+          0.88,
+          0.26
+        ]
+      },
+      {
+        "caption": "jagged mountain peaks piercing valley clouds",
+        "bbox": [
+          0.14,
+          0.68,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

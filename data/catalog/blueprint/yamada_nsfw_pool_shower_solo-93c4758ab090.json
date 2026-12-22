@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yamada_nsfw_pool_shower_solo",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 1503,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "yamada_nsfw_pool_shower_solo",
-    "title": "山田杏奈 · 泳池更衣室淋浴的水光湿身",
+    "title": "山田杏奈 · 泳池浴室黄昏水光",
     "category": "水光湿身",
     "characterId": "yamada_anna",
-    "description": "训练结束后的淋浴间。温热的水流冲刷着山田高挑健美、凹凸有致的肉体，白色侧片的藏蓝连体竞速泳衣被水浸泡得完全贴在肌肤上，勒出惊人的胸臀轮廓与骆驼趾痕迹。她单手抚摸着自己的小腹，眼神迷离地喘息——「市川在外面等得着急了吗……可是身体……好舒服……停不下来……」",
+    "description": "傍晚校园室内泳池浴室雾气氤氲，她轻倚着微凉的瓷砖隔墙坐在矮石凳上，抬手轻撩水珠，安静注视着温热花洒在地面漾开的涟漪。",
     "location": "学校室内泳池浴室·黄昏",
-    "action": "站在淋浴下，一手轻覆小腹，水流沿竞速泳衣落下",
+    "action": "坐在贴满方格瓷砖的沐浴间矮凳上，微倾身体靠向墙面，伸手接住落下的温热水流并低头看水花溅落",
     "timeOfDay": "evening",
-    "lighting": "柔和暖光与唯美阴影交错",
-    "camera": "cowboy shot, slightly low-angle three-quarter view through warm locker-room shower steam",
-    "mood": "唯美动情、私密深情",
+    "lighting": "高处磨砂气窗透入傍晚柔和金橘光束，穿过蒸腾水雾映在湿润白瓷砖与金属花洒上形成晶莹反光",
+    "camera": "略微抬高的斜侧广角，借助柔和蒸气与前景水滴虚化营造含蓄朦胧的层次",
+    "mood": "温热、静谧、充满水汽折射与夕阳余温的放学后时刻",
     "sceneTags": [
       "indoors",
       "shower",
@@ -28,30 +28,39 @@
       "three_quarter_view",
       "low_angle"
     ],
-    "promptProse": "Viewed from a slightly low three-quarter perspective through warm drifting shower steam, adult Yamada stands beneath a steady stream of water in her soaked, sheer-clinging navy competition swimsuit with white side panels, resting one hand gently over her lower abdomen in soft warm lighting.",
+    "promptProse": "She sits comfortably on a smooth tiled bench inside a misty shower alcove, leaning one shoulder against the damp ceramic wall while looking down at warm water streaming across her open palm. Beside her sit a brushed chrome overhead showerhead, a small frosted glass shelf holding two soap bottles, and a ribbed rubber mat angled near the drain. Details include glistening condensation trails sliding down pale blue tiles, soapy bubbles gathering around the metal grate, and a folded linen cloth resting dry on a distant hook shelf. To the left, tiled privacy partitions frame soft rising steam; to the right, a high frosted louver window spills warm amber dusk rays; behind, faint pool deck echoes blur behind a semi-open glass doorway. Golden twilight beams contrast with cool aquamarine tile reflections as droplets shimmer in midair, in a selevated three-quarter wide shot.",
     "nsfwProse": "",
     "promptTokens": [
-      "cowboy shot",
-      "indoors",
-      "warm lighting",
-      "standing",
-      "adult",
-      "navy one piece swimsuit",
-      "wet clothes",
-      "see-through",
-      "shower",
-      "steam",
-      "white side panels",
-      "hand on stomach",
-      "wet swimsuit",
-      "hand on abdomen",
-      "water stream",
-      "soft lighting",
-      "three-quarter view",
-      "slightly low angle"
+      "sitting on tiled bench",
+      "leaning against damp wall",
+      "looking down at water",
+      "hand catching water",
+      "warm shower stream",
+      "rising steam mist",
+      "brushed chrome showerhead",
+      "frosted glass shelf",
+      "two soap bottles",
+      "ribbed rubber mat",
+      "metal floor drain",
+      "condensation trails",
+      "pale blue ceramic tiles",
+      "small soap bubbles",
+      "folded linen cloth",
+      "tiled privacy partition",
+      "frosted louver window",
+      "amber dusk rays",
+      "aquamarine tile reflections",
+      "semi-open glass doorway",
+      "glistening water droplets",
+      "warm cool lighting",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "quiet atmospheric steam",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -62,6 +71,41 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "Framed from a steam-softened slightly low three-quarter angle beneath the warm locker-room shower spray, adult Yamada stands in a soaked, clinging translucent navy competition swimsuit with white side panels. Water streams down her curves as one hand rests tenderly across her lower abdomen."
+    "animaCaption": "She sits on a smooth tiled bench in a misty shower alcove, leaning against the damp wall while looking down at water falling across her palm. A chrome showerhead, frosted glass shelf with bottles, and ribbed drain mat anchor the midground. Condensation trails, light bubbles near the grate, and a dry folded linen cloth add detail. Tiled partitions sit left, a frosted window pours amber dusk right, and glass doors blur behind. Warm sunset meets cool aquamarine tile glow in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "chrome overhead showerhead",
+        "bbox": [
+          0.1,
+          0.42,
+          0.34,
+          0.56
+        ]
+      },
+      {
+        "caption": "frosted glass shelf with bottles",
+        "bbox": [
+          0.4,
+          0.12,
+          0.64,
+          0.3
+        ]
+      },
+      {
+        "caption": "ribbed floor mat by drain",
+        "bbox": [
+          0.74,
+          0.56,
+          0.9,
+          0.88
+        ]
+      }
+    ]
   }
 }

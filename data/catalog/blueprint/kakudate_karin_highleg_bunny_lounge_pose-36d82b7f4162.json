@@ -1,50 +1,98 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_highleg_bunny_lounge_pose",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2660,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kakudate_karin_highleg_bunny_lounge_pose",
     "characterId": "kakudate_karin",
     "outfitId": "luxurious_highleg_bunny",
-    "title": "角楯花凛 · 赌船专属休息室的深蓝兔女郎",
+    "title": "角楯花凛 · 赌船专属休息室的暖金灯影",
     "category": "私密温存",
-    "description": "门锁紧扣的豪华游轮贵宾卧室内，花凛换上了执行特勤任务的高开衩深蓝兔女郎连体衣。黑丝长腿交叠坐在红色丝绒长榻上，修长有力的身材曲线展露无遗。长长的黑兔耳随着她偏头的动作轻晃，小麦色的脸颊微微浮现红晕，平时端庄冷酷的狙击手把手搭在腿上，眼神羞涩却坚定地接受着老师赞许的目光。",
-    "recommendedSize": "832x1216",
-    "location": "exclusive cruise ship VIP velvet lounge under chandelier",
-    "action": "长长的黑兔耳随着她偏头的动作轻晃，小麦色的脸颊微微浮现红晕",
+    "description": "游轮VIP休息室的吊灯柔光下，她侧靠在深色丝绒沙发扶手上，一手轻抵下颌，微微偏头望向身旁冰桶与玻璃杯折射出的金色波光。",
+    "recommendedSize": "1536x960",
+    "location": "游轮VIP丝绒休息室的吊灯下方",
+    "action": "侧倚深色丝绒卡座扶手，单手轻托杯脚，微微偏头看向桌面折射的吊灯暖光",
     "timeOfDay": "night",
-    "lighting": "dramatic golden chandelier glow casting rich highlights on satin and stockings",
-    "camera": "cowboy_shot",
-    "mood": "动情与柔媚",
-    "promptProse": "Sitting with crossed legs on a crimson velvet settee, Kakudate Karin wears a high-cut navy bunny suit and black tights. Her dark skin contrasts beautifully with the blue satin as she gazes forward with a shy yet poised golden look.",
+    "lighting": "上方水晶吊灯投下暖金色聚光，深蓝丝绒与黄铜护栏反射出沉稳夜色",
+    "camera": "略微低仰的三分之二侧角广角构图，浅景深虚化前景香槟杯",
+    "mood": "优雅、私密、略带松弛与微醺感",
+    "promptProse": "She lounges sideways along a plush deep-blue velvet booth in an exclusive cruise ship lounge, bracing one arm on the curved bolster while tilting her head to gaze off-camera toward the glistening crystal ice bucket. Nearby sit a round marble-top table holding a chilled champagne bottle and two slender crystal flutes catching the overhead light. Clutter includes a brass room keycard resting beside a folded dark napkin, a bowl of salted almonds, and a glowing coaster rimmed with condensation. To the left rises a brass-trimmed balustrade overlooking the lower deck, to the right arched porthole windows show dark ocean reflections and distant harbor lights, and a mirrored bar alcove glows softly in the background. Warm chandelier gold contrasts against cool midnight-blue shadows as bubbles climb lazily inside the glass, in a low-angle three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "dark skin",
-      "halo",
-      "bunny suit",
-      "rabbit ears",
-      "black pantyhose",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "sitting",
-      "couch",
+      "lounging",
+      "leaning on armrest",
+      "tilting head",
+      "looking to the side",
+      "averted gaze",
+      "velvet sofa",
+      "marble table",
+      "crystal ice bucket",
+      "champagne bottle",
+      "crystal flutes",
+      "brass keycard",
+      "folded napkin",
+      "nuts bowl",
+      "condensation coaster",
       "chandelier",
-      "blush",
-      "looking at viewer",
-      "cowboy shot"
+      "brass balustrade",
+      "porthole window",
+      "dark ocean",
+      "harbor lights",
+      "mirrored bar alcove",
+      "deep blue palette",
+      "warm gold light",
+      "rising bubbles",
+      "night",
+      "photo background",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "cinematic lighting",
+      "luxury lounge"
     ],
     "negativeTokens": [],
-    "animaCaption": "Karin in a navy bunny suit and black stockings on a velvet settee, gazing with golden eyes.",
+    "animaCaption": "She lounges sideways on a deep-blue velvet sofa, leaning her arm on the bolster while looking away toward a crystal ice bucket. A marble-top table holds a champagne bottle and slender crystal flutes in the midground. Clutter includes a brass keycard, a folded napkin, and a small bowl of nuts. A brass railing stands on the left, dark porthole windows frame distant harbor lights on the right, and a warm bar alcove sits behind her. Golden chandelier light meets deep-blue shadows as tiny bubbles rise in the flute, framed from a low-angle three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.27,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a round marble table with a champagne ice bucket and crystal flutes",
+        "bbox": [
+          0.58,
+          0.04,
+          0.94,
+          0.28
+        ]
+      },
+      {
+        "caption": "arched porthole windows reflecting dark ocean water and distant lights",
+        "bbox": [
+          0.1,
+          0.74,
+          0.68,
+          0.97
+        ]
+      },
+      {
+        "caption": "a glowing crystal chandelier suspended beneath the dark ceiling",
+        "bbox": [
+          0.02,
+          0.26,
+          0.14,
+          0.74
+        ]
+      }
+    ]
   }
 }

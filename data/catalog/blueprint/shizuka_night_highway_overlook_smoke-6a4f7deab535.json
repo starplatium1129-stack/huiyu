@@ -1,60 +1,97 @@
 {
   "kind": "blueprint",
   "id": "shizuka_night_highway_overlook_smoke",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2776,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "shizuka_night_highway_overlook_smoke",
     "characterId": "shizuka_hiratsuka",
     "outfitId": "sports_car_drive_leather_jacket",
-    "title": "平冢静 · 沿海公路观景台皮衣靠车的夜色远眺",
+    "title": "平冢静 · 沿海公路深夜观景台",
     "category": "Oregairu",
-    "description": "千叶沿海高地公路观景台，平冢静身穿修身黑色机车皮衣与紧身牛仔裤，斜倚在深红色阿斯顿马丁跑车车门旁，海风吹拂黑发，远眺万家灯火。",
-    "recommendedSize": "832x1216",
+    "description": "深夜沿海观景高台海风微凉，她斜倚在爱车前翼子板旁，微仰头静望海面星火与弯道车灯。",
+    "recommendedSize": "1536x960",
     "location": "千叶沿海公路深夜观景高台",
-    "action": "双手插在皮衣口袋倚在爱车前翼子板旁，微仰头感受微凉海风，眼神洒脱深远",
+    "action": "舒适斜倚在黑色轿车前翼子板边缘，一手轻扶微温引擎盖，仰首远眺深夜海湾的绵延灯火",
     "timeOfDay": "深夜",
-    "lighting": "跑车车灯在柏油路面切出的两道白光，远方海湾城市夜景如繁星铺展",
-    "camera": "expansive wide full-body night shot on coastal overlook framing red sports car and sparkling bay",
-    "mood": "帅气洒脱，浪漫寂寥",
-    "promptProse": "Shizuka Hiratsuka stands against the fender of her crimson sports car at a deserted cliffside overlook along the Chiba coastal highway at midnight. Clad in a tailored black leather moto jacket over dark denim jeans that accentuate her tall, athletic build, she gazes across the twinkling panoramic carpet of city lights across the bay. The cool ocean wind tousles her black hair as she enjoys the quiet night air.",
+    "lighting": "橘黄路灯与汽车尾灯微光交织，在车漆表面流淌出冷静深邃的夜色高光",
+    "camera": "略低的斜侧三分之二宽幅构图，公路弧线延伸向漆黑海岸，宽画幅",
+    "mood": "洒脱、沉静、流淌着都市夜行独处浪漫的深夜",
+    "promptProse": "She leans back casually against the glossy fender of a dark coupe parked at a quiet coastal highway overlook, one hand resting relaxed near the hood edge gazing out at sweeping bay lights. Beside the rail sit a steel tumbler, a glowing blue vending machine, and a folded linen cloth. Late-night details include faint tire scuffs curving across asphalt, dry coastal grass tufts peeking from rail bases, and tiny gravel stones shimmering near her feet. On the left, winding elevated highway arcs glow with red and amber traffic trails, while on the right dark ocean swells reflect tiny shimmering stars under cool midnight haze. Warm amber streetlamp pools contrast deep charcoal shadows as brisk ocean breeze sweeps across painted metal, framed in a slightly low three-quarter candid wide shot with soft bokeh depth of field.",
     "promptTokens": [
-      "coastal highway overlook",
-      "red sports car",
-      "car headlights on asphalt",
-      "standing",
-      "leaning against car fender",
-      "hands in jacket pockets",
-      "looking out over bay",
-      "cool confident gaze",
-      "sea wind",
-      "windblown black hair",
-      "midnight",
-      "distant bay city lights",
-      "night bokeh",
-      "cool moonlight",
+      "coastal overlook",
+      "night",
+      "leaning",
+      "looking away",
+      "looking out",
+      "dark coupe",
+      "car fender",
+      "steel tumbler",
+      "guardrail",
+      "vending machine",
+      "folded linen cloth",
+      "asphalt",
+      "tire scuffs",
+      "dry grass",
+      "gravel",
+      "highway lights",
+      "traffic trails",
+      "dark ocean",
+      "star reflections",
+      "midnight haze",
+      "amber streetlamp",
+      "blue glow",
+      "charcoal shadows",
+      "ocean breeze",
+      "slightly low angle",
+      "three-quarter view",
       "wide shot",
-      "full body",
-      "depth of field"
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "In an expansive wide full-body shot at a midnight coastal overlook, she leans against her red sports car with hands in her jacket pockets gazing over sparkling bay lights in cool night wind.",
+    "animaCaption": "She leans back against a dark coupe at a coastal highway overlook, resting one hand on the hood while looking out at glowing bay lights. A steel tumbler on the guardrail, glowing vending machine, and folded linen cloth rest nearby. Tire scuffs, dry grass tufts, and fine gravel glint along damp asphalt near her feet. Winding highway light trails sweep leftward while dark sea reflects stars on the right. Amber streetlamps contrast deep night shadows in a slightly low candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "sceneTags": [
-      "coastal_overlook",
-      "sports_car",
-      "headlights",
-      "standing",
-      "leaning",
-      "hands_in_pockets",
-      "city_lights",
-      "night",
-      "wide_shot"
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glossy dark coupe front fender catching amber streetlight",
+        "bbox": [
+          0.46,
+          0.04,
+          0.88,
+          0.42
+        ]
+      },
+      {
+        "caption": "glowing pale blue roadside vending machine beside rail",
+        "bbox": [
+          0.24,
+          0.76,
+          0.62,
+          0.94
+        ]
+      },
+      {
+        "caption": "winding coastal highway glowing with distant traffic trails",
+        "bbox": [
+          0.16,
+          0.04,
+          0.38,
+          0.28
+        ]
+      }
     ]
   }
 }

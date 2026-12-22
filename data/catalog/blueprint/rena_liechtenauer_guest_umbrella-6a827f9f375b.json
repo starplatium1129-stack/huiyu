@@ -1,42 +1,94 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_guest_umbrella",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2426,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "rena_liechtenauer_guest_umbrella",
     "characterId": "rena_liechtenauer",
     "outfitId": "inn_apron",
     "title": "蕾娜·莉希特娜瓦 · 玄关里的雨伞",
     "category": "旅馆工作",
-    "description": "门外刚下过雨，蕾娜把客人借用的伞收进玄关。她挑了一把还湿着的放到一旁，免得把地板弄湿。",
-    "location": "inn entrance",
-    "action": "把客人借用的伞收进玄关，挑了一把还湿着的放到一旁，免得把地板弄湿",
+    "description": "雨后清凉的旅馆木质玄关内，门外青石板仍泛着湿润水光，她轻蹲在陶瓷伞桶旁，仔细分拣着刚收回的长柄雨伞并把湿伞单独放到一侧。",
+    "location": "传统旅馆宽敞的木质玄关，青石台阶、陶瓷伞桶与格子拉门",
+    "action": "蹲在玄关青石地面边缘，一手握住尚带水珠的深色伞柄放到外侧，低头仔细检查地砖水痕",
     "timeOfDay": "after rain",
-    "lighting": "overcast daylight",
-    "camera": "medium shot",
-    "mood": "细心",
-    "promptProse": "At the wooden entryway of a traditional inn on a drizzly afternoon, Lena Liechtenauer sorts through a ceramic umbrella stand, carefully setting aside wet umbrellas with diligent care. Raindrops glisten along the cedar eaves and mossy garden stepping stones outside, while soft warm lanterns illuminate the genkan.",
+    "lighting": "门外雨后清冷天光与玄关内暖黄吸顶灯形成清爽温润对冲",
+    "camera": "略高的斜侧广角构图，兼顾玄关格栅纵深与雨后室外绿意",
+    "mood": "细致、周到、带着雨后特有的清冽感",
+    "promptProse": "She crouches cleanly at the edge of the damp flagstone inn entryway, looking down thoughtfully as she sets a still-dripping dark oiled-paper umbrella aside into a corner ceramic holder so it will not wet the polished floor. Nearby rest a sturdy wrought-iron umbrella rack holding dry folded shafts, a wooden bench topped with a small tray of key tags, and a dry folded linen cloth ready for wiping handles. Post-rain details ground the entrance: puddle rings by the ceramic base, wet maple leaves on stone, and droplets falling off bamboo eaves. On the left, warm backlit lattice shoji doors glow softly above dark timber risers, while the right opens through wide wooden sliding doors onto wet courtyard flagstones. Crisp cool after-rain daylight meets inviting warm hallway lamplight, captured in a slightly elevated three-quarter wide shot with soft depth of field.",
     "promptTokens": [
-      "standing",
+      "crouching",
+      "looking down",
+      "off-camera gaze",
+      "sorting umbrellas",
+      "oiled-paper umbrella",
+      "ceramic umbrella holder",
+      "wrought iron rack",
+      "damp flagstone floor",
+      "wooden bench",
+      "key tag tray",
+      "folded linen cloth",
+      "puddle rings",
+      "wet maple leaves",
+      "dripping bamboo eaves",
+      "lattice shoji doors",
+      "dark timber risers",
+      "wet courtyard flagstones",
+      "after-rain daylight",
+      "warm hallway lamplight",
+      "cool warm contrast",
+      "photo background",
       "traditional inn entrance",
-      "genkan",
-      "sorting wet umbrellas",
-      "ceramic umbrella stand",
-      "water droplets on umbrella",
-      "dripping cedar eaves",
-      "mossy garden stepping stones",
-      "paper lantern glow",
-      "medium shot"
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "tidy considerate mood"
     ],
-    "animaCaption": "In the wooden inn entryway during an afternoon drizzle, she lifts a damp umbrella from the ceramic stand to set it neatly aside with diligent care. Warm paper lantern glow contrasts with glistening rain along the mossy stones outside.",
+    "animaCaption": "She crouches beside the damp flagstone inn entryway, looking down as she places a dripping oiled-paper umbrella into a separate corner holder. A wrought-iron rack, wooden bench with key tags, and folded linen cloth sit nearby. Puddle rings, wet maple leaves, and dripping eaves mark the post-rain threshold. Warm backlit lattice doors frame the left while wide sliding doors reveal wet courtyard stones on the right. Cool daylight meets warm lamp glow in a slightly elevated three-quarter wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic umbrella holder holding dripping umbrellas",
+        "bbox": [
+          0.46,
+          0.54,
+          0.88,
+          0.82
+        ]
+      },
+      {
+        "caption": "wooden bench topped with brass key tag tray",
+        "bbox": [
+          0.58,
+          0.04,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "open sliding doorway showing wet courtyard stones",
+        "bbox": [
+          0.1,
+          0.64,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

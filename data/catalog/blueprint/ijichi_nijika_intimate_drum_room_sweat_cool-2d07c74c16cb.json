@@ -1,46 +1,94 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_intimate_drum_room_sweat_cool",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2025,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "characterId": "ijichi_nijika",
     "outfitId": "rehearsal_sport",
     "id": "ijichi_nijika_intimate_drum_room_sweat_cool",
-    "title": "伊地知虹夏 · 练习室闷热后的冰饮贴颈",
+    "title": "伊地知虹夏 · 练习室闷热后的冰饮降温",
     "category": "私密温存",
-    "description": "密封隔音练习室里连敲了三个小时双踩，闷热的空气让虹夏香汗淋漓。运动背心紧紧贴在起伏的胸口，碎发濡湿在颈窝。当少年将冰镇红茶贴在她脖颈动脉上时，虹夏打了个激灵笑着缩起脖子，顺势抓住少年的手掌贴在自己发烫的心口上。",
-    "recommendedSize": "832x1216",
+    "description": "隔音练习室里闷热的鼓组排练刚结束，她坐在鼓凳上长舒一口气，把冰镇红茶罐轻贴在微热脖颈旁闭目微笑。",
+    "recommendedSize": "1536x960",
     "location": "stuffy acoustic drum practice studio",
-    "action": "当少年将冰镇红茶贴在她脖颈动脉上时，虹夏打了个激灵笑着缩起脖子",
+    "action": "坐在鼓凳上长舒一口气，将冰镇红茶罐轻贴在微热脖颈旁闭目微笑",
     "timeOfDay": "night",
-    "lighting": "warm tungsten studio rehearsal lamps",
-    "camera": "close-up",
-    "mood": "浪漫温存",
-    "promptProse": "Catching her breath in the humid rehearsal studio after hours of drumming, Ijichi Nijika laughs cutely as a cold beverage can touches her sweaty neck. In her blue athletic tank top, she playfully pulls the viewer's hand against her chest with flushed cheeks.",
+    "lighting": "头顶练习室白炽暖灯偏侧洒落，吸音海绵墙面呈现温暗阴影与金属铙钹高光",
+    "camera": "slightly elevated three-quarter view, candid wide shot, shallow depth of field",
+    "mood": "酣畅、松弛、排练后独享清凉的真实温存",
+    "promptProse": "She sits slouched on a cushioned drum throne inside a small rehearsal studio, eyes closed with a relieved smile as she presses a cold tea can against her warm neck. The compact drum kit gleams ahead with wooden sticks resting across the snare drum and brass cymbals catching soft highlights. A coiled black cable, a scuffed water bottle, and a sheet of tempo notes sit near her feet on dark carpet. On the left, gray acoustic foam panels hold pinned gig flyers and a metronome shelf; on the right, a wooden guitar rack sits empty beside amplifier boxes; in the background, a soundproof steel door closes off the hallway. Warm overhead studio light contrasts cool shadows across dark foam walls as condensation beads slide down the can, shot from a slightly elevated three-quarter wide angle.",
     "promptTokens": [
-      "close-up",
-      "eye level",
+      "sitting on drum throne",
+      "eyes closed relieved smile",
+      "cold tea can on neck",
+      "acoustic drum kit",
+      "snare drum",
+      "wooden drumsticks",
+      "brass cymbals",
+      "soundproof practice studio",
+      "gray acoustic foam panels",
+      "pinned gig flyers",
+      "coiled black cable",
+      "plastic water bottle",
+      "handwritten tempo notes",
+      "dark studio carpet",
+      "near her feet",
+      "stacked amplifier boxes",
+      "soundproof steel door",
+      "digital metronome",
+      "condensation beads",
+      "warm overhead studio light",
+      "muted dark shadows",
+      "candid rehearsal clutter",
+      "slightly elevated angle",
       "three-quarter view",
-      "sweat",
-      "wet skin",
-      "collarbone",
-      "holding beverage can",
-      "can against neck",
-      "flushed cheeks",
-      "laughing",
-      "looking at viewer",
-      "drum set",
-      "practice studio",
-      "warm lighting",
-      "night"
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "post-practice relaxation"
     ],
     "negativeTokens": [],
-    "animaCaption": "Glistening with sweat beside her drum kit, she laughs and tilts her head as a chilled tea can touches her neck. Warm tungsten studio lamps shine across her flushed cheeks and damp collarbone.",
+    "animaCaption": "She sits relaxed on a round drum throne in a stuffy practice studio, eyes closed smiling softly while pressing a chilled tea can against her neck. A compact drum kit gleams before her with drumsticks resting on the snare and highlights across brass cymbals. A coiled cable, a plastic bottle, and scribbled song sheets scatter near her feet on worn carpet. Gray acoustic foam walls with taped flyers sit left, empty amp stacks rest right, and a soundproof door closes the background. Warm overhead bulbs contrast muted studio shadows as condensation beads roll down the can in a candid wide shot.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a brass cymbal and snare drum resting in the foreground",
+        "bbox": [
+          0.54,
+          0.08,
+          0.88,
+          0.33
+        ]
+      },
+      {
+        "caption": "stacked black amplifier boxes leaning along the right wall",
+        "bbox": [
+          0.34,
+          0.72,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "gray acoustic foam wall panels covered in small flyers",
+        "bbox": [
+          0.06,
+          0.06,
+          0.48,
+          0.28
+        ]
+      }
+    ]
   }
 }

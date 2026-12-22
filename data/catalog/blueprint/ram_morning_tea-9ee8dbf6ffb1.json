@@ -1,47 +1,96 @@
 {
   "kind": "blueprint",
   "id": "ram_morning_tea",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2048,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ram_morning_tea",
     "title": "拉姆 · 窗边的早茶",
     "category": "宅邸日常",
     "outfitId": "roswaal_maid",
-    "description": "早餐前，拉姆端着茶盘站在窗边，侧目看向刚走进来的客人。她把杯柄转向对方，等人先坐下。",
-    "location": "宅邸餐厅窗边",
-    "action": "端着茶盘侧目",
+    "description": "清晨阳光澄亮的宅邸餐厅窗边，白纱随微风轻轻拂动，她坐在铺着浅色桌布的餐椅边缘，双手轻托银色茶盘边缘侧眸望向窗外花园。",
+    "location": "古典宅邸明亮餐厅窗边，圆桌白布、银制茶具与朝曦绿意",
+    "action": "优雅坐在餐桌旁的木椅边缘，指尖稳托盛着瓷杯的银色茶盘，侧首望向晨光洒入的窗外",
     "timeOfDay": "清晨",
-    "lighting": "窗外晨光落在茶杯上",
-    "camera": "three quarter view, medium shot",
-    "mood": "清醒而从容",
-    "promptProse": "Before breakfast beside the tall draped window of the mansion dining room, Ram stands poised in her crisp maid uniform holding a polished silver tea tray bearing a porcelain pot and steaming teacup. She glances calmly to the side as a guest enters, neatly angling the teacup handle toward them before they sit. Crisp morning sunlight streams through the window panes, sparkling along the porcelain rim and her white apron.",
+    "lighting": "清澈金色晨光穿透高窗白纱，在银盘与瓷杯上闪耀细腻高光",
+    "camera": "略高的斜侧广角构图，突出明亮窗景与整洁桌面布局",
+    "mood": "清爽、典雅、井井有条的清晨氛围",
+    "promptProse": "She sits neatly on the cushioned edge of a carved dining chair beside the tall morning window, looking softly sideways toward the sunlit garden while resting both palms along the rim of a polished silver tea tray. A floral porcelain teapot, two steaming cups, and a small tiered tray of flaky pastries occupy the linen-draped table before her. Authentic morning details fill the margins: a folded cream napkin ringed in brass, a tiny glass honey pot with a wooden dipper, and dew glistening on the window sill. Leftward, pale wainscoting meets a sideboard holding crystal vases of white blooms, while the right opens through sheer breezy drapes onto trimmed green hedges glowing in dawn mist. Crisp golden morning beams sweep across silver reflections and rising tea vapor, captured in a slightly elevated three-quarter wide shot with airy depth of field.",
     "promptTokens": [
-      "standing",
-      "holding tray",
-      "tray",
-      "teacup",
-      "teapot",
-      "looking aside",
-      "dining room",
-      "window",
-      "curtains",
-      "window light",
-      "morning",
-      "indoors",
-      "three quarter view",
-      "medium shot"
+      "sitting on chair",
+      "looking out window",
+      "looking to the side",
+      "off-camera gaze",
+      "silver tea tray",
+      "porcelain teapot",
+      "steaming teacups",
+      "tiered pastry tray",
+      "linen tablecloth",
+      "carved dining chair",
+      "brass napkin ring",
+      "glass honey pot",
+      "wooden dipper",
+      "tall dining window",
+      "sheer breezy drapes",
+      "crystal vases",
+      "white roses",
+      "trimmed garden hedges",
+      "dawn mist",
+      "golden morning sunlight",
+      "silver highlights",
+      "rising steam",
+      "classical manor dining",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "airy fresh mood"
     ],
-    "animaCaption": "Standing beside the sunlit dining-room window in her maid dress, Ram balances a silver tea tray with a steaming cup and turns her composed gaze toward the arriving guest. Clear morning window light glints across the porcelain and curtains.",
+    "animaCaption": "She sits on the edge of a carved dining chair by the morning window, looking sideways at the garden while resting her palms on a silver tea tray. A porcelain teapot, steaming cups, and tiered pastry tray sit on the linen table. A brass-ringed napkin, glass honey pot, and sill dew add charm. Crystal vases of roses sit on a left sideboard while sheer drapes frame sunny hedges on the right. Golden dawn beams catch rising vapor in a slightly elevated three-quarter wide shot.",
     "characterId": "ram",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "linen-draped table with teapot and pastry tray",
+        "bbox": [
+          0.56,
+          0.52,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "crystal vases holding fresh white roses on sideboard",
+        "bbox": [
+          0.22,
+          0.04,
+          0.62,
+          0.24
+        ]
+      },
+      {
+        "caption": "tall window with sheer drapes overlooking hedges",
+        "bbox": [
+          0.1,
+          0.64,
+          0.52,
+          0.96
+        ]
+      }
+    ]
   }
 }

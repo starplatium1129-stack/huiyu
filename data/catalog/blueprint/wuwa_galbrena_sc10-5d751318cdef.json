@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_galbrena_sc10",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3810,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "全裸仰卧深灰亚麻床单，单手轻捂唇角潮红喘息",
+    "action": "侧靠在深灰色亚麻枕头与软毯之间，一只手轻搁在窗台边沿，望向玻璃上不断滑落的雨滴与城市远光",
     "adult": true,
-    "animaCaption": "Lying completely nude on dark grey linen sheets beside a rain-streaked window, she brings one hand near her parted lips and gazes up with teary blue eyes and a deep flush in warm candlelight.",
-    "camera": "中近景，俯视视角",
+    "animaCaption": "She reclines against dark gray linen pillows on a low wooden cot, resting a hand on the sill while looking out the rain-streaked window. A wooden stool holds a matte thermos, an open paperback, and a dim brass reading lamp. A folded blanket near her feet, droplets on the sill, and keys inside a ceramic dish add quiet detail. A steel-framed rainy window fills the left, raw brick lines the right, and dark floorboards fade into the background. Cool cyan night rain contrasts with amber lamplight as raindrops slide down the glass in an elevated wide shot.",
+    "camera": "微俯拍斜角广角构图，透过雨痕玻璃与阴影展现静谧氛围",
     "category": "深层欢愉",
     "characterId": "galbrena_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "雨点敲打玻璃窗的深夜床榻上，全裸的嘉贝莉娜卸下所有防备仰卧在深灰亚麻床单上，银蓝发丝微乱，冰蓝双眸泛着水雾仰望镜头。",
+    "description": "深夜雨点密密麻麻敲打着铁框玻璃窗，室内仅靠床头微弱的暖橙小灯照明，深灰亚麻纹理显得格外沉静。",
     "id": "wuwa_galbrena_sc10",
-    "lighting": "床头暖烛微光勾勒纤细紧致腰身与高光",
+    "lighting": "窗外冷青色雨夜霓虹反射与室内微弱暖灯形成细腻冷暖对照",
     "location": "安全屋雨夜深灰亚麻床榻",
     "mature": true,
-    "mood": "完全信任",
+    "mood": "孤寂、沉稳、雨夜独处的安然",
     "negativeTokens": [
       "clothes",
       "censored"
@@ -34,30 +34,37 @@
       "sweat"
     ],
     "outfitId": "safehouse_linen_nude_r18",
-    "promptProse": "Stretched completely nude across dark grey linen sheets while rain streaks the loft window, Galbrena rests one hand near her parted lips, her icy composure replaced by tear-brimmed eyes and a deep blush.",
+    "promptProse": "She reclines sideways against charcoal-gray linen pillows on a low timber cot, resting one hand along the cool sill edge while looking out through rain-streaked glass at the blurred night skyline. On a wooden stool sit a matte thermos, an open paperback, and a dim brass reading lamp. A folded utility blanket near her feet, stray rain droplets on the sill ledge, and a pair of keys dropped inside a shallow ceramic dish lend understated lived-in texture. To the left spans the tall steel-framed window beaded with sliding raindrops, to the right runs an raw brick wall hung with a minimalist map, and deep shadows settle across the floorboards behind her. Cool cyan rainlight meets the amber pool of the bedside lamp as raindrops race down the panes, framed from a slightly elevated oblique wide shot.",
     "promptTokens": [
-      "blue streaks",
-      "medium hair",
-      "necklace",
-      "nude",
-      "completely nude",
-      "bare breasts",
-      "nipples",
-      "lying",
-      "on back",
-      "spread legs",
-      "hand near mouth",
-      "heavy blush",
-      "teary eyes",
-      "looking at viewer",
-      "bed",
-      "dark grey sheets",
-      "rainy window",
-      "candlelight",
-      "from above",
-      "medium close-up"
+      "reclining on cot",
+      "looking out window",
+      "off-camera gaze",
+      "gray linen pillows",
+      "low timber cot",
+      "folded blanket",
+      "wooden stool",
+      "insulated thermos",
+      "open paperback",
+      "brass reading lamp",
+      "ceramic dish",
+      "keys",
+      "raindrops on glass",
+      "steel-framed window",
+      "windowsill",
+      "raw brick wall",
+      "wall map",
+      "wood floorboards",
+      "cool cyan rainlight",
+      "amber lamplight",
+      "night skyline bokeh",
+      "sliding raindrops",
+      "rainy night refuge",
+      "slightly elevated wide shot",
+      "oblique angle",
+      "depth of field",
+      "quiet solitude"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -76,6 +83,41 @@
       "medium close-up"
     ],
     "timeOfDay": "深夜",
-    "title": "嘉贝莉娜 · 雨夜安全屋深灰亚麻床榻全裸仰躺"
+    "title": "嘉贝莉娜 · 雨夜安全屋的灰亚麻床榻听雨",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "steel-framed window streaked with raindrops",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "wooden stool with thermos and brass lamp",
+        "bbox": [
+          0.48,
+          0.68,
+          0.84,
+          0.9
+        ]
+      },
+      {
+        "caption": "ceramic dish with keys near folded blanket",
+        "bbox": [
+          0.64,
+          0.34,
+          0.82,
+          0.54
+        ]
+      }
+    ]
   }
 }

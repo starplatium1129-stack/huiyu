@@ -1,46 +1,59 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_radio",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2393,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-08T13:25:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "yarai_miu_radio",
     "characterId": "yarai_miu",
     "outfitId": "security_uniform",
     "title": "矢来美羽 · 屋顶上的联络",
     "category": "工作",
-    "description": "屋顶风大，她按住帽檐，听完对讲机里的消息后才看向海面。",
-    "location": "rooftop overlooking the sea",
-    "action": "屋顶风大，她按住帽檐，听完对讲机里的消息后才看向海面",
+    "description": "夜风猎猎的海边屋顶上，她蹲坐在水泥矮墙旁避风，一手按住对讲机倾听完联络讯息，随即偏头望向远处闪烁着微光的夜海。",
+    "location": "夜风呼啸的临海屋顶平台",
+    "action": "单膝蹲坐在挡风水泥矮墙内侧，手中握着黑色对讲机凑近耳畔，听完消息后微微侧头望向漆黑海面",
     "timeOfDay": "night",
-    "lighting": "rooftop light",
-    "camera": "heroic slightly low three-quarter rooftop angle framing security cap, radio call, antenna towers, and twilight sea horizon, cowboy shot",
-    "mood": "专注",
-    "promptProse": "Framed from a crisp slightly low three-quarter angle on a coastal rooftop terrace at twilight, Miu holds a security radio to her ear while steadying her peaked cap brim, soft ambient light keeping her serious gaze clear against antenna towers and the sea.",
+    "lighting": "远处城市余光与屋顶红色航空警示灯映照冷蓝夜空，勾勒出锐利而克制的轮廓光",
+    "camera": "略低视角的斜侧广角，突出辽阔海夜、屋顶天线剪影与孤静张力，宽画幅",
+    "mood": "冷峻、警觉、在呼啸夜风里保持镇定的守望氛围",
+    "promptProse": "She kneels on one knee beside a low concrete parapet wall on a windy coastal rooftop, pressing a compact black handheld radio close to her ear while looking away toward the dark expanse of ocean. Resting nearby sit a zippered canvas equipment pouch, a folded thermal pad corner, and a steel antenna base bolted firmly into the roof. Details include wind-scoured gravel gathered along corners, faint chipped paint flaking around drain pipes, and fine sea spray clouding the metal rail edge. To the left, tall ventilation shafts and blinking red warning lights rise against midnight clouds; to the right, unbroken darkness opens toward faint coastal buoy flashes; behind, distant harbor skylines shimmer across the horizon. Cool slate-blue moonlight contrasts against sharp crimson beacon glints as gusts ripple across the rooftop puddles, in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "coastal rooftop terrace",
-      "standing",
-      "holding security radio",
-      "steadying cap brim",
-      "twilight clouds",
-      "distant sea horizon",
-      "antenna towers",
-      "calm serious expression",
-      "clear face lighting",
-      "from below",
-      "slightly low angle",
+      "kneeling behind low wall",
+      "holding handheld radio",
+      "looking away at sea",
+      "windy coastal rooftop",
+      "concrete parapet wall",
+      "canvas equipment pouch",
+      "bolted antenna base",
+      "wind-scoured gravel",
+      "flaking pipe paint",
+      "drain pipe corner",
+      "sea spray mist",
+      "ventilation shafts",
+      "red warning lights",
+      "midnight clouds",
+      "dark ocean expanse",
+      "coastal buoy flashes",
+      "distant harbor skyline",
+      "rooftop puddles",
+      "slate-blue moonlight",
+      "crimson beacon glints",
+      "gusty night wind",
+      "low-angle wide shot",
       "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "candid framing",
+      "shallow depth of field",
+      "tense quiet vigilance",
+      "photo background"
     ],
-    "animaCaption": "Framed from a crisp slightly low three-quarter angle on the twilight rooftop, she holds a security radio to her ear while steadying her cap brim against evening breezes above the sea horizon.",
+    "animaCaption": "She kneels behind a low concrete rooftop wall, holding a black handheld radio near her ear while looking away at the dark sea. A canvas pouch, folded pad edge, and bolted antenna base sit nearby. Gravel corners, flaking pipe paint, and faint sea spray add grit. Ventilation shafts with red warning lights rise left, dark ocean buoys blink right, and a faint harbor skyline glows behind. Slate-blue moonlight meets crimson beacons in a low-angle three-quarter wide shot.",
     "negativeTokens": [
       "underexposed",
       "silhouette"
     ],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -56,6 +69,41 @@
       "from_below",
       "slightly_low_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "black handheld radio unit",
+        "bbox": [
+          0.28,
+          0.44,
+          0.46,
+          0.56
+        ]
+      },
+      {
+        "caption": "bolted steel antenna base",
+        "bbox": [
+          0.14,
+          0.68,
+          0.78,
+          0.88
+        ]
+      },
+      {
+        "caption": "canvas equipment pouch",
+        "bbox": [
+          0.7,
+          0.14,
+          0.88,
+          0.34
+        ]
+      }
     ]
   }
 }

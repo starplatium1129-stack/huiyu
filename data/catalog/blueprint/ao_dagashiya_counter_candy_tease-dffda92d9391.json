@@ -1,45 +1,97 @@
 {
   "kind": "blueprint",
   "id": "ao_dagashiya_counter_candy_tease",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2341,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "ao_dagashiya_counter_candy_tease",
     "characterId": "sorakado_ao",
     "outfitId": "dagashiya_apron_casual",
-    "title": "空门苍 · 粗点心店的狡黠投喂",
+    "title": "空门苍 · 粗点心店的午后挑拣",
     "category": "校园日常",
-    "description": "老街粗点心店的柜台后，苍围着绿色围裙趴在玻璃柜上。她用手指捏起一枚酸味软糖直接递到眼前，眉眼弯弯地带着恶作剧成功的狡黠笑容。",
-    "recommendedSize": "832x1216",
-    "location": "retro Japanese dagashi candy store filled with colorful jars and snack bags",
-    "action": "她用手指捏起一枚酸味软糖直接递到眼前，眉眼弯弯地带着恶作剧成功的狡黠笑容",
+    "description": "色彩缤纷的昭和复古粗点心店里，她俯身倚在木质玻璃柜台前，捏起一枚彩色软糖对着暖黄灯管仔细打量。",
+    "recommendedSize": "1536x960",
+    "location": "摆满彩色玻璃罐与零食袋的昭和复古粗点心店",
+    "action": "俯身倚在复古点心柜台前，捏起一枚彩色软糖侧目打量",
     "timeOfDay": "afternoon",
-    "lighting": "warm amber glow of incandescent bulbs highlighting her energetic blue eyes and coral tee",
-    "camera": "close-up",
-    "mood": "温存与俏皮",
-    "promptProse": "Leaning across the candy shop glass counter in a green apron, Ao playfully feeds a sweet treat to the viewer with a sparkling cheeky smile.",
+    "lighting": "午后斜阳穿过老式木框拉门，与店内温暖黄光融合出怀旧色调",
+    "camera": "斜前方微仰宽景，糖果罐前景轻度虚化",
+    "mood": "俏皮、怀旧、明快",
+    "promptProse": "She leans forward over a worn wooden shop counter resting one elbow on the glass case, holding a translucent colored candy up sideways toward the afternoon light. Bulky square glass candy jars with aluminum lids and bright plastic baskets of wrapped snacks crowd the retro counter surface. A small coin dish, scattered tiny coins, and a hand-lettered cardboard price tag sit casually beside the brass cash tray. Narrow wooden shelves stacked with colorful boxes climb the right wall, while an open sliding door reveals sunlit asphalt outside on the left background. Warm amber interior bulbs mix with bright golden street glare as floating motes shimmer in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "candy shop",
-      "glass counter",
-      "candy jars",
-      "leaning forward",
+      "leaning on counter",
       "holding candy",
-      "feeding",
-      "playful smile",
-      "looking at viewer",
-      "afternoon",
-      "warm lighting",
-      "warm indoor lighting",
-      "close-up",
-      "pov"
+      "looking sideways",
+      "off-camera gaze",
+      "photo background",
+      "retro candy store",
+      "wooden glass counter",
+      "glass candy jars",
+      "aluminum jar lids",
+      "snack baskets",
+      "colorful wrappers",
+      "coin dish",
+      "loose coins",
+      "cardboard price tag",
+      "brass cash tray",
+      "crammed wooden shelves",
+      "sliding wood door",
+      "sunlit alley",
+      "warm shop bulbs",
+      "afternoon sun glare",
+      "nostalgic mood",
+      "playful curiosity",
+      "showa era charm",
+      "dusty warm air",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "rich color palette",
+      "realistic interior"
     ],
     "negativeTokens": [],
-    "animaCaption": "Across the glass dagashi shop counter in her green apron, she leans forward and holds a sour candy toward the viewer with a teasing grin. Warm amber shop bulbs glow over the colorful snack jars behind her.",
+    "animaCaption": "She leans forward resting an elbow on a vintage wooden candy counter, holding a bright gummy candy sideways to inspect it. Square glass candy jars with metal lids and colorful snack baskets fill the glass-topped counter. A small coin saucer, loose yen coins, and a hand-written cardboard tag sit near the register edge. Crammed wooden shelves line the right wall, while an open sliding door shows a sunny alley on the left background. Warm amber shop light blends with bright golden afternoon sun in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "row of square glass candy jars with aluminum lids",
+        "bbox": [
+          0.46,
+          0.68,
+          0.94,
+          0.97
+        ]
+      },
+      {
+        "caption": "open wooden sliding door revealing bright sunlit street",
+        "bbox": [
+          0.05,
+          0.02,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "plastic snack basket and coin dish on left counter edge",
+        "bbox": [
+          0.64,
+          0.06,
+          0.94,
+          0.27
+        ]
+      }
+    ]
   }
 }

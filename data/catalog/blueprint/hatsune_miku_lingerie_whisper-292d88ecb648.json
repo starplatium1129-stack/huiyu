@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_lingerie_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3214,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "hatsune_miku_lingerie_whisper",
     "characterId": "hatsune_miku",
-    "title": "初音未来 · 抱膝坐在全息投影发生器上的哼唱",
+    "title": "初音未来 · 浮空投影圆台上的夏夜哼唱",
     "category": "私密内衣",
-    "action": "赤足盘坐在浮空全息发光底座上，青绿超长双马尾垂落地板，双手打着节拍，耳机里流动着轻快的夏夜旋律",
-    "location": "未来音乐工坊浮空全息投影圆台边缘",
+    "action": "盘坐在发光的浮空投影圆台上，手指轻打节拍，微笑着低头望向膝前旋转的青色全息音符波形",
+    "location": "未来音乐工坊的浮空全息投影圆台边缘",
     "timeOfDay": "深夜",
-    "lighting": "全息发生器散发出的青绿与粉红霓虹粒子在周围浮动，与漆黑真丝睡衣上的光纤缝线共鸣生辉",
-    "camera": "充满赛博浪漫主义与空灵未来的中景仰拍，表现歌姬打破虚拟与现实边界的灵动之美",
-    "mood": "赛博空灵、音乐律动、跨越维度的永恒陪伴",
+    "lighting": "柔和青蓝与粉紫全息光辉自底座向上漫射，与深邃夜空工作室背景形成鲜明层次",
+    "camera": "低角度斜侧广角抓拍，突出悬浮圆台、环绕光环与远处设备纵深",
+    "mood": "梦幻、轻快、科技诗意",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "未来的电子音乐工作舱。初音未来结束了今日的编曲合成，换上一袭带有青绿荧光缝线的漆黑真丝分体吊带与短裤。她赤着洁白的玉足，盘坐在半悬浮的发光投影平台上，那对标志性的超长双马尾像丝绸般流淌垂落在地。她戴着半入耳式发光耳机，双手轻轻拍打着膝盖打着欢快的拍子，青绿色的双眸盛满了无尽的旋律与善意，朝着屏幕前的你嫣然一笑——「调音师，今天的旋律真的很动听呢。即使夜深了，我的音符也会一直在你的枕边轻轻哼唱哦……晚安♪」",
+    "description": "未来感音乐工坊内全息光环流转，她盘坐在浮空发光底座上，双指轻点打着节拍望向漂浮音符。",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,24 +37,38 @@
       "eternal_diva"
     ],
     "promptTokens": [
-      "sitting",
-      "cross-legged",
-      "floating holographic platform",
-      "futuristic music studio",
-      "floor-length twintails",
-      "headphones",
-      "tapping knees",
-      "looking at viewer",
-      "sweet smile",
-      "holographic particles",
-      "cyan rim light",
-      "soft pink ambient lighting",
-      "medium shot",
-      "low angle"
+      "sitting cross-legged",
+      "looking down",
+      "tapping rhythm",
+      "floating platform",
+      "holographic projector",
+      "cyan audio waveforms",
+      "equalizer rings",
+      "studio headphones",
+      "fiber-optic cables",
+      "soda can",
+      "guitar picks",
+      "coiled cord",
+      "console ledge",
+      "soundproof glass panel",
+      "distant neon lights",
+      "synthesizer rack",
+      "acoustic wall",
+      "music studio",
+      "futuristic room",
+      "cyan glow",
+      "magenta highlights",
+      "midnight shadows",
+      "glowing particles",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "dreamy sci-fi mood"
     ],
     "negativeTokens": [],
-    "promptProse": "Hatsune Miku humming softly into the late hours aboard a floating holographic platform in a futuristic studio. She wears a modern black silk camisole and sleep shorts traced with luminescent cyan fiber-optic seams. Her iconic floor-length cyan pigtails pool gracefully over the glass as she keeps time to a melody on her knees, smiling warmly across dimensions.",
-    "animaCaption": "Seated barefoot on a floating holographic platform in a black silk camisole and shorts with cyan seams, Miku taps a beat on her knees in headphones. Drifting cyan and pink ambient light warms her sweet smile.",
+    "promptProse": "She sits cross-legged on the glowing rim of a levitating holographic projector platform, tapping her fingers softly to an unheard beat while looking down at swirling cyan audio waveforms near her lap. Translucent floating equalizer rings, sleek white studio headphones resting beside her knee, and glowing fiber-optic cables surround the circular deck. A half-empty soda can, scattered guitar picks, and a coiled patch cord clutter the dark console ledge below the platform. Tall glass soundproof panels reflect distant neon city lights on the left, racks of blinking synthesizers rise on the right, and dark acoustic foam walls recede into the background. Crisp cyan and soft magenta hologram light contrasts against deep midnight studio shadows as glowing dust particles drift upward, framed in a low-angle three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She sits cross-legged atop a glowing levitating projector platform, tapping a steady rhythm while gazing down at rotating cyan audio waves. Floating equalizer rings, white studio headphones beside her, and lit cables frame the smooth circular base. A soda can, loose picks, and a coiled patch cord clutter the low console ledge beneath the edge. Glass panels mirror city lights on the left, synthesizer racks blink on the right, and acoustic walls stretch behind. Cyan hologram rays contrast with dark midnight shadows as glowing motes rise slowly, captured in a low-angle three-quarter candid wide shot.",
     "nsfwTokens": [
       "black silk camisole",
       "luminescent cyan seams",
@@ -63,6 +77,41 @@
       "bare legs",
       "barefoot"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.85,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "floating cyan holographic equalizer ring near platform edge",
+        "bbox": [
+          0.22,
+          0.04,
+          0.74,
+          0.28
+        ]
+      },
+      {
+        "caption": "blinking synthesizer rack beside dark acoustic wall",
+        "bbox": [
+          0.12,
+          0.74,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "low console ledge with soda can and coiled cord",
+        "bbox": [
+          0.74,
+          0.2,
+          0.96,
+          0.56
+        ]
+      }
+    ]
   }
 }

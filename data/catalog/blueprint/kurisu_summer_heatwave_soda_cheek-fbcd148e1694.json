@@ -1,46 +1,97 @@
 {
   "kind": "blueprint",
   "id": "kurisu_summer_heatwave_soda_cheek",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2324,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "kurisu_summer_heatwave_soda_cheek",
     "characterId": "makise_kurisu",
     "outfitId": "summer_lab_camisole",
     "title": "牧濑红莉栖 · 盛夏故障与冰镇汽水",
     "category": "校园日常",
-    "description": "实验室的老旧空调突然停摆，热浪让空气泛起微光。红莉栖用冰凉的汽水罐贴在泛红的脸颊上降温，吊带衫贴着锁骨，转头投来带着嗔怪的无奈视线。",
-    "recommendedSize": "832x1216",
+    "description": "闷热的午后实验室里，吊扇慢吞吞地旋转，半拉下的百叶窗切出明暗条纹。她瘫坐在旧沙发上，将凝满水珠的冰镇汽水罐轻贴在泛红的脸颊上，侧目望向窗外滚烫的光影。",
+    "recommendedSize": "1536x960",
     "location": "sweltering summer lab room with spinning ceiling fan and half-drawn blinds",
-    "action": "红莉栖用冰凉的汽水罐贴在泛红的脸颊上降温，吊带衫贴着锁骨，转头投来带着嗔怪的无奈视线",
+    "action": "坐在实验室旧沙发上，将冰镇汽水罐轻贴在泛红的脸颊降温，侧目望向半掩的百叶窗。",
     "timeOfDay": "afternoon",
-    "lighting": "blinding summer sunlight slicing through venetian blinds casting striped patterns",
-    "camera": "close-up",
-    "mood": "俏皮与柔媚",
-    "promptProse": "In a hot sunlit room, Kurisu presses an ice-cold beverage can against her flushed cheek, bare shoulders catching bright beams through slatted blinds.",
+    "lighting": "harsh golden afternoon sunlight striped through half-drawn blinds, cool bluish shadow fill inside the cluttered room",
+    "camera": "slightly elevated three-quarter view, candid wide shot, shallow depth of field",
+    "mood": "languid, sultry, nostalgic summer afternoon",
+    "promptProse": "She sits slumped on the worn leather sofa, pressing a chilled soda can beaded with condensation against her flushed cheek while looking sideways toward the half-drawn blinds. On the scratched coffee table rest an open spiral notebook, a sweating glass mug, and a coiled black cord from a desk fan. Everyday clutter fills the edge, including a bent plastic ruler, stacked physics journals, and two crumpled paper wrappers. To the left sits a metal rack holding CRT monitors and oscilloscopes, to the right Venetian blinds slice outdoor glare across the floor, and a ceiling fan turns in the dim background. Hot amber sunbeams contrast with cool teal shadows as dust motes drift across a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "sitting",
-      "holding can",
-      "can to cheek",
-      "blinds",
-      "venetian blinds",
-      "sweatdrop",
-      "bare shoulders",
-      "blush",
-      "annoyed",
-      "looking at viewer",
-      "afternoon",
-      "sunlight",
-      "portrait",
-      "three-quarter view"
+      "sitting slumped",
+      "leaning back",
+      "soda can on cheek",
+      "looking to the side",
+      "off-camera gaze",
+      "worn leather sofa",
+      "condensation droplets",
+      "aluminum can",
+      "scratched coffee table",
+      "open spiral notebook",
+      "glass mug",
+      "portable desk fan",
+      "physics journals",
+      "crumpled wrappers",
+      "metal shelving unit",
+      "CRT monitor",
+      "oscilloscope",
+      "Venetian blinds",
+      "spinning ceiling fan",
+      "hardwood floor",
+      "dust motes",
+      "harsh afternoon sunlight",
+      "striped light rays",
+      "cool blue shadows",
+      "warm amber highlights",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Pressing a chilled soda can against her flushed cheek in the sweltering lab, Kurisu shoots an exasperated sideways glance with a bead of sweat tracing her collarbone. Sharp afternoon sunlight slices through the half-drawn blinds.",
+    "animaCaption": "She sits slumped on a worn leather sofa, pressing a cold soda can speckled with water droplets against her flushed cheek while looking off toward the window blinds. A scratched coffee table holds a sweating glass, an open notebook, and a humming desk fan. Stacked physics journals, a bent ruler, and crumpled wrappers clutter the surface beside her. Metal racks of oscilloscopes occupy the left wall, striped Venetian blinds line the right, and a lazy ceiling fan spins in the shaded background. Sharp golden sunlight contrasts with cool shadows as dust motes drift in a slightly elevated candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "scratched wooden coffee table with notebook and desk fan",
+        "bbox": [
+          0.58,
+          0.56,
+          0.94,
+          0.95
+        ]
+      },
+      {
+        "caption": "metal shelving unit with CRT monitor and oscilloscope",
+        "bbox": [
+          0.12,
+          0.02,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "half-drawn Venetian blinds glowing with summer sunlight",
+        "bbox": [
+          0.06,
+          0.68,
+          0.58,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,56 +1,65 @@
 {
   "kind": "blueprint",
   "id": "wuwa_chisa_sc04",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3904,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "立于初雪月台双手轻扶绯红围巾，微红鼻尖微笑",
+    "action": "坐在初雪月台木长椅上微微前倾，双手捧着热玉米浓汤罐取暖并偏头望向铁轨",
     "adult": false,
-    "animaCaption": "Standing on a snow-dusted train platform as gentle snowflakes drift down, she holds the ends of her crimson cashmere scarf with a soft smile and rosy cheeks.",
-    "camera": "中近景，平视，雪花飘落前景",
+    "animaCaption": "Sitting forward on a snow-dusted wooden train-station bench at dawn, she warms both hands around a hot canned soup while looking down the misty rails with rosy cheeks. A brown leather school bag and pass case rest beside her on the slats above fresh footprints and a paper ticket stub. Frosted steel tracks and a green signal lamp vanish into pale morning snow mist on the left while a glowing timetable box and beverage vending machine anchor the timber shelter on the right. Cool snowy dawn light contrasts with warm station bulbs and faint breath vapor, shot from a slightly elevated three-quarter candid wide angle.",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "索拉里斯日常",
     "characterId": "chisa_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "飘着细碎初雪的学院电车站木质月台上，千咲身着炭黑牛角扣大衣，双手轻拢颈间绯红羊绒围巾，呼出淡淡白雾微笑等待。",
+    "description": "清晨初雪轻覆星炬学院旁的木质电车站月台，千咲坐在漆木候车长椅上微微缩肩前倾，双手捧着刚从自动贩卖机买的热玉米浓汤易拉罐贴近掌心取暖，偏头望向远方铁轨白雪，鼻尖微微泛红。长椅一侧搁着棕色皮质书包与挂着挂件的公交卡套，脚边积雪木板上留着两串浅脚印与一张车票，左侧伸向远方的雪白铁轨与信号灯在晨雾中微亮，右侧则是挂着时刻表灯箱与饮料贩卖机的木棚屋檐。",
     "id": "wuwa_chisa_sc04",
-    "lighting": "冬日清晨柔白雪光与站台复古暖灯",
-    "location": "学院初雪木质电车站月台",
+    "lighting": "清冷初雪清晨漫射蓝光与车站时刻表灯箱暖光对比",
+    "location": "星炬学院初雪木质电车站月台候车长椅",
     "mature": false,
-    "mood": "冬日暖意",
+    "mood": "凛冽初雪清晨里的温热守候感",
     "negativeTokens": [
       "summer beach"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "rooftop_duffle_coat_winter",
-    "promptProse": "On a quiet wooden train platform dusted with the season's first snow, Chisa wears a charcoal duffle coat and adjusts her soft crimson scarf with a warm morning smile.",
+    "promptProse": "She sits slightly hunched forward on a snow-dusted wooden platform bench at a quiet rural train station, warming both hands around a hot metal can of corn soup as she gazes calmly down the misty tracks with faintly rosy cheeks. Resting beside her on the weathered slats are a structured brown leather school satchel and a commuter pass holder clipped with a tiny charm. Fresh boot prints, a dropped paper ticket stub, and drifting snowflakes dot the wooden platform planks near her feet. Frosted steel rails and a glowing green signal lamp recede into the pale morning snow mist to the left, while a backlit timetable board and a warm beverage vending machine shelter beneath the timber roof on the right. Soft cold dawn light contrasts with the amber station lantern glow and faint wisps of breath vapor; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "long hair",
-      "blunt bangs",
-      "red hair ribbon",
-      "black coat",
-      "duffle coat",
-      "red scarf",
-      "pleated skirt",
-      "black pantyhose",
-      "standing",
-      "hands on red scarf",
-      "gentle smile",
-      "slight blush",
-      "looking at viewer",
-      "train station platform",
+      "sitting",
+      "wooden bench",
+      "looking to the side",
+      "holding drink can",
+      "warming hands",
+      "breath vapor",
+      "rosy cheeks",
+      "school bag",
+      "commuter pass",
+      "ticket stub",
+      "train platform",
+      "train tracks",
+      "signal light",
+      "timetable board",
+      "vending machine",
+      "wooden shelter",
       "falling snow",
+      "fresh snow",
       "winter",
-      "morning",
-      "soft lighting",
-      "medium close-up"
+      "outdoors",
+      "early morning",
+      "warm and cool contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -66,6 +75,41 @@
       "medium close-up"
     ],
     "timeOfDay": "清晨",
-    "title": "千咲 · 初雪车站月台整理绯红羊绒围巾"
+    "title": "千咲 · 初雪木质电车站长椅捧罐取暖",
+    "mossCharacterBox": [
+      0.08,
+      0.46,
+      0.97,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Brown leather school satchel and small commuter pass holder resting on the snow-dusted wooden platform bench.",
+        "bbox": [
+          0.56,
+          0.14,
+          0.88,
+          0.44
+        ]
+      },
+      {
+        "caption": "Glowing train timetable lightbox and warm beverage vending machine beneath snow-topped wooden eaves on the right.",
+        "bbox": [
+          0.1,
+          0.74,
+          0.72,
+          0.99
+        ]
+      },
+      {
+        "caption": "Frosted steel train rails and distant green railway signal receding into snowy morning mist on the left.",
+        "bbox": [
+          0.18,
+          0.02,
+          0.64,
+          0.34
+        ]
+      }
+    ]
   }
 }

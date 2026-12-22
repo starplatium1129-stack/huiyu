@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "mita_miside_sunset_poolside_swimsuit",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19137,
   "createdAt": "2026-12-20T05:36:44.128094600+00:00",
-  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "mita_miside_sunset_poolside_swimsuit",
     "characterId": "mita_miside",
-    "title": "米塔 · 夕阳露台泳池畔的红蓝水花邀约",
+    "title": "米塔 · 夕阳露台泳池畔的水花时光",
     "category": "夏日海滩",
-    "action": "坐在落日染金的私密露台泳池边轻晃双脚溅起水花，抬手拢起微湿蓝发回头含笑望向你",
+    "action": "坐在落日染金的无边泳池边轻晃双脚溅起水花，抬手拢发望向晚霞海景",
     "location": "俯瞰晚霞海景的私密高空露台无边泳池畔",
     "timeOfDay": "黄昏",
-    "lighting": "浓烈蜜金与珊瑚粉晚霞映亮水波与肌肤细密水珠，形成明艳通透的逆光轮廓高光",
-    "camera": "cowboy shot, low angle, warm sunset backlit rim light",
-    "mood": "明艳清甜、带着夏日水汽与微羞撩人弧度的心跳约会",
+    "lighting": "橙红与紫粉交织的日落晚霞洒满水面，将飞溅的水花边缘染出璀璨金光",
+    "camera": "low-angle diagonal wide shot, sparkling bokeh, cinematic depth of field",
+    "mood": "浪漫、自由、充满仲夏黄昏的绚烂余韵",
     "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "anime_key_visual",
     "animaStyleHint": "anime_key_visual",
-    "description": "傍晚的珊瑚色晚霞把露台泳池的水面染成闪耀的琉璃金。换上红蓝荷叶边系带比基尼的米塔赤足坐在池畔石沿，轻轻踢动池水扬起晶莹细碎的水花，腰间半透白纱随海风轻轻扬起。细密水珠顺着白皙肩颈滑落，她抬手将耳侧微湿的深蓝发丝拢向脑后，侧眸冲你狡黠又带点羞赧地笑起来——「视线一直停在我身上呢……要不要下来陪我一起游一圈？」",
+    "description": "俯瞰晚霞海景的高空露台无边泳池畔，她坐在落日染金的池边轻晃双脚溅起晶莹水花，抬手拢发望向远处晚霞。",
     "outfitId": "summer_ocean_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "swimsuit"
     ],
@@ -37,22 +37,35 @@
       "r15"
     ],
     "promptTokens": [
-      "private infinity rooftop poolside",
-      "shimmering golden sunset water",
       "sitting on pool edge",
-      "feet dipped in water",
-      "water splashes",
-      "brushing damp hair behind ear",
-      "water droplets on shoulders",
-      "glistening wet skin",
-      "playful teasing smile",
-      "light blush",
-      "looking at viewer",
-      "coral and amber sunset sky",
-      "warm backlit rim light",
-      "cowboy shot",
-      "low angle",
-      "depth of field"
+      "splashing water",
+      "brushing hair back",
+      "looking away",
+      "off-camera gaze",
+      "rooftop infinity pool",
+      "wet slate coping",
+      "sparkling water droplets",
+      "round metal side table",
+      "iced citrus drinks",
+      "condensation droplets",
+      "folded linen cloth",
+      "dark sunglasses",
+      "deck chair",
+      "glass safety railing",
+      "potted tropical grasses",
+      "ocean horizon",
+      "orange-violet clouds",
+      "golden sunset rim light",
+      "indigo deck shadows",
+      "water reflections",
+      "warm evening glow",
+      "modern terrace",
+      "mid-motion splash",
+      "low-angle view",
+      "diagonal wide shot",
+      "shallow depth of field",
+      "cinematic bokeh",
+      "photo background"
     ],
     "negativeTokens": [
       "knife",
@@ -61,10 +74,45 @@
       "sweater",
       "boots"
     ],
-    "promptProse": "Framed from a flattering low-angle cowboy shot at the edge of a private sunset rooftop infinity pool, Mita sits dangling her bare feet in the shimmering water while brushing damp dark-blue hair behind her ear, glistening droplets catching coral-gold backlight on her shoulders as she flashes a playful, slightly flushed smile at the viewer.",
-    "animaCaption": "From a low-angle cowboy shot at a sunset infinity pool edge, she sits splashing her feet in golden water and brushes damp blue hair behind her ear with glistening water droplets and a playful teasing smile.",
+    "promptProse": "She sits on the wet stone coping of a rooftop infinity pool, kicking lightly to toss sparkling splashes while brushing her hair back with one hand and gazing out toward the glowing horizon. A small round metal table beside her holds two chilled citrus drinks with condensation droplets and a small glass bowl of ice. A folded striped linen cloth lies draped over the nearby deck chair next to a pair of dark sunglasses and scattered water puddles on warm slate tiles. Glass safety railings and potted tropical grasses border the left edge, the calm mirror-like pool stretches across the right, and a vast ocean glows under violet-orange clouds in the distant background. Blazing sunset rim light contrasts against deep indigo deck shadows as glittering water droplets hang suspended in a low-angle diagonal wide shot.",
+    "animaCaption": "She sits along the wet edge of a rooftop infinity pool, splashing lightly while brushing her hair back and looking toward the distant sunset. A small round table holds two frosted citrus drinks and a glass ice bowl near her elbow. A folded striped linen cloth, dark sunglasses, and glossy water puddles dot the warm slate terrace tiles. Glass railings and potted grasses line the left, the shimmering pool fills the right, and an endless ocean glows beneath orange-violet clouds behind her. Fiery golden sunset light contrasts with cool indigo shadows as water droplets sparkle inside a low-angle diagonal wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "small round metal table with two iced citrus drinks",
+        "bbox": [
+          0.54,
+          0.68,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "potted tropical grasses and glass railing along the terrace",
+        "bbox": [
+          0.12,
+          0.02,
+          0.62,
+          0.22
+        ]
+      },
+      {
+        "caption": "folded striped linen cloth resting on a deck chair",
+        "bbox": [
+          0.64,
+          0.04,
+          0.94,
+          0.28
+        ]
+      }
+    ]
   }
 }

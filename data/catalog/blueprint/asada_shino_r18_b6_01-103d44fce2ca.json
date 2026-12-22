@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_r18_b6_01",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1383,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:54:16.449523200+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "asada_shino_r18_b6_01",
     "title": "朝田诗乃 · 再陪我坐一会儿",
     "category": "日常生活",
     "characterId": "asada_shino",
-    "description": "店员把门口的招牌翻到了背面，窗外还有细雨。诗乃穿着奶油白方领针织衫和雾玫瑰短开衫，深灰色高腰A字裙用一条细腰带收住。她把椅子稍稍转向你，一手扶着咖啡杯，另一手将鬓边的发丝别好。头顶的磨砂吊灯把桌面和她的衣服照得清楚，窗外的招牌映在雨水里。见你拿起外套，她抬眼笑了一下——「雨还没停。再陪我坐一会儿吧。」",
+    "description": "夜色里的街角咖啡馆靠窗双人桌旁，她侧身坐在木椅上，一手扶着温热咖啡杯柄，另一手轻理鬓边发丝，静静望向窗外流光夜街。",
     "location": "街角咖啡馆靠窗双人桌",
-    "action": "侧身坐在椅上转头看向对面，一手扶杯柄，另一手整理鬓边发丝",
+    "action": "侧身坐在椅上，一手扶杯柄，另一手轻理鬓边发丝望向窗外夜街",
     "timeOfDay": "night",
-    "lighting": "bright soft interior lighting",
-    "camera": "cowboy shot, eye level",
-    "mood": "放松、亲近，带一点不舍的笑意",
+    "lighting": "warm tungsten cafe pendant glow contrasting cool blue neon rain reflections outside",
+    "camera": "angled side three-quarter view through cafe interior, candid wide shot, shallow depth of field",
+    "mood": "quiet, intimate, lingering night calm",
     "sceneTags": [
       "cafe",
       "rainy night",
@@ -26,34 +26,39 @@
       "looking at viewer",
       "slight smile"
     ],
-    "promptProse": "Shino Asada sits sideways on a chair at a small wooden table in a brightly lit cafe after dark, turning toward the person across from her with a slight smile. She wears a cream square-neck short-sleeved rib-knit top, an open dusty-rose cropped cardigan with small pearl buttons, and a charcoal high-waisted knee-length A-line skirt with a narrow brown belt. One hand rests on her coffee cup handle while the other tucks a strand of hair beside her temple. Large frosted-glass pendant lights and pale cream walls spread bright soft light evenly across her face, clothing and skirt. The rainy night and blurred shop signs are visible through the window behind her.",
+    "promptProse": "She sits sideways in a bentwood cafe chair beside a tall glass window, steadying a ceramic coffee cup by its handle while brushing stray hair past her temple and gazing out at the night street. The small walnut table holds a matching saucer, a brass spoon, and a softly glowing glass candle holder. Nearby clutter includes a paper cafe napkin folded neatly, a slim closed notebook with a matte pen, and faint condensation rings across the dark grain. Rain-flecked street windows stretch along the left while empty booths, chalkboard menus, and amber pendant lamps recede toward the dim back right. Warm interior tungsten plays against cool cyan street bokeh as pale steam curls upward from the cup, framed from an angled three-quarter candid wide view.",
     "promptTokens": [
-      "cafe",
-      "bright interior",
-      "night outside",
-      "sitting",
-      "chair",
-      "sideways",
-      "looking at viewer",
-      "slight smile",
-      "hand on cup handle",
-      "adjusting hair",
-      "wooden table",
-      "coffee cup",
-      "frosted glass pendant lights",
-      "cream walls",
-      "bright ambient lighting",
-      "soft frontal lighting",
-      "even lighting",
-      "window",
-      "raindrops on window",
-      "shop signs outside",
-      "bokeh",
-      "cowboy shot",
-      "eye level"
+      "photo background",
+      "corner cafe interior",
+      "night city window",
+      "sitting sideways",
+      "holding cup handle",
+      "tucking hair",
+      "looking out window",
+      "bentwood cafe chair",
+      "walnut table",
+      "ceramic coffee cup",
+      "matching saucer",
+      "brass spoon",
+      "glass candle holder",
+      "paper napkin",
+      "closed notebook",
+      "matte pen",
+      "condensation rings",
+      "rain-flecked glass",
+      "amber pendant lamps",
+      "chalkboard menu",
+      "empty booths",
+      "rising steam",
+      "warm tungsten light",
+      "cool cyan bokeh",
+      "angled three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "quiet night mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "kreaStyleHint": "",
     "animaStyleHint": "",
@@ -74,7 +79,42 @@
       "brown_eyes"
     ],
     "identityProseOverride": "Shino Asada from Sword Art Online in her real-world form, with medium-length ash-brown hair and brown eyes.",
-    "animaCaption": "One hand rests on the cup handle while the other tucks a loose strand of hair beside her temple. Bright diffuse pendant light reaches her face and entire outfit; the rainy night remains visible beyond the window.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits sideways on a bentwood chair near a corner window, holding a ceramic cup handle while tucking her hair and looking out at the night street. A walnut cafe table carries a saucer, a brass spoon, and a flickering glass candle. A folded napkin, a closed notebook with a pen, and faint cup rings sit along the tabletop edge. Rain-speckled glass lines the left side while dim booths and amber pendant lights fade into the right background. Warm tungsten glow meets cool cyan street reflections as wispy steam rises, shot from an angled three-quarter wide view.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "rain-flecked cafe window overlooking blurry night street lights",
+        "bbox": [
+          0.06,
+          0.02,
+          0.66,
+          0.3
+        ]
+      },
+      {
+        "caption": "walnut cafe table with coffee cup saucer and flickering candle",
+        "bbox": [
+          0.6,
+          0.08,
+          0.94,
+          0.36
+        ]
+      },
+      {
+        "caption": "amber pendant lamp hanging over empty wooden booths",
+        "bbox": [
+          0.08,
+          0.72,
+          0.44,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "yuuka_r18_onsen_steam_creampie",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 926,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "裹深蓝浴巾侧坐于桧木汤池边，手握冰牛奶瓶，红叶水雾缭绕，双颊酡红含羞浅笑直视观众",
+    "action": "侧坐在温热的桧木池沿与石阶旁，一手轻握冰凉的玻璃冷饮瓶，微微低头看着水雾中漂浮的几片红枫叶",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "high-angle three-quarter hinoki bathside view looking down through rising steam, looking up, cowboy shot",
+    "camera": "微俯拍斜侧面广角构图，兼顾红叶、桧木纹理与蒸汽层次",
     "category": "成人",
     "characterId": "hayase_yuuka",
     "coverageTags": [
       "iconic"
     ],
-    "description": "合宿度假村的露天温泉内，红叶在夜色中的池水旁徐徐飘落。优香身上紧裹着一件深蓝色的浴巾长浴袍，双肩泛着被泉水熏蒸的诱人红晕，端坐在桧木汤池边缘。她手里捧着一瓶刚从自动贩卖机买来的冰牛奶，深蓝色的双马尾在水雾中微卷。微凉的夜风吹拂过她发烫的耳垂，她害羞地低头喝了一小口牛奶，眼神偷偷瞄向身旁的老师，嘴角忍不住泛起甜蜜的微笑。",
+    "description": "秋夜的露天温泉静谧温暖，绯红枫枝探出石墙外，池面缭绕着柔软热气，冰冷饮瓶外壁挂满晶莹水珠。",
     "id": "yuuka_r18_onsen_steam_creampie",
     "kreaStyleHint": "",
-    "lighting": "温泉竹灯笼暖黄微光与夜雾柔光",
-    "location": "私人露天温泉石阶旁",
-    "mood": "度假温泉的微醺甜意与少女悸动",
+    "lighting": "池边竹灯笼的暖橘微光透过水雾弥漫开来，与凉爽蓝夜形成舒缓对比",
+    "location": "私人露天桧木与石阶温泉旁",
+    "mood": "惬意、温暖、充满放松的治愈感",
     "negativeTokens": [
       "from behind",
       "looking away",
@@ -39,27 +39,38 @@
       "barefoot"
     ],
     "outfitId": "blue_bath_wrap",
-    "promptProse": "Captured from a cozy high-angle three-quarter perspective along the hinoki timber edge of an autumn outdoor hot spring, Hayase Yuuka sits wrapped in a moisture-beaded dark blue towel holding a chilled milk bottle, looking up through warm bamboo-lantern steam and drifting maple leaves.",
+    "promptProse": "She sits sideways along the smooth hinoki timber edge of a private outdoor soaking bath, cradling a chilled glass milk bottle beaded with condensation while looking down at crimson maple leaves floating on the steamy water. On the flat mossy stone step beside her rest a small cedar wash bucket, a wooden bath stool, and a folded linen cloth near the dry wall. Tiny glistening water droplets across the warm wood grain, fallen red maple leaves caught between dark river stones, and a paper bottle cap on the ledge add detail. Lit maple branches lean left, a bamboo fence borders the right, and rising steam softens the night foliage. Warm amber bamboo-lantern light pierces cool blue autumn air as silky steam curls smoothly upward, framed from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "sitting",
-      "wooden bath edge",
-      "holding milk bottle",
-      "blush",
-      "shy smile",
-      "looking at viewer",
-      "hot spring",
-      "steam",
-      "autumn leaves",
-      "bamboo lantern",
-      "night",
-      "cowboy shot",
-      "from above",
-      "high angle",
-      "three-quarter view",
-      "looking up",
-      "depth of field"
+      "sitting on pool ledge",
+      "holding glass bottle",
+      "looking down",
+      "off-camera gaze",
+      "hinoki wood edge",
+      "outdoor onsen",
+      "warm water",
+      "glass milk bottle",
+      "condensation droplets",
+      "paper bottle cap",
+      "floating maple leaves",
+      "cedar wash bucket",
+      "wooden bath stool",
+      "folded linen cloth",
+      "mossy stone steps",
+      "autumn maple branches",
+      "bamboo privacy fence",
+      "distant dark hills",
+      "amber lantern light",
+      "cool autumn night",
+      "rising steam",
+      "water ripples",
+      "private hot spring",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cozy relaxing mood",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "onsen",
@@ -76,8 +87,43 @@
       "depth_of_field"
     ],
     "timeOfDay": "夜晚",
-    "title": "早濑优香 · 温泉水雾中的惬意微醺",
-    "animaCaption": "Captured from a cozy high-angle three-quarter perspective along the hinoki hot-spring edge, she holds a chilled milk bottle in her snug blue bath wrap and looks up with a flushed shy smile.",
-    "compositionIntent": "single"
+    "title": "早濑优香 · 红叶温泉水雾中的冰饮休憩",
+    "animaCaption": "She sits sideways on a smooth hinoki wood pool ledge, holding a cold glass milk bottle while looking down at floating red maple leaves. A cedar wash bucket, a wooden stool, and a folded linen cloth sit on the dry stone steps. Condensation droplets, fallen maple leaves, and a tiny paper bottle cap rest nearby. Illuminated maple branches lean from the left, a bamboo fence borders the right, and rising steam fills the background. Warm amber lantern light glows through cool autumn air as steam drifts upward in a slightly elevated wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.87,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "cedar wash bucket and wooden bath stool",
+        "bbox": [
+          0.56,
+          0.68,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "autumn red maple branches over stone wall",
+        "bbox": [
+          0.02,
+          0.02,
+          0.42,
+          0.34
+        ]
+      },
+      {
+        "caption": "floating crimson maple leaves on steaming water",
+        "bbox": [
+          0.68,
+          0.22,
+          0.94,
+          0.56
+        ]
+      }
+    ]
   }
 }

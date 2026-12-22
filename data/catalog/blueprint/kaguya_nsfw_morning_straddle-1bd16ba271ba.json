@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kaguya_nsfw_morning_straddle",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1407,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:25:49.757873800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "跪坐床上略向前倾，散发垂落，神情含羞。",
+    "action": "跪坐在浅色软毯上略微前倾，双手轻搭在身前木质早茶托盘边缘，低头凝视杯中热气",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "from below, cowboy shot",
+    "camera": "略微抬高的三分之二侧角广角构图，虚化前景花瓶与窗边微风",
     "category": "主控骑乘",
     "characterId": "shinomiya_kaguya",
     "coverageTags": [
@@ -17,32 +17,49 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "description": "假日晨光中的床上，成年辉夜跪坐前倾，绯红蕾丝衣装半褪，散开的黑发垂落；她在窗帘滤光中保持着专注而含羞的神情。",
+    "description": "假日清晨的宽敞卧室内，柔和阳光透过落地窗纱洒落床面，她跪坐在整洁软毯上微微前倾，低垂目光整理身旁的信笺与茶盘。",
     "id": "kaguya_nsfw_morning_straddle",
     "kreaStyleHint": "r18_explicit_h_cg",
-    "lighting": "晨光透过窗帘缝隙在肌肤上勾出柔光",
-    "location": "四宫家寝室大床",
-    "mood": "傲娇主控、不服输的心动",
+    "lighting": "清澈的假日晨光穿过白色窗纱洒满床头与木地板，冷暖光影细腻柔和",
+    "location": "四宫家宽敞寝室的大床与窗边晨光中",
+    "mood": "柔和、克制、微暖而带有晨间静谧感",
     "negativeTokens": [],
     "nsfwProse": "Her crimson silk dressing gown slips open off her shoulders and her scalloped red lace bra is pushed beneath her bare breasts above delicate garter straps.",
     "outfitId": "sensual_lace_lingerie",
-    "promptProse": "Seen from a slightly low angle on a silk-sheeted bed washed in curtain-filtered morning light, Kaguya kneels leaning slightly forward with her unbound hair spilling around her deeply flushed cheeks.",
+    "promptProse": "She kneels calmly near the center of a wide bed on a soft cream blanket, leaning forward slightly with her hands resting along the rim of a wooden breakfast tray while looking down at the rising tea steam. Nearby rest a porcelain teapot, matching cups, and a vase of white camellias. Clutter includes a folded newspaper beside the pillows, an unsealed paper envelope near her feet, and a silver pocket watch set on the tray corner. To the left stands a tall dark lacquered screen and a minimalist bedside table, to the right tall windows draped in sheer curtains flood the floor with morning sun, and the polished corridor door recedes into the background. Crisp daylight balances soft indoor shadows as steam curls upward, in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
       "kneeling",
       "leaning forward",
-      "hair down",
-      "looking at viewer",
-      "shy",
-      "heavy blush",
-      "bedroom",
-      "bed",
-      "curtains",
-      "morning",
-      "sunlight",
-      "from below",
-      "cowboy shot"
+      "looking down",
+      "averted gaze",
+      "wide bed",
+      "soft cream blanket",
+      "wooden breakfast tray",
+      "porcelain teapot",
+      "ceramic teacup",
+      "tea steam",
+      "white camellias",
+      "ceramic vase",
+      "folded newspaper",
+      "paper envelope",
+      "silver pocket watch",
+      "lacquered screen",
+      "sheer curtains",
+      "tall windows",
+      "morning sunlight",
+      "soft shadows",
+      "polished wood floor",
+      "warm natural lighting",
+      "quiet morning",
+      "minimalist interior",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "natural tones"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -55,7 +72,7 @@
       "morning"
     ],
     "timeOfDay": "假日早晨",
-    "title": "四宫辉夜 · 假日晨光的主动诱惑",
+    "title": "四宫辉夜 · 假日晨光中的静谧床榻",
     "nsfwTokens": [
       "red robe",
       "open robe",
@@ -76,7 +93,42 @@
       "red eyes"
     ],
     "identityProseOverride": "Kaguya Shinomiya from Kaguya-sama: Love Is War, with loose black hair, parted bangs, sidelocks, red eyes and gently downturned eye corners",
-    "animaCaption": "Kneeling forward across the sunlit silk bed with her dark hair let loose down her shoulders, she holds a shy, focused gaze while her crimson silk robe falls open and her scalloped red lace bra rests lowered below her bare breasts.",
-    "compositionIntent": "single"
+    "animaCaption": "She kneels on a soft cream blanket on a wide bed, leaning slightly forward and looking down at a wooden breakfast tray. A porcelain teapot, ceramic teacup, and a white camellia vase sit in the foreground. Small morning details include a folded newspaper, a paper envelope near her feet, and a silver pocket watch. A dark lacquered screen stands on the left, sunlit sheer curtains billow on the right, and a wooden door fades into the background. Bright morning light meets soft pillow shadows while tea steam drifts upward, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a wooden breakfast tray with a porcelain teapot and silver pocket watch",
+        "bbox": [
+          0.62,
+          0.3,
+          0.9,
+          0.62
+        ]
+      },
+      {
+        "caption": "a tall window draped in billowing sheer white curtains",
+        "bbox": [
+          0.05,
+          0.74,
+          0.8,
+          0.98
+        ]
+      },
+      {
+        "caption": "a dark lacquered folding screen beside a minimalist bedside table",
+        "bbox": [
+          0.12,
+          0.03,
+          0.82,
+          0.24
+        ]
+      }
+    ]
   }
 }

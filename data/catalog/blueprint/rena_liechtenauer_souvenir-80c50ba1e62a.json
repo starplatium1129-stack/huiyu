@@ -1,42 +1,95 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_souvenir",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2428,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "rena_liechtenauer_souvenir",
     "characterId": "rena_liechtenauer",
     "outfitId": "blue_cardigan",
     "title": "蕾娜·莉希特娜瓦 · 给朋友的手信",
     "category": "休息日",
-    "description": "小店的货架上摆着各色手信。蕾娜拿起一个布包，看过图案后又看看旁边的另一款，认真挑给朋友的礼物。",
-    "location": "souvenir shop",
-    "action": "拿起一个布包，看过图案后又看看旁边的另一款，认真挑给朋友的礼物",
+    "description": "午后阳光温和的纪念品小店内，原木柜台陈列着绣花布包与陶瓷挂件，她轻倚在木柜前，双手捧起两个花纹各异的小布袋垂眸细看。",
+    "location": "古镇街边温暖的纪念品小店，原木陈列台、和风布袋与纸灯笼",
+    "action": "轻倚坐在柜台旁的圆木矮凳上，双手分别托起两只精致的小布包，低头认真比对刺绣图案",
     "timeOfDay": "afternoon",
-    "lighting": "warm shop light",
-    "camera": "medium shot",
-    "mood": "期待",
-    "promptProse": "Inside a quaint folk craft shop filled with lacquerware and wooden dolls, Lena thoughtfully compares two handcrafted patterned silk pouches, holding them up against the warm window daylight. Polished wooden shelves, woven bamboo baskets, and the gentle chime of glass wind bells create a cozy, nostalgic shopping atmosphere.",
+    "lighting": "窗外洒入温暖午后日光，与店内纸灯笼暖光共同衬出织物细腻光泽",
+    "camera": "略高的侧前方广角构图，带出丰富货架层次与温和街景",
+    "mood": "欢欣、认真、期待分享这份心意",
+    "promptProse": "She sits perched gently on a low cedar stool beside the sunlit souvenir counter, looking down with quiet delight as she compares two small patterned drawstring pouches resting in her open palms. Shallow lacquer trays filled with hand-painted wooden charms, stacked ceramic bell boxes, and folded decorative postcards spread across the counter beside her. Authentic retail clutter enriches the tabletop: tiny paper price tags tied with red string, a brass bell chime leaning near the register corner, and a small wicker basket packed with tissue wrapping paper. On the left, stepped wooden shelving displays glazed teacups and glowing cream paper lanterns, while the right frames the open storefront looking onto sunlit wooden eaves and strolling town pedestrians softly blurred. Warm afternoon sunlight highlights crisp embroidered threads and polished wood grain, captured in a slightly elevated three-quarter wide shot with soft depth of field.",
     "promptTokens": [
-      "standing",
-      "folk craft souvenir shop",
-      "comparing silk pouches",
-      "handcrafted souvenirs",
-      "lacquerware and wooden dolls",
-      "polished wood shelves",
-      "warm window daylight",
-      "bamboo baskets",
-      "thoughtful curious smile",
-      "medium shot"
+      "sitting on stool",
+      "looking down",
+      "off-camera gaze",
+      "comparing pouches",
+      "drawstring fabric pouch",
+      "embroidered pattern",
+      "cedar stool",
+      "lacquer display tray",
+      "wooden charms",
+      "ceramic bell boxes",
+      "decorative postcards",
+      "paper price tags",
+      "red string",
+      "brass bell chime",
+      "wicker tissue basket",
+      "stepped wooden shelves",
+      "glazed teacups",
+      "cream paper lanterns",
+      "open storefront",
+      "sunlit wooden eaves",
+      "warm afternoon daylight",
+      "subtle blurred street",
+      "photo background",
+      "cozy souvenir shop",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
-    "animaCaption": "Inside a quaint folk craft shop, she holds up two patterned silk pouches toward the light, comparing their designs with a curious, thoughtful smile. Warm window daylight gleams on lacquerware shelves and woven baskets around her.",
+    "animaCaption": "She sits on a low cedar stool at the souvenir counter, looking down while comparing two patterned drawstring pouches. Lacquer trays of wooden charms, ceramic boxes, and postcards cover the counter. Red-string price tags, a brass chime, and wrapping tissue fill the corners. Stepped shelves with teacups and paper lanterns line the left while sunlit town eaves show right. Warm golden afternoon daylight highlights crisp embroidery and polished wood grain in a candid slightly elevated three-quarter wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "counter displaying lacquer trays and ceramic boxes",
+        "bbox": [
+          0.56,
+          0.54,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "stepped shelves with teacups and glowing paper lanterns",
+        "bbox": [
+          0.1,
+          0.03,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "open storefront overlooking sunlit wooden eaves",
+        "bbox": [
+          0.1,
+          0.64,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

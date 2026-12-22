@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "chitanda_curious_eyes_close_up",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1480,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:55:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "chitanda_curious_eyes_close_up",
-    "title": "千反田爱瑠 · 好奇心大盛的紫瞳迫近",
+    "title": "千反田爱瑠 · 古典部案前的专注探索",
     "category": "角色高光",
     "characterId": "chitanda_eru",
     "outfitId": "official_kamiyama_uniform",
-    "description": "名台词名场面立魂。面对未解之谜，爱瑠双手撑在活动室课桌上，整个身子向前猛倾迫近，水灵灵的巨大紫色双眸闪烁着星空般的好奇火花。长长的黑发如流瀑般垂落在折木的桌案前，眼角带光，令人无法拒绝。",
+    "description": "放学后的古典部活动室里，她双手撑在课桌前倾身低头研读泛黄社刊，琥珀斜阳照亮纸页，紫瞳闪烁着纯真好奇的微光。",
     "location": "古典部活动室课桌前",
-    "action": "双手撑桌身体前倾迫近，紫瞳闪耀好奇星光，长发垂落桌案",
+    "action": "双手撑在课桌前倾身低头研读泛黄社刊，紫瞳闪烁好奇微光",
     "timeOfDay": "放学后傍晚",
-    "lighting": "夕阳金橙光斜穿教室玻璃，在紫眸中倒映出繁星般高光",
-    "camera": "close-up POV, leaning forward across desk, large purple eyes, iconic",
-    "mood": "我很好奇、绝对压制",
+    "lighting": "warm late-afternoon orange sunset rays through tall classroom windows, soft chalkboard shadows",
+    "camera": "slightly elevated three-quarter view over desk corner, candid wide shot, shallow depth of field，宽画幅",
+    "mood": "inquisitive, nostalgic, golden after-school calm",
     "sceneTags": [
       "clubroom",
       "classroom",
@@ -30,27 +30,39 @@
       "curious_expression",
       "iconic"
     ],
-    "promptProse": "Captured in an iconic eye-level POV close-up across the wooden clubroom desk after school, Eru leans eagerly forward with both palms braced on the near edge, her wide, luminous violet eyes sparkling with irrepressible curiosity as she gazes directly into the viewer. Rich golden-orange sunset light slants through the classroom windows, catching her cheek and star-like eye highlights.",
+    "promptProse": "She leans eagerly forward with both palms braced against a scarred wooden classroom desk, bowing her head closely over an open yellowed club anthology with bright inquisitive focus. Neat stacks of aged campus booklets, a brass paperweight, and a faded green index card box crowd the afternoon workspace before her. Everyday schoolroom clutter features a plastic pencil case unzipped, a wooden mechanical pencil, and a chipped ceramic teacup resting on a cork coaster. Tall sliding windows flood molten amber sunlight from the left while a dusty green chalkboard and tall glass bookcases recede into the shaded right corner. Rich sunset beams illuminate drifting chalk motes against cool interior wood shadows as thin paper edges lift in the breeze, shot from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "school clubroom",
-      "wooden desk",
-      "leaning forward",
-      "hands on desk",
-      "looking at viewer",
-      "curious eager expression",
-      "sparkling eyes",
-      "face focus",
-      "pov",
-      "late afternoon",
-      "sunset",
-      "golden orange window light",
-      "warm cheek highlights",
-      "close-up",
-      "eye level",
-      "depth of field"
+      "photo background",
+      "school club classroom",
+      "after-school sunset",
+      "leaning on desk",
+      "palms on table",
+      "looking down",
+      "curious expression",
+      "yellowed club anthology",
+      "scarred wooden desk",
+      "stacked old booklets",
+      "brass paperweight",
+      "index card box",
+      "unzipped pencil case",
+      "wooden pencil",
+      "ceramic teacup",
+      "cork coaster",
+      "tall sliding windows",
+      "green chalkboard",
+      "glass bookcases",
+      "fluttering paper pages",
+      "floating chalk dust",
+      "molten amber rays",
+      "cool classroom shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "nostalgic curious mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -60,6 +72,41 @@
       "romance"
     ],
     "compositionIntent": "single",
-    "animaCaption": "In an eye-level POV close-up across the clubroom desk, she leans eagerly forward with hands planted on the desk edge, wide curious eyes sparkling directly at the viewer in golden sunset window light."
+    "animaCaption": "She leans forward eagerly with palms resting on a scratched wooden desk, peering down intently at an open yellowed club booklet. Stacks of aged anthologies, a small brass weight, and an index card box sit crowded across the desk surface. An open pencil case, a wooden pencil, and a ceramic teacup on a cork coaster clutter the corner. Tall classroom windows cast golden afternoon light from the left while a green chalkboard and bookcases line the right background. Warm orange rays pierce cool shaded wood as floating dust drifts slowly above fluttering pages, framed in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall sliding classroom windows glowing with orange sunset",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "stacked yellowed booklets and teacup on wooden desk corner",
+        "bbox": [
+          0.6,
+          0.08,
+          0.94,
+          0.34
+        ]
+      },
+      {
+        "caption": "dusty green chalkboard beside tall glass bookcase",
+        "bbox": [
+          0.12,
+          0.72,
+          0.66,
+          0.96
+        ]
+      }
+    ]
   }
 }

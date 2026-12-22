@@ -1,50 +1,96 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_silk_nightgown_moonlight_balcony",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2691,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "alice_sao_silk_nightgown_moonlight_balcony",
     "characterId": "alice_sao",
     "outfitId": "silk_sanctuary_nightgown",
-    "title": "爱丽丝 · 圣堂露台的月华金丝寝袍",
+    "title": "爱丽丝 · 圣堂露台的月华云海夜望",
     "category": "私密温存",
-    "description": "央都白玉宫殿的高层露台上，清澈的夜风吹拂着四周沉睡的云海。卸去金甲的整合骑士爱丽丝，身穿一袭纯白真丝长款寝袍倚在雕花白理石栏杆旁。一头璀璨如金的柔顺长发在月华下流光溢彩，睡袍系带微松，展现出圣洁高贵而又充满女性柔美的精致锁骨。她回眸凝望，湛蓝眼眸中满是历经沧桑后的深切眷恋。",
-    "action": "身穿真丝寝袍倚在白理石栏杆旁，长发迎风轻扬，回眸深情凝望",
-    "recommendedSize": "832x1216",
-    "location": "high marble balcony of Central Cathedral overlooking a sea of starlit clouds",
+    "description": "星辉与银月铺满高空云海，她斜倚在中央圣堂大理石露台栏杆旁，静静远望无垠夜空。",
+    "action": "斜倚大理石露台栏杆侧望星辉云海与远空微风",
+    "recommendedSize": "1536x960",
+    "location": "中央圣堂高空大理石露台",
     "timeOfDay": "night",
-    "lighting": "pure celestial silver moonlight bathing white marble and flowing gold hair",
-    "camera": "cowboy_shot",
-    "mood": "温存与神圣",
-    "promptProse": "Standing on a high marble cathedral balcony above an ocean of starlit clouds, Alice Synthesis Thirty wears an elegant white silk nightgown. Her golden hair billows in the night wind as her blue eyes gaze with serene, sacred tenderness.",
+    "lighting": "清冷银白月光勾勒石栏轮廓，远方廊柱壁灯洒出微弱暖金光晕",
+    "camera": "略高角度三分之二侧面抓拍宽幅构图，开阔纵深景深",
+    "mood": "高洁悠远、静谧微凉、如梦云海",
+    "promptProse": "She leans sideways with one elbow resting comfortably on a carved white marble balcony balustrade high above the clouds, looking outward toward the starlit horizon as night air brushes her hair. On the broad stone ledge near her hand sit a small brass hurricane lantern and a porcelain teacup cooling quietly. Stray wisps of silver cloud mist clinging to lower columns, fallen pale blossom petals on the terrace floor, and fine frost shimmer along the rail add atmospheric stillness. A tall fluted stone cathedral archway frames the recessed doorway to the left, while an endless sea of moonlit clouds stretches below the balustrade on the right. Crisp silver moonlight contrasts gently against the faint amber glow of the brass lantern as drifting cloud ribbons glide past in a slightly elevated three-quarter candid wide shot with expansive depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "long hair",
-      "nightgown",
-      "robe",
-      "sheer clothing",
-      "bare shoulders",
-      "collarbone",
-      "balcony",
-      "marble",
-      "clouds",
-      "night sky",
-      "moonlight",
-      "wind",
-      "gentle smile",
-      "looking at viewer",
-      "cowboy shot"
+      "leaning on rail",
+      "looking away",
+      "marble balcony",
+      "carved balustrade",
+      "sea of clouds",
+      "starlit sky",
+      "full moonlight",
+      "brass lantern",
+      "porcelain teacup",
+      "cathedral archway",
+      "fluted stone columns",
+      "fallen petals",
+      "night mist",
+      "high altitude",
+      "cloud ribbons",
+      "silver highlights",
+      "warm lantern glow",
+      "cool night breeze",
+      "expansive horizon",
+      "fantasy architecture",
+      "calm atmosphere",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Alice in a flowing white nightgown standing on a celestial marble balcony under the moon.",
+    "animaCaption": "She leans sideways against a carved marble balcony balustrade high above the clouds, looking out toward the starlit horizon. A brass hurricane lantern and a cooling porcelain teacup sit on the broad stone ledge. Clinging cloud mist, stray pale petals, and faint evening frost lend high-altitude serenity. A tall cathedral archway stands in shadow to the left, while a vast sea of moonlit clouds unfolds to the right. Cool silver moonlight balances the soft amber lantern glow as drifting cloud wisps glide by in a slightly elevated three-quarter candid wide shot with wide depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.87,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall fluted stone cathedral archway framing doorway",
+        "bbox": [
+          0.04,
+          0.03,
+          0.88,
+          0.24
+        ]
+      },
+      {
+        "caption": "brass hurricane lantern glowing softly on marble balustrade",
+        "bbox": [
+          0.54,
+          0.54,
+          0.78,
+          0.7
+        ]
+      },
+      {
+        "caption": "vast moonlit sea of starlit clouds stretching to horizon",
+        "bbox": [
+          0.08,
+          0.62,
+          0.62,
+          0.97
+        ]
+      }
+    ]
   }
 }

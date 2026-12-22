@@ -1,50 +1,98 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_training_dojo_towel_cooling",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2646,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "shirai_kuroko_training_dojo_towel_cooling",
     "characterId": "shirai_kuroko",
     "outfitId": "training_pants",
     "title": "白井黑子 · 训练道场的微汗小憩",
     "category": "私密温存",
-    "description": "宽敞整洁的体能训练道场内，夕阳从高窗斜射入光柱。刚结束高强度体术训练的黑子坐在木地板上，脖颈上搭着白毛巾，运动背心贴身勾勒出紧致挺拔的优美线条。她微微仰头擦拭锁骨处的细汗，清秀的脸庞泛着动人的红晕，目光灼灼地注视着来人。",
-    "recommendedSize": "832x1216",
+    "description": "高窗洒落橘金色夕阳余晖，她在训练道场光洁的木地板上盘坐小憩，微仰头轻轻呼气并拿起手边的亚麻布片降温，周围散落着护具与水壶。",
+    "recommendedSize": "1536x960",
     "location": "traditional martial arts dojo with polished wooden floorboards and high windows",
-    "action": "她微微仰头擦拭锁骨处的细汗，清秀的脸庞泛着动人的红晕，目光灼灼地注视着来人",
+    "action": "盘坐在道场光洁木地板上，仰头轻拭细汗，沐浴高窗夕阳",
     "timeOfDay": "sunset",
-    "lighting": "striking golden dust-mote beams streaming from high gym windows",
-    "camera": "medium_shot",
-    "mood": "动情与坚毅",
-    "promptProse": "Resting on polished wooden dojo floors after a rigorous workout, Kuroko drapes a white towel over her neck. Sweat glistens on her collarbones in the sunset light as her brown eyes gaze forward with earnest dedication.",
+    "lighting": "黄昏高窗倾泻下浓烈暖橘色斜光，光柱穿过微尘，在深色地板映出长影",
+    "camera": "low-angle three-quarter candid wide shot emphasizing floor reflections and high beams",
+    "mood": "舒缓、明净、训练后的充实松弛",
+    "promptProse": "She sits cross-legged on glossy polished dojo floorboards, tilting her head slightly upward and away from the frame as she presses a folded linen cloth near her temple to cool down. An aluminum sports bottle, a small cedar tray, and a coiled white cloth wrap rest nearby on the gleaming wood. Everyday training clutter includes a pair of weathered wooden practice swords leaning neatly against a rack, an open canvas gym bag, and a faint smear of rosin dust on the planks. High clerestory windows along the left wall pour amber beams into the hall, while shoji partitions and a framed calligraphy banner recede across the right background. Rich sunset shafts slice through drifting dust motes against deep cool shadows, framed in a low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "twintails",
-      "tank top",
-      "bare shoulders",
-      "collarbone",
-      "perspiration",
-      "towel",
-      "sitting on floor",
-      "dojo",
-      "wooden floor",
-      "sunset",
-      "sunbeam",
-      "blush",
-      "earnest expression",
-      "looking at viewer",
-      "medium shot"
+      "sitting cross-legged",
+      "looking up",
+      "looking away",
+      "resting",
+      "folded linen cloth",
+      "polished floorboards",
+      "dojo interior",
+      "sports bottle",
+      "cedar tray",
+      "wooden practice swords",
+      "weapon rack",
+      "canvas gym bag",
+      "rosin dust",
+      "high windows",
+      "clerestory light",
+      "shoji partitions",
+      "calligraphy banner",
+      "wood grain",
+      "floor reflections",
+      "sunset beams",
+      "amber glow",
+      "drifting dust motes",
+      "deep cool shadows",
+      "warm-cool contrast",
+      "after training",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kuroko resting in a sunlit dojo in a tank top, wiping sweat from her neck with a towel.",
+    "animaCaption": "She sits cross-legged on polished dojo floorboards, tilting her head up and sideways while pressing a folded linen cloth to cool down. An aluminum sports bottle, cedar tray, and coiled cloth wrap sit close beside her. Wooden practice swords, an open canvas bag, and rosin dust scatter near the wall. High windows pour amber sunset beams from the left while a calligraphy banner hangs softly on the right. Warm evening light pierces drifting dust against cool shadows in a low-angle wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "a sports bottle and coiled cloth wrap resting on polished floorboards",
+        "bbox": [
+          0.64,
+          0.14,
+          0.9,
+          0.36
+        ]
+      },
+      {
+        "caption": "high clerestory windows streaming golden sunset light into the dojo",
+        "bbox": [
+          0.02,
+          0.02,
+          0.44,
+          0.28
+        ]
+      },
+      {
+        "caption": "wooden practice swords resting neatly on a low floor rack",
+        "bbox": [
+          0.36,
+          0.72,
+          0.84,
+          0.96
+        ]
+      }
+    ]
   }
 }

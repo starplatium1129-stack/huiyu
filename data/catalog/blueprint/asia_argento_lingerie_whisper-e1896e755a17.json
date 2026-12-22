@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "asia_argento_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3464,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "asia_argento_lingerie_whisper",
     "characterId": "asia_argento",
-    "title": "爱西亚 · 床前抱膝祷告的清晨感恩",
+    "title": "爱西亚 · 阳光床畔的清晨静祷",
     "category": "私密内衣",
-    "action": "跪坐在床头木地板上的软垫上，两手紧扣在胸前作祷告状，阳光穿透薄纱洒在金发上，祷告完毕后回过头来露出天使般无瑕治愈的微笑",
-    "location": "兵藤宅爱西亚卧室的阳光床畔",
+    "action": "跪坐于床畔软垫上双手轻扣，微垂着头神情虔诚安详，晨光落在金发与地板纹理上",
+    "location": "阳光洒满的简洁卧室床畔木地板",
     "timeOfDay": "清晨",
-    "lighting": "清晨纯白柔和的日光穿透蕾丝薄纱窗帘，在纯白棉质睡裙上晕染出圣洁无瑕的光辉",
-    "camera": "温柔低机位平视，突出治愈系修女的纯真圣洁与毫无尘俗杂念的亲切",
-    "mood": "圣洁无瑕、治愈感恩、纯洁温暖的初恋感",
+    "lighting": "纯净暖白的清晨阳光透过薄纱倾泻，室内阴影柔和通透",
+    "camera": "略低视角的斜侧广角构图，保留窗光延伸线与温暖静谧留白",
+    "mood": "纯净、温柔、充满治愈感的清晨氛围",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "兵藤宅被初晨的鸟鸣唤醒。爱西亚身穿一件薄荷浅绿小碎花棉质长睡裙，裙摆带有细密的荷叶边。她虔诚地跪坐在床边的蒲团上，双手十指相扣低头为所有人做晨祷。晨光洒满她柔顺的金发与白皙的颈项。祈祷完毕，她转过身来，碧绿的大眼睛弯成月牙，绽放出毫无阴霾的天使微笑——「一诚哥！早安……今天的晨祷也保佑了大家的平安。快洗漱吧，爱西亚去为大家准备热腾腾的味噌汤！」",
+    "description": "柔和的晨光穿透薄纱窗帘洒满床前地板，她跪坐在柔软地垫上双手交握在胸前，闭目低头安静祈祷。",
     "outfitId": "pure_cotton_frilled_nightdress",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,27 +38,72 @@
     ],
     "promptTokens": [
       "kneeling",
-      "floor cushion",
-      "beside bed",
-      "bedroom",
-      "mint floral nightgown",
-      "cotton nightgown",
-      "lace ruffles",
-      "barefoot",
-      "praying hands",
-      "looking at viewer",
-      "gentle smile",
+      "bowed head",
+      "hands clasped",
+      "looking down",
+      "off-camera gaze",
+      "quilted cushion",
+      "wooden floorboards",
+      "white cotton sheets",
+      "wooden stool",
+      "folded linen cloth",
+      "rosary case",
+      "water glass",
+      "prayer book",
+      "bedpost",
+      "wainscoting",
+      "white door",
       "sheer curtains",
-      "morning",
-      "sunlight",
-      "window light",
-      "medium shot",
-      "low angle"
+      "garden window",
+      "golden daylight",
+      "pale shadows",
+      "lighting contrast",
+      "stirring curtains",
+      "slightly low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Asia Argento concluding her early morning prayers beside her bed bathed in warm sunlight. Clad in a modest pale mint-green calico cotton nightgown trimmed with scalloped ruffles, she kneels with clasped hands upon a floor cushion. Turning around as the morning breeze flutters the lace curtains, she beams with angelic, heartwarming purity.",
-    "animaCaption": "Sunlight filters through lace curtains as she kneels on a floor cushion beside her bed in a ruffled mint floral cotton nightgown. Clasping her hands after morning prayers, she turns with a radiant smile.",
+    "promptProse": "She kneels gently on a soft quilted cushion resting on the wooden floorboards beside the bed, clasping both hands together while bowing her head downward in quiet morning prayer. A sunlit bed edge dressed in white cotton sheets rises behind a small wooden stool and a folded linen cloth. A tiny wooden rosary case, a ceramic glass of water, and an open small prayer book rest neatly near the bedpost. On the left, paneled bedroom wainscoting leads toward a modest white door, while on the right sheer white curtains glow softly before an open sunlit garden window in the background. Warm golden daylight contrasts lightly with cool pale shadows as sheer curtain panels stir gently in the breeze, photographed from a slightly low three-quarter wide view.",
+    "animaCaption": "She kneels on a quilted cushion beside the bed, clasping her hands and bowing her head in morning prayer. White cotton bedding rises behind a small wooden stool and a folded linen cloth. A wooden rosary case, a water glass, and an open prayer book rest neatly near the bedpost. Wainscoting leads to a white door on the left, while glowing sheer curtains frame a garden window on the right background. Golden daylight meets pale cool shadows as curtains stir gently in a slightly low three-quarter wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden stool with prayer book and water glass",
+        "bbox": [
+          0.54,
+          0.68,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "white door and wainscoting along left wall",
+        "bbox": [
+          0.1,
+          0.02,
+          0.86,
+          0.22
+        ]
+      },
+      {
+        "caption": "glowing sheer curtains over garden window",
+        "bbox": [
+          0.06,
+          0.68,
+          0.48,
+          0.98
+        ]
+      }
+    ]
   }
 }

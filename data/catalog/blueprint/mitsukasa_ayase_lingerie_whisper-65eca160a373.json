@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3501,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T17:40:57.147763+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "mitsukasa_ayase_lingerie_whisper",
     "characterId": "mitsukasa_ayase",
     "title": "三司绫濑 · 梳妆衣橱前的急促红潮",
     "category": "私密内衣",
-    "action": "站在穿衣镜前半遮半掩地护住胸前，脸涨得通红，银青长发披散在肩后，转头羞恼地瞪着潜入的搭档，双脚慌乱地踩在软垫上不知所措。",
-    "location": "学生宿舍衣帽间镜前，推拉门微敞，暖色调梳妆台灯映着换衣时的慌乱",
+    "action": "慌促侧坐在衣帽间软垫圆凳上，双肩微收双手轻搭身前，偏头略带羞恼地望向微敞的推拉门方向",
+    "location": "学生宿舍衣帽间木质梳妆台镜前",
     "timeOfDay": "秘密潜入归来的更衣时刻",
-    "lighting": "暖黄色的壁灯与穿衣镜边框补光灯，照亮羞红的粉颊与局促遮挡的纤指",
-    "camera": "side view, 后方侧拍捕捉镜中反光与少女急忙侧身回防的生动瞬间",
-    "mood": "伪现充特工少女的秘密被撞破，极度羞愤、娇羞与紧张感迸发",
+    "lighting": "暖橘梳妆台灯形成集中柔光，推拉门外透出微凉走廊暗影，反差鲜明",
+    "camera": "略微斜侧的四分之三角度广角，借助敞开推拉门形成自然画框",
+    "mood": "紧张、慌乱、充满青春喜剧感的私密瞬间",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "学生宿舍衣帽间镜前，推拉门微敞，暖色调梳妆台灯映着换衣时的慌乱。站在穿衣镜前半遮半掩地护住胸前，脸涨得通红，银青长发披散在肩后，转头羞恼地瞪着潜入的搭档，双脚慌乱地踩在软垫上不知所措。 她微微抬眸轻语——“悟……！为什么你会在这时候进来啊？！不准看！还有……绝对不准对我的身材发表任何感想！”",
+    "description": "学生宿舍衣帽间推拉门微敞，暖色梳妆台灯映照柔和木壁，她侧身坐在软垫矮凳上，双手微收轻护身前，转头羞恼望向门缝一侧。",
     "outfitId": "crimson_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -36,23 +36,74 @@
       "side_view"
     ],
     "promptTokens": [
-      "side view",
-      "vanity",
-      "mirror",
-      "night",
-      "warm lighting",
-      "standing",
-      "blush",
-      "scalloped floral eyelash lace",
-      "low-rise matching shorts",
-      "delicate underwire support",
-      "indoors",
-      "desk lamp"
+      "sitting on bench",
+      "looking to the side",
+      "sliding closet door",
+      "padded bench",
+      "wooden vanity table",
+      "brass desk lamp",
+      "oval tabletop mirror",
+      "brush jars",
+      "hair ties",
+      "folded linen cloth",
+      "velvet trays",
+      "slatted closet doors",
+      "storage boxes",
+      "cream wallpaper",
+      "patterned floor cushion",
+      "dim hallway gap",
+      "warm amber lamplight",
+      "cool doorway shade",
+      "soft shadows",
+      "dormitory room",
+      "intimate interior",
+      "drifting dust",
+      "natural clutter",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "lively mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Mitsukasa Ayase stands caught off guard in dressing room in front of mirror, wearing a midnight navy sheer lace push-up camisole. Desperately shielding chest with crossed forearms, furiously blushing red face, long silver-aquamarine hair amidst flustered glare, warm wardrobe lighting.",
-    "animaCaption": "Mitsukasa Ayase stands caught off guard in dressing room in front of mirror, wearing a midnight navy sheer lace push-up camisole.",
+    "promptProse": "She sits hastily on a soft padded bench beside the sliding closet doorway, drawing her shoulders inward slightly while turning her head to the side toward the dim hallway gap. A warm wooden vanity table glows with a small brass desk lamp beside an oval tabletop mirror and organized brush jars. Scattered hair ties, a folded linen cloth, and a pair of small velvet trays rest along the polished wood ledge. On the left, open slatted closet doors reveal shadowed shelves and stacked storage boxes; on the right, warm cream wallpaper frames a patterned fabric cushion tucked under the desk corner. Cozy amber lamplight mixes gently with cooler doorway shade as slight dust lingers in the air in a candid three-quarter wide shot with soft depth of field.",
+    "animaCaption": "She sits hastily on a padded bench beside the sliding closet door, drawing her shoulders in while looking to the side toward the hallway gap. A wooden vanity glows with a brass lamp beside an oval mirror and brush jars. Hair ties, a folded linen cloth, and velvet trays rest on the ledge. Slatted closet doors reveal storage boxes on the left, while cream wallpaper and a floor cushion sit on the right. Warm amber light meets cool doorway shade in a candid three-quarter wide shot with depth of field.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.35,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden vanity with glowing brass lamp and mirror",
+        "bbox": [
+          0.4,
+          0.66,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "slatted sliding closet door revealing storage boxes",
+        "bbox": [
+          0.1,
+          0.04,
+          0.82,
+          0.28
+        ]
+      },
+      {
+        "caption": "folded linen cloth and velvet jewelry trays",
+        "bbox": [
+          0.64,
+          0.14,
+          0.86,
+          0.32
+        ]
+      }
+    ]
   }
 }

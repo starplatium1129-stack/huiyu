@@ -1,42 +1,94 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_record",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2386,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "touma_kazusa_record",
     "characterId": "touma_kazusa",
     "outfitId": "practice_knit",
-    "title": "冬马和纱 · 抽出的唱片",
+    "title": "冬马和纱 · 深夜唱片架前的挑选",
     "category": "音乐日常",
-    "description": "唱片架前，她抽出一张唱片，侧过头仔细辨认封面上的名字。",
-    "location": "record shelf",
-    "action": "唱片架前，她抽出一张唱片，侧过头仔细辨认封面上的名字",
+    "description": "夜晚的音乐室只亮着一盏暖黄落地灯，她蹲跪在低矮的木质唱片架前，抽出一张黑胶封套，侧过头仔细辨认封面上的字迹。",
+    "location": "暖灯柔照的夜晚唱片架角落",
+    "action": "半跪在唱片架前抽出一张唱片封套，侧头仔细辨认封面文字",
     "timeOfDay": "night",
-    "lighting": "私人音乐室复古留声机旁暖黄壁灯与落地窗外落雪",
-    "camera": "medium shot",
-    "mood": "好奇",
-    "promptProse": "Leaning back in a vintage leather club chair in her dimly lit music studio, Kazusa watches the spinning vinyl on a glowing turntable. Scattered sheet music, amber lamplight, and reflections on polished wood create a quiet, reflective atmosphere.",
+    "lighting": "落地灯斜洒下浓郁暖橘光晕，在黑胶封套与地板间铺出柔和暗角",
+    "camera": "略微俯拍的四分之三角度广角构图，唱片架纵深层次清晰",
+    "mood": "温暖、怀旧、深夜独处的安逸",
+    "promptProse": "She kneels softly beside a low walnut vinyl record cabinet, tilting her head gently to the side as she examines the printed cover of a record pulled halfway from the stack. A vintage wooden turntable sits above beside a small brass lamp and a ceramic coaster holding a warm mug. Stray liner notes, a soft dust brush, and loose plastic outer covers rest nearby along the woven rug border. Stacked vinyl spines fill the left shelves while dimly lit curtains and a framed concert poster recede toward the far right wall. Intimate amber lamplight glows warmly across matte paper edges and shadows in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "standing",
-      "record shelf",
-      "holding record sleeve",
-      "reading cover",
-      "vinyl records",
-      "warm sconce light",
-      "music room",
-      "window",
-      "snow falling outside",
-      "medium shot"
+      "1girl",
+      "kneeling",
+      "looking to the side",
+      "vinyl record",
+      "record cover",
+      "walnut cabinet",
+      "vintage turntable",
+      "brass lamp",
+      "ceramic mug",
+      "liner notes",
+      "dust brush",
+      "woven rug",
+      "record spines",
+      "dark curtains",
+      "concert poster",
+      "warm amber light",
+      "soft shadows",
+      "cozy corner",
+      "nighttime interior",
+      "matte paper",
+      "nostalgic mood",
+      "quiet evening",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Warm amber lamplight softly touches Kazusa's slender fingers pulling a vinyl record from the shelf as snow falls outside.",
+    "animaCaption": "She kneels beside a walnut record cabinet, tilting her head aside to read a vinyl cover pulled from the stack. A vintage turntable, a brass lamp, and a warm mug sit above. Stray liner notes, a dust brush, and loose covers dot the rug. Record spines crowd the left shelves, while curtains and a poster fade right. Warm amber lamplight softens deep shadows across matte paper covers in a slightly elevated three-quarter candid wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a vintage wooden turntable lit softly by a small brass lamp",
+        "bbox": [
+          0.16,
+          0.6,
+          0.48,
+          0.88
+        ]
+      },
+      {
+        "caption": "stacked walnut shelves packed closely with colorful vinyl record spines",
+        "bbox": [
+          0.12,
+          0.02,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "a soft dust brush and loose plastic sleeves along the woven rug",
+        "bbox": [
+          0.74,
+          0.56,
+          0.94,
+          0.82
+        ]
+      }
+    ]
   }
 }

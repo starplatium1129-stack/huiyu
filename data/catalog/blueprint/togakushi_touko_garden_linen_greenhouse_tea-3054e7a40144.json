@@ -1,50 +1,97 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_garden_linen_greenhouse_tea",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2650,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "togakushi_touko_garden_linen_greenhouse_tea",
     "characterId": "togakushi_touko",
     "outfitId": "garden_linen",
-    "title": "户隐憧子 · 庭院花房的亚麻长裙小憩",
+    "title": "户隐憧子 · 庭院花房的午后茶歇",
     "category": "私享时刻",
-    "description": "阳光透过玻璃花房的雕花窗格，斑驳光影洒在盛开的白山茶花丛间。憧子身穿一袭素雅的淡青色亚麻连衣裙，坐在藤编摇椅上轻摇茶匙。微风吹散了几缕鬓发，她微红着脸颊抬起视线，往常从容淡定的学姐在独处时光中，流露出只属于此刻的温柔心动。",
-    "recommendedSize": "832x1216",
-    "location": "vintage botanical greenhouse with white camellias and wicker furniture",
-    "action": "微风吹散了几缕鬓发，她微红着脸颊抬起视线，往常从容淡定的学姐在独处时光中",
+    "description": "明净复古的玻璃花房中白山茶花盛开，温润阳光透过玻璃穹顶洒满藤编家具。她坐在白山茶花环绕的藤编扶手椅上，端起红茶杯侧望窗外明媚光影。",
+    "recommendedSize": "1536x960",
+    "location": "vintage glass botanical greenhouse blooming with white camellias",
+    "action": "坐在白山茶花环绕的藤编扶手椅上，端起红茶杯侧望午后阳光",
     "timeOfDay": "afternoon",
-    "lighting": "dappled afternoon sunlight filtering through botanical glass panes",
-    "camera": "cowboy_shot",
-    "mood": "典雅端庄",
-    "promptProse": "Relaxing in a wicker armchair inside a sunlit greenhouse filled with white camellias, Touko wears an elegant linen dress. Afternoon sunbeams illuminate her black hair as she lifts her teacup with gentle, affectionate eyes.",
+    "lighting": "soft radiant afternoon sunlight diffused through whitewashed glass roof panels",
+    "camera": "slightly elevated diagonal wide shot, candid airy framing, soft bokeh",
+    "mood": "serene, refined, botanical",
+    "promptProse": "She sits gracefully nestled inside a curved wicker armchair surrounded by blooming white camellia bushes, holding a floral porcelain teacup lightly while gazing sideways toward bright shafts of afternoon sun. A small white iron table holding a glass teapot steeped with amber tea, a silver sugar spoon, and an open botanical sketchbook sits directly beside her elbow. Natural conservatory details include damp moss creeping across terracotta pots, fallen white petals scattered on the brick floor, a brass watering can, and neatly tied garden twine. Rustic wooden potting shelves laden with ferns anchor the left wall, while towering white iron glass panes and lush sunlit foliage expand across the right background. Diffused golden daylight glows cleanly against cool shaded brick and deep green leaves in a slightly elevated diagonal candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "brown eyes",
-      "linen dress",
-      "bare arms",
-      "collarbone",
-      "sitting",
-      "armchair",
-      "greenhouse",
-      "flowers",
-      "teacup",
-      "sunbeam",
-      "afternoon",
-      "gentle smile",
-      "looking at viewer",
-      "cowboy shot"
+      "sitting in wicker chair",
+      "holding porcelain teacup",
+      "looking sideways",
+      "off-camera gaze",
+      "botanical greenhouse",
+      "white camellia blooms",
+      "wrought-iron table",
+      "glass teapot",
+      "amber tea",
+      "botanical sketchbook",
+      "silver spoon",
+      "terracotta flower pots",
+      "mossy brick floor",
+      "fallen white petals",
+      "brass watering can",
+      "garden twine",
+      "wooden potting shelves",
+      "potted ferns",
+      "whitewashed glass panes",
+      "iron roof frame",
+      "diffused afternoon sun",
+      "cool foliage shadows",
+      "dust motes",
+      "slightly elevated angle",
+      "diagonal wide shot",
+      "candid framing",
+      "soft bokeh",
+      "photo background",
+      "serene garden mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Touko enjoying afternoon tea in a sunlit botanical greenhouse, smiling gently in a linen dress.",
+    "animaCaption": "She sits inside a wicker armchair framed by white camellia blossoms, raising a porcelain teacup while looking sideways into radiant afternoon sunbeams. An iron side table holds a glass teapot, silver spoon, and open botanical sketchbook nearby. Mossy terracotta pots, fallen white petals, a brass watering can, and twine enrich the brick floor. Wooden shelves packed with potted ferns border the left, while tall sunlit glass conservatory panels stretch across the right. Warm diffused sunlight illuminates drifting dust motes against cool botanical shade in an elevated wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.89,
+      0.55
+    ],
+    "mossObjects": [
+      {
+        "caption": "white iron table with glass teapot and sketchbook",
+        "bbox": [
+          0.54,
+          0.56,
+          0.94,
+          0.88
+        ]
+      },
+      {
+        "caption": "potted ferns and wooden shelving along left glass wall",
+        "bbox": [
+          0.06,
+          0,
+          0.78,
+          0.22
+        ]
+      },
+      {
+        "caption": "blooming white camellias beneath sunlit glass panes",
+        "bbox": [
+          0.06,
+          0.64,
+          0.54,
+          0.99
+        ]
+      }
+    ]
   }
 }

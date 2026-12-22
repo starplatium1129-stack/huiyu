@@ -1,54 +1,61 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_base_after_mission",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 877,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "坐在维修工坊操作台边缘，黑白战术服拉链半开，外骨骼装甲整齐卸放在身侧，修长双腿自然悬空晃动，指尖整理耳麦",
+    "action": "坐于合金操作台边缘轻晃双腿，指尖轻调耳边通讯器，视线平静地偏转望向一旁监控屏",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "cowboy shot, sitting on workbench, warm volumetric lighting",
+    "camera": "略低机位斜侧广角构图，带出工坊纵深货架与冷暖灯带层次",
     "category": "成人私密",
     "characterId": "asuma_toki",
     "coverageTags": [
       "daily"
     ],
-    "description": "完成高难度潜入任务后的秘密据点内，时坐在坚固的金属维修工作台上。外骨骼机械装甲模块已整齐卸下置于身侧，战术紧身衣前襟拉链解开，微汗的金发侧马尾垂落在白皙肩颈旁。双腿在工作台边自然垂落，蓝宝石般的双眸平静而忠诚地望向刚进门的指挥官。",
+    "description": "深夜的维修工坊安静冷峻，她坐在操作台边缘晃着双脚，卸下的金属护具整齐摆在身旁，指尖轻整耳麦，目光平淡地落向角落指示灯。",
     "id": "asuma_toki_base_after_mission",
     "kreaStyleHint": "",
-    "lighting": "工作台吊灯与微蓝应急光",
-    "location": "任务后C&C据点",
-    "mood": "战后松弛",
+    "lighting": "头顶冷白荧光管与操作台琥珀色指示灯交织，金属台面反射锐利暗光",
+    "location": "任务结束后的深夜维修工坊操作台",
+    "mood": "冷淡、冷静、任务结束后的沉静疲惫感",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "black_white_combat_suit",
-    "promptProse": "Perched on the edge of a metal workshop workbench after returning from a mission, Toki lets her slender legs dangle casually while her black-and-white combat suit is unzipped at the front to reveal her shoulders and collarbone. Detached mechanical armor pieces rest neatly beside her under warm overhead workshop lighting and softly glowing monitors.",
+    "promptProse": "She perches casually along the edge of the heavy steel workbench in the quiet maintenance bay after a mission, adjusting her small earpiece lightly while gazing sideways toward a softly pulsing amber monitor. Detached mechanical gauntlets and matte alloy panels sit neatly aligned beside a folded dark linen cloth and a toolbox. A coiled power cable, an empty canned coffee, and scattered hex bolts clutter the scuffed metal tabletop realistically. On the left, industrial storage racks vanish into deep shadow, while on the right sealed reinforced bulkhead doors glow faintly with green exit lighting in the background. Cool overhead fluorescent light clashes cleanly with warm amber indicator glow as fine cooling mist vents softly near the floor, captured from a low-angle three-quarter wide view.",
     "promptTokens": [
-      "halo",
-      "side ponytail",
-      "earpiece",
-      "black and white combat suit",
-      "front zipper unzipped",
-      "collarbone",
-      "bare shoulders",
-      "cleavage",
-      "sitting on table",
-      "dangling legs",
-      "discarded armor beside her",
-      "hand on earpiece",
-      "looking at viewer",
-      "slight blush",
-      "workshop",
-      "illuminated monitor",
-      "warm lighting",
-      "volumetric lighting",
-      "cowboy shot"
+      "perching on workbench",
+      "looking to the side",
+      "off-camera gaze",
+      "adjusting earpiece",
+      "steel workbench",
+      "maintenance bay",
+      "alloy panels",
+      "folded linen cloth",
+      "toolbox",
+      "amber monitor",
+      "coiled cable",
+      "canned coffee",
+      "hex bolts",
+      "storage racks",
+      "bulkhead doors",
+      "exit light",
+      "fluorescent light",
+      "amber glow",
+      "lighting contrast",
+      "cooling mist",
+      "low-angle view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "sci-fi workshop",
+      "quiet night"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "workshop",
@@ -59,8 +66,43 @@
       "night"
     ],
     "timeOfDay": "深夜",
-    "title": "飞鸟马时 · 任务后据点装甲散落",
-    "animaCaption": "She rests on the workbench edge with front zipper lowered beside detached armor.",
-    "compositionIntent": "single"
+    "title": "飞鸟马时 · 任务后据点工坊的短暂休整",
+    "animaCaption": "She perches on the steel workbench in the maintenance bay, adjusting her earpiece while looking at an amber monitor. Detached alloy panels sit aligned beside a folded dark linen cloth and a heavy toolbox. A coiled cable, empty canned coffee, and scattered hex bolts clutter the scuffed tabletop realistically. Industrial storage racks fade left into shadow, while reinforced bulkhead doors glow faintly green on the right background. Cool fluorescent light meets warm amber indicators as cooling mist vents in a low-angle three-quarter wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy toolbox and detached alloy panels on bench",
+        "bbox": [
+          0.5,
+          0.66,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "industrial storage racks receding into left shadow",
+        "bbox": [
+          0.08,
+          0.02,
+          0.88,
+          0.22
+        ]
+      },
+      {
+        "caption": "reinforced bulkhead door with green exit light",
+        "bbox": [
+          0.08,
+          0.68,
+          0.44,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,51 +1,97 @@
 {
   "kind": "blueprint",
   "id": "d_wife_kitchen_coffee_apron_morning",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2727,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "d_wife_kitchen_coffee_apron_morning",
     "characterId": "d_killer_wife",
     "outfitId": "cozy_bridal_apron",
-    "title": "D · 晨光厨房的围裙咖啡倾注",
+    "title": "D · 晨光厨房的手冲咖啡时刻",
     "category": "私享时刻",
-    "description": "安全屋阳光明媚的开放式厨房内，手冲咖啡的浓郁香气弥漫四溢。D穿着干净利落的纯白棉麻围裙，内穿浅色无袖衫。她正神情专注地提着手冲细嘴壶注水，棕色长发随性束在身后。听见脚步声，冷峻的面部线条瞬间化为柔和的微笑，转过身来将刚冲好的黑咖啡递向你，尽展体贴从容的妻子风范。",
-    "action": "听见脚步声，冷峻的面部线条瞬间化为柔和的微笑，转过身来将刚冲好的黑咖啡递向你",
-    "recommendedSize": "832x1216",
+    "description": "阳光明亮的现代开放式厨房中，她倚在温润木质中岛台前专注地进行手冲咖啡，低头凝视着细水流缓缓注入玻璃滤杯。",
+    "action": "倚在晨光厨房木质中岛台前专注冲泡手冲黑咖啡，低头看着滤杯水流",
+    "recommendedSize": "1536x960",
     "location": "modern sunlit open-plan kitchen with wooden breakfast island",
     "timeOfDay": "morning",
-    "lighting": "pure bright morning sunlight pouring across marble kitchen counter",
-    "camera": "cowboy_shot",
-    "mood": "宁静与治愈",
-    "promptProse": "Brewing pour-over coffee in a sunlit modern kitchen, D wears a neat white domestic apron over bare shoulders. Sunbeams catch her brown hair as she looks up with a calm, devoted wife-like smile.",
+    "lighting": "crisp morning sunlight streaming through wide kitchen windows, warm wood glow, cool marble shadows",
+    "camera": "slightly elevated three-quarter view across breakfast island, candid wide shot, depth of field",
+    "mood": "focused, serene, cozy sunlit morning ritual",
+    "promptProse": "She leans softly against a broad walnut kitchen island, pouring a steady ribbon of hot water from a matte gooseneck kettle into a ribbed glass dripper while looking down intently at the blooming dark grounds. A clear glass carafe sits beneath the filter beside a ceramic coffee mug, a small brass bean scoop, and an opened linen cloth folded flat. Authentic morning clutter includes a wooden digital scale, a glass canister of whole beans, and faint water droplets drying along the stone countertop edge. Wide sunlit garden windows brighten the left wall while minimalist white cabinets and hanging brass utensils line the dim right background. Golden morning rays glint sharply through curling white steam against cool marble recesses, captured from a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "brown hair",
-      "long hair",
-      "red eyes",
-      "apron",
-      "bare arms",
-      "bare shoulders",
-      "collarbone",
-      "coffee pot",
-      "dripper",
-      "kitchen",
-      "counter",
-      "morning light",
-      "sunbeam",
-      "gentle smile",
-      "looking at viewer",
-      "cowboy shot"
+      "photo background",
+      "modern open kitchen",
+      "sunny morning light",
+      "leaning on kitchen island",
+      "pouring coffee",
+      "looking down",
+      "focused expression",
+      "gooseneck kettle",
+      "ribbed glass dripper",
+      "glass coffee carafe",
+      "dark coffee grounds",
+      "ceramic mug",
+      "brass coffee scoop",
+      "folded linen cloth",
+      "digital kitchen scale",
+      "glass bean canister",
+      "walnut countertop",
+      "water droplets",
+      "wide garden windows",
+      "white kitchen cabinets",
+      "hanging brass utensils",
+      "rising coffee steam",
+      "warm wood glow",
+      "cool marble shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cozy morning ritual"
     ],
     "negativeTokens": [],
-    "animaCaption": "D brewing coffee in an apron in a sunny kitchen, looking up with a gentle wifely smile.",
+    "animaCaption": "She leans lightly on a walnut breakfast island, guiding a thin hot water arc from a gooseneck kettle into a glass coffee dripper while watching downward closely. A glass carafe, a ceramic mug, a brass scoop, and a folded linen cloth sit neatly on the counter. A compact digital scale, a glass bean jar, and tiny water droplets add lived-in morning clutter. Bright windows frame green trees on the left while white kitchen cabinets and hanging utensils line the right wall. Warm dawn shafts illuminate wispy steam against cool stone shadows, framed in a slightly elevated three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass dripper carafe and bean jar beside digital scale",
+        "bbox": [
+          0.58,
+          0.06,
+          0.92,
+          0.34
+        ]
+      },
+      {
+        "caption": "wide kitchen window glowing with green morning garden view",
+        "bbox": [
+          0.06,
+          0.02,
+          0.48,
+          0.28
+        ]
+      },
+      {
+        "caption": "minimalist white kitchen cabinets and hanging brass utensils",
+        "bbox": [
+          0.12,
+          0.72,
+          0.72,
+          0.96
+        ]
+      }
+    ]
   }
 }

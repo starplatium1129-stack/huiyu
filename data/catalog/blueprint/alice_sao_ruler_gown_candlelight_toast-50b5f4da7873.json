@@ -1,51 +1,98 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_ruler_gown_candlelight_toast",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2693,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "alice_sao_ruler_gown_candlelight_toast",
     "characterId": "alice_sao",
     "outfitId": "ruler_formal_gown",
-    "title": "爱丽丝 · 殿堂晚宴的纯白礼服凝思",
+    "title": "爱丽丝 · 殿堂烛夜独酌",
     "category": "礼服名流",
-    "description": "停战和谈庆典深处的偏殿露台，华丽的水晶吊灯与烛台流光溢彩。爱丽丝身着一袭代表人界代表地位的奢华无袖露背白金礼服裙，金发盘成高雅的发髻，几缕碎发垂在白皙纤长的天鹅颈旁。她端着金樽酒杯倚在拱门旁，褪去了战场的肃杀，眼眸中盛满了对和平时代的期许与只对你展现的倾慕微笑。",
-    "action": "身着一袭代表人界代表地位的奢华无袖露背白金礼服裙，金发盘成高雅的发髻",
-    "recommendedSize": "832x1216",
-    "location": "grand marble banquet hall archway overlooking illuminated cathedral courtyard",
+    "description": "夜幕下的大理石宴会廊柱旁，爱丽丝斜倚着拱门石栏，指尖轻晃盛满金液的高脚酒杯，静静望向灯火通明的大教堂中庭。",
+    "action": "微倚拱门大理石栏杆，单手轻扶金色高脚酒杯，侧眸远眺庭院灯海",
+    "recommendedSize": "1536x960",
+    "location": "俯瞰大教堂夜色中庭的大理石宴会厅拱门廊台",
     "timeOfDay": "night",
-    "lighting": "rich golden candelabra and chandelier illumination reflecting on white marble",
-    "camera": "cowboy_shot",
-    "mood": "温存与端庄",
-    "promptProse": "Standing beside an ornate palace archway in an exquisite white and gold formal gown, Alice holds a golden goblet. Her blonde hair is styled in an elegant updo as she gazes forward with majestic, heartfelt affection.",
+    "lighting": "室内暖金烛台与庭院清冷月光交织，形成典雅冷暖层次",
+    "camera": "三四分侧后方广角镜头，前景石栏微虚化",
+    "mood": "高贵、沉思、微凉",
+    "promptProse": "Alice leans gracefully against a carved marble archway overlooking the night courtyard, cradling a gilded goblet lightly with both hands while looking out toward the illuminated cathedral spires. On the wide stone parapet beside her sit a hammered brass candleholder, a linen napkin folded neatly beneath a crystal decanter, and two unlit tapered candles. Beads of cooled wax trail down the saucer rim, tiny golden wine droplets mark the marble coaster, and a forgotten silver menu card slips near the base molding. Towering velvet drapes frame the warmly glowing banquet interior to the left, while lantern-lit arched walkways curve around the cool courtyard below on the right. Warm amber candlelight contrasts with deep sapphire night air as flame tips flicker gently in a candid slightly elevated three-quarter wide shot.",
     "promptTokens": [
       "1girl",
       "solo",
-      "hair updo",
-      "evening gown",
-      "white dress",
-      "sleeveless dress",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "goblet",
-      "palace",
-      "marble",
-      "candlelight",
-      "chandelier",
-      "night",
-      "gentle smile",
-      "looking at viewer",
-      "cowboy shot"
+      "leaning against parapet",
+      "looking out window",
+      "holding goblet",
+      "golden goblet",
+      "marble archway",
+      "palace balcony",
+      "cathedral courtyard",
+      "brass candleholder",
+      "tapered candles",
+      "crystal decanter",
+      "linen napkin",
+      "melted wax",
+      "silver card",
+      "velvet drapes",
+      "banquet hall",
+      "arched walkways",
+      "lantern light",
+      "illuminated spires",
+      "night sky",
+      "warm candlelight",
+      "cool blue night",
+      "flickering flame",
+      "color contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "elegant mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Alice in an elegant white and gold formal gown holding a goblet beside a palace archway.",
+    "animaCaption": "Alice leans against a carved marble archway overlooking the courtyard, holding a gilded goblet while looking out toward the lit cathedral spires. A brass candleholder, a crystal decanter on a linen napkin, and tapered candles sit on the parapet beside her. Cooled wax trails the saucer rim beside faint coaster droplets and a slipped silver card. Tall banquet drapes glow warmly to the left, while lantern-lit walkways curve across the dark courtyard on the right. Warm candlelight contrasts with sapphire night air in a slightly elevated three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.89,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass candleholder with glowing tapered candles on parapet",
+        "bbox": [
+          0.46,
+          0.08,
+          0.74,
+          0.28
+        ]
+      },
+      {
+        "caption": "crystal decanter resting on folded linen napkin",
+        "bbox": [
+          0.56,
+          0.72,
+          0.8,
+          0.9
+        ]
+      },
+      {
+        "caption": "illuminated cathedral spires across distant night courtyard",
+        "bbox": [
+          0.12,
+          0.7,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

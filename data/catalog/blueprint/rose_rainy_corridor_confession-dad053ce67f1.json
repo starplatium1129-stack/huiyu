@@ -1,59 +1,96 @@
 {
   "kind": "blueprint",
   "id": "rose_rainy_corridor_confession",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2482,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-08T12:36:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "rose_rainy_corridor_confession",
     "characterId": "rose_oriana",
     "outfitId": "oriana_knight_uniform",
-    "title": "萝丝 · 暴雨走廊中的戒指托付",
+    "title": "萝丝 · 暴雨石廊中的戒指凝思",
     "category": "深情托付",
-    "description": "水雾弥漫的石柱长廊外大雨倾盆。身着白金骑士礼服的萝丝紧紧握住少年的双手，琥珀色泪眼闪耀着破釜沉舟的决绝，将珍贵的戒指贴在胸口。",
-    "recommendedSize": "832x1216",
-    "location": "covered gothic academy stone arcade during a torrential thunderstorm",
-    "action": "在雨幕长廊下紧握对方双手，将祖传戒指贴在胸口，泪眼深情告白",
+    "description": "雷雨倾泻在哥特学园石廊之外，她倚靠冰冷石柱低头紧握掌心银戒陷入沉思。",
+    "recommendedSize": "1536x960",
+    "location": "暴雨中的哥特学园露天石廊",
+    "action": "倚靠暴雨中的哥特石廊石柱低头凝视紧握的银戒",
     "timeOfDay": "day",
-    "lighting": "dramatic overcast rainy skylight reflecting in puddle water on flagstone floor",
-    "camera": "dramatic eye-level medium shot inside rain-swept gothic stone corridor with wet floor reflections",
-    "mood": "温存与神圣",
-    "promptProse": "Framed in a dramatic eye-level medium shot beneath the covered stone arches of a gothic academy corridor during a torrential downpour, Rose stands pressing a treasured ring against her chest with both hands, her tear-bright amber eyes shining with fierce devotion toward the viewer. Cool overcast storm light shimmers across puddles on the flagstones.",
+    "lighting": "阴郁暴风雨天冷灰散射光与远方闪电微光穿透拱廊，勾勒石面湿润高光",
+    "camera": "略低仰角三分之四广角抓拍，浅景深，横图构图",
+    "mood": "宿命感与克制深情",
+    "promptProse": "Leaning her shoulder lightly against a fluted stone pillar inside a covered gothic academy arcade, she looks down solemnly while clasping a delicate silver ring close between her fingers. A small ribbon-tied letter sits resting on the wet stone parapet ledge beside a dark iron lantern bracket. Wind-blown rain sprays darkly across the carved floor slabs, soaking fallen oak leaves and pooling along shallow drainage grooves near her feet. Tall pointed stone arches open toward a storm-drenched courtyard to the left, while receding vaulted pillars and dim shadowed alcoves vanish down the gallery on the right. Cold slate stormlight clashes against faint amber lantern warmth as thick silver rain sheets streak across the arches, captured from a low-angle three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "gothic stone arcade",
-      "tall stone pillars",
-      "torrential rain outside",
-      "wet flagstone puddles",
-      "standing",
-      "holding ring against chest",
-      "both hands at chest",
-      "teary amber eyes",
-      "looking at viewer",
-      "resolute devoted expression",
-      "daytime",
-      "dramatic overcast skylight",
-      "cool wet floor reflections",
-      "medium shot",
-      "eye level",
-      "depth of field"
+      "1girl",
+      "leaning against pillar",
+      "looking down",
+      "holding ring",
+      "silver ring",
+      "gothic architecture",
+      "stone corridor",
+      "arcade",
+      "pointed arch",
+      "thunderstorm",
+      "heavy rain",
+      "wet flagstones",
+      "puddles",
+      "fallen leaves",
+      "folded letter",
+      "iron lantern",
+      "stone parapet",
+      "courtyard",
+      "overcast",
+      "dramatic clouds",
+      "cool lighting",
+      "amber accent",
+      "rain streaks",
+      "moody",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "cinematic"
     ],
     "negativeTokens": [],
-    "animaCaption": "In a dramatic eye-level medium shot in a rainswept gothic stone arcade, she stands pressing a ring to her chest with both hands and tearful resolute eyes against pouring rain and cool wet reflections.",
+    "animaCaption": "Leaning against a carved stone pillar under a gothic academy arcade, she looks down quietly while holding a slender silver ring carefully in her fingers. A folded paper letter rests along the damp stone ledge beside a wrought-iron lantern bracket. Dark puddles, wet fallen oak leaves, and wind-blown spray streak the worn flagstones near her feet. Pointed gothic arches overlook the stormy courtyard to the left, while repeating shadowed columns recede along the corridor on the right. Overcast slate daylight contrasts with soft amber lantern light as heavy rain sweeps sideways past the eaves, framed in a low-angle three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "sceneTags": [
-      "stone_arcade",
-      "gothic_corridor",
-      "heavy_rain",
-      "standing",
-      "holding_ring",
-      "teary_eyes",
-      "resolute_expression",
-      "overcast_light",
-      "medium_shot"
+    "mossCharacterBox": [
+      0.11,
+      0.34,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "folded letter resting on damp stone parapet ledge",
+        "bbox": [
+          0.56,
+          0.14,
+          0.72,
+          0.31
+        ]
+      },
+      {
+        "caption": "wrought-iron wall lantern glowing softly in storm",
+        "bbox": [
+          0.14,
+          0.67,
+          0.39,
+          0.8
+        ]
+      },
+      {
+        "caption": "heavy rain sheets falling across gothic stone arch",
+        "bbox": [
+          0.12,
+          0.02,
+          0.85,
+          0.28
+        ]
+      }
     ]
   }
 }

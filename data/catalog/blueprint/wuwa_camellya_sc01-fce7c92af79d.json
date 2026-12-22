@@ -1,58 +1,63 @@
 {
   "kind": "blueprint",
   "id": "wuwa_camellya_sc01",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3101,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "单手轻托盛放红山茶花，歪头回眸微笑",
+    "action": "坐在白色石砌花坛边缘，轻托枝头盛放的红山茶花，偏头低眸静静欣赏花瓣上的晨露",
     "adult": false,
-    "animaCaption": "Standing along the stone path inside a glass-domed greenhouse, she cradles a blooming red camellia and glances back with a bright, teasing smile as morning sunbeams filter through the foliage.",
-    "camera": "中景，略仰视，温室花海景深",
+    "animaCaption": "She sits on the curved marble ledge of a glass conservatory planter, cupping a dewy red camellia while looking down warmly. Glossy camellia branches, a copper watering can, and pruning shears on a ceramic tray sit nearby. Mist beads on iron mullions, fallen petals dot wet flagstones, and moss lines the joints. Fern terraces rise left, a pebbled path winds around a stone basin right, and coastal fog glows beyond the dome. Golden beams cut through jade shadows in a slightly elevated three-quarter wide shot.",
+    "camera": "略微抬高的斜侧广角，借助前景翠绿叶片与水雾层次形成梦幻景深",
     "category": "索拉里斯日常",
     "characterId": "camellya_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "黑海岸玻璃穹顶温室中，椿赤足踏在青石花径上，指尖轻托一朵盛放的绯红山茶花，回眸露出危险而灿烂的笑意。",
+    "description": "清晨薄雾萦绕的玻璃穹顶温室内，她轻坐在雕花白石花坛边缘，指尖温柔托起一朵带露红山茶，低眸含笑端详。",
     "id": "wuwa_camellya_sc01",
-    "lighting": "晨光透过玻璃穹顶洒下的丁达尔花影光束",
+    "lighting": "清晨淡金光束穿透弧形玻璃与水雾，将绯红花瓣映得通透耀眼，背景沉浸在清凉碧绿影调中",
     "location": "黑海岸玻璃穹顶温室",
     "mature": false,
-    "mood": "狂热慵懒",
+    "mood": "明艳、空灵、带着晨间草木清露的温柔诗意",
     "negativeTokens": [
       "wilted flowers"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "camellia_thorn_dress",
-    "promptProse": "Inside a sun-drenched glass-domed conservatory at the Black Shores, Camellya pauses on a mossy stone path, cradling a crimson camellia blossom while glancing back with a playful, captivating smile.",
+    "promptProse": "She sits on the curved edge of a white marble planter inside a soaring glass conservatory, gently cupping a dewy crimson camellia blossom while looking down with a quiet smile. Clustered along the planter rest dark glossy camellia branches, a copper long-spout watering can, and a shallow ceramic tray holding curved pruning shears. Details include glistening mist droplets clinging to arched iron mullions, fallen crimson petals scattered across damp flagstones, and delicate moss edging the stone joints. To the left, terraced fern beds rise beneath tall glass panels; to the right, a winding pebbled path curves around a stone water basin; behind, faint dawn sky glows beyond pale coastal fog outside the dome. Warm morning sunbeams slice through cool jade greenhouse shadows as faint mist curls upward around the flowers, in a selevated three-quarter wide shot.",
     "promptTokens": [
-      "two-tone hair",
-      "long hair",
-      "ahoge",
-      "tacet mark on chest",
-      "asymmetrical dress",
-      "white and red dress",
-      "halterneck",
-      "detached sleeves",
-      "fingerless gloves",
-      "standing",
-      "holding flower",
-      "red camellia",
-      "looking back",
-      "smile",
-      "greenhouse",
-      "glass dome",
-      "blooming flowers",
-      "sunbeams",
-      "morning",
-      "soft lighting",
-      "medium shot"
+      "sitting on marble planter",
+      "looking down smiling",
+      "cupping crimson camellia",
+      "red camellia blossoms",
+      "morning dew droplets",
+      "glass dome conservatory",
+      "arched iron mullions",
+      "copper watering can",
+      "ceramic tray",
+      "curved pruning shears",
+      "fallen red petals",
+      "damp flagstones",
+      "delicate green moss",
+      "terraced fern beds",
+      "pebbled garden path",
+      "stone water basin",
+      "coastal morning fog",
+      "warm golden sunbeams",
+      "cool jade shadows",
+      "rising greenhouse mist",
+      "glossy dark leaves",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "ethereal morning mood",
+      "botanical glasshouse"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -67,6 +72,41 @@
       "medium shot"
     ],
     "timeOfDay": "清晨",
-    "title": "椿 · 星海温室红椿巡礼"
+    "title": "椿 · 星海温室红椿巡礼",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "copper long-spout watering can",
+        "bbox": [
+          0.64,
+          0.64,
+          0.88,
+          0.84
+        ]
+      },
+      {
+        "caption": "stone garden water basin",
+        "bbox": [
+          0.46,
+          0.72,
+          0.74,
+          0.94
+        ]
+      },
+      {
+        "caption": "red camellia shrub in bloom",
+        "bbox": [
+          0.24,
+          0.08,
+          0.68,
+          0.28
+        ]
+      }
+    ]
   }
 }

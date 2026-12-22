@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_alisa_mikhailovna_kujou_festival_lost_bell",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19003,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "pc_alisa_mikhailovna_kujou_festival_lost_bell",
     "characterId": "alisa_mikhailovna_kujou",
     "outfitId": "summer_yukata",
     "title": "艾莉莎 · 招领桌上的小铃铛",
-    "description": "散场后有人在路口捡到一只系着靛蓝棉线的铃铛。艾莉莎把铃铛搁到招领桌最外沿，顺手将翘起的纸条压平。挂灯晃过去，铃声短得几乎听不见。",
-    "location": "祭典出口的失物招领桌",
-    "action": "在桌边放好小铃铛，用另一只手压平纸条",
+    "description": "入夜后的祭典出口稍显安静，她坐在失物招领桌后的折叠凳上，轻轻摆好一枚拾获的小铜铃，另一手抚平写着记录的便签纸。",
+    "location": "入夜祭典出口的失物招领桌",
+    "action": "坐在招领木桌旁低头俯身，一手放下系红绳的小铜铃，另一手抚平记录纸条",
     "timeOfDay": "入夜",
-    "lighting": "纸灯笼的暖光扫过手和浴衣的白花纹",
-    "camera": "斜侧中景，纸灯在背景",
-    "mood": "留心又耐心",
+    "lighting": "桌面暖黄台灯与远处渐暗的红灯笼余光交映，木桌质感柔和清晰",
+    "camera": "斜侧微高广角拍摄，聚焦桌上小铃铛与便签纸细节",
+    "mood": "细致温柔、夜色渐静、安心踏实",
     "category": "日常",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bell",
       "table",
@@ -33,22 +33,77 @@
       "from_side"
     ],
     "promptTokens": [
-      "bell",
-      "table",
-      "paper lantern",
-      "festival",
-      "outdoors",
-      "night",
-      "standing",
-      "from side"
+      "sitting on stool",
+      "leaning forward",
+      "looking down",
+      "tiny brass bell",
+      "red braided cord",
+      "paper note",
+      "lost-and-found desk",
+      "clipboard log",
+      "portable desk lamp",
+      "ceramic saucer",
+      "ballpoint pen",
+      "ticket stubs",
+      "folded paper bag",
+      "wooden table",
+      "festival lanterns",
+      "exit archway",
+      "cypress hedge",
+      "distant crowd bokeh",
+      "warm amber glow",
+      "cool night blue",
+      "warm and cool contrast",
+      "gentle breeze",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "quiet night",
+      "tidy workspace",
+      "atmospheric lighting"
     ],
-    "promptProse": "After the summer festival, Alya sets a small bell on the edge of the lost-and-found table and flattens the paper beneath it. Warm lantern light picks out sparse white blossoms on her ice-blue cotton yukata and the navy obi. One loose cord trails across the wood.",
-    "animaCaption": "The bell rests by her fingertips while her other hand flattens its lost-and-found slip.",
+    "promptProse": "She sits leaning slightly forward on a folding wooden stool behind the festival lost-and-found desk, gazing calmly downward as one hand sets down a tiny brass bell on a red cord and the other smooths a flat paper note. A clipped clipboard log, a small ceramic saucer, and a warm portable desk lamp illuminate the neatly covered folding table. Loose stray ticket stubs, a ballpoint pen, and a spare folded paper bag rest quietly beside the table corner. Hanging festival lanterns glow faintly along the left exit arch, a darkened cypress hedge frames the right edge, and departing crowds blur gently in the distant twilight background. Warm amber lamp light isolates the polished table against cool night blue air as breeze flutters the paper corner, shot in a slightly elevated three-quarter wide angle with shallow depth of field.",
+    "animaCaption": "She sits leaned forward at a wooden festival desk, looking down quietly while setting a tiny brass bell beside a flattened paper note. A clipboard log, a small ceramic dish, and a warm portable lamp brighten the neat tabletop. A ballpoint pen, spare ticket stubs, and a folded paper bag rest neatly near the far edge. Distant paper lanterns glow on the left arch, dark hedges border the right, and fading evening silhouettes blur behind. Amber desk light contrasts with cool indigo night as soft breeze lifts the paper edge, framed in an elevated wide shot.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tiny brass bell tied with a red cord on the note",
+        "bbox": [
+          0.58,
+          0.38,
+          0.7,
+          0.5
+        ]
+      },
+      {
+        "caption": "warm portable desk lamp casting amber light",
+        "bbox": [
+          0.34,
+          0.12,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "wooden clipboard log and ballpoint pen",
+        "bbox": [
+          0.62,
+          0.64,
+          0.8,
+          0.84
+        ]
+      }
     ]
   }
 }

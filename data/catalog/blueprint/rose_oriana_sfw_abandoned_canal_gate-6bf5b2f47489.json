@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "rose_oriana_sfw_abandoned_canal_gate",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3510,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "rose_oriana_sfw_abandoned_canal_gate",
     "characterId": "rose_oriana",
     "outfitId": "number_666_slime_suit",
     "title": "萝丝 · 水门下的提灯",
     "category": "地底旧城",
-    "description": "地底水门里只听见涨潮声。萝丝在石阶尽头停住，把灯提到及膝的位置，让金属门上的旧铭牌露出来。黑色兜帽的银扣接住一点暖光，靴边的积水映着她的身影。",
-    "location": "旧城地下运河的石阶与水门",
-    "action": "提灯查看金属门上的旧铭牌",
+    "description": "深夜幽寂的旧城地下运河石阶旁，黑亮水面映着冷蓝暗影与微弱水波，她半蹲在潮湿青石阶上，一手提着暖黄提灯照亮金属水门旧铭牌。",
+    "location": "旧城地下运河的潮湿石阶与铁制水门，拱顶垂下水珠与幽暗水道",
+    "action": "屈膝半蹲在临水的潮湿青石阶上，一手高提暖亮黄铜风灯，侧首仔细端详金属水门上的斑驳铭牌",
     "timeOfDay": "深夜",
-    "lighting": "灯笼从低位照出银扣、门框与水面边缘",
-    "camera": "略低机位全身",
-    "mood": "安静警觉",
+    "lighting": "手提风灯暖橙火光聚焦潮湿铁门与铭牌，与幽深水道冷青暗影剧烈对照",
+    "camera": "低角度贴近石阶与水面的广角斜构图，凸显地下旧城神秘纵深",
+    "mood": "静谧、神秘、克制而坚定",
     "sceneTags": [
       "black_bodysuit",
       "cloak",
@@ -33,34 +33,82 @@
       "from_below",
       "full_body"
     ],
-    "promptProse": "At the bottom of the old canal steps, Rose lifts a small lantern just high enough to read the plate on a metal door. Silver clasps catch its glow against her hooded cloak and black stealth suit. Water gathers at the edges of her boots and reflects a thin band of amber light.",
-    "animaCaption": "The lantern stays at knee height, picking out the silver clasps and the wet stone step.",
+    "promptProse": "She crouches cautiously on the lowest damp limestone stair beside the subterranean canal gate, looking to the side as she lifts a glowing brass hurricane lantern close to a tarnished iron plaque bolted to the sluice frame. Near her feet lie coiled damp hemp rope, a tiny tin oil flask, and dark moss clinging heavily across the wet stair cracks. Underground details fill the masonry: water rings expanding across dark canal water, pale roots in brick mortar, and rust streaks below iron rivets. On the left, massive arched stone retaining walls curve steeply toward the vaulted ceiling overhead, while the right plunges down the misty brick tunnel reflecting trembling amber light ribbons across murky water. Focused golden lantern fire cuts dramatically through deep slate-blue underground shadows, captured in a low-angle three-quarter wide shot with atmospheric depth of field.",
+    "animaCaption": "She crouches on a damp limestone stair by the underground canal gate, looking sideways while raising a brass lantern to a tarnished iron plaque. Coiled hemp rope, a tin oil flask, and dark moss rest near her feet. Expanding water rings, brick roots, and rust streaks mark the sluice wall. Arched stone walls curve left while a misty brick tunnel reflects amber water ribbons right. Golden lantern light cuts slate-blue shadows in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "black bodysuit",
-      "cloak",
-      "hood",
-      "combat boots",
-      "standing",
-      "holding",
-      "lantern",
-      "stairs",
-      "door",
-      "water",
-      "night",
-      "from below",
-      "full body"
+      "crouching",
+      "holding lantern",
+      "looking to the side",
+      "off-camera gaze",
+      "brass hurricane lantern",
+      "tarnished iron plaque",
+      "sluice canal gate",
+      "damp limestone stairs",
+      "coiled hemp rope",
+      "tin oil flask",
+      "near her feet",
+      "dark wet moss",
+      "expanding water rings",
+      "murky dark canal",
+      "brick wall roots",
+      "rust streaks",
+      "arched stone wall",
+      "vaulted ceiling",
+      "misty brick tunnel",
+      "trembling amber reflection",
+      "golden lantern fire",
+      "slate blue shadows",
+      "high contrast lighting",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "mysterious gothic underground"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "rusted iron canal sluice gate with tarnished plaque",
+        "bbox": [
+          0.16,
+          0.54,
+          0.84,
+          0.9
+        ]
+      },
+      {
+        "caption": "coiled hemp rope and tin oil flask on wet stair",
+        "bbox": [
+          0.68,
+          0.06,
+          0.9,
+          0.28
+        ]
+      },
+      {
+        "caption": "dark canal tunnel reflecting rippling amber light",
+        "bbox": [
+          0.12,
+          0.03,
+          0.58,
+          0.24
+        ]
+      }
     ]
   }
 }

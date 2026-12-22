@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "morgan_le_fay_fate_throne_hall",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 189,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:30:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "negativeTokens": [],
     "id": "morgan_le_fay_fate_throne_hall",
     "title": "摩根 · 妖精国冬之宫",
     "category": "哥特暗黑",
     "characterId": "morgan_le_fay_fate",
-    "description": "妖精国不列颠的冬之王座厅里，摩根端坐于黑蓝礼服之中，银色长发垂落王座扶手，冰蓝瞳孔俯视着臣服于她的土地——「冬之女王座下，万物皆以寂静为誓。」",
+    "description": "凛冽庄严的妖精国冬之王座厅里，她端坐于高背黑曜石王座之上，双手自然搭在石雕扶手间，侧目平静俯瞰冰霜大殿。",
     "location": "妖精国冬之王座厅",
-    "action": "端坐高背王座，双手自然放在扶手上，目光平静地俯视大厅",
+    "action": "端坐高背黑石王座，双手自然放在扶手上，侧目平静俯瞰冰霜大殿",
     "timeOfDay": "白天",
-    "lighting": "冰冷天光",
-    "camera": "medium-full frontal shot, upright seated posture and throne arms visible",
-    "mood": "至高威严",
+    "lighting": "苍白冰冷的苍穹月华透入冰棱高窗，将黑曜石王座与银白霜雾映照出绝美冷调辉光",
+    "camera": "low-angle diagonal wide shot, monumental architecture, sharp depth of field，宽画幅",
+    "mood": "冷冽、威严、宛如冬夜孤峰般遥不可及的王者静寂",
     "sceneTags": [
       "winter_palace",
       "high_backed_throne",
@@ -30,31 +30,78 @@
       "cold_daylight",
       "medium_shot"
     ],
-    "promptProse": "Framed frontally at medium-full distance in the vaulted winter throne hall, Morgan sits upright upon her dark high-backed throne with both hands resting composedly on the armrests, gazing down toward the viewer with serene authority. Cold pale daylight spills across the stone pillars, catching her crown, silver hair, and the deep folds of her gown.",
+    "promptProse": "She sits regally on a towering carved obsidian throne atop frost-rimed marble steps, resting both hands calmly along the sculpted armrests while looking sideways across the vast icy hall. Slender silver braziers flicker with pale blue flames flanking the dais beside tall crystalline spears mounted in stone brackets. Delicate frost ferns creep across the polished slate tiles near drifted snow powder gathered along the bottom stair riser. Colossal ribbed gothic pillars climb vertically along the left and right edges, frosted banners hang motionless in the chill, and towering arched lancet windows pour silver twilight across the cavernous background. Ice-blue moonlight slices dramatically through abyssal slate shadows while fine frost crystals shimmer in a low-angle diagonal wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
       "sitting on throne",
-      "high-backed throne",
       "hands on armrests",
-      "upright posture",
-      "looking at viewer",
-      "calm regal expression",
-      "grand palace",
-      "stone pillars",
-      "winter hall",
-      "cold daylight",
-      "cool rim light",
-      "soft shadows",
-      "cowboy shot",
-      "frontal view",
-      "depth of field"
+      "looking to the side",
+      "off-camera gaze",
+      "regal posture",
+      "carved obsidian throne",
+      "frosted marble steps",
+      "silver braziers",
+      "pale blue flames",
+      "crystal spears",
+      "frost ferns",
+      "snow powder drifts",
+      "polished slate tiles",
+      "colossal gothic pillars",
+      "frosted banners",
+      "arched lancet windows",
+      "cavernous winter hall",
+      "ice-blue moonlight",
+      "deep obsidian shadows",
+      "shimmering frost crystals",
+      "cold monochrome palette",
+      "silver highlights",
+      "monumental scale",
+      "gothic fantasy",
+      "low-angle view",
+      "diagonal framing",
+      "candid wide shot",
+      "depth of field",
+      "dramatic cold lighting"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "winter_queen",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Framed frontally in the vaulted winter hall, she sits upright on a high-backed dark throne with both hands on the armrests, gazing calmly at the viewer in cold pale daylight."
+    "animaCaption": "She sits composed upon a monumental black obsidian throne atop frosted marble steps, hands resting on the armrests while gazing sideways across the winter hall. Silver braziers burn with cold blue flames beside tall crystal spears racked near the dais. Delicate frost patterns spread across dark slate steps where fine snow powder collects in shadowed corners. Towering gothic pillars flank both sides, still banners hang overhead, and tall arched windows flood the vast background with cold twilight. Pale ice-blue light cuts fiercely through deep obsidian shadows as frost dust shimmers in a low-angle diagonal wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "silver brazier flickering with pale blue flame beside the dais",
+        "bbox": [
+          0.34,
+          0.06,
+          0.82,
+          0.24
+        ]
+      },
+      {
+        "caption": "tall crystal spears mounted along the right stone pillar",
+        "bbox": [
+          0.18,
+          0.76,
+          0.8,
+          0.94
+        ]
+      },
+      {
+        "caption": "frost-rimed dark marble steps leading up to the throne",
+        "bbox": [
+          0.74,
+          0.24,
+          0.98,
+          0.76
+        ]
+      }
+    ]
   }
 }

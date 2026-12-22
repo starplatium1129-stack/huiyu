@@ -1,56 +1,65 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_rehearsal_sweat",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 866,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "排练后靠着低音音箱喘气，黑色衬衫领口纽扣松开，抬眼向画面外同伴要水。",
+    "action": "背靠大型黑色低音音箱席地而坐，单手搭在屈起的膝头，偏头望向乐器架方向稍作歇息",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "three-quarter side view along bass amplifier, slightly low horizontal framing, dim backstage depth of field",
+    "camera": "微低斜侧广角构图，前景自然虚化缠绕的音频线与效果器",
     "category": "成人私密",
     "characterId": "kyouyama_kazusa",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "高强度的乐队排练结束后，和纱脱力地靠在巨大的低音音箱旁轻轻喘息。黑色衬衫领口的纽扣松开，细密的汗珠沿着白皙修长的脖颈滑入锁骨，黑发湿漉漉地贴在微红的脸颊边。她抬起湿润的粉瞳看向你——「呼……好热……老师，把水递给我一下……顺便，能帮我把黏在后背的头发拨开吗？」",
+    "description": "夜晚刚结束排练的乐队练习室里，空气微热而安静，她背靠大型低音音箱席地而坐，轻握一瓶未开封的矿泉水，偏头望向画面外摆放的乐器架。",
     "id": "kyouyama_kazusa_rehearsal_sweat",
     "kreaStyleHint": "",
-    "lighting": "昏暗排练灯",
-    "location": "乐队排练室",
-    "mood": "汗湿诱惑",
+    "lighting": "排练室顶灯部分熄灭，仅留角落暖黄工作灯与设备微弱指示灯映亮地板与金属线材",
+    "location": "夜晚的乐队排练室，靠墙放置大型低音音箱与吉他架",
+    "mood": "疲惫、松弛、热血退去后的安静余温",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "live_stage",
-    "promptProse": "Framed from a slightly low three-quarter side angle along the bass amplifier in the dim night rehearsal studio, adult Kazusa rests back with loosened black stage-shirt collar buttons, damp strands sticking to her flushed cheek as she glances toward the viewer for water.",
+    "promptProse": "She sits on the scuffed wooden floor leaning back against a heavy matte-black bass amplifier, resting one arm on her knee and glancing aside toward the instrument rack. Nearby lie a folded dark linen cloth near her feet, a coiled thick audio cable, and a metal effects pedal with a tiny amber light. Clutter includes a water bottle beside a guitar stand, taped paper setlists, and a worn backpack. To the left rises dark egg-crate soundproofing beside a wooden drum stool, to the right resting guitars gleam dimly beneath a warm corner work lamp, and the heavy padded studio door recedes behind her. Focused warm amber work light contrasts with cool dim studio shadows above the warm amp, in a low-angle three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult Kazusa",
-      "black cropped shirt",
-      "black pleated skirt",
-      "open collar",
-      "sweat",
-      "leaning",
-      "amplifier",
+      "sitting on floor",
+      "leaning on amplifier",
+      "looking to the side",
+      "averted gaze",
+      "bass amplifier",
+      "scuffed wood floor",
+      "folded linen cloth",
+      "audio cable",
+      "effects pedal",
+      "amber indicator light",
+      "water bottle",
+      "guitar stand",
+      "taped setlist",
+      "worn backpack",
+      "soundproofing foam",
+      "drum stool",
+      "resting guitars",
+      "padded studio door",
       "rehearsal room",
-      "looking at viewer",
-      "flushed face",
-      "wet hair",
-      "dim lighting",
-      "from side",
+      "instrument rack",
+      "warm amber work light",
+      "cool studio shadows",
+      "lighting contrast",
+      "night",
+      "photo background",
+      "low-angle wide shot",
       "three-quarter view",
-      "slightly low angle",
-      "medium shot",
-      "horizontal composition",
-      "warm dim lighting",
-      "depth of field"
+      "depth of field",
+      "relaxed aftermath",
+      "cinematic"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "band",
@@ -64,7 +73,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "夜晚",
-    "title": "杏山和纱 · 排练后的微醺热气与半解领口",
-    "animaCaption": "Framed from a slightly low three-quarter side angle along the bass amplifier, adult Kazusa leans back with loosened collar buttons and damp hair clinging to her flushed cheek."
+    "title": "杏山和纱 · 排练后的低音音箱与微喘歇息",
+    "animaCaption": "She sits on the wooden floor leaning against a black bass amplifier, resting one arm on her knee while looking sideways toward the instrument rack. A folded dark linen cloth, a coiled audio cable, and a glowing effects pedal rest in the midground. Clutter includes a water bottle, taped setlists, and a worn backpack. Soundproofing foam lines the left wall, resting guitars catch warm corner lamplight on the right, and a padded studio door recedes behind her. Warm work light meets cool dim shadows, framed in a low-angle three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.26,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a heavy matte-black bass amplifier resting on the scuffed rehearsal floor",
+        "bbox": [
+          0.22,
+          0.03,
+          0.88,
+          0.25
+        ]
+      },
+      {
+        "caption": "coiled thick audio cables and a metal effects pedal with a tiny amber light",
+        "bbox": [
+          0.7,
+          0.56,
+          0.94,
+          0.88
+        ]
+      },
+      {
+        "caption": "resting guitars silhouetted beside a warm corner work lamp",
+        "bbox": [
+          0.1,
+          0.74,
+          0.72,
+          0.97
+        ]
+      }
+    ]
   }
 }

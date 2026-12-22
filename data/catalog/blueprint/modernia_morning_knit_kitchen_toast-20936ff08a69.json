@@ -1,48 +1,98 @@
 {
   "kind": "blueprint",
   "id": "modernia_morning_knit_kitchen_toast",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2700,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "modernia_morning_knit_kitchen_toast",
     "characterId": "modernia",
     "outfitId": "first_affection_knit",
-    "title": "神罚 · 晨光厨房的露肩毛衣早安",
+    "title": "神罚 · 晨光厨房吧台的爱心热饮",
     "category": "私享时刻",
-    "description": "阳光温暖的公寓厨房内，吐司面包在烤面包机中弹起。神罚穿着浅灰色的露肩罗纹针织短裙，长袖盖住大半手背。她双手捧着印着爱心的马克杯转过身，深红色的眼眸倒映着晨曦，嘴角泛着甜美满足的纯真微笑，像等待夸奖的初恋女友般向你小步跑来。",
-    "recommendedSize": "832x1216",
-    "location": "cozy modern kitchen with sunlit breakfast bar and pastel decor",
-    "action": "穿着浅灰色的露肩罗纹针织短裙，长袖盖住大半手背，双手捧着印着爱心的马克杯转过身",
+    "description": "清晨洒满阳光的现代厨房里，她坐在原木早餐吧台高凳上，双手捧着冒热气的爱心马克杯低头微笑。",
+    "recommendedSize": "1536x960",
+    "location": "晨光通透的现代温馨厨房早餐吧台",
+    "action": "坐在早餐吧台高凳上双手捧着爱心马克杯低头微笑",
     "timeOfDay": "morning",
-    "lighting": "pure bright morning sunlight pouring through kitchen glass",
-    "camera": "cowboy_shot",
-    "mood": "神圣与治愈",
-    "promptProse": "Standing in a sun-drenched modern kitchen, Modernia holds a steaming mug with both hands. Her off-shoulder grey knit dress slips softly over bare collarbones as she beams with radiant, innocent affection in the morning light.",
+    "lighting": "清透晨光斜照台面，与橱柜下暖白辅助光形成柔和层次",
+    "camera": "略高斜侧广角抓拍，突出热饮蒸汽与厨房日常烟火气",
+    "mood": "温暖亲切，清新治愈的早晨",
+    "promptProse": "She sits perched on a tall wooden barstool at the sunlit kitchen counter, looking down with a gentle smile while cupping a steaming heart-print ceramic mug in both hands. A small plate of golden toast, a butter dish with a silver knife, and a glass jar of strawberry jam rest across the pastel countertop before her. Scattered toast crumbs, a slightly crooked linen cloth, and a bright ceramic spoon rest sit near the base of the counter near her feet. Sun-drenched horizontal blinds and potted kitchen herbs brighten the left wall, while open white shelving and a chrome toaster fill the right background. Crisp morning sunbeams cut across soft cabinet shadows as wispy coffee steam rises slowly in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "short hair",
-      "sweater dress",
-      "off-shoulder dress",
-      "bare shoulders",
-      "collarbone",
-      "holding mug",
-      "kitchen",
+      "sitting",
+      "barstool",
+      "looking down",
+      "gentle smile",
+      "heart-print mug",
+      "steaming mug",
+      "kitchen counter",
+      "breakfast bar",
+      "golden toast",
+      "butter dish",
+      "strawberry jam",
+      "toast crumbs",
+      "linen cloth",
+      "spoon rest",
+      "window blinds",
+      "potted herbs",
+      "white shelves",
+      "chrome toaster",
       "morning light",
-      "sunbeam",
-      "blush",
-      "radiant smile",
-      "looking at viewer",
-      "cowboy shot"
+      "sunbeams",
+      "warm tones",
+      "soft shadows",
+      "cozy kitchen",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Modernia in an off-shoulder knit dress holding a mug in a sunlit kitchen, smiling radiantly.",
+    "animaCaption": "Sitting on a wooden barstool at the kitchen counter, she looks down smiling while holding a steaming heart-print mug. Golden toast, a butter dish, and a jar of strawberry jam occupy the pastel countertop. Toast crumbs, a crooked linen cloth, and a spoon rest clutter the counter edge near her feet. Sunlit blinds and potted herbs brighten the left wall, while white shelves and a toaster anchor the right. Crisp morning light meets soft cabinet shade as curling steam rises in a slightly elevated wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.15,
+      0.34,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "sunlit window blinds above potted kitchen herbs",
+        "bbox": [
+          0.05,
+          0.02,
+          0.56,
+          0.25
+        ]
+      },
+      {
+        "caption": "breakfast plate with toast, butter dish, and jam jar",
+        "bbox": [
+          0.54,
+          0.08,
+          0.78,
+          0.34
+        ]
+      },
+      {
+        "caption": "chrome toaster and open white shelves",
+        "bbox": [
+          0.18,
+          0.72,
+          0.66,
+          0.97
+        ]
+      }
+    ]
   }
 }

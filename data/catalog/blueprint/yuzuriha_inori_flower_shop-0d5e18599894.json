@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yuzuriha_inori_flower_shop",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 332,
   "createdAt": null,
-  "updatedAt": "2026-12-08T13:05:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "yuzuriha_inori_flower_shop",
     "title": "楪祈 · 街角花店",
     "category": "现代日常",
     "characterId": "yuzuriha_inori",
-    "description": "街角花店的木柜台旁，楪祈穿雾粉纽扣开衫、象牙白棉衬衫和石板灰中裙，左手稳住白百合的牛皮纸包装，右手轻放柜台边，俯身闻花后露出安静的笑。近处百合叶片与花头错落叠开，柜台上放着一卷细缎带；后方高矮花桶沿墙排列，玻璃店门外还能看见遮篷下的盆栽架。日光从左前店门照进来，照亮花瓣薄边和她的脸，叶间保留绿色反光，花桶下缘投影压住木地板——「百合花的花语是纯洁与守护。集，我想把这束花买下来，摆在我们的房间里。」",
-    "location": "街角花店木柜台旁，后方花桶沿墙排列，门外为遮篷盆栽架",
-    "action": "左手稳住百合包装，右手放在柜台边，俯身轻闻花瓣后转头浅笑。",
+    "description": "白天清透的自然光洒入花店，她轻靠在原木柜台边缘坐下，左手稳稳扶着包装好的白百合，俯身低眸轻嗅花瓣芬芳。",
+    "location": "街角花店原木柜台旁",
+    "action": "轻靠原木柜台旁的高脚木凳坐下，一手轻扶白百合牛皮纸包装，俯身低头靠近花蕊静静轻嗅",
     "timeOfDay": "白天",
-    "lighting": "daylight from the front-left glass entrance through lily petals; green leaf reflections below flower heads",
-    "camera": "medium shot, eye level, supported bouquet, counter and flower buckets visible",
-    "mood": "安静清透",
+    "lighting": "白天明亮柔光穿透敞开店门与遮篷，在百合白瓣与沿墙金属花桶间映出洁净通透的层次",
+    "camera": "略微抬高的斜侧广角，自然带出柜台花卉、沿墙花桶与门外遮篷盆栽，宽画幅",
+    "mood": "纯净、静谧、充满百合清香与柔和光晕的午后",
     "sceneTags": [
       "flower_shop",
       "white_lilies",
@@ -31,29 +31,37 @@
       "storefront_daylight",
       "medium_shot"
     ],
-    "promptProse": "Framed in a luminous eye-level medium shot beside the wooden counter of a corner flower shop, Inori steadies a kraft-wrapped bouquet of white lilies with her left hand and rests her right lightly on the counter, leaning close to breathe in the petals with a quiet, tender smile. Crisp front-left daylight from the glass entrance glows through the translucent white petals while flower buckets line the wall behind.",
+    "promptProse": "She perches beside a wide timber flower-shop counter, steadying a kraft-wrapped bouquet of fresh white lilies with one hand while leaning down to breathe in their delicate scent with lowered eyes. Arranged across the tabletop rest a brass misting spray bottle, a coil of natural hemp twine, and two clean glass vases catching sunlit highlights. Details include stray clipped leaves near the wooden edge, faint water beads across kraft wrapping paper, and handwritten flower tags tucked inside metal buckets. To the left, rows of galvanized flower buckets lean against a whitewashed plaster wall; to the right, open wooden shop doors frame green potted plants under a striped awning; behind, bright afternoon streets shimmer outside the doorway. Soft diffused daylight contrasts against warm shadowed timber corners as faint petal reflections glow across the polished wood, in a selevated three-quarter wide shot.",
     "promptTokens": [
-      "corner flower shop",
-      "wooden counter",
-      "wrapped white lilies",
-      "kraft paper bouquet",
-      "ribbon spool on counter",
-      "flower buckets along wall",
-      "standing",
-      "leaning gently toward flowers",
-      "left hand steadying bouquet",
-      "right hand on counter",
-      "smelling white lilies",
-      "quiet tender smile",
-      "daytime",
-      "front-left glass door daylight",
-      "green leaf reflections",
-      "medium shot",
-      "eye level",
-      "depth of field"
+      "perching beside counter",
+      "leaning down smelling",
+      "holding lily bouquet",
+      "fresh white lilies",
+      "kraft wrapping paper",
+      "timber shop counter",
+      "brass misting bottle",
+      "hemp twine coil",
+      "glass flower vases",
+      "clipped green leaves",
+      "water beads on paper",
+      "handwritten flower tags",
+      "galvanized flower buckets",
+      "whitewashed plaster wall",
+      "open wooden shop doors",
+      "potted awning plants",
+      "striped fabric awning",
+      "bright daytime street",
+      "soft diffused daylight",
+      "warm shadowed corners",
+      "polished wood reflections",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "pure quiet atmosphere",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "soft_daily_illustration",
     "animaStyleHint": "soft_daily_illustration",
     "outfitId": "sfw_flower_shop_blush",
@@ -62,6 +70,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "In an eye-level medium shot at a sunlit corner flower shop counter, she steadies a wrapped bouquet of white lilies and leans gently to smell the petals with a quiet smile in front-left glass-door daylight."
+    "animaCaption": "She perches beside a timber flower counter, steadying a kraft-wrapped bouquet of white lilies while leaning down quietly to smell the blooms. A brass spray bottle, hemp twine, and sunlit glass vases sit nearby. Clipped leaves, water droplets on paper, and handwritten tags add natural clutter. Metal buckets line the whitewashed wall left, open doors frame potted plants under an awning right, and bright streets gleam behind. Soft daylight meets warm wood shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "kraft-wrapped white lily bouquet",
+        "bbox": [
+          0.38,
+          0.34,
+          0.64,
+          0.56
+        ]
+      },
+      {
+        "caption": "brass misting spray bottle",
+        "bbox": [
+          0.54,
+          0.62,
+          0.72,
+          0.74
+        ]
+      },
+      {
+        "caption": "galvanized wall flower buckets",
+        "bbox": [
+          0.46,
+          0.08,
+          0.86,
+          0.28
+        ]
+      }
+    ]
   }
 }

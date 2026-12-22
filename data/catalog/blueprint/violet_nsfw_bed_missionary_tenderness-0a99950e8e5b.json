@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "violet_nsfw_bed_missionary_tenderness",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1395,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:20:28.393381800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "薄纱前襟敞开大开双腿仰卧展示私密处，机械手指轻抚雪胸与平坦小腹，晨光下含泪微笑",
+    "action": "安静仰卧在洁白软毯与羽绒枕之间，双手自然轻叠在身前信笺上，视线偏往窗边拂动的晨曦轻纱",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "high angle, pov",
+    "camera": "略高角度四分之三广角取景，柔亮浅景深",
     "category": "成人私密",
     "characterId": "violet_evergarden",
     "coverageTags": [
@@ -17,32 +17,46 @@
       "h_cg",
       "pure_love"
     ],
-    "description": "纯白薄纱真丝睡裙前襟完全敞开，露出宛如初雪般无瑕的一对娇挺粉嫩双乳与挺立粉红乳头。下身身着纯白开档蕾丝，双腿在凌乱白床单上大开曲起，花瓣晶莹水润。薇尔莉特银白色的机械手指轻轻覆在自己丰盈的胸口与小腹上，感受着呼吸的急促起伏，金发如阳光散落满枕席，澄澈蓝眸泛着幸福水光。",
+    "description": "柔和晨光穿透欧式轻纱帷幔洒满宽大床榻，她安静仰卧在软毯与枕头间，侧首望向随风轻晃的窗纱。",
     "id": "violet_nsfw_bed_missionary_tenderness",
     "kreaStyleHint": "r18_explicit_h_cg",
-    "lighting": "穿透白色薄纱窗帘的柔白晨光，勾勒出雪白晶莹的娇躯曲线",
-    "location": "轻纱帷幔轻垂的宽大欧式双人床",
-    "mood": "圣洁无垢与情愫苏醒的极致纯爱",
+    "lighting": "柔和金白晨光穿透薄纱漫射整张床榻，空气温暖通透",
+    "location": "欧式古典高柱四帷双人床卧室，白色轻纱帷幔与高耸拱形长窗",
+    "mood": "纯净、圣洁、柔和、安宁",
     "negativeTokens": [],
     "nsfwProse": "Her lace-trimmed white silk nightgown falls completely open down the front to bare her breasts and pink nipples, while sheer white crotchless lace panties expose her glistening pussy between her spread knees.",
     "outfitId": "charming_nightgown_slip",
-    "promptProse": "Lying on her back across the rumpled white sheets of a wide canopy bed, Violet lets her lace-trimmed white silk nightgown fall wide open to bare her breasts while her legs part widely in white crotchless lace panties. She rests her articulated silver prosthetic fingers lightly over her chest and belly, smiling through tender tears as she gazes up toward the viewer. Soft morning sunlight filters through the white sheer bed curtains across her pale skin and scattered hair.",
+    "promptProse": "She reclines peacefully on her back across crisp white linen bedding beneath softly draped bed canopies, looking away toward sheer curtains billowing gently in the bright morning air. A small cream-painted bedside table holds a porcelain vase of white lilies, an unopened parchment envelope resting on a folded linen cloth, and a brass candlestick extinguished at dawn. An antique silver pocket watch, a delicate glass scent bottle, and two loose white petals scattered on polished wood add tender morning stillness. Flowing translucent bed curtains frame the tall left arched window overlooking sunny garden treetops, while a carved oak wardrobe and sunlit rug rest softly in the right background. Diffused golden dawn sunlight turns the floating veils luminous against soft pearl shadows as dust motes shimmer in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "lying",
+      "reclining",
       "on back",
-      "hand on own chest",
-      "teary eyes",
-      "gentle smile",
-      "blush",
-      "looking at viewer",
+      "looking away",
       "canopy bed",
-      "white sheets",
+      "white linen bedding",
+      "soft blanket",
       "sheer curtains",
-      "morning light",
-      "from above",
-      "pov"
+      "morning bedroom",
+      "bedside table",
+      "white lilies",
+      "porcelain vase",
+      "parchment envelope",
+      "folded linen cloth",
+      "brass candlestick",
+      "pocket watch",
+      "glass bottle",
+      "loose petals",
+      "arched window",
+      "garden treetops",
+      "oak wardrobe",
+      "sunlit rug",
+      "golden morning light",
+      "soft pearl shadows",
+      "dust motes",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R18",
     "sceneTags": [
       "nsfw",
@@ -57,7 +71,7 @@
       "mechanical_hands"
     ],
     "timeOfDay": "清晨",
-    "title": "薇尔莉特 · 纯白蕾丝开档战袍与晨曦帷幔柔情仰卧",
+    "title": "薇尔莉特 · 晨曦帷幔下的静谧寝榻",
     "nsfwTokens": [
       "white nightgown",
       "open clothes",
@@ -79,7 +93,42 @@
       "mechanical hands"
     ],
     "identityProseOverride": "Violet Evergarden from Violet Evergarden, an Auto Memories Doll with loose golden-blonde hair, red hair ribbons, blue eyes and articulated silver prosthetic hands.",
-    "animaCaption": "Lying on her back across the white canopy bed with her silk nightgown wide open and legs parted in white crotchless panties, Violet rests her silver mechanical fingers softly over her bare chest and belly. Soft morning sunlight through the sheer curtains lights her tearful smile and flushed skin.",
-    "compositionIntent": "single"
+    "animaCaption": "She reclines on white linen bedding under draped canopies, looking away toward curtains swaying in morning breeze. A cream bedside table holds a vase of white lilies, an envelope on a folded linen cloth, and a brass candlestick. A silver pocket watch, a glass scent bottle, and loose petals rest quietly on the wood. Sheer bed curtains frame garden treetops on the left, while an oak wardrobe fills the right background. Golden dawn sunlight illuminates translucent veils as dust shimmers in a slightly elevated three-quarter view, candid wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.22,
+      0.85,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "Cream bedside table with white lilies and envelope",
+        "bbox": [
+          0.46,
+          0.76,
+          0.82,
+          0.96
+        ]
+      },
+      {
+        "caption": "Flowing translucent canopy curtains backlit by dawn sun",
+        "bbox": [
+          0.02,
+          0.02,
+          0.64,
+          0.22
+        ]
+      },
+      {
+        "caption": "Arched window framing sunlit green garden treetops",
+        "bbox": [
+          0.06,
+          0.22,
+          0.34,
+          0.44
+        ]
+      }
+    ]
   }
 }

@@ -1,47 +1,97 @@
 {
   "kind": "blueprint",
   "id": "archetto_arknights_cafe_talk",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2060,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "archetto_arknights_cafe_talk",
-    "title": "空弦 · 咖啡馆的座位",
+    "title": "空弦 · 午后咖啡馆的明媚交谈",
     "category": "银河旅途",
     "outfitId": "cafe_honey",
-    "description": "空弦正坐在咖啡馆，带着笑容看向你。",
-    "location": "咖啡馆",
-    "action": "微笑交谈",
+    "description": "温暖明亮的街角咖啡馆里，她坐在靠窗木桌前微微倾身，双手轻捧热瓷杯，侧目带着轻快笑意望向桌面上的烘焙点心。",
+    "location": "阳光柔和的木质咖啡馆",
+    "action": "坐在咖啡桌前倾身捧着热瓷杯，侧目轻笑望向点心盘",
     "timeOfDay": "午后",
-    "lighting": "室内柔光",
-    "camera": "medium close-up",
-    "mood": "轻松",
-    "promptProse": "Sitting at a cozy café table, Archetto leans forward, resting her hands around a steaming porcelain cup. A warm, inviting smile graces her face as she glances toward the viewer, with soft lamplight reflecting in her eyes and the gentle hum of the café in the blurred background.",
+    "lighting": "午后斜阳穿过临街橱窗，在原木桌面与咖啡油脂上铺出温暖高光",
+    "camera": "略高角度四分之三侧拍，柔焦温馨景深",
+    "mood": "明朗、亲切、惬意",
+    "promptProse": "She leans slightly forward in a curved wooden café chair cupping a warm white ceramic mug with both hands, smiling gently while looking sideways toward a plate of pastries. A glistening latte art cup, a small wooden board holding a flaky croissant, and a glass carafe of lemon water sit nicely spaced across the oak table. Two brown sugar packets, a crinkled paper napkin, and a small brass spoon clutter the tabletop edge casually. Wide sunlit street windows fill the left background wall, while a warm chalkboard menu and hanging pendant lamps frame the distant right café interior. Golden afternoon rays balance soft espresso-wood shadows as delicate coffee steam rises softly in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "sitting",
-      "cafe",
-      "cafe table",
-      "holding cup",
-      "porcelain cup",
-      "steam",
-      "leaning forward",
-      "warm smile",
-      "looking at viewer",
-      "warm lighting",
-      "soft lighting",
-      "lamp",
+      "sitting leaned forward",
+      "holding ceramic mug",
+      "smiling sideways",
+      "off-camera gaze",
+      "photo background",
+      "cozy coffee shop",
+      "oak cafe table",
+      "latte art mug",
+      "flaky croissant",
+      "wooden serving board",
+      "lemon water carafe",
+      "brown sugar packets",
+      "paper napkin",
+      "brass spoon",
+      "sunlit street window",
+      "chalkboard menu",
+      "hanging pendant lamps",
+      "warm wood interior",
+      "golden afternoon light",
+      "espresso shadows",
+      "curling steam",
+      "cheerful warmth",
+      "casual break",
+      "relaxed posture",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
       "depth of field",
-      "medium close-up",
-      "eye level"
+      "warm ambient bokeh",
+      "realistic cafe"
     ],
-    "animaCaption": "Hands wrapped around a steaming porcelain cup, she leans forward across the cafe table and greets the viewer with a bright, easy smile. Soft warm lamplight glints in her eyes against the blurred interior.",
+    "animaCaption": "She sits leaning gently forward in a wooden café chair cradling a warm ceramic mug, smiling sideways at a pastry plate. A flaky croissant on a wooden board and a glass carafe of lemon water sit across the sunlit oak table. Sugar packets, a crumpled napkin, and a small brass spoon rest casually near the plate rim. Bright street windows illuminate the left background, while hanging pendant lamps and a chalkboard menu fill the right interior. Golden afternoon sun balances warm timber shadows as light steam curls upward in a slightly elevated candid wide shot.",
     "characterId": "archetto_arknights",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.17,
+      0.29,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "flaky croissant on wooden board with lemon water carafe",
+        "bbox": [
+          0.6,
+          0.69,
+          0.94,
+          0.96
+        ]
+      },
+      {
+        "caption": "tall sunlit street window brightening the left wall",
+        "bbox": [
+          0.05,
+          0.02,
+          0.66,
+          0.26
+        ]
+      },
+      {
+        "caption": "warm hanging pendant lamp above distant chalkboard menu",
+        "bbox": [
+          0.06,
+          0.72,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

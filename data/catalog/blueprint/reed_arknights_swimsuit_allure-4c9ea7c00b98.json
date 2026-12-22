@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "reed_arknights_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3163,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.488962600+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "reed_arknights_swimsuit_allure",
     "characterId": "reed_arknights",
-    "title": "焰影苇草 · 暮色海角悬崖捧起生命微光的温存守望",
+    "title": "焰影苇草 · 暮色海角微光",
     "category": "夏日海滩",
-    "action": "伫立在浪花拍打的悬崖海角边缘，双手拢在胸前掌心浮起一缕温和的生命火苗，转头温婉注视身侧同伴",
-    "location": "直面浩瀚大洋的苍茫红岩悬崖绝壁与夕照海岸",
+    "action": "屈膝安静坐在悬崖边缘的红岩平台上，双手轻拢掌心浮起一缕柔和暖焰，侧眸凝望暮色海面",
+    "location": "直面浩瀚大洋的红岩悬崖海角与夕照海岸，远方海天一线染成紫金",
     "timeOfDay": "黄昏暮色",
-    "lighting": "海天尽头被落日烧成一片深红与金紫交织的晚霞，掌心跳跃的赤金生命火焰照亮温润清丽的面庞",
-    "camera": "side view, cowboy shot",
-    "mood": "慈悲温婉、生命重生的希望与永不熄灭的深情守候",
+    "lighting": "残阳绛紫橘红余晖与掌心金橙火苗温暖呼应，海风卷起微光火星",
+    "camera": "略低斜拍的宏大广角海岸构图，凸显悬崖陡峭与晚霞苍茫",
+    "mood": "温柔、静谧、蕴含生命守望的微光",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "晚风将大海的咸涩与晚霞的热度一同送上海崖。苇草的赤红长发在风中如流火飞舞，龙尾上的金环在夕阳下泛起古朴光芒。她双手捧起一朵不伤人的温柔小火苗，将微光递向你，澄净的眼眸中满是释怀与眷恋——「博士，这里的海浪……能洗去生命消逝的灰烬。掌心的火不再带来毁灭，它现在很暖。如果有风吹来，就靠在我身边吧。」",
+    "description": "黄昏暮色浸染的红岩悬崖海角旁，巨浪拍打着礁石激起白沫，她屈膝坐在平坦红岩边缘，双手拢在身前捧起一缕温暖微光，侧首静望海面。",
     "outfitId": "ember_cutout_monokini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -40,24 +40,35 @@
       "warm_glow"
     ],
     "promptTokens": [
-      "standing",
-      "cupping hands",
-      "small golden flame",
-      "looking back",
-      "gentle smile",
-      "wind",
-      "hair blowing",
-      "sea cliff",
-      "ocean",
-      "sunset",
-      "orange sky",
-      "warm glow",
-      "side view",
-      "cowboy shot"
+      "sitting on rock",
+      "looking to the side",
+      "off-camera gaze",
+      "cupping floating flame",
+      "warm golden flame",
+      "drifting glowing embers",
+      "crimson cliff ledge",
+      "woven rush mat",
+      "dark glass flask",
+      "sun-bleached driftwood",
+      "bending sea grass",
+      "basalt rock cracks",
+      "foaming white breakers",
+      "jagged sandstone cliffs",
+      "vast ocean horizon",
+      "violet amber sunset",
+      "warm firelight glow",
+      "cool sea shadows",
+      "dramatic coast vista",
+      "windswept motion",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "poetic fantasy dusk"
     ],
     "negativeTokens": [],
-    "promptProse": "Reed stands near the edge of a red-rock coastal cliff at dusk in a smoldering crimson-and-gold high-neck cutout monokini with ornate gold rings along her tail. Cupping a gentle golden flame between both palms as sea wind lifts her blonde hair, she turns toward the viewer with a serene, tender smile against the burning sunset sky.",
-    "animaCaption": "Standing near the windswept sea cliff edge in a crimson-and-gold cutout monokini, she cups a gentle golden flame between her palms and turns back toward the viewer with a serene smile. Deep sunset light over the ocean blends with the warm spark in her hands.",
+    "promptProse": "She sits carefully on a flat weathered ledge of the crimson cliffside promontory, looking gently to the side across the rolling ocean while cupping a small luminous golden flame floating above her palms. Nearby on the warm red rock rest a woven rush mat, a dark glass flask, and a smooth piece of sun-bleached driftwood. Natural coastal clutter enriches the ledge: tufts of salt-hardy sea grass bending inland, small tidal droplets clinging to dark basalt cracks, and tiny glowing embers drifting off into the dusk wind. On the left, jagged layered sandstone cliffs plunge steeply toward foaming white breakers, while the right and background stretch across vast mirror-like waves beneath glowing violet-and-amber sunset clouds. Warm flickering firelight softens her hands against expansive cool dusk sea shadows, captured in a low-angle three-quarter wide shot with dramatic depth of field.",
+    "animaCaption": "She sits on a flat crimson cliff ledge above the ocean, looking sideways across the waves while cupping a small floating golden flame. A woven rush mat, dark flask, and driftwood rest beside her on the rock. Bending sea grass, dark cracks, and drifting embers mark the edge. Jagged sandstone cliffs drop toward white foam on the left while violet-and-amber sunset waves fill the right background. Warm firelight meets cool dusk shadows in a low-angle three-quarter wide shot.",
     "nsfwTokens": [
       "red monokini",
       "one-piece swimsuit",
@@ -67,6 +78,41 @@
       "tail ornament",
       "bare shoulders"
     ],
-    "nsfwProse": "She wears a crimson-and-gold gradient high-neck monokini with flame-shaped waist cutouts and ornate gold rings clasping her dragon tail."
+    "nsfwProse": "She wears a crimson-and-gold gradient high-neck monokini with flame-shaped waist cutouts and ornate gold rings clasping her dragon tail.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven rush mat and driftwood on crimson cliff ledge",
+        "bbox": [
+          0.64,
+          0.56,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "jagged sandstone cliffs above foaming white waves",
+        "bbox": [
+          0.16,
+          0.03,
+          0.86,
+          0.25
+        ]
+      },
+      {
+        "caption": "vast ocean horizon beneath violet amber sunset",
+        "bbox": [
+          0.1,
+          0.54,
+          0.52,
+          0.96
+        ]
+      }
+    ]
   }
 }

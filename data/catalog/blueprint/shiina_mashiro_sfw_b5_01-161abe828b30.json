@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shiina_mashiro_sfw_b5_01",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1513,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:45:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "shiina_mashiro_sfw_b5_01",
     "title": "椎名真白 · 画室中央的新作",
     "category": "日常生活",
     "characterId": "shiina_mashiro",
     "outfitId": "sfw_studio",
-    "description": "樱花庄 202 室，她赤脚站在比人还高的画布前，白衬衫下摆沾满颜料，手里横握着画笔；回头看向门口时脸上毫无表情，发丝上还沾着一点钴蓝。",
+    "description": "午后阳光铺满樱花庄画室，她坐在木圆凳上低头蘸取钴蓝颜料专注细涂大幅油画。",
     "location": "樱花庄202室画架前",
-    "action": "手持画笔，站在大画布前回头看向门口。",
+    "action": "坐在木圆凳上低头蘸取钴蓝颜料细涂大幅油画",
     "timeOfDay": "午后",
-    "lighting": "soft daylight",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常、细腻表情",
+    "lighting": "南窗洒入清朗午后阳光，把漂浮微尘与湿润油彩笔触照得明亮立体",
+    "camera": "略高俯角三分之四广角抓拍，浅景深，横图构图",
+    "mood": "纯粹专注的创作宁静",
     "sceneTags": [
       "shiina_mashiro",
       "art_studio",
@@ -34,28 +34,42 @@
       "afternoon_light",
       "medium_shot"
     ],
-    "promptProse": "Framed in a quiet three-quarter medium shot inside her sunlit room-studio before a towering oil canvas on an easel, Mashiro stands barefoot with her paintbrush held horizontally in one hand and a faint smudge of cobalt blue on her hair, turning toward the doorway with a serene, unhurried gaze. Soft afternoon studio daylight fills the creative clutter.",
+    "promptProse": "Sitting lightly on the edge of a paint-speckled wooden round stool before a towering easel, she looks down quietly at a thick wooden palette while dipping her slender brush into vivid cobalt-blue oil paint. A cloudy glass jar of brush water and several squeezed aluminum paint tubes rest beside a folded linen rag on a rolling side cart. Crumpled paper sketches, stray charcoal stubs, and dry colorful pigment spatters cover the scarred wooden floorboards near her feet. The expansive unfinished oil canvas fills the heavy timber easel to the left, while sunlit white-curtained windows and stacked blank stretchers line the wall on the right. Bright afternoon sunlight pours diagonally across cool indoor shadows as pale dust motes drift gently through the bright air, captured from a slightly elevated three-quarter candid wide angle with depth of field.",
     "promptTokens": [
+      "1girl",
+      "sitting",
+      "on stool",
+      "looking down",
+      "painting",
+      "paintbrush",
+      "palette",
+      "oil paint",
+      "easel",
+      "large canvas",
       "art studio",
-      "tall easel",
-      "giant oil canvas",
-      "paint smudges",
-      "standing",
-      "barefoot",
-      "holding paintbrush horizontally",
-      "cobalt paint dab",
-      "looking back",
-      "looking at viewer",
-      "serene deadpan expression",
+      "paint tubes",
+      "water jar",
+      "linen rag",
+      "rolling cart",
+      "crumpled paper",
+      "sketches",
+      "wooden floor",
+      "paint splatters",
+      "curtained window",
       "afternoon",
-      "soft studio daylight",
-      "tall window light",
-      "medium shot",
+      "sunbeams",
+      "dust motes",
+      "warm sunlight",
+      "cool shadows",
+      "focused",
+      "slightly elevated",
       "three-quarter view",
-      "depth of field"
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -64,6 +78,41 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "In a quiet three-quarter medium shot in a sunlit art studio, she stands barefoot before a towering canvas holding a paintbrush horizontally and turning calmly toward the viewer in soft afternoon daylight."
+    "animaCaption": "Sitting on a paint-flecked wooden stool before a tall easel, she looks down intently while dipping a slender brush into cobalt-blue paint on her palette. A jar of cloudy water, squeezed paint tubes, and a linen rag rest on a small rolling cart beside her. Crumpled sketches and colorful dry paint specks scatter across the wood floor near her feet. The large unfinished oil canvas rises tall to the left, while bright curtained windows and spare canvases lean on the right. Clean afternoon sunlight cuts across cool shadows as fine dust drifts softly overhead, viewed from a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.37,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall timber easel holding large unfinished oil canvas",
+        "bbox": [
+          0.05,
+          0.03,
+          0.92,
+          0.39
+        ]
+      },
+      {
+        "caption": "rolling cart with paint tubes and cloudy water jar",
+        "bbox": [
+          0.56,
+          0.66,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "sunlit window with sheer curtains fluttering softly",
+        "bbox": [
+          0.06,
+          0.72,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

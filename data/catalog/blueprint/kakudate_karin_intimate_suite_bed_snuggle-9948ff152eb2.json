@@ -1,42 +1,59 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_intimate_suite_bed_snuggle",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2105,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-11-22T03:52:17.365591300+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kakudate_karin_intimate_suite_bed_snuggle",
     "characterId": "kakudate_karin",
     "outfitId": "silk_bath_robe",
-    "title": "角楯花凛 · 奢华套房床榻的依偎温存",
+    "title": "角楯花凛 · 奢华套房床榻的静谧依偎",
     "category": "深层欢愉",
-    "description": "夜色深沉的高级海景套房里，花凛侧卧在凌乱的丝绸床单上，纯白丝绸睡袍轻拢勾勒出深肤色矫健而性感的极致曲线。她依恋地靠向老师怀中，修长美腿自然交迭，金瞳满溢着毫无保留的信赖与情潮。",
-    "recommendedSize": "832x1216",
-    "location": "luxury penthouse master bedroom bed",
-    "action": "她依恋地靠向老师怀中，修长美腿自然交迭，金瞳满溢着毫无保留的信赖与情潮",
+    "description": "顶层套房的柔和夜灯下，她蜷坐在松软的浅灰靠枕间，双手轻拢身前的柔软毛毯，安宁地垂眸望向床头暖光与窗外远景。",
+    "recommendedSize": "1536x960",
+    "location": "顶层豪华套房的主卧大床",
+    "action": "侧蜷在柔软靠枕与毛毯之间，双臂自然环抱靠垫，低垂眼帘望向床头暖灯方向",
     "timeOfDay": "night",
-    "lighting": "deep romantic moonlight from floor-to-ceiling windows and warm floor lamps",
-    "camera": "medium shot, eye level",
-    "mood": "神圣纯洁",
-    "promptProse": "Inside an upscale oceanview penthouse suite at night, Karin lounges comfortably across tousled silk bedding with her legs gracefully crossed and a soft, trusting gaze illuminated by cool window moonlight and a warm floor lamp.",
+    "lighting": "极简壁灯与床头阅读灯发出低饱和暖黄光，落地窗外透入沉静的夜幕蓝光",
+    "camera": "略微俯视的三分之二侧角广角构图，浅景深营造私密包裹感",
+    "mood": "温柔、信赖、安谧而富有温度",
+    "promptProse": "She curls softly sideways against oversized pale-gray pillows on a penthouse bed, hugging a folded wool throw close while looking away toward the dim amber glow of the bedside lamp. Nearby sit a low walnut tray carrying a warm ceramic mug and a small linen-bound notebook resting across the wrinkled sheet. Clutter includes a smartphone plugged into a braided bedside cable, a ceramic dish holding loose hair ties, and a glass water carafe half-empty beside the lamp. To the left stands a sleek upholstered headboard framed by wood slat paneling, to the right floor-to-ceiling glass walls reveal blurred high-rise city lights far below, and a softly lit glass doorway fades into the background. Warm indoor tungsten tones balance cool nocturnal skylight as distant traffic lights shift faintly beyond the glass, in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "reclining",
-      "on bed",
-      "crossed legs",
-      "looking at viewer",
-      "blush",
-      "gentle smile",
-      "hotel room",
-      "silk sheets",
-      "window",
-      "moonlight",
-      "floor lamp",
+      "curling up",
+      "reclining sideways",
+      "hugging pillow",
+      "looking to the side",
+      "averted gaze",
+      "oversized pillows",
+      "soft blanket",
+      "penthouse bed",
+      "walnut tray",
+      "ceramic mug",
+      "linen notebook",
+      "charging smartphone",
+      "braided cable",
+      "ceramic dish",
+      "water carafe",
+      "wood slat paneling",
+      "upholstered headboard",
+      "floor-to-ceiling window",
+      "city lights bokeh",
+      "night skyline",
+      "warm tungsten light",
+      "cool skylight",
+      "lighting contrast",
       "night",
-      "medium shot"
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cozy mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Reclining sideways across the rumpled penthouse silk sheets with her long bare legs crossed, she wears a loosely sashed pure white silk kimono bathrobe slipping off her shoulders and gazes warmly toward the viewer in blended moonlight and floor-lamp glow.",
+    "animaCaption": "She curls sideways against large pale-gray pillows, holding a soft wool throw while gazing toward the bedside lamp. A low wooden tray holds a ceramic mug and a small notebook beside her. Realistic clutter includes a charging phone, a tiny dish of hair ties, and a glass water carafe. Wood slat paneling anchors the left wall, panoramic city lights glow on the right, and a dim suite doorway recedes behind her. Warm tungsten light meets cool night blue beyond the glass, in a slightly elevated three-quarter candid wide shot with depth of field.",
     "isNsfw": false,
     "rating": "R15",
     "sampleRating": "R15",
@@ -51,6 +68,41 @@
       "collarbone",
       "bare legs"
     ],
-    "nsfwProse": "Her flowing pure white silk kimono bathrobe is tied loosely at the waist, parting gently off her bare shoulders, collarbones, and bare legs."
+    "nsfwProse": "Her flowing pure white silk kimono bathrobe is tied loosely at the waist, parting gently off her bare shoulders, collarbones, and bare legs.",
+    "mossCharacterBox": [
+      0.16,
+      0.26,
+      0.87,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a walnut bedside table with a glowing amber lamp and glass water carafe",
+        "bbox": [
+          0.24,
+          0.04,
+          0.82,
+          0.24
+        ]
+      },
+      {
+        "caption": "floor-to-ceiling windows showing soft blurred night city lights",
+        "bbox": [
+          0.06,
+          0.74,
+          0.78,
+          0.98
+        ]
+      },
+      {
+        "caption": "a low wooden bed tray holding a ceramic mug and small notebook",
+        "bbox": [
+          0.68,
+          0.62,
+          0.94,
+          0.88
+        ]
+      }
+    ]
   }
 }

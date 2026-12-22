@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_cantarella_sc08",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3408,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "坐于天鹅绒梳妆凳微倾身体佩戴耳坠，镜面映出背影",
+    "action": "坐于天鹅绒梳妆凳上微倾身体，对着暖灯镜面轻戴珍珠耳坠",
     "adult": false,
-    "animaCaption": "Seated on a velvet vanity stool in a pearl-draped lavender lace lingerie set and dark violet thigh-highs, she leans forward while fastening an earring and glancing at the viewer with a soft blush.",
-    "camera": "中景，斜角构图",
+    "animaCaption": "She sits on a plush velvet stool before a shimmering mother-of-pearl vanity table, leaning slightly forward to fasten a pearl drop earring while gazing into the softly lit mirror. Faceted crystal perfume flasks, an open velvet trinket tray, and a slim brass taper candle line the tabletop. A wooden hairbrush, a small glass dropper vial, and a coiled pearl strand add lived-in realism. Shadowed night curtains drape the left wall, while the gilded mirror reflects glowing vanity lights across the right. Warm golden illumination plays over pearlescent wood and cut crystal in a slightly elevated three-quarter wide view.",
+    "camera": "slightly elevated three-quarter oblique wide shot, mirror-depth shallow focus",
     "category": "索拉里斯私密",
     "characterId": "cantarella_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "r15_intimate"
     ],
-    "description": "贝母镶嵌的古典梳妆台前，坎特蕾拉身着珍珠链条紫罗兰蕾丝内衣与深紫过膝袜，坐在天鹅绒圆凳上微倾身体佩戴珍珠耳坠。",
+    "description": "夜晚的主卧贝母梳妆台前暖灯柔亮，镜面折射出温润珠光。她坐于天鹅绒梳妆凳上微微前倾，低眸对着暖灯镜面轻缓佩戴珍珠耳坠。",
     "id": "wuwa_cantarella_sc08",
-    "lighting": "梳妆台烛形暖灯映照肌肤与珍珠光泽",
+    "lighting": "warm golden vanity bulb glow reflecting off iridescent mother-of-pearl and cool night shadows",
     "location": "翡萨烈主卧贝母梳妆台前",
     "mature": false,
-    "mood": "华美艳丽",
+    "mood": "graceful, intimate, pearlescent calm",
     "negativeTokens": [
       "nude",
       "explicit"
@@ -29,30 +29,36 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "pearl_straps_boudoir_set_r15",
-    "promptProse": "At an ornate mother-of-pearl vanity table lit by warm sconce bulbs, Cantarella sits in a sheer lavender lace lingerie set draped with strands of sea pearls, fastening an earring as she meets your gaze.",
+    "promptProse": "She sits poised on a cushioned velvet stool before an inlaid mother-of-pearl vanity, leaning slightly forward as both hands delicately adjust a pearl drop earring while looking sideways into the glowing mirror reflection. Across the iridescent tabletop stand faceted crystal perfume bottles, a tiny velvet ring tray, and a delicate brass candlestick casting warm beads of light. Realistic dressing clutter lies neatly scattered, including a wooden bristle hairbrush, a glass hair-oil vial, and a single coiled pearl strand resting near the tray edge. To the left, deep indigo curtains hide the quiet night garden behind glass, while the right centers on the ornate gilded mirror frame glowing softly with pearlescent reflections and faint candle warmth. Soft golden vanity illumination glints sharply off crystal stoppers and mirror bevels from a slightly elevated three-quarter oblique wide shot.",
     "promptTokens": [
-      "very long hair",
-      "wavy hair",
-      "mole under eye",
-      "large breasts",
-      "purple bra",
-      "lace panties",
-      "pearl chains",
-      "garter straps",
-      "purple thighhighs",
-      "sitting",
-      "vanity stool",
-      "hand near ear",
-      "blush",
-      "parted lips",
-      "looking at viewer",
-      "vanity table",
-      "mirror",
+      "sitting on velvet stool",
+      "leaning forward",
+      "looking in mirror",
+      "adjusting pearl earring",
+      "mother-of-pearl vanity",
+      "gilded beveled mirror",
+      "mirror reflection",
+      "crystal perfume bottles",
+      "velvet trinket tray",
+      "pearl strand",
+      "wooden bristle brush",
+      "glass oil vial",
+      "slim brass candlestick",
       "warm vanity lights",
-      "night",
-      "medium shot"
+      "deep indigo curtains",
+      "dark bedroom shadows",
+      "iridescent sheen",
+      "golden candlelight",
+      "crystal refraction",
+      "intimate evening mood",
+      "slightly elevated angle",
+      "oblique composition",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "soft bokeh"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "sitting",
@@ -67,6 +73,41 @@
       "medium shot"
     ],
     "timeOfDay": "夜晚",
-    "title": "坎特蕾拉 · 梳妆台前珍珠链紫罗兰蕾丝吊袜内衣"
+    "title": "坎特蕾拉 · 贝母梳妆台前的耳坠佩戴",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "an ornate gilded mirror framed by warm glowing vanity lights",
+        "bbox": [
+          0.08,
+          0.56,
+          0.62,
+          0.9
+        ]
+      },
+      {
+        "caption": "faceted crystal perfume bottles and a coiled pearl strand on mother-of-pearl",
+        "bbox": [
+          0.58,
+          0.62,
+          0.78,
+          0.88
+        ]
+      },
+      {
+        "caption": "heavy indigo bedroom curtains descending along the quiet shadowed wall",
+        "bbox": [
+          0.06,
+          0.02,
+          0.8,
+          0.24
+        ]
+      }
+    ]
   }
 }

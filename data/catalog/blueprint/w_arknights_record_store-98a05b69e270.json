@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "w_arknights_record_store",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2940,
   "createdAt": "2026-11-04T04:28:09.832851600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "w_arknights_record_store",
     "characterId": "w_arknights",
     "outfitId": "record_leather",
     "title": "W / 维什戴尔 · 唱片封面的选择",
     "category": "泰拉日常",
-    "description": "她在唱片架前停下，抽出一张封面格外夸张的唱片，翻过来看曲目，问你敢不敢盲买。",
-    "location": "唱片店",
-    "action": "从唱片架中抽出一张唱片",
+    "description": "白日安静的二手唱片店里，她半蹲在低矮的木质唱片箱前，指尖刚抽出一张黑胶唱片封套，低头兴致勃勃地端详着封面设计。",
+    "location": "木香扑鼻的复古二手唱片店",
+    "action": "蹲在矮木唱片架前，双手扶着抽出一半的复古黑胶封套，低头仔细查看封面上的手绘插画与曲目表",
     "timeOfDay": "白日",
-    "lighting": "店内柔光",
-    "camera": "中景，唱片架延伸至背景",
-    "mood": "好奇",
+    "lighting": "高窗倾泻的午后斜阳照亮悬浮微尘，与店内深棕木架形成浓郁温暖的复古影调",
+    "camera": "略微俯拍的斜侧广角，沿着唱片箱排列线向店内纵深延展",
+    "mood": "惬意、怀旧、带着淘到心仪老唱片的惊喜",
     "sceneTags": [
       "standing",
       "holding record sleeve",
@@ -26,29 +26,80 @@
       "soft light",
       "medium shot"
     ],
-    "promptProse": "Browsing through wooden bins in a vintage vinyl record shop, W slides out a bold, colorful album sleeve, inspecting the psychedelic tracklist under warm Edison bulbs. Rows of vinyl records, retro band posters plastered on brick walls, and turntable display listening stations craft a cozy, counter-culture sanctuary around her.",
-    "animaCaption": "Browsing wooden bins in the record shop, she slides out a bold psychedelic album sleeve and tilts it under warm Edison bulbs to read the tracklist. Poster-lined brick walls and listening stations frame the cozy aisle.",
+    "promptProse": "She crouches comfortably beside a low oak record crate in an independent music shop, lifting a vinyl cover halfway from the stack while looking down attentively at its printed artwork. Surrounding her sit row upon row of alphabetized plastic dividers, a wheeled wooden step stool, and a brushed aluminum listening turntable set on the side table. Everyday shop details include hand-lettered genre tabs curled at the corners, two spare price stickers stuck near the crate rim, and a scrooked paper poster taped beside the beam. To the left, tall wooden shelves carry cassette cases and vintage speakers; to the right, a dusty storefront window frames warm afternoon sunlight; behind, a dim listening counter glows beneath a pendant lamp. Warm sunbeams slice through cool shaded aisles as fine dust motes drift across the records, in a selevated three-quarter wide shot.",
+    "animaCaption": "She crouches next to a low oak record crate, lifting a vinyl cover partway out while looking down at the printed cover. Plastic dividers, a low wooden step stool, and a side turntable sit nearby. Curled genre tabs, loose price stickers, and a slightly tilted paper poster add lived-in texture. Shelves of vintage speakers base on the left, a sunlit window warms the right, and a counter pendant glows behind. Golden sunbeams cut through dust motes in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "vinyl record shop",
-      "holding album sleeve",
-      "vinyl record",
-      "psychedelic album art",
-      "edison bulb",
-      "warm light",
-      "posters",
-      "brick wall",
-      "turntables and headphones",
-      "record store",
-      "medium shot"
+      "crouching by record crate",
+      "looking down at vinyl",
+      "holding vinyl record cover",
+      "oak record crate",
+      "alphabetized dividers",
+      "independent record store",
+      "wooden step stool",
+      "listening turntable",
+      "hand-lettered genre tabs",
+      "price stickers",
+      "tilted paper poster",
+      "wooden shelves",
+      "cassette cases",
+      "vintage speakers",
+      "dusty storefront window",
+      "listening counter",
+      "hanging pendant lamp",
+      "warm afternoon sunbeams",
+      "floating dust motes",
+      "deep brown wood",
+      "shaded shop aisle",
+      "warm cool contrast",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "retro cozy atmosphere",
+      "natural wood grain",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "oak vinyl record crate",
+        "bbox": [
+          0.56,
+          0.14,
+          0.9,
+          0.44
+        ]
+      },
+      {
+        "caption": "wooden step stool",
+        "bbox": [
+          0.68,
+          0.66,
+          0.9,
+          0.84
+        ]
+      },
+      {
+        "caption": "vintage speakers on wooden shelf",
+        "bbox": [
+          0.18,
+          0.72,
+          0.56,
+          0.92
+        ]
+      }
+    ]
   }
 }

@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "komine_sachi_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3298,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:17.365591300+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "komine_sachi_lingerie_whisper",
     "characterId": "komine_sachi",
-    "title": "小岭幸 · 晨扉微启的忠诚守候",
+    "title": "小岭幸 · 晨扉微启与窗前微风的静候",
     "category": "私密内衣",
-    "action": "端坐在床沿，双腿并拢微倾，双手交叠静置在大腿上，粉色双马尾低垂，微歪着头眼神平静却藏着毫无保留的顺从与期待。",
-    "location": "主人卧室宽大窗台前，初曦微风吹动轻柔的白色纱帘",
+    "action": "端坐在整洁床沿，双手平静交叠轻放，微歪着头望向窗外初升的柔和晨光",
+    "location": "宽大窗台前的整洁卧室床沿与白色纱帘旁",
     "timeOfDay": "清晨唤醒时刻",
-    "lighting": "白金色晨曦从侧窗漫射而入，轻纱窗帘折射出朦胧纯白漫反射光晕",
-    "camera": "from below, wide shot",
-    "mood": "女仆的极致奉献与克制温存，圣洁中带着微妙的反差诱惑",
+    "lighting": "清凉晨曦透过随风起伏的白色纱帘洒落室内，整体明亮柔和而端庄",
+    "camera": "略微抬高的三分之二侧角广角构图，前景自然虚化床边拖柜",
+    "mood": "安静、端庄、柔和而充满信任感",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "主人卧室宽大窗台前，初曦微风吹动轻柔的白色纱帘。端坐在床沿，双腿并拢微倾，双手交叠静置在大腿上，粉色双马尾低垂，微歪着头眼神平静却藏着毫无保留的顺从与期待。 她微微抬眸轻语——“这是主人今日晨间唤醒服务的特别指定着装吗？幸随时遵从您的指令，请尽情检验。”",
+    "description": "清晨宽大的窗台边，微风轻拂洁白窗纱，她端坐在整洁床沿上，双手平静交叠在身侧软毯边缘，微偏头望向窗外初曦。",
     "outfitId": "white_silk_camisole",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,23 +41,40 @@
       "low_angle"
     ],
     "promptTokens": [
-      "sitting",
-      "hands on lap",
-      "head tilt",
-      "gentle smile",
-      "looking at viewer",
-      "windowsill",
-      "white curtains",
-      "wind",
-      "bedroom",
+      "sitting neatly",
+      "folded hands",
+      "looking out window",
+      "tilting head",
+      "averted gaze",
+      "made bed",
+      "soft blanket",
+      "wooden side table",
+      "ceramic teapot",
+      "clean teacups",
+      "folded linen cloth",
+      "checklist notebook",
+      "silver wristwatch",
+      "potted fern",
+      "watering can",
+      "built-in wardrobe",
+      "brass pulls",
+      "tall window",
+      "sheer white curtains",
+      "wooden doorway",
+      "cool morning daylight",
+      "warm cream shadows",
+      "rippling curtain",
       "morning",
-      "sunlight",
-      "from below",
-      "wide shot"
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "serene mood"
     ],
     "negativeTokens": [],
-    "promptProse": "Seen from a gentle low wide angle beside the tall master bedroom window at dawn, Sachi sits primly with knees together and hands folded in her lap while morning breezes lift the sheer white curtains behind her.",
-    "animaCaption": "Seated neatly with folded hands along the sunlit master bedroom windowsill as sheer white curtains billow in the dawn breeze, she tilts her head with serene devotion wearing a maid-inspired sheer white ruffled lace bralette, frilled choker, and sheer high-cut panties.",
+    "promptProse": "She sits neatly near the corner of a smoothly made bed beside a wide window sill, folding both hands calmly atop a soft blanket looking out through the swaying white curtains. Nearby sit a low wooden side table carrying a ceramic teapot and two clean cups beside a folded white linen cloth near her feet. Clutter includes a small leather-bound checklist notebook, a silver wristwatch on a saucer, and a watering can beside a potted fern. To the left stands a tidy built-in wardrobe with brass pulls, to the right the tall window opens slightly to let in pale morning breeze through translucent sheer drapery, and a bright wooden doorway fades into the background. Fresh cool daylight contrasts gently with warm cream interior shadows as the sheer curtain ripples inward, in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "animaCaption": "She sits neatly on the edge of a tidy bed, folding her hands calmly while looking out through swaying white curtains. A wooden side table holds a ceramic teapot, two clean cups, and a folded white linen cloth near her feet. Small details include a checklist notebook, a silver wristwatch, and a potted fern with a watering can. A built-in wardrobe anchors the left, the sunlit window fills the right, and a doorway fades behind her. Crisp morning light softens cream shadows as the curtain ripples, captured in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [
       "white lingerie",
       "lace bra",
@@ -68,6 +85,41 @@
       "bare thighs"
     ],
     "nsfwProse": "She wears a pure white maid-inspired sheer ruffled lace bralette with delicate apronette trim, a sheer frilled lace choker, and matching sheer high-cut panties.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a wide bedroom window with sheer white curtains rippling in the breeze",
+        "bbox": [
+          0.05,
+          0.74,
+          0.78,
+          0.98
+        ]
+      },
+      {
+        "caption": "a low wooden table holding a ceramic teapot, two cups, and a small notebook",
+        "bbox": [
+          0.56,
+          0.04,
+          0.92,
+          0.26
+        ]
+      },
+      {
+        "caption": "a potted green fern sitting beside a small metal watering can",
+        "bbox": [
+          0.68,
+          0.7,
+          0.94,
+          0.92
+        ]
+      }
+    ]
   }
 }

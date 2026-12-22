@@ -1,46 +1,95 @@
 {
   "kind": "blueprint",
   "id": "alpha_shadow_matsuri_fireworks_veranda",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2532,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "alpha_shadow_matsuri_fireworks_veranda",
-    "title": "阿尔法 · 四越盛典的暗夜花火",
+    "title": "阿尔法 · 庭院木廊的暗夜花火",
     "category": "盛典闲暇",
     "outfitId": "matsuri_yukata",
-    "description": "四越商会日式庭园回廊前，盛装的阿尔法手扶木质栏杆远眺高空绽放的漫天花火，红纸灯笼光辉照映黑金暗椿浴衣。",
-    "location": "traditional wooden veranda terrace overlooking a sprawling festival garden",
-    "action": "手扶木质栏杆远眺高空绽放的漫天花火，红纸灯笼光辉照映黑金暗椿浴衣",
+    "description": "祭典之夜的传统木质回廊上，她斜倚着温润的木质栏杆，抬头远眺夜空中绚丽绽放的花火。",
+    "location": "俯瞰祭典庭院的传统木质回廊露台",
+    "action": "斜倚木质栏杆，仰头静望远处夜空散开的花火光芒",
     "timeOfDay": "夜晚",
-    "lighting": "花火高光与红纸灯笼暖光",
-    "camera": "wide shot, landscape composition",
-    "mood": "静谧柔和",
-    "promptProse": "Alpha in a dark yukata stands at a quiet wooden veranda, watching vibrant fireworks burst in the night sky as red lanterns cast a warm glow.",
+    "lighting": "红纸灯笼散发的暖红光线与高空花火瞬间照亮夜空的冷暖光辉交映",
+    "camera": "略低角度四分之三宽幅构图，囊括檐下灯笼与远空花火",
+    "mood": "华美、静谧而带盛典余韵",
+    "promptProse": "She leans calmly against the weathered cedar railing of an elevated wooden veranda, looking away and upward toward bright fireworks blooming across the dark garden sky. Red paper lanterns sway beneath the dark tiled eaves beside a low bamboo tray holding two ceramic cups and a folded paper fan. Realistic veranda clutter includes dark wooden grain seams, a small ceramic incense dish, and stray moth silhouettes orbiting the lantern glow near her feet. To the left, sliding shoji screens cast soft amber light over polished floorboards; to the right, stepping stones and dark pine silhouettes surround a reflecting pond below. Warm crimson lantern glow contrasts with vivid gold and indigo firework light as smoke drifts across the stars, framed in a low-angle three-quarter wide shot with deep atmospheric depth.",
     "promptTokens": [
-      "veranda",
-      "wooden railing",
-      "japanese garden",
+      "leaning against railing",
+      "looking away",
+      "looking up",
+      "off-camera gaze",
+      "wooden veranda",
+      "cedar railing",
       "fireworks",
       "night sky",
-      "paper lantern",
-      "lantern light",
-      "standing",
-      "leaning on railing",
-      "gazing at sky",
-      "gentle smile",
-      "wind blown hair",
-      "colorful light",
-      "wide shot"
+      "red paper lanterns",
+      "tiled eaves",
+      "bamboo tray",
+      "ceramic cups",
+      "folded paper fan",
+      "incense dish",
+      "shoji screens",
+      "polished floorboards",
+      "stepping stones",
+      "dark pine trees",
+      "reflecting pond",
+      "drifting smoke",
+      "crimson lantern glow",
+      "golden sparks",
+      "indigo night",
+      "warm and cool contrast",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
-    "animaCaption": "Fireworks illuminate her golden hair as she leans softly against the wooden railing.",
+    "animaCaption": "She leans against the cedar railing of a wooden veranda, looking away and upward at fireworks blooming over a dark garden. Red paper lanterns hang beneath eaves beside a bamboo tray holding ceramic cups and a paper fan. Polished wood seams, a small incense dish, and fluttering moths clutter the veranda edge. Warm shoji screens glow on the left, while dark pines surround a reflecting pond below on the right. Crimson lantern light meets golden firework sparks as smoke drifts past stars, captured in a low-angle wide shot.",
     "characterId": "alpha_shadow",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "red paper lantern swaying beneath wooden eaves",
+        "bbox": [
+          0.1,
+          0.1,
+          0.36,
+          0.26
+        ]
+      },
+      {
+        "caption": "bamboo tray with ceramic cups and folded paper fan",
+        "bbox": [
+          0.64,
+          0.58,
+          0.88,
+          0.84
+        ]
+      },
+      {
+        "caption": "blooming golden fireworks reflected in garden pond",
+        "bbox": [
+          0.12,
+          0.62,
+          0.52,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,45 +1,59 @@
 {
   "kind": "blueprint",
   "id": "arcueid_nsfw_white_bed_supine_devotion",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1329,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:45:10.022381400+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "侧倚在松软的纯白大床被褥间，金色短发凌乱铺散，赤瞳倒映着柔和光晕，单手轻伸向身前，红润唇瓣微启露出毫无防备的温柔",
+    "action": "侧倚于蓬松纯白被褥间，手指轻抚柔软床单边缘，侧眸安静望着墙面投下的树影",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "cowboy shot, eye level",
+    "camera": "微俯角四分之三广角取景，浅景深凸显羽绒枕质感与纵深帷幔",
     "category": "私密温存",
     "characterId": "arcueid_brunestud",
     "coverageTags": [
       "daily"
     ],
-    "description": "铺着蓬松羽绒的纯白大床上，爱尔奎特舒适地侧身斜倚在枕被间。金色短发散落，白皙细腻的肌肤在夜色中如羊脂玉般温润。她一只手枕在脸侧，另一只手在床单上轻轻伸向前方，赤红剔透的眼眸闪烁着水润光泽，带着对爱人全然信任的娇俏浅笑。",
+    "description": "深夜的主卧静谧柔白，她侧倚在松软的羽绒枕间，单手轻搭在身侧被褥褶皱上，目光温润地望向床边晃动的月影。",
     "id": "arcueid_nsfw_white_bed_supine_devotion",
     "kreaStyleHint": "r18_explicit_h_cg",
-    "lighting": "窗外如银水般的月光与床头昏暗暖烛",
-    "location": "主卧纯白床榻中央散落的羽绒枕间",
-    "mood": "深情交付",
+    "lighting": "清冽柔和的月辉漫过床面，壁角低矮夜灯添上一抹微弱暖意",
+    "location": "铺满松软羽绒枕与纯白床品的主卧中央",
+    "mood": "柔和、宁静、空灵而充满温存感的深夜氛围",
     "negativeTokens": [],
     "nsfwProse": "Unclothed beneath the loosely draped white duvet, her bare shoulders, collarbone, and smooth back gleam softly in the blended candle and moon light.",
     "outfitId": "nsfw_nude",
-    "promptProse": "On a wide white bed bathed in window moonlight and a bedside candle, Arcueid reclines comfortably on her side among soft pillows. She props her head on one arm and extends her other hand gently across the crumpled white sheets toward the viewer.",
+    "promptProse": "She leans softly on her side among tumbled feather pillows at the center of the white bed, resting her hand loosely on the sheets while looking sideways toward wavering tree shadows across the wall. A plush quilted blanket folds heavily near her feet beside a small marble side table and a low ceramic lamp. A half-open glass water bottle, a silver hairpin resting on a dish, and crumpled linen folds bring realistic bedtime texture. On the left, pleated cream drapes hang beside a tall arched mirror, while on the right tall balcony doors open to cool moonlit stonework in the quiet background. Pale silver moonlight balances a gentle warm glow from the ceramic lamp as sheer curtains drift lightly, framed from a slightly elevated three-quarter wide view with depth of field.",
     "promptTokens": [
-      "lying",
-      "on side",
-      "resting head on pillow",
-      "hand on sheets",
-      "looking at viewer",
-      "gentle smile",
-      "blush",
-      "bedroom",
-      "white sheets",
-      "candlelight",
-      "moonlight",
-      "cowboy shot"
+      "leaning on side",
+      "looking to the side",
+      "off-camera gaze",
+      "feather pillows",
+      "white bed",
+      "quilted blanket",
+      "marble side table",
+      "ceramic lamp",
+      "water bottle",
+      "silver hairpin",
+      "ceramic dish",
+      "linen folds",
+      "cream drapes",
+      "arched mirror",
+      "balcony doors",
+      "moonlit stonework",
+      "tree shadows",
+      "silver moonlight",
+      "warm lamplight",
+      "lighting contrast",
+      "drifting curtains",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "quiet sanctuary"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -51,8 +65,8 @@
       "candlelight"
     ],
     "timeOfDay": "深夜",
-    "title": "爱尔奎特 · 纯白床榻的深情仰卧交付",
-    "animaCaption": "Lying nude on her side across the fluffy white bedding with the duvet draped low across her waist, she rests her head on the pillow and reaches one hand forward with a soft blush and gentle smile.",
+    "title": "爱尔奎特 · 纯白床榻的月华静倚",
+    "animaCaption": "She leans sideways among feather pillows on the white bed, looking toward wavering tree shadows on the wall. A plush quilted blanket pools near her feet beside a marble table and low ceramic lamp. A water bottle, a silver hairpin in a dish, and linen folds add subtle bedtime clutter. Cream drapes border an arched mirror on the left, while balcony doors frame moonlit stonework in the right background. Silver moonlight balances warm ceramic lamplight as curtains drift in a slightly elevated three-quarter wide shot.",
     "nsfwTokens": [
       "nude",
       "bed sheet",
@@ -61,6 +75,41 @@
       "cleavage",
       "bare legs"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.85,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "low ceramic lamp and hairpin dish on marble table",
+        "bbox": [
+          0.52,
+          0.68,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "pleated cream drapes and arched mirror on left",
+        "bbox": [
+          0.08,
+          0.02,
+          0.88,
+          0.22
+        ]
+      },
+      {
+        "caption": "tall balcony doors framing moonlit stonework",
+        "bbox": [
+          0.06,
+          0.68,
+          0.48,
+          0.98
+        ]
+      }
+    ]
   }
 }

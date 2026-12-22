@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "nymph_arknights_market_apples",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2890,
   "createdAt": "2026-11-04T04:17:10.952616500+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "nymph_arknights_market_apples",
     "characterId": "nymph_arknights",
     "outfitId": "apple_pinafore",
     "title": "妮芙 · 集市里的苹果",
     "category": "泰拉日常",
-    "description": "果摊上的苹果有红有青。妮芙挑了两种颜色放进篮子，想带回去比较哪一种更适合做点心。",
-    "location": "街区集市",
-    "action": "从果摊挑选苹果",
+    "description": "白日阳光穿过集市彩布棚洒满果摊，她蹲在木箱前兴致勃勃地挑选红润苹果，仔细端详果皮光泽。",
+    "location": "热闹阳光下的街区露天集市",
+    "action": "半蹲在果摊木箱旁，双手轻捧两颗红彤彤的新鲜苹果，低头认真比较光泽与大小",
     "timeOfDay": "白日",
-    "lighting": "晴朗日光",
-    "camera": "中景，果摊和篮子入画",
-    "mood": "轻快",
+    "lighting": "明朗日光穿透彩色遮阳布，在红苹果与木箱纹理上投下温暖斑影",
+    "camera": "低角度斜侧广角拍摄，纳入层叠果筐与集市纵深人影",
+    "mood": "鲜活热闹、元气满满、果香四溢",
     "sceneTags": [
       "standing",
       "holding basket",
@@ -26,27 +26,80 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "At a bustling outdoor fruit market stall under a yellow canvas canopy, Nymph examines two shiny red apples, holding them up to inspect their glossy polish with a cheeky smirk. Wooden crates piled high with oranges, peaches, and berries, alongside blackboard price signs and bustling shoppers, create an authentic, mouthwatering market ambiance.",
-    "animaCaption": "Under the yellow canvas canopy of a bustling fruit stall, she holds up two glossy red apples side by side with a cheeky, playful smirk. Bright outdoor daylight falls across stacked fruit crates and chalkboard price signs.",
+    "promptProse": "She crouches lightly beside a tiered wooden fruit crate along the lively market lane, looking down happily as both hands lift two glossy red apples to compare their sheen. Overflowing baskets of citrus, hanging brass weighing scales, and neatly tied canvas tote bags crowd the sunlit stall. Scattered apple leaves, a fallen cardboard price tag, and crinkled brown wrapping paper collect beside the dusty cobblestone edge. Striped fabric awnings shade the left row of stalls, stacked empty crates lean along the right corner, and distant sunlit market archways blur behind soft background bustle. Bright midday sunlight filters through colorful cloth canopies against warm shadowed stone as breeze stirs hanging banners, captured in a low-angle three-quarter wide shot with depth of field.",
+    "animaCaption": "She crouches beside stacked wooden fruit crates at a bustling outdoor market, gazing down happily while comparing two glossy red apples in her hands. Baskets of bright citrus, hanging brass scales, and tied canvas bags crowd the timber stall. Loose leaves, a fallen cardboard price tag, and crumpled wrapping paper scatter near the cobblestone base. Colorful fabric awnings line the left stalls, empty crates sit right, and sunlit market arches fade into distant haze. Warm midday light filters through cloth canopies against cool stone shadows, framed in a candid low-angle wide shot.",
     "promptTokens": [
-      "standing",
-      "outdoor fruit stall",
-      "yellow canvas canopy",
-      "holding two shiny apples",
-      "cheeky playful smirk",
+      "crouching",
+      "looking down",
+      "glossy red apples",
       "wooden fruit crates",
-      "blackboard price signs",
-      "bustling market shoppers",
-      "bright outdoor daylight",
-      "medium shot"
+      "outdoor market",
+      "citrus baskets",
+      "brass hanging scales",
+      "canvas tote bag",
+      "striped awnings",
+      "cardboard price tag",
+      "wrapping paper",
+      "apple leaves",
+      "cobblestone lane",
+      "market archways",
+      "colorful canopy",
+      "filtered sunlight",
+      "warm shadows",
+      "midday brightness",
+      "fluttering banners",
+      "weathered timber",
+      "lively stall",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "candid framing",
+      "cheerful mood",
+      "vibrant colors",
+      "natural light"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden crate overflowing with glossy red apples",
+        "bbox": [
+          0.58,
+          0.14,
+          0.84,
+          0.38
+        ]
+      },
+      {
+        "caption": "hanging brass market scale near the awning post",
+        "bbox": [
+          0.22,
+          0.7,
+          0.56,
+          0.84
+        ]
+      },
+      {
+        "caption": "wicker basket filled with bright oranges",
+        "bbox": [
+          0.64,
+          0.62,
+          0.88,
+          0.88
+        ]
+      }
+    ]
   }
 }

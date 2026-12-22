@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3415,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:17.365591300+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kouzuki_kallen_lingerie_whisper",
     "characterId": "kouzuki_kallen",
-    "title": "红月卡莲 · 暮色窗扉前的战意与温存",
+    "title": "红月卡莲 · 暮色落地窗前的霓虹天际线",
     "category": "私密内衣",
-    "action": "背靠着落地窗玻璃席地而坐，单膝竖起，手肘搭在膝盖上勾着一件薄外衫，酒红碎发垂额，眼神带着不服输的微羞，直直对视着眼前之人。",
-    "location": "现代高层公寓落地窗前，俯瞰夕阳下渐渐点亮的新东京霓虹天际线",
+    "action": "背靠落地窗玻璃席地而坐，单膝微曲手肘轻搭膝头，侧脸静静望向窗外暮色天际线",
+    "location": "现代高层公寓全景落地窗前，俯瞰暮色与渐次亮起的城市霓虹",
     "timeOfDay": "夕阳熔金沉落时分",
-    "lighting": "暮色残阳将天空染成紫红色，余晖在修长肌理与玻璃反光上镀上一层熔金色泽",
-    "camera": "from below, medium shot",
-    "mood": "飒爽战士卸下盔甲后的柔情与倔强，热烈而克制",
+    "lighting": "窗外残留的琥珀晚霞与渐亮的冷蓝霓虹映亮玻璃与室内木地板",
+    "camera": "微低斜侧广角构图，前景自然虚化地毯与马克杯",
+    "mood": "沉静、略带倔强、苍茫而富有都市电影感",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "现代高层公寓落地窗前，俯瞰夕阳下渐渐点亮的新东京霓虹天际线。背靠着落地窗玻璃席地而坐，单膝竖起，手肘搭在膝盖上勾着一件薄外衫，酒红碎发垂额，眼神带着不服输的微羞，直直对视着眼前之人。 她微微抬眸轻语——“看什么看……在战场之外，我也是个正常的女人吧？别露出那种不可思议的表情啊，笨蛋。”",
+    "description": "夕阳熔金沉落时分的高层公寓落地窗前，她背靠着微凉玻璃席地而坐，单膝微屈，手肘放松搭在膝头，侧望渐渐点亮的城市天际线。",
     "outfitId": "azure_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,23 +38,40 @@
       "low_angle"
     ],
     "promptTokens": [
-      "sitting",
-      "on floor",
-      "bent knee",
-      "holding jacket",
-      "looking at viewer",
-      "blush",
-      "window",
+      "sitting on floor",
+      "leaning against window",
+      "looking out window",
+      "averted gaze",
+      "floor-to-ceiling window",
       "city skyline",
-      "sunset",
+      "sunset clouds",
       "neon lights",
-      "apartment",
-      "from below",
-      "medium shot"
+      "hardwood floor",
+      "woven rug",
+      "folded linen cloth",
+      "ceramic mug",
+      "wooden coaster",
+      "magazine",
+      "wireless speaker",
+      "water bottle",
+      "low sofa",
+      "modern apartment",
+      "living room shadows",
+      "glass reflections",
+      "amber sunset light",
+      "cool twilight blue",
+      "dramatic contrast",
+      "dusk",
+      "photo background",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "cinematic",
+      "quiet mood"
     ],
     "negativeTokens": [],
-    "promptProse": "Seen from a low angle against the floor-to-ceiling glass of a modern high-rise apartment overlooking the glowing dusk skyline, Kallen sits on the floor with one knee drawn up and an elbow propped over it holding a thin jacket, meeting the viewer's gaze with proud, flushed candor.",
-    "animaCaption": "Sitting on the apartment floor with her back against the panoramic sunset window overlooking neon-lit skyscrapers, she hooks a light jacket over one raised knee and meets the viewer's eyes with a defiant blush in a scarlet criss-cross sheer athletic bralette and boyleg briefs.",
+    "promptProse": "She sits on the hardwood floor leaning back against a towering floor-to-ceiling apartment window, resting one forearm casually across her raised knee watching the city skyline awaken below. Nearby lie a soft woven rug near her feet, a folded dark linen cloth, and a ceramic mug resting on a wooden coaster. Clutter includes a discarded paperback magazine, a small wireless speaker, and a half-full water bottle. To the left extends an open living room draped in long evening shadows, to the right the panoramic glass stretches wide across glowing amber clouds and distant cyan neon grids, and a sleek low sofa recedes into the background. Fiery sunset embers contrast vividly with cooling twilight blues as subtle reflections shimmer across the floorboards, in a low-angle three-quarter candid wide shot with depth of field.",
+    "animaCaption": "She sits on the floor leaning against a tall apartment window, resting one arm on her raised knee and looking out at the city skyline. A woven rug, a folded dark linen cloth, and a ceramic mug sit in the midground. Clutter includes a magazine, a small speaker, and a half-full water bottle. Dim living-room shadows stretch left, glowing sunset clouds and neon fill the right window, and a low sofa sits behind her. Warm dusk light meets cool twilight blue across the wood floor, framed in a low-angle three-quarter candid wide shot.",
     "nsfwTokens": [
       "red lingerie",
       "criss-cross straps",
@@ -65,6 +82,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a deep scarlet silk-and-mesh athletic lingerie set with wide criss-cross waist straps across her toned midriff and fitted boyleg briefs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a massive floor-to-ceiling window overlooking sunset clouds and city neon",
+        "bbox": [
+          0.04,
+          0.7,
+          0.86,
+          0.98
+        ]
+      },
+      {
+        "caption": "a ceramic mug on a coaster beside a half-full water bottle on the floor",
+        "bbox": [
+          0.68,
+          0.06,
+          0.94,
+          0.26
+        ]
+      },
+      {
+        "caption": "a sleek low modern sofa receding into soft twilight shadows",
+        "bbox": [
+          0.36,
+          0.02,
+          0.66,
+          0.24
+        ]
+      }
+    ]
   }
 }

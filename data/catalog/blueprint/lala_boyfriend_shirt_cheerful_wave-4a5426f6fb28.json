@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "lala_boyfriend_shirt_cheerful_wave",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1772,
   "createdAt": "2026-10-21T13:45:00.000000000+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "lala_boyfriend_shirt_cheerful_wave",
-    "title": "菈菈 · 阳台微风中的敞怀衬衫与活力挥手",
+    "title": "菈菈 · 晨风露台的栏边挥手",
     "characterId": "lala_satalin_deviluke",
     "outfitId": "boyfriend_shirt_lingerie",
     "adult": false,
     "category": "展会纪念",
-    "action": "站在明亮露台上，白衬衫随风大敞，一手高高举起欢快打招呼，爱心细尾巴在身侧轻快摇曳",
-    "camera": "medium full shot, eye-level, dynamic airy composition",
-    "lighting": "明朗开阔的晴空自然光，微风吹拂下呈现轻快的高调光影",
-    "location": "天清气朗的住宅开阔露台护栏旁",
-    "mood": "明朗元气",
+    "action": "侧身斜倚在白色露台护栏上，一手高高举起朝远处轻快挥手，另一手轻搭栏面，目光投向远方晴空",
+    "camera": "略微抬高的四分之三侧面广角抓拍，浅景深自然虚化远景屋顶",
+    "lighting": "通透明亮的早晨阳光斜洒露台，玻璃护栏折射清澈高光，瓷砖地面拉出柔和短影",
+    "location": "天清气朗的住宅开阔露台白色护栏旁",
+    "mood": "明快、清爽、充满晨间活力",
     "timeOfDay": "早晨",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "balcony",
       "outdoors",
@@ -34,28 +34,78 @@
     "coverageTags": [
       "special_character_art"
     ],
-    "description": "早晨清爽的微风拂过阳台，菈菈披着完全敞开的长袖白衬衫，衣摆与长长粉发在风中欢快扬起。细长的心形小恶魔尾巴在身后灵巧摆动，她举起一只手笑眼弯弯地向你元气大喊打招呼，纯真烂漫的笑容如同晴空般毫无阴霾。",
+    "description": "天清气朗的住宅开阔露台，晨风掠过盆栽绿植与玻璃护栏，她斜倚在白色护栏上单手高举轻快致意，细长尾尖在身侧轻晃，望向远方街区。",
     "promptTokens": [
-      "balcony",
-      "railing",
-      "standing",
-      "one arm raised",
-      "waving",
-      "bright smile",
-      "very long hair",
-      "ahoge",
-      "wind",
-      "flying hair",
-      "demon tail",
-      "heart tail",
-      "daylight",
-      "blue sky",
-      "cowboy shot"
+      "leaning against railing",
+      "raised hand",
+      "looking away",
+      "balcony terrace",
+      "white balustrade",
+      "ceramic mug",
+      "woven patio chair",
+      "potted rosemary",
+      "terracotta saucer",
+      "watering can",
+      "folded newspaper",
+      "glass sliding door",
+      "tiled floor",
+      "suburban rooftops",
+      "clear morning sky",
+      "morning sunlight",
+      "soft shadows",
+      "gentle breeze",
+      "drifting petals",
+      "potted plants",
+      "outdoor railing",
+      "bright daylight",
+      "crisp highlights",
+      "warm reflections",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "clean composition",
+      "photo background"
     ],
-    "promptProse": "Standing on the sunlit veranda with a gentle breeze catching her wide-open white collared shirt, Lala waves one hand high in a cheerful greeting. Her long pink hair and slender spade-heart tail flutter playfully against the airy sky as she smiles with radiant energy.",
+    "promptProse": "She leans casually against the sunlit white balcony railing with one hand raised in a lively greeting toward the distant avenue, her gaze turned away across the bright morning rooftops. A ceramic mug of warm tea rests beside a low woven patio chair and a potted rosemary bush in the foreground. Scattered terracotta saucers, folded newspaper pages, and a watering can sit neatly along the tiled edge. On the left, glass terrace doors remain slightly ajar into a tidy interior; on the right, flowering potted plants line the balustrade above a sunlit suburban skyline. Crisp morning sunlight skims across the tiles, catching gentle wisps of breeze and fluttering petals in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She waves high from the veranda while her long hair and heart-tipped tail catch the breeze."
+    "animaCaption": "She leans against the white terrace railing with one hand raised toward the distant street, looking away across the bright sky. A ceramic mug sits beside a woven chair and a potted herb plant in the foreground. Terracotta saucers, folded papers, and a small watering can rest along the tiled ledge. Glass terrace doors open on the left, while sunlit rooftops stretch beyond the right railing. Bright morning light catches moving petals and breezy shadows in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic mug on a small patio ledge",
+        "bbox": [
+          0.64,
+          0.14,
+          0.8,
+          0.28
+        ]
+      },
+      {
+        "caption": "potted rosemary bush in terracotta planter",
+        "bbox": [
+          0.58,
+          0.72,
+          0.92,
+          0.9
+        ]
+      },
+      {
+        "caption": "metal watering can resting on tiled floor",
+        "bbox": [
+          0.74,
+          0.1,
+          0.93,
+          0.26
+        ]
+      }
+    ]
   }
 }

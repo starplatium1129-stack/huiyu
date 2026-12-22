@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "archetto_arknights_market_flyer",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2921,
   "createdAt": "2026-11-04T04:23:37.003933500+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "archetto_arknights_market_flyer",
     "characterId": "archetto_arknights",
     "outfitId": "market_bluecape",
-    "title": "空弦 · 集市上的宣传",
+    "title": "空弦 · 集市木桌的宣传单",
     "category": "泰拉日常",
-    "description": "集市热闹，她趁人群停下时递出宣传单。对方多问了一句修道院的近况，她立刻认真介绍起来。",
-    "location": "街区集市",
-    "action": "把宣传单递向镜头",
+    "description": "午后热闹的石板集市一角，她坐在帆布棚下的木凳上，低头整理叠放在木箱桌上的活动宣传单。",
+    "location": "午后阳光斑驳的街区石板集市",
+    "action": "坐在木凳上，低头把印有音符图案的宣传单整齐码放好",
     "timeOfDay": "午后",
-    "lighting": "晴朗天光",
-    "camera": "中景，宣传单位于前景",
-    "mood": "热情",
+    "lighting": "明亮午后阳光穿过彩色布棚边缘，在木箱与纸页上投下温暖光斑",
+    "camera": "略高角度四分之三宽幅构图，自然景深突出集市纵深",
+    "mood": "明快、质朴且充满生活活力",
     "sceneTags": [
       "standing",
       "holding pamphlet",
@@ -26,27 +26,80 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "In the vibrant, bustling atmosphere of a crowded neighborhood market, Archetto stands with a friendly, eager smile, holding out a monastery pamphlet to the viewer. Colorful, canopy-covered market stalls filled with fresh fruits and artisan goods blur softly in the bright, cheerful daylight background, emphasizing her lively, engaging interaction with the bustling urban crowd.",
-    "animaCaption": "Amidst a bustling neighborhood market, she extends a monastery pamphlet toward the viewer with a bright, welcoming smile. Cheerful daylight washes over colorful produce stalls and softly blurred crowds behind her.",
+    "promptProse": "She sits on a sturdy painted wooden stool behind a narrow market table draped in cream canvas, looking down as she aligns a neat stack of printed flyers decorated with small musical notes. A small wooden paperweight holds down loose corners beside a wicker basket of ribbon-tied brochures and a chalk announcement board. Everyday market clutter includes spilled wooden beads, a brass bell, and a ceramic mug resting on a small folded linen cloth near the corner. To the left, sunlit stone stalls display dried flowers and woven baskets; to the right, bunting strings sway high above cobblestone alleys leading toward distant clocktowers. Warm sunlit awning glow contrasts with cool shadowed cobblestones as breeze flutters the top flyer edge, framed in a slightly elevated three-quarter wide shot with lively depth of field.",
+    "animaCaption": "She sits on a wooden stool behind a canvas-draped market table, looking down while aligning printed event flyers. A wooden paperweight sits beside a wicker basket of brochures and a small chalkboard sign. Ribbon spools, a brass bell, and a ceramic mug clutter the corner table. Flower stalls line the left, while bunting hangs over cobblestone alleys on the right. Warm afternoon light contrasts with cool alley shadow as breeze lifts a paper edge in an elevated wide shot.",
     "promptTokens": [
-      "standing",
-      "holding pamphlet",
-      "offering to viewer",
-      "bustling neighborhood market",
-      "colorful market stalls",
-      "fresh produce background",
-      "bright cheerful daylight",
-      "lively urban crowd",
-      "friendly smile",
-      "medium shot"
+      "sitting on stool",
+      "looking down",
+      "off-camera gaze",
+      "market stall",
+      "canvas-draped table",
+      "printed flyers",
+      "wooden paperweight",
+      "wicker basket",
+      "ribbon-tied brochures",
+      "chalkboard sign",
+      "wooden beads",
+      "brass bell",
+      "ceramic mug",
+      "folded linen cloth",
+      "dried flower stall",
+      "bunting strings",
+      "cobblestone alley",
+      "distant clocktower",
+      "sunlit awning",
+      "dappled sunlight",
+      "cool alley shadow",
+      "fluttering paper",
+      "warm atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "lively street"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.85,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "neat stack of printed flyers and wooden paperweight on table",
+        "bbox": [
+          0.56,
+          0.42,
+          0.82,
+          0.68
+        ]
+      },
+      {
+        "caption": "wicker basket filled with ribbon-tied brochures",
+        "bbox": [
+          0.52,
+          0.7,
+          0.82,
+          0.92
+        ]
+      },
+      {
+        "caption": "sunlit dried flower stall along market alley",
+        "bbox": [
+          0.18,
+          0.04,
+          0.74,
+          0.26
+        ]
+      }
+    ]
   }
 }

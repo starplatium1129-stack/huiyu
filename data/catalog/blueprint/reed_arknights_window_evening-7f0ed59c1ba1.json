@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "reed_arknights_window_evening",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3095,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "reed_arknights_window_evening",
     "characterId": "reed_arknights",
     "outfitId": "glowing_flame",
-    "title": "焰影苇草 · 窗边的晚安",
+    "title": "焰影苇草 · 雨夜窗边扶手椅上的晚安",
     "category": "亲密时刻",
-    "description": "她把热饮交到你手中，指尖相碰时稍稍停了一瞬，随后轻声说，希望明晚也能这样见面。",
-    "location": "休息室窗边",
-    "action": "递出热饮，轻轻触碰镜头前的手",
+    "description": "雨点轻叩夜色中的休息室玻璃窗，她蜷坐在舒适的单人扶手椅里双手轻捧温热陶杯，眼神柔和地望向窗外夜色。",
+    "location": "雨夜安静温馨的休息室窗边",
+    "action": "坐在雨夜休息室窗边扶手椅上轻捧温热陶杯望向窗外",
     "timeOfDay": "夜晚",
-    "lighting": "台灯暖光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "遮光布艺琥珀台灯洒下暖橘光晕，与窗外深蓝雨夜柔美对比",
+    "camera": "略高斜侧广角抓拍，将雨痕玻璃、台灯与温热茶杯融为一体",
+    "mood": "安心慵懒，极具包裹感的晚安氛围",
     "sceneTags": [
       "holding warm drink",
       "offering",
@@ -28,32 +28,82 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "Standing by a rain-flecked window in the evening lounge, Reed gently extends a warm ceramic mug toward the viewer with both hands. A shaded amber table lamp illuminates her tender smile and the faint wisp of vapor rising between their meeting fingertips.",
-    "animaCaption": "Extending a steaming ceramic mug by the rain-flecked lounge window, she pauses with a tender, shy smile as fingertips lightly brush. Warm amber table lamplight softens the quiet night room.",
+    "promptProse": "She curls comfortably into a deep cushioned armchair beside the rain-flecked evening window, looking out softly at the blurred night lights while cradling a warm speckled ceramic mug in both hands. A shaded amber table lamp, a folded hardcover book with a fabric bookmark, and a small carved coaster rest on the round walnut side table beside her. A loosely draped woven blanket edge, tiny faint moisture streaks on the sill, and a resting pair of reading glasses sit near her feet by the rug corner. Soft glowing amber light bathes the bookshelves and lamp corner to the left, while dark rain-streaked glass panes open toward distant cool-blue streetlamps on the right. Cozy tungsten warmth contrasts against chilly midnight rain outside as tiny droplets slide slowly down the pane in a slightly elevated three-quarter wide shot with depth of field.",
+    "animaCaption": "Curling into a cushioned armchair by the rain-flecked window, she gazes out softly while cradling a warm ceramic mug. A shaded amber lamp, a hardcover book, and a wooden coaster sit on the round walnut table. A woven blanket edge and reading glasses rest near her feet by the rug corner. Warm amber lamplight glows on the left bookshelves, while rain-streaked glass reveals blue streetlamps on the right. Cozy lamp warmth contrasts with cool midnight rain as droplets slide down in a slightly elevated wide shot.",
     "promptTokens": [
-      "standing",
+      "1girl",
+      "solo",
+      "sitting",
+      "armchair",
+      "looking out",
+      "soft smile",
+      "dragon horns",
       "holding mug",
-      "offering cup",
-      "steam",
-      "looking at viewer",
-      "gentle smile",
-      "blush",
-      "window",
-      "rain",
-      "indoors",
+      "ceramic mug",
+      "rainy night",
+      "rain-flecked window",
+      "amber table lamp",
+      "walnut side table",
+      "hardcover book",
+      "bookmark",
+      "woven blanket",
+      "reading glasses",
+      "rug corner",
+      "bookshelf",
+      "blurred streetlamps",
       "night",
-      "lamplight",
-      "warm lighting",
-      "upper body",
-      "eye level"
+      "warm tungsten light",
+      "cool blue rain",
+      "cozy lounge",
+      "peaceful",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "shaded amber table lamp illuminating walnut side table",
+        "bbox": [
+          0.28,
+          0.04,
+          0.8,
+          0.28
+        ]
+      },
+      {
+        "caption": "rain-flecked window overlooking blurred midnight streetlamps",
+        "bbox": [
+          0.06,
+          0.64,
+          0.72,
+          0.98
+        ]
+      },
+      {
+        "caption": "hardcover book with bookmark on side table",
+        "bbox": [
+          0.58,
+          0.08,
+          0.78,
+          0.29
+        ]
+      }
+    ]
   }
 }

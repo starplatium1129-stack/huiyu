@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_augusta_sc10",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3610,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "全裸浸于露天浴池边双臂舒展倚靠池沿，双颊潮红仰望",
+    "action": "倚靠在温热的大理石池沿上，双臂交叠轻搭石缘，微微仰首望向缀满星辰的夜空与池面飘散的水雾",
     "adult": true,
-    "animaCaption": "Resting her arms on the steaming marble pool rim under a starry night sky, she leans forward completely nude with water glistening across her bare breasts. Flickering torchlight warms her flushed cheeks and parted lips.",
-    "camera": "中近景，水齐腰际视角",
+    "animaCaption": "She rests against the curved ledge of an outdoor marble pool, folding her forearms on the damp stone while looking up and away at the stars. A bronze brazier, a terracotta incense burner, and a copper ladle sit along the wide pool rim. Drifting olive leaves, wet stone steps, and a folded linen cloth near the corner add quiet detail. Pale columns line the left side, misty mountain peaks fall away on the right, and the starry sky spans the background. Cool moonlight mixes with warm brazier flames as rising steam curls across the water in an elevated wide shot.",
+    "camera": "微俯拍斜角广角构图，兼顾广阔水面与山谷远景",
     "category": "深层欢愉",
     "characterId": "augusta_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "星空与火炬映照的露天大理石日轮浴池内，全裸的奥古斯塔双手搭在温热池边石阶上仰头靠息，水珠顺着丰满双峰滑落。",
+    "description": "深夜的山巅露天水池蒸腾着薄雾，月光洒在起伏的水波与雕刻精美的石柱上，池边放着陶土香炉与金属水勺。",
     "id": "wuwa_augusta_sc10",
-    "lighting": "池畔火炬暖金水波反光与清冷星月",
-    "location": "七丘山巅露天大理石浴池",
+    "lighting": "清冷月光洒满池水与石面，与池角低矮火盆的橙色火光交错映照",
+    "location": "七丘山巅露天大理石温泉池",
     "mature": true,
-    "mood": "炽热释放",
+    "mood": "辽阔、宁静、超然出尘",
     "negativeTokens": [
       "swimsuit",
       "towel",
@@ -36,26 +36,37 @@
       "explicit"
     ],
     "outfitId": "marble_thermae_nude_r18",
-    "promptProse": "Soaking in a steaming outdoor marble bath lit by flickering torches beneath the stars, Augusta rests her arms along the stone edge completely unclothed, water droplets beading across her bare chest.",
+    "promptProse": "She reclines against the smooth curved rim of a heated marble soaking pool, resting her forearms on the wet ledge while gazing upward and off to the side toward the night sky. On the wide stone coping sit a glowing bronze brazier, a carved terracotta incense burner, and a long-handled copper ladle leaning against a shallow stone basin. Floating olive leaves, tiny beads of condensation across the wet marble steps, and a folded linen cloth on the dry edge adds texture. To the left rests a row of pale colonnade pillars under creeping vines, to the right the infinity edge drops away toward mist-filled mountain ridges, and deep starlight fills the horizon. Silver moonlight ripples over the warm water against flickering orange brazier glow as thin steam curls upward, framed from a slightly elevated oblique wide shot.",
     "promptTokens": [
-      "bath",
-      "outdoor bath",
-      "marble pool",
-      "wet hair",
-      "wet skin",
-      "leaning forward",
-      "heavy blush",
-      "parted lips",
-      "looking at viewer",
-      "steam",
-      "firelight",
+      "reclining against pool rim",
+      "resting forearms",
+      "looking upward",
+      "looking away",
+      "off-camera gaze",
+      "marble soaking pool",
+      "warm water",
+      "water ripples",
+      "rising steam",
+      "bronze brazier",
+      "incense burner",
+      "copper ladle",
+      "folded linen cloth",
+      "olive leaves",
+      "wet marble steps",
+      "colonnade pillars",
+      "creeping vines",
+      "mountain ridges",
       "starry sky",
-      "night",
-      "warm lighting",
-      "upper body",
-      "high angle"
+      "silver moonlight",
+      "orange firelight",
+      "reflections on water",
+      "outdoor bath",
+      "slightly elevated wide shot",
+      "oblique angle",
+      "depth of field",
+      "atmospheric mist"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -73,6 +84,41 @@
       "medium close-up"
     ],
     "timeOfDay": "深夜",
-    "title": "奥古斯塔 · 大理石日轮浴池全裸倚靠水波"
+    "title": "奥古斯塔 · 山巅大理石浴池的月下微澜",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.85,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing bronze brazier on stone coping",
+        "bbox": [
+          0.34,
+          0.06,
+          0.68,
+          0.24
+        ]
+      },
+      {
+        "caption": "terracotta incense burner and copper ladle",
+        "bbox": [
+          0.56,
+          0.69,
+          0.78,
+          0.88
+        ]
+      },
+      {
+        "caption": "misty mountain valley beyond pool edge",
+        "bbox": [
+          0.08,
+          0.62,
+          0.44,
+          0.98
+        ]
+      }
+    ]
   }
 }

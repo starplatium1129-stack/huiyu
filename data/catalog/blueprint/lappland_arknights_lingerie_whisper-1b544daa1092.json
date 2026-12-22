@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "lappland_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3192,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:06:35.024069500+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "lappland_arknights_lingerie_whisper",
     "characterId": "lappland_arknights",
-    "title": "拉普兰德 · 雨夜断桥的孤狼凝睇",
+    "title": "拉普兰德 · 雨夜废弃天台矮墙的小坐",
     "category": "私密内衣",
-    "action": "懒散地倚在斑驳水泥栏杆上，白狼尾巴在身后轻扫，一手拨弄着湿润银发，苍白脸颊上带着狂野而慵懒的笑意，眼底跳动着危险的狂热火苗。",
-    "location": "叙拉古废弃安全屋屋顶露台，雨后湿漉的地面映出远处街道的昏红灯火",
+    "action": "单腿屈膝坐在雨后水泥天台矮墙上指尖把玩短刃远望",
+    "location": "叙拉古废弃安全屋雨夜屋顶露台",
     "timeOfDay": "阴雨初歇的午夜",
-    "lighting": "雨雾弥漫中远方猩红霓虹灯的背光散射，在白发与白皙肌肤上勾勒出冷冽剪影",
-    "camera": "three quarter view, medium shot",
-    "mood": "危险、野性、不羁却又带着宿命般的致命吸引力",
+    "lighting": "远处猩红霓虹街灯倒映湿滑地面，与冷青夜空形成浓郁黑帮电影反差",
+    "camera": "略高角度三分之二侧面抓拍宽幅构图，冷冽电影感景深",
+    "mood": "冷峻不羁、雨夜霓虹、暗涌张力",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
-    "description": "叙拉古废弃安全屋屋顶露台，雨后湿漉的地面映出远处街道的昏红灯火。懒散地倚在斑驳水泥栏杆上，白狼尾巴在身后轻扫，一手拨弄着湿润银发，苍白脸颊上带着狂野而慵懒的笑意，眼底跳动着危险的狂热火苗。 她微微抬眸轻语——“哈哈……这么快就找过来了？看到我穿成这副样子，你眼里的那点克制……还能撑多久？”",
+    "description": "阴雨初歇的午夜叙拉古，她单腿屈膝坐在潮湿水泥天台矮墙上，指尖把玩短刃望向远处霓虹。",
     "outfitId": "charcoal_asymmetric_silk_slip",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,27 +40,42 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "standing",
-      "leaning",
-      "railing",
-      "touching hair",
-      "smirk",
-      "looking at viewer",
-      "rooftop",
-      "rain",
-      "puddle",
-      "red light",
-      "neon lights",
-      "night",
-      "three quarter view",
-      "medium shot"
+      "1girl",
+      "solo",
+      "perching",
+      "sitting",
+      "one knee up",
+      "rooftop parapet",
+      "looking away",
+      "short blade",
+      "wet concrete",
+      "rain puddles",
+      "neon reflections",
+      "glass bottle",
+      "matchbook",
+      "rusted pipes",
+      "wet leaves",
+      "brick stairwell",
+      "abandoned rooftop",
+      "city skyline",
+      "red streetlamps",
+      "midnight rain",
+      "noir mood",
+      "crimson highlights",
+      "slate-blue shadows",
+      "photo background",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Leaning lazily against the concrete rooftop parapet of an abandoned Siracusan safehouse after midnight rain, Lappland wears a distressed charcoal silk single-strap slip dress cinched with a narrow black leather belt. Running one hand carelessly through her rain-damp silver hair while her wolf tail sways behind her, she turns a wild, mocking smirk toward the viewer as crimson neon city lights shimmer across wet puddles on the rooftop.",
-    "animaCaption": "Leaning against the rain-slicked rooftop railing in her single-strap charcoal silk slip dress and narrow leather belt, Lappland combs damp hair back with a wild, teasing smirk. Misty crimson neon streetlights reflect off puddles across the dark Siracusan terrace.",
+    "promptProse": "She perches on the rain-wet concrete rooftop parapet of an abandoned Siracusan safehouse with one knee drawn up, looking off toward distant glowing streets while balancing a short blade between her fingers. Beside her sit a damp glass bottle and a rain-spotted paper matchbook catching red reflections. Shallow puddles mirroring neon hues across uneven tar, rusted vent pipes sweating moisture, and dead leaves stuck in wet seams heighten noir realism. A weathered brick stairwell hood rises in cold shadow to the left, while rain-slick city rooftops speckled with glowing red streetlamps sprawl below on the right. Deep slate-blue midnight air contrasts starkly with vivid crimson neon reflections as vapor rises off damp concrete in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She perches with one knee drawn up on a rain-wet concrete rooftop parapet, looking off to the side toward distant neon streets while balancing a short blade between her fingers. A damp glass bottle and a spotted matchbook rest on the ledge beside her. Shallow neon puddles, rusted vent pipes, and clinging wet leaves ground the midnight roof. A shadowed brick stairwell hood rises to the left, while rain-slick city rooftops dotted with red streetlamps unfold to the right. Cold slate night air clashes with crimson neon reflections in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "nsfwTokens": [
       "black dress",
       "slip dress",
@@ -72,6 +87,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a charcoal-black asymmetrical single-strap raw-edge silk slip dress cinched with a narrow black leather belt and high sheer side slits over her bare shoulders and legs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.3,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered brick stairwell hood looming in cold night shadow",
+        "bbox": [
+          0.06,
+          0.03,
+          0.82,
+          0.27
+        ]
+      },
+      {
+        "caption": "distant city rooftops glowing with crimson neon streetlamps",
+        "bbox": [
+          0.08,
+          0.66,
+          0.56,
+          0.97
+        ]
+      },
+      {
+        "caption": "wet concrete puddles reflecting red streetlamp light",
+        "bbox": [
+          0.68,
+          0.52,
+          0.92,
+          0.88
+        ]
+      }
+    ]
   }
 }

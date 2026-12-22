@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "shizuka_hiratsuka_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3466,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:31:57.988721700+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "shizuka_hiratsuka_lingerie_whisper",
     "characterId": "shizuka_hiratsuka",
-    "title": "平冢静 · 啤酒罐旁的熟女独白",
+    "title": "平冢静 · 周五深夜啤酒罐旁的公寓独白",
     "category": "私密内衣",
-    "action": "盘腿坐在茶几旁的地毯上，一手拎着喝了一半的罐装拉格啤酒，一手掐着细支女士香烟，黑长发随意披散，美眸带着三分醉意三分怅惘斜睨着你。",
+    "action": "盘腿随意坐在客厅矮茶几旁的地毯上，一手轻拎微凉的啤酒罐，偏头微带惆怅地望向桌面摊开的杂志与攻略",
     "location": "单身公寓客厅矮茶几前，茶几上散落着汽车杂志与几份拉面店打卡攻略",
     "timeOfDay": "周五深夜单身教师的微醺时刻",
-    "lighting": "电视机屏幕变换的冷蓝反光与客厅落地灯的暖黄光线交融，打在成熟丰满的曲线上",
-    "camera": "side view, medium shot",
-    "mood": "成熟热血女教师私下的寂寞与反差魅力，烟火气十足又极度性感",
+    "lighting": "厨房顶灯溢出冷白余光，与客厅角落低矮落地灯的暖黄光晕交融出微醺而写实的都市深夜感",
+    "camera": "略高角度的四分之三斜侧广角抓拍，前景啤酒罐与烟灰缸还原十足的成年人深夜生活质感",
+    "mood": "微醺、洒脱、略带一丝都市孤独感与幽默烟火气",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "单身公寓客厅矮茶几前，茶几上散落着汽车杂志与几份拉面店打卡攻略。盘腿坐在茶几旁的地毯上，一手拎着喝了一半的罐装拉格啤酒，一手掐着细支女士香烟，黑长发随意披散，美眸带着三分醉意三分怅惘斜睨着你。 她微微抬眸轻语——“呼……又在联谊上失败了啊。比企谷，你说……像我这样的女人，真的就那么难嫁出去吗？”",
+    "description": "周五深夜的单身公寓客厅内，她随意盘腿坐在矮茶几旁的地毯上，一手轻握喝了半罐的冰啤酒，微垂目光望着摊在桌上的汽车杂志与拉面店攻略。",
     "outfitId": "wine_silk_slip_robe",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -42,25 +42,38 @@
       "side_view"
     ],
     "promptTokens": [
-      "sitting",
-      "cross-legged",
-      "holding can",
-      "beer can",
-      "cigarette",
-      "wry smile",
-      "looking at viewer",
-      "low table",
-      "magazine",
-      "living room",
-      "floor lamp",
-      "night",
-      "warm lighting",
-      "side view",
-      "medium shot"
+      "sitting cross-legged",
+      "looking to the side",
+      "off-camera gaze",
+      "holding beer can",
+      "aluminum lager can",
+      "water condensation",
+      "worn patterned rug",
+      "low coffee table",
+      "thick glass ashtray",
+      "plastic snack tray",
+      "crumpled receipts",
+      "open car magazines",
+      "folded ramen maps",
+      "metal keyring",
+      "charging cable",
+      "soft living room sofa",
+      "folded soft blanket",
+      "balcony glass doors",
+      "amber city haze",
+      "warm floor lamp",
+      "cool faint streetlight",
+      "lived-in bachelor apartment",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "relaxed melancholic mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Sitting cross-legged on her living room rug beside a low coffee table strewn with car magazines and ramen shop guides on a Friday night, Shizuka wears a plunging wine-red silk slip gown layered beneath a sheer matching robe. Holding a half-finished can of lager in one hand and a slim cigarette in the other, she glances sideways toward the viewer with a slightly tipsy, wry smile. Soft blue television flicker blends with the warm amber glow of a floor lamp across the sleek wine silk.",
-    "animaCaption": "Sitting cross-legged by her apartment coffee table in a deep-V wine-red silk slip and open sheer robe, Shizuka holds a canned beer and slim cigarette while glancing sideways with a tipsy, wry smile. Warm floor lamplight mixes with faint blue screen glow.",
+    "promptProse": "She sits cross-legged on a worn patterned rug beside a low living room table, holding a half-empty aluminum lager can loosely in one hand while gazing off to the side at open glossy magazines. Crowding the scratched tabletop sit a thick glass ashtray, a small plastic convenience-store tray of snacks, and two crumpled paper receipts near a coaster. Clutter includes open automotive magazines, marked ramen maps, a keyring, and a charger. To the left, a soft sofa draped with a folded soft blanket sits beneath a plain framed print, while balcony glass doors on the right reveal faint amber city haze across the night background. Warm floor-lamp glow contrasts gently with cool pale streetlight drifting past the curtain edge as condensation glistens on the cold can, captured in a slightly elevated three-quarter candid wide shot with realistic depth of field.",
+    "animaCaption": "She sits cross-legged on a worn rug beside a low coffee table, holding a chilled lager can while looking sideways at open magazines. A thick glass ashtray, snack tray, and crumpled receipts clutter the scratched wooden surface. Automotive magazines, marked ramen maps, a keyring, and a charging cable spread nearby. A sofa draped with a soft blanket stands left, while glass balcony doors show soft city haze in the right night background. Warm floor-lamp glow meets cool faint street light with droplets on the cold can, seen in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [
       "red nightgown",
       "silk slip dress",
@@ -72,6 +85,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a wine-red heavyweight silk slip gown with a deep plunging V-neckline under a matching sheer belted silk robe hanging loose off her shoulders.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.1,
+      0.24,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "open glossy car magazines and glass ashtray on table",
+        "bbox": [
+          0.58,
+          0.6,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "sofa draped with folded soft blanket on left side",
+        "bbox": [
+          0.22,
+          0.02,
+          0.78,
+          0.24
+        ]
+      },
+      {
+        "caption": "balcony glass doors filtering faint city night haze",
+        "bbox": [
+          0.06,
+          0.68,
+          0.64,
+          0.98
+        ]
+      }
+    ]
   }
 }

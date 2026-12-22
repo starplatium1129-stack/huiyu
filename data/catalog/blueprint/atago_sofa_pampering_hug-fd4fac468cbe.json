@@ -1,49 +1,98 @@
 {
   "kind": "blueprint",
   "id": "atago_sofa_pampering_hug",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2157,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "atago_sofa_pampering_hug",
     "characterId": "atago_azur",
     "outfitId": "cozy_domestic_apron",
-    "title": "爱宕 · 客厅沙发的微醺依恋",
+    "title": "爱宕 · 客厅沙发的暖奶微光",
     "category": "私密温存",
-    "description": "暖黄色壁灯照耀的温馨客厅内，爱宕侧坐在绒布长沙发角。围裙系带微松，内衬针织衫勾勒出极其丰满曼妙的轮廓。头顶毛茸茸的黑色犬耳羞怯地伏在发丝间，她双手捧着一杯温牛奶，微红的双颊带着如大姐姐般的极尽温柔与让人心跳加速的包容神采。",
-    "recommendedSize": "832x1216",
-    "location": "cozy private living room couch by lamplight",
-    "action": "侧坐在沙发上双手捧着温牛奶，红着双颊温柔注视",
+    "description": "温暖的落地灯光洒在私人客厅的布艺沙发上，她侧身倚坐着双手轻捧温热的陶瓷奶杯，低眸看着杯口袅袅升起的热气，一旁茶几上放着折叠的针织毛毯与未读完的杂志。",
+    "recommendedSize": "1536x960",
+    "location": "暖黄落地灯映照的温馨私人客厅布艺沙发",
+    "action": "侧坐在沙发上倚靠软垫，双手捧着温热陶瓷奶杯低头注视杯口热气",
     "timeOfDay": "night",
-    "lighting": "warm cozy indoor lamplight casting golden gradients across living room",
-    "camera": "medium_shot",
-    "mood": "温存与治愈",
-    "promptProse": "Relaxing on a plush living room couch, Atago wears a cozy knit top with an apron loosely tied. Her black dog ears droop softly with affection as she holds a warm mug, smiling with deep, pampering tenderness.",
+    "lighting": "温暖橘黄的落地灯从右侧斜照，营造柔焦温馨的夜间室内光影",
+    "camera": "斜侧面微微俯拍广角，茶几器物虚化于前景，景深自然",
+    "mood": "慵懒安心、微醺般柔暖的夜间居所氛围",
+    "promptProse": "She sits sideways tucked into the corner of a deep fabric sofa, cradling a warm ceramic cup of milk with both hands and looking down thoughtfully at the curling steam. A chunky knitted blanket drapes over the cushioned armrest beside a small round oak coffee table holding a folded magazine. Nearby everyday clutter includes a ceramic spoon resting on a napkin, a half-empty plate of butter cookies, and a brass remote tray. On the left a tall bookshelf fades into cozy evening gloom, while to the right an arched floor lamp and a potted monstera plant frame the living room corner. Soft amber lamp light wraps the plush textures in warmth as delicate steam drifts upward in a slightly elevated angled candid wide shot with gentle depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "dog ears",
-      "golden eyes",
-      "apron",
-      "knit top",
-      "cleavage",
-      "collarbone",
-      "sofa",
-      "living room",
-      "mug",
-      "warm lighting",
-      "blush",
-      "gentle smile",
-      "looking at viewer",
-      "medium shot"
+      "sitting on sofa",
+      "leaning on cushions",
+      "looking down",
+      "gazing aside",
+      "fabric sofa",
+      "ceramic cup",
+      "warm milk",
+      "rising steam",
+      "knitted blanket",
+      "oak coffee table",
+      "folded magazine",
+      "butter cookies plate",
+      "ceramic spoon",
+      "brass tray",
+      "arched floor lamp",
+      "tall bookshelf",
+      "potted monstera",
+      "cozy living room",
+      "amber lighting",
+      "warm evening glow",
+      "soft shadows",
+      "plush texture",
+      "natural wood",
+      "intimate mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "night",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Atago resting on a sofa in an apron with gentle dog ears and an affectionate blush.",
+    "animaCaption": "She sits sideways against the cushions of a plush fabric sofa, holding a warm ceramic cup with both hands while gazing down into the rising steam. A knitted blanket drapes over the armrest beside a round oak coffee table and a folded magazine. Everyday details include a small plate of butter cookies, a napkin with a spoon, and a brass tray. A tall bookshelf sits in shadow on the left, while an arched floor lamp and potted plant brighten the right. Warm amber glow meets soft evening shadows as steam rises in a slightly elevated candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.14,
+      0.25,
+      0.89,
+      0.61
+    ],
+    "mossObjects": [
+      {
+        "caption": "arched floor lamp casting warm glow",
+        "bbox": [
+          0.06,
+          0.72,
+          0.76,
+          0.96
+        ]
+      },
+      {
+        "caption": "round oak coffee table with cookie plate",
+        "bbox": [
+          0.64,
+          0.04,
+          0.94,
+          0.34
+        ]
+      },
+      {
+        "caption": "potted monstera plant in ceramic planter",
+        "bbox": [
+          0.42,
+          0.78,
+          0.88,
+          0.98
+        ]
+      }
+    ]
   }
 }

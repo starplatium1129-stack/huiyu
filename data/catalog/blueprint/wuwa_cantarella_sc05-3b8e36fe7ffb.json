@@ -1,58 +1,63 @@
 {
   "kind": "blueprint",
   "id": "wuwa_cantarella_sc05",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3405,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "坐于丝绒棋桌前指尖轻移国际象棋棋子，玩味微笑",
+    "action": "坐于烛光丝绒棋桌前，指尖轻移国际象棋棋子，低头玩味微笑",
     "adult": false,
-    "animaCaption": "Seated at an inlaid chessboard in a velvet-draped evening salon, she advances a chess piece with one ringed finger and meets the viewer's eyes with a confident, teasing smirk.",
-    "camera": "中景，平视，前景棋盘与红酒杯",
+    "animaCaption": "She sits gracefully in a deep velvet armchair before an inlaid marble chessboard, moving a dark obsidian chess piece with her fingertips while smiling downward playfully. A crystal wine coupe, a slender brass hourglass, and two captured ivory pieces wait near the board edge. A cream tally card, a silver pen, and tiny wax droplets rest along the dark frame. A glowing brass candelabra illuminates gilded oil paintings on the left, while burgundy drapery and dim salon seating recede to the right. Warm candlelit contrast highlights gleaming marble reflections in a slightly elevated diagonal wide view.",
+    "camera": "slightly elevated diagonal three-quarter wide shot, rich salon depth of field",
     "category": "索拉里斯日常",
     "characterId": "cantarella_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "帷幔低垂的私密沙龙棋桌旁，坎特蕾拉身着紫晶织锦束胸与雪纺长裙，指尖轻推一枚黑曜石国际象棋棋子，眼神玩味。",
+    "description": "夜晚的拉古那私密沙龙棋室光线低沉华丽，烛火映照着大理石棋盘的黑白光泽。她坐于丝绒棋桌前轻抬指尖移动象棋棋子，低头露出一抹玩味浅笑。",
     "id": "wuwa_cantarella_sc05",
-    "lighting": "水晶台灯暖光与紫罗兰丝绒阴影",
+    "lighting": "dramatic golden candelabra lighting contrasting against deep burgundy velvet shadows",
     "location": "拉古那暗夜私密沙龙棋室",
     "mature": false,
-    "mood": "智珠在握",
+    "mood": "calculating, playful, gilded night",
     "negativeTokens": [
       "outdoor"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "midnight_salon_bustier_skirt",
-    "promptProse": "Across an ornate chessboard in a candlelit parlor, Cantarella wears an amethyst brocade bustier and flowing chiffon skirt, poised to make her next move with an enigmatic smile.",
+    "promptProse": "She sits comfortably in a high-backed velvet armchair beside an inlaid marble chess table, poised with fingertips moving a polished obsidian queen across the board while gazing down with a knowing smile. Around the sculpted pieces rest a crystal coupe glass filled with pale wine, a tarnished brass hourglass ticking quietly, and two captured ivory knights set aside. Subtle salon clutter fills the dark wood rim, including a folded cream score card, a small silver fountain pen, and stray golden wax beads. On the left, a multi-arm brass candelabra bathes framed oil paintings in trembling amber light, while the right reveals draped crimson tapestries and shadowed salon sofas fading into gloom. Dramatic golden rim lighting catches the polished marble chess squares and rising wine sparkle from a slightly elevated diagonal three-quarter wide shot.",
     "promptTokens": [
-      "very long hair",
-      "wavy hair",
-      "mole under eye",
-      "large breasts",
-      "bustier",
-      "purple top",
-      "cleavage",
-      "chiffon skirt",
-      "long skirt",
-      "ring",
-      "sitting",
-      "chess",
-      "chessboard",
+      "sitting in armchair",
+      "playing chess",
       "moving chess piece",
-      "smirk",
-      "looking at viewer",
-      "luxury salon",
-      "velvet curtains",
-      "warm lamp light",
-      "night",
-      "medium shot"
+      "looking down",
+      "playful smile",
+      "inlaid marble chessboard",
+      "obsidian chess pieces",
+      "ivory chess pieces",
+      "velvet armchair",
+      "crystal wine coupe",
+      "brass hourglass",
+      "cream score card",
+      "silver fountain pen",
+      "brass candelabra",
+      "framed oil paintings",
+      "burgundy velvet drapery",
+      "dark salon sofas",
+      "wax droplets",
+      "golden candlelight",
+      "deep burgundy shadows",
+      "marble reflections",
+      "gothic salon atmosphere",
+      "slightly elevated angle",
+      "diagonal wide shot",
+      "three-quarter view",
+      "shallow depth of field"
     ],
-    "recommendedSize": "1344x768",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",
@@ -67,6 +72,41 @@
       "medium shot"
     ],
     "timeOfDay": "夜晚",
-    "title": "坎特蕾拉 · 暗夜艺术沙龙高脚酒杯对弈"
+    "title": "坎特蕾拉 · 暗夜艺术沙龙对弈",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "an inlaid marble chessboard with carved obsidian and ivory chess pieces",
+        "bbox": [
+          0.56,
+          0.36,
+          0.78,
+          0.64
+        ]
+      },
+      {
+        "caption": "a glowing multi-arm brass candelabra lighting gilded salon oil paintings",
+        "bbox": [
+          0.08,
+          0.04,
+          0.6,
+          0.24
+        ]
+      },
+      {
+        "caption": "a crystal wine coupe glass and slender brass hourglass beside captured pieces",
+        "bbox": [
+          0.54,
+          0.68,
+          0.78,
+          0.86
+        ]
+      }
+    ]
   }
 }

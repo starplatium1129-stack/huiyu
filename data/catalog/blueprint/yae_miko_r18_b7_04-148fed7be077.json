@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_r18_b7_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 41,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "yae_miko_r18_b7_04",
-    "title": "八重神子 · 宫司寝室榻榻米上的千岁狐影",
+    "title": "八重神子 · 宫司寝室红绸榻畔的深夜阅读",
     "category": "成人",
     "characterId": "yae_miko",
-    "description": "深夜鸣神大社宫司私寝内，褪去了白日的威仪与戏谑。八重神子身着素雅轻柔的红白巫女寝衣，侧卧在铺着红绸被褥的榻榻米上。蓬松柔软的粉白狐尾轻拢在身旁，她一手轻抚着长长的粉发，另一手自然舒展，清冷月光透过障子门洒落在她白皙的脖颈与锁骨上。紫眸中敛去了所有伪装，只剩下跨越漫长岁月的缱绻深情。",
+    "description": "深夜的大社私寝安详而暖意融融，紫檀木屏风上绘着金色祥云，行灯透出温柔光晕，茶具与书卷错落摆放。",
     "location": "鸣神大社大宫司私寝·深夜",
-    "action": "侧卧于榻榻米红绸被褥，狐尾轻拢身侧，长发散落，眼神深情专注注视观众",
+    "action": "侧卧在铺着绯红锦被的榻榻米上，一手轻支头侧，另一手翻阅摊开在矮案上的古雅轻小说卷册",
     "timeOfDay": "night",
-    "lighting": "障子纸门透入的清冷月光与床头香炉微芒",
-    "camera": "from front, facing viewer, intimate cowboy shot, eye level",
-    "mood": "洗尽千年轻浮后的真情流露与长情守护",
+    "lighting": "低矮和纸行灯发出浓郁暖黄光辉，柔和照亮红绸织物与古纸书页",
+    "camera": "微俯拍斜角广角构图，透过微开的纸门呈现私密而典雅的纵深",
+    "mood": "惬意、幽雅、带着书卷气与淡淡戏谑",
     "sceneTags": [
       "miko_chamber",
       "tatami",
@@ -27,36 +27,42 @@
       "moonlight",
       "facing_viewer"
     ],
-    "promptProse": "Yae Miko reclines across the crimson silk tatami facing the viewer in a loose white miko sleeping robe that drapes open to reveal her delicate collarbone, deep cleavage, and slender bare legs; her fluffy pink fox tails curl gracefully around her as she casts an intoxicating, teasing gaze.",
+    "promptProse": "She reclines sideways atop a layered crimson silk futon spread over pale tatami mats, propping her head on one hand while looking down at an open illustrated book resting beside her fingertips. On a low lacquered reading table sit a glazed ceramic teapot, a miniature brass oil lamp inside a wooden floor lantern, and a neat stack of slim paperbound manuscripts tied with twine. A stray wooden bookmark, a few scattered dried cherry blossoms on the dark wood, and a soft blanket near her feet adds cozy charm. A gold-leaf folding screen rests left, lattice doors show a moonlit garden right, and cedar beams stretch behind. Warm golden floor-lamp glow contrasts with cool silver moonlight creeping along the veranda as faint dust sparkles quietly, framed from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking at viewer",
-      "eye contact",
-      "fox ears",
-      "fluffy fox tails",
-      "white miko sleeping robe",
-      "loose robe",
-      "open robe",
-      "plunging neckline",
-      "cleavage",
-      "bare shoulders",
-      "delicate collarbone",
-      "bare legs",
-      "reclining on red silk tatami",
-      "propped on elbow",
-      "fox tail curled around waist",
-      "teasing smile",
-      "golden paper screen",
-      "candlelight",
-      "medium shot"
+      "reclining on futon",
+      "propping head",
+      "looking down",
+      "off-camera gaze",
+      "crimson silk futon",
+      "tatami mats",
+      "open illustrated book",
+      "lacquered table",
+      "ceramic teapot",
+      "wooden floor lantern",
+      "stacked manuscripts",
+      "wooden bookmark",
+      "dried cherry blossoms",
+      "soft blanket",
+      "gold-leaf folding screen",
+      "lattice doors",
+      "moonlit garden",
+      "cedar ceiling beams",
+      "warm lantern glow",
+      "cool silver moonlight",
+      "veranda edge",
+      "dust motes",
+      "traditional Japanese bedroom",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cozy elegance"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -67,6 +73,41 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Reclining on crimson tatami facing the viewer, her open miko sleeping robe reveals her delicate collarbone, cleavage, and slender bare legs."
+    "animaCaption": "She reclines on a crimson silk futon over tatami mats, propping her head while looking down at an open illustrated book. A low lacquered table holds a ceramic teapot, a wooden paper floor lantern, and stacked paperbound manuscripts. A wooden bookmark, dried cherry blossoms, and a soft blanket folded near her feet add cozy detail. A gold-leaf folding screen rests left, lattice doors show a moonlit garden right, and cedar beams cross the background. Warm golden lantern glow meets cool silver moonlight along the veranda in a slightly elevated wide shot.",
+    "mossCharacterBox": [
+      0.15,
+      0.25,
+      0.85,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "lacquered low table with teapot and manuscripts",
+        "bbox": [
+          0.54,
+          0.66,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "wooden paper floor lantern glowing warm amber",
+        "bbox": [
+          0.28,
+          0.72,
+          0.62,
+          0.88
+        ]
+      },
+      {
+        "caption": "gold-leaf painted folding screen",
+        "bbox": [
+          0.04,
+          0.02,
+          0.72,
+          0.24
+        ]
+      }
+    ]
   }
 }

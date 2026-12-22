@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3178,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T11:55:13.650183+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "tohsaka_rin_lingerie_whisper",
     "characterId": "tohsaka_rin",
-    "title": "远坂凛 · 宝石红韵与过膝袜防线",
+    "title": "远坂凛 · 壁炉火光与宝石书桌",
     "category": "私密内衣",
-    "action": "坐在欧式单人扶手椅上，一条腿交叠翘起，单手扯了扯过膝黑丝袜的蕾丝上边缘，双马尾随着转头轻摆，泛红的脸颊配上倔强傲娇的眼神，让人移不开目光。",
-    "location": "远坂邸古典魔术起居室，壁炉火光照亮了书桌上的各色未切割宝石",
+    "action": "坐在古典扶手椅中，双腿自然交叠，指尖轻托一颗切面红宝石，视线偏往右侧跳跃的壁炉火光",
+    "location": "古典欧式洋馆起居书房，石砌壁炉、深色书桌与木质书架",
     "timeOfDay": "午夜魔力修习告一段落",
-    "lighting": "壁炉炭火跳跃的暖红光泽正面映照，将绯红色的真丝睡衣与瓷白肌肤镀上诱人红润",
-    "camera": "from below, medium shot",
-    "mood": "经典傲娇大小姐的绝对主场，元气、自信、高傲中满溢着少女羞涩",
+    "lighting": "温暖橘红壁炉火光自侧方照亮房间，与窗外深蓝夜空形成古典油画般对比",
+    "camera": "略高角度四分之三广角构图，自然浅景深",
+    "mood": "典雅、沉静、微暖、专注",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@reDrop",
-    "description": "远坂邸古典魔术起居室，壁炉火光照亮了书桌上的各色未切割宝石。坐在欧式单人扶手椅上，一条腿交叠翘起，单手扯了扯过膝黑丝袜的蕾丝上边缘，双马尾随着转头轻摆，泛红的脸颊配上倔强傲娇的眼神，让人移不开目光。 她微微抬眸轻语——“看、看什么看！就算是在自己家里，我也随时保持着万全的魔术礼仪！还有……不准一直盯着我的腿看，笨蛋！”",
+    "description": "午夜魔术修习告一段落，她坐在欧式古典扶手椅上，侧眸望向壁炉跳跃的火焰与桌案上的未切割宝石。",
     "outfitId": "scarlet_eyelash_lace_set",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -46,23 +46,34 @@
     ],
     "promptTokens": [
       "sitting",
-      "armchair",
+      "wingback armchair",
       "crossed legs",
-      "blush",
-      "pout",
-      "looking at viewer",
-      "parlor",
-      "fireplace",
-      "firelight",
-      "gemstones",
-      "desk",
-      "warm lighting",
-      "from below",
-      "medium shot"
+      "looking to the side",
+      "red gemstone",
+      "classical study",
+      "mahogany table",
+      "open grimoire",
+      "brass candlestick",
+      "velvet tray",
+      "uncut gems",
+      "porcelain teacup",
+      "parchment scrolls",
+      "magnifying glass",
+      "antique bookshelves",
+      "stone fireplace",
+      "marble mantel",
+      "crackling embers",
+      "warm firelight",
+      "cool blue shadows",
+      "polished wood",
+      "cinematic lighting",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Viewed from a slightly low angle inside the firelit Victorian parlor beside a study desk strewn with uncut gemstones, Rin sits with legs crossed and glares over with a blushing, defiant pout as she adjusts her stocking.",
-    "animaCaption": "Seated in an antique mahogany armchair beside the crackling Tohsaka parlor fireplace with uncut gems glinting on the desk, she crosses her legs and tugs the lace top of her black thigh-highs with a flustered tsundere pout wearing a deep crimson silk and black lace bralette set.",
+    "promptProse": "She sits angled in a carved European wingback armchair with her legs crossed comfortably, looking to the side toward a glowing stone hearth while turning a small faceted red gemstone in her fingertips. A dark mahogany side table holds an open leather-bound grimoire, a brass candlestick, and a velvet tray filled with uncut colored stones. A ceramic teacup on a gilt saucer, several rolled parchment scrolls tied with twine, and a silver magnifying glass clutter the tabletop corner. Floor-to-ceiling bookshelves packed with antique volumes line the left wall, while a crackling fireplace with a carved marble mantel anchors the right background. Warm orange hearth light ripples across polished wood against cool deep blue shadows as embers drift upward in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "She sits angled in a carved wingback armchair with crossed legs, looking aside at a hearth while holding a red gemstone. A mahogany side table holds an open leather grimoire, a brass candlestick, and a velvet tray of uncut stones. A gilt teacup, rolled parchment scrolls, and a silver magnifying glass clutter the table corner. Tall antique bookshelves line the left wall, while a crackling marble fireplace dominates the right background. Warm firelight contrasts with cool blue night shadows as embers rise in a slightly elevated three-quarter view, candid wide shot.",
     "nsfwTokens": [
       "red lingerie",
       "red bra",
@@ -73,6 +84,41 @@
       "zettai ryouiki"
     ],
     "nsfwProse": "She wears a heavy crimson silk bralette trimmed in black eyelash lace, matching low-rise briefs, and lace-topped black over-knee thigh-high stockings.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.23,
+      0.87,
+      0.71
+    ],
+    "mossObjects": [
+      {
+        "caption": "Mahogany side table with open grimoire and gemstone tray",
+        "bbox": [
+          0.54,
+          0.04,
+          0.88,
+          0.24
+        ]
+      },
+      {
+        "caption": "Crackling stone fireplace with carved marble mantel",
+        "bbox": [
+          0.18,
+          0.74,
+          0.86,
+          0.97
+        ]
+      },
+      {
+        "caption": "Tall wooden bookshelves filled with leather volumes",
+        "bbox": [
+          0.04,
+          0.02,
+          0.5,
+          0.22
+        ]
+      }
+    ]
   }
 }

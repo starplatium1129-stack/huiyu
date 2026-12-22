@@ -1,42 +1,93 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_fold_towels",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2425,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "rena_liechtenauer_fold_towels",
     "characterId": "rena_liechtenauer",
     "outfitId": "inn_apron",
-    "title": "蕾娜·莉希特娜瓦 · 刚晒好的毛巾",
+    "title": "蕾娜·莉希特娜瓦 · 阳光晒暖的亚麻巾",
     "category": "旅馆工作",
-    "description": "庭院里的毛巾已经晒干。蕾娜把它们一条条叠整齐，发现最上面那条边角又歪了，便重新折了一次。",
-    "location": "inn veranda",
-    "action": "把它们一条条叠整齐，发现最上面那条边角又歪了，便重新折了一次",
+    "description": "午后温暖的旅馆木质外廊上，阳光铺满光滑木地板，她跪坐在编织坐垫旁，低头认真地将晒暖的亚麻方巾一遍遍折齐边角。",
+    "location": "日式温泉旅馆阳光木质外廊，推拉纸门外是庭院石灯笼与绿意",
+    "action": "跪坐在外廊软垫上，双手轻抚刚晒好的折叠亚麻布巾，垂眸仔细对齐微微歪斜的边角",
     "timeOfDay": "afternoon",
-    "lighting": "sunlight",
-    "camera": "medium shot",
-    "mood": "专心",
-    "promptProse": "On the sunlit wooden engawa veranda of a traditional hot-spring ryokan, Lena carefully folds crisp, sun-dried white cotton towels into a neat, fragrant stack. A manicured Japanese zen garden with raked gravel and bamboo water fountains spreads out before her, bathed in warm, gentle afternoon sunlight.",
+    "lighting": "午后澄暖阳光斜照木质廊檐，在叠放的亚麻纤维上洒下柔和亮影",
+    "camera": "沿外廊斜向拉开的略高广角，保留庭院绿植与干净木地板透视",
+    "mood": "踏实、认真、充满午后阳光香气",
+    "promptProse": "She kneels neatly on a woven straw cushion along the sunlit wooden inn veranda, looking down closely as she carefully aligns the folded corners of a freshly warmed stack of cream linen cloths. Beside her knees rest a wide shallow bamboo laundry basket, a small wooden clothespin jar, and a ceramic teacup resting on a dark coaster. Authentic afternoon touches complete the hallway: sunlit dust specks drifting slowly across polished cypress boards, slight crease lines across stacked folded textiles, and a pair of small wooden garden clogs parked along the garden stone below. On the left, translucent shoji sliding doors filter warm interior shadows, while the right opens directly onto raked gravel, mossy stepping stones, and swaying maple branches. Crisp afternoon sunlight highlights woven cloth texture and glossy warm timber, captured in a slightly elevated three-quarter wide shot with soft depth of field.",
     "promptTokens": [
-      "standing",
-      "traditional ryokan engawa",
-      "folding clean white towels",
-      "neat linen stack",
-      "manicured zen garden",
-      "raked gravel",
-      "bamboo fountain",
+      "kneeling",
+      "looking down",
+      "off-camera gaze",
+      "folding linen cloth",
+      "stacked linen cloths",
+      "bamboo laundry basket",
+      "straw sitting cushion",
+      "wooden clothespin jar",
+      "ceramic teacup",
+      "dark coaster",
+      "polished cypress boards",
+      "sunlit dust specks",
+      "shoji sliding doors",
+      "raked garden gravel",
+      "mossy stepping stones",
+      "swaying maple branches",
+      "wooden inn veranda",
       "warm afternoon sunlight",
-      "gentle focused expression",
-      "medium shot"
+      "woven fabric texture",
+      "calm traditional inn",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "peaceful chore mood"
     ],
-    "animaCaption": "On the wooden ryokan veranda overlooking a raked-gravel zen garden, she aligns the corners of crisp sun-dried white towels onto a neat stack with quiet care. Warm afternoon sunlight brightens the linen and bamboo fountain outside.",
+    "animaCaption": "She kneels on a straw cushion along the sunlit inn veranda, looking down while carefully aligning folded corners of warm cream linen cloths. A wide bamboo basket, wooden clothespin jar, and ceramic teacup sit nearby. Drifting dust specks, creased fabric folds, and garden clogs on the step ground the scene. Translucent shoji doors anchor the left while raked gravel and maple branches stretch right. Warm afternoon sunlight enriches cloth texture in a slightly elevated three-quarter wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "bamboo basket filled with neatly folded cream linen cloths",
+        "bbox": [
+          0.58,
+          0.56,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "translucent shoji sliding doors lining veranda",
+        "bbox": [
+          0.1,
+          0.03,
+          0.78,
+          0.24
+        ]
+      },
+      {
+        "caption": "raked gravel garden with swaying maple branches",
+        "bbox": [
+          0.12,
+          0.62,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

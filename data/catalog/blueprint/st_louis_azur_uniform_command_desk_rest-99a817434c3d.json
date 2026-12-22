@@ -1,50 +1,98 @@
 {
   "kind": "blueprint",
   "id": "st_louis_azur_uniform_command_desk_rest",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2722,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "st_louis_azur_uniform_command_desk_rest",
     "characterId": "st_louis_azur",
     "outfitId": "eagle_union_uniform",
-    "title": "圣路易斯 · 白鹰指挥室的制服小憩",
+    "title": "圣路易斯 · 白鹰指挥室的午后小憩",
     "category": "职场日常",
-    "description": "白鹰舰队指挥室内，窗外阳光明亮。圣路易斯身穿合身修剪的白鹰海军制服短裙，解开制服外套领口，端坐在宽大办公桌边。冰蓝长发随性垂在肩前，单手托着下巴，紫色美眸中含着宠溺与理解的笑意，注视着伏案工作的指挥官，尽显完美秘书兼贴心恋人的无穷魅力。",
-    "action": "解开制服领口端坐办公桌边，指尖轻按眉心，冰蓝长发垂在胸前",
-    "recommendedSize": "832x1216",
+    "description": "午后斜阳洒进宽敞的海军指挥室，落地窗外港口水面波光粼粼。她端坐在厚重实木办公桌边沿短暂休息，指尖轻按眉心，侧首望向远处的港湾与吊机。",
+    "action": "端坐于指挥室办公桌边沿，指尖轻按眉心侧望落地窗外海港",
+    "recommendedSize": "1536x960",
     "location": "grand maritime command office with floor-to-ceiling windows overlooking naval harbor",
     "timeOfDay": "afternoon",
-    "lighting": "bright clear daylight streaming through harbor-facing office windows",
-    "camera": "cowboy_shot",
-    "mood": "干练温柔",
-    "promptProse": "Perched on the edge of a naval command desk in her crisp white Eagle Union uniform, St. Louis relaxes with an open collar. Sunlight floods the harbor outside as she gazes forward with supportive, radiant affection.",
+    "lighting": "warm late afternoon sunlight pouring through tall glass panes against cool shadowed wood paneling",
+    "camera": "slightly elevated three-quarter view, candid wide shot, shallow depth of field",
+    "mood": "calm, unhurried, reflective",
+    "promptProse": "She sits perched along the edge of a heavy mahogany command desk, gently pressing her fingertips to her temple while gazing sideways toward the sunlit harbor beyond the glass. A brass-rimmed nautical chart, an open leather ledger, and a porcelain espresso cup rest directly beside her on the polished surface. Everyday desk clutter includes scattered paperclips, a capped fountain pen, a pair of folded reading glasses, and a stack of stamped dispatch folders near a brass lamp. To the left, tall wooden bookshelves hold bound maritime logs; to the right, floor-to-ceiling windows frame distant harbor cranes, piers, and shimmering blue water. Warm golden afternoon shafts contrast with cool shaded paneling as faint dust motes drift across a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "purple eyes",
-      "military uniform",
-      "open jacket",
-      "necktie",
-      "collarbone",
-      "cleavage",
-      "sitting on desk",
-      "office",
-      "window",
-      "harbor",
-      "sunlight",
-      "radiant smile",
-      "looking at viewer",
-      "cowboy shot"
+      "sitting on desk edge",
+      "hand on temple",
+      "looking sideways",
+      "off-camera gaze",
+      "mahogany desk",
+      "maritime command office",
+      "floor-to-ceiling windows",
+      "naval harbor view",
+      "nautical chart",
+      "leather ledger",
+      "espresso cup",
+      "brass desk lamp",
+      "fountain pen",
+      "reading glasses",
+      "dispatch folders",
+      "paperclips",
+      "wooden bookshelves",
+      "harbor cranes",
+      "shimmering water",
+      "golden afternoon sunlight",
+      "dust motes",
+      "wood paneling",
+      "warm cool contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "polished wood grain",
+      "calm atmosphere"
     ],
     "negativeTokens": [],
-    "animaCaption": "St. Louis sitting on a naval office desk in her uniform with an open collar, smiling radiantly.",
+    "animaCaption": "She sits on the edge of a mahogany command desk, fingers resting lightly against her temple as she gazes sideways out toward the naval harbor. A brass-rimmed chart, an open ledger, and a white espresso cup sit nearby. Small paperclips, a fountain pen, folded glasses, and stamped folders clutter the desk corner. Tall bookshelves stand on the left, while panoramic glass windows on the right reveal cranes and sparkling sea water. Warm afternoon sunlight cuts through cool interior shadows, catching floating dust motes in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.9,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "mahogany desk corner with nautical chart, ledger, and espresso cup",
+        "bbox": [
+          0.56,
+          0.03,
+          0.96,
+          0.3
+        ]
+      },
+      {
+        "caption": "tall wooden bookshelves lined with maritime logbooks",
+        "bbox": [
+          0.05,
+          0,
+          0.54,
+          0.23
+        ]
+      },
+      {
+        "caption": "floor-to-ceiling windows overlooking harbor cranes and water",
+        "bbox": [
+          0.04,
+          0.6,
+          0.74,
+          0.99
+        ]
+      }
+    ]
   }
 }

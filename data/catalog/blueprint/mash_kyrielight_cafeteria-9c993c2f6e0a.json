@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_cafeteria",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 204,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:42:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "negativeTokens": [
       "jacket worn"
@@ -13,13 +13,13 @@
     "title": "玛修 · 食堂午餐",
     "category": "温馨日常",
     "characterId": "mash_kyrielight",
-    "description": "迦勒底食堂的午间，玛修端着盛满的餐盘找到座位，灰色外套搭在椅背，她认真地把蔬菜和肉排分开摆好，粉发刘海下的紫瞳亮晶晶——「前辈，今天食堂的炖菜很好吃哦。」",
-    "location": "迦勒底食堂",
-    "action": "坐好后将灰外套搭在椅背，一手扶餐盘，另一手把肉排与蔬菜分开摆好",
+    "description": "明亮整洁的迦勒底食堂内，微凉的日光灯带与窗外雪山柔光交织。她坐在光滑的白色餐桌前，一手轻扶餐盘边缘，低头认真地将银色餐具摆得整整齐齐。",
+    "location": "Chaldea sci-fi research facility cafeteria",
+    "action": "坐在迦勒底食堂餐桌前，一手扶着餐盘，另一手低头整齐摆好银色餐具与水杯。",
     "timeOfDay": "白天",
-    "lighting": "食堂日光",
-    "camera": "friendly eye-level medium shot across sunlit cafeteria dining table",
-    "mood": "日常温馨",
+    "lighting": "clean cool diffuse daylight through wide reinforced viewing windows blended with crisp white recessed ceiling panels",
+    "camera": "slightly elevated three-quarter wide shot across the neighboring table edge, tidy depth of field，宽画幅",
+    "mood": "calm, orderly, quietly heartwarming routine",
     "sceneTags": [
       "chaldea_cafeteria",
       "sitting",
@@ -34,31 +34,77 @@
       "midday_light",
       "medium_shot"
     ],
-    "promptProse": "Framed in a warm eye-level medium shot across a sunlit Chaldea cafeteria table, Mash sits with her grey jacket draped over the chair back, steadying her lunch tray with one hand while neatly arranging the cutlet and vegetables with a fork and smiling brightly toward the viewer. Crisp midday window light fills the clean dining hall.",
+    "promptProse": "She sits upright on a molded white chair at a sleek composite table, steadying a brushed metallic tray with one hand while aligning a steel fork beside her bowl and looking down attentively. Arranged neatly on the tray are a steaming ceramic bowl of golden curry rice, a crisp garden salad dish, and a clear tumbler of chilled water. Everyday base details soften the futuristic space, including a folded white napkin under the spoon, a crooked salt packet, and subtle condensation rings beside the cup. To the left wide reinforced windows overlook snowy mountain peaks, to the right polished metallic serving counters display digital screens, and empty dining tables stretch into the luminous background. Crisp cool daylight crosses clean tabletops against warm rising steam in a slightly elevated candid wide shot.",
     "promptTokens": [
-      "cafeteria",
-      "dining table",
-      "sitting",
-      "lunch tray",
-      "holding fork",
-      "meat cutlet",
-      "vegetables",
-      "stew bowl",
-      "jacket on chair",
-      "looking at viewer",
-      "warm bright smile",
-      "glasses",
-      "broad windows",
-      "bright midday sunlight",
-      "medium shot",
-      "eye level",
-      "depth of field"
+      "sitting at cafeteria table",
+      "arranging cutlery",
+      "looking down",
+      "off-camera gaze",
+      "metallic lunch tray",
+      "curry rice bowl",
+      "garden salad",
+      "steel cutlery",
+      "water tumbler",
+      "folded paper napkin",
+      "condiment packet",
+      "white composite table",
+      "molded white chair",
+      "reinforced windows",
+      "snowy mountain peaks",
+      "serving counter",
+      "digital menu screen",
+      "recessed ceiling lights",
+      "clean sci-fi interior",
+      "rising steam",
+      "cool daylight",
+      "soft warm food glow",
+      "brushed metal texture",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "neat composition"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "chaldea_cafeteria_jacket_off",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In a warm eye-level medium shot at the cafeteria table, she sits with her jacket draped on the chair, steadying her lunch tray and holding a fork with a bright smile in midday sunlight."
+    "animaCaption": "She sits upright at a sleek white cafeteria table, steadying a metallic lunch tray with one hand while neatly aligning steel cutlery beside her bowl and looking down attentively. The tray holds a steaming bowl of curry rice, a crisp salad dish, and a glass of chilled water. A folded paper napkin, a small condiment packet, and faint cup condensation keep the meal grounded. Reinforced windows reveal snowy mountain peaks on the left, metallic serving counters line the right, and rows of tidy tables fade behind. Cool clean daylight contrasts subtly with warm rising steam in a slightly elevated wide shot.",
+    "mossCharacterBox": [
+      0.15,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "metallic cafeteria tray holding curry rice, salad, and water",
+        "bbox": [
+          0.58,
+          0.34,
+          0.92,
+          0.78
+        ]
+      },
+      {
+        "caption": "wide reinforced viewing window overlooking bright snowy mountains",
+        "bbox": [
+          0.04,
+          0.02,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "brushed metallic serving counter with glowing digital menu board",
+        "bbox": [
+          0.12,
+          0.74,
+          0.68,
+          0.98
+        ]
+      }
+    ]
   }
 }

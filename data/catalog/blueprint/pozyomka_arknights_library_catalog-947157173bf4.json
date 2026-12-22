@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "pozyomka_arknights_library_catalog",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2931,
   "createdAt": "2026-11-04T04:26:05.975831300+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "pozyomka_arknights_library_catalog",
     "characterId": "pozyomka_arknights",
     "outfitId": "library_tweed",
-    "title": "鸿雪 · 书架上的目录",
+    "title": "鸿雪 · 书架上的分类目录",
     "category": "泰拉日常",
-    "description": "她沿目录找到地方志一栏，却在书架前又多看了一会儿。一本关于城市日常的薄册子最终被她抽了出来。",
-    "location": "图书馆",
-    "action": "查看书架旁的分类目录",
+    "description": "白日安静的图书馆内，高耸胡桃木书架间光影斜落，她坐在靠窗矮梯的第二阶上，低头细读摊开的分类索引册，指尖轻滑纸页。",
+    "location": "高挑安静的古典图书馆，胡桃木书架、滚轮矮梯与阳光长窗",
+    "action": "侧坐在木质书梯阶面上，膝上摊开分类目录册，低垂眼眸仔细核对书脊编号",
     "timeOfDay": "白日",
-    "lighting": "图书馆柔光",
-    "camera": "中景，书架向后延伸",
-    "mood": "好奇",
+    "lighting": "高窗斜射的柔和白日自然光，在书脊与木梯上切出明暗条纹",
+    "camera": "沿书架纵深斜拍的略高广角画面，凸显书海秩序与静谧感",
+    "mood": "专注、宁静、沉醉书香",
     "sceneTags": [
       "standing",
       "holding book",
@@ -26,28 +26,80 @@
       "soft light",
       "medium shot"
     ],
-    "promptProse": "Gliding gracefully along the polished floor of an opulent private library, Pozyomka slides open a slender brass-handled wooden drawer in an expansive card catalog cabinet, selecting a reference card with poised fingers. Towering floor-to-ceiling bookshelves lined with leather-bound Durin fairy tales and golden window light frame her aristocratic, literary demeanor.",
-    "animaCaption": "Standing before a tall wooden card catalog cabinet, she pulls open a brass-handled drawer and lifts a reference card between poised fingertips. Golden afternoon window light slants across towering leather-bound shelves behind her.",
+    "promptProse": "She perches carefully on the lower step of a rolling wooden library ladder beside tall walnut bookcases, looking down at an open catalog binder balanced across her knees while tracing an entry with one fingertip. Stacked hardcovers, brass shelf label plaques, and a wicker basket of reshelving slips sit along the shelf ledge right beside her. A worn pencil stub, a pair of metal bookends, and a small glass paperweight rest on the nearest rolling book cart. Tall floor-to-ceiling shelves packed with leather spines line the left corridor, while the right opens toward a sunlit reading alcove with arched glass windows and dust drifting upward. Clean afternoon daylight slices diagonally across dark wood grains and gilded lettering, captured in a slightly elevated three-quarter wide shot with layered depth of field.",
+    "animaCaption": "She sits on the lower step of a rolling wooden ladder by tall bookcases, looking down at an open catalog binder on her knees. Stacked hardcovers, brass shelf plaques, and a basket of slips occupy the nearby ledge. A worn pencil, bookends, and glass paperweight sit on the rolling cart. Leather-bound spines line the left corridor while an arched sunlit reading window glows on the right. Slanted daylight cuts across drifting dust in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "library card catalog",
-      "brass drawer handles",
-      "holding reference card",
-      "floor-to-ceiling bookshelves",
-      "leather-bound volumes",
-      "golden afternoon light",
-      "aristocratic literary demeanor",
-      "fluffy wolf tail",
-      "scholarly elegance",
-      "medium shot"
+      "sitting on ladder",
+      "looking down",
+      "off-camera gaze",
+      "reading catalog",
+      "rolling wooden ladder",
+      "walnut bookshelves",
+      "catalog binder",
+      "stacked hardcovers",
+      "brass label plaques",
+      "wicker basket",
+      "reshelving slips",
+      "rolling book cart",
+      "worn pencil",
+      "metal bookends",
+      "glass paperweight",
+      "leather book spines",
+      "arched glass windows",
+      "reading alcove",
+      "slanted daylight",
+      "floating dust motes",
+      "wood grain texture",
+      "warm dark wood",
+      "quiet library atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "classical interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "rolling book cart holding stacked books and paperweight",
+        "bbox": [
+          0.58,
+          0.62,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "arched sunlit reading window in background",
+        "bbox": [
+          0.1,
+          0.66,
+          0.56,
+          0.94
+        ]
+      },
+      {
+        "caption": "tall walnut bookcase with brass label plaques",
+        "bbox": [
+          0.1,
+          0.03,
+          0.86,
+          0.28
+        ]
+      }
+    ]
   }
 }

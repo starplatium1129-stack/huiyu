@@ -1,47 +1,59 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_classroom_sunset_desk_rest",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2681,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "aozaki_aoko_classroom_sunset_desk_rest",
     "characterId": "aozaki_aoko",
     "outfitId": "misaki_school_uniform",
-    "title": "苍崎青子 · 三咲高中的放学夕照侧颜",
+    "title": "苍崎青子 · 放学后的夕照侧颜",
     "category": "校园高光",
-    "description": "放学后空无一人的三咲高中教室，夕阳金辉斜铺在一排排木质课桌上。学生会长青子端坐在靠窗的课桌上，单腿踏在椅子边沿。三咲校服的西装外套微敞，她一手托着下巴看着窗外操场，另一手转动着圆珠笔。微风拂过粉笔微尘，回过头来的眼神带着学生时代的意气风发与独家默契。",
-    "recommendedSize": "832x1216",
-    "location": "empty nostalgic Japanese high school classroom at golden hour",
-    "action": "微风拂过粉笔微尘，回过头来的眼神带着学生时代的意气风发与独家默契",
+    "description": "空无一人的金色黄昏教室里，她坐在靠窗的课桌边沿，单手撑着桌板微微偏头，望向被夕阳染透的校园天际与飘浮粉尘。",
+    "recommendedSize": "1536x960",
+    "location": "空旷怀旧的放学后高中教室",
+    "action": "坐在课桌上侧身望向夕阳窗外，微风拂过粉笔微尘",
     "timeOfDay": "sunset",
-    "lighting": "dazzling orange classroom sunset beams casting long shadows across desks",
-    "camera": "cowboy shot, side-three-quarter sunset angle, slightly low angle beside the classroom window",
-    "mood": "幽微清冷",
-    "promptProse": "Viewed from a slightly low side-three-quarter perspective inside an empty sun-drenched Misaki High classroom, Aozaki Aoko sits casually atop a wooden desk with her blazer unbuttoned, turning her profile toward the viewer with a confident smirk as fiery sunset light washes over the chalkboard.",
+    "lighting": "炽烈金色夕阳低角度横贯教室，将桌面染成琥珀橙并拉出修长冷影",
+    "camera": "低角度斜侧宽景，逆光浅景深",
+    "mood": "怀旧、炽烈、飒爽",
+    "promptProse": "She perches casually on the edge of a scratched wooden student desk with one hand braced beside her, looking sideways out the broad window toward the setting sun. An overturned chalk box, a dusty felt eraser, and a worn wooden chair tucked askew sit directly beside her desk in the midground. Drifting chalk particles, a stray sheet of loose notebook paper, and a scuffed aluminum frame catch the bright amber glare. Open sliding windows flood the left side with fiery orange sky, while long rows of empty desks recede toward the dark green chalkboard on the right background. Intense golden backlight contrasts sharply with cool violet classroom shadows as dust swirls gently in a low-angle candid wide shot.",
     "promptTokens": [
-      "red hair",
-      "long hair",
-      "school uniform",
-      "blazer",
-      "open jacket",
-      "collarbone",
-      "sitting on desk",
-      "classroom",
-      "chalkboard",
-      "window",
-      "sunset",
-      "golden hour",
-      "smirk",
-      "looking at viewer",
-      "three-quarter view",
-      "side angle",
-      "slightly low angle",
-      "cowboy shot"
+      "perching on desk",
+      "leaning on hand",
+      "looking out window",
+      "off-camera gaze",
+      "photo background",
+      "empty classroom",
+      "golden hour sunset",
+      "scratched wooden desk",
+      "chalk box",
+      "felt eraser",
+      "wooden chair",
+      "loose paper sheet",
+      "sliding glass windows",
+      "fiery orange sky",
+      "empty desk rows",
+      "green chalkboard",
+      "floating chalk dust",
+      "scuffed floorboards",
+      "intense backlight",
+      "cool violet shadows",
+      "nostalgic evening",
+      "after school quiet",
+      "breezy atmosphere",
+      "high school nostalgia",
+      "low-angle wide shot",
+      "three-quarter framing",
+      "candid composition",
+      "depth of field",
+      "amber rim light",
+      "realistic interior"
     ],
     "negativeTokens": [],
-    "animaCaption": "Framed from a slightly low side-three-quarter angle beside the glowing classroom window at sunset, Aoko perches casually on a wooden desk in her unbuttoned Misaki High blazer. Golden light rakes across her profile and the chalkboard as she turns with a poised, nostalgic smirk.",
+    "animaCaption": "She sits perched on the edge of a scratched wooden school desk braced on one hand, gazing sideways out the bright sunset window. A small chalk box, a felt eraser, and an angled wooden chair rest close by in the midground. Floating chalk dust, a loose paper sheet, and sunlit metal desk legs glint across the floorboards. Wide open windows pour fiery orange light from the left, while empty desk rows fade toward a chalkboard on the right. Strong golden backlight cuts against cool violet shadows as fine dust drifts in a low-angle candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -58,6 +70,41 @@
       "side_profile",
       "three_quarter_view",
       "low_angle"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "open sliding classroom windows bathed in fiery orange sunset",
+        "bbox": [
+          0.04,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "long empty desk rows leading toward the green chalkboard",
+        "bbox": [
+          0.22,
+          0.7,
+          0.86,
+          0.97
+        ]
+      },
+      {
+        "caption": "dusty chalk box and felt eraser on lower wooden ledge",
+        "bbox": [
+          0.72,
+          0.05,
+          0.94,
+          0.27
+        ]
+      }
     ]
   }
 }

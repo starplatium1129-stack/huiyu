@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_r18_silk_curtain",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 657,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "立于窗边，一手举过头顶抓住丝帘，夜风拂动帘幕。",
+    "action": "侧身倚坐在雕花窗台上，一手轻举扶住被夜风拂起的轻纱帘幕，另一手轻搭窗沿，目光静静投向窗外庭院",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "cowboy shot, three-quarter view",
+    "camera": "侧面四分之三广角取景，纱帐褶皱与窗格阴影层层交错",
     "category": "成人",
     "characterId": "ling_arknights",
-    "description": "月光透过雕花窗棂洒进寝殿，半垂的纱帐被夜风轻轻拂动。全裸的令倚在窗边，月光在她白皙的肌肤上镀了一层银辉，极长的蓝发垂到脚踝。她侧过身回眸望你，声音里带着吟诗般的慵懒——「月色如酒，醉人的不是月光，是看月亮的人。」",
+    "description": "岁府寝殿窗边静谧深沉，清凉月色穿透层叠轻纱在地板铺开水波般光影，她坐靠雕花窗棂旁，一手轻挽垂落帘幕，望向庭院幽竹与夜空。",
     "id": "ling_arknights_r18_silk_curtain",
     "kreaStyleHint": "",
-    "lighting": "cool blue moonlight through lattice window, sheer curtain shadows, silver rim light",
-    "location": "岁府寝殿窗边",
-    "mood": "澄澈私密",
+    "lighting": "清冷银白月光穿透轻帘形成柔和光带，室内矮桌铜灯泛出微弱暖黄烛晕",
+    "location": "岁府寝殿雕花窗边与轻纱帐旁",
+    "mood": "清幽、静谧、略带朦胧诗韵",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -26,22 +26,38 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Ling stands by the lattice window and catches the silk curtain overhead, glancing back toward the viewer as the night breeze lifts the fabric. Cool blue moonlight casts sheer-curtain shadows across her near side and a silver rim along her long blue hair.",
+    "promptProse": "She perches softly on the wide carved wooden windowsill, lifting one hand to hold back a drifting sheer window curtain while looking out toward the moonlit courtyard. Layered translucent drapes billow inward beside a low rosewood side table holding a porcelain incense burner and a ceramic dish. Folded linen cloths, a closed bamboo scroll, and a tiny bronze candle holder sit neatly near the floor cushion. On the left, intricately latticed window frames open onto swaying bamboo silhouettes; on the right, shadowed bedposts and soft blankets settle into the deep quiet interior. Cool silver moonlight slices past warm candlelit amber as delicate incense smoke curls upward in a candid three-quarter wide shot with dreamy depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
-      "arm up",
-      "curtain",
-      "lattice window",
-      "night",
-      "standing",
+      "perching on windowsill",
       "holding curtain",
-      "looking back",
-      "moonlight",
-      "wind"
+      "looking out window",
+      "carved wood window",
+      "sheer drifting curtains",
+      "rosewood side table",
+      "porcelain incense burner",
+      "ceramic dish",
+      "folded linen cloth",
+      "bamboo scroll",
+      "bronze candle holder",
+      "floor cushion",
+      "latticed screen",
+      "bamboo silhouettes",
+      "shadowed bedposts",
+      "soft blanket",
+      "moonlit courtyard",
+      "silver moonlight",
+      "warm candlelight",
+      "curling smoke",
+      "deep shadows",
+      "night breeze",
+      "billowing fabric",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "quiet interior",
+      "atmospheric lighting"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "window",
@@ -54,6 +70,41 @@
     ],
     "timeOfDay": "月夜",
     "title": "令 · 纱帐月夜",
-    "animaCaption": "Her raised hand catches the silk curtain above the lattice window."
+    "animaCaption": "She perches on the carved wooden windowsill, holding back a sheer drifting curtain while looking out at the courtyard. Translucent drapes billow beside a rosewood table with an incense burner and ceramic dish. Folded linen cloths, a closed bamboo scroll, and a bronze candle holder rest near a floor cushion. Latticed windows frame swaying bamboo on the left, while shadowed bedposts anchor the right interior. Silver moonlight crosses warm candlelight and curling smoke in a candid three-quarter wide shot with depth of field.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "rosewood table with porcelain incense burner",
+        "bbox": [
+          0.64,
+          0.14,
+          0.88,
+          0.34
+        ]
+      },
+      {
+        "caption": "tall latticed wooden window framing bamboo",
+        "bbox": [
+          0.1,
+          0.04,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "folded linen cloths and bamboo scroll on cushion",
+        "bbox": [
+          0.72,
+          0.66,
+          0.92,
+          0.9
+        ]
+      }
+    ]
   }
 }

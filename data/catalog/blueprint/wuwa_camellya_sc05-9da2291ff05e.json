@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_camellya_sc05",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3105,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "蹲在花丛边手提黄铜洒水壶浇花，灿烂微笑",
+    "action": "蹲在盛开红椿花丛边手提黄铜洒水壶细心浇花，低头灿烂微笑",
     "adult": false,
-    "animaCaption": "Crouching beside blooming red camellia bushes in a sunlit garden, she holds a brass watering can as fine water droplets sparkle in the afternoon light.",
-    "camera": "中景，平视，前景花丛虚化",
+    "animaCaption": "She crouches comfortably beside blooming red camellia shrubs, tipping a polished brass watering can to shower gleaming water droplets onto the flowerbed while smiling downward. A woven basket, a soil-dusted garden trowel, and a small terracotta pot rest along the gravel edge. Fallen scarlet petals, damp flat pavers, and a weathered wooden label dot the dark earth. Dense camellia blossoms rise beside a stone wall on the left, while sunlit coastal hills recede beneath wispy clouds on the right. Crisp afternoon rays shimmer through arching water droplets in a slightly low diagonal wide view.",
+    "camera": "slightly low diagonal three-quarter wide shot, vibrant botanical depth of field",
     "category": "索拉里斯日常",
     "characterId": "camellya_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "午后阳光洒满红椿花圃，椿穿着米白亚麻红丝带茶歇裙蹲在花丛旁，手提黄铜洒水壶，水珠在阳光下折射出彩虹。",
+    "description": "午后的黑海岸露天花圃阳光明媚，盛开的红椿在微风里轻轻摇曳。她蹲在鲜艳花丛边手提黄铜洒水壶细心浇灌，低头露出一抹灿烂微笑。",
     "id": "wuwa_camellya_sc05",
-    "lighting": "明亮午后阳光与水雾微光",
+    "lighting": "warm crisp afternoon sunlight sparkling cleanly through droplets of misted water",
     "location": "黑海岸露天红椿花圃",
     "mature": false,
-    "mood": "明快惬意",
+    "mood": "lively, radiant, sunlit garden",
     "negativeTokens": [
       "night",
       "rain"
@@ -29,30 +29,36 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "gardener_linen_sundress",
-    "promptProse": "Kneeling among vibrant red camellia shrubs in an outdoor botanical garden, Camellya tends the blossoms with a brass watering can, wearing a breezy cream linen sundress tied with crimson ribbons.",
+    "promptProse": "She crouches lightly beside a lush border of blooming crimson camellias, tilting a gleaming brass watering can forward while looking down with a bright smile at sparkling water droplets hitting dark soil. On the stone garden path beside her sit a woven trug basket, a small hand trowel dusted with earth, and a coiled linen garden tie. Everyday tending clutter punctuates the greenery, including stray fallen scarlet petals, damp stepping stones, and a ceramic plant marker half-hidden in mulch. To the left, tall crimson camellia bushes burst upward against a sunlit stone garden wall, while the right opens toward grassy terraces and shimmering coastal sky in the background. Clear golden sunlight ignites airborne water arcs and glossy green leaves from a slightly low diagonal three-quarter wide shot.",
     "promptTokens": [
-      "two-tone hair",
-      "long hair",
-      "ahoge",
-      "cream dress",
-      "sundress",
-      "ribbon-trimmed",
-      "red ribbons",
-      "bare shoulders",
-      "crouching",
-      "holding watering can",
-      "watering plants",
-      "smile",
-      "looking at viewer",
-      "flower garden",
-      "red camellias",
-      "water droplets",
-      "afternoon",
-      "sunlight",
-      "depth of field",
-      "medium shot"
+      "crouching in garden",
+      "watering flowers",
+      "looking down",
+      "bright smile",
+      "brass watering can",
+      "sparkling water droplets",
+      "blooming red camellias",
+      "glossy green leaves",
+      "woven garden basket",
+      "hand trowel",
+      "terracotta flower pot",
+      "wooden plant marker",
+      "fallen scarlet petals",
+      "damp stepping stones",
+      "dark garden soil",
+      "sunlit stone wall",
+      "coastal hill horizon",
+      "wispy afternoon clouds",
+      "warm golden sunlight",
+      "backlight water spray",
+      "vibrant botanical colors",
+      "slightly low angle",
+      "diagonal composition",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "crouching",
@@ -66,6 +72,41 @@
       "medium shot"
     ],
     "timeOfDay": "下午",
-    "title": "椿 · 午后花圃洒水壶阳光小憩"
+    "title": "椿 · 午后花圃洒水壶阳光小憩",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a polished brass watering can pouring a sparkling arc of water onto camellias",
+        "bbox": [
+          0.46,
+          0.44,
+          0.68,
+          0.66
+        ]
+      },
+      {
+        "caption": "dense blooming crimson camellia shrubs against a sunlit stone garden wall",
+        "bbox": [
+          0.08,
+          0.02,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "a woven garden basket, small soil-dusted trowel, and terracotta pot",
+        "bbox": [
+          0.64,
+          0.68,
+          0.88,
+          0.9
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_r18_barefoot_sofa",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 327,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "hatsune_miku_r18_barefoot_sofa",
-    "title": "初音未来 · 赤足沙发",
+    "title": "初音未来 · 午后阳光布艺沙发小憩",
     "category": "成人",
     "characterId": "hatsune_miku",
-    "description": "午后阳光洒满客厅，初音未来赤着一双雪白娇嫩的玉足踩在柔软的布艺沙发上舒展腰肢，圆润的脚趾在阳光下可爱地蜷缩着。她偏过头娇嗔地调侃——「Master 一直盯着我的脚看呢……是不是想偷偷抓我的脚心？我可是超级怕痒的哦！」",
-    "location": "阳光客厅布艺沙发",
-    "action": "光脚踩在沙发上伸懒腰",
+    "description": "明朗午后阳光倾泻在温馨客厅，她盘腿陷在柔软布艺沙发里伸懒腰，惬意望向窗外微风。",
+    "location": "阳光通透的现代客厅布艺沙发",
+    "action": "盘腿坐在阳光客厅布艺沙发里伸懒腰望向窗外",
     "timeOfDay": "午后",
-    "lighting": "明媚午后阳光",
-    "camera": "full body, side view",
-    "mood": "午后慵懒俏皮",
+    "lighting": "午后暖白自然日光透过薄纱窗帘铺满沙发，明暗过渡轻盈通透",
+    "camera": "略高角度三分之二侧面抓拍宽幅构图，自然浅景深",
+    "mood": "慵懒惬意、清爽明朗、午后慢时光",
     "sceneTags": [
       "living_room",
       "sofa",
@@ -26,26 +26,40 @@
       "sunlight",
       "intimate"
     ],
-    "promptProse": "She stands barefoot on the soft sofa cushions and stretches both arms, turning a playful glance toward the viewer. Her open teal jacket catches the bright afternoon window light, and the compressed cushions support both feet.",
+    "promptProse": "She sits cross-legged sunk softly into deep fabric sofa cushions in a sunlit afternoon living room, stretching comfortably while looking to the side out the bright window toward swaying treetops. On the low birch coffee table ahead sit a ceramic mug of iced tea, wireless headphones coiled loosely, and a small potted succulent catching clean daylight. Slightly wrinkled throw pillows, a paperback book resting open face-down, and pale sheer curtains rippling softly lend cheerful lived-in charm. A minimalist wooden bookshelf stacked with music scores anchors the cozy corner to the left, while floor-to-ceiling patio glass veiled by airy white curtains brightens the right. Clean afternoon daylight contrasts gently with soft warm wood shadows as curtain edges sway lazily in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "adult",
-      "nude",
-      "open jacket",
-      "teal cropped jacket",
-      "barefoot",
-      "sofa",
-      "afternoon",
-      "magenta zipper",
-      "standing",
+      "1girl",
+      "solo",
+      "sitting",
+      "cross-legged",
       "stretching",
-      "looking at viewer",
-      "playful expression",
-      "window light",
-      "full body",
-      "side view"
+      "fabric sofa",
+      "throw pillows",
+      "looking out window",
+      "looking to the side",
+      "birch coffee table",
+      "tea mug",
+      "wireless headphones",
+      "potted succulent",
+      "open paperback",
+      "sheer curtains",
+      "wooden bookshelf",
+      "music scores",
+      "living room",
+      "afternoon sunlight",
+      "bright interior",
+      "swaying curtains",
+      "soft shadows",
+      "cozy atmosphere",
+      "photo background",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -60,6 +74,41 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Both feet compress the sofa cushions as she stretches her arms."
+    "animaCaption": "She sits cross-legged on deep fabric sofa cushions in a bright living room, stretching comfortably while looking to the side out the sunlit window. A birch coffee table holds an iced tea mug, wireless headphones, and a potted succulent. Wrinkled throw pillows, an open paperback, and rippling sheer curtains add lived-in warmth. A wooden bookshelf with music scores stands to the left, while tall patio windows veiled in white curtains glow on the right. Bright natural sunlight balances gentle indoor shadows as curtains sway softly in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.85,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "birch coffee table with headphones, tea mug, and succulent",
+        "bbox": [
+          0.62,
+          0.44,
+          0.9,
+          0.78
+        ]
+      },
+      {
+        "caption": "minimalist wooden bookshelf holding music scores",
+        "bbox": [
+          0.08,
+          0.03,
+          0.76,
+          0.25
+        ]
+      },
+      {
+        "caption": "tall sunlit patio window with rippling sheer white curtains",
+        "bbox": [
+          0.04,
+          0.72,
+          0.78,
+          0.97
+        ]
+      }
+    ]
   }
 }

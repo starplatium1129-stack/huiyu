@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "kasugano_sora_sfw_b7_06",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1618,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "kasugano_sora_sfw_b7_06",
     "title": "春日野穹 · 赫尔辛基的雪",
     "category": "日常生活",
     "characterId": "kasugano_sora",
     "outfitId": "sfw_snow",
-    "description": "异国的雪景街道，她穿着白色大衣与围巾站在积雪的广场上，回头看向镜头方向；呼出的白气与北欧的冬阳里，她的表情是终于抵达某处的安心。",
-    "location": "北欧冬日广场",
-    "action": "异国的雪景街道，她穿着白色大衣与围巾站在积雪的广场上，回头看向镜头方向",
+    "description": "冬日的北欧广场白雪皑皑，她安静坐在覆盖薄雪的石质喷泉边缘，侧过头望向远处覆雪的古典尖顶与飞过的海鸥。",
+    "location": "雪花零落的北欧冬日广场",
+    "action": "安静坐在覆雪的石质台沿上，双手轻轻拢在身前石台边缘，侧首望向远方雪景街巷",
     "timeOfDay": "日间",
-    "lighting": "winter_sun",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "清冽淡蓝的北欧冬日日光斜照在积雪表面，石墙阴影染着柔和冰蓝色调",
+    "camera": "略微抬高的广角横幅构图，将辽阔广场、复古路灯与远方尖顶尽收眼底",
+    "mood": "清冷纯净、异国静谧、冬日微光",
     "sceneTags": [
       "snow",
       "square",
@@ -30,25 +30,37 @@
       "winter_sun",
       "medium_shot"
     ],
-    "promptProse": "Sora looks back toward the viewer from the snow-covered plaza, her expression quietly relieved. Winter sunlight catches her white breath and the edge of her coat.",
+    "promptProse": "She sits quietly perched along the frost-rimmed ledge of a stone plaza fountain, looking away across the snow-dusted square toward distant pale spires. Foreground details feature crisp crystalline snow banks, wrought-iron lamp bases, and scattered dry birch leaves trapped in ice. Realistic winter street clutter includes folded paper tourist maps on a bench, dusted cobblestone grooves, and a brushed metal trash bin rimmed with frost. Warm-toned historic facades frame the left street while snow-blanketed avenues and drifting gulls recede toward the pale right horizon. Crisp pale winter sunlight cuts softly against cool ice-blue shadows as fine powder drifts lazily off rooftops, captured in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "medium shot",
-      "eye level",
+      "sitting on stone ledge",
+      "looking away",
+      "nordic winter square",
+      "snowy fountain",
+      "crystalline snow",
+      "wrought-iron lamp",
+      "frozen birch leaves",
+      "cobblestone plaza",
+      "historic facades",
+      "distant spires",
+      "drifting gulls",
+      "pale winter sun",
+      "ice-blue shadows",
+      "powder snow",
+      "quiet street",
+      "frost-rimmed bin",
+      "nordic architecture",
+      "clean cold air",
+      "serene mood",
+      "distant horizon",
+      "slightly elevated angle",
       "three-quarter view",
-      "standing",
-      "looking back",
-      "relieved expression",
-      "visible breath",
-      "snow",
-      "snowy plaza",
-      "european architecture",
-      "winter",
-      "winter sunlight",
-      "soft daylight",
-      "outdoors"
+      "candid wide shot",
+      "depth of field",
+      "crisp daylight",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -56,6 +68,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Standing across the snow-covered Nordic plaza in her white coat and scarf, she looks back with visible white breath and quiet relief. Crisp winter sunlight catches the falling snow along her shoulders."
+    "animaCaption": "She sits on the snowy ledge of a stone fountain, looking away across a quiet winter square. Crystalline snow banks, iron lamp bases, and frozen birch leaves lie in the foreground. Cobblestone grooves and a frost-rimmed bin mark the plaza edge. Historic facades line the left while snowy avenues and distant spires vanish across the right background. Pale winter sunlight balances crisp ice-blue shadows as fine dry powder snow drifts lazily overhead, framed in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "frost-rimmed stone fountain ledge and snow",
+        "bbox": [
+          0.64,
+          0.06,
+          0.94,
+          0.36
+        ]
+      },
+      {
+        "caption": "wrought-iron street lamp on snowy plaza",
+        "bbox": [
+          0.1,
+          0.68,
+          0.66,
+          0.88
+        ]
+      },
+      {
+        "caption": "historic Nordic building facade",
+        "bbox": [
+          0.1,
+          0.02,
+          0.56,
+          0.28
+        ]
+      }
+    ]
   }
 }

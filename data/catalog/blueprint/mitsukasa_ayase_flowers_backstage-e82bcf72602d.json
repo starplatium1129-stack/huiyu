@@ -1,44 +1,56 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_flowers_backstage",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2436,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "mitsukasa_ayase_flowers_backstage",
     "characterId": "mitsukasa_ayase",
     "outfitId": "red_performance",
     "title": "三司绫濑 · 后台的一束花",
     "category": "舞台间隙",
-    "description": "后台桌上放着一束刚送来的花。绫濑拿起卡片读完，将它仔细塞回花束的包装纸里。",
-    "location": "backstage table",
-    "action": "绫濑拿起卡片读完，将它仔细塞回花束的包装纸里",
+    "description": "傍晚演出的后台休息间灯火柔和，她安坐在梳妆台前低头细读花束里的贺卡，再小心将其收回包装纸内，神色温柔满足。",
+    "location": "傍晚演出后台摆放花束的木桌前",
+    "action": "端坐在后台木桌前的折叠椅上，双手轻捏白色小卡片细致阅读后准备塞回花束包装纸中，目光低垂温和",
     "timeOfDay": "evening",
-    "lighting": "warm dressing room light",
-    "camera": "slightly high three-quarter vanity-side angle catching mirror bulbs, lush bouquet, and surprised gaze, medium shot",
-    "mood": "意外",
-    "promptProse": "Viewed from a warm slightly elevated three-quarter angle beside the backstage dressing table, Ayase leans over cosmetics and brushes reading a congratulatory card from a lush bouquet of lilies and roses while glowing vanity bulbs frame her glossy costume.",
+    "lighting": "暖黄化妆灯泡围绕镜框亮起，柔和映亮鲜花花瓣、包装纸折痕与微暗房间",
+    "camera": "略高角度的四分之三侧面广角，前景化妆刷与花束层次自然舒展",
+    "mood": "安静、欣慰、舞台落幕后的真实柔软瞬间",
+    "promptProse": "She sits thoughtfully at the cluttered backstage table, gently slipping a small cream greeting card back into the crisp wrapping paper of a fresh bouquet while looking down with a quiet smile. A lush cluster of pink roses and baby's breath lies beside a lighted vanity mirror lined with round tungsten bulbs. Scattered hair combs, a stray lipstick tube, and a half-empty water bottle with a curled paper receipt crowd the table edge. On the left, heavy velvet curtain partitions separate the dressing corner from dim corridor light; on the right, coiled microphone cables and a small rolling case rest neatly beside painted concrete walls in the background. Warm mirror light casts golden halos across floating dust as tissue paper crinkles softly in a slightly elevated three-quarter candid wide shot with intimate depth of field.",
     "promptTokens": [
-      "standing",
-      "leaning forward",
-      "holding card",
-      "reading",
+      "sitting at table",
+      "tucking greeting card",
+      "looking down",
       "flower bouquet",
-      "lilies",
-      "roses",
-      "dressing room",
-      "vanity table",
-      "surprised",
-      "evening",
-      "warm lighting",
-      "lamplight",
-      "slightly high angle",
+      "pink roses",
+      "crisp wrapping paper",
+      "vanity mirror",
+      "round tungsten bulbs",
+      "hair combs",
+      "lipstick tube",
+      "water bottle",
+      "paper receipt",
+      "velvet curtain",
+      "coiled cables",
+      "rolling case",
+      "painted concrete wall",
+      "backstage room",
+      "warm golden light",
+      "bulb halos",
+      "soft shadows",
+      "floating dust",
+      "quiet relief",
+      "intimate mood",
+      "slightly elevated angle",
       "three-quarter view",
-      "medium shot"
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "From a slightly elevated three-quarter angle by the vanity mirror, she leans over the table reading a card from a bouquet of lilies and roses. Warm backstage bulbs illuminate her surprised, softened gaze.",
-    "recommendedSize": "832x1216",
+    "animaCaption": "She sits at the backstage table, tucking a cream greeting card into the wrapping of a fresh bouquet while looking down softly. Pink roses and baby's breath rest beside a bulb-lit vanity mirror. Combs, a lipstick tube, and a water bottle clutter the table edge. Velvet partitions divide the left side, while coiled cables and a rolling case rest against concrete walls on the right. Warm bulb light gleams off crisp paper in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -55,6 +67,41 @@
       "slightly_high_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.15,
+      0.35,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "fresh bouquet of pink roses in crisp paper wrapping",
+        "bbox": [
+          0.56,
+          0.14,
+          0.84,
+          0.38
+        ]
+      },
+      {
+        "caption": "bulb-lit backstage vanity mirror on wooden table",
+        "bbox": [
+          0.08,
+          0.66,
+          0.62,
+          0.94
+        ]
+      },
+      {
+        "caption": "coiled microphone cables beside rolling case",
+        "bbox": [
+          0.7,
+          0.7,
+          0.92,
+          0.92
+        ]
+      }
     ]
   }
 }

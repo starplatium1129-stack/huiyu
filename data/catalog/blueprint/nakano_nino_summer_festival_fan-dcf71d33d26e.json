@@ -1,39 +1,52 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_summer_festival_fan",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1859,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "nakano_nino_summer_festival_fan",
     "characterId": "nakano_nino",
-    "title": "中野二乃 · 夏夜祭典的团扇掩笑",
+    "title": "中野二乃 · 夏夜祭典的折扇掩笑",
     "category": "假期出行",
     "outfitId": "yukata_summer_fireworks",
-    "description": "夏夜神社红灯笼高挂的石板路上，深绛紫色的金鱼浴衣勾勒出二乃曼妙诱人的身段。少女单手轻摇折扇半掩住娇艳欲滴的唇瓣，眼波流转中透着平时少见的妖娆风韵——「怎么看呆了？哼……算你还有点眼光，这套浴衣可是特意为你选的呢。」",
-    "action": "手持折扇半遮嘴唇，双马尾侧挽，眼眸含情浅笑",
+    "description": "红灯笼照亮夏夜神社的木廊，她轻坐在长廊边缘木板上，用竹骨折扇半遮唇角，目光灵动地望向廊外喧闹的灯火。",
+    "action": "侧坐在挂满红灯笼的木廊边缘，手持折扇半掩唇畔浅笑，眼波转向廊外闪烁的祭典灯火",
     "location": "神社夏日祭典红灯笼长廊",
     "timeOfDay": "夜晚",
-    "mood": "妖娆妩媚",
-    "lighting": "红色纸灯笼暖红光影与夜空祭典彩光",
-    "camera": "alluring slightly low three-quarter festival-alley angle under overhead red lantern rows as she hides her smile behind paper fan, cowboy shot",
+    "mood": "妩媚灵动、夏夜热烈、含蓄笑意",
+    "lighting": "密集红灯笼投下浓郁暖橙辉光，与廊外深蓝夏夜形成热烈冷暖反差",
+    "camera": "沿木廊透视的斜侧广角拍摄，前景灯笼虚化勾勒景深",
     "promptTokens": [
-      "festival",
-      "lanterns",
-      "holding folding fan",
-      "fan covering mouth",
-      "yukata",
-      "purple yukata",
-      "seductive smile",
-      "night",
-      "warm glow",
-      "cowboy shot",
-      "standing",
-      "from below",
-      "slightly low angle",
+      "sitting on veranda",
+      "looking to the side",
+      "looking away",
+      "folding paper fan",
+      "shrine veranda",
+      "crimson paper lanterns",
+      "lacquer tray",
+      "ramune soda bottles",
+      "folded festival map",
+      "polished cedar wood",
+      "paper confetti",
+      "gravel courtyard",
+      "garden shrubbery",
+      "festival stall awnings",
+      "scarlet glow",
+      "indigo night sky",
+      "warm and cool contrast",
+      "swaying tassels",
+      "summer breeze",
+      "lantern reflections",
+      "low-angle wide shot",
       "three-quarter view",
-      "depth of field"
+      "depth of field",
+      "candid framing",
+      "summer festival night",
+      "atmospheric bokeh",
+      "wooden pillars",
+      "festive warmth"
     ],
     "sceneTags": [
       "festival",
@@ -50,12 +63,47 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Captured from an alluring slightly low three-quarter perspective beneath strings of warm red shrine lanterns at night, Nino raises a decorated paper fan over her mouth in her purple goldfish yukata, peering past its edge with captivating confidence.",
+    "promptProse": "She perches sideways on the polished cedar edge of the shrine veranda, holding a patterned folding paper fan partly across her mouth while glancing sideways away from the viewer toward the glowing courtyard. A lacquered tray carrying two glass marbles of ramune soda and a small folded festival map sit on the floorboards next to her. Stray wooden sandals rest neatly below on the gravel edge near fallen paper confetti and glowing lantern shadows. A receding row of crimson paper lanterns illuminates the left eaves, dark garden shrubbery borders the right terrace, and blurred booth awnings flicker in the background. Rich scarlet tungsten light warms the grain against deep indigo night air as breezes sway hanging tassels, framed in a slightly low-angle three-quarter wide shot with shallow depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Captured from an alluring slightly low three-quarter angle beneath rows of glowing red festival lanterns, Nino holds a decorated folding fan over her lips giving a teasing, knowing gaze in her purple goldfish yukata."
+    "animaCaption": "She sits sideways on the edge of a wooden shrine veranda, holding a folding fan partly across her lower face while looking sideways toward the festival lights. A small lacquer tray with chilled soda bottles and a folded paper map rest on the planks beside her. Loose paper confetti scatters along the dark stone border below glowing lantern reflections. Crimson lanterns stretch along the left eaves, dark shrubs frame the right, and distant festival stalls glow behind. Warm scarlet glow contrasts with deep indigo night as breeze rocks the tassels, captured in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "folding paper fan raised near her cheek",
+        "bbox": [
+          0.34,
+          0.44,
+          0.52,
+          0.6
+        ]
+      },
+      {
+        "caption": "row of glowing crimson paper lanterns overhead",
+        "bbox": [
+          0.06,
+          0.04,
+          0.34,
+          0.3
+        ]
+      },
+      {
+        "caption": "lacquer tray with glass soda bottles on the veranda",
+        "bbox": [
+          0.66,
+          0.62,
+          0.84,
+          0.82
+        ]
+      }
+    ]
   }
 }

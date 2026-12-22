@@ -1,39 +1,54 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_daily_club_save",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1979,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "inaba_meguru_daily_club_save",
     "title": "因幡巡 · 存档点旁的攻略本",
-    "description": "放学后的社团室只剩窗边亮着。巡把游戏机放在腿上，指着攻略本里一条绕远的路线，认真问你要不要先去捡那只宝箱。",
+    "description": "放学后的社团教室宁静温馨，她坐在窗边课桌前膝上放着掌机，低头指着摊开的彩色攻略本路线认真研究。",
     "promptTokens": [
-      "safe",
-      "1girl",
-      "solo",
-      "sitting",
+      "sitting at school desk",
+      "looking down at book",
+      "pointing at open guide",
       "handheld game console",
-      "open book",
-      "pointing",
-      "classroom",
-      "desk",
-      "window light",
-      "curious",
-      "looking at viewer"
+      "printed strategy guide",
+      "after-school clubroom",
+      "wooden school chair",
+      "plastic drink bottle",
+      "pastel sticky notes",
+      "mechanical pencil",
+      "doodled paper margins",
+      "scratched wood desk",
+      "tilted white window blinds",
+      "metal storage shelves",
+      "boxed board games",
+      "stacked club binders",
+      "green chalkboard",
+      "taped club schedules",
+      "golden afternoon stripes",
+      "cool interior shadows",
+      "floating dust motes",
+      "slightly elevated angle",
+      "side three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "cozy after-school vibe"
     ],
-    "promptProse": "Meguru sits by the clubroom window in her pink cardigan and yellow scarf. A handheld console rests on her lap as she points to a route in an open guidebook on the desk, looking toward the viewer for an opinion. Late afternoon window light falls across the pages.",
-    "animaCaption": "Her console rests on her lap while one finger stays on the guidebook route.",
-    "camera": "medium shot",
-    "recommendedSize": "1216x832",
-    "lighting": "afternoon window light",
+    "promptProse": "She sits forward on a wooden school chair beside a clubroom window, resting a handheld game console on her lap while pointing down at an open strategy guide with focused eyes. A plastic drink bottle, pastel sticky notes, and a mechanical pencil rest beside the thick book crease. Doodled margin arrows, a creased wrapper, and chalk traces along the desk lip give the space honest everyday life. On the left, wide glass windows with tilted white blinds spill golden afternoon light across desks; on the right, metal shelves hold boxed board games and club binders; in the background, a green chalkboard displays erased sketches and taped schedules. Warm striped sunlight contrasts cool shadows on the far wall as dust floats quietly, captured from a slightly elevated side three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She sits on a wooden chair by a sunlit clubroom window, balancing a handheld game console near her lap as she points down at an open strategy guide. A clear drink bottle, pastel sticky notes, and a mechanical pencil lie scattered along the scratched desk surface. Pencil doodles, worn book corners, and a tiny eraser mark the clutter beside her arm. Tall windows with tilted blinds glow on the left, metal shelves packed with board games fill the right, and a faded chalkboard spans the background. Warm afternoon blinds stripes meet soft interior shadows in a slightly elevated three-quarter wide shot.",
+    "camera": "slightly elevated side three-quarter view, candid wide shot, shallow depth of field",
+    "recommendedSize": "1536x960",
+    "lighting": "斜照午后金光穿过百叶窗，在桌面与攻略本上投出柔和暖条纹光影",
     "location": "放学后的社团室",
     "characterId": "inaba_meguru",
     "outfitId": "school_cardigan",
-    "action": "指着攻略本上的路线征询意见",
+    "action": "坐在窗边课桌前膝放掌机，指着摊开的攻略本路线低头研究",
     "timeOfDay": "放学后",
-    "mood": "认真又期待",
+    "mood": "轻松、专注、放学后社团室里的日常乐趣",
     "category": "日常相处",
     "sceneTags": [
       "sitting",
@@ -52,6 +67,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.17,
+      0.28,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "an open color-printed strategy guide flat on the desk",
+        "bbox": [
+          0.6,
+          0.42,
+          0.84,
+          0.69
+        ]
+      },
+      {
+        "caption": "metal shelves packed with board games and binders",
+        "bbox": [
+          0.16,
+          0.72,
+          0.78,
+          0.95
+        ]
+      },
+      {
+        "caption": "tilted white blinds filtering warm afternoon sunlight",
+        "bbox": [
+          0.06,
+          0.04,
+          0.64,
+          0.25
+        ]
+      }
     ]
   }
 }

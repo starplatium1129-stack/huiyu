@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yuzuriha_inori_rooftop",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 330,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "yuzuriha_inori_rooftop",
-    "title": "楪祈 · 屋顶对话",
+    "title": "楪祈 · 临海天台的黄昏红茶",
     "category": "末世科幻",
     "characterId": "yuzuriha_inori",
-    "description": "黄昏的临海天台旁可以看见防波堤。楪祈坐在混凝土沿上，双腿轻轻垂下，双手捧着尚有余温的红茶罐。晚风吹动粉橘渐变长发，她侧过头望向同行者，赤红眼眸里流露出安静的信任。",
+    "description": "微风吹拂的临海天台宽阔矮墙上，她安静坐在混凝土墙沿双手捧着温热红茶罐，侧颜望向染红的暮色海平线。",
     "location": "防波堤旁的临海天台",
-    "action": "坐在临海天台沿上，双手捧温红茶罐，侧头望向同行者",
+    "action": "坐在临海天台宽阔矮墙上双手捧着温热红茶罐，侧颜望向暮色海平线",
     "timeOfDay": "黄昏",
-    "lighting": "橙灰暮色",
-    "camera": "full body, seated figure and dangling legs visible",
-    "mood": "安静脆弱",
+    "lighting": "炽烈橘红落日自海平面低角度洒来，将天台铁网与混凝土染上深金余晖",
+    "camera": "低角度广角斜侧拍，海天暮色虚化",
+    "mood": "静谧、辽阔、淡淡乡愁",
     "sceneTags": [
       "seafront_rooftop",
       "breakwater_view",
@@ -29,28 +29,79 @@
       "twilight_light",
       "medium_shot"
     ],
-    "promptProse": "Inori cradles the warm tea can in both hands on the broad parapet, turning attentively toward the viewer beside her. The sea below fades into orange-grey dusk as the breeze lifts the ends of her pink hair.",
+    "promptProse": "She sits sideways along the wide weathered concrete parapet of a seaside rooftop cradling a warm red-labeled tea can in both hands, looking far sideways toward the fiery sunset horizon. A tall chain-link safety fence, a rusted roof vent pipe, and a small plastic crate stand spaced across the open tar-and-gravel deck beside her. Scattered dry weeds poking through cracks, a tiny pebble cluster, and a faint windblown receipt cling to the concrete corner near her feet. Glowing crimson waves roll out along the distant left horizon beneath streaked violet clouds, while dark coastal apartment silhouettes rise on the far right. Intense amber-orange sunset backlight contrasts sharply with cool slate-purple shadows as evening wind ripples across the rooftop in a low-angle candid wide shot.",
     "promptTokens": [
-      "tea can",
-      "sitting",
-      "dangling legs",
-      "rooftop",
-      "sea",
-      "evening",
-      "full body",
-      "holding tea can",
-      "both hands",
-      "looking at viewer",
-      "wind",
-      "dusk",
-      "sunlight",
-      "soft lighting"
+      "sitting on concrete wall",
+      "holding warm tea can",
+      "looking at horizon",
+      "off-camera gaze",
+      "photo background",
+      "seaside rooftop",
+      "sunset ocean horizon",
+      "chain-link fence",
+      "weathered parapet",
+      "roof vent pipe",
+      "plastic crate",
+      "tar-and-gravel deck",
+      "dry weeds",
+      "scattered pebbles",
+      "crimson waves",
+      "violet dusk clouds",
+      "coastal skyline",
+      "evening breeze",
+      "amber-orange backlight",
+      "slate-purple shadows",
+      "sunset rim light",
+      "quiet nostalgia",
+      "solitary calm",
+      "open sky",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid composition",
+      "depth of field",
+      "cinematic dusk",
+      "realistic outdoor"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "outfitId": "school_uniform",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both hands cradle the tea while she turns toward the viewer beside her."
+    "animaCaption": "She sits along the broad concrete parapet of a coastal rooftop holding a warm tea can in both hands, gazing sideways toward the blazing sunset sea. A tall chain-link fence, a weathered vent pipe, and a small plastic crate rest across the open gravel deck nearby. Tiny dry weeds, scattered pebbles, and windblown dust mark the cracked concrete ledge near her feet. Crimson ocean waves glow beneath purple clouds on the left, while dark city silhouettes line the far right. Strong amber sunset rim light contrasts sharply against cool slate-purple shadows in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.29,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall chain-link rooftop fence glowing in amber sunset light",
+        "bbox": [
+          0.05,
+          0.7,
+          0.86,
+          0.97
+        ]
+      },
+      {
+        "caption": "crimson sunset ocean waves stretching across left horizon",
+        "bbox": [
+          0.12,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "weathered metal vent pipe and crate on lower rooftop deck",
+        "bbox": [
+          0.64,
+          0.04,
+          0.94,
+          0.26
+        ]
+      }
+    ]
   }
 }

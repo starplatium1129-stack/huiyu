@@ -1,49 +1,98 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_morning_bed_sheets_stretch",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2686,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kouzuki_kallen_morning_bed_sheets_stretch",
     "characterId": "kouzuki_kallen",
     "outfitId": "silk_camisole_nightwear",
-    "title": "红月卡莲 · 晨光微澜的红被初醒伸展",
+    "title": "红月卡莲 · 晨光微澜的柔和初醒",
     "category": "私密温存",
-    "description": "学园宿舍明朗的清晨，初阳透过窗纱洒在纯白被褥上。卡莲侧坐在床榻上伸展着充满健美线条的双臂，红色真丝吊带裙贴身勾勒出紧致挺拔的腰肢与优美曲线。红发在阳光下散发着金红的光芒，她揉了揉微红的眼角，向你展露出毫无战场戾气的纯洁笑颜，洋溢着少女独有的青春与依恋。",
-    "action": "红发在阳光下散发着金红的光芒，她揉了揉微红的眼角，向你展露出毫无战场戾气的纯洁笑颜",
-    "recommendedSize": "832x1216",
-    "location": "peaceful sunlit student dorm bedroom in early morning",
+    "description": "清晨阳光铺满安静的学生宿舍卧室，微风吹动窗帘，她坐在凌乱温暖的软被间，轻轻揉了揉眼角，面向阳光洒落的窗边舒展身心。",
+    "action": "坐在蓬松温暖的浅色软被中，抬手轻揉微红的眼角，面向晨光方向露出轻松舒展的神情",
+    "recommendedSize": "1536x960",
+    "location": "晨光洒满的宁静学生宿舍卧室大床",
     "timeOfDay": "morning",
-    "lighting": "pure bright morning sunlight pouring into the room",
-    "camera": "medium_shot",
-    "mood": "温存与治愈",
-    "promptProse": "Stretching her arms overhead on a sunlit bed, Kallen wears a sleek crimson camisole. Morning sunbeams illuminate her toned shoulders and messy red hair as she greets the day with a bright, blushing smile.",
+    "lighting": "明亮温暖的初晨阳光透过窗格照亮发梢与被褥褶皱，空气清新通透",
+    "camera": "微俯斜侧广角构图，前景自然虚化床边木桌与闹钟",
+    "mood": "清新、温暖、毫无防备的清晨松弛感",
+    "promptProse": "She sits relaxed amidst rumpled warm bedding in a sunlit dorm bedroom, lifting one hand gently to rub the corner of her eye looking off-camera toward the bright morning window. Nearby rest a folded red linen cloth near her feet and a small wooden nightstand supporting a buzzing analog clock and a ceramic water glass. Clutter includes a spiral notebook stacked beside a pencil, a charging phone tucked beneath the lamp base, and a loose curtain tie. To the left stands a minimalist study shelf holding stacked textbooks, to the right sunlit window panes spill crisp golden rectangles across the warm floor, and a simple wooden rack fades behind her. Bright clear daylight contrasts gently with soft pillow shadows as tiny dust particles dance in the sunbeams, in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short hair",
-      "camisole",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "sitting on bed",
-      "stretching",
-      "morning light",
-      "sunbeam",
-      "bedroom",
-      "blush",
-      "radiant smile",
-      "looking at viewer",
-      "medium shot"
+      "sitting in bed",
+      "rubbing eye",
+      "looking to the side",
+      "averted gaze",
+      "rumpled bedding",
+      "soft pillows",
+      "folded linen cloth",
+      "wooden nightstand",
+      "analog alarm clock",
+      "water glass",
+      "spiral notebook",
+      "pencil",
+      "charging phone",
+      "curtain tie",
+      "study shelf",
+      "textbooks",
+      "sunlit window",
+      "wooden floor",
+      "wooden rack",
+      "sun rectangles",
+      "golden morning light",
+      "soft pillow shadows",
+      "dust motes",
+      "morning",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "fresh calm"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kallen stretching on a sunlit bed in a crimson camisole with a bright, blushing smile.",
+    "animaCaption": "She sits among rumpled warm bedding, gently rubbing her eye looking off-camera toward the sunlit window. A folded red linen cloth, an analog alarm clock, and a ceramic water glass sit in the midground. Clutter includes a spiral notebook, a charging phone, and a loose curtain tie. A textbook shelf lines the left, sunlit panes cast golden light from the right, and a wooden rack fades behind her. Bright morning sun meets soft pillow shadows as dust motes float gently, framed in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a wooden nightstand holding an analog alarm clock and ceramic water glass",
+        "bbox": [
+          0.36,
+          0.04,
+          0.88,
+          0.24
+        ]
+      },
+      {
+        "caption": "tall sunlit dorm windows spilling golden light across the wood floor",
+        "bbox": [
+          0.05,
+          0.74,
+          0.78,
+          0.98
+        ]
+      },
+      {
+        "caption": "a folded red linen cloth resting near the corner of the rumpled bed",
+        "bbox": [
+          0.72,
+          0.62,
+          0.94,
+          0.88
+        ]
+      }
+    ]
   }
 }

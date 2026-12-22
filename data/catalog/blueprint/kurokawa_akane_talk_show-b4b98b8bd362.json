@@ -1,40 +1,55 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_talk_show",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 962,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "沙发上接受访谈",
-    "camera": "cowboy shot, sitting on studio sofa",
+    "action": "端坐在演播厅沙发上，双手轻搭膝侧靠垫，侧首聆听身旁主持席交谈并露出从容微笑。",
+    "camera": "angled wide studio shot from the side aisle, subtle foreground bokeh",
     "category": "现代都市",
     "characterId": "kurokawa_akane",
     "coverageTags": [],
-    "description": "深夜访谈节目的沙发上，黑川茜礼貌地微笑作答，蓝紫长发垂落在围裙裙装的肩线上，摄像头红灯亮起的一瞬她已进入状态——「关于纱姬这个角色……我想说的还有很多。」",
+    "description": "夜晚录制的电视演播厅灯火通明，主舞台沙发区洋溢着松弛的访谈氛围。她端坐在弧形沙发上，侧首聆听身旁主持席传来的轻快交谈，唇角扬起从容微笑。",
     "id": "kurokawa_akane_talk_show",
-    "lighting": "演播厅布光",
-    "location": "演播厅",
-    "mood": "从容得体",
+    "lighting": "crisp warm key studio spotlights balanced by cool lavender and cyan backdrop wash lighting across acoustic panels",
+    "location": "television talk show studio sofa set at night",
+    "mood": "composed, warm, subtly theatrical broadcast night",
     "negativeTokens": [],
     "outfitId": "pinafore_dress",
-    "promptProse": "Akane sits upright on the talk-show sofa, looking toward the camera with its red recording light on. The soft studio lights leave a calm highlight along her cheek.",
+    "promptProse": "She sits poised on a curved cream studio sofa under stage lights, resting her fingers beside a velvet pillow while turning her head sideways to listen attentively with a gentle smile. On the low glass table sit two ceramic water mugs, printed cue cards, and a compact desktop microphone boom. Studio clutter accents the set edge, including neatly taped black floor cables, a peeled water bottle label, and a scribbled tape marker on the carpet. To the left sits an empty host armchair beside a glowing side table, to the right slatted timber walls frame a curved LED backdrop, and dark camera dollies stand blurred in the background. Warm spotlights carve crisp rim light against cool indigo wash as faint haze catches beams in an angled candid wide shot.",
     "promptTokens": [
-      "sitting",
-      "sofa",
-      "television studio",
-      "camera",
-      "hands on lap",
-      "polite smile",
-      "composed",
-      "looking at viewer",
-      "night",
-      "spotlight",
-      "soft lighting",
-      "cowboy shot",
-      "three-quarter view"
+      "sitting on sofa",
+      "poised posture",
+      "listening smile",
+      "looking to the side",
+      "off-camera gaze",
+      "curved cream sofa",
+      "throw pillow",
+      "glass coffee table",
+      "ceramic mugs",
+      "cue cards",
+      "tabletop microphone",
+      "taped floor cables",
+      "water bottle",
+      "host armchair",
+      "slatted wood wall",
+      "LED backdrop panel",
+      "acoustic panels",
+      "studio spotlight",
+      "stage haze",
+      "warm key light",
+      "cool blue wash",
+      "rim lighting",
+      "broadcast studio",
+      "angled framing",
+      "wide shot",
+      "candid composition",
+      "shallow depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "tv_studio",
       "interview",
@@ -45,7 +60,42 @@
       "sofa"
     ],
     "timeOfDay": "夜晚",
-    "title": "黑川茜 · 访谈节目",
-    "animaCaption": "Seated upright on the late-night talk-show sofa, Akane folds her hands lightly and answers the camera with a poised, gentle smile. Balanced studio spotlights trace the edge of her blue pinafore and shoulder-draped hair."
+    "title": "黑川茜 · 演播厅沙发访谈间隙",
+    "animaCaption": "She sits poised on a curved cream studio sofa, resting one hand near a throw pillow while turning her head to the side with a calm listening smile. A low glass table holds two ceramic mugs, printed cue cards, and a small tabletop microphone. Taped black floor cables, a water bottle, and subtle stage floor marks reveal a live broadcast set. An empty armchair sits on the left, slatted timber walls and a cool LED panel line the right, and dim studio rigging recedes behind. Warm key spotlights contrast with cool blue wash light in an angled candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "low glass talk show table with mugs and cue cards",
+        "bbox": [
+          0.6,
+          0.32,
+          0.92,
+          0.76
+        ]
+      },
+      {
+        "caption": "studio host armchair beside glowing amber floor lamp",
+        "bbox": [
+          0.24,
+          0.04,
+          0.8,
+          0.3
+        ]
+      },
+      {
+        "caption": "slatted wooden studio wall with cool cyan LED backdrop",
+        "bbox": [
+          0.06,
+          0.74,
+          0.64,
+          0.98
+        ]
+      }
+    ]
   }
 }

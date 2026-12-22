@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "furina_opera_epiclese_trial",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 10,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:12:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "furina_opera_epiclese_trial",
     "title": "芙宁娜 · 欧庇克莱的独舞审判",
     "category": "舞台法庭",
     "characterId": "furina",
-    "description": "欧庇克莱大歌剧院宏伟的法庭之上，华丽的金色吊灯洒下如梦似幻的蔚蓝光芒。芙宁娜优雅端坐在高耸的丝绒审判席王座上，单手轻扶华丽礼帽，微微俯身注视着舞台中央的法庭辩论——「欢迎来到审判的舞台！在这里，律法与戏剧同样值得最热烈的掌声！」",
+    "description": "午后的欧庇克莱大歌剧院华丽恢弘，蓝色与金色光芒交织。她戏剧性地端坐于天鹅绒审判椅上，单手扶腮微俯身，侧目俯瞰下方舞台。",
     "location": "欧庇克莱大歌剧院最高审判席",
-    "action": "戏剧性端坐于华贵天鹅绒审判椅上，单手优雅扶帽微俯身倾听",
+    "action": "戏剧性端坐于华贵天鹅绒审判椅上，单手扶腮微俯身俯瞰下方舞台",
     "timeOfDay": "下午",
-    "lighting": "金色水晶吊灯顶光与蔚蓝水幕泛光",
-    "camera": "cowboy shot, low angle",
-    "mood": "戏剧高雅",
+    "lighting": "theatrical sapphire spotlight and warm gilded chandelier glow against deep velvet shadows",
+    "camera": "slightly elevated angled three-quarter candid wide shot, grand architectural depth，宽画幅",
+    "mood": "theatrical, regal, dramatic",
     "sceneTags": [
       "opera_house",
       "courtroom",
@@ -29,32 +29,78 @@
       "hand_on_hat",
       "theatrical_pose"
     ],
-    "promptProse": "Captured from a dramatic low cowboy angle before the elevated velvet judgement throne of the Opera Epiclese, Furina sits leaning theatrically forward with one gloved hand tipping her hat brim and a lively, commanding smile as she surveys the courtroom below. Warm golden chandelier light from above meets shimmering azure radiance from the water curtain behind her.",
+    "promptProse": "Sitting dramatically upon a towering royal-blue velvet judgment chair, she leans slightly forward with her chin propped on one hand and gazes downward diagonally across the grand stage below. Gilded carved armrests, a polished mahogany balcony rail, and an ornate brass balance scale occupy the luminous foreground edge. A small silver bell, a folded cream parchment docket, and stray blue confetti flakes rest carelessly on the marble ledge near her elbow. Sweeping crimson-and-gold theater boxes curve upward on the left wall, soaring stained-glass arches shimmer along the right gallery, and a massive crystal chandelier floats in the vaulted background. Cool sapphire stage spotlights clash dramatically with warm golden chandelier rays while drifting dust sparkles in the air, framed in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "grand opera house",
-      "courtroom throne",
-      "velvet chair",
-      "sitting",
+      "sitting regally",
       "leaning forward",
-      "hand on hat",
-      "theatrical amused smile",
-      "looking down",
-      "looking at viewer",
-      "blue water curtain",
+      "chin on hand",
+      "looking down diagonally",
+      "off-camera gaze",
+      "velvet judgment chair",
+      "gilded armrests",
+      "mahogany balcony rail",
+      "brass balance scale",
+      "silver handbell",
+      "parchment docket",
+      "marble ledge",
+      "blue confetti flakes",
+      "theater box seats",
+      "stained-glass arches",
       "crystal chandelier",
-      "ornate balcony",
-      "golden overhead light",
-      "cool blue glow",
-      "cowboy shot",
-      "from below",
-      "depth of field"
+      "vaulted ceiling",
+      "grand opera house",
+      "sapphire spotlight",
+      "warm golden glow",
+      "velvet shadows",
+      "sparkling dust motes",
+      "theatrical lighting",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "fantasy architecture"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "official_archon",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "From a dramatic low cowboy angle on the velvet opera-house throne, she leans forward tipping her hat brim with a theatrical smile as golden chandelier light meets the glowing blue water curtain behind."
+    "animaCaption": "She sits regally on a grand velvet judgment chair, leaning forward with one hand resting against her cheek while looking diagonally down at the stage. Carved gilded armrests, a mahogany balcony rail, and a brass balance scale define the foreground. A tiny silver bell, a folded parchment docket, and blue paper flakes sit casually along the marble rail. Ornate theater boxes curve up the left wall, glowing stained-glass arches rise on the right, and a crystal chandelier spans the rear ceiling. Sapphire spotlight beams meet warm golden glow as dust sparkles in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.15,
+      0.3,
+      0.9,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "ornate brass balance scale and folded parchment docket on marble rail",
+        "bbox": [
+          0.58,
+          0.68,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "curved gilded opera box seats lining the left wall",
+        "bbox": [
+          0.06,
+          0.02,
+          0.7,
+          0.25
+        ]
+      },
+      {
+        "caption": "grand crystal chandelier suspended high in the vaulted background",
+        "bbox": [
+          0.02,
+          0.66,
+          0.26,
+          0.94
+        ]
+      }
+    ]
   }
 }

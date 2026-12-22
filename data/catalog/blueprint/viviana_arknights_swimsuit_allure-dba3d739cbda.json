@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "viviana_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3289,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "viviana_arknights_swimsuit_allure",
     "characterId": "viviana_arknights",
-    "title": "薇薇安娜 · 烛光海滩的骑士诗篇",
+    "title": "薇薇安娜 · 烛光海滩的暮色诗篇",
     "category": "夏日海滩",
-    "action": "端坐在铺着白亚麻布的沙滩椅边，纤手轻护着玻璃灯罩内摇曳的微弱烛光，金眸温润如晨曦，鹿耳轻柔垂落，宛如从卡西米尔骑士叙事诗中走出的梦幻贵女",
-    "location": "暮色降临后点起防风蜡烛的私享沙滩餐台旁",
+    "action": "端坐在铺着亚麻布的木质沙滩椅边，纤手轻护玻璃防风灯罩内的温暖烛焰，鹿耳微微放松，视线垂向杯中倒影",
+    "location": "暮色海边私享沙滩餐区，白亚麻布长桌、玻璃防风烛灯与静谧海浪",
     "timeOfDay": "傍晚",
-    "lighting": "玻璃防风灯内的暖黄烛光为主光源，背景是深邃暗蓝夜海",
-    "camera": "medium close-up, slightly low-angle three-quarter candlelight view across the twilight beach table",
-    "mood": "圣洁高雅、温柔诗意、骑士风度",
+    "lighting": "玻璃灯罩暖金烛光映亮桌面与近处白沙，背景是深紫暮蓝海天交界",
+    "camera": "略高角度四分之三广角取景，柔美电影浅景深",
+    "mood": "梦幻、优雅、浪漫、宁静",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "海滨暮色降临，防风烛灯摇曳生姿。薇薇安娜身穿烛骑士金辉薄纱圣洁分体泳裙，端坐在白亚麻扶手椅旁。纤手轻抚烛罩，金色眼眸盛满如诗般静谧的温情。海风轻掠金发与鹿耳，在烛光与暗蓝潮声中，她为你营造了一片如梦似幻的避风港湾。",
+    "description": "暮色降临的私享沙滩餐台旁，她安静坐在铺着白亚麻布的沙滩椅上，轻护防风灯罩中摇曳的烛光。",
     "outfitId": "pearl_candle_corset_swimsuit",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,25 +39,35 @@
       "low_angle"
     ],
     "promptTokens": [
-      "sitting",
-      "beach chair",
-      "white table",
-      "holding lantern",
-      "candle",
-      "gentle smile",
-      "looking at viewer",
-      "beach",
-      "ocean",
-      "dusk",
-      "twilight",
-      "candlelight",
-      "medium close-up",
-      "three-quarter view",
-      "slightly low angle"
+      "sitting gracefully",
+      "wooden beach chair",
+      "looking down",
+      "hurricane lantern",
+      "shielding flame",
+      "twilight beach",
+      "driftwood table",
+      "candle jar",
+      "glass goblet",
+      "folded linen cloth",
+      "open poetry book",
+      "seashell",
+      "straw basket",
+      "white sand",
+      "cabana poles",
+      "string lights",
+      "calm ocean waves",
+      "twilight sky",
+      "golden candlelight",
+      "cool blue dusk",
+      "sea breeze",
+      "dreamy atmosphere",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Captured from an elegant slightly low three-quarter perspective across a linen-draped twilight beach table, Viviana shields a glowing glass candle lantern with both hands in her pearl-white swim corset and flowing sheer gold chiffon as amber flame lights her serene, poetic smile.",
-    "animaCaption": "Framed from a poetic slightly low three-quarter angle across the white linen beach table at dusk, Viviana shelters a flickering glass hurricane lantern with both hands in her pearl-white silk swim corset draped with sheer gold chiffon. Warm amber candlelight catches her golden eyes and deer horns against the darkening ocean.",
+    "promptProse": "She sits gracefully on a wooden beach chair draped with a white linen cloth, shielding a hurricane lantern's trembling amber flame while looking down toward the candlelight. A rustic driftwood table before her displays a second glowing candle jar, a tall goblet of sparkling water, and a folded linen cloth. An open book of poetry weighted by a pale shell, a braided straw basket near her feet, and scattered cool sand decorate the corner. Timber cabana poles strung with warm bulbs frame the left edge, while indigo waves lap beneath a twilight horizon across the right background. Golden lantern glow contrasts with velvety dusk blue as sea breeze flickers the flame in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "She sits on a wooden beach chair with white linen, shielding a hurricane lantern flame while looking down softly. A driftwood table holds another candle jar, a sparkling water goblet, and a folded linen cloth. An open poetry book under a seashell, a straw basket near her feet, and scattered sand add coastal detail. Cabana poles with string lights frame the left, while calm twilight waves stretch across the right background. Golden lantern light contrasts with dusk sea blue as breeze sways the flame in a slightly elevated three-quarter view, candid wide shot.",
     "nsfwTokens": [
       "white swimsuit",
       "corset",
@@ -67,6 +77,41 @@
       "cleavage"
     ],
     "nsfwProse": "She wears a structured pearl-white silk swim corset draped with translucent golden chiffon sashes and a flowing sheer skirt train.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.25,
+      0.87,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "Driftwood table with glowing glass candle jars and goblet",
+        "bbox": [
+          0.56,
+          0.06,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "Timber cabana pole strung with warm twilight bulbs",
+        "bbox": [
+          0.04,
+          0.02,
+          0.5,
+          0.2
+        ]
+      },
+      {
+        "caption": "Indigo ocean waves under dusk evening sky",
+        "bbox": [
+          0.1,
+          0.74,
+          0.52,
+          0.96
+        ]
+      }
+    ]
   }
 }

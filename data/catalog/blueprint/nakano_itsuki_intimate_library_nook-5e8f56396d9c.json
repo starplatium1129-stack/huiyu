@@ -1,46 +1,94 @@
 {
   "kind": "blueprint",
   "id": "nakano_itsuki_intimate_library_nook",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1977,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "nakano_itsuki_intimate_library_nook",
-    "title": "中野五月 · 书架深处的心跳距离",
+    "title": "中野五月 · 书架深处的静谧角落",
     "outfitId": "asahi_high_school_uniform",
     "category": "私密温存",
-    "description": "黄昏时分幽静的图书馆狭窄过道中，两人在寻找同一本书时不经意贴近。昏黄夕照斜穿书架缝隙，五月心跳如擂鼓，红透耳根地微微仰头对视。",
-    "recommendedSize": "832x1216",
-    "location": "narrow shadowed library aisle",
-    "action": "昏黄夕照斜穿书架缝隙，五月心跳如擂鼓，红透耳根地微微仰头对视",
+    "description": "昏黄夕照斜穿狭长安静的图书馆书架缝隙，她靠坐在书架尽头的矮梯旁，微微侧头凝望窗缝透进的暖光与摊开的书页。",
+    "recommendedSize": "1536x960",
+    "location": "图书馆安静的书架尽头角落",
+    "action": "倚靠在书架尽头的木质踏梯旁，怀里半扶一本厚精装书，侧头看向斜照进书廊的夕阳微尘",
     "timeOfDay": "dusk",
-    "lighting": "narrow rays of sunset slicing through dusty library shadows",
-    "camera": "close-up",
-    "mood": "屏息动情",
-    "promptProse": "In a secluded, narrow library aisle between tall wooden bookshelves, Nakano Itsuki backs gently against the shelves at dusk. With her red cardigan and uniform slightly disheveled from reaching upward, she looks up with wide, intensely blushing eyes in breathless proximity.",
+    "lighting": "狭长夕阳金束从高窗斜切而过，在深褐书脊与空中浮尘上留出明亮暖带",
+    "camera": "沿书架过道略低机位斜拍，利用两侧书脊制造纵深与柔和散景",
+    "mood": "静谧私密、心跳微微加速、温暖沉静",
+    "promptProse": "She leans back casually against a wooden rolling ladder tucked at the end of a narrow library aisle, tilting her head to the side away from the viewer while cradling an open hardcover volume across her lap. Two stacked reference books, a brass page clip, and a slender wooden bookmark rest on the step beside her elbow. Fine dust motes drift near loose sticky notes, a chipped pencil, and worn spine labels lining the lower oak shelf. Tall dark-wood bookcases pack the left wall in tight perspective, a sunlit plaster alcove frames the right edge, and distant arched windows glow behind rows of stacks. Amber late-afternoon shafts slice through deep mahogany shadows as drifting dust glints in the breeze, shot from a low-angle three-quarter wide view with shallow depth of field.",
     "promptTokens": [
-      "standing",
-      "holding book",
-      "looking up",
-      "wide eyes",
-      "heavy blush",
-      "parted lips",
-      "library",
-      "bookshelf",
-      "narrow aisle",
-      "sunset",
-      "golden hour",
-      "sunbeams",
-      "slightly high angle",
+      "leaning against ladder",
+      "sitting",
+      "looking to the side",
+      "open hardcover book",
+      "library aisle",
+      "wooden rolling ladder",
+      "stacked books",
+      "brass page clip",
+      "wooden bookmark",
+      "sticky notes",
+      "worn pencil",
+      "spine labels",
+      "oak bookshelves",
+      "plaster alcove",
+      "arched windows",
+      "dust motes",
+      "amber sunbeam",
+      "late afternoon light",
+      "deep shadows",
+      "mahogany wood",
+      "quiet nook",
+      "warm and cool contrast",
+      "low-angle wide shot",
       "three-quarter view",
-      "close-up"
+      "depth of field",
+      "candid framing",
+      "photo background",
+      "intimate calm"
     ],
     "negativeTokens": [],
-    "animaCaption": "Backed against tall wooden bookshelves in a quiet library aisle, she clutches a book and looks up with wide, flustered eyes and deeply flushed cheeks. Narrow shafts of golden sunset slice through the dusty shadows.",
+    "animaCaption": "She leans seated against a wooden library ladder in a narrow aisle, gazing sideways toward golden light while resting an open hardcover book across her lap. Stacked reference volumes, a brass clip, and a thin wooden bookmark sit on the ladder step beside her. Tiny dust motes float past loose sticky notes, a worn pencil, and faded spine tags on the lower shelf. Dense oak bookshelves crowd the left perspective, a warm plaster wall borders the right, and arched windows glow far behind. Slanted dusk sunlight cuts across deep mahogany shadows as motes swirl gently, captured in a candid low-angle wide shot.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "characterId": "nakano_itsuki"
+    "characterId": "nakano_itsuki",
+    "mossCharacterBox": [
+      0.18,
+      0.36,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "open hardcover book resting near the wooden ladder",
+        "bbox": [
+          0.56,
+          0.34,
+          0.72,
+          0.54
+        ]
+      },
+      {
+        "caption": "tall oak bookshelves filled with worn volumes",
+        "bbox": [
+          0.06,
+          0.02,
+          0.9,
+          0.3
+        ]
+      },
+      {
+        "caption": "stacked reference books on the lower step",
+        "bbox": [
+          0.68,
+          0.66,
+          0.86,
+          0.84
+        ]
+      }
+    ]
   }
 }

@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phoebe_sc10",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3310,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "全裸仰躺纯白床单，双手轻按胸口潮红喘息",
+    "action": "侧蜷坐在洁白亚麻铺就的木床边，双手轻抱一只柔软的亚麻靠枕，低垂眼帘望向床头暖黄的烛焰",
     "adult": true,
-    "animaCaption": "Lying completely nude on white linen sheets with her golden hair spread across the pillow, she gazes up with teary blue eyes, parted lips, and a deep crimson blush in warm candlelight.",
-    "camera": "中近景，俯视视角",
+    "animaCaption": "She sits curled on a wooden bed draped in white linen blankets, hugging a soft pillow while looking aside at a glowing bedside candle. An oak nightstand holds a beeswax candle in clay, a steaming chamomile teacup, and a cloth-bound journal. A sprig of dried lavender, wax drips, and a folded linen cloth near her feet add simple warmth. A recessed stone window opens on the left, a wooden chair and bookshelf sit on the right, and plaster walls fill the background. Warm candlelight contrasts with slate shadows as steam rises gently in a slightly elevated wide shot.",
+    "camera": "微俯拍斜角广角构图，突出朴素纹理与温暖光影",
     "category": "深层欢愉",
     "characterId": "phoebe_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "纯白亚麻床单上，全裸的菲比金发铺散在枕间，颈间金色圣徽随急促呼吸轻晃，她双颊潮红、眼角挂着晶莹泪珠仰望镜头。",
+    "description": "修道院朴素而温暖的寝室里，厚实的石墙隔绝了海风寒意，矮桌上的小蜡烛与洋甘菊热茶散发着安神香气。",
     "id": "wuwa_phoebe_sc10",
-    "lighting": "床畔暖金烛火勾勒雪白肌肤柔和光晕",
+    "lighting": "温和的单一烛火在粗糙石墙与亚麻织物上营造出包裹感极强的光圈",
     "location": "修道院烛光亚麻床榻",
     "mature": true,
-    "mood": "纯真沉沦",
+    "mood": "温和、朴素、令人安心的宁静",
     "negativeTokens": [
       "clothes",
       "censored"
@@ -34,30 +34,38 @@
       "sweat"
     ],
     "outfitId": "candlelight_sanctuary_nude_r18",
-    "promptProse": "Resting completely nude upon soft white linen sheets in a candlelit chamber, Phoebe spreads her golden hair across the pillow, her bare chest rising and falling with tearful, overwhelmed breath.",
+    "promptProse": "She curls comfortably on the edge of a simple timber bed draped in unbleached white linen blankets, hugging a soft square pillow lightly while looking aside toward a small candle flame on the bedside table. On the rough oak nightstand stand a stubby beeswax taper in a clay holder, a steaming porcelain mug of chamomile tea, and a cloth-bound journal closed with a thin cord. A dried sprig of lavender, faint wax drips across the saucer, and a folded linen cloth near her feet adds warmth. A stone window frames dark cypress trees left, a wooden chair and bookshelf rest right, and plaster walls glow behind. Golden candlelight wraps tightly against cool deep slate shadows as thin steam spirals off the teacup, framed from a slightly elevated oblique wide shot.",
     "promptTokens": [
-      "long hair",
-      "hair spread out",
-      "necklace",
-      "nude",
-      "completely nude",
-      "bare breasts",
-      "nipples",
-      "lying",
-      "on back",
-      "spread legs",
-      "heavy blush",
-      "teary eyes",
-      "parted lips",
-      "looking at viewer",
-      "bed",
-      "white linen sheets",
-      "candlelight",
-      "warm lighting",
-      "from above",
-      "medium close-up"
+      "curling on bed",
+      "hugging pillow",
+      "looking aside",
+      "off-camera gaze",
+      "timber bed",
+      "white linen blanket",
+      "soft pillow",
+      "oak nightstand",
+      "beeswax candle",
+      "clay holder",
+      "porcelain teacup",
+      "chamomile tea",
+      "cloth-bound journal",
+      "dried lavender",
+      "folded linen cloth",
+      "stone window",
+      "cypress trees",
+      "wooden chair",
+      "bookshelf",
+      "plaster walls",
+      "warm candlelight",
+      "slate shadows",
+      "rising steam",
+      "monastery bedroom",
+      "slightly elevated wide shot",
+      "oblique angle",
+      "depth of field",
+      "peaceful calm"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -76,6 +84,41 @@
       "medium close-up"
     ],
     "timeOfDay": "深夜",
-    "title": "菲比 · 烛光亚麻床榻全裸蜷身轻颤"
+    "title": "菲比 · 修道院烛光亚麻床榻的安眠夜",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "oak nightstand with candle and steaming teacup",
+        "bbox": [
+          0.46,
+          0.68,
+          0.84,
+          0.9
+        ]
+      },
+      {
+        "caption": "recessed stone window showing dark cypress trees",
+        "bbox": [
+          0.08,
+          0.04,
+          0.54,
+          0.26
+        ]
+      },
+      {
+        "caption": "folded linen cloth beside bed edge",
+        "bbox": [
+          0.68,
+          0.24,
+          0.86,
+          0.44
+        ]
+      }
+    ]
   }
 }

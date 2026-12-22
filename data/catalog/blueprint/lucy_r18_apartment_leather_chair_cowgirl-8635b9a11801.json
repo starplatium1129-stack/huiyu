@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "lucy_r18_apartment_leather_chair_cowgirl",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1110,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:20:28.393381800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "独自跨坐皮椅，一手抓椅背、一手腿间自抚",
+    "action": "斜坐在宽大复古真皮扶手椅内，单手轻扣扶手边沿，偏头望向窗外城市夜色",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "low angle, three quarter view, medium shot",
+    "camera": "略高斜角广角取景，以窗框与低矮边几作前景层次，凸显空旷而柔和的都市孤独感",
     "category": "深层欢愉",
     "characterId": "lucy_cyberpunk",
     "coverageTags": [
       "cowgirl"
     ],
-    "description": "成年露西独自跨坐深色皮椅，金属裙堆至腰际，一手抓椅背、一手在腿间自抚，断开的接口线只留在墙面。",
+    "description": "深夜高层公寓落地窗前，城市霓虹斜映暗色木地板，她蜷坐在复古真皮高背扶手椅上，视线转向窗外远去的流光车轨。",
     "id": "lucy_r18_apartment_leather_chair_cowgirl",
     "kreaStyleHint": "r18_sensual_cg",
-    "lighting": "夜之城顶层公寓全景窗外赛博霓虹绚彩与室内柔暗地灯",
-    "location": "公寓复古真皮高背扶手单人椅",
-    "mood": "极乐沉沦",
+    "lighting": "窗外冷青与洋红霓虹光晕斜照皮椅纹理，室内仅余落地阅读灯微弱暖黄",
+    "location": "摆放复古真皮高背扶手单人椅的深夜高层公寓",
+    "mood": "冷清、梦幻、微带赛博都市余韵的深夜静思",
     "negativeTokens": [],
     "nsfwProse": "Her iridescent silver silk slip dress is gathered high around her waist above sheer black tights pulled aside as she straddles the leather chair and masturbates between her parted thighs.",
     "nsfwTokens": [
@@ -34,23 +34,39 @@
       "masturbation"
     ],
     "outfitId": "neon_evening_dress",
-    "promptProse": "Straddling a vintage dark leather armchair inside her dim high-rise penthouse, Lucy bunches her liquid-silver silk slip dress up around her waist above her sheer black tights. Gripping the tall chair back tightly with one hand, she slips her other hand between her parted thighs to touch herself, disconnected interface cables hanging idle along the far wall. Magenta and cyan Night City neon through the panoramic window crosses the dark leather and her flushed skin.",
+    "promptProse": "She curls sideways into a vintage high-back leather armchair, her fingers gripping the worn armrest as she gazes silently out toward the glowing city skyline. A sleek matte-black floor lamp arches over the midground beside a low smoked-glass side table holding a half-empty tumbler and a slim wireless terminal. Coiled charging wires, a pair of metallic earpieces, and a forgotten ceramic coaster sit scattered along the glass tabletop edge. To the left floor-to-ceiling windows reveal neon high-rises drifting through light haze, on the right minimalist shelving lines the concrete wall, and a dark low-profile bed sits far in the background. Cool cyan and magenta city glow contrasts with a warm tungsten reading bulb as distant traffic streaks blur softly, captured in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "straddling",
-      "leather chair",
-      "cables",
-      "heavy blush",
-      "looking at viewer",
-      "window",
-      "city lights",
-      "neon lights",
-      "magenta light",
-      "blue light",
-      "night",
-      "from below",
-      "medium shot"
+      "curled in armchair",
+      "looking out window",
+      "off-camera gaze",
+      "vintage leather chair",
+      "worn armrest",
+      "floor lamp",
+      "smoked-glass table",
+      "glass tumbler",
+      "wireless terminal",
+      "coiled cable",
+      "metallic earpieces",
+      "ceramic coaster",
+      "floor-to-ceiling window",
+      "neon skyline",
+      "concrete wall",
+      "minimalist shelving",
+      "dark low bed",
+      "soft blanket",
+      "cyan neon glow",
+      "magenta reflection",
+      "warm tungsten light",
+      "light city haze",
+      "urban apartment",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cyber aesthetic",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "cowgirl_position",
@@ -61,8 +77,43 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "露西 · 公寓皮椅跨坐主动骑乘起伏",
-    "animaCaption": "Straddling the dark leather armchair with her silver silk slip dress gathered at her waist, Lucy grips the chair back with one hand while masturbating between her parted thighs with the other. Cyan and magenta neon from the penthouse window washes across her flushed glance and the loose wall cables.",
-    "compositionIntent": "single"
+    "title": "公寓皮椅的霓虹独坐",
+    "animaCaption": "She curls sideways in a vintage leather high-back armchair, gripping the worn armrest while looking out toward the glowing city skyline. A matte-black floor lamp curves nearby beside a smoked-glass table holding a half-empty tumbler and a thin wireless terminal. Coiled cables, small metallic earpieces, and a ceramic coaster rest casually across the dark glass surface. Tall windows show hazy neon towers on the left, concrete shelves occupy the right, and a low dark bed anchors the far background. Cool cyan neon meets a warm tungsten bulb as distant city lights shimmer, shot from a slightly elevated wide angle.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.32,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "a smoked-glass side table with a glass tumbler and thin terminal",
+        "bbox": [
+          0.56,
+          0.68,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "floor-to-ceiling windows overlooking a hazy neon city skyline",
+        "bbox": [
+          0.06,
+          0.04,
+          0.66,
+          0.3
+        ]
+      },
+      {
+        "caption": "minimalist dark shelving mounted on the right concrete wall",
+        "bbox": [
+          0.12,
+          0.74,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

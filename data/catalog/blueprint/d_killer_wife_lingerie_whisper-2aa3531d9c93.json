@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "d_killer_wife_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3452,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "d_killer_wife_lingerie_whisper",
     "characterId": "d_killer_wife",
-    "title": "D：杀手妻子 · 料理台后的伪装贤妻",
+    "title": "D · 料理台前的静谧午后",
     "category": "私密内衣",
-    "action": "侧身靠在厨房料理台旁，手里拿着刚切好的苹果片，嘴角带着温柔人妻的甜美假笑，身后围裙口袋却暗藏特工短匕",
-    "location": "伪装夫妻安全屋厨房大理石料理台前",
+    "action": "倚靠在厨房大理石料理台旁，轻持切好的苹果片，视线垂向桌面水果刀",
+    "location": "午后光影斑驳的安全屋厨房大理石料理台前",
     "timeOfDay": "午后至深夜",
-    "lighting": "厨房吸顶式暖白射灯聚焦在刀具与雪白细褶雪纺围裙吊带上，营造出温馨却暗藏杀机的黑色幽默",
-    "camera": "优雅迷人的近景半身像，将完美娇妻的贤惠与冷血杀手的致命反差展现得淋漓尽致",
-    "mood": "甜蜜伪装、致命反差、暗流涌动的夫妻扮演",
+    "lighting": "窗隙漏入斜切阳光，在深色大理石纹理与金属厨具上勾勒冷冽高光",
+    "camera": "侧向略高三分之二广角抓拍，前景果盘虚化，景深层次清晰",
+    "mood": "日常温婉表面下暗藏克制与张力的午后氛围",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",
-    "description": "潜入任务的安全屋内。代号为D的顶尖杀手换上了一套纯白细褶雪纺深V围裙吊带睡裙，金发随意挽起，像极了新婚燕尔的温柔妻子。她斜靠在大理石料理台边，戴着隔热手套将一瓣刚削好的兔子苹果递到你嘴边，脸上挂着无懈可击的甜美微笑，后腰的围裙带下却隐隐泛着陶瓷匕首的寒光——「亲爱的，辛苦了一整天……吃点水果吧？……不用紧张，只要目标还没出现，今晚我就是你最忠诚、最温柔的合法妻子哦♡」",
+    "description": "柔和的午后光线穿过百叶窗洒在厨房大理石料理台上，她安静倚靠在台面边缘，手里拿着一小盘刚切好的清脆苹果片，目光微微垂向砧板与泛着冷光的金属水果刀，神情温柔却暗含深沉。",
     "outfitId": "covert_chiffon_apron_chemise",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,29 +37,79 @@
       "deadly_wife"
     ],
     "promptTokens": [
-      "kitchen",
-      "marble counter",
-      "leaning",
-      "holding apple",
-      "apple slice",
-      "offering food",
-      "kitchen knife",
-      "hidden dagger",
-      "sweet smile",
-      "looking at viewer",
-      "spotlight",
-      "warm overhead lighting",
+      "leaning on counter",
+      "holding saucer",
+      "looking down",
+      "gazing aside",
+      "marble kitchen counter",
+      "wooden cutting board",
+      "sliced apples",
+      "stainless paring knife",
+      "glass bowl",
+      "espresso mug",
+      "folded linen dishcloth",
+      "spice rack",
+      "ceramic backsplash",
+      "venetian blinds",
+      "diagonal sunbeams",
+      "pendant lamp",
+      "shadowed hallway",
+      "warm highlights",
+      "cool marble reflections",
+      "dust motes",
+      "modern kitchen",
+      "quiet tension",
+      "refined everyday clutter",
+      "slightly elevated angle",
       "three-quarter view",
-      "upper body"
+      "candid wide shot",
+      "depth of field",
+      "afternoon",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "D in her 'loving wife' undercover persona, waiting by the kitchen island late in the evening. Dressed in a sheer, pleated white chiffon apron chemise featuring a deep-V neckline, she tenderly offers an apple slice. Her perfectly warm matrimonial smile is subtly sharpened by cold, calculating agent eyes as her hand brushes near a concealed ceramic blade. Bright recessed kitchen ceiling spotlights focus sharply upon the marble countertop, glinting off metallic culinary blades and her pristine white apron ties.",
-    "animaCaption": "Leaning by the marble kitchen island in a sheer deep-V white chiffon apron chemise, she sweetly offers an apple slice while hiding a blade behind her waist. Warm ceiling spotlights glint across the counter and lace.",
+    "promptProse": "She leans sideways against a cool marble kitchen counter, holding a ceramic saucer of freshly sliced apple wedges while looking down quietly toward a wooden cutting board. A gleaming stainless steel paring knife rests neatly beside half a cored red apple and a small glass bowl of pale lemon water. Everyday kitchen clutter includes a matte black espresso mug, a folded linen dishcloth near the sink edge, and a spice rack tucked along the backsplash. On the left sunlit Venetian blinds slice crisp light bands across the cabinets, while to the right dark hallway shadows retreat behind a hanging ceramic pendant lamp. Warm diagonal sunbeams clash against cool slate countertop reflections as dust motes hover in the still air in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She leans casually against a marble kitchen counter, holding a saucer of sliced apples while gazing down at the wooden cutting board. A stainless paring knife rests beside half a red apple and a small bowl of lemon water. Everyday details include a black espresso mug, a folded linen dishcloth, and a tidy spice rack. Sunlit Venetian blinds streak light across the left cabinets, while a shadowed hallway recedes beneath a pendant lamp on the right. Crisp warm sunbeams balance cool marble reflections as faint dust drifts in a slightly elevated candid wide shot.",
     "nsfwTokens": [
       "white chemise",
       "sheer apron",
       "cleavage"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.14,
+      0.25,
+      0.9,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "cutting board with paring knife and apple",
+        "bbox": [
+          0.62,
+          0.62,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "venetian blinds casting diagonal sunbeams",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "pendant lamp above shadowed doorway",
+        "bbox": [
+          0.06,
+          0.72,
+          0.4,
+          0.94
+        ]
+      }
+    ]
   }
 }

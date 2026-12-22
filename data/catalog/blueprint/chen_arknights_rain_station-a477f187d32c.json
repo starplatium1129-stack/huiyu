@@ -1,41 +1,56 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_rain_station",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 541,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
-    "action": "站在湿滑站台上，将透明雨伞向刚下车的人侧倾",
-    "camera": "three quarter view, cowboy shot",
+    "action": "微倚雨夜站台金属柱，手握微倾透明长柄伞，侧眸注视驶离的列车红光",
+    "camera": "略低三四分广角镜头，借黄色盲道与铁轨延伸透视",
     "category": "泰拉都市",
     "characterId": "chen_arknights",
-    "description": "暴雨倾盆的龙门城际列车站台边缘，陈撑着一把透明雨伞静静等候在雨幕之中，雨滴在伞面上敲击出密集的鼓点。看到列车舱门打开走出的你，她快步上前将伞倾斜过去——「路上辛苦了。车已经备好，我们直接回近卫局。」",
+    "description": "雨夜的龙门车站湿滑站台上，陈微倚着钢柱扶手，手握微斜的透明雨伞遮向身旁空位，目光冷峻地追随驶离的列车尾灯。",
     "id": "chen_arknights_rain_station",
-    "lighting": "车门内的暖光落在湿地，站台冷光打亮伞上的雨珠",
-    "location": "龙门车站",
-    "mood": "清冷坚毅",
+    "lighting": "头顶冷白荧光灯管与列车绯红尾灯、城市青蓝霓虹倒影交融",
+    "location": "夜间霓虹与雨丝交织的龙门开放式地铁站台",
+    "mood": "冷峻、克制、都市孤寂",
     "negativeTokens": [],
     "outfitId": "lgd_detective_undercover",
-    "promptProse": "At Lungmen station, Ch’en stands a step back from the yellow strip beside the rails, one hand in her charcoal trench coat pocket. She tilts a single clear umbrella toward the arriving passenger beside the camera. The train runs away behind her, its amber-lit windows reflected under the canopy columns and along the wet platform. Cool rain outlines the umbrella rim while warm carriage light reaches the pleats of her coat. The three-quarter view includes her face, the umbrella and the far end of the platform.",
+    "promptProse": "Ch'en leans slightly against a rain-streaked steel station pillar safely behind the yellow tactile strip, tilting a single clear plastic umbrella slightly away from her while looking down the tracks after the departing train. A small metal thermos, a damp folded paper transit map, and glistening puddles streaked with neon reflections sit near her feet on the wet concrete. Water beads heavily down the pillar rivets, discarded ticket stubs soak beside the drain grating, and wet wheel spray lingers in the air above the platform edge. Glowing red taillights recede sharply along dark steel rails to the left, while blurred illuminated signs and drenched city towers rise behind the canopy on the right. Harsh fluorescent platform light contrasts with crimson tailglow and cyan neon puddles as slanting rain streaks past in a low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "train station",
-      "platform",
-      "train",
-      "standing",
-      "hand in pocket",
+      "1girl",
+      "solo",
+      "dragon horns",
+      "leaning against pillar",
+      "looking away",
       "holding umbrella",
-      "transparent umbrella",
-      "rain",
-      "night",
-      "puddle",
-      "reflection",
-      "looking at viewer",
-      "warm carriage light",
+      "clear umbrella",
+      "rainy night",
+      "train station",
+      "wet platform",
+      "yellow tactile strip",
+      "steel pillar",
+      "metal thermos",
+      "damp paper map",
+      "ticket stubs",
+      "drain grate",
+      "glossy puddles",
+      "departing train",
+      "red taillights",
+      "wet rails",
+      "neon city",
+      "fluorescent light",
+      "cyan reflection",
+      "crimson glow",
+      "slanting rain",
+      "photo background",
+      "low angle",
       "three-quarter view",
-      "cowboy shot"
+      "wide shot",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "train station",
       "holding umbrella",
@@ -45,7 +60,42 @@
       "night"
     ],
     "timeOfDay": "雨夜",
-    "title": "陈 · 雨夜车站",
-    "animaCaption": "Standing beside the rain-slick tracks with one hand tucked in her trench coat pocket, she tilts her single clear umbrella toward the arriving passenger. Warm amber train windows reflect along the wet platform behind her."
+    "title": "陈 · 雨夜站台待车",
+    "animaCaption": "Ch'en leans against a steel station pillar behind the yellow strip, tilting a clear umbrella while looking down the tracks after the departing train. A metal thermos and a damp transit map sit near glistening puddles at her feet. Rain beads down pillar rivets beside soaked ticket stubs near the drain grate. Red taillights vanish along wet rails to the left, while neon city towers rise behind the canopy on the right. Cold fluorescent light meets red tailglow and cyan puddles in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.12,
+      0.3,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "open clear plastic umbrella tilted outward over platform edge",
+        "bbox": [
+          0.08,
+          0.16,
+          0.44,
+          0.66
+        ]
+      },
+      {
+        "caption": "wet concrete puddle reflecting glowing cyan and red neon",
+        "bbox": [
+          0.72,
+          0.62,
+          0.96,
+          0.94
+        ]
+      },
+      {
+        "caption": "departing train red taillights receding down steel tracks",
+        "bbox": [
+          0.36,
+          0.04,
+          0.6,
+          0.26
+        ]
+      }
+    ]
   }
 }

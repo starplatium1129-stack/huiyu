@@ -1,41 +1,59 @@
 {
   "kind": "blueprint",
   "id": "hoshino_ai_stage_off_shoulder",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 950,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:42:14.601948+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
-    "action": "追光下抛飞吻",
-    "camera": "three quarter view, cowboy shot",
+    "action": "屈膝坐靠舞台边缘低音音箱，轻握无线麦克风，侧望观众席荧光海",
+    "camera": "微低三分之二宽广侧角抓拍，背景彩带与光斑层次虚化",
     "category": "舞台演出",
     "characterId": "hoshino_ai",
     "coverageTags": [],
-    "description": "剧场公演的舞台上，星野爱换上露肩粉裙与蓝领结，手指轻点唇边抛出一个飞吻，白丝与黑鞋在追光下划出利落的弧线——「这份心意，要好好收下哦。」",
+    "description": "夜晚座无虚席的剧场舞台边缘，她半蹲俯身轻握无线麦克风，侧望台下宛如星海般的荧光棒海洋。",
     "id": "hoshino_ai_stage_off_shoulder",
-    "lighting": "追光与舞台灯",
-    "location": "剧场舞台",
-    "mood": "灵动撩人",
+    "lighting": "耀眼冷白追光斜扫过粉紫舞台烟雾，与台下暖粉荧光海形成梦幻对撞",
+    "location": "星光与追光交织的夜间剧场舞台",
+    "mood": "闪耀、热烈、极具感染力的舞台高光",
     "negativeTokens": [],
     "outfitId": "stage_off_shoulder",
-    "promptProse": "Center stage during a dazzling theater performance at night, Hoshino Ai shines in her off-shoulder pink idol dress, blue necktie, and white thigh-highs beneath a brilliant follow spotlight. Holding her handheld microphone down at one side, she touches her free fingertips playfully to her lips and winks toward the audience to send a sparkling blown kiss. Vibrant stage beams and glowing backlights halo her silhouette across the darkened concert hall.",
+    "promptProse": "Crouching lightly atop a matte black wedge monitor speaker along the curving edge of a dazzling theater stage, she rests one hand on her knee and grips a gleaming wireless microphone while looking to the side out over the cheering glowing audience. Scattered metallic pink confetti strips and a coiled backup cable lie across the scuffed dark stage floor in the foreground. Glowing floor marking tape, a small open bottle of water, and fallen paper streamers gather near her feet beside the stage lip. Towering truss rigs lined with magenta spotlights blaze through haze to the left, while thousands of pastel penlights ripple across the darkened theater tiers on the right. Brilliant white follow-spot beams slice through violet stage smoke as confetti flutters downward, captured in a slightly low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "standing",
-      "blowing kiss",
-      "hand to mouth",
-      "holding microphone",
-      "microphone",
-      "wink",
-      "smile",
-      "looking at viewer",
-      "stage",
-      "stage lights",
-      "spotlight",
+      "1girl",
+      "solo",
+      "crouching",
+      "monitor speaker",
+      "looking to the side",
+      "profile",
+      "wireless microphone",
+      "theater stage",
+      "stage edge",
+      "metallic confetti",
+      "paper streamers",
+      "coiled cable",
+      "floor tape",
+      "water bottle",
+      "truss rigs",
+      "magenta spotlights",
+      "follow spotlight",
+      "penlights",
+      "glowing crowd",
+      "audience",
+      "stage smoke",
       "night",
-      "three quarter view",
-      "cowboy shot"
+      "live concert",
+      "idol stage",
+      "violet haze",
+      "white rim light",
+      "falling confetti",
+      "slightly low angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "theater",
       "stage",
@@ -46,10 +64,45 @@
       "night"
     ],
     "timeOfDay": "夜晚",
-    "title": "星野爱 · 剧场公演",
+    "title": "星野爱 · 剧场公演追光瞬间",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Standing center stage beneath a dazzling follow spotlight in her off-shoulder pink idol costume, Ai holds her microphone in one hand and touches her lips to blow a winking kiss toward the audience. Bright concert beams flare behind her across the theater.",
-    "compositionIntent": "single"
+    "animaCaption": "She crouches on a black wedge monitor along the theater stage edge, gripping a wireless microphone and looking to the side at the crowd. Pink metallic confetti and a coiled cable scatter across the dark floor ahead. Tape marks, a water bottle, and paper streamers rest near her feet. Bright magenta spotlights blaze from truss rigs to the left, while glowing penlights fill the dark theater on the right. A white follow spotlight cuts violet stage haze as confetti drifts in a slightly low wide candid shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "truss rigs with blazing magenta stage spotlights",
+        "bbox": [
+          0.02,
+          0.02,
+          0.42,
+          0.28
+        ]
+      },
+      {
+        "caption": "dark stage floor covered with metallic pink confetti",
+        "bbox": [
+          0.68,
+          0.08,
+          0.94,
+          0.34
+        ]
+      },
+      {
+        "caption": "sea of glowing pastel penlights in dark theater",
+        "bbox": [
+          0.34,
+          0.66,
+          0.84,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,35 +1,52 @@
 {
   "kind": "blueprint",
   "id": "firefly_morning_window_stroll",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1868,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "firefly_morning_window_stroll",
     "characterId": "firefly_hsr",
-    "title": "流萤 · 晨曦窗边的治愈轻语",
+    "title": "流萤 · 晨曦窗边的轻缓伸展",
     "category": "现代日常",
     "outfitId": "cozy_dorm_loungewear",
-    "description": "清晨柔和纯净的晨曦穿透白纱窗帘，穿着宽松卫衣的流萤站在窗边，伸开双手轻轻迎接着朝阳。她侧过头来，眼角带着初醒时慵懒又甜美的笑意——「早上好！今天也是崭新的一天呢，一起去散散步吧。」",
-    "action": "在晨光窗边张开双手伸展腰肢，侧头回眸轻语",
-    "location": "阳光透射的舒适客房窗前",
+    "description": "柔和晨光穿过浅纱窗帘洒满安静客房，她坐在宽阔软垫窗台上舒展双臂，微侧头望向渐渐苏醒的明亮街景。",
+    "action": "坐在铺着软垫的窗台上轻轻舒展双臂，侧头望向窗外澄澈的清晨天色",
+    "location": "晨光洒入的舒适客房软垫窗台",
     "timeOfDay": "早晨",
-    "mood": "明朗温暖",
-    "lighting": "窗帘过滤后的通透晨曦白光",
-    "camera": "side three-quarter view, slightly low angle, cowboy shot",
+    "mood": "温暖、治愈、充满新一天希望的早晨",
+    "lighting": "金色低角度晨曦透过薄纱在地板与床品上投下柔亮光带",
+    "camera": "微高斜三分之二广角构图，轻盈呼吸感景深",
     "promptTokens": [
-      "window",
-      "curtains",
-      "morning light",
+      "sitting on sill",
       "stretching arms",
-      "looking back",
-      "warm smile",
-      "peaceful",
-      "standing",
-      "side three-quarter view",
-      "slightly low angle",
-      "cowboy shot"
+      "looking out window",
+      "off-camera gaze",
+      "window sill",
+      "sheer curtains",
+      "morning rooftops",
+      "ceramic mug",
+      "open paperback",
+      "glass bud vase",
+      "single daisy",
+      "folded blanket",
+      "wooden comb",
+      "oak floor",
+      "cream bookshelf",
+      "cozy bedroom",
+      "golden dawn light",
+      "sunbeam stripes",
+      "floating dust",
+      "gentle breeze",
+      "soft shadows",
+      "airy atmosphere",
+      "pastel sky",
+      "slightly elevated view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "sceneTags": [
       "window",
@@ -41,12 +58,47 @@
       "slightly_low_angle",
       "cowboy_shot"
     ],
-    "promptProse": "Captured from a soft slightly low three-quarter side angle beside sheer white window drapes washed in clear morning sunlight, Firefly stretches languidly in her relaxed loungewear and turns back with a warm, peaceful waking smile.",
+    "promptProse": "She sits comfortably on a wide cushioned window sill framed by sheer white curtains, stretching both arms gently upward while looking out the clear glass toward morning rooftops. On the low bedside table rest a pale ceramic mug, an open paperback book, and a small glass bud vase holding a single daisy. Soft folded blankets, a wooden hair comb, and scattered warm sun stripes lie across the light oak floor near her feet. Sheer billowing drapes soften the left window edge, a neat cream bookshelf lines the right wall, and bright pastel city roofs glow beyond the sunlit glass. Golden dawn rays scatter across floating dust motes while the curtain lifts in a soft breeze in a slightly elevated three-quarter wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Framed from a sunlit slightly low three-quarter side angle beside billowing sheer curtains, Firefly stretches her arms in cozy morning loungewear and turns back with a gentle waking smile."
+    "animaCaption": "She sits on a wide cushioned window sill, stretching her arms softly upward while looking out at sunlit morning rooftops. A ceramic mug, open paperback, and small glass vase sit on the low bedside table. A folded blanket, wooden comb, and glowing sunbeams cross the pale oak floor. Billowing sheer drapes soften the left, a cream bookshelf lines the right, and pastel roofs fill the background. Warm dawn light catches drifting curtains and fine dust in a slightly elevated wide shot.",
+    "mossCharacterBox": [
+      0.19,
+      0.34,
+      0.85,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "sheer billowing white window curtain",
+        "bbox": [
+          0.06,
+          0.04,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "ceramic mug and daisy bud vase on table",
+        "bbox": [
+          0.58,
+          0.68,
+          0.82,
+          0.88
+        ]
+      },
+      {
+        "caption": "sunlit cream wooden bookshelf",
+        "bbox": [
+          0.16,
+          0.74,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

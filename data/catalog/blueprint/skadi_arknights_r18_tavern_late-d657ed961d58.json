@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_r18_tavern_late",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 615,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "坐在酒馆长椅上，一手端着未动的酒杯，另一手留在裙边。",
+    "action": "坐在酒馆长椅上微微倚靠墙板，一手扶着未动的酒杯，低头凝视杯中倒影",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "cowboy shot, eye level, seated figure on the tavern bench",
+    "camera": "微斜高机位广角构图，冷暖对比电影景深",
     "category": "成人",
     "characterId": "skadi_arknights",
-    "description": "打烊后的酒馆里，斯卡蒂穿着黑色连衣裙与暗红衬里的黑外套坐在长椅上。她端着未动的酒杯，另一手留在裙边，琥珀色灯光照着松开的衣襟。",
+    "description": "深夜空旷的港口木质酒馆角落，她独自坐在厚重长椅上，一手轻握尚未动过的琥珀色酒杯，视线低垂望向桌面上晃动的烛影与水痕。",
     "id": "skadi_arknights_r18_tavern_late",
     "kreaStyleHint": "",
-    "lighting": "amber tavern lamps with faint light from the distant windows",
-    "location": "港口小酒馆角落",
-    "mood": "冷艳疏离",
+    "lighting": "昏黄油灯与桌面短烛在深沉阴影中勾勒轮廓",
+    "location": "深夜静谧的港口小酒馆木质角落卡座",
+    "mood": "冷清沉静、带着海港夜雾气息的孤寂感",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -29,25 +29,39 @@
       "collarbone"
     ],
     "outfitId": "tavern_coat_dress",
-    "promptProse": "On the tavern bench, Skadi holds an untouched glass in one hand, the other beside her skirt; amber lamps light her loose neckline and dark-red coat lining. Faint light from the distant windows remains behind the amber-lit bench.",
+    "promptProse": "She sits alone on a worn oak bench in a quiet harbor tavern corner at night, holding an untouched glass while looking down at candlelight on wood. Across the scarred table rest a dark bottle, a brass oil lamp, and a folded linen napkin on a wooden coaster. Water rings stain the tabletop near scattered salt grains, a creased harbor chart lies half-rolled by the wall, and a chipped pewter mug sits forgotten on the adjacent booth ledge. To the left a frosted mullioned window reveals faint harbor fog and distant mast lanterns, while on the right stacked wooden barrels and shelves of dusty bottles recede into the quiet back room. Warm amber lamp glow clashes with cool blue coastal mist creeping past the glass as faint dust motes float in a slightly elevated candid wide shot with deep focus.",
     "promptTokens": [
-      "1girl",
-      "solo",
       "sitting",
-      "tavern",
-      "wooden bench",
-      "open black coat",
-      "red coat lining",
-      "holding wine glass",
-      "cool gaze",
-      "looking at viewer",
-      "night",
-      "amber lamplight",
-      "dim lighting",
-      "cowboy shot",
-      "eye level"
+      "leaning against wall",
+      "looking down",
+      "off-camera gaze",
+      "oak bench",
+      "harbor tavern",
+      "scarred wooden table",
+      "amber glass",
+      "dark glass bottle",
+      "brass oil lamp",
+      "folded linen napkin",
+      "wooden coaster",
+      "water rings",
+      "harbor chart",
+      "pewter mug",
+      "frosted mullioned window",
+      "distant mast lights",
+      "stacked wooden barrels",
+      "bottle shelves",
+      "shadowed corner",
+      "warm amber light",
+      "cool coastal mist",
+      "dust motes",
+      "wood grain texture",
+      "late-night atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "tavern",
@@ -57,7 +71,42 @@
       "wooden"
     ],
     "timeOfDay": "深夜",
-    "title": "斯卡蒂 · 酒馆深夜",
-    "animaCaption": "After hours on the harbor tavern bench, Skadi holds an untouched glass while her open burgundy-lined coat and lowered black dress leave her bare breasts exposed. Warm amber lamplight gleams softly in the dim corner."
+    "title": "深港酒馆 · 残灯木座的静夜独饮",
+    "animaCaption": "She sits on a worn oak bench in a quiet harbor tavern corner at night, holding an untouched glass while looking down at the tabletop reflections. A bottle, brass oil lamp, and folded napkin rest on the scarred table. Water rings stain the wood, a rolled chart rests by the wall, and a mug sits nearby. Foggy mast lights appear through a frosted window on the left, while barrels and bottle shelves vanish into shadow on the right. Amber lamplight meets cool harbor mist in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.13,
+      0.29,
+      0.87,
+      0.69
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass oil lamp and dark glass bottle casting warm light on a scarred wooden table",
+        "bbox": [
+          0.44,
+          0.72,
+          0.78,
+          0.93
+        ]
+      },
+      {
+        "caption": "frosted mullioned window revealing faint misty harbor lights outside",
+        "bbox": [
+          0.09,
+          0.04,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "stacked oak barrels resting quietly beside the back tavern shelf",
+        "bbox": [
+          0.54,
+          0.05,
+          0.88,
+          0.24
+        ]
+      }
+    ]
   }
 }

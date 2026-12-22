@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "archetto_arknights_choir_sheet",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2922,
   "createdAt": "2026-11-04T04:23:37.003933500+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "archetto_arknights_choir_sheet",
     "characterId": "archetto_arknights",
     "outfitId": "publicity_strategy",
     "title": "空弦 · 谱架上的新曲",
     "category": "泰拉日常",
-    "description": "合唱排练前，她把新曲的谱子放上谱架，翻到需要先练习的段落，等其他人到齐。",
-    "location": "排练室",
-    "action": "把乐谱放到谱架上",
+    "description": "傍晚温暖的排练室内，她坐在木质高脚琴凳上，低头将整理好的乐谱平放在雕刻谱架上。",
+    "location": "傍晚木质地板的安静排练室",
+    "action": "坐在木凳上，低头仔细将新乐谱放正于黄铜谱架",
     "timeOfDay": "傍晚",
-    "lighting": "排练室暖灯",
-    "camera": "中景，谱架和乐谱清晰",
-    "mood": "期待",
+    "lighting": "西斜暮光透过格子窗洒在木地板上，与墙角暖黄壁灯交织",
+    "camera": "略高角度四分之三宽幅构图，自然景深虚化前景乐器",
+    "mood": "专注、柔和且充满余韵",
     "sceneTags": [
       "standing",
       "sheet music",
@@ -26,26 +26,80 @@
       "warm light",
       "medium shot"
     ],
-    "promptProse": "Inside the quiet rehearsal room, Archetto carefully sets a fresh page of sheet music onto a metallic music stand, pausing to ensure it is perfectly aligned. Warm, soft golden light from the ceiling fixtures glows across the rehearsal space, highlighting the dark wooden flooring, rows of organized chairs, and the quiet, focused anticipation of the upcoming choir session.",
-    "animaCaption": "Standing in the quiet rehearsal room, she sets a fresh page of sheet music onto a metal stand with both hands, aligning it in calm anticipation. Warm golden ceiling light reflects softly off the dark polished wood floor.",
+    "promptProse": "She sits quietly on a polished wooden rehearsal stool, looking down intently as she adjusts a stack of handwritten sheet music onto a brass-jointed wooden music stand. A cedar violin case rests open on an adjacent bench beside a mechanical metronome and a sharpening pencil resting in a shallow tray. Realistic studio clutter includes curled spare pages held down with small brass clips, a ceramic teacup on a cork coaster, and stray rosin dust near the floorboard seams. To the left, tall gridded windows glow with warm late-afternoon amber light; to the right, timber acoustic paneling and neatly lined spare stools recede into quiet shadow. Golden dusk light contrasts with cool shadowed corners as gentle breeze stirs the top sheet corner, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She sits on a wooden rehearsal stool, looking down while placing handwritten sheet music onto a brass-jointed stand. An open violin case sits beside a mechanical metronome and a pencil tray. Spare pages, brass clips, a ceramic teacup, and subtle rosin dust clutter the practice room. Tall gridded windows glow amber on the left, while wood paneling and spare stools recede on the right. Warm dusk light contrasts with cool shadows as breeze lifts a page corner, framed in an elevated wide shot.",
     "promptTokens": [
-      "standing",
+      "sitting on stool",
+      "looking down",
+      "off-camera gaze",
+      "rehearsal room",
+      "wooden music stand",
       "sheet music",
-      "metallic music stand",
-      "rehearsal room interior",
-      "warm golden light",
-      "dark wooden floor",
-      "organized rehearsal space",
-      "focused anticipation",
-      "medium shot"
+      "brass joints",
+      "wooden stool",
+      "open violin case",
+      "mechanical metronome",
+      "pencil tray",
+      "brass paper clips",
+      "ceramic teacup",
+      "cork coaster",
+      "gridded windows",
+      "acoustic paneling",
+      "spare stools",
+      "polished floorboards",
+      "amber dusk light",
+      "cool shadow",
+      "warm and cool contrast",
+      "fluttering page",
+      "quiet studio",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cinematic mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.26,
+      0.86,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden music stand holding handwritten sheet music",
+        "bbox": [
+          0.36,
+          0.56,
+          0.86,
+          0.8
+        ]
+      },
+      {
+        "caption": "mechanical metronome and open violin case on bench",
+        "bbox": [
+          0.58,
+          0.06,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "tall gridded window glowing with warm amber sunset",
+        "bbox": [
+          0.09,
+          0.04,
+          0.52,
+          0.24
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "nymph_arknights_cake_party",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2886,
   "createdAt": "2026-11-04T04:17:10.952616500+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "nymph_arknights_cake_party",
     "characterId": "nymph_arknights",
     "outfitId": "sweetness_to_the_heart",
     "title": "妮芙 · 蛋糕派对的准备",
     "category": "泰拉日常",
-    "description": "妮芙把最后一颗草莓放到蛋糕上，退后一步检查摆放。盘子边缘沾了点奶油，她又赶紧拿纸擦干净。",
-    "location": "厨房",
-    "action": "把草莓摆到蛋糕上",
+    "description": "上午的厨房飘着奶油甜香，她坐在长木凳上专注俯身，用小夹子将鲜红草莓一颗颗摆上蓬松的白色蛋糕。",
+    "location": "阳光明亮的厨房操作台旁",
+    "action": "坐在厨房木凳上微微前倾，捏着小餐夹将草莓稳稳放在白色蛋糕奶油上，低头全神贯注",
     "timeOfDay": "上午",
-    "lighting": "窗边明亮日光",
-    "camera": "中景，蛋糕和餐桌同框",
-    "mood": "开心",
+    "lighting": "窗外洒入明快上午日光，照亮晶莹草莓籽与细腻奶油波纹",
+    "camera": "略高于桌面的斜侧广角拍摄，聚焦蛋糕装饰细节与周围烘焙杂物",
+    "mood": "欢快期待、细致认真、甜蜜明亮",
     "sceneTags": [
       "standing",
       "decorating cake",
@@ -26,27 +26,80 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "Standing in a bright, festive kitchen decorated with paper pennants, Nymph carefully perches a glossy red strawberry atop a towering whipped-cream birthday cake. Bowls of rainbow sprinkles, frosting spatulas, and spilled flour dusted across the counter surround her playful, proud grin as she prepares for the celebration.",
-    "animaCaption": "Leaning over the flour-dusted counter, she perches a glossy red strawberry atop a tall whipped-cream cake with a proud, playful grin. Bright kitchen daylight lights up bowls of sprinkles and festive paper pennants.",
+    "promptProse": "She perches forward on a sturdy wooden kitchen stool, gazing intently downward away from the viewer while carefully placing a glossy red strawberry atop a frosted white cake using small metal tongs. A porcelain bowl of rinsed berries, a folded parchment piping cone, and a small glass jar of mint leaves sit across the wooden counter. Fine sugar dust, tiny cream smears, and stacked pastel paper plates scatter near a discarded berry stem. A sunlit casement window floods the left wall with warm breeze, hanging copper whisks line the right backsplash, and tidy wooden pantry shelves fill the soft background. Bright late-morning sunlight sparkles off fresh berries against soft pale room shadows as dust drifts lazily, captured in a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She sits leaning forward on a wooden stool at a bright kitchen table, looking down intently while placing a red strawberry onto a white frosted cake. A bowl of rinsed berries, a piping bag, and a small glass jar of mint rest beside the cake pedestal. Powdered sugar dusting, tiny cream specks, and pastel paper plates clutter the wooden surface nearby. An open bright window frames the left, hanging whisks border the right, and wooden pantry shelves soften behind. Crisp morning daylight sparkles on fruit surfaces against gentle shadows, shot in a candid elevated three-quarter wide view.",
     "promptTokens": [
-      "standing",
-      "festive kitchen",
-      "placing strawberry on cake",
-      "whipped-cream party cake",
-      "rainbow sprinkles and spatulas",
-      "spilled flour on counter",
-      "paper pennants overhead",
-      "playful proud grin",
-      "bright indoor daylight",
-      "medium shot"
+      "sitting on stool",
+      "leaning forward",
+      "looking down",
+      "frosted white cake",
+      "fresh strawberries",
+      "metal tongs",
+      "ceramic cake pedestal",
+      "porcelain bowl",
+      "piping cone",
+      "mint leaves jar",
+      "powdered sugar dust",
+      "paper plates",
+      "wooden kitchen table",
+      "hanging whisks",
+      "casement window",
+      "pantry shelves",
+      "bright morning light",
+      "soft indoor shadows",
+      "glossy fruit highlights",
+      "clean cream texture",
+      "sweet kitchen",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "natural daylight",
+      "cheerful mood",
+      "warm wood grain",
+      "baking preparation"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.32,
+      0.84,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "white frosted cake on a porcelain pedestal",
+        "bbox": [
+          0.54,
+          0.34,
+          0.78,
+          0.58
+        ]
+      },
+      {
+        "caption": "bowl filled with glossy red strawberries",
+        "bbox": [
+          0.58,
+          0.64,
+          0.76,
+          0.84
+        ]
+      },
+      {
+        "caption": "stacked pastel paper plates and piping cone",
+        "bbox": [
+          0.64,
+          0.12,
+          0.82,
+          0.3
+        ]
+      }
+    ]
   }
 }

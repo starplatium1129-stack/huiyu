@@ -1,49 +1,63 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_swimsuit_beach_headset",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 909,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "坐遮阳伞下整理耳麦",
+    "action": "坐在遮阳伞下的沙滩垫上低头整理防水耳麦",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "high-angle three-quarter view beneath beach parasol, looking up with peace sign, medium shot",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "泳装夏日",
     "characterId": "asuma_toki",
     "coverageTags": [
       "daily"
     ],
-    "description": "热浪翻滚的夏日海滩阳伞下，时端坐在沙滩垫上细致地调试防水通讯耳麦，海风吹起她耀眼的金发与泳装系带。她转头看向身旁的你，比出一个坚定的胜利手势——「海浪声已被降噪过滤，现在时能百分之百听清主人的每一句心声了……Peace Peace ✌️✌️。」",
+    "description": "午后海滨遮阳伞下的凉爽阴凉里，她坐在铺开的条纹沙滩垫上，低头仔细整理防水耳麦与通讯线缆。",
     "id": "asuma_toki_swimsuit_beach_headset",
     "kreaStyleHint": "",
-    "lighting": "阳光与伞影",
+    "lighting": "bright tropical sunlight filtered under cool striped parasol shade, high sand contrast",
     "location": "夏日沙滩遮阳伞下",
-    "mood": "冷娇认真",
+    "mood": "calm, methodical, sunny summer leisure",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "swimsuit",
-    "promptProse": "Captured from a relaxed high-angle three-quarter perspective looking down beneath the beach parasol shade, Toki sits on the beach mat adjusting her waterproof headset with one hand while glancing up and flashing a deadpan peace sign beside the bright summer sea.",
+    "promptProse": "She sits cross-legged on a woven beach mat tucked beneath a wide canvas parasol, looking downward calmly as she untangles the coiled cable of a compact waterproof earpiece. Bright white grains gather across the mat edges beside an insulated hard-shell cooler box and a sturdy driftwood backrest. Everyday beach clutter includes a sunscreen spray bottle, a translucent sunglasses case, and an open plastic zip bag holding spare silicone earbuds. Sparkling sapphire surf washes smoothly along the left shoreline while distant colorful umbrellas and sunlit dunes stretch toward the right background. Cool dappled umbrella shade contrasts sharply against blinding golden sand as salt breeze flutters the parasol valance, framed from a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "beach",
-      "parasol",
-      "peace sign",
-      "sitting",
-      "touching headset",
-      "looking at viewer",
-      "sunlight",
-      "shade",
-      "medium shot",
-      "from above",
-      "high angle",
+      "photo background",
+      "sunny sandy beach",
+      "summer afternoon",
+      "sitting cross-legged",
+      "sorting earpiece cable",
+      "looking down",
+      "calm expression",
+      "woven beach mat",
+      "striped canvas parasol",
+      "waterproof earpiece",
+      "coiled cable",
+      "hard-shell cooler box",
+      "sunscreen bottle",
+      "sunglasses case",
+      "spare earbuds pouch",
+      "fine white sand",
+      "sapphire ocean waves",
+      "distant beach umbrellas",
+      "sunlit sand dunes",
+      "umbrella fringe",
+      "fluttering valance",
+      "cool dappled shade",
+      "blinding sand contrast",
+      "slightly elevated angle",
       "three-quarter view",
-      "looking up",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "summer leisure mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "beach",
@@ -59,6 +73,41 @@
     ],
     "timeOfDay": "下午",
     "title": "飞鸟马时 · 沙滩整理耳机",
-    "animaCaption": "Captured from a relaxed high-angle three-quarter perspective beneath the beach parasol, one hand adjusts her waterproof headset while the other raises a deadpan peace sign."
+    "animaCaption": "She sits cross-legged on a woven mat under a broad canvas parasol, looking down calmly while sorting the coiled cord of a waterproof earpiece. Fine sand sprinkles along the mat corner beside a hard-shell cooler box and low parasol pole. A sunscreen bottle, a sunglasses case, and a clear pouch of spare earbuds clutter the mat edge. Bright sapphire waves roll along the left shore while distant beach umbrellas and dunes recede to the right. Cool dappled shade meets blazing sunlit sand as sea breeze ripples the umbrella fringe, shot in a slightly elevated three-quarter wide angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "hard-shell cooler box resting on fine sand beside parasol pole",
+        "bbox": [
+          0.58,
+          0.04,
+          0.88,
+          0.26
+        ]
+      },
+      {
+        "caption": "sunscreen bottle and sunglasses case on woven mat edge",
+        "bbox": [
+          0.68,
+          0.7,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "striped canvas parasol rim casting cool shade above ocean",
+        "bbox": [
+          0.02,
+          0.02,
+          0.28,
+          0.42
+        ]
+      }
+    ]
   }
 }

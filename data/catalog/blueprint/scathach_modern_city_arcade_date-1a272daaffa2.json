@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "scathach_modern_city_arcade_date",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 244,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "scathach_modern_city_arcade_date",
-    "title": "斯卡哈 · 都市电玩城的师匠",
+    "title": "斯卡哈 · 都市电玩城的师匠连段",
     "category": "都市约会",
     "characterId": "scathach_fate",
-    "description": "斯卡哈站在格斗游戏的机台前，指尖在按键上翻飞如出枪。屏幕上连段的伤害数字节节攀升，她赤红的眼眸里燃起一丝难得的兴味，长发从肩头滑落垂到地面。回头望向你时，女王的嘴角挑起一个危险的弧度——「你也想来一局？输了的人，今晚听我调遣。」",
-    "location": "都市电子游戏厅机台前",
-    "action": "立于街机前指尖翻飞连段，回头挑起危险笑意下战书，长发垂地",
+    "description": "夜晚电玩城荧光闪烁，她坐在格斗机台矮凳上单手搓摇杆全神贯注打出连段。",
+    "location": "都市电子游戏厅格斗机台前",
+    "action": "坐在街机格斗机台矮凳上专注操作摇杆与按键连段",
     "timeOfDay": "夜晚",
-    "lighting": "街机屏幕冷彩光与霓虹灯渲染面庞",
-    "camera": "medium shot, arcade cabinet duel, neon glow, playful danger",
-    "mood": "好胜撩人、都市反差",
+    "lighting": "CRT屏幕彩光与四周霓虹灯箱交叠，照亮指尖与金属机台边缘",
+    "camera": "略高俯角三分之四广角抓拍，浅景深",
+    "mood": "反差萌与热闹鲜活",
     "sceneTags": [
       "city_arcade",
       "fighting_game_cabinet",
@@ -29,28 +29,43 @@
       "screen_light",
       "medium_shot"
     ],
-    "promptProse": "Scathach pauses with one hand on the joystick, the other above the buttons, smiling challengingly at the viewer; screen colors cross her fingers and eyes.",
+    "promptProse": "Sitting leaned forward on a vinyl-topped arcade stool before a glowing fighting-game cabinet, she looks sideways intently at the bright CRT screen while gripping the ball-top joystick and tapping colored buttons. A small plastic cup of gleaming arcade tokens and a chilled aluminum soda can sit neatly beside the ashtray recess on the cabinet ledge. Scuffed sticker corners, faint thumbprints on the acrylic panel, and tangled floor cables beneath the next cabinet add authentic late-night arcade wear near her feet. Rows of illuminated retro cabinets recede deep into neon shadow to the left, while a bright prize-claw machine and glass entrance door glow on the right. Vibrant cyan and magenta screen light flashes against dim amber overhead lamps as motion blur flickers subtly across her tapping fingers, shot from a slightly elevated three-quarter candid wide angle with depth of field.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "standing",
+      "sitting",
+      "on stool",
+      "looking at screen",
       "arcade",
-      "arcade cabinet",
+      "fighting game",
       "joystick",
-      "playing video game",
-      "looking at viewer",
-      "smirk",
-      "challenging smile",
+      "arcade buttons",
+      "arcade cabinet",
+      "crt screen",
+      "game tokens",
+      "soda can",
+      "neon lights",
+      "claw machine",
+      "dark interior",
+      "worn stickers",
       "night",
-      "screen light",
       "colorful lighting",
-      "medium shot",
-      "three-quarter view"
+      "cyan glow",
+      "magenta glow",
+      "gaming",
+      "candid",
+      "city date",
+      "focused",
+      "motion blur",
+      "slightly elevated",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "readable scores"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -61,6 +76,41 @@
       "date",
       "girlfriend"
     ],
-    "animaCaption": "With one hand on the arcade joystick and the other hovering over the buttons, she glances over her shoulder with a daring smirk. Colorful screen light reflects across her fingers and crimson eyes."
+    "animaCaption": "Sitting on an arcade stool before a glowing fighting cabinet, she looks at the bright screen while gripping the joystick and tapping colored buttons. A cup of game tokens and a cold soda can rest on the ledge beside her. Worn decals, faint smudges, and scuffed carpet mark the floor near her feet. Retro cabinets stretch deep to the left, while a lit claw machine and exit sign glow on the right. Colorful screen light clashes with dark aisles as glow flickers across her hands, captured in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.15,
+      0.38,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing retro arcade fighting cabinet and CRT screen",
+        "bbox": [
+          0.06,
+          0.04,
+          0.9,
+          0.42
+        ]
+      },
+      {
+        "caption": "plastic cup filled with metallic arcade tokens",
+        "bbox": [
+          0.49,
+          0.28,
+          0.64,
+          0.38
+        ]
+      },
+      {
+        "caption": "illuminated prize claw machine in background",
+        "bbox": [
+          0.14,
+          0.72,
+          0.74,
+          0.96
+        ]
+      }
+    ]
   }
 }

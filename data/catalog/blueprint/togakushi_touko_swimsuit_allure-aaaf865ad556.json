@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3395,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:49.080019200+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "togakushi_touko_swimsuit_allure",
     "characterId": "togakushi_touko",
-    "title": "户隐憧子 · 凉棚阴凉处的会长督导",
+    "title": "户隐憧子 · 凉棚阴凉处的午后小憩",
     "category": "夏日海滩",
-    "action": "端正优雅地坐在木椅上，单手拿着卷起的夏日活动行程表轻抵下巴，另一只手轻拂被海风吹散的黑发，眼神温柔沉静，嘴角噙着让人安心的端庄微笑",
-    "location": "海滨俱乐部遮阳木棚下的观景区",
+    "action": "端正坐在木质休闲椅上，单手轻抵卷起的纸质活动行程表，视线望向凉棚外微光闪烁的海面",
+    "location": "海滨俱乐部木质遮阳凉棚观景区，藤编边桌与开阔海岸线",
     "timeOfDay": "上午",
-    "lighting": "木棚漏下的规整光影，反衬出少女白皙无瑕的肌肤",
-    "camera": "medium shot, eye level",
-    "mood": "端庄沉稳、温柔可靠、学姐风范",
+    "lighting": "明亮上午海边阳光被木栅栏切成斑驳条影，海面反光柔和提亮暗部",
+    "camera": "略高角度四分之三广角取景，自然浅景深",
+    "mood": "明朗、从容、惬意、沉稳",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "海滨休假营地安静的遮阳木棚下。户隐憧子身着学院名媛海军蓝白撞色挂脖泳裙，举止从容端庄。她轻轻拂开被风撩乱的刘海，微笑着示意你在身旁坐下，学姐特有的成熟从容与无微不至的细心，让炎热的夏日海滩也多了一份安心静谧。",
+    "description": "上午的海滨木质凉棚下，她优雅地坐在遮阳木椅上，轻抵卷起的日程表望向波光粼粼的海面。",
     "outfitId": "black_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -38,21 +38,35 @@
     ],
     "promptTokens": [
       "sitting",
-      "wooden bench",
-      "holding paper",
-      "hand in hair",
-      "gentle smile",
-      "looking at viewer",
-      "pergola",
-      "beach",
-      "dappled sunlight",
-      "shade",
-      "morning",
-      "medium shot"
+      "teak deck chair",
+      "looking to the side",
+      "rolled paper",
+      "coastal pergola",
+      "shaded patio",
+      "rattan side table",
+      "glass carafe",
+      "lemon slices",
+      "ceramic tumbler",
+      "folded linen cloth",
+      "brass clipboard",
+      "wooden coaster",
+      "woven basket",
+      "wooden posts",
+      "bougainvillea vines",
+      "turquoise ocean",
+      "pale sand",
+      "morning sunlight",
+      "dappled shadows",
+      "sea breeze",
+      "bright natural light",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Under the cool timber shade of a resort pavilion overlooking the bright morning beach, Touko sits with poised composure holding a rolled summer itinerary near her chin and smiling warmly as dappled sunlight crosses the bench.",
-    "animaCaption": "Seated gracefully on a wooden bench beneath a shaded seaside pergola overlooking the sunlit beach, she brushes windblown hair back while touching a rolled schedule to her chin with a serene smile in a navy-and-white nautical halterneck swimdress.",
+    "promptProse": "She sits composed in a slatted teak deck chair beneath a shaded coastal pergola, looking off to the side toward the sunlit ocean horizon while resting a rolled paper schedule lightly near her chin. A low woven rattan side table beside her holds a chilled glass carafe with lemon slices, a ceramic tumbler, and a folded linen cloth. A small brass clipboard with clipped notes, a wooden coaster damp with condensation, and a woven basket resting near her feet add practical summer clutter. Whitewashed wooden pergola posts line the left side with trailing bougainvillea vines, while calm turquoise waves and pale sand stretch far across the right background. Bright morning sunlight filters through overhead slats as sea breeze ruffles the loose paper edges in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "She sits in a teak deck chair under a shaded pergola, looking to the side toward the sea with a rolled schedule. A rattan side table holds a glass carafe of lemon water, a ceramic tumbler, and a folded linen cloth. A brass clipboard, a damp wooden coaster, and a woven basket near her feet add natural clutter. White wooden posts with vines frame the left, while turquoise waves and pale sand extend across the right background. Morning sun filters through overhead slats as breeze stirs the paper in a slightly elevated three-quarter view, candid wide shot.",
     "nsfwTokens": [
       "blue swimsuit",
       "swimdress",
@@ -63,6 +77,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a refined nautical navy-blue swimdress piped with crisp white trim, a tailored sweetheart halter bodice, and a modest flared skirt over bare legs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "Rattan side table with glass lemon carafe and tumbler",
+        "bbox": [
+          0.54,
+          0.72,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "White wooden pergola post with flowering vines",
+        "bbox": [
+          0.04,
+          0.02,
+          0.68,
+          0.2
+        ]
+      },
+      {
+        "caption": "Woven basket resting on wooden deck floor",
+        "bbox": [
+          0.76,
+          0.08,
+          0.94,
+          0.25
+        ]
+      }
+    ]
   }
 }

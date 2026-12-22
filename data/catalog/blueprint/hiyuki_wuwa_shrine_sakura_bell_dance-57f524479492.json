@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_shrine_sakura_bell_dance",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19153,
   "createdAt": "2026-12-20T05:54:21.967297500+00:00",
-  "updatedAt": "2026-12-20T18:13:29.843821700+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "hiyuki_wuwa_shrine_sakura_bell_dance",
     "characterId": "hiyuki_wuwa",
     "title": "绯雪 · 飞雪樱林古社的铃音祈舞",
     "category": "节日庆典",
-    "action": "在落雪与绯樱共舞的朱红古社前轻扬广袖，手摇金色神乐铃回眸凝望，展现常世身神圣优雅之姿",
+    "action": "跪坐于落雪与绯樱飘落的朱红古社石阶前，轻摇金色神乐铃仰望飞樱",
     "location": "朱红鸟居、寒雪与逆季绯樱同绽的苇原古老神社境内",
     "timeOfDay": "黄昏",
-    "lighting": "暮色靛蓝天光与石灯笼暖焰交映，纷飞白雪与绯红樱瓣在广袖间折射出梦幻微光",
-    "camera": "cowboy shot, graceful dancing turn, drifting petals and snow foreground",
-    "mood": "清冷神圣、悲美而温柔的东方巫女祝祷诗意",
+    "lighting": "暮色紫蓝冷光与社殿灯笼暖橙交织，落雪与绯樱逆光发亮",
+    "camera": "low-angle three-quarter view, candid wide shot, depth of field",
+    "mood": "神圣、空灵、雪樱交映的黄昏祈愿感",
     "adult": false,
     "sampleRating": "All",
     "kreaStyleHint": "anime_key_visual",
     "animaStyleHint": "anime_key_visual",
-    "description": "黄昏的苇原古社石阶覆着薄雪，朱红鸟居旁逆季盛放的灼樱却正纷飞落瓣。身着绯白绘羽振袖的绯雪轻盈旋转，宽大丝袖在漫天雪樱中如云卷舒，右手举起系着红白长带的神乐金铃轻轻一摇。清越铃音穿过寂静暮色，她微转过身望向石阶下的你，绯红双眸映着石灯笼柔光——「茫茫白无尽，绯色寄新生……愿此铃声，亦能护你岁岁平安。」",
+    "description": "暮色中寒雪与逆季绯樱同时飘落于朱红鸟居古社，她跪坐在落满花瓣与薄雪的石阶前，轻摇金色神乐铃仰望飞舞樱雪。",
     "outfitId": "crimson_sakura_furisode",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "formal"
     ],
@@ -36,23 +36,32 @@
       "twilight"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "ancient snowy japanese mountain shrine",
+      "kneeling on stone step",
+      "looking upward sideways",
+      "holding brass ritual bell",
+      "ancient wooden shrine",
       "vermilion torii gate",
-      "blooming crimson cherry blossom trees in snow",
-      "warm glowing stone lanterns",
-      "graceful shrine dance pose",
-      "handheld kagura suzu shrine bell cluster on wooden handle",
-      "holding wooden handle cleanly with right hand",
-      "red and white ribbons tied below handle",
-      "flowing kimono sleeves",
-      "drifting pink sakura petals and snow",
-      "serene gentle gaze",
-      "looking at viewer",
-      "indigo twilight and warm lantern rim light",
-      "cowboy shot",
-      "poetic shallow depth of field"
+      "off-season cherry blossoms",
+      "falling snowflakes",
+      "stone lantern glow",
+      "wooden offering box",
+      "damp pink petals",
+      "scattered pine needles",
+      "weathered stone treads",
+      "near her feet",
+      "ancient cedar trunks",
+      "lit paper lanterns",
+      "layered shrine eaves",
+      "twilight mist",
+      "warm orange lantern light",
+      "cool indigo dusk",
+      "drifting petals",
+      "tactile stone surface",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "mythic shrine atmosphere"
     ],
     "negativeTokens": [
       "modern city",
@@ -61,10 +70,45 @@
       "hanging temple bell",
       "top loop handle"
     ],
-    "promptProse": "Composed as a poetic twilight cowboy shot before a snow-dusted vermilion shrine torii where crimson cherry blossoms bloom amid falling snow, Hiyuki turns gracefully mid-dance with billowing furisode sleeves, her right hand gripping the wooden handle of a handheld golden kagura suzu bell cluster with red-and-white ribbons fluttering from its base, gazing serenely toward the viewer.",
-    "animaCaption": "In a poetic twilight cowboy shot before a snowy Japanese shrine and blooming cherry blossoms, she turns gracefully in a white-and-red furisode holding the wooden handle of a handheld golden kagura suzu bell cluster with red-and-white ribbons trailing from its base amid drifting snow and petals.",
+    "promptProse": "She kneels gracefully on the weathered stone step before an ancient wooden shrine, lifting a brass ritual bell softly while gazing upward sideways at drifting cherry petals and snow. A carved wooden offering box, a glowing stone lantern, and a snow-dusted vermilion torii pillar rise in the foreground and midground. Thin patches of fresh snow mingle with damp pink petals and tiny pine needles scattered across the stone treads near her feet. On the left, cedar trunks and cherry branches stretch across the dusk sky; on the right, lit paper lanterns line the stone path; in the background, dark shrine eaves rise through winter mist. Warm orange lantern light cuts through cool indigo twilight as petals and snowflakes tumble diagonally, captured from a low-angle three-quarter wide shot with soft depth of field.",
+    "animaCaption": "She kneels on a weathered stone step at an ancient shrine, softly ringing a brass ritual bell while looking upward sideways at drifting petals and snow. A wooden offering box, a glowing stone lantern, and a snow-dusted vermilion torii pillar frame the space around her. Damp cherry petals, thin snow patches, and stray pine needles cover the stone edges near her feet. Gnarled flowering branches lean from the left, warm paper lanterns line the right path, and dark shrine eaves loom behind in dusk mist. Amber lantern glow contrasts cool twilight as petals and snowflakes drift past in a low-angle wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.88,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "a weathered stone lantern glowing warmly on the left",
+        "bbox": [
+          0.36,
+          0.08,
+          0.78,
+          0.25
+        ]
+      },
+      {
+        "caption": "a snow-dusted vermilion torii pillar on the right",
+        "bbox": [
+          0.08,
+          0.77,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "a wooden offering box behind scattered petals",
+        "bbox": [
+          0.46,
+          0.62,
+          0.69,
+          0.76
+        ]
+      }
+    ]
   }
 }

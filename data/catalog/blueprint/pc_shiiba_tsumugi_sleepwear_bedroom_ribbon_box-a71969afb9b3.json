@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_shiiba_tsumugi_sleepwear_bedroom_ribbon_box",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19063,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "pc_shiiba_tsumugi_sleepwear_bedroom_ribbon_box",
     "characterId": "shiiba_tsumugi",
     "outfitId": "azure_lace_lingerie",
-    "title": "椎叶紬 · 灯下绒垫的发带挑选",
-    "description": "晚间房门轻掩的卧室内飘着柔和暖光，椎叶紬换上松软亲肤的浅杏色泡泡袖棉纱睡裙，赤脚跪坐在床边地毯上，面前摊开一只珍藏的丝带与发夹木盒。她拿起一条淡粉缎带在耳边轻轻比划，转头问你「戴这个会不会太像小孩子」时，脸颊透着害羞却满心雀跃的红润。",
-    "location": "摆着手工木盒与暖光台灯的温馨少女卧室床边",
-    "action": "跪坐床边地毯举起发带在耳畔比划，羞涩期待地抬头询问",
+    "title": "椎叶紬 · 灯下绒垫的缎带挑选",
+    "description": "夜晚温暖的少女卧室床边，她跪坐在柔软地毯上，举起精致木盒里的一条丝带在指间端详，目光专注低柔。",
+    "location": "摆着手工木盒与暖光台灯的温馨少女卧室",
+    "action": "跪坐在床边毛绒地毯上，双手轻捏木盒中的浅色发带端详，目光柔和垂向掌心小物",
     "timeOfDay": "夜晚",
-    "lighting": "柔和暖黄台灯照亮浅杏棉纱碎褶与细腻神态",
-    "camera": "intimate slightly high three-quarter rug-level angle looking down over open ribbon box and her shy upward glance, medium shot",
-    "mood": "纯真、娇羞、卸下伪装后的小小幸福",
+    "lighting": "暖黄织布罩台灯散发温润光圈，木盒与绒毯呈现出柔软细腻质感",
+    "camera": "微低斜侧广角构图，贴近前景手工木盒与线轴虚化取景",
+    "mood": "温馨、纯真、细腻、安静",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bedroom",
       "ribbon_box",
@@ -38,24 +38,37 @@
       "depth_of_field"
     ],
     "promptTokens": [
+      "kneeling on carpet",
+      "looking down",
+      "off-camera gaze",
+      "cream carpet",
+      "keepsake box",
+      "ribbon",
+      "wooden sewing box",
+      "thread spools",
+      "table lamp",
+      "fabric shade",
+      "brass scissors",
+      "folded soft blanket",
+      "ceramic teacup",
+      "cork coaster",
+      "bed edge",
+      "pastel bookshelves",
+      "curtained window",
+      "golden lamp light",
+      "soft shadows",
       "cozy bedroom",
-      "kneeling on rug",
-      "open wooden ribbon box",
-      "holding pastel ribbon near hair",
-      "shy happy blush",
-      "looking at viewer",
-      "warm lamp light",
-      "night",
-      "medium shot",
-      "indoors",
-      "from above",
-      "slightly high angle",
+      "warm wood textures",
+      "intimate evening",
+      "gentle mood",
+      "depth of field",
+      "low-angle wide shot",
       "three-quarter view",
-      "looking up",
-      "depth of field"
+      "candid framing",
+      "photo background"
     ],
-    "promptProse": "Captured from an intimate slightly high three-quarter perspective beside the warm bedroom rug at night, Tsumugi Shiiba kneels before an open wooden keepsake box in her sheer ruffled apricot cotton-gauze nightdress, holding a pastel ribbon by her cheek and glancing up shyly.",
-    "animaCaption": "Captured from an intimate slightly high three-quarter angle over the warm bedroom rug, Tsumugi kneels beside an open wooden ribbon box in her sheer puff-sleeved apricot cotton-gauze sleep dress holding a pastel ribbon near her hair with a shy upward blush.",
+    "promptProse": "She kneels comfortably on a thick cream carpet beside her low bed, gazing down fondly at a delicate ribbon lifted gently between her fingertips from an open keepsake box. In the foreground sit a handcrafted wooden sewing box filled with neat spools, a glowing warm fabric-shaded table lamp, and a small pair of rounded brass scissors. Sweet everyday clutter covers the rug edge with a folded soft blanket near her feet, two curled ribbon tails, and a small ceramic teacup on a cork coaster. To the left extends the neatly rumpled edge of the bed mattress, while pastel bookshelves and a curtained window dimly recede into the quiet right background. Soft golden lamp light wraps around gentle brown shadows as fine lint catches the warm glow from a low-angle three-quarter wide shot.",
+    "animaCaption": "She kneels on a thick cream carpet beside her low bed, looking down fondly at a ribbon lifted from an open keepsake box. A handcrafted wooden box with thread spools, a glowing table lamp, and rounded brass scissors sit in the foreground. A folded soft blanket near her feet, curled ribbon tails, and a ceramic teacup clutter the rug edge. The bed edge lines the left side while pastel bookshelves and a curtained window fade into the right background. Warm golden lamp light meets gentle shadows in a low-angle three-quarter wide shot.",
     "negativeTokens": [],
     "nsfwTokens": [
       "sheer cotton gauze sleepwear",
@@ -66,6 +79,41 @@
     "nsfwProse": "The soft translucent apricot cotton-gauze nightdress drapes lightly around her shoulders and upper thighs in the warm lamp glow.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.86,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "open wooden box with spools and brass scissors",
+        "bbox": [
+          0.62,
+          0.04,
+          0.88,
+          0.26
+        ]
+      },
+      {
+        "caption": "warm fabric-shaded table lamp on low stand",
+        "bbox": [
+          0.16,
+          0.74,
+          0.56,
+          0.94
+        ]
+      },
+      {
+        "caption": "ceramic teacup on cork coaster",
+        "bbox": [
+          0.66,
+          0.72,
+          0.86,
+          0.92
+        ]
+      }
     ]
   }
 }

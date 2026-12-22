@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "shiki_snowy_bamboo_shiromuku_vow",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1346,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "穿白无垢和角隐站在雪庭木廊前，双手交叠腹前微微行礼，再抬眼浅笑。",
-    "camera": "solemn slightly low three-quarter veranda angle framing frosted bamboo garden and woven white shiromuku bow, cowboy shot",
+    "action": "端正跪坐在冰凉的深色木廊缘侧上，双手轻叠于身前，垂眸静望积雪覆满的白砂与青竹",
+    "camera": "略低的斜侧三分之二宽幅构图，拉长木廊透视与雪庭留白",
     "category": "纯白誓约",
     "characterId": "ryougi_shiki",
     "coverageTags": [
@@ -15,29 +15,47 @@
       "vow",
       "snow"
     ],
-    "description": "两仪家冬日庭院积着薄雪，古松与竹影围住安静的木廊。两仪式换上纯白无垢，角隐覆在短发上，织纹在雪地反光中若隐若现。她把双手端正交叠在腹前，向廊下的你微微躬身，平日冷静的神情里多了一点羞意。她抬眼时露出克制而认真的微笑，雪光映亮了角隐的边缘。",
+    "description": "雪后清晨的枯山水古庭长廊，她端坐于木廊缘侧，双手交叠腹前静望落雪覆盖的庭院。",
     "id": "shiki_snowy_bamboo_shiromuku_vow",
-    "lighting": "soft overcast snow reflection",
+    "lighting": "清冽雪光自庭院向上漫射，与檐下幽深暗影形成静穆黑白层次",
     "location": "两仪家大宅白雪覆盖的枯山水古庭长廊前",
-    "mood": "神圣誓约",
+    "mood": "孤寂、圣洁、凝结在冬晨飞雪中的幽微温柔",
     "negativeTokens": [],
     "outfitId": "sfw_white_shiromuku",
-    "promptProse": "Captured from a solemn slightly low three-quarter perspective along the wooden veranda overlooking frosted bamboo and snow, Shiki overlaps her hands at her abdomen in a poised slight bow as pale winter light illuminates the woven silk of her white shiromuku.",
+    "promptProse": "She kneels serenely along the smooth dark veranda edge of an old courtyard mansion, hands resting folded near her lap gazing softly at fresh snow over the garden. Nearby rest a wooden tray with a steaming teacup, a brass wind chime, and a folded linen cloth. Quiet winter details include frost crystals sparkling along cedar edges, a bamboo broom leaning against the rear pillar, and stray pine needles scattered near her feet. On the left, heavy timber sliding doors glow softly with pale morning reflection, while on the right tall green bamboo stalks bend lightly under white snow beside a mossy stone lantern. Crisp overcast snow light contrasts deep charcoal timber shadows as fine flakes drift silently downward, captured in a slightly low three-quarter candid wide shot with hushed depth of field.",
     "promptTokens": [
-      "bowing",
-      "snow",
-      "courtyard",
-      "cowboy shot",
-      "standing",
-      "hands folded at waist",
-      "restrained smile",
-      "blush",
-      "soft daylight",
+      "snowy garden",
+      "japanese veranda",
+      "morning",
+      "kneeling",
+      "looking away",
+      "looking out",
+      "fresh snow",
+      "zen garden",
+      "wooden tray",
+      "steaming teacup",
+      "brass wind chime",
+      "folded linen cloth",
+      "low cushion",
+      "frost crystals",
+      "bamboo broom",
+      "pine needles",
+      "dark timber",
+      "sliding doors",
+      "snowy bamboo",
+      "stone lantern",
+      "mossy rocks",
+      "falling snowflakes",
+      "overcast winter light",
+      "charcoal shadows",
+      "serene mood",
       "slightly low angle",
       "three-quarter view",
+      "wide shot",
+      "candid",
       "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "japanese_garden",
       "snow_ground",
@@ -54,7 +72,42 @@
       "three_quarter_view"
     ],
     "timeOfDay": "morning",
-    "title": "两仪式 · 幽雪两仪的真白无垢",
-    "animaCaption": "Captured from a solemn slightly low three-quarter angle along the snowy garden veranda, Shiki overlaps her hands at her waist and inclines in a poised vow bow as snow-reflected light gleams across her white shiromuku."
+    "title": "两仪式 · 幽雪古庭的纯白誓约",
+    "animaCaption": "She kneels quietly along a dark wooden veranda edge, hands folded calmly while gazing out at snow blanketing a zen garden. A wooden tray with steaming teacup, silent brass chime, and folded linen cloth rest nearby. Frost crystals, a leaning bamboo broom, and fallen needles appear near her feet. Sliding doors reflect soft light on the left while snow-laden bamboo bends beside a stone lantern on the right. Crisp winter snow light contrasts deep timber shadows as flakes fall in a slightly low candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden tray holding steaming ceramic teacup beside folded linen cloth",
+        "bbox": [
+          0.58,
+          0.66,
+          0.8,
+          0.86
+        ]
+      },
+      {
+        "caption": "mossy stone garden lantern capped with thick white snow",
+        "bbox": [
+          0.34,
+          0.72,
+          0.66,
+          0.94
+        ]
+      },
+      {
+        "caption": "bamboo garden broom leaning against dark veranda pillar",
+        "bbox": [
+          0.24,
+          0.08,
+          0.72,
+          0.24
+        ]
+      }
+    ]
   }
 }

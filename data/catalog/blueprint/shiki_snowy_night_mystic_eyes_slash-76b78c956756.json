@@ -1,45 +1,60 @@
 {
   "kind": "blueprint",
   "id": "shiki_snowy_night_mystic_eyes_slash",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1340,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "反手持短刀侧身踏雪，双眸闪烁湛蓝赤红直死魔眼光芒，风雪中金戈冷冽回眸",
-    "camera": "cowboy shot, low angle",
+    "action": "单膝蹲跪于积雪湿滑的古石阶上，一手反握寒光闪烁的短刀横置身侧，侧目冷望林间飞雪",
+    "camera": "低机位斜侧宽幅构图，竹海与石阶构成深邃对角线",
     "category": "身份高光",
     "characterId": "ryougi_shiki",
     "coverageTags": [
       "iconic",
       "combat"
     ],
-    "description": "大雪纷飞的深夜孤清竹林外，街灯投下一道清冷的光柱。两仪式身穿纯白和服与鲜红皮夹克，反手拔出腰间短刀，眼眸中亮起流转着湛蓝与绯红神性光辉的「直死之魔眼」。刀锋在空气中划出一道绚丽的死亡切线，短发随夜风扬起，神情冷傲如霜——「只要是活着的东西，就算是神也杀给你看。」",
+    "description": "暴风雪夜的古旧神社竹林石阶，她单膝蹲伏在积雪石阶上，反握短刃冷然凝视风雪深处。",
     "id": "shiki_snowy_night_mystic_eyes_slash",
-    "lighting": "古老昏黄路灯与直死之魔眼绚丽虹彩光晕",
+    "lighting": "苍白月光穿透密竹洒下冷蓝雪影，石灯笼微弱暖光在刀锋上跳动",
     "location": "大雪静谧飘落的古旧神社竹林石阶前",
-    "mood": "孤高冷彻",
+    "mood": "清冽、肃杀、蕴含刀锋寒意的暴风雪夜",
     "negativeTokens": [],
     "outfitId": "official_kimono_leather_jacket",
-    "promptProse": "Shiki draws her knife in a reverse grip at the snowy bamboo grove, amber lamplight catching the blade beneath the blue-and-red glow of her Mystic Eyes.",
+    "promptProse": "She crouches low on one knee atop snow-dusted shrine stone steps, gripping a sleek short blade reverse-handed at her side while looking sharply off into swirling bamboo shadows. Scattered around the uneven risers lie wind-snapped bamboo leaves, a half-buried weathered wooden charm board, and a stone lantern flickering behind frost-rimmed lattice glass. Winter night clutter includes drifting powder banked tightly into step crevices, wet dark moss peeking through melted patches, and scattered red plum petals resting near her feet. On the left, towering dark bamboo trunks sway deeply in gusting wind, while on the right aged stone railings vanish upward toward a dim crimson torii silhouette. Freezing silver moonlight clashes with subtle amber lantern glow as heavy snow slashes sideways across cold steel, captured in a dramatic low-angle three-quarter candid wide shot with layered depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "standing",
-      "holding knife",
-      "reverse grip",
-      "mystic eyes",
-      "cold gaze",
-      "windblown hair",
+      "snowy night",
+      "shrine steps",
       "bamboo forest",
-      "snow",
-      "falling snow",
-      "night",
-      "streetlamp light",
-      "cowboy shot",
-      "low angle"
+      "crouching",
+      "kneeling",
+      "looking away",
+      "looking to the side",
+      "short blade",
+      "steel glint",
+      "stone lantern",
+      "frost glass",
+      "bamboo leaves",
+      "wooden board",
+      "drifting snow",
+      "damp moss",
+      "red plum petals",
+      "swaying bamboo",
+      "stone railing",
+      "torii gate",
+      "blizzard",
+      "flying snow",
+      "silver moonlight",
+      "amber flicker",
+      "deep shadows",
+      "dramatic contrast",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "snow",
       "falling_snow",
@@ -53,8 +68,43 @@
       "cold_gaze"
     ],
     "timeOfDay": "暴风雪夜",
-    "title": "两仪式 · 踏雪折梅直死断线",
+    "title": "两仪式 · 踏雪折梅寒夜石阶",
     "identityProseOverride": "Ryougi Shiki from Kara no Kyoukai, with chin-length layered black hair and blue-and-red glowing Mystic Eyes.",
-    "animaCaption": "Drawing her knife in a reverse grip on the snowy shrine steps, she fixes a frost-cold gaze ahead as blue-red Mystic Eyes shine in the dark. Amber streetlamp light catches the blade through falling snow."
+    "animaCaption": "She crouches on one knee across snowy shrine stone steps, holding a sleek short blade reverse-handed while glancing sharply into swirling snow. Broken bamboo leaves, a weathered wooden board, and a glowing stone lantern sit nearby. Drifted powder, dark damp moss, and fallen red plum petals scatter near her feet. Swaying bamboo stalks tower on the left while stone railings ascend toward a distant torii gate on the right. Silver moonlight contrasts amber lantern light as snow sweeps past in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "flickering stone lantern glowing behind frosted lattice",
+        "bbox": [
+          0.36,
+          0.08,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "sleek steel short blade resting near snowy stone step",
+        "bbox": [
+          0.56,
+          0.6,
+          0.76,
+          0.84
+        ]
+      },
+      {
+        "caption": "snow-covered torii gate rising above dark stone railings",
+        "bbox": [
+          0.08,
+          0.72,
+          0.42,
+          0.94
+        ]
+      }
+    ]
   }
 }

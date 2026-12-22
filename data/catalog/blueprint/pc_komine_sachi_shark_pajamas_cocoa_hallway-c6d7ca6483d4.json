@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_komine_sachi_shark_pajamas_cocoa_hallway",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19042,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "pc_komine_sachi_shark_pajamas_cocoa_hallway",
     "characterId": "komine_sachi",
     "outfitId": "shark_pajamas",
-    "title": "小岭幸 · 睡前走廊的热可可送达",
-    "description": "熄灯前的宿舍走廊静悄悄的，小岭幸套着软乎乎的浅蓝鲨鱼连体睡衣，踩着毛绒拖鞋轻手轻脚停在门前。她双手稳稳托着一盘两杯热可可与小饼干，认真汇报「睡前补给已送达」，柔软的毛绒袖口让整个人显得格外软糯。",
+    "title": "小岭幸 · 睡前宿舍走廊端放热可可",
+    "description": "深夜温暖壁灯照亮的美浜宿舍木走廊上，她微微俯身将放着两杯热可可和饼干的木托盘稳稳放在边桌上。",
     "location": "点着壁灯的深夜美浜宿舍木走廊",
-    "action": "穿着鲨鱼连体睡衣双手稳托热可可托盘停步微笑",
+    "action": "微微俯身将两杯热可可与饼干托盘稳放在走廊边桌上",
     "timeOfDay": "睡前深夜",
-    "lighting": "走廊复古壁灯投下的温馨暖黄光晕",
-    "camera": "cozy eye-level full-body shot in warm sconce-lit wooden dorm hallway at night",
-    "mood": "软萌、贴心、令人会心一笑",
+    "lighting": "暖橘色墙面壁灯点亮托盘蒸汽，走廊尽头渐隐于深蓝夜色",
+    "camera": "略高斜侧广角抓拍，拉长木地板纵深与暖光反射，横图构图",
+    "mood": "体贴安静，温馨的睡前仪式感",
     "category": "居家日常",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "dorm_hallway",
       "holding_tray",
@@ -33,30 +33,79 @@
       "full_body"
     ],
     "promptTokens": [
-      "wooden dorm hallway",
-      "bedroom door background",
-      "standing",
-      "carrying wooden tray",
-      "both hands",
-      "two steaming cocoa mugs",
-      "plush slippers",
-      "looking at viewer",
-      "gentle polite smile",
+      "1girl",
+      "solo",
+      "bending forward",
+      "leaning",
+      "looking down",
+      "gentle expression",
+      "setting down tray",
+      "wooden tray",
+      "hot cocoa",
+      "two mugs",
+      "butter biscuits",
+      "steaming mugs",
+      "console table",
+      "linen cloth",
+      "sugar bowl",
+      "teaspoons",
+      "wooden hallway",
+      "dormitory corridor",
+      "wall sconces",
+      "paneled doors",
+      "staircase railing",
+      "woven runner",
       "late night",
-      "warm vintage wall sconces",
-      "soft amber glow",
-      "cozy hallway shadows",
-      "eye level",
-      "full body",
+      "amber light",
+      "cool shadows",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
       "depth of field"
     ],
-    "promptProse": "Pausing outside a bedroom door in the softly lit wooden dormitory hallway, Sachi Komine balances a small tray holding two steaming mugs of cocoa and biscuits. Her oversized pastel-blue plush shark onesie and slippers soften her dutiful posture into an irresistibly cozy late-night visit.",
-    "animaCaption": "In a cozy eye-level full-body shot in a late-night wooden dorm hallway, she stands in plush slippers holding a tray with two steaming mugs of hot cocoa and a gentle polite smile under warm wall sconces.",
+    "promptProse": "She bends forward gracefully beside a narrow wooden hallway console table, looking down carefully as both hands settle a small tray holding two steaming cocoa mugs and crisp butter biscuits. A small ceramic sugar bowl, two resting teaspoons, and a folded linen cloth sit neatly arranged on the console corner beside the tray. A slight wooden floor creak mark, a stray dropped biscuit crumb, and a woven hallway runner edge sit near her feet in the dim corridor. Warm frosted wall sconces and dark paneled dormitory doors line the left wall, while a quiet staircase railing fades into deep midnight shadows on the right. Soft amber sconce light clashes against cool night blue from a distant window as thin cocoa steam curls upward in a slightly elevated three-quarter wide shot with depth of field.",
+    "animaCaption": "Bending forward at a wooden hallway console, she looks down carefully while placing a tray of two steaming cocoa mugs and biscuits. A ceramic sugar bowl, two teaspoons, and a folded linen cloth rest neatly on the console table. A stray biscuit crumb and the woven runner edge sit near her feet on dark wood flooring. Warm wall sconces and closed dormitory doors line the left, while a dim staircase railing recedes on the right. Amber sconce light contrasts with distant night blue as cocoa steam rises in a slightly elevated wide shot.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.15,
+      0.34,
+      0.87,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden tray with two steaming cocoa mugs and biscuits",
+        "bbox": [
+          0.49,
+          0.08,
+          0.78,
+          0.35
+        ]
+      },
+      {
+        "caption": "frosted warm wall sconce lighting dark paneled wall",
+        "bbox": [
+          0.06,
+          0.04,
+          0.34,
+          0.22
+        ]
+      },
+      {
+        "caption": "wooden staircase railing receding into night shadows",
+        "bbox": [
+          0.18,
+          0.72,
+          0.84,
+          0.97
+        ]
+      }
     ]
   }
 }

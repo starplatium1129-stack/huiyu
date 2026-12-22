@@ -1,37 +1,55 @@
 {
   "kind": "blueprint",
   "id": "pc_futaba_rio_stage_mark_adjustment",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3921,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "pc_futaba_rio_stage_mark_adjustment",
     "characterId": "futaba_rio",
     "outfitId": "sfw_bridal",
     "title": "双叶理央 · 科学顾问改了灯位",
     "category": "校园日常",
-    "description": "学校剧社找理央帮忙核对灯位，顺便让她试穿缎面演出裙。她站在地板胶带的交叉处，量出灯圈偏移的距离，再把妨碍读数的头纱拨到背后。那套方领白裙意外地适合做这次舞台曝光参考。",
-    "location": "学校剧场的排演台",
-    "action": "捏着量布软尺对准地面的舞台标记，把头纱拨到背后。",
+    "description": "下午安静的学校剧场排演台上聚光灯未全开，她蹲在深色台面上捏着黄色软尺仔细量准地面标记胶带位置，神情冷静专注。",
+    "location": "安静宽阔的学校剧场排演台",
+    "action": "单膝蹲在舞台地板上，双手拉开软尺对准地面的荧光标记胶带，低头认真测量距离",
     "timeOfDay": "下午",
-    "lighting": "hard overhead spotlight",
-    "camera": "full body",
-    "mood": "认真",
+    "lighting": "上方一束暖白排练追光斜落地面，其余剧场座席隐于深邃冷蓝阴影",
+    "camera": "斜侧略低广角拍摄，凸显空阔剧场纵深与地面胶带线条",
+    "mood": "理性专注、剧场静谧、微微忙碌",
     "promptTokens": [
-      "stage",
-      "tape measure",
-      "spotlight",
-      "standing",
+      "crouching",
       "looking down",
-      "full body",
-      "indoors",
-      "veil",
-      "wedding dress",
-      "stage lights"
+      "yellow measuring tape",
+      "white stage tape",
+      "theater stage floor",
+      "spiral notebook",
+      "lighting diagram",
+      "tape roll",
+      "small flashlight",
+      "chalk marks",
+      "cue tags",
+      "coiled cable",
+      "velvet stage curtains",
+      "steel scaffolding",
+      "empty auditorium seats",
+      "dusty light beam",
+      "warm spotlight",
+      "deep slate shadows",
+      "dramatic contrast",
+      "rehearsal atmosphere",
+      "scuffed dark wood",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "candid framing",
+      "photo background",
+      "analytical focus",
+      "quiet theater"
     ],
-    "promptProse": "During a school theatre lighting rehearsal, she measures the offset from a tape mark on the floor and brushes the veil away from her view. A sharp circle of stage light shows exactly where the mark has fallen outside the beam.",
-    "animaCaption": "She is checking the spotlight position before the rehearsal continues.",
+    "promptProse": "She crouches intently on the dark painted stage floor during afternoon rehearsal, gazing downward away from the viewer while aligning a yellow flexible measuring tape beside a crisp strip of white stage spike tape. A spiral notebook filled with lighting diagrams, a plastic roll of fluorescent tape, and a small black flashlight rest neatly on the boards near her knee. Scuffed chalk arcs, spare paper cue tags, and coiled speaker wire trail casually toward the wing border. Heavy pleated velvet curtains anchor the left stage edge, a steel rolling scaffolding tower rises faintly on the right, and empty tiered auditorium seats sink into soft shadow behind. Focused warm overhead rehearsal lights carve crisp highlights out of deep slate shadows as dust hangs motionless in the beams, captured in a low-angle three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She crouches thoughtfully on a dark theater stage floor, looking down while aligning a yellow measuring tape against a white floor mark. A diagram notebook, a roll of bright tape, and a small black flashlight sit cleanly beside her knee. Faint chalk marks, loose cue tags, and coiled audio cables curve across the scuffed boards. Heavy stage curtains frame the left, steel scaffolding rises quietly right, and empty theater seats fade into dusk behind. Warm rehearsal spotlights slice through cool blue shadows as floating dust glimmers, framed in a low-angle wide shot.",
     "sceneTags": [
       "stage",
       "tape_measure",
@@ -51,6 +69,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "yellow measuring tape aligned near white floor tape",
+        "bbox": [
+          0.66,
+          0.32,
+          0.82,
+          0.56
+        ]
+      },
+      {
+        "caption": "spiral notebook and roll of tape on the stage",
+        "bbox": [
+          0.6,
+          0.64,
+          0.82,
+          0.86
+        ]
+      },
+      {
+        "caption": "heavy pleated velvet curtain along the left wing",
+        "bbox": [
+          0.06,
+          0.02,
+          0.84,
+          0.24
+        ]
+      }
+    ]
   }
 }

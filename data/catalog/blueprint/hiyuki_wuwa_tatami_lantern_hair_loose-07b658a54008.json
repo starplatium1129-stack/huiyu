@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_tatami_lantern_hair_loose",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19157,
   "createdAt": "2026-12-20T05:54:21.967297500+00:00",
-  "updatedAt": "2026-12-20T18:15:22.648994700+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "hiyuki_wuwa_tatami_lantern_hair_loose",
     "characterId": "hiyuki_wuwa",
-    "title": "绯雪 · 和室纸灯下散落银发的解带时刻",
+    "title": "绯雪 · 和室纸灯下散落长发的静谧时刻",
     "category": "私密时光",
-    "action": "在暖黄纸灯映照的静谧和室榻榻米上解开高马尾任霜白长发披落，轻扶微敞薄纱浴衣衣襟望向你",
+    "action": "跪坐于暖黄纸灯映照的榻榻米上轻理散落长发，垂眸望向摇曳灯影",
     "location": "窗外雪夜静谧、室内纸灯摇曳的苇原传统私密和室",
     "timeOfDay": "夜晚",
-    "lighting": "和纸落地灯柔暖微光穿透薄纱寝衣，映照出披散如瀑的霜白长发与白皙锁骨阴影",
-    "camera": "medium close-up, upper body, eye-level intimate framing",
-    "mood": "卸下巫女礼冠与战刃后独属于你的柔软温存与心跳暧昧",
+    "lighting": "低位暖黄纸灯主光柔和铺展，障子窗透入微弱雪夜青蓝冷光",
+    "camera": "slightly elevated angled side view, candid wide shot, shallow depth of field",
+    "mood": "静谧、温暖、雪夜独处的私密柔光",
     "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "vn_event_cg",
     "animaStyleHint": "vn_event_cg",
-    "description": "和室障子门外细雪无声飘落，室内一盏暖黄和纸落地灯将榻榻米映得静谧柔和。绯雪轻轻解下系了一整日的绯红发带，如瀑霜白长发瞬间柔顺散落双肩。她穿着微透的绯樱白纱寝衣浴衣端坐榻上，松开的衣领滑出一侧圆润肩头与精致锁骨，胸前冰蓝宝石在暖光下微微闪动。见你走近，她眼尾微红、声音比平时轻软许多——「发带有些紧……今夜，就不必再做那个端庄的巫女了。」",
+    "description": "窗外雪夜静谧无声，和室内一盏暖黄纸灯轻摇，她跪坐在榻榻米上轻理散落长发，垂眸望向地面摇曳的暖色灯影。",
     "outfitId": "sheer_shrine_yukata",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -36,21 +36,32 @@
       "r15"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "quiet traditional japanese tatami room at night",
-      "shoji paper sliding screens",
-      "warm glowing paper lantern in background",
-      "holding untied red hair ribbon loosely in hand",
-      "long unbound silver-white hair cascading over bare shoulder",
-      "yukata collar parted slightly revealing collarbone",
-      "soft intimate blush",
-      "tender vulnerable crimson eyes",
-      "looking at viewer",
-      "warm golden lantern glow",
-      "upper body",
-      "medium close-up",
-      "shallow depth of field"
+      "kneeling on tatami mats",
+      "looking down at shadow",
+      "combing loose hair",
+      "traditional japanese room",
+      "glowing paper lantern",
+      "woven reed tatami",
+      "lacquer hairbrush",
+      "ceramic teacup",
+      "dark wooden tray",
+      "folded linen cloth",
+      "slender flower vase",
+      "soft floor cushion",
+      "translucent shoji doors",
+      "blue snowy night light",
+      "recessed wooden alcove",
+      "hanging ink scroll",
+      "dark cedar pillar",
+      "warm amber glow",
+      "cool indigo contrast",
+      "floating dust motes",
+      "peaceful interior",
+      "slightly elevated angle",
+      "angled side view",
+      "candid wide shot",
+      "shallow depth of field",
+      "intimate lantern shadows"
     ],
     "negativeTokens": [
       "katana",
@@ -61,10 +72,45 @@
       "toes",
       "bare feet"
     ],
-    "promptProse": "Captured in an intimate warm upper-body close-up inside a quiet lantern-lit tatami room on a snowy night, Hiyuki has her long silver-white hair unbound over one bare shoulder and holds her untied crimson ribbon gently in front of her as her sheer cherry-blossom yukata parts softly at the collarbone under golden paper-lantern light.",
-    "animaCaption": "In an intimate lantern-lit tatami room upper-body shot, her long silver-white hair cascades unbound over one bare shoulder as she holds her untied red hair ribbon softly near her chest in a loosely parted sheer white yukata with a tender flushed gaze.",
+    "promptProse": "She kneels gently on woven tatami mats inside a quiet traditional room, combing slowly through her loose hair while her eyes drop downward toward the warm lantern shadow. A low wooden-framed paper lantern glows beside a smooth lacquer hairbrush and a small ceramic teacup on a dark tray. A folded linen cloth, a slender vase with loose blossoms, and a creased cushion sit nearby on the braided reed mats. On the left, translucent shoji sliding doors filter faint blue moonlight from falling snow outside; on the right, a recessed alcove holds a hanging ink scroll; in the background, wooden beams frame the dim corridor. Soft amber lantern light warms her face against cool indigo window shadows as dust motes float, captured from a slightly elevated angled side view with shallow depth of field.",
+    "animaCaption": "She kneels on woven tatami mats in a quiet traditional room, gently brushing her loose hair while looking down at flickering lantern shadows. A low wooden paper lantern, a dark lacquer hairbrush, and a ceramic teacup on a tray rest beside her. A folded linen cloth, a slender vase with stray blossoms, and a soft cushion clutter the floor nearby. Translucent shoji doors glowing with cool snowlight line the left, a cedar alcove with an ink scroll occupies the right, and warm beams recede behind. Amber lantern warmth contrasts cold window blue as faint dust floats, seen from a slightly elevated side angle.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.35,
+      0.87,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "a low wooden-framed paper lantern casting amber light",
+        "bbox": [
+          0.5,
+          0.14,
+          0.82,
+          0.3
+        ]
+      },
+      {
+        "caption": "a small ceramic teacup on a dark wooden tray",
+        "bbox": [
+          0.68,
+          0.68,
+          0.83,
+          0.82
+        ]
+      },
+      {
+        "caption": "translucent shoji sliding doors illuminated by cool snowlight",
+        "bbox": [
+          0.09,
+          0.04,
+          0.62,
+          0.25
+        ]
+      }
+    ]
   }
 }

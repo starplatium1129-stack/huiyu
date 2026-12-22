@@ -1,47 +1,58 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_rainy_station_coat_warmth",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2664,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "rikuhachima_aru_rainy_station_coat_warmth",
     "characterId": "rikuhachima_aru",
     "outfitId": "hardboiled_casual_trench",
-    "title": "陆八魔阿露 · 雨夜站台的风衣近距避雨",
+    "title": "陆八魔阿露 · 雨夜站台长椅的别扭避雨",
     "category": "约会日常",
-    "description": "下着倾盆大雨的车站屋檐下，霓虹倒影在湿漉的街道上。阿露披着敞开的卡其色硬派风衣，内穿贴身红黑毛衣。雨风微凉，她小心翼翼地往老师身边挪了挪脚步，双手缩在风衣口袋里。泛红的小脸在霓虹水光中带着几分别扭与遮掩不住的欢喜，嘴硬地声称这只是恶党照顾下属的惯例。",
-    "recommendedSize": "832x1216",
-    "location": "city train station shelter on a rainy night with glowing neon reflections",
-    "action": "泛红的小脸在霓虹水光中带着几分别扭与遮掩不住的欢喜，嘴硬地声称这只是恶党照顾下属的惯例",
+    "description": "雨夜站台遮雨棚外霓虹映满积水，她坐在金属长椅上双手捧着热饮罐假装镇定地望向雨幕。",
+    "recommendedSize": "1536x960",
+    "location": "雨夜城市电车站遮雨棚长椅处",
+    "action": "坐在雨夜站台遮雨棚长椅上双手捧着热饮罐侧望雨幕",
     "timeOfDay": "night",
-    "lighting": "cool blue and red neon street reflections mixed with warm station canopy light",
-    "camera": "slightly low three-quarter side angle under rainy station canopy, neon puddle reflections, cowboy shot",
-    "mood": "傲娇与温存",
-    "promptProse": "Framed from a slightly low three-quarter angle under the rain-sheltered train station canopy at night, Rikuhachima Aru stands close in her open beige trench coat while neon lights shimmer in wet puddles and a sweet blush colors her cheeks.",
+    "lighting": "站台冷白荧光灯与远处紫红青蓝霓虹倒影形成鲜明冷暖对照",
+    "camera": "略高俯角三分之四广角抓拍，浅景深",
+    "mood": "微凉带暖的笨拙安心",
+    "promptProse": "Sitting upright on a wet-edged stainless steel station bench under a sheltered canopy, she looks to the side into the falling rain while cradling a warm aluminum drink can in both hands. A dripping folded clear umbrella leans against the bench beside a scuffed leather satchel resting near her feet. Rain-speckled puddles mirror passing lights, crumpled train ticket stubs poke from an open side pouch, and damp footprints lead toward the yellow tactile tiles. A glowing vending machine and glass timetable board stand to the left, while steel pillars and neon-lit rain tracks stretch into the city night on the right. Cool overhead fluorescent light contrasts against shimmering magenta and cyan neon reflections as rain streaks slant past the eaves, framed from a slightly elevated three-quarter candid wide angle with depth of field.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "open trench coat",
-      "sweater",
-      "standing",
-      "train station canopy",
+      "sitting",
+      "on bench",
+      "looking to the side",
+      "holding can",
+      "warm drink",
+      "train station",
+      "platform",
+      "rainy night",
       "rain",
-      "wet puddles",
-      "neon city lights",
-      "night",
-      "shy smile",
-      "flustered blush",
-      "slightly low angle",
+      "umbrella",
+      "leather bag",
+      "vending machine",
+      "timetable",
+      "tactile paving",
+      "puddles",
+      "neon reflections",
+      "steel bench",
+      "canopy",
+      "fluorescent light",
+      "city night",
+      "wet ground",
+      "cool lighting",
+      "neon glow",
+      "slightly elevated",
       "three-quarter view",
-      "looking at viewer",
-      "cowboy shot",
+      "wide shot",
       "depth of field",
-      "bokeh"
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Framed from a slightly low three-quarter angle beneath the dripping station canopy at night, Aru glances toward you in her open trench coat with a sweet flustered blush.",
+    "animaCaption": "Sitting on a stainless steel station bench beneath a rain shelter, she looks to the side toward the dark rain while holding a warm metal drink can in both hands. A dripping clear umbrella leans beside a leather satchel near her feet. Wet footprints cross yellow tactile tiles beside glistening puddles and a crumpled paper ticket stub. An illuminated vending machine and glass timetable frame the platform to the left, while wet tracks and distant neon signs shimmer on the right. Cool canopy lighting clashes with vivid neon reflections as slanted raindrops drift by, captured in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -58,6 +69,41 @@
       "slightly_low_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.37,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing vending machine on rainy station platform",
+        "bbox": [
+          0.14,
+          0.03,
+          0.84,
+          0.25
+        ]
+      },
+      {
+        "caption": "dripping clear folded umbrella leaning on bench",
+        "bbox": [
+          0.54,
+          0.28,
+          0.89,
+          0.37
+        ]
+      },
+      {
+        "caption": "scuffed leather satchel resting on wet concrete",
+        "bbox": [
+          0.66,
+          0.65,
+          0.92,
+          0.83
+        ]
+      }
     ]
   }
 }

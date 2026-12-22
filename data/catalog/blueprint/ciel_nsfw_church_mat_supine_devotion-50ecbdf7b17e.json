@@ -1,52 +1,61 @@
 {
   "kind": "blueprint",
   "id": "ciel_nsfw_church_mat_supine_devotion",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1340,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "摘去眼镜侧卧在静谧圣堂的深蓝丝绒软榻上，短发贴在泛红面颊，单手轻掩胸前起伏，深蓝眼眸泛着水光与彻底坦露的依恋",
+    "action": "侧卧在深蓝丝绒软榻上，眼镜置于身旁矮凳，视线望向彩绘玻璃与烛烟",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "cowboy shot, slightly high-angle three-quarter view along the velvet couch, intimate candlelight",
+    "camera": "略高斜侧广角拍摄，前景矮凳眼镜微虚，景深幽远",
     "category": "私密温存",
     "characterId": "ciel_tsukihime",
     "coverageTags": [
       "daily"
     ],
-    "description": "僻静圣堂的丝绒软榻上，没有佩戴眼镜的希耶尔显露出平日难得一见的少女娇羞。她侧卧在深蓝靠垫之间，深蓝色的短发微微散乱，脸颊泛着滚烫的红晕。她单手抱住胸前软垫，深蓝眼瞳水汽朦胧，目光专注而深情地注视着眼前唯一信赖的存在。",
+    "description": "幽暗肃穆的教会祈祷室深处，她摘下眼镜放在身旁矮凳上，安静侧卧在深蓝丝绒软榻中央。微湿短发贴在泛红面颊旁，指尖轻搭柔软抱枕，深邃眼眸温柔转向彩绘玻璃窗下飘浮的烛烟。",
     "id": "ciel_nsfw_church_mat_supine_devotion",
     "kreaStyleHint": "r18_explicit_h_cg",
-    "lighting": "烛台摇曳的暖黄光芒照亮雪白娇躯",
-    "location": "教会幽暗祈祷室深处深蓝丝绒软榻",
-    "mood": "深情交付",
+    "lighting": "烛火在石墙与丝绒表面跳动暖金光泽，高窗蓝月色补足冷暗背景",
+    "location": "教会幽暗祈祷室深处的深蓝丝绒软榻",
+    "mood": "卸下使命感、静谧虔诚又柔软的深夜圣堂氛围",
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "nsfw_nude",
-    "promptProse": "Captured from an intimate slightly high three-quarter angle along the deep-blue velvet couch in the hushed church prayer room, Ciel lies nude on her side without her glasses, clutching a plush velvet pillow close to her chest as flickering candlelight traces her bare shoulders, collarbones, and legs, softening her flushed, parted-lip gaze.",
+    "promptProse": "She reclines sideways across a deep blue velvet couch in a hushed gothic prayer room, resting one palm over a small bolster cushion while looking softly toward pale incense smoke drifting beneath the high windows. A carved wooden stool beside the couch holds a pair of folded wire-rimmed spectacles and a small cloth bookmark. Chapel clutter includes flickering beeswax votives inside red glass cups, an ancient leather ledger resting on a lectern, and fallen ash flecks on the stone tiles. On the left tall pointed arches frame muted blue moonlight filtering through leaded glass, while to the right dark stone reliefs fade into warm candlelight haze. Golden taper reflections contrast against deep navy shadows as incense wisps curl lazily upward in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "short hair",
-      "no glasses",
-      "bare shoulders",
-      "collarbone",
-      "lying on side",
-      "holding pillow",
-      "resting on couch",
-      "heavy blush",
-      "parted lips",
-      "looking at viewer",
-      "velvet couch",
-      "cushions",
-      "church room",
-      "candlelight",
-      "soft lighting",
-      "cowboy shot",
-      "slightly high angle",
+      "reclining on couch",
+      "hand on cushion",
+      "looking sideways",
+      "gazing aside",
+      "blue velvet couch",
+      "bolster cushion",
+      "gothic prayer room",
+      "folded glasses",
+      "wooden stool",
+      "cloth bookmark",
+      "red votive candles",
+      "leather ledger",
+      "wooden lectern",
+      "stone tiles",
+      "pointed stone arches",
+      "leaded glass window",
+      "pale blue moonlight",
+      "warm candle flicker",
+      "incense smoke",
+      "deep navy shadows",
+      "hushed chapel mood",
+      "dramatic lighting",
+      "slightly elevated angle",
       "three-quarter view",
-      "from above"
+      "candid wide shot",
+      "depth of field",
+      "late night",
+      "gothic interior"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "church",
@@ -61,12 +70,47 @@
       "from_above"
     ],
     "timeOfDay": "深夜",
-    "title": "希耶尔 · 圣堂软榻的深情仰卧交付",
-    "animaCaption": "Framed from a slightly high three-quarter angle looking along the deep-blue velvet couch in the candlelit church chamber, Ciel lies nude on her side without glasses, hugging a plush velvet pillow against her bare chest while her collarbones and bare legs glow in flickering candlelight. Her parted lips and deep blush carry quiet, earnest devotion.",
+    "title": "希耶尔 · 圣堂暗夜的安静依偎",
+    "animaCaption": "She reclines sideways on a deep blue velvet couch inside a silent gothic chapel, resting one hand on a bolster while looking toward drifting incense smoke. Folded wire-rimmed glasses and a bookmark sit neatly on a wooden stool beside her. Small details include glowing red votive candles, a leather ledger on a lectern, and stone floor tiles. Tall arched leaded windows glow pale blue on the left, while dark carved stone pillars recede into warm shadow on the right. Warm candle flicker meets deep navy darkness as soft smoke rises in a slightly elevated candid wide shot.",
     "nsfwTokens": [
       "cleavage",
       "bare legs"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.22,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden stool holding folded wire glasses",
+        "bbox": [
+          0.6,
+          0.04,
+          0.88,
+          0.24
+        ]
+      },
+      {
+        "caption": "tall leaded glass window glowing pale blue",
+        "bbox": [
+          0.04,
+          0.03,
+          0.52,
+          0.21
+        ]
+      },
+      {
+        "caption": "lectern with leather ledger and votive candles",
+        "bbox": [
+          0.22,
+          0.72,
+          0.84,
+          0.96
+        ]
+      }
+    ]
   }
 }

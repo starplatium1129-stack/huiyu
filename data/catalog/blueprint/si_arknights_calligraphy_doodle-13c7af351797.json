@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_calligraphy_doodle",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1763,
   "createdAt": "2026-10-25T10:00:00+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "si_arknights_calligraphy_doodle",
     "characterId": "si_arknights",
-    "title": "祀 · 书桌前蘸墨为你画小葱",
+    "title": "祀 · 书桌前蘸墨画小葱",
     "category": "相伴日常",
-    "action": "手握毛笔展示案头宣纸画作",
+    "action": "坐在雅致书房木桌前手握毛笔，低头看着宣纸上的俏皮墨画轻笑",
     "location": "基地雅致书房",
     "timeOfDay": "午后",
-    "lighting": "明亮温暖的室内漫射光",
-    "camera": "cowboy shot",
-    "mood": "灵动俏皮",
-    "description": "基地书房的午后，祀手执饱蘸浓墨的毛笔，在宣纸上灵巧地勾勒出一根圆滚滚的可爱小葱，抬起头狡黠地偏着脑袋望向你，龙尾在身后轻轻晃动——「他们总说我的发型像小葱……喏，画下来送给你，可不准笑我。」",
+    "lighting": "午后柔和窗光斜照宣纸与砚台，墨色润泽清亮，木质书架隐入温润阴影",
+    "camera": "slightly elevated three-quarter candid wide shot showcasing calligraphy spread",
+    "mood": "俏皮、雅致、轻松自在的午后雅趣",
+    "description": "午后静谧书房阳光柔和，她坐在木质书桌前手握蘸满墨汁的毛笔，低头看着宣纸上画出的俏皮小葱水墨画忍不住轻笑。",
     "outfitId": "standard",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -31,23 +31,76 @@
       "smile"
     ],
     "promptTokens": [
-      "cowboy shot",
-      "standing by desk",
-      "holding calligraphy brush",
-      "ink brush",
-      "desk",
+      "sitting",
+      "looking down",
+      "amused smile",
+      "holding ink brush",
+      "bamboo brush",
       "rice paper",
-      "ink wash painting",
-      "head tilt",
-      "playful smile",
-      "looking at viewer",
-      "daylight",
-      "tail wagging"
+      "ink doodle",
+      "green scallion",
+      "slate inkstone",
+      "brush rest",
+      "bronze paperweights",
+      "rosewood desk",
+      "water dropper",
+      "test paper",
+      "ink blots",
+      "seal box",
+      "latticed window",
+      "linen screen",
+      "wooden bookshelves",
+      "rolled scrolls",
+      "porcelain vase",
+      "wet ink sheen",
+      "afternoon sunlight",
+      "warm shadows",
+      "quiet study",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Holding a traditional calligraphy brush above a desk covered in ink-wash sketches, Si tilts her head with a teasing grin, displaying a playful ink doodle on the paper.",
-    "animaCaption": "She holds the calligraphy brush poised above the paper and smiles playfully toward the viewer.",
+    "promptProse": "She sits relaxed at a broad rosewood calligraphy desk, looking down with an amused smile as her hand hovers a bamboo ink brush above a playful ink doodle of green scallions on rice paper. An inked dark slate inkstone, a ceramic brush rest, and two bronze paperweights anchor the smooth tabletop. Everyday study clutter includes a slightly crooked water dropper, a blotted test sheet stained with gray strokes, and a tiny wooden seal box left open. Tall latticed windows draped with light linen screens glow on the left, while dark wooden bookshelves holding rolled scrolls and porcelain vases recede into the right background. Soft afternoon rays skim wet ink reflections against warm quiet shadows, framed from a slightly elevated three-quarter candid wide view.",
+    "animaCaption": "She sits at a broad rosewood desk, smiling down as her bamboo brush hovers over a playful scallion doodle on rice paper. A dark inkstone, ceramic brush rest, and bronze paperweights keep the sheet steady. A crooked water dropper, ink-blot test paper, and open seal box clutter the tabletop. Latticed windows glow softly on the left while bookshelves with rolled scrolls line the right. Warm afternoon light highlights wet ink sheen in a slightly elevated three-quarter wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "a slate inkstone, water dropper, and test sheet resting on the desk",
+        "bbox": [
+          0.58,
+          0.14,
+          0.88,
+          0.42
+        ]
+      },
+      {
+        "caption": "tall latticed wooden windows softly filtering afternoon light",
+        "bbox": [
+          0.02,
+          0.02,
+          0.66,
+          0.24
+        ]
+      },
+      {
+        "caption": "dark wooden bookshelves stacked with rolled calligraphy scrolls",
+        "bbox": [
+          0.08,
+          0.72,
+          0.7,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "frieren_supermarket_tasting",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 111,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "frieren_supermarket_tasting",
     "title": "芙莉莲 · 超市试吃",
     "category": "现代日常",
     "characterId": "frieren",
-    "description": "大型超市热闹的熟食试吃区前，芙莉莲神情极其严肃地用牙签扎起一小块煎香肠放入口中，细细咀嚼后认真地点了点头——「味道很浓郁。听说只要假装挑选商品就能免费一直吃……这种被称作‘试吃’的习俗，简直比寻找魔法书还要美妙。」",
-    "location": "超市熟食试吃台",
-    "action": "用一根牙签送一小块煎香肠到嘴边，另一只手扶着购物篮",
+    "description": "明亮超市熟食区人流轻缓，她微微倚在冷藏试吃台边，一手扶着金属购物篮，另一手捏着牙签低头专注品尝一小块煎香肠。",
+    "location": "现代超市熟食冷柜旁的试吃台",
+    "action": "倚在试吃台前，单手用牙签拾起煎香肠细品，另一只手搭在金属购物篮提手上",
     "timeOfDay": "白天",
-    "lighting": "超市顶灯下的柔白光，试吃台上方的暖灯照亮瓷盘",
-    "camera": "three quarter view, medium shot",
-    "mood": "悠闲好奇",
+    "lighting": "顶置冷白商业灯管与冷柜暖黄射灯交错，映亮透明托盘与包装",
+    "camera": "微俯斜三分之二广角构图，带货架纵深景深",
+    "mood": "淡定、满足而极具反差感的现代日常",
     "sceneTags": [
       "supermarket",
       "tasting_counter",
@@ -30,27 +30,78 @@
       "indoor_light",
       "medium_shot"
     ],
-    "promptProse": "At the supermarket tasting counter, Frieren holds a short wooden pick with one cube of browned sausage no larger than a fingertip. She brings it close enough to smell it while holding a green basket at her hip. The cuffs of her blue canvas jacket are folded back. A shallow tray of separate sample pieces stands at the corner of the counter, and the bright grocery aisle recedes behind her.",
+    "promptProse": "She leans lightly over a chilled supermarket tasting counter, raising a wooden toothpick holding a small browned sausage sample while looking down with quiet focus. On the stainless ledge rest a clear dome tasting tray, a paper napkin dispenser, and a metal shopping basket holding boxed pasta and green onions. Printed yellow discount tags, tiny foil cups, and faint grease smudges speckle the edge near her resting elbow. Tall refrigerated glass doors run along the left aisle, stacked snack shelves brighten the right, and distant illuminated checkout lanes blur in the background. Crisp cool ceiling tubes contrast with warm deli case spotlights in a slightly elevated candid three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "supermarket",
+      "leaning on counter",
+      "looking down",
+      "off-camera gaze",
       "tasting counter",
-      "sample tray",
-      "holding toothpick",
-      "sausage bite",
+      "wooden toothpick",
+      "sausage sample",
       "shopping basket",
-      "focused expression",
-      "fluorescent lighting",
-      "warm counter light",
+      "green onions",
+      "boxed pasta",
+      "stainless ledge",
+      "sample tray",
+      "napkin dispenser",
+      "yellow price tags",
+      "foil cups",
+      "chiller doors",
+      "snack shelves",
+      "supermarket aisle",
+      "checkout lanes",
+      "fluorescent light",
+      "warm spotlight",
+      "reflective floor",
+      "modern interior",
+      "everyday clutter",
+      "slightly elevated view",
       "three-quarter view",
-      "medium shot"
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "sfw_market_canvas_jacket",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Between her thumb and forefinger is a short toothpick with a single small browned cube at its tip. She raises that bite toward her lips, the shopping basket still in her other hand."
+    "animaCaption": "She leans over a supermarket tasting counter, lifting a toothpick with a browned sausage sample while looking down intently. A covered sample tray, napkin dispenser, and shopping basket with pasta and scallions rest beside her. Yellow discount stickers, foil cups, and faint marks dot the stainless ledge. Glass chiller doors line the left, snack shelves climb the right, and lit aisles fade behind. Cool overhead lamps meet warm deli spotlights in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.19,
+      0.34,
+      0.85,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "metal shopping basket with pasta and scallions",
+        "bbox": [
+          0.58,
+          0.56,
+          0.84,
+          0.78
+        ]
+      },
+      {
+        "caption": "refrigerated glass display doors",
+        "bbox": [
+          0.1,
+          0.03,
+          0.74,
+          0.28
+        ]
+      },
+      {
+        "caption": "yellow-tagged stacked snack shelves",
+        "bbox": [
+          0.12,
+          0.72,
+          0.76,
+          0.96
+        ]
+      }
+    ]
   }
 }

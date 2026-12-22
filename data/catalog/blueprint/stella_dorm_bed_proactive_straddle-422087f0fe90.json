@@ -1,45 +1,62 @@
 {
   "kind": "blueprint",
   "id": "stella_dorm_bed_proactive_straddle",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2187,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-22T03:20:28.393381800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "stella_dorm_bed_proactive_straddle",
     "characterId": "stella_vermillion",
     "outfitId": "hagun_academy_uniform",
-    "title": "史黛菈 · 宿舍床榻的破军校服微解",
+    "title": "宿舍落日 · 窗边床榻的暖橙余光",
     "category": "私密温存",
-    "description": "宿舍房门轻掩的静谧空间内，黄昏斜阳穿过窗纱洒落在单人床前。史黛菈端坐在床榻中央，破军学园的黑色制服外套半敞，红色领带微松，衬衫领口微微解开显出优美白皙的锁骨线条。绯红色的修长双马尾肆意披垂在肩头，平日好强的红莲皇女此刻双颊微红，眼波盈盈地凝视着前方，坦露出毫不设防的真心依恋。",
-    "recommendedSize": "832x1216",
-    "location": "private student dormitory bedroom",
-    "action": "端坐在床榻中央，破军学园的黑色制服外套半敞，红色领带微松",
+    "description": "夕阳西沉的私密学生宿舍卧室内，她端坐在松软床榻中央，指尖轻搭膝旁摊开的笔记册，视线安静望向窗外被晚霞染红的操场树影。",
+    "recommendedSize": "1536x960",
+    "location": "夕阳洒满的私密学生宿舍卧室床榻",
+    "action": "端坐在床榻中央，单手轻抚摊开的笔记册，侧首望向窗外落日晚霞",
     "timeOfDay": "sunset",
-    "lighting": "warm amber sunset rays streaming through dormitory window",
-    "camera": "three quarter view, medium shot",
-    "mood": "傲娇与温存",
-    "promptProse": "Sitting in the center of her quiet dormitory bed as golden sunset streams through sheer curtains, Stella wears her Hagun Academy uniform with her black jacket unbuttoned, red tie loosened, and white shirt collar opened over her pale collarbone. Her high-slit red skirt and sheer black thighhighs rest along the rumpled quilt while she looks directly toward the viewer with a deeply flushed, ardent gaze. Warm amber dusk light catches her face and the edge of the bed.",
+    "lighting": "浓郁夕阳橙红光束穿透百叶窗，在墙面切出暖色斜纹",
+    "camera": "略高机位斜侧广角构图，温柔日常景深",
+    "mood": "青春静谧、带着晚课后余温的私密黄昏",
+    "promptProse": "She sits poised on a narrow dorm bed at sunset, resting her hand on an open notebook while looking toward the orange window. On the nearby wooden desk sit a switched-off brass study lamp, a ceramic tumbler holding pens, and a small framed snapshot beside a neat stack of textbooks. A pair of earbuds curl loosely across the bedsheets, faint pencil eraser shavings dot the corner blotter, and a light wooden chair sits slightly pulled out on the floor. To the left a pinned corkboard displays scribbled reminders and fading postcards, while on the right horizontal blinds slice the amber evening sun over lush campus treetops outside. Warm burnt-orange sunbeams carve crisp geometry against cool violet indoor shadows as dust drifts lazily in a slightly elevated candid wide shot with depth of field.",
     "promptTokens": [
       "sitting",
-      "on bed",
-      "looking at viewer",
-      "heavy blush",
-      "bedroom",
-      "bed",
-      "window",
-      "curtains",
-      "sunset",
-      "golden hour",
-      "warm lighting",
-      "three quarter view",
-      "medium shot"
+      "looking away",
+      "looking out window",
+      "off-camera gaze",
+      "dormitory bedroom",
+      "narrow bed",
+      "open spiral notebook",
+      "wooden desk",
+      "brass study lamp",
+      "ceramic pen cup",
+      "stacked textbooks",
+      "framed snapshot",
+      "earbuds",
+      "eraser shavings",
+      "wooden chair",
+      "corkboard",
+      "postcards",
+      "window blinds",
+      "campus treetops",
+      "sunset sky",
+      "orange sunbeams",
+      "striped light",
+      "violet shadows",
+      "dust motes",
+      "cozy dusk",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "animaCaption": "Seated on her dorm bed with her black uniform blazer left open, red tie loosened, and shirt collar parted over her collarbone, Stella gazes straight ahead with a warm, deep blush. Golden sunset rays through the curtains light her skirt and black thighhighs.",
+    "animaCaption": "She sits near the center of a sunlit dormitory bed at sunset, resting one hand on an open notebook while looking away toward the glowing window. A brass desk lamp, a ceramic pen cup, and stacked textbooks rest on the wooden study table nearby. Tangled earbuds lie on the blanket, eraser shavings speckle the blotter, and a wooden chair sits angled away. A corkboard covered in small notes hangs on the left, while window blinds stripe the sunset over campus trees on the right. Warm orange sunbeams contrast with cool violet shadows in a slightly elevated candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -58,6 +75,41 @@
       "high slit",
       "black thighhighs"
     ],
-    "nsfwProse": "She wears her Hagun Academy uniform with her black blazer left unbuttoned, her red necktie loosened, and her white blouse collar parted to show her bare collarbone above her high-slit red pleated skirt and black thighhighs."
+    "nsfwProse": "She wears her Hagun Academy uniform with her black blazer left unbuttoned, her red necktie loosened, and her white blouse collar parted to show her bare collarbone above her high-slit red pleated skirt and black thighhighs.",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.87,
+      0.69
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden study desk holding a brass lamp, pen tumbler, and stacked textbooks",
+        "bbox": [
+          0.46,
+          0.72,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "pinned corkboard displaying small notes and postcards on the shadowed left wall",
+        "bbox": [
+          0.12,
+          0.05,
+          0.56,
+          0.25
+        ]
+      },
+      {
+        "caption": "horizontal window blinds casting bright amber sunset stripes across the wall",
+        "bbox": [
+          0.06,
+          0.72,
+          0.42,
+          0.95
+        ]
+      }
+    ]
   }
 }

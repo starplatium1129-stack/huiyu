@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "rosmontis_arknights_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3137,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.130917+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "rosmontis_arknights_swimsuit_allure",
     "characterId": "rosmontis_arknights",
-    "title": "迷迭香 · 浅水湾双手接住漂浮肥皂泡的专注眼神",
+    "title": "迷迭香 · 浅水湾托举浮光肥皂泡的专注时刻",
     "category": "夏日海滩",
-    "action": "赤足蹲在没过脚掌的温热浅海滩上，双手小心翼翼地向上托举，试图接住随海风飘来的彩色透明肥皂泡",
-    "location": "风平浪静、水清沙幼的儿童海滨游乐浅水区",
+    "action": "轻蹲在清澈温热的浅海浪花中，双手小心向上拢起，微微仰首专注追看漂浮的透明肥皂泡",
+    "location": "风平浪静、水清沙幼的初夏海滨浅水湾",
     "timeOfDay": "初夏上午",
-    "lighting": "上午十一点纯澈透亮的阳光打在五彩斑斓的肥皂泡与浅滩水波上，折射出无数七彩光晕与晶莹高光",
-    "camera": "low angle, medium close-up",
-    "mood": "纯真无暇、专注好奇与令人心生怜惜的平静快乐",
+    "lighting": "清亮通透的初夏晨光穿透浅海，在细白沙底折射出细碎跳跃的金色波纹网",
+    "camera": "略低角度的四分之三斜侧广角抓拍，捕捉晶莹肥皂泡与近景水花的灵动景深",
+    "mood": "纯真、明亮、微咸海风与童趣初夏",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "海风带过远处孩童吹出的成串泡泡。迷迭香一身素洁白净的纯棉泳裙，小小的猫耳随着泡泡的轨迹一动一动，猫尾在身后水面上轻轻拍出小小的水花。她小心翼翼地屏住呼吸，伸出两只小手去托一枚快要落下的彩虹泡泡，转过头用清澈见底的蓝眼睛望向你——「博士……看，泡泡里装着大海的颜色。我……用神经念力把它托住了，它没有碎哦。你能帮我把它记在终端里吗？」",
+    "description": "初夏上午风平浪静的海滨浅水区，她蹲坐在没过脚踝的温热浅浪里，双手轻轻向上托举，仰头专注地追逐随海风飘过的彩色肥皂泡。",
     "outfitId": "snow_paw_bell_swimdress",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,23 +39,37 @@
       "sunny_morning"
     ],
     "promptTokens": [
-      "crouching",
+      "crouching in shallow water",
+      "looking upward aside",
+      "off-camera gaze",
       "cupping hands",
-      "soap bubbles",
-      "curious",
-      "looking at viewer",
-      "shallow water",
-      "clear water",
-      "beach",
-      "iridescent light",
-      "morning",
-      "bright sunlight",
-      "low angle",
-      "medium close-up"
+      "iridescent soap bubbles",
+      "clear coastal shallows",
+      "translucent ripples",
+      "fine white sand",
+      "caustic water patterns",
+      "bubble wand",
+      "small tin bucket",
+      "folded soft blanket",
+      "clear goggles",
+      "pale sand dunes",
+      "green sea grass",
+      "calm sapphire bay",
+      "distant hazy headland",
+      "early summer morning",
+      "bright coastal sunlight",
+      "sparkling water surface",
+      "sea breeze",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "peaceful atmosphere",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Rosmontis crouches barefoot in clear, calm shallow sea water on a bright early-summer morning, wearing a snow-white ruffled swimdress piped in baby blue with small silver bell ties and a translucent sun cape. Gently cupping both small hands to cradle a drifting rainbow soap bubble, she looks toward the viewer with wide, clear green eyes.",
-    "animaCaption": "Crouching barefoot in warm ankle-deep shallows in a white baby-blue-trimmed ruffled swimdress and sheer sun cape, she carefully cups both hands beneath a floating iridescent soap bubble and looks over with quiet wonder. Clear late-morning sunlight sparkles across the ripples and rainbow bubble sheen.",
+    "promptProse": "She crouches quietly in clear ankle-deep coastal shallows, cupping both hands upward carefully while looking off to the side at iridescent soap bubbles drifting on the morning breeze. Sunlight sparkles across rippling translucent waves, smooth sand ripples, and a bright plastic bubble wand resting near a floating wooden ring in the foreground. Beachside clutter visible along the dry strip behind her includes a small tin bucket, a neatly folded striped blanket, and a pair of clear water goggles tucked on a pebble. On the left, curving pale sand dunes with sparse green sea grass frame the cove, while on the right calm sapphire water widens toward distant hazy headlands in the background. Crisp early-summer sunlight reflects dazzling caustic patterns across the shallow floor as bubbles wobble upward, captured in a low-angle three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She crouches in clear ankle-deep shallows, cupping both hands upward while looking sideways at floating iridescent soap bubbles. Translucent ripples gleam over fine sand beside a bubble wand and a light wooden ring. A small tin bucket, folded blanket, and clear goggles sit further back on dry sand. Low pale dunes with sea grass frame the left shore, while calm sapphire water stretches toward distant headlands in the right background. Bright morning sun paints shimmering patterns across the water as bubbles drift upward, seen in a low-angle three-quarter candid wide shot.",
     "nsfwTokens": [
       "white swimdress",
       "light blue trim",
@@ -65,6 +79,41 @@
       "bare shoulders",
       "barefoot"
     ],
-    "nsfwProse": "She wears a snow-white cotton-feel ruffled swimdress piped in baby blue with small silver bell ties and a drifting sheer sun cape."
+    "nsfwProse": "She wears a snow-white cotton-feel ruffled swimdress piped in baby blue with small silver bell ties and a drifting sheer sun cape.",
+    "mossCharacterBox": [
+      0.13,
+      0.3,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "iridescent soap bubbles drifting gently above the shallow water",
+        "bbox": [
+          0.12,
+          0.56,
+          0.42,
+          0.8
+        ]
+      },
+      {
+        "caption": "small tin bucket resting on dry sand near shoreline",
+        "bbox": [
+          0.64,
+          0.06,
+          0.86,
+          0.22
+        ]
+      },
+      {
+        "caption": "folded striped blanket on the bright pale sand dune",
+        "bbox": [
+          0.68,
+          0.72,
+          0.9,
+          0.94
+        ]
+      }
+    ]
   }
 }

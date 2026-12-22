@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "entelechia_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3150,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.488962600+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "entelechia_arknights_lingerie_whisper",
     "characterId": "entelechia_arknights",
     "title": "隐德来希 · 留声机前的静止黑胶",
     "category": "私密内衣",
-    "action": "倚在复古大喇叭留声机旁，手里拿着刚刚停转的黑胶唱片，眼神深邃优雅，指尖轻轻抚过唱针",
+    "action": "蹲坐在复古留声机旁指尖轻扶黑胶唱片与唱针",
     "location": "罗德岛私人典藏音乐室红木矮几旁",
     "timeOfDay": "深夜",
-    "lighting": "黄铜留声机大喇叭反射出的暗金色暖光，与阴郁深海色调在黑色真丝衬裙上交织",
-    "camera": "three quarter view, medium shot",
-    "mood": "典雅深邃、艺术沉醉、独属于午夜的静止旋律",
+    "lighting": "复古落地暖灯斜照黄铜大喇叭，在深棕木墙与唱片封套间铺开柔和暗影",
+    "camera": "略高角度三分之二侧面抓拍宽幅构图，古典电影感景深",
+    "mood": "幽邃怀旧、静谧优雅、余音未歇",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
-    "description": "音乐室内的黑胶唱针缓缓滑落回原位。深海猎人兼大提琴家隐德来希换上一袭不对称剪裁的灰黑暗纹真丝衬裙，赤足踩在波斯织毯上。她斜倚在老式黄铜留声机前，修长的手指轻托着旋转完毕的唱片边缘，灰紫色的长卷发如深海海藻般舒展。她偏头凝望着陪伴在侧的你，眼眸中流淌着未散的狂想曲余韵——「音乐停下了……但留在心房里的振动，还在继续。博士，你觉得刚才那段华彩，能够触及深海的真正寂静吗？」",
+    "description": "深夜典藏音乐室木地板上流淌暗金灯影，她蹲坐在红木矮几与复古大喇叭留声机旁，指尖轻扶黑胶唱针。",
     "outfitId": "abyssal_jacquard_chemise",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,24 +37,38 @@
       "melodic_elegance"
     ],
     "promptTokens": [
-      "standing",
-      "leaning on table",
-      "holding vinyl record",
-      "gramophone",
+      "1girl",
+      "solo",
+      "crouching",
+      "looking down",
+      "vintage gramophone",
       "brass horn",
-      "persian rug",
-      "head tilt",
-      "calm gaze",
-      "looking at viewer",
+      "vinyl record",
+      "tonearm needle",
+      "record sleeves",
+      "velvet brush",
+      "mahogany table",
+      "porcelain cup",
+      "walnut shelves",
+      "stacked albums",
       "music room",
-      "dim warm light",
-      "night",
-      "three quarter view",
-      "medium shot"
+      "midnight interior",
+      "floor lamp",
+      "warm amber light",
+      "burgundy shadows",
+      "dust motes",
+      "antique aesthetic",
+      "polished brass",
+      "quiet atmosphere",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Entelechia lingers beside a vintage brass-horned gramophone inside a quiet midnight music room, barefoot on a woven rug in an asymmetric charcoal-and-black silk jacquard chemise with brass ring clasps. Holding the edge of a freshly stopped vinyl record as her calm red eyes meet the viewer, she catches muted golden highlights across the dark silk.",
-    "animaCaption": "Standing barefoot on a patterned rug beside a brass-horned gramophone in an asymmetric charcoal-black silk chemise, she cradles a stopped vinyl record by its edge and tilts her head calmly toward the viewer. Muted golden reflections from the antique horn warm the dark silk folds.",
+    "promptProse": "She crouches comfortably beside a low mahogany side table in a hushed midnight music room, looking down attentively as her fingertips rest lightly against the brass tonearm needle poised over a dark vinyl record. Scattered next to the gleaming gramophone lie two open paper record sleeves and a tiny velvet cleaning brush catching amber highlights. Stacked antique albums leaning gently against a chair leg, faint dust shimmering along brass grooves, and a cooling porcelain cup give the sanctuary deep character. Tall walnut shelves crammed with vinyl spines recede into warm shadow to the left, while the flaring brass horn of the vintage gramophone rises gracefully on the right. Rich golden floor-lamp glow contrasts softly against velvety burgundy shadows as dust motes drift slowly across the brass rim in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She crouches beside a mahogany table in a hushed midnight music room, looking down while resting her fingertips on the brass needle above a vinyl record. Open paper record sleeves and a velvet brush sit beside the vintage gramophone. Leaning album stacks, faint dust along curved grooves, and a porcelain cup add authentic depth. Walnut shelves packed with records fill the shadow to the left, while the flaring brass gramophone horn curves up on the right. Golden lamp light contrasts against deep burgundy shadows with floating dust motes in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "nsfwTokens": [
       "black slip dress",
       "charcoal silk chemise",
@@ -64,6 +78,41 @@
       "bare shoulders",
       "barefoot"
     ],
-    "nsfwProse": "She wears an asymmetric charcoal-grey and black silk jacquard chemise with brass ring clasps and a flowing handkerchief hem."
+    "nsfwProse": "She wears an asymmetric charcoal-grey and black silk jacquard chemise with brass ring clasps and a flowing handkerchief hem.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "vintage gramophone with flaring brass horn on mahogany table",
+        "bbox": [
+          0.18,
+          0.6,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "walnut bookshelves packed with stacked vinyl album spines",
+        "bbox": [
+          0.05,
+          0.03,
+          0.86,
+          0.26
+        ]
+      },
+      {
+        "caption": "open paper record sleeves and porcelain cup on floor edge",
+        "bbox": [
+          0.68,
+          0.52,
+          0.9,
+          0.78
+        ]
+      }
+    ]
   }
 }

@@ -1,52 +1,97 @@
 {
   "kind": "blueprint",
   "id": "la_folia_rihavein_silk_nightgown_bedroom_dawn",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2746,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "la_folia_rihavein_silk_nightgown_bedroom_dawn",
     "characterId": "la_folia_rihavein",
     "outfitId": "sheer_royal_silk_nightgown",
-    "title": "拉·芙利亚 · 王女寝宫的晨曦真丝卧榻",
+    "title": "王宫寝殿的晨曦卧榻",
     "category": "私密温存",
-    "description": "清晨的薄阳洒在王女寝殿柔软的纯白大床上。拉·芙利亚侧躺在雕花丝绸枕席之间，轻薄半透的浅绿真丝睡裙滑落一侧，展现出天鹅般修长的玉颈与优雅锁骨。银白色的长发在被单间如水银般流淌，这位在政坛翻云覆雨的第一王女，此刻眸光泛着动人的晨曦微澜，嘴角带着猫咪般的狡黠与宠溺浅笑。",
-    "action": "lying on side amidst silk pillows in palace bedchamber, sheer green silk slip nightgown, bare shoulders and collarbone,银发 cascading over sheets, teasing tender morning gaze",
-    "recommendedSize": "832x1216",
-    "location": "luxurious royal bedchamber with sheer curtains and golden morning light",
+    "description": "破晓柔光穿透轻盈白纱窗帘，她侧卧在叠满软枕的宫廷大床上，视线望向飘动的窗纱与晨光里浮动的微尘。",
+    "action": "侧卧在堆叠丝绒与亚麻软枕的床榻中央，偏头望向被微风吹起的落地窗纱",
+    "recommendedSize": "1536x960",
+    "location": "晨光轻透薄纱窗帘的华丽王宫寝殿",
     "timeOfDay": "morning",
-    "lighting": "warm pristine morning sunbeams pouring through tall palace arched windows",
-    "camera": "medium_shot",
-    "mood": "温存与动情",
-    "promptProse": "Reclining on a lavish palace bed in the golden morning light, La Folia wears a sheer silk slip nightgown. Her silver hair flows across white pillows as she looks up with an enigmatic, deeply affectionate gaze.",
+    "lighting": "金色晨曦自高窗斜洒床面与木地板，背光处保留清雅柔和的淡蓝阴影",
+    "camera": "平视微斜广角取景，以软枕褶皱与床头花瓶作前景，呈现舒展空气感",
+    "mood": "慵懒、纯净、宛如油画般的破晓宁静",
+    "promptProse": "She reclines on her side among plump pillows and a soft blanket on the grand bed, gazing softly across the room toward the sunlit window curtains. In the foreground, a low inlaid side table holds a cut-glass vase of pale white roses beside a silver hairbrush and a delicate ceramic dish. A folded linen cloth rests near the footboard, accompanied by an unlatched jewelry box lid and a stray satin bookmark slipped halfway from a closed book. Tall arched windows lined with sheer drapes dominate the left wall, an ornate fireplace stands opposite on the right, and frescoed plaster arches recede across the quiet background. Golden morning rays illuminate drifting dust motes against cool ivory shadows as sheer curtains billow gently, photographed from a slightly angled candid wide shot with soft depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "nightgown",
-      "slip dress",
-      "sheer clothing",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "lying on bed",
-      "bed sheets",
-      "pillow",
-      "morning light",
-      "sunbeam",
-      "bedroom",
-      "blush",
-      "teasing smile",
-      "looking at viewer",
-      "medium shot"
+      "reclining on side",
+      "looking to the side",
+      "off-camera gaze",
+      "royal bedchamber",
+      "stacked pillows",
+      "soft blanket",
+      "inlaid side table",
+      "glass vase",
+      "white roses",
+      "silver hairbrush",
+      "ceramic dish",
+      "folded linen cloth",
+      "jewelry box",
+      "closed book",
+      "arched windows",
+      "sheer curtains",
+      "marble fireplace",
+      "frescoed wall",
+      "morning sunbeams",
+      "dust motes",
+      "golden dawn light",
+      "cool ivory shadows",
+      "billowing fabric motion",
+      "palace interior",
+      "candid wide shot",
+      "angled framing",
+      "depth of field",
+      "airy atmosphere",
+      "painterly lighting"
     ],
     "negativeTokens": [],
-    "animaCaption": "La Folia waking up on a palace bed in a sheer silk slip nightgown, smiling softly.",
+    "animaCaption": "She reclines on her side amidst stacked pillows and a soft blanket, gazing toward the bright sunlit curtains across the bedchamber. An inlaid side table in the foreground carries a glass vase of white roses, a silver hairbrush, and a small ceramic dish. A folded linen cloth, a slightly open jewelry box, and a bookmark protruding from a closed book add quiet morning detail. Tall arched windows frame the left side, a marble fireplace sits on the right, and painted arches fill the sunlit background. Golden dawn rays catch floating dust motes against soft cool shadows as curtains sway, captured in a candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.26,
+      0.28,
+      0.84,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a cut-glass vase of white roses and silver hairbrush on an inlaid table",
+        "bbox": [
+          0.5,
+          0.04,
+          0.88,
+          0.26
+        ]
+      },
+      {
+        "caption": "tall arched windows draped with billowing sheer morning curtains",
+        "bbox": [
+          0.06,
+          0.04,
+          0.48,
+          0.34
+        ]
+      },
+      {
+        "caption": "an ornate marble fireplace recessed into the right chamber wall",
+        "bbox": [
+          0.22,
+          0.76,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

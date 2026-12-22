@@ -1,46 +1,58 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_r18_fitting",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 498,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "cos 装半褪站在镜前",
+    "action": "坐在折叠凳上身体微微前倾，双手打开桌面的收纳盒挑选发夹，目光专注落在镜角边",
     "adult": true,
     "adultArtistHint": "@tiv",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "medium close-up, rear three-quarter view",
+    "camera": "略带角度的斜侧广角抓拍，将明亮镜台与整齐的背景挂架收纳其中",
     "category": "成人",
     "characterId": "kitagawa_marin",
-    "description": "狭小而私密的试衣间里挂着尚未完全穿戴好的复杂 cos 服饰，拉开一半拉链的海梦转过身来，饱满的胸脯与纤细的腰肢近在咫尺。她不仅没有退缩反而兴奋地拉住你——「后面的暗扣我怎么也够不到……帮我扣一下嘛！欸，五条君的脸怎么红成大番茄了？」",
+    "description": "白日的展会后台更衣室光线柔和，她坐在便携折叠凳上对着明亮的化妆镜整理手边工具，桌面铺着彩妆盘与发夹收纳盒。",
     "id": "kitagawa_marin_r18_fitting",
     "kreaStyleHint": "",
-    "lighting": "bright warm dressing room mirror lights",
-    "location": "展会更衣室",
-    "mood": "火辣开朗与心跳娇羞",
+    "lighting": "镜框两侧一排柔光灯泡发出均匀暖白光，与角落蓝色拉帘的阴影形成清新层次",
+    "location": "展会后台宽敞的木框试衣更衣室",
+    "mood": "轻松期待、幕后热闹、明亮轻快",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "cosplay",
-    "promptProse": "Marin looks back toward the offscreen viewer at the fitting-room mirror, showing the unreachable back fastening of her white-and-lavender sailor costume. Warm mirror lights keep the clasp and her hands visible.",
+    "promptProse": "She sits relaxed on a padded folding stool beside a bright backstage vanity mirror, looking sideways toward an open tray of hair clips and wooden combs. Foreground props include a glowing bulb-rimmed glass mirror, a brushed aluminum makeup case, and a small bottle of clear hair mist. Realistic dressing-room clutter fills the ledge with scattered bobby pins, folded paper tissues, and a coiled curling-iron cord resting safely off heat. Heavy slate-blue privacy curtains frame the left alcove while hanging metal rolling racks and packed canvas totes fill the blurred right background. Warm evenly diffused vanity lights glow softly over sleek mirrors as dust dances lightly near the bulbs, captured in a candid three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "cosplay",
-      "white sailor blouse",
-      "lavender pleated skirt",
-      "pink bow",
-      "loose back fastening",
-      "standing",
-      "looking back",
-      "fitting room",
-      "mirror",
-      "hands behind back",
-      "mirror light",
-      "close up"
+      "sitting on stool",
+      "looking sideways",
+      "backstage dressing room",
+      "bulb-lit mirror",
+      "hair clip tray",
+      "wooden comb",
+      "aluminum case",
+      "hair mist bottle",
+      "bobby pins",
+      "paper tissues",
+      "coiled cord",
+      "blue privacy curtains",
+      "canvas totes",
+      "folding stool",
+      "warm vanity light",
+      "soft reflections",
+      "backstage prep",
+      "tidy clutter",
+      "light anticipation",
+      "clean shadows",
+      "candid wide shot",
+      "three-quarter view",
+      "depth of field",
+      "natural grain",
+      "warm palette",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "fitting_room",
@@ -51,7 +63,42 @@
       "intimate"
     ],
     "timeOfDay": "白天",
-    "title": "喜多川海梦 · 试衣间的换装",
-    "animaCaption": "She looks back to show her offscreen companion the unreachable fastening at the costume's back."
+    "title": "喜多川海梦 · 试衣间镜前的准备",
+    "animaCaption": "She sits on a folding stool before a bulb-lit vanity mirror, looking sideways at a tray of hair clips and combs. An aluminum makeup case and a hair mist bottle occupy the foreground. Bobby pins, paper tissues, and a coiled cord clutter the counter. Blue privacy curtains line the left while canvas totes and blurred racks fill the right background. Warm bulb light diffuses cleanly across the glass, framed in a candid three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "bulb-rimmed glass vanity mirror",
+        "bbox": [
+          0.1,
+          0.04,
+          0.68,
+          0.32
+        ]
+      },
+      {
+        "caption": "open aluminum makeup case with hair clips",
+        "bbox": [
+          0.64,
+          0.64,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "heavy blue privacy curtain folds",
+        "bbox": [
+          0.1,
+          0.72,
+          0.62,
+          0.96
+        ]
+      }
+    ]
   }
 }

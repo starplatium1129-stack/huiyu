@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3396,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:49.080019200+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "togakushi_touko_lingerie_whisper",
     "characterId": "togakushi_touko",
-    "title": "户隐憧子 · 学生会室里的年上微醺",
+    "title": "户隐憧子 · 学生会室的午夜微醺",
     "category": "私密内衣",
-    "action": "侧坐在皮质会客长椅上，单手托着红酒杯，深褐色长发散落在露背睡裙两侧，美眸流转着温润狡黠的光芒，带着年上学姐独有的从容挑逗轻笑。",
-    "location": "夜晚熄灯后的学生会室，厚重窗帘半掩，月光切过大会议桌的一角",
+    "action": "侧坐在深色皮质长椅上，单手轻托高脚红酒杯，视线偏往窗外斜洒进室内的月光与桌面",
+    "location": "夜间熄灯的高校学生会室，厚重窗帘、长型胡桃木会议桌与皮质会客长椅",
     "timeOfDay": "午夜秘密小酌时刻",
-    "lighting": "窗隙漏入的微冷月光与单支香薰蜡烛的橙红暖意交融，烘托出暧昧高贵的私密感",
-    "camera": "from side, from below, close-up",
-    "mood": "可靠成熟学生会长的秘密反差，优雅、沉稳而极具包容感的年上诱惑",
+    "lighting": "清冷银白月光穿透帘缝，与角落壁灯的微弱暖橙光影交织",
+    "camera": "略低角度斜侧广角构图，自然浅景深",
+    "mood": "从容、微醺、幽静、典雅",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "夜晚熄灯后的学生会室，厚重窗帘半掩，月光切过大会议桌的一角。侧坐在皮质会客长椅上，单手托着红酒杯，深褐色长发散落在露背睡裙两侧，美眸流转着温润狡黠的光芒，带着年上学姐独有的从容挑逗轻笑。 她微微抬眸轻语——“优秀的会长偶尔也是需要放松的哦。学弟……站在那里不动，是打算只用眼睛来审查我吗？”",
+    "description": "熄灯后的学生会室里，月光透过半掩的厚重窗帘斜切过会议桌，她侧坐在皮质长椅上轻晃酒杯。",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,24 +41,37 @@
       "side_view"
     ],
     "promptTokens": [
-      "reclining",
-      "leather sofa",
-      "holding wine glass",
-      "red wine",
-      "seductive smile",
-      "looking at viewer",
-      "office",
-      "curtains",
-      "candlelight",
+      "sitting sideways",
+      "leather bench",
+      "looking to the side",
+      "wine glass",
+      "wine bottle",
+      "student council room",
+      "walnut conference table",
+      "brass lamp",
+      "folded linen cloth",
+      "meeting binders",
+      "open ledger",
+      "fountain pen",
+      "coaster",
+      "heavy curtains",
       "moonlight",
-      "night",
-      "from side",
-      "from below",
-      "close-up"
+      "polished floorboards",
+      "mahogany cabinets",
+      "noticeboard",
+      "night interior",
+      "cool moonlight",
+      "warm amber glow",
+      "glass reflections",
+      "subtle shadows",
+      "low-angle wide shot",
+      "three-quarter framing",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Seen from a low side angle inside the darkened student council room where moonlight cuts past heavy curtains beside a flickering candle, Touko relaxes on the leather sofa swirling red wine with a poised, knowing smile.",
-    "animaCaption": "Reclining sideways across the leather student-council sofa swirling a glass of red wine in moonlight and candlelight, she glances over with composed teasing warmth in a deep wine-red velvet plunging slip dress trimmed with black eyelash lace and a low open back.",
+    "promptProse": "She sits angled sideways on a dark tufted leather lounge bench with one arm resting along the padded backrest, looking to the side toward a tall stemmed wine glass gently balanced in her fingers. A dark walnut conference table stands in the foreground holding a corked wine bottle, a folded linen cloth, and a brass desk lamp dimmed low. Neat stacks of meeting binders, an uncapped fountain pen beside an open ledger, and a small coaster sit scattered near the table edge. Floor-length heavy curtains part along the left wall letting silver moonlight slice across polished floorboards, while mahogany filing cabinets and a cork noticeboard occupy the right background. Cool lunar highlights rim the glassware against warm amber lamplight shadows as wine swirls softly in a low-angle wide shot, candid three-quarter framing, depth of field.",
+    "animaCaption": "She sits sideways on a dark leather bench with one arm along the backrest, looking to the side at a stemmed wine glass. A walnut conference table holds a corked wine bottle, a folded linen cloth, and a dim brass lamp. Meeting binders, an open ledger, and a fountain pen sit near a coaster on the table edge. Heavy curtains on the left let moonlight stripe the floorboards, while wooden cabinets fill the right background. Cool moonlight rims the glass against warm amber shadows as wine ripples in a low-angle wide shot, candid framing.",
     "nsfwTokens": [
       "red dress",
       "velvet dress",
@@ -69,6 +82,41 @@
       "cleavage"
     ],
     "nsfwProse": "She wears a wine-red velvet slip dress featuring a deep V-neckline edged in fine black eyelash lace and an open back dipping to her lower spine.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.25,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "Corked wine bottle and dimmed brass lamp on walnut table",
+        "bbox": [
+          0.52,
+          0.06,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "Heavy parted curtains with bright moonlight beam",
+        "bbox": [
+          0.05,
+          0.02,
+          0.5,
+          0.22
+        ]
+      },
+      {
+        "caption": "Mahogany filing cabinets and noticeboard on dark wall",
+        "bbox": [
+          0.18,
+          0.76,
+          0.72,
+          0.96
+        ]
+      }
+    ]
   }
 }

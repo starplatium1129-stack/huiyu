@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_plant_gift",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3075,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "mon3tr_arknights_plant_gift",
     "characterId": "mon3tr_arknights",
     "outfitId": "leaf_panel",
     "title": "Mon3tr · 花盆的去处",
     "category": "泰拉日常",
-    "description": "她端着小花盆找到合适的窗台，确认不会挡路后，才放心地放下。",
-    "location": "舰内走廊",
-    "action": "捧着一盆小植物",
+    "description": "上午的舰内钢铁走廊干净冷冽，她坐在走廊金属长椅上双手稳稳捧着一盆青翠小植物，低头仔细观察嫩叶，反差温和而安静。",
+    "location": "冷色调舰内金属走廊靠墙长椅",
+    "action": "端坐在舰内走廊靠墙的金属长椅上，双手小心翼翼地托住一盆嫩绿小盆栽，目光柔和低垂凝视叶片",
     "timeOfDay": "上午",
-    "lighting": "走廊自然光",
-    "camera": "中景，花盆与人物同框",
-    "mood": "温和",
+    "lighting": "走廊顶部冷白灯带均匀洒下，嫩绿植物在灰银金属墙面衬托下格外生机盎然",
+    "camera": "略低角度沿着走廊纵深斜拍，金属拱肋与长椅引导视线",
+    "mood": "克制、新奇、钢铁空间里一抹温柔的生机",
     "sceneTags": [
       "standing",
       "holding potted plant",
@@ -25,26 +25,80 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "Standing beside a sunlit windowsill in Kal'tsit's office, Mon3tr carefully holds a small terracotta plant pot with both hands, looking down at the green succulent as gentle morning sunlight illuminates the leaves and windowsill.",
-    "animaCaption": "Standing beside a sunlit office windowsill, she cradles a small terracotta pot holding a green succulent in both hands and gazes down gently at its leaves. Crisp morning sunlight brightens the windowsill and foliage.",
+    "promptProse": "She sits carefully on the bolted steel bench along the futuristic ship corridor, cradling a tiny terracotta pot of lush green sprouts with both hands while looking down softly at the delicate leaves. Smooth riveted wall panels curve overhead past recessed conduit pipes and a mounted status terminal. Faint floor scuff marks, a dropped damp soil crumb, and a coiled white ribbon sit quietly beside the bench leg. On the left, heavy sealed bulkhead doors glow with muted amber indicator strips; on the right, clean fluorescent corridor lights stretch endlessly toward distant curved observation hatches in the background. Cool industrial lighting highlights the vivid emerald foliage as subtle air-vent breeze stirs a tiny leaf tip in a low-angle three-quarter candid wide shot with crisp depth of field.",
+    "animaCaption": "She sits on a bolted steel bench in the ship corridor, cradling a small potted green plant while looking down at its leaves. Riveted panels curve past conduit pipes and a wall terminal. Scuff marks, a tiny soil crumb, and a coiled ribbon sit near the bench leg. Sealed bulkhead doors glow amber on the left, while bright corridor strips recede on the right. Cool light accents vivid emerald foliage in a low-angle three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "standing",
-      "holding pot",
-      "terracotta plant pot",
-      "succulent plant",
-      "windowsill",
-      "morning sunlight",
-      "sunlight",
-      "cat ears",
-      "medium shot"
+      "sitting on steel bench",
+      "holding potted plant",
+      "looking down",
+      "terracotta flower pot",
+      "emerald green sprouts",
+      "ship corridor",
+      "riveted metal panels",
+      "conduit pipes",
+      "wall status terminal",
+      "bulkhead doors",
+      "amber indicator strips",
+      "fluorescent light strips",
+      "floor scuff marks",
+      "soil crumb",
+      "coiled ribbon",
+      "curved observation hatch",
+      "cool industrial light",
+      "metallic sheen",
+      "soft shadows",
+      "sci-fi interior",
+      "quiet contrast",
+      "vivid foliage",
+      "subtle breeze",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "crisp depth of field",
+      "clean composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.35,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "small terracotta pot holding vivid emerald sprouts",
+        "bbox": [
+          0.48,
+          0.4,
+          0.72,
+          0.58
+        ]
+      },
+      {
+        "caption": "sealed bulkhead door with glowing amber indicator",
+        "bbox": [
+          0.14,
+          0.04,
+          0.8,
+          0.26
+        ]
+      },
+      {
+        "caption": "receding ship corridor beneath linear lights",
+        "bbox": [
+          0.1,
+          0.7,
+          0.76,
+          0.96
+        ]
+      }
+    ]
   }
 }

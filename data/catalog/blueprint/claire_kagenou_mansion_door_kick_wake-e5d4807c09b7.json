@@ -1,45 +1,94 @@
 {
   "kind": "blueprint",
   "id": "claire_kagenou_mansion_door_kick_wake",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2558,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "claire_kagenou_mansion_door_kick_wake",
-    "title": "克莱尔 · 男爵宅邸的清晨破门突袭",
+    "title": "克莱尔 · 宅邸清晨的破门催促",
     "category": "姐弟日常",
     "outfitId": "baron_daughter_sundress",
-    "description": "卡盖诺男爵府第二楼，晨光穿透走廊木窗。克莱尔一脚踹开希德的卧室房门双手叉腰，逆光勾勒修长身形，气势汹汹又带着宠溺的大嗓门。",
-    "location": "rustic country mansion wooden hallway before an open bedroom doorway",
-    "action": "一脚踹开希德的卧室房门双手叉腰，在晨光中气势汹汹催促起床",
+    "description": "清晨阳光刚爬上乡村宅邸的木质走廊，她单手扶住猛然敞开的卧室门扇俯身探望，眉头轻挑望向凌乱的窗边书桌。",
+    "location": "晨光洒入的乡村宅邸木质走廊与门口",
+    "action": "前倾倚在敞开的木门框边，一手推着厚重门板，视线斜向屋内晨光洒满的桌面",
     "timeOfDay": "早晨",
-    "lighting": "走廊晨光逆光与室内明亮朝阳",
-    "camera": "cowboy shot",
-    "mood": "元气霸道",
-    "promptProse": "Claire stands hands-on-hips in Cid bedroom doorway in the bright morning sun, lecturing with affectionate exasperation.",
+    "lighting": "清亮金白晨光自屋内窗台倾泻而出，驱散走廊原有的凉意与长影",
+    "camera": "略高的侧面四分之三广角构图，串联明亮卧室与幽深走廊",
+    "mood": "爽利、活跃、姐弟日常",
+    "promptProse": "She leans energetically against the open edge of a heavy country-mansion bedroom door, one hand planted firmly on the painted timber panel while looking sideways into the sunlit room toward a messy desk. Sunlight streaming across hardwood planks, a swaying sheer curtain, and a brass door latch anchor the foreground and midground. Morning clutter inside includes scattered parchment sheets, a tilted ceramic mug, and a folded soft blanket hanging near the bed edge. Panelled corridor walls line the left side, an open wooden bookshelf fills the right room corner, and golden morning meadows glow through the bright bedroom window behind. Crisp sunrise light slices brightly across dusty corridor air while breeze lifts white curtain hems, seen from a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "hallway",
-      "open door",
-      "wooden door",
-      "mansion",
-      "standing",
-      "hands on hips",
-      "scolding",
-      "affectionate glare",
-      "bare arms",
-      "backlight",
-      "morning sun",
-      "halo lighting",
-      "cowboy shot"
+      "leaning on doorframe",
+      "pushing door open",
+      "looking away",
+      "wooden hallway",
+      "open bedroom door",
+      "brass latch",
+      "hardwood floor",
+      "sheer curtain",
+      "messy desk",
+      "scattered papers",
+      "ceramic mug",
+      "folded blanket",
+      "bookshelf",
+      "meadow window",
+      "country mansion",
+      "bright sunrise",
+      "cool hallway shadow",
+      "sunbeam dust",
+      "morning energy",
+      "lively moment",
+      "rustic wood",
+      "breezy room",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "architectural backdrop"
     ],
-    "animaCaption": "Morning backlighting halos her long black hair as she stands in the open doorway.",
+    "animaCaption": "She leans energetically against an open painted oak bedroom door, looking sideways into the room toward a cluttered sunlit wooden desk. Streaming morning sunlight, a swaying sheer curtain, and a brass latch anchor the midground. Inside clutter includes scattered parchment papers, a tilted ceramic mug, and a folded soft blanket near the bed edge. Panelled corridor walls border the left, an open wooden bookshelf sits right, and bright green meadows glow beyond the window. Crisp morning rays cut cleanly into cool hallway shadows, in a candid wide shot.",
     "characterId": "claire_kagenou",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy painted oak bedroom door swung wide into sunlit room",
+        "bbox": [
+          0.1,
+          0.04,
+          0.88,
+          0.26
+        ]
+      },
+      {
+        "caption": "sunlit wooden corner desk piled with parchment sheets and mug",
+        "bbox": [
+          0.46,
+          0.64,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "bright bedroom window framing green morning meadows and curtain",
+        "bbox": [
+          0.08,
+          0.64,
+          0.44,
+          0.92
+        ]
+      }
+    ]
   }
 }

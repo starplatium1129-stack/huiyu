@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "swire_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3168,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.488962600+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "swire_arknights_lingerie_whisper",
     "characterId": "swire_arknights",
-    "title": "诗怀雅 · 顶层豪宅的黑金私享",
+    "title": "顶层黑金 · 霓虹天际线旁的惬意微醺",
     "category": "私密内衣",
-    "action": "斜躺在龙门天际线景观浴池旁的丝绒躺椅上，单手端着盛有鲜榨石榴汁的高脚杯，虎耳与修长虎尾惬意摇晃，金发大波浪垂在肩头，不可一世又千娇百媚地挑眉。",
-    "location": "龙门中心区顶层私人豪华顶楼平层，全景落地窗外是纸醉金迷的龙门繁华夜景",
+    "action": "斜躺在丝绒躺椅上端着石榴汁高脚杯，侧目望向落地窗外霓虹天际线",
+    "location": "城市顶层豪华平层，全景落地窗俯瞰繁华霓虹夜景",
     "timeOfDay": "午夜私家水疗放松时刻",
-    "lighting": "泳池底部的蔚蓝射灯与窗外璀璨的都市金光交相辉映，映照出珠光宝气的温润质感",
-    "camera": "eye level, medium shot",
-    "mood": "龙门女首富千金的绝对奢靡与霸气，傲娇千金的顶级贵气与挑逗",
+    "lighting": "室内暖金暗灯与窗外绚烂霓虹冷蓝光影交映",
+    "camera": "略高机位斜侧广角构图，奢华夜景散景",
+    "mood": "骄傲慵懒、尽享高空夜色与静谧松弛感",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
-    "description": "龙门中心区顶层私人豪华顶楼平层，全景落地窗外是纸醉金迷的龙门繁华夜景。斜躺在龙门天际线景观浴池旁的丝绒躺椅上，单手端着盛有鲜榨石榴汁的高脚杯，虎耳与修长虎尾惬意摇晃，金发大波浪垂在肩头，不可一世又千娇百媚地挑眉。 她微微抬眸轻语——“哼，本小姐的这间顶层套房，可不是随便什么人都能踏进来的。博士……今晚算你走运，过来给我倒酒！”",
+    "description": "午夜纸醉金迷的城市顶层豪华平层，她斜躺在全景落地窗景观水池旁的丝绒躺椅上，单手轻握盛满石榴汁的高脚杯，视线惬意望向窗外繁华夜景。",
     "outfitId": "tiger_gold_slip",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,23 +40,39 @@
     ],
     "promptTokens": [
       "reclining",
-      "chaise lounge",
-      "holding wine glass",
-      "red drink",
-      "smirk",
-      "raised eyebrow",
-      "looking at viewer",
-      "penthouse",
+      "looking away",
+      "looking out window",
+      "off-camera gaze",
+      "velvet chaise lounge",
+      "penthouse pool",
+      "tiger ears",
+      "tiger tail",
+      "stemmed glass",
+      "pomegranate juice",
+      "black marble table",
+      "crystal ice bucket",
+      "silver tongs",
+      "sliced citrus",
+      "folded linen cloth",
+      "brass candle holder",
+      "condensation droplets",
+      "glossy magazines",
+      "golden sconces",
+      "dark wood paneling",
       "floor-to-ceiling window",
-      "city lights",
-      "night",
-      "blue pool glow",
-      "eye level",
-      "medium shot"
+      "neon skyline",
+      "skyscrapers",
+      "warm amber glow",
+      "magenta city bokeh",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Swire reclines lavishly on a velvet chaise lounge beside a panoramic penthouse window overlooking Lungmen at night, wearing an ink-black heavy silk slip gown with delicate gold chain straps, metallic gold tiger embroidery, and a thigh-high slit. Holding a crystal glass of pomegranate juice with a raised brow and confident smirk, she basks in city gold and cool blue spa reflections.",
-    "animaCaption": "Lounging on a velvet chaise beside the panoramic penthouse window in an ink-black gold-embroidered silk slip gown with a thigh-high slit, she raises a stemmed glass of pomegranate juice with a haughty smirk. Glittering Lungmen city lights and cool pool glow shimmer across the silk.",
+    "promptProse": "She reclines confidently on a plush charcoal velvet chaise lounge beside a penthouse pool at midnight, holding a glass of ruby juice while looking toward the neon skyline. On the polished black marble side table sit a crystal ice bucket with silver tongs, a small ceramic saucer of sliced citrus, and a neatly folded linen cloth draped beside a brass candle holder. Condensation beads on the chilled glass bowl, gentle pool reflections ripple across the tiled ceiling, and a pair of glossy magazines lie slightly fanned on the lower shelf. Left, golden sconces warm dark wood panels; right, tall windows reveal bright skyscrapers and night traffic. Warm amber interior lamps balance electric cyan-and-magenta city glow as light glimmers across the water surface in a slightly elevated candid wide shot with lush bokeh.",
+    "animaCaption": "She reclines on a velvet chaise lounge beside a penthouse pool at midnight, holding a glass of ruby juice while looking away toward the neon skyline. A crystal ice bucket, sliced citrus on a saucer, and a folded linen cloth beside a brass candle rest on the marble table. Cold droplets bead on the glass, shimmering water ripples reflect overhead, and two magazines lie on the lower shelf. Warm golden sconces glow along dark wood panels on the left, while tall windows overlook bright skyscrapers on the right. Warm amber accents meet vivid city neon glow in a slightly elevated candid wide shot.",
     "nsfwTokens": [
       "black slip dress",
       "silk nightgown",
@@ -66,6 +82,41 @@
       "bare shoulders",
       "bare legs"
     ],
-    "nsfwProse": "She wears an ink-black heavy silk slip gown with delicate gold chain straps, metallic gold tiger embroidery, and a thigh-high slit."
+    "nsfwProse": "She wears an ink-black heavy silk slip gown with delicate gold chain straps, metallic gold tiger embroidery, and a thigh-high slit.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.87,
+      0.71
+    ],
+    "mossObjects": [
+      {
+        "caption": "black marble side table holding a crystal ice bucket, citrus dish, and candle",
+        "bbox": [
+          0.52,
+          0.73,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "warm golden wall sconces illuminating sleek dark wood penthouse paneling",
+        "bbox": [
+          0.08,
+          0.04,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "panoramic glass window framing glittering neon skyscrapers and night highway bokeh",
+        "bbox": [
+          0.06,
+          0.68,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

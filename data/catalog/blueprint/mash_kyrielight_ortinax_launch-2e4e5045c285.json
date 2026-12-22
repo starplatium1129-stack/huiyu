@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_ortinax_launch",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 203,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:28:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "negativeTokens": [
       "readable telemetry"
     ],
     "id": "mash_kyrielight_ortinax_launch",
-    "title": "玛修 · 奥特瑙斯出击",
+    "title": "玛修 · 奥特瑙斯出击整备",
     "category": "近未来",
     "characterId": "mash_kyrielight",
-    "description": "迦勒底机库的出击平台上，玛修身着黑色奥特瑙斯装甲，装甲的间隙透出幽幽蓝光，她握紧拳头深吸一口气——「新装甲的出力……已经完全掌握了。出击！」",
-    "location": "迦勒底机库",
-    "action": "站在机库出击平台上握紧双拳，深吸一口气后准备前进",
+    "description": "在迦勒底机库抬升式出击平台上，她单膝跪地专注检查大型盾牌锁定装置，周围蓝光诊断终端与机械臂待命。",
+    "location": "迦勒底抬升式机库出击平台",
+    "action": "单膝跪在出击平台检查盾牌锁定装置并低头核对卡扣",
     "timeOfDay": "白天",
-    "lighting": "机库冷光",
-    "camera": "full-body shot, front view",
-    "mood": "凛然备战",
+    "lighting": "冷蓝色诊断终端光与顶部工业探照灯交错，金属边缘高光分明",
+    "camera": "略微抬高的低机位三分之四广角抓拍，景深突出主体与盾牌，横图构图",
+    "mood": "冷静专注，蓄势待发",
     "sceneTags": [
       "chaldea_hangar",
       "launch_platform",
@@ -32,28 +32,77 @@
       "cool_hangar_light",
       "full_body"
     ],
-    "promptProse": "Framed in a resolute frontal full-body shot on the elevated launch platform of the Chaldea hangar, Mash stands squared forward in her black Ortinax exoskeleton with both fists clenched firmly at her sides, drawing a steady breath as faint blue energy glows from the armor vents. Cool industrial hangar lights reflect sharply across the deck.",
+    "promptProse": "She kneels on one knee on the grated launch platform, looking down carefully as both hands inspect the locking latches of her heavy tactical shield resting beside her. A glowing blue diagnostic console, coiled umbilical power cables, and a calibrated torque wrench sit across the foreground decking. Scuffed yellow hazard stripes, an open metal checklist clipboard, and small dropped hex bolts clutter the steel plates near her feet. Hydraulic gantry arms and illuminated warning beacons rise to the left, while towering hangar bay doors and stacked supply crates frame the right side. Crisp overhead floodlights clash against cyan console radiance as faint coolant vapor drifts past the camera in a low-angle three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "futuristic hangar",
+      "1girl",
+      "solo",
+      "kneeling",
+      "one knee",
+      "looking down",
+      "focused expression",
+      "checking shield",
+      "large tactical shield",
+      "locking latch",
+      "sci-fi hangar",
       "launch platform",
-      "standing",
-      "clenched fists",
-      "determined resolute expression",
-      "looking at viewer",
-      "glowing blue armor vents",
-      "armored stance",
-      "industrial ceiling beams",
-      "cold hangar lighting",
-      "cool cyan rim light",
-      "polished floor reflections",
-      "full body",
-      "frontal view",
-      "slightly low angle",
-      "depth of field"
+      "metal grating",
+      "diagnostic console",
+      "blue glow",
+      "holographic screen",
+      "power cables",
+      "torque wrench",
+      "hazard stripes",
+      "clipboard",
+      "gantry arms",
+      "hangar doors",
+      "supply crates",
+      "coolant steam",
+      "overhead floodlights",
+      "cyan lighting",
+      "industrial interior",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "cinematic lighting"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "ortinax_armor",
     "coverageTags": [],
-    "animaCaption": "In a frontal full-body shot on a futuristic hangar launch platform, she stands with clenched fists and a resolute gaze as cyan energy glows from her black armor vents under cold hangar lights."
+    "animaCaption": "Kneeling on one knee on the steel launch platform, she looks down intently while testing the heavy shield latches. A blue diagnostic terminal, coiled power cables, and a torque wrench occupy the foreground decking. Scuffed hazard paint, an open checklist clipboard, and loose bolts lie near her feet. Hydraulic gantry arms line the left side, while hangar blast doors and cargo crates anchor the right. Cool overhead lamps contrast with cyan console glow as thin coolant mist drifts across a low-angle wide shot with depth of field.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy tactical shield with mechanical locking latches resting on platform",
+        "bbox": [
+          0.42,
+          0.56,
+          0.88,
+          0.82
+        ]
+      },
+      {
+        "caption": "glowing blue diagnostic console on metal stand",
+        "bbox": [
+          0.22,
+          0.04,
+          0.72,
+          0.25
+        ]
+      },
+      {
+        "caption": "coiled thick umbilical power cables on floor grating",
+        "bbox": [
+          0.76,
+          0.06,
+          0.96,
+          0.34
+        ]
+      }
+    ]
   }
 }

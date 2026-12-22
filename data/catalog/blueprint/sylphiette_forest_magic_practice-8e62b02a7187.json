@@ -1,42 +1,54 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_forest_magic_practice",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 470,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:45:09.309283800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "双手合拢凝聚柔和的治愈水流，晨光穿过树梢",
+    "action": "跪坐在青苔树根旁双手合拢凝聚光球水流，低头凝望掌心涟漪",
     "adult": false,
-    "camera": "three quarter view, cowboy shot",
+    "camera": "略微抬高的四分之三角度广角构图，古树与雾气层层晕开",
     "category": "奇幻",
     "characterId": "sylphiette",
-    "description": "阳光穿透树冠洒在清幽的森林空地上，希露菲神情专注地合拢双手，无需咏唱便在指尖汇聚出一道柔和治愈的纯净水流。她转过身开心地向你展示——「看！无咏唱的治愈魔术我也越来越熟练了！以后只要有我在，就绝对不会让你受到任何伤害。」",
+    "description": "清晨的森林薄雾尚未散尽，她跪坐在布满青苔的树根旁，双手合拢凝聚柔和的治愈水流，目光温柔垂落在指尖荡开的微光上。",
     "id": "sylphiette_forest_magic_practice",
-    "lighting": "misty_sunlight",
-    "location": "布耶纳村旁晨雾森林",
-    "mood": "专注坚毅",
+    "lighting": "林间穿透晨雾的暖白光束与掌心淡蓝治愈水光交相辉映",
+    "location": "布耶纳村旁的晨雾森林空地",
+    "mood": "纯净、静谧、充满生机",
     "negativeTokens": [],
     "outfitId": "default_mage_robe",
-    "promptProse": "In a quiet woodland clearing beside a shallow forest brook shrouded in dawn mist, Sylphiette stands in her hooded sage-green capelet and white boots, bringing both hands together in steady concentration. A luminous ribbon of pure healing water coils smoothly between her palms without an incantation as she turns partway toward the viewer with quiet pride and warmth. Slanted beams of morning sunlight pierce the tall canopy and illuminate the rising stream mist around her shoulders.",
+    "promptProse": "She kneels softly beside gnarled moss-covered tree roots on a damp forest clearing, looking down intently as a gentle floating sphere of glowing healing water ripples between her cupped hands. Dew-beaded fern fronds curve near a weathered wooden water flask and a small leather herb pouch resting on the moss. Stray white wildflowers, fallen pine needles, and damp bark chips carpet the uneven earth around her knees. Towering ancient trunks vanish into pale mist on the left while sunlit leafy canopies and floating pollen drift across the right background. Soft morning shafts illuminate glistening water droplets and rising magic motes in a slightly elevated three-quarter candid wide shot with dreamy depth of field.",
     "promptTokens": [
-      "standing",
-      "hands together",
-      "water",
-      "magic",
-      "glowing",
-      "focused",
-      "gentle smile",
-      "forest",
-      "stream",
-      "mist",
-      "outdoors",
-      "morning",
-      "sunbeam",
-      "three quarter view",
-      "cowboy shot"
+      "1girl",
+      "kneeling",
+      "looking down",
+      "cupped hands",
+      "floating water",
+      "healing magic",
+      "glowing sphere",
+      "mossy roots",
+      "forest clearing",
+      "morning mist",
+      "dewy ferns",
+      "wooden flask",
+      "herb pouch",
+      "white wildflowers",
+      "pine needles",
+      "ancient trees",
+      "sunlit canopy",
+      "drifting pollen",
+      "magic motes",
+      "sunbeams",
+      "soft blue glow",
+      "natural greens",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "fantasy forest"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "forest",
       "morning_mist",
@@ -48,8 +60,43 @@
       "concentration"
     ],
     "timeOfDay": "morning",
-    "title": "希露菲叶特 · 森林魔法练习",
-    "animaCaption": "Standing beside a misty forest brook in her sage-green capelet, Sylphiette brings her hands together to weave a soft glowing ribbon of healing water between her palms. Slanted morning sunbeams pierce the trees and catch the fine mist around her.",
-    "compositionIntent": "single"
+    "title": "希露菲叶特 · 森林晨雾中的治愈水光",
+    "animaCaption": "She kneels beside mossy tree roots in a misty clearing, looking down while cradling a glowing sphere of healing water between cupped hands. Dewy ferns curve near a wooden flask and a small herb pouch. White wildflowers, pine needles, and damp bark carpet the ground. Ancient trunks fade into mist on the left, while sunlit canopies and pollen fill the right. Morning rays catch water droplets and magic motes in a slightly elevated three-quarter candid wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing floating sphere of healing water rippling above mossy ground",
+        "bbox": [
+          0.4,
+          0.44,
+          0.56,
+          0.58
+        ]
+      },
+      {
+        "caption": "a weathered wooden water flask and leather herb pouch on damp moss",
+        "bbox": [
+          0.68,
+          0.62,
+          0.9,
+          0.86
+        ]
+      },
+      {
+        "caption": "towering ancient tree trunks vanishing into pale morning mist",
+        "bbox": [
+          0.08,
+          0.02,
+          0.78,
+          0.28
+        ]
+      }
+    ]
   }
 }

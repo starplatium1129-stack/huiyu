@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_copier_factory_ruins_ballgown",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1113,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:45:09.309283800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "yorha_2b_copier_factory_ruins_ballgown",
-    "title": "2B · 沉沦大理石殿堂的露背回眸",
+    "title": "2B · 沉沦大理石殿堂的回眸",
     "category": "殿堂幽影",
     "characterId": "yorha_2b",
     "outfitId": "evening_gown",
     "coverageTags": [
       "gala"
     ],
-    "description": "地下深处古老而残破的古典大理石宴会遗址内，蛛网与尘封的雕像林立。2B 身穿一袭极致贴身的午夜黑色丝绒露背晚礼服，将她傲视众生的完美漏斗身段与动人蝴蝶骨暴露在空气中。她缓步走在大理石台阶中央，单手轻挽黑色丝绸长手套，侧身回眸，眼罩微偏勾勒出极致冷艳的雕塑之美。",
+    "description": "幽暗宏伟的地下古代大理石殿堂内，她沿着残破石阶半跪歇息，一手轻扶断柱边缘，侧头静望穿过穹顶裂隙垂落的清冷月光。",
     "location": "地下古代残破大理石宫殿台阶",
-    "action": "拾级而上侧身回眸，露背晚礼服勾勒出紧致腰窝与完美沙漏体态",
+    "action": "在宽阔的残破大理石阶梯上微侧身坐定，单手轻触冰凉石阶棱角，偏头回望光柱中浮动的微尘与穹顶",
     "timeOfDay": "夜间",
-    "lighting": "穹顶裂隙透下的淡紫幽蓝天光与残存烛台温暖光斑",
-    "camera": "rear three quarter view, cowboy shot",
-    "mood": "冷艳高贵",
+    "lighting": "高耸穹顶裂口洒下清冷银白月光柱，与四周深沉幽黑的残柱拱廊形成庄严静谧的戏剧对比",
+    "camera": "略低仰拍的纵深斜侧广角，突显高耸残柱、漫长石阶与垂直穹顶空间感",
+    "mood": "冷艳、圣洁、寂静回响着古老回音的地下殿堂",
     "sceneTags": [
       "ruined_palace",
       "marble_stairs",
@@ -31,27 +31,74 @@
       "blindfold",
       "gazing_back"
     ],
-    "promptProse": "Ascending the cracked marble staircase of a sunken ancient banquet hall lined with cobwebs and weathered statues, 2B pauses mid-step in her midnight-black velvet backless evening gown. She adjusts the cuff of one long black opera glove while turning back over her bare shoulder with cool, sculptural grace. Pale violet-blue light filtering down from the fractured vault overhead traces the velvet contours of her gown above warm flickering candlelight along the lower steps.",
+    "promptProse": "She sits poised along the wide cracked marble steps of a sunken ancient palace, resting one hand on a smooth stone ridge while looking away toward pale moonlight pouring from high above. Around her lie fallen carved plinth fragments, a thin film of rainwater pooling inside step hollows, and weathered iron candelabra tilting near the wall. Details include fine pale dust mottling dark veined marble, delicate fern fronds pushing through damp mortar seams, and faint chipped gilt traces fading along the balustrade. To the left, colossal broken columns climb vertically into vaulted gloom; to the right, broad terraced steps descend toward dark reflective floor pools; behind, towering arched windows glow with misty nocturnal silver. Cold silvery shafts contrast dramatically against deep charcoal shadows as faint dust motes drift across the luminous air, in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "stairs",
-      "looking back",
-      "adjusting glove",
-      "bare back",
-      "marble",
-      "ruins",
-      "pillar",
-      "statue",
-      "candlelight",
-      "indoors",
-      "night",
-      "purple lighting",
-      "rear three quarter view",
-      "cowboy shot"
+      "sitting on marble steps",
+      "looking away upward",
+      "hand on stone ridge",
+      "sunken ancient palace",
+      "cracked veined marble",
+      "fallen plinth fragments",
+      "shallow rainwater pools",
+      "iron candelabra",
+      "fine pale dust",
+      "small mortar ferns",
+      "faded gilt trim",
+      "colossal broken columns",
+      "vaulted ceiling gloom",
+      "tall arched windows",
+      "reflective floor pools",
+      "silver moonlight shaft",
+      "deep charcoal shadows",
+      "dramatic light contrast",
+      "floating dust motes",
+      "nocturnal mist",
+      "vertical ruin architecture",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "shallow depth of field",
+      "solemn quiet mood",
+      "gothic ruin atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
-    "animaCaption": "Pausing on the ruined marble staircase in her backless black velvet gown, 2B adjusts one long opera glove while turning back over her bare shoulder. Cool violet light from the cracked dome meets warm candlelight across the steps and weathered columns.",
-    "compositionIntent": "single"
+    "recommendedSize": "1024x1536",
+    "animaCaption": "She sits poised on cracked marble steps in a sunken ancient palace, resting one hand on stone while gazing away toward overhead moonlight. Fallen plinth fragments, shallow rainwater pools, and a tilted iron candelabra sit nearby. Dust mottles dark veined marble beside small mortar ferns and faded gilt trim. Broken columns soar left, steps descend toward dark floor pools right, and misty tall arches glow behind. Cold silver shafts slice charcoal shadows as dust drifts in a low-angle wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tilted iron candelabra",
+        "bbox": [
+          0.46,
+          0.72,
+          0.82,
+          0.92
+        ]
+      },
+      {
+        "caption": "fallen marble plinth fragment",
+        "bbox": [
+          0.72,
+          0.1,
+          0.9,
+          0.34
+        ]
+      },
+      {
+        "caption": "colossal broken marble column",
+        "bbox": [
+          0.09,
+          0.08,
+          0.56,
+          0.28
+        ]
+      }
+    ]
   }
 }

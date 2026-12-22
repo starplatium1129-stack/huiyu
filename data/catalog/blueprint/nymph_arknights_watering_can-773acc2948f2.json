@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "nymph_arknights_watering_can",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2891,
   "createdAt": "2026-11-04T04:17:10.952616500+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "nymph_arknights_watering_can",
     "characterId": "nymph_arknights",
     "outfitId": "watering_overalls",
     "title": "妮芙 · 窗台浇水",
     "category": "泰拉日常",
-    "description": "窗台的土有些干了。她提着小水壶一盆盆浇过去，最后把歪倒的植物标签扶正。",
-    "location": "舰内休息室",
-    "action": "用小水壶给窗台植物浇水",
+    "description": "清晨清爽的阳光洒满舰内休息室长窗，她靠坐在窗台矮凳上轻提小水壶，给排成一列的多肉与绿植细心浇水。",
+    "location": "清晨阳光洒满的舰内休息室窗台",
+    "action": "坐在窗边木凳上侧身前倾，手握小巧喷壶给窗台绿植浇水，低头温柔看着水珠滚落叶尖",
     "timeOfDay": "清晨",
-    "lighting": "晨光照亮窗台",
-    "camera": "中景，花盆与水壶清晰",
-    "mood": "愉快",
+    "lighting": "清透晨光透过宽大舷窗斜照进来，在叶片水珠和浅木台面泛出明亮微光",
+    "camera": "沿窗台透视的斜侧广角拍摄，捕捉内外明暗与绿意层次",
+    "mood": "轻松惬意、晨光柔和、治愈安静",
     "sceneTags": [
       "standing",
       "watering plants",
@@ -27,28 +27,80 @@
       "morning light",
       "medium shot"
     ],
-    "promptProse": "Tiptoeing on a low wooden stool beside a sun-flooded lounge window, Nymph uses a small bright yellow watering can to sprinkle potted succulents and trailing ivy on the sill. Water droplets sparkle like jewels on the thick green leaves, with floating dust motes and views of bright city rooftops framed through the sparkling glass.",
-    "animaCaption": "Balancing on tiptoe atop a low wooden stool, she tilts a bright yellow watering can to sprinkle potted succulents and trailing ivy on the sunlit sill. Crisp daylight catches sparkling droplets against the bright window glass.",
+    "promptProse": "She perches sideways on a low padded stool along the sunlit lounge window, gazing softly downward away from the viewer while tilting a small pastel watering can over a row of potted greens. Mini ceramic cactus pots, a small glass jar of pebbles, and a folded linen cloth line the broad pale-wood windowsill. Water droplets sparkle along stray soil crumbs, a wooden plant stick, and a resting ceramic mug near the corner. Bright panoramic glass panes fill the left side with morning sky glare, a cozy low sofa anchors the right interior, and distant steel structural ribs soften across the quiet room behind. Crisp dawn sunlight backlights translucent leaf edges against cool indoor shadows as water trickles quietly, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She sits sideways on a low stool by a wide lounge window, looking down warmly while tipping a small watering can over potted plants. Tiny ceramic pots, a jar of smooth pebbles, and a folded linen cloth line the pale wooden sill. Glistening water drops scatter near soil specks, a wooden marker, and a morning mug at the edge. Bright glass panes open on the left, a soft lounge sofa rests right, and structural ceiling ribs fade into the rear room. Backlit morning sun rims translucent leaves against cool interior shade, captured in a candid elevated wide shot.",
     "promptTokens": [
-      "standing",
-      "sun-flooded window sill",
-      "tiptoeing on stool",
-      "bright yellow watering can",
-      "sprinkling potted succulents",
-      "sparkling water droplets",
-      "trailing ivy",
-      "city rooftop views",
-      "bright cheerful daylight",
-      "watering plants",
-      "medium shot"
+      "sitting on stool",
+      "leaning forward",
+      "looking down",
+      "small watering can",
+      "potted plants",
+      "windowsill",
+      "ceramic cactus pots",
+      "glass pebble jar",
+      "folded linen cloth",
+      "ceramic mug",
+      "soil crumbs",
+      "wooden plant stick",
+      "water droplets",
+      "panoramic glass window",
+      "morning sky glare",
+      "low lounge sofa",
+      "steel interior ribs",
+      "backlit leaves",
+      "translucent greenery",
+      "cool indoor shadows",
+      "crisp morning light",
+      "pale wood sill",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "peaceful dawn",
+      "cozy lounge",
+      "gentle mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "small pastel watering can held over a potted plant",
+        "bbox": [
+          0.48,
+          0.22,
+          0.66,
+          0.38
+        ]
+      },
+      {
+        "caption": "row of tiny ceramic pots along the sunny windowsill",
+        "bbox": [
+          0.56,
+          0.08,
+          0.78,
+          0.34
+        ]
+      },
+      {
+        "caption": "ceramic mug and folded linen cloth on the ledge",
+        "bbox": [
+          0.62,
+          0.68,
+          0.78,
+          0.84
+        ]
+      }
+    ]
   }
 }

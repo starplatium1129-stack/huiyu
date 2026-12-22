@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "ereshkigal_christmas_snowdate",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 265,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ereshkigal_christmas_snowdate",
     "title": "埃列什基伽勒 · 冥界圣诞的初雪",
     "category": "专属羁绊",
     "characterId": "ereshkigal_fate",
-    "description": "【冥界雪原·圣诞夜】冥界飘起了历史上第一场雪——是某位女神偷偷从人间引来的。埃列什基伽勒站在雪里，白色毛衣连衣裙与红围巾衬得她像误落幽府的圣诞天使，接住雪花的掌心久久没有收回——「冥界……从来没有下过雪。这份温暖……真的是给我的吗？不是搞错收件人了吗……给我吗……」",
-    "location": "冥界雪原",
-    "action": "雪中站定伸手接雪花，毛衣围巾映红瞳，不敢置信",
+    "description": "圣诞夜的雪原静谧浪漫，她跪坐在微凉却闪耀微光的白雪上伸出手接住飘落雪花，目光不敢置信地垂向掌心晶莹。",
+    "location": "星灯闪烁的静谧冥界雪原",
+    "action": "轻跪于蓬松白雪之中微微前倾，摊开掌心接住缓缓飘落的初雪，低头凝望",
     "timeOfDay": "圣诞夜",
-    "lighting": "幽蓝雪原与围巾暖红的对比",
-    "camera": "medium shot, snowfield, catching snowflakes, tender mood",
-    "mood": "初雪感动、温暖治愈",
+    "lighting": "金暖色圣诞挂灯从树枝柔柔洒下，与清冷宝蓝雪夜交织出梦幻温柔光晕",
+    "camera": "略高的侧面四分之三广角构图，突出漫天雪花与星灯层次",
+    "mood": "惊喜、温暖、梦幻羁绊",
     "sceneTags": [
       "imagined_underworld_snow",
       "standing",
@@ -29,19 +29,38 @@
       "blue_snow_light",
       "medium_shot"
     ],
-    "promptProse": "She keeps her palm open beneath the underworld's first snowfall, staring at the melting flakes in disbelief. Cool blue snowlight catches her face above the warm red scarf.",
+    "promptProse": "She kneels softly in untouched sparkling snow beneath a glowing winter evergreen, extending one open palm forward to catch drifting snowflakes while looking down in quiet wonder at the delicate crystals melting in her hand. Warm glass string lights, wrapped gift boxes, and glowing pale snowdrifts occupy the foreground and midground. Gentle winter details include a small tin lantern, tiny frosted pine cones, and faint footprints curving quietly behind her knees. Frosted dark pine trees frame the left ridge, shimmering golden candles flicker along stone markers on the right, and a vast deep-blue starry sky pours silver flakes across the peaceful background. Cozy golden bulb light bathes cold indigo snow shadows in tender contrast as snow swirls gently, seen from a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "open hand",
-      "snow",
-      "smile",
-      "medium shot",
-      "standing",
-      "catching snow",
-      "surprised",
-      "blue light"
+      "kneeling in snow",
+      "catching snowflakes",
+      "looking down",
+      "snowy field",
+      "Christmas night",
+      "falling snow",
+      "evergreen tree",
+      "warm string lights",
+      "gift boxes",
+      "tin lantern",
+      "pine cones",
+      "footprints",
+      "frosted pines",
+      "stone candles",
+      "starry sky",
+      "golden bulb glow",
+      "indigo snow shadows",
+      "warm cool contrast",
+      "magical winter",
+      "wonder mood",
+      "gentle snowfall",
+      "fantasy night",
+      "quiet bond",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -52,6 +71,41 @@
       "signature",
       "story"
     ],
-    "animaCaption": "She watches the first flakes melt on her open palm beneath her disbelieving gaze."
+    "animaCaption": "She kneels softly in untouched sparkling snow beneath a glowing winter evergreen, looking down in quiet wonder at delicate snowflakes catching in her open palm. Warm glass string lights, wrapped festive gift boxes, and soft snowdrifts anchor the midground. Small winter details include a small brass tin lantern, frosted pine cones, and curved footprints behind her. Dark frosted pines line the left ridge, glowing golden candles mark the right, and starry sky pours flakes behind. Warm golden bulb glow melts gently across indigo snow shadows, in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall frosted evergreen draped softly in warm glowing string lights",
+        "bbox": [
+          0.04,
+          0.64,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "wrapped festive gift boxes resting in untouched glowing snowdrift",
+        "bbox": [
+          0.64,
+          0.06,
+          0.9,
+          0.28
+        ]
+      },
+      {
+        "caption": "small brass tin lantern casting golden pool over fallen pine cones",
+        "bbox": [
+          0.62,
+          0.66,
+          0.88,
+          0.84
+        ]
+      }
+    ]
   }
 }

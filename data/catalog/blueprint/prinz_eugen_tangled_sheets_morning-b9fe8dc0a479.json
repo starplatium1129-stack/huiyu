@@ -1,41 +1,57 @@
 {
   "kind": "blueprint",
   "id": "prinz_eugen_tangled_sheets_morning",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2153,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-11-22T02:52:01.228988200+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "prinz_eugen_tangled_sheets_morning",
     "characterId": "prinz_eugen",
     "outfitId": "cozy_oversized_knit",
-    "title": "欧根亲王 · 假日晨曦的丝被独憩",
+    "title": "欧根亲王 · 假日晨曦的素白被榻",
     "category": "私密温存",
-    "description": "晨光穿透白纱轻洒在宽大柔软的双人床上。欧根亲王侧卧在凌乱的真丝床单间，宽松温暖的针织毛衣半褪至臂弯，露出细腻光洁的香肩与纤细锁骨。她半眯着双眼，纤长玉指卷起一缕散落的银发，嘴角挂着满足而微慵的甜笑，尽显无防备的女友感。",
-    "recommendedSize": "832x1216",
-    "location": "sun-drenched morning bedroom with soft white linen",
-    "action": "侧卧在凌乱的真丝床单间，宽松温暖的针织毛衣半褪至臂弯",
+    "description": "阳光充沛的假日清晨卧室里，她侧卧于凌乱柔软的素白床单间，单手轻托腮边，静静望向窗外晃动的晨光树影。",
+    "recommendedSize": "1536x960",
+    "location": "铺满素白柔软床品、晨曦洒入的假日卧室",
+    "action": "慵懒侧卧在微皱的纯白床单与软枕之间，手肘微撑，目光柔缓望向明亮落地窗外",
     "timeOfDay": "morning",
-    "lighting": "bright warm morning sunbeams diffusing through white sheer curtains",
-    "camera": "medium shot, eye level",
-    "mood": "温存与柔媚",
-    "promptProse": "Morning sunlight filters through sheer white curtains onto a rumpled double bed where Prinz Eugen reclines lazily on her side. She winds a strand of hair around her finger and watches the viewer through half-lidded eyes with an amused, affectionate smile.",
+    "lighting": "温和金白晨光透过薄纱倾泻在床单褶皱上，形成通透柔和的明暗过渡",
+    "camera": "略高斜侧广角构图，透过前景蓬松枕角与咖啡杯虚化取景",
+    "mood": "松弛、明亮、温柔、假日慵懒",
+    "promptProse": "She reclines lazily sideways amidst rumpled white linen pillows and layered quilts on a wide sunlit bed, propping her chin on one palm while gazing peacefully out toward swaying morning foliage beyond the window. On the foreground timber nightstand sit a warm ceramic espresso cup, an open paperback resting face down, and a delicate glass vase holding a single white bloom. Relaxed weekend clutter lines the corner with a folded soft blanket near her feet, a small mechanical watch ticking beside a coaster, and a soft feather pillow slipped off the edge. To the left billow translucent white curtains bathed in warm sunbeams, while clean cream walls and a sunlit framed sketch recede calmly into the right background. Airy golden daylight glides smoothly over crisp silver-white bed shadows as the translucent curtain edge drifts inward from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "lying",
-      "on side",
-      "twirling hair",
-      "half-closed eyes",
-      "seductive smile",
-      "looking at viewer",
-      "bedroom",
-      "white sheets",
-      "morning",
-      "sunbeam",
-      "window light",
-      "medium shot"
+      "reclining sideways",
+      "propping chin",
+      "looking out window",
+      "off-camera gaze",
+      "rumpled white linen",
+      "layered quilts",
+      "sunlit bed",
+      "timber nightstand",
+      "espresso cup",
+      "paperback novel",
+      "glass vase",
+      "white bloom",
+      "folded soft blanket",
+      "mechanical watch",
+      "coaster",
+      "translucent curtains",
+      "morning foliage",
+      "cream walls",
+      "framed sketch",
+      "golden daylight",
+      "airy shadows",
+      "gentle breeze",
+      "weekend morning",
+      "depth of field",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Lying on her side across tangled white silk bedsheets in golden morning sunbeams, she twirls a lock of hair with half-lidded eyes and a teasing smile as her cream cable-knit sweater slips down off both bare shoulders.",
+    "animaCaption": "She reclines sideways amidst rumpled white pillows and layered quilts, propping her chin while gazing toward sunlit foliage beyond the window. An espresso cup, a face-down paperback, and a glass vase with one white bloom sit on the nightstand. A folded soft blanket near her feet, a mechanical watch, and a slipped pillow add cozy weekend clutter. Billowing white curtains frame the sunlit left while cream walls and a framed sketch appear in the right background. Golden morning daylight softens crisp shadows in a slightly elevated three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -51,6 +67,41 @@
       "bare legs",
       "barefoot"
     ],
-    "nsfwProse": "Her cozy oversized cream cable-knit sweater is pulled down past both shoulders to her elbows, leaving her bare shoulders, collarbones, and bare legs uncovered against the silk sheets."
+    "nsfwProse": "Her cozy oversized cream cable-knit sweater is pulled down past both shoulders to her elbows, leaving her bare shoulders, collarbones, and bare legs uncovered against the silk sheets.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.85,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "espresso cup and glass vase on nightstand",
+        "bbox": [
+          0.48,
+          0.72,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "billowing sunlit white curtains and window",
+        "bbox": [
+          0.04,
+          0.02,
+          0.7,
+          0.24
+        ]
+      },
+      {
+        "caption": "face-down paperback and mechanical watch",
+        "bbox": [
+          0.68,
+          0.06,
+          0.88,
+          0.24
+        ]
+      }
+    ]
   }
 }

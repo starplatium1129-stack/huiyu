@@ -1,57 +1,63 @@
 {
   "kind": "blueprint",
   "id": "wuwa_augusta_sc01",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3601,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "立于神殿石栏边单手扶巨剑剑柄，英气微笑",
+    "action": "半坐在神殿大理石矮墙上，低头用白麻布专注擦拭横置膝前的巨剑剑刃",
     "adult": false,
-    "animaCaption": "Standing along a sunlit marble temple colonnade overlooking the mountain city of Septimont, she rests one hand on her greatsword hilt with a radiant, commanding smile as sunrise gilds her red cape.",
-    "camera": "全身镜头，低机位英雄仰拍",
+    "animaCaption": "Sitting sideways on a carved white marble parapet along a sunlit temple colonnade at dawn, she looks down calmly while polishing the blade of a greatsword across her lap with a linen cloth. A bronze oil flask, leather straps, and tied parchment roll sit on the stone ledge, while an embossed bronze shield rests by the column base among fallen laurel leaves. Tall marble columns cast long golden shadows to the left and a misty terraced hillside city opens below on the right. Crisp dawn sunlight glints along polished steel and white stone, framed from a slightly elevated three-quarter candid wide angle.",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "索拉里斯日常",
     "characterId": "augusta_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "俯瞰七丘山城的白色大理石日轮神殿柱廊上，朝阳金辉洒满大地，奥古斯塔身着红金执政官战袍与黄金桂冠，单手扶剑柄霸气俯瞰。",
+    "description": "清晨炽烈金光洒满七丘日轮神殿的白大理石柱廊，奥古斯塔半坐在雕刻日轮纹的石阶矮墙上，单膝微屈，低头用白麻布缓缓擦拭横置膝前的巨剑剑刃，神情沉静英气。身旁石沿摆着铜质剑油瓶、折起的皮质剑鞘系带与一卷城邦晨报羊皮纸，柱脚边靠着一块雕花青铜圆盾与干枯月桂枝，左侧巍峨大理石廊柱投下修长金影，右侧栏杆外则是晨雾缭绕的七丘阶梯城郭。",
     "id": "wuwa_augusta_sc01",
-    "lighting": "破晓烈日金辉与大理石柱廊强轮廓光",
-    "location": "七丘日轮神殿大理石柱廊",
+    "lighting": "清晨斜射炽金朝阳与大理石柱廊修长冷影",
+    "location": "七丘日轮神殿白大理石柱廊与石阶矮墙",
     "mature": false,
-    "mood": "威严炽烈",
+    "mood": "庄严明朗的清晨备战仪式感",
     "negativeTokens": [
       "modern skyscrapers"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "solarium_archon_regalia",
-    "promptProse": "High on the white marble colonnade of Septimont's solar temple at dawn, Augusta stands tall in her crimson-and-gold archon regalia and golden laurel crown, resting a hand upon her greatsword.",
+    "promptProse": "She sits sideways on a carved white marble parapet along the solar temple colonnade at dawn, looking down with calm intensity as she wipes the flat blade of a heavy greatsword laid across her lap with a folded linen cloth. Resting beside her on the warm stone ledge are a small bronze oil flask, coiled leather scabbard straps, and a tied parchment dispatch roll. Leaning against the fluted column base below sit an embossed bronze buckler and a few fallen dried laurel leaves scattered across the flagstones. Towering sunlit marble columns cast long crisp shadows down the colonnade to the left, while mist-softened terracotta rooftops of the terraced hillside city open far below on the right. Warm golden sunrise rakes across the polished steel and carved marble against cool dawn shade; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "long hair",
-      "gold laurel crown",
-      "tall",
-      "white and red dress",
-      "pleated dress",
-      "gold armor",
-      "pauldrons",
-      "red cape",
-      "standing",
-      "hand on sword hilt",
-      "confident smile",
-      "looking at viewer",
+      "sitting",
+      "marble parapet",
+      "looking down",
+      "polishing sword",
+      "greatsword",
+      "linen cloth",
+      "bronze oil flask",
+      "parchment scroll",
+      "leather straps",
+      "bronze shield",
+      "laurel leaves",
       "marble columns",
-      "temple terrace",
-      "mountain city",
-      "sunrise",
-      "golden hour",
-      "rim light",
-      "low angle",
-      "full body"
+      "temple colonnade",
+      "hillside city",
+      "morning mist",
+      "flagstones",
+      "outdoors",
+      "dawn",
+      "golden sunrise",
+      "long shadows",
+      "warm and cool contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -66,6 +72,41 @@
       "full body"
     ],
     "timeOfDay": "清晨",
-    "title": "奥古斯塔 · 七丘日轮神殿柱廊烈阳加冕"
+    "title": "奥古斯塔 · 日轮神殿柱廊晨光拭剑",
+    "mossCharacterBox": [
+      0.08,
+      0.44,
+      0.97,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Small bronze oil flask, coiled leather straps, and tied parchment scroll resting on the carved white marble ledge.",
+        "bbox": [
+          0.54,
+          0.14,
+          0.84,
+          0.44
+        ]
+      },
+      {
+        "caption": "Embossed bronze round shield leaning against a fluted marble column base scattered with dried laurel leaves.",
+        "bbox": [
+          0.64,
+          0.04,
+          0.98,
+          0.34
+        ]
+      },
+      {
+        "caption": "Tall sunlit white marble temple columns casting long shadows along the colonnade.",
+        "bbox": [
+          0.02,
+          0.02,
+          0.56,
+          0.32
+        ]
+      }
+    ]
   }
 }

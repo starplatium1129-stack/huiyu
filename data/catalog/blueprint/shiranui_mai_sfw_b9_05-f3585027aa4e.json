@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shiranui_mai_sfw_b9_05",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1741,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:45:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "shiranui_mai_sfw_b9_05",
     "title": "不知火舞 · 海滨道场的扇子与浪花",
     "category": "海滨度假",
     "characterId": "shiranui_mai",
     "outfitId": "sfw_beach",
-    "description": "不知火舞穿着红色泳装外搭白色短衫，赤脚坐在木质海台边练习折扇；一朵浪花越过台阶，她用扇面接住水珠，随后对镜头摆出胜利姿势。",
+    "description": "晴朗海风卷来清凉水汽，她屈膝坐在海滨木台边缘，一手展开绘纹折扇轻拂迎面溅起的晶莹浪花，侧首望向远处翻涌的湛蓝海潮。",
     "location": "seaside Shiranui training deck",
-    "action": "海滨木台边练扇接住浪花水珠，转向镜头摆出胜利姿势",
+    "action": "屈膝坐在海滨木台边缘，展开折扇轻拂迎面溅起的浪花水珠",
     "timeOfDay": "日间",
-    "lighting": "bright noon sun on red fabric and spray",
-    "camera": "vibrant horizontal three-quarter full-body shot on sunlit seaside wooden deck",
-    "mood": "把晨训变成热烈海滨假日",
+    "lighting": "明媚日间海光折射木台水渍，高光清透，浪花飞溅处闪耀碎钻般光斑",
+    "camera": "dynamic low-angle side wide shot capturing splash arc and ocean horizon，宽画幅",
+    "mood": "飒爽、明快、充满夏海生命力",
     "sceneTags": [
       "swimsuit",
       "crimson_swimsuit",
@@ -30,28 +30,41 @@
       "ocean",
       "noon"
     ],
-    "promptProse": "Framed horizontally in a vibrant three-quarter full-body shot along the edge of a seaside wooden training deck at noon, Mai sits barefoot deftly catching a burst of ocean spray across her open folding fan while flashing a playful victory sign toward the viewer with a bright, confident smile. Brilliant midday sun sparkles on the water droplets and ocean.",
+    "promptProse": "She sits with knees bent along the weathered edge of a seaside wooden deck, looking off to the side toward crashing waves while holding open a patterned folding fan to deflect fine sea spray. A carved wooden lacquer box, a ceramic tea flask, and a coiled hemp rope rest securely beside the inner rail. Around the deck planks collect puddles of sparkling seawater, a few wind-carried dried leaves, and damp scuff prints near her feet. Low dark-wood veranda posts and hanging reed blinds frame the left foreground, while frothy turquoise surf and rugged coastal cliffs unfold across the right background. Crisp midday sunlight glints sharply off airborne droplets as her fan snaps gently in the ocean gust, composed in a dynamic low-angle side wide shot.",
     "promptTokens": [
-      "seaside wooden deck",
-      "ocean waves",
-      "splashing sea spray",
-      "sitting on deck edge",
-      "barefoot",
-      "holding folding fan",
-      "blocking spray with fan",
-      "victory sign",
-      "looking at viewer",
-      "confident bright smile",
-      "water droplets",
-      "noon",
-      "bright midday sunlight",
-      "sparkling ocean horizon",
-      "full body",
-      "three-quarter view",
-      "depth of field"
+      "sitting",
+      "knees bent",
+      "deck edge",
+      "looking sideways",
+      "folding fan",
+      "sea spray",
+      "splashing water",
+      "wooden deck",
+      "lacquer box",
+      "ceramic flask",
+      "hemp rope",
+      "seawater puddles",
+      "dried leaves",
+      "near her feet",
+      "veranda posts",
+      "reed blinds",
+      "turquoise surf",
+      "ocean foam",
+      "coastal cliffs",
+      "midday sunlight",
+      "sparkling droplets",
+      "crisp shadows",
+      "ocean gust",
+      "summer atmosphere",
+      "bright contrast",
+      "dynamic angle",
+      "low-angle view",
+      "side wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -61,6 +74,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "In a vibrant horizontal full-body shot on a sunlit seaside wooden deck, she sits barefoot catching ocean spray on her folding fan while raising a playful victory sign with a bright smile in midday sun."
+    "animaCaption": "She sits with bent knees on the edge of a seaside wooden deck, gazing sideways at crashing waves while shielding spray with an open folding fan. A lacquer box, ceramic flask, and coiled hemp rope rest by the rail. Sparkling puddles, dried leaves, and damp planks near her feet add realistic detail. Veranda posts and reed blinds anchor the left edge while turquoise surf and coastal cliffs fill the right horizon. Bright sunlight glints through flying droplets in a dynamic low-angle wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a lacquer box and ceramic flask beside coiled hemp rope",
+        "bbox": [
+          0.58,
+          0.08,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "dark wooden veranda posts and hanging reed blinds",
+        "bbox": [
+          0.02,
+          0.02,
+          0.68,
+          0.2
+        ]
+      },
+      {
+        "caption": "crashing turquoise surf against rugged coastal cliffs",
+        "bbox": [
+          0.22,
+          0.7,
+          0.68,
+          0.98
+        ]
+      }
+    ]
   }
 }

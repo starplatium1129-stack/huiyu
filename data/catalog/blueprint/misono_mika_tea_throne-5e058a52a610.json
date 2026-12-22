@@ -1,52 +1,64 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_tea_throne",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 888,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:48:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
-    "action": "端坐主席位端红茶",
+    "action": "端坐高背丝绒主席位轻捧红茶杯，侧目凝望午后窗光",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium shot, symmetrical composition",
+    "camera": "low-angle diagonal wide shot, deep architectural perspective, depth of field，宽画幅",
     "category": "茶会权谋",
     "characterId": "misono_mika",
     "coverageTags": [
       "iconic"
     ],
-    "description": "圣三一茶话会华丽奢靡的最高席位上，未花姿态优雅地端坐于天鹅绒座椅中，纤细指尖轻捏骨瓷茶杯。浅粉色长发与洁白羽翼在阳光下闪烁微光，琥珀金色的眼眸笑意盈盈地望向你——「Sensei☆ 今天的茶会特地为你准备了超好吃的瑞士卷哦！快坐到我身边来嘛～」",
+    "description": "午后斜阳穿透彩绘穹顶，她端坐在高背丝绒主席位上轻捧红茶杯，侧目凝望洒落石阶的金色窗光。",
     "id": "misono_mika_tea_throne",
     "kreaStyleHint": "",
-    "lighting": "彩窗透光与烛台",
+    "lighting": "倾斜的午后金色光柱穿过玫瑰花窗，在深红丝绒与冷灰大理石柱间拉出戏剧化明暗",
     "location": "崔尼蒂茶话会权谋之间",
-    "mood": "优雅支配",
+    "mood": "庄严、优雅、蕴含着静默的权谋气息",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "tea_party_dress",
-    "promptProse": "Framed in a stately symmetrical frontal medium shot at the head of the Trinity Tea Party hall, Mika sits gracefully in an ornate velvet chair with her white wings framing the backrest, lifting a delicate porcelain teacup with a radiant smile toward the viewer. Jewel-toned afternoon light from stained glass windows blends with warm candelabra reflections across the tea table.",
+    "promptProse": "She sits poised on an ornate high-backed crimson velvet dais chair, cradling a delicate porcelain teacup in both hands while gazing sideways toward diagonal shafts of afternoon window light. On the carved marble side table beside her armrest rest a silver tea strainer, a plate of glazed scones, and an embossed leather ledger. A stray wax seal stamp, crumbled pastry flecks, and a folded linen cloth sit casually beside the heavy brass candelabrum. Fluted limestone pillars march along the left colonnade, draped burgundy banners frame the right aisle, and a towering rose window illuminates the deep vaulted chamber in the background. Rich golden sunbeams cut fiercely across cool vaulted shadows while suspended dust sparkles in a low-angle diagonal wide shot.",
     "promptTokens": [
-      "tea party",
-      "ornate hall",
-      "velvet armchair",
-      "sitting",
-      "symmetrical composition",
+      "sitting on high-backed chair",
       "holding teacup",
+      "looking to the side",
+      "off-camera gaze",
+      "crimson velvet upholstery",
+      "carved marble side table",
       "porcelain teacup",
-      "tea table",
-      "wings",
-      "looking at viewer",
-      "warm bright smile",
-      "stained glass light",
-      "candlelight",
-      "golden afternoon glow",
-      "medium shot",
-      "frontal view",
-      "depth of field"
+      "silver tea strainer",
+      "glazed scones",
+      "embossed leather ledger",
+      "brass wax stamp",
+      "folded linen cloth",
+      "brass candelabrum",
+      "fluted limestone pillars",
+      "burgundy banners",
+      "rose window",
+      "vaulted hall",
+      "diagonal sunbeams",
+      "floating dust motes",
+      "afternoon golden light",
+      "deep vaulted shadows",
+      "architectural symmetry",
+      "grand interior",
+      "polished marble floor",
+      "low-angle view",
+      "diagonal framing",
+      "candid wide shot",
+      "depth of field",
+      "dramatic lighting"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "trinity",
@@ -57,6 +69,41 @@
     ],
     "timeOfDay": "午后",
     "title": "圣园未花 · 茶话会的茶会之座",
-    "animaCaption": "In a symmetrical frontal medium shot in the ornate tea hall, she sits in a velvet armchair holding a porcelain teacup with a radiant smile, wings framed by stained glass light and candlelight."
+    "animaCaption": "She sits poised in a high-backed crimson velvet chair, cradling a porcelain teacup while looking sideways into slanted afternoon window light. A carved marble side table holds a silver tea strainer, glazed scones, and an embossed leather ledger. A brass wax stamp, faint pastry crumbs, and a folded linen cloth rest beside a tall candelabrum. Limestone pillars line the left wall, burgundy banners hang on the right, and a grand rose window crowns the vaulted background. Bright sunbeams slice through cool hall shadows as golden dust motes drift across a low-angle diagonal wide shot.",
+    "mossCharacterBox": [
+      0.12,
+      0.3,
+      0.9,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved marble side table with silver tea strainer and scones",
+        "bbox": [
+          0.54,
+          0.68,
+          0.92,
+          0.95
+        ]
+      },
+      {
+        "caption": "fluted limestone pillars along the sunlit left colonnade",
+        "bbox": [
+          0.06,
+          0.02,
+          0.84,
+          0.24
+        ]
+      },
+      {
+        "caption": "heavy brass candelabrum positioned near the rear banner",
+        "bbox": [
+          0.36,
+          0.76,
+          0.76,
+          0.92
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "hoolheyak_arknights_theater_lounge",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2903,
   "createdAt": "2026-11-04T04:19:24.444282600+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "hoolheyak_arknights_theater_lounge",
     "characterId": "hoolheyak_arknights",
     "outfitId": "theater_emerald",
-    "title": "霍尔海雅 · 近处的玩笑",
+    "title": "霍尔海雅 · 剧院休息厅的骨瓷茶盏",
     "category": "亲密时刻",
-    "description": "她端杯挪近半步，问你刚才是在听演出，还是一直在看她。话说完，她饶有兴致地等着你的回答。",
+    "description": "中场休息时的剧院私密休息厅，她斜倚在深红丝绒软榻上端起骨瓷茶杯，侧目望向暖灯照亮的丝绒帷幕与剧场走廊。",
     "location": "剧院休息厅",
-    "action": "端杯侧身靠近，挑眉看向镜头",
+    "action": "斜倚在深红丝绒软榻上端起骨瓷茶杯，侧目望向暖灯帷幕",
     "timeOfDay": "夜晚",
-    "lighting": "壁灯暖光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "黄铜壁灯与吊灯洒下温润香槟暖光，深红丝绒吸光形成丝缎般浓郁暗部",
+    "camera": "slightly elevated diagonal view, candid wide shot, shallow depth of field",
+    "mood": "复古、慵懒、华贵灯影下的私密小憩",
     "sceneTags": [
       "sitting",
       "holding teacup",
@@ -28,31 +28,79 @@
       "warm wall lights",
       "medium close-up"
     ],
-    "promptProse": "Sitting comfortably on a tufted crimson velvet settee in an opulent private theater lounge, Ho'olheyak holds a delicate bone china teacup and saucer, leaning slightly forward with a playful, teasing smile. Warm crystal wall sconces and gilded mirrors cast amber reflections across the lounge and rich jewel-toned draperies behind her.",
-    "animaCaption": "Seated on a tufted crimson velvet settee, she cradles a delicate bone china teacup and leans slightly toward the viewer with a playful, teasing smile. Amber glow from crystal wall sconces shimmers across gilded mirrors behind her.",
+    "promptProse": "She reclines sideways against a tufted crimson velvet chaise inside an intimate theater lounge, lifting a bone china teacup while looking sideways toward the softly glowing hallway curtains. A round brass side table holds the matching floral saucer, a gilt-rimmed opera program, and a tiny silver sugar bowl. Folded paper tickets, a crumpled napkin, and a stray brass hairpin rest carelessly near the curved table edge. On the left, pleated gold-trimmed drapes hang beside a tall arched mirror reflecting warm chandelier bulbs; on the right, wood panels frame an ornate brass sconce; in the background, patterned carpet leads into a dimly lit foyer. Warm champagne light glides across velvet against deep burgundy shadows as faint steam curls upward, framed from a slightly elevated diagonal wide shot with shallow depth of field.",
+    "animaCaption": "She reclines lazily on a tufted crimson velvet chaise in a quiet theater lounge, holding a bone china teacup while gazing sideways at warm hallway drapes. A round brass side table supports the saucer, an open theater program, and a silver sugar bowl. Folded paper tickets, a crumpled napkin, and a small glass coaster sit along the tabletop edge. Pleated curtains and an arched mirror frame the left, paneled walls with a glowing sconce lie right, and a dim foyer recedes behind. Warm champagne light contrasts rich burgundy shadows as soft steam rises, captured in an elevated diagonal wide shot.",
     "promptTokens": [
-      "sitting",
-      "leaning forward",
-      "looking at viewer",
-      "teasing smile",
-      "holding teacup",
-      "velvet settee",
-      "theater lounge",
-      "gilded mirrors",
-      "crystal wall sconces",
-      "night",
-      "warm sconce light",
-      "amber ambient lighting",
-      "three-quarter view",
-      "eye level"
+      "reclining on velvet chaise",
+      "looking sideways at curtains",
+      "holding bone china teacup",
+      "theater lounge interior",
+      "tufted crimson velvet",
+      "round brass side table",
+      "floral porcelain saucer",
+      "printed opera program",
+      "silver sugar bowl",
+      "folded paper tickets",
+      "crumpled linen napkin",
+      "glass coaster",
+      "pleated gold-trimmed drapes",
+      "tall arched mirror",
+      "brass wall sconce",
+      "wood wainscoted walls",
+      "patterned theater carpet",
+      "rising tea steam",
+      "warm champagne light",
+      "deep burgundy shadows",
+      "vintage opulence",
+      "slightly elevated angle",
+      "diagonal view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "quiet intermission mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.23,
+      0.87,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "a round brass side table with a saucer and opera program",
+        "bbox": [
+          0.56,
+          0.67,
+          0.85,
+          0.86
+        ]
+      },
+      {
+        "caption": "a tall arched mirror reflecting warm theater bulbs",
+        "bbox": [
+          0.08,
+          0.06,
+          0.56,
+          0.22
+        ]
+      },
+      {
+        "caption": "a glowing brass wall sconce on dark wood paneling",
+        "bbox": [
+          0.16,
+          0.78,
+          0.36,
+          0.89
+        ]
+      }
+    ]
   }
 }

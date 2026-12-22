@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_r18_canopy_bed",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1769,
   "createdAt": "2026-10-25T10:00:00+00:00",
-  "updatedAt": "2026-11-26T17:17:07.929422400+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "si_arknights_r18_canopy_bed",
     "characterId": "si_arknights",
-    "title": "祀 · 罗帐软榻凌乱薄纱春情",
+    "title": "罗帐深宵 · 雕花软榻的烛影微澜",
     "category": "成人",
-    "action": "半倚床褥细肩带滑落羞涩抬眸",
-    "location": "私密闺房软榻",
+    "action": "半倚在松软床褥与靠枕间，指尖轻触软被边缘，低眸望向榻旁烛火",
+    "location": "幽静古风私密寝殿的雕花罗帐软榻",
     "timeOfDay": "深夜",
-    "lighting": "幽微月光与床头暖香微烛",
-    "camera": "cowboy shot",
-    "mood": "含羞动情",
+    "lighting": "暖红案头烛光与窗外淡青月色在纱帐间交融",
+    "camera": "微斜高机位广角构图，朦胧柔焦景深",
+    "mood": "暧昧静谧、古典幽微的深夜氛围",
     "adult": true,
     "sampleRating": "R15",
-    "description": "私密卧房的青色罗帐低垂，月光从雕花窗棱间洒落。祀身着素纱青玉交领刺绣罗衣半倚在丝绒软垫上，细丝绸带松松系在腰间、领口自削肩轻滑，饱满轮廓若隐若现。她眼角含春、呼吸微乱，玉手轻按在床单褶皱间，龙角微微泛起动情的浅粉——「今夜的笔墨已收……剩下的篇章，只写给你看。」",
+    "description": "深夜幽静的古风闺房雕花软榻间，她半倚在堆叠的软枕与微皱锦被上，指尖轻捻被角，视线微垂望向榻边矮几上跳动的红烛暖焰。",
     "outfitId": "nsfw_lace_lingerie",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [],
     "sceneTags": [
       "bedroom",
@@ -33,25 +33,75 @@
       "moonlight"
     ],
     "promptTokens": [
-      "adult",
-      "cowboy shot",
-      "bedroom",
-      "lying in bed",
-      "sheer nightie",
-      "strap slip",
-      "cleavage",
-      "blush",
-      "parted lips",
-      "heavy breathing",
-      "looking at viewer",
-      "soft moonlight",
-      "silk sheets",
-      "sensual"
+      "reclining",
+      "leaning back",
+      "looking to the side",
+      "off-camera gaze",
+      "carved canopy bed",
+      "stacked cushions",
+      "soft blankets",
+      "sheer curtains",
+      "lacquered tray",
+      "porcelain teapot",
+      "brass incense burner",
+      "incense smoke",
+      "folded linen cloth",
+      "carved hairpin",
+      "stitched booklet",
+      "candlestick",
+      "melted wax",
+      "fallen petal",
+      "folding screen",
+      "lattice paper window",
+      "polished floorboards",
+      "warm candlelight",
+      "cool moonlight",
+      "crimson shadows",
+      "vintage chamber",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Reclining across the silk bedsheets in a translucent jade-green cross-front silk negligee with gold lace trim, Si gazes up with heavy-lidded blue eyes and parted lips as the loose collar slips off her delicate shoulder.",
-    "animaCaption": "She reclines on the silk bedding with a slipping strap, her parted lips and blushing gaze fixed on the viewer.",
+    "promptProse": "She reclines against stacked silk cushions and rumpled blankets on a carved wooden canopy bed late at night, her gaze turned sideways toward the flickering candle flame on the bedside table. Sheer crimson bed curtains are swept partly aside, revealing a low lacquered tray holding a porcelain teapot, a brass incense burner curling pale smoke, and a folded linen cloth. A carved hairpin lies forgotten beside an open stitched booklet, faint wax drips pool at the candlestick base, and a stray petal rests near the dark mattress frame. To the left a painted folding screen fades into deep shadow, while on the right a lattice paper window lets silver moonlight spill across polished floorboards toward the background corner. Warm candlelight glows against cool lunar blue hues as thin incense ribbons drift upward in a slightly elevated candid wide shot with depth of field.",
+    "animaCaption": "She reclines against soft stacked cushions and rumpled blankets on a carved canopy bed at night, looking sideways toward a flickering bedside candle. Parted crimson bed curtains frame a low lacquered tray with a porcelain teapot, a brass incense burner, and a folded linen cloth. A hairpin rests near a stitched booklet, wax pools beside the brass holder, and one fallen petal sits near the frame. A painted folding screen fills the shadowed left side, while moonlight filters through a paper lattice window on the right. Warm candle glow meets cool silver moonlight as smoke curls in a slightly elevated candid wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.87,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass incense burner and glowing candle with melted wax on a low lacquered bedside table",
+        "bbox": [
+          0.54,
+          0.74,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "painted wooden folding screen resting softly lit in the left corner",
+        "bbox": [
+          0.1,
+          0.04,
+          0.78,
+          0.24
+        ]
+      },
+      {
+        "caption": "sheer crimson canopy curtain gathered beside a carved timber bedpost",
+        "bbox": [
+          0.06,
+          0.76,
+          0.48,
+          0.95
+        ]
+      }
+    ]
   }
 }

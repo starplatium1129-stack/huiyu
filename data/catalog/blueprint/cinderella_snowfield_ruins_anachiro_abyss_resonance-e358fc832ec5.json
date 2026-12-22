@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "cinderella_snowfield_ruins_anachiro_abyss_resonance",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1813,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-08T12:02:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "cinderella_snowfield_ruins_anachiro_abyss_resonance",
-    "title": "灰姑娘 · 漆黑极夜暴风雪中的异端侵蚀共鸣",
+    "title": "灰姑娘 · 极夜暴雪侵蚀共鸣",
     "category": "宿命异端",
     "characterId": "cinderella_nikke",
     "outfitId": "corrupted_anachiro_abyss",
     "adult": false,
-    "description": "被狂风呼啸的暴风雪彻底吞没的废弃大教堂废墟前，血色残月悬挂在黑沉沉的天空上。灰姑娘化身为异端阿娜奇罗形态，漆黑而尖锐的黑曜石晶体装甲如荆棘般贴合在她优雅的身段上，暗红色的侵蚀纹路在装甲接缝处如熔岩般脉动。破损的半透明暗色披风在狂乱的风雪中猎猎作响，身后悬浮着狰狞嗜血的暗黑水晶重构兵装。她单手轻抚脸颊，血红的眼眸中既有侵蚀带来的狂乱与嘲弄，又隐隐流淌着对抗命运的深沉悲恸。",
-    "location": "狂风暴雪肆虐的哥特大教堂残骸与染血雪原",
-    "action": "单手抚面冷笑，身后暗黑侵蚀水晶悬浮脉动，残破斗篷迎风飞扬",
+    "description": "狂风暴雪肆虐的哥特大教堂残骸雪原，灰姑娘半跪于猩红染雪的断石上，单手撑住身旁脉动的暗黑侵蚀水晶，冷眼望向血月笼罩的废墟。",
+    "location": "血月极夜下狂风肆虐的哥特大教堂残骸与染血雪原",
+    "action": "半跪于猩红雪原碎石上，单手轻抚暗黑水晶表面，侧首冷峻眺望血月风雪",
     "timeOfDay": "极夜",
-    "lighting": "猩红血月与装甲侵蚀纹路散发的暗红荧光在风雪中拉出长长光尾",
-    "camera": "dramatic low-angle heroic-villain shot, highlighting her sharp corrupted armor and tragic aura",
-    "mood": "悲壮幽狂",
-    "recommendedSize": "1152x1536",
+    "lighting": "血月暗红冷光与暗黑侵蚀水晶的紫红脉动辉光猛烈对撞",
+    "camera": "低角度三四分广角构图，仰视风雪中崩坏的大教堂尖拱，横图构图",
+    "mood": "凛冽、宿命、压迫",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "dramatic",
       "lore",
@@ -44,27 +44,74 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "blizzard",
+      "kneeling",
+      "one knee down",
+      "looking to the side",
+      "dark crystals",
+      "glowing shards",
+      "gothic ruins",
+      "shattered cathedral",
       "snowfield",
-      "ruined gothic cathedral",
+      "blizzard",
       "blood moon",
-      "standing",
-      "hand on cheek",
-      "tragic haughty smirk",
-      "looking at viewer",
-      "floating dark crystals",
-      "tattered dark cape",
-      "wind",
-      "crimson energy glow",
-      "dramatic shadows",
-      "cowboy shot",
+      "obsidian spikes",
+      "iron tracery",
+      "broken stone relief",
+      "crimson snow",
+      "scorched frost",
+      "drifting ash",
+      "skeletal arches",
+      "floating monoliths",
+      "violet glow",
+      "red moonlight",
+      "high contrast",
+      "swirling snow",
+      "apocalyptic mood",
       "low angle",
-      "depth of field"
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "dark fantasy"
     ],
-    "promptProse": "Captured from a dramatic low cowboy angle amid a howling blizzard before shattered gothic cathedral ruins under a crimson blood moon, Cinderella stands in her corrupted obsidian armor with dark crystalline shards hovering behind her and her tattered cloak whipping in the gale. Raising one armored hand lightly to her cheek, she gazes down with a tragic, haughty smirk lit by pulsing crimson glow.",
+    "promptProse": "Cinderella kneels on one knee atop a snow-scoured slab of shattered cathedral masonry, steadying one palm against a pulsing dark crystal shard while looking sideways across the howling blizzard toward the crimson moon. Sharp obsidian crystal spikes jut jaggedly near her feet beside twisted rusted iron tracery and half-buried broken stone saints. Wind-driven crimson snow clings inside carved reliefs, blackened scorch frost stains the ruptured ground seams, and drifting ash flecks mix with stinging ice crystals. Towering skeletal gothic arches claw skyward through blinding sleet to the left, while floating abyssal crystal monoliths pulse faintly above the frozen battlefield on the right. Blood-red moonlight clashes violently with violet-black crystal radiance as swirling snow streaks tear across a dramatic low-angle three-quarter wide shot.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "From a dramatic low cowboy angle in a blizzard before ruined gothic arches under a blood moon, she stands with hovering dark crystals raising one armored hand to her cheek with a tragic smirk in crimson glow."
+    "animaCaption": "Cinderella kneels on one knee on shattered cathedral masonry, resting one palm against a dark crystal while looking sideways across the blizzard. Jagged obsidian spikes jut near twisted iron tracery and broken stone reliefs at her feet. Crimson snow fills carvings beside scorched frost and drifting ash flecks. Skeletal gothic arches loom in blinding sleet to the left, while floating crystal monoliths pulse above the snowfield on the right. Blood-red moonlight clashes with dark violet glow as snow streaks across a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "pulsing obsidian crystal monolith hovering above snowfield",
+        "bbox": [
+          0.18,
+          0.7,
+          0.68,
+          0.94
+        ]
+      },
+      {
+        "caption": "twisted rusted iron tracery half-buried in crimson snow",
+        "bbox": [
+          0.68,
+          0.06,
+          0.94,
+          0.3
+        ]
+      },
+      {
+        "caption": "crimson blood moon shining through shattered gothic arch",
+        "bbox": [
+          0.06,
+          0.14,
+          0.32,
+          0.38
+        ]
+      }
+    ]
   }
 }

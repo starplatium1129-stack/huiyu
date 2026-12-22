@@ -1,54 +1,96 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_morning_qipao_hair_comb",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2668,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "sunohara_shun_morning_qipao_hair_comb",
     "characterId": "sunohara_shun",
     "outfitId": "plum_violet_silk_qipao",
-    "title": "春原瞬 · 晨光梳妆镜前的旗袍回眸",
+    "title": "春原瞬 · 晨光梳妆镜前的青丝梳理",
     "category": "私享时刻",
-    "description": "清晨的柔光穿透木格花窗，洒在古色古香的梳妆台前。瞬身穿深紫底金纹的华丽旗袍，修长的旗袍侧开衩展露出无可挑剔的光洁长腿。她正手持檀木梳梳理着如瀑青丝，从黄铜镜中望见走来的老师，嘴角绽开极尽宠溺的温婉笑意，虎耳快意地微晃，宛如一幅典雅绝艳的仕女图卷。",
-    "action": "她正手持檀木梳梳理着如瀑青丝，从黄铜镜中望见走来的老师，嘴角绽开极尽宠溺的温婉笑意",
-    "recommendedSize": "832x1216",
-    "location": "traditional Chinese vanity table with carved lattice window",
+    "description": "雕花木窗透入清透晨光，照亮古色古香的实木梳妆台与青铜圆镜。她端坐在圆凳上，手持温润檀木梳缓缓梳理长发，垂眸凝视镜中倒影。",
+    "action": "端坐于雕花木窗前的梳妆台边，手持檀木梳慢理长发并凝视铜镜",
+    "recommendedSize": "1536x960",
+    "location": "traditional Chinese vanity table beside carved lattice window",
     "timeOfDay": "morning",
-    "lighting": "pure morning sunbeams illuminating dust motes and lustrous dark hair",
-    "camera": "cowboy_shot",
-    "mood": "温婉端庄",
-    "promptProse": "Seated at a wooden vanity table combing her glossy black hair, Sunohara Shun turns gracefully in a purple patterned cheongsam. Golden morning light floods through lattice windows as she offers a doting, beautiful smile.",
+    "lighting": "crisp pale morning sunlight streaming through lattice woodwork with soft warm bounce",
+    "camera": "over-the-shoulder angled three-quarter wide shot, candid framing, shallow depth of field",
+    "mood": "fresh, calm, delicate",
+    "promptProse": "She sits upright on a round carved stool before an antique rosewood vanity, drawing a smooth sandalwood comb slowly through her hair while looking down into an ornate bronze mirror. A porcelain powder jar, a mother-of-pearl jewelry box, and a small glass vial of hair oil stand neatly arranged across the tabletop. Natural morning clutter includes a few loose petals in a shallow water dish, a neatly folded linen cloth, and an ivory hairpin resting beside an open lacquer lid. To the left, open lattice window panels frame misty courtyard foliage; to the right, a tall wooden wardrobe and ceramic floor vase sit in softened shade. Crisp morning sunbeams cut diagonally across dusty air against warm interior shadows in an angled three-quarter candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "animal ears",
-      "tiger ears",
-      "halo",
-      "qipao",
-      "cheongsam",
-      "side slit",
-      "bare shoulders",
-      "collarbone",
-      "sitting",
-      "vanity",
-      "comb",
-      "mirror",
-      "morning light",
-      "sunbeam",
-      "mature female",
-      "gentle smile",
-      "looking at viewer",
-      "cowboy shot"
+      "sitting on round stool",
+      "combing hair",
+      "sandalwood comb",
+      "gazing at mirror",
+      "off-camera gaze",
+      "rosewood vanity table",
+      "ornate bronze mirror",
+      "carved lattice window",
+      "porcelain powder jar",
+      "mother-of-pearl box",
+      "glass oil vial",
+      "ivory hairpin",
+      "folded linen cloth",
+      "floating petals dish",
+      "lacquer box lid",
+      "wooden wardrobe",
+      "ceramic floor vase",
+      "misty courtyard foliage",
+      "crisp morning sunlight",
+      "diagonal light beams",
+      "dust motes",
+      "warm interior shade",
+      "angled perspective",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "polished antique wood",
+      "tranquil morning mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shun combing her long black hair at a vanity table in an elegant qipao, smiling warmly.",
+    "animaCaption": "She sits on a carved wooden stool before a rosewood vanity, slowly pulling a sandalwood comb through her hair while gazing into a bronze mirror. A porcelain powder jar, mother-of-pearl box, and small oil vial rest on the tabletop. Floating petals in a dish, a folded linen cloth, and an ivory hairpin beside an open lid add subtle clutter. Carved lattice windows open onto misty garden trees on the left, while a shaded wardrobe stands on the right. Crisp morning light streams diagonally through the lattice in an angled three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.19,
+      0.31,
+      0.9,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "rosewood vanity table with bronze mirror and porcelain jars",
+        "bbox": [
+          0.24,
+          0.14,
+          0.88,
+          0.36
+        ]
+      },
+      {
+        "caption": "carved wooden lattice window revealing misty garden greenery",
+        "bbox": [
+          0.05,
+          0,
+          0.64,
+          0.25
+        ]
+      },
+      {
+        "caption": "wooden wardrobe and ceramic floor vase in corner shade",
+        "bbox": [
+          0.1,
+          0.72,
+          0.9,
+          0.98
+        ]
+      }
+    ]
   }
 }

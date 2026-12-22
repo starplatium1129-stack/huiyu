@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_library",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 42,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "sakurajima_mai_library",
-    "title": "樱岛麻衣 · 闭馆书库的微光邂逅",
+    "title": "樱岛麻衣 · 闭馆书库的微光阅读",
     "category": "都市邂逅",
     "characterId": "sakurajima_mai",
-    "description": "黄昏闭馆后的市立图书馆内一片空灵寂静，落日余晖透过高大百叶窗斜斜切割出金色的光栅。樱岛麻衣身穿经典的纯黑兔女郎连体衣与透亮黑丝，亭亭立于移动滑梯旁。她一手轻扶书架横档，另一手拿着刚取下的文库本掩在胸前，高挑曼妙的身段在光影中勾勒得淋漓尽致，紫眸带着学姐独有的傲娇与从容——「怎么，连闭馆之后……都舍不得把视线从我身上移开吗？」",
-    "location": "闭馆后的市立图书馆私人拍摄书库",
-    "action": "立于高大书架与梯子旁，单手持文库本遮胸，另一手轻扶书梯，自信从容直视观众",
+    "description": "闭馆后的书库只剩斜阳穿过百叶窗，她斜靠在木制滑梯阶上安静翻阅手中的文库本。",
+    "location": "闭馆后的市立图书馆书库",
+    "action": "斜靠在闭馆图书馆滑梯木阶上低头翻阅文库本",
     "timeOfDay": "傍晚闭馆后",
-    "lighting": "百叶窗透入的黄昏夕阳暖金色光栅",
-    "camera": "from front, facing viewer, full body, low angle",
-    "mood": "都市传说与青春期综合征的浪漫奇遇",
+    "lighting": "傍晚金黄斜阳透过百叶窗在书架和地板切割出温暖光带，与幽深书影对照",
+    "camera": "略低仰角三分之四广角抓拍，浅景深",
+    "mood": "静谧微甜的独处时光",
     "sceneTags": [
       "library",
       "bookshelves",
@@ -28,39 +28,44 @@
       "blinds_shadow",
       "facing_viewer"
     ],
-    "promptProse": "Mai stands gracefully beside the rolling library ladder facing the viewer, wearing her iconic black bunny suit with sheer pantyhose that accentuates her delicate collarbone, cleavage, and legs; warm golden-hour stripes filter through the window blinds across her confident smile.",
+    "promptProse": "Perching casually on a mid-level rung of a rolling wooden library ladder, she looks down quietly at the open pages of a small paperback book resting in her hands. A worn canvas tote bag and a brass-framed library card stand sit tucked beside a stack of reference volumes near her feet. Slightly skewed book spines, faded call-number labels, and a slipped paper bookmark lend authentic lived-in texture to the towering oak shelves. Dense rows of hardcover volumes climb into deep shadow to the left, while tall vertical window blinds slice golden afternoon light across the waxed wood aisle on the right. Warm striped sunset light cuts through cool shadowy air as faint dust motes float slowly across the sunbeams, framed from a low-angle three-quarter candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking at viewer",
-      "eye contact",
-      "black bunny suit",
-      "bunny ears",
-      "plunging neckline",
-      "cleavage",
-      "bare shoulders",
-      "collarbone",
-      "bare arms",
-      "high leg cut",
-      "sheer black pantyhose",
-      "long legs",
-      "high heels",
-      "holding book",
-      "standing",
-      "leaning on library ladder",
-      "tall bookshelves",
+      "1girl",
+      "perching",
+      "sitting on ladder",
+      "looking down",
+      "reading",
+      "open book",
+      "paperback",
       "library",
-      "sunset light",
+      "rolling ladder",
+      "tall bookshelves",
+      "hardcover books",
+      "stack of books",
+      "canvas bag",
+      "bookmark",
+      "wooden floor",
       "window blinds",
-      "confident smirk",
-      "full body"
+      "striped sunlight",
+      "golden hour",
+      "dust motes",
+      "late afternoon",
+      "quiet",
+      "warm lighting",
+      "deep shadows",
+      "calm atmosphere",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "bunny_girl",
     "coverageTags": [
       "iconic"
@@ -71,6 +76,41 @@
     "nsfwProse": "",
     "kreaStyleHint": "",
     "animaStyleHint": "",
-    "animaCaption": "Standing beside the tall bookshelves facing the viewer, her iconic bunny suit highlights her collarbone, cleavage, and legs under sunset blinds."
+    "animaCaption": "Perching on a middle step of a rolling wooden library ladder, she looks down peacefully while reading a small open paperback book. A stack of thick reference volumes and a canvas tote bag rest on the waxed aisle floor near her feet. Tilted book spines, aged labels, and a protruding paper bookmark give the tall oak shelves quiet authenticity. Packed rows of books rise in shadow to the left, while tall blinds spill golden stripes of light across the floor on the right. Warm late-afternoon sunbeams glow against cool shadows as tiny dust motes drift slowly, captured in a low-angle three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.13,
+      0.34,
+      0.87,
+      0.61
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall rolling wooden library ladder leaning on rail",
+        "bbox": [
+          0.05,
+          0.25,
+          0.96,
+          0.65
+        ]
+      },
+      {
+        "caption": "stack of reference books and canvas bag on floor",
+        "bbox": [
+          0.71,
+          0.08,
+          0.96,
+          0.29
+        ]
+      },
+      {
+        "caption": "blinds slicing golden sunbeams across bookshelves",
+        "bbox": [
+          0.06,
+          0.71,
+          0.78,
+          0.98
+        ]
+      }
+    ]
   }
 }

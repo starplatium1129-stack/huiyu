@@ -1,58 +1,63 @@
 {
   "kind": "blueprint",
   "id": "wuwa_cantarella_sc04",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3404,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "单手轻贴海底玻璃幕墙侧身回望，裙摆薄纱飘动",
+    "action": "斜倚在海底长廊大理石长凳上，抬手轻贴弧形玻璃幕墙凝望发光水母",
     "adult": false,
-    "animaCaption": "Standing inside an underwater glass corridor where fish and jellyfish glide past, she rests one hand against the glass as blue water ripples play across her high-slit silk dress and iridescent cape.",
-    "camera": "全身镜头，广角水族隧道构图",
+    "animaCaption": "Sitting angled on a dark marble bench inside a vaulted underwater glass tunnel, she presses her fingertips gently against the curved glass wall while watching glowing jellyfish drift by. A folded hand fan, crystal vial, and open marine book rest beside her on the stone bench as blue light ripples across the tiled floor. Translucent jellyfish, kelp, and coral reefs fill the luminous turquoise water curving overhead to the left while gilded arch ribs and warm wall sconces recede on the right. Rippling underwater caustics balance softly against amber corridor lamps, framed from a slightly elevated three-quarter candid wide angle.",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "索拉里斯日常",
     "characterId": "cantarella_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "深海蓝色水波光影摇曳的庄园海底长廊中，坎特蕾拉身着薄纱披风高开衩紫丝长裙，单手轻贴玻璃幕墙，成群银鱼游过身侧。",
+    "description": "午后水波光影在翡萨烈庄园海底玻璃长廊穹顶缓缓流动，坎特蕾拉斜倚在弧形长廊中央的深色大理石长凳上，抬起一只手轻触近在咫尺的厚重曲面玻璃，安静凝望玻璃外游弋的发光水母群。长凳一侧放着折扇、水晶香氛瓶与一本摊开的海洋图鉴，脚下抛光石砖映出涟漪般的水蓝色折射光斑，左侧通透弧形水幕中珊瑚与游鱼缓慢掠过，右侧则是典雅暗金拱肋与壁灯柔和微光。",
     "id": "wuwa_cantarella_sc04",
-    "lighting": "深海湛蓝水波焦散光（caustic light）",
-    "location": "翡萨烈庄园海底玻璃长廊",
+    "lighting": "海底水波蓝绿焦散光斑与长廊暖金壁灯对比",
+    "location": "翡萨烈庄园海底玻璃水族长廊",
     "mature": false,
-    "mood": "梦幻深邃",
+    "mood": "静谧梦幻的深海庄园午后时光",
     "negativeTokens": [
       "dry desert"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "conservatory_sheer_cape_dress",
-    "promptProse": "Walking through a vaulted underwater glass tunnel illuminated by rippling blue caustics, Cantarella touches one palm to the viewing wall as her iridescent cape billows around her high-slit plum gown.",
+    "promptProse": "She sits angled gracefully on a dark marble gallery bench inside the vaulted underwater glass tunnel, lifting one hand to press her fingertips lightly against the thick curved viewing wall as she watches translucent jellyfish drift past. Resting on the polished bench beside her are a folded lace-trimmed hand fan, a faceted crystal perfume vial, and an open illustrated marine ledger. Along the floor edge sit a low brass floor sconce and subtle water reflections rippling across the dark stone tiles. Luminous turquoise water filled with drifting jellyfish, swaying kelp, and coral reefs wraps around the curved glass ceiling to the left, while ornate gilded arch ribs and dim warm corridor lanterns recede down the tunnel on the right. Shimmering aquatic caustics dance across the stonework and contrast with soft amber wall lights; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "very long hair",
-      "wavy hair",
-      "mole under eye",
-      "large breasts",
-      "sleeveless dress",
-      "purple dress",
-      "high slit",
-      "sheer cape",
-      "iridescent",
-      "silver heels",
-      "standing",
-      "hand on glass",
-      "looking at viewer",
-      "slight smile",
+      "sitting",
+      "marble bench",
+      "looking to the side",
+      "touching glass",
       "underwater tunnel",
-      "aquarium glass",
-      "swimming fish",
+      "aquarium",
+      "curved glass",
       "jellyfish",
-      "blue water",
-      "caustic light",
-      "full body"
+      "coral reef",
+      "kelp",
+      "water caustics",
+      "rippling light",
+      "folding fan",
+      "crystal bottle",
+      "open book",
+      "gilded arches",
+      "wall sconce",
+      "polished floor",
+      "indoors",
+      "afternoon",
+      "blue and gold contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background"
     ],
-    "recommendedSize": "1344x768",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -66,6 +71,32 @@
       "full body"
     ],
     "timeOfDay": "下午",
-    "title": "坎特蕾拉 · 海底水族长廊抚摸玻璃幕墙"
+    "title": "坎特蕾拉 · 海底水族长廊石凳静赏水母",
+    "mossCharacterBox": [
+      0.08,
+      0.46,
+      0.97,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "Luminous translucent jellyfish and swaying kelp drifting just behind the thick curved underwater glass wall on the left.",
+        "bbox": [
+          0.06,
+          0.02,
+          0.64,
+          0.44
+        ]
+      },
+      {
+        "caption": "Open illustrated marine book, folded hand fan, and faceted crystal vial resting on the dark marble bench.",
+        "bbox": [
+          0.64,
+          0.68,
+          0.96,
+          0.96
+        ]
+      }
+    ]
   }
 }

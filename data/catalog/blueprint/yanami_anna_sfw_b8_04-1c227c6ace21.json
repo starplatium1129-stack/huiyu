@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_sfw_b8_04",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1667,
   "createdAt": null,
-  "updatedAt": "2026-12-08T13:05:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "yanami_anna_sfw_b8_04",
-    "title": "八奈见杏菜 · 食堂花束里的花嫁定食",
+    "title": "八奈见杏菜 · 食堂花束里的苹果糖",
     "category": "圣洁花嫁",
     "characterId": "yanami_anna",
     "outfitId": "sfw_bridal",
-    "description": "杏菜穿着清爽的蓝白婚纱坐在长桌边，捧花里偷偷插着一枚苹果糖；她先确认仪式菜单够不够丰盛，再对镜头举起苹果糖，笑得像终于等到一场不会落空的约会。",
-    "location": "small school dining hall dressed for a ceremony",
-    "action": "长桌边先核对庆典菜单再举起花束中的苹果糖，笑得像等到不会落空的约会",
+    "description": "夕阳洒满且装饰着花环的校园小食堂里，她坐在庆典长桌边臂挽花束，高举一颗晶莹苹果糖低头开怀大笑。",
+    "location": "装饰着庆典花环的学校小食堂",
+    "action": "坐在庆典长桌边臂挽花束，高举晶莹苹果糖低头欢笑",
     "timeOfDay": "黄昏",
-    "lighting": "warm afternoon light over blue-white decorations",
-    "camera": "cowboy shot, vertical framing, bouquet and table visible",
-    "mood": "把失恋体质暂时换成花嫁满足感",
+    "lighting": "黄昏暖金阳光斜射入窗，红色糖衣苹果与白桌布泛出欢快高光",
+    "camera": "略高角度四分之三侧拍，彩旗花束虚化，宽画幅",
+    "mood": "欢快、灿烂、青春",
     "sceneTags": [
       "wedding_dress",
       "bridal_veil",
@@ -29,27 +29,41 @@
       "relieved_smile",
       "afternoon_light"
     ],
-    "promptProse": "Framed vertically in a bright cowboy shot beside a long banquet table in a blue-and-white decorated school hall at late afternoon, Anna sits with her bridal bouquet tucked in one arm and lifts a glossy red candy apple happily toward the viewer, smiling with radiant relief beside the checked ceremony menu in warm afternoon light.",
+    "promptProse": "She sits brightly beside a long banquet table cradling a lush pastel flower bouquet in one arm, raising a glossy red candied apple while looking down with an ecstatic laugh. White linen-draped tabletops, ceramic juice pitchers, and scattered celebratory paper cups line the cheerful decorated dining hall beside her. Fallen white petals, a small crinkled candy wrapper, and stray confetti specks scatter casually across the bright tabletop edge. Wide sunlit school windows framed by hanging paper garlands brighten the left background, while rows of wooden chairs and hanging bunting fill the right side. Warm amber dusk sunbeams balance soft ivory shadows as bright glare catches the candy glaze in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "decorated school dining hall",
-      "blue white ceremony ribbons",
-      "long banquet table",
-      "ceremony menu on table",
-      "sitting",
-      "holding candy apple",
-      "raising candy apple",
-      "bridal bouquet in other arm",
-      "looking at viewer",
-      "radiant relieved smile",
-      "late afternoon",
-      "warm golden afternoon light",
-      "festive hall shadows",
-      "cowboy shot",
-      "vertical framing",
-      "depth of field"
+      "sitting at banquet table",
+      "holding flower bouquet",
+      "holding candied apple",
+      "looking down laughing",
+      "off-camera gaze",
+      "photo background",
+      "school dining hall",
+      "festive long table",
+      "white table linen",
+      "pastel flower bouquet",
+      "glossy red apple",
+      "ceramic juice pitcher",
+      "paper cups",
+      "fallen petals",
+      "candy wrapper",
+      "confetti specks",
+      "sunlit school windows",
+      "paper garlands",
+      "festive bunting",
+      "wooden chairs",
+      "amber dusk rays",
+      "warm ivory shadows",
+      "joyful laughter",
+      "youthful charm",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "sparkling glaze",
+      "realistic interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -59,6 +73,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "In a vertical cowboy shot in a decorated school dining hall, she sits with her bridal bouquet in one arm raising a glossy candy apple toward the viewer with a radiant smile beside the menu in warm afternoon light."
+    "animaCaption": "She sits happily at a long decorated dining table cradling a pastel bouquet in one arm, lifting a glossy red candied apple while laughing downward. White tabletop linens, ceramic juice pitchers, and cheerful paper cups line the festive hall around her. Fallen petals, a crumpled candy wrapper, and tiny confetti dots scatter lightly along the wooden table. Sunlit school windows draped with paper garlands glow on the left, while festive bunting and chairs fill the right background. Golden sunset light contrasts warmly with pale indoor shadows in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.29,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "sunlit school window framed by hanging festive paper garlands",
+        "bbox": [
+          0.04,
+          0.02,
+          0.66,
+          0.26
+        ]
+      },
+      {
+        "caption": "ceramic juice pitcher and paper cups on linen banquet table",
+        "bbox": [
+          0.6,
+          0.69,
+          0.94,
+          0.95
+        ]
+      },
+      {
+        "caption": "hanging ceiling bunting stretching across upper right hall",
+        "bbox": [
+          0.06,
+          0.68,
+          0.38,
+          0.97
+        ]
+      }
+    ]
   }
 }

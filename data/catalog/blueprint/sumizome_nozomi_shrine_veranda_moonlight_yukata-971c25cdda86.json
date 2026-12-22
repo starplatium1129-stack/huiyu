@@ -1,43 +1,58 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_shrine_veranda_moonlight_yukata",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2647,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-22T03:52:46.154516500+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "sumizome_nozomi_shrine_veranda_moonlight_yukata",
     "characterId": "sumizome_nozomi",
     "outfitId": "white_inner_kimono",
-    "title": "墨染希 · 神社缘侧的月华白襦微露",
+    "title": "神社缘侧 · 月华枯山水的静夜长廊",
     "category": "私密温存",
-    "description": "深夜静谧的神社内院，银白月光洒在光洁的木质缘侧上。希仅着一袭纯白的真丝内襦，领口微松，衬托出精致纤细的锁骨与雪肌。晚风卷落庭院中的几片枫叶，少女侧坐在木廊边，玉指轻拢乌黑的长发，眼波流转间满是神明巫女独有的圣洁与深情诱惑。",
-    "recommendedSize": "832x1216",
-    "location": "tranquil moonlit wooden veranda of traditional shrine overlooking stone garden",
-    "action": "晚风卷落庭院中的几片枫叶，少女侧坐在木廊边，玉指轻拢乌黑的长发",
+    "description": "银白月光洒落的传统神社木质缘侧，她安静侧坐在微凉廊边，玉指轻拢乌黑长发，视线柔和望向庭院枯山水间随晚风飘落的枫叶。",
+    "recommendedSize": "1536x960",
+    "location": "月光洒落的传统神社木质缘侧，俯瞰枯山水庭院",
+    "action": "侧坐在神社木廊边缘，轻拢耳畔长发，望向月影庭院中飘落的枫叶",
     "timeOfDay": "night",
-    "lighting": "crystal silver moonlight casting deep gentle shadows on traditional wooden architecture",
-    "camera": "three quarter view, cowboy shot",
-    "mood": "神圣纯洁",
-    "promptProse": "Seated gracefully along the polished wooden veranda of the silent hillside shrine at midnight, Nozomi wears only a pure white silk under-kimono whose loosely parted collar reveals her bare shoulders and collarbone. Tucking back a stray lock of her light-brown bob as autumn maple leaves drift past the stone garden, she meets the viewer's gaze with serene, tender allure. Crisp silver moonlight pours over the wooden eaves and illuminates the pale silk folds.",
+    "lighting": "清冷银白月华与室内纸窗透出的微弱暖黄灯光",
+    "camera": "略高机位斜侧广角构图，幽雅日式景深",
+    "mood": "清幽沉静、月色如水的神社深夜诗意",
+    "promptProse": "She sits gracefully sideways on a quiet shrine veranda under moonlight, tucking loose hair aside while looking across the stone garden. On the polished timber planks sit a ceramic teacup resting on a dark saucer, a small bamboo lantern emitting soft warm glow, and a neatly folded linen cloth beside a brass incense dish. Several fallen red maple leaves lie scattered across the wood edge, faint silver dew coats the stepping stones below, and aged grain lines catch the soft shadows. Left, shoji doors glow amber; right, raked gravel and mossy boulders sit under pine branches. Cool silver moonlight contrasts tenderly with warm interior paper glow as drifting leaves cross the breeze in a slightly elevated candid wide shot with depth of field.",
     "promptTokens": [
-      "sitting",
-      "veranda",
-      "hand in hair",
-      "serene smile",
-      "looking at viewer",
-      "shrine",
-      "wooden floor",
-      "garden",
-      "maple leaves",
-      "outdoors",
-      "moonlight",
-      "night",
-      "three quarter view",
-      "cowboy shot"
+      "sitting sideways",
+      "touching hair",
+      "looking out",
+      "off-camera gaze",
+      "shrine veranda",
+      "polished wooden planks",
+      "raked stone garden",
+      "ceramic teacup",
+      "dark saucer",
+      "bamboo lantern",
+      "folded linen cloth",
+      "incense dish",
+      "fallen maple leaves",
+      "stepping stones",
+      "morning dew",
+      "shoji paper doors",
+      "mossy boulders",
+      "pine branches",
+      "pale gravel",
+      "night sky",
+      "silver moonlight",
+      "warm amber glow",
+      "cool shadows",
+      "drifting leaves",
+      "tranquil shrine",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seated on the moonlit wooden shrine veranda in a loosely parted white silk under-kimono, Nozomi brushes back her short hair and smiles serenely with bare shoulders exposed. Silver moonlight washes across the quiet timber eaves and drifting maple leaves.",
+    "animaCaption": "She sits sideways on a quiet shrine wooden veranda in moonlight, brushing back dark hair while looking out at the raked stone garden. A ceramic teacup, a small glowing bamboo lantern, and a folded linen cloth beside an incense dish rest on the planks. Fallen maple leaves scatter along the edge, dew gleams on stepping stones, and fine wood grain catches soft light. Warm amber shoji doors glow on the left, while pale gravel and mossy boulders sit under pine branches on the right. Cool moonlight meets muted warm paper glow in a slightly elevated candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -54,6 +69,41 @@
       "collarbone",
       "cleavage"
     ],
-    "nsfwProse": "She wears only a pure white silk under-kimono with wide sleeves and a loosely parted collar slipping low to reveal her bare shoulders and delicate collarbone."
+    "nsfwProse": "She wears only a pure white silk under-kimono with wide sleeves and a loosely parted collar slipping low to reveal her bare shoulders and delicate collarbone.",
+    "mossCharacterBox": [
+      0.14,
+      0.29,
+      0.87,
+      0.69
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm glowing shoji sliding paper doors illuminating the left veranda edge",
+        "bbox": [
+          0.06,
+          0.04,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "bamboo lantern and ceramic teacup beside a folded linen cloth on wooden planks",
+        "bbox": [
+          0.58,
+          0.72,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "mossy boulders surrounded by raked moonlight gravel beneath dark pine boughs",
+        "bbox": [
+          0.16,
+          0.74,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yuzuriha_inori_r18_sofa_night",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 336,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "yuzuriha_inori_r18_sofa_night",
-    "title": "楪祈 · 深夜沙发的音律温存",
+    "title": "楪祈 · 末世深夜沙发的音律微光",
     "category": "成人",
     "characterId": "yuzuriha_inori",
-    "description": "深夜空旷的活动室中，窗外是反抗军据点的宁静夜色与遥远灯火。祈侧卧在深色皮质沙发上，怀里抱着一只柔软的音乐播放器抱枕，暗红色的丝绸晨袍随意挽在腰间，露出修长白皙的双腿与纤巧脚踝。头戴式银色耳机挂在修长颈项上，耳际回荡着低沉的旋律。她微微偏头看向身旁的你，纤长指尖轻轻勾住你的指端，眼神中流淌着纯粹的依赖与共鸣。",
-    "location": "末世东京避难公寓客厅",
-    "action": "侧卧于深色沙发，深红丝袍半裹，颈挂银色耳机，一手轻伸触碰观众，红眸温柔凝望",
+    "description": "深夜的避难公寓安静而微凉，落地窗外是沉寂的远方高楼轮廓，唯有播放器微弱的蓝光与窗外月色映照着客厅。",
+    "location": "静谧的避难公寓客厅沙发",
+    "action": "侧卧在深色布艺沙发上，身侧放着银色耳机与便携播放器，一手轻抚柔软的暗色盖毯，静静望向高窗外的都市夜光",
     "timeOfDay": "夜晚",
-    "lighting": "据点室内昏黄落地灯与窗外幽蓝星光",
-    "camera": "from front, facing viewer, looking at viewer, eye contact, medium shot, horizontal framing",
-    "mood": "无声夜色里的依偎与灵魂共鸣",
+    "lighting": "窗外冷蓝月光与室内播放器微弱荧光交错，在深色沙发上留出柔和轮廓光",
+    "camera": "微俯拍斜角广角构图，凸显空旷客厅与安静的孤独美感",
+    "mood": "空灵、寂静、带着微凉的温柔与旋律感",
     "sceneTags": [
       "sofa",
       "late_night",
@@ -26,35 +26,41 @@
       "facing_viewer",
       "eye_contact"
     ],
-    "promptProse": "Inori reclines across the dark velvet sofa facing the viewer in a draped crimson silk robe parted to reveal her black lace lingerie, delicate collarbone, cleavage, and bare legs; headphones rest around her neck as warm amber lamplight catches her gentle red eyes.",
+    "promptProse": "She reclines sideways across a deep charcoal upholstered sofa, resting one hand gently atop a soft crimson blanket while gazing away toward the tall rain-washed window overlooking the quiet distant skyline. On a low glass coffee table beside her sit a pair of sleek silver headphones resting flat, a compact glowing music player trailing a slender wire, and a clear glass tumbler half full of water. Scattered sheet lyrics folded loosely on the sofa arm, tiny specks of faint reflection on the dark tabletop, and a small potted fern on the shelf add quiet detail. A tall steel window frames dark skyscrapers left, a cabinet of stacked discs rests right, and shadowed walls recede behind. Cool silver-blue city moonlight meets tiny cyan screen glow as light window curtains shift subtly, framed from a slightly elevated oblique wide shot.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking at viewer",
-      "eye contact",
-      "red silk robe",
-      "open robe",
-      "silk sheen",
-      "black lace lingerie underneath",
-      "plunging neckline",
-      "cleavage",
-      "bare shoulders",
-      "delicate collarbone",
-      "bare legs",
       "reclining on sofa",
-      "holding pillow",
-      "silver headphones around neck",
-      "warm floor lamp",
-      "night window",
-      "medium shot",
-      "intimate atmosphere"
+      "looking out window",
+      "looking away",
+      "off-camera gaze",
+      "charcoal upholstered sofa",
+      "soft crimson blanket",
+      "glass coffee table",
+      "silver headphones",
+      "compact music player",
+      "water glass",
+      "folded lyric sheets",
+      "potted fern",
+      "steel-mullioned window",
+      "dark skyscrapers",
+      "wispy clouds",
+      "wooden cabinet",
+      "stacked compact discs",
+      "light curtains",
+      "silver-blue moonlight",
+      "cyan screen glow",
+      "soft rim light",
+      "quiet refuge apartment",
+      "slightly elevated wide shot",
+      "oblique angle",
+      "depth of field",
+      "ethereal solitude"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -63,9 +69,44 @@
     "adultArtistHint": "@rella",
     "outfitId": "red_robe_black_lace",
     "sampleRating": "R15",
-    "animaCaption": "Reclining on the sofa facing the viewer, her open crimson silk robe reveals her black lace lingerie, collarbone, and cleavage under the floor lamp.",
+    "animaCaption": "She reclines sideways on a charcoal upholstered sofa, resting a hand on a soft crimson blanket while looking away out the tall window. A glass coffee table holds sleek silver headphones, a glowing compact music player, and a half-filled water glass. Folded lyric sheets on the armrest and a small potted fern add quiet lived-in detail. Dark skyscrapers fill the left window, a cabinet of stacked discs sits right, and shadowed walls recede into the background. Cool moonlight contrasts with tiny cyan screen glow as curtains sway slightly in an elevated wide shot.",
     "coverageTags": [
       "iconic"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.25,
+      0.85,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass coffee table with silver headphones and player",
+        "bbox": [
+          0.56,
+          0.44,
+          0.86,
+          0.78
+        ]
+      },
+      {
+        "caption": "tall window showing silent night skyline",
+        "bbox": [
+          0.06,
+          0.02,
+          0.64,
+          0.26
+        ]
+      },
+      {
+        "caption": "wooden cabinet with stacked compact discs",
+        "bbox": [
+          0.42,
+          0.74,
+          0.8,
+          0.96
+        ]
+      }
     ]
   }
 }

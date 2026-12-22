@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "vivy_sfw_b9_01",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1695,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "vivy_sfw_b9_01",
     "title": "Vivy · 无人小舞台的每日首唱",
     "category": "日常生活",
     "characterId": "vivy",
     "outfitId": "sfw_stage",
-    "description": "游乐园角落的小舞台，观众席空空荡荡，她依然端正地站到定点、微笑、开唱；晨光落在白靴上——「用歌声让大家幸福」从不要求观众数量。",
-    "location": "游乐园清晨小舞台",
-    "action": "游乐园角落的小舞台，观众席空空荡荡，她依然端正地站到定点、微笑、开唱",
+    "description": "清晨游乐园角落的露天小舞台尚未开园，她轻坐在木质台沿，手握麦克风低头调试气息，独自迎接第一缕晨光。",
+    "location": "游乐园清晨空旷的露天小舞台",
+    "action": "端坐在小舞台木质边缘，双手轻握复古立麦底座，侧头望向空无一人的木椅区与远处晨雾中的摩天轮",
     "timeOfDay": "清晨",
-    "lighting": "morning_light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "清晨斜射的淡金日光穿过彩旗与树梢，在舞台木板上拉出修长柔光与浅蓝阴影",
+    "camera": "斜侧低机位广角，从前排空椅缝隙间自然取景，景深舒展",
+    "mood": "清澈、坚守、带着微凉晨意的宁静仪式感",
     "sceneTags": [
       "amusement_park",
       "small_stage",
@@ -30,25 +30,39 @@
       "morning_light",
       "medium_shot"
     ],
-    "promptProse": "Vivy stands at her mark and sings toward the empty amusement-park seats. Morning light reaches the small stage and her dress edge.",
+    "promptProse": "She perches on the edge of a small wooden park stage, resting both hands around the base of a vintage microphone and looking to the side across empty chairs toward morning trees. In the foreground sit the brushed steel microphone cable coiled on the steps, a small wooden stool, and a scuffed stage monitor angled sinward. Realistic details include faint dew beads along the floorboard seams, a taped setlist corner peeling at the edge, and two stray fallen leaves caught beneath the front bench. To the left, pastel bunting poles rise beside a locked ticket booth; to the right, low trimmed hedges border a brick walkway; behind, a quiet Ferris wheel dissolves into pale morning haze. Soft golden sunrise beams cut through cool blue shadows as faint breeze flutters the overhead pennants, framed in a low-angle candid wide shot with natural depth of field.",
     "promptTokens": [
-      "standing",
-      "singing",
-      "gentle smile",
-      "stage",
-      "empty seats",
-      "amusement park",
-      "outdoors",
-      "morning",
-      "morning light",
-      "soft sunlight",
-      "warm lighting",
-      "medium shot",
-      "eye level",
-      "depth of field"
+      "perching on stage edge",
+      "looking to the side",
+      "hands on microphone",
+      "vintage microphone",
+      "small wooden stage",
+      "empty folding chairs",
+      "coiled steel cable",
+      "stage monitor",
+      "wooden stool",
+      "morning dew beads",
+      "taped paper setlist",
+      "fallen leaves",
+      "pastel bunting flags",
+      "closed ticket booth",
+      "trimmed hedges",
+      "brick walkway",
+      "distant ferris wheel",
+      "pale morning haze",
+      "golden sunrise light",
+      "cool blue shadows",
+      "weathered floorboards",
+      "breeze fluttering pennants",
+      "low-angle wide shot",
+      "candid framing",
+      "shallow depth of field",
+      "morning solitude",
+      "natural park scenery",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,6 +71,41 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "Standing upright at her mark on the small park stage, she sings serenely toward rows of empty morning seats with a gentle smile. Clear early sunlight washes across the quiet planks and catches the trim of her dress."
+    "animaCaption": "She perches on the wooden edge of an empty park stage, hands resting on a microphone while looking sideways across the vacant chairs. A coiled steel cable, a low stage monitor, and a wooden stool rest in the foreground. Dew beads mark the timber seams beside a taped paper setlist and fallen leaves. Pastel bunting and a closed booth sit left, hedges line the brick path right, and a misty Ferris wheel rises behind. Warm sunrise meets cool blue shade as pennants flutter lightly in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "vintage microphone on base",
+        "bbox": [
+          0.22,
+          0.44,
+          0.78,
+          0.56
+        ]
+      },
+      {
+        "caption": "scuffed wooden stage monitor",
+        "bbox": [
+          0.68,
+          0.14,
+          0.88,
+          0.34
+        ]
+      },
+      {
+        "caption": "empty folding park chairs",
+        "bbox": [
+          0.64,
+          0.64,
+          0.9,
+          0.92
+        ]
+      }
+    ]
   }
 }

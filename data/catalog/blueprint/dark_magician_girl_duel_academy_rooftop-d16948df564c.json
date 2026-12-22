@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_duel_academy_rooftop",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19106,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "dark_magician_girl_duel_academy_rooftop",
     "characterId": "dark_magician_girl",
-    "title": "黑魔导女孩 · 决斗学院天台的夕阳抽卡邀约",
+    "title": "黑魔导女孩 · 天台夕阳抽卡",
     "category": "校园日常",
-    "action": "倚在临海教学楼天台栏杆前，指尖夹起一张泛着微光的决斗卡片微笑发问",
+    "action": "斜倚海风吹拂的天台金属栏杆，两指轻举微光决斗卡片，侧眸望向海平面落日",
     "location": "俯瞰碧海悬崖的决斗学院红色宿舍天台",
     "timeOfDay": "黄昏",
-    "lighting": "炽热橘粉晚霞与海面碎金逆光洒满发梢与红白制服，长空云霞层次瑰丽",
-    "camera": "cowboy shot, slight low angle, looking at viewer",
-    "mood": "明快热血、带着青春校园海风气息的灿烂邀请",
+    "lighting": "金色夕阳逆光勾勒发丝与卡片微光，海面反射暖橘碎波",
+    "camera": "略高三四分广角构图，借栏杆对角线纳入蔚蓝海崖",
+    "mood": "明快、元气、怀旧黄昏",
     "adult": false,
     "sampleRating": "All",
     "kreaStyleHint": "shinkai_style",
     "animaStyleHint": "shinkai_style",
-    "description": "放学后的海风吹过决斗学院临海天台，远方海面与巨大积云被落日染成绚丽的琥珀与绯红。换上欧西里斯红制服的她没有戴那顶显眼的尖帽，亮金长发被海风拂得飞扬轻快。她背靠铁栏杆、双指灵巧地夹起一张闪着微光的盖牌递向你，笑意比晚霞还要耀眼——「放学后的加赛，敢不敢赌上今晚的食堂炒面面包？」",
+    "description": "黄昏余晖洒满俯瞰碧海悬崖的学院天台，黑魔导女孩斜倚在红色栏杆边，指尖轻拈一张微光决斗卡片，侧眸笑望远方海浪。",
     "outfitId": "duel_academy_uniform",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -36,28 +36,81 @@
       "youthful"
     ],
     "promptTokens": [
-      "cowboy shot",
-      "slight low angle",
-      "leaning against rooftop railing",
-      "holding glowing duel card between fingers",
-      "bright confident smile",
-      "looking at viewer",
-      "windswept blonde hair",
-      "towering sunset clouds",
-      "shimmering ocean horizon below",
-      "golden hour backlighting",
-      "lens flare",
-      "warm twilight breeze"
+      "1girl",
+      "solo",
+      "leaning on railing",
+      "looking out",
+      "holding card",
+      "glowing card",
+      "rooftop",
+      "red metal railing",
+      "seaside cliff",
+      "deck case",
+      "spare cards",
+      "canned drink",
+      "concrete bench",
+      "flaking paint",
+      "loose flyer",
+      "stairwell door",
+      "water tank",
+      "emerald cliffs",
+      "amber waves",
+      "ocean sunset",
+      "golden hour",
+      "warm sunlight",
+      "cool blue shadows",
+      "gentle breeze",
+      "nostalgic mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "anime fantasy"
     ],
     "negativeTokens": [
       "wizard hat",
       "witch hat",
       "magic staff"
     ],
-    "promptProse": "Standing by the breezy seaside rooftop railing of Duel Academy at golden hour, Dark Magician Girl holds up a faintly glowing duel card between two fingers with a radiant, teasing smile. Dramatic amber-and-magenta sunset clouds tower over the shimmering ocean far below as backlit wind sweeps her long blonde hair across her crimson blazer.",
-    "animaCaption": "Leaning against a seaside school rooftop railing at sunset, she holds a glowing card between two fingers and smiles brightly at the viewer as golden wind sweeps her blonde hair against towering twilight clouds.",
+    "promptProse": "Dark Magician Girl leans sideways against the breezy crimson steel railing of the seaside school rooftop, holding a faintly glowing duel card between two fingers while looking out toward the glittering ocean sunset. A small deck case, a scattered fan of spare cards, and a cold canned drink sit neatly on a concrete bench ledge near her feet. Flaking red paint scuffs the iron rail joints, fine sea salt crusts the corner of the roof drain, and a loose school flyer flutters under the edge of the deck box. The sunlit cream stairwell door and painted water tank anchor the rooftop to the left, while steep emerald cliffs plunge toward amber waves on the right. Warm golden-hour glare contrasts with cool blue sea shadows as faint wind curls stray hair and card dust in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "Dark Magician Girl leans against the red rooftop railing, holding up a glowing duel card while looking out at the ocean sunset. A deck case, spare cards, and a canned drink sit on a concrete bench near her feet. Flaking rail paint, salt crust by the drain, and a loose flyer clutter the ledge. A stairwell door and water tank sit to the left, while emerald cliffs drop into amber waves on the right. Golden-hour glare meets cool blue shadows in a slightly elevated three-quarter wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "small deck case and scattered cards on concrete bench",
+        "bbox": [
+          0.64,
+          0.66,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "faintly glowing duel card held near rooftop rail",
+        "bbox": [
+          0.28,
+          0.56,
+          0.44,
+          0.7
+        ]
+      },
+      {
+        "caption": "painted rooftop water tank beside sunlit stairwell door",
+        "bbox": [
+          0.12,
+          0.04,
+          0.58,
+          0.28
+        ]
+      }
+    ]
   }
 }

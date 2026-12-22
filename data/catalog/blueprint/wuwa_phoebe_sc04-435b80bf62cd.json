@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phoebe_sc04",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3304,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "坐于木桌前手握鹅毛笔抄写手稿，抬头微笑",
+    "action": "坐于木桌前手握鹅毛笔专注抄写彩绘古籍手稿，低头微笑",
     "adult": false,
-    "animaCaption": "Seated at a cluttered library desk piled with old tomes, she pauses with a quill pen over an open manuscript and looks up through round glasses with a warm smile.",
-    "camera": "中景，平视，书堆与墨水瓶前景",
+    "animaCaption": "She sits gracefully at a heavy wooden desk guiding a pale feather quill, looking downward with a soft smile at an open illuminated manuscript. A gilded parchment codex, a glass inkwell, and a brass magnifying glass sit nearby on the table. Small pigment jars, curled vellum strips, and a folded linen cloth rest casually along the edge. Arched leaded windows brighten the left wall, while towering shelves of ancient scrolls fill the right background. Soft morning light balances rich walnut shadows as dust drifts lazily in a slightly elevated candid wide shot.",
+    "camera": "略高角度四分之三侧拍，古卷书架虚化",
     "category": "索拉里斯日常",
     "characterId": "phoebe_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "阳光洒落的修会古籍资料室内，书架高耸，菲比戴着圆框眼镜穿着米白针织披肩长裙，伏案用鹅毛笔认真抄录羊皮卷手稿。",
+    "description": "阳光柔和的古籍修复室内，她坐在厚重木桌前轻握鹅毛笔专注抄写彩绘手稿，低头时嘴角带着温柔笑意。",
     "id": "wuwa_phoebe_sc04",
-    "lighting": "高窗斜射的柔和日光与台灯暖光",
-    "location": "隐海修会古籍修复室",
+    "lighting": "高侧彩绘窗洒入温润上午日光，在羊皮纸金箔与木纹上形成静谧光影",
+    "location": "古籍修复室",
     "mature": false,
-    "mood": "专注恬静",
+    "mood": "虔诚、宁静、古典",
     "negativeTokens": [
       "laptop",
       "computer"
@@ -29,28 +29,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "archivist_cardigan_ensemble",
-    "promptProse": "Surrounded by towering bookshelves in the Order's scriptorium, Phoebe wears round reading glasses and an oatmeal knit cardigan, pausing with a feather quill over an illuminated manuscript.",
+    "promptProse": "She sits poised at a sturdy timber drafting table holding a pale feather quill delicately between her fingers, looking down with a gentle smile while copying an illuminated manuscript. An open gilded parchment codex, a cut-glass inkwell, and a brass magnifying lens rest neatly spaced across the broad wooden desk. Tiny pots of mineral pigment, curled vellum scraps, and a folded linen cloth clutter the corner beside her elbow casually. Tall arched leaded windows brighten the left wall with diffused daylight, while towering mahogany shelves packed with rolled manuscripts fill the right background. Warm honeyed morning rays balance deep walnut shadows as soft dust floats calmly across the desk in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "long hair",
-      "glasses",
-      "beige cardigan",
-      "white blouse",
-      "navy skirt",
-      "long skirt",
-      "sitting",
-      "wooden desk",
-      "holding quill pen",
-      "open manuscript",
-      "stacked books",
+      "sitting at wooden desk",
+      "holding feather quill",
+      "looking down",
       "gentle smile",
-      "looking at viewer",
-      "library",
-      "bookshelves",
-      "morning",
-      "window light",
-      "medium shot"
+      "off-camera gaze",
+      "ancient scriptorium",
+      "illuminated manuscript",
+      "gilded parchment",
+      "glass inkwell",
+      "brass magnifying lens",
+      "mineral pigment jars",
+      "vellum scraps",
+      "folded linen cloth",
+      "timber drafting table",
+      "arched leaded window",
+      "mahogany bookshelves",
+      "rolled scrolls",
+      "diffused daylight",
+      "honeyed morning rays",
+      "walnut shadows",
+      "floating dust motes",
+      "classical craft",
+      "serene focus",
+      "warm wood grain",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "soft window light",
+      "historic interior"
     ],
-    "recommendedSize": "1344x768",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",
@@ -65,6 +77,41 @@
       "medium shot"
     ],
     "timeOfDay": "上午",
-    "title": "菲比 · 修会古籍修复室鹅毛笔抄录手稿"
+    "title": "菲比 · 古籍修复室的鹅毛笔抄录",
+    "mossCharacterBox": [
+      0.17,
+      0.29,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched leaded window streaming diffused morning light",
+        "bbox": [
+          0.05,
+          0.02,
+          0.68,
+          0.26
+        ]
+      },
+      {
+        "caption": "mahogany bookshelf packed with rolled parchment manuscripts",
+        "bbox": [
+          0.06,
+          0.7,
+          0.82,
+          0.97
+        ]
+      },
+      {
+        "caption": "pigment jars and brass magnifying glass on foreground corner",
+        "bbox": [
+          0.68,
+          0.04,
+          0.94,
+          0.27
+        ]
+      }
+    ]
   }
 }

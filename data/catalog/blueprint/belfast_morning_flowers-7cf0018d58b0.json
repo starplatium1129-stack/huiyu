@@ -1,47 +1,96 @@
 {
   "kind": "blueprint",
   "id": "belfast_morning_flowers",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2069,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "belfast_morning_flowers",
     "title": "贝尔法斯特 · 花瓶里的海风",
     "category": "皇家日常",
     "outfitId": "royal_maid",
-    "description": "早晨的海风吹动窗帘，贝尔法斯特扶住窗边的花瓶，将一枝偏斜的白花重新摆正。",
-    "location": "港区走廊窗边",
-    "action": "扶住花瓶整理花枝",
+    "description": "清晨的港区走廊窗台泛着微光，她俯身坐在窗边矮凳上轻轻调整玻璃花瓶里的花枝，目光落在初绽的白花上。",
+    "location": "明亮通风的港区木窗走廊",
+    "action": "坐在窗边木凳上微微倾身，双手轻扶玻璃花瓶整理花枝，视线低垂落在花瓣",
     "timeOfDay": "清晨",
-    "lighting": "临海窗户的晨光",
-    "camera": "from side, medium shot",
-    "mood": "细致",
-    "promptProse": "Along the bright seaside corridor in the morning, Belfast stands beside an open casement window in her crisp black-and-white royal maid dress. She steadies a slender ceramic vase on the sunlit windowsill with one hand and gently straightens a tilted white flower stem with the other as sea air lifts the sheer white curtain beside her. Clear morning light streams across the petals, her crisp white apron, and the polished wooden sill.",
+    "lighting": "海风掀动薄纱帘，清亮晨光穿透玻璃花瓶在墙面投下粼粼水影",
+    "camera": "略高的侧面四分之三广角构图，突出窗台花器与走廊纵深",
+    "mood": "清新、细致、晨间愉悦",
+    "promptProse": "She sits neatly on a low wooden stool beside a deep sunlit corridor window, gently adjusting slender white flower stems inside a tall clear glass vase while looking down at the petals. A linen table runner, small brass pruning shears, and scattered pale leaves rest across the wide windowsill. Nearby sit a ceramic watering pitcher, a folded cloth, and droplets of fresh water sparkling on painted wood. Breeze-billowed sheer curtains frame the left window opening, pale wainscoting stretches down the right corridor, and a bright blue strip of morning sea glints beyond the sill. Crisp sunlight refracts shimmering caustics through the glass vase as soft petals sway lightly, framed as a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "standing",
-      "flower arrangement",
-      "white flower",
-      "vase",
-      "windowsill",
-      "window",
-      "curtains",
-      "wind",
-      "hallway",
-      "sunlight",
-      "morning",
+      "sitting on stool",
+      "arranging flowers",
       "looking down",
-      "from side",
-      "medium shot"
+      "corridor window",
+      "glass vase",
+      "white flowers",
+      "windowsill",
+      "linen runner",
+      "brass pruning shears",
+      "trimmed leaves",
+      "ceramic pitcher",
+      "folded cloth",
+      "water droplets",
+      "sheer curtain",
+      "wooden wainscoting",
+      "morning sea",
+      "glass caustics",
+      "crisp sunlight",
+      "soft breeze",
+      "fresh atmosphere",
+      "painted wood",
+      "airy interior",
+      "quiet morning",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Standing beside the open corridor window in her maid uniform, Belfast steadies the ceramic vase on the sill with one hand and adjusts a tilted white bloom with the other. Morning sunlight and a gentle sea breeze lift the sheer curtain behind her.",
+    "animaCaption": "She sits neatly on a low wooden stool by a sunlit corridor window, looking down while arranging white flowers in a clear glass vase. A linen runner, brass shears, and trimmed green leaves occupy the wide windowsill. Nearby rest a ceramic watering pitcher, folded cloth, and beaded fresh water droplets. Breeze-billowed sheer curtains frame the left, pale wooden wainscoting leads down the right, and morning sea glints outside. Crisp sunlight casts bright glass caustics as soft petals sway gently, in a slightly elevated candid wide shot.",
     "characterId": "belfast_azur",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall clear glass vase filled with freshly cut white flowers",
+        "bbox": [
+          0.24,
+          0.14,
+          0.66,
+          0.34
+        ]
+      },
+      {
+        "caption": "ceramic watering pitcher resting beside small brass pruning shears",
+        "bbox": [
+          0.58,
+          0.68,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "sunlit breeze-blown sheer curtain along tall window frame",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.18
+        ]
+      }
+    ]
   }
 }

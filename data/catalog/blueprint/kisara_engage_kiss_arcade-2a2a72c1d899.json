@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "kisara_engage_kiss_arcade",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 512,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "kisara_engage_kiss_arcade",
     "title": "木更 · 游戏厅",
     "category": "现代日常",
     "characterId": "kisara_engage_kiss",
-    "description": "五光十色的游戏机厅内音乐震耳欲聋，木更站在音乐节奏游戏机前，双手化作残影精准敲击着每一个音符键位。完成全连击后她兴奋地跳下来抱住你的手臂——「全连破纪录了！修看到了吗！待会儿抓娃娃机里的那个限定玩偶，也一定要帮我抓到哦！」",
-    "location": "街机厅",
-    "action": "专注地玩音游",
+    "description": "午后的霓虹街机厅动感十足，她坐在音游机台前的矮圆凳上微微前倾，双手飞快敲击发光按键，目光全神贯注锁在跃动的屏幕。",
+    "location": "灯影迷离的现代街机厅音游区",
+    "action": "坐在音游机台前的圆凳上身体前倾，双手迅速敲击发光按键，目光专注紧锁跳动谱面",
     "timeOfDay": "午后",
-    "lighting": "霓虹屏幕光",
-    "camera": "medium shot",
-    "mood": "活力专注",
+    "lighting": "五彩屏幕荧光与顶置霓虹灯管交织，在光滑地板与亚克力面板上映出流动紫粉高光",
+    "camera": "略微侧后的斜向广角抓拍，将跃动的机台光效与深邃过道尽收画面",
+    "mood": "活力专注、霓虹迷离、现代都会",
     "sceneTags": [
       "arcade",
       "rhythm_game",
@@ -25,29 +25,76 @@
       "afternoon",
       "indoor"
     ],
-    "promptProse": "She presses the rhythm-game buttons with both hands, eyes fixed on the glowing note lanes and a competitive smile on her face.",
+    "promptProse": "She sits forward on a round padded stool before a glowing rhythm arcade cabinet, looking intently down at the flashing button deck and bright playfield screen. Foreground details feature glowing translucent touch keys, a small plastic coin cup, and a rubberized anti-fatigue mat under her feet. Everyday arcade clutter includes stacked game cards, a half-finished canned drink in a holder, and tangled headphone cords draped beside the screen. Rows of brightly blinking claw machines recede down the left aisle while shadowed glass doors reveal sunlit street traffic in the right background. Vibrant magenta and cyan cabinet glow cuts through dim ambient haze as button lights flicker rapidly, captured in a candid three-quarter wide shot.",
     "promptTokens": [
-      "medium shot",
-      "eye level",
+      "sitting on stool",
+      "looking down",
+      "modern arcade",
+      "rhythm game cabinet",
+      "glowing buttons",
+      "coin cup",
+      "game cards",
+      "canned drink",
+      "headphone cord",
+      "acrylic panel",
+      "claw machines",
+      "neon lighting",
+      "magenta cyan glow",
+      "dim interior",
+      "distant daylight",
+      "anti-fatigue mat",
+      "reflective floor",
+      "dynamic flicker",
+      "energetic mood",
+      "focused play",
+      "candid wide shot",
       "three-quarter view",
-      "standing",
-      "playing arcade game",
-      "rhythm game",
-      "both hands",
-      "focused expression",
-      "competitive smile",
-      "arcade",
-      "arcade cabinets",
-      "screen glow",
-      "ambient lighting",
-      "depth of field"
+      "depth of field",
+      "neon bokeh",
+      "modern urban",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "casual",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "At the rhythm game cabinet, she taps the lit keys rapidly with both hands and tracks the note lanes with a competitive smile. Colorful screen glow lights her focused face inside the lively arcade."
+    "animaCaption": "She sits on a stool before a glowing rhythm arcade machine, looking intently at the flashing button panel and screen. A coin cup and translucent keys fill the foreground. Game cards, a canned drink, and headphone cords clutter the cabinet ledge. Glowing claw machines line the left while daylight glimmers past distant doors on the right. Vibrant magenta and cyan neon cabinet light pierces dim ambient hall haze as button lamps flicker rapidly, framed in a candid three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing rhythm arcade cabinet screen",
+        "bbox": [
+          0.12,
+          0.56,
+          0.62,
+          0.92
+        ]
+      },
+      {
+        "caption": "flashing button deck and coin cup",
+        "bbox": [
+          0.58,
+          0.5,
+          0.8,
+          0.84
+        ]
+      },
+      {
+        "caption": "rows of glowing claw machines in aisle",
+        "bbox": [
+          0.18,
+          0.04,
+          0.72,
+          0.3
+        ]
+      }
+    ]
   }
 }

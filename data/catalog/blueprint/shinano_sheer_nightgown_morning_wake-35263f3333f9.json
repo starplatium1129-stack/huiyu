@@ -1,49 +1,55 @@
 {
   "kind": "blueprint",
   "id": "shinano_sheer_nightgown_morning_wake",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2710,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "shinano_sheer_nightgown_morning_wake",
     "characterId": "shinano",
     "outfitId": "hazy_moon_sheer_nightgown",
-    "title": "信浓 · 晨曦罗帐的半透丝袍初醒",
+    "title": "信浓 · 晨曦罗帐间的初醒柔光",
     "category": "私密温存",
-    "description": "清晨的薄曦透过天青色轻纱床幔洒入。信浓侧躺在松软的丝绸床铺上，半透的天青薄纱睡裙微松，勾勒出曼妙起伏的优美身形。白玉般的香肩与纤细锁骨在晨光下泛着莹润微光，九尾如天鹅绒毯般轻柔盖在腰际。她微微舒展玉臂，金眸在薄光中逐渐清晰，带着初醒时毫无防备的动人依赖。",
-    "action": "侧躺在松软的丝绸床铺上，半透的天青薄纱睡裙微松",
-    "recommendedSize": "832x1216",
-    "location": "luxurious traditional bed with sheer flowing silk curtains at dawn",
+    "description": "黎明初绽的温柔寝殿内，她轻侧卧在松软云纹软榻上，蓬松洁白的狐尾微微舒展，偏头安静望着薄纱帘外渐染玫瑰金色的破晓天光。",
+    "action": "安静侧卧在松软的软榻床铺间，一手轻搭身旁蓬松的软枕边缘，偏头望向飘动薄纱外的破晓晨光",
+    "recommendedSize": "1536x960",
+    "location": "薄纱丝帘飘拂、晨曦初照的宏大古典软榻寝室",
     "timeOfDay": "morning",
-    "lighting": "pure crystalline morning sunbeams piercing through lavender silk canopies",
-    "camera": "medium shot, slightly high-angle three-quarter bedside view through sheer canopy curtains",
-    "mood": "温存与柔媚",
-    "promptProse": "Seen from an airy slightly high three-quarter bedside perspective framed by sheer canopy drapes, Shinano stirs awake in her translucent cyan nightgown as morning sunbeams gild her bare shoulders, subtle blush, and nine curled white fox tails across the silk bedding.",
+    "lighting": "淡粉与浅金交织的清晨曦光穿透层叠薄纱，在床榻与白尾之间渲染出通透温暖的羽化光晕",
+    "camera": "略高角度的四分之三斜侧广角构图，借由前景飘动薄纱打造轻盈柔美的梦醒质感",
+    "mood": "柔和、朦胧、如诗如画的破晓初醒时分",
+    "promptProse": "She reclines softly on her side across a wide plush bed veiled by flowing dawn-lit curtains, resting one hand lightly against a feather-stuffed pillow while looking away toward the pale rosy light filtering outside. On the low carved bedside shelf sit a shallow water basin, a folded linen cloth draped smoothly, and a bronze dish holding a faint smoldering stick of morning incense. Soft white fox tails curl over a folded blanket beside a blue plum vase. To the left, sheer billowing silk drapes frame a wide wooden veranda opening toward misty hills, while ornate shadowed screens line the tranquil right background wall. Soft rose-gold dawn light softens pale lavender shadows as translucent curtains sway gently in the morning breeze, captured in a slightly elevated three-quarter candid wide shot with airy depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "fox ears",
-      "multiple tails",
-      "nine tails",
-      "nightgown",
-      "sheer clothing",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "lying on bed",
-      "canopy bed",
-      "morning light",
-      "sunbeam",
-      "blush",
-      "serene",
-      "looking at viewer",
-      "slightly high angle",
+      "reclining on side",
+      "looking away",
+      "off-camera gaze",
+      "hand on soft pillow",
+      "plush white fox tails",
+      "soft folded blanket",
+      "wide traditional bed",
+      "billowing sheer curtains",
+      "carved bedside shelf",
+      "shallow water basin",
+      "folded linen cloth",
+      "bronze incense dish",
+      "blue porcelain vase",
+      "single plum blossom sprig",
+      "misty dawn hills",
+      "open wooden veranda",
+      "dark ornate screens",
+      "rose-gold morning light",
+      "pale lavender shadows",
+      "floating sunlit dust",
+      "gentle morning breeze",
+      "slightly elevated angle",
       "three-quarter view",
-      "medium shot"
+      "candid wide shot",
+      "depth of field",
+      "ethereal waking mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Viewed from a soft slightly high three-quarter angle beside the curtained canopy bed in bright morning sunbeams, Shinano turns languidly awake in her translucent cyan nightgown revealing bare shoulders and gentle cleavage. Her nine white fox tails curve lazily across the sheets as she gazes up with serene morning warmth.",
+    "animaCaption": "She lies softly on her side across a plush bed beneath flowing curtains, hand resting on a pillow while looking toward rosy dawn light. A carved bedside shelf holds a shallow basin, folded linen cloth, and incense dish. Fluffy white tails rest across a soft blanket beside a tiny blue porcelain vase with a plum sprig. Billowing sheer drapes reveal misty hills from the left veranda, while dark ornate screens frame the right background. Rose-gold morning light softens pale lavender shadows as fabric sways gently, framed in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -59,6 +65,41 @@
       "sunbeam",
       "high_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.12,
+      0.24,
+      0.87,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "blue porcelain vase with plum sprig and basin on shelf",
+        "bbox": [
+          0.54,
+          0.72,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "billowing sheer silk drape catching rose-gold dawn light",
+        "bbox": [
+          0.04,
+          0.02,
+          0.84,
+          0.23
+        ]
+      },
+      {
+        "caption": "folded soft blanket along the lower edge of the bed",
+        "bbox": [
+          0.7,
+          0.14,
+          0.92,
+          0.36
+        ]
+      }
     ]
   }
 }

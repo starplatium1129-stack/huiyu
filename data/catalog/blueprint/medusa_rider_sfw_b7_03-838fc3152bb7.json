@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "medusa_rider_sfw_b7_03",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 279,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:28:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "medusa_rider_sfw_b7_03",
-    "title": "美杜莎 Rider · 厨房里的围裙反差",
+    "title": "美杜莎 · 晨光厨房的利落刀工",
     "category": "日常生活",
     "characterId": "medusa_rider",
     "outfitId": "sfw_kitchen",
-    "description": "卫宫家厨房，她系着围裙切菜，刀工意外地利落；为樱准备的便当摆得整整齐齐，摘了眼镜揉眼睛的一瞬间露出毫无防备的素颜。",
-    "location": "卫宫家厨房料理台",
-    "action": "卫宫家厨房，她系着围裙切菜，刀工意外地利落",
+    "description": "清晨的日式家宅厨房清爽明亮，薄雾晨光透过窗格映亮原木料理台，她轻倚在台沿低头专注切菜，切片薄厚匀称，神情从容沉稳。",
+    "location": "清晨洒满微光的日式家宅厨房料理台",
+    "action": "微微俯身轻靠在料理台边缘，双手稳握厨刀与食材利落切配，目光专注低垂落向砧板刀刃",
     "timeOfDay": "清晨",
-    "lighting": "morning_light",
-    "camera": "warm three-quarter medium shot across sunlit traditional kitchen counter at dawn",
-    "mood": "自然日常",
+    "lighting": "清爽晨光穿过窗纱斜照不锈钢水槽与原木砧板，折射柔和明亮的高光",
+    "camera": "略高角度的四分之三侧面广角，完整展现厨房烟火气与整齐器皿，宽画幅",
+    "mood": "清爽、可靠、带点意外反差感的生活暖意",
     "sceneTags": [
       "kitchen",
       "vegetables",
@@ -30,29 +30,40 @@
       "morning_light",
       "medium_shot"
     ],
-    "promptProse": "Framed in a warm three-quarter medium shot beside the wooden counter of the Emiya kitchen in early morning, Medusa stands with her long hair neatly tied back and glasses set beside a tidy bento box, slicing fresh vegetables cleanly on the chopping board with calm precision. Soft morning window light illuminates her hands, knife, and counter.",
+    "promptProse": "She leans softly against the pale wooden kitchen counter, guiding a polished chef knife cleanly through fresh green scallions while looking down with composed precision. A thick cypress cutting board sits beside a ceramic prep bowl and a glass measuring cup holding clear broth. Scattered chopped ends, a damp kitchen cloth, and a small wooden salt dish rest neatly beside the stove edge. On the left, sunlit frosted window panes brighten a stainless steel sink and neatly stacked tea bowls; on the right, a gas stovetop supports a warm cast-iron pot beneath hanging ladles and ceramic tiles. Crisp morning daylight glints along the moving blade as faint steam rises in the background in a slightly elevated three-quarter candid wide shot with crisp depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "traditional japanese kitchen",
-      "wooden counter",
-      "standing",
-      "tied hair",
-      "cutting vegetables",
-      "kitchen knife",
-      "chopping board",
-      "bento box nearby",
-      "glasses resting on counter",
+      "leaning against counter",
+      "slicing vegetables",
       "looking down",
-      "calm focused expression",
-      "early morning",
-      "soft morning window light",
-      "medium shot",
+      "wooden kitchen counter",
+      "chef knife",
+      "cypress cutting board",
+      "green scallions",
+      "ceramic prep bowl",
+      "glass measuring cup",
+      "damp cloth",
+      "wooden salt dish",
+      "frosted window",
+      "stainless steel sink",
+      "tea bowls",
+      "gas stovetop",
+      "cast-iron pot",
+      "hanging ladles",
+      "ceramic backsplash",
+      "morning daylight",
+      "blade glint",
+      "rising steam",
+      "soft shadows",
+      "home kitchen",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "clean framing",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -60,6 +71,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In a three-quarter medium shot in a sunlit morning kitchen, she stands with tied hair cleanly slicing vegetables on a chopping board beside a bento box and removed glasses in soft morning light."
+    "animaCaption": "She leans against the wooden kitchen counter, slicing fresh scallions with steady precision while looking down at the board. A cypress cutting board, ceramic prep bowl, and glass cup fill the workspace. Chopped stems, a damp cloth, and a wooden salt dish sit near the stove edge. Frosted windows brighten a steel sink on the left, while a cast-iron pot steams beside tiled walls on the right. Morning light glints on the blade in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "mossCharacterBox": [
+      0.14,
+      0.35,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "cypress cutting board with sliced scallions and knife",
+        "bbox": [
+          0.6,
+          0.16,
+          0.84,
+          0.38
+        ]
+      },
+      {
+        "caption": "stainless steel sink beneath frosted morning window",
+        "bbox": [
+          0.16,
+          0.04,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "steaming cast-iron pot on gas stovetop",
+        "bbox": [
+          0.46,
+          0.7,
+          0.78,
+          0.92
+        ]
+      }
+    ]
   }
 }

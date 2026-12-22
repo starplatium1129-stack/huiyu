@@ -1,51 +1,97 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_riverside_parka_sunset_breeze",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2642,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "saten_ruiko_riverside_parka_sunset_breeze",
     "characterId": "saten_ruiko",
     "outfitId": "riverside_parka",
     "title": "佐天泪子 · 河堤斜阳下的微风单车",
     "category": "私享时刻",
-    "description": "放学后微风轻拂的学园都市河堤斜坡，金黄落日将水面映得波光粼粼。泪子单腿支着自行车踏板，拉开运动风衣拉链，内衬贴身背心显露出匀称健美的身材与光洁锁骨。微风扬起她的长发，少女向你递来一罐微凉的运动饮料，笑容飒爽而带着几分羞赧。",
-    "recommendedSize": "832x1216",
-    "location": "grassy riverbank slope with asphalt cycling path during golden hour",
-    "action": "微风扬起她的长发，少女向你递来一罐微凉的运动饮料，笑容飒爽而带着几分羞赧",
+    "description": "黄金夕阳洒满青草河堤与骑行绿道，微风吹动河面芦苇。她坐在草坡单车边沿，手握冰凉运动饮料罐侧望夕阳河面。",
+    "recommendedSize": "1536x960",
+    "location": "夕阳金光洒落的青草河堤与骑行道旁",
+    "action": "坐在河堤草坡旁单车边沿，手握冰凉运动饮料罐侧望夕阳河面",
     "timeOfDay": "sunset",
-    "lighting": "glorious golden hour sunset casting warm long shadows on grass and river",
-    "camera": "full_body",
-    "mood": "温存与治愈",
-    "promptProse": "Leaning on her bicycle along a grassy riverbank at golden sunset, Ruiko Saten unzips her sporty parka over an athletic top. She offers a cold canned drink with a breezy, affectionate smile as wind catches her hair.",
+    "lighting": "低斜琥珀夕阳逆光与青翠草坡冷暖交融",
+    "camera": "略低草坡侧景广角，远端桥梁柔和虚化",
+    "mood": "青春舒朗、晚风惬意",
+    "promptProse": "She sits relaxed atop the lush grassy slope of a sunlit riverbank right beside a parked cream city bicycle, cradling a chilled blue sports drink can against her knee while turning her gaze sideways toward the shimmering golden river. A wire basket bolted to the bicycle handlebars holds a small folded cotton handkerchief and a dark plastic keychain dangling lightly. Crushed dandelion stems, tiny dry twigs, and faint white tire scuff lines mark the edge of the narrow asphalt cycling path below. On the left, vast amber river currents glide smoothly beneath a distant steel truss bridge silhouetted against soft peach clouds, while on the right tall swaying reeds frame the glowing grassy embankment. Rich late-afternoon sunlight paints luminous golden rim highlights against cool emerald grass shadows as breeze-blown pollen drifts past, captured from a slightly low candid wide angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "brown eyes",
-      "parka",
-      "open jacket",
-      "tank top",
-      "bare shoulders",
-      "collarbone",
-      "bicycle",
-      "riverbank",
-      "sunset",
-      "golden hour",
-      "wind",
-      "drink can",
-      "radiant smile",
-      "looking at viewer",
-      "full body"
+      "sitting on grassy slope",
+      "beside parked bicycle",
+      "holding cold drink can",
+      "looking at river",
+      "off-camera gaze",
+      "cream city bicycle",
+      "wire handlebar basket",
+      "folded cotton cloth",
+      "blue sports drink can",
+      "condensation droplets",
+      "asphalt cycling path",
+      "green riverbank grass",
+      "wild clover",
+      "tall swaying reeds",
+      "shimmering sunset river",
+      "distant steel bridge",
+      "peach twilight clouds",
+      "golden rim light",
+      "emerald grass shadows",
+      "breeze-blown pollen",
+      "late afternoon sun",
+      "youthful summer vibe",
+      "open outdoor vista",
+      "warm natural bounce",
+      "slightly low angle",
+      "side wide shot",
+      "candid framing",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Ruiko leaning on her bicycle at sunset on a riverbank, offering a drink with a bright smile.",
+    "animaCaption": "She sits calmly along a breezy grassy riverbank beside her parked cream bicycle, holding a frosted blue can while gazing sideways across sunset water. A metal handlebar basket holds a folded pale cloth and small dangling keychain. Wild clover, fallen leaves, and faint chalk marks border the smooth asphalt lane. On the left, golden currents flow under a distant steel bridge in peach sky, while green reeds rise up the right slope. Warm sunset backlight carves glowing edges against cool turf as breeze ripples grass, shot in a low candid wide frame.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "parked cream vintage city bicycle featuring wire basket and dangling keychain",
+        "bbox": [
+          0.34,
+          0.62,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "chilled blue aluminum sports drink can dotted with delicate water droplets",
+        "bbox": [
+          0.54,
+          0.34,
+          0.72,
+          0.44
+        ]
+      },
+      {
+        "caption": "distant steel truss bridge silhouetted over gleaming amber sunset river",
+        "bbox": [
+          0.16,
+          0.04,
+          0.56,
+          0.32
+        ]
+      }
+    ]
   }
 }

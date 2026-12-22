@@ -1,47 +1,94 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_coffee_break_tease",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2091,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "ushio_noa_coffee_break_tease",
     "characterId": "ushio_noa",
     "outfitId": "lavender_salon_cardigan_dress",
-    "title": "生盐诺亚 · 咖啡馆角落的眼神拉扯",
+    "title": "生盐诺亚 · 咖啡馆角落的午后思绪",
     "category": "休闲时光",
-    "description": "闹市角落静谧的复古咖啡馆，阳光穿透木质百叶窗在地板上留下明暗条纹。诺亚身穿柔软的高领针织衫，单手托腮，修长手指轻轻搅动面前的瓷杯咖啡。她的紫罗兰眼眸带着狡黠而迷人的笑意，轻启朱唇正欲开口调侃老师。",
-    "recommendedSize": "832x1216",
+    "description": "午后的复古咖啡馆角落洒满暖色斜阳，空气中浮动着咖啡香气。她坐在圆木桌前单手托腮，另一只手用小银勺轻搅杯中拿铁，目光悠然望向窗外街景。",
+    "recommendedSize": "1536x960",
     "location": "cozy sunlit vintage cafe corner",
-    "action": "她的紫罗兰眼眸带着狡黠而迷人的笑意，轻启朱唇正欲开口调侃老师",
+    "action": "坐在阳光复古咖啡桌前单手托腮，另一手用小勺轻搅咖啡并望向窗外",
     "timeOfDay": "afternoon",
-    "lighting": "warm dappled sunlight filtering through wooden blinds",
-    "camera": "close-up",
-    "mood": "温存与俏皮",
-    "promptProse": "Sitting at a cozy sunlit cafe table, Ushio Noa rests her chin in one delicate hand, stirring her coffee while directing a sweet, playfully teasing gaze toward the viewer.",
+    "lighting": "golden afternoon window sunlight cutting across warm dark-wood cafe shadows",
+    "camera": "slightly elevated three-quarter candid wide shot, shallow depth of field",
+    "mood": "relaxed, playful, sunlit afternoon",
+    "promptProse": "She sits at a round walnut table in the sunlit corner of a vintage cafe, resting her chin in one palm while slowly stirring her latte with a silver spoon and gazing sideways out the window. In front of her sit a delicate porcelain cup on a matching saucer, a half-eaten almond croissant on a dessert plate, and a tiny glass milk pitcher. Natural cafe clutter fills the tabletop, including a folded cloth napkin, a small brass sugar bowl, and a closed fountain pen atop an open pocket memo pad. On the left, wide glass panes and sheer curtains reveal blurred sunlit street trees, while the right shows framed vintage prints, potted ferns, and empty bistro chairs fading into warm interior shade. Slanted afternoon light sparkles off the rippling coffee surface and rising steam from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "sitting",
-      "chin rest",
-      "stirring",
-      "coffee cup",
-      "table",
-      "teasing smile",
-      "looking at viewer",
-      "wooden blinds",
-      "cafe",
-      "indoors",
-      "afternoon",
-      "dappled sunlight",
-      "window light",
-      "warm lighting",
-      "close-up",
-      "eye level"
+      "photo background",
+      "sitting at cafe table",
+      "chin on hand",
+      "stirring coffee",
+      "looking out window",
+      "looking sideways",
+      "round walnut table",
+      "porcelain latte cup",
+      "silver spoon",
+      "almond croissant",
+      "dessert plate",
+      "glass milk pitcher",
+      "brass sugar bowl",
+      "open pocket notepad",
+      "fountain pen",
+      "folded linen napkin",
+      "sheer window curtains",
+      "sunlit street trees",
+      "vintage framed prints",
+      "potted fern",
+      "bistro chairs",
+      "golden afternoon sunlight",
+      "warm wood shadows",
+      "floating dust motes",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Resting her chin in one palm at a vintage cafe corner, she lazily stirs her porcelain coffee cup while aiming a playful, knowing smile across the table. Warm afternoon sunlight stripes the room through wooden blinds.",
+    "animaCaption": "She sits comfortably at a round walnut cafe table, propping her chin on one hand while stirring a latte with a silver spoon and looking sideways out the window. A porcelain coffee cup, a small plate with a flaky croissant, and a glass creamer rest in front of her. Nearby lie a folded linen napkin, a brass sugar pot, and an open pocket notepad with a pen. Sunlit window curtains brighten the left side, while vintage wall frames and wooden chairs recede into warm shadows on the right. Golden sunlight dances over gently rippling coffee in a slightly elevated three-quarter wide view.",
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.25,
+      0.9,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "a porcelain latte cup with a silver spoon next to a croissant plate",
+        "bbox": [
+          0.58,
+          0.36,
+          0.74,
+          0.56
+        ]
+      },
+      {
+        "caption": "a sunlit vintage cafe window framed by sheer billowing curtains",
+        "bbox": [
+          0.06,
+          0.02,
+          0.76,
+          0.24
+        ]
+      },
+      {
+        "caption": "an open pocket notepad, fountain pen, and small glass milk pitcher",
+        "bbox": [
+          0.62,
+          0.64,
+          0.8,
+          0.82
+        ]
+      }
+    ]
   }
 }

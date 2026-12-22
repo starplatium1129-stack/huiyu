@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "fubuki_one_punch_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3339,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:44:26.342520+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "fubuki_one_punch_lingerie_whisper",
     "characterId": "fubuki_one_punch",
-    "title": "吹雪 · 摇晃高脚杯的组长拉拢宣言",
+    "title": "吹雪 · 顶层贵妃榻的微醺夜宴",
     "category": "私密内衣",
-    "action": "优雅斜倚在法式天鹅绒贵妃榻上，单手摇晃波尔多红酒杯，黑色卷发修饰出冷艳锁骨，霸道地邀请你加入吹雪组",
-    "location": "Z市高级公寓顶层客厅天鹅绒贵妃榻上",
+    "action": "优雅斜倚在天鹅绒贵妃榻上，单手轻晃水晶红酒杯，目光偏望杯中酒液与夜景",
+    "location": "都市夜景璀璨的顶层公寓客厅天鹅绒贵妃榻",
     "timeOfDay": "深夜",
-    "lighting": "落地窗外Z市夜景的璀璨灯海，与大理石茶几上香薰蜡烛的摇曳光影，在墨绿天鹅绒睡裙上衬出极致贵气",
-    "camera": "high angle, full body",
-    "mood": "女王傲岸、高贵冷艳、渴望被认可的深层好胜心",
+    "lighting": "窗外金色与青色城市霓虹透入室内，与一侧暖黄落地灯共同勾勒立体光影",
+    "camera": "斜侧略低三分之二广角抓拍，前景酒瓶一角微虚，空间气派开阔",
+    "mood": "优雅强势、带着都市夜色微醺感与气场的氛围",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "高级公寓顶层的奢华起居室。B级第1位‘地狱吹雪’卸下白日的皮草大衣，换上一袭墨绿天鹅绒深V高贵吊带睡袍。她斜倚在定制的法式贵妃榻上，一条修长的大腿从开叉处舒展，修长的玉指摇曳着红酒杯，墨绿色的短发自然卷曲在雪白的香肩旁。她抬眸俯视着你，红唇轻扬，带着女王般不容拒绝的命令口吻——「既然今晚来到了我的私人领域……那就把字签了吧。成为吹雪组的一员，我可以在英雄协会中为你提供一切庇护与荣誉……别让我等太久哦。」",
+    "description": "奢华现代的顶层公寓客厅内，落地玻璃窗外闪耀着繁华都市的璀璨灯海。她优雅斜倚在法式深色天鹅绒贵妃榻上，单手轻晃盛着深红酒液的水晶高脚杯，目光高雅地偏转落在杯中挂壁酒液与远处高楼霓虹之间。",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,24 +37,39 @@
       "fubuki_queen"
     ],
     "promptTokens": [
-      "reclining",
-      "chaise lounge",
+      "reclining on chaise",
       "holding wine glass",
-      "red wine",
-      "smirk",
-      "looking at viewer",
-      "penthouse",
-      "floor-to-ceiling window",
-      "city lights",
-      "scented candles",
-      "warm candlelight",
-      "night",
-      "high angle",
-      "full body"
+      "looking sideways",
+      "gazing aside",
+      "emerald velvet chaise",
+      "crystal wine goblet",
+      "burgundy wine",
+      "marble side table",
+      "uncorked wine bottle",
+      "dark chocolates",
+      "folded napkin",
+      "hardcover art book",
+      "sleek tablet",
+      "walnut wall slats",
+      "recessed lighting",
+      "panoramic glass window",
+      "city skyline",
+      "amber neon",
+      "cyan reflections",
+      "luxury penthouse",
+      "cool shadows",
+      "warm ambient glow",
+      "confident elegant mood",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "late night",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Reclining regally on a velvet chaise lounge inside her high-rise penthouse suite at midnight, Fubuki wears a plunging emerald-green crushed velvet boudoir gown with a high side slit. Swirling a glass of red wine with a commanding smirk, she is framed by flickering table candlelight and the glittering city skyline beyond tall glass windows.",
-    "animaCaption": "Reclining regally on a velvet chaise lounge in a plunging emerald crushed-velvet slip gown with a thigh-high slit, she swirls a glass of red wine and fixes the viewer with an imperious, inviting smirk. Flickering candlelight on the marble table meets the glittering midnight city skyline.",
+    "promptProse": "She reclines gracefully along a tufted emerald velvet chaise lounge in a luxury penthouse living room, gently swirling a crystal goblet of deep burgundy wine while looking thoughtfully sideways at the swirling liquid. A polished brass and marble side table beside her holds an uncorked wine bottle, a neat folded cocktail napkin, and a small crystal dish of dark chocolates. Subtle affluent clutter includes a glowing minimalist tablet, an open hardcover art monograph, and a brushed gold cigarette tray unused beside a coaster. On the left sculptural recessed lighting washes softly across dark walnut wall slats, while to the right sweeping panoramic glass frames a dazzling grid of amber and cyan skyscrapers. Warm penthouse ambient light balances crisp cool skyline reflections as wine ripples subtly inside the glass in a low-angle three-quarter candid wide shot.",
+    "animaCaption": "She reclines gracefully on a tufted emerald velvet chaise lounge, gently swirling a crystal wine glass while looking sideways at the burgundy reflections. A brass marble side table carries an uncorked wine bottle, a folded napkin, and dark chocolates in a crystal dish. Refined details include a sleek tablet, an open hardcover art book, and a brushed gold coaster. Dark walnut wall slats glow softly on the left, while panoramic glass reveals shimmering city skyscrapers on the right. Warm ambient light meets cool neon skyline reflections as wine ripples gently in a low-angle candid wide shot.",
     "nsfwTokens": [
       "dark green velvet gown",
       "plunging neckline",
@@ -65,6 +80,41 @@
       "silk nightgown"
     ],
     "nsfwProse": "She wears an emerald-green crushed velvet plunge boudoir gown tailored to her hourglass waist with a daring décolletage and high-leg side slit.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.22,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "panoramic window overlooking dazzling skyline",
+        "bbox": [
+          0.04,
+          0.64,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "marble side table with uncorked wine bottle",
+        "bbox": [
+          0.58,
+          0.04,
+          0.92,
+          0.28
+        ]
+      },
+      {
+        "caption": "walnut wall slats with recessed amber glow",
+        "bbox": [
+          0.06,
+          0.02,
+          0.52,
+          0.22
+        ]
+      }
+    ]
   }
 }

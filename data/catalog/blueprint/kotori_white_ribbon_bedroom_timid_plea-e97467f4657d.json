@@ -1,50 +1,98 @@
 {
   "kind": "blueprint",
   "id": "kotori_white_ribbon_bedroom_timid_plea",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2253,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kotori_white_ribbon_bedroom_timid_plea",
     "characterId": "kotori_itsuka",
     "outfitId": "oversized_hoodie_loungewear",
-    "title": "五河琴里 · 卧室白缎带的娇羞凝望",
+    "title": "五河琴里 · 柔粉卧室里抱膝坐着的安静时刻",
     "category": "私密温存",
-    "description": "夕阳退去的静谧卧室内，琴里换上了纯真的白缎带发饰，解除了司令官模式的强硬伪装。她穿着一件轻柔宽松的粉白色棉质卫衣睡裙坐在床单中央，长长的红色双马尾搭在娇小的肩头。少女双手紧紧抓着裙摆，双颊泛着如草莓糖般的绯红，红宝石般的双眸泛着湿润的波光，羞怯又依恋地抬头注视着前方的视线。",
-    "recommendedSize": "832x1216",
-    "location": "quiet pastel-toned bedroom with fluffy plushies",
-    "action": "少女双手紧紧抓着裙摆，双颊泛着如草莓糖般的绯红，红宝石般的双眸泛着湿润的波光",
+    "description": "安静的浅粉色夜晚卧室内，柔和床头灯照亮绒毛玩偶与木地板，她轻蜷坐在床沿软垫上，双手轻拢在身前毛绒抱枕上，垂眸望向地面光影。",
+    "recommendedSize": "1536x960",
+    "location": "安静柔和的浅色调卧室，床边摆满毛绒玩偶",
+    "action": "微蜷坐在床沿软垫上，双手轻抱一只浅色毛绒玩偶，低头垂眸安静思索",
     "timeOfDay": "night",
-    "lighting": "soft warm sunset glow fading into gentle bedroom lamp light",
-    "camera": "medium_shot",
-    "mood": "神圣纯洁",
-    "promptProse": "Sitting on her bed in an oversized pastel hoodie loungewear dress with white ribbons in her red twintails, Kotori Itsuka clutches her hem shyly. Her ruby eyes glisten with pure, innocent affection as her cheeks flush bright crimson.",
+    "lighting": "暖橘色床头台灯投下柔和光晕，窗帘外夜色沉静温柔",
+    "camera": "微俯斜侧广角构图，前景自然虚化地毯与玩偶边角",
+    "mood": "害羞、柔和、安静而充满包裹感",
+    "promptProse": "She sits tucked gently on the edge of a soft pastel bed, hugging a small cream plush animal lightly against herself while looking down shyly toward the warm glow spilling onto the rug. Nearby sit a round nightstand holding a small snow globe and a folded pale linen cloth near her feet. Clutter includes pastel storybooks, a ceramic mug, and hairpins in a porcelain tray. To the left stands a soft pink cushioned headboard surrounded by arranged plushies, to the right closed white blinds hold muted midnight shadows along the frame, and a quiet closet doorway recedes into the background. Warm amber bedside light contrasts gently with cool lavender evening shadows as dust drifts near the lamp, in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "itsuka kotori",
-      "twintails",
-      "hair ribbon",
-      "white hair ribbon",
-      "hoodie",
-      "oversized hoodie",
-      "bare legs",
-      "collarbone",
-      "sitting on bed",
-      "bedroom",
-      "warm lighting",
-      "heavy blush",
-      "shy",
-      "looking at viewer",
-      "medium shot"
+      "sitting on bed edge",
+      "hugging plushie",
+      "looking down",
+      "shy mood",
+      "averted gaze",
+      "pastel bed",
+      "cream plush animal",
+      "round nightstand",
+      "snow globe",
+      "folded linen cloth",
+      "stacked storybooks",
+      "ceramic mug",
+      "porcelain tray",
+      "hairpins",
+      "cushioned headboard",
+      "white blinds",
+      "woven rug",
+      "closet doorway",
+      "bedside lamp",
+      "soft pillows",
+      "warm amber glow",
+      "cool lavender shadows",
+      "dust drifting",
+      "night",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "gentle atmosphere"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kotori sitting on her bed in white ribbons and an oversized hoodie loungewear, blushing with pure devotion.",
+    "animaCaption": "She sits on the edge of a pastel bed, holding a small cream plush animal while looking down toward the rug. A round nightstand holds a snow globe and a folded pale linen cloth near her feet. Clutter includes stacked storybooks, a ceramic mug, and a tiny porcelain tray of hairpins. A cushioned headboard with plushies sits on the left, closed white blinds line the right, and a closet door fades behind her. Warm amber lamplight meets cool lavender night shadows, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a round nightstand with a glowing lamp, snow globe, and ceramic mug",
+        "bbox": [
+          0.26,
+          0.04,
+          0.86,
+          0.24
+        ]
+      },
+      {
+        "caption": "closed white window blinds shadowed by muted midnight blue light",
+        "bbox": [
+          0.06,
+          0.74,
+          0.72,
+          0.97
+        ]
+      },
+      {
+        "caption": "a folded pale linen cloth beside stacked pastel storybooks",
+        "bbox": [
+          0.7,
+          0.64,
+          0.94,
+          0.9
+        ]
+      }
+    ]
   }
 }

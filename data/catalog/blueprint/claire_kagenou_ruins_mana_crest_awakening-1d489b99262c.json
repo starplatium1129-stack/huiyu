@@ -1,45 +1,96 @@
 {
   "kind": "blueprint",
   "id": "claire_kagenou_ruins_mana_crest_awakening",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2557,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "claire_kagenou_ruins_mana_crest_awakening",
-    "title": "克莱尔 · 学园长椅的午后红茶分享",
+    "title": "克莱尔 · 学园长椅的午后红茶时光",
     "category": "校园日常",
     "outfitId": "midgar_academy_uniform",
-    "description": "魔剑士学园林荫中庭的石制长椅上，微风和煦。克莱尔将带来的保温壶倒入小茶杯，微红着脸颊递给身边的少年。",
+    "description": "米德加学园绿荫掩映的石椅旁，她坐在林间小道上倾身将保温壶热茶缓缓倒入瓷杯，低头注视茶汤微红着脸颊。",
     "location": "shady courtyard path of Midgar Academy with stone bench beneath trees",
-    "action": "将带来的保温壶倒入小茶杯，微红着脸颊递给身边的少年",
+    "action": "坐在绿荫石椅上倾身将保温壶热茶倒入瓷杯，低头微红着脸颊",
     "timeOfDay": "afternoon",
-    "lighting": "soft afternoon sunlight filtering through courtyard trees with warm reflections",
-    "camera": "medium shot",
-    "mood": "温存与宁静",
-    "promptProse": "On a stone bench in the shaded courtyard of Midgar Academy, Claire Kagenou pours warm black tea from a thermos into a teacup and offers it forward, her cheeks flushed with tender affection.",
+    "lighting": "dappled golden afternoon sunlight through lush oak leaves, cool stone shade, soft warm steam",
+    "camera": "slightly elevated three-quarter view along courtyard path, candid wide shot, depth of field",
+    "mood": "bashful, tender, peaceful afternoon respite",
+    "promptProse": "She sits slightly forward on a carved stone courtyard bench under broad oak shade, pouring amber black tea from a brushed metal thermos into a floral porcelain cup while glancing down with lightly flushed cheeks. A checkered linen cloth spreads beside her holding a matching saucer, a tiny glass honey pot, and a wicker snack tin. Everyday courtyard clutter includes fallen oak twigs, a leather-bound textbook resting closed, and an unclipped wooden bookmark peeking out between pages. Moss-edged gravel walkways curve past ivy-draped stone arches on the left while manicured hedges and sunlit academy towers glow in the right background. Dappled gold sunbeams dance across cool gray stone shadows as thin steam curls upward from the pouring arc, framed from a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "campus courtyard",
-      "stone bench",
-      "thermos",
-      "tea cup",
-      "sharing drink",
-      "offering tea",
-      "sitting together",
-      "gentle smile",
-      "soft blush",
-      "looking at viewer",
-      "sunlight",
-      "dappled light",
-      "medium shot"
+      "fantasy academy courtyard",
+      "shady stone bench",
+      "afternoon tea break",
+      "sitting on stone bench",
+      "pouring hot tea",
+      "looking down",
+      "lightly flushed cheeks",
+      "brushed metal thermos",
+      "floral porcelain cup",
+      "amber black tea",
+      "checkered linen cloth",
+      "matching saucer",
+      "glass honey pot",
+      "wicker snack tin",
+      "leather-bound textbook",
+      "wooden bookmark",
+      "fallen oak twigs",
+      "gravel walkway",
+      "ivy-draped stone arches",
+      "manicured hedges",
+      "distant academy towers",
+      "rising tea steam",
+      "dappled leaf sunlight",
+      "cool gray stone shade",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "peaceful tender mood"
     ],
-    "animaCaption": "Offering a warm cup of black tea on the campus courtyard stone bench, she smiles with fond affection.",
+    "animaCaption": "She sits forward on a carved stone bench beneath shady oak trees, tilting a steel thermos to pour hot tea into a porcelain cup while looking down with flushed cheeks. A checkered linen cloth carries a matching saucer, a small honey jar, and a woven snack tin. A closed leather textbook with a wooden bookmark and dry fallen twigs rest beside her. Gravel paths and ivy-covered stone arches line the left while clipped hedges and sunlit academy spires appear to the right. Warm dappled leaf light offsets cool stone shade as fragrant steam drifts upward, captured in a slightly elevated three-quarter wide shot.",
     "characterId": "claire_kagenou",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.32,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "ivy-draped stone courtyard arch over gravel walkway",
+        "bbox": [
+          0.06,
+          0.02,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "wicker snack tin and leather textbook on stone bench",
+        "bbox": [
+          0.64,
+          0.68,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "sunlit distant academy spires above manicured green hedges",
+        "bbox": [
+          0.08,
+          0.72,
+          0.44,
+          0.98
+        ]
+      }
+    ]
   }
 }

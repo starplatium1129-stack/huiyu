@@ -1,51 +1,96 @@
 {
   "kind": "blueprint",
   "id": "prinz_eugen_cheongsam_candlelight_tease",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2711,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "prinz_eugen_cheongsam_candlelight_tease",
     "characterId": "prinz_eugen",
     "outfitId": "hundred_flowers_cheongsam",
-    "title": "欧根亲王 · 百花旗袍的烛光回眸",
+    "title": "欧根亲王 · 红灯雕屏间的烛光侧眸",
     "category": "私密温存",
-    "description": "古典雅致的中式包厢内，红烛暖光映照着雕花木屏。欧根亲王身穿一袭精雕细琢的黑色百花刺绣高开衩旗袍，修长丰满的黑丝长腿侧坐于红木椅上。银白长发挽起一部分，红色挑染随风掠过胸口深V领口。她指尖轻抚酒杯边缘，眼角那颗标志性的泪痣在烛光下娇艳欲滴，带着坏笑向你投来无法拒绝的挑逗目光。",
-    "action": "身穿一袭精雕细琢的黑色百花刺绣高开衩旗袍",
-    "recommendedSize": "832x1216",
-    "location": "vintage oriental banquet parlor with red lanterns and carved screens",
+    "description": "挂满红灯笼与雕花木屏的复古东方宴会雅间里，她斜倚在红木长榻边，轻执白玉酒杯侧首望向摇曳灯影。",
+    "action": "慵懒斜倚红木软榻扶手，纤指轻转白玉酒杯，侧眸静静望向灯笼辉光与细烟",
+    "recommendedSize": "1536x960",
+    "location": "红灯笼高悬、雕花屏风环绕的复古宴会雅间",
     "timeOfDay": "night",
-    "lighting": "warm flickering candlelight and deep crimson lantern glow",
-    "camera": "cowboy_shot",
-    "mood": "俏皮灵动",
-    "promptProse": "Sitting on an antique mahogany chair, Prinz Eugen looks over her shoulder in a high-slit black embroidered cheongsam and sheer stockings. Warm candlelight illuminates her beauty mark and crimson hair streak as she smiles playfully.",
+    "lighting": "红灯笼暖红与桌面烛光琥珀交映，雕花木格间透出深邃暗影层次",
+    "camera": "略高斜侧广角构图，透过前景青花瓷瓶与红梅枝影虚化取景",
+    "mood": "华丽、幽暗、慵懒、醇厚",
+    "promptProse": "She leans sideways against the carved armrest of a plush rosewood settee inside a vintage parlor, turning a small jade cup gently between her fingers while looking aside toward warm red paper lanterns. On the foreground lacquered low table sit a porcelain teapot steaming lightly, a brass candlestick dripping wax, and a decorative folding fan laid open beside a dish of dried dates. Atmospheric evening clutter enriches the scene with a stray plum blossom petal on dark wood, a folded linen cloth near her feet, and a slender brass incense burner trailing silver smoke. To the left unfold intricately carved wooden folding screens glowing in crimson light, while shadowed lattice doors and glowing hanging lanterns recede deep into the right background. Warm vermilion and gold candlelight carves luxurious shadows across dark ebony timber as incense curls upward from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "red hair streak",
-      "side tail",
-      "mole under eye",
-      "qipao",
-      "cheongsam",
-      "side slit",
-      "black pantyhose",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "sitting",
-      "chair",
-      "candlelight",
-      "teasing smile",
-      "looking at viewer",
-      "cowboy shot"
+      "leaning sideways",
+      "rosewood settee",
+      "looking aside",
+      "off-camera gaze",
+      "jade cup",
+      "red paper lanterns",
+      "lacquered low table",
+      "porcelain teapot",
+      "rising steam",
+      "brass candlestick",
+      "folding fan",
+      "dried dates",
+      "plum blossom petal",
+      "folded linen cloth",
+      "incense burner",
+      "silver smoke",
+      "carved screens",
+      "lattice doors",
+      "vermilion glow",
+      "ebony shadows",
+      "vintage parlor",
+      "oriental aesthetic",
+      "rich contrast",
+      "depth of field",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "cinematic lighting"
     ],
     "negativeTokens": [],
-    "animaCaption": "Prinz Eugen sitting in a high-slit black cheongsam in candlelight, smiling teasingly.",
+    "animaCaption": "She leans sideways against a carved rosewood settee, turning a jade cup gently while looking aside toward glowing red paper lanterns. A steaming porcelain teapot, a dripping brass candlestick, and an open folding fan rest on the low lacquered table. A plum blossom petal, a folded linen cloth near her feet, and an incense burner add quiet detail. Carved folding screens line the left side while shadowed lattice doors and lanterns recede into the right background. Warm vermilion and amber candlelight meets deep ebony shadows in a slightly elevated three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing red paper lanterns near carved screen",
+        "bbox": [
+          0.04,
+          0.04,
+          0.56,
+          0.26
+        ]
+      },
+      {
+        "caption": "steaming porcelain teapot and open folding fan",
+        "bbox": [
+          0.6,
+          0.7,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "brass candlestick and incense burner",
+        "bbox": [
+          0.24,
+          0.74,
+          0.56,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,61 +1,96 @@
 {
   "kind": "blueprint",
   "id": "nanami_living_room_voice_practice_pout",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2287,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-08T11:48:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "nanami_living_room_voice_practice_pout",
     "characterId": "aoyama_nanami",
     "outfitId": "suimei_school_uniform",
-    "title": "青山七海 · 客厅台本练习被夸奖的关西脸红",
+    "title": "青山七海 · 客厅暖桌旁的台本练习",
     "category": "现代日常",
-    "description": "放学后樱花庄榻榻米客厅里，七海正认真握着声优台本练习对白。当你在旁边真诚鼓掌并夸奖她声音真好听时，少女立刻手足无措地拿台本挡住脸，关西腔结结巴巴地娇嗔。",
-    "recommendedSize": "832x1216",
+    "description": "柔和阳光洒满的日式和室客厅里，她跪坐在温暖的暖桌旁，双手捧着标注满满的配音台本遮住微红半张脸低头认真读词。",
+    "recommendedSize": "1536x960",
     "location": "traditional Japanese tatami living room with Kotatsu",
-    "action": "当你在旁边真诚鼓掌并夸奖她声音真好听时，少女立刻手足无措地拿台本挡住脸",
+    "action": "跪坐在和室暖桌旁，双手捧着配音台本遮住泛红半张脸低头读词",
     "timeOfDay": "afternoon",
-    "lighting": "soft afternoon light through paper shoji screens",
-    "camera": "warm three-quarter cowboy shot in tatami living room capturing shy script-hiding reaction",
-    "mood": "傲娇与神圣",
-    "promptProse": "Framed in a warm three-quarter cowboy shot inside a cozy Japanese tatami living room beside a low kotatsu, Nanami sits flustered and blushing heavily, lifting her voice-acting script with both hands to shield the lower half of her face while peeking shyly toward the viewer. Soft afternoon sunlight filters gently through paper shoji screens across the tatami.",
+    "lighting": "午后斜阳穿过和纸障子门透出柔和温润的白金光晕，暖桌布料染上安心暖意",
+    "camera": "slightly elevated three-quarter candid wide shot, soft warm depth of field，宽画幅",
+    "mood": "认真、可爱、充满为梦想默默努力的居家烟火温度",
+    "promptProse": "She kneels attentively beside a low wooden kotatsu table draped in a quilted patchwork blanket, holding an annotated voice-acting script high enough to hide half her blushing face while looking down carefully at the marked lines. A steaming ceramic mug of green tea, a small porcelain saucer holding peeled mandarin segments, and a bright pink highlighter rest on the smooth tabletop. Sticky notes bristle along open notebook margins beside a digital voice recorder and neatly penciled erasers scattered across the tatami rim. Translucent paper shoji doors glow brightly along the left wall, a compact wooden television stand frames the right, and calm framed calligraphy hangs above the cozy woven-mat background. Soft diffused afternoon daylight balances gentle interior timber shadows as fine tea steam drifts upward in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "japanese living room",
-      "tatami",
-      "kotatsu",
-      "sitting",
+      "kneeling at kotatsu",
       "holding script",
-      "hiding face behind paper",
-      "heavy blush",
-      "embarrassed expression",
-      "looking at viewer",
-      "shoji screen",
-      "afternoon",
-      "soft warm daylight",
-      "cozy interior",
-      "cowboy shot",
+      "looking down reading",
+      "subtle blush",
+      "off-camera gaze",
+      "japanese tatami room",
+      "low wooden kotatsu",
+      "quilted patchwork blanket",
+      "annotated voice script",
+      "sticky note tabs",
+      "pink highlighter",
+      "digital voice recorder",
+      "green tea mug",
+      "peeled mandarin orange",
+      "porcelain saucer",
+      "woven tatami mats",
+      "translucent shoji doors",
+      "compact wooden shelf",
+      "framed calligraphy scroll",
+      "rising tea steam",
+      "diffused afternoon sunlight",
+      "soft timber shadows",
+      "warm homey palette",
+      "focused practice mood",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "In a three-quarter cowboy shot on the tatami living room floor, she sits blushing heavily and lifting her script to hide her face while peeking shyly at the viewer in soft afternoon shoji light.",
+    "animaCaption": "She kneels beside a low Japanese kotatsu covered in a soft quilted blanket, lifting an annotated voice script before her blushing face while reading downward. A mug of green tea, peeled mandarin segments on a small dish, and a pink highlighter sit cleanly on the tabletop. Colorful sticky notes, a digital voice recorder, and faint pencil shavings add natural study clutter. Glowing shoji doors light the left wall, a modest shelf frames the right, and peaceful tatami mats anchor the room behind her. Diffused daylight meets soft timber shadows as steam rises in a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "sceneTags": [
-      "tatami",
-      "japanese_living_room",
-      "kotatsu",
-      "sitting",
-      "holding_script",
-      "hiding_face",
-      "heavy_blush",
-      "embarrassed",
-      "shoji_screen",
-      "afternoon_light",
-      "cowboy_shot"
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "green tea mug and peeled mandarin segments on kotatsu",
+        "bbox": [
+          0.58,
+          0.68,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "glowing translucent shoji paper sliding doors on the left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.68,
+          0.26
+        ]
+      },
+      {
+        "caption": "compact wooden shelf and framed calligraphy on back wall",
+        "bbox": [
+          0.14,
+          0.72,
+          0.56,
+          0.96
+        ]
+      }
     ]
   }
 }

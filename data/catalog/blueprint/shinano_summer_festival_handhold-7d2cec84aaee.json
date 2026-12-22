@@ -1,40 +1,58 @@
 {
   "kind": "blueprint",
   "id": "shinano_summer_festival_handhold",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2144,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "shinano_summer_festival_handhold",
     "characterId": "shinano",
     "outfitId": "sacred_miko_ceremony",
-    "title": "信浓 · 夏夜花火的十指交缠",
+    "title": "信浓 · 夏夜花火的神社山丘",
     "category": "浪漫约会",
-    "description": "神社山顶俯瞰海湾夏日祭典，漫天璀璨烟花绽放。神官礼服随夜风飘逸的信浓停下脚步，双手紧紧握住你的大手，金眸中盛满了烟花的绚烂与誓死相随的眷恋。",
-    "recommendedSize": "832x1216",
+    "description": "夏夜海湾上空绽开层层绚烂烟火，她安静坐在神社山丘的石栏边，双手轻合放在身前，微侧首仰望夜空中缓缓散落的金色星火。",
+    "recommendedSize": "1536x960",
     "location": "shrine hill overlooking fireworks festival over bay",
-    "action": "停下脚步，双手紧紧握住你的大手，金眸中盛满了烟花的绚烂与誓死相随的眷恋",
+    "action": "坐在俯瞰海湾烟火的神社石栏边，双手轻合仰望夜空盛放花火",
     "timeOfDay": "night",
-    "lighting": "vibrant multicolored illumination from bursting fireworks against night sky",
-    "camera": "cowboy shot, slightly low-angle three-quarter view under bursting shrine fireworks",
-    "mood": "温存与幽微",
-    "promptProse": "Viewed from a slightly low three-quarter perspective beneath the night shrine sky, Shinano cradles the viewer's hands tightly with both of hers, turning with a serene smile as brilliant bursts of summer fireworks paint warm reflections over her silver hair.",
+    "lighting": "绽放花火的瑰丽彩光与山丘石灯笼的暖黄余辉交映，海面折射点点光波",
+    "camera": "low-angle over-the-shoulder wide shot capturing vast fireworks bay panorama",
+    "mood": "浪漫、静谧、夏夜盛景",
+    "promptProse": "She perches gently on a wide stone parapet overlooking the bay, hands folded calmly in front of her as she tilts her head up toward blooming summer fireworks. Beside her on the mossy ledge rests a painted paper fan, a small glass jar of ramune soda with a glowing marble inside, and a flickering hand lantern. Scattered near her feet are dried pine needles, a folded festival map paper, and pebbles warmed by the long evening. Dark cedar silhouettes and a glowing stone lantern rise along the left edge, while the sprawling curved coastline and shimmering bay erupt with golden fireworks across the right sky. Brilliant multicolored sparks illuminate crisp stone textures against deep indigo shadows as drifting smoke curls past, shot from a low-angle wide perspective.",
     "promptTokens": [
-      "shrine",
-      "fireworks",
-      "night sky",
-      "holding hands",
-      "both hands holding",
-      "looking at viewer",
-      "gentle smile",
-      "slightly low angle",
-      "three-quarter view",
-      "cowboy shot",
-      "soft lighting"
+      "sitting",
+      "perching",
+      "stone parapet",
+      "looking up",
+      "folded hands",
+      "summer fireworks",
+      "golden sparks",
+      "drifting smoke",
+      "paper fan",
+      "ramune bottle",
+      "hand lantern",
+      "stone lantern",
+      "pine needles",
+      "festival map",
+      "near her feet",
+      "cedar trees",
+      "curved coastline",
+      "night bay",
+      "water reflections",
+      "indigo night sky",
+      "multicolored glow",
+      "warm-cool contrast",
+      "summer breeze",
+      "quiet hill",
+      "shrine overlook",
+      "low-angle view",
+      "wide panoramic shot",
+      "depth of field",
+      "night festival"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shot from a slightly low three-quarter angle on the night shrine grounds so colorful fireworks blossom high behind her, Shinano clasps the viewer's hands gently in both of hers. Soft festival light shimmers across her ceremonial attire and serene, affectionate smile.",
+    "animaCaption": "She sits on a stone parapet overlooking a night bay, hands folded softly as she gazes up at blooming fireworks. A painted paper fan, a ramune soda bottle, and a small glowing lantern rest on the ledge beside her. Dried pine needles, a folded festival map, and loose pebbles gather near her feet. Dark cedar trees and a stone lantern frame the left while golden bursts reflect across the wide right bay. Vivid firework light contrasts with deep night shadow in a low-angle wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -48,6 +66,41 @@
       "low_angle",
       "three_quarter_view",
       "cowboy_shot"
+    ],
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing paper lantern and painted fan resting on the stone ledge",
+        "bbox": [
+          0.58,
+          0.08,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "bursting golden fireworks glowing above the dark bay",
+        "bbox": [
+          0.02,
+          0.56,
+          0.48,
+          0.98
+        ]
+      },
+      {
+        "caption": "a carved stone lantern tucked beneath dark cedar branches",
+        "bbox": [
+          0.18,
+          0.02,
+          0.6,
+          0.18
+        ]
+      }
     ]
   }
 }

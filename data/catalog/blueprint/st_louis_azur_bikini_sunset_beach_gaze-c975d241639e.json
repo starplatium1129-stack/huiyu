@@ -1,53 +1,100 @@
 {
   "kind": "blueprint",
   "id": "st_louis_azur_bikini_sunset_beach_gaze",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2721,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "st_louis_azur_bikini_sunset_beach_gaze",
     "characterId": "st_louis_azur",
     "outfitId": "passionate_sunset_bikini",
-    "title": "圣路易斯 · 晚霞沙滩的落日比基尼余晖",
+    "title": "圣路易斯 · 晚霞沙滩躺椅的落日微风",
     "category": "盛夏海滨",
-    "description": "黄昏的火红晚霞浸染了整片热带海岸，金色海浪涌上细软白沙。圣路易斯身穿一袭绚丽的落日色挂脖比基尼，赤足漫步在浅浪中。水花溅湿了她冰蓝色的长发末端，夕照在她起伏优美的轮廓与白皙皮肤上镀上一层绚丽的流光。她转过头来伸手相邀，嘴角泛起让人心醉神迷的迷人笑靥。",
-    "action": "身穿一袭绚丽的落日色挂脖比基尼，赤足漫步在浅浪中，水花溅湿了她冰蓝色的长发末端",
-    "recommendedSize": "832x1216",
-    "location": "tropical shoreline at peak golden hour sunset with glowing waves",
+    "description": "热带海岸最盛大的黄金日落时分，她斜倚在木质沙滩躺椅上轻晃着插有果片的玻璃果汁杯，目光投向绯金色的海浪与夕阳天际线，氛围优雅而微醺。",
+    "action": "斜倚在木质沙滩躺椅上，手指轻晃玻璃果汁杯并侧目望向被晚霞染红的金色海浪",
+    "recommendedSize": "1536x960",
+    "location": "黄金日落时分的热带海岸沙滩躺椅区",
     "timeOfDay": "sunset",
-    "lighting": "dazzling orange and magenta sunset backlighting ocean foam and figure",
-    "camera": "full_body",
-    "mood": "温存与坚毅",
-    "promptProse": "Standing in gentle shore waves as the ocean glows in fiery sunset hues, St. Louis wears a vibrant sunset bikini. She extends a welcoming hand, her blue hair drifting in the warm sea breeze with a captivating, sun-kissed smile.",
+    "lighting": "低角度绯金色夕阳逆光勾勒发丝与浪花，在细沙上拉出温暖长影",
+    "camera": "略高角度四分之三侧视，电影感宽幅海景景深镜头",
+    "mood": "优雅、微醺、浪漫、暮色",
+    "promptProse": "She reclines on a slatted teak beach lounger along the tropical shoreline at sunset, looking out toward the horizon while swirling a chilled glass of citrus juice. A low wooden side table holds a sweating glass carafe, sliced lime wedges, and folded dark sunglasses. Soft footprints in warm sand, a rolled linen cloth near her feet, and scattered hibiscus petals add serene evening detail. Tall leaning palm trunks silhouette against amber clouds to the left, while glowing crimson-gold waves lap gently up the wet beach on the right. Backlit sunset rays soften deep violet coastal shadows as warm breeze lifts fine mist off the surf, captured from a slightly elevated three-quarter view in a candid wide shot with depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "long hair",
-      "purple eyes",
-      "bikini",
-      "halter bikini",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "barefoot",
-      "reaching out",
-      "beach",
-      "ocean",
-      "waves",
+      "reclining",
+      "looking to the side",
+      "beach lounger",
+      "wooden chair",
+      "juice glass",
+      "citrus slice",
+      "side table",
+      "glass carafe",
+      "sunglasses",
+      "tropical beach",
       "sunset",
       "golden hour",
-      "wind",
-      "seductive smile",
-      "looking at viewer",
-      "full body"
+      "crimson clouds",
+      "glowing waves",
+      "wet sand",
+      "footprints",
+      "linen cloth",
+      "hibiscus petals",
+      "palm trees",
+      "horizon",
+      "backlighting",
+      "warm orange light",
+      "violet shadows",
+      "sea breeze",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "St. Louis standing in ocean waves at sunset in a vibrant bikini, reaching out a hand.",
+    "animaCaption": "She reclines on a teak beach lounger at golden sunset, looking toward the horizon while swirling a glass of citrus juice. A low side table holds a glass carafe, lime wedges, and dark sunglasses. Footprints in warm sand, a rolled linen cloth near her feet, and hibiscus petals add evening detail. Palm trunks silhouette against amber clouds to the left, while crimson-gold waves wash ashore on the right. Backlit sunset glow meets violet shadows as mist drifts past, in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.85,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "low wooden side table with glass carafe and sunglasses",
+        "bbox": [
+          0.54,
+          0.04,
+          0.84,
+          0.22
+        ]
+      },
+      {
+        "caption": "silhouetted palm tree trunks along left shoreline edge",
+        "bbox": [
+          0.02,
+          0.02,
+          0.52,
+          0.2
+        ]
+      },
+      {
+        "caption": "glowing crimson-gold sunset waves breaking on wet sand",
+        "bbox": [
+          0.34,
+          0.66,
+          0.78,
+          0.98
+        ]
+      }
+    ]
   }
 }

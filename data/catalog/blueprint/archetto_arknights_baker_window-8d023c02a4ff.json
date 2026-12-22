@@ -1,47 +1,95 @@
 {
   "kind": "blueprint",
   "id": "archetto_arknights_baker_window",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2060,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "archetto_arknights_baker_window",
     "title": "空弦 · 面包店的新品",
     "category": "银河旅途",
     "outfitId": "bakery_browncoat",
-    "description": "空弦正在橱窗前挑选面包。",
-    "location": "面包店橱窗",
-    "action": "挑选面包",
+    "description": "午后温暖的街角面包店橱窗外，她倚靠在木质窗框边，低头仔细查看木牌上标注的今日刚出炉面包。",
+    "location": "午后暖阳下的街角面包店木质橱窗",
+    "action": "斜倚面包店木质窗台，低头端详玻璃后金黄酥脆的面包与价签",
     "timeOfDay": "午后",
-    "lighting": "阳光柔光",
-    "camera": "medium shot",
-    "mood": "闲暇",
-    "promptProse": "Inside a sun-drenched bakery, Archetto reaches for a fresh baguette on a rustic wooden shelf. Sunlight filters through the window pane, casting soft dust motes in the air, while a wicker basket filled with artisan pastries rests on the counter nearby.",
+    "lighting": "柔和的午后阳光与橱窗内烘烤暖灯交织，玻璃泛起浅淡街道倒影",
+    "camera": "略高角度四分之三宽幅构图，呈现街角与暖色调橱窗层次",
+    "mood": "明快、温馨且充满麦香生活感",
+    "promptProse": "She leans comfortably against the painted timber frame outside a corner bakery window, looking down carefully at rows of golden crusty loaves arranged across slanted wicker trays. Small chalkboard price tags stand tucked beside braided brioche, flaky croissants, and a glass cloche covering fruit tarts. Everyday sidewalk clutter includes a propped A-frame wooden menu board, a terracotta window box of herbs, and faint flour smudges along the brass door handle. To the left, warm sunlit brick walls continue past a vintage awning; to the right, crisp paving stones angle toward a quiet sunlit street lined with bicycle racks. Warm golden bakery glow contrasts with cool afternoon glass reflections as subtle shadow shifts across the pavement, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "standing",
-      "bakery",
-      "wooden shelf",
-      "fresh baguette",
-      "bread",
-      "wicker basket",
-      "pastries",
-      "reaching",
-      "curious smile",
-      "window light",
-      "sunlight",
-      "dust motes",
-      "afternoon",
-      "medium shot",
-      "three-quarter view"
+      "leaning against window",
+      "looking down",
+      "off-camera gaze",
+      "bakery window",
+      "painted timber frame",
+      "wicker bread trays",
+      "golden loaves",
+      "croissants",
+      "fruit tarts",
+      "glass cloche",
+      "chalkboard tags",
+      "wooden menu board",
+      "terracotta herb box",
+      "brass door handle",
+      "brick wall",
+      "vintage awning",
+      "paving stones",
+      "bicycle rack",
+      "afternoon sunlight",
+      "warm display light",
+      "cool glass reflection",
+      "warm and cool contrast",
+      "cozy street corner",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Beside the sunlit bakery window, she reaches thoughtfully toward a fresh baguette on the rustic wooden shelf while pastries fill a wicker basket nearby. Soft afternoon sunbeams illuminate drifting dust motes around her.",
+    "animaCaption": "She leans against the wooden frame outside a corner bakery window, looking down at golden loaves resting on wicker trays. Chalkboard tags sit beside braided bread, flaky croissants, and fruit tarts under a glass cloche. A wooden menu board, herb box, and brass handle add charming street detail. Sunlit brick walls line the left, while paving stones lead past bicycle racks on the right. Warm bakery glow contrasts with cool glass reflections, captured in a slightly elevated three-quarter wide shot.",
     "characterId": "archetto_arknights",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.86,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "wicker trays filled with golden loaves behind bakery glass",
+        "bbox": [
+          0.42,
+          0.52,
+          0.74,
+          0.92
+        ]
+      },
+      {
+        "caption": "A-frame wooden menu board resting on sunlit pavement",
+        "bbox": [
+          0.62,
+          0.04,
+          0.92,
+          0.24
+        ]
+      },
+      {
+        "caption": "terracotta window box overflowing with green herbs",
+        "bbox": [
+          0.72,
+          0.54,
+          0.9,
+          0.88
+        ]
+      }
+    ]
   }
 }

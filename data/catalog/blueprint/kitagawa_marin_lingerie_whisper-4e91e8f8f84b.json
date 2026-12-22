@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3180,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kitagawa_marin_lingerie_whisper",
     "characterId": "kitagawa_marin",
-    "title": "喜多川海梦 · 梳妆流光里的心动挑逗",
+    "title": "喜多川海梦 · 梳妆流光里的深夜手作时光",
     "category": "私密内衣",
-    "action": "跨坐在化妆椅上转过身，双手撑在椅背边缘，下巴轻垫在手背上，金粉渐变长发披拂，狡黠地歪头眨眼，唇边漾着热烈又自信的浅笑。",
-    "location": "堆满cosplay布料与彩妆盘的卧室梳妆台前，环形补光灯散发柔光",
+    "action": "反跨坐在软包化妆椅上，双手叠搭椅背边缘，下巴轻垫手背，侧眸微笑着看向桌面彩妆盘",
+    "location": "堆满彩妆盘与手作工具的卧室梳妆台前",
     "timeOfDay": "深夜试装时刻",
-    "lighting": "环形柔光灯提供明亮清透的主光源，背景点缀暖黄小串灯营造温馨卧室感",
-    "camera": "medium close-up, angled three-quarter perspective beside the illuminated bedroom vanity mirror",
-    "mood": "热烈火辣，充满辣妹风情的自信与心动互动",
+    "lighting": "环形补光灯散发清亮柔白光晕，与房间角落暗暖台灯形成生动立体感",
+    "camera": "微俯斜侧广角构图，前景自然虚化化妆刷筒与镜边小灯",
+    "mood": "明快、俏皮、放松而富有生活烟火气",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "堆满cosplay布料与彩妆盘的卧室梳妆台前，环形补光灯散发柔光。跨坐在化妆椅上转过身，双手撑在椅背边缘，下巴轻垫在手背上，金粉渐变长发披拂，狡黠地歪头眨眼，唇边漾着热烈又自信的浅笑。 她微微抬眸轻语——“当当——！怎么样五条君？这套新试装的蕾丝私服，有没有让你心跳加速到不行啊？”",
+    "description": "深夜柔和的环形灯流光下，摆满彩妆盘与手作配饰的梳妆台前，她反跨坐在软包化妆椅上，下巴轻垫手背，侧眸看着台面上的彩妆工具。",
     "outfitId": "sheer_bathrobe",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,25 +38,40 @@
       "angled_composition"
     ],
     "promptTokens": [
-      "sitting",
-      "chair",
-      "chin on hands",
-      "winking",
-      "smirk",
-      "looking at viewer",
-      "vanity",
-      "mirror",
-      "cosmetics",
+      "sitting on chair",
+      "resting chin on hands",
+      "looking to the side",
+      "averted gaze",
+      "vanity chair",
+      "vanity mirror",
       "ring light",
-      "bedroom",
-      "night",
-      "medium close-up",
+      "eyeshadow palette",
+      "makeup brushes",
+      "glass jar",
+      "folded linen cloth",
+      "footstool",
+      "ribbon spools",
+      "iced drink cup",
+      "sticky notes",
+      "rolling storage cart",
+      "sketchbooks",
+      "blackout curtains",
+      "poster wall",
+      "acrylic tray",
+      "cool crisp light",
+      "warm amber shadows",
+      "lighting contrast",
+      "late night",
+      "photo background",
+      "slightly elevated angle",
       "three-quarter view",
-      "angled composition"
+      "candid wide shot",
+      "depth of field",
+      "lively mood"
     ],
     "negativeTokens": [],
-    "promptProse": "Viewed from an angled three-quarter perspective beside her cluttered bedroom vanity lit by a glowing circular ring light at night, Marin sits backwards astride the vanity chair with her chin propped on folded arms over the backrest, wearing a sheer black lace and leopard-print bralette with a black choker as she gives a confident, playful wink.",
-    "animaCaption": "Framed from an angled three-quarter close-up beside her bedroom vanity mirror under a glowing ring light, Marin sits backwards astride the chair resting her chin on folded arms over the backrest. Wearing a leopard-print sheer black lace bralette, black ribbon choker, and low-rise briefs, she shoots a bold, teasing wink amid makeup palettes and cosplay fabrics.",
+    "promptProse": "She sits straddled backward on a cushioned vanity chair before a bright mirror table, resting her chin on folded hands and glancing sideways at an eyeshadow palette. Nearby stand a glowing circular ring light, a jar of makeup brushes, and a folded pale cloth on a footstool. Clutter includes ribbon spools, an iced drink cup, and sticky tabs around the mirror. To the left rests a rolling storage cart brimming with craft fabric rolls and sketchbooks, to the right a large bedroom window hides behind drawn blackout curtains, and a poster-covered wall fades into the background. Cool crisp ring-light glow contrasts with cozy amber ambient shadows as faint sparkle dust settles on the acrylic tray, in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "animaCaption": "She sits backward on a padded vanity chair, resting her chin on her folded hands and looking sideways at an open makeup palette. A glowing ring light, a jar of brushes, and a folded linen cloth sit in the midground. Clutter includes craft spools, an iced drink cup, and sticky notes around the mirror. A storage cart stands on the left, dark curtains cover the right window, and a poster wall recedes behind her. Bright ring-light illumination meets soft amber shadows, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
     "nsfwTokens": [
       "leopard print",
       "black lace",
@@ -67,6 +82,41 @@
       "cleavage"
     ],
     "nsfwProse": "She wears a trendy leopard-print and sheer black lace underwire crop bustier with criss-cross straps, a narrow black ribbon choker, and matching cheeky low-rise briefs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.27,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing circular ring light placed beside an open makeup palette",
+        "bbox": [
+          0.12,
+          0.7,
+          0.74,
+          0.96
+        ]
+      },
+      {
+        "caption": "a rolling craft storage cart filled with sketchbooks and colorful spools",
+        "bbox": [
+          0.36,
+          0.03,
+          0.92,
+          0.24
+        ]
+      },
+      {
+        "caption": "a glass jar packed with makeup brushes beside an iced drink cup",
+        "bbox": [
+          0.64,
+          0.68,
+          0.94,
+          0.92
+        ]
+      }
+    ]
   }
 }

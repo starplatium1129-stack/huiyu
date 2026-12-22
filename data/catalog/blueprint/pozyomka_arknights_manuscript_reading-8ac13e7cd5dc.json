@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "pozyomka_arknights_manuscript_reading",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2933,
   "createdAt": "2026-11-04T04:26:05.975831300+00:00",
-  "updatedAt": "2026-12-07T07:35:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "pozyomka_arknights_manuscript_reading",
     "characterId": "pozyomka_arknights",
     "outfitId": "manuscript_cream",
-    "title": "鸿雪 · 请你读一页",
+    "title": "鸿雪 · 书室茶桌的手稿审阅",
     "category": "亲密时刻",
-    "description": "她把手稿递给你，靠近观察你读到最后一行时的表情，随后问：“这句心意，有传达到吗？”",
-    "location": "安静书室",
-    "action": "递出手稿，靠近观察对方反应",
+    "description": "安静温润的夜晚书室，台灯光晕笼罩着铺满稿纸的木质茶桌。她安静坐在桌前双手整理手写故事手稿，低头露出一抹温柔期待的笑意。",
+    "location": "静谧暖光的夜晚书室茶桌",
+    "action": "坐在书室茶桌前双手整理手写故事手稿，低头露出一抹温柔期待的笑意",
     "timeOfDay": "夜晚",
-    "lighting": "桌灯柔光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "琥珀色台灯暖光与深蓝书架阴影的温柔对比",
+    "camera": "略高斜角三分之二广角，前景茶具微虚，宽画幅",
+    "mood": "静谧优雅、充满期盼",
     "sceneTags": [
       "holding manuscript",
       "offering",
@@ -27,31 +27,81 @@
       "lamplight",
       "medium close-up"
     ],
-    "promptProse": "Leaning close across a polished tea table in the parlor, Pozyomka holds out a sheaf of handwritten story manuscript pages, watching the viewer's reaction with an eager, affectionate smile. Delicate bone china teacups, a silver sugar bowl, and fluttering sheer lace curtains in the garden window frame an intimate, shared literary secret.",
-    "animaCaption": "Across the quiet study desk, she holds out handwritten manuscript pages and leans in to watch the viewer's face with a warm, hopeful smile. Soft amber desk lamplight warms the paper and teacups between them.",
+    "promptProse": "She sits gracefully at a dark polished study table, gathering a neat stack of handwritten manuscript sheets between both hands while looking down with a gentle, expectant smile. A brass-accented fountain pen rests beside a porcelain teacup steaming faintly on a round saucer in the lower foreground. Loose paper clips, a small bottle of sepia ink, a cloth bookmark strip, and marginal pencil notes crowd the edge of the open folio. On the left, a pleated fabric desk lamp radiates amber warmth across stacked hardcover volumes, while on the right tall cedar bookshelves and a shadowed curtain recede into quiet night darkness. Warm tungsten glow illuminates soft paper grain against cool indigo room shadows as a tiny curl of steam drifts upward, captured from a slightly elevated three-quarter candid wide angle.",
+    "animaCaption": "She sits at a wooden study table aligning crisp handwritten manuscript pages with both hands, looking downward with a soft pleased smile. An open inkwell, a slim fountain pen, and a steaming porcelain teacup occupy the table edge near her. Scattered brass paper clips, a folded blotter card, and annotated draft slips lie tucked between stacked books. On the left sits a glowing pleated table lamp, while dark wooden bookshelves and drawn curtains fill the shadowy right background. Rich amber lamp light contrasts with deep blue night shadows as delicate steam curls upward, framed from a slightly elevated three-quarter wide view.",
     "promptTokens": [
-      "sitting",
-      "leaning forward",
-      "holding paper",
-      "manuscript",
-      "teacup",
-      "study",
-      "looking at viewer",
-      "warm smile",
-      "indoors",
-      "night",
-      "lamplight",
-      "soft lighting",
-      "upper body",
-      "eye level"
+      "sitting at desk",
+      "sorting manuscript pages",
+      "looking down",
+      "gentle smile",
+      "off-camera gaze",
+      "handwritten paper stack",
+      "dark wooden table",
+      "fountain pen",
+      "sepia ink bottle",
+      "porcelain teacup",
+      "tea saucer",
+      "rising steam",
+      "brass paper clips",
+      "cloth bookmark",
+      "pleated table lamp",
+      "amber tungsten glow",
+      "stacked hardcover books",
+      "cedar bookshelves",
+      "quiet study room",
+      "drawn curtains",
+      "night interior",
+      "warm versus cool contrast",
+      "indigo shadows",
+      "textured paper grain",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "stack of cream handwritten manuscript pages with ink annotations and brass clips",
+        "bbox": [
+          0.56,
+          0.34,
+          0.82,
+          0.62
+        ]
+      },
+      {
+        "caption": "pleated fabric table lamp casting warm amber glow across hardcover books",
+        "bbox": [
+          0.16,
+          0.06,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "steaming white porcelain teacup resting on matching saucer beside fountain pen",
+        "bbox": [
+          0.62,
+          0.64,
+          0.86,
+          0.84
+        ]
+      }
+    ]
   }
 }

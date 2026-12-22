@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_alisa_mikhailovna_kujou_glasshouse_herb_label",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19002,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-22T18:40:39.819766+00:00",
   "data": {
     "id": "pc_alisa_mikhailovna_kujou_glasshouse_herb_label",
     "characterId": "alisa_mikhailovna_kujou",
     "outfitId": "summer_sundress",
     "title": "艾莉莎 · 给迷迭香留个位置",
-    "description": "温室台边排了三盆几乎一样的幼苗。艾莉莎把写好的木签插进最矮的花盆，指背蹭到一点泥。她将花盆往旁边移开，给后面那盆让出一格日照。",
-    "location": "植物园温室的苗架边",
-    "action": "把木签插到小花盆里，再移动花盆",
+    "description": "午后柔光穿过植物园温室的雾面玻璃，她坐在矮木凳上俯身把刻字木签插进迷迭香小盆，仔细挪出通风位置。",
+    "location": "植物园温室的木制苗架边",
+    "action": "坐在苗架前的矮凳上低头专注，双手将小木签插进迷迭香花盆并轻轻调整盆距",
     "timeOfDay": "午后",
-    "lighting": "玻璃顶的漫射光照亮叶尖和冰蓝开衫",
-    "camera": "crisp waist-up medium shot beside sunlit greenhouse potting bench framing hands and herb pots",
-    "mood": "专心、整理完后松了口气",
+    "lighting": "透亮午后天光均匀洒落水汽与青翠叶尖，阴影清澈轻盈",
+    "camera": "斜侧微俯广角拍摄，纳入层叠苗架与明亮玻璃穹顶，横图构图",
+    "mood": "清新专注、宁静舒缓、草木芬芳",
     "category": "日常",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "flower_pot",
       "potted_plant",
@@ -33,31 +33,77 @@
       "upper_body"
     ],
     "promptTokens": [
-      "botanical greenhouse",
-      "potting bench",
-      "small terracotta pots",
-      "herb seedlings",
-      "standing",
-      "leaning slightly forward",
-      "inserting wooden plant marker",
-      "soil on knuckle",
+      "crouching",
       "looking down",
-      "focused gentle expression",
-      "glass roof",
-      "afternoon",
-      "diffused greenhouse light",
-      "soft sunlight",
-      "medium shot",
-      "upper body",
-      "depth of field"
+      "wooden marker",
+      "rosemary plant",
+      "botanical glasshouse",
+      "wooden seedling rack",
+      "terracotta pots",
+      "brass misting bottle",
+      "peat cups",
+      "soil flecks",
+      "wooden pencil",
+      "kraft markers",
+      "hanging fern baskets",
+      "steel greenhouse arch",
+      "misted glass panes",
+      "slatted wood shelf",
+      "diffused afternoon light",
+      "pale soft shadows",
+      "moisture droplets",
+      "gentle breeze",
+      "fresh greenery",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "calm focus",
+      "natural textures",
+      "airy space"
     ],
-    "promptProse": "Framed in a crisp waist-up medium shot beside a sunlit botanical greenhouse bench lined with neat rows of herb seedlings, Alya leans slightly forward pushing a wooden plant marker into the smallest pot with a faint smudge of soil on her knuckle, ready to shift the pot into better light. Soft diffused afternoon light through the glass roof brightens the tender leaves.",
-    "animaCaption": "In a crisp waist-up medium shot at a sunlit greenhouse potting bench, she leans slightly forward pushing a wooden marker into a small herb pot with a focused expression in diffused glass-roof daylight.",
+    "promptProse": "She crouches carefully beside a tiered wooden seedling rack inside the botanical glasshouse, looking down thoughtfully while pressing a narrow wooden marker into a small rosemary pot and sliding it into an open spot. Rows of clay herb planters, a brass watering mist bottle, and a stacked tray of empty peat cups line the sunlit bench. Scattered soil flecks, a tiny wooden pencil, and folded kraft paper markers rest neatly along the slatted plank edge. Whitewashed glass panes flood the left wall with soft glare, trailing fern baskets hang along the right beam, and arched steel greenhouse frames curve softly into the bright background. Diffused afternoon sunlight illuminates glistening moisture droplets against cool pale shadows as breeze stirs fine leaves, captured in a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She crouches next to a wooden rack inside a bright botanical greenhouse, gazing down while pressing a wooden label into a small rosemary pot. Terracotta herb pots, a brass misting bottle, and empty peat cups crowd the sunlit slatted shelf. Loose soil specks, a short pencil, and stacked wood markers lie neatly near the edge. Bright glass panes fill the left wall, hanging fern baskets frame the right, and curved steel arches fade gently behind. Soft afternoon rays light tiny water droplets over pale shadows, captured in a candid elevated three-quarter wide shot.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "small clay pot of fresh rosemary with wooden tag",
+        "bbox": [
+          0.56,
+          0.36,
+          0.74,
+          0.52
+        ]
+      },
+      {
+        "caption": "brass misting bottle resting beside seedling pots",
+        "bbox": [
+          0.54,
+          0.66,
+          0.76,
+          0.82
+        ]
+      },
+      {
+        "caption": "hanging fern basket silhouetted near the glass roof",
+        "bbox": [
+          0.1,
+          0.72,
+          0.36,
+          0.9
+        ]
+      }
     ]
   }
 }

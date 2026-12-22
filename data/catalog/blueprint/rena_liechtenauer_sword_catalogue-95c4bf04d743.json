@@ -1,47 +1,95 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_sword_catalogue",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2422,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "rena_liechtenauer_sword_catalogue",
     "characterId": "rena_liechtenauer",
     "outfitId": "hoori_kimono",
     "title": "蕾娜·莉希特娜瓦 · 刀剑图录",
     "category": "传统文化",
-    "description": "蕾娜在书店翻到一本刀剑图录，指尖停在刀镡的插图旁。她侧过头，想把新看到的细节讲给身边的人听。",
-    "location": "bookshop",
-    "action": "在书店翻阅刀剑图录，指尖停在刀镡插图旁，侧头向身边人兴奋讲解",
+    "description": "午后静谧的旧书店木桌旁，翻开的精装刀剑图录摊在桌面上，她斜坐在圆木凳上，指尖轻点刀镡插图页，眉眼微扬侧首微笑。",
+    "location": "古色古香的街角书店阅读角，胡桃木书架、旧书堆与温暖台灯",
+    "action": "斜坐在书店阅读桌前的木凳上，一手轻点摊开图录上的精细插图，侧首兴致盎然望向一旁",
     "timeOfDay": "afternoon",
-    "lighting": "window light",
-    "camera": "three quarter view, medium shot",
-    "mood": "兴奋",
-    "promptProse": "Inside a quiet wood-shelved bookshop on a bright afternoon, Lena stands in her white kimono top and red pleated hakama-style skirt holding open a thick illustrated sword catalogue. With one fingertip resting excitedly beside a detailed drawing of a carved sword guard, she turns her head eagerly to share the discovery with her companion. Warm afternoon window light falls across the open pages, stacked paperbacks, and her braided low ponytail.",
+    "lighting": "午后斜射窗光与桌面暖黄绿罩灯交融，突出纸张油墨与木纹质感",
+    "camera": "略高的侧前方广角构图，自然呈现图录细节与书店纵深",
+    "mood": "雀跃、专注、充满热爱的兴致",
+    "promptProse": "She sits slightly turned on a round wooden stool beside the low bookstore reading table, looking eagerly to the side while one fingertip rests right beside an engraved sword guard illustration inside an open hardcover catalogue. Stacked reference volumes, a small ceramic saucer of barley tea, and a thin brass bookmark lie neatly beside the open spread. Everyday shop clutter fills the surrounding corner: handwritten index divider cards tucked into shelves, a slightly tilted pair of wooden bookends, and soft dust motes floating through the sunbeam. Tall walnut bookcases brimming with stitched bindings line the left side, while the right opens past an antique glass-paned cabinet toward the sunny alley outside. Warm afternoon sunlight mixes evenly with a soft amber table lamp glowing over cream pages, captured in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "standing",
-      "holding book",
-      "open book",
-      "pointing",
-      "excited",
-      "smile",
-      "looking aside",
-      "bookstore",
-      "bookshelf",
-      "window light",
-      "afternoon",
-      "indoors",
-      "three quarter view",
-      "medium shot"
+      "sitting on stool",
+      "pointing at book",
+      "looking to the side",
+      "off-camera gaze",
+      "open illustrated catalogue",
+      "engraved blade diagram",
+      "wooden reading table",
+      "stacked reference books",
+      "barley tea cup",
+      "brass bookmark",
+      "handwritten divider cards",
+      "wooden bookends",
+      "floating dust motes",
+      "walnut bookcases",
+      "stitched book bindings",
+      "antique glass cabinet",
+      "sunlit window light",
+      "amber table lamp",
+      "cream paper texture",
+      "photo background",
+      "cozy traditional bookshop",
+      "warm shadow depth",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "enthusiastic calm mood"
     ],
-    "animaCaption": "Standing among the wooden bookshop shelves in her white kimono and red pleated skirt, Lena holds open an illustrated sword catalogue and points eagerly to a sword-guard diagram as she turns to speak. Afternoon window light brightens the open pages and nearby shelves.",
+    "animaCaption": "She sits turned on a wooden stool at the bookstore table, looking eagerly sideways while pointing to a guard illustration in an open catalogue. Stacked reference books, barley tea, and a brass bookmark rest nearby. Index divider cards, tilted bookends, and floating dust add realism. Tall walnut shelves line the left while an antique glass cabinet frames sunny street light on the right. Afternoon sun blends with amber lamplight in a slightly elevated three-quarter wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "open illustrated catalogue and barley tea on table",
+        "bbox": [
+          0.58,
+          0.54,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "tall walnut bookcases packed with stitched bindings",
+        "bbox": [
+          0.1,
+          0.03,
+          0.84,
+          0.26
+        ]
+      },
+      {
+        "caption": "antique glass-paned cabinet near sunny window",
+        "bbox": [
+          0.12,
+          0.64,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

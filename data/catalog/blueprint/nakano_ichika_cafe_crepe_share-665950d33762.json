@@ -1,46 +1,95 @@
 {
   "kind": "blueprint",
   "id": "nakano_ichika_cafe_crepe_share",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1953,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "nakano_ichika_cafe_crepe_share",
-    "title": "中野一花 · 街角可丽饼的双人分享",
+    "title": "中野一花 · 街角可丽饼的秋日小憩",
     "outfitId": "actress_trench_coat",
     "category": "街头约会",
-    "description": "秋意渐浓的林荫大道旁，一花双手小心捧着盛满草莓与奶油的可丽饼递到少年唇边，笑眼弯弯地发出俏皮的分享邀请。",
-    "recommendedSize": "832x1216",
+    "description": "金黄银杏叶铺满的秋日林荫道木椅上，她放松坐着双手捧起草莓奶油可丽饼，低头露出俏皮温暖的浅笑。",
+    "recommendedSize": "1536x960",
     "location": "autumn street sidewalk",
-    "action": "秋意渐浓的林荫大道旁，一花双手小心捧着盛满草莓与奶油的可丽饼递到少年唇边",
+    "action": "坐在秋日林荫道木椅上，双手捧着草莓奶油可丽饼低头浅笑",
     "timeOfDay": "day",
-    "lighting": "soft autumn afternoon sunshine",
-    "camera": "close-up",
-    "mood": "温存与俏皮",
-    "promptProse": "On a golden autumn tree-lined street, Nakano Ichika offers a strawberry cream crepe directly toward the viewer with both hands. Her warm trench coat and joyful, sparkling smile create an intimate, charming afternoon date atmosphere.",
+    "lighting": "秋日午后暖金色斜阳穿过稀疏枫叶与银杏，在木椅与石板人行道上洒下斑驳碎光",
+    "camera": "slightly elevated three-quarter candid wide shot, autumn bokeh, depth of field",
+    "mood": "轻松、俏皮、充满秋日街头约会的甜蜜烟火气",
+    "promptProse": "She sits casually on a slatted wooden sidewalk bench under golden ginkgo trees, cradling a paper-wrapped strawberry cream crepe in both hands while looking down at the fruit topping with a playful warm smile. A small canvas tote bag rests beside her elbow next to an iced coffee cup with condensation glistening along its clear lid. Crisp fallen yellow leaves drift across the damp brick pavement beside a small wooden menu chalkboard propped against the cafe facade. Warmly lit bakery windows border the left edge, an ornate iron streetlamp and bicycle rack line the right, and softly blurred autumn pedestrians stroll past storefronts down the sunlit street background. Dappled golden afternoon sunlight cuts cleanly across cool violet-gray shadows as loose leaves flutter gently in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "leaning forward",
-      "holding food",
-      "offering food",
-      "crepe",
-      "strawberry",
-      "smile",
-      "blush",
-      "looking at viewer",
-      "autumn leaves",
-      "sidewalk",
-      "afternoon",
-      "sunlight",
+      "sitting on wooden bench",
+      "holding crepe",
+      "looking down",
+      "playful smile",
+      "off-camera gaze",
+      "strawberry cream crepe",
+      "wax paper wrapper",
+      "canvas tote bag",
+      "iced coffee cup",
+      "condensation droplets",
+      "golden ginkgo trees",
+      "fallen yellow leaves",
+      "brick sidewalk",
+      "wooden chalkboard sign",
+      "bakery display window",
+      "iron streetlamp",
+      "bicycle rack",
+      "blurred street background",
+      "autumn afternoon sunlight",
+      "dappled leaf shadows",
+      "cool violet-gray shadows",
+      "falling leaf motion",
+      "warm autumn palette",
+      "street cafe vibe",
+      "slightly elevated angle",
       "three-quarter view",
-      "close-up",
-      "depth of field"
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Leaning forward on the leaf-strewn autumn sidewalk, she holds out a strawberry cream crepe in both hands with a teasing, curved-eye smile. Soft afternoon sunlight warms her flushed cheeks beneath the golden trees.",
+    "animaCaption": "She sits relaxed on a slatted wooden bench beneath golden autumn trees, holding a paper-wrapped strawberry cream crepe while smiling warmly down at the berries. A canvas tote bag and an iced coffee cup with condensation droplets rest neatly on the bench beside her. Fallen yellow ginkgo leaves scatter along the brick sidewalk next to a wooden chalkboard menu sign. Glowing bakery glass fronts frame the left, an iron streetlamp stands on the right, and distant autumn storefronts fade into soft bokeh behind her. Warm dappled sunlight contrasts with cool pavement shadows as drifting leaves fall in a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "characterId": "nakano_ichika"
+    "characterId": "nakano_ichika",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "canvas tote bag and iced coffee cup on wooden bench",
+        "bbox": [
+          0.56,
+          0.68,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "wooden chalkboard menu sign beside warm bakery window",
+        "bbox": [
+          0.44,
+          0.04,
+          0.88,
+          0.26
+        ]
+      },
+      {
+        "caption": "ornate iron streetlamp set near fallen yellow leaves",
+        "bbox": [
+          0.06,
+          0.78,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

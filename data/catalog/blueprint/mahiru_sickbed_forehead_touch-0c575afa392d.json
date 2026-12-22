@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "mahiru_sickbed_forehead_touch",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1474,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:42:14.601948+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "mahiru_sickbed_forehead_touch",
     "title": "椎名真昼 · 床头换好的温热毛巾",
     "category": "专属羁绊",
     "characterId": "shiina_mahiru",
     "outfitId": "sfw_care_cardigan",
-    "description": "真昼穿薄荷绿开衫和灰色家居长裤，坐在床边把折好的温热毛巾放到床头托盘。她用指背试了试温度，确认合适后向画面外轻轻点头；亚麻金长发束到肩后，关切的神情安静而踏实。",
-    "location": "卧室床头",
-    "action": "坐在床边，用指背轻贴托盘上的温热毛巾，向画外的人轻轻点头",
+    "description": "傍晚安静的卧室里只亮着柔和的暖黄床头灯，窗外暮色渐沉。她轻坐在床沿旁，用指背仔细轻试木托盘上叠好的温热软布温度，低头专注照料。",
+    "location": "quiet cozy bedroom beside bed at evening",
+    "action": "坐在卧室床边，用指背轻试木托盘上温热软布的温度，低头专注照料床头。",
     "timeOfDay": "evening",
-    "lighting": "soft bedside lighting",
-    "camera": "three quarter view, medium shot",
-    "mood": "深切关爱、心跳零距离",
+    "lighting": "warm amber bedside lamp casting intimate pools of golden light across soft bedding against cool dusky twilight outside the window",
+    "camera": "slightly elevated three-quarter wide shot across the foot of the bed, gentle shallow depth of field",
+    "mood": "tender, hush, deeply caring evening",
     "sceneTags": [
       "sitting_beside_bed",
       "folded_towel",
@@ -28,25 +28,40 @@
       "soft_bedside_light",
       "medium_shot"
     ],
-    "promptProse": "Seated gently at the edge of the bedroom bed in the evening wearing her soft sage-mint cashmere cardigan over wide grey lounge trousers, Mahiru keeps her long flaxen hair gathered neatly behind her shoulder. Resting a freshly folded warm towel onto the small tray beside the bed, she tests its warmth lightly with the backs of her fingers before nodding softly toward the off-frame viewer with quiet, reassuring care. Dim warm bedside lamplight softens the bedroom linens and her tender gaze.",
+    "promptProse": "She sits perched along the soft edge of a tidy mattress, resting the back of her fingers gently against a folded warm linen cloth on a wooden tray while looking down with quiet care. On the walnut bedside table stand a steaming ceramic basin, a digital thermometer beside its case, and a glass tumbler of honey tea. Thoughtful details appear nearby, including a wrinkled corner of the soft blanket, a paper tissue tucked in its box, and a folded memo card propped against the lamp. To the left sheer evening curtains frame indigo twilight glass, to the right the glowing lamp bathes plaster walls in peach light, and a wooden bookshelf settles into the calm background. Warm lamp glow meets cool dusk blue as delicate steam rises in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "sitting",
-      "on bed",
-      "towel",
-      "tray",
-      "looking at viewer",
-      "concerned",
-      "gentle smile",
-      "bedroom",
-      "nightstand",
-      "lamp",
-      "warm lighting",
-      "evening",
-      "three quarter view",
-      "medium shot"
+      "sitting on bed edge",
+      "testing linen cloth",
+      "looking down",
+      "off-camera gaze",
+      "warm linen cloth",
+      "wooden tray",
+      "soft blanket",
+      "walnut nightstand",
+      "steaming water basin",
+      "thermometer case",
+      "honey tea glass",
+      "tissue box",
+      "handwritten note",
+      "bedside lamp",
+      "amber lamp glow",
+      "sheer curtains",
+      "indigo twilight window",
+      "plaster wall",
+      "wooden bookshelf",
+      "framed prints",
+      "steam wisps",
+      "intimate warm light",
+      "cool dusk shadows",
+      "warm-cool contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -54,7 +69,42 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Seated at the bed edge in her soft mint cashmere cardigan, Mahiru tests the warmth of a folded towel on the bedside tray with the backs of her fingers and nods gently toward the viewer. Warm evening lamplight illuminates her quiet, caring expression.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits perched along the edge of a soft bed, testing a folded warm linen cloth on a wooden tray with the back of her fingers while looking down attentively. A walnut nightstand holds a steaming water basin, a thermometer case, and a glass of honey tea. A wrinkled soft blanket corner, a tissue box, and a small handwritten note add tender everyday detail. Indigo twilight windows sit on the left, a glowing amber bedside lamp warms the right, and a wooden bookshelf fades softly into the background. Warm golden light contrasts with cool dusk shadows as delicate steam rises in a candid wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "walnut nightstand with bedside lamp, basin, and tea glass",
+        "bbox": [
+          0.34,
+          0.62,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "wooden bedside tray holding folded warm linen cloth",
+        "bbox": [
+          0.6,
+          0.36,
+          0.86,
+          0.64
+        ]
+      },
+      {
+        "caption": "twilight window behind sheer pale bedroom curtains",
+        "bbox": [
+          0.06,
+          0.02,
+          0.64,
+          0.24
+        ]
+      }
+    ]
   }
 }

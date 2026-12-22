@@ -1,44 +1,58 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_after_evening_walk",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2492,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-08T12:45:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "shiiba_tsumugi_after_evening_walk",
     "characterId": "shiiba_tsumugi",
     "outfitId": "dark_jacket",
-    "title": "椎叶紬 · 牵着手回家",
+    "title": "椎叶紬 · 路灯下的晚归长椅",
     "category": "恋爱后日谈",
-    "description": "晚饭后的街道很安静。紬伸手牵住你，走了一段才小声说，她以前想过很多次这样的夜晚。",
+    "description": "傍晚的微风带着凉意，她坐在温暖路灯洒下的街角木长椅上，双手轻交叠在身侧纸袋旁，侧首微笑望向渐渐亮起灯火的静谧小镇街道。",
     "location": "quiet town street",
-    "action": "holding her partner’s hand while walking home",
+    "action": "坐在温暖路灯下的街角木长椅上，侧首微笑望向静谧小镇街道",
     "timeOfDay": "evening",
-    "lighting": "streetlight",
-    "camera": "intimate first-person slightly low three-quarter street angle looking ahead as she walks hand-in-hand looking back warmly, cowboy shot",
-    "mood": "安心",
-    "promptProse": "Captured from an intimate POV slightly low three-quarter cowboy angle along a quiet lamplit town street after dinner, Tsumugi walks ahead reaching one hand warmly back toward the viewer and turning over her shoulder with a gentle, trusting smile. Warm streetlamps cast soft golden highlights and dreamy bokeh down the peaceful lane.",
+    "lighting": "黄昏余晖与街角暖黄色路灯交织，柔和暗影沿沥青路面铺展",
+    "camera": "slightly low side-angled wide shot, cinematic dusk bokeh，宽画幅",
+    "mood": "温柔、宁静、归途余韵",
+    "promptProse": "She sits relaxed on a weathered slatted wooden bench under a glowing streetlamp, looking to the side with a gentle smile toward the quiet town lane. A kraft paper bakery bag folded at the top rests beside her, alongside a compact thermos flask with its lid slightly unscrewed. Around the bench base sit a few fallen autumn leaves, a crumpled receipt tucked under the bag handle, and faint scuff marks on the damp sidewalk pavers. A tall iron lamppost and trimmed hedge anchor the left edge, while low residential roofs, utility poles, and distant lit windows recede along the right curve of the road. Amber lamp glow contrasts against the cooling indigo sky as moths drift past the bulb, captured in a slightly low angled wide shot.",
     "promptTokens": [
-      "quiet town street",
-      "evening streetlamps",
-      "walking",
-      "looking back",
-      "looking at viewer",
-      "reaching hand toward viewer",
-      "warm trusting smile",
-      "night",
-      "warm streetlight glow",
-      "soft night bokeh",
-      "pov",
+      "sitting",
+      "bench",
+      "looking to the side",
+      "soft smile",
+      "wooden slats",
+      "kraft paper bag",
+      "bakery bag",
+      "thermos flask",
+      "iron streetlamp",
+      "warm amber glow",
+      "fallen leaves",
+      "paper receipt",
+      "sidewalk pavers",
+      "trimmed hedge",
+      "utility poles",
+      "power lines",
+      "quiet street",
+      "lit windows",
+      "distant rooftops",
+      "indigo dusk sky",
+      "fluttering moths",
+      "evening breeze",
+      "warm-cool contrast",
+      "dusk bokeh",
       "slightly low angle",
-      "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "side-angled view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "From an intimate POV slightly low three-quarter cowboy angle on a quiet lamplit night street, she walks reaching one hand back toward the viewer with a warm trusting smile under glowing streetlamp bokeh.",
+    "animaCaption": "She sits on a wooden bench beneath a glowing streetlamp, smiling softly off to the side down a quiet town street. A folded kraft bakery bag and a small thermos flask rest beside her on the slats. Fallen autumn leaves, a stray paper receipt, and damp stone pavers gather around the bench. An iron lamppost rises along the left edge while shadowed rooftops and utility wires trail into the right distance. Warm amber lamplight meets cool dusk blue as moths flutter overhead in a slightly low wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "R15",
@@ -54,6 +68,41 @@
       "pov",
       "slightly_low_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a folded kraft bakery bag and metal thermos flask on the bench",
+        "bbox": [
+          0.56,
+          0.64,
+          0.82,
+          0.86
+        ]
+      },
+      {
+        "caption": "a tall iron streetlamp emitting warm amber light",
+        "bbox": [
+          0.02,
+          0.04,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "utility poles and glowing residential windows down the dusk road",
+        "bbox": [
+          0.22,
+          0.72,
+          0.62,
+          0.98
+        ]
+      }
     ]
   }
 }

@@ -1,46 +1,95 @@
 {
   "kind": "blueprint",
   "id": "michiru_morning_genkan_guitar_bag_pounce",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2626,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "michiru_morning_genkan_guitar_bag_pounce",
-    "title": "冰堂美智留 · 清晨玄关前的挂人式扑抱",
+    "title": "冰堂美智留 · 清晨玄关的吉他软包整装",
     "category": "校园日常",
     "outfitId": "tsubaki_sleeveless_sailor_uniform",
-    "description": "安芸家清晨阳光普照的玄关前，美智留身后背着沉重的吉他软包，两手一把挂在你脖子上整个人向前扑抱过来，笑容灿烂又大大咧咧，毫无男女边界感。",
+    "description": "清晨灿烂的阳光照透郊区住宅的木质玄关，门外微风带来草木清香。她坐在木阶边缘利落地拉上吉他软包拉链，侧目望向明亮的门框露出元气灿烂的笑颜。",
     "location": "bright morning suburban home entrance entryway bathed in golden doorway sunlight",
-    "action": "安芸家清晨阳光普照的玄关前，美智留身后背着沉重的吉他软包",
+    "action": "坐在清晨阳光普照的玄关木阶上，双手利落拉好吉他软包拉链，侧目露出灿烂笑颜。",
     "timeOfDay": "早晨",
-    "lighting": "大门照入的灿烂清晨朝霞金芒",
-    "camera": "close-up medium shot",
-    "mood": "大条率直",
-    "promptProse": "Michiru lunges forward at the front door with her heavy guitar gig-bag, wrapping her arms around partner neck with a loud, radiant morning greeting.",
+    "lighting": "radiant golden morning sunlight pouring straight through the half-open front door, casting crisp long diagonal shadows across cool slate entryway tiles",
+    "camera": "low-angle candid wide shot from inside the cool entryway looking diagonally toward the glowing doorway",
+    "mood": "energetic, bright, hopeful morning departure",
+    "promptProse": "She sits perched on a warm polished cedar step inside the entryway, zipping closed a padded charcoal guitar gig bag while turning sideways with a bright smile toward the open door. Next to the bag rest a scuffed canvas key pouch, a silver wristwatch, and a chilled bottle of green tea. Morning rush clutter dots the threshold, including a stray guitar pick on wood, a tipped mail flyer near the baseboard, and sunlit dust specks. To the left a pale oak cabinet holds a ceramic key dish and succulent, to the right the ajar glass door pours golden greenery across slate tiles, and wooden stairs climb into shadow in the background. Radiant doorway backlight wraps golden rim light across cool shadows as dust glints in a low-angle candid wide shot.",
     "promptTokens": [
-      "house entrance",
-      "doorway",
-      "guitar bag",
-      "arms around neck",
-      "hugging",
-      "leaning forward",
-      "beaming smile",
-      "open mouth",
-      "looking at viewer",
-      "morning",
-      "sunlight",
-      "sunbeam",
-      "eye level",
-      "three-quarter view"
+      "sitting on wooden step",
+      "zipping guitar bag",
+      "looking to the side",
+      "off-camera gaze",
+      "bright smile",
+      "guitar gig bag",
+      "cedar entryway step",
+      "canvas key pouch",
+      "silver wristwatch",
+      "green tea bottle",
+      "guitar pick",
+      "mail flyer",
+      "oak storage cabinet",
+      "ceramic key dish",
+      "potted succulent",
+      "ajar front door",
+      "grey entryway tiles",
+      "doorstep mat",
+      "wooden hallway stairs",
+      "morning greenery",
+      "golden morning backlight",
+      "cool slate shadows",
+      "floating dust motes",
+      "warm rim light",
+      "low-angle view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
-    "animaCaption": "Bursting into the sunlit front entrance with a heavy guitar bag strapped across her back, Michiru throws both arms around her partner's neck in a carefree morning hug. Golden sunrise beams stream through the open doorway behind her laughing grin.",
+    "animaCaption": "She sits perched on a polished cedar step in a sunlit entryway, zipping closed a charcoal guitar gig bag while looking toward the open door with a bright smile. A canvas key pouch, a silver wristwatch, and a bottle of green tea rest beside the bag. A stray guitar pick, a fallen mail flyer, and sunlit threshold dust add lively realism. An oak cabinet with a key dish and succulent sits on the left, the sunlit doorway opens on the right, and dim stairs rise behind. Golden morning backlight meets cool slate shadows in a low-angle candid wide shot.",
     "characterId": "hyoudou_michiru",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "padded charcoal guitar gig bag resting on sunlit cedar step",
+        "bbox": [
+          0.54,
+          0.44,
+          0.94,
+          0.8
+        ]
+      },
+      {
+        "caption": "pale oak cabinet topped with ceramic key dish and succulent",
+        "bbox": [
+          0.22,
+          0.02,
+          0.78,
+          0.24
+        ]
+      },
+      {
+        "caption": "half-open glass-paneled front door pouring golden morning sunlight",
+        "bbox": [
+          0.06,
+          0.7,
+          0.74,
+          0.98
+        ]
+      }
+    ]
   }
 }

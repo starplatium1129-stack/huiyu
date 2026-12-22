@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "futaba_rio_sfw_b8_04",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 61,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "futaba_rio_sfw_b8_04",
     "title": "双叶理央 · 物理实验室的白色誓约",
     "category": "圣洁花嫁",
     "characterId": "futaba_rio",
     "outfitId": "sfw_bridal_lab_flowers",
-    "description": "理央穿着带银灰腰带的简洁婚纱坐在实验台旁，黑框眼镜与头纱被她分开放好；她用小量筒做花瓶，把蓝色小花插入其中，抬眼时理性神情被温柔取代。",
+    "description": "午后的物理实验室被布置成安静典雅的仪式角落。她坐在实验台旁，专注地将蓝色花枝插入透明玻璃量筒，低头露出一抹温柔浅笑。",
     "location": "science lab converted into a quiet ceremony room",
-    "action": "实验台旁用量筒插花，精准调整花枝后露出意外温柔的笑",
+    "action": "坐在实验台旁专注地将蓝色花枝插入玻璃量筒，低头露出一抹温柔浅笑",
     "timeOfDay": "午后",
-    "lighting": "cool daylight mixed with warm task lamps",
-    "camera": "cowboy shot, eye level",
-    "mood": "理性少女的温柔实验",
+    "lighting": "soft bright afternoon window light glinting off clean glassware against muted slate shadows",
+    "camera": "slightly elevated three-quarter candid wide shot along lab bench, shallow depth of field",
+    "mood": "pure, calm, tender",
     "sceneTags": [
       "wedding_dress",
       "laboratory",
@@ -29,21 +29,39 @@
       "veil_set_aside",
       "glasses_on_table"
     ],
-    "promptProse": "She adjusts the blue flower stems in a graduated cylinder with both hands and looks toward the viewer. Her glasses and veil rest separately on the bench; cool daylight meets a warm task lamp on the glass.",
+    "promptProse": "Sitting poised on a tall steel lab stool beside a dark slate workbench, she looks down with a quiet smile while guiding a slender blue flower stem into a tall glass graduated cylinder. A clean ceramic dish holding clipped white petals, a pair of metal floral shears, and a neat bundle of pale eucalyptus sprigs rest beside the glassware. Loose water droplets, a small folded linen cloth, and a chalk-marked measurement notebook clutter the smooth bench edge. Tall frosted laboratory windows diffuse soft light from the left wall, glass-fronted supply cabinets line the right aisle, and a dark chalkboard draped with white tulle drapes fades softly into the background. Bright afternoon window daylight glints sharply off clear glass cylinders against muted charcoal shadows as a single stray leaf settles gently onto the slate, shot from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "blue flowers",
-      "graduated cylinder",
-      "laboratory",
-      "cowboy shot",
-      "both hands",
-      "looking at viewer",
-      "daylight",
-      "task lamp"
+      "sitting on stool",
+      "looking down",
+      "off-camera gaze",
+      "arranging blue flower",
+      "glass graduated cylinder",
+      "slate lab bench",
+      "ceramic dish",
+      "white petals",
+      "metal shears",
+      "eucalyptus sprigs",
+      "water droplets",
+      "folded linen cloth",
+      "open notebook",
+      "frosted lab windows",
+      "glass supply cabinets",
+      "dark chalkboard",
+      "draped white cloth",
+      "science lab",
+      "gentle afternoon light",
+      "glass reflections",
+      "charcoal shadows",
+      "quiet ceremony",
+      "minimal clutter",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -53,6 +71,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "Her glasses and veil rest on the bench beside the flower-filled cylinder."
+    "animaCaption": "She sits on a metal lab stool beside a dark slate counter, smiling softly downward as she places a blue flower stem into a glass graduated cylinder. Nearby rest a ceramic dish with white petals, metal shears, and fresh eucalyptus sprigs on the bench. Tiny water droplets, a folded linen cloth, and an open notebook sit near the smooth slate edge. Bright frosted windows glow on the left, glass cabinets line the right, and a chalkboard with draped white cloth softens the background. Crisp afternoon light sparkles on clear glassware against cool slate shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.32,
+      0.9,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass graduated cylinder holding slender blue flower stems on slate bench",
+        "bbox": [
+          0.5,
+          0.14,
+          0.86,
+          0.34
+        ]
+      },
+      {
+        "caption": "frosted tall laboratory windows diffusing bright daylight on left",
+        "bbox": [
+          0.05,
+          0.02,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "glass-fronted laboratory supply cabinet along the right wall",
+        "bbox": [
+          0.06,
+          0.74,
+          0.68,
+          0.97
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shorekeeper_sfw_b7_05",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1643,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "shorekeeper_sfw_b7_05",
-    "title": "守岸人 · 灯塔下的潮汐泳装",
+    "title": "守岸人 · 灯塔下的潮汐贝壳",
     "category": "海滨度假",
     "characterId": "shorekeeper",
     "outfitId": "sfw_beach",
-    "description": "守岸人穿着蓝白泳装坐在浅湾岩石上，蓝色长发与轻纱披肩被海风吹开；她把捡到的发光水母形贝壳放在掌心，抬头看向镜头，像第一次真正享受海水的温度。",
+    "description": "海天交界泛着清澈蓝白微光，她安静坐在黑海岸灯塔下浅湾的光滑岩石上，低头专注凝视掌心散发柔和青蓝色光晕的水母形贝壳。",
     "location": "shallow cove beneath the Black Shores lighthouse",
-    "action": "浅湾岩石上捧发光水母形贝壳，第一次真正享受海水温度",
+    "action": "坐在黑海岸灯塔下浅湾岩石上，低头凝视掌心发光的水母形贝壳",
     "timeOfDay": "日间",
-    "lighting": "soft evening glow on translucent water",
-    "camera": "medium shot, horizontal framing",
-    "mood": "学会把海岸当作假日",
+    "lighting": "清冷海湾天光与掌心贝壳的青蓝色生物荧光相互映衬，水面泛出柔和波光",
+    "camera": "slightly elevated three-quarter wide shot embracing tidal pools and distant lighthouse",
+    "mood": "空灵、静谧、带一丝奇幻微光",
     "sceneTags": [
       "swimsuit",
       "coastal_swimsuit",
@@ -30,20 +30,40 @@
       "sea_breeze",
       "evening_light"
     ],
-    "promptProse": "Seated on the bay rock, Shorekeeper holds a luminous jellyfish-shaped shell in her open palm and looks toward the viewer; its glow shines between her fingers above the evening water.",
+    "promptProse": "She sits gracefully on a flat wave-smoothed boulder at the edge of a shallow tidal cove, looking down softly at a translucent jellyfish-shaped shell glowing faintly cyan in her palms. Clear ripples lap around nearby tidepool stones where tiny silver shells and delicate strands of sea glass rest beneath the surface. Scattered across the dry rock edge are a small woven reed basket, damp kelp ribbons, and glistening salt droplets near her feet. Steep dark cliff rocks and shimmering water pools anchor the left foreground, while a tall white coastal lighthouse glows peacefully against misty horizons on the right background. Cool overcast daylight contrasts gently with the shell's bioluminescent bloom as shallow waves curl smoothly, shot from a slightly elevated three-quarter wide angle.",
     "promptTokens": [
-      "shell",
       "sitting",
-      "rock",
-      "bay",
-      "evening",
-      "medium shot",
-      "holding glowing shell",
-      "looking at viewer",
-      "evening light"
+      "boulder",
+      "looking down",
+      "focused on hands",
+      "glowing shell",
+      "jellyfish shell",
+      "cyan bioluminescence",
+      "shallow cove",
+      "tidepool",
+      "sea glass",
+      "silver shells",
+      "reed basket",
+      "damp kelp",
+      "salt droplets",
+      "near her feet",
+      "dark coastal rocks",
+      "clear ripples",
+      "white lighthouse",
+      "misty horizon",
+      "overcast daylight",
+      "cool tones",
+      "soft water reflection",
+      "ethereal glow",
+      "fantasy coast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "coastal breeze"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -53,6 +73,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "The luminous shell rests in her open palm as she looks toward the viewer from the bay rock."
+    "animaCaption": "She sits on a smooth boulder beside a shallow cove, looking down softly at a glowing cyan jellyfish-shaped shell in her hands. Clear tidepools reveal silver shells and sea glass beneath gentle ripples. A small reed basket, damp kelp, and glistening salt droplets sit near her feet. Dark coastal rocks frame the left foreground while a white lighthouse rises across the misty right horizon. Cool sea light meets gentle cyan bioluminescence in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "a small woven reed basket resting on dark damp cove rocks",
+        "bbox": [
+          0.6,
+          0.1,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "a clear shallow tidepool dotted with silver shells and sea glass",
+        "bbox": [
+          0.58,
+          0.64,
+          0.9,
+          0.96
+        ]
+      },
+      {
+        "caption": "a tall white coastal lighthouse rising through misty sea air",
+        "bbox": [
+          0.06,
+          0.72,
+          0.5,
+          0.94
+        ]
+      }
+    ]
   }
 }

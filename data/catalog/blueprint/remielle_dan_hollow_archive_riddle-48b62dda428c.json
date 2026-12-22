@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_hollow_archive_riddle",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19142,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "remielle_dan_hollow_archive_riddle",
     "characterId": "remielle_dan",
     "title": "蕾米埃尔·丹 · 达识秘阁的旧日谜语博弈",
     "category": "剧情回忆",
-    "action": "披着节杖军中校大衣倚在摆满旧都卷宗与全息星图的书案旁，轻转棋子含笑抛出谜题",
-    "location": "高挑拱窗与悬浮全息星盘辉映的达识结社古籍档案室",
+    "action": "倚在摆满旧都卷宗与全息星图的橡木书案旁，低头轻转棋子含笑沉思",
+    "location": "高挑拱窗与悬浮全息星盘辉映的古籍档案室",
     "timeOfDay": "傍晚",
-    "lighting": "拱窗余晖与淡紫全息星图冷光交错，精细勾勒白色礼服披风金穗与她狡黠沉静的侧颜",
-    "camera": "medium shot, three-quarter view, architectural depth of field",
-    "mood": "神秘优雅、充满试探与知性魅力的旧日虚狩独白",
+    "lighting": "青金全息星光与高窗暮色斜阳的奇幻冷暖交锋",
+    "camera": "略低斜侧宏大广角，突出拱窗与悬浮星盘纵深",
+    "mood": "神秘智性、宿命典雅",
     "adult": false,
     "sampleRating": "All",
     "kreaStyleHint": "cinematic_film_still",
     "animaStyleHint": "cinematic_film_still",
-    "description": "达识结社隐秘档案室的挑高穹顶下，泛黄的旧都战史卷宗与淡紫全息星盘静静并陈。肩披节杖军雪白中校大衣的蕾米埃尔·丹轻倚橡木长案，戴着白手套的指尖漫不经心旋转着一枚琉璃国际象棋。她微微偏头，粉紫双眸透出跨越百年的洞悉与几分促狭笑意——「很可惜，今天的问答游戏就到此为止了……保持神秘感，是为了给下一场重逢预留余地哦。」",
+    "description": "傍晚高挑拱窗与悬浮全息星盘辉映的古籍档案室。她倚在摆满旧都卷宗与星图的橡木书案旁，低头轻转棋子含笑沉思。",
     "outfitId": "scepter_officer_coat",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -35,29 +35,79 @@
       "lore"
     ],
     "promptTokens": [
-      "grand secret archive library",
-      "tall arched windows",
-      "antique oak desk with old files",
-      "glowing violet holographic astrolabe",
-      "leaning against desk",
-      "twirling glass chess piece between gloved fingers",
-      "head tilt",
-      "sly enigmatic smile",
-      "looking at viewer",
-      "dusk window light and violet hologram glow",
-      "medium shot",
-      "three-quarter view",
-      "cinematic depth of field"
+      "leaning on oak desk",
+      "holding chess piece",
+      "looking down",
+      "knowing smile",
+      "off-camera gaze",
+      "inlaid chess board",
+      "holographic astrolabe",
+      "floating star chart",
+      "cyan hologram glow",
+      "wax-sealed scrolls",
+      "ancient archive library",
+      "brass calipers",
+      "glass hourglass",
+      "parchment diagrams",
+      "soaring arched windows",
+      "marble pillars",
+      "tiered wooden shelves",
+      "ancient ledgers",
+      "floating dust particles",
+      "sci-fi fantasy archive",
+      "golden dusk sunbeams",
+      "cool twilight shadows",
+      "ornate brass rings",
+      "mystical atmosphere",
+      "slightly low angle",
+      "dramatic wide shot",
+      "candid framing",
+      "depth of field"
     ],
     "negativeTokens": [
       "swords",
       "battle",
       "blood"
     ],
-    "promptProse": "Framed in a cinematic three-quarter medium shot inside the vaulted secret archive of the Order, Remielle Dan leans effortlessly against an oak desk lined with antique files beneath a glowing violet holographic astrolabe, twirling a glass chess piece in her gloved fingers with a sly, knowing smile toward the viewer.",
-    "animaCaption": "In a cinematic medium shot inside a grand archive with tall arched windows and a glowing violet hologram, she leans against an oak desk twirling a glass chess piece in gloved fingers with an enigmatic sly smile.",
+    "promptProse": "She leans thoughtfully against the carved corner of a massive oak archive desk, rolling a polished obsidian chess piece smoothly between her fingers while looking down at an inlaid stone board with a knowing half-smile. Translucent cyan holographic star charts float silently above brass rings beside thick leather scrolls tied with wax-sealed twine. Fine dust particles, scattered brass calipers, smudged parchment diagrams, and a cooled glass hourglass rest along the cluttered tabletop. On the left, soaring gothic arched windows wash pale blush dusk across marble pillars, while on the right spiraling timber galleries packed with ancient bound ledgers vanish into cavernous height. Ethereal golden hologram light slices cleanly against cool twilight blues as rotating celestial rings turn gently overhead, captured from a slightly low dramatic candid wide angle.",
+    "animaCaption": "She leans beside a grand oak study table rolling a glossy dark chess piece between her fingertips, looking downward with a faint enigmatic smile at a carved strategy board. Floating golden and cyan holographic astrolabes hover softly above rolled parchment scrolls sealed with red wax. Brass measuring dividers, tiny glass ink vials, and loose celestial sketches clutter the aged wood surface. Leftward arched windows bathe marble columns in dusty violet dusk, while multi-tiered ancient bookshelves soar into shadowy heights on the right. Luminous holographic glow clashes with tranquil evening darkness as tiny rune rings slowly rotate, framed from a low cinematic wide view.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.26,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "translucent holographic celestial astrolabe rotating softly above brass rings",
+        "bbox": [
+          0.12,
+          0.56,
+          0.46,
+          0.88
+        ]
+      },
+      {
+        "caption": "inlaid stone chess board beside rolled parchment scrolls sealed with red wax",
+        "bbox": [
+          0.6,
+          0.34,
+          0.88,
+          0.68
+        ]
+      },
+      {
+        "caption": "soaring arched stone window framing dusty violet evening light across marble pillar",
+        "bbox": [
+          0.06,
+          0.04,
+          0.72,
+          0.26
+        ]
+      }
+    ]
   }
 }

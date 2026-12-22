@@ -1,50 +1,98 @@
 {
   "kind": "blueprint",
   "id": "stella_vermillion_academy_uniform_sword_sunset",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2737,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "stella_vermillion_academy_uniform_sword_sunset",
     "characterId": "stella_vermillion",
     "outfitId": "hagun_academy_uniform",
-    "title": "史黛菈 · 破军学园训练场的夕阳剑指",
+    "title": "史黛菈 · 破军学园训练场的夕阳拭剑",
     "category": "校园高光",
-    "description": "黄昏时分空旷的破军学园演武场，金色晚霞将训练场地映得一片赤红。史黛菈身穿黑白修身的破军校服制服，手中名剑妃龙罪剑收于鞘内。微风吹散了她鬓角的火红发丝，制服领口在剧烈训练后微敞，薄汗在夕阳下闪闪发亮。转过身来，皇女拔剑指向你，红眸中闪烁着对对手的认可与少女不加掩饰的爱慕之火。",
-    "action": "身穿黑白修身的破军校服制服，手中名剑妃龙罪剑收于鞘内，微风吹散了她鬓角的火红发丝",
-    "recommendedSize": "832x1216",
-    "location": "open-air martial arts training ground during blazing orange sunset",
+    "description": "炽烈橘金夕阳铺满露天训练场，她坐在木阶上横放宽刃剑细致擦拭剑柄。",
+    "action": "坐在训练场木阶上横放宽刃剑用亚麻布擦拭剑柄",
+    "recommendedSize": "1536x960",
+    "location": "烈日余晖下的露天学园训练场",
     "timeOfDay": "sunset",
-    "lighting": "fiery orange sunset rays casting long dramatic shadows across stone arena",
-    "camera": "cowboy_shot",
-    "mood": "温存与柔媚",
-    "promptProse": "Standing in the academy training arena against a blazing sunset, Stella holds her broadsword sheath with unbuttoned uniform collar. Golden hour light catches her sweat-glistening collarbones as her red eyes burn with fierce, loving intensity.",
+    "lighting": "燃烧般的橘红落日逆光勾勒沙尘与剑刃金属寒光，暗部呈现深紫阴影",
+    "camera": "略低仰角三分之四广角抓拍，浅景深",
+    "mood": "昂扬热血后的沉静蓄力",
+    "promptProse": "Sitting lightly on the weathered timber edge of an arena step, she looks down with quiet focus while drawing a folded linen cloth across the hilt of a broadsword laid across her knees. A small tin of blade oil and a wooden practice rack rest nearby on sunlit planks near her feet. Sparring scuffs mark the pale sand floor below alongside chalk fragments and dusty wisps in the breeze. Low terraced bleachers and chain-link safety barriers line the arena side to the left, while the wide sand ring and blazing orange sunset clouds unfold on the right. Blazing crimson-gold sunset backlighting clashes with deep violet shadows as golden dust motes swirl across the air, captured from a low-angle three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "twintails",
-      "school uniform",
-      "open collar",
-      "bare shoulders",
-      "collarbone",
-      "sword",
-      "sheath",
-      "perspiration",
+      "sitting",
+      "on steps",
+      "looking down",
+      "wiping sword",
+      "broadsword",
+      "linen cloth",
+      "weapon oil",
+      "training ground",
       "arena",
+      "sand floor",
+      "wooden steps",
+      "bleachers",
+      "chain-link fence",
+      "practice rack",
+      "chalk lines",
+      "footprints",
       "sunset",
-      "golden hour",
-      "wind",
-      "passionate gaze",
-      "looking at viewer",
-      "cowboy shot"
+      "orange sky",
+      "blazing light",
+      "backlighting",
+      "dust motes",
+      "warm lighting",
+      "violet shadows",
+      "determined",
+      "martial arts",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Stella holding her sword in a sun-drenched training arena at sunset, her red eyes burning.",
+    "animaCaption": "Sitting on the timber steps of an open-air martial arts arena, she looks down quietly while wiping the hilt of a broadsword laid across her knees with a linen cloth. A small oil tin rests beside a wooden practice rack near her feet. Fresh sparring scuffs, chalk dust, and pale footprints crisscross the sandy training ground below. Weathered bleachers and mesh fencing rise to the left, while the wide sand ring glows beneath a blazing sunset sky on the right. Fiery orange backlighting carves sharp edges against violet shadows as golden dust swirls softly, framed in a low-angle three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "polished broadsword resting horizontally across knees",
+        "bbox": [
+          0.54,
+          0.24,
+          0.72,
+          0.76
+        ]
+      },
+      {
+        "caption": "wooden practice weapon rack beside arena steps",
+        "bbox": [
+          0.46,
+          0.03,
+          0.88,
+          0.24
+        ]
+      },
+      {
+        "caption": "blazing orange sunset clouds over sandy fighting ring",
+        "bbox": [
+          0.06,
+          0.66,
+          0.44,
+          0.98
+        ]
+      }
+    ]
   }
 }

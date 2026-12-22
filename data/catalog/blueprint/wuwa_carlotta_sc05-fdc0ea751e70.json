@@ -1,56 +1,64 @@
 {
   "kind": "blueprint",
   "id": "wuwa_carlotta_sc05",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3205,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "立于大型油画前侧身回眸，手持展览目录",
+    "action": "侧身坐在画廊中央皮质长凳上，低头翻阅膝头摊开的硬壳油画展览画册",
     "adult": false,
-    "animaCaption": "Standing on the polished marble floor of a sunlit art gallery before gilded oil paintings, she holds a gallery catalog and turns toward the viewer with a refined smile.",
-    "camera": "全身镜头，建筑对称透视",
+    "animaCaption": "Seated with legs crossed on a cream leather bench under a glass gallery skylight, she looks down thoughtfully while turning the pages of a hardcover exhibition catalog. A leather folio bag, slim spectacles, and a note card with a brass pencil rest beside her on the bench above herringbone oak flooring. Large gilded-frame oil paintings line the sunlit left wall while an arched doorway and marble pedestal bust frame the quiet right background. Soft morning skylight mixes with warm gallery picture lamps across the canvases, framed from a slightly elevated three-quarter candid wide angle.",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "索拉里斯日常",
     "characterId": "carlotta_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "阳光透过玻璃天窗洒进莫塔里私人艺术画廊，珂莱塔身着象牙白粗花呢高腰套装，双手交叠在鎏金画框前驻足鉴赏。",
+    "description": "上午通透天光穿过拱形玻璃天窗洒入莫塔里琉璃艺术画廊，珂莱塔侧身坐在展厅中央的米白皮质长凳上，一腿轻叠，低头翻阅摊在膝头的厚实硬壳展览画册，不时抬眼对照前方大幅古典油画。长凳一旁放着复古真皮公文包、一副细框眼镜与装有铅笔的笔记卡，脚下人字纹木地板泛着柔和天窗反光，左侧展墙悬挂着装裱精致的鎏金框油画，右侧则是通往下一展厅的拱门与大理石半身像。",
     "id": "wuwa_carlotta_sc05",
-    "lighting": "玻璃天窗柔和漫射光与画廊射灯",
-    "location": "莫塔里琉璃艺术画廊",
+    "lighting": "玻璃天窗柔和漫射上午天光与画作聚光灯",
+    "location": "莫塔里琉璃艺术画廊天窗展厅",
     "mature": false,
-    "mood": "知性典雅",
+    "mood": "静谧考究的私人艺术画廊晨间氛围",
     "negativeTokens": [
       "crowded"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "gallery_curator_suit",
-    "promptProse": "Beneath the glass skylight of a private art gallery lined with gilded frames, Carlotta wears a tailored ivory tweed blazer and high-slit pencil skirt, holding an exhibition booklet with poised charm.",
+    "promptProse": "She sits poised with legs lightly crossed on a cream leather gallery bench beneath the arched glass skylight, looking down thoughtfully as she turns the glossy pages of a hardcover exhibition catalog resting in her lap. Beside her on the padded bench sit a structured leather folio bag, a pair of slim gold-rimmed spectacles, and a small cream note card clipped with a brass pencil. Along the herringbone oak floor near the bench legs sit a sleek gallery stanchion and soft pools of skylight reflection. Large oil paintings in ornate gilded frames line the sunlit plaster wall to the left, while an arched doorway and a marble pedestal bust anchor the quiet receding hall on the right. Cool diffuse morning skylight blends with warm picture-lamp beams illuminating the canvas brushwork; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "long hair",
-      "earrings",
-      "white blazer",
-      "tweed",
-      "pencil skirt",
-      "slit skirt",
-      "sheer pantyhose",
-      "pumps",
-      "standing",
-      "holding catalog",
-      "looking at viewer",
-      "slight smile",
+      "sitting",
+      "crossed legs",
+      "looking down",
+      "reading book",
+      "exhibition catalog",
+      "leather bench",
+      "folio bag",
+      "spectacles",
+      "note card",
+      "brass pencil",
+      "oil painting",
+      "gilded frame",
       "art gallery",
-      "framed paintings",
-      "marble floor",
-      "skylight",
+      "glass skylight",
+      "marble bust",
+      "herringbone floor",
+      "arched doorway",
+      "indoors",
       "morning",
-      "soft lighting",
-      "full body"
+      "diffuse skylight",
+      "picture lighting",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -64,6 +72,32 @@
       "full body"
     ],
     "timeOfDay": "上午",
-    "title": "珂莱塔 · 琉璃艺术画廊鉴赏油画名作"
+    "title": "珂莱塔 · 琉璃画廊长凳细品油画目录",
+    "mossCharacterBox": [
+      0.08,
+      0.46,
+      0.97,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Large classical oil painting in an ornate gilded frame illuminated by a brass picture lamp on the left wall.",
+        "bbox": [
+          0.08,
+          0.04,
+          0.68,
+          0.42
+        ]
+      },
+      {
+        "caption": "Structured leather folio bag, slim spectacles, and a note card with a brass pencil resting on the cream gallery bench.",
+        "bbox": [
+          0.64,
+          0.68,
+          0.96,
+          0.96
+        ]
+      }
+    ]
   }
 }

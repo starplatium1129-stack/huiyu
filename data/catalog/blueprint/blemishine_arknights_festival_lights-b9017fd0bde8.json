@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "blemishine_arknights_festival_lights",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3010,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "blemishine_arknights_festival_lights",
     "characterId": "blemishine_arknights",
     "outfitId": "golden_procession",
     "title": "瑕光 · 广场的彩灯",
     "category": "泰拉日常",
-    "description": "灯串一盏接一盏亮起来，她抬头跟着数。数到一半有人叫她，她笑着回头，差点忘了刚才数到哪里。",
-    "location": "街区广场",
-    "action": "抬头看亮起的彩灯",
+    "description": "夜晚的街区广场人影疏落，她坐在石砌喷泉池边仰起头，目光追随着头顶交错亮起的暖色纸灯与彩灯串。",
+    "location": "悬满彩灯的夜晚街区石板广场",
+    "action": "坐在宽厚的喷泉石沿上，一手轻搭石面，仰头侧望头顶摇曳的暖色灯串",
     "timeOfDay": "夜晚",
-    "lighting": "彩灯暖光",
-    "camera": "全身，广场灯串入画",
-    "mood": "惊喜",
+    "lighting": "金色与琥珀色串灯从高处柔柔照亮广场，与微蓝夜空和水面波光形成梦幻冷暖对撞",
+    "camera": "微低角度广角构图，突出满天灯海与石砌喷泉弧线",
+    "mood": "喜悦、明亮、节庆氛围",
     "sceneTags": [
       "standing",
       "looking up",
@@ -26,27 +26,80 @@
       "night",
       "full body"
     ],
-    "promptProse": "Standing in the vibrant town square of Kazimierz at twilight, Blemishine gazes upward in wide-eyed wonder at dazzling canopies of hanging fairy lights and illuminated banners stretching between ornate buildings. The evening air glows with warm amber and festive purple hues, while cobblestones reflect the sparkling celebration and laughing festival-goers in the background.",
-    "animaCaption": "Standing in a cobblestone town square at twilight, she tilts her head upward in bright wonder at canopies of glowing fairy lights overhead. Warm amber and violet festival glow shimmers across the stones behind her.",
+    "promptProse": "She sits casually on the wide carved stone rim of a quiet plaza fountain, leaning one hand on the cool granite while tilting her head upward to look away at glowing strands of festival lights overhead. Rippling fountain water, floating paper petals, and warm wooden stall counters occupy the foreground and midground. Scattered near her feet rest a small cardboard cup, a folded paper flyer, and damp droplets shimmering along the stone bevel. Market awnings draped in amber garlands border the left side, old stone arcades curve along the right, and a starry indigo sky spans behind the glowing canopy. Rich golden bulb glow contrasts with cool blue night shadows as light strings sway softly in evening air, seen from a low-angle candid wide shot with soft bokeh depth.",
+    "animaCaption": "She sits casually on the wide carved stone rim of a plaza fountain, looking upward away at glowing amber festival light strings. Rippling water, floating pale petals, and wooden stall counters define the midground. Small details include a small paper cup, folded flyer, and glistening water droplets on stone. Market awnings border the left, weathered stone arcades curve right, and starry night sky stretches behind. Warm golden bulb glow meets cool indigo shadows with swaying lights, in a low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "standing",
-      "town square at twilight",
-      "looking up in wonder",
-      "canopies of fairy lights",
-      "festival banners",
-      "historic Kazimierz architecture",
-      "cobblestone reflections",
-      "warm festive glow",
-      "bustling crowd background",
-      "full body"
+      "sitting on fountain rim",
+      "looking up",
+      "looking away",
+      "plaza",
+      "festival lights",
+      "warm string lights",
+      "stone fountain",
+      "rippling water",
+      "floating petals",
+      "wooden market stall",
+      "paper cup",
+      "folded flyer",
+      "water droplets",
+      "stone arcade",
+      "night sky",
+      "amber garlands",
+      "golden bokeh",
+      "indigo shadows",
+      "warm cool contrast",
+      "swaying bulbs",
+      "evening breeze",
+      "festive night",
+      "carved granite",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing festoon of warm amber festival lights across dark sky",
+        "bbox": [
+          0.06,
+          0.12,
+          0.28,
+          0.9
+        ]
+      },
+      {
+        "caption": "rippling fountain basin with floating pale petals",
+        "bbox": [
+          0.6,
+          0.6,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "illuminated wooden market stall beneath striped awning",
+        "bbox": [
+          0.34,
+          0.04,
+          0.78,
+          0.26
+        ]
+      }
+    ]
   }
 }

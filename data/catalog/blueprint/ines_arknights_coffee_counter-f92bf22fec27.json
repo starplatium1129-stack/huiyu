@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ines_arknights_coffee_counter",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2869,
   "createdAt": "2026-11-04T04:12:12.440020100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ines_arknights_coffee_counter",
     "characterId": "ines_arknights",
     "outfitId": "coffee_jacket",
     "title": "伊内丝 · 不加糖的咖啡",
     "category": "泰拉日常",
-    "description": "店员问要不要加糖，她摇了摇头。接过纸杯后，她站到门边，让开后面排队的位置，等你一起出门。",
-    "location": "街边咖啡馆",
-    "action": "在柜台接过一杯咖啡",
+    "description": "清晨街边咖啡馆刚开门，她坐在高脚木凳上靠近实木吧台，双手轻接过一只冒热气的黑咖啡瓷杯，目光垂向深褐液面。",
+    "location": "清晨微光中的街边咖啡馆吧台",
+    "action": "坐在吧台高脚凳上身体微微前倾，双手接过黑咖啡瓷杯，低头注视升起的白雾",
     "timeOfDay": "清晨",
-    "lighting": "店门斜射晨光",
-    "camera": "中近景，纸杯与人物同框",
-    "mood": "平静",
+    "lighting": "低角度晨光斜穿过玻璃门，在深色胡桃木吧台与不锈钢浓缩机上拉出长长亮斑",
+    "camera": "沿着吧台弧线延展的斜侧广角构图，背景虚化展示整齐的咖啡罐与菜单板",
+    "mood": "清醒克制、晨间微凉、宁静醇厚",
     "sceneTags": [
       "standing",
       "holding coffee cup",
@@ -25,32 +25,78 @@
       "morning sunlight",
       "medium close-up"
     ],
-    "promptProse": "Ines leans casually against a sleek marble coffee counter in a modern, bustling cafe, waiting for her drink. Steam rises from a nearby espresso machine, while soft, recessed spotlighting catches the metallic glint of coffee equipment, and blurred urban commuters rush past the rain-streaked window in the background.",
-    "animaCaption": "Leaning calmly beside the marble cafe counter, she holds a freshly poured paper coffee cup as espresso steam curls nearby. Slanted morning light from the glass door blends with recessed ceiling spotlights.",
+    "promptProse": "She sits perched on a tall wooden barstool against the walnut coffee counter, looking down quietly as she accepts a thick ceramic cup of black coffee. Foreground details feature the steaming dark brew, a brushed steel espresso tamper, and a small glass carafe of cold water. Realistic counter clutter includes scattered wooden stirrers, a stack of blank paper napkins, and chalk dust beneath a hanging price slate. Behind the left counter hums a gleaming copper espresso machine while cool morning street traffic glimmers outside the right doorway. Crisp golden sunrise beams slice through faint coffee haze as steam curls above the cup, captured in a candid three-quarter wide shot.",
+    "animaCaption": "She sits on a wooden barstool at the coffee counter, looking down as she receives a warm cup of black coffee. An espresso tamper and a water carafe rest in the foreground. Wooden stirrers, paper napkins, and a chalkboard menu clutter the bar. A copper espresso machine sits on the left while sunlit street windows open across the right background. Low golden morning sunlight cuts sharply through faint curling steam above the cup, framed in a candid three-quarter wide shot with natural depth of field.",
     "promptTokens": [
-      "upper body",
-      "eye level",
+      "sitting on barstool",
+      "looking down",
+      "coffee counter",
+      "black coffee cup",
+      "walnut wood bar",
+      "espresso tamper",
+      "water carafe",
+      "wooden stirrers",
+      "paper napkins",
+      "chalkboard menu",
+      "copper espresso machine",
+      "rising steam",
+      "glass doorway",
+      "morning street",
+      "golden sunrise beams",
+      "long shadows",
+      "minimalist cafe",
+      "quiet morning",
+      "brushed steel",
+      "warm ceramic",
+      "candid wide shot",
       "three-quarter view",
-      "standing",
-      "leaning on counter",
-      "holding paper cup",
-      "coffee cup",
-      "calm expression",
-      "modern cafe",
-      "marble counter",
-      "espresso machine",
-      "steam",
-      "window light",
-      "recessed lighting",
-      "morning"
+      "depth of field",
+      "natural contrast",
+      "dust motes",
+      "muted palette"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "copper espresso machine on back counter",
+        "bbox": [
+          0.22,
+          0.04,
+          0.6,
+          0.3
+        ]
+      },
+      {
+        "caption": "ceramic cup of black coffee with steam",
+        "bbox": [
+          0.54,
+          0.54,
+          0.72,
+          0.68
+        ]
+      },
+      {
+        "caption": "glass carafe and napkin stack",
+        "bbox": [
+          0.66,
+          0.7,
+          0.88,
+          0.92
+        ]
+      }
+    ]
   }
 }

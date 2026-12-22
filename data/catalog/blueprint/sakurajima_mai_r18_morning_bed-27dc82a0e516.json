@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_r18_morning_bed",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 50,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "sakurajima_mai_r18_morning_bed",
-    "title": "樱岛麻衣 · 清晨被窝的慵懒晨曦",
+    "title": "樱岛麻衣 · 清晨枕堆间的慵懒晨曦",
     "category": "成人",
     "characterId": "sakurajima_mai",
-    "description": "清晨明亮的阳光洒在宽敞柔软的大床上，微尘在光束中静静起舞。麻衣学姐刚刚从香甜的睡眠中苏醒，身穿一件宽松的白衬衫，领口随意散开，露出精致优雅的锁骨与肩颈线条。她坐在松软的枕头堆间，双腿屈起，一只白皙小手揉着微红惺忪的紫眸，凌乱的发丝垂在脸颊两侧，带着刚醒时的无防备软糯，看向床边的你。",
-    "location": "峰之原市公寓卧室",
-    "action": "坐在阳光枕堆间屈膝抱膝，单手轻揉惺忪睡眼，衣襟微敞，神态娇憨甜美看向观众",
+    "description": "明朗的清晨阳光穿过落地纱帘洒满卧室大床，她惬意地抱膝坐在松软枕堆间，单手轻揉惺忪睡眼，偏头望向窗边微微晃动的浅白窗帘。",
+    "location": "峰之原市公寓卧室，宽大窗前阳光铺满白色枕堆与浅木地板",
+    "action": "抱膝坐在洒满晨光的松软枕堆间，单手轻揉微倦的眼角，侧头安静望向窗外柔和的清晨光线",
     "timeOfDay": "清晨",
-    "lighting": "清晨明媚自然的窗前晨曦",
-    "camera": "from front, facing viewer, eye level medium shot",
-    "mood": "日常生活里最真实动人的爱意与温馨",
+    "lighting": "清透柔软的晨曦逆光穿透白纱帘，在床褥皱褶与空气微尘中铺开干净明亮的高调光影",
+    "camera": "略高角度的四分之三斜侧广角抓拍，利用前景蓬松被角营造自然温柔的景深虚化",
+    "mood": "慵懒、纯净、令人安心的清晨公寓日常",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -26,36 +26,42 @@
       "sleepy",
       "facing_viewer"
     ],
-    "promptProse": "Mai lounges across the rumpled white bed facing the viewer in an oversized unbuttoned white shirt slipping off her shoulder, displaying her delicate collarbone, cleavage, and long bare legs; golden morning sunlight streams across her affectionate, teasing smile.",
+    "promptProse": "She sits curled comfortably among soft white pillows on a sunlit bed, drawing her knees up loosely while rubbing one sleepy eye and looking away toward the glowing morning curtains. On the nightstand sit a digital alarm clock, a glass of water, and a folded linen cloth. Natural everyday clutter includes a sleek paperback book left face down on the duvet, two delicate hair clips placed in a shallow dish, and a small potted succulent near the windowsill. To the left, rumpled white blankets form soft ridges across the wide mattress, while floor-to-ceiling sheer curtains on the right diffuse bright pale skyline light across the background wall. Airy golden-white dawn light softens cool bedroom corners as sheer fabric sways gently in a quiet breeze, captured from a slightly elevated three-quarter candid wide shot with dreamy depth of field.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking at viewer",
-      "eye contact",
-      "oversized white shirt",
-      "unbuttoned shirt",
-      "off-shoulder",
-      "bare shoulder",
-      "delicate collarbone",
-      "cleavage",
-      "bare legs",
-      "bottomless silhouette",
-      "lying on bed",
-      "propped on elbow",
-      "bunched white sheets",
-      "lazy smile",
-      "blush",
-      "morning sunlight",
-      "sheer curtains",
-      "dust motes",
-      "medium shot"
+      "sitting curled on bed",
+      "rubbing sleepy eye",
+      "looking away",
+      "off-camera gaze",
+      "soft white pillows",
+      "rumpled white blankets",
+      "sunlit apartment bed",
+      "pale wooden nightstand",
+      "digital alarm clock",
+      "glass of water",
+      "folded linen cloth",
+      "open paperback book",
+      "shallow ceramic dish",
+      "potted succulent",
+      "floor-to-ceiling curtains",
+      "sheer white fabric",
+      "bright morning skyline",
+      "golden dawn light",
+      "airy high-key shadows",
+      "swaying curtains",
+      "quiet morning breeze",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "peaceful cozy atmosphere",
+      "photo background"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -64,9 +70,44 @@
     "adultArtistHint": "@kousaki rui",
     "outfitId": "white_sleep_shirt",
     "sampleRating": "R15",
-    "animaCaption": "Reclining on the bed facing the viewer, her unbuttoned oversized white shirt highlights her delicate collarbone, cleavage, and bare legs in morning sun.",
+    "animaCaption": "She sits curled among soft white pillows, rubbing one sleepy eye lightly while gazing away toward sunlit morning curtains. A digital alarm clock, water glass, and folded linen cloth rest on the pale wooden nightstand. An open paperback, two hair clips in a dish, and a tiny potted succulent add gentle morning clutter. Rumpled blankets stretch across the left, while tall sheer curtains diffuse bright dawn light from the right background. Soft golden-white sunlight lifts gentle dust motes as curtains sway slightly, framed in a slightly elevated three-quarter candid wide shot.",
     "coverageTags": [
       "iconic"
+    ],
+    "mossCharacterBox": [
+      0.1,
+      0.28,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "digital alarm clock and water glass on pale nightstand",
+        "bbox": [
+          0.56,
+          0.72,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "tall sheer white curtains diffusing bright morning sunlight",
+        "bbox": [
+          0.06,
+          0.74,
+          0.82,
+          0.98
+        ]
+      },
+      {
+        "caption": "open paperback book resting on rumpled white blanket",
+        "bbox": [
+          0.72,
+          0.12,
+          0.92,
+          0.32
+        ]
+      }
     ]
   }
 }

@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_galbrena_sc02",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3802,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "立于霓虹雨夜天桥双手插风衣口袋，微抬眼帘凝望",
+    "action": "单肘斜倚细雨高架天桥钢制护栏，偏头俯瞰桥下霓虹车流夜巡",
     "adult": false,
-    "animaCaption": "Standing on a rain-swept urban overpass with hands tucked into her open indigo trench coat, she meets the viewer's gaze as neon lights shimmer in the wet puddles behind her.",
-    "camera": "中景，平视，霓虹光斑虚化背景",
+    "animaCaption": "Leaning sideways with one forearm on a rain-slicked steel overpass railing at midnight, she tilts her head to watch the glowing avenue below with cool vigilance. A black paper coffee cup and a faintly lit rugged smartphone sit along the wet metal ledge above neon-reflecting puddles on the grated walkway. Blurred cyan and magenta neon signage and car light trails shimmer through drizzle to the left while dark steel roof supports and rain-streaked glass panels stretch down the empty bridge on the right. Fine rain threads gleam under neon rim lighting against cold dark steel, shot from a slightly elevated three-quarter candid wide angle.",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "索拉里斯日常",
     "characterId": "galbrena_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "细雨如丝的深夜都市天桥上，积水倒映着冷蓝与品红霓虹，嘉贝莉娜敞开深靛防风长风衣双手插兜，雨水打湿银灰发梢。",
+    "description": "深夜细雨浸湿都市高架人行天桥，嘉贝莉娜单肘斜倚在冰凉的湿润钢制护栏上，微微偏头俯瞰桥下川流不息的车灯光轨与雨夜街道，神情冷峻警觉。护栏旁窄边放着一只喝了一半的黑咖啡纸杯与震动亮屏的加密通讯器，湿漉漉的防滑钢板地面聚起倒映霓虹的水洼，左侧雨雾中矗立着高饱和冷蓝与洋红霓虹灯牌，右侧则是昏暗的金属桥棚柱与滴落雨珠的玻璃隔音板。",
     "id": "wuwa_galbrena_sc02",
-    "lighting": "湿润柏油路面霓虹反射与冷蓝雨夜氛围光",
-    "location": "深夜细雨都市高架天桥",
+    "lighting": "桥外洋红青蓝霓虹反射光与桥内昏暗冷白顶灯对比",
+    "location": "深夜细雨都市高架人行天桥护栏边",
     "mature": false,
-    "mood": "孤高冷冽",
+    "mood": "冷峻克制的都市赛博雨夜巡逻感",
     "negativeTokens": [
       "umbrella",
       "sunny"
@@ -29,29 +29,37 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "rainy_rooftop_trench",
-    "promptProse": "Under a steady midnight drizzle on a city overpass, Galbrena stands in a rain-darkened indigo trench coat with her hands in her pockets, cool neon reflections blurring behind her.",
+    "promptProse": "She leans sideways with one forearm braced along the rain-wet steel railing of a quiet city pedestrian overpass at midnight, tilting her head to scan the glowing wet avenue below with cool vigilance. Resting near her elbow on the flat metal ledge are a half-finished black paper coffee cup and a rugged smartphone glowing faintly with an incoming message. Shallow rainwater puddles on the grooved metal walkway mirror neon streaks alongside a discarded paper receipt stuck to the wet grate. Vibrant cyan and magenta neon signs and streaking car taillights blur through fine drizzle to the left, while dark steel shelter ribs and rain-beaded glass panels recede down the empty footbridge on the right. Falling rain threads catch the cool neon rim light against dark wet steel; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "blue streaks",
-      "medium hair",
-      "wet hair",
-      "blue trench coat",
-      "open coat",
-      "tank top",
-      "black pants",
-      "fingerless gloves",
-      "wet clothes",
-      "standing",
-      "hands in pockets",
-      "cool expression",
-      "looking at viewer",
-      "rainy overpass",
-      "neon reflections",
-      "falling rain",
-      "night",
-      "bokeh",
-      "medium shot"
+      "leaning on railing",
+      "looking down",
+      "looking to the side",
+      "steel railing",
+      "pedestrian overpass",
+      "paper coffee cup",
+      "smartphone",
+      "rain puddles",
+      "wet ground",
+      "rain",
+      "drizzle",
+      "raindrops on glass",
+      "neon signs",
+      "car headlights",
+      "city lights",
+      "steel pillars",
+      "urban night",
+      "outdoors",
+      "midnight",
+      "cyan and magenta neon",
+      "rim light",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -66,6 +74,32 @@
       "medium shot"
     ],
     "timeOfDay": "深夜",
-    "title": "嘉贝莉娜 · 细雨高架天桥霓虹水洼夜巡"
+    "title": "嘉贝莉娜 · 细雨高架天桥扶栏夜巡",
+    "mossCharacterBox": [
+      0.08,
+      0.46,
+      0.97,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Half-finished black paper coffee cup and glowing rugged smartphone resting on a rain-wet steel bridge railing.",
+        "bbox": [
+          0.54,
+          0.16,
+          0.84,
+          0.44
+        ]
+      },
+      {
+        "caption": "Rain-misted cyan and magenta city neon signs and streaking car taillights glowing beyond the left overpass rail.",
+        "bbox": [
+          0.06,
+          0.02,
+          0.62,
+          0.36
+        ]
+      }
+    ]
   }
 }

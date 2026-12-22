@@ -1,47 +1,58 @@
 {
   "kind": "blueprint",
   "id": "lappland_siracusa_wasteland_duster_vigil",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 673,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:42:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
-    "action": "斜躺沙滩椅穿黑色细带比基尼，墨镜推发顶，端冰饮咬吸管晃腿甩狼尾，爽朗坏笑",
-    "camera": "full-body shot, eye level",
+    "action": "斜躺在彩色遮阳伞下的沙滩椅上，端起冰镇果饮轻咬吸管，侧目望向远方拍岸浪花。",
+    "camera": "slightly elevated angled wide shot from beside the neighboring umbrella pole, sunny coastal depth of field，宽画幅",
     "category": "海滨度假",
     "characterId": "lappland_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "汐斯塔热带碧海蓝天的细白沙滩上，彩色遮阳伞投下清凉的阴影。拉普兰德将平日沉重的大剑扔在一旁，身上换上了一套火辣的黑色分体细带比基尼，银白墨镜推在凌乱狂放的银发发顶。她慵懒惬意地斜躺在条纹沙滩折叠椅上，修长有力的健美美腿交叠晃动，蓬松的灰白狼尾在沙滩椅边欢快甩动。单手端着一杯插着小阳伞的冰镇薄荷柠檬汽水，吸管轻含在尖尖犬齿间，朝着你露出爽朗坏坏的灿烂大笑——「哈哈！怎样，看惯了浑身是血的我，这种假日的拉普兰德是不是也超级迷人啊？」",
+    "description": "汐斯塔热带海滩阳光明媚，彩色条纹遮阳伞在细腻白沙上投下清凉树荫。她惬意地斜躺在木质沙滩椅上，单手端着冰饮咬着吸管，侧目静望翻涌的碧蓝浪花。",
     "id": "lappland_siracusa_wasteland_duster_vigil",
-    "lighting": "热带明媚骄阳与遮阳伞投射的清凉条纹阴影在水珠雪肌上的高对比度夏日活力光影",
-    "location": "汐斯塔热带海滨沙滩彩色遮阳伞躺椅旁",
-    "mood": "惬意欢愉",
+    "lighting": "bright crisp tropical afternoon sun illuminating turquoise surf and pale sand, cool soft shadow canopy beneath the beach umbrella",
+    "location": "Siesta tropical beach under colorful striped parasol",
+    "mood": "lazy, breezy, sun-drenched seaside break",
     "negativeTokens": [],
     "outfitId": "sfw_siesta_black_bikini",
-    "promptProse": "Framed in a vibrant eye-level full-body shot on white tropical sand beneath a colorful beach parasol, Lappland reclines lazily in a striped deck chair with her legs crossed, sunglasses pushed onto her head and an iced lemonade straw held between her lips as she flashes a bold grin toward the viewer. Her twin swords rest on the sunlit sand beside the chair while crisp parasol shadows pattern the bright beach.",
+    "promptProse": "She reclines comfortably on a striped wooden canvas beach lounger beneath wide parasol shade, holding a cold citrus soda with a striped straw while looking out sideways toward sparkling waves. On the folding teak table beside her rest dark tinted sunglasses, a small sunscreen bottle, and a lime slice on a coaster. Authentic seaside clutter surrounds the base, including white sand dusted across a linen cloth, a crumpled snack wrapper, and two small seashells. To the left a painted parasol pole casts cool striped shadow, to the right foaming turquoise surf rolls across wet sand, and volcanic green headlands shimmer along the hazy horizon background. Dazzling sunlight cuts past crisp umbrella shade as canvas fringes flutter in a slightly elevated candid wide shot.",
     "promptTokens": [
-      "tropical beach",
-      "beach chair",
-      "reclining",
-      "crossed legs",
-      "parasol",
-      "striped shadows",
-      "sunglasses on head",
-      "holding drink",
-      "iced lemonade",
-      "drinking straw",
-      "swords on sand",
-      "looking at viewer",
-      "confident grin",
-      "sharp teeth",
-      "bright summer sunlight",
-      "full body",
-      "eye level",
-      "depth of field"
+      "reclining on lounger",
+      "holding iced drink",
+      "looking out to sea",
+      "off-camera gaze",
+      "wooden beach lounger",
+      "striped parasol",
+      "tropical citrus soda",
+      "striped straw",
+      "folding teak table",
+      "tinted sunglasses",
+      "sunscreen bottle",
+      "lime slice",
+      "linen cloth",
+      "seashells",
+      "white sand",
+      "snack wrapper",
+      "turquoise ocean waves",
+      "white surf foam",
+      "volcanic cliffs",
+      "tropical sky",
+      "bright afternoon sun",
+      "cool umbrella shade",
+      "sea breeze motion",
+      "warm-cool contrast",
+      "slightly elevated angle",
+      "angled wide shot",
+      "candid framing",
+      "shallow depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "tropical_beach",
       "beach_chair",
@@ -58,6 +69,41 @@
     ],
     "timeOfDay": "下午",
     "title": "拉普兰德 · 汐斯塔海滩遮阳伞下的冰饮小憩",
-    "animaCaption": "In an eye-level full-body beach shot under a parasol, she reclines on a deck chair with crossed legs, sunglasses on her head, sipping iced lemonade with a bold grin beside her swords on sunlit sand."
+    "animaCaption": "She reclines on a wooden canvas beach lounger beneath a wide striped parasol, holding a chilled glass of citrus soda while gazing sideways toward sparkling ocean waves. A folding teak table holds dark sunglasses, a sunscreen bottle, and a lime slice on a coaster. Fine white sand clings to a nearby linen cloth alongside a snack wrapper and tiny seashells. The colorful umbrella pole anchors the left, turquoise surf sweeps the right shoreline, and misty volcanic cliffs line the background horizon. Bright tropical sun contrasts with cool parasol shade as ocean breeze stirs the canvas in a candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.22,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "folding teak table with iced citrus drink and sunglasses",
+        "bbox": [
+          0.56,
+          0.54,
+          0.9,
+          0.84
+        ]
+      },
+      {
+        "caption": "colorful striped beach parasol casting cool shade across sand",
+        "bbox": [
+          0.02,
+          0.02,
+          0.44,
+          0.48
+        ]
+      },
+      {
+        "caption": "turquoise tropical ocean surf rolling toward distant headland",
+        "bbox": [
+          0.24,
+          0.68,
+          0.72,
+          0.98
+        ]
+      }
+    ]
   }
 }

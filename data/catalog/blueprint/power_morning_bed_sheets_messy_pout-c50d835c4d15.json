@@ -1,42 +1,57 @@
 {
   "kind": "blueprint",
   "id": "power_morning_bed_sheets_messy_pout",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2690,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-22T03:53:39.052011800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "power_morning_bed_sheets_messy_pout",
     "characterId": "power",
     "outfitId": "fleece_cat_hoodie_pajamas",
-    "title": "帕瓦 · 晨光杂乱被窝的撒娇噘嘴",
+    "title": "帕瓦 · 晨光杂乱被窝的慵懒小憩",
     "category": "私密温存",
-    "description": "早晨刺眼的阳光直射在杂乱无章的被窝上。帕瓦被子裹成一团，单边肩头露在外面，一件松垮的背心歪斜挂在身上，纤细的锁骨与光洁肩膀暴露无遗。红色的犄角陷在羽绒枕头里，她把脸埋在枕头里噘着嘴发出不满的哼哼声，一双金红十字眼从凌乱的金发缝隙里瞪着你，抱怨着太早起床必须要你给做大盘烤肉才肯动弹。",
-    "action": "被子裹成一团，单边肩头露在外面，一件松垮的背心歪斜挂在身上",
-    "recommendedSize": "832x1216",
-    "location": "cluttered apartment bedroom bathed in bright morning sunshine",
+    "description": "阳光刺眼的杂乱公寓卧室清晨，她裹着凌乱被褥蜷坐在床角，微微噘嘴斜视着床头响过的闹钟与散落地面的一堆杂物。",
+    "action": "裹在皱巴巴的棉被角落里半坐着，眉梢微蹙，目光斜向床头倒下的闹钟与阳光尘埃",
+    "recommendedSize": "1536x960",
+    "location": "阳光洒满、生活气息浓厚的杂乱公寓卧室",
     "timeOfDay": "morning",
-    "lighting": "harsh cheerful morning sunbeams highlighting floating dust and tousled blonde hair",
-    "camera": "eye level, medium shot",
-    "mood": "温存与治愈",
-    "promptProse": "Burrowed amidst tangled blankets in a cluttered apartment bedroom at sunrise, Power wears an oversized pastel cat-ear fleece hoodie shrugged off one bare shoulder over a crooked tank top, sleep shorts, and fluffy striped socks. Glaring toward the viewer with tousled blonde hair and a fierce morning pout, she sits in bright morning sunbeams.",
+    "lighting": "明艳刺眼的清晨日光斜穿百叶窗，在杂乱被单与木地板上切割出明朗条纹",
+    "camera": "略高斜侧广角构图，透过前景空饮料罐与地板杂物边缘取景",
+    "mood": "俏皮、生活化、明媚、慵懒",
+    "promptProse": "She sits tangled inside a messy soft blanket against a battered bedroom wall, pouting slightly while looking sideways at a tipped-over analog alarm clock on the nightstand. On the foreground cluttered crate sit a half-drunk juice carton, a chipped ceramic bowl holding a spoon, and a tangled pair of wired earbuds. Chaotic apartment clutter spreads across the floorboards with stacked comic volumes, two empty soda cans, and a rumpled extra pillow kicked near her feet. To the left slant harsh white venetian blinds striped with morning sun, while a crooked poster and overflowing laundry basket sit dimly in the right background. Bright crisp sunlight slices through cool blue apartment shadows as dust dances inside the slatted beams from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "lying",
-      "on bed",
-      "messy sheets",
-      "tangled blankets",
-      "messy hair",
-      "pout",
-      "blush",
-      "looking at viewer",
-      "pillow",
-      "bedroom",
-      "morning sunbeams",
-      "eye level",
-      "medium shot"
+      "sitting tangled",
+      "pouting",
+      "looking sideways",
+      "off-camera gaze",
+      "messy soft blanket",
+      "alarm clock",
+      "wooden crate",
+      "juice carton",
+      "ceramic bowl",
+      "wired earbuds",
+      "stacked comics",
+      "soda cans",
+      "floorboards",
+      "rumpled pillow",
+      "venetian blinds",
+      "slatted sunlight",
+      "crooked poster",
+      "woven basket",
+      "bright morning",
+      "cool shadows",
+      "cluttered apartment",
+      "lived-in bedroom",
+      "dust motes",
+      "depth of field",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Burrowed inside tangled morning bedsheets with her oversized pastel cat-ear hoodie and tank top slipping crookedly off one bare shoulder, she glares out through messy hair with a grumpy morning pout. Bright morning sunbeams slice through drifting bedroom dust.",
+    "animaCaption": "She sits tangled in a messy soft blanket against a bedroom wall, pouting sideways at a tipped-over alarm clock. A half-drunk juice carton, a chipped bowl with a spoon, and wired earbuds sit on the cluttered crate. Stacked comics, empty soda cans, and a kicked pillow clutter the floorboards near her feet. Sun-striped venetian blinds frame the left while a crooked poster and basket recede into the right background. Bright slatted sunlight cuts cool shadows with dancing dust in a slightly elevated three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -52,6 +67,41 @@
       "striped socks",
       "bare shoulders"
     ],
-    "nsfwProse": "She wears an oversized pastel cat-ear fleece hoodie shrugged off one shoulder over a crooked tank top, comfy sleep shorts, and fluffy striped socks."
+    "nsfwProse": "She wears an oversized pastel cat-ear fleece hoodie shrugged off one shoulder over a crooked tank top, comfy sleep shorts, and fluffy striped socks.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "venetian blinds striped with bright sunlight",
+        "bbox": [
+          0.04,
+          0.02,
+          0.66,
+          0.24
+        ]
+      },
+      {
+        "caption": "juice carton and tipped alarm clock on crate",
+        "bbox": [
+          0.54,
+          0.72,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "stacked comic books and empty soda cans",
+        "bbox": [
+          0.7,
+          0.04,
+          0.92,
+          0.26
+        ]
+      }
+    ]
   }
 }

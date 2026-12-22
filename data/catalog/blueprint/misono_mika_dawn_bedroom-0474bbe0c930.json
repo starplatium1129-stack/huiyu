@@ -1,51 +1,66 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_dawn_bedroom",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 905,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "双手背撑床沿微仰注视",
+    "action": "坐在床沿双手背撑微微仰首，望向透进晨光的蕾丝窗帘",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium shot, three-quarter view",
+    "camera": "low-angle three-quarter wide shot, soft depth of field, cinematic framing",
     "category": "茶会私密",
     "characterId": "misono_mika",
     "coverageTags": [
       "daily",
       "intimate"
     ],
-    "description": "圣三一茶会顶层的私密贵宾卧房，清晨第一缕阳光穿透拱形落地窗与轻盈飘拂的蕾丝白纱，未花双手背撑在床沿微微后仰，浅粉长发与纯白羽翼如晨曦般展开，琥珀金眸带着温柔依恋的笑意凝视着你。",
+    "description": "晨光轻透的崔尼蒂顶层卧房里，她坐在宽大床沿双手向后轻撑床单，微微仰首望向透进金色曦光的蕾丝窗帘。",
     "id": "misono_mika_dawn_bedroom",
     "kreaStyleHint": "",
-    "lighting": "morning sunlight filtered through the lace curtain",
+    "lighting": "淡金色晨曦穿过薄纱蕾丝窗帘，将白蔷薇与雕花床柱染成柔和暖粉与冷蓝阴影",
     "location": "崔尼蒂茶会顶层卧房",
-    "mood": "温柔圣洁与私密晨曦",
+    "mood": "静谧、圣洁、带着破晓时分的微甜梦幻感",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "casual_pink",
-    "promptProse": "Mika braces both palms on the bed edge behind her and leans back slightly, gazing warmly at the viewer. Morning light through the lace curtain outlines her spread wings.",
+    "promptProse": "She perches near the edge of a carved ivory canopy bed, leaning back on both palms against the rumpled sheets while tilting her face toward the sunlit lace curtains. A crystal vase overflowing with pale white roses stands on the gilded nightstand beside a porcelain teacup and a tiny silver bell. Soft morning creases fold across the layered cotton blanket near her feet, alongside a dropped bookmark and an open leather-bound journal resting on the tufted ottoman. Tall arched French windows dominate the left wall, an ornate vanity mirror with glass perfume bottles sits on the right, and pastel ceiling frescoes recede into the bright background. Warm rosy dawn rays slice through cool pale-blue shadows while sheer curtains billow gently in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "sitting",
-      "leaning back",
-      "hands on bed",
-      "spread wings",
-      "white wings",
-      "gentle smile",
-      "looking at viewer",
-      "bed",
-      "bedroom",
-      "lace curtains",
-      "morning",
-      "window light",
-      "morning light",
+      "sitting on bed edge",
+      "leaning back on hands",
+      "looking up",
+      "looking toward window",
+      "off-camera gaze",
+      "ivory canopy bed",
+      "white roses",
+      "crystal vase",
+      "gilded nightstand",
+      "porcelain teacup",
+      "silver bell",
+      "soft cotton blanket",
+      "rumpled sheets",
+      "open leather journal",
+      "tufted ottoman",
+      "tall arched windows",
+      "sheer lace curtains",
+      "ornate vanity mirror",
+      "glass perfume bottles",
+      "ceiling frescoes",
+      "golden dawn light",
+      "pale blue shadows",
+      "warm rim lighting",
+      "billowing curtains",
+      "pastel interior",
+      "low-angle framing",
       "three-quarter view",
-      "medium shot"
+      "candid wide shot",
+      "depth of field",
+      "dreamy atmosphere"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "trinity",
@@ -60,6 +75,41 @@
     ],
     "timeOfDay": "早晨",
     "title": "圣园未花 · 晨曦私语白蔷薇寝所",
-    "animaCaption": "Seated on the bed edge with both palms braced behind her, she leans back as her white wings unfurl and meets the viewer with a tender smile. Soft morning sunlight filters through sheer lace curtains across the bedroom."
+    "animaCaption": "She sits perched along the edge of an ivory canopy bed, leaning back on her hands while looking upward toward bright lace curtains. A crystal vase of white roses, a porcelain teacup, and a silver bell sit neatly on the gilded nightstand. Rumpled cotton blankets, a leather-bound journal, and a silk bookmark add lived-in softness near the tufted ottoman. Tall arched windows frame the left wall, an ornate vanity mirror sits on the right, and painted ceilings rise into the background. Golden dawn light pierces cool blue shadows as lace curtains sway inside a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.12,
+      0.3,
+      0.9,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "gilded nightstand holding a crystal vase of white roses",
+        "bbox": [
+          0.4,
+          0.72,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "tall arched window framed by billowing sheer lace curtains",
+        "bbox": [
+          0.06,
+          0.02,
+          0.74,
+          0.28
+        ]
+      },
+      {
+        "caption": "tufted ivory ottoman with an open leather-bound journal",
+        "bbox": [
+          0.68,
+          0.06,
+          0.95,
+          0.32
+        ]
+      }
+    ]
   }
 }

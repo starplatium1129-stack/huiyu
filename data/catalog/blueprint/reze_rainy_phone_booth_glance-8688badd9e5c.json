@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "reze_rainy_phone_booth_glance",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 423,
   "createdAt": null,
-  "updatedAt": "2026-11-22T01:48:55.068887900+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "reze_rainy_phone_booth_glance",
     "characterId": "reze_chainsaw",
-    "title": "蕾塞 · 暴雨电话亭·狭小空间与湿发回眸",
-    "description": "狂风暴雨席卷的东京街头，狭小而闷热的红色公用电话亭成了唯一的避难所。湿透的短发紧贴着蕾塞白皙的脸颊，雨水顺着她的脖颈流淌进衣领。她转过身在极近的距离凝视着你——「这里好挤……但是很暖和呢。电次君，心跳声吵得我都要听不清外面的雨声了。」",
+    "title": "蕾塞 · 暴雨电话亭的湿发侧影",
+    "description": "深夜倾盆暴雨笼罩霓虹街头，红色公用电话亭玻璃挂满水帘。她轻倚在湿润玻璃壁旁，单手扶着听筒望向窗外模糊雨夜。",
     "outfitId": "sleeveless_white_shirt",
     "sceneTags": [
       "phone_booth",
@@ -20,38 +20,89 @@
       "close_quarters",
       "intense_gaze"
     ],
-    "promptProse": "From inside a narrow red-painted metal phone booth, Reze turns her face back over her shoulder to meet the viewer's eyes. One wet lock lies against her cheek above the pin choker and white collar. The black telephone handset hangs on its curled cord just below her shoulder beside the payphone. A red vertical frame borders the close view, and the street lamps outside dissolve into amber reflections through the rain on the glass. A small cool booth lamp lights one edge of her fringe.",
+    "promptProse": "She leans calmly against the condensation-clouded glass panel inside a cramped red metal phone booth, cradling the heavy black receiver lightly against her ear while gazing away out through rain-lashed panes into blurred neon streets. A coiled metallic cord curves down to a scratched coin-slot box illuminated dimly from the ceiling fluorescent strip. Torn paper corner flyers, damp rainwater puddles creeping near the metal doorway threshold, and fogged breath rings streak the weathered interior corner. On the left, torrents of night rain paint stretched crimson and teal streaks down glossy street pavement, while on the right shadowed wet brick alleys and distant glowing convenience signs disappear into mist. Harsh cool-white booth glare cuts sharply against saturated night reflections as rain splashes violently across the red steel frame, captured from a slightly low candid wide angle.",
     "promptTokens": [
-      "wet hair",
-      "looking back",
-      "looking at viewer",
-      "phone booth",
-      "payphone",
-      "rain",
-      "water drop",
-      "window",
-      "glass",
-      "reflection",
-      "night",
-      "close-up",
-      "three quarter view"
+      "leaning on glass wall",
+      "holding phone receiver",
+      "looking out window",
+      "off-camera gaze",
+      "red metal phone booth",
+      "coiled phone cord",
+      "scratched payphone box",
+      "condensation fogged glass",
+      "heavy night rain",
+      "running water droplets",
+      "peeling sticker scraps",
+      "wet doorway puddle",
+      "neon street reflections",
+      "crimson and cyan glow",
+      "wet asphalt pavement",
+      "dark brick alley",
+      "fluorescent ceiling light",
+      "high contrast night",
+      "saturated neon bokeh",
+      "rain splashes",
+      "moody urban night",
+      "retro street corner",
+      "damp steel frame",
+      "cinematic tension",
+      "slightly low angle",
+      "through-glass wide shot",
+      "candid framing",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
     "adult": false,
     "recommendedEngine": "anima-miaomiao-v1.2",
     "category": "日常羁绊",
-    "location": "暴雨中的电话亭",
-    "action": "湿发回眸，雨幕模糊街景",
+    "location": "深夜暴雨中的红色复古街角公用电话亭",
+    "action": "轻倚在红色金属电话亭湿润玻璃壁旁，单手扶着话筒望向暴雨霓虹街景",
     "timeOfDay": "night",
-    "lighting": "soft streetlamp glow through rain-streaked booth glass at night",
-    "camera": "close-up, three quarter view",
-    "mood": "紧绷肃杀",
-    "recommendedSize": "1152x1536",
+    "lighting": "亭顶惨白微黄荧光与外部霓虹红蓝雨幕强反差",
+    "camera": "略低隔雨斜拍广角，水珠与霓虹散景交错",
+    "mood": "潮湿悬疑、霓虹寂寥",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Inside the narrow red-painted booth she turns just her head toward the viewer, with wet bangs against her cheek. The black handset hangs by its cord next to her shoulder and rain beads on the glass."
+    "animaCaption": "She rests her back against fogged glass inside a classic red phone booth, holding a black handset while looking out into the stormy night. The weathered payphone box gleams under a flickering ceiling tube inside the tight enclosure. Peeling sticker scraps, dark rainwater pools at the threshold, and condensation streak the narrow pane. Leftward glass frames rushing rain over crimson and cyan asphalt reflections, while soaked brick alleys recede rightward. Stark booth light collides with glowing neon downpour as droplets shatter across the door, framed from a low candid wide angle.",
+    "mossCharacterBox": [
+      0.12,
+      0.3,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "scratched vintage payphone coin box with heavy coiled metallic cord inside booth",
+        "bbox": [
+          0.36,
+          0.6,
+          0.72,
+          0.82
+        ]
+      },
+      {
+        "caption": "rain-lashed red steel booth door streaked with water and blurred neon streaks",
+        "bbox": [
+          0.06,
+          0.04,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "dark wet asphalt reflections shimmering with crimson and cyan storefront signs",
+        "bbox": [
+          0.58,
+          0.72,
+          0.94,
+          0.96
+        ]
+      }
+    ]
   }
 }

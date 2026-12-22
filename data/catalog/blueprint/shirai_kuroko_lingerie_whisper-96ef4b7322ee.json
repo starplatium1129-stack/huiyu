@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3413,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:31:32.803642+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "shirai_kuroko_lingerie_whisper",
     "characterId": "shirai_kuroko",
-    "title": "白井黑子 · 瞬移更衣的痴态与惊慌",
+    "title": "白井黑子 · 宿舍双人间的深夜慌忙整理",
     "category": "私密内衣",
-    "action": "单手握着一罐可疑的“绝对催情气体”，另一手正摆弄着蕾丝吊袜带，看到推门而入的某人，瞬间脸红如番茄，双马尾直竖，结结巴巴语无伦次。",
-    "location": "常盘台宿舍双人间，床头挂着御坂美琴的海报与呱太抱枕",
+    "action": "半跪坐在柔软床铺边缘，双手手忙脚乱地归拢一个小巧金属喷罐与折起的布巾，偏头警惕地望向木门一侧",
+    "location": "常盘台女子宿舍双人间，书桌与床头贴着装饰海报并放着绿色青蛙抱枕",
     "timeOfDay": "深夜实施“姐姐大人攻略作战”前夕",
-    "lighting": "天花板吸顶灯的纯白荧光清晰照亮了手里的可疑喷雾与通红的双颊",
-    "camera": "front view, eye level, medium close-up",
-    "mood": "搞笑痴女模式瞬间切换成极度羞耻的纯情反差，极具戏剧张力",
+    "lighting": "书桌台灯洒出清晰偏暖的局部光束，床角与窗外校园夜景浸在微凉的蓝灰夜影中",
+    "camera": "略高角度的四分之三斜侧广角抓拍，利用前景青蛙抱枕与散落小件增添生动生活气息",
+    "mood": "俏皮、慌张、充满少女宿舍烟火气的深夜小插曲",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "常盘台宿舍双人间，床头挂着御坂美琴的海报与呱太抱枕。单手握着一罐可疑的“绝对催情气体”，另一手正摆弄着蕾丝吊袜带，看到推门而入的某人，瞬间脸红如番茄，双马尾直竖，结结巴巴语无伦次。 她微微抬眸轻语——“这、这是给姐姐大人准备的特别惊喜……才不是穿给你看的！给我立刻瞬移消失在房间外啊啊啊！”",
+    "description": "深夜常盘台宿舍双人间内，她略显慌乱地半跪在柔软床垫边缘，双手匆忙将散落桌边的道具与折好的布巾收拢，偏头望向紧闭的宿舍门方向。",
     "outfitId": "crimson_garter_lace_set",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,25 +38,38 @@
       "medium_close_up"
     ],
     "promptTokens": [
-      "sitting",
-      "on bed",
-      "holding",
-      "spray can",
-      "plush toy",
-      "poster",
-      "heavy blush",
-      "panicked",
-      "open mouth",
-      "looking at viewer",
-      "bedroom",
-      "dormitory",
-      "night",
-      "front view",
-      "medium close-up"
+      "kneeling on bed edge",
+      "glancing sideways",
+      "off-camera gaze",
+      "holding metal canister",
+      "folded linen cloth",
+      "neat dormitory bed",
+      "wooden study desk",
+      "green frog plush",
+      "flexible desk lamp",
+      "stationery caddy",
+      "open weekly planner",
+      "coiled earbud cords",
+      "ceramic mug",
+      "pastel alarm clock",
+      "pinned bulletin board",
+      "cream bedroom wall",
+      "framed wall posters",
+      "closed wooden door",
+      "curtained night window",
+      "courtyard lights",
+      "warm focused lamplight",
+      "cool night shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "playful dorm atmosphere",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Caught red-handed on the edge of her bed inside her Tokiwadai double dorm room beside a Gekota pillow and a wall poster, Kuroko wears a crimson sheer lace underwire bra set with crisscrossing black garter straps and lace-topped stockings. Gripping a suspicious aerosol spray can in one hand while fussing with a garter clasp with the other, she flushes bright red in comic panic as the door opens. Bright white ceiling dorm lighting leaves nowhere to hide her mortified outburst.",
-    "animaCaption": "Caught on the bed edge in her Tokiwadai dorm wearing crimson sheer lace lingerie and black garter straps, Kuroko clutches a suspicious spray can and turns toward the viewer in bright crimson panic. Crisp overhead dorm lighting illuminates the Gekota pillow behind her.",
+    "promptProse": "She kneels hurriedly on the edge of a neat dormitory bed, gathering a small brushed aluminum canister and a neatly folded linen cloth together with both hands while glancing sideways nervously toward the closed hallway door. On the nearby wooden study desk sit a bright green frog-shaped plush cushion, a glowing flexible desk lamp, and a small plastic storage caddy filled with stationery. Clutter includes an open planner, coiled earbuds, a ceramic mug, and a pastel clock. Posters and a bulletin board fill the left wall; dark windows frame courtyard lights right. Focused warm desk-lamp glow contrasts briskly with cool evening shadows across the room as stray notes curl at the desk edge, captured in a slightly elevated three-quarter candid wide shot with crisp depth of field.",
+    "animaCaption": "She kneels on the edge of a dorm bed, hurriedly holding a small metal canister and folded linen cloth while glancing toward the door. A green frog plush, flexible desk lamp, and plastic stationery caddy sit on the nearby desk. An open planner, tangled earbuds, ceramic mug, and pastel clock clutter the corner. Posters and a pinned board line the cream wall on the left, while dark windows overlook distant courtyard lights in the right background. Warm focused lamp glow meets cool evening shadows, framed in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [
       "lingerie",
       "red bra",
@@ -68,6 +81,41 @@
       "bare shoulders"
     ],
     "nsfwProse": "She wears a crimson sheer lace underwire bra set paired with intricate black garter belt straps and lace-topped stockings.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.1,
+      0.28,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "green frog plush resting beside glowing flexible desk lamp",
+        "bbox": [
+          0.46,
+          0.68,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "open weekly planner and ceramic mug on wooden desk",
+        "bbox": [
+          0.66,
+          0.62,
+          0.9,
+          0.86
+        ]
+      },
+      {
+        "caption": "pinned bulletin board with small notes on cream wall",
+        "bbox": [
+          0.06,
+          0.04,
+          0.56,
+          0.22
+        ]
+      }
+    ]
   }
 }

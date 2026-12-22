@@ -1,47 +1,95 @@
 {
   "kind": "blueprint",
   "id": "belfast_afternoon_tea",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2068,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "belfast_afternoon_tea",
     "title": "贝尔法斯特 · 茶点时间",
     "category": "皇家日常",
     "outfitId": "royal_maid",
-    "description": "贝尔法斯特将茶壶倾向杯沿，桌上的茶点已经摆好。她留意着水位，等客人说完话再回应。",
-    "location": "港区茶室",
-    "action": "为客人斟茶",
+    "description": "午后阳光洒入宁静的港区茶室，她俯身坐在茶桌旁稳稳倾倒琥珀色红茶，目光专注地落在茶杯液面上。",
+    "location": "洒满阳光的港区木质茶室",
+    "action": "端坐于高背木椅边缘，微微前倾双手稳握银质茶壶倾注红茶，低头注视茶杯",
     "timeOfDay": "午后",
-    "lighting": "窗光照亮茶壶和桌面",
-    "camera": "medium shot",
-    "mood": "周到",
-    "promptProse": "In the harbor tearoom, Belfast pours tea into a cup beside a prepared plate of pastries, with afternoon light across the table.",
+    "lighting": "白色薄纱窗帘过滤午后日光，银器与骨瓷表面泛着温润柔亮高光",
+    "camera": "略高于桌面的四分之三广角视角，保留窗景与茶台层次",
+    "mood": "优雅、从容、午后安宁",
+    "promptProse": "She sits upright near the edge of a cushioned armchair beside a round lace-covered tea table, tilting a gleaming silver teapot while looking down at the rising stream of amber tea. A three-tiered porcelain pastry tray, delicate porcelain teacups, and small silver spoons occupy the center foreground. Beside the saucers rest a folded linen napkin, a tiny sugar bowl with tongs, and a saucer holding sliced lemon. Tall sunlit mullioned windows drape softly along the left wall, dark mahogany paneling lines the right side, and a framed seascape painting hangs quietly in the background. Soft afternoon rays catch curling tea steam while sheer curtains sway faintly, framed from a slightly elevated three-quarter candid wide shot with gentle depth of field.",
     "promptTokens": [
-      "tearoom",
-      "standing",
-      "leaning forward",
+      "sitting at table",
       "pouring tea",
-      "holding teapot",
-      "teapot",
-      "teacup",
-      "saucer",
-      "pastries",
-      "wooden table",
       "looking down",
-      "warm afternoon light",
-      "window light",
+      "tea room",
+      "silver teapot",
+      "porcelain teacup",
+      "amber tea",
+      "tiered porcelain pastry tray",
+      "silver spoons",
+      "linen napkin",
+      "sugar bowl",
+      "sliced lemon",
+      "round tea table",
+      "mullioned window",
+      "sheer curtain",
+      "mahogany paneling",
+      "seascape painting",
+      "tea steam",
+      "afternoon sunlight",
+      "soft highlights",
+      "warm reflections",
+      "cushioned armchair",
+      "serene interior",
+      "slightly elevated angle",
       "three-quarter view",
-      "medium shot"
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Tilting the porcelain teapot over a rimmed cup beside a plate of pastries, she watches the rising tea level with poised care. Warm afternoon window light glints across the tea service and ruffled apron.",
+    "animaCaption": "She sits upright beside a round lace-covered tea table, looking down while pouring amber tea from a gleaming silver teapot. A tiered porcelain pastry tray, fine cups, and small silver spoons sit ahead. Nearby details include a folded linen napkin, sugar bowl with tongs, and fresh lemon slices. Tall sunlit mullioned windows line the left, dark mahogany paneling frames the right, and a framed seascape hangs behind. Filtered daylight illuminates rising steam and gently swaying sheer curtains, in a slightly elevated three-quarter candid wide shot.",
     "characterId": "belfast_azur",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.86,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "silver teapot and porcelain teacup with rising amber tea steam",
+        "bbox": [
+          0.46,
+          0.44,
+          0.68,
+          0.64
+        ]
+      },
+      {
+        "caption": "three-tiered porcelain pastry tray filled with small cakes",
+        "bbox": [
+          0.34,
+          0.62,
+          0.78,
+          0.86
+        ]
+      },
+      {
+        "caption": "sunlit tall mullioned window with soft sheer curtains",
+        "bbox": [
+          0.08,
+          0.04,
+          0.62,
+          0.24
+        ]
+      }
+    ]
   }
 }

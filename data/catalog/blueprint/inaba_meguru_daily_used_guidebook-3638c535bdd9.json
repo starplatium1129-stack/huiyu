@@ -1,43 +1,53 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_daily_used_guidebook",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1981,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-08T12:12:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "inaba_meguru_daily_used_guidebook",
     "title": "因幡巡 · 旧书架上的隐藏关卡",
-    "description": "巡在旧书店找到一本绝版攻略。她用指腹托住松动的书脊，小声念出以前卡住自己的关卡名，连笑容都放轻了。",
+    "description": "下午的旧书店弥漫着纸墨香气，她盘坐在矮木凳上托着翻旧的游戏攻略书脊，低头细读泛黄页角上的地图批注。",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "used bookstore",
-      "narrow wooden bookshelves",
-      "standing",
-      "holding open book",
-      "both hands supporting spine",
-      "reading",
+      "sitting on step stool",
       "looking down",
-      "nostalgic gentle smile",
-      "afternoon",
-      "warm bookstore ceiling light",
-      "cozy wood tones",
-      "medium shot",
+      "used bookstore",
+      "worn guidebook",
+      "creased paper spine",
+      "bookmark ribbon",
+      "retro book stack",
+      "wooden bookshelves",
+      "shelf dividers",
+      "price stickers",
+      "woven basket",
+      "vintage magazines",
+      "narrow aisle",
+      "distant counter",
+      "dusty sunbeam",
+      "warm fluorescent glow",
+      "deep corner shadows",
+      "paper texture",
+      "nostalgic mood",
+      "quiet focus",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "film grain",
+      "photo background"
     ],
-    "promptProse": "Framed in a quiet three-quarter medium shot between tall wooden shelves in a secondhand bookstore, Meguru stands gently cradling the worn spine of an old strategy guidebook in both hands, looking down at a familiar chapter with a soft nostalgic smile. Warm indoor bookstore lighting highlights the aged paperbacks and cozy wooden aisle.",
-    "animaCaption": "In a quiet three-quarter medium shot in a used bookstore aisle, she stands gently supporting a worn guidebook in both hands and reading with a soft nostalgic smile under warm bookstore lighting.",
-    "camera": "quiet three-quarter medium shot in narrow wooden bookstore aisle lit by warm ceiling lamps",
-    "recommendedSize": "832x1216",
-    "lighting": "warm bookstore lighting",
-    "location": "旧书店的游戏书架",
+    "promptProse": "She sits on a low wooden step stool between towering secondhand shelves, looking down with absorbed focus at a worn paper strategy guidebook resting across her hands. Foreground props include the creased paperback spine, a faded bookmark ribbon, and a small stack of boxed retro guidebooks beside her knee. Realistic clutter fills the narrow aisle with penciled shelf dividers, loose price stickers, and a kicked-back woven basket. On the left rise tightly packed vintage magazines while a sunlit front counter sits far in the right background. Soft dusty light filters from a high window into warm aisle shadows as tiny paper fibers drift upward, captured in a slightly elevated candid wide shot.",
+    "animaCaption": "She sits on a low wooden step stool, looking down intently at an open worn strategy guidebook held in both hands. Stacked retro books and a bookmark ribbon rest nearby. Penciled shelf tags, price stickers, and a woven basket clutter the narrow aisle. Tall magazine shelves line the left while a bright distant counter glows on the right. Soft filtered daylight mixes gently with warm indoor aisle bulbs as dust drifts slowly, framed in a slightly elevated candid wide shot with depth of field.",
+    "camera": "略微俯拍的通道斜角广角构图，层叠书脊向背景自然延伸，宽画幅",
+    "recommendedSize": "1536x960",
+    "lighting": "高处天窗与暖色荧光灯混合照明，在窄窄的书架通道内形成柔和纸张反光与深邃角落阴影",
+    "location": "旧书店靠里的游戏与漫画书架通道",
     "characterId": "inaba_meguru",
     "outfitId": "bookshop_knit",
-    "action": "托着旧书书脊阅读攻略",
+    "action": "坐在矮木凳上身体微前倾，双手托着翻开的旧攻略书书脊，低头专注阅读折页地图",
     "timeOfDay": "下午",
-    "mood": "发现宝物般的欣喜",
+    "mood": "怀旧专注、纸香安静、寻宝乐趣",
     "category": "日常相处",
     "sceneTags": [
       "standing",
@@ -55,6 +65,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open worn strategy guidebook with maps",
+        "bbox": [
+          0.48,
+          0.4,
+          0.72,
+          0.62
+        ]
+      },
+      {
+        "caption": "stack of retro paperback books on floor",
+        "bbox": [
+          0.74,
+          0.08,
+          0.94,
+          0.3
+        ]
+      },
+      {
+        "caption": "tall wooden bookshelves packed with spines",
+        "bbox": [
+          0.1,
+          0.68,
+          0.88,
+          0.96
+        ]
+      }
     ]
   }
 }

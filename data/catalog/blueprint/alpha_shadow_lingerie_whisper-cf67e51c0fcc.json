@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "alpha_shadow_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3502,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:25:37.899333700+00:00",
   "data": {
     "id": "alpha_shadow_lingerie_whisper",
     "characterId": "alpha_shadow",
-    "title": "阿尔法 · 密室案卷前的绝对忠诚",
+    "title": "阿尔法 · 密室案卷前的深夜静阅",
     "category": "私密内衣",
-    "action": "端坐在天鹅绒高背椅上，手里翻阅着古籍羊皮纸，金发如瀑披散在黑缎睡袍上，当察觉到暗影大人的脚步声时，神情立刻转为无限崇敬与柔情",
-    "location": "暗影庭园亚历山大总部的隐秘书房套间",
+    "action": "端坐于高背软椅上，指尖按住泛黄羊皮纸页角，垂眸细看桌案上的密信文字",
+    "location": "隐秘古雅的地下书房套间",
     "timeOfDay": "深夜",
-    "lighting": "古典壁灯投射出的暖暗光影，在纯黑绸缎与雪白肌肤边缘勾勒出分明的高光反差",
-    "camera": "端庄而充满张力的中景平视，兼具暗影庭园副官的优雅与纯粹的信赖",
-    "mood": "绝对崇拜、优雅知性、内敛深沉的无私眷恋",
+    "lighting": "黄铜台灯与烛火照亮桌面羊皮卷，高耸书架隐没在深沉阴影中",
+    "camera": "略低视角的斜侧广角构图，突出纵深书架与桌前人物剪影，宽画幅",
+    "mood": "沉稳、专注、古典而克制的深夜静谧感",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "总部的隐秘内室中，档案整齐罗列。阿尔法换上一件黑金滚边的露背挂脖缎面睡袍，金色的长卷发如流光般倾泻在双肩。她正专注于解读古代迪亚波罗斯教团的遗迹线索，当熟悉的魔力波动在门前浮现，她立刻合上卷轴站起身，眼眸中盛满了毫无保留的崇敬——「暗影大人……您今夜前来，是有新的神启要赐予阿尔法吗？」",
+    "description": "隐秘书房里灯火幽微，她优雅地端坐在天鹅绒高背椅上，低头专注翻阅摊开的古老羊皮卷轴，耳廓在烛光下泛着微芒。",
     "outfitId": "shadow_first_halter_robe",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -31,38 +31,81 @@
       "velvet_armchair",
       "black_gold_robe",
       "ancient_scroll",
-      "sitting",
+      "standing_up",
       "blonde_curls",
       "deep_devotion",
       "aristocratic"
     ],
     "promptTokens": [
-      "sitting",
-      "velvet chair",
-      "black satin robe",
-      "halterneck",
-      "backless",
-      "gold embroidery",
-      "gold choker",
-      "bare shoulders",
-      "elf ears",
-      "holding scroll",
-      "study",
-      "wall lamp",
-      "warm lighting",
-      "dim lighting",
-      "devoted smile",
-      "looking at viewer",
-      "medium shot",
-      "eye level"
+      "sitting in armchair",
+      "looking down",
+      "off-camera gaze",
+      "velvet armchair",
+      "mahogany desk",
+      "parchment scroll",
+      "brass desk lamp",
+      "inkwell",
+      "folded linen cloth",
+      "leather ledgers",
+      "wax seal stamp",
+      "quill shavings",
+      "porcelain teacup",
+      "desk blotter",
+      "tall bookshelves",
+      "stone arches",
+      "spiral staircase",
+      "amber lamplight",
+      "slate shadows",
+      "lighting contrast",
+      "swirling dust",
+      "low-angle view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "secret study"
     ],
     "negativeTokens": [],
-    "promptProse": "Alpha pausing her nocturnal research inside a private study deep within Shadow Garden's headquarters. She is clothed in an alluring backless black satin halter robe bordered in imperial gold embroidery. Holding an ancient parchment with pointed elf ears peeking through cascading golden locks, she rises gracefully with deep, unconditional reverence and warmth shining in her brilliant blue eyes.",
-    "animaCaption": "Pausing with a parchment scroll in her velvet study chair, she wears a gold-trimmed black satin halter robe and meets the viewer with quiet devotion. Warm wall-lamp light glides over the dark silk.",
+    "promptProse": "She sits upright in a tufted dark velvet armchair before the mahogany desk, looking down intently at an unrolled parchment scroll pinned beneath her fingertips. A heavy brass desk lamp illuminates an inkwell beside a folded linen cloth and a stack of leather-bound ledgers. A wax seal stamp, scattered quill shavings, and a cooled porcelain teacup clutter the corner of the desk blotter. On the left, towering floor-to-ceiling bookshelves disappear into darkness, while on the right tall stone arches reveal a dimly lit spiral staircase in the background. Warm amber lamplight carves sharp highlights against deep slate shadows as dust swirls gently above the pages, captured from a slightly low three-quarter wide view.",
+    "animaCaption": "She sits in a dark velvet armchair before the mahogany desk, looking down at an unrolled parchment scroll. A brass desk lamp illuminates an inkwell beside a folded linen cloth and leather-bound ledgers. A wax seal stamp, quill shavings, and a cooled teacup add realistic clutter to the desk blotter. Floor-to-ceiling bookshelves rise on the left, while stone arches frame a dim spiral staircase in the right background. Warm lamplight contrasts with deep slate shadows as dust drifts above pages in a slightly low three-quarter wide shot.",
     "nsfwTokens": [
       "cleavage",
       "high slit"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass desk lamp and stack of leather ledgers",
+        "bbox": [
+          0.42,
+          0.68,
+          0.78,
+          0.94
+        ]
+      },
+      {
+        "caption": "towering floor-to-ceiling bookshelves on the left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.9,
+          0.24
+        ]
+      },
+      {
+        "caption": "stone arch revealing dim spiral staircase",
+        "bbox": [
+          0.08,
+          0.68,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

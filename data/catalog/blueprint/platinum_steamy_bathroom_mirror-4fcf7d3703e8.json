@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "platinum_steamy_bathroom_mirror",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3107,
   "createdAt": "2026-11-08T12:40:12.822104+00:00",
-  "updatedAt": "2026-11-22T02:42:52.758299500+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "platinum_steamy_bathroom_mirror",
     "characterId": "platinum_arknights",
     "outfitId": "bath_towel_wrap",
-    "title": "白金 · 水雾氤氲的沐后私语",
+    "title": "白金 · 水雾氤氲的大理石浴室",
     "category": "私密时光",
-    "description": "【大理石浴室·夜间】温热的水汽在大理石墙壁和镜面上凝结成细密水珠。白金单手扶着镜台，另一只手拿着干毛巾轻拭着湿漉漉的发梢，白皙双颊被热气熏染得微红，眼波流转间带着一丝羞涩的嗔怪。",
-    "location": "大理石雾气浴室梳妆镜前",
-    "action": "手执毛巾擦拭湿发抚弄耳际",
+    "description": "深夜沐浴后的大理石浴室内，暖黄壁灯在雾气镜面上晕出光圈，她斜坐在梳妆台前的矮凳上，手执叠好的亚麻布巾轻按耳际水汽，垂眸看向台面。",
+    "location": "大理石雾气浴室梳妆镜前，温润石台与黄铜五金散发柔和反光",
+    "action": "斜坐在梳妆矮凳上，手执折叠亚麻巾轻拂耳畔湿发，视线低垂望向镜台倒影",
     "timeOfDay": "深夜沐浴后",
-    "lighting": "雾气漫射的乳白顶灯与镜前柔光",
-    "camera": "three quarter view, medium shot",
-    "mood": "微醺羞涩",
+    "lighting": "镜前暖黄壁灯穿透轻薄水汽，映亮大理石纹理与玻璃瓶光泽",
+    "camera": "侧前方微斜的宽幅环境构图，借镜面反射延伸空间层次",
+    "mood": "静谧、温柔、私密舒缓",
     "sceneTags": [
       "bathroom",
       "steam",
@@ -27,26 +27,41 @@
       "blush",
       "mirror reflection"
     ],
-    "promptProse": "Inside a warm marble bathroom misted with post-bath steam and beaded condensation on the vanity mirror, Platinum braces one hand on the counter while patting her damp white hair with a hand towel. Wrapped snugly in a fluffy white bath towel with water droplets glistening along her bare shoulders, she glances shyly toward the viewer with heat-flushed cheeks.",
-    "animaCaption": "Standing before the fogged marble vanity mirror with one hand braced on the counter, she dabs her damp hair with a small towel and casts a shy flushed glance toward the viewer. Warm steam softens the overhead light on her wet shoulders above the wrapped white bath towel.",
+    "promptProse": "She perches sideways on a low padded vanity stool before the steamed marble mirror, looking down to the side while dabbing damp strands near her ear with a folded linen cloth. Along the veined stone countertop sit a glowing glass scent diffuser, amber skincare bottles, and a small brass tray holding silver hairpins. Everyday clutter adds warmth through a coiled hair dryer cord tucked by the wall outlet, a half-open ceramic jar, and condensation beads tracking slowly down the glass. On the left, ribbed ceramic wall tiles meet a brushed brass sconce, while the right frames the wide misted mirror and a frosted glass shower door behind. Soft amber lamp light diffuses evenly through lingering vapor haze, captured in a candid three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She sits sideways on a low vanity stool by the misted marble mirror, looking down sideways while holding a folded linen cloth near her ear. A scent diffuser, amber glass bottles, and a brass tray with hairpins line the stone counter. A coiled cord, ceramic jar, and water beads rest nearby. Ribbed tiles and a brass sconce anchor the left while the fogged mirror reflects warm light on the right. Amber lamp glow softens rising steam in a candid three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "drying hair",
-      "hand on counter",
-      "wet hair",
-      "blush",
-      "glancing sideways",
-      "bathroom",
-      "mirror",
-      "reflection",
-      "steam",
-      "marble",
-      "soft overhead light",
-      "three quarter view",
-      "medium shot"
+      "sitting on stool",
+      "looking down",
+      "looking to the side",
+      "off-camera gaze",
+      "marble vanity counter",
+      "steamed bathroom mirror",
+      "folded linen cloth",
+      "scent diffuser",
+      "amber glass bottles",
+      "brass trinket tray",
+      "silver hairpins",
+      "ceramic jar",
+      "coiled appliance cord",
+      "water droplets",
+      "ribbed wall tiles",
+      "brushed brass sconce",
+      "frosted shower door",
+      "condensation haze",
+      "warm amber lighting",
+      "soft reflections",
+      "veined marble texture",
+      "lingering steam",
+      "photo background",
+      "modern bathroom interior",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "intimate calm mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R18",
     "coverageTags": [
@@ -62,6 +77,41 @@
       "water drop",
       "cleavage"
     ],
-    "nsfwProse": "She wears only a fluffy white bath towel tucked snugly above her bust, her bare shoulders and collarbone glistening with warm droplets."
+    "nsfwProse": "She wears only a fluffy white bath towel tucked snugly above her bust, her bare shoulders and collarbone glistening with warm droplets.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "amber glass bottles and scent diffuser on counter",
+        "bbox": [
+          0.58,
+          0.62,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "wide steamed mirror reflecting warm sconce glow",
+        "bbox": [
+          0.1,
+          0.56,
+          0.54,
+          0.94
+        ]
+      },
+      {
+        "caption": "ribbed wall tile and brushed brass sconce",
+        "bbox": [
+          0.18,
+          0.04,
+          0.58,
+          0.24
+        ]
+      }
+    ]
   }
 }

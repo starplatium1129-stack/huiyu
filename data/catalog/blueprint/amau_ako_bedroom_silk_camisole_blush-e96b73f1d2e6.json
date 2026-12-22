@@ -1,50 +1,94 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_bedroom_silk_camisole_blush",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2655,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "amau_ako_bedroom_silk_camisole_blush",
     "characterId": "amau_ako",
     "outfitId": "silk_camisole_nightwear",
-    "title": "天雨亚子 · 居室床榻的真丝吊带娇羞",
+    "title": "天雨亚子 · 深木卧房夜色里的微羞停顿",
     "category": "私密温存",
-    "description": "歌赫娜风纪委专属休息室内，亚子换下了平日拘谨威严的风纪官制服，仅穿着深色真丝细吊带睡衣侧坐在床铺上。灰色双马尾垂在光洁圆润的香肩两侧，平时严厉苛刻的管理官，此刻紧抿着薄唇，湛蓝眼眸水汽氤氲地望向前方，满面通红地展现出反差强烈的依恋与少女娇态。",
-    "action": "灰色双马尾垂在光洁圆润的香肩两侧，平时严厉苛刻的管理官，此刻紧抿着薄唇",
-    "recommendedSize": "832x1216",
-    "location": "private luxury bedroom with dark mahogany and velvet decor",
+    "description": "沉稳典雅的深桃花心木卧房内，她轻坐在宽大床沿，双手规矩地交叠在腿前软毯上，视线微垂躲向一侧的桌面文件。",
+    "action": "坐于床沿微低着头，指尖轻捏柔软毛毯边缘，目光侧偏避向床头台灯柔光",
+    "recommendedSize": "1536x960",
+    "location": "深色桃花心木与天鹅绒装饰的私人卧室",
     "timeOfDay": "night",
-    "lighting": "warm dim bedside lamp illuminating bare shoulders and blushing cheeks",
-    "camera": "medium_shot",
-    "mood": "温存与动情",
-    "promptProse": "Sitting on her bed in a sleek dark silk camisole, Amau Ako looks up with flushed cheeks. Her grey twintails cascade over bare shoulders as her blue eyes glimmer with a flustered, devoted vulnerability.",
+    "lighting": "复古绿罩台灯散发温润黄光，深木护墙板与天鹅绒帷幔沉入幽影",
+    "camera": "微俯角四分之三广角取景，凸显空间礼序感与细腻材质反差",
+    "mood": "矜持、微羞、安静而略带紧张的夜间气氛",
+    "promptProse": "She sits neatly near the edge of the velvet-upholstered bed inside the mahogany bedroom, gazing down nervously toward a folded linen blanket near her fingertips. A dark walnut bedside table holds a brass lamp beside a neatly squared porcelain saucer and a slender fountain pen. A small stack of bound folders, a folded paper memo, and a chilled glass carafe clutter the tabletop subtly. On the left, paneled mahogany cabinetry leads toward heavy velvet drapes, while on the right tall shuttered windows catch dim city streetlights in the dark background. Warm tungsten lamplight contrasts with cool slate shadows as distant headlights glide softly outside, captured in a slightly elevated three-quarter wide view.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "twintails",
-      "horns",
-      "halo",
-      "camisole",
-      "nightgown",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
       "sitting on bed",
-      "bedroom",
-      "lamp",
-      "heavy blush",
-      "shy",
-      "looking at viewer",
-      "medium shot"
+      "looking down",
+      "off-camera gaze",
+      "velvet bed",
+      "mahogany bedroom",
+      "folded linen blanket",
+      "walnut nightstand",
+      "brass lamp",
+      "porcelain saucer",
+      "fountain pen",
+      "bound folders",
+      "paper memo",
+      "glass carafe",
+      "mahogany cabinetry",
+      "velvet drapes",
+      "shuttered windows",
+      "city streetlights",
+      "tungsten lamplight",
+      "slate shadows",
+      "lighting contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background",
+      "quiet interior"
     ],
     "negativeTokens": [],
-    "animaCaption": "Ako sitting on her bed in a dark silk camisole, blushing intensely with grey twintails.",
+    "animaCaption": "She sits near the edge of the velvet bed in the mahogany bedroom, looking down at a folded linen blanket. A walnut bedside table holds a brass lamp beside a porcelain saucer and a slender fountain pen. Bound folders, a paper memo, and a glass carafe add restrained evening clutter to the surface. Mahogany cabinetry borders velvet drapes on the left, while shuttered windows catch city lights in the right background. Warm tungsten light meets cool slate shadows as distant glow shifts outside in a slightly elevated wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass lamp and bound folders on walnut nightstand",
+        "bbox": [
+          0.44,
+          0.68,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "mahogany cabinetry and heavy velvet drapes on left",
+        "bbox": [
+          0.08,
+          0.02,
+          0.88,
+          0.24
+        ]
+      },
+      {
+        "caption": "shuttered window catching dim streetlights",
+        "bbox": [
+          0.06,
+          0.68,
+          0.42,
+          0.96
+        ]
+      }
+    ]
   }
 }

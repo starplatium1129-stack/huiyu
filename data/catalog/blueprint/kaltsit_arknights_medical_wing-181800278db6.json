@@ -1,45 +1,57 @@
 {
   "kind": "blueprint",
   "id": "kaltsit_arknights_medical_wing",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 526,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:41:25.094970500+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "翻阅病历，目光沉静",
-    "camera": "three quarter view, medium shot",
+    "action": "坐在金属圆凳上微微前倾，双手摊开银灰病历夹，目光沉静地低头查阅数据",
+    "camera": "斜向略微抬高的广角视角，展现医疗室精密整齐的空间纵深",
     "category": "泰拉日常",
     "characterId": "kaltsit_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "罗德岛中央医疗部洁净明亮的走廊内，凯尔希手持电子病历板穿梭于各个病房之间。她停下脚步微微侧过头，翠绿色的眼眸平静而深邃——「矿石病感染者的生理指标暂时稳定。博士，你在战术指挥上的消耗同样需要严密监控，今晚必须按时回医疗室复诊。」",
+    "description": "白日的罗德岛医疗部井然有序，她坐在洁净诊疗桌旁的圆凳上，低头仔细翻阅平板与纸质病历夹，周身光影冷静清透。",
     "id": "kaltsit_arknights_medical_wing",
-    "lighting": "冷白廊灯照亮病历板，病房内有一片柔和的漫射光",
-    "location": "罗德岛医疗部",
-    "mood": "严谨从容",
+    "lighting": "冷白无影顶灯与走廊青灰玻璃透光叠加，玻璃器皿与不锈钢托盘泛出锐利高光",
+    "location": "光线通透的未来感医疗部诊疗室",
+    "mood": "冷静理性、清透洁净、专注沉稳",
     "negativeTokens": [
       "readable patient records"
     ],
     "outfitId": "standard",
-    "promptProse": "Kal'tsit pauses at the open ward door in the Rhodes Island medical wing, the stethoscope over the pale-green piping of her white coat. Seen diagonally through the brushed-metal doorframe, she supports a tablet with one hand and taps a reading with the other. Her eyes stay on the chart, its small marks unreadable from here. The teal handrail runs down the corridor behind her, while an empty bed and the edge of a blue privacy curtain catch diffuse light inside the room. Cool ceiling light falls along her sleeve and the tablet without washing out the ward.",
+    "promptProse": "She sits composed on a swivel stool beside a brushed-steel consultation desk, looking down calmly as she turns the page of a sleek medical clipboard. Foreground props include a glowing translucent data tablet, a stainless steel instrument tray, and a capped glass vial rack. Realistic clinic clutter features folded gauze packets, a clicked fountain pen, and coiled biometric sensor leads. Frost-etched glass partitions line the left corridor while glowing diagnostic monitors and clean storage cabinets recede into the right background. Crisp cool overhead illumination balances faint cyan screen bounce as tiny reflections shift across polished flooring, captured in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "tablet pc",
+      "sitting on stool",
       "looking down",
-      "stethoscope",
-      "open door",
-      "doorway",
-      "hospital",
-      "hospital bed",
-      "curtains",
-      "handrail",
-      "fluorescent light",
-      "three quarter view",
-      "medium shot",
-      "depth of field"
+      "medical wing",
+      "consultation desk",
+      "medical clipboard",
+      "data tablet",
+      "steel tray",
+      "glass vial rack",
+      "gauze packets",
+      "fountain pen",
+      "sensor leads",
+      "frosted glass partition",
+      "diagnostic monitors",
+      "storage cabinets",
+      "polished floor",
+      "cool white light",
+      "cyan screen glow",
+      "sci-fi clinic",
+      "sterile precision",
+      "calm focus",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "crisp metallic highlights",
+      "clean lines"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "medical",
       "clinic",
@@ -49,7 +61,42 @@
     ],
     "timeOfDay": "白天",
     "title": "凯尔希 · 医疗部巡诊",
-    "animaCaption": "Pausing beside the open brushed-metal ward doorway, Kal'tsit supports a medical tablet in one palm and taps a chart reading with her other index finger. Cool corridor light traces her white coat while a drawn blue privacy curtain reveals an empty hospital bed beyond.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits on a swivel stool beside a steel medical desk, looking down calmly at a clipboard folder. A glowing tablet, steel tray, and glass vial rack fill the foreground. Gauze packets, a pen, and sensor leads add clinic clutter. Frosted glass partitions run along the left while bright monitors glow across the right background. Cool overhead clinic lighting mixes crisply with subtle cyan screen bounce across polished steel surfaces, framed in a slightly elevated three-quarter wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing translucent data tablet on desk",
+        "bbox": [
+          0.58,
+          0.56,
+          0.78,
+          0.8
+        ]
+      },
+      {
+        "caption": "stainless steel tray with glass vial rack",
+        "bbox": [
+          0.66,
+          0.06,
+          0.92,
+          0.32
+        ]
+      },
+      {
+        "caption": "glowing wall diagnostic monitors",
+        "bbox": [
+          0.16,
+          0.7,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

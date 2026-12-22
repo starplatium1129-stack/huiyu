@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "yatogami_tohka_sfw_b6_03",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 86,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "yatogami_tohka_sfw_b6_03",
     "title": "夜刀神十香 · 雨后水洼的小跳跃",
     "category": "日常生活",
     "characterId": "yatogami_tohka",
     "outfitId": "sfw_refined_daily",
-    "description": "雨刚停，十香穿橙色雨衣和背带长裤，轻轻迈跳过小水洼，在两只雨靴落地后开心地抬起手。她回头看水面还在扩散的涟漪，长发跟着转身扬起，像发现新游戏般高兴。",
-    "location": "雨后住宅区小路",
-    "action": "跳过水洼稳稳落地，回头开心看着涟漪。",
+    "description": "雨后放晴的住宅区小路上，她稳稳半蹲在宽阔水洼边沿，低头兴致勃勃地看着自己刚溅起的涟漪与倒映其中的蓝天白云。",
+    "location": "雨后初晴的住宅区小路水洼旁",
+    "action": "轻快蹲在柏油路边的水洼旁，双手轻抵膝头前倾，偏头笑看水面一圈圈荡开的明亮涟漪与倒影",
     "timeOfDay": "afternoon",
-    "lighting": "soft after-rain daylight",
-    "camera": "eye level, full body",
-    "mood": "自然日常",
+    "lighting": "雨后清亮午后阳光刺破云层洒满湿润路面，蓝天白云在水洼中折射出晶莹璀璨的反光",
+    "camera": "贴近地面的低角度斜侧广角，突出水洼倒影、涟漪层次与透亮街景",
+    "mood": "轻快、元气、带着雨后空气清新感的明媚午后",
     "sceneTags": [
       "puddle",
       "rain_boots",
@@ -30,28 +30,39 @@
       "dynamic_pose",
       "full_body"
     ],
-    "promptProse": "On a glistening residential lane just after a passing shower, Tohka wears her bright orange raincoat, navy overalls, and yellow rubber boots as she lands lightly on both feet just past a rainwater puddle. Raising one arm joyfully for balance, she twists back over her shoulder with a wide, beaming smile to watch the circular ripples spreading across the clear water. Soft post-rain afternoon daylight reflects off the wet asphalt and the bright yellow toes of her boots.",
+    "promptProse": "She crouches playfully near the edge of a wide rainwater puddle along a quiet residential lane, balancing on her toes while looking down with bright curiosity at concentric ripples distorting the sky reflection. Across the foreground gather glistening pebbles, two fallen green leaves floating near the rim, and a damp utility pole reflecting soft amber sunlight. Everyday neighborhood details include pale chalk hopscotch markings faded near the wall, damp moss growing in curb cracks, and bright water beads clinging to low garden hedge tips. To the left, low concrete garden walls hold blooming potted hydrangeas; to the right, rain-washed asphalt curves toward quiet wooden houses; behind, towering cumulus clouds drift bright against freshly washed blue sky. Crisp afternoon sunlight contrasts with cool slate pavement shadows as ripples shimmer dynamically across the mirrored surface, in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "raised arm",
-      "looking back",
-      "happy",
-      "open mouth",
-      "puddle",
-      "ripples",
-      "wet",
-      "residential",
-      "road",
-      "outdoors",
-      "afternoon",
-      "soft sunlight",
-      "eye level",
-      "full body"
+      "crouching by puddle",
+      "looking down smiling",
+      "rainwater puddle reflection",
+      "concentric water ripples",
+      "residential asphalt lane",
+      "glistening wet pebbles",
+      "floating green leaves",
+      "damp utility pole",
+      "faded chalk markings",
+      "moss in curb cracks",
+      "low garden hedge",
+      "concrete garden wall",
+      "potted hydrangeas",
+      "quiet wooden houses",
+      "cumulus clouds",
+      "blue sky after rain",
+      "bright afternoon sunlight",
+      "slate pavement shadows",
+      "mirror puddle surface",
+      "water droplets on leaves",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "shallow depth of field",
+      "playful fresh mood",
+      "photo background"
     ],
     "negativeTokens": [
       "duplicated figure"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -59,7 +70,42 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Landing with both yellow boots just beyond a rain puddle in her orange raincoat and navy overalls, Tohka lifts one arm joyfully and turns back to watch the spreading ripples. Clear after-rain afternoon daylight gleams across the wet residential lane.",
-    "compositionIntent": "single"
+    "animaCaption": "She crouches beside a wide puddle on a quiet residential lane, looking down brightly at expanding ripples over the sky reflection. Glistening pebbles, floating leaves, and a damp curb anchor the foreground. Faded chalk lines, mossy cracks, and wet hedge beads add everyday charm. Hydrangeas peek over a garden wall left, wet asphalt curves past houses right, and cumulus clouds fill the bright sky behind. Crisp sunlight meets cool pavement shadows in a low-angle three-quarter wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.86,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide reflective rainwater puddle",
+        "bbox": [
+          0.64,
+          0.34,
+          0.92,
+          0.9
+        ]
+      },
+      {
+        "caption": "blooming hydrangeas over wall",
+        "bbox": [
+          0.22,
+          0.08,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "damp utility pole",
+        "bbox": [
+          0.1,
+          0.72,
+          0.74,
+          0.84
+        ]
+      }
+    ]
   }
 }

@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_r18_nude_cleansing_chamber",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 772,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "administrator_arknights_r18_nude_cleansing_chamber",
     "characterId": "administrator_arknights",
-    "title": "管理员 · 中枢净身纯粹权威",
-    "description": "纯粹全裸形态无瑕玉躯立于中枢光浴净身台，双眼带着无上冷傲与隐秘情愫，饱满双峰与修长美腿在神圣光晕下彻底展示。",
+    "title": "管理员 · 中枢光浴净化圆厅静坐",
+    "description": "柔和暖白光柱自穹顶倾泻而下，她端坐在中枢净化圆厅石台边缘，低头感受清澈微光与静谧空气。",
     "category": "成人",
     "location": "中枢光浴净化圆厅",
-    "action": "纯粹全裸形态无瑕玉躯立于中枢光浴净身台，双眼带着无上冷傲与隐秘情愫",
-    "mood": "尊贵圣洁",
-    "lighting": "穹顶洒下的纯白天神级光柱",
+    "action": "端坐在净化圆厅石台边缘低头感受穹顶倾泻的暖白光柱",
+    "mood": "纯净空灵、静谧肃穆、柔和洗礼",
+    "lighting": "穹顶垂直洒下纯净暖白光柱，与环形浅蓝科技墙面暗影形成洁净高反差",
     "timeOfDay": "白天",
-    "camera": "full body standing, low angle, pristine goddess pose",
+    "camera": "略高角度三分之二侧面抓拍宽幅构图，柔和空灵景深",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "rotunda",
       "light_beam",
@@ -28,17 +28,36 @@
       "standing"
     ],
     "promptTokens": [
-      "indoors",
-      "rotunda",
-      "nude",
-      "standing",
-      "looking at viewer",
-      "full body",
-      "light beam",
-      "platform",
-      "low angle"
+      "1girl",
+      "solo",
+      "sitting",
+      "stone plinth",
+      "looking down",
+      "purification chamber",
+      "circular room",
+      "vertical light beam",
+      "warm white glow",
+      "open palms",
+      "glass vial holder",
+      "linen cloth",
+      "water channels",
+      "rising mist",
+      "brushed metal floor",
+      "alabaster walls",
+      "blue indicator lights",
+      "high dome ceiling",
+      "skylight",
+      "minimalist sci-fi",
+      "cool slate shadows",
+      "serene atmosphere",
+      "clean geometry",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid",
+      "wide shot",
+      "depth of field"
     ],
-    "promptProse": "She stands on the central purification platform beneath a white beam descending from the dome.",
+    "promptProse": "She sits calmly on the smooth edge of a circular pale-stone plinth inside a cavernous purification chamber, looking down quietly as a soft vertical beam of warm white light pours over her shoulders and open palms. Resting beside her on the curved ledge are a sleek glass vial holder and a neatly folded linen cloth catching the pale sheen. Thin concentric channels holding clear water, faint mist drifting along the brushed metal floor grooves, and subtle blue indicator dots give the chamber serene precision. Curved monolithic alabaster walls sweep gracefully upward to the left, while the illuminated circular skylight pillar dominates the right center. Luminous overhead white radiance contrasts smoothly with cool slate-blue ambient shadows as translucent steam wisps rise lazily in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -51,6 +70,41 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "The white beam descends from the dome onto the central platform."
+    "animaCaption": "She sits on the smooth edge of a pale-stone circular plinth inside a purification chamber, looking down quietly beneath a vertical beam of warm white light. A glass vial holder and a folded linen cloth rest beside her on the curved ledge. Water channels, faint mist along metal floor grooves, and tiny blue indicator lights add clinical calm. Curved alabaster walls sweep high to the left, while the radiant skylight beam descends from the right. Pure overhead glow contrasts with cool slate-blue shadows as fine vapor drifts upward in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.36,
+      0.85,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "vertical warm white skylight beam descending from dome",
+        "bbox": [
+          0.04,
+          0.5,
+          0.72,
+          0.82
+        ]
+      },
+      {
+        "caption": "curved monolithic alabaster wall panels in cool shadow",
+        "bbox": [
+          0.06,
+          0.03,
+          0.86,
+          0.3
+        ]
+      },
+      {
+        "caption": "folded linen cloth and glass vial holder on stone plinth",
+        "bbox": [
+          0.64,
+          0.66,
+          0.86,
+          0.86
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "megumi_kitchen_ponytail_cooking",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1441,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:48:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "megumi_kitchen_ponytail_cooking",
     "title": "加藤惠 · 厨房里的第一次翻面",
     "category": "居家日常",
     "characterId": "katou_megumi",
     "outfitId": "sfw_kitchen_apron",
-    "description": "惠把头发束成马尾，穿白衬衫、柠檬黄围裙和深色长裤站在厨房里。她先用锅铲试着抬起煎蛋边缘，再专注地给它翻面；确认没有散开后，棕眼里浮出不易察觉的小得意。",
-    "location": "家中厨房灶台",
-    "action": "试抬煎蛋边缘后小心翻面，确认成功时浅笑。",
+    "description": "清晨安静的公寓厨房阳光温和，她轻靠在灶台边缘，双手握柄小心试抬煎蛋边缘准备翻面，眼神专注安静，嘴角挂着一丝浅浅笑意。",
+    "location": "清晨光影柔和的家中公寓厨房灶台前",
+    "action": "微倾靠在现代厨房灶台前，一手稳握平底锅把手，另一手轻抬硅胶锅铲试探煎蛋边缘，目光专注落于锅面",
     "timeOfDay": "morning",
-    "lighting": "clear kitchen window light",
-    "camera": "three-quarter medium shot beside bright morning kitchen stove framing careful spatula flip",
-    "mood": "新婚女友感、温馨烟火气",
+    "lighting": "清晨自然窗光斜洒台面与瓷砖墙，平底锅滋滋泛着温润油光与薄白热气",
+    "camera": "略高角度的四分之三侧面广角，前景餐盘与后景水池自然衔接，宽画幅",
+    "mood": "平淡、真实、令人安心的居家日常",
     "sceneTags": [
       "kitchen",
       "omelet",
@@ -30,28 +30,40 @@
       "window_light",
       "medium_shot"
     ],
-    "promptProse": "Framed in a clean three-quarter medium shot beside a sunlit morning kitchen stove, Megumi stands with her hair tied back in a neat ponytail, steadying the frying pan handle with one hand while sliding a spatula carefully beneath a fried egg with the other, her focused gaze softening into a quiet proud smile. Crisp morning window light illuminates her hands, the pan, and the tidy counter.",
+    "promptProse": "She leans softly beside the modern kitchen stovetop, steadying a nonstick skillet handle while slipping a pale spatula beneath a sizzling egg and looking down with quiet focus. Two ceramic breakfast plates, a glass butter dish, and a wooden toast board rest cleanly beside the backsplash. Stray eggshell halves, a tiny pinch dish of pepper, and a folded kitchen cloth scatter beside the cutting mat. On the left, crisp morning light filters past small potted basil plants beside the faucet; on the right, clean white wall tiles frame a toaster, coffee dripper, and hanging measuring spoons in the background. Bright daylight catches delicate wisps of rising steam above the pan in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "kitchen",
-      "stove",
-      "standing",
-      "cooking",
-      "frying pan",
-      "fried egg",
-      "holding spatula",
-      "ponytail",
+      "leaning beside stove",
+      "flipping fried egg",
       "looking down",
-      "focused expression",
-      "small smile",
-      "morning",
-      "clear window sunlight",
-      "warm indoor lighting",
-      "medium shot",
+      "nonstick skillet",
+      "silicone spatula",
+      "kitchen stovetop",
+      "ceramic plates",
+      "glass butter dish",
+      "toast board",
+      "eggshell halves",
+      "pepper dish",
+      "folded kitchen cloth",
+      "potted basil",
+      "kitchen faucet",
+      "white wall tiles",
+      "toaster",
+      "coffee dripper",
+      "measuring spoons",
+      "morning window light",
+      "rising steam",
+      "warm reflections",
+      "soft shadows",
+      "quiet apartment",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "natural tone",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -59,6 +71,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In a three-quarter medium shot at the morning kitchen stove, she stands steadying the frying pan and sliding a spatula under a fried egg with a quiet proud smile in clear window daylight."
+    "animaCaption": "She leans beside the stovetop, steadying a skillet handle while sliding a spatula beneath a sizzling egg and looking down calmly. Ceramic plates, a butter dish, and a toast board line the counter. Eggshell halves, a pepper dish, and a folded cloth rest near the mat. Morning light hits potted basil beside the faucet on the left, while a toaster and coffee dripper sit on the right. Daylight highlights gentle steam in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "mossCharacterBox": [
+      0.15,
+      0.35,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "nonstick skillet with sizzling egg on stovetop",
+        "bbox": [
+          0.58,
+          0.14,
+          0.8,
+          0.38
+        ]
+      },
+      {
+        "caption": "small potted basil herb beside kitchen faucet",
+        "bbox": [
+          0.28,
+          0.06,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "coffee dripper and toaster along white tiles",
+        "bbox": [
+          0.36,
+          0.72,
+          0.72,
+          0.94
+        ]
+      }
+    ]
   }
 }

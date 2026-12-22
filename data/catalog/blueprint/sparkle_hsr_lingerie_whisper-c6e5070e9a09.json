@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "sparkle_hsr_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3524,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-11-26T12:32:20.825991500+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "sparkle_hsr_lingerie_whisper",
     "characterId": "sparkle_hsr",
-    "title": "花火 · 欢愉假面后的红金捉弄",
+    "title": "梦境包厢 · 金色礼花下的假面戏谑",
     "category": "私密内衣",
-    "action": "反坐在红色雕花栏杆上，手里把玩着狐狸假面在指间飞转，赤足在半空晃荡，粉黑渐变双马尾如蝶翼飞舞，狡黠绯瞳闪烁着颠倒乾坤的恶作剧狂欢。",
-    "location": "匹诺康尼黄金时刻的梦境戏院包厢露台，天空落着永恒的金色礼花与香槟喷泉",
+    "action": "侧坐在雕花红木栏杆旁的软垫长椅上，把玩狐狸假面并望向漫天金色礼花",
+    "location": "黄金时刻梦境戏院的华丽包厢露台，天空飘落金色礼花",
     "timeOfDay": "无尽梦境狂欢的最高潮",
-    "lighting": "露台外梦境世界的金粉霓虹与全息烟火投下炫目的流光溢彩，光怪陆离",
-    "camera": "low angle, medium shot",
-    "mood": "捉摸不透的欢愉假面愚者，荒诞、迷乱、狂气与极度性感的舞台魔术",
+    "lighting": "暖金礼花与霓虹流光交映，夜空泛着紫红奢靡微光",
+    "camera": "略低机位斜侧广角构图，华丽舞台景深",
+    "mood": "华丽俏皮、带着梦境狂欢余韵的捉弄感",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "匹诺康尼黄金时刻的梦境戏院包厢露台，天空落着永恒的金色礼花与香槟喷泉。反坐在红色雕花栏杆上，手里把玩着狐狸假面在指间飞转，赤足在半空晃荡，粉黑渐变双马尾如蝶翼飞舞，狡黠绯瞳闪烁着颠倒乾坤的恶作剧狂欢。 她微微抬眸轻语——“猜猜看~今晚站在你面前的，是真正的小花火，还是某只小灰毛的梦境幻觉？答错的话……可是要被我玩坏的哦~”",
+    "description": "黄金时刻的梦境戏院包厢露台上，她侧坐在雕花栏杆边的红绒软垫长椅上，指尖转动着精致的狐狸假面，视线斜望向空中飘落的金色礼花。",
     "outfitId": "elation_cutout_tube_dress",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,25 +39,39 @@
       "low_angle"
     ],
     "promptTokens": [
-      "sitting",
-      "railing",
-      "holding mask",
+      "perching",
+      "sitting sideways",
+      "looking to the side",
+      "off-camera gaze",
       "fox mask",
-      "smug",
-      "grin",
-      "looking at viewer",
-      "balcony",
-      "theater",
-      "confetti",
-      "champagne",
-      "neon lights",
-      "night",
-      "low angle",
-      "medium shot"
+      "ornate balcony",
+      "carved balustrade",
+      "velvet cushion",
+      "marble side table",
+      "fluted glass",
+      "sparkling juice",
+      "gilded lantern",
+      "wax-sealed invitation",
+      "golden confetti",
+      "curled ribbons",
+      "rose petals",
+      "crimson drapes",
+      "gold tassels",
+      "luminous fountains",
+      "art-deco spires",
+      "night sky",
+      "warm gold highlights",
+      "magenta shadows",
+      "dream theater",
+      "drifting sparks",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Perched backward atop the carved red balcony rail of a grand Penacony dream-theater box while golden confetti drifts around a bubbling champagne fountain, Sparkle wears a scarlet-red and lacquer-gold cutout tube dress with gold-laced sides and an asymmetrical sheer hem. Spinning her kitsune mask deftly on one finger while dangling her bare feet above the drop, she flashes a wicked, playful grin toward the viewer. Dazzling neon carnival lights and holographic fireworks wash the theater balcony in shifting color.",
-    "animaCaption": "Perched barefoot on the red theater box railing in a gold-laced scarlet cutout tube dress, Sparkle spins a fox mask on her finger with a mischievous grin amidst falling golden confetti. Dazzling neon dreamscape lights illuminate the festive balcony.",
+    "promptProse": "She perches sideways on a plush velvet-cushioned ledge on an ornate theater balcony at night, twirling a fox mask while looking aside at golden confetti. On the marble side table rest a tall fluted glass of sparkling juice, a small gilded lantern, and an unopened carnival invitation sealed with red wax. Curled metallic ribbons litter the floor tiles, a few stray rose petals gather beneath the carved balustrade, and fine droplets glisten on the chilled glass rim. Left, crimson drapes tie with gold tassels; right, fountains and spires glow beneath golden sparks. Bright warm gold highlights play against deep magenta shadows as confetti flutters downward in a low-angle three-quarter candid wide shot with crisp depth of field.",
+    "animaCaption": "She perches sideways on a velvet ledge of an ornate theater balcony at night, twirling a painted fox mask while looking sideways at falling golden confetti. A fluted glass of sparkling juice, a gilded lantern, and a wax-sealed invitation rest on the marble side table. Curled ribbons scatter across the tiles, stray petals collect along the balustrade, and condensation beads on the glass. Crimson drapes tied with gold tassels frame the left, while glowing fountains and art-deco spires shimmer across the right sky. Warm gold sparkles contrast with deep magenta shadows in a low-angle three-quarter candid wide shot.",
     "nsfwTokens": [
       "red dress",
       "tube dress",
@@ -70,6 +84,41 @@
       "barefoot"
     ],
     "nsfwProse": "She wears a scarlet-red and lacquer-gold geometric cutout tube sleep dress laced at the sides with gold cords and falling into an asymmetrical sheer high-slit hem.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.69
+    ],
+    "mossObjects": [
+      {
+        "caption": "fluted glass of sparkling juice and gilded lantern on a small marble side table",
+        "bbox": [
+          0.54,
+          0.72,
+          0.85,
+          0.93
+        ]
+      },
+      {
+        "caption": "heavy crimson theater curtain gathered with a braided gold tassel",
+        "bbox": [
+          0.05,
+          0.04,
+          0.78,
+          0.24
+        ]
+      },
+      {
+        "caption": "glowing gilded balustrade overlooking distant spires and falling golden sparks",
+        "bbox": [
+          0.24,
+          0.74,
+          0.5,
+          0.95
+        ]
+      }
+    ]
   }
 }

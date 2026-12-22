@@ -1,47 +1,96 @@
 {
   "kind": "blueprint",
   "id": "ram_lantern_path",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2053,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ram_lantern_path",
     "title": "拉姆 · 提灯回廊",
     "category": "宅邸日常",
     "outfitId": "roswaal_maid",
-    "description": "夜里巡过长廊时，拉姆举起手灯照向门牌，确认最后一间房的门已经关好。",
-    "location": "宅邸木质回廊",
-    "action": "举灯查看门牌",
+    "description": "夜晚安静的宅邸木质回廊内，月色透过雕花长窗洒在抛光地板上，她倚靠在木柱旁，轻举铜制手提灯端详门楣旁的精致铭牌。",
+    "location": "古典宅邸深夜木质回廊，高挑拱窗、深色立柱与雕花木门",
+    "action": "侧身轻倚在回廊雕花木柱旁，一手提起温亮铜灯，仰眸仔细查看门侧金属铭牌",
     "timeOfDay": "夜晚",
-    "lighting": "手灯照亮门边与侧脸",
-    "camera": "three quarter view, cowboy shot",
-    "mood": "谨慎",
-    "promptProse": "Making her late-night rounds along a quiet wooden corridor of the Roswaal mansion, Ram pauses in her black-and-white maid dress beside the last guest room doorway. She lifts a small brass hand lantern up toward the carved wooden door and nameplate, checking the latch with composed attentiveness. Warm flickering lantern light illuminates her profile, crisp white apron, and the paneled hallway fading into deep night shadow.",
+    "lighting": "手提灯暖橙烛光近距离映亮木纹与铭牌，远处窗外透入冷银月色",
+    "camera": "沿回廊纵深斜拍的略低广角，营造古典悬疑又安静的层次",
+    "mood": "优雅、谨慎、静谧的夜间巡查感",
+    "promptProse": "She leans calmly against a fluted dark oak pillar along the silent manor corridor, looking slightly up and to the side as she lifts a warm glowing brass lantern toward an engraved door plaque. Near her feet rests a small wicker basket stacked with folded letters, while a tall ceramic umbrella holder sits tucked into the paneled corner. Realistic hallway details appear along the runner: subtle dust specks shimmering in the lantern halo, a framed landscape oil painting slightly shadowed above the wainscot, and polished floorboards reflecting golden light strips. On the left, heavy oak double doors with brass knockers line the wall, while the right opens through tall arched windows onto moonlit garden hedges outside. Warm golden lantern glow collides softly with cool silver moonlight pouring across the floor, captured in a low-angle three-quarter wide shot with deep atmospheric perspective.",
     "promptTokens": [
-      "standing",
-      "holding lantern",
-      "lantern",
-      "hallway",
-      "wooden floor",
-      "door",
-      "doorway",
-      "looking aside",
-      "warm lighting",
-      "shadows",
-      "night",
-      "indoors",
-      "three quarter view",
-      "cowboy shot"
+      "leaning against pillar",
+      "looking up",
+      "looking to the side",
+      "off-camera gaze",
+      "brass handheld lantern",
+      "engraved door plaque",
+      "fluted oak pillar",
+      "manor wooden corridor",
+      "wicker basket",
+      "folded letters",
+      "near her feet",
+      "ceramic holder",
+      "polished floorboards",
+      "oil painting",
+      "oak double doors",
+      "brass knockers",
+      "tall arched windows",
+      "moonlit garden hedges",
+      "warm lantern glow",
+      "cool silver moonlight",
+      "cold warm contrast",
+      "drifting dust specks",
+      "classical mansion interior",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "quiet night patrol"
     ],
-    "animaCaption": "Pausing along the dark timber corridor in her maid uniform, Ram raises a glowing hand lantern toward the closed wooden doorway and nameplate. Warm lantern light picks out her composed profile and the wood paneling against the night shadows.",
+    "animaCaption": "She leans against a fluted oak pillar in the manor corridor, looking up sideways while raising a brass lantern toward an engraved door plaque. A wicker letter basket sits near her feet beside a corner ceramic holder. Shimmering dust specks, shadowed oil paintings, and glossy floorboards fill the hall. Heavy oak doors line the left while tall arched windows reveal moonlit hedges on the right. Warm lantern light meets silver moonlight in a low-angle three-quarter wide shot.",
     "characterId": "ram",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "engraved brass plaque beside oak double doors",
+        "bbox": [
+          0.22,
+          0.04,
+          0.62,
+          0.24
+        ]
+      },
+      {
+        "caption": "tall arched windows glowing with silver moonlight",
+        "bbox": [
+          0.1,
+          0.64,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "wicker basket with folded letters on floorboard",
+        "bbox": [
+          0.68,
+          0.58,
+          0.9,
+          0.82
+        ]
+      }
+    ]
   }
 }

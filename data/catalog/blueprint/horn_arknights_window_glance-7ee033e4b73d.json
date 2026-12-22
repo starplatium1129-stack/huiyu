@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "horn_arknights_window_glance",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3003,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "horn_arknights_window_glance",
     "characterId": "horn_arknights",
     "outfitId": "window_ivory",
-    "title": "号角 · 窗边的问候",
+    "title": "号角 · 傍晚窗边斟茶小憩",
     "category": "亲密时刻",
-    "description": "她把热茶递到你手边，手指停了片刻才松开。听你问起她的安排，她说今晚可以留给你。",
-    "location": "休息室",
-    "action": "端茶靠近，温柔注视镜头",
+    "description": "傍晚余晖洒入的安静休息室平开窗旁，她坐于木质扶手椅上，端起冒着热气的白瓷茶杯望向窗外绿意庭院。",
+    "location": "俯瞰翠绿庭院的休息室平开窗旁",
+    "action": "坐于窗边木椅，双手捧着温热茶杯，偏头凝望庭院树影",
     "timeOfDay": "傍晚",
-    "lighting": "落日侧光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "柔和傍晚斜阳透过白纱帘照亮茶烟，与室内棕灰暗部温和对比",
+    "camera": "微俯三分之二侧角广角抓拍，浅景深",
+    "mood": "舒缓、温煦、宁静的傍晚茶歇",
     "sceneTags": [
       "holding tea cup",
       "offering",
@@ -28,29 +28,85 @@
       "sunset light",
       "medium close-up"
     ],
-    "promptProse": "Standing beside a sunny casement window overlooking a green estate courtyard, Horn offers a steaming porcelain cup of morning tea toward the viewer with a warm, open smile. Sheer curtains billow in the fresh breeze, while sunlight outlines her golden hair and athletic silhouette against the polished wooden floorboards.",
-    "animaCaption": "Leaning beside a sunny casement window as sheer curtains billow in the breeze, she extends a steaming porcelain teacup toward the viewer with a warm, open smile. Golden daylight outlines her silhouette above the wooden floor.",
+    "promptProse": "Seated comfortably in a carved wooden armchair beside an open casement window, she cradles a steaming porcelain teacup in both hands while looking out toward the lush green estate courtyard beyond the fluttering sheer curtains. A small round mahogany side table holding a ceramic teapot, a brass tea strainer, and a plate of two shortbread biscuits rests in the foreground. An open hardcover book face-down, a folded linen cloth, and a few dried tea leaves sit on the wooden floor edge near her feet. Wainscoted oak paneling and a framed botanical print anchor the warm lounge wall to the left, while sunlit hedges and stone garden paths extend beneath golden evening skies on the right. Soft amber sunset light catches rising curls of steam against cool shaded corners as curtains billow lightly, captured in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She sits in a wooden armchair beside an open casement window, holding a steaming porcelain teacup while looking out at the green courtyard. A mahogany side table holds a ceramic teapot, brass strainer, and shortbread biscuits nearby. An open hardcover book and a folded linen cloth lie near her feet on the wood floor. Oak paneling frames the lounge wall to the left, while sunlit hedges stretch outside on the right. Warm evening light highlights rising tea steam as sheer curtains sway in a slightly elevated wide candid shot.",
     "promptTokens": [
-      "standing",
+      "1girl",
+      "solo",
+      "sitting",
+      "wooden armchair",
+      "looking out window",
+      "profile",
+      "wolf ears",
+      "curved horn",
       "casement window",
-      "offering teacup",
-      "steaming tea",
-      "looking at viewer",
-      "warm smile",
-      "sheer billowing curtains",
+      "porcelain teacup",
+      "rising steam",
+      "mahogany table",
+      "ceramic teapot",
+      "tea strainer",
+      "shortbread biscuits",
+      "open book",
+      "linen cloth",
+      "oak paneling",
+      "botanical print",
+      "sheer curtains",
       "green courtyard",
-      "warm sunlight",
-      "warm side lighting",
+      "hedges",
+      "late afternoon",
+      "golden evening light",
+      "warm amber glow",
+      "cool interior shadows",
+      "billowing curtains",
+      "slightly elevated angle",
       "three-quarter view",
-      "eye level"
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "mahogany side table with teapot and biscuits",
+        "bbox": [
+          0.6,
+          0.08,
+          0.92,
+          0.28
+        ]
+      },
+      {
+        "caption": "framed botanical print on wainscoted oak wall",
+        "bbox": [
+          0.1,
+          0.02,
+          0.44,
+          0.2
+        ]
+      },
+      {
+        "caption": "open casement window with billowing sheer curtains",
+        "bbox": [
+          0.08,
+          0.66,
+          0.66,
+          0.98
+        ]
+      }
+    ]
   }
 }

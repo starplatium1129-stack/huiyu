@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_r18_private_spring_bath",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 712,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "shu_arknights_r18_private_spring_bath",
     "characterId": "shu_arknights",
-    "title": "黍 · 晨光人体写生",
-    "description": "晨光透过炎国画室的亚麻窗帘，落在低矮木台与旧木地板上。黍未着衣，仅穿烟灰色长筒丝袜，以自然的人体写生站姿立在台上：重心落在右腿，左膝稍松，双臂垂于身侧，转头望向窗外。银灰长发中的金色挑染与钴蓝发梢清晰可见，白金龙角迎着窗光，浅色龙尾绕开双脚沿台面弯开。画面关注完整人体的比例、重心、光影和丝袜材质。",
+    "title": "黍 · 晨光庭院写生",
+    "description": "炎国庭院内的独立画室晨光融融，她侧坐在低木台上静享微风，转头望向窗外青翠竹影。",
     "category": "人体艺术",
     "location": "炎国庭院中的独立画室",
-    "action": "自然站在低木台上，双臂垂落，重心偏向右腿，转头望向窗外",
-    "mood": "平静从容",
-    "lighting": "侧窗晨光与浅色墙面柔和反光",
+    "action": "安静侧坐在铺着软垫的低木台上，双手轻搭膝侧，微微转头望向窗外婆娑摇曳的翠绿竹林",
+    "mood": "宁静、温雅、充满东方美学韵味与生机的清晨",
+    "lighting": "温润清晨日光穿过镂空木格窗洒满画室，尘埃与画布纹理在金光中清晰显现",
     "timeOfDay": "早晨",
-    "camera": "artistic slightly low three-quarter full-body studio angle emphasizing contrapposto poise, grey thigh-highs, and side window light",
+    "camera": "略低的斜侧三分之二宽幅构图，画架与窗景构成和谐平衡",
     "outfitId": "grey_stockings",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "figure_study",
       "art_studio",
@@ -34,23 +34,39 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "grey thighhighs",
-      "contrapposto",
-      "arms at sides",
-      "studio",
-      "daylight",
-      "nude",
-      "full body",
-      "standing",
-      "looking toward window",
-      "morning light",
-      "side lighting",
-      "from side",
+      "art studio",
+      "morning",
+      "sitting",
+      "looking out window",
+      "looking away",
+      "wooden platform",
+      "soft blanket",
+      "wooden easel",
+      "ink landscape",
+      "porcelain washer",
+      "paint brushes",
+      "pigment stones",
+      "rice paper",
+      "woven mat",
+      "bamboo leaves",
+      "lattice window",
+      "green bamboo",
+      "pond ripples",
+      "cedar shelves",
+      "rolled scrolls",
+      "scroll tassels",
+      "golden sunlight",
+      "geometric shadows",
+      "gentle breeze",
+      "oriental aesthetic",
+      "serene mood",
       "slightly low angle",
       "three-quarter view",
+      "wide shot",
+      "candid",
       "depth of field"
     ],
-    "promptProse": "Captured from an artistic slightly low three-quarter full-body perspective inside the quiet morning art studio, nude Shu stands contrapposto in grey thigh-high stockings with weight on her right leg and left knee relaxed, gazing toward the side window as soft morning light sculpts her silhouette.",
+    "promptProse": "She sits gracefully sideways on a low polished timber platform inside an airy courtyard studio, hands resting loosely beside a soft blanket edge gazing out toward sunlit green bamboo. Nearby sit a wooden easel with an unfinished ink landscape, a porcelain brush washer, and a tray of pigment stones. Everyday studio clutter includes curled rice paper scraps resting on low stools, faint ink smudges along woven reed mats, and stray bamboo leaves blown onto the threshold near her feet. On the left, carved lattice windows open directly onto warm sunlit pond ripples, while on the right tall cedar shelves hold rolled parchment scrolls fading softly into cool interior shade. Golden morning sunlight carves warm geometric patterns against deep calm wood shadows as delicate breeze stirs hanging scroll tassels, captured in a slightly low three-quarter candid wide shot with serene depth of field.",
     "negativeTokens": [],
     "coverageTags": [
       "special_nsfw"
@@ -64,6 +80,41 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "Captured from an artistic slightly low three-quarter full-body studio angle in curtain-filtered morning side light, nude Shu stands contrapposto in grey thigh-high stockings turning gently toward the window with her tail curving clear of both feet."
+    "animaCaption": "She sits sideways on a low timber platform inside a sunlit studio, resting beside a soft blanket edge while gazing out at green bamboo. A wooden easel with an unfinished landscape, porcelain brush washer, and mineral pigment tray sit nearby. Curled paper scraps, faint ink smudges, and a stray leaf appear near her feet. Carved lattice windows glow above pond ripples on the left while cedar shelves of rolled scrolls sit in shade on the right. Warm morning light contrasts calm wood shadows in a slightly low candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall wooden studio easel holding unfinished ink landscape",
+        "bbox": [
+          0.16,
+          0.66,
+          0.78,
+          0.9
+        ]
+      },
+      {
+        "caption": "porcelain brush washer and pigment tray on low stool",
+        "bbox": [
+          0.58,
+          0.1,
+          0.8,
+          0.3
+        ]
+      },
+      {
+        "caption": "carved wooden lattice window framing sunlit green bamboo",
+        "bbox": [
+          0.1,
+          0.04,
+          0.42,
+          0.28
+        ]
+      }
+    ]
   }
 }

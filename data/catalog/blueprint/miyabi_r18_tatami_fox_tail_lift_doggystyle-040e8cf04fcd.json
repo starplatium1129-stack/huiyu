@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "miyabi_r18_tatami_fox_tail_lift_doggystyle",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1075,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:20:28.393381800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "站在木凳旁，一腿踏凳，一手扶松开的衣襟，另一手留在袴内",
+    "action": "安静侧坐在道场实木长凳边缘，一手轻按温润木面，另一手轻理身畔漆木收纳盒，目光低垂望向榻榻米月影",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "three quarter view, full body",
+    "camera": "略低角度的四分之三侧面广角，纸窗几何光影与深色木柱层次井然",
     "category": "深层欢愉",
     "characterId": "hoshimi_miyabi",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "深夜道场更衣室里，成年雅一腿踏上木长凳，练功服系带松开。她一手扶住衣襟，另一手留在袴内，纸窗月光与暖色壁灯照亮身侧的衣料。",
+    "description": "深夜的道场偏室幽寂清凉，月光透过障子纸窗铺在榻榻米与实木长凳上，她端坐于长凳边缘，一手轻扶木面，另一手轻抚木盒，神情肃穆沉静。",
     "id": "miyabi_r18_tatami_fox_tail_lift_doggystyle",
     "kreaStyleHint": "r18_sensual_cg",
-    "lighting": "道场日式纸窗透入的清冷月光与更衣室暖黄壁灯交织的典雅禁忌氛围",
-    "location": "深夜道场更衣室内实木长凳上",
-    "mood": "极乐沉沦",
+    "lighting": "清冽银白月光穿透纸窗格栅在地板投下规整方影，角落幽暗沉稳",
+    "location": "深夜月光照耀的道场实木长凳旁",
+    "mood": "静谧、克制、极具禅意与凛冽气质",
     "negativeTokens": [],
     "nsfwProse": "Her white dojo keikogi is untied and parted to reveal deep cleavage while her bare foot steps onto the bench and one hand reaches inside her indigo hakama shorts to masturbate.",
     "nsfwTokens": [
@@ -34,23 +34,38 @@
       "masturbation"
     ],
     "outfitId": "dojo_training",
-    "promptProse": "Standing barefoot inside the hushed dojo changing room late at night, Miyabi plants one bare foot up onto the solid wooden bench with the ties of her white keikogi loosened. Holding the parted collar open over her flushed cleavage with one wrapped hand, she slips her other hand inside her indigo split hakama to touch herself in breathless quiet. Cool moonlight filtering through the shoji paper screen meets warm yellow wall lamplight across the fabric.",
+    "promptProse": "She sits quietly upon the smooth edge of the solid cedar bench in the silent late-night dojo, resting one hand on the dark wood grain while looking down thoughtfully at the pale moonlight stripes across the tatami mats. A lacquered wooden storage box sits beside a neatly rolled bamboo scroll and a small stoneware tea cup near the far corner of the bench. Stray wood dust, folded linen cloths, and a resting wooden training token lie cleanly arranged along the floor edge. To the left, translucent shoji paper screens glow faintly under cool silver moonlight; to the right, towering cedar pillars frame a shadowed alcove holding a rack of resting practice rods in the background. Stark silvery light carves crisp geometric grid shadows across deep tranquil shade in a low-angle three-quarter candid wide shot with composed depth of field.",
     "promptTokens": [
-      "standing",
-      "leg up",
-      "bench",
-      "heavy blush",
-      "parted lips",
-      "dojo",
-      "shoji",
-      "moonlight",
-      "wall lamp",
-      "warm lighting",
-      "night",
-      "three quarter view",
-      "full body"
+      "sitting on bench",
+      "looking down",
+      "solid cedar bench",
+      "tatami mats",
+      "shoji paper screens",
+      "lacquered wood box",
+      "rolled bamboo scroll",
+      "stoneware tea cup",
+      "folded linen cloth",
+      "wooden token",
+      "cedar pillars",
+      "shadowed alcove",
+      "wooden practice rods",
+      "late-night dojo",
+      "silver moonlight",
+      "geometric grid shadows",
+      "deep tranquil shade",
+      "wood grain texture",
+      "minimalist interior",
+      "cool palette",
+      "still atmosphere",
+      "calm focus",
+      "traditional architecture",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "composed depth of field",
+      "cinematic silence"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "dojo",
@@ -65,8 +80,43 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "星见雅 · 道场更衣长凳练功服系带松开",
-    "animaCaption": "Standing barefoot by the wooden dojo bench with one foot raised, Miyabi holds her loosened white keikogi open across her cleavage while sliding her other hand inside her indigo hakama to masturbate. Cool shoji moonlight and warm wall lamplight trace her flushed cheeks.",
-    "compositionIntent": "single"
+    "title": "星见雅 · 深夜道场长凳的静思",
+    "animaCaption": "She sits on the solid cedar bench in the silent dojo, resting one hand on the wood while looking down at moonlit tatami mats. A lacquered box, bamboo scroll, and stoneware cup sit near the far bench corner. Folded linen cloths and a wooden token rest neatly along the floor edge. Shoji screens glow softly on the left, while cedar pillars frame a rack of practice rods on the right. Crisp silver moonlight casts geometric shadows in a low-angle three-quarter candid wide shot with depth of field.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.35,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "translucent shoji screen glowing with silver moonlight",
+        "bbox": [
+          0.06,
+          0.04,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "lacquered wooden box and stoneware cup on bench",
+        "bbox": [
+          0.6,
+          0.66,
+          0.84,
+          0.88
+        ]
+      },
+      {
+        "caption": "shadowed rack of wooden practice rods against alcove",
+        "bbox": [
+          0.14,
+          0.72,
+          0.6,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "arcane_arknights_tactical_sandbox",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19096,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-11-27T02:39:02.455123100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "arcane_arknights_tactical_sandbox",
     "characterId": "arcane_arknights",
-    "title": "诀 · 作战室全息沙盘推演阵势",
+    "title": "诀 · 全息沙盘前的深夜推演",
     "category": "剧情任务",
-    "action": "单手撑在全息地形台边缘凝视战线标注",
-    "location": "应龙特勤队战术推演室",
+    "action": "俯身单手撑在全息地形台边缘，低头凝视战线标注",
+    "location": "应龙特勤队暗色战术推演室",
     "timeOfDay": "夜晚",
-    "lighting": "青蓝色全息沙盘上打光映亮脸庞与发梢",
-    "camera": "medium shot",
-    "mood": "锐利笃定",
-    "description": "深夜作战室里只亮着全息地形台幽微的青蓝辉光。李织烟俯身单手撑住台面，另一手轻点北境裂隙的等高线，冷静拆解下一阶段两套阵诀的切换节点。抬头撞见你端着夜宵推门而入时，她紧绷的唇线才略略一松。",
+    "lighting": "全息沙盘青蓝色强光映亮面部与桌面金属，四周墙面隐入深邃暗部",
+    "camera": "略高角度斜侧宽景，全息光束纵深感",
+    "mood": "冷静、果决、严密",
+    "description": "暗色调的战术推演室里，她俯身单手撑在全息地形台边缘，低头专注地凝视着悬浮于台面的蓝青色等高线与战线标注。",
     "outfitId": "standard",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "story"
     ],
@@ -30,19 +30,76 @@
       "focused"
     ],
     "promptTokens": [
-      "medium shot",
-      "leaning over tactical table",
-      "holographic map projection",
-      "cyan glowing light",
-      "looking at viewer",
-      "sharp focused gaze",
-      "dark command room interior",
-      "cinematic lighting"
+      "leaning forward",
+      "hand on console rim",
+      "looking down",
+      "off-camera gaze",
+      "tactical sandbox",
+      "holographic terrain",
+      "cyan hologram glow",
+      "floating grid lines",
+      "amber route markers",
+      "dark alloy console",
+      "rugged field tablet",
+      "metallic stylus",
+      "ceramic mug",
+      "curved wall monitors",
+      "steel bulkheads",
+      "recessed server racks",
+      "sci-fi command room",
+      "obsidian shadows",
+      "stark lighting contrast",
+      "light dust beams",
+      "focused strategy",
+      "quiet command",
+      "futuristic interior",
+      "reflective slate",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "volumetric glow",
+      "night briefing"
     ],
     "negativeTokens": [],
-    "promptProse": "Leaning slightly over a glowing cyan holographic terrain table in a quiet command room, Arcane looks up toward the viewer with cool, decisive intensity.",
-    "animaCaption": "She leans one hand on the glowing holographic map table in the dim command room, glancing up with a sharp composed gaze.",
+    "promptProse": "She leans forward with one palm braced firmly against the beveled rim of a glowing tactical sandbox, looking down intently at projected holographic terrain contours. Translucent cyan mountain ridges, pulsing amber route markers, and thin floating grid lines hover cleanly above the dark slate console. A rugged field tablet, a metallic stylus, and a chipped ceramic coffee mug rest carelessly along the dark alloy border near her hand. Curved dark status monitors line the left curved wall, while recessed server racks and dimly lit steel bulkheads anchor the right background. Vibrant cyan hologram glow contrasts starkly against deep obsidian shadows as light dust drifts through beams in a slightly elevated candid wide shot.",
+    "animaCaption": "She leans forward bracing one palm on the rim of a glowing tactical sand table, looking down intently at the holographic map. Translucent cyan mountain contours, glowing route markers, and crisp grid lines float above the dark console surface. A rugged tablet, a metal stylus, and a dark mug sit casually near the alloy edge. Dark wall displays curve across the left background, while recessed steel racks and dim bulkheads line the right. Bright cyan hologram light cuts sharply against obsidian shadows in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.29,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing holographic cyan mountain contours above alloy table",
+        "bbox": [
+          0.46,
+          0.67,
+          0.9,
+          0.96
+        ]
+      },
+      {
+        "caption": "curved dark wall monitors showing faint tactical readouts",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.27
+        ]
+      },
+      {
+        "caption": "rugged tablet and metal stylus resting on lower left rim",
+        "bbox": [
+          0.68,
+          0.04,
+          0.94,
+          0.28
+        ]
+      }
+    ]
   }
 }

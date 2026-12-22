@@ -1,40 +1,55 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_talos_wasteland",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 713,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "按住耳侧通讯发饰遥望风沙",
-    "camera": "wide shot",
+    "action": "屈膝半蹲在风化岩块边缘，一手按住耳侧通讯器，侧首远眺翻涌的黄昏风沙",
+    "camera": "贴近地面的低角度广角斜景，强调荒原辽阔与风沙动势",
     "category": "塔罗斯科幻",
     "characterId": "perlica_arknights",
-    "description": "狂风席卷着黄色沙尘的塔罗斯II异星荒原断崖边缘，佩丽卡按住被强风吹乱的银灰长发，目光坚定地注视着远处拔地而起的巨型工业基建枢纽——「这颗星球的环境虽然极其恶劣，但只要终末地的开拓者们还在前进，我们就一定能在这片荒原上建立起崭新的家园。」",
+    "description": "黄昏风沙席卷的塔罗斯-II 荒原上，枯褐岩脊与废旧工业塔架延伸向天际，她单膝蹲坐在风化岩块旁，抬手轻按耳侧通讯器凝望远方沙尘。",
     "id": "perlica_arknights_talos_wasteland",
-    "lighting": "dusty amber light",
-    "location": "塔罗斯-II 荒原",
-    "mood": "辽阔苍茫",
+    "lighting": "低垂落日橙金逆光穿透漫天尘雾，在岩棱上拉出锐利轮廓光",
+    "location": "塔罗斯-II 荒原，风化褐岩、沙尘气浪与远处工业信标塔",
+    "mood": "苍茫、坚韧、蓄势待发",
     "negativeTokens": [],
     "outfitId": "wasteland_explorer",
-    "promptProse": "Perlica holds back her windblown hair at the cliff edge, watching the distant infrastructure hub through amber dust.",
+    "promptProse": "She crouches beside a weathered sandstone boulder atop a windswept ridge, looking away into the amber dust storm while pressing one hand lightly against her ear-side communicator. An anchored field relay case, a folding solar panel strip, and a dusty canteen rest on the flat gravel beside her feet. Loose pebbles, bent dry scrub grass, and drifting grit scatter over tire tracks pressed into the cracked earth. On the left, jagged dark strata and a rusted warning pylon anchor the foreground, while the right opens across a vast canyon toward faint skeletal industrial towers veiled in haze. Low burnt-orange sunset light backlights swirling dust plumes with sharp rim highlights, captured in a candid low-angle wide shot with natural depth of field.",
     "promptTokens": [
-      "standing",
-      "cliff edge",
-      "wasteland",
-      "distant industrial facility",
-      "holding hair",
-      "wind",
-      "dust",
+      "crouching",
       "looking away",
-      "outdoors",
-      "dusk",
-      "sunset light",
-      "warm lighting",
-      "wide shot",
-      "from side"
+      "looking to the side",
+      "off-camera gaze",
+      "ear communicator",
+      "wasteland ridge",
+      "dust storm",
+      "weathered boulder",
+      "field relay case",
+      "folding solar panel",
+      "dusty canteen",
+      "near her feet",
+      "loose pebbles",
+      "dry scrub grass",
+      "tire tracks",
+      "cracked earth",
+      "jagged rock strata",
+      "warning pylon",
+      "distant industrial towers",
+      "burnt orange sunset",
+      "swirling dust plumes",
+      "rim lighting",
+      "hazy canyon background",
+      "sci-fi frontier",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "windswept motion"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "wasteland",
       "sandstorm",
@@ -46,6 +61,41 @@
     "title": "佩丽卡 · 塔罗斯荒原",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "High on a windswept cliff edge in the Talos-II wastes, she presses a hand against her whipping hair while scanning a massive industrial hub in the distance. Dusty amber dusk light cuts across the haze."
+    "animaCaption": "She crouches beside a weathered boulder on the ridge, looking off toward the dust storm while touching her ear-side communicator. A relay case, folding solar strip, and dusty canteen rest near her feet. Loose pebbles, dry scrub, and tire tracks scatter across cracked ground. Dark strata and a warning pylon frame the left while skeletal towers fade into hazy canyon depths on the right. Burnt-orange dusk light backlights blowing dust in a candid low-angle wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "field relay case and folding solar panel strip",
+        "bbox": [
+          0.64,
+          0.58,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "rusted warning pylon on jagged rock strata",
+        "bbox": [
+          0.14,
+          0.04,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "distant skeletal industrial towers in dusk haze",
+        "bbox": [
+          0.16,
+          0.62,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

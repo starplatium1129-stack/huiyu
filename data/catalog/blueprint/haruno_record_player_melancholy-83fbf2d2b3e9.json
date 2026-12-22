@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "haruno_record_player_melancholy",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 375,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "haruno_record_player_melancholy",
-    "title": "雪之下阳乃 · 旧唱片机前的怀旧凝望",
+    "title": "雪之下阳乃 · 旧唱片机前的怀旧余韵",
     "category": "圣洁花嫁",
     "characterId": "yukinoshita_haruno",
     "outfitId": "casual_home_shirt",
-    "description": "黑胶唱片机流淌出悠扬古典乐。阳乃穿着宽松的大号白衬衫赤足站在老唱片机前，指尖轻轻搭在唱臂抬杆旁。室内没有开大灯，只有留声机旁的暖黄壁灯勾勒出她曼妙的身躯与罕见的温柔落寞，眼神彻底化作对重要之人的默默祝福与释怀。",
-    "location": "复古留声机旁地毯前",
-    "action": "赤足站在唱片机前，指尖搭在唱臂抬杆旁，回眸露出温柔而落寞的微笑",
+    "description": "深夜微光洒满复古地毯，她盘膝坐在木质留声机旁，纤细指尖轻搭在冰凉唱臂抬杆边，微微侧头倾听即将落针的静默。",
+    "location": "铺设复古花纹地毯的木质留声机旁",
+    "action": "坐在地毯上微倾身，指尖轻停在唱臂抬杆旁，侧头望向缓缓旋转的黑色唱片",
     "timeOfDay": "深夜",
-    "lighting": "单盏复古黄铜壁灯倾泻的昏黄柔光",
-    "camera": "medium shot, record player, oversized shirt, barefoot, melancholy tenderness",
-    "mood": "灵魂释怀、守护者的温柔",
+    "lighting": "矮几台灯洒下昏黄柔和光圈，将房间角落浸入微凉夜蓝",
+    "camera": "微俯斜三分之二广角构图，带前景唱片封套层次",
+    "mood": "温柔、沉静而带着淡淡怀旧落寞的深夜",
     "sceneTags": [
       "record_player",
       "music",
@@ -30,23 +30,38 @@
       "melancholy",
       "mature_female"
     ],
-    "promptProse": "Haruno stands beside the record player in her loose white lounge shirt, one hand resting near the tonearm cueing lever. She looks back with a fragile smile under the single brass wall lamp.",
+    "promptProse": "She sits cross-legged on a patterned vintage rug beside a low walnut turntable cabinet, resting her fingertips lightly near the brass tonearm lever while looking sideways at the spinning vinyl disc. Nearby rest propped paper album covers, a half-full crystal tumbler, and a brass desk lamp casting a soft golden pool. Thin paper covers, a cork coaster, and stray ribbon bookmarks clutter the smooth wood floor near her knee. Tall dark wooden bookshelves fill the left wall, heavy pleated drapes frame the right night window, and quiet shadowed paneling recedes across the rear parlor. Warm amber lamplight clashes softly with deep midnight shadows as faint reflections turn on the record in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "oversized shirt",
-      "white shirt",
-      "barefoot",
-      "phonograph",
-      "melancholy",
-      "night",
-      "warm lighting",
-      "standing",
-      "looking back",
-      "gentle smile",
-      "wall lamp",
-      "medium shot"
+      "sitting cross-legged",
+      "looking to the side",
+      "off-camera gaze",
+      "walnut turntable",
+      "vinyl record",
+      "tonearm lever",
+      "vintage rug",
+      "album covers",
+      "crystal tumbler",
+      "brass desk lamp",
+      "cork coaster",
+      "wooden floor",
+      "tall bookshelves",
+      "pleated drapes",
+      "night window",
+      "dark paneling",
+      "quiet parlor",
+      "warm lamplight",
+      "midnight shadows",
+      "warm cool contrast",
+      "nostalgic mood",
+      "subtle reflections",
+      "slightly elevated view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -58,6 +73,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand rests beside the tonearm lever as she turns back beneath the single brass wall lamp."
+    "animaCaption": "She sits cross-legged on a vintage rug beside a walnut turntable, fingertips resting near the tonearm lever while looking sideways at the vinyl disc. Paper album covers, a crystal tumbler, and a brass lamp crowd the low cabinet. Thin paper covers, a cork coaster, and stray bookmarks scatter across the dark floor edge. Tall bookshelves line the left wall, pleated drapes cover the right window, and dark paneling fades behind. Warm lamplight meets cool midnight shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "walnut turntable spinning vinyl record",
+        "bbox": [
+          0.54,
+          0.08,
+          0.84,
+          0.34
+        ]
+      },
+      {
+        "caption": "tall dark wooden bookshelves",
+        "bbox": [
+          0.08,
+          0.03,
+          0.52,
+          0.28
+        ]
+      },
+      {
+        "caption": "heavy pleated night window drapes",
+        "bbox": [
+          0.1,
+          0.72,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "specter_arknights_shore_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3033,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "specter_arknights_shore_whisper",
     "characterId": "specter_arknights",
     "outfitId": "born_as_one",
-    "title": "幽灵鲨 · 潮声里的话",
+    "title": "幽灵鲨 · 潮声里的礁石静坐",
     "category": "亲密时刻",
-    "description": "浪声盖住了后半句话，她靠近你的耳边重新说了一遍。退开时，她笑着问这次可听清了。",
-    "location": "海边栈道",
-    "action": "面向镜头靠近，低声说话",
+    "description": "紫金晚霞浸染静谧砾石滩，她坐在木栈道边缘低头聆听脚下拍岸潮声。",
+    "location": "黄昏静谧的海边木栈道与砾石滩",
+    "action": "坐在黄昏海边木栈道边缘低头聆听脚下拍岸潮声",
     "timeOfDay": "傍晚",
-    "lighting": "暮色与海面反光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "天际紫粉与金橙暮光倒映在湿亮砾石与白浪泡沫上",
+    "camera": "略高俯角三分之四广角抓拍，浅景深",
+    "mood": "柔和低语般的黄昏宁静",
     "sceneTags": [
       "leaning toward viewer",
       "looking at viewer",
@@ -26,32 +26,83 @@
       "dusk",
       "medium close-up"
     ],
-    "promptProse": "On a secluded shingle beach at dusk, Specter leans close to the viewer with a knowing smile against the backdrop of ocean waves. The twilight sky is painted in violet and gold, while wet shoreline pebbles shimmer under tidal foam as coastal breeze whips through her silver hair.",
-    "animaCaption": "By the foaming shore at dusk with coastal wind sweeping her silver hair, she leans close toward you with a quiet, knowing smile. Violet and gold twilight reflects softly across the wet stones behind her.",
+    "promptProse": "Sitting quietly on the weathered timber edge of a low coastal boardwalk with her legs relaxed toward the shingle beach, she looks down thoughtfully at foaming evening surf lapping smoothly below. A smooth pale seashell and a small coiled linen strap rest beside her open palm on the sun-bleached wood planks. Wet dark pebbles, feathery white tide foam lines, and scattered strands of kelp trace the curving shoreline near her feet. Aging boardwalk pilings and swaying beach grass anchor the raised path to the left, while the wide mirror-wet beach and glowing ocean waves expand outward on the right. Luminous violet-and-gold dusk sky light reflects across dark shimmering water as delicate mist and curling seafoam creep up the gravel, shot from a slightly elevated three-quarter candid wide angle with depth of field.",
+    "animaCaption": "Sitting along the edge of a weathered wooden boardwalk overlooking a shingle beach, she looks down gently at white foaming waves brushing the shore. A smooth seashell and coiled linen cord rest on the aged timber planks beside her. Glistening dark pebbles, pale foam lines, and scattered kelp curve below near her feet. Weathered wooden railings and tall beach grass frame the left, while the violet-and-gold ocean stretches wide on the right. Rich dusk sky colors shimmer across wet stones as gentle evening tide creeps forward, captured in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "standing",
-      "leaning forward",
-      "looking at viewer",
-      "gentle smile",
+      "sitting",
+      "boardwalk",
+      "looking down",
+      "listening",
       "shingle beach",
-      "ocean waves",
-      "sea foam",
-      "windblown hair",
+      "wooden planks",
+      "ocean",
+      "waves",
+      "seafoam",
+      "wet pebbles",
+      "seashell",
+      "kelp",
+      "beach grass",
+      "wooden railing",
       "dusk",
-      "twilight",
-      "soft lighting",
-      "upper body",
-      "eye level"
+      "sunset",
+      "violet sky",
+      "golden glow",
+      "water reflection",
+      "calm",
+      "evening mist",
+      "coastal",
+      "peaceful",
+      "warm horizon",
+      "cool shadows",
+      "slightly elevated",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.35,
+      0.87,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "foaming ocean waves brushing dark wet shingle beach",
+        "bbox": [
+          0.46,
+          0.62,
+          0.94,
+          0.98
+        ]
+      },
+      {
+        "caption": "swaying coastal beach grass beside weathered railing",
+        "bbox": [
+          0.18,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "smooth seashell and linen cord on boardwalk planks",
+        "bbox": [
+          0.64,
+          0.24,
+          0.82,
+          0.38
+        ]
+      }
+    ]
   }
 }

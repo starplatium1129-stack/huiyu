@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "w_arknights_curtain_reveal",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2944,
   "createdAt": "2026-11-04T04:28:09.832851600+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "w_arknights_curtain_reveal",
     "characterId": "w_arknights",
     "outfitId": "stage_crimson",
-    "title": "W / 维什戴尔 · 幕布后的一眼",
+    "title": "W / 维什戴尔 · 后台丝绒幕布后的恶作剧",
     "category": "亲密时刻",
-    "description": "她掀开幕布，回头朝你勾了勾手指。等你靠近，她才压低声音说，这次的秘密出口只带你走。",
-    "location": "小剧场后台",
-    "action": "掀幕回眸，勾手示意跟上",
+    "description": "小剧场昏暗后台道具箱旁，她侧身半蹲在厚重暗红丝绒幕布后拨开一角窥视聚光灯舞台。",
+    "location": "琥珀舞台余光透入、堆放道具箱的小剧场昏暗后台侧翼",
+    "action": "侧身半蹲在后台厚重暗红丝绒幕布与木道具箱旁，一手拨开幕角窥视舞台方向",
     "timeOfDay": "夜晚",
-    "lighting": "舞台余光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "前方舞台涌入强烈的琥珀色逆光与轮廓光，后台木箱区域深沉神秘",
+    "camera": "略低机位广角斜拍，贴近幕布褶皱与地面电线拉出戏剧张力",
+    "mood": "顽皮危险、戏剧张力十足",
     "sceneTags": [
       "holding curtain",
       "looking back",
@@ -28,32 +28,78 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "Peering out from behind a heavy dark velvet stage curtain, W crooks a gloved finger to beckon the viewer into the quiet backstage area of the theater with a sly, conspiratorial smile. Beams of dramatic amber stage lights spill past the draped fabric, creating bold rim lighting along her silhouette and illuminating stage trusses and lighting rigs in the warm spill of ambient light.",
-    "animaCaption": "Peering past a heavy velvet stage curtain, she smiles with sly conspiracy and crooks a gloved finger to beckon the viewer backstage. Dramatic amber stage beams carve bright rim light through the theater haze.",
+    "promptProse": "She crouches sideways behind a heavy dark crimson velvet stage curtain in the quiet backstage wings, gripping one pleated edge to peel it slightly open while peeking excitedly toward the glowing stage beyond. A battered wooden flight case stenciled with theater numbers sits immediately beside her next to a coil of thick black lighting cable. Scuffed glowing tape marks the plank floor, a tipped paper coffee cup and curled script pages rest atop the crate, and swirling backstage dust sparkles near her feet. Towering ropes, pulleys, and shadowy backstage scaffolding rise cleanly on the left, while intense amber stage floodlights spill diagonally past the parted curtain edge on the right. High-contrast warm theatrical glow slashes against deep burgundy wing shadows as drifting haze catches the sharp backlight in a slightly low-angle candid wide shot with dramatic depth of field.",
+    "animaCaption": "She crouches sideways behind a heavy dark crimson velvet curtain in quiet theater wings, pulling one edge aside to peek toward the bright stage. A battered wooden flight case and thick coiled lighting cable crowd the dusty floor beside her. Glowing floor tape, a discarded script, and a tipped paper cup atop the crate add authentic backstage clutter. Hanging ropes and shadowy scaffolding frame the left wing, while sharp amber stage lights spill past the curtain gap on the right. Warm theatrical backlight slashes deep crimson shadows as haze drifts through a low-angle candid wide shot.",
     "promptTokens": [
-      "standing",
-      "curtains",
-      "pulling curtain",
-      "beckoning",
-      "looking back",
-      "looking at viewer",
-      "smirk",
-      "gloves",
-      "backstage",
-      "theater",
-      "night",
-      "spotlight",
-      "rim lighting",
-      "upper body",
-      "over-the-shoulder"
+      "theater backstage",
+      "crimson velvet curtain",
+      "crouching sideways",
+      "peeking past curtain",
+      "red horns",
+      "wooden flight case",
+      "coiled lighting cable",
+      "glow tape",
+      "script pages",
+      "paper coffee cup",
+      "backstage rigging",
+      "hanging ropes",
+      "scaffolding",
+      "amber stage lights",
+      "parted curtain",
+      "theatrical haze",
+      "dust particles",
+      "high contrast",
+      "strong backlight",
+      "deep burgundy shadows",
+      "dramatic tension",
+      "mischievous mood",
+      "low-angle wide shot",
+      "candid shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "battered wooden theater flight case topped with curled script and paper cup",
+        "bbox": [
+          0.54,
+          0.08,
+          0.88,
+          0.32
+        ]
+      },
+      {
+        "caption": "heavy dark crimson velvet stage curtain pulled slightly open with amber rim light",
+        "bbox": [
+          0.06,
+          0.58,
+          0.9,
+          0.86
+        ]
+      },
+      {
+        "caption": "coil of thick black backstage lighting cable resting on taped wooden planks",
+        "bbox": [
+          0.72,
+          0.3,
+          0.94,
+          0.52
+        ]
+      }
+    ]
   }
 }

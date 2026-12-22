@@ -1,47 +1,58 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_r18_field_cabin",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1000,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "晴空木窗前解开衬衫微风吹拂",
+    "action": "斜坐在敞开的木窗台上，单手扶住温热木窗框，侧首望向窗外晴朗蓝天与金色田野",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "cowboy shot",
+    "camera": "从屋内略带角度的广角抓拍，将温暖木屋家具与窗外辽阔田园尽收视野",
     "category": "成人",
     "characterId": "krista_lenz",
     "coverageTags": [],
-    "description": "田野木屋晴空窗边，明媚微风吹拂白窗帘，希斯特里亚解开白衬衫纽扣，充沛的阳光倾泻在她娇嫩白皙的肌肤与小巧可人的胸脯上，脸颊微红笑颜治愈。",
+    "description": "晴朗白日的田野木屋宁静朴素，她坐在敞开的木窗窗台内侧，单手轻扶斑驳木窗框，偏头安静眺望窗外随风起伏的金黄麦浪。",
     "id": "krista_lenz_r18_field_cabin",
     "kreaStyleHint": "",
-    "lighting": "明亮日光从木窗侧面照入，白窗帘反射柔光，窗框阴影落在室内",
-    "location": "晴空田野木屋窗边",
-    "mood": "纯真治愈",
+    "lighting": "明朗日光穿过敞开木窗洒满木屋内部，亚麻窗帘在穿堂风中泛出通透奶白亮光",
+    "location": "晴空田野间的朴素木屋窗边",
+    "mood": "田园宁静、晴风自由、温柔朴素",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "corps_uniform",
-    "promptProse": "Historia loosens her white shirt buttons beside the cabin window, smiling with a blush. The breeze lifts the white curtain; side daylight and the wooden frame's shadow cross the room.",
+    "promptProse": "She sits relaxed along the broad timber sill of an open cabin window, looking away across bright wind-rippled meadows while resting one hand on the sun-warmed wood frame. Foreground details feature a rough-hewn pine sill, a chipped ceramic pitcher filled with wildflowers, and a neatly folded linen cloth draped nearby. Cozy cabin clutter dots the interior table with an open sketchbook, a glass jam jar, and scattered dried wheat stalks. Dark planked walls and hanging dried herbs anchor the left corner while sunlit rolling fields sweep toward white horizon clouds beyond the right window. Crisp daylight floods inward past cool rustic shadows as billowing curtains sway gracefully, captured in a candid three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "open white shirt",
-      "bare breasts",
-      "white trousers",
-      "standing",
-      "unbuttoning",
-      "window",
-      "cabin",
-      "sunlight",
-      "smile",
-      "blush",
-      "wind",
-      "white curtain",
-      "side lighting"
+      "sitting on windowsill",
+      "looking away",
+      "field cabin",
+      "open wooden window",
+      "pine sill",
+      "ceramic pitcher",
+      "wildflowers",
+      "folded linen cloth",
+      "open sketchbook",
+      "glass jam jar",
+      "wheat stalks",
+      "dried herbs",
+      "planked wood wall",
+      "billowing curtains",
+      "rolling meadow",
+      "horizon clouds",
+      "bright daylight",
+      "cool rustic shadows",
+      "warm breeze",
+      "pastoral calm",
+      "candid wide shot",
+      "three-quarter view",
+      "depth of field",
+      "natural grain",
+      "sunlit interior",
+      "fantasy countryside"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "cabin",
@@ -55,7 +66,42 @@
       "daylight"
     ],
     "timeOfDay": "白天",
-    "title": "希斯特里亚 · 田野木屋晴空微风白衬衫",
-    "animaCaption": "The breeze lifts the curtain beside her loosened shirt buttons."
+    "title": "希斯特里亚 · 田野木屋的晴空微风",
+    "animaCaption": "She sits along the timber sill of an open cabin window, looking away across bright meadows with one hand on the frame. A ceramic pitcher of wildflowers and a folded linen cloth rest on the wood. An open sketchbook, jam jar, and wheat stalks clutter the table. Planked walls and dried herbs frame the left while rolling fields fill the right view. Warm sunlight balances rustic shadows as curtains billow, framed in a candid three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic pitcher filled with fresh wildflowers",
+        "bbox": [
+          0.58,
+          0.08,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "open wooden window with billowing curtain",
+        "bbox": [
+          0.1,
+          0.64,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "open sketchbook and glass jam jar on table",
+        "bbox": [
+          0.68,
+          0.66,
+          0.92,
+          0.9
+        ]
+      }
+    ]
   }
 }

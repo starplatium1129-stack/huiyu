@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shiina_mashiro_sfw_b5_04",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1515,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:45:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "shiina_mashiro_sfw_b5_04",
     "title": "椎名真白 · 便利店甜点柜前",
     "category": "日常生活",
     "characterId": "shiina_mashiro",
     "outfitId": "sfw_uniform",
-    "description": "她贴在便利店甜点柜玻璃前，视线锁定年轮蛋糕，手指在玻璃上留下小小的雾气；被问「要买吗」时只是持续点头，动作像等待投喂的猫。",
-    "location": "便利店甜点冷柜",
-    "action": "指尖轻触玻璃，专注看着柜中的年轮蛋糕。",
+    "description": "日间明亮的便利店内，她俯身轻靠冷柜边缘，指尖点着玻璃专注注视里面的年轮蛋糕。",
+    "location": "便利店冷藏甜点玻璃柜前",
+    "action": "屈膝微蹲在冷藏甜点柜前，指尖轻触冰凉玻璃表面，目不转睛地凝视柜中排布整齐的年轮蛋糕",
     "timeOfDay": "日间",
-    "lighting": "display_lighting",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常、细腻表情",
+    "lighting": "冷柜白光从下方均匀映亮包装与指尖，与店外自然日光柔和衔接",
+    "camera": "稍斜的三分之二宽幅构图，陈列货架拉出安静通道感，宽画幅",
+    "mood": "纯真、安静、对甜点充满专注与向往的日常",
     "sceneTags": [
       "convenience_store",
       "display_case",
@@ -29,26 +29,41 @@
       "three-quarter_view",
       "medium_shot"
     ],
-    "promptProse": "Framed in a charming three-quarter medium shot beside the illuminated dessert chiller of a convenience store, Mashiro stands close to the display with one fingertip resting gently on the glass, locking her quiet, expectant gaze onto a packaged baumkuchen cake. Crisp display-case lighting reflects softly off the chilled glass and her calm face.",
+    "promptProse": "She crouches quietly in front of a brightly lit convenience store dessert chiller, placing one fingertip lightly on cool glass as she looks closely at neat rows of golden baumkuchen cakes. Stacked beside the pastries sit chilled pudding cups topped with glossy lids, small wrapped fruit sandwiches, and bold printed price strips clipped along metal shelf rims. Everyday store clutter includes a pale plastic handbasket set beside the base rail, faint scuff streaks across glossy tile, and a tiny dropped receipt corner resting near her feet. On the left, magazine racks glow brightly beside sliding automatic entrance doors, while on the right neat beverage coolers extend toward the warmly lit register counter. Cool crisp chiller illumination contrasts softer ambient store daylight as gentle condensation clings lightly near bottom glass corners, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
       "convenience store",
-      "refrigerated dessert case",
-      "baumkuchen cake",
-      "standing",
-      "leaning slightly close",
-      "fingertip touching glass",
-      "looking at dessert",
-      "quiet expectant gaze",
-      "glass reflections",
-      "daytime",
-      "bright display case lighting",
-      "cool indoor store light",
-      "medium shot",
+      "dessert chiller",
+      "crouching",
+      "looking closely",
+      "looking down",
+      "baumkuchen",
+      "glass cabinet",
+      "pudding cups",
+      "fruit sandwiches",
+      "price strips",
+      "metal shelves",
+      "plastic basket",
+      "glossy tile",
+      "paper receipt",
+      "magazine rack",
+      "sliding doors",
+      "beverage coolers",
+      "checkout counter",
+      "condensation",
+      "cool white light",
+      "ambient daylight",
+      "soft shadows",
+      "quiet store",
+      "daily life",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -56,6 +71,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In a charming three-quarter medium shot by a convenience store dessert case, she stands pressing one fingertip gently against the glass while gazing quietly at a baumkuchen under bright display lights."
+    "animaCaption": "She crouches before a bright convenience store dessert chiller, touching the cool glass while gazing intently at golden baumkuchen cakes. Pudding cups, fruit sandwiches, and crisp price strips fill the chilled shelves. A plastic handbasket, tile scuffs, and a stray paper receipt sit near her feet. Magazine racks frame sunlit glass doors on the left while beverage coolers stretch toward the register on the right. Cool chiller light contrasts ambient daylight in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "illuminated dessert chiller displaying stacked baumkuchen cakes",
+        "bbox": [
+          0.22,
+          0.04,
+          0.66,
+          0.32
+        ]
+      },
+      {
+        "caption": "plastic handbasket resting on glossy tiled floor",
+        "bbox": [
+          0.64,
+          0.66,
+          0.86,
+          0.88
+        ]
+      },
+      {
+        "caption": "tall beverage coolers receding toward checkout counter",
+        "bbox": [
+          0.16,
+          0.72,
+          0.6,
+          0.96
+        ]
+      }
+    ]
   }
 }

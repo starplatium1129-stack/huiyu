@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "haruna_r18_locker_room_accidental_unbutton",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1766,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:44:26.342520+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "haruna_r18_locker_room_accidental_unbutton",
-    "title": "西连寺春菜 · 夕阳更衣室的慌乱心跳",
+    "title": "西连寺春菜 · 夕阳更衣室木凳的整理",
     "characterId": "sairenji_haruna",
     "outfitId": "sainan_uniform",
     "adult": true,
     "category": "私密心跳",
-    "action": "背靠金属更衣柜，双前臂护在身前挡住衬衫衣襟，满面通红惊慌抬眼",
-    "camera": "front view, eye level, medium shot",
-    "lighting": "高处百叶窗透入的暖红夕阳余晖在身上投下横向光栅",
-    "location": "彩南高校女子更衣室金属储物柜旁",
-    "mood": "慌乱羞涩",
+    "action": "侧身坐在更衣室木长凳上低头整理帆布运动袋与储物柜钥匙",
+    "camera": "略高角度三分之二侧面抓拍宽幅构图，柔和浅景深",
+    "lighting": "夕阳暖橘斜阳穿透高窗在金属柜门上拉出长影，色彩柔和怀旧",
+    "location": "彩南高校女子更衣室储物柜旁",
+    "mood": "青春静谧、夕照微暖、余韵悠长",
     "timeOfDay": "黄昏",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "locker_room",
       "metal_lockers",
@@ -32,25 +32,39 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "放学后安静的更衣室内，夕阳透过高处百叶窗在地板与柜门上映出长长的光栅。春菜换衣中途被意外推门声惊吓，后背紧贴着储物柜，双臂慌乱护在胸前，整张脸通红，眼中满是无措的泪花。",
+    "description": "黄昏橙红光影透过高窗照亮安静更衣室，她侧身坐在木长凳上低头整理帆布运动袋与储物柜钥匙。",
     "promptTokens": [
-      "standing",
-      "against locker",
-      "arms across chest",
-      "covering chest",
-      "heavy blush",
-      "teary eyes",
-      "embarrassed",
-      "looking at viewer",
-      "locker room",
-      "open locker",
-      "blinds shadows",
-      "sunset",
-      "front view",
-      "eye level",
-      "medium shot"
+      "1girl",
+      "solo",
+      "sitting",
+      "sideways",
+      "wooden bench",
+      "looking down",
+      "canvas gym bag",
+      "brass key",
+      "water bottle",
+      "linen cloth",
+      "metal lockers",
+      "ajar locker door",
+      "school locker room",
+      "linoleum floor",
+      "frosted windows",
+      "orange sunset",
+      "amber sunbeams",
+      "long shadows",
+      "dust motes",
+      "nostalgic mood",
+      "quiet room",
+      "warm highlights",
+      "cool shadows",
+      "photo background",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid",
+      "wide shot",
+      "depth of field"
     ],
-    "promptProse": "Backed against an open metal locker in the quiet locker room at sunset, Haruna Sairenji presses both forearms defensively across her unbuttoned white sailor blouse with teal collar above her teal pleated miniskirt. Looking toward the viewer at the doorway with flushed cheeks and embarrassed teary eyes, she is striped by warm crimson sunlight through slatted blinds.",
+    "promptProse": "She sits sideways on a smooth wooden bench in a quiet school locker room at sunset, looking down carefully as she tucks a brass key into an open canvas gym bag beside her. On the scarred plank rest a clear plastic water bottle and a folded linen cloth. Scuff marks near her feet on the linoleum floor, an ajar metal locker door, and a stray hairpin on a shelf lend nostalgic school-life authenticity. Rows of pale sage metal lockers recede down the shadowed corridor to the left, while tall frosted transoms glow warmly with orange dusk light on the right. Amber sunset beams streak across cool tile shadows as faint dust motes drift slowly across the empty room in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [
       "school uniform",
@@ -63,8 +77,43 @@
       "knee socks"
     ],
     "nsfwProse": "Her short-sleeved white sailor blouse with teal collar is undone at the front as she presses both forearms across her chest above her teal pleated miniskirt.",
-    "animaCaption": "Backed against a slightly ajar metal locker with both forearms pressed modestly across her undone white sailor blouse, she looks toward the doorway with a bright, tearful blush. Warm sunset rays cast crisp horizontal blind stripes across the dim locker room.",
+    "animaCaption": "She sits sideways on a wooden bench in a quiet school locker room at sunset, looking down while tucking a brass key into an open canvas gym bag. A plastic water bottle and a folded linen cloth rest on the bench nearby. Floor scuff marks, an ajar metal locker door, and a stray hairpin add nostalgic realism. Pale sage metal lockers stretch back to the left, while tall frosted windows glow orange with sunset light on the right. Warm amber rays cut across cool indoor shadows with drifting dust motes in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "sampleRating": "R15",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.34,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "rows of sage metal lockers with one door ajar",
+        "bbox": [
+          0.06,
+          0.03,
+          0.88,
+          0.29
+        ]
+      },
+      {
+        "caption": "open canvas gym bag and water bottle on wooden bench",
+        "bbox": [
+          0.56,
+          0.56,
+          0.86,
+          0.82
+        ]
+      },
+      {
+        "caption": "tall frosted high windows glowing with orange sunset",
+        "bbox": [
+          0.05,
+          0.72,
+          0.46,
+          0.96
+        ]
+      }
+    ]
   }
 }

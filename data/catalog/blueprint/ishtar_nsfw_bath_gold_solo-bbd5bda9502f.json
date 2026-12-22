@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "ishtar_nsfw_bath_gold_solo",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 263,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "ishtar_nsfw_bath_gold_solo",
-    "title": "伊什塔尔 · 神泉沐浴的金纱独奏",
+    "title": "伊什塔尔 · 神泉沐浴的金砂流光",
     "category": "单人成人",
     "characterId": "ishtar_fate",
-    "description": "巴比伦华丽神殿后方的玛瑙神泉中，池底铺满了纯金矿砂与青金石，水面漂浮着芬芳的鲜花。金星女神伊什塔尔优雅地坐在池阶边缘，身上轻裹着一袭薄如蝉翼的金色薄纱长裙。温水打湿了薄纱，金线饰物随着水波轻轻摇曳，黑色双马尾垂落水面。她一只手臂搭在池沿，另一只手轻托下巴，红曜石般的眼眸带着三分傲气与七分娇媚直视着你——「哼，这可是连乌鲁克祭司都无权得见的神圣之景……好好用眼睛把本女神的美丽刻在心里吧！」",
-    "location": "神殿神泉池",
-    "action": "侧坐在金砂神泉阶梯，湿润金纱裙轻裹，黑发金饰随波浮动，红眸傲然娇媚凝视观众",
+    "description": "宏伟古神殿的神泉池夜色静谧，她侧坐在金砂大理石池阶上，指尖轻划温水凝望星光倒影。",
+    "location": "宏伟神殿内的金砂神泉池",
+    "action": "侧坐在温润的金砂石阶上，一手轻撑池边大理石，一手拂过水面星光倒影，侧眸望向高柱星穹",
     "timeOfDay": "深夜",
-    "lighting": "神殿金壁暖阳反射与青金石幽蓝水光",
-    "camera": "from front, facing viewer, looking directly at viewer, eye contact, cowboy shot, eye level",
-    "mood": "丰收与金星女神的高贵任性与明艳",
+    "lighting": "成排青铜火盆跃动暖金光辉，映照金砂水波并与高窗深蓝星夜形成庄严对比",
+    "camera": "略低斜侧广角抓拍，利用前景火盆光影与高耸石柱展现神殿宏阔纵深",
+    "mood": "华美、高傲、神秘古韵",
     "sceneTags": [
       "temple_bath",
       "gold_mosaic",
@@ -26,28 +26,44 @@
       "facing_viewer",
       "eye_contact"
     ],
-    "promptProse": "Ishtar rests in the glowing sacred pool facing the viewer, wrapped in a sheer gold veil that clings to her wet skin to accentuate her cleavage, delicate collarbone, navel, and bare thighs with glistening water droplets; floating gold ornaments and blue water cast radiant highlights across her arrogant blush.",
+    "promptProse": "She sits poised on the submerged sandstone steps of a grand gilded temple bath, resting one hand gracefully on the warm stone edge while skimming her fingertips over shimmering golden ripples and looking sideways toward the starlit colonnade. Massive lapis-inlaid marble pillars, floating gold-dusted lotus petals, and flickering bronze braziers surround the tranquil pool. A small hammered gold chalice, a folded linen cloth, and two carved alabaster oil jars sit neatly arranged on a dry slab nearby. Tall open temple arches reveal deep desert stars on the left, sculpted golden relief walls glow warmly on the right, and rising steam curls beneath vaulted ceilings behind. Rich amber brazier fire contrasts dramatically against cool indigo starlight across the rippling water as pale mist drifts gently upward, framed in a slightly low three-quarter candid wide shot with cinematic depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "cowboy shot",
-      "eye level",
-      "facing viewer",
-      "looking at viewer",
-      "sitting",
-      "hand on chin",
-      "arrogant blush",
-      "sacred spring",
-      "floating petals",
-      "water reflections",
-      "warm ambient lighting",
-      "night"
+      "sitting on stone steps",
+      "touching water",
+      "looking sideways",
+      "looking at night sky",
+      "temple bath pool",
+      "warm water",
+      "golden ripples",
+      "sandstone steps",
+      "marble pillars",
+      "lapis inlay",
+      "floating lotus petals",
+      "bronze braziers",
+      "gold chalice",
+      "folded linen cloth",
+      "alabaster oil jars",
+      "open temple arches",
+      "desert night stars",
+      "golden wall relief",
+      "vaulted ceiling",
+      "rising steam",
+      "amber firelight",
+      "indigo starlight",
+      "warm and cool contrast",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "opulent ancient mood"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -66,7 +82,42 @@
       "navel",
       "bare thighs"
     ],
-    "animaCaption": "Seated on the sacred spring steps with one hand at her chin, she wears a wet sheer gold wrap clinging over her cleavage, navel, and bare thighs. Warm temple reflections and blue caustics light her haughty blush.",
-    "adultArtistHint": ""
+    "animaCaption": "She sits on the wet gilded steps of a temple bath, brushing golden ripples lightly while looking away toward the starlit stone arches. Lapis-inlaid marble columns, floating lotus petals, and blazing bronze braziers surround the steaming water. A small gold chalice, a folded linen cloth, and carved alabaster jars rest on the dry ledge beside her. Open arches frame deep night stars on the left, sculpted reliefs shine right, and vaulted ceilings recede behind. Warm amber firelight contrasts with cool indigo starlight as soft mist rises, captured in a low three-quarter candid wide shot.",
+    "adultArtistHint": "",
+    "mossCharacterBox": [
+      0.15,
+      0.3,
+      0.86,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "blazing bronze brazier beside lapis-inlaid marble pillar",
+        "bbox": [
+          0.16,
+          0.04,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "dry stone ledge holding gold chalice and alabaster jars",
+        "bbox": [
+          0.54,
+          0.72,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "floating lotus petals rippling across sunlit golden pool",
+        "bbox": [
+          0.72,
+          0.14,
+          0.95,
+          0.44
+        ]
+      }
+    ]
   }
 }

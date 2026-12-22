@@ -1,54 +1,67 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_r18_shower_steam_nude",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 775,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:20:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "rossy_arknights_r18_shower_steam_nude",
     "characterId": "rossy_arknights",
-    "title": "洛茜 · 淋浴室水汽纯真娇躯",
-    "description": "工坊狭窄淋浴隔间内喷头倾泻温水，水珠滑过娇嫩粉红肌肤与可爱元气曲线，仰首甩开发丝，纯洁如初生小兽。",
+    "title": "洛茜 · 淋浴室水汽与温水",
+    "description": "夜晚工坊淋浴隔间内水汽氤氲，温水自金属喷头倾泻而下，她扶墙微微蹲身，闭目感受水流带来的松弛。",
     "category": "成人",
     "location": "工程兵团公共淋浴间隔断",
-    "action": "工坊狭窄淋浴隔间内喷头倾泻温水，水珠滑过娇嫩粉红肌肤与可爱元气曲线",
-    "mood": "纯真欢快",
-    "lighting": "淋浴间暖光灯透过水汽漫射",
+    "action": "侧身轻靠在湿润的瓷砖隔墙旁，微微弯腰蹲坐于矮石凳上，一手轻触滴水龙头，垂眸看着水珠沿瓷砖滑落",
+    "mood": "安静、松弛、蒸腾着夜色暖意的独处时刻",
+    "lighting": "顶灯透过厚重白雾形成暖黄光晕，与瓷砖上反射的冷蓝微光交错",
     "timeOfDay": "夜晚",
-    "camera": "intimate slightly low three-quarter angle inside the narrow steamy workshop shower stall as warm spray beads down her wet skin under diffused warm ceiling light, full body, depth of field",
+    "camera": "稍高的三分之二侧面宽幅构图，雾气柔化前景景深，宽画幅",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "shower_(place)",
-      "standing",
       "water_stream",
       "steam",
       "full_nude",
       "bare_skin",
-      "soapy",
-      "depth_of_field"
+      "soapy"
     ],
     "promptTokens": [
-      "nude",
-      "standing",
-      "head back",
-      "shower",
-      "water droplets",
-      "wet hair",
+      "tiled shower stall",
+      "perching",
+      "sitting",
+      "leaning on wall",
+      "looking down",
+      "warm water",
       "steam",
-      "rubbing soap",
-      "warm diffused light",
-      "slightly low angle",
+      "water droplets",
+      "brass showerhead",
+      "ceramic tiles",
+      "grout lines",
+      "stone stool",
+      "metal shelf",
+      "frosted bottles",
+      "folded linen cloth",
+      "wooden bath brush",
+      "fogged mirror",
+      "floor drain",
+      "ribbed glass partition",
+      "copper piping",
+      "brass valve",
+      "wooden mat",
+      "amber overhead light",
+      "cool shadows",
+      "misty atmosphere",
+      "slightly elevated angle",
       "three-quarter view",
-      "full body",
-      "depth of field"
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Framed from an intimate slightly low three-quarter perspective inside a narrow engineering-dorm shower stall at night, adult Rossi stands completely nude beneath the warm pouring showerhead, tilting her head back to toss her wet hair as soapy water droplets glide over her flushed skin through dense glowing steam.",
+    "promptProse": "She perches on a low molded stone stool inside a narrow tiled shower stall, one hand bracing against the cool ceramic wall as she looks down at rippling warm water pooling around the floor drain. Overhead, a brushed brass showerhead sends a steady glistening curtain into rising mist, while a wall-mounted metal rack holds two frosted soap bottles and a folded linen cloth. Small everyday touches include a fogged circular mirror corner, a wooden bath brush with damp bristles, and droplets clinging tightly to dark grout lines. On the left, ribbed glass partitions soften glowing hallway lights, while on the right a slatted duckboard mat sits beside copper piping and a brass shutoff valve. Warm amber ceiling light diffuses through dense steam against slate tile shadows while water cascades steadily, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "negativeTokens": [],
-    "coverageTags": [
-      "special_nsfw"
-    ],
+    "coverageTags": [],
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -58,8 +71,42 @@
       "nipples",
       "pussy"
     ],
-    "nsfwProse": "Standing fully nude in the warm shower stream with soapy water and glistening droplets tracing her bare breasts, pink nipples, slender waist, and smooth pussy.",
-    "animaCaption": "Framed from an intimate slightly low three-quarter angle inside the narrow engineering-dorm shower stall at night, adult Rossi stands nude beneath the warm showerhead, tilting her head back with wet hair and rubbing soap across her collarbone as water droplets glide over her flushed skin through glowing steam.",
-    "compositionIntent": "single"
+    "nsfwProse": "",
+    "animaCaption": "She sits on a low stone stool inside a tiled shower stall, leaning one hand on the ceramic wall while looking down at warm water swirling near the drain. A brushed brass showerhead sprays steady streams above a metal shelf holding soap bottles and a folded linen cloth. A fogged mirror edge, damp wooden brush, and beaded tile grout line add quiet realism. Ribbed glass partitions glow on the left while copper pipes and a wooden mat run along the right. Warm lamp light diffuses through thick steam with falling droplets in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "brushed brass showerhead spraying steady streams",
+        "bbox": [
+          0.1,
+          0.68,
+          0.34,
+          0.88
+        ]
+      },
+      {
+        "caption": "wall-mounted metal rack with frosted bottles and folded linen cloth",
+        "bbox": [
+          0.42,
+          0.08,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "slatted wooden bath mat beside copper pipe",
+        "bbox": [
+          0.74,
+          0.72,
+          0.92,
+          0.94
+        ]
+      }
+    ]
   }
 }

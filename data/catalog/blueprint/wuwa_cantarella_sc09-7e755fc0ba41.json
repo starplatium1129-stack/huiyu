@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_cantarella_sc09",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3409,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "跪坐丝绸床榻敞开薄纱外袍，指尖轻拨胸前珍珠链",
+    "action": "跪坐在铺满海蓝与浅紫软毯的圆榻边缘，指尖轻拨矮几上垂落的天然珍珠串链，低眉凝视珠面反射的微光",
     "adult": true,
-    "animaCaption": "Kneeling on purple silk sheets with her sheer organza veil falling open off her shoulders, she trails one hand along the pearl body chains draped across her bare breasts with a flushed, intoxicating gaze.",
-    "camera": "中景，平视",
+    "animaCaption": "She kneels at the edge of a round bed layered with sea-blue and lavender blankets, touching a strand of pearls while looking down at their soft shine. A silver nightstand holds a crystal carafe, a mother-of-pearl jewelry box, and a scalloped shell dish. Stray glass beads, a folded linen cloth near her knees, and a pale coral ornament rest nearby. Iridescent curtains hang on the left, a tall arched window casts aquatic light on the right, and dark marble arches fill the background. Cool violet-blue glow meets warm lamplight as dust motes float in a slightly elevated three-quarter wide shot.",
+    "camera": "微俯拍斜角广角构图，捕捉层叠帷幔与珍珠光泽",
     "category": "深层欢愉",
     "characterId": "cantarella_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "深夜寝殿的深紫丝绸床榻上，海月薄纱外袍完全敞开滑落肘弯，发光珍珠身体链垂落在丰盈雪白的双乳之间，坎特蕾拉媚眼如丝。",
+    "description": "幽谧的深海风格寝殿中，透亮的琉璃吊灯与珠帘散落柔和紫蓝光晕，贝壳纹样的银盘与玻璃香瓶静静陈列。",
     "id": "wuwa_cantarella_sc09",
-    "lighting": "香薰炉幽紫微光与床头暖烛勾勒丰腴曲线",
-    "location": "翡萨烈深海丝绸寝殿",
+    "lighting": "水波般的冷紫蓝环境光与床头暖白珠光灯交织出梦幻层次",
+    "location": "翡萨烈深海主题丝绸寝殿",
     "mature": true,
-    "mood": "蛊惑沉溺",
+    "mood": "华丽、幽静、带着深海般的优雅与神秘",
     "negativeTokens": [
       "censored",
       "mosaic"
@@ -34,31 +34,37 @@
       "spread legs"
     ],
     "outfitId": "open_jellyfish_veil_r18",
-    "promptProse": "Kneeling amid deep violet silk sheets, Cantarella lets her iridescent jellyfish veil fall open off her shoulders, leaving her full bare breasts adorned only by shimmering pearl body chains.",
+    "promptProse": "She kneels upright beside the edge of a plush circular bed covered in sea-blue and lavender blankets, delicately touching a strand of luminous pearls resting on an ornate shell tray while looking down at their luster. Set near the bed stand a curved silver nightstand, a ribbed crystal carafe filled with pale water, and a mother-of-pearl box holding neatly coiled jewelry chains. A few stray glass beads, a folded linen cloth near her knees, and a pale coral piece add texture. Iridescent curtains hang left, a tall arched window casts aquatic light right, and marble arches frame the back. Cool violet-blue ambient glow meets warm pearlescent lamplight as suspended dust motes drift slowly downward, framed from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "very long hair",
-      "wavy hair",
-      "mole under eye",
-      "large breasts",
-      "open robe",
-      "sheer veil",
-      "body chain",
-      "pearl jewelry",
-      "nude",
-      "bare breasts",
-      "nipples",
-      "kneeling",
-      "bed",
-      "purple silk sheets",
-      "hand on chest",
-      "heavy blush",
-      "parted lips",
-      "looking at viewer",
-      "candlelight",
-      "dim purple light",
-      "medium shot"
+      "kneeling on bed",
+      "looking down",
+      "off-camera gaze",
+      "touching pearl strand",
+      "circular bed",
+      "lavender blanket",
+      "sea-blue blanket",
+      "pearl strand",
+      "shell tray",
+      "silver nightstand",
+      "crystal carafe",
+      "mother-of-pearl box",
+      "coral ornament",
+      "glass beads",
+      "folded linen cloth",
+      "iridescent curtains",
+      "arched window",
+      "marble arches",
+      "violet-blue ambient light",
+      "warm lamplight",
+      "caustic light ripples",
+      "floating dust motes",
+      "fantasy chamber",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "luminous atmosphere"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -76,6 +82,41 @@
       "medium shot"
     ],
     "timeOfDay": "深夜",
-    "title": "坎特蕾拉 · 深海丝绸寝殿敞开海月紫纱与珍珠身体链"
+    "title": "坎特蕾拉 · 深海丝寝的珍珠与紫影",
+    "mossCharacterBox": [
+      0.15,
+      0.3,
+      0.86,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "silver nightstand with crystal carafe",
+        "bbox": [
+          0.46,
+          0.69,
+          0.82,
+          0.9
+        ]
+      },
+      {
+        "caption": "scalloped shell tray with pearl strands",
+        "bbox": [
+          0.56,
+          0.44,
+          0.72,
+          0.64
+        ]
+      },
+      {
+        "caption": "iridescent cascading curtains",
+        "bbox": [
+          0.02,
+          0.02,
+          0.86,
+          0.24
+        ]
+      }
+    ]
   }
 }

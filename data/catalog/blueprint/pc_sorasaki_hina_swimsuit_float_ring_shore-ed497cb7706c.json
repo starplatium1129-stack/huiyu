@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_swimsuit_float_ring_shore",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19075,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "pc_sorasaki_hina_swimsuit_float_ring_shore",
     "characterId": "sorasaki_hina",
     "outfitId": "swimsuit",
     "title": "空崎日奈 · 浅水浪畔的游泳圈试水",
-    "description": "海风温柔的午后浅滩边，日奈抱着一只淡紫色半透明游泳圈踩进清凉的没踝海水里，低头认真试探着水温。藏青荷叶边挂颈泳装衬得娇小身姿格外清丽，抬头撞见你举着镜头时，她略显不自在地攥紧游泳圈边缘，耳尖悄悄染上浅红。",
+    "description": "晴朗午后的夏日海湾浅滩，白沙被退潮浅浪打湿。她屈膝坐在湿润沙地上怀抱丁香紫游泳圈，低头注视漫过足边的清凉海水。",
     "location": "波光澄净的夏日海湾浅水沙滩",
-    "action": "赤脚踩在浅浪中手抱游泳圈试水温，略显羞怯地抬眼相望",
+    "action": "屈膝坐在退潮浅浪白沙上怀抱丁香紫游泳圈，低头感受清凉海水",
     "timeOfDay": "晴朗午后",
-    "lighting": "清透晴空下的明亮海滨阳光与细碎波光",
-    "camera": "slightly high full-body angle looking down at clear shallow surf and lilac swim ring, depth of field",
-    "mood": "清新、羞怯、罕见展露的少女一面",
+    "lighting": "明亮清透的午后阳光与水面碎金反光",
+    "camera": "略高视角三分之二俯拍广角，浅景深",
+    "mood": "清新宁静、松弛惬意",
     "category": "盛夏水色",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "beach",
       "swim_ring",
@@ -37,28 +37,78 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "bright sandy beach",
-      "ankle-deep clear water",
-      "holding translucent lilac swim ring",
-      "barefoot",
-      "faint shy blush",
-      "looking at viewer",
-      "summer sunlight",
-      "gentle waves",
-      "full body",
-      "outdoors",
-      "from above",
-      "slightly high angle",
-      "looking up",
-      "depth of field"
+      "sitting on wet sand",
+      "knees tucked",
+      "looking down",
+      "off-camera gaze",
+      "lilac inflatable ring",
+      "hugging float ring",
+      "shallow ocean water",
+      "white sandy beach",
+      "receding tide",
+      "sea foam",
+      "woven beach basket",
+      "seashells",
+      "water droplets",
+      "caustic light reflections",
+      "clear turquoise sea",
+      "distant rocky headland",
+      "wooden boardwalk posts",
+      "distant sailboats",
+      "bright afternoon sunlight",
+      "high-contrast highlights",
+      "cool shadows",
+      "sparkling sea spray",
+      "soft breeze",
+      "summer coastline",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Captured from a bright, slightly elevated full-body angle along the sandy shore so the translucent ankle-deep waves shimmer around her bare feet, Hina hugs a lilac swim ring against her navy ruffled bikini and glances up with a rare shy blush.",
-    "animaCaption": "Captured from a bright slightly high full-body shoreline angle capturing the clear shallow waves around her bare feet, she holds a lilac swim ring and glances up with a shy blush.",
+    "promptProse": "She sits with her knees tucked on wet white sand at the shallow shoreline, hugging a translucent lilac inflatable ring close while looking down at the clear receding tide swirling near her feet. Beside her right hip rests a striped woven tote resting partly in foam, and a pair of frosted sea-glass pebbles gleams half-buried in the damp grain ahead. A coiled yellow valve strap, tiny pink shell fragments, and a slightly crumpled waterproof snack pouch scatter near the damp waterline. On the left side, gentle emerald shallows stretch toward rocky headland reefs, while on the right a dry sandbar rises toward white timber boardwalk posts and distant drifting sailboats across the bright bay. Crisp afternoon sunlight casts cool slate shadows under the ring as fine sea spray sparkles midair, captured from a slightly elevated three-quarter candid wide angle with soft depth of field.",
+    "animaCaption": "She sits with knees bent on wet white shoreline sand, hugging a lilac inflatable float ring while looking down at rippling shallow water near her feet. A woven beach basket and smooth translucent shells rest beside her in the receding foam. Tiny broken seashells, a damp linen cloth edge, and a sun-warmed plastic bottle lie scattered along the tideline. On the left, turquoise shallows meet distant dark reefs, while the right shows bright dry sand fading toward wooden railings under hazy blue sky. Sharp afternoon sunlight creates shimmering caustics as delicate foam drifts sideways, framed from an elevated candid wide angle.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "beach"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "translucent lilac inflatable ring with glossy vinyl surface and clear water droplets",
+        "bbox": [
+          0.42,
+          0.26,
+          0.78,
+          0.56
+        ]
+      },
+      {
+        "caption": "striped woven beach basket resting on damp white sand beside faint foam",
+        "bbox": [
+          0.6,
+          0.64,
+          0.87,
+          0.86
+        ]
+      },
+      {
+        "caption": "scattered seashells and smooth sea-glass pebbles half-buried along the shallow waterline",
+        "bbox": [
+          0.76,
+          0.14,
+          0.94,
+          0.42
+        ]
+      }
     ]
   }
 }

@@ -1,43 +1,56 @@
 {
   "kind": "blueprint",
   "id": "acheron_crimson_draw",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2062,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "acheron_crimson_draw",
-    "title": "黄泉 · 绯色一瞬",
+    "title": "黄泉 · 绯色断阶",
     "category": "巡游战影",
     "outfitId": "wanderer",
-    "description": "断裂的台阶上，拔刀后的黄泉白发扬起。她横持长刀停在一片绯红光影中，衣角被风掀起。",
-    "location": "破碎的石阶",
-    "action": "横持拔出的长刀",
+    "description": "黄泉单膝跪歇于破碎石阶上，横持拔出的长刀低垂凝视寒锋，绯红残光掠过飞散的尘屑与断石。",
+    "location": "夜间崩塌的古代石阶与荒凉残垣高地",
+    "action": "单膝跪坐于残破石阶边缘，双手横持拔出的长刀，垂眸凝视刀身绯色反光",
     "timeOfDay": "夜晚",
-    "lighting": "绯红斩月逆光与断界苍白雷光交融",
-    "camera": "dramatic low-angle full-body shot on shattered stone steps backlit by crimson lightning",
-    "mood": "锐利",
-    "promptProse": "White-haired Acheron holds her drawn blade across her body on broken steps, her long hair and coat moving in the crimson backlight.",
+    "lighting": "绯红色逆光勾勒轮廓与刀锋，暗部保留冷青夜色阴影",
+    "camera": "低角度三四分侧拍，广角景深镜头，前景虚化碎石，横图构图",
+    "mood": "冷冽、孤寂、蓄势待发",
+    "promptProse": "Acheron kneels on one knee atop a cracked stone step, holding her drawn long katana horizontally across her lap while looking down at the gleaming steel edge. Near her feet lie the discarded dark scabbard, fractured slate slabs, and a weathered stone lantern cap tilted in the dust. Scuffed blade marks score the step edges, dried crimson petals gather in masonry crevices, and tiny loose pebbles spill across the riser. A collapsed stone balustrade drops away to the left, while ruined pillar stumps rise against dark drifting clouds on the right. Intense crimson backlight clashes with cool indigo shadows as airborne embers drift past in a low-angle three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "kneeling",
+      "one knee down",
+      "looking down",
+      "holding katana",
+      "drawn sword",
+      "blade reflection",
       "broken stone steps",
-      "standing",
-      "drawing katana",
-      "crimson sword",
-      "floating red petals",
-      "monochrome ruins",
-      "crimson accents",
-      "cold intense gaze",
-      "looking at viewer",
-      "night",
-      "bright moonlight",
-      "red lightning",
-      "dramatic backlighting",
-      "volumetric lighting",
-      "full body",
+      "ruined staircase",
+      "cracked slate",
+      "scabbard on ground",
+      "fallen stone lantern",
+      "scattered pebbles",
+      "crimson petals",
+      "damaged balustrade",
+      "ruined pillars",
+      "night sky",
+      "dark clouds",
+      "crimson backlight",
+      "cold shadows",
+      "drifting embers",
+      "floating ash",
+      "high contrast",
+      "dramatic lighting",
       "low angle",
-      "depth of field"
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "cinematic composition"
     ],
-    "animaCaption": "In a dramatic low-angle full-body shot on broken stone steps at night, she draws her crimson katana with a cold intense gaze as red lightning and drifting petals flash against monochrome ruins.",
+    "animaCaption": "Acheron kneels on one knee on a broken stone step, gripping her drawn katana horizontally while looking down at the blade. A dark scabbard and cracked stone slabs rest near her feet beside a fallen lantern cap. Scuffed step edges, dry crimson petals in the cracks, and scattered gravel clutter the ledge. A shattered balustrade falls away to the left, while ruined pillars loom beneath night clouds on the right. Strong crimson backlight cuts through cold indigo shadows as ash drifts past in a low-angle wide shot.",
     "identityTokensOverride": [
       "acheron_(honkai:_star_rail)",
       "1girl",
@@ -50,22 +63,46 @@
     ],
     "identityProseOverride": "Adult Acheron from Honkai: Star Rail in her white-haired sword-drawn form, with long white hair and red eyes.",
     "characterId": "acheron",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "sceneTags": [
-      "broken_steps",
-      "katana",
-      "crimson_lightning",
-      "red_petals",
-      "standing",
-      "intense_gaze",
-      "moonlight",
-      "night",
-      "full_body"
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "drawn long katana held horizontally across lap",
+        "bbox": [
+          0.56,
+          0.14,
+          0.72,
+          0.78
+        ]
+      },
+      {
+        "caption": "fallen weathered stone lantern cap near cracked steps",
+        "bbox": [
+          0.68,
+          0.7,
+          0.92,
+          0.95
+        ]
+      },
+      {
+        "caption": "dark scabbard resting on broken stone slabs",
+        "bbox": [
+          0.78,
+          0.1,
+          0.94,
+          0.42
+        ]
+      }
     ]
   }
 }

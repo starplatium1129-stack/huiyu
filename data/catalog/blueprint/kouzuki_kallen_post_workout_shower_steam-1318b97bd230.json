@@ -1,46 +1,93 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_post_workout_shower_steam",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1991,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "kouzuki_kallen_post_workout_shower_steam",
     "characterId": "kouzuki_kallen",
-    "title": "红月卡莲 · 训练过后的温润红晕",
+    "title": "红月卡莲 · 浴室水汽中的片刻小憩",
     "outfitId": "silk_camisole_nightwear",
     "category": "私密温存",
-    "description": "水汽氤氲的洗浴间门边，刚结束格斗训练的卡莲换上轻便丝质睡衣，湿润的红发发尾贴在雪白锁骨上，有些害羞地避开视线又忍不住偷瞄。",
-    "recommendedSize": "832x1216",
-    "location": "steamy modern bathroom",
-    "action": "水汽氤氲的洗浴间门边，刚结束格斗训练的卡莲换上轻便丝质睡衣，湿润的红发发尾贴在雪白锁骨上",
+    "description": "夜晚的现代洗浴间水汽氤氲，她坐在磨砂玻璃旁的浅色木凳上微靠墙壁，一手轻搭温水盆沿，目光安静地看着升腾的白雾。",
+    "recommendedSize": "1536x960",
+    "location": "水汽氤氲的现代洗浴间",
+    "action": "坐在洗浴间的浅木矮凳上背靠瓷砖墙，一手轻拨温水木盆中的水面，低头看着轻晃的水波",
     "timeOfDay": "night",
-    "lighting": "soft diffused warm lighting through lingering shower steam",
-    "camera": "close-up",
-    "mood": "柔媚与水光",
-    "promptProse": "Standing in a softly misted room in light silk loungewear, Kallen Kouzuki brushes wet red strands from her flushed cheek, glancing aside with a shy, captivating blush.",
+    "lighting": "头顶暖琥珀雾灯穿过厚重白雾晕染出朦胧光圈，深灰瓷砖泛出细碎水珠反光",
+    "camera": "略低的斜侧广角抓拍，柔和水汽虚化背景镜面形成私密放松的景深",
+    "mood": "温润放松、夜晚静谧、水汽朦胧",
+    "promptProse": "She sits relaxed on a slatted hinoki bath stool leaning lightly against tiled walls inside a steam-filled bathroom, looking down peacefully as her fingers ripple warm water in a cedar basin. Foreground details feature the brimming wooden bucket, frosted glass pump bottles, and a small folded linen cloth resting dry on a stone shelf. Everyday bathroom clutter includes a damp natural sponge, fogged chrome faucet handles, and beading water droplets running along tile grout. A wide misty vanity mirror anchors the left wall while translucent sliding shower glass softly diffuses glowing amber wall sconces in the right background. Soft warm lamplight blooms gently through swirling vapor as steam drifts upward, captured in a candid low-angle three-quarter wide shot.",
     "promptTokens": [
-      "close-up",
-      "eye level",
+      "sitting on wooden stool",
+      "looking down",
+      "steamy bathroom",
+      "warm water",
+      "cedar basin",
+      "glass pump bottles",
+      "folded linen cloth",
+      "natural sponge",
+      "chrome faucet",
+      "water droplets",
+      "tile grout",
+      "misty mirror",
+      "frosted shower glass",
+      "amber wall sconces",
+      "swirling steam",
+      "soft warm glow",
+      "rippling water",
+      "quiet night",
+      "relaxing vibe",
+      "diffused haze",
+      "low-angle wide shot",
       "three-quarter view",
-      "standing",
-      "wet hair",
-      "hair tuck",
-      "collarbone",
-      "shy blush",
-      "glancing aside",
-      "steam",
-      "bathroom doorway",
-      "soft diffused lighting",
-      "warm lighting",
-      "night"
+      "candid framing",
+      "depth of field",
+      "muted reflections",
+      "photo background"
     ],
-    "animaCaption": "At the misted bathroom doorway in her red silk camisole, she brushes wet strands off her collarbone and steals a shy, blushing glance. Soft warm light diffuses gently through the lingering shower steam.",
+    "animaCaption": "She sits on a wooden bath stool leaning against tiles in a steamy bathroom, looking down while rippling warm water in a cedar basin. Glass pump bottles and a folded linen cloth rest on a stone shelf. A natural sponge and dripping chrome faucet add quiet clutter. A misty mirror hangs on the left while amber sconces glow behind frosted glass on the right. Soft warm light blooms through drifting steam, framed in a low-angle wide shot.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
     "negativeTokens": [],
-    "sceneTags": []
+    "sceneTags": [],
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "cedar basin brimming with warm water",
+        "bbox": [
+          0.66,
+          0.56,
+          0.92,
+          0.88
+        ]
+      },
+      {
+        "caption": "frosted glass pump bottles and linen cloth",
+        "bbox": [
+          0.62,
+          0.06,
+          0.88,
+          0.32
+        ]
+      },
+      {
+        "caption": "misty fogged bathroom vanity mirror",
+        "bbox": [
+          0.1,
+          0.02,
+          0.54,
+          0.28
+        ]
+      }
+    ]
   }
 }

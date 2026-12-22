@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "caren_dawn_altar_shroud_bridal_vow",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 215,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "caren_dawn_altar_shroud_bridal_vow",
-    "title": "卡莲 · 破晓圣坛的圣骸之誓",
+    "title": "卡莲 · 破晓圣坛的白百合之誓",
     "category": "纯白誓约",
     "characterId": "caren_hortensia",
-    "description": "破晓时分的宏伟大教堂圣坛前，第一束金色晨曦穿透破损的穹顶照亮整个圣域。卡莲身着纯白圣洁的露肩婚纱，金色的抹大拉圣骸布化作头纱与后摆在朝阳中散发着神圣光辉。她双手捧着一束白百合花走向你，眼眶湿润泛着晶莹的泪珠，清冷的声线带着无尽的释怀与爱意——「承载了世间所有恶意的我……终于在你的怀里，找到了唯一的救赎与归宿。」",
+    "description": "金色破晓光线穿过彩绘玻璃照耀着宏伟教堂圣坛，她跪坐于光束映照的石阶前，双手捧起白百合花束低头静思。",
     "location": "金色晨曦破晓照耀的大教堂宏伟圣坛前",
-    "action": "双手捧白百合缓步走向圣坛前方，抬眼微笑，保持双手托花",
+    "action": "跪坐于破晓光束映照的圣坛台阶前，双手捧起白百合花束低头静思",
     "timeOfDay": "破晓晨曦",
-    "lighting": "穿透破晓云层与大理石穹顶的万丈神圣天光",
-    "camera": "full-body frontal shot, slow step, complete gown and bouquet visible",
-    "mood": "神圣救赎",
+    "lighting": "golden dawn sunbeams streaming through stained glass, sacred high-contrast cathedral shadows",
+    "camera": "slightly elevated three-quarter wide view across nave steps, cinematic depth of field",
+    "mood": "solemn, pure, serene sacred devotion",
     "sceneTags": [
       "dawn_altar",
       "walking_slowly",
@@ -30,29 +30,80 @@
       "dawn_light",
       "full_body"
     ],
-    "promptProse": "Holding the lilies with both hands, she takes a careful step toward the viewer at the altar. Dawn light through the broken dome catches the golden shroud train behind her.",
+    "promptProse": "She kneels composedly upon the smooth limestone steps before the cathedral altar, cradling a fresh bouquet of white lilies in both hands while bowing her head slightly in quiet contemplation. Polished marble balustrades, tall gilt brass candelabras with melting ivory tapers, and a carved oak altar table frame the sacred dais. Modest everyday sanctuary touches include a ribbon-tied prayer book, scattered fallen white petals, and tiny wax droplets pooling beside brass trays. Towering stained-glass lancet windows cast jewel-toned beams from the left while rows of dark walnut pews fade deep into the shaded right nave. Warm golden dawn rays pierce cool smoky cathedral shadows as incense curls lazily upward, captured from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "lilies",
-      "altar",
-      "marble dome",
-      "walking",
-      "dawn",
-      "full body",
-      "holding bouquet",
-      "both hands",
-      "smile",
-      "looking at viewer",
-      "dawn light",
-      "train"
+      "grand gothic cathedral",
+      "dawn sunbeams",
+      "altar stone steps",
+      "kneeling pose",
+      "holding white lilies",
+      "looking down",
+      "serene contemplation",
+      "white lily bouquet",
+      "marble balustrade",
+      "brass candelabras",
+      "ivory taper candles",
+      "carved oak altar",
+      "closed prayer book",
+      "fallen white petals",
+      "melted wax drips",
+      "stained glass windows",
+      "jewel-toned light rays",
+      "dark walnut pews",
+      "deep cathedral nave",
+      "rising incense smoke",
+      "golden dawn shafts",
+      "cool stone shadows",
+      "sacred contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "cinematic depth of field",
+      "solemn pure mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "bridal_dress",
     "coverageTags": [
       "bridal",
       "vow",
       "redemption"
     ],
-    "animaCaption": "She carries the lilies with both hands and steps toward the viewer, the golden train trailing behind."
+    "animaCaption": "She kneels calmly on pale limestone altar steps, holding a bouquet of white lilies gently while lowering her gaze in peaceful thought. Carved marble rails, tall brass candelabras with flickering tapers, and an oak altar rise directly behind her. A closed prayer book, fallen lily petals, and soft wax drips rest across the cool stone edge. Tall stained-glass windows flood golden rays from the left while shadowed walnut pews line the right nave. Radiant dawn shafts contrast deep sacred darkness as faint incense wisps drift upward, framed in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall brass candelabra glowing with flickering ivory tapers",
+        "bbox": [
+          0.16,
+          0.04,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "stained glass lancet window casting golden beams across pews",
+        "bbox": [
+          0.06,
+          0.72,
+          0.66,
+          0.96
+        ]
+      },
+      {
+        "caption": "fallen white lily petals and prayer book on stone step",
+        "bbox": [
+          0.72,
+          0.7,
+          0.94,
+          0.94
+        ]
+      }
+    ]
   }
 }

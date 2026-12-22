@@ -1,49 +1,97 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_rooftop_sunset_wind_smile",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2637,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "ijichi_nijika_rooftop_sunset_wind_smile",
     "characterId": "ijichi_nijika",
     "outfitId": "record_store",
-    "title": "伊地知虹夏 · 天台夕阳下的吉他包回眸",
+    "title": "伊地知虹夏 · 天台夕阳下的吉他包小憩",
     "category": "私享时刻",
-    "description": "放学后Livehouse所在建筑的天台，橙红色晚霞洒满铁丝网与水塔。虹夏单肩背着乐器包回过身来，金色的侧马尾与呆毛在强烈的逆光晚风中欢快跳动。她一手按住被风吹拂的衬衫衣领，向你展露出充满阳光感染力与无限信赖的灿烂笑颜。",
-    "recommendedSize": "832x1216",
+    "description": "金色黄昏的工业城市天台边，晚风吹动发梢，她倚靠在铁丝网护栏旁单手扶住乐器包，侧首望向橙红沉落的夕阳。",
+    "recommendedSize": "1536x960",
     "location": "industrial city rooftop with chain-link fence at golden hour",
-    "action": "她一手按住被风吹拂的衬衫衣领，向你展露出充满阳光感染力与无限信赖的灿烂笑颜",
+    "action": "倚靠在黄昏天台铁丝网护栏旁，单手扶着乐器包肩带望向橙红夕阳",
     "timeOfDay": "sunset",
-    "lighting": "dramatic golden hour backlighting creating glowing halo around hair",
-    "camera": "cowboy_shot",
-    "mood": "柔媚与明媚",
-    "promptProse": "Turning around on a breezy rooftop bathed in vivid orange sunset light, Nijika Ijichi carries a musical gear case over one shoulder. Her golden side ponytail dances in the wind as she beams with an infectious, caring smile.",
+    "lighting": "浓烈低斜橙金夕照逆光穿透铁丝网，在水泥地面投下细长几何格影",
+    "camera": "low-angle three-quarter view, candid wide shot, depth of field",
+    "mood": "明朗、怀旧、放学后黄昏微风里的余温",
+    "promptProse": "She leans lazily against a sunlit chain-link fence on an urban rooftop, resting one hand on a padded black guitar gig bag while gazing sideways toward the sinking orange sun. A concrete ledge beside her holds a crumpled milk carton, a dangling keychain charm, and a sticker-covered notebook. Stray fallen leaves, weathered expansion cracks, and a loose plastic wrapper sit across the dusty concrete near her feet. On the left, rusted ventilation pipes and a white water tank catch warm blaze; on the right, layered rooftops and utility wires stretch toward the horizon; in the background, dusk clouds glow tangerine over city towers. Golden-hour backlight casts crisp diamond fence shadows across cool slate concrete as evening wind stirs dust, framed from a low-angle three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "side ponytail",
-      "ahoge",
-      "casual wear",
-      "collared shirt",
-      "bag strap",
-      "rooftop",
-      "fence",
-      "sunset",
-      "golden hour",
-      "backlighting",
-      "wind",
-      "radiant smile",
-      "looking at viewer",
-      "cowboy shot"
+      "leaning on chain-link fence",
+      "looking sideways at sunset",
+      "holding guitar gig bag",
+      "industrial city rooftop",
+      "concrete rooftop slab",
+      "steel mesh fence",
+      "milk carton",
+      "sticker-covered notebook",
+      "keychain charm",
+      "dry fallen leaves",
+      "weathered concrete cracks",
+      "near her feet",
+      "painted water tank",
+      "rusted ventilation pipes",
+      "utility power lines",
+      "layered city rooftops",
+      "distant city skyline",
+      "tangerine dusk clouds",
+      "golden-hour backlight",
+      "diamond fence shadows",
+      "warm orange rim light",
+      "cool slate shadows",
+      "evening breeze motion",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "nostalgic after-school mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Nijika turning back on a rooftop at sunset, her golden side ponytail catching the golden light.",
+    "animaCaption": "She leans against a tall chain-link rooftop fence at golden hour, resting her hand on a black guitar gig bag while looking sideways at the setting sun. A small carton of milk, a dangling charm, and a sticker-covered notebook sit on the low concrete ledge beside her. Dusty cracks, tiny dry leaves, and stray grit dot the rooftop slab near her feet. A painted water tank and steel vents sit left, layered city roofs and wires run right, and glowing dusk clouds fill the far background. Strong orange sunset backlight throws grid shadows across cool concrete in a low-angle three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a padded black guitar gig bag leaning against the fence",
+        "bbox": [
+          0.46,
+          0.57,
+          0.86,
+          0.72
+        ]
+      },
+      {
+        "caption": "a small milk carton and notebook on the concrete ledge",
+        "bbox": [
+          0.64,
+          0.16,
+          0.84,
+          0.29
+        ]
+      },
+      {
+        "caption": "a rusted metal vent and water tank under dusk clouds",
+        "bbox": [
+          0.12,
+          0.04,
+          0.54,
+          0.25
+        ]
+      }
+    ]
   }
 }

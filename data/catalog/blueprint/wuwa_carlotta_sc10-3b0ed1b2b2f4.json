@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_carlotta_sc10",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3210,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "全裸仰卧深红丝绸床单，双手抓紧床单喘息",
+    "action": "斜靠在酒红色天鹅绒床头软垫上，一手轻抚身侧折迭整齐的软毯，微微转头望向高窗外的月光花园",
     "adult": true,
-    "animaCaption": "Lying completely nude on burgundy silk sheets with her white hair fanned out beneath her, she arches slightly and gazes up with teary eyes and parted lips in soft moonlight.",
-    "camera": "中景，俯视视角",
+    "animaCaption": "She leans against wine-red velvet pillows inside a four-poster bed, resting her hand on a soft blanket while looking aside toward the tall window. A carved walnut nightstand holds a silver candelabrum, a crystal water tumbler, and a leather-bound book. A few rose petals, a pocket watch, and melted wax drips clutter the dark tabletop. Heavy crimson curtains tie to bedposts on the left, leaded windows show a moonlit courtyard on the right, and a tapestry fills the background. Warm candle flames flicker against cool blue moonlight in a slightly elevated three-quarter wide shot.",
+    "camera": "微俯拍斜角广角构图，突出四柱床宏大轮廓与空间纵深",
     "category": "深层欢愉",
     "characterId": "carlotta_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "莫塔里主卧的酒红丝绒四柱床帐内，珂莱塔全裸仰卧在深色丝绸床单上，银白长发散开，双眸泛起水雾喘息。",
+    "description": "深夜的贵族主卧华贵而寂静，四柱床四周垂落暗红丝绒床幔，床头矮柜上点燃着银质烛台，空气里飘荡着淡淡松木香。",
     "id": "wuwa_carlotta_sc10",
-    "lighting": "月光透过高窗洒在雪白肌肤上的银辉与床头暖烛",
-    "location": "莫塔里主卧丝绒四柱床",
+    "lighting": "银白月光与暖金烛火在酒红丝绒和深色胡桃木间形成浓郁层次",
+    "location": "莫塔里庄园主卧丝绒四柱床",
     "mature": true,
-    "mood": "极乐沉沦",
+    "mood": "华美、宁静、深沉而克制",
     "negativeTokens": [
       "clothes",
       "censored"
@@ -34,30 +34,37 @@
       "sweat"
     ],
     "outfitId": "velvet_canopy_nude_r18",
-    "promptProse": "Stretched out completely nude across burgundy silk sheets inside a canopy bed, Carlotta grips the fabric beside her hips, her silver-white hair fanned across the pillows as moonlight illuminates her flushed skin.",
+    "promptProse": "She leans back against a cluster of wine-red velvet pillows on a grand four-poster bed, resting one hand atop a soft folded blanket while gazing aside toward the tall mullioned window. On the carved walnut nightstand sit a tarnished silver three-branch candelabrum, a slender crystal water tumbler, and a leather-bound ledger book marked by a pale silk bookmark. Scattered rose petals resting near the wooden bed rail, a pocket watch coiled on the dark wood surface, and slight wax drips around the candle holders bring lived-in richness. Crimson curtains hang left, leaded windows show a moonlit courtyard right, and a tapestry lines the back wall. Warm candlelight glints off the silver against cool blue moonlight as tiny wax flames flicker gently, captured from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "long hair",
-      "hair spread out",
-      "choker",
-      "nude",
-      "completely nude",
-      "bare breasts",
-      "nipples",
-      "lying",
-      "on back",
-      "spread legs",
-      "heavy blush",
-      "teary eyes",
-      "parted lips",
-      "looking at viewer",
-      "canopy bed",
-      "burgundy silk sheets",
-      "moonlight",
-      "candlelight",
-      "from above",
-      "medium shot"
+      "leaning against pillows",
+      "looking aside",
+      "off-camera gaze",
+      "four-poster bed",
+      "wine-red velvet",
+      "soft blanket",
+      "walnut nightstand",
+      "silver candelabrum",
+      "crystal tumbler",
+      "leather-bound book",
+      "pocket watch",
+      "rose petals",
+      "wax drips",
+      "crimson curtains",
+      "twisted bedposts",
+      "leaded windows",
+      "moonlit courtyard",
+      "wall tapestry",
+      "warm candlelight",
+      "cool blue moonlight",
+      "flickering flames",
+      "rich chiaroscuro",
+      "aristocratic bedroom",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "shadowy interior"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -77,6 +84,41 @@
       "medium shot"
     ],
     "timeOfDay": "深夜",
-    "title": "珂莱塔 · 酒红丝绒天鹅绒床帐全裸仰躺"
+    "title": "珂莱塔 · 酒红丝绒四柱床的深夜独白",
+    "mossCharacterBox": [
+      0.15,
+      0.28,
+      0.87,
+      0.69
+    ],
+    "mossObjects": [
+      {
+        "caption": "silver candelabrum on carved walnut nightstand",
+        "bbox": [
+          0.36,
+          0.68,
+          0.82,
+          0.9
+        ]
+      },
+      {
+        "caption": "tall leaded window showing moonlit garden",
+        "bbox": [
+          0.08,
+          0.72,
+          0.56,
+          0.98
+        ]
+      },
+      {
+        "caption": "twisted timber bedpost with crimson drapery",
+        "bbox": [
+          0.04,
+          0.04,
+          0.92,
+          0.22
+        ]
+      }
+    ]
   }
 }

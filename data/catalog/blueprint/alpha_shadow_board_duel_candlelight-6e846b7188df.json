@@ -1,47 +1,97 @@
 {
   "kind": "blueprint",
   "id": "alpha_shadow_board_duel_candlelight",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2531,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "alpha_shadow_board_duel_candlelight",
-    "title": "阿尔法 · 烛光长桌上的暗影对弈",
+    "title": "阿尔法 · 烛光长桌的暗影对弈",
     "category": "幕后博弈",
     "outfitId": "business_suit",
-    "description": "商会顶层密室内古典长木桌前，阿尔法手持羽毛笔与黑色棋子，在烛台暖光下与暗影对局，目光笃定中带着信赖。",
-    "location": "luxurious executive private chamber with dark oak paneling and heavy drapery",
-    "action": "手持羽毛笔与黑色棋子，在烛台暖光下与暗影对局，目光笃定中带着信赖",
+    "description": "深橡木护墙板的私密议事厅里，她斜坐于雕花椅上微微前倾，一手轻捏黑色棋子悬于棋盘上方，低头凝视着错落的棋局。",
+    "location": "深橡木护墙板与厚重帷幔环绕的私密烛光长桌室",
+    "action": "斜坐椅上微微前倾，手持羽毛笔与黑色棋子低头凝视棋盘",
     "timeOfDay": "夜晚",
-    "lighting": "烛台暖光与侧逆微光",
-    "camera": "wide medium shot",
-    "mood": "从容笃定",
-    "promptProse": "Alpha sits at an antique mahogany chess table under warm candelabra glow, lightly poising a black chess piece as she smiles calmly toward the viewer.",
+    "lighting": "黄铜烛台温暖烛光与深沉冷暗室影形成强烈戏剧对比",
+    "camera": "斜侧略高宽景，电影感浅景深",
+    "mood": "沉静、谋略、神秘",
+    "promptProse": "She leans forward while seated in a high-backed oak chair, holding a carved black chess piece above the board and looking down at the game. A polished marble chessboard, a tarnished brass candelabrum with dripping wax, and a feathered quill rest across the dark mahogany table. Unrolled parchment scrolls, a cracked crimson wax seal, and a small glass inkwell clutter the polished wood near her elbow. Heavy velvet drapery hangs along the tall left wall, while recessed mahogany bookshelves filled with leather-bound ledgers line the right background. Flickering amber candlelight carves stark highlights against brooding charcoal shadows as thin wax smoke curls upward in a slightly elevated candid wide shot.",
     "promptTokens": [
-      "mahogany table",
-      "chessboard",
-      "chess piece",
-      "candlelight",
-      "candelabra",
-      "feather pen",
-      "parchment",
-      "sitting",
+      "sitting leaned forward",
       "holding chess piece",
-      "confident smile",
-      "looking at viewer",
-      "dimly lit",
-      "warm lighting",
-      "side lighting",
-      "wide shot"
+      "looking down",
+      "off-camera gaze",
+      "marble chessboard",
+      "carved oak chair",
+      "mahogany table",
+      "brass candelabrum",
+      "dripping candle wax",
+      "feather quill",
+      "parchment scrolls",
+      "glass inkwell",
+      "crimson wax seal",
+      "dark oak paneling",
+      "velvet drapery",
+      "recessed bookshelves",
+      "leather-bound ledgers",
+      "flickering candlelight",
+      "amber highlights",
+      "charcoal shadows",
+      "curling smoke",
+      "gothic executive room",
+      "dramatic mood",
+      "strategic silence",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "rich chiaroscuro",
+      "night interior"
     ],
-    "animaCaption": "Her fingers hold the chess piece steady as candelabra light warms her golden hair.",
+    "animaCaption": "She sits leaning forward in a carved oak chair, holding a black chess piece over the board while looking down at the layout. A marble chessboard, a brass candelabrum, and a feather quill occupy the polished mahogany table. Curled parchment scrolls, a glass inkwell, and a broken red wax seal rest beside her forearm. Tall dark drapery frames the left side, and recessed bookshelves of leather ledgers fill the right background. Warm flickering candlelight contrasts with deep charcoal shadows as delicate smoke rises in a slightly elevated three-quarter candid wide shot.",
     "characterId": "alpha_shadow",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall brass candelabrum with lit dripping candles on mahogany table",
+        "bbox": [
+          0.16,
+          0.05,
+          0.84,
+          0.27
+        ]
+      },
+      {
+        "caption": "unrolled parchment scrolls with inkwell and wax seal on the right",
+        "bbox": [
+          0.58,
+          0.69,
+          0.92,
+          0.95
+        ]
+      },
+      {
+        "caption": "recessed oak bookshelf lined with dark leather-bound ledgers",
+        "bbox": [
+          0.06,
+          0.72,
+          0.54,
+          0.97
+        ]
+      }
+    ]
   }
 }

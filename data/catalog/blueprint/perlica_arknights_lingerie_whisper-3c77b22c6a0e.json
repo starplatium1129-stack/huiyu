@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3240,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.823417100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "perlica_arknights_lingerie_whisper",
     "characterId": "perlica_arknights",
-    "title": "佩丽卡 · 星图低回的指挥官特权",
+    "title": "佩丽卡 · 星图低回的静默指挥舱",
     "category": "私密内衣",
-    "action": "站在全息星图前，单手摘下战术耳机，烟蓝长发垂在露出的优美背沟上，回头望向管理员，神色严谨中带着一丝罕见的局促。",
-    "location": "终末地技术探索指挥舱，淡蓝色的行星地貌全息云在空气中缓缓旋转",
+    "action": "斜倚在全息指挥台边缘，单手摘下通讯耳机，视线低垂落在旋转的星图轨道上，神色严谨而克制",
+    "location": "终末地技术探索指挥舱，淡蓝色行星地貌全息云与控制台围绕四周",
     "timeOfDay": "深空跳跃静默期",
-    "lighting": "全息星图散发幽蓝冷光，勾勒出修长的肩颈与后背弧度，地面泛着金属光泽",
-    "camera": "eye level, medium shot",
-    "mood": "铁血总监私下独处时的知性反差，克制与心绪波动的微妙平衡",
+    "lighting": "全息投影淡蓝冷光与角落琥珀指示灯冷暖对冲",
+    "camera": "略微俯拍的四分之三广角侧景，景深层次分明",
+    "mood": "静谧、克制、微带私密松弛感",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
-    "description": "终末地技术探索指挥舱，淡蓝色的行星地貌全息云在空气中缓缓旋转。站在全息星图前，单手摘下战术耳机，烟蓝长发垂在露出的优美背沟上，回头望向管理员，神色严谨中带着一丝罕见的局促。 她微微抬眸轻语——“非勤务时间的着装规范并没有违反终末地协议……管理员，请不要用做任务简报的眼神看着我。”",
+    "description": "深空跳跃静默期的终末地指挥舱内，淡蓝色行星全息云在空气中缓缓旋转，她斜倚着指挥台侧过身，单手摘下通讯耳机垂眸凝视全息航线。",
     "outfitId": "slate_nanomesh_bustier",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,23 +39,40 @@
       "eye_level"
     ],
     "promptTokens": [
-      "standing",
-      "looking back",
-      "looking over shoulder",
-      "holding headset",
-      "slight blush",
-      "composed expression",
-      "command bridge",
-      "hologram",
-      "star chart",
-      "blue light",
-      "dark room",
-      "eye level",
-      "medium shot"
+      "leaning against console",
+      "looking down",
+      "looking to the side",
+      "off-camera gaze",
+      "communications headset",
+      "holographic star map",
+      "planetary holo-map",
+      "command deck",
+      "sci-fi bridge",
+      "curved metal console",
+      "glass data slate",
+      "stylus tray",
+      "coiled cable",
+      "ceramic coffee mug",
+      "diagnostic printouts",
+      "dark alloy bulkhead",
+      "status gauges",
+      "viewport ribs",
+      "starlight background",
+      "cyan holographic glow",
+      "amber indicator lights",
+      "floating dust motes",
+      "cool warm contrast",
+      "brushed metal texture",
+      "translucent projection",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cinematic sci-fi lighting"
     ],
     "negativeTokens": [],
-    "promptProse": "Standing before a glowing planetary star chart on the darkened Endfield command bridge during a quiet jump cycle, Perlica wears a minimalist slate-blue nano-mesh deep-V crop bustier with carbon-fiber straps and boyshorts. Slipping her tactical headset off with one hand as she glances back over her shoulder with restrained shyness, she is outlined in cool holographic blue light.",
-    "animaCaption": "Standing before a rotating blue planetary hologram on the dim command bridge in a slate-blue nano-mesh crop bustier and boyshorts, she lowers her headset with one hand and looks back over her bare shoulder with composed, faint shyness. Cool holographic blue light traces the curve of her back.",
+    "promptProse": "She leans casually against the curved edge of the holographic command console, looking down to the side as she slips off a matte communications headset with one hand. A translucent pale blue planetary holo-map hovers in the midground alongside a frosted glass data slate and a docked stylus tray. Scattered beside the console rim lie a coiled power cable, an empty ceramic coffee mug with faint ring marks, and folded diagnostic printouts. Along the left side rises a sloped dark alloy bulkhead lined with status gauges, while the right opens toward angled viewport ribs revealing faint starlight. Crisp cyan holographic light contrasts with warm amber instrument pips as suspended dust motes drift through the beam, captured in a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She leans against the curved holographic command console, looking down sideways while holding a detached communications headset. A pale blue planetary holo-map floats beside a glass data slate and stylus tray. A coiled cable, ceramic mug, and folded diagnostic sheets rest near the rim. Dark alloy gauges line the left wall while ribbed viewport glass frames faint starlight on the right. Cyan projection glow meets warm amber pips as dust motes drift, shot in a slightly elevated three-quarter wide view.",
     "nsfwTokens": [
       "blue mesh bustier",
       "crop top",
@@ -66,6 +83,41 @@
       "bare shoulders"
     ],
     "nsfwProse": "She wears a sleek slate-blue nano-mesh deep-V crop bustier trimmed with black carbon-fiber straps and matching fitted boyleg shorts.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "translucent pale blue holographic planetary map",
+        "bbox": [
+          0.22,
+          0.56,
+          0.62,
+          0.88
+        ]
+      },
+      {
+        "caption": "glass data slate and stylus on console rim",
+        "bbox": [
+          0.64,
+          0.58,
+          0.84,
+          0.86
+        ]
+      },
+      {
+        "caption": "sloped alloy bulkhead with glowing amber gauges",
+        "bbox": [
+          0.12,
+          0.04,
+          0.78,
+          0.28
+        ]
+      }
+    ]
   }
 }

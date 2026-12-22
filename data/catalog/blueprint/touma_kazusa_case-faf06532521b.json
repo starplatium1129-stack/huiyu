@@ -1,44 +1,94 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_case",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2383,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "touma_kazusa_case",
     "characterId": "touma_kazusa",
     "outfitId": "winter_coat",
-    "title": "冬马和纱 · 车站里的琴谱箱",
+    "title": "冬马和纱 · 车站大厅里的琴谱箱",
     "category": "旅途",
-    "description": "车站人来人往。和纱站在行李箱旁，确认夹在手里的琴谱没有落下。",
-    "location": "train station concourse",
-    "action": "和纱站在行李箱旁，确认夹在手里的琴谱没有落下",
+    "description": "清晨的车站大厅人流稀疏，她坐在金属长椅边沿，脚旁靠着立放的行李箱，低头确认手里夹着的琴谱没有落下，神情认真克制。",
+    "location": "清晨光线明亮的车站大厅",
+    "action": "坐在候车椅边沿低头翻看手里的乐谱夹，身旁倚着旅行箱",
     "timeOfDay": "morning",
-    "lighting": "cool station light",
-    "camera": "wide shot",
-    "mood": "出发",
-    "promptProse": "Standing beside a battered leather suitcase and a hard piano score case on a deserted railway platform at dawn, Kazusa double-checks a sheaf of handwritten sheet music. Chilly morning mist curls along the railway tracks, while distant platform signals in red and green reflect against the frosted platform roof and her long raven ponytail.",
+    "lighting": "高挑穹顶天窗透进清澈晨光，在大理石地面投下长长斜影",
+    "camera": "略微抬高的四分之三角度广角构图，突出车站空间的通透与旅途感",
+    "mood": "清朗、笃定、出发前的片刻宁静",
+    "promptProse": "She sits neatly on a brushed-metal station bench beside a dark hardshell rolling suitcase, looking down attentively as she flips through sheet music held inside a worn folder. A canvas tote bag leans against the suitcase handle near a paper coffee cup resting on the wooden bench slat. Stray receipt slips, tiny tire scuff marks, and a printed rail timetable dot the glossy stone floor. Digital departure boards and ticketing pillars anchor the left concourse while sunlit arched windows and distant platform gates extend toward the right background. Crisp morning daylight gleams across polished marble reflections in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "standing",
-      "railway platform at dawn",
-      "leather suitcase",
-      "instrument case",
-      "checking sheet music",
-      "chilly morning mist",
-      "railway tracks",
-      "distant signal lights",
-      "frosted roof",
-      "long raven ponytail",
-      "solitary journey",
-      "wide shot"
+      "1girl",
+      "sitting on bench",
+      "looking down",
+      "sheet music",
+      "music folder",
+      "rolling suitcase",
+      "train station",
+      "concourse",
+      "canvas tote",
+      "coffee cup",
+      "receipt slip",
+      "timetable",
+      "marble floor",
+      "floor reflection",
+      "departure board",
+      "ticketing pillar",
+      "arched windows",
+      "platform gates",
+      "morning sunlight",
+      "long shadows",
+      "clean atmosphere",
+      "travel mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Beside her suitcase and hard score case on a quiet dawn platform, she checks a bundle of handwritten sheet music in her hands. Cool morning mist curls along the tracks under the frosted roof and distant signal lights.",
+    "animaCaption": "She sits on a metal station bench beside a dark rolling suitcase, looking down while checking sheet music in a worn folder. A canvas tote and a paper coffee cup rest close by. Stray receipts, floor scuffs, and a timetable dot the glossy stone. Departure boards anchor the left hall, while sunlit arches and gates stretch right. Crisp morning daylight gleams smoothly across polished marble floor reflections in a slightly elevated three-quarter candid wide shot with depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a dark hardshell rolling suitcase with a canvas tote leaning against it",
+        "bbox": [
+          0.54,
+          0.6,
+          0.9,
+          0.82
+        ]
+      },
+      {
+        "caption": "digital departure boards mounted above sleek left concourse pillars",
+        "bbox": [
+          0.1,
+          0.03,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "tall sunlit arched windows opening toward distant platform gates",
+        "bbox": [
+          0.12,
+          0.74,
+          0.68,
+          0.97
+        ]
+      }
+    ]
   }
 }

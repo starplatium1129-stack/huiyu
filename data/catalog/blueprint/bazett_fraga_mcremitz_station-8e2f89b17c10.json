@@ -1,41 +1,95 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_station",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2406,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_station",
     "characterId": "bazett_fraga_mcremitz",
     "outfitId": "dark_suit",
     "title": "巴泽特·弗拉加·马克雷米兹 · 站台前的路线图",
     "category": "城市日常",
-    "description": "车站墙上的路线图很大。她拿着车票对照站名，确认自己该乘哪一班车。",
-    "location": "train station",
-    "action": "她拿着车票对照站名，确认自己该乘哪一班车",
+    "description": "午后的火车站台微风轻拂，她倚靠在候车亭金属立柱旁低头查看手中车票，对照前方路线板确认班次。",
+    "location": "阳光柔和的城际火车站台",
+    "action": "背靠金属候车柱侧身轻倚，指尖捏着纸质车票低头核对路线信息",
     "timeOfDay": "afternoon",
-    "lighting": "station lighting",
-    "camera": "wide shot",
-    "mood": "认真",
-    "promptProse": "Standing under the iron canopy of a rain-swept train station platform at dusk, Bazett holds a closed umbrella, watching the warm headlights of an approaching train. The wet platform reflects ambient station lanterns and evening lights.",
+    "lighting": "午后天光透过玻璃雨棚柔和散落，金属导轨与地面黄线泛着微亮反光",
+    "camera": "低角度广角构图，侧后方四分之三视角，景深自然过渡",
+    "mood": "沉静、略带旅途停顿感",
+    "promptProse": "She leans casually against a painted steel canopy pillar on a sunlit train platform, looking down at a small printed paper ticket in her fingers. A backlit route board, a stainless trash bin, and a weathered wooden bench occupy the foreground and midground. Beside the bench lie a scuffed canvas satchel, a vending machine receipt fluttering near her feet, and an empty tin coffee can. Empty steel tracks recede along the left edge, glowing station signage stretches down the right side, and low urban apartment blocks sit in the hazy background. Warm afternoon light glints off overhead wires as faint breeze ripples the canopy shade, captured in a low-angle three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "standing",
-      "holding umbrella",
-      "train platform",
-      "station canopy",
-      "train headlights in background",
-      "luggage beside feet",
-      "dusk",
-      "calm expression",
-      "cowboy shot"
+      "leaning against pillar",
+      "looking down",
+      "holding paper ticket",
+      "train station",
+      "platform canopy",
+      "steel pillar",
+      "route map board",
+      "wooden bench",
+      "canvas satchel",
+      "paper receipt",
+      "coffee can",
+      "yellow tactile line",
+      "train tracks",
+      "overhead wires",
+      "station signage",
+      "vending machine",
+      "urban skyline",
+      "afternoon sunlight",
+      "glass roof",
+      "soft shadows",
+      "concrete platform",
+      "light breeze",
+      "travel pause",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Standing beneath the iron canopy of a rain-washed platform with luggage by her feet, she grips a closed umbrella and watches approaching train headlights. Dusk station lanterns shimmer across the wet platform around her.",
+    "animaCaption": "She leans casually against a painted steel platform pillar, looking down at a small printed paper ticket. A backlit route board, weathered wooden bench, and stainless bin anchor the midground. Everyday clutter includes a scuffed canvas satchel, a stray paper receipt, and an empty tin coffee can. Empty tracks recede on the left, glowing signage lines the right, and distant apartment blocks fill the hazy horizon. Warm afternoon sun filters beneath the canopy with gentle breeze, framed as a low-angle three-quarter candid wide shot with soft depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.12,
+      0.3,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "illuminated route map board mounted on station frame",
+        "bbox": [
+          0.16,
+          0.64,
+          0.56,
+          0.9
+        ]
+      },
+      {
+        "caption": "weathered wooden station bench with canvas satchel resting beside it",
+        "bbox": [
+          0.58,
+          0.06,
+          0.86,
+          0.32
+        ]
+      },
+      {
+        "caption": "stainless steel platform bin near tactile strip",
+        "bbox": [
+          0.56,
+          0.72,
+          0.88,
+          0.86
+        ]
+      }
+    ]
   }
 }

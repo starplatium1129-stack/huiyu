@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "nymph_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3125,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:29:48.202513500+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "nymph_arknights_lingerie_whisper",
     "characterId": "nymph_arknights",
-    "title": "妮芙 · 审讯室暗镜后的惑心低语",
+    "title": "妮芙 · 暗镜观测室内的微光低语",
     "category": "私密内衣",
-    "action": "倒坐在转椅上，下巴搁在椅背顶端，萨卡兹小角在红发间微耸，修长指节托着下巴，眼神充满看穿心绪的狡黠。",
-    "location": "罗德岛深层心理观测室，单向玻璃反射出幽暗暖黄的台灯光泽",
+    "action": "倒坐在黑色转椅上，下巴轻搁椅背，修长指节轻托颊侧，视线斜向单向玻璃外的微光",
+    "location": "单向暗镜反射暖黄台灯光泽的深层心理观测室",
     "timeOfDay": "深夜心智复盘时分",
-    "lighting": "桌底向上投射的单点暖黄光源，在萨卡兹小角与下颌间形成深邃的戏剧性阴影",
-    "camera": "eye level, medium close-up",
-    "mood": "小恶魔般的戏谑探究，掌控心理防线的危险刺激感",
+    "lighting": "桌角暖黄台灯与冷灰监测屏光交错，暗镜折射出双层幽微光影",
+    "camera": "略高斜侧广角构图，隔着观测台边缘与档案夹虚化取景",
+    "mood": "幽深、狡黠、静谧、悬疑",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
-    "description": "罗德岛深层心理观测室，单向玻璃反射出幽暗暖黄的台灯光泽。倒坐在转椅上，下巴搁在椅背顶端，萨卡兹小角在红发间微耸，修长指节托着下巴，眼神充满看穿心绪的狡黠。 她微微抬眸轻语——“你的恐惧、心跳还有欲望……在我的视野里就像写在脸上的密文一样清晰哦。不用装傻啦，博士。”",
+    "description": "深夜心理观测室中，她倒坐在转椅上将下巴搁于椅背顶端，歪头望向单向暗镜上的昏黄倒影，神情若有所思。",
     "outfitId": "velvet_buckle_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,24 +39,38 @@
       "eye_level"
     ],
     "promptTokens": [
-      "sitting backwards",
+      "sitting backward",
       "swivel chair",
-      "chin on hands",
-      "leaning on chair back",
-      "mischievous smirk",
-      "looking at viewer",
+      "looking sideways",
+      "off-camera gaze",
+      "one-way glass",
       "observation room",
-      "one-way mirror",
-      "desk lamp",
-      "warm uplighting",
-      "dark room",
-      "night",
-      "eye level",
-      "medium close-up"
+      "amber desk lamp",
+      "steel desk",
+      "clipboard notes",
+      "voice recorder",
+      "red standby light",
+      "paper coffee cups",
+      "audio cables",
+      "manila folders",
+      "brushed metal frame",
+      "recessed vents",
+      "steel door",
+      "dark reflections",
+      "tungsten glow",
+      "slate shadows",
+      "dust particles",
+      "dramatic contrast",
+      "sci-fi interior",
+      "depth of field",
+      "three-quarter view",
+      "candid wide shot",
+      "cinematic lighting",
+      "shallow focus"
     ],
     "negativeTokens": [],
-    "promptProse": "Nymph sits backwards on a swivel chair inside a dimly lit counseling observation room at night, resting her chin atop her fingers along the chair back with a teasing, perceptive smirk. Wearing a deep wine-red velvet strappy bralette with miniature rose-gold buckles and black fishnet panels, she is dramatically lit from below by a single warm desk lamp.",
-    "animaCaption": "Sitting backwards in a swivel chair with her chin propped over the chair back in a wine-red velvet and black fishnet strappy bralette, she watches the viewer with a sharp, impish smirk. Warm uplighting from a low desk lamp glints off the dark observation mirror behind her.",
+    "promptProse": "She sits backward on a dark swivel chair with her chin resting lightly atop the backrest, looking sideways toward the amber reflection across a wide one-way glass wall. On the foreground steel desk sit a glowing amber desk lamp, a thick clipboard of lined notes, and a sleek voice recorder with a tiny red standby light. Realistic workspace clutter spreads beside her with half-empty paper coffee cups, tangled audio cables, and stacked manila folders resting on the side shelf near her feet. To the left spans the glossy dark observation mirror framed in brushed metal, while recessed ceiling vents and a locked steel door anchor the dim right background. Warm tungsten desk glow slices across cool slate shadows as tiny dust particles hang suspended inside the beam from an angled three-quarter wide shot.",
+    "animaCaption": "She sits backward on a dark swivel chair, chin resting on the backrest while looking sideways at reflections on a one-way glass wall. An amber desk lamp, a clipboard of notes, and a voice recorder sit on the foreground steel desk. Paper coffee cups, tangled audio cables, and stacked manila folders clutter the shelf near her feet. The glossy observation mirror spans the left wall while ceiling vents and a steel door recede into the right background. Warm tungsten light cuts cool slate shadows with suspended dust motes in a candid three-quarter wide shot.",
     "nsfwTokens": [
       "wine red lingerie",
       "velvet bra",
@@ -65,6 +79,41 @@
       "rose gold buckles",
       "bare shoulders"
     ],
-    "nsfwProse": "She wears a deep wine-red velvet strappy bralette set accented with tiny rose-gold buckles and black fishnet insets."
+    "nsfwProse": "She wears a deep wine-red velvet strappy bralette set accented with tiny rose-gold buckles and black fishnet insets.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "amber desk lamp on steel table",
+        "bbox": [
+          0.36,
+          0.04,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "stacked manila folders and audio recorder",
+        "bbox": [
+          0.64,
+          0.7,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "wide dark one-way observation mirror",
+        "bbox": [
+          0.06,
+          0.02,
+          0.44,
+          0.28
+        ]
+      }
+    ]
   }
 }

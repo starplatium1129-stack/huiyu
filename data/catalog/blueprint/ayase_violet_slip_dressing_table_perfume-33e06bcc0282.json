@@ -1,49 +1,58 @@
 {
   "kind": "blueprint",
   "id": "ayase_violet_slip_dressing_table_perfume",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2786,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "ayase_violet_slip_dressing_table_perfume",
     "characterId": "ayase_aragaki",
     "outfitId": "sheer_violet_silk_slip_nightgown",
-    "title": "新垣绫濑 · 梳妆台镜前浅紫真丝细带的幽香凝眸",
+    "title": "新垣绫濑 · 梳妆台前的幽香微光",
     "category": "Oreimo",
-    "description": "静谧夜色中的闺房，绫濑仅穿一件淡紫色半透真丝细吊带睡裙坐在古典梳妆台前，手握晶莹香水瓶轻喷颈侧，镜中眼眸泛着令人窒息的情感张力。",
-    "recommendedSize": "832x1216",
-    "location": "雅致闺房欧式古典梳妆台前",
-    "action": "单手握水晶香水喷头按向纤细颈窝，细滑肩带微微滑落，透过化妆镜与观者视线深邃交汇",
+    "description": "深夜雅致的欧式古典闺房里，琥珀壁灯照亮雕花梳妆台。她安静坐在软垫圆凳上，单手轻持水晶香水喷瓶，目光温柔垂落在淡紫玻璃瓶身与镜面折射出的微光上。",
+    "recommendedSize": "1536x960",
+    "location": "雅致闺房的欧式古典雕花梳妆台前",
+    "action": "坐在软垫梳妆凳上轻持水晶香水瓶，视线垂向桌面瓶身与镜面侧影",
     "timeOfDay": "深夜",
-    "lighting": "梳妆台柔光镜灯与床头微暗的暖黄台灯，空气中弥漫香水微雾光泽",
-    "camera": "镜面中景虚实构图，兼具私密闺阁感与极致诱惑",
-    "mood": "私密深沉，致命诱惑",
-    "promptProse": "Ayase Aragaki sits before an antique mahogany dressing table in the soft intimacy of her dimly-lit bedroom. Wearing a delicate lavender silk chemise with ultra-thin shoulder straps slipping slightly down her shoulder, she holds an ornate crystal atomizer, spraying a fine fragrant mist against the curve of her neck. Her reflection in the lighted vanity mirror reveals deep, passionate eyes directed toward the observer.",
+    "lighting": "温暖壁灯与台灯在雕花镜框与水晶玻璃上折射出细碎琥珀高光",
+    "camera": "斜后侧微微俯拍三分之二广角，桌角花瓶轻虚，景深细腻",
+    "mood": "静雅柔和、带着淡紫幽香的深夜私密氛围",
+    "promptProse": "She sits gracefully on a tufted ivory stool before an ornate European vanity, holding a cut-crystal perfume atomizer lightly near the desk edge while gazing down toward its shimmering glass facet. Warm gilded mirrors and a brass-footed tray holding small glass essence vials anchor the polished cream tabletop. Realistic vanity clutter includes an uncapped glass stopper, a silver-backed hand mirror, and a shallow ceramic bowl filled with dried lavender buds. On the left pale paneled walls fade gently into violet twilight shadow, while to the right a tall arched window drape hangs beside a porcelain vase of white lilies. Soft amber sconce light dances against cool silver glass reflections as a delicate mist settles above the atomizer in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "sitting",
-      "dressing table",
-      "mirror",
-      "reflection",
-      "sheer violet slip",
-      "silk nightgown",
-      "lingerie",
-      "strap slip",
-      "bare shoulders",
+      "sitting on stool",
       "holding perfume bottle",
-      "spraying perfume",
-      "blush",
-      "looking at viewer",
-      "bedroom",
-      "lamp",
-      "warm lighting",
-      "dim lighting",
-      "night",
-      "medium shot",
-      "three-quarter view"
+      "looking down",
+      "gazing aside",
+      "ornate vanity table",
+      "tufted ivory stool",
+      "crystal perfume atomizer",
+      "gilded mirror",
+      "brass tray",
+      "glass essence vials",
+      "silver hand mirror",
+      "dried lavender bowl",
+      "porcelain vase",
+      "white lilies",
+      "paneled walls",
+      "arched window drape",
+      "amber sconce light",
+      "crystal reflections",
+      "faint perfume mist",
+      "soft shadows",
+      "quiet bedroom",
+      "refined atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "late night",
+      "intimate mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "One thin strap of her sheer violet silk slip slides down her shoulder as she spritzes crystal perfume onto her neck before the vanity mirror. Warm dim lamplight catches her intense, flushed reflection.",
+    "animaCaption": "She sits on a tufted ivory stool at an ornate vanity, holding a crystal perfume atomizer while looking down at the glittering glass bottle. A gilded oval mirror and brass tray of essence vials rest on the cream tabletop. Small clutter includes a loose glass stopper, a silver hand mirror, and a bowl of dried lavender buds. Pale paneled walls recede into shadow on the left, while window drapery and a vase of white lilies rest on the right. Warm amber wall light sparks cool crystal reflections as faint mist hangs in the air in a slightly elevated candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -52,6 +61,41 @@
     "nsfwTokens": [
       "cleavage",
       "collarbone"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.25,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "gilded ornate vanity mirror",
+        "bbox": [
+          0.08,
+          0.54,
+          0.62,
+          0.9
+        ]
+      },
+      {
+        "caption": "porcelain vase with fresh white lilies",
+        "bbox": [
+          0.34,
+          0.74,
+          0.78,
+          0.96
+        ]
+      },
+      {
+        "caption": "brass tray with essence vials and bowl",
+        "bbox": [
+          0.62,
+          0.04,
+          0.9,
+          0.26
+        ]
+      }
     ]
   }
 }

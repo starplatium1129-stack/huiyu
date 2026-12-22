@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3409,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "sawamura_spencer_eriri_lingerie_whisper",
     "characterId": "sawamura_spencer_eriri",
-    "title": "泽村·斯宾塞·英梨梨 · 数位板前的金发虎牙",
+    "title": "泽村·斯宾塞·英梨梨 · 凌晨数位屏前的赶稿",
     "category": "私密内衣",
-    "action": "跨坐在电脑椅上，双手抱着数位板挡在胸前，露出一颗小虎牙气呼呼地瞪着来人，金色双马尾在肩侧炸起，耳根红透得像熟透的苹果。",
-    "location": "洋房二楼画室，桌上数位屏还亮着未画完的同人本线稿，散落着彩色马克笔",
+    "action": "伏身趴在凌乱的画室书桌前，低头紧握压感笔在发光数位屏上精细勾画线稿",
+    "location": "洋房二楼深夜画室数位屏书桌前",
     "timeOfDay": "截稿日凌晨三点",
-    "lighting": "数位屏散发的高色温白光正面照亮面容，身后暖黄画室落地灯烘托出凌乱温暖的房间",
-    "camera": "slightly low angle, three-quarter close-up",
-    "mood": "经典傲娇败犬青梅竹马的炸毛与羞窘，生动活泼趣味十足",
+    "lighting": "数位屏青白冷光与左侧复古台灯暖黄光交织在散落的画纸上",
+    "camera": "略高角度四分之三俯视，宽幅纪实景深镜头",
+    "mood": "专注、紧迫、私密、沉浸",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "洋房二楼画室，桌上数位屏还亮着未画完的同人本线稿，散落着彩色马克笔。跨坐在电脑椅上，双手抱着数位板挡在胸前，露出一颗小虎牙气呼呼地瞪着来人，金色双马尾在肩侧炸起，耳根红透得像熟透的苹果。 她微微抬眸轻语——“伦也你这个大笨蛋！没敲门就进同人画师的房间……你绝对、绝对看到了对吧？！杀了你哦！”",
+    "description": "截稿日凌晨三点的二楼画室里，她趴在堆满线稿与马克笔的书桌前低头握着压感笔专注赶绘，数位屏冷光与台灯暖光交错勾勒出紧张又沉浸的创作夜。",
     "outfitId": "emerald_gilt_bralette",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,27 +40,41 @@
       "close_up"
     ],
     "promptTokens": [
-      "sitting",
-      "straddling chair",
-      "holding",
+      "1girl",
+      "solo",
+      "leaning over desk",
+      "looking down",
+      "stylus",
+      "pen display",
       "drawing tablet",
-      "fang",
-      "angry",
-      "heavy blush",
-      "looking at viewer",
-      "desk",
-      "markers",
-      "studio",
-      "monitor light",
-      "warm floor lamp",
-      "night",
-      "slightly low angle",
+      "digital art studio",
+      "wooden desk",
+      "manuscript sheets",
+      "alcohol markers",
+      "sketchbook",
+      "crumpled paper",
+      "ceramic mug",
+      "brass desk lamp",
+      "reference books",
+      "draped window",
+      "easel",
+      "late night",
+      "3am",
+      "cyan glow",
+      "warm lamp light",
+      "screen light",
+      "interior",
+      "photo background",
+      "slightly elevated angle",
       "three-quarter view",
-      "close-up"
+      "wide shot",
+      "candid",
+      "depth of field",
+      "lived-in clutter"
     ],
     "negativeTokens": [],
-    "promptProse": "Framed in a candid slightly low three-quarter close-up inside her late-night second-floor studio surrounded by markers and manuscript sheets, Eriri sits backward on her swivel chair in a forest-green silk and black lace bralette edged with fine gold trim. Hugging her pen display defensively against her chest, she flashes an indignant fang and crimson cheeks where cool monitor light meets the warm standing lamp.",
-    "animaCaption": "Caught from a slightly low three-quarter close-up inside her cluttered studio at 3 AM, Eriri straddles her swivel chair backward in a gold-trimmed forest-green silk and black lace bralette, hugging her drawing tablet across her chest with a furious fang and crimson blush. Cool monitor light meets warm floor lamplight across her desk.",
+    "promptProse": "She leans low over a cluttered wooden studio desk late at night, looking down intently while guiding a stylus across a glowing pen display. An alcohol marker tray, a metal ruler, and a mug of cold tea rest beside the tilted monitor. Crumpled sketch thumbnails, loose manuscript sheets, and a folded linen cloth near the chair betray long deadline hours. A warm brass lamp lights stacked reference books to the left, while draped tall windows and a wooden easel sit in shadow on the right. Cool cyan screen glow contrasts against amber lamp light as fine dust drifts through the beam, captured from a slightly elevated three-quarter view in a candid wide shot with depth of field.",
+    "animaCaption": "She leans low over a cluttered studio desk at night, looking down while drawing on a glowing pen display with a stylus. A marker tray, metal ruler, and mug of cold tea sit beside the tilted monitor. Crumpled sketches, loose manuscript sheets, and a linen cloth near the chair show late-night deadline work. A warm brass lamp illuminates reference books to the left, while draped windows and an easel recede on the right. Cyan screen glow meets amber lamp light with drifting dust, in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [
       "lingerie",
       "green bra",
@@ -71,6 +85,41 @@
       "bare shoulders"
     ],
     "nsfwProse": "She wears a forest-green silk and black lace underwire bralette edged with fine gold trim and tiny velvet ribbon bows.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.27,
+      0.85,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing tilted pen display monitor showing fine line art",
+        "bbox": [
+          0.46,
+          0.58,
+          0.78,
+          0.84
+        ]
+      },
+      {
+        "caption": "warm brass desk lamp over stacked art reference books",
+        "bbox": [
+          0.14,
+          0.04,
+          0.62,
+          0.24
+        ]
+      },
+      {
+        "caption": "tray of alcohol markers and scattered manuscript sheets",
+        "bbox": [
+          0.64,
+          0.74,
+          0.9,
+          0.97
+        ]
+      }
+    ]
   }
 }

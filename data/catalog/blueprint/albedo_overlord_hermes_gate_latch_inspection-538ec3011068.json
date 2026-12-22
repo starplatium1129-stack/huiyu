@@ -1,40 +1,55 @@
 {
   "kind": "blueprint",
   "id": "albedo_overlord_hermes_gate_latch_inspection",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3946,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "albedo_overlord_hermes_gate_latch_inspection",
     "characterId": "albedo_overlord",
     "outfitId": "hermes_black_armor",
-    "title": "雅儿贝德 · 巡查时发现了门闩上的磨痕",
+    "title": "雅儿贝德 · 门闩上的磨痕",
     "category": "要塞巡查",
-    "description": "北门的门闩推到一半就卡住了。雅儿贝德侧过身，俯看门闩上新露出的一道银亮划痕，再用两指把它提离卡槽。贴墙的灯刚好照见连着肩甲和护手的紫色细缝。",
-    "location": "地下要塞的北门门洞",
-    "action": "俯身辨认门闩的磨痕，用两指将它提离卡槽",
+    "description": "夜间地下要塞的北门门洞内，她屈膝蹲在铁门下方的石地上，低头细察厚重铁门闩上的金属磨痕。",
+    "location": "石砌地下要塞的北门门洞",
+    "action": "屈膝蹲在门洞石地上，低头用手指轻托起门闩检查划痕",
     "timeOfDay": "夜间",
-    "lighting": "门内壁灯侧光与铠甲细紫光",
-    "camera": "three-quarter front-side angle, slightly high angle, medium shot",
-    "mood": "警觉",
+    "lighting": "低处铁笼火把的跳跃橙光与门缝外透入的幽冷月光形成明暗对撞",
+    "camera": "低角度四分之三紧凑宽幅取景，强调石墙与铁件质感",
+    "mood": "警觉、神秘且富有悬疑张力",
     "promptTokens": [
-      "solo",
-      "standing",
-      "leaning forward",
+      "crouching",
       "looking down",
-      "black plate armor",
-      "gate",
-      "stone wall",
-      "indoors",
-      "night",
-      "wall lamp",
-      "three-quarter side view",
-      "slightly high angle",
-      "medium shot"
+      "off-camera gaze",
+      "fortress gate",
+      "forged iron latch",
+      "metal scrape marks",
+      "worn bracket",
+      "brass oil lantern",
+      "flagstone floor",
+      "timber door",
+      "rusted rivets",
+      "stone dust",
+      "damp lichen",
+      "doorway threshold",
+      "ashlar granite wall",
+      "arched sconce",
+      "stone stairwell",
+      "deep shadows",
+      "amber lantern light",
+      "cool blue draft",
+      "flickering light",
+      "high contrast",
+      "dungeon atmosphere",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "textured stone"
     ],
-    "promptProse": "Framed from a focused slightly high three-quarter side angle inside a dark stone corridor, Albedo wears her full black plate armor with her face uncovered as she leans close to inspect a freshly scraped iron gate latch. Side light from a wall sconce gleams across her spiked pauldrons and gauntleted fingers.",
-    "animaCaption": "Viewed from a sharp slightly high three-quarter angle beside a shadowy stone archway at night, armored Albedo leans toward the iron gate latch with helmet retracted, lifting the bolt with two gauntleted fingers to inspect a fresh scrape under warm wall-lamp sidelight.",
+    "promptProse": "She crouches low beside the massive timber-and-iron fortress gate, looking down intently as two fingers lift a heavy forged iron latch clear of its worn bracket. A small brass oil lantern rests on the flagstones beside her, throwing sharp metallic glints over deep scrape marks carved into the dark steel bar. Dusty stone chips, rusted iron rivets, and a damp curl of lichen gather inside the recessed doorway threshold near her feet. To the left, thick ashlar granite walls anchor an arched wall sconce; to the right, a narrow stone stairwell winds downward into shadowed fortress depths. Flickering amber lantern light clashes against icy blue drafts slipping under the gate, captured in a low-angle three-quarter wide shot with tight depth of field.",
+    "animaCaption": "She crouches beside the heavy fortress gate, looking down while lifting a forged iron latch from its worn bracket. A brass oil lantern sits on the flagstones, illuminating fresh scrape marks on the dark metal bar. Stone dust, rusted rivets, and damp lichen clutter the threshold near her feet. Ashlar granite walls hold a sconce on the left, while a stone stairwell descends into shadow on the right. Amber lantern flicker contrasts with cool blue drafts under the gate, framed in a low-angle three-quarter wide shot.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
@@ -45,7 +60,7 @@
     "rating": "All",
     "sampleRating": "All",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "armor",
       "gate",
@@ -57,6 +72,41 @@
       "three_quarter_view",
       "slightly_high_angle",
       "medium_shot"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy forged iron gate latch with fresh scrape marks",
+        "bbox": [
+          0.36,
+          0.46,
+          0.62,
+          0.72
+        ]
+      },
+      {
+        "caption": "lit brass oil lantern resting on dusty flagstones",
+        "bbox": [
+          0.64,
+          0.14,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "narrow stone stairwell descending into dark fortress corridor",
+        "bbox": [
+          0.2,
+          0.74,
+          0.84,
+          0.96
+        ]
+      }
     ]
   }
 }

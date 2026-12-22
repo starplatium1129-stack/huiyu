@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "aurora_shadow_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3511,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:28:58.740024100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "aurora_shadow_lingerie_whisper",
     "characterId": "aurora_shadow",
-    "title": "奥萝拉 · 记忆迷宫晶石前的危险抚触",
+    "title": "奥萝拉 · 紫晶回廊的微光低语",
     "category": "私密内衣",
-    "action": "倚在一块悬浮的古代魔力紫晶石旁，修长玉指轻轻挑弄着自己被风吹动的紫发，眼角微挑，红唇吐出带着致命诱惑与嘲弄的私语",
-    "location": "圣域深层古代神殿残迹的紫晶回廊",
+    "action": "斜倚在悬浮的古代魔力紫晶石旁，指尖轻绕发梢，视线垂向石面符文",
+    "location": "异界暮光笼罩的圣域古代神殿紫晶回廊",
     "timeOfDay": "异界暮光",
-    "lighting": "悬浮紫晶石散发出的幽秘荧光与异界紫红色黄昏天光交相辉映，充满妖艳与神秘感",
-    "camera": "low angle, medium shot",
-    "mood": "危险魅惑、戏谑挑逗、深藏悲伤的古老魔女",
+    "lighting": "紫红色晶石幽光与暮色天光交织，在断裂石柱间投下锐利长影",
+    "camera": "低角度斜侧广角拍摄，前景碎晶微虚，景深辽阔",
+    "mood": "诡谲优雅、幽邃神秘的古代遗迹氛围",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "封印在圣域深处的异界记忆。被誉为‘灾厄魔女’的奥萝拉褪去封印锁链，换上一袭深紫半透天鹅绒深V连体吊带衣。她慵懒地斜靠在一块发光的紫晶石前，修长双腿在虚空中轻盈舒展，指尖慢条斯理地缠绕着深紫色的卷发。那双红宝石般的眼眸带着危险的玩味紧盯着你——「怎么，看到真正的魔女穿成这样，心跳就加速到这种程度了吗？小弟弟……要不要更靠近一点，看看这颗被封印的心脏究竟有多冰冷呢？」",
+    "description": "异界暮光笼罩的古代神殿残迹中，她安静倚靠在悬浮紫晶石柱旁，指尖轻绕垂落肩头的发丝，目光略微垂向石面上流转的符文碎光，神秘而疏离的气息在回廊间弥漫。",
     "outfitId": "amethyst_velvet_bodysuit",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,23 +39,38 @@
       "low_angle"
     ],
     "promptTokens": [
-      "reclining",
-      "stone throne",
-      "violet flames",
-      "floating crystals",
-      "seductive smile",
-      "looking at viewer",
-      "ruined sanctuary",
-      "broken chains",
-      "twilight",
-      "purple light",
-      "dim lighting",
-      "low angle",
-      "medium shot"
+      "leaning against monolith",
+      "twirling hair",
+      "looking down",
+      "gazing aside",
+      "floating amethyst crystal",
+      "ancient temple ruins",
+      "glowing runes",
+      "weathered marble",
+      "jagged crystal clusters",
+      "sunken stone plinth",
+      "bronze incense burner",
+      "obsidian tablet shards",
+      "violet petals",
+      "broken colonnades",
+      "arched corridor",
+      "twilight sky",
+      "dusky crimson clouds",
+      "violet mist",
+      "shimmering motes",
+      "magenta crystal light",
+      "indigo shadows",
+      "mysterious atmosphere",
+      "dramatic lighting",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "fantasy sanctuary"
     ],
     "negativeTokens": [],
-    "promptProse": "Reclining languidly on an ancient stone throne inside a ruined sanctuary corridor, Aurora wears a plunging deep-purple crushed velvet and sheer mesh bodysuit accented with obsidian clasps and delicate thigh garters. With violet soul flames curling at her fingertips and broken chains scattered across the floor, she offers an enigmatic, seductive smile in glowing twilight.",
-    "animaCaption": "Reclining languidly across a weathered stone throne in a plunging deep-purple velvet and sheer mesh bodysuit with thigh garters, she toys with flickering violet soul flames and smiles knowingly at the viewer. Eerie amethyst twilight and crystal glow frame the ruined sanctuary.",
+    "promptProse": "She leans sideways against a floating amethyst monolith inside a ruined ancient sanctuary, lifting one finger to curl a stray lock of hair while glancing downward at glowing carved runes on the stone floor. Jagged crystal clusters and weathered marble fragments rise around a sunken circular plinth near her feet. Scattered relic details include tarnished bronze incense burners, cracked obsidian tablet shards, and drifted violet petals resting in mortar crevices. On the left broken colonnades frame a twilight rift of dusky crimson clouds, while to the right cascading energy dust drifts through towering arched ruins. Luminous magenta crystal glow clashes against indigo stone shadows as shimmering motes swirl upward in a low-angle candid wide shot with layered depth.",
+    "animaCaption": "She leans beside a floating amethyst monolith in a ruined ancient corridor, gently twirling a lock of hair while looking down at glowing floor runes. Weathered marble fragments and jagged crystal clusters surround a sunken stone plinth. Small relic details include tarnished bronze censers, cracked obsidian shards, and fallen violet petals in stone cracks. Broken colonnades frame a twilight sky on the left, while soaring arched ruins fade into violet mist on the right. Bright magenta crystal glow contrasts with deep indigo shadows as glowing dust drifts in a low-angle candid wide shot.",
     "nsfwTokens": [
       "purple velvet bodysuit",
       "plunging neckline",
@@ -66,6 +81,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a deep-purple crushed velvet and sheer mesh plunge bodysuit fastened with antique obsidian clasps and paired with delicate thigh garters.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "floating carved amethyst monolith",
+        "bbox": [
+          0.08,
+          0.04,
+          0.72,
+          0.29
+        ]
+      },
+      {
+        "caption": "broken marble colonnades and twilight sky",
+        "bbox": [
+          0.06,
+          0.68,
+          0.66,
+          0.96
+        ]
+      },
+      {
+        "caption": "tarnished bronze censer and obsidian shards",
+        "bbox": [
+          0.68,
+          0.64,
+          0.94,
+          0.9
+        ]
+      }
+    ]
   }
 }

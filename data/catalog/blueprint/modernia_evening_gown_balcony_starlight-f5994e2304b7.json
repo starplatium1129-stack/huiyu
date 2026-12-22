@@ -1,51 +1,98 @@
 {
   "kind": "blueprint",
   "id": "modernia_evening_gown_balcony_starlight",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2699,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "modernia_evening_gown_balcony_starlight",
     "characterId": "modernia",
     "outfitId": "velvet_evening_gown",
-    "title": "神罚 · 星空晚宴露台的黑金礼服",
+    "title": "神罚 · 星空晚宴露台的夜景独坐",
     "category": "礼服名流",
-    "description": "方舟高层和平晚宴的安静露台上，头顶是久违的晴朗星空。神罚身穿修身的黑金丝绒无袖晚礼服，高开衩的裙摆随夜风轻扬，露出如霜雪般匀称的长腿。银白短发微卷，机械发饰在星光下闪烁着微芒。平日里单纯如孩童的少女，在华贵礼服衬托下展现出惊艳绝伦的端庄与动人温存。",
-    "recommendedSize": "832x1216",
-    "location": "grand banquet terrace under starry night sky overlooking illuminated city",
-    "action": "身穿黑金晚礼服倚在露台栏杆边，银白短发微卷，回首动人微笑",
+    "description": "澄澈星空下的高层晚宴露台上，她侧身坐在石雕长凳上，轻抚落花并将视线投向远处灯火璀璨的城市夜色。",
+    "recommendedSize": "1536x960",
+    "location": "俯瞰都市灯火的星空晚宴高层露台",
+    "action": "侧身坐在露台石凳上轻扶花瓣望向璀璨城市夜空",
     "timeOfDay": "night",
-    "lighting": "soft starlight and warm terrace ambient floor uplights",
-    "camera": "cowboy_shot",
-    "mood": "温存与神圣",
-    "promptProse": "Standing on a starlit banquet terrace overlooking the glowing city, Modernia wears a luxurious black velvet evening gown with a high side slit. Her silver bob hair glistens under starlight as she smiles with gentle, innocent affection.",
+    "lighting": "暖金露台地灯与深蓝夜空星辉形成柔美冷暖对比",
+    "camera": "略高斜侧广角抓拍，将石栏花饰与城市光海一并纳入",
+    "mood": "静谧梦幻，优雅中带着淡淡遐思",
+    "promptProse": "She sits sideways on a curved stone terrace bench beneath the starry sky, looking out over the glittering city lights while one hand rests lightly beside a pale camellia blossom. Two stemmed champagne glasses, a silver ice bucket, and an ornate brass candle holder sit on a small round marble table nearby. Fallen white petals, a creased paper cocktail napkin, and gentle moisture beads gleam near her feet on the dark slate terrace tiles. Carved balustrades lined with potted olive trees border the left edge, while the sprawling illuminated metropolis glows across the right horizon. Warm candlelit amber meets crisp midnight blue sky as a faint breeze ripples the candle flame in a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "short hair",
-      "evening gown",
-      "black dress",
-      "velvet dress",
-      "bare shoulders",
-      "collarbone",
-      "side slit",
-      "balcony",
-      "railing",
-      "night sky",
-      "stars",
-      "city lights",
-      "wind",
-      "gentle smile",
-      "looking at viewer",
-      "cowboy shot"
+      "sitting",
+      "stone bench",
+      "looking out",
+      "soft smile",
+      "city skyline",
+      "starry night sky",
+      "rooftop terrace",
+      "camellia blossom",
+      "champagne glasses",
+      "silver ice bucket",
+      "marble table",
+      "brass candle holder",
+      "fallen petals",
+      "slate tiles",
+      "balustrade",
+      "olive trees",
+      "bokeh city lights",
+      "night",
+      "warm candlelight",
+      "cool moonlight",
+      "elegant balcony",
+      "evening breeze",
+      "serene",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Modernia standing on a starlit balcony in an elegant black velvet gown, smiling sweetly.",
+    "animaCaption": "Sitting sideways on a curved stone bench, she gazes out over the glittering city while touching a pale camellia blossom. Two champagne glasses, a silver ice bucket, and a brass candle holder rest on a round marble table. Fallen petals and a damp napkin lie near her feet on dark slate tiles. Carved balustrades and olive trees edge the left, while city lights spread across the right horizon. Warm candlelight contrasts with cool starry blue as breeze flickers the flame in a slightly elevated wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.87,
+      0.59
+    ],
+    "mossObjects": [
+      {
+        "caption": "small marble table with champagne glasses and candle holder",
+        "bbox": [
+          0.5,
+          0.62,
+          0.84,
+          0.85
+        ]
+      },
+      {
+        "caption": "potted olive tree beside carved stone balustrade",
+        "bbox": [
+          0.08,
+          0.02,
+          0.66,
+          0.24
+        ]
+      },
+      {
+        "caption": "glowing night city skyline beneath starry horizon",
+        "bbox": [
+          0.14,
+          0.64,
+          0.48,
+          0.98
+        ]
+      }
+    ]
   }
 }

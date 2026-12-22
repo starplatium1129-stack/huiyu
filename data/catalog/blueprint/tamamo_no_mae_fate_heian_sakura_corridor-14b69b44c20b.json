@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_heian_sakura_corridor",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19118,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-08T12:55:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_heian_sakura_corridor",
     "characterId": "tamamo_no_mae_fate",
     "title": "玉藻前 · 平安京夜樱回廊与三尾华仪",
     "category": "和风奇幻",
-    "action": "身着层叠十二单漫步朱漆回廊，三尾轻曳伴随幽蓝狐火于夜樱树下回眸微笑",
-    "location": "垂樱盛放、灯笼长明的平安京寝殿朱漆木回廊",
+    "action": "斜坐于朱漆木回廊边沿，伴随幽蓝狐火侧首欣赏月下垂樱",
+    "location": "vermilion-lacquered Heian-era wooden corridor lined with weeping cherry blossoms at night",
     "timeOfDay": "深夜",
-    "lighting": "暖金纸灯笼与飘浮青蓝狐火交织映亮华丽金锦十二单，满月银辉洒满古京飞檐",
-    "camera": "wide shot, rule of thirds, architectural corridor depth, lantern backlighting",
-    "mood": "妖娆典雅、梦回平安盛世的绝代狐神华贵氛围",
+    "lighting": "cool pale moonlight and ghostly cyan foxfire contrasted with warm hanging lantern glow",
+    "camera": "low-angle perspective wide shot along corridor depth, cinematic framing, soft bokeh，宽画幅",
+    "mood": "mystical, elegant, ethereal",
     "adult": false,
     "sampleRating": "All",
     "kreaStyleHint": "fantasy_painting",
     "animaStyleHint": "fantasy_painting",
-    "description": "满月高悬平安京夜空，古老寝殿外的垂枝夜樱落英缤纷。身披三破层叠十二单的玉藻前沿着朱漆木回廊缓步而行，绯白金彩丝绸拖曳出华贵光影，身后三根蓬松樱粉大狐尾轻轻摇曳。数团幽微柔和的青金狐火环绕在她指尖与纸灯笼之间，她微微侧首望来，琥珀金瞳满是跨越千年仍不曾褪色的魅惑与温柔。",
+    "description": "深夜的平安京朱漆回廊灯笼长明，如瀑垂樱在月光下泛着微凉粉白。她斜坐在光洁的木回廊边沿，幽蓝狐火在身侧缓缓浮跃，侧首静赏月下夜樱。",
     "outfitId": "ascension_junihitoe",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic",
       "story"
@@ -38,33 +38,78 @@
       "regal"
     ],
     "promptTokens": [
-      "heian palace veranda",
-      "lacquered wooden corridor",
-      "weeping night cherry blossoms",
-      "walking",
-      "three fluffy pink fox tails",
-      "floating blue-gold foxfire",
-      "hanging paper lanterns",
-      "full moon",
-      "traditional tiled eaves",
-      "looking back",
-      "looking at viewer",
-      "serene alluring smile",
-      "night",
-      "warm lantern light",
-      "cool silver moonlight",
-      "wide shot",
-      "rule of thirds",
-      "depth of field"
+      "sitting on corridor edge",
+      "looking sideways",
+      "off-camera gaze",
+      "vermilion lacquer corridor",
+      "Heian architecture",
+      "weeping cherry blossoms",
+      "cyan foxfire wisps",
+      "gilded bronze lantern",
+      "bamboo lattice blinds",
+      "dark wood floorboards",
+      "fallen sakura petals",
+      "pillar base",
+      "dark garden pond",
+      "moonlit night sky",
+      "drifting petals",
+      "polished lacquer reflection",
+      "ghostly blue glow",
+      "warm amber lantern",
+      "cool moonlight",
+      "mystical atmosphere",
+      "repeating pillars",
+      "low-angle perspective",
+      "wide composition",
+      "cinematic depth of field",
+      "soft bokeh",
+      "ethereal night mood",
+      "floating embers",
+      "ancient Japanese garden"
     ],
     "negativeTokens": [
       "modern clothes",
       "straw hat"
     ],
-    "promptProse": "Framed off-center in a sweeping widescreen panorama along the lacquered timber veranda of a Heian imperial pavilion at midnight, Tamamo-no-Mae glides beneath cascading moonlit weeping cherry trees with three plush pink fox tails swaying gracefully behind her amidst drifting blue-gold foxfire wisps and warm paper lantern glow, turning with a serene, alluring smile.",
-    "animaCaption": "In a sweeping wide rule-of-thirds shot along a lantern-lit Heian palace corridor under night cherry blossoms and a full moon, she walks with three fluffy fox tails and glowing foxfire turning with a serene alluring smile.",
+    "promptProse": "She perches sideways along the polished edge of a vermilion-lacquered wooden corridor, turning her head gently aside to watch glowing weeping cherry blossoms sway beneath the pale moon. Several softly flickering wisps of cyan foxfire hover gracefully above the timber balustrade beside an ornate gilded bronze lantern suspended from the eaves. Quiet atmospheric details include drifted sakura petals collected along the dark floorboards, fallen blossom twigs resting near the pillar base, and mirror-like moonlight reflecting on worn lacquer. Repeating vermilion pillars and bamboo lattice blinds vanish down the left corridor perspective, while dense hanging cherry branches and a dark garden pond fill the right background. Ghostly blue foxfire and cool moonlight clash poetically with warm amber lanterns as petals float upward in a low-angle candid wide shot.",
+    "animaCaption": "She sits sideways on a vermilion-lacquered corridor edge, looking toward weeping cherry blossoms lit by moonlight. Flickering cyan foxfire wisps drift near the timber railing beneath a suspended gilded lantern. Scattered petals collect across dark lacquer planks beside a mossy pillar base. Repeating vermilion pillars and bamboo blinds recede on the left, while dense cherry boughs frame the dark pond on the right. Cool moonlight and ethereal blue foxfire contrast with warm lantern glow as petals float past in a low-angle wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "gilded bronze lantern hanging beside vermilion pillars",
+        "bbox": [
+          0.04,
+          0.02,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "glowing cyan foxfire wisps hovering above railing",
+        "bbox": [
+          0.22,
+          0.62,
+          0.52,
+          0.84
+        ]
+      },
+      {
+        "caption": "weeping cherry blossom boughs overhanging dark pond",
+        "bbox": [
+          0.06,
+          0.66,
+          0.88,
+          0.99
+        ]
+      }
+    ]
   }
 }

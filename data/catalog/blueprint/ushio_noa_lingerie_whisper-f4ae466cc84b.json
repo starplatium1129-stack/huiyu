@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3429,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T11:36:10.393289100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "ushio_noa_lingerie_whisper",
     "characterId": "ushio_noa",
-    "title": "生盐诺亚 · 书记官耳语与无瑕记录",
+    "title": "生盐诺亚 · 休息室扶手的深夜归档",
     "category": "私密内衣",
-    "action": "端坐在研讨会沙发扶手上，单手捧着电子记录记事板，银白长发垂至脚踝，淡紫眼眸带着如春水般的温柔浅笑，微微倾身在你耳畔吐露温热气息。",
-    "location": "千禧年研讨会私密休息室，柔和的落地窗外是学园都市平静的夜景",
+    "action": "安静坐在沙发宽厚扶手上，单手轻捧发光的电子记事板，视线专注落向记录界面",
+    "location": "现代极简研讨会私密休息室，宽幅落地窗、浅灰布艺沙发与城市夜景",
     "timeOfDay": "午夜记录归档后的特别时光",
-    "lighting": "平板电脑荧幕散发的温白光与室内暖调筒灯交融，为银白长发镀上一层纯净银晕",
-    "camera": "close-up, eye level",
-    "mood": "拥有绝对记忆能力的完美书记官，如蜜般甘甜的耳语与无法抗拒的温柔掌控",
+    "lighting": "电子屏幕柔和冷白光与窗外远方都市灯海交织出清朗层次",
+    "camera": "略高角度四分之三广角取景，清晰浅景深",
+    "mood": "柔和、知性、安静、纯净",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",
-    "description": "千禧年研讨会私密休息室，柔和的落地窗外是学园都市平静的夜景。端坐在研讨会沙发扶手上，单手捧着电子记录记事板，银白长发垂至脚踝，淡紫眼眸带着如春水般的温柔浅笑，微微倾身在你耳畔吐露温热气息。 她微微抬眸轻语——“老师今晚的每一个表情、每一次心跳……诺亚都已经毫无遗漏地全部记在脑海里了哦。想听我重播一遍吗？”",
+    "description": "午夜静谧的研讨会休息室里，她端坐在沙发宽大扶手旁，低头轻点电子记事板，窗外是学园都市安宁夜景。",
     "outfitId": "pure_white_pleated_chemise",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,22 +40,35 @@
     ],
     "promptTokens": [
       "sitting",
-      "sofa",
-      "leaning forward",
-      "holding tablet",
-      "notebook",
-      "smirk",
-      "gentle smile",
-      "looking at viewer",
-      "panoramic window",
-      "city lights",
-      "bokeh",
-      "night",
-      "close-up"
+      "sofa armrest",
+      "looking down",
+      "digital tablet",
+      "modern lounge",
+      "gray sofa",
+      "birch coffee table",
+      "porcelain tumbler",
+      "folded linen cloth",
+      "archival folders",
+      "digital stylus",
+      "glass jar",
+      "soft blanket",
+      "floor-to-ceiling window",
+      "city skyline",
+      "night view",
+      "bookshelves",
+      "potted plant",
+      "sheer blinds",
+      "cool screen glow",
+      "warm ambient light",
+      "peaceful atmosphere",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Inside the hushed Seminar private lounge overlooking a sea of glowing city lights, Noa sits perched on the modern sofa arm with her digital notepad and leans close with a soft, secretive smile.",
-    "animaCaption": "Seated along the Seminar lounge sofa arm before a panoramic window sparkling with night city bokeh, she leans gently forward with a tablet in hand and a playful knowing smile wearing a translucent micro-pleated pure white double-chiffon slip dress.",
+    "promptProse": "She sits poised on the broad upholstered armrest of a pale gray lounge sofa, looking down calmly at a thin glowing digital tablet cradled in her palm. A low birch coffee table holds an insulated porcelain tumbler, a folded linen cloth, and a neatly aligned pair of paper archival folders. A fine-tipped digital stylus, a small glass jar of mints, and a soft blanket tucked along the seat corner add understated late-night clutter. Expansive floor-to-ceiling windows sweep across the left side showing peaceful twilight rooftops and twinkling streetlights, while clean matte bookshelves and a potted ficus anchor the right background. Cool pale screen glow blends gently with warm distant amber lights indoors as thin sheer blinds drift faintly in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "She sits poised on the wide armrest of a gray sofa, looking down at a glowing digital tablet held lightly. A birch coffee table holds a porcelain tumbler, a folded linen cloth, and two archival folders. A digital stylus, a glass jar, and a soft blanket corner add neat late-night clutter. Floor-to-ceiling windows on the left reveal quiet city lights, while bookshelves and a plant fill the right background. Cool screen light meets warm distant amber glow as blinds stir in a slightly elevated three-quarter view, candid wide shot.",
     "nsfwTokens": [
       "white dress",
       "chiffon slip",
@@ -66,6 +79,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a pure white translucent double-layer pleated chiffon slip dress with ultra-thin spaghetti straps and a delicate micro-pleated bodice over bare shoulders and legs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.25,
+      0.87,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "Birch coffee table with porcelain tumbler and folders",
+        "bbox": [
+          0.58,
+          0.72,
+          0.88,
+          0.95
+        ]
+      },
+      {
+        "caption": "Tall glass window overlooking serene lit city skyline",
+        "bbox": [
+          0.05,
+          0.02,
+          0.62,
+          0.24
+        ]
+      },
+      {
+        "caption": "Clean bookshelves beside potted indoor ficus plant",
+        "bbox": [
+          0.16,
+          0.75,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,47 +1,59 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_cafe_choice",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2412,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-08T12:45:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "shiiba_tsumugi_cafe_choice",
     "characterId": "shiiba_tsumugi",
     "outfitId": "dark_jacket",
     "title": "椎叶紬 · 甜点柜里的选择",
     "category": "日常休息",
-    "description": "咖啡馆的点心柜里只剩两块蛋糕。紬在玻璃前来回看了好几次，最后指向带草莓的那一块。",
-    "location": "cafe",
-    "action": "紬在玻璃前来回看了好几次，最后指向带草莓的那一块",
+    "description": "午后咖啡馆飘着烘焙奶香，她俯身贴近弧形玻璃甜点柜认真指着草莓奶油蛋糕挑选。",
+    "location": "温馨午后咖啡馆甜点柜前",
+    "action": "微微俯身贴近弧形玻璃甜点柜指着草莓奶油蛋糕挑选",
     "timeOfDay": "afternoon",
-    "lighting": "warm indoor light",
-    "camera": "slightly low three-quarter side angle past curved glass pastry showcase and sparkling cakes, medium shot",
-    "mood": "期待",
-    "promptProse": "Framed from a lively slightly low three-quarter side medium angle past the gleaming curved glass pastry showcase of a warm cafe, Tsumugi stands pointing eagerly at a fresh strawberry shortcake with a bright, delighted smile. Warm brass chandelier lighting sparkles across rows of glazed tarts and polished glass.",
+    "lighting": "柜内柔和暖黄射灯与窗边自然午后日光交汇，在玻璃曲面折射柔光",
+    "camera": "略高俯角三分之四广角抓拍，浅景深，横图构图",
+    "mood": "甜美轻快的小期待",
+    "promptProse": "Leaning forward gently against the brass trim of a gleaming curved glass pastry showcase, she looks down intently while pointing a finger toward a freshly glazed strawberry shortcake slice. Chilled ceramic trays arranged neatly inside hold chocolate tarts, golden mille-crepe slices, and lemon meringue wedges marked by tiny hand-lettered name cards. A stack of folded brown paper napkins, a ceramic tip jar, and a small handwritten specials chalkboard rest along the warm oak counter top near her elbow. The curving glass display and espresso machine line the counter to the left, while sunlit wooden cafe tables and potted trailing ivy open up on the right. Warm showcase spotlights glint softly against cool window daylight as faint aromatic steam rises from the espresso wand behind her, framed from a slightly elevated three-quarter candid wide angle with depth of field.",
     "promptTokens": [
-      "cozy bakery cafe",
-      "curved glass pastry case",
+      "1girl",
+      "leaning forward",
+      "pointing",
+      "looking down",
+      "pastry showcase",
+      "glass display",
       "strawberry shortcake",
-      "glazed tarts",
-      "standing",
-      "pointing at cake",
-      "bright delighted smile",
-      "looking at viewer",
-      "polished marble counter",
+      "chocolate tart",
+      "cake",
+      "cafe",
+      "oak counter",
+      "espresso machine",
+      "chalkboard",
+      "napkins",
+      "tip jar",
+      "price cards",
+      "wooden tables",
+      "potted plant",
       "afternoon",
-      "warm brass chandelier light",
-      "glass reflections",
-      "from side",
-      "slightly low angle",
+      "warm lighting",
+      "daylight",
+      "steam",
+      "cozy interior",
+      "glass reflection",
+      "candid",
+      "slightly elevated",
       "three-quarter view",
-      "blurred foreground",
-      "medium shot",
-      "depth of field"
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "From a slightly low three-quarter side medium angle past a gleaming bakery pastry showcase, she stands pointing eagerly at a strawberry shortcake with a bright delighted smile in warm chandelier light.",
+    "animaCaption": "Leaning forward along a curved glass pastry showcase, she looks down with bright curiosity while pointing toward a fresh strawberry shortcake inside. Neatly aligned ceramic trays display chocolate tarts, crepe cakes, and tiny hand-lettered price cards. Brown napkins, a glass tip jar, and a mini chalkboard clutter the warm oak counter beside her. The shiny showcase and espresso machine stretch to the left, while sunlit wooden cafe seating and trailing plants fill the right. Warm golden display lights mix with soft daylight as faint steam curls from behind the bar, captured in a slightly elevated three-quarter candid wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -57,6 +69,41 @@
       "slightly_low_angle",
       "three_quarter_view",
       "blurred_foreground"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.38,
+      0.88,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "curved glass pastry showcase filled with cakes",
+        "bbox": [
+          0.36,
+          0.03,
+          0.94,
+          0.44
+        ]
+      },
+      {
+        "caption": "espresso machine releasing faint white steam",
+        "bbox": [
+          0.18,
+          0.04,
+          0.44,
+          0.28
+        ]
+      },
+      {
+        "caption": "wooden cafe table and potted plant in sunlight",
+        "bbox": [
+          0.46,
+          0.72,
+          0.88,
+          0.96
+        ]
+      }
     ]
   }
 }

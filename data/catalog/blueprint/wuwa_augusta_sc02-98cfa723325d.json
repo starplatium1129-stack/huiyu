@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_augusta_sc02",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3602,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "肩扛训练大剑单手叉腰，爽朗大笑汗水微光",
+    "action": "坐在角斗场石凳上微微前倾，手持皮质水囊仰颈微侧饮水休整",
     "adult": false,
-    "animaCaption": "Resting a heavy training sword across one shoulder inside a sunlit stone colosseum, she places her other hand on her hip and beams with a bright, confident grin as sweat glistens on her skin.",
-    "camera": "全身镜头，平视微仰",
+    "animaCaption": "Sitting forward on a stone bench at the shaded edge of a marble arena, she tilts a leather waterskin to take a drink after morning drills with sweat glistening on her brow. A damp linen towel, unwound wrist wraps, and a blunted training broadsword rest beside her, with a wooden water bucket and scarred sparring post on the sandy floor. The sunlit arena sand and tiered marble seats open to the left while shaded stone arches and weapon racks recede on the right. Bright morning sunlight catches fine arena dust against cool corridor shade, shot from a slightly elevated three-quarter candid angle.",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "索拉里斯日常",
     "characterId": "augusta_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "烈日照耀的七丘圆形角斗训练场内，奥古斯塔身着赤铜束腰短战裙，刚结束晨练，额角挂着汗珠单手扛剑爽朗大笑。",
+    "description": "上午明媚阳光铺满七丘圆形大理石角斗训练场，刚结束晨练的奥古斯塔坐在石质选手长凳上微微前倾，仰头微侧身用皮质水囊畅快饮水，额角与锁骨泛着细密汗光。身旁石凳放着插在木架上的训练重剑、湿润亚麻毛巾与拆开的护腕绷带，沙地上留着凌乱剑痕与一只滚落的木桩护靶，左侧是空旷扬尘的阳光沙地竞技场，右侧则是拱形石廊阴影下的兵器架。",
     "id": "wuwa_augusta_sc02",
-    "lighting": "明亮地中海晴空阳光与砂石地面反光",
-    "location": "七丘圆形大理石角斗场",
+    "lighting": "上午通透直射日光与石廊阴凉半影对比",
+    "location": "七丘圆形大理石角斗训练场石凳旁",
     "mature": false,
-    "mood": "豪迈坦荡",
+    "mood": "挥汗晨练后的爽朗与畅快",
     "negativeTokens": [
       "blood",
       "gore"
@@ -29,29 +29,38 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "arena_gladiator_tunic",
-    "promptProse": "In the center of Septimont's sunlit stone arena after morning drills, Augusta rests a broadsword across her shoulder in a sleeveless white athletic tunic and bronze waist belt, grinning brightly.",
+    "promptProse": "She sits forward on a weathered stone bench at the shaded edge of the marble training arena, tilting a leather waterskin to her lips as she takes a refreshing drink after morning drills with fine sweat glistening along her temples. Beside her on the bench lie a damp linen sweat towel, unrolled cloth wrist wraps, and a heavy blunted training broadsword leaning upright against the stone arm. Scuffed boot tracks, a notched wooden sparring post, and a wooden water bucket mark the sandy floor near her feet. The wide sunlit sand circle and tiered marble seating sweep open to the left under a clear azure sky, while arched stone colonnades and timber weapon racks line the cool shaded corridor behind her on the right. Bright morning sun catches drifting arena dust and gleams off wet skin; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "long hair",
-      "tall",
-      "sleeveless dress",
-      "white tunic",
-      "wide belt",
-      "leather bracers",
-      "gold trim",
-      "gladiator sandals",
-      "standing",
-      "sword over shoulder",
-      "hand on hip",
+      "sitting",
+      "stone bench",
+      "drinking",
+      "waterskin",
       "sweat",
-      "bright grin",
-      "looking at viewer",
-      "stone colosseum",
-      "training arena",
+      "leaning forward",
+      "looking to the side",
+      "training sword",
+      "broadsword",
+      "linen cloth",
+      "wrist wraps",
+      "wooden bucket",
+      "sparring post",
+      "sand",
+      "marble arena",
+      "colosseum",
+      "stone arches",
+      "weapon rack",
+      "floating dust",
+      "outdoors",
       "morning",
       "bright sunlight",
-      "full body"
+      "corridor shade",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -66,6 +75,41 @@
       "full body"
     ],
     "timeOfDay": "上午",
-    "title": "奥古斯塔 · 大理石角斗训练场挥汗收剑"
+    "title": "奥古斯塔 · 角斗训练场石凳休整饮水",
+    "mossCharacterBox": [
+      0.08,
+      0.46,
+      0.98,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Blunted steel training broadsword leaning against a stone bench beside a damp linen towel and unwound cloth wraps.",
+        "bbox": [
+          0.46,
+          0.14,
+          0.96,
+          0.46
+        ]
+      },
+      {
+        "caption": "Wooden water bucket and scuffed wooden sparring post standing in the sunlit arena sand.",
+        "bbox": [
+          0.64,
+          0.02,
+          0.98,
+          0.24
+        ]
+      },
+      {
+        "caption": "Timber weapon racks lined with spears and wooden shields inside the shaded stone archway.",
+        "bbox": [
+          0.16,
+          0.76,
+          0.74,
+          0.99
+        ]
+      }
+    ]
   }
 }

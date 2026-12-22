@@ -1,49 +1,64 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_parlour_lily",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 890,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "在茶具旁整理白蔷薇，回望微笑",
+    "action": "坐在茶具旁双手托腮整理白蔷薇花瓶，低头轻笑",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "close-up, shallow depth of field",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "茶会权谋",
     "characterId": "misono_mika",
     "coverageTags": [
       "daily"
     ],
-    "description": "帕特尔派的华丽休息室内，未花将一枝刚采摘的白蔷薇插在红茶杯旁，双手托腮笑眯眯地凝视着批改文件的你——「唔～文件有什么好看的嘛，明明可爱的未花就在你眼前！老师，再不理我我可就要捣蛋咯☆」",
+    "description": "日光透过彩绘高窗洒入帕特尔派议事厅，她坐在雕花长桌旁双手托腮整理白蔷薇花瓶，低头露出轻松浅笑。",
     "id": "misono_mika_parlour_lily",
     "kreaStyleHint": "",
-    "lighting": "侧窗冷光",
+    "lighting": "日间高窗倾泻的柔和圣光与黄铜吊灯暖芒交织，在长桌上投出精致花影",
     "location": "帕特尔派议事厅",
-    "mood": "笑里藏刀",
+    "mood": "惬意、华美、略带一丝私密议事后的松弛感",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "trinity_uniform",
-    "promptProse": "Mika props her chin in both hands, smiling at the viewer across the tea table and its paperwork. Cool side-window light touches her cheeks and the white rose beside her cup.",
+    "promptProse": "She sits comfortably at a polished mahogany parlour table, resting her chin in one palm while gently adjusting a stem of white roses in a tall porcelain vase with her other hand and looking down with a soft smile. A gilded teapot, twin bone-china saucers, and a tiered pastry stand gleam across the embroidered linen cloth beside her elbow. A few fallen rose petals, scattered parchment folders tied with gold cord, and a brass fountain pen interrupt the neat surface near the table edge. Plush upholstered armchairs angle along the left, tall bookshelves lined with archival volumes rise to the right, and stained-glass lancet windows glow brightly across the rear wall. Warm stained-glass daylight meets cool stone-wall shadows as faint steam curls upward in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "sitting",
-      "chin in hands",
-      "elbows on table",
-      "teacup",
-      "white rose",
-      "documents",
-      "parlor",
-      "playful smile",
-      "looking at viewer",
-      "window light",
-      "side lighting",
+      "sitting at table",
+      "chin in hand",
+      "looking down",
+      "soft smile",
+      "arranging flowers",
+      "white roses",
+      "porcelain vase",
+      "mahogany parlour table",
+      "gilded teapot",
+      "bone-china teacup",
+      "tiered pastry stand",
+      "embroidered linen cloth",
+      "fallen petals",
+      "parchment folders",
+      "brass fountain pen",
+      "velvet armchairs",
+      "tall bookshelves",
+      "stained-glass windows",
+      "rising steam",
+      "daylight shafts",
+      "cool stone shadows",
+      "warm gilded highlights",
+      "ornate interior",
+      "polished wood grain",
+      "slightly elevated angle",
       "three-quarter view",
-      "close-up",
-      "shallow depth of field"
+      "candid wide shot",
+      "depth of field",
+      "refined atmosphere"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "trinity",
@@ -54,6 +69,41 @@
     ],
     "timeOfDay": "白天",
     "title": "圣园未花 · 帕特尔派议事厅的小憩",
-    "animaCaption": "Elbows resting on the parlor table beside paperwork, a teacup, and a fresh white rose, she props her chin in both hands with a teasing smile. Cool side light from the tall window softly models her cheeks and sleeves."
+    "animaCaption": "She sits at a polished mahogany table, resting her chin lightly while arranging white roses in a tall porcelain vase and smiling downward. A gilded teapot, bone-china saucers, and a tiered pastry stand rest on the embroidered linen cloth beside her. Fallen rose petals, stacked parchment folders, and a brass fountain pen scatter casually near the table corner. Velvet armchairs sit on the left, dark wood bookshelves tower on the right, and glowing stained-glass windows fill the background. Soft window daylight balances dim alcove shadows while delicate tea steam rises in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.74
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall porcelain vase filled with fresh white roses",
+        "bbox": [
+          0.34,
+          0.16,
+          0.74,
+          0.35
+        ]
+      },
+      {
+        "caption": "gilded teapot and bone-china saucers on embroidered linen",
+        "bbox": [
+          0.58,
+          0.54,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "glowing stained-glass lancet windows across the rear wall",
+        "bbox": [
+          0.05,
+          0.08,
+          0.42,
+          0.36
+        ]
+      }
+    ]
   }
 }

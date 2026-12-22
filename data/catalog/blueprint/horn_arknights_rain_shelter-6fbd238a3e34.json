@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "horn_arknights_rain_shelter",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3004,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "horn_arknights_rain_shelter",
     "characterId": "horn_arknights",
     "outfitId": "rain_midnight",
-    "title": "号角 · 檐下等雨",
+    "title": "号角 · 雨夜屋檐静候",
     "category": "亲密时刻",
-    "description": "风把雨丝吹进屋檐，她靠近你半步挡住风，发现距离有些近时，仍平静地笑了笑。",
-    "location": "街边屋檐",
-    "action": "檐下侧身，微笑着靠近",
+    "description": "傍晚暴雨倾盆的街边精品店帆布雨棚下，她微靠木质橱窗边框蹲坐低凳，凝望屋檐垂落的密集雨帘。",
+    "location": "傍晚暴雨中的街边精品店帆布屋檐下",
+    "action": "坐于店门木质长凳微前倾，手扶折叠雨伞柄，注视檐下坠落雨线",
     "timeOfDay": "雨天",
-    "lighting": "雨天柔光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "暖黄橱窗灯光斜照湿滑石板路，与街道冷青雨雾形成鲜明对比",
+    "camera": "微低三分之二宽广侧角抓拍，雨丝动态拉长增强临场感",
+    "mood": "微凉、沉静、雨中暂歇的庇护感",
     "sceneTags": [
       "standing",
       "close to viewer",
@@ -28,29 +28,84 @@
       "soft overcast light",
       "medium close-up"
     ],
-    "promptProse": "Huddled close beneath the dark canvas awning of a boutique shopfront during a torrential evening downpour, Horn looks toward the viewer with a rare, softening smile that eases her soldierly reserve. Rain cascades in shimmering curtains from the eaves, while warm shop window lights and wet street reflections cast radiant amber halos around their shared dry sanctuary.",
-    "animaCaption": "Standing close beneath a dark boutique canvas awning during an evening downpour, she turns toward the viewer with a rare, softened smile. Warm shop window light reflects across the wet street beyond the streaming eaves.",
+    "promptProse": "Sitting quietly on a narrow weathered wooden bench tucked beneath a dark canvas boutique awning, she rests both hands atop a closed dark-handled umbrella leaning against her knee while looking out past the dripping eaves into the pouring evening rain. A small galvanized metal umbrella rack and a damp kraft paper shopping bag sit beside the storefront door in the foreground. Wind-blown wet leaves, splattered rain streaks, and tiny spreading puddles cling to the dark cobblestone pavement near her feet. Warm amber display windows glow behind fogged glass to the left, while rain-slicked streets reflecting cool cyan streetlamps fade into misty twilight on the right. Cozy storefront glow cuts cleanly across cold slate rain shadows as water cascades rapidly off the awning edge, captured in a slightly low-angle three-quarter candid wide shot.",
+    "animaCaption": "She sits on a narrow wooden bench under a dark canvas awning, hands resting on a closed umbrella while looking out at heavy rain. A metal umbrella rack and a damp paper bag sit beside the shop door ahead. Wet leaves, rain splashes, and small puddles collect on the cobblestone floor near her feet. Warm fogged display windows glow to the left, while rain-slicked streets reflect cyan lamps on the right. Warm shop light contrasts cool rain shadows as water streams off the awning in a slightly low wide candid shot.",
     "promptTokens": [
-      "standing",
-      "shop awning",
-      "sheltering from rain",
+      "1girl",
+      "solo",
+      "sitting",
+      "wooden bench",
+      "looking out",
+      "side view",
+      "wolf ears",
+      "curved horn",
+      "canvas awning",
+      "boutique storefront",
+      "closed umbrella",
+      "umbrella rack",
+      "kraft paper bag",
+      "wet leaves",
+      "cobblestone",
+      "rain puddles",
+      "fogged glass",
+      "display window",
+      "rain-slicked street",
+      "cyan streetlamps",
       "heavy rain",
-      "looking at viewer",
-      "gentle smile",
-      "wet street reflections",
-      "raindrops",
-      "warm shop window light",
-      "overcast light",
+      "falling rain",
+      "downpour",
+      "warm amber glow",
+      "cool slate shadows",
+      "dripping eaves",
+      "slightly low angle",
       "three-quarter view",
-      "eye level"
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "metal umbrella rack and damp kraft paper bag",
+        "bbox": [
+          0.64,
+          0.08,
+          0.92,
+          0.28
+        ]
+      },
+      {
+        "caption": "warm glowing fogged glass display window",
+        "bbox": [
+          0.1,
+          0.02,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "cascading rain curtain dripping from dark canvas awning",
+        "bbox": [
+          0.02,
+          0.66,
+          0.72,
+          0.98
+        ]
+      }
+    ]
   }
 }

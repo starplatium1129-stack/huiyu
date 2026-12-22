@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "pozyomka_arknights_tea_and_draft",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2935,
   "createdAt": "2026-11-04T04:26:05.975831300+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "pozyomka_arknights_tea_and_draft",
     "characterId": "pozyomka_arknights",
     "outfitId": "draft_cardigan",
     "title": "鸿雪 · 改稿间歇",
     "category": "亲密时刻",
-    "description": "她将笔搁在稿纸上，托腮看你，笑说下一页可以晚点再写，今晚先听你说。",
-    "location": "书房茶桌",
-    "action": "放下笔托腮，望向镜头",
+    "description": "深夜书房暖灯微黄，桌面散落着修改过的草稿与未凉的红茶。她坐在茶桌前放下钢笔单手托腮，侧目安静望向暖光里的稿纸。",
+    "location": "夜间点着暖灯的木质书房茶桌",
+    "action": "坐在书房茶桌前放下钢笔单手托腮，侧目望向散落草稿与暖灯",
     "timeOfDay": "夜晚",
-    "lighting": "一盏台灯",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "低照度暖黄台灯与窗外幽蓝夜色的柔和过渡",
+    "camera": "斜侧桌面低机位广角，前景稿纸轻虚",
+    "mood": "沉思舒缓、余韵悠长",
     "sceneTags": [
       "sitting",
       "chin on hand",
@@ -29,32 +29,81 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "Pausing during a long writing session at a cozy cafe corner table, Pozyomka rests her chin on her palm, gazing warmly toward the viewer with a gentle, appreciative smile beside her scattered draft manuscripts. Steaming berry tea in a glass cup, a fountain pen resting on an ink-blotter, and soft afternoon cafe light create a tender, creative atmosphere.",
-    "animaCaption": "Setting her fountain pen across the draft pages on the study tea table, she props her chin in her palm and smiles softly toward the viewer. Warm lamplight glints off a steaming teacup beside the scattered sheets.",
+    "promptProse": "She rests her cheek thoughtfully against one palm at a warm wooden study table, setting down a black fountain pen beside crossed-out draft sheets while looking sideways toward a glowing amber desk lamp. A clear glass teapot nearly half-full of amber tea sits on a woven coaster beside a tiny porcelain cup near the table corner. Erased pencil shavings, sticky index tabs, a half-open pocket dictionary, and a cooled silver teaspoon clutter the space between loose pages. On the left, rain-misted windowpanes reveal faint blue streetlight halos, while on the right towering wooden shelves and stacked folio boxes disappear into velvety shadow. Warm golden desk light wraps along crinkled paper edges against deep twilight blues as faint dust motes turn slowly in the beam, photographed from a low oblique candid wide angle.",
+    "animaCaption": "She sits at a wooden study table resting her chin on one hand after setting down a dark fountain pen, gazing sideways toward scattered draft pages and a warm lamp. A glass teapot of amber tea and a small ceramic cup rest nearby on woven coasters. Curled pencil shavings, tiny paper tabs, and a worn reference notebook clutter the margins of the desk. To the left, a dark window catches faint evening street reflections, while full bookshelves recede into shadowed stillness on the right. Golden lamp light contrasts softly with cool night blue as faint tea vapor lingers, captured in a low oblique wide frame.",
     "promptTokens": [
-      "sitting",
-      "head rest",
-      "chin on hand",
-      "fountain pen",
-      "manuscript",
-      "teacup",
-      "steam",
-      "looking at viewer",
-      "gentle smile",
-      "study",
-      "indoors",
-      "night",
-      "lamplight",
-      "upper body",
-      "three-quarter view"
+      "sitting at wooden table",
+      "chin resting on palm",
+      "looking to the side",
+      "thoughtful gaze",
+      "off-camera gaze",
+      "black fountain pen",
+      "crossed-out draft paper",
+      "amber desk lamp",
+      "glass teapot",
+      "amber tea",
+      "woven coaster",
+      "small porcelain cup",
+      "silver teaspoon",
+      "sticky index tabs",
+      "pocket dictionary",
+      "pencil shavings",
+      "wooden bookshelves",
+      "rainy night window",
+      "blue streetlight reflection",
+      "cozy study",
+      "low-key warm lighting",
+      "cool night shadows",
+      "paper texture",
+      "calm atmosphere",
+      "low oblique angle",
+      "candid wide shot",
+      "foreground blur",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.13,
+      0.3,
+      0.87,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear glass teapot filled with amber tea sitting on a woven coaster",
+        "bbox": [
+          0.58,
+          0.66,
+          0.86,
+          0.88
+        ]
+      },
+      {
+        "caption": "scattered cream draft pages with fountain pen and crossed-out ink notes",
+        "bbox": [
+          0.64,
+          0.24,
+          0.9,
+          0.62
+        ]
+      },
+      {
+        "caption": "warm amber desk lamp glowing near rain-speckled night windowpane",
+        "bbox": [
+          0.14,
+          0.05,
+          0.56,
+          0.26
+        ]
+      }
+    ]
   }
 }

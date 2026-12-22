@@ -1,47 +1,94 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_balcony_sunset_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2090,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-11-22T03:45:09.309283800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ushio_noa_balcony_sunset_whisper",
     "characterId": "ushio_noa",
     "outfitId": "millennium_seminar_suit",
     "title": "生盐诺亚 · 黄昏天台的微风侧颜",
     "category": "都市风景",
-    "description": "千年主楼高层天台花园，落日余晖将远方摩天大楼群染成一片壮丽的金红。诺亚迎风伫立在观景栏杆前，白大衣下摆在风中猎猎作响，极长的银白发丝曼妙飞舞。她回首望向老师，落日余晖勾勒出无可挑剔的侧颜轮廓，眼神从容而摄人心魄。",
-    "recommendedSize": "1216x832",
-    "location": "high-rise skyscraper rooftop garden",
-    "action": "她回首望向老师，落日余晖勾勒出无可挑剔的侧颜轮廓，眼神从容而摄人心魄",
+    "description": "落日余晖铺满高层摩天大楼的空中花园，她斜倚在石砌露台护栏旁，微风拂动发丝，侧首望向远方被霞光染透的城市轮廓。",
+    "recommendedSize": "1536x960",
+    "location": "高层摩天大楼黄昏屋顶花园",
+    "action": "斜倚露台石栏微侧身回望远方天际，落日勾勒柔和侧颜",
     "timeOfDay": "sunset",
-    "lighting": "brilliant golden hour rim light and warm dusk twilight",
-    "camera": "three quarter view, medium shot",
-    "mood": "诗意宁静",
-    "promptProse": "Standing along the glass-and-steel observation railing of a high-rise Millennium rooftop garden in her tailored white trench coat and seminar uniform, Noa rests one gloved hand on the bar as the evening wind sweeps her long silver-white hair across the sky. She turns back smoothly toward the viewer with a composed, captivating smile while the wide metropolis stretches out below in crimson and gold. Brilliant golden-hour backlight rims her coat hem, flowing hair, and profile against the glowing twilight skyline.",
+    "lighting": "低垂的落日将高楼与云层染成瑰丽金橙，发梢与肩线泛着通透暖光",
+    "camera": "略微抬高的四分之三角度广角构图，舒展露台花园与夕阳远景",
+    "mood": "从容、温柔、摄人心魄的暮色",
+    "promptProse": "She leans gracefully against the broad stone railing of a high-rise rooftop garden, looking away to the side as warm sunset wind lifts loose strands of hair past her serene profile. Terracotta planter boxes brim with blooming lavender beside a pair of iron garden chairs and a slim metal notebook resting flat. Fallen blossoms, tiny terracotta chips, and a chilled glass cup dot the paved stone parapet. Lush sculpted shrubs frame the left terrace edge while glittering skyscrapers and molten amber clouds expand toward the right horizon. Golden sunset rim lighting cuts cleanly across cooling indigo shadows in a slightly elevated three-quarter candid wide shot with lush depth of field.",
     "promptTokens": [
-      "standing",
-      "looking back",
-      "hand on railing",
-      "wind",
-      "floating hair",
-      "serene smile",
-      "rooftop",
-      "railing",
-      "cityscape",
+      "1girl",
+      "leaning on railing",
+      "looking to the side",
+      "rooftop garden",
+      "stone railing",
+      "lavender planters",
+      "iron chairs",
+      "slim notebook",
+      "glass cup",
+      "fallen blossoms",
+      "stone parapet",
+      "sculpted shrubs",
+      "city skyline",
       "skyscrapers",
-      "sunset",
-      "golden hour",
-      "rim light",
-      "three quarter view",
-      "medium shot"
+      "amber clouds",
+      "golden sunset",
+      "warm rim light",
+      "indigo shadows",
+      "gentle breeze",
+      "serene profile",
+      "urban dusk",
+      "romantic atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Standing at the high-rise rooftop railing in her white trench coat, Noa turns back with a calm smile as the evening breeze lifts her long hair across the skyline. Radiant golden-hour rim light outlines her profile above the glowing city.",
+    "animaCaption": "She leans against a stone railing in a high-rise rooftop garden, looking aside as sunset wind lifts strands of hair. Planter boxes with lavender, iron chairs, and a slim notebook line the terrace. Fallen blossoms and a chilled glass cup dot the stone. Sculpted shrubs frame the left edge, while skyscrapers and amber clouds stretch right. Golden sunset rim light contrasts warmly with cooling indigo terrace shadows in a slightly elevated three-quarter candid wide shot with depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "terracotta planter boxes brimming with blooming lavender shrubs",
+        "bbox": [
+          0.46,
+          0.04,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "slim metal notebook and chilled glass cup resting on the ledge",
+        "bbox": [
+          0.58,
+          0.62,
+          0.8,
+          0.84
+        ]
+      },
+      {
+        "caption": "glittering skyscrapers silhouetted against molten amber clouds",
+        "bbox": [
+          0.1,
+          0.7,
+          0.64,
+          0.97
+        ]
+      }
+    ]
   }
 }

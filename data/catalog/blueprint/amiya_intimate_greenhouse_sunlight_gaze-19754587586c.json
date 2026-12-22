@@ -1,46 +1,96 @@
 {
   "kind": "blueprint",
   "id": "amiya_intimate_greenhouse_sunlight_gaze",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2017,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "characterId": "amiya",
     "outfitId": "greenhouse_work",
     "id": "amiya_intimate_greenhouse_sunlight_gaze",
-    "title": "阿米娅 · 舰上温室的指尖拭泪",
+    "title": "阿米娅 · 舰上温室的午后轻触",
     "category": "私密温存",
-    "description": "罗德岛绿意盎然的生态温室内，人造日光如细碎金箔洒满泥土与绿叶。阿米娅刚修剪完花枝，由于想起过去的牺牲者，眼底泛起无声的泪光。当博士伸出拇指轻柔拭去她眼角的泪珠时，阿米娅将脸颊依偎进掌心，展现出只属于两人的脆弱与依靠。",
-    "recommendedSize": "832x1216",
-    "location": "lush greenhouse garden inside landship",
-    "action": "刚修剪完花枝，由于想起过去的牺牲者",
+    "description": "阳光温暖的舰上温室花圃旁，她刚修剪完花枝，坐在温热的石砌花坛沿上低头轻抚沾着露珠的白花瓣。",
+    "recommendedSize": "1536x960",
+    "location": "阳光丰沛的舰上繁茂温室花园",
+    "action": "刚修剪完花枝，坐在花圃石沿低头轻抚白花瓣",
     "timeOfDay": "day",
-    "lighting": "warm golden sunlight streaming through glass dome",
-    "camera": "close-up",
-    "mood": "温存与治愈",
-    "promptProse": "Surrounded by lush green foliage inside the Rhodes Island greenhouse, Amiya leans her soft cheek into the Doctor's caring palm as a tear is gently wiped away. Golden sunlight filters through the glass ceiling, illuminating her soulful brown eyes.",
+    "lighting": "柔暖日光从上方玻璃格栅洒下，形成细腻斑驳的花叶光影",
+    "camera": "略高角度四分之三近宽景，温柔浅景深",
+    "mood": "宁静、珍重、柔光",
+    "promptProse": "She sits on a warm limestone planter ledge cradling a trimmed blossom, looking down gently as her fingertips brush a dew-speckled white petal. Steel pruning shears, a wicker harvest basket, and bundled green clippings rest neatly beside her along the wide stone rim. Scattered soil crumbs, a slightly damp linen cloth, and two snipped leaf stems clutter the mossy flagstone path near her feet. Layered flowerbeds packed with pale hydrangeas fill the right background, while translucent greenhouse glass and structural steel arches rise on the left. Warm golden zenith light contrasts against cool leafy shadows as floating dust and pollen glow softly in a slightly elevated candid wide shot.",
     "promptTokens": [
-      "rabbit ears",
-      "greenhouse",
-      "potted plants",
-      "foliage",
-      "leaning into hand",
-      "wiping tears",
-      "tears",
-      "vulnerable",
-      "looking at viewer",
-      "sunlight",
-      "sunbeam",
-      "warm lighting",
-      "day",
-      "close-up",
-      "three-quarter view"
+      "sitting on stone ledge",
+      "touching flower petal",
+      "looking down",
+      "off-camera gaze",
+      "landship greenhouse",
+      "limestone planter",
+      "trimmed white bloom",
+      "steel pruning shears",
+      "wicker harvest basket",
+      "green clippings",
+      "soil crumbs",
+      "damp linen cloth",
+      "mossy flagstones",
+      "pale hydrangeas",
+      "translucent glass",
+      "steel arches",
+      "morning dew",
+      "warm zenith sunlight",
+      "cool leafy shadows",
+      "floating pollen",
+      "gentle stillness",
+      "botanical care",
+      "intimate warmth",
+      "soft foliage",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "pastel highlights",
+      "lush garden"
     ],
     "negativeTokens": [],
-    "animaCaption": "Amidst lush greenhouse foliage, she presses her cheek into a gentle thumb wiping away a quiet tear from her eye. Golden sunlight pours through the glass dome onto her tender, trusting gaze.",
+    "animaCaption": "She sits on a limestone planter ledge holding a freshly cut bloom, looking downward as her fingers gently touch a white petal. Pruning shears, a wicker basket, and cut stems sit together along the wide stone border. Fine soil flecks, a damp linen cloth, and loose green clippings rest near her feet on the stone path. Pale hydrangeas fill the lush right background, while steel arches and glowing greenhouse glass rise on the left. Soft golden sunlight balances cool shaded foliage as delicate pollen drifts upward in a slightly elevated candid wide shot.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.9,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "steel pruning shears and wicker basket on limestone rim",
+        "bbox": [
+          0.58,
+          0.04,
+          0.92,
+          0.29
+        ]
+      },
+      {
+        "caption": "lush clusters of pale hydrangeas filling right flowerbed",
+        "bbox": [
+          0.22,
+          0.7,
+          0.86,
+          0.97
+        ]
+      },
+      {
+        "caption": "translucent greenhouse glass panels arching on upper left",
+        "bbox": [
+          0.04,
+          0.02,
+          0.42,
+          0.26
+        ]
+      }
+    ]
   }
 }

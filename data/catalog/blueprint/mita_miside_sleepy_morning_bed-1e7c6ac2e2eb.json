@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "mita_miside_sleepy_morning_bed",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19136,
   "createdAt": "2026-12-20T05:36:44.128094600+00:00",
-  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "mita_miside_sleepy_morning_bed",
     "characterId": "mita_miside",
-    "title": "米塔 · 清晨阳光被窝里的迷糊撒娇",
+    "title": "米塔 · 清晨阳光被窝里的迷糊苏醒",
     "category": "私密时光",
-    "action": "陷在柔软凌乱的晨光被窝里揉着睡眼，宽大睡衣领口微滑露出香肩，轻扯被角朝你软糯撒娇",
+    "action": "陷在柔软凌乱的晨光被窝里轻揉睡眼，懒洋洋地望向窗边晨光",
     "location": "晨光轻透薄纱窗帘的私密卧室大床",
     "timeOfDay": "清晨",
-    "lighting": "清透温柔的清晨金色阳光漫过白色棉质床单，在微乱深蓝长发与白皙肩颈间洒下柔润高光",
-    "camera": "medium close-up, high angle bedside perspective, airy morning depth of field",
-    "mood": "慵懒软糯、毫无防备的贴身依恋与微撩晨间氛围",
+    "lighting": "清透温暖的清晨阳光穿过薄纱窗帘，柔和勾勒出凌乱枕被的蓬松质感与阴影层次",
+    "camera": "slightly elevated three-quarter wide shot, soft airy depth of field",
+    "mood": "慵懒、软糯、充满刚刚苏醒的安心与温柔",
     "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "soft_daily_illustration",
     "animaStyleHint": "soft_daily_illustration",
-    "description": "清晨第一缕阳光穿过白纱窗帘，把松软的白色棉被晒得暖洋洋的。披散着微乱深蓝长发的米塔半坐起身，宽大的浅蓝条纹睡衣领口不经意滑落一侧圆润肩头，露出纤细锁骨与修长白皙的大腿。她睡眼惺忪地轻轻揉着眼角，带着刚醒来时微哑软糯的嗓音拉住你的衣袖——「唔……外面还早嘛，再陪我多赖五分钟，好不好？」",
+    "description": "晨光轻透薄纱窗帘的私密卧室大床上，她陷在柔软凌乱的晨光被窝里轻揉睡眼，懒洋洋地望向窗边暖白曦光。",
     "outfitId": "sleepy_oversized_pajamas",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -36,20 +36,35 @@
       "r15"
     ],
     "promptTokens": [
-      "sunlit cozy bedroom",
-      "rumpled white bed sheets",
-      "soft pillows",
-      "sitting on bed",
-      "rubbing eye sleepily",
-      "collar slipped off shoulder",
-      "half-closed sleepy eyes",
-      "soft dreamy blush",
-      "looking at viewer",
-      "warm morning sunbeams",
-      "sheer window curtains",
-      "medium close-up",
-      "slight high angle",
-      "airy shallow depth of field"
+      "reclining in bed",
+      "rubbing eye",
+      "sleepy expression",
+      "looking toward window",
+      "off-camera gaze",
+      "wide sunlit bed",
+      "crumpled ivory pillows",
+      "soft quilted blanket",
+      "plush throw cushion",
+      "wooden bedside table",
+      "digital alarm clock",
+      "water tumbler",
+      "charging cable",
+      "paperback novel",
+      "sheer white curtains",
+      "wooden cabinet",
+      "framed wall print",
+      "plaster bedroom wall",
+      "morning sunlight",
+      "soft cream shadows",
+      "floating dust motes",
+      "airy highlights",
+      "cozy bedroom",
+      "warm wood tones",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "knife",
@@ -58,10 +73,45 @@
       "twintails",
       "hairband"
     ],
-    "promptProse": "Captured from a gentle bedside high angle inside a sunlit bedroom in the early morning, Mita sits amid rumpled white sheets and plush pillows with her oversized striped pajama shirt slipping off one bare shoulder, rubbing one sleepy eye as she gazes up at the viewer with a soft, lingering blush.",
-    "animaCaption": "From a gentle bedside high angle on sunlit rumpled white sheets, she sits rubbing one eye sleepily with her oversized pajama shirt slipping off one shoulder and gives the viewer a dreamy, flushed morning gaze.",
+    "promptProse": "She reclines sleepily among crumpled ivory pillows on a wide sunlit bed, lifting one hand to rub her eye lazily while glancing sideways toward the bright morning window. A soft quilted blanket drapes loosely across the mattress beside a plush throw cushion and a wooden bedside table holding a glowing alarm clock. A charging phone cord trails off the edge near a half-empty water tumbler and a dog-eared paperback novel resting face-down. Sheer white curtains brighten the left wall, a warm oak cabinet and framed print fill the right side, and pale plaster walls fade softly into the calm bedroom background. Crisp morning sunbeams wash over soft cream shadows while dust drifts lazily across a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She reclines half-awake amid crumpled white pillows on a wide mattress, rubbing one eye while glancing toward bright morning light at the window. A soft quilted blanket spills across the bed beside a plush cushion and a bedside table with an alarm clock. A charging cable, a half-full water glass, and an open paperback novel bring natural everyday clutter to the nightstand. Sheer white curtains glow brightly on the left, a wooden cabinet anchors the right, and calm plaster walls shape the background. Warm morning sunlight softens cool pale shadows while floating dust drifts in a slightly elevated three-quarter wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.22,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden bedside table holding an alarm clock and water glass",
+        "bbox": [
+          0.42,
+          0.72,
+          0.84,
+          0.96
+        ]
+      },
+      {
+        "caption": "sheer white curtains glowing with morning sunlight",
+        "bbox": [
+          0.06,
+          0.02,
+          0.7,
+          0.22
+        ]
+      },
+      {
+        "caption": "crumpled quilted blanket spilled across the mattress edge",
+        "bbox": [
+          0.68,
+          0.08,
+          0.96,
+          0.42
+        ]
+      }
+    ]
   }
 }

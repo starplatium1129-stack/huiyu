@@ -1,51 +1,96 @@
 {
   "kind": "blueprint",
   "id": "modernia_cabana_sunset_embrace",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2134,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "modernia_cabana_sunset_embrace",
     "characterId": "modernia",
     "outfitId": "summer_halter_bikini",
-    "title": "神罚 · 海边木屋的落日余晖",
+    "title": "海边木屋的落日藤椅",
     "category": "私密温存",
-    "description": "夕阳沉入海平面的暮光时分，海风轻拂私密木屋的白色纱幔。神罚身着深蓝色的挂脖比基尼，下身围着半透轻纱。她侧坐在藤椅上，双手交叠轻搭膝头，落日金红色的余晖在她湿润白皙的雪肌上流淌出耀眼的光泽，眼波流转间尽显迷人的纯真与动情。",
-    "recommendedSize": "832x1216",
-    "location": "private wooden beach cabana at golden sunset",
-    "action": "身着深蓝色的挂脖比基尼，下身围着半透轻纱，侧坐在藤椅上，双手交叠轻搭膝头",
+    "description": "金黄落日将私人海边木屋染得温柔滚烫，她侧坐在编织藤椅上，双手轻叠膝头，安静望着远处泛着金波的海平面。",
+    "recommendedSize": "1536x960",
+    "location": "金色落日余晖洒满的私人海边木屋",
+    "action": "安静侧坐在海边木屋的编织藤椅内，双手轻叠，视线望向渐渐沉入海面的金色落日",
     "timeOfDay": "sunset",
-    "lighting": "warm golden hour sunset rays streaming through sheer white curtains",
-    "camera": "cowboy_shot",
-    "mood": "浪漫温存",
-    "promptProse": "Inside a private beach cabana at golden sunset, Modernia sits gracefully on a wicker chair wearing a navy halter bikini and sheer wrap. Warm evening sunbeams illuminate her bare skin and silver hair as she turns with an affectionate blush.",
+    "lighting": "低角度夕阳将木屋柱廊与白纱帘镀上浓烈琥珀金光，背光角落沉淀温柔海蓝暗影",
+    "camera": "平视略斜广角构图，透过飘动白纱边角拉出木屋与广阔夕阳海滩的纵深层次",
+    "mood": "柔和、眷恋、宛如被金色晚风轻裹的海岛黄昏",
+    "promptProse": "She sits sideways in a woven rattan lounge chair beneath the open wooden cabana, folding her hands gently while gazing out toward the golden sunset melting into the ocean. A low driftwood side table occupies the midground holding two chilled glass drinks with lime slices, a woven straw tray, and a pair of small seashells. Fine white sand dusts the wooden deck planks near her feet alongside a folded linen cloth draped loosely across the empty chair rail. To the left sheer white canopy curtains flutter gently against warm coral sky horizons, on the right weathered cedar pillars frame tropical palm fronds, and rolling sunlit waves stretch across the distant background. Rich amber sunset light contrasts smoothly with soft cobalt shade beneath the roof as ocean breezes lift the drapes, captured in a candid three-quarter wide shot with warm depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short hair",
-      "bikini",
-      "halter bikini",
-      "sarong",
-      "bare shoulders",
-      "collarbone",
-      "sitting",
-      "wicker chair",
-      "cabana",
-      "curtains",
-      "sunset",
-      "golden hour",
-      "sunbeam",
-      "blush",
-      "looking at viewer",
-      "cowboy shot"
+      "sitting sideways",
+      "looking out horizon",
+      "off-camera gaze",
+      "woven rattan chair",
+      "beach cabana",
+      "golden sunset",
+      "ocean waves",
+      "driftwood table",
+      "chilled glass drinks",
+      "lime slices",
+      "straw tray",
+      "seashells",
+      "fine sand",
+      "wooden deck",
+      "near her feet",
+      "folded linen cloth",
+      "sheer white curtains",
+      "cedar pillars",
+      "palm fronds",
+      "amber sunset glow",
+      "cobalt shade",
+      "fluttering fabric motion",
+      "tropical coast",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "warm cinematic mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Modernia in a navy bikini bathed in golden sunset light inside a beach cabana.",
+    "animaCaption": "She sits sideways in a rattan chair under a wooden cabana, hands folded while gazing out toward the ocean sunset. A driftwood table holds two chilled glasses with lime slices, a straw tray, and small seashells nearby. Fine sand dusts the planks near her feet beside a folded linen cloth over a rail. Sheer curtains frame the horizon on the left, palm fronds sit on the right, and golden waves fill the background. Warm amber sunset light offsets blue roof shadows as breezes move the drapes, framed in a candid wide angle.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a low driftwood table holding two chilled drinks and small seashells",
+        "bbox": [
+          0.58,
+          0.68,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "fluttering sheer white curtains framing a golden sunset over the sea",
+        "bbox": [
+          0.06,
+          0.04,
+          0.62,
+          0.3
+        ]
+      },
+      {
+        "caption": "tropical palm fronds swaying beside weathered cedar cabana pillars",
+        "bbox": [
+          0.08,
+          0.72,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "swire_arknights_city_balcony",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3113,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "swire_arknights_city_balcony",
     "characterId": "swire_arknights",
     "outfitId": "balcony_gold",
-    "title": "诗怀雅 · 露台上的邀请",
+    "title": "诗怀雅 · 露台上的香槟夜景",
     "category": "亲密时刻",
-    "description": "她举杯与你相碰，随后倾身笑问：“位置、夜景，还有陪你的人，哪一样最让你满意？”",
-    "location": "餐厅露台",
-    "action": "举杯倾身，带笑看向镜头",
+    "description": "龙门高空餐厅露台俯瞰着璀璨霓虹与车流光轨，晚风带着微凉气息。她轻倚在玻璃护栏旁手举细长香槟杯，侧颜静望灯火通明的都市天际线。",
+    "location": "elevated luxury rooftop restaurant terrace overlooking neon skyline",
+    "action": "轻倚高空餐厅玻璃护栏手举香槟杯，侧颜俯瞰龙门霓虹夜景",
     "timeOfDay": "夜晚",
-    "lighting": "城市夜景与暖灯",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "cool cyan and magenta city neon reflections balanced with warm amber terrace lamps",
+    "camera": "slightly elevated side three-quarter wide shot, cinematic depth of field, rich bokeh",
+    "mood": "glamorous, confident, breezy",
     "sceneTags": [
       "holding glass",
       "leaning forward",
@@ -28,32 +28,80 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "Leaning against the tempered glass railing of a high-rise penthouse terrace, Swire raises a crystal champagne flute toward the viewer with a knowing, confident smile. Behind her, Lungmen's neon-drenched skyscrapers and harbor lights glow against the midnight sky.",
-    "animaCaption": "Against the high-rise terrace railing in her champagne gown, she lifts a champagne flute toward you with a confident, teasing grin. Warm terrace light frames the glittering night skyline behind her.",
+    "promptProse": "She leans comfortably sideways against a sleek glass balcony railing, loosely holding a stemmed champagne flute while gazing down and outward toward the glowing neon metropolis below. A small round slate cocktail table holding a chilled silver ice bucket, a second untouched glass, and a crystal ashtray stands just behind her elbow. Realistic terrace details include condensation beads running down the ice bucket, a folded embossed cocktail napkin, faint city reflections on tempered glass, and potted ornamental palms. Warm glowing brass sconces and dark teak terrace decking anchor the left edge, while towering skyscrapers with glowing holographic signs dominate the right background. Amber rooftop warmth contrasts vividly with electric cyan night haze as champagne bubbles shimmer in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She leans casually against a glass balcony railing holding a champagne flute, looking sideways out over a dazzling neon skyline. A slate table behind her holds a silver ice bucket, a spare glass, and a crystal ashtray. Water droplets on the chilled bucket, a folded napkin, and potted palms enrich the terrace setting. Warm brass sconces and teak decking border the left, while soaring illuminated skyscrapers fill the right background. Warm terrace lamps clash elegantly with cyan and magenta city reflections in an elevated wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "leaning on railing",
-      "balcony",
+      "leaning on glass railing",
       "holding champagne flute",
-      "toast",
-      "looking at viewer",
-      "confident smirk",
-      "night",
-      "city skyline",
-      "city lights",
-      "warm lighting",
-      "harbor reflection",
-      "upper body",
-      "eye level"
+      "looking sideways",
+      "off-camera gaze",
+      "rooftop terrace",
+      "neon city skyline",
+      "holographic billboards",
+      "slate cocktail table",
+      "silver ice bucket",
+      "crystal ashtray",
+      "condensation droplets",
+      "cocktail napkin",
+      "potted palm plants",
+      "dark teak decking",
+      "brass wall sconces",
+      "tempered glass reflections",
+      "rising champagne bubbles",
+      "electric cyan light",
+      "magenta neon glow",
+      "warm amber lamps",
+      "skyscraper towers",
+      "night urban haze",
+      "cinematic bokeh",
+      "slightly elevated angle",
+      "side three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "sophisticated night mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.25,
+      0.9,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "slate cocktail table with chilled silver ice bucket",
+        "bbox": [
+          0.58,
+          0.04,
+          0.95,
+          0.26
+        ]
+      },
+      {
+        "caption": "potted ornamental palm near warm brass wall sconce",
+        "bbox": [
+          0.18,
+          0,
+          0.78,
+          0.18
+        ]
+      },
+      {
+        "caption": "illuminated neon skyscrapers across night skyline",
+        "bbox": [
+          0.04,
+          0.58,
+          0.78,
+          0.99
+        ]
+      }
+    ]
   }
 }

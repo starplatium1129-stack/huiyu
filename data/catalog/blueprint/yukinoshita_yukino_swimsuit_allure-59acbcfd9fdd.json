@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3216,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "yukinoshita_yukino_swimsuit_allure",
     "characterId": "yukinoshita_yukino",
-    "title": "雪之下雪乃 · 遮阳棚下的高洁阅读",
+    "title": "雪之下雪乃 · 纯白遮阳天幕下的海边阅读",
     "category": "夏日海滩",
-    "action": "端坐在折叠帆布椅上，双腿笔直并拢斜放，膝头摊开一本精装文库本，单手轻压被海风撩动的乌黑长发，清冷的蓝眸越过书页边缘平静地看过来，耳尖微不可察地浮现一丝极淡的羞意",
-    "location": "远离喧闹浴场偏僻角落的纯白遮阳天幕下",
+    "action": "端坐在简洁的折叠帆布椅上，双手轻压被海风微拂的精装文库本页面，微微低头专注于书中文字",
+    "location": "远离喧闹海岸偏僻角落的纯白遮阳天幕下",
     "timeOfDay": "上午",
-    "lighting": "纯白遮阳天幕过滤出的柔和冷白散射光",
-    "camera": "构图严谨的半身中景，极简线条与书本彰显端庄冰山美人气质",
-    "mood": "冰清玉洁、孤高自律、内敛含羞的高岭之花",
+    "lighting": "柔和明亮的上午海天反射光均匀笼罩阴影区域，与外侧耀眼沙面形成明暗对比",
+    "camera": "微俯拍斜侧面广角构图，突出纯白天幕、碧海与静谧阅读氛围",
+    "mood": "清朗、高雅、远离喧嚣的夏日惬意",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "远离喧嚣的白色遮阳天幕下。雪之下雪乃身着侍奉部雪境深海纯白镶边高领连身泳装，端正地坐在帆布躺椅上阅读文库本。海风轻拂乌黑发丝，她单手轻按鬓角，清冷澄澈的眼眸越过书页平静注视着你。虽然神情依旧严谨自律，但微微泛红的耳尖却泄露了高岭之花心中的微澜。",
+    "description": "上午清朗的海边角落宁静无扰，纯白遮阳天幕在细沙上投下清凉大片阴影，远处海浪泛着耀眼而温柔的碎光。",
     "outfitId": "navy_piped_one_piece",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,30 +37,78 @@
       "aloof_beauty"
     ],
     "promptTokens": [
-      "sitting",
-      "one-piece swimsuit",
-      "blue swimsuit",
-      "high-neck",
-      "beach chair",
-      "canopy",
-      "holding book",
-      "hand in hair",
-      "slight blush",
-      "looking at viewer",
-      "morning",
-      "sunlight",
-      "soft lighting",
-      "medium shot",
-      "three-quarter view"
+      "sitting in folding chair",
+      "reading paperback",
+      "looking down",
+      "off-camera gaze",
+      "white folding canvas chair",
+      "shade canopy",
+      "open paperback book",
+      "bamboo stool",
+      "sparkling water bottle",
+      "clear glass cup",
+      "woven tray",
+      "bookmark",
+      "fine sand grains",
+      "folded linen cloth",
+      "pale seashells",
+      "coastal dunes",
+      "sapphire ocean",
+      "summer clouds",
+      "morning sunlight",
+      "cool diffused shade",
+      "rippling canopy",
+      "sea breeze",
+      "quiet beach corner",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "clean natural colors",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Yukino Yukinoshita sitting with impeccable aristocratic posture beneath a pristine white canvas canopy at a quiet corner of the coastline. She wears a minimalist, dignified deep navy-blue high-neck one-piece swimsuit defined by sharp white piping and hydrodynamic contours. Lightly holding a paperback book across her knees while taming a windblown black lock, she gazes coolly over the page with subtle, guarded tenderness. Gentle diffused sunlight filtering through the white beach parasol casts a pristine, soft luminescence over her aristocratic silhouette and cool composure.",
-    "animaCaption": "Poised on a beach lounger under a white canopy in a navy white-piped high-neck swimsuit, she rests a book on her knees and tucks back a stray lock. Soft morning light touches her cool gaze and faintly flushed ears.",
+    "promptProse": "She sits upright in a minimalist white folding canvas chair tucked deep beneath a billowing shade canopy, pressing one hand gently across an open paperback book while looking down at the sunlit pages. On a bamboo stool sit a sparkling water bottle, a clear glass cup, and a woven tray with bookmarks. Fine sand grains clinging to the stool legs, a neatly folded linen cloth draped across a spare corner crate, and pale seashells near the edge add coastal detail. Left curves the sunlit shoreline toward grassy dunes, right stretches the sapphire ocean, and summer clouds drift across the background sky. Crisp diffused shade contrasts with brilliant sunlit sand as the white canopy corners ripple gently in the sea breeze, framed from a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits neatly in a white folding chair under a beach canopy, steadying an open paperback book while looking down at the text. A bamboo side stool holds a chilled water bottle, a clear glass cup, and a woven tray with bookmarks. Wind-blown sand grains, a folded linen cloth on a crate, and small seashells rest around the chair. Empty sandy dunes curve left, gentle blue ocean stretches right, and wispy clouds float across the background sky. Cool canopy shade meets dazzling sunlit sand as white canvas corners ripple in a slightly elevated wide shot.",
     "nsfwTokens": [
       "highleg swimsuit",
       "bare legs",
       "bare shoulders"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.15,
+      0.28,
+      0.88,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "bamboo stool with chilled water bottle and glass",
+        "bbox": [
+          0.54,
+          0.66,
+          0.86,
+          0.88
+        ]
+      },
+      {
+        "caption": "billowing white shade canopy overhead",
+        "bbox": [
+          0.02,
+          0.04,
+          0.26,
+          0.94
+        ]
+      },
+      {
+        "caption": "sparkling sapphire ocean beyond dunes",
+        "bbox": [
+          0.28,
+          0.64,
+          0.52,
+          0.98
+        ]
+      }
+    ]
   }
 }

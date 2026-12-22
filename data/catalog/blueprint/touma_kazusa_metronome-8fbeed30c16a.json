@@ -1,61 +1,94 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_metronome",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2387,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-08T12:55:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "touma_kazusa_metronome",
     "characterId": "touma_kazusa",
     "outfitId": "practice_knit",
-    "title": "冬马和纱 · 节拍器停下时",
+    "title": "冬马和纱 · 节拍器停下的清晨",
     "category": "音乐练习",
-    "description": "节拍器终于停下。和纱靠在琴边，低头查看刚写在便笺上的速度标记。",
-    "location": "practice room",
-    "action": "和纱靠在琴边，低头查看刚写在便笺上的速度标记",
+    "description": "清晨的钢琴练习室安静澄澈，她坐在琴凳上微微侧身斜倚漆黑三角钢琴边缘，低头查看便笺上刚写下的速度标记。",
+    "location": "晨光洒落的安静钢琴练习室",
+    "action": "斜倚在三角钢琴边沿低头查看手中便笺上的速度记号",
     "timeOfDay": "morning",
-    "lighting": "soft daylight",
-    "camera": "quiet three-quarter medium shot beside grand piano and stopped brass metronome in morning sunbeams",
-    "mood": "思索",
-    "promptProse": "Framed in a quiet three-quarter medium shot beside the grand piano of a sunlit morning practice room, Kazusa leans lightly against the polished piano rim after stopping the brass metronome, looking down thoughtfully at a handwritten tempo note beside open sonata scores. Diagonal morning sunbeams from tall casement windows illuminate drifting dust motes and worn floorboards.",
+    "lighting": "百叶窗筛落的一道道上午斜光切割着黑漆琴盖与空气中的微尘",
+    "camera": "略微抬高的四分之三角度广角构图，突出琴键与窗光的几何韵律，宽画幅",
+    "mood": "沉静、专注、余韵未散",
+    "promptProse": "She sits slightly angled on a tufted leather piano bench while leaning one elbow gently against the glossy rim of a grand piano, looking down at tempo marks penciled on a small notepad. A stopped wooden pyramidal metronome rests on the flat lid beside an open bound score and a dull graphite pencil. Stray eraser shavings, a crumpled sticky note, and a glass water tumbler dot the corner of the music rack. Tall shuttered windows fill the left wall with banded sunlight while acoustic wood panels and a quiet doorway recede toward the right side. Crisp morning rays gleam across gleaming black lacquer and drifting dust motes in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "music practice room",
-      "grand piano",
-      "brass metronome",
-      "open sheet music",
-      "standing",
-      "leaning against piano",
-      "holding handwritten tempo note",
+      "1girl",
+      "sitting on bench",
+      "leaning on piano",
       "looking down",
-      "quiet focused expression",
-      "scratched wooden floorboards",
-      "tall casement windows",
-      "morning",
-      "diagonal morning sunbeams",
-      "floating dust motes",
-      "medium shot",
+      "grand piano",
+      "notepad",
+      "wooden metronome",
+      "open score",
+      "graphite pencil",
+      "eraser shavings",
+      "sticky note",
+      "water tumbler",
+      "piano keys",
+      "music rack",
+      "practice room",
+      "shuttered window",
+      "banded sunlight",
+      "acoustic panels",
+      "black lacquer",
+      "dust motes",
+      "morning light",
+      "serene focus",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "In a quiet three-quarter medium shot beside a grand piano in a sunlit practice room, she leans by the stopped brass metronome reading a handwritten tempo note in diagonal morning sunbeams.",
+    "animaCaption": "She sits angled on a piano bench leaning one elbow on a grand piano rim, looking down at tempo notes on a small pad. A stopped wooden metronome, an open score, and a pencil rest on the lid. Eraser shavings, a crumpled note, and a water glass dot the rack. Shuttered windows band the left wall, while wood panels recede right. Morning rays gleam on black lacquer and dust in a slightly elevated three-quarter candid wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "sceneTags": [
-      "practice_room",
-      "grand_piano",
-      "metronome",
-      "sheet_music",
-      "standing",
-      "leaning",
-      "reading_note",
-      "morning_sunbeams",
-      "dust_motes",
-      "medium_shot"
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a stopped wooden pyramidal metronome beside an open score on glossy wood",
+        "bbox": [
+          0.34,
+          0.58,
+          0.56,
+          0.78
+        ]
+      },
+      {
+        "caption": "tall shuttered windows casting bright morning stripes across the wall",
+        "bbox": [
+          0.08,
+          0.02,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "a glass water tumbler and graphite pencil on the piano rack",
+        "bbox": [
+          0.54,
+          0.66,
+          0.76,
+          0.88
+        ]
+      }
     ]
   }
 }

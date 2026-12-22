@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "shiina_mayuri_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3481,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:46.154516500+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "shiina_mayuri_lingerie_whisper",
     "characterId": "shiina_mayuri",
-    "title": "椎名真由理 · 嘟嘟噜的怀表心愿",
+    "title": "椎名真由理 · 研究所旧沙发旁的怀表心愿",
     "category": "私密内衣",
-    "action": "坐在研究所旧沙发扶手上，双手捧着怀表放在心口，黑发波波头上的小软帽放在一旁，紫眸弯成月牙，绽放出最治愈的无邪笑容。",
-    "location": "未来道具研究所沙发旁，桌上摆着吃了一半的水多汁炸鸡块与香蕉",
+    "action": "轻坐在褪色旧沙发的扶手边，双手珍重地捧着打开的银色怀表，低垂眼眸静静凝视表盘走动",
+    "location": "未来道具研究所杂乱而温馨的旧沙发旁，桌上放着点心与香蕉",
     "timeOfDay": "夏日傍晚蝉鸣渐歇时",
-    "lighting": "夕阳的暖橙金光斜斜切过窗台，给少女周身染上一层温馨梦幻的金色余晖",
-    "camera": "front view, medium shot",
-    "mood": "世界线收束中最温柔的锚点，温暖治愈一切阴暗的天然纯善",
+    "lighting": "落日余晖斜穿过窗台百叶窗，在杂乱桌面与旧织物沙发上铺开温暖怀旧的金橙光带",
+    "camera": "略高角度的四分之三斜侧广角抓拍，利用前景电子零件盒营造熟悉而温馨的秋叶原日常",
+    "mood": "纯真、温暖、带着夕阳蝉鸣尾声的温柔怀旧感",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "未来道具研究所沙发旁，桌上摆着吃了一半的水多汁炸鸡块与香蕉。坐在研究所旧沙发扶手上，双手捧着怀表放在心口，黑发波波头上的小软帽放在一旁，紫眸弯成月牙，绽放出最治愈的无邪笑容。 她微微抬眸轻语——“嘟嘟噜~冈伦！今天也是好天气呢！看~怀表正稳稳地走着哦，今晚留下来一起吃炸鸡吧！”",
+    "description": "夏日傍晚蝉鸣渐歇的研究所内，她轻坐在旧沙发柔软的扶手边缘，双手安静捧着银色怀表放在身前，低头柔和地注视表盖上跳动的微弱夕光。",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -42,25 +42,38 @@
       "front_view"
     ],
     "promptTokens": [
-      "sitting",
-      "couch",
-      "holding",
-      "pocket watch",
-      "fried chicken",
-      "banana",
-      "happy smile",
-      "looking at viewer",
-      "table",
-      "living room",
-      "indoors",
-      "sunset",
-      "warm lighting",
-      "front view",
-      "medium shot"
+      "perching on sofa armrest",
+      "looking down at watch",
+      "off-camera gaze",
+      "cradling pocket watch",
+      "silver pocket watch",
+      "faded secondhand sofa",
+      "low wooden table",
+      "bunch of bananas",
+      "juice carton",
+      "folded paper napkin",
+      "coiled electronic cables",
+      "plastic parts bin",
+      "round tin box",
+      "soft seat cushion",
+      "metal storage shelves",
+      "old paperback manuals",
+      "dusty window blinds",
+      "sunset light stripes",
+      "warm amber glow",
+      "floating dust motes",
+      "cool interior shadows",
+      "cozy cluttered room",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "nostalgic evening mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Seated happily on the worn green sofa inside the Future Gadget Lab at summer twilight with a carton of juicy fried chicken and bananas on the low table beside her, Mayuri wears a sky-blue cotton babydoll camisole accented with white daisy appliques and soft ruffles. Cradling her silver pocket watch gently against her chest with both hands, she beams toward the viewer with a bright, carefree smile. Warm orange sunset light slants across the windowsill and fills the cozy lab with evening gold.",
-    "animaCaption": "Seated cheerfully on the worn lab sofa in her sky-blue daisy-trimmed cotton babydoll camisole, Mayuri cradles her silver pocket watch to her chest beside a carton of fried chicken and beams warmly toward the viewer. Warm sunset light slants through the window.",
+    "promptProse": "She perches gently along the padded armrest of a faded secondhand sofa, cradling an open silver pocket watch in both palms while gazing downward at the ticking hands bathed in sunset glow. On the cluttered wooden coffee table beside her sit a green plastic plate with a small bunch of bananas, a half-empty juice carton, and a neatly folded paper napkin. Clutter includes coiled cables, a round tin box, and a soft cushion near the seat. To the left, overloaded metal shelves display dusty electronics and old paperback manuals, while dusty window blinds on the right slice bright golden-orange twilight beams across the background wall. Warm amber dusk light contrasts softly with cool interior shadows as tiny dust motes float slowly in the quiet air, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She perches on the armrest of a faded sofa, cupping an open silver pocket watch in both hands while looking down at the ticking dial. A small plate of bananas, a juice carton, and a folded napkin sit on the low table. Coiled cables, a round tin box, and a soft cushion clutter the cozy corner. Metal shelves lined with manuals crowd the left side, while dusty blinds on the right cast warm sunset stripes across the background wall. Golden-orange twilight softens cool evening shadows as dust drifts gently, seen in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [
       "babydoll",
       "blue camisole",
@@ -71,6 +84,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a breezy sky-blue cotton babydoll camisole trimmed with hand-sewn white daisy appliques, a smocked bodice, and a soft flared ruffled hem.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.1,
+      0.28,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden coffee table with bananas and juice carton",
+        "bbox": [
+          0.6,
+          0.64,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "metal storage shelf packed with manuals and cables",
+        "bbox": [
+          0.06,
+          0.02,
+          0.82,
+          0.23
+        ]
+      },
+      {
+        "caption": "dusty window blinds streaming warm orange dusk rays",
+        "bbox": [
+          0.08,
+          0.72,
+          0.58,
+          0.98
+        ]
+      }
+    ]
   }
 }

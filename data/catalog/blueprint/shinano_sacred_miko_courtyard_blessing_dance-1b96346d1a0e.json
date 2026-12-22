@@ -1,50 +1,59 @@
 {
   "kind": "blueprint",
   "id": "shinano_sacred_miko_courtyard_blessing_dance",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2709,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "shinano_sacred_miko_courtyard_blessing_dance",
     "characterId": "shinano",
     "outfitId": "sacred_miko_ceremony",
-    "title": "信浓 · 神社庭院的月下巫女神乐舞",
+    "title": "信浓 · 神社庭院的月下祈福",
     "category": "重樱盛景",
-    "description": "神社神乐殿前的开阔石庭中，夜空中樱花漫天纷飞。信浓身着庄严而圣洁的重樱巫女神乐大礼服，红白锦缎与金铃相互辉映。九条巨大的雪白狐尾随着她轻盈的步法在月下翩跹如云。她双手轻持神乐铃与折扇，在旋转中回眸轻笑，圣洁的神光笼罩全身，为你献上庇佑一生的祈愿神舞。",
-    "action": "身着庄严而圣洁的重樱巫女神乐大礼服",
-    "recommendedSize": "832x1216",
-    "location": "stone shrine courtyard with ancient sacred tree under full moon and drifting cherry blossom petals",
+    "description": "满月高悬于古老神树之上，她跪坐在神社石阶前的青石板上，双手轻捧金色神乐铃，仰望随夜风纷飞的粉白夜樱。",
+    "action": "跪坐于满月古树下的神社石阶前，双手轻捧神乐铃仰望飘落夜樱",
+    "recommendedSize": "1536x960",
+    "location": "stone shrine courtyard with ancient sacred tree under full moon and drifting cherry blossoms",
     "timeOfDay": "night",
-    "lighting": "radiant full moonlight illuminating white shrine stones and pink falling sakura",
-    "camera": "full body, dramatic low-angle diagonal shot from below against the full moon",
-    "mood": "神圣纯洁",
-    "promptProse": "Framed from a majestic low-angle diagonal full-body perspective rising toward the radiant full moon, Shinano dances a ceremonial kagura blessing in the shrine courtyard, her sacred miko robes and nine cloud-like fox tails sweeping through swirling sakura petals as she raises a golden bell and fan.",
+    "lighting": "清澈满月银光穿过樱枝洒下斑驳影纹，两侧石灯笼透出温暖橘黄火光",
+    "camera": "slightly elevated three-quarter wide shot, ethereal moonlit depth",
+    "mood": "庄严、空灵、月夜樱飞",
+    "promptProse": "She kneels solemnly on weathered stone slabs before broad shrine steps, cradling a gilded kagura bell in both hands while gazing upward at drifting cherry blossoms. Two carved stone lanterns sit symmetrically along the courtyard perimeter beside a wooden offering tray holding neatly folded paper talismans. Scattered across the steps are layers of damp pink petals, a trace of mossy green between paving cracks, and a few fallen wooden prayer plaques leaning near the railing. The gnarled trunk of an ancient sacred cherry tree rises on the left, while vermilion torii beams and pale misty mountains recede into the right moonlit background. Cool silver moonlight illuminates drifting petals against warm flickering lantern glow, framed from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "fox ears",
-      "multiple tails",
-      "nine tails",
-      "miko",
-      "kimono",
-      "holding bell",
-      "holding fan",
-      "dancing",
-      "shrine",
+      "kneeling",
+      "looking up",
+      "cradling bell",
+      "kagura bell",
+      "gilded brass",
+      "shrine courtyard",
+      "stone steps",
+      "weathered slabs",
+      "stone lanterns",
+      "offering tray",
+      "paper talismans",
+      "prayer plaques",
+      "mossy cracks",
       "cherry blossoms",
-      "moonlight",
+      "drifting petals",
+      "ancient sacred tree",
+      "gnarled trunk",
+      "vermilion torii",
       "full moon",
-      "night",
-      "divine",
-      "looking at viewer",
-      "low angle",
-      "from below",
-      "diagonal composition",
-      "full body"
+      "misty mountains",
+      "silver moonlight",
+      "warm lantern glow",
+      "night breeze",
+      "sacred atmosphere",
+      "soft shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "magical shrine"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shot from a sweeping low diagonal angle looking upward against the glowing full moon, Shinano performs a sacred miko kagura dance holding a ceremonial bell and fan amidst whirling cherry blossom petals. Her ornate vestments and nine white fox tails billow gracefully across the night shrine courtyard.",
+    "animaCaption": "She kneels on stone slabs before shrine steps, cradling a gilded kagura bell while gazing up at drifting cherry blossoms. Carved stone lanterns and a wooden tray of folded paper talismans sit nearby. Damp pink petals, moss-lined cracks, and fallen wooden prayer plaques dot the worn courtyard steps. An ancient sacred cherry tree anchors the left side while vermilion torii pillars and misty hills recede on the right. Silver moonlight contrasts with warm lantern glow as petals swirl in a slightly elevated three-quarter wide view.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -62,6 +71,41 @@
       "from_below",
       "diagonal_composition",
       "full_body"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.36,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a carved stone lantern casting warm light across scattered petals",
+        "bbox": [
+          0.46,
+          0.72,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "the gnarled trunk of an ancient blooming cherry tree",
+        "bbox": [
+          0.02,
+          0.02,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "a wooden tray holding neatly folded white paper talismans",
+        "bbox": [
+          0.64,
+          0.14,
+          0.88,
+          0.34
+        ]
+      }
     ]
   }
 }

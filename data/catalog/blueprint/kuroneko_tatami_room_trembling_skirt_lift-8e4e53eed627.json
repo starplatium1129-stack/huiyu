@@ -1,50 +1,98 @@
 {
   "kind": "blueprint",
   "id": "kuroneko_tatami_room_trembling_skirt_lift",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2265,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kuroneko_tatami_room_trembling_skirt_lift",
     "characterId": "kuroneko",
     "outfitId": "queen_of_nightmare_gothic_lolita",
-    "title": "五更琉璃 · 榻榻米间的黑蔷薇哥特娇羞",
+    "title": "五更琉璃 · 榻榻米与夕阳纸门间的羞怯侧望",
     "category": "私密温存",
-    "description": "千叶老式和室的静谧卧房内，柔和的夕照穿透障子纸门。五更琉璃身穿繁复典雅的暗夜黑蔷薇哥特萝莉长裙，端跪在榻榻米上。精致的黑蕾丝领口衬托出雪白锁骨，修长双腿包裹在黑色蕾丝过膝袜中。少女十指轻攥着黑裙边角，微咬下唇，姬发式黑发遮掩着滚烫泛红的面颊，平日倔强中二的表象融化为真挚动人的少女羞怯。",
-    "recommendedSize": "832x1216",
-    "location": "quiet traditional Japanese bedroom with sliding paper screens",
-    "action": "跪在榻榻米上轻提哥特裙摆，满脸通红紧咬嘴唇，羞得别过头去",
+    "description": "夕阳余晖斜照进安静的传统日式卧室，障子纸门被染成暖橘金色，她跪坐在榻榻米软垫上，双手轻拢在膝前折叠布料上，羞怯别过头望向一侧。",
+    "recommendedSize": "1536x960",
+    "location": "安静的传统日式榻榻米房间与推拉纸门旁",
+    "action": "跪坐在榻榻米软垫上微微偏身，双手轻叠在身前深色软布上，害羞地别过头望向纸门光影",
     "timeOfDay": "sunset",
-    "lighting": "warm soft afternoon light filtering through paper shoji screens",
-    "camera": "cowboy_shot",
-    "mood": "温存与动情",
-    "promptProse": "Kneeling on tatami in her intricate black Gothic lolita dress with cross necklace, Kuroneko holds her skirt hem with trembling fingers. Her hime cut frames deeply blushing cheeks as she bites her lip with shy, earnest devotion.",
+    "lighting": "低角度夕阳穿过拉合的障子纸门，在榻榻米编织纹路上洒满温暖橘金长影",
+    "camera": "略微低仰的三分之二侧角广角构图，前景自然虚化矮桌茶盘",
+    "mood": "含羞、安静、古典而充满夕阳温存感",
+    "promptProse": "She kneels quietly on a soft floor cushion atop woven tatami mats in a traditional Japanese room, resting both hands together near a folded dark linen cloth looking shyly away toward the warm glowing sliding screens. Nearby sit a low dark-wood chabudai table holding a clay teapot and two small ceramic cups without handles. Clutter includes an open folded paper fan, a tiny woven coaster, and a dark notebook tucked beside a bamboo pen holder. To the left stands a modest wooden alcove decorated with a simple ceramic vase holding autumn branches, to the right translucent shoji paper doors blaze with rich amber sunset light, and a folded futon stack recedes into the background. Warm golden-orange sunset beams contrast deeply with long indigo interior shadows as dust drifts softly through the glowing air, in a low-angle three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "hime cut",
-      "gothic lolita",
-      "black dress",
-      "lace trim",
-      "cross necklace",
-      "thighhighs",
-      "collarbone",
       "kneeling",
-      "tatami",
-      "shoji",
-      "warm lighting",
-      "heavy blush",
-      "biting lip",
-      "looking at viewer",
-      "cowboy shot"
+      "looking away",
+      "shy mood",
+      "averted gaze",
+      "tatami mats",
+      "floor cushion",
+      "folded linen cloth",
+      "low wooden table",
+      "clay teapot",
+      "ceramic cups",
+      "paper fan",
+      "woven coaster",
+      "dark notebook",
+      "bamboo pen holder",
+      "ceramic vase",
+      "autumn branches",
+      "shoji paper doors",
+      "folded futon",
+      "wooden alcove",
+      "long shadows",
+      "warm amber sunset",
+      "indigo shadows",
+      "dust drifting",
+      "sunset",
+      "japanese room",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "quiet nostalgia",
+      "cinematic"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kuroneko kneeling on tatami in a gothic lolita black dress, biting her lip with a deep blush.",
+    "animaCaption": "She kneels on a floor cushion atop tatami mats, resting her hands near a folded dark linen cloth while looking shyly away toward glowing paper screens. A low wooden table holds a clay teapot and small cups in the midground. Clutter includes a paper fan, a woven coaster, and a dark notebook with a pen holder. An alcove vase stands on the left, sunlit shoji doors glow amber on the right, and folded bedding sits behind her. Warm orange sunset meets long indigo shadows, framed in a low-angle three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a low dark-wood Japanese table with a clay teapot and two small cups",
+        "bbox": [
+          0.58,
+          0.04,
+          0.94,
+          0.28
+        ]
+      },
+      {
+        "caption": "translucent shoji sliding paper doors glowing brightly with orange sunset light",
+        "bbox": [
+          0.06,
+          0.74,
+          0.78,
+          0.98
+        ]
+      },
+      {
+        "caption": "a simple ceramic vase holding autumn branches inside a wooden alcove",
+        "bbox": [
+          0.16,
+          0.03,
+          0.54,
+          0.2
+        ]
+      }
+    ]
   }
 }

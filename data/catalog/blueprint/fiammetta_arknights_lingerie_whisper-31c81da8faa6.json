@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "fiammetta_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3142,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:29:48.202513500+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "fiammetta_arknights_lingerie_whisper",
     "characterId": "fiammetta_arknights",
-    "title": "菲亚梅塔 · 阳台吹风的暴躁降火",
+    "title": "菲亚梅塔 · 晚风阳台的微凉降火",
     "category": "私密内衣",
-    "action": "一手拿着冰镇气泡苦味酒，一手撑在铁质阳台栏杆上，白发红羽在晚风中炸毛，嘴里嘟囔着莫斯提马的坏话却眉宇舒展",
-    "location": "罗德岛后勤甲板通风走廊金属阳台外",
+    "action": "倚在金属阳台栏杆上，单手握着冰镇气泡玻璃瓶，微侧头任由晚风吹拂并舒展眉宇",
+    "location": "罗德岛后勤甲板通风走廊金属阳台",
     "timeOfDay": "晚间",
-    "lighting": "甲板夜航警示灯的冷白灯晕与手中苦味酒气泡反射，在烈焰绯红吊带上勾勒出利落的轮廓",
-    "camera": "low angle, medium shot",
-    "mood": "暴躁直爽、心口不一、英姿勃发中的卸下防备",
+    "lighting": "走廊门缝透出暖黄灯光，与外侧高空深蓝夜风形成冷暖对比",
+    "camera": "略低斜三分之二广角构图，突出甲板远景纵深",
+    "mood": "微凉、松弛、口嫌体正直般的晚间放空",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
-    "description": "罗德岛甲板上强风呼啸的深夜。代号‘苦难陈述者’的菲亚梅塔冲完凉，换上一件烈焰绯红工装吊带背心与黑色运动平角短裤。白色长发与赤红的火羽在甲板夜风中剧烈舞动，她靠在铁栏杆上，手里握着易拉罐冰镇苦味酒猛灌了一口。察觉到你走近，她立刻炸毛般皱起眉头，嘴里却把备用的另一罐冰饮丢到你怀里——「啧……别提莫斯提马和安多恩那个混蛋了，光是想起来就让我浑身冒火！喂，接着！吹吹冷风喝罐苦味酒……今晚别拿那些无聊的代号烦我，叫我菲亚梅塔就行。」",
+    "description": "晚间通风走廊外的金属阳台上，她双肘支在冰凉铁质栏杆上，一手握着挂满水珠的琥珀色玻璃瓶，侧头望向灯火渐亮的夜空。",
     "outfitId": "suffering_tactical_cami",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,23 +37,37 @@
       "fiery_phoenix"
     ],
     "promptTokens": [
-      "standing",
       "leaning on railing",
-      "holding can",
-      "glare",
-      "frown",
-      "wind",
-      "hair blowing",
-      "metal railing",
-      "ship deck",
-      "night",
-      "cool lighting",
-      "low angle",
-      "medium shot"
+      "looking to the side",
+      "off-camera gaze",
+      "steel railing",
+      "amber bottle",
+      "condensation beads",
+      "bottle cap",
+      "folded napkin",
+      "bulkhead lamp",
+      "frosted glass",
+      "steel grates",
+      "deck ledge",
+      "ventilation louvers",
+      "metal balcony",
+      "distant towers",
+      "night clouds",
+      "corridor light",
+      "midnight blue",
+      "warm cool contrast",
+      "evening breeze",
+      "industrial deck",
+      "quiet mood",
+      "low-angle view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "cinematic lighting"
     ],
     "negativeTokens": [],
-    "promptProse": "Fiammetta leans against the iron railing of Rhodes Island's exterior catwalk in the brisk night wind, cooling off in a crimson athletic strappy camisole with D-ring clasps and fitted black boyshorts. Holding a cold canned drink with one hand while her short crimson hair whips in the breeze, she shoots an exasperated sideways glare under crisp white deck navigation lights.",
-    "animaCaption": "Braced against the iron deck railing in a crimson tactical camisole and black boyshorts, she grips a chilled drink can while glaring sideways through wind-whipped hair. Cold white deck lamps cut sharp highlights along her shoulders against the dark night air.",
+    "promptProse": "She leans both forearms against a cool painted steel balcony railing, holding a condensation-beaded amber glass bottle while looking sideways into the open night sky. On the narrow deck ledge sit a round metal cap, a folded cotton napkin, and a dim bulkhead cage lamp glowing behind frosted glass. Light dust drifts along bolted steel grates, and a faint wet ring forms under the chilled bottle near her hand. Heavy ventilation louvers line the left deck wall, distant glowing superstructure towers stretch right, and faint amber cloud banks drift across the far horizon. Warm corridor light spills outward against crisp midnight blue breeze in a low-angle candid wide shot.",
+    "animaCaption": "She leans her forearms on a cool steel balcony railing, holding a chilled amber bottle while looking sideways into the night breeze. A metal bottle cap, folded napkin, and dim bulkhead lamp rest along the deck ledge. Bolted steel grates show faint wear and a small wet ring beneath the glass. Ventilation louvers wall the left, lit deck towers span the right, and dark clouds cross the horizon. Warm doorway glow contrasts with crisp midnight air in a low-angle three-quarter wide shot.",
     "nsfwTokens": [
       "red camisole",
       "strappy top",
@@ -62,6 +76,41 @@
       "bare shoulders",
       "bare midriff"
     ],
-    "nsfwProse": "She wears a fiery crimson athletic camisole with metal D-ring strap hardware paired with fitted black compression sleep shorts."
+    "nsfwProse": "She wears a fiery crimson athletic camisole with metal D-ring strap hardware paired with fitted black compression sleep shorts.",
+    "mossCharacterBox": [
+      0.19,
+      0.34,
+      0.85,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "amber glass bottle with condensation",
+        "bbox": [
+          0.46,
+          0.56,
+          0.66,
+          0.68
+        ]
+      },
+      {
+        "caption": "industrial steel ventilation louvers",
+        "bbox": [
+          0.1,
+          0.03,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "lit deck superstructure at night",
+        "bbox": [
+          0.16,
+          0.7,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

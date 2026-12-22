@@ -1,47 +1,56 @@
 {
   "kind": "blueprint",
   "id": "firefly_r18_pure_nude_starlight",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1874,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "firefly_r18_pure_nude_starlight",
     "characterId": "firefly_hsr",
-    "title": "流萤 · 星海辉映下的纯白私密高潮",
+    "title": "流萤 · 星穹阁楼的宁静微梦",
     "category": "私密情欲",
     "outfitId": "nsfw_nude",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tony taka",
-    "description": "能够仰望漫天银河的阁楼卧室内，流萤恬静地侧卧在蓬松的大床上。浅银色的长发铺散在羽枕间，在巨大玻璃天窗倾泻的星光下泛着清透的微蓝。她单手枕在微红的面颊下，青紫渐变的明眸倒映着绚烂星河与心爱之人，嘴角带着释怀而温柔的甜美微笑。",
-    "action": "侧卧在仰望夜空的阁楼床榻上，银发在透光天窗下染着星辉，单手枕在颊边，如梦似幻的双眸带着安稳而深情的笑意，卸去一切沉重负担",
-    "location": "观星穹顶卧室纯白大床",
+    "description": "透光的观星穹顶卧室内，漫天银河与青蓝星辉洒满整张纯白大床。她安静侧卧在松软枕畔，单手轻枕在脸颊下，如梦似幻的双眸带着释然安稳的微微笑意，静静仰望高处天窗外的流动星海。",
+    "action": "侧卧在星辉倾泻的床榻上单手枕颊，安稳柔和地仰望高处天窗星海",
+    "location": "透光观星穹顶卧室的纯白大床",
     "timeOfDay": "深夜",
-    "mood": "炽烈绝顶",
-    "lighting": "穹顶流淌的璀璨群星冷辉与床头柔暖微光",
-    "camera": "cowboy shot, lying on side beneath skylight, starlight and warm bedside glow",
+    "mood": "梦幻澄净、仿佛卸下所有重负的星夜安眠氛围",
+    "lighting": "穹顶天窗倾泻出青蓝与银白交织的星海冷光，床畔小灯点缀微弱暖金",
+    "camera": "略高侧后方三分之二广角，前景窗棱微虚，星海纵深壮美",
     "promptTokens": [
-      "silver hair",
-      "long hair",
-      "purple eyes",
-      "bare shoulders",
-      "collarbone",
-      "lying on side",
-      "resting head on arm",
-      "hand near face",
-      "soft blush",
-      "sweet smile",
-      "looking at viewer",
-      "white sheets",
-      "bed",
-      "glass skylight",
-      "starry sky",
-      "starlight",
-      "bedside lamp",
-      "warm lighting",
-      "cowboy shot"
+      "reclining on bed",
+      "cheek on palm",
+      "looking upward",
+      "gazing aside",
+      "stargazing glass dome",
+      "panoramic skylight",
+      "swirling nebulae",
+      "river of stars",
+      "wide white bed",
+      "translucent sheets",
+      "down pillows",
+      "curved platform frame",
+      "glowing glass lantern",
+      "dried flowers",
+      "floating shelf",
+      "glass water carafe",
+      "ambient blue strips",
+      "distant dark hills",
+      "cyan starlight",
+      "golden bedside glow",
+      "floating luminous motes",
+      "sci-fi bedroom",
+      "dreamy serene mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "late night"
     ],
     "sceneTags": [
       "bedroom",
@@ -53,16 +62,51 @@
       "lying_on_side",
       "sweet_smile"
     ],
-    "promptProse": "Firefly rests peacefully on her side beneath a wide glass skylight, her silver hair fanned over the white pillows as she props her cheek on one hand and gazes at the viewer with a gentle, unburdened smile. Cool starlight from the night sky above blends with the soft glow of a warm bedside lamp.",
+    "promptProse": "She reclines peacefully on her side across a broad white bed beneath a sweeping glass stargazing dome, tucking one palm gently beneath her cheek while looking upward toward glittering ribbons of stars. Soft translucent sheets and cloud-like down pillows catch bright silver starlight across the curved futuristic platform frame. Subtle bedside details include a tiny glowing glass lantern, a dried bouquet resting on a floating shelf, and a clear glass carafe filled with cool water. On the left sleek curved wall ribbing glows softly with pale blue ambient strips, while to the right a sprawling panoramic skylight reveals sweeping nebula clouds over dark distant hills. Ethereal cyan starlight balances a gentle golden bedside glow as faint glowing motes drift across the dome in a slightly elevated three-quarter candid wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She rests on her side looking up toward the starry skylight.",
+    "animaCaption": "She reclines sideways on a wide white bed beneath a curved glass stargazing dome, resting her cheek on one palm while gazing up at a river of stars. Soft white sheets and plump pillows glow silver along the sleek platform frame. Quiet details include a small glowing glass lantern, dried flowers on a floating shelf, and a glass water carafe. Curved wall panels hold soft blue ambient light on the left, while the panoramic dome opens onto swirling nebulae on the right. Cyan starlight meets tiny golden warmth as luminous specks float across the room in a slightly elevated candid wide shot.",
     "nsfwTokens": [
       "bare legs"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.22,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "panoramic glass skylight showing glowing nebula",
+        "bbox": [
+          0.02,
+          0.56,
+          0.42,
+          0.96
+        ]
+      },
+      {
+        "caption": "floating shelf with dried flowers and lantern",
+        "bbox": [
+          0.44,
+          0.03,
+          0.86,
+          0.22
+        ]
+      },
+      {
+        "caption": "curved blue ambient wall panel",
+        "bbox": [
+          0.06,
+          0.02,
+          0.42,
+          0.24
+        ]
+      }
+    ]
   }
 }

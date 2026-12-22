@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_photo_wall",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2991,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "hoshiguma_arknights_photo_wall",
     "characterId": "hoshiguma_arknights",
     "outfitId": "breacher_standard",
     "title": "星熊 · 合影墙",
     "category": "泰拉日常",
-    "description": "墙上贴满了街坊的照片。她挑出一张新的合影，用图钉固定，退后确认没有贴歪。",
-    "location": "社区活动室",
-    "action": "把合照贴到墙上",
+    "description": "白日社区活动室温暖敞亮，她单膝跪在木质矮踏凳旁侧身面对软木照片墙，指尖按着一枚木头图钉将新合照轻轻固定。",
+    "location": "贴满照片的社区活动室软木墙前",
+    "action": "单膝跪在矮踏凳旁，轻抬手用木头图钉把新合照稳稳按在软木墙上",
     "timeOfDay": "白日",
-    "lighting": "明亮室内光",
-    "camera": "中景，相片墙和人物同框",
-    "mood": "怀念",
+    "lighting": "明亮侧窗日光铺满木地板与软木墙，纸边投下温柔小阴影",
+    "camera": "微俯斜三分之二广角构图，纳入丰富照片墙面层次",
+    "mood": "温暖、念旧又充满归属感的明亮白日",
     "sceneTags": [
       "standing",
       "pinning photograph",
@@ -26,28 +26,77 @@
       "bright light",
       "medium shot"
     ],
-    "promptProse": "In a brightly lit, cheerful community activity room, tall oni Hoshiguma gently presses a red pushpin into a corkboard photo wall covered in colorful snapshots of local residents and festival memories. Sunlight streams through wide windows, illuminating cork textures, notice flyers, and potted plants on the wooden counter below as she steps back with a satisfied grin.",
-    "animaCaption": "Standing before a sunlit community corkboard packed with festival snapshots, she presses a red pushpin into a fresh photo with a satisfied grin. Bright window light warms the wooden counter and potted plants below.",
+    "promptProse": "She kneels on one knee beside a low wooden step-stool facing a wide corkboard photo wall, pressing a small snapshot onto the board with a wooden pushpin while looking sideways at the neatly aligned rows. On the stool top sit an open cardboard photo box, extra brass thumbtacks, and a small black marker pen. Curled masking tape bits, paper corner protectors, and stray sunbeams cross the pale linoleum floor near her feet. Layered Polaroid prints fill the left corkboard section, bright aluminum-framed windows illuminate the right wall, and stacked plastic community chairs rest peacefully behind her. Clear daytime window light warms paper textures against soft interior room shadows in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She kneels on one knee beside a wooden step-stool at a wide corkboard, pressing a snapshot with a pushpin while looking sideways along the aligned rows. A photo box, brass thumbtacks, and a black marker sit on the stool top. Masking tape snips and soft sunbeams stripe the pale floor nearby. Layered prints fill the left wall, bright windows frame the right, and stacked chairs rest behind. Daytime light warms crisp paper grain in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "pinning photograph",
+      "kneeling",
+      "one knee down",
+      "looking to the side",
+      "off-camera gaze",
       "corkboard photo wall",
-      "community activity room",
-      "festival snapshots",
-      "notice flyers",
-      "wooden counter",
-      "potted plants",
-      "bright window sunlight",
-      "satisfied smile",
-      "medium shot"
+      "wooden pushpin",
+      "snapshot print",
+      "wooden step-stool",
+      "cardboard photo box",
+      "brass thumbtacks",
+      "black marker",
+      "masking tape",
+      "linoleum floor",
+      "aluminum windows",
+      "stacked chairs",
+      "community room",
+      "daytime sunlight",
+      "soft shadows",
+      "warm nostalgia",
+      "layered memories",
+      "slightly elevated view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "corkboard covered in layered photo prints",
+        "bbox": [
+          0.08,
+          0.03,
+          0.72,
+          0.3
+        ]
+      },
+      {
+        "caption": "wooden step-stool with photo box and tacks",
+        "bbox": [
+          0.6,
+          0.6,
+          0.88,
+          0.84
+        ]
+      },
+      {
+        "caption": "stacked plastic community room chairs",
+        "bbox": [
+          0.24,
+          0.74,
+          0.7,
+          0.96
+        ]
+      }
+    ]
   }
 }

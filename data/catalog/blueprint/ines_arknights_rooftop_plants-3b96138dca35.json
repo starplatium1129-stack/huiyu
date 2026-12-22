@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ines_arknights_rooftop_plants",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2871,
   "createdAt": "2026-11-04T04:12:12.440020100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ines_arknights_rooftop_plants",
     "characterId": "ines_arknights",
     "outfitId": "rooftop_workwear",
     "title": "伊内丝 · 屋顶的薄荷",
     "category": "泰拉日常",
-    "description": "一盆薄荷被人忘在屋顶角落。伊内丝把它移到能晒到太阳的地方，浇过水后，又把空水壶放回门旁。",
-    "location": "屋顶小花园",
-    "action": "给花盆里的薄荷浇水",
+    "description": "上午的屋顶小花园微风轻拂，她蹲在长条木花槽旁，手提长嘴黄铜水壶给青翠薄荷浇水，目光安静地看着水珠滚落叶面。",
+    "location": "阳光充沛的屋顶小花园",
+    "action": "蹲在木质花槽旁的石砖地上，双手微倾黄铜长嘴水壶，低头专注给盆栽薄荷浇水",
     "timeOfDay": "上午",
-    "lighting": "晴朗天光",
-    "camera": "中景，花盆与浇水壶可见",
-    "mood": "闲适",
+    "lighting": "清亮上午阳光照亮半透明薄荷叶与飞溅水花，高耸护栏在水泥地投下利落几何阴影",
+    "camera": "略高的斜侧广角构图，兼顾前方绿植细节与远处错落的城市天际线",
+    "mood": "清新舒展、晨风轻柔、日常治癒",
     "sceneTags": [
       "standing",
       "watering plants",
@@ -27,27 +27,78 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "Perched on the edge of a breezy, sun-soaked industrial rooftop, Ines carefully tends to a collection of hearty potted plants arranged on a weathered metal grating. Soft, golden late-afternoon sunbeams illuminate the lush greenery, rustling urban rooftop ventilation shafts, and the vast, sprawling city view extending into the hazy, distant horizon.",
-    "animaCaption": "Standing on weathered metal grating across a breezy industrial rooftop, she bends slightly to tend potted mint lined beside the vents. Low golden afternoon sunbeams skim the green leaves against a hazy sprawling skyline.",
+    "promptProse": "She crouches on weathered rooftop pavers beside a raised cedar planter, looking down calmly as she pours water from a slender brass watering can onto potted mint. Foreground props feature the wet terracotta pots, glistening dark soil, and a small rusted hand trowel. Scattered garden clutter includes an open burlap soil bag, clipped mint stems on a plank, and stacked spare clay saucers. A glass greenhouse lean-to rises on the left while sunlit rooftop water tanks and layered city buildings stretch across the right background. Bright mid-morning sunlight sparkles through falling water droplets as wind ripples the leaves, captured in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She crouches on rooftop pavers beside a cedar planter, looking down while watering potted mint with a brass watering can. Wet terracotta pots and a small trowel occupy the foreground. A burlap soil bag, clipped stems, and clay saucers clutter the side. A greenhouse lean-to stands on the left while city rooftops rise in the right background. Clear mid-morning sunlight glints brightly off falling water droplets in the light rooftop breeze, framed in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "industrial rooftop",
-      "tending to potted plants",
-      "weathered metal grating",
-      "golden afternoon sunbeams",
-      "lush greenery",
-      "rooftop ventilation shafts",
-      "vast city skyline view",
-      "breezy atmospheric day",
-      "medium shot"
+      "crouching on pavers",
+      "looking down",
+      "rooftop garden",
+      "potted mint",
+      "brass watering can",
+      "cedar planter box",
+      "terracotta pots",
+      "hand trowel",
+      "burlap soil bag",
+      "clipped stems",
+      "clay saucers",
+      "falling water droplets",
+      "glass greenhouse",
+      "water tanks",
+      "city skyline",
+      "morning sunlight",
+      "sharp rail shadows",
+      "light breeze",
+      "fresh greenery",
+      "calm urban oasis",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "vibrant highlights",
+      "clean air"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass watering can pouring water",
+        "bbox": [
+          0.46,
+          0.56,
+          0.68,
+          0.78
+        ]
+      },
+      {
+        "caption": "terracotta mint pots in cedar planter",
+        "bbox": [
+          0.64,
+          0.06,
+          0.92,
+          0.4
+        ]
+      },
+      {
+        "caption": "burlap soil bag and hand trowel",
+        "bbox": [
+          0.72,
+          0.68,
+          0.94,
+          0.92
+        ]
+      }
+    ]
   }
 }

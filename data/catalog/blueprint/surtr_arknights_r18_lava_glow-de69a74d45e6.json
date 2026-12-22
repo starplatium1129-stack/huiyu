@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_r18_lava_glow",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 525,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "赤身倚靠光滑黑石壁，熔岩火光勾勒曼妙身段",
+    "action": "倚靠在光滑黑石壁上，侧脸安静望向石隙间流动的暖红熔光",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "medium shot, three-quarter view, black stone wall visible",
+    "camera": "微低机位斜侧广角构图，强烈戏剧景深",
     "category": "成人",
     "characterId": "surtr_arknights",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "地热密室内暗红色的熔岩矿脉散发着微弱的暖光，赤身倚靠在光滑黑石壁上的史尔特尔曲线毕露，火光的阴影在曼妙身躯上流转。她眼神迷离地轻咬下唇——「看着我……今夜在此处燃烧的，可不仅仅是魔剑的火焰哦。」",
+    "description": "深夜幽深的火山遗迹石室内，她倚靠在温热光滑的黑色石壁上，一手轻触起伏的玄武岩裂隙，视线侧望向远处裂缝中缓缓流动的熔金火光。",
     "id": "surtr_arknights_r18_lava_glow",
     "kreaStyleHint": "",
-    "lighting": "deep red lava glow",
-    "location": "火山遗迹石室",
-    "mood": "炽烈魅惑",
+    "lighting": "低处熔岩暗橙火光自下而上勾勒轮廓，石窟深处沉入冷暗",
+    "location": "熔岩火光映照的火山遗迹黑曜石室",
+    "mood": "炽热孤高、带着古老遗迹沉寂气息的震撼美感",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -29,17 +29,39 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Surtr leans against smooth black stone, looking toward the viewer; red geothermal light traces her silhouette against the chamber’s shadowed recesses.",
+    "promptProse": "She leans serenely against a smooth obsidian rock wall inside an ancient volcanic stone chamber at night, resting one hand lightly along the warmed ledge while looking away toward the glowing magma fissures winding across the far cavern floor. On a flat basalt block nearby sit a weathered bronze lantern, a dark clay canteen, and a neatly folded linen cloth clear of soot. Glowing orange embers drift slowly above cracked flagstones, fine volcanic ash settles in shallow crevices, and dried moss clings faintly to the cooler upper pillar edge. Left, carved ruin columns vanish into shadow; right, a canyon gap spills molten amber light. Intense under-lit crimson-orange radiance cuts against cool smoky slate darkness as drifting sparks float upward in a slightly low-angle candid wide shot with deep focus.",
     "promptTokens": [
-      "nude",
-      "leaning",
-      "black stone wall",
-      "lava glow",
-      "medium shot",
-      "looking at viewer",
-      "rim light"
+      "leaning against wall",
+      "reclining",
+      "looking away",
+      "off-camera gaze",
+      "obsidian rock wall",
+      "volcanic ruins",
+      "basalt block",
+      "magma fissures",
+      "molten lava glow",
+      "bronze lantern",
+      "clay canteen",
+      "folded linen cloth",
+      "cracked flagstones",
+      "volcanic ash",
+      "drifting embers",
+      "carved ruin pillars",
+      "cavern gap",
+      "jagged rock",
+      "rising sparks",
+      "charcoal shadows",
+      "crimson-orange light",
+      "under-lighting",
+      "dramatic contrast",
+      "ancient stone texture",
+      "smoky air",
+      "slightly low-angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "ruins",
@@ -49,7 +71,42 @@
       "red_glow"
     ],
     "timeOfDay": "夜晚",
-    "title": "史尔特尔 · 熔光之下",
-    "animaCaption": "She looks toward the viewer from the smooth stone wall, lava light outlining her near side."
+    "title": "熔光石室 · 黑曜岩壁旁的灼热微影",
+    "animaCaption": "She leans against a smooth obsidian wall in a volcanic ruin chamber at night, looking away toward glowing magma fissures on the far cavern floor. A bronze lantern, a clay canteen, and a folded linen cloth rest neatly on a flat basalt block nearby. Drifting embers rise above cracked flagstones, fine ash lines the crevices, and dry moss specks an upper stone ridge. Carved ruin pillars vanish into dark shadow on the left, while molten amber glows through jagged stone on the right. Hot orange under-lighting clashes with cool slate shadows in a low-angle three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.29,
+      0.88,
+      0.69
+    ],
+    "mossObjects": [
+      {
+        "caption": "flat basalt block holding a bronze lantern, clay canteen, and folded linen cloth",
+        "bbox": [
+          0.56,
+          0.72,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "tall ancient carved ruin columns vanishing into deep charcoal shadows",
+        "bbox": [
+          0.05,
+          0.04,
+          0.82,
+          0.25
+        ]
+      },
+      {
+        "caption": "glowing molten magma fissure illuminating jagged stone near the lower wall",
+        "bbox": [
+          0.62,
+          0.06,
+          0.9,
+          0.27
+        ]
+      }
+    ]
   }
 }

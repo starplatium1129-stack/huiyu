@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "hoolheyak_arknights_museum_audio",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2897,
   "createdAt": "2026-11-04T04:19:24.444282600+00:00",
-  "updatedAt": "2026-11-22T02:41:25.094970500+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
     "id": "hoolheyak_arknights_museum_audio",
     "characterId": "hoolheyak_arknights",
     "outfitId": "ritual_immortality",
-    "title": "霍尔海雅 · 展柜前的耳机",
+    "title": "霍尔海雅 · 展柜前的午后语音导览",
     "category": "泰拉日常",
-    "description": "讲解音频讲到一种早已失传的仪式时，她摘下一边耳机，低声指出说明牌上的年代或许还值得商榷。",
-    "location": "历史博物馆",
-    "action": "听展览讲解并注视展品",
+    "description": "静谧的历史博物馆展厅内，霍尔海雅微微俯身靠近高大的玻璃展柜，一手轻扶耳侧导览耳机，饶有兴致地凝视着柜内风化斑驳的古代仪式雕像。展柜玻璃内柔和射灯勾勒出石雕纹路与黄铜铭牌，一旁低矮皮质长椅上搁着折起的展馆导览折页、挂绳导览器与随手放下的帆布手提袋，左侧幽暗展厅延伸向远处的古碑陈列，右侧暖色射灯在抛光石材地面投下清晰倒影。",
+    "location": "历史博物馆古代文物玻璃展柜前",
+    "action": "微微俯身靠近玻璃展柜，一手轻扶耳侧导览耳机端详古代石雕展品",
     "timeOfDay": "白日",
-    "lighting": "展柜柔光",
-    "camera": "three quarter view, medium shot",
-    "mood": "玩味",
+    "lighting": "展柜聚光射灯暖光与幽暗展厅冷灰阴影交错",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
+    "mood": "雅致深邃的博物馆知性氛围",
     "sceneTags": [
       "standing",
       "museum",
@@ -27,30 +27,72 @@
       "spotlight",
       "medium shot"
     ],
-    "promptProse": "Inside a quiet historical museum gallery, Ho'olheyak stands beside a tall glass display case housing a weathered carved ritual artifact and a small brass placard. She lifts one audio-guide headphone cup slightly away from her ear and glances toward her companion with a knowing, amused smile, her loose dark coat and black dress catching the soft gallery glow. Focused overhead spotlights illuminate the relic inside the vitrine and cast faint glass reflections across her grey hair and feathered head wings.",
-    "animaCaption": "Standing beside the illuminated glass museum vitrine in her loose dark coat and black dress, Ho'olheyak slips one headphone cup away from her ear and turns with an amused, knowing smile toward the viewer. Warm display spotlights highlight the ancient carved artifact inside the case and catch soft reflections along the glass.",
+    "promptProse": "She leans slightly forward beside a tall glass museum display case, resting two fingers lightly against one audio-guide headphone cup as she studies a weathered carved ritual relic inside with an amused, knowing half-smile. Illuminated inside the clear vitrine sit the ancient stone artifact on a dark velvet plinth and a small engraved brass placard reflecting faint light onto the glass. On a low leather gallery bench nearby lie a creased folded museum map, a spare lanyard audio handset, and a small paper souvenir bag. Deep quiet exhibition halls lined with framed stone tablets recede into soft shadow to the left, while warm track spotlights cast pools of amber glow across the polished limestone floor on the right. Focused showcase beams contrast cleanly with the cool dim gallery air and delicate glass reflections; framed from a slightly elevated three-quarter candid wide angle.",
+    "animaCaption": "Leaning slightly forward beside a tall glass museum vitrine, she rests her fingers against one audio-guide headphone cup while studying a weathered carved stone relic with an amused half-smile. Inside the lit display case sit the ancient artifact and a brass placard, while a low leather bench nearby holds a folded gallery map, lanyard handset, and paper souvenir bag. Dim exhibition halls with ancient tablets stretch to the left while warm overhead track spotlights gleam across the polished stone floor on the right. Soft vitrine glow and faint glass reflections contrast with the quiet dim hall, shot from a slightly elevated three-quarter candid angle.",
     "promptTokens": [
-      "standing",
+      "leaning forward",
+      "looking at exhibit",
+      "hand on headphones",
       "headphones",
-      "adjusting headphones",
-      "looking at viewer",
-      "slight smile",
+      "audio guide",
+      "amused smile",
+      "glass display case",
+      "ancient artifact",
+      "stone sculpture",
+      "brass plaque",
       "museum",
-      "display case",
-      "glass",
-      "artifact",
+      "art gallery",
+      "leather bench",
+      "folded brochure",
+      "paper bag",
+      "track lighting",
       "spotlight",
-      "reflection",
-      "three quarter view",
-      "medium shot"
+      "glass reflection",
+      "polished stone floor",
+      "indoors",
+      "day",
+      "dim interior",
+      "warm spotlight",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.09,
+      0.48,
+      0.98,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Tall illuminated glass museum vitrine displaying a weathered carved ritual stone relic and a small brass placard.",
+        "bbox": [
+          0.14,
+          0.08,
+          0.96,
+          0.46
+        ]
+      },
+      {
+        "caption": "Low dark leather gallery bench holding a folded museum brochure and a small paper souvenir bag.",
+        "bbox": [
+          0.68,
+          0.68,
+          0.99,
+          0.98
+        ]
+      }
+    ]
   }
 }

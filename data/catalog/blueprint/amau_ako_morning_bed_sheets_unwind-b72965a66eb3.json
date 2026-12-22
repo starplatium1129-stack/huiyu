@@ -1,50 +1,94 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_morning_bed_sheets_unwind",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2658,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "amau_ako_morning_bed_sheets_unwind",
     "characterId": "amau_ako",
     "outfitId": "silk_camisole_nightwear",
-    "title": "天雨亚子 · 晨曦微澜的薄被晨起",
+    "title": "天雨亚子 · 晨光微澜的松弛晨起",
     "category": "私密温存",
-    "description": "清晨的薄曦漫过整洁的窗纱，洒在深色床榻上。亚子侧卧在柔软被窝中，真丝细吊带滑落单肩，露出一片温润雪肤与锁骨。刚刚醒来的管理官揉了揉有些发涩的眼角，双马尾在枕上铺开，看着近在眼前的身影，她红着脸将薄被往上拉了拉，娇嗔地提醒今天还有一整天的行程要准时出发。",
-    "recommendedSize": "832x1216",
-    "location": "peaceful private bedroom in soft morning daylight",
-    "action": "刚刚醒来的管理官揉了揉有些发涩的眼角，双马尾在枕上铺开，看着近在眼前的身影",
+    "description": "清澈的晨光穿透薄纱洒入卧室，她半靠在松软的白色枕头上轻揉眼角，视线慵懒地落向床尾铺展的浅色日光。",
+    "recommendedSize": "1536x960",
+    "location": "柔和自然光充盈的安静私人卧室",
+    "action": "半倚于枕畔抬手轻揉眼角，神情舒展，视线安静地落在窗边微亮的光斑上",
     "timeOfDay": "morning",
-    "lighting": "soft golden morning sunbeams filtering through sheer white drapes",
-    "camera": "medium_shot",
-    "mood": "温存与动情",
-    "promptProse": "Waking up on a soft bed as morning sunbeams filter through the curtains, Ako lies in a dark silk camisole slipping over her shoulder. She pulls the sheets up with flushed cheeks, her blue eyes filled with warm morning affection.",
+    "lighting": "明亮柔白的清晨自然光从侧窗铺洒，室内木地板反射清润暖色",
+    "camera": "平视略低的三分之二侧景广角构图，保留窗纱与天花板呼吸空间",
+    "mood": "轻松、柔和、卸下防备的宁静早晨",
+    "promptProse": "She rests half-propped against crumpled white pillows in the sunlit private bedroom, raising one hand gently to rub her eye while looking sideways toward bright sunlight on the floor. A soft cotton duvet mounds loosely beside a pale wooden headboard and a folded linen cloth near the bedside. An unplugged charging cable, a small ceramic alarm clock, and a half-full mug rest haphazardly on the side table. On the left, a low wooden dresser holds a tidy tray, while on the right floor-to-ceiling sheer curtains glow brilliantly against pale morning clouds in the background. Crisp daylight balances soft cool shadows across the mattress as translucent curtains billow lightly, captured from a slightly low three-quarter wide view with depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "twintails",
-      "horns",
-      "halo",
-      "camisole",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "lying on bed",
-      "bed sheets",
-      "pillow",
-      "morning light",
-      "sunbeam",
-      "blush",
-      "looking at viewer",
-      "medium shot"
+      "resting on pillows",
+      "looking to the side",
+      "off-camera gaze",
+      "rubbing eye",
+      "white pillows",
+      "cotton duvet",
+      "wooden headboard",
+      "folded linen cloth",
+      "charging cable",
+      "alarm clock",
+      "ceramic mug",
+      "side table",
+      "wooden dresser",
+      "sheer curtains",
+      "morning clouds",
+      "crisp daylight",
+      "cool shadows",
+      "lighting contrast",
+      "billowing curtain",
+      "slightly low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "peaceful bedroom",
+      "photo background",
+      "natural light"
     ],
     "negativeTokens": [],
-    "animaCaption": "Ako waking up on bed in a dark silk camisole, pulling up sheets with a flustered blush.",
+    "animaCaption": "She rests propped against white pillows in the sunlit bedroom, rubbing her eye while looking sideways at sunlit flooring. A cotton duvet mounds beside a pale wooden headboard and a folded linen cloth. An unplugged cable, a ceramic alarm clock, and a half-full mug sit casually on the side table. A low wooden dresser sits on the left, while glowing sheer curtains frame morning clouds in the right background. Crisp daylight balances cool mattress shadows as curtains billow lightly in a slightly low three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.85,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic alarm clock and mug on side table",
+        "bbox": [
+          0.54,
+          0.66,
+          0.84,
+          0.9
+        ]
+      },
+      {
+        "caption": "low wooden dresser with tidy tray on left",
+        "bbox": [
+          0.36,
+          0.02,
+          0.84,
+          0.22
+        ]
+      },
+      {
+        "caption": "glowing sheer curtains over tall morning window",
+        "bbox": [
+          0.06,
+          0.68,
+          0.5,
+          0.98
+        ]
+      }
+    ]
   }
 }

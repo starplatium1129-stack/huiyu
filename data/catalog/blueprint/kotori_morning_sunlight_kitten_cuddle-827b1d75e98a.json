@@ -1,51 +1,98 @@
 {
   "kind": "blueprint",
   "id": "kotori_morning_sunlight_kitten_cuddle",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2255,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kotori_morning_sunlight_kitten_cuddle",
     "characterId": "kotori_itsuka",
     "outfitId": "oversized_hoodie_loungewear",
-    "title": "五河琴里 · 晨曦软被中的红发甜梦",
+    "title": "五河琴里 · 晨曦软被间的慵懒初醒",
     "category": "私密温存",
-    "description": "清晨明朗的阳光洒在小巧可爱的床榻上。琴里抱着大号的白熊玩偶侧蜷在松软的薄被里，一件略大号的连帽衫从一侧肩头滑落，露出光滑洁白的小香肩。红色的长马尾凌乱地散在枕头四处，少女嘴里叼着一根珍宝珠棒棒糖的细棍，睡眼惺忪地微微睁开一只眼睛，露出甜软无比的晨起撒娇神情。",
-    "recommendedSize": "832x1216",
-    "location": "bright morning bedroom filled with sunshine",
-    "action": "红色的长马尾凌乱地散在枕头四处，少女嘴里叼着一根珍宝珠棒棒糖的细棍",
+    "description": "明媚温暖的晨间卧室内，大片日光铺满蓬松床褥，她侧蜷在柔软枕头堆里，轻咬一根细糖棍，半眯双眼望向窗边跳动的光斑。",
+    "recommendedSize": "1536x960",
+    "location": "阳光洒满的明亮晨间卧室大床",
+    "action": "侧蜷在柔软枕头与蓬松软被间，指尖轻拈糖果细棍，目光柔和望向窗外晨光",
     "timeOfDay": "morning",
-    "lighting": "bright morning sunlight spilling cheerfully across colorful bedroom",
-    "camera": "medium_shot",
-    "mood": "温存与俏皮",
-    "promptProse": "Curled up in a sunlit bed hugging a giant white teddy bear, Kotori wears an oversized hoodie slipping off one shoulder. Her red twintails are adorably tousled as she looks up with a sweet, sleepy morning smile.",
+    "lighting": "充足清澈的清晨自然光穿透窗帘照亮整个床面，色调温暖明朗",
+    "camera": "略微俯视的三分之二侧角广角构图，浅景深虚化床边闹钟",
+    "mood": "甜美、松弛、温暖而充满清晨睡意",
+    "promptProse": "She curls lazily on her side amidst plush white pillows and a fluffy duvet, resting one hand near a thin candy stick while turning her drowsy gaze off-camera toward bright patches of morning sunlight. Nearby sit a low pale-wood bedside stand holding an analog mint-green alarm clock and a small ceramic saucer near her feet. Clutter includes a folded striped linen cloth, a pair of open paperback comics, and a glass cup containing faint lemon water condensation. To the left stands a tall framed corkboard pinned with colorful doodles, to the right sunny wide windows draped in sheer curtains allow glowing daylight to spill across the floor, and a tidy bookshelf recedes into the background. Crisp golden morning illumination balances airy pale shadows as sheer fabric shifts lazily in the breeze, in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "itsuka kotori",
-      "twintails",
-      "hoodie",
-      "oversized hoodie",
-      "bare shoulders",
-      "collarbone",
-      "lying on bed",
-      "plush toy",
-      "pillow",
-      "morning light",
-      "sunbeam",
-      "bedroom",
-      "blush",
-      "sweet smile",
-      "looking at viewer",
-      "medium shot"
+      "curling on side",
+      "reclining",
+      "looking to the side",
+      "averted gaze",
+      "white pillows",
+      "fluffy duvet",
+      "candy stick",
+      "pale-wood nightstand",
+      "analog alarm clock",
+      "ceramic saucer",
+      "folded linen cloth",
+      "open comics",
+      "lemon water glass",
+      "corkboard",
+      "pinned doodles",
+      "wide window",
+      "sheer curtains",
+      "wooden floor",
+      "tidy bookshelf",
+      "sun patches",
+      "golden morning light",
+      "airy shadows",
+      "curtain swaying",
+      "morning",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "warm serene"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kotori hugging a plush toy on a sunlit bed in an oversized hoodie, smiling sleepily.",
+    "animaCaption": "She curls on her side among fluffy white pillows, holding a thin candy stick while gazing toward the sunlit window. A pale-wood bedside stand holds an analog alarm clock and a small ceramic saucer. Clutter includes a folded linen cloth, open comics, and a glass of lemon water. A corkboard hangs on the left, bright sheer curtains glow on the right, and a tidy bookshelf sits behind her. Warm golden morning light softens pale shadows as the curtain moves gently, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.26,
+      0.87,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a pale-wood nightstand holding a mint-green analog alarm clock and water glass",
+        "bbox": [
+          0.34,
+          0.04,
+          0.88,
+          0.24
+        ]
+      },
+      {
+        "caption": "bright wide bedroom windows framed by glowing sheer curtains",
+        "bbox": [
+          0.05,
+          0.74,
+          0.78,
+          0.98
+        ]
+      },
+      {
+        "caption": "a small folded linen cloth resting beside open paperback comics",
+        "bbox": [
+          0.7,
+          0.62,
+          0.94,
+          0.9
+        ]
+      }
+    ]
   }
 }

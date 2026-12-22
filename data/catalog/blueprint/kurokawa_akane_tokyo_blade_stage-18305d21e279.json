@@ -1,46 +1,61 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_tokyo_blade_stage",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 958,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:28:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
-    "action": "拔刀出鞘立于布景光中",
-    "camera": "cowboy shot, drawing katana",
+    "action": "舞台光束下屈膝俯身，半拔武士刀凝聚目光望向侧方",
+    "camera": "略低角度斜侧宽景抓拍，放大舞台纵深与光束戏剧张力，横图构图",
     "category": "舞台演出",
     "characterId": "kurokawa_akane",
     "coverageTags": [
       "iconic"
     ],
-    "description": "《东京之刃》舞台剧的决胜幕，黑川茜身着和风刺客戏服以纱姬之姿拔刀出鞘，蓝紫长发扬起，双瞳点亮为璀璨的星形——「这一刀，我要让整座剧场都记住纱姬的名字。」",
+    "description": "剧场追光刺破缭绕干冰烟雾，少女在木质舞台上低身压住重心，双手握住刀鞘与刀柄将武士刀缓缓半拔出鞘，锐利目光锁定侧方虚空。",
     "id": "kurokawa_akane_tokyo_blade_stage",
-    "lighting": "血色舞台光",
-    "location": "剧场舞台",
-    "mood": "演技爆发",
+    "lighting": "冷白高空追光束劈开靛蓝舞台暗影，刃口与飘浮烟尘泛出炽亮锋芒",
+    "location": "光束与干冰弥漫的剧场舞台",
+    "mood": "凛冽、张力拉满、高光瞬间",
     "negativeTokens": [],
     "outfitId": "sayahime_stage",
-    "promptProse": "Captured in an electrifying cowboy shot center-stage during the climactic act of Tokyo Blade, Akane stands in flowing theatrical assassin attire drawing her katana smoothly from its scabbard, her eyes blazing with luminous star-shaped pupils and fierce resolve. A piercing white overhead spotlight catches the emerging steel blade against deep blood-red stage lighting.",
+    "promptProse": "Crouching into a taut low stance on the dark stage planks, she steadies the lacquered scabbard and draws the steel katana halfway free while looking sharply to the side into the haze. A coiled grip wrap, cold blade reflections, and pale rosin dust across the boards sharpen the foreground. Spike-tape stage marks, blade scuffs on the wood grain, and a wooden prop rack tucked in the wings add live-theater authenticity. Black velvet side curtains and rigged truss cables recede to the left, while painted screens and amber footlights glow along the right. Piercing white overhead spotlights cut indigo shadows and swirling haze, fine dry-ice fog curls over the boards, photographed from a slightly low three-quarter candid wide angle with depth of field.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "crouching",
+      "low stance",
+      "looking to the side",
+      "intense expression",
+      "katana",
+      "scabbard",
+      "unsheathing",
       "theater stage",
-      "dramatic stage set",
-      "standing",
-      "unsheathing katana",
-      "right hand on hilt",
-      "left hand on scabbard",
-      "gleaming blade",
-      "star-shaped pupils",
-      "intense commanding gaze",
-      "looking at viewer",
-      "windblown hair",
-      "night performance",
-      "white overhead spotlight",
-      "crimson stage lighting",
-      "dramatic contrast",
-      "cowboy shot",
+      "dark wood floor",
+      "rosin dust",
+      "spike tape",
+      "scuff marks",
+      "velvet curtain",
+      "truss cables",
+      "folding screen",
+      "footlights",
+      "overhead spotlight",
+      "light beam",
+      "stage mist",
+      "dry ice fog",
+      "blade glint",
+      "warm and cool contrast",
+      "indigo shadows",
+      "dramatic lighting",
+      "night",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
       "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "stage",
       "katana",
@@ -54,7 +69,42 @@
       "performance"
     ],
     "timeOfDay": "夜晚",
-    "title": "黑川茜 · 东京之刃",
-    "animaCaption": "In a dramatic cowboy shot on a theater stage, she draws a katana from its scabbard with blazing star-shaped pupils as a white spotlight glints off the blade against blood-red stage lighting."
+    "title": "黑川茜 · 东京之刃的舞台刹那",
+    "animaCaption": "Crouched low on dark scuffed stage boards, she steadies the lacquered scabbard and draws the katana halfway free while looking fiercely to the side. Cold steel reflections and pale rosin dust across the planks sharpen the foreground. Spike-tape positioning marks, wood scuffs, and a hidden wooden stand in the wings bring live-theater truth. Black side curtains and truss lines vanish to the left, while painted screens and warm footlights glow on the right. Stark white overhead spotlights cut indigo shadows through curling stage mist, framed in a low candid wide angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "gleaming steel katana blade half-drawn from a dark lacquered scabbard",
+        "bbox": [
+          0.42,
+          0.56,
+          0.64,
+          0.84
+        ]
+      },
+      {
+        "caption": "painted theatrical folding screens lit warmly by low stage footlights",
+        "bbox": [
+          0.14,
+          0.68,
+          0.68,
+          0.98
+        ]
+      },
+      {
+        "caption": "heavy black stage curtains and overhead metal lighting rig cables",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.24
+        ]
+      }
+    ]
   }
 }

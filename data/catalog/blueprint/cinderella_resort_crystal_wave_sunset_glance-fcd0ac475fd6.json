@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cinderella_resort_crystal_wave_sunset_glance",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1815,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-08T12:02:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "cinderella_resort_crystal_wave_sunset_glance",
     "title": "灰姑娘 · 暮色海滨晶莹浪潮的水晶倒影",
@@ -12,14 +12,14 @@
     "characterId": "cinderella_nikke",
     "outfitId": "crystal_wave_resort",
     "adult": false,
-    "description": "落日熔金的私人海岛礁石滩上，晚霞将天空染成绚丽的紫红与浅金色。灰姑娘身穿由半透明珍珠蓝纱与纯白织物构成的度假泳装，纤腰盈盈一握，修长笔直的雪白玉腿在退潮的湿润沙滩上留下清浅印记。退去的潮水在平整的滩涂上形成了一整面水镜，完整倒映出她无暇的身影。海风吹起她及腰的银白长卷发，灰姑娘侧过脸看向镜头，唇角含着罕见的浅浅温柔笑意，轻声问出那句专属的执念：「指挥官……此刻映在海面的我，足够让你心动了吗？」",
+    "description": "落日余晖映照如镜的潮间带白沙滩上，她屈膝轻蹲在浅波边缘，指尖轻点泛着碎金晚霞的水面，侧目静赏晶莹倒影。",
     "location": "落日余晖下泛着水镜倒影的潮间带细白沙滩",
-    "action": "踏在退潮水镜沙滩上侧身回眸，海风扬起银白卷发与透光薄纱，展颜轻笑",
+    "action": "屈膝轻蹲于退潮水镜沙滩边，指尖轻触夕阳倒影水面",
     "timeOfDay": "黄昏",
-    "lighting": "紫红与金橙交融的壮丽暮色晚霞，海面波光粼粼的镜面折射",
-    "camera": "breathtaking panoramic beach shot, capturing her reflection on wet sand and sunset horizon",
-    "mood": "浪漫纯澈",
-    "recommendedSize": "1152x1536",
+    "lighting": "luminous rose-gold and lavender sunset sky mirrored across wet sand, crisp silhouette rims",
+    "camera": "low-angle wide shot skimming the mirror-like wet sand, cinematic depth of field，宽画幅",
+    "mood": "dreamy, crystalline, poetic twilight stillness",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "summer",
       "swimsuit",
@@ -45,30 +45,74 @@
       "wind"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sunset beach",
-      "wet sand",
-      "mirror water reflection",
-      "walking",
-      "barefoot",
-      "looking back",
-      "looking at viewer",
-      "tender smile",
-      "sea breeze",
-      "windblown hair",
-      "purple orange sky",
-      "golden sunset",
-      "warm rim light",
+      "photo background",
+      "mirror-like wet beach",
+      "twilight sunset tide",
+      "crouching on sand",
+      "touching water surface",
+      "looking sideways",
+      "dreamy gaze",
+      "tidal water reflection",
+      "thin expanding ripples",
+      "quartz pebbles",
+      "spiral seashells",
+      "silky damp white sand",
+      "smooth sea glass",
+      "translucent glass bead",
+      "faint footprints",
+      "lavender twilight clouds",
+      "rose-gold horizon",
+      "distant headland silhouette",
+      "soft white surf",
+      "sea mist glow",
+      "sunset mirror glare",
+      "cool indigo shadows",
+      "low-angle shot",
+      "surface-skimming view",
       "wide shot",
-      "full body",
-      "depth of field"
+      "cinematic depth of field",
+      "poetic stillness mood"
     ],
-    "promptProse": "Captured in a breathtaking panoramic full-body shot along the glassy wet tidal sands of a private cove at dusk, Cinderella walks barefoot through the shallow mirror-like water and turns back toward the viewer with a rare, tender smile as the coastal breeze lifts her silver curls and sheer wrap. Vibrant violet and amber sunset skies reflect cleanly across the wet sand.",
+    "promptProse": "She crouches delicately beside a glassy film of receding ocean tide, touching one fingertip to the mirror-like water surface while glancing sideways across the shimmering rose-gold reflection. Thin luminous ripples fan outward past translucent white quartz pebbles and delicate spiral shells half-buried in silky damp sand. Quiet shore details gather nearby with a clear glass bead charm, a discarded piece of smooth sea glass, and faint winding footprints leading backward. Open lavender-and-peach twilight skies stretch across the left horizon while distant silhouetted headlands and soft surf lines calm the right edge. Vibrant sunset reflections contrast deep indigo wave shadows as fine sea mist sparkles across the breeze, framed from a low-angle wide shot skimming the surface.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "allowRepeatedSubject": true,
-    "animaCaption": "In a panoramic full-body sunset beach shot, she walks barefoot across mirror-like wet sand turning back with a tender smile as sea breeze lifts her hair against a violet-and-gold sunset reflection."
+    "animaCaption": "She crouches gently on mirror-smooth tidal sand, tapping her fingertip against shallow glassy water while gazing sideways across the sunset reflection. Delicate glowing ripples spread around smooth quartz pebbles and tiny spiral shells pressed into damp white sand. A glistening piece of sea glass, a translucent bead, and soft fading footprints punctuate the empty shoreline. Radiant peach and violet dusk clouds fill the left sky while dark distant cliffs frame the right horizon. Rose-gold mirror glare contrasts cool indigo ripples as mist drifts softly across the surf, captured in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "mirror-smooth receding tide reflecting rose-gold dusk sky",
+        "bbox": [
+          0.62,
+          0.02,
+          0.96,
+          0.32
+        ]
+      },
+      {
+        "caption": "silhouetted coastal headlands beneath lavender sunset clouds",
+        "bbox": [
+          0.06,
+          0.7,
+          0.44,
+          0.98
+        ]
+      },
+      {
+        "caption": "spiral seashells and sea glass embedded in damp sand",
+        "bbox": [
+          0.7,
+          0.7,
+          0.94,
+          0.94
+        ]
+      }
+    ]
   }
 }

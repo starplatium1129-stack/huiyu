@@ -1,47 +1,58 @@
 {
   "kind": "blueprint",
   "id": "himeragi_yukina_cotton_camisole_night_confession",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2742,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-08T13:12:09.860563600+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "himeragi_yukina_cotton_camisole_night_confession",
     "characterId": "himeragi_yukina",
     "outfitId": "pure_white_cotton_camisole",
-    "title": "姬柊雪菜 · 静夜床榻的白棉吊带私语",
+    "title": "姬柊雪菜 · 静夜床榻的枕畔私语",
     "category": "私密温存",
-    "description": "深夜弦神岛的公寓卧室内，床头台灯的光芒昏暗而温暖。雪菜身穿纯白细吊带纯棉睡裙坐在床头，乌黑的长发松散垂在光滑的背脊与胸前。她怀中抱着松软白枕，赤足在被单边缘微露。褐眸水光盈盈，面对近在咫尺的目光，少女脸颊泛着滚烫的红晕，微启温软唇瓣轻声诉说着心底最真实的爱恋。",
-    "action": "坐在床畔怀抱棉枕微红面颊，双眸温柔含情望向视角",
-    "recommendedSize": "1152x1536",
+    "description": "静谧的深夜公寓卧室内，她坐在床畔怀抱柔软棉枕，微红脸颊侧首望向窗外静谧月色。",
+    "action": "盘坐在床头软垫上轻轻抱着白色棉枕，微微低头侧望窗外柔和的夜色与城市灯点",
+    "recommendedSize": "1536x960",
     "location": "弦神岛公寓卧室床头",
     "timeOfDay": "静谧深夜",
-    "lighting": "暖黄床头台灯柔光与微暗卧室内景",
-    "camera": "半身中景平视，焦距虚化背景床幔",
-    "mood": "温柔动情，深闺私语",
-    "promptProse": "In a tranquil apartment bedroom late at night, Yukina sits comfortably on her bed bathed in warm amber lamplight. Dressed in a delicate white cotton camisole with thin shoulder straps, she hugs a soft white pillow against her chest. Her silky dark hair falls naturally across bare shoulders, while her blushing cheeks and tender amber-brown eyes gaze softly at the viewer with an earnest, loving confession.",
+    "lighting": "暖色床头小灯勾勒出棉枕边缘与柔白床单，与窗外青蓝夜空形成安静对比",
+    "camera": "略高斜侧广角抓拍，利用床头台灯与窗帘纵深营造私密静谧感",
+    "mood": "温柔、含蓄、安心静谧",
+    "promptProse": "She sits tucked beside the headboard of a modest apartment bed, hugging a soft white cotton pillow closely to her chest while turning her gaze away toward the quiet night window. Folded cream blankets, a small wooden alarm clock, and a glowing warm bedside lamp frame the cozy sleeping area. A pocket paperback with a paper bookmark, a glass of water, and a slender hair ribbon rest casually on the small shelf nearby. Sheer drapes hang still beside distant city lights on the left, a narrow bookshelf filled with school binders rises on the right, and plain plaster walls form a calm background. Warm yellow lamp glow contrasts softly with cool indigo night air beyond the glass as curtain edges drift lightly, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "solo",
       "sitting on bed",
-      "in bed",
       "hugging pillow",
-      "pillow",
-      "white camisole",
-      "spaghetti straps",
-      "bare shoulders",
-      "collarbone",
-      "looking at viewer",
-      "blush",
-      "gentle smile",
-      "tender expression",
-      "bedroom",
-      "lamp",
-      "warm lighting",
-      "soft shadows",
-      "medium shot"
+      "looking away",
+      "looking out window",
+      "quiet pose",
+      "white cotton pillow",
+      "cream blankets",
+      "wooden alarm clock",
+      "warm bedside lamp",
+      "paperback book",
+      "bookmark",
+      "water glass",
+      "slender ribbon",
+      "bedside shelf",
+      "sheer curtains",
+      "distant city lights",
+      "narrow bookshelf",
+      "paper binders",
+      "apartment bedroom",
+      "plaster wall",
+      "warm yellow light",
+      "indigo night glow",
+      "swaying drapes",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "gentle intimate mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Sitting on the bed hugging a pillow under warm lamplight, her cheeks flushed with sweet loving confession.",
+    "animaCaption": "She sits near the headboard hugging a soft white pillow, turning her head away toward the dark night window. Layered cream blankets, a small wooden clock, and a warm bedside lamp frame the quiet bed corner. A bookmarked paperback, a clear water glass, and a thin ribbon clutter the narrow shelf next to her. City lights glimmer past sheer drapes on the left, a tidy bookshelf stands on the right, and calm walls enclose the rear. Soft amber lamplight meets cool indigo night shadows as curtains sway faintly, captured in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -50,6 +61,41 @@
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.87,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm bedside lamp and wooden clock on small shelf",
+        "bbox": [
+          0.38,
+          0.72,
+          0.82,
+          0.95
+        ]
+      },
+      {
+        "caption": "night window with sheer drapes and faint city lights",
+        "bbox": [
+          0.06,
+          0.03,
+          0.74,
+          0.26
+        ]
+      },
+      {
+        "caption": "folded cream blanket corner near bed edge",
+        "bbox": [
+          0.68,
+          0.14,
+          0.94,
+          0.38
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_motorcycle_helmet",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2987,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "hoshiguma_arknights_motorcycle_helmet",
     "characterId": "hoshiguma_arknights",
     "outfitId": "standard",
     "title": "星熊 · 头盔上的贴纸",
     "category": "泰拉日常",
-    "description": "她擦掉头盔上的灰，发现旧贴纸边角卷了起来。星熊把它压平，说这张还能再用一阵。",
-    "location": "车库门口",
-    "action": "擦拭摩托车头盔",
+    "description": "上午车库门口阳光明亮，她坐在翻扣的蓝色塑料周转箱上，一手托稳亮面摩托车头盔，另一手用干布仔细擦拭护目镜与可爱贴纸。",
+    "location": "上午卷帘门敞开的车库门口空地",
+    "action": "坐在塑料箱上低头扶稳摩托车头盔，指尖持布细擦护目镜与侧面小贴纸",
     "timeOfDay": "上午",
-    "lighting": "车库侧光",
-    "camera": "中景，头盔和车辆局部同框",
-    "mood": "闲适",
+    "lighting": "清朗上午阳光斜照水泥地与头盔曲面，反射出锐利天空高光",
+    "camera": "微俯斜三分之二广角构图，带车库内景阴影对比",
+    "mood": "爽利、踏实而带点反差童趣的晴朗上午",
     "sceneTags": [
       "standing",
       "holding motorcycle helmet",
@@ -26,26 +26,77 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "Standing just outside a sunlit garage, Hoshiguma gently wipes dust off her motorcycle helmet with a soft cloth. In the background, part of her powerful motorcycle is visible, gleaming under the clear morning daylight, while toolboxes and garage equipment are neatly organized, adding to the authentic, casual environment.",
-    "animaCaption": "Standing just outside a sunlit garage with her motorcycle parked behind her, she wipes dust from her helmet using a soft cloth. Clear morning side light glints across the curved shell and tidy toolboxes.",
+    "promptProse": "She sits solidly on an overturned plastic milk crate just outside an open garage bay, cradling a glossy dark motorcycle helmet while wiping its visor stickers carefully with a folded cotton cloth and looking down. On the concrete slab beside her sit a blue polish bottle, a coiled orange air hose, and a small chrome ratchet wrench. Faint tire dust, oil speckles, and scattered yellow leaf scraps mark the bright sunlit driveway near her feet. A raised corrugated steel shutter frames the left wall, sunlit green shrubs border the right driveway, and the shadowed silhouette of a parked motorcycle rests deep inside the rear garage. Crisp morning sun sparkles on curved visor glass against deep cool garage shadows in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits on an overturned plastic crate outside the open garage, cradling a dark motorcycle helmet while wiping visor stickers with a cloth and looking down. A polish bottle, orange air hose, and chrome wrench rest nearby on concrete. Tire dust, oil flecks, and stray dry leaves speckle the bright driveway. A steel shutter frames the left, green shrubs border the right, and a parked motorcycle rests behind in shade. Morning sun glints off curved glass in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "holding motorcycle helmet",
-      "garage",
-      "motorcycle",
-      "daylight",
-      "medium shot",
-      "sunlit garage",
-      "toolboxes",
-      "casual environment"
+      "sitting on crate",
+      "looking down",
+      "off-camera gaze",
+      "motorcycle helmet",
+      "visor stickers",
+      "cotton cloth",
+      "plastic crate",
+      "polish bottle",
+      "orange air hose",
+      "chrome wrench",
+      "concrete driveway",
+      "tire dust",
+      "corrugated shutter",
+      "green shrubs",
+      "parked motorcycle",
+      "open garage",
+      "morning sunlight",
+      "cool garage shade",
+      "glossy reflection",
+      "casual maintenance",
+      "slightly elevated view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "glossy dark motorcycle helmet with stickers",
+        "bbox": [
+          0.46,
+          0.5,
+          0.72,
+          0.72
+        ]
+      },
+      {
+        "caption": "corrugated steel garage bay door",
+        "bbox": [
+          0.06,
+          0.03,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "coiled orange air hose and wrench",
+        "bbox": [
+          0.68,
+          0.68,
+          0.9,
+          0.9
+        ]
+      }
+    ]
   }
 }

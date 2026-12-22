@@ -1,42 +1,54 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_halo_street_evening",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 631,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "靠着灯柱，百无聊赖地踢石子",
-    "camera": "cool slightly low three-quarter street-corner full-body angle along glowing neon lamppost and wet reflective curb",
+    "action": "倚靠在夜市灯柱旁轻踢路边石子，侧头望向霓虹街巷",
+    "camera": "low-angle three-quarter candid wide shot down the market alley, shallow depth of field",
     "category": "泰拉都市",
     "characterId": "exusiai_arknights",
-    "description": "夜幕降临的龙门街头路灯下，能天使背靠着冰凉的金属灯柱，百无聊赖地用鞋尖踢着路边的小石子，头顶的光环随着微风忽明忽暗。看到迎面走来的你，她两眼瞬间亮起——「太慢啦老板！我都在这里等了你整整十五分钟了，待会儿必须罚你请我吃两份苹果派！」",
+    "description": "夜晚的龙门夜市口华灯初上，街道洋溢着热闹烟火气。她倚靠在金属灯柱旁，轻踢着路边小石子，偏头望向霓虹交织的街巷。",
     "id": "exusiai_arknights_halo_street_evening",
-    "lighting": "neon and lantern glow",
+    "lighting": "vibrant magenta and warm amber neon street signage against cool asphalt shadows",
     "location": "龙门夜市口",
-    "mood": "松弛等待",
+    "mood": "lively, casual, urban",
     "negativeTokens": [],
     "outfitId": "midnight_courier",
-    "promptProse": "Framed from a cool slightly low three-quarter full-body perspective on a glowing evening street corner, Exusiai leans against a lamppost nudging a roadside stone with her boot as neon signs and warm lanterns catch her reflective courier coat.",
+    "promptProse": "Leaning one shoulder lazily against a painted steel lamppost at the entrance of a bustling night market, she looks sideways down the neon alley while nudging a tiny pebble across the pavement. A glowing red paper lantern cluster, a metal street bollard, and a wooden crate stacked with fresh citrus sit near the curb beside her. Crushed drink cans, damp asphalt puddles reflecting signage, and stray fallen skewers litter the shadowed gutter edge. Food stall awnings draped with warm bulbs line the left lane, layered vertical neon signs crowd the right facades, and steam drifts across distant shoppers in the background. Magenta and amber neon light splashes across cool blue-black asphalt shadows as rising stall steam curls upward, framed in a low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "leaning",
-      "lamppost",
-      "neon lights",
-      "street",
-      "evening",
-      "full body",
-      "looking at viewer",
-      "stone",
-      "lantern light",
-      "reflection",
-      "from below",
-      "slightly low angle",
+      "leaning on lamppost",
+      "looking to the side",
+      "off-camera gaze",
+      "painted steel lamppost",
+      "kicking small pebble",
+      "red paper lanterns",
+      "metal bollard",
+      "wooden crate",
+      "fresh oranges",
+      "damp asphalt",
+      "puddle reflections",
+      "crushed soda can",
+      "paper wrappers",
+      "food stall awnings",
+      "warm string bulbs",
+      "vertical neon signs",
+      "night market alley",
+      "rising steam",
+      "blurred crowd",
+      "magenta neon glow",
+      "warm amber light",
+      "cool asphalt shadows",
+      "urban night scene",
+      "low-angle view",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "night_market",
       "lantern",
@@ -50,6 +62,41 @@
     ],
     "timeOfDay": "夜晚",
     "title": "能天使 · 华灯初上",
-    "animaCaption": "Framed from a cool slightly low three-quarter full-body street angle under neon and lantern light, she leans casually against the lamppost nudging a pebble with one boot and glancing up toward you."
+    "animaCaption": "She leans her shoulder against a steel lamppost at a night market corner, gazing sideways down the neon alley while nudging a pebble on the ground. Clustered red paper lanterns, a metal bollard, and a wooden crate of oranges sit near the curb beside her. Damp pavement puddles, a crushed soda can, and scattered paper wrappers rest along the shadowed gutter. Canvas food awnings line the left alley, glowing vertical signs crowd the right buildings, and hazy steam blurs the crowd behind. Vibrant magenta and amber neon hits cool dark asphalt shadows as rising steam swirls in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.91,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden crate filled with fresh oranges beside metal street bollard",
+        "bbox": [
+          0.64,
+          0.08,
+          0.92,
+          0.3
+        ]
+      },
+      {
+        "caption": "glowing vertical neon signs stacked on right alley facade",
+        "bbox": [
+          0.06,
+          0.68,
+          0.6,
+          0.96
+        ]
+      },
+      {
+        "caption": "cluster of red paper lanterns hanging under market awning",
+        "bbox": [
+          0.04,
+          0.04,
+          0.34,
+          0.27
+        ]
+      }
+    ]
   }
 }

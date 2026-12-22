@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "hori_kyouko_sfw_b5_10",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1558,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "hori_kyouko_sfw_b5_10",
-    "title": "堀京子 · 发廊前的犹豫",
+    "title": "堀京子 · 发廊橱窗前的犹豫",
     "category": "日常生活",
     "characterId": "hori_kyouko",
     "outfitId": "sfw_school",
-    "description": "（后期短发伏笔）商业街发廊橱窗前，她驻足看着短发造型的海报，抬手比划自己剪掉长发的位置；神情在期待与不舍之间，是角色时间线的重要瞬间。",
-    "location": "商业街发廊橱窗",
-    "action": "看短发海报，抬手比量自己剪去长发后的长度。",
+    "description": "日间商业街微风轻拂，她微蹲在发廊玻璃橱窗前，一手轻拢自己发梢贴近短发海报比量长度，侧头陷入可爱的小犹豫。",
+    "location": "日间商业街明亮的发廊玻璃橱窗前",
+    "action": "微蹲在发廊橱窗海报前，指尖捏起长发尾比划短发长度，微微歪头思索",
     "timeOfDay": "日间",
-    "lighting": "soft_light",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常、细腻表情",
+    "lighting": "明亮晴朗日光洒在玻璃橱窗与人行道上，隐约映出街道倒影",
+    "camera": "略低斜三分之二广角构图，带橱窗与街景纵深",
+    "mood": "轻松、真实而带有生活小纠结的日间街头",
     "sceneTags": [
       "hair_salon",
       "shop_window",
@@ -30,23 +30,37 @@
       "soft_light",
       "medium_shot"
     ],
-    "promptProse": "Facing the salon's short-hair poster, she gathers her own long hair at the imagined cutting line and studies it in the window reflection; soft shop light falls along the hair in her hand.",
+    "promptProse": "She crouches lightly near the bright glass storefront of a neighborhood hair salon, holding a loose end of her hair near a framed short-style poster while looking sideways with quiet hesitation. Inside the window rest potted monstera leaves, clear amber shampoo bottles, and a small white easel holding a chalk hours sign. Drifting windblown leaves, faint window reflections, and clean pale concrete seams mark the sidewalk near her feet. A striped canvas doorway shades the left frame, sunlit bicycle racks sit further right, and blurred pastel street awnings stretch calmly down the lane behind her. Crisp midday daylight sparkles off clean glass against cool shaded shop interiors in a low-angle candid three-quarter wide shot.",
     "promptTokens": [
-      "standing",
+      "crouching",
+      "looking to the side",
+      "off-camera gaze",
+      "salon window",
+      "framed poster",
+      "hair end",
+      "monstera plant",
+      "amber bottles",
+      "chalk easel",
+      "glass reflections",
+      "concrete sidewalk",
+      "stray leaves",
+      "striped awning",
+      "bicycle rack",
       "shopping street",
-      "salon shop window",
-      "haircut poster",
-      "holding long hair",
-      "measuring hair length",
-      "window reflection",
-      "thoughtful expression",
-      "soft daylight",
-      "warm shop light",
+      "pastel awnings",
+      "midday sunlight",
+      "cool interior shade",
+      "clear sky",
+      "candid moment",
+      "everyday hesitation",
+      "low-angle view",
       "three-quarter view",
-      "medium shot"
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,6 +71,41 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "allowRepeatedSubject": true,
-    "animaCaption": "Pausing by a salon window beside a short-hair poster, Hori holds her long hair at shoulder length, studying her reflection with wistful curiosity. Soft daylight and shop light gloss her strands."
+    "animaCaption": "She crouches near a neighborhood salon glass window, comparing a loose hair end to a short-style poster while looking sideways thoughtfully. Potted monstera leaves, amber bottles, and a chalk hours easel sit just behind the pane. Stray leaves and soft street reflections dot the sunlit sidewalk near her feet. A striped awning frames the left, bicycle racks line the right, and pastel shops recede behind. Bright midday sun glints on glass against cool shop shade in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.23,
+      0.34,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "framed salon hairstyle poster in glass window",
+        "bbox": [
+          0.16,
+          0.08,
+          0.66,
+          0.31
+        ]
+      },
+      {
+        "caption": "potted monstera and chalk easel inside",
+        "bbox": [
+          0.54,
+          0.66,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "sunlit street awning and bicycle racks",
+        "bbox": [
+          0.14,
+          0.72,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

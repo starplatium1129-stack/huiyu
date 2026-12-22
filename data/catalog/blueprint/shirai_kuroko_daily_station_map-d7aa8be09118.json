@@ -1,40 +1,56 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_daily_station_map",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2018,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "shirai_kuroko_daily_station_map",
     "title": "白井黑子 · 下一站换哪条线",
-    "description": "车站入口风有些大，黑子拢住短斗篷，低头核对手里的折页地图。确认路线后，她把地图转过来，指给你看要换乘的位置。",
+    "description": "冬日白昼微风清冽，她靠在车站入口雨棚护栏旁低头展开折页路线图仔细核对换乘站。",
     "promptTokens": [
-      "safe",
       "1girl",
-      "solo",
-      "standing",
+      "leaning against railing",
+      "looking down",
+      "holding map",
+      "route map",
       "train station",
-      "folded map",
-      "pointing",
-      "cape",
-      "looking at viewer",
-      "overcast",
+      "entrance canopy",
+      "steel railing",
+      "paper cup",
+      "steam",
       "winter",
-      "sunlight",
-      "soft lighting"
+      "daytime",
+      "automatic doors",
+      "transit sign",
+      "tactile paving",
+      "dry leaves",
+      "bare trees",
+      "city street",
+      "concrete ledge",
+      "cold air",
+      "crisp sunlight",
+      "cool shadows",
+      "everyday life",
+      "candid",
+      "slightly elevated",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "At a station entrance on a cool day, Kuroko wears a gray wool cape over a cream knit dress and brown tights. She holds a folded route map toward the viewer and points to a transfer mark. Diffuse winter daylight reaches her face beneath the station canopy.",
-    "animaCaption": "The route map shows simple colored lines and marks without requiring readable lettering.",
-    "camera": "cowboy shot",
-    "recommendedSize": "832x1216",
-    "lighting": "diffuse winter daylight",
-    "location": "车站入口的雨棚下",
+    "promptProse": "Leaning her hip lightly against a frosted brushed-steel railing beneath a station entrance canopy, she looks down intently while unfolding a crisp rail route map with both hands. A compact commuter pouch and steaming paper coffee cup rest along the wide concrete ledge beside her. Dry winter leaves gather against the curb corner, faint scuff marks cross yellow tactile tiles near her feet, and breath condenses in the chilly air. Glass automatic doors and illuminated transit signs glow inside the entrance to the left, while bare street trees and winter traffic sweep past on the right. Crisp winter sunlight highlights white map folds against cool steel shadows as steam curls from the cup, framed from a slightly elevated three-quarter candid wide angle with depth of field.",
+    "animaCaption": "Leaning against a steel railing under a station canopy, she looks down carefully while opening a folded rail route map in both hands. A commuter pouch and steaming paper coffee cup rest on the concrete ledge beside her. Dry leaves collect near yellow tactile paving tiles near her feet. Glass automatic doors and backlit transit signs frame the left, while bare winter trees and street traffic stretch on the right. Bright winter daylight contrasts with cool shade as gentle steam rises, captured in a slightly elevated three-quarter candid wide shot.",
+    "camera": "略高俯角三分之四广角抓拍，浅景深",
+    "recommendedSize": "1536x960",
+    "lighting": "清朗冬日斜阳穿过透明雨棚骨架，与金属护栏冷色反光相映",
+    "location": "冬日车站入口雨棚护栏下",
     "characterId": "shirai_kuroko",
     "outfitId": "winter_cape",
-    "action": "把折页路线图转向你并指出换乘位置",
+    "action": "靠在车站雨棚护栏旁低头展开折页路线图核对换乘站",
     "timeOfDay": "冬日白昼",
-    "mood": "确认路线的从容",
+    "mood": "利落轻快的出行日常",
     "category": "日常相处",
     "sceneTags": [
       "standing",
@@ -52,6 +68,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.36,
+      0.88,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "unfolded crisp paper rail route map in hands",
+        "bbox": [
+          0.43,
+          0.38,
+          0.6,
+          0.56
+        ]
+      },
+      {
+        "caption": "steaming paper coffee cup and commuter pouch on ledge",
+        "bbox": [
+          0.56,
+          0.64,
+          0.78,
+          0.84
+        ]
+      },
+      {
+        "caption": "illuminated station entrance doors and transit sign",
+        "bbox": [
+          0.1,
+          0.03,
+          0.82,
+          0.3
+        ]
+      }
     ]
   }
 }

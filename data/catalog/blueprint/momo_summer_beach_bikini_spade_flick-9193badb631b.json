@@ -1,56 +1,61 @@
 {
   "kind": "blueprint",
   "id": "momo_summer_beach_bikini_spade_flick",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1249,
   "createdAt": null,
-  "updatedAt": "2026-10-30T12:52:30.480291800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "踩在清凉海水中侧身回眸，浅紫比基尼勾勒极致三围，爱心尾巴在水中划水挑逗",
-    "camera": "cowboy shot, three-quarter view, dutch angle",
+    "action": "悠然坐在浅水浪花拂过的细腻白沙上，一手向后轻撑湿润沙面，另一手指尖轻拨清凉海水，目光偏望闪亮海平面",
+    "camera": "略低机位广角侧拍，前景泡沫浪花与远方棕榈岬角层次开阔",
     "category": "盛夏海滨",
     "characterId": "momo_velia_deviluke",
     "coverageTags": [
       "summer"
     ],
-    "description": "碧海连天的热带海岛沙滩上，浪花欢快拍打礁石。梦梦身穿一套极度惹火的浅紫色荷叶边细带分体比基尼，饱满沉甸甸的玉乳与纤细柔软的柳腰形成了完美的沙漏曲线。她站在清澈的海水泡沫中侧身回眸，金色细链腰链在腰腹微晃，身后的黑色爱心恶魔尾巴尖端狡黠地在海水中轻划水花，眼神带着令人心跳加速的挑逗——「梨斗先生，视线移不开了吗？想看的话……可以再靠近一点哦♪」",
+    "description": "正午的海岛细白沙滩碧波荡漾，阳光在水面洒满碎钻般高光，她坐在清凉浅水与白沙交界处，一手轻撑沙滩，侧头望向无垠碧海与浪花。",
     "id": "momo_summer_beach_bikini_spade_flick",
-    "lighting": "热带日光从侧后方照亮发梢与肩侧轮廓，碧绿海浪反光补亮脸庞，浪峰与白色泡沫闪烁高光",
-    "location": "热带海岛细白沙滩浅水浪花边",
-    "mood": "娇媚撩人",
+    "lighting": "明朗盛夏阳光直射海面，清澈蓝绿浅浪与耀眼白沙映出通透高亮反光",
+    "location": "热带海岛细白沙滩与浅水浪花边",
+    "mood": "清爽、绚烂、充满盛夏海滨活力",
     "negativeTokens": [
       "nude",
       "multiple tails",
       "overexposure"
     ],
     "outfitId": "summer_bikini",
-    "promptProse": "Momo stands amid foamy turquoise surf and turns toward the viewer with a gentle smile, one hand near her shoulder and the other relaxed at her side. Frame her from head to mid-thigh in a gently tilted three-quarter view. Breaking waves fill the background immediately behind her, with the distant coastline at the top of the frame. Sunlight rims her windblown hair, reflected sea light illuminates her face, and caustic patterns and bright glints move across the waves. Her single heart-tipped tail curves along the water.",
+    "promptProse": "She sits playfully in the gentle turquoise shallows along the bright white sandbar, leaning back onto one palm while trailing her fingers through foaming surf and looking away toward the shimmering ocean horizon. Smooth coral pebbles, a woven straw sun mat, and a pair of resting seashells sit neatly above the wet tide line. Scattered seafoam bubbles, sparkling water droplets, and tiny wet sand ripples pattern the sunlit beach edge. On the left, leaning tropical palm trees shade a quiet rocky cove; on the right, translucent azure waves roll smoothly from distant puffy summer clouds toward the shore. Brilliant midday sunlight bounces crisply across dancing water ripples in a low-angle three-quarter candid wide shot with bright crisp depth of field.",
     "promptTokens": [
-      "standing",
-      "looking back",
-      "gentle smile",
-      "windblown hair",
-      "wet skin",
-      "single tail",
-      "hand up",
-      "arm at side",
-      "ocean waves",
-      "waves",
-      "sea foam",
-      "water splash",
-      "sunlight",
-      "backlighting",
-      "rim light",
-      "reflected light",
-      "sun glint",
-      "caustics",
-      "detailed background",
-      "cinematic lighting",
-      "distant coastline",
-      "cowboy shot",
-      "dutch angle"
+      "sitting in shallows",
+      "trailing fingers in water",
+      "looking away",
+      "white sand beach",
+      "turquoise waves",
+      "foaming surf",
+      "coral pebbles",
+      "woven straw mat",
+      "seashells",
+      "wet tide line",
+      "seafoam bubbles",
+      "water droplets",
+      "sand ripples",
+      "tropical palm trees",
+      "rocky cove",
+      "azure horizon",
+      "puffy summer clouds",
+      "midday sunlight",
+      "sparkling reflections",
+      "clear shallow water",
+      "vivid coastal light",
+      "gentle sea breeze",
+      "open beach",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "bright depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "beach",
       "ocean_waves",
@@ -62,9 +67,44 @@
       "seductive_smile"
     ],
     "timeOfDay": "正午",
-    "title": "梦梦 · 碧波金沙的浅紫比基尼回眸",
+    "title": "梦梦 · 碧波金沙的盛夏浅滩",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Foamy turquoise breakers fill the background immediately behind her, with the distant coast at the top of the tilted frame. Her single heart-tipped tail curves along the water."
+    "animaCaption": "She sits in the turquoise shallows along the white sandbar, leaning back on one hand while trailing fingers through surf and looking away at the ocean. Coral pebbles, a woven straw mat, and seashells rest above the tide line. Seafoam bubbles, sparkling droplets, and wet ripples pattern the shore. Palm trees shade a rocky cove on the left, while azure waves roll under summer clouds on the right. Bright midday sun dances on water in a low-angle three-quarter candid wide shot with depth of field.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven straw mat and seashells resting above tide line",
+        "bbox": [
+          0.64,
+          0.1,
+          0.88,
+          0.34
+        ]
+      },
+      {
+        "caption": "leaning tropical palm trees shading rocky cove",
+        "bbox": [
+          0.06,
+          0.04,
+          0.48,
+          0.28
+        ]
+      },
+      {
+        "caption": "clear turquoise waves rolling under summer clouds",
+        "bbox": [
+          0.22,
+          0.68,
+          0.72,
+          0.96
+        ]
+      }
+    ]
   }
 }

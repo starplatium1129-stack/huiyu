@@ -1,44 +1,56 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_ruins_rune_decoding",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2818,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "eta_shadow_ruins_rune_decoding",
     "characterId": "eta_shadow",
     "outfitId": "ruins_explorer",
     "title": "埃塔 · 古代遗迹的密纹解读",
     "category": "建筑天才",
-    "description": "古代遗迹深处，埃塔举着拓印纸贴在刻满密纹的石壁上。别人要研究三个月的古代文字，她看一眼就打着哈欠说出了大意。",
-    "recommendedSize": "832x1216",
-    "location": "ancient ruins chamber with rune-covered stone walls, fallen pillars and dust in light shafts",
-    "action": "举着拓印纸贴在石壁上，打着哈欠轻松解译出古代遗迹密纹",
+    "description": "阳光从倾颓石顶斜洒进尘埃飞舞的古代遗迹密室，她蹲在雕满密纹的石壁旁，轻压泛黄拓印纸，侧头打着轻柔的哈欠。",
+    "recommendedSize": "1536x960",
+    "location": "刻满古代密纹的石室与倒塌石柱遗迹",
+    "action": "蹲在斑驳石壁前按住拓印纸，一手轻托炭笔，微侧过头望向斜照的光束",
     "timeOfDay": "day",
-    "lighting": "遗迹裂缝漏下的光柱与尘埃",
-    "camera": "full body, slightly low-angle three-quarter view inside the towering stone ruins",
-    "mood": "神秘幽邃",
-    "promptProse": "Seen from a slightly low three-quarter full-body perspective amidst toppled pillars inside an ancient stone chamber, Eta stands in dusty explorer shorts, boots, and backpack holding a charcoal rubbing sheet flat against a rune-carved wall while suppressing a sleepy yawn beneath slanted shafts of dusty daylight.",
+    "lighting": "倾斜天光穿透断顶照亮悬浮尘埃与石刻沟槽",
+    "camera": "略低斜角广角构图，突出高大石壁纵深",
+    "mood": "慵懒、古朴而充满探秘感的午后时光",
+    "promptProse": "She crouches beside a rune-carved sandstone wall, pressing a curled parchment rubbing flat with one palm while looking sideways into a slanting sunbeam. On the dusty floor sit an open leather satchel, sticks of dark charcoal, and a brass folding lantern beside her knee. Fallen mortar crumbs, dried moss tufts, and rolled spare sheets clutter the cracked flagstones nearby. A shattered marble pillar leans diagonally along the left foreground, sunlit carved arches step down the right wall, and deep shadowed vaults recede behind her. Warm shafts of daylight catch drifting dust motes against cool stone gloom in a low-angle candid wide shot.",
     "promptTokens": [
-      "standing",
-      "yawning",
-      "sleepy",
-      "holding paper",
-      "stone wall",
-      "runes",
-      "ruins",
-      "pillar",
-      "rubble",
-      "light rays",
-      "dust",
-      "day",
-      "three quarter view",
-      "full body",
-      "slightly low angle"
+      "crouching",
+      "looking to the side",
+      "off-camera gaze",
+      "rune-carved wall",
+      "parchment rubbing",
+      "sandstone texture",
+      "leather satchel",
+      "charcoal sticks",
+      "brass lantern",
+      "cracked flagstones",
+      "mortar crumbs",
+      "dry moss",
+      "rolled papers",
+      "fallen pillar",
+      "ancient arches",
+      "shadowed vaults",
+      "ancient ruins",
+      "sunbeam shafts",
+      "floating dust",
+      "warm sunlight",
+      "cool stone shadows",
+      "depth of field",
+      "low-angle view",
+      "candid wide shot",
+      "three-quarter view",
+      "quiet atmosphere",
+      "archaeological clutter"
     ],
     "negativeTokens": [],
-    "animaCaption": "Framed from a slightly low three-quarter full-body angle inside the shadowed ancient ruins, Eta presses a rubbing sheet against a rune-carved wall while stifling a lazy yawn. Slanted shafts of daylight pierce cracked ceiling stone, illuminating drifting dust around her explorer gear.",
+    "animaCaption": "She crouches beside a rune-carved sandstone wall, flattening a parchment rubbing with one hand while looking sideways into a bright sunbeam. An open leather satchel, charcoal sticks, and a brass lantern rest on the floor beside her. Mortar crumbs, dry moss, and rolled spare sheets scatter across cracked flagstones. A fallen pillar slants along the left edge, carved arches line the right, and shadowed vaults recede behind. Golden light shafts illuminate drifting dust against cool stone shade in a low-angle wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -55,6 +67,41 @@
       "three_quarter_view",
       "low_angle",
       "full_body"
+    ],
+    "mossCharacterBox": [
+      0.27,
+      0.36,
+      0.88,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "open leather satchel and charcoal sticks",
+        "bbox": [
+          0.68,
+          0.14,
+          0.9,
+          0.34
+        ]
+      },
+      {
+        "caption": "fallen marble pillar in rubble",
+        "bbox": [
+          0.2,
+          0.02,
+          0.78,
+          0.25
+        ]
+      },
+      {
+        "caption": "carved sandstone arches in sunbeam",
+        "bbox": [
+          0.1,
+          0.68,
+          0.76,
+          0.97
+        ]
+      }
     ]
   }
 }

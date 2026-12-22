@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "mita_miside_cappie_arcade_rhythm",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19133,
   "createdAt": "2026-12-20T05:36:44.128094600+00:00",
-  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "mita_miside_cappie_arcade_rhythm",
     "characterId": "mita_miside",
     "title": "米塔 · 霓虹音乐房的活力节拍对决",
     "category": "现代日常",
-    "action": "压低双色鸭舌帽檐，一手叉腰一手将发光游戏手柄递向镜头，俏皮眨眼邀你开局",
-    "location": "点缀粉蓝霓虹灯带与复古街机音箱的温馨游戏音乐房",
+    "action": "盘腿坐在懒人沙发上双手操作发光手柄盯住屏幕",
+    "location": "霓虹灯带与复古街机音箱环绕的游戏音乐房",
     "timeOfDay": "夜晚",
-    "lighting": "粉红与电光蓝双色霓虹环境光交错打亮帽檐与笑脸，背景主机屏幕与灯带晕开动感虚化",
-    "camera": "cowboy shot, dynamic slight dutch angle, vivid rim light",
-    "mood": "元气爆棚、古灵精怪、令人忘却烦恼的街头电玩活力",
+    "lighting": "粉紫与青蓝霓虹灯带双色对冲，在桌面与地面投下鲜明反光",
+    "camera": "略高斜侧广角抓拍，将手柄、音箱与显示器同时收入画面",
+    "mood": "元气热烈，充满节奏感与沉浸感",
     "adult": false,
     "sampleRating": "All",
     "kreaStyleHint": "anime_key_visual",
     "animaStyleHint": "anime_key_visual",
-    "description": "房间四周的粉蓝霓虹灯带随着鼓点轻轻闪烁，墙边摆满节奏音游设备与复古手办。戴着可爱双色鸭舌帽的米塔正兴奋地转过身，戴着露指手套的手朝你递出第二支手柄，另一手轻扶帽檐，冲你调皮地眨起一只蓝眸——「发什么呆呀！今天这局节拍对决要是输给了我，可是要听我安排一整晚的哦！」",
+    "description": "夜晚点缀粉蓝霓虹灯带的音乐游戏房里，她盘腿坐在柔软懒人沙发上双手紧握发光手柄，全神贯注盯着前方的屏幕。",
     "outfitId": "cappie_cool_street",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -36,20 +36,36 @@
       "cappie"
     ],
     "promptTokens": [
-      "cozy neon gaming bedroom",
-      "pink and blue neon LED strips",
+      "1girl",
+      "solo",
+      "sitting",
+      "cross-legged",
+      "beanbag",
+      "looking to the side",
+      "excited smile",
+      "game controller",
+      "glowing controller",
+      "gaming room",
+      "neon lights",
+      "magenta neon",
+      "cyan neon",
       "retro speakers",
-      "standing",
-      "one hand on hip",
-      "offering game controller toward viewer",
-      "playful wink",
-      "bright mischievous grin",
-      "looking at viewer",
-      "vivid magenta and cyan rim lighting",
-      "glowing screen bokeh",
-      "cowboy shot",
-      "slight dutch angle",
-      "dynamic pose"
+      "equalizer bar",
+      "soda can",
+      "low table",
+      "charging cable",
+      "vinyl coasters",
+      "woven rug",
+      "pixel posters",
+      "game cartridges",
+      "night",
+      "cozy bedroom",
+      "dual-tone lighting",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [
       "knife",
@@ -57,10 +73,45 @@
       "horror",
       "gloomy"
     ],
-    "promptProse": "Shot from a lively cowboy-shot angle with a playful slight dutch tilt inside a neon-accented bedroom gaming corner at night, Mita stands with one hand on her hip holding out a game controller toward the viewer with a bright, mischievous wink. Vibrant magenta and cyan LED rim lights sparkle across her cap and cropped hoodie.",
-    "animaCaption": "In a dynamic neon-lit cowboy shot inside a cozy gaming room, she stands with one hand on her hip offering a game controller toward the viewer with a playful wink under pink and cyan LED rim light.",
+    "promptProse": "She sits cross-legged on a plush floor beanbag, leaning forward and looking sideways toward the rhythm screen while both hands tap rapidly on a glowing wireless game controller. Retro wooden studio speakers, an LED equalizer bar, and an opened soda can with a bent straw crowd the low coffee table beside her. A coiled USB charging cable, a pair of colorful vinyl coasters, and a crumpled snack wrapper rest near her feet on the woven rug. Magenta neon strips and framed pixel posters glow brightly to the left, while cyan ambient shelving and stacked game cartridges line the right background. Saturated pink and cyan neon contrast sharply against dark bedroom shadows as subtle screen flicker lights her hands in a slightly elevated three-quarter wide shot with depth of field.",
+    "animaCaption": "Sitting cross-legged on a floor beanbag, she leans forward looking toward the screen while tapping a glowing game controller. Retro studio speakers, an LED equalizer, and an open soda can sit on the low table nearby. A charging cable, vinyl coasters, and a snack wrapper lie near her feet on the woven rug. Magenta neon strips and posters light the left wall, while cyan shelves and game cartridges fill the right. Pink and cyan neon contrast with dark room shadows as screen glow flickers across a candid wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.87,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "retro studio speaker glowing with neon light",
+        "bbox": [
+          0.22,
+          0.04,
+          0.66,
+          0.25
+        ]
+      },
+      {
+        "caption": "low table with open soda can and equalizer bar",
+        "bbox": [
+          0.56,
+          0.66,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "glowing game cartridges on cyan illuminated shelf",
+        "bbox": [
+          0.12,
+          0.72,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_r18_study_night",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 157,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:24:04.535022900+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "tohsaka_rin_r18_study_night",
-    "title": "远坂凛 · 魔术工坊的深红兔女郎试穿",
+    "title": "远坂凛 · 深夜书斋的桌案小憩",
     "category": "成人",
     "characterId": "tohsaka_rin",
-    "description": "深夜远坂邸地下魔术工坊内，红宝石在炼金台前泛着温润的魔术光芒。凛反向跨坐在高背木椅上，身着合身紧致的深红乳胶兔女郎服，头顶兔耳微偏，双手搭在椅背边缘。深红衣装勾勒出柔美腰线，锁骨与双肩在暖调灯光下格外细腻。她微微撅起嘴唇，双颊染着傲娇的红晕直视前方的你——「笨蛋！明明是魔术礼装的适应性测试……你在看哪里啊！敢乱想的话，直接用宝石魔术把你轰飞！」",
-    "location": "远坂宅书斋",
-    "action": "反向跨坐于工坊木椅，双手搭在椅背，身穿深红兔女郎服，双颊微红傲娇直视观众",
+    "description": "深夜魔术书斋中，她反坐在木质工坊椅上，双臂搭着椅背低头审视案头的星图与笔记。",
+    "location": "古典魔术宅邸书斋，厚重实木工坊桌、堆叠古籍与铜制台灯",
+    "action": "反向跨坐在雕花木椅上，双手自然交叠在椅背顶端，视线偏向一旁摊开的星图卷轴与台灯",
     "timeOfDay": "深夜",
-    "lighting": "红宝石灼热魔力光芒与古典暖黄油灯",
-    "camera": "front view, eye level, medium shot",
-    "mood": "名门大小姐的自信高雅与暗夜魅力",
+    "lighting": "绿色玻璃罩台灯洒下温暖聚焦光束，书架与角落隐入幽深暗影",
+    "camera": "略高角度四分之三广角取景，自然浅景深",
+    "mood": "专注、幽静、古典、沉稳",
     "sceneTags": [
       "workshop",
       "magic_study",
@@ -28,29 +28,41 @@
       "facing_viewer",
       "eye_contact"
     ],
-    "promptProse": "Rin Tohsaka sits backwards astride a wooden chair inside her family study at night, both hands resting along the chair back as she faces the viewer with flushed cheeks and a proud pout. Dressed in a glossy crimson strapless corset bunny suit with bunny ears, bowtie, and black thighhighs, she is illuminated by glowing magic rubies and a warm amber oil lamp.",
+    "promptProse": "She sits astride a carved wooden workshop chair facing backward with both arms folded loosely along the curved top rail, looking off to the side toward an unfurled star chart across the desk. A heavy oak workbench holds a brass desk lamp with a green glass shade, an open leather notebook, and a velvet pouch spilling cut rubies. Scattered quill pens beside a chipped inkwell, brass calipers, and stacked reference volumes with cloth bookmarks clutter the edge of the tabletop. High timber bookshelves vanish into shadow along the left wall, while a tall leaded-glass window reveals dark pine silhouettes under a starry sky in the right background. Warm pool of desk lamp light contrasts against cool indigo moonlight as fine dust sparkles mid-air in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "sitting backwards",
+      "sitting backward",
       "wooden chair",
-      "hands on chair back",
-      "blush",
-      "pout",
-      "looking at viewer",
-      "study",
-      "bookshelf",
-      "glowing rubies",
-      "oil lamp",
-      "warm amber light",
-      "front view",
-      "eye level",
-      "medium shot"
+      "arms on backrest",
+      "looking to the side",
+      "star chart",
+      "classical study",
+      "oak workbench",
+      "brass desk lamp",
+      "green glass shade",
+      "leather notebook",
+      "velvet pouch",
+      "cut rubies",
+      "quill pens",
+      "inkwell",
+      "brass calipers",
+      "stacked books",
+      "bookshelves",
+      "leaded-glass window",
+      "pine trees",
+      "starry sky",
+      "warm lamplight",
+      "cool moonlight",
+      "dust motes",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -68,10 +80,45 @@
     "adultArtistHint": "@tiv",
     "outfitId": "bunny_suit",
     "sampleRating": "R15",
-    "animaCaption": "Sitting backwards astride a wooden study chair with both hands gripping the backrest, she wears a glossy crimson strapless bunny suit and black thighhighs while facing the viewer with a flushed, haughty pout. Glowing red rubies and a warm oil lamp gleam across the glossy bodice.",
+    "animaCaption": "She sits backward on a carved wooden chair with arms resting on the rail, looking aside at a star chart. An oak workbench holds a green-shaded brass lamp, an open leather notebook, and a pouch of red gemstones. Quill pens, a glass inkwell, brass calipers, and stacked books clutter the desk edge. Tall bookshelves recede along the left wall, while a leaded window shows dark pines and stars on the right. Warm lamplight contrasts with cool moonlight as dust floats in a slightly elevated three-quarter view, candid wide shot.",
     "coverageTags": [
       "iconic"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.25,
+      0.87,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "Green-shaded brass desk lamp illuminating open notebook",
+        "bbox": [
+          0.42,
+          0.05,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "Tall leaded-glass window with night pine trees",
+        "bbox": [
+          0.06,
+          0.75,
+          0.56,
+          0.97
+        ]
+      },
+      {
+        "caption": "Stacked antique books and brass calipers on oak edge",
+        "bbox": [
+          0.68,
+          0.74,
+          0.9,
+          0.95
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "rose_oriana_snowy_mountain_pass_rebel_stand",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2551,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "rose_oriana_snowy_mountain_pass_rebel_stand",
     "characterId": "rose_oriana",
     "outfitId": "oriana_knight_uniform",
     "title": "萝丝 · 复古咖啡馆的信笺私语",
     "category": "心海幻境",
-    "description": "午后暖意融融的复古街角咖啡馆里，木质餐桌上摆着精致的黄铜墨水瓶与摊开的羊皮信纸。萝丝手握羽毛笔，金色的卷发在午后暖光中流淌着柔和光泽。她写了几行便羞红了脸，悄悄用信纸遮住半张脸，从信纸上方探出一双满是崇拜与依恋的琥珀色眼眸，偷看着坐在对面的少年。",
-    "location": "cozy vintage street corner cafe booth, wooden table, lace curtains, warm interior",
-    "action": "手握羽毛笔，金色的卷发在午后暖光中流淌着柔和光泽，写了几行便羞红了脸",
+    "description": "午后温馨的复古街角咖啡馆窗边，蕾丝窗帘过滤出柔和暖光。她坐在木桌前手握羽毛笔，低头在精致信笺上书写，脸颊泛起淡淡红晕。",
+    "location": "铺着蕾丝窗帘的温馨复古街角咖啡馆卡座",
+    "action": "坐在窗边木桌前手握羽毛笔，低头在精致信笺上书写，脸颊泛红",
     "timeOfDay": "afternoon",
-    "lighting": "warm afternoon sunlight streaming through window, soft golden ambient glow",
-    "camera": "medium shot, eye level",
-    "mood": "温存与动情",
+    "lighting": "穿过蕾丝窗帘的柔白午后日光与复古琥珀壁灯",
+    "camera": "略高斜侧三分之二广角，前排玻璃花瓶虚化",
+    "mood": "古典温柔、羞涩雅致",
     "sceneTags": [
       "cafe",
       "wooden_table",
@@ -33,27 +33,40 @@
       "warm_lighting",
       "medium_shot"
     ],
-    "promptProse": "Sitting across a wooden cafe table by the sunlit window, blonde princess Rose Oriana holds an elegant quill pen above handwritten stationery, blushing with pure devoted affection as she shyly peeks over the letter.",
+    "promptProse": "She sits upright in a cushioned vintage cafe window booth, poised with a cream feather quill pen while looking down intently to write neat looping lines across fine stationery with softly flushed cheeks. A small faceted glass inkwell and a polished brass wax stamp rest safely near a delicate porcelain teacup along the dark wood table edge. Curled parchment shavings, a tiny crimson wax seal drop, and a folded linen handkerchief gather subtly beside the stationery stack. On the left, delicate white lace curtains filter soft airy afternoon light onto polished floorboards, while on the right dark mahogany paneling, antique framed mirrors, and brass sconces glow warmly inward. Luminous pearl daylight blends smoothly into warm amber cafe shadows as soft dust dances in the window beam, photographed from a slightly elevated candid wide angle.",
     "promptTokens": [
-      "cafe",
-      "table",
-      "chair",
-      "sitting",
-      "window",
-      "quill",
-      "letter",
-      "stationery",
-      "holding pen",
-      "blush",
-      "shy smile",
-      "peeking",
-      "looking at viewer",
-      "warm lighting",
-      "sunlight",
-      "medium shot"
+      "sitting in vintage booth",
+      "writing with quill pen",
+      "looking down",
+      "flushed cheeks",
+      "off-camera gaze",
+      "white feather quill",
+      "cream stationery paper",
+      "glass inkwell",
+      "brass wax stamp",
+      "crimson sealing wax",
+      "ivory envelopes",
+      "porcelain teacup",
+      "folded linen cloth",
+      "dark mahogany table",
+      "white lace curtains",
+      "antique framed mirror",
+      "amber wall sconces",
+      "classic corner cafe",
+      "warm wood paneling",
+      "soft afternoon daylight",
+      "window dust motes",
+      "warm cafe shadows",
+      "romantic vintage mood",
+      "delicate paper grain",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Holding a quill pen over handwritten stationery at a sunlit cafe table, she peeks shyly with an earnest blushing gaze.",
-    "recommendedSize": "832x1216",
+    "animaCaption": "She sits gracefully in a dark wooden booth inside a vintage corner cafe, gripping a white feather quill while looking down with rosy cheeks to write. A cut-glass inkwell, brass wax stamp, and tiny porcelain teacup line the polished tabletop. Ivory envelopes, a drop of red sealing wax, and a folded linen cloth complete the corner. On the left, sunlit lace curtains drape beside the window, while antique paneling and amber sconces soften the right background. Creamy afternoon sun merges with rich shadowed wood as floating dust catches light, shot in an elevated candid wide view.",
+    "recommendedSize": "1536x960",
     "negativeTokens": [
       "sword",
       "weapon",
@@ -63,6 +76,41 @@
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.87,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "cream stationery letter paired with white feather quill and glass inkwell",
+        "bbox": [
+          0.58,
+          0.34,
+          0.86,
+          0.64
+        ]
+      },
+      {
+        "caption": "delicate white lace curtains glowing warmly inside sunlit cafe window",
+        "bbox": [
+          0.06,
+          0.04,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "brass wax stamp beside red sealing wax drop and small porcelain teacup",
+        "bbox": [
+          0.56,
+          0.66,
+          0.8,
+          0.88
+        ]
+      }
+    ]
   }
 }

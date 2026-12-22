@@ -1,49 +1,100 @@
 {
   "kind": "blueprint",
   "id": "epsilon_slime_sculpt_mirror_check",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2480,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "epsilon_slime_sculpt_mirror_check",
     "characterId": "epsilon_shadow",
     "outfitId": "slime_bodysuit",
-    "title": "厄普西隆 · 起居室内衣镜前的曲线微调",
+    "title": "厄普西隆 · 梳妆镜前的香氛整理",
     "category": "傲娇秘辛",
-    "description": "私密起居室内的高大全身镜前，厄普西隆神情专注地调控着胸口史莱姆战服的聚拢弧度，突然察觉身后房门开启，瞬间双手捂胸、满脸通红地慌乱回眸。",
-    "recommendedSize": "832x1216",
-    "location": "opulent private dressing room before an ornate gilded full-length mirror",
-    "action": "神情专注地调控着胸口史莱姆战服的聚拢弧度，突然察觉身后房门开启",
+    "description": "夜间华丽私人起居室的雕花全身镜前，她端坐于软垫凳上专注整理桌上的首饰与水晶香氛瓶。",
+    "recommendedSize": "1536x960",
+    "location": "摆有镀金全身镜与梳妆台的奢华起居室",
+    "action": "坐于天鹅绒圆凳上微倾身体，轻扶香氛瓶塞，凝视镜中倒影",
     "timeOfDay": "night",
-    "lighting": "warm vanity sconce lighting reflecting in the mirror",
-    "camera": "close-up",
-    "mood": "傲娇与动情",
-    "promptProse": "In front of a dressing room mirror, blue-haired elf Epsilon covers her chest with hands in deep blushing embarrassment.",
+    "lighting": "镜前烛台暖黄柔光与窗外冷蓝月色形成精致冷暖对撞",
+    "camera": "微俯三分之二斜角广角抓拍，利用镜面制造纵深",
+    "mood": "精致、隐秘、略带害羞的专注",
+    "promptProse": "Sitting upright on a tufted velvet stool before an ornate gilded vanity mirror, she leans forward slightly and touches the glass stopper of a cut-crystal perfume bottle while looking intently to the side at her angled reflection. Open lacquer jewelry trays holding pearl studs and silver hairpins spread across the polished marble tabletop in the foreground. A coiled satin hair tie, stray face powder flecks, and a small folded linen cloth rest near her feet and along the vanity edge. Heavy velvet drapery frames a tall arched night window to the left, while carved walnut shelving lined with leather-bound volumes rises into shadow on the right. Warm amber sconce light reflects across the gilded frame against cool moonlight through the pane as a faint curl of candle smoke drifts upward, shot from a slightly elevated candid wide angle.",
     "promptTokens": [
-      "indoors",
-      "dressing room",
-      "ornate gilded mirror",
-      "mirror reflection",
-      "standing",
-      "covering chest",
-      "hands on chest",
-      "head turned",
-      "looking at viewer",
-      "heavy blush",
-      "flustered",
-      "startled",
-      "wall sconce",
-      "warm vanity lighting",
-      "three-quarter view",
-      "eye level"
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning forward",
+      "looking to the side",
+      "pointy ears",
+      "velvet stool",
+      "gilded mirror",
+      "vanity table",
+      "perfume bottle",
+      "crystal stopper",
+      "jewelry tray",
+      "pearl studs",
+      "silver hairpins",
+      "marble tabletop",
+      "linen cloth",
+      "hair tie",
+      "powder flecks",
+      "candle sconce",
+      "velvet curtains",
+      "arched window",
+      "bookshelf",
+      "night",
+      "private dressing room",
+      "warm amber light",
+      "cool moonlight",
+      "candle smoke",
+      "reflection",
+      "slightly elevated angle",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Caught before a gilded mirror in her dressing room, she presses both hands over her black bodysuit and turns with a bright blush. Warm vanity sconces glow in the glass behind her startled gaze.",
+    "animaCaption": "She sits on a velvet stool before a gilded vanity mirror, touching a crystal perfume stopper while looking to the side at her reflection. Open jewelry trays with pearl studs and silver hairpins line the marble tabletop ahead. A stray satin hair tie, dusted powder, and a folded linen cloth lie near her feet. Thick curtains frame a moonlit window to the left, while walnut shelves fill the shadow on the right. Warm sconce glow meets cool moonlight as faint candle smoke curls in a slightly elevated wide candid shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "sceneTags": []
+    "sceneTags": [],
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "ornate gilded vanity mirror frame on the wall",
+        "bbox": [
+          0.06,
+          0.08,
+          0.7,
+          0.34
+        ]
+      },
+      {
+        "caption": "marble vanity counter with jewelry trays and perfume",
+        "bbox": [
+          0.58,
+          0.62,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "tall arched night window with heavy drapes",
+        "bbox": [
+          0.08,
+          0.74,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

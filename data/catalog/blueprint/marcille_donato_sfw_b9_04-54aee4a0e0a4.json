@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "marcille_donato_sfw_b9_04",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1719,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:28:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "marcille_donato_sfw_b9_04",
-    "title": "玛露希尔 · 迷宫营地的精灵花嫁",
+    "title": "玛露希尔 · 迷宫营地的暮光仪式",
     "category": "圣洁花嫁",
     "characterId": "marcille_donato",
     "outfitId": "sfw_bridal",
-    "description": "玛露希尔穿着蓝白婚袍站在魔法阵与营火之间，长金发的辫子被头纱轻轻托起；她把捧花举到胸前，先紧张地确认魔法阵没有画错，之后才对镜头露出认真又灿烂的笑。",
-    "location": "dungeon camp ceremonial clearing",
-    "action": "营地魔法阵旁检查最后一枚符文，确认无误后举花灿烂微笑",
+    "description": "黄昏微暗的迷宫营地空地上，精灵少女蹲跪在发光蓝纹魔法阵边缘，细心用粉笔补全最后一枚符文，身旁温暖篝火与荧光花朵相映成辉。",
+    "location": "迷宫营地暮光仪式空地",
+    "action": "蹲跪在魔法阵边缘细心描画最后一枚发光符文",
     "timeOfDay": "黄昏",
-    "lighting": "orange firelight mixed with blue magic glow",
-    "camera": "medium full shot, vertical framing",
-    "mood": "认真精灵法师的花嫁仪式",
+    "lighting": "地面青蓝仪式符文冷光与篝火炽暖橘红火光在两侧脸颊形成鲜明反差",
+    "camera": "略低角度斜侧宽景抓拍，将光环法阵与营地火堆一并收入，横图构图",
+    "mood": "神圣、温暖、奇幻微光",
     "sceneTags": [
       "wedding_dress",
       "bridal_veil",
@@ -30,27 +30,43 @@
       "firelight",
       "twilight"
     ],
-    "promptProse": "Framed vertically in a vivid three-quarter cowboy shot at a dungeon camp clearing at twilight, Marcille stands between a glowing blue ceremonial rune circle and a warm crackling campfire, cradling a bouquet of luminous flowers at her chest and flashing an earnest, radiant smile toward the viewer. Warm amber firelight and cool azure magic glow illuminate opposite sides of her gown.",
+    "promptProse": "Crouching on one knee beside a glowing azure rune circle, she traces the final glyph into mossy earth with a pale chalk stylus while looking down intently. An open leather grimoire, luminous camp blossoms, and a wooden bowl of chalk dust anchor the foreground. Dry twigs, a sooty iron kettle beside a flat stone, and coiled hemp rope near her feet give warm dungeon-camp realism. Glowing blue geometric runes shimmer brightly to the left, while a crackling amber campfire beneath ancient twilight roots throws warm sparks on the right. Sapphire magic light collides with flickering hearthfire gold, floating embers and arcane dust drift upward, captured from a slightly low three-quarter candid wide angle with depth of field.",
     "promptTokens": [
-      "dungeon clearing",
-      "glowing magic circle",
-      "crackling campfire",
-      "standing",
-      "holding bridal bouquet",
-      "glowing flowers",
-      "both hands at chest",
-      "looking at viewer",
-      "earnest radiant smile",
+      "1girl",
+      "solo",
+      "pointy ears",
+      "kneeling",
+      "crouching",
+      "looking down",
+      "focused expression",
+      "magic circle",
+      "glowing runes",
+      "chalk stylus",
+      "grimoire",
+      "luminous flowers",
+      "chalk bowl",
+      "campfire",
+      "crackling flames",
+      "iron kettle",
+      "twigs",
+      "hemp rope",
+      "mossy earth",
+      "dungeon camp",
+      "ancient roots",
+      "floating embers",
+      "arcane dust",
+      "blue and orange lighting",
+      "warm and cool contrast",
       "twilight",
-      "warm orange firelight",
-      "cool blue rune glow",
-      "dual color lighting",
-      "cowboy shot",
+      "fantasy",
+      "low angle",
       "three-quarter view",
+      "wide shot",
+      "candid",
       "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -60,6 +76,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "In a vertical three-quarter cowboy shot between a campfire and glowing blue magic circle, she stands cradling luminous flowers at her chest with a radiant smile lit by warm firelight and blue rune glow."
+    "animaCaption": "Kneeling at the rim of a glowing blue rune circle, she draws the final symbol with a chalk stylus while looking down with deep focus. An open leather grimoire, luminous camp flowers, and a chalk bowl sit close in the foreground. Dry twigs, a sooty kettle by flat stones, and coiled rope near her feet lend lived-in camp realism. Shining azure runes spread across mossy earth to the left, while a crackling campfire casts warm amber glow on the right. Cool arcane light meets warm firelight amid rising embers, shot in a slightly low candid wide angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.86,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing blue geometric rune circle etched delicately into damp mossy earth",
+        "bbox": [
+          0.58,
+          0.04,
+          0.9,
+          0.38
+        ]
+      },
+      {
+        "caption": "open leather grimoire resting beside luminous wild blossoms and chalk bowl",
+        "bbox": [
+          0.46,
+          0.08,
+          0.66,
+          0.3
+        ]
+      },
+      {
+        "caption": "crackling amber campfire ringed with flat stones and a sooty iron kettle",
+        "bbox": [
+          0.42,
+          0.68,
+          0.86,
+          0.96
+        ]
+      }
+    ]
   }
 }

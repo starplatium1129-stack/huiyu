@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "virtuosa_arknights_concert_program",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3098,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-11-06T14:56:43.159Z",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "virtuosa_arknights_concert_program",
     "characterId": "virtuosa_arknights",
     "outfitId": "diversity_oneness",
-    "title": "塑心 · 音乐会之前",
+    "title": "塑心 · 音乐会开场前的节目单",
     "category": "泰拉日常",
-    "description": "她翻到今晚的曲目，指给你看其中一首，说想听听这次的演奏会有什么不同。",
-    "location": "音乐厅门厅",
-    "action": "优雅倚靠着漆黑大提琴箱，修长手指翻阅着今晚的独奏音乐会节目单",
+    "description": "夜晚的音乐厅门厅金碧辉煌，她斜倚在漆黑大提琴箱旁低坐于石柱基座边，修长手指轻轻翻阅今晚的独奏音乐会节目单，目光垂落在纸页间。",
+    "location": "灯火典雅的音乐厅大理石门厅",
+    "action": "坐在石柱矮沿上斜倚大提琴箱翻阅节目单，视线垂落在纸页上",
     "timeOfDay": "夜晚",
-    "lighting": "门厅金色灯光",
-    "camera": "中景，节目单与大厅同框",
-    "mood": "期待",
+    "lighting": "吊灯散发的暖金色光辉在大理石柱与漆黑琴箱上折射出优雅高光",
+    "camera": "略微抬高的四分之三角度广角构图，门厅拱廊纵深舒展",
+    "mood": "优雅、神秘、开演前的微澜",
     "sceneTags": [
       "standing",
       "holding program",
@@ -25,30 +25,79 @@
       "warm light",
       "medium shot"
     ],
-    "promptProse": "Virtuosa leans gracefully against her upright glossy cello case in the concert hall foyer, slender fingers browsing a gold-embossed recital program. Behind her, towering marble pillars and deep red velvet drapes reflect warm luminescence from overhead crystal chandeliers across the polished floor.",
-    "animaCaption": "Leaning against her black cello case, she flips through the concert programme booklet and highlights a piece with a slight, expectant tilt of her head.",
+    "promptProse": "She sits poised along a low marble column plinth while leaning lightly against a glossy black cello case, looking down calmly as her slender fingers turn the crisp pages of an evening concert program. A brass velvet stanchion post stands nearby beside a potted parlor palm and a small silver brochure rack. Stray folded ticket stubs, faint lamp reflections across marble tiles, and a tiny dropped petal scatter along the border. Arched gilded entrance doors brighten the left lobby while sweeping chandelier balconies and shadowed foyer columns recede toward the right side. Rich golden lobby light glows softly against dark polished lacquer in a slightly elevated three-quarter candid wide shot with lush depth of field.",
+    "animaCaption": "She sits on a marble column plinth leaning against a glossy black cello case, looking down while reading a concert program. A velvet stanchion, a parlor palm, and a brochure rack stand close by. Ticket stubs, tile reflections, and a petal dot the border. Gilded entrance doors brighten the left lobby, while chandelier balconies recede right. Rich golden chandelier light glows warmly against polished dark lacquer and marble columns in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "standing",
-      "leaning against cello case",
-      "holding concert program",
-      "open booklet",
-      "glossy hardcase",
-      "concert hall foyer",
-      "marble pillars",
-      "red velvet drapes",
-      "crystal chandelier",
-      "warm golden light",
-      "polished marble floor",
-      "elegant pose",
-      "medium shot"
+      "1girl",
+      "sitting",
+      "leaning on case",
+      "looking down",
+      "concert program",
+      "cello case",
+      "marble lobby",
+      "column plinth",
+      "velvet stanchion",
+      "potted palm",
+      "brochure rack",
+      "ticket stub",
+      "marble reflections",
+      "gilded doors",
+      "chandelier",
+      "balcony foyer",
+      "golden light",
+      "warm glow",
+      "dark lacquer",
+      "elegant mood",
+      "evening concert",
+      "quiet anticipation",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glossy black hard cello case leaning against the marble plinth",
+        "bbox": [
+          0.22,
+          0.56,
+          0.86,
+          0.78
+        ]
+      },
+      {
+        "caption": "arched gilded entrance doors framed by bright marble lobby columns",
+        "bbox": [
+          0.08,
+          0.02,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "a brass velvet stanchion beside a potted parlor palm",
+        "bbox": [
+          0.44,
+          0.72,
+          0.88,
+          0.94
+        ]
+      }
+    ]
   }
 }

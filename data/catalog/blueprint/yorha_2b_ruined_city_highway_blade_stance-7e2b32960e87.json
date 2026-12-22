@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_ruined_city_highway_blade_stance",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1108,
   "createdAt": null,
-  "updatedAt": "2026-12-08T13:05:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "yorha_2b_ruined_city_highway_blade_stance",
     "title": "2B · 废墟倾塌高架的白之契约持刃",
@@ -14,13 +14,13 @@
     "coverageTags": [
       "iconic"
     ],
-    "description": "被巨树与青苔彻底吞噬的人类废墟都市高架桥断崖边，狂风猎猎作响。2B 屹立在倾塌的钢筋混凝土边缘，黑色眼罩遮挡着视线却掩盖不住周身的肃杀剑意。纯白太刀「白之契约」在半空悬浮蓄势待发，哥特战斗裙的高开叉裙摆随风翻涌，露出纯白紧身连体衣与修长结实的黑皮靴大腿——「全机体……歼灭指令确认。」",
-    "location": "废墟都市断裂高架公路边缘悬崖",
-    "action": "手按虚空悬浮长刀独立断桥，海风吹卷羽毛裙摆与银白短发，英姿冷峻肃杀",
+    "description": "下午海风吹过断裂的城市高架桥面，她稳稳单膝跪坐在碎裂混凝土边缘，手按悬浮长刀剑柄，目光冷峻地望向风沙弥漫的废墟远方。",
+    "location": "废墟都市断裂高架公路边缘",
+    "action": "单膝蹲跪在断裂高架混凝土残沿，一手稳按静悬于身侧的修长刀柄，侧目望向海风呼啸的废墟天际线",
     "timeOfDay": "下午",
-    "lighting": "废墟大楼林立间穿透的冷冽日光与长刀白刃冷白寒芒",
-    "camera": "full body, low angle, broken highway and ruined city visible",
-    "mood": "孤高决绝",
+    "lighting": "阴云缝隙漏下的苍白午后斜光映亮刀锋寒芒与碎石灰尘，与沉郁废墟色调形成冷冽反差",
+    "camera": "略低角度的辽阔斜侧广角，突出断裂钢筋混凝土与高空纵深压迫感，宽画幅",
+    "mood": "凛冽、肃杀、在风声中蓄势待发的静寂决战前夕",
     "sceneTags": [
       "ruins",
       "overgrown",
@@ -32,30 +32,76 @@
       "blindfold",
       "wind"
     ],
-    "promptProse": "Captured from a striking low full-body angle atop a collapsed concrete highway overpass overlooking a moss-overgrown ruined metropolis, 2B stands poised against gale winds that sweep her feathered battle skirt while her white katana Virtuous Contract floats independently beside her ready to strike. Cold afternoon daylight glints sharply off the blade.",
+    "promptProse": "She kneels on one knee near the jagged concrete lip of a collapsed city highway, resting one hand firmly against the hilt of a sleek white-hilted sword while looking sideways across the ruined skyline. Scattered beside her lie bent rusted rebar rods, cracked asphalt chunks covered in dry moss, and a shattered guardrail bolt gleaming in dust. Details include faded yellow road paint flaking across weathered slabs, dry weeds sprouting rigidly from deep fissures, and tiny grit pebbles blown by the wind. To the left, sheared bridge piers plunge toward foggy overgrown valleys; to the right, crumbling skyscraper skeletons vanish into pale overcast mist; behind, silver storm clouds hang low above distant coastal hills. Cool pale daylight contrasts against deep slate concrete shadows as windborne dust curls across the broken highway edge, in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "collapsed concrete highway edge",
-      "overgrown ruined city skyscrapers",
-      "moss and giant trees",
-      "standing",
-      "floating white katana beside her",
-      "Virtuous Contract",
-      "black blindfold",
-      "cool stoic combat stance",
-      "strong wind",
-      "billowing feathered skirt",
-      "afternoon",
-      "cold crisp daylight",
-      "gleaming silver blade",
-      "from below",
-      "low angle",
-      "full body",
-      "depth of field"
+      "kneeling on concrete edge",
+      "hand on sword hilt",
+      "looking away at skyline",
+      "collapsed city highway",
+      "sleek long blade",
+      "jagged concrete slab",
+      "bent rusted rebar",
+      "mossy asphalt chunks",
+      "shattered guardrail bolt",
+      "faded yellow road paint",
+      "dry fissure weeds",
+      "blowing dust grit",
+      "sheared bridge piers",
+      "overgrown foggy valley",
+      "ruined skyscraper skeletons",
+      "pale overcast mist",
+      "silver storm clouds",
+      "distant coastal hills",
+      "cool pale daylight",
+      "deep slate shadows",
+      "blade metal glint",
+      "windborne dust",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "shallow depth of field",
+      "stoic ruin mood",
+      "sci-fi wasteland"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "From a striking low full-body angle on a collapsed highway above moss-overgrown ruins, she stands poised in high wind with her white katana floating beside her in cold afternoon daylight."
+    "animaCaption": "She kneels on one knee beside a collapsed highway edge, hand braced on a sleek sword hilt while gazing sideways over the ruins. Bent rebar, mossy asphalt chunks, and a shattered bolt scatter nearby. Faded yellow road paint, dry fissure weeds, and blowing grit mark the slab. Sheared piers drop into foggy valleys left, skyscraper skeletons fade right, and storm clouds loom over hills behind. Pale daylight meets deep slate shadows as dust swirls past in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.86,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "bent rusted rebar rods",
+        "bbox": [
+          0.58,
+          0.66,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "mossy cracked asphalt slab",
+        "bbox": [
+          0.7,
+          0.1,
+          0.9,
+          0.36
+        ]
+      },
+      {
+        "caption": "ruined distant skyscrapers",
+        "bbox": [
+          0.1,
+          0.6,
+          0.48,
+          0.92
+        ]
+      }
+    ]
   }
 }

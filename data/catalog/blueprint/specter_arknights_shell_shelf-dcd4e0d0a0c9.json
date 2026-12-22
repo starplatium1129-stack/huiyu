@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "specter_arknights_shell_shelf",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3026,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "specter_arknights_shell_shelf",
     "characterId": "specter_arknights",
     "outfitId": "standard",
-    "title": "幽灵鲨 · 贝壳架",
+    "title": "幽灵鲨 · 贝壳架前的整理",
     "category": "泰拉日常",
-    "description": "她把一枚小贝壳放回架上，转了个方向，让里面浅色的纹路朝向窗户。",
-    "location": "起居室",
-    "action": "整理架上的贝壳",
+    "description": "上午的起居室透进柔和日光，她跪坐在低矮的木质收纳架前，低头仔细调整贝壳的位置，神情安静专注。",
+    "location": "采光柔和的起居室贝壳架旁",
+    "action": "跪坐在地垫上整理低层木架上的贝壳，目光垂落在掌心的螺壳上",
     "timeOfDay": "上午",
-    "lighting": "窗边自然光",
-    "camera": "中景，贝壳与架子同框",
-    "mood": "安静",
+    "lighting": "窗外洒入的上午斜射日光与室内温润木色形成清亮层次",
+    "camera": "略微抬高的四分之三侧面广角抓拍，浅景深自然虚化前景茶几",
+    "mood": "宁静、怀旧、略带海风气息",
     "sceneTags": [
       "standing",
       "holding seashell",
@@ -26,29 +26,80 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "In a sun-dappled coastal salon filled with marine curiosities, Specter delicately places an iridescent spiral nautilus shell onto a dark mahogany display shelf, turning it so the pearlescent aperture catches the window light. Driftwood carvings, brass barometers, and linen curtains billowing in the sea breeze frame her elegant, artistic contemplation.",
-    "animaCaption": "Standing in a sunlit coastal salon beside billowing linen curtains, she sets an iridescent nautilus shell onto a dark mahogany shelf so its pearlescent curve catches the light. Driftwood carvings and brass instruments frame her calm poise.",
+    "promptProse": "She kneels quietly on a woven floor mat before a low wooden display shelf, looking down as she aligns a spiral conch shell with gentle fingers. A shallow ceramic dish filled with sea glass sits beside a brass magnifying glass and a small linen cloth along the middle ledge. Stray cork coasters, an open field notebook marked with pencil sketches, and a tipped paper tag rest nearby on the timber surface. Pale oak shelving fills the left side while sunlit floorboards stretch toward a curtained window and potted fern along the back right wall. Soft morning sunbeams cut diagonally across rising dust motes, captured from a slightly elevated three-quarter view with a candid wide shot and shallow depth of field.",
+    "animaCaption": "She kneels on a woven mat beside a low wooden shelf, looking down while arranging a spiral conch shell. A ceramic dish of sea glass, a brass magnifying glass, and a folded linen cloth line the ledge. Stray cork coasters, a sketched notebook, and a loose paper tag rest nearby. Oak shelving rises on the left, while sunlit floorboards lead toward a curtained window and fern on the right. Crisp morning light catches drifting dust motes in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "standing",
-      "coastal salon interior",
-      "seashell",
+      "1girl",
+      "kneeling",
+      "looking down",
       "wooden shelf",
-      "iridescent pearlescent aperture",
-      "dark mahogany display",
-      "wood carving",
-      "barometer",
-      "billowing linen curtains",
-      "artistic contemplation",
-      "soft daylight",
-      "medium shot"
+      "seashells",
+      "conch shell",
+      "ceramic dish",
+      "sea glass",
+      "magnifying glass",
+      "linen cloth",
+      "cork coasters",
+      "open notebook",
+      "paper tag",
+      "woven mat",
+      "oak floorboards",
+      "curtained window",
+      "potted fern",
+      "morning sunlight",
+      "sunbeams",
+      "dust motes",
+      "living room",
+      "warm wood",
+      "natural light",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a low wooden display shelf lined with spiral seashells and ceramic dishes",
+        "bbox": [
+          0.18,
+          0.03,
+          0.88,
+          0.34
+        ]
+      },
+      {
+        "caption": "a potted green fern beside a sunlit curtained window",
+        "bbox": [
+          0.14,
+          0.72,
+          0.76,
+          0.96
+        ]
+      },
+      {
+        "caption": "an open field notebook and brass magnifying glass on a low mat",
+        "bbox": [
+          0.72,
+          0.56,
+          0.93,
+          0.82
+        ]
+      }
+    ]
   }
 }

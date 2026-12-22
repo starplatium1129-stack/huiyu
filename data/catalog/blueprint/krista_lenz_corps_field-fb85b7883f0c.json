@@ -1,40 +1,53 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_corps_field",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 990,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "行军间歇回头微笑",
-    "camera": "full body",
+    "action": "坐在倒伏的木桩树干上休息，双手轻旋金属水壶盖，侧首望向远处随风涌动的草原波纹",
+    "camera": "略微抬高的广角横幅构图，将人物自然融进浩瀚自由的原野景观",
     "category": "日常羁绊",
     "characterId": "krista_lenz",
     "coverageTags": [],
-    "description": "兵团行军的间歇，希斯特里亚在草原上扎起低马尾，棕色制服与绿披风被风吹动，她回头露出那个标志性的温柔笑容——「休息时间，要一起吃点干粮吗？」",
+    "description": "晴空下的墙外草原微风拂动，她坐在倒伏的浅灰橡木树干上歇息，双手捧着金属水壶轻轻拧开瓶盖，目光温柔望向随风起伏的草浪。",
     "id": "krista_lenz_corps_field",
-    "lighting": "草原日光",
-    "location": "墙外草原",
-    "mood": "温柔治愈",
+    "lighting": "明媚白日阳光毫无遮挡倾泻而下，苍翠草坡与远方白云构成通透干净的高对比度画面",
+    "location": "辽阔晴朗的墙外草原",
+    "mood": "自由舒展、午后晴明、希望温柔",
     "negativeTokens": [],
     "outfitId": "corps_uniform",
-    "promptProse": "Historia pauses during the march and smiles back across the grassland. Wind lifts the loose strands of her low ponytail, while the sunlit grass leads toward the distant horizon.",
+    "promptProse": "She sits comfortably on a sun-bleached fallen oak log across expansive rolling grasslands, looking away across wind-tossed green meadows while twisting open a metal canteen. Foreground details feature flattened wildflowers, a battered canvas satchel near her feet, and a rolled leather map strap. Natural field clutter includes dry twigs, small limestone pebbles, and fluttering dandelion seeds drifting past the bark. Sparse twisted windbreak trees anchor the left ridge while towering white cumulus clouds sail above endless sunlit plains in the right background. Crisp midday sunlight warms pale grass tips as breeze sweeps smooth ripples through the field, captured in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "low ponytail",
-      "standing",
-      "looking back",
-      "wind",
-      "fluttering cape",
-      "grassland",
-      "field",
-      "distant horizon",
-      "outdoors",
-      "gentle smile",
-      "sunlight",
-      "full body",
-      "three-quarter view"
+      "sitting on log",
+      "looking away",
+      "vast grasslands",
+      "fallen oak log",
+      "metal canteen",
+      "canvas satchel",
+      "wildflowers",
+      "dandelion seeds",
+      "dry twigs",
+      "limestone pebbles",
+      "windbreak trees",
+      "rolling meadow",
+      "cumulus clouds",
+      "blue sky",
+      "midday sunlight",
+      "crisp shadows",
+      "strong breeze",
+      "waving grass",
+      "open freedom",
+      "hopeful mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "bright natural tones",
+      "fantasy countryside"
     ],
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "grassland",
       "survey_corps",
@@ -46,6 +59,41 @@
     ],
     "timeOfDay": "白天",
     "title": "希斯特里亚 · 兵团野外",
-    "animaCaption": "Pausing mid-march across the windswept grassland, Historia turns back with a warm smile as loose strands escape her low ponytail. Bright daylight sweeps over her fluttering green cape and the open meadow."
+    "animaCaption": "She sits on a fallen oak log in vast green grasslands, looking away across the breezy meadow while opening a metal canteen. Wildflowers, a canvas satchel, and a rolled strap rest near her feet. Dry twigs, pebbles, and dandelion seeds drift nearby. Twisted trees frame the left while huge cumulus clouds drift over bright plains on the right. Crisp midday sunlight ripples brightly across endless waving green grass as wind carries white seeds past, framed in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "battered canvas satchel resting near log",
+        "bbox": [
+          0.68,
+          0.08,
+          0.94,
+          0.34
+        ]
+      },
+      {
+        "caption": "metal canteen held near fallen oak log",
+        "bbox": [
+          0.46,
+          0.5,
+          0.68,
+          0.66
+        ]
+      },
+      {
+        "caption": "distant rolling green grassland horizon",
+        "bbox": [
+          0.16,
+          0.68,
+          0.52,
+          0.96
+        ]
+      }
+    ]
   }
 }

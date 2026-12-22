@@ -1,53 +1,66 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phoebe_sc01",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3301,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "双手怀抱金边圣典微侧头微笑，彩窗光辉洒落",
+    "action": "坐在教堂深木长椅上微微低头，双手在膝前轻柔翻阅金边厚重圣典",
     "adult": false,
-    "animaCaption": "Standing beneath towering stained-glass windows inside a sunlit cathedral, she holds a gold-trimmed prayer book against her chest and smiles warmly in her wide-brimmed liturgical hat.",
-    "camera": "中景，微仰视，高耸哥特立柱与花窗背景",
+    "animaCaption": "Seated peacefully on a dark-oak cathedral pew in early morning, she looks down serenely while turning a gilt-edged page of an open scripture book in her lap. A small bundle of white freesias, a silk bookmark ribbon, and a leather pouch rest on the pew beside her above jewel-lit stone tiles. Tall Gothic stained-glass windows cast diagonal sapphire and gold sunbeams through drifting dust on the left while quiet pews and glowing brass candle stands fill the shadowed right. Luminous stained-glass rays balance softly against hushed cathedral shade, framed from a slightly elevated three-quarter candid wide angle.",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "索拉里斯日常",
     "characterId": "phoebe_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "清晨的拉古那圣咏大教堂内，五彩斑斓的玫瑰花窗洒下金色光束，菲比身着白金圣咏礼装，双手合十捧着金色祈祷书温柔微笑。",
+    "description": "清晨瑰丽彩光穿过拉古那圣咏大教堂的巨幅玫瑰花窗，菲比坐在第一排深木祈祷长椅上微微低头，双手在膝前轻柔翻开镶金边厚重圣典，神情澄澈安宁。身旁木椅面上放着编织书签丝带、一束刚采摘的洁白小苍兰与装圣水的玻璃小瓶，脚下石砖映出万花筒般的蓝金彩窗光斑，左侧高耸彩绘玻璃窗倾泻出细碎尘埃光柱，右侧则是排列整齐的深木长椅与摇曳的黄铜烛架。",
     "id": "wuwa_phoebe_sc01",
-    "lighting": "彩绘花窗投射的七彩晨光光束",
-    "location": "拉古那圣咏大教堂玫瑰花窗下",
+    "lighting": "彩绘花窗透入的宝石色清晨光柱与幽深教堂石柱阴影",
+    "location": "拉古那圣咏大教堂彩绘玫瑰花窗下木长椅",
     "mature": false,
-    "mood": "神圣温柔",
+    "mood": "澄净庄严又温柔宁静的教堂晨读时刻",
     "negativeTokens": [
       "darkness"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "order_gilded_vestments",
-    "promptProse": "Bathed in jewel-toned morning light streaming through cathedral stained glass, Phoebe cradles a gilt-edged scripture book in her white-and-gold ceremonial vestments, offering a serene smile.",
+    "promptProse": "She sits peacefully on a polished dark-oak pew beneath the towering stained glass of the cathedral in early morning, looking down with a serene expression as she gently turns a gilt-edged page of an open scripture book resting on her lap. Lying on the wooden pew beside her are a small bouquet of fresh white freesias tied with twine, a woven silk bookmark ribbon, and a compact leather rosary pouch. Multicolored jewel-toned light patches pool across the worn limestone floor and wooden kneeling rail near her feet. Tall Gothic stained-glass windows pour diagonal shafts of sapphire, amber, and ruby sunlight through drifting incense dust on the left, while rows of quiet dark pews and flickering brass votive candle stands recede into cool stone shade on the right. Radiant morning prism light warms her hair against the hushed cathedral shadows; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "long hair",
-      "wide-brimmed hat",
-      "white dress",
-      "capelet",
-      "gold trim",
-      "navy ribbon",
-      "standing",
-      "holding book",
-      "gentle smile",
-      "looking at viewer",
-      "cathedral",
+      "sitting",
+      "church pew",
+      "looking down",
+      "reading book",
+      "open book",
+      "gilt pages",
+      "serene expression",
+      "white flowers",
+      "freesia",
+      "silk ribbon",
+      "leather pouch",
       "stained glass",
+      "rose window",
       "sunbeams",
+      "colored light",
+      "dust motes",
+      "votive candles",
+      "brass stand",
+      "cathedral",
+      "stone pillars",
+      "indoors",
       "morning",
-      "soft lighting",
-      "medium shot"
+      "jewel-toned light",
+      "soft shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -61,6 +74,41 @@
       "medium shot"
     ],
     "timeOfDay": "清晨",
-    "title": "菲比 · 圣咏大教堂彩绘玻璃晨祷"
+    "title": "菲比 · 圣咏大教堂彩窗晨光静读圣典",
+    "mossCharacterBox": [
+      0.08,
+      0.46,
+      0.97,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Small twine-tied bouquet of fresh white freesias and a compact leather pouch resting on a dark polished oak pew.",
+        "bbox": [
+          0.58,
+          0.14,
+          0.9,
+          0.44
+        ]
+      },
+      {
+        "caption": "Tall Gothic stained-glass cathedral windows pouring diagonal sapphire, ruby, and gold sunbeams from the left.",
+        "bbox": [
+          0.02,
+          0.02,
+          0.62,
+          0.36
+        ]
+      },
+      {
+        "caption": "Tiered brass votive candle rack glowing warmly in the shadowed stone cathedral aisle on the right.",
+        "bbox": [
+          0.24,
+          0.78,
+          0.78,
+          0.99
+        ]
+      }
+    ]
   }
 }

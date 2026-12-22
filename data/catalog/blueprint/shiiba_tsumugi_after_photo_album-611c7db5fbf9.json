@@ -1,43 +1,59 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_after_photo_album",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2493,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-08T13:25:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "shiiba_tsumugi_after_photo_album",
     "characterId": "shiiba_tsumugi",
     "outfitId": "plaid_casual",
     "title": "椎叶紬 · 相册里的一页",
     "category": "恋爱后日谈",
-    "description": "紬把相册翻到两人旅行的那一页，指着拍歪的照片笑了起来。你说下次重新拍，她却把那张照片按住：“这张也很好。”",
+    "description": "午后阳光透过窗帘洒在客厅地毯上，她坐在柔软沙发上膝放摊开的旅行相册，指尖轻点着一张旧照片低头浅笑，周围散落着还未整理的票根与茶杯。",
     "location": "living room sofa",
-    "action": "把相册翻到旅行页按住照片笑着交谈",
+    "action": "坐在客厅沙发上膝放摊开的旅行相册，指尖点着一张照片低头轻笑",
     "timeOfDay": "afternoon",
-    "lighting": "soft daylight",
-    "camera": "cozy over-the-shoulder three-quarter sofa angle looking down at open photo album as she points and smiles, medium shot",
-    "mood": "亲昵",
-    "promptProse": "Seen from a cozy slightly elevated over-the-shoulder perspective beside the sunlit living-room sofa, Tsumugi holds an open photo album on her lap, pointing out a crooked photograph and turning to share a fond smile with her partner.",
+    "lighting": "午后斜射窗光温柔照亮纸页与沙发织纹，背景角落保持安静暖阴影",
+    "camera": "high three-quarter over-the-shoulder candid wide shot, soft natural depth of field，宽画幅",
+    "mood": "温馨、怀旧、松弛的居家午后",
+    "promptProse": "She sits tucked into a plush fabric sofa, looking down with a tender smile as her fingertip rests on a glossy snapshot inside an open travel album. On the low oak coffee table ahead sit two ceramic mugs, a small wooden tray of butter cookies, and a pair of reading glasses. Nearby clutter includes loose unmounted photos, a roll of clear tape, and a folded soft blanket draped casually over the sofa armrest. Floor-to-ceiling sheer curtains glow brightly on the left, while a low bookshelf cluttered with potted ivy and framed prints lines the right background. Golden afternoon light traces floating dust motes across the pages against soft indoor shadows, shot from an elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "sunlit living room",
-      "comfortable sofa",
-      "sitting close",
-      "open photo album",
-      "pointing at photograph",
-      "warm affectionate smile",
-      "looking at viewer",
-      "soft afternoon daylight",
-      "cozy home interior",
-      "over-the-shoulder",
-      "slightly high angle",
+      "sitting",
+      "curled on sofa",
+      "looking down",
+      "touching photo",
+      "travel album",
+      "open photo book",
+      "glossy snapshots",
+      "plush sofa",
+      "oak coffee table",
+      "ceramic mugs",
+      "butter cookies",
+      "reading glasses",
+      "loose photos",
+      "clear tape",
+      "soft blanket",
+      "sheer curtains",
+      "bookshelf",
+      "potted ivy",
+      "framed prints",
+      "living room",
+      "afternoon sunlight",
+      "floating dust motes",
+      "warm indoor shadows",
+      "cozy clutter",
+      "elevated angle",
       "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "natural light",
+      "photo background"
     ],
-    "animaCaption": "Seen from a cozy slightly elevated over-the-shoulder angle beside the sunlit sofa, she points out a crooked photograph in the open album and glances up with a warm smile.",
+    "animaCaption": "She sits curled on a soft sofa, looking down smiling as her finger touches a photo inside an open travel album. Ceramic mugs, a tray of cookies, and reading glasses occupy the low oak coffee table before her. Loose snapshots, clear tape, and a folded soft blanket clutter the armrest and table corner. Bright sheer curtains billow gently on the left while a bookshelf with potted ivy spans the right wall. Warm afternoon light highlights drifting dust above quiet shadows from an elevated three-quarter wide view.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "R15",
@@ -52,6 +68,41 @@
       "over_the_shoulder",
       "slightly_high_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "a low oak coffee table with ceramic mugs and reading glasses",
+        "bbox": [
+          0.6,
+          0.08,
+          0.92,
+          0.38
+        ]
+      },
+      {
+        "caption": "bright floor-to-ceiling sheer curtains filtering afternoon sun",
+        "bbox": [
+          0.02,
+          0.02,
+          0.64,
+          0.24
+        ]
+      },
+      {
+        "caption": "a wooden bookshelf holding potted ivy and framed prints",
+        "bbox": [
+          0.12,
+          0.72,
+          0.68,
+          0.98
+        ]
+      }
     ]
   }
 }

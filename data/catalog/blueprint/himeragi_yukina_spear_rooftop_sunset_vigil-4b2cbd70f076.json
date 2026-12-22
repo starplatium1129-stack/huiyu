@@ -1,48 +1,62 @@
 {
   "kind": "blueprint",
   "id": "himeragi_yukina_spear_rooftop_sunset_vigil",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2741,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-08T13:12:09.860563600+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "himeragi_yukina_spear_rooftop_sunset_vigil",
     "characterId": "himeragi_yukina",
     "outfitId": "saikai_academy_uniform",
-    "title": "姬柊雪菜 · 放学天台的晚风汽水私语",
+    "title": "姬柊雪菜 · 放学天台日落汽水",
     "category": "日常约会",
-    "description": "放学后的彩海学园天台铁丝网旁，漫天金红晚霞将海风与远方城市的高楼染成一片璀璨暖金。雪菜身穿藏青色水手服校服，两手捧着刚从自动售货机买来的冰镇汽水罐，微红着双颊递到你面前。微风拂动少女柔顺的齐刘海长发与水手领巾，她微仰起清澈的眼眸，眼神中满是学妹恋人的温存与依恋。",
-    "location": "彩海学园教学楼天台铁丝网前",
-    "action": "双手平捧冰镇汽水罐递向视角，晚风中回眸仰视微笑",
+    "description": "黄昏日落时分的教学楼天台铁丝网前，她倚坐于低矮通风水泥台，双手捧着凝满水珠的汽水罐远眺海面。",
+    "location": "俯瞰大海与夕阳的教学楼天台",
+    "action": "侧靠天台铁丝网倚坐水泥墩，轻握冰镇汽水罐望向金色海平线",
     "timeOfDay": "黄昏日落",
-    "lighting": "漫天壮丽火烧云与夕阳暖金逆光光晕",
-    "camera": "微仰半身中景，天台铁丝网与落日海景虚化为底",
-    "mood": "青春悸动，放学温馨",
-    "promptProse": "On a high school rooftop overlooking the ocean during a breathtaking golden sunset, Yukina stands by the chain-link fence holding forward a cold aluminum soda can with both hands. The coastal twilight breeze flutters her dark bangs and navy sailor uniform scarf. Warm fiery sunset rays illuminate her shy sweet smile and luminous amber eyes as she looks up fondly at the viewer.",
+    "lighting": "浓烈金橙晚霞斜照铁网投影，与水泥背阴面的靛青冷调形成鲜明对比",
+    "camera": "微低三分之二宽广侧角抓拍，背景夕阳海面景深虚化",
+    "mood": "怀旧、微甜、放学后的余晖静谧",
+    "promptProse": "Perched on a low concrete ledge against a rooftop chain-link fence, she cradles a cold soda can beaded with condensation and looks out over the glowing ocean horizon. A faded canvas school bag and an open spiral notebook weighed by a ruler rest beside her in the foreground. Paper scraps, a fence padlock, and a faint puddle mark the gritty tiles near her feet. A concrete stairwell with weathered pipes rises to the left, while the orange sea and coastal town stretch beneath sunset clouds on the right. Golden sunset light casts crisscross fence shadows across cool concrete as sea breeze stirs notebook pages, captured in a slightly low-angle three-quarter candid wide shot.",
     "promptTokens": [
+      "1girl",
       "solo",
-      "standing",
-      "holding can",
-      "soda can",
-      "offering drink",
-      "sailor uniform",
-      "school uniform",
-      "pleated skirt",
+      "perching",
+      "leaning against fence",
+      "looking out",
+      "side view",
       "rooftop",
       "chain-link fence",
-      "sunset",
+      "concrete ledge",
+      "soda can",
+      "condensation",
+      "canvas bag",
+      "open notebook",
+      "ruler",
+      "padlock",
+      "water puddle",
+      "stairwell housing",
+      "drainage pipes",
+      "ocean horizon",
+      "coastal town",
+      "sunset clouds",
       "golden hour",
-      "dramatic sky",
-      "wind",
-      "hair fluttering",
-      "blush",
-      "sweet smile",
-      "looking at viewer",
-      "medium shot"
+      "sunset",
+      "orange rim light",
+      "slate shadows",
+      "fence shadows",
+      "sea breeze",
+      "slightly low angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Offering a cold soda can by the school rooftop fence at golden sunset, evening sea breeze fluttering her sailor uniform.",
-    "recommendedSize": "1152x1536",
+    "animaCaption": "She perches on a concrete ledge leaning against a rooftop chain-link fence, holding a cold soda can and looking out toward the sunset ocean. A faded canvas bag and an open notebook sit on the concrete beside her. Stray paper scraps, a fence padlock, and a faint puddle rest near her feet. A concrete stairwell with pipes rises to the left, while the glowing orange sea stretches across the right. Golden sunset casts fence shadows on cool concrete as pages flutter in a slightly low-angle wide candid shot.",
+    "recommendedSize": "1536x960",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -51,6 +65,41 @@
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "faded canvas bag and open notebook on concrete ledge",
+        "bbox": [
+          0.64,
+          0.08,
+          0.9,
+          0.3
+        ]
+      },
+      {
+        "caption": "concrete stairwell structure with metal drainage pipes",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.22
+        ]
+      },
+      {
+        "caption": "glowing sunset ocean horizon behind chain-link fence",
+        "bbox": [
+          0.22,
+          0.64,
+          0.64,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "nymph_arknights_bakery_bag",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2893,
   "createdAt": "2026-11-04T04:17:10.952616500+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "nymph_arknights_bakery_bag",
     "characterId": "nymph_arknights",
     "outfitId": "bakery_bluecoat",
     "title": "妮芙 · 面包店的小纸袋",
     "category": "泰拉日常",
-    "description": "店员把刚烤好的面包装进纸袋。她双手接过来，小心避开还烫手的袋底，准备带回去和大家分享。",
-    "location": "街边面包店",
-    "action": "单手提着刚烘焙出炉的牛皮纸面包袋，萨卡兹小角在阳光下微泛光芒",
+    "description": "清晨街边面包店门前刚出炉麦香四溢，她坐在临街木长凳上轻晃双脚，双手抱着鼓鼓的牛皮纸面包袋低头闻香。",
+    "location": "清晨阳光柔和的街边面包店外",
+    "action": "坐在店外木长凳上微微前倾，双手轻护着刚出炉的牛皮纸面包袋，低头开心嗅着麦香",
     "timeOfDay": "清晨",
-    "lighting": "店窗暖光",
-    "camera": "中景，纸袋与面包柜可见",
-    "mood": "期待",
+    "lighting": "清透晨光斜洒在石板路与牛皮纸袋上，暖金高光柔和明亮",
+    "camera": "街边斜侧广角拍摄，前景木牌与绿植增添生活感",
+    "mood": "轻快甜美、晨间欢喜、麦香温暖",
     "sceneTags": [
       "standing",
       "holding paper bag",
@@ -26,27 +26,80 @@
       "warm window light",
       "medium shot"
     ],
-    "promptProse": "Outside a quaint bakery on a sunny corner, Sarkaz girl Nymph excitedly hugs a crinkling paper bag of warm pastries to her chest, her pink hair catching the bright morning rays. The shop's colorful striped awning flutters overhead, while sidewalk flower pots and window displays of tiered cakes create a cheerful street scene.",
-    "animaCaption": "Standing outside the sunlit corner bakery beneath its fluttering striped awning, she hugs a crinkling brown paper bag of warm pastries to her chest with a joyful smile. Bright morning rays gleam off the tiered cake display.",
+    "promptProse": "She perches happily on a sunlit timber bench outside the neighborhood bakery, tilting her head downward away from the viewer as she hugs a crisp brown kraft paper bag filled with warm loaves. A chalkboard menu easel, a small wicker basket of rolls, and a glass milk bottle sit neatly beside the striped awning post. Scattered dry leaves, tiny sesame crumbs along the paper fold, and chalk smudges mark the weathered flagstones near her feet. A warm bakery display window glows gently on the left, potted rosemary tubs anchor the right corner, and quiet stone-paved alleyways recede into soft morning mist behind. Fresh golden morning light warms the timber bench against cool blue awning shadows as gentle breeze stirs the hanging sign, shot in a slightly low-angle three-quarter wide view with depth of field.",
+    "animaCaption": "She sits cheerfully on a wooden bench outside a cozy bakery, looking down while hugging a warm brown kraft paper bag of fresh bread. A chalkboard menu easel, a wicker roll basket, and a glass milk bottle rest nearby beside the awning post. Dry leaves, faint sesame crumbs, and chalk dust dot the worn paving stones near her feet. Glowing shop windows frame the left side, potted herbs sit right, and a sunlit stone lane fades gently behind. Crisp dawn light contrasts with soft blue awning shade as breeze rocks the sign, captured in a low-angle wide shot.",
     "promptTokens": [
-      "standing",
-      "corner bakery storefront",
-      "holding paper bag",
-      "pastry",
-      "crinkling paper bag",
+      "sitting on bench",
+      "leaning forward",
+      "looking down",
+      "kraft paper bag",
+      "warm bread loaves",
+      "bakery bench",
+      "chalkboard menu",
+      "wicker basket",
+      "glass milk bottle",
       "striped awning",
-      "cake window display",
-      "morning sunlight",
-      "bright sunlight",
-      "medium shot"
+      "stone flagstones",
+      "potted rosemary",
+      "glowing display window",
+      "sesame crumbs",
+      "dry leaves",
+      "morning mist",
+      "alleyway background",
+      "golden morning light",
+      "cool awning shadows",
+      "warm highlights",
+      "gentle breeze",
+      "wood grain",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "candid framing",
+      "cheerful dawn",
+      "cozy bakery"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "brown kraft paper bag filled with fresh loaves",
+        "bbox": [
+          0.46,
+          0.38,
+          0.64,
+          0.56
+        ]
+      },
+      {
+        "caption": "wooden chalkboard menu easel beside the awning",
+        "bbox": [
+          0.36,
+          0.1,
+          0.82,
+          0.28
+        ]
+      },
+      {
+        "caption": "potted green herbs resting near the storefront",
+        "bbox": [
+          0.64,
+          0.72,
+          0.88,
+          0.9
+        ]
+      }
+    ]
   }
 }

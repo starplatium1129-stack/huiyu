@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3380,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kita_ikuyo_lingerie_whisper",
     "characterId": "kita_ikuyo",
-    "title": "喜多郁代 · 晨曦微跃的粉晕私语",
+    "title": "喜多郁代 · 晨曦毛毯与木吉他的明亮私语",
     "category": "私密内衣",
-    "action": "盘腿坐在毛绒地毯上，双手环抱着一只小熊抱枕掩在胸前，微红着脸颊抬眼，阳光跳跃在红发马尾碎梢间，神情羞怯又透着喜悦。",
-    "location": "温馨明亮的少女卧室，木吉他斜倚在墙角，米白羊毛地毯上散落着乐谱",
+    "action": "盘腿坐在米白毛绒地毯上，双手轻轻环抱一只浅色小熊靠垫，低头看着地上的乐谱页",
+    "location": "温馨明亮的卧室，木吉他斜倚墙角与米白羊毛地毯间",
     "timeOfDay": "清晨旭日初升",
-    "lighting": "金灿灿的初升朝阳洒满房间，透光窗帘滤出温暖柔和的金色尘晕",
-    "camera": "tender slightly high three-quarter bedroom-floor close-up looking down at cross-legged pose, bear pillow, and guitar behind",
-    "mood": "元气少女的羞涩清晨，明亮治愈且甜美可人",
+    "lighting": "清晨金黄色阳光斜铺过窗户与地毯，整体明亮通透且层次柔和",
+    "camera": "微俯三分之二侧角广角构图，前景自然虚化散落的乐谱边缘",
+    "mood": "明亮、青春、温暖而充满活力",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "温馨明亮的少女卧室，木吉他斜倚在墙角，米白羊毛地毯上散落着乐谱。盘腿坐在毛绒地毯上，双手环抱着一只小熊抱枕掩在胸前，微红着脸颊抬眼，阳光跳跃在红发马尾碎梢间，神情羞怯又透着喜悦。 她微微抬眸轻语——“呜……突然进门也不敲一下！虽然、虽然这套睡衣是精心挑的，但还是会害羞的啦！”",
+    "description": "清晨旭日初升的温馨卧室里，温暖阳光跳跃在米白地毯上，她盘腿坐在毛绒地毯中央环抱着柔软靠垫，低头望着散开的乐谱轻轻微笑。",
     "outfitId": "peach_knit_camisole_set",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -43,29 +43,40 @@
       "looking_up"
     ],
     "promptTokens": [
-      "sitting",
-      "cross-legged",
-      "hugging pillow",
-      "bear pillow",
-      "shy",
-      "blush",
-      "looking at viewer",
-      "guitar",
+      "sitting cross-legged",
+      "hugging cushion",
+      "looking down",
+      "gentle smile",
+      "averted gaze",
+      "cream wool rug",
       "sheet music",
-      "carpet",
-      "bedroom",
+      "acoustic guitar",
+      "guitar stand",
+      "folded linen cloth",
+      "guitar picks",
+      "pencil case",
+      "tea mug",
+      "headphone cables",
+      "white shelf",
+      "potted succulents",
+      "framed polaroids",
+      "open curtains",
+      "wooden floor",
+      "tidy bed",
+      "golden morning sun",
+      "airy shadows",
+      "curtain fluttering",
       "morning",
-      "sunbeam",
-      "close-up",
-      "from above",
-      "slightly high angle",
+      "photo background",
+      "slightly elevated angle",
       "three-quarter view",
-      "looking up",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "warm tones"
     ],
     "negativeTokens": [],
-    "promptProse": "Captured from a sweet slightly high three-quarter close-up looking down onto her sunlit cream bedroom carpet, Kita sits cross-legged beside scattered sheet music and her acoustic guitar peeking bashfully upward over a plush bear pillow in her peach-pink scalloped knit camisole set.",
-    "animaCaption": "Captured from a sweet slightly high three-quarter close-up over her sunlit wool bedroom carpet, Kita sits cross-legged beside scattered sheet music and her guitar hugging a bear pillow up to her rosy cheeks in a peach-pink ruffled knit camisole and matching boy-shorts.",
+    "promptProse": "She sits cross-legged on a plush cream wool rug inside a sunlit bedroom, hugging a plush bear cushion and looking down at spread sheet music. Nearby rest an acoustic wooden guitar on a stand and a folded pastel cloth. Clutter includes guitar picks, a pencil case, a tea mug, and coiled headphone cables. To the left stands a low white bedside shelf holding small potted succulents and framed Polaroids, to the right sunny open curtains allow crisp morning rays to stream across the wooden floor, and a neatly made bed fades into the background. Bright golden sunlight contrasts gently with airy pale shadows as sheer curtain edges flutter in the breeze, in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "animaCaption": "She sits cross-legged on a plush cream rug, hugging a soft bear cushion while looking down at open sheet music. An acoustic guitar on a stand and a folded pastel cloth rest in the midground. Clutter includes guitar picks, a pencil case, a tea mug, and tangled headphones. A white shelf with succulents sits on the left, sunlit curtains billow on the right, and a tidy bed sits behind her. Crisp golden sunbeams brighten airy shadows as curtains sway lightly, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
     "nsfwTokens": [
       "pink camisole",
       "knit top",
@@ -75,6 +86,41 @@
       "loungewear"
     ],
     "nsfwProse": "She wears a sweet peach-pink ribbed knit camisole trimmed with dainty scalloped ruffles along the neckline and hem, paired with matching ruffled sleep boy-shorts.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "an acoustic wooden guitar leaning against a padded stand",
+        "bbox": [
+          0.2,
+          0.04,
+          0.88,
+          0.25
+        ]
+      },
+      {
+        "caption": "scattered sheets of guitar music and colored picks on a cream rug",
+        "bbox": [
+          0.68,
+          0.3,
+          0.94,
+          0.68
+        ]
+      },
+      {
+        "caption": "open bedroom windows with sunlit sheer curtains swaying in the breeze",
+        "bbox": [
+          0.05,
+          0.74,
+          0.76,
+          0.98
+        ]
+      }
+    ]
   }
 }

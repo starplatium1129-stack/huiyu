@@ -1,59 +1,97 @@
 {
   "kind": "blueprint",
   "id": "beta_library_bookstack_tease",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2472,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-08T11:55:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "beta_library_bookstack_tease",
     "characterId": "beta_shadow",
     "outfitId": "author_dress",
-    "title": "贝塔 · 王都书库高架梯旁的偶遇",
+    "title": "贝塔 · 王都书库梯畔阅读",
     "category": "知性风采",
-    "description": "王都大图书馆的高耸书架旁，贝塔单手扶着移动滑梯，怀中抱着厚厚的古典书籍，微侧过头带着知性而略具挑逗意味的目光望向来人。",
-    "recommendedSize": "832x1216",
-    "location": "grand royal archive library with soaring towering bookshelves",
-    "action": "单手扶着移动滑梯，怀中抱着厚厚的古典书籍，微侧过头带着知性而略具挑逗意味的目光望向来人",
+    "description": "阳光斜穿高耸入顶的王都大书库彩窗，贝塔半坐于滑动木梯的宽踏板上，怀抱摊开的皮革古籍，低头专注翻阅泛黄书页。",
+    "recommendedSize": "1536x960",
+    "location": "高耸书架林立的宏伟王都大书库",
+    "action": "稳坐于木质滑动书梯中段踏板，怀抱厚重皮革古籍低头翻阅",
     "timeOfDay": "day",
-    "lighting": "dusted sunbeams filtering through tall arched windows",
-    "camera": "three-quarter medium shot beside towering library shelves and rolling ladder lit by dusted sunbeams",
-    "mood": "俏皮与宁静",
-    "promptProse": "Framed in a refined three-quarter medium shot beside towering bookshelves in the grand royal archive, Beta stands with one hand resting lightly on a wooden rolling ladder and thick leather-bound volumes cradled against her chest, tilting her head toward the viewer with a clever, subtly teasing smile. Dusted golden sunbeams slant from tall arched windows across the stacks.",
+    "lighting": "斜射午后阳光透过高窗形成明亮光束，照亮悬浮书尘与深木书脊",
+    "camera": "略低三四分广角构图，仰视书架纵深与木梯线条，横图构图",
+    "mood": "知性、沉静、微带书卷气",
+    "promptProse": "Beta perches comfortably on the lower wide step of a brass-railed rolling wooden ladder inside the royal archive, cradling an open leather-bound volume in her lap while looking down at the faded illustrations. Two stacked folios tied with twine, a brass magnifying glass, and a glass inkwell sit balanced on the reading stool near her feet. Crumpled parchment bookmarks poke unevenly from neighboring shelves, fine dust drifts in bright ridges along the carved dado molding, and a spare quill lies slightly crooked in a wooden tray. Floor-to-ceiling oak bookshelves recede into warm gloom to the left, while tall arched clerestory windows pour golden daylight down a polished aisle on the right. Crisp afternoon light beams carve rich depth against dark wood shadows as dust motes float through a slightly low three-quarter candid wide shot.",
     "promptTokens": [
-      "grand royal library",
-      "soaring bookshelves",
+      "1girl",
+      "solo",
+      "pointy ears",
+      "sitting",
       "rolling wooden ladder",
-      "standing",
-      "one hand on ladder",
-      "hugging leather books",
-      "tilting head",
-      "looking at viewer",
-      "knowing teasing smile",
-      "daytime",
-      "tall arched windows",
-      "dusted sunbeams",
-      "warm volumetric light",
-      "medium shot",
+      "looking down",
+      "reading book",
+      "open leather book",
+      "royal library",
+      "towering bookshelves",
+      "stacked folios",
+      "magnifying glass",
+      "glass inkwell",
+      "quill pen",
+      "reading stool",
+      "paper bookmarks",
+      "brass rail",
+      "oak shelves",
+      "polished floor",
+      "clerestory windows",
+      "golden light beams",
+      "floating dust motes",
+      "warm daylight",
+      "deep wood shadows",
+      "scholarly mood",
+      "low angle",
       "three-quarter view",
-      "depth of field"
+      "wide shot",
+      "depth of field",
+      "cinematic light"
     ],
     "negativeTokens": [],
-    "animaCaption": "In a three-quarter medium shot in a grand library, she stands with one hand on a rolling ladder cradling leather books against her chest, giving a knowing teasing smile in dusted window sunbeams.",
+    "animaCaption": "Beta perches on a wide step of a rolling wooden ladder in the royal archive, holding an open leather volume while looking down at the pages. Stacked folios, a brass magnifying glass, and an inkwell rest on a stool near her feet. Bookmarks stick out from shelves beside dusty molding and a stray quill in a tray. Tall oak bookshelves recede into gloom to the left, while arched windows spill daylight down the aisle on the right. Warm light beams cut dark wood shadows as dust drifts in a low three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "sceneTags": [
-      "royal_library",
-      "bookshelves",
-      "rolling_ladder",
-      "standing",
-      "holding_books",
-      "teasing_smile",
-      "looking_at_viewer",
-      "sunbeams",
-      "medium_shot"
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "open thick leather-bound ancient volume across lap",
+        "bbox": [
+          0.5,
+          0.28,
+          0.68,
+          0.56
+        ]
+      },
+      {
+        "caption": "reading stool holding stacked folios and brass magnifier",
+        "bbox": [
+          0.66,
+          0.66,
+          0.92,
+          0.9
+        ]
+      },
+      {
+        "caption": "towering wooden rolling ladder brass rail",
+        "bbox": [
+          0.06,
+          0.08,
+          0.88,
+          0.28
+        ]
+      }
     ]
   }
 }

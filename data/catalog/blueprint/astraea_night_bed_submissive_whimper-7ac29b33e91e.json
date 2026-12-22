@@ -1,51 +1,94 @@
 {
   "kind": "blueprint",
   "id": "astraea_night_bed_submissive_whimper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2212,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "astraea_night_bed_submissive_whimper",
     "characterId": "astraea",
     "outfitId": "synapse_battle_cloth",
-    "title": "阿斯特蕾亚 · 月下床榻的战衣微解与柔翼",
+    "title": "阿斯特蕾亚 · 月下床榻的静谧双翼",
     "category": "私密温存",
-    "description": "夜色静谧的卧室中，银白月光洒在床单上。阿斯特蕾亚身着贴身白金战斗服侧坐在床榻边，战服胸前的拉链微微向下拉开，展露出莹白光洁的锁骨与肩颈。身后宽大的纯白机械光翼随着平稳呼吸轻柔泛着微光，金色发丝在夜风中轻拂面颊。少女双颊发烫，纯澈的蓝眸泛着温润的光泽，安静温顺地等待着回应。",
-    "recommendedSize": "832x1216",
-    "location": "dim private bedroom with moonlight shining on bed",
-    "action": "身着贴身白金战斗服侧坐在床榻边，战服胸前的拉链微微向下拉开",
+    "description": "清冷月光洒在昏暗卧室的床榻边缘，她安静地侧坐在柔软床沿，双翼微微垂拢，目光低垂落在地板上一道银白色月影上。",
+    "recommendedSize": "1536x960",
+    "location": "月光洒落床榻的昏暗私密卧室",
+    "action": "侧坐于月光铺洒的床沿，双手轻放身侧床单上，微垂着头静观脚边清冷光带",
     "timeOfDay": "night",
-    "lighting": "soft pale moonlight illuminating white wings and flushed skin",
-    "camera": "medium_shot",
-    "mood": "娇羞动情",
-    "promptProse": "Sitting on the bed under pale moonlight, Astraea wears her white-and-gold battle suit with zipper slightly unfastened at the collar. Her mechanical angel wings flutter gently as she gazes up with blushing cheeks and sweet, devoted trust.",
+    "lighting": "清冽银白月光自侧窗倾斜而下，其余角落沉入柔和深蓝夜色",
+    "camera": "略低机位斜侧广角构图，突出月光带切割出的明暗层次",
+    "mood": "静谧、克制、微带脆弱感的月夜氛围",
+    "promptProse": "She sits quietly along the edge of the dimly lit bed bathed in diagonal moonlight, resting both hands lightly on the mattress while looking down toward a bright pool of silver light across the floorboards. A soft blanket folds neatly beside her beside a dark walnut side table and a small unlit brass lamp. A folded paper note, a small glass tumbler, and a stray white feather gather softly near the bedside corner. On the left, dark timber framing leads toward a shadowed bedroom door, while on the right tall mullioned windows expose drifting clouds over quiet rooftops in the indigo background. Crisp silvery moonlight carves luminous highlights against deep navy shadows as fine dust drifts gently in the shaft, photographed from a slightly low three-quarter wide view.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "mecha musume",
-      "wings",
-      "mechanical wings",
-      "leotard",
-      "open front",
-      "unzipped",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
       "sitting on bed",
-      "bedroom",
-      "moonlight",
-      "blush",
-      "looking at viewer",
-      "medium shot"
+      "looking down",
+      "off-camera gaze",
+      "moonlit bed",
+      "soft blanket",
+      "walnut side table",
+      "brass lamp",
+      "folded note",
+      "glass tumbler",
+      "stray feather",
+      "silver light",
+      "wooden floorboards",
+      "timber framing",
+      "bedroom door",
+      "mullioned windows",
+      "drifting clouds",
+      "quiet rooftops",
+      "silvery moonlight",
+      "navy shadows",
+      "lighting contrast",
+      "floating dust",
+      "slightly low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "quiet bedroom"
     ],
     "negativeTokens": [],
-    "animaCaption": "Astraea sitting on a moonlit bed in an unzipped white battle suit with glowing angel wings.",
+    "animaCaption": "She sits along the edge of the moonlit bed, resting her hands and looking down at silver light on the floor. A soft blanket folds beside a dark walnut side table and a small brass lamp. A folded note, a glass tumbler, and a stray feather rest lightly near the bedside corner. Dark timber framing leads to a door on the left, while mullioned windows show rooftops in the indigo background. Silvery moonlight contrasts with deep navy shadows as dust drifts in a slightly low three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "walnut side table with brass lamp and glass",
+        "bbox": [
+          0.52,
+          0.68,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "shadowed bedroom door and dark timber frame",
+        "bbox": [
+          0.1,
+          0.02,
+          0.88,
+          0.22
+        ]
+      },
+      {
+        "caption": "tall mullioned window revealing moonlit clouds",
+        "bbox": [
+          0.06,
+          0.68,
+          0.46,
+          0.98
+        ]
+      }
+    ]
   }
 }

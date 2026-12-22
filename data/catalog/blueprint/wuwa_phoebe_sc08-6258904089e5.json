@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phoebe_sc08",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3308,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
-    "action": "微侧身双手交叉轻护胸口，泪眼汪汪满面通红",
+    "action": "坐在雕花木屏风旁软凳上低头整理丝带与圣物盒",
     "adult": false,
-    "animaCaption": "Caught mid-change beside a wooden folding screen in white satin undergarments and sheer thigh-highs, she presses both hands over her chest with teary eyes and a bright crimson blush.",
-    "camera": "中景，平视",
+    "animaCaption": "She sits on a cushioned wooden stool beside a carved screen, looking down while smoothing braided ribbons beside an open brass reliquary box. A silver taper snuffer, a parchment prayer card, and a ceramic jar of dried lavender sit on a side table. Thread spools, hardened candle wax, and a brass key add lived-in quietness. The carved lattice screen anchors the left, while an arched stained-glass window casts colorful rays from the right. Jewel-toned light contrasts with deep timber shadows as dust motes drift in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "camera": "略高角度三分之二侧面抓拍宽幅构图，柔和浅景深",
     "category": "索拉里斯私密",
     "characterId": "phoebe_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "r15_intimate"
     ],
-    "description": "彩色花窗投光更衣屏风旁，正在更换礼服的菲比仅着白丝缎带抹胸与蕾丝过膝袜，察觉视线后慌张用双手护住胸口，耳根通红。",
+    "description": "午后斑斓的彩窗光影落进圣堂侧厅，少女坐在雕花木屏风旁的软凳上，低头细致整理丝带与黄铜圣物盒。",
     "id": "wuwa_phoebe_sc08",
-    "lighting": "彩窗柔和漫射光映照白丝缎面光泽",
-    "location": "圣堂侧厅彩窗更衣屏风旁",
+    "lighting": "彩绘玻璃透入红蓝金色光斑，与阴凉木质室内形成柔和戏剧对比",
+    "location": "圣堂侧厅彩窗雕花屏风旁",
     "mature": false,
-    "mood": "慌乱纯真",
+    "mood": "圣洁柔和、细致宁静、微光流彩",
     "negativeTokens": [
       "nude",
       "explicit"
@@ -29,28 +29,39 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_silk_undergarments_r15",
-    "promptProse": "Beside a carved wooden screen in the sacristy dressing room, Phoebe freezes in an ivory satin bandeau bra, bow-trimmed panties, and white thigh-high stockings, crossing her hands over her chest in a flustered blush.",
+    "promptProse": "She sits upright on a cushioned wooden stool beside a carved folding screen, looking down carefully as her fingers smooth braided ribbons beside an open brass reliquary box resting on her knees. On the small side table next to her sit a silver taper snuffer, a folded parchment prayer card, and a ceramic jar holding dried lavender sprigs. Loose white thread spools, a tiny drop of hardened wax on the wood grain, and a brass key tucked beneath a cloth napkin lend authentic stillness. The tall carved lattice screen divides the shadowy sacristy to the left, while an arched stained-glass window pours jewel-toned light from the right. Colored afternoon rays drift over floating dust motes as a loose ribbon end stirs in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "long hair",
-      "white bra",
-      "satin",
-      "white panties",
-      "blue bow",
-      "white thighhighs",
-      "standing",
-      "hands on chest",
-      "heavy blush",
-      "teary eyes",
-      "flustered",
-      "looking at viewer",
-      "dressing room",
-      "wooden folding screen",
+      "1girl",
+      "solo",
+      "sitting",
+      "wooden stool",
+      "looking down",
+      "brass reliquary box",
+      "braided ribbons",
+      "carved wooden screen",
       "stained glass window",
-      "afternoon",
-      "soft lighting",
-      "medium shot"
+      "colorful light rays",
+      "sacristy",
+      "side table",
+      "taper snuffer",
+      "parchment card",
+      "ceramic jar",
+      "dried lavender",
+      "thread spools",
+      "candle wax",
+      "brass key",
+      "dust motes",
+      "warm amber light",
+      "jewel-toned shadows",
+      "arched window",
+      "stone floor",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid",
+      "wide shot",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "standing",
@@ -65,6 +76,41 @@
       "medium shot"
     ],
     "timeOfDay": "下午",
-    "title": "菲比 · 更衣屏风后白丝缎带内衣慌张遮掩"
+    "title": "菲比 · 圣堂侧厅彩窗屏风旁的午后整理",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall carved wooden folding screen in warm shadow",
+        "bbox": [
+          0.06,
+          0.04,
+          0.9,
+          0.3
+        ]
+      },
+      {
+        "caption": "arched stained-glass window casting colored afternoon rays",
+        "bbox": [
+          0.05,
+          0.72,
+          0.68,
+          0.96
+        ]
+      },
+      {
+        "caption": "side table with dried lavender jar and silver snuffer",
+        "bbox": [
+          0.56,
+          0.64,
+          0.88,
+          0.84
+        ]
+      }
+    ]
   }
 }

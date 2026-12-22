@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_iuno_sc07",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3707,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "坐于床沿双腿并拢微倾，手抚长发娇羞侧目",
+    "action": "坐于银月洒入的拱窗床沿轻抚发梢，侧目仰望窗外满月",
     "adult": false,
-    "animaCaption": "Seated on the edge of her bed in front of a moonlit arched window, her translucent ice-blue silk chemise catches the silver light as she touches her hair with a deep blush.",
-    "camera": "中近景，平视",
+    "animaCaption": "She sits gracefully on a carved alabaster bed edge brushing her hair lightly, gazing sideways and upward toward a glowing full moon. An arched stone window with translucent curtains frames a small brass incense burner and a crystal vial on the wide sill. Curled incense smoke, dried lavender sprigs, and moonlit dust motes gleam softly near her feet. Fluted marble pillars anchor the right background wall, while the bright moon illuminates the indigo left sky. Cool silver moonbeams balance deep sapphire shadows as curtains flutter in a low-angle candid wide shot.",
+    "camera": "低角度广角斜侧拍，月辉层叠景深",
     "category": "索拉里斯私密",
     "characterId": "iuno_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "r15_intimate"
     ],
-    "description": "月光透过拱形落地窗洒进神官静谧寝阁，尤诺身着星月薄纱半透冰蓝真丝睡裙坐在丝绸床沿，单手轻拢发丝，耳根泛红别过眼神。",
+    "description": "银白月光倾泻的拱窗寝阁内，她坐在柔软床沿轻轻抚弄发梢，微微侧目仰望窗外澄澈圆满的夜空明月。",
     "id": "wuwa_iuno_sc07",
-    "lighting": "拱形落地窗清冷月光穿透半透冰蓝真丝",
-    "location": "七丘月相神官寝阁落地窗前",
+    "lighting": "清冷银白月光穿过高拱石窗洒满地面与床褥，石柱暗面泛着深邃靛蓝",
+    "location": "月相神官寝阁落地窗前",
     "mature": false,
-    "mood": "清冷娇羞",
+    "mood": "圣洁、空灵、清冷",
     "negativeTokens": [
       "nude",
       "explicit"
@@ -29,29 +29,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "starlight_sheer_chemise_r15",
-    "promptProse": "Bathed in silver moonlight from a tall arched window, Iuno sits on the edge of her bed in a sheer ice-blue silk babydoll chemise trimmed with star lace, blushing as she touches one blue twin tail.",
+    "promptProse": "She sits poised on the edge of a carved alabaster bed with one hand gently brushing her hair tips, tilting her head sideways to gaze up at the full silver moon. A tall arched stone window draped with translucent pale curtains frames a small crescent brass incense burner and a crystal vial along the ledge. Drifting silver incense wisps, scattered dried lavender sprigs, and fine moonlight dust shimmer across the smooth marble floor tiles near her feet. Pale fluted marble columns rise gracefully along the right background wall, while a luminous full moon dominates the clear indigo sky on the left. Crisp silver moonlight contrasts dreamily against deep sapphire shadows as sheer curtains stir softly in a low-angle candid wide shot.",
     "promptTokens": [
-      "twin tails",
-      "long hair",
-      "crescent hair ornament",
-      "blue chemise",
-      "sheer",
-      "lace trim",
-      "thin straps",
-      "bare shoulders",
-      "bare thighs",
-      "sitting on bed",
-      "hand in hair",
-      "blush",
-      "parted lips",
-      "looking at viewer",
-      "bedroom",
-      "arched window",
-      "moonlight",
-      "soft blue light",
-      "medium close-up"
+      "sitting on bed edge",
+      "touching hair",
+      "looking at moon",
+      "off-camera gaze",
+      "moonlight chamber",
+      "alabaster bed",
+      "arched stone window",
+      "translucent curtains",
+      "full silver moon",
+      "brass incense burner",
+      "crystal vial",
+      "curling incense smoke",
+      "dried lavender sprigs",
+      "marble floor tiles",
+      "fluted marble columns",
+      "indigo night sky",
+      "silver moonbeams",
+      "sapphire shadows",
+      "luminous dust motes",
+      "sacred stillness",
+      "ethereal night",
+      "swaying drapery",
+      "classical sanctuary",
+      "celestial calm",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid composition",
+      "depth of field",
+      "cool silver palette",
+      "fantasy architecture"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "sitting on bed",
@@ -65,6 +76,41 @@
       "medium close-up"
     ],
     "timeOfDay": "深夜",
-    "title": "尤诺 · 月光神官寝阁半透冰蓝真丝睡裙"
+    "title": "尤诺 · 月光神官寝阁的银辉窗畔",
+    "mossCharacterBox": [
+      0.18,
+      0.29,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched stone window framing glowing full silver moon",
+        "bbox": [
+          0.04,
+          0.02,
+          0.68,
+          0.27
+        ]
+      },
+      {
+        "caption": "brass incense burner and crystal vial on stone ledge",
+        "bbox": [
+          0.58,
+          0.7,
+          0.92,
+          0.95
+        ]
+      },
+      {
+        "caption": "fluted pale marble column rising along right background",
+        "bbox": [
+          0.06,
+          0.72,
+          0.54,
+          0.97
+        ]
+      }
+    ]
   }
 }

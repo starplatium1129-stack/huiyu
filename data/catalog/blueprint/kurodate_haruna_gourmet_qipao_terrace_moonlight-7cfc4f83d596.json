@@ -1,56 +1,100 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_gourmet_qipao_terrace_moonlight",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2672,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "kurodate_haruna_gourmet_qipao_terrace_moonlight",
     "characterId": "kurodate_haruna",
     "outfitId": "gourmet_banquet_qipao",
-    "title": "黑馆晴奈 · 宴会露台的深红旗袍风姿",
+    "title": "黑馆晴奈 · 月夜露台的品茗赏点",
     "category": "私享时刻",
-    "description": "美食研究会顶级晚宴的露天观景台上，微风带来初秋的凉意。晴奈身穿一袭紧身高开衩深红金丝旗袍，完美的黄金身材比例被旗袍剪裁展现得淋漓尽致。单侧黑色蝙蝠形翼在月光下泛着幽蓝光泽，她单手倚在石栏旁轻托香腮，红唇微抿，回眸望来的神态高贵凌厉，却又在四目相对的瞬间融化为唯你独享的专注目光。",
-    "action": "单侧黑色蝙蝠形翼在月光下泛着幽蓝光泽，她单手倚在石栏旁轻托香腮，红唇微抿",
-    "recommendedSize": "832x1216",
-    "location": "classical banquet terrace under luminous full moon",
+    "description": "满月高悬的古典宴会厅露台外，少女轻倚着雕花白石栏杆，指尖轻托下颌低头端详瓷盘上的精致夜宵茶点，灯影与月色相映成趣。",
+    "action": "轻倚古典石栏低头端详白瓷盘中的精致茶点",
+    "recommendedSize": "1536x960",
+    "location": "满月下的古典宴会厅露台",
     "timeOfDay": "night",
-    "lighting": "宴会厅落地窗溢出的暖金灯光与满月清辉交融，露台暖色光晕",
-    "camera": "full_body",
-    "mood": "神圣纯洁",
-    "promptProse": "Standing by a classical stone balustrade outside the warmly glowing banquet hall beneath the full moon, Kurodate Haruna poses in a fitted crimson cheongsam with a high leg slit. Crystal lanterns and moonlight illuminate her figure and wing as she smiles with dangerous elegance.",
+    "lighting": "宴会厅透出的暖琥珀晶灯光与清冷银白月色交融于石栏表面",
+    "camera": "微俯斜侧宽景抓拍，将月夜庭院与灯火露台层次拉开",
+    "mood": "优雅、从容、月下品鉴",
+    "promptProse": "Leaning gracefully against the carved marble balustrade, she rests her chin lightly on one palm while looking down at a delicate plate of petite pastries. A gold-trimmed porcelain teapot, a slender silver fork, and a folded napkin sit along the flat stone rail beside her. Condensation beads on a chilled glass, fallen white camellia petals cling to the damp tiles, and wax drips mark the brass lantern. Arched French doors glowing with warm chandelier light open to the left, while cypress gardens and a dark pond glimmer beneath the full moon on the right. Honeyed banquet radiance balances cool silver moonlight across shaded stone, sheer curtains sway softly in the breeze, photographed from a slightly elevated three-quarter candid wide angle with soft depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "long hair",
-      "wings",
-      "black wings",
-      "demon wings",
-      "single wing",
       "halo",
-      "qipao",
-      "cheongsam",
-      "side slit",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "balcony",
-      "railing",
-      "lantern",
-      "warm lighting",
-      "banquet hall window",
+      "leaning",
+      "looking down",
+      "chin rest",
+      "composed smile",
+      "stone balustrade",
+      "classical terrace",
+      "pastry plate",
+      "porcelain teapot",
+      "silver fork",
+      "folded napkin",
+      "glass flute",
+      "brass lantern",
+      "camellia petals",
+      "damp tiles",
+      "arched doors",
+      "chandelier glow",
+      "sheer curtains",
+      "full moon",
+      "night sky",
+      "cypress garden",
+      "pond reflection",
+      "warm and cool contrast",
       "moonlight",
-      "smirk",
-      "looking at viewer",
-      "full body"
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Warm banquet hall light and bright moonlight illuminate the terrace as Haruna stands by the balustrade in her red qipao.",
+    "animaCaption": "Leaning against a carved stone balustrade on the terrace, she rests her chin on one hand and looks down admiringly at a porcelain pastry plate. A gold-trimmed teapot, a silver dessert fork, and a folded napkin rest beside her on the ledge. Glass condensation, fallen camellia petals, and wax drips near the brass lantern add lived-in evening charm. Warmly lit arched doors open to the left, while dark garden hedges and a pond shimmer under the full moon on the right. Amber chandelier light meets cool silver moonlight as curtains drift gently, framed in an elevated candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.85,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "porcelain pastry plate, gold-trimmed teapot, and silver fork on the stone rail",
+        "bbox": [
+          0.5,
+          0.56,
+          0.72,
+          0.82
+        ]
+      },
+      {
+        "caption": "glowing arched glass doors revealing warm interior banquet light",
+        "bbox": [
+          0.06,
+          0.02,
+          0.74,
+          0.28
+        ]
+      },
+      {
+        "caption": "luminous full moon hanging above dark garden hedges and reflective water",
+        "bbox": [
+          0.08,
+          0.72,
+          0.44,
+          0.94
+        ]
+      }
+    ]
   }
 }

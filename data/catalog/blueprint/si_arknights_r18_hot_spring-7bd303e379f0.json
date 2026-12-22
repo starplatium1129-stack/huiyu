@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_r18_hot_spring",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1768,
   "createdAt": "2026-10-25T10:00:00+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "si_arknights_r18_hot_spring",
     "characterId": "si_arknights",
-    "title": "祀 · 雾气清泉水下龙尾缠绕",
+    "title": "雾泉龙影 · 苍石夜汤的潋滟微光",
     "category": "成人",
-    "action": "倚靠泉池石壁水下龙尾轻缠",
-    "location": "隐秘露天温泉池",
+    "action": "倚靠在温泉石壁边缘，微侧脸望向浮在雾气中的水面石灯倒影",
+    "location": "隐秘幽深的露天苍石温泉池，雾气与夜竹环绕",
     "timeOfDay": "夜晚",
-    "lighting": "温泉水面折射的月光与竹灯暖晕",
-    "camera": "cowboy shot",
-    "mood": "湿身娇媚",
+    "lighting": "石灯笼暖光穿透乳白水汽，映照出微弱冷蓝夜色",
+    "camera": "略低机位斜侧广角构图，梦幻水雾景深",
+    "mood": "神秘温存、氤氲私密的夜泉意境",
     "adult": true,
     "sampleRating": "R15",
-    "description": "基地后山隐秘的温泉池中水汽氤氲，祀浑身湿透、仅裹着一袭几乎被温水浸透贴肉的薄浴巾。她背靠光滑的青石池壁，晶莹的水珠顺着天鹅颈与锁骨滑入深邃沟壑，眼眸迷蒙泛水光，修长的青色龙尾在水下游动、悄然缠上你的脚踝——「水温……好像越来越烫了……」",
+    "description": "隐秘幽深的露天石砌温泉池中，她倚靠在温润的黑色泉壁上，长尾轻搭水面石阶，视线静静望向浮在水雾间的石灯笼倒影。",
     "outfitId": "white_bath_wrap",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [],
     "sceneTags": [
       "onsen",
@@ -33,30 +33,75 @@
       "blush"
     ],
     "promptTokens": [
-      "adult",
-      "cowboy shot",
-      "onsen",
-      "hot spring",
-      "steam",
-      "wet white towel wrap",
-      "see-through clothes",
-      "wet body",
-      "water droplets",
-      "wet hair",
-      "blush",
-      "looking at viewer",
-      "cleavage",
-      "night",
+      "leaning against rock",
+      "reclining",
+      "looking to the side",
+      "off-camera gaze",
+      "outdoor hot spring",
+      "dark boulders",
+      "steaming water",
       "water ripples",
-      "moonlight",
-      "lantern",
-      "warm lighting",
-      "water reflection"
+      "stone lantern",
+      "lantern reflection",
+      "stoneware flask",
+      "mineral salt dish",
+      "folded linen cloth",
+      "bamboo water pipe",
+      "floating maple leaves",
+      "wet pebbles",
+      "mossy ledge",
+      "dark ferns",
+      "cedar trunks",
+      "dragon tail",
+      "warm amber light",
+      "cool night mist",
+      "rising steam",
+      "night atmosphere",
+      "rock texture",
+      "slightly low-angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Submerged to her chest in the steamy hot spring with a damp clinging white towel, Si rests against the smooth rock wall with flushed cheeks and glistening eyes, her tail curling through the rippling water toward the viewer.",
-    "animaCaption": "She leans against the steaming rock pool in her wet clinging wrap as ripples catch the lantern light around her tail.",
+    "promptProse": "She rests against the smooth dark boulders lining a secluded outdoor hot spring at night, her gaze drifting sideways toward the glowing reflection of a stone lantern across the steaming water. On a flat mossy ledge beside her sit a small stoneware flask, a shallow ceramic dish holding mineral salts, and a neatly folded linen cloth clear of splashes. Red maple leaves float near a crooked bamboo pipe, wet pebbles scatter along the narrow rim, and fine droplets glisten on the weathered rock face. To the left a moss-covered stone lantern casts warm orange pools over rippling rings, while on the right dense dark ferns and misty cedar trunks climb into the starless night behind the pool. Soft amber lantern glow cuts through cool pale steam rising continuously upward, captured in a slightly low-angle candid wide shot with soft focus.",
+    "animaCaption": "She rests against smooth dark boulders in a secluded outdoor hot spring at night, looking sideways at the stone lantern reflection across steaming water. A stoneware flask, a small dish of mineral salts, and a folded linen cloth sit on the dry mossy ledge nearby. Floating maple leaves gather near a bamboo pipe, wet pebbles edge the rim, and droplets cling to the stone. A warm stone lantern illuminates the left bank, while dark ferns and misty cedars rise behind on the right. Amber glow pierces cool rising steam in a slightly low-angle three-quarter candid wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.15,
+      0.3,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "moss-covered stone lantern emitting warm amber light beside the rocky pool edge",
+        "bbox": [
+          0.18,
+          0.05,
+          0.62,
+          0.25
+        ]
+      },
+      {
+        "caption": "stoneware flask and small dish beside a folded linen cloth on a flat rock ledge",
+        "bbox": [
+          0.58,
+          0.73,
+          0.82,
+          0.93
+        ]
+      },
+      {
+        "caption": "bamboo water pipe trickling warm water amid floating autumn maple leaves",
+        "bbox": [
+          0.28,
+          0.76,
+          0.54,
+          0.95
+        ]
+      }
+    ]
   }
 }

@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_galbrena_sc09",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3809,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "坐于皮质长椅敞开风衣前襟，双腿微张含羞喘息",
+    "action": "斜坐在陈旧的深棕色皮质长椅上，单手轻扶椅背，微微低头打量着金属矮桌上散落的地图与战术怀表",
     "adult": true,
-    "animaCaption": "Sitting on a leather couch with her indigo trench coat hanging completely open over her bare body, she wears only fingerless gloves and black thigh-highs while gazing at the viewer with parted lips and a deep blush.",
-    "camera": "中景，平视",
+    "animaCaption": "She sits on a worn dark leather bench, leaning one arm along the backrest while looking down at a folded map on a metal crate table. The scarred tabletop holds an amber tea glass, a brass compass, and a flickering tin lantern. Coiled rope, handwritten notes, and a folded wool blanket near her feet clutter the safehouse. A pinned corkboard hangs on the left concrete wall, a shuttered window sits on the right, and wooden crates fill the shadowed background. Warm overhead bulb light contrasts with cold blue shadows as dust drifts through the beam in a low-angle wide shot.",
+    "camera": "微低角度斜侧面广角构图，增强空间压迫感与电影质感",
     "category": "深层欢愉",
     "characterId": "galbrena_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "深夜安全屋的皮质长椅上，嘉贝莉娜风衣内全裸真空，深靛风衣彻底敞开滑落肩头，仅留露指皮手套、皮质腿环与黑丝过膝袜，双颊潮红喘息。",
+    "description": "雨夜前的安全屋灯光昏暗，皮质长椅散发着经年使用的光泽，墙角堆放着补给木箱与旧式煤油提灯。",
     "id": "wuwa_galbrena_sc09",
-    "lighting": "壁灯暖橘微光与窗外幽蓝夜色对比",
-    "location": "安全屋深夜皮质长椅",
+    "lighting": "头顶低垂的暖黄铁皮吊灯照亮桌面局部，四周沉入深冷的蓝灰阴影",
+    "location": "隐秘安全屋皮质长椅旁",
     "mature": true,
-    "mood": "卸甲沉沦",
+    "mood": "冷峻、警觉、难得的片刻松弛",
     "negativeTokens": [
       "censored",
       "mosaic"
@@ -34,30 +34,37 @@
       "sweat"
     ],
     "outfitId": "open_hunter_coat_bare_r18",
-    "promptProse": "Completely unclothed beneath her open dark indigo trench coat, Galbrena sits back on the leather couch wearing only her fingerless gloves and black thigh-high stockings, her cool demeanor melting into a heavy blush.",
+    "promptProse": "She sits angled along a worn dark-brown leather bench, resting one hand across the creased backrest while looking down at a folded paper map spread over the low metal crate table. On the scratched steel surface sit a heavy glass tumbler half full of amber tea, a vintage brass pocket compass, and a flickering tin oil lantern casting narrow shadows. Coiled lengths of weathered rope, scribbled field notes weighed down by spare brass casings, and a neatly folded wool blanket near her feet anchor the hideout in practical realism. Pinned corkboards line the left concrete wall, a shuttered window rests right, and wooden crates recede behind. Overhead tungsten bulb warmth cuts sharply through cold slate-blue shadows as fine dust drifts through the light beam, framed from a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "blue streaks",
-      "medium hair",
-      "nude",
-      "open coat",
-      "blue trench coat",
-      "fingerless gloves",
-      "black thighhighs",
-      "bare breasts",
-      "nipples",
-      "sitting",
-      "leather couch",
-      "spread legs",
-      "heavy blush",
-      "parted lips",
-      "looking at viewer",
-      "dim apartment",
-      "rainy window",
-      "warm lamp light",
-      "night",
-      "medium shot"
+      "sitting on leather bench",
+      "leaning on backrest",
+      "looking down",
+      "off-camera gaze",
+      "worn leather bench",
+      "metal crate table",
+      "folded paper map",
+      "glass tumbler",
+      "amber tea",
+      "brass compass",
+      "tin oil lantern",
+      "coiled rope",
+      "field notes",
+      "folded wool blanket",
+      "concrete wall",
+      "corkboard",
+      "pinned clippings",
+      "shuttered window",
+      "wooden supply crates",
+      "overhead pendant lamp",
+      "tungsten light",
+      "slate-blue shadows",
+      "dust in light beam",
+      "gritty hideout",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -75,6 +82,41 @@
       "medium shot"
     ],
     "timeOfDay": "深夜",
-    "title": "嘉贝莉娜 · 敞开猎魔风衣与黑丝腿环全裸倚靠"
+    "title": "嘉贝莉娜 · 深夜安全屋的皮质长椅歇息",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.87,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "metal crate table with map and tin lantern",
+        "bbox": [
+          0.52,
+          0.42,
+          0.86,
+          0.82
+        ]
+      },
+      {
+        "caption": "corkboard covered with pinned field clippings",
+        "bbox": [
+          0.12,
+          0.04,
+          0.54,
+          0.24
+        ]
+      },
+      {
+        "caption": "stacked wooden supply crates in corner",
+        "bbox": [
+          0.34,
+          0.72,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

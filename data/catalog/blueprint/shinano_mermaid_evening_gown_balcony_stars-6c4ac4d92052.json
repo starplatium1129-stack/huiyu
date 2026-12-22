@@ -1,53 +1,59 @@
 {
   "kind": "blueprint",
   "id": "shinano_mermaid_evening_gown_balcony_stars",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2707,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "shinano_mermaid_evening_gown_balcony_stars",
     "characterId": "shinano",
     "outfitId": "twilight_mermaid_evening_gown",
-    "title": "信浓 · 星夜天台的深蓝人鱼礼服",
+    "title": "信浓 · 星夜天台的沧海凭栏",
     "category": "礼服名流",
-    "description": "港区高层宴会厅外露台上，夜空银河横跨天际。信浓身穿一袭勾勒出绝美曼妙身段的深蓝渐变鱼尾晚礼服，露背设计展现出无暇的雪肌。九条巨大的雪白狐尾在身后如流云般轻拂，金色眸子倒映着漫天璀璨星辰。她转过身来单手轻触胸前蓝宝石项链，出尘的气度宛如从深海与星空中走出的神圣仙姬。",
-    "action": "身穿一袭勾勒出绝美曼妙身段的深蓝渐变鱼尾晚礼服",
-    "recommendedSize": "832x1216",
+    "description": "夜色静谧而浩瀚，她轻倚在高处大理石露台的雕花栏杆上，微侧首仰望漫天星辉与深蓝海浪，栏边烛灯在夜风中泛起微光。",
+    "action": "轻倚大理石露台雕栏，侧颜仰望星辉与深蓝夜海",
+    "recommendedSize": "1536x960",
     "location": "high marble terrace overlooking starry ocean waves",
     "timeOfDay": "night",
-    "lighting": "ethereal starlight and soft floor spotlights highlighting glossy navy satin and white fur",
-    "camera": "full body, slightly low-angle three-quarter view from behind turning back beneath the starry sky",
-    "mood": "温存与神圣",
-    "promptProse": "Seen from a majestic slightly low three-quarter angle from behind on a marble terrace overlooking the dark ocean, Shinano turns back gracefully to showcase her backless navy mermaid gown and bare shoulders while her nine massive white fox tails billow beneath a star-filled night sky.",
+    "lighting": "清冷银白月华与星辉洒落大理石栏杆，廊柱侧边的暖金提灯形成温柔冷暖对比",
+    "camera": "low-angle wide cinematic shot along the marble balustrade, sweeping night sky depth",
+    "mood": "梦幻、优雅、静谧辽阔",
+    "promptProse": "She leans gracefully against a carved white marble balustrade on a high terrace, tilting her head upward and to the side to gaze at the star-strewn night sky. Two ornate brass lanterns sit along the stone ledge beside a delicate crystal flute resting on a silver saucer. Near the base of the columns lie a few windblown night-blooming petals, faint dew droplets along the polished stone, and a folded linen cloth draped over a curved stone bench. Massive fluted marble pillars frame the left foreground, while a vast dark ocean glittering with reflected starlight stretches far into the right background beneath a luminous nebula. Silver moonlight washes across cool marble shadows as warm lantern flames flicker in the sea breeze, composed as a low-angle wide cinematic shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "fox ears",
-      "multiple tails",
-      "nine tails",
-      "evening gown",
-      "mermaid dress",
-      "backless dress",
-      "bare shoulders",
-      "collarbone",
-      "balcony",
-      "ocean",
-      "night sky",
-      "stars",
-      "serene",
-      "looking back",
-      "looking at viewer",
-      "from behind",
-      "three-quarter view",
-      "slightly low angle",
-      "full body",
-      "starlight",
-      "spotlight",
-      "soft lighting"
+      "leaning",
+      "balustrade",
+      "looking up",
+      "looking sideways",
+      "profile view",
+      "marble terrace",
+      "carved railing",
+      "fluted columns",
+      "brass lantern",
+      "flickering flame",
+      "crystal flute",
+      "silver saucer",
+      "stone bench",
+      "linen cloth",
+      "windblown petals",
+      "dew droplets",
+      "starry sky",
+      "luminous nebula",
+      "dark ocean",
+      "starlight reflection",
+      "moonlight",
+      "cool shadows",
+      "warm gold accent",
+      "sea breeze",
+      "dreamy atmosphere",
+      "celestial night",
+      "low-angle view",
+      "wide cinematic shot",
+      "depth of field",
+      "high fantasy terrace"
     ],
     "negativeTokens": [],
-    "animaCaption": "Captured from a graceful slightly low three-quarter angle from behind on the marble ocean terrace, Shinano turns back over her bare shoulder in a backless deep-blue mermaid evening gown. Her nine cloud-like white fox tails trail over the balustrade under a glittering canopy of starlight.",
+    "animaCaption": "She leans against a carved marble balustrade on a high terrace, gazing up and sideways at the starry sky. Ornate brass lanterns and a crystal flute on a silver saucer sit along the ledge. Windblown petals, stone dew, and a folded linen cloth rest on a curved stone bench nearby. Fluted marble pillars anchor the left edge while a starlit ocean and faint nebula span the right horizon. Cool moonlight contrasts with flickering lantern gold in a low-angle wide cinematic shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -65,6 +71,41 @@
       "three_quarter_view",
       "low_angle",
       "full_body"
+    ],
+    "mossCharacterBox": [
+      0.12,
+      0.34,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "an ornate brass lantern glowing softly on the carved marble ledge",
+        "bbox": [
+          0.46,
+          0.12,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "a fluted white marble column at the terrace edge",
+        "bbox": [
+          0.02,
+          0.02,
+          0.86,
+          0.18
+        ]
+      },
+      {
+        "caption": "a starlit dark ocean horizon shimmering under a night nebula",
+        "bbox": [
+          0.14,
+          0.7,
+          0.64,
+          0.98
+        ]
+      }
     ]
   }
 }

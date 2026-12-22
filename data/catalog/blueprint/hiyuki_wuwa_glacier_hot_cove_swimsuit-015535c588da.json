@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_glacier_hot_cove_swimsuit",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19156,
   "createdAt": "2026-12-20T05:54:21.967297500+00:00",
-  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "hiyuki_wuwa_glacier_hot_cove_swimsuit",
     "characterId": "hiyuki_wuwa",
-    "title": "绯雪 · 暮色海湾碧波畔的雪肤水珠",
+    "title": "绯雪 · 暮色海湾碧波畔的落日水影",
     "category": "夏日海滩",
-    "action": "赤足立于晚霞映红的清澈海湾浅浪中，抬手轻拢微湿银发，水珠沿雪白肩颈滑落回眸轻笑",
+    "action": "坐在晚霞映红的海湾浅滩光滑礁石上，抬手轻拢微湿长发望向落日海面",
     "location": "晚霞染成珊瑚与浅金的静谧度假礁石海湾浅滩",
     "timeOfDay": "黄昏",
-    "lighting": "浓烈晚霞暖金余晖穿过微湿银发与半透白纱，在水润雪肤上映出动人蜜金高光",
-    "camera": "cowboy shot, low angle, warm sunset backlit rim light",
-    "mood": "难得卸下冰冷使命后的明艳舒展、带着清冷羞赧的夏日悸动",
+    "lighting": "低斜落日暖金逆光映照水面，礁石背光面带清透紫蓝天光与波光反影",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
+    "mood": "静谧、温润、暮色余晖下的松弛假日感",
     "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "anime_key_visual",
     "animaStyleHint": "anime_key_visual",
-    "description": "落日将静谧海湾的浅浪浸成融化的琥珀与绯红。难得远离风雪与战场的绯雪换上红白水引结系带比基尼，腰间半透白纱随海风轻拂。晶莹水珠顺着她白皙如雪的锁骨与肩头滑落，胸前冰蓝吊坠折射着夕阳微光。她抬起一手轻拢耳畔微湿银发，在察觉你怔住的目光时双颊悄然染上一抹绯色——「海风倒是很暖……怎么一直站着不动？」",
+    "description": "黄昏晚霞把静谧礁石海湾染成珊瑚与浅金，她坐在浅滩光滑礁石上轻拢微湿长发，侧首望向波光粼粼的落日海面。",
     "outfitId": "red_white_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "swimsuit"
     ],
@@ -37,20 +37,34 @@
       "r15"
     ],
     "promptTokens": [
-      "secluded rocky beach cove",
-      "sparkling golden sunset shallows",
-      "standing barefoot in gentle surf",
-      "brushing damp silver-white hair behind ear",
-      "glistening water droplets on fair shoulders and collarbone",
-      "wet skin glow",
-      "soft shy blush",
-      "gentle rare smile",
-      "looking at viewer",
-      "coral and amber sunset sky",
-      "warm backlit rim light",
-      "cowboy shot",
-      "low angle",
-      "shallow depth of field"
+      "sitting on smooth boulder",
+      "looking sideways at horizon",
+      "brushing damp hair",
+      "coastal cove",
+      "shallow turquoise water",
+      "sunset sea reflection",
+      "woven straw basket",
+      "condensation glass bottle",
+      "bleached driftwood",
+      "wet sea rocks",
+      "tide pool",
+      "scattered seashells",
+      "fine wet pebbles",
+      "near her feet",
+      "coral sunset clouds",
+      "distant headlands",
+      "gentle sea foam",
+      "warm gold rim light",
+      "cool violet shadows",
+      "rippling water",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "natural coastal breeze",
+      "photo background",
+      "quiet holiday atmosphere",
+      "layered rock formations"
     ],
     "negativeTokens": [
       "katana",
@@ -58,10 +72,45 @@
       "coat",
       "boots"
     ],
-    "promptProse": "Framed from a flattering low-angle cowboy shot ankle-deep in the sparkling sunset surf of a quiet rocky cove, Hiyuki brushes damp silver-white hair behind her ear as warm golden droplets glisten across her pale shoulders and sheer hip wrap, offering the viewer a rare, softly flushed smile.",
-    "animaCaption": "From a low-angle cowboy shot in sparkling sunset cove shallows, she stands barefoot brushing damp silver-white hair behind her ear with glistening water droplets on her skin and a rare, softly flushed smile.",
+    "promptProse": "She sits on a smooth dark boulder in the shallow bay, raising one hand to gather her damp hair while gazing sideways toward the glowing horizon over the rippling water. A woven straw basket, a frosted glass drink bottle with condensation, and a curved piece of bleached driftwood rest beside her on the wet rock shelf. Small tide pools hold scattered seashells, fine wet pebbles, and a few loose droplets glistening near her feet. On the left, dark layered sea rocks curve into the glowing cove; on the right, translucent turquoise waves lap gently across pale sand; far in the background, distant misty headlands dissolve beneath pastel sunset clouds. Warm coral-gold sunset light strikes the water against cool violet rock shadows as gentle sea foam drifts past, framed from a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She sits perched on a smooth wet boulder in a quiet coastal cove, brushing back her damp hair as she looks sideways at the sunset water. A woven basket, a condensation-covered glass bottle, and pale driftwood sit on the flat rock beside her. Tiny seashells, dark pebbles, and shallow tide puddles scatter across the stone near her feet. Layered cliffs rise on the left, gentle turquoise ripples wash across sand on the right, and distant headlands fade into coral-gold clouds behind her. Warm low sunlight contrasts cool blue shadows as sea foam shifts, captured from an elevated three-quarter candid wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.29,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a woven straw basket resting on the wet coastal rock",
+        "bbox": [
+          0.64,
+          0.14,
+          0.86,
+          0.29
+        ]
+      },
+      {
+        "caption": "a condensation-covered glass bottle beside pale driftwood",
+        "bbox": [
+          0.71,
+          0.63,
+          0.86,
+          0.77
+        ]
+      },
+      {
+        "caption": "distant misty headlands under coral-gold sunset clouds",
+        "bbox": [
+          0.16,
+          0.68,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

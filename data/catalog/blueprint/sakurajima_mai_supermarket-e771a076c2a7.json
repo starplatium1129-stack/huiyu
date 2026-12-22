@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_supermarket",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 46,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:42:14.601948+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "sakurajima_mai_supermarket",
     "title": "樱岛麻衣 · 超市采购",
     "category": "现代日常",
     "characterId": "sakurajima_mai",
-    "description": "傍晚的生鲜超市人流穿梭，戴着平光眼镜与针织帽的麻衣推着购物车，正认真比对着两盒新鲜的奶油炖菜食材。她侧过身轻轻戳了戳你的手臂——「今晚想吃奶油炖菜还是照烧鸡肉？提前说好，要是挑食的话，明天的便当就只有青椒了。」",
-    "location": "生鲜超市",
-    "action": "将购物车停在生鲜柜旁，双手各持一盒食材认真比较",
+    "description": "傍晚的生鲜超市灯光明亮，她俯身扶住购物车把柄，认真端详货架上的当季蔬菜。",
+    "location": "明亮整洁的生鲜超市蔬果区",
+    "action": "微微倾身倚靠在金属购物车扶手旁，一手轻托盒装食材，垂眼比对标签与新鲜程度",
     "timeOfDay": "傍晚",
-    "lighting": "明亮超市灯光",
-    "camera": "three quarter view, medium shot",
-    "mood": "从容日常",
+    "lighting": "顶部冷白灯带均匀照亮陈列架，与冰柜微弱水雾蓝光相映",
+    "camera": "稍斜的三分之二宽幅构图，长通道延伸出日常烟火气",
+    "mood": "平实、细致、充满生活气息的傍晚日常",
     "sceneTags": [
       "supermarket",
       "parked_shopping_cart",
@@ -29,34 +29,85 @@
       "supermarket_light",
       "medium_shot"
     ],
-    "promptProse": "Standing beside her parked shopping cart in a bright evening grocery aisle, Mai wears her disguised charcoal mohair cardigan, beret, and plain glasses while holding a sealed dinner ingredient tray in each hand. Comparing the two packages side by side with a calm, amused half-smile, she tilts slightly toward the viewer as though weighing tonight's menu. Even fluorescent store lighting gleams across the refrigerated produce shelves and clean aisle floor.",
+    "promptProse": "She leans lightly on the handle of a chrome shopping cart beside chilled produce shelves, holding a clear tray of fresh greens in one hand while looking down to compare harvest dates. Inside the wire basket sit a carton of brown eggs, a netted bag of bright oranges, and a glass bottle of milk resting against a folded linen cloth. Everyday aisle clutter includes yellow promotional clip tags, misted plastic dividers between bins, and subtle wheel scuffs across polished linoleum near her feet. On the left, tiered wooden bins overflow with glossy red tomatoes and cabbages, while on the right tall glass freezer doors stretch past softly blurred shoppers toward glowing checkout signs. Cool overhead fluorescent strips contrast crisp shadow lines under the carts as fine produce mist drifts lazily upward, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "standing",
-      "holding food",
-      "shopping cart",
-      "looking down",
-      "slight smile",
       "supermarket",
-      "grocery store",
-      "shelf",
-      "fluorescent light",
-      "evening",
-      "indoors",
-      "three quarter view",
-      "medium shot"
+      "produce aisle",
+      "leaning",
+      "looking down",
+      "shopping cart",
+      "fresh greens",
+      "brown eggs",
+      "oranges",
+      "milk bottle",
+      "folded linen cloth",
+      "price tags",
+      "wooden bins",
+      "red tomatoes",
+      "cabbages",
+      "freezer doors",
+      "polished floor",
+      "produce mist",
+      "overhead lights",
+      "cool fluorescent",
+      "soft shadows",
+      "evening shopping",
+      "daily life",
+      "checkout signs",
+      "depth of field",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "photo background"
     ],
     "negativeTokens": [
       "handheld basket",
       "readable labels"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "soft_daily_illustration",
     "animaStyleHint": "soft_daily_illustration",
     "outfitId": "sfw_grocery_disguise",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Standing beside her parked shopping cart in her charcoal cardigan, beret, and glasses, Mai holds a sealed ingredient tray in each hand to compare dinner options with a slight smile. Bright evening supermarket lights illuminate the stocked shelves behind her.",
-    "compositionIntent": "single"
+    "animaCaption": "She leans on a chrome shopping cart beside chilled produce shelves, holding a tray of greens while looking down to check labels. Brown eggs, netted oranges, and bottled milk rest inside the basket on a folded linen cloth. Yellow price tags, misted dividers, and faint floor scuffs scatter near her feet. Tiered bins of tomatoes rise on the left while glass freezer doors stretch toward checkout lights on the right. Crisp fluorescent lighting contrasts soft cart shadows as mist rises in a slightly elevated candid wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "chrome shopping cart holding eggs, oranges, and milk",
+        "bbox": [
+          0.5,
+          0.58,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "wooden produce bins stacked with red tomatoes",
+        "bbox": [
+          0.34,
+          0.04,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "tall glass freezer doors along receding aisle",
+        "bbox": [
+          0.18,
+          0.76,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

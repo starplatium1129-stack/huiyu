@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "arcane_arknights_balcony_reading",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19098,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-11-27T02:39:02.455123100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "arcane_arknights_balcony_reading",
     "characterId": "arcane_arknights",
-    "title": "诀 · 午后阳窗翻阅旧日札记",
+    "title": "诀 · 午后阳窗的旧日札记",
     "category": "相伴日常",
-    "action": "坐于明窗软椅翻阅手写札记停笔望向来人",
-    "location": "休养寓所朝南阳窗",
+    "action": "坐于明窗藤椅翻阅手写札记，执笔停顿望向窗外",
+    "location": "朝南洒满阳光的休养寓所阳窗",
     "timeOfDay": "午后",
-    "lighting": "清朗明亮的午后斜阳与柔和室内反射光",
-    "camera": "medium shot",
-    "mood": "淡泊安宁",
-    "description": "午后阳光铺满朝南的木地板，空气里浮着细微尘影。李织烟靠在藤编软椅里翻阅自己早年的勘探札记，发梢青绿在光下泛着柔和光泽。听见脚步声，她用书签合拢半页纸，眼神清澈而平静地迎向你的视线。",
+    "lighting": "午后清透阳光透过木格窗框倾泻入室，室内藤编与原木质感温润",
+    "camera": "斜侧略高宽景，绿植前景柔和虚化",
+    "mood": "宁静、追忆、和煦",
+    "description": "朝南明亮的休养寓所阳窗前，她坐在藤编扶手椅上膝头摊开手写札记，执笔停顿在纸页上方，侧目望向窗外斑驳树影。",
     "outfitId": "hongshan_tea_shirt",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -31,20 +31,76 @@
       "peaceful"
     ],
     "promptTokens": [
-      "medium shot",
-      "sitting in armchair",
-      "holding open book",
-      "looking at viewer",
-      "calm peaceful expression",
-      "sunlit balcony window",
+      "sitting in rattan chair",
+      "holding fountain pen",
+      "looking out window",
+      "off-camera gaze",
+      "photo background",
+      "sunlit balcony room",
+      "handwritten journal",
+      "celadon teacup",
+      "wooden side table",
+      "brass paperweight",
+      "potted trailing ivy",
+      "dried pressed leaves",
+      "ink bottle",
+      "folded letters",
+      "wooden lattice window",
+      "swaying green bamboo",
+      "sheer white drapes",
+      "low wooden bookcase",
       "afternoon sunlight",
-      "potted plants",
-      "quiet interior"
+      "cool green shadows",
+      "peaceful reflection",
+      "gentle breeze",
+      "natural wood",
+      "airy warmth",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "soft window glow",
+      "realistic interior"
     ],
     "negativeTokens": [],
-    "promptProse": "Sitting in a rattan armchair beside a bright sunlit balcony window, Arcane pauses while reading a bound journal and looks calmly toward the viewer in peaceful afternoon light.",
-    "animaCaption": "She sits in a sunlit armchair holding an open journal, pausing her reading to meet the viewer's eyes calmly.",
+    "promptProse": "She sits comfortably in a woven rattan armchair with an open handwritten journal balanced across her lap, pausing her fountain pen mid-thought while looking out the sunlit window. A narrow wooden side table supports a celadon teacup, a small brass paperweight, and a potted trailing ivy right beside her elbow. Pressed dried leaves, a small bottle of dark ink, and folded loose correspondence papers rest casually near the table rim. Bright wooden lattice windows open onto swaying green bamboo along the right background, while sheer white drapes and a low wooden bookcase line the left wall. Warm crisp afternoon rays contrast against cool bamboo shadows as soft curtains drift gently in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She sits in a woven rattan armchair holding an open handwritten journal, pausing with a fountain pen while gazing sideways out the sunny window. A narrow wooden table holds a celadon teacup, a brass paperweight, and trailing ivy beside her. Dried pressed leaves, a tiny ink bottle, and folded papers scatter casually along the table edge. Wooden lattice windows show swaying bamboo on the right, while sheer drapes and a low bookcase anchor the left wall. Bright warm afternoon light contrasts with cool leafy shadows in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.17,
+      0.28,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden lattice window opening onto sunlit green bamboo",
+        "bbox": [
+          0.05,
+          0.69,
+          0.72,
+          0.97
+        ]
+      },
+      {
+        "caption": "low wooden bookcase lined with stacked journals on left",
+        "bbox": [
+          0.22,
+          0.03,
+          0.88,
+          0.26
+        ]
+      },
+      {
+        "caption": "celadon teacup and ink bottle resting on side table",
+        "bbox": [
+          0.68,
+          0.7,
+          0.94,
+          0.94
+        ]
+      }
+    ]
   }
 }

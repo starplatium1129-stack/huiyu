@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ines_arknights_bookshop_rain",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2866,
   "createdAt": "2026-11-04T04:12:12.440020100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ines_arknights_bookshop_rain",
     "characterId": "ines_arknights",
     "outfitId": "standard",
     "title": "伊内丝 · 雨中的旧书店",
     "category": "泰拉日常",
-    "description": "书页夹着一张褪色的车票。伊内丝没有取走它，只把票仔细夹回原处，再翻过下一页。",
-    "location": "旧书店",
-    "action": "翻看一本书的扉页",
+    "description": "午后细雨敲打旧书店玻璃橱窗，她倚在靠窗的木质阅览桌边，低头翻开一本泛黄精装书的扉页，窗外雨痕在玻璃上缓缓滑落。",
+    "location": "雨声细密的旧书店临窗角落",
+    "action": "斜倚在临窗木桌边，一手轻扶窗台一手翻看精装书扉页，目光安静落在纸页字迹上",
     "timeOfDay": "下午",
-    "lighting": "雨天窗光",
-    "camera": "中景，书架与书页同框",
-    "mood": "安静",
+    "lighting": "阴雨天的冷灰天光穿过挂满水珠的玻璃，与桌面复古黄铜台灯的暖橙光圈形成鲜明对比",
+    "camera": "隔着一角书架的斜向广角抓拍视角，营造静谧私密的雨中阅读空间",
+    "mood": "沉静孤寂、雨天暖意、思绪悠长",
     "sceneTags": [
       "standing",
       "open book",
@@ -27,32 +27,78 @@
       "soft daylight",
       "medium shot"
     ],
-    "promptProse": "Standing in the cozy, dimly lit aisle of an old-fashioned bookshop, Ines browses a shelf while rain taps rhythmically against the window. Warm, amber-hued reading lamps highlight the textures of aged leather-bound spines and dusty oak shelves, while the blurred rainy street outside contrasts with the serene, scholarly interior.",
-    "animaCaption": "Paused along a quiet aisle of an old bookshop, she holds open a weathered volume to inspect its front page while rain streaks the glass. Cool rainy window light meets warm amber reading lamps across dusty oak shelves.",
+    "promptProse": "She leans softly against a timber reading table beside a rain-streaked shop window, looking down as her fingers turn the title page of a weathered hardcover volume. Foreground props include a glowing brass desk lamp, a steaming ceramic teacup on a saucer, and a folded linen cloth near the saucer edge. Everyday clutter dots the wooden surface with brass reading spectacles, a handwritten receipt slip, and an umbrella resting wetly against the wainscot. Dark floor-to-ceiling bookcases anchor the left wall while blurred rainy cobblestone streetlamps drift beyond the right glass. Cool overcast storm light clashes with the warm lamp pool as raindrops trail downward, captured in a candid angled wide shot with shallow depth of field.",
+    "animaCaption": "She leans against a wooden reading table by a rainy window, looking down while turning the title page of a hardcover book. A brass desk lamp and a steaming teacup sit nearby. Reading spectacles, a receipt slip, and a resting umbrella add quiet clutter. Tall bookcases fill the left side while wet cobblestones and blurred streetlamps show through the right window. Cool rain light contrasts with warm amber glow, framed in a candid angled wide shot.",
     "promptTokens": [
-      "medium shot",
-      "three-quarter view",
-      "standing",
-      "holding open book",
+      "leaning against table",
       "looking down",
-      "calm expression",
-      "old bookshop",
-      "wooden bookshelves",
-      "leather-bound books",
-      "rain on window",
-      "window light",
-      "desk lamp",
-      "warm lighting",
-      "afternoon",
-      "depth of field"
+      "rainy bookshop",
+      "hardcover book",
+      "title page",
+      "brass desk lamp",
+      "ceramic teacup",
+      "folded linen cloth",
+      "reading spectacles",
+      "receipt slip",
+      "resting umbrella",
+      "rain-streaked window",
+      "dark wood bookcases",
+      "cobblestone street",
+      "blurred streetlamps",
+      "cool overcast light",
+      "warm amber glow",
+      "sliding raindrops",
+      "rising steam",
+      "intimate atmosphere",
+      "candid wide shot",
+      "three-quarter view",
+      "depth of field",
+      "subtle vignette",
+      "rich wood grain",
+      "melancholic calm"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing brass desk lamp on wood table",
+        "bbox": [
+          0.42,
+          0.08,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "steaming teacup on saucer",
+        "bbox": [
+          0.68,
+          0.62,
+          0.86,
+          0.78
+        ]
+      },
+      {
+        "caption": "rain-streaked window pane",
+        "bbox": [
+          0.1,
+          0.68,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "entelechia_arknights_blue_hat",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3024,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "entelechia_arknights_blue_hat",
     "characterId": "entelechia_arknights",
     "outfitId": "terrace_hat",
-    "title": "隐德来希 · 帽檐下的笑",
+    "title": "隐德来希 · 黄昏露台的晚风轻笑",
     "category": "亲密时刻",
-    "description": "她按住被风吹动的帽檐，倾身凑到你耳边，说接下来的秘密只告诉离得足够近的人。",
-    "location": "露台",
-    "action": "扶帽倾身，从帽檐下微笑",
+    "description": "傍晚时分的维多利亚高空石砌露台被余晖染成琥珀色。她斜倚在雕花石栏边，微侧身望向落日下的城市尖塔，晚风轻拂发梢。",
+    "location": "维多利亚高空石砌露台",
+    "action": "倚在雕花石栏边微侧身，侧目望向落日余晖下的城市尖塔",
     "timeOfDay": "傍晚",
-    "lighting": "落日暖光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "warm amber sunset backlight with cool slate-blue shadows across carved stone",
+    "camera": "low-angle three-quarter candid wide shot, expansive city depth of field",
+    "mood": "poised, wistful, atmospheric",
     "sceneTags": [
       "holding hat",
       "leaning toward viewer",
@@ -27,30 +27,80 @@
       "sunset light",
       "medium close-up"
     ],
-    "promptProse": "On a high stone terrace overlooking the gilded spires of Victoria at sunset, Entelechia gracefully presses one gloved hand against the brim of her wide felt hat as evening gusts ruffle her dark waves. She leans intimately close to the viewer with a subtle, teasing smirk, while the golden twilight bathes the ornate balustrade and distant chimneys in warm romantic amber.",
-    "animaCaption": "On a high stone terrace overlooking city spires at dusk, she steadies her wide felt hat brim with one gloved hand as the breeze lifts her hair. Leaning close to the viewer, she offers a subtle smirk in warm sunset amber.",
+    "promptProse": "Leaning relaxedly with one elbow propped on a weathered carved stone balustrade, she turns her head sideways to gaze out over distant sunset spires. A wrought-iron terrace lantern, a small glass teacup on a metal coaster, and an unrolled parchment map lie on the stone coping beside her forearm. Wind-scattered autumn leaves, tiny pebbles, and faint rain spots cling to the pale masonry tiles near her feet. Tall Gothic stone arches frame the left colonnade, potted ivy vines spill over the right ledge, and layered clocktowers and copper domes stretch across the hazy valley background. Warm amber dusk light cuts across cool slate shadows while evening breezes lift stray leaves into the air, captured in a low-angle three-quarter candid wide shot.",
+    "animaCaption": "She leans calmly with one elbow on a carved stone balustrade, looking sideways toward distant city spires glowing in the sunset. A wrought-iron lantern, a small glass teacup, and a curled parchment map rest on the flat stone railing beside her. Dry autumn leaves, tiny pebbles, and damp spots speckle the terrace tiles near her feet. Gothic arches rise along the left, potted ivy climbs the right corner, and hazy clocktowers fill the wide valley behind. Warm amber sunset light contrasts with cool blue masonry shadows as wind carries stray leaves in a low-angle candid wide shot.",
     "promptTokens": [
-      "holding hat",
-      "leaning forward",
-      "looking at viewer",
-      "teasing smirk",
-      "windblown hair",
-      "high stone terrace",
-      "ornate balustrade",
-      "city spires skyline",
-      "sunset",
-      "warm sunset light",
-      "dusk",
+      "leaning on balustrade",
+      "looking to the side",
+      "off-camera gaze",
+      "carved stone railing",
+      "wrought-iron lantern",
+      "glass teacup",
+      "parchment map",
+      "stone terrace tiles",
+      "scattered autumn leaves",
+      "damp stone spots",
+      "gothic stone arches",
+      "potted ivy vines",
+      "distant clocktowers",
+      "copper domes",
+      "hazy valley",
+      "sunset spires",
+      "warm amber light",
+      "cool slate shadows",
+      "backlight rim glow",
+      "evening breeze",
+      "floating leaves",
+      "victorian fantasy",
+      "high terrace",
+      "low-angle view",
       "three-quarter view",
-      "eye level"
+      "candid wide shot",
+      "shallow depth of field",
+      "cinematic atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.3,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "wrought-iron terrace lantern and parchment map on stone coping",
+        "bbox": [
+          0.54,
+          0.68,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "carved gothic stone arch colonnade framing the left edge",
+        "bbox": [
+          0.04,
+          0.02,
+          0.78,
+          0.24
+        ]
+      },
+      {
+        "caption": "distant sunset city spires and clocktowers across the valley",
+        "bbox": [
+          0.14,
+          0.66,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

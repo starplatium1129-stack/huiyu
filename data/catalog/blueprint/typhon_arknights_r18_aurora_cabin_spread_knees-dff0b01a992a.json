@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_r18_aurora_cabin_spread_knees",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 705,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:25:37.899333700+00:00",
   "data": {
     "id": "typhon_arknights_r18_aurora_cabin_spread_knees",
     "characterId": "typhon_arknights",
-    "title": "提丰 · 极光木屋曲膝含羞",
-    "description": "极光倾泻的木屋窗前仰卧，修长双腿大开曲膝，纯天然娇躯在幽绿极光与火光交映下春水初泛，粉紫眼眸凝望满是依恋。",
+    "title": "提丰 · 极光木屋的雪夜天窗",
+    "description": "北境木质观测小屋外极光流动，她仰卧在厚实软毯与圆木床榻间，抬眸静望倾斜天窗上的幽绿天幕。",
     "category": "成人",
-    "location": "北境观测木屋极光天窗下",
-    "action": "极光倾泻的木屋窗前仰卧，修长双腿大开曲膝，纯天然娇躯在幽绿极光与火光交映下春水初泛",
-    "mood": "动情依恋",
-    "lighting": "天窗极光绿芒与室内暖融炉火",
+    "location": "北境雪山观测木屋，倾斜玻璃天窗、粗犷原木梁与铸铁火炉",
+    "action": "安静仰卧在铺满软毯的木屋矮榻上，双手轻交叠在身侧，视线仰望玻璃天窗外缓缓流动的极光带",
+    "mood": "梦幻、宁静、苍茫、温暖",
+    "lighting": "天窗透入的幽绿极光辉光与木屋角落壁炉的暖橙火光交织映照",
     "timeOfDay": "夜晚",
-    "camera": "high angle, raised knees and skylight visible",
+    "camera": "略高角度四分之三广角取景，深邃电影浅景深，宽画幅",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "log_cabin",
       "skylight",
@@ -28,23 +28,34 @@
       "blush"
     ],
     "promptTokens": [
-      "adult",
-      "1girl",
-      "solo",
-      "nude",
+      "reclining",
       "on back",
-      "knees up",
-      "spread legs",
-      "bunk bed",
-      "skylight",
-      "aurora",
-      "cabin",
-      "looking at viewer",
-      "green light",
-      "firelight",
-      "from above"
+      "looking up",
+      "looking away",
+      "wooden cabin",
+      "glass skylight",
+      "aurora borealis",
+      "starry sky",
+      "soft blanket",
+      "quilts",
+      "pine crate",
+      "enamel mug",
+      "brass compass",
+      "folded linen cloth",
+      "field notebook",
+      "binoculars",
+      "log walls",
+      "cast-iron stove",
+      "warm firelight",
+      "snowy pine trees",
+      "emerald green glow",
+      "orange embers",
+      "dust motes",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
-    "promptProse": "Typhon lies on the wooden bunk with her knees raised and legs apart beneath the skylight, looking toward the viewer as green aurora light mingles with the cabin's warm hearth glow.",
+    "promptProse": "She reclines comfortably on her back across thick stacked quilts and a soft blanket beneath a pitched timber cabin skylight, looking up and away toward ribbons of emerald aurora shimmering across the starry glass. A rustic pine crate beside the low bed holds a steaming enamel mug, a heavy brass compass, and a folded linen cloth. A weathered leather field notebook, a pair of wood-carved binoculars, and a knit wool cushion near her feet add grounded outpost clutter. Rough-hewn log walls and a glowing cast-iron stove warm the left interior, while snow-dusted pine silhouettes frame the vast glowing arctic sky across the right background. Cool emerald aurora light dances softly against flickering orange stove embers as tiny dust motes drift upward in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -57,6 +68,41 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "She lies on her back and looks toward the viewer with knees raised beneath the skylight between green aurora and warm hearth light."
+    "animaCaption": "She reclines on thick quilts and a soft blanket under a cabin skylight, looking up at shimmering emerald aurora. A pine crate beside the bed holds a steaming enamel mug, a brass compass, and a folded linen cloth. A worn field notebook, vintage binoculars, and a cushion near her feet add cozy clutter. Log walls and a cast-iron stove warm the left side, while snowy pines meet arctic sky on the right. Emerald aurora light balances warm stove embers as dust floats in a slightly elevated three-quarter view, candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.23,
+      0.86,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "Glowing cast-iron wood stove beside rough log wall",
+        "bbox": [
+          0.36,
+          0.04,
+          0.8,
+          0.23
+        ]
+      },
+      {
+        "caption": "Pitched skylight window showing vivid emerald aurora",
+        "bbox": [
+          0.02,
+          0.14,
+          0.28,
+          0.88
+        ]
+      },
+      {
+        "caption": "Pine crate with enamel mug and brass compass",
+        "bbox": [
+          0.58,
+          0.78,
+          0.86,
+          0.96
+        ]
+      }
+    ]
   }
 }

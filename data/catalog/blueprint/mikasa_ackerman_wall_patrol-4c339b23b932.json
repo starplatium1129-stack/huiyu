@@ -1,43 +1,57 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_wall_patrol",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 978,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "垛口边俯瞰巡逻",
-    "camera": "three quarter view, cowboy shot",
+    "action": "侧身俯倚在厚重石墙垛口内缘，双手稳按粗糙花岗岩台面，目光锐利地偏望城墙外的远方森林",
+    "camera": "高空斜向广角取景，凸显城墙悬殊高度与无边荒野纵深",
     "category": "战斗前线",
     "characterId": "mikasa_ackerman",
     "coverageTags": [
       "iconic"
     ],
-    "description": "帕拉迪岛的高墙之上，三笠立于垛口边俯瞰墙内，棕色制服与绿披风在风中猎猎作响，红色围巾在颈间轻轻扬起——「城墙之内，就是我必须守住的答案。」",
+    "description": "白昼天高风急，巨型石墙垛口外延展着辽阔林海与荒原，她俯身倚在斑驳石垛边缘，目光锐利扫视远方地平线，气氛冷肃。",
     "id": "mikasa_ackerman_wall_patrol",
-    "lighting": "墙顶日光",
-    "location": "帕拉迪岛城墙",
-    "mood": "沉静坚定",
+    "lighting": "清冽高空日光直落石墙，垛口切出刚硬阴影，远方云影缓缓掠过大地",
+    "location": "白昼强风呼啸的巨型石墙垛口边",
+    "mood": "肃杀、警觉、孤独而坚定",
     "negativeTokens": [],
     "outfitId": "survey_corps_uniform",
-    "promptProse": "On daytime patrol atop the towering Paradis Wall, Mikasa stands beside the weathered stone battlement parapet in her brown Survey Corps jacket, green cloak, and ODM gear. Looking calmly down across the cluster of distant red-roofed houses inside the walls, she braces against the high-altitude wind snapping her cloak and red scarf behind her shoulders. Crisp midday sunlight illuminates the rough limestone blocks and sweeping clouds overhead.",
+    "promptProse": "She leans firmly against the towering granite battlement of the outer fortification wall, bracing both hands on the chipped stone ledge while looking away across the distant windswept forest. Iron railing brackets and a bolted supply crate rest beside a weathered wooden watch stool along the wide stone walkway. Scattered gravel pebbles, faded rainwater stains, and coiled hemp rope lie beside the parapet seam. On the left, massive wall ramparts curve endlessly into hazy pale sky; on the right, rolling green plains and dark pine woods stretch miles below the dizzying drop. Crisp high-altitude sunlight casts sharp geometric shadows as brisk gusts lift tiny dust wisps along the stone in a slightly elevated three-quarter candid wide shot with vast depth of field.",
     "promptTokens": [
-      "standing",
-      "stone wall",
-      "railing",
-      "looking down",
-      "serious",
-      "town",
-      "wind",
-      "blue sky",
-      "clouds",
-      "sunlight",
-      "day",
-      "outdoors",
-      "three quarter view",
-      "cowboy shot"
+      "leaning on battlement",
+      "looking away",
+      "stone fortification wall",
+      "granite ledge",
+      "iron brackets",
+      "bolted supply crate",
+      "wooden watch stool",
+      "gravel pebbles",
+      "rainwater stains",
+      "coiled hemp rope",
+      "massive ramparts",
+      "winding wall",
+      "distant pine forest",
+      "green plains",
+      "sheer cliff drop",
+      "hazy sky",
+      "high-altitude daylight",
+      "sharp shadows",
+      "brisk gusts",
+      "dust wisps",
+      "weathered stone",
+      "vigilant mood",
+      "grand scale",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "vast depth of field",
+      "cinematic framing"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "wall",
       "scarf",
@@ -48,8 +62,43 @@
       "wind"
     ],
     "timeOfDay": "白天",
-    "title": "三笠 · 城墙巡逻",
-    "animaCaption": "Standing beside the weathered stone battlement atop the high Wall in her Survey Corps uniform and cloak, Mikasa surveys the walled town far below. Crisp midday sun and steady high wind catch her fluttering cape and red scarf.",
-    "compositionIntent": "single"
+    "title": "三笠 · 高墙垛口的白昼警戒",
+    "animaCaption": "She leans against the towering granite battlement, bracing both hands on the stone ledge while looking away across the forest. Iron brackets and a bolted supply crate sit beside a wooden watch stool. Gravel pebbles, rain stains, and coiled rope clutter the seam. Massive ramparts curve away on the left, while plains and pine woods drop far below on the right. Crisp sunlight casts sharp shadows across drifting dust in a slightly elevated three-quarter candid wide shot with vast depth of field.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.35,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "bolted supply crate resting beside stone walkway",
+        "bbox": [
+          0.6,
+          0.1,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "massive stone wall curving into hazy distance",
+        "bbox": [
+          0.06,
+          0.04,
+          0.44,
+          0.34
+        ]
+      },
+      {
+        "caption": "coiled hemp rope beside granite parapet seam",
+        "bbox": [
+          0.72,
+          0.68,
+          0.9,
+          0.88
+        ]
+      }
+    ]
   }
 }

@@ -1,46 +1,58 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_royal_academy_library",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 465,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:45:09.309283800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "身着笔挺的贵族学者礼服与深色墨镜，白短发清爽利落，手捧古籍在巨大书架回廊间静默回眸",
+    "action": "坐在高背木椅上怀抱厚重古籍，视线微微垂向敞开的魔法手抄本",
     "adult": false,
-    "camera": "three quarter view, full body",
+    "camera": "略微抬高的四分之三角度广角构图，层叠书架营造出宏大纵深",
     "category": "日常羁绊",
     "characterId": "sylphiette",
     "coverageTags": [
       "daily"
     ],
-    "description": "拉诺亚魔法大学高大肃穆的图书馆内，身着白色执事制服的‘菲兹学长’推了推墨镜，知性的白发在倾泻的光柱中泛着柔光。她抱着古籍停下脚步，压低声音温柔地对你说——「遇到不懂的魔术理论随时可以来问我哦。无论何时，菲兹学长都会全力支持你的。」",
+    "description": "午后的宏伟魔法大学图书馆幽静庄严，她坐在雕花木质阅览椅上斜倚桌沿，怀抱厚重古籍，目光垂落在敞开的羊皮书页之间。",
     "id": "sylphiette_royal_academy_library",
-    "lighting": "高耸穹顶彩绘玻璃透进五彩光柱，书页间金粉浮动",
-    "location": "夏亚魔法大学宏伟图书馆",
-    "mood": "知性神秘",
+    "lighting": "彩绘拱窗斜洒入琥珀色午后光辉，漂浮微尘在书廊纵深中闪烁",
+    "location": "夏亚魔法大学宏伟书架回廊",
+    "mood": "沉稳、神秘、书卷气盎然",
     "negativeTokens": [],
     "outfitId": "silent_fitz_uniform",
-    "promptProse": "Pausing along the towering wooden gallery of the Ranoa Magic University library in her crisp white gentleman's vest suit and dark sunglasses, Sylphiette cradles a stack of leather-bound magic tomes against her chest. She stops mid-stride between soaring bookshelves and glances back over her shoulder with a calm, reassuring half-smile. Colored beams of afternoon light pour down from the stained-glass dome overhead, illuminating drifting gold motes across the stone aisle.",
+    "promptProse": "She sits quietly in a carved wooden reading chair inside a grand arched gallery, looking down as she cradles a thick leather-bound grimoire open across the desk edge. A brass candle holder stands beside stacked parchment scrolls and a small inkwell tied with a dark cord. Loose bookmark ribbons, faint chalk geometry sketches, and a chipped ceramic cup rest unevenly on the polished wood. Towering gilded bookshelves fill the left arcade while stained-glass lancet windows and sunlit dust shafts descend along the right wall. Amber afternoon daylight meets dim gallery shadows around fluttering page corners in a slightly elevated three-quarter candid wide shot with deep focus.",
     "promptTokens": [
-      "standing",
-      "holding book",
-      "book",
-      "sunglasses",
-      "looking back",
-      "gentle smile",
-      "library",
-      "bookshelf",
+      "1girl",
+      "sitting",
+      "looking down",
+      "open grimoire",
+      "leather book",
+      "grand library",
+      "carved chair",
+      "wooden desk",
+      "brass candlestick",
+      "parchment scrolls",
+      "inkwell",
+      "bookmark ribbon",
+      "chalk sketches",
+      "ceramic cup",
+      "gilded bookshelves",
+      "arched gallery",
       "stained glass",
-      "sunbeam",
-      "light particles",
-      "indoors",
-      "afternoon",
-      "three quarter view",
-      "full body"
+      "afternoon sunbeams",
+      "dust motes",
+      "amber light",
+      "deep shadows",
+      "scholarly mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "fantasy academy"
     ],
     "recommendedEngine": "anima-miaomiao-v1.2",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "library",
       "grand_hall",
@@ -52,8 +64,43 @@
       "gentleman_coat"
     ],
     "timeOfDay": "午后",
-    "title": "希露菲叶特 · 魔法大学·沉默的菲兹学长",
-    "animaCaption": "Standing between towering library bookshelves in her white suit and dark sunglasses, Sylphiette cradles antique magic tomes against her chest and looks back with a composed smile. Colored shafts of afternoon light stream from the stained-glass dome through drifting dust motes.",
-    "compositionIntent": "single"
+    "title": "希露菲叶特 · 魔法大学回廊的静默阅读",
+    "animaCaption": "She sits in a carved wooden chair in a grand gallery, looking down while holding a thick open grimoire. A brass candle holder, stacked scrolls, and an inkwell sit beside her. Bookmark ribbons, chalk sketches, and a ceramic cup dot the polished desk. Gilded bookshelves line the left arcade, while stained-glass windows cast sunlit shafts on the right. Warm amber sun rays contrast vividly with deeply shadowed book stacks in a slightly elevated three-quarter candid wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.13,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a towering gilded bookshelf arcade curving down the left corridor",
+        "bbox": [
+          0.08,
+          0.02,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "tall stained-glass lancet windows casting warm afternoon light beams",
+        "bbox": [
+          0.1,
+          0.72,
+          0.74,
+          0.97
+        ]
+      },
+      {
+        "caption": "a brass candle holder and stacked parchment scrolls on the desk",
+        "bbox": [
+          0.54,
+          0.6,
+          0.82,
+          0.86
+        ]
+      }
+    ]
   }
 }

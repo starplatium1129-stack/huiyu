@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "vulpisfoglia_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3118,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:29:48.202513500+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "vulpisfoglia_arknights_swimsuit_allure",
     "characterId": "vulpisfoglia_arknights",
-    "title": "忍冬 · 地中海崖壁的黑松密谈",
+    "title": "忍冬 · 地中海崖壁黑松下的冰咖小憩",
     "category": "夏日海滩",
-    "action": "倚在粗糙的石灰岩矮墙上，单手拿着意式浓缩冰咖啡轻啜，灰黑狼耳微立，另一手优雅插在腰间薄纱裙结上，目光沉稳犀利地扫视海面后转向你，带着家族领袖的威严与从容",
-    "location": "悬崖边生长着孤傲黑松的意式海石观景台",
+    "action": "斜倚地中海崖壁石灰岩矮墙，轻端玻璃杯啜饮意式冰浓缩并侧目俯瞰下方碧海",
+    "location": "悬崖边生长着孤傲黑松的意式石灰岩观景台",
     "timeOfDay": "午后",
-    "lighting": "地中海式的强烈侧光，在深橄榄绿布料上勾勒出质感",
-    "camera": "three quarter view, medium shot",
-    "mood": "沉稳干练、家族领袖风范、冷峻中蕴含柔情",
+    "lighting": "午后晴朗日光穿透黑松枝叶，在浅色石灰岩矮墙上摇曳出明暗斑驳的碎影",
+    "camera": "略高角度四分之三侧视，开阔海崖宽幅景深镜头",
+    "mood": "慵懒、优雅、惬意、地中海午后",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "地中海峭壁黑松掩映的石质观景台。忍冬身着叙拉古橄榄绿意式剪裁高叉连身泳衣，手执冰咖啡斜靠在石灰岩矮墙旁。海风扬起墨绿薄纱，她灰黑的狼耳敏锐警觉，金棕色眼眸兼具领袖的锐利与私密休假时的松弛，从容地向你举杯示意。",
+    "description": "地中海午后炙热的崖壁石台上，她斜倚在被太阳晒暖的石灰岩矮墙旁轻啜意式冰浓缩，黑松枝影与碧海悬崖构成松弛优雅又极具意式风情的画面。",
     "outfitId": "siracusa_olive_monokini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,24 +37,41 @@
       "mafia_chic"
     ],
     "promptTokens": [
-      "standing",
-      "leaning on wall",
-      "holding glass",
-      "iced coffee",
-      "hand on hip",
-      "composed expression",
-      "looking at viewer",
+      "1girl",
+      "solo",
+      "leaning against wall",
+      "looking to the side",
+      "fox ears",
+      "iced espresso",
+      "glass cup",
       "limestone wall",
-      "pine tree",
+      "parapet",
       "coastal cliff",
-      "ocean",
-      "afternoon sidelight",
-      "three quarter view",
-      "medium shot"
+      "black pine tree",
+      "pine needles",
+      "rosemary",
+      "ceramic saucer",
+      "sunglasses",
+      "water carafe",
+      "linen cloth",
+      "Mediterranean sea",
+      "sapphire water",
+      "afternoon",
+      "bright sunlight",
+      "dappled shade",
+      "condensation",
+      "horizon",
+      "breeze",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Vulpisfoglia leans with poised authority against a sun-warmed limestone wall beneath coastal black pines overlooking the sea, wearing a sharply tailored deep olive-green high-cut monokini with brass ring buckles and a sheer charcoal-grey linen sarong. Holding a glass of iced espresso while resting her other hand at her knotted waist, she regards the viewer under crisp afternoon sidelight.",
-    "animaCaption": "Leaning against a rough limestone cliff parapet beneath coastal black pines in a tailored olive-green high-cut monokini and sheer charcoal sarong, she lifts a glass of iced espresso with calm authority. Crisp Mediterranean afternoon sidelight traces the fabric seams against the blue sea.",
+    "promptProse": "She leans sideways against a sun-warmed limestone parapet beneath coastal black pines, looking out toward the Mediterranean horizon while sipping an iced espresso from a heavy glass. A ceramic saucer with a tiny spoon, tortoiseshell sunglasses, and a chilled glass water carafe rest along the stone ledge. Fallen pine needles, a folded linen cloth near her feet, and wild rosemary tucked into cracks add authentic seaside calm. The gnarled trunk and needle canopy of an old pine cast dappled shade to the left, while steep sunlit cliffs plunge toward sapphire sea on the right. Crisp afternoon glare contrasts with cool branch shadow as condensation runs down the glass, captured from a slightly elevated three-quarter view in a candid wide shot with depth of field.",
+    "animaCaption": "She leans against a sun-warmed limestone wall under coastal black pines, looking over the Mediterranean while sipping an iced espresso. A ceramic saucer, sunglasses, and chilled water carafe sit on the ledge. Pine needles, a folded linen cloth near her feet, and wild rosemary add natural texture. A gnarled pine casts dappled shade to the left, while sunlit cliffs drop to deep blue water on the right. Bright sun contrasts with pine shadow as condensation beads on the glass, in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [
       "olive green monokini",
       "one-piece swimsuit",
@@ -63,6 +80,41 @@
       "sheer grey sarong",
       "bare shoulders"
     ],
-    "nsfwProse": "She wears a sharply tailored deep olive-green high-cut monokini with brushed brass ring buckles and a sheer charcoal-grey linen sarong knotted at her hip."
+    "nsfwProse": "She wears a sharply tailored deep olive-green high-cut monokini with brushed brass ring buckles and a sheer charcoal-grey linen sarong knotted at her hip.",
+    "mossCharacterBox": [
+      0.15,
+      0.28,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "gnarled coastal black pine trunk casting dappled shadows",
+        "bbox": [
+          0.02,
+          0.02,
+          0.52,
+          0.25
+        ]
+      },
+      {
+        "caption": "espresso saucer, sunglasses, and chilled water carafe on ledge",
+        "bbox": [
+          0.54,
+          0.05,
+          0.8,
+          0.26
+        ]
+      },
+      {
+        "caption": "sunlit cliffs plunging toward deep sapphire Mediterranean sea",
+        "bbox": [
+          0.16,
+          0.64,
+          0.84,
+          0.98
+        ]
+      }
+    ]
   }
 }

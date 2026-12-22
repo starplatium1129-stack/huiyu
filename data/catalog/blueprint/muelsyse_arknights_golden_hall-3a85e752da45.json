@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "muelsyse_arknights_golden_hall",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2885,
   "createdAt": "2026-11-04T04:14:35.971176500+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "muelsyse_arknights_golden_hall",
     "characterId": "muelsyse_arknights",
     "outfitId": "golden_reverie",
-    "title": "缪尔赛思 · 舞会间隙",
+    "title": "缪尔赛思 · 舞会间隙的金色大厅",
     "category": "亲密时刻",
-    "description": "她提起裙摆离开舞会人群，在门廊回身向你伸手。她笑着说，最后一支舞可以留给只有两个人的地方。",
-    "location": "金色大厅",
-    "action": "提裙回身，向镜头伸手邀舞",
+    "description": "夜晚的金色大厅灯火辉煌，巨大水晶吊灯流光溢彩，她轻倚在汉白玉栏杆旁微偏头，手持细长香槟杯轻晃，目光含笑望向远处舞池光影。",
+    "location": "夜晚灯火辉煌的金色大厅露台栏杆旁",
+    "action": "轻盈斜倚在大理石栏杆边，一手轻托水晶高脚杯，另一手轻搭栏面，侧首微笑着望向喧嚣华丽的舞池方向",
     "timeOfDay": "夜晚",
-    "lighting": "大厅金色灯光",
-    "camera": "中景，人物与环境同框",
-    "mood": "亲密",
+    "lighting": "璀璨暖金吊灯与烛台映亮大理石柱与抛光地板，折射出梦幻般的柔焦光斑",
+    "camera": "略微抬高的四分之三角度广角，前景香槟塔与宏伟穹顶纵深尽展",
+    "mood": "华丽、灵动、带着微醺俏皮的宴会松弛感",
     "sceneTags": [
       "holding skirt",
       "reaching toward viewer",
@@ -28,28 +28,80 @@
       "night",
       "medium shot"
     ],
-    "promptProse": "Pausing at the threshold of a luminous palace terrace outside a lively ballroom, Muelsyse gathers her flowing aqua chiffon gown with one hand while reaching the other back toward the viewer. Dazzling crystal chandeliers, marble colonnades, and dancing couples blur into warm gold bokeh inside the hall, while cool starlight illuminates her playful, invitation-laden smile.",
-    "animaCaption": "Pausing at the ballroom terrace threshold, she lifts her flowing gown with one hand and reaches the other back toward the viewer with a playful smile. Warm chandelier bokeh spills from the hall into the cool starlit air.",
+    "promptProse": "She leans lightly against the polished marble balustrade overlooking the grand golden ballroom, holding a slender crystal flute by its stem while looking away across the sparkling dance floor. Tiered champagne glasses shimmer beside tall gilded candelabra and overflowing white floral arrangements along the buffet ledge. Scattered faint gold confetti specks, folded embossed napkins, and a resting silver tasting spoon accent the smooth stone rim. On the left, towering Corinthian pillars soar toward vaulted gilded fresco ceilings; on the right, arched ballroom galleries glow warmly beneath dazzling crystal chandeliers trailing soft bokeh lights. Radiant golden reflections bounce vividly across mirrored flooring as distant shimmering curtains drift subtly in a slightly elevated three-quarter candid wide shot with dreamy depth of field.",
+    "animaCaption": "She leans against the marble balustrade overlooking the golden ballroom, holding a crystal flute while looking away at the dance floor. Tiered champagne glasses shimmer beside gilded candelabra and white flowers. Gold confetti, embossed napkins, and a silver spoon rest on the rim. Towering pillars rise on the left, while arched galleries glow under crystal chandeliers on the right. Warm golden reflections shimmer softly in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "standing",
-      "ballroom terrace threshold",
-      "holding flowing aqua gown",
-      "reaching hand toward viewer",
-      "playful invitation smile",
-      "crystal chandeliers bokeh",
-      "marble colonnades",
-      "golden interior lighting",
-      "cool starlight outside",
-      "magical evening",
-      "medium shot"
+      "leaning on balustrade",
+      "holding crystal flute",
+      "looking away",
+      "golden ballroom",
+      "marble balustrade",
+      "champagne tower",
+      "gilded candelabra",
+      "white floral arrangements",
+      "gold confetti",
+      "embossed napkins",
+      "silver spoon",
+      "corinthian pillars",
+      "gilded fresco ceiling",
+      "arched galleries",
+      "crystal chandeliers",
+      "mirrored floor",
+      "warm golden bokeh",
+      "radiant reflections",
+      "soft shadows",
+      "drifting curtains",
+      "grand gala",
+      "festive elegance",
+      "dreamy glow",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "dreamy depth of field",
+      "cinematic composition"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.35,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "tiered champagne glasses and white floral arrangement",
+        "bbox": [
+          0.54,
+          0.1,
+          0.86,
+          0.34
+        ]
+      },
+      {
+        "caption": "dazzling crystal chandelier hanging in grand hall",
+        "bbox": [
+          0.04,
+          0.56,
+          0.34,
+          0.92
+        ]
+      },
+      {
+        "caption": "gilded candelabra burning warmly on marble rim",
+        "bbox": [
+          0.46,
+          0.72,
+          0.82,
+          0.9
+        ]
+      }
+    ]
   }
 }

@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "shiina_mayuri_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3480,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:46.154516500+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "shiina_mayuri_swimsuit_allure",
     "characterId": "shiina_mayuri",
-    "title": "椎名真由理 · 晴空下的向日葵冰棒之约",
+    "title": "椎名真由理 · 晴空遮阳伞下的苏打冰棒",
     "category": "夏日海滩",
-    "action": "双手捏着正在融化的双色苏打冰棒小心咬下一口，头戴宽檐草帽微微歪头，笑眼弯弯地向对方递出另一半，脚丫在温润白沙中轻轻踩弄",
-    "location": "避暑小岛的浅滩遮阳伞边",
+    "action": "坐在沙滩遮阳伞下的编织草席上，双手捧着微融的双色苏打冰棒低头开心地小口咬下",
+    "location": "避暑小岛浅滩旁的白色沙滩遮阳伞下",
     "timeOfDay": "上午",
-    "lighting": "明媚晴空侧逆光，沙滩金白反射与草帽下透射的柔光",
-    "camera": "eye level, medium shot",
-    "mood": "治愈纯真、温馨恬淡",
+    "lighting": "明亮上午阳光穿透半透明遮阳伞边缘，在细沙与草席上投下清晰光影切线",
+    "camera": "略高角度四分之三侧视，轻快宽幅海岸景深镜头",
+    "mood": "明快、甜美、轻松、夏日",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "避暑海湾的上午阳光清澈透明。椎名真由理穿着天真雏菊荷叶边复古连体泳裙，头戴缀着天蓝丝带的宽檐草帽。她小心咬着苏打冰棒，将另一半朝你递来，笑盈盈地轻哼着‘嘟嘟噜’，海风拂过白沙与裙摆，满是无忧无虑的治愈气息。",
+    "description": "避暑小岛晴朗的上午，她坐在遮阳伞阴凉下的编织草席上双手捧着快要融化的双色苏打冰棒，低头开心地小口咬下，海风与浅滩波光映衬出轻快明亮的夏日气息。",
     "outfitId": "black_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,25 +37,41 @@
       "gentle_smile"
     ],
     "promptTokens": [
-      "standing",
-      "holding food",
-      "popsicle",
-      "eating",
-      "straw hat",
-      "head tilt",
+      "1girl",
+      "solo",
+      "sitting",
+      "looking down",
       "happy smile",
-      "looking at viewer",
-      "beach",
+      "soda popsicle",
+      "melting ice pop",
+      "woven straw mat",
       "beach umbrella",
-      "ocean",
-      "outdoors",
+      "white sand",
+      "resort island",
+      "turquoise water",
+      "shallow sea",
+      "green headland",
+      "cooler box",
+      "seashell bucket",
+      "tea bottle",
+      "paper pinwheel",
+      "linen cloth",
       "morning",
-      "sunlight",
-      "medium shot"
+      "bright summer sun",
+      "shade contrast",
+      "water droplets",
+      "sea breeze",
+      "blue sky",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Standing barefoot in warm white sand beside a bright beach umbrella on a sunny resort island morning, Mayuri wears a retro pastel sky-blue swimdress sprinkled with tiny white daisies and topped with a ribboned wide-brim straw sunhat. Nibbling happily on one half of a melting soda popsicle, she tilts her head playfully while extending the other half toward the viewer with a beaming smile. Crisp morning sunlight glints across the clear shallows and filters softly through her hat brim.",
-    "animaCaption": "Standing barefoot on white beach sand in her daisy-print sky-blue swimdress and wide-brim straw hat, Mayuri nibbles a soda popsicle while offering the other half toward the viewer with a cheerful smile. Bright morning sunlight shines across the clear sea.",
+    "promptProse": "She sits comfortably on a woven straw mat beneath a bright beach umbrella, looking down happily while cradling a melting two-tone soda popsicle in both hands for a small bite. A small cooler box, a chilled bottle of barley tea, and a seashell bucket rest near the mat rim. Drifted white sand, a folded linen cloth near her feet, and colorful paper pinwheels planted nearby add cheerful seaside clutter. The striped umbrella pole anchors cool shade to the left, while translucent turquoise shallows and a green headland shimmer brightly on the right. Crisp morning sun contrasts sharply with canopy shade as tiny droplets drip off the popsicle into the sand, shot from a slightly elevated three-quarter view in a candid wide shot with depth of field.",
+    "animaCaption": "She sits on a woven straw mat under a beach umbrella, looking down cheerfully while holding a melting soda popsicle in both hands. A cooler box, chilled tea bottle, and seashell bucket rest near the mat edge. Drifted white sand, a folded linen cloth near her feet, and paper pinwheels add playful beach detail. The umbrella pole anchors cool shade to the left, while turquoise shallows shimmer on the right. Morning glare contrasts with canopy shade as melting drops fall, in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [
       "blue swimsuit",
       "swimdress",
@@ -67,6 +83,41 @@
       "barefoot"
     ],
     "nsfwProse": "She wears a vintage pastel sky-blue one-piece swimdress patterned with tiny white daisies, layered ruffled hems, and a sweetheart neckline.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "striped beach umbrella canopy casting cool shade over sand",
+        "bbox": [
+          0.02,
+          0.04,
+          0.24,
+          0.56
+        ]
+      },
+      {
+        "caption": "small cooler box and colorful seashell bucket beside the mat",
+        "bbox": [
+          0.58,
+          0.06,
+          0.86,
+          0.26
+        ]
+      },
+      {
+        "caption": "paper pinwheels stuck in bright white sand by the shoreline",
+        "bbox": [
+          0.46,
+          0.7,
+          0.82,
+          0.92
+        ]
+      }
+    ]
   }
 }

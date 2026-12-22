@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_swimsuit_allure",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3247,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "suzuran_arknights_swimsuit_allure",
     "characterId": "suzuran_arknights",
-    "title": "铃兰 · 贝壳沙滩的金色寻宝",
+    "title": "潮池寻宝 · 金黄沙滩上的七彩贝壳",
     "category": "夏日海滩",
-    "action": "蹲在退潮留下的清亮小水洼旁，九条蓬松可爱的狐尾整齐地拢在身后避免沾湿，两只小手小心翼翼地捧起一枚带彩光的螺旋小贝壳，眼睛闪闪发光地仰头展示",
-    "location": "潮水退去的金黄沙滩潮池边",
+    "action": "蹲在清亮潮池边，小心捧着彩色螺旋贝壳低头端详",
+    "location": "潮水退去的金黄沙滩清亮潮池边",
     "timeOfDay": "上午",
-    "lighting": "明朗温暖的晨光漫射，水洼映照出澄澈蓝天",
-    "camera": "bright slightly high three-quarter shoreline angle looking down beside crystal tide pool as she crouches beaming upward with seashell, medium shot",
-    "mood": "纯真治愈、温暖乖巧、阳光明媚",
+    "lighting": "清透上午阳光照亮波纹水洼与贝壳虹彩反光",
+    "camera": "微低机位斜侧广角构图，清新海边景深",
+    "mood": "纯真明亮、充满海风与惊喜的上午时光",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "金色沙滩上波光闪闪的退潮清晨。铃兰身穿暖阳奶油色雏菊褶边甜美分体泳裙，蹲在水洼边仔细端详海贝。九条蓬松的金色尾巴乖巧收拢在身后，她捧着刚刚找到的彩色贝壳抬起头，金橘色的眼睛里亮晶晶地倒映着你的身影，宛如清晨最温暖的第一缕阳光。",
+    "description": "上午清朗阳光下的金色退潮沙滩，她蹲在清亮小水洼旁，九条蓬松狐尾拢在身后避开海水，双手小心翼翼地捧起一枚泛着彩光的螺旋贝壳低头端详。",
     "outfitId": "daisy_cream_ruffled_swimdress",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -42,30 +42,76 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
+      "crouching",
+      "looking down",
+      "off-camera gaze",
+      "cupping hands",
+      "spiral seashell",
       "fox ears",
-      "multiple tails",
-      "yellow swimdress",
-      "ruffled dress",
-      "holding seashell",
+      "fluffy fox tails",
+      "golden beach",
       "tide pool",
-      "morning sun",
-      "looking at viewer",
-      "sunlight",
-      "water reflection",
-      "bright lighting",
-      "from above",
-      "slightly high angle",
+      "clear shallow water",
+      "straw basket",
+      "small shovel",
+      "folded linen cloth",
+      "smooth stone",
+      "wet sand",
+      "shell fragments",
+      "sea foam",
+      "mossy rocks",
+      "azure waves",
+      "blue morning sky",
+      "distant clouds",
+      "bright sunlight",
+      "iridescent shine",
+      "sparkling water",
+      "airy coast",
+      "slightly low-angle",
       "three-quarter view",
-      "looking up",
-      "medium shot",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Shot from a bright slightly high three-quarter perspective beside a clear golden-sand tide pool in morning sun, Suzuran crouches in her daisy-embroidered ruffled cream-and-yellow swimdress curling her nine fluffy tails clear of the water while beaming upward with a gleaming seashell.",
-    "animaCaption": "Shot from a bright slightly high three-quarter shoreline angle over a crystal-clear morning tide pool, Suzuran squats in her modest cream-and-yellow daisy ruffled swimdress curling her nine golden tails clear of the water as she beams upward presenting an iridescent seashell.",
+    "promptProse": "She crouches gently beside a clear shallow tide pool on a golden morning beach, cradling a shimmering spiral seashell in both palms while looking down intently at its iridescent surface. Her nine fluffy fox tails curl neatly behind her away from the waterline, while nearby on dry sand rest a small woven straw basket, a bright toy shovel, and a folded linen cloth pinned by a stone. Tiny crab tracks ripple near wet footprints, fragmented white shells speckle the damp sand ridge, and wispy sea foam recedes along the glossy pool edge. Left, mossy rocks shelter bright pools; right, azure waves curl beneath cloudy blue sky. Bright natural sunlight casts crisp highlights across wet pebbles and golden grains in a slightly low-angle candid wide shot with airy bokeh.",
+    "animaCaption": "She crouches beside a clear golden tide pool in the morning, cradling a shimmering spiral seashell while looking down intently at it. Her fluffy fox tails curl neatly away from water near a straw basket, a small shovel, and a folded linen cloth on dry sand. Tiny tracks mark the damp edge, broken shell pieces dot the ridge, and faint foam trims the shallow water. Mossy rocks hold reflective mini-pools on the left, while calm azure waves stretch beneath soft clouds on the right. Crisp morning sunlight brightens golden sand and pebbles in a low-angle three-quarter candid wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.12,
+      0.28,
+      0.87,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven straw basket and small shovel resting beside a folded linen cloth on dry sand",
+        "bbox": [
+          0.56,
+          0.74,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "mossy coastal rocks sheltering bright sky-reflective miniature tide pools",
+        "bbox": [
+          0.22,
+          0.04,
+          0.68,
+          0.24
+        ]
+      },
+      {
+        "caption": "calm azure waves rolling softly beneath a bright cloudy morning sky",
+        "bbox": [
+          0.06,
+          0.68,
+          0.34,
+          0.96
+        ]
+      }
+    ]
   }
 }

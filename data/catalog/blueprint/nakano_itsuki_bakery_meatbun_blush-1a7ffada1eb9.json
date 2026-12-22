@@ -1,46 +1,94 @@
 {
   "kind": "blueprint",
   "id": "nakano_itsuki_bakery_meatbun_blush",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1969,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "nakano_itsuki_bakery_meatbun_blush",
     "title": "中野五月 · 寒风街角的热气肉包",
     "outfitId": "winter_wool_coat",
     "category": "特色日常",
-    "description": "冬日飘雪的商业街拐角，五月双手捧着刚出炉、热气腾腾的白嫩肉包小心小口咬下。温热肉汁让少女满足地眯起双眸，双颊鼓鼓泛红格外可爱。",
-    "recommendedSize": "832x1216",
-    "location": "snowy street corner shop",
-    "action": "温热肉汁让少女满足地眯起双眸，双颊鼓鼓泛红格外可爱",
+    "description": "黄昏初雪飘过街角面包铺，她坐在店外长椅上双手捧着冒白汽的热肉包，满足地低头吹气轻咬。",
+    "recommendedSize": "1536x960",
+    "location": "落雪黄昏的街角面包铺外",
+    "action": "坐在店门外木长椅上，双手捧着热气腾腾的纸垫肉包，低头满足地眯眼轻吹热气",
     "timeOfDay": "dusk",
-    "lighting": "warm glowing shop window lights in winter snow",
-    "camera": "close-up",
-    "mood": "治愈与明媚",
-    "promptProse": "Standing on a snowy Japanese street corner in a warm cream-white wool coat and plaid scarf, Nakano Itsuki holds a steaming hot meatbun with both hands. Her cheeks flush with pure delight as she takes a bite, gentle steam rising into the cold dusk air.",
+    "lighting": "铺内暖黄橱窗光洒在肩侧与白汽上，街面覆着冷蓝暮雪反光",
+    "camera": "街边斜侧广角拍摄，透过橱窗暖光与飘雪形成前后层次",
+    "mood": "暖胃治愈、冬日温馨、满足欢喜",
+    "promptProse": "She sits slightly hunched forward on a snowy timber bench outside the corner bakery, looking down with pleased eyes as both hands cradle a steaming meat bun wrapped in white parchment paper. Beside her rest a crisp paper bakery bag stamped with red ink and a small cardboard carton of warm milk tea. Stray snowflakes melt across dark wood slats, a crumpled receipt sits near the bag edge, and wet footprints trail past the doormat. A glowing glass shop window frames warm bread shelves on the left, a frosted metal lamppost anchors the right curb, and quiet dusk traffic blurs along the background street. Golden interior tungsten light meets cold blue twilight as rising steam curls into drifting snow, captured in a candid three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "standing",
-      "holding food",
-      "eating",
-      "meat bun",
-      "steam",
-      "puffy cheeks",
-      "blush",
-      "happy",
-      "snowing",
-      "winter street",
+      "sitting on wooden bench",
+      "leaning forward",
+      "looking down",
+      "steaming meat bun",
+      "parchment paper",
+      "corner bakery",
+      "paper bakery bag",
+      "drink carton",
+      "rising steam",
+      "falling snow",
+      "snowy bench",
+      "crumpled receipt",
+      "wet footprints",
+      "glass shop window",
+      "bread shelves",
       "streetlamp",
-      "dusk",
-      "warm lighting",
+      "twilight street",
+      "tungsten glow",
+      "cold blue dusk",
+      "warm and cool contrast",
+      "frosted metal",
+      "weathered wood slats",
       "three-quarter view",
-      "close-up"
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "winter evening",
+      "cozy atmosphere"
     ],
     "negativeTokens": [],
-    "animaCaption": "Cradling a steaming meat bun in both hands on the snowy corner, she bites in with puffed, rosy cheeks and blissfully squinted eyes. Warm shopfront and streetlamp light glows against the falling dusk snow.",
+    "animaCaption": "She sits leaned forward on a snowy wooden bench outside a corner bakery, gazing down joyfully while holding a steaming meat bun in white paper. A stamped paper bakery bag and a small warm drink carton rest beside her on the slats. Melting snowflakes dot the wood grain next to a crumpled receipt and damp footprints by the threshold. Warm glass display shelves glow on the left, a frosted streetlamp stands right, and twilight traffic blurs behind. Amber shop light contrasts sharply with icy dusk blue as steam drifts into falling snow, framed in a candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "characterId": "nakano_itsuki"
+    "characterId": "nakano_itsuki",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming meat bun wrapped in white parchment paper",
+        "bbox": [
+          0.44,
+          0.4,
+          0.58,
+          0.54
+        ]
+      },
+      {
+        "caption": "paper bakery bag resting on the wooden bench",
+        "bbox": [
+          0.6,
+          0.64,
+          0.82,
+          0.8
+        ]
+      },
+      {
+        "caption": "glowing glass bakery display window on the left",
+        "bbox": [
+          0.12,
+          0.04,
+          0.68,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,46 +1,96 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_log_cabin_fireplace_warmth",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2002,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "alice_sao_log_cabin_fireplace_warmth",
     "characterId": "alice_sao",
-    "title": "爱丽丝 · 湖畔木屋炉火旁的卸甲倾心",
+    "title": "爱丽丝 · 湖畔木屋炉火旁的静谧",
     "outfitId": "silk_sanctuary_nightgown",
     "category": "私密温存",
-    "description": "森林木屋温暖的壁炉前，爱丽丝身穿纯白丝质睡袍坐在厚厚羊毛地毯上，双手抱着膝盖凝视着跳动的火苗，转头看向身侧时满眼倾慕柔情。",
-    "recommendedSize": "832x1216",
-    "location": "cozy log cabin fireplace",
-    "action": "身穿纯白丝质睡袍坐在厚厚羊毛地毯上，双手抱着膝盖凝视着跳动的火苗",
+    "description": "深夜的湖畔木屋里，她坐在厚实的羊毛地毯上双手抱膝，安静凝视着壁炉里跳动的橘红火苗与飞舞的火星。",
+    "recommendedSize": "1536x960",
+    "location": "温馨湖畔木屋壁炉旁",
+    "action": "坐在厚羊毛地毯上双手抱膝，安静凝视壁炉中跳动的火苗",
     "timeOfDay": "night",
-    "lighting": "crackling orange firelight enveloping bare skin and blonde hair",
-    "camera": "close-up",
-    "mood": "浪漫温存",
-    "promptProse": "Seated before a crackling fireplace in a peaceful wooden cabin, Alice rests her chin on her knees in a flowing white gown, her golden braid glowing amber in the hearthlight as she gazes softly.",
+    "lighting": "橘红炉火强烈暖光与屋内深木阴影交错，火光跃动",
+    "camera": "低角度斜侧宽景，暖调浅景深",
+    "mood": "温暖、私密、安详",
+    "promptProse": "She sits curled on a thick braided wool rug with her arms wrapped around her drawn knees, gazing sideways into the crackling stone hearth. Stacked birch firewood and an iron poker rest beside the raised hearthstone near a low carved stool holding a pewter cup. Scattered wood shavings, a slightly tilted brass lantern, and stray embers flecks mark the dark plank floor nearby. Warm amber logs fill the left wall inside the stone fireplace, while frost-rimmed leaded glass windows and timber beams anchor the right background. Fiery orange glow contrasts sharply with deep nocturnal cedar shadows as glowing sparks drift upward in a low-angle candid wide shot.",
     "promptTokens": [
-      "sitting",
+      "sitting on rug",
       "hugging knees",
-      "white nightgown",
-      "bare shoulders",
-      "braid",
-      "log cabin",
-      "wool rug",
-      "fireplace",
-      "firelight",
-      "warm lighting",
-      "blush",
-      "looking at viewer",
-      "night",
-      "close-up",
-      "three-quarter view"
+      "looking sideways",
+      "gazing at fire",
+      "off-camera gaze",
+      "log cabin interior",
+      "stone fireplace",
+      "crackling flames",
+      "braided wool rug",
+      "birch firewood",
+      "iron fireplace poker",
+      "pewter cup",
+      "carved wooden stool",
+      "brass lantern",
+      "wood shavings",
+      "timber beams",
+      "frosted leaded window",
+      "dark plank floor",
+      "amber firelight",
+      "deep wood shadows",
+      "rising sparks",
+      "cozy warmth",
+      "nocturnal mood",
+      "rustic craftsmanship",
+      "low-angle wide shot",
+      "three-quarter framing",
+      "candid composition",
+      "depth of field",
+      "rich textures",
+      "fantasy cabin"
     ],
-    "animaCaption": "Hugging her knees on a wool rug before the crackling cabin hearth, she turns her head with a soft, devoted blush. Warm orange firelight traces her bare shoulders and braided hair against the dark wood.",
+    "animaCaption": "She sits curled on a braided wool rug hugging her knees, looking sideways toward the crackling stone fireplace. A bundle of birch logs, an iron poker, and a pewter cup on a carved stool sit close to the hearth. Wood shavings, a tilted brass lantern, and tiny ash specks rest casually on the timber planks. The stone hearth fills the left wall, while timber beams and dark frosted windows frame the right background. Warm orange firelight cuts through deep cabin shadows as faint sparks rise upward in a low-angle candid wide shot.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "negativeTokens": []
+    "negativeTokens": [],
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.9,
+      0.71
+    ],
+    "mossObjects": [
+      {
+        "caption": "stone hearth fireplace with glowing birch logs and flames",
+        "bbox": [
+          0.22,
+          0.02,
+          0.88,
+          0.32
+        ]
+      },
+      {
+        "caption": "carved wooden stool holding a pewter cup and brass lantern",
+        "bbox": [
+          0.6,
+          0.73,
+          0.94,
+          0.96
+        ]
+      },
+      {
+        "caption": "frosted leaded glass cabin window in the right background",
+        "bbox": [
+          0.06,
+          0.71,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

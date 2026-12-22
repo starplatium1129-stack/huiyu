@@ -1,45 +1,55 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_daily_rainy_bus",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1990,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-08T13:25:00.000Z",
+  "updatedAt": "2026-12-22T18:12:16.562366400+00:00",
   "data": {
     "id": "sumizome_nozomi_daily_rainy_bus",
     "title": "墨染希 · 雨停之前慢慢等",
-    "description": "公交站的屋檐挡住了大半雨水。希把雨衣袖口抖了抖，抱着纸袋挪到长椅里面，为你空出一块干燥的位置。",
+    "description": "雨丝轻敲公交站透明顶棚，地面水洼倒映着湿润的街灯与树影。她坐在木长椅一侧安静抱着牛皮纸袋，侧目望向站棚外缓缓滴落的雨水。",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "covered bus stop",
-      "wooden bench",
-      "empty dry seat",
-      "sitting",
-      "holding paper bag",
-      "shifting aside",
-      "looking at viewer",
-      "warm gentle smile",
-      "rain",
-      "wet pavement",
-      "rainy afternoon",
-      "cool overcast daylight",
-      "soft rain reflections",
-      "cowboy shot",
-      "eye level",
-      "depth of field"
+      "sitting on wooden bench",
+      "holding kraft paper bag",
+      "looking sideways",
+      "off-camera gaze",
+      "bus stop shelter",
+      "clear vinyl umbrella",
+      "steel timetable pole",
+      "acrylic glass panel",
+      "raindrops on glass",
+      "ticket stub",
+      "wet concrete floor",
+      "fallen petals",
+      "rain-slicked asphalt",
+      "puddle reflections",
+      "amber schedule sign",
+      "suburban trees",
+      "falling rain",
+      "overcast daylight",
+      "cool blue tones",
+      "warm light contrast",
+      "dripping awning",
+      "low angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "tranquil rainy mood",
+      "damp wood texture"
     ],
-    "promptProse": "Framed horizontally in a warm eye-level cowboy shot beneath the roof of a rainy afternoon bus stop, Nozomi sits hugging a paper shopping bag on her lap and shifting neatly toward one side of the wooden bench to leave a dry seat beside her, looking warmly at the viewer with a gentle smile. Soft gray overcast daylight shimmers off the wet pavement outside.",
-    "animaCaption": "In a horizontal eye-level cowboy shot under a rainy bus-stop roof, she sits hugging a paper bag and shifting aside to leave a dry seat beside her with a gentle smile in soft overcast rainlight.",
-    "camera": "gentle horizontal eye-level cowboy shot inside rain-sheltered bus stop",
-    "recommendedSize": "1216x832",
-    "lighting": "overcast rainy daylight",
-    "location": "雨中的公交站",
+    "promptProse": "She sits on one side of a damp slatted wooden bus stop bench cradling a folded kraft paper bag against herself while looking sideways at steady rain falling past the shelter edge. A clear vinyl umbrella leans open against the metal bench frame beside a round metal pole holding a transit timetable. Everyday details include damp footprints on the concrete slab, a stray ticket stub near her feet, fallen camellia petals, and beads of condensation clinging to the acrylic wall. To the left, the illuminated bus schedule panel glows softly; to the right, a rain-slicked asphalt road and misty residential trees recede into the background. Cool overcast rainlight meets warm amber signage as droplets splash from the gutter in a low three-quarter candid wide shot.",
+    "animaCaption": "She sits on a wooden bus stop bench holding a folded kraft paper bag, looking sideways toward raindrops cascading past the awning. A clear umbrella rests against the bench frame near a steel timetable pole. A stray ticket stub, damp footprints, fallen petals, and droplets on the acrylic panel fill the shelter floor and wall. An illuminated schedule board stands on the left, while the wet asphalt road and hazy trees stretch along the right background. Cool blue overcast light contrasts with warm amber signage as rain drips off the eaves in a candid wide shot.",
+    "camera": "low three-quarter side angle, candid wide shot, shallow depth of field，横图构图",
+    "recommendedSize": "1536x960",
+    "lighting": "cool overcast daylight contrasted with warm glowing amber shelter sign and wet reflections",
+    "location": "covered suburban bus stop shelter during gentle afternoon rain",
     "characterId": "sumizome_nozomi",
     "outfitId": "rain_dress",
-    "action": "抱着纸袋向里挪，留出干燥的座位",
+    "action": "坐在雨天公交站木长椅一侧怀抱纸袋，侧目望向站棚外滴落雨水",
     "timeOfDay": "雨天午后",
-    "mood": "体贴放松",
+    "mood": "quiet, tender, nostalgic",
     "category": "日常相处",
     "sceneTags": [
       "sitting",
@@ -58,6 +68,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.25,
+      0.9,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear vinyl umbrella leaning against wooden bench frame",
+        "bbox": [
+          0.46,
+          0.56,
+          0.92,
+          0.78
+        ]
+      },
+      {
+        "caption": "illuminated bus schedule panel mounted on left wall",
+        "bbox": [
+          0.18,
+          0.03,
+          0.74,
+          0.23
+        ]
+      },
+      {
+        "caption": "rain-slicked asphalt road with puddles and misty trees",
+        "bbox": [
+          0.22,
+          0.65,
+          0.88,
+          0.99
+        ]
+      }
     ]
   }
 }

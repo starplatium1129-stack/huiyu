@@ -1,45 +1,59 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_after_trip_tickets",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2494,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-08T12:45:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "shiiba_tsumugi_after_trip_tickets",
     "characterId": "shiiba_tsumugi",
     "outfitId": "plaid_casual",
     "title": "椎叶紬 · 下一次出门",
     "category": "恋爱后日谈",
-    "description": "桌上并排放着两张车票，紬正认真研究目的地的地图。她抬起头问你要不要绕去那家小店，笔尖已经替你留好了选择的空格。",
+    "description": "清晨阳光铺满原木餐桌，她坐在餐椅上微倾身躯，低头在摊开的旅行地图与火车票旁用钢笔认真勾画下一站路线，手边放着刚泡好的咖啡。",
     "location": "dining table",
-    "action": "她抬起头问你要不要绕去那家小店，笔尖已经替你留好了选择的空格",
+    "action": "坐在晨光餐桌前低头在旅行地图与车票旁用钢笔勾画下一站路线",
     "timeOfDay": "morning",
-    "lighting": "morning window light",
-    "camera": "first-person slightly high three-quarter dining-table angle past unfolded travel map and two train tickets, medium shot",
-    "mood": "期待",
-    "promptProse": "Shot from an inviting POV slightly high three-quarter medium angle across a sunlit morning dining table spread with an unfolded travel map and two train tickets, Tsumugi sits holding a pen poised over the route and looking up eagerly at the viewer with a bright, anticipating smile. Warm morning window daylight illuminates the table and papers.",
+    "lighting": "清透晨光斜切原木桌面，形成明朗高光与轻柔蓝灰阴影",
+    "camera": "elevated diagonal three-quarter candid wide shot, crisp foreground detail，宽画幅",
+    "mood": "明快、期待、充满出发前的兴致",
+    "promptProse": "She sits leaning forward at a sunlit wooden dining table, looking down intently while tracing a route across a folded paper map with a slender fountain pen. Beside her elbow lie two printed train tickets, a small glass jar of marmalade, and a porcelain cup of black coffee still lightly steaming. Everyday table clutter includes an uncapped ink bottle, a sticky-note pad with scribbled dates, and a tiny crumb plate with a butter knife. To the left, a bright kitchen window framed by small herb pots lets in crisp light, while a pale sideboard and wall clock mark the soft-focus right background. Bright morning glare along the map creases contrasts with cool underside table shadows as steam drifts slowly upward, framed from an elevated diagonal three-quarter candid wide shot.",
     "promptTokens": [
-      "bright dining table",
-      "unfolded travel map",
-      "two train tickets",
       "sitting",
-      "holding pen",
-      "looking up",
-      "looking at viewer",
-      "eager happy smile",
-      "morning",
-      "warm morning window light",
-      "bright indoor shadows",
-      "pov",
-      "slightly high angle",
+      "leaning forward",
+      "looking down",
+      "holding fountain pen",
+      "folded travel map",
+      "train tickets",
+      "wooden dining table",
+      "coffee cup",
+      "rising steam",
+      "marmalade jar",
+      "ink bottle",
+      "sticky notes",
+      "crumb plate",
+      "butter knife",
+      "kitchen window",
+      "potted herbs",
+      "sideboard",
+      "wall clock",
+      "morning sunlight",
+      "crisp shadows",
+      "map creases",
+      "blue-gray shadow",
+      "warm wood grain",
+      "planning trip",
+      "elevated angle",
+      "diagonal composition",
       "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "From a POV slightly high three-quarter medium angle across a sunlit dining table with a travel map and two train tickets, she pauses with her pen looking up eagerly at the viewer in warm morning light.",
+    "animaCaption": "She sits leaning over a sunlit wooden dining table, gazing down while tracing a route on a paper map with a fountain pen. Printed train tickets, a marmalade jar, and a steaming coffee cup rest close by. An uncapped ink bottle, scribbled sticky notes, and a butter knife clutter the surface. Herb pots line the bright window on the left while a pale sideboard and wall clock sit softly on the right. Crisp morning sunlight plays against cool shadows as steam rises in an elevated diagonal wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "R15",
@@ -55,6 +69,41 @@
       "pov",
       "slightly_high_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a folded paper map with printed train tickets and an ink bottle",
+        "bbox": [
+          0.58,
+          0.16,
+          0.88,
+          0.44
+        ]
+      },
+      {
+        "caption": "a bright kitchen window lined with small potted herbs",
+        "bbox": [
+          0.04,
+          0.02,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "a wooden sideboard and minimal round wall clock",
+        "bbox": [
+          0.16,
+          0.72,
+          0.62,
+          0.96
+        ]
+      }
     ]
   }
 }

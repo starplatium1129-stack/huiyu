@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ines_arknights_vinyl_record",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2870,
   "createdAt": "2026-11-04T04:12:12.440020100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ines_arknights_vinyl_record",
     "characterId": "ines_arknights",
     "outfitId": "vinyl_burgundy",
     "title": "伊内丝 · 唱片的另一面",
     "category": "泰拉日常",
-    "description": "唱片播到末尾，针尖发出轻微的沙声。她看了眼封套，把唱片翻到另一面，让旋律重新响起来。",
-    "location": "音乐室",
-    "action": "俯身查看唱片封套",
+    "description": "傍晚的音乐室浮着温暖夕光，她半跪在木地板上的唱片箱旁，微微俯身细看一张抽出半截的黑色唱片封套，唱机转盘仍在缓缓旋转。",
+    "location": "洒满夕光的安静音乐室",
+    "action": "半跪在唱片箱旁的软垫上，双手托着纸质唱片封套，低头端详封底曲目",
     "timeOfDay": "傍晚",
-    "lighting": "唱片机旁的暖灯",
-    "camera": "中景，唱片机与封套同框",
-    "mood": "专注",
+    "lighting": "低斜琥珀夕阳穿过百叶窗，在深色胡桃木地板与黑胶唱片表面拉出耀眼金边反光",
+    "camera": "略低的斜侧广角构图，突出前景旋转的黑胶唱机与背景密集的唱片墙",
+    "mood": "慵懒怀旧、暮色柔和、乐韵静谧",
     "sceneTags": [
       "leaning forward",
       "holding record sleeve",
@@ -26,27 +26,78 @@
       "warm lamplight",
       "medium shot"
     ],
-    "promptProse": "In a cozy music nook filled with shelves of vinyl records, Ines carefully places a needle on a spinning record player on a wooden cabinet. A warm amber desk lamp illuminates the turntable, her hands, and nearby album sleeves under gentle evening light.",
-    "animaCaption": "Leaning over the wooden cabinet in her music nook, she guides the turntable needle onto a spinning vinyl record beside stacked album sleeves. Warm amber lamplight glows softly across her focused hands and the dark grooves.",
+    "promptProse": "She kneels comfortably on a woven floor rug beside an open crate of vinyl records, looking down thoughtfully as she examines a matte cardboard cover. Foreground details feature a walnut turntable with a spinning black disc, a brass tonearm, and a small velvet cleaning brush. Realistic everyday clutter gathers near her knees with stacked paper covers, a warm ceramic mug, and coiled headphone cables. A tall oak bookshelf packed with albums frames the left wall while glowing Venetian blinds cast golden bars across the right background. Warm sunset amber cuts through cool dusty room shadows as the disc turns smoothly, captured in a low-angle three-quarter wide shot.",
+    "animaCaption": "She kneels on a floor rug beside a record crate, looking down at a matte vinyl cover held in her hands. A walnut turntable spins nearby with a velvet brush beside it. Extra paper covers, a ceramic mug, and headphone cables clutter the rug. Tall album shelves line the left while sunlit Venetian blinds glow across the right background. Warm sunset amber rays slice gently through dusty room shadows as the black disc turns, framed in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "music nook",
-      "vinyl record player",
-      "turntable",
-      "placing needle on record",
-      "wooden cabinet",
-      "warm lamplight",
-      "table lamp",
-      "shelves of album art",
-      "medium close-up"
+      "kneeling on rug",
+      "looking down",
+      "music room",
+      "vinyl record cover",
+      "wooden record crate",
+      "walnut turntable",
+      "spinning vinyl disc",
+      "brass tonearm",
+      "cleaning brush",
+      "ceramic mug",
+      "headphone cables",
+      "album shelves",
+      "venetian blinds",
+      "woven floor rug",
+      "golden sunset bars",
+      "dusty air",
+      "amber highlights",
+      "cool corner shadows",
+      "nostalgic vibe",
+      "quiet evening",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "wood grain reflections",
+      "film grain"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "walnut turntable with spinning black vinyl disc",
+        "bbox": [
+          0.58,
+          0.6,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "open wooden crate packed with vinyl records",
+        "bbox": [
+          0.64,
+          0.06,
+          0.94,
+          0.34
+        ]
+      },
+      {
+        "caption": "sunlit Venetian blinds on back wall",
+        "bbox": [
+          0.1,
+          0.68,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

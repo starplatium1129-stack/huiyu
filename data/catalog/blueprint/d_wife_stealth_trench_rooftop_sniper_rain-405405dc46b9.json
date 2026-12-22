@@ -1,62 +1,95 @@
 {
   "kind": "blueprint",
   "id": "d_wife_stealth_trench_rooftop_sniper_rain",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2728,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-08T12:02:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "d_wife_stealth_trench_rooftop_sniper_rain",
     "characterId": "d_killer_wife",
     "outfitId": "killer_stealth_trench",
-    "title": "D · 雨夜天台的战术风衣潜行",
+    "title": "D · 雨夜天台的战术潜伏观察",
     "category": "战斗高光",
-    "description": "冷雨淅沥的城市高层废弃天台，远方霓虹被雨幕浸得一片模糊。D身穿贴身战术皮衣，外披黑色长款防水风衣，单膝跪在水洼前架好带有消音器的重型狙击步枪。雨水顺着她深邃冷艳的脸庞与棕发滑落，红眸如同锁定猎物的暗夜毒蛇。扣下扳机前，她微微侧头用耳麦轻声汇报，将全副性命托付于你。",
-    "action": "扣下扳机前，她微微侧头用耳麦轻声汇报，将全副性命托付于你",
-    "recommendedSize": "832x1216",
+    "description": "霓虹流光的雨夜高楼天台上，她单膝跪在积水边缘架稳消音狙击步枪，侧耳轻按耳麦，冷静凝视着远方雨雾中的城市天际。",
+    "action": "单膝跪在雨夜天台水洼旁架稳消音狙击步枪，侧耳轻按耳麦凝视远方",
+    "recommendedSize": "1536x960",
     "location": "gritty rain-drenched rooftop overlooking cyberpunk skyline with neon blurs",
     "timeOfDay": "night",
-    "lighting": "方舟外围雨夜高楼霓虹光带与狙击镜激光微光",
-    "camera": "gritty three-quarter cowboy shot on rain-drenched high-rise rooftop with blurred neon skyline",
-    "mood": "专注守护",
-    "promptProse": "Framed in a cinematic three-quarter cowboy shot on a rain-drenched skyscraper rooftop overlooking a blurred neon metropolis at night, D kneels on one knee beside a puddle bracing a silenced sniper rifle, touching her earpiece as she glances sidelong with a cold, steady gaze. Falling rain and vivid neon reflections shimmer along her dark trench coat and rifle barrel.",
+    "lighting": "cool steel-blue downpour, vivid cyan and magenta neon rim reflections across wet concrete puddles",
+    "camera": "low-angle wide tactical shot from rear three-quarter, dramatic cinematic depth of field，宽画幅",
+    "mood": "tense, focused, noir rain-soaked stillness",
+    "promptProse": "She kneels on one knee beside a rain-filled rooftop puddle, bracing a matte suppressed sniper rifle along the concrete parapet while pressing one hand to her earpiece and gazing intently off into the misty skyline. Extended bipod legs, a glowing low-profile optical scope, and a rugged waterproof ammunition case anchor her firing position across the gritty gravel ledge. Realistic rooftop clutter features scattered spent shells tucked inside a pouch, dripping galvanized air ducts, and crinkled plastic cable ties caught beside a rusted drain grate. Blurred neon-lit skyscrapers glow in electric cyan and magenta across the left horizon while dark wet antenna spires and exhaust vents loom in the right foreground. Slanted rain streaks cut through radiant neon puddle reflections against deep noir shadows, captured from a dramatic low-angle wide tactical shot.",
     "promptTokens": [
-      "rainy rooftop",
-      "cyberpunk skyline",
-      "wet puddles",
-      "kneeling",
-      "sniper rifle",
-      "silenced rifle",
-      "hand on earpiece",
-      "turning head slightly",
-      "looking at viewer",
-      "cold focused gaze",
-      "heavy rain",
-      "wet hair",
-      "night",
-      "neon reflections",
-      "red laser glow",
-      "cool rim light",
-      "cowboy shot",
-      "depth of field"
+      "cyberpunk rainy rooftop",
+      "rainy neon night",
+      "kneeling tactical pose",
+      "bracing sniper rifle",
+      "touching earpiece",
+      "looking into distance",
+      "focused gaze",
+      "suppressed sniper rifle",
+      "extended bipod",
+      "optical scope",
+      "waterproof gear case",
+      "concrete parapet",
+      "rain-filled puddle",
+      "rusted drain grate",
+      "dripping air ducts",
+      "cable ties",
+      "antenna spires",
+      "exhaust vents",
+      "blurred neon skyscrapers",
+      "slanted rain streaks",
+      "cyan neon glow",
+      "magenta rim reflections",
+      "deep noir shadows",
+      "low-angle shot",
+      "wide tactical shot",
+      "cinematic depth of field",
+      "tense noir mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "In a gritty three-quarter cowboy shot on a rainy night rooftop, she kneels bracing a silenced sniper rifle and touching her earpiece with a cold steady gaze as city neon reflects off wet puddles.",
+    "animaCaption": "She kneels on one knee beside a shimmering rooftop puddle, steadying a suppressed sniper rifle on the parapet while touching her earpiece and scanning the misty horizon. A bipod, an optical scope, and a latched waterproof gear case sit beside the damp concrete ledge. Dripping galvanized vents, tangled cable ties, and a rusted drain grate clutter the dark wet surface. Blurred cyan and magenta cyberpunk towers glow across the left distance while shadowy antenna masts frame the right edge. Cold downpour streaks flash against neon puddle glare in deep night darkness, framed in a low-angle wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
     "sampleRating": "R15",
-    "sceneTags": [
-      "rooftop",
-      "rain",
-      "night",
-      "kneeling",
-      "sniper_rifle",
-      "cyberpunk_city",
-      "neon_reflections",
-      "rim_light",
-      "cowboy_shot"
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "blurred cyan and magenta neon skyscrapers in heavy rain",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.3
+        ]
+      },
+      {
+        "caption": "waterproof gear case resting beside wet drain grate",
+        "bbox": [
+          0.68,
+          0.68,
+          0.94,
+          0.94
+        ]
+      },
+      {
+        "caption": "dripping galvanized air ducts and antenna spires at night",
+        "bbox": [
+          0.14,
+          0.72,
+          0.62,
+          0.98
+        ]
+      }
     ]
   }
 }

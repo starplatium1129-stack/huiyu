@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "rapi_beach_sunset_summer_confession",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1803,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "rapi_beach_sunset_summer_confession",
-    "title": "拉毗 · 绯红余晖海滩的温柔并肩漫步",
+    "title": "拉毗 · 绯红余晖海滩的静谧浅浪",
     "category": "盛夏海风",
     "characterId": "rapi_nikke",
     "outfitId": "crimson_resort_bikini",
     "adult": false,
-    "description": "人工海滨浅滩边，夕阳将浪花与细沙镀上一层浪漫的蜜桃金红。拉毗身穿绯红比基尼，腰间系着半透明的同色薄纱围巾，赤足踩在清凉的海水中。海风吹拂起她柔顺的长发与薄纱，丰满耸立的双峰与纤细结实的腰身在夕阳暖光下泛着诱人光晕。她微微侧过头看向身旁的指挥官，白皙的面颊染上一层羞涩红晕，向指挥官吐露着自己作为妮姬却渴望永远相伴的心愿。",
-    "location": "晚霞瑰丽、水波温柔的夏日海滩浅水区",
-    "action": "赤足在水波中漫步，双手微背在身后，侧目看向指挥官，眼神羞赧温柔",
+    "description": "黄昏晚霞将海面染成瑰丽绯红与暖金，浅浪温柔拍打着低矮礁石。她坐在礁石边缘双足轻点绯红浅浪，侧颜安静望向遥远落日。",
+    "location": "晚霞瑰丽的夏日海滩浅水礁石畔",
+    "action": "坐在退潮沙滩低矮礁石上，双足轻点绯红浅浪，侧颜望向落日余晖",
     "timeOfDay": "傍晚",
-    "lighting": "夕阳晚霞金红色逆光，海面反光与薄纱透明度高光细腻透亮",
-    "camera": "medium full shot, slightly low-angle three-quarter shoreline view against the sunset sea",
-    "mood": "浪漫心动",
-    "recommendedSize": "1536x1152",
+    "lighting": "绯红落日逆光轮廓与水面碎金反光",
+    "camera": "略低侧景三分之二广角，远山与晚霞渐层虚化",
+    "mood": "浪漫深沉、余晖温柔",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "emotional",
       "character_featured"
@@ -43,37 +43,75 @@
       "low_angle"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sandy beach",
-      "gentle waves",
-      "sunset sky",
-      "golden hour",
-      "walking in water",
-      "hands behind back",
-      "blushing cheeks",
-      "shy smile",
-      "affectionate gaze",
-      "long hair",
-      "wet legs",
-      "sunlit skin",
-      "lens flare",
-      "cinematic lighting",
-      "walking",
-      "barefoot",
-      "looking at viewer",
-      "blush",
-      "wind",
-      "water droplets",
-      "sunset",
-      "three-quarter view",
+      "sitting on coastal boulder",
+      "profile view",
+      "looking at sunset",
+      "off-camera gaze",
+      "feet touching shallow water",
+      "crimson ocean ripples",
+      "receding tide",
+      "smooth wet rock",
+      "folded linen cloth",
+      "glass jar of shells",
+      "barnacles",
+      "dark seaweed",
+      "wet beach sand",
+      "tiny footprints",
+      "blazing sunset horizon",
+      "coral and crimson clouds",
+      "headland cliffs",
+      "backlit sea foam",
+      "golden water reflections",
+      "deep violet shadows",
+      "sea breeze",
+      "sparkling spray",
+      "tranquil evening coast",
+      "summer dusk",
       "slightly low angle",
-      "medium full shot"
+      "side wide shot",
+      "candid framing",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Seen from a warm slightly low three-quarter perspective strolling barefoot along the magenta-orange sunset shoreline, Rapi walks through gentle surf in her crimson string bikini and fluttering pareo, turning a demure, blushing glance toward the viewer.",
+    "promptProse": "She sits poised atop a smooth dark coastal boulder just above the receding tide, dipping her bare toes lightly into crimson-lit shallow ripples while turning her profile softly toward the blazing sunset horizon. A small round glass bottle containing a faint sea-shell collection and a neatly folded linen cloth rest dry upon the warm stone shelf beside her hand. Glistening barnacle patches, thin dark seaweed ribbons, and tiny darting sand crabs rim the wet lower edges of the tidal rock. On the left, unbroken mirrored surf stretches endlessly toward the sinking amber sun beneath layered coral clouds, while on the right shadowed headland cliffs curve gently past damp shoreline footprints. Brilliant crimson backlighting outlines the rolling foam against deep plum shadows as windblown spray drifts across the frame, captured from a slightly low side-angle candid wide shot.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Framed from a golden slightly low three-quarter angle along the calm sunset shoreline, Rapi walks barefoot through shallow waves with hands clasped behind her back in her crimson resort bikini. Water droplets glint on sunlit skin as she turns a shy, blushing smile toward the viewer."
+    "animaCaption": "She sits calmly on a flat coastal boulder, dipping her bare toes into rippling evening waves while gazing in profile toward the glowing sunset. A folded linen cloth and a tiny glass shell jar rest beside her on the dry rock face. Wet barnacles, dark seaweed, and scattered pebbles line the tide-washed base below. On the left, coral sky melts into crimson ocean ripples, while misty cliffs and wet sand stretch rightward. Strong golden-red backlight contrasts with violet stone shadows as soft spray drifts past, framed from a low candid wide angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.36,
+      0.85,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "folded cream linen cloth resting flat on dry smooth coastal boulder",
+        "bbox": [
+          0.6,
+          0.66,
+          0.78,
+          0.88
+        ]
+      },
+      {
+        "caption": "crimson sunset rippling across calm shallow ocean surf near the horizon",
+        "bbox": [
+          0.16,
+          0.04,
+          0.68,
+          0.34
+        ]
+      },
+      {
+        "caption": "dark tide-washed pebbles and slender seaweed ribbons scattered in shallow foam",
+        "bbox": [
+          0.78,
+          0.14,
+          0.95,
+          0.48
+        ]
+      }
+    ]
   }
 }

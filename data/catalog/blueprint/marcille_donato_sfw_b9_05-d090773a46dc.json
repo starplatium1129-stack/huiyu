@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "marcille_donato_sfw_b9_05",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1720,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:42:14.601948+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "marcille_donato_sfw_b9_05",
     "title": "玛露希尔 · 海湾野餐的安全料理",
     "category": "海滨度假",
     "characterId": "marcille_donato",
     "outfitId": "sfw_beach",
-    "description": "玛露希尔穿着蓝色泳装外搭浅色长袍，坐在岩石旁给海滨野餐做最后的魔法加热；她先对一盘看起来可疑的食物皱眉，再把安全的蘑菇料理递向镜头，绿瞳里满是“这次真的能吃”的自信。",
+    "description": "迷宫外阳光和煦的海湾沙滩上，光滑的浅礁石旁铺开一方野餐垫。她坐在岩石旁的垫子上，低头专注地对着铸铁汤锅施展温和小魔法，细看锅内翻滚的鲜美料理。",
     "location": "coastal camp outside the dungeon",
-    "action": "海湾岩石旁用小魔法加热料理，挑掉可疑食材后把安全成品递向镜头",
+    "action": "坐在海湾光滑岩石旁的野餐垫上，低头施展指尖微光加热铸铁锅中的海鲜浓汤。",
     "timeOfDay": "日间",
-    "lighting": "warm afternoon sun over sea and picnic cloth",
-    "camera": "three quarter view, medium shot",
-    "mood": "把冒险料理变成安心海滨午餐",
+    "lighting": "bright clear coastal daylight casting crisp azure sea reflections, accented by warm amber-violet magical spark glow under the stew pot",
+    "camera": "low-angle candid wide shot from beside the picnic supplies looking past the simmering pot toward the cove",
+    "mood": "lively, cozy, sunlit fantasy camp break",
     "sceneTags": [
       "swimsuit",
       "blue_swimsuit",
@@ -30,25 +30,39 @@
       "sea_breeze",
       "afternoon_light"
     ],
-    "promptProse": "Seated beside smooth coastal rocks on a checkered picnic cloth overlooking a sunlit bay, Marcille wears her lake-blue one-piece swimsuit beneath her cream linen travel robe and wide sunhat. Casting a tiny glowing warming spell beneath a wooden plate of freshly cooked mushrooms, she lifts the safe, steaming dish eagerly toward the viewer with bright, triumphant pride. Warm afternoon sunlight glints over the turquoise cove and scattered camp utensils.",
+    "promptProse": "She sits cross-legged on a woven picnic mat beside a smooth coastal boulder, extending both palms beneath a cast-iron stew pot while looking down intently at warm amber magic heating the simmering broth. Spread around the mat are a carved wooden ladle, a ceramic bowl piled with purple shellfish, and a wooden travel staff propped against the rock. Realistic camp clutter dots the edge, including scattered shell shards, spilled dried herbs on parchment, and faint charcoal soot brushing the woven border. To the left sunlit limestone cliffs cradle a shadowed cave arch, to the right sparkling aquamarine cove waves lap white sand, and drifting gulls cross bright clouds in the background. Cool ocean breeze meets crackling magic sparks as steam plumes drift upward in a low-angle candid wide shot.",
     "promptTokens": [
-      "sitting",
-      "holding plate",
-      "food",
-      "mushroom",
-      "magic",
-      "glowing",
-      "smile",
-      "looking at viewer",
-      "picnic",
-      "rock",
-      "ocean",
-      "sunlight",
-      "three quarter view",
-      "medium shot"
+      "sitting cross-legged",
+      "casting small magic",
+      "looking down at pot",
+      "off-camera gaze",
+      "woven picnic mat",
+      "cast-iron stew pot",
+      "simmering broth",
+      "warm magic sparks",
+      "wooden ladle",
+      "ceramic bowl",
+      "fresh shellfish",
+      "wooden travel staff",
+      "coastal boulder",
+      "dried herbs",
+      "parchment paper",
+      "shell shards",
+      "limestone cliffs",
+      "stone cave arch",
+      "aquamarine cove",
+      "white sand",
+      "flying seagulls",
+      "summer clouds",
+      "rising steam",
+      "bright daylight",
+      "warm-cool contrast",
+      "low-angle view",
+      "candid wide shot",
+      "shallow depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -58,7 +72,42 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "Seated by the sunlit coastal rocks on a picnic cloth, Marcille extends a steaming plate of cooked mushrooms toward the viewer as a small warming spell glows beneath the dish. Bright afternoon sun shines across her cream robe and the calm bay behind her.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits cross-legged on a woven picnic mat beside a coastal boulder, holding both hands toward a cast-iron stew pot with a faint magical glow while looking down intently at the simmering broth. A carved wooden ladle, a bowl of fresh shellfish, and a leaning wooden staff rest nearby. Scattered shell bits, spilled herbs on parchment, and sand grains clutter the picnic edge. Limestone cliffs flank a cave arch on the left, bright aquamarine waves lap the right shore, and white clouds float across the background sky. Warm magic sparks contrast with crisp coastal daylight as steam curls upward in a low-angle wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "cast-iron stew pot glowing warmly over faint magical sparks",
+        "bbox": [
+          0.56,
+          0.44,
+          0.9,
+          0.72
+        ]
+      },
+      {
+        "caption": "bowl of shellfish and leaning wooden staff beside boulder",
+        "bbox": [
+          0.46,
+          0.68,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "jagged sunlit limestone cliff framing shadowed cave arch",
+        "bbox": [
+          0.04,
+          0.02,
+          0.66,
+          0.24
+        ]
+      }
+    ]
   }
 }

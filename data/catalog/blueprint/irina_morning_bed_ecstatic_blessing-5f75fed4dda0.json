@@ -1,41 +1,56 @@
 {
   "kind": "blueprint",
   "id": "irina_morning_bed_ecstatic_blessing",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2225,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-22T03:52:17.365591300+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "irina_morning_bed_ecstatic_blessing",
     "characterId": "irina_shidou",
     "outfitId": "pure_white_saint_camisole",
     "title": "紫藤伊莉娜 · 晨光白被单的祈愿微笑",
     "category": "私密温存",
-    "description": "初升的金辉洒满纯白被褥，伊莉娜跪坐在大床中央。松散的睡衣滑落至腰际，纤巧的锁骨与腰身在晨光下勾勒出极其动人的优美线条。她双手合十闭上双眸做完清晨祈祷，随后睁开眼眸展颜欢笑，笑容比窗外的阳光还要耀眼明媚，向你道出最真挚的早安。",
-    "recommendedSize": "832x1216",
-    "location": "sun-drenched morning bedroom with white ruffled sheets",
-    "action": "她双手合十闭上双眸做完清晨祈祷，随后睁开眼眸展颜欢笑，笑容比窗外的阳光还要耀眼明媚",
+    "description": "阳光洒满的清晨卧室洁白清新，她盘坐在白色荷叶边被单间双手合十祈愿，面带明媚笑意望向窗光。",
+    "recommendedSize": "1536x960",
+    "location": "阳光充沛的洁白清晨卧室",
+    "action": "盘坐在柔软白被单间双手合十闭目祈祷片刻，随即展颜微笑着仰首望向灿烂晨曦",
     "timeOfDay": "morning",
-    "lighting": "pure golden dawn rays piercing the bedroom window",
-    "camera": "medium shot, eye level",
-    "mood": "明媚欢欣",
-    "promptProse": "Bathed in golden early sunbeams streaming onto a white-sheeted bed, Irina kneels in the center of the mattress finishing a morning prayer before opening her eyes into a radiant, affectionate smile.",
+    "lighting": "明澈金色朝阳直透纱帘洒满床面与木地板，营造圣洁明亮的晨间氛围",
+    "camera": "略高斜侧广角抓拍，借前景被褥褶皱与明亮逆光勾勒柔美光晕",
+    "mood": "明媚、圣洁、充满希望",
+    "promptProse": "She sits kneeling gracefully atop sun-drenched white ruffled bedsheets, clasping her hands together lightly near her heart while lifting her joyful smile away toward the glowing morning window. Fluffy layered pillows, sunlit sheer curtains, and a pale wooden headboard form an airy, radiant bedroom center. A delicate silver cross pendant resting on the sheet edge, a small ceramic vase with white daisies, and a tidy paperback rest casually on the nightstand. Golden beams flood through tall open panes on the left, a minimalist wardrobe sits on the right wall, and soft cream wallpaper fills the bright quiet background. Warm sparkling daylight contrasts softly with cool airy blue shadows in the sheet folds as fine dust motes drift upward, framed in a slightly elevated three-quarter candid wide shot with gentle depth of field.",
     "promptTokens": [
-      "kneeling",
-      "on bed",
-      "praying",
+      "kneeling on bed",
       "clasped hands",
-      "bright smile",
-      "blush",
-      "looking at viewer",
-      "bedroom",
-      "white sheets",
-      "morning",
-      "sunbeam",
-      "medium shot"
+      "looking away",
+      "looking at window",
+      "joyful smile",
+      "white ruffled sheets",
+      "fluffy pillows",
+      "pale wooden headboard",
+      "sheer curtains",
+      "silver cross pendant",
+      "daisy flower vase",
+      "paperback book",
+      "nightstand",
+      "tall open window",
+      "minimalist wardrobe",
+      "cream wallpaper",
+      "bright bedroom",
+      "morning sunbeams",
+      "golden daylight",
+      "cool airy shadows",
+      "floating dust motes",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "radiant hopeful mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kneeling across sunlit white bedsheets with her hands unfolding from a morning prayer, she beams warmly at the viewer with rosy cheeks as her gold-embroidered pure white silk camisole slips gently off her bare shoulders.",
+    "animaCaption": "She kneels happily on bright white ruffled sheets, clasping her hands gently while smiling away toward the sunlit morning window. Fluffy pillows, sheer drifting curtains, and a pale headboard shape the radiant bedroom center. A tiny silver pendant, a vase of white daisies, and a neat book rest beside her on the nightstand. Morning sunbeams stream in from the left, a simple wardrobe stands right, and bright cream walls recede behind. Golden sunlight contrasts against cool airy shadows as floating dust shimmers, captured in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -51,6 +66,41 @@
       "collarbone",
       "cross necklace"
     ],
-    "nsfwProse": "Her pure white mulberry-silk camisole accented with delicate gold crest embroidery and a small cross pendant hangs loose off her bare shoulders and collarbones above matching tie-side sleep briefs."
+    "nsfwProse": "Her pure white mulberry-silk camisole accented with delicate gold crest embroidery and a small cross pendant hangs loose off her bare shoulders and collarbones above matching tie-side sleep briefs.",
+    "mossCharacterBox": [
+      0.15,
+      0.3,
+      0.87,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall sunlit window framed by glowing sheer curtains",
+        "bbox": [
+          0.05,
+          0.02,
+          0.78,
+          0.25
+        ]
+      },
+      {
+        "caption": "nightstand holding daisy flower vase and neat paperback",
+        "bbox": [
+          0.46,
+          0.72,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "fluffy white pillows and folded sheet edge",
+        "bbox": [
+          0.6,
+          0.14,
+          0.92,
+          0.36
+        ]
+      }
+    ]
   }
 }

@@ -1,41 +1,95 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_records",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2377,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ogiso_setsuna_records",
     "characterId": "ogiso_setsuna",
     "outfitId": "winter_coat",
     "title": "小木曾雪菜 · 唱片店的试听",
     "category": "音乐日常",
-    "description": "唱片店里，她把耳机的一侧贴近耳朵，低头查看手中的专辑封面。",
-    "location": "record shop",
-    "action": "唱片店里，她把耳机的一侧贴近耳朵，低头查看手中的专辑封面",
+    "description": "午后温暖的灯光笼罩着老唱片店角落，她坐在高脚圆凳上单手把黑色耳机一侧贴近耳畔，低头端详手中的黑胶专辑封面。",
+    "location": "安静怀旧的老唱片店试听角",
+    "action": "坐在试听台高凳上，一手将耳机贴近耳边，另一手托着专辑封面低头细看文案",
     "timeOfDay": "afternoon",
-    "lighting": "shop lighting",
-    "camera": "cowboy shot",
-    "mood": "好奇",
-    "promptProse": "At a listening station in a retro record store, Setsuna Ogiso holds oversized headphones against her ears, smiling radiantly as her hands rest on the listening counter. Shelves of colorful CD cases, indie music posters, and warm pendant store lights surround her.",
+    "lighting": "店内暖黄射灯落在黑胶封套与木质唱片架上，午后窗光在边缘轻柔勾勒",
+    "camera": "穿过唱片架缝隙的斜侧广角拍摄，前后景分层丰富",
+    "mood": "沉浸温柔、复古怀旧、午后静谧",
+    "promptProse": "She perches slightly forward on a vintage swivel stool at the listening booth, gazing quietly downward as one hand presses a black headphone cup against her ear while the other tilts a vinyl album cover. A compact turntable, a coiled headphone cable, and two leaning record sleeves rest on the warm oak counter before her. Handwritten price stickers, tiny dust flecks on glass, and a neat paper receipt tuck beneath the wooden divider. Packed wooden record bins fill the left foreground and midground, vintage poster walls rise along the right corner, and a sunlit glass storefront softens gently in the background. Warm amber track lighting blends with soft afternoon window haze across polished vinyl sleeves, captured in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "standing",
-      "record store listening station",
-      "holding headphones to ears",
-      "radiant joyful smile",
-      "shelves of CD cases",
-      "music posters",
-      "pendant light",
-      "warm interior lighting",
-      "medium close-up"
+      "sitting on stool",
+      "looking down",
+      "black headphones",
+      "vinyl album cover",
+      "record shop",
+      "compact turntable",
+      "coiled audio cable",
+      "record sleeves",
+      "wooden record bins",
+      "price stickers",
+      "paper receipt",
+      "vintage posters",
+      "glass storefront",
+      "oak counter",
+      "amber spotlights",
+      "soft daylight",
+      "warm reflections",
+      "nostalgic interior",
+      "dust flecks",
+      "polished vinyl",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "music lounge",
+      "intimate calm",
+      "retro atmosphere",
+      "quiet focus"
     ],
-    "animaCaption": "At the retro record store listening counter, she presses oversized headphones against her ears while resting her arms near the display and smiling radiantly. Warm pendant lights glow over shelves of CDs and music posters behind her.",
+    "animaCaption": "She sits perched on a swivel stool inside a cozy record shop, looking down while holding one headphone cup to her ear and examining an album cover. A compact turntable, a coiled audio cable, and two leaning vinyl sleeves sit across the wooden counter. Handwritten price tags, a paper receipt, and faint dust flecks mark the glass divider edge. Packed wooden record bins fill the left side, retro posters border the right, and the sunlit entrance blurs behind. Amber overhead spotlights mix with soft daylight haze over glossy sleeves, framed in an elevated three-quarter wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "compact turntable with coiled headphone cord",
+        "bbox": [
+          0.56,
+          0.14,
+          0.78,
+          0.36
+        ]
+      },
+      {
+        "caption": "packed wooden bins of vintage vinyl records",
+        "bbox": [
+          0.46,
+          0.64,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "illustrated vinyl album cover tilted in her hand",
+        "bbox": [
+          0.44,
+          0.36,
+          0.62,
+          0.54
+        ]
+      }
+    ]
   }
 }

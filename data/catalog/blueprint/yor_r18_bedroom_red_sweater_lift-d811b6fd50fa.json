@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "yor_r18_bedroom_red_sweater_lift",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 811,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "yor_r18_bedroom_red_sweater_lift",
     "characterId": "yor_forger",
-    "title": "约尔·福杰 · 卧室床沿·大红毛衣与微醺凝望",
-    "description": "主卧柔和温馨的床沿边，微醺的约尔穿着一身宽松厚实的粗针大红高领毛衣与黑色贴身短裙，双手轻搭在膝上，略带局促又无比温柔地正对着你。暖黄的床头壁灯勾勒出她白皙修长的颈项与柔美轮廓，红酒的后劲让她的脸颊浮起动人的醉人酡红，红宝石般的双眸泛起迷离的波光，尽显卸下冷酷杀手身份后纯真娇憨的为人妻魅力。",
+    "title": "约尔·福杰 · 卧室床沿的暖夜微醺",
+    "description": "深夜的主卧安静而温馨，床头台灯投下柔和暖黄光圈，玻璃杯中余着少许红酒，木质家具显得古朴而充满生活气息。",
     "outfitId": "red_sweater_black_skirt",
     "sceneTags": [
       "bedroom",
@@ -22,30 +22,36 @@
       "facing_viewer",
       "eye_contact"
     ],
-    "promptProse": "Yor sits on the edge of the master bed facing the viewer in a soft red cable-knit sweater slipping off one shoulder to reveal her delicate collarbone, subtle cleavage, and stocking-clad legs; a gentle wine-tinted blush warms her cheeks under the bedside lamp.",
+    "promptProse": "She sits neatly along the edge of a cozy double bed covered in cream-colored quilted blankets, folding her hands gently in her lap while turning her gaze sideways toward a stemmed wine glass on the nightstand. On the warm oak side table rest a half-empty bottle of red wine, a linen-shaded ceramic table lamp casting honeyed light, and a small glass vase holding two white carnations. A neatly stacked paperback novel, a ceramic coaster darkened by faint droplets, and a woven throw on the armchair enrich the bedroom. A cream-curtained window hangs left, a botanical print rests above drawers right, and wallpaper shadows recede behind. Intimate amber lamplight balances cool navy evening shadows outside as gentle curtains shift slightly, framed from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking at viewer",
-      "eye contact",
-      "Yor Forger",
-      "red cable knit sweater",
-      "off-shoulder",
-      "bare shoulder",
-      "delicate collarbone",
-      "cleavage",
-      "black skirt",
-      "black thighhighs",
-      "bare thighs",
-      "absolute territory",
       "sitting on bed edge",
-      "wine glass on nightstand",
-      "tipsy blush",
-      "dreamy gaze",
-      "bedroom",
-      "warm bedside lamp",
+      "folded hands",
+      "looking aside",
+      "off-camera gaze",
+      "double bed",
+      "cream quilted blanket",
+      "oak nightstand",
+      "red wine glass",
+      "wine bottle",
+      "ceramic table lamp",
+      "linen lampshade",
+      "white carnations",
+      "glass vase",
+      "paperback novel",
+      "ceramic coaster",
+      "corner armchair",
+      "woven throw blanket",
+      "cream curtains",
+      "botanical wall print",
+      "chest of drawers",
+      "amber lamplight",
       "soft shadows",
-      "medium shot"
+      "cozy home bedroom",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "warm evening mood",
+      "photo background"
     ],
     "negativeTokens": [
       "from behind",
@@ -58,19 +64,54 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "category": "成人",
-    "location": "主卧床边",
-    "action": "端坐在卧室床沿正对前方，双手叠放膝上，微醺面红，含羞凝望观众",
+    "location": "温馨主卧双人床沿",
+    "action": "端坐在温暖的主卧床沿，双手轻轻交叠放在柔软的被面上，脸颊泛着柔和红晕，微微侧首望向床头柜上的红酒杯",
     "timeOfDay": "night",
-    "lighting": "床头壁灯暖黄温馨漫射光",
-    "camera": "from front, facing viewer, medium shot, eye level",
-    "mood": "微醺之下的单纯、依恋与人妻娇羞",
-    "recommendedSize": "1152x1536",
+    "lighting": "暖琥珀色布罩台灯柔和笼罩床铺与桌面，角落隐入温馨暗调",
+    "camera": "微俯拍斜侧面广角构图，营造居家夜晚的柔和亲近感",
+    "mood": "温柔、含蓄、带着微醺后的放松与安心",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
     "sampleRating": "R15",
-    "animaCaption": "Sitting at the bed edge facing the viewer, her off-shoulder red cable-knit sweater reveals her collarbone, cleavage, and stockinged thighs.",
+    "animaCaption": "She sits neatly on a cozy double bed draped in cream quilted blankets, folding her hands gently while looking aside toward a wine glass. An oak side table holds a red wine bottle, a ceramic lamp, and a small vase of white carnations. A paperback book, a ceramic coaster, and a soft woven throw on the armchair add homey detail. Cream curtains cover the left window, a botanical print hangs on the right, and warm wallpaper fills the background. Honeyed amber lamplight softens deep evening shadows in a slightly elevated three-quarter wide shot.",
     "coverageTags": [
       "iconic"
+    ],
+    "mossCharacterBox": [
+      0.15,
+      0.29,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "oak nightstand with wine bottle and table lamp",
+        "bbox": [
+          0.36,
+          0.68,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "armchair draped with soft woven throw",
+        "bbox": [
+          0.46,
+          0.04,
+          0.86,
+          0.26
+        ]
+      },
+      {
+        "caption": "cream-curtained window at dusk",
+        "bbox": [
+          0.06,
+          0.02,
+          0.48,
+          0.24
+        ]
+      }
     ]
   }
 }

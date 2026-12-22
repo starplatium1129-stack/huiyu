@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3438,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T11:36:10.393289100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kurodate_haruna_lingerie_whisper",
     "characterId": "kurodate_haruna",
-    "title": "黑馆晴奈 · 晚宴散尽的红酒余韵",
+    "title": "黑馆晴奈 · 露台烛火下的起泡酒余韵",
     "category": "私密内衣",
-    "action": "优雅侧坐在铺着白绒的餐椅上，单手轻摇高脚杯中的起泡酒，深黑长发如瀑散落，嘴角挑起探究的愉悦弧度，红瞳流转着危险又诱人的笑意。",
-    "location": "豪华套房观景露台餐桌旁，蜡烛微火映着银制餐具与空甜点盘",
+    "action": "优雅侧坐在铺着软垫的餐椅上，单手轻晃高脚杯中的起泡酒，微微垂眸看着杯中金色气泡",
+    "location": "豪华套房观景露台餐桌旁，烛光映着银制餐具与空甜点盘",
     "timeOfDay": "深夜奢靡宴后",
-    "lighting": "桌面摇曳烛光的暖红火苗，与身后都市夜空的深邃冷色形成饱满光影层次",
-    "camera": "low angle, close-up",
-    "mood": "优雅贵气中带着一丝美食狂热者的危险魅惑",
+    "lighting": "桌面摇曳的暖色蜡烛光晕与背景夜空冷蓝霓虹交相辉映，质感奢华沉静",
+    "camera": "略微抬高的三分之二侧角广角构图，前景自然虚化空甜点盘",
+    "mood": "优雅、沉醉、危险又克制的夜晚余韵",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",
-    "description": "豪华套房观景露台餐桌旁，蜡烛微火映着银制餐具与空甜点盘。优雅侧坐在铺着白绒的餐椅上，单手轻摇高脚杯中的起泡酒，深黑长发如瀑散落，嘴角挑起探究的愉悦弧度，红瞳流转着危险又诱人的笑意。 她微微抬眸轻语——“深夜的美食需要最纯粹的感官相配。老师，今晚的特别主菜……您打算如何品尝呢？”",
+    "description": "深夜奢华套房观景露台的餐桌旁，烛火微摇映亮银制餐具与甜点盘，她优雅侧坐在白绒餐椅上，单手轻摇高脚杯，目光凝视杯中气泡。",
     "outfitId": "wine_velvet_corset_set",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -42,27 +42,43 @@
       "low_angle"
     ],
     "promptTokens": [
-      "sitting",
-      "holding wine glass",
-      "wine glass",
-      "smirk",
-      "looking at viewer",
-      "candle",
-      "silverware",
-      "plate",
-      "balcony",
-      "city lights",
-      "bokeh",
-      "night",
-      "low angle",
-      "close-up"
+      "sitting sideways",
+      "swirling wine glass",
+      "looking down",
+      "averted gaze",
+      "cream dining chair",
+      "terrace table",
+      "sparkling wine",
+      "fluted glass",
+      "white tablecloth",
+      "silver forks",
+      "dessert plate",
+      "cocoa crumbs",
+      "votive candles",
+      "folded linen cloth",
+      "wine cork",
+      "bottle chiller",
+      "glass balustrade",
+      "city skyline",
+      "sliding terrace doors",
+      "balcony planter",
+      "warm candlelight",
+      "cool midnight shadows",
+      "flickering flame",
+      "late night",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "refined mood"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Seated sideways in a white-velvet dining chair on a penthouse terrace after a late dinner, Haruna wears a wine-red velvet corset bra trimmed with black scalloped lace and gold lacing. Swirling dark wine in a crystal stem glass beside silver cutlery and an empty dessert plate, she lifts her chin with an amused, dangerous smirk as flickering tabletop candlelight contrasts with cool city bokeh beyond the balcony.",
-    "animaCaption": "Seated at the candlelit penthouse terrace table in her wine-red velvet and black lace corset bra, Haruna swirls a crystal wine glass beside silver cutlery with a refined, teasing smirk. Warm candlelight contrasts with sparkling night city bokeh behind her.",
+    "promptProse": "She sits poised sideways on a plush cream dining chair beside a terrace table, swirling sparkling wine in a fluted glass while watching golden bubbles rise. Nearby rest a white tablecloth with silver forks, a dusted dessert plate, and flickering candles. Clutter includes a folded dark linen cloth near her feet, a cork resting beside a silver bottle chiller, and a raspberry on a small dish. To the left stands a sleek glass balustrade framing the glowing city skyline below, to the right tall sliding terrace doors glow dimly with warm interior chandelier light, and a shadowy balcony planter recedes into the background. Warm golden candlelight contrasts dramatically with cool midnight terrace shadows as flames dance gently in the breeze, in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "animaCaption": "She sits sideways on a cream dining chair beside a terrace table, swirling sparkling wine and looking down at the rising bubbles. A white tablecloth holds silver forks, a dusted dessert plate, and flickering votive candles. Clutter includes a folded dark cloth, a wine cork, a bottle chiller, and a small dish with a raspberry. A glass balustrade overlooks city lights on the left, glowing terrace doors line the right, and a dark planter fades behind her. Warm candlelight meets cool midnight shadows as flames flicker softly, framed in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [
       "red lingerie",
       "velvet",
@@ -74,6 +90,41 @@
       "collarbone"
     ],
     "nsfwProse": "She wears a wine-red velvet underwire corset bra overlaid with scalloped black lace and gold waist lacing, highlighting her bare shoulders, collarbone, and lifted cleavage.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a candlelit terrace table with a wine chiller, silver forks, and dessert plate",
+        "bbox": [
+          0.56,
+          0.58,
+          0.94,
+          0.94
+        ]
+      },
+      {
+        "caption": "a sleek glass terrace balustrade overlooking a glowing night city skyline",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "tall glowing sliding glass doors leading back into a warm chandelier suite",
+        "bbox": [
+          0.06,
+          0.74,
+          0.62,
+          0.98
+        ]
+      }
+    ]
   }
 }

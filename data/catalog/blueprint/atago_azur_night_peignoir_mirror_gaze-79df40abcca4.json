@@ -1,53 +1,98 @@
 {
   "kind": "blueprint",
   "id": "atago_azur_night_peignoir_mirror_gaze",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2718,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "atago_azur_night_peignoir_mirror_gaze",
     "characterId": "atago_azur",
     "outfitId": "silk_peignoir_nightgown",
-    "title": "爱宕 · 梳妆镜前的黑色薄纱夜袍",
+    "title": "爱宕 · 梳妆镜前的琥珀夜色",
     "category": "私密温存",
-    "description": "深夜卧室内床头小夜灯光影朦胧。爱宕坐在复古梳妆台前，身上黑色半透真丝睡袍微松，露出极度迷人的胸口曲线与优雅锁骨。黑色犬耳伏在发丝间泛着淡粉色，她手握银梳梳理着黑发，从镜子中注视着走近的你，金眸波光潋滟，展露出成熟大姐姐毫无防备的动人风情。",
-    "action": "坐在复古梳妆台前，身上黑色半透真丝睡袍微松",
-    "recommendedSize": "832x1216",
-    "location": "romantic vintage bedroom vanity table in soft amber lamp glow",
+    "description": "柔和暖黄的台灯照亮复古木质梳妆台，她安静坐在圆凳上微微侧头，目光落在镜前的玻璃香水瓶与木梳之间，指尖轻理鬓角长发，夜晚卧室流露出松弛私密的温婉气息。",
+    "action": "坐在圆凳上微微俯身，目光投向桌面玻璃香水瓶与镜面侧影",
+    "recommendedSize": "1536x960",
+    "location": "暖黄台灯映照的复古卧室木质梳妆台前",
     "timeOfDay": "night",
-    "lighting": "intimate amber bedside lamp creating warm halo on dark silk and fair skin",
-    "camera": "medium_shot",
-    "mood": "宁静祥和",
-    "promptProse": "Sitting at an antique vanity mirror in warm lamp light, Atago wears a sheer black silk peignoir that slips off her shoulder. Her black dog ears twitch gently as she smiles into the mirror reflection with deep, pampering love.",
+    "lighting": "琥珀色暖黄台灯光线勾勒桌面器物与木纹，背景暗影柔和深邃",
+    "camera": "略高侧后方三分之二视角，自然抓拍广角，浅景深",
+    "mood": "静谧柔和、温婉私密的深夜氛围",
+    "promptProse": "She sits perched on a cushioned round stool at a vintage wooden vanity, angling her chin downward toward a faceted glass perfume bottle while lightly touching the edge of a carved comb. Amber light from a pleated bedside lamp warms the beveled oval mirror frame and a ceramic trinket dish holding small pearl hairpins. Beside her elbow lie an open floral stationery box, a half-melted beeswax candle in brass, and a small brass clock. On the left dark floral wallpaper recedes into soft shadow, while to the right sheer drapery hangs beside a dimly lit balcony door and an unmade bed edge. Warm golden highlights contrast with deep plum shadows as a faint curl of candle smoke rises in a slightly elevated three-quarter candid wide shot with gentle depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "dog ears",
-      "golden eyes",
-      "nightgown",
-      "robe",
-      "sheer clothing",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "sitting",
-      "vanity",
-      "mirror",
-      "comb",
-      "bedroom",
-      "lamp",
-      "blush",
-      "gentle smile",
-      "looking at viewer",
-      "medium shot"
+      "sitting on stool",
+      "looking down",
+      "looking away",
+      "gazing aside",
+      "vintage vanity table",
+      "beveled oval mirror",
+      "faceted perfume bottle",
+      "wooden comb",
+      "pleated lamp",
+      "amber lamp glow",
+      "brass candleholder",
+      "beeswax candle",
+      "ceramic trinket dish",
+      "velvet jewelry box",
+      "small brass clock",
+      "dark floral wallpaper",
+      "sheer curtains",
+      "balcony door",
+      "dim bedroom",
+      "polished walnut wood",
+      "warm highlights",
+      "deep shadows",
+      "faint candle smoke",
+      "intimate atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "night",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Atago sitting at a vanity mirror in a sheer black silk peignoir, gazing fondly with golden eyes.",
+    "animaCaption": "She sits on a cushioned vanity stool, looking down toward a faceted glass perfume bottle while resting one hand beside a wooden comb. A beveled oval mirror and pleated amber lamp sit directly on the polished walnut surface. Everyday clutter includes a ceramic pin dish, a brass candleholder with soft wax drips, and a small velvet jewelry box. On the left shadowed floral wallpaper frames the corner, while sheer drapery and the edge of a quiet bed appear on the right. Warm lamp light meets cool night shadow as faint smoke drifts upward in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "beveled oval mirror on wooden vanity",
+        "bbox": [
+          0.1,
+          0.56,
+          0.66,
+          0.92
+        ]
+      },
+      {
+        "caption": "pleated amber table lamp glowing",
+        "bbox": [
+          0.18,
+          0.04,
+          0.58,
+          0.22
+        ]
+      },
+      {
+        "caption": "glass perfume bottles and brass candleholder",
+        "bbox": [
+          0.58,
+          0.63,
+          0.84,
+          0.94
+        ]
+      }
+    ]
   }
 }

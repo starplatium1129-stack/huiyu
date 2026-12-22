@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "sparkle_hsr_sfw_pool_volleyball_warmup",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3526,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "sparkle_hsr_sfw_pool_volleyball_warmup",
     "characterId": "sparkle_hsr",
     "outfitId": "masked_fool_ruffle_bikini",
     "title": "花火 · 浅水区的小球回传",
     "category": "泳池热身",
-    "description": "泳池的浅水比赛还没开场，花火站稳后把彩色沙滩球向上托起，球离开指尖时，她盯着它往比赛线另一侧飞。绯黑荷叶边泳装的金铃随手臂抬起晃了一下，侧戴的狐面还牢牢别在头发上。",
+    "description": "上午阳光灿烂的露天泳池浅水区，她屈膝轻坐池边浮垫上，双手托起彩色小球跃跃欲试。",
     "location": "露天泳池的浅水运动区",
-    "action": "用双手把彩色球往球网另一侧轻托",
+    "action": "屈膝轻坐在浅水区波浪起伏的浮垫边缘，双手向上托举彩球准备回传，眼神专注盯着小球弧线",
     "timeOfDay": "上午",
-    "lighting": "开阔日光映出水面波纹和泳道浮线",
-    "camera": "slightly low angle, three-quarter wide full body",
-    "mood": "跃跃欲试",
+    "lighting": "上午明亮阳光映透碧蓝池水，跳跃的水珠在空中折射出细碎彩虹高光",
+    "camera": "略低的斜侧三分之二宽幅构图，展现开阔清爽的水上运动氛围",
+    "mood": "活泼、明快、飞溅着夏日水花与笑意的上午",
     "sceneTags": [
       "bikini",
       "frills",
@@ -31,34 +31,85 @@
       "slightly_low_angle",
       "full_body"
     ],
-    "promptProse": "Framed from an open slightly low three-quarter full-body angle in the shallow end of a sunlit outdoor pool, Sparkle taps a colorful beach ball upward with both fingertips and looks up to follow its flight. Sparkling water ripples around her legs while the gold charms and ribbons of her red-and-black ruffled bikini sway in motion.",
-    "animaCaption": "Shot from an energetic slightly low three-quarter full-body angle across a sunlit outdoor pool, Sparkle stands steady in shallow water in her red-and-black ruffled bikini and side fox mask, tipping a bright beach ball skyward and tracking its arc.",
+    "promptProse": "She crouches balanced on the buoyant edge of a shallow-pool float mat, tossing a bright striped beach ball gently upward toward the sagging mesh net tracking its rising arc intently. Nearby float two inflatable rings, a taut volleyball net on chrome posts, and a wet mesh bag on deck. Lively poolside details include sparkling droplets flying midair over blue tiles, sun cream bottles aligned neatly beside folded linen cloths, and fluttering corner pennants near her feet. On the left, sunlit diving platform steps shine cleanly against crisp sky, while on the right shady palm umbrellas shelter calm wooden loungers across pale concrete decks. Bright morning sun creates dancing water caustics against cool umbrella shadows as light gusts ripple pool surfaces rapidly, framed in a slightly low three-quarter candid wide shot with crisp action depth of field.",
+    "animaCaption": "She crouches on a shallow-pool float mat, lightly tossing a bright striped ball toward the mesh net while tracking its upward arc. Two glistening inflatable rings, anchored chrome net posts, and a mesh bag rest nearby. Sparkling flying water droplets, neatly aligned bottles, and folded linen cloths add summer detail. Diving steps rise on the left while palm umbrellas shade loungers on the right. Bright morning sun paints dancing caustics in a slightly low candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "bikini",
-      "frills",
-      "fox mask",
-      "standing",
-      "beach ball",
+      "outdoor pool",
+      "morning",
+      "crouching",
       "looking up",
-      "pool",
-      "water",
-      "sunlight",
-      "outdoors",
+      "looking away",
+      "striped ball",
+      "beach ball",
+      "volleyball net",
+      "float mat",
+      "shallow water",
+      "inflatable rings",
+      "chrome posts",
+      "mesh bag",
+      "water droplets",
+      "folded linen cloth",
+      "pennants",
+      "diving steps",
+      "palm umbrellas",
+      "wooden loungers",
+      "blue tiles",
+      "caustic light",
+      "morning sun",
+      "cool shadows",
+      "water splashes",
+      "summer energy",
       "slightly low angle",
       "three-quarter view",
-      "full body"
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1344x896",
+    "recommendedSize": "1536x960",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "bright striped beach ball soaring upward toward mesh net",
+        "bbox": [
+          0.1,
+          0.56,
+          0.32,
+          0.78
+        ]
+      },
+      {
+        "caption": "glistening inflatable swim rings drifting in turquoise water",
+        "bbox": [
+          0.64,
+          0.08,
+          0.86,
+          0.34
+        ]
+      },
+      {
+        "caption": "palm-shaded wooden deck loungers beyond concrete pool edge",
+        "bbox": [
+          0.18,
+          0.72,
+          0.48,
+          0.96
+        ]
+      }
     ]
   }
 }

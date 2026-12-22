@@ -1,42 +1,60 @@
 {
   "kind": "blueprint",
   "id": "alya_classroom_window_blush",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 773,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "托腮望向窗外夕阳，银发如瀑，蓝眸微转用俄语低声呢喃着害羞的爱意，微风吹拂窗帘",
-    "camera": "medium shot, seated at the window desk with one hand on her cheek",
+    "action": "坐在课桌前托腮望向窗外夕阳，微风吹拂窗帘",
+    "camera": "斜前方微仰宽景，青春电影景深",
     "category": "现代日常",
     "characterId": "alisa_mikhailovna_kujou",
     "coverageTags": [
       "iconic",
       "daily"
     ],
-    "description": "放学后的夕阳将课桌染成深红，银发如瀑的艾莉手托香腮望向窗外，侧颜完美得如同洋娃娃。察觉到你的注视，她故意用冷淡的日语哼了一声，随即用极小声的俄语脸红低语——「【Милый】（真可爱）……笨蛋，才不是在夸你呢，我只是在背俄语单词而已！」",
+    "description": "黄昏的高中教室窗边，她坐在木质课桌前单手托腮，微风吹动白色窗帘，目光安静地望向窗外染红的校园云霞。",
     "id": "alya_classroom_window_blush",
-    "lighting": "浓烈而浪漫的夕阳橙红金光斜射，将银发与蓝白制服染上瑰丽光辉",
+    "lighting": "橘红夕照斜洒入室，拉长桌椅投影并与教室阴面冷调形成对照",
     "location": "征岭学园高中教室窗边",
-    "mood": "傲娇而深情",
+    "mood": "温柔、青涩、静谧",
     "negativeTokens": [],
     "outfitId": "seirei_uniform",
-    "promptProse": "She rests her cheek in one hand at the window desk, glancing toward the viewer. Sunset light stretches across the empty classroom.",
+    "promptProse": "She sits sideways at a wooden school desk resting her chin lightly in her palm, looking out the tall window toward the sunset clouds. An open spiral notebook, a clear pencil case, and a slender mechanical pencil sit diagonally across the warm laminated desk surface. A small rubber eraser, a folded paper note, and a half-empty peach juice box rest near the front edge of the desk. Billowing sheer curtains frame the open glass panes on the left wall, while empty wooden desks and a green chalkboard recede into the right background. Amber golden-hour rays contrast with cool slate interior shadows as sheer fabric ripples in the breeze in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "classroom",
-      "sitting",
-      "cheek in hand",
-      "blush",
-      "sunset",
-      "medium shot",
-      "looking at viewer",
-      "window",
-      "desk",
-      "curtains",
-      "wind",
-      "window light"
+      "sitting at desk",
+      "chin on palm",
+      "looking out window",
+      "off-camera gaze",
+      "photo background",
+      "japanese classroom",
+      "sunset golden hour",
+      "wooden school desk",
+      "spiral notebook",
+      "clear pencil case",
+      "mechanical pencil",
+      "rubber eraser",
+      "folded paper note",
+      "juice box",
+      "billowing sheer curtains",
+      "open glass window",
+      "green chalkboard",
+      "empty desk rows",
+      "amber sunbeams",
+      "cool interior shadows",
+      "gentle breeze",
+      "nostalgic mood",
+      "late afternoon",
+      "school window seat",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "soft lens flare",
+      "realistic interior"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "classroom",
       "window",
@@ -47,7 +65,42 @@
       "blushing"
     ],
     "timeOfDay": "黄昏",
-    "title": "艾莉莎·米哈伊洛夫娜·九条 · 窗边轻语·俄语遮羞与夕阳绯红",
-    "animaCaption": "Her cheek rests in one hand as she glances toward the viewer."
+    "title": "艾莉莎·米哈伊洛夫娜·九条 · 窗边夕阳轻语",
+    "animaCaption": "She sits at a wooden school desk resting her chin on her palm, gazing out the tall window toward the sunset sky. An open spiral notebook, a clear pencil case, and a mechanical pencil rest on the desktop. A tiny eraser, a folded note, and a juice box sit near the desk edge. Sheer billowing curtains line the bright left window, while rows of empty desks and a chalkboard fade into the right background. Warm amber sunset light contrasts with cool shaded corners as curtains flutter in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall sunlit classroom window with sheer billowing curtains",
+        "bbox": [
+          0.05,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "empty wooden school desks receding beside the green chalkboard",
+        "bbox": [
+          0.16,
+          0.7,
+          0.84,
+          0.97
+        ]
+      },
+      {
+        "caption": "open notebook and pencil case resting on foreground corner",
+        "bbox": [
+          0.64,
+          0.04,
+          0.93,
+          0.28
+        ]
+      }
+    ]
   }
 }

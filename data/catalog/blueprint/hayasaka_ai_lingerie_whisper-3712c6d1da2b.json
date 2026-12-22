@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3526,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "hayasaka_ai_lingerie_whisper",
     "characterId": "hayasaka_ai",
     "title": "早坂爱 · 卸除伪装后的碳酸足浴",
     "category": "私密内衣",
-    "action": "坐在床沿将双足浸泡在冒泡的精油足浴盆里，单手扯下假指甲和假发片，长舒一口气展露出毫无伪装的厌世疲惫脸",
-    "location": "四宫大宅别馆早坂私人防音卧室床前",
+    "action": "坐在床沿将双足浸入温热冒泡的足浴盆里，肩膀放松下沉，微微闭目低头享受片刻宁静",
+    "location": "私人防音卧室床沿前的精油足浴盆旁",
     "timeOfDay": "深夜",
-    "lighting": "室内调成暗夜模式的柔和冷蓝间接照明，打在冰蓝真丝衬裙与白皙修长双腿上",
-    "camera": "真实生活化的中景平视，捕捉全能特工女仆剥离所有社会人设后的本真疲惫与放松",
-    "mood": "卸下伪装、厌世毒舌、独属于深夜的绝对放松",
+    "lighting": "低矮床头暖灯照亮水汽与床沿织物，房间上方沉入静谧深蓝夜影",
+    "camera": "略高斜侧广角抓拍，清楚呈现足浴盆热气、床面与整洁房间的安静对比",
+    "mood": "疲惫释然、静谧、真实日常",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "侍奉辉夜大小姐一整天后的凌晨两点。全能特工早坂爱彻底锁死防音卧室的重型门锁，换上一件冰蓝真丝修身细带衬裙。她坐在床沿把酸痛的双脚浸入冒着微泡的柑橘碳酸足浴桶中，一手熟练地剥掉指尖的假美甲，一手扯下束发的假发夹，短金发随性散开。她仰头靠在床架上发出一声悠长的叹息，死鱼眼冷冷瞥向推门获准进入的你——「哈啊……累死了。大小姐今天又在学生会为了会长的一句话纠结了四个小时……喂，既然来了就别光看着，帮我把床头的眼部按摩仪拿过来。」",
+    "description": "深夜的防音卧室内灯光低柔，她坐在床沿将双足浸入冒泡的精油足浴盆中，疲惫地低头轻吁一口气。",
     "outfitId": "ice_silk_slip_eyemask",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,23 +37,39 @@
       "undercover_exhaustion"
     ],
     "promptTokens": [
-      "sitting on bed",
-      "foot bath basin",
-      "soaking feet",
-      "hand in hair",
-      "hair clip removed",
-      "tired expression",
-      "deadpan",
-      "looking at viewer",
-      "private bedroom",
-      "cool blue lighting",
-      "dim ambient lighting",
-      "eye level",
-      "medium shot"
+      "sitting on bed edge",
+      "slumped posture",
+      "looking down",
+      "eyes half-closed",
+      "resting",
+      "ceramic footbath",
+      "warm water",
+      "bubbling water",
+      "rising steam",
+      "essential oil bottle",
+      "folded linen cloth",
+      "wooden stool",
+      "smartphone",
+      "herbal tea mug",
+      "hair clip",
+      "nightstand",
+      "blackout curtains",
+      "minimalist desk",
+      "closed laptop",
+      "soundproof wall panels",
+      "bedroom interior",
+      "amber lamp light",
+      "charcoal shadows",
+      "quiet night mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Ai Hayasaka finally shedding her exhaustive double life in the quiet safety of her private bedroom. Dressed in a streamlined ice-blue silk slip chemise, she sits along the mattress soaking her tired feet in a warm wooden herbal foot basin. Running a hand through her unstyled blonde locks with a weary, unbothered deadpan gaze, she savors the bliss of zero expectations. Subdued indirect cool blue night lighting wraps the private bedroom in serene quiet, glinting softly along her icy blue silk camisole and bare legs.",
-    "animaCaption": "Perched on her bed in an ice-blue silk slip with her bare feet soaking in a foot basin, Hayasaka loosens her blonde hair and sends a weary deadpan glance. Dim cool-blue night lighting glints softly across the satin.",
+    "promptProse": "She sits slumped slightly forward on the edge of a tidy bed, soaking near her feet inside a warm bubbling ceramic footbath while tilting her head down with eyes half-closed in quiet relief. Rising steam wisps, two amber essential oil droppers, and a neatly folded linen cloth sit within reach on a low wooden stool. A glowing smartphone face-up, a small coaster holding an herbal tea mug, and a loose hair clip clutter the nightstand corner. Heavy blackout curtains hang completely drawn along the left wall, a minimalist desk with a closed laptop sits on the right, and soundproof fabric panels recede across the back wall. Soft amber floor-lamp light contrasts with cool charcoal night shadows as tiny bubbles shimmer across the warm water, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She sits on the edge of a neat bed with near her feet resting in a warm bubbling footbath, looking down in tired relief. Light steam curls above amber oil bottles and a folded linen cloth resting on a low wooden stool. A dim smartphone, an herbal tea mug, and a stray hair clip clutter the bedside corner. Drawn blackout curtains block the left wall, a minimalist laptop desk anchors the right, and acoustic panels line the rear. Warm amber lamp glow contrasts against cool dark shadows as fine bubbles pop gently, captured in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [
       "ice blue silk slip",
       "spaghetti straps",
@@ -62,6 +78,41 @@
       "bare legs",
       "barefoot"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "bubbling ceramic footbath with rising steam on floor",
+        "bbox": [
+          0.68,
+          0.32,
+          0.95,
+          0.64
+        ]
+      },
+      {
+        "caption": "low wooden stool holding oil bottles and folded linen cloth",
+        "bbox": [
+          0.56,
+          0.06,
+          0.9,
+          0.28
+        ]
+      },
+      {
+        "caption": "minimalist desk with closed laptop in cool shadows",
+        "bbox": [
+          0.3,
+          0.72,
+          0.82,
+          0.96
+        ]
+      }
+    ]
   }
 }

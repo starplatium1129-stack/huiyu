@@ -1,61 +1,92 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_delta_bicker",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2812,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-08T13:05:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "zeta_shadow_delta_bicker",
     "characterId": "zeta_shadow",
     "outfitId": "slime_bodysuit",
     "title": "泽塔 · 与那只笨狗的日常",
     "category": "猫系日常",
-    "description": "庭园走廊里，泽塔抱臂靠墙，冷冷地看着刚把训练场弄得一团糟的德尔塔。“……笨狗。”这句评价，她今天已经说了第三遍。",
-    "recommendedSize": "832x1216",
-    "location": "shadow garden corridor with stone pillars and training ground visible through an arch",
-    "action": "抱臂靠墙，冷冷地看着刚把训练场弄得一团糟的德尔塔",
+    "description": "白日通透的庭院石柱长廊里，她慵懒斜靠着冰凉石柱抱臂坐下，偏头冷眼看着拱门外刚刚把训练场弄得尘土飞扬的身影，尾巴轻轻甩动。",
+    "recommendedSize": "1536x960",
+    "location": "石柱长廊与拱门外训练场",
+    "action": "倚着粗糙石柱坐在廊沿矮石墩上，双手抱臂微偏过头，一脸嫌弃又习惯地望向拱门外扬起沙尘的训练场",
     "timeOfDay": "day",
-    "lighting": "走廊石柱间的明暗交界光",
-    "camera": "crisp three-quarter medium shot down pillared stone corridor framing deadpan arms-crossed glare",
-    "mood": "傲娇互怼",
-    "promptProse": "Framed in a crisp three-quarter medium shot along a pillared stone corridor opening onto a sunlit training yard, Zeta leans coolly against the wall with her arms crossed, casting a half-lidded, exasperated side-glare toward the off-frame commotion. Alternating shafts of bright corridor daylight and deep pillar shadows sculpt her deadpan silhouette.",
+    "lighting": "白日阳光热烈洒满拱门外沙地，长廊内侧则沉浸在清凉沉稳的灰蓝石影之中",
+    "camera": "略微抬高的斜侧广角，借助拱门画框构图串联室内静谧与屋外混乱，宽画幅",
+    "mood": "慵懒、吐槽感十足、带着猫系从容与吵闹日常的对比",
+    "promptProse": "She lounges lazily on a low stone plinth leaning her back against a thick carved corridor pillar, crossing her arms while looking sideways through a wide stone arch toward a dusty outdoor training yard. Nearby sit a wooden practice sword leaning crookedly in the corner, a tipped ceramic water pitcher, and faint paw prints crossing the dry flagstones. Details include small chunks of kicked-up turf resting past the threshold, fine dust hanging heavily inside sunlight shafts, and weathered stone mortar worn smooth by steps. To the left, tall shadowed stone arches recede down the quiet hallway; to the right, bright outdoor arena sand swirls with chaotic motion; behind, lush walled garden trees rise beyond pale stone ramparts. Bright midday outdoor glare contrasts starkly against cool slate-blue corridor shade as drifting dust motes float across the archway, in a selevated three-quarter wide shot.",
     "promptTokens": [
-      "stone garden corridor",
-      "tall stone pillars",
-      "training ground arch background",
-      "standing",
-      "leaning against stone wall",
+      "lounging on stone plinth",
+      "leaning against pillar",
       "arms crossed",
-      "half-closed eyes",
-      "deadpan exasperated glare",
-      "looking to the side",
-      "cat ears slightly flattened",
-      "daytime",
-      "shafts of corridor daylight",
-      "deep pillar shadows",
-      "high contrast stone lighting",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "looking sideways through arch",
+      "stone corridor pillar",
+      "wide stone archway",
+      "dusty training yard",
+      "crooked wooden sword",
+      "tipped ceramic pitcher",
+      "faint dusty prints",
+      "kicked-up turf chunks",
+      "worn flagstone mortar",
+      "shadowed stone arches",
+      "swirling arena dust",
+      "walled garden trees",
+      "pale stone ramparts",
+      "bright midday glare",
+      "cool slate-blue shade",
+      "strong light contrast",
+      "floating dust plumes",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "dry comedic mood",
+      "fantasy courtyard architecture"
     ],
     "negativeTokens": [],
-    "animaCaption": "In a crisp three-quarter medium shot in a pillared stone corridor, she leans against the wall with arms crossed casting a half-lidded exasperated glare through alternating shafts of daylight and deep pillar shadows.",
+    "animaCaption": "She lounges on a low stone plinth against a corridor pillar, arms crossed while looking sideways through an arch toward a dusty training yard. A crooked wooden practice sword, a tipped ceramic pitcher, and faint prints mark the floor. Kicked-up turf, sunlit dust plumes, and worn mortar add comedic detail. Shadowed arches retreat left, bright swirling yard sand fills the right, and garden trees rise behind ramparts. Bright glare meets cool slate-blue shade in a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "sceneTags": [
-      "stone_corridor",
-      "pillars",
-      "standing",
-      "leaning_against_wall",
-      "arms_crossed",
-      "half_closed_eyes",
-      "exasperated",
-      "cat_ears",
-      "dramatic_shadows",
-      "medium_shot"
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "crooked wooden practice sword",
+        "bbox": [
+          0.46,
+          0.08,
+          0.84,
+          0.24
+        ]
+      },
+      {
+        "caption": "tipped ceramic water pitcher",
+        "bbox": [
+          0.72,
+          0.58,
+          0.88,
+          0.74
+        ]
+      },
+      {
+        "caption": "dusty archway training ground",
+        "bbox": [
+          0.16,
+          0.64,
+          0.72,
+          0.94
+        ]
+      }
     ]
   }
 }

@@ -1,45 +1,96 @@
 {
   "kind": "blueprint",
   "id": "acheron_crossroads_map",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2060,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "acheron_crossroads_map",
     "title": "黄泉 · 岔路与地图",
     "category": "银河旅途",
     "outfitId": "rain_coat",
-    "description": "两条路在桥头分开。黄泉摊开地图看了片刻，又抬头望向路牌，似乎还没决定先走哪边。",
-    "location": "石桥边岔路",
-    "action": "展开地图看向路牌",
+    "description": "午后石桥边的岔路口，她屈膝蹲在石阶旁摊开羊皮纸地图，侧头望向布满苔藓的木质路牌。",
+    "location": "石桥边的山间岔路口",
+    "action": "屈膝蹲在石阶边缘，摊开旧地图并侧头端详路牌方向",
     "timeOfDay": "午后",
-    "lighting": "云层间柔光",
-    "camera": "medium shot",
-    "mood": "短暂停留",
-    "promptProse": "At a fork beside a weathered stone bridge, Acheron holds an unfolded, yellowed map and looks up at an ancient, moss-covered signpost beneath overcast afternoon light. In the background, rolling hills stretch toward the horizon, and wildflowers sway in the gentle breeze along the riverbank.",
+    "lighting": "斜射的午后暖阳穿过树荫，在石面与纸页上投下明暗交错的光斑",
+    "camera": "略微俯拍的四分之三角度，宽幅纪实取景，浅景深",
+    "mood": "静谧、旅途思索与微微疏离",
+    "promptProse": "She crouches beside the low stone bridge parapet with a weathered parchment map spread flat across the mossy flagstone, looking to the side toward a carved wooden signpost. A brass compass rests at the map corner next to a corked canteen and a coiled hemp cord. Dry autumn leaves gather in stone crevices beside loose pebbles, a chipped ceramic charm, and a worn leather satchel strap. To the left, arched stone railings curve over a shallow stream; to the right, a dirt fork climbs past tall reeds toward distant slate hills under drifting clouds. Slanted afternoon sunlight cuts cool shade across the bridge as wind ripples the paper corner, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "standing",
+      "crouching",
+      "looking to the side",
+      "off-camera gaze",
+      "stone bridge",
       "crossroads",
-      "weathered stone bridge",
-      "holding map",
-      "unfolded map",
-      "moss-covered signpost",
-      "looking up",
-      "overcast light",
-      "rolling hills",
-      "wildflowers",
-      "riverbank",
-      "medium shot",
-      "three-quarter view"
+      "weathered parchment map",
+      "mossy flagstone",
+      "wooden signpost",
+      "brass compass",
+      "corked canteen",
+      "hemp cord",
+      "leather satchel",
+      "fallen leaves",
+      "pebbles",
+      "shallow stream",
+      "arched stone railing",
+      "dirt trail",
+      "tall reeds",
+      "distant hills",
+      "drifting clouds",
+      "afternoon sunlight",
+      "dappled shadow",
+      "wind-fluttered paper",
+      "warm and cool contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "atmospheric"
     ],
-    "animaCaption": "At a fork beside the weathered stone bridge, she holds an unfolded map open and gazes up at a mossy signpost. Soft overcast light washes over her and the wildflower-lined riverbank.",
+    "animaCaption": "She crouches by the stone bridge parapet, spreading a weathered parchment map over mossy flagstones while looking to the side at a carved wooden signpost. A brass compass anchors one corner beside a corked canteen and coiled cord. Fallen leaves, loose pebbles, and a worn satchel clutter the stone edge. Arched railings span a shallow stream on the left, while a dirt fork rises past reeds toward hazy hills on the right. Warm slanted afternoon light contrasts with cool shadow as wind lifts the paper edge, captured in a candid elevated three-quarter wide shot.",
     "characterId": "acheron",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered parchment map with brass compass on mossy stone",
+        "bbox": [
+          0.58,
+          0.24,
+          0.9,
+          0.56
+        ]
+      },
+      {
+        "caption": "carved wooden crossroads signpost covered in moss",
+        "bbox": [
+          0.16,
+          0.68,
+          0.72,
+          0.92
+        ]
+      },
+      {
+        "caption": "arched stone bridge railing above shallow stream",
+        "bbox": [
+          0.28,
+          0.04,
+          0.76,
+          0.26
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "scathach_home_tea_morning",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 245,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:45:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "scathach_home_tea_morning",
-    "title": "斯卡哈 · 晨间茶室的师匠私语",
+    "title": "斯卡哈 · 晨间茶室的师匠点茶",
     "category": "居家日常",
     "characterId": "scathach_fate",
-    "description": "难得的休息日清晨，斯卡哈身着宽松的白色居家衫跪坐在矮桌旁，以行云流水般的动作为你点茶。紫色长发只松松系在脑后，发梢铺满榻榻米。她把茶碗转过一个角度推到你面前，赤瞳里浮起极淡的笑意——「茶道与枪术相通，讲究的都是在『间』里的一击。喝吧，然后……今天陪我多坐一会儿。」",
+    "description": "清晨柔和斜光穿透障子纸，她在和风茶室矮桌前跪坐，放好竹制茶筅后双手专注转正温热的青瓷茶碗，茶烟在安静空气中缓缓升起。",
     "location": "和风茶室矮桌旁",
-    "action": "点茶结束后把茶筅放好，双手转正茶碗并轻推到桌对面",
+    "action": "跪坐于和风茶室矮桌前，放好茶筅并双手专注转正青瓷茶碗，垂眸凝视茶汤",
     "timeOfDay": "清晨",
-    "lighting": "障子纸滤入的柔白晨光，茶汤升起细细热气",
-    "camera": "medium shot, seiza at low tea table, bowl and resting whisk visible",
-    "mood": "宁静温存、师匠柔情",
+    "lighting": "清晨透过障子纸的柔和侧逆光，暖金色光斑与榻榻米阴影形成安静层次",
+    "camera": "slightly elevated three-quarter view, candid wide shot, shallow depth of field，宽画幅",
+    "mood": "静谧、克制、富有晨间仪式感",
     "sceneTags": [
       "tatami_tea_room",
       "seiza",
@@ -29,31 +29,43 @@
       "morning_screen_light",
       "medium_shot"
     ],
-    "promptProse": "Framed in a tranquil seated eye-level medium shot across a low tatami tea table at dawn, Scathach kneels gracefully in seiza with her hair loosely tied back, setting her bamboo whisk aside as both hands slide a steaming ceramic matcha bowl gently toward the viewer with a faint, intimate smile. Soft white morning light filters through paper shoji screens.",
+    "promptProse": "She kneels on a woven tatami cushion beside a low dark-wood table, gazing down intently as both hands rotate a warm celadon tea bowl. A bamboo whisk rests neatly on a ceramic holder, paired with a cast-iron kettle and a small porcelain caddy holding fine matcha powder. Beside the tray sit a folded linen cloth, a tiny wooden scoop dusted with green powder, and a stray ceramic coaster slightly askew. On the left, translucent shoji sliding panels filter pale morning light across the floorboards, while a minimalist alcove with a hanging scroll anchors the distant right background. Warm diagonal sunbeams contrast against cool shaded corners as delicate steam curls upward, framed from a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "japanese tea room",
-      "tatami",
-      "low wooden table",
-      "shoji screen",
-      "seiza",
       "kneeling",
-      "offering matcha bowl",
-      "both hands on bowl",
-      "bamboo tea whisk nearby",
+      "seiza",
+      "looking down",
+      "focused on hands",
+      "celadon tea bowl",
+      "bamboo whisk",
+      "cast-iron kettle",
+      "matcha caddy",
+      "low wooden table",
+      "tatami mat",
+      "woven cushion",
+      "folded linen cloth",
+      "wooden scoop",
+      "ceramic coaster",
+      "shoji screen",
+      "hanging scroll",
+      "tea alcove",
       "rising steam",
-      "looking at viewer",
-      "faint serene smile",
-      "early morning",
-      "soft white morning light",
-      "warm wood tones",
-      "medium shot",
-      "eye level",
-      "depth of field"
+      "matcha powder",
+      "morning sunlight",
+      "warm shadows",
+      "soft contrast",
+      "serene interior",
+      "traditional tea room",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "natural grain",
+      "photo background"
     ],
     "negativeTokens": [
       "whisk in hands"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -64,6 +76,41 @@
       "girlfriend",
       "morning"
     ],
-    "animaCaption": "In a tranquil eye-level medium shot at a tatami tea table, she kneels in seiza sliding a steaming matcha bowl toward the viewer with both hands and a faint warm smile in shoji-filtered morning light."
+    "animaCaption": "She kneels on a tatami cushion beside a low wooden table, looking down as her hands turn a celadon tea bowl. A bamboo whisk, cast-iron kettle, and porcelain matcha caddy rest across the dark tabletop. Nearby lie a folded linen cloth, a dusted wooden scoop, and an unaligned ceramic coaster. Translucent shoji screens glow on the left while a shadowed alcove and scroll recede on the right. Soft morning rays cut through rising tea steam from a slightly elevated three-quarter candid wide view.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "a low dark-wood tea table holding a cast-iron kettle and bamboo whisk",
+        "bbox": [
+          0.56,
+          0.14,
+          0.9,
+          0.44
+        ]
+      },
+      {
+        "caption": "translucent shoji sliding panels glowing with morning sunlight",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "a hanging calligraphy scroll inside a quiet wall alcove",
+        "bbox": [
+          0.1,
+          0.72,
+          0.6,
+          0.94
+        ]
+      }
+    ]
   }
 }

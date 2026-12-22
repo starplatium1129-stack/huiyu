@@ -1,47 +1,94 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_intimate_morning_sunlight",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2093,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-11-26T11:36:10.393289100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "ushio_noa_intimate_morning_sunlight",
     "characterId": "ushio_noa",
     "outfitId": "pure_white_pleated_chemise",
-    "title": "生盐诺亚 · 晨光初醒的无防备凝望",
+    "title": "生盐诺亚 · 晨光初醒的宁静卧房",
     "category": "私密温存",
-    "description": "清晨纯白的薄纱窗帘透进清澈明亮的晨曦。诺亚在凌乱而舒适的大床上半撑起身子，丝绸睡裙肩带微微滑落，瀑布般的银白长发铺散在枕头间。她半眯着清透的紫眸，嘴角噙着一抹安心至极的清纯微笑，静静凝望着身侧刚刚苏醒的老师。",
-    "recommendedSize": "1216x832",
+    "description": "清晨阳光穿透薄白窗纱洒满整张松软床榻，微风轻轻拂动帘角。她单肘轻撑在蓬松枕堆上侧卧着，半眯眼眸安静望向随风轻晃的窗帘。",
+    "recommendedSize": "1536x960",
     "location": "sunlit bright morning bedroom bed",
-    "action": "她半眯着清透的紫眸，嘴角噙着一抹安心至极的清纯微笑，静静凝望着身侧刚刚苏醒的老师",
+    "action": "单肘轻撑在晨光透入的白纱床榻上，半眯眼眸望向随风轻晃的窗帘",
     "timeOfDay": "morning",
-    "lighting": "bright ethereal morning sunshine diffusing through white sheer curtains",
-    "camera": "eye level, medium shot",
-    "mood": "宁静与神圣",
-    "promptProse": "Awakening in a bright, tranquil bedroom draped with sheer white curtains, Noa props herself gently on one elbow atop the rumpled white sheets in her translucent pleated chiffon slip dress. Her long silver-white hair pools softly across the pillows as she looks toward the viewer with drowsy, half-lidded eyes and a serene, trusting morning smile. Pure morning sunlight filters through the white curtains, casting a soft luminous glow over the bedding and her delicate pleated neckline.",
+    "lighting": "bright diffused morning sunlight pouring through sheer white curtains with soft airy shadows",
+    "camera": "low oblique three-quarter wide shot, soft dreamy depth of field",
+    "mood": "airy, peaceful, morning serenity",
+    "promptProse": "She reclines on her side atop rumpled ivory sheets, propping her head lightly on one bent elbow while gazing sideways through half-lidded eyes toward the swaying sheer curtains. Near the headboard sit two plump linen pillows, a crumpled waffle-weave blanket, and a ceramic mug of lukewarm herbal tea resting on the low wooden tray. Realistic morning touches scatter across the bed frame, including a closed pocket notebook, tortoiseshell hair clip, and a small glass vase holding a single white chamomile sprig. To the left, tall French windows billow softly behind sunlit translucent drapes, while the right reveals a minimalist oak headboard, a sunlit wall print, and a woven basket on the pale floor. Bright creamy daylight catches floating linen lint and drifting curtain folds from a low oblique three-quarter wide shot.",
     "promptTokens": [
-      "lying",
-      "on bed",
-      "propped up on elbow",
-      "pillow",
-      "bedsheet",
-      "sheer curtains",
-      "window",
-      "gentle smile",
-      "half-closed eyes",
-      "looking at viewer",
-      "bedroom",
-      "morning",
-      "sunlight",
-      "eye level",
-      "medium shot"
+      "photo background",
+      "reclining on side",
+      "propping head on elbow",
+      "looking sideways",
+      "half-lidded gaze",
+      "tousled ivory sheets",
+      "waffle-weave blanket",
+      "plump linen pillows",
+      "low wooden bed tray",
+      "ceramic tea mug",
+      "glass bud vase",
+      "white chamomile sprig",
+      "tortoiseshell hair clip",
+      "pocket notebook",
+      "billowing sheer curtains",
+      "french windows",
+      "oak headboard",
+      "woven floor basket",
+      "minimalist wall print",
+      "bright morning sunlight",
+      "airy soft shadows",
+      "floating dust motes",
+      "gentle breeze",
+      "low oblique angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Propped up on one elbow amid rumpled white sheets in her white chiffon slip dress, Noa looks toward the viewer with drowsy eyes and a gentle morning smile as her hair spreads over the pillow. Bright morning sunlight diffuses softly through the sheer curtains.",
+    "animaCaption": "She lies on her side on tousled ivory sheets, supporting herself on one elbow as she looks sideways toward gently billowing sheer curtains. Two plump pillows, a textured waffle blanket, and a low wooden tray with a ceramic mug sit near the headboard. A small pocket notebook, a tortoiseshell clip, and a bud vase with chamomile rest on the side ledge. Bright sunlit French windows frame the left side, while pale oak paneling and a woven floor basket recede to the right. Soft morning rays illuminate drifting dust specks and rippling sheer fabric in a low oblique wide view.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall sunlit french windows with billowing translucent white curtains",
+        "bbox": [
+          0.05,
+          0.02,
+          0.82,
+          0.26
+        ]
+      },
+      {
+        "caption": "a low wooden bed tray holding a ceramic mug and glass chamomile bud vase",
+        "bbox": [
+          0.58,
+          0.72,
+          0.8,
+          0.94
+        ]
+      },
+      {
+        "caption": "plump ivory linen pillows stacked beside a minimalist oak headboard",
+        "bbox": [
+          0.22,
+          0.66,
+          0.56,
+          0.92
+        ]
+      }
+    ]
   }
 }

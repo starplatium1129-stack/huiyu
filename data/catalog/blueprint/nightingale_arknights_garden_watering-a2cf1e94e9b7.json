@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "nightingale_arknights_garden_watering",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3037,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "nightingale_arknights_garden_watering",
     "characterId": "nightingale_arknights",
     "outfitId": "garden_cotton",
     "title": "夜莺 · 花园浇水",
     "category": "泰拉日常",
-    "description": "她把水壶倾斜一点，让水慢慢落进土里。浇完后，她将花盆挪回阳光能照到的地方。",
-    "location": "花园",
-    "action": "给花盆浇水",
+    "description": "上午温和的日光落在安静的庭院花圃，她坐在石砌花坛边缘微微倾身，手提铜质小壶缓慢浇灌嫩绿盆栽，目光安静垂落。",
+    "location": "安静阳光洒满的庭院花园",
+    "action": "坐在石砌花坛边缘轻轻倾身，双手稳住铜质浇水壶向盆花洒水，低头静静注视水面波纹",
     "timeOfDay": "上午",
-    "lighting": "花园日光",
-    "camera": "中景，水壶与花盆同框",
-    "mood": "温和",
+    "lighting": "柔和上午日光透过枝叶洒落碎光，湿润叶面泛出清透晶芒",
+    "camera": "斜侧低角度广角拍摄，纳入花坛曲线与柔和远景拱廊",
+    "mood": "安宁治愈、轻柔细致、宁静平和",
     "sceneTags": [
       "standing",
       "watering plant",
@@ -27,27 +27,80 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "In a sunlit courtyard overflowing with therapeutic herbs and white roses, Nightingale lifts a vintage verdigris copper watering can, gently sprinkling droplets over potted bellflowers. The rising mist glints with miniature rainbows in the morning rays, while stone cloister arches and ivy-covered walls shelter her fragile, serene grace.",
-    "animaCaption": "Standing in an ivy-draped stone courtyard, she lifts a vintage copper watering can to sprinkle droplets over potted bellflowers. Fine mist glints in the morning sunbeams around her serene, unhurried movement.",
+    "promptProse": "She sits gracefully on the low limestone curb of a blooming garden bed, looking softly downward as both hands tilt a slender brass watering can to pour a fine arc over pale potted blooms. Clusters of terracotta flower pots, a woven hand basket, and neatly trimmed herb planters line the mossy stone border beside her. Water beads shimmer along fallen white petals, a small hand trowel, and damp earth specks pressed into the pebble path. Overhanging climbing roses arch across the left trellis, manicured hedges border the right walkway, and pale stone garden arches recede gently into the bright background. Soft late-morning sunlight filters through drifting leaves against cool stone shadows as shimmering water arcs through the air, captured in a low-angle three-quarter wide shot with depth of field.",
+    "animaCaption": "She sits on the low stone edge of a garden bed, gazing softly downward while tilting a slender brass watering can over delicate potted flowers. Terracotta planters, a woven basket, and fresh herb pots rest along the mossy curb beside her. Wet pebbles, fallen white petals, and a small garden trowel lie scattered near the path. Climbing rose trellises curve on the left, trimmed hedges border the right, and pale stone arches fade into the rear light. Filtered morning rays brighten falling water drops against cool foliage shadows, framed in a candid low-angle wide shot.",
     "promptTokens": [
-      "standing",
-      "herb courtyard",
-      "vintage copper watering can",
-      "sprinkling potted bellflowers",
-      "rainbow mist droplets",
-      "morning sunbeams",
-      "stone cloister arches",
-      "ivy-covered walls",
-      "fragile serene grace",
-      "medium shot"
+      "sitting on stone ledge",
+      "leaning forward",
+      "looking down",
+      "brass watering can",
+      "pouring water",
+      "potted flowers",
+      "garden bed",
+      "limestone curb",
+      "terracotta pots",
+      "woven basket",
+      "hand trowel",
+      "fallen petals",
+      "pebble path",
+      "mossy stone",
+      "rose trellis",
+      "trimmed hedges",
+      "stone arches",
+      "water droplets",
+      "filtered sunlight",
+      "dappled shadows",
+      "soft morning light",
+      "gentle shimmer",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "candid framing",
+      "serene garden",
+      "calm mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "slender brass watering can pouring a thin stream",
+        "bbox": [
+          0.54,
+          0.22,
+          0.74,
+          0.38
+        ]
+      },
+      {
+        "caption": "terracotta flower pots lined along the stone curb",
+        "bbox": [
+          0.58,
+          0.62,
+          0.84,
+          0.88
+        ]
+      },
+      {
+        "caption": "woven garden basket resting beside fallen petals",
+        "bbox": [
+          0.68,
+          0.1,
+          0.88,
+          0.26
+        ]
+      }
+    ]
   }
 }

@@ -1,48 +1,65 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_evening_dress_piano",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 911,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "穿晚礼服弹钢琴",
+    "action": "端坐在光亮三角钢琴前十指轻触琴键，低头专注倾听悠扬琴音",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "angled over-piano three-quarter side view past glossy lid and sheet music, shallow depth of field",
+    "camera": "low-angle diagonal three-quarter wide shot along the glossy piano lid",
     "category": "礼服优雅",
     "characterId": "sorasaki_hina",
     "coverageTags": [
       "daily"
     ],
-    "description": "格黑娜盛大晚宴的聚光灯下，日奈换上了一袭高贵优雅的深紫色露背晚礼服，银白长发挽起露出优美修长的天鹅颈。她端坐在三角钢琴前弹奏着动人的旋律，紫色的眼眸在乐声中深情地望向台下的你——「这首曲子……是专门为你一个人弹奏的，老师。」",
+    "description": "晚宴会场华丽而安静，她端坐在光亮黑色三角钢琴前，十指轻触黑白琴键，低头专注倾听回荡在厅堂中的悠扬琴音。",
     "id": "sorasaki_hina_evening_dress_piano",
     "kreaStyleHint": "",
-    "lighting": "宴会暖光与钢琴灯",
+    "lighting": "高挑水晶吊灯与暖金聚光柔和洒在琴盖与双手上，厅堂四周沉入典雅暗影",
     "location": "格黑娜晚宴会场",
-    "mood": "优雅反差",
+    "mood": "庄重、优雅、专注而富有情感张力",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "midnight_piano_gown",
-    "promptProse": "Framed from a slightly elevated three-quarter side angle across the polished grand piano and softly blurred music stand, Hina rests her fingers on the keys and glances warmly toward the teacher as the piano lamp glows against soft banquet bokeh.",
+    "promptProse": "She sits poised on a tufted dark leather bench before a glossy black grand piano, looking down intently as her fingers glide lightly across the ivory keys. Opened printed sheet music sits squarely on the carved music rack beside two tall brass candleholders flickering warmly. Subtle concert details include a pencil resting in the narrow desk groove, faint finger reflections along the mirror-like lacquer lid, and a folded linen cloth resting neatly at the far end of the bench. The gleaming curve of the grand piano body sweeps across the left foreground, while soaring marble arches, velvet drapes, and glittering distant chandeliers dissolve into warm bokeh on the right. Dramatic golden spotlighting contrasts sharply with deep hall shadows as candle flames waver gently, captured in a low-angle diagonal three-quarter wide shot.",
     "promptTokens": [
-      "piano",
-      "banquet",
-      "medium shot",
-      "updo",
+      "sitting",
+      "poised posture",
+      "looking down",
       "playing piano",
-      "looking at viewer",
-      "piano lamp",
-      "warm lighting",
-      "from side",
+      "ivory keys",
+      "grand piano",
+      "lacquer lid",
+      "mirror reflection",
+      "tufted bench",
+      "open sheet music",
+      "music rack",
+      "brass candleholders",
+      "flickering candles",
+      "wooden pencil",
+      "linen cloth",
+      "marble arches",
+      "velvet drapes",
+      "crystal chandeliers",
+      "warm bokeh",
+      "concert hall",
+      "golden spotlight",
+      "deep shadows",
+      "dramatic contrast",
+      "elegant evening",
+      "low-angle view",
+      "diagonal composition",
       "three-quarter view",
-      "slightly high angle",
-      "blurred foreground",
-      "depth of field"
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "gehenna",
@@ -72,6 +89,41 @@
       "blue archive"
     ],
     "identityProseOverride": "Sorasaki Hina from Blue Archive, with silver-purple hair pinned up, black demon horns, a purple halo, small bat wings and purple eyes.",
-    "animaCaption": "Framed from a slightly elevated three-quarter angle across the glossy grand piano lid, her fingers stay on the keys as she turns her gaze toward her companion."
+    "animaCaption": "She sits poised on a tufted bench before a glossy black grand piano, looking down intently as her fingers touch the ivory keys. Open sheet music rests on the rack beside two flickering brass candleholders. A pencil sits in the rack groove while crisp reflections shimmer across the dark lacquer lid. The sweeping piano curve anchors the left foreground while marble arches, drapes, and chandeliers glow softly right. Dramatic golden spotlighting meets deep shadows in a low-angle diagonal wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.36,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "the sweeping glossy black curve and ivory keys of a grand piano",
+        "bbox": [
+          0.42,
+          0.04,
+          0.9,
+          0.42
+        ]
+      },
+      {
+        "caption": "open printed sheet music lit by two tall brass candleholders",
+        "bbox": [
+          0.24,
+          0.18,
+          0.5,
+          0.38
+        ]
+      },
+      {
+        "caption": "distant glittering chandeliers and tall velvet hall drapes",
+        "bbox": [
+          0.04,
+          0.72,
+          0.62,
+          0.98
+        ]
+      }
+    ]
   }
 }

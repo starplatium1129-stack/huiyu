@@ -1,47 +1,95 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_intimate_phone_booth_rain",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2043,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "characterId": "saten_ruiko",
     "outfitId": "sakugawa_sailor",
     "id": "saten_ruiko_intimate_phone_booth_rain",
-    "title": "佐天泪子 · 雨天公用电话亭的咫尺呼吸",
+    "title": "佐天泪子 · 雨天公用电话亭的避雨时刻",
     "category": "私密温存",
-    "description": "突发特大暴雨中，两人一同挤进狭小局促的公用电话亭。玻璃外是大雨如注的喧嚣世界，亭内却只剩下彼此的呼吸声。泪子的水手服肩膀被打得半湿，背靠在透明玻璃上。在几乎胸膛相贴的狭小空间里，泪子抬起明亮的黑眸，耳根绯红却坦率地迎上目光。",
-    "recommendedSize": "832x1216",
-    "location": "narrow retro telephone booth in heavy downpour",
-    "action": "在几乎胸膛相贴的狭小空间里，泪子抬起明亮的黑眸，耳根绯红却坦率地迎上目光",
+    "description": "黄昏暴雨骤降，狭窄复古公用电话亭成为暂时的避雨角落。她背靠被暴雨冲刷的玻璃壁，微红着耳根望向门外倾泻的雨幕。",
+    "recommendedSize": "1536x960",
+    "location": "黄昏暴雨倾泻的狭窄复古公用电话亭",
+    "action": "背靠被暴雨冲刷的复古电话亭玻璃壁，微红着耳根望向门外雨幕",
     "timeOfDay": "dusk",
-    "lighting": "neon city lights blurred through rain-streaked glass",
-    "camera": "close-up",
-    "mood": "温存与坚毅",
-    "promptProse": "Crowded intimately inside a small glass telephone booth during a violent storm, Saten Ruiko rests her back against the wet window. Rain streams down the glass around them as she looks up with flushed cheeks and breathless proximity in her damp school uniform.",
+    "lighting": "亭内昏黄旧灯与外部青灰暴雨街景霓虹微光",
+    "camera": "略低隔雨侧角广角，水膜折射街灯散景",
+    "mood": "微窘亲近、雨夜温存",
+    "promptProse": "She rests her back quietly against the rain-streaked glass wall inside a narrow retro telephone booth, folding her fingers lightly together near her waist while looking away with slightly flushed ears toward the pouring twilight curtain outside. A gray weathered payphone unit with dangling chrome cord occupies the far corner beside a damp clear vinyl umbrella leaned upright. Tiny water droplets sliding off the bent umbrella tip pool across scuffed concrete floor slats alongside faded adhesive notice strips. On the left, dense sheets of rain blur glowing bakery signs and distant traffic headlights into painterly cobalt streaks, while on the right soaked steel booth framing encloses warm steamy air inside. Muted amber overhead tube light contrasts sharply against chilly storm-gray dusk as fierce droplets drum against the glass, photographed from a slightly low candid wide angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "wet clothes",
-      "wet hair",
-      "telephone booth",
-      "rain",
-      "raindrops on glass",
-      "back against glass",
-      "looking up",
-      "looking at viewer",
-      "heavy blush",
-      "dusk",
-      "interior lighting",
-      "warm reflection",
-      "close-up",
-      "pov"
+      "leaning back on glass",
+      "hands clasped lightly",
+      "looking out at rain",
+      "flushed cheeks",
+      "off-camera gaze",
+      "retro phone booth",
+      "gray payphone unit",
+      "chrome coiled cord",
+      "clear vinyl umbrella",
+      "dripping rainwater puddle",
+      "peeling sticker scraps",
+      "fogged wet glass",
+      "heavy dusk downpour",
+      "running rain streaks",
+      "blurred traffic lights",
+      "stormy twilight street",
+      "scuffed booth frame",
+      "warm amber tube light",
+      "cool slate storm blue",
+      "steamy glass interior",
+      "high contrast rain",
+      "reflected street bokeh",
+      "quiet shelter mood",
+      "urban evening",
+      "slightly low angle",
+      "side wide shot",
+      "candid framing",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Pressed against the rain-streaked phone booth glass with damp shoulders, she looks up with deeply flushed cheeks in breathless closeness. Warm interior booth light reveals her gaze against blurred dusk rain.",
+    "animaCaption": "She leans back against fogged glass inside a narrow retro phone booth, hands clasped lightly while looking aside with flushed cheeks at heavy rain. A gray payphone and clear wet umbrella propped in the corner anchor the shelter. Puddles pool beneath the dripping umbrella tip across worn threshold bars and peeling stickers. Leftward panes smear streetlamps and dusk neon through rain sheets, while damp metal panels frame warm mist on the right. Dim amber booth light balances stormy twilight blue as droplets race downward, shot in a low candid wide view.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.13,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear dripping vinyl umbrella propped neatly inside cramped phone booth corner",
+        "bbox": [
+          0.46,
+          0.66,
+          0.9,
+          0.86
+        ]
+      },
+      {
+        "caption": "weathered gray payphone unit with hanging chrome cord on narrow booth panel",
+        "bbox": [
+          0.22,
+          0.6,
+          0.56,
+          0.78
+        ]
+      },
+      {
+        "caption": "fogged booth glass smeared with torrential dusk rain and blurred cobalt streetlights",
+        "bbox": [
+          0.06,
+          0.04,
+          0.82,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,51 +1,98 @@
 {
   "kind": "blueprint",
   "id": "stella_vermillion_honeymoon_camisole_morning_wake",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2738,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "stella_vermillion_honeymoon_camisole_morning_wake",
     "characterId": "stella_vermillion",
     "outfitId": "honeymoon_sheer_camisole",
-    "title": "史黛菈 · 蜜月晨曦的黑蕾丝吊带初醒",
+    "title": "蜜月晨醒 · 柔白枕畔的惺忪微光",
     "category": "私密温存",
-    "description": "蜜月套房宽大柔软的纯白大床上，晨光穿透白纱漫过枕被。史黛菈侧卧在丝绸被单间，身上黑色半透蕾丝吊带睡裙勾勒出极其惹火曼妙的曲线。深红色的长发如瀑散落，双颊泛着初醒时特有的迷蒙酡红。她微微仰起精致的下巴，红眸泛着水光，娇嗔地拉过薄被遮在胸前，向你展露出毫无防备的动人风致。",
-    "action": "侧卧在丝绸被单间，红发散落枕畔，揉着惺忪睡眼娇羞望向身旁",
-    "recommendedSize": "832x1216",
-    "location": "luxurious honeymoon master suite in soft morning sunlight",
+    "description": "柔和晨光洒落的蜜月主卧套房内，她慵懒侧卧在松软白枕与丝滑床单间，指尖轻揉微困眼角，视线安静望向床头被晨光染暖的花瓶。",
+    "action": "侧卧在松软白枕间，轻抬指尖揉着眼角，望向窗边暖光中的花瓶",
+    "recommendedSize": "1536x960",
+    "location": "柔和晨光洒满的豪华蜜月主卧套房",
     "timeOfDay": "morning",
-    "lighting": "pure morning sunbeams illuminating white bedding and contrasting black lace",
-    "camera": "medium_shot",
-    "mood": "温存与动情",
-    "promptProse": "Waking up on a lavish white bed in soft morning sunbeams, Stella Vermillion rests in a sheer black lace camisole. Her long crimson twintails spread across white pillows as she looks up with a flustered, tender blush.",
+    "lighting": "清浅奶油色晨曦穿透白纱，在枕畔晕开温柔光斑",
+    "camera": "微高机位斜侧广角构图，温柔呼吸感景深",
+    "mood": "慵懒甜美、刚从梦中苏醒的柔和清晨",
+    "promptProse": "She lies curled sideways among white pillows in a bright suite, rubbing one eye while looking sideways at a sunlit glass vase. On the pale wood table sit two half-empty water glasses, a small porcelain ring dish, and a folded linen cloth resting beneath a minimalist brass lamp. A subtle indentation marks the neighboring pillow, faint dust motes swim above the cream headboard, and a wooden breakfast tray sits waiting near the foot of the mattress. To the left sheer ivory drapes glow warmly beside wide terrace doors overlooking hazy hills, while on the right a pale textured wall frames soft morning shadows sloping toward the open doorway. Delicate golden daylight balances cool linen shadows as breeze stirs the curtain edge, framed in an angled candid wide shot with dreamy bokeh.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "twintails",
-      "camisole",
-      "nightgown",
-      "lace trim",
-      "sheer clothing",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "lying on bed",
-      "bed sheets",
-      "pillow",
-      "morning light",
-      "sunbeam",
-      "heavy blush",
-      "looking at viewer",
-      "medium shot"
+      "lying on side",
+      "reclining",
+      "looking to the side",
+      "off-camera gaze",
+      "rubbing eye",
+      "honeymoon suite",
+      "white pillows",
+      "soft blankets",
+      "pale wood nightstand",
+      "glass vase",
+      "water glasses",
+      "porcelain dish",
+      "folded linen cloth",
+      "brass lamp",
+      "wooden tray",
+      "ivory curtains",
+      "terrace doors",
+      "hazy morning hills",
+      "cream headboard",
+      "textured wall",
+      "morning sunbeams",
+      "golden daylight",
+      "cool shadows",
+      "dust motes",
+      "gentle breeze",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Stella waking up on white sheets in a black lace camisole, blushing deeply with red hair splayed.",
+    "animaCaption": "She lies sideways among plush white pillows in a sunlit honeymoon suite, rubbing one eye while looking sideways toward a bedside glass vase. Two water glasses, a tiny porcelain dish, and a folded linen cloth beneath a brass lamp rest on the pale nightstand. A soft crease marks the neighboring pillow, dust motes float in sunbeams, and a wooden tray sits near the corner. Glowing ivory curtains frame bright terrace doors on the left, while pale morning shadows cross the right wall. Warm daylight balances cool soft shadows in a slightly elevated candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.27,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "pale wood nightstand with glass vase, water glasses, and minimalist brass lamp",
+        "bbox": [
+          0.46,
+          0.74,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "sheer ivory terrace curtains glowing brightly in soft morning sunlight",
+        "bbox": [
+          0.06,
+          0.04,
+          0.82,
+          0.24
+        ]
+      },
+      {
+        "caption": "wooden breakfast tray resting neatly near the far sunlit corner",
+        "bbox": [
+          0.1,
+          0.72,
+          0.34,
+          0.92
+        ]
+      }
+    ]
   }
 }

@@ -1,48 +1,98 @@
 {
   "kind": "blueprint",
   "id": "atago_azur_ceremony_uniform_bridge_sunset",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2715,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "atago_azur_ceremony_uniform_bridge_sunset",
     "characterId": "atago_azur",
     "outfitId": "white_ceremony_uniform",
-    "title": "爱宕 · 巡航舰桥的纯白仪式礼服",
+    "title": "爱宕 · 夕照舰桥佩刀小憩",
     "category": "职场日常",
-    "description": "夕阳沉入重樱海域的落日时分，军舰舰桥玻璃上映照出壮美的晚霞。爱宕身穿一袭纯白而英挺的重樱仪式制服，金色纽扣与肩章在夕照中闪闪发亮。黑色犬耳在海风中警惕轻动，长长的黑发如瀑垂落。她转过身来将指挥刀微收，眼神中尽是作为大姐姐的从容沉稳与对指挥官的无限宠溺。",
-    "action": "在舰桥夕阳下按住佩刀回眸转身，黑色犬耳轻动，眼神沉稳宠溺",
-    "recommendedSize": "832x1216",
-    "location": "warship observation bridge overlooking golden ocean at dusk",
+    "description": "落日余晖铺满巡航舰桥全景窗，爱宕倚靠着海图桌边缘，指尖轻抚置放的佩刀护手，侧眸眺望波光粼粼的金色海平面。",
+    "action": "斜倚海图桌边缘，单手轻按置放的仪式佩刀护手，侧目望向全景窗外金色夕阳海面",
+    "recommendedSize": "1536x960",
+    "location": "俯瞰金色暮海的战舰全景观测舰桥",
     "timeOfDay": "sunset",
-    "lighting": "warm golden hour sunbeams pouring through panoramic bridge windows",
-    "camera": "cowboy_shot",
-    "mood": "英姿宠溺",
-    "promptProse": "Standing by the panoramic bridge windows of a warship at golden sunset, Atago wears a pristine white ceremony uniform. Her black dog ears twitch gently in the sea breeze as she smiles with loving, protective warmth.",
+    "lighting": "浓烈橘金夕阳透过舰窗斜射，与舱内幽蓝仪表微光形成冷暖对比",
+    "camera": "略高三四分广角构图，借全景窗框营造辽阔海景纵深",
+    "mood": "沉稳、温柔、余晖悠长",
+    "promptProse": "Atago leans back comfortably against the corner of the angled chart table inside the warship bridge, resting her fingers along the ornate guard of a sheathed ceremonial sword while looking out toward the glowing sunset horizon. Sprawling nautical charts, a brass divider compass, and a heavy glass ashtray sit beside a pair of binoculars placed neatly on the wooden desk surface. A faint coffee ring stains a folded tide memo, clipped signal flags hang askew from a bulkhead hook, and curled map corners sit weighted by an iron paperweight. Banks of dimly lit radar dials glow along the shaded console to the left, while towering panoramic windows frame rippling amber waves on the right. Rich tangerine sunset glare contrasts against cool steel-blue interior shadows as dust drifts in the warm shafts of a slightly elevated three-quarter wide shot.",
     "promptTokens": [
       "1girl",
       "solo",
       "dog ears",
-      "golden eyes",
-      "military uniform",
-      "white uniform",
-      "collarbone",
-      "standing",
-      "ship",
-      "window",
+      "leaning against table",
+      "looking out window",
+      "sheathed sword",
+      "hand on hilt",
+      "warship bridge",
+      "panoramic windows",
+      "chart table",
+      "nautical charts",
+      "brass compass",
+      "binoculars",
+      "iron paperweight",
+      "coffee ring",
+      "radar console",
+      "instrument dials",
       "sunset",
-      "golden hour",
-      "gentle smile",
-      "looking at viewer",
-      "cowboy shot"
+      "golden ocean",
+      "rippling waves",
+      "tangerine glare",
+      "steel blue shadows",
+      "color contrast",
+      "dust motes",
+      "calm atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "cinematic light"
     ],
     "negativeTokens": [],
-    "animaCaption": "Atago standing by bridge windows at sunset in a white ceremony uniform with black dog ears.",
+    "animaCaption": "Atago leans against the angled chart table inside the warship bridge, resting fingers on a sheathed sword while looking out at the sunset horizon. Nautical charts, brass dividers, and binoculars sit beside the wooden desk edge. A coffee ring stains a tide memo near loose map corners and an iron paperweight. Dimly lit radar dials line the shaded console to the left, while panoramic windows open onto amber waves on the right. Rich sunset light contrasts with cool steel-blue shadows in a slightly elevated three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.12,
+      0.3,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "spread nautical charts and brass dividers on chart table",
+        "bbox": [
+          0.58,
+          0.08,
+          0.86,
+          0.42
+        ]
+      },
+      {
+        "caption": "heavy navy binoculars resting on desk corner",
+        "bbox": [
+          0.62,
+          0.68,
+          0.82,
+          0.88
+        ]
+      },
+      {
+        "caption": "glowing radar dials along shaded steel bridge console",
+        "bbox": [
+          0.22,
+          0.04,
+          0.56,
+          0.28
+        ]
+      }
+    ]
   }
 }

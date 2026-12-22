@@ -1,42 +1,58 @@
 {
   "kind": "blueprint",
   "id": "miku_penthouse_jacuzzi_passion",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2218,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-22T02:52:01.228988200+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "miku_penthouse_jacuzzi_passion",
     "characterId": "izayoi_miku",
     "outfitId": "diva_astral_dress",
-    "title": "诱宵美九 · 高空按摩浴缸的紫晶水汽",
+    "title": "高空露台的紫晶水汽",
     "category": "私密温存",
-    "description": "豪华高层公寓的空中全景观景浴池内，温热水流打着旋泛起绵密的薰衣草精油泡沫。美九靠在浴池边的大理石枕台上，湿漉的银紫发丝贴在发烫微红的锁骨处。落地窗外是万家灯火的繁华都市，歌姬闭起双目轻哼着柔美的旋律，随后缓缓睁开含水的美眸，向你递出盛满温情的邀请。",
-    "recommendedSize": "832x1216",
-    "location": "rooftop penthouse infinity jacuzzi overlooking city skyline",
-    "action": "落地窗外是万家灯火的繁华都市，歌姬闭起双目轻哼着柔美的旋律，随后缓缓睁开含水的美眸",
+    "description": "俯瞰万家灯火的高空无边按摩池畔，紫金微光映照升腾白雾，她斜倚在温热池沿内侧，闭目倾听微风与远处都市低鸣。",
+    "recommendedSize": "1536x960",
+    "location": "俯瞰繁华都市夜景的顶层无边按摩浴池",
+    "action": "安静斜倚在玻璃围栏边的温热池沿上，轻偏头闭目聆听夜风与水面轻响",
     "timeOfDay": "night",
-    "lighting": "soft underwater purple LED pool lighting blending with panoramic night city views",
-    "camera": "medium shot, eye level",
-    "mood": "华丽空灵",
-    "promptProse": "In a panoramic high-rise bathroom overlooking the illuminated night skyline, Miku leans back against the marble edge of the steaming jacuzzi surrounded by swirling lavender bubbles. Water beads across her flushed cheeks as she opens her eyes with an inviting smile.",
+    "lighting": "水下淡紫与暖金灯带穿透朦胧水汽，与落地玻璃外繁华都市霓虹交相辉映",
+    "camera": "略低宽画幅斜角取景，凸显高空无边水域与流光天际线的通透纵深",
+    "mood": "梦幻、奢华、微醺而悠然的高空夜晚旋律感",
+    "promptProse": "She leans back serenely against the smooth marble rim of the infinity jacuzzi, eyes half-closed and head tilted away as she listens to the evening breeze above the city. Warm rippling water shimmers in the foreground beside a brushed brass deck tray holding two crystal flutes and a soft glowing wireless speaker. A neatly folded linen cloth lies dry along the stone corner next to a glass aroma diffuser and scattered droplets sparkling on dark polished tile. Panoramic glass railings open across the left and background to a glittering skyscraper skyline, while dark teak planter boxes with bamboo rise gently on the right terrace edge. Amethyst underwater lamps blend softly with warm amber rim lights as curls of steam drift upward, captured in a slightly elevated three-quarter wide shot with luminous depth of field.",
     "promptTokens": [
-      "jacuzzi",
-      "bathtub",
-      "bubbles",
-      "steam",
-      "soaking",
-      "wet hair",
-      "wet skin",
-      "seductive smile",
-      "blush",
-      "looking at viewer",
-      "city lights",
-      "night",
-      "medium shot"
+      "leaning against rim",
+      "looking away",
+      "off-camera gaze",
+      "infinity jacuzzi",
+      "warm water",
+      "rising steam",
+      "marble rim",
+      "polished dark tile",
+      "brass deck tray",
+      "crystal flutes",
+      "wireless speaker",
+      "folded linen cloth",
+      "aroma diffuser",
+      "water droplets",
+      "glass railing",
+      "city skyline",
+      "glittering skyscrapers",
+      "teak planter box",
+      "rooftop bamboo",
+      "violet underwater light",
+      "warm amber glow",
+      "drifting mist motion",
+      "luxury penthouse",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cinematic night",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Reclining nude against the marble rim of the penthouse jacuzzi beneath thick lavender bath foam, she looks toward the viewer with a warm seductive smile as night city lights glow beyond the glass.",
+    "animaCaption": "She leans back against the marble rim of a rooftop infinity jacuzzi, head tilted away sideways above the sparkling city lights. Warm rippling water frames a brass deck tray holding crystal flutes and a softly glowing wireless speaker. A folded linen cloth, a glass aroma diffuser, and glistening water droplets rest neatly along the dark stone edge. Clear glass railings reveal a glittering skyline across the left and back, while teak planters with bamboo line the right terrace. Violet underwater lights merge with golden city glow through drifting steam, framed in a slightly elevated wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -51,6 +67,41 @@
       "submerged",
       "foam"
     ],
-    "nsfwProse": "Unclothed beneath the dense bath foam and steaming water, her bare shoulders, wet collarbones, and upper cleavage catch the dim warm interior glow."
+    "nsfwProse": "Unclothed beneath the dense bath foam and steaming water, her bare shoulders, wet collarbones, and upper cleavage catch the dim warm interior glow.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a brass deck tray holding crystal flutes and a softly glowing speaker",
+        "bbox": [
+          0.6,
+          0.08,
+          0.88,
+          0.34
+        ]
+      },
+      {
+        "caption": "panoramic glass railings overlooking a glittering night skyscraper skyline",
+        "bbox": [
+          0.06,
+          0.06,
+          0.42,
+          0.72
+        ]
+      },
+      {
+        "caption": "dark teak planter boxes filled with bamboo on the right terrace",
+        "bbox": [
+          0.18,
+          0.74,
+          0.72,
+          0.96
+        ]
+      }
+    ]
   }
 }

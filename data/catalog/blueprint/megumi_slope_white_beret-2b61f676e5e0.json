@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "megumi_slope_white_beret",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1436,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "megumi_slope_white_beret",
-    "title": "加藤惠 · 坡道上的白色贝雷帽",
+    "title": "加藤惠 · 樱花坡道的午后微风",
     "category": "经典邂逅",
     "characterId": "katou_megumi",
     "outfitId": "white_beret_dress",
-    "description": "春日下午的樱花坡道，白色连衣裙与贝雷帽。惠单手压住被风吹起的帽檐，另一只手提纸袋，回头时只有很浅的笑。粉色樱花瓣在和煦的春风中漫天飞舞，阳光透过树隙洒在白裙裙摆上，开启了命中注定的邂逅。",
-    "location": "春日樱花坡道",
-    "action": "单手轻按白色贝雷帽回眸浅笑，白裙随风轻扬，手提纸袋",
+    "description": "春日午后的坡道樱花纷飞，她轻倚在矮矮的石砌护墙边，一手扶着脚边纸袋，微风拂起花瓣掠过眼帘，目光温和地望向斜下方铺满落樱的坡道。",
+    "location": "春日樱花盛开的安静社区坡道石墙边",
+    "action": "侧身轻倚在长满青苔的坡道矮石墙旁，一手轻搭石面稳住身形，另一手轻按身畔纸袋提手，目光偏望飞舞的落樱",
     "timeOfDay": "春日下午",
-    "lighting": "柔和金色的春日午后逆光与树影斑驳",
-    "camera": "medium shot, three-quarter rear view",
-    "mood": "命运邂逅、清新纯美",
+    "lighting": "柔和春日午后日光透过层层樱枝洒下斑驳碎影，花瓣在微光中晶莹轻舞",
+    "camera": "沿坡道略微低角度斜拍的广角，纵深延展的樱花隧道与电线杆极具日系感",
+    "mood": "轻盈、怀旧、如初见般宁静温柔",
     "sceneTags": [
       "slope",
       "spring",
@@ -28,25 +28,40 @@
       "slight_smile",
       "iconic"
     ],
-    "promptProse": "Megumi steadies her white beret and smiles back along the cherry-blossom slope, a paper bag in her other hand. Warm afternoon backlight passes through the trees, dappling her windblown white skirt beneath drifting petals.",
+    "promptProse": "She leans gently against the low mossy stone retaining wall along the cherry blossom slope, steadying one hand on a kraft paper shopping bag while looking away down the petal-dusted street. Overhead flowering branches arch gracefully above painted metal guardrails and a classic round traffic mirror. Drifted pink petals, scattered tiny twigs, and dappled leaf shadows carpet the weathered asphalt curb. To the left, quiet timber fences border small sunlit residential gardens; to the right, the steep paved slope winds downward toward distant tiled rooftops under a pale blue spring sky. Warm afternoon sunlight illuminates swirling pink petals in midair as soft shadows sway slowly in a low-angle three-quarter candid wide shot with dreamy depth of field.",
     "promptTokens": [
-      "standing",
-      "looking back",
-      "holding beret",
+      "leaning against stone wall",
       "holding paper bag",
-      "cherry blossoms",
-      "falling petals",
-      "hill",
-      "wind",
-      "slight smile",
-      "afternoon",
-      "backlit",
-      "dappled sunlight",
-      "medium shot",
-      "three-quarter view"
+      "looking away",
+      "cherry blossom slope",
+      "pink petals",
+      "mossy stone wall",
+      "flowering branches",
+      "metal guardrail",
+      "traffic mirror",
+      "kraft shopping bag",
+      "asphalt curb",
+      "dappled leaf shadows",
+      "wooden fences",
+      "residential gardens",
+      "tiled rooftops",
+      "pale blue sky",
+      "spring afternoon",
+      "warm sunlight",
+      "swirling petals",
+      "gentle breeze",
+      "nostalgic street",
+      "soft shadows",
+      "quiet neighborhood",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "airy mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -55,6 +70,41 @@
       "iconic",
       "romance"
     ],
-    "animaCaption": "Pausing along the cherry-blossom slope, Megumi steadies her white beret against the spring breeze with one hand while holding a paper bag in the other and turning back with a faint smile. Warm afternoon backlight dapples her white dress through drifting petals."
+    "animaCaption": "She leans against the mossy stone wall along the blossom slope, holding a kraft paper bag while looking away down the street. Flowering branches arch over metal guardrails and a convex road mirror. Drifted pink petals and dappled leaf shadows carpet the asphalt curb. Wooden fences border quiet gardens on the left, while the sloped road descends toward distant rooftops on the right. Warm spring sunlight lights swirling petals in a low-angle three-quarter candid wide shot with depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.36,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "kraft paper shopping bag resting on stone ledge",
+        "bbox": [
+          0.62,
+          0.14,
+          0.88,
+          0.32
+        ]
+      },
+      {
+        "caption": "arching cherry blossom branches heavy with pink petals",
+        "bbox": [
+          0.04,
+          0.04,
+          0.34,
+          0.64
+        ]
+      },
+      {
+        "caption": "convex traffic mirror beside sunlit metal guardrail",
+        "bbox": [
+          0.24,
+          0.72,
+          0.56,
+          0.92
+        ]
+      }
+    ]
   }
 }

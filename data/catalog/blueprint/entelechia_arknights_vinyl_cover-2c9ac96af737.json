@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "entelechia_arknights_vinyl_cover",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3021,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "entelechia_arknights_vinyl_cover",
     "characterId": "entelechia_arknights",
     "outfitId": "vinyl_lacquer",
     "title": "隐德来希 · 唱片封面",
     "category": "泰拉日常",
-    "description": "她抽出一张封面特别的唱片，先看画，再看背面的曲目，最后把它带到柜台。",
-    "location": "唱片店",
-    "action": "从架中抽出唱片",
+    "description": "傍晚暖灯初亮的唱片店安静怀旧，她坐在木质转椅边缘轻轻抽出一张黑胶唱片封套，低头安静端详复古插画。",
+    "location": "傍晚暖光萦绕的复古黑胶唱片店",
+    "action": "轻坐于矮木凳上俯身靠近唱片架，指尖抽出一张黑胶封套低头端详",
     "timeOfDay": "傍晚",
-    "lighting": "店灯暖光",
-    "camera": "中景，唱片封面清晰",
-    "mood": "欣赏",
+    "lighting": "琥珀色吊灯照亮成排复古封套与木架纹理，窗外渐暗暮色衬托室内温柔暖意",
+    "camera": "略高的侧面四分之三广角构图，突出唱片货架纵深与温馨光影",
+    "mood": "复古、静谧、傍晚悠闲",
     "sceneTags": [
       "standing",
       "holding record sleeve",
@@ -25,27 +25,79 @@
       "warm light",
       "medium shot"
     ],
-    "promptProse": "Browsing the classical section of a dimly lit, atmospheric record store, Entelechia holds up a rare orchestral vinyl sleeve, running her fingertips over the embossed typography on the vintage cover. Warm brass pendant lamps illuminate wooden record crates, acoustic foam panels on the walls, and antique brass horns, capturing a deep, scholarly reverence for musical craft.",
-    "animaCaption": "Browsing wooden crates in a dimly lit record store, she lifts an orchestral vinyl sleeve and grazes its embossed typography with her fingertips. Warm brass pendant lamps glow softly over stacked records and acoustic walls.",
+    "promptProse": "She sits casually on a low wooden stool beside packed walnut vinyl bins inside a cozy record shop, sliding a textured square album cover halfway out while looking down attentively at its vintage artwork. A classic wooden turntable, warm amber pendant lamps, and neatly tabbed genre dividers occupy the foreground and midground. Quiet shop details include a pair of coiled studio headphones, hand-lettered recommendation cards, and a small tin box holding spare needles. Towering shelves lined with colorful record spines fill the left wall, a twilight-lit glass storefront faces the right, and warm glowing listening booths recede softly in the background. Golden evening bulb glow contrasts gently with cool twilight shadows through front glass, framed in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She sits casually on a low wooden stool beside packed walnut vinyl bins, looking down attentively while sliding out a textured vintage album cover. A classic wooden turntable, warm amber pendant lamps, and neatly tabbed dividers anchor the midground. Small shop details include coiled studio headphones, hand-lettered recommendation cards, and a small needle tin. Towering colorful record shelves line the left wall, twilight-lit storefront glass faces right, and warm glowing listening booths recede behind. Warm bulb light contrasts gently with cool twilight shadows across wood grain, in a candid wide shot.",
     "promptTokens": [
-      "standing",
-      "atmospheric record store",
-      "holding orchestral vinyl sleeve",
-      "embossed vintage cover",
-      "wooden record crates",
-      "brass pendant lamps",
-      "antique brass horns",
-      "warm rich lighting",
-      "record shop",
-      "medium shot"
+      "sitting on stool",
+      "holding record cover",
+      "looking down",
+      "vinyl record shop",
+      "album cover",
+      "walnut record bins",
+      "turntable",
+      "pendant lamp",
+      "divider tabs",
+      "headphones",
+      "hand-lettered card",
+      "needle tin",
+      "record spines",
+      "glass storefront",
+      "listening booth",
+      "warm amber light",
+      "twilight shadows",
+      "wood grain",
+      "nostalgic mood",
+      "cozy evening",
+      "indie shop",
+      "vintage aesthetic",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "walnut wooden record bin packed neatly with colorful vinyl covers",
+        "bbox": [
+          0.46,
+          0.62,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "classic wooden turntable with coiled black headphones resting beside it",
+        "bbox": [
+          0.56,
+          0.06,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "warm glowing amber pendant lamps hanging above narrow shop aisle",
+        "bbox": [
+          0.04,
+          0.14,
+          0.26,
+          0.66
+        ]
+      }
+    ]
   }
 }

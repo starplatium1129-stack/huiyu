@@ -1,48 +1,98 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_intimate_balcony_stargaze",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2003,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "characterId": "inaba_meguru",
     "outfitId": "night_camisole",
     "id": "inaba_meguru_intimate_balcony_stargaze",
-    "title": "因幡巡 · 夏夜凉风中的指尖相扣",
+    "title": "因幡巡 · 夏夜阳台仰望星空",
     "category": "私密温存",
-    "description": "深夜安静的公寓阳台上，凉爽的夜风吹散了白日的暑气。巡身着轻柔的居家吊带衫，赤足站在木栏杆旁仰望繁星。当少年的手掌轻轻覆上她搭在栏杆边的指尖时，她没有抽离，而是微红着脸翻过手心，坚定地十指相扣。",
-    "recommendedSize": "832x1216",
-    "location": "open night apartment balcony",
-    "action": "当少年的手掌轻轻覆上她搭在栏杆边的指尖时，她没有抽离，而是微红着脸翻过手心，坚定地十指相扣",
+    "description": "宁静夏夜的公寓阳台上，她伏靠于金属护栏上偏头仰望星月交辉的夜空，感受轻柔夜风拂面。",
+    "recommendedSize": "1536x960",
+    "location": "俯瞰安静街区屋顶的夏夜公寓阳台",
+    "action": "坐于折叠椅边缘伏靠阳台铁栏，偏头望向清朗星空与屋顶轮廓",
     "timeOfDay": "night",
-    "lighting": "cool silver moonlight and ambient city glow",
-    "camera": "medium_shot",
-    "mood": "温存与宁静",
-    "promptProse": "Standing barefoot on the quiet balcony under the stars, Meguru interlocks fingers with the viewer beside the railing; only the viewer's hand is visible. Moonlight softly illuminates her face and orange side ponytail.",
+    "lighting": "清冷银蓝月色洒在栏杆与屋顶，室内纱门后漏出柔和暖橘灯光",
+    "camera": "微低三分之二宽广侧角抓拍，夜空星光与城市轮廓层次丰富",
+    "mood": "松弛、微醺、夏夜独处的浪漫静谧",
+    "promptProse": "Seated on a low folding chair on a quiet apartment balcony, she rests her forearms along the cool metal rail and looks upward to the side at the starry summer sky. A small balcony table holding iced barley tea and a ceramic mosquito-coil dish sits beside her in the foreground. A watering can, potted mint herbs, and clipped leaves clutter the concrete edge near her feet. A warm amber sliding glass door sits ajar to the left, while dark rooftops and distant radio blinkers stretch under moonlight on the right. Silver moonlight bathes the rail against cozy indoor warmth as thin coil smoke drifts upward, captured in a slightly low-angle three-quarter candid wide shot.",
     "promptTokens": [
       "1girl",
       "solo",
-      "standing",
-      "barefoot",
-      "balcony",
-      "railing",
-      "holding hands",
-      "interlocked fingers",
-      "pov",
+      "leaning against rail",
+      "sitting",
+      "looking out",
+      "side view",
+      "apartment balcony",
+      "metal railing",
+      "folding chair",
       "starry sky",
-      "night",
       "moonlight",
-      "soft lighting",
-      "looking at viewer",
-      "gentle smile",
-      "blushing",
-      "medium shot"
+      "iced barley tea",
+      "condensation",
+      "mosquito coil",
+      "rising smoke",
+      "watering can",
+      "potted mint",
+      "concrete floor",
+      "sliding glass door",
+      "rooftops",
+      "tower blinker",
+      "summer night",
+      "quiet neighborhood",
+      "cool silver moonlight",
+      "warm amber interior",
+      "night breeze",
+      "slightly low angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Standing beside the railing, Meguru interlocks fingers with the viewer's hand as it enters the frame.",
+    "animaCaption": "She rests her forearms on a cool balcony railing from a low folding chair, looking upward to the side at the starry summer sky. A small table holds iced barley tea and a mosquito-coil dish nearby. A watering can, potted herbs, and stray leaves sit near her feet on the concrete. A warm glowing sliding door sits open to the left, while dark rooftops stretch under moonlight on the right. Cool silver moonlight meets warm indoor glow as thin smoke rises in a slightly low wide candid shot.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "small balcony table with iced tea and coil dish",
+        "bbox": [
+          0.6,
+          0.08,
+          0.9,
+          0.28
+        ]
+      },
+      {
+        "caption": "warmly lit open sliding glass balcony door",
+        "bbox": [
+          0.08,
+          0.02,
+          0.6,
+          0.22
+        ]
+      },
+      {
+        "caption": "dark sleeping neighborhood rooftops under starry sky",
+        "bbox": [
+          0.18,
+          0.66,
+          0.68,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_sfw_b5_07",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1537,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "takarada_rikka_sfw_b5_07",
     "title": "宝多六花 · 夏祭的捞水球",
     "category": "日常生活",
     "characterId": "takarada_rikka",
     "outfitId": "sfw_festival",
-    "description": "浴衣祭典，她蹲在捞水球摊位前挽着袖子专注瞄准，额前碎发被夜风吹乱；捞起来之后高高举起给同伴看，笑容比平时明亮半个档位。",
-    "location": "夏祭捞水球摊",
-    "action": "收起浴衣袖子蹲在水池边，钩起条纹水球后举起展示。",
+    "description": "夏夜祭典灯光温暖明亮，水球池面泛着五彩斑斓的波光倒影。她蹲在木质水池沿边，低头欣喜端详刚刚钩起的条纹水球，指尖还沾着晶莹水珠。",
+    "location": "lively summer festival water-balloon fishing stall at night",
+    "action": "蹲在夏祭捞水球池边，低头欣喜端详刚刚钩起的条纹水球",
     "timeOfDay": "夜晚",
-    "lighting": "warm festival lantern light reflected in the water-balloon basin",
-    "camera": "cowboy shot",
-    "mood": "自然日常、细腻表情",
+    "lighting": "warm glowing string bulbs reflected in rippling water against deep indigo night sky",
+    "camera": "low-angle diagonal wide shot over the water tub, candid framing, bokeh lights",
+    "mood": "playful, nostalgic, warm",
     "sceneTags": [
       "crouching",
       "water_balloon",
@@ -30,26 +30,40 @@
       "night",
       "three-quarter_view"
     ],
-    "promptProse": "Crouching beside the basin, she holds up the caught striped balloon toward her offscreen companion, lantern reflections wavering on the water below.",
+    "promptProse": "She crouches lightly beside a low blue plastic tub brimming with floating water balloons, smiling downward with delighted curiosity as she inspects a freshly hooked striped balloon dangling from a thin paper loop. A small metal pail of spare rubber bands, several soggy paper hooks, and a coiled garden hose rest along the damp wooden stall border beside her. Authentic festival clutter includes dark wet splashes on the ground mat, scattered crumpled prize tickets, a plastic cup of shaved ice melting nearby, and tiny water ripples mirroring warm bulbs. Brightly lit canvas stall curtains and hanging string lights anchor the left frame, while blurred crowds and glowing red festival lanterns recede softly into the right night background. Warm tungsten stall lighting contrasts with cool indigo dusk as ripples shimmer across a low-angle diagonal candid wide shot.",
     "promptTokens": [
-      "crouching",
-      "holding water balloon",
-      "water balloon",
-      "bright smile",
-      "looking at viewer",
-      "summer festival",
-      "water basin",
-      "paper lantern",
-      "outdoors",
-      "night",
-      "lantern light",
-      "warm lighting",
-      "water reflection",
-      "cowboy shot",
-      "high angle"
+      "crouching by tub",
+      "holding striped balloon",
+      "looking down",
+      "delighted smile",
+      "off-camera gaze",
+      "summer festival stall",
+      "water balloon tub",
+      "floating balloons",
+      "thin paper hook",
+      "metal pail",
+      "rubber bands",
+      "coiled hose",
+      "water splashes",
+      "damp ground mat",
+      "melting shaved ice",
+      "ticket stubs",
+      "string light bulbs",
+      "canvas stall curtain",
+      "glowing red lanterns",
+      "rippling water reflections",
+      "warm tungsten light",
+      "cool indigo night",
+      "festive bokeh",
+      "low-angle perspective",
+      "diagonal wide shot",
+      "candid framing",
+      "shallow depth of field",
+      "photo background",
+      "nostalgic summer mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,6 +71,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Crouching beside the festival stall basin, she holds up her newly caught striped water balloon toward you with an unusually bright smile. Warm paper lantern light shimmers across the rippling water."
+    "animaCaption": "She crouches beside a water-filled festival tub overflowing with bright balloons, smiling happily down at a striped balloon hooked on a delicate paper string. A metal pail of rubber bands, damp paper hooks, and a coiled hose rest near the border. Water splashes, crumpled tickets, and a melting shaved-ice cup add authentic festival clutter. Lit stall curtains and bare string bulbs frame the left, while blurred lanterns glow softly in the right night background. Warm amber reflections sparkle across rippling water in a low-angle diagonal candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "water-filled plastic tub brimming with striped balloons",
+        "bbox": [
+          0.58,
+          0.03,
+          0.96,
+          0.36
+        ]
+      },
+      {
+        "caption": "warm string bulbs and festival stall curtain on left",
+        "bbox": [
+          0.02,
+          0,
+          0.54,
+          0.28
+        ]
+      },
+      {
+        "caption": "glowing red festival lanterns and blurred night alley",
+        "bbox": [
+          0.08,
+          0.66,
+          0.58,
+          0.99
+        ]
+      }
+    ]
   }
 }

@@ -1,38 +1,54 @@
 {
   "kind": "blueprint",
   "id": "byakuya_rooftop_moon_transform",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 832,
   "createdAt": null,
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "变身光效环绕，星尘升起",
+    "action": "单膝轻跪于月夜屋顶边缘，手执发光魔杖仰望升起的星尘光环",
     "adult": false,
-    "camera": "wide_shot",
+    "camera": "low-angle wide shot looking gently upward, cinematic depth of field",
     "category": "奇幻",
     "characterId": "mimori_byakuya",
-    "description": "高楼林立的城市天台之巅，清冷的满月洒在白夜的身上，璀璨的星尘光环如银河般从她脚下升腾而起，将她单薄的身躯包裹进神圣的变身光芒之中。她回眸望向你，目光纯粹而神圣——「恶之参谋先生……无论你的身份是什么，今晚的月光，都只属于我们两个人。」",
+    "description": "月华如水的城市屋顶边缘，她单膝轻跪于泛着微光的地面，手执发光魔杖仰望半空中缓缓升起的星尘光环。",
     "id": "byakuya_rooftop_moon_transform",
-    "lighting": "magic_glow",
+    "lighting": "cool silver moonlight, radiant pastel-gold stardust ring glow, crisp night city bokeh",
     "location": "城市屋顶",
-    "mood": "神秘幽邃",
+    "mood": "enchanted, ethereal, soaring magical wonder",
     "negativeTokens": [],
     "outfitId": "magical_girl_dress",
-    "promptProse": "She turns toward the viewer as rings of stardust rise around her feet. The wand and dress glow against the moonlit skyline.",
+    "promptProse": "She kneels lightly on one knee along the moonlit rooftop floor, holding an ornate glowing wand diagonally aloft while tilting her head sideways and upward toward a rising ring of shimmering stardust. Luminous crystalline feathers, pale floating runes, and the warm brass tip of her staff cast flickering light across the smooth concrete surface. Small rooftop details include a weathered metal access hatch, an uncoiled utility hose, and scattered windblown blossoms caught near the parapet curb. A radiant full moon illuminates drifting clouds on the left while gleaming city apartment towers twinkle across the lower right skyline. Cool silver moonlight contrasts sharply with sparkling gold arcane glow as glowing petals spiral upward, framed from a dramatic low-angle wide shot.",
     "promptTokens": [
-      "rooftop",
-      "fairy wings",
-      "star wand",
-      "magic circle",
-      "full moon",
+      "magical fantasy rooftop",
+      "full moon night",
+      "kneeling on one knee",
+      "holding glowing wand",
+      "looking up sideways",
+      "stardust halo",
+      "luminous wings glow",
+      "ornate brass wand",
+      "crystalline star motes",
+      "floating glowing runes",
+      "translucent feathers",
+      "windblown petals",
+      "concrete rooftop floor",
+      "metal parapet curb",
+      "weathered access hatch",
+      "angled roof vent",
+      "distant city lights",
+      "twinkling apartment towers",
+      "thin moonlit clouds",
+      "spiraling sparkles",
+      "cool silver moonlight",
+      "warm golden magic glow",
+      "night city bokeh",
+      "low-angle shot",
       "wide shot",
-      "looking at viewer",
-      "sparkles",
-      "glowing wand",
-      "moonlight",
-      "cityscape"
+      "cinematic depth of field",
+      "enchanted wonder mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "rooftop",
       "full_moon",
@@ -45,7 +61,42 @@
       "city_lights"
     ],
     "timeOfDay": "night",
-    "title": "深森白夜 · 月夜屋顶变身",
-    "animaCaption": "Rings of stardust rise around her feet above the city skyline."
+    "title": "深森白夜 · 月夜屋顶星尘时刻",
+    "animaCaption": "She kneels on one knee on a quiet moonlit rooftop, raising a glowing ornate wand as she gazes upward sideways at a swirling stardust halo. Glowing translucent feathers, delicate floating rings, and crystalline star motes circle around the polished staff. A metal roof hatch, an angled vent housing, and scattered windblown petals rest near the low parapet. A bright full moon hangs through thin clouds on the left while distant city lights glitter along the right horizon. Silvery moonlight meets warm golden magic as luminous particles ascend gracefully, captured in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing full moon shining through thin night clouds",
+        "bbox": [
+          0.04,
+          0.04,
+          0.36,
+          0.28
+        ]
+      },
+      {
+        "caption": "twinkling night city towers beyond low rooftop parapet",
+        "bbox": [
+          0.46,
+          0.72,
+          0.92,
+          0.98
+        ]
+      },
+      {
+        "caption": "weathered metal roof hatch with scattered glowing petals",
+        "bbox": [
+          0.7,
+          0.04,
+          0.94,
+          0.28
+        ]
+      }
+    ]
   }
 }

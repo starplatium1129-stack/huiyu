@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_frost_prism_poster",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19166,
-  "createdAt": "2026-12-20T06:40:00.000000000+00:00",
-  "updatedAt": "2026-12-20T06:40:00.000000000+00:00",
+  "createdAt": "2026-12-20T06:40:00+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "hiyuki_wuwa_frost_prism_poster",
     "characterId": "hiyuki_wuwa",
     "title": "绯雪 · 冰绯泼彩与掌心微光概念海报",
     "category": "艺术海报",
-    "action": "在冰蓝、绯樱与鎏金抽象笔刷交织的梦幻画境中双手捧起发光冰晶樱花贴近胸口，振袖衣缘化作雪彩微雾",
+    "action": "静坐于冰蓝与绯樱抽象笔触交织的梦幻画境中，双手捧起发光冰晶樱花垂眸凝视",
     "location": "冰青、绯粉与暖金水彩笔触铺展的东方梦幻概念空间",
     "timeOfDay": "不限",
-    "lighting": "掌心冰晶柔光与通透水彩逆光",
-    "camera": "medium shot, painterly concept poster, blurry foreground frost petals and paint flecks",
-    "mood": "清雅空灵、如冬樱初绽般的梦幻画集意境",
+    "lighting": "cool crystalline ice-blue luminescence harmonizing with warm golden pigment glow",
+    "camera": "vertical art-poster composition, slightly elevated three-quarter framing, painterly depth",
+    "mood": "crystalline, poetic, luminous",
     "adult": false,
     "sampleRating": "All",
     "kreaStyleHint": "dreamy_pastel",
     "animaStyleHint": "dreamy_pastel",
-    "description": "融合水彩速写笔触与轻盈泼彩的东方幻想概念海报。背景抛开实体神社，由冰蓝、樱粉与淡金抽象笔刷和柔和色块构筑出空灵画境；绯雪身着绯白绘羽振袖，广袖边缘在霜雾与彩点中微微溶散，双手把一朵晶莹发光的冰樱捧在胸前，安宁望向镜头。",
+    "description": "冰青、绯粉与暖金水彩笔触铺展出东方梦幻概念空间。她静坐在冰蓝与绯樱交织的画境中，双手捧起发光的冰晶樱花，安静垂眸凝视。",
     "outfitId": "crimson_sakura_furisode",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "coverageTags": [
       "formal"
     ],
@@ -34,19 +34,32 @@
       "glowing_object"
     ],
     "promptTokens": [
-      "sketchy painterly style",
-      "soft paint splatter",
-      "blurry foreground",
-      "abstract icy blue pink and gold brush strokes",
-      "soft pastel shapes",
-      "dreamy whimsical atmosphere",
-      "dissolving furisode sleeve edges into frost mist",
-      "hands up",
-      "holding glowing translucent ice crystal blossom close to chest",
-      "both hands",
-      "gentle serene gaze",
-      "looking at viewer",
-      "medium shot"
+      "sitting quietly",
+      "cupped palms",
+      "looking down",
+      "off-camera gaze",
+      "frosted crystal blossom",
+      "ice-blue luminescence",
+      "glacial cyan wash",
+      "crimson ink strokes",
+      "sakura pink watercolor",
+      "golden pigment trail",
+      "floating ice shards",
+      "scarlet petals",
+      "watercolor bloom rings",
+      "brushstroke texture",
+      "mulberry paper grain",
+      "luminous mist",
+      "drifting light motes",
+      "warm blush shadows",
+      "oriental fantasy",
+      "abstract art space",
+      "crystalline glow",
+      "art poster",
+      "vertical composition",
+      "slightly elevated angle",
+      "three-quarter view",
+      "painterly depth"
     ],
     "negativeTokens": [
       "modern city",
@@ -54,10 +67,45 @@
       "dark horror",
       "harsh neon"
     ],
-    "promptProse": "An ethereal painterly anime concept poster painted with expressive abstract strokes of glacier cyan, sakura pink, and soft gold alongside dreamy pastel shapes. Wearing her crimson-and-white sakura furisode whose wide sleeve edges dissolve softly into shimmering frost-tinted pigment mist, Hiyuki cradles a small glowing translucent ice blossom close to her chest with both hands, her calm crimson eyes meeting the viewer through blurred foreground petals and delicate flecks of paint.",
-    "animaCaption": "In an ethereal painterly concept poster with abstract icy-blue, sakura-pink, and gold background brush strokes and soft pastel shapes, Hiyuki holds a small glowing translucent ice blossom close to her chest with both hands as her furisode sleeves soften into frost mist behind a blurry foreground.",
+    "promptProse": "Sitting serenely amidst layered strokes of glacial cyan and warm crimson ink, she cups a luminous frosted crystal cherry blossom in both palms and gazes calmly downward. Floating translucent ice shards, swirling scarlet blossom petals, and delicate golden dust trails drift gracefully across the foreground space. Fine watercolor bloom rings, faint brush-hair streaks, and crisp textured mulberry paper flecks appear along the lower borders. Cool ice-blue pigment washes climb smoothly up the left side, soft sakura-pink and gold brushstrokes curve along the right margin, and an ethereal misty glow fades upward into the background. Crystalline cyan light radiates gently against warm blush watercolor shadows as glistening motes rise slowly, framed in a vertical slightly elevated three-quarter art-poster composition.",
+    "animaCaption": "She sits quietly inside layered glacial cyan and crimson watercolor washes, cradling a glowing frosted cherry blossom in her cupped hands with lowered gaze. Translucent floating ice shards, scarlet petals, and fine gold dust wisps drift delicately through the foreground. Watercolor bleed rings, raw brush textures, and matte paper grain show clearly across the lower edge. Ice-blue strokes rise up the left side, blush-pink and gold washes sweep along the right, and luminous mist softens the upper background. Cool crystalline luminescence balances warm golden blush shadows as tiny motes float upward in a vertical three-quarter poster shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.22,
+      0.84,
+      0.78
+    ],
+    "mossObjects": [
+      {
+        "caption": "glacial cyan ice-blue watercolor strokes and shards on left",
+        "bbox": [
+          0.14,
+          0.03,
+          0.68,
+          0.22
+        ]
+      },
+      {
+        "caption": "crimson and warm gold sakura petals drifting down right side",
+        "bbox": [
+          0.18,
+          0.76,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "watercolor bloom rings and textured paper edge along bottom",
+        "bbox": [
+          0.85,
+          0.06,
+          0.97,
+          0.94
+        ]
+      }
+    ]
   }
 }

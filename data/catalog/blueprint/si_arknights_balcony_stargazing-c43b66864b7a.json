@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_balcony_stargazing",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1765,
   "createdAt": "2026-10-25T10:00:00+00:00",
-  "updatedAt": "2026-11-26T17:17:07.929422400+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "si_arknights_balcony_stargazing",
     "characterId": "si_arknights",
-    "title": "祀 · 夜风天台分享同一副耳机",
+    "title": "祀 · 夜风天台的星空音乐",
     "category": "相伴日常",
-    "action": "并肩坐在长椅伸手递出单边耳机",
+    "action": "坐在微风拂过的天台长椅上轻理白色耳机线，仰望双月星空微笑",
     "location": "基地露天天台",
     "timeOfDay": "夜晚",
-    "lighting": "清冷双月月光与天台暖调地灯",
-    "camera": "cowboy shot",
-    "mood": "浪漫静谧",
-    "description": "夜幕下的基地天台微风拂面，远处塔卫二的双月升起。祀穿着墨竹配色的解构机能短外套并肩坐在长椅上，把其中一只白色耳机轻轻塞入你的耳中，青绿的发丝随夜风轻扬，侧脸透着难得的安宁柔情——「塔卫二的夜风很凉，但这首歌很暖和。」",
+    "lighting": "双月清辉与远方基地微弱冷蓝指示灯洒在天台栏杆上，氛围澄澈空灵",
+    "camera": "low-angle three-quarter wide shot capturing vast dual-moon night sky",
+    "mood": "宁静、澄澈、带有微微科幻浪漫感",
+    "description": "夜晚微风轻拂露天天台，她坐在长椅上轻轻梳理缠绕的白色耳机线，抬头仰望双月高悬的深邃星空露出宁静微笑。",
     "outfitId": "sfw_oversized_hoodie",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -32,23 +32,75 @@
       "gentle"
     ],
     "promptTokens": [
-      "cowboy shot",
-      "sitting on bench",
-      "rooftop",
-      "sharing earphones",
-      "holding earphone",
-      "night sky",
-      "moons",
-      "wind",
-      "hair fluttering",
-      "soft smile",
-      "looking at viewer",
-      "cool moonlight"
+      "sitting",
+      "metal bench",
+      "looking up",
+      "looking sideways",
+      "gentle smile",
+      "white earphones",
+      "untangling cord",
+      "music player",
+      "travel cup",
+      "soft blanket",
+      "dew droplets",
+      "steel railing",
+      "blue beacon light",
+      "dry leaf",
+      "tiny pebbles",
+      "near her feet",
+      "rooftop terrace",
+      "dual moons",
+      "starry sky",
+      "indigo atmosphere",
+      "silver moonlight",
+      "cool shadows",
+      "night breeze",
+      "sci-fi romance",
+      "low-angle view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "distant horizon"
     ],
     "negativeTokens": [],
-    "promptProse": "Sitting on the breezy rooftop bench under the twin moons, Si holds out one white earbud toward the viewer, her green hair lifted by the night wind as she smiles softly.",
-    "animaCaption": "She offers one earphone toward the viewer while seated on the bench under the starry night sky.",
+    "promptProse": "She sits comfortably on a slatted metal rooftop bench, tilting her head upward and to the side with a soft smile as her fingers untangle a white wired earphone cord. Beside her on the cool slats rest a compact silver music player glowing faintly, a lidded ceramic travel cup, and a folded soft blanket. Rooftop details include faint dew beads along the steel railing, a stray dry leaf resting by the bench leg, and tiny pebbles scattered near her feet. Brushed steel railings and a glowing blue beacon light frame the left foreground, while a vast indigo sky cradling two luminous moons rises brightly over the right horizon. Silver dual-moon light carves crisp cool shadows as evening wind drifts across the terrace, shot from a low-angle three-quarter wide angle.",
+    "animaCaption": "She sits on a metal rooftop bench, gazing up and sideways with a gentle smile while untangling white earphone cords. A glowing silver music player, lidded travel cup, and folded soft blanket rest beside her. Dew on the railing, a dry leaf, and tiny pebbles near her feet add grounded detail. Steel railings and a blue beacon frame the left while two luminous moons shine across the right sky. Cool moonlight traces sharp shadows in a low-angle three-quarter wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "a brushed steel railing with a softly glowing blue beacon light",
+        "bbox": [
+          0.28,
+          0.02,
+          0.78,
+          0.24
+        ]
+      },
+      {
+        "caption": "a compact silver music player and folded soft blanket on the bench",
+        "bbox": [
+          0.58,
+          0.64,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "two luminous moons shining brightly inside a deep starry night sky",
+        "bbox": [
+          0.02,
+          0.58,
+          0.42,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "suou_yuki_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3353,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-20T09:56:49.046962+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "suou_yuki_lingerie_whisper",
     "characterId": "suou_yuki",
-    "title": "周防有希 · 宅邸暗房里的宅女小恶魔",
+    "title": "和风暗房 · 榻榻米凉席旁的深夜独阅",
     "category": "私密内衣",
-    "action": "趴在铺着凉席的地板上，手里拿着最新一期的百合轻小说，嘴角挂着看透一切的恶魔浅笑，短发下的一对红瞳透着绝对控场的狡黠聪颖。",
-    "location": "周防家名门和风书房角落，屏风后藏着满满一箱偷偷买来的二次元周边",
+    "action": "俯卧在铺着凉席的榻榻米上，低头翻看手中的轻小说书页",
+    "location": "名门和风书房角落，屏风后藏有纸箱与暖黄阅读灯",
     "timeOfDay": "深宵躲开政近的阿宅鉴赏时刻",
-    "lighting": "手机屏幕的冷光照亮了小说插画与少女通透的粉润唇瓣，室内柔和月光铺洒在背后",
-    "camera": "three-quarter view, full body",
-    "mood": "名门大小姐外表下的小恶魔宅妹反差，智商碾压与极致妹系挑逗",
+    "lighting": "低矮和纸地灯投出温暖橘光，四周融入深沉木影",
+    "camera": "微高机位斜侧广角构图，生活化日常景深",
+    "mood": "狡黠惬意、充满深夜偷偷放松趣味的私密氛围",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "周防家名门和风书房角落，屏风后藏着满满一箱偷偷买来的二次元周边。趴在铺着凉席的地板上，手里拿着最新一期的百合轻小说，嘴角挂着看透一切的恶魔浅笑，短发下的一对红瞳透着绝对控场的狡黠聪颖。 她微微抬眸轻语——“哎呀……哥哥不在的时候，你居然敢一个人溜进有希的秘密基地？那么……做好被我捉弄到底的觉悟了吗？”",
+    "description": "深夜静谧的和风书房角落，她俯卧在铺着凉席的地板上，双手轻翻最新一期轻小说，屏风后隐约露出装满小众周边的纸箱与暖黄地灯。",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,24 +40,40 @@
       "full_body"
     ],
     "promptTokens": [
-      "lying",
-      "on stomach",
-      "feet up",
-      "holding book",
-      "smirk",
-      "looking at viewer",
-      "tatami",
+      "lying on stomach",
+      "propped on elbows",
+      "looking down",
+      "off-camera gaze",
+      "reading novel",
+      "woven rush mat",
+      "tatami floor",
+      "japanese study",
+      "washi floor lamp",
+      "iced green tea",
+      "cork coaster",
+      "cardboard box",
+      "wrapped magazines",
+      "bookmarks",
+      "snack wrapper",
+      "ceramic tray",
+      "hair clips",
       "folding screen",
-      "study",
-      "books",
-      "moonlight",
-      "night",
+      "wooden bookshelves",
+      "cedar sliding doors",
+      "hanging scroll",
+      "warm orange light",
+      "deep wood shadows",
+      "cozy nook",
+      "late night",
+      "slightly elevated angle",
       "three-quarter view",
-      "full body"
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Seen from a three-quarter full-body angle in the tatami corner of her study behind a folding screen hiding her secret collection of books and hobby goods, Yuki lies on her stomach with her bare feet kicked up behind her. Holding an open light novel, she glances toward the viewer with a sharp, teasing smile in the cool moonlight.",
-    "animaCaption": "Lying on her stomach on the tatami mat behind a folding screen with her bare feet kicked up behind her and a light novel in hand, she turns toward the viewer with a mischievous smirk in cool moonlight.",
+    "promptProse": "She lies comfortably on her stomach across a woven rush mat on a quiet study tatami floor at night, resting her chin on her palm while reading a paperback novel. Nearby on the low mat sit a small square washi floor lamp, a glass bottle of iced green tea on a cork coaster, and a half-open cardboard box peeking out with colorful wrapped magazines. A pair of bookmarks lie fanned across the floor grain, a crumpled snack wrapper sits forgotten beside a small trash bin, and a ceramic tray holds two tiny hair clips. Left, a folding screen hides wooden bookshelves; right, closed cedar doors sit below a hanging scroll. Warm orange paper-lamp pools contrast nicely against cool deep wood shadows as subtle dust drifts low in a slightly elevated candid wide shot with depth of field.",
+    "animaCaption": "She lies on her stomach on a woven rush mat in a quiet Japanese study at night, looking down at an open paperback novel. A small washi floor lamp, a bottle of iced green tea, and a cardboard box holding wrapped magazines sit nearby. Paper bookmarks fan beside her hand, a snack wrapper rests near the bin, and hair clips lie on a small tray. A painted folding screen borders wooden bookshelves on the left, while shut cedar doors sit beneath a scroll on the right. Warm lamp pools contrast with deep wood shadows in a slightly elevated candid wide shot.",
     "nsfwTokens": [
       "black slip",
       "black lace",
@@ -67,6 +83,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a smoky-charcoal sheer lace slip dress with tiny black velvet ribbon bows at the empire bustline and a semi-sheer layered hem revealing her bare shoulders and legs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.87,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing square washi floor lamp illuminating the low woven tatami edge",
+        "bbox": [
+          0.46,
+          0.05,
+          0.84,
+          0.24
+        ]
+      },
+      {
+        "caption": "half-open cardboard box filled with wrapped magazines peeking behind a screen",
+        "bbox": [
+          0.44,
+          0.74,
+          0.84,
+          0.95
+        ]
+      },
+      {
+        "caption": "painted paper folding screen resting softly lit in the left study corner",
+        "bbox": [
+          0.06,
+          0.04,
+          0.44,
+          0.25
+        ]
+      }
+    ]
   }
 }

@@ -1,44 +1,57 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_test_plugsuit_launch",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1027,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "双手微护胸口满脸通红，倔强瞪视镜头",
-    "camera": "slightly low angle, three-quarter view, medium shot",
+    "action": "坐在准备室金属长凳上，侧头盯着电子墙屏上的准备数据",
+    "camera": "略高角度四分之三宽幅构图，强调几何线条与空间整洁度",
     "category": "科幻机甲",
     "characterId": "asuka_langley",
     "coverageTags": [
       "iconic"
     ],
-    "description": "松代基地高精度的无尘整备室内，荧光检测仪在四壁投下科技蓝光。明日香换上了半透明材质的橙白测试用战斗服，双手羞涩地交叉护在胸前，脸颊飞起大片羞红，却依然倔强地昂着头——「这、这种羞死人的透明衣服到底是谁设计的啊！可恶……为了启动三号机，我才不会轻易认输呢！」",
+    "description": "白昼明亮的试验场准备室内，她坐在金属长凳边缘轻倚储物柜门，侧头望向墙上闪烁的倒计时显示屏。",
     "id": "asuka_langley_test_plugsuit_launch",
-    "lighting": "整备室白色工业照明为主光，蓝色检测屏幕提供局部冷色补光",
-    "location": "松代第三试验场准备室",
-    "mood": "羞愤逞强",
+    "lighting": "顶棚洁白均匀的工业灯管与红色状态灯条在光洁环氧地面投下清晰反光",
+    "location": "白昼冷色调的科幻试验场准备室",
+    "mood": "紧张、锐利且充满临战感",
     "negativeTokens": [],
     "outfitId": "test_plugsuit_translucent",
-    "promptProse": "Framed from a sharp slightly low three-quarter angle before glowing diagnostic monitors, Asuka folds her arms defensively across her chest in her translucent orange test plugsuit. Raising her chin in fiery embarrassment, she glares down as cool blue monitor light traces the suit seams.",
+    "promptProse": "She sits upright on the polished edge of a steel preparation bench inside a sleek facility ready room, leaning slightly back against her hands while looking away toward an illuminated wall countdown screen. A sleek diagnostic headset rests beside her next to a numbered metal gear locker and a rugged waterproof equipment crate. Everyday facility details include painted yellow safety stripes along the glossy epoxy floor, a clipped laminated briefing sheet, and a bottled electrolyte drink beside a small brushed-metal tray. To the left, reinforced frosted glass panels filter sterile daylight from the adjacent corridor; to the right, heavy sliding hatchway doors display soft red standby indicator lights. Cool crisp facility lighting contrasts with sharp crimson indicator reflections across the floor as subtle ventilation hums overhead, framed in a slightly elevated three-quarter wide shot with clean depth of field.",
     "promptTokens": [
-      "laboratory",
-      "translucent test plugsuit",
-      "covering chest",
-      "crossed arms",
-      "blush",
-      "pout",
-      "monitor",
-      "standing",
-      "raised chin",
-      "angry blush",
+      "sitting on bench",
+      "looking away",
+      "off-camera gaze",
+      "facility ready room",
+      "steel bench",
+      "countdown screen",
+      "diagnostic headset",
+      "metal gear locker",
+      "equipment crate",
+      "yellow safety stripes",
+      "epoxy floor",
+      "laminated sheet",
+      "electrolyte bottle",
+      "frosted glass panels",
+      "sliding hatchway",
+      "red indicator light",
+      "clean sci-fi corridor",
+      "sterile daylight",
       "industrial lighting",
-      "blue glow",
-      "slightly low angle",
+      "crimson reflection",
+      "geometric lines",
+      "tense preparation",
+      "slightly elevated angle",
       "three-quarter view",
-      "medium shot"
+      "candid wide shot",
+      "depth of field",
+      "futuristic interior",
+      "sharp focus"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "laboratory",
       "testing_chamber",
@@ -51,7 +64,42 @@
       "medium_shot"
     ],
     "timeOfDay": "白天",
-    "title": "惣流·明日香 · 三号机测试服的羞赧",
-    "animaCaption": "Shot from a crisp slightly low three-quarter angle inside a blue-lit NERV testing bay, Asuka crosses her arms tightly over her chest in her translucent orange test plugsuit, lifting her chin with a defiant angry blush."
+    "title": "惣流·明日香 · 第三试验场的准备室",
+    "animaCaption": "She sits on a steel preparation bench in a facility ready room, leaning back on her hands while looking away at a countdown screen. A diagnostic headset rests beside a numbered metal locker and rugged equipment crate. Yellow safety stripes, a laminated sheet, and an electrolyte bottle add crisp detail. Frosted glass panels glow left, while sliding hatchway doors show red indicators right. Cool industrial light contrasts with sharp red floor reflections in an elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.85,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "illuminated wall countdown screen showing facility data",
+        "bbox": [
+          0.14,
+          0.66,
+          0.44,
+          0.94
+        ]
+      },
+      {
+        "caption": "rugged waterproof equipment crate with laminated briefing sheet",
+        "bbox": [
+          0.6,
+          0.04,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "heavy sliding hatchway door with glowing red indicator",
+        "bbox": [
+          0.46,
+          0.72,
+          0.84,
+          0.96
+        ]
+      }
+    ]
   }
 }

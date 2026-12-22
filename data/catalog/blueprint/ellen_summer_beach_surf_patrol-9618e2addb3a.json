@@ -1,39 +1,56 @@
 {
   "kind": "blueprint",
   "id": "ellen_summer_beach_surf_patrol",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1056,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "踩在清澈浅水海浪中，手扶墨镜回眸，鲨鱼尾在海水中激起晶莹水花",
-    "camera": "full body, 3/4 dynamic perspective",
+    "action": "斜坐于清凉起伏的浅海浪花中，单手撑在细沙上，侧脸望向波光粼粼的海平线",
+    "camera": "略高的侧面四分之三广角构图，舒展海浪弧线与晴朗海空",
     "category": "海滨夏日",
     "characterId": "ellen_joe",
     "coverageTags": [
       "summer"
     ],
-    "description": "夏日灿烂艳阳下的金沙浅海，碧蓝清澈的波浪轻轻拍击着艾莲细嫩的脚踝。她身穿红黑相间的运动分体泳装，单手推起墨镜，结实修长的深海鲨鱼尾巴在清澈海水间轻快划动，激起一圈圈纯白的浪花泡沫，整个人宛如真正回到归宿的海洋游猎少女。",
+    "description": "上午阳光明媚的蔚蓝浅海浪花轻拍，她悠然半坐在浅水沙滩上，身后鲨鱼尾激起晶莹水花，目光慵懒侧望海天交界处。",
     "id": "ellen_summer_beach_surf_patrol",
-    "lighting": "明澈热带阳光与水面反射的跳跃焦散光斑",
-    "location": "阳光蔚蓝浅海沙滩",
-    "mood": "清凉明媚",
+    "lighting": "明朗上午日光穿透碧蓝海水，在浅滩水花与细腻白沙上洒下耀眼碎银反光",
+    "location": "阳光澄澈的蔚蓝浅海沙滩",
+    "mood": "慵懒、酷飒、夏日清爽",
     "negativeTokens": [],
     "outfitId": "shark_swimsuit",
-    "promptProse": "Standing ankle-deep in the clear water, she pushes up her red visor and looks back as her tail sweeps rings of foam behind her. Sunlight flickers over the small waves.",
+    "promptProse": "She reclines casually half-seated in gentle turquoise shallows along a sunlit sandy beach, bracing one palm behind her on wet sand while looking away across glittering open water. Rippling white surf bands, scattered foaming bubbles, and a sleek dark shark tail arcing through the water anchor the foreground and midground. Summer shore details include a smooth spiral conch shell, glistening droplets on wet pebbles, and a faded wooden surfboard resting far ashore. Clear emerald-blue ocean expands across the left horizon, bright sunlit beach dunes curve gently right, and soft wispy clouds drift across a brilliant sky behind. Crisp morning sunshine ignites dazzling silver highlights across splash arcs above cool aqua shadows, captured in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "standing",
-      "beach",
-      "shallow water",
-      "summer",
-      "full body",
-      "looking back",
-      "hand on visor",
-      "waves",
+      "half-sitting",
+      "reclining in water",
+      "looking away",
+      "sunny beach",
+      "shallow surf",
+      "shark tail",
       "splashing water",
-      "sunlight"
+      "white foam",
+      "wet sand",
+      "conch shell",
+      "wet pebbles",
+      "wooden surfboard",
+      "turquoise ocean",
+      "sand dunes",
+      "wispy clouds",
+      "bright morning sun",
+      "silver water glints",
+      "aqua shadows",
+      "crisp reflections",
+      "summer breeze",
+      "refreshing atmosphere",
+      "relaxed pose",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "beach",
       "ocean",
@@ -45,7 +62,42 @@
       "summer"
     ],
     "timeOfDay": "上午",
-    "title": "艾莲·乔 · 碧海清波的鲨鱼泳姿",
-    "animaCaption": "She raises her red visor as her tail sweeps foam behind her."
+    "title": "艾莲·乔 · 碧海清波的浅海巡游",
+    "animaCaption": "She half-sits relaxed in shallow sunlit turquoise surf, bracing one palm behind on wet sand while looking away toward the open ocean horizon. Rippling white surf, foamy bubbles, and a sleek shark tail flicking spray fill the foreground. Summer beach details include a smooth conch shell, glistening wet pebbles, and a distant wooden surfboard. Clear emerald-blue ocean stretches left, bright sunlit sand dunes curve right, and wispy clouds float overhead. Bright morning sun sparkles vividly over cool aqua shadows and airborne droplets, in a candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "curling arc of bright white ocean spray kicked upward by tail",
+        "bbox": [
+          0.36,
+          0.62,
+          0.72,
+          0.9
+        ]
+      },
+      {
+        "caption": "smooth pale spiral conch shell resting along rippling wet sand edge",
+        "bbox": [
+          0.68,
+          0.08,
+          0.88,
+          0.24
+        ]
+      },
+      {
+        "caption": "distant wooden surfboard leaning upright against bright sunny sand dune",
+        "bbox": [
+          0.3,
+          0.76,
+          0.58,
+          0.92
+        ]
+      }
+    ]
   }
 }

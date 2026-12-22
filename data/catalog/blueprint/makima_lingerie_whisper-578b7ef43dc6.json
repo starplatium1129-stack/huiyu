@@ -1,33 +1,33 @@
 {
   "kind": "blueprint",
   "id": "makima_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3176,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:25:37.899333700+00:00",
   "data": {
     "id": "makima_lingerie_whisper",
     "characterId": "makima",
-    "title": "玛奇玛 · 雨幕高阶的无声驯服",
+    "title": "雨幕高阶的静默客厅",
     "category": "私密内衣",
-    "action": "优雅坐在深灰皮质沙发中央，双腿优雅交叠，修长双手十指相扣搭在膝上，圈圈眼眸深不可测，微笑着温声吐露让人无法抗拒的旨意。",
-    "location": "极简现代顶层公寓，巨大的玻璃幕墙外暴雨倾盆撞击玻璃",
+    "action": "安静坐在深灰皮质沙发中央，十指轻交叠于膝上，视线低垂望向茶几上的陶瓷杯",
+    "location": "玻璃幕墙外暴雨倾盆的极简现代顶层公寓",
     "timeOfDay": "暴雨倾城之夜",
-    "lighting": "阴郁的冷灰雨天漫射光，唯有头顶暗藏的暖白筒灯柔和打在发丝与双肩上",
-    "camera": "low angle, cowboy shot",
-    "mood": "压倒性的掌控欲与令人窒息的知性魅力，冷静而致命",
+    "lighting": "玻璃幕墙透入的冷灰雨夜城市光与室内隐藏暖白灯带形成极度克制的高反差",
+    "camera": "平视微偏斜角广角构图，借茶几边缘与雨水玻璃幕墙拉出冷峻建筑秩序感，宽画幅",
+    "mood": "冷静、压抑、极简而深不可测的雨夜氛围",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "极简现代顶层公寓，巨大的玻璃幕墙外暴雨倾盆撞击玻璃。优雅坐在深灰皮质沙发中央，双腿优雅交叠，修长双手十指相扣搭在膝上，圈圈眼眸深不可测，微笑着温声吐露让人无法抗拒的旨意。 她微微抬眸轻语——“乖孩子……把头靠在我的膝盖上。今晚所有的工作都结束了，现在只需要服从我。”",
+    "description": "暴雨倾盆之夜的极简顶层公寓，巨大玻璃幕墙上雨痕交错，她端坐深灰皮质沙发一隅，垂眸望向茶几上尚带热气的红茶杯。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
     "sceneTags": [
-      "sitting",
+      "standing",
       "window",
       "rain_on_glass",
       "rainstorm",
@@ -40,27 +40,41 @@
       "cowboy_shot"
     ],
     "promptTokens": [
-      "sitting",
-      "crossed legs",
-      "hands clasped",
-      "leather couch",
-      "looking at viewer",
-      "slight smile",
-      "window",
-      "rain",
-      "city lights",
-      "penthouse",
-      "dim lighting",
-      "night",
-      "low angle",
-      "cowboy shot"
+      "sitting poised",
+      "folded hands",
+      "looking down",
+      "off-camera gaze",
+      "charcoal leather sofa",
+      "slate coffee table",
+      "porcelain teacup",
+      "steam wisps",
+      "glass carafe",
+      "art books",
+      "fountain pen",
+      "dark notebook",
+      "rain-streaked glass",
+      "stormy skyline",
+      "floor-to-ceiling window",
+      "oak cabinetry",
+      "pale stone pillar",
+      "minimalist penthouse",
+      "cool storm light",
+      "warm cove lighting",
+      "sliding rain rivulets",
+      "architectural lines",
+      "muted gray palette",
+      "candid wide shot",
+      "three-quarter view",
+      "depth of field",
+      "cinematic tension",
+      "photo background"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Seated with unhurried command in the center of a dark grey leather sofa inside a minimalist high-rise penthouse during a torrential night storm, Makima wears a sheer black floral lace corset babydoll and thin velvet choker. Crossing her bare legs neatly with her fingers interlaced across her knee, she fixes the viewer with a serene, hypnotic smile as rain lashes the floor-to-ceiling glass wall behind her under soft overhead recessed light.",
-    "animaCaption": "Seated on the dark leather penthouse sofa with crossed bare legs and clasped hands in her sheer black floral lace corset babydoll and velvet choker, Makima watches the viewer with a calm, hypnotic smile. Heavy rain streams down the towering glass wall behind her.",
+    "promptProse": "She sits poised on a charcoal leather sofa with her fingers folded neatly together, looking downward toward a steaming porcelain cup resting on the stone coffee table. A monolithic black slate table fills the foreground beside a glass carafe of amber tea and a neatly stacked pair of minimalist art books. A slender fountain pen lies parallel to a closed dark notebook, while fine condensation beads streak across the floor-to-ceiling rain-lashed glass behind her. On the left towering panes expose blurred storm-lit skyscrapers, on the right recessed oak cabinetry frames a dark hallway, and a pale stone pillar divides the quiet background space. Cool overcast storm light contrasts with muted warm cove illumination as rain rivulets slide down the glass, captured in a candid three-quarter wide shot with sharp depth of field.",
+    "animaCaption": "She sits poised on a charcoal leather sofa with folded hands, looking downward at a steaming porcelain cup on the coffee table. A dark slate table anchors the foreground next to a glass tea carafe and two minimalist art books. A fountain pen rests beside a closed dark notebook while rain beads streak down the tall glass wall behind. Storm-lit skyscrapers blur outside on the left, oak cabinetry frames the right wall, and a pale pillar divides the background. Cool storm light offsets subtle warm cove strips as rain slides down the panes, framed in a candid wide three-quarter shot.",
     "nsfwTokens": [
       "black lingerie",
       "black lace",
@@ -72,6 +86,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a razor-tailored pure-black sheer floral lace corset babydoll with contoured underwire cups and a slender black velvet choker, revealing her pale shoulders and crossed bare legs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a black slate coffee table holding a glass tea carafe and steaming cup",
+        "bbox": [
+          0.6,
+          0.14,
+          0.88,
+          0.46
+        ]
+      },
+      {
+        "caption": "rain-streaked floor-to-ceiling glass overlooking dark storm-lit skyscrapers",
+        "bbox": [
+          0.06,
+          0.04,
+          0.56,
+          0.34
+        ]
+      },
+      {
+        "caption": "recessed dark oak cabinetry along the right living room wall",
+        "bbox": [
+          0.1,
+          0.74,
+          0.62,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "sachi_school_poolside_sukumizu_stretching",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1189,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:36:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "sachi_school_poolside_sukumizu_stretching",
-    "title": "小岭幸 · 水光潋滟的死库水压腿",
+    "title": "小岭幸 · 水光潋滟的池畔热身",
     "category": "运动健美",
     "characterId": "komine_sachi",
     "outfitId": "school_swimsuit",
     "coverageTags": [
       "summer"
     ],
-    "description": "午后阳光明朗的学园露天游泳池瓷砖池畔，幸身穿经典的深蓝色连体学校泳装，胸前缝着端正的白色布姓名牌。她单手扶在池边不锈钢扶手上，单腿架在台阶上做着标准的压腿柔韧拉伸。紧身弹力泳衣将她隐藏在女仆装下的丰满坚挺双峰与修长美腿线条淋漓尽致地勾勒出来，额头带有微汗，神态一丝不苟。",
+    "description": "晴朗午后露天泳池畔水光折射，她坐在池边石台上舒展热身，侧头注视泛起波纹的水面。",
     "location": "学校露天游泳池不锈钢爬梯旁",
-    "action": "单手扶扶手架腿拉伸热身，紧身死库水勾勒出丰满身段，额头渗汗，表情认真",
+    "action": "坐在湿润的池沿浅灰石砖上，一手扶住不锈钢扶手，俯身舒展腰背并低眸看着晃动的池水",
     "timeOfDay": "下午",
-    "lighting": "澄澈热带骄阳直射与池水折射出的碧蓝波光交错",
-    "camera": "full body, side 3/4 dynamic athletic angle, leg and waist focus",
-    "mood": "健康健美",
+    "lighting": "午后强烈阳光穿透浅蓝池水，在瓷砖地面与金属栏杆上投出明灭水纹",
+    "camera": "微高俯角三分之二侧面宽幅构图，展现开阔池面，宽画幅",
+    "mood": "清爽、健康、充满夏日午后活力的运动气息",
     "sceneTags": [
       "swimming_pool",
       "poolside",
@@ -31,29 +31,78 @@
       "large_breasts",
       "wet_skin"
     ],
-    "promptProse": "Captured in a dynamic side three-quarter full-body shot beside the stainless-steel ladder rail of a sunlit school outdoor pool, Sachi steadies herself with one hand on the rail while raising one leg onto the tiled step in a disciplined warm-up stretch, faint sweat glistening on her brow with serious focus. Bright summer sun and blue pool reflections shimmer across the tiles.",
+    "promptProse": "She sits on the damp stone coping beside the stainless steel pool ladder, one hand steadying the curved chrome rail while she leans slightly forward and looks down at shimmering turquoise ripples. Next to her sit a striped kickboard propped upright against the low wall, a clear plastic water bottle beaded with condensation, and a folded linen cloth on a bench. Damp footprints, a coiled stopwatch lanyard, and fallen blossoms scatter near the grate. On the left, crisp white lane dividers stretch across sparkling blue water, while on the right a mesh fence separates the deck from swaying green trees and a school building. Bright afternoon sun bounces caustic highlights across cool shaded tile under gentle summer gusts rippling the pool, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "outdoor school swimming pool",
-      "stainless steel pool rail",
-      "blue tiled steps",
-      "standing",
-      "one hand on rail",
-      "leg raised stretching on step",
-      "athletic warm-up pose",
-      "slight sweat",
-      "focused serious expression",
-      "wet skin",
-      "summer afternoon",
-      "bright tropical sunlight",
-      "sparkling blue water reflections",
-      "full body",
-      "side three-quarter view",
-      "depth of field"
+      "outdoor pool",
+      "poolside",
+      "sitting",
+      "leaning forward",
+      "looking down",
+      "stainless steel ladder",
+      "chrome rail",
+      "turquoise water",
+      "water ripples",
+      "caustic reflections",
+      "kickboard",
+      "water bottle",
+      "folded linen cloth",
+      "wooden bench",
+      "stopwatch",
+      "overflow grate",
+      "damp tiles",
+      "lane dividers",
+      "mesh fence",
+      "green trees",
+      "school building",
+      "afternoon sunlight",
+      "cool shadows",
+      "summer breeze",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "bikini"
     ],
-    "recommendedSize": "1152x1536",
-    "animaCaption": "In a dynamic side three-quarter full-body shot by an outdoor pool rail, she steadies one hand on the steel rail while raising one leg in a focused warm-up stretch amid bright summer sunlight and water reflections."
+    "recommendedSize": "1536x960",
+    "animaCaption": "She sits on damp stone coping beside a stainless steel pool ladder, steadying the chrome rail while looking down at sparkling water ripples. A striped kickboard, condensation-covered water bottle, and folded linen cloth rest on a bench nearby. Faint wet footprints, a coiled stopwatch lanyard, and floating petals scatter near her feet. White lane ropes stretch leftward across the pool while a chain-link fence borders green trees on the right. Bright sun casts dancing caustics across cool tiles in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.85,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "striped swimming kickboard leaning against deck edge",
+        "bbox": [
+          0.54,
+          0.68,
+          0.82,
+          0.88
+        ]
+      },
+      {
+        "caption": "clear water bottle beaded with droplets beside folded linen cloth",
+        "bbox": [
+          0.46,
+          0.08,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "white floating lane dividers spanning turquoise pool",
+        "bbox": [
+          0.22,
+          0.04,
+          0.5,
+          0.28
+        ]
+      }
+    ]
   }
 }

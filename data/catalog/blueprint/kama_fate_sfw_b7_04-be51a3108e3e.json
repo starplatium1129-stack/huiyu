@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "kama_fate_sfw_b7_04",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 298,
   "createdAt": null,
-  "updatedAt": "2026-11-02T05:05:48.579496300+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "kama_fate_sfw_b7_04",
-    "title": "迦摩 · 金莲宫殿的粉色花嫁",
+    "title": "迦摩 · 金莲宫殿的星形花束",
     "category": "圣洁花嫁",
     "characterId": "kama_fate",
     "outfitId": "sfw_bridal",
-    "description": "迦摩以成年神性形态穿着黑粉色婚纱坐在金色莲台边，银白长发与金饰被微风托起；她懒洋洋地捧住一束星形花朵，先装作不在乎，随后被镜头看久了而露出不耐烦的红晕。",
+    "description": "瑰丽的大奥金莲宫殿在黄昏玫瑰金余晖中泛光，她轻坐于金色莲台边缘慢转手中星形捧花，垂眸脸颊泛起柔和微红。",
     "location": "celestial lotus palace in the Ooku",
-    "action": "金色莲台边转动星形捧花装作无聊，被镜头注视后隔纱泛红",
+    "action": "坐在金色莲台边缘轻转星形捧花，垂眸在玫瑰金夕照下泛起微红",
     "timeOfDay": "黄昏",
-    "lighting": "rose-gold sunset among floating petals",
-    "camera": "medium full shot, vertical framing",
-    "mood": "爱欲之神的傲沉花嫁",
+    "lighting": "浓郁玫瑰金黄昏天光笼罩朱金宫阙，水面反射柔和浮光与淡淡暖红霞彩",
+    "camera": "slightly low three-quarter view, candid wide shot, depth of field",
+    "mood": "华美、微醺、玫瑰金夕照里的柔情余韵",
     "sceneTags": [
       "wedding_dress",
       "bridal_veil",
@@ -30,23 +30,37 @@
       "reluctant_blush",
       "twilight"
     ],
-    "promptProse": "Seated at the golden lotus dais's edge, Kama turns the star-shaped bouquet, blushing beneath her veil as she notices the viewer. Rose-gold sunset catches the veil and gold trim.",
+    "promptProse": "She sits gracefully on the carved edge of a floating gilded lotus dais inside a celestial palace, slowly turning a star-shaped bouquet while casting her eyes downward with a soft rose-gold blush. Translucent glass petals shimmer around the dais beside lacquered red pillars inlaid with swirling gold leaf. Loose sparkling pollen motes, drifted cream petals, and quiet water ripples gather smoothly around the lotus base near her feet. On the left, curving palace corridors reflect brightly across a mirror-still pool; on the right, floating paper lanterns hover above arched bridges; far in the background, layered dark eaves dissolve into rose-gold sunset clouds. Lush amber-rose twilight warms lacquered gold against deep plum shadows as drifting petals glide downward, captured from a slightly low three-quarter wide shot with soft depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "bouquet",
-      "lotus",
-      "petals",
-      "sunset",
-      "cowboy shot",
-      "sitting",
-      "veil",
-      "blush",
-      "looking at viewer",
-      "rose gold light"
+      "sitting on lotus dais",
+      "looking down softly blushing",
+      "turning star-shaped bouquet",
+      "celestial lotus palace",
+      "gilded lotus pedestal",
+      "lacquered red pillars",
+      "gold leaf inlay",
+      "shallow mirror pool",
+      "floating paper lanterns",
+      "delicate arched bridges",
+      "drifting cream petals",
+      "sparkling pollen motes",
+      "quiet water ripples",
+      "near her feet",
+      "layered palace eaves",
+      "rose-gold sunset clouds",
+      "amber-rose twilight",
+      "deep plum shadows",
+      "glossy lacquer reflections",
+      "dreamy floating petals",
+      "opulent eastern fantasy",
+      "slightly low angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "mythic gilded sanctuary"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -56,6 +70,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "She turns the star-shaped bouquet at the lotus dais's edge and blushes beneath her veil."
+    "animaCaption": "She sits on the curved rim of a floating golden lotus pedestal inside an ornate celestial palace, turning a star-shaped flower bouquet while looking down with faint blushing cheeks. Lacquered red columns with gold trim rise close beside shimmering translucent lotus petals. Loose glowing petals and delicate ripples scatter across the shallow mirror pool near her feet. Curving gilded corridors reflect left, glowing floating lanterns hover near bridges right, and layered palace roofs fade into rose-gold clouds behind. Warm rose twilight contrasts deep plum shadows as drifting petals float past in a slightly low wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.31,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a star-shaped bouquet of pale blossoms held softly",
+        "bbox": [
+          0.54,
+          0.44,
+          0.72,
+          0.62
+        ]
+      },
+      {
+        "caption": "glowing floating lanterns hovering above a shallow pool",
+        "bbox": [
+          0.22,
+          0.72,
+          0.56,
+          0.92
+        ]
+      },
+      {
+        "caption": "a lacquered red column inlaid with swirling gold leaf",
+        "bbox": [
+          0.06,
+          0.06,
+          0.84,
+          0.24
+        ]
+      }
+    ]
   }
 }

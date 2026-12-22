@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_r18_bath_moon",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 82,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "tokisaki_kurumi_r18_bath_moon",
-    "title": "时崎狂三 · 血月浴池",
+    "title": "时崎狂三 · 血月石阶的古罗马浴池",
     "category": "成人",
     "characterId": "tokisaki_kurumi",
-    "description": "血色月光透过落地穹顶洒入石砌温泉池，玫瑰花瓣在微烫的热水中浮沉。狂三倚靠在池边石阶上，水雾升腾中白皙滑腻的肌肤娇艳如初生，异色双瞳波光潋滟——「水温正好呢……站在岸边发呆可是会被当作猎物抓下水的哦。要一起进来吗？」",
-    "location": "哥特浴室",
-    "action": "侧倚在月光倾泻的石砌古罗马浴池阶梯上，任由温热清泉漫过纤细腰际",
+    "description": "哥特式石砌浴池内薄雾轻浮，绯红月光透过拱顶高窗倾泻在水面，她侧倚在石阶边缘静望水波。",
+    "location": "哥特式古罗马风石砌浴池，雕花拱柱、铁艺烛架与穹顶高窗",
+    "action": "侧倚在浸没于温热清泉的石砌阶梯边缘，指尖轻触缓缓荡开的水波，视线低垂望向倒映月影的池面",
     "timeOfDay": "夜晚",
-    "lighting": "cold moonlight and floating candles",
-    "camera": "cowboy shot, eye level",
-    "mood": "幽艳危险",
+    "lighting": "绯红与银紫月光斜穿过高窗水雾，与铁艺烛台的暖黄微光交映",
+    "camera": "略高角度四分之三广角取景，深邃电影浅景深",
+    "mood": "神秘、诡丽、静谧、幽邃",
     "sceneTags": [
       "bathroom",
       "stone_bathtub",
@@ -25,23 +25,37 @@
       "night",
       "intimate"
     ],
-    "promptProse": "Kurumi reclines on the stone step in the rose-petal bath, turning toward the viewer through mist; blood-moon light meets floating candlelight.",
+    "promptProse": "She leans sideways against wet carved stone steps descending into a warm subterranean Roman bath, looking down calmly at concentric ripples shimmering across the dark reflective water. A tall wrought-iron candelabrum dripping pale wax stands beside a stone basin filled with floating crimson rose petals and a folded linen cloth. A small antique pocket watch resting safely on a dry stone ledge, a fluted glass perfume vial, and fallen flower petals clutter the rim near her fingers. Soaring gothic stone arches wrap around the left perimeter into shadowy colonnades, while a towering stained lancet window frames a hazy crimson moon across the right background. Moody crimson moonlight pierces rising steam against golden candle points as droplets trace down damp masonry in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "reclining",
-      "bath",
-      "rose petals",
-      "steam",
-      "wet hair",
-      "looking at viewer",
-      "indoors",
-      "night",
-      "moonlight",
-      "candlelight",
-      "cowboy shot",
-      "eye level"
+      "leaning",
+      "stone steps",
+      "warm water",
+      "looking down",
+      "gothic bathhouse",
+      "roman bath",
+      "water ripples",
+      "wrought-iron candelabrum",
+      "wax candles",
+      "stone basin",
+      "red rose petals",
+      "folded linen cloth",
+      "antique pocket watch",
+      "perfume vial",
+      "gothic stone arches",
+      "colonnade",
+      "lancet window",
+      "crimson moon",
+      "rising steam",
+      "damp masonry",
+      "crimson moonlight",
+      "warm candlelight",
+      "dramatic shadows",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -56,6 +70,41 @@
     "adultArtistHint": "@xinzoruo",
     "outfitId": "black_lace",
     "sampleRating": "R15",
-    "animaCaption": "Reclining on the stone step of a rose-strewn gothic bath, she wears soaked black lace clinging transparently over her bare breasts in warm steam. Cold moonlight and floating candles catch her teasing gaze."
+    "animaCaption": "She leans sideways on wet stone steps inside a warm Roman bath, looking down at ripples across dark water. A wrought-iron candelabrum stands beside a stone basin holding red rose petals and a folded linen cloth. An antique pocket watch, a glass perfume vial, and fallen petals rest along the dry ledge. Gothic stone arches curve along the left wall, while a tall window frames a crimson moon in the right background. Crimson moonlight cuts through steam and warm candle glow in a slightly elevated three-quarter view, candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "Wrought-iron candelabrum with dripping burning candles",
+        "bbox": [
+          0.14,
+          0.04,
+          0.72,
+          0.22
+        ]
+      },
+      {
+        "caption": "Tall gothic lancet window framing hazy crimson moon",
+        "bbox": [
+          0.04,
+          0.73,
+          0.48,
+          0.96
+        ]
+      },
+      {
+        "caption": "Antique pocket watch and perfume vial on dry stone ledge",
+        "bbox": [
+          0.68,
+          0.76,
+          0.88,
+          0.95
+        ]
+      }
+    ]
   }
 }

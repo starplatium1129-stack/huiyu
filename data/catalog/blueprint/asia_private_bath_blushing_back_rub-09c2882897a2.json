@@ -1,50 +1,95 @@
 {
   "kind": "blueprint",
   "id": "asia_private_bath_blushing_back_rub",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2236,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "asia_private_bath_blushing_back_rub",
     "characterId": "asia_argento",
     "outfitId": "modest_pure_white_swimsuit",
-    "title": "爱西亚 · 浴室水汽中的羞怯回眸",
+    "title": "爱西亚 · 浴室水汽中的温柔静坐",
     "category": "私密温存",
-    "description": "热气蒸腾的温暖浴室中弥漫着雏菊浴盐的芬芳。爱西亚坐在温润的浴凳上，双手小心翼翼地把纯白浴巾护在身前。湿漉漉的金发贴在娇小圆润的香肩上，水珠顺着白皙如玉的背脊滑落。她侧过微红的小脸回眸望来，翠绿双瞳如受惊的小鹿般羞怯微颤，却又带着无限的欣喜与信赖。",
-    "recommendedSize": "832x1216",
-    "location": "steamy private bathroom with aromatic bath bubbles",
-    "action": "坐在浴凳上双手将浴巾护在身前，湿漉金发垂肩，羞怯回眸偷看",
+    "description": "满室雾气氤氲的私密浴室温暖静谧，她安安静静地坐在木质浴凳上，目光羞怯地低垂落在身旁漂浮的温热泡沫上。",
+    "recommendedSize": "1536x960",
+    "location": "漂浮香氛泡沫与水汽氤氲的私密浴室",
+    "action": "坐于小巧浴凳上轻拢身侧叠好的亚麻布巾，低垂视线注视水面缓缓飘散的泡沫",
     "timeOfDay": "night",
-    "lighting": "soft diffused warm bathroom light filtering through dense steam mist",
-    "camera": "cowboy_shot",
-    "mood": "温存与动情",
-    "promptProse": "Sitting on a wooden bath stool in a steamy bathroom, Asia holds a fluffy white towel securely in front of her. Her damp blonde hair rests against dewy bare shoulders as she glances back with a shy, adorable blush. Soft warm bathroom light filters through thick swirling steam, casting gentle golden highlights across her damp shoulders and dewy skin.",
+    "lighting": "磨砂壁灯透出暖白柔光，水汽反射淡蓝瓷砖的清润光泽",
+    "camera": "略低机位斜侧广角构图，透过薄雾营造含蓄柔和的层次",
+    "mood": "含蓄、温润、安静舒缓的夜间沐浴氛围",
+    "promptProse": "She sits quietly on a low wooden bath stool inside the steamy private bathroom, holding a folded linen cloth near her lap while looking down shyly toward warm bath bubbles drifting on the water. A porcelain soaking tub fills the midground beside a pale stone ledge and a recessed tiled shelf holding amber bottles. A small plastic scoop, a floating wooden duck toy, and beaded condensation droplets across the mirror add authentic everyday detail. On the left, frosted sliding glass doors soften hallway light, while on the right pale ceramic tiles rise beneath a misted high ventilation window in the quiet background. Warm frosted sconce lighting mixes gently with cool porcelain steam tones as thick vapor curls lazily upward, captured in a low-angle three-quarter wide view with depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short hair",
-      "towel",
-      "bare shoulders",
-      "collarbone",
-      "steam",
-      "bathroom",
-      "wet skin",
-      "wet hair",
-      "sitting",
-      "shy",
-      "heavy blush",
-      "looking at viewer",
-      "cowboy shot",
-      "warm lighting",
-      "soft lighting"
+      "sitting on stool",
+      "looking down",
+      "off-camera gaze",
+      "steamy bathroom",
+      "wooden bath stool",
+      "folded linen cloth",
+      "porcelain tub",
+      "warm water",
+      "bath bubbles",
+      "stone ledge",
+      "tiled shelf",
+      "amber bottles",
+      "plastic scoop",
+      "wooden toy",
+      "condensation droplets",
+      "frosted glass doors",
+      "pale ceramic tiles",
+      "ventilation window",
+      "frosted sconce",
+      "cool steam tones",
+      "lighting contrast",
+      "curling vapor",
+      "low-angle view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Asia sitting in a steamy bathroom holding a white towel, looking back with shy green eyes. Soft warm bathroom light filters through thick swirling steam, casting gentle golden highlights across her damp shoulders and dewy skin.",
+    "animaCaption": "She sits on a low bath stool inside the steamy bathroom, looking down toward drifting warm bath bubbles. A porcelain soaking tub sits beside a stone ledge and tiled shelf holding amber bottles. A plastic scoop, a wooden toy, and condensation droplets add authentic everyday bath detail. Frosted glass doors soften light on the left, while pale tiles rise under a misted window on the right background. Warm sconce lighting mixes with cool steam tones as vapor curls in a low-angle three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "porcelain soaking tub filled with warm bubbles",
+        "bbox": [
+          0.46,
+          0.66,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "frosted sliding glass door softening light",
+        "bbox": [
+          0.08,
+          0.02,
+          0.88,
+          0.22
+        ]
+      },
+      {
+        "caption": "tiled shelf holding amber bath bottles",
+        "bbox": [
+          0.12,
+          0.68,
+          0.4,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "fiammetta_arknights_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3141,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:29:48.202513500+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "fiammetta_arknights_swimsuit_allure",
     "characterId": "fiammetta_arknights",
-    "title": "菲亚梅塔 · 烈日码头集装箱阴影下的暴躁休整",
+    "title": "菲亚梅塔 · 码头阴影下的午间休整",
     "category": "夏日海滩",
-    "action": "单手握着捏得咯咯作响的空苏打水易拉罐，单脚踩在集装箱底座上，锐利金眸恶狠狠瞪向吵闹的海鸥群",
-    "location": "临海货运码头大型铁锈集装箱之间的狭长阴凉过道",
+    "action": "坐在堆叠木箱边缘，一手握着微扁的苏打水易拉罐，侧头望向强光下盘旋的海鸥",
+    "location": "临海货运码头锈迹集装箱之间的阴凉过道",
     "timeOfDay": "正午烈日",
-    "lighting": "工业集装箱投射下的如刀锋般硬朗的深黑阴影，与外界刺眼暴烈的苍白强光形成极具张力的几何切割",
-    "camera": "low angle, cowboy shot",
-    "mood": "暴烈急躁、威风凛凛与绝不服输的极度要强",
+    "lighting": "夹道阴影清凉偏蓝，远端出口刺目正午白光洒在水泥地与锈板上",
+    "camera": "微低斜角广角构图，强明暗剪影对比",
+    "mood": "焦躁又带点喜剧反差的盛夏午休",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "集装箱的铁皮在烈日下散发出滚烫的金属气息。菲亚梅塔一把捏扁了喝完的冰柠檬汽水罐，羽翼在穿堂风里不耐烦地抖落几片赤红飞羽。她狠狠瞪了一眼顶上盘旋聒噪的海鸥，转头看向你，眉宇间满是暴躁的火药味——「叫什么苦路休假！这鬼地方的热浪比熔炉还要呛人！……喂，莫斯提马那家伙跑到哪片浅滩摸鱼去了？给我指个方向，我现在就去把她连人带游泳圈一起轰飞！」",
+    "description": "正午烈日下临海货运码头的集装箱夹道凉荫里，她坐在旧木箱上捏着空易拉罐，侧头瞪向远处盘旋吵闹的海鸥群。",
     "outfitId": "phoenix_crossstrap_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,24 +37,37 @@
       "explosive_temper"
     ],
     "promptTokens": [
-      "standing",
-      "foot up",
-      "holding can",
-      "crushed can",
-      "angry",
-      "glare",
-      "shipping container",
-      "dock",
-      "harbor",
-      "harsh sunlight",
-      "hard shadows",
-      "noon",
-      "low angle",
-      "cowboy shot"
+      "sitting on crate",
+      "looking away",
+      "off-camera gaze",
+      "cargo containers",
+      "rusted steel",
+      "soda can",
+      "insulated flask",
+      "woven cloth",
+      "manifest board",
+      "wooden crate",
+      "hemp rope",
+      "cracked asphalt",
+      "sea salt grit",
+      "narrow alley",
+      "harbor water",
+      "circling gulls",
+      "corrugated metal",
+      "teal and crimson",
+      "noon sunlight",
+      "cool shade",
+      "high contrast",
+      "summer heat",
+      "low-angle view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "industrial port"
     ],
     "negativeTokens": [],
-    "promptProse": "Fiammetta stands in the razor-sharp shadow between rusted shipping containers at a coastal freight dock, wearing a black and flame-red cross-strap athletic bikini with alloy clasps. Planting one foot on a container rail, she crushes an empty soda can in her fist and glares into the scorching midday glare.",
-    "animaCaption": "Planting one boot-free foot on a cargo container base in the narrow alley shade, she crushes an empty soda can in one fist and glares out toward the glare in her black-and-crimson athletic bikini. Hard noon sunlight slices diagonally across the rusted steel corridor.",
+    "promptProse": "She sits perched on a weathered shipping crate inside a narrow shaded alley between towering rusted cargo containers, squeezing an empty soda can while looking away toward distant gulls. On the concrete edge sit a chilled insulated flask, a damp woven cloth, and a clipped metal dock manifest board. Cracked asphalt grit, coiled hemp mooring rope, and stray sea salt crusts clutter the shaded strip near her feet. Corrugated crimson steel walls rise sharply on the left, sunlit teal container ribs anchor the right, and blinding midday harbor water glitters at the far gap. Sharp noon sunlight slashes past dark cool shadows while gulls wheel overhead in a low-angle candid wide shot.",
+    "animaCaption": "She sits on a weathered crate between towering rusted cargo containers, crushing an empty soda can while looking away toward distant gulls. An insulated flask, damp woven cloth, and metal manifest board rest nearby. Asphalt grit, coiled hemp rope, and dry salt flecks scatter across the shaded floor. Crimson steel walls rise on the left, sunlit teal panels line the right, and bright harbor water glints behind. Harsh noon sunlight cuts against cool blue shade in a low-angle three-quarter wide shot.",
     "nsfwTokens": [
       "black bikini",
       "criss-cross straps",
@@ -63,6 +76,41 @@
       "toned",
       "bare midriff"
     ],
-    "nsfwProse": "She wears a black and crimson cross-strap athletic bikini with reinforced military webbing and matte alloy clasps."
+    "nsfwProse": "She wears a black and crimson cross-strap athletic bikini with reinforced military webbing and matte alloy clasps.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "rusted crimson corrugated container wall",
+        "bbox": [
+          0.06,
+          0.02,
+          0.84,
+          0.28
+        ]
+      },
+      {
+        "caption": "coiled hemp mooring rope on asphalt",
+        "bbox": [
+          0.68,
+          0.66,
+          0.9,
+          0.89
+        ]
+      },
+      {
+        "caption": "bright sunlit harbor water gap",
+        "bbox": [
+          0.18,
+          0.68,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "medusa_rider_sfw_b7_06",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 282,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "medusa_rider_sfw_b7_06",
-    "title": "美杜莎 Rider · 天马的梦",
+    "title": "美杜莎 · 天马的黄昏牧梦",
     "category": "日常生活",
     "characterId": "medusa_rider",
     "outfitId": "sfw_meadow",
-    "description": "开满野花的草原黄昏，她站在风里望向天空，身旁隐约有天马的虚影；不是战斗的召唤，而是被诅咒之前的、作为「美杜莎」之外某个自己的梦。",
-    "location": "黄昏野花草原",
-    "action": "开满野花的草原黄昏，她站在风里望向天空，身旁隐约有天马的虚影",
+    "description": "黄昏野花繁茂的辽阔草原微风吹拂，金紫云层铺满天际，她安坐于柔软草坡上仰望流云，远处半透明翼影随晚风悄然浮现。",
+    "location": "黄昏野花盛开的辽阔草原坡地",
+    "action": "悠然坐在开满白色野花的草坡上，一手轻抚身侧摇曳草茎，另一手轻撑大地，目光远望天际流云与淡淡虚影",
     "timeOfDay": "黄昏",
-    "lighting": "dusk_light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "晚霞将整片草原镀成暖金与紫红渐变，逆光勾勒发丝与远处若隐若现的银白翼影",
+    "camera": "低角度辽阔广角构图，花海前景与高远流云营造史诗梦境感",
+    "mood": "壮阔、温柔、带着超然的怀旧梦韵",
     "sceneTags": [
       "meadow",
       "wildflowers",
@@ -30,24 +30,41 @@
       "dusk_light",
       "medium_shot"
     ],
-    "promptProse": "Medusa watches the dusk sky among wind-bent flowers, a faint Pegasus silhouette beside her. The last light traces her hair and its translucent wings.",
+    "promptProse": "She sits quietly upon the gentle grassy hillside carpeted in white wildflowers, resting one palm against the warm earth while looking away toward the glowing dusk horizon. Tall swaying foxtails and pale daisies surround an old weathered stone marker and a resting leather satchel near her knee. Drifting dandelion seeds, flattened flower stems, and a fallen dry twig scatter across the textured grass. On the left, winding meadow contours roll toward distant silhouetted ridges; on the right, a faint translucent winged silhouette shimmers softly within the amber-violet clouds overhead. Golden sunset rim light ignites fluttering wildflower petals as brisk evening wind sweeps the prairie in a low-angle candid wide shot with sweeping depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "wildflowers",
-      "meadow",
-      "ethereal pegasus",
-      "dusk",
-      "standing",
-      "looking up",
-      "wind",
-      "dusk light",
-      "medium shot"
+      "sitting on grass",
+      "looking away",
+      "wildflower meadow",
+      "white daisies",
+      "swaying foxtails",
+      "weathered stone marker",
+      "leather satchel",
+      "dandelion seeds",
+      "fallen twig",
+      "rolling hills",
+      "distant ridges",
+      "winged silhouette",
+      "amber violet clouds",
+      "dusk horizon",
+      "sunset rim light",
+      "golden backlight",
+      "soft shadows",
+      "brisk evening wind",
+      "fluttering petals",
+      "fantasy atmosphere",
+      "dreamy haze",
+      "open prairie",
+      "expansive sky",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "sweeping depth of field",
+      "poetic mood"
     ],
     "negativeTokens": [
       "physical summoned horse"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -55,6 +72,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "A faint Pegasus silhouette stands beside her among the wind-bent flowers."
+    "animaCaption": "She sits on the grassy hillside filled with wildflowers, resting one hand on the earth while looking away at the glowing horizon. Swaying foxtails and daisies surround a stone marker and a worn satchel. Drifting dandelion seeds and flattened stems scatter nearby. Rolling ridges recede on the left, while a translucent winged shadow glimmers among violet-amber clouds on the right. Sunset rim light sweeps across fluttering petals in a low-angle candid wide shot with sweeping depth of field.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered stone marker surrounded by white wildflowers",
+        "bbox": [
+          0.58,
+          0.12,
+          0.86,
+          0.32
+        ]
+      },
+      {
+        "caption": "translucent winged silhouette in sunset clouds",
+        "bbox": [
+          0.08,
+          0.6,
+          0.42,
+          0.92
+        ]
+      },
+      {
+        "caption": "worn leather satchel resting in tall grass",
+        "bbox": [
+          0.72,
+          0.66,
+          0.92,
+          0.86
+        ]
+      }
+    ]
   }
 }

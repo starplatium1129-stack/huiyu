@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ceobe_arknights_fruit_stall",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3060,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ceobe_arknights_fruit_stall",
     "characterId": "ceobe_arknights",
     "outfitId": "orange_duffle",
     "title": "刻俄柏 · 水果摊前",
     "category": "泰拉日常",
-    "description": "摊主让她挑几个橘子，她先看颜色，又学着轻轻闻了闻，选出最香的放进篮子。",
-    "location": "街区集市",
-    "action": "挑选橘子",
+    "description": "热闹的上午集市里果香扑鼻，她半蹲在堆满金黄橘子的木箱摊位前，仔细挑拣着最饱满的一颗，目光专注发亮。",
+    "location": "阳光明媚的街区露天集市",
+    "action": "半蹲在水果摊前的木箱旁，伸手轻捧一颗圆润橘子端详，眼神充满好奇",
     "timeOfDay": "上午",
-    "lighting": "晴朗日光",
-    "camera": "中景，水果摊和篮子同框",
-    "mood": "兴奋",
+    "lighting": "透过条纹布棚的明亮上午阳光照亮橙黄果堆，在粗糙木箱与石板上留下鲜活光影",
+    "camera": "略高的四分之三自然广角构图，带出热闹摊位与集市街道",
+    "mood": "欢快、好奇、充满活力",
     "sceneTags": [
       "standing",
       "holding orange",
@@ -26,28 +26,80 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "Standing before a vibrant wooden fruit stall in a sunlit open-air market, Ceobe cups a round ripe peach in both hands with wide, sparkling golden eyes. Baskets of colorful summer fruits and canvas awnings frame her joyful smile.",
-    "animaCaption": "Standing before a wooden fruit stall in a bright open-air market, she cups a ripe orange in both hands with an eager, joyful smile. Striped awnings filter sunlit warmth over colorful crates and baskets of summer produce.",
+    "promptProse": "She crouches eagerly beside stacked wooden crates overflowing with bright oranges at an open-air market stall, holding one plump citrus fruit in her hands while looking down closely at its dimpled peel. A vintage hanging scale, cardboard price signs, and woven wicker baskets anchor the foreground and midground. Everyday market clutter includes loose citrus leaves, a crumpled brown paper bag, and stray wooden shavings near the crates. Colorful striped awnings line the left walkway, piles of apples and pears fill the right table, and sunlit market shoppers blur gently along the cobblestone street behind. Cheerful morning sunlight illuminates glossy fruit skins against cool canopy shade, framed from a slightly elevated three-quarter candid wide shot with lively depth of field.",
+    "animaCaption": "She crouches eagerly beside stacked wooden crates piled high with bright ripe oranges, looking down closely at one plump fruit in her hands. A vintage hanging scale, hand-written price signs, and wicker baskets anchor the midground. Small details include stray citrus leaves, a crumpled brown paper bag, and pale wood shavings. Colorful striped awnings border the left, apple bins fill the right, and sunlit cobblestones recede behind. Bright morning light gleams on glossy fruit skins beneath cool canopy shade, in a candid wide shot.",
     "promptTokens": [
-      "standing",
-      "market fruit stall",
-      "wooden fruit crates",
-      "holding ripe orange",
-      "holding fruit",
-      "fruit basket",
-      "colorful striped awnings",
-      "bright filtered daylight",
-      "busy market background",
-      "happy eager smile",
-      "medium shot"
+      "crouching",
+      "picking fruit",
+      "looking down",
+      "market stall",
+      "fresh oranges",
+      "wooden crates",
+      "hanging scale",
+      "price sign",
+      "wicker basket",
+      "citrus leaves",
+      "paper bag",
+      "striped awning",
+      "apples and pears",
+      "cobblestone street",
+      "open-air market",
+      "morning sunlight",
+      "cool canopy shade",
+      "vibrant colors",
+      "glossy peel",
+      "lively atmosphere",
+      "rustic wood",
+      "summer fruit",
+      "playful energy",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "overflowing wooden crate packed with bright ripe oranges",
+        "bbox": [
+          0.46,
+          0.6,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "vintage hanging metal scale suspended over woven basket",
+        "bbox": [
+          0.12,
+          0.66,
+          0.44,
+          0.86
+        ]
+      },
+      {
+        "caption": "stacked wicker basket with apples and hand-written price card",
+        "bbox": [
+          0.58,
+          0.04,
+          0.9,
+          0.28
+        ]
+      }
+    ]
   }
 }

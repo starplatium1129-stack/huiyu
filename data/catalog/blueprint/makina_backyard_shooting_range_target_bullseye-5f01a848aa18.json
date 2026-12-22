@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "makina_backyard_shooting_range_target_bullseye",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1796,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T17:01:26.207363600+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "makina_backyard_shooting_range_target_bullseye",
-    "title": "入巢莳菜 · 密林靶场十环贯穿的傲然双V",
+    "title": "入巢莳菜 · 林间靶场的狙击整备",
     "characterId": "irisu_makina",
     "outfitId": "mihama_uniform",
     "adult": false,
     "category": "天才本色",
-    "description": "美滨学园后山隐秘的靶场树林间，斑驳日光透过树叶洒在泥地上。百米开外的重型钢板靶心中央被大口径狙击弹药炸出一个焦黑通透的大洞。莳菜穿着略显宽松的美浜学园制服，单肩轻松扛着沉重的重型狙击枪，枪口还袅袅升腾着一缕青烟。她转过身面对镜头，调皮地吐出粉嫩小舌头做鬼脸，两只小手同时比出欢快的V字手势——「看吧爸爸！莳菜一枪就把坏蛋的脑袋打爆了哦，快夸我快夸我！」",
-    "location": "美浜学园后山林木葱郁、硝烟微散的秘密射击训练靶场",
-    "action": "单肩扛着沉重的黑色狙击枪，面对镜头俏皮眨眼吐舌，两只手在胸前比出胜利的V手势，自豪欢快",
+    "description": "午后斑驳阳光穿过美浜学园后山密林，女孩坐在木质射击长桌边微微前倾，细心擦拭狙击枪瞄准镜，枪口仍飘散着一缕淡薄硝烟。",
+    "location": "后山林木葱郁的秘密射击靶场",
+    "action": "坐在林间靶场木桌边俯身擦拭狙击枪瞄准镜",
     "timeOfDay": "下午",
-    "lighting": "高大树冠筛落的斑驳明亮阳光与枪口淡淡青烟在光晕中消散",
-    "camera": "slightly low angle, from below, three-quarter medium shot",
-    "mood": "鬼马自豪",
-    "recommendedSize": "1152x1536",
+    "lighting": "穿过树冠的暖金斑驳日光落在木桌与枪身，林荫深处透出清凉翠绿阴影",
+    "camera": "微俯斜侧宽景抓拍，将近景枪械整备与远处靶纸自然串联",
+    "mood": "专注、惬意、百发百中",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic",
       "character_featured"
@@ -42,30 +42,78 @@
       "from_below"
     ],
     "promptTokens": [
-      "outdoor shooting range",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning forward",
+      "looking down",
+      "focused expression",
+      "wooden bench",
+      "sniper rifle",
+      "rifle scope",
+      "cleaning cloth",
+      "gunsmoke",
+      "sandbag",
+      "brass casings",
+      "logbook",
+      "pine needles",
+      "shooting range",
+      "paper target",
+      "bullseye",
+      "burlap backstop",
+      "woodland clearing",
+      "cedar trees",
+      "ferns",
       "dappled sunlight",
-      "forest trees",
-      "shattered target in background",
-      "smoke from gun barrel",
-      "heavy sniper rifle on shoulder",
-      "double peace sign",
-      "winking",
-      "tongue out",
-      "playful expression",
-      "beaming smile",
-      "light brown twintails",
-      "blue ribbons",
-      "standing",
-      "looking at viewer",
-      "slightly low angle",
-      "from below",
+      "afternoon",
+      "warm and cool contrast",
+      "drifting smoke",
+      "slightly elevated angle",
       "three-quarter view",
-      "medium shot"
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Framed from a crisp slightly low three-quarter angle amid dappled forest sunlight on the backyard shooting range, Makina effortlessly rests a smoking sniper rifle across one shoulder in her Mihama Academy uniform. Winking with her tongue poked out and flashing twin peace signs, her blue-ribboned light brown pigtails bounce cheerfully before the pierced steel bullseye.",
+    "promptProse": "Sitting on a weathered wooden stool behind the shooting bench, she leans forward to polish a sniper scope lens with a soft cloth while looking down at the housing. Thin gunsmoke curls from the rifle barrel beside a canvas sandbag, a brass-casing box, and a penciled logbook. Spent glittering shells in pine needles near her feet, tally scratches etched into the wood, and frayed burlap backstop edges add range texture. Sunlit cedar trunks and woodland ferns frame the left edge, while clipped bullseye paper targets hang downrange along twine on the right. Warm golden sunbeams pierce cool canopy shadows, faint blue smoke drifts across the bench, photographed from a slightly elevated three-quarter candid wide angle with depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Shot from a playful slightly low three-quarter angle on a shaded woodland shooting range, Makina balances a smoking heavy sniper rifle on her shoulder in her Mihama uniform, winking with her tongue out and flashing double peace signs before the shattered bullseye target."
+    "animaCaption": "Seated at a rough wooden shooting bench, she leans forward to wipe the lens of a sniper scope while looking down with quiet focus. Faint gunsmoke curls off the barrel beside a canvas sandbag, brass shells, and a penciled logbook. Scattered casings in pine needles near her feet, wood scratches, and frayed burlap ground the forest range. Sunlit cedars and ferns close the left edge, while punctured bullseye targets sway on a line downrange to the right. Golden dappled sunlight meets cool green shade through drifting smoke, framed in an elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.32,
+      0.85,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "long sniper rifle resting on a canvas sandbag with thin curling gunsmoke",
+        "bbox": [
+          0.46,
+          0.54,
+          0.72,
+          0.9
+        ]
+      },
+      {
+        "caption": "open brass-casing box and penciled shooting logbook on weathered wood",
+        "bbox": [
+          0.58,
+          0.08,
+          0.8,
+          0.3
+        ]
+      },
+      {
+        "caption": "punctured paper bullseye targets hanging along a woodland twine line",
+        "bbox": [
+          0.18,
+          0.72,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

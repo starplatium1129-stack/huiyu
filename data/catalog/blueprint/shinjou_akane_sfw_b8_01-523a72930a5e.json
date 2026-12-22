@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_sfw_b8_01",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1539,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:45:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "shinjou_akane_sfw_b8_01",
-    "title": "新条茜 · 教室中心的完美微笑",
+    "title": "新条茜 · 课间教室的午后托腮",
     "category": "日常生活",
     "characterId": "shinjou_akane",
     "outfitId": "sfw_school",
-    "description": "课间教室，茜一手托腮，用恰到好处的亲切笑容回应画外的话语。另一只手在合起的笔记旁无意识地转着橡皮，午间光线照出她完美表情与小动作之间的差异。",
+    "description": "午后阳光透过高大教室玻璃窗斜洒在课桌上，她坐在靠窗座位上单手托腮，指尖轻转圆珠笔，侧目望向窗外晴朗天空露出淡淡微笑。",
     "location": "课间教室座位",
-    "action": "课间教室，茜一手托腮，用恰到好处的亲切笑容回应画外的话语",
+    "action": "坐在课间教室座位上单手托腮，侧目望向窗外晴空浅笑",
     "timeOfDay": "日间",
-    "lighting": "noon_light",
-    "camera": "crisp three-quarter medium shot across sunlit classroom desk contrasting poised smile and restless hand",
-    "mood": "自然日常",
+    "lighting": "午后明净窗光斜照课桌与粉尘，桌面暖亮而教室内侧呈现通透冷影",
+    "camera": "side-angled three-quarter candid wide shot across adjacent empty desks，宽画幅",
+    "mood": "轻快、惬意、青春午后",
     "sceneTags": [
       "classroom",
       "desk",
@@ -30,26 +30,40 @@
       "noon_light",
       "medium_shot"
     ],
-    "promptProse": "Framed in a crisp three-quarter medium shot at her classroom desk during a midday break, Akane sits resting her cheek gracefully in one palm with a polished, picture-perfect friendly smile toward the viewer, while her other hand idly turns an eraser beside her closed notebook. Bright noon window light cleanly reveals both her poised expression and subtle fidgeting.",
+    "promptProse": "She sits relaxed at a wooden school desk by the window, resting her cheek on one palm while gazing sideways out at the bright afternoon sky with a quiet smile. Her other hand idly holds a plastic ballpoint pen above an open ruled notebook filled with neat sketches. Scattered across the desk edge lie a zippered pencil case, an angled eraser leaving fine shavings, and a half-empty juice box with a bent straw. Wide aluminum-framed windows and billowing sheer curtains fill the left wall, while empty rows of desks, a green chalkboard, and a hanging clock stretch across the right classroom background. Crisp sunlight slices brightly across wood grain and floating chalk dust, captured in a side-angled three-quarter candid wide shot.",
     "promptTokens": [
-      "school classroom",
-      "wooden desk",
-      "closed notebook",
       "sitting",
-      "resting cheek on hand",
-      "twirling eraser with other hand",
-      "polished friendly smile",
-      "looking at viewer",
-      "subtle contrast mood",
-      "midday",
-      "bright noon window light",
-      "clean classroom shadows",
-      "medium shot",
+      "cheek on palm",
+      "looking out window",
+      "looking sideways",
+      "wooden school desk",
+      "open notebook",
+      "ballpoint pen",
+      "pencil case",
+      "eraser shavings",
+      "juice box",
+      "bent straw",
+      "aluminum window frame",
+      "sheer curtains",
+      "empty desks",
+      "green chalkboard",
+      "wall clock",
+      "clear blue sky",
+      "afternoon sunlight",
+      "floating dust",
+      "cool shadows",
+      "warm wood grain",
+      "classroom interior",
+      "casual break",
+      "side-angled view",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "natural light",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -58,6 +72,41 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "In a crisp three-quarter medium shot at a sunlit classroom desk, she sits resting her cheek in one hand with a poised friendly smile while her other hand turns an eraser beside her notebook in bright noon light."
+    "animaCaption": "She sits at a windowside school desk, resting her cheek in one hand while gazing out at the afternoon sky. An open notebook, ballpoint pen, and zippered pencil case sit directly in front of her. Nearby clutter includes eraser shavings, a tilted eraser, and a half-finished juice box. Tall windows with billowing sheer curtains bright-frame the left while empty desks and a chalkboard recede right. Bright sunlight meets cool interior shade as dust motes float in a side-angled wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall classroom window with billowing white sheer curtains",
+        "bbox": [
+          0.02,
+          0.02,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "a wooden desk cluttered with an open notebook and juice box",
+        "bbox": [
+          0.58,
+          0.14,
+          0.9,
+          0.42
+        ]
+      },
+      {
+        "caption": "rows of empty classroom desks beside a green chalkboard",
+        "bbox": [
+          0.22,
+          0.7,
+          0.72,
+          0.98
+        ]
+      }
+    ]
   }
 }

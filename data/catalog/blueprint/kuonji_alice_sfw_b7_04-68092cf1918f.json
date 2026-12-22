@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "kuonji_alice_sfw_b7_04",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1626,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "kuonji_alice_sfw_b7_04",
-    "title": "久远寺有珠 · 洋馆月桂的黑色花嫁",
+    "title": "久远寺有珠 · 洋馆月桂树下的蓝鸟",
     "category": "圣洁花嫁",
     "characterId": "kuonji_alice",
     "outfitId": "sfw_bridal",
-    "description": "有珠穿着端庄黑色婚纱坐在月桂树下，头纱边缘绣着细小的银色符文；她把捧花放在膝上，抬手让一只蓝鸟停在指尖，黑色眼眸向镜头递来克制的邀请。",
+    "description": "黄昏清幽的洋馆月桂庭院里，她静坐在古老石椅上抬起手指承接落下的蓝鸟，膝放白花束安静凝望。",
     "location": "Kuonji manor laurel garden",
-    "action": "月桂树下坐姿承接蓝鸟，头纱银符微光，克制地向镜头发出邀请",
+    "action": "坐在月桂树下石椅上抬起手指承接落下的蓝鸟，膝放捧花静静凝望",
     "timeOfDay": "黄昏",
-    "lighting": "quiet violet light and small silver rune glows",
-    "camera": "medium full shot, vertical framing",
-    "mood": "魔女不动声色的花嫁邀请",
+    "lighting": "柔和暮色天光透过层叠月桂枝叶洒下幽青冷辉，洋馆远窗透出一星暖琥珀光",
+    "camera": "slightly elevated three-quarter garden view, candid wide shot, shallow depth of field",
+    "mood": "幽寂、童话、古雅洋馆暮色里的沉静凝望",
     "sceneTags": [
       "wedding_dress",
       "bridal_veil",
@@ -29,21 +29,37 @@
       "rare_invitation",
       "twilight"
     ],
-    "promptProse": "Alice lets the bluebird perch on her raised finger, her bouquet resting on her lap beneath the laurel tree. Silver runes glimmer along her veil as she looks toward the viewer through the violet dusk.",
+    "promptProse": "She sits quietly upon a moss-touched stone bench beneath sweeping laurel branches in a manor garden, lifting one finger softly so a tiny bluebird perches while gazing sideways calmly above a white bouquet on her lap. Wrought-iron railings, weathered stone urns overflowing with pale ivy, and a curved gravel path encircle the tranquil clearing. Scattered glossy laurel leaves, soft damp moss patches, and a few fallen white petals linger gently near her feet. On the left, dense evergreen shrubs rise into cool shadows beneath an evening sky; on the right, the stone facade of a gothic manor displays mullioned windows glowing faintly with warm amber light; in the background, dark cypress silhouettes fade into twilight mist. Cool slate-blue dusk brushes smooth feathers against tiny warm window glow as mist drifts low, framed from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "bluebird",
-      "sitting",
-      "laurel",
-      "courtyard",
-      "twilight",
-      "raised finger",
-      "bouquet on lap",
-      "looking at viewer",
-      "glowing runes",
-      "cowboy shot"
+      "sitting on stone bench",
+      "looking sideways at bluebird",
+      "tiny bluebird perched on finger",
+      "white flower bouquet",
+      "manor laurel garden",
+      "moss-touched carved stone",
+      "sweeping laurel branches",
+      "wrought-iron railings",
+      "weathered stone urn",
+      "trailing pale ivy",
+      "curved gravel path",
+      "fallen glossy leaves",
+      "damp velvet moss",
+      "near her feet",
+      "gothic stone manor facade",
+      "warm amber window glow",
+      "dark cypress silhouettes",
+      "rising twilight mist",
+      "cool slate-blue dusk",
+      "delicate feather detail",
+      "quiet fairy-tale stillness",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "classical gothic garden"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -53,6 +69,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "The bluebird perches on her raised finger while the bouquet rests on her lap beneath the laurel tree."
+    "animaCaption": "She sits still on a mossy carved stone bench under dark laurel trees, raising one slender finger for a bluebird to perch while looking sideways peacefully beside a white bouquet on her lap. Wrought-iron railings, a weathered stone urn with ivy, and a pale gravel path frame the clearing. Fallen glossy laurel leaves, damp moss, and stray white petals cover the ground near her feet. Dense green shrubs crowd the left, a gothic manor with one warm amber window rises right, and cypress silhouettes fade into mist behind. Cool twilight blue contrasts amber window warmth in an elevated wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a weathered stone urn overflowing with trailing ivy",
+        "bbox": [
+          0.4,
+          0.08,
+          0.82,
+          0.25
+        ]
+      },
+      {
+        "caption": "a gothic manor window glowing warmly in dusk shadow",
+        "bbox": [
+          0.14,
+          0.76,
+          0.56,
+          0.94
+        ]
+      },
+      {
+        "caption": "a tiny bluebird perched lightly beside a white bouquet",
+        "bbox": [
+          0.36,
+          0.24,
+          0.5,
+          0.38
+        ]
+      }
+    ]
   }
 }

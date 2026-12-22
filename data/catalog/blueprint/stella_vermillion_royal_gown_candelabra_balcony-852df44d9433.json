@@ -1,53 +1,96 @@
 {
   "kind": "blueprint",
   "id": "stella_vermillion_royal_gown_candelabra_balcony",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2735,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "stella_vermillion_royal_gown_candelabra_balcony",
     "characterId": "stella_vermillion",
     "outfitId": "vermillion_royal_gown",
-    "title": "史黛菈 · 王宫露台的法米利昂皇家礼服",
+    "title": "史黛菈 · 王宫露台烛光夜风",
     "category": "礼服名流",
-    "description": "法米利昂王宫高耸的观景露台上，夜空漫天星斗。史黛菈身穿一袭奢华尊贵的深红露肩皇家晚礼服，华丽的金色刺绣在烛台光芒下流光溢彩。火红的长双马尾在晚风中狂舞，衬托出傲视天下的皇女威严与天生丽质的娇媚。她单手按在胸口，红眸灼灼生辉，向你倾吐着作为皇女与恋人的无上忠贞。",
-    "action": "王宫高耸的观景露台上，夜空漫天星斗，史黛菈身穿一袭奢华尊贵的深红露肩皇家晚礼服",
-    "recommendedSize": "832x1216",
-    "location": "magnificent royal palace balcony overlooking illuminated kingdom under stars",
+    "description": "王宫大理石露台夜景，她斜倚在冰凉的石质护栏上仰望星幕与山下灯火，一侧铸金烛台火光摇曳。",
+    "action": "斜倚王宫大理石露台石栏，一手轻扶栏沿，仰望远处星夜与灯火通明的王国",
+    "recommendedSize": "1536x960",
+    "location": "星夜下俯瞰灯火王国的宏伟王宫大理石露台",
     "timeOfDay": "night",
-    "lighting": "rich golden candelabra glow paired with dramatic starry night sky",
-    "camera": "full_body",
-    "mood": "神圣与端庄",
-    "promptProse": "Standing on a grand palace balcony under starry skies, Stella Vermillion wears a lavish crimson royal gown with gold embroidery. The night wind whips her long red twintails as she looks forward with proud, passionate devotion. Flickering golden candlelight from an ornate multi-branch candelabra illuminates the royal balcony, clashing dramatically with cool blue starlight across the heavens.",
+    "lighting": "金色烛台暖光与清冷星月蓝光形成冷暖对比，石面泛起柔和高光",
+    "camera": "略高机位四分之三侧面抓拍，广角景深，留出夜空与王国远景",
+    "mood": "静谧庄重、辽阔浪漫",
+    "promptProse": "She leans sideways against the carved marble balustrade of a grand royal balcony, resting one hand on the stone coping while gazing out toward the starry horizon and illuminated kingdom below. A tall gilded candelabra loaded with flickering ivory tapers burns beside a small round stone side table holding a crystal goblet. Melted wax pools across the brass saucer, a folded parchment letter rests under a brass paperweight, and loose night-blooming rose petals cling to the damp flagstones near her feet. Carved stone arches frame the shadowy palace facade to the left, while the terraced balcony opens onto distant castle spires and glittering city lights on the right. Warm candlelight contrasts against cool starlit indigo shadows as a gentle breeze drifts candle smoke across a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "twintails",
-      "evening gown",
-      "royal clothes",
-      "off-shoulder dress",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "balcony",
-      "palace",
-      "night sky",
-      "stars",
-      "wind",
-      "passionate gaze",
-      "looking at viewer",
-      "full body",
-      "candelabra",
-      "candlelight",
-      "starlight"
+      "royal palace balcony",
+      "marble balustrade",
+      "leaning against railing",
+      "looking out",
+      "side profile",
+      "gilded candelabra",
+      "flickering candles",
+      "melted wax",
+      "stone side table",
+      "crystal goblet",
+      "parchment letter",
+      "brass paperweight",
+      "rose petals",
+      "damp flagstones",
+      "carved stone arches",
+      "illuminated kingdom",
+      "distant castle spires",
+      "city lights",
+      "starry night sky",
+      "night breeze",
+      "drifting smoke",
+      "warm candlelight",
+      "cool moonlight",
+      "chiaroscuro",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "atmospheric perspective"
     ],
     "negativeTokens": [],
-    "animaCaption": "Stella standing on a royal balcony under the stars in an opulent crimson gown. Flickering golden candlelight from an ornate multi-branch candelabra illuminates the royal balcony, clashing dramatically with cool blue starlight across the heavens.",
+    "animaCaption": "She leans against the carved marble balustrade of a royal palace balcony, one hand resting on the stone edge as she looks out toward the glowing kingdom below. A tall gilded candelabra and a low stone table with a crystal goblet occupy the foreground beside the railing. Drips of cooled wax, a folded parchment note, and scattered rose petals rest on the stone flagstones near her feet. Shadowed palace arches rise to the left, while distant spires and starry city lights stretch across the right. Warm amber candlelight meets cool blue starlight as flame plumes sway in a slightly elevated three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall gilded candelabra with flickering ivory tapers and melted wax pools",
+        "bbox": [
+          0.28,
+          0.14,
+          0.82,
+          0.28
+        ]
+      },
+      {
+        "caption": "small stone side table with a crystal goblet and folded parchment letter",
+        "bbox": [
+          0.58,
+          0.66,
+          0.88,
+          0.84
+        ]
+      },
+      {
+        "caption": "carved marble balustrade overlooking distant illuminated kingdom spires",
+        "bbox": [
+          0.48,
+          0.02,
+          0.92,
+          0.98
+        ]
+      }
+    ]
   }
 }

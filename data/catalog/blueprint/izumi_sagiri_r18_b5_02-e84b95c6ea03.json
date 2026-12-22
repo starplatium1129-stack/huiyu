@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_r18_b5_02",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1534,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "izumi_sagiri_r18_b5_02",
     "title": "和泉纱雾 · 清晨洗衣间的小帮忙",
     "category": "居家日常",
     "characterId": "izumi_sagiri",
-    "description": "清晨的洗衣间里，纱雾穿薄荷色抓绒连帽衫和藏蓝家居长裤，站在洗衣机旁确认洗涤设置。一手轻按控制键，另一手将刚漂洗好的衬衫袖口提离机门，认真避免布料再次沾到水。窗边晨光照出门封上细小的水珠。",
-    "location": "家中洗衣间",
-    "action": "一手确认洗衣机设置，另一手把湿衬衫袖口提离机门。",
+    "description": "清晨的家中洗衣间洁净明亮，她蹲在滚筒洗衣机门前，一手轻按控制面板确认定时，另一手将刚洗好的湿润白麻布提离机门。",
+    "location": "晨光洒入的家中洗衣间",
+    "action": "蹲在滚筒洗衣机前侧身低头，一手查看液晶按钮设定，另一手轻轻提起湿润的折叠白麻布",
     "timeOfDay": "清晨",
-    "lighting": "soft dawn window light on the machine door and damp shirt cuff",
-    "camera": "side three-quarter view, medium shot",
-    "mood": "认真帮忙、清晨安静",
+    "lighting": "磨砂小窗洒进清冽早晨日光，瓷砖地面与金属机门泛着洁净柔和的冷白微光",
+    "camera": "略低角度的斜侧广角抓拍，凸显明亮居家动线与前景洗衣篮细节",
+    "mood": "清晨清爽、居家细碎、安静温柔",
     "sceneTags": [
       "laundry_room",
       "washing_machine",
@@ -28,21 +28,37 @@
       "three_quarter_view",
       "medium_shot"
     ],
-    "promptProse": "Framed from a natural three-quarter side angle inside a bright morning laundry room, Sagiri adjusts the washing-machine controls with one hand while guiding a freshly rinsed shirt cuff clear of the open drum. Soft dawn window light catches tiny droplets on the rubber seal.",
+    "promptProse": "She crouches neatly on pale ceramic tiles in front of a front-loading washing machine, looking down carefully as one hand adjusts the glowing dial and the other lifts folded linen cloth clear of the drum. Foreground details feature a woven plastic laundry basket, a translucent detergent cap, and a small bottle of fabric softener. Everyday clutter gathers along the side ledge with wooden clothespins in a cup, a spare sponge, and faint damp footprints near the drain. White wall cabinets mount along the left while frosted window glass floods the right background with cool morning haze. Soft daylight gleams across chrome trim and damp linen as faint water droplets bead on the glass door, captured in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "laundry room",
+      "crouching on tiles",
+      "looking down",
+      "home laundry room",
       "washing machine",
-      "holding shirt",
-      "standing",
-      "morning",
-      "window light",
-      "wet shirt",
+      "control dial",
+      "folded linen cloth",
+      "laundry basket",
+      "detergent cap",
+      "softener bottle",
+      "wooden clothespins",
+      "ceramic tile floor",
+      "wall cabinets",
+      "frosted window",
+      "chrome door trim",
       "water droplets",
-      "side three-quarter view",
-      "medium shot"
+      "morning daylight",
+      "cool white glow",
+      "soft shadows",
+      "clean home mood",
+      "quiet chore",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "natural grain",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "kreaStyleHint": "anime_slice_of_life",
     "animaStyleHint": "anime_slice_of_life",
@@ -55,6 +71,41 @@
       "home"
     ],
     "compositionIntent": "single",
-    "animaCaption": "Captured from a quiet three-quarter side angle in a dawn-lit laundry room, Sagiri checks the washing-machine dial with one hand while lifting a damp shirt sleeve clear of the door with the other."
+    "animaCaption": "She crouches before a front-loading washing machine, looking down while turning the dial and lifting folded linen cloth. A laundry basket, detergent cap, and softener bottle sit in the foreground. Clothespins in a cup and a sponge clutter the ledge. Wall cabinets line the left while frosted morning windows glow on the right. Clean morning daylight reflects softly off polished chrome trim and damp glass droplets inside the quiet room, framed in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "front-loading washing machine with glass door",
+        "bbox": [
+          0.24,
+          0.04,
+          0.86,
+          0.34
+        ]
+      },
+      {
+        "caption": "woven laundry basket with detergent cap",
+        "bbox": [
+          0.68,
+          0.68,
+          0.94,
+          0.94
+        ]
+      },
+      {
+        "caption": "frosted window glowing with morning light",
+        "bbox": [
+          0.1,
+          0.72,
+          0.44,
+          0.95
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "reed_arknights_museum_close",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3094,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "reed_arknights_museum_close",
     "characterId": "reed_arknights",
     "outfitId": "velvet_fern",
-    "title": "焰影苇草 · 展厅里的一句话",
+    "title": "焰影苇草 · 闭馆前博物馆的静谧凝视",
     "category": "亲密时刻",
-    "description": "展厅即将关门，她靠近一些，悄声问下次能不能再陪她来看这幅画，语尾带着一点期待。",
-    "location": "博物馆",
-    "action": "侧身靠近，低声说出邀请",
+    "description": "傍晚即将闭馆的寂静博物馆展厅里，她独自坐在中央皮革长凳上仰望古典油画，聚光灯在她与画框间投下宁静光影。",
+    "location": "傍晚闭馆前的安静古典艺术展厅",
+    "action": "坐在博物馆静谧展厅皮凳上仰望古典油画",
     "timeOfDay": "傍晚",
-    "lighting": "展柜暖光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "定向轨道聚光灯聚焦画作与长凳，四周深色展墙沉入安静阴影",
+    "camera": "略高斜侧广角抓拍，利用画框阵列与大理石基座制造纵深",
+    "mood": "沉静悠远，艺术余韵与微弱孤寂交织",
     "sceneTags": [
       "leaning toward viewer",
       "looking at viewer",
@@ -26,31 +26,82 @@
       "warm light",
       "medium close-up"
     ],
-    "promptProse": "As the museum galleries quiet down before evening closing, Reed turns from a framed classical canvas and leans toward the viewer with a hopeful, bashful smile. Soft directional spotlights trace the contours of the hall's marble pedestals and wooden flooring.",
-    "animaCaption": "Turning slightly from a framed canvas before closing time, she leans closer with a shy, hopeful smile to whisper an invitation to return together. Warm gallery spotlights trace the marble pedestals in the quiet hall.",
+    "promptProse": "She sits quietly on a dark tufted leather museum bench in the empty gallery, looking upward in absorption at a large gilt-framed classical oil painting while her hands rest folded beside her. A paper exhibition guide map, a slim admission ticket stub, and a brass placard pedestal stand near the bench corner along the glossy stone aisle. A faint heel scuff reflection, a tiny curled map corner, and velvet stanchion rope links rest cleanly near her feet on the polished parquet. Massive framed landscape canvases bathed in spotlights line the left wall, while white marble sculpture pedestals recede into dim evening corridors on the right. Warm directional gallery spotlights contrast softly against cool dusky hall shadows as dust drifts slowly inside the light cones in a slightly elevated three-quarter wide shot with depth of field.",
+    "animaCaption": "Sitting on a tufted leather bench in the empty gallery, she looks upward intently at a gilt-framed classical painting. An exhibition map, a ticket stub, and a brass placard pedestal rest nearby along the quiet aisle. Polished parquet reflections and velvet stanchion ropes sit near her feet. Spotlighted framed canvases line the left wall, while marble sculpture pedestals recede into dim halls on the right. Warm directional spotlights contrast with cool dusk shadows as dust floats in a slightly elevated wide shot.",
     "promptTokens": [
-      "standing",
-      "leaning forward",
-      "looking at viewer",
-      "shy",
-      "gentle smile",
-      "museum",
-      "painting",
-      "gallery",
-      "indoors",
+      "1girl",
+      "solo",
+      "sitting",
+      "leather bench",
+      "looking up",
+      "calm expression",
+      "dragon horns",
+      "museum gallery",
+      "oil painting",
+      "gilt frame",
+      "exhibition map",
+      "ticket stub",
+      "brass placard",
+      "velvet rope",
+      "stanchion",
+      "marble pedestal",
+      "polished parquet",
+      "empty hall",
+      "directional spotlight",
+      "warm light",
+      "cool shadows",
       "evening",
-      "spotlight",
-      "warm lighting",
-      "upper body",
-      "three-quarter view"
+      "quiet atmosphere",
+      "dust motes",
+      "classical art",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "large gilt-framed classical oil painting under spotlight",
+        "bbox": [
+          0.06,
+          0.02,
+          0.6,
+          0.3
+        ]
+      },
+      {
+        "caption": "white marble sculpture pedestal in quiet corridor",
+        "bbox": [
+          0.24,
+          0.72,
+          0.84,
+          0.96
+        ]
+      },
+      {
+        "caption": "brass placard stand and velvet stanchion rope",
+        "bbox": [
+          0.58,
+          0.12,
+          0.88,
+          0.3
+        ]
+      }
+    ]
   }
 }

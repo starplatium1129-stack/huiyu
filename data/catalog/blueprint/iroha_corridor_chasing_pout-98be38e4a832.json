@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "iroha_corridor_chasing_pout",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 363,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "iroha_corridor_chasing_pout",
-    "title": "一色彩羽 · 走廊小跑追赶的娇嗔鼓腮",
+    "title": "一色彩羽 · 黄昏走廊窗台的俏皮小憩",
     "category": "校园日常",
     "characterId": "isshiki_iroha",
     "outfitId": "official_sobu_uniform",
-    "description": "抱着一沓学生会文件的彩羽一路小跑追赶。文件挡在胸前，两只脚在地板上踏出清脆声响。追上你之后她微微喘息，有些生气地鼓起腮帮子仰视，蜜茶色微卷发随步伐轻晃。",
+    "description": "放学后夕阳染金的高中教学楼走廊里，她抱紧学生会文件夹倚靠在窗台边喘息，鼓着腮帮侧首望向窗外晚霞。",
     "location": "总武高中教学楼黄昏走廊",
-    "action": "小跑追赶手抱文件喘息，鼓腮娇嗔仰视，百褶裙轻扬",
+    "action": "抱紧学生会文件夹倚在黄昏走廊窗台边喘息，鼓着腮帮望向窗外晚霞",
     "timeOfDay": "放学后夕阳",
-    "lighting": "走廊一整排落地窗透入的橘红色斜阳",
-    "camera": "full body, eye level",
-    "mood": "活力学妹、娇蛮撒娇",
+    "lighting": "低角度橙红夕阳穿透宽大推拉窗洒满磨砂地板，室内走廊背光处泛着柔和蓝紫影调",
+    "camera": "angled corridor three-quarter view, candid wide shot, depth of field",
+    "mood": "鲜活、娇俏、放学后黄昏里的轻松小插曲",
     "sceneTags": [
       "hallway",
       "corridor",
@@ -29,20 +29,38 @@
       "sunset",
       "golden_hour"
     ],
-    "promptProse": "Iroha takes the last hurried step toward the viewer with the council papers held firmly in both arms, cheeks puffed in a playful pout. Orange sunset stripes the corridor floor beneath her.",
+    "promptProse": "She leans slightly out of breath against the wooden windowsill of a quiet high-school hallway, hugging blue council folders close with puffed cheeks while gazing sideways at the sunset sky. The sliding aluminum window sits cracked open beside a printed flyer pinned to the bulletin board and a small pen near the sill. Stray paper sheets slip crooked inside the folder while faint scuff lines mark the waxed linoleum near her feet. On the left, sunlit glass windows throw bright angled trapezoids across the empty floor; on the right, sliding classroom doors line up beside locker cabinets; in the background, a glowing stairwell window fades into amber dusk. Rich orange-gold sunset cuts against cool lavender corridor shadows as breeze flutters pinned papers, framed from an angled three-quarter wide shot with soft depth of field.",
     "promptTokens": [
-      "school hallway",
-      "running",
-      "holding papers",
-      "pouting",
-      "flustered blush",
-      "looking at viewer",
-      "sunset",
-      "window light",
-      "cowboy shot"
+      "leaning on windowsill",
+      "looking sideways out window",
+      "puffed cheeks pout",
+      "hugging blue folders",
+      "high school corridor",
+      "waxed linoleum floor",
+      "sliding glass windows",
+      "wooden windowsill",
+      "printed bulletin flyer",
+      "plastic ballpoint pen",
+      "crooked paper edges",
+      "near her feet",
+      "wooden classroom doors",
+      "hallway locker cabinets",
+      "distant stairwell glow",
+      "orange-gold sunset light",
+      "angled sunlight trapezoids",
+      "cool lavender shadows",
+      "fluttering paper edge",
+      "evening breeze",
+      "after-school quiet",
+      "angled corridor view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "playful candid moment"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -51,6 +69,41 @@
       "daily",
       "school"
     ],
-    "animaCaption": "Chasing after the viewer through the sunset hallway with papers in hand, she pouts with an embarrassed blush."
+    "animaCaption": "She leans against a sunny school corridor windowsill, hugging a stack of blue folders tightly with slightly puffed cheeks as she looks sideways out at the evening sky. An open sliding window, a pinned bulletin flyer, and a small white pen rest close along the ledge. Slightly crooked paper corners peek from the folder while bright waxed floor scuffs appear near her feet. Tall sunset windows stretch down the left wall, wooden classroom doors line the right, and a bright stairwell glows in the distance. Warm orange dusk contrasts cool lavender shadows as breeze lifts the flyer edge in an angled wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.87,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "open sliding glass windows glowing with orange sunset light",
+        "bbox": [
+          0.08,
+          0.04,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "a cork bulletin board holding small school flyers",
+        "bbox": [
+          0.22,
+          0.72,
+          0.56,
+          0.9
+        ]
+      },
+      {
+        "caption": "a blue plastic council folder tucked near the windowsill",
+        "bbox": [
+          0.54,
+          0.58,
+          0.74,
+          0.72
+        ]
+      }
+    ]
   }
 }

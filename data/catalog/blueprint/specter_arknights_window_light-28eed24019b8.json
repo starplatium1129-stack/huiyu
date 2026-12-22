@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "specter_arknights_window_light",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3034,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "specter_arknights_window_light",
     "characterId": "specter_arknights",
     "outfitId": "white_current",
-    "title": "幽灵鲨 · 窗边的邀请",
+    "title": "幽灵鲨 · 雨夜窗边的煤油灯影",
     "category": "亲密时刻",
-    "description": "她在窗边伸出手，等你走近才说，今晚没有潮声，也可以一起听雨。",
+    "description": "夜晚细雨不断敲打玻璃，她背倚雕花木窗框安静坐在宽大窗台上，指尖轻触冰凉窗玻璃，侧首凝望窗外迷蒙夜雨与窗台摇曳的煤油灯影。",
     "location": "休息室窗边",
-    "action": "伸手邀请，倚窗注视镜头",
+    "action": "背倚雕花木窗框坐于宽大窗台，指尖轻触窗玻璃凝望夜雨与煤油灯",
     "timeOfDay": "夜晚",
-    "lighting": "窗边暖灯",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "窗台煤油灯散发浓暖琥珀微光，与窗外清冷幽蓝雨夜形成鲜明光影对照",
+    "camera": "side-angled three-quarter candid wide shot across rain-streaked glass",
+    "mood": "静谧、略带孤清、电影感十足的雨夜",
     "sceneTags": [
       "leaning against window",
       "reaching toward viewer",
@@ -27,32 +27,81 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "Leaning back against an antique mullioned window frame as rain pours through the night, Specter extends an open, pale hand toward the viewer with a gentle, hypnotic smile. A single kerosene lantern on the nearby sill casts warm, flickering orange light across her dark lace cuffs, water droplets running down the glass, and the seductive invitation in her crimson eyes.",
-    "animaCaption": "Against a rain-streaked mullioned window at night, she reaches an open hand toward you with a gentle, inviting smile. A flickering kerosene lantern on the sill casts warm amber light across her ruffled cuffs.",
+    "promptProse": "She sits tucked against a carved dark-wood window frame on a wide cushioned sill, gazing sideways out through rain-streaked glass while one fingertip traces a slow droplet. Right beside her glows a vintage brass kerosene lamp throwing warm golden arcs across a closed leather-bound book. Everyday cozy details include a small china saucer holding cooled tea, a folded soft blanket bunched behind her shoulder, and glistening condensation fog near the lower window corner. Heavy dark wood paneling and rain-beaded mullions anchor the left edge, while blurred blue night gardens and swaying wet branches vanish into the right exterior darkness. Warm flickering amber light opposes deep midnight blue as raindrops trail down the pane, framed from a side-angled three-quarter candid wide shot.",
+    "animaCaption": "She sits leaning against a carved wooden frame on a wide window sill, gazing sideways through rain-streaked glass as one finger touches a droplet. A vintage brass kerosene lamp glows brightly beside a closed leather-bound book. A china tea saucer, bunched soft blanket, and fogged lower glass complete the cozy nook. Dark paneling and wet mullions frame the left while blurred blue rain-swept trees fade right. Warm amber flame meets cool night blue in a side-angled three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "leaning against window",
-      "mullioned window",
-      "reaching toward viewer",
-      "open hand",
-      "looking at viewer",
-      "gentle smile",
-      "rain on window",
-      "kerosene lantern",
-      "night",
-      "lantern light",
-      "warm lighting",
-      "upper body",
-      "eye level"
+      "sitting",
+      "leaning against frame",
+      "looking out window",
+      "looking sideways",
+      "touching glass",
+      "rain-streaked window",
+      "carved wood frame",
+      "wide window sill",
+      "brass kerosene lamp",
+      "flickering flame",
+      "leather-bound book",
+      "china saucer",
+      "soft blanket",
+      "condensation fog",
+      "trailing raindrops",
+      "wood paneling",
+      "window mullions",
+      "wet branches",
+      "night garden",
+      "amber glow",
+      "midnight blue",
+      "warm-cool contrast",
+      "quiet lounge",
+      "rainy night",
+      "side-angled view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "a vintage brass kerosene lamp casting warm amber light on a book",
+        "bbox": [
+          0.46,
+          0.14,
+          0.82,
+          0.32
+        ]
+      },
+      {
+        "caption": "rain-streaked dark windowpanes overlooking blurred wet night branches",
+        "bbox": [
+          0.04,
+          0.7,
+          0.68,
+          0.98
+        ]
+      },
+      {
+        "caption": "a folded soft blanket bunched along the wide cushioned window sill",
+        "bbox": [
+          0.62,
+          0.1,
+          0.88,
+          0.36
+        ]
+      }
+    ]
   }
 }

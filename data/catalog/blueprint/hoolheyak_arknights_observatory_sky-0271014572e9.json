@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "hoolheyak_arknights_observatory_sky",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2902,
   "createdAt": "2026-11-04T04:19:24.444282600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "hoolheyak_arknights_observatory_sky",
     "characterId": "hoolheyak_arknights",
     "outfitId": "observatory_ink",
     "title": "霍尔海雅 · 观星台的天图",
     "category": "泰拉日常",
-    "description": "观星台上风很轻，她把星图压在栏杆上，沿着纸上的线辨认天上的亮点，偶尔与你交换一个猜测。",
-    "location": "观星台",
-    "action": "展开星图辨认夜空",
+    "description": "夜幕深邃的观星台穹顶敞开，她俯身倚在黄铜星图讲台前铺开泛黄星图，一手轻捏黄铜圆规，仰头与星轨比对夜空星位。",
+    "location": "穹顶微启的夜间古老观星台与黄铜讲台",
+    "action": "倚在黄铜讲台边缘展开星图卷轴，轻抬眼帘望向穹顶之外闪亮的星空",
     "timeOfDay": "夜晚",
-    "lighting": "星光与小台灯",
-    "camera": "远景，人物和夜空同框",
-    "mood": "沉思",
+    "lighting": "讲台小提灯散发暖金微光，穹顶倾泻下清冷银蓝星辉",
+    "camera": "略低斜三分之二广角构图，拉阔穹顶星空比例",
+    "mood": "神秘、澄澈而富有探索诗意的深夜",
     "sceneTags": [
       "standing",
       "holding star chart",
@@ -26,28 +26,78 @@
       "night",
       "wide shot"
     ],
-    "promptProse": "Under the vast open dome of a classical brass observatory, Ho'olheyak leans over a sweeping star chart unrolled on the stone parapet, tracing celestial trajectories with an elegant fingertip. The night sky is awash in shimmering nebulae and crystalline stars, while warm brass lantern light and soft moonlight illuminate her silhouette and serpentine tail against the cosmic backdrop.",
-    "animaCaption": "Beneath the open observatory dome, she leans over a star chart on the stone parapet, tracing a celestial path with one fingertip. Warm lantern light and cool moonlight frame her silhouette against the starry nebula sky.",
+    "promptProse": "She leans gracefully across a slanted brass drafting lectern inside a domed stone observatory, flattening a scrolled parchment star chart while looking up through the open shutter toward bright constellations. On the oak rim sit brass dividers, an inked glass vial, and a heavy spherical armillary model gleaming in dim lamplight. Curled chart weights, soft wax drips, and tiny graphite shavings clutter the narrow shelf near her forearms. A monumental brass telescope barrel sweeps along the left curve, circular iron gallery stairs ascend right, and deep sapphire night clouds drift beyond the open rear dome. Warm amber lantern glow contrasts against crisp silvery starlight in a low-angle candid three-quarter wide shot.",
+    "animaCaption": "She leans over a brass drafting lectern in the stone observatory, spreading a star chart while looking up through the open dome at constellations. Brass dividers, an ink vial, and a gleaming armillary sphere rest along the ledge. Paper weights, wax drips, and faint shavings scatter across the wooden rim. A giant brass telescope rises on the left, iron stairs curve right, and starry sky fills the rear opening. Warm amber lamplight meets cool silver starlight in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "observatory dome",
-      "stone parapet",
+      "leaning on lectern",
+      "looking up",
+      "off-camera gaze",
+      "brass lectern",
       "star chart",
-      "tracing",
-      "nebula",
-      "stars",
-      "moonlight",
-      "warm lantern light",
-      "snake tail",
-      "wide shot"
+      "parchment scroll",
+      "brass dividers",
+      "ink vial",
+      "armillary sphere",
+      "brass telescope",
+      "stone observatory",
+      "open dome",
+      "constellations",
+      "iron spiral stairs",
+      "wax drips",
+      "graphite shavings",
+      "lantern glow",
+      "silver starlight",
+      "warm cool contrast",
+      "sapphire night",
+      "mysterious mood",
+      "fantasy astronomy",
+      "low-angle view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.85,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "giant brass observatory telescope barrel",
+        "bbox": [
+          0.08,
+          0.03,
+          0.72,
+          0.29
+        ]
+      },
+      {
+        "caption": "gleaming brass armillary sphere model",
+        "bbox": [
+          0.54,
+          0.66,
+          0.8,
+          0.88
+        ]
+      },
+      {
+        "caption": "open dome framing starry night sky",
+        "bbox": [
+          0.04,
+          0.38,
+          0.28,
+          0.78
+        ]
+      }
+    ]
   }
 }

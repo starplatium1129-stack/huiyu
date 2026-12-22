@@ -1,46 +1,55 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_garden_walk",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 991,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:42:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
-    "action": "花丛间散步闻花",
-    "camera": "three-quarter cowboy shot along sunlit palace flower border with soft garden depth",
+    "action": "蹲在白石花坛旁的碎石小径上，一手轻护花茎一手托住玫瑰花朵，低头温柔轻嗅花香",
+    "camera": "略低的斜侧广角构图，前景盛放蔷薇簇拥出层次丰富的皇家花园纵深，宽画幅",
     "category": "温馨日常",
     "characterId": "krista_lenz",
     "coverageTags": [
       "daily"
     ],
-    "description": "王宫花园的午后，希斯特里亚脱下繁复的朝服换上浅色大衣，在花丛间慢慢踱步，金色长发披散下来，她弯腰轻嗅一朵白花——「这里的玫瑰，比墙外的野花要安静得多。」",
+    "description": "明媚的王宫花园花香浮动，她屈膝蹲在白石花坛边，指尖轻托一朵盛开的浅黄玫瑰低头轻嗅，微风吹动身旁修剪整齐的绿篱。",
     "id": "krista_lenz_garden_walk",
-    "lighting": "花园柔光",
-    "location": "王宫花园",
-    "mood": "平和恬淡",
+    "lighting": "通透晴光洒满白石雕栏与半透明花瓣，在砾石小径投下细腻斑驳的枝叶阴影",
+    "location": "阳光明媚的古典王宫花园",
+    "mood": "明丽温柔、宁静优雅、春日生机",
     "negativeTokens": [],
     "outfitId": "queen_casual",
-    "promptProse": "Framed in a gentle three-quarter cowboy shot along a blooming palace garden path, Historia pauses beside the rose bushes and leans forward with loose hair falling over her shoulder, lightly cradling a white rose stem to breathe in its scent with a serene expression. Soft afternoon sunlight filters across the petals and stone border.",
+    "promptProse": "She crouches gently on a raked gravel path beside a carved limestone rose bed, looking down softly as her fingertips lift a pale blooming rose near her face. Foreground props include lush clusters of dewy white roses, a brass garden watering spout, and a small wicker basket resting near her feet. Subtle garden clutter shows fallen pink petals on stone, curled moss along curbing, and a fluttering painted butterfly. A sculpted marble fountain anchors the left hedge alcove while pale palace stone balustrades and sunlit cypress trees rise in the right background. Clear bright daylight sparkles through translucent rose petals as wind gently sways the branches, captured in a low-angle three-quarter wide shot.",
     "promptTokens": [
+      "crouching on path",
+      "looking down",
       "palace garden",
-      "flower bed",
-      "white rose",
-      "standing",
-      "leaning forward",
-      "holding flower stem",
-      "smelling flower",
-      "closed eyes",
-      "serene smile",
-      "hair down",
-      "stone walkway",
-      "afternoon",
-      "soft golden sunlight",
-      "dappled light",
-      "cowboy shot",
+      "blooming roses",
+      "limestone rose bed",
+      "gravel walkway",
+      "wicker basket",
+      "brass spout",
+      "fallen petals",
+      "moss curbing",
+      "butterfly",
+      "marble fountain",
+      "sculpted hedge",
+      "palace balustrades",
+      "cypress trees",
+      "bright daylight",
+      "dappled leaf shadows",
+      "gentle breeze",
+      "royal serenity",
+      "translucent petals",
+      "low-angle wide shot",
       "three-quarter view",
-      "depth of field"
+      "candid framing",
+      "depth of field",
+      "soft pastel tones",
+      "fantasy estate"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "garden",
       "queen",
@@ -52,6 +61,41 @@
     ],
     "timeOfDay": "白天",
     "title": "希斯特里亚 · 王宫花园",
-    "animaCaption": "In a three-quarter cowboy shot in the palace garden, she leans forward gently cradling a white rose stem to smell its petals with a serene smile under soft afternoon sunlight."
+    "animaCaption": "She crouches on a gravel path beside a carved rose bed, looking down softly while holding a blooming pale rose. Dewy roses, a brass spout, and a wicker basket occupy the foreground. Fallen petals, moss curbing, and a butterfly dot the ground. A marble fountain stands on the left while palace balustrades and cypress trees rise on the right. Clear bright sunlight shines warmly through translucent pale rose petals swaying softly in the gentle garden breeze, framed in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "cluster of dewy pale roses on bush",
+        "bbox": [
+          0.46,
+          0.56,
+          0.8,
+          0.88
+        ]
+      },
+      {
+        "caption": "small wicker basket on gravel path",
+        "bbox": [
+          0.72,
+          0.08,
+          0.94,
+          0.3
+        ]
+      },
+      {
+        "caption": "sculpted marble fountain in garden",
+        "bbox": [
+          0.12,
+          0.03,
+          0.56,
+          0.28
+        ]
+      }
+    ]
   }
 }

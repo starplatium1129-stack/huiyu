@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "kuonji_alice_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3345,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:17.365591300+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kuonji_alice_lingerie_whisper",
     "characterId": "kuonji_alice",
-    "title": "久远寺有珠 · 鸦羽高阁的幽夜冷眸",
+    "title": "久远寺有珠 · 鸦羽高阁的幽夜花窗与古书",
     "category": "私密内衣",
-    "action": "坐在高背天鹅绒单人扶手椅中，双手抱着古老精装魔导书置于膝上，黑发冷艳垂肩，幽冷黑眸静静注视来人，不惊不喜如古潭无波。",
-    "location": "维多利亚风格老宅阁楼卧室，彩色花窗外高悬着冷冽银月",
+    "action": "端坐在高背天鹅绒单人扶手椅上，双手轻抚膝头古老精装典籍，垂眸凝视烫金书页",
+    "location": "维多利亚风格老宅阁楼卧室，彩色花窗外高悬冷冽银月",
     "timeOfDay": "午夜零点钟鸣时刻",
-    "lighting": "穿透哥特式尖顶花窗的银蓝月光，与壁炉残余的幽暗微火交织出冷暖反差",
-    "camera": "front view, medium shot",
-    "mood": "神秘幽邃，古典哥特魔女的绝对孤高与深邃魔性",
+    "lighting": "彩色花窗透入清冷月光，桌面低矮烛台摇曳微弱琥珀火苗，形成经典哥特冷暖对比",
+    "camera": "略微低仰的三分之二侧角广角构图，前景自然虚化黄铜烛台",
+    "mood": "幽静、古典、冷冽而充满神秘童话感",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "维多利亚风格老宅阁楼卧室，彩色花窗外高悬着冷冽银月。坐在高背天鹅绒单人扶手椅中，双手抱着古老精装魔导书置于膝上，黑发冷艳垂肩，幽冷黑眸静静注视来人，不惊不喜如古潭无波。 她微微抬眸轻语——“在午夜闯入魔女的闺阁……青子没有教过你，这需要付出怎样的代价吗？”",
+    "description": "午夜零点的维多利亚老宅阁楼里，冷冽银月高悬于彩色花窗外，她端坐在高背天鹅绒扶手椅上，双手轻抱精装古籍，幽冷目光静落书页。",
     "outfitId": "black_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,23 +40,40 @@
       "front_view"
     ],
     "promptTokens": [
-      "sitting",
-      "armchair",
-      "holding book",
-      "grimoire",
-      "expressionless",
-      "looking at viewer",
-      "stained glass",
-      "full moon",
-      "moonlight",
-      "gothic room",
-      "night",
-      "front view",
-      "medium shot"
+      "sitting calmly",
+      "holding ancient book",
+      "looking down",
+      "averted gaze",
+      "velvet armchair",
+      "leather grimoire",
+      "gilded pages",
+      "carved tea table",
+      "porcelain teacup",
+      "brass candlestick",
+      "melted wax",
+      "silver bookmark",
+      "antique keys",
+      "folded linen cloth",
+      "glass inkwell",
+      "quill pen",
+      "oak bookcases",
+      "stained-glass window",
+      "silver moon",
+      "curved staircase",
+      "cool moonlight",
+      "warm candlelight",
+      "gothic contrast",
+      "midnight",
+      "victorian attic",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "mystical atmosphere",
+      "cinematic"
     ],
     "negativeTokens": [],
-    "promptProse": "Centered in a Victorian attic bedroom lit by a cold full moon through tall stained-glass windows, Alice sits composed in an antique armchair with both hands resting on a heavy bound grimoire, fixing the intruder with a still, wintry gaze.",
-    "animaCaption": "Seated upright and symmetrical in a high-backed velvet armchair before stained-glass attic windows flooded with cold silver moonlight, she cradles an antique leather grimoire on her lap wearing a midnight-teal velvet gothic slip dress with black spiderweb lace and a silver cameo clasp.",
+    "promptProse": "She sits composed inside a tall-backed dark velvet armchair in a Victorian gothic attic, resting both hands atop an ancient leather-bound grimoire while looking down quietly at its gilded cover. Nearby sit a carved round tea table holding a delicate porcelain teacup and a flickering brass candlestick ringed with cooled wax. Clutter includes a silver bookmark ribbon, stacked antique keys resting beside a folded dark linen cloth near her feet, and a quill pen propped inside a glass inkwell. To the left rise dark arched oak bookcases packed with leather folios, to the right a tall stained-glass lancet window frames the luminous silver moon against midnight clouds, and a narrow curved staircase recedes behind her. Cool silvery moonbeams clash gently with warm amber candlelight as tiny dust motes drift upward, in a low-angle three-quarter candid wide shot with depth of field.",
+    "animaCaption": "She sits calmly in a tall dark velvet armchair, holding a leather-bound grimoire while looking down at its gilded pages. A carved table holds a porcelain teacup and a brass candlestick in the midground. Clutter includes a silver bookmark, antique keys, a folded dark cloth, and an inkwell with a quill. Arched oak bookcases stand on the left, a moonlit stained-glass window fills the right, and a curved stair recedes behind her. Cool moonlight contrasts with warm candlelight as dust drifts softly, framed in a low-angle three-quarter candid wide shot.",
     "nsfwTokens": [
       "dark green dress",
       "velvet dress",
@@ -66,6 +83,41 @@
       "cameo brooch"
     ],
     "nsfwProse": "She wears a sleeveless midnight-teal velvet Victorian gothic sleep dress featuring a high black web-lace illusion neckline pinned with an antique silver cameo brooch.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a carved round wooden table with a porcelain teacup and flickering brass candle",
+        "bbox": [
+          0.56,
+          0.04,
+          0.94,
+          0.28
+        ]
+      },
+      {
+        "caption": "a tall gothic stained-glass lancet window framing the glowing silver moon",
+        "bbox": [
+          0.05,
+          0.72,
+          0.72,
+          0.97
+        ]
+      },
+      {
+        "caption": "arched dark oak bookcases filled with antique leather folios",
+        "bbox": [
+          0.04,
+          0.02,
+          0.54,
+          0.22
+        ]
+      }
+    ]
   }
 }

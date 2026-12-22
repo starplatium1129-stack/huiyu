@@ -1,39 +1,57 @@
 {
   "kind": "blueprint",
   "id": "amiya_daily_office_teacup",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1995,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "amiya_daily_office_teacup",
-    "title": "阿米娅 · 把下午茶留在桌角",
-    "description": "阿米娅把已核对的文件放到一旁，双手捧起桌角那杯茶。杯子还温着，她朝你点点头，终于肯让自己停一会儿。",
+    "title": "阿米娅 · 桌角的温热下午茶",
+    "description": "下午的办公室里，她暂时推开手头文档，倚坐椅背双手轻捧温茶瓷杯，低头轻啜间望着氤氲升起的水汽。",
     "promptTokens": [
-      "safe",
-      "1girl",
-      "solo",
-      "sitting",
-      "office",
-      "desk",
-      "paperwork",
-      "holding cup",
-      "teacup",
-      "gentle smile",
-      "looking at viewer",
-      "window light"
+      "sitting in office chair",
+      "cupping teacup",
+      "looking down",
+      "off-camera gaze",
+      "sci-fi office",
+      "stoneware teacup",
+      "curling steam",
+      "ash wood desk",
+      "stacked printed briefings",
+      "matte gray monitor",
+      "silver coaster",
+      "capped gel pen",
+      "sugar cube tray",
+      "sticky memo",
+      "slatted metal blinds",
+      "storage cabinet",
+      "potted succulent",
+      "ergonomic chair",
+      "afternoon sunlight",
+      "cool gray shadows",
+      "quiet break",
+      "warm comfort",
+      "clean workspace",
+      "minimalist interior",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "gentle reflections",
+      "calm mood"
     ],
-    "promptProse": "Amiya sits at her Rhodes Island office desk in a black field coat and blue tunic. The checked documents rest in a tidy stack while she holds a warm teacup in both hands, looking toward the viewer with a relieved smile. Afternoon window light reaches the clear corner of the desk.",
-    "animaCaption": "Both gloved hands cup the teacup above its saucer; the paperwork stays to one side.",
-    "camera": "medium shot",
-    "recommendedSize": "1216x832",
-    "lighting": "afternoon window light",
-    "location": "罗德岛办公室",
+    "promptProse": "She leans back in a sleek ergonomic office chair cupping a warm stoneware teacup with both hands, looking downward into the rising tea steam. A neatly nudged stack of printed briefings, an angled matte gray monitor, and a silver coaster sit spaced across the pale ash desk. A capped gel pen, a tiny tray of sugar cubes, and a stray sticky memo clutter the corner beside the saucer. Slatted metallic blinds brighten the left background wall, while a tidy cabinet and a small potted succulent fill the right side of the room. Crisp afternoon sunlight contrasts gently with cool pale-gray shadows as faint wisps of steam curl upward in a slightly elevated candid wide shot.",
+    "animaCaption": "She sits back in an ergonomic office chair holding a warm stoneware teacup in both hands, looking down at the steaming rim. A pushed-aside stack of reports, a matte gray display monitor, and a silver coaster rest across the ash desk. A capped pen, a sugar cube dish, and a folded memo note sit scattered near the edge. Bright slatted blinds line the left background, while a low cabinet and potted succulent anchor the right corner. Clear afternoon daylight balances soft cool shadows as tea steam curls upward in a slightly elevated three-quarter candid wide shot.",
+    "camera": "斜侧略高宽景，轻柔前中景景深",
+    "recommendedSize": "1536x960",
+    "lighting": "百叶舷窗洒入斜向暖白日光，在桌面与纸张上铺开明亮层次",
+    "location": "简洁明朗的舰上办公室",
     "characterId": "amiya",
     "outfitId": "rhodes_coat",
-    "action": "暂放文件，双手捧起温茶",
+    "action": "暂放文件倚坐办公椅，双手捧起温茶低头轻啜",
     "timeOfDay": "下午",
-    "mood": "终于松一口气",
+    "mood": "舒缓、温暖、日常",
     "category": "日常相处",
     "sceneTags": [
       "sitting",
@@ -52,6 +70,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.17,
+      0.29,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "matte gray display monitor resting behind neat paper stack",
+        "bbox": [
+          0.16,
+          0.04,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "small potted succulent sitting on right side storage cabinet",
+        "bbox": [
+          0.54,
+          0.72,
+          0.92,
+          0.95
+        ]
+      },
+      {
+        "caption": "bright slatted office blinds framing the left upper wall",
+        "bbox": [
+          0.04,
+          0.02,
+          0.4,
+          0.25
+        ]
+      }
     ]
   }
 }

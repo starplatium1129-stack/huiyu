@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_cantarella_sc07",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3407,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "侧卧丝绸软枕单手支颐，微喘注视镜头",
+    "action": "侧卧在月光帷幔下的丝绸软枕间单手支颐，望向窗外清辉",
     "adult": false,
-    "animaCaption": "Reclining on her side against plush silk pillows in a translucent violet negligee, she props her head on one hand and gazes at the viewer with parted lips and a warm blush in the moonlight.",
-    "camera": "中景，平视",
+    "animaCaption": "She lies on her side amid plump silk pillows beneath a draped sheer canopy, propping her head on one hand while looking sideways out the moonlit window. A silky gray throw blanket, an ivory hand mirror, and a single pale rose lie close beside her. A clear glass carafe and inverted tumbler sit on the marble bedside table. Tall arched windows and billowing gossamer curtains brighten the left frame, while dark mahogany bedposts and a dim amber sconce recede to the right. Cool silver moonbeams illuminate soft silk creases in a low oblique wide view.",
+    "camera": "low oblique three-quarter wide shot, serene nocturnal depth of field",
     "category": "索拉里斯私密",
     "characterId": "cantarella_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "r15_intimate"
     ],
-    "description": "月光透过落地纱帐洒进深海寝殿，坎特蕾拉身着海月幻彩半透薄纱深V寝衣侧卧在丝绸软枕上，丰盈曲线在薄纱下若隐若现。",
+    "description": "深夜的翡萨烈月光帷幔寝殿清辉如水，轻柔纱幔随夜风缓缓拂动。她侧卧于层叠的丝绸软枕之间单手支颐，安静望向窗外洒满清光的月色。",
     "id": "wuwa_cantarella_sc07",
-    "lighting": "清冷月光穿透半透紫纱与紫晶壁灯暖光",
+    "lighting": "cool silver-blue moonlight pouring through billowing sheer canopy drapes meeting a faint warm wall lamp",
     "location": "翡萨烈月光帷幔寝殿",
     "mature": false,
-    "mood": "慵懒蛊惑",
+    "mood": "tranquil, silvery, poetic hush",
     "negativeTokens": [
       "nude",
       "explicit"
@@ -29,32 +29,36 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "gossamer_jellyfish_negligee_r15",
-    "promptProse": "Resting on her side amid satin pillows beneath billowing bed curtains, Cantarella wears an iridescent sheer violet negligee with a deep plunging neckline, gazing through the moonlight with parted lips.",
+    "promptProse": "She reclines gracefully on her side nestled among layered silk pillows beneath a sheer draped canopy, supporting her cheek softly on one palm while gazing sideways out the tall window into the luminous night sky. Nearby along the plush mattress rest a rumpled pearl-gray throw blanket, a carved ivory hand mirror, and a single silver-white rose resting on the sheets. Quiet nocturnal details gather on the low marble nightstand, including a clear crystal water carafe, an inverted goblet, and a faint pool of cool moonlight glinting off glass. On the left, tall gothic arched windows billow behind gossamer moonlight curtains overlooking shimmering coastal water, while the right falls into carved mahogany bedposts and a softly glowing amber wall sconce. Crisp silver moonlight cuts cleanly across drifting fabric folds against gentle shadowed warmth from a low oblique three-quarter wide shot.",
     "promptTokens": [
-      "very long hair",
-      "wavy hair",
-      "mole under eye",
-      "large breasts",
-      "purple negligee",
-      "sheer",
-      "plunging neckline",
-      "deep cleavage",
-      "ruffles",
-      "bare thighs",
-      "lying",
-      "on side",
-      "hand supporting head",
-      "blush",
-      "parted lips",
-      "looking at viewer",
-      "luxury bed",
-      "silk pillows",
-      "sheer curtains",
-      "moonlight",
-      "dim purple light",
-      "medium shot"
+      "reclining on side",
+      "propping head on hand",
+      "looking sideways",
+      "looking out window",
+      "serene expression",
+      "sheer canopy drapes",
+      "layered silk pillows",
+      "pearl-gray throw blanket",
+      "ivory hand mirror",
+      "single white rose",
+      "marble nightstand",
+      "crystal water carafe",
+      "glass goblet",
+      "mahogany bedposts",
+      "tall arched window",
+      "billowing sheer curtains",
+      "moonlit coastal sea",
+      "warm wall sconce",
+      "cool silver moonlight",
+      "soft indigo shadows",
+      "drifting curtain folds",
+      "nocturnal serenity",
+      "low oblique angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field"
     ],
-    "recommendedSize": "1344x768",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "lying",
@@ -70,6 +74,41 @@
       "medium shot"
     ],
     "timeOfDay": "深夜",
-    "title": "坎特蕾拉 · 月夜寝殿海月幻彩半透薄纱深V寝衣"
+    "title": "坎特蕾拉 · 月夜帷幔寝殿的静谧凝望",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall gothic arched windows draped in billowing sheer moonlit curtains",
+        "bbox": [
+          0.05,
+          0.02,
+          0.8,
+          0.26
+        ]
+      },
+      {
+        "caption": "a clear crystal water carafe and glass goblet on a marble nightstand",
+        "bbox": [
+          0.54,
+          0.7,
+          0.76,
+          0.88
+        ]
+      },
+      {
+        "caption": "a carved ivory hand mirror and pale rose resting on rumpled silk pillows",
+        "bbox": [
+          0.56,
+          0.34,
+          0.74,
+          0.5
+        ]
+      }
+    ]
   }
 }

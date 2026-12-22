@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_galbrena_sc06",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3806,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "立于落地窗前双臂上举慵懒伸懒腰，毛衣滑落一侧肩头",
+    "action": "盘腿陷在安全屋窗边皮沙发里，手捧热咖啡杯偏头享受洒入室内的晨光",
     "adult": false,
-    "animaCaption": "Standing barefoot on wooden floorboards before sunlit loft windows, she stretches both arms overhead as her oversized charcoal knit sweater slips off one shoulder with a sleepy smile.",
-    "camera": "全身镜头，平视",
+    "animaCaption": "Sitting cross-legged in a worn caramel leather sofa beside tall loft windows at dawn, she cradles a steaming stoneware coffee mug while tilting her head calmly into the warm morning light. A bakery bag with a croissant, wire-rimmed glasses, and a notepad sit on the low wooden coffee table, with a rumpled throw blanket, smartphone, and newspapers scattered across the cushions. Black-framed industrial windows stream golden sunlight from the left while a brick wall pinned with maps and a dark bookcase anchor the shaded right. Warm dawn beams illuminate rising steam and floating dust motes, shot from a slightly elevated three-quarter candid wide angle.",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "索拉里斯日常",
     "characterId": "galbrena_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "晨光洒进工业风安全屋落地窗前，卸下所有装备的嘉贝莉娜穿着宽松炭灰一字领麻花毛衣，赤脚踩在木地板上伸懒腰打哈欠。",
+    "description": "清晨暖金阳光斜斜铺满工业风安全屋的旧木地板，嘉贝莉娜盘腿陷在落地窗旁的焦糖色旧皮沙发里，单手轻捧冒着热气的粗陶黑咖啡杯，微微偏头眯眼享受洒在发梢的晨光。矮木茶几上摊着拆开的弹药检查清单、一副黑框眼镜与没吃完的牛角面包纸袋，沙发角落堆着皱巴巴的格子毛毯、手机与一叠摊开的旧报纸，左侧高大黑框格子落地窗洒入灿烂光束，右侧红砖墙面挂着城市地图与黑色金属书架。",
     "id": "wuwa_galbrena_sc06",
-    "lighting": "百叶窗洒入的金色晨光与暖木地板反光",
-    "location": "猎魔人工业风安全屋落地窗前",
+    "lighting": "清晨落地窗斜射暖金强光与工业风砖墙柔和暗影",
+    "location": "猎魔人工业风安全屋落地窗边皮沙发",
     "mature": false,
-    "mood": "卸防慵懒",
+    "mood": "慵懒松弛的清晨安全屋独处时刻",
     "negativeTokens": [
       "guns",
       "armor"
@@ -29,27 +29,41 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "safehouse_oversized_knit",
-    "promptProse": "In the warm morning sunlight streaming through tall loft windows, Galbrena stretches lazily in an oversized off-shoulder charcoal cable-knit sweater and lounge shorts.",
+    "promptProse": "She sits cross-legged tucked into a worn caramel leather sofa beside tall industrial loft windows in the early morning, cradling a steaming stoneware mug of black coffee as she tilts her head slightly to watch the bright sunbeams warming the room. On the low reclaimed-wood coffee table before her sit a crumpled bakery paper bag with a flaky croissant, a pair of wire-rimmed glasses, and a penciled checklist notepad. A rumpled plaid throw blanket, a charging smartphone, and a small stack of newspapers clutter the sofa cushion beside her. Tall black-framed warehouse windows pour crisp golden sunrise diagonally across the plank floor from the left, while an exposed red-brick wall pinned with city maps and a dark metal bookcase rest in cozy shade on the right. Bright morning sun catches rising coffee steam and drifting dust motes; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "blue streaks",
-      "medium hair",
-      "grey sweater",
-      "oversized sweater",
-      "off-shoulder sweater",
-      "black shorts",
-      "socks",
-      "standing",
-      "stretching",
-      "arms up",
-      "sleepy smile",
-      "looking at viewer",
-      "industrial loft apartment",
-      "large windows",
-      "morning",
-      "sunlight",
-      "full body"
+      "sitting",
+      "cross-legged",
+      "leather sofa",
+      "looking to the side",
+      "holding mug",
+      "coffee mug",
+      "steam",
+      "croissant",
+      "paper bag",
+      "glasses",
+      "notepad",
+      "coffee table",
+      "throw blanket",
+      "smartphone",
+      "newspapers",
+      "loft windows",
+      "industrial apartment",
+      "brick wall",
+      "wall map",
+      "metal bookcase",
+      "dust motes",
+      "indoors",
+      "early morning",
+      "golden sunrise",
+      "diagonal sunbeams",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -65,6 +79,41 @@
       "full body"
     ],
     "timeOfDay": "清晨",
-    "title": "嘉贝莉娜 · 清晨安全屋落地窗前慵懒伸懒腰"
+    "title": "嘉贝莉娜 · 清晨安全屋窗边沙发慵懒啜咖啡",
+    "mossCharacterBox": [
+      0.08,
+      0.46,
+      0.96,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Low wooden coffee table holding a paper bakery bag with a croissant, wire-rimmed glasses, and a penciled notepad.",
+        "bbox": [
+          0.6,
+          0.1,
+          0.98,
+          0.5
+        ]
+      },
+      {
+        "caption": "Tall black-framed industrial loft windows streaming golden diagonal morning sunbeams across wooden floorboards.",
+        "bbox": [
+          0.02,
+          0.02,
+          0.58,
+          0.34
+        ]
+      },
+      {
+        "caption": "Rumpled plaid throw blanket, smartphone, and folded newspapers resting on the worn leather sofa cushion.",
+        "bbox": [
+          0.58,
+          0.72,
+          0.96,
+          0.98
+        ]
+      }
+    ]
   }
 }

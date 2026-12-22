@@ -1,44 +1,54 @@
 {
   "kind": "blueprint",
   "id": "kirie_stormy_rooftop_sailor_gaze_lightning",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2593,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "kirie_stormy_rooftop_sailor_gaze_lightning",
-    "title": "篝之雾枝 · 暴雨学园天台的逆风审视",
+    "title": "篝之雾枝 · 暴雨天台的逆风冷望",
     "category": "校园日常",
     "outfitId": "kirie_private_academy",
-    "description": "暴风雨即将降临的私立学园天台铁丝网前，铅云低垂，闪电划破长空。身穿黑水手制服的雾枝迎风伫立，长发狂舞，回眸冷冷俯视凡人，高贵而危险。",
-    "location": "school rooftop balcony against dark storm clouds and distant lightning flashes",
-    "action": "身穿黑水手制服的雾枝迎风伫立，长发狂舞，回眸冷冷俯视凡人，高贵而危险",
+    "description": "午后暴风雨将至，厚重雷云压低在学园天台上空，她斜坐在湿润的混凝土护墙边，一手抓紧铁丝网，偏头冷望远处劈开的闪电。",
+    "location": "乌云压顶的学园天台铁网边",
+    "action": "斜坐在天台混凝土护墙上，单手扣紧湿润铁丝护网，偏头冷峻远望翻涌雷云中的电光",
     "timeOfDay": "下午",
-    "lighting": "乌云背光与雷暴天际闪光",
-    "camera": "wide shot, landscape composition",
-    "mood": "危险冷酷",
-    "promptProse": "Kirie stands on an overcast academy rooftop as storm winds whip her black uniform, glancing over her shoulder with piercing, predatory red eyes.",
+    "lighting": "苍白闪电瞬间撕裂墨蓝雨云，在积水天台水泥地面折射出冷冽银白镜面反光",
+    "camera": "极具张力的低角度广角构图，放大低垂雷云与铁网斜线的压迫空间",
+    "mood": "凛冽危险、风暴前夕、高贵冷峻",
+    "promptProse": "She perches sideways on a rain-slicked concrete rooftop parapet, gripping the wet chain-link fence as she looks away toward branching lightning flickering across heavy storm clouds. Foreground details feature shimmering rainwater puddles, a discarded wind-flipped plastic bottle, and rust streaks running beneath bolt plates. Realistic rooftop clutter includes damp fallen leaves stuck in drains, loose gravel along the ledge, and a humming gray ventilation box. A tall metal stairwell door anchors the left wall while dark churning clouds and glowing distant city towers span the right horizon. Stark silver lightning flashes cut violently against bruised indigo skies as gusts sweep rain mist sideways, captured in a dramatic low-angle wide shot.",
     "promptTokens": [
-      "school rooftop",
-      "chainlink fence",
-      "storm clouds",
-      "lightning",
-      "windy",
-      "standing",
-      "looking over shoulder",
-      "wind blown hair",
-      "predatory glare",
-      "dramatic lighting",
-      "wide shot",
-      "diffused storm light",
-      "reflected light",
-      "rooftop fence",
-      "diffused light",
-      "soft front lighting"
+      "perching on parapet",
+      "looking away",
+      "stormy rooftop",
+      "chain-link fence",
+      "branching lightning",
+      "dark storm clouds",
+      "rainwater puddles",
+      "wet concrete",
+      "plastic bottle",
+      "rust streaks",
+      "damp fallen leaves",
+      "ventilation box",
+      "stairwell door",
+      "distant city skyline",
+      "indigo sky",
+      "silver flash",
+      "rain mist",
+      "strong gusts",
+      "dramatic tension",
+      "high contrast",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "wet reflections",
+      "photo background"
     ],
-    "animaCaption": "Lightning illuminates the dark thunderheads behind her as the pre-storm wind whips her black uniform. Diffused storm light reveals her face and the rooftop fence.",
+    "animaCaption": "She perches on a wet rooftop parapet beside a chain-link fence, looking away toward distant lightning in dark storm clouds. Rainwater puddles, loose gravel, and rusty bolt plates dot the foreground. Wet leaves and a metal ventilation box clutter the ledge. A stairwell door stands on the left while stormy city lights glow on the right horizon. Stark silver lightning pierces dark indigo storm clouds as cool rain mist blows steadily sideways across wet concrete, framed in a low-angle wide shot.",
     "characterId": "kagari_no_kirie",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [
       "underexposed",
       "silhouette"
@@ -46,6 +56,41 @@
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "wet chain-link rooftop fence",
+        "bbox": [
+          0.1,
+          0.03,
+          0.84,
+          0.28
+        ]
+      },
+      {
+        "caption": "branching lightning across dark storm clouds",
+        "bbox": [
+          0.09,
+          0.62,
+          0.42,
+          0.96
+        ]
+      },
+      {
+        "caption": "rainwater puddles reflecting storm sky",
+        "bbox": [
+          0.74,
+          0.62,
+          0.95,
+          0.92
+        ]
+      }
+    ]
   }
 }

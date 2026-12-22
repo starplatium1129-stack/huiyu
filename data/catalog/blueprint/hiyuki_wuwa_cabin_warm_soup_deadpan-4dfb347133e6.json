@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_cabin_warm_soup_deadpan",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19154,
   "createdAt": "2026-12-20T05:54:21.967297500+00:00",
-  "updatedAt": "2026-12-20T05:54:21.967297500+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "hiyuki_wuwa_cabin_warm_soup_deadpan",
     "characterId": "hiyuki_wuwa",
     "title": "绯雪 · 寒夜暖屋热汤与一本正经的「还好」",
     "category": "现代日常",
-    "action": "在壁炉跳跃的木屋餐桌对面双手捧着刚煮好的热腾腾汤碗递来，神情认真地轻声评价味道",
+    "action": "坐在壁炉旁的木屋餐桌前双手捧着热腾腾的汤碗，低头吹散热气认真品尝",
     "location": "窗外大雪纷飞、室内炉火温暖的拉海洛避寒木屋客厅",
     "timeOfDay": "夜晚",
-    "lighting": "跳跃壁炉橘红暖光与台灯柔和照亮米白针织衣纹与袅袅汤气，褪去雪原孤寒满是居家温情",
-    "camera": "close-up, across warm wooden table, rising steam foreground",
-    "mood": "融冰化雪般的暖心烟火气与清冷美人呆萌反差",
+    "lighting": "cozy flickering hearth orange firelight against deep cool indigo snowfall outside window",
+    "camera": "slightly elevated three-quarter candid wide shot across rustic table, shallow depth of field",
+    "mood": "cozy, heartwarming, quiet",
     "adult": false,
     "sampleRating": "All",
     "kreaStyleHint": "soft_daily_illustration",
     "animaStyleHint": "soft_daily_illustration",
-    "description": "窗外暴风雪呼啸拍打木窗，避寒小屋里的壁炉却烧得噼啪作响。换上柔软米白高领针织衫的绯雪亲手用简单食材熬出了一锅香气四溢的暖身浓汤，双手端着冒着白气的瓷碗放到你面前。明明手艺绝佳、连你都赞不绝口，她却只是安静垂睫尝了一小口，依旧用那副清冷平静的语气认真点评道：「……我觉得还好。趁热喝完，别着凉了。」",
+    "description": "夜晚窗外大雪纷飞，避寒木屋客厅里炉火温暖。她坐在壁炉旁的木屋餐桌前，双手捧着热腾腾的汤碗，低头吹散热气认真品尝。",
     "outfitId": "cozy_snow_cabin_knit",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -36,20 +36,33 @@
       "gap_moe"
     ],
     "promptTokens": [
-      "cozy wooden winter cabin interior",
-      "warm crackling fireplace glow in background",
-      "snowy cabin window at night",
-      "wooden dining table",
-      "sitting across table",
-      "holding steaming ceramic soup bowl with both hands",
-      "gentle rising warm steam",
-      "soft serene small smile",
-      "faint warm blush",
-      "looking at viewer",
-      "warm amber hearth lighting",
-      "close-up",
-      "upper body",
-      "shallow depth of field"
+      "sitting at table",
+      "cupping soup bowl",
+      "looking down",
+      "off-camera gaze",
+      "blowing steam",
+      "ceramic soup bowl",
+      "rising steam",
+      "wooden ladle",
+      "crusty bread plate",
+      "folded linen cloth",
+      "rustic timber table",
+      "bread crumbs",
+      "tin salt shaker",
+      "frosty cabin window",
+      "falling snow",
+      "stone fireplace",
+      "stacked firewood",
+      "log cabin beams",
+      "orange hearth firelight",
+      "indigo night shadows",
+      "color contrast",
+      "cozy winter cabin",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "katana",
@@ -57,10 +70,45 @@
       "battle",
       "cold blue shadows"
     ],
-    "promptProse": "Captured in an intimate, heartwarming close-up across a wooden table inside a snowbound cabin glowing with fireplace light, Hiyuki wears her soft oversized ivory sweater and gently holds a steaming bowl of homemade soup with both hands, looking at the viewer with a subtle, serene warmth softened by rising steam.",
-    "animaCaption": "In a cozy fireplace-lit winter cabin close-up across a wooden table, she wears an oversized cream knit sweater holding a steaming bowl of warm soup with both hands, looking at the viewer with a gentle serene blush.",
+    "promptProse": "Sitting warmly on a heavy pine dining chair near a crackling stone hearth, she cradles a steaming ceramic soup bowl in both hands and looks earnestly downward while blowing away rising steam. A small wooden soup ladle, a rustic stoneware plate holding crusty bread, and a folded linen cloth rest on the thick grained timber table. Scattered bread crumbs, a tarnished tin salt shaker, and melting frost along the wooden window sash add lived-in warmth. A snow-blanketed cabin window glows icy blue on the left wall, stacked split firewood frames the stone fireplace on the right, and shadowed log beams span the cozy background. Rich orange firelight flickers against cool indigo winter night shadows as thick steam wisps curl lazily upward, captured in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She sits snugly on a pine chair beside a stone fireplace, cradling a steaming ceramic soup bowl with both hands and gazing down to blow gently on the broth. A wooden spoon, a stoneware plate with sliced bread, and a folded linen cloth rest on the rustic timber table. Stray bread crumbs, a tin salt shaker, and frosty window condensation punctuate the cozy corner. Heavy snowfall blurs outside the left window, split firewood borders the right hearth, and timber log beams cross the dim ceiling behind. Warm orange hearth glow meets cool blue winter darkness as steam curls upward in a slightly elevated wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "stoneware plate with crusty bread and wooden ladle on timber table",
+        "bbox": [
+          0.6,
+          0.14,
+          0.87,
+          0.36
+        ]
+      },
+      {
+        "caption": "frost-rimmed cabin window showing falling snow on the left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.58,
+          0.25
+        ]
+      },
+      {
+        "caption": "stone fireplace hearth with stacked split firewood on right",
+        "bbox": [
+          0.14,
+          0.72,
+          0.86,
+          0.97
+        ]
+      }
+    ]
   }
 }

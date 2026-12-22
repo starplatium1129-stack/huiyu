@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "taihou_seaside_sunset_breeze_bikini",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1077,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "taihou_seaside_sunset_breeze_bikini",
-    "title": "大凤 · 暮色海潮的细带红比基尼",
+    "title": "大凤 · 暮色海潮的温柔回望",
     "category": "海滨诱惑",
     "characterId": "taihou_azur",
     "outfitId": "seaside_daydream",
     "coverageTags": [
       "summer"
     ],
-    "description": "落日熔金的暮色海滩，炽热浪潮拍打着金红沙砾。大凤仅着一身极其大胆惹眼的深红细带微型比基尼，沉甸甸的巨乳几乎无法被纤细布料包裹。薄如蝉翼的黑色薄纱腰巾在海风中如烈火般烈烈翻飞，海水沾湿了她细腻如玉的雪肤，在黄昏落日下拉出震撼无比的黄金沙漏身段剪影。",
-    "location": "晚霞暮色海滨沙滩与礁石",
-    "action": "涉足于退潮浪花中，单手撩起湿润黑长双马尾，身形侧展展示惊人三围",
+    "description": "日落时分的海滨沙滩被晚霞染成金红，她坐在湿润光滑的低矮礁石边，指尖轻触退潮后泛起微光的浪花，侧首望向远方橘红海平面。",
+    "location": "晚霞暮色的海滨沙滩与黑色礁石",
+    "action": "坐在低矮海礁边轻触漫过脚边的退潮浪花，侧目凝望夕阳海面",
     "timeOfDay": "日落",
-    "lighting": "壮丽金红火烧云晚霞与湿润肌肤上的高光反差",
-    "camera": "full body, side three-quarter view, dramatic sunset horizon",
-    "mood": "热烈妖艳",
+    "lighting": "落日熔金斜照在波光粼粼的海潮与湿润礁石上，形成浓郁暖红轮廓光",
+    "camera": "略低的四分之三角度广角构图，舒展海浪与暮色天空",
+    "mood": "华美、热烈、微醺的海风暮色",
     "sceneTags": [
       "beach",
       "sunset",
@@ -32,19 +32,73 @@
       "twintails",
       "cleavage"
     ],
-    "promptProse": "Taihou lifts wet hair clear of her shoulder as the tide retreats around her feet; sea breeze lifts her black sarong against the gold-red horizon.",
+    "promptProse": "She sits gracefully along a low smooth tidal boulder as shallow sunset foam washes past her ankles, looking away to the side across the blazing horizon. Wet dark pebbles glisten near a woven straw basket and a small folded linen cloth resting higher up the dry stone. Stray kelp strands, scattered clam shells, and delicate foam ribbons trace the receding waterline. Weathered dark sea stacks frame the left surf while vast mirror-wet sands and amber rolling waves stretch out to the far right. Low golden sunset light pierces sea spray against cooling plum shadows in a low-angle three-quarter candid wide shot with lush depth of field.",
     "promptTokens": [
-      "beach",
-      "sunset",
-      "full body",
-      "standing",
-      "holding wet hair",
-      "receding wave",
-      "windblown sarong",
-      "wet skin"
+      "1girl",
+      "sitting on rock",
+      "looking to the side",
+      "sunset beach",
+      "tidal boulder",
+      "receding waves",
+      "sea foam",
+      "wet pebbles",
+      "straw basket",
+      "folded linen cloth",
+      "kelp strands",
+      "clam shells",
+      "sea stacks",
+      "wet sand",
+      "golden sunset",
+      "amber waves",
+      "plum shadows",
+      "sea spray",
+      "breeze",
+      "warm rim light",
+      "reflective water",
+      "romantic evening",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
-    "animaCaption": "She lifts wet hair from her shoulder as the retreating tide washes around her feet."
+    "recommendedSize": "1536x960",
+    "animaCaption": "She sits on a low tidal boulder as shallow sunset foam washes past, looking aside across the glowing horizon. Wet pebbles glisten near a straw basket and a folded linen cloth on higher stone. Kelp strands, clam shells, and foam ribbons mark the waterline. Dark sea stacks rise on the left, while mirror-wet sands and amber waves extend right. Golden sunset light pierces misting sea spray against deep plum shadows in a low-angle three-quarter candid wide shot with soft focus.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered dark sea stacks rising above golden sunset surf",
+        "bbox": [
+          0.1,
+          0.02,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "a woven straw basket and folded linen cloth on a dry rock",
+        "bbox": [
+          0.58,
+          0.68,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "glistening wet pebbles and clam shells along the receding foam",
+        "bbox": [
+          0.76,
+          0.08,
+          0.95,
+          0.38
+        ]
+      }
+    ]
   }
 }

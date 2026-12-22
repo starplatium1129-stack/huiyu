@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lena_handler_one_moonlit_command",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1351,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:28:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
-    "action": "单手扶全息沙盘下达指令，指尖划过战线光点，颈侧耳机泛蓝光，银灰眼眸锐利坚定",
+    "action": "倾身倚在全息沙盘控制台边缘，一手稳住金属台沿，另一手指尖轻划悬浮战线光点，目光专注落向光屏",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot, low angle, holographic display glow, commanding presence",
+    "camera": "略低机位的四分之三侧面广角构图，景深层层拉开控制台与远方监控墙，宽画幅",
     "category": "军旅高光",
     "characterId": "vladilena_milize",
     "coverageTags": [
@@ -17,34 +17,47 @@
       "iconic",
       "signature"
     ],
-    "description": "全息沙盘的幽蓝光束切开黑暗，身着蓝色共和国军装的蕾娜立于指挥桌前，军帽檐下的银白长发泛着冷冽光泽。她单手扶着全息投影边缘，颈侧的Para-RAID秘话耳机亮起微光，银灰色的双眸倒映着战线光点，果决地下达一道道指令——那是既是温柔又绝不容侵犯的指挥官威严。",
+    "description": "深夜的地下作战指挥室寂静冷冽，银白月辉透过高处窄窗与蓝色全息光影交织，她伏在控制台边缘，指尖轻滑沙盘光点，神情沉着而坚定。",
     "id": "lena_handler_one_moonlit_command",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "全息沙盘幽蓝光束自下而上勾勒军装轮廓与银发冷光",
-    "location": "共和国防线地下作战指挥室",
-    "mood": "凛然果决、威严动人",
+    "lighting": "冷蓝全息投影映亮面部轮廓与金属台面，高窗透入清冷月光，形成鲜明冷暖层次",
+    "location": "共和国防线地下作战指挥室全息沙盘控制台前",
+    "mood": "克制、锋利、充满使命感与静谧张力",
     "negativeTokens": [],
     "outfitId": "official_republic_military_uniform",
-    "promptProse": "Framed horizontally from a commanding low medium angle inside a dimly lit underground operations room at night, Lena stands beside the glowing holographic tactical table with one hand braced on its edge and one fingertip tracing a frontline marker as her Para-RAID device glows blue at her neck. Intense azure hologram light rises across her resolute silver eyes and cap brim.",
+    "promptProse": "She leans forward against the dark metallic console of the underground command room, tracing glowing tactical nodes on the holographic map while looking down at the shifting projection. Translucent contour grids hover above the central glass table beside a coiled communication headset and a slim brass clipboard. Scattered mission printouts, an empty porcelain teacup, and marked grease pencils rest near the console corner. To the left, tall curved monitors display faint radar sweeps; to the right, a reinforced concrete pillar rises toward a narrow moonlit transom overlooking dark steel girders in the background. Cool cerulean holograms clash softly with silvery moonlight as subtle dust motes drift through the beams in a low-angle three-quarter candid wide shot with crisp depth of field.",
     "promptTokens": [
-      "underground command room",
-      "holographic tactical map",
-      "standing",
-      "one hand on console",
-      "pointing at hologram",
-      "glowing Para-RAID headset",
-      "sharp resolute gaze",
-      "looking ahead",
-      "night",
-      "cool blue hologram light",
-      "upward blue rim light",
-      "deep room shadows",
-      "medium shot",
-      "low angle",
-      "horizontal framing",
-      "depth of field"
+      "leaning over console",
+      "looking down",
+      "tracing hologram",
+      "holographic map",
+      "tactical nodes",
+      "metallic desk",
+      "glass projection table",
+      "coiled headset",
+      "brass clipboard",
+      "mission printouts",
+      "porcelain teacup",
+      "grease pencils",
+      "curved monitors",
+      "radar display",
+      "concrete pillar",
+      "narrow transom window",
+      "steel girders",
+      "underground bunker",
+      "cerulean glow",
+      "silvery moonlight",
+      "cool shadows",
+      "drifting dust motes",
+      "control switches",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cinematic contrast",
+      "atmospheric lighting"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "command_room",
@@ -57,6 +70,41 @@
     ],
     "timeOfDay": "深夜",
     "title": "芙拉蒂蕾娜 · 月光指挥室的秘话同调",
-    "animaCaption": "In a low-angle horizontal medium shot in a dark command room, she stands tracing a frontline marker on a glowing blue holographic map with a resolute gaze and glowing Para-RAID headset."
+    "animaCaption": "She leans against the dark metallic console, tracing glowing map nodes while looking down at the holographic projection. Hovering contour grids float beside a coiled headset and a brass clipboard on the glass surface. Mission printouts, a porcelain teacup, and grease pencils clutter the console edge. Curved radar monitors glow on the left, while a concrete pillar and narrow moonlit transom anchor the right background. Blue holographic light meets pale moonlight with drifting dust in a low-angle three-quarter candid wide shot with depth of field.",
+    "mossCharacterBox": [
+      0.13,
+      0.36,
+      0.91,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing blue holographic map over glass table",
+        "bbox": [
+          0.46,
+          0.24,
+          0.68,
+          0.76
+        ]
+      },
+      {
+        "caption": "coiled communication headset resting on desk",
+        "bbox": [
+          0.68,
+          0.14,
+          0.84,
+          0.3
+        ]
+      },
+      {
+        "caption": "tall curved radar monitors along left wall",
+        "bbox": [
+          0.16,
+          0.04,
+          0.64,
+          0.26
+        ]
+      }
+    ]
   }
 }

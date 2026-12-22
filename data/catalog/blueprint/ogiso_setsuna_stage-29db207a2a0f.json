@@ -1,46 +1,95 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_stage",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2372,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ogiso_setsuna_stage",
     "characterId": "ogiso_setsuna",
     "outfitId": "concert_dress",
     "title": "小木曾雪菜 · 开场之前",
     "category": "演出",
-    "description": "幕布还没有完全拉开。雪菜握着麦克风，在舞台入口深吸一口气。",
-    "location": "concert stage entrance",
-    "action": "雪菜握着麦克风，在舞台入口深吸一口气",
+    "description": "夜色中的演艺后台通道幽暗安静，她斜倚在厚重隔音门框旁，手握无线麦克风深吸一口气，望向远处透出湛蓝追光的舞台出口。",
+    "location": "演出开始前的舞台侧幕入口",
+    "action": "斜倚在后台门框边轻握麦克风，侧头望向亮起冷蓝光柱的舞台出口，沉静调整呼吸",
     "timeOfDay": "night",
-    "lighting": "stage lights from beyond the curtain",
-    "camera": "cowboy shot",
-    "mood": "期待",
-    "promptProse": "Standing in the quiet backstage area of a bustling school festival stage, Setsuna holds a wireless microphone tightly with both hands, peeking through a gap in the velvet curtain toward the cheering crowd. Blinding stage lights illuminate swirling stage haze and silhouette banners overhead, while her heart beats visibly beneath her school blazer.",
+    "lighting": "后台暖黄壁灯与前台倾泻而出的强烈冷蓝舞台光形成戏剧性明暗对照",
+    "camera": "低角度斜侧广角拍摄，沿狭窄侧幕通道望向亮光处",
+    "mood": "紧张沉静、光芒将启、心潮澎湃",
+    "promptProse": "She leans back against the heavy soundproof frame beside the dark stage wing entrance, turning her gaze sideways away from the viewer toward dazzling blue beams spilling across the stage floor while holding a metal microphone. A coiled black XLR cable, a small water bottle, and a clipboard marked with set times rest on the road case beside her. Gaffer tape strips, faint faint scuff marks, and tiny cable clips trace the dark matte floor leading forward. Heavy velvet acoustic curtains drop down the left side, steel lighting trusses tower along the right edge, and soft haze glows over the open stage horizon in the background. Intense cobalt stage glare clashes against warm amber backstage wall sconces as drifting mist swirls through the light beams, shot in a low-angle three-quarter wide view with shallow depth of field.",
     "promptTokens": [
-      "standing",
-      "holding microphone",
-      "both hands",
-      "peeking",
-      "anticipation",
-      "backstage",
-      "velvet curtain",
+      "leaning against doorframe",
+      "looking to the side",
+      "looking away",
+      "metal microphone",
+      "backstage entrance",
+      "soundproof frame",
+      "equipment road case",
+      "coiled cable",
+      "water bottle",
+      "clipboard",
+      "gaffer tape",
+      "velvet curtains",
+      "steel lighting truss",
       "stage haze",
-      "night",
-      "stage lights",
+      "cobalt spotlights",
+      "amber wall sconces",
+      "dramatic contrast",
       "backlighting",
-      "rim light",
+      "dusty light beams",
+      "dark matte floor",
+      "low-angle wide shot",
       "three-quarter view",
-      "cowboy shot"
+      "depth of field",
+      "candid framing",
+      "photo background",
+      "concert night",
+      "tense calm",
+      "cinematic glow"
     ],
-    "animaCaption": "Paused beside the heavy backstage velvet curtain, she grips her microphone in both hands and draws a breath while peeking toward the hall. Bright stage beams slice through swirling haze across her eager face.",
+    "animaCaption": "She leans calmly against the backstage door frame, gazing away toward bright blue stage beams while holding a sleek metal microphone. A coiled cable, a clear water bottle, and a set-list clipboard rest atop a dark equipment case nearby. Matte gaffer tape marks and cable clips line the scuffed floor stretching toward the wings. Thick black curtains drape the left wall, steel trusses climb the right, and luminous stage haze fills the rear exit. Brilliant cobalt spotlights contrast with warm amber wing lights as haze curls upward, captured in a low-angle wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "metal handheld microphone resting near her side",
+        "bbox": [
+          0.46,
+          0.5,
+          0.62,
+          0.6
+        ]
+      },
+      {
+        "caption": "black equipment road case with clipboard and bottle",
+        "bbox": [
+          0.6,
+          0.1,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "steel lighting truss bathed in blue stage glare",
+        "bbox": [
+          0.08,
+          0.72,
+          0.8,
+          0.92
+        ]
+      }
+    ]
   }
 }

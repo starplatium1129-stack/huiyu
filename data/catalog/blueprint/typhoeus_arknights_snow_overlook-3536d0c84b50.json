@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "typhoeus_arknights_snow_overlook",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19083,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-11-27T02:39:02.455123100+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "typhoeus_arknights_snow_overlook",
     "characterId": "typhoeus_arknights",
     "title": "提弗洛斯 · 雪凇高地哨所观风",
     "category": "剧情任务",
-    "action": "立于积雪岩台边缘单手扶弓远眺回眸",
-    "location": "塔卫二雪原高地哨所",
+    "action": "单膝蹲在雪原哨所岩台旁，轻拨检查复合长弓弦线并望向远处冰封山脊",
+    "location": "清晨阳光清冷、冰封雪原一览无余的塔卫二高地哨所边缘",
     "timeOfDay": "清晨",
-    "lighting": "清冽冷调的雪地晨光与微弱暖金日出边光",
-    "camera": "cowboy shot",
-    "mood": "冷静敏锐",
-    "description": "晨霜还未从哨所护栏上散去，提弗洛斯踩着碎雪站在岩台边，一手轻按腰侧战术扣、微微偏头朝你看来。冷风拂过她的薰衣草色长发与深色龙角，粉紫双眸清亮沉静——「西北方的风里混着侵蚀体的腥气。先别急着下坡，我从上面替你清出路来。」",
+    "lighting": "锋利的清晨寒曦斜照雪面与金属哨所结构，背阴岩缝呈现深冷冰蓝调",
+    "camera": "略低机位广角斜拍，将前景观测设备与辽阔雪岭纵深拉满",
+    "mood": "冷峻坚毅、辽阔肃杀",
+    "description": "塔卫二清晨阳光刺破冰雾的雪原高地哨所边，她单膝蹲在岩台旁检查复合长弓弦线并远眺风雪山脊。",
     "outfitId": "standard",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "combat",
       "story"
@@ -32,21 +32,72 @@
       "hunter"
     ],
     "promptTokens": [
-      "cowboy shot",
-      "standing",
-      "hand on hip",
-      "looking at viewer",
-      "calm confident smile",
       "snowy highland outpost",
-      "rocky cliff railing",
-      "falling snow",
-      "crisp morning sunlight",
-      "wind blowing hair"
+      "rock shelf",
+      "kneeling on one knee",
+      "looking out",
+      "purple horns",
+      "composite bow",
+      "checking bowstring",
+      "steel supply crate",
+      "wind-gauge tripod",
+      "insulated flask",
+      "coiled tether rope",
+      "icy footprints",
+      "snowdrift",
+      "amber beacon tower",
+      "outpost metal panels",
+      "frostbound mountains",
+      "glacier peaks",
+      "sea of clouds",
+      "blowing spindrift",
+      "crisp morning sun",
+      "glacial blue shadows",
+      "sci-fi frontier",
+      "low-angle wide shot",
+      "candid shot",
+      "depth of field",
+      "expansive landscape"
     ],
     "negativeTokens": [],
-    "promptProse": "Standing at the edge of a snow-dusted highland outpost with crisp morning sunlight catching her horns and lavender hair, Typhoeus rests one hand on her hip and looks back toward the viewer with a calm, sharp hunter's smile.",
-    "animaCaption": "She stands poised at the snowy cliffside railing, wind lifting her hair as she looks toward the viewer with quiet confidence.",
+    "promptProse": "She kneels on one knee beside a snow-dusted rock shelf at the edge of a highland outpost, lightly testing the taut string of a sleek composite bow while gazing out across the frostbound mountain ridges in crisp morning sunlight. A rugged weathered steel supply crate stenciled with warning stripes and an anchored wind-gauge tripod occupy the rocky ridge beside her. Powdered snow drifts into metal bolt recesses, a small insulated field flask rests partially uncovered beside coiled nylon tether rope, and packed icy prints mark the grit near her feet. Angular steel outpost panels and a blinking amber beacon tower frame the left side, while jagged ice-capped peaks plunge into a sunlit sea of drifting frost clouds on the right. Sharp golden morning glare contrasts against piercing glacial blue shadows as spindrift whips off the ridge in a low-angle candid wide shot.",
+    "animaCaption": "She kneels on one knee beside a snowy rock ledge at a highland outpost, checking the taut string of a composite bow while looking out over frostbound ridges. A stenciled steel supply crate and a compact wind-gauge tripod anchor the rocky foreground. Drifting snow in metal bolts, an insulated flask beside coiled tether rope, and icy footprints near her feet ground the cold terrain. Angular outpost plating and an amber beacon rise on the left, while vast ice peaks meet glowing clouds on the right. Crisp morning sun meets deep glacial shadows as spindrift blows across a low-angle candid wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.15,
+      0.34,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "rugged steel supply crate dusted with snow and stenciled with warning stripes",
+        "bbox": [
+          0.58,
+          0.08,
+          0.86,
+          0.31
+        ]
+      },
+      {
+        "caption": "anchored metal wind-gauge tripod resting on icy highland rock ledge",
+        "bbox": [
+          0.22,
+          0.68,
+          0.84,
+          0.88
+        ]
+      },
+      {
+        "caption": "insulated metal field flask resting beside coiled nylon tether rope in snow",
+        "bbox": [
+          0.68,
+          0.6,
+          0.89,
+          0.75
+        ]
+      }
+    ]
   }
 }

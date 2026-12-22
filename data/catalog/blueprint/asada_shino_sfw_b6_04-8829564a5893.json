@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_sfw_b6_04",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1376,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "asada_shino_sfw_b6_04",
-    "title": "朝田诗乃 · 静音礼堂里的蓝色花嫁",
+    "title": "朝田诗乃 · 晨光琴畔蓝花",
     "category": "圣洁花嫁",
     "characterId": "asada_shino",
     "outfitId": "sfw_bridal",
-    "description": "诗乃穿着剪裁简洁的蓝白婚纱站在钢琴旁，黑框眼镜被换成细小的银色发饰；她指尖轻触捧花上的蓝色小花，面对镜头时的安静笑容像一段终于完成的旋律。",
-    "location": "small countryside chapel with an upright piano",
-    "action": "钢琴旁整理银色发饰并轻触蓝花捧花，安静回眸微笑",
+    "description": "乡间小礼堂晨光安静洒入，诗乃坐在立式钢琴前的木琴凳上，指尖轻触蓝花捧花，侧首望向彩窗外透入的清澈光线。",
+    "location": "摆着老式立式钢琴的清晨乡间小礼堂",
+    "action": "坐于立式钢琴琴凳上，轻触膝前蓝色捧花花瓣，微转头望向侧窗晨光",
     "timeOfDay": "清晨",
-    "lighting": "clear morning light and pale blue window glow",
-    "camera": "medium full shot, vertical framing",
-    "mood": "现实世界里的安静誓约",
+    "lighting": "清透斜射晨光穿过木窗格，在琴面与地面投出柔长明暗条纹",
+    "camera": "略高三四分自然广角视角，保留礼堂木椅与窗景纵深",
+    "mood": "安静、澄净、微甜",
     "sceneTags": [
       "wedding_dress",
       "bridal_veil",
@@ -29,27 +29,44 @@
       "quiet_smile",
       "morning_light"
     ],
-    "promptProse": "She touches a blue flower in the bouquet and turns toward the viewer beside the piano. Morning light reaches her fingers and gown.",
+    "promptProse": "Shino sits neatly on the cushioned bench beside an upright wooden piano, brushing her fingertips gently over a bouquet of pale blue flowers while looking out toward the sunlit stained-glass window. A small silver hair clip, an open sheet-music binder, and a crystal bud vase sit along the polished piano top near her shoulder. Pencil annotations smudge a loose music page, tiny blue pollen specks dust the dark lid, and a folded linen cloth rests on the corner of the nearest pew. Rows of pale oak chapel pews angle back into warm shadows to the left, while tall arched windows frame sunlit green treetops on the right. Crisp morning sunbeams cut across quiet wood-toned shade as floating dust motes drift through a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "standing",
-      "chapel",
+      "1girl",
+      "solo",
+      "sitting",
+      "piano bench",
+      "looking out window",
+      "touching flowers",
+      "blue bouquet",
       "upright piano",
-      "holding bouquet",
-      "blue flowers",
-      "touching flower",
-      "gentle smile",
-      "looking at viewer",
-      "morning",
+      "wooden piano",
+      "sheet music",
+      "silver hair clip",
+      "crystal vase",
+      "pencil marks",
+      "linen cloth",
+      "chapel pews",
+      "countryside chapel",
+      "arched windows",
+      "stained glass",
+      "green treetops",
       "morning light",
-      "window light",
-      "cowboy shot",
-      "three-quarter view"
+      "sunbeams",
+      "dust motes",
+      "warm wood tones",
+      "soft shadows",
+      "quiet atmosphere",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [
       "glasses worn",
       "cyan hair"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -59,6 +76,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "Next to the chapel's upright piano in her blue-accented white wedding gown, she brushes her fingertips over a blue blossom in her bouquet. Pale morning window light bathes her quiet, resolved smile."
+    "animaCaption": "Shino sits on the wooden bench beside an upright piano, gently touching a bouquet of blue flowers while looking toward the sunlit window. A silver hair clip, open sheet music, and a crystal bud vase rest on the piano top. Penciled notes mark a loose sheet beside faint pollen dust and a folded linen cloth. Oak chapel pews recede into soft shade to the left, while tall windows frame bright green trees on the right. Crisp morning sunbeams pierce quiet shadows as dust drifts in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.89,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "open sheet music binder and crystal vase on upright piano",
+        "bbox": [
+          0.28,
+          0.08,
+          0.58,
+          0.34
+        ]
+      },
+      {
+        "caption": "pale blue flower bouquet held on lap near bench",
+        "bbox": [
+          0.56,
+          0.3,
+          0.74,
+          0.52
+        ]
+      },
+      {
+        "caption": "wooden chapel pew corner with folded linen cloth",
+        "bbox": [
+          0.68,
+          0.72,
+          0.94,
+          0.96
+        ]
+      }
+    ]
   }
 }

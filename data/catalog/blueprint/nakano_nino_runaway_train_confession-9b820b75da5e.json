@@ -1,36 +1,52 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_runaway_train_confession",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1855,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "nakano_nino_runaway_train_confession",
     "characterId": "nakano_nino",
-    "title": "中野二乃 · 暴走机车的无畏直球告白",
+    "title": "中野二乃 · 夕阳坡道的心意独白",
     "category": "校园日常",
     "outfitId": "short_hair_revival_bakery",
-    "description": "夕阳熔金的坡道旁，微风吹拂二乃干净利落的齐肩短发。少女双手插在围裙口袋里，微微扬起下巴，明澈耀眼的群青眼眸直直迎向你的目光，脸颊带着娇艳红晕却毫不退缩——「听不懂吗？那我再说一遍好了。我喜欢你……听明白了吧，笨蛋！」",
-    "action": "夕阳坡道上双手插在围裙口袋里，微抬下巴，红着脸直视前方",
+    "description": "黄昏余晖斜落安静的下坡道树荫旁，她斜倚在白色金属护栏上双手轻搭栏杆，微抬下巴望向远方被夕阳染橘的天际线。",
+    "action": "斜倚在坡道旁的金属护栏边，微抬下巴望向远处天际与坡道尽头，神情坦率而微微发红",
     "location": "夕阳倾斜的下坡道树荫旁",
     "timeOfDay": "黄昏",
-    "mood": "炽热坚决",
-    "lighting": "天际铺洒的耀眼红橙色夕阳逆光",
-    "camera": "cowboy shot, slightly low angle",
+    "mood": "炽热坦率、青春悸动、黄昏灿烂",
+    "lighting": "炽烈金橘夕阳自坡顶逆光穿过行道树叶，在护栏和沥青路面拖出长长暖影",
+    "camera": "低角度斜侧广角拍摄，沿下坡道引导视线向远景城市延伸",
     "promptTokens": [
-      "slope",
-      "sunset",
+      "leaning against guardrail",
+      "looking away",
+      "looking out",
+      "sloping street",
+      "white metal guardrail",
+      "woven tote bag",
+      "bottled tea",
+      "condensation droplets",
+      "concrete curb",
+      "fallen leaves",
+      "drainage grate",
+      "overhanging branches",
+      "residential roofs",
+      "power lines",
+      "amber sunset sky",
       "golden hour",
-      "short hair",
-      "blush",
-      "confident",
-      "determined look",
-      "wind",
-      "cowboy shot",
-      "hands in pockets",
-      "standing",
-      "low angle"
+      "backlighting",
+      "violet shadows",
+      "long shadows",
+      "evening breeze",
+      "asphalt lane",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "candid framing",
+      "photo background",
+      "warm twilight",
+      "youthful mood"
     ],
     "sceneTags": [
       "slope",
@@ -43,12 +59,47 @@
       "intense_eyes",
       "wind"
     ],
-    "promptProse": "Standing on the road slope in the red sunset, she keeps both hands in her apron pockets and tilts her chin up with flushed cheeks and a resolute gaze, her short pink bob stirring in the breeze.",
+    "promptProse": "She leans back against the white painted guardrail along the sloping neighborhood lane, tilting her chin slightly upward as her gaze stretches away toward the distant glowing horizon. Beside her on the concrete curb sit a resting woven tote bag and a cold bottled peach tea beaded with condensation. Fallen cherry leaves, faint chalk scuff marks, and tiny pebbles gather near the drainage grate beside the lane. Sun-drenched overhanging branches arch across the upper left corner, tiled residential roofs descend along the right slope, and distant power lines cross the amber background sky. Fiery golden-hour backlighting rims the metal rail against cool violet road shadows as wind lifts loose leaves, captured in a low-angle three-quarter wide shot with depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Both hands remain in her apron pockets as she lifts her chin on the road slope."
+    "animaCaption": "She leans casually against a white guardrail on a sloping street, lifting her chin slightly while gazing away toward the glowing sunset horizon. A woven tote bag and a chilled glass bottle of tea rest on the concrete curb beside her. Scattered dry leaves, faint sidewalk scuffs, and small pebbles gather near the curb grate. Lush tree branches frame the upper left, descending neighborhood roofs line the right, and utility wires cross the bright rear sky. Rich golden backlighting contrasts with cool slate shadows as evening wind stirs drifting leaves, shot in a low-angle wide view.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven tote bag resting beside the concrete curb",
+        "bbox": [
+          0.68,
+          0.22,
+          0.88,
+          0.38
+        ]
+      },
+      {
+        "caption": "chilled glass tea bottle beaded with condensation",
+        "bbox": [
+          0.66,
+          0.64,
+          0.8,
+          0.72
+        ]
+      },
+      {
+        "caption": "white painted metal guardrail along the slope",
+        "bbox": [
+          0.46,
+          0.04,
+          0.64,
+          0.94
+        ]
+      }
+    ]
   }
 }

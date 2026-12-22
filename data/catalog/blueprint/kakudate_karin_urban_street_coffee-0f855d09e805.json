@@ -1,46 +1,95 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_urban_street_coffee",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2103,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-11-22T03:42:14.601948+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
     "id": "kakudate_karin_urban_street_coffee",
     "characterId": "kakudate_karin",
     "outfitId": "urban_hoodie_loungewear",
-    "title": "角楯花凛 · 都会街角的运动便服等待",
+    "title": "角楯花凛 · 树荫街角长椅的冰咖啡等候",
     "category": "都市日常",
-    "description": "周末喧闹的学园都市林荫街角，微风拂动行道树叶洒下斑驳光影。花凛身着深灰无袖短连帽衫与牛仔短裤，小麦色马甲线与修长健美的大长腿一览无余。她单手握着易拉罐冰咖啡倚靠在行道树旁，远远看到赶来的老师，熔金色的眼眸顿时浮现出安心的笑意。",
-    "recommendedSize": "832x1216",
-    "location": "sunny city street corner under green tree shade",
-    "action": "她单手握着易拉罐冰咖啡倚靠在行道树旁，远远看到赶来的老师，熔金色的眼眸顿时浮现出安心的笑意",
+    "description": "晴朗周末的都会街角绿荫婆娑，角楯花凛侧身坐在行道树下的木条长椅上，单手扶着膝头、另一手轻捏刚从自动贩卖机买的冰镇易拉罐咖啡，微微偏头望向街口方向等待赴约。长椅一侧搁着运动帆布包与刚拆封的薄荷糖盒，脚边砖面放着一瓶矿泉水与几片落叶，左侧树荫外是闪耀阳光的斑马线与蓝白自动贩卖机，右侧则是砖红咖啡馆外墙与停放的自行车。",
+    "recommendedSize": "1536x960",
+    "location": "都会街角行道树荫与木条长椅旁",
+    "action": "侧身坐在行道树下木长椅上，手握冰咖啡易拉罐偏头望向街口方向",
     "timeOfDay": "day",
-    "lighting": "dappled sunlight through tree foliage onto tanned skin",
-    "camera": "three quarter view, cowboy shot",
-    "mood": "轻松惬意",
-    "promptProse": "Leaning casually with one shoulder against a leafy sidewalk tree at a sunny weekend city corner, Karin wears her relaxed grey sleeveless cropped hoodie and distressed denim shorts. Holding a chilled can of iced coffee lightly in one hand, she brightens into a warm, relieved smile the moment she spots the viewer hurrying toward her. Bright dappled sunlight filters through the green leaves across the sunlit pavement and her dark skin.",
+    "lighting": "树叶筛落的明亮斑驳日光与柔和清凉树荫",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
+    "mood": "轻松惬意的周末街角等候时光",
+    "promptProse": "She sits sideways along a slatted wooden street bench beneath a leafy sidewalk tree, resting one forearm casually on her knee while holding a chilled aluminum can of iced coffee and glancing calmly down the sunlit street corner. Resting on the bench slats beside her are a dark canvas shoulder bag and a small tin of mints. Near her feet on the dappled brick pavement sit a half-empty plastic water bottle, a folded convenience-store receipt, and a few stray green leaves. A bright crosswalk and a glowing blue-and-white beverage vending machine stand in full sun to the left, while a brick café facade and a parked commuter bicycle anchor the shaded right background. Crisp dappled sunlight filters through overhead foliage across the pavement and glints off the cold metal can; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "standing",
-      "leaning",
-      "holding can",
-      "canned coffee",
-      "looking at viewer",
-      "gentle smile",
-      "street",
+      "sitting",
+      "bench",
+      "looking to the side",
+      "holding drink can",
+      "iced coffee",
+      "aluminum can",
+      "canvas bag",
+      "mint tin",
+      "water bottle",
+      "brick pavement",
       "sidewalk",
-      "tree",
-      "dappled sunlight",
-      "day",
+      "street tree",
+      "vending machine",
+      "crosswalk",
+      "parked bicycle",
+      "brick building",
+      "city street",
       "outdoors",
-      "three quarter view",
-      "cowboy shot"
+      "day",
+      "dappled sunlight",
+      "tree shade",
+      "bright daylight",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Leaning against a tree-lined city corner in her sleeveless cropped grey hoodie and denim shorts, Karin holds a cold can of iced coffee and greets the approaching viewer with a warm smile. Dappled daylight filters through green foliage across the sunny street.",
+    "animaCaption": "Sitting sideways on a wooden bench beneath a leafy sidewalk tree, she holds a chilled canned iced coffee while glancing calmly down the sunlit street corner. A canvas shoulder bag and small mint tin sit beside her on the slats, with a plastic water bottle and stray leaves on the dappled brick pavement below. A bright crosswalk and beverage vending machine catch the sun to the left while a brick café wall and parked bicycle rest in shade on the right. Crisp dappled daylight filters through green leaves across the bench and cold aluminum can, framed from a slightly elevated three-quarter candid wide angle.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.09,
+      0.46,
+      0.98,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Dark canvas shoulder bag and small metal mint tin resting on the slatted wooden bench beside her.",
+        "bbox": [
+          0.56,
+          0.14,
+          0.88,
+          0.44
+        ]
+      },
+      {
+        "caption": "Blue-and-white beverage vending machine standing beside a sunlit street crosswalk on the far left.",
+        "bbox": [
+          0.16,
+          0.02,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "Half-empty plastic water bottle and stray leaves resting on dappled brick sidewalk pavers.",
+        "bbox": [
+          0.8,
+          0.24,
+          0.99,
+          0.44
+        ]
+      }
+    ]
   }
 }

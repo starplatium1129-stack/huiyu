@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "fiammetta_arknights_bakery_queue",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2977,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "fiammetta_arknights_bakery_queue",
     "characterId": "fiammetta_arknights",
     "outfitId": "bakery_rust",
-    "title": "菲亚梅塔 · 面包店的队伍",
+    "title": "菲亚梅塔 · 面包店的清晨",
     "category": "泰拉日常",
-    "description": "排队的人比想象中多。轮到她时，菲亚梅塔多买了一份，走出店门后递给等在外面的人。",
-    "location": "面包店",
-    "action": "接过装着面包的纸袋",
+    "description": "上午面包店麦香四溢，她斜倚在温润木质玻璃柜台边，低头接过折好的牛皮纸面包袋，目光掠过刚出炉的金黄法棍。",
+    "location": "阳光洒满的街角烘焙面包店柜台前",
+    "action": "斜靠在木质玻璃柜台边缘，微低头稳稳接过盛着面包的温热牛皮纸袋",
     "timeOfDay": "上午",
-    "lighting": "暖色店灯",
-    "camera": "中景，柜台与纸袋清晰",
-    "mood": "轻快",
+    "lighting": "明亮上午阳光透过橱窗斜照木柜台与悬浮面粉微尘",
+    "camera": "微俯斜角广角构图，带前景陈列架景深",
+    "mood": "轻松、明快且香气扑鼻的泰拉晨间日常",
     "sceneTags": [
       "standing",
       "holding paper bag",
@@ -26,28 +26,79 @@
       "warm light",
       "medium shot"
     ],
-    "promptProse": "Standing in a sun-drenched bakery queue on a cobblestone street, Fiammetta receives a warm paper bag of freshly baked bread at the shop counter, crossing her other arm with an impatient pout. Bright morning sunlight reflects off glass pastry displays brimming with fruit tarts, rolls, and golden croissants.",
-    "animaCaption": "Standing at the sunlit bakery counter, she holds a warm paper bag of fresh bread with her other arm folded and a faintly impatient pout. Bright morning light gleams off glass pastry cases packed with tarts and croissants.",
+    "promptProse": "She leans lightly against a sunlit oak bakery counter, accepting a folded kraft paper bag of warm loaves while looking down at the crisp rolled top. Inside the curved glass case sit golden boules, braided brioche rolls, and neatly inked chalk price tags. Fine flour dustings, stacked wax paper sheets, and a small ceramic coin tray clutter the wooden ledge near her hand. Tall wire bread racks line the left wall, sunlit glass storefront doors frame the right, and warm brick ovens glow quietly behind the rear curtain. Crisp morning sunbeams highlight rising warmth and floating flour motes against cool interior shade in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She leans against a sunlit oak bakery counter, taking a warm kraft paper bag while looking down at the neatly folded edge. Golden loaves, braided rolls, and chalk price tags fill the curved glass display case. Flour dust, wax paper sheets, and a ceramic coin tray sit along the wooden ledge. Wire racks line the left wall, storefront glass brightens the right, and brick ovens glow behind. Morning sunlight catches floating flour motes in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "bakery counter",
-      "standing in queue",
-      "holding paper bag",
-      "bread",
-      "crossed arms",
-      "pout",
-      "glass pastry displays",
-      "fruit tarts and danishes",
-      "bright morning light",
-      "medium shot"
+      "leaning on counter",
+      "looking down",
+      "off-camera gaze",
+      "kraft paper bag",
+      "oak counter",
+      "glass display case",
+      "golden loaves",
+      "braided brioche",
+      "chalk price tags",
+      "flour dust",
+      "wax paper",
+      "ceramic coin tray",
+      "wire bread racks",
+      "storefront window",
+      "brick oven",
+      "warm bakery",
+      "morning sunbeams",
+      "floating motes",
+      "warm wood tones",
+      "cool shadows",
+      "artisan bread",
+      "quiet morning",
+      "slightly elevated view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "natural light"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass display case with golden loaves",
+        "bbox": [
+          0.48,
+          0.06,
+          0.86,
+          0.35
+        ]
+      },
+      {
+        "caption": "tall wire racks with fresh bread",
+        "bbox": [
+          0.12,
+          0.03,
+          0.48,
+          0.25
+        ]
+      },
+      {
+        "caption": "sunlit glass storefront doorway",
+        "bbox": [
+          0.1,
+          0.7,
+          0.72,
+          0.96
+        ]
+      }
+    ]
   }
 }

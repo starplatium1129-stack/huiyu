@@ -1,57 +1,64 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phrolova_sc01",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3501,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "立于舞台中央单手举起指挥棒，彼岸花瓣旋舞",
+    "action": "侧身倚靠废墟舞台铸铁乐谱架，低头以指挥棒轻点泛黄交响乐总谱",
     "adult": false,
-    "animaCaption": "Standing center stage inside a moonlit ruined opera house, she raises a crimson conductor's baton while red spider lilies bloom along the boards and petals drift through the silver light.",
-    "camera": "全身镜头，微仰视舞台透视",
+    "animaCaption": "Leaning beside a tarnished cast-iron music stand on a moonlit ruined opera stage, she looks down absorbedly while tapping a slender baton against an aged open orchestral score. Loose yellowed music sheets, a scuffed open violin case, melted wax, and drifting crimson spider-lily petals scatter across the dusty stage planks. Decayed velvet auditorium seats recede into deep blue shadow to the left while collapsed ivy-draped baroque balconies rise beneath the broken dome on the right. Silver moonlight streams through floating dust and scarlet petals, shot from a slightly elevated three-quarter candid wide angle.",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "索拉里斯日常",
     "characterId": "phrolova_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "穹顶破损的古典歌剧院废墟舞台上，月光如银色聚光灯倾泻而下，弗洛洛身着黑红燕尾指挥礼服，抬手轻握猩红指挥棒，彼岸花飞舞。",
+    "description": "清冷月光穿过坍塌穹顶洒满废墟歌剧院的斑驳木质舞台，弗洛洛侧身倚靠在歪斜的铸铁指挥谱架旁，低头轻点摊开的泛黄交响乐总谱，另一手细长指挥棒轻敲谱沿，猩红彼岸花瓣在夜风中静静打旋。谱架脚边散落着几页飘落的旧乐谱、一只断弦古旧小提琴盒与半截熄灭白蜡烛，舞台边缘立着裂纹石雕脚灯，左侧残破丝绒观众席浸没在幽蓝月影中，右侧则是藤蔓攀附的坍塌巴洛克包厢。",
     "id": "wuwa_phrolova_sc01",
-    "lighting": "破损穹顶倾泻的清冷月光柱与暗红残响微光",
-    "location": "月光废墟歌剧院中央舞台",
+    "lighting": "坍塌穹顶倾泻的清冷银蓝月光与舞台微弱残烛反差",
+    "location": "月光废墟歌剧院中央木质舞台与乐谱架旁",
     "mature": false,
-    "mood": "悲壮优雅",
+    "mood": "凄美孤寂的月夜歌剧废墟诗意",
     "negativeTokens": [
       "modern concert crowd"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "spider_lily_conductor_coat",
-    "promptProse": "Beneath the shattered dome of a moonlit opera house, Phrolova stands upon the weathered wooden stage in her black-and-crimson conductor tailcoat, raising her baton amidst swirling spider lily petals.",
+    "promptProse": "She leans lightly beside a tarnished cast-iron conductor's music stand on the weathered wooden stage of the ruined opera house under moonlight, looking down with quiet absorption as she taps a slender baton against the curling pages of an aged orchestral score. Scattered across the dusty floorboards around the stand are loose yellowed sheet-music pages, a scuffed open violin case, and a stub of melted white wax. Fallen crimson spider-lily petals drift through the shafts of silver light near the cracked stone footlights. Rows of decayed crimson velvet auditorium seats recede into deep cobalt shadow to the left, while ivy-draped collapsed baroque balconies frame the broken dome above on the right. Crisp nocturnal moonlight cuts through drifting dust and rims the floating scarlet petals against shadowed timber; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "long hair",
-      "eyepatch",
-      "red flower",
-      "black tailcoat",
-      "red lining",
-      "asymmetrical dress",
-      "gold trim",
-      "cravat",
-      "black thighhighs",
-      "standing",
-      "holding conductor baton",
-      "raised hand",
-      "serene expression",
-      "looking at viewer",
-      "ruined opera stage",
-      "red spider lilies",
-      "floating red petals",
+      "leaning",
+      "looking down",
+      "holding baton",
+      "conductor baton",
+      "music stand",
+      "sheet music",
+      "violin case",
+      "spider lily",
+      "floating petals",
+      "red petals",
+      "wooden stage",
+      "ruined opera house",
+      "broken dome",
+      "velvet seats",
+      "baroque balcony",
+      "ivy",
+      "dust motes",
+      "indoors",
+      "night",
       "moonlight",
-      "dramatic lighting",
-      "full body"
+      "moonbeams",
+      "deep shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -66,6 +73,41 @@
       "full body"
     ],
     "timeOfDay": "夜晚",
-    "title": "弗洛洛 · 废墟歌剧院月光舞台举起指挥棒"
+    "title": "弗洛洛 · 废墟歌剧院月光乐谱架试拍",
+    "mossCharacterBox": [
+      0.08,
+      0.48,
+      0.97,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Tarnished cast-iron conductor music stand holding a curling yellowed orchestral score on dusty wooden planks.",
+        "bbox": [
+          0.36,
+          0.14,
+          0.96,
+          0.48
+        ]
+      },
+      {
+        "caption": "Scuffed open vintage violin case surrounded by scattered loose music sheets and crimson spider-lily petals.",
+        "bbox": [
+          0.7,
+          0.02,
+          0.99,
+          0.34
+        ]
+      },
+      {
+        "caption": "Decayed rows of crimson velvet theater seats bathed in pale blue moonlight to the left.",
+        "bbox": [
+          0.14,
+          0.02,
+          0.62,
+          0.36
+        ]
+      }
+    ]
   }
 }

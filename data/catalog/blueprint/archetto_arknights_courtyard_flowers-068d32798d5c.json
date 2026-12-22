@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "archetto_arknights_courtyard_flowers",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2920,
   "createdAt": "2026-11-04T04:23:37.003933500+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "archetto_arknights_courtyard_flowers",
     "characterId": "archetto_arknights",
     "outfitId": "courtyard_apron",
-    "title": "空弦 · 院里的花盆",
+    "title": "空弦 · 庭院里的花盆",
     "category": "泰拉日常",
-    "description": "花盆一直放在回廊阴影里。她抱着它走到阳光下，找了个不挡路的位置，再给土壤浇一点水。",
-    "location": "修道院庭院",
-    "action": "搬动一盆需要晒太阳的花",
+    "description": "白日清朗的修道院庭院中，她屈膝蹲在阳光充足的石砖花坛边，低头将一盆开着小花的陶盆移到向阳处。",
+    "location": "阳光洒满的修道院石砌庭院",
+    "action": "屈膝蹲在石砖地上，双手扶住陶土花盆边缘仔细挪向阳光里",
     "timeOfDay": "白日",
-    "lighting": "庭院日光",
-    "camera": "中景，花盆与回廊同框",
-    "mood": "轻松",
+    "lighting": "明澈白日阳光斜照石墙，拱廊阴影与金色花瓣形成清爽明暗对比",
+    "camera": "略高角度四分之三宽幅构图，展现庭院绿意与石拱",
+    "mood": "明亮、温和而富有生机",
     "sceneTags": [
       "standing",
       "holding potted plant",
@@ -25,27 +25,80 @@
       "sunlight",
       "medium shot"
     ],
-    "promptProse": "In the serene, vibrant monastery courtyard, Archetto carefully carries a blooming potted plant toward a patch of warm sunlight. The cobblestone ground and ancient stone arches create a beautiful, textured environment, while the brilliant morning sunlight casts crisp shadows and makes the lush green leaves of the plant pop with color against the backdrop of a peaceful, garden-filled cloister.",
-    "animaCaption": "Cradling a blooming potted plant in both hands, she steps across the monastery courtyard cobblestones toward a warm patch of sun. Bright morning light cuts cleanly beneath ancient stone arches, making the fresh foliage glow.",
+    "promptProse": "She crouches beside a low sunlit limestone ledge in the cloister courtyard, looking down carefully as both hands steady a weathered terracotta pot blooming with yellow daisies. A small copper watering can rests nearby next to a woven garden basket holding hand trowels and twine. Everyday gardening clutter includes scattered damp soil crumbs, fallen pale petals, and a folded linen cloth resting neatly on the stone bench behind her. To the left, shadowed stone cloister arches frame climbing ivy; to the right, open gravel paths wind past trimmed lavender beds toward a sunlit bell tower roof. Bright midday sunlight contrasts cleanly with cool blue arcade shadows as warm breeze sways the daisy stems, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She crouches beside a sunlit limestone ledge, looking down while steadying a terracotta pot filled with yellow daisies. A copper watering can sits next to a woven basket with trowels and twine. Damp soil crumbs, fallen petals, and a folded linen cloth add realistic garden clutter. Shaded stone arches rise on the left, while gravel paths pass lavender beds on the right. Bright sunlight contrasts with cool blue arcade shade as breeze sways the blossoms in an elevated wide shot.",
     "promptTokens": [
-      "standing",
-      "holding potted plant",
-      "monastery courtyard",
-      "sunlight",
-      "cobblestone path",
-      "ancient stone arches",
-      "lush green leaves",
-      "crisp shadows",
-      "peaceful garden atmosphere",
-      "medium shot"
+      "crouching",
+      "looking down",
+      "off-camera gaze",
+      "cloister courtyard",
+      "terracotta pot",
+      "yellow daisies",
+      "limestone ledge",
+      "copper watering can",
+      "woven garden basket",
+      "hand trowel",
+      "twine",
+      "damp soil",
+      "fallen petals",
+      "folded linen cloth",
+      "stone arches",
+      "climbing ivy",
+      "gravel path",
+      "lavender beds",
+      "bell tower roof",
+      "midday sunlight",
+      "cool arcade shadow",
+      "warm breeze",
+      "swaying flowers",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "peaceful atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered terracotta pot blooming with yellow daisies",
+        "bbox": [
+          0.56,
+          0.44,
+          0.86,
+          0.68
+        ]
+      },
+      {
+        "caption": "copper watering can beside woven gardening basket",
+        "bbox": [
+          0.58,
+          0.68,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "shaded stone cloister arches framed by climbing ivy",
+        "bbox": [
+          0.1,
+          0.04,
+          0.72,
+          0.28
+        ]
+      }
+    ]
   }
 }

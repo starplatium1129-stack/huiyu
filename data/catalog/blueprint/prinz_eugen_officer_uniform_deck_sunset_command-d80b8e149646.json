@@ -1,52 +1,98 @@
 {
   "kind": "blueprint",
   "id": "prinz_eugen_officer_uniform_deck_sunset_command",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2712,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "prinz_eugen_officer_uniform_deck_sunset_command",
     "characterId": "prinz_eugen",
     "outfitId": "iron_blood_officer_uniform",
-    "title": "欧根亲王 · 铁血战舰甲板的夕阳军姿",
+    "title": "欧根亲王 · 铁血战舰甲板的夕阳眺海",
     "category": "职场日常",
-    "description": "巡航归港的铁血战巡舰桥甲板上，壮阔的夕阳将海面与钢铁舰体染得一片金红。欧根身穿严整而挺拔的铁血军官军服，帅气的外套大衣披在双肩。海风烈烈扬起她的发丝，她双手扶着舰桥护栏，神情自信威严，转过头来注视着并肩同行的指挥官，眼神中满是纵横重洋的绝对信赖与只为你展现的娇媚反差。",
-    "action": "海风烈烈扬起她的发丝，她双手扶着舰桥护栏，神情自信威严，转过头来注视着并肩同行的指挥官",
-    "recommendedSize": "832x1216",
-    "location": "battleship command deck overlooking vast ocean during fiery golden sunset",
+    "description": "夕阳燃红海平线的战舰舰桥甲板上，她斜倚在冰冷钢铁护栏旁低头翻阅海图，海风吹拂发梢。",
+    "action": "斜倚战舰舰桥钢铁护栏低头翻阅海图望向海面",
+    "recommendedSize": "1536x960",
+    "location": "夕阳海平线旁的战舰舰桥甲板",
     "timeOfDay": "sunset",
-    "lighting": "intense fiery orange sunset backlighting naval steel and flowing hair",
-    "camera": "cowboy_shot",
-    "mood": "温存与端庄",
-    "promptProse": "Standing on the warship command deck as the sun sinks into the sea, Prinz Eugen wears her iron-blood naval officer coat draped over her shoulders. The evening sea wind catches her hair as she looks back with a proud, affectionate smirk.",
+    "lighting": "炽热金色落日逆光勾勒钢铁舰体，与甲板深蓝阴影形成雄浑对比",
+    "camera": "略低仰角斜侧广角抓拍，突出宏大炮塔剪影与辽阔海面",
+    "mood": "从容飒爽，带着大海般深邃的余韵",
+    "promptProse": "She leans casually sideways against the heavy painted steel guardrail of the warship command deck, looking down with a composed half-smile while unfolding a crisp nautical sea chart. Brass binoculars on a woven strap, a compact magnetic compass, and a weighted tin coffee mug rest securely on a bolted deck box beside her elbow. Coiled hemp mooring rope, stray sea-spray droplets, and faded deck rivet lines gleam across the damp iron plating near her feet. Massive gray gun turrets and armored radar masts loom sharply to the left, while a vast ocean shimmering beneath fiery golden sunset clouds stretches across the right horizon. Intense orange sunset glare clashes against cool naval steel shadows as strong sea wind ripples the chart edge in a low-angle three-quarter wide shot with depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "red hair streak",
-      "side tail",
-      "mole under eye",
-      "military uniform",
-      "officer coat",
-      "bare shoulders",
-      "collarbone",
-      "standing",
-      "ship",
-      "railing",
-      "ocean",
+      "leaning",
+      "steel guardrail",
+      "looking down",
+      "composed smile",
+      "nautical chart",
+      "map",
+      "warship deck",
+      "command bridge",
+      "brass binoculars",
+      "compass",
+      "tin mug",
+      "deck box",
+      "mooring rope",
+      "iron plating",
+      "gun turret",
+      "radar mast",
+      "vast ocean",
       "sunset",
-      "golden hour",
-      "wind",
-      "smirk",
-      "looking at viewer",
-      "cowboy shot"
+      "golden clouds",
+      "sea spray",
+      "strong wind",
+      "orange backlight",
+      "cool steel shadows",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "naval atmosphere",
+      "cinematic"
     ],
     "negativeTokens": [],
-    "animaCaption": "Prinz Eugen standing on a warship deck at sunset in her naval officer uniform, smirking confidently.",
+    "animaCaption": "Leaning against the steel deck guardrail, she looks down with a calm smile while unfolding a nautical sea chart. Brass binoculars, a magnetic compass, and a tin mug rest on the bolted deck box beside her. Coiled mooring rope and damp sea-spray drops line the iron plating near her feet. Gray naval turrets and masts rise to the left, while the sunset ocean stretches across the right. Fiery gold sunset light clashes with steel shadows as wind snaps the chart edge in a low-angle wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "massive armored naval gun turret and mast on left",
+        "bbox": [
+          0.05,
+          0.01,
+          0.72,
+          0.3
+        ]
+      },
+      {
+        "caption": "bolted steel deck box with brass binoculars and mug",
+        "bbox": [
+          0.56,
+          0.66,
+          0.84,
+          0.9
+        ]
+      },
+      {
+        "caption": "coiled thick hemp mooring rope on damp deck",
+        "bbox": [
+          0.76,
+          0.08,
+          0.96,
+          0.34
+        ]
+      }
+    ]
   }
 }

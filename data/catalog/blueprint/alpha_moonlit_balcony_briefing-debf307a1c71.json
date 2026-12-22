@@ -1,50 +1,97 @@
 {
   "kind": "blueprint",
   "id": "alpha_moonlit_balcony_briefing",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2467,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "alpha_moonlit_balcony_briefing",
     "characterId": "alpha_shadow",
     "outfitId": "slime_bodysuit",
-    "title": "阿尔法 · 月夜露台的独处汇报",
+    "title": "阿尔法 · 月夜露台密卷",
     "category": "暗夜密谋",
-    "description": "幽暗庭园顶层露台上圆月当空，夜风轻拂金色发丝。阿尔法双手轻捧羊皮纸卷轴，身着紧致黑色史莱姆战服侧立在暗影身旁，清澈蓝眸迎向对方的目光，语气柔和从容。",
-    "recommendedSize": "832x1216",
-    "location": "grand marble balcony under a luminous full moon in starry night",
-    "action": "双手轻捧羊皮纸卷轴，身着紧致黑色史莱姆战服侧立在暗影身旁，清澈蓝眸迎向对方的目光",
+    "description": "满月高悬的深夜露台，阿尔法微倾身倚着雕花石栏，低头展看微光映亮的羊皮纸密卷，石灯暖光柔和勾勒尖耳与发梢。",
+    "recommendedSize": "1536x960",
+    "location": "满月星河笼罩的古典大理石高台露台",
+    "action": "倚在月光石雕栏杆旁，双手微展羊皮纸卷轴低头审视",
     "timeOfDay": "night",
-    "lighting": "moonlight with a lantern on the balcony railing softly illuminating her face",
-    "camera": "medium_shot",
-    "mood": "温存与宁静",
-    "promptProse": "Standing on a marble balcony under the full moon, blonde elf Alpha in her sleek black slime bodysuit turns back with gentle blue eyes and a quiet smile. A lantern on the railing casts a soft glow over her face and scroll.",
+    "lighting": "清冷银色满月背光与栏杆铜灯暖黄局光交织",
+    "camera": "略高三四分广角构图，远景城廓与星空微虚化",
+    "mood": "冷静、私密、运筹帷幄",
+    "promptProse": "Alpha leans her forearms against a carved marble balcony rail beneath the bright full moon, unrolling a tied parchment scroll slightly while looking down at the neat ink script. A wrought-iron brass lantern burns softly beside her elbow, next to a wax seal stamp, a slender silver letter opener, and a rolled crimson cord resting on the stone ledge. A few cracked wax shavings lie near her feet, damp night dew beads along the cool balustrade, and loose ink-blotter scraps sit tucked under the lantern base. Tall dark arched doors hang slightly ajar toward a shadowed study to the left, while moonlit rooftops and misty pine hills stretch into the starry valley on the right. Cool silvery moonlight meets warm lantern amber as night breeze stirs the scroll edges in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "moon",
-      "night",
-      "balcony",
-      "scroll",
-      "holding scroll",
-      "standing",
-      "looking at viewer",
-      "gentle smile",
-      "moonlight",
-      "soft lighting",
-      "reflected light",
-      "soft fill light",
-      "lantern",
-      "warm lighting",
-      "medium shot",
-      "lantern light",
-      "balcony railing",
-      "warm ambient light"
+      "1girl",
+      "solo",
+      "pointy ears",
+      "leaning on railing",
+      "looking down",
+      "reading scroll",
+      "parchment scroll",
+      "marble balcony",
+      "full moon",
+      "starry night",
+      "brass lantern",
+      "wax seal stamp",
+      "letter opener",
+      "crimson cord",
+      "wax shavings",
+      "night dew",
+      "arched doors",
+      "dark study",
+      "moonlit rooftops",
+      "misty hills",
+      "silver moonlight",
+      "warm lantern glow",
+      "cool night air",
+      "gentle breeze",
+      "high contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "nocturnal mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "A lantern on the railing softly lights Alpha's face and scroll while the moon shines behind her. The railing lantern illuminates her face and scroll while the balcony stays moonlit.",
+    "animaCaption": "Alpha leans her forearms on a marble balcony rail under the full moon, unrolling a parchment scroll while looking down at the ink script. A warm brass lantern, a wax seal stamp, and a silver letter opener sit on the stone ledge. Cracked wax shavings scatter near her feet while dew beads across the cool stone surface. Ajar arched doors open toward a dark study to the left, while moonlit rooftops fade into starry hills on the right. Silver moonlight contrasts with amber lantern light as wind stirs the scroll in a three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "wrought-iron brass lantern glowing on stone rail",
+        "bbox": [
+          0.4,
+          0.7,
+          0.68,
+          0.88
+        ]
+      },
+      {
+        "caption": "unrolled parchment scroll held over marble balustrade",
+        "bbox": [
+          0.48,
+          0.22,
+          0.66,
+          0.5
+        ]
+      },
+      {
+        "caption": "wax seal stamp and silver letter opener on stone ledge",
+        "bbox": [
+          0.68,
+          0.68,
+          0.82,
+          0.9
+        ]
+      }
+    ]
   }
 }

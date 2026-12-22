@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "alya_r18_bedroom_soles_foreshortening",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 783,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:44:26.342520+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "半坐床头用俄语低语，指尖绕着银色发梢",
+    "action": "半坐倚靠于床头软枕，指尖轻绕发梢，目光微微低垂落向床头台灯与闹钟",
     "adult": true,
     "adultArtistHint": "@rella",
     "animaStyleHint": "",
-    "camera": "eye level, medium shot",
+    "camera": "微俯角斜侧广角构图，浅景深凸显针织毯纹理与极简家具线条",
     "category": "成人",
     "characterId": "alisa_mikhailovna_kujou",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "深夜的北欧风卧室，月光透过百叶窗洒在白色床铺上。艾莉莎裹着床单半坐床头，银色长发散在枕边，蓝色发带已经解开。她指尖绕着发梢，用俄语小声说着什么，说完才发现你在看她，瞬间涨红了脸。",
+    "description": "深夜的北欧风卧室内柔和静谧，她半靠在浅灰床头板上，指尖轻绕银色发梢，视线安静地偏转望向床边的玻璃水杯。",
     "id": "alya_r18_bedroom_soles_foreshortening",
     "kreaStyleHint": "",
-    "lighting": "cool moonlight through blinds, soft warm bedside lamp, silver rim light",
-    "location": "艾莉的北欧风卧室床铺",
-    "mood": "傲娇私密",
+    "lighting": "磨砂球形夜灯透出温润暖光，窗外冬夜蓝灰雪光淡淡洒入",
+    "location": "浅木色北欧极简风卧室床铺",
+    "mood": "柔和、细腻、安静惬意的睡前氛围",
     "negativeTokens": [],
     "nsfwProse": "She is nude beneath a crisp white bedsheet drawn loosely around her torso, leaving her bare shoulders, collarbone, and feet uncovered.",
     "nsfwTokens": [
@@ -34,24 +34,36 @@
       "barefoot"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Propped upright against her bedroom headboard at night, Alya sits nude beneath a white bedsheet drawn loosely around her torso, winding a lock of silver hair around one finger with a quiet blush. Cool moonlight striped through the window blinds blends with a warm bedside lamp across the pale bedding.",
+    "promptProse": "She leans back half-seated against stacked gray pillows on the minimalist Nordic bed, looking off to the side toward a frosted glass bedside lamp. A chunky knit throw blanket pools across crisp cotton bedding beside a pale oak nightstand and a small ceramic dish. An open paperback novel, a pair of resting earbuds, and a half-empty glass of water add realistic nightly clutter. On the left, a matte white wardrobe borders a framed botanical print, while on the right tall triple-pane windows show drifting snow outside in the blue background. Warm cream lamplight clashes softly with cool winter moonlight as snowflakes descend past the glass, framed in a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "sitting",
-      "on bed",
-      "leaning on headboard",
-      "twirling hair",
-      "blush",
-      "looking at viewer",
-      "bedroom",
-      "white sheets",
-      "window blinds",
-      "moonlight",
-      "bedside lamp",
-      "night",
-      "eye level",
-      "medium shot"
+      "leaning back",
+      "sitting on bed",
+      "looking to the side",
+      "off-camera gaze",
+      "nordic bedroom",
+      "gray pillows",
+      "chunky knit blanket",
+      "cotton bedding",
+      "oak nightstand",
+      "frosted lamp",
+      "ceramic dish",
+      "paperback novel",
+      "earbuds",
+      "water glass",
+      "white wardrobe",
+      "botanical print",
+      "tall windows",
+      "falling snow",
+      "cream lamplight",
+      "winter moonlight",
+      "lighting contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "bed",
@@ -64,7 +76,7 @@
       "blush"
     ],
     "timeOfDay": "深夜",
-    "title": "艾莉莎·九条 · 枕边俄语私语",
+    "title": "艾莉莎 · 北欧卧室枕畔的深夜低语",
     "identityTokensOverride": [
       "alisa_mikhailovna_kujou",
       "tokidoki_bosotto_roshia-go_de_dereru_tonari_no_alya-san",
@@ -76,7 +88,42 @@
       "hair_down"
     ],
     "identityProseOverride": "Alisa Mikhailovna Kujou (Alya) from Alya Sometimes Hides Her Feelings in Russian, with loose long silver hair, blue eyes and no hair ribbons.",
-    "animaCaption": "Propped against the headboard with a white sheet gathered loosely over her nude body, she winds a lock of hair around one fingertip and glances toward the viewer with a soft blush. Striped moonlight through the blinds meets the warm bedside lamp across the sheets.",
-    "compositionIntent": "single"
+    "animaCaption": "She leans half-seated against gray pillows on the Nordic bed, looking aside toward a frosted bedside lamp. A chunky knit blanket pools across cotton bedding beside a pale oak nightstand and ceramic dish. An open paperback, resting earbuds, and a half-empty water glass clutter the nightstand naturally. A white wardrobe borders a botanical print on the left, while tall windows show falling snow in the right background. Warm cream light contrasts with cool winter glow as snow falls past the glass in a slightly elevated wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "frosted glass lamp and water glass on oak nightstand",
+        "bbox": [
+          0.46,
+          0.66,
+          0.82,
+          0.9
+        ]
+      },
+      {
+        "caption": "matte white wardrobe and botanical print on left",
+        "bbox": [
+          0.1,
+          0.02,
+          0.88,
+          0.22
+        ]
+      },
+      {
+        "caption": "tall window showing drifting snow at night",
+        "bbox": [
+          0.06,
+          0.68,
+          0.46,
+          0.98
+        ]
+      }
+    ]
   }
 }

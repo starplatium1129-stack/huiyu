@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "horn_arknights_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3145,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.488962600+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "horn_arknights_swimsuit_allure",
     "characterId": "horn_arknights",
-    "title": "号角 · 险要海角炮台遗址上的临海警戒",
+    "title": "号角 · 险要海角炮台遗址的守望",
     "category": "夏日海滩",
-    "action": "立于海岬最前端的风化火炮石台残骸上，狂风撕扯着白金色短发，单手叉腰极目远眺波涛汹涌的深海航线",
-    "location": "直插深海的高耸岩石海岬与旧时代岸防工事遗迹",
+    "action": "坐在海岬边缘的风化石台残骸上，一手按着粗糙石沿，侧头望向翻涌的清晨海面",
+    "location": "高耸岩石海岬与旧时代岸防工事石台遗迹",
     "timeOfDay": "清晨",
-    "lighting": "冷峻壮阔的晨曦穿透厚重铅云，如利剑般在汹涌海面切割出道道金色光束，在英武身姿上雕刻出凛冽高光",
-    "camera": "low angle, cowboy shot",
-    "mood": "坚不可摧、恪尽职守与如白狼般骄傲昂然的皇家军魂",
+    "lighting": "破晓第一束冷金晨光劈开海雾，在潮湿铁环与白浪上拉出锐利高光",
+    "camera": "略低斜角广角构图，拉阔悬崖与深海气势",
+    "mood": "凛冽、孤高而充满警戒感的破晓海岬",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "海风在百米崖顶怒吼，浪涛拍打在暗礁上发出擂鼓般的巨响。白狼长官挺立在破损的岸防炮基座上，白金相间的竞速泳装将经受过严酷战火洗礼的挺拔身姿勾勒得如同大理石战神雕像。她没有戴防晒帽，金色短发任由暴烈的海雾吹散，转过坚毅沉着的蓝眸迎向你——「浪峰高度三点五米，水下暗流复杂。但无论何种风暴，只要阵地未失，白狼连队就不会后退半步。……博士，站到我的侧后方来，海风太大，不要被浪沫迷了眼睛。」",
+    "description": "清晨海风猎猎，她稳坐在直插深海的旧时代岸防石台残骸上，单手扶稳风化火炮基座，侧头极目远眺波涛汹涌的深海航线。",
     "outfitId": "tempest_racing_swimsuit",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,25 +37,35 @@
       "morning_clouds"
     ],
     "promptTokens": [
-      "standing",
-      "hand on hip",
-      "looking ahead",
-      "serious",
-      "wind",
-      "hair blowing",
-      "coastal ruins",
-      "cliff",
-      "ocean",
-      "waves",
-      "cloudy sky",
-      "dawn",
-      "sunbeams",
-      "low angle",
-      "cowboy shot"
+      "perching on parapet",
+      "looking to the side",
+      "off-camera gaze",
+      "coastal bastion ruin",
+      "rusted artillery ring",
+      "weathered stone",
+      "brass spyglass case",
+      "rolled map tube",
+      "iron rivets",
+      "salt crusts",
+      "coastal grass",
+      "crumbling bunker",
+      "crashing surf",
+      "deep-sea swells",
+      "sea mist",
+      "storm clouds",
+      "dawn horizon",
+      "silver-gold light",
+      "cool ocean shadows",
+      "high wind",
+      "dramatic cliff",
+      "low-angle view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Horn stands sentinel atop weathered stone artillery ruins overlooking a turbulent sea cliff at dawn, wearing a platinum-white and royal-gold high-collar competition swimsuit with a front zipper and white capelet. With one hand planted on her hip and sea wind whipping her blonde hair, she surveys the crashing breakers beneath shafts of morning sunlight piercing heavy clouds.",
-    "animaCaption": "Standing with one hand on her hip atop weathered coastal artillery ruins in her white-and-gold zip-front racing swimsuit, she watches the stormy surf as sea wind whips her hair. Piercing dawn sunbeams break through leaden clouds over the cliff.",
+    "promptProse": "She perches firmly on a weathered stone parapet atop a sheer coastal bastion ruin, resting one palm against the rusted iron artillery ring while looking sideways across churning deep-sea swells. On the rough granite ledge sit a brass spyglass case, a rolled weatherproof map tube, and loose sea-worn iron rivets. Wind-blown spray beads, pale salt crusts, and tufts of tough coastal grass cling to cracked stone fissures near her feet. Crumbling concrete bunker walls rise on the left cliff, crashing white surf erupts far below on the right, and low storm clouds split along the glowing dawn horizon. Cold silver-gold morning light cuts through salty ocean haze while wind whips sea mist upward in a low-angle candid wide shot.",
+    "animaCaption": "She perches on a weathered parapet at a coastal bastion ruin, hand on the rusted artillery ring while looking sideways across rough sea swells. A brass spyglass case, rolled map tube, and iron rivets rest on the rough granite. Sea spray beads, salt crusts, and coastal grass tuck into stone fissures nearby. Bunker ruins anchor the left, crashing surf foams far right, and breaking clouds glow behind. Cold dawn light slices through salty sea mist in a low-angle three-quarter wide shot.",
     "nsfwTokens": [
       "white one-piece swimsuit",
       "competition swimsuit",
@@ -65,6 +75,41 @@
       "white capelet",
       "toned"
     ],
-    "nsfwProse": "She wears a platinum-white and gold high-collar racing swimsuit with a front gold zipper and a crisp white capelet."
+    "nsfwProse": "She wears a platinum-white and gold high-collar racing swimsuit with a front gold zipper and a crisp white capelet.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.85,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "crumbling concrete coastal bunker wall",
+        "bbox": [
+          0.1,
+          0.02,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "brass spyglass case and map tube",
+        "bbox": [
+          0.6,
+          0.6,
+          0.84,
+          0.82
+        ]
+      },
+      {
+        "caption": "crashing white surf far below cliff",
+        "bbox": [
+          0.24,
+          0.68,
+          0.68,
+          0.97
+        ]
+      }
+    ]
   }
 }

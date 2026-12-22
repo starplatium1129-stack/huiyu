@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "arcane_arknights_tea_pavilion",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19094,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "arcane_arknights_tea_pavilion",
     "characterId": "arcane_arknights",
-    "title": "诀 · 休养茶室晨光手捧清茗",
+    "title": "诀 · 晨雾茶室的清茗时刻",
     "category": "相伴日常",
-    "action": "端坐明窗茶案前双手轻捧青瓷茶盏",
-    "location": "宏山休养院临窗茶室",
+    "action": "端坐明窗茶案前双手轻捧青瓷茶盏，望向窗外晨雾",
+    "location": "宏山休养院临窗清幽茶室",
     "timeOfDay": "清晨",
-    "lighting": "柔和温暖的晨曦斜照窗格与茶烟",
-    "camera": "cowboy shot",
-    "mood": "清雅静谧",
-    "description": "难得没有外勤通报的早晨，李织烟换下硬挺的黑色战术装，穿一身烟青立领亚麻茶服坐在临窗木案旁。窗外竹影随风轻晃，她指节修长地托起温热的青瓷茶盏，眉梢间那层常年不散的冷意在晨光与茶香里稍稍融化了些许。",
+    "lighting": "清冷晨光透过格栅窗纸与敞开的木窗温柔铺陈，水汽柔和朦胧",
+    "camera": "略高角度四分之三侧拍，山水远景虚化",
+    "mood": "澄明、静雅、空灵",
+    "description": "清晨薄雾笼罩的临窗茶室里，她端坐于低矮木案前双手轻捧青瓷茶盏，微微偏头望向窗外层叠的远山与晨雾。",
     "outfitId": "hongshan_tea_shirt",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -31,20 +31,36 @@
       "serene"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "fully clothed",
-      "long pants",
-      "wide-leg trousers",
-      "sitting at wooden tea table",
-      "holding porcelain teacup",
-      "steaming tea",
-      "soft composed smile",
-      "looking at viewer",
-      "traditional tea room",
-      "morning sunlight",
-      "bamboo shadows",
-      "cowboy shot"
+      "sitting on cushion",
+      "cupping teacup",
+      "looking out window",
+      "off-camera gaze",
+      "traditional tea pavilion",
+      "celadon teacup",
+      "curling tea steam",
+      "low timber tea table",
+      "clay teapot",
+      "bamboo tea scoop",
+      "lacquer tray",
+      "brass kettle",
+      "woven rush cushion",
+      "linen cloth",
+      "open timber windows",
+      "misty mountain pines",
+      "white morning fog",
+      "hanging ink scroll",
+      "pale plaster wall",
+      "pearly morning light",
+      "deep cedar shadows",
+      "tranquil serenity",
+      "east asian aesthetic",
+      "minimalist calm",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "soft atmospheric haze",
+      "quiet dawn"
     ],
     "negativeTokens": [
       "nsfw",
@@ -53,10 +69,45 @@
       "no pants",
       "bottomless"
     ],
-    "promptProse": "Seated calmly at a sunlit wooden tea table beside a lattice window, Arcane holds a warm porcelain teacup with delicate poise and meets the viewer's gaze with a faint, serene smile.",
-    "animaCaption": "Fully clothed in her slate-blue mandarin shirt and full-length charcoal trousers, Arcane sits calmly on a wooden stool at the tea table holding a warm porcelain teacup.",
+    "promptProse": "She sits upright on a flat woven rush cushion before a low dark timber tea table, cupping a celadon teacup in both hands while looking sideways toward the misty valley outside. A small clay teapot, a carved bamboo tea scoop, and a shallow lacquer tray sit harmoniously across the matte wooden tabletop. A few stray tea leaves, a folded linen cloth, and a cooling brass kettle resting on a ceramic trivet clutter the edge lightly. Wide open timber windows reveal layered pine ridges shrouded in white fog on the right background, while pale plaster walls and a hanging ink scroll frame the left side. Cool pearly morning light contrasts with deep cedar shadows as gentle steam rises upward in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She sits poised on a woven rush cushion at a low timber tea table, cradling a celadon cup while gazing sideways at misty mountain pines. A small clay teapot, a bamboo scoop, and a lacquer tray sit cleanly across the table surface. A damp linen cloth, a resting brass kettle, and faint tea leaf specks occupy the near edge. Open timber windows frame foggy peaks on the right, while a pale wall and ink scroll hang on the left. Cool morning daylight contrasts gently with warm cedar shadows as thin steam drifts upward in a slightly elevated candid wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.17,
+      0.28,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "open timber window revealing misty mountain ridges and pines",
+        "bbox": [
+          0.05,
+          0.69,
+          0.66,
+          0.97
+        ]
+      },
+      {
+        "caption": "hanging monochrome ink scroll on pale left plaster wall",
+        "bbox": [
+          0.06,
+          0.03,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "brass tea kettle and clay teapot on low lacquer tray",
+        "bbox": [
+          0.64,
+          0.04,
+          0.93,
+          0.29
+        ]
+      }
+    ]
   }
 }

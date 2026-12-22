@@ -1,39 +1,54 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_daily_parfait_finish",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1987,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "sumizome_nozomi_daily_parfait_finish",
-    "title": "墨染希 · 草莓要放在最上面",
-    "description": "希站在咖啡馆操作台前，用小夹子把切好的草莓放上芭菲。她退后一点端详，又把杯子转向你：“这样看起来是不是更好？”",
+    "title": "墨染希 · 草莓芭菲的最后一步",
+    "description": "午后的咖啡馆操作台飘着甜香，她坐在高脚凳上微微前倾，用小夹子将新鲜草莓片放上芭菲顶端，目光专注地落在甜品杯口。",
     "promptTokens": [
-      "safe",
       "1girl",
-      "solo",
-      "standing",
-      "cafe",
-      "counter",
+      "sitting on stool",
+      "leaning forward",
+      "looking down",
       "parfait",
-      "strawberry",
-      "tweezers",
-      "food preparation",
-      "smile",
-      "window light"
+      "strawberry slice",
+      "metal tongs",
+      "glass goblet",
+      "whipped cream",
+      "ceramic saucer",
+      "syrup bottle",
+      "mint leaves",
+      "bar spoon",
+      "paper napkin",
+      "stainless counter",
+      "espresso machine",
+      "chalkboard menu",
+      "cafe interior",
+      "pendant lamp",
+      "afternoon sunlight",
+      "glossy reflection",
+      "warm tone",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Nozomi stands behind the cafe counter in her yellow striped waitress dress and white apron. With small serving tweezers she places a sliced strawberry on a parfait, angling the glass toward the viewer. Daylight from the cafe window lights the fruit and cream.",
-    "animaCaption": "The serving tweezers hold one strawberry slice directly above the parfait glass.",
-    "camera": "medium shot",
-    "recommendedSize": "1216x832",
-    "lighting": "cafe window light",
-    "location": "星光咖啡馆的操作台",
+    "promptProse": "She perches on a wooden counter stool and leans slightly forward, looking down carefully as she sets a sliced strawberry atop a layered parfait with fine metal tongs. A tall glass goblet brimming with pale cream and berry puree sits beside a ceramic saucer of spare berries and a frosted syrup bottle. Scattered mint sprigs, a slightly damp bar spoon, and a folded paper napkin crowd the clean stainless counter edge. Espresso machinery and hanging mugs anchor the left background while menu chalkboards and sunlit cafe seating recede toward the far right window. Warm pendant light mingles with drifting afternoon glare across gleaming glassware, captured from a slightly elevated three-quarter candid wide shot with crisp depth of field.",
+    "animaCaption": "She perches on a stool at a stainless counter, looking down while placing a strawberry slice onto a parfait using metal tongs. A tall cream goblet, a saucer of berries, and a syrup bottle sit close by. Stray mint sprigs, a bar spoon, and a folded paper napkin scatter across the counter. Espresso gear fills the left wall, while sunlit cafe tables and a chalkboard fade to the right. Warm pendant glow meets afternoon window light on the glass in a slightly elevated three-quarter candid wide shot.",
+    "camera": "侧面偏高的四分之三角度广角构图，前景金属托盘柔和虚化",
+    "recommendedSize": "1536x960",
+    "lighting": "操作台上方的暖色吊灯与窗边午后自然光交融，玻璃杯壁折射出明亮高光",
+    "location": "星光咖啡馆的午后甜品操作台",
     "characterId": "sumizome_nozomi",
     "outfitId": "stella_yellow",
-    "action": "用小夹子把草莓片放上芭菲",
+    "action": "坐在吧台高脚凳上俯身用金属小夹子摆放草莓片，视线垂落在高脚玻璃杯上",
     "timeOfDay": "午后",
-    "mood": "认真又有些得意",
+    "mood": "轻快、细腻、甜暖的日常",
     "category": "日常相处",
     "sceneTags": [
       "standing",
@@ -52,6 +67,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.12,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall layered strawberry parfait goblet on a stainless counter",
+        "bbox": [
+          0.46,
+          0.44,
+          0.78,
+          0.62
+        ]
+      },
+      {
+        "caption": "a shiny espresso machine and hanging ceramic mugs on the left counter",
+        "bbox": [
+          0.16,
+          0.04,
+          0.7,
+          0.3
+        ]
+      },
+      {
+        "caption": "a chalkboard menu on the cafe wall above sunlit wooden tables",
+        "bbox": [
+          0.12,
+          0.68,
+          0.56,
+          0.96
+        ]
+      }
     ]
   }
 }

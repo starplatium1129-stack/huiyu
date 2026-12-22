@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_komine_sachi_swimsuit_pool_kickboard",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19041,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "pc_komine_sachi_swimsuit_pool_kickboard",
     "characterId": "komine_sachi",
     "outfitId": "school_swimsuit",
-    "title": "小岭幸 · 泳道起点的一丝不苟",
-    "description": "清早的室内恒温泳池还泛着安静的水汽，小岭幸双手抱紧一块天蓝色浮板立在泳道起跳台边，赤脚踩在防滑瓷砖上认真听取划水要领。深蓝竞技死库水一丝不苟地贴合身形，她点头记下每一个细节，神情就像准备执行重要任务。",
-    "location": "水波澄净的美浜室内恒温泳池畔",
-    "action": "赤脚站于泳道边双手抱紧浮板，认真倾听点头",
+    "title": "小岭幸 · 室内恒温泳池畔整理浮板",
+    "description": "清晨明亮天窗下的室内恒温泳池边，她坐在瓷砖池沿上低头整理浅蓝浮板与计时秒表，水波轻拍池壁。",
+    "location": "天窗采光通透的美浜室内恒温泳池畔",
+    "action": "坐在室内泳池边沿低头整理浅蓝浮板与秒表",
     "timeOfDay": "清晨",
-    "lighting": "泳池高窗透入的清透天光与湛蓝池水漫反射",
-    "camera": "全身略侧，泳道分界线拉出清晰纵深",
-    "mood": "专注、清纯、认真可爱",
+    "lighting": "清晨天窗自然白光与水面反射出的波纹光斑清透交织",
+    "camera": "略高斜侧广角抓拍，将泳道线、池畔器材与天窗倒影纳入",
+    "mood": "清爽专注，充满晨练活力",
     "category": "盛夏水色",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "indoor_pool",
       "holding_kickboard",
@@ -33,28 +33,79 @@
       "swim"
     ],
     "promptTokens": [
-      "standing",
+      "1girl",
+      "solo",
+      "sitting",
       "poolside",
-      "indoor pool",
-      "swimming pool",
-      "holding kickboard",
+      "pool edge",
+      "looking down",
+      "focused expression",
       "kickboard",
-      "looking at viewer",
-      "serious",
-      "indoors",
+      "light blue kickboard",
+      "stopwatch",
+      "indoor pool",
+      "swimming goggles",
+      "linen cloth",
+      "water bottle",
+      "wet tiles",
+      "lane divider",
+      "turquoise water",
+      "water caustics",
+      "skylight windows",
       "morning",
-      "window light",
-      "water reflection",
-      "full body",
-      "from side"
+      "sunlight",
+      "fresh atmosphere",
+      "water ripples",
+      "tiled wall",
+      "calm water",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
-    "promptProse": "Standing barefoot on the pale poolside tiles beside a lane marker, Sachi Komine hugs a light-blue kickboard squarely against her chest while listening closely to instructions. Bright skylight from the high windows sparkles across the calm indoor pool behind her navy school swimsuit.",
-    "animaCaption": "Standing barefoot on the damp tiles beside the indoor swim lane, she hugs a light-blue kickboard squarely against her chest while listening intently. Crisp morning skylight shimmers across the calm pool behind her.",
+    "promptProse": "She sits on the wet tiled edge of the calm indoor swimming pool, looking down attentively as her hands align a light-blue foam kickboard beside a lanyard stopwatch. A coiled yellow lane float, clear swim goggles with tiny droplets, and a neatly folded linen cloth rest on the warm stone deck near her knee. Wet ripple marks, a stray splash puddle, and a plastic water bottle sit neatly aligned near her feet on the poolside tiles. Floating red-and-white lane dividers stretch across shimmering turquoise water to the left, while tall arched skylight windows brighten the tiled pool wall on the right. Crisp morning skylight clashes with dancing cyan water caustics as delicate ripples spread silently across a slightly elevated three-quarter wide shot with depth of field.",
+    "animaCaption": "Sitting on the tiled indoor pool edge, she looks down while aligning a light-blue kickboard and lanyard stopwatch. A coiled lane float, wet swim goggles, and a folded linen cloth rest on the stone deck nearby. Splash puddles and a plastic water bottle sit neatly near her feet on the tiles. Red-and-white lane dividers cross turquoise water to the left, while tall skylights brighten the wall on the right. Bright morning skylight meets shimmering cyan caustics as gentle ripples spread in a slightly elevated wide shot.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "beach"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "light-blue foam kickboard and lanyard stopwatch on tiles",
+        "bbox": [
+          0.54,
+          0.62,
+          0.78,
+          0.86
+        ]
+      },
+      {
+        "caption": "turquoise pool water with floating lane divider",
+        "bbox": [
+          0.18,
+          0.02,
+          0.78,
+          0.3
+        ]
+      },
+      {
+        "caption": "folded linen cloth and wet swim goggles on deck",
+        "bbox": [
+          0.7,
+          0.68,
+          0.92,
+          0.94
+        ]
+      }
     ]
   }
 }

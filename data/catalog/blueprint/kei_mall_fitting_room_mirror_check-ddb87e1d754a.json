@@ -1,44 +1,55 @@
 {
   "kind": "blueprint",
   "id": "kei_mall_fitting_room_mirror_check",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2772,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "kei_mall_fitting_room_mirror_check",
     "characterId": "karuizawa_kei",
     "outfitId": "sweet_gyaru_casual_cardigan",
-    "title": "轻井泽惠 · 商业街试衣镜前的甜系辣妹姿态",
+    "title": "轻井泽惠 · 精品店镜前的轻松小憩",
     "category": "Classroom of the Elite",
-    "description": "榉树购物中心的时尚服装店内，惠身穿米色宽松针织开衫搭配粉格百褶短裙，在全身镜前摆弄单马尾，俏皮吐舌比出V字手势。",
-    "recommendedSize": "832x1216",
-    "location": "时尚精品服装店全身镜前",
-    "action": "一手比着剪刀手贴在颊边，另一手轻扯开衫衣摆，歪头朝着镜子摆出甜心辣妹专属造型",
+    "description": "周末午后的时尚精品店明亮柔和，她坐在全身镜旁的丝绒圆凳上微微侧身，指尖轻托下巴偏头端详镜中折射的柔和光影。",
+    "recommendedSize": "1536x960",
+    "location": "暖灯明亮的时尚精品店试衣镜前",
+    "action": "斜坐在丝绒圆凳上，单手轻托下巴，偏头微笑着端详全身镜一角的倒影",
     "timeOfDay": "周末午后",
-    "lighting": "时尚店铺明亮现代的暖黄嵌灯与射灯，镜面光泽透亮",
-    "camera": "angled over-the-shoulder boutique mirror reflection shot, gently tilted dutch angle, cowboy shot",
-    "mood": "甜美活泼，娇俏可爱",
-    "promptProse": "Captured from a lively, gently tilted over-the-shoulder mirror-reflection perspective inside a Keyaki Mall boutique, Kei Karuizawa admires her beige knit cardigan and pink plaid mini skirt, flashing a perky peace sign and cheeky wink under bright store spotlights.",
+    "lighting": "顶部暖白射灯与镜框侧灯均匀照亮木地板与丝绒帘幕，营造柔和明亮的商场氛围",
+    "camera": "略带角度的广角侧拍，巧妙纳入镜框反光与精品店走廊纵深",
+    "mood": "轻松明快、午后逛街、精致柔和",
+    "promptProse": "She sits comfortably sideways on a tufted velvet ottoman in front of a tall brass-framed mirror, looking sideways toward her reflection in the polished glass. Foreground details feature a low white display bench, two glossy shopping bags with twisted cords, and a small glass tray of hair clips. Realistic boutique clutter includes coiled paper receipts, a stray wooden hanger on the floor edge, and a folded linen cloth draped across a stool. Heavy cream velvet curtains frame the left alcove while sunlit boutique shelving and warm wood paneling stretch into the right background. Warm overhead track lights gleam softly against brushed brass as dust drifts quietly near the glass, captured in a candid three-quarter wide shot.",
     "promptTokens": [
-      "cowboy shot",
-      "over-the-shoulder",
-      "dutch angle",
+      "sitting on ottoman",
+      "looking sideways",
+      "boutique fitting area",
+      "brass-framed mirror",
+      "velvet ottoman",
+      "shopping bags",
+      "hair clip tray",
+      "paper receipts",
+      "wooden hanger",
+      "folded linen cloth",
+      "cream velvet curtains",
+      "boutique shelves",
+      "wood paneling",
+      "track lighting",
+      "warm highlights",
+      "polished glass",
+      "weekend mood",
+      "soft shadows",
+      "clean interior",
+      "subtle reflection",
+      "candid wide shot",
       "three-quarter view",
-      "standing",
-      "peace sign",
-      "wink",
-      "looking at mirror",
-      "mirror reflection",
-      "full-length mirror",
-      "clothing boutique",
-      "spotlight",
-      "warm lighting",
-      "afternoon",
-      "depth of field"
+      "depth of field",
+      "natural grain",
+      "soft warm tones",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seen from a tilted over-the-shoulder angle in the boutique mirror, she flashes a playful peace sign and wink while tugging her beige cardigan. Warm store spotlights gleam across the bright fitting area.",
+    "animaCaption": "She sits sideways on a velvet ottoman beside a tall brass-framed mirror, looking sideways toward the glass reflection. Glossy shopping bags and a glass tray of hair clips rest nearby. Paper receipts, a wooden hanger, and a folded linen cloth add neat clutter. Cream velvet curtains anchor the left while boutique shelves recede along the right background. Warm overhead track lights glint softly on brushed brass edges and polished glass surfaces inside the alcove, framed in a candid three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -54,6 +65,41 @@
       "dutch_angle",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall brass-framed boutique mirror",
+        "bbox": [
+          0.1,
+          0.04,
+          0.86,
+          0.3
+        ]
+      },
+      {
+        "caption": "glossy shopping bags with twisted cords",
+        "bbox": [
+          0.68,
+          0.68,
+          0.94,
+          0.92
+        ]
+      },
+      {
+        "caption": "cream velvet curtains draped along alcove",
+        "bbox": [
+          0.1,
+          0.72,
+          0.64,
+          0.96
+        ]
+      }
     ]
   }
 }

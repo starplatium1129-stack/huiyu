@@ -1,44 +1,95 @@
 {
   "kind": "blueprint",
   "id": "frenda_air_duct_stealth_finger_shh",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2618,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "frenda_air_duct_stealth_finger_shh",
-    "title": "芙兰达 · 通风管道栅栏后的嘘声警示",
+    "title": "芙兰达 · 通风管道栅栏后的潜伏观察",
     "category": "现代日常",
     "outfitId": "item_black_turtleneck_beret",
-    "description": "高科技大厦昏暗的通风管道栅栏后，芙兰达探出半张精致小脸，修长食指轻立在唇边示意噤声，狡黠灵动的蓝眸闪烁着猎手般的算计与顽皮。",
+    "description": "昏暗的夜晚金属通风管道内，幽蓝荧光从狭窄的百叶栅栏缝隙渗入。她蜷伏在冰冷金属管壁内，透过缝隙向外专注窥视，指尖轻贴金属边缘。",
     "location": "dim metal air conditioning vent shaft peering out through slotted metal grating",
-    "action": "探出半张精致小脸，修长食指轻立在唇边示意噤声，狡黠灵动的蓝眸闪烁着猎手般的算计与顽皮",
+    "action": "蜷伏在金属通风管道内透过栅栏缝隙向外窥视，指尖轻贴金属边缘",
     "timeOfDay": "夜晚",
-    "lighting": "栅栏缝隙透入的一道利落冷光",
-    "camera": "close-up shot",
-    "mood": "机警搞怪",
-    "promptProse": "Frenda peeks from the shadows of an air duct grate with a finger pressed to her lips in a mischievous \"shh\", her blue eyes gleaming with tactical glee.",
+    "lighting": "cool cyan hallway light slicing through horizontal vent slats against deep metallic shadows",
+    "camera": "angled low three-quarter candid wide shot inside narrow duct, dramatic depth of field",
+    "mood": "tense, stealthy, cinematic",
+    "promptProse": "Crouching low inside a tight galvanized steel air duct, she presses her fingertips quietly against the slotted vent louver while peering intently sideways through the narrow gaps. A small matte-black pocket flashlight, a coiled rubber wire tie, and a metal inspection plate rest on the ribbed sheet-metal floor ahead of her. Fine layers of dust, tiny rivet scuffs, and stray scratched paint marks line the seam joints along the duct interior. Horizontal steel slats divide the bright left edge opening into a dim corridor, corrugated sheet metal walls enclose the right curve, and blurred fluorescent ceiling strips shimmer far behind the grate. Cool cyan slit light slices sharply across deep gunmetal shadows while dust motes drift slowly in the thin beams, framed in an angled low three-quarter candid wide shot.",
     "promptTokens": [
-      "vent shaft",
-      "metal grate",
-      "peeking",
-      "finger to lips",
-      "shushing",
-      "looking at viewer",
-      "sly smile",
-      "shadows",
-      "cool light beam",
-      "dim lighting",
-      "front view",
-      "eye level"
+      "crouching pose",
+      "peering through vent",
+      "looking to the side",
+      "off-camera gaze",
+      "galvanized steel duct",
+      "slotted metal grating",
+      "vent louvers",
+      "fingertips on metal",
+      "pocket flashlight",
+      "coiled wire tie",
+      "metal cover plate",
+      "ribbed floor",
+      "floating dust motes",
+      "rivet seams",
+      "scratched paint",
+      "corrugated walls",
+      "blurred corridor lights",
+      "cool cyan slits",
+      "gunmetal shadows",
+      "high contrast light",
+      "light beams",
+      "stealth atmosphere",
+      "narrow interior",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
-    "animaCaption": "Peeking through the slotted metal grate of a dark air vent, she holds one slim finger to her lips with a sly, knowing smile. A crisp slit of cool corridor light falls across her gleaming blue eyes.",
+    "animaCaption": "She crouches silently inside a narrow galvanized steel air duct, fingers resting against the vent slats as she peers sideways through the narrow openings. A matte-black pocket flashlight, a coiled wire tie, and a metal cover plate lie on the ribbed floor nearby. Fine dust, scratched paint, and rivet marks cover the riveted sheet-metal seams around her. Slotted louvers frame the bright left opening, bent steel walls curve along the right, and blurry corridor lights glow beyond the grate. Cool cyan light streaks cut deep gunmetal shadows as dust motes float softly in an angled low three-quarter wide shot.",
     "characterId": "frenda_seivelun",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.9,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "slotted horizontal metal vent grating glowing with cyan light",
+        "bbox": [
+          0.12,
+          0.02,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "matte-black pocket flashlight and coiled wire tie on ribbed metal floor",
+        "bbox": [
+          0.72,
+          0.68,
+          0.92,
+          0.92
+        ]
+      },
+      {
+        "caption": "riveted sheet-metal corner seam along upper right duct wall",
+        "bbox": [
+          0.04,
+          0.7,
+          0.38,
+          0.97
+        ]
+      }
+    ]
   }
 }

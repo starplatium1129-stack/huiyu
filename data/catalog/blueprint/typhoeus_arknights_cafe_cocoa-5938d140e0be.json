@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "typhoeus_arknights_cafe_cocoa",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19084,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-11-27T02:39:02.455123100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "typhoeus_arknights_cafe_cocoa",
     "characterId": "typhoeus_arknights",
     "title": "提弗洛斯 · 暖窗咖啡座捧热可可",
     "category": "相伴日常",
-    "action": "靠在木桌旁双手捧热可可杯轻笑",
+    "action": "靠坐在霜花窗旁的木桌边双手捧着热可可杯，侧目望向窗外雪景轻笑",
     "location": "基地生活区阳光咖啡角",
     "timeOfDay": "午后",
-    "lighting": "透过玻璃窗洒落的柔和暖金午后光",
-    "camera": "medium shot",
-    "mood": "惬意温暖",
-    "description": "外头还飘着细雪，生活区咖啡角却暖得像刚烘好的面包房。提弗洛斯换下厚重的战术绑带，穿一身暖杏色麻花针织毛衣坐在靠窗卡座里，双手捧着冒热气的陶瓷杯，托着腮把听来的萨米轶事一桩桩讲给你听，嘴角挂着难得松弛的笑意。",
+    "lighting": "cold overcast snow daylight contrasting with warm amber pendant lamp glow",
+    "camera": "slightly elevated three-quarter view, candid wide shot, shallow depth of field",
+    "mood": "cozy, gentle, wintry calm",
+    "description": "午后的基地生活区阳光咖啡角静谧温暖，窗玻璃凝着细碎霜花。她靠坐在木桌边双手捧起冒着热气的陶瓷热可可杯，侧目望向窗外静静飘落的雪景轻笑。",
     "outfitId": "hearth_cable_knit",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -32,21 +32,74 @@
       "sweater"
     ],
     "promptTokens": [
-      "medium shot",
-      "sitting at wooden table",
-      "holding mug",
-      "steaming hot cocoa",
-      "gentle smile",
-      "looking at viewer",
-      "cozy cafe interior",
-      "sunlight through window",
-      "warm afternoon light",
-      "relaxed atmosphere"
+      "photo background",
+      "sitting at cafe booth",
+      "leaning back",
+      "looking sideways",
+      "looking out window",
+      "holding ceramic mug",
+      "hot cocoa",
+      "rising steam",
+      "frosted windowpane",
+      "falling snow outside",
+      "pine wood table",
+      "brass spoon",
+      "porcelain saucer",
+      "stoneware sugar pot",
+      "folded linen cloth",
+      "paper coasters",
+      "trail postcard",
+      "brick wall",
+      "hanging amber lamp",
+      "chalkboard menu",
+      "warm cold lighting contrast",
+      "winter afternoon light",
+      "dust motes",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "cinematic bokeh"
     ],
     "negativeTokens": [],
-    "promptProse": "Relaxing in a sunlit cafe booth beside a frosty window, Typhoeus cradles a steaming mug of hot cocoa in both hands and smiles warmly across the wooden table.",
-    "animaCaption": "She sits comfortably by the sunlit cafe window holding a steaming mug of cocoa, looking across the table with a soft relaxed smile.",
+    "promptProse": "She sits relaxed against the timber booth bench beside a frosted pane window, cradling a ceramic cocoa mug with both hands while turning her gaze sideways toward the falling snow outside. On the scarred pine table sit a small saucer holding a brass spoon and a folded linen cloth beside a stoneware sugar pot. Everyday clutter gathers naturally along the ledge, including a dog-eared trail postcard, two paper coasters, and a stray wooden stirrer. To the left rises the tall mullioned window framed by frost crystals and pine needles outside, while the right opens toward a warm brick wall, chalkboard menu, and vacant cafe tables fading into soft background bokeh. Cool winter daylight cuts across the rising steam plumes and catches the warm amber glow of a hanging glass lamp from a slightly elevated three-quarter candid wide angle.",
+    "animaCaption": "She sits relaxed in a wooden corner booth by a frosted window, cupping a warm ceramic cocoa mug while looking sideways out at drifting snowflakes. A porcelain saucer with a brass spoon and a small stoneware sugar jar rest on the pine tabletop beside her. Near the glass edge lie a curled postcard, damp coasters, and a resting stirrer. The tall frosty window occupies the left, while brick shelving and empty wooden chairs recede into soft bokeh on the right. Cool blue snow light meets warm amber lamp glow across rising steam from a slightly elevated three-quarter wide view.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.9,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "a steaming ceramic cocoa mug on a porcelain saucer with a brass spoon",
+        "bbox": [
+          0.56,
+          0.36,
+          0.72,
+          0.5
+        ]
+      },
+      {
+        "caption": "a tall frosted mullioned window overlooking falling snow and pine branches",
+        "bbox": [
+          0.06,
+          0.02,
+          0.78,
+          0.25
+        ]
+      },
+      {
+        "caption": "a stoneware sugar pot and folded linen cloth on the pine table",
+        "bbox": [
+          0.6,
+          0.62,
+          0.78,
+          0.79
+        ]
+      }
+    ]
   }
 }

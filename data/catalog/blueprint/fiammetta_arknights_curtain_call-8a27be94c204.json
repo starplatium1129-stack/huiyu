@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "fiammetta_arknights_curtain_call",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2985,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "fiammetta_arknights_curtain_call",
     "characterId": "fiammetta_arknights",
     "outfitId": "backstage_brocade",
-    "title": "菲亚梅塔 · 散场之后",
+    "title": "菲亚梅塔 · 小剧场后台候场微光",
     "category": "亲密时刻",
-    "description": "她从幕布后探身，把你叫到近处，问刚才的表演怎么样。听见夸奖，菲亚梅塔移开视线，耳尖却红了。",
-    "location": "小剧场后台",
-    "action": "掀幕靠近，回头等候回答",
+    "description": "夜间演出结束后的小剧场侧台，她半蹲靠在重型幕布旁的木箱上，单手掀开厚重幕帘侧望舞台余光。",
+    "location": "昏暗的小剧场后台侧幕区",
+    "action": "坐靠木质道具箱，手指微挑厚重幕布边缘，侧耳倾听台前动静",
     "timeOfDay": "夜晚",
-    "lighting": "舞台余光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "舞台金色追光从幕缝斜射而入，与侧台冷暗蓝灰阴影形成锐利切面",
+    "camera": "微低三分之二侧角广角抓拍，前景幕布虚化景深",
+    "mood": "余温未散、克制、戏剧性静默",
     "sceneTags": [
       "holding curtain",
       "leaning forward",
@@ -27,29 +27,84 @@
       "stage light",
       "medium close-up"
     ],
-    "promptProse": "Peering out from behind the heavy, velvet-draped theater curtains, Fiammetta beckons the viewer into the dimly lit, secret space of the wings. A warm, golden stage spotlight catches the faint blush on her cheeks as she turns to look at the viewer, with complex stage rigging, dangling light fixtures, and the blurred anticipation of the theater audience in the distant background.",
-    "animaCaption": "Drawing back the heavy velvet theater curtain from the dim wings, she leans forward with a faint blush to catch the viewer's eye. Warm golden stage spill lights her face while rigging and the blurred hall recede behind her.",
+    "promptProse": "Seated lightly on a scuffed wooden stage crate beside the heavy velvet wings, she grips the thick burgundy curtain edge with one hand to peer out softly, looking to the side toward the emptying glowing theater stage. A coiled black XLR cable and a half-empty paper coffee cup rest on a metal flight case in the foreground. Peeling glow-in-the-dark tape marks, stray rosin dust, and a folded paper cue sheet clutter the dark floorboards near her feet. Rigging ropes and stacked counterweight sandbags line the brick wall to the left, while warm golden stage lights spill diagonally past the parted curtain on the right. Bright amber spill cuts cleanly across dim slate backstage shadows as dust drifts through the light beam, framed in a slightly low-angle three-quarter candid wide shot.",
+    "animaCaption": "She sits on a scuffed wooden crate in the theater wings, holding the edge of a heavy burgundy curtain and looking to the side toward the stage. A coiled black cable and a paper cup sit on a metal flight case ahead. Glow tape strips, rosin dust, and a folded cue sheet litter the dark floorboards near her feet. Rigging ropes and sandbags lean against the brick wall to the left, while warm stage light spills on the right. Sharp amber light cuts cool shadows as dust floats in a slightly low-angle wide candid shot.",
     "promptTokens": [
-      "standing",
-      "theater backstage wings",
-      "holding velvet curtain",
-      "leaning forward",
-      "looking at viewer",
-      "shy blush",
-      "stage rigging",
-      "blurred auditorium",
-      "golden stage light",
-      "warm spotlight",
+      "1girl",
+      "solo",
+      "sitting",
+      "stage crate",
+      "looking to the side",
+      "peering",
+      "bird ears",
+      "heavy curtain",
+      "burgundy velvet",
+      "backstage wings",
+      "flight case",
+      "coiled cable",
+      "paper cup",
+      "glow tape",
+      "cue sheet",
+      "dark floorboards",
+      "rigging ropes",
+      "sandbags",
+      "brick wall",
+      "stage light",
+      "golden spotlight",
+      "night",
+      "theater backstage",
+      "dramatic lighting",
+      "dust beam",
+      "sharp shadow contrast",
+      "slightly low angle",
       "three-quarter view",
-      "eye level"
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "metal flight case with coiled black cable and cup",
+        "bbox": [
+          0.66,
+          0.08,
+          0.94,
+          0.3
+        ]
+      },
+      {
+        "caption": "heavy parted burgundy velvet theater curtain",
+        "bbox": [
+          0.04,
+          0.66,
+          0.92,
+          0.98
+        ]
+      },
+      {
+        "caption": "rigging ropes hanging along dark brick wall",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.2
+        ]
+      }
+    ]
   }
 }

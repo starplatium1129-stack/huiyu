@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_camellya_sc08",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3108,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
-    "action": "单脚踩在丝绒矮凳上整理吊袜带，回眸微喘",
+    "action": "侧身坐在丝绒矮凳上低头轻理梳妆台首饰盒",
     "adult": false,
-    "animaCaption": "Resting one foot on a velvet stool before a full-length mirror, she adjusts her garter strap and glances back with parted lips and a deep blush as sunset stripes fall through the blinds.",
-    "camera": "全身镜头，斜角构图",
+    "animaCaption": "She sits sideways on a tufted velvet ottoman, looking down while sorting hairpins inside an open wooden jewelry box on the vanity. A porcelain trinket tray, a brass hand mirror, and a cut-glass perfume bottle crowd the polished surface. Half-open drawers, a trailing satin ribbon, and scattered glass beads give the corner a lived-in touch. A tall gilded floor mirror leans on the left, while wooden window blinds rise on the right. Striped amber dusk light crosses the floor with floating dust motes in a slightly elevated three-quarter candid wide shot with shallow depth of field.",
+    "camera": "略高角度三分之二侧面抓拍宽幅构图，柔和浅景深",
     "category": "索拉里斯私密",
     "characterId": "camellya_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "r15_intimate"
     ],
-    "description": "黄昏余晖透过百叶窗条纹投射在更衣室落地镜前，椿身着赤花刺绣半透黑纱束腰，抬起单腿整理吊袜带，回眸嫣然。",
+    "description": "黄昏斜照透过木百叶窗洒在私密更衣室，少女侧身坐在丝绒矮凳上，轻理梳妆台木质首饰盒里的银质发饰。",
     "id": "wuwa_camellya_sc08",
-    "lighting": "百叶窗斜阳条纹光影与镜面反射",
-    "location": "更衣室落地镜前",
+    "lighting": "黄昏暖橘斜阳穿透木百叶形成明暗条纹，与室角柔暗阴影形成温暖反差",
+    "location": "木百叶窗更衣室落地镜前",
     "mature": false,
-    "mood": "娇艳诱惑",
+    "mood": "静谧私密、慵懒微醺、暖意流转",
     "negativeTokens": [
       "nude",
       "explicit"
@@ -29,34 +29,41 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "sheer_camellia_corset_r15",
-    "promptProse": "Striped by late afternoon sunlight filtering through wooden blinds, Camellya rests one foot on a velvet ottoman beside a tall mirror, fastening her sheer camellia-embroidered garter belt while glancing over her shoulder.",
+    "promptProse": "She sits sideways on a tufted velvet ottoman in a quiet dressing room, looking down as her fingers sort delicate hairpins inside an open wooden jewelry box resting on her vanity. On the tabletop sit a porcelain trinket tray, a slender brass hand mirror, and a cut-glass perfume atomizer catching the fading light. Half-open dresser drawers, a coiled satin ribbon trailing over the corner, and scattered glass beads lend lived-in warmth to the room. A tall gilded floor mirror leans diagonally against the paneled wall to the left, while slatted wooden blinds frame the bright dusk window on the right. Warm amber sunbeams stripe across the polished floorboards as fine dust motes drift slowly through the still air in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "two-tone hair",
-      "long hair",
-      "ahoge",
-      "tacet mark on chest",
-      "black lingerie",
-      "sheer",
-      "floral embroidery",
-      "bustier",
-      "garter straps",
-      "sheer thighhighs",
-      "standing",
-      "one leg raised",
-      "foot on stool",
-      "adjusting garter",
-      "looking back",
-      "blush",
-      "parted lips",
-      "looking at viewer",
-      "full-length mirror",
-      "venetian blinds",
-      "sunset light",
-      "shadows",
-      "dutch angle",
-      "full body"
+      "1girl",
+      "solo",
+      "sitting",
+      "sideways",
+      "velvet ottoman",
+      "looking down",
+      "wooden jewelry box",
+      "hairpins",
+      "vanity table",
+      "porcelain tray",
+      "brass hand mirror",
+      "perfume bottle",
+      "tall floor mirror",
+      "gilded frame",
+      "wooden blinds",
+      "dusk sunlight",
+      "sunbeam stripes",
+      "dust motes",
+      "dressing room",
+      "paneled wall",
+      "polished wood floor",
+      "satin ribbon",
+      "glass beads",
+      "half-open drawer",
+      "warm amber lighting",
+      "soft shadows",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid",
+      "wide shot",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "standing",
@@ -71,6 +78,41 @@
       "full body"
     ],
     "timeOfDay": "黄昏",
-    "title": "椿 · 落地镜前赤花蕾丝束腰整理吊袜带"
+    "title": "椿 · 落地镜前丝绒矮凳的黄昏整装",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall gilded floor mirror leaning against the paneled wall",
+        "bbox": [
+          0.08,
+          0.05,
+          0.86,
+          0.29
+        ]
+      },
+      {
+        "caption": "open wooden jewelry box with porcelain tray on vanity",
+        "bbox": [
+          0.54,
+          0.62,
+          0.82,
+          0.84
+        ]
+      },
+      {
+        "caption": "slatted wooden window blinds filtering amber dusk light",
+        "bbox": [
+          0.06,
+          0.72,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3144,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.488962600+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "hoshiguma_arknights_lingerie_whisper",
     "characterId": "hoshiguma_arknights",
-    "title": "星熊 · 般若盾牌旁的大碗喝酒",
+    "title": "星熊 · 般若盾牌旁的深夜独酌",
     "category": "私密内衣",
-    "action": "单腿踩在矮凳上，一手端着大口海碗畅饮清酒，头顶鬼角在灯下闪亮，豪爽洒脱地大笑着拍你的肩膀",
-    "location": "龙门近卫局特别督察官私人宿所低矮木几旁",
+    "action": "盘膝坐在榻榻米软垫上，一手端着大口清酒海碗，侧头露出豪爽自在的浅笑",
+    "location": "靠着漆面巨盾的私人宿所低矮木几与榻榻米旁",
     "timeOfDay": "深夜",
-    "lighting": "室内酒肆风味浓郁的红灯笼暖黄光晕，在墨黑真丝麻织大睡袍与高大健硕的体魄上投下豪迈阴影",
-    "camera": "low angle, three quarter view, cowboy shot",
-    "mood": "豪迈不羁、肝胆相照、千杯不醉的江湖大姐头",
+    "lighting": "矮几和纸提灯泛出暖橘光晕，巨盾漆面与远处屏风浸在深青夜色中",
+    "camera": "略低斜三分之二广角构图，带前景酒器与木纹层次",
+    "mood": "豪爽、松弛又富有江湖侠气的深夜小酌",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
-    "description": "龙门街头警务结束后的深夜。近卫局特别督察组的星熊脱下重装警服，换上一件宽松霸气的墨黑丝麻开襟长睡袍，衣襟前敞展露出紧实强健的腹肌线条。著名的重装巨盾‘般若’静静靠在墙角。星熊单腿踩着矮木凳，手里端着粗陶海碗满饮烈酒，头顶独角在红灯笼下熠熠生辉。看见走近的陈或博士，她发出爽朗豪迈的大笑，大手一把揽过你的肩膀——「哈哈哈！今天龙门下水道的那窝暴徒总算全逮住了！来，别拘束！今晚这坛上好的烈酒管够，不喝到天亮谁都不准回去睡！」",
+    "description": "深夜私人宿所木香微暖，她盘膝坐在低矮木几旁倚靠着漆面厚重的般若巨盾，一手稳稳端起大口粗陶海碗，爽朗侧望摇曳纸灯。",
     "outfitId": "lungmen_silk_robe",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,25 +37,36 @@
       "hearty_laugh"
     ],
     "promptTokens": [
-      "standing",
-      "foot on stool",
-      "holding sake bowl",
-      "drinking",
-      "laughing",
-      "open mouth",
-      "shield in background",
-      "wooden room",
-      "low table",
-      "red lantern",
-      "warm lighting",
-      "night",
-      "low angle",
-      "three quarter view",
-      "cowboy shot"
+      "sitting cross-legged",
+      "looking to the side",
+      "off-camera gaze",
+      "stoneware bowl",
+      "low timber table",
+      "paper lantern",
+      "painted shield",
+      "ceramic flasks",
+      "snack dishes",
+      "floor cushion",
+      "tatami mat",
+      "bamboo coaster",
+      "cup rings",
+      "sliding screens",
+      "balcony doors",
+      "private quarters",
+      "night interior",
+      "warm amber glow",
+      "indigo shadows",
+      "warm cool contrast",
+      "relaxed warmth",
+      "lacquer sheen",
+      "low-angle view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Hoshiguma unwinds late at night inside her Lungmen quarters, wearing an open-front ink-black silk-linen lounging robe with wide sleeves and a thick rope tie over her tall, athletic frame. With one bare foot propped on a low wooden stool and her Hannya shield resting against the wall, she raises a wide ceramic sake bowl in a hearty laugh under warm red lantern light.",
-    "animaCaption": "Planting one bare foot on a low wooden stool in a loose open-front black silk-linen robe, she raises a wide ceramic bowl of sake with a booming, open-hearted laugh as her Hannya shield rests in the corner. Warm red lantern light highlights her tall, athletic frame.",
+    "promptProse": "She sits cross-legged on a woven floor cushion beside a low timber table, raising a wide stoneware sake bowl in one hand while looking sideways with relaxed warmth toward a flickering paper lantern. Leaning against the dark partition right beside her rests a massive painted steel shield, while ceramic flasks and small pickled snack dishes crowd the low wood table. Wet circular cup rings, rolled bamboo coasters, and a stray wooden chopstick rest dot the tatami edge near her knee. Painted sliding screens span the left wall, the towering lacquered shield anchors the right foreground, and dark night balcony doors open onto a faint cool mist behind. Warm amber lantern light glows sharply against cool indigo night air in a low-angle candid three-quarter wide shot.",
+    "animaCaption": "She sits cross-legged on a floor cushion beside a low timber table, raising a wide stoneware bowl while looking sideways at a flickering paper lantern. A massive painted shield leans nearby while ceramic flasks and snack dishes crowd the table. Wet cup rings, bamboo coasters, and a chopstick rest mark the neat tatami edge. Sliding screens line the left, the lacquered shield anchors the right, and cool night opens behind. Warm amber lantern glow meets deep indigo shadows in a low-angle three-quarter wide shot.",
     "nsfwTokens": [
       "black robe",
       "open robe",
@@ -65,6 +76,41 @@
       "toned abs",
       "barefoot"
     ],
-    "nsfwProse": "She wears a loose open-collar ink-black silk-linen lounging robe with wide raglan sleeves and a thick rope tie, parted casually at the front over her toned waist."
+    "nsfwProse": "She wears a loose open-collar ink-black silk-linen lounging robe with wide raglan sleeves and a thick rope tie, parted casually at the front over her toned waist.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "massive lacquered painted shield",
+        "bbox": [
+          0.16,
+          0.7,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "low timber table with sake flasks",
+        "bbox": [
+          0.58,
+          0.12,
+          0.86,
+          0.38
+        ]
+      },
+      {
+        "caption": "painted paper sliding wall screens",
+        "bbox": [
+          0.1,
+          0.03,
+          0.54,
+          0.28
+        ]
+      }
+    ]
   }
 }

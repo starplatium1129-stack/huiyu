@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_r18_mansion_bath",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 439,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "rem_rezero_r18_mansion_bath",
-    "title": "雷姆 · 宅邸浴汤的温润水波",
+    "title": "雷姆 · 宅邸大理石浴汤的温润水波",
     "category": "成人",
     "characterId": "rem_rezero",
-    "description": "罗兹瓦尔宅邸幽静奢华的大理石浴池内水汽袅袅，水面泛着温润的涟漪。雷姆浸泡在清澈温暖的汤水中，头上端正地顶着一块叠好的洁白小毛巾，水蓝色的短发梢微润贴在白皙的面颊侧。她一手轻搭在大理石池沿上，另一手在水波中轻捧温水，蔚蓝的双眸盈满全心全意的信赖与温柔，嘴角带着只对重要之人绽放的恬静微笑。",
-    "location": "罗兹瓦尔宅浴室",
-    "action": "浸浴于大理石浴池，头顶白毛巾，一手搭池沿一手捧起清水，眼神全心全意仰望观众",
+    "description": "夜晚蒸汽袅袅的宅邸大理石浴池中，她轻坐于池边浸浴，一手搭着温热石沿，另一手轻捧清亮汤水低头细看。",
+    "location": "白雾轻扬的古典宅邸大理石浴池",
+    "action": "安静浸坐于大理石浴池内侧，一手轻搭池沿，一手捧起微晃的清澈温水垂眸凝视",
     "timeOfDay": "夜晚",
-    "lighting": "摇曳暖金烛光与水面漫反射柔光",
-    "camera": "medium shot, slightly high-angle three-quarter view from above the candlelit bath rim",
-    "mood": "全心信赖的深情与浴汤温存的安宁",
+    "lighting": "暖色壁灯透过细腻蒸汽化作柔润琥珀光晕，石面与水面折射出细碎涟漪",
+    "camera": "略高斜侧广角构图，透过前景热气与木桶边缘虚化取景",
+    "mood": "温润、恬静、雾气朦胧、柔美",
     "sceneTags": [
       "mansion_bath",
       "marble_pool",
@@ -28,38 +28,43 @@
       "high_angle",
       "three_quarter_view"
     ],
-    "promptProse": "Framed from an intimate slightly high three-quarter perspective overlooking the candlelit marble bath, Rem perches on the rim wrapped in a damp white towel that accents her water-beaded shoulders, collarbone, and cleavage as rising steam warms her bashful, devoted smile.",
+    "promptProse": "She sits relaxed inside a grand marble mansion bath surrounded by warm water, resting one arm along the smooth stone rim while cupping shimmering water in her other palm and looking down at the ripples. On the foreground tiled ledge sit a wooden bathing bucket bound in brass hoops, a glowing warm stone lantern, and a neat porcelain dish holding bath herbs. Subtle atmospheric clutter fills the edge with a neatly folded linen cloth kept dry on a stool, scattered drifting petals on the warm water surface, and a damp ceramic ladle. To the left rise sculpted marble columns veiled in swirling white mist, while tall frosted arched windows glow dimly blue with moonlight along the right background. Golden wall sconces soften through curling steam to meet cool silver moonlight on water droplets from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "looking at viewer",
-      "eye contact",
-      "Rem ReZero",
-      "maid hair ornament",
-      "white bath towel wrap",
-      "wrapped in towel",
-      "wet towel",
-      "wet skin",
+      "sitting in bath",
+      "cupping warm water",
+      "looking down",
+      "off-camera gaze",
+      "marble bath",
+      "warm water",
+      "stone rim",
+      "water ripples",
+      "wooden bucket",
+      "brass hoops",
+      "stone lantern",
+      "porcelain herb dish",
+      "folded linen cloth",
+      "drifting petals",
+      "ceramic ladle",
+      "marble columns",
+      "swirling mist",
+      "frosted arched windows",
+      "golden sconces",
+      "cool moonlight",
+      "curling steam",
       "water droplets",
-      "plunging neckline",
-      "cleavage",
-      "bare shoulders",
-      "delicate collarbone",
-      "bare legs",
-      "sitting on bath edge",
-      "steamy water",
-      "floating petals",
-      "warm candlelight",
-      "heavy blush",
-      "bashful smile",
-      "medium shot",
-      "slightly high angle",
-      "three-quarter view"
+      "mansion bathhouse",
+      "depth of field",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "cinematic lighting"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -68,9 +73,44 @@
     "adultArtistHint": "@anmi",
     "outfitId": "bath_towel",
     "sampleRating": "R15",
-    "animaCaption": "Seen from a warm slightly high three-quarter angle beside the steaming marble mansion bath, Rem sits on the stone rim wrapped snugly in a wet white bath towel revealing her cleavage, bare shoulders, and glistening collarbone dotted with droplets. Floating petals and candlelight glow across her rosy blush and loving smile.",
+    "animaCaption": "She sits peacefully inside a grand marble bath, resting one arm on the stone rim while cupping warm water and looking down at the ripples. A brass-hooped wooden bucket, a stone lantern, and a porcelain herb dish rest on the tiled ledge. A folded linen cloth, drifting petals, and a ceramic ladle add quiet bathhouse detail. Marble columns veiled in mist stand on the left while frosted arched windows glow blue in the right background. Golden lantern light meets cool moonlight through curling steam in a slightly elevated three-quarter wide shot.",
     "coverageTags": [
       "iconic"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.85,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass-hooped wooden bucket and ceramic ladle",
+        "bbox": [
+          0.58,
+          0.04,
+          0.88,
+          0.26
+        ]
+      },
+      {
+        "caption": "warm glowing stone lantern on tiled ledge",
+        "bbox": [
+          0.46,
+          0.74,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "frosted arched window glowing with moonlight",
+        "bbox": [
+          0.04,
+          0.74,
+          0.44,
+          0.96
+        ]
+      }
     ]
   }
 }

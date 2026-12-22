@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ceobe_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3157,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.488962600+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "ceobe_arknights_swimsuit_allure",
     "characterId": "ceobe_arknights",
@@ -14,7 +14,7 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "feral_cord_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -29,14 +29,14 @@
       "bare midriff"
     ],
     "nsfwProse": "She wears a scarlet-red and khaki cord-tie bikini fastened with wooden beads, paired with a seashell choker and waterproof leather arm guards.",
-    "title": "刻俄柏 · 浪花与烤鱼之间的盛夏突进",
-    "action": "整个人趴在浅水区捕捞大鱼，浑身湿透，两手紧紧抱住一条扑腾的大海鱼，尾巴在水面甩出大片水花",
-    "location": "野性热带海岛的卵石浅滩与红树林出海口",
+    "title": "刻俄柏 · 卵石浅滩的盛夏水花",
+    "action": "跪俯在清澈浅水区里，双手紧抱扑腾的大鱼，专注低头盯着鱼身与水花",
+    "location": "正午阳光璀璨的热带海岛卵石浅滩与红树林出海口",
     "timeOfDay": "正午烈日",
-    "lighting": "炽烈的南国艳阳照透飞溅的水花与湿漉漉的皮肤，高明度反差让每颗水珠晶莹剔透",
-    "camera": "low angle, cowboy shot",
-    "mood": "纯粹野性、毫无心机的欢快与原始猎手本能",
-    "description": "海水在红树林浅滩翻涌起白沫。刻俄柏直接一个猛子扎进水里，赤红色的系带泳衣被浪花浸得透湿，两手死死抱住一条半人长的大海鱼破水而出！长长的猎犬尾巴甩得水滴像暴雨一样飞溅。她顶着满头乱发，双眼亮得像燃着小火苗，咧开嘴冲你大声炫耀——「抓到了！博士你看，小刻抓到超——级大鱼了！今晚全部拿去烤！小刻要吃十条！快生火快生火！」",
+    "lighting": "盛夏正午耀眼日光穿透水面，折射出波光粼粼的青绿焦散与飞溅水珠",
+    "camera": "略高侧向动态广角抓拍，前景浪花水珠微虚，充满现场感",
+    "mood": "明朗野性、生机勃勃的盛夏海滩氛围",
+    "description": "正午烈日照耀着野性热带海岛的清澈浅滩，她欢快地俯身跪在卵石浅水区里，双手紧紧抱住一条不断扑腾的银鳞大鱼，水花四溅中眼睛亮晶晶地盯着手里的大鱼，满脸专注与喜悦。",
     "sceneTags": [
       "mangrove_shallows",
       "catching_fish",
@@ -48,22 +48,72 @@
       "tropical_sun"
     ],
     "promptTokens": [
-      "wading",
+      "crouching in water",
+      "kneeling in shallows",
       "holding fish",
-      "open mouth",
-      "broad smile",
-      "looking at viewer",
-      "wet hair",
-      "splashing",
-      "water drop",
-      "pebble beach",
-      "mangroves",
-      "shallow water",
-      "noon sunlight",
-      "low angle",
-      "cowboy shot"
+      "looking down",
+      "gazing aside",
+      "tropical pebble shore",
+      "shallow turquoise water",
+      "splashing water",
+      "flying droplets",
+      "silver fish",
+      "smooth river stones",
+      "woven bamboo basket",
+      "driftwood stick",
+      "sea foam",
+      "mangrove roots",
+      "open ocean waves",
+      "distant headland",
+      "summer cumulus clouds",
+      "midday sunlight",
+      "water caustics",
+      "emerald shadows",
+      "dynamic motion",
+      "vibrant outdoor mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "noon",
+      "photo background"
     ],
-    "promptProse": "Ceobe rises dripping from the mangrove pebble shallows in a scarlet-red and khaki cord-tie bikini with wooden beads, a seashell necklace, and leather arm guards. Hugging a massive freshly caught sea fish to her chest as spray explodes around her, she beams with untamed midday energy under scorching tropical sunlight.",
-    "animaCaption": "Bursting up from the mangrove shallows in a soaked scarlet cord-tie bikini and seashell choker, she hugs a huge wriggling sea fish in both arms and grins wildly amid flying spray. Blazing tropical midday sun turns every splash around her into bright crystals."
+    "promptProse": "She crouches low on her knees in crystal-clear shallow water along a tropical pebble shore, leaning forward to hug a splashing silver fish with both arms while staring excitedly down at its fins. Smooth sun-warmed river stones and bright turquoise ripples burst around her elbows as clear droplets scatter across the frame. Nearby outdoor details include a woven bamboo basket resting on dry pebbles, a driftwood stick stuck in wet sand, and drifting sea foam tracing the tide line. On the left dense green mangrove roots arch into shimmering lagoon shadows, while to the right open ocean swells sparkle toward a distant volcanic headland beneath puffy summer clouds. Harsh tropical sunlight creates sparkling water caustics against cool emerald reef shadows as bright spray hangs frozen mid-air in a slightly elevated candid wide shot.",
+    "animaCaption": "She crouches in clear shallow water on a tropical pebble beach, leaning forward to grasp a splashing silver fish while gazing intently down at her catch. Smooth wet pebbles and turquoise ripples surround her arms amid flying droplets. Natural details include a woven bamboo basket on shore, weathered driftwood, and lacy white sea foam. Green mangrove roots arch into water on the left, while open turquoise waves stretch toward a distant headland on the right. Bright midday sunlight sparks crisp water reflections as spray flies upward in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.26,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven bamboo basket on dry pebbles",
+        "bbox": [
+          0.58,
+          0.04,
+          0.86,
+          0.25
+        ]
+      },
+      {
+        "caption": "dense green mangrove roots arching in water",
+        "bbox": [
+          0.08,
+          0.02,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "distant volcanic headland and summer clouds",
+        "bbox": [
+          0.06,
+          0.68,
+          0.36,
+          0.96
+        ]
+      }
+    ]
   }
 }

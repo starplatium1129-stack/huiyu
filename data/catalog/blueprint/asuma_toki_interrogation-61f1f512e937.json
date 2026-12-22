@@ -1,58 +1,61 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_interrogation",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 880,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "从容端坐在秘密审讯室金属转椅上，黑白战术紧身衣前置拉链半开，修长双腿优雅交叠，冷艳蓝瞳与耳麦在战术顶灯下从容凝视",
+    "action": "端坐于金属转椅上轻搭扶手，侧过视线安静审视桌面上微微亮着红灯的录音装置",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "cowboy shot, sitting on chair, slightly low angle, cinematic lighting",
+    "camera": "略低视角的斜侧广角构图，突出冰冷金属桌与纵深单向玻璃",
     "category": "成人私密",
     "characterId": "asuma_toki",
     "coverageTags": [
       "daily"
     ],
-    "description": "模拟反审讯演练结束后的汇报室内，时从容端坐在单人金属椅中央。专属的黑白战术紧身衣前置拉链滑开至胸下透气，展现出紧致曼妙的腰身与白皙锁骨。修长双腿利落交叠，单手轻扶耳麦，标志性的双同心圆光环静谧悬浮，清澈冷冽的深蓝眼眸注视着眼前记录者，散发着顶级特工兼具无口反差的迷人魅力。",
+    "description": "顶灯如柱的密闭审讯室冷冽肃穆，她从容端坐在金属转椅上，双腿优雅交叠，目光安静地偏转落在桌面档案袋与录音机上。",
     "id": "asuma_toki_interrogation",
     "kreaStyleHint": "",
-    "lighting": "顶部冷光灯",
-    "location": "C&C秘密审讯室",
-    "mood": "危险冷艳",
+    "lighting": "头顶低吊锥形灯投下集中冷白光束，四周吸音墙面沉入浓重铅灰暗影",
+    "location": "冷硬极简的秘密金属审讯室",
+    "mood": "冷冽、克制、从容而极具悬疑张力的氛围",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "black_white_combat_suit",
-    "promptProse": "Seated with cool poise on a metal swivel chair inside a dimly lit interrogation room, Toki crosses her long legs in her high-leg black-and-white combat suit, its front zipper lowered to mid-chest to show her collarbone and cleavage. An overhead tactical spotlight and cool blue rim light frame her earpiece and calm gaze.",
+    "promptProse": "She sits composed on a riveted steel swivel chair inside the minimalist interrogation room, resting her wrist lightly on the table while looking sideways at a small voice recorder glowing with a tiny red dot. A plain brushed-steel table sits beneath a hanging industrial cone lamp beside a manila folder and a folded dark cloth. A half-full paper cup of water, a resting ballpoint pen, and faint scuff marks break up the sterile tabletop. On the left, textured acoustic wall panels recede into slate shadow, while on the right a wide dark one-way mirror reflects dim overhead light in the stark background. Harsh cool white spotlighting carves crisp edges against deep charcoal shadows as subtle dust drifts slowly under the beam, framed in a low-angle three-quarter wide view.",
     "promptTokens": [
-      "halo",
-      "side ponytail",
-      "earpiece",
-      "black and white combat suit",
-      "front zipper unzipped",
-      "partially unzipped",
-      "collarbone",
-      "bare shoulders",
-      "cleavage",
-      "thigh strap",
-      "high-leg cut",
-      "sitting on chair",
-      "crossed legs",
-      "hand on chair arm",
-      "kuudere",
-      "calm expression",
-      "looking at viewer",
-      "debriefing room",
+      "sitting in chair",
+      "looking to the side",
+      "off-camera gaze",
+      "steel swivel chair",
       "interrogation room",
-      "overhead spotlight",
-      "blue rim light",
-      "cinematic lighting",
-      "cowboy shot"
+      "voice recorder",
+      "red indicator light",
+      "brushed-steel table",
+      "cone lamp",
+      "manila folder",
+      "folded dark cloth",
+      "paper water cup",
+      "ballpoint pen",
+      "scuff marks",
+      "acoustic panels",
+      "one-way mirror",
+      "white spotlight",
+      "charcoal shadows",
+      "lighting contrast",
+      "floating dust",
+      "low-angle view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "sci-fi room",
+      "tense atmosphere"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "interrogation",
@@ -64,8 +67,43 @@
       "c&c"
     ],
     "timeOfDay": "深夜",
-    "title": "飞鸟马时 · 秘密审讯室的伪装",
-    "animaCaption": "She sits composed with crossed legs and an unzipped combat suit in the interrogation room.",
-    "compositionIntent": "single"
+    "title": "飞鸟马时 · 秘密审讯室的冷寂对峙",
+    "animaCaption": "She sits composed on a steel swivel chair, looking sideways at a voice recorder with a tiny red light. A brushed-steel table sits under a hanging cone lamp beside a manila folder and folded dark cloth. A paper water cup, a ballpoint pen, and faint scuff marks add subtle realism to the tabletop. Acoustic wall panels fade into shadow on the left, while a dark one-way mirror fills the right background. Harsh white spotlighting contrasts with charcoal shadows as dust drifts in a low-angle three-quarter wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "manila folder and voice recorder on steel table",
+        "bbox": [
+          0.54,
+          0.68,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "textured acoustic panels receding on left wall",
+        "bbox": [
+          0.08,
+          0.02,
+          0.88,
+          0.22
+        ]
+      },
+      {
+        "caption": "wide dark one-way mirror reflecting light",
+        "bbox": [
+          0.1,
+          0.66,
+          0.44,
+          0.98
+        ]
+      }
+    ]
   }
 }

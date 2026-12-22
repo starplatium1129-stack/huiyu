@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "mita_miside_r18_kitchen_apron_tease",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19139,
   "createdAt": "2026-12-20T05:36:44.128094600+00:00",
-  "updatedAt": "2026-12-20T05:36:44.128094600+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "mita_miside_r18_kitchen_apron_tease",
     "characterId": "mita_miside",
-    "title": "米塔 · 深夜厨房台畔的绯红围裙独处",
+    "title": "深夜厨房的暖灯台畔",
     "category": "成人",
-    "action": "微倚在深夜暖灯厨房料理台边，纤手轻扯松开绯红裸体围裙侧边缎带，绯红脸颊含笑凝视你",
+    "action": "斜倚在石材料理台边缘，单手轻扶台沿，垂眸望向散发微弱白雾的热茶壶",
     "location": "橱柜暖光低照的安静午夜公寓开放式厨房",
     "timeOfDay": "深夜",
-    "lighting": "橱柜底灯流淌出温润琥珀暖光，柔和描绘白皙裸肩、胸侧弧度与绯红荷叶边织物光泽",
-    "camera": "medium shot, intimate counter-side framing, warm depth of field",
-    "mood": "大胆居家诱惑、甜蜜黏人又让人心跳失控的专属夜宵时光",
+    "lighting": "橱柜下方暖黄灯带映亮石材台面与玻璃器皿，后景餐厅区域沉浸在安静冷灰暗影里",
+    "camera": "略高斜角广角取景，以料理台上的厨具与暖灯反光构筑真实居家夜景",
+    "mood": "柔和、亲切、带有一丝静谧悬念感的深夜厨房独处氛围",
     "adult": true,
     "sampleRating": "R18",
     "kreaStyleHint": "r18_sensual_cg",
     "animaStyleHint": "r18_sensual_cg",
-    "description": "午夜的公寓厨房安静得只剩冰箱轻响，橱柜下方的暖黄灯带在料理台面铺出一片柔软光晕。米塔微倚在台边，全身只在白皙肌肤外系着一件绯红白边心形围裙与红色过膝袜。见你推门走进厨房，她唇角扬起又甜又坏的笑意，纤细手指轻轻一拉便松开腰侧缎带，围裙衣襟顺势偏滑露出柔润雪白的胸口弧线，面颊微红地朝你轻声低语——「夜宵已经准备好啦……不过，你最先想品尝的，应该是我吧？」",
+    "description": "橱柜底灯温暖低照的午夜公寓开放式厨房里，她斜倚在光滑石材料理台旁，偏头低眸望向刚煮沸冒泡的玻璃茶壶与瓷杯。",
     "outfitId": "kitchen_naked_apron",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,19 +37,35 @@
       "r18"
     ],
     "promptTokens": [
-      "quiet midnight apartment kitchen",
-      "clean marble countertop",
-      "leaning back against counter",
-      "pulling apron ribbon loose",
-      "flushed cheeks",
-      "sweet seductive smile",
-      "parted lips",
-      "looking at viewer",
-      "warm under-cabinet amber light",
-      "soft indoor bokeh",
-      "medium shot",
+      "leaning against counter",
+      "looking down",
+      "off-camera gaze",
+      "stone kitchen counter",
+      "glass kettle",
+      "steam wisps",
+      "under-cabinet light",
+      "wooden cutting board",
+      "ceramic mugs",
+      "sugar cube jar",
+      "folded linen cloth",
+      "stainless teaspoon",
+      "sticky note",
+      "toaster",
+      "dark cabinets",
+      "tiled backsplash",
+      "induction stove",
+      "wooden chairs",
+      "dim doorway",
+      "warm amber lighting",
+      "cool blue shadows",
+      "midnight apartment",
+      "open kitchen",
+      "slightly elevated angle",
       "three-quarter view",
-      "shallow depth of field"
+      "candid wide shot",
+      "depth of field",
+      "cinematic realism",
+      "photo background"
     ],
     "negativeTokens": [
       "knife",
@@ -59,8 +75,8 @@
       "skirt",
       "shirt"
     ],
-    "promptProse": "Framed in an intimate warm medium shot inside a quiet midnight apartment kitchen, Mita leans gently back against the smooth countertop under amber cabinet lighting, tugging loose the ribbon of her crimson apron as she gazes at the viewer with flushed cheeks and a sweet, bold smile.",
-    "animaCaption": "In a warm midnight kitchen medium shot against the counter, she leans back tugging open the side ties of her red naked apron, letting the fabric slip aside to reveal her bare breasts and bare waist while wearing only crimson thigh-high stockings.",
+    "promptProse": "She leans softly against the rounded edge of a smooth stone kitchen counter, resting one hand on the surface while looking down toward a gently steaming glass kettle. In the foreground, warm under-cabinet lights illuminate a wooden cutting board, two ceramic mugs side by side, and a small glass jar filled with sugar cubes. A folded linen cloth sits neatly beside a stainless teaspoon and a slightly curled sticky note tucked beneath the toaster corner. To the left sleek dark cupboards line the tiled backsplash above the induction stove, on the right a shadowed dining table holds two wooden chairs, and a quiet apartment doorway opens dimly in the background. Warm amber cabinet lighting contrasts with cool blue hallway shadows as soft wisps of steam curl upward, captured in a slightly elevated three-quarter wide shot with crisp depth of field.",
+    "animaCaption": "She leans against the edge of a smooth stone kitchen counter, resting one hand nearby while gazing down at a steaming glass kettle. Under-cabinet lights glow warmly over a wooden cutting board, two ceramic mugs, and a small sugar cube jar. A folded linen cloth, a stainless teaspoon, and a curled sticky note clutter the edge near the toaster. Dark cabinets and tiled backsplash span the left above the stove, wooden chairs sit on the right, and a dim doorway leads to the background. Warm amber kitchen glow contrasts with cool hallway shadows as steam drifts up, framed in a slightly elevated wide shot.",
     "nsfwTokens": [
       "naked apron",
       "apron pulled aside",
@@ -73,6 +89,41 @@
       "nsfw"
     ],
     "nsfwProse": "Wearing nothing underneath her frilled crimson apron except her red choker and crimson thigh-high stockings, she tugs the side ribbon loose so the apron slips aside, exposing her bare breasts, bare waist, and bare hips in the warm amber kitchen glow.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a steaming glass kettle and two ceramic mugs on a stone counter",
+        "bbox": [
+          0.52,
+          0.04,
+          0.88,
+          0.34
+        ]
+      },
+      {
+        "caption": "warm under-cabinet lights glowing beneath dark kitchen cupboards",
+        "bbox": [
+          0.08,
+          0.06,
+          0.38,
+          0.36
+        ]
+      },
+      {
+        "caption": "a shadowed wooden dining table and chairs in the right background",
+        "bbox": [
+          0.46,
+          0.72,
+          0.86,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,47 +1,96 @@
 {
   "kind": "blueprint",
   "id": "ram_rose_garden",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2049,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ram_rose_garden",
     "title": "拉姆 · 修剪玫瑰",
     "category": "宅邸日常",
     "outfitId": "roswaal_maid",
-    "description": "庭院的玫瑰长过了篱笆。拉姆抬手剪下一枝，另一只手托住花茎，免得刺刮到袖口。",
-    "location": "宅邸玫瑰园",
-    "action": "托住花茎修剪玫瑰",
+    "description": "午后阳光醇厚的宅邸玫瑰园内，石径两侧盛开着绯红与奶油白玫瑰，她屈膝半蹲在矮丛花坛旁，一手轻托花茎一手持园艺剪低头修剪。",
+    "location": "古典欧式宅邸玫瑰园，修剪整齐的石砌花圃、藤蔓拱门与绿篱",
+    "action": "轻蹲在石砌花圃边缘，左手温柔托住玫瑰花茎，右手握园艺铁剪仔细垂眸修剪",
     "timeOfDay": "午后",
-    "lighting": "树荫间斑驳日光",
-    "camera": "three quarter view, medium shot",
-    "mood": "安静专注",
-    "promptProse": "Along the trimmed rose hedge of the Roswaal mansion garden on a quiet afternoon, Ram stands carefully in her maid uniform tending an overgrown branch. She holds a blooming red rose stem steady between the fingers of one hand to keep thorns clear of her cuff while clipping cleanly below the leaves with steel garden shears. Dappled sunlight filters through overhead tree boughs onto the dark foliage and her crisp white apron.",
+    "lighting": "午后清朗暖阳穿过拱门叶隙，在花瓣露珠与草坪上投下斑驳光影",
+    "camera": "贴近花丛高度的略低斜拍广角，营造身临花海的立体层次",
+    "mood": "专注、宁静、充满午后芬芳",
+    "promptProse": "She crouches lightly beside a low limestone flowerbed border in the sunlit flower garden, looking down closely as she steadies a thorny stem with one hand and trims faded blooms with small iron garden shears. A flat wicker trug overflowing with freshly snipped cream and crimson blooms rests right beside her on the mossy gravel path, accompanied by a coiled twine ball. Everyday traces add realism: soil smudges on a wooden trowel, fallen petals on stone, and a copper watering can by the hedge. On the left, climbing crimson vines arch over a whitewashed lattice trellis, while the right and background stretch across manicured lawns toward a stately stone pavilion beneath soft afternoon clouds. Warm dappled sunlight illuminates velvety petals and drifting dust motes, captured in a low-angle three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "standing",
-      "holding scissors",
-      "rose",
-      "red rose",
-      "flower",
-      "hedge",
-      "garden",
+      "crouching",
       "looking down",
-      "sunlight",
-      "dappled sunlight",
-      "outdoors",
-      "afternoon",
-      "three quarter view",
-      "medium shot"
+      "off-camera gaze",
+      "trimming blooms",
+      "iron garden shears",
+      "wicker trug basket",
+      "freshly cut blooms",
+      "crimson cream petals",
+      "limestone flowerbed",
+      "mossy gravel path",
+      "coiled twine",
+      "wooden trowel",
+      "fallen petals",
+      "copper watering can",
+      "climbing crimson vines",
+      "white lattice trellis",
+      "manicured lawn",
+      "stone garden pavilion",
+      "afternoon clouds",
+      "warm dappled sunlight",
+      "velvety petal texture",
+      "leaf shadow patterns",
+      "european estate garden",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "peaceful afternoon mood"
     ],
-    "animaCaption": "Standing beside the mansion rose hedge in her maid uniform, Ram steadies a crimson rose stem with one hand while trimming it cleanly with steel garden shears. Dappled afternoon sunlight falls through overhead leaves onto the blooms.",
+    "animaCaption": "She crouches beside a limestone border in the flower garden, looking down while steadying a stem and trimming blooms with iron shears. A wicker trug of cut cream and crimson blooms rests on the mossy gravel next to coiled twine. A wooden trowel, fallen petals, and copper watering can sit nearby. Climbing blooms arch over a white trellis on the left while manicured lawns lead to a stone pavilion on the right. Warm dappled sunlight lights petals in a low-angle three-quarter wide shot.",
     "characterId": "ram",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "wicker trug overflowing with cut blooms and twine",
+        "bbox": [
+          0.62,
+          0.56,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "whitewashed lattice trellis covered in climbing roses",
+        "bbox": [
+          0.1,
+          0.03,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "copper watering can beside clipped green hedge",
+        "bbox": [
+          0.58,
+          0.06,
+          0.86,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "w_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3134,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.130917+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "w_arknights_lingerie_whisper",
     "characterId": "w_arknights",
-    "title": "W / 维什戴尔 · 雷管引信畔的戏谑狞笑",
+    "title": "W / 维什戴尔 · 掩体弹药箱畔的休整",
     "category": "私密内衣",
-    "action": "大喇喇地反坐在军用弹药箱上，双臂搭在膝头，单手把玩着一枚红白引信雷管，头顶恶魔角肆意微翘，赤瞳圆睁露出标志性的疯狂狡黠笑容。",
-    "location": "卡兹戴尔荒原废墟掩体，周围整齐堆放着印有骷髅标志的黄色炸药箱",
+    "action": "大喇喇反坐在军用木质物资箱上，双臂随性搭在膝头，手指轻转红白引信小部件，视线偏往一旁桌面摊开的战术地图",
+    "location": "荒原废墟临时掩体，混凝土残墙、堆叠木质物资箱与昏黄工作灯",
     "timeOfDay": "爆破任务前夕的疯狂休整时刻",
-    "lighting": "掩体裂口照进来的惨白月光，配合引信指示灯闪烁的猩红微光，形成惊险的光影氛围",
-    "camera": "low angle, medium shot",
-    "mood": "狂人雇佣兵的无序疯狂与让人心惊肉跳的危险挑逗，极具反叛攻击性",
+    "lighting": "工业铁笼工作灯洒下刺眼暖橙光束，残破掩体角落沉入深灰冷影",
+    "camera": "略低角度斜侧广角取景，粗粝电影浅景深",
+    "mood": "不羁、玩味、粗粝、紧张",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
-    "description": "卡兹戴尔荒原废墟掩体，周围整齐堆放着印有骷髅标志的黄色炸药箱。大喇喇地反坐在军用弹药箱上，双臂搭在膝头，单手把玩着一枚红白引信雷管，头顶恶魔角肆意微翘，赤瞳圆睁露出标志性的疯狂狡黠笑容。 她微微抬眸轻语——“哈哈！看你那紧张的表情……放心，只要你乖乖听话，今晚这枚雷管可不会在你怀里炸开哦，博士~！”",
+    "description": "荒原废墟掩体内灯火昏暗，她反坐在军用木箱上，双臂搭在膝头，饶有兴致地低头把玩引信组件。",
     "outfitId": "hazard_rivet_cutout_bralette",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,24 +41,35 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "sitting",
-      "sitting backwards",
-      "ammo box",
-      "holding detonator",
-      "dynamite",
-      "wide-eyed",
-      "crazed grin",
-      "looking at viewer",
-      "military bunker",
-      "ruins",
-      "moonlight",
-      "red light",
-      "low angle",
-      "medium shot"
+      "sitting astride",
+      "supply crate",
+      "arms on knees",
+      "looking to the side",
+      "bunker ruins",
+      "fuse mechanism",
+      "folding steel table",
+      "caged work lamp",
+      "tactical map",
+      "folded linen cloth",
+      "brass casings",
+      "tin canteen",
+      "insulated wire",
+      "dusty concrete",
+      "yellow crates",
+      "rubble wall",
+      "exposed rebar",
+      "wasteland dusk sky",
+      "warm amber glow",
+      "slate shadows",
+      "floating dust",
+      "gritty texture",
+      "low-angle wide shot",
+      "three-quarter framing",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "W sits backwards astride an olive ammunition crate inside a ruined Kazdel bunker, wearing a crimson-and-black industrial cutout bralette accented with yellow hazard stripes and metallic rivets paired with black boyleg briefs. Dangling a red-and-white detonator between her fingers with a crazed, teasing grin, she glows under pale moonlight and blinking crimson indicator light.",
-    "animaCaption": "Sitting backwards astride a military ammo crate in a red-and-black studded cutout bralette with hazard stripes and black boyshorts, she dangles a wired detonator over her knee with a sharp, gleeful grin. Pale moonlight from bunker cracks clashes with the blinking red fuse glow.",
+    "promptProse": "She sits astride a weathered olive military supply crate with both forearms resting casually across her knees, looking down sideways with an amused expression as she twirls a small red-and-white fuse mechanism in her fingers. A battered steel folding table beside her holds a caged amber work lamp, a spread tactical paper map, and a folded linen cloth. Scattered empty brass casings, a scratched tin canteen, and a coil of insulated wire clutter the dusty concrete floor near her feet. Stacked yellow hazard crates marked with stencil warnings rise along the left rubble wall, while jagged broken rebar frames a hazy dusk wasteland sky in the right background. Harsh warm work-lamp glow carves stark contrast against dusty slate shadows as drifting grit glints mid-air in a low-angle wide shot, candid three-quarter framing, depth of field.",
+    "animaCaption": "She sits astride a weathered supply crate with forearms on her knees, looking aside while twirling a fuse part. A steel folding table holds a caged amber work lamp, a tactical map, and a folded linen cloth. Empty brass casings, a dented canteen, and coiled wire clutter the dusty floor near her feet. Stacked yellow crates line the left rubble wall, while jagged concrete frames a dusk sky on the right. Harsh amber glow contrasts with dusty slate shadows in a low-angle wide shot, candid framing.",
     "nsfwTokens": [
       "red and black lingerie",
       "cutout bralette",
@@ -68,6 +79,41 @@
       "bare midriff",
       "bare shoulders"
     ],
-    "nsfwProse": "She wears a crimson-and-black industrial cutout bralette detailed with yellow hazard stripes and metal rivets paired with black boyleg briefs."
+    "nsfwProse": "She wears a crimson-and-black industrial cutout bralette detailed with yellow hazard stripes and metal rivets paired with black boyleg briefs.",
+    "mossCharacterBox": [
+      0.15,
+      0.25,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "Stacked yellow hazard crates against cracked concrete wall",
+        "bbox": [
+          0.12,
+          0.02,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "Caged amber work lamp illuminating map on steel table",
+        "bbox": [
+          0.46,
+          0.74,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "Jagged broken wall opening onto hazy dusk sky",
+        "bbox": [
+          0.04,
+          0.74,
+          0.4,
+          0.96
+        ]
+      }
+    ]
   }
 }

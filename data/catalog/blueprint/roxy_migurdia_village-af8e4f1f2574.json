@@ -1,37 +1,57 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_village",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 455,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "在村落草原间回望",
-    "camera": "cowboy shot, standing in the village grassland",
+    "action": "侧身坐在苔痕斑驳的矮石墙上，一手轻按翻开的旧地图，转头望向错落有致的村落屋顶与远处丘陵",
+    "camera": "略低的斜侧宽幅构图，远景村落自然虚化",
     "category": "奇幻",
     "characterId": "roxy_migurdia",
-    "description": "广袤平静的米格路德族草原村落里，微风吹拂着洛琪希那头标志性的水蓝色长麻花辫。离开故乡多年的她驻足在草坡上回望，眼中满是对过往的释怀与温柔——「虽然我不具备族人天生的念话能力……但正因如此，我才能在广阔的世界里遇见你们。」",
+    "description": "晴朗白日里，她坐在村口石砌矮墙上，手捧旅途笔记望向远方连绵起伏的草原与故乡石屋。",
     "id": "roxy_migurdia_village",
-    "lighting": "明亮日光",
-    "location": "米格路德族村落",
-    "mood": "淡泊怀乡",
+    "lighting": "柔和清澈的日光洒满青翠草坡，石墙与檐角投下清晰冷色阴影",
+    "location": "米格路德族村落外围石阶与草坡",
+    "mood": "怀旧、温润、带着淡淡离愁的宁静氛围",
     "negativeTokens": [
       "long ears"
     ],
     "outfitId": "adventurer",
-    "promptProse": "Roxy looks back along the grassy path through Migurd village, sunlight catching her wind-lifted cape beside the yurts.",
+    "promptProse": "She sits sideways on a mossy fieldstone wall at the edge of the meadow village, fingers resting lightly on a rolled parchment map while she gazes away across curving grassy hills. Next to her rest a carved wooden travel staff leaning diagonally against the stones, a leather-bound ledger, and a small wicker basket filled with dried herbs. Everyday ground details include worn cobblestone wheel ruts, sprigs of wild clover pushing between cracks, and a fallen weathered pine branch resting near her feet. On the left, rustic thatched cottages cluster beneath slender smoke plumes, while on the right a winding dirt lane fades toward terraced green ridges and pale drifting clouds. Bright midday sun balances crisp shadow lines under the stone ledge as breeze ripples the tall meadow blades, framed in a slightly low three-quarter candid wide shot with deep depth of field.",
     "promptTokens": [
-      "grassland",
-      "village",
-      "looking back",
-      "smile",
-      "cowboy shot",
-      "standing",
-      "windblown cape",
-      "sunlight",
-      "yurts"
+      "fantasy village",
+      "stone wall",
+      "sitting",
+      "looking away",
+      "looking to the side",
+      "parchment map",
+      "carved wooden staff",
+      "leather ledger",
+      "wicker basket",
+      "dried herbs",
+      "mossy stones",
+      "wild clover",
+      "cobblestones",
+      "thatched cottages",
+      "chimney smoke",
+      "dirt lane",
+      "grassy hills",
+      "green ridges",
+      "drifting clouds",
+      "bright sunlight",
+      "cool shadows",
+      "breeze",
+      "swaying grass",
+      "rustic wood",
+      "slightly low angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "village",
       "grassland",
@@ -43,6 +63,41 @@
     ],
     "timeOfDay": "白天",
     "title": "洛琪希 · 故乡村落",
-    "animaCaption": "She looks back along the grassy village path, wind lifting her cape beside the yurts."
+    "animaCaption": "She sits sideways on a mossy stone wall outside a quiet village, touching a rolled parchment map as she looks away toward rolling grassy hills. A carved wooden staff leans beside a leather ledger and a wicker basket of dried herbs. Worn cobblestones, wild clover, and a dry branch scatter near her feet. Thatched cottages rise on the left while a winding dirt lane leads toward terraced green ridges on the right. Clear midday sunlight contrasts cool stone shadows while wind ripples tall grass in a slightly low candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.85,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved wooden travel staff leaning against mossy stone",
+        "bbox": [
+          0.24,
+          0.14,
+          0.84,
+          0.3
+        ]
+      },
+      {
+        "caption": "wicker basket filled with dried herbs",
+        "bbox": [
+          0.6,
+          0.68,
+          0.79,
+          0.86
+        ]
+      },
+      {
+        "caption": "cluster of rustic thatched cottages on distant hill",
+        "bbox": [
+          0.22,
+          0.04,
+          0.48,
+          0.25
+        ]
+      }
+    ]
   }
 }

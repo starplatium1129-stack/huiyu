@@ -1,60 +1,96 @@
 {
   "kind": "blueprint",
   "id": "kotori_living_room_lollipop_pout",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2250,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-08T12:20:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "kotori_living_room_lollipop_pout",
     "characterId": "kotori_itsuka",
     "outfitId": "raizen_junior_uniform",
-    "title": "五河琴里 · 客厅沙发的棒棒糖晃脚撒娇",
+    "title": "五河琴里 · 客厅沙发的棒棒糖晃脚",
     "category": "现代日常",
-    "description": "五河家明媚的客厅沙发上，系着纯白发带的琴里盘腿坐着。嘴里含着草莓棒棒糖，小脚丫一晃一晃，鼓着腮帮向你索要摸头与夸奖，充满令人融化的黏人娇憨。",
-    "recommendedSize": "832x1216",
+    "description": "午后温馨的五河家客厅里，电视正放映着动画，她盘腿坐在宽大沙发上含着草莓棒棒糖，小脚轻晃着侧目看电视。",
+    "recommendedSize": "1536x960",
     "location": "cozy Itsuka household living room with television playing anime",
-    "action": "嘴里含着草莓棒棒糖，小脚丫一晃一晃，鼓着腮帮向你索要摸头与夸奖，充满令人融化的黏人娇憨",
+    "action": "盘腿坐在客厅沙发上含着草莓棒棒糖，小脚轻晃着侧目看电视",
     "timeOfDay": "afternoon",
-    "lighting": "bright cheerful afternoon sunbeams across the tatami and sofa",
-    "camera": "bright eye-level medium shot across sunlit living room sofa capturing spoiled lollipop pout",
-    "mood": "傲娇与温存",
-    "promptProse": "Framed in a bright eye-level medium shot on the cozy living-room sofa in the afternoon, Kotori sits cross-legged holding a strawberry lollipop stick at her lips, puffing her cheeks in an adorable spoiled pout with a light blush as she looks up expectantly at the viewer. Cheerful afternoon sunbeams stream across the sofa and tatami.",
+    "lighting": "明亮午后阳光穿透纱窗斜照沙发靠垫，电视屏幕散发柔和淡彩微光",
+    "camera": "slightly elevated diagonal three-quarter view, candid wide shot, shallow depth of field，宽画幅",
+    "mood": "傲娇、自在、居家午后吃糖追番的轻松惬意",
+    "promptProse": "She sits loosely cross-legged across a plush beige living-room sofa with a strawberry lollipop between her lips, looking sideways intently toward the television while swinging her legs off the cushion edge. A plump striped throw pillow, a glass jar of wrapped hard candies, and a TV remote rest across the low coffee table. A crinkled clear wrapper, a half-full glass of juice, and a tossed soft blanket fold add homey clutter near her feet. On the left, wide windows softened by sheer curtains pour bright afternoon light over potted houseplants; on the right, a glowing television shows animated scenes above game case shelves; in the background, a doorway leads toward the kitchen. Bright clean daylight balances vivid screen tint across cushion fabric as dust drifts softly, framed from a slightly elevated diagonal three-quarter wide shot.",
     "promptTokens": [
-      "cozy living room",
-      "sofa",
-      "sitting cross-legged",
-      "holding lollipop",
-      "strawberry lollipop",
-      "lollipop in mouth",
-      "puffed cheeks",
-      "cute spoiled pout",
-      "soft blush",
-      "looking up",
-      "looking at viewer",
-      "afternoon",
-      "bright afternoon sunbeams",
-      "warm indoor lighting",
-      "medium shot",
-      "eye level",
-      "depth of field"
+      "sitting cross-legged on sofa",
+      "looking sideways at TV",
+      "holding strawberry lollipop",
+      "swinging legs casually",
+      "cozy household living room",
+      "plush beige sofa",
+      "striped throw pillow",
+      "glass candy jar",
+      "wrapped hard candies",
+      "television remote",
+      "crinkled candy wrapper",
+      "glass of orange juice",
+      "bunched soft blanket",
+      "near her feet",
+      "low wooden coffee table",
+      "sheer white curtains",
+      "potted houseplants",
+      "glowing television screen",
+      "shelved media cases",
+      "hallway kitchen doorway",
+      "bright afternoon sunlight",
+      "colorful screen glow",
+      "soft fabric texture",
+      "slightly elevated angle",
+      "diagonal three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "relaxed playful afternoon"
     ],
     "negativeTokens": [],
-    "animaCaption": "In a bright eye-level medium shot on a sunlit living-room sofa, she sits cross-legged with a strawberry lollipop at her lips, puffing her cheeks in a cute expectant pout in warm afternoon sunbeams.",
+    "animaCaption": "She sits cross-legged on a cozy beige living-room sofa with a strawberry lollipop, looking sideways intently at the television while lightly kicking her feet near the edge. A striped throw pillow, a jar of wrapped candies, and a black remote sit close on the low table beside her. A crinkled candy wrapper, a juice glass, and a bunched soft blanket scatter relaxed home clutter nearby. Sheer-curtained sunny windows brighten the left, the glowing television anchors the right, and a cozy kitchen doorway sits behind. Bright afternoon daylight blends with colorful screen glow in a slightly elevated diagonal wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "sceneTags": [
-      "living_room",
-      "sofa",
-      "sitting",
-      "lollipop",
-      "pouting",
-      "soft_blush",
-      "looking_at_viewer",
-      "afternoon_sunbeams",
-      "medium_shot"
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glass jar of candies and a remote on the coffee table",
+        "bbox": [
+          0.64,
+          0.6,
+          0.86,
+          0.8
+        ]
+      },
+      {
+        "caption": "bright sunlit windows framed by sheer white curtains",
+        "bbox": [
+          0.06,
+          0.04,
+          0.62,
+          0.26
+        ]
+      },
+      {
+        "caption": "a glowing flat-screen television playing bright animation",
+        "bbox": [
+          0.22,
+          0.72,
+          0.62,
+          0.96
+        ]
+      }
     ]
   }
 }

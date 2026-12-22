@@ -1,40 +1,55 @@
 {
   "kind": "blueprint",
   "id": "albedo_overlord_bridal_veil_rain_arcade",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3947,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "albedo_overlord_bridal_veil_rain_arcade",
     "characterId": "albedo_overlord",
     "outfitId": "sfw_white_bridal_veil",
     "title": "雅儿贝德 · 廊檐下等雨停",
     "category": "仪式纪念",
-    "description": "阵雨把露天石阶打湿了。雅儿贝德在廊檐下停住，一手将白缎后摆拢到身侧，免得拖过积水。雨线从檐角慢慢细下去，她抬头，蕾丝头纱垂在角后。",
-    "location": "回廊与露天石阶交界",
-    "action": "拢住身侧的裙摆，抬头看雨线从檐边变细",
+    "description": "雨后傍晚的石拱回廊下，她坐在湿润的石阶边缘，侧头仰望檐角逐渐变细的雨线。",
+    "location": "古典石拱回廊与露天石阶交界处",
+    "action": "坐在回廊石阶边缘，侧头静看檐边渐歇的雨丝",
     "timeOfDay": "雨后傍晚",
-    "lighting": "廊外散射天光与石阶反光",
-    "camera": "from behind, three-quarter rear angle, looking up, full body",
-    "mood": "从容",
+    "lighting": "雨后暮色中的青灰色天光与回廊内壁灯的暖金光晕交汇",
+    "camera": "低角度四分之三宽幅构图，透视延伸出拱廊纵深",
+    "mood": "静谧、优雅而略带余韵",
     "promptTokens": [
-      "solo",
-      "standing",
-      "holding train",
-      "looking up",
-      "wedding dress",
-      "veil",
-      "rain",
-      "stairs",
-      "stone arcade",
-      "evening",
-      "from behind",
-      "three-quarter rear view",
-      "full body"
+      "sitting on steps",
+      "looking away",
+      "off-camera gaze",
+      "marble steps",
+      "vaulted stone arcade",
+      "thinning rain",
+      "stone eaves",
+      "wrought-iron lantern",
+      "limestone balustrade",
+      "reflective puddles",
+      "wet ivy",
+      "fallen white blossoms",
+      "terrace stones",
+      "repeating stone arches",
+      "indigo mist",
+      "courtyard flagstones",
+      "cypress trees",
+      "distant spires",
+      "post-rain twilight",
+      "cool silver light",
+      "amber lantern glow",
+      "warm and cool contrast",
+      "falling raindrops",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "classical architecture"
     ],
-    "promptProse": "Captured from a graceful three-quarter angle from behind beneath a sheltered stone colonnade, Albedo wears her white satin wedding gown and long lace veil draped behind her horns. Gathering her satin train neatly away from the wet stone steps, she looks up into the thinning evening rain.",
-    "animaCaption": "Framed from a poetic three-quarter rear full-body angle along a rainy evening stone arcade, Albedo pauses at the dry top of the stairs lifting her white satin bridal train clear of puddles, gazing upward beneath her horn-draped lace veil as rain softens.",
+    "promptProse": "She sits gracefully on the dry inner edge of carved marble steps beneath a vaulted stone arcade, looking away toward the thinning curtain of evening rain falling from the eaves. A wrought-iron wall lantern hangs overhead above damp limestone balustrades and shallow puddles catching the pale twilight sky. Wet ivy tendrils, a few fallen white blossoms, and dark rainwater streaks gather along the cracked terrace stones near her feet. To the left, repeating stone arches fade into hazy indigo mist; to the right, open courtyard flagstones slope gently toward dark cypress trees and distant spires. Cool silver rainlight contrasts sharply with amber lantern reflections across wet stone as the final drops ripple below, framed in a low-angle three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She sits on the dry inner marble step of a stone arcade, looking away at thinning rain falling off the eaves. A wrought-iron wall lantern glows above damp limestone balustrades and reflective puddles. Wet ivy, fallen white blossoms, and rain streaks clutter the terrace near her feet. Stone arches recede into mist on the left, while courtyard flagstones lead to dark cypresses on the right. Silver twilight contrasts with amber lantern glow as final raindrops ripple puddles, shot from a low-angle wide view.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
@@ -45,7 +60,7 @@
     "rating": "All",
     "sampleRating": "All",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "wedding_dress",
       "bridal_veil",
@@ -57,6 +72,41 @@
       "three_quarter_view",
       "looking_up",
       "full_body"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "wrought-iron wall lantern glowing against stone arch",
+        "bbox": [
+          0.12,
+          0.14,
+          0.34,
+          0.28
+        ]
+      },
+      {
+        "caption": "damp limestone balustrade beside reflective rain puddle",
+        "bbox": [
+          0.54,
+          0.58,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "wet carved stone steps with fallen white blossoms",
+        "bbox": [
+          0.68,
+          0.22,
+          0.94,
+          0.62
+        ]
+      }
     ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "vulpisfoglia_arknights_opera_ticket",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2856,
   "createdAt": "2026-11-04T04:09:13.633613700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "vulpisfoglia_arknights_opera_ticket",
     "characterId": "vulpisfoglia_arknights",
     "outfitId": "official_tailored_suit",
     "title": "忍冬 · 歌剧散场",
     "category": "泰拉日常",
-    "description": "散场的人群已经走远，忍冬还留在门廊下看票根背面的节目单。她说这一幕唱得不错，下次可以提前订个更靠前的位置。",
-    "location": "歌剧院门廊",
-    "action": "拿着票根站在门廊下",
+    "description": "夜晚的歌剧院散场后人潮渐散，她斜靠在石柱旁安静歇息，低头指尖轻折着烫金票根，余韵尚在夜风里停留。",
+    "location": "灯火柔和的歌剧院石柱门廊",
+    "action": "侧身轻靠在温润的米白色大理石廊柱上，低头看着手中微折的歌剧票根与节目单，神情平和宁静",
     "timeOfDay": "夜晚",
-    "lighting": "剧院门灯与路面反光",
-    "camera": "中景，门柱与票根可见",
-    "mood": "从容",
+    "lighting": "门廊上方复古暖金壁灯倾泻而下，与广场夜空中清冷的蓝黑街光形成戏剧性冷暖对比",
+    "camera": "略低视角的斜侧广角，突出石柱阵列与散场后开阔的夜色纵深",
+    "mood": "优雅、余韵悠长、安静松弛的深夜时刻",
     "sceneTags": [
       "standing",
       "holding ticket",
@@ -26,32 +26,79 @@
       "lamplight",
       "medium shot"
     ],
-    "promptProse": "Standing beneath the illuminated grand entrance marquee of an ornate opera theater as patrons disperse, Vulpisfoglia holds a gold-foil opera ticket between gloved fingers with a thoughtful smirk. Towering Corinthian columns, polished marble steps, and warm theater spotlights create an atmosphere of refined evening ambiance and refined nighttime elegance.",
-    "animaCaption": "Pausing beneath the lit opera portico beside tall marble columns, she studies a gold-foil ticket stub in gloved fingers with an unhurried smirk. Warm entrance spotlights shimmer across damp stone steps at night.",
+    "promptProse": "She leans her shoulder peacefully against a fluted marble pillar beneath the opera house portico, looking down at a cream ticket stub and a folded paper program held loosely in her fingers. Beside her base sit a brass rope stanchion, a glazed ceramic ashtray base, and a curved stone bench reflecting the overhead lights. Details include a discarded crimson confetti ribbon near her feet, faint damp footprints across the granite tiles, and a tiny crease across the embossed ticket edge. To the left, tall arched glass doors glow warmly behind carved stone frames; to the right, broad wet steps descend toward a quiet paved plaza; behind, vintage streetlamps halo against deep midnight sky. Golden portico sconces contrast with cool indigo street shadows as gentle night breeze lifts loose hair strands, in a low-angle three-quarter wide shot.",
+    "animaCaption": "She leans lightly against a fluted marble pillar under the opera portico, gazing down at a cream ticket stub and folded program. A brass stanchion, stone bench, and carved door frame occupy the midground. A stray crimson ribbon, faint footprints on granite, and a creased ticket corner add quiet realism. Warm glass doors glow on the left, broad stone steps descend right, and streetlamps dot the dark plaza behind. Golden sconce light meets cool indigo shadows as breeze stirs the air in a low-angle wide shot.",
     "promptTokens": [
-      "standing",
-      "opera house",
-      "marble columns",
-      "holding ticket",
-      "gloves",
-      "smirk",
-      "looking down",
-      "wet pavement",
-      "crowd in background",
-      "outdoors",
-      "night",
-      "spotlight",
-      "warm lighting",
-      "medium shot",
-      "three-quarter view"
+      "leaning against marble pillar",
+      "looking down at ticket",
+      "cream ticket stub",
+      "folded paper program",
+      "opera house portico",
+      "fluted marble column",
+      "brass rope stanchion",
+      "curved stone bench",
+      "granite floor tiles",
+      "faint footprints",
+      "stray crimson ribbon",
+      "arched glass doors",
+      "carved stone frame",
+      "broad stone steps",
+      "paved evening plaza",
+      "vintage streetlamps",
+      "deep midnight sky",
+      "golden wall sconce",
+      "indigo night shadows",
+      "warm cool lighting",
+      "gentle night breeze",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "shallow depth of field",
+      "quiet night atmosphere",
+      "reflective stone floor"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "curved marble bench",
+        "bbox": [
+          0.64,
+          0.6,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "brass rope stanchion",
+        "bbox": [
+          0.48,
+          0.1,
+          0.86,
+          0.22
+        ]
+      },
+      {
+        "caption": "warm arched opera glass doors",
+        "bbox": [
+          0.16,
+          0.08,
+          0.62,
+          0.28
+        ]
+      }
+    ]
   }
 }

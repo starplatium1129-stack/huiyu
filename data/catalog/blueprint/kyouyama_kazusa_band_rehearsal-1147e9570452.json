@@ -1,48 +1,67 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_band_rehearsal",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 857,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
-    "action": "背贝斯练习",
+    "action": "坐在音箱旁高脚凳上低头按弦调试贝斯",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium shot, low angle",
+    "camera": "微俯斜侧宽景抓拍，将调音动作与紧凑排练空间一同呈现",
     "category": "乐队日常",
     "characterId": "kyouyama_kazusa",
     "coverageTags": [
       "daily"
     ],
-    "description": "放学后热闹的排练室里，和纱背着电贝斯站在音箱前，修长的手指利落地按压琴弦，神情认真得微微抿起嘴唇。黑色舞台制服衬托出她曾作为不良少女时的帅气与酷劲，可看见你推门进来，粉瞳中立刻闪过一丝局促与喜悦——「……老师？怎么突然来了。刚好……要不要听听我刚写好的贝斯独奏？」",
+    "description": "放学后的乐队排练室里，女孩坐在蓝色灯效音箱旁的高脚凳上，俯身按住琴颈仔细拨动琴弦校准音准，脚边散落着线缆与乐谱。",
     "id": "kyouyama_kazusa_band_rehearsal",
     "kreaStyleHint": "",
-    "lighting": "排练室灯光与音箱蓝光",
+    "lighting": "音箱幽蓝指示灯与顶棚暖黄吸顶灯在隔音棉墙面交织出柔和反差",
     "location": "崔尼蒂乐队排练室",
-    "mood": "认真酷感",
+    "mood": "专注、松弛、放学后节奏",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "live_stage",
-    "promptProse": "She frets the bass neck with one hand and plucks the strings with the other, concentrating beside the blue-lit amplifier.",
+    "promptProse": "Sitting on a padded round barstool beside the bass amplifier, she frets the neck with one hand and plucks a string with the other while looking down at the clip-on tuner. A coiled black cable, a plastic pick tray, and a metal music stand with penciled chord sheets anchor the foreground. Scuffed gaffer tape strips across the dark carpet, an empty drink can near her feet beside a pedalboard, and stickered cases against the wall add lived-in realism. Charcoal acoustic foam and hanging spare cables line the left wall, while a blue-lit amp stack and drum cymbals gleam softly on the right. Cool blue amplifier glow mixes with warm ceiling lamps, faint string vibration blurs in the air, captured from a slightly elevated three-quarter candid wide angle with depth of field.",
     "promptTokens": [
-      "standing",
+      "1girl",
+      "solo",
+      "halo",
+      "cat ears",
+      "sitting",
+      "barstool",
+      "looking down",
+      "focused expression",
       "bass guitar",
-      "playing guitar",
+      "clip-on tuner",
       "amplifier",
-      "rehearsal room",
-      "indoors",
-      "focused",
-      "slight blush",
-      "looking at viewer",
       "blue light",
-      "soft lighting",
-      "medium shot",
-      "low angle"
+      "instrument cable",
+      "music stand",
+      "chord sheet",
+      "guitar pick",
+      "pedalboard",
+      "gaffer tape",
+      "drink can",
+      "instrument case",
+      "acoustic foam",
+      "drum kit",
+      "cymbals",
+      "rehearsal room",
+      "after school",
+      "warm and cool contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "trinity",
@@ -52,7 +71,42 @@
       "stage"
     ],
     "timeOfDay": "放学后",
-    "title": "杏山和纱 · SugarRush 乐队排练室",
-    "animaCaption": "Standing before the humming amplifier in the rehearsal room, Kazusa frets the electric bass neck with steady fingers while glancing up with a faint, startled blush. Cool blue amp light and warm room lamps rim her dark stage outfit."
+    "title": "杏山和纱 · 排练室的贝斯调音",
+    "animaCaption": "Perched on a round barstool beside the bass amp, she frets the neck and plucks a string while looking down at the tiny clip-on tuner. A coiled cable, a pick tray, and a metal stand with penciled chord sheets sit in front. Gaffer tape strips, a pedalboard, an empty drink can near her feet, and stickered cases clutter the floor. Dark acoustic foam lines the left wall, while a blue-lit amp stack and drum cymbals glow on the right. Cool blue amp light meets warm overhead glow with subtle string motion, shot in an elevated candid wide view.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.85,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "metal music stand holding penciled chord sheets beside a plastic pick tray",
+        "bbox": [
+          0.44,
+          0.06,
+          0.84,
+          0.28
+        ]
+      },
+      {
+        "caption": "dark bass amplifier stack glowing with cool electric-blue indicator light",
+        "bbox": [
+          0.36,
+          0.68,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "black pedalboard with coiled instrument cables on taped dark carpet",
+        "bbox": [
+          0.74,
+          0.14,
+          0.94,
+          0.42
+        ]
+      }
+    ]
   }
 }

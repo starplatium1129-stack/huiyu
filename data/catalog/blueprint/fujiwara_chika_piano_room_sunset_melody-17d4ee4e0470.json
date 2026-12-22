@@ -1,50 +1,96 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_piano_room_sunset_melody",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2633,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "fujiwara_chika_piano_room_sunset_melody",
     "characterId": "fujiwara_chika",
     "outfitId": "music_recital",
     "title": "藤原千花 · 晚霞琴房的独奏侧颜",
     "category": "私享时刻",
-    "description": "秀知院音乐教室被斜照的金色晚霞染透，琴键上跃动着柔和光斑。身穿无袖礼服裙的千花端坐在三角钢琴前，纤细指尖拂过黑白琴键。微风从敞开的窗户吹起她粉色的长发与黑色蝴蝶结发饰，平时欢脱吵闹的少女此刻全神贯注，侧脸流露出惊艳而高雅的沉静美感。",
-    "recommendedSize": "832x1216",
+    "description": "落日余晖洒满古典高挑的音乐教室，高拱窗透入大片金橙光线。她坐在三角钢琴前全神贯注弹奏，侧颜专注望向翻开的乐谱。",
+    "recommendedSize": "1536x960",
     "location": "classic high school music room with grand piano and high arched windows",
-    "action": "微风从敞开的窗户吹起她粉色的长发与黑色蝴蝶结发饰，平时欢脱吵闹的少女此刻全神贯注",
+    "action": "坐在晚霞洒满的三角钢琴前全神贯注弹奏，侧颜望向乐谱",
     "timeOfDay": "sunset",
-    "lighting": "intense golden sunset streaming through tall arched windows",
-    "camera": "cowboy_shot",
-    "mood": "典雅宁静",
-    "promptProse": "Seated at a glossy grand piano in a sun-drenched music room, Chika Fujiwara wears an elegant sleeveless recital dress. Golden sunset light illuminates her pink hair and black bow as she turns with a charming, gentle smile.",
+    "lighting": "warm crimson-gold sunset rays streaming across dark lacquered piano and cool hardwood shadows",
+    "camera": "low-angle three-quarter candid wide shot past piano curve, shallow depth of field",
+    "mood": "lyrical, nostalgic, serene",
+    "promptProse": "Sitting upright on a padded black piano bench, she places both hands gracefully across the ivory keys while turning her head sideways toward the open sheet music. The curved glossy lid of a classic grand piano, a tilted brass metronome, and a thick spiral-bound score book dominate the gleaming midground. A sharpened wooden pencil, a small rubber eraser, and a small stack of loose annotated sheets sit neatly near the upper wooden ledge. Tall arched windows blaze with sunset clouds along the left wall, dark timber wainscoting and hanging speakers line the right side, and rows of empty folding chairs blur into the far background. Warm crimson-gold sunlight reflects sharply across cool shadow planes as dust motes float upward in bright shafts, captured in a low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "hair bow",
-      "sleeveless dress",
-      "bare shoulders",
-      "collarbone",
+      "sitting on piano bench",
+      "playing piano",
+      "looking to the side",
+      "off-camera gaze",
+      "side profile",
+      "ivory piano keys",
       "grand piano",
+      "lacquered wood surface",
+      "open sheet music",
+      "wooden metronome",
+      "wooden pencil",
+      "rubber eraser",
+      "loose music sheets",
+      "high arched windows",
+      "sunset clouds",
+      "timber wainscoting",
+      "empty chairs",
       "music room",
-      "window",
-      "sunset",
-      "golden hour",
-      "sunbeam",
-      "wind",
-      "sweet smile",
-      "looking at viewer",
-      "cowboy shot"
+      "floating dust motes",
+      "crimson gold sunlight",
+      "cool wood shadows",
+      "high contrast rays",
+      "reflective gloss",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Chika sitting at a grand piano in an elegant dress as golden sunset streams through the window.",
+    "animaCaption": "She sits poised on a padded piano bench, fingers poised along the ivory keys while gazing sideways at the open sheet music. The lacquered curve of a grand piano, a wooden metronome, and a thick spiral score book anchor the midground. A wooden pencil, a small eraser, and stacked loose music pages rest casually on the wooden ledge. High arched windows glow with sunset on the left, wood wainscoting lines the right, and empty chairs fade into shadow behind. Rich golden sunset beams contrast against deep glossy shadows as dust motes drift upward in a low-angle wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.15,
+      0.34,
+      0.9,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "high arched windows glowing with warm sunset clouds on left wall",
+        "bbox": [
+          0.04,
+          0.02,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "glossy dark curve of grand piano lid reflecting sunset light",
+        "bbox": [
+          0.48,
+          0.14,
+          0.86,
+          0.42
+        ]
+      },
+      {
+        "caption": "wooden metronome and stacked sheet music beside the piano edge",
+        "bbox": [
+          0.46,
+          0.74,
+          0.72,
+          0.95
+        ]
+      }
+    ]
   }
 }

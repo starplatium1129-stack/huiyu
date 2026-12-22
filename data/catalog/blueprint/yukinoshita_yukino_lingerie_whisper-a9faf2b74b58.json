@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3217,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:31:57.988721700+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "yukinoshita_yukino_lingerie_whisper",
     "characterId": "yukinoshita_yukino",
-    "title": "雪之下雪乃 · 雪国寒梅的真物誓约",
+    "title": "雪之下雪乃 · 冬夜书架卧室的静谧阅读",
     "category": "私密内衣",
-    "action": "坐在床沿静静抚摸着一只潘先生猫咪毛绒玩偶，长及腰际的乌黑长发如瀑散落，侧颜清冷孤高宛如雪中寒梅，看到八幡走近，深邃蓝眸泛起唯独为他绽放的极尽温柔。",
-    "location": "雪之下高级公寓卧室，一整面书架摆满古典文学与整齐陈列的潘先生周边",
+    "action": "静静坐在铺着素雅织毯的床沿，双手轻抚一只可爱的猫咪毛绒玩偶，侧首望向整面摆满古典文学与精致陶瓷杯的书架",
+    "location": "现代高级公寓卧室书架旁",
     "timeOfDay": "冬夜万籁俱寂的私密归宿",
-    "lighting": "窗外冰冷冬夜的湛蓝冷光与床头一盏极简暖白台灯交织，在如雪肌肤上勾勒出透澈玉质光晕",
-    "camera": "front view, medium shot",
-    "mood": "冰山美人卸下心防后的绝美绽放，追求“真物”的崇高与只对一人流露的深切依恋",
+    "lighting": "书桌台灯温暖聚焦一角，窗外冬夜冷蓝微光安静洒在深色地板上",
+    "camera": "微俯拍斜侧面广角构图，凸显书架纵深与整洁克制的空间美感",
+    "mood": "清冷、静谧、独处时的柔和与纯粹",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "雪之下高级公寓卧室，一整面书架摆满古典文学与整齐陈列的潘先生周边。坐在床沿静静抚摸着一只潘先生猫咪毛绒玩偶，长及腰际的乌黑长发如瀑散落，侧颜清冷孤高宛如雪中寒梅，看到八幡走近，深邃蓝眸泛起唯独为他绽放的极尽温柔。 她微微抬眸轻语——“……你曾经说过，你想要‘真物’。那么现在，站在你眼前的这个我……足够真实了吗，比企谷君？”",
+    "description": "万籁俱寂的冬夜卧室清雅而规整，整面落地书架摆满精装书籍，书桌上的台灯散发着宁静柔和的暖白光。",
     "outfitId": "ice_silk_slip_gown",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -43,24 +43,38 @@
       "front_view"
     ],
     "promptTokens": [
-      "sitting",
-      "on bed",
-      "holding stuffed toy",
-      "cat plush",
-      "gentle smile",
-      "looking at viewer",
-      "bookshelf",
-      "books",
-      "apartment",
-      "window",
-      "snowing",
-      "moonlight",
-      "front view",
-      "medium shot"
+      "sitting on bed edge",
+      "petting plush cat",
+      "looking aside",
+      "off-camera gaze",
+      "slate-blue blanket",
+      "plush cat toy",
+      "dark-wood side table",
+      "bone-china teacup",
+      "black tea",
+      "open hardcover book",
+      "brass bookmark",
+      "metal reading lamp",
+      "silver spoon",
+      "folded linen cloth",
+      "floor-to-ceiling bookshelf",
+      "clothbound spines",
+      "cat figurines",
+      "winter window",
+      "snowy rooftops",
+      "dark drapery",
+      "parquet floor",
+      "warm tungsten light",
+      "cool winter twilight",
+      "rising steam",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Inside her orderly high-rise apartment bedroom lined with classical literature as silent snow drifts outside the night window, Yukino sits gracefully along the bed edge stroking her Pan-san plushie and meets the viewer's eyes with quiet, unguarded tenderness.",
-    "animaCaption": "Seated composedly on the edge of her apartment bed beside tidy classical bookshelves as quiet winter snow falls past the moonlit window, she gently strokes a Pan-san cat plushie and turns with rare soft warmth wearing a minimalist ice-blue liquid-silk slip gown.",
+    "promptProse": "She sits calmly along the edge of a neatly made bed draped in a slate-blue woven blanket, gently smoothing the fur of a small plush cat resting on her lap while looking aside toward the floor-to-ceiling bookshelves. On a dark-wood table rest a steaming china teacup, an open hardcover book with a brass bookmark, and a metal lamp. Neat stacks of paperback editions, a small coaster beside a silver spoon, and a folded linen cloth near the shelf add quiet detail. A wide window overlooking snowy rooftops sits left, tall organized bookshelves line the right, and dark parquet shadows fill the back. Soft warm tungsten lamplight contrasts with cool winter twilight outside as thin tea steam curls gently upward, framed from a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits calmly on a bed draped in a slate-blue blanket, petting a plush cat on her lap while looking aside at the tall bookshelves. A dark-wood table holds a steaming china teacup, an open hardcover book, and a sleek metal lamp. Stacked paperbacks, a coaster with a silver spoon, and a folded linen cloth sit neatly nearby. A snow-lit window fills the left, organized bookshelves line the right, and dark parquet floors fade into the background. Warm tungsten lamplight meets cool winter twilight as steam drifts upward in a slightly elevated wide shot.",
     "nsfwTokens": [
       "blue dress",
       "silk slip",
@@ -70,6 +84,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears an unadorned ice-blue bias-cut liquid-silk slip gown with ultra-thin straps gliding smoothly over her bare shoulders and slender silhouette.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.28,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "side table with china teacup and reading lamp",
+        "bbox": [
+          0.46,
+          0.68,
+          0.84,
+          0.9
+        ]
+      },
+      {
+        "caption": "tall bookshelf lined with hardcover books",
+        "bbox": [
+          0.06,
+          0.72,
+          0.76,
+          0.98
+        ]
+      },
+      {
+        "caption": "snow-lit window framed by dark drapes",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.26
+        ]
+      }
+    ]
   }
 }

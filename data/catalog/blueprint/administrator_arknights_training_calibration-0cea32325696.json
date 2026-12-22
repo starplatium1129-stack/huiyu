@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_training_calibration",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 751,
   "createdAt": null,
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "administrator_arknights_training_calibration",
     "characterId": "administrator_arknights",
-    "title": "管理员 · 游戏暂停了，先看你",
-    "description": "家中沙发上，管理员穿香草白开衫与石墨百褶长裙，把手柄放到茶几上后转过身看你。她挪出身旁的位置，抱着靠垫轻轻歪头，像在等你坐下来继续刚才的话题；屏幕只保留模糊色块。",
+    "title": "管理员 · 游戏暂停的闲暇时刻",
+    "description": "晚间的客厅沙发上，她放下手柄靠坐于抱枕之间，微微侧身望向茶几上熄屏的遥控器与亮着暂停界面的远端屏幕。",
     "category": "相伴日常",
     "location": "家中客厅沙发",
-    "action": "放下游戏手柄，转身抱着靠垫看你",
-    "mood": "专注于你的轻松亲近",
-    "lighting": "客厅暖灯与柔和屏幕反光",
+    "action": "放下游戏手柄靠坐沙发，抱着靠垫侧目望向茶几与暗屏",
+    "mood": "松弛、居家、微暖",
+    "lighting": "电视冷白微光与客厅壁灯暖橙光影温和碰撞",
     "timeOfDay": "晚上",
-    "camera": "slightly high three-quarter side angle past coffee table controller, medium shot",
+    "camera": "斜侧低机位宽景，柔焦浅景深",
     "outfitId": "vanilla_home_cardigan",
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "living_room",
       "couch",
@@ -37,33 +37,79 @@
       "blurred_foreground"
     ],
     "promptTokens": [
-      "living room",
-      "sofa",
-      "cushion",
+      "leaning back",
+      "sitting on sofa",
+      "hugging cushion",
+      "looking sideways",
+      "off-camera gaze",
+      "photo background",
+      "modern living room",
+      "charcoal fabric sofa",
       "game controller",
-      "night",
-      "medium shot",
-      "sitting",
-      "hugging pillow",
-      "looking at viewer",
-      "head tilt",
-      "light smile",
-      "coffee table",
-      "warm lighting",
-      "screen light",
-      "from side",
-      "three-quarter view",
-      "slightly high angle",
+      "oak coffee table",
+      "barley tea glass",
+      "folded soft blanket",
+      "candy dish",
+      "cork coasters",
+      "instruction booklet",
+      "wooden shelving unit",
+      "game cases",
+      "warm floor lamp",
+      "cool screen glow",
+      "evening mood",
+      "relaxed posture",
+      "indoor comfort",
+      "knitted cushion",
+      "ambient lighting",
+      "slightly angled view",
+      "three-quarter shot",
+      "candid wide shot",
       "depth of field",
-      "blurred foreground"
+      "subtle reflections",
+      "realistic room"
     ],
-    "promptProse": "Framed from a cozy, slightly elevated three-quarter side angle past the game controller resting on the foreground coffee table, she hugs a cushion and turns with a tilted smile to offer the sofa seat beside her in warm lamplight and soft screen glow.",
+    "promptProse": "She leans back into the corner of a deep charcoal sofa hugging a knitted throw cushion while looking aside at a resting game controller. A sleek matte black controller and a half-empty glass of barley tea sit on the oak coffee table directly beside a soft blanket. A small dish of wrapped candies, two stray coasters, and a folded instruction booklet clutter the lower tabletop edge. A glowing floor lamp occupies the far left corner, and a wooden shelving unit stacked with game cases fills the right background. Soft orange wall light contrasts against faint cool blue reflections from the paused screen as dust drifts lazily in a slightly angled candid wide shot.",
     "negativeTokens": [
       "readable screen text"
     ],
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Framed from a cozy side-angled slightly high view past the coffee table controller, she hugs a cushion and shifts over to leave the seat beside her."
+    "animaCaption": "She sits angled into a charcoal sofa corner holding a knitted cushion, glancing sideways at a paused game controller. A matte black controller and a glass of barley tea rest on the oak coffee table near a folded soft blanket. A small candy dish, stray coasters, and a creased booklet sit casually near the table edge. A warm floor lamp anchors the left background while wooden shelves of game cases line the right side. Warm amber lamp glow mixes with cool screen light in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.89,
+      0.69
+    ],
+    "mossObjects": [
+      {
+        "caption": "matte black game controller and tea glass on oak coffee table",
+        "bbox": [
+          0.64,
+          0.04,
+          0.94,
+          0.31
+        ]
+      },
+      {
+        "caption": "warm glowing floor lamp resting in the left corner",
+        "bbox": [
+          0.06,
+          0.03,
+          0.62,
+          0.2
+        ]
+      },
+      {
+        "caption": "wooden shelving unit packed with media cases on the right",
+        "bbox": [
+          0.1,
+          0.72,
+          0.86,
+          0.97
+        ]
+      }
+    ]
   }
 }

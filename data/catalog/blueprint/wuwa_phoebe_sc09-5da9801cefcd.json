@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phoebe_sc09",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3309,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "跪坐天鹅绒祈祷垫上敞开圣袍前襟，含泪低喘",
+    "action": "端正跪坐在柔和的祈祷软垫上，双手轻合于摊开的烫金诗篇书页前，微微低头闭目聆听夜风与海浪",
     "adult": true,
-    "animaCaption": "Kneeling on a velvet prayer cushion in moonlight with her white ceremonial dress pulled completely open off her shoulders, she exposes her bare breasts while still wearing her wide-brimmed hat and white thigh-highs, blushing with teary eyes.",
-    "camera": "中景，平视",
+    "animaCaption": "She kneels peacefully on a velvet prayer pad before an oak rail, resting her hands on an open gilded hymnal while looking down at the pages. Tiered stone ledges hold rows of ivory candles, a brass censer, and a small ceramic water basin. Melted wax drips, a wooden rosary, and a folded linen cloth near her knees ground the altar space. Stained-glass windows glow on the left, wooden pews line the right, and vaulted stone arches fill the background. Pale moonlight meets warm candle flicker as faint incense drifts upward in a slightly elevated wide shot.",
+    "camera": "微俯拍斜侧面广角构图，突出彩窗光束与长椅纵深",
     "category": "深层欢愉",
     "characterId": "phoebe_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "月光静谧的祈祷室内，菲比仍戴着白金宽檐礼帽与白丝过膝袜，礼袍前襟完全敞开滑落双肩，雪白双峰毫无保留地暴露在月光下，双眸含泪。",
+    "description": "深夜的隐海修会祈祷室幽静庄严，彩绘高窗透入冷色月光，长条木几上整齐排列着数十支温暖摇曳的白色蜡烛。",
     "id": "wuwa_phoebe_sc09",
-    "lighting": "花窗清冷月光与祭坛暖烛双色交映",
+    "lighting": "彩窗冷月光与整齐排布的暖金烛光在石砌墙面交融出神圣光晕",
     "location": "隐海修会月光祈祷室",
     "mature": true,
-    "mood": "禁忌纯情",
+    "mood": "虔诚、纯净、安详而带有微微哀思",
     "negativeTokens": [
       "censored",
       "mosaic"
@@ -34,29 +34,37 @@
       "spread legs"
     ],
     "outfitId": "unbuttoned_vestment_bare_r18",
-    "promptProse": "Kneeling on a velvet cushion inside the moonlit sanctuary, Phoebe lets her white-and-gold vestments fall open off her shoulders, baring her breasts while keeping her wide-brimmed hat and white thigh-high stockings on.",
+    "promptProse": "She kneels serenely on a cushioned velvet prayer pad before a low carved oak rail, resting her hands lightly atop an open gilded hymnal while looking down at the quiet illuminated pages. On the tiered stone altar ledge stand rows of ivory votive candles, a polished brass censer emitting faint wispy smoke, and a shallow ceramic basin filled with clear water. Melted pools of wax, a smooth wooden rosary coiled beside the book edge, and a neatly folded linen cloth placed near her knees lend quiet reverence. To the left rise tall arched stained-glass windows filtering pale sea moonlight, to the right stand aligned rows of dark timber pews leading into shadow, and vaulted stone ribs curve overhead in the background. Cool moonlight beams blend delicately with warm golden candle flames as thin incense smoke rises lazily, framed from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "long hair",
-      "wide-brimmed hat",
-      "open clothes",
-      "white dress",
-      "white thighhighs",
-      "nude",
-      "bare breasts",
-      "nipples",
-      "kneeling",
+      "kneeling on prayer pad",
+      "looking down",
+      "off-camera gaze",
       "velvet cushion",
-      "heavy blush",
-      "teary eyes",
-      "parted lips",
-      "looking at viewer",
-      "sanctuary",
-      "stained glass",
-      "moonlight",
-      "candles",
-      "medium shot"
+      "oak prayer rail",
+      "open gilded hymnal",
+      "ivory votive candles",
+      "brass censer",
+      "ceramic water basin",
+      "melted wax",
+      "wooden rosary",
+      "folded linen cloth",
+      "stained-glass windows",
+      "wooden pews",
+      "vaulted stone ceiling",
+      "stone ribs",
+      "incense smoke",
+      "pale moonlight",
+      "warm candlelight",
+      "colored glass light",
+      "flickering flames",
+      "monastic chapel",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "serene reverence",
+      "sacred atmosphere"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -74,6 +82,41 @@
       "medium shot"
     ],
     "timeOfDay": "深夜",
-    "title": "菲比 · 深夜祈祷室褪开白金圣咏礼袍羞赧坦露"
+    "title": "菲比 · 隐海修会祈祷室的烛光静祷",
+    "mossCharacterBox": [
+      0.14,
+      0.29,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "tiered stone ledge with glowing ivory candles",
+        "bbox": [
+          0.38,
+          0.06,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "open gilded hymnal and wooden rosary",
+        "bbox": [
+          0.56,
+          0.42,
+          0.78,
+          0.64
+        ]
+      },
+      {
+        "caption": "tall arched stained-glass chapel window",
+        "bbox": [
+          0.06,
+          0.02,
+          0.48,
+          0.26
+        ]
+      }
+    ]
   }
 }

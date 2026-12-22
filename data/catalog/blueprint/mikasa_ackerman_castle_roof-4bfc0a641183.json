@@ -1,41 +1,55 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_castle_roof",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 983,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "屋顶上望向远方",
-    "camera": "three quarter view, cowboy shot",
+    "action": "单膝沉稳蹲坐在城堡灰瓦屋脊边缘，一手按住斑驳石面保持平衡，目光冷冽地投向远方落日城廓",
+    "camera": "略低机位广角斜拍，屋顶陡坡与下方绵延城郭形成强烈空间张力",
     "category": "战斗前线",
     "characterId": "mikasa_ackerman",
     "coverageTags": [],
-    "description": "王都城堡的屋顶上，三笠迎着夕阳而立，绿色披风与红围巾同时被风托起，她微微抬头望向墙外的方向——「总有一天，我们要走出这些墙。」",
+    "description": "黄昏时的王都城堡屋顶风云渐染暗金，她单膝蹲坐在陡峭灰瓦屋脊边，一手稳扶冰冷石垛，目光沉静锐利地投向远方苍茫地平线。",
     "id": "mikasa_ackerman_castle_roof",
-    "lighting": "金色斜阳",
-    "location": "王都城堡屋顶",
-    "mood": "怀念而坚定",
+    "lighting": "炽烈残阳斜照灰瓦与石雕尖顶，在云层下勾勒出冷峻的暗金轮廓光",
+    "location": "黄昏王都城堡灰瓦屋顶高处",
+    "mood": "苍凉、坚毅、充满战斗前夜的寂静张力",
     "negativeTokens": [],
     "outfitId": "survey_corps_uniform",
-    "promptProse": "High atop the steeply pitched slate roof of a royal capital castle at dusk, Mikasa stands steady in her Survey Corps uniform, green cloak, and ODM harness. Turning her face slightly upward toward the horizon beyond the distant walls, she lets the brisk evening wind billow her cape and lift the trailing ends of her red scarf. Low golden sunset light rims her profile and straps against drifting amber clouds.",
+    "promptProse": "She kneels steadily along the sloped slate ridge of the castle roof at dusk, anchoring one palm against the rough stone coping while looking away across the vast sunset skyline. Weathered terracotta chimney caps and iron lightning rods jut past the pitched tiles beside a coiled length of dark utility cable. Loose mortar chips, wind-blown dry leaves, and faint soot smudges streak the ledge near her feet. To the left, tall gothic spires pierce dark rolling clouds edged in crimson fire; to the right, dense tiled city blocks fade into purple mist beneath the glowing horizon. Fierce amber rim light slices across her silhouette against deep indigo shadows as evening wind sweeps ash particles sideways in a low-angle candid wide shot with dramatic depth of field.",
     "promptTokens": [
-      "standing",
-      "rooftop",
-      "castle",
-      "roof tiles",
+      "kneeling on roof",
       "looking away",
-      "wind",
-      "clouds",
-      "sunset",
-      "orange sky",
-      "backlighting",
-      "rim light",
-      "outdoors",
-      "three quarter view",
-      "cowboy shot"
+      "castle rooftop",
+      "slate roof tiles",
+      "stone coping",
+      "chimney caps",
+      "iron lightning rod",
+      "coiled cable",
+      "mortar chips",
+      "dry leaves",
+      "soot smudges",
+      "gothic spires",
+      "crimson clouds",
+      "city skyline",
+      "purple mist",
+      "amber rim light",
+      "deep indigo shadows",
+      "drifting ash",
+      "high wind",
+      "dramatic dusk",
+      "battlefront mood",
+      "steep slope",
+      "weathered stone",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "dramatic depth of field",
+      "cinematic contrast"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "rooftop",
       "scarf",
@@ -46,8 +60,43 @@
       "wind"
     ],
     "timeOfDay": "黄昏",
-    "title": "三笠 · 自由之翼下",
-    "animaCaption": "Standing atop the steep castle roof tiles in her Survey Corps uniform and green cloak, Mikasa gazes toward the distant horizon as evening wind lifts her cape and red scarf. Low golden sunset light rims her profile against the amber sky.",
-    "compositionIntent": "single"
+    "title": "三笠 · 自由之翼下的黄昏守望",
+    "animaCaption": "She kneels on the sloped castle roof ridge, anchoring one hand on the stone coping while looking away across the skyline. Chimney caps and iron rods rise beside a coiled utility cable. Mortar chips, dry leaves, and soot mark the ledge near her feet. Tall spires pierce crimson-edged clouds on the left, while tiled city blocks fade into purple mist on the right. Amber rim light cuts deep indigo shadows as wind sweeps drifting ash in a low-angle candid wide shot with depth of field.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered chimney cap and iron lightning rod",
+        "bbox": [
+          0.18,
+          0.06,
+          0.62,
+          0.24
+        ]
+      },
+      {
+        "caption": "coiled dark utility cable on sloped slate tiles",
+        "bbox": [
+          0.68,
+          0.68,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "distant gothic spires piercing crimson dusk clouds",
+        "bbox": [
+          0.06,
+          0.64,
+          0.42,
+          0.94
+        ]
+      }
+    ]
   }
 }

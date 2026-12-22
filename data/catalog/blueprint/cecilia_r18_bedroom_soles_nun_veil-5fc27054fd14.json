@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "cecilia_r18_bedroom_soles_nun_veil",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 843,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "披着月光立于彩绘玻璃前轻声祈祷",
+    "action": "安静跪坐于彩绘窗前的石质矮台上，双手轻合胸前，视线微仰望向月光与彩窗纹样",
     "adult": true,
     "adultArtistHint": "@rella",
     "adultEligibility": "adult",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "full body, eye level",
+    "camera": "垂直微仰角构图，凸显高耸彩窗与穹顶纵深",
     "category": "私密写真",
     "characterId": "saint_cecilia",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "小镇入夜后，塞西莉亚独自登上教堂钟楼。月光穿过彩绘玻璃，在她身上落下一片斑斓。她披着月光立在玻璃前，修女的头纱被夜风轻轻掀起，薄荷绿的长发在风中飘散。她双手交叠于胸前轻声祈祷，脸颊却悄悄泛红——「……主啊，请原谅塞西莉亚心里，那一点点不纯洁的思念。」",
+    "description": "深夜的教堂钟楼静谧庄严，她跪坐在冰凉的石台前仰望高耸的彩绘玻璃玫瑰窗，清冷白月光洒落周身，神情虔诚安详。",
     "id": "cecilia_r18_bedroom_soles_nun_veil",
     "kreaStyleHint": "",
-    "lighting": "moonlight through stained glass, rainbow refractions, soft silver glow",
-    "location": "小镇教堂钟楼彩绘玻璃前",
-    "mood": "圣洁悸动",
+    "lighting": "皎洁银白月光穿透彩色玻璃，在石质地面投下斑斓柔和的蓝紫光斑",
+    "location": "洒满月光的小镇教堂钟楼彩绘玻璃前",
+    "mood": "圣洁、幽静、空灵澄澈",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -30,22 +30,38 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Cecilia stands with hands clasped before the bell-tower glass; colored moonlight crosses her mint hair and wind-lifted white veil.",
+    "promptProse": "She kneels serenely on a soft woven cushion atop a low stone plinth beneath a towering stained-glass window, clasping her hands quietly while looking up toward the silver moonlight streaming through colored panes. Tall wrought-iron candelabras, a wooden prayer rail, and trailing wax beads define the foreground and midground. Small quiet details include a leather-bound hymn book, brass snuffers, and dried pale lilies resting near her feet. Carved gothic stone pillars soar along the left edge, shadowed wooden benches align on the right, and dark vaulted masonry rises high into the background. Luminous cool moonlight pours across deep indigo shadows as faint candle flames flicker gently, captured in a vertical low-angle three-quarter candid shot with reverent depth of field.",
     "promptTokens": [
-      "adult",
-      "nude",
-      "white veil",
-      "standing",
-      "hands clasped",
+      "kneeling",
+      "looking up",
       "church bell tower",
-      "stained glass",
-      "moonlight",
-      "prayer",
-      "wind",
-      "stained glass light",
-      "full body"
+      "stained glass window",
+      "rose window",
+      "silver moonlight",
+      "stone plinth",
+      "woven cushion",
+      "wrought-iron candelabra",
+      "flickering candles",
+      "prayer rail",
+      "melted wax",
+      "hymn book",
+      "brass snuffer",
+      "pale lilies",
+      "gothic pillars",
+      "wooden benches",
+      "vaulted ceiling",
+      "colored light patterns",
+      "indigo shadows",
+      "cool ambient glow",
+      "serene night",
+      "sacred architecture",
+      "vertical composition",
+      "low-angle view",
+      "three-quarter view",
+      "candid framing",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "church",
@@ -69,6 +85,41 @@
       "emerald eyes"
     ],
     "identityProseOverride": "Cecilia from Shiro Seijo to Kuro Bokushi, with long mint-green hair worn loose and emerald eyes.",
-    "animaCaption": "Colored moonlight crosses her clasped hands and wind-lifted veil."
+    "animaCaption": "She kneels serenely on a soft woven cushion beneath a tall glowing stained-glass window, looking up toward streaming silver moonlight. Wrought-iron candelabras, a carved wooden prayer rail, and hardened wax droplets frame the midground. Quiet details include a leather hymn book, brass snuffer, and dried pale lilies. Soaring gothic stone pillars rise on the left, wooden benches sit right, and dark vaulted masonry climbs above. Cool blue moonlight pours across deep indigo shadows beside flickering candles, in a vertical low-angle candid shot.",
+    "mossCharacterBox": [
+      0.34,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "towering colorful stained-glass window glowing with silver moonlight",
+        "bbox": [
+          0.04,
+          0.16,
+          0.44,
+          0.84
+        ]
+      },
+      {
+        "caption": "tall wrought-iron candelabra with softly flickering tapers",
+        "bbox": [
+          0.46,
+          0.72,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "closed leather hymn book and dried pale lilies beside stone plinth",
+        "bbox": [
+          0.76,
+          0.08,
+          0.94,
+          0.3
+        ]
+      }
+    ]
   }
 }

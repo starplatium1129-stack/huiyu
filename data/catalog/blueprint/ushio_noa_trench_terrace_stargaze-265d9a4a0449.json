@@ -1,50 +1,95 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_trench_terrace_stargaze",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2653,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "ushio_noa_trench_terrace_stargaze",
     "characterId": "ushio_noa",
     "outfitId": "weekend_intellectual_trench",
-    "title": "生盐诺亚 · 周末露台的星空风衣",
+    "title": "生盐诺亚 · 周末露台的星空笔记本",
     "category": "私享时刻",
-    "description": "初秋微凉的周末深夜露台，千禧年的天际线闪烁着科技感的光斑。诺亚内穿贴身黑色高领针织，外披米色知性风衣，长风衣在夜风中微微展开。她单手挽住耳边随风掠动的白发，紫眸中倒映着星云与车流，向你展露出卸下公事备忘录后的清雅脱俗美感。",
-    "recommendedSize": "832x1216",
-    "location": "modern high-rise terrace overlooking illuminated city skyline",
-    "action": "她单手挽住耳边随风掠动的白发，紫眸中倒映着星云与车流",
+    "description": "秋夜高空露台的透明玻璃护栏边，她斜倚护栏低头翻看随身记事本，脚下城市灯火璀璨如星河。",
+    "recommendedSize": "1536x960",
+    "location": "俯瞰璀璨现代都市天际线的秋夜高空观景露台",
+    "action": "斜倚高空露台玻璃护栏，低头翻看手中记事本并用指尖轻轻拨开被夜风吹乱的发丝",
     "timeOfDay": "night",
-    "lighting": "cool futuristic cyan city lighting mixed with warm terrace spotlights",
-    "camera": "cowboy_shot",
-    "mood": "宁静祥和",
-    "promptProse": "Standing on a high-rise terrace in the autumn night breeze, Ushio Noa wears a stylish open trench coat over a fitted knit. City lights gleam below as she tucks a strand of white hair behind her ear with a poised, affectionate smile.",
+    "lighting": "室内暖白灯带余光与都市霓虹冷蓝夜色交融，玻璃护栏折射出流动光点",
+    "camera": "略高机位四分之三广角抓拍，拉出玻璃护栏反光与辽阔都市夜景",
+    "mood": "知性静谧、秋夜微凉",
+    "promptProse": "She leans against the glass balustrade of a modern high-rise terrace in the night breeze, looking down softly as she flips a page in a compact leather-bound notebook while tucking windblown hair behind one ear. A small round metal café table beside the railing holds a capped insulated travel tumbler and a slim metallic fountain pen resting on a spare bookmark. A few crisp windblown ginkgo leaves scatter across the dark composite decking, a folded canvas tote bag leans against the chair base near her feet, and faint condensation rings the glass edge. Subtle recessed deck lights and dark aluminum balcony framing anchor the left side, while the panoramic skyline of glowing skyscrapers and highway ribbons stretches endlessly on the right. Cool nocturnal city blues contrast with soft amber terrace glow as autumn wind tugs pages in an elevated three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
+      "high-rise terrace",
+      "glass balustrade",
+      "leaning against railing",
+      "looking down",
       "halo",
-      "trench coat",
-      "open coat",
-      "sweater",
-      "collarbone",
-      "balcony",
-      "railing",
-      "city lights",
-      "night",
-      "wind",
-      "coffee cup",
-      "gentle smile",
-      "looking at viewer",
-      "cowboy shot"
+      "leather notebook",
+      "flipping pages",
+      "fountain pen",
+      "insulated tumbler",
+      "metal cafe table",
+      "ginkgo leaves",
+      "canvas tote bag",
+      "composite decking",
+      "recessed deck lights",
+      "city skyline",
+      "glowing skyscrapers",
+      "highway light trails",
+      "autumn night breeze",
+      "cool urban blue",
+      "warm terrace glow",
+      "modern architecture",
+      "contemplative mood",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "night bokeh",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Noa on a nocturnal terrace in an open trench coat, smiling gracefully under city lights.",
+    "animaCaption": "She leans against the glass railing of a modern high-rise terrace at night, looking down softly while flipping through a compact leather notebook. A round metal table nearby holds an insulated tumbler and a slim fountain pen. Stray autumn ginkgo leaves, a leaning canvas tote near her feet, and fine night condensation along the glass edge ground the realistic rooftop. Warm recessed terrace lights frame the left side, while glittering skyscrapers and city traffic glow across the right horizon. Cool urban blues meet subtle warm deck glow as pages flutter lightly in an elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.14,
+      0.33,
+      0.87,
+      0.61
+    ],
+    "mossObjects": [
+      {
+        "caption": "small round metal terrace table with insulated tumbler and fountain pen",
+        "bbox": [
+          0.56,
+          0.66,
+          0.84,
+          0.86
+        ]
+      },
+      {
+        "caption": "folded canvas tote bag resting on composite deck boards beside railing",
+        "bbox": [
+          0.68,
+          0.14,
+          0.9,
+          0.3
+        ]
+      },
+      {
+        "caption": "glass terrace balustrade reflecting glittering high-rise city skyline lights",
+        "bbox": [
+          0.28,
+          0.62,
+          0.72,
+          0.98
+        ]
+      }
+    ]
   }
 }

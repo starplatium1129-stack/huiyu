@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "waguri_tutoring_desk_notebook_smile",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1504,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "waguri_tutoring_desk_notebook_smile",
     "title": "和栗薰子 · 图书馆里认真核对的一行",
     "category": "校园日常",
     "characterId": "waguri_kaoruko",
     "outfitId": "official_chidori_uniform",
-    "description": "放学后的社区图书馆，桔梗学园的薰子穿校园制服坐在木桌前，用铅笔沿着笔记中的一行慢慢核对。她发现漏掉的小符号后写在便签上，再抬起蓝色眼睛温柔一笑；桌上只有她的一本笔记和整齐的文具。",
+    "description": "午后的社区图书馆学习桌温暖安静，台灯在摊开的笔记上投下柔和光圈。她微俯身坐在木椅上，认真握着铅笔把漏掉的符号一笔一画记在便签纸上。",
     "location": "社区图书馆学习桌",
-    "action": "用铅笔核对笔记，把漏掉的符号记在便签上再抬眼。",
+    "action": "坐在台灯亮起的图书馆学习桌前，低头用铅笔把漏掉的符号认真记在便签上",
     "timeOfDay": "afternoon",
-    "lighting": "warm library desk light",
-    "camera": "medium shot",
-    "mood": "跨越校际的秘密恋爱、纯情美好",
+    "lighting": "warm golden desk lamp glow blending with bright diffused library window daylight",
+    "camera": "slightly elevated three-quarter candid wide shot, cozy shallow depth of field",
+    "mood": "earnest, gentle, studious calm",
     "sceneTags": [
       "library",
       "sitting_at_table",
@@ -30,27 +30,38 @@
       "desk_light",
       "medium_shot"
     ],
-    "promptProse": "Her pencil pauses over the corrected sticky note as she looks up at the viewer across the lamplit table, the open notebook steady beneath her free hand.",
+    "promptProse": "She sits leaned slightly forward at a long oak library study table, focusing her eyes downward with a soft smile as her wooden pencil carefully jots a missing symbol onto a pastel sticky note. Spread directly in front of her lie an open spiral math notebook, a heavy hardcover textbook, and a clear plastic ruler. Realistic study clutter clusters nearby, including a canvas zipper pencil case, pink eraser crumbs dusted along the margin, and a chilled plastic bottle of green tea. To the left rises a classic green-shaded desk lamp beside tall timber bookshelves packed with colorful spines, while the right opens toward sun-dappled window blinds and quiet distant reading desks. Warm localized lamp light blends seamlessly into crisp afternoon daylight across fluttering page edges from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "sitting",
-      "library",
-      "wooden desk",
-      "open notebook",
-      "sticky note",
-      "holding pencil",
-      "writing",
-      "looking up",
-      "looking at viewer",
-      "gentle smile",
-      "indoors",
-      "afternoon",
+      "photo background",
+      "sitting at library desk",
+      "leaning forward",
+      "looking down",
+      "writing with pencil",
+      "focused gentle smile",
+      "oak study table",
+      "open spiral notebook",
+      "pastel sticky note",
+      "wooden pencil",
+      "hardcover textbook",
+      "clear plastic ruler",
+      "zipper pencil case",
+      "eraser shavings",
+      "green tea bottle",
       "desk lamp",
-      "warm lighting",
-      "medium shot",
-      "high angle"
+      "wooden bookshelves",
+      "colorful book spines",
+      "window blinds",
+      "distant reading desks",
+      "warm desk lamp glow",
+      "diffused afternoon daylight",
+      "quiet library mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -58,6 +69,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Seated at a wooden library desk, she steadies her open notebook with one hand while pausing her pencil beside a corrected sticky note. Warm desk lamplight softens her gentle smile as she looks up."
+    "animaCaption": "She sits leaning forward at an oak library desk, looking downward intently as she writes a tiny symbol onto a pastel sticky note with a wooden pencil. An open spiral notebook, a thick textbook, and a transparent ruler fill the space before her. Nearby sit a zipper pencil pouch, stray eraser shavings, and a chilled green-tea bottle. A warm brass desk lamp and crowded wooden bookshelves anchor the left, while sunlit window blinds and empty reading tables recede to the right. Cozy amber lamp glow meets soft afternoon daylight in a slightly elevated three-quarter wide view.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "an open spiral notebook covered in neat handwriting with pastel sticky notes",
+        "bbox": [
+          0.58,
+          0.38,
+          0.78,
+          0.62
+        ]
+      },
+      {
+        "caption": "a warm green-shaded desk lamp resting beside crowded wooden bookshelves",
+        "bbox": [
+          0.12,
+          0.04,
+          0.7,
+          0.26
+        ]
+      },
+      {
+        "caption": "a clear plastic green tea bottle beside a canvas pencil pouch and ruler",
+        "bbox": [
+          0.58,
+          0.68,
+          0.8,
+          0.86
+        ]
+      }
+    ]
   }
 }

@@ -1,45 +1,96 @@
 {
   "kind": "blueprint",
   "id": "beta_shadow_signing_hall_author_triumph",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2535,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "beta_shadow_signing_hall_author_triumph",
     "title": "贝塔 · 四越王都签售会的大作家风采",
     "category": "文豪倾心",
     "outfitId": "author_dress",
-    "description": "四越商会水晶吊灯照耀的奢华大礼堂内，签名桌上摞满精装畅销书。化名夏目老师的贝塔双手交叠托腮，向读者展露优雅从容的招牌微笑。",
+    "description": "水晶吊灯璀璨的盛大签售大厅内，她坐在堆满精装小说的长桌后，双手交叠托腮低头审视新书扉页，流露从容自信的才华气息。",
     "location": "grand crystal chandelier banquet hall lined with book displays and red velvet stanchions",
-    "action": "双手交叠托腮，向读者展露优雅从容的招牌微笑",
+    "action": "坐在堆满签名小说的长桌后双手交叠托腮，低头审视新书扉页",
     "timeOfDay": "下午",
-    "lighting": "水晶吊灯暖金光与午后漫射光",
-    "camera": "wide medium shot",
-    "mood": "知性优雅",
-    "promptProse": "Beta as author Natsume sits behind a desk loaded with signed novels under a crystal chandelier, smiling gracefully with hands clasped under her chin.",
+    "lighting": "warm golden chandelier brilliance, polished marble reflections, deep crimson hall shadows",
+    "camera": "slightly elevated three-quarter view across signing table, candid wide shot, depth of field",
+    "mood": "triumphant, refined, warm literary grandeur",
+    "promptProse": "She sits composed behind a long mahogany signing table, resting her chin over clasped hands as she looks downward intently at the open title page of a leather-bound novel. Neat towers of gilt-edged hardcover books, an engraved brass nameplate, and a crystal inkwell crowd the crimson cloth surface before her. Realistic event clutter adds a brass fountain pen, folded blotting sheets, and a delicate porcelain teacup balanced on a gilded saucer. Velvet rope stanchions guide empty queue lanes on the left while soaring arched bookshelves and glowing crystal chandeliers stretch across the right banquet hall. Lavish warm chandelier light reflects off glossy wood and gold leaf against deep burgundy shadows as faint dust glints above, shot from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "banquet hall",
-      "chandelier",
-      "signing desk",
-      "stack of books",
-      "hardcover book",
-      "feather pen",
-      "sitting",
-      "hands clasped",
-      "elegant smile",
-      "looking at viewer",
-      "indoor",
-      "warm lighting",
-      "wide shot"
+      "grand banquet hall",
+      "crystal chandeliers",
+      "book signing table",
+      "sitting behind desk",
+      "chin on clasped hands",
+      "looking down",
+      "composed smile",
+      "open leather-bound novel",
+      "mahogany table",
+      "crimson table cloth",
+      "gilt-edged hardcover books",
+      "brass nameplate",
+      "crystal inkwell",
+      "brass fountain pen",
+      "blotting paper",
+      "porcelain teacup",
+      "gilded saucer",
+      "red velvet stanchions",
+      "brass stanchion posts",
+      "arched bookshelves",
+      "polished marble floor",
+      "floating dust motes",
+      "warm golden light",
+      "deep burgundy shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "literary grandeur"
     ],
-    "animaCaption": "Chandelier light gleams on her novel stacks as she greets the room with a serene smile.",
+    "animaCaption": "She sits behind a long mahogany signing table, propping her chin on clasped hands while glancing down with pride at an open hardcover novel. Stacks of gilt-edged books, a brass nameplate, and a glass inkwell crowd the crimson table covering. A brass fountain pen, blotting paper, and a porcelain teacup on a saucer clutter the corner. Red velvet rope stanchions run down the left aisle while tall arched bookcases and crystal chandeliers fill the right hall. Rich golden chandelier glow sparkles against deep burgundy shadows as dust motes float softly, captured in a slightly elevated three-quarter wide shot.",
     "characterId": "beta_shadow",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall stacks of gilt-edged hardcover books on crimson table cloth",
+        "bbox": [
+          0.54,
+          0.04,
+          0.9,
+          0.3
+        ]
+      },
+      {
+        "caption": "red velvet stanchions along grand arched bookshelves",
+        "bbox": [
+          0.22,
+          0.7,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "crystal chandelier illuminating ornate gilded ceiling",
+        "bbox": [
+          0.02,
+          0.66,
+          0.24,
+          0.96
+        ]
+      }
+    ]
   }
 }

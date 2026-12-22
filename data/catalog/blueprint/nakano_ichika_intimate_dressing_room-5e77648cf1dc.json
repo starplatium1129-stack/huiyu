@@ -1,45 +1,96 @@
 {
   "kind": "blueprint",
   "id": "nakano_ichika_intimate_dressing_room",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1957,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "nakano_ichika_intimate_dressing_room",
-    "title": "中野一花 · 后台更衣室的闭门心跳",
+    "title": "中野一花 · 后台镜前的台本小憩",
     "outfitId": "asahi_high_school_uniform",
     "category": "私密温存",
-    "description": "更衣室内暖光柔和，一花背靠着紧闭的房门，食指轻抵唇间示意噤声。面对近在咫尺的少年，大姐姐也忍不住耳根泛红心跳加速。",
-    "recommendedSize": "832x1216",
-    "location": "dimly lit backstage dressing room",
-    "action": "面对近在咫尺的少年，大姐姐也忍不住耳根泛红心跳加速",
+    "description": "黄昏的后台更衣间拉上了厚重的丝绒帘幕，她侧身倚坐在化妆台旁，轻咬指尖低头研读手里翻开的剧本。",
+    "recommendedSize": "1536x960",
+    "location": "黄昏灯光微暗的后台私人试装间",
+    "action": "侧身倚坐在后台化妆台边低头轻咬指尖看台本",
     "timeOfDay": "dusk",
-    "lighting": "warm ambient lamp glow and mirror reflections",
-    "camera": "close-up",
-    "mood": "浪漫温存",
-    "promptProse": "Inside a private backstage fitting room behind drawn velvet curtains, Nakano Ichika leans back against the illuminated mirror. Her cheeks flush with a deep, shy blush as she touches her lower lip with her fingertip, staring closely into the viewer's eyes.",
+    "lighting": "镜前暖黄灯泡勾勒轮廓，与丝绒帘幕后的昏暗暮色交错",
+    "camera": "略高斜侧广角抓拍，前景带入台本与化妆刷具",
+    "mood": "松弛私密，略带俏皮的专注",
+    "promptProse": "She leans seated sideways on the padded edge of a compact vanity bench, looking down intently at an open rehearsal script resting in her lap while lightly biting her fingertip. A bundle of highlighters, a warm paper coffee cup with a plastic lid, and a compact powder case sit crowded on the narrow wooden counter beside the mirror. A few sticky note tabs, a dropped mechanical pencil, and a slightly curled script corner rest near her feet on the low worn carpet. Illuminated brass vanity bulbs frame the left wall, while heavy drawn burgundy velvet curtains block the fading dusk light on the right. Warm amber mirror glow contrasts with dusky plum shadows as fine dust drifts softly in the air in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "standing",
-      "leaning against door",
-      "finger to mouth",
-      "shushing",
-      "heavy blush",
-      "parted lips",
-      "looking at viewer",
-      "dressing room",
-      "mirror",
-      "dim lighting",
-      "warm lighting",
-      "lamplight",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning",
+      "vanity bench",
+      "looking down",
+      "biting finger",
+      "reading script",
+      "rehearsal script",
+      "backstage room",
+      "vanity mirror",
+      "warm lightbulbs",
+      "highlighters",
+      "paper coffee cup",
+      "compact powder",
+      "sticky notes",
+      "mechanical pencil",
+      "worn carpet",
+      "velvet curtains",
+      "burgundy drapes",
+      "dusk",
+      "dim interior",
+      "amber glow",
+      "plum shadows",
+      "private moment",
+      "photo background",
+      "slightly elevated angle",
       "three-quarter view",
-      "close-up"
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Pressed back against the closed backstage dressing room door, she lifts one fingertip to her parted lips in a hushed warning, cheeks flushed deep pink. Warm vanity lamplight softens the dim mirror behind her.",
+    "animaCaption": "Seated sideways on a padded vanity bench, she looks down at an open script while lightly biting her fingertip. Highlighters, a lidded paper coffee cup, and a compact powder case clutter the wooden counter. Sticky tabs and a dropped pencil sit near her feet on the worn carpet. Glowing brass vanity bulbs line the left side, while heavy burgundy velvet curtains hang on the right. Warm amber bulb light contrasts against plum dusk shadows in a candid three-quarter wide shot.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "characterId": "nakano_ichika"
+    "characterId": "nakano_ichika",
+    "mossCharacterBox": [
+      0.15,
+      0.32,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "lit vanity mirror with brass frame and bulbs",
+        "bbox": [
+          0.06,
+          0.03,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "heavy drawn burgundy velvet curtains",
+        "bbox": [
+          0.05,
+          0.72,
+          0.9,
+          0.98
+        ]
+      },
+      {
+        "caption": "paper coffee cup and highlighters on wooden counter",
+        "bbox": [
+          0.56,
+          0.08,
+          0.78,
+          0.3
+        ]
+      }
+    ]
   }
 }

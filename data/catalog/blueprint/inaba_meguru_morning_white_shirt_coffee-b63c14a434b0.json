@@ -1,42 +1,56 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_morning_white_shirt_coffee",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2640,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-22T03:52:17.365591300+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "inaba_meguru_morning_white_shirt_coffee",
     "characterId": "inaba_meguru",
     "outfitId": "morning_white_shirt",
-    "title": "因幡巡 · 晨光微熹的宽松白衬衫",
+    "title": "因幡巡 · 晨光微熹的咖啡时光",
     "category": "私密温存",
-    "description": "清晨温暖阳光漫过原木餐桌，巡只穿着一件宽松微长、质地柔软的落肩白衬衫，修长白皙的双腿轻快晃动。她双手握着冒着热气的咖啡马克杯，微翘的嘴角带着狡黠又甜美的浅笑，微风吹起薄薄的衣角，散发着居家的纯美诱惑。",
-    "recommendedSize": "832x1216",
-    "location": "sunny dining kitchen corner beside breakfast counter",
-    "action": "她双手握着冒着热气的咖啡马克杯，微翘的嘴角带着狡黠又甜美的浅笑，微风吹起薄薄的衣角",
+    "description": "阳光明媚的早餐吧台旁，她双手捧着热气腾腾的咖啡马克杯靠坐高脚凳，侧首微笑着望向窗外晴空。",
+    "recommendedSize": "1536x960",
+    "location": "阳光洒满的餐厨角落早餐吧台旁",
+    "action": "靠坐在早餐吧台前的木质高脚凳上，双手捧着冒热气的咖啡杯，侧眸望向窗外晨光微风",
     "timeOfDay": "morning",
-    "lighting": "bright cheerful sunbeams streaming through kitchen balcony glass",
-    "camera": "cowboy shot, eye level",
-    "mood": "温存与俏皮",
-    "promptProse": "In a sunlit timber-toned kitchen at breakfast time, Meguru perches lightly on a wooden stool cradling a steaming coffee mug with both hands and flashing a bright, teasing smile as morning rays cross the table.",
+    "lighting": "清爽金色晨曦穿透厨房窗玻璃，在木台面与陶瓷杯沿拉出明亮暖光与柔影",
+    "camera": "略高斜侧广角抓拍，利用前景餐具与窗边植物烘托日常呼吸感",
+    "mood": "明快、温暖、晨间惬意",
+    "promptProse": "She sits casually on a wooden barstool beside a sunlit breakfast counter, cradling a steaming ceramic coffee mug with both hands while gazing sideways out toward the bright morning yard. Warm oak countertops, a small glass jar of honey, and a neat plate holding toasted bread anchor the bright kitchen corner. A folded paper napkin, a silver teaspoon, and a small potted herb plant sit scattered casually near the edge of the sink. Open sunlit windows framed by breezy white curtains open on the left, white tiled cabinetry lines the right wall, and a sleek kettle steams softly on the rear stove. Crisp morning sunlight contrasts gently with cool slate cabinet shadows as delicate steam wisps curl from the mug, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "sitting",
-      "stool",
-      "holding cup",
-      "mug",
-      "coffee",
-      "steam",
-      "smile",
-      "looking at viewer",
-      "kitchen",
-      "wooden table",
-      "morning",
-      "sunbeam",
-      "cowboy shot"
+      "sitting on barstool",
+      "holding coffee mug",
+      "looking sideways",
+      "looking out window",
+      "steaming coffee mug",
+      "wooden barstool",
+      "oak countertop",
+      "breakfast counter",
+      "glass honey jar",
+      "plate of toast",
+      "folded napkin",
+      "silver teaspoon",
+      "potted herb",
+      "white breezy curtains",
+      "sunlit kitchen window",
+      "tiled cabinetry",
+      "electric kettle",
+      "sunny kitchen corner",
+      "morning sunlight",
+      "cool tile shadows",
+      "rising steam",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "warm daily mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Perched on a wooden kitchen stool in warm morning sunbeams holding a steaming coffee mug in both hands, she wears only an oversized white boyfriend shirt slipping off one bare shoulder above her swinging bare legs with a playful morning smile.",
+    "animaCaption": "She sits on a wooden barstool at a sunlit breakfast counter, holding a warm ceramic coffee mug while glancing away toward the morning window. Oak counters, a honey jar, and a plate of toast fill the inviting kitchen nook. A folded napkin, a small teaspoon, and a potted herb clutter the counter edge near her. Bright breezy windows open on the left, white cabinets line the right, and a steaming kettle rests on the rear stove. Golden morning rays contrast against cool tile shadows as steam rises gently, captured in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -51,6 +65,41 @@
       "collarbone",
       "bare legs"
     ],
-    "nsfwProse": "She wears a loose oversized white cotton shirt slipping casually off one shoulder to reveal her collarbone and bare thighs, its soft hem catching the morning breeze."
+    "nsfwProse": "She wears a loose oversized white cotton shirt slipping casually off one shoulder to reveal her collarbone and bare thighs, its soft hem catching the morning breeze.",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.87,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "sunny breakfast counter with toast plate and honey jar",
+        "bbox": [
+          0.48,
+          0.04,
+          0.86,
+          0.34
+        ]
+      },
+      {
+        "caption": "white tiled cabinetry and steaming kettle on rear stove",
+        "bbox": [
+          0.18,
+          0.72,
+          0.84,
+          0.96
+        ]
+      },
+      {
+        "caption": "breezy white curtain beside bright morning window",
+        "bbox": [
+          0.05,
+          0.02,
+          0.48,
+          0.22
+        ]
+      }
+    ]
   }
 }

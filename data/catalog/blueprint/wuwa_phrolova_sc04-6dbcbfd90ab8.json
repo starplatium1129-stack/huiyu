@@ -1,57 +1,67 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phrolova_sc04",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3504,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "坐于三角钢琴前手持红笔批注总谱，抬头回望",
+    "action": "坐于三角钢琴前手持红笔专注批注手写交响总谱",
     "adult": false,
-    "animaCaption": "Seated at a grand piano with open orchestral scores on the stand, she pauses with a pen in hand and looks toward the viewer in the warm afternoon window light.",
-    "camera": "中景，平视，三角钢琴琴盖与乐谱架入镜",
+    "animaCaption": "She sits on a tufted leather piano bench holding a red pencil, looking down intently as she annotates a handwritten symphony score. A sleek black grand piano reveals glossy ivory keys alongside a brass metronome and a wooden baton resting on the frame. Loose music sheets, a small eraser, and faint pencil shavings sit casually along the lacquered edge. Tall sunlit windows line the left wall, while empty music racks and a leaning cello fill the right background. Clear afternoon sunlight balances dark obsidian piano reflections in a slightly elevated three-quarter candid wide shot.",
+    "camera": "略高角度四分之三侧拍，乐谱架虚化前景",
     "category": "索拉里斯日常",
     "characterId": "phrolova_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "午后阳光透过高窗照在黑色三角钢琴上，弗洛洛身着维多利亚高领褶皱白衬衫与红织锦百褶裙，坐于琴凳上用红笔批注手写总谱。",
+    "description": "午后明亮的古典排练厅里，她坐在黑色三角钢琴前轻握红笔，低头专注地在手写交响总谱上圈划批注。",
     "id": "wuwa_phrolova_sc04",
-    "lighting": "斜射进琴房的温暖午后光束",
+    "lighting": "高窗斜射入清透午后天光，烤漆钢琴面板折射出柔和木纹与窗影",
     "location": "古典弦乐排练厅三角钢琴前",
     "mature": false,
-    "mood": "专注优雅",
+    "mood": "专注、优雅、静谧",
     "negativeTokens": [
       "synthesizer"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "chamber_rehearsal_blouse",
-    "promptProse": "At a polished black grand piano in a sunlit chamber rehearsal hall, Phrolova wears a pleated ivory Victorian blouse and crimson brocade skirt, annotating handwritten orchestral scores.",
+    "promptProse": "She sits upright on a tufted leather piano bench poised over the open lid, holding a slim red pencil while looking down intently to annotate a handwritten orchestral score. Ivory keys gleam gently beneath the raised wooden music rack beside a brass metronome and a resting wooden conductor baton. Loose sheet music pages, a small white eraser, and pencil shavings scatter lightly across the polished ebony rim near her forearm. Tall arched rehearsal windows brighten the left background wall, while wooden music racks and a cello resting in a corner fill the right side. Crisp golden afternoon daylight contrasts smoothly with glossy obsidian reflections as dust motes drift gently in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "long hair",
-      "eyepatch",
-      "red flower",
-      "white blouse",
-      "victorian",
-      "black ribbon",
-      "red skirt",
-      "pleated skirt",
-      "black stockings",
-      "sitting",
-      "piano bench",
-      "grand piano",
-      "sheet music",
-      "holding pen",
-      "looking at viewer",
-      "slight smile",
-      "rehearsal hall",
-      "afternoon",
-      "window light",
-      "medium shot"
+      "sitting on piano bench",
+      "annotating sheet music",
+      "looking down",
+      "off-camera gaze",
+      "photo background",
+      "classical rehearsal hall",
+      "black grand piano",
+      "ivory piano keys",
+      "handwritten symphony score",
+      "red pencil",
+      "brass metronome",
+      "conductor baton",
+      "loose music sheets",
+      "rubber eraser",
+      "pencil shavings",
+      "arched sunlit windows",
+      "wooden music racks",
+      "leaning cello",
+      "polished wood floor",
+      "afternoon daylight",
+      "obsidian reflections",
+      "floating dust motes",
+      "musical focus",
+      "elegant stillness",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "refined acoustics",
+      "realistic interior"
     ],
-    "recommendedSize": "1344x768",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",
@@ -65,6 +75,41 @@
       "medium shot"
     ],
     "timeOfDay": "下午",
-    "title": "弗洛洛 · 弦乐排练厅钢琴前批注交响乐谱"
+    "title": "弗洛洛 · 排练厅三角钢琴前的总谱批注",
+    "mossCharacterBox": [
+      0.14,
+      0.29,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched rehearsal hall window streaming afternoon light",
+        "bbox": [
+          0.05,
+          0.02,
+          0.66,
+          0.26
+        ]
+      },
+      {
+        "caption": "wooden music racks and leaning cello on right background",
+        "bbox": [
+          0.16,
+          0.7,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "brass metronome and conductor baton on ebony piano rim",
+        "bbox": [
+          0.64,
+          0.04,
+          0.93,
+          0.28
+        ]
+      }
+    ]
   }
 }

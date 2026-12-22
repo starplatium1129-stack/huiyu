@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_einzbern_castle",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 158,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:12:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "illyasviel_einzbern_castle",
-    "title": "伊莉雅丝菲尔 · 爱因兹贝伦城堡",
+    "title": "伊莉雅丝菲尔 · 爱因兹贝伦古堡窗前",
     "category": "现代魔术",
     "characterId": "illyasviel_von_einzbern",
-    "description": "常年被暴风雪封锁的深山古堡内，银发赤瞳的人造人少女伊莉雅伫立在巨大的落地彩色玻璃窗前。她双手背在身后回眸望向你，眼底带着天真与残酷交织的神秘色彩——「大哥哥，终于来到爱因兹贝伦的城堡了呢。在这里，没有人能够打扰我们属于圣杯的约会哦。」",
-    "location": "雪林中的古堡",
-    "action": "站在彩色落地窗前，双手背在身后，回眸望向来访者",
+    "description": "雪夜中的爱因兹贝伦古堡内，她端坐于高耸彩色落地窗旁的石砌窗台，托腮凝望窗外覆雪松林。",
+    "location": "俯瞰雪林的爱因兹贝伦城堡彩色玻璃窗前",
+    "action": "屈膝坐于石砌窗台，单手轻托下颌，凝望窗外夜雪松林",
     "timeOfDay": "夜晚",
-    "lighting": "冷月与烛光",
-    "camera": "atmospheric three-quarter medium shot before towering stained-glass castle window at night",
-    "mood": "孤寂神秘",
+    "lighting": "窗外冷冽月色透过彩绘玻璃洒下幽蓝光影，与室内壁炉暖火形成对比",
+    "camera": "微低三分之二广角抓拍，突出高耸彩窗纵深，横图构图",
+    "mood": "凛冽、孤寂、古典奇幻的静谧冬夜",
     "sceneTags": [
       "castle_interior",
       "stained_glass_window",
@@ -30,30 +30,80 @@
       "candlelight",
       "medium_shot"
     ],
-    "promptProse": "Framed in a mysterious three-quarter medium shot before a soaring stained-glass window overlooking snow-covered pines inside Einzbern Castle at night, Illya stands with her hands clasped behind her closed winter coat and turns back toward the viewer with an enigmatic, innocent smile. Cool moonlight through the stained glass blends with warm interior candlelight along her profile.",
+    "promptProse": "Sitting curled gently atop the wide carved stone sill of a towering stained-glass window inside Einzbern Castle, she rests her chin softly against one hand while looking out at the snow-heavy pine forest shimmering beneath the cold night moon. A heavy brass candlestick holding a flickering tallow taper and a leather-bound grimoire with a ribbon bookmark rest beside her on the stone ledge in the foreground. Frost crystals etched into the lower leaded panes, wax drips, and dried winter twigs lie near her feet along the rug border. Tall Gothic stone pillars fade into warm firelit hall shadows to the left, while swirling snow drifts across pale blue moonlit evergreens outside on the right. Icy sapphire moonlight pours through stained glass against warm amber candle glow as snow swirls softly outdoors, captured in a slightly low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "gothic castle interior",
-      "tall stained glass window",
-      "snowy forest outside",
-      "standing",
-      "hands behind back",
-      "looking back",
-      "looking at viewer",
-      "mysterious innocent smile",
-      "closed winter coat",
-      "night",
-      "cool moonlight",
-      "warm candlelight",
-      "colored glass reflections",
-      "medium shot",
+      "1girl",
+      "solo",
+      "sitting",
+      "window sill",
+      "looking out window",
+      "profile",
+      "stained glass window",
+      "gothic castle",
+      "snowy pine forest",
+      "moonlight",
+      "falling snow",
+      "brass candlestick",
+      "flickering candle",
+      "leather book",
+      "window frost",
+      "wax drips",
+      "gothic pillars",
+      "stone ledge",
+      "rug edge",
+      "dark hall",
+      "winter night",
+      "fantasy castle",
+      "sapphire moonlight",
+      "amber candlelight",
+      "warm cool contrast",
+      "swirling snow",
+      "slightly low angle",
       "three-quarter view",
+      "wide shot",
+      "candid",
       "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "winter_coat",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "In an atmospheric three-quarter medium shot before a tall stained-glass castle window, she stands with hands clasped behind her coat turning back with a mysterious smile between cool moonlight and warm candlelight."
+    "animaCaption": "She sits curled on the wide stone sill of a soaring stained-glass window, chin resting on one hand while looking out at snowy pines. A brass candlestick and a leather-bound book sit beside her on the ledge. Window frost, melted wax drips, and a rug edge lie near her feet. Gothic stone pillars sink into warm shadows to the left, while moonlit falling snow blankets evergreens on the right. Cool blue moonlight meets warm amber candlelight as snow drifts past in a slightly low wide candid shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass candlestick with flickering candle and leather book",
+        "bbox": [
+          0.6,
+          0.1,
+          0.84,
+          0.28
+        ]
+      },
+      {
+        "caption": "tall Gothic stone pillar framing the castle hall",
+        "bbox": [
+          0.04,
+          0.02,
+          0.72,
+          0.22
+        ]
+      },
+      {
+        "caption": "soaring stained-glass window overlooking snowy pines",
+        "bbox": [
+          0.04,
+          0.64,
+          0.76,
+          0.98
+        ]
+      }
+    ]
   }
 }

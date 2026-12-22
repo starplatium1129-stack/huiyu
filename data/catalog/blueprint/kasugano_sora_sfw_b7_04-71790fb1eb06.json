@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "kasugano_sora_sfw_b7_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1616,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "kasugano_sora_sfw_b7_04",
-    "title": "春日野穹 · 乡间白屋的雪色花嫁",
+    "title": "春日野穹 · 乡间白屋檐廊的春日花束",
     "category": "圣洁花嫁",
     "characterId": "kasugano_sora",
     "outfitId": "sfw_bridal",
-    "description": "穹穿着简洁的雪白婚纱坐在旧宅廊下，白发双马尾垂过肩头；她没有看花束，而是把一只小兔玩偶放在裙边，抬眼时安静的灰瞳里有只对熟悉之人开放的依恋。",
+    "description": "春日午后的乡间旧宅木质檐廊宁静温暖，她坐在晒暖的木板上把兔子玩偶轻放在捧花旁，安静望向飘落院中的花瓣。",
     "location": "veranda of the Kasugano country house",
-    "action": "旧宅廊下把兔子玩偶放在捧花旁，白发双马尾垂肩，安静依恋地抬眼",
+    "action": "坐在旧宅木质檐廊上，将兔子玩偶轻放在捧花旁，安静望向飘落花瓣",
     "timeOfDay": "春日午后",
-    "lighting": "gentle spring light through falling petals",
-    "camera": "medium full shot, vertical framing",
-    "mood": "熟悉日常里难得的花嫁温柔",
+    "lighting": "清透温柔春日午后日光穿过树冠洒在旧木檐廊，庭院草木呈现明亮嫩绿与淡影",
+    "camera": "slightly elevated side three-quarter view, candid wide shot, shallow depth of field",
+    "mood": "恬静、纯澈、乡间旧宅春日里的绵长温柔",
     "sceneTags": [
       "wedding_dress",
       "bridal_veil",
@@ -30,25 +30,39 @@
       "petals",
       "afternoon_light"
     ],
-    "promptProse": "Sora rests her hand on the rabbit plush beside her bouquet and looks toward the familiar viewer from the old-house veranda. Spring light filters through drifting petals onto her dress folds.",
+    "promptProse": "She sits quietly along the sun-warmed edge of a weathered wooden veranda at a country house, resting a worn plush bunny beside a white bouquet while gazing sideways at drifting spring petals. Pale wooden porch slats gleam beside an open dark-framed sliding door and a ceramic mug on a woven coaster. Stray fallen petals, dry grass blades, and worn wood knots texture the porch border near her feet. On the left, translucent white curtains sway inside the dim cool tatami interior; on the right, a low stone path winds between lush green shrubs and blooming branches; in the background, pale clouds drift above sunlit cedar treetops. Soft clear afternoon sunlight warms aged timber against cool room depth as spring breeze lifts loose petals, framed from a slightly elevated side three-quarter wide shot.",
     "promptTokens": [
-      "cowboy shot",
-      "eye level",
-      "three-quarter view",
-      "sitting",
-      "hand on plushie",
-      "rabbit plush",
-      "wedding bouquet",
-      "looking at viewer",
-      "gentle expression",
-      "wooden veranda",
-      "falling petals",
-      "spring",
-      "soft sunlight",
-      "afternoon"
+      "sitting on wooden veranda",
+      "looking sideways at petals",
+      "placing plush bunny",
+      "white flower bouquet",
+      "country house veranda",
+      "weathered wooden slats",
+      "open sliding door",
+      "ceramic mug",
+      "woven drink coaster",
+      "swaying white curtains",
+      "fallen white petals",
+      "aged wood knots",
+      "near her feet",
+      "garden stone pathway",
+      "lush green shrubs",
+      "blooming tree branches",
+      "sunlit cedar treetops",
+      "pale spring clouds",
+      "clear afternoon sunlight",
+      "cool interior shadows",
+      "gentle spring breeze",
+      "nostalgic rural calm",
+      "slightly elevated angle",
+      "side three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "soft peaceful afternoon"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -58,6 +72,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "Seated on the old veranda in her white wedding gown, she rests a hand on her rabbit plush beside the bouquet and meets the viewer's gaze softly. Gentle afternoon light filters through drifting spring petals."
+    "animaCaption": "She sits quietly on a weathered wooden veranda at a quiet country house, placing a soft plush bunny beside a white flower bouquet while looking sideways at drifting petals. Sun-warmed wood planks sit beside an open sliding door and a ceramic mug on a small coaster. Stray fallen petals and aged knots scatter neatly along the wooden edge near her feet. Swaying white curtains peek from the dim room left, stone garden steps and green shrubs sit right, and sunny cedar treetops fill the back. Gentle afternoon sunlight meets cool interior shade as spring breeze blows in an elevated side wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a soft plush bunny beside a white flower bouquet",
+        "bbox": [
+          0.6,
+          0.56,
+          0.84,
+          0.78
+        ]
+      },
+      {
+        "caption": "open sliding doors showing cool dim room interior",
+        "bbox": [
+          0.1,
+          0.04,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "green garden shrubs flanking a weathered stone path",
+        "bbox": [
+          0.4,
+          0.76,
+          0.84,
+          0.96
+        ]
+      }
+    ]
   }
 }

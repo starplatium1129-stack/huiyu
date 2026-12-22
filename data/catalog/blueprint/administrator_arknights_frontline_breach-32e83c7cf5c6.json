@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_frontline_breach",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 752,
   "createdAt": null,
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "administrator_arknights_frontline_breach",
     "characterId": "administrator_arknights",
-    "title": "管理员 · 到家时顺手接过你的袋子",
-    "description": "傍晚回家，管理员穿原作机能服站在打开的家门内，伸出空着的一只手帮你接购物袋。另一只手扶着门沿，她稍稍侧身让你进来；玄关灯照亮白色高领长毛衣和黑色连裤袜。",
+    "title": "管理员 · 归家玄关与购物袋",
+    "description": "傍晚归家的玄关处，她倚靠在木质门框边，低头整理放在鞋柜旁台阶上的牛皮纸购物袋。",
     "category": "相伴日常",
-    "location": "家中玄关门口",
-    "action": "扶住门沿，伸手帮镜头位置的你接购物袋",
-    "mood": "疲惫后仍自然的关心",
-    "lighting": "门内暖灯与走廊暮色",
+    "location": "傍晚温馨的现代公寓玄关",
+    "action": "倚靠玄关门框，俯身低头整理装满日用品的纸袋",
+    "mood": "松弛、家常而温暖",
+    "lighting": "室内暖黄玄关壁灯与门外暮色冷光在木地板上交织",
     "timeOfDay": "傍晚",
-    "camera": "entryway first-person slightly low three-quarter angle with foreshortening, cowboy shot",
+    "camera": "略高角度侧向宽幅取景，自然纪实景深",
     "outfitId": "standard",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "open_door",
       "shopping_bag",
@@ -33,28 +33,76 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "doorway",
-      "shopping bag",
-      "evening",
-      "open door",
-      "outstretched hand",
-      "standing",
-      "light smile",
-      "cowboy shot",
-      "warm lighting",
-      "cool lighting",
-      "pov",
-      "slightly low angle",
-      "three-quarter view",
-      "foreshortening",
-      "depth of field"
+      "leaning against doorframe",
+      "looking down",
+      "off-camera gaze",
+      "apartment entryway",
+      "kraft paper bag",
+      "canvas tote",
+      "wooden doorway",
+      "ceramic umbrella stand",
+      "brass key tray",
+      "console table",
+      "paper envelopes",
+      "folded linen cloth",
+      "wooden coaster",
+      "frosted glass door",
+      "oak shelving",
+      "warm hallway",
+      "twilight corridor",
+      "amber wall sconce",
+      "cool dusk light",
+      "warm and cool contrast",
+      "wood flooring",
+      "subtle dust motes",
+      "slightly elevated angle",
+      "angled framing",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "natural indoor lighting"
     ],
-    "promptProse": "Shot from a welcoming first-person three-quarter doorway perspective with gentle foreshortening, she keeps one hand on the doorframe while reaching toward the viewer’s shopping bag as warm interior light meets the cool dusk corridor.",
+    "promptProse": "She leans against the warm wooden doorway frame inside the entryway, looking down as she steadies a full kraft paper grocery bag resting on the low step. A second canvas tote leans beside a compact ceramic umbrella stand and a neat brass key tray on the narrow console table. Everyday clutter includes a couple of unopened paper envelopes, a folded linen cloth, and a stray wooden coaster near her feet. To the left, a frosted glass door opens onto a dim twilight corridor; to the right, oak shelving leads into a warmly lit apartment hallway. Amber sconce light contrasts softly with cool dusk air drifting inward as the doorway settles, framed in a slightly elevated angled wide shot with gentle depth of field.",
     "negativeTokens": [],
     "coverageTags": [
       "iconic",
       "daily"
     ],
-    "animaCaption": "Shot from an entryway first-person three-quarter angle with natural foreshortening, one hand rests on the doorframe while the other reaches out toward the viewer’s shopping bag."
+    "animaCaption": "She leans against the wooden entryway frame, looking down while steadying a kraft paper grocery bag on the low step. A canvas tote sits beside a ceramic umbrella stand and a brass key tray on the narrow console. Paper envelopes, a folded linen cloth, and a wooden coaster sit near her feet. A frosted corridor door sits on the left, while oak shelves guide toward a warm hallway on the right. Warm sconce light contrasts with cool dusk light entering the foyer, captured in a candid elevated angled wide shot.",
+    "mossCharacterBox": [
+      0.15,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "full kraft paper grocery bag resting on entryway step",
+        "bbox": [
+          0.58,
+          0.5,
+          0.88,
+          0.74
+        ]
+      },
+      {
+        "caption": "ceramic umbrella stand beside wooden door frame",
+        "bbox": [
+          0.54,
+          0.14,
+          0.86,
+          0.3
+        ]
+      },
+      {
+        "caption": "narrow console table with brass key tray and envelopes",
+        "bbox": [
+          0.38,
+          0.68,
+          0.66,
+          0.94
+        ]
+      }
+    ]
   }
 }

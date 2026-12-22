@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "alice_snowy_surface_wonderland_sniper_pose",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1806,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "alice_snowy_surface_wonderland_sniper_pose",
-    "title": "爱丽丝 · 极地雪原胡萝卜狙击枪经典战姿",
+    "title": "爱丽丝 · 雪原上的观测点",
     "category": "核心标志",
     "characterId": "alice_nikke",
     "outfitId": "pink_cooling_bodysuit",
     "adult": false,
-    "description": "暴风雪肆虐的白色极地地表上，冰晶在寒风中折射耀眼光斑。爱丽丝穿着标志性粉白高光恒温紧身胶衣，将浑圆挺拔的惊人巨乳与夸张迷人的蜜桃臀部线条勾勒得淋漓尽致。她俏皮地双手抱着橙白涂装的巨型胡萝卜反器材重型狙击步枪，兔耳耳机在雪光下泛着金属光泽。她对着镜头俏皮眨眼，像童话里的精灵般微笑着呼唤「兔子先生」，天真与致命兵器的强烈反差感扑面而来。",
-    "location": "漫天飞雪、冰晶璀璨的极地地表开阔雪原",
-    "action": "双手怀抱巨型胡萝卜狙击枪，歪头对着镜头俏皮眨眼欢笑，兔耳耳机微动",
+    "description": "漫天飞雪的开阔极地雪原上，她单膝跪在冰晶覆盖的雪堆后，低头微调怀中亮橙色精密仪器的支架。",
+    "location": "飞雪与冰晶交织的极地开阔雪原",
+    "action": "单膝跪在雪脊后，低头检视亮橙色精密长柄设备的瞄准镜",
     "timeOfDay": "白昼",
-    "lighting": "纯净通透的雪原漫射日光与冰霜晶莹璀璨的折射高光，胶衣表面泛着通透反光",
-    "camera": "medium-full dynamic anime shot, capturing her astonishing bodysuit curves and massive rifle",
-    "mood": "梦幻天真",
-    "recommendedSize": "1152x1536",
+    "lighting": "清冷极地日光穿透薄雾，在冰晶与金属表面折射出虹彩微光",
+    "camera": "略低角度四分之三宽幅构图，景深展现漫天雪花与远山",
+    "mood": "凛冽、灵动且充满探索感",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic",
       "action",
@@ -45,34 +45,74 @@
       "latex"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "frozen snowfield",
+      "kneeling",
+      "looking down",
+      "off-camera gaze",
+      "polar snowfield",
+      "sculpted snowdrift",
+      "orange optical device",
+      "folding tripod",
+      "ice crystals",
+      "hard-shell case",
+      "metallic pegs",
+      "coiled cable",
+      "fresh powder snow",
+      "glacial spires",
+      "windswept plain",
+      "misty mountain peaks",
       "falling snowflakes",
-      "sparkling ice",
-      "holding sniper rifle",
-      "carrot themed rifle",
-      "winking",
-      "cheerful smile",
-      "rabbit ears headset",
-      "wavy twintails",
-      "shiny bodysuit",
-      "huge breasts",
-      "hourglass figure",
-      "crisp winter sunlight",
-      "detailed background",
-      "standing",
-      "snow",
-      "holding gun",
-      "both hands",
-      "winter",
-      "sunlight",
-      "cowboy shot"
+      "arctic sunlight",
+      "cerulean shadows",
+      "blowing snow",
+      "crystalline sparkle",
+      "frosted surface",
+      "cool color palette",
+      "winter atmosphere",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "sci-fi expedition"
     ],
-    "promptProse": "Standing proudly on a vast frozen snowfield under a pale winter sky, Alice hugs her massive orange-and-white carrot-painted anti-materiel sniper rifle. Her ultra-glossy skintight pink latex cooling bodysuit hugs her astonishing hourglass proportions, mechanical bunny-ear headset gleaming as she winks playfully with sparkling blue eyes.",
+    "promptProse": "She kneels on one knee behind a wind-sculpted snowdrift on the open polar plain, looking down as she steadies a sleek bright orange optical device resting on a folding tripod. Clear ice crystals jut from the frosted ridge beside a compact hard-shell equipment case dusted with fresh powder. Shallow wind-swept track marks, scattered metallic pegs, and a coiled insulated cable sit partially buried in the crisp snow near her feet. To the left, jagged glacial spires catch pale sky reflections; to the right, a vast windswept expanse rolls toward misty mountain peaks under drifting snowflakes. Crisp arctic sunlight contrasts with cool cerulean snow shadows as powder blows diagonally across the ridge, framed in a low-angle three-quarter wide shot with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She cradles the carrot-painted rifle in both arms and winks toward the viewer."
+    "animaCaption": "She kneels behind a sculpted snowdrift, looking down to adjust a bright orange optical device mounted on a folding tripod. Clear ice crystals rise beside a frosted hard-shell case dusted in powder. Metallic pegs, snow clumps, and a coiled cable lie partly buried near her feet. Jagged glacial spires stand on the left, while windswept snow rolls toward misty peaks on the right. Arctic daylight contrasts with cool blue snow shadows as powder drifts across the ridge in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "bright orange optical device mounted on snow tripod",
+        "bbox": [
+          0.46,
+          0.48,
+          0.78,
+          0.86
+        ]
+      },
+      {
+        "caption": "frosted hard-shell equipment case dusted with snow",
+        "bbox": [
+          0.64,
+          0.08,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "jagged clear ice crystals catching pale sky light",
+        "bbox": [
+          0.16,
+          0.04,
+          0.5,
+          0.24
+        ]
+      }
+    ]
   }
 }

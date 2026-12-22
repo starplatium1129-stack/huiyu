@@ -1,53 +1,95 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_seminar_night_desk_relief",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2654,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "ushio_noa_seminar_night_desk_relief",
     "characterId": "ushio_noa",
     "outfitId": "millennium_seminar_suit",
-    "title": "生盐诺亚 · 研讨会深夜的白大褂微敞",
+    "title": "生盐诺亚 · 研讨会深夜的全息案卷",
     "category": "职场日常",
-    "description": "研讨会高层办公室内，所有数据备份完成后的宁静深夜。诺亚解开白大褂胸前纽扣，端起温热红茶靠坐在宽大皮质转椅上。纯白长发垂在光洁的办公桌沿，紫罗兰眼眸带着几分轻微的倦意与彻底的放松，注视着陪伴到最后的老师，眼神中是无声胜有声的默契信任。",
-    "recommendedSize": "832x1216",
+    "description": "午夜寂静的未来风研讨会办公室里，淡蓝全息屏幕投下清冷微光。她微倾着身子靠坐在皮质转椅上稍作舒缓，侧目仔细审视悬浮在右侧的数据案卷。",
+    "recommendedSize": "1536x960",
     "location": "quiet futuristic seminar office with holographic monitors at midnight",
-    "action": "纯白长发垂在光洁的办公桌沿，紫罗兰眼眸带着几分轻微的倦意与彻底的放松",
+    "action": "靠坐在深夜研讨会皮质转椅上稍作舒缓，侧目审视淡蓝全息屏幕数据",
     "timeOfDay": "night",
-    "lighting": "cool blue monitor glow combined with warm ambient desk lamp",
-    "camera": "medium_shot",
-    "mood": "深夜信赖",
-    "promptProse": "Sitting back in an executive leather chair in the quiet seminar office, Ushio Noa relaxes with her white coat unbuttoned. Blue screen light illuminates her long white locks as she offers a tender, appreciative smile after hours.",
+    "lighting": "cool cyan holographic monitor light contrasting with a warm amber desk lamp and dark city night",
+    "camera": "slightly elevated three-quarter wide shot, crisp sci-fi office depth of field",
+    "mood": "focused, calm, midnight clarity",
+    "promptProse": "She settles back into an ergonomic leather swivel chair inside a hushed midnight office, exhaling gently while angling her gaze sideways toward a translucent cyan holographic dossier hovering above her desk. Across the sleek matte surface sit a compact mechanical keyboard, a frosted glass water carafe, and an open hardbound ledger clipped with a silver stylus. Everyday late-night clutter collects nearby, including sticky note tabs, two stacked archival binders, and a half-empty porcelain coffee cup beside a small brass coaster. On the left, floor-to-ceiling glass reveals distant blue-lit skyline towers and rain-streaked reflections, while the right glows with layered floating data charts and tidy shelving receding into shadow. Cool cyan screen light cuts cleanly across the warm pool of a slim amber task lamp from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "halo",
-      "lab coat",
-      "open coat",
-      "shirt",
-      "necktie",
-      "collarbone",
-      "office chair",
-      "desk",
-      "computer",
-      "office",
-      "night",
-      "gentle smile",
-      "looking at viewer",
-      "medium shot",
-      "desk lamp",
-      "glow",
-      "warm lighting"
+      "sitting in swivel chair",
+      "leaning back",
+      "looking sideways",
+      "reviewing holographic data",
+      "translucent cyan hologram",
+      "floating data charts",
+      "futuristic seminar office",
+      "ergonomic leather chair",
+      "matte dark desk",
+      "mechanical keyboard",
+      "silver stylus",
+      "open bound ledger",
+      "frosted glass carafe",
+      "stacked archival binders",
+      "sticky note tabs",
+      "porcelain coffee cup",
+      "brass coaster",
+      "amber task lamp",
+      "floor-to-ceiling window",
+      "midnight city skyline",
+      "cool cyan lighting",
+      "warm amber contrast",
+      "quiet office atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Noa relaxing in an office chair at midnight in her unbuttoned seminar coat, smiling warmly.",
+    "animaCaption": "She leans back in a dark leather swivel chair at midnight, turning her gaze sideways toward a hovering cyan holographic screen above her desk. A sleek mechanical keyboard, a frosted carafe, and an open bound ledger with a silver stylus occupy the matte tabletop. Stacked archival binders, pale sticky tabs, and a cooling coffee cup scatter realistically near the lamp base. Tall glass windows overlook distant blurred city towers on the left, while layered holographic panels brighten the right workspace. Cool blue screen glow meets a warm amber desk lamp across drifting motes in a slightly elevated three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a hovering translucent cyan holographic dossier displaying structured data charts",
+        "bbox": [
+          0.16,
+          0.64,
+          0.54,
+          0.94
+        ]
+      },
+      {
+        "caption": "a slim amber task lamp illuminating an open ledger and silver stylus",
+        "bbox": [
+          0.46,
+          0.06,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "floor-to-ceiling glass overlooking a blurred midnight city skyline",
+        "bbox": [
+          0.05,
+          0.02,
+          0.62,
+          0.22
+        ]
+      }
+    ]
   }
 }

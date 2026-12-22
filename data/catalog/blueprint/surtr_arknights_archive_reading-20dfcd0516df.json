@@ -1,40 +1,56 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_archive_reading",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 521,
   "createdAt": null,
-  "updatedAt": "2026-11-08T16:14:52.666436200+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "单手轻按书桌，另一手指尖翻动泛黄旧书页",
-    "camera": "medium close-up, eye level, 中近景，翻书的指尖、书页与专注神情",
+    "action": "倚坐在长桌边单手扶桌沿，另一手轻翻摊开的旧典籍，视线落在书页上",
+    "camera": "略微俯视的四分之三角度广角抓拍，书架纵深清晰延展",
     "category": "泰拉日常",
     "characterId": "surtr_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "罗德岛深层档案室昏暗静谧的书架间，史尔特尔倚靠在厚木书桌旁，指尖缓缓翻过一本泛黄的古代萨卡兹地理志。午后阳光透过高排书架洒在书页上，她神情安静地读着字里行间的记录。",
+    "description": "午后的综合图书档案室十分安静，她倚坐在长木桌边缘，一手轻按桌沿，另一手指尖翻动泛黄旧书页，目光垂落在密密麻麻的字迹上。",
     "id": "surtr_arknights_archive_reading",
-    "lighting": "高排书架间透射的温暖午后斜光与微尘",
-    "location": "罗德岛综合图书档案室",
-    "mood": "沉静知性",
+    "lighting": "高窗斜落下的暖金午后光柱与档案室深色木架形成明暗对比",
+    "location": "罗德岛综合图书档案室长桌旁",
+    "mood": "沉静、克制、微带古卷尘香",
     "negativeTokens": [],
     "outfitId": "liberte_echec",
-    "promptProse": "In the quiet aisles of an expansive wooden archive, Surtr leans against a study table, turning the fragile pages of a weathered history tome with quiet focus. Golden afternoon sunbeams filter between towering bookshelves, highlighting drifting dust motes and her thoughtful expression.",
+    "promptProse": "She leans seated against the corner of a heavy archive desk, looking down intently as her fingertips turn a brittle yellowed page in an open chronicle. A weighted brass lamp sits beside stacked leather folios and a rolled parchment map pinned by a metal paperweight. Loose index slips, a chipped ceramic mug, and a sharpened pencil scatter near the edge of the blotter. Towering timber bookshelves crowd the left corridor while rolling ladders and arched clerestory windows stretch along the far right wall. Warm afternoon shafts pierce drifting paper dust in a slightly elevated three-quarter candid wide shot with deep atmospheric focus.",
     "promptTokens": [
-      "standing",
-      "leaning on table",
+      "1girl",
+      "leaning on desk",
+      "looking down",
       "open book",
       "turning page",
-      "reading",
-      "archive",
-      "bookshelf",
-      "sunlight",
-      "dust",
-      "medium close-up",
-      "eye level"
+      "yellowed paper",
+      "archive library",
+      "brass lamp",
+      "leather folios",
+      "rolled map",
+      "paperweight",
+      "index slips",
+      "ceramic mug",
+      "wooden pencil",
+      "tall bookshelves",
+      "rolling ladder",
+      "clerestory window",
+      "afternoon sunbeam",
+      "dust motes",
+      "warm gold light",
+      "dark wood",
+      "quiet atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "sci-fi archive"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "standing",
       "leaning_on_table",
@@ -50,6 +66,41 @@
     ],
     "timeOfDay": "午后",
     "title": "史尔特尔 · 档案室午后的萨卡兹志",
-    "animaCaption": "Turning the pages of a weathered volume at the study table between tall bookshelves, she reads quietly in the filtered afternoon sunlight."
+    "animaCaption": "She leans seated against a heavy archive desk, looking down while turning a yellowed page in an open chronicle. A brass lamp, stacked leather folios, and a rolled map with a paperweight sit beside her. Loose index slips, a chipped mug, and a pencil lie near the desk edge. Tall bookshelves frame the left corridor, while rolling ladders and high windows line the right wall. Golden sunbeams cut through drifting dust in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "mossCharacterBox": [
+      0.13,
+      0.28,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "a brass desk lamp and stacked leather folios on a heavy wooden table",
+        "bbox": [
+          0.44,
+          0.56,
+          0.78,
+          0.84
+        ]
+      },
+      {
+        "caption": "a towering dark wooden bookshelf lining the left archive corridor",
+        "bbox": [
+          0.1,
+          0.02,
+          0.9,
+          0.28
+        ]
+      },
+      {
+        "caption": "a rolling library ladder beneath arched sunlit clerestory windows",
+        "bbox": [
+          0.12,
+          0.74,
+          0.76,
+          0.97
+        ]
+      }
+    ]
   }
 }

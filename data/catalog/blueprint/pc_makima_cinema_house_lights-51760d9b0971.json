@@ -1,38 +1,55 @@
 {
   "kind": "blueprint",
   "id": "pc_makima_cinema_house_lights",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3928,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "pc_makima_cinema_house_lights",
     "characterId": "makima",
     "outfitId": "overcoat",
-    "title": "玛奇玛 · 字幕落完才起身",
+    "title": "玛奇玛 · 字幕落完之后",
     "category": "都市夜话",
-    "description": "长长的字幕终于走完，玛奇玛才扶住前排的椅背起身。椅边灯只照亮窄窄的过道，在黑丝绒高衩礼裙的下摆和细跟鞋旁留下一点暖色。她把小披肩往肩上收拢，仍回头看着空白的幕布。",
-    "location": "旧电影院过道",
-    "action": "扶着前排椅背缓缓起身，回头看向刚暗下去的幕布。",
+    "description": "夜场散场后的旧电影院安静空旷，她轻倚在前排红绒椅背上回望渐渐暗下的银幕，神色从容而莫测。",
+    "location": "散场后的旧电影院阶梯过道",
+    "action": "斜靠在红绒座椅边沿微微回身，一手轻搭前排椅背，偏头凝望刚暗下去的巨大银幕",
     "timeOfDay": "夜间",
-    "lighting": "dim warm aisle lighting",
-    "camera": "full body, from side",
-    "mood": "沉静",
+    "lighting": "散场后幽微的过道琥珀地灯与银幕残余冷白余光交织，绒面座椅暗红深邃",
+    "camera": "自后排斜侧低角度广角拍摄，凸显空荡座席与银幕巨大比例",
+    "mood": "沉静优雅、余韵悠长、神秘从容",
     "promptTokens": [
-      "movie theater",
-      "theater",
-      "chair",
-      "standing",
+      "leaning against seat",
+      "looking away",
       "looking back",
-      "evening gown",
-      "indoors",
-      "night",
-      "full body",
-      "dark",
-      "from side"
+      "old movie theater",
+      "burgundy velvet seats",
+      "dimming silver screen",
+      "aisle step lights",
+      "popcorn cup",
+      "folded ticket stub",
+      "wall sconces",
+      "green exit sign",
+      "worn carpet",
+      "acoustic wall paneling",
+      "floating dust",
+      "amber glow",
+      "cool screen reflection",
+      "warm and cool contrast",
+      "empty auditorium",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "candid framing",
+      "photo background",
+      "late night cinema",
+      "quiet mystery",
+      "cinematic mood",
+      "deep shadows",
+      "elegant calm"
     ],
-    "promptProse": "She rises slowly in an old cinema after the last credit, her palm resting on the back of the seat ahead. Aisle lights mark a path to the door as she looks back at the blank screen.",
-    "animaCaption": "She is the last to leave her row after the credits finish.",
+    "promptProse": "She leans sideways against the plush velvet backrest of a theater seat in the emptying aisle, turning her head calmly back away from the viewer toward the dimming silver screen. A small cardboard popcorn cup, a folded printed movie ticket, and a quiet armrest cup holder rest along the adjacent row. Tiny stray paper bits, faint scuff lines, and warm glowing aisle step LEDs trace the carpeted stairs near her feet. Rows of deep burgundy velvet seats descend toward the left screen, heavy acoustic wall sconces line the right pillar, and a softly glowing exit sign hangs far in the background. Warm amber wall lights contrast with cool silver residue fading across the screen as floating projector dust settles, captured in a low-angle three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She leans quietly against a dark velvet theater seat in an empty aisle, looking back away toward the dimming projection screen. A small paper popcorn cup and a folded ticket stub sit neatly along the neighboring armrest. Subtle glowing aisle step lights and scattered specks trace the worn carpet near her feet. Descending rows of crimson seats fill the left side, amber wall sconces border the right, and a green exit glow lingers behind. Warm hallway lighting meets cool fading screen reflection as dust settles in the quiet dark, framed in a low-angle wide shot.",
     "sceneTags": [
       "movie_theater",
       "theater",
@@ -53,6 +70,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "rows of plush burgundy velvet cinema seats",
+        "bbox": [
+          0.46,
+          0.04,
+          0.88,
+          0.34
+        ]
+      },
+      {
+        "caption": "small paper popcorn cup and folded ticket stub",
+        "bbox": [
+          0.58,
+          0.64,
+          0.76,
+          0.82
+        ]
+      },
+      {
+        "caption": "amber wall sconce lighting the dark aisle wall",
+        "bbox": [
+          0.22,
+          0.78,
+          0.48,
+          0.92
+        ]
+      }
+    ]
   }
 }

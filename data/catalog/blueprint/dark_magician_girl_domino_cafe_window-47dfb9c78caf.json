@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_domino_cafe_window",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19107,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-08T12:02:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "dark_magician_girl_domino_cafe_window",
     "characterId": "dark_magician_girl",
     "title": "黑魔导女孩 · 童实野町雨窗咖啡馆的甜点时光",
     "category": "现代日常",
-    "action": "坐在细雨微雾的靠窗卡座对面，轻举叉起草莓可丽饼的小叉子含笑望向你",
+    "action": "坐在细雨微雾的靠窗卡座里，举起甜点叉品尝草莓可丽饼并望向窗外",
     "location": "童实野町复古木质街角咖啡甜品店靠窗座位",
     "timeOfDay": "雨后傍晚",
-    "lighting": "窗外冷蓝细雨街灯与室内琥珀吊灯形成冷暖交融的细腻人像光",
-    "camera": "close-up, over tabletop foreground, by window, shallow depth of field",
-    "mood": "温暖亲近、充满约会甜意的静谧日常",
+    "lighting": "warm tungsten cafe pendant glow contrasting against cool rain-misted twilight outside",
+    "camera": "slightly angled three-quarter view across wooden table, candid wide shot, shallow depth of field，宽画幅",
+    "mood": "cozy, nostalgic, peaceful",
     "adult": false,
     "sampleRating": "All",
     "kreaStyleHint": "kyotoani_style",
     "animaStyleHint": "kyotoani_style",
-    "description": "童实野町的街角下起细密微雨，玻璃窗上滑落晶莹雨痕，将远处路灯与招牌晕成柔软光斑。卸下魔导装束、换上米白露肩针织衫的她坐在木桌对面，桌面上摆着冒热气的拿铁与刚上桌的草莓奶油可丽饼。她轻轻用叉子挑起一颗鲜红草莓递近半寸，翡翠绿眸在暖灯下亮晶晶地眨着——「第一口分给你，不许客气哦。」",
+    "description": "雨后傍晚的街角复古木质咖啡馆里，细雨在玻璃上凝出微雾。她坐在靠窗卡座中，手持甜点叉品尝草莓可丽饼，偏头望向窗外亮起灯火的湿润街道。",
     "outfitId": "modern_tokyo_casual",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -36,23 +36,34 @@
       "cozy"
     ],
     "promptTokens": [
-      "cozy corner cafe",
-      "wooden table",
-      "by window",
-      "rainy window",
-      "sitting",
-      "holding dessert fork",
+      "sitting in booth",
+      "looking out window",
+      "off-camera gaze",
+      "holding silver fork",
       "strawberry crepe",
-      "latte cup",
-      "offering strawberry",
-      "looking at viewer",
-      "warm affectionate smile",
-      "evening",
-      "warm pendant lamp",
-      "blue street bokeh",
-      "close-up",
-      "upper body",
-      "depth of field"
+      "whipped cream",
+      "ceramic dessert plate",
+      "porcelain teacup",
+      "rising steam",
+      "glass syrup pitcher",
+      "oak cafe table",
+      "folded linen cloth",
+      "paper napkin",
+      "brass table number",
+      "rain-streaked window",
+      "condensation fog",
+      "sliding raindrops",
+      "wood paneling",
+      "pendant lamps",
+      "evening storefronts",
+      "warm tungsten light",
+      "cool twilight",
+      "color contrast",
+      "slightly angled view",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "wizard hat",
@@ -60,10 +71,45 @@
       "magic staff",
       "cape"
     ],
-    "promptProse": "Framed in an intimate tabletop upper-body close-up inside a cozy Domino City corner cafe at dusk, Dark Magician Girl sits beside a rain-streaked glass window lifting a dessert fork with a fresh strawberry from her crepe toward the viewer with a warm, affectionate smile. Amber pendant lamp light balances the cool blue rainy street bokeh outside.",
-    "animaCaption": "In an intimate upper-body close-up at a wooden cafe table by a rain-streaked window, she sits lifting a strawberry on a dessert fork toward the viewer with a warm smile in amber lamp light.",
+    "promptProse": "Sitting comfortably in a cushioned window booth, she raises a small silver fork with a bite of strawberry crepe while gazing sideways out the rain-misted glass. A ceramic plate holding the whipped-cream crepe, a steaming porcelain teacup on a saucer, and a tiny glass pitcher of syrup rest on the grained oak table. A damp folded linen cloth, a crumpled paper napkin, and a brass table number marker clutter the edge beside the menu holder. Rain-streaked street reflections shimmer along the left windowpanes, warm wood paneling and hanging pendant lamps fill the right interior, and glowing evening storefronts blur in the background. Golden tungsten cafe lighting contrasts against cool slate-blue twilight as raindrops slide slowly down the glass, captured from a slightly angled three-quarter candid wide shot.",
+    "animaCaption": "She sits inside a vintage wooden window booth, lifting a silver fork with strawberry crepe while gazing out the fogged rain-streaked glass. On the oak table sit a ceramic dessert plate, a steaming porcelain teacup on a saucer, and a small syrup pitcher. A damp linen cloth, a paper napkin, and a brass table number marker rest near the menu holder. Wet street reflections line the left window, dark wood paneling and pendant lamps occupy the right, and evening shopfronts blur beyond. Warm tungsten light meets cool blue dusk as droplets creep down the pane in a slightly angled candid wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.34,
+      0.9,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic plate with strawberry crepe and steaming porcelain teacup on oak table",
+        "bbox": [
+          0.62,
+          0.24,
+          0.88,
+          0.56
+        ]
+      },
+      {
+        "caption": "rain-streaked cafe window with blurred evening street lights",
+        "bbox": [
+          0.06,
+          0.02,
+          0.78,
+          0.31
+        ]
+      },
+      {
+        "caption": "hanging warm glass pendant lamp above the wooden booth",
+        "bbox": [
+          0.02,
+          0.64,
+          0.28,
+          0.82
+        ]
+      }
+    ]
   }
 }

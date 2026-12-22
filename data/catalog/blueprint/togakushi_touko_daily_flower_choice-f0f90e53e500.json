@@ -1,44 +1,54 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_daily_flower_choice",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1984,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-08T12:55:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "togakushi_touko_daily_flower_choice",
     "title": "户隐憧子 · 花店门口的两枝花",
-    "description": "花店门口，憧子把一枝浅紫洋桔梗举到眼前，又看了看桶里的白花。她侧过身，留出位置请你一起挑。",
+    "description": "下午阳光斜照的街角花店门前，她俯身停在成排白花铁桶旁，指尖轻拈一枝淡紫洋桔梗细嗅花香。",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "corner flower shop",
-      "storefront flower buckets",
-      "white flowers in bucket",
-      "standing",
-      "holding pale purple lisianthus",
-      "single flower stem",
-      "turning slightly aside",
-      "looking at viewer",
-      "warm inviting smile",
-      "afternoon",
-      "soft storefront daylight",
-      "fresh pastel tones",
-      "cowboy shot",
-      "three-quarter view",
-      "depth of field"
+      "corner florist",
+      "flower shop exterior",
+      "bending forward",
+      "looking down",
+      "purple lisianthus",
+      "metal flower buckets",
+      "white carnations",
+      "baby's breath",
+      "eucalyptus sprigs",
+      "tiered wooden stand",
+      "water droplets",
+      "chalkboard price sign",
+      "green watering can",
+      "damp paving stones",
+      "glass doorway",
+      "dried wreaths",
+      "green awning",
+      "sidewalk trees",
+      "afternoon sunlight",
+      "cool awning shade",
+      "soft shadows",
+      "calm daily life",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "natural light",
+      "photo background"
     ],
-    "promptProse": "Framed in a pleasant three-quarter cowboy shot outside a neighborhood corner florist in the afternoon, Touko pauses beside buckets of white blossoms holding a single pale purple lisianthus stem near eye level, turning slightly with a warm, inviting smile to ask the viewer to help choose. Soft storefront daylight illuminates the fresh petals.",
-    "animaCaption": "In a pleasant three-quarter cowboy shot outside a corner flower shop, she stands beside flower buckets holding up a single pale purple lisianthus stem and smiling warmly at the viewer in soft storefront daylight.",
-    "camera": "pleasant three-quarter cowboy shot outside sunlit corner flower shop",
-    "recommendedSize": "832x1216",
-    "lighting": "soft storefront daylight",
-    "location": "街角花店",
+    "promptProse": "She bends slightly forward over galvanized metal buckets outside a neighborhood corner florist, looking down softly with a calm smile as she brings a pale purple lisianthus stem close to inspect its delicate petals. Several crowded buckets brimming with crisp white carnations, baby's breath, and eucalyptus sprigs sit neatly across the tiered wooden stand directly beside her. Drops of fresh mist bead on the dark metal rims, a small chalkboard price sign leans slightly crooked, and a dark green plastic watering can rests on the wet paving stones near her feet. The florist shop's bright glass doorway and hanging dried wreaths frame the left side, while sunlit sidewalk trees and a quiet residential street fade gently on the right. Warm afternoon sunlight contrasts nicely with cool green awning shade as drifting pollen gleams in an elevated three-quarter candid wide shot.",
+    "animaCaption": "She bends forward beside metal flower buckets outside a corner florist, looking down gently while inspecting a pale purple lisianthus stem. Buckets packed with white carnations, eucalyptus, and delicate blooms line the tiered wooden display stand around her. Water droplets along metal rims, a slightly tilted chalkboard price tag, and a green watering can on damp pavers near her feet enrich the scene. The florist's glass doorway and hanging wreaths occupy the left side, while sunlit street trees stretch calmly along the right. Warm afternoon sunlight meets soft awning shade in a slightly elevated three-quarter candid wide shot with gentle depth of field.",
+    "camera": "略高机位四分之三广角抓拍，将花架层次与安静街景自然带入，横图构图",
+    "recommendedSize": "1536x960",
+    "lighting": "明媚下午斜阳穿过绿荫篷顶洒在湿润花瓣与锌铁花桶上",
+    "location": "下午光影清朗的社区街角花店门前陈列区",
     "characterId": "togakushi_touko",
     "outfitId": "town_blouse",
-    "action": "举起一枝洋桔梗请你一起挑花",
+    "action": "微微俯身在花店门外白花铁桶前，低头轻拈并细嗅一枝淡紫色洋桔梗",
     "timeOfDay": "下午",
-    "mood": "轻松商量",
+    "mood": "柔和明净、满溢生活花香",
     "category": "日常相处",
     "sceneTags": [
       "standing",
@@ -56,6 +66,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.13,
+      0.34,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "galvanized metal buckets overflowing with white carnations and eucalyptus sprigs",
+        "bbox": [
+          0.46,
+          0.62,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "dark green plastic watering can resting on damp sidewalk pavers",
+        "bbox": [
+          0.68,
+          0.14,
+          0.92,
+          0.3
+        ]
+      },
+      {
+        "caption": "tilted wooden chalkboard price sign beside tiered outdoor flower stand",
+        "bbox": [
+          0.28,
+          0.08,
+          0.62,
+          0.25
+        ]
+      }
     ]
   }
 }

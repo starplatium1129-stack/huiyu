@@ -1,55 +1,67 @@
 {
   "kind": "blueprint",
   "id": "wuwa_chisa_sc06",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3906,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "立于木质花架旁手持银剪修剪红玫瑰，恬静微笑",
+    "action": "微微俯身靠在园艺木桌前，低头手持银色花剪专注修剪陶盆红玫瑰枝叶",
     "adult": false,
-    "animaCaption": "Standing beside wooden shelves of potted plants inside a sunlit botanical greenhouse, she holds small silver pruning scissors near a blooming red rose bush with a calm smile.",
-    "camera": "中景，平视",
+    "animaCaption": "Leaning gently over a wooden potting bench inside a bright botanical glasshouse, she looks down intently while trimming a potted crimson rose with silver shears. A brass watering can, an open pressed-flower specimen book, snipped stems, cotton twine, wooden plant tags, and a small trowel scatter across the worktable. Misty arched glass windows glow with sunlit garden foliage to the left while tiered iron racks of ferns and succulents fill the right background. Soft morning sunlight illuminates dewy rose petals through humid greenhouse glass, framed from a slightly elevated three-quarter candid wide angle.",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "索拉里斯日常",
     "characterId": "chisa_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "绿意盎然的学院植物标本温室内，千咲身着荷叶边白衬衫与炭黑背带长裙，手持精巧银剪修剪盆栽红玫瑰，阳光透过玻璃棚顶。",
+    "description": "上午和煦日光穿过拱形玻璃顶棚照亮星炬学院植物标本温室，千咲微微俯身靠在斑驳木质园艺长桌前，低头双手配合使用银色花艺剪轻巧修剪陶盆红玫瑰的侧枝，神情恬静专注。长桌上码着红陶花盆、铜嘴长颈洒水壶与摊开的干花压制标本册，桌角散落着刚剪下的红玫瑰枝叶、棉线卷、手写植物木牌与沾土园艺小铲，左侧玻璃窗外绿荫斑驳，右侧铁艺花架层层叠叠摆满蕨类与多肉盆栽。",
     "id": "wuwa_chisa_sc06",
-    "lighting": "玻璃温室清透晨光与叶片嫩绿通透感",
-    "location": "星炬学院植物标本玻璃温室",
+    "lighting": "拱形玻璃顶棚倾泻的明亮上午柔光与叶隙斑驳绿影",
+    "location": "星炬学院植物标本玻璃温室园艺长桌旁",
     "mature": false,
-    "mood": "清新细致",
+    "mood": "清新宁静的植物温室手作晨间",
     "negativeTokens": [
       "night"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "botanical_glasshouse_blouse",
-    "promptProse": "Surrounded by thriving greenery in Startorch Academy's botanical glasshouse, Chisa wears a frilled white blouse and charcoal suspender skirt, trimming a potted crimson rose with silver shears.",
+    "promptProse": "She leans gently over a soil-dusted wooden potting table inside the botanical glasshouse, looking down with serene concentration as she trims a side stem from a potted crimson rose using slim silver garden shears. Clustered across the workbench beside the terracotta pot are a long-spouted brass watering can, an open pressed-flower specimen ledger, and a small stoneware saucer of water. Freshly snipped rose leaves, a spool of cotton twine, wooden plant labels, and a narrow hand trowel lie naturally near the table edge. Sunlit arched glass panes fogged with morning humidity brighten the leafy courtyard beyond to the left, while tiered iron plant stands packed with ferns and succulents rise in soft green shade on the right. Warm morning sunlight streams through overhead glass and catches fine mist droplets on the petals; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "long hair",
-      "blunt bangs",
-      "red hair ribbon",
-      "white blouse",
-      "frills",
-      "suspender skirt",
-      "black skirt",
-      "long skirt",
-      "standing",
-      "holding small silver scissors",
-      "potted red roses",
-      "gentle smile",
-      "looking at viewer",
-      "botanical greenhouse",
-      "wooden plant shelves",
+      "leaning forward",
+      "looking down",
+      "trimming flowers",
+      "garden shears",
+      "red rose",
+      "potted plant",
+      "terracotta pot",
+      "brass watering can",
+      "specimen book",
+      "pressed flowers",
+      "cotton twine",
+      "plant labels",
+      "hand trowel",
+      "wooden workbench",
+      "greenhouse",
+      "glasshouse",
+      "arched glass roof",
+      "ferns",
+      "succulents",
+      "water droplets",
+      "indoors",
       "morning",
-      "sunlight",
-      "medium shot"
+      "soft sunlight",
+      "dappled light",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -64,6 +76,41 @@
       "medium shot"
     ],
     "timeOfDay": "上午",
-    "title": "千咲 · 学院植物标本温室修剪红玫瑰枝叶"
+    "title": "千咲 · 植物标本温室俯案修剪红玫瑰",
+    "mossCharacterBox": [
+      0.08,
+      0.48,
+      0.97,
+      0.9
+    ],
+    "mossObjects": [
+      {
+        "caption": "Blooming crimson rose in a weathered terracotta pot beside a brass watering can and snipped leaves on a wooden bench.",
+        "bbox": [
+          0.46,
+          0.14,
+          0.94,
+          0.52
+        ]
+      },
+      {
+        "caption": "Open botanical pressed-flower specimen book, spool of twine, wooden plant tags, and hand trowel near the table edge.",
+        "bbox": [
+          0.66,
+          0.02,
+          0.96,
+          0.34
+        ]
+      },
+      {
+        "caption": "Tiered iron greenhouse shelves densely arranged with lush green ferns and potted succulents.",
+        "bbox": [
+          0.1,
+          0.78,
+          0.78,
+          0.99
+        ]
+      }
+    ]
   }
 }

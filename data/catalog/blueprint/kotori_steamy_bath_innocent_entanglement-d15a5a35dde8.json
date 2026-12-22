@@ -1,52 +1,98 @@
 {
   "kind": "blueprint",
   "id": "kotori_steamy_bath_innocent_entanglement",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2254,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kotori_steamy_bath_innocent_entanglement",
     "characterId": "kotori_itsuka",
     "outfitId": "summer_sunlit_striped_bikini",
-    "title": "五河琴里 · 浴室暖雾中的娇小水影",
+    "title": "五河琴里 · 暖雾缭绕的雪松木浴池",
     "category": "私密温存",
-    "description": "水汽氤氲的热水浴室中，粉色的小浴巾包裹在琴里娇嫩的身躯上。湿透的红色长发搭在精致白皙的小锁骨前，双脚轻点在温水池边。暖雾熏烤得她浑身泛着粉红色的健康色泽，她双手按在浴池边沿，红宝石般的眸子泛起一层薄薄的水汽，带着几分小恶魔般的娇嗔与少女初萌的私密羞涩。",
-    "recommendedSize": "832x1216",
-    "location": "steamy home cedar bathtub filled with aromatic bath salts",
-    "action": "暖雾熏烤得她浑身泛着粉红色的健康色泽，她双手按在浴池边沿，红宝石般的眸子泛起一层薄薄的水汽",
+    "description": "温暖湿润的居家浴室里，飘散着淡香气的雪松木浴池泛起轻柔波纹，她双手搭在温热池沿上静坐水中，目光安静落在漂浮的水汽上。",
+    "recommendedSize": "1536x960",
+    "location": "飘满暖雾与芳香浴盐水汽的雪松木浴池",
+    "action": "静坐在温暖水汽氤氲的雪松木浴池中，双手搭在池沿木缘上，低垂视线望向水面涟漪",
     "timeOfDay": "night",
-    "lighting": "soft diffused warm bathroom glow illuminating rising steam vapors",
-    "camera": "cowboy_shot",
-    "mood": "动情与俏皮",
-    "promptProse": "Sitting on the edge of a steamy bathtub wrapped in a pink towel, Kotori looks back with wet red twintails. Droplets glisten on her flushed shoulders as she pouts with cute, innocent bashfulness in the warm vapor.",
+    "lighting": "天花板暖白柔灯透过层层水雾漫射开来，在木纹与瓷砖间晕染出温和湿润的光泽",
+    "camera": "微俯斜侧广角取景，柔化前景水汽与木桶边缘",
+    "mood": "温暖、舒缓、私密而宁静",
+    "promptProse": "She sits comfortably inside a warm cedar soaking tub filled with misty water, resting both forearms calmly along the smooth wooden rim while looking down toward faint concentric ripples on the surface. Nearby sit a small cypress stool holding a ceramic bath-salt jar and a folded pale linen cloth dry nearby. Clutter includes a wooden ladle resting across a small bucket, two frosted bottles on the stone ledge, and a condensation-beaded wall mirror. To the left rises a warm tiled wall reflecting soft amber ripples, to the right a frosted sliding window lets in dim evening shadows behind billowing steam, and a dark timber rack fades gently into the background. Diffused warm bathroom light contrasts with cooler shadowed corners as thick vapor drifts upward from the warm water, in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "itsuka kotori",
-      "twintails",
-      "towel",
-      "bare shoulders",
-      "collarbone",
-      "bathtub",
-      "steam",
-      "bathroom",
-      "wet skin",
-      "wet hair",
-      "sitting",
-      "pouting",
-      "heavy blush",
-      "looking at viewer",
-      "cowboy shot",
-      "glow",
-      "warm lighting"
+      "sitting in tub",
+      "resting forearms",
+      "looking down",
+      "averted gaze",
+      "cedar soaking tub",
+      "warm water",
+      "water ripples",
+      "wooden rim",
+      "cypress stool",
+      "bath-salt jar",
+      "folded linen cloth",
+      "wooden ladle",
+      "small bucket",
+      "frosted bottles",
+      "stone ledge",
+      "tiled wall",
+      "frosted window",
+      "timber rack",
+      "thick steam",
+      "vapor rising",
+      "warm diffused light",
+      "cool shadows",
+      "condensation",
+      "night",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "tranquil mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kotori wrapped in a pink towel beside a steamy bath, pouting cutely with flushed cheeks.",
+    "animaCaption": "She sits in a warm cedar soaking tub, resting her arms on the wooden rim and looking down at soft water ripples. A low cypress stool holds a bath-salt jar and a folded linen cloth nearby. Clutter includes a wooden ladle, a small bucket, and frosted bottles on the stone ledge. Tiled walls anchor the left, a steamy frosted window lines the right, and a timber rack recedes behind her. Warm diffused light meets cool shadowed corners as gentle vapor rises upward, in a slightly elevated three-quarter candid wide shot with depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.87,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a low cypress stool holding a ceramic bath-salt jar and wooden ladle",
+        "bbox": [
+          0.58,
+          0.04,
+          0.94,
+          0.26
+        ]
+      },
+      {
+        "caption": "a frosted sliding window illuminated dimly behind drifting white steam",
+        "bbox": [
+          0.06,
+          0.74,
+          0.64,
+          0.97
+        ]
+      },
+      {
+        "caption": "two frosted glass bottles lined neatly along a damp stone wall ledge",
+        "bbox": [
+          0.64,
+          0.72,
+          0.92,
+          0.94
+        ]
+      }
+    ]
   }
 }

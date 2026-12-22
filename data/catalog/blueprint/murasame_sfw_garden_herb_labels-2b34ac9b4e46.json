@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "murasame_sfw_garden_herb_labels",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3299,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "murasame_sfw_garden_herb_labels",
     "characterId": "murasame",
     "outfitId": "white_gauze_wrap",
     "title": "丛雨 · 风口按住两张草药签",
     "category": "园圃采记",
-    "description": "晨风把种植架上的两张药草签吹离原处。丛雨站到木桌前，用书角压住一张，再伸手够另一张。白纱披巾松搭在衣肩，晨光透过最薄的边缘，里面仍是遮得严整的白棉日常连衣裙。",
+    "description": "清晨微风吹过神社园圃的长木桌，她跪坐在矮凳旁俯身以厚重书角压住一张草药木签，另一手迅速扶稳被吹动的新签。",
     "location": "神社园圃的草药桌旁",
-    "action": "用书角压住一张草药签，伸手抓住另一张",
+    "action": "俯身坐在木桌旁的矮凳上，用旧书角压住一张草药签，另一手按住滑移的木签，低头专注查看",
     "timeOfDay": "清晨",
-    "lighting": "淡晨光透亮披巾边沿，木桌保留柔和阴影",
-    "camera": "平视斜侧中景，带到桌上纸签",
-    "mood": "抓住纸片时的轻快",
+    "lighting": "斜射晨光穿过竹篱与草叶，在湿润木桌面投下斑驳亮影",
+    "camera": "略高于桌面的斜侧广角拍摄，聚焦手边草药签与旧书页，景深柔和",
+    "mood": "晨间繁忙、轻巧专注、草木清新",
     "sceneTags": [
       "white_dress",
       "shawl",
@@ -31,32 +31,82 @@
       "morning",
       "cowboy_shot"
     ],
-    "promptProse": "A morning gust lifts two labels from the herb table. Murasame pins one label with the corner of a book and reaches out for the other. Her open white silk-gauze wrap lies loosely over the shoulders of a fully opaque white cotton day dress. Only the fine outer hem of the wrap glows in the sunlight.",
-    "animaCaption": "The book holds one label flat while her other hand catches the one lifting off the table.",
+    "promptProse": "She perches forward on a low wooden stool beside the garden workbench, looking down intently as she pins one fluttering herb label under a thick notebook corner and catches a second strip with her free hand. Freshly cut rosemary sprigs, a clay mortar, and small terracotta seedling pots line the sun-warmed planks directly in front of her. Damp soil crumbs, twine coils, and a tiny brass pruning clipper rest carelessly among drifted morning leaves. A bamboo garden fence and dewy herb beds border the left side, an open wooden tray occupies the right edge, and a moss-covered shrine eave rises softly in the background. Crisp golden morning light slashes across cool shaded greenery as a brisk breeze rustles paper tags, filmed from a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She sits leaning forward on a low wooden stool at an herb table, gazing down while pinning one wooden label beneath a notebook corner and steadying another. Cut rosemary sprigs, a clay mortar, and tiny terracotta pots crowd the sunlit planks ahead of her. Loose soil grains, twine loops, and brass shears sit scattered beside stray morning leaves. A bamboo fence and dewy beds anchor the left, a wooden sorting tray rests right, and mossy shrine eaves rise behind. Golden sunrise cuts through cool garden shade as breeze tugs the tags, captured in a candid elevated three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "white dress",
-      "shawl",
-      "standing",
-      "reaching",
-      "paper",
-      "book",
-      "table",
-      "garden",
-      "sunlight",
-      "morning",
-      "cowboy shot"
+      "sitting on wooden stool",
+      "leaning forward",
+      "looking down",
+      "herb labels",
+      "open notebook",
+      "garden workbench",
+      "rosemary sprigs",
+      "clay mortar",
+      "terracotta pots",
+      "damp soil crumbs",
+      "twine coils",
+      "brass pruning shears",
+      "bamboo fence",
+      "mossy shrine eaves",
+      "morning leaves",
+      "dewy greenery",
+      "golden morning light",
+      "dappled sunlight",
+      "cool garden shade",
+      "morning breeze",
+      "weathered wood grain",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "rustic botanical workspace",
+      "natural textures",
+      "crisp shadows",
+      "quiet morning"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.84,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "open notebook pinning down wooden herb labels",
+        "bbox": [
+          0.58,
+          0.28,
+          0.75,
+          0.48
+        ]
+      },
+      {
+        "caption": "terracotta seedling pots and clay mortar",
+        "bbox": [
+          0.48,
+          0.64,
+          0.74,
+          0.88
+        ]
+      },
+      {
+        "caption": "wooden sorting tray on the right edge",
+        "bbox": [
+          0.62,
+          0.08,
+          0.82,
+          0.26
+        ]
+      }
     ]
   }
 }

@@ -1,56 +1,64 @@
 {
   "kind": "blueprint",
   "id": "wuwa_carlotta_sc02",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3202,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "戴长手套手持羽毛假面置于颊侧，含笑凝视",
+    "action": "侧身坐在二层舞会包厢椅上，低头整理手中银羽威尼斯面具的丝带",
     "adult": false,
-    "animaCaption": "Beneath a glittering crystal chandelier in a grand ballroom, she lowers an ornate feathered masquerade mask in her white opera-gloved hand and offers a confident, enigmatic smile.",
-    "camera": "中近景，微仰拍，背景舞会宾客虚化",
+    "animaCaption": "Seated angled in a gilded armchair inside an upper opera box, she looks down with a knowing smile while adjusting the ribbons of a silver-feathered Venetian mask. A fluted champagne glass, gilt ball program, pearl clutch, and stray feathers rest on the small side table beside the velvet balcony rail. A grand crystal chandelier illuminates the softly blurred masquerade dancers below to the left while heavy crimson velvet curtains frame the shadowed box on the right. Warm sparkling chandelier light highlights the silver feathers against deep shadow, shot from a slightly elevated three-quarter candid wide angle.",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "索拉里斯日常",
     "characterId": "carlotta_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "金色水晶吊灯璀璨的假面舞会大厅中，珂莱塔戴着白丝长手套轻摘羽毛假面，紫红丝绒拖尾长裙在旋转舞步间流光溢彩。",
+    "description": "拉古那大剧院夜晚假面舞会灯火辉煌，珂莱塔侧身坐在二层丝绒包厢的雕花木椅上，微微前倾靠近包厢护栏，低头轻抚手中银羽威尼斯面具的系带，嘴角浮起一抹耐人寻味的笑意。包厢圆桌上摆着半满香槟笛杯、鎏金舞会节目单与一只珍珠小手包，台面边缘散落着几片掉落的银白细羽与折起的餐巾，左侧大厅中央璀璨水晶吊灯垂落华光并映出下方模糊舞客，右侧则是垂坠深红天鹅绒帷幔的幽暗包厢内侧。",
     "id": "wuwa_carlotta_sc02",
-    "lighting": "水晶吊灯璀璨暖光与珠宝折射星芒",
-    "location": "拉古那大剧院舞会厅",
+    "lighting": "大厅水晶吊灯暖金光辉与深红丝绒包厢柔和暗影",
+    "location": "拉古那大剧院舞会厅二层丝绒包厢",
     "mature": false,
-    "mood": "华丽神秘",
+    "mood": "神秘优雅的歌剧院假面舞会之夜",
     "negativeTokens": [
       "full face mask"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "ragunna_masquerade_dress",
-    "promptProse": "Under a towering crystal chandelier at Ragunna's masquerade ball, Carlotta lowers a silver-feathered Venetian mask with a white opera-gloved hand, her plum velvet gown gleaming in the warm light.",
+    "promptProse": "She sits angled gracefully on a gilded velvet armchair inside an upper-balcony opera box during the masquerade, looking down with a poised, knowing smile as she adjusts the satin ribbons of a silver-feathered Venetian mask in her hands. Beside her on a small round side table rest a fluted champagne glass with rising bubbles, a gilt-stamped ball program, and a compact pearl clutch. Two stray silver feathers and a folded white linen napkin lie casually near the velvet box rail. A massive tiered crystal chandelier blazes over the softly blurred whirl of dancers on the grand ballroom floor to the left, while heavy crimson velvet drapes and ornate gold trim recede into warm shadow on the right. Sparkling chandelier warmth gilds the mask feathers against the rich dim interior; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "long hair",
-      "hair ornament",
-      "earrings",
-      "ball gown",
-      "off-shoulder dress",
-      "purple dress",
-      "white opera gloves",
-      "silver jewelry",
-      "standing",
-      "holding masquerade mask",
-      "removing mask",
-      "confident smile",
-      "looking at viewer",
-      "grand ballroom",
+      "sitting",
+      "armchair",
+      "looking down",
+      "holding mask",
+      "venetian mask",
+      "silver feathers",
+      "knowing smile",
+      "champagne flute",
+      "ball program",
+      "pearl clutch",
+      "side table",
+      "opera box",
+      "velvet curtains",
       "crystal chandelier",
-      "bokeh",
+      "ballroom",
+      "masquerade",
+      "blurred dancers",
+      "gold trim",
+      "indoors",
       "night",
-      "warm lighting",
-      "medium close-up"
+      "warm chandelier light",
+      "rich shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -65,6 +73,32 @@
       "medium close-up"
     ],
     "timeOfDay": "夜晚",
-    "title": "珂莱塔 · 拉古那假面舞会水晶吊灯下摘面具"
+    "title": "珂莱塔 · 假面舞会包厢扶栏整理羽毛面具",
+    "mossCharacterBox": [
+      0.08,
+      0.46,
+      0.97,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Small gilded side table holding a bubbling champagne flute, gilt ball program, and pearl clutch.",
+        "bbox": [
+          0.58,
+          0.12,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "Towering illuminated crystal chandelier hanging above the softly blurred grand masquerade ballroom on the left.",
+        "bbox": [
+          0.02,
+          0.02,
+          0.56,
+          0.4
+        ]
+      }
+    ]
   }
 }

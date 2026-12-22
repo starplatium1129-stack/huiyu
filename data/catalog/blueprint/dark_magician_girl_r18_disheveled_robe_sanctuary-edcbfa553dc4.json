@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_r18_disheveled_robe_sanctuary",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19113,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-06T06:03:59.787249700+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "dark_magician_girl_r18_disheveled_robe_sanctuary",
     "characterId": "dark_magician_girl",
-    "title": "黑魔导女孩 · 魔导圣殿半褪礼装的私密吐息",
+    "title": "黑魔导女孩 · 星阵余晖的圣殿祭坛",
     "category": "成人",
-    "action": "坐于丝绒祭坛长桌边缘，蓝粉魔导衣领褪至腰际、仍留长靴与护腕，微倾身吐息凝望",
+    "action": "轻坐在深蓝丝绒祭坛长桌边缘微微前倾，目光垂向桌面星光残阵",
     "location": "星光法阵尚未散尽的私密魔导圣殿内室",
     "timeOfDay": "深夜",
-    "lighting": "摇曳烛光与淡金魔法余辉映照微红胸口与锁骨，深蓝圣殿拱壁沉入柔暗阴影",
-    "camera": "pov, medium shot, intimate eye-level framing",
-    "mood": "炽热动情、带着战后私密奖赏与羞怯放纵的强烈反差",
+    "lighting": "法阵散发的冰蓝星辉自下而上映亮轮廓，远端壁龛紫金烛光摇曳",
+    "camera": "略低斜侧广角抓拍，前景悬浮光尘虚化，空间宏大深邃",
+    "mood": "神秘瑰丽、余韵未散的魔法圣殿深夜氛围",
     "adult": true,
     "sampleRating": "R18",
     "kreaStyleHint": "r18_sensual_cg",
     "animaStyleHint": "r18_sensual_cg",
-    "description": "决斗落幕后的私密圣殿重归寂静，空气中仍浮动着几缕微暖的金色魔力光尘。黑魔导女孩坐上铺着深红丝绒布的祭坛长桌边缘，蓝粉过膝长靴轻轻晃荡，双臂还套着标志性的宽袖护腕。她松开露肩蓝粉魔导上衣将其褪至腰间，饱满柔软的胸口在烛火与星辉下完全敞露，双颊透出动人的红晕，唇瓣微张地朝走近的你伸出手。",
+    "description": "星光法阵尚未散尽的私密魔导圣殿内室里，深蓝丝绒祭坛长桌边缘闪烁着点点微光。她轻盈地坐在长桌边沿微微前倾，目光专注垂向桌面上缓缓旋转的星纹残光与水晶球，氛围神秘而静谧。",
     "outfitId": "standard",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,22 +37,38 @@
       "r18"
     ],
     "promptTokens": [
-      "pov",
-      "medium shot",
-      "sitting on velvet-draped altar table",
-      "leaning slightly forward",
-      "heavy blush",
-      "parted lips",
-      "moist emerald eyes",
-      "looking at viewer",
-      "secluded arcane sanctuary interior",
-      "flickering candles",
-      "faint drifting golden magic motes",
-      "warm intimate shadows"
+      "perching on table",
+      "leaning forward",
+      "looking down",
+      "gazing aside",
+      "velvet altar table",
+      "fading starlight runes",
+      "crystal orb",
+      "parchment scrolls",
+      "violet taper candles",
+      "brass astrolabe",
+      "glowing glass phials",
+      "obsidian pillars",
+      "stained glass rosette",
+      "tiered bookshelves",
+      "swirling luminous specks",
+      "magic sanctuary",
+      "cyan starlight",
+      "violet candle glow",
+      "deep shadows",
+      "arcane atmosphere",
+      "dramatic lighting",
+      "mysterious mood",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "late night",
+      "fantasy interior"
     ],
     "negativeTokens": [],
-    "promptProse": "Captured in an intimate first-person medium shot inside a candlelit arcane sanctuary filled with fading golden magic motes, Dark Magician Girl sits perched on the edge of a velvet-draped table leaning slightly toward the viewer with heavy blush and breathless, parted lips.",
-    "animaCaption": "Sitting on the edge of a velvet-draped sanctuary table in warm candlelight, her blue-and-pink magician bodice is pulled down to her waist leaving her breasts bare while her detached sleeves, gold neck ring, wizard hat, and blue thigh boots remain on as she gazes breathlessly at the viewer.",
+    "promptProse": "She perches delicately on the edge of a velvet-draped altar table inside a glowing magic sanctuary, leaning slightly forward to look down at fading geometric starlight etched across the dark wood. An iridescent crystal orb and scattered parchment scrolls rest immediately beside her fingertips on the carved tabletop. Arcane clutter includes dripping violet taper candles, a brass astrolabe tilted sideways, and tiny corked glass phials shimmering with cerulean dust. On the left soaring carved obsidian pillars frame arched stained rosettes, while to the right swirling silver runes dissipate slowly toward tiered bookshelves. Cool cyan starlight cuts dramatically against warm violet candlelight as luminous specks spiral upward in a low-angle candid wide shot with layered depth.",
+    "animaCaption": "She sits perched on a velvet-draped altar table in a secret magic chamber, leaning forward to gaze down at fading starlight runes. An iridescent crystal orb and curled parchment scrolls lie right beside her hand. Arcane details include dripping violet candles, a brass astrolabe, and small glowing glass phials. Carved obsidian pillars rise along the left, while silver runes drift toward tall bookshelves on the right. Cool cyan starlight contrasts against warm violet candle glow as sparkling dust floats upward in a low-angle candid wide shot.",
     "nsfwTokens": [
       "wizard hat",
       "gold choker",
@@ -66,6 +82,41 @@
       "nsfw"
     ],
     "nsfwProse": "Her strapless blue-and-pink magician bodice is pulled down around her waist, leaving her bare breasts and flushed chest completely exposed in the candlelight while she still wears her wizard hat, gold neck ring, detached sleeves, and blue thigh-high boots.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "iridescent crystal orb and parchment scrolls",
+        "bbox": [
+          0.56,
+          0.62,
+          0.84,
+          0.9
+        ]
+      },
+      {
+        "caption": "obsidian pillar and stained glass rosette",
+        "bbox": [
+          0.06,
+          0.03,
+          0.68,
+          0.25
+        ]
+      },
+      {
+        "caption": "violet candles and brass astrolabe on shelf",
+        "bbox": [
+          0.34,
+          0.72,
+          0.88,
+          0.96
+        ]
+      }
+    ]
   }
 }

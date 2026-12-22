@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_chisa_sc10",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3910,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "全裸仰卧纯白棉质床单，双手轻按床单羞赧喘息",
+    "action": "侧坐在铺着纯白棉质被褥的床沿，双手轻按软绵的枕侧，微微转头望向窗台外洒满月色的校园树影",
     "adult": true,
-    "animaCaption": "Lying completely nude on crisp white cotton sheets with her straight black hair spread out beneath her, she gazes up with teary red eyes, parted lips, and a bright crimson blush in soft moonlight.",
-    "camera": "中近景，俯视视角",
+    "animaCaption": "She sits sideways on a dormitory bed covered in white blankets, resting her hands on the mattress while looking away toward the moonlit window. A wooden desk holds an unlit lamp, an open textbook with a ruler, and a ceramic mug on a coaster. Stacked paperbacks, coiled earbuds beside a glowing clock, and a windowsill succulent add everyday clutter. A light window curtain drifts on the left, a shelf of binders lines the right, and tree branches silhouette outside in the background. Cool moonlight sweeps across the white blankets as the curtain sways gently in a slightly elevated wide shot.",
+    "camera": "微俯拍斜角广角构图，突出月光带与轻盈的窗帘动感",
     "category": "深层欢愉",
     "characterId": "chisa_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "月光静静洒进学生宿舍的纯白棉质床单上，全裸的千咲乌黑长发铺散枕畔，仅留发间绯红缎带，双颊绯红泛泪仰望镜头。",
+    "description": "深夜的学院宿舍十分宁静，淡蓝色月光斜照在洁白的床单与书桌上，桌角台灯已熄灭，只余夜风轻拂窗帘。",
     "id": "wuwa_chisa_sc10",
-    "lighting": "窗外清冷银月与床头小夜灯暖光",
-    "location": "星炬学院宿舍月光白床单",
+    "lighting": "清冷月光斜铺在洁白床单与木地板上，与走廊门缝透出的极微弱暖光形成对比",
+    "location": "星炬学院宿舍卧室",
     "mature": true,
-    "mood": "纯情沉沦",
+    "mood": "纯净、安静、略带深夜的温柔惆怅",
     "negativeTokens": [
       "clothes",
       "censored"
@@ -34,31 +34,38 @@
       "sweat"
     ],
     "outfitId": "dormitory_moonlight_nude_r18",
-    "promptProse": "Resting completely unclothed on white cotton sheets in her moonlit dormitory room, Chisa spreads her long black hair across the pillow, wearing only her crimson hair ribbon as she blushes deeply.",
+    "promptProse": "She sits sideways along the edge of a neat dormitory bed covered in crisp white cotton blankets, resting her palms softly on the mattress while looking away toward the moonlit casement window. On a wooden desk sit an unlit lamp, an open textbook with a ruler, and a ceramic mug on a coaster. A neatly stacked pile of paperbacks, coiled earbuds beside a clock, and a potted succulent add student clutter. To the left flows a airy white curtain billowing slightly inward, to the right rests a built-in shelf lined with binders and framed snapshots, and dark leafy tree branches silhouette against the pale sky behind her. Cool silver moonlight washes diagonally across the soft white blankets as the curtain sways gently in the breeze, framed from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "long hair",
-      "hair spread out",
-      "blunt bangs",
-      "red hair ribbon",
-      "nude",
-      "completely nude",
-      "bare breasts",
-      "nipples",
-      "lying",
-      "on back",
-      "spread legs",
-      "heavy blush",
-      "teary eyes",
-      "parted lips",
-      "looking at viewer",
-      "bed",
-      "white cotton sheets",
-      "moonlight",
-      "soft lighting",
-      "from above",
-      "medium close-up"
+      "sitting on bed edge",
+      "looking away",
+      "off-camera gaze",
+      "white cotton blanket",
+      "dormitory bed",
+      "wooden desk",
+      "desk lamp",
+      "open textbook",
+      "ceramic mug",
+      "cork coaster",
+      "stacked books",
+      "earbuds",
+      "digital clock",
+      "potted succulent",
+      "windowsill",
+      "billowing curtain",
+      "casement window",
+      "bookshelf binders",
+      "tree branches",
+      "silver moonlight",
+      "soft shadows",
+      "night breeze",
+      "student dormitory",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "quiet night mood",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -77,6 +84,41 @@
       "medium close-up"
     ],
     "timeOfDay": "深夜",
-    "title": "千咲 · 星炬宿舍月光白床单全裸仰躺"
+    "title": "千咲 · 星炬宿舍月光白床单的夜半沉思",
+    "mossCharacterBox": [
+      0.15,
+      0.27,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden desk with textbook and ceramic mug",
+        "bbox": [
+          0.46,
+          0.66,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "moonlit casement window with swaying curtain",
+        "bbox": [
+          0.06,
+          0.02,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "small potted succulent on windowsill",
+        "bbox": [
+          0.48,
+          0.14,
+          0.64,
+          0.24
+        ]
+      }
+    ]
   }
 }

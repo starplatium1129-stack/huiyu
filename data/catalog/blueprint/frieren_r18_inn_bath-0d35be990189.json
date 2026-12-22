@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "frieren_r18_inn_bath",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 109,
   "createdAt": null,
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "frieren_r18_inn_bath",
-    "title": "芙莉莲 · 旅店浴后·千年的精灵与炉火",
+    "title": "芙莉莲 · 炉火余韵的微湿长发",
     "category": "成人",
     "characterId": "frieren",
-    "description": "北国旅店温暖的木质客房里，壁炉柴火发出噼啪轻响。刚沐浴完毕的芙莉莲仅披着半敞的白色法袍坐在床沿，修长莹润的雪白尖耳因热气而泛着可爱的淡粉色——「人类的体温总是这么温暖呢。……今晚如果想靠过来的话，我也不会拒绝就是了。」",
-    "location": "北境古老旅店客房",
-    "action": "刚沐浴完披着半敞的白色法袍坐在床沿，湿润白发披散，精灵尖耳泛着淡粉微红",
+    "description": "北境古老旅店的客房里，壁炉余烬与蜡烛光交织着淡淡的温热水汽。她安静坐在木床边缘，微湿的银白发丝自然披散在肩头，身旁搁着折叠整齐的亚麻布，目光恬淡望向桌面上晃动的烛光与蒸腾的热水木桶。",
+    "location": "北境古老旅店带壁炉余烬与木桶水汽的客房床沿",
+    "action": "安静坐在木床沿，微湿白发披散，目光恬淡望向烛光与热气",
     "timeOfDay": "夜晚",
-    "lighting": "壁炉熊熊柴火映出温暖橙红光影，营造出极为私密的暖意",
-    "camera": "high angle, from above, looking up, intimate cowboy shot, depth of field",
-    "mood": "私密温存",
+    "lighting": "壁炉低沉红光与桌上黄铜烛台火苗相映，空气中弥漫柔和水汽光晕",
+    "camera": "略高侧后方三分之二广角，前景热气与木桶沿微虚，层次温润",
+    "mood": "安详松弛、洗去旅途寒意后的静谧夜间氛围",
     "sceneTags": [
       "wooden_inn",
       "fireplace",
@@ -31,30 +31,39 @@
       "looking_up",
       "depth_of_field"
     ],
-    "promptProse": "Seen from a gentle high-angle perspective beside the wooden bed, she sits at the edge with wet hair resting over her shoulders and looks up with a calm, welcoming expression. Fireplace light warms her open robe and the wooden frame.",
+    "promptProse": "She sits calmly along the edge of a sturdy oak bed inside a northern inn room, resting her palms beside a folded linen cloth while looking thoughtfully sideways at a flickering brass candlestick on the table. Damp silver hair trails softly over her shoulders in the lingering warmth of a nearby cedar soaking tub brimming with steaming warm water. Authentic inn details include a wooden ladle resting across the tub rim, a small ceramic soap dish, and an open travel trunk peeking from under the bench. On the left stone hearth embers glow faintly orange across wide timber planks, while to the right dark shutters muffle howling winter winds outside. Warm candlelight melts gently into cool indigo window drafts as thin steam ribbons drift smoothly upward in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult",
-      "open robe",
-      "topless",
-      "wet hair",
-      "sitting",
-      "on bed",
-      "inn",
-      "firelight",
-      "cowboy shot",
-      "white robe",
-      "gold trim",
-      "looking at viewer",
-      "calm expression",
-      "from above",
-      "high angle",
-      "looking up",
-      "depth of field"
+      "sitting on bed",
+      "hands near cloth",
+      "looking sideways",
+      "gazing aside",
+      "oak inn bed",
+      "folded linen cloth",
+      "cedar soaking tub",
+      "warm water",
+      "rising steam",
+      "wooden ladle",
+      "ceramic soap dish",
+      "brass candlestick",
+      "flickering flame",
+      "open travel trunk",
+      "stone hearth embers",
+      "timber floorboards",
+      "dark window shutters",
+      "warm candlelight",
+      "cool indigo shadows",
+      "ancient northern inn",
+      "peaceful steamy mood",
+      "soft haze",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "night",
+      "fantasy interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "fireplace, soft lighting, elf_ears, bare_shoulders, bathrobe, blushing",
@@ -76,6 +85,41 @@
       "pointy_ears",
       "gold_earrings"
     ],
-    "animaCaption": "Captured from a gentle high-angle bedside perspective, her wet hair rests over her shoulders as she looks up from the wooden bed edge."
+    "animaCaption": "She sits quietly on a sturdy oak bed in an old northern inn, hands resting near a folded linen cloth while gazing sideways at a flickering brass candlestick. Damp hair drapes softly in the warmth of a cedar soaking tub filled with steaming water. Inn details include a wooden ladle on the tub rim, a ceramic soap dish, and an open travel trunk. Faint hearth embers glow orange on the left, while dark window shutters seal out winter night on the right. Soft candlelight blends with cool shadows as delicate steam rises gently in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.25,
+      0.9,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming cedar soaking tub with wooden ladle",
+        "bbox": [
+          0.46,
+          0.64,
+          0.92,
+          0.96
+        ]
+      },
+      {
+        "caption": "stone hearth embers glowing warm orange",
+        "bbox": [
+          0.34,
+          0.02,
+          0.86,
+          0.23
+        ]
+      },
+      {
+        "caption": "flickering brass candlestick on oak table",
+        "bbox": [
+          0.16,
+          0.72,
+          0.44,
+          0.9
+        ]
+      }
+    ]
   }
 }

@@ -1,43 +1,57 @@
 {
   "kind": "blueprint",
   "id": "amiya_daily_library_bookmark",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1997,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-08T11:30:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "amiya_daily_library_bookmark",
-    "title": "阿米娅 · 暂时不谈工作",
-    "description": "休息室靠窗的位置很安静。阿米娅用一张浅蓝书签夹住读到的那页，合上书看向你，示意旁边的椅子还空着。",
+    "title": "阿米娅 · 阅读室的午后喘息",
+    "description": "休息日午后的舰上阅读室里，她坐在柔软的扶手沙发上合起夹好书签的旧书，安静偏头望向舷窗外流动的云层。",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "reading room",
-      "by window",
-      "wooden table",
-      "closing book",
-      "blue bookmark",
-      "empty chair",
-      "looking at viewer",
-      "gentle smile",
-      "bookshelves",
-      "soft window daylight",
-      "warm afternoon light",
-      "medium shot",
-      "depth of field"
+      "sitting in lounge chair",
+      "holding closed book",
+      "looking out window",
+      "off-camera gaze",
+      "sci-fi reading lounge",
+      "teal armchair",
+      "paper bookmark",
+      "panoramic viewport",
+      "rounded side table",
+      "white porcelain teapot",
+      "glass coaster",
+      "folded soft blanket",
+      "wooden pencil",
+      "pocket notebook",
+      "tea sachet",
+      "brushed steel panels",
+      "recessed bookshelves",
+      "drifting clouds",
+      "diffused daylight",
+      "warm wall sconces",
+      "peaceful pause",
+      "afternoon rest",
+      "soft shadows",
+      "clean modern sci-fi",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "reflective metal",
+      "quiet interior"
     ],
-    "promptProse": "Framed in a calm eye-level medium shot beside a bright reading-room window, Amiya sits at the wooden table closing her book around a pale blue bookmark and looking warmly toward the viewer, with an empty chair waiting beside her. Soft afternoon daylight streams through the window, illuminating her gentle smile and the quiet bookshelves behind.",
-    "animaCaption": "In a calm medium shot by the reading-room window, she sits closing a book over a pale blue bookmark and smiles gently at the viewer beside an empty chair in soft afternoon daylight.",
-    "camera": "relaxed eye-level medium shot across sunlit reading table with empty chair beside her",
-    "recommendedSize": "1216x832",
-    "lighting": "soft window daylight",
-    "location": "罗德岛阅读休息室",
+    "promptProse": "She settles back into a curved teal lounge chair resting a closed hardcover book with a protruding ribbonless paper bookmark across her lap, looking sideways out the panoramic viewport. A small rounded side table holds a white porcelain teapot and a delicate glass coaster beside a folded soft blanket. A stray pencil, a tucked pocket notebook, and a slightly crumpled tea leaf sachet rest casually near the table rim. Brushed steel wall panels and recessed warm shelf alcoves line the left background, while the wide angled viewport opens onto drifting clouds on the right. Cool airy daylight balances soft recessed ceiling warmth as light glints over brushed metal in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She settles comfortably into a curved teal lounge chair holding a closed book marked with a paper slip, looking out the wide viewport. A small side table supports a white porcelain teapot and glass coaster beside a folded soft blanket. A wooden pencil, a pocket notebook, and a tiny tea sachet sit carelessly on the tabletop. Brushed steel alcoves and book shelves frame the left wall, while bright drifting clouds fill the right viewport. Cool afternoon daylight mixes with soft warm interior sconces in a slightly elevated three-quarter candid wide shot.",
+    "camera": "略高角度侧前方宽景，景深柔美，宽画幅",
+    "recommendedSize": "1536x960",
+    "lighting": "宽幅舷窗透入柔和明亮的午后漫射天光，室内金属与木饰面温润",
+    "location": "舰上安静的阅读休息室",
     "characterId": "amiya",
     "outfitId": "restday_knit",
-    "action": "合上夹好书签的书，望向空椅旁的你",
+    "action": "合上夹好书签的书靠坐沙发，偏头望向舷窗外远方",
     "timeOfDay": "休息日午后",
-    "mood": "安静欢迎",
+    "mood": "松弛、治愈、片刻宁静",
     "category": "日常相处",
     "sceneTags": [
       "sitting",
@@ -55,6 +69,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.27,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "panoramic angled viewport revealing bright drifting sky clouds",
+        "bbox": [
+          0.06,
+          0.67,
+          0.68,
+          0.97
+        ]
+      },
+      {
+        "caption": "rounded side table with white porcelain teapot and notebook",
+        "bbox": [
+          0.6,
+          0.03,
+          0.93,
+          0.27
+        ]
+      },
+      {
+        "caption": "recessed bookshelf alcove built into brushed steel wall",
+        "bbox": [
+          0.08,
+          0.02,
+          0.56,
+          0.24
+        ]
+      }
     ]
   }
 }

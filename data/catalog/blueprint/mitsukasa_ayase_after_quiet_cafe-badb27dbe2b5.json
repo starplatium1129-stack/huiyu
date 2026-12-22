@@ -1,43 +1,57 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_after_quiet_cafe",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2500,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-08T13:25:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "mitsukasa_ayase_after_quiet_cafe",
     "characterId": "mitsukasa_ayase",
     "outfitId": "blue_jacket",
     "title": "三司绫濑 · 不用维持的笑容",
     "category": "恋爱后日谈",
-    "description": "咖啡馆的角落没有镜头，也没有等待回应的人。绫濑低头尝了一口饮料，听你说完笑话才抬起眼，露出一个很自然的笑。",
+    "description": "静谧的午后咖啡馆角落木桌前，她放松地坐着低头轻啜热饮，嘴角自然浮现不必勉强维持的柔和笑意。",
     "location": "quiet cafe corner",
-    "action": "绫濑低头尝了一口饮料，听你说完笑话才抬起眼，露出一个很自然的笑",
+    "action": "坐在静谧咖啡馆角落木桌前低头品尝热饮，嘴角浮现自然放松的笑意",
     "timeOfDay": "afternoon",
-    "lighting": "window light",
-    "camera": "first-person across-table three-quarter angle past steaming coffee mugs in hazy afternoon window glow, medium shot",
-    "mood": "亲昵",
-    "promptProse": "Framed from an intimate first-person slightly elevated angle across a small wooden table in a quiet cafe corner, Ayase shares a genuine unguarded smile past two steaming mugs while afternoon sun filters through sheer curtains in a soft dreamlike glow.",
+    "lighting": "斜射进木格窗棂的午后暖阳与室内柔和吊灯交融，在桌面杯盏间映出温润光泽",
+    "camera": "slightly elevated three-quarter candid wide shot, creamy bokeh, depth of field，宽画幅",
+    "mood": "松弛、治愈、带着恋爱后日谈般的安静暖意",
+    "promptProse": "She sits relaxed in a cushioned wooden corner chair at a quiet cafe table, holding a warm ceramic latte mug gently near her chin while looking down at the delicate foam art with a quiet, effortless smile. Beside her rests a small porcelain plate with a half-eaten slice of pound cake, a silver teaspoon, and a folded paper napkin. A small glass sugar jar, faint cup rings on the scarred walnut tabletop, and a closed pocket notebook add understated everyday warmth. Timber-framed street windows glow softly along the left wall, potted ferns and exposed brick texture line the right, and a cozy espresso counter with glowing pendant lamps blurs gently in the background. Warm golden afternoon daylight mixes with soft tungsten shadows as faint steam rises from the cup in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "secluded cafe corner",
-      "small wooden table",
-      "two steaming mugs",
-      "sitting relaxed",
-      "genuine warm smile",
-      "looking at viewer",
-      "sheer curtains",
+      "sitting in cafe chair",
+      "holding ceramic mug",
+      "looking down",
+      "gentle smile",
+      "relaxed posture",
+      "walnut wooden table",
+      "latte foam art",
+      "porcelain cake plate",
+      "pound cake slice",
+      "silver teaspoon",
+      "glass sugar jar",
+      "pocket notebook",
+      "subtle cup rings",
+      "timber-framed windows",
+      "potted ferns",
+      "exposed brick wall",
+      "espresso counter",
+      "warm pendant lamps",
+      "rising coffee steam",
       "afternoon sunlight",
-      "hazy soft glow",
-      "quaint interior",
-      "pov",
-      "slightly high angle",
+      "soft tungsten glow",
+      "warm muted tones",
+      "creamy bokeh",
+      "quiet cafe corner",
+      "slightly elevated angle",
       "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
-    "animaCaption": "Framed from an intimate first-person slightly elevated across-table angle past two steaming mugs, she relaxes in hazy afternoon curtain light with an unguarded genuine smile.",
-    "recommendedSize": "832x1216",
+    "animaCaption": "She sits comfortably in a wooden corner cafe chair, holding a ceramic latte mug softly while looking down at the foam art with a natural, relaxed smile. A porcelain plate of pound cake, a silver teaspoon, and a folded napkin sit across the walnut tabletop. A glass sugar jar, subtle cup rings, and a closed pocket notebook create believable quiet-afternoon detail. Wood-framed windows glow on the left, potted ferns and exposed brick line the right, and an espresso bar blurs warmly in the background. Soft window daylight blends with warm pendant lamp shadows as steam curls upward in a slightly elevated three-quarter wide shot.",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -54,6 +68,41 @@
       "pov",
       "slightly_high_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic latte mug and porcelain cake plate on walnut table",
+        "bbox": [
+          0.58,
+          0.42,
+          0.88,
+          0.76
+        ]
+      },
+      {
+        "caption": "timber-framed cafe window with soft afternoon daylight",
+        "bbox": [
+          0.06,
+          0.02,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "potted indoor fern beside the exposed brick wall",
+        "bbox": [
+          0.22,
+          0.74,
+          0.68,
+          0.96
+        ]
+      }
     ]
   }
 }

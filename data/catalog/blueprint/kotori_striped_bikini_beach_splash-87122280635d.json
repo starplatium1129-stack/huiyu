@@ -1,61 +1,94 @@
 {
   "kind": "blueprint",
   "id": "kotori_striped_bikini_beach_splash",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2781,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "kotori_striped_bikini_beach_splash",
     "characterId": "kotori_itsuka",
     "outfitId": "summer_sunlit_striped_bikini",
-    "title": "五河琴里 · 夏日浪花红白条纹比基尼的灵动笑颜",
+    "title": "五河琴里 · 夏日海滩浪花的灵动戏水",
     "category": "Date A Live",
-    "description": "阳光璀璨的蔚蓝海滩，琴里身穿红白细条纹挂脖比基尼，含着棒棒糖在海浪中奔跑，双马尾随着步伐如赤色火焰般跳跃。",
-    "recommendedSize": "832x1216",
+    "description": "阳光灿烂的热带碧海白沙滩上，她屈膝坐在退潮浅浪里，双手轻拍水面溅起晶莹水花，侧颜灿烂大笑。",
+    "recommendedSize": "1536x960",
     "location": "热带碧海白沙滩",
-    "action": "踏着飞溅的白浪奔跑，单手轻按泳衣下摆，侧头露出调皮灿烂的笑容",
+    "action": "屈膝坐在退潮白沙滩浅浪里，双手轻拍水面溅起水花，侧颜灿烂大笑",
     "timeOfDay": "夏日正午",
-    "lighting": "强烈的夏日阳光照耀，海面如碎金般闪耀",
-    "camera": "dynamic eye-level wide full-body shot along sunlit tropical surf catching playful splash",
-    "mood": "活泼灵动，元气满满",
-    "promptProse": "Kotori Itsuka dashes energetically across the shimmering white sands into the frothy sea foam on a sun-drenched summer beach. Wearing a lively red-and-white candy-striped halterneck bikini, her fiery crimson twintails whip excitedly in the ocean gale. Splashing clear sea water with bare feet, she glances back over her shoulder with an uninhibited, mischievous grin under the tropical sky.",
+    "lighting": "明澈正午阳光直射清透浅海，溅起的水花与白沙折射出耀眼银白高光",
+    "camera": "low-angle dynamic three-quarter view, candid wide shot, fast shutter motion，宽画幅",
+    "mood": "明亮、元气、盛夏碧海浪花间的肆意欢笑",
+    "promptProse": "She sits playfully with knees bent in the sparkling shallow surf of a tropical beach, slapping both palms into clear turquoise water to kick up bright droplets while laughing sideways in midday sun. A colorful inflatable beach ring drifts lazily behind her alongside pale seashells half-buried in wet sand. Foamy receding wave lines, glistening water spray mid-air, and tiny coral fragments texture the shoreline near her feet. On the left, powdery white sand curves toward palm shadows and a folded sun umbrella; on the right, translucent turquoise waves roll toward deeper azure water; overhead in the background, puffy cumulus clouds float across a bright summer sky. Direct tropical sunlight flashes off sparkling droplets against cool aquamarine shadows as splashes freeze crisply, shot from a low-angle dynamic three-quarter wide shot.",
     "promptTokens": [
-      "tropical white beach",
-      "turquoise ocean",
-      "shallow waves",
-      "running",
-      "splashing sea water",
-      "barefoot",
-      "holding swimsuit hem",
-      "fluttering twintails",
-      "looking back",
-      "looking at viewer",
-      "vibrant mischievous grin",
-      "summer noon",
-      "bright tropical sunlight",
-      "sparkling sea spray",
-      "wide shot",
-      "full body",
-      "depth of field"
+      "sitting in shallow surf",
+      "knees bent laughing sideways",
+      "splashing water with hands",
+      "sparkling water droplets",
+      "tropical white sand beach",
+      "clear turquoise waves",
+      "inflatable beach ring",
+      "pale smooth seashells",
+      "receding white sea foam",
+      "tiny coral fragments",
+      "wet glistening sand",
+      "near her feet",
+      "swaying palm shadows",
+      "distant sun umbrella",
+      "deep azure horizon",
+      "puffy summer cumulus clouds",
+      "brilliant blue sky",
+      "direct tropical sunlight",
+      "aquamarine wave shadows",
+      "crisp frozen splash motion",
+      "energetic summer joy",
+      "low-angle view",
+      "dynamic three-quarter view",
+      "candid wide shot",
+      "fast shutter clarity",
+      "photo background",
+      "bright seaside laughter"
     ],
     "negativeTokens": [],
-    "animaCaption": "In a dynamic eye-level wide full-body shot on a sunlit tropical beach, she dashes barefoot through splashing turquoise waves glancing back with a bright mischievous grin in vivid midday sun.",
+    "animaCaption": "She sits laughing with bent knees inside shallow clear tropical surf, splashing both hands against the water as bright droplets leap sideways through the sunny air. A bright inflatable swim ring floats nearby beside pale seashells resting in glistening wet sand. White receding foam, sparkling spray beads, and tiny coral bits cover the shore near her feet. Powdery white sand and palm shadows stretch left, bright turquoise waves roll right, and puffy summer clouds tower across the blue sky behind. Direct tropical sunlight flashes across crisp frozen splashes in a low-angle dynamic wide shot.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sceneTags": [
-      "tropical_beach",
-      "ocean",
-      "shallow_waves",
-      "running",
-      "splashing_water",
-      "barefoot",
-      "looking_back",
-      "vibrant_grin",
-      "summer_sunlight",
-      "wide_shot"
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a colorful inflatable beach ring drifting on shallow surf",
+        "bbox": [
+          0.46,
+          0.68,
+          0.7,
+          0.88
+        ]
+      },
+      {
+        "caption": "a folded beach umbrella resting on distant white sand",
+        "bbox": [
+          0.22,
+          0.06,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "sparkling suspended water splashes arcing beside her hands",
+        "bbox": [
+          0.58,
+          0.16,
+          0.84,
+          0.38
+        ]
+      }
     ]
   }
 }

@@ -1,53 +1,97 @@
 {
   "kind": "blueprint",
   "id": "power_hoodie_pajamas_sofa_cat_nap",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2687,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "power_hoodie_pajamas_sofa_cat_nap",
     "characterId": "power",
     "outfitId": "fleece_cat_hoodie_pajamas",
-    "title": "帕瓦 · 客厅沙发的毛绒猫耳睡衣瘫坐",
+    "title": "帕瓦 · 客厅沙发的懒散抱猫时光",
     "category": "休闲时光",
-    "description": "公寓客厅散乱的沙发上，零食袋散落一角。帕瓦身穿带有猫耳朵的珊瑚绒大号连帽睡衣，大咧咧地瘫坐在沙发扶手上，单腿翘在茶几边。头顶细长的红色血魔犄角从兜帽中戳出来，金红色的发丝蓬乱搭在胸口。她怀里抱着猫咪喵子，嘴里咬着半块肉干，金红交错的十字眼眸向你翻了个傲慢又可爱的白眼，嘟囔着命令你给她倒果汁。",
-    "action": "身穿带有猫耳朵的珊瑚绒大号连帽睡衣，大咧咧地瘫坐在沙发扶手上",
-    "recommendedSize": "832x1216",
-    "location": "messy lived-in apartment living room with snack bags and cushions",
+    "description": "午后略显凌乱的公寓客厅，阳光透过半拉百叶窗洒在软垫沙发上。她大咧咧瘫坐抱紧窝在怀里的猫咪，低头专注啃着酥脆零食。",
+    "action": "大咧咧瘫坐在堆满零食袋的客厅沙发上怀抱猫咪，低头啃零食",
+    "recommendedSize": "1536x960",
+    "location": "堆满零食袋与软垫的居家公寓客厅",
     "timeOfDay": "afternoon",
-    "lighting": "warm cozy indoor sunlight streaming through cluttered living room window",
-    "camera": "cowboy_shot",
-    "mood": "搞怪灵动",
-    "promptProse": "Sprawled lazily across an apartment sofa in oversized cat-eared fleece pajamas, Power clutches her cat Meowy. Her red demon horns poke through the hood as she gnaws on a snack, glaring affectionately with cross-patterned eyes. Warm afternoon sunlight streams through the living room window across the worn sofa, casting sleepy golden rays over her sprawled hoodie and snoozing cat.",
+    "lighting": "斜射进百叶窗的暖金色午后日光与室内柔影",
+    "camera": "略高斜侧广角抓拍，前景自然虚化",
+    "mood": "慵懒随性、生活感十足",
+    "promptProse": "She slouches lazily across a plush sagging sofa in a cluttered apartment living room, cradling a sleepy curled cat against her chest while looking down to nibble a crunchy cracker held between her fingers. A half-empty foil chip bag sits propped beside a tilted ceramic mug on the low walnut coffee table directly in front of her. Crumpled receipt slips, scattered potato crisp crumbs, a tossed TV remote, and a tangled charging cable crowd the cushioned edge and tabletop. To the left, sunlit horizontal blinds stripe dust motes across potted houseplants, while on the right a soft blanket piles near stacked cardboard storage boxes and a scuffed baseboard wall. Warm late-afternoon sunbeams carve bright golden bands against cool blue-gray corner shadows as the cat's ear twitches faintly, shot from a slightly high oblique candid wide angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "red horns",
-      "horns",
-      "yellow eyes",
-      "pajamas",
-      "hoodie",
-      "cat hoodie",
-      "holding cat",
-      "cat",
-      "sitting on couch",
-      "living room",
-      "pouting",
-      "arrogant",
-      "looking at viewer",
-      "cowboy shot",
-      "afternoon light",
-      "sunlight",
-      "window light"
+      "slouching on sofa",
+      "cradling sleepy cat",
+      "looking down",
+      "eating snack",
+      "off-camera gaze",
+      "plush sagging couch",
+      "striped sofa cushions",
+      "soft blanket",
+      "open foil chip bag",
+      "ceramic mug",
+      "walnut coffee table",
+      "potato crisp crumbs",
+      "tv remote",
+      "tangled charging cable",
+      "cardboard storage boxes",
+      "potted houseplants",
+      "window blinds",
+      "striped sunlight",
+      "floating dust motes",
+      "cozy cluttered apartment",
+      "warm afternoon light",
+      "cool corner shadows",
+      "lived-in interior",
+      "wood grain texture",
+      "slightly high angle",
+      "oblique wide shot",
+      "candid framing",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Power lounging lazily on the couch in fluffy cat pajamas holding Meowy, pouting cutely. Warm afternoon sunlight streams through the living room window across the worn sofa, casting sleepy golden rays over her sprawled hoodie and snoozing cat.",
+    "animaCaption": "She slouches back into deep sofa cushions, hugging a curled sleepy cat while looking down to bite into a crispy snack in her hand. A crinkly open snack bag and a chunky ceramic mug occupy the cluttered wooden coffee table ahead. Stray crumbs, a loose TV remote, and a folded newspaper spill across the worn upholstery and table edge. On the left, bright window blinds slice across potted greenery, while the right shows stacked boxes and a soft blanket crumpled against the wall. Golden afternoon light slashes across cool shaded corners as floating dust drifts slowly, captured in a high-angle candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.13,
+      0.25,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "curled sleepy domestic cat resting calmly on plush sofa cushions",
+        "bbox": [
+          0.46,
+          0.34,
+          0.72,
+          0.56
+        ]
+      },
+      {
+        "caption": "crinkly open foil snack bag propped beside a ceramic mug on low wooden table",
+        "bbox": [
+          0.64,
+          0.62,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "half-drawn horizontal window blinds casting warm sunlit stripes across indoor greenery",
+        "bbox": [
+          0.14,
+          0.04,
+          0.6,
+          0.24
+        ]
+      }
+    ]
   }
 }

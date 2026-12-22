@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "rosa_arknights_snow_window",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2953,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "rosa_arknights_snow_window",
     "characterId": "rosa_arknights",
     "outfitId": "snow_window_knit",
     "title": "早露 · 窗外第一场雪",
     "category": "泰拉日常",
-    "description": "雪落在窗沿上，很快积起薄薄一层。她把热饮放到一旁，拿布擦去窗上的水汽，给你留出看雪的位置。",
-    "location": "休息室窗边",
-    "action": "捧着热饮望向窗外",
+    "description": "清晨安静的休息室窗边，第一场轻雪正缓缓飘落覆盖窗台边缘，她屈膝坐在软垫宽窗台上，双手捧着冒热气的陶瓷杯，静静望向窗外初雪。",
+    "location": "温馨静谧的休息室大窗边，浅色窗纱、木窗台与飘雪的清晨庭院",
+    "action": "惬意屈膝坐在宽大软垫窗台上，双手环握温热陶瓷热饮杯，侧眸安静凝望窗外飘落的初雪",
     "timeOfDay": "清晨",
-    "lighting": "雪天柔光",
-    "camera": "中景，窗框与雪景入画",
-    "mood": "安宁",
+    "lighting": "室外清冷蓝白雪光与室内暖黄壁灯光晕柔和交融，玻璃角落凝着薄雾",
+    "camera": "略微侧后的宽幅室内构图，以木窗框框出漫天细碎初雪",
+    "mood": "安详、温柔、充满初冬清晨的宁静",
     "sceneTags": [
       "standing",
       "holding mug",
@@ -26,25 +26,80 @@
       "soft daylight",
       "medium shot"
     ],
-    "promptProse": "Sitting beside a frost-patterned window on a cold winter evening, Rosa gazes out at the swirling, heavy snowfall blanketing the city below. The warm orange light from the room reflects faintly against the icy pane, while she holds a cozy, steaming cup of herbal tea, watching the silent, majestic winter storm with a serene and calm detachment.",
-    "animaCaption": "Paused by a frost-patterned window on a winter evening, she cradles a steaming cup of herbal tea while watching heavy snow drift past. Warm indoor light reflects faintly on the icy pane in calm stillness.",
+    "promptProse": "She sits cross-legged on the wide cushioned bay window seat beside gently draped pale curtains, looking out calmly as soft first snowflakes drift across the quiet garden outside. Cradled between her hands rests a warm speckled ceramic mug with curling wisps of steam, while a folded soft blanket pools warmly near her feet. Subtle indoor touches enrich the morning corner: a closed linen notebook resting beside a brass bookmark, faint condensation fogging the bottom corners of the glass, and a thin rim of fresh powder collecting along the outer sill. On the left, warm cream plaster walls hold a glowing antique sconce above stacked cushions, while the right opens through tall divided panes onto snow-dusted evergreen branches under pale blue dawn. Cool crisp winter daylight blends softly with gentle amber room lighting, captured in a candid three-quarter wide shot with serene depth of field.",
+    "animaCaption": "She sits cross-legged on the cushioned bay window seat, looking out calmly at drifting first snowflakes. She cradles a warm steaming ceramic mug while a soft blanket rests near her feet. A closed linen notebook, glass condensation, and outer sill snow add gentle realism. Cream plaster walls hold a warm sconce left while snow-dusted evergreens rest outside the tall right panes. Cool crisp winter daylight blends softly with gentle amber indoor warmth in a candid slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "frost-patterned window",
-      "heavy swirling snowfall",
-      "steaming herbal tea",
-      "warm interior glow",
-      "serene calm detachment",
-      "cold winter evening atmosphere",
-      "medium shot"
+      "sitting cross-legged",
+      "holding steaming mug",
+      "looking out window",
+      "off-camera gaze",
+      "bay window seat",
+      "first falling snow",
+      "soft blanket",
+      "near her feet",
+      "speckled ceramic mug",
+      "curling steam",
+      "linen notebook",
+      "brass bookmark",
+      "glass condensation",
+      "outer sill snow",
+      "cream plaster wall",
+      "antique wall sconce",
+      "stacked cushions",
+      "tall paned windows",
+      "snow-dusted evergreens",
+      "pale blue dawn",
+      "cool winter daylight",
+      "amber indoor glow",
+      "cold warm contrast",
+      "cozy lounge corner",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall divided window framing drifting snow and evergreens",
+        "bbox": [
+          0.1,
+          0.56,
+          0.64,
+          0.96
+        ]
+      },
+      {
+        "caption": "linen notebook and soft blanket on window seat",
+        "bbox": [
+          0.64,
+          0.54,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "antique wall sconce glowing on cream plaster wall",
+        "bbox": [
+          0.16,
+          0.04,
+          0.58,
+          0.24
+        ]
+      }
+    ]
   }
 }

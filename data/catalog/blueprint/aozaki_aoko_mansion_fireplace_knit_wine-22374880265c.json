@@ -1,47 +1,55 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_mansion_fireplace_knit_wine",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2679,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "aozaki_aoko_mansion_fireplace_knit_wine",
     "characterId": "aozaki_aoko",
     "outfitId": "cozy_knit_loungewear",
-    "title": "苍崎青子 · 洋馆壁炉前的露肩毛衣小酌",
+    "title": "苍崎青子 · 洋馆壁炉前的夜酌时光",
     "category": "私密温存",
-    "description": "久远寺洋馆静谧的冬夜，壁炉中的柴火静静燃烧着，橙红的暖光驱散了山间寒意。青子换上了宽松柔软的浅驼色落肩毛衣，修长长腿盘坐在厚厚的波斯地毯上。她手端着高脚红酒杯，火光在她明艳的红发与光洁锁骨上跳跃。平日行事雷厉风行的第五魔法使，此刻目光温润如水，流露出极少示人的慵懒与柔情。",
-    "recommendedSize": "832x1216",
-    "location": "vintage European mansion parlor before a stone fireplace with Persian rug",
-    "action": "平日行事雷厉风行的第五魔法使，此刻目光温润如水，流露出极少示人的慵懒与柔情",
+    "description": "石砌壁炉内柴火噼啪作响，她慵懒地倚坐在波斯地毯旁的软垫上，指尖轻晃高脚杯，目光柔和地凝望着跳动的炉火。",
+    "recommendedSize": "1536x960",
+    "location": "石砌壁炉与波斯地毯装饰的复古洋馆起居室",
+    "action": "斜倚于壁炉前厚实软垫上轻晃酒杯，侧脸映着暖橘火光安静凝望炉膛余烬",
     "timeOfDay": "night",
-    "lighting": "warm dancing firelight and rich amber shadows in dark wooden parlor",
-    "camera": "medium shot, slightly low-angle three-quarter fireside view across the parlor rug",
-    "mood": "浪漫温存",
-    "promptProse": "Seen from a cozy slightly low three-quarter perspective across a plush rug before the glowing stone fireplace of Kuonji mansion, Aozaki Aoko lounges in a slipping off-shoulder knit sweater holding a glass of wine, warm firelight shimmering along her bare collarbones and affectionate eyes.",
+    "lighting": "跳动的橙红壁炉火光为室内主光源，四周古旧木家具沉入柔和夜色",
+    "camera": "低角度斜侧广角构图，突出地毯肌理与石壁炉温暖层次",
+    "mood": "微醺、慵懒、温润而沉静的夜间氛围",
+    "promptProse": "She leans back comfortably against a plush floor cushion on the patterned Persian rug before the stone fireplace, swirling a half-full wine glass while gazing quietly into the glowing embers. A dark timber hearth shelf displays a tall brass candlestick beside a folded wool blanket and an uncorked glass bottle. A small corkscrew, a resting matchbox, and a stray fallen firewood bark chip sit casually beside the hearthstones. On the left, a tufted leather armchair rests in shadow, while on the right tall stone masonry rises beside dark-curtained parlor windows in the evening background. Flickering orange firelight clashes warmly with cool midnight shadows as tiny embers drift upward inside the grate, framed from a low-angle three-quarter wide view with depth of field.",
     "promptTokens": [
-      "red hair",
-      "long hair",
-      "sweater",
-      "off-shoulder sweater",
-      "bare shoulders",
-      "collarbone",
-      "sitting on floor",
-      "rug",
-      "fireplace",
-      "fire",
+      "leaning on cushion",
+      "looking at fireplace",
+      "off-camera gaze",
+      "persian rug",
+      "stone fireplace",
+      "glowing embers",
       "wine glass",
-      "mansion",
-      "warm lighting",
-      "gentle smile",
-      "looking at viewer",
+      "timber hearth shelf",
+      "brass candlestick",
+      "folded wool blanket",
+      "glass bottle",
+      "corkscrew",
+      "matchbox",
+      "hearthstones",
+      "leather armchair",
+      "stone masonry",
+      "dark curtains",
+      "orange firelight",
+      "midnight shadows",
+      "lighting contrast",
+      "drifting embers",
+      "low-angle view",
       "three-quarter view",
-      "slightly low angle",
-      "medium shot"
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Framed from a warm slightly low three-quarter angle across the Kuonji parlor rug beside the crackling stone hearth, Aoko sits in an off-shoulder knit sweater exposing her bare shoulders and collarbones while swirling a wine glass. Dancing firelight catches her auburn hair and relaxed, fond gaze.",
+    "animaCaption": "She leans against a floor cushion on the Persian rug before the fireplace, swirling wine while gazing into embers. A timber hearth shelf holds a brass candlestick beside a folded wool blanket and a glass bottle. A corkscrew, matchbox, and firewood bark chip scatter lightly near the hearthstones. A leather armchair sits shadowed on the left, while masonry and dark-curtained windows fill the right background. Orange firelight contrasts with cool midnight shadows as embers drift upward in a low-angle three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R18",
     "mature": true,
@@ -57,6 +65,41 @@
       "warm_lighting",
       "three_quarter_view",
       "low_angle"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing stone fireplace with drifting embers",
+        "bbox": [
+          0.16,
+          0.66,
+          0.78,
+          0.98
+        ]
+      },
+      {
+        "caption": "tufted leather armchair in left shadow",
+        "bbox": [
+          0.34,
+          0.02,
+          0.88,
+          0.22
+        ]
+      },
+      {
+        "caption": "wine bottle and brass candlestick on hearth",
+        "bbox": [
+          0.1,
+          0.66,
+          0.34,
+          0.94
+        ]
+      }
     ]
   }
 }

@@ -1,58 +1,63 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_office_unbutton",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 887,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "坐在学生会会长办公椅上，衬衫领带微松，黑丝长腿优雅交叠展露于桌侧，红瞳平静注视眼前之人",
+    "action": "安静坐在办公椅中，双腿优雅交叠在桌侧，头顶悬浮微光光环，视线望向落地窗外沉睡的城市夜景",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "cowboy shot, sitting by executive desk, slightly low angle",
+    "camera": "略高角度四分之三广角取景，清晰浅景深",
     "category": "成人私密",
     "characterId": "tsukatsuki_rio",
     "coverageTags": [
       "daily"
     ],
-    "description": "千年学生会办公室深处，莉音坐在人体工学真皮转椅上。深夜推演结束，她将黑色高领与白衬衫领口稍稍解开散热，修长挺拔的坐姿不减威严。办公桌旁，包裹在细腻黑丝中的笔直双腿交叠侧放，红宝石眼瞳倒映着悬浮光屏与桌面台灯的微光。",
+    "description": "深夜无人的研讨会会长办公室内，她斜靠在宽大办公椅里，金红光环悬于发顶，静静审阅窗外灯火。",
     "id": "tsukatsuki_rio_office_unbutton",
     "kreaStyleHint": "",
-    "lighting": "昏暗台灯",
-    "location": "深夜研讨会办公室",
-    "mood": "冷艳支配",
+    "lighting": "室内暖白桌面台灯与窗外深蓝都市霓虹形成冷静明亮的对比",
+    "location": "现代简洁会长办公室，全景落地窗、胡桃木宽大办公桌与玻璃书柜",
+    "mood": "理性、静谧、从容、疏离",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "bare shoulders"
     ],
     "outfitId": "seminar_uniform",
-    "promptProse": "Tsukatsuki Rio sits back in an ergonomic chair beside her sleek executive desk in the late-night Seminar office, her shirt collar unbuttoned with a loosened necktie revealing her collarbone while her sheer black-stockinged legs rest crossed at the side of the desk. A warm desk lamp and faint holographic displays cast soft shadows around her calm crimson gaze.",
+    "promptProse": "She sits composed in a tall swivel office chair with her legs crossed smoothly beside the desk corner and a faint geometric halo glowing above her head, looking out the wide glass window toward distant city towers. A broad polished walnut desk holds a slim aluminum laptop, a tall glass of sparkling water, and a neatly folded linen cloth. Stacked financial binders, a brass fountain pen lying diagonally across an open folder, and a cool-down espresso cup clutter the desk surface. Built-in glass display cabinets line the left wall behind tall potted foliage, while expansive night windows frame gleaming distant skyscrapers across the right background. Cool indigo city glow balances a warm directional desk lamp pool as faint air-conditioning currents stir blind cords in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "halo",
-      "long straight hair",
-      "hairclip",
-      "unbuttoned shirt",
-      "loosened necktie",
-      "collarbone",
-      "cleavage",
-      "black pleated skirt",
-      "black pantyhose",
+      "sitting",
+      "office chair",
       "crossed legs",
-      "sitting in chair",
-      "executive desk",
-      "hand on desk",
-      "looking at viewer",
-      "calm expression",
-      "office",
-      "night",
-      "desk lamp",
-      "holographic screen",
-      "cool rim light",
-      "cowboy shot"
+      "geometric halo",
+      "looking out window",
+      "modern office",
+      "walnut desk",
+      "slim laptop",
+      "water glass",
+      "folded linen cloth",
+      "stacked binders",
+      "fountain pen",
+      "open folder",
+      "espresso cup",
+      "glass cabinets",
+      "potted plant",
+      "floor-to-ceiling window",
+      "city skyline",
+      "night view",
+      "warm desk lamp",
+      "cool blue ambient light",
+      "minimalist interior",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "office",
@@ -64,8 +69,43 @@
       "seminar"
     ],
     "timeOfDay": "深夜",
-    "title": "调月莉音 · 研讨会办公室制服半解",
-    "animaCaption": "She sits by the executive desk with loosened collar and crossed pantyhose legs.",
-    "compositionIntent": "single"
+    "title": "调月莉音 · 研讨会办公室的深夜伏案",
+    "animaCaption": "She sits in a swivel office chair with crossed legs and a geometric halo overhead, looking out the night window. A polished walnut desk holds a slim laptop, a tall water glass, and a folded linen cloth. Stacked binders, a brass fountain pen, an open folder, and an espresso cup clutter the tabletop. Glass cabinets and potted greenery line the left wall, while wide windows show city skyscrapers on the right. Cool night light meets warm desk lamplight as blind cords sway in a slightly elevated three-quarter view, candid wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.25,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "Polished walnut desk corner with laptop and espresso cup",
+        "bbox": [
+          0.54,
+          0.04,
+          0.88,
+          0.25
+        ]
+      },
+      {
+        "caption": "Glass display cabinet and potted indoor greenery",
+        "bbox": [
+          0.08,
+          0.02,
+          0.5,
+          0.21
+        ]
+      },
+      {
+        "caption": "Wide glass window overlooking illuminated night skyline",
+        "bbox": [
+          0.06,
+          0.74,
+          0.62,
+          0.96
+        ]
+      }
+    ]
   }
 }

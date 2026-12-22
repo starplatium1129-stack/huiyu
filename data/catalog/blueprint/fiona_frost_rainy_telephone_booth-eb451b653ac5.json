@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "fiona_frost_rainy_telephone_booth",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 814,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:12:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "fiona_frost_rainy_telephone_booth",
     "characterId": "fiona_frost",
-    "title": "菲奥娜 · 雨夜公用电话亭暗号接头",
-    "description": "冷雨绵绵的柏林特深夜街头，深蓝双排扣大衣下包裹着挺拔冷艳的身姿。菲奥娜一手收拢黑伞靠在玻璃门侧，一手握住泛着微温的黑色听筒。电话亭顶灯昏黄的暖光穿透雨水滑落的玻璃壁，描摹出她冷若冰霜的侧颜与被右侧长刘海遮住半边的脸。在毫无波澜的语调下，西国代号「夜帷」的密文准确无误地传出。",
+    "title": "菲奥娜 · 雨夜电话亭暗号接头",
+    "description": "深夜雨幕笼罩着柏林特街头，她背靠起雾的电话亭玻璃内壁，一手握住黑色听筒低声汇报，侧头审视窗外霓虹与积水倒影。",
     "outfitId": "wise_agent_trench",
     "category": "间谍日常",
-    "location": "雨夜柏林特街头电话亭",
-    "action": "站在电话亭内，一手持听筒汇报密电，另一手将收拢的雨伞靠在玻璃门侧",
+    "location": "雨夜街角起雾的旧式公用电话亭",
+    "action": "倚靠在起雾玻璃内壁旁，一手紧持电话听筒低声通话，另一手扶着靠门的收拢雨伞",
     "timeOfDay": "深夜",
-    "lighting": "雨夜电话亭暖黄顶灯与湿漉漉玻璃反光",
-    "camera": "moody three-quarter cowboy shot through rain-streaked telephone booth glass at night",
-    "mood": "冷峻机警",
+    "lighting": "亭顶冷白荧光灯与窗外暖橙路灯、车灯红光在水雾上晕染",
+    "camera": "略低斜三分之二广角构图，透过雨痕玻璃取景，宽画幅",
+    "mood": "冷峻、紧绷而富有复古谍战质感的雨夜",
     "sceneTags": [
       "telephone_booth",
       "rainy_night",
@@ -28,32 +28,78 @@
       "expressionless",
       "wet_glass"
     ],
-    "promptProse": "Captured in a moody three-quarter cowboy shot inside a rain-streaked glass telephone booth on a dark Berlint street at night, Fiona stands poised holding the receiver calmly to her ear with a folded black umbrella resting beside the door. A warm yellow overhead bulb illuminates her composed profile through misted glass against cool wet street reflections.",
+    "promptProse": "She leans her shoulder against the misted glass wall inside a narrow street telephone booth, holding a heavy dark handset to her ear while looking sideways through rain-streaked panes. Beneath the steel dial console rest a damp leather folio, a brass coin, and a folded dark umbrella leaning against the door frame. Condensation beads, frayed phone directory pages, and dark rain puddles gather across the grooved metal threshold near her feet. A brick streetlamp pierces wet fog on the left, slick cobblestone pavement curves away on the right, and distant yellow building windows blur behind cascading raindrops. Cold overhead booth fluorescence clashes with amber street reflections in a low-angle candid vertical wide shot.",
     "promptTokens": [
-      "telephone booth",
-      "rain-streaked glass",
-      "standing",
-      "holding telephone receiver",
-      "folded black umbrella",
-      "cool composed profile",
+      "leaning on glass",
       "looking to the side",
-      "heavy rain",
-      "wet city street outside",
-      "night",
-      "warm yellow overhead bulb",
-      "steamy glass",
-      "cool street rim light",
-      "cowboy shot",
-      "three-quarter view",
-      "depth of field"
+      "off-camera gaze",
+      "telephone booth",
+      "dark handset",
+      "rain-streaked glass",
+      "condensation",
+      "folded umbrella",
+      "leather folio",
+      "brass coin",
+      "metal console",
+      "phone directory",
+      "rain puddles",
+      "wet cobblestones",
+      "streetlamp glow",
+      "vintage city",
+      "night rain",
+      "cold fluorescence",
+      "amber reflections",
+      "moody fog",
+      "falling raindrops",
+      "noir atmosphere",
+      "low-angle view",
+      "vertical framing",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "coverageTags": [
       "iconic",
       "daily"
     ],
-    "animaCaption": "In a moody three-quarter cowboy shot inside a rain-streaked night phone booth, she stands holding the receiver with a cool composed expression under a warm yellow overhead bulb against wet city streets."
+    "animaCaption": "She leans against the fogged glass of a narrow telephone booth, holding a dark handset while looking sideways past rain-streaked panes. A damp leather folio, brass coin, and folded umbrella rest near the steel console. Condensation beads, worn directory pages, and thin puddles line the metal floor. A wet streetlamp glows on the left, slick cobblestones stretch right, and blurred city lights sit behind. Cool fluorescent light meets warm rain reflections in a low-angle vertical wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.25,
+      0.86,
+      0.74
+    ],
+    "mossObjects": [
+      {
+        "caption": "folded dark umbrella leaning against frame",
+        "bbox": [
+          0.56,
+          0.74,
+          0.9,
+          0.91
+        ]
+      },
+      {
+        "caption": "rain-streaked brick streetlamp outside",
+        "bbox": [
+          0.1,
+          0.04,
+          0.44,
+          0.26
+        ]
+      },
+      {
+        "caption": "metal rotary phone console box",
+        "bbox": [
+          0.38,
+          0.14,
+          0.62,
+          0.34
+        ]
+      }
+    ]
   }
 }

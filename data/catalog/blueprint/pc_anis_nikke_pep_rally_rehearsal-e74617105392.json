@@ -1,35 +1,55 @@
 {
   "kind": "blueprint",
   "id": "pc_anis_nikke_pep_rally_rehearsal",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3911,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "pc_anis_nikke_pep_rally_rehearsal",
     "characterId": "anis_nikke",
     "outfitId": "cheerleader_pep_rally",
     "title": "阿尼斯 · 体育馆只剩最后一拍",
     "category": "校园日常",
-    "description": "队员还没进场，阿尼斯先把应援的末拍走了一遍。她踩在线内高举一个金色绒球，用另一只绒球指向节拍器。顶窗亮光扫过橙黄队服和百褶裙边，落在球鞋旁的白线。",
-    "location": "前哨体育馆边线",
-    "action": "一手把金色绒球举过头顶，另一手用绒球指向边线的节拍器。",
+    "description": "傍晚金色光柱透过高窗洒满木质地板，她坐在体育馆边线长凳上微喘歇息，侧头看向一旁嘀嗒摆动的节拍器与金色绒球。",
+    "location": "傍晚空旷的体育馆边线",
+    "action": "坐在木质边线长凳上微微后靠，一手轻按膝旁的金色绒球，侧头注视地上嘀嗒运行的节拍器",
     "timeOfDay": "傍晚",
-    "lighting": "angled sunlight",
-    "camera": "full body, from below",
-    "mood": "兴奋",
+    "lighting": "夕阳暖橙斜光横穿空旷场馆，在漆面木地板拉出漫长亮带与柔和尘光",
+    "camera": "低机位斜侧广角拍摄，凸显体育馆宽阔纵深与静谧余韵",
+    "mood": "挥洒活力后的松弛、黄昏温暖、轻快愉悦",
     "promptTokens": [
-      "gym",
-      "indoors",
-      "standing",
-      "arm up",
-      "pom pom \\(cheerleading\\)",
-      "full body",
-      "sunlight",
-      "from below"
+      "sitting on bench",
+      "leaning back",
+      "looking to the side",
+      "golden pom-pom",
+      "digital metronome",
+      "gymnasium court",
+      "wooden bench",
+      "sports water bottle",
+      "paper cue sheet",
+      "varnished floorboards",
+      "painted sideline",
+      "floor scuffs",
+      "coiled cord",
+      "clerestory windows",
+      "folded bleachers",
+      "basketball hoop",
+      "floating dust motes",
+      "golden hour beams",
+      "cool shadows",
+      "warm and cool contrast",
+      "empty arena",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "candid framing",
+      "photo background",
+      "relaxed evening",
+      "after-practice calm"
     ],
-    "promptProse": "At the edge of the empty gym court, she raises one pom-pom above her head and points the other toward a metronome by the sideline. Late light from the high windows reaches the white line under her leading foot.",
-    "animaCaption": "One pom-pom is high above her head while the other points across the boundary line.",
+    "promptProse": "She leans back relaxed on the wooden sideline bench inside the emptying gymnasium, gazing sideways away from the viewer toward a ticking digital metronome while one hand rests atop a fluffy golden pom-pom. A second metallic pom-pom, a clear sports water bottle, and a folded paper cue sheet occupy the polished bench planks beside her. Chalk scuff lines, a stray hair tie, and a coiled extension cord lie loosely along the varnished court edge near her feet. Tall sunlit clerestory windows project bright diagonals across the left wall, folded bleacher seating frames the right side, and a distant basketball hoop blurs against warm dusk shadows. Golden late-afternoon rays glow through floating gym dust against cool shadow corridors as a faint breeze stirs foil ribbons, shot in a low-angle three-quarter wide view with shallow depth of field.",
+    "animaCaption": "She leans seated on a wooden gymnasium bench after practice, looking sideways toward a ticking metronome while resting one hand on a golden pom-pom. A matching foil pom-pom, a sports water bottle, and a paper cue sheet sit neatly beside her. Faint floor scuffs, a loose hair tie, and a coiled cord lie near the painted sideline. High sunlit windows beam light from the left, folded bleachers line the right, and a distant hoop fades softly behind. Warm amber dusk slashes across cool gym shadows as tiny dust motes float, captured in a low-angle wide shot.",
     "sceneTags": [
       "gym",
       "indoors",
@@ -47,6 +67,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "fluffy golden foil pom-poms on the bench",
+        "bbox": [
+          0.56,
+          0.6,
+          0.78,
+          0.82
+        ]
+      },
+      {
+        "caption": "small digital metronome placed on the varnished court",
+        "bbox": [
+          0.72,
+          0.22,
+          0.86,
+          0.34
+        ]
+      },
+      {
+        "caption": "clear sports water bottle beside the cue sheet",
+        "bbox": [
+          0.52,
+          0.14,
+          0.7,
+          0.24
+        ]
+      }
+    ]
   }
 }

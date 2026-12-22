@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_sfw_b9_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 793,
   "createdAt": null,
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-22T18:12:16.562366400+00:00",
   "data": {
-    "action": "温室钢琴旁弹完旋律向镜头点头，捧花里藏着给妹妹的花",
+    "action": "端坐在阳光温室钢琴前轻触象牙琴键，低头望向琴架旁摆放的白色花束露出温柔微笑。",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "cowboy shot, eye-level",
+    "camera": "slightly elevated three-quarter wide shot looking diagonally past the open grand piano lid, poetic depth of field，横图构图",
     "category": "圣洁花嫁",
     "characterId": "maria_mikhailovna_kujou",
     "coverageTags": [
@@ -17,34 +17,47 @@
       "bridal",
       "daily"
     ],
-    "description": "玛夏穿着暖白婚纱坐在钢琴旁，浅棕卷发从头纱两侧落下，捧花里夹着一枚妹妹喜欢的花朵；她弹完一小段旋律后向镜头点头，笑容像一封写给家人的信。",
+    "description": "阳光洒满学院玻璃温室音乐室，葱郁绿植环绕着温润的黑色三角钢琴。她端坐在琴凳上轻触象牙琴键，低头望向琴架旁安静摆放的白色花束，浅浅微笑。",
     "id": "maria_mikhailovna_kujou_sfw_b9_04",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "warm afternoon light through glass and leaves",
-    "location": "greenhouse music room at the academy",
-    "mood": "把照顾家人的心意写成花嫁",
+    "lighting": "soft radiant afternoon daylight diffused through arched glasshouse panes and lush foliage, creating dappled green and gold reflections across glossy piano lacquer",
+    "location": "sunlit academy greenhouse music room with grand piano",
+    "mood": "gentle, luminous, serene lyrical afternoon",
     "negativeTokens": [],
     "outfitId": "sfw_bridal",
-    "promptProse": "Framed in a tender eye-level cowboy shot inside a sunlit academy greenhouse music room in the afternoon, Maria sits gracefully at the piano with her fingertips resting lightly on the keys and her bridal bouquet set atop the piano lid, turning to nod toward the viewer with a warm, affectionate smile. Leaf-dappled afternoon sunlight filters through the glass roof.",
+    "promptProse": "She sits poised on a cushioned wooden bench before a glossy grand piano, pressing her fingers softly across ivory keys while looking down toward a white flower bouquet beside the music stand with a tender smile. Positioned along the rack are an open score marked in pencil, a ticking brass metronome, and a glass vase of trailing eucalyptus sprigs. Gentle practiced details linger nearby, including a cedar pencil tucked behind the spine, tiny eraser crumbs, and fallen petals near the bass keys. To the left towering white-framed glass panes reveal sunlit garden boughs, to the right potted ferns and white hydrangeas crowd terracotta shelves, and greenhouse arches retreat into golden haze in the background. Warm sunlight sparkles across black lacquer against cool leafy shadows in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "academy greenhouse",
-      "upright piano",
-      "bouquet on piano lid",
-      "sitting on bench",
-      "hands on piano keys",
-      "turning head",
-      "looking at viewer",
-      "gentle affectionate smile",
-      "glass roof",
-      "leaf shadows",
-      "afternoon",
-      "dappled warm sunlight",
-      "soft botanical glow",
-      "cowboy shot",
-      "eye level",
-      "depth of field"
+      "sitting at piano",
+      "playing piano keys",
+      "looking down smiling",
+      "off-camera gaze",
+      "glossy grand piano",
+      "ivory keys",
+      "wooden piano bench",
+      "white flower bouquet",
+      "open sheet music",
+      "brass metronome",
+      "glass vase",
+      "eucalyptus sprigs",
+      "cedar pencil",
+      "fallen petals",
+      "greenhouse windows",
+      "arched glass panes",
+      "potted ferns",
+      "white hydrangeas",
+      "terracotta shelves",
+      "dappled sunlight",
+      "dust motes",
+      "piano lacquer reflections",
+      "cool leafy shadows",
+      "warm afternoon light",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "wedding_dress",
@@ -58,7 +71,42 @@
       "afternoon_light"
     ],
     "timeOfDay": "午后",
-    "title": "玛夏 · 温室钢琴旁的温柔花嫁",
-    "animaCaption": "In an eye-level cowboy shot inside a sunlit greenhouse, she sits at a piano with hands resting on the keys and her bouquet on the lid, nodding warmly at the viewer in leaf-dappled afternoon light."
+    "title": "玛夏 · 温室钢琴旁的温柔旋律",
+    "animaCaption": "She sits poised on a wooden bench before a glossy grand piano, touching the ivory keys gently while looking down toward a white flower bouquet beside the music stand with a soft smile. An open sheet music book, a brass metronome, and a glass vase of eucalyptus rest along the stand. A cedar pencil, tiny eraser crumbs, and fallen white petals add delicate lived-in warmth. Arched glasshouse windows glow on the left, potted ferns and hydrangeas fill the right, and sunlit botanical arches fade behind. Dappled daylight sparkles across black lacquer in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "open grand piano keys with sheet music and white bouquet",
+        "bbox": [
+          0.44,
+          0.42,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "caption": "tall white-framed arched glasshouse window glowing in sunlight",
+        "bbox": [
+          0.04,
+          0.02,
+          0.68,
+          0.24
+        ]
+      },
+      {
+        "caption": "terracotta shelves filled with lush ferns and white hydrangeas",
+        "bbox": [
+          0.12,
+          0.74,
+          0.66,
+          0.98
+        ]
+      }
+    ]
   }
 }

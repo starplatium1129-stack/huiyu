@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "katou_megumi_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3313,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "katou_megumi_lingerie_whisper",
     "characterId": "katou_megumi",
-    "title": "加藤惠 · 床沿晃荡双腿玩手机的随性平淡",
+    "title": "加藤惠 · 床沿轻晃与夜色里的手机微光",
     "category": "私密内衣",
-    "action": "坐在床沿晃荡着白皙双腿，两手捧着手机漫不经心地回着Line，抬起头用毫无起伏却极其温柔的声音打招呼",
-    "location": "安艺家客房单人床铺白被沿边",
+    "action": "随性坐在床沿，双手捧着亮屏手机，微微垂眸专注阅读屏幕上的简短讯息",
+    "location": "柔和整洁的晚间客房单人床铺边沿",
     "timeOfDay": "晚间",
-    "lighting": "室内吸顶灯柔和明亮的自然白光，映照在淡白罗纹针织修身背心与短裤上，充满不加雕饰的日常平淡美",
-    "camera": "极致自然质朴的平视中景，展现不起眼女主角润物细无声、无可取代的日常陪伴感",
-    "mood": "波澜不惊、自然随性、如空气般不可或缺的纯真治愈",
+    "lighting": "顶灯已关，唯有床头小夜灯与手机屏幕散发淡暖与微蓝的柔和双色光",
+    "camera": "微俯斜侧广角构图，前景虚化浅木床头柜",
+    "mood": "平淡、日常、温柔而富有安宁感",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "游戏社团合宿结束后的安艺家客房。被所有人视为‘不起眼’的真正第一女主角加藤惠，换上一套毫无花哨修饰的淡白色罗纹针织细带背心与棉短裤。她晃晃悠悠地悬空荡着两条光洁细腻的小腿，两只小手正不紧不慢地在手机屏幕上打字。听到安艺伦也进门的脚步，她甚至没有转过整个身子，只是慢悠悠地侧过小脸，眨了眨清澈的茶色双眼，用那标志性波澜不惊的平淡嗓音轻轻开口——「啊，安艺同学，洗完澡了吗？……刚才在群里问大家明天的剧本进度呢。稍微有点口渴，冰箱里的麦茶可以喝吗？」",
+    "description": "安静柔和的晚间客房里，她随性坐在单人床沿的白被边上，双手捧着发亮的手机屏幕，微微低头回着消息，神情恬淡松弛。",
     "outfitId": "sensual_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,26 +37,76 @@
       "main_heroine_presence"
     ],
     "promptTokens": [
-      "medium shot",
-      "eye level",
-      "white ribbed camisole",
-      "sleep shorts",
-      "spaghetti straps",
-      "bare legs",
-      "barefoot",
-      "sitting on bed",
-      "dangling legs",
+      "sitting on bed edge",
       "holding smartphone",
-      "looking at viewer",
-      "calm gentle expression",
-      "bedroom",
-      "ceiling light",
-      "soft warm lighting"
+      "looking down",
+      "averted gaze",
+      "single bed",
+      "soft white blanket",
+      "light-wood nightstand",
+      "ceramic mug",
+      "folded linen cloth",
+      "charging cord",
+      "paperback novel",
+      "earbuds",
+      "corkboard",
+      "pinned snapshots",
+      "beige wall",
+      "closed window",
+      "soft curtain folds",
+      "closet door",
+      "woven rug",
+      "small night lamp",
+      "cool screen glow",
+      "warm amber light",
+      "subtle contrast",
+      "evening",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "everyday calm"
     ],
     "negativeTokens": [],
-    "promptProse": "Megumi Kato exuding her quietly unbeatable main-heroine aura from the edge of the bed late in the evening. Wearing an understated ivory-white ribbed cotton camisole and matching sleep shorts, she lazily swings her bare feet while texting on her phone. Turning her head with her trademark tranquil, unruffled gaze, her soft brown eyes welcome the viewer with effortless domestic peace. A quiet diffused ceiling lamp sheds gentle, unpretentious warm illumination across the clean bedroom, softly highlighting her relaxed profile and mobile screen.",
-    "animaCaption": "Seated on the bed edge in an ivory ribbed camisole and sleep shorts, she swings her bare legs while texting and turns with a calm, gentle glance. Soft ceiling light fills the quiet evening room.",
+    "promptProse": "She sits casually on the edge of a tidy single bed draped in a soft white blanket, holding a glowing phone and looking down at it. Nearby sit a compact light-wood nightstand with a small ceramic mug and a folded pale linen cloth resting near her feet on the rug. Clutter includes a charging cord, a marked paperback novel, and earbuds by the lamp. To the left stands a smooth matte-beige wall with a small corkboard holding pinned snapshots, to the right a closed wooden window frame with soft curtain folds catches gentle moonlight, and a quiet closet door fades behind her. Cool pale phone light contrasts softly with the warm amber glow of the small night lamp as a curtain edge sways faintly, in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "animaCaption": "She sits on the edge of a single bed with a soft white blanket, holding a glowing smartphone in both hands and looking down at it. A light-wood nightstand holds a ceramic mug and a folded pale linen cloth near her feet. Clutter includes a white charging cord, a paperback novel, and earbuds. A beige wall with a small corkboard sits on the left, curtained windows line the right, and a closet door fades into the background. Soft blue phone glow meets warm amber lamplight, in a slightly elevated three-quarter candid wide shot with depth of field.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a light-wood nightstand with a small glowing night lamp and paperback novel",
+        "bbox": [
+          0.36,
+          0.04,
+          0.88,
+          0.25
+        ]
+      },
+      {
+        "caption": "a softly draped curtain beside a closed window catching faint moonlight",
+        "bbox": [
+          0.06,
+          0.74,
+          0.82,
+          0.97
+        ]
+      },
+      {
+        "caption": "a folded pale linen cloth resting on a woven rug",
+        "bbox": [
+          0.76,
+          0.64,
+          0.95,
+          0.88
+        ]
+      }
+    ]
   }
 }

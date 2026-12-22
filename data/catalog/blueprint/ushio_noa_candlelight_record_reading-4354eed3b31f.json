@@ -1,50 +1,95 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_candlelight_record_reading",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2651,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "ushio_noa_candlelight_record_reading",
     "characterId": "ushio_noa",
     "outfitId": "silk_slip_nightdress",
-    "title": "生盐诺亚 · 烛光寝榻的记事本低语",
+    "title": "生盐诺亚 · 烛光寝榻的备忘手记",
     "category": "私密温存",
-    "description": "只有床头烛火静静摇曳的深夜卧房。诺亚换上了轻柔的深紫色真丝吊带睡裙，纯白的长发散落在光洁的肩头与白被间。她单手托腮靠在丝绒枕头旁，另一手翻阅着两人的备忘手记，紫罗兰色的眸子泛起动人的微澜，唇角轻抿着独属于此时的温柔情意。",
-    "recommendedSize": "832x1216",
-    "location": "dim cozy master bedroom beside bed illuminated by candle",
-    "action": "她单手托腮靠在丝绒枕头旁，另一手翻阅着两人的备忘手记，紫罗兰色的眸子泛起动人的微澜",
+    "description": "柔和烛光照亮的卧房床边，她单手托腮斜倚在丝绒靠枕旁，头顶微光光环轻浮，安静翻阅纸质备忘手记。",
+    "recommendedSize": "1536x960",
+    "location": "温馨微暗现代主卧，丝绒靠枕、原木床头柜与暖色烛火",
+    "action": "斜倚在床边丝绒靠枕上，单手托腮，另一手轻翻摊开的纸质备忘手记，视线专注落向字迹",
     "timeOfDay": "night",
-    "lighting": "soft flickering candlelight creating warm golden highlights on white hair and pale skin",
-    "camera": "medium_shot",
-    "mood": "温存与动情",
-    "promptProse": "Resting on soft pillows in candlelit silence, Ushio Noa wears a delicate purple silk slip dress that drapes over bare shoulders. Her pure white hair cascades across the sheets as her violet eyes gaze forward with quiet, loving intelligence.",
+    "lighting": "暖色烛焰映亮书页与枕面，周围房间沉入柔和深灰暗影",
+    "camera": "略高角度四分之三广角取景，柔焦浅景深",
+    "mood": "温润、静谧、知性、柔和",
+    "promptProse": "She leans sideways against stacked velvet pillows beside a soft blanket on a dim bed with a delicate glowing halo poised above her hair, looking down at an open paper notebook held steady with one hand. A dark walnut bedside table holds a thick pillar candle inside a clear hurricane glass, a silver fountain pen, and a folded linen cloth. Two narrow sticky note flags marking pages, a ceramic cup of chamomile tea, and a compact bookmark ribbon sit clustered along the tabletop edge. Long soft drapes hang down the left wall by a darkened window overlooking faint city lights, while a minimalist bookshelf and low armchair recede into the right background. Warm amber candlelight flickers across crisp white paper against cool evening shadows as thin wax smoke curls upward in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "halo",
-      "nightgown",
-      "slip dress",
-      "bare shoulders",
-      "collarbone",
-      "lying on bed",
-      "pillow",
-      "candlelight",
+      "leaning sideways",
+      "velvet pillows",
+      "soft blanket",
+      "delicate halo",
+      "looking down",
+      "open notebook",
       "bedroom",
-      "notebook",
-      "blush",
-      "gentle smile",
-      "looking at viewer",
-      "medium shot"
+      "walnut nightstand",
+      "pillar candle",
+      "hurricane glass",
+      "fountain pen",
+      "folded linen cloth",
+      "sticky notes",
+      "ceramic teacup",
+      "ribbon bookmark",
+      "drapes",
+      "night window",
+      "distant city lights",
+      "bookshelf",
+      "armchair",
+      "warm candlelight",
+      "cool shadows",
+      "rising smoke",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Noa resting on a candlelit bed in a silk slip nightgown, smiling softly with violet eyes.",
+    "animaCaption": "She leans sideways against velvet pillows and a soft blanket with a halo overhead, looking down at an open notebook. A walnut nightstand holds a candle in glass, a silver fountain pen, and a folded linen cloth. Page markers, a ceramic teacup, and a silk ribbon bookmark rest along the table edge. Long drapes frame faint night lights on the left, while a bookshelf and chair sit in the right background. Warm candlelight touches paper against cool shadows as smoke rises in a slightly elevated three-quarter view, candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.25,
+      0.87,
+      0.74
+    ],
+    "mossObjects": [
+      {
+        "caption": "Pillar candle inside clear hurricane glass on nightstand",
+        "bbox": [
+          0.42,
+          0.05,
+          0.76,
+          0.23
+        ]
+      },
+      {
+        "caption": "Long curtains flanking dark window with distant lights",
+        "bbox": [
+          0.04,
+          0.02,
+          0.42,
+          0.21
+        ]
+      },
+      {
+        "caption": "Low bookshelf and armchair in softly blurred background",
+        "bbox": [
+          0.24,
+          0.76,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

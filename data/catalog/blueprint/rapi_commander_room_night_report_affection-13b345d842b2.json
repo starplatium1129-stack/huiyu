@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "rapi_commander_room_night_report_affection",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1801,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "rapi_commander_room_night_report_affection",
-    "title": "拉毗 · 指挥室深夜汇报的松弛与依恋",
+    "title": "拉毗 · 深夜指挥室的松弛与安心",
     "category": "温存日常",
     "characterId": "rapi_nikke",
     "outfitId": "commander_private_office_shirt",
     "adult": false,
-    "description": "深夜寂静的前哨基地指挥官私人办公室内，百叶窗外透射进地底方舟的微弱荧光。拉毗单手拿着战报文件夹站在办公桌旁，身上仅套着指挥官宽大的白衬衫，衬衫下摆垂至大腿上方，修长圆润的双腿光溜溜地踩在地毯上。平时一丝不苟的军人神态在此刻被疲惫而安心的柔和浅笑取代，绯红色的眼眸在夜光下如红宝石般闪烁着毫不掩饰的爱慕与忠贞。",
-    "location": "前哨基地静谧柔和的指挥官私人办公室",
-    "action": "手持战报板站在书桌旁，神态放松温柔，眼眸含着深情与安心浅笑",
+    "description": "深夜静谧柔和的前哨基地指挥室，暖黄台灯照亮堆着文件的宽大橡木书桌，她轻靠坐在桌沿一侧，双手捧着写满记录的战报板垂眸微笑。",
+    "location": "前哨基地静谧柔和的指挥官私人办公室，橡木书桌、台灯与夜窗",
+    "action": "轻倚坐在宽大书桌边缘，双手稳稳托着战报夹板，低眸看着纸页露出放松而安心的浅笑",
     "timeOfDay": "深夜",
-    "lighting": "指挥官私人居室暖调顶灯与办公桌台灯柔和漫射",
-    "camera": "medium shot, slightly low-angle three-quarter view beside the command desk, warm interior glow",
-    "mood": "温存深情",
-    "recommendedSize": "1152x1536",
+    "lighting": "黄铜台灯橘黄光晕聚焦桌面，与百叶窗外清冷蓝夜形成柔和反差",
+    "camera": "略高的侧前方宽幅构图，留出整张书桌与安静夜窗的呼吸感",
+    "mood": "安心、温柔、卸下防备的信赖感",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "emotional",
       "character_featured"
@@ -42,28 +42,74 @@
       "low_angle"
     ],
     "promptTokens": [
-      "commander room",
-      "office interior",
-      "wooden desk",
-      "standing",
-      "holding clipboard",
-      "oversized white shirt",
-      "bare legs",
-      "barefoot",
-      "blushing slightly",
-      "warm table lamp",
-      "window blinds",
-      "night skyline",
-      "soft ambient glow",
-      "earnest devoted expression",
+      "perching on desk",
+      "sitting on desk edge",
+      "looking down",
+      "off-camera gaze",
+      "gentle smile",
+      "briefing clipboard",
+      "wide oak desk",
+      "brass desk lamp",
+      "steaming coffee mug",
+      "tabbed dossier folders",
+      "desk blotter",
+      "gel pens",
+      "glass paperweight",
+      "coiled charging cable",
+      "sticky note pad",
+      "steel filing cabinets",
+      "tactical plaques",
+      "venetian blinds",
+      "navy night sky",
+      "distant base lights",
+      "warm amber lamplight",
+      "cool blue contrast",
+      "quiet command office",
+      "slightly elevated angle",
       "three-quarter view",
-      "slightly low angle",
-      "medium shot"
+      "candid wide shot",
+      "depth of field",
+      "peaceful late night"
     ],
-    "promptProse": "Seen from a hushed slightly low three-quarter perspective beside the Commander's mahogany desk at night, Rapi stands barefoot wearing only an oversized white dress shirt while holding her briefing clipboard, warm desk lamplight catching her tender, devoted smile.",
+    "promptProse": "She perches gently against the smooth front edge of the wide oak office desk, looking down with a relaxed faint smile as she cradles a metal-clipped briefing board in both hands. A warm shaded brass desk lamp, a steaming ceramic coffee mug, and a neatly stacked pair of tabbed dossier folders illuminate the center blotter. Realistic office clutter softens the space: uncapped gel pens beside a glass paperweight, a coiled charging cable drooping off the rim, and a small sticky note pad curling at the corner. Along the left wall rise recessed steel filing cabinets lined with framed tactical plaques, while the right opens through partially tilted Venetian blinds revealing calm distant base lights against deep navy night. Focused amber lamplight bathes warm paper textures against cool blue window shadows, captured in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Framed from a quiet slightly low three-quarter angle beside the mahogany desk late at night, Rapi stands barefoot in an oversized white dress shirt holding a briefing clipboard. Warm desktop lamplight softens her scarlet eyes into a rare, devoted smile against cool blinds-filtered city glow."
+    "animaCaption": "She perches on the front edge of the oak desk, looking down with a soft smile while holding a clipped briefing board. A brass desk lamp, steaming mug, and tabbed folders occupy the blotter. Gel pens, a glass paperweight, a charging cable, and curling sticky notes scatter nearby. Steel cabinets and plaques line the left while Venetian blinds reveal distant night lights on the right. Warm amber lamp glow meets cool blue shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass desk lamp and steaming mug on blotter",
+        "bbox": [
+          0.46,
+          0.6,
+          0.84,
+          0.9
+        ]
+      },
+      {
+        "caption": "venetian blinds showing dim distant night lights",
+        "bbox": [
+          0.1,
+          0.66,
+          0.5,
+          0.96
+        ]
+      },
+      {
+        "caption": "steel filing cabinets with wall plaques",
+        "bbox": [
+          0.14,
+          0.03,
+          0.8,
+          0.25
+        ]
+      }
+    ]
   }
 }

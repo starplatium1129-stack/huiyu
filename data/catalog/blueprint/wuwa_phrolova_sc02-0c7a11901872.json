@@ -1,56 +1,67 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phrolova_sc02",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3502,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "靠在丝绒包厢护栏单手支颐，微侧头凝望",
+    "action": "靠坐在丝绒包厢护栏边单手支颐，微侧头俯瞰暮色下的空旷舞台",
     "adult": false,
-    "animaCaption": "Resting her cheek in one hand along the gilded railing of a crimson velvet opera box, she gazes across the shadowed auditorium with a faint, melancholic smile.",
-    "camera": "中近景，微仰拍包厢视角",
+    "animaCaption": "She sits leaning along a plush crimson velvet opera box railing resting her cheek in one hand, gazing sideways over the quiet darkened auditorium. Brass opera glasses, a folded paper playbill, and a warm gilded wall sconce sit near her elbow. A stray petal, a swaying velvet tassel, and faint dust specks line the polished balustrade. Heavy crimson curtains anchor the right foreground, while curved gilded balconies fade into deep shadow across the left background. Warm amber footlight reflections cut through dark ruby shadows in a slightly elevated three-quarter candid wide shot.",
+    "camera": "略高角度斜侧宽景，剧场深邃虚化",
     "category": "索拉里斯日常",
     "characterId": "phrolova_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "金箔雕花的二层猩红天鹅绒歌剧包厢内，弗洛洛身着黑蕾丝袖丝绒晚礼服，单手支颐靠在包厢护栏上，低垂眼帘俯瞰空荡观众席。",
+    "description": "华丽幽暗的歌剧院二层猩红包厢里，她倚坐于丝绒护栏边单手支颐，微侧头安静俯瞰暮色微光下的空旷舞台。",
     "id": "wuwa_phrolova_sc02",
-    "lighting": "包厢壁灯暖琥珀光与舞台暗红余晖",
+    "lighting": "舞台微弱金橙余光与包厢深红天鹅绒阴影碰撞，镀金雕花泛出微光",
     "location": "歌剧院二层猩红天鹅绒包厢",
     "mature": false,
-    "mood": "冷艳孤高",
+    "mood": "孤傲、幽雅、戏剧感",
     "negativeTokens": [
       "bright noon"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "opera_box_velvet_gown",
-    "promptProse": "Framed by heavy crimson velvet drapes inside a gilded opera box, Phrolova leans on the balustrade in an off-shoulder velvet gown with black Chantilly lace sleeves, gazing quietly into the dusk.",
+    "promptProse": "She sits leaned against the padded crimson velvet balcony rail resting her cheek delicately on one palm, looking downward and sideways across the vast empty theater stage. Brass opera glasses, a folded cream playbill, and a small gilded wall sconce sit cleanly along the sculpted wood railing beside her. A thin fallen petal, a tiny velvet tassel swaying slightly, and faint dust flecks shimmer along the lacquered balustrade edge. Heavy draped crimson curtains frame the right foreground arch, while tiered golden balconies sweep into deep misty shadows across the left auditorium background. Dramatic amber stage footlights contrast starkly against brooding ruby shadows as dust floats slowly in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "long hair",
-      "eyepatch",
-      "red flower",
-      "red dress",
-      "velvet",
-      "off-shoulder dress",
-      "black lace sleeves",
-      "corset",
-      "silver chain",
-      "leaning on railing",
-      "hand on cheek",
-      "looking at viewer",
-      "slight smile",
-      "theater balcony box",
-      "red velvet curtains",
-      "gilded railing",
-      "warm sconce light",
-      "twilight",
-      "medium close-up"
+      "sitting leaning on rail",
+      "cheek on palm",
+      "looking downward",
+      "off-camera gaze",
+      "opera box balcony",
+      "crimson velvet rail",
+      "brass opera glasses",
+      "folded playbill",
+      "gilded wall sconce",
+      "velvet tassel",
+      "empty theater stage",
+      "heavy crimson curtains",
+      "tiered gold balconies",
+      "dark auditorium",
+      "lacquered balustrade",
+      "fallen petal",
+      "floating dust motes",
+      "amber footlights",
+      "deep ruby shadows",
+      "theatrical grandeur",
+      "quiet twilight",
+      "dramatic stillness",
+      "ornate architecture",
+      "classical mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "rich baroque contrast",
+      "grand interior"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "leaning on railing",
@@ -64,6 +75,41 @@
       "medium close-up"
     ],
     "timeOfDay": "黄昏",
-    "title": "弗洛洛 · 猩红天鹅绒歌剧包厢凭栏俯瞰"
+    "title": "弗洛洛 · 猩红歌剧包厢的暮色凭栏",
+    "mossCharacterBox": [
+      0.17,
+      0.28,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tiered gilded opera balconies curving into left shadow",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.27
+        ]
+      },
+      {
+        "caption": "heavy draped crimson velvet curtain framing right edge",
+        "bbox": [
+          0.04,
+          0.72,
+          0.9,
+          0.97
+        ]
+      },
+      {
+        "caption": "brass opera glasses and folded playbill on balustrade ledge",
+        "bbox": [
+          0.68,
+          0.05,
+          0.93,
+          0.27
+        ]
+      }
+    ]
   }
 }

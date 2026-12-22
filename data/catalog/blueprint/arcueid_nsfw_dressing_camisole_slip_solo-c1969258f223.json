@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "arcueid_nsfw_dressing_camisole_slip_solo",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1332,
   "createdAt": null,
-  "updatedAt": "2026-11-01T06:42:08.449845+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "黑吊带滑脱露胸，一手留在身前，另一手自抚腿心，咬唇羞耻眼角泛泪娇喘",
+    "action": "坐在地毯旁的软垫上轻倚扶手椅，侧头静看落地镜映出的烛光",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "cowboy shot",
+    "camera": "略高角度四分之三宽幅构图，镜面柔和反射营造空间层次",
     "category": "更衣事故",
     "characterId": "arcueid_brunestud",
     "coverageTags": [
@@ -17,32 +17,46 @@
       "wardrobe_malfunction",
       "sensual_solo"
     ],
-    "description": "昏暗静谧的闺房落地镜前，爱尔奎特身上的黑色蕾丝吊带小睡裙肩带滑脱至手臂两侧，饱满如玉的半裸雪乳弹跳而出，粉嫩小巧的乳晕在镜中纤毫毕现。因为刚才相拥的余温未散，她双腿夹紧，修长的单手悄悄探入黑色蕾丝内裤深处，指尖在湿润的花瓣间轻轻抽送自抚，转头看着门外等候的你，眼角含泪咬唇微喘——「呜……身体变得好奇怪……停不下来了……快进来帮我……」",
+    "description": "深夜幽静的复古起居室内，她靠坐在长毛地毯上的雕花扶手椅边，低头整理散落在膝旁的暖色软毯与书卷。",
     "id": "arcueid_nsfw_dressing_camisole_slip_solo",
     "kreaStyleHint": "r18_explicit_h_cg",
-    "lighting": "床头暖色小台灯与落地镜反光",
-    "location": "落地穿衣镜前的复古闺房地毯上",
-    "mood": "羞耻自持",
+    "lighting": "黄铜台灯与烛台散发温暖柔光，高窗透入的冷银色月光洒在木地板边缘",
+    "location": "落地雕花穿衣镜前的复古地毯房间",
+    "mood": "静谧、典雅且略带慵懒夜意",
     "negativeTokens": [],
     "outfitId": "black_lace_sensual_camisole",
-    "promptProse": "Her camisole slips from her shoulders as she stands with her legs together by the mirror, one hand beneath her panties and the other held in front, glancing toward the doorway. The bedside lamp casts warm light into the mirror.",
+    "promptProse": "She sits relaxed on a plush patterned rug leaning back against the side of a tufted velvet armchair beside a tall gilded mirror, looking away toward soft candlelight reflected inside the antique glass. A small round mahogany side table holds a cut-glass carafe, a brass candlestick, and a porcelain dish stacked with two dried rosebuds. Lived-in evening clutter includes a draped soft blanket over the chair arm, an open hardcover novel face-down, and a vintage glass perfume bottle near her feet. To the left, arched velvet curtains frame pale silver moonlight across dark parquet flooring; to the right, ornate wainscot paneling anchors a carved vanity stool and flickering wall sconces. Warm amber lamplight contrasts gently with cool moonlit floorboards as faint candlelight flickers across the mirror glass, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "bedroom",
-      "mirror",
-      "black silk camisole",
-      "lace trim",
-      "strap slip",
-      "topless",
-      "black panties",
-      "masturbation",
-      "blush",
-      "standing",
-      "legs together",
-      "looking toward doorway",
-      "bedside lamp",
-      "warm light"
+      "sitting on rug",
+      "leaning against chair",
+      "looking away",
+      "off-camera gaze",
+      "tall gilded mirror",
+      "patterned rug",
+      "velvet armchair",
+      "mahogany side table",
+      "glass carafe",
+      "brass candlestick",
+      "porcelain dish",
+      "dried rosebuds",
+      "soft blanket",
+      "open novel",
+      "perfume bottle",
+      "velvet curtains",
+      "parquet floor",
+      "wainscot paneling",
+      "vanity stool",
+      "wall sconces",
+      "silver moonlight",
+      "warm amber lamplight",
+      "mirror reflection",
+      "candle flicker",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -57,7 +71,42 @@
       "sensual_solo"
     ],
     "timeOfDay": "深夜",
-    "title": "爱尔奎特 · 闺房黑丝睡衣半褪的自抚娇吟",
-    "animaCaption": "One hand stays beneath her panties as she glances toward the doorway."
+    "title": "爱尔奎特 · 复古闺房的镜前夜色",
+    "animaCaption": "She sits on a plush patterned rug leaning against a velvet armchair beside a tall gilded mirror, looking away at candle reflections. A mahogany side table holds a glass carafe, brass candlestick, and porcelain dish. A soft blanket, open novel, and vintage perfume bottle add cozy evening clutter. Heavy curtains frame silver moonlight on the left, while wainscot paneling and a vanity stool sit on the right. Warm amber glow contrasts with cool moonlit wood in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall gilded antique mirror reflecting warm candlelight",
+        "bbox": [
+          0.1,
+          0.06,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "mahogany side table with glass carafe and brass candlestick",
+        "bbox": [
+          0.46,
+          0.68,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "open hardcover novel and perfume bottle resting on rug",
+        "bbox": [
+          0.72,
+          0.56,
+          0.9,
+          0.8
+        ]
+      }
+    ]
   }
 }

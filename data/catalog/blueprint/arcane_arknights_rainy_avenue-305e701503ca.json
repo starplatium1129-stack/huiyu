@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "arcane_arknights_rainy_avenue",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19095,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-11-27T02:39:02.455123100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
     "id": "arcane_arknights_rainy_avenue",
     "characterId": "arcane_arknights",
-    "title": "诀 · 细雨武陵长街撑伞同行",
+    "title": "诀 · 细雨武陵长街檐下收伞",
     "category": "相伴日常",
-    "action": "撑着深色长柄伞在细雨石板街上停步侧望",
-    "location": "武陵城郊雨后石板街",
+    "action": "在茶肆木檐下微躬身倾斜长柄伞抖落雨水，低头专注看着水珠滑落",
+    "location": "武陵城郊雨后茶肆屋檐与青石板街",
     "timeOfDay": "傍晚",
-    "lighting": "湿润青灰雨光与街边暖黄檐灯倒影",
-    "camera": "cowboy shot",
-    "mood": "从容柔和",
-    "description": "暮色里落起细密小雨，石板路映着沿街商铺暖黄的灯影。身着雾灰长风衣的李织烟把深色油布伞微微往你这边倾斜半分，修长手指搭在伞柄上，回眸时眼底映着细碎水光——「再往前走两条街有家老汤馆，去避避雨吧。」",
+    "lighting": "傍晚冷蓝雨雾天光与茶肆暖黄灯笼冷暖反差",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
+    "mood": "微凉雨意与静谧烟火气",
+    "description": "傍晚细雨轻洒武陵城郊的青石板街，诀在茶肆屋檐下微躬身倾斜长柄伞抖落雨水，低头看着伞骨滑落的水珠。身旁木凳放着牛皮纸油纸包与温热陶茶杯，青石台阶边停着折叠提篮与湿润雨鞋印，街巷左侧暖黄纸灯笼逐盏亮起，右侧则是雨雾朦胧的黛瓦长街。",
     "outfitId": "mist_trench_coat",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -31,21 +31,76 @@
       "reflections"
     ],
     "promptTokens": [
-      "cowboy shot",
-      "standing",
-      "holding dark umbrella",
-      "light rain",
-      "looking at viewer",
-      "gentle calm expression",
-      "wet cobblestone avenue",
-      "warm shopfront lights",
-      "evening twilight",
-      "raindrops"
+      "leaning forward",
+      "looking down",
+      "holding umbrella",
+      "closed umbrella",
+      "rain",
+      "drizzle",
+      "water drop",
+      "puddle",
+      "wet cobblestone",
+      "wooden bench",
+      "paper parcel",
+      "ceramic cup",
+      "steam",
+      "canvas tote",
+      "teahouse",
+      "wooden eaves",
+      "paper lantern",
+      "lantern glow",
+      "traditional street",
+      "tiled roof",
+      "mist",
+      "outdoors",
+      "dusk",
+      "twilight",
+      "warm and cool contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background"
     ],
     "negativeTokens": [],
-    "promptProse": "Pausing on a rain-slicked cobblestone avenue at dusk beneath a dark umbrella, Arcane wears a tailored mist-grey trench coat and turns slightly toward the viewer with quiet warmth as shopfront lanterns glow behind her.",
-    "animaCaption": "She stands on the wet evening street holding a dark umbrella tilted slightly in the rain, looking calmly toward the viewer.",
+    "promptProse": "She leans slightly forward beneath the timber eaves of a quiet teahouse, tilting a closed dark long-handled umbrella downward to shake off raindrops while gazing calmly at the water beads splashing onto the wet cobblestones. Beside her on a weathered wooden bench sit a twine-tied kraft paper parcel and a steaming ceramic tea cup on a bamboo coaster. A small folded canvas tote, a damp paper napkin, and a ceramic ashtray rest casually near the bench leg along the stone threshold. Warm amber paper lanterns glow along the wooden shopfronts to the left, while rain-slicked flagstones and misty tiled roofs recede into the blue twilight on the right. Soft lantern warmth contrasts with the cool dusk drizzle as fine rain threads shimmer in the air; framed from a slightly elevated three-quarter candid wide angle.",
+    "animaCaption": "Leaning slightly forward under timber teahouse eaves, she tilts a dark long-handled umbrella downward to shake off rain while looking down at the splashing drops. A twine-tied paper parcel and a steaming ceramic cup rest on the wooden bench beside her, paired with a small canvas tote and damp folded napkin near the stone step. Warm amber lanterns illuminate the wooden shopfronts on the left while wet cobblestones and misty dark roofs stretch into blue twilight on the right. Cool evening drizzle contrasts with golden lantern reflections across the puddles, captured from a slightly elevated three-quarter candid wide angle.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.09,
+      0.52,
+      0.98,
+      0.92
+    ],
+    "mossObjects": [
+      {
+        "caption": "Weathered wooden bench holding a twine-tied kraft paper parcel and a steaming ceramic tea cup on a bamboo coaster.",
+        "bbox": [
+          0.56,
+          0.14,
+          0.95,
+          0.48
+        ]
+      },
+      {
+        "caption": "Glowing warm amber paper lanterns hanging beneath dark timber shopfront eaves on the left.",
+        "bbox": [
+          0.06,
+          0.04,
+          0.44,
+          0.36
+        ]
+      },
+      {
+        "caption": "Rain-slicked dark umbrella tip dripping water beads onto glistening wet cobblestones.",
+        "bbox": [
+          0.64,
+          0.44,
+          0.98,
+          0.66
+        ]
+      }
+    ]
   }
 }

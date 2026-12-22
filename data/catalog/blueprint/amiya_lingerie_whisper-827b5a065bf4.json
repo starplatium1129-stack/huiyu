@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "amiya_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3402,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:06:35.024069500+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "amiya_lingerie_whisper",
     "characterId": "amiya",
     "title": "阿米娅 · 舰桥休息室的小提琴休止符",
     "category": "私密内衣",
-    "action": "双手小心翼翼地将小提琴装入琴盒扣好锁扣，转过身来拢了拢睡裙边沿，长长的兔耳放松地微微下垂，眼眸里倒映着罗德岛的走廊暖光",
-    "location": "罗德岛陆行舰舰长生活区阿米娅的私人休息室",
+    "action": "坐在书桌木椅上低头小心扣上深色小提琴琴盒铜扣",
+    "location": "罗德岛舰桥私人休息室书桌前",
     "timeOfDay": "深夜",
-    "lighting": "休息室内柔和的顶棚暖白漫射光，映照着木质琴盒与棉麻睡衣的质朴纹理",
-    "camera": "eye level, medium shot",
-    "mood": "治愈纯净、温婉舒缓、如同家人般的安心感",
+    "lighting": "暖黄台灯照亮桌面木纹与琴盒铜扣，与舷窗外幽蓝夜色形成温柔反差",
+    "camera": "略高角度三分之二侧面抓拍宽幅构图，柔和浅景深",
+    "mood": "宁静温情、夜深卸倦、专注柔和",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
-    "description": "夜深了，罗德岛甲板上的风暴渐渐平息。阿米娅刚结束今日的日常琴谱练习，换上了一件素雅的天蓝棉麻长款睡裙。她小心翼翼地把小提琴锁入琴盒，转过身看见走近的博士。两只修长的兔耳温柔地向后轻贴，她合拢手指放在胸前，棕色眼眸中盛满了纯粹的温暖——「博士，您还没有休息吗？……今天琴弦的声音很平稳，没有一丝焦躁。愿今晚罗德岛的所有人，都能做个好梦。」",
+    "description": "深夜舰内灯火柔和，她坐在私人休息室书桌木椅上，低头细致扣上深色小提琴琴盒铜扣。",
     "outfitId": "sky_linen_lace_nightdress",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,23 +37,38 @@
       "healing_peace"
     ],
     "promptTokens": [
-      "standing",
-      "clasped hands",
-      "gentle smile",
-      "looking at viewer",
+      "1girl",
+      "solo",
+      "sitting",
+      "wooden chair",
+      "looking down",
       "violin case",
+      "brass latch",
+      "violin bow",
+      "rosin block",
+      "sheet music",
       "wooden desk",
-      "dorm room",
-      "indoors",
-      "night",
-      "ceiling light",
-      "warm lighting",
-      "eye level",
-      "medium shot"
+      "desk lamp",
+      "tea mug",
+      "rising steam",
+      "linen cloth",
+      "pinned memo",
+      "recessed bunk",
+      "cabin interior",
+      "round porthole",
+      "night sky",
+      "warm amber light",
+      "cool navy shadows",
+      "quiet atmosphere",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Amiya winds down after late violin practice in her private cabin aboard Rhodes Island. Having latched her dark violin case shut on the wooden desk, she turns toward the viewer with clasped hands and a gentle, unguarded smile. Soft warm ceiling light fills the quiet room and catches the woven texture of her pastel sky-blue cotton-linen nightdress and the polished wood of the case.",
-    "animaCaption": "Having latched her violin case on the desk behind her, she turns in her pastel blue cotton nightdress with hands clasped at her chest and a calm smile. Warm overhead cabin lighting softens the quiet quarters around her.",
+    "promptProse": "She sits comfortably on a wooden desk chair inside a quiet cabin at night, looking down carefully as her fingers latch shut a dark velvet-lined violin case on the tabletop. Beside the case lie a coiled bow, a small amber block of rosin, and slightly creased sheet music. A half-empty tea mug, a folded linen cloth near the lamp, and a pinned route memo on the bulkhead lend lived-in warmth. A compact recessed cabin bunk and folded blanket occupy the dim corner to the left, while a round porthole glowing faintly with cool blue night sky sits on the right. Warm amber desk lamp light contrasts cleanly against deep navy shadows as soft steam curls from the mug in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She sits on a wooden desk chair in a quiet night cabin, looking down while latching a dark violin case shut on the desk. A rosin block, a wooden bow, and open sheet music rest beside the case. A half-empty tea mug, a folded linen cloth, and a pinned memo give the room lived-in warmth. A dim recessed bunk anchors the left, while a round porthole showing dark blue night sky glows on the right. Warm desk lamp light balances cool cabin shadows as faint tea steam rises in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "nsfwTokens": [
       "nightgown",
       "light blue dress",
@@ -62,6 +77,41 @@
       "drawstring",
       "cotton"
     ],
-    "nsfwProse": "She wears a modest pastel sky-blue cotton-linen nightdress with a rounded lace collar, elbow-length sleeves, and soft waist drawstrings."
+    "nsfwProse": "She wears a modest pastel sky-blue cotton-linen nightdress with a rounded lace collar, elbow-length sleeves, and soft waist drawstrings.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark violin case with brass latches on wooden desk",
+        "bbox": [
+          0.56,
+          0.5,
+          0.86,
+          0.82
+        ]
+      },
+      {
+        "caption": "round ship porthole framing dark blue night sky",
+        "bbox": [
+          0.1,
+          0.72,
+          0.48,
+          0.96
+        ]
+      },
+      {
+        "caption": "dim recessed cabin bunk with folded blanket",
+        "bbox": [
+          0.18,
+          0.04,
+          0.84,
+          0.3
+        ]
+      }
+    ]
   }
 }

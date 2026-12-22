@@ -1,45 +1,60 @@
 {
   "kind": "blueprint",
   "id": "eunectes_arknights_wrench_pose",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 590,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:02:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
-    "action": "把扳手扛在肩上，比了个大拇指",
-    "camera": "energetic three-quarter medium shot at dusk workshop entrance framing shouldered giant wrench and thumbs-up",
+    "action": "单膝蹲在重型装配台旁，低头双手握紧大号钢制管钳专注拧紧液压螺母",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field，横图构图",
     "category": "泰拉日常",
     "characterId": "eunectes_arknights",
     "coverageTags": [
       "iconic",
       "daily"
     ],
-    "description": "重型装配台前，森蚺潇洒地将一米多长的巨型管钳扳手扛在肩上，冲着镜头自信地比起大拇指，粗壮的蛇尾在身后欢快地晃动——「无论是机械故障还是来袭的敌人，只要有我和丑东西在，一扳手下去就能全部解决！」",
+    "description": "黄昏暖金余晖从敞开的卷帘门涌入罗德岛机工坊，森蚺单膝蹲在重型钢铁装配台旁，低头双手握紧超大号钢制管钳，专注拧紧机械关节的液压螺母。身旁工具盘里摊满沾着机油的套筒、游标卡尺与蓝图图纸，地面工具箱旁散落着空能量饮料罐、棉质擦油布与一卷绝缘胶带，左侧是泛着金属光泽的半成品机甲臂，右侧则是黄昏余晖与堆叠的备件木箱。",
     "id": "eunectes_arknights_wrench_pose",
-    "lighting": "golden workshop light",
-    "location": "罗德岛机工坊门口",
-    "mood": "骄傲飒爽",
+    "lighting": "卷帘门斜射的黄昏金光与冷色工坊顶灯交织",
+    "location": "罗德岛重型机工坊装配台与卷帘门旁",
+    "mood": "硬核机械手作感与专注匠心",
     "negativeTokens": [],
     "outfitId": "forgemaster",
-    "promptProse": "Framed in a bold three-quarter medium shot beside the heavy assembly bench of the Rhodes Island workshop at dusk, Eunectes stands casually resting an oversized steel pipe wrench across one shoulder while flashing the viewer a confident grin and enthusiastic thumbs-up. Warm golden workshop light gleams off heavy machinery and brushed metal.",
+    "promptProse": "She kneels on one knee beside a heavy steel assembly bench inside the workshop, looking down with focused determination as she grips an oversized steel pipe wrench with both hands to tighten a thick hydraulic joint. Scattered across the scarred benchtop beside the exposed piston assembly are socket sets, steel calipers, and a curled technical blueprint weighted down with heavy nuts. On the oil-stained concrete floor near her knee sit an open red metal toolbox, a crushed energy drink can, a grease-smudged rag, and a roll of black electrical tape. A massive partially assembled mechanical arm hangs from an overhead hoist to the left, while warm golden sunset pours through the open corrugated garage door behind stacked wooden parts crates on the right. Sunset amber gleams across brushed steel and contrasts with cool overhead fluorescent tubes; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "mechanical workshop",
-      "assembly bench",
-      "standing",
-      "giant pipe wrench on shoulder",
-      "thumbs up",
-      "looking at viewer",
-      "confident bright grin",
-      "snake tail",
-      "industrial tools background",
+      "kneeling",
+      "one knee",
+      "looking down",
+      "holding wrench",
+      "pipe wrench",
+      "repairing",
+      "mechanical arm",
+      "hydraulic piston",
+      "workbench",
+      "toolbox",
+      "blueprint paper",
+      "calipers",
+      "oil rag",
+      "drink can",
+      "electrical tape",
+      "concrete floor",
+      "wooden crates",
+      "workshop",
+      "garage door",
+      "industrial lighting",
+      "indoors",
       "dusk",
-      "warm golden workshop light",
-      "metallic reflections",
-      "medium shot",
+      "sunset light",
+      "warm and cool contrast",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "workshop",
       "wrench",
@@ -48,7 +63,42 @@
       "thumbs_up"
     ],
     "timeOfDay": "黄昏",
-    "title": "森蚺 · 扳手英姿",
-    "animaCaption": "In a bold three-quarter medium shot at the dusk mechanical workshop, she stands resting a giant pipe wrench on her shoulder while giving the viewer a confident grin and thumbs-up in warm golden light."
+    "title": "森蚺 · 机工坊黄昏校准重型液压阀",
+    "animaCaption": "Kneeling on one knee beside a heavy steel workbench, she looks down intently while gripping a large pipe wrench with both hands to tighten a hydraulic joint. Socket sets, metal calipers, and a rolled blueprint sit across the benchtop, while an open red toolbox, grease rag, electrical tape, and a dented drink can litter the concrete floor. A suspended mechanical arm looms on the left and warm golden dusk streams through an open workshop shutter behind parts crates on the right. Golden sunset light glints across oiled metal against cool overhead shop lamps, shot from a slightly elevated three-quarter candid wide angle.",
+    "mossCharacterBox": [
+      0.1,
+      0.44,
+      0.98,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Heavy steel assembly bench with an exposed hydraulic piston joint, socket wrenches, calipers, and a rolled blueprint.",
+        "bbox": [
+          0.42,
+          0.04,
+          0.96,
+          0.5
+        ]
+      },
+      {
+        "caption": "Open red metal toolbox beside a grease-smudged cloth rag, electrical tape, and a dented drink can on concrete.",
+        "bbox": [
+          0.7,
+          0.68,
+          0.99,
+          0.98
+        ]
+      },
+      {
+        "caption": "Suspended mechanical arm and chain hoist framed against the shaded left workshop wall.",
+        "bbox": [
+          0.04,
+          0.02,
+          0.48,
+          0.36
+        ]
+      }
+    ]
   }
 }

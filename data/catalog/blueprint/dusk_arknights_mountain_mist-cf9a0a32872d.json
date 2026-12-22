@@ -1,43 +1,57 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_mountain_mist",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 568,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:02:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
-    "action": "立于崖畔，衣袂翻飞",
-    "camera": "wide shot, standing on an ink-washed crag",
+    "action": "屈膝侧坐于青石崖畔，手执墨笔轻搁膝侧，凝望远方云海",
+    "camera": "低机位宽广远景，微斜构图与层次景深，横图构图",
     "category": "泰拉自然",
     "characterId": "dusk_arknights",
-    "description": "悬浮于九天之上的水墨云山断崖畔，狂风席卷着夕飘逸的玄色宽袍。她伫立在泼墨般的奇峰云海前回眸，身后巨大的青墨龙尾随风摆动——「这山川风月皆是我笔下造物，唯独你……是自己闯进我画里的变数。既然进来了，就老老实实陪我看尽这人间江山吧。」",
+    "description": "清晨云海翻涌的夕娥山崖畔，她屈膝坐于青苔巨石上远眺水墨般的重山雾霭。",
     "id": "dusk_arknights_mountain_mist",
-    "lighting": "mist and pale sun",
-    "location": "炎国夕娥山",
-    "mood": "山水意境",
+    "lighting": "清冷晨曦穿透低垂云层，山谷暗青与峰顶淡金形成柔和反差",
+    "location": "炎国夕娥山薄雾缭绕的悬崖石台",
+    "mood": "空灵、孤高、水墨意境悠远",
     "negativeTokens": [],
     "outfitId": "standard",
-    "promptProse": "Framed in a sweeping wide full-body shot atop a mist-wrapped mountain crag suspended above an endless sea of clouds and layered ink-wash peaks, Dusk stands with gale winds whipping her dark wide sleeves and ink-tinted dragon tail, turning back toward the viewer with cool, artistically aloof poise. Pale morning sunlight breaks softly across the nearest cliff edge.",
+    "promptProse": "Perched sideways on a mossy boulder overlooking a vast sea of swirling morning clouds, she rests one palm on the weathered stone while looking out across the distant ink-wash peaks, holding a slender bamboo calligraphy brush loosely in her other hand. An open slate inkstone and a partially unrolled rice-paper scroll weighed down by a smooth river pebble sit on a flat ledge in the foreground. Dried pine needles, damp lichen patches, and a chipped ceramic water dropper scatter across the rock crevices near her feet. Twisted ancient mountain pines cling to the sheer cliff wall to the left, while layered misty ridges fade into pale jade horizons on the right. Cool dawn mist diffuses pale gold rim light across cool slate shadows as wisps of fog drift by, framed in a low-angle candid wide shot with sweeping depth.",
     "promptTokens": [
-      "mountain crag",
+      "1girl",
+      "solo",
+      "perching",
+      "sitting on boulder",
+      "looking out",
+      "side view",
+      "black dragon horns",
+      "bamboo brush",
+      "slate inkstone",
+      "rice paper scroll",
+      "river pebble",
+      "water dropper",
+      "mossy rock",
+      "cliff ledge",
       "sea of clouds",
       "ink-wash peaks",
-      "standing",
-      "looking back",
-      "looking at viewer",
-      "calm aloof expression",
-      "dragon tail",
-      "wind",
-      "flowing wide sleeves",
-      "early morning",
-      "drifting mist",
-      "pale morning sunlight",
-      "atmospheric depth",
+      "mountain mist",
+      "gnarled pine",
+      "pine needles",
+      "lichen",
+      "sheer cliff",
+      "dawn",
+      "morning light",
+      "pale gold rim light",
+      "cool slate shadows",
+      "drifting fog",
+      "eastern fantasy",
+      "low angle",
       "wide shot",
-      "full body",
+      "candid",
       "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "mountain",
       "mist",
@@ -47,7 +61,42 @@
       "dragon_tail"
     ],
     "timeOfDay": "清晨",
-    "title": "夕 · 云中山水",
-    "animaCaption": "In a wide full-body shot atop a misty mountain crag above a sea of clouds, she stands with wind sweeping her wide sleeves and dragon tail, looking back calmly in pale morning light."
+    "title": "夕 · 云中山水石崖静观",
+    "animaCaption": "She perches sideways on a mossy cliff boulder above swirling clouds, holding a bamboo brush and looking out toward distant ink-wash peaks. A slate inkstone and an unrolled scroll pinned with a pebble rest on the rock ledge nearby. Pine needles, damp lichen, and a small ceramic water dropper sit near her feet. Gnarled mountain pines frame the cliff face to the left, while layered misty ridges stretch across the right. Soft pale gold dawn light pierces cool gray fog moving past in a low-angle wide shot with deep perspective.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "slate inkstone and partially unrolled paper scroll",
+        "bbox": [
+          0.68,
+          0.14,
+          0.88,
+          0.36
+        ]
+      },
+      {
+        "caption": "twisted ancient pine tree clinging to cliff",
+        "bbox": [
+          0.06,
+          0.02,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "distant layered misty mountain ridges",
+        "bbox": [
+          0.18,
+          0.68,
+          0.66,
+          0.98
+        ]
+      }
+    ]
   }
 }

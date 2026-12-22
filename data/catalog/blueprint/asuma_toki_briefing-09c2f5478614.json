@@ -1,48 +1,60 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_briefing",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 866,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "站在全息投影前听简报",
+    "action": "微微俯身单手撑在玻璃战术桌边，低头滑控悬浮的全息建筑任务简报",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium shot, low angle",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "特工日常",
     "characterId": "asuma_toki",
     "coverageTags": [
       "iconic"
     ],
-    "description": "千年科学学园秘密基地内，C&C 04号特工时伫立在全息作战投影前，金发扎成利落的侧马尾，耳麦闪烁着微光。她冷静地向你敬礼汇报——「C&C 04号飞鸟马时，向主人汇报任务简报。本次作战无论目标是谁，时都会完美排除障碍……Peace Peace ✌️✌️。」",
+    "description": "千年学园C&C秘密据点指挥室内冷蓝光影交错，飞鸟马时微微俯身单手撑在大型玻璃战术桌面边缘，低头另一手在浮空全息建筑蓝图上轻滑缩放，神情冷静克制。玻璃战术台边缘摆着加密战术平板、降噪耳麦与一只不锈钢保温杯，台角散落着几张任务门禁卡、战术笔与折好的行动清单，左侧悬浮全息三维地形图泛起清晰青蓝数据光斑，右侧则是排列着多屏监控终端与装备储物柜的暗色金属墙面。",
     "id": "asuma_toki_briefing",
     "kreaStyleHint": "",
-    "lighting": "冷色全息光",
-    "location": "千年C&C据点",
-    "mood": "冷静干练",
+    "lighting": "桌面青蓝全息投影冷光与幽暗指挥室顶灯低反差照明",
+    "location": "千年学园C&C据点战术全息指挥桌前",
+    "mood": "冷静精密的赛博特工战前简报感",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "candc_maid",
-    "promptProse": "She salutes the viewer before the mission projection, control equipment receding behind her. Cool holographic light reaches her headset and the armor seams.",
+    "promptProse": "She leans slightly forward with one hand braced on the beveled edge of a glass tactical briefing table inside the dimly lit C&C operations room, looking down with cool composure as she slides her other fingers across a glowing blue holographic building blueprint. Resting along the smooth tabletop beside the projection emitter are a rugged encrypted tablet, a compact tactical headset, and a matte stainless-steel insulated tumbler. Several plastic security keycards, a metal stylus, and a folded mission checklist sit neatly near the table corner. Translucent cyan wireframe floorplans and data readouts hover brightly above the left half of the desk, while banked wall monitors and dark steel gear lockers recede into crisp cool shadow on the right. Focused holographic cyan light illuminates her hands and contrasts cleanly with the muted overhead room fixtures; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "standing",
-      "salute",
-      "looking at viewer",
-      "calm expression",
-      "headset",
+      "leaning forward",
+      "hand on table",
+      "looking down",
       "hologram",
-      "tactical display",
+      "holographic blueprint",
+      "tactical table",
+      "tablet",
+      "headset",
+      "insulated tumbler",
+      "keycards",
+      "stylus",
+      "checklist",
+      "command center",
+      "wall monitors",
+      "metal lockers",
       "sci-fi interior",
-      "command room",
+      "indoors",
+      "cyan glow",
       "cool lighting",
-      "rim light",
-      "medium shot",
-      "low angle"
+      "dim room",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "millennium",
@@ -52,7 +64,42 @@
       "base"
     ],
     "timeOfDay": "白天",
-    "title": "飞鸟马时 · C&C任务简报",
-    "animaCaption": "Before a holographic mission display inside the C&C command room, she stands tall and delivers a crisp, composed salute. Cool blue projection light traces her headset and armor seams against the dark consoles."
+    "title": "飞鸟马时 · C&C战术桌前校准全息简报",
+    "animaCaption": "Leaning forward with one hand braced on a glass tactical table inside a dim operations room, she looks down calmly while manipulating a glowing cyan holographic blueprint with her other hand. An encrypted tablet, compact tactical headset, stainless tumbler, security keycards, and folded checklist sit along the smooth tabletop. Floating blue wireframe floorplans brighten the left side of the desk while multi-screen monitors and dark steel gear lockers fill the shadowed right wall. Cool cyan holographic light highlights her fingers against dim metallic surfaces, framed from a slightly elevated three-quarter candid wide angle.",
+    "mossCharacterBox": [
+      0.09,
+      0.5,
+      0.98,
+      0.92
+    ],
+    "mossObjects": [
+      {
+        "caption": "Glowing translucent cyan 3D holographic building wireframe blueprint floating above a sleek glass tactical table.",
+        "bbox": [
+          0.36,
+          0.08,
+          0.86,
+          0.52
+        ]
+      },
+      {
+        "caption": "Encrypted rugged tablet, tactical headset, stainless tumbler, and plastic security keycards on the table corner.",
+        "bbox": [
+          0.68,
+          0.04,
+          0.96,
+          0.36
+        ]
+      },
+      {
+        "caption": "Wall of softly glowing tactical data monitors and dark steel equipment lockers on the right.",
+        "bbox": [
+          0.1,
+          0.78,
+          0.7,
+          0.99
+        ]
+      }
+    ]
   }
 }

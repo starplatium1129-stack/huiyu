@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "vulpisfoglia_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3119,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:29:48.202513500+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "vulpisfoglia_arknights_lingerie_whisper",
     "characterId": "vulpisfoglia_arknights",
-    "title": "忍冬 · 叙拉古残夜的孤狼冷焰",
+    "title": "忍冬 · 叙拉古残夜庭院石凳的静谧磨刃",
     "category": "私密内衣",
-    "action": "斜倚在破损的砖墙边，单手转动着战术短刀，狼耳在深灰发丝间机警竖立，修长双腿随意交叠，深黑眼眸冷冽而专注地打量着深夜造访的同盟者。",
-    "location": "叙拉古老城区阴暗废弃庭院，雨后地砖上映出昏暗的路灯倒影",
+    "action": "侧身坐在雨后潮湿的庭院石凳上，低头用油布沉稳细心地擦拭战术短刀刃面",
+    "location": "叙拉古老城区雨后阴暗的废弃石砌庭院",
     "timeOfDay": "黑帮清洗前夕的雨夜",
-    "lighting": "庭院角落昏黄老路灯的孤光，在冰冷刀刃与湿润石板上反射出凛冽的白光",
-    "camera": "low angle, medium shot",
-    "mood": "叙拉古荒野孤狼的冷酷警觉与刀锋般的野性美，危险又令人沉迷",
+    "lighting": "庭院外昏黄街灯斜照湿润红砖，与残夜冷青色雨光在金属刀锋上交汇",
+    "camera": "略高角度四分之三侧视，电影感宽幅暗调景深镜头",
+    "mood": "冷冽、克制、警觉、雨夜",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
-    "description": "叙拉古老城区阴暗废弃庭院，雨后地砖上映出昏暗的路灯倒影。斜倚在破损的砖墙边，单手转动着战术短刀，狼耳在深灰发丝间机警竖立，修长双腿随意交叠，深黑眼眸冷冽而专注地打量着深夜造访的同盟者。 她微微抬眸轻语——“深夜一个人闯进叙拉古的阴影里……胆子真不小。不过今晚……你用不着防备我的刀锋。”",
+    "description": "雨后微凉的叙拉古老城庭院中，她侧身坐在潮湿的石凳上低头专注地用油布擦拭战术短刀，斑驳砖墙反射的昏黄街灯与冷雨夜色交织出克制而危险的静谧。",
     "outfitId": "lupo_harness_mesh",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,25 +41,42 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "standing",
-      "leaning against wall",
-      "crossed legs",
-      "holding dagger",
-      "twirling knife",
-      "serious",
-      "looking at viewer",
-      "brick wall",
-      "courtyard",
-      "wet pavement",
-      "puddle reflection",
-      "street lamp",
+      "1girl",
+      "solo",
+      "sitting",
+      "looking down",
+      "fox ears",
+      "tactical dagger",
+      "wiping blade",
+      "linen cloth",
+      "whetstone",
+      "blade oil tin",
+      "leather sheath",
+      "stone bench",
+      "old courtyard",
+      "brick archway",
+      "dripping vines",
+      "cobblestones",
+      "puddles",
+      "terracotta planter",
+      "wrought iron gate",
+      "dim streetlamp",
+      "after rain",
       "night",
-      "low angle",
-      "medium shot"
+      "amber reflection",
+      "cool blue night",
+      "moody noir",
+      "fallen leaves",
+      "water drop",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Vulpisfoglia leans against a weathered brick wall in a quiet rain-slicked Siracusan courtyard at night, wearing an olive-grey athletic mesh bralette with crossed leather harness straps and sporty boyleg briefs. Crossing her legs while deftly spinning a tactical dagger in one hand, she studies the viewer with cool yellow eyes under a lonely amber streetlamp.",
-    "animaCaption": "Leaning casually against a damp brick courtyard wall with ankles crossed in an olive-grey tactical mesh bralette, leather harness straps, and boyshorts, she spins a short dagger in one hand and watches the viewer with cool alertness. A lone amber streetlamp reflects in dark rain puddles at her feet.",
+    "promptProse": "She sits sideways on a damp carved stone bench in a quiet rain-slicked Siracusan courtyard at night, looking down calmly while wiping a tactical dagger with an oiled linen cloth. A small tin of blade oil, a whetstone, and a scuffed leather sheath rest beside her on the wet stone. Wet ivy leaves, dark puddles mirroring lamplight, and a chipped terracotta planter near her feet build old-world atmosphere. Weathered brick archways draped in dripping vines rise steeply to the left, while a wrought-iron gate and dim streetlamps glimmer down the lane on the right. Cool post-rain darkness slices against warm sodium reflections as a water drop falls into a puddle, framed from a slightly elevated three-quarter view in a candid wide shot with depth of field.",
+    "animaCaption": "She sits sideways on a damp stone bench in a rain-slicked courtyard, looking down while wiping a tactical dagger with an oiled linen cloth. Blade oil, a whetstone, and a worn leather sheath rest beside her. Wet ivy leaves, dark puddles, and a terracotta planter near her feet build quiet gloom. Brick archways draped in vines anchor the left, while an iron gate glows with dim streetlamps on the right. Cool night tones meet amber lamp reflections as water drips, in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [
       "olive grey lingerie",
       "sports bra",
@@ -69,6 +86,41 @@
       "bare midriff",
       "toned"
     ],
-    "nsfwProse": "She wears a sleek olive-grey athletic mesh bralette fitted with crossed leather harness straps and matching sporty boyleg briefs."
+    "nsfwProse": "She wears a sleek olive-grey athletic mesh bralette fitted with crossed leather harness straps and matching sporty boyleg briefs.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered brick archway draped with dripping wet ivy",
+        "bbox": [
+          0.02,
+          0.02,
+          0.56,
+          0.25
+        ]
+      },
+      {
+        "caption": "whetstone, blade oil tin, and leather sheath on stone bench",
+        "bbox": [
+          0.58,
+          0.06,
+          0.86,
+          0.26
+        ]
+      },
+      {
+        "caption": "wrought-iron courtyard gate glowing with dim streetlamps",
+        "bbox": [
+          0.16,
+          0.68,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

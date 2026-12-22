@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "pramanix_arknights_scarf_choice",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2851,
   "createdAt": "2026-11-04T04:07:12.451480400+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "pramanix_arknights_scarf_choice",
     "characterId": "pramanix_arknights",
     "outfitId": "weaver_fairisle",
-    "title": "初雪 · 给家人的围巾",
+    "title": "初雪 · 给家人的针织礼盒",
     "category": "泰拉日常",
-    "description": "她把两条围巾并排放在手臂上，先看颜色，又捏了捏布料。挑好后，她请店员多留一点包装纸，打算自己写一张卡片。",
-    "location": "织品小店",
-    "action": "比较两条不同颜色的围巾",
+    "description": "傍晚暖光倾泻的织品小店内，原木层架堆放着柔软的织物卷轴，她坐在圆木矮凳上，低头仔细抚摸比对两块不同色泽的折叠织品。",
+    "location": "雪镇街角的温馨织品小店，木质陈列架与叠放整齐的柔软布料",
+    "action": "坐在低矮圆木凳上，双手分别托起两块不同颜色的折叠织品，垂眸认真比对质感",
     "timeOfDay": "傍晚",
-    "lighting": "橱窗与室内暖光",
-    "camera": "中景，围巾色彩位于画面前景",
-    "mood": "认真",
+    "lighting": "吊灯琥珀色暖光与窗外傍晚青蓝雪色交织出温馨氛围",
+    "camera": "侧前方微斜的中远景广角构图，突出织物肌理与木架层次",
+    "mood": "温暖、细腻、满载对家人的思念",
     "sceneTags": [
       "standing",
       "holding scarves",
@@ -26,28 +26,80 @@
       "warm lighting",
       "medium shot"
     ],
-    "promptProse": "In a cozy Kjerag textile boutique draped with hand-woven woolens, Pramanix gently compares two vibrant geometric-patterned scarves against the soft daylight filtering through the shopfront. Bales of raw fleece, wooden spinning wheels, and shelves of natural dyes create an authentic, artisanal craft setting as her snow leopard ears twitch with discerning focus.",
-    "animaCaption": "Inside a cozy wool textile shop, she holds two geometric-patterned woven scarves side by side to compare their hues with discerning focus. Soft storefront daylight and warm interior glow highlight fleece bales and wooden spinning wheels.",
+    "promptProse": "She sits comfortably on a small turned wooden stool beside the textile display table, looking down thoughtfully as she compares two folded lengths of soft woven wool resting across her hands. Stacked bolts of dyed fabric, open ribbon spools, and a shallow wicker gift box sit neatly arranged on the table beside her. Everyday shop touches include a brass pair of shears, tiny wooden clothespins clipped to price tags, and stray threads clinging lightly to the table edge. Tall oak cubbies packed with rolled yarns line the left wall, while the right opens past hanging glass bead chimes toward the frosted storefront glowing with blue dusk outside. Warm amber pendant light enriches the deep woven textures against cool twilight glass, captured in a candid three-quarter wide shot with soft depth of field.",
+    "animaCaption": "She sits on a turned wooden stool by the textile table, looking down while comparing two folded swatches of soft wool. Stacked fabric bolts, ribbon spools, and a wicker gift box cover the tabletop. Brass shears, wooden tag clips, and stray threads scatter nearby. Oak cubbies of rolled yarn line the left while blue dusk shines through the frosted window on the right. Amber pendant light enriches woven textures in a candid three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "textile boutique",
-      "comparing wool scarves",
-      "hand-woven geometric patterns",
-      "wooden spinning wheel",
-      "bales of raw fleece",
-      "natural dye jars",
-      "soft daylight",
-      "discerning leopard ears",
-      "warm artisan atmosphere",
-      "medium shot"
+      "sitting on stool",
+      "looking down",
+      "off-camera gaze",
+      "comparing fabric swatches",
+      "folded woven wool",
+      "textile shop interior",
+      "turned wooden stool",
+      "fabric bolts",
+      "ribbon spools",
+      "wicker gift box",
+      "brass shears",
+      "wooden tag clips",
+      "stray threads",
+      "oak cubby shelves",
+      "rolled yarn",
+      "glass bead chimes",
+      "frosted storefront window",
+      "blue dusk outside",
+      "amber pendant light",
+      "cool warm contrast",
+      "soft tactile texture",
+      "artisan workshop",
+      "quiet evening mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cozy interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "display table with fabric bolts and wicker gift box",
+        "bbox": [
+          0.56,
+          0.58,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "oak cubbies stacked with colorful rolled yarns",
+        "bbox": [
+          0.1,
+          0.03,
+          0.78,
+          0.27
+        ]
+      },
+      {
+        "caption": "frosted storefront window with twilight blue glow",
+        "bbox": [
+          0.12,
+          0.64,
+          0.52,
+          0.96
+        ]
+      }
+    ]
   }
 }

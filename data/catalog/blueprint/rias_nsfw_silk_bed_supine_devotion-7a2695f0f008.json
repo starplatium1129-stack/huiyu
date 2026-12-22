@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "rias_nsfw_silk_bed_supine_devotion",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1285,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "rias_nsfw_silk_bed_supine_devotion",
-    "title": "莉雅丝 · 丝绸床榻的深情仰卧",
+    "title": "莉雅丝 · 深红软榻烛影间的静谧侧卧",
     "category": "私密温存",
     "characterId": "rias_gremory",
-    "description": "奢华静谧的贵族卧室内，莉雅丝如红宝石般优雅地侧卧在深红真丝床榻上。浓郁如烈焰般的赤红长发在红绸被褥间蜿蜒铺展，雪白细腻的肌肤在暖金色烛光与壁灯下宛如温润凝脂。她单手枕在脸侧，另一手轻搭身前，碧蓝眼眸中洋溢着独一无二的深情与信赖。",
-    "location": "吉蒙里城堡深红丝绸主卧大床",
-    "action": "优雅侧卧在深红丝绸大床上，如烈焰般的赤红长发在红绸被褥间层层铺散，单手枕在脸侧，碧蓝眼眸含情脉脉，在暖金烛影中散发着毫无保留的信赖与倾心",
+    "description": "深夜的古老城堡主卧内，她优雅地侧卧在厚实的深红软垫大床上，单手轻枕脸侧，目光柔和地望向床边跳跃的暖金烛火。",
+    "location": "古老欧式城堡深红丝绒与烛台环绕的奢华主卧软榻",
+    "action": "优雅侧卧在深红床褥之间，单手轻支在脸侧，视线安静地落在床边摇曳的金色烛光上",
     "timeOfDay": "深夜",
-    "lighting": "床头暖色烛火与微弱月光交错",
-    "camera": "cowboy shot, lying on side on crimson silk bed, warm candlelight",
-    "mood": "深情交付",
+    "lighting": "成排黄铜烛台散发暖金色摇曳光晕，将深红床帐与暗胡桃木立柱染出浓郁的明暗戏剧感",
+    "camera": "略高角度的四分之三俯拍斜侧广角视角，前景虚化床柱纱幔，景深柔和悠长",
+    "mood": "高贵、温存、深沉静谧的烛夜氛围",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -26,31 +26,38 @@
       "lying_on_side",
       "candlelight"
     ],
-    "promptProse": "Rias Gremory reclines gracefully on her side across crimson silk sheets, her long red hair fanning across the bedding as she props her head on one arm and rests her other hand lightly on the silk. Warm candelabra light glows over her bare shoulders, collarbone, and affectionate blushing smile.",
+    "promptProse": "She reclines gracefully on her side across plush crimson bedding, propping her cheek lightly against one hand while gazing quietly toward the flickering taper candles on the bedside table. Rich burgundy pillows, a heavy folded dark blanket at the foot of the mattress, and an ornate brass candelabrum occupy the immediate foreground and midground. Subtle lived-in details include a crystal carafe half-filled with water, a leather-bound book left face down, and a single dried rose petal resting on the carved mahogany surface. On the left, thick draped bed curtains frame the tall gothic headboard, while on the right tall arched windows reveal a misty deep blue night garden in the background. Warm golden candlelight pools across deep crimson shadows as tiny flames sway in a quiet draft, captured from a slightly elevated three-quarter candid wide shot with lush depth of field.",
     "promptTokens": [
-      "crimson hair",
-      "very long hair",
-      "cyan eyes",
-      "ahoge",
-      "bare shoulders",
-      "collarbone",
-      "lying on side",
-      "resting head on arm",
-      "hand on sheets",
-      "soft blush",
-      "gentle smile",
-      "looking at viewer",
-      "red silk sheets",
-      "crimson bed",
-      "pillows",
-      "candelabra",
-      "candlelight",
-      "warm lighting",
-      "soft shadows",
-      "cowboy shot"
+      "reclining on side",
+      "cheek resting on hand",
+      "off-camera gaze",
+      "looking at candlelight",
+      "crimson bedding",
+      "burgundy pillows",
+      "soft dark blanket",
+      "brass candelabrum",
+      "flickering taper candles",
+      "carved mahogany table",
+      "crystal carafe",
+      "leather-bound book",
+      "dried rose petal",
+      "gothic headboard",
+      "heavy draped curtains",
+      "arched stone window",
+      "misty night garden",
+      "warm amber glow",
+      "deep crimson shadows",
+      "intimate bedroom",
+      "candlelit atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cinematic lighting",
+      "ancient castle interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "outfitId": "nsfw_nude",
@@ -64,7 +71,42 @@
       "cleavage",
       "bare legs"
     ],
-    "animaCaption": "She rests gracefully on her side on crimson silk sheets.",
-    "compositionIntent": "single"
+    "animaCaption": "She reclines on her side across plush crimson bedding, resting her cheek on one hand while looking toward flickering bedside candles. Deep burgundy pillows, a folded dark blanket, and an ornate brass candelabrum anchor the foreground. A crystal water carafe, an open leather book, and a fallen rose petal rest on the carved table. Heavy draped curtains rise on the left beside a gothic headboard, while arched windows show a misty night garden in the right background. Warm amber candlelight contrasts with rich shadows as flames sway softly, framed in a slightly elevated three-quarter candid wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.12,
+      0.25,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "ornate brass candelabrum with glowing taper candles",
+        "bbox": [
+          0.34,
+          0.74,
+          0.78,
+          0.94
+        ]
+      },
+      {
+        "caption": "crystal water carafe and leather-bound book on bedside table",
+        "bbox": [
+          0.64,
+          0.75,
+          0.9,
+          0.96
+        ]
+      },
+      {
+        "caption": "heavy draped crimson bed curtain on the left side",
+        "bbox": [
+          0.04,
+          0.02,
+          0.88,
+          0.23
+        ]
+      }
+    ]
   }
 }

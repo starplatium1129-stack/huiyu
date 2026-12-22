@@ -1,47 +1,59 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_rain_stop",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2413,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-08T11:48:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "shiiba_tsumugi_rain_stop",
     "characterId": "shiiba_tsumugi",
     "outfitId": "dark_jacket",
     "title": "椎叶紬 · 借来的伞",
     "category": "雨天",
-    "description": "雨来得突然，紬站在屋檐下整理刚借到的伞。她伸手试了试雨势，确认伞面撑开后才准备出发。",
-    "location": "street awning",
-    "action": "她伸手试了试雨势，确认伞面撑开后才准备出发",
+    "description": "雨后午后街角屋檐下，她轻靠在潮湿木柱旁，伸手接住檐角滴落的雨珠，静望迷蒙街景。",
+    "location": "街边遮雨廊檐下",
+    "action": "侧身轻倚在湿润的木质廊柱旁，一手扶住斜靠的透明长柄伞，另一手轻轻探出檐外试探雨势",
     "timeOfDay": "rainy afternoon",
-    "lighting": "overcast daylight",
-    "camera": "slightly low three-quarter street angle beneath striped awning as she lifts yellow umbrella to check easing rain, cowboy shot",
-    "mood": "从容",
-    "promptProse": "Captured from a fresh slightly low three-quarter cowboy angle stepping out from beneath a striped storefront awning, Tsumugi raises a bright yellow umbrella and tilts her face upward with a gentle smile to check the easing rain. Soft overcast afternoon daylight shimmers across wet pavement puddles and colorful flower-shop displays behind her.",
+    "lighting": "阴雨天清冷蓝灰天光映照湿漉沥青，店内暖黄窗灯在地面拉出温柔倒影",
+    "camera": "略低的斜侧三分之二宽幅构图，雨帘在前景与远景交错，宽画幅",
+    "mood": "温柔、安静、带着湿润泥土气息的雨天等待",
+    "promptProse": "She leans gently against a damp timber post beneath a shop awning, one hand steadying a clear vinyl umbrella while she extends her other palm slightly out to test the rain, looking down the wet street. Nearby sit a damp wooden bench, a woven tote against the wall, and a ceramic umbrella holder. Realistic rainy details include silver droplets bouncing off stone steps, rippling puddles mirroring neon shop signs, and a stray soaked maple leaf resting near her feet. On the left, warm cafe window panes glow amber behind frosted lettering, while on the right rain-veiled utility poles curve down a quiet empty avenue. Cool overcast rain light contrasts glowing storefront warmth as glistening streaks fall diagonally across dark eaves, captured in a slightly low three-quarter candid wide shot with lush depth of field.",
     "promptTokens": [
-      "storefront awning",
+      "rainy afternoon",
+      "street awning",
+      "leaning",
+      "looking away",
+      "clear umbrella",
+      "reaching hand",
+      "falling rain",
+      "wooden post",
+      "wooden bench",
+      "woven tote",
+      "umbrella stand",
       "wet pavement",
-      "rain puddles",
-      "flower shop background",
-      "standing",
-      "holding yellow umbrella",
-      "tilting head up",
-      "looking up",
-      "gentle smile",
-      "light rain",
-      "overcast afternoon",
-      "soft diffused daylight",
       "puddle reflections",
-      "from below",
+      "maple leaf",
+      "cafe window",
+      "warm amber glow",
+      "frosted glass",
+      "utility poles",
+      "empty avenue",
+      "overcast sky",
+      "cool rain light",
+      "water droplets",
+      "damp stone",
+      "peaceful rain",
       "slightly low angle",
       "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "From a slightly low three-quarter cowboy angle beneath a striped shop awning, she raises a bright yellow umbrella and tilts her head upward with a gentle smile in soft overcast light over wet puddles.",
+    "animaCaption": "She leans against a damp post under a shop awning, steadying a clear umbrella while reaching one hand toward falling rain and looking down the street. A slatted bench, woven tote, and ceramic umbrella stand rest along the dry wall. Bouncing droplets, rippling puddles, and a wet maple leaf scatter near her feet. Amber cafe windows glow on the left while rain-veiled avenue poles stretch on the right. Cool overcast daylight contrasts warm storefront glow in a slightly low candid wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -57,6 +69,41 @@
       "from_below",
       "slightly_low_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open clear vinyl umbrella glistening with raindrops",
+        "bbox": [
+          0.18,
+          0.6,
+          0.56,
+          0.9
+        ]
+      },
+      {
+        "caption": "ceramic umbrella stand beside damp wooden bench",
+        "bbox": [
+          0.58,
+          0.08,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "rippling rain puddle reflecting amber cafe light",
+        "bbox": [
+          0.76,
+          0.66,
+          0.94,
+          0.92
+        ]
+      }
     ]
   }
 }

@@ -1,45 +1,92 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_schale_office_cleaning_break",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2102,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "kakudate_karin_schale_office_cleaning_break",
     "characterId": "kakudate_karin",
     "outfitId": "candc_maid_uniform",
     "title": "角楯花凛 · 夏莱办公室的清扫小憩",
     "category": "日常相处",
-    "description": "夏莱宽敞明亮的办公室内，午后暖融融的阳光洒在地板上。花凛双手端着盛有热红茶与手制点心的银色托盘，亭亭玉立在老师桌侧。听到老师由衷的一声称赞，这位身材修长高挑的冷艳狙击女仆耳尖泛红，难为情地微微偏过头去。",
-    "recommendedSize": "832x1216",
-    "location": "bright sunny Schale main office beside desk",
-    "action": "听到老师由衷的一声称赞，这位身材修长高挑的冷艳狙击女仆耳尖泛红，难为情地微微偏过头去",
+    "description": "午后阳光明媚的办公室里，她坐在办公桌沿旁的转椅上，一手轻握木柄鸡毛掸子，微微偏过头望向窗外晴朗云层，耳尖微温。",
+    "recommendedSize": "1536x960",
+    "location": "阳光充足的现代办公桌旁",
+    "action": "坐在办公桌旁的转椅上轻轻侧身，一手轻扶桌面鸡毛掸子，微微偏头望向窗外蓝天",
     "timeOfDay": "afternoon",
-    "lighting": "bright warm natural daylight streaming through tall glass windows",
-    "camera": "cowboy_shot",
-    "mood": "宁静与神圣",
-    "promptProse": "Standing gracefully in a sunny office beside the desk holding a silver tea tray, Kakudate Karin blushes softly beneath her maid headband, looking away with endearing shyness.",
+    "lighting": "大面积落地窗灌入清亮午后阳光，在洁净木地板与玻璃桌面上铺开明亮斜长光斑",
+    "camera": "斜前方稍高角度的广角抓拍，将整洁办公桌面与明亮窗景自然融入构图",
+    "mood": "宁静松弛、午后晴暖、微羞柔和",
+    "promptProse": "She sits relaxed on a padded office chair beside a tidy wooden desk, looking slightly away toward the sunlit window while resting a feather duster across one hand. Foreground props include a gleaming brass paperweight, a stacked folder tray, and a steaming ceramic mug on a cork coaster. Everyday office clutter remains neat with a coiled desk phone cord, clipped sticky notes, and a small bottle of clear spray cleaner. Tall filing cabinets line the left wall while sparkling city skyscrapers float under bright clouds in the right background. Clear afternoon sunlight warms the polished oak as dust sparkles lazily in the air, captured in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "cowboy shot",
-      "eye level",
+      "sitting on office chair",
+      "looking away",
+      "sunny modern office",
+      "wooden desk",
+      "feather duster",
+      "brass paperweight",
+      "folder tray",
+      "ceramic mug",
+      "cork coaster",
+      "sticky notes",
+      "spray cleaner",
+      "filing cabinets",
+      "floor-to-ceiling window",
+      "city skyline",
+      "bright clouds",
+      "afternoon sunlight",
+      "long floor shadows",
+      "dust sparkles",
+      "polished oak",
+      "tidy workspace",
+      "slightly elevated angle",
       "three-quarter view",
-      "standing",
-      "holding tray",
-      "teacup",
-      "pastries",
-      "looking aside",
-      "blush",
-      "office",
-      "tall windows",
-      "sunlight",
-      "window light",
-      "afternoon"
+      "candid wide shot",
+      "depth of field",
+      "clean daylight",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Standing beside the office desk holding a silver tray of tea and pastries, she glances slightly aside with a shy blush beneath her maid headdress. Warm afternoon sunlight streams through the tall windows.",
+    "animaCaption": "She sits on an office chair beside a sunlit desk, looking away toward the window while resting a feather duster in her hand. A folder tray, paperweight, and ceramic mug sit in the foreground. Sticky notes, a phone cord, and a spray bottle add neat clutter. Filing cabinets line the left while bright clouds and city towers fill the right window. Warm afternoon sunlight sparkles through floating dust, framed in a slightly elevated wide shot.",
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "feather duster resting across wooden desk edge",
+        "bbox": [
+          0.54,
+          0.56,
+          0.72,
+          0.8
+        ]
+      },
+      {
+        "caption": "stacked folder tray and ceramic mug",
+        "bbox": [
+          0.64,
+          0.06,
+          0.9,
+          0.32
+        ]
+      },
+      {
+        "caption": "tall sunlit office window with city view",
+        "bbox": [
+          0.09,
+          0.68,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,45 +1,97 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_intimate_locker_room_blush",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2104,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "kakudate_karin_intimate_locker_room_blush",
     "characterId": "kakudate_karin",
     "outfitId": "candc_maid_uniform",
-    "title": "角楯花凛 · 战术更衣室的受赞红晕",
+    "title": "角楯花凛 · 战术更衣室的微光整理",
     "category": "私密温存",
-    "description": "射击训练后空无一人的特勤更衣室内，昏黄的壁灯映照着排排铁柜。花凛靠在柜门前，额前微带细汗，小麦色的肌肤泛着健康的红润光泽。近距离面对老师直接而专注的深情凝视，她的心跳如擂鼓般骤升，金眸轻颤，娇羞得几乎无法呼吸。",
-    "recommendedSize": "832x1216",
-    "location": "dim tactical locker room in front of metal lockers",
-    "action": "近距离面对老师直接而专注的深情凝视，她的心跳如擂鼓般骤升，金眸轻颤，娇羞得几乎无法呼吸",
+    "description": "傍晚微暗的战术更衣室内，女孩坐在长凳边缘微微低头，一手整理折叠好的亚麻布巾与战术挂件，金属储物柜反射出温暖的走廊余光。",
+    "recommendedSize": "1536x960",
+    "location": "昏暗金属储物柜战术更衣室",
+    "action": "坐在更衣室木质长凳上低头整理亚麻布巾与战术挂件",
     "timeOfDay": "night",
-    "lighting": "warm amber overhead lighting accentuating toned collarbone and facial blush",
-    "camera": "close-up",
-    "mood": "专注坚毅",
-    "promptProse": "Backed softly against a metal locker in dim evening light, Kakudate Karin looks up with intense golden eyes and heavily flushed tanned cheeks in breathless romantic proximity.",
+    "lighting": "半掩门缝透入暖琥珀夕光，与室内幽蓝金属阴影形成静谧反差",
+    "camera": "微俯斜侧宽景抓拍，浅景深凸显前景整理动作与光影层次",
+    "mood": "松弛、微羞、私密安静",
+    "promptProse": "Sitting on the slatted wooden bench before the row of lockers, she leans forward slightly to fold a soft linen cloth in her lap while looking down with faintly flushed cheeks. A small matte-black canteen, an unlatched canvas gear pouch, and a brass locker key rest along the bench beside her. Scuff marks along the waxed linoleum floor, a slightly ajar locker door showing a dangling lanyard, and faint condensation rings from the canteen give honest after-duty texture. Tall louvered steel lockers line the shadowy wall to the left, while a tiled washbasin corner and a frosted corridor doorway let warm amber evening light spill across the right. Cool slate locker shadows meet honeyed sunset bounce, drifting dust motes glint softly inside the light shaft, captured from a slightly elevated three-quarter candid wide shot with intimate depth of field.",
     "promptTokens": [
-      "close-up",
-      "slightly high angle",
-      "standing",
-      "leaning against locker",
-      "looking up",
-      "looking at viewer",
-      "heavy blush",
-      "sweat",
-      "parted lips",
+      "1girl",
+      "solo",
+      "halo",
+      "sitting",
+      "leaning forward",
+      "looking down",
+      "light blush",
+      "wooden bench",
+      "linen cloth",
       "metal lockers",
       "locker room",
-      "ceiling light",
-      "warm dim lighting",
-      "night"
+      "canvas pouch",
+      "canteen",
+      "brass key",
+      "lanyard",
+      "ajar door",
+      "scuffed floor",
+      "washbasin",
+      "frosted glass door",
+      "dust motes",
+      "warm light shaft",
+      "cool shadows",
+      "evening",
+      "amber and blue contrast",
+      "quiet atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Backed against the metal lockers after training, she looks up with wide golden eyes and heavily flushed tanned cheeks. Warm amber overhead lighting catches faint sweat along her collarbone.",
+    "animaCaption": "Seated on a slatted wooden bench facing steel lockers, she leans forward to fold a linen cloth while looking down with softly flushed cheeks. A matte canteen, an open canvas pouch, and a brass key lie beside her on the wood. Scuffed linoleum flooring, a half-open locker door with a lanyard, and faint water rings add lived-in realism. Row after row of louvered lockers stretch to the left, while a washbasin and glowing doorway cast amber light from the right. Warm evening glow cuts through cool metal shadows with drifting dust motes, framed in an elevated candid wide view.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.35,
+      0.85,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "open canvas gear pouch and matte canteen beside a brass locker key",
+        "bbox": [
+          0.58,
+          0.62,
+          0.78,
+          0.84
+        ]
+      },
+      {
+        "caption": "row of tall louvered steel lockers with one door slightly ajar",
+        "bbox": [
+          0.1,
+          0.02,
+          0.8,
+          0.28
+        ]
+      },
+      {
+        "caption": "frosted corridor doorway glowing with warm amber evening light",
+        "bbox": [
+          0.14,
+          0.74,
+          0.66,
+          0.96
+        ]
+      }
+    ]
   }
 }

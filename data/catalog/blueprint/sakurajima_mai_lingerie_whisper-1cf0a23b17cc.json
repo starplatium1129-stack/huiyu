@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3208,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:46.154516500+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "sakurajima_mai_lingerie_whisper",
     "characterId": "sakurajima_mai",
-    "title": "樱岛麻衣 · 兔耳幻象褪去的清晨",
+    "title": "樱岛麻衣 · 海景晨光的静谧时刻",
     "category": "私密内衣",
-    "action": "站在透光的落地窗前，一手拿着马克杯啜饮黑咖啡，一手撩起披肩的黑长发，修长双腿在晨光下泛着瓷白光泽，回眸微嗔含笑。",
-    "location": "海景高层公寓客厅，阳台外是晨曦下蔚蓝的江之岛海平线",
+    "action": "斜坐在落地窗旁的圆木高脚凳上，双手捧着温热陶瓷马克杯，微微仰头远眺窗外闪光海面",
+    "location": "海景高层公寓客厅，阳台外是晨曦下蔚蓝的海平线",
     "timeOfDay": "初夏清晨七点",
-    "lighting": "初升红日从海平面洒入室内，金橙色的漫射光在发丝边缘晕染出梦幻光芒",
-    "camera": "side view, wide shot",
-    "mood": "国民女演员在心上人面前卸下防备的成熟纯真，从容而深情",
+    "lighting": "清透的清晨阳光斜照浅色木地板，海面反射出细碎银白波光",
+    "camera": "略高的三分之二侧面宽幅构图，落地窗框出开阔海景",
+    "mood": "慵懒、清冽、带着海风咸味与咖啡香气的晨间安宁",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "海景高层公寓客厅，阳台外是晨曦下蔚蓝的江之岛海平线。站在透光的落地窗前，一手拿着马克杯啜饮黑咖啡，一手撩起披肩的黑长发，修长双腿在晨光下泛着瓷白光泽，回眸微嗔含笑。 她微微抬眸轻语——“咲太，看呆了吗？今天可没有兔女郎套装……不过如果只是你看的话，这样也可以哦。”",
+    "description": "初夏清晨七点的海景公寓，她坐在高脚吧台椅上轻啜黑咖啡，侧脸望向窗外蔚蓝海平线。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,25 +38,41 @@
       "side_view"
     ],
     "promptTokens": [
-      "standing",
-      "holding mug",
-      "coffee",
-      "hand in hair",
-      "looking back",
-      "teasing smile",
-      "floor-to-ceiling window",
-      "ocean",
-      "living room",
-      "indoors",
+      "oceanfront apartment",
       "morning",
-      "sunrise",
-      "backlighting",
-      "side view",
-      "wide shot"
+      "sitting",
+      "looking out window",
+      "looking away",
+      "ceramic mug",
+      "black coffee",
+      "wooden stool",
+      "floor-to-ceiling window",
+      "balcony",
+      "blue ocean",
+      "horizon",
+      "newspaper",
+      "glass vase",
+      "white lily",
+      "soft blanket",
+      "woven armchair",
+      "brass spoon",
+      "marble table",
+      "sheer curtains",
+      "framed prints",
+      "coastal ridge",
+      "morning sunlight",
+      "silver reflections",
+      "sea breeze",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Standing barefoot beside the floor-to-ceiling glass window of a high-rise oceanfront apartment at early dawn, Mai wears an inky-black watered-silk slip dress with thin straps and a high side slit. Holding a ceramic coffee mug in one hand and sweeping back her long hair with the other, she glances over her shoulder with a poised, teasing smile while the Enoshima horizon stretches outside. Warm orange sunrise backlighting rims her silhouette and gleams along the black silk.",
-    "animaCaption": "Standing beside the sunlit floor-to-ceiling apartment window in a high-slit black silk slip dress, Mai holds a coffee mug while brushing back her hair with a poised, teasing glance. Warm golden sunrise over the ocean backlights her silhouette.",
+    "promptProse": "She sits on a slender oak stool beside floor-to-ceiling balcony glass, cradling a matte ceramic mug of black coffee gazing out across the morning ocean horizon. On the windowsill rest a folded newspaper, a vase with one white lily, and a soft blanket draped over an armchair. Everyday home touches include a saucer with a tiny brass spoon, faint condensation rings on the marble side table, and sunlit sheer curtains brushing near her feet. On the left, open balcony doors reveal a steel railing above distant coastal ridges, while on the right pale plaster walls hold minimal framed prints fading into cool interior shade. Crisp silver morning sun contrasts warm wood shadows as sea breeze billows the sheer gauze, captured in a slightly elevated three-quarter candid wide shot with airy depth of field.",
+    "animaCaption": "She sits on a wooden stool by tall balcony glass, holding a ceramic mug of black coffee while looking out at the bright sea. A folded newspaper, glass vase with a white lily, and soft blanket draped on an armchair sit nearby. A saucer, brass spoon, and billowing sheer curtains appear near her feet. Open glass doors frame a distant coastal ridge on the left while pale interior walls recede on the right. Crisp morning sunlight contrasts soft room shade in a slightly elevated candid wide shot.",
     "nsfwTokens": [
       "black nightgown",
       "silk slip dress",
@@ -67,6 +83,41 @@
       "barefoot"
     ],
     "nsfwProse": "She wears an inky-black watered-silk slip dress with ultra-thin straps and a high thigh side slit that frames her slender bare legs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass vase with single white lily on windowsill",
+        "bbox": [
+          0.46,
+          0.08,
+          0.68,
+          0.24
+        ]
+      },
+      {
+        "caption": "soft blanket draped over woven armchair corner",
+        "bbox": [
+          0.56,
+          0.68,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "open balcony railing overlooking blue ocean horizon",
+        "bbox": [
+          0.16,
+          0.04,
+          0.44,
+          0.28
+        ]
+      }
+    ]
   }
 }

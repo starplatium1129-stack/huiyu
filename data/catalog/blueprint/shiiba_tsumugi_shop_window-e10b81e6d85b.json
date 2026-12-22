@@ -1,42 +1,60 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_shop_window",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2410,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "shiiba_tsumugi_shop_window",
     "characterId": "shiiba_tsumugi",
     "outfitId": "dark_jacket",
     "title": "椎叶紬 · 橱窗前的发箍",
     "category": "街头闲逛",
-    "description": "服装店外，紬把红色发箍举到眼前，比了比橱窗里的颜色。她已经在这里站了一会儿，仍没决定要不要买。",
-    "location": "clothing shop window",
-    "action": "她已经在这里站了一会儿，仍没决定要不要买",
+    "description": "午后暖阳洒落购物街，她轻靠在橱窗旁的矮石墩上，歪头端详玻璃内精致的发箍装饰。",
+    "location": "街边小店玻璃橱窗前",
+    "action": "坐在橱窗外侧的矮石花坛边缘，双手交叠轻放膝边，侧首透过洁净玻璃静看展台上的发箍",
     "timeOfDay": "afternoon",
-    "lighting": "window reflections",
-    "camera": "angled over-the-shoulder three-quarter view catching boutique display reflection and amused smile, medium shot",
-    "mood": "犹豫",
-    "promptProse": "Captured from an angled over-the-shoulder three-quarter perspective beside a sunlit boutique display window, Tsumugi holds a red hairband up to her hair checking her glass reflection with an amused smile amidst autumn window outfits and potted topiaries.",
+    "lighting": "斜射午后日光与橱窗内温柔射灯交叠，在玻璃上绘出浅淡街景倒影",
+    "camera": "略低的斜侧三分之二宽幅构图，街道延伸出安静纵深",
+    "mood": "轻快、犹豫、带着少女细腻心思的街角午后",
+    "promptProse": "She perches thoughtfully on a low stone planter edge beside a boutique display window, hands resting quietly near her knees while she looks diagonally through clear glass at a velvet tray of delicate hairpins. Behind the gleaming pane sit miniature wooden risers, a small brass price tag holder, and a ceramic vase arranging dried white baby's breath. Street clutter includes faded brick mortar grooves, a folded paper map tucked into her canvas pouch, and tiny fallen petals resting near her feet. On the left, sunlit striped awning edges hang above a chalk signboard, while on the right quiet pedestrian tiles stretch toward leafy boulevard trees and distant bicycle racks. Warm afternoon sun contrasts cool shadowed glass reflections as light breeze stirs hanging signboard tassels, framed in a slightly low three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "shopping promenade",
-      "sunlit boutique display window",
-      "standing",
-      "holding red hairband up to hair",
-      "checking glass reflection",
-      "amused cheerful smile",
-      "autumn display outfits",
-      "potted topiaries",
-      "afternoon sunlight",
-      "over-the-shoulder",
+      "shop window",
+      "afternoon",
+      "perching",
+      "sitting",
+      "looking to the side",
+      "glass display",
+      "hair accessories",
+      "velvet tray",
+      "wooden risers",
+      "brass price tag",
+      "ceramic vase",
+      "dried flowers",
+      "stone planter",
+      "canvas pouch",
+      "brick pavement",
+      "fallen petals",
+      "striped awning",
+      "chalk signboard",
+      "boulevard trees",
+      "bicycle rack",
+      "glass reflection",
+      "showcase light",
+      "warm sunlight",
+      "cool shadows",
+      "gentle breeze",
+      "slightly low angle",
       "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Captured from an angled over-the-shoulder three-quarter view beside the sunlit boutique glass, she holds a red hairband against her hair checking her reflection with an amused smile.",
+    "animaCaption": "She perches on a low stone planter beside a boutique window, hands resting calmly as she gazes through glass at delicate hair accessories. Wooden display risers, brass price tags, and a ceramic vase of dried flowers sit inside. Brick mortar lines, a canvas pouch, and fallen petals appear near her feet. A striped awning and chalkboard frame the left while sunlit boulevard tiles stretch rightward. Warm daylight blends with soft showcase glow in a slightly low candid wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -51,6 +69,41 @@
       "over_the_shoulder",
       "three_quarter_view",
       "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "boutique glass showcase holding velvet tray and dried flowers",
+        "bbox": [
+          0.18,
+          0.04,
+          0.62,
+          0.32
+        ]
+      },
+      {
+        "caption": "wooden chalk signboard tucked beneath striped awning",
+        "bbox": [
+          0.56,
+          0.68,
+          0.84,
+          0.86
+        ]
+      },
+      {
+        "caption": "sunlit boulevard trees and distant bicycle rack",
+        "bbox": [
+          0.18,
+          0.72,
+          0.5,
+          0.96
+        ]
+      }
     ]
   }
 }

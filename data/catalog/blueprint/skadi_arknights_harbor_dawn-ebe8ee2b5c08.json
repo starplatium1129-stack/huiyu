@@ -1,40 +1,56 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_harbor_dawn",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 606,
   "createdAt": null,
-  "updatedAt": "2026-11-22T01:44:28.428547400+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "单手轻扶生锈集装箱边缘，伫立于晨雾中远眺海面",
-    "camera": "three quarter view, cowboy shot",
+    "action": "侧身轻倚在生锈的深红集装箱边缘，一手轻扶粗糙金属波纹板，转头远眺被晨雾笼罩的海平面",
+    "camera": "略低的斜侧三分之二宽幅构图，庞大集装箱与空旷海湾形成对比",
     "category": "泰拉都市",
     "characterId": "skadi_arknights",
-    "description": "伊比利亚冷雾弥漫的破旧港口旁，斯卡蒂单手扶着生锈的集装箱边缘，独自远眺翻滚的深海。海风吹拂着她如雪的长发，绯红双眸沉静而警惕。",
+    "description": "伊比利亚旧港清晨海雾弥漫，她轻靠在锈迹集装箱边缘，侧首静望波澜不惊的灰蓝海面。",
     "id": "skadi_arknights_harbor_dawn",
-    "lighting": "冷蓝海雾盖住远处吊机，第一缕暖光贴着锈蚀货柜棱边和风衣红衬掠过",
+    "lighting": "冷清青灰晨光穿透厚重海雾，遥远灯塔微光在湿漉地面晕开淡黄倒影",
     "location": "伊比利亚沿海旧港货场",
-    "mood": "沉静警惕",
+    "mood": "苍茫、孤冷、蕴含深海宿命感的寂静清晨",
     "negativeTokens": [],
     "outfitId": "deep_sea_hunter_trench_coat",
-    "promptProse": "At the end of the Iberian freight quay, Skadi pauses beside a rusted container door, her fingertips resting on a corrugated ridge. The wind parts her black trench coat to show a line of wine-red lining as she studies the harbor in profile. The glazed concrete runs from the container latch in the foreground to a black mooring bollard and the low workboat beyond. Low dawn light catches the bolt heads and the loose ends of her white hair. Banks of blue fog separate the moored boat from the distant freight cranes.",
+    "promptProse": "She leans silently against the weathered corrugated flank of a rusted shipping container along a quiet harbor pier, fingers resting lightly on peeling paint gazing away over foggy ocean swells. Nearby sit an iron bollard coiled with hemp rope, an unlit brass lantern, and shallow cloud-mirroring puddles. Portside clutter includes rusted chain links heaped beside concrete curbs, scattered gull feathers caught on damp joints, and glistening barnacles clinging low near her feet. On the left, towering stacked cargo containers fade swiftly into milky salt fog, while on the right quiet concrete quay walls drop toward choppy slate waves and a distant faint lighthouse beam. Cool foggy dawn light contrasts subtle amber harbor beacons as briny wind curls low mist across steel edges, captured in a slightly low three-quarter candid wide shot with atmospheric depth of field.",
     "promptTokens": [
-      "standing",
-      "shipping container",
-      "harbor",
-      "pier",
-      "ship",
-      "crane (machine)",
-      "bollard",
-      "ocean",
-      "fog",
+      "old harbor",
       "dawn",
-      "wind",
-      "looking to the side",
-      "three quarter view",
-      "cowboy shot"
+      "fog",
+      "leaning",
+      "looking away",
+      "looking out",
+      "shipping container",
+      "corrugated steel",
+      "rust",
+      "iron bollard",
+      "hemp rope",
+      "brass lantern",
+      "puddle reflections",
+      "rusted chains",
+      "gull feathers",
+      "concrete quay",
+      "slate waves",
+      "distant lighthouse",
+      "milky fog",
+      "overcast dawn",
+      "cool grey light",
+      "amber beacon",
+      "salt breeze",
+      "solitude",
+      "melancholic mood",
+      "slightly low angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "standing",
       "shipping container",
@@ -46,6 +62,41 @@
     ],
     "timeOfDay": "清晨",
     "title": "斯卡蒂 · 港口晨雾的独行侧影",
-    "animaCaption": "Her fingertips rest on the corrugated door as she looks across the wet quay. A mooring bollard and a low workboat lead into the harbor fog, where the cranes still show through."
+    "animaCaption": "She leans against a rusted corrugated shipping container along a quiet harbor pier, resting lightly while looking out across foggy waves. An iron mooring bollard wrapped in hemp rope, brass dock lantern, and shallow cloud-mirroring puddles sit nearby. Rusted chains, stray gull feathers, and damp seams scatter near her feet. Stacked cargo containers fade into mist on the left while concrete quays face distant lighthouse glow on the right. Cool dawn fog contrasts subtle amber beacons in a slightly low candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "rusted iron mooring bollard wrapped with thick hemp rope",
+        "bbox": [
+          0.58,
+          0.66,
+          0.84,
+          0.86
+        ]
+      },
+      {
+        "caption": "corrugated weathered shipping container wall in heavy fog",
+        "bbox": [
+          0.1,
+          0.04,
+          0.72,
+          0.3
+        ]
+      },
+      {
+        "caption": "faint lighthouse beam shimmering across foggy grey ocean",
+        "bbox": [
+          0.18,
+          0.74,
+          0.42,
+          0.94
+        ]
+      }
+    ]
   }
 }

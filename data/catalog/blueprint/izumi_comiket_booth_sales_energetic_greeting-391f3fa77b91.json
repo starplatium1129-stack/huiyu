@@ -1,43 +1,93 @@
 {
   "kind": "blueprint",
   "id": "izumi_comiket_booth_sales_energetic_greeting",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2619,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "izumi_comiket_booth_sales_energetic_greeting",
-    "title": "波岛出海 · 东京夏Comi摊位前的战意爆发",
+    "title": "波岛出海 · 夏日同人展摊位的元气准备",
     "category": "现代日常",
     "outfitId": "izumi_comiket_denim_overalls",
-    "description": "东京Big Sight漫展西馆人潮汹涌的展厅内，热浪与快门闪光交织。出海双手按在堆满新刊同人志的桌面上，胸前挂着参展牌，双马尾飞舞，元气满满地向读者鞠躬招揽。",
-    "location": "bustling Tokyo Big Sight convention hall booth crowded with anime banners and fan book stacks",
-    "action": "出海双手按在堆满新刊同人志的桌面上，胸前挂着参展牌，双马尾飞舞，元气满满地向读者鞠躬招揽",
+    "description": "热闹的展馆里挂满彩旗与海报，她坐在折叠高凳上倾身趴在摊位桌沿，忙着将一叠叠新刊整齐码放，目光亮晶晶地看着桌面清单。",
+    "location": "人潮涌动的东京国际展示场同人展摊位",
+    "action": "坐在摊位后的折叠凳上身体前倾，双手扶着堆满新刊的桌面，低头清点宣传折页与零钱盒",
     "timeOfDay": "上午",
-    "lighting": "漫展展馆巨大天顶聚光射灯与闪光灯",
-    "camera": "wide shot, landscape composition",
-    "mood": "元气热烈",
-    "promptProse": "Izumi leans energetically across her doujinshi booth at the crowded comic convention, greeting readers with wide beaming pride and bouncing twintails.",
+    "lighting": "高挑展馆的明亮冷白顶灯均匀洒下，彩色展板与透明书封折射出轻快反光",
+    "camera": "从斜前方略微抬高的广角抓拍，将满满的新刊桌面与热闹过道尽收画面",
+    "mood": "元气蓬勃、夏日祭典、热闹忙碌",
+    "promptProse": "She perches eagerly on a folding stool behind a crowded convention booth table, leaning forward and looking down as both hands straighten neat stacks of glossy new fan booklets. Foreground props feature a metal cash box, a handwritten cardboard price sign, and a clear acrylic display stand. Realistic booth clutter includes taped masking strips, spare rubber bands, and a half-empty plastic iced tea bottle. Colorful hanging paper banners rise above the left partition while bustling blurred attendees and neighboring displays stretch across the right background. Bright overhead hall lighting bounces crisply off glossy covers as fans flutter along the edge, captured in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "convention hall",
-      "exhibition booth",
-      "art books",
-      "doujinshi",
-      "posters",
-      "standing",
-      "leaning forward",
-      "beaming smile",
-      "bright indoor lighting",
-      "crowd background",
-      "wide shot"
+      "perching on stool",
+      "looking down",
+      "convention booth",
+      "stacked booklets",
+      "glossy book covers",
+      "metal cash box",
+      "price sign",
+      "acrylic display stand",
+      "masking tape",
+      "rubber bands",
+      "iced tea bottle",
+      "hanging banners",
+      "tablecloth fold",
+      "exhibition hall",
+      "blurred crowd",
+      "neighboring booths",
+      "bright overhead light",
+      "crisp reflections",
+      "busy festival energy",
+      "cheerful clutter",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "natural colors",
+      "photo background"
     ],
-    "animaCaption": "Exhibition hall floodlights illuminate her colorful artbook display as she welcomes visitors.",
+    "animaCaption": "She perches on a folding stool behind a convention booth table, looking down while straightening stacks of glossy booklets. A metal cash box, price sign, and acrylic stand fill the foreground. Masking tape, rubber bands, and an iced tea bottle clutter the surface. Paper banners hang along the left while blurred crowds pack the right hall background. Bright overhead exhibition lighting glints crisply across glossy booklet covers and plastic trays, framed in a slightly elevated three-quarter wide shot.",
     "characterId": "hashima_izumi",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "neat stacks of glossy booklets on table",
+        "bbox": [
+          0.58,
+          0.06,
+          0.88,
+          0.38
+        ]
+      },
+      {
+        "caption": "metal cash box and cardboard price sign",
+        "bbox": [
+          0.6,
+          0.66,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "colorful hanging paper convention banner",
+        "bbox": [
+          0.09,
+          0.04,
+          0.36,
+          0.28
+        ]
+      }
+    ]
   }
 }

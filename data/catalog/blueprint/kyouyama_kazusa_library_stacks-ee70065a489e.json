@@ -1,54 +1,61 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_library_stacks",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 867,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "靠在橡木书架旁，裙摆提起，双手抓住画面外同行者的衣角，紧抿下唇。",
+    "action": "倚坐在橡木书架旁的木梯下层台阶上，双手托着翻开的古旧精装书，低头安静阅读",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "narrow-aisle three-quarter side angle past foreground oak bookshelves, slightly high perspective, medium shot",
+    "camera": "略低角度沿着狭窄书架通道向远方延伸的广角构图，营造深邃神秘的夜读氛围",
     "category": "成人私密",
     "characterId": "kyouyama_kazusa",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "旧古书馆最昏暗的书架过道深处，和纱被你轻轻抵在橡木书架旁，百褶裙摆被悄然撩起，黑色发丝散落在陈旧的书卷上。她双手紧抓着你的衣角，死死咬住下唇不敢发出一点声音，粉色眼眸中满是慌乱、羞涩与沉溺——「……等、等一下……要是被别人听到就全完了……老师，轻一点……」",
+    "description": "深夜的旧古书馆静得出奇，她倚坐在高耸橡木书架旁的矮木梯台阶上，双手轻捧一本皮面古书低头静读，身旁一盏小台灯泛出暖光。",
     "id": "kyouyama_kazusa_library_stacks",
     "kreaStyleHint": "",
-    "lighting": "昏暗书库灯",
-    "location": "崔尼蒂旧古书馆书架间",
-    "mood": "禁忌慌乱",
+    "lighting": "幽暗高耸的书架间仅有一盏黄铜阅读灯洒下琥珀光圈，远处彩窗透入微弱月蓝冷光",
+    "location": "深夜幽静的旧古书馆橡木书架间",
+    "mood": "幽静私密、古旧书香、深夜沉思",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "trinity_uniform",
-    "promptProse": "Framed from an intimate, slightly elevated three-quarter angle down the narrow oak bookshelf aisle with foreground spines softly blurred, adult Kazusa leans against the shelves with her plaid skirt lifted, biting her lip while gripping her companion’s clothing in dim archive light.",
+    "promptProse": "She sits tucked low on the bottom step of a rolling wooden library ladder, leaning against dark oak stacks while looking down quietly at an open leather-bound volume. Foreground props include a glowing brass banker lamp resting on a stool, a folded linen cloth bookmark, and a small brass magnifying glass. Authentic archive clutter gathers beside her feet with stacked yellowed folios, tiny handwritten index slips, and curled paper ribbons. Towering shelves packed tightly with gilt-spined tomes close in along the left aisle while distant arched windows admit cool midnight moonlight in the right background. Warm amber lamp light contrasts dramatically with deep blue-slate shadows as faint dust motes float slowly, captured in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "grey plaid skirt",
-      "1girl",
-      "solo",
-      "adult Kazusa",
-      "white blouse",
-      "skirt lift",
-      "standing",
-      "against bookshelf",
-      "holding clothes",
-      "library",
-      "both hands",
-      "biting lip",
-      "dim light",
-      "from side",
+      "sitting on ladder step",
+      "looking down",
+      "old library stacks",
+      "leather-bound book",
+      "rolling oak ladder",
+      "brass banker lamp",
+      "magnifying glass",
+      "bookmark ribbon",
+      "yellowed folios",
+      "index slips",
+      "gilt-spined tomes",
+      "arched windows",
+      "narrow aisle",
+      "cool moonlight",
+      "warm amber pool",
+      "midnight shadows",
+      "dust motes",
+      "quiet mystery",
+      "ancient paper",
+      "intimate solitude",
+      "low-angle wide shot",
       "three-quarter view",
-      "slightly high angle",
-      "medium shot",
-      "blurred foreground",
-      "depth of field"
+      "candid framing",
+      "depth of field",
+      "high contrast",
+      "classical archive"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "library",
@@ -63,7 +70,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "深夜",
-    "title": "杏山和纱 · 书架深处的禁断心跳",
-    "animaCaption": "Framed from an intimate slightly high three-quarter angle down the shadowed oak bookshelf aisle, she leans back with raised plaid skirt clutching her companion’s clothes."
+    "title": "杏山和纱 · 书架深处的深夜静读",
+    "animaCaption": "She sits on the bottom step of a rolling library ladder against dark oak stacks, looking down at an open leather-bound book. A brass lamp, bookmark ribbon, and magnifying glass sit nearby. Stacked yellowed folios and index slips clutter the edge. Towering gilt-spined shelves line the left while moonlit arched windows glow at the right end. Warm amber banker lamp glow meets deep midnight blue shadows as fine dust motes float slowly between shelves, framed in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing brass banker lamp on wooden stool",
+        "bbox": [
+          0.58,
+          0.08,
+          0.88,
+          0.32
+        ]
+      },
+      {
+        "caption": "stacked yellowed folios and index slips",
+        "bbox": [
+          0.68,
+          0.66,
+          0.94,
+          0.92
+        ]
+      },
+      {
+        "caption": "tall oak shelves with gilt-spined books",
+        "bbox": [
+          0.09,
+          0.02,
+          0.56,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,44 +1,63 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_r18_cabin_night",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 522,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "半倚床沿，回眸相望",
+    "action": "半倚在床沿靠垫间，微侧头望向窄舷窗外深蓝夜空与微光",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate medium shot, front view",
+    "camera": "微高机位斜侧广角构图，幽静科技景深",
     "category": "成人",
     "characterId": "surtr_arknights",
-    "description": "深夜锁闭的私人舱室内，卸下战术装甲的史尔特尔半倚在床沿，黑衬衫与红衬外套半敞，雪白滑腻的肌肤因体内涌动的源石热流而泛着诱人的绯红。她回眸斜睨着你——「身体里很烫……魔剑的热度压不下去。博士，你的手很凉……靠近一点，替我降温。」",
+    "description": "深夜幽静的私人舱室内，她半倚在床沿与靠垫间，指尖轻搭金属扶栏边缘，视线安静望向窄舷窗外掠过的微弱星光与深蓝云层。",
     "id": "surtr_arknights_r18_cabin_night",
     "kreaStyleHint": "",
-    "lighting": "warm candlelight and dim blue night light",
-    "location": "罗德岛·史尔特尔私人舱室",
-    "mood": "慵懒诱惑",
+    "lighting": "舱顶暖琥珀阅读灯与舷窗冷蓝星光勾勒安静层次",
+    "location": "深夜幽静的舰船私人金属舱室床沿",
+    "mood": "冷清克制、深夜独处的微温静谧感",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "topless"
     ],
     "outfitId": "cabin_shirt_coat",
-    "promptProse": "Surtr reclines at the cabin bunk’s edge in a loose black shirt and red-lined coat, looking toward the viewer; warm candlelight meets blue night at the bedside.",
+    "promptProse": "She leans back calmly along the edge of a compact built-in cabin bed late at night, resting one hand on the rumpled dark blanket while looking away toward the faint starlight outside the narrow porthole window. On the bolted bedside shelf sit an insulated steel tumbler, a small glowing amber reading lamp, and a folded linen cloth stacked neatly beside a portable music player. Earphones hang loosely over the shelf lip, a closed hardcover journal rests slightly skewed against the bulkhead, and subtle scuff marks trace the matte floor panel. To the left smooth gray storage lockers meet soft ceiling shadows, while on the right thick glass window framing reveals deep indigo clouds drifting silently past the quiet steel deck outside. Warm amber lamp glow intersects cool nocturnal blue reflections across the metal trim in a slightly elevated candid wide shot with depth of field.",
     "promptTokens": [
-      "black coat",
-      "open black shirt",
-      "reclining",
-      "bunk",
-      "red coat lining",
-      "metal buckle belt",
-      "looking at viewer",
-      "candlelight",
-      "blue night light",
-      "medium shot"
+      "leaning back",
+      "sitting",
+      "looking away",
+      "off-camera gaze",
+      "built-in cabin bed",
+      "dark blanket",
+      "bolted shelf",
+      "steel tumbler",
+      "amber reading lamp",
+      "folded linen cloth",
+      "music player",
+      "earphones",
+      "hardcover journal",
+      "metal floor panel",
+      "storage lockers",
+      "porthole window",
+      "indigo clouds",
+      "starlight",
+      "bulkhead wall",
+      "matte metal trim",
+      "warm amber glow",
+      "cool night blue",
+      "quiet cabin",
+      "sci-fi interior",
+      "late night",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -48,7 +67,42 @@
       "intimate"
     ],
     "timeOfDay": "夜晚",
-    "title": "史尔特尔 · 舱室夜色",
-    "animaCaption": "She looks toward the viewer from the cabin bunk's edge between warm candlelight and blue night light."
+    "title": "舱室夜色 · 舷窗微光下的床沿小憩",
+    "animaCaption": "She leans back on the edge of a compact cabin bed at night, resting one hand on the dark blanket while looking away toward the narrow window. A steel tumbler, a small amber reading lamp, and a folded linen cloth beside a music player sit on the bolted shelf. Earphones dangle softly off the rim, a closed journal leans against the wall, and slight scuffs mark the floor. Matte gray lockers fill the shadowed left side, while thick glass shows deep blue night clouds on the right. Warm amber glow meets cool night blue in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.29,
+      0.87,
+      0.69
+    ],
+    "mossObjects": [
+      {
+        "caption": "bolted bedside shelf holding an amber reading lamp, steel tumbler, and music player",
+        "bbox": [
+          0.46,
+          0.72,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "matte gray built-in storage lockers recessed softly into left wall shadows",
+        "bbox": [
+          0.06,
+          0.04,
+          0.84,
+          0.24
+        ]
+      },
+      {
+        "caption": "narrow reinforced porthole window framing deep indigo night clouds outside",
+        "bbox": [
+          0.08,
+          0.72,
+          0.38,
+          0.94
+        ]
+      }
+    ]
   }
 }

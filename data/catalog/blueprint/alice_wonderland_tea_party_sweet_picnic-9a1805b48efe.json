@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "alice_wonderland_tea_party_sweet_picnic",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1807,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "alice_wonderland_tea_party_sweet_picnic",
-    "title": "爱丽丝 · 废墟花园童话茶会的草莓点心分享",
+    "title": "爱丽丝 · 废墟温室童话茶会",
     "category": "梦幻童话",
     "characterId": "alice_nikke",
     "outfitId": "sweet_rabbit_maid",
     "adult": false,
-    "description": "地表难得一见的温室废墟花房内，阳光透过绿藤与玻璃穹顶洒下斑驳光影。爱丽丝身穿粉色荷叶边女仆装与白色爱心围裙，盘腿坐在铺着红白格子野餐布的草地上。瓷盘里摆满了粉红色的草莓马卡龙和热红茶。她两只小手捧起一枚精巧的草莓点心递到指挥官唇边，水润如蓝宝石的大眼睛亮晶晶的——「兔子先生，尝尝这个！是爱丽丝专门为你准备的不可思议草莓哦！」",
-    "location": "地表被绿植藤蔓缠绕的阳光玻璃温室花房废墟",
-    "action": "跪坐在野餐垫上双手捧着粉红草莓马卡龙递向指挥官，满脸期待甜笑",
+    "description": "藤蔓缠绕的玻璃花房废墟中，她跪坐在格子野餐垫上双手捧着草莓马卡龙瓷盘，低头欣赏着精致甜点与阳光斑驳的花影。",
+    "location": "绿植藤蔓缠绕的阳光玻璃温室花房废墟",
+    "action": "跪坐在野餐垫上双手捧着粉红草莓马卡龙摆盘，低头端详甜点",
     "timeOfDay": "午后",
-    "lighting": "玻璃穹顶倾泻而下的温暖金色阳光与植物叶片间摇曳的丁达尔斑驳光影",
-    "camera": "medium close-up, warm domestic anime fairy-tale framing",
-    "mood": "甜美温馨",
-    "recommendedSize": "1152x1536",
+    "lighting": "午后丁达尔阳光穿过破损玻璃穹顶，洒下斑驳碎金",
+    "camera": "略高俯角四分之三宽景，梦幻浅景深",
+    "mood": "梦幻、甜美、童话感",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "emotional",
       "character_featured"
@@ -42,25 +42,75 @@
     ],
     "promptTokens": [
       "kneeling",
-      "picnic blanket",
-      "holding macaron",
-      "both hands",
-      "feeding",
-      "strawberry macaron",
-      "teacup",
-      "joyful smile",
-      "looking at viewer",
-      "greenhouse",
-      "vines",
+      "holding porcelain plate",
+      "looking down",
+      "off-camera gaze",
+      "ruined glass greenhouse",
+      "checkered picnic mat",
+      "strawberry macarons",
+      "silver teapot",
+      "floral teacups",
+      "wicker basket",
+      "fallen rose petals",
+      "sugar spoon",
+      "folded linen cloth",
+      "mossy flagstones",
+      "iron greenhouse arches",
+      "climbing ivy",
+      "white roses",
+      "sunlit ferns",
       "dappled sunlight",
-      "golden hour",
-      "medium close-up",
-      "eye level"
+      "god rays",
+      "emerald shadows",
+      "floating pollen",
+      "whimsical tea party",
+      "fairy tale mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "warm pastel tones",
+      "botanical ruin"
     ],
-    "promptProse": "Kneeling on a checkered picnic blanket inside an overgrown sun-dappled greenhouse ruin, Alice wears a frilly pastel-pink bunny maid dress with a white heart apron. Holding a pink strawberry macaron sweetly out toward the viewer with both hands, her long wavy pink pigtails and innocent smiling blue eyes radiate pure fairy-tale warmth.",
+    "promptProse": "She kneels on a checkered linen picnic mat holding a scalloped porcelain plate of pink strawberry macarons, looking down at the delicate pastries. A tarnished silver teapot, two mismatched floral teacups, and a woven wicker basket rest neatly around the edge of the mat. Fallen rose petals, a stray silver sugar spoon, and a folded linen cloth scatter over the mossy flagstone cracks nearby. Broken iron greenhouse arches wrapped in ivy rise behind her, with overgrown white roses along the left wall and sunlit ferns on the right. Dappled afternoon sunbeams pierce cool emerald shadows as floating pollen glimmers gently in a slightly elevated three-quarter candid wide shot.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Kneeling on a checkered blanket in the vine-draped greenhouse ruin, she offers a pink strawberry macaron forward with both hands. Dappled afternoon sunlight warms her bright smile and the tea set."
+    "animaCaption": "She kneels on a checkered picnic mat holding a porcelain plate stacked with strawberry macarons, looking downward at the sweets. A vintage silver teapot, floral teacups, and an open wicker basket surround the mat edge. Scattered rose petals, a sugar spoon, and a soft folded linen cloth rest on mossy cracked stones. Ivy-covered iron greenhouse arches rise across the background, flanked by white roses on the left and bright ferns on the right. Dappled golden sunbeams contrast with cool mossy shadows as drifting pollen catches the light in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.89,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "open wicker picnic basket with silver teapot on mossy stone",
+        "bbox": [
+          0.56,
+          0.04,
+          0.92,
+          0.29
+        ]
+      },
+      {
+        "caption": "mismatched floral teacups arranged beside fallen rose petals",
+        "bbox": [
+          0.64,
+          0.69,
+          0.93,
+          0.95
+        ]
+      },
+      {
+        "caption": "ivy-draped broken iron greenhouse arch in the upper right",
+        "bbox": [
+          0.04,
+          0.71,
+          0.56,
+          0.97
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shiranui_mai_sfw_b9_04",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1740,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:42:14.601948+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "shiranui_mai_sfw_b9_04",
-    "title": "不知火舞 · 道场红绸的花嫁扇舞",
+    "title": "不知火舞 · 道场红绸下的花嫁折扇",
     "category": "圣洁花嫁",
     "characterId": "shiranui_mai",
     "outfitId": "sfw_bridal",
-    "description": "不知火舞穿着红白花嫁礼装站在道场中央，折扇与捧花分别握在两手；她先以熟练步法旋身让红绸扬起，再收扇面对镜头，笑容既有大和抚子的端庄也有胜负场上的自信。",
-    "location": "Shiranui dojo ceremony floor",
-    "action": "道场中央以扇舞扬起红绸，收扇面对镜头，端庄与武者自信并存",
+    "description": "黄昏余晖斜洒宽敞的不知火道场木地板，她端坐在蒲团上轻展朱红折扇凝视落日金光。",
+    "location": "挂满朱红绸幔的不知火道场",
+    "action": "端坐在夕阳道场木地板蒲团上轻展朱红折扇侧望光影",
     "timeOfDay": "黄昏",
-    "lighting": "red-gold evening light across wooden boards",
-    "camera": "front view, full body",
-    "mood": "大和抚子与武者的花嫁扇舞",
+    "lighting": "夕阳穿透高耸木格拉门洒下炽金光束，映亮红绸与抛光木纹",
+    "camera": "略低仰角三分之四广角抓拍，浅景深",
+    "mood": "庄重典雅又炽热深情",
     "sceneTags": [
       "wedding_kimono",
       "bridal_veil",
@@ -29,25 +29,40 @@
       "confident_smile",
       "sunset"
     ],
-    "promptProse": "Standing centered upon the wide wooden boards of the Shiranui dojo at dusk in her radiant white-and-red satin bridal kimono, flowing veil, and floral pins, Mai finishes a graceful ceremonial turn as her long crimson sash settles around her. Holding a closed folding fan cleanly in one hand and a bridal flower bouquet in the other, she faces forward with poised martial dignity and a warm, confident smile. Rich red-gold sunset light stretches long across the polished dojo floor.",
+    "promptProse": "Sitting upright on a woven round cushion placed upon polished dark cedar floorboards, she looks gracefully to the side toward the sunlit doorway while slowly unfolding a crimson paper folding fan. A lacquered ceremonial box and a small ceramic incense burner rest neatly on the glossy timber beside folded vermilion silk ties. Scuff marks from decades of training, faint pine-scented dust motes, and a lone fallen camellia petal soften the broad plank floor near her feet. Flowing red silk banners cascade from heavy wooden rafters to the left, while tall shoji screens slide partially open onto golden twilight garden eaves on the right. Rich amber sunset beams strike deep charcoal dojo shadows as gentle wisps of pale incense smoke curl upward beside fluttering banners, framed from a low-angle three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "standing",
-      "holding fan",
+      "1girl",
+      "sitting",
+      "seiza",
+      "woven cushion",
+      "looking to the side",
       "folding fan",
-      "holding bouquet",
-      "bouquet",
-      "confident",
-      "smile",
-      "looking at viewer",
+      "crimson fan",
       "dojo",
-      "wooden floor",
+      "polished wood floor",
+      "red silk banner",
+      "shoji screen",
+      "incense burner",
+      "incense smoke",
+      "lacquered box",
+      "camellia petal",
+      "wooden rafters",
       "sunset",
+      "golden hour",
+      "sunbeams",
+      "twilight",
+      "traditional japanese",
+      "dust motes",
       "warm lighting",
-      "front view",
-      "full body"
+      "deep shadows",
+      "ceremonial",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,7 +72,42 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "Standing center floor in the sunset-lit dojo in her white-and-red satin bridal kimono and veil, Mai holds a closed folding fan in one hand and a flower bouquet in the other with a poised, confident smile. Red-gold evening light washes across the wooden boards as her long crimson sash settles.",
-    "compositionIntent": "single"
+    "animaCaption": "Sitting on a woven cushion over polished cedar dojo floorboards, she looks to the side toward sunset light while unfolding a crimson folding fan. A lacquered ceremonial box and small incense burner rest neatly beside her near her feet. Worn wood grain, delicate dust motes, and a single fallen camellia petal add quiet history across the planks. Long red silk banners hang from overhead beams to the left, while tall shoji screens open onto a glowing twilight garden on the right. Golden sunset rays cut across deep shadows as incense smoke rises gently, captured in a low-angle three-quarter wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.35,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "flowing red silk ceremonial banners hanging from beams",
+        "bbox": [
+          0.02,
+          0.04,
+          0.68,
+          0.3
+        ]
+      },
+      {
+        "caption": "lacquered box and smoking ceramic incense burner",
+        "bbox": [
+          0.66,
+          0.65,
+          0.9,
+          0.87
+        ]
+      },
+      {
+        "caption": "open shoji screen glowing with golden sunset light",
+        "bbox": [
+          0.08,
+          0.72,
+          0.76,
+          0.98
+        ]
+      }
+    ]
   }
 }

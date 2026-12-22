@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "ichinose_asuna_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3291,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "ichinose_asuna_lingerie_whisper",
     "characterId": "ichinose_asuna",
-    "title": "一之濑明日奈 · 大狗勾式扑击与乱蹭",
+    "title": "一之濑明日奈 · 羽绒软床上的元气笑意",
     "category": "私密内衣",
-    "action": "像巨型金毛猎犬一样从床上直接扑向老师，长长的金发如浪花散落，脸上挂着纯粹耀眼的灿烂大笑",
-    "location": "夏莱特勤宿舍主卧特大号羽绒软床正中",
+    "action": "趴伏在蓬松羽绒被与枕堆间轻晃双腿，双手托着脸颊，带着灿烂元气的笑意望向窗边阳光",
+    "location": "特勤宿舍主卧的特大号羽绒软床正中",
     "timeOfDay": "睡前",
-    "lighting": "主卧柔和暖金的防眩床头灯，将纯白半透蕾丝与丰腴修长的古铜金发女孩镀上一层灿金神采",
-    "camera": "极富动态沉浸感的第一人称视角，直面巨型元气‘金毛犬’飞扑入怀的极乐冲击",
-    "mood": "极度直率、元气大狗、毫不做作的狂喜与纯粹爱意",
+    "lighting": "柔和暖色床头灯与窗外晴朗晚霞余光共同铺满白色床单，气氛明朗温暖",
+    "camera": "略高斜侧广角抓拍，清楚呈现宽松大床层次与周围日常小物件",
+    "mood": "元气、温暖、轻松欢快",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",
-    "description": "夏莱宿舍就寝前的‘灾难性狂欢’。C&C的第一王牌一之濑明日奈，换上一件特大号纯白半透蕾丝挂脖露背长吊带睡裙。一听到老师进门的脚步声，她脑内的‘狗狗雷达’瞬间警报大作，像一只不知自己体型多大的巨型金毛寻回犬，直接从床中央高高跃起一个泰山压顶飞扑过来！那头长及脚踝的璀璨金发在半空中漫天飞扬，她将脸埋在老师怀里像小动物一样疯狂蹭着，开怀大笑——「主～人！老师！好慢哦！明日奈等得尾巴都要打结了！今天完成了全～部S级扫荡任务，快点抱抱我、用力夸夸我嘛！」",
+    "description": "温馨明亮的特勤宿舍卧室内，她俯身靠在特大号羽绒软床中央的松软枕堆间，开朗地望向窗边暖光。",
     "outfitId": "white_silk_robe",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,26 +37,75 @@
       "golden_retriever_energy"
     ],
     "promptTokens": [
-      "pov",
-      "medium shot",
-      "dynamic angle",
-      "halo",
-      "white lace chemise",
-      "sheer nightgown",
-      "halterneck",
-      "bare shoulders",
-      "leaping forward",
-      "on bed",
-      "floating blonde hair",
-      "open smile",
-      "looking at viewer",
+      "reclining on bed",
+      "propped on elbows",
+      "chin in hands",
+      "looking sideways",
+      "bright smile",
+      "fluffy down bed",
+      "white pillows",
+      "rumpled duvet",
+      "accent cushions",
       "bedside lamp",
-      "warm lighting"
+      "wooden nightstand",
+      "open tablet",
+      "glass mug",
+      "earbuds",
+      "curtained windows",
+      "dusk streetlights",
+      "tidy study desk",
+      "paper binders",
+      "framed wall prints",
+      "modern dormitory room",
+      "warm golden light",
+      "cool twilight blue",
+      "floating dust motes",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cheerful cozy mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Asuna Ichinose launching herself with golden-retriever joy directly into the viewer's arms in the Schale dormitory bedroom. Clad in a flowing, backless pure white gossamer lace halter chemise, she lunges forward across the duvet with her floor-length golden mane billowing like a sunlit tide. Her bright blue eyes beam with unfiltered, ecstatic devotion as she demands immediate cuddles.",
-    "animaCaption": "Lunging across the duvet into the viewer's arms in a sheer white halter lace chemise, she beams with unrestrained joy as her long blonde hair flies around her. Soft golden bedside lamplight fills the bedroom.",
+    "promptProse": "She leans forward joyfully across a huge fluffy down bed, resting her chin in both palms atop stacked white pillows while looking sideways toward the warm evening light drifting through the window. Deep wrinkled duvets, plush accent cushions, and a low warm bedside lamp fill the bright comfortable bedroom center. A half-open tablet displaying colorful notes, an empty glass mug, and a scattered pair of earbuds clutter the wooden nightstand nearby. Curtained tall windows open onto faint dusk streetlights on the left, a tidy desk with stacked binders anchors the right wall, and minimalist framed prints decorate the background. Golden lamp light contrasts softly with cool twilight blue along the window frame as floating dust motes shimmer slowly, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "animaCaption": "She lounges propped on her elbows across a plush down bed, resting her chin in her hands while smiling away toward the lit evening window. Rumpled white duvets, layered cushions, and a glowing bedside lamp anchor the cozy center. An open tablet, an empty glass mug, and coiled earbuds clutter the wooden nightstand beside her. Curtained windows show soft dusk on the left, a neat desk stands right, and framed prints hang behind. Warm golden light meets cool twilight blue along the folds as dust drifts gently, captured in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.13,
+      0.28,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden nightstand with open tablet and glass mug",
+        "bbox": [
+          0.44,
+          0.73,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "curtained bedroom window catching cool dusk light",
+        "bbox": [
+          0.06,
+          0.03,
+          0.78,
+          0.24
+        ]
+      },
+      {
+        "caption": "stacked accent cushions near rumpled duvet edge",
+        "bbox": [
+          0.58,
+          0.14,
+          0.9,
+          0.34
+        ]
+      }
+    ]
   }
 }

@@ -1,45 +1,54 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_daily_shrine_sweep",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1988,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-08T12:45:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "sumizome_nozomi_daily_shrine_sweep",
     "title": "墨染希 · 石阶上新落的叶子",
-    "description": "清早的神社还没有访客。希把竹扫帚斜放在石阶前，正把最后几片落叶拢到一起，听见脚步才抬起头。",
+    "description": "清晨薄雾未散的神社石阶前，她俯身手扶竹扫帚把新落的枯叶仔细拢成一小堆。",
     "promptTokens": [
-      "1girl",
-      "solo",
       "shinto shrine",
-      "stone steps",
+      "mossy stone steps",
+      "bending forward",
+      "looking down",
+      "bamboo broom",
+      "sweeping leaves",
       "fallen autumn leaves",
-      "standing",
-      "holding bamboo broom",
-      "both hands",
-      "sweeping leaves into pile",
-      "looking up",
-      "looking at viewer",
-      "serene peaceful smile",
-      "shrine trees",
+      "woven dustpan",
+      "wooden bucket",
+      "linen cloth",
+      "stone lanterns",
+      "cedar trees",
+      "vermilion railing",
+      "morning mist",
+      "damp stone",
+      "sunbeams",
       "early morning",
-      "cool crisp morning sunlight",
-      "full body",
-      "three-quarter view",
-      "depth of field"
+      "dappled sunlight",
+      "cool shadows",
+      "quiet atmosphere",
+      "low-angle wide shot",
+      "candid shot",
+      "depth of field",
+      "leading lines",
+      "natural light",
+      "traditional japan",
+      "photo background"
     ],
-    "promptProse": "Framed in a serene three-quarter full-body shot on the quiet stone steps of a Shinto shrine in the crisp early morning, Nozomi stands guiding a bamboo broom with both hands to gather freshly fallen leaves into a neat pile, lifting her gaze toward the viewer with a peaceful, welcoming smile. Cool morning sunlight filters softly through the shrine trees.",
-    "animaCaption": "In a serene three-quarter full-body shot on morning shrine stone steps, she stands guiding a bamboo broom with both hands beside a neat pile of fallen leaves and smiling peacefully in cool morning sunlight.",
-    "camera": "serene three-quarter full-body shot along quiet morning shrine stone steps",
-    "recommendedSize": "832x1216",
-    "lighting": "early morning daylight",
-    "location": "神社前的石阶",
+    "promptProse": "She bends slightly on the mossy stone steps of a quiet Shinto shrine, looking down attentively as both hands guide a rustic bamboo broom to gather crisp fallen leaves into a neat corner pile. A woven bamboo dustpan sits on the step below her beside a weathered wooden bucket used for damp rags. Scattered amber leaves cling to damp crevices along the stair risers, thin moss coats the carved stone curbing, and a folded linen cloth lies neatly across the bucket rim near her feet. A row of stone lanterns and towering cedar trunks ascends to the left, while aged timber balustrades and vermilion railing accents recede into misty foliage on the right. Cool dawn shade contrasts with warm slanting sunbeams as stray leaves tumble gently down the stone in a low-angle candid wide shot with crisp foreground texture and soft background depth.",
+    "animaCaption": "She bends forward on the mossy stone steps of a quiet Shinto shrine, looking down while guiding a bamboo broom to sweep fallen leaves into a neat pile. A woven dustpan and a weathered wooden bucket rest on the lower step in the foreground. Amber leaves cling to damp stone risers, soft moss edges the curb, and a folded linen cloth rests near her feet. Stone lanterns and tall cedars line the left side, while timber railings vanish into misty shrine trees on the right. Slanting dawn sunlight slices through cool blue shade as drifting leaves stir in a low-angle candid wide shot.",
+    "camera": "略低机位广角斜拍，延伸石阶纵深并呈现林间晨光，横图构图",
+    "recommendedSize": "1536x960",
+    "lighting": "清冽晨曦穿过参天树冠洒下斑驳光柱，冷暖交替宁静清透",
+    "location": "清晨静谧、绿苔点点的日本神社石阶步道",
     "characterId": "sumizome_nozomi",
     "outfitId": "shrine_miko",
-    "action": "把石阶前的落叶扫成一小堆",
+    "action": "在清晨神社石阶上微微俯身低头，双手握竹扫帚归拢石阶角落的落叶",
     "timeOfDay": "清晨",
-    "mood": "清爽平静",
+    "mood": "清幽安静、井然有序",
     "category": "日常相处",
     "sceneTags": [
       "standing",
@@ -58,6 +67,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.12,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven bamboo dustpan beside a small pile of gathered amber leaves on stone step",
+        "bbox": [
+          0.66,
+          0.65,
+          0.88,
+          0.86
+        ]
+      },
+      {
+        "caption": "weathered wooden bucket with a folded linen cloth resting near stone curb",
+        "bbox": [
+          0.6,
+          0.14,
+          0.86,
+          0.3
+        ]
+      },
+      {
+        "caption": "tall moss-covered stone lantern beside cedar tree trunk",
+        "bbox": [
+          0.08,
+          0.04,
+          0.56,
+          0.22
+        ]
+      }
     ]
   }
 }

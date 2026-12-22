@@ -1,61 +1,97 @@
 {
   "kind": "blueprint",
   "id": "ayase_kitchen_homemade_bento_tasting",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2256,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-08T11:55:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "ayase_kitchen_homemade_bento_tasting",
     "characterId": "ayase_aragaki",
     "outfitId": "fashion_model_elegant_off_shoulder",
-    "title": "新垣绫濑 · 厨房便当的温柔喂食试吃",
+    "title": "新垣绫濑 · 晨光厨房料理台细致装盒便当",
     "category": "现代日常",
-    "description": "晨光穿透明亮的现代化厨房，系着碎花围裙的绫濑正精心准备双人便当。她用筷子夹起一块金黄厚蛋烧喂到你嘴边，微红着脸庞，眼神中写满了专属于心上人的极度温柔。",
-    "recommendedSize": "832x1216",
-    "location": "bright spotless modern domestic kitchen",
-    "action": "她用筷子夹起一块金黄厚蛋烧喂到你嘴边，微红着脸庞，眼神中写满了专属于心上人的极度温柔",
+    "description": "明朗晨光透过白色百叶窗洒满一尘不染的现代家庭厨房，新垣绫濑微微俯身靠在石英石料理台前，低头面带柔和浅笑，用细木筷小心翼翼将刚煎好的金黄厚蛋烧夹进双层漆木便当盒里。料理台上摆着平底玉子烧煎锅、铺着生菜叶的便当格、切好的章鱼香肠与小番茄，台边放着叠好的格子便当包布、调味盐罐与一只亮屏计时手机，左侧窗台摆着两盆翠绿香草与滴水碗架，右侧则是整洁的白色橱柜与冒着微弱蒸汽的电饭煲。",
+    "recommendedSize": "1536x960",
+    "location": "阳光通透的现代家庭厨房石英石料理台前",
+    "action": "微微俯身靠在厨房料理台前，低头用木筷将金黄厚蛋烧细致夹入便当盒",
     "timeOfDay": "morning",
-    "lighting": "warm sunny morning light pouring through kitchen window",
-    "camera": "warm eye-level POV medium shot across sunlit kitchen counter framing offered tamagoyaki",
-    "mood": "温存与神圣",
-    "promptProse": "Framed in a warm eye-level POV medium shot inside a spotless sunlit modern kitchen beside a freshly packed bento box, Ayase stands leaning slightly forward with a gentle blush and affectionate smile, extending a golden slice of rolled omelette toward the viewer with chopsticks. Bright morning sunlight pours through the kitchen window, warming the counter and her eyes.",
+    "lighting": "清晨厨房窗户斜射明亮暖阳与白瓷砖柔和漫反射",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field，横图构图",
+    "mood": "温暖精致又充满烟火气的晨间下厨日常",
+    "promptProse": "She leans gently over a spotless pale quartz kitchen counter in bright morning sunlight, looking down with a tender, focused smile as she uses slim wooden chopsticks to tuck a golden slice of rolled omelette neatly into an open wooden bento box. Spread across the counter beside the bento are a rectangular tamagoyaki pan, small prep bowls of cherry tomatoes and crisp lettuce leaves, and a wooden cutting board. A folded gingham bento cloth, a glass salt shaker, and a smartphone showing a countdown timer sit casually near the counter edge. A sunlit kitchen window with potted kitchen herbs and a dish-drying rack brightens the left side, while clean white cabinets and a gently steaming rice cooker fill the cozy right background. Crisp morning sun streams across the glossy tiled backsplash and warms the golden food; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "modern kitchen",
-      "wooden counter",
-      "bento box",
-      "standing",
+      "leaning forward",
+      "looking down",
       "holding chopsticks",
-      "tamagoyaki",
-      "offering food",
-      "feeding toward viewer",
-      "looking at viewer",
-      "tender loving smile",
-      "soft blush",
+      "packing bento",
+      "gentle smile",
+      "bento box",
+      "rolled omelette",
+      "tamagoyaki pan",
+      "cherry tomatoes",
+      "cutting board",
+      "bento cloth",
+      "salt shaker",
+      "smartphone",
+      "kitchen counter",
+      "rice cooker",
+      "steam",
+      "potted herbs",
+      "kitchen window",
+      "white cabinets",
+      "kitchen",
+      "indoors",
       "morning",
-      "warm morning sunlight",
-      "kitchen window light",
-      "medium shot",
-      "eye level",
-      "depth of field"
+      "bright sunlight",
+      "warm daylight",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "In a warm eye-level medium shot in a sunlit modern kitchen, she stands blushing softly with an affectionate smile, offering a golden slice of rolled omelette toward the viewer with chopsticks in bright morning window light.",
+    "animaCaption": "Leaning gently over a bright quartz kitchen counter in morning light, she looks down smiling softly while placing a golden rolled omelette slice into a wooden bento box with chopsticks. A rectangular omelette pan, prep bowls of cherry tomatoes and lettuce, a cutting board, a folded bento cloth, and a smartphone rest across the counter. A sunlit kitchen window with potted herbs brightens the left while clean white cabinets and a steaming rice cooker anchor the right. Crisp morning sunlight sparkles across tiled walls and warm home-cooked food, shot from a slightly elevated three-quarter candid wide angle.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "sceneTags": [
-      "modern_kitchen",
-      "bento_box",
-      "standing",
-      "holding_chopsticks",
-      "tamagoyaki",
-      "offering_food",
-      "soft_blush",
-      "gentle_smile",
-      "morning_sunlight",
-      "medium_shot"
+    "mossCharacterBox": [
+      0.08,
+      0.48,
+      0.97,
+      0.9
+    ],
+    "mossObjects": [
+      {
+        "caption": "Open two-tier wooden bento box being packed with golden rolled omelette, lettuce, and cherry tomatoes beside a pan.",
+        "bbox": [
+          0.54,
+          0.14,
+          0.94,
+          0.54
+        ]
+      },
+      {
+        "caption": "Folded gingham cloth, small glass salt shaker, and smartphone resting on the pale quartz kitchen counter.",
+        "bbox": [
+          0.68,
+          0.02,
+          0.96,
+          0.28
+        ]
+      },
+      {
+        "caption": "Sunlit kitchen window sill lined with small potted green culinary herbs and a stainless dish rack.",
+        "bbox": [
+          0.1,
+          0.02,
+          0.56,
+          0.3
+        ]
+      }
     ]
   }
 }

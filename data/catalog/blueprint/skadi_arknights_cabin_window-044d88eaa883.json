@@ -1,40 +1,57 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_cabin_window",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 611,
   "createdAt": null,
-  "updatedAt": "2026-11-08T16:14:52.666436200+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "单手抵在起雾的圆形舷窗玻璃上，侧身回望",
-    "camera": "medium shot, profile, 侧身中景，圆形舷窗与侧脸剪影同框",
+    "action": "曲膝坐在圆形舷窗下的卧榻上，指尖轻触起雾玻璃安静凝望窗外夜海",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "泰拉日常",
     "characterId": "skadi_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "深夜航行中的单人舱室内，斯卡蒂静静伫立在圆形舷窗前，修长的指尖轻轻抵在起雾的冰冷玻璃上。她回过头看着走近的你，眼神沉静而带着一丝不易察觉的依恋。",
+    "description": "深夜航行的舰船深层单人舱室寂静无声，斯卡蒂曲膝坐在圆形黄铜舷窗下的软垫卧榻上，单手轻抵起雾的厚玻璃窗沿，安静侧目望向窗外漆黑起伏的深海浪光。窗边小矮桌放着一只凉了一半的红茶杯、折叠航海日志与暖黄铜壳小台灯，角落软垫上散落着耳机、薄毛毯与一瓶矿泉水，左侧圆舷窗映入清冷深海月色，右侧温暖台灯照亮深木舱壁与书架。",
     "id": "skadi_arknights_cabin_window",
-    "lighting": "窗外微弱幽蓝深海荧光与舱内暖色壁灯",
-    "location": "舰船深层单人舱室",
-    "mood": "心事深重",
+    "lighting": "窗外冷蓝夜海月光与舱内暖琥珀台灯冷暖交织",
+    "location": "舰船深层单人舱室圆形黄铜舷窗与卧榻旁",
+    "mood": "深邃宁静的深夜海上独处感",
     "negativeTokens": [],
     "outfitId": "oceanic_symphony_gown",
-    "promptProse": "Inside a quiet ship cabin late at night, Skadi stands beside a round brass porthole with her fingertips resting against the cool, misted glass. A balance of deep blue night outside and warm amber cabin light catches her poised profile as she turns toward the viewer.",
+    "promptProse": "She sits with one knee drawn up on the cushioned window bench inside a quiet ship cabin late at night, resting her fingertips lightly against the misted glass of a round brass porthole as she gazes calmly out at the dark ocean swells. On a compact built-in wooden side table beside her rest a half-finished ceramic cup of black tea, a leather-bound notebook, and a small warm brass desk lamp. A folded knit throw blanket, a pair of over-ear headphones, and a clear water bottle lie casually across the bench cushion. Deep indigo night waves and faint moonlight shimmer through the heavy riveted porthole to the left, while warm mahogany paneling and a recessed shelf of hardcover books glow softly in the cabin shadow on the right. Cool nocturnal sea light meets the gentle amber lamp glow across the misted glass; framed from a slightly elevated three-quarter candid angle.",
     "promptTokens": [
-      "standing",
-      "profile",
+      "sitting",
+      "knee up",
+      "looking out window",
+      "touching glass",
+      "brass porthole",
       "round window",
-      "hand on glass",
+      "misted glass",
       "ship cabin",
-      "ocean",
-      "night",
+      "window bench",
+      "teacup",
+      "leather notebook",
+      "brass lamp",
+      "throw blanket",
+      "headphones",
+      "water bottle",
+      "wooden paneling",
+      "bookshelf",
+      "night ocean",
       "moonlight",
-      "wall lamp",
-      "looking at viewer",
-      "medium shot"
+      "indoors",
+      "night",
+      "warm and cool contrast",
+      "amber lamplight",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "standing",
       "profile",
@@ -48,7 +65,42 @@
       "medium_shot"
     ],
     "timeOfDay": "夜晚",
-    "title": "斯卡蒂 · 深夜舷窗的深海凝望",
-    "animaCaption": "Resting her fingertips against the circular porthole window, she turns with a quiet glance as cool night and warm cabin light meet."
+    "title": "斯卡蒂 · 深夜舷窗边的静默海望",
+    "animaCaption": "Sitting with one knee drawn up on a cushioned cabin bench late at night, she rests her fingertips against a misted round brass porthole while gazing quietly out at dark ocean waves. A ceramic teacup, leather notebook, and warm brass lamp sit on the small wooden side table, while a folded blanket, headphones, and water bottle rest along the cushion. Deep blue night sea and faint moonlight show through the riveted porthole to the left as amber lamplight warms the mahogany cabin wall and bookshelf on the right. Cool moonlight and warm cabin glow balance across the misty glass, shot from a slightly elevated three-quarter candid angle.",
+    "mossCharacterBox": [
+      0.08,
+      0.44,
+      0.96,
+      0.86
+    ],
+    "mossObjects": [
+      {
+        "caption": "Heavy riveted brass ship porthole with faint condensation looking out onto dark moonlit ocean waves.",
+        "bbox": [
+          0.1,
+          0.06,
+          0.62,
+          0.44
+        ]
+      },
+      {
+        "caption": "Small warm glowing brass desk lamp beside a ceramic teacup and leather-bound notebook on a wooden side table.",
+        "bbox": [
+          0.54,
+          0.72,
+          0.94,
+          0.98
+        ]
+      },
+      {
+        "caption": "Folded knit blanket and over-ear headphones resting casually on the cushioned window bench.",
+        "bbox": [
+          0.7,
+          0.12,
+          0.96,
+          0.46
+        ]
+      }
+    ]
   }
 }

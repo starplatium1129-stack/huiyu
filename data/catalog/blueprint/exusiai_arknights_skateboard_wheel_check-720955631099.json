@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_skateboard_wheel_check",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 695,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "characterId": "exusiai_arknights",
     "outfitId": "lungmen_streetwear_skater",
@@ -13,31 +13,43 @@
     "category": "现代日常",
     "location": "龙门街头广场边的长椅",
     "timeOfDay": "下午",
-    "mood": "轻快专注",
-    "description": "龙门广场边，能天使穿着红白拼色卫衣和黑色工装裤，耳机挂在颈间，坐在长椅上检查滑板。她一手稳住竖在身旁的板面，另一手用小工具拧紧轮轴，抬头朝你笑了一下——「出发前再检查一遍，可不能滑到一半掉链子！」",
-    "action": "坐在长椅上，一手稳住滑板，另一手用工具拧紧轮轴",
-    "promptProse": "Captured from a crisp slightly low three-quarter perspective beside the sunlit city plaza bench, Exusiai steadies her upright skateboard with one hand and tightens an axle nut with her skate tool while looking over cheerfully in afternoon light.",
+    "mood": "focused, sunny, relaxed",
+    "description": "午后阳光洒在龙门街头广场边的木长椅上。她坐在长椅上，一手稳住翻转过来的滑板，另一手低头用金属扳手认真拧紧轮轴。",
+    "action": "坐在长椅上，一手稳住滑板，另一手低头用工具拧紧轮轴",
+    "promptProse": "Sitting hunched slightly forward on a slatted wooden plaza bench, she steadies an upside-down skateboard across her lap and looks down closely while tightening an axle nut with a steel skate tool. A scuffed metal tool pouch, an iced lemon tea bottle with condensation, and two spare urethane wheels rest on the wooden bench planks beside her. Loose metal washers, wood shavings, and dry windblown plane leaves scatter across the sunlit concrete paving near her feet. Modern glass railings border the left plaza steps, leafy urban street trees cast branching shade from the right, and distant sleek office towers rise softly in the background. Crisp golden afternoon sunlight creates bright rim highlights against cool slate shadows as a faint breeze rustles overhead foliage, shot from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "skateboard",
-      "tool",
-      "bench",
-      "plaza",
-      "afternoon",
-      "medium shot",
-      "holding skateboard",
-      "skate tool",
-      "looking at viewer",
-      "sunlight",
-      "slightly low angle",
+      "sitting on bench",
+      "leaning forward",
+      "looking down",
+      "off-camera gaze",
+      "upside-down skateboard",
+      "holding skate tool",
+      "tightening wheel axle",
+      "slatted wooden bench",
+      "canvas tool pouch",
+      "iced tea bottle",
+      "condensation droplets",
+      "spare skate wheels",
+      "metal washers",
+      "concrete paving",
+      "dry plane leaves",
+      "glass plaza railing",
+      "street trees",
+      "tree shadow patterns",
+      "distant office towers",
+      "golden afternoon sun",
+      "sharp shadows",
+      "breeze motion",
+      "urban plaza",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
-    "camera": "dynamic slightly low three-quarter plaza-bench angle looking up past upright skateboard trucks and skate tool, medium shot",
-    "lighting": "街头广场清透的午后日光",
-    "recommendedSize": "1152x1536",
+    "camera": "slightly elevated three-quarter candid wide shot, natural depth of field",
+    "lighting": "crisp golden afternoon sunlight with sharp architectural shadows across pale plaza stone",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -61,6 +73,41 @@
       "depth_of_field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Captured from a crisp slightly low three-quarter angle beside the sunlit plaza bench, she steadies her upright skateboard with one hand while fitting a skate tool onto the wheel nut and grinning over at you."
+    "animaCaption": "She sits forward on a slatted wooden bench, holding an upside-down skateboard across her lap and looking down to tighten an axle nut with a metal tool. Beside her lie a scuffed canvas tool pouch, a cold tea bottle, and two spare urethane wheels. Tiny metal washers and dry plane leaves dot the sunlit paving tiles near her feet. Glass plaza railings border the left steps, shady street trees arch on the right, and modern towers fade into the hazy sky. Crisp afternoon sun contrasts with cool shadows as leaves flutter gently in a slightly elevated wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "upside-down wooden skateboard held steady with steel axles",
+        "bbox": [
+          0.54,
+          0.32,
+          0.72,
+          0.64
+        ]
+      },
+      {
+        "caption": "canvas tool pouch, iced tea bottle, and spare wheels on bench",
+        "bbox": [
+          0.58,
+          0.68,
+          0.78,
+          0.92
+        ]
+      },
+      {
+        "caption": "glass railing beside concrete plaza steps on the left",
+        "bbox": [
+          0.22,
+          0.02,
+          0.74,
+          0.24
+        ]
+      }
+    ]
   }
 }

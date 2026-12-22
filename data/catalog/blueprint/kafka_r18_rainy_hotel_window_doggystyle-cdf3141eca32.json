@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "kafka_r18_rainy_hotel_window_doggystyle",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1043,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:20:28.393381800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kafka_r18_rainy_hotel_window_doggystyle",
-    "title": "卡芙卡 · 雨夜车厢·倾盆暴雨车窗与微透紫色蛛丝吊带",
+    "title": "卡芙卡 · 雨夜车厢·倾盆暴雨车窗与深紫微光",
     "category": "私密写真",
     "characterId": "kafka",
-    "description": "暴雨倾盆的深夜，飞驰在星际都市高架轨道上的私密头等车厢内，窗外千万道冷蓝与绯红的霓虹在水流淌过的玻璃上融化成斑斓光斑。卡芙卡褪去了沉重的星核猎手风衣与白衬衫，慵懒地侧倚在深色皮革卡座沙发深处。她身上仅仅穿着一袭极度贴身、微透暗光的深紫色蛛丝蕾丝吊带，细细的肩带滑落至一侧圆润的香肩以下，大片雪白丰满的酥胸与粉嫩蓓蕾在半透织物间若隐若现。修长饱满的美腿踩着黑色尖头细高跟，单腿挑起搭在皮椅边缘，足弓绷起优美弧度；指尖优雅地摇曳着一杯波尔多红酒，发顶架着标志性的有色飞行员墨镜。酒红色的低马尾散落几缕发丝，那双深紫色的同心圆双眸在车窗倒影与雨声中静静注视着你，唇角扬起一抹难以捉摸的从容浅笑——「听听外面的雨声……今晚可没有艾利欧的既定剧本。来到我身边，闭上眼睛……」",
+    "description": "深夜飞驰的私密车厢内，暴雨拍打全景玻璃，她侧靠深色皮革座椅轻握红酒杯，目光静静望向窗外掠过的雨痕与城市光带。",
     "location": "飞驰的雨夜私密车厢，全景暴雨车窗与深色皮革沙发旁",
-    "action": "身穿深紫蛛网蕾丝吊带侧倚车厢皮座，肩带滑落单肩，一只穿细高跟的脚搭在椅沿，手持红酒杯，从容看向同行者。",
+    "action": "侧倚深色皮革座椅，单肘撑在窗台边沿，轻晃手中的红酒杯，侧脸望向窗外雨幕",
     "timeOfDay": "深夜",
-    "lighting": "cinematic neon reflections through pouring rain, moody amber interior cabin sconce, soft volumetric mist, sharp rim light",
-    "camera": "from side, low angle, full body",
-    "mood": "优雅支配、慵懒危险、宿命感性张力",
-    "recommendedSize": "1152x1536",
+    "lighting": "车厢壁灯透出低沉暖琥珀光，窗外蓝紫雨夜流光映亮玻璃水滴与桌沿",
+    "camera": "微俯三分之二侧角广角取景，浅景深自然虚化前景酒具与远处窗框",
+    "mood": "静谧、深邃、微醺而带有电影感余韵",
+    "recommendedSize": "1536x960",
     "adult": true,
     "adultEligibility": "adult",
     "sampleRating": "R15",
@@ -45,22 +45,38 @@
       "detailed_background",
       "intimate"
     ],
-    "promptProse": "Reclining languidly along a dark leather booth inside a speeding night train cabin, Kafka props one black stiletto heel onto the seat edge while swirling a glass of red wine. One thin strap of her sheer deep-purple spiderweb-lace camisole slips down her bare shoulder, leaving her cleavage and nipples faintly visible beneath the translucent lace. Warm amber sconce light meets cool blue and crimson neon streaking across the rain-drenched panoramic window.",
+    "promptProse": "She reclines sideways against the deep leather banquette beside a panoramic train window, resting one elbow along the sill looking away toward the rain-streaked glass and holding a crystal wine glass lightly in her other hand. Nearby sit a low brass side table holding a dark glass decanter and a folded dark linen cloth near her feet. Clutter includes a leather itinerary, a damp silver coaster, and a charging cable tucked beside the armrest. To the left stretches the dark paneled compartment wall with a recessed brass sconce, to the right the rain-lashed panoramic window frames blurred neon streaks passing through the night, and the corridor doorway recedes behind her. Warm amber cabin light contrasts with cool indigo stormlight while raindrops race diagonally across the glass, captured in a slightly elevated three-quarter view, candid wide shot with soft depth of field.",
     "promptTokens": [
       "reclining",
-      "leg up",
+      "leaning sideways",
+      "looking out window",
+      "looking away",
       "holding wine glass",
-      "wine glass",
-      "looking at viewer",
-      "slight smile",
-      "train interior",
-      "leather couch",
-      "rain",
-      "window",
-      "neon lights",
-      "warm lighting",
-      "from side",
-      "full body"
+      "leather banquette",
+      "panoramic window",
+      "rain streaks",
+      "raindrops on glass",
+      "dark train compartment",
+      "brass side table",
+      "wine decanter",
+      "crystal glass",
+      "folded linen cloth",
+      "leather notebook",
+      "silver coaster",
+      "amber wall sconce",
+      "wood paneling",
+      "armrest",
+      "night cityscape bokeh",
+      "cool blue stormlight",
+      "warm amber lighting",
+      "lighting contrast",
+      "night",
+      "cinematic atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "dark mood"
     ],
     "negativeTokens": [],
     "nsfwTokens": [
@@ -74,7 +90,42 @@
       "black high heels"
     ],
     "nsfwProse": "She wears only a sheer deep-purple spiderweb-lace camisole with one strap slipped off her shoulder so her bare breasts and nipples show through the translucent lace, paired with black stiletto heels.",
-    "animaCaption": "Reclining along the leather train booth with one black stiletto heel propped on the seat edge, Kafka swirls her wine glass while her sheer purple lace camisole slips off one shoulder to reveal her breasts through the fabric. Amber cabin light mingles with neon rain streaks across the window.",
-    "compositionIntent": "single"
+    "animaCaption": "She reclines sideways on a deep leather seat beside a rain-covered train window, looking out at the passing night lights with a wine glass in one hand. A brass side table holds a dark decanter and a folded linen cloth near her feet. Clutter includes a small leather notebook, a damp coaster, and a thin cable along the armrest. Warm wood paneling lines the left wall, the storm-lit panoramic window fills the right side, and the dim compartment doorway recedes behind her. Amber sconce light meets cool rainlight while water streaks slide down the glass, framed from a slightly elevated three-quarter candid wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a low brass side table holding a dark glass wine decanter and coaster",
+        "bbox": [
+          0.58,
+          0.05,
+          0.94,
+          0.26
+        ]
+      },
+      {
+        "caption": "a wide panoramic train window streaked with heavy rain and passing blue lights",
+        "bbox": [
+          0.06,
+          0.68,
+          0.78,
+          0.98
+        ]
+      },
+      {
+        "caption": "a folded dark linen cloth resting on the edge of the leather seat",
+        "bbox": [
+          0.72,
+          0.64,
+          0.92,
+          0.88
+        ]
+      }
+    ]
   }
 }

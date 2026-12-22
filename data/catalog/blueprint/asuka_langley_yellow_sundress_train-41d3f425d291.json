@@ -1,44 +1,57 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_yellow_sundress_train",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1021,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "双手背在身后回首傲娇娇嗔，夏裙微扬",
-    "camera": "three-quarter side angle, slightly low angle, looking back, medium shot",
+    "action": "坐在月台长椅上轻倚靠背，侧头静看高架轨道远处驶近的列车",
+    "camera": "略低角度四分之三宽幅构图，透视延伸出笔直轨道与远山云层",
     "category": "现代日常",
     "characterId": "asuka_langley",
     "coverageTags": [
       "iconic"
     ],
-    "description": "烈日炎炎的盛夏高架电车月台上，蝉鸣在炽热空气中回响。明日香身着一袭明艳娇嫩的黄色吊带连衣裙，双手背在身后，微风掀起明黄色的裙摆露出修长白皙的美腿。她微微侧身回头，眼神中带着三分娇嗔与七分骄傲——「笨蛋真嗣！连电车时间都记不住，待会可别指望本小姐在路上等你！」",
+    "description": "晴朗白昼的高架列车月台上，她坐在遮阳棚下的蓝色塑料长椅上，侧头望向远处轨道尽头疾驰而来的电车。",
     "id": "asuka_langley_yellow_sundress_train",
-    "lighting": "盛夏炽烈阳光与清透蓝天光照",
-    "location": "第3新东京市高架列车月台",
-    "mood": "傲娇明媚",
+    "lighting": "明亮通透的夏日日光洒在水泥月台与黄色警示线上，棚影清凉分明",
+    "location": "白昼晴空下的高架电车月台",
+    "mood": "明快、清澈而充满夏日气息",
     "negativeTokens": [],
     "outfitId": "yellow_summer_sundress",
-    "promptProse": "Captured from a crisp slightly low three-quarter side angle along an elevated station platform against bright summer clouds, Asuka waits with hands folded behind her back in her yellow sundress, throwing a proud pouting glance back as warm wind lifts her auburn hair and hem.",
+    "promptProse": "She sits casually on a weathered molded bench beneath the open steel platform canopy, looking away along the elevated concrete tracks toward the approaching glint of a commuter train. A small canvas daypack rests neatly beside her next to an iced lemon drink bottle beading brightly with condensation. Everyday station clutter includes faded yellow tactile warning blocks, a laminated route placard on a steel post, and a few wind-tossed green leaves along the track curb. To the left, open steel railings overlook sunlit city rooftops framed against bright white cumulus clouds; to the right, overhead catenary wires stretch sharply above shimmering silver rails. Bright summer daylight contrasts cleanly with cool canopy shade as warm wind ripples the platform safety banner, framed in a low-angle three-quarter wide shot with crisp depth of field.",
     "promptTokens": [
-      "train station",
-      "platform",
-      "yellow sundress",
-      "hands behind back",
-      "looking back",
-      "summer",
-      "standing",
-      "pout",
-      "wind",
-      "windblown hair",
-      "sunlight",
-      "clear sky",
-      "slightly low angle",
-      "three-quarter side view",
-      "medium shot"
+      "sitting on bench",
+      "looking away",
+      "off-camera gaze",
+      "elevated train platform",
+      "molded bench",
+      "steel canopy",
+      "concrete tracks",
+      "silver rails",
+      "canvas daypack",
+      "lemon drink bottle",
+      "condensation",
+      "tactile warning blocks",
+      "route placard",
+      "fallen leaves",
+      "city rooftops",
+      "cumulus clouds",
+      "catenary wires",
+      "safety banner",
+      "summer daylight",
+      "canopy shadow",
+      "warm wind",
+      "bright atmosphere",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "urban summer"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "train_station",
       "platform",
@@ -51,7 +64,42 @@
       "medium_shot"
     ],
     "timeOfDay": "白天",
-    "title": "惣流·明日香 · 夏日黄色连衣裙",
-    "animaCaption": "Framed from a breezy slightly low three-quarter angle on a sunlit train platform, Asuka clasps her hands behind her back in her yellow summer sundress and turns a proud, pouting glance over her shoulder as wind lifts her hair."
+    "title": "惣流·明日香 · 夏日高架月台的微风",
+    "animaCaption": "She sits on a molded bench beneath the open platform canopy, looking away down elevated tracks toward an approaching train glint. A canvas daypack sits beside a condensation-beaded lemon drink bottle. Yellow tactile blocks, a route placard, and wind-blown leaves clutter the concrete edge. Steel railings overlook sunlit city rooftops left, while silver rails and catenary wires stretch right. Summer daylight contrasts with cool canopy shade as breeze moves a banner in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.85,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "canvas daypack and condensation-beaded lemon drink bottle",
+        "bbox": [
+          0.58,
+          0.54,
+          0.82,
+          0.78
+        ]
+      },
+      {
+        "caption": "elevated silver train rails under overhead catenary wires",
+        "bbox": [
+          0.32,
+          0.62,
+          0.78,
+          0.96
+        ]
+      },
+      {
+        "caption": "sunlit city rooftops beneath bright summer cumulus clouds",
+        "bbox": [
+          0.1,
+          0.04,
+          0.44,
+          0.34
+        ]
+      }
+    ]
   }
 }

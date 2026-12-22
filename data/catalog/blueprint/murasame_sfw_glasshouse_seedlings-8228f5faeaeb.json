@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "murasame_sfw_glasshouse_seedlings",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3295,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "murasame_sfw_glasshouse_seedlings",
     "characterId": "murasame",
     "outfitId": "modern_dress",
     "title": "丛雨 · 玻璃房里浇错的一盆苗",
     "category": "温室学艺",
-    "description": "花圃玻璃房里，丛雨刚往写着「薄荷」的木牌旁浇了半壶水，就发现木牌插反了。她一手提住浇水壶，一手把牌子调个方向。白棉裙上的浅绿花布和草帽上的红带子都被午后的光照亮。",
+    "description": "午后暖光穿过起雾的旧玻璃房，她半蹲在花架旁一边扶住铜壶一边将插反的木牌轻轻转正，神色认真。",
     "location": "穗织花圃的旧玻璃房",
-    "action": "提住浇水壶，把花盆里插反的木牌转正",
+    "action": "半蹲在木制花架前，一手提着旧铜浇水壶，另一手转动花盆里的木牌，低头端详嫩苗",
     "timeOfDay": "午后",
-    "lighting": "玻璃顶透下的散射日光照着花苗和裙摆",
-    "camera": "站姿侧前全身，保留一整排花盆",
-    "mood": "认真又有点窘",
+    "lighting": "柔和午后日光穿透水汽玻璃板，在叶脉和湿润泥土上形成温润高光",
+    "camera": "斜侧低机位广角拍摄，透过前景枝叶框出玻璃房纵深",
+    "mood": "静谧温润、小心翼翼、生机盎然",
     "sceneTags": [
       "sundress",
       "white_dress",
@@ -33,34 +33,82 @@
       "afternoon",
       "full_body"
     ],
-    "promptProse": "In the old glasshouse, Murasame catches a plant label facing the wrong way and turns it around with one hand, a watering can hanging from the other. Mint-green floral panels break up her white cotton sundress. The red ribbon on her straw hat catches a patch of afternoon light from the glass roof.",
-    "animaCaption": "She keeps the can level while flipping the little marker at the edge of the flower pot.",
+    "promptProse": "She crouches beside a weathered cedar plant rack inside the humid glasshouse, gazing downward at a young sprout while steadying a copper watering can and rotating a crooked wooden marker. Rows of clay pots filled with dark potting soil, damp moss trays, and a glass misting bottle rest along the slatted shelf at her knee level. Water droplets shimmer on spilled grit, a pencil stub, and folded kraft seed packets tucked under the rim. Fogged iron-framed glass panels flood the left wall with soft glare, stacked empty planters fill the right aisle, and tangled vine silhouettes stretch across the distant roof. Warm diffused sunlight pierces pale condensation shadows as stray drops fall from the spout, framed in a candid low-angle three-quarter wide shot with soft depth of field.",
+    "animaCaption": "She crouches beside a wooden shelf inside an old glasshouse, looking down at a tiny seedling while holding a copper watering can and turning a crooked wooden tag. Clay pots of dark soil, damp moss trays, and a glass spray bottle line the slatted bench beside her. Water beads sit near spilled grit, a short pencil, and crumpled seed packets along the edge. Misted glass panes brighten the left wall, stacked empty pots crowd the right path, and climbing vines cross the rear ceiling. Soft afternoon glare illuminates rising moisture as water drips from the spout, captured in a low-angle candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sundress",
-      "white dress",
-      "straw hat",
-      "ribbon",
-      "sandals",
-      "watering can",
-      "flower pot",
-      "standing",
-      "holding",
-      "greenhouse",
-      "sunlight",
-      "afternoon",
-      "full body"
+      "crouching",
+      "looking down",
+      "copper watering can",
+      "wooden plant marker",
+      "young seedling",
+      "old glasshouse",
+      "cedar plant rack",
+      "terracotta pots",
+      "dark potting soil",
+      "moss trays",
+      "glass misting bottle",
+      "seed packets",
+      "pencil stub",
+      "water droplets",
+      "iron-framed glass",
+      "climbing vines",
+      "condensation haze",
+      "diffused afternoon light",
+      "soft backlighting",
+      "warm highlights",
+      "humid atmosphere",
+      "slatted wood shelf",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "candid framing",
+      "leafy foreground",
+      "natural textures"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "copper watering can angled over a seedling pot",
+        "bbox": [
+          0.54,
+          0.16,
+          0.78,
+          0.36
+        ]
+      },
+      {
+        "caption": "row of clay pots with young green seedlings",
+        "bbox": [
+          0.52,
+          0.62,
+          0.8,
+          0.9
+        ]
+      },
+      {
+        "caption": "glass misting bottle on the wooden bench",
+        "bbox": [
+          0.38,
+          0.72,
+          0.56,
+          0.82
+        ]
+      }
     ]
   }
 }

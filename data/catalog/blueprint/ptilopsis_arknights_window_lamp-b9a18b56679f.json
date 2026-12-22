@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ptilopsis_arknights_window_lamp",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3055,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "ptilopsis_arknights_window_lamp",
     "characterId": "ptilopsis_arknights",
     "outfitId": "lilac_lounge",
-    "title": "白面鸮 · 灯下的一句晚安",
+    "title": "白面鸮 · 台灯下的研究日志",
     "category": "亲密时刻",
-    "description": "她合上书，把声音放轻，靠近说了一句晚安。说完后，她仍望着你，像在等你的回答。",
-    "location": "休息室",
-    "action": "合书侧身，靠近镜头道晚安",
+    "description": "雨夜静谧的休息室，暖黄台灯照亮桌面合上的皮面研究日志。她侧身倚坐在窗边桌旁，安静望向挂满雨滴的玻璃窗倒影。",
+    "location": "雨夜点亮台灯的安静休息室窗边",
+    "action": "在暖黄台灯下合上皮面研究日志，侧身望向雨夜窗玻璃倒影",
     "timeOfDay": "夜晚",
-    "lighting": "台灯暖光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "柔和暖黄台灯与雨夜青蓝色窗外光影强烈冷暖对比",
+    "camera": "斜侧窗内广角构图，雨珠焦外微光",
+    "mood": "冷静悠然、夜雨沉思",
     "sceneTags": [
       "sitting",
       "closed book",
@@ -28,31 +28,81 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "In a quiet study lounge after hours, Ptilopsis closes her leather research log and leans forward under the warm glow of an adjustable desk lamp. The dark window behind her reflects the softly lit room and distant city lights as she addresses the viewer.",
-    "animaCaption": "Closing her leather binder on the lounge desk, she leans slightly forward and gazes steadily at the viewer with a soft goodnight smile. Warm desk lamplight pools across the table beside the dark evening window.",
+    "promptProse": "She turns slightly sideways in a cushioned swivel chair beside a rain-streaked lounge window, resting both fingertips atop a closed leather-bound research journal while gazing out toward dark glassy reflections. A sleek brass-armed desk lamp pools warm honey light over a glass tumbler of clear water and a capped silver stylus. Tiny adhesive page flags peek cleanly from the journal spine beside coiled earbud wires and a sleek aluminum coaster. On the left, rivulets of rain distort blurred sapphire city lights down the wide pane, while on the right potted ferns, pale plaster shelving, and quiet room corners fade into restful gloom. Intimate amber lamp illumination clashes softly against cool wet indigo window glare as fresh droplets trace downward across the glass, photographed from an oblique candid wide angle.",
+    "animaCaption": "She sits angled beside a tall rain-streaked lounge window, hands resting lightly on a closed dark leather research journal while looking away toward glistening glass reflections. A curved warm desk lamp lights a clear water glass and a brushed metal stylus nearby. Colorful page markers peek from the journal pages beside coiled earphone cords and a thin round coaster. To the left, wet window glass blurs distant sapphire city lights, while dark shelving and quiet indoor plants fade rightward. Warm amber light meets cool midnight blue rainlight as fresh droplets slide down the pane, shot in an oblique candid wide frame.",
     "promptTokens": [
-      "sitting",
-      "leaning forward",
-      "closed book",
-      "desk",
-      "desk lamp",
-      "looking at viewer",
-      "light smile",
-      "window",
-      "indoors",
-      "night",
-      "lamplight",
-      "warm lighting",
-      "upper body",
-      "three-quarter view"
+      "sitting in chair",
+      "turned sideways",
+      "looking out window",
+      "off-camera gaze",
+      "hand on journal",
+      "leather-bound notebook",
+      "page marker tabs",
+      "brass desk lamp",
+      "warm amber light",
+      "silver stylus pen",
+      "glass water tumbler",
+      "aluminum coaster",
+      "coiled earbuds",
+      "rainy night window",
+      "sliding raindrops",
+      "blurred city lights",
+      "glass reflections",
+      "potted indoor fern",
+      "minimalist lounge",
+      "cool blue night",
+      "warm vs cool contrast",
+      "quiet atmosphere",
+      "smooth desk surface",
+      "soft shadows",
+      "oblique wide angle",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.87,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "closed dark leather research journal with colorful adhesive page flags",
+        "bbox": [
+          0.6,
+          0.44,
+          0.84,
+          0.72
+        ]
+      },
+      {
+        "caption": "curved brass desk lamp pooling bright amber light across tabletop",
+        "bbox": [
+          0.14,
+          0.7,
+          0.68,
+          0.92
+        ]
+      },
+      {
+        "caption": "wide glass window streaked with night raindrops and blurred sapphire city glow",
+        "bbox": [
+          0.06,
+          0.04,
+          0.74,
+          0.34
+        ]
+      }
+    ]
   }
 }

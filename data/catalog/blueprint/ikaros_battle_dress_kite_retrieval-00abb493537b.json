@@ -1,45 +1,53 @@
 {
   "kind": "blueprint",
   "id": "ikaros_battle_dress_kite_retrieval",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3944,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-08T12:12:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "ikaros_battle_dress_kite_retrieval",
     "characterId": "ikaros",
     "outfitId": "white_pink_battle_dress",
     "title": "伊卡洛斯 · 把断线的风筝放低一点",
     "category": "奇幻日常",
-    "description": "伊卡洛斯捡到一只断线的风筝。线还勾在墙顶，她先托住木骨架，再够上去把打结的地方解开。阳光越过石墙，刚好照亮白粉战斗裙胸甲上扣合的锁扣。",
-    "location": "晒着午后太阳的旧石墙",
-    "action": "一手托住风筝骨架，另一手小心解下挂住的线",
+    "description": "午后阳光晒暖了古老的青石墙，她跪坐在墙边草坡上，一手托住竹骨纸风筝，另一手耐心地解开缠绕在石缝上的细线。",
+    "location": "晒着午后暖阳的旧石墙边",
+    "action": "跪坐在石墙旁的草地上，侧身低头专注地托住风筝骨架并解开缠绕的细线",
     "timeOfDay": "午后",
-    "lighting": "石墙边缘的暖色斜光",
-    "camera": "slightly low three-quarter front-side outdoor angle framing metal chestplate, lifted arms, and caught kite above stone wall, medium shot",
-    "mood": "耐心",
+    "lighting": "清透的午后阳光斜照在青苔石墙与半透明纸面上，风筝骨架在地面投下纤细几何投影",
+    "camera": "稍低的侧前方广角抓拍视角，凸显石墙肌理、野草前景与开阔蓝天背景，宽画幅",
+    "mood": "宁静温柔、奇幻日常、午后闲适",
     "promptTokens": [
-      "solo",
+      "kneeling on grass",
+      "looking down",
       "old stone wall",
-      "outdoors",
-      "standing",
-      "holding kite",
+      "bamboo kite frame",
       "paper kite",
-      "untangling string",
-      "raised hands",
-      "looking up",
-      "calm focused expression",
-      "afternoon",
-      "warm slanted sunlight",
-      "crisp wall shadows",
-      "from side",
-      "slightly low angle",
+      "tangled twine",
+      "wooden spool",
+      "woven reed basket",
+      "moss tufts",
+      "dried leaves",
+      "frayed string",
+      "limestone texture",
+      "rolling hills",
+      "drifting clouds",
+      "kite tail",
+      "afternoon sunlight",
+      "gentle breeze",
+      "soft geometric shadow",
+      "fantasy countryside",
+      "tranquil mood",
+      "low-angle wide shot",
       "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "candid framing",
+      "depth of field",
+      "crisp daylight",
+      "warm stone tones"
     ],
-    "promptProse": "Viewed from a bright slightly low three-quarter front-side medium angle beside a sunlit old stone wall, Ikaros stands supporting a caught wooden kite frame in one hand while carefully lifting the tangled kite string free with the other. Warm afternoon sunlight crosses the stone edge and glints cleanly off the fastened clasps of her battle dress.",
-    "animaCaption": "From a slightly low three-quarter medium angle beside a sunlit stone wall, she stands supporting a caught kite frame in one hand while carefully untangling its string in warm afternoon sunlight.",
+    "promptProse": "She kneels on the sunlit grassy bank beside an ancient stone wall, looking down intently as she cradles a bamboo kite frame and loosens tangled twine. Foreground props include the fragile paper kite, a chipped wooden spool, and a woven reed basket resting near her feet. Cluttered across the weathered masonry sit tufts of dry moss, fallen dried leaves, and stray bits of frayed string. On the left rises the sunlit curved wall while open rolling hills and drifting clouds stretch across the right background. Clear afternoon sun warms the pale paper and rough limestone as a soft breeze ripples the kite tail, captured in a low-angle three-quarter wide shot.",
+    "animaCaption": "She kneels on the grass beside an old stone wall, looking down while untangling twine from a bamboo kite frame. A chipped wooden spool and a woven basket sit near her feet. Moss tufts, dried leaves, and frayed string speckle the weathered stones. The curved wall rises on the left while breezy hills and clouds fill the right background. Afternoon sunlight illuminates the kite paper as wind stirs its ribbon tail, framed in a low-angle wide shot.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
@@ -50,7 +58,7 @@
     "rating": "All",
     "sampleRating": "All",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "stone_wall",
       "caught_kite",
@@ -61,6 +69,41 @@
       "from_side",
       "slightly_low_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "bamboo and paper kite frame with tail",
+        "bbox": [
+          0.46,
+          0.52,
+          0.78,
+          0.86
+        ]
+      },
+      {
+        "caption": "wooden twine spool on grass",
+        "bbox": [
+          0.78,
+          0.14,
+          0.94,
+          0.32
+        ]
+      },
+      {
+        "caption": "mossy old stone wall surface",
+        "bbox": [
+          0.1,
+          0.03,
+          0.7,
+          0.28
+        ]
+      }
     ]
   }
 }

@@ -1,61 +1,94 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_cafe_tasting",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2800,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-08T12:12:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "gamma_shadow_cafe_tasting",
     "characterId": "gamma_shadow",
     "outfitId": "cafe_apron_serve",
-    "title": "伽玛 · 咖啡馆新品试吃",
+    "title": "伽玛 · 咖啡馆新品试饮",
     "category": "盛典巡店",
-    "description": "四越咖啡馆午后暂歇，伽玛系着围裙在吧台试饮新调的饮品。她闭目抿了一口，手边摊着配方纸，准备根据味道调整分量。",
-    "recommendedSize": "832x1216",
-    "location": "cozy trading company cafe interior with a wooden counter, cups and pastry displays",
-    "action": "系着围裙在吧台试饮新调的饮品，闭目抿了一口，手边摊着配方纸，准备根据味道调整分量",
+    "description": "商会咖啡馆午后暖香萦绕，她端坐在高脚木吧凳上轻闭双眼小啜瓷杯中的新调饮品，身旁摊开泛黄配方手稿准备微调分量。",
+    "recommendedSize": "1536x960",
+    "location": "木质吧台与糕点柜环绕的商会咖啡馆内",
+    "action": "坐在木吧台高凳上闭目轻抿瓷杯新饮，手肘边摊开写满注释的配方纸",
     "timeOfDay": "afternoon",
-    "lighting": "咖啡馆午后透过格窗的柔和日光",
-    "camera": "calm three-quarter medium shot across wooden cafe counter in soft afternoon window light",
-    "mood": "宁静祥和",
-    "promptProse": "Framed in a tranquil three-quarter medium shot behind the wooden counter of a quiet trading-company cafe during an afternoon break, Gamma stands in her apron taking a careful sip of a new drink with her eyes gently closed, recipe notes and pastries spread beside her. Soft afternoon sunlight streams through lattice windows across the polished wood.",
+    "lighting": "窗外柔和午后日光与黄铜吊灯暖光融合，映亮釉面瓷杯",
+    "camera": "微俯斜三分之二广角构图，带吧台与甜点前景景深，宽画幅",
+    "mood": "优雅、惬意又讲究细节的品鉴时刻",
+    "promptProse": "She sits gracefully on a tall walnut counter stool at a cozy cafe bar, closing her eyes softly as she sips from a delicate porcelain cup with head turned slightly aside. On the polished counter sit a spread parchment recipe sheet, a brass ink pen, and a tiered glass dome showing frosted pastries. Fine cocoa dust, a wooden stirrer, and a linen coaster gather beside the ceramic saucer near her hand. Glass coffee siphons glimmer along the left shelf, warm framed botanical prints line the right wall, and sunlit arched windows open onto the rear courtyard. Golden pendant lamps mingle with soft afternoon window light as delicate steam curls upward in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
+      "sitting on stool",
+      "eyes closed",
+      "looking to the side",
+      "off-camera gaze",
+      "walnut counter",
+      "porcelain cup",
+      "rising steam",
+      "parchment recipe",
+      "brass pen",
+      "glass pastry dome",
+      "cocoa dust",
+      "wooden stirrer",
+      "linen coaster",
+      "coffee siphons",
+      "botanical prints",
+      "arched windows",
       "cozy cafe",
-      "wooden counter",
-      "pastry display",
-      "standing",
-      "holding teacup",
-      "sipping drink",
-      "closed eyes",
-      "thoughtful serene expression",
-      "recipe papers on counter",
-      "afternoon",
-      "lattice window",
-      "soft afternoon sunlight",
-      "warm wood tones",
-      "medium shot",
+      "pendant lamps",
+      "afternoon sunlight",
+      "warm amber tones",
+      "polished wood",
+      "quiet tasting",
+      "slightly elevated view",
       "three-quarter view",
+      "wide shot",
       "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "In a tranquil three-quarter medium shot behind a wooden cafe counter, she stands taking a thoughtful sip with closed eyes beside spread recipe notes and pastries in soft afternoon window light.",
+    "animaCaption": "She sits on a tall walnut stool at the cafe bar, eyes softly closed while sipping from a porcelain cup turned slightly aside. A parchment recipe sheet, brass pen, and glass pastry dome crowd the polished wood counter. Cocoa dust, a wooden stirrer, and a linen coaster sit neatly beside the saucer. Coffee siphons gleam on the left shelf, framed prints line the right, and sunlit windows glow behind. Warm pendant lamps meet afternoon light as soft steam rises in a slightly elevated wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
     "compositionIntent": "single",
-    "sceneTags": [
-      "cafe",
-      "wooden_counter",
-      "standing",
-      "holding_cup",
-      "drinking",
-      "closed_eyes",
-      "recipe_notes",
-      "pastries",
-      "afternoon_light",
-      "medium_shot"
+    "mossCharacterBox": [
+      0.19,
+      0.34,
+      0.85,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass dome filled with frosted pastries",
+        "bbox": [
+          0.54,
+          0.08,
+          0.82,
+          0.31
+        ]
+      },
+      {
+        "caption": "glass coffee siphons on wall shelf",
+        "bbox": [
+          0.12,
+          0.04,
+          0.48,
+          0.27
+        ]
+      },
+      {
+        "caption": "sunlit arched courtyard cafe windows",
+        "bbox": [
+          0.1,
+          0.7,
+          0.68,
+          0.96
+        ]
+      }
     ]
   }
 }

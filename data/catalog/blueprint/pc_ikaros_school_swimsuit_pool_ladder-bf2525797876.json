@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_ikaros_school_swimsuit_pool_ladder",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19035,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-29T13:24:14.711505800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "pc_ikaros_school_swimsuit_pool_ladder",
     "characterId": "ikaros",
     "outfitId": "school_swimsuit",
-    "title": "伊卡洛斯 · 泳池扶梯上的入水确认",
-    "description": "盛夏正午的校园露天泳池泛起耀眼碎金，伊卡洛斯双手握紧不锈钢扶梯横杆站在浅水台阶上，水波轻轻漫过膝盖。她小心翼翼收拢背后的淡粉双翼避免沾湿太多，偏头以一贯认真的无口目光向岸边的主人确认下一步指令。",
+    "title": "伊卡洛斯 · 泳池扶梯旁的浅水试温",
+    "description": "晴空万里与洁白瓷砖环绕的露天学校泳池边，她安静坐在浅水白砖边沿轻握不锈钢扶梯，低头专注观察荡开的晶莹水纹。",
     "location": "晴空与白砖环绕的空美中学露天泳池",
-    "action": "握着泳池金属扶梯立于浅水台阶，回望主人静候指示",
+    "action": "坐在泳池浅水白砖边沿轻握不锈钢扶梯，低头观察波光水纹",
     "timeOfDay": "晴朗正午",
-    "lighting": "明亮夏日阳光与池面细碎水光反射",
-    "camera": "slightly high three-quarter poolside angle looking down onto stainless ladder rails, turquoise ripples, and lifted wings, medium shot",
-    "mood": "呆萌、专注、温顺忠诚",
+    "lighting": "晴朗正午的明亮阳光倾泻于清澈蓝水之上，白色瓷砖反光清新通透",
+    "camera": "slightly elevated diagonal wide shot, shimmering caustic reflections, depth of field",
+    "mood": "安静、澄澈、带着夏日正午微风与纯真好奇的清爽感",
     "category": "盛夏水色",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "school_pool",
       "pool_ladder",
@@ -38,29 +38,78 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "outdoor school swimming pool",
-      "metal pool ladder",
-      "standing in shallow water",
-      "holding ladder rail",
-      "calm expression",
-      "looking at viewer",
-      "bright summer sunlight",
-      "water ripples",
-      "medium shot",
-      "outdoors",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "looking up",
-      "depth of field"
+      "sitting on pool edge",
+      "holding steel ladder",
+      "looking down",
+      "watching water ripples",
+      "off-camera gaze",
+      "outdoor school pool",
+      "stainless steel ladder",
+      "wet white tile deck",
+      "turquoise clear water",
+      "water caustics",
+      "foam kickboard",
+      "folded linen cloth",
+      "tinted swim goggles",
+      "floating lane dividers",
+      "stray green leaf",
+      "water splash droplets",
+      "chain-link fence",
+      "summer leafy trees",
+      "school building roof",
+      "puffy cumulus clouds",
+      "bright midday sun",
+      "cool clean shadows",
+      "expanding ripples",
+      "fresh summer clarity",
+      "slightly elevated angle",
+      "diagonal wide shot",
+      "candid framing",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Captured from a bright slightly high three-quarter perspective looking down from the sunlit school pool deck, Ikaros stands on the submerged stainless ladder steps gripping the rails in clear turquoise ripples with pale wings held clear as she gazes calmly upward.",
-    "animaCaption": "Captured from a bright slightly high three-quarter angle at the sunlit pool deck, she grips the metal ladder in knee-deep turquoise ripples keeping her pale wings lifted clear while gazing calmly upward.",
+    "promptProse": "She sits quietly on the wet white tile coping of a sunlit outdoor school pool, resting one hand gently on the cool stainless steel pool ladder while looking down intently at the expanding ripples around her ankles. A small plastic kickboard, a folded blue-striped linen cloth, and a pair of tinted swim goggles rest neatly beside the gleaming chrome railing. Dark wet tile patches, stray green leaf petals blown over the fence, and glistening splash droplets speckle the bright deck margin. Floating red-and-white lane dividers stretch diagonally across the turquoise left side, chain-link fencing lined with tall summer cicada trees borders the right, and puffy white clouds drift high over the sunlit school roof in the background. Crisp midday sun illuminates dancing water caustics against cool tile shadows as gentle ripples spread in a slightly elevated diagonal wide shot.",
+    "animaCaption": "She sits calmly along the wet white tile edge of an outdoor school pool, gripping a stainless steel ladder lightly while watching rippling water below. A foam kickboard, a folded linen cloth, and swim goggles rest on the coping stones nearby. Glistening splashes, wet tile patches, and a fallen leaf add bright summer authenticity. Lane lines stretch across the turquoise left, leafy trees rise behind fencing on the right, and cumulus clouds float above the school roof. Midday sunlight lights shimmering water caustics over cool shadows in a slightly elevated diagonal wide shot.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "beach"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "gleaming stainless steel pool ladder anchored in white tiles",
+        "bbox": [
+          0.34,
+          0.68,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "folded linen cloth and tinted goggles beside foam kickboard",
+        "bbox": [
+          0.58,
+          0.04,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "floating lane dividers across the sunlit turquoise pool",
+        "bbox": [
+          0.18,
+          0.02,
+          0.56,
+          0.3
+        ]
+      }
     ]
   }
 }

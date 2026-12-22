@@ -1,43 +1,59 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_intimate_bed_docile_surrender",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2123,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-11-22T03:52:43.307622700+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kurodate_haruna_intimate_bed_docile_surrender",
     "characterId": "kurodate_haruna",
     "outfitId": "penthouse_silk_bathrobe",
-    "title": "黑馆晴奈 · 私密床榻的彻底沦陷温存",
+    "title": "黑馆晴奈 · 顶层主卧的静谧夜光与温存",
     "category": "深层欢愉",
-    "description": "总统套房主卧奢华松软的丝绸大床上，黑金丝绸睡袍带子已完全解开，雪白紧致的肌肤与动人曲线一览无余。晴奈侧卧在微乱的床褥中，银白长发散落在羽绒枕间。她双眸满溢着无以复加的痴迷与温顺依赖，彻底交托出全部的骄傲与身心。",
-    "recommendedSize": "832x1216",
-    "location": "luxury penthouse master suite king bed",
-    "action": "她双眸满溢着无以复加的痴迷与温顺依赖，彻底交托出全部的骄傲与身心",
+    "description": "深夜安静的顶层主卧大床上，柔和暖灯洒在深色靠枕与软毯间，她侧卧蜷倚在床铺中央，手指轻绕身旁茶杯把手，目光柔和沉静。",
+    "recommendedSize": "1536x960",
+    "location": "顶层豪华套房主卧的宽大床铺",
+    "action": "侧倚在深色软靠与温热毛毯间，指尖轻抚身前床头温水杯边沿，垂眸安静凝望暖光",
     "timeOfDay": "night",
-    "lighting": "romantic dim golden bedside lamps casting soft seductive silhouettes",
-    "camera": "three quarter view, medium shot",
-    "mood": "温存与柔媚",
-    "promptProse": "Reclining sideways across the rumpled silk sheets of a luxury penthouse king bed at night, Haruna wears her gold-corded black silk robe completely untied and parted open across her bare shoulders and collarbone. With her long hair fanned out over the plush feather pillows, she looks up toward the viewer with a melted, flushed expression of quiet devotion under warm golden bedside lamplight.",
+    "lighting": "极简床头壁灯泛出柔暖琥珀光晕，与远处落地窗外的冷蓝都市夜景交织",
+    "camera": "略微俯视的三分之二侧角广角构图，浅景深虚化床头花卉",
+    "mood": "温柔、静谧、亲密而富有克制美感",
+    "promptProse": "She reclines softly on her side across a spacious king bed layered with dark charcoal blankets, resting one hand gently against a plush pillow while looking away toward the dim amber glow of a bedside sconce. Nearby sit a low dark-oak nightstand holding a cut-glass water tumbler and a ceramic dish bearing a small dried rose petal. Clutter includes a folded slate linen cloth near her feet, a slim leather-bound dining journal, and a silver coaster marked with faint condensation. To the left rises a padded charcoal headboard accented by recessed warm strips, to the right floor-to-ceiling windows reveal soft blurred high-rise lights in the midnight mist, and a darkened glass doorway recedes behind her. Warm golden sconce illumination contrasts gently with cool nocturnal skylight as city bokeh shimmers softly beyond the glass, in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "lying",
-      "on side",
-      "looking at viewer",
-      "blush",
-      "parted lips",
-      "bed",
-      "pillow",
-      "silk sheets",
-      "bedroom",
-      "lamp",
-      "warm lighting",
+      "reclining on side",
+      "resting on pillow",
+      "looking to the side",
+      "averted gaze",
+      "king bed",
+      "charcoal blanket",
+      "dark-oak nightstand",
+      "cut-glass tumbler",
+      "ceramic dish",
+      "dried rose petal",
+      "folded linen cloth",
+      "dining journal",
+      "silver coaster",
+      "condensation",
+      "padded headboard",
+      "recessed wall lights",
+      "floor-to-ceiling window",
+      "city bokeh",
+      "midnight mist",
+      "dim doorway",
+      "warm amber glow",
+      "cool nocturnal skylight",
+      "lighting contrast",
       "night",
-      "three quarter view",
-      "medium shot"
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "serene mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Reclining sideways on the penthouse silk bed with her untied black-and-gold silk robe draped open across her bare shoulders and cleavage, Haruna gazes up with flushed, breathless devotion. Warm golden bedside lamplight softens the pillows and shadows.",
+    "animaCaption": "She reclines softly on her side on a wide bed, resting her hand on a dark pillow and looking toward a warm sconce. A dark-oak nightstand holds a glass water tumbler and a small dish with a rose petal. Clutter includes a folded linen cloth, a dining journal, and a damp silver coaster. A padded headboard anchors the left, blurred city lights glow on the right, and a dim doorway fades behind her. Warm golden light meets cool midnight blue beyond the window, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
     "isNsfw": false,
     "rating": "R15",
     "sampleRating": "R15",
@@ -54,6 +70,41 @@
       "cleavage",
       "bare legs"
     ],
-    "nsfwProse": "Her gold-corded black silk kimono robe is untied and loosely draped open across her bare shoulders, collarbone, cleavage, and bare legs on the silk sheets."
+    "nsfwProse": "Her gold-corded black silk kimono robe is untied and loosely draped open across her bare shoulders, collarbone, cleavage, and bare legs on the silk sheets.",
+    "mossCharacterBox": [
+      0.16,
+      0.25,
+      0.87,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a dark-oak nightstand with a warm sconce glow and cut-glass water tumbler",
+        "bbox": [
+          0.24,
+          0.04,
+          0.84,
+          0.24
+        ]
+      },
+      {
+        "caption": "floor-to-ceiling windows displaying soft blurred midnight city lights",
+        "bbox": [
+          0.06,
+          0.74,
+          0.78,
+          0.98
+        ]
+      },
+      {
+        "caption": "a slim leather-bound journal resting beside a folded slate linen cloth",
+        "bbox": [
+          0.7,
+          0.62,
+          0.94,
+          0.88
+        ]
+      }
+    ]
   }
 }

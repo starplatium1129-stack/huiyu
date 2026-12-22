@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_chisa_sc01",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3901,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "手扶天台栏杆随晚风回眸微笑，红丝带轻扬",
+    "action": "侧倚着天台安全栏杆坐在水泥矮台边缘，双手轻搭护栏下杆，微微侧头望向晚风拂过的夕阳天际线",
     "adult": false,
-    "animaCaption": "Resting one hand on the school rooftop railing as evening breezes lift her black hair and crimson ribbon, she glances back with a gentle smile bathed in golden sunset light.",
-    "camera": "中景，平视，城市与学院钟楼远景",
+    "animaCaption": "She perches on a concrete curb leaning against a rooftop railing, resting hands on the bars while gazing toward the sunset horizon. A canvas strap, a chilled aluminum can, and a paper memo under a pebble sit nearby. Faint bolt rust, dry leaves in the gutter, and concrete dust add authentic texture. A metal stairwell door rests left, fencing opens to golden clouds right, and city towers glow behind. Apricot sunlight contrasts with lavender shade as wind crosses in a low-angle wide shot.",
+    "camera": "斜侧略低广角，自然带出天台栏杆透视与辽阔黄昏天空",
     "category": "索拉里斯日常",
     "characterId": "chisa_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "落日熔金的星炬学院顶楼天台上，晚风吹动铁丝网旁的樱花瓣与千咲的乌黑长直发，她身着黑红缎带水手校服手扶栏杆温柔回眸。",
+    "description": "黄昏暖橘的霞光洒满学院顶楼天台，她轻倚着金属栏杆仰坐在矮混凝土坎上，侧头望向晚风里渐渐亮灯的远方街区。",
     "id": "wuwa_chisa_sc01",
-    "lighting": "夕阳金橙逆光勾勒发丝轮廓与温暖光晕",
+    "lighting": "炽热柔和的夕阳余晖将云层染作琥珀与绯粉，与天台背阴面的蓝紫冷调形成青春感强烈的明暗对比",
     "location": "星炬学院顶楼夕阳天台",
     "mature": false,
-    "mood": "青春温柔",
+    "mood": "清朗、舒展、带着放学后微风轻拂的怀念感",
     "negativeTokens": [
       "night",
       "rain"
@@ -29,31 +29,38 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "startorch_crimson_sailor",
-    "promptProse": "On the sunlit rooftop of Startorch Academy at dusk, Chisa rests one hand along the railing in her black-and-crimson sailor uniform, turning back with a warm smile as sunset rims her straight black hair.",
+    "promptProse": "She perches sideways on a low concrete curb while leaning back against a rooftop safety railing, resting both hands along the steel bars and looking away toward the glowing sunset horizon. Beside her sit a small canvas tote strap slumped on the ledge, a chilled aluminum beverage can sweating faintly, and a folded paper memo tucked under a smooth stone. Details include faint rust streaks around railing bolts, scattered dry leaves caught along the drainage gutter, and chalky dust clinging to weathered concrete seams. To the left, a painted metal stairwell door stays propped half-open; to the right, expansive wire fencing frames layered golden clouds; behind, distant school rooftops and city towers gleam in dusk haze. Warm apricot sunset beams cut across cool lavender shadows as evening wind sweeps across the terrace, in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "long hair",
-      "blunt bangs",
-      "red hair ribbon",
-      "black sailor collar",
-      "sailor uniform",
-      "red neckerchief",
-      "pleated skirt",
-      "black skirt",
-      "black thighhighs",
-      "standing",
-      "hand on railing",
-      "looking back",
-      "gentle smile",
-      "wind",
-      "school rooftop",
-      "chain-link fence",
-      "city skyline",
-      "sunset",
-      "golden hour",
-      "rim light",
-      "medium shot"
+      "perching on concrete curb",
+      "leaning against railing",
+      "looking away at sunset",
+      "rooftop safety railing",
+      "college rooftop terrace",
+      "canvas tote strap",
+      "aluminum beverage can",
+      "condensation droplets",
+      "folded paper memo",
+      "smooth pebble",
+      "railing bolt rust",
+      "dry leaves in gutter",
+      "weathered concrete",
+      "metal stairwell door",
+      "wire rooftop fencing",
+      "golden sunset clouds",
+      "distant city towers",
+      "school rooftops",
+      "dusk haze",
+      "apricot sunset light",
+      "lavender shadows",
+      "evening breeze",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "shallow depth of field",
+      "nostalgic twilight mood",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -69,6 +76,41 @@
       "medium shot"
     ],
     "timeOfDay": "黄昏",
-    "title": "千咲 · 星炬学院夕阳天台栏杆微风回眸"
+    "title": "千咲 · 星炬学院夕阳天台栏杆微风回眸",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "chilled aluminum beverage can",
+        "bbox": [
+          0.68,
+          0.64,
+          0.84,
+          0.74
+        ]
+      },
+      {
+        "caption": "metal stairwell rooftop door",
+        "bbox": [
+          0.22,
+          0.08,
+          0.74,
+          0.26
+        ]
+      },
+      {
+        "caption": "steel safety railing section",
+        "bbox": [
+          0.36,
+          0.56,
+          0.68,
+          0.94
+        ]
+      }
+    ]
   }
 }

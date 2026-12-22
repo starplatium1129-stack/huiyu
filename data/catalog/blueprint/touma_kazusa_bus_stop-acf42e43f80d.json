@@ -1,46 +1,97 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_bus_stop",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2388,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "touma_kazusa_bus_stop",
     "characterId": "touma_kazusa",
     "outfitId": "winter_coat",
-    "title": "冬马和纱 · 雨中的末班车",
+    "title": "冬马和纱 · 雨中的末班车票",
     "category": "城市夜晚",
-    "description": "雨落在站牌外的路面上。和纱站在候车亭里，手中握着一张折好的车票。",
-    "location": "bus shelter",
-    "action": "和纱站在候车亭里，手中握着一张折好的车票",
+    "description": "夜晚的细雨敲打着候车亭顶棚，她坐在冰凉的金属长椅上微微低头，指尖握着一张折好的纸质车票，目光望向雨幕中空旷的马路尽头。",
+    "location": "雨夜灯影下的街边公交候车亭",
+    "action": "坐在金属长椅上轻握折好的车票，目光偏向雨夜道路远方",
     "timeOfDay": "night",
-    "lighting": "bus stop light",
-    "camera": "wide shot",
-    "mood": "等待",
-    "promptProse": "Inside a glass bus shelter illuminated by a solitary buzzing fluorescent tube during a cold evening rainstorm, Touma Kazusa waits with hands deep in her dark trench coat pockets, holding a creased paper ticket. Streaming rainwater sheets down the glass walls, distorting the headlights of distant passing vehicles and neon signs into abstract streaks across the wet asphalt.",
+    "lighting": "候车亭广告灯箱的冷白荧光与远处路灯暖橘光斑在湿润路面拉出长影",
+    "camera": "略低的四分之三角度广角抓拍，雨丝斜过玻璃挡板与积水地面",
+    "mood": "清冷、安静、略带思念的夜归",
+    "promptProse": "She sits quietly on a damp perforated metal bench inside a roadside bus shelter, looking away down the glistening avenue while holding a neatly folded paper ticket between her fingers. A scratched plexiglass timetable frame stands beside a narrow metal trash bin and an unlit puddle reflecting orange signals. Wet fallen leaves, rainwater streaks trailing down the glass, and a discarded candy wrapper gather near the concrete curb. Glowing route signage anchors the left panel while dark tree silhouettes and distant headlight streaks blur softly into the far right night. Cool shelter fluorescence contrasts with warm sodium streetlights across bouncing raindrops in a low-angle three-quarter candid wide shot with lush bokeh.",
     "promptTokens": [
-      "standing",
-      "glass bus shelter",
-      "waiting in rainstorm",
-      "hands in pockets",
-      "trench coat",
-      "creased bus ticket",
-      "fluorescent tube lighting",
-      "streaming rainwater on glass",
-      "distorted headlights and neon",
-      "wet dark asphalt",
-      "wide shot"
+      "1girl",
+      "sitting on bench",
+      "looking away",
+      "paper ticket",
+      "bus shelter",
+      "metal bench",
+      "rainy night",
+      "glass streaks",
+      "timetable frame",
+      "trash bin",
+      "wet leaves",
+      "concrete curb",
+      "puddles",
+      "route signage",
+      "dark trees",
+      "headlight trails",
+      "bouncing raindrops",
+      "cool fluorescent",
+      "orange streetlamp",
+      "bokeh",
+      "urban night",
+      "quiet mood",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Streetlight reflected from the wet pavement reveals her face and the bus shelter.",
+    "animaCaption": "She sits on a wet metal bench in a roadside bus shelter, looking down the road while holding a folded paper ticket. A timetable frame, a metal bin, and a glowing puddle sit close by. Wet leaves, glass streaks, and a wrapper line the curb. Route signage glows on the left, while dark trees and headlight trails blur right. Cool fluorescent shelter light clashes with warm amber streetlamps over wet asphalt in a low-angle three-quarter candid wide shot.",
     "negativeTokens": [
       "underexposed",
       "silhouette"
     ],
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing transit timetable panel framed behind streaked wet glass",
+        "bbox": [
+          0.16,
+          0.03,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "a rain-soaked metal trash bin resting near the concrete curb",
+        "bbox": [
+          0.58,
+          0.68,
+          0.9,
+          0.84
+        ]
+      },
+      {
+        "caption": "blurred warm headlights reflecting across glistening night asphalt",
+        "bbox": [
+          0.36,
+          0.74,
+          0.68,
+          0.97
+        ]
+      }
+    ]
   }
 }

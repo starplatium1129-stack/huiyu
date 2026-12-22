@@ -1,48 +1,93 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_desert_tracks",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2078,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-11-22T03:45:09.309283800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "yorha_a2_desert_tracks",
     "title": "A2 · 沙丘上的足迹",
     "category": "废土行旅",
     "outfitId": "damaged_combat",
-    "description": "风把沙丘上的旧足迹吹浅。A2 握着长剑穿过沙地，停下脚步回望身后荒废的道路。",
-    "location": "沙漠边缘",
-    "action": "持剑回望身后的道路",
+    "description": "白日苍茫的荒漠边缘风沙轻起，她单膝跪坐在温暖的沙丘斜坡上，一手轻撑着插在沙里的长剑剑柄，回首安静望向身后逐渐被风抚平的脚印。",
+    "location": "风沙轻起的荒漠边缘沙丘",
+    "action": "单膝半跪在金色沙丘缓坡上，手掌轻抵长剑柄端支撑重心，偏头回望身后延伸至远方的一串浅浅足迹",
     "timeOfDay": "白天",
-    "lighting": "高处日光与沙尘",
-    "camera": "rear three quarter view, full body",
-    "mood": "警觉",
-    "promptProse": "Pausing atop a windswept ridge at the edge of the desert in her weathered black sleeveless combat bodysuit and tall boots, A2 grips her long sword at her side as sand drifts steadily around her ankles. She turns back over her shoulder with a watchful, guarded expression to scan the fading footprints and abandoned wasteland road trailing behind her. High, stark daylight cuts through the blowing sand haze and throws crisp shadows across the sweeping dunes.",
+    "lighting": "明亮炽热的沙漠日光把沙脊切割出明黄受光面与沉稳赭石阴影，空气里飘浮着微尘",
+    "camera": "略低视角的辽阔斜侧广角，突出沙丘曲线、风蚀残骸与延伸的足迹纵深",
+    "mood": "苍凉、坚毅、在无垠黄沙中独自前行的沉默旅途",
+    "promptProse": "She kneels on one knee atop a wind-sculpted dune edge at the desert border, bracing one hand against the grip of a tall blade planted in the sand while looking sideways back along faint tracks trailing behind her. Scattered across the foreground lie wind-rippled golden ridges, a half-buried rusted machine rib, and dry brittle scrub grass clinging to pale grit. Details include tiny sand grains cascading down a slip face, faint footprints softening swiftly in the breeze, and bleached pebble clusters along the hollow. To the left, tall undulating dunes catch stark midday highlights; to the right, flat cracked clay extends toward shattered steel towers; behind, faint desert haze blurs distant jagged rock mesas. Harsh amber sunlight contrasts against deep sienna dune shadows as wind lifts delicate sheets of sand off the crests, in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "holding sword",
-      "katana",
-      "looking back",
-      "serious",
-      "desert",
-      "sand",
-      "dunes",
-      "footprints",
-      "wind",
-      "outdoors",
-      "day",
-      "sunlight",
-      "rear three quarter view",
-      "full body"
+      "kneeling on sand dune",
+      "hand on blade grip",
+      "looking away at tracks",
+      "planted long blade",
+      "desert edge sand dunes",
+      "fading footprints trail",
+      "wind-rippled golden sand",
+      "buried rusted machine rib",
+      "dry brittle scrub grass",
+      "cascading sand grains",
+      "bleached pebbles",
+      "undulating dune ridges",
+      "cracked clay flats",
+      "shattered steel towers",
+      "desert heat haze",
+      "jagged rock mesas",
+      "bright amber sunlight",
+      "deep sienna shadows",
+      "blowing sand sheet",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "shallow depth of field",
+      "solitary journey mood",
+      "wasteland desert landscape"
     ],
-    "animaCaption": "Standing on a windswept sand dune gripping her sword, A2 looks back over her shoulder with a vigilant gaze toward the fading footprints along the abandoned desert road. Harsh high daylight illuminates the drifting sand around her boots.",
+    "animaCaption": "She kneels on a sculpted desert dune, resting her hand on a tall blade planted in the sand while looking back at fading footprints. Wind ripples, a buried rusted machine rib, and brittle scrub sit nearby. Cascading grains, softening prints, and bleached pebbles ground the slope. Undulating dunes rise left, cracked clay meets distant steel ruins right, and hazy mesas base behind. Harsh golden light cuts deep sienna shadows as sand streams off crests in a low-angle wide shot.",
     "characterId": "yorha_a2",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.26,
+      0.86,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "buried rusted machine rib",
+        "bbox": [
+          0.62,
+          0.66,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "trail of desert footprints",
+        "bbox": [
+          0.66,
+          0.08,
+          0.9,
+          0.36
+        ]
+      },
+      {
+        "caption": "distant jagged rock mesas",
+        "bbox": [
+          0.16,
+          0.64,
+          0.38,
+          0.94
+        ]
+      }
+    ]
   }
 }

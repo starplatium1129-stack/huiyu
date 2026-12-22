@@ -1,58 +1,65 @@
 {
   "kind": "blueprint",
   "id": "wuwa_carlotta_sc01",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3201,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "倚靠雕花石栏手持红酒杯，优雅微笑",
+    "action": "侧身坐在暮色露台铁艺椅上，低头轻轻晃动水晶高脚杯中的红葡萄酒",
     "adult": false,
-    "animaCaption": "Leaning gracefully against a carved marble balustrade overlooking the sunlit domes of Ragunna, she holds a crystal glass of red wine with a poised, aristocratic smile.",
-    "camera": "中景，三分法构图，背景水城穹顶",
+    "animaCaption": "Sitting sideways in a wrought-iron chair on a grand marble terrace at sunset, she leans one elbow on a small table and looks down serenely while swirling ruby wine in a crystal goblet. A crystal decanter, small dish of olives and cheese, silver corkscrew, wax-sealed envelope, and open velvet box sit across the marble tabletop. Carved balustrades overlook glowing amber canals and distant domes to the left while ivy-covered arches and warm brass sconces anchor the right. Golden dusk light sparkles through the wine and glass against cool stone shade, framed from a slightly elevated three-quarter candid wide angle.",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "索拉里斯日常",
     "characterId": "carlotta_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "俯瞰拉古那水城的莫塔里庄园大理石露台上，珂莱塔身着酒红水晶燕尾礼装，手持高脚水晶杯倚栏而立，暮色晚风吹动银白长发。",
+    "description": "黄昏琥珀霞光映亮莫塔里庄园高耸的大理石露台，珂莱塔侧身坐在雕花铁艺露台椅上，单肘轻搭圆桌边缘，低头轻轻摇晃高脚水晶杯中的红宝石葡萄酒，神情从容优雅。大理石小圆桌摆着水晶醒酒器、一小碟橄榄奶酪与银色开瓶器，桌角搁着折好的请柬信封、晶簇胸针盒与一只空玻璃水杯，左侧雕花石栏外是波光粼粼的拉古那运河与夕阳穹顶，右侧则是攀满常春藤的庄园拱门与暖黄壁灯。",
     "id": "wuwa_carlotta_sc01",
-    "lighting": "地中海落日余晖与庄园壁灯暖光",
-    "location": "莫塔里家族庄园大理石露台",
+    "lighting": "落日琥珀余晖与露台暖黄壁灯柔和交织",
+    "location": "莫塔里家族庄园大理石暮色露台",
     "mature": false,
-    "mood": "优雅从容",
+    "mood": "华贵闲适的拉古那庄园黄昏氛围",
     "negativeTokens": [
       "plastic cup"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "montelli_crystal_gown",
-    "promptProse": "On the grand marble terrace of the Montelli estate overlooking Ragunna's canals at sunset, Carlotta rests one elbow on the balustrade, swirling a crystal goblet of ruby wine with composed elegance.",
+    "promptProse": "She sits sideways in an ornate wrought-iron terrace chair overlooking the canals at sunset, resting one elbow lightly on a marble bistro table as she looks down calmly while swirling ruby wine inside a tall crystal goblet. Arranged across the tabletop are a cut-crystal decanter, a small porcelain dish of marinated olives and sliced cheese, and a brushed silver corkscrew. A wax-sealed invitation envelope, a velvet-lined crystal brooch box, and a small glass of sparkling water rest casually near the table rim. Carved marble balustrades open onto shimmering amber canal waters and distant domed spires to the left, while ivy-draped estate arches and glowing brass wall sconces frame the shaded terrace on the right. Warm sunset light catches the ruby wine and crystal facets against cool evening stone shadows; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "long hair",
-      "hair ornament",
-      "earrings",
-      "burgundy dress",
-      "aristocrat",
-      "jabot",
-      "epaulets",
-      "crystal jewelry",
-      "standing",
-      "leaning on railing",
+      "sitting",
+      "terrace chair",
+      "elbow on table",
+      "looking down",
       "holding wine glass",
+      "swirling wine",
       "red wine",
-      "gentle smile",
-      "looking at viewer",
-      "marble balcony",
-      "coastal city",
-      "domes",
+      "crystal goblet",
+      "decanter",
+      "cheese plate",
+      "corkscrew",
+      "sealed envelope",
+      "marble table",
+      "marble balustrade",
+      "canals",
+      "domed architecture",
+      "ivy arches",
+      "wall sconce",
+      "terrace",
+      "outdoors",
       "sunset",
       "golden hour",
-      "warm lighting",
-      "medium shot"
+      "warm and cool contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -67,6 +74,32 @@
       "medium shot"
     ],
     "timeOfDay": "黄昏",
-    "title": "珂莱塔 · 莫塔里庄园暮色露台晶簇对饮"
+    "title": "珂莱塔 · 莫塔里庄园暮色露台独酌",
+    "mossCharacterBox": [
+      0.08,
+      0.48,
+      0.97,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Marble terrace table holding a cut-crystal wine decanter, small dish of olives and cheese, corkscrew, and sealed envelope.",
+        "bbox": [
+          0.56,
+          0.12,
+          0.96,
+          0.54
+        ]
+      },
+      {
+        "caption": "Carved marble balustrade overlooking sunset-lit canals and distant domed roofs on the left.",
+        "bbox": [
+          0.14,
+          0.02,
+          0.62,
+          0.4
+        ]
+      }
+    ]
   }
 }

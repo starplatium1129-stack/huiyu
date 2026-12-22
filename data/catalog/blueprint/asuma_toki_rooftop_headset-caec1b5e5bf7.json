@@ -1,48 +1,63 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_rooftop_headset",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 871,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "坐天台按耳麦",
+    "action": "坐在天台护栏边轻按耳麦，侧颜望向黄昏天际",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "slightly low three-quarter backlit silhouette angle on rooftop railing, looking back, medium shot",
+    "camera": "low-angle wide shot from side profile, cinematic depth of field",
     "category": "特工日常",
     "characterId": "asuma_toki",
     "coverageTags": [
       "daily"
     ],
-    "description": "黄昏降临的千年高楼天台上，时独自坐在护栏边缘，纤细的手指轻按着耳麦，金发在晚霞中如黄金般闪耀。看见你走近，她眼底浮现出一抹极难察觉的温柔——「通讯频道已静默……现在是属于主人和时的私人时间。不用说话，这样吹吹风就很舒服了。」",
+    "description": "黄昏染金的天台混凝土边缘，她坐在护栏旁的矮阶上轻按耳麦，迎着微凉晚风侧颜望向渐沉的落日天际。",
     "id": "asuma_toki_rooftop_headset",
     "kreaStyleHint": "",
-    "lighting": "金色夕光",
+    "lighting": "golden-orange sunset backlight, deep violet-blue urban shadows, soft atmospheric haze",
     "location": "千年科学学园天台",
-    "mood": "孤独冷娇",
+    "mood": "calm, dutiful, poignant twilight breeze",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "casual_maid",
-    "promptProse": "Captured from a slightly low three-quarter angle against the glowing dusk sky, Toki sits on the Millennium rooftop railing touching her quiet headset and glancing back toward the approaching viewer with golden backlight outlining her hair.",
+    "promptProse": "She sits on a low concrete step beside the rooftop fence, pressing two fingertips against a compact wireless earpiece as she gazes off sideways into the glowing amber horizon. Tall diamond-pattern chain-link fencing, weathered steel support posts, and bolted rooftop vents frame the clean concrete perimeter. On the ledge beside her lie a rugged pocket transceiver, a half-full canned coffee, and a clipped task manifest fluttering gently. Sprawling city towers and pale skyways stretch across the left horizon while distant water tanks and solar arrays silhouette along the right roof edge. Warm sunset gold rims her hair against cool indigo shadows as wind stirs loose strands, captured from a low-angle candid wide shot.",
     "promptTokens": [
-      "rooftop",
-      "railing",
-      "sitting",
-      "sunset",
-      "touching headset",
-      "looking at viewer",
-      "backlighting",
-      "medium shot",
-      "from below",
-      "slightly low angle",
-      "three-quarter view",
-      "looking back",
-      "depth of field"
+      "photo background",
+      "academy rooftop",
+      "sunset twilight",
+      "sitting on concrete ledge",
+      "pressing earpiece",
+      "looking sideways",
+      "profile gaze",
+      "chain-link fence",
+      "weathered steel posts",
+      "rooftop vents",
+      "pocket transceiver",
+      "canned coffee",
+      "clipped manifest paper",
+      "fluttering paper",
+      "city skyline",
+      "distant towers",
+      "water tank silhouette",
+      "solar panels",
+      "evening breeze",
+      "golden sunset clouds",
+      "amber backlight",
+      "cool indigo shadows",
+      "atmospheric haze",
+      "low-angle shot",
+      "wide shot",
+      "candid framing",
+      "cinematic depth of field",
+      "quiet twilight mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "millennium",
@@ -58,6 +73,41 @@
     ],
     "timeOfDay": "黄昏",
     "title": "飞鸟马时 · 黄昏天台听耳麦",
-    "animaCaption": "Captured from a slightly low three-quarter backlit angle along the rooftop rail, she touches her headset and glances back as sunset rims her silhouette."
+    "animaCaption": "She sits on a low concrete curb beside the rooftop fence, pressing her fingers to a compact earpiece while looking sideways across the sunset sky. Tall chain-link fencing, weathered steel posts, and rooftop utility vents border the wide ledge. A pocket transceiver, a canned coffee, and a fluttering clipboard rest beside her on the concrete. Glowing city towers span the left distance while dark water tanks and solar panels outline the right background. Fiery dusk backlight edges cool blue shadows as evening wind ripples past, framed in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall chain-link rooftop fence glowing against amber sunset",
+        "bbox": [
+          0.04,
+          0.02,
+          0.62,
+          0.3
+        ]
+      },
+      {
+        "caption": "pocket transceiver and canned coffee on concrete ledge",
+        "bbox": [
+          0.68,
+          0.1,
+          0.88,
+          0.32
+        ]
+      },
+      {
+        "caption": "rooftop water tank and solar arrays silhouetted at dusk",
+        "bbox": [
+          0.18,
+          0.7,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

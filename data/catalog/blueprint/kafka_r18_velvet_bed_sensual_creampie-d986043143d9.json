@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "kafka_r18_velvet_bed_sensual_creampie",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1044,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kafka_r18_velvet_bed_sensual_creampie",
-    "title": "卡芙卡 · 丝绒床榻上的紫晶私语",
+    "title": "卡芙卡 · 丝绒床榻上的紫晶微光与静谧低语",
     "category": "成人",
     "characterId": "kafka",
-    "description": "昏暗浪漫的复古客房中，深紫色的天鹅绒帷幔半掩。卡芙卡侧倚在一张铺满黑色真丝床单的大床上，一双穿着半透明轻薄黑丝的修长双腿交叠着伸展在被褥间。床头旁靠着那把熟悉的小提琴琴盒，留声机流淌着轻柔的弦乐。她一手支颐，另一手朝你微微伸出，指间仿佛拉扯着无形的命运蛛丝。紫眸中倒映着烛火的摇曳光辉，温柔而令人沉醉。",
-    "location": "昏暗丝绒大床凌乱缎被间",
-    "action": "侧倚于黑色丝绒大床，黑丝长腿交叠，一手支颐，另一手轻伸邀约，紫晶眸深情凝望观众",
+    "description": "昏暗私密的丝绒卧室内，她斜倚在深色软靠与凌乱缎面被褥之间，单手托腮望向一侧床头暖灯，指尖轻搭在身旁茶盏边缘。",
+    "location": "昏暗丝绒大床与深色软毯之间",
+    "action": "斜倚在深色丝绒靠枕上，一手轻支脸颊，另一手放松搭在身侧软毯边缘，目光侧望床头台灯微光",
     "timeOfDay": "深夜",
-    "lighting": "床头复古烛台暖光与深紫环境色",
-    "camera": "cowboy shot, slightly high-angle three-quarter bedside view under candlelight",
-    "mood": "深沉浪漫的丝绒夜色与无法拒绝的诱惑",
+    "lighting": "低垂的床头暖金台灯勾勒出暗紫丝绒与软毯褶皱，背景窗帘缝隙漏入冷色夜辉",
+    "camera": "微俯斜侧广角取景，柔焦前景床沿与远处烛台",
+    "mood": "慵懒、神秘、私密而沉静",
     "sceneTags": [
       "bedroom",
       "velvet_bed",
@@ -27,23 +27,38 @@
       "high_angle",
       "three_quarter_view"
     ],
-    "promptProse": "Framed from an alluring slightly high three-quarter perspective beside the dark velvet bed, Kafka reclines on her side in a plunging black silk nightgown and sheer black stockings clinging to her crossed legs, propping her chin on one hand while reaching softly toward the viewer with a teasing smile under warm amber candlelight.",
+    "promptProse": "She lounges diagonally against dark velvet pillows on a wide low bed, propping her chin on one hand while letting her other hand rest on a soft blanket and turning her gaze sideways toward the warm bedside lamp. Across the foreground and midground lie a carved walnut nightstand holding a half-full amber teacup and an ornate brass candle holder with melted wax. Everyday details include an open hardcover book face down beside the tray, reading glasses, and a velvet pouch near the lamp. To the left rises the padded dark headboard with recessed wall moldings, to the right heavy drapes frame a narrow sliver of cool midnight sky, and the dim mirrored alcove recedes behind her. Warm golden lamplight contrasts with deep plum shadows as faint incense smoke drifts upward, in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "lying",
-      "on side",
-      "crossed legs",
-      "reaching towards viewer",
-      "looking at viewer",
-      "seductive smile",
-      "bed",
-      "velvet",
-      "violin case",
-      "candlelight",
-      "bedroom",
+      "reclining",
+      "propping chin",
+      "looking to the side",
+      "averted gaze",
+      "velvet pillows",
+      "soft blanket",
+      "low wide bed",
+      "walnut nightstand",
+      "amber teacup",
+      "brass candle holder",
+      "melted wax",
+      "hardcover book",
+      "reading glasses",
+      "bedside lamp",
+      "dark headboard",
+      "wall moldings",
+      "heavy curtains",
+      "midnight light",
+      "incense smoke",
+      "plum shadows",
+      "warm golden light",
+      "dramatic lighting contrast",
+      "deep violet palette",
       "night",
-      "cowboy shot",
-      "slightly high angle",
-      "three-quarter view"
+      "intimate atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cinematic"
     ],
     "negativeTokens": [
       "from behind",
@@ -51,7 +66,7 @@
       "nude",
       "topless"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -73,7 +88,42 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Viewed from a sensuous slightly high three-quarter bedside angle in warm candlelight, Kafka lounges sideways on the dark velvet bed in a plunging black silk nightgown and sheer black stockings over crossed thighs, propping her chin on one hand while reaching invitingly toward the viewer. Amber glow traces her bare shoulders, cleavage, and the violin case beside the headboard.",
-    "compositionIntent": "single"
+    "animaCaption": "She reclines against dark velvet pillows, resting her chin on one hand while gazing sideways toward a warm bedside lamp. A walnut nightstand holds an amber teacup and a brass candle holder beside her. Clutter includes an open hardcover book, reading glasses, and a small dark pouch near the lamp base. The tufted headboard anchors the left side, thick curtains frame night light on the right, and a shadowed alcove recedes behind her. Golden lamp glow cuts through violet shadows as thin incense smoke rises lazily, in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.25,
+      0.87,
+      0.74
+    ],
+    "mossObjects": [
+      {
+        "caption": "a walnut nightstand with a warm bedside lamp and brass candle holder",
+        "bbox": [
+          0.22,
+          0.04,
+          0.82,
+          0.24
+        ]
+      },
+      {
+        "caption": "an open hardcover book and dark teacup resting near the bed edge",
+        "bbox": [
+          0.68,
+          0.68,
+          0.94,
+          0.94
+        ]
+      },
+      {
+        "caption": "heavy floor-to-ceiling drapes showing a thin strip of cool night sky",
+        "bbox": [
+          0.04,
+          0.76,
+          0.7,
+          0.98
+        ]
+      }
+    ]
   }
 }

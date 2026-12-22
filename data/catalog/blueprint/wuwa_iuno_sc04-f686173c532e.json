@@ -1,54 +1,65 @@
 {
   "kind": "blueprint",
   "id": "wuwa_iuno_sc04",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3704,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
-    "action": "踏水立于水镜祭坛中央手提银月灯笼，浅笑凝望",
+    "action": "轻蹲在满月浅水镜祭坛边缘将银丝花灯贴近水面",
     "adult": false,
-    "animaCaption": "Standing across a shallow mirror-like sanctuary pool reflecting the full moon and stars, she holds a silver crescent lantern as gentle ripples spread around her feet.",
-    "camera": "全身镜头，水面倒影对称构图",
+    "animaCaption": "She crouches on the rim of a shallow reflective stone basin, looking down while gently lowering a silver filigree lantern onto the moonlit water. Pale lotus petals float nearby beside a carved alabaster dish on the damp edge. Creeping moss, scattered incense ash near a bronze burner, and glistening water droplets ground the sacred terrace. Fluted stone columns fade into mist to the left, while the mirror pool opens beneath the full moon on the right. Cool moonlight contrasts with warm lantern glow across expanding ripples in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "camera": "略高角度三分之二侧面抓拍宽幅构图，柔和景深衬托月光水镜",
     "category": "索拉里斯日常",
     "characterId": "iuno_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "倒映着满月与星河的浅水镜祭坛中央，尤诺身着白蓝金丝祭典长裙，手提银色新月灯笼缓步踏水，水波荡起银色光圈。",
+    "description": "满月清辉倾泻于七丘浅水镜祭坛，少女轻蹲在石池边缘，将镂空银丝花灯轻轻贴近镜面般的水波。",
     "id": "wuwa_iuno_sc04",
-    "lighting": "水面倒映的银月星辉与提灯冰蓝微光",
+    "lighting": "清冷银白月光与花灯暖金微光交相辉映，在水面激起细腻光晕",
     "location": "七丘月神浅水镜祭坛",
     "mature": false,
-    "mood": "空灵圣洁",
+    "mood": "空灵静谧、虔诚悠远、月色如霜",
     "negativeTokens": [
       "daylight"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "moonlit_festival_hakama",
-    "promptProse": "Stepping across the shallow reflective basin of the Lunar Altar under a full moon, Iuno carries a silver filigree lantern in her ceremonial white-and-cobalt festival attire.",
+    "promptProse": "She crouches low on the smooth rim of a shallow reflective basin, looking down gently as both hands guide a silver filigree lantern onto the glassy moonlit water. Floating beside the glowing orb are two pale lotus petals and a carved alabaster offering dish resting on the wet stone edge. Damp moss creeping between carved floor tiles, scattered incense ash beside a bronze burner, and droplets ringing the stone curb give the sanctuary quiet history. Weathered fluted stone columns recede into misty shadow to the left, while the wide mirror pool stretches toward the luminous full moon on the right. Cool silver moonlight clashes softly against warm golden candlelight as concentric ripples expand outward in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "twin tails",
-      "long hair",
-      "crescent hair ornament",
-      "white top",
-      "wide sleeves",
-      "blue skirt",
-      "long skirt",
-      "silver belt",
-      "standing on shallow water",
-      "holding silver lantern",
-      "gentle smile",
-      "looking at viewer",
-      "water reflection",
+      "1girl",
+      "solo",
+      "crouching",
+      "kneeling low",
+      "looking down",
+      "silver filigree lantern",
+      "candlelight",
+      "reflective basin",
+      "shallow pool",
       "full moon",
-      "starry night",
-      "moonlight",
-      "full body"
+      "lotus petals",
+      "alabaster dish",
+      "bronze incense burner",
+      "incense ash",
+      "damp moss",
+      "water ripples",
+      "fluted columns",
+      "stone altar",
+      "night mist",
+      "moonlight reflection",
+      "cool silver light",
+      "warm golden glow",
+      "water droplets",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid",
+      "wide shot",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing on water",
@@ -63,6 +74,41 @@
       "full body"
     ],
     "timeOfDay": "夜晚",
-    "title": "尤诺 · 月神水镜祭坛提灯祈福"
+    "title": "尤诺 · 月神水镜祭坛轻放银月风灯",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing silver filigree lantern floating on water ripples",
+        "bbox": [
+          0.58,
+          0.56,
+          0.86,
+          0.78
+        ]
+      },
+      {
+        "caption": "weathered fluted stone columns receding into night mist",
+        "bbox": [
+          0.05,
+          0.03,
+          0.78,
+          0.25
+        ]
+      },
+      {
+        "caption": "full moon reflecting across the calm stone mirror pool",
+        "bbox": [
+          0.06,
+          0.7,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

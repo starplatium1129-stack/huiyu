@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "prinz_eugen_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3446,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:31:32.803642+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "prinz_eugen_lingerie_whisper",
     "characterId": "prinz_eugen",
-    "title": "欧根亲王 · 红酒微温的醇美戏弄",
+    "title": "欧根亲王 · 红酒微温的丝绒独憩",
     "category": "私密内衣",
-    "action": "慵懒地斜卧在红色天鹅绒躺椅上，手指轻绕着银发发梢，朱唇微启露出下唇下的迷人泪痣，充满挑逗地向指挥官眨了眨眼。",
-    "location": "复古铁血军官豪华起居室，高脚水晶酒瓶中盛着半瓶陈年杜松子酒",
+    "action": "慵懒斜卧在红色天鹅绒躺椅上，手指轻绕发梢，侧目安静望向水晶瓶中晃动的琥珀酒液",
+    "location": "陈列高脚水晶酒瓶的复古豪华起居室",
     "timeOfDay": "午夜私密庆功宴后",
-    "lighting": "室内落地灯的暖黄光芒与酒瓶折射出的琥珀红光相衬，环境色调暧昧迷离",
-    "camera": "low angle, wide shot",
-    "mood": "从容老练的坏心眼调戏，成熟重巡洋舰的绝对性感与掌控力",
+    "lighting": "复古壁灯投下浓醇暖金光辉，在红色天鹅绒与水晶折射面间跳跃柔光",
+    "camera": "略高斜侧广角构图，透过前景水晶高脚杯与酒瓶折射虚化取景",
+    "mood": "醇美、慵懒、戏谑、私密奢华",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",
-    "description": "复古铁血军官豪华起居室，高脚水晶酒瓶中盛着半瓶陈年杜松子酒。慵懒地斜卧在红色天鹅绒躺椅上，手指轻绕着银发发梢，朱唇微启露出下唇下的迷人泪痣，充满挑逗地向指挥官眨了眨眼。 她微微抬眸轻语——“呵呵……怎么站在门口不进来，我的指挥官？脸红成这样……该不会是在期待什么更进一步的事情吧？”",
+    "description": "午夜豪华起居室的暗红天鹅绒躺椅上，她慵懒斜卧轻绕发梢，视线带着三分笑意望向茶几上泛着暖光的水晶酒瓶。",
     "outfitId": "iron_cross_plunge_chemise",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,24 +37,38 @@
       "low_angle"
     ],
     "promptTokens": [
-      "reclining",
-      "red chaise lounge",
-      "twirling hair",
-      "wink",
-      "parted lips",
-      "teasing smile",
-      "looking at viewer",
+      "reclining sideways",
+      "velvet chaise lounge",
+      "looking sideways",
+      "off-camera gaze",
+      "tufted crimson",
       "crystal decanter",
-      "luxury suite",
-      "floor lamp",
-      "warm amber light",
-      "night",
-      "low angle",
-      "wide shot"
+      "faceted bottle",
+      "crystal glass",
+      "marble side table",
+      "brass dish",
+      "folded soft blanket",
+      "matchbook",
+      "damp coaster",
+      "dark wainscoting",
+      "brass sconce",
+      "pleated drapes",
+      "fireplace mantel",
+      "amber light",
+      "charcoal shadows",
+      "rich reflections",
+      "vintage lounge",
+      "luxury interior",
+      "midnight mood",
+      "depth of field",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Reclining lazily along a scarlet velvet chaise lounge inside a vintage officer suite at midnight, Prinz Eugen wears an ink-black deep-plunge strappy lace chemise with sheer mesh waist cutouts and a silver iron cross pendant. Twirling a strand of grey hair with one finger and winking teasingly with amber eyes, she glows in warm floor-lamp light beside a crystal decanter.",
-    "animaCaption": "Reclining lazily across a scarlet velvet chaise lounge in a plunging ink-black strappy lace chemise with a tiny silver cross pendant, she twirls a lock of hair and winks provocatively at the viewer. Warm floor-lamp glow refracts through a crystal gin decanter beside her.",
+    "promptProse": "She reclines languidly sideways across a tufted crimson velvet chaise lounge, curling a stray lock of hair softly around one fingertip while looking sideways toward an amber glow passing through a crystal decanter. On the foreground marble side table sit the heavy faceted bottle half-full of clear liquor, a crystal glass glistening with warm reflections, and a small brass dish holding olives. Refined late-night clutter adds warmth with a folded soft blanket near her feet, a discarded matchbook beside a glass ashtray, and a coaster damp with chilled rings. To the left loom dark wainscoting walls lit by a shaded brass sconce, while heavy pleated drapes and a shadowed fireplace mantel anchor the rich right background. Deep amber wall light sculpts lush crimson folds against velvety charcoal shadows as faint dust glints overhead from a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She reclines sideways across a tufted crimson velvet chaise, curling a strand of hair while looking sideways at a crystal decanter. The half-full faceted bottle, a crystal glass, and a brass dish rest on the marble side table. A folded soft blanket near her feet, a matchbook, and a damp coaster add intimate late-night clutter. Dark wainscoting with a brass sconce lines the left while heavy drapes and a fireplace mantel stand in the right background. Rich amber light sculpts crimson folds against charcoal shadows in a slightly elevated three-quarter wide shot.",
     "nsfwTokens": [
       "black lace chemise",
       "plunging neckline",
@@ -66,6 +80,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears an ink-black deep-plunge strappy lace chemise with sheer mesh waist cutouts, high-leg styling, and a tiny silver iron cross pendant.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.85,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "crystal decanter and glass on marble side table",
+        "bbox": [
+          0.54,
+          0.72,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "shaded brass sconce against dark wainscoting",
+        "bbox": [
+          0.06,
+          0.04,
+          0.48,
+          0.24
+        ]
+      },
+      {
+        "caption": "fireplace mantel and heavy pleated drapes",
+        "bbox": [
+          0.12,
+          0.76,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

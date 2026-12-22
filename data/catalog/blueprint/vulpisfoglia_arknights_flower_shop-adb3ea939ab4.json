@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "vulpisfoglia_arknights_flower_shop",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2860,
   "createdAt": "2026-11-04T04:09:13.633613700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "vulpisfoglia_arknights_flower_shop",
     "characterId": "vulpisfoglia_arknights",
     "outfitId": "flower_olive",
     "title": "忍冬 · 花店里的选择",
     "category": "泰拉日常",
-    "description": "她先问花店是否有铃兰，又挑了几支颜色更淡的花搭配。包装纸不必太华丽，她说，收花的人会更喜欢简单些。",
-    "location": "街角花店",
-    "action": "挑选一束适合送人的花",
+    "description": "白日柔和的阳光洒满街角花店，她俯身靠在木质花架旁，指尖轻拨一束白绿花枝，认真挑选着适合送人的那一束。",
+    "location": "阳光通透的街角花店花桶区",
+    "action": "微弯着腰轻靠原木展示架，指尖轻托一束包装好的白桔梗与尤加利叶，低头端详花瓣与枝叶层次",
     "timeOfDay": "白日",
-    "lighting": "花店橱窗自然光",
-    "camera": "中景，鲜花构成前景",
-    "mood": "温和",
+    "lighting": "白日温暖自然光从落地玻璃窗斜洒而入，在金属花桶与牛皮纸间形成柔和明暗过渡",
+    "camera": "略微抬高的斜侧广角，透过前景浅色花枝自然构图，层次分明",
+    "mood": "温婉、清新、带着草木香气的午后日常",
     "sceneTags": [
       "standing",
       "holding bouquet",
@@ -26,28 +26,80 @@
       "day",
       "medium shot"
     ],
-    "promptProse": "Strolling through a sun-drenched Italian-style florist shop along a Siracusan canal, Vulpisfoglia selects a dramatic bouquet of dark crimson dahlias and eucalyptus. Buckets of vibrant blooms line the cobblestone entry, while bright morning sunbeams reflect off the canal ripples outside, casting dancing light patterns across her sharp, tailored silhouette.",
-    "animaCaption": "Inside a bright canal-side florist shop lined with bloom buckets, she holds a striking bouquet of dark crimson dahlias and eucalyptus to inspect its balance. Morning sunbeams bounce off the canal ripples into dancing reflections.",
+    "promptProse": "She leans gently beside a rustic timber flower rack, tilting her head down to examine a small bouquet of white lisianthus and eucalyptus leaves held lightly between both hands. Nearby rest galvanized metal buckets brimming with pale roses, a roll of kraft wrapping paper on a spindle, and a twine spool tied with brass scissors. Shop clutter includes clipped green stems scattered beside a woven dustpan, faint water droplets on the stone tiles, and handwritten price cards tucked into wooden pegs. To the left, sunlit glass storefront panes reveal leafy street trees outside; to the right, a wooden counter holds ceramic vases and potted succulents; behind, warm hanging shelves hold dried herb bundles. Bright window daylight contrasts with cool shaded corners as faint dust motes drift across the petals, in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She leans beside a wooden flower rack, looking down attentively at a freshly gathered bouquet of white lisianthus and eucalyptus. Galvanized buckets of pale roses, rolled kraft paper, and brass scissors with twine fill the midground. Scattered stem clippings, faint water droplets on tile, and handwritten price cards add lived-in detail. Sunlit glass panes frame street trees left, a counter with vases sits right, and dried herbs hang along the back wall. Bright daylight warms the petals while dust motes float in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "sun-drenched flower shop",
-      "holding bouquet",
-      "dahlias",
-      "eucalyptus greenery",
-      "cobblestone entry",
-      "canal water reflections",
-      "morning sunbeams",
-      "dancing light patterns",
-      "tailored silhouette",
-      "medium shot"
+      "leaning on flower rack",
+      "looking down at flowers",
+      "holding small bouquet",
+      "white lisianthus",
+      "eucalyptus leaves",
+      "rustic timber rack",
+      "galvanized metal buckets",
+      "pale roses",
+      "kraft wrapping paper",
+      "twine spool",
+      "brass scissors",
+      "clipped green stems",
+      "water droplets on tile",
+      "handwritten price cards",
+      "glass storefront window",
+      "street trees outside",
+      "wooden shop counter",
+      "ceramic vases",
+      "potted succulents",
+      "dried herb bundles",
+      "sunlit flower shop",
+      "dust motes in air",
+      "warm natural daylight",
+      "shaded shop corner",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "galvanized bucket of pale roses",
+        "bbox": [
+          0.54,
+          0.12,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "roll of kraft wrapping paper",
+        "bbox": [
+          0.48,
+          0.68,
+          0.78,
+          0.88
+        ]
+      },
+      {
+        "caption": "ceramic vases on wooden counter",
+        "bbox": [
+          0.34,
+          0.72,
+          0.56,
+          0.92
+        ]
+      }
+    ]
   }
 }

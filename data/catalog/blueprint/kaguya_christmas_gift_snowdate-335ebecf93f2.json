@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kaguya_christmas_gift_snowdate",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1397,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
-    "action": "围白围巾递出礼物盒，雪光里红瞳亮晶晶，傲娇嘴硬",
+    "action": "坐在雪夜街头长椅上低头轻抚丝带包装的圣诞礼盒",
     "adult": false,
     "animaStyleHint": "anime_slice_of_life",
-    "camera": "close-up, eye level",
+    "camera": "微俯斜侧宽景抓拍，前景雪花与背景光斑自然散景虚化",
     "category": "街头约会",
     "characterId": "shinomiya_kaguya",
     "coverageTags": [
@@ -17,32 +17,49 @@
       "date",
       "girlfriend"
     ],
-    "description": "初雪落下的时候，辉夜裹着白色围巾站在灯饰下，把一份包装得一丝不苟的礼物盒递到你面前，红瞳在雪光里亮晶晶的，嘴角却努力保持大小姐的矜持——「给、给你的。别、别误会，只是碰巧多买了一份而已！……快说声谢谢啊。」雪花落在她的红色发带与睫毛上，像不肯融化的心动。",
+    "description": "银座圣诞灯饰与飘雪交织的夜晚，少女坐在微湿的木质长椅上微微侧首，低头轻抚膝前丝带系紧的礼盒，眼中映出金蓝交错的霓虹雪光。",
     "id": "kaguya_christmas_gift_snowdate",
     "kreaStyleHint": "anime_slice_of_life",
-    "lighting": "暖金灯饰与冷蓝雪夜光交织",
-    "location": "银座圣诞灯饰街头",
-    "mood": "傲娇告白、雪夜心动",
+    "lighting": "金色圣诞树串灯暖光与深蓝雪夜环境光形成强烈冷暖对比",
+    "location": "银座圣诞灯饰街头木质长椅旁",
+    "mood": "浪漫、微羞、冬夜期盼",
     "negativeTokens": [],
     "outfitId": "winter_shuchiin_uniform",
-    "promptProse": "Kaguya offers the gift toward the viewer with both hands, her reserved expression softened above the white scarf. Gold decorations and blue snowlight meet on the falling flakes.",
+    "promptProse": "Sitting poised on a frosted wooden park bench beside the boulevard, she cradles a crimson-ribboned gift box on her lap while looking down carefully at the neatly tied bow. A small paper shopping bag with gilded cord handles sits beside her, and melting snowflakes bead across the lacquered box lid in the foreground. Slushy tire tracks along the granite curb, salt crystals dusting the bench slats, and a discarded pine sprig near her feet ground the festive street scene. Illuminated boutique windows and golden garlanded streetlamps glow warmly to the left, while a towering blue-lit evergreen tree and blurred evening pedestrians stretch down the avenue on the right. Amber shopfront radiance collides with crisp cobalt snowlight, fresh flakes drift lazily through the air, photographed from a slightly elevated three-quarter candid wide angle with rich bokeh depth of field.",
     "promptTokens": [
-      "close-up",
-      "eye level",
-      "three-quarter view",
-      "standing",
-      "holding gift box",
-      "both hands",
-      "offering gift",
-      "looking at viewer",
-      "blush",
-      "snowfall",
+      "1girl",
+      "solo",
+      "sitting",
+      "looking down",
+      "gentle smile",
+      "wooden bench",
+      "gift box",
+      "ribbon bow",
+      "shopping bag",
+      "ginza",
       "christmas lights",
-      "warm lighting",
-      "winter street",
-      "night"
+      "falling snow",
+      "snowflake bokeh",
+      "pine sprig",
+      "granite curb",
+      "wet pavement",
+      "boutique window",
+      "streetlamps",
+      "garland",
+      "christmas tree",
+      "blurred pedestrians",
+      "night",
+      "winter",
+      "gold and blue lighting",
+      "warm and cool contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "christmas",
@@ -56,7 +73,42 @@
       "date"
     ],
     "timeOfDay": "圣诞夜",
-    "title": "四宫辉夜 · 圣诞雪夜的礼物",
-    "animaCaption": "Beneath falling snow on a festive Ginza street, she offers a neatly wrapped gift box with both hands above her white scarf, blushing with guarded pride. Golden Christmas lights blend with cool night snowlight."
+    "title": "四宫辉夜 · 银座圣诞雪夜的礼盒",
+    "animaCaption": "Seated neatly on a snow-dusted wooden bench, she rests a ribbon-wrapped gift box on her lap and looks down at the delicate bow. A glossy shopping bag with gold cords sits beside her as snowflakes melt along the box lid. Granite curb slush, bench salt specks, and a stray pine sprig near her feet add winter realism. Warmly lit boutique windows shine to the left, while a blue-illuminated evergreen and blurred pedestrians extend on the right. Golden lamp light contrasts with cobalt snowlight amid drifting flakes, captured in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.15,
+      0.34,
+      0.85,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "ribbon-wrapped gift box glistening with melting snowflakes on the bench",
+        "bbox": [
+          0.48,
+          0.56,
+          0.72,
+          0.76
+        ]
+      },
+      {
+        "caption": "frosted boutique shopfront window strung with warm golden holiday garlands",
+        "bbox": [
+          0.06,
+          0.02,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "tall glowing evergreen tree framed against deep blue snowy night sky",
+        "bbox": [
+          0.08,
+          0.72,
+          0.66,
+          0.96
+        ]
+      }
+    ]
   }
 }

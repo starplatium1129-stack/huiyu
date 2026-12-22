@@ -1,41 +1,95 @@
 {
   "kind": "blueprint",
   "id": "nakano_ichika_actress_audition_spotlight",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1950,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "nakano_ichika_actress_audition_spotlight",
-    "title": "中野一花 · 演艺摄影棚的聚光灯回眸",
+    "title": "中野一花 · 演艺摄影棚的聚光灯排练",
     "outfitId": "actress_trench_coat",
     "category": "演艺高光",
-    "description": "摄影棚中央暖色聚光灯亮起，一花优雅侧身回眸。单手轻抚右耳的单侧耳坠，自信大方的笑容中透着职业女演员的耀眼光彩。",
-    "recommendedSize": "832x1216",
+    "description": "夜间静谧的演艺摄影棚舞台上，她坐在高脚导演椅上轻触单侧耳坠，侧目低头翻看手中的排练台本微笑。",
+    "recommendedSize": "1536x960",
     "location": "film studio stage",
-    "action": "单手轻抚右耳的单侧耳坠，自信大方的笑容中透着职业女演员的耀眼光彩",
+    "action": "坐在摄影棚高脚导演椅上轻触单侧耳坠，侧目翻看台本微笑",
     "timeOfDay": "night",
-    "lighting": "dramatic overhead spotlight",
-    "camera": "cowboy_shot",
-    "mood": "自信从容",
-    "promptProse": "On a professional movie studio set, Nakano Ichika turns back under dramatic overhead spotlights. Wearing a sleek tan trench coat and black turtleneck, she lightly touches her dangling earring with a poised, confident expression.",
+    "lighting": "顶部聚光灯打下戏剧化暖白光束，与摄影棚外围深蓝黑暗及器材剪影形成鲜明反差",
+    "camera": "low-angle diagonal wide shot, cinematic spotlight haze, depth of field",
+    "mood": "成熟、自信、带着追梦演员独有的迷人光芒与沉静专注",
+    "promptProse": "She sits poised atop a tall wooden director's chair beneath a bright overhead stage spotlight, touching one earring thoughtfully while gazing sideways down at an open rehearsed script resting across her lap. A small steel stool next to the chair holds a coiled highlighter marker, a half-empty water bottle, and a pair of taped marking flags. Taped X-marks scuff the matte black stage floor beside heavy snaking power cables and a spare folding clip light tucked in shadow. Rolling reflector screens and stacked flight cases crowd the left wing, tall metal light trusses rise along the right, and velvet studio curtains disappear into dusty haze across the back wall. Dramatic warm spotlight beams cut starkly through dark slate-blue studio shadows as chalky haze swirls in a low-angle diagonal wide shot.",
     "promptTokens": [
-      "photo studio",
-      "stage lights",
-      "spotlight",
-      "turning around",
-      "looking at viewer",
+      "sitting on director chair",
       "touching earring",
-      "confident smile",
-      "blush",
-      "warm lighting",
-      "cowboy shot"
+      "looking down sideways",
+      "holding open script",
+      "off-camera gaze",
+      "film studio stage",
+      "overhead spotlight",
+      "volumetric light beam",
+      "wooden director chair",
+      "steel utility stool",
+      "highlighter marker",
+      "clear water bottle",
+      "taped floor marks",
+      "snaking power cables",
+      "matte black floor",
+      "reflector screens",
+      "stacked flight cases",
+      "metal light trusses",
+      "velvet studio curtains",
+      "swirling studio haze",
+      "warm spotlight contrast",
+      "dark slate-blue shadows",
+      "professional film set",
+      "dramatic mood",
+      "low-angle view",
+      "diagonal wide shot",
+      "shallow depth of field",
+      "cinematic framing",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Turning under the warm studio spotlights, she touches her earring with a confident radiant smile.",
+    "animaCaption": "She sits comfortably on a tall wooden director's chair under a bright stage spotlight, touching one earring softly while looking down sideways at an open script. A nearby steel stool holds a highlighter pen, a clear water bottle, and neatly coiled cables. Scuffed tape marks, snaking power cords, and a clipped spare lamp ground the matte black stage floor. Reflector boards and flight cases line the left wing, metal lighting trusses climb the right, and heavy dark curtains fade into dusty haze behind her. Warm spotlight beams slice through deep slate-blue shadows as fine haze drifts in a low-angle diagonal wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "characterId": "nakano_ichika"
+    "characterId": "nakano_ichika",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "steel utility stool holding water bottle and highlighter",
+        "bbox": [
+          0.58,
+          0.7,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "stacked flight cases and rolling reflector along the left wing",
+        "bbox": [
+          0.22,
+          0.02,
+          0.86,
+          0.26
+        ]
+      },
+      {
+        "caption": "metal lighting truss rising inside the dark studio background",
+        "bbox": [
+          0.04,
+          0.72,
+          0.42,
+          0.96
+        ]
+      }
+    ]
   }
 }

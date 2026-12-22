@@ -1,43 +1,57 @@
 {
   "kind": "blueprint",
   "id": "mako_creek_bamboo_forest_stream_splash",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1133,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "弯腰涉水双手泼洒晶莹溪水，比基尼勾勒曼妙身材，水珠飞溅，神采奕奕",
-    "camera": "cowboy shot, dynamic water splashing foreground, action depth",
+    "action": "蹲坐在清澈山涧卵石滩边，双手捧起晶莹凉爽的溪水，低头欣赏指间流泻的水珠。",
+    "camera": "low-angle wide shot skimming just above the shallow creek water surface, sparkling foreground bokeh",
     "category": "清凉夏日",
     "characterId": "hitachi_mako",
     "coverageTags": [
       "summer"
     ],
-    "description": "穗织镇后山竹林环抱的山涧溪流边，清泉击石，水花飞溅。茉子身着一袭墨绿相间的运动分体泳装，修长健美的大腿毫无防备地浸在清凉的泉水中。她弯下腰双手捧起冰凉甘甜的溪水向镜头泼洒，水珠在灿烂阳光下化作剔透的水帘，丰满诱人的胸线在微湿的布料下若隐若现。",
+    "description": "正午的翠竹幽谷凉意袭人，阳光穿透竹叶缝隙洒在清澈见底的山涧溪流上。她蹲坐在圆润的卵石滩边缘，双手捧起晶莹微凉的溪水，低头露出清爽浅笑。",
     "id": "mako_creek_bamboo_forest_stream_splash",
-    "lighting": "茂密竹林间透射下的直射烈日与水面跳跃的焦散光斑",
-    "location": "竹林深处山涧清澈溪流卵石滩",
-    "mood": "元气清凉",
+    "lighting": "bright speckled midday sunlight filtering through dense tall bamboo canopy onto glistening clear stream ripples",
+    "location": "clear mountain creek pebble bank deep inside a bamboo forest",
+    "mood": "refreshing, playful, crisp summer noon",
     "negativeTokens": [],
     "outfitId": "summer_bikini",
-    "promptProse": "Mako bends into the shallow stream and throws a handful of water toward the viewer with both hands. Sunbeams between the bamboo turn the foreground spray bright above the clear current.",
+    "promptProse": "She crouches lightly on a smooth flat river stone beside a clear mountain brook, cupping sparkling cool water between both palms while looking down with a gentle smile as droplets fall. Nearby on sunlit pebbles rest a woven bamboo basket, a corked water canteen, and a floating green bamboo leaf in the shallows. Natural creekside details texture the foreground, including wet dark stones, submerged moss tufts swaying in the current, and stray fallen twigs wedged against a boulder. To the left dense emerald bamboo stalks rise into misty green light, to the right rushing translucent water swirls over rounded rocks, and a timber footbridge recedes into the shaded ravine background. Dappled gold sunbeams sparkle across silver ripples against cool jade canopy shadows in a low-angle candid wide shot.",
     "promptTokens": [
-      "bending forward",
-      "splashing",
-      "both hands",
-      "stream",
-      "shallow water",
-      "bamboo forest",
-      "water spray",
-      "wet skin",
-      "bright smile",
-      "looking at viewer",
-      "sunlight",
+      "crouching on rock",
+      "cupping water",
+      "water droplets",
+      "looking down smiling",
+      "off-camera gaze",
+      "clear mountain creek",
+      "smooth river stones",
+      "pebble bank",
+      "woven bamboo basket",
+      "corked water canteen",
+      "floating bamboo leaf",
+      "submerged moss",
+      "bamboo twigs",
+      "dense bamboo forest",
+      "emerald bamboo stalks",
+      "wooden footbridge",
+      "flowing stream ripples",
+      "water reflections",
       "dappled sunlight",
-      "noon",
-      "cowboy shot"
+      "midday canopy rays",
+      "cool jade shadows",
+      "sparkling highlights",
+      "splash motion",
+      "low-angle view",
+      "wide shot",
+      "candid composition",
+      "shallow depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "stream",
       "creek",
@@ -49,7 +63,42 @@
       "large_breasts"
     ],
     "timeOfDay": "正午",
-    "title": "常陆茉子 · 幽谷清溪的碧波逐浪",
-    "animaCaption": "Bending low into the clear mountain stream, Mako scoops up cool water with both hands and sends a sparkling arc of spray toward the viewer with a bright laugh. Dappled noon sunlight slices through the dense bamboo onto her wet skin."
+    "title": "常陆茉子 · 幽谷清溪的碧波戏水",
+    "animaCaption": "She crouches on a smooth flat stone beside a clear mountain creek, cupping cool sparkling water in both hands while looking down with a bright smile as droplets fall. A woven bamboo basket and a corked water canteen rest on the sunlit pebbles nearby. Wet dark river rocks, swaying submerged moss, and stray bamboo twigs detail the shoreline. Dense emerald bamboo stalks rise on the left, shallow rushing ripples sweep across the right, and a small wooden footbridge vanishes into the deep shaded forest behind. Speckled midday sunlight sparkles across cool jade water in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven bamboo basket and water canteen on sunlit pebble bank",
+        "bbox": [
+          0.6,
+          0.64,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "tall dense emerald bamboo stalks rising into bright canopy",
+        "bbox": [
+          0.02,
+          0.02,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "clear rushing mountain stream rippling over smooth river stones",
+        "bbox": [
+          0.58,
+          0.04,
+          0.96,
+          0.42
+        ]
+      }
+    ]
   }
 }

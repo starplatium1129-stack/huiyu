@@ -1,45 +1,60 @@
 {
   "kind": "blueprint",
   "id": "akizuki_kanna_sfw_b7_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1157,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "微笑着擦拭吧台，打开的木门让清晨阳光照进咖啡馆",
+    "action": "斜倚吧台边缘，低头用亚麻布擦拭台面水痕",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot",
+    "camera": "略高侧向宽幅构图，自然景深虚化前景桌角",
     "category": "日常生活",
     "characterId": "akizuki_kanna",
     "coverageTags": [
       "daily"
     ],
-    "description": "清晨的咖啡馆，木门保持打开，第一缕阳光落到吧台边缘。栞那正用布巾擦拭台面，带着安静的微笑；桌椅已经归位，换好清水的花瓶在后方，百年死神认真经营今天。",
+    "description": "清晨的咖啡馆尚未营业，她倚靠在原木吧台边缘，低头用折叠亚麻布轻轻擦拭温润的木台面。",
     "id": "akizuki_kanna_sfw_b7_06",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "morning_light",
-    "location": "清晨咖啡馆木门与吧台",
-    "mood": "自然日常",
+    "lighting": "低角度金色晨光穿过敞开的木门，照亮飘浮的细微尘埃与咖啡器具",
+    "location": "清晨阳光洒入的木质咖啡馆吧台",
+    "mood": "宁静、清新且富有生活气息",
     "negativeTokens": [],
     "outfitId": "sfw_cafe",
-    "promptProse": "She wipes the cafe counter with the door open to the morning sun. Arranged chairs and a fresh vase stand behind her.",
+    "promptProse": "She leans slightly against the smooth oak edge of the cafe counter, looking down as her hand guides a folded linen cloth across the morning sheen. A matte ceramic pour-over kettle sits beside a glass carafe and a neatly stacked pair of white porcelain cups near the espresso machine. Realistic shop clutter includes a chalkboard menu leaning against the base, a wooden napkin holder, and a stray brass spoon on a cork mat. To the left, a propped-open timber door lets warm sunrise spill over tiled floors; to the right, wall shelves display amber glass jars and hanging copper mugs. Golden morning rays cut through cool interior shadow as steam curls softly from the kettle, framed in a slightly elevated angled wide shot with shallow depth of field.",
     "promptTokens": [
-      "cafe",
-      "standing",
-      "cleaning",
-      "counter",
-      "cleaning cloth",
-      "open door",
-      "chair",
-      "vase",
-      "smile",
-      "morning",
-      "sunlight",
-      "medium shot",
-      "three-quarter view"
+      "leaning against counter",
+      "looking down",
+      "off-camera gaze",
+      "oak cafe counter",
+      "folded linen cloth",
+      "ceramic kettle",
+      "glass carafe",
+      "porcelain cups",
+      "espresso machine",
+      "chalkboard menu",
+      "napkin holder",
+      "brass spoon",
+      "cork mat",
+      "open wooden door",
+      "tiled floor",
+      "amber glass jars",
+      "copper mugs",
+      "wall shelves",
+      "golden morning light",
+      "sunbeams",
+      "floating dust motes",
+      "gentle steam",
+      "warm and cool contrast",
+      "slightly elevated angle",
+      "angled framing",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "cafe",
@@ -55,6 +70,41 @@
     ],
     "timeOfDay": "清晨",
     "title": "明月栞那 · 晨间开店前的呼吸",
-    "animaCaption": "Morning sunlight spills through the propped-open cafe door across the wooden counter as she wipes the surface with a folded cloth. Calm and smiling, she readies the tidy room and fresh flower vase for opening."
+    "animaCaption": "She leans against the oak cafe counter, looking down while wiping the wooden surface with a folded linen cloth. A ceramic pour-over kettle rests beside a glass carafe and stacked porcelain cups. A chalkboard menu, wooden napkin holder, and brass spoon clutter the counter corner. An open timber door lets golden light stream in on the left, while shelves hold amber jars on the right. Warm morning rays contrast with cool shadow as gentle steam rises, captured in an elevated angled wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.85,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic pour-over kettle and stacked porcelain cups",
+        "bbox": [
+          0.46,
+          0.64,
+          0.72,
+          0.9
+        ]
+      },
+      {
+        "caption": "open wooden cafe door letting golden sunrise inside",
+        "bbox": [
+          0.14,
+          0.04,
+          0.82,
+          0.28
+        ]
+      },
+      {
+        "caption": "chalkboard menu leaning beside counter base",
+        "bbox": [
+          0.64,
+          0.22,
+          0.92,
+          0.38
+        ]
+      }
+    ]
   }
 }

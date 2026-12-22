@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_golden_darkness_boyfriend_shirt_kitchen_morning",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19028,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "pc_golden_darkness_boyfriend_shirt_kitchen_morning",
     "characterId": "golden_darkness",
     "outfitId": "boyfriend_shirt_lingerie",
-    "title": "金色暗影 · 晨间餐桌边的热牛奶",
-    "description": "清晨的厨房透进清爽的淡金日光，金色暗影赤脚站在原木餐桌旁，宽大的白衬衫衣袖盖过半截手背，衣襟松松拢在肩头隐约露出淡粉蕾丝边。她正认真用小勺搅动冒着热气的牛奶杯，抬头时脸颊染上一抹浅粉，低声说「只是借穿一下而已」。",
-    "location": "晨光清透的居家厨房与原木餐桌旁",
-    "action": "赤脚站在餐桌旁搅拌热牛奶，松挽衬衫衣襟羞涩抬头",
+    "title": "金色暗影 · 晨间原木餐桌边的热牛奶",
+    "description": "晨光清透地铺满居家餐厅，她坐在原木餐桌木椅上，低头用瓷勺轻搅冒着热气的温牛奶。",
+    "location": "晨光清透的居家厨房原木餐桌旁",
+    "action": "坐在原木餐桌木椅上低头用瓷勺轻搅冒热气的温牛奶",
     "timeOfDay": "清晨",
-    "lighting": "窗外透入的清亮淡金晨光与杯口袅袅白雾",
-    "camera": "平视中景，展现宽大白衬衫与晨间烟火气",
-    "mood": "纯真、微羞、温馨日常",
+    "lighting": "清冽晨光斜射桌面与窗纱，柔和暖白反光衬托热牛奶袅袅白汽",
+    "camera": "略高角度三分之二侧面抓拍宽幅构图，清朗生活感景深",
+    "mood": "安静温润、晨间治愈、轻缓日常",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "kitchen",
       "wooden_table",
@@ -33,19 +33,38 @@
       "oversized_sleeves"
     ],
     "promptTokens": [
-      "sunlit kitchen",
-      "wooden dining table",
-      "stirring mug of milk",
-      "steam",
-      "standing barefoot",
-      "slight blush",
-      "looking at viewer",
-      "morning sunlight",
-      "medium shot",
-      "indoors"
+      "1girl",
+      "solo",
+      "sitting",
+      "oak chair",
+      "looking down",
+      "stirring milk",
+      "ceramic mug",
+      "porcelain spoon",
+      "warm milk",
+      "rising steam",
+      "wooden table",
+      "toast",
+      "speckled plate",
+      "honey jar",
+      "linen cloth",
+      "crumbs",
+      "kitchen cabinets",
+      "kettle",
+      "morning window",
+      "sheer curtain",
+      "sunlit greenery",
+      "crisp morning light",
+      "soft shadows",
+      "photo background",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid",
+      "wide shot",
+      "depth of field"
     ],
-    "promptProse": "Standing barefoot beside the sunlit wooden kitchen table, Golden Darkness stirs a steaming mug of warm milk with one hand while her oversized white collared shirt hangs loosely off her shoulders. Crisp morning daylight highlights her subtle blush and the hint of pastel-pink lace beneath the open collar.",
-    "animaCaption": "Barefoot by the sunlit kitchen table, she stirs a steaming mug while the oversized white shirt drapes loosely off her shoulders.",
+    "promptProse": "She sits quietly on a pale oak chair beside a sunlit wooden kitchen table in crisp morning daylight, looking down calmly as she stirs a steaming ceramic mug of warm milk with a porcelain spoon. Nearby sit a toasted slice of bread on a speckled plate, a glass honey jar, and a folded linen cloth. Tiny crumbs beside the plate, faint morning glare on the honey lid, and a parted sheer curtain lend everyday calm. Minimalist pale cabinetry and a brushed kettle sit softly out of focus to the left, while a bright morning window revealing sunlit greenery opens wide on the right. Crisp morning rays contrast softly against cool wood shadows as delicate steam rises above the mug in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She sits on a pale oak chair beside a sunlit kitchen table at morning, looking down while stirring a steaming mug of warm milk with a porcelain spoon. A speckled plate with toast, a honey jar, and a folded linen cloth sit nearby. Fine crumbs, sunlit glass glare, and a parted curtain add everyday calm. Minimalist cabinets and a kettle recede to the left, while a bright window showing greenery opens on the right. Crisp morning sunlight balances cool indoor shadows as steam curls upward in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [
       "off shoulder shirt",
@@ -56,6 +75,41 @@
     "nsfwProse": "The unbuttoned crisp white shirt slips loosely over her bare shoulders and upper thighs, revealing a glimpse of pastel-pink lace trim.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming mug of warm milk, toast plate, and honey jar on table",
+        "bbox": [
+          0.56,
+          0.44,
+          0.86,
+          0.78
+        ]
+      },
+      {
+        "caption": "minimalist pale kitchen cabinets and brushed kettle",
+        "bbox": [
+          0.1,
+          0.03,
+          0.82,
+          0.27
+        ]
+      },
+      {
+        "caption": "bright morning window with sheer curtain and green foliage",
+        "bbox": [
+          0.05,
+          0.72,
+          0.6,
+          0.96
+        ]
+      }
     ]
   }
 }

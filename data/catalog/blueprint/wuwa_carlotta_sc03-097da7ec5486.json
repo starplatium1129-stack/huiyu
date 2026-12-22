@@ -1,55 +1,64 @@
 {
   "kind": "blueprint",
   "id": "wuwa_carlotta_sc03",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3203,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "坐于皮质长椅擦拭晶簇手枪，侧目凝视",
+    "action": "坐于靶场皮质长椅上低头细致擦拭并检视晶簇燧发枪枪膛",
     "adult": false,
-    "animaCaption": "Seated on a leather bench inside a vaulted private shooting gallery, she inspects an ornate crystal-inlaid flintlock pistol in her gloved hands with calm precision.",
-    "camera": "中景，三分之二侧面视角",
+    "animaCaption": "She sits composed on a leather bench at a private shooting range, looking downward attentively while polishing a crystalline flintlock pistol with a folded linen cloth. An open velvet gun case, small brass oil vials, and a crystal powder horn rest along the oak counter. Neatly arranged glass cartridges, a slender bore brush, and oiled cleaning paper line the mat. Bright arched target lanes extend into the left background, while walnut cabinetry and brass plaques anchor the right. Crisp afternoon daylight gleams over engraved brass and faceted crimson crystal in a slightly elevated three-quarter wide view.",
+    "camera": "slightly elevated three-quarter wide shot, precise tactile depth of field",
     "category": "索拉里斯日常",
     "characterId": "carlotta_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "莫塔里家族地下私人靶场内，珂莱塔身着酒红双排扣骑士装，用丝绸手帕细心擦拭镶嵌紫晶的燧发手枪，眼神专注冷冽。",
+    "description": "下午的莫塔里庄园私人射击靶场静谧明亮，阳光从高窗洒在抛光枪械台面。她坐在皮质长椅上微微低头，细致擦拭并检视手中晶簇燧发枪的枪膛。",
     "id": "wuwa_carlotta_sc03",
-    "lighting": "靶场射灯冷暖对比与水晶枪身微光",
+    "lighting": "crisp slanted skylight daylight contrasting with warm brass highlights and dark walnut shadows",
     "location": "莫塔里庄园私人射击靶场",
     "mature": false,
-    "mood": "冷静专注",
+    "mood": "focused, refined, crisp afternoon",
     "negativeTokens": [
       "modern assault rifle"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "velvet_riding_habit",
-    "promptProse": "Inside a stone-vaulted private shooting gallery, Carlotta sits in a tailored wine-red riding jacket and knee boots, calmly inspecting the crystal chamber of her bespoke flintlock pistol.",
+    "promptProse": "She sits neatly on a tufted leather range bench inside a private manor gallery, angling her head downward with poised concentration as she polishes the engraved barrel of a crystalline flintlock pistol using a clean linen cloth. Beside her on the long oak counter rest a velvet-lined wooden gun case, two tiny brass oil flasks, and a crystalline powder measure. Everyday maintenance clutter dots the blotter mat, including neat rows of glass crystal rounds, a small bristle cleaning brush, and faint oil smudges across folded paper. On the left, sunlit stone arches illuminate wooden target lanes disappearing toward paper silhouettes, while the right shows dark walnut racks, brass trophies, and tall shuttered windows receding into shade. Cool afternoon skylight sparks off the faceted crimson crystal mechanism and gleaming brass fittings from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "long hair",
-      "earrings",
-      "red jacket",
-      "double-breasted",
-      "white shirt",
-      "riding breeches",
-      "knee boots",
-      "leather gloves",
-      "sitting",
-      "holding gun",
-      "flintlock pistol",
-      "looking at viewer",
-      "composed expression",
-      "indoor shooting range",
-      "stone arches",
-      "warm spotlights",
-      "afternoon",
-      "medium shot"
+      "sitting on leather bench",
+      "looking down",
+      "polishing flintlock pistol",
+      "focused expression",
+      "crystalline flintlock pistol",
+      "crimson crystal barrel",
+      "engraved brass fittings",
+      "folded linen cloth",
+      "velvet gun case",
+      "brass oil flask",
+      "crystal cartridges",
+      "slender cleaning brush",
+      "oak workbench counter",
+      "tufted leather bench",
+      "private manor shooting range",
+      "paper target lanes",
+      "walnut cabinetry",
+      "brass plaques",
+      "arched stone skylight",
+      "shuttered windows",
+      "crisp afternoon daylight",
+      "dark walnut shadows",
+      "metallic specular highlights",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field"
     ],
-    "recommendedSize": "1344x768",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",
@@ -63,6 +72,41 @@
       "medium shot"
     ],
     "timeOfDay": "下午",
-    "title": "珂莱塔 · 私人射击靶场擦拭晶簇燧发枪"
+    "title": "珂莱塔 · 私人射击靶场擦拭晶簇燧发枪",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "an ornate crystalline flintlock pistol with engraved brass fittings and linen cloth",
+        "bbox": [
+          0.46,
+          0.36,
+          0.64,
+          0.56
+        ]
+      },
+      {
+        "caption": "an open velvet-lined wooden gun case with glass crystal rounds and oil vials",
+        "bbox": [
+          0.54,
+          0.64,
+          0.78,
+          0.88
+        ]
+      },
+      {
+        "caption": "private sunlit indoor shooting range lanes receding toward paper silhouettes",
+        "bbox": [
+          0.08,
+          0.02,
+          0.68,
+          0.28
+        ]
+      }
+    ]
   }
 }

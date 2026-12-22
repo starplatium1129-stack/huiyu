@@ -1,44 +1,56 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_after_two_plates",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2504,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "arihara_nanami_after_two_plates",
     "characterId": "arihara_nanami",
     "outfitId": "home_apron",
-    "title": "在原七海 · 为两人准备的晚餐",
+    "title": "在原七海 · 两人份的晚餐桌",
     "category": "恋爱后日谈",
-    "description": "七海把最后一只碗放到桌上，发现筷子的方向摆反了，又转回来。你伸手帮忙时，她轻声说：“坐下吧，今天我们慢慢吃。”",
-    "location": "dining table",
-    "action": "把最后一只碗放到餐桌上，细心摆正筷子方向",
+    "description": "傍晚温暖的居家餐厅里，她坐在原木餐桌一侧，低头细心地将两双木质筷子并排摆正于瓷碗旁。",
+    "location": "暖灯点亮的居家原木餐桌旁",
+    "action": "坐在餐椅上微俯身，低头将最后一双筷子摆正在瓷碗边",
     "timeOfDay": "evening",
-    "lighting": "warm lamplight",
-    "camera": "warm slightly high three-quarter angle across wooden dinner table framing two steaming porcelain bowls, medium shot",
-    "mood": "温柔",
-    "promptProse": "Captured from a cozy slightly elevated three-quarter perspective across the wooden dining table, Nanami arranges two steaming porcelain bowls for dinner together, glancing up warmly as soft hanging lamplight catches the rising steam.",
+    "lighting": "餐桌上方暖黄吊灯倾泻柔光，与后方微暗的厨房窗暮色形成温柔对比",
+    "camera": "略高角度四分之三宽幅构图，展现整洁温馨的餐桌布局，宽画幅",
+    "mood": "柔和、日常而充满归属感",
+    "promptProse": "She sits at the side of a warm oak dining table, leaning gently forward and looking down as her fingers align a second pair of wooden chopsticks across a small ceramic rest. Two steaming bowls of miso soup sit beside shallow stoneware plates garnished with neat portions of home-cooked dinner and matte water tumblers. Realistic home clutter includes a folded linen cloth beside the serving tray, a small soy sauce cruet, and a woven trivet still holding warmth from the stove. To the left, open kitchen shelving glows softly with stacked mugs and spice jars; to the right, sheer curtains blur blue evening twilight beyond the sliding patio glass. Golden pendant light contrasts softly with cool dusk glass as thin ribbons of steam rise above the bowls, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "cozy dining room",
-      "wooden dining table",
-      "two steaming porcelain bowls",
-      "standing",
-      "arranging dinner bowls",
+      "sitting at table",
+      "leaning forward",
+      "looking down",
+      "off-camera gaze",
+      "oak dining table",
+      "wooden chopsticks",
+      "ceramic rest",
+      "steaming soup bowls",
+      "stoneware plates",
+      "water tumblers",
+      "folded linen cloth",
+      "soy sauce cruet",
+      "woven trivet",
+      "serving tray",
+      "kitchen shelving",
+      "stacked mugs",
+      "spice jars",
+      "sheer curtains",
+      "patio glass door",
+      "blue twilight",
+      "warm pendant light",
       "rising steam",
-      "looking up",
-      "warm affectionate smile",
-      "blurred kitchen background",
-      "evening",
-      "warm pendant lamp glow",
-      "intimate shadows",
-      "slightly high angle",
+      "cozy home interior",
+      "slightly elevated angle",
       "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Captured from a cozy slightly elevated three-quarter angle across the wooden table, she arranges two steaming porcelain dinner bowls and looks up warmly beneath the hanging lamp.",
-    "recommendedSize": "832x1216",
+    "animaCaption": "She sits at a warm oak dining table, leaning forward and looking down to align wooden chopsticks beside a ceramic bowl. Two steaming soup bowls, stoneware plates, and water tumblers are neatly arranged. A folded linen cloth, soy sauce cruet, and woven trivet add homey detail. Kitchen shelves glow warmly on the left, while sheer curtains soften blue twilight on the right. Warm pendant light contrasts with cool evening glass as steam curls upward in an elevated wide shot.",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -54,6 +66,41 @@
       "intimate_evening",
       "slightly_high_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.85,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming soup bowls and stoneware plates on oak table",
+        "bbox": [
+          0.54,
+          0.42,
+          0.82,
+          0.84
+        ]
+      },
+      {
+        "caption": "warmly lit kitchen shelving holding mugs and spice jars",
+        "bbox": [
+          0.16,
+          0.04,
+          0.68,
+          0.26
+        ]
+      },
+      {
+        "caption": "sheer white curtains filtering cool blue evening twilight",
+        "bbox": [
+          0.1,
+          0.72,
+          0.64,
+          0.96
+        ]
+      }
     ]
   }
 }

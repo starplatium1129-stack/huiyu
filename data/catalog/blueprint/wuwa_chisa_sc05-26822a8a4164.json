@@ -1,55 +1,67 @@
 {
   "kind": "blueprint",
   "id": "wuwa_chisa_sc05",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3905,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "跪坐榻榻米双手捧起青瓷抹茶碗向前递出，礼貌微笑",
+    "action": "跪坐榻榻米茶室双手捧起青瓷抹茶碗，低头细赏茶沫",
     "adult": false,
-    "animaCaption": "Kneeling neatly on tatami mats in a traditional tea room overlooking a bamboo garden, she offers a ceramic bowl of whisked matcha with both hands and a polite, gentle smile.",
-    "camera": "中景，平视，茶筅与竹林庭院背景",
+    "animaCaption": "She kneels calmly on woven tatami mats cradling a celadon matcha bowl in both hands, gazing down at the frothy green tea. A bamboo tea whisk, a steaming iron kettle, and a small plate of sweets sit arranged on the low tray beside her. A folded linen cloth, a bamboo scoop, and faint tea powder dust rest along the mat border. Open shoji doors frame lush green bamboo outside on the right, while a recessed alcove and ceramic vase anchor the left. Filtered afternoon daylight balances warm cedar shadows as gentle steam rises in a slightly elevated candid wide shot.",
+    "camera": "略高角度四分之三侧拍，庭院竹林虚化",
     "category": "索拉里斯日常",
     "characterId": "chisa_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "拉门敞开望见竹林庭院的学院茶道社和室内，千咲正坐在榻榻米茶席上，身着酒红短披肩蕾丝领连衣裙，双手捧起青瓷茶碗礼貌递出。",
+    "description": "竹林掩映的榻榻米茶室内，她端正跪坐双手轻捧青瓷抹茶碗，低头细赏碗中细腻绵密的翠绿茶沫与阳光竹影。",
     "id": "wuwa_chisa_sc05",
-    "lighting": "庭院竹叶过滤的柔和自然漫射光",
-    "location": "星炬学院竹林茶道社和室",
+    "lighting": "午后清光穿过障子门与敞开廊缘，在榻榻米编席上投下摇曳竹影",
+    "location": "竹林茶道社和室",
     "mature": false,
-    "mood": "端庄温婉",
+    "mood": "宁静、禅意、清雅",
     "negativeTokens": [
       "shoes indoors"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "tea_club_bolero_dress",
-    "promptProse": "Kneeling in formal seiza on the tatami floor of the academy tea club with shoji screens open to a bamboo garden, Chisa presents a ceramic bowl of matcha in a burgundy bolero and lace-collared white dress.",
+    "promptProse": "She kneels serenely on woven pale tatami mats cupping a textured celadon matcha bowl in both hands, looking down closely at the vibrant green foam inside. A fine bamboo tea whisk, a black iron kettle steaming softly, and a small lacquered plate of seasonal sweets rest neatly on the low wooden tray beside her. A folded white linen cloth, a slender bamboo tea scoop, and stray grains of matcha powder mark the mat border quietly. Wide sliding shoji doors open onto swaying green bamboo stalks on the right background, while a recessed tokonoma alcove with a floral ceramic vase frames the left wall. Cool filtered afternoon light contrasts with deep cedar shadows as thin steam drifts upward in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "long hair",
-      "blunt bangs",
-      "red hair ribbon",
-      "white dress",
-      "lace collar",
-      "red bolero",
-      "pleated dress",
       "kneeling",
-      "seiza",
-      "holding ceramic tea bowl",
-      "gentle smile",
-      "looking at viewer",
-      "tatami room",
-      "sliding shoji doors",
-      "bamboo garden",
-      "afternoon",
-      "soft lighting",
-      "medium shot"
+      "cupping matcha bowl",
+      "looking down",
+      "off-camera gaze",
+      "tatami tea room",
+      "celadon matcha bowl",
+      "green tea foam",
+      "bamboo tea whisk",
+      "iron kettle",
+      "lacquered sweet plate",
+      "folded linen cloth",
+      "bamboo tea scoop",
+      "shoji sliding doors",
+      "green bamboo forest",
+      "tokonoma alcove",
+      "ceramic flower vase",
+      "woven tatami mats",
+      "cedar beams",
+      "curling steam",
+      "dappled bamboo shadows",
+      "tranquil ceremony",
+      "zen stillness",
+      "traditional craft",
+      "afternoon breeze",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "soft diffused light",
+      "serene interior"
     ],
-    "recommendedSize": "1344x768",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "seiza",
@@ -65,6 +77,41 @@
       "medium shot"
     ],
     "timeOfDay": "下午",
-    "title": "千咲 · 和风茶道社塌塌米茶室敬奉抹茶"
+    "title": "千咲 · 竹林茶道社的和室抹茶时光",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "open shoji sliding door revealing green bamboo grove",
+        "bbox": [
+          0.05,
+          0.69,
+          0.72,
+          0.97
+        ]
+      },
+      {
+        "caption": "black iron kettle and bamboo whisk on low lacquer tray",
+        "bbox": [
+          0.62,
+          0.04,
+          0.93,
+          0.28
+        ]
+      },
+      {
+        "caption": "recessed tokonoma alcove with simple ceramic flower vase",
+        "bbox": [
+          0.08,
+          0.03,
+          0.56,
+          0.25
+        ]
+      }
+    ]
   }
 }

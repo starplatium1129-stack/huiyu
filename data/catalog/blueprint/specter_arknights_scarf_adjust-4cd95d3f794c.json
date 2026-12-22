@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "specter_arknights_scarf_adjust",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3035,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "specter_arknights_scarf_adjust",
     "characterId": "specter_arknights",
     "outfitId": "tide_scarf",
-    "title": "幽灵鲨 · 围巾一角",
+    "title": "幽灵鲨 · 海滨路灯下的长椅小坐",
     "category": "亲密时刻",
-    "description": "她按住被风吹起的围巾，侧身靠近，让另一端也替你挡一点风。她望着你，笑得很轻。",
-    "location": "街边",
-    "action": "扶住围巾，侧头对镜头微笑",
+    "description": "傍晚海雾湿润了海滨石板长堤，她侧身坐在铸铁长椅上轻抚被海风吹乱的发丝望向海浪。",
+    "location": "傍晚雾气缭绕的海滨长堤路灯旁",
+    "action": "侧身坐在海滨长堤铸铁长椅上单手轻抚吹乱发丝望向海面",
     "timeOfDay": "傍晚",
-    "lighting": "街灯暖光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "老式铁艺路灯洒下孤寂琥珀光晕，与冷蓝海雾暮色激烈对照",
+    "camera": "略低仰角三分之四广角抓拍，浅景深",
+    "mood": "冷冽诗意而微带依赖",
     "sceneTags": [
       "holding scarf",
       "leaning toward viewer",
@@ -27,32 +27,82 @@
       "evening",
       "medium close-up"
     ],
-    "promptProse": "Under the moody amber halo of an old iron streetlamp on a deserted seaside promenade, Specter catches the fluttering end of her heavy knit scarf in the ocean wind, leaning close to the viewer with an intimate, mocking smile. Sea spray mists the glistening wet pavement, while distant lighthouse flashes and crashing dark breakers create a dramatic nocturnal maritime backdrop.",
-    "animaCaption": "Pausing under an iron streetlamp along the misty seaside promenade, she catches her fluttering knit scarf and leans close with a soft, knowing smile. Amber lamplight shimmers across the wet evening pavement.",
+    "promptProse": "Sitting sideways on a damp scrolled cast-iron bench beneath an old harbor streetlamp, she looks out to the side over dark rolling waves while gently smoothing wind-tousled hair back along her cheek. A small canvas carry bag rests near her feet beside damp driftwood scraps washed up over the stone curb. Salt-crusted wet flagstones, glistening sea-spray puddles, and curled brown seaweed strands scatter across the deserted coastal promenade. The weathered iron streetlamp throws an amber halo down to the left, while the low stone seawall and misty twilight horizon drop toward the sea on the right. Warm moody tungsten lamp light pierces cool blue-slate ocean dusk as drifting sea mist swirls lazily across the wet cobbles, framed from a low-angle three-quarter candid wide shot with depth of field.",
+    "animaCaption": "Sitting sideways on a wet cast-iron bench beneath an old iron streetlamp, she looks to the side across foaming waves while smoothing windblown hair near her cheek. A canvas carry bag rests near her feet beside small driftwood fragments. Salt-slicked flagstones, shallow puddles, and tangled seaweed litter the empty seaside promenade. The tall lamp post glows amber to the left, while a weathered stone seawall overlooks the misty twilight ocean on the right. Moody warm lamp glow contrasts starkly with cold blue sea mist as wind drifts spray overhead, captured in a low-angle three-quarter candid wide shot.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "standing",
+      "sitting",
+      "on bench",
+      "looking to the side",
+      "smoothing hair",
+      "wind",
       "seaside promenade",
-      "holding scarf",
-      "windblown scarf",
-      "leaning forward",
-      "looking at viewer",
-      "gentle smile",
+      "cast-iron bench",
+      "streetlamp",
+      "amber halo",
+      "ocean",
+      "waves",
       "sea mist",
-      "wet pavement",
+      "wet flagstones",
+      "puddles",
+      "seaweed",
+      "seawall",
+      "canvas bag",
       "evening",
-      "streetlamp light",
-      "upper body",
-      "eye level"
+      "twilight",
+      "moody lighting",
+      "warm accent",
+      "cool blue",
+      "misty atmosphere",
+      "deserted",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "old wrought-iron streetlamp glowing warm amber",
+        "bbox": [
+          0.04,
+          0.06,
+          0.68,
+          0.32
+        ]
+      },
+      {
+        "caption": "dark misty twilight ocean beyond stone seawall",
+        "bbox": [
+          0.18,
+          0.68,
+          0.64,
+          0.98
+        ]
+      },
+      {
+        "caption": "small canvas bag resting on wet flagstones",
+        "bbox": [
+          0.68,
+          0.62,
+          0.92,
+          0.78
+        ]
+      }
+    ]
   }
 }

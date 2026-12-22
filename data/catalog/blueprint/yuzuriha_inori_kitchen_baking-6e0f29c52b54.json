@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yuzuriha_inori_kitchen_baking",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 333,
   "createdAt": null,
-  "updatedAt": "2026-12-08T13:25:00.000Z",
+  "updatedAt": "2026-12-22T17:53:32.655370300+00:00",
   "data": {
     "id": "yuzuriha_inori_kitchen_baking",
-    "title": "楪祈 · 厨房烘焙",
+    "title": "楪祈 · 午后厨房的暖香烘焙",
     "category": "温馨日常",
     "characterId": "yuzuriha_inori",
-    "description": "弥漫着香甜香草气息的厨房里，系着围裙的楪祈小心翼翼地从烤箱里端出一盘金黄酥脆的手工曲奇饼干。她吹了吹手指上的热气，将一块饼干递到你嘴边——「按照食谱一步一步做出来的……集，尝尝看味道怎么样？希望你能喜欢。」",
-    "location": "家庭厨房",
-    "action": "烤盘放在隔热垫上后，一手稳盘，另一手递出一块稍凉的曲奇",
+    "description": "午后晴朗日光洒落家庭厨房料理台，她俯身台面用小夹子将刚出炉的香草曲奇移至晾架。",
+    "location": "阳光通透的家庭厨房料理台",
+    "action": "俯身厨房台面用小夹子将刚出炉的曲奇移至冷却架",
     "timeOfDay": "午后",
-    "lighting": "暖色厨房灯光",
-    "camera": "warm eye-level medium shot across home kitchen counter framing cooled cookie tray and offered cookie",
-    "mood": "温柔治愈",
+    "lighting": "午后明亮自然窗光斜洒台面，勾勒曲奇金黄酥脆质感与微浮面粉",
+    "camera": "略高角度三分之二侧面抓拍宽幅构图，清新浅景深，横图构图，自然景深",
+    "mood": "甜蜜轻盈、温柔日常、暖阳明澈",
     "sceneTags": [
       "kitchen",
       "cookie_tray",
@@ -29,35 +29,83 @@
       "warm_kitchen_light",
       "medium_shot"
     ],
-    "promptProse": "Framed in a warm eye-level medium shot across a cozy afternoon home kitchen counter, Inori stands resting one hand beside a tray of golden freshly baked cookies on a heatproof pad while gently extending a vanilla cookie toward the viewer with a hopeful, tender smile. Warm indoor kitchen light catches the crisp cookie edges.",
+    "promptProse": "She leans gracefully forward over a bright home kitchen counter, looking down with quiet focus as steel tongs lift a golden vanilla cookie from a dark baking tray toward a wire cooling rack. Beside the parchment-lined sheet sit a mixing bowl dusted with flour, a wooden rolling pin, and a small glass jar of sugar crystals. Scattered flour flecks on the pale counter, a folded linen cloth near the oven handle, and a slightly crooked ceramic mug lend warm authenticity. Built-in shelves holding neatly stacked ceramic plates line the wall to the left, while a sunlit garden window glows softly on the right. Crisp afternoon daylight gleams off the metal cooling rack as delicate wisps of warm aroma and flour dust drift upward in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "cozy home kitchen",
-      "wooden counter",
+      "1girl",
+      "solo",
+      "leaning forward",
+      "looking down",
+      "steel tongs",
+      "vanilla cookies",
       "baking tray",
-      "golden handmade cookies",
-      "standing",
-      "steadying tray",
-      "offering vanilla cookie",
-      "looking at viewer",
-      "hopeful gentle smile",
-      "soft blush",
-      "afternoon",
-      "warm kitchen lighting",
-      "cozy indoor shadows",
-      "medium shot",
-      "eye level",
+      "wire cooling rack",
+      "parchment paper",
+      "mixing bowl",
+      "rolling pin",
+      "sugar jar",
+      "flour dust",
+      "linen cloth",
+      "ceramic mug",
+      "wooden shelves",
+      "stacked plates",
+      "home kitchen",
+      "garden window",
+      "afternoon sunlight",
+      "bright interior",
+      "warm highlights",
+      "soft shadows",
+      "photo background",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid",
+      "wide shot",
       "depth of field"
     ],
     "negativeTokens": [
       "oven mitts worn"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "sfw_baking_apron",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "In a warm eye-level medium shot across a home kitchen counter, she stands beside a fresh baking tray offering a golden vanilla cookie toward the viewer with a hopeful gentle smile in warm kitchen light."
+    "animaCaption": "She leans forward over a sunlit home kitchen counter, looking down while lifting a golden vanilla cookie with steel tongs from a baking tray onto a cooling rack. A flour-dusted mixing bowl, a wooden rolling pin, and a sugar jar sit nearby. Scattered flour specks, a folded linen cloth, and a ceramic mug add everyday warmth. Wooden shelves with stacked plates line the left, while a bright garden window opens on the right. Afternoon sunlight catches faint floating flour dust and rising warmth in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.85,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "baking tray with golden cookies and wire cooling rack",
+        "bbox": [
+          0.58,
+          0.42,
+          0.88,
+          0.78
+        ]
+      },
+      {
+        "caption": "wooden kitchen shelves with stacked ceramic plates",
+        "bbox": [
+          0.06,
+          0.04,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "bright sunlit garden window casting afternoon light",
+        "bbox": [
+          0.06,
+          0.73,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

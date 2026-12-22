@@ -1,50 +1,95 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_hoodie_morning_stretch",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2661,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "kakudate_karin_hoodie_morning_stretch",
     "characterId": "kakudate_karin",
     "outfitId": "urban_hoodie_loungewear",
-    "title": "角楯花凛 · 晨光居室的连帽卫衣小憩",
+    "title": "角楯花凛 · 晨光居室的慵懒伸展",
     "category": "休闲时光",
-    "description": "夏莱公寓明朗的清晨，花凛穿着宽松舒适的浅灰无袖连帽运动卫衣与短裤。她赤足踩在地毯上，双手举过头顶舒展着充满力量感的健美腰肢，腹肌若隐若现。晨光洒落在她如融化巧克力般细腻的小麦色皮肤上，转过身来嘴角带着难得舒缓的微笑，向你递来刚热好的早餐牛奶。",
-    "recommendedSize": "832x1216",
+    "description": "洒满清透晨光的现代公寓客厅里，阳台门半敞吹入微风，她盘坐在柔软地毯上高举双臂伸懒腰，侧颜惬意享受阳光。",
+    "recommendedSize": "1536x960",
     "location": "sunlit modern apartment living room with open balcony door",
-    "action": "晨光洒落在她如融化巧克力般细腻的小麦色皮肤上，转过身来嘴角带着难得舒缓的微笑",
+    "action": "盘坐在洒满晨光的客厅地毯上高举双臂伸懒腰，侧颜享受阳台微风",
     "timeOfDay": "morning",
-    "lighting": "fresh golden morning sunlight washing over the apartment",
-    "camera": "full_body",
-    "mood": "温馨治愈",
-    "promptProse": "Stretching her arms overhead in the bright morning sunlight, Kakudate Karin stands barefoot on the rug wearing a casual sleeveless hoodie. Golden rays highlight her toned dark skin and midriff as she smiles warmly.",
+    "lighting": "清爽明亮晨光穿透敞开的阳台玻璃门，在木地板与柔软地毯上洒满暖白光晕",
+    "camera": "slightly elevated three-quarter view, candid wide shot, shallow depth of field",
+    "mood": "清新、松弛、晨风拂面的假日居家活力",
+    "promptProse": "She sits cross-legged on a textured cream rug inside a sunlit modern apartment, stretching both arms upward with a relaxed smile while turning sideways toward the breezy balcony door. A low pale oak table beside her holds a steaming coffee mug, a plate with buttered toast, and an open paperback novel. A folded soft blanket over the sofa edge, small hair ties, and drifting sunlight dust near her feet add morning calm. On the left, wide sliding glass doors rest partly open with sheer white curtains billowing inward; on the right, a neat kitchenette displays wooden shelves and a ceramic planter; in the background, balcony railings frame pale blue morning sky. Crisp warm-white morning light brightens oak grain against soft cool shadows as sheer fabric drifts gently, captured from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "dark skin",
-      "halo",
-      "hoodie",
-      "sleeveless hoodie",
-      "bare arms",
-      "midriff",
-      "barefoot",
-      "stretching",
-      "living room",
-      "morning light",
-      "sunbeam",
-      "gentle smile",
-      "looking at viewer",
-      "full body"
+      "sitting cross-legged on rug",
+      "stretching both arms up",
+      "looking sideways at breeze",
+      "modern sunlit apartment",
+      "textured cream rug",
+      "pale oak coffee table",
+      "steaming ceramic mug",
+      "buttered toast plate",
+      "open paperback book",
+      "folded soft blanket",
+      "small hair ties",
+      "near her feet",
+      "open glass balcony door",
+      "billowing sheer curtains",
+      "modern kitchen shelves",
+      "ceramic indoor planter",
+      "bright morning sky",
+      "warm-white sunlight",
+      "soft cool shadows",
+      "drifting curtain motion",
+      "rising coffee steam",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "refreshing morning mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Karin stretching barefoot in a sleeveless hoodie in sunlit living room with a warm smile.",
+    "animaCaption": "She sits cross-legged on a cream living-room rug in bright morning light, raising both arms in a lazy stretch while looking sideways toward the breezy open balcony. A pale oak coffee table holds a steaming mug, a toast plate, and an open paperback book nearby. A rumpled soft blanket drapes over the sofa behind her beside small hair ties near the rug edge. Open glass balcony doors with billowing sheer curtains anchor the left, tidy shelves sit right, and morning sky glows brightly beyond. Clean sunlit warmth contrasts soft room shadows as curtains float in an elevated wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.87,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "a pale oak coffee table with a mug and toast plate",
+        "bbox": [
+          0.62,
+          0.63,
+          0.86,
+          0.86
+        ]
+      },
+      {
+        "caption": "billowing sheer white curtains at the open balcony door",
+        "bbox": [
+          0.06,
+          0.04,
+          0.72,
+          0.25
+        ]
+      },
+      {
+        "caption": "a small ceramic indoor planter on a wooden shelf",
+        "bbox": [
+          0.24,
+          0.78,
+          0.48,
+          0.94
+        ]
+      }
+    ]
   }
 }

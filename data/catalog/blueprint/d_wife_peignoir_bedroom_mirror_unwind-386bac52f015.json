@@ -1,53 +1,97 @@
 {
   "kind": "blueprint",
   "id": "d_wife_peignoir_bedroom_mirror_unwind",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2730,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "d_wife_peignoir_bedroom_mirror_unwind",
     "characterId": "d_killer_wife",
     "outfitId": "bridal_white_silk_peignoir",
-    "title": "D · 梳妆镜前的白丝晨袍独语",
+    "title": "D · 镜前木梳的深夜独处",
     "category": "私密温存",
-    "description": "安全屋静谧的卧室梳妆台前，柔和的暖黄灯光照亮了铜镜。D身着一袭纯白的真丝半透睡袍坐在软凳上，系带松松垮垮地挽着，露出精致优美的锁骨与如凝脂般的雪肌。她手持木梳慢慢梳理着长发，暗杀者的戒备在此刻完全消融，从镜子里望见你的身影，红唇边漾开只对你展现的深情浅笑。",
-    "action": "她手持木梳慢慢梳理着长发，暗杀者的戒备在此刻完全消融，从镜子里望见你的身影",
-    "recommendedSize": "832x1216",
-    "location": "cozy private bedroom vanity corner in soft amber light",
+    "description": "温馨安静的私人卧室梳妆角里，琥珀色台灯映照着温暖的木质桌面。她安静坐在软垫圆凳上，手持桃木梳缓缓梳理垂落的长发，低垂眼眸安静注视着桌面微光与发丝间流转的柔影。",
+    "action": "坐在梳妆台圆凳上缓缓用木梳梳理长发，视线低垂落在桌面与镜角",
+    "recommendedSize": "1536x960",
+    "location": "琥珀暖光映照的温馨私人卧室梳妆角",
     "timeOfDay": "night",
-    "lighting": "warm intimate vanity lamps casting golden highlights on white silk and pale skin",
-    "camera": "medium_shot",
-    "mood": "温存与神圣",
-    "promptProse": "Seated at an intimate vanity table in warm lamplight, D wears a sheer white silk peignoir loosely draped over bare shoulders. She gently combs her long brown hair, meeting your gaze in the mirror with quiet, loving warmth.",
+    "lighting": "温暖低矮的琥珀台灯照亮桌面木纹与发梢光泽，背景温柔虚暗",
+    "camera": "略高斜后方三分之二广角，前景桌面香薰瓶轻虚，氛围细腻",
+    "mood": "卸下警觉、松弛安宁的深夜私人独处氛围",
+    "promptProse": "She sits relaxed on a cushioned wooden stool at a cozy bedroom vanity corner, drawing a smooth boxwood comb slowly through her long hair while glancing downward at the mirror frame. A warm brass desk lamp with a linen shade illuminates a ceramic trinket dish, a reed diffuser bottle, and a folded linen cloth resting neatly near her elbow. Subtle lived-in clutter includes a few loose strands on the comb tray, an uncapped lip balm jar, and a small framed photograph tilted slightly inward. On the left soft shadows wash across paneled cream walls, while to the right the corner of a made bed and closed wooden door frame the quiet retreat. Rich amber lamp light contrasts with cool indigo window reflections as comb bristles glide calmly downward in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "brown hair",
-      "long hair",
-      "red eyes",
-      "robe",
-      "nightgown",
-      "sheer clothing",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "sitting",
-      "vanity",
-      "comb",
-      "bedroom",
-      "lamp",
-      "blush",
-      "gentle smile",
-      "looking at viewer",
-      "medium shot"
+      "sitting on stool",
+      "combing hair",
+      "looking down",
+      "gazing aside",
+      "wooden vanity corner",
+      "boxwood comb",
+      "cushioned stool",
+      "brass desk lamp",
+      "linen lampshade",
+      "ceramic trinket dish",
+      "reed diffuser",
+      "folded linen cloth",
+      "framed photograph",
+      "balm jar",
+      "wooden tray",
+      "cream wall panels",
+      "quiet bed edge",
+      "closed wooden door",
+      "amber lamp glow",
+      "cool night reflections",
+      "soft shadows",
+      "cozy bedroom",
+      "relaxed midnight mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "night",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "D sitting at a vanity table in a sheer white silk peignoir combing her hair with a warm smile.",
+    "animaCaption": "She sits comfortably at a warm wooden vanity, pulling a boxwood comb smoothly through her long hair while looking down toward the tabletop. A brass linen-shaded lamp lights a ceramic dish, a glass reed diffuser, and a folded linen cloth. Small details include a tidy wooden tray, a small balm jar, and a tilted framed photograph. Soft shadows fall across cream wall panels on the left, while the edge of a quiet bed sits on the right. Rich amber light blends into cool night reflections as gentle movement runs through her hair in a slightly elevated candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.14,
+      0.26,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass linen-shaded lamp glowing warm amber",
+        "bbox": [
+          0.16,
+          0.04,
+          0.62,
+          0.25
+        ]
+      },
+      {
+        "caption": "reed diffuser and ceramic trinket dish",
+        "bbox": [
+          0.58,
+          0.64,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "corner of quiet bed with folded blanket",
+        "bbox": [
+          0.46,
+          0.72,
+          0.92,
+          0.98
+        ]
+      }
+    ]
   }
 }

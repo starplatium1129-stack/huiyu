@@ -1,51 +1,100 @@
 {
   "kind": "blueprint",
   "id": "stella_vermillion_crimson_bikini_beach_rock",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2736,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "stella_vermillion_crimson_bikini_beach_rock",
     "characterId": "stella_vermillion",
     "outfitId": "summer_crimson_bikini",
-    "title": "史黛菈 · 盛夏礁石的炽红比基尼傲立",
+    "title": "史黛菈 · 盛夏海岸礁石上的听浪小坐",
     "category": "盛夏海滨",
-    "description": "烈日当空的热带海滩，巨型黑色礁石经受着白浪拍打。史黛菈身穿一袭极具视觉冲击力的炽红挂脖比基尼，傲然立于礁石之上。阳光晒得她雪白娇嫩的肌肤泛着健康的红晕，细细的水珠在锁骨与丰满胸口泛着微光。红发随海风肆意飞扬，皇女单手叉腰侧身而立，眼波流转中尽显傲娇皇女的绝对自信与惹火诱惑。",
-    "action": "身穿一袭极具视觉冲击力的炽红挂脖比基尼",
-    "recommendedSize": "832x1216",
-    "location": "rugged ocean rocks with white foaming waves under bright summer sun",
+    "description": "炽烈明亮的盛夏午后，她侧身坐在被太阳晒暖的粗犷海岸礁石上，单手轻支岩面，目光望向翻涌拍岸的翡翠色海浪与雪白浪花，充满青春活力与辽阔气息。",
+    "action": "侧身坐在被太阳晒暖的海岸礁石上，单手轻支岩面并侧目远眺拍岸的碧浪白沫",
+    "recommendedSize": "1536x960",
+    "location": "盛夏阳光照耀下的粗犷海岸礁石与碎浪带",
     "timeOfDay": "afternoon",
-    "lighting": "dazzling summer sunlight creating high-contrast specular reflections on wet skin",
-    "camera": "full_body",
-    "mood": "专注坚毅",
-    "promptProse": "Standing proudly on ocean rocks with crashing turquoise waves behind her, Stella Vermillion poses in a fiery red halter bikini. Sunlight glistens on her bare shoulders and long red twintails as she smirks with proud, tsundere affection.",
+    "lighting": "盛夏午后通透阳光直射礁石与海面，溅起的白沫与水珠闪烁清脆高光",
+    "camera": "略高角度四分之三侧视，开阔阳光宽幅景深镜头",
+    "mood": "热烈、爽朗、明亮、盛夏",
+    "promptProse": "She sits sideways on a broad sun-warmed coastal boulder braced by one hand against the stone, looking out toward crashing turquoise breakers. A sparkling tide pool rests beside her, accompanied by bleached driftwood and dark clinging mussels along the ledge. White salt crust in rock cracks, a folded linen cloth behind her, and bright pebbles near her feet ground the perch in coastal texture. Higher jagged ochre rocks climb sharply to the left, while foaming emerald waves surge toward a cloudless horizon on the right. Bright afternoon sunlight carves crisp shadows across wet stone as fine mist bursts off the surf, captured from a slightly elevated three-quarter view in a candid wide shot with depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "twintails",
-      "bikini",
-      "halter bikini",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "rocks",
-      "ocean",
-      "waves",
-      "sunlight",
-      "water droplets",
-      "wind",
-      "smirk",
-      "blush",
-      "looking at viewer",
-      "full body"
+      "sitting",
+      "leaning on hand",
+      "looking to the side",
+      "coastal rocks",
+      "boulder",
+      "tide pool",
+      "driftwood",
+      "mussels",
+      "turquoise waves",
+      "white foam",
+      "crashing surf",
+      "ocean spray",
+      "salt crust",
+      "linen cloth",
+      "pebbles",
+      "summer",
+      "afternoon",
+      "bright sunlight",
+      "clear blue sky",
+      "horizon",
+      "ochre stone",
+      "wet rocks",
+      "deep shadows",
+      "sea breeze",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Stella posing on ocean rocks in a fiery red bikini against crashing turquoise waves.",
+    "animaCaption": "She sits sideways on a sun-warmed boulder braced on one hand, looking out toward crashing turquoise waves. A sparkling tide pool, bleached driftwood, and dark mussels line the lower ledge. White salt crust, a folded linen cloth behind her, and smooth pebbles near her feet add coastal texture. Jagged ochre rocks climb to the left, while foaming emerald surf opens to clear sky on the right. Direct afternoon sun contrasts with deep rock shadows as spray rises, in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "sparkling tide pool with driftwood and dark mussels on rock",
+        "bbox": [
+          0.64,
+          0.06,
+          0.88,
+          0.27
+        ]
+      },
+      {
+        "caption": "jagged sunlit ochre sea rocks climbing on the left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.54,
+          0.24
+        ]
+      },
+      {
+        "caption": "crashing turquoise waves and white ocean foam on the right",
+        "bbox": [
+          0.24,
+          0.65,
+          0.82,
+          0.98
+        ]
+      }
+    ]
   }
 }

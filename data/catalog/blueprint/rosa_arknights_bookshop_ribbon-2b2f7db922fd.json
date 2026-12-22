@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "rosa_arknights_bookshop_ribbon",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2950,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "rosa_arknights_bookshop_ribbon",
     "characterId": "rosa_arknights",
     "outfitId": "bookshop_checked",
     "title": "早露 · 书店的包装纸",
     "category": "泰拉日常",
-    "description": "店员借给她一卷丝带。早露将准备送人的书包好，觉得蝴蝶结有些歪，又解开重新系了一次。",
-    "location": "街角书店",
-    "action": "替书系上包装丝带",
+    "description": "下午温和的街角书店内，原木包装台铺开浅米色牛皮纸，她轻坐在柜台边的圆木凳上，低头仔细替精装书系上柔和的丝带蝴蝶结。",
+    "location": "安静温暖的街角书店包装台，牛皮纸卷、丝带盘与满满书架",
+    "action": "端坐在包装台前的高凳上，双手细致整理精装书外绕的织带蝴蝶结，垂眸神色专注温柔",
     "timeOfDay": "下午",
-    "lighting": "暖色店灯",
-    "camera": "中景，礼物和柜台同框",
-    "mood": "温柔",
+    "lighting": "下午柔和日光透过橱窗与暖黄吊灯交融，在丝带光泽上铺出温暖高光",
+    "camera": "略高的侧前方广角构图，带出整张包装台与身后书架层次",
+    "mood": "细致、温柔、弥漫着书香与仪式感",
     "sceneTags": [
       "tying ribbon",
       "wrapped book",
@@ -25,28 +25,79 @@
       "warm light",
       "medium shot"
     ],
-    "promptProse": "In the quietest corner of an old bookshop, Rosa carefully ties a delicate blue ribbon around a thick, antique hardbound book. Towering dark wooden bookshelves loaded with leather-bound classics fill the background, while the soft, amber glow of vintage reading lamps creates a serene, scholarly sanctuary for her peaceful activity.",
-    "animaCaption": "Standing in a quiet corner of the old bookshop, she neatly ties a slender blue ribbon around a thick antique hardcover held gently in her hands. Soft amber light from vintage reading lamps warms the towering wooden shelves.",
+    "promptProse": "She sits neatly on a wooden stool before the sunlit bookshop wrapping table, looking down intently as her fingers tie a soft satin ribbon bow around a parcel wrapped in cream kraft paper. Nearby sit a tall dispenser holding rolled brown wrapping paper, a shallow wooden box of colorful ribbon spools, and brass scissors resting on a cloth mat. Charming shop clutter rounds out the tabletop: trimmed ribbon scraps curled lightly along the wood grain, a small wax seal stamp beside red sealing sticks, and a stack of waiting paperback novels. Tall pine bookshelves packed with neatly labeled spines fill the left wall, while the right looks past potted window plants toward soft golden afternoon street light outside. Warm even afternoon sunlight enriches delicate paper folds and satin sheen, captured in a slightly elevated three-quarter wide shot with soft depth of field.",
+    "animaCaption": "She sits on a wooden stool at the bookshop wrapping table, looking down while tying a satin ribbon bow onto a kraft-wrapped book. A wrapping paper dispenser, wooden box of ribbon spools, and brass scissors rest nearby. Ribbon scraps, a wax seal stamp, and stacked paperbacks dot the desk. Pine bookshelves fill the left while potted window plants glow with golden afternoon light on the right. Soft sunlight highlights delicate paper folds in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "old bookshop interior",
-      "towering wooden bookshelves",
-      "tying blue ribbon",
-      "antique hardbound book",
-      "reading lamp",
-      "amber light",
-      "leather-bound spines",
-      "serene scholarly atmosphere",
-      "peaceful activity",
-      "medium shot"
+      "sitting on stool",
+      "looking down",
+      "off-camera gaze",
+      "tying ribbon",
+      "kraft wrapped book",
+      "satin ribbon bow",
+      "wrapping table",
+      "paper roll dispenser",
+      "ribbon spool box",
+      "brass scissors",
+      "ribbon scraps",
+      "wax seal stamp",
+      "sealing wax sticks",
+      "stacked paperbacks",
+      "pine bookshelves",
+      "labeled book spines",
+      "potted window plants",
+      "golden afternoon sunlight",
+      "warm pendant light",
+      "matte paper texture",
+      "satin sheen highlight",
+      "cozy corner bookshop",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "careful gentle mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden box of ribbon spools and wrapping roll",
+        "bbox": [
+          0.54,
+          0.56,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "tall pine bookshelves filled with labeled spines",
+        "bbox": [
+          0.1,
+          0.03,
+          0.84,
+          0.26
+        ]
+      },
+      {
+        "caption": "potted plants glowing beside afternoon window",
+        "bbox": [
+          0.12,
+          0.64,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

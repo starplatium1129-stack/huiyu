@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3433,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kakudate_karin_lingerie_whisper",
     "characterId": "kakudate_karin",
-    "title": "角楯花凛 · 趴在床上翻看重装狙击枪维护手册",
+    "title": "角楯花凛 · 趴在床上翻看维护手册的专注时刻",
     "category": "私密内衣",
-    "action": "趴在深色床垫上，双肘撑床，两只古铜色修长玉腿在身后交叉晃动，神情认真地看着枪械图纸",
-    "location": "千年科技学园C&C专用宿舍花凛单人间双人床上",
+    "action": "俯卧在床垫上双肘支撑上身，指尖顺着打开的维护手册图纸轻移，低头专注阅读",
+    "location": "宿舍单人间深色双人床上",
     "timeOfDay": "深夜",
-    "lighting": "床头射灯柔和的琥珀色光芒，在黑巧克力般丝滑的古铜色肌肤与深棕真丝开叉吊带上激荡出极其性感的反差",
-    "camera": "充满健康力量与极致肉体诱惑的俯角中景，将黑皮狙击手的修长比例与专注反差完美展现",
-    "mood": "沉着专注、野性迷人、黑皮大长腿的极致诱惑",
+    "lighting": "书桌旁的护眼台灯斜照出温暖光锥，房间其余角落浸在柔和蓝灰夜影中",
+    "camera": "略微俯拍的斜侧广角构图，前景自然虚化床边工具盒",
+    "mood": "专注、放松、真实而富有日常气息",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",
-    "description": "千年学园深夜的C&C宿舍。王牌狙击手角楯花凛换上一袭黑巧克力色缎面无痕开叉吊带裙。她赤足趴在柔软的双人床垫上，两只修长丰腴的黑珍珠色大腿在身后悠闲地交叠晃荡，双肘支在枕头上，聚精会神地核对着反器材重狙枪的校准手册。光环在头顶静静悬浮，看见老师走进来，她微微转过头，金色的眼眸平静中带着信任——「老师，你来了。反器材狙击枪的枪管热膨胀系数已经计算好了……今晚可以留下来，陪我做最后的射击模拟吗？」",
+    "description": "深夜安静的宿舍单人间里，台灯映亮铺开的机械图纸，她俯卧在深色床垫上双肘撑床，低头专注翻阅厚重的维护手册。",
     "outfitId": "espresso_satin_slip",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,27 +37,76 @@
       "c&c_karin"
     ],
     "promptTokens": [
-      "medium shot",
-      "high angle",
-      "from above",
-      "dark skin",
-      "halo",
-      "brown satin slip",
-      "high side slits",
-      "bare legs",
-      "barefoot",
       "lying on stomach",
-      "legs raised",
+      "propping on elbows",
+      "looking down",
       "reading manual",
-      "looking at viewer",
-      "bed",
-      "bedside spotlight",
-      "warm dim lighting"
+      "averted gaze",
+      "dark mattress",
+      "technical manual",
+      "printed diagrams",
+      "mechanical pencil",
+      "cleaning kit",
+      "sticky note tabs",
+      "schematic sheet",
+      "paperweight",
+      "coffee mug",
+      "folded linen cloth",
+      "dorm desk",
+      "articulated desk lamp",
+      "venetian blinds",
+      "streetlight streaks",
+      "wooden wardrobe",
+      "warm task lighting",
+      "cool night shadows",
+      "dust motes",
+      "night",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "quiet study"
     ],
     "negativeTokens": [],
-    "promptProse": "Karin Kakudate studying precision ballistics late at night within her Millennium dorm room. Draped in an alluring dark-chocolate satin slip dress with high side slits that complement her rich dark skin, she lies prone across the charcoal mattress with legs crossed in the air. Glancing up from her sniper manual with golden eyes, her formidable presence melts into quiet, focused companionship. A focused bedside spotlight casts warm amber radiance across the duvet, creating alluring golden specular highlights along her velvety dark skin.",
-    "animaCaption": "Lying barefoot on her stomach in a high-slit chocolate satin slip, she rests over a sniper manual with legs crossed in the air and glances up calmly. Warm bedside spotlight glides over her dark skin.",
+    "promptProse": "She lies on her stomach across a dark quilted mattress, propping herself up on both elbows while turning a page of an open technical manual and looking down carefully at the printed diagrams. Nearby rest a folded dark linen cloth, a mechanical pencil, and a small matte-black cleaning kit opened beside the binder. Clutter includes a ceramic coffee mug with a faint ring stain, sticky note tabs protruding from the manual, and an unrolled schematic sheet under a paperweight. To the left sits a metal-framed bunk desk lit by a warm articulated lamp, to the right a closed Venetian blind catches muted streetlight streaks, and a wooden wardrobe recedes behind her. Focused warm task lighting contrasts with cool ambient night tones as dust motes drift slowly across the lamp beam, in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "animaCaption": "She lies on her stomach on a dark mattress, resting on both elbows as she looks down at an open technical manual. A mechanical pencil, a dark cleaning kit, and a folded linen cloth sit in the foreground. Dorm clutter includes a coffee mug, colorful sticky tabs, and a weighted schematic sheet. A cluttered desk with an articulated lamp stands on the left, closed blinds line the right wall, and a wooden wardrobe recedes behind her. Warm task light meets cool night shadows while dust motes float softly, captured in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.2,
+      0.24,
+      0.84,
+      0.74
+    ],
+    "mossObjects": [
+      {
+        "caption": "a cluttered dorm desk with an articulated glowing desk lamp",
+        "bbox": [
+          0.14,
+          0.03,
+          0.74,
+          0.22
+        ]
+      },
+      {
+        "caption": "an open technical manual with sticky note tabs and a mechanical pencil",
+        "bbox": [
+          0.64,
+          0.32,
+          0.94,
+          0.68
+        ]
+      },
+      {
+        "caption": "closed window blinds catching faint cool streaks of streetlight",
+        "bbox": [
+          0.08,
+          0.76,
+          0.66,
+          0.97
+        ]
+      }
+    ]
   }
 }

@@ -1,41 +1,52 @@
 {
   "kind": "blueprint",
   "id": "chizuru_kitchen_curry_cooking",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1878,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "chizuru_kitchen_curry_cooking",
     "characterId": "mizuhara_chizuru",
-    "title": "水原千鹤 · 厨房煮咖喱的贤惠回眸",
+    "title": "水原千鹤 · 厨房煮咖喱的傍晚烟火",
     "category": "现代日常",
     "outfitId": "apartment_cozy_sweatshirt",
-    "description": "飘着浓郁香气的公寓小厨房里，千鹤将长发随意挽在脑后，胸前系着简约围裙。她单手用木勺盛起一点滚烫的咖喱汁，另一手轻轻托在下方吹着热气递来——「来尝尝看味道怎么样？可别烫到了哦。」",
-    "action": "在灶台前一手端勺吹气试味，侧头露出居家的贤惠微笑",
-    "location": "温馨公寓厨房灶台前",
+    "description": "傍晚温馨的公寓厨房飘满咖喱香气，她轻倚在料理台边一手端着木勺轻轻吹气试味，目光温柔落在热气腾腾的锅沿。",
+    "action": "轻靠料理台边缘，单手端木勺轻吹热气，视线微垂落在升腾着白雾的咖喱锅",
+    "location": "灯光明亮的现代温馨公寓厨房",
     "timeOfDay": "傍晚",
-    "mood": "贤惠温馨",
-    "lighting": "厨房上方明亮温暖的吸顶日光",
-    "camera": "medium shot, three-quarter over-the-counter angle, slightly high angle, looking back",
+    "mood": "温馨、居家、惬意傍晚",
+    "lighting": "温暖吊灯与窗外暮色交织，白雾蒸汽在暖黄灯光下柔和散开",
+    "camera": "略高的侧面四分之三广角构图，带出整洁灶台与餐桌景深",
     "promptTokens": [
-      "kitchen",
-      "cooking",
-      "apron",
-      "holding spoon",
-      "tasting food",
-      "blowing on food",
-      "steam",
-      "domestic",
-      "medium shot",
+      "leaning on counter",
+      "holding ladle",
+      "looking down",
+      "home kitchen",
+      "simmering curry",
+      "enamel pot",
+      "rising steam",
+      "wooden ladle",
+      "cutting board",
+      "diced carrots",
+      "spice jars",
+      "tasting bowl",
+      "folded linen cloth",
+      "recipe note",
+      "spoon rest",
+      "open shelves",
+      "ceramic dishes",
+      "twilight window",
+      "warm pendant light",
+      "cool twilight glow",
+      "cozy interior",
+      "wooden counter",
+      "home cooking",
+      "slightly elevated angle",
       "three-quarter view",
-      "slightly high angle",
-      "looking back",
-      "standing",
-      "stove",
-      "smile",
-      "sunlight",
-      "warm lighting"
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "sceneTags": [
       "kitchen",
@@ -50,12 +61,47 @@
       "high_angle",
       "looking_back"
     ],
-    "promptProse": "Seen from a slightly high three-quarter angle over the sunlit kitchen counter, Chizuru stands by the stove in a simple apron, turning back after gently blowing on a steaming spoonful of hot stew and extending it with a warm, encouraging smile.",
+    "promptProse": "She leans lightly against the edge of a warm wooden kitchen counter beside a simmering enamel pot, lifting a wooden ladle close to blow softly across the curling steam while looking down at the rich amber curry. A cutting board scattered with diced carrots, ceramic spice jars, and a porcelain tasting bowl occupy the foreground and midground. Everyday cooking clutter includes a folded linen cloth, a folded paper recipe note, and a tiny wooden spoon rest speckled with spice. Gleaming stainless stovetop fixtures align along the left edge, open dishware shelves frame the right wall, and a fading twilight window glows quietly above the sink in the background. Warm pendant light enriches soft homey shadows against cool twilight window hues as fragrant steam curls upward, framed in a slightly elevated three-quarter candid wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Captured from a slightly high three-quarter angle beside the sunlit kitchen stove, Chizuru turns back in her simple apron after blowing on a steaming spoonful of curry. She offers the spoon toward the viewer with a gentle, domestic smile in warm daylight."
+    "animaCaption": "She leans lightly against a warm wooden kitchen counter, looking down calmly while blowing gently across a wooden ladle of steaming amber curry. A wooden cutting board with carrots, ceramic spice jars, and a porcelain tasting bowl anchor the midground. Small details include a folded linen cloth, paper recipe note, and wooden spoon rest. Stainless stovetop fixtures line the left, open wooden shelves hold ceramic dishes right, and a twilight window glows softly behind. Warm pendant light softens cool window hues through rising steam, in a candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "simmering enamel pot releasing curling clouds of warm steam",
+        "bbox": [
+          0.46,
+          0.1,
+          0.78,
+          0.34
+        ]
+      },
+      {
+        "caption": "wooden cutting board holding diced carrots and small ceramic spice jars",
+        "bbox": [
+          0.62,
+          0.62,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "open wooden wall shelves neatly stacked with white ceramic bowls",
+        "bbox": [
+          0.08,
+          0.68,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

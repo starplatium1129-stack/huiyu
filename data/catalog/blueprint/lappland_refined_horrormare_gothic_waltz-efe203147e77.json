@@ -1,42 +1,57 @@
 {
   "kind": "blueprint",
   "id": "lappland_refined_horrormare_gothic_waltz",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 672,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "在旋转舞步中单手轻撩黑色蕾丝眼罩面具，黑红礼裙飞扬，优雅而危险地微笑",
-    "camera": "full-body shot",
+    "action": "倚靠在舞厅大理石廊柱边，单手轻撩手中的雕花蕾丝眼罩面具，侧目望向高处水晶吊灯。",
+    "camera": "low-angle diagonal wide shot framed past a foreground marble pillar, deep cinematic shadows",
     "category": "宴会舞会",
     "characterId": "lappland_arknights",
     "coverageTags": [
       "iconic"
     ],
-    "description": "叙拉古黑帮假面舞会的华丽大厅内，金色烛台与暗红玫瑰交织出奢靡的死亡气息。拉普兰德身着黑红渐变的哥特蕾丝晚礼裙，修长戴着黑皮手套的手指轻轻挑起面具一角，在旋转的舞步中朝博士递上一个致命优雅的微笑——「在这场虚伪的宴会上……只有与你的这支舞，是真实的。」",
+    "description": "叙拉古贵族假面舞会大厅幽暗华丽，烛台与水晶吊灯在深色大理石柱间投下摇曳暗影。她倚靠在廊柱边轻撩手中的蕾丝面具，侧目冷峻地望向高悬的璀璨灯火。",
     "id": "lappland_refined_horrormare_gothic_waltz",
-    "lighting": "金色水晶吊灯与暗红玫瑰烛光微晕",
-    "location": "叙拉古贵族假面舞会大厅",
-    "mood": "致命优雅",
+    "lighting": "dramatic chiaroscuro candlelight from wrought-iron chandeliers contrasted with cold moonlight filtering through tall gothic arches",
+    "location": "Syracusan gothic aristocratic masquerade ballroom at night",
+    "mood": "theatrical, enigmatic, aristocratic gothic night",
     "negativeTokens": [],
     "outfitId": "refined_horrormare",
-    "promptProse": "In the middle of a turning step, she lifts one edge of her lace mask and smiles toward the viewer, her gown fanning out under the chandeliers.",
+    "promptProse": "She leans lazily against a dark fluted marble column, lifting an ornate black lace masquerade mask between two fingers while gazing sideways toward the flickering chandelier. On a narrow gilded console table stand a crystal decanter of ruby wine, a dripping silver candelabra, and a velvet-lined invitation folio. Moody clutter touches the stone base, including a snapped white rose stem, scattered metallic confetti specks, and dried wax droplets along the lip. To the left tall gothic windows cast pale silver moonlight across checkered tiles, to the right crimson velvet curtains flank shadowed archways, and gilded balcony tiers recede into warm haze in the background. Rich amber flame glow collides with cold slate moonlight as wax smoke rises in a low-angle diagonal wide shot.",
     "promptTokens": [
-      "dancing",
-      "spinning",
-      "holding mask",
-      "lace mask",
-      "swirling dress",
-      "dangerous smile",
-      "looking at viewer",
-      "ballroom",
-      "chandelier",
-      "candlelight",
-      "warm lighting",
-      "night",
-      "full body"
+      "leaning against pillar",
+      "holding lace mask",
+      "looking to the side",
+      "off-camera gaze",
+      "dark marble column",
+      "masquerade mask",
+      "gilded console table",
+      "wine decanter",
+      "silver candelabra",
+      "dripping wax",
+      "invitation folio",
+      "snapped white rose",
+      "metallic confetti",
+      "checkered tile floor",
+      "gothic lancet windows",
+      "crimson velvet curtains",
+      "tiered balconies",
+      "crystal chandelier",
+      "candlelight haze",
+      "silver moonlight",
+      "chiaroscuro contrast",
+      "rising smoke wisp",
+      "aristocratic ballroom",
+      "low-angle view",
+      "diagonal composition",
+      "wide shot",
+      "deep shadows",
+      "cinematic atmosphere"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "ballroom",
       "chandelier",
@@ -49,7 +64,42 @@
       "wolf_ears"
     ],
     "timeOfDay": "夜晚",
-    "title": "拉普兰德 · 典雅噩兆的血色华尔兹",
-    "animaCaption": "Mid-turn in a sweeping masquerade waltz, Lappland lifts one corner of her black lace mask with a gloved hand and flashes a poised, dangerous smile as her crimson velvet gown flares wide. Golden chandeliers and dark candlelight shimmer across the grand ballroom."
+    "title": "拉普兰德 · 假面舞会的蕾丝面具侧颜",
+    "animaCaption": "She leans against a dark fluted marble column, lifting an ornate black lace masquerade mask lightly with two fingers while gazing sideways toward the flickering chandelier. A gilded console table holds a crystal wine decanter, a dripping silver candelabra, and an invitation folio. A snapped rose stem, faint confetti specks, and dried candle wax mark the stone ledge. Tall gothic windows admit pale moonlight on the left, crimson curtains frame archways on the right, and dimly lit balconies vanish behind. Warm candlelight fights cold silver moonlight in a low-angle diagonal wide shot.",
+    "mossCharacterBox": [
+      0.15,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "gilded console table with crystal wine decanter and candelabra",
+        "bbox": [
+          0.54,
+          0.6,
+          0.92,
+          0.88
+        ]
+      },
+      {
+        "caption": "tall gothic lancet window washed with cool silver moonlight",
+        "bbox": [
+          0.04,
+          0.02,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "heavy crimson velvet drapery framing arched ballroom gallery",
+        "bbox": [
+          0.06,
+          0.74,
+          0.76,
+          0.98
+        ]
+      }
+    ]
   }
 }

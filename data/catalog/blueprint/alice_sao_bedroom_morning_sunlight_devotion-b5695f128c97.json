@@ -1,51 +1,94 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_bedroom_morning_sunlight_devotion",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2694,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "alice_sao_bedroom_morning_sunlight_devotion",
     "characterId": "alice_sao",
     "outfitId": "silk_sanctuary_nightgown",
-    "title": "爱丽丝 · 晨曦木屋的白被金发初醒",
+    "title": "爱丽丝 · 晨曦木屋的初醒静好",
     "category": "私密温存",
-    "description": "卢利特郊外静谧小木屋的卧室内，初升的晨曦如融金般洒在洁白的大床上。爱丽丝侧卧在被褥间，一头璀璨的金色长发如波浪般铺满枕头。贴身的真丝睡袍领口微开，展现出如象牙般光洁的香肩与优美锁骨。这位曾立于世界顶点的骑士，此刻双眸泛着动人清光，向你伸出纤细的手掌，轻声呼唤着清晨的安宁。",
-    "action": "侧卧在晨曦被褥间，金发散落枕畔，伸手探向镜头，眉眼温柔动情",
-    "recommendedSize": "832x1216",
-    "location": "rustic sun-drenched wooden cabin bedroom overlooking mountain forest",
+    "description": "山林晨光穿过木窗洒满粗木卧房，她侧卧在蓬松的白色被褥间，金色长发散落枕畔，目光柔和地望向窗外晃动的松枝。",
+    "action": "侧卧于温暖晨光被褥中，指尖轻搭软被边缘，神情安详地望向木窗外的翠绿林海",
+    "recommendedSize": "1536x960",
+    "location": "俯瞰山林的质朴阳光木屋卧室",
     "timeOfDay": "morning",
-    "lighting": "warm brilliant golden morning sunbeams pouring into the wooden bedroom",
-    "camera": "medium_shot",
-    "mood": "宁静与神圣",
-    "promptProse": "Lying leisurely on a sunlit wooden cabin bed, Alice reaches a gentle hand forward from beneath white sheets. Her flowing golden locks spread across the pillows as her bare shoulders catch the warm morning glow in tender silence.",
+    "lighting": "清透金色晨光斜射在白色床品与原木墙面上，阴影干净柔和",
+    "camera": "微俯角四分之三广角取景，纵深延展至窗外远山雾气",
+    "mood": "明净、温柔、令人安心的清晨氛围",
+    "promptProse": "She reclines lazily on her side atop the sun-warmed white duvet in the rustic wooden cabin, looking off toward swaying pine branches outside the window. A plump linen pillow cushions her head beside a folded wool blanket and a handmade clay mug on the timber ledge. A small wooden hairbrush, a folded paper bookmark, and a couple of stray sunlit petals rest on the bedside stool. On the left, rough-hewn log walls frame a narrow timber door, while on the right tall open shutters overlook misty green mountains in the bright background. Golden morning sunbeams slice across cool indoor shadows as sheer linen curtains flutter gently, photographed from a slightly elevated three-quarter wide view.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "nightgown",
-      "slip dress",
-      "bare shoulders",
-      "collarbone",
-      "lying on bed",
-      "bed sheets",
-      "pillow",
-      "reaching out",
-      "morning light",
-      "sunbeam",
-      "bedroom",
-      "blush",
-      "sweet smile",
-      "looking at viewer",
-      "medium shot"
+      "reclining on side",
+      "looking out window",
+      "off-camera gaze",
+      "white duvet",
+      "linen pillow",
+      "folded wool blanket",
+      "clay mug",
+      "wooden cabin",
+      "log walls",
+      "timber door",
+      "wooden hairbrush",
+      "paper bookmark",
+      "bedside stool",
+      "open shutters",
+      "pine branches",
+      "misty mountains",
+      "golden morning light",
+      "sunbeams",
+      "cool indoor shadows",
+      "fluttering curtain",
+      "lighting contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Alice reaching out from a sunlit bed in a white silk nightgown with golden hair splayed.",
+    "animaCaption": "She reclines sideways on a white duvet in the wooden cabin, looking out toward swaying pine branches. A linen pillow supports her head beside a folded wool blanket and a clay mug on the ledge. A wooden hairbrush, a paper bookmark, and stray petals scatter on the bedside stool. Log walls frame a timber door on the left, while open shutters reveal misty green mountains on the right background. Golden morning sunbeams contrast with cool indoor shadows as curtains flutter in a slightly elevated three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.18,
+      0.22,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "open wooden shutters overlooking misty mountains",
+        "bbox": [
+          0.06,
+          0.66,
+          0.5,
+          0.98
+        ]
+      },
+      {
+        "caption": "clay mug and wooden hairbrush on bedside stool",
+        "bbox": [
+          0.56,
+          0.68,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "rough-hewn log wall and narrow timber door",
+        "bbox": [
+          0.1,
+          0.02,
+          0.86,
+          0.2
+        ]
+      }
+    ]
   }
 }

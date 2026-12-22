@@ -1,60 +1,97 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_balcony_sunset_laundry",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2228,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-08T12:36:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "rossweisse_balcony_sunset_laundry",
     "characterId": "rossweisse",
     "outfitId": "nordic_casual_cardigan",
-    "title": "罗丝薇瑟 · 暮色阳台的晾衣回眸",
+    "title": "罗丝薇瑟 · 暮色阳台的晾衣小憩",
     "category": "现代日常",
-    "description": "微风轻拂的高楼阳台上，白被单在金色晚霞中翻飞。挂好最后一角被单的罗丝薇瑟抬手将吹乱的银发别在耳后，回眸望向端来红茶的你，眼神中流淌着岁月静好的深情。",
-    "recommendedSize": "832x1216",
-    "location": "breezy apartment balcony with drying laundry against sunset city skyline",
-    "action": "抬手将吹乱的银发别在耳后，回眸望向端来红茶的你，眼神中流淌着岁月静好的深情",
+    "description": "夕阳金红染透都市天际线，她俯身在阳台晾衣篮旁用木夹固定被晚风吹动的白床单。",
+    "recommendedSize": "1536x960",
+    "location": "俯瞰晚霞天际线的高层公寓阳台",
+    "action": "俯身在阳台晾衣篮旁用木夹固定飘动的白床单",
     "timeOfDay": "sunset",
-    "lighting": "golden hour sunset light highlighting silver hair and fluttering sheets",
-    "camera": "warm three-quarter medium shot on breezy sunset apartment balcony framed by fluttering white sheets",
-    "mood": "温存与宁静",
-    "promptProse": "Framed in a warm three-quarter medium shot on a breezy high-rise apartment balcony overlooking the sunset skyline, Rossweisse pauses after pinning crisp white bedsheets to the line, raising one hand to tuck windblown silver hair behind her ear while turning back toward the viewer with a serene, loving smile. Golden-hour sunset light glows softly through the billowing sheets.",
+    "lighting": "炽热橘金夕阳斜射阳台，与白床单透光阴影形成明亮暖冷对照",
+    "camera": "略高俯角三分之四广角抓拍，浅景深，横图构图",
+    "mood": "松弛温暖的居家时刻",
+    "promptProse": "Leaning forward beside a plastic laundry basket resting on a tiled apartment balcony, she looks slightly upward while clipping a wooden clothespin onto a billowing crisp white bedsheet. A small dish of spare wooden pegs and a watering can sit on the low concrete ledge beside potted rosemary herbs. Stray clothespins scatter across the basket rim, damp water droplets glisten near the balcony drain, and pale sunlit tiles catch drifting lint near her feet. Billowing white sheets hang across steel lines to the left, while the glass balcony railing opens onto a sprawling sunset skyline of high-rises on the right. Golden-orange dusk sunlight backlights translucent fabric edges against cool blue city shadows as a brisk evening breeze ripples the bedsheet, captured from a slightly elevated three-quarter candid wide angle with depth of field.",
     "promptTokens": [
-      "apartment balcony",
+      "1girl",
+      "leaning forward",
+      "looking up",
+      "pinning laundry",
+      "clothespin",
+      "white bedsheet",
       "clothesline",
-      "fluttering white bedsheets",
-      "city skyline sunset",
-      "standing",
-      "tucking silver hair behind ear",
-      "looking back",
-      "looking at viewer",
-      "tender peaceful smile",
-      "evening breeze",
+      "laundry basket",
+      "balcony",
+      "apartment",
+      "potted plant",
+      "ceramic dish",
+      "glass railing",
+      "city skyline",
+      "high-rise",
       "sunset",
       "golden hour",
-      "warm backlit glow",
-      "medium shot",
+      "orange sky",
+      "backlighting",
+      "wind",
+      "billowing fabric",
+      "tiled floor",
+      "domestic life",
+      "warm lighting",
+      "cool shadows",
+      "slightly elevated",
       "three-quarter view",
-      "depth of field"
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "In a warm three-quarter medium shot on a breezy sunset balcony with fluttering white sheets, she tucks windblown silver hair behind her ear and turns back with a tender smile in golden-hour light.",
+    "animaCaption": "Leaning forward beside a balcony laundry basket, she looks up gently while fastening a wooden clothespin onto a billowing white bedsheet. Spare pegs in a ceramic dish and a potted rosemary plant sit along the concrete sill near her feet. Moisture specks glisten near the floor drain beside slightly tangled line ropes. Crisp white sheets sway across steel wires to the left, while a glass railing reveals the glowing sunset city skyline on the right. Warm amber sunset light illuminates the sheer fabric against cool violet shadows as evening wind lifts the corners, framed in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "sceneTags": [
-      "apartment_balcony",
-      "laundry",
-      "white_sheets",
-      "standing",
-      "tucking_hair",
-      "looking_back",
-      "gentle_smile",
-      "sunset",
-      "golden_hour",
-      "medium_shot"
+    "mossCharacterBox": [
+      0.14,
+      0.36,
+      0.88,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "billowing crisp white bedsheet hung on steel line",
+        "bbox": [
+          0.06,
+          0.03,
+          0.72,
+          0.33
+        ]
+      },
+      {
+        "caption": "plastic laundry basket overflowing with folded linen",
+        "bbox": [
+          0.64,
+          0.38,
+          0.94,
+          0.61
+        ]
+      },
+      {
+        "caption": "potted rosemary herbs and dish of wooden pegs",
+        "bbox": [
+          0.58,
+          0.68,
+          0.87,
+          0.91
+        ]
+      }
     ]
   }
 }

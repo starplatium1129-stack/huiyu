@@ -1,55 +1,98 @@
 {
   "kind": "blueprint",
   "id": "la_folia_open_air_jacuzzi_intimacy",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2200,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "la_folia_open_air_jacuzzi_intimacy",
     "characterId": "la_folia_rihavein",
     "outfitId": "cruise_ship_gold_bikini",
-    "title": "拉·芙利亚 · 露天按摩浴缸的金辉水汽",
+    "title": "露天露台的金辉水汽",
     "category": "私密温存",
-    "description": "游轮顶层露天私人甲板上，温热的按摩浴缸翻滚着绵密的气泡。拉·芙利亚身穿华丽的金色系带比基尼靠在池边，银白长发被水汽微微润湿。星空璀璨海风清凉，她仰起修长的天鹅颈轻舒玉臂，水珠从精致锁骨滚落，皇女以无可比拟的尊贵气度展现着极致的美丽。",
-    "recommendedSize": "832x1216",
-    "location": "private rooftop open-air jacuzzi under starry sky",
-    "action": "身穿华丽的金色系带比基尼靠在池边，银白长发被水汽微微润湿，星空璀璨海风清凉",
+    "description": "星空下的私人屋顶露天按摩池畔，温热白雾随晚风袅袅升腾，她倚在温润石质池沿内侧，目光静静望向远处星海。",
+    "recommendedSize": "1536x960",
+    "location": "星空璀璨的私人屋顶露天石砌按摩浴池",
+    "action": "斜倚在温润石砌池沿，一手轻搭池边扶手，偏头仰望夜空繁星",
     "timeOfDay": "night",
-    "lighting": "soft underwater jacuzzi LEDs illuminating rising bubbles and mist under starlight",
-    "camera": "medium_shot",
-    "mood": "奢华端庄",
-    "promptProse": "Relaxing in a steamy rooftop jacuzzi on a cruise ship beneath a starry sky, La Folia glows in a shimmering gold bikini. Water droplets glisten on her collarbones as she looks over her shoulder with royal poise.",
+    "lighting": "水下暖金射灯映亮微起涟漪的泉水与升腾水汽，深邃星空与海风夜色形成通透冷暖对比",
+    "camera": "微俯角宽画幅构图，沿石砌池沿斜向取景，景深层次自然过渡至远方海平线",
+    "mood": "微醺、浪漫、开阔宁静的深夜屋顶氛围",
+    "promptProse": "She leans back softly along the smooth stone rim of the outdoor jacuzzi, her head tilted to the side as she gazes out toward the distant starry horizon. Warm rippling water fills the foreground basin around a wooden deck tray holding two tall glass tumblers and a flickering lantern. A neatly folded linen cloth sits near the dry corner of the ledge beside a ceramic aroma dish and scattered water droplets glistening on dark slate tiles. On the left a low glass balustrade opens directly to the night ocean, while wooden pergola beams rise on the right and potted palms frame the shadowed background terrace. Underwater amber lamps illuminate rising curls of steam against the cool indigo sky, captured in a slightly elevated candid wide shot with natural depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "bikini",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "jacuzzi",
-      "hot tub",
-      "bubbles",
-      "steam",
-      "deck",
-      "night sky",
-      "stars",
-      "wet skin",
-      "wet hair",
-      "aristocratic smile",
-      "looking at viewer",
-      "medium shot",
-      "starlight",
-      "glow",
-      "soft lighting"
+      "leaning against rim",
+      "looking away",
+      "off-camera gaze",
+      "outdoor jacuzzi",
+      "warm water",
+      "rising steam",
+      "rippling surface",
+      "stone basin",
+      "slate tiles",
+      "water droplets",
+      "wooden deck tray",
+      "glass tumblers",
+      "glowing lantern",
+      "folded linen cloth",
+      "ceramic aroma dish",
+      "glass balustrade",
+      "starry night sky",
+      "wooden pergola",
+      "potted palms",
+      "distant ocean",
+      "underwater amber light",
+      "cool indigo night",
+      "soft mist motion",
+      "rooftop terrace",
+      "candid wide shot",
+      "slightly elevated angle",
+      "three-quarter view",
+      "depth of field",
+      "cinematic night",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "La Folia relaxing in a steamy rooftop jacuzzi in a gold bikini under the stars.",
+    "animaCaption": "She leans back against the smooth stone rim of an outdoor jacuzzi, turning her gaze sideways toward the distant starry sky. Warm bubbling water fills the stone basin next to a wooden tray holding glass tumblers and a small glowing lantern. A folded linen cloth, a ceramic aroma dish, and glistening water droplets rest on the dark slate ledge nearby. A glass balustrade opens to the ocean on the left, wooden pergola beams stand on the right, and potted palms line the background terrace. Golden underwater light cuts through rising steam under an indigo sky, shot from a slightly elevated candid wide angle.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.84,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "a wooden tray with two glass tumblers and a small lantern on the stone edge",
+        "bbox": [
+          0.58,
+          0.08,
+          0.86,
+          0.34
+        ]
+      },
+      {
+        "caption": "a folded linen cloth and ceramic dish on the dark slate ledge",
+        "bbox": [
+          0.62,
+          0.72,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "potted palm foliage beside wooden pergola beams at the right terrace",
+        "bbox": [
+          0.08,
+          0.7,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

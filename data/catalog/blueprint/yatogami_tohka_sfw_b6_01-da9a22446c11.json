@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "yatogami_tohka_sfw_b6_01",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 84,
   "createdAt": null,
-  "updatedAt": "2026-12-08T13:05:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "yatogami_tohka_sfw_b6_01",
     "title": "夜刀神十香 · 面包店的黄豆粉面包",
     "category": "日常生活",
     "characterId": "yatogami_tohka",
     "outfitId": "sfw_school",
-    "description": "面包店玻璃柜前，她整个人贴上去盯着新出炉的黄豆粉面包，眼睛亮得像发现宝物；买到之后当场咬下一大口，幸福到头顶的蝴蝶结都在晃。",
-    "location": "面包店玻璃柜前",
-    "action": "双手拿着纸袋里的黄豆粉面包，在面包店展示柜旁满足地咬下第一口",
+    "description": "白日温暖的街边面包店里，她坐在玻璃展示柜旁的高脚木凳上，双手捧着牛皮纸袋里的黄豆粉面包，低头满足地准备咬下第一口。",
+    "location": "暖黄温馨的面包店玻璃柜前",
+    "action": "坐在展示柜旁的小圆凳上，双手小心捧稳牛皮纸袋装的黄豆粉面包，低头露出期待又幸福的明亮笑容",
     "timeOfDay": "日间",
-    "lighting": "warm inviting bakery display lighting and bright daytime storefront light",
-    "camera": "cheerful three-quarter medium shot beside warmly lit bakery glass pastry case",
-    "mood": "自然日常",
+    "lighting": "白日柔和自然光透过明亮橱窗洒满面包架，与玻璃柜内暖黄射灯形成诱人而通透的色彩",
+    "camera": "略微抬高的斜侧广角，将琳琅满目的面包托盘与温馨木店纵深自然呈现，宽画幅",
+    "mood": "满足、单纯、散发黄豆粉与烤面包甜香的明媚日常",
     "sceneTags": [
       "bakery",
       "display_case",
@@ -30,26 +30,38 @@
       "shop_light",
       "medium_shot"
     ],
-    "promptProse": "Framed in a cheerful three-quarter medium shot beside the glass display case of a sunlit bakery, Tohka stands cradling a freshly baked kinako bread in its paper sleeve with both hands, taking an eager, delighted first bite with sparkling eyes and pure bliss under warm shop lights.",
+    "promptProse": "She sits happily on a round wooden cafe stool beside a glowing bakery display case, cradling a warm kinako-dusted bread roll wrapped in kraft paper with both hands while looking down with an eager smile. Inside the glass case gleam rows of golden croissants, round melon buns arranged on dark trays, and neat chalkboard price tags clipped to wooden pegs. Details include fine beige powder scattered onto the paper rim, a metal pair of pastry tongs resting in a tray, and slight flour prints along the counter edge. To the left, tall wooden baskets hold crusty baguettes beneath warm hanging bulbs; to the right, a sunlit storefront window opens onto bright street trees; behind, a tiled counter alcove reveals rising oven warmth. Warm golden case lights contrast against crisp daylight shadows as faint crumbs settle across the paper bag, in a selevated three-quarter wide shot.",
     "promptTokens": [
-      "bakery interior",
-      "glass pastry display case",
-      "standing",
-      "holding kinako bread in paper sleeve",
-      "both hands",
-      "taking big bite",
-      "eating",
-      "sparkling delighted eyes",
-      "blissful happy smile",
-      "daytime",
-      "warm display case lighting",
-      "bright shop daylight",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "sitting on wooden stool",
+      "looking down smiling",
+      "holding paper bread bag",
+      "kinako dusted bread",
+      "kraft paper bag",
+      "glass bakery display case",
+      "golden croissants",
+      "round melon buns",
+      "dark baking trays",
+      "chalkboard price tags",
+      "fine beige powder",
+      "metal pastry tongs",
+      "woven bread baskets",
+      "crusty baguettes",
+      "hanging warm bulbs",
+      "sunlit storefront window",
+      "street trees outside",
+      "tiled bakery wall",
+      "morning natural daylight",
+      "warm golden spotlights",
+      "soft bread crumbs",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "cheerful cozy bakery",
+      "natural wood tones",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -58,6 +70,41 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "In a cheerful three-quarter medium shot beside a bakery display case, she stands holding kinako bread in both hands taking a blissful first bite with sparkling delighted eyes in warm shop light."
+    "animaCaption": "She sits on a wooden stool beside a bakery case, holding a kinako bread roll inside kraft paper while looking down eagerly. Golden croissants, melon buns, and small chalkboard tags fill the glass counter. Fine powder flecks, metal tongs, and light flour marks add authentic detail. Bread baskets line the left wall, sunlit trees show through the window right, and a tiled oven alcove glows behind. Warm golden lighting meets crisp daylight in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass bakery display case",
+        "bbox": [
+          0.46,
+          0.56,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "kraft bag with dusted bread",
+        "bbox": [
+          0.42,
+          0.34,
+          0.62,
+          0.52
+        ]
+      },
+      {
+        "caption": "woven baskets of baguettes",
+        "bbox": [
+          0.18,
+          0.08,
+          0.62,
+          0.26
+        ]
+      }
+    ]
   }
 }

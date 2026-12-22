@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "virtuosa_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3165,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:29:48.202513500+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "virtuosa_arknights_swimsuit_allure",
     "characterId": "virtuosa_arknights",
-    "title": "塑心 · 潮汐共振的欲望回响",
+    "title": "塑心 · 潮汐洞穴的共鸣回响",
     "category": "夏日海滩",
-    "action": "赤足倚在湿润的玄武岩石壁旁，单手轻抚过浸润海水的岩壁，闭目倾听海浪在洞穴内共鸣的轰鸣，嘴角勾起探求灵魂深处欲望的微讽而沉醉的微笑",
-    "location": "海浪激荡的黑色玄武岩海蚀洞穴口",
+    "action": "坐在湿润玄武岩壁旁轻抚岩石表面，微侧首闭目倾听潮汐回声",
+    "location": "海浪激荡的黑色玄武岩海蚀洞口",
     "timeOfDay": "黄昏",
-    "lighting": "阴郁暮色穿过洞口投射下的戏剧化冷光",
-    "camera": "three quarter view, medium shot",
-    "mood": "哲学深邃、诱导放纵、高贵不可捉摸",
+    "lighting": "洞外落日余晖将海浪染成深邃金紫，洞内暗青岩壁泛着湿润水光",
+    "camera": "略低的四分之三角度广角构图，洞口框景出壮阔暮色海面",
+    "mood": "深邃、迷离、灵魂共振般的静谧",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "玄武岩海蚀洞前波涛轰鸣的阴沉黄昏。塑心身着黑曜乐章不对称天鹅绒挂脖连身泳装，赤足伫立在湿漉的黑石壁旁。她指尖抚过潮湿石面，倾听着洞窟回响的浪潮，嘴角泛起探视灵魂深处本能与欲望的沉醉笑意，在冷冽风暴前散发着不可抗拒的哲学诱惑。",
+    "description": "黄昏的海浪在黑色玄武岩海蚀洞口回响，她坐在湿润光滑的玄武岩石台边，指尖轻抚过浸润海水的石壁，微微闭目倾听海浪共鸣，嘴角勾起浅淡微笑。",
     "outfitId": "obsidian_cello_monokini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,23 +37,37 @@
       "temptress"
     ],
     "promptTokens": [
-      "standing",
-      "leaning against wall",
-      "hand on rock",
-      "closed eyes",
-      "enigmatic smile",
+      "1girl",
+      "sitting on rock",
+      "eyes closed",
+      "touching stone",
       "sea cave",
       "basalt columns",
-      "wet rocks",
-      "crashing waves",
-      "twilight",
-      "cool lighting",
-      "three quarter view",
-      "medium shot"
+      "wet rock",
+      "tide pool",
+      "dark pebbles",
+      "driftwood",
+      "sea foam",
+      "salt crust",
+      "shells",
+      "cave entrance",
+      "ocean waves",
+      "sunset horizon",
+      "amber reflection",
+      "indigo clouds",
+      "deep shadows",
+      "golden rim light",
+      "serene smile",
+      "dramatic nature",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Virtuosa leans barefoot against wet geometric basalt columns at the entrance of a dark sea cave at twilight, wearing an obsidian-black velvet monokini with a single sheer mesh sleeve and braided gold waist cords. Resting one palm on the glistening rock with eyes closed in an enigmatic, knowing smile, she listens to crashing waves framed by cold dusk light.",
-    "animaCaption": "Leaning barefoot against wet black basalt columns at the mouth of a sea grotto in an asymmetric black velvet monokini with braided gold waist cords, she trails one hand along the damp stone and smiles with eyes closed to the roar of the surf. Cold twilight from the cave opening carves high-contrast highlights across her figure.",
+    "promptProse": "She sits quietly along a smooth damp ledge inside the mouth of a black basalt sea cave, letting her fingertips trail gently across the wet stone wall while tilting her head aside with eyes closed to listen to the echoing surf. Shallow swirling tide pools glisten near scattered dark pebbles and a weathered wooden driftwood branch wedged by the rock. Delicate ribbons of white sea foam, glistening salt crusts, and tiny limpet shells cling along the glossy volcanic walls. Towering jagged basalt columns frame the left cave entrance while boundless amber sunset waves and indigo clouds surge outside to the right. Deep slate cavern shadows clash vividly against glowing golden water reflections in a low-angle three-quarter candid wide shot with lush depth of field.",
+    "animaCaption": "She sits on a damp black basalt cave ledge trailing her fingers along wet stone, tilting her head aside with eyes closed listening to echoing surf. Swirling tide pools glisten beside dark pebbles and weathered driftwood. Sea foam, salt crusts, and tiny shells cling to volcanic rock. Jagged basalt columns frame the left, while amber sunset waves surge outside to the right. Deep cave shadows clash with golden water reflections in a low-angle three-quarter candid wide shot.",
     "nsfwTokens": [
       "black monokini",
       "one-piece swimsuit",
@@ -63,6 +77,41 @@
       "gold cords",
       "barefoot"
     ],
-    "nsfwProse": "She wears an obsidian-black velvet halter monokini with one asymmetric sheer mesh sleeve and braided golden cords wrapped at the waist."
+    "nsfwProse": "She wears an obsidian-black velvet halter monokini with one asymmetric sheer mesh sleeve and braided golden cords wrapped at the waist.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "towering jagged black basalt columns framing the shadowed cave wall",
+        "bbox": [
+          0.06,
+          0.02,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "shallow swirling tide pools gleaming beside dark wet pebbles",
+        "bbox": [
+          0.72,
+          0.08,
+          0.94,
+          0.42
+        ]
+      },
+      {
+        "caption": "boundless amber sunset waves surging past the rocky cave mouth",
+        "bbox": [
+          0.18,
+          0.72,
+          0.72,
+          0.97
+        ]
+      }
+    ]
   }
 }

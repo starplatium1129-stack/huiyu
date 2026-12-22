@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_sfw_b8_05",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1668,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "yanami_anna_sfw_b8_05",
-    "title": "八奈见杏菜 · 海边薯条防波堤",
+    "title": "八奈见杏菜 · 海边防波堤的薯条时光",
     "category": "海滨度假",
     "characterId": "yanami_anna",
     "outfitId": "sfw_beach",
-    "description": "杏菜穿着蓝色泳装坐在防波堤上，怀里抱着一大盒薯条和冰茶；海风吹走一张餐巾，她伸手按住食物，随后把最大的一根薯条朝镜头递来，眼神写满“这是最甜的一根”。",
-    "location": "beach food-truck seawall",
-    "action": "防波堤上护住薯条不被海风吹走，挑出最大一根递给镜头",
+    "description": "微风轻拂的夏日海边防波堤上，她坐于混凝土堤沿一手护住膝头薯条盒不被海风吹走，拈起薯条侧望浪花。",
+    "location": "海边餐车旁防波堤",
+    "action": "坐在防波堤上护住膝头薯条盒，拈起一根薯条望向海浪",
     "timeOfDay": "日间",
-    "lighting": "bright noon light with crisp wave sparkle",
-    "camera": "medium shot, horizontal framing",
-    "mood": "食物与假日都要大份的活力",
+    "lighting": "日间明亮清爽的海面阳光洒下，水泥堤面与蔚蓝海浪反差鲜明",
+    "camera": "低角度广角斜侧拍，海天辽阔虚化",
+    "mood": "爽朗、自由、夏日感",
     "sceneTags": [
       "swimsuit",
       "blue_swimsuit",
@@ -30,27 +30,41 @@
       "generous_grin",
       "noon"
     ],
-    "promptProse": "Yanami steadies the fries box on her lap with one hand and offers the largest fry toward the viewer with the other. Iced tea rests beside her on the breakwater as noon sunlight sparkles over the waves.",
+    "promptProse": "She sits sideways along a sun-bleached concrete beach seawall bracing one hand around a paper box of golden fries against the breeze, holding a single fry while looking sideways at rolling waves. A chilled plastic soda cup with a bent straw, two small ketchup packets, and a wooden skewer rest neatly beside her along the wide concrete ledge. Wind-blown dry sand grains, a stray damp paper napkin pinned beneath the cup, and faint salt crusts cling to the rough seawall edge near her feet. Foaming turquoise surf stretches across the bright left background horizon, while a pastel painted coastal food truck parks beneath distant umbrellas on the right. Crisp summer midday sunlight contrasts brightly with cool cobalt sea shadows as breeze ruffles the napkin in a low-angle candid wide shot.",
     "promptTokens": [
-      "sitting",
-      "breakwater",
-      "ocean",
-      "french fries",
-      "holding food",
-      "offering food",
-      "iced tea",
-      "wind",
-      "smile",
-      "looking at viewer",
-      "outdoors",
-      "noon",
-      "sunlight",
-      "bright lighting",
-      "water reflection",
-      "medium shot"
+      "sitting on seawall",
+      "holding fries box",
+      "looking at ocean",
+      "off-camera gaze",
+      "photo background",
+      "beach seawall",
+      "summer daytime",
+      "golden french fries",
+      "iced soda cup",
+      "bent straw",
+      "ketchup packets",
+      "paper napkin",
+      "weathered concrete",
+      "dry sand grains",
+      "salt crusts",
+      "turquoise surf",
+      "rolling waves",
+      "coastal food truck",
+      "beach umbrellas",
+      "blue summer sky",
+      "crisp midday sunlight",
+      "cobalt sea shadows",
+      "ocean breeze",
+      "carefree snack",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid composition",
+      "depth of field",
+      "bright coastal palette",
+      "realistic outdoor"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -60,6 +74,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "Perched on the seaside breakwater beside an iced tea, she steadies a box of fries on her lap and holds out the biggest fry toward the viewer. Crisp noon sunlight sparkles across the wind-swept waves."
+    "animaCaption": "She sits on a bright concrete seawall shielding a cardboard box of golden fries with one hand, lifting a fry while gazing sideways toward ocean waves. An iced soda cup with a straw, ketchup packets, and a folded napkin sit carefully along the rough stone ledge. Blown beach sand grains and faint sea-salt streaks cling to the weathered concrete near her feet. Rolling turquoise surf brightens the left horizon, while a coastal food truck and beach umbrellas stand on the right. Bright summer sunlight balances cool cobalt shadows in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.29,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "foaming turquoise ocean waves stretching across left horizon",
+        "bbox": [
+          0.12,
+          0.02,
+          0.72,
+          0.27
+        ]
+      },
+      {
+        "caption": "coastal food truck parked beneath umbrellas on right beach",
+        "bbox": [
+          0.36,
+          0.7,
+          0.88,
+          0.97
+        ]
+      },
+      {
+        "caption": "iced soda cup and ketchup packets resting on seawall ledge",
+        "bbox": [
+          0.68,
+          0.04,
+          0.94,
+          0.26
+        ]
+      }
+    ]
   }
 }

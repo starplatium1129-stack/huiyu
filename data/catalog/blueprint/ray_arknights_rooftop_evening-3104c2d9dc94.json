@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ray_arknights_rooftop_evening",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2914,
   "createdAt": "2026-11-04T04:21:58.632181200+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ray_arknights_rooftop_evening",
     "characterId": "ray_arknights",
     "outfitId": "summer_fa098",
     "title": "莱伊 · 屋顶的风",
     "category": "亲密时刻",
-    "description": "屋顶的风吹乱她的头发。她回头按住发丝，小声问你愿不愿意再陪她待一会儿。",
-    "location": "屋顶露台",
-    "action": "靠栏回望，伸手压住被风吹乱的头发",
+    "description": "夜晚微风轻拂的城市屋顶露台上，远方楼宇万家灯火渐次点亮，她斜靠坐在铁艺栏杆旁的矮墙边，一手轻按被夜风吹乱的发梢，侧首望向远方。",
+    "location": "城市屋顶露台，铁艺栏杆、串灯微光与远处延展的夜间天际线",
+    "action": "斜倚在露台边缘的矮石墙上，一手轻抚被风吹乱的发丝，侧眸望向闪烁灯火的夜空",
     "timeOfDay": "夜晚",
-    "lighting": "城市灯火与露台灯光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "露台暖黄小串灯与远处蓝紫城市天际线形成通透冷暖对比",
+    "camera": "低角度略微倾斜的广角夜景，突出晚风动态与辽阔城市光晕",
+    "mood": "清爽、自由、带着温柔夜风气息",
     "sceneTags": [
       "leaning on railing",
       "holding hair",
@@ -28,31 +28,80 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "Standing on a breezy industrial rooftop as twilight blazes across the horizon, Ray holds back windblown strands of honey hair, looking over her shoulder toward the viewer. The sky glows with vibrant peach and purple sunset hues, while towering radio antennae, satellite dishes, and sparkling city streetlights create an evocative open-air moment.",
-    "animaCaption": "Against the breezy rooftop railing at night, she presses one hand over her windblown hair and looks back over her shoulder with a quiet smile. Terrace lamps and sparkling city lights shimmer behind her.",
+    "promptProse": "She sits sideways leaning against the low concrete parapet beside the iron rooftop railing, looking out across the city lights while lifting one hand to press back windblown hair strands. Resting on the wide ledge next to her sit a pair of canned sparkling drinks with faint condensation, a folded woven blanket, and a small portable lantern casting amber circles. Authentic rooftop details dot the paved tiles: string lights swaying softly overhead, a terracotta planter filled with trailing ivy, and a stray bottle cap near the drain grate. On the left, a brick stairwell bulkhead glows softly beneath an old round wall lamp, while the right and background plunge into glittering high-rise skylines under deep indigo clouds. Warm string bulbs shimmer cleanly against cool urban twilight haze, captured in a low-angle three-quarter wide shot with soft bokeh depth of field.",
+    "animaCaption": "She sits sideways leaning against the low rooftop parapet by the iron rail, looking across city lights while holding back windblown hair. Canned drinks, a folded blanket, and a portable lantern sit beside her. Swaying string lights, an ivy planter, and a stray cap mark the tiles. A brick stairwell glows beneath a round lamp on the left while high-rise skylines glitter on the right. Warm bulbs contrast indigo twilight in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "leaning on railing",
-      "rooftop",
+      "sitting sideways",
+      "leaning against wall",
       "holding hair",
-      "wind",
-      "looking back",
-      "gentle smile",
-      "antenna",
-      "outdoors",
-      "night",
-      "city lights",
-      "warm lighting",
-      "upper body",
-      "over-the-shoulder"
+      "looking away",
+      "off-camera gaze",
+      "rooftop terrace",
+      "iron safety railing",
+      "concrete parapet",
+      "canned drinks",
+      "folded blanket",
+      "portable lantern",
+      "swaying string lights",
+      "terracotta ivy planter",
+      "bottle cap",
+      "brick stairwell",
+      "round wall lamp",
+      "city skyline bokeh",
+      "indigo night clouds",
+      "warm amber bulbs",
+      "cool twilight haze",
+      "windswept hair motion",
+      "photo background",
+      "modern urban rooftop",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "peaceful night breeze"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "portable lantern and canned drinks on parapet",
+        "bbox": [
+          0.6,
+          0.56,
+          0.86,
+          0.86
+        ]
+      },
+      {
+        "caption": "glittering city skyline under indigo night clouds",
+        "bbox": [
+          0.1,
+          0.58,
+          0.56,
+          0.96
+        ]
+      },
+      {
+        "caption": "brick stairwell bulkhead with warm round wall lamp",
+        "bbox": [
+          0.14,
+          0.03,
+          0.8,
+          0.24
+        ]
+      }
+    ]
   }
 }

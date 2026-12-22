@@ -1,49 +1,64 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_rooftop_sing",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 860,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "坐在天台长椅边缘轻轻哼唱旋律",
+    "action": "坐在天台木质长椅边缘，指尖轻点乐谱边缘，低头轻轻哼唱旋律并沐浴黄昏暖风。",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "slightly low three-quarter backlit angle along rooftop bench, looking back toward sunset sky, medium shot",
+    "camera": "wide candid three-quarter view from slightly behind the fence side, atmospheric depth of field",
     "category": "乐队日常",
     "characterId": "kyouyama_kazusa",
     "coverageTags": [
       "daily"
     ],
-    "description": "黄昏染红的教学楼天台上，和纱独自坐在长椅边缘，轻轻哼唱着新谱写的旋律。黑发被晚风轻柔拂起，粉瞳在夕阳下泛着温柔的波光。察觉到你的脚步声，她回过头露出淡淡的浅笑——「……你来啦，老师。这首曲子……其实是想着你写出来的，听听看吧。」",
+    "description": "黄昏余晖将学院天台染成柔和的琥珀与玫瑰金色，晚风拂动围栏外的云层。她坐在旧木长椅边缘，膝上摊着写满和弦的乐谱纸，低头轻轻哼唱着未完成的旋律。",
     "id": "kyouyama_kazusa_rooftop_sing",
     "kreaStyleHint": "",
-    "lighting": "金色夕光",
-    "location": "崔尼蒂学院天台",
-    "mood": "温柔孤独",
+    "lighting": "golden sunset backlight rimming the chain-link fence and bench edges, soft violet-blue twilight rising in the shadowed foreground",
+    "location": "academy rooftop overlooking sunset townscape",
+    "mood": "intimate, soaring, bittersweet sunset",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "sweets_tour_cardigan",
-    "promptProse": "Captured from a slightly low three-quarter angle along the Trinity rooftop bench, Kazusa turns back with a small shy smile while humming as low sunset light rims her short black hair and cat ears in the evening breeze.",
+    "promptProse": "She sits perched on the edge of a weathered wooden rooftop bench, tapping a sheet of handwritten chord charts while looking down softly to hum the melody. Placed beside her are a portable music player with tangled wired earphones, a half-finished lemon water bottle, and a small pick tin. Subtle wear frames the scene, including faded chalk numbers on the concrete deck, peeling green paint along the armrest, and two stray leaves near the drain. To the left a tall chain-link fence glows gold against distant roofs and cumulus clouds, to the right concrete stairwell housing casts cool shadows, and an open twilight sky stretches across the background. Luminous sunset backlight warms the air against violet shadows as paper corners flutter in a slightly elevated candid wide shot.",
     "promptTokens": [
-      "sitting",
-      "bench",
-      "humming",
-      "rooftop",
-      "sunset",
-      "smile",
-      "looking at viewer",
-      "backlighting",
-      "from below",
-      "slightly low angle",
+      "sitting on bench",
+      "perched pose",
+      "humming quietly",
+      "looking down",
+      "off-camera gaze",
+      "weathered wooden bench",
+      "handwritten sheet music",
+      "chord charts",
+      "wired earphones",
+      "music player",
+      "water bottle",
+      "metal pick tin",
+      "chain-link fence",
+      "concrete rooftop",
+      "peeling paint",
+      "stairwell wall",
+      "dry leaves",
+      "distant town roofs",
+      "cumulus clouds",
+      "sunset glow",
+      "golden backlight",
+      "violet shadows",
+      "fluttering paper",
+      "warm-cool contrast",
+      "slightly elevated angle",
       "three-quarter view",
-      "looking back",
-      "medium shot",
-      "depth of field"
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "trinity",
@@ -59,6 +74,41 @@
     ],
     "timeOfDay": "黄昏",
     "title": "杏山和纱 · 天台微风与专属旋律",
-    "animaCaption": "Captured from a slightly low three-quarter angle along the sunset rooftop bench, she pauses her humming and turns back with a small warm smile against the glowing sky."
+    "animaCaption": "She sits perched on a weathered wooden rooftop bench, tapping a handwritten sheet of chord charts while looking down and humming softly to herself. A portable music player with wired earphones, a lemon water bottle, and a small pick tin rest beside her. Peeling green paint, faint chalk scuffs, and dry windblown leaves mark the concrete rooftop deck. A glowing chain-link fence borders the left above distant town roofs, concrete stairwell walls anchor the right, and warm sunset clouds fill the background. Golden backlight contrasts with cool violet shadows as paper corners flutter in a candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "portable music player with earphones and water bottle on bench",
+        "bbox": [
+          0.58,
+          0.56,
+          0.82,
+          0.86
+        ]
+      },
+      {
+        "caption": "glowing chain-link safety fence overlooking sunset skyline",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "concrete rooftop stairwell wall casting diagonal evening shadow",
+        "bbox": [
+          0.08,
+          0.74,
+          0.74,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "makima_supermarket",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 417,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:42:14.601948+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "makima_supermarket",
-    "title": "玛奇玛 · 超市采购",
+    "title": "玛奇玛 · 傍晚超市的生鲜挑选",
     "category": "现代日常",
     "characterId": "makima",
-    "description": "傍晚灯火通明的生鲜超市里，玛奇玛推着购物车在生鲜区前驻足，认真挑选着新鲜的黑猪肉片与高档啤酒。她转过脸带着居家的从容与柔情看向你——「今晚打算亲自下厨做一顿丰盛的寿喜烧。电次君，想吃加了生鸡蛋的牛肉，还是浓郁的炖豆腐呢？」",
-    "location": "超市",
-    "action": "推着购物车挑选商品",
+    "description": "灯光明亮的傍晚超市生鲜区里，少女双手扶着金属购物车扶手微微俯身，目光平静低垂地打量冷柜里摆放整齐的肉品与绿叶蔬菜。",
+    "location": "傍晚灯光明亮的超市生鲜通道",
+    "action": "俯身扶着金属购物车在生鲜冷柜前挑选食材",
     "timeOfDay": "傍晚",
-    "lighting": "明亮超市灯光",
-    "camera": "three quarter view, medium shot",
-    "mood": "从容日常",
+    "lighting": "顶棚均质冷白荧光灯与生鲜冷柜暖黄射灯共同照亮通道",
+    "camera": "微俯斜侧宽景抓拍，利用整齐货架纵深呈现日常静谧感",
+    "mood": "平和、日常、微妙从容",
     "sceneTags": [
       "supermarket",
       "shopping_cart",
@@ -24,32 +24,84 @@
       "day",
       "indoor"
     ],
-    "promptProse": "Pausing in the brightly lit fresh-produce and meat aisle of an evening supermarket, Makima wears her ivory silk drape blouse, cropped open jacket, and charcoal pencil skirt with effortless calm. Resting one hand lightly on the metal push-bar of her shopping cart, she tilts a packaged tray of sliced pork toward the light with her other hand while glancing calmly toward the viewer with a quiet, domestic smile. Crisp overhead store lights gleam along the refrigerated cases and tidy shelves.",
+    "promptProse": "Leaning forward with both hands on the handle of a metal shopping cart, she pauses by the chilled display case while looking down at wrapped trays of fresh produce and meat. A bundle of green scallions, a clamshell of tomatoes, and a thin roll-bag rest inside the wire basket. Light condensation fog on the cooler glass, crooked yellow discount stickers, and faint tire scuffs along the waxed tiles lend crisp grocery realism. Misted vegetable bins and hanging aisle signs recede to the left, while packaged meat shelves and promotional displays stretch down the right aisle. Overhead fluorescent strips mix with warm showcase spots, thin vapor curls above the open chiller edge, shot from a slightly elevated three-quarter candid wide angle with depth of field.",
     "promptTokens": [
-      "standing",
-      "shopping cart",
-      "holding tray",
-      "meat",
-      "looking at viewer",
+      "1girl",
+      "solo",
+      "leaning forward",
+      "looking down",
       "gentle smile",
+      "shopping cart",
+      "wire basket",
+      "green scallions",
+      "tomatoes",
+      "chilled display case",
+      "fresh produce",
+      "meat trays",
+      "price stickers",
       "supermarket",
-      "grocery store",
-      "shelf",
-      "fluorescent light",
-      "indoors",
+      "grocery aisle",
+      "waxed tile floor",
+      "floor scuffs",
+      "cooler mist",
+      "aisle sign",
+      "condensation",
+      "cardboard endcap",
       "evening",
-      "three quarter view",
-      "medium shot"
+      "fluorescent lighting",
+      "warm accent light",
+      "warm and cool contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "readable labels"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "casual",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Pausing beside the refrigerated supermarket aisle with one hand on her shopping cart, Makima inspects a tray of fresh meat with the other and turns toward the viewer with a calm smile. Bright overhead grocery lights reflect along the chilled display cases.",
-    "compositionIntent": "single"
+    "animaCaption": "Leaning forward with both hands on a metal shopping cart handle, she looks down calmly at trays of fresh produce and meat in the cooler. Green scallions, boxed tomatoes, and a thin roll-bag rest neatly inside the wire basket. Fogged glass edges, crooked yellow price stickers, and subtle tile scuffs add genuine grocery detail. Misted vegetable bins line the left wall, while meat coolers and promotional signs stretch along the right aisle. Clean fluorescent light blends with warm showcase spots through faint cooler mist, captured in an elevated candid wide view.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.85,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "metal wire shopping cart containing scallions and a clamshell of tomatoes",
+        "bbox": [
+          0.46,
+          0.54,
+          0.88,
+          0.86
+        ]
+      },
+      {
+        "caption": "misted supermarket vegetable bins lined with crisp yellow discount tags",
+        "bbox": [
+          0.18,
+          0.02,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "long brightly lit grocery aisle receding toward distant endcap displays",
+        "bbox": [
+          0.12,
+          0.66,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

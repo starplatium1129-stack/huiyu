@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "cheshire_harbor_patrol_rigging_ready",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1092,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "cheshire_harbor_patrol_rigging_ready",
-    "title": "柴郡 · 碧海港湾的重巡护航",
+    "title": "柴郡 · 碧海港湾的护航停泊",
     "category": "重巡战巡",
     "characterId": "cheshire_azur",
     "outfitId": "royal_maid",
     "coverageTags": [
       "combat"
     ],
-    "description": "皇家港区要塞防波堤外，浩瀚海面上激起雪白浪花。柴郡身后的巨大皇家重巡舰装连装炮缓缓转向，炮管在海风中闪耀着冷冽的青钢光泽。平日娇憨黏人的小猫此刻眼中闪过认真的光芒，猫耳发箍随她低头的动作倾斜，单手叉腰护在防线正前——「有柴郡在，谁也别想靠近亲爱的一步！」",
-    "location": "军港防波堤石砌栈桥与大海交界",
-    "action": "站在要塞栈桥上展开巨大舰装火炮，海风卷起荷叶边裙摆，神情认真护短",
+    "description": "下午的军港防波堤碧海蓝天，她倚坐在石砌栈桥边的缆桩旁，身侧巨大机械炮塔静静舒展，目光侧向辽阔海面。",
+    "location": "军港石砌防波堤与大海交界处",
+    "action": "轻靠在厚重铁质缆桩旁，双脚轻悬于栈桥边缘，侧头望向阳光闪烁的海湾",
     "timeOfDay": "下午",
-    "lighting": "海面辽阔日光与舰装金属炮管冷硬的高光对比",
-    "camera": "wide shot, low angle, epic naval warship scale",
-    "mood": "英勇威武",
+    "lighting": "明朗午后日光洒满深蓝海面与灰色花岗岩堤岸，金属炮管闪耀冷硬银光",
+    "camera": "略高的侧向广角构图，兼顾宏大舰装轮廓与港湾天际",
+    "mood": "自信、守望、海风轻扬",
     "sceneTags": [
       "harbor",
       "battleship",
@@ -32,22 +32,74 @@
       "fake_hair_ornament",
       "protective"
     ],
-    "promptProse": "She stands on the fortress jetty before the harbor defense line as the paired barrels of her towering cruiser gun mounts turn behind her. Daylight catches the rigging above the sea spray.",
+    "promptProse": "She sits casually atop a massive dark iron mooring bollard along a granite harbor pier, resting one palm against cool bolted steel while looking away toward glistening ships crossing the bay. Articulated mechanical rigging turrets, thick coiled hawsers, and splashed white sea foam anchor the foreground and midground. Everyday dockside clutter includes wet barnacles clinging near the waterline, painted yellow safety markings, and stray pebbles along cracked granite joints. Vast sparkling sapphire ocean opens wide across the left horizon, distant concrete fortress bunkers line the right jetty, and billowing cumulus clouds drift over harbor cranes in the background. Bright afternoon sunlight cuts crisp highlights along brushed gunmetal against deep sea shadows as fresh breeze lifts salt spray, seen from a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "harbor",
-      "cruiser rigging",
-      "hand on hip",
-      "ocean",
-      "wide shot",
-      "standing",
-      "naval guns",
-      "wind",
-      "sea spray",
-      "sunlight",
-      "from below"
+      "sitting on bollard",
+      "looking away",
+      "harbor pier",
+      "granite breakwater",
+      "iron bollard",
+      "mechanical rigging",
+      "steel turret",
+      "coiled hawser",
+      "sea foam",
+      "barnacles",
+      "safety markings",
+      "cracked stone",
+      "sapphire ocean",
+      "distant bunker",
+      "harbor crane",
+      "cumulus clouds",
+      "afternoon sunlight",
+      "metal highlights",
+      "deep blue shadows",
+      "fresh sea breeze",
+      "salt spray",
+      "naval dock",
+      "clear sky",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "architectural backdrop"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
-    "animaCaption": "The paired barrels of her cruiser gun mounts turn behind her on the fortress jetty."
+    "recommendedSize": "1536x960",
+    "animaCaption": "She sits casually atop a heavy dark iron mooring bollard on a granite harbor pier, looking away toward the shimmering blue bay. Articulated mechanical rigging turrets, thick coiled hawsers, and white sea foam frame the midground. Small details include wet barnacles, faded yellow safety markings, and scattered pebbles along cracked joints. Vast sapphire ocean fills the left, distant harbor bunkers line the right, and billowing cumulus clouds drift behind cranes. Crisp afternoon sunlight gleams off brushed gunmetal against deep shadows, in a candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.86,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy articulated gunmetal naval turret positioned beside pier edge",
+        "bbox": [
+          0.18,
+          0.62,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "coiled thick hemp hawser resting on cracked granite stones",
+        "bbox": [
+          0.64,
+          0.06,
+          0.9,
+          0.26
+        ]
+      },
+      {
+        "caption": "distant harbor crane silhouette rising beneath bright cumulus clouds",
+        "bbox": [
+          0.06,
+          0.04,
+          0.36,
+          0.28
+        ]
+      }
+    ]
   }
 }

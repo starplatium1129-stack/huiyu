@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_von_einzbern_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3225,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T11:55:13.650183+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "illyasviel_von_einzbern_lingerie_whisper",
     "characterId": "illyasviel_von_einzbern",
-    "title": "伊莉雅 · 抱着巨大白熊玩偶的任性撒娇",
+    "title": "伊莉雅 · 四柱软榻上的大白熊玩偶",
     "category": "私密内衣",
-    "action": "抱着比自己还高的巨型白熊玩偶滚在床上，银白长发铺满床面，红宝石眼眸带着天真与任性地催你讲睡前故事",
-    "location": "爱因兹贝伦城堡客房超大四柱豪华软榻正中",
+    "action": "坐在四柱豪华软榻中央紧紧抱着巨型白熊玩偶，歪头侧望窗外飘散微光的雪夜天幕",
+    "location": "古典城堡客房的超大四柱豪华软榻正中",
     "timeOfDay": "睡前",
-    "lighting": "欧式水晶吊灯调暗后的梦幻烛光，将淡紫毛绒边饰棉花糖吊带短裙衬托得如同雪国童话",
-    "camera": "from above, wide shot",
-    "mood": "天真任性、娇憨撒娇、城堡小公主的梦幻依赖",
+    "lighting": "床畔暖金壁灯辉映柔软白色羽绒与木雕床柱，与高窗外幽蓝夜色形成童话对比",
+    "camera": "略高斜侧广角抓拍，将四柱帷幔、巨型玩偶与古典房间层次完整纳入",
+    "mood": "童真、温馨、古典梦幻",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@reDrop",
-    "description": "冬木市郊外爱因兹贝伦古堡的奢华卧房。城堡真正的小公主伊莉雅丝菲尔·冯·爱因兹贝伦，换上一件边缘饰满柔软棉花糖绒毛的淡紫色丝绒吊带短裙。她开心地抱着一只比自己体型还庞大的特制白熊玩偶在天鹅绒被褥上打滚，如瀑般的银色长发散落了半张大床。看见大哥哥走进来，她立刻坐起身，把小脸埋在白熊的毛茸茸脑袋旁，红宝石般的双眼闪闪发光——「大哥哥！太慢了啦！伊莉雅已经抱好小熊在被窝里等了十分钟了！快坐过来……今晚要是没有讲完三个英雄骑士的故事，我是绝对不会放你回房间的哦！」",
+    "description": "城堡客房内烛火与月色柔和，她靠坐在四柱软榻上怀抱巨型白熊玩偶，侧眸望向高窗外的雪夜星空。",
     "outfitId": "lilac_velvet_fur_slip",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,22 +37,38 @@
       "fairy_tale_bedroom"
     ],
     "promptTokens": [
-      "on bed",
-      "hugging stuffed toy",
-      "polar bear plush",
-      "pout",
-      "looking at viewer",
-      "canopy bed",
-      "velvet blanket",
-      "bedroom",
-      "chandelier",
-      "warm lighting",
-      "from above",
-      "wide shot"
+      "sitting on bed",
+      "hugging giant plush bear",
+      "looking sideways",
+      "looking out window",
+      "four-poster bed",
+      "white bear plush",
+      "carved oak bedpost",
+      "canopy drapes",
+      "velvet pillows",
+      "cream bedding",
+      "open storybook",
+      "brass handbell",
+      "porcelain teapot",
+      "carved side table",
+      "arched mullioned window",
+      "snowy night sky",
+      "marble fireplace",
+      "paneled castle wall",
+      "fairytale bedroom",
+      "golden hearthlight",
+      "indigo moonlight",
+      "warm and cool contrast",
+      "floating dust",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "whimsical cozy mood"
     ],
     "negativeTokens": [],
-    "promptProse": "Seen from slightly above on the vast four-poster bed of the Einzbern castle bedroom, Illya sprawls across velvet bedding with her arms wrapped around an oversized polar bear plushie. Warm golden chandelier light illuminates her playful, expectant smile.",
-    "animaCaption": "Nestled across the opulent castle canopy bed hugging a giant fluffy polar bear plushie, she wears a pastel-lilac crushed-velvet nightdress trimmed with white marshmallow faux fur and pom-poms, looking up with a playful demanding pout beneath the golden chandelier.",
+    "promptProse": "She sits comfortably amidst lush cream bedding atop a grand four-poster castle bed, hugging an oversized fluffy white bear plush while tilting her head sideways toward the tall frost-rimmed window. Carved dark oak bedposts, billowing pale canopy drapes, and embroidered velvet pillows frame the spacious sleeping chamber. An open illustrated storybook, a brass handbell, and a tiny porcelain teapot rest neatly on the carved bedside table. Tall arched mullioned windows reveal deep starry blue snowfields on the left, a glowing marble fireplace sits gently crackling on the right, and paneled castle walls recede into the background. Warm golden hearthlight contrasts vividly against crisp indigo moonlight as tiny dust motes float serenely through the chamber, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She sits on a grand four-poster bed cradling an oversized white plush bear, turning her gaze sideways toward a tall frosted window. Carved oak bedposts, sheer canopy drapes, and velvet cushions frame the fairytale castle chamber. An open storybook, a small brass bell, and a porcelain teapot rest on the carved side table. Arched windows frame snowy night sky on the left, a warm fireplace glows right, and wood paneling fills the rear. Amber hearthlight contrasts with cool indigo moonlight as soft dust drifts calmly, captured in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [
       "purple nightgown",
       "velvet",
@@ -62,6 +78,41 @@
       "pajamas"
     ],
     "nsfwProse": "She wears a fairytale pastel-lilac crushed-velvet camisole nightdress bordered with soft white faux-fur trim, satin bows, and fluffy pom-pom accents.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.87,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched mullioned window showing snowy night sky",
+        "bbox": [
+          0.06,
+          0.03,
+          0.76,
+          0.25
+        ]
+      },
+      {
+        "caption": "carved bedside table with open storybook and porcelain teapot",
+        "bbox": [
+          0.46,
+          0.72,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "white canopy drape gathered along oak bedpost",
+        "bbox": [
+          0.04,
+          0.24,
+          0.42,
+          0.36
+        ]
+      }
+    ]
   }
 }

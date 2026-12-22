@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "megumi_nsfw_bed_supine_devotion",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1450,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:25:37.899333700+00:00",
   "data": {
     "id": "megumi_nsfw_bed_supine_devotion",
-    "title": "加藤惠 · 创作合宿被单深处的柔情真心",
+    "title": "合宿旅馆的深夜柔光",
     "category": "私密自持",
     "characterId": "katou_megumi",
-    "description": "同人社团截稿后的静谧房间。惠仰卧在白色床单上，解开束缚的长发披散如云。双腿微屈轻分，指尖陷在床单与大腿根部，棕瞳含水凝视着你——「脚本里的女主角终于完成了……那、那个原型……今晚全部属于你哦。」",
-    "location": "合宿旅馆·深夜",
-    "action": "仰卧床单双腿微屈展开自抚，长发铺散，动情含泪微张唇瓣",
+    "description": "深夜合宿旅馆房间寂静安详，暖色纸灯低照榻榻米与纯白被褥，她侧倚在松软枕畔，安静望着窗帘缝隙间漏入的微弱月光。",
+    "location": "深夜暖灯低照的安静合宿旅馆客房",
+    "action": "侧卧在柔软的旅馆被褥边缘，指尖轻搭枕畔，偏头望向窗纱透出的安静夜色",
     "timeOfDay": "深夜",
-    "lighting": "柔和暖光与唯美阴影交错",
-    "camera": "medium shot, full-body shot, first-person view, from above",
-    "mood": "唯美动情、私密深情",
+    "lighting": "床头和纸灯笼发出温和柔黄光线，映出被褥柔和褶皱与淡淡冷青窗影",
+    "camera": "平视微斜广角构图，借矮桌茶具与屏风边缘打造静谧克制的旅馆夜间氛围，宽画幅",
+    "mood": "安静、坦诚、温和淡然却触动人心的深夜余韵",
     "sceneTags": [
       "indoors",
       "bedroom",
@@ -25,31 +25,40 @@
       "warm_lighting",
       "medium_shot"
     ],
-    "promptProse": "Adult Megumi lies back on the lodge futon with her long brown hair loose across the bedding after finishing the game deadline, resting her fingers between her thighs as she looks toward the viewer.",
+    "promptProse": "She reclines softly on her side across crisp white futon bedding and stacked pillows, gazing gently toward a narrow sliver of moonlight filtering past the window curtain. A low lacquered bedside table sits nearby holding a steaming ceramic teacup, a coiled phone charger, and a glowing warm paper table lamp. A neat folded linen cloth rests beside the futon corner next to a slim hardcover notebook and a slightly capped gel pen. To the left frosted balcony glass glows quietly under muted streetlights, on the right a slatted wooden privacy screen frames the shadowed alcove, and pale plaster walls stretch calmly across the background. Gentle amber lamp light contrasts softly with cool blue night air as faint steam lifts from the tea, captured in a slightly elevated candid wide shot with soft depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "medium shot",
-      "indoors",
-      "bedroom",
-      "bed",
-      "night",
-      "warm lighting",
-      "hair down",
-      "nude",
-      "on back",
-      "spread legs",
-      "hand between legs",
-      "futon",
-      "tatami",
-      "adult",
-      "lying back",
-      "loose hair",
-      "looking at viewer",
-      "moonlight",
-      "soft lighting"
+      "reclining on side",
+      "looking to the side",
+      "off-camera gaze",
+      "futon bedding",
+      "soft blanket",
+      "stacked pillows",
+      "paper bedside lamp",
+      "lacquered low table",
+      "ceramic teacup",
+      "steam wisps",
+      "charging cable",
+      "folded linen cloth",
+      "hardcover notebook",
+      "gel pen",
+      "frosted balcony glass",
+      "window curtain",
+      "wooden slatted screen",
+      "plaster wall",
+      "tatami floor",
+      "warm amber glow",
+      "cool moonlight",
+      "quiet inn room",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "serene intimacy",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -63,6 +72,41 @@
       "nipples",
       "pussy"
     ],
-    "animaCaption": "Lying on her back with her legs parted, her hair spreads across the futon as she looks toward the viewer."
+    "animaCaption": "She reclines on her side atop soft white futon bedding, looking gently toward pale moonlight seeping through the curtain gap. A low lacquered table holds a warm ceramic teacup, a coiled charging cable, and a glowing paper bedside lamp. A folded linen cloth, a slim hardcover notebook, and a gel pen rest casually near the futon corner. Frosted balcony glass catches cool streetlight on the left, a wooden slatted screen divides the right side, and plaster walls span the background. Soft amber light meets muted blue night shadows as gentle steam rises, shot from a slightly elevated wide angle.",
+    "mossCharacterBox": [
+      0.28,
+      0.28,
+      0.84,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing paper bedside lamp and teacup on a low lacquered table",
+        "bbox": [
+          0.48,
+          0.7,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "frosted glass balcony doors letting in cool moonlight on the left",
+        "bbox": [
+          0.06,
+          0.04,
+          0.56,
+          0.26
+        ]
+      },
+      {
+        "caption": "a slim notebook and folded linen cloth near the bottom foreground edge",
+        "bbox": [
+          0.72,
+          0.08,
+          0.92,
+          0.3
+        ]
+      }
+    ]
   }
 }

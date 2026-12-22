@@ -1,60 +1,95 @@
 {
   "kind": "blueprint",
   "id": "d_wife_living_room_tie_adjust",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2173,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-08T12:02:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "d_wife_living_room_tie_adjust",
     "characterId": "d_killer_wife",
     "outfitId": "safehouse_housewife_cardigan",
-    "title": "D · 玄关送别时的整理领带",
+    "title": "D · 晨光玄关边桌整备公文包与领带",
     "category": "日常约会",
-    "description": "玄关落满晨光，D踮起脚尖双手细致地为你抚平西装领带。她仰起清冷娇俏的面容，深紫色眼眸认真地注视着你，轻声叮嘱你今晚一定要早点平安回家。",
-    "recommendedSize": "832x1216",
-    "location": "sunlit entrance hallway of the cozy safehouse",
-    "action": "她仰起清冷娇俏的面容，深紫色眼眸认真地注视着你，轻声叮嘱你今晚一定要早点平安回家",
+    "description": "清晨温暖日光从门廊玻璃窗斜照进温馨公寓玄关，D微微俯身靠在原木玄关边桌前，低头认真地将一条深色丝质领带与折叠手帕细致整平放好，深紫眼眸带着沉静却藏不住的关切。玄关边桌上摆着打开的黑色真皮公文包、一枚银色袖扣盒与温热的随行咖啡杯，桌面角落放着钥匙盘、便签本与两双整齐摆在鞋柜旁的通勤皮鞋，左侧半透明玄关门窗透入明媚朝阳，右侧则是挂着挂衣钩与穿衣镜的浅色走廊墙面。",
+    "recommendedSize": "1536x960",
+    "location": "温馨公寓清晨阳光玄关原木边桌旁",
+    "action": "微微俯身靠在晨光玄关边桌前，低头将深色领带与手帕细致整平摆好",
     "timeOfDay": "morning",
-    "lighting": "soft directional entrance light highlighting sharp features and red hairpin",
-    "camera": "intimate slightly high POV medium shot in sunlit entryway capturing upturned tender gaze",
-    "mood": "温存与神圣",
-    "promptProse": "Captured in an intimate slightly high POV medium shot by the sunlit apartment front door in the morning, D stands on tiptoes leaning close with both hands lifted to neatly straighten a necktie just at the lower frame edge, gazing earnestly upward with a serious yet tender blush. Soft directional morning light highlights her eyes and neat hallway behind.",
+    "lighting": "门廊斜射柔和清晨阳光与室内浅木墙面暖反光",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field，横图构图",
+    "mood": "安静细致的清晨出门送别仪式感",
+    "promptProse": "She leans gently over a narrow oak console table in the sunlit apartment entryway in the morning, looking down with quiet, attentive care as her fingers neatly smooth and fold a dark silk necktie beside a crisp pocket handkerchief. Arranged along the wooden console are an open black leather briefcase, a small velvet cufflink box, and a lidded stainless travel coffee tumbler. A ceramic key dish holding house keys, a sticky-note pad with a pen, and a small glass vase of fresh eucalyptus sit casually near the table edge. Bright morning sun streams through the frosted glass sidelight beside the front door to the left, while a wall-mounted mirror and neat coat hooks line the softly shaded hallway wall on the right. Directional morning sunlight catches the silk sheen and polished leather against calm indoor shadows; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "apartment entryway",
+      "leaning forward",
+      "looking down",
+      "folding",
+      "neat",
+      "folded ribbon",
+      "handkerchief",
+      "leather briefcase",
+      "cufflink box",
+      "travel tumbler",
+      "key dish",
+      "sticky notes",
+      "eucalyptus vase",
+      "console table",
+      "entryway",
+      "hallway",
+      "wall mirror",
+      "frosted glass",
       "front door",
-      "standing",
-      "leaning close",
-      "tiptoes",
-      "hands raised adjusting tie",
-      "looking up",
-      "looking at viewer",
-      "serious tender gaze",
-      "soft blush",
+      "indoors",
       "morning",
-      "directional morning sunlight",
-      "warm doorway light",
-      "pov",
-      "medium shot",
-      "slightly high angle",
-      "depth of field"
+      "directional sunlight",
+      "warm daylight",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "In an intimate slightly high POV medium shot by the sunlit front door, she leans close on tiptoes raising both hands to straighten a tie at the frame edge while looking up with a tender blush in morning light.",
+    "animaCaption": "Leaning gently over an oak entryway console table in morning light, she looks down attentively while smoothing a dark silk necktie beside a crisp folded handkerchief. An open black leather briefcase, cufflink box, stainless travel tumbler, ceramic key dish, and sticky-note pad rest along the wooden table. Bright morning sunlight streams through frosted entry glass to the left while a wall mirror and coat hooks frame the shaded right hallway. Clean directional sunrise light highlights the silk tie and warm oak grain, shot from a slightly elevated three-quarter candid wide angle.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "sceneTags": [
-      "entryway",
-      "front_door",
-      "standing",
-      "looking_up",
-      "tender_gaze",
-      "soft_blush",
-      "pov",
-      "morning_light",
-      "medium_shot"
+    "mossCharacterBox": [
+      0.08,
+      0.48,
+      0.97,
+      0.9
+    ],
+    "mossObjects": [
+      {
+        "caption": "Open black leather briefcase beside a neatly smoothed dark silk necktie, cufflink box, and travel coffee tumbler.",
+        "bbox": [
+          0.52,
+          0.1,
+          0.94,
+          0.54
+        ]
+      },
+      {
+        "caption": "Ceramic key dish with house keys, sticky-note pad, and a glass vase of eucalyptus stems on the oak console.",
+        "bbox": [
+          0.64,
+          0.02,
+          0.92,
+          0.28
+        ]
+      },
+      {
+        "caption": "Framed entryway wall mirror and wooden hallway coat hooks in soft morning shadow on the right.",
+        "bbox": [
+          0.08,
+          0.76,
+          0.66,
+          0.99
+        ]
+      }
     ]
   }
 }

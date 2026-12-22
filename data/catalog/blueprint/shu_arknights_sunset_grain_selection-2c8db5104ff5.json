@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_sunset_grain_selection",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 710,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
     "id": "shu_arknights_sunset_grain_selection",
     "characterId": "shu_arknights",
-    "title": "黍 · 下班回家先问你饿不饿",
-    "description": "夕阳下的住宅门前，黍还穿原作白色露肩外套与纹样长裤，手中提着装有蔬菜的布袋。她侧过脸微笑看你，空着的一只手扶住门，像是在问晚饭想吃什么；衣摆和龙尾自然避开门槛。",
+    "title": "黍 · 傍晚归家玄关整理鲜菜提篮",
+    "description": "傍晚暖橘夕阳从微敞的木门斜斜洒进温馨住宅玄关，黍单膝轻蹲在原木换鞋凳旁，低头双手将刚买回的嫩绿青菜与红番茄从鼓鼓的帆布菜袋里理顺装进竹篮，嘴角浮现温和安稳的笑意。换鞋凳上搁着一串钥匙、折好的购物小票与一袋刚出炉的面包，玄关地面整整齐齐摆着两双室内拖鞋、瓷质伞筒与木质收纳筐，左侧半敞门外透出温暖余晖与绿意庭院，右侧则是亮起暖黄壁灯的明亮厨房走廊。",
     "category": "相伴日常",
-    "location": "住宅玄关门前",
-    "action": "提着菜袋扶门，侧脸看向镜头询问晚饭",
-    "mood": "回家时轻松而自然的关心",
-    "lighting": "门前夕阳与玄关暖光",
+    "location": "住宅玄关原木换鞋凳与敞开的夕阳木门旁",
+    "action": "单膝轻蹲在住宅玄关换鞋凳旁，低头将刚买回的新鲜果蔬从布袋理入竹篮",
+    "mood": "温暖踏实的归家烟火日常",
+    "lighting": "门外斜射暖橘夕阳逆光与玄关柔和壁灯交融",
     "timeOfDay": "傍晚",
-    "camera": "welcoming slightly low three-quarter entryway full-body angle framing open sunset doorway, vegetable bag, and curved tail",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "outfitId": "standard",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "open_door",
       "holding_bag",
@@ -33,22 +33,38 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "shopping bag",
-      "doorway",
+      "crouching",
+      "looking down",
+      "sorting groceries",
+      "gentle smile",
+      "canvas tote",
+      "bamboo basket",
+      "fresh vegetables",
+      "tomatoes",
+      "leafy greens",
+      "wooden bench",
+      "keyring",
+      "paper receipt",
+      "paper bag",
+      "bread loaf",
+      "wooden shoe rack",
+      "umbrella stand",
+      "entryway",
+      "open door",
+      "wooden floor",
+      "hallway",
+      "indoors",
       "sunset",
-      "full body",
-      "holding door",
-      "holding bag",
-      "standing",
-      "looking at viewer",
-      "smile",
-      "warm lighting",
-      "pov",
-      "slightly low angle",
+      "golden hour",
+      "warm backlighting",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "Seen from a welcoming slightly low three-quarter full-body perspective inside the warm entryway, Shu holds the open door with one hand and carries a grocery bag in the other, greeting her returning companion with a gentle smile backlit by sunset.",
+    "promptProse": "She crouches lightly beside a low oak entryway bench as warm sunset light spills through the half-open front door, looking down with a gentle, contented smile as she transfers fresh leafy greens and ripe tomatoes from a full canvas grocery tote into a woven bamboo basket. Resting atop the wooden bench sit a brass keyring, a crumpled paper supermarket receipt, and a brown paper bag holding a crusty loaf of bread. Two neat pairs of house slippers, a ceramic umbrella stand, and a small storage crate line the sunlit wooden entryway floor near her knees. A golden late-afternoon courtyard garden glows beyond the open doorway to the left, while a cozy lamp-lit hallway leading toward the kitchen recedes on the right. Rich amber sunset beams back-light the fresh vegetables and contrast softly with the shaded interior; framed from a slightly elevated three-quarter candid wide angle.",
     "negativeTokens": [],
     "adult": false,
     "sampleRating": "All",
@@ -56,6 +72,41 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "Seen from a welcoming slightly low three-quarter full-body entryway angle between golden sunset and warm hall light, Shu holds the door with one hand and a bag of fresh vegetables in the other, tail clear of the threshold."
+    "animaCaption": "Crouching beside a low oak entryway bench in warm sunset light, she looks down smiling softly while sorting fresh greens and ripe tomatoes from a canvas grocery bag into a bamboo basket. A keyring, paper receipt, and bakery loaf rest on the wooden bench above neat house slippers and a ceramic umbrella stand. A sunlit courtyard garden glows through the half-open door to the left while a warm lamp-lit kitchen hallway stretches into soft shade on the right. Golden evening light illuminates the fresh produce and wooden floor against cozy indoor shadows, framed from a slightly elevated three-quarter candid wide angle.",
+    "mossCharacterBox": [
+      0.1,
+      0.46,
+      0.98,
+      0.9
+    ],
+    "mossObjects": [
+      {
+        "caption": "Woven bamboo basket and full canvas grocery tote overflowing with fresh leafy greens and bright red tomatoes.",
+        "bbox": [
+          0.54,
+          0.14,
+          0.96,
+          0.5
+        ]
+      },
+      {
+        "caption": "Low oak entryway bench holding a brass keyring, supermarket receipt, and a brown paper bag of fresh bread.",
+        "bbox": [
+          0.4,
+          0.68,
+          0.86,
+          0.98
+        ]
+      },
+      {
+        "caption": "Ceramic umbrella stand and two neat pairs of house slippers lined along the sunlit wooden foyer floor.",
+        "bbox": [
+          0.68,
+          0.02,
+          0.98,
+          0.24
+        ]
+      }
+    ]
   }
 }

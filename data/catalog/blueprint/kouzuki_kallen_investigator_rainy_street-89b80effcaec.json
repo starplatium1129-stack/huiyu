@@ -1,59 +1,97 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_investigator_rainy_street",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1987,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-08T12:20:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "kouzuki_kallen_investigator_rainy_street",
     "characterId": "kouzuki_kallen",
-    "title": "红月卡莲 · 霓虹雨巷的特派潜行",
+    "title": "红月卡莲 · 霓虹雨巷的讯号确认",
     "outfitId": "independent_investigator_jacket",
     "category": "都市行动",
-    "description": "夜色渐浓的都市细雨中，卡莲身穿黑色修身皮夹克，双手插在口袋里驻足于霓虹招牌下，艳红短发在水光倒影中格外鲜明。",
-    "recommendedSize": "832x1216",
-    "location": "rainy neon city alley",
-    "action": "夜色渐浓的都市细雨中，卡莲身穿黑色修身皮夹克，双手插在口袋里驻足于霓虹招牌下",
+    "description": "细雨蒙蒙的东京小巷里，少女倚靠着潮湿红砖墙面，低头查看掌中亮起微光的通讯终端，雨雾把远处居酒屋与霓虹灯牌晕染成柔和光团。",
+    "recommendedSize": "1536x960",
+    "location": "东京雨夜霓虹小巷砖墙边",
+    "action": "倚靠在潮湿砖墙上低头查看亮屏通讯终端",
     "timeOfDay": "night",
-    "lighting": "colorful neon reflections glowing on wet pavement and leather",
-    "camera": "sleek three-quarter medium shot in rainy neon-lit city alley at night",
-    "mood": "冷艳机警",
-    "promptProse": "Framed in a sleek three-quarter medium shot beneath glowing neon signs in a rain-slicked Tokyo alley at night, Kallen pauses with both hands tucked casually into her leather jacket pockets, meeting the viewer with a cool, sharp gaze as fine drizzle mists her hair. Vibrant neon reflections shimmer across wet asphalt and leather.",
+    "lighting": "终端冷白屏光映亮下颌，两侧红橙灯笼与蓝色雨夜阴影形成冷暖反差",
+    "camera": "微俯斜侧宽景抓拍，湿润路面与纵深雨幕自然虚化，横图构图",
+    "mood": "沉着、隐秘、都市夜行",
+    "promptProse": "Leaning one shoulder against the damp brick facade beneath a narrow corrugated awning, she cups a glowing handheld communicator in both hands while looking down intently at the scrolling message screen. A dripping clear vinyl umbrella rests folded against the mortar beside her, and a small paper convenience-store cup sits on the metal meter box. Rainwater darkens the chipped brick joints, yellowed tape wraps around a vertical downspout, and wet cigarette butts cluster faintly near the curb edge. Stacked glowing izakaya lanterns and narrow wooden doorways recede to the left, while glistening blacktop puddles mirror tall bluish neon blades and blurred passing umbrellas far down the lane on the right. Cool screen glow meets amber storefront spill across dark wet shadows, fine drizzle drifts diagonally beneath the awning, shot from a slightly elevated three-quarter candid wide angle with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "rainy city alley",
-      "neon signs",
+      "leaning",
+      "looking down",
+      "focused expression",
+      "communicator",
+      "glowing screen",
+      "clear umbrella",
+      "paper cup",
+      "brick wall",
+      "corrugated awning",
+      "meter box",
+      "drainpipe",
+      "tokyo alley",
+      "rainy night",
+      "fine drizzle",
       "wet pavement",
-      "standing",
-      "hands in pockets",
-      "looking at viewer",
-      "cool composed gaze",
-      "light rain",
-      "wet hair",
+      "puddle reflection",
+      "izakaya lantern",
+      "neon signs",
+      "blurred pedestrians",
+      "cool screen light",
+      "warm amber glow",
+      "warm and cool contrast",
       "night",
-      "colorful neon reflections",
-      "magenta cyan rim light",
-      "medium shot",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "In a sleek three-quarter medium shot in a rainy neon city alley at night, she stands with hands in her jacket pockets and a cool composed gaze as colorful neon reflections gleam on wet pavement.",
+    "animaCaption": "Leaning her shoulder against wet brick beneath a tin awning, she holds a glowing communicator and looks down intently at the screen. A folded clear umbrella leans beside her near a paper cup resting on a meter box. Darkened brick mortar, taped drainpipes, and curb litter ground the Tokyo backstreet. Warm glowing lanterns line narrow doorways to the left, while wet puddles mirror tall blue neon signs down the right lane. Cool screen glare meets warm lantern light through slanting fine drizzle, seen in a slightly elevated candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "negativeTokens": [],
-    "sceneTags": [
-      "city_alley",
-      "rain",
-      "night",
-      "neon_signs",
-      "standing",
-      "hands_in_pockets",
-      "cool_gaze",
-      "wet_pavement",
-      "medium_shot"
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "folded clear vinyl umbrella dripping rainwater against weathered brick",
+        "bbox": [
+          0.54,
+          0.14,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "row of warm glowing paper lanterns outside narrow wooden doorways",
+        "bbox": [
+          0.1,
+          0.02,
+          0.5,
+          0.24
+        ]
+      },
+      {
+        "caption": "rain-slicked asphalt puddle reflecting tall blue vertical neon signs",
+        "bbox": [
+          0.64,
+          0.66,
+          0.94,
+          0.96
+        ]
+      }
     ]
   }
 }

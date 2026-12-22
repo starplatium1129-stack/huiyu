@@ -1,49 +1,64 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_sweets_shop",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 869,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "冷脸吃草莓圣代",
+    "action": "坐在甜品店木桌前用银勺舀起草莓圣代，低头专注品尝",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "first-person slightly high tabletop close-up with foreshortened spoon approaching lens, shallow depth of field",
+    "camera": "slightly elevated three-quarter view across tabletop, candid wide shot, shallow depth of field",
     "category": "特工日常",
     "characterId": "asuma_toki",
     "coverageTags": [
       "daily"
     ],
-    "description": "任务间隙的咖啡馆里，时端坐在桌前凝视着超大份草莓巧克力圣代。虽然依旧保持着端庄冷峻的女仆神情，但小手却诚实地舀起一勺草莓递到你嘴边——「主人，这是补充作战能量的必要程序……请张嘴。啊——（盯）。」",
+    "description": "午后的校外甜品店木桌前，她坐在软垫卡座里用银勺舀起晶莹的草莓圣代，低头专注品尝，神情流露出难得的惬意。",
     "id": "asuma_toki_sweets_shop",
     "kreaStyleHint": "",
-    "lighting": "甜品店暖光",
+    "lighting": "bright cheerful afternoon window light, warm pastel interior reflections",
     "location": "千年校外甜品店",
-    "mood": "冷娇",
+    "mood": "sweet, relaxed, quietly delighted",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "casual_maid",
-    "promptProse": "Shot from a slightly elevated first-person close-up across the cafe table, Toki extends a spoonful of strawberry-chocolate sundae toward the lens with subtle foreshortening and a cool, faintly shy expression in warm cafe light.",
+    "promptProse": "She sits neatly in a cushioned cafe booth before a light oak table, dipping a slender silver spoon into a tall glass strawberry parfait while looking down with quiet concentration. Layers of ruby berry sauce, whipped cream swirls, crunchy granola, and vanilla ice cream fill the fluted goblet beside a folded paper doily. Small tabletop details include a tall glass of lemon water with ice cubes, a wooden napkin caddy, and a receipt tray tucked near the salt shaker. Bright street-facing glass brightens the left edge while glass pastry display cases and potted indoor vines line the cheerful right background. Soft afternoon sunlight gleams across sparkling glassware against cozy booth shadows as condensation beads slide slowly downward, shot from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "cafe",
-      "sundae",
-      "spoon",
-      "offering",
-      "close-up",
-      "strawberry",
-      "chocolate",
-      "warm lighting",
-      "depth of field",
-      "pov",
-      "slightly high angle",
-      "foreshortening",
-      "blurred foreground",
-      "looking at viewer"
+      "photo background",
+      "modern sweets cafe",
+      "afternoon daylight",
+      "sitting in booth",
+      "holding silver spoon",
+      "looking down",
+      "focused expression",
+      "strawberry parfait",
+      "fluted glass goblet",
+      "whipped cream",
+      "ruby berry sauce",
+      "paper doily",
+      "iced lemon water",
+      "wooden napkin caddy",
+      "receipt tray",
+      "light oak table",
+      "cushioned cafe booth",
+      "pastry display case",
+      "indoor trailing vines",
+      "bright window",
+      "condensation beads",
+      "glass reflections",
+      "warm pastel lighting",
+      "soft booth shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "relaxed sweet mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "cafe",
@@ -57,7 +72,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "下午",
-    "title": "飞鸟马时 · 甜品店冷娇喂食",
-    "animaCaption": "Shot from a first-person slightly elevated tabletop close-up with the sundae spoon foreshortened toward the lens, she extends a bite across the cafe table with cool composure."
+    "title": "飞鸟马时 · 甜品店的草莓圣代时光",
+    "animaCaption": "She sits in a padded booth at a light oak table, dipping a long silver spoon into a strawberry parfait while gazing downward intently. Ruby syrup, whipped cream, and glazed berries fill the tall fluted glass on a paper doily. Iced lemon water, a wooden napkin holder, and a small receipt tray rest nearby. A sunlit cafe window brightens the left while glass pastry cases and trailing vines fill the right background. Warm daylight highlights glossy fruit and glass against soft booth shadows as cold beads slide down the glass, framed in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall glass strawberry parfait and iced lemon water on oak table",
+        "bbox": [
+          0.56,
+          0.08,
+          0.9,
+          0.32
+        ]
+      },
+      {
+        "caption": "illuminated glass pastry display case behind cafe counter",
+        "bbox": [
+          0.12,
+          0.72,
+          0.68,
+          0.98
+        ]
+      },
+      {
+        "caption": "wooden napkin caddy beside sunlit window sill",
+        "bbox": [
+          0.22,
+          0.02,
+          0.46,
+          0.24
+        ]
+      }
+    ]
   }
 }

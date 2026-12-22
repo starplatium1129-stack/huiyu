@@ -1,52 +1,98 @@
 {
   "kind": "blueprint",
   "id": "kuroka_night_bed_insatiable_purr",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2207,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kuroka_night_bed_insatiable_purr",
     "characterId": "kuroka",
     "outfitId": "sheer_babydoll_negligee",
-    "title": "黑歌 · 深夜被窝的黑丝吊带蜷憩",
+    "title": "黑歌 · 深夜被窝间的慵懒蜷憩",
     "category": "私密温存",
-    "description": "静谧卧房的床铺上，黑歌身穿黑色蕾丝半透吊带短睡裙，蜷缩在柔软的黑色天鹅绒床垫上。两只小巧的猫耳满足地竖立着，双尾将毛绒抱枕紧紧圈住。她微微扬起精致的面庞，金色兽瞳在黑暗中泛着温润微光，像一只找到了归宿的撒娇小猫，向你发出独占夜晚的轻柔呼唤。",
-    "recommendedSize": "832x1216",
-    "location": "intimate bedroom with disheveled silk bedsheets",
-    "action": "蜷缩在柔软天鹅绒床垫上，黑猫耳满足竖立，双尾轻摇娇慵撒娇",
+    "description": "昏暗安静的深夜卧室内，柔软床褥被暖黄壁灯映得毛茸茸的，她侧蜷在凌乱的深色软垫间，微眯着眼睛把脸埋在软枕边缘。",
+    "recommendedSize": "1536x960",
+    "location": "柔和昏暗的私密卧室与凌乱软毯之间",
+    "action": "慵懒蜷缩在柔软床垫与深色软毯间，双手抱着软枕一角，侧眸安静望向微亮床头",
     "timeOfDay": "night",
-    "lighting": "dim bedside table lamp casting soft glow on pale skin and black lace",
-    "camera": "medium_shot",
-    "mood": "温存与神圣",
-    "promptProse": "Curled up on a plush bed in a sheer black lace babydoll, Kuroka rests her chin on a pillow as her twin cat tails curl softly. Her golden eyes gleam in the dim bedroom light with purring contentment.",
+    "lighting": "低色温床头壁灯洒下暖橘柔光，角落浸在静谧紫灰暗影里",
+    "camera": "微俯斜侧广角构图，前景自然虚化床边小几",
+    "mood": "慵懒、娇柔、私密而充满猫系松弛感",
+    "promptProse": "She curls lazily into a snug crescent across plush dark velvet bedding in a quiet night bedroom, hugging a soft corner pillow loosely while glancing sideways toward the gentle glow of the bedside lamp. Nearby rest a low wooden side table holding a small ceramic saucer and a folded dark linen cloth near her feet. Clutter includes a tiny porcelain bell ornament, an open paper fan laid diagonally beside a coaster, and a glass water carafe. To the left stands a dark lacquered headboard softened by warm wall wash lighting, to the right drawn slatted blinds let in thin slivers of muted moonlight, and a quiet shadowed wardrobe retreats into the background. Warm honey lamplight contrasts softly with velvety plum shadows as faint dust floats lazily near the lampshade, in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "cat ears",
-      "cat tail",
-      "twin tails",
-      "nightgown",
-      "negligee",
-      "lace trim",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "lying on bed",
-      "pillow",
-      "bedroom",
-      "dim lighting",
-      "blush",
-      "sweet smile",
-      "looking at viewer",
-      "medium shot"
+      "curling up",
+      "reclining sideways",
+      "hugging pillow",
+      "looking to the side",
+      "averted gaze",
+      "velvet bedding",
+      "soft dark blanket",
+      "wooden side table",
+      "ceramic saucer",
+      "folded linen cloth",
+      "porcelain ornament",
+      "paper fan",
+      "water carafe",
+      "coaster",
+      "lacquered headboard",
+      "wall wash light",
+      "slatted blinds",
+      "moonlight slivers",
+      "wardrobe",
+      "bedside lamp",
+      "warm honey glow",
+      "plum shadows",
+      "dust drifting",
+      "night",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cozy mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kuroka curled up on a bed in a black lace negligee with her twin cat tails curled around a pillow.",
+    "animaCaption": "She curls lazily on plush dark velvet bedding, hugging a soft pillow while looking sideways toward the bedside lamp. A wooden side table holds a ceramic saucer and a folded dark linen cloth near her feet. Clutter includes a porcelain ornament, a paper fan, and a water carafe. A dark headboard anchors the left, moonlit slatted blinds line the right, and a shadowed wardrobe recedes behind her. Warm honey light meets plum shadows as dust drifts softly, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.25,
+      0.87,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a low wooden side table with a warm lamp, water carafe, and paper fan",
+        "bbox": [
+          0.28,
+          0.04,
+          0.86,
+          0.24
+        ]
+      },
+      {
+        "caption": "drawn slatted window blinds catching thin silver slivers of moonlight",
+        "bbox": [
+          0.06,
+          0.74,
+          0.72,
+          0.97
+        ]
+      },
+      {
+        "caption": "a folded dark linen cloth resting near the corner of the velvet bed",
+        "bbox": [
+          0.72,
+          0.62,
+          0.94,
+          0.88
+        ]
+      }
+    ]
   }
 }

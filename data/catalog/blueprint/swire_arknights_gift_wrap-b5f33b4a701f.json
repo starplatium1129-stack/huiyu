@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "swire_arknights_gift_wrap",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3111,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-08T12:55:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "swire_arknights_gift_wrap",
     "characterId": "swire_arknights",
     "outfitId": "pearl_jacket",
-    "title": "诗怀雅 · 包装纸的选择",
+    "title": "诗怀雅 · 包装纸的精致挑选",
     "category": "泰拉日常",
-    "description": "店员拿来两张包装纸，她比较一会儿，选了更适合收礼人的颜色。",
-    "location": "礼品店",
-    "action": "挑选礼物包装纸",
+    "description": "下午的礼品店里暖灯柔和，她斜靠在铺满彩纸的木桌边缘，双手轻捻一卷压纹包装纸，低头仔细端详纸面花纹。",
+    "location": "光线雅致的精品礼品店柜台",
+    "action": "斜靠在展示桌边展开一卷压纹包装纸，视线垂落在缎带与纸面纹理上",
     "timeOfDay": "下午",
-    "lighting": "店内柔光",
-    "camera": "refined three-quarter medium shot across marble boutique counter framing gold-foil wrapping paper",
-    "mood": "细心",
+    "lighting": "店内暖黄射灯与临街玻璃窗透入的午后柔光共同勾勒丝带光泽",
+    "camera": "略微俯拍的四分之三角度广角构图，前景礼盒虚化出层次，宽画幅",
+    "mood": "轻盈、讲究、带点小骄傲",
     "sceneTags": [
       "standing",
       "holding wrapping paper",
@@ -25,33 +25,79 @@
       "soft light",
       "medium shot"
     ],
-    "promptProse": "Framed in a refined three-quarter medium shot across the polished marble counter of an upscale gift boutique, Swire stands comparing two swatches of heavy gold-foil embossed wrapping paper between her fingers with a discerning, pleased smile, velvet ribbon spools and brass scissors arranged nearby under flattering chandelier light.",
-    "animaCaption": "In a refined three-quarter medium shot at a marble gift boutique counter, she stands comparing gold-foil wrapping paper between her fingers with a discerning smile beside velvet ribbons under warm chandeliers.",
+    "promptProse": "She leans gently against the rim of a wide wooden wrapping table, looking down intently as she unrolls a sheet of cream embossed gift paper between her fingers. Spools of gold and crimson satin ribbon rest beside a brass pair of scissors and a stack of glossy square gift boxes. Stray snipped ribbon ends, a tipped tape dispenser, and loose greeting cards scatter neatly along the polished wood. Shelved kraft bags and decorative bows line the left wall while display windows catch warm street reflections on the far right. Golden track lighting contrasts with soft afternoon window glare across curling paper edges in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She leans against a wooden wrapping table, looking down while unrolling cream embossed gift paper. Spools of satin ribbon, brass scissors, and glossy gift boxes sit close by. Snipped ribbon ends, a tape dispenser, and loose greeting cards dot the surface. Shelved bags line the left wall, while display windows reflect afternoon light on the right. Warm track lamps blend gently with afternoon window glow on curling paper edges in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "upscale gift boutique",
-      "marble counter",
-      "standing",
-      "holding wrapping paper",
-      "gold foil paper",
-      "comparing paper swatches",
-      "velvet ribbon rolls",
-      "brass scissors",
+      "1girl",
+      "leaning on table",
       "looking down",
-      "discerning pleased smile",
-      "afternoon",
-      "warm chandelier lighting",
-      "soft boutique reflections",
-      "medium shot",
+      "gift paper",
+      "embossed paper",
+      "satin ribbon",
+      "ribbon spools",
+      "brass scissors",
+      "gift boxes",
+      "tape dispenser",
+      "greeting cards",
+      "ribbon scraps",
+      "wooden table",
+      "kraft bags",
+      "gift shop",
+      "display window",
+      "street reflection",
+      "track lighting",
+      "warm interior",
+      "afternoon sunlight",
+      "paper texture",
+      "cozy boutique",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.12,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "spools of gold and crimson satin ribbon beside brass scissors on a table",
+        "bbox": [
+          0.54,
+          0.56,
+          0.84,
+          0.86
+        ]
+      },
+      {
+        "caption": "shelved kraft gift bags and decorative bows lining the left boutique wall",
+        "bbox": [
+          0.1,
+          0.03,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "a stack of glossy square gift boxes resting on the lower counter corner",
+        "bbox": [
+          0.64,
+          0.06,
+          0.92,
+          0.3
+        ]
+      }
+    ]
   }
 }

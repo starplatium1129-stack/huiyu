@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "makima_office",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 413,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "makima_office",
-    "title": "玛奇玛 · 公安办公室",
+    "title": "玛奇玛 · 公安办公室的午后案卷",
     "category": "现代都市",
     "characterId": "makima",
-    "description": "东京公安对魔特异课肃穆明亮的办公室里，身着合体黑西装与白衬衫的玛奇玛端坐于红木办公桌后。她十指交叉抵在下颌，目光平静却带着绝对的压迫感——「听话的狗狗不仅能得到美味的食物，还能得到主人的抚摸与奖励。为了实现我的理想……今后也要好好为我效力哦。」",
-    "location": "公安对魔特异课办公室",
-    "action": "坐在办公桌后，手边放着文件",
+    "description": "安静肃穆的办公室里，午后微光穿透百叶窗斜切在宽大的红木办公桌上。她端坐于高背皮椅后，双手交叠轻抵下颌，侧目静望窗外光影与桌面成叠的案卷。",
+    "location": "Public Safety Special Division office in the afternoon",
+    "action": "坐在红木办公桌后，双手交叠抵于下颌，侧目凝视窗外微光与整齐摞放的档案卷宗。",
     "timeOfDay": "白天",
-    "lighting": "窗边冷光",
-    "camera": "medium shot",
-    "mood": "冷静掌控",
+    "lighting": "cool crisp overcast daylight slipping through horizontal window blinds, balanced by a warm brass banker desk lamp",
+    "camera": "slightly low angled wide shot from beside the visitor desk corner, restrained architectural depth of field",
+    "mood": "controlled, crisp, quietly imposing workday",
     "sceneTags": [
       "office",
       "desk",
@@ -26,25 +26,76 @@
       "indoor",
       "professional"
     ],
-    "promptProse": "She watches the viewer over the documents, interlaced fingers beneath her chin behind the mahogany desk in cool window light.",
+    "promptProse": "She sits straight-backed in a dark leather chair behind a wide mahogany desk, resting her chin atop steepled fingers while gazing sideways toward the sunlit horizontal blinds. Aligned neatly before her are two thick manila case folders tied with string, a brass fountain pen, and a white porcelain teacup on a saucer. Quiet working clutter softens the perfection, including color-coded sticky tabs, an open brass paperclip dish, and faint condensation rings inside the coaster. To the left office windows reveal pale afternoon skyscrapers beyond blinds, to the right steel filing cabinets flank a potted rubber plant, and frosted glass corridor partitions glow in the dim background. Warm amber glow from a desk lamp contrasts with cool slate daylight stripes in a slightly low candid wide shot.",
     "promptTokens": [
-      "sitting",
-      "office",
-      "desk",
-      "documents",
-      "interlocked fingers",
-      "resting chin on hands",
-      "calm expression",
-      "looking at viewer",
-      "indoors",
-      "daylight",
-      "window light",
-      "cool lighting",
-      "medium shot"
+      "sitting in leather chair",
+      "hands steepled",
+      "chin on fingers",
+      "looking to the side",
+      "off-camera gaze",
+      "mahogany office desk",
+      "manila case folders",
+      "brass fountain pen",
+      "porcelain teacup",
+      "desk blotter",
+      "sticky tabs",
+      "paperclip dish",
+      "banker desk lamp",
+      "horizontal blinds",
+      "office window",
+      "distant skyscrapers",
+      "steel filing cabinets",
+      "potted rubber plant",
+      "frosted glass partition",
+      "afternoon daylight",
+      "striped window light",
+      "warm amber lamp",
+      "cool slate shadows",
+      "wood grain texture",
+      "slightly low angle",
+      "angled wide shot",
+      "candid framing",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "devil_true_form",
-    "animaCaption": "Behind the mahogany office desk stacked with case files, Makima rests her chin over interlocked fingers and holds the viewer in a calm, unyielding gaze. Cool daytime window light sharpens the clean lines of her dark suit."
+    "animaCaption": "She sits straight-backed in a dark leather chair behind a wide mahogany desk, resting her chin on steepled fingers while gazing sideways toward the office window blinds. Manila case folders tied with string, a brass fountain pen, and a porcelain teacup sit aligned before her. Colored sticky tabs, a paperclip dish, and a faint coaster mark provide grounded office realism. City buildings appear through blinds on the left, steel filing cabinets and a potted plant line the right, and frosted glass partitions glow behind. Warm desk lamp light contrasts with cool daylight stripes in a slightly low candid wide shot.",
+    "mossCharacterBox": [
+      0.15,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "mahogany desk surface with manila folders, pen, and teacup",
+        "bbox": [
+          0.58,
+          0.24,
+          0.94,
+          0.88
+        ]
+      },
+      {
+        "caption": "brass desk lamp glowing softly beside filing cabinets",
+        "bbox": [
+          0.22,
+          0.7,
+          0.64,
+          0.94
+        ]
+      },
+      {
+        "caption": "wide office window blinds framing bright overcast skyline",
+        "bbox": [
+          0.06,
+          0.02,
+          0.64,
+          0.26
+        ]
+      }
+    ]
   }
 }

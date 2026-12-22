@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "vivy_r18_b9_02",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1706,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "vivy_r18_b9_02",
-    "title": "Vivy · 维护休眠水舱排热蒸汽中的水光湿身",
+    "title": "Vivy · 维护水舱的排热蒸汽",
     "category": "水光湿身",
     "characterId": "vivy",
-    "description": "排解百年记忆的冷却液池。Vivy赤裸着身躯沉浸在幽蓝色的导电营养液中，透明的液体顺着她完美无瑕的仿生肌肤滑落。水蓝色的发丝在液体中浮动，单手在导电液中抚弄着自己因为运算过载而滚烫的仿生秘核，排热口溢出缕缕白汽——「警告：检测到未知情感代码正在自我复制……松本……不准记录这段日志……」",
-    "location": "地下AI维护中心液体修整舱·深夜",
-    "action": "修整水舱幽蓝导电液中全裸沉浸，排热口溢白汽，单手探入腿心自抚失神",
+    "description": "深夜地下维护中心内，幽蓝冷却液微微波动，白汽自排热阀轻溢，她安静倚在玻璃水舱内壁闭目或垂眸小憩。",
+    "location": "近未来地下AI维护中心，圆筒形发光玻璃修整舱、金属管线与蒸汽阀",
+    "action": "放松倚靠在注满幽蓝透明液体的修整水舱内，双臂轻垂在水面下方，视线低垂望向舱壁缓缓上升的气泡",
     "timeOfDay": "night",
-    "lighting": "liquid_reflection_lighting",
-    "camera": "intimate vertical medium shot",
-    "mood": "湿身水光与私密自持",
+    "lighting": "舱体幽蓝冷光穿透白色排热蒸汽，周围金属架上闪烁少量琥珀状态灯",
+    "camera": "略低角度斜侧广角取景，深邃科幻浅景深",
+    "mood": "静谧、未来感、空灵、清冷",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,23 +30,36 @@
       "liquid",
       "steam"
     ],
-    "promptProse": "Lying back across silk sheets on a luxury hotel bed in the warm glow of a bedside lamp, Vivy rests with her legs apart, looking toward the viewer with flushed cheeks and parted lips.",
+    "promptProse": "She reclines effortlessly inside a cylindrical glass maintenance pod filled with luminescent cyan warm water and drifting tiny bubbles, looking down calmly as delicate streams float upward past her cheek. A heavy steel diagnostic terminal beside the base displays clean biometric waveforms next to a folded linen cloth resting neatly atop a dry bench. Braided coolant hoses curving across damp floor grating, a dropped metal caliper, and faint water droplets bead along the outer aluminum rail. Thick insulated pressure pipes and steam vents puffing white vapor frame the left bay, while rows of dimmed recessed standby bays fade smoothly into the right background. Brilliant cyan underwater glow cuts through swirling white exhaust steam against warm amber status LEDs in a low-angle wide shot, candid three-quarter framing, depth of field.",
     "promptTokens": [
-      "lying on bed",
-      "hotel suite",
-      "luxury bed",
-      "silk sheets",
-      "open legs",
-      "nude",
-      "blush",
-      "parted lips",
-      "looking at viewer",
-      "warm bedside lamp",
-      "dim lighting",
-      "medium shot"
+      "reclining",
+      "glass maintenance pod",
+      "cyan liquid",
+      "warm water",
+      "rising bubbles",
+      "looking down",
+      "underground sci-fi lab",
+      "diagnostic terminal",
+      "waveforms",
+      "folded linen cloth",
+      "coolant hoses",
+      "metal grating",
+      "water droplets",
+      "steam vents",
+      "exhaust steam",
+      "pressure pipes",
+      "standby bays",
+      "cyan glow",
+      "amber LEDs",
+      "atmospheric haze",
+      "metallic reflections",
+      "low-angle wide shot",
+      "three-quarter framing",
+      "depth of field",
+      "high detail"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -64,6 +77,41 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "Ripples move through the turquoise coolant around her floating hair."
+    "animaCaption": "She reclines inside a glass maintenance pod filled with cyan warm water and bubbles, looking down peacefully. A steel diagnostic terminal displays waveforms next to a folded linen cloth resting on a dry bench. Coolant hoses, a metal caliper, and beaded droplets clutter the damp grating around the base. Steam vents releasing white vapor line the left bay, while dimmed standby pods fade into the right background. Cyan underwater glow pierces swirling steam against amber LEDs in a low-angle wide shot, candid framing.",
+    "mossCharacterBox": [
+      0.15,
+      0.27,
+      0.87,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "Steel diagnostic terminal glowing with blue biometric waveforms",
+        "bbox": [
+          0.54,
+          0.74,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "Insulated metal steam vents puffing white vapor",
+        "bbox": [
+          0.08,
+          0.02,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "Dimmed rows of cylindrical standby pods in deep bay",
+        "bbox": [
+          0.14,
+          0.76,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

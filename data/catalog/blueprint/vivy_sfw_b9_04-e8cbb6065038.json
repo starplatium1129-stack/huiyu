@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "vivy_sfw_b9_04",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1698,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "vivy_sfw_b9_04",
-    "title": "Vivy · 无人舞台的白蓝花嫁",
+    "title": "Vivy · 无人舞台的清晨钢琴与白花",
     "category": "圣洁花嫁",
     "characterId": "vivy",
     "outfitId": "sfw_bridal",
-    "description": "Vivy穿着白蓝色舞台婚纱站在空舞台中央，耳机与白靴被礼花灯光勾出轮廓；她把一束小白花放在钢琴上，向镜头唱出只为一个约定保留的无声开场。",
+    "description": "清晨的游乐园剧场空旷安静，舞台聚光灯与斜照天窗交织出澄澈微光。她坐在舞台中央的钢琴凳上，低头将一束素雅白花轻轻放上乌木琴盖。",
     "location": "quiet amusement-park theater",
-    "action": "空舞台中央把白花放上钢琴，向镜头完成只为约定保留的无声开场",
+    "action": "坐在空舞台中央的钢琴凳上，低头将一束白花轻轻放在琴盖上",
     "timeOfDay": "清晨",
-    "lighting": "clear dawn light across stage dust and white boots",
-    "camera": "medium full shot, vertical framing",
-    "mood": "为约定而唱的 AI 花嫁",
+    "lighting": "cool crisp early-morning skylight beams slicing through dusty theater darkness",
+    "camera": "slightly elevated diagonal wide shot, expansive stage depth of field",
+    "mood": "pure, solemn, quiet dawn",
     "sceneTags": [
       "wedding_dress",
       "bridal_veil",
@@ -30,19 +30,37 @@
       "gentle_smile",
       "morning_light"
     ],
-    "promptProse": "Vivy faces the viewer for the opening phrase, her hand still beside the white flowers placed on the piano. Dawn from the side doorway lights the veil and floating stage dust.",
+    "promptProse": "She sits gently on a tufted leather piano bench at the center of an empty theater stage, bowing her head as both hands carefully lay a bouquet of white lilies across the glossy ebony piano lid. Beside the sheet-music rack sit a polished tuning fork, a folded cotton handkerchief, and a single pale petal resting near the keys. Subtle backstage details appear around the floorboards, including scuffed tape stage marks, a coiled microphone cable in the shadows, and a pair of unused wooden folding chairs near the wings. On the left, heavy velvet stage curtains frame the dramatic vertical drop of dust-filled dawn beams, while the right opens outward toward rows of dim empty theater seats fading into blue morning gloom. Luminous skylight rays strike the glossy piano lacquer and drifting dust specks from a slightly elevated diagonal wide shot.",
     "promptTokens": [
-      "bouquet",
-      "piano",
-      "empty theater",
-      "dawn",
-      "cowboy shot",
-      "looking at viewer",
-      "gentle smile",
-      "morning light"
+      "photo background",
+      "sitting on piano bench",
+      "looking down",
+      "placing white flowers",
+      "ebony grand piano",
+      "white lily bouquet",
+      "ivory piano keys",
+      "glossy wood reflection",
+      "tufted leather bench",
+      "metal tuning fork",
+      "folded white cloth",
+      "fallen flower petals",
+      "wooden stage floorboards",
+      "stage tape marks",
+      "coiled microphone cable",
+      "heavy velvet curtains",
+      "empty theater seats",
+      "dim auditorium background",
+      "cool dawn skylight",
+      "volumetric light beams",
+      "floating dust particles",
+      "solemn quiet mood",
+      "slightly elevated angle",
+      "diagonal wide shot",
+      "shallow depth of field",
+      "cinematic contrast"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -52,6 +70,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "One hand stays beside the white flowers placed on the piano for the opening phrase."
+    "animaCaption": "She sits poised on a dark leather piano bench on an empty theater stage, looking down as she gently sets a bouquet of white flowers on the glossy grand piano lid. A small tuning fork, a folded white cloth, and a stray fallen petal rest near the ivory keys. Stage tape marks, a coiled cable, and stacked chairs hint at quiet maintenance along the wings. Heavy velvet curtains stand on the left, while rows of empty shadowed theater seats stretch across the right background. Crisp dawn beams pierce dusty air and gleam over the ebony lacquer in a slightly elevated diagonal wide view.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glossy ebony grand piano with open ivory keys reflecting morning beams",
+        "bbox": [
+          0.22,
+          0.42,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "a delicate bouquet of fresh white lilies resting on dark piano lacquer",
+        "bbox": [
+          0.34,
+          0.56,
+          0.52,
+          0.74
+        ]
+      },
+      {
+        "caption": "heavy pleated velvet stage curtains hanging beside dawn light shafts",
+        "bbox": [
+          0.04,
+          0.02,
+          0.82,
+          0.24
+        ]
+      }
+    ]
   }
 }

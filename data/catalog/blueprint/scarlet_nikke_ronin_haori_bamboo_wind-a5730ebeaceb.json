@@ -1,50 +1,97 @@
 {
   "kind": "blueprint",
   "id": "scarlet_nikke_ronin_haori_bamboo_wind",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2705,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "scarlet_nikke_ronin_haori_bamboo_wind",
     "characterId": "scarlet_nikke",
     "outfitId": "ronin_casual_haori",
-    "title": "红莲 · 竹海长风的浪人羽织独步",
+    "title": "红莲 · 竹海长风石块上的孤酌",
     "category": "私享时刻",
-    "description": "狂风掠过无边无际的翠绿竹海，竹叶如雨般在长风中沙沙作响。红莲身披宽大的黑白浪人羽织，单手握住腰间刀柄，另一只手按住被风掀起的宽大笠帽。白发与羽织在强风中烈烈飞扬，剑客回眸而视，目光如寒星般明彻，随后嘴角扬起一抹只为你而驻足的豪迈深情。",
-    "action": "身披宽大的黑白浪人羽织，单手握住腰间刀柄",
-    "recommendedSize": "832x1216",
-    "location": "dense emerald bamboo forest path with swirling green leaves",
+    "description": "翠绿竹海随长风摇曳，她盘腿坐在青苔石阶上端起漆木酒盏轻嗅清香。",
+    "action": "盘腿坐在翠绿竹林石阶上端起漆木酒盏轻嗅酒香",
+    "recommendedSize": "1536x960",
+    "location": "风声沙沙的翠绿竹林石径",
     "timeOfDay": "afternoon",
-    "lighting": "dramatic shafts of afternoon sunlight piercing emerald bamboo canopies",
-    "camera": "full_body",
-    "mood": "温存与端庄",
-    "promptProse": "Standing in a wind-swept bamboo grove with swirling leaves, Scarlet wears a billowing ronin haori over casual attire. Her white hair streams in the gale as she rests a hand on her sword, smiling with fierce affection.",
+    "lighting": "午后阳光穿透层层竹叶洒下细碎翡翠光斑，明暗层次通透",
+    "camera": "略高俯角三分之四广角抓拍，浅景深",
+    "mood": "洒脱幽静的孤酌逸趣",
+    "promptProse": "Sitting cross-legged atop a flat mossy stone slab along a secluded bamboo grove path, she looks down contentedly at a dark vermilion lacquered sake cup raised gently toward her nose. A sheathed katana rests diagonally across the mossy rock beside a corked ceramic gourd resting neatly near her feet. Dry pale bamboo husks, fallen narrow green leaves, and delicate moss patches cling densely between the uneven stepping stones. Dense emerald bamboo culms lean gracefully overhead to the left, while the winding dirt-and-stone trail fades into misty green sunlight on the right. Dappled golden afternoon sunbeams pierce through deep jade shadows as swirling bamboo leaves drift lazily across the frame, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "long hair",
-      "ponytail",
-      "yellow eyes",
-      "haori",
-      "kimono",
-      "sword",
-      "katana",
+      "sitting",
+      "cross-legged",
+      "looking down",
+      "sake cup",
+      "drinking",
       "bamboo forest",
-      "bamboo",
-      "leaves",
+      "emerald bamboo",
+      "katana",
+      "sheathed sword",
+      "ceramic gourd",
+      "mossy stone",
+      "stone path",
+      "fallen leaves",
+      "bamboo husks",
+      "mist",
+      "afternoon",
+      "dappled sunlight",
+      "sunbeams",
+      "green shadows",
       "wind",
-      "sunbeam",
-      "smirk",
-      "looking at viewer",
-      "full body"
+      "floating leaves",
+      "serene",
+      "traditional atmosphere",
+      "slightly elevated",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "cinematic"
     ],
     "negativeTokens": [],
-    "animaCaption": "Scarlet standing in a windy bamboo grove with her haori billowing, smiling fiercely.",
+    "animaCaption": "Sitting cross-legged on a flat mossy boulder inside a bamboo grove, she looks down calmly while lifting a vermilion lacquered sake cup to inhale its aroma. A sheathed katana lies safely beside her while a ceramic gourd sits near her feet. Fallen narrow green leaves and dry bamboo husks scatter tightly around the rough stepping stones. Thick emerald bamboo stalks cluster densely to the left, while the misty sunlit trail curves gently away on the right. Crisp dappled afternoon sun slices through cool green shade as drifting leaves catch the wind, framed in a slightly elevated three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.35,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "sheathed katana resting on mossy boulder beside her",
+        "bbox": [
+          0.58,
+          0.08,
+          0.87,
+          0.34
+        ]
+      },
+      {
+        "caption": "ceramic gourd resting near mossy stepping stones",
+        "bbox": [
+          0.64,
+          0.67,
+          0.9,
+          0.83
+        ]
+      },
+      {
+        "caption": "dense emerald bamboo stalks rising into sunlight",
+        "bbox": [
+          0.02,
+          0.02,
+          0.56,
+          0.29
+        ]
+      }
+    ]
   }
 }

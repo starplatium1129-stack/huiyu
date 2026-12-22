@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_river_lantern_evening",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 711,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "shu_arknights_river_lantern_evening",
     "characterId": "shu_arknights",
-    "title": "黍 · 咖啡馆里认真听你说小事",
-    "description": "周末咖啡馆，黍穿燕麦开衫与钴蓝百褶长裙，坐在你对面听你说话。她放下甜点叉，双手轻轻交叠在桌边，笑意里带一点忍俊不禁；两杯饮料与分享过的蛋糕让画面像一次熟悉的约会。",
+    "title": "黍 · 咖啡馆的午后甜点时光",
+    "description": "周末下午温暖阳光穿透咖啡馆落地玻璃窗，她坐在双人木桌前放下甜点叉，双手轻交叠放在桌面，侧目悠闲欣赏窗外人来人往的街景。",
     "category": "相伴日常",
     "location": "周末咖啡馆双人桌",
-    "action": "放下甜点叉，双手交叠，带笑专心听镜头位置的你",
-    "mood": "温柔好奇与轻轻发笑",
-    "lighting": "咖啡馆窗边柔光",
+    "action": "坐在阳光咖啡桌前放下甜点叉，双手交叠侧目欣赏窗外街景",
+    "mood": "惬意、明朗、轻松自在的周末午后",
+    "lighting": "午后通透阳光斜照甜点瓷盘与咖啡杯，室内木质墙面呈现温润柔影",
     "timeOfDay": "下午",
-    "camera": "intimate first-person slightly high across-table cafe angle past shared cake plate and dessert fork in soft window light, medium shot",
+    "camera": "side-angled three-quarter candid wide shot looking toward the street window",
     "outfitId": "oatmeal_cafe_layers",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "cafe",
       "table",
@@ -36,27 +36,78 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "cake",
-      "cafe",
-      "medium shot",
-      "fork",
       "sitting",
-      "hands folded",
-      "smile",
-      "looking at viewer",
-      "window light",
-      "pov",
-      "slightly high angle",
+      "clasped hands",
+      "looking out window",
+      "looking sideways",
+      "round cafe table",
+      "berry shortcake",
+      "silver fork",
+      "paper napkin",
+      "latte glass",
+      "milk foam",
+      "sugar dish",
+      "tucked receipt",
+      "menu card",
+      "mullioned windows",
+      "chalkboard menu",
+      "pendant lamps",
+      "cafe booths",
+      "street view",
+      "drifting leaves",
+      "afternoon sunlight",
+      "porcelain glints",
+      "warm wood shadows",
+      "cozy cafe",
+      "weekend calm",
+      "side-angled view",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Framed from an intimate first-person slightly high perspective across the sunlit cafe table, Shu sets her dessert fork beside the shared cake and folds her hands at the edge, listening warmly to the viewer in soft window light.",
+    "promptProse": "She sits comfortably at a small round cafe table by the window, resting her clasped hands softly on the tabletop while gazing sideways outside at the quiet sunlit street. Directly ahead sit a ceramic plate holding a slice of berry shortcake, a silver dessert fork laid across a paper napkin, and a latte glass with delicate foam. Realistic cafe clutter includes a small sugar packet dish, a tiny receipt tucked beneath the saucer, and a sleek wooden menu card. Tall mullioned glass windows bathed in golden sunlight fill the left wall, while shadowed chalkboard menus, hanging pendant lamps, and distant cafe booths line the right background. Warm afternoon brightness glints off porcelain edges against cool wood shadows as distant leaves drift outdoors, shot from a side-angled three-quarter candid wide view.",
     "negativeTokens": [],
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Framed from an intimate first-person slightly high across-table cafe angle past a shared slice of cake, Shu rests her fork beside the plate and folds her hands listening with a fond, amused smile."
+    "animaCaption": "She sits at a round windowside cafe table, hands softly clasped as she gazes sideways at the sunlit street. A slice of berry shortcake, a silver fork on a napkin, and a foam-topped latte rest before her. A sugar dish, tucked receipt, and wooden menu card clutter the small tabletop. Tall sunlit windows frame the left while chalkboard menus and pendant lamps recede right. Golden afternoon light meets cozy wood shadows in a side-angled three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall mullioned cafe windows flooding the table with afternoon sun",
+        "bbox": [
+          0.02,
+          0.02,
+          0.68,
+          0.26
+        ]
+      },
+      {
+        "caption": "a berry shortcake slice and latte glass on the round wooden table",
+        "bbox": [
+          0.58,
+          0.16,
+          0.88,
+          0.42
+        ]
+      },
+      {
+        "caption": "chalkboard menus and hanging pendant lamps inside the quiet cafe",
+        "bbox": [
+          0.08,
+          0.72,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

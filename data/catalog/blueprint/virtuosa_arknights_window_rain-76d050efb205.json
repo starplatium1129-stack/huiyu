@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "virtuosa_arknights_window_rain",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3102,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-11-06T14:56:43.167Z",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "virtuosa_arknights_window_rain",
     "characterId": "virtuosa_arknights",
     "outfitId": "rain_organza",
     "title": "塑心 · 雨中的节拍",
     "category": "泰拉日常",
-    "description": "雨点敲打窗沿，节奏时快时慢。她听了一阵，抬手在窗边轻轻跟着打拍子。",
-    "location": "窗边",
-    "action": "听雨滴落在窗沿",
+    "description": "阴雨午后的室内窗台边，她斜靠窗框坐下，指尖随雨点轻叩玻璃，神情安静而专注。",
+    "location": "雨幕笼罩的木质拱窗窗台",
+    "action": "坐在窗台软垫上，侧身轻靠木框，指尖抵着玻璃聆听雨滴落下的节拍，目光投向窗外湿润的街景",
     "timeOfDay": "雨天",
-    "lighting": "阴天柔光",
-    "camera": "中景，雨窗与人物侧影同框",
-    "mood": "安静",
+    "lighting": "冷灰雨天漫射自然光穿透玻璃，与室内角落暖黄台灯形成柔和冷暖对比",
+    "camera": "略微抬高的四分之三斜侧广角，前景虚化，柔和景深",
+    "mood": "沉静、细腻、带着旋律感的雨日余韵",
     "sceneTags": [
       "standing",
       "rain on window",
@@ -25,29 +25,82 @@
       "overcast light",
       "medium shot"
     ],
-    "promptProse": "Standing by a tall French bay window draped with sheer lace, Virtuosa taps her slender fingers against the cool glass in time with the erratic cadence of falling rain. Outside, glistening grey rooftops and misty streetlamps recede beneath the cool, diffused daylight.",
-    "animaCaption": "Watching raindrops trace winding paths down the pane, she taps out a syncopated rhythm on the sill with a faint, enigmatic half-smile.",
+    "promptProse": "She sits on the cushioned ledge of a tall timber window, leaning her shoulder against the frame while looking out at the rain-streaked glass with one fingertip resting near a falling droplet. Beside her on the sill sit a dark cello case latch, a ceramic teacup on a cork coaster, and a half-open sheet music notebook weighted by a brass clip. Details include a folded linen cloth near her feet, two sharpened graphite pencils tucked inside the spine, and scattered condensation rings along the painted wood. To the left, tall potted ferns frame heavy indoor drapes; to the right, a small round side table holds a warm amber desk lamp; beyond the glass, wet slate rooftops fade into silver mist. Cool overcast window light contrasts against the amber lamp glow as fresh raindrops slide downward across the pane, in a selevated three-quarter wide shot.",
+    "animaCaption": "She sits curled slightly on a cushioned wooden window sill, leaning against the frame and gazing outward at the rain. On the sill rest a ceramic teacup, an open sheet music notebook, and a brass paper clip. Nearby lie a folded linen cloth, two wooden pencils, and damp water rings on the paint. Potted ferns and draped curtains sit on the left, an amber lamp glows on the right, and misty rooftops recede outside. Cool daylight meets warm lamp glow as raindrops streak the glass in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "tapping on glass",
-      "rainy window",
-      "raindrops on glass",
-      "finger tapping",
-      "windowsill",
-      "lace curtain",
+      "sitting on window sill",
+      "leaning against window frame",
+      "looking out window",
+      "fingertip touching glass",
+      "rainy afternoon",
+      "raindrops on window",
+      "condensation streaks",
+      "timber arch window",
+      "cushioned window ledge",
+      "ceramic teacup",
+      "cork coaster",
+      "sheet music notebook",
+      "brass paper clip",
+      "graphite pencils",
+      "folded linen cloth",
+      "water rings on wood",
+      "potted ferns",
+      "heavy indoor drapes",
+      "round side table",
+      "amber desk lamp",
+      "wet slate rooftops",
+      "silver mist",
       "overcast daylight",
-      "grey sky",
-      "city view",
-      "reflective glass",
-      "medium shot"
+      "warm cool contrast",
+      "shallow depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "quiet atmosphere",
+      "natural wood grain",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic teacup on cork coaster",
+        "bbox": [
+          0.64,
+          0.58,
+          0.78,
+          0.72
+        ]
+      },
+      {
+        "caption": "open sheet music notebook",
+        "bbox": [
+          0.68,
+          0.68,
+          0.86,
+          0.88
+        ]
+      },
+      {
+        "caption": "amber desk lamp on side table",
+        "bbox": [
+          0.36,
+          0.76,
+          0.68,
+          0.94
+        ]
+      }
+    ]
   }
 }

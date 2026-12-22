@@ -1,39 +1,54 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_data_archive",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 716,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "站在数据架前检索终端",
-    "camera": "medium shot",
+    "action": "坐在检索台前的人体工学椅上微微前倾，指尖轻滑发光终端屏幕，专注低头核对档案数据",
+    "camera": "沿数据架通道斜侧广角拍摄，展现高耸对称的科幻档案空间",
     "category": "塔罗斯科幻",
     "characterId": "perlica_arknights",
-    "description": "高耸如森林的数据核心存储室内，佩丽卡站在高亮的光电检索终端前，熟练地调用并备份着开拓初期遗留的旧文明数据。她侧过头看向你——「过往的拓荒先驱用生命铺就了前路。把这些数据完整传承下去，正是我们身为管理层的责任。」",
+    "description": "白天柔和的顶光洒入高耸静谧的终末地档案室，她坐在移动梯凳旁的操作椅上，俯身轻触发光的检索终端并浏览全息索引。",
     "id": "perlica_arknights_data_archive",
-    "lighting": "soft terminal glow",
-    "location": "终末地档案室",
-    "mood": "专注求知",
+    "lighting": "冷白顶部灯带与屏幕幽蓝微光交错，哑光金属架面质感干净锐利",
+    "location": "安静宽阔的终末地数据档案室",
+    "mood": "理性冷静、科技静谧、专注有序",
     "negativeTokens": [],
     "outfitId": "standard",
-    "promptProse": "Her hand remains on the archive terminal between towering data-storage stacks as she turns toward the offscreen Administrator, screen light falling across her attentive face.",
+    "promptProse": "She perches slightly forward on a sleek swivel chair before the illuminated archive console, gazing intently downward away from the viewer while tapping crisp cyan entries across a glowing angled terminal screen. Two slim metallic data tablets, a translucent acrylic index card holder, and a brushed steel stylus rest neatly beside the keyboard tray. Fine dust specks drift past coiled black patch cables, small adhesive bay labels, and a cooling ceramic coffee mug tucked off to the side. Towering dark matte server stacks line the left aisle in tight perspective, illuminated glass storage racks recede along the right wall, and high recessed skylight panels soften the deep distant corridor. Cool architectural white light blends with sharp cyan screen reflections against crisp charcoal shadows, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "standing",
-      "archive room",
-      "server racks",
-      "computer terminal",
-      "hand on console",
-      "looking back",
-      "serious",
-      "indoors",
-      "screen light",
-      "cool lighting",
-      "soft lighting",
-      "medium shot",
-      "over-the-shoulder"
+      "sitting on chair",
+      "leaning forward",
+      "looking down",
+      "glowing terminal screen",
+      "data archive room",
+      "swivel chair",
+      "metallic data tablets",
+      "acrylic index holder",
+      "steel stylus",
+      "coiled patch cables",
+      "bay labels",
+      "ceramic coffee mug",
+      "matte server stacks",
+      "glass storage racks",
+      "recessed skylights",
+      "cyan screen glow",
+      "cool white LED",
+      "charcoal shadows",
+      "sharp reflections",
+      "high-tech interior",
+      "architectural depth",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "sci-fi workspace",
+      "analytical focus",
+      "clean geometry",
+      "quiet atmosphere"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "archive",
       "terminal",
@@ -45,6 +60,41 @@
     "title": "佩丽卡 · 数据档案室",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Resting one gloved hand on the illuminated archive console between towering data stacks, she glances back toward the Administrator with focused composure. Soft pale screen light washes across her calm face."
+    "animaCaption": "She sits leaned forward on a sleek chair at a glowing archive terminal, gazing down intently while scrolling through cyan holographic index entries. Metallic data tablets, an acrylic card holder, and a steel stylus rest neatly on the matte console ledge. Coiled black cables, small bay labels, and a quiet ceramic mug sit organized near the corner. Tall matte server stacks march down the left aisle, lit glass storage lines the right, and high skylights glow softly behind. Crisp cool overhead lights mix with electric cyan screen reflections over deep shadows, captured in an elevated wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "angled glowing archive terminal showing cyan data",
+        "bbox": [
+          0.46,
+          0.36,
+          0.68,
+          0.58
+        ]
+      },
+      {
+        "caption": "tall matte server stack lined with subtle status lights",
+        "bbox": [
+          0.06,
+          0.04,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "metallic tablets and ceramic mug on the console",
+        "bbox": [
+          0.6,
+          0.64,
+          0.78,
+          0.86
+        ]
+      }
+    ]
   }
 }

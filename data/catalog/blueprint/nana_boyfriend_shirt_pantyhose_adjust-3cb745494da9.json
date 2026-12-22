@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "nana_boyfriend_shirt_pantyhose_adjust",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1775,
   "createdAt": "2026-10-21T13:45:00.000000000+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "nana_boyfriend_shirt_pantyhose_adjust",
-    "title": "娜娜 · 穿衣镜旁的提袜白衬衫与羞恼抗议",
+    "title": "娜娜 · 晨光镜旁的木凳与慌乱小插曲",
     "characterId": "nana_asta_deviluke",
     "outfitId": "boyfriend_shirt_lingerie",
     "adult": false,
     "category": "展会纪念",
-    "action": "单脚立在长凳旁一手弯腰提拉黑色连裤袜袜口，另一手向前推掌制止视线，白衬衫单侧滑落，气鼓鼓咬牙脸红",
-    "camera": "full body shot, eye-level, dynamic balance pose",
-    "lighting": "柔和明亮的室内晨光，长凳与镜框投下淡雅阴影",
-    "location": "卧房更衣角木质长凳与落地穿衣镜旁",
-    "mood": "傲娇羞恼",
+    "action": "坐在木质长凳边缘微微俯身，双手忙着抚平膝旁叠放的浅色布料，闻声略带羞恼地偏向一侧",
+    "camera": "斜侧微高广角拍摄，纳入落地镜反射与柔和晨间光影",
+    "lighting": "清晨金白阳光穿过百叶窗，在橡木地板和全身镜面斜切出温暖光带",
+    "location": "卧房更衣角木质长凳与落地镜旁",
+    "mood": "生活气息、微微慌张、清爽明亮",
     "timeOfDay": "早晨",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bedroom",
       "wooden_bench",
@@ -35,31 +35,76 @@
     "coverageTags": [
       "special_character_art"
     ],
-    "description": "更衣镜旁，娜娜正手忙脚乱地整理行装。宽松的白衬衫从一侧肩头滑落，她金鸡独立般单脚踩着长凳提拉黑色连裤袜，见你突然走近，慌得立刻伸出另一只手挡在面前大声抗议，粉色双马尾一甩一甩，露出两颗小虎牙气鼓鼓地涨红了脸。",
+    "description": "清晨暖阳铺满安静卧房的更衣角，她坐在木质长凳边缘急忙整理手边的折叠织物，听见动静后羞恼地侧过头避开视线。",
     "promptTokens": [
-      "bedroom",
-      "wooden bench",
-      "mirror",
-      "standing",
-      "balancing",
-      "one arm raised",
-      "pushing hand",
-      "twintails",
-      "blush",
-      "pout",
-      "demon tail",
-      "heart tail",
-      "tsundere",
+      "sitting on wooden bench",
+      "leaning forward",
+      "looking to the side",
+      "looking away",
+      "floor mirror",
+      "oak dressing bench",
+      "folded linen cloth",
+      "wicker basket",
+      "ceramic tea mug",
+      "wooden comb",
+      "hairpins",
+      "soft blanket",
+      "wooden blinds",
+      "potted houseplant",
+      "open doorway",
+      "polished floorboards",
+      "striped morning sunlight",
+      "cool interior shadows",
+      "dust motes",
+      "plaster wall",
       "morning light",
-      "adjusting legwear",
-      "one leg raised",
-      "off shoulder",
-      "full body"
+      "warm reflection",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "cozy bedroom corner",
+      "natural daylight"
     ],
-    "promptProse": "Balancing on one foot by the dressing bench, Nana leans down with one hand to adjust her sheer black pantyhose while thrusting out her other palm to block the viewer's gaze. Her loose white shirt slips off one shoulder as she glares back with a flustered, tsundere pout.",
+    "promptProse": "She sits on the edge of a warm oak dressing bench beside the tall mirror, leaning slightly forward while smoothing a neatly folded linen cloth near her feet and turning her head quickly to the side. A framed floor mirror tilts against the plaster wall beside a wicker storage basket and a ceramic mug of morning tea. Two scattered hairpins, a small wooden comb, and a draped soft blanket trail slightly over the far corner of the bench. Slatted wooden blinds stripe the left wall with bright morning beams, an open doorway reveals a quiet hallway on the right, and a potted fiddle-leaf plant anchors the sunlit background corner. Crisp dawn light contrasts with cool pale shadows across polished floorboards as dust motes rise lazily, captured in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand adjusts the pantyhose while her other palm blocks the viewer's gaze as she balances on one foot."
+    "animaCaption": "She sits perched on a wooden dressing bench beside a floor mirror, glancing hurriedly to the side while steadying a folded linen cloth near her feet. A leaning mirror, a wicker basket, and a ceramic tea mug sit neatly across the quiet corner. Loose hairpins, a wooden comb, and a soft blanket rest rumpled along the far end of the bench. Sunlit wooden blinds line the left wall, an open doorway leads right, and a potted houseplant stands softly in the rear corner. Warm striped sunrise cuts through cool room shadows as fine dust drifts, framed in an elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall framed floor mirror leaning against the wall",
+        "bbox": [
+          0.1,
+          0.06,
+          0.86,
+          0.3
+        ]
+      },
+      {
+        "caption": "wicker basket and folded linen cloth on the floor",
+        "bbox": [
+          0.64,
+          0.68,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "ceramic tea mug resting on the side shelf",
+        "bbox": [
+          0.48,
+          0.72,
+          0.62,
+          0.82
+        ]
+      }
+    ]
   }
 }

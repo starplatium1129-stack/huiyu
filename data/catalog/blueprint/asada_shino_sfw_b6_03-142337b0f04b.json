@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_sfw_b6_03",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1375,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:55:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "asada_shino_sfw_b6_03",
     "title": "朝田诗乃 · 杂志页间的熟悉名字",
     "category": "日常生活",
     "characterId": "asada_shino",
     "outfitId": "sfw_refined_daily",
-    "description": "周末采购时，诗乃穿灰蓝夹克在便利店杂志架前停下，用手指夹住游戏报道的一页。篮里是酸奶和面包，她稍稍推起眼镜，确认那张熟悉的比赛构图后，脸上浮出一个克制的笑。",
-    "location": "便利店杂志架",
-    "action": "夹住熟悉的比赛报道，推好眼镜后轻轻微笑。",
+    "description": "午后安静的街角便利店窗边，她坐在吧台高凳上，低头用手指轻按打开的杂志内页细看报道。",
+    "location": "午后通透的便利店杂志架与窗边吧台",
+    "action": "坐在窗边高凳上，低头夹住杂志书页并露出淡淡微笑",
     "timeOfDay": "afternoon",
-    "lighting": "soft shelf lighting",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常",
+    "lighting": "明亮的午后阳光透过临街玻璃窗，与店内清冷白光柔和融合",
+    "camera": "略高角度四分之三宽幅构图，景深展现杂志架与窗外街景，宽画幅",
+    "mood": "平静、怀念且温和",
     "sceneTags": [
       "magazine_rack",
       "holding_magazine",
@@ -28,26 +28,39 @@
       "store",
       "medium_shot"
     ],
-    "promptProse": "Framed in a natural three-quarter medium shot beside the magazine rack of a quiet convenience store, Shino stands with a shopping basket of yogurt and bread looped over one arm, keeping a finger tucked between magazine pages while nudging her glasses up with a small restrained smile. Soft overhead and shelf lighting evenly illuminates the store aisle.",
+    "promptProse": "She sits calmly on a brushed-metal stool beside the narrow convenience store window counter, looking down softly as one fingertip bookmarks an open glossy magazine spread. A chilled canned drink sits beside a small paper receipt and a slim pair of spare reading frames resting folded near the corner. Realistic shop clutter includes a plastic basket tucked beneath the rack, colorful magazine spines arranged tightly across metal tiers, and subtle fingerprints along the glass pane. To the left, bright outdoor pavement reveals parked bicycles and leafy street trees; to the right, neatly stocked drink chillers glow softly down the quiet tiled aisle. Warm afternoon daylight contrasts cleanly with cool fluorescent store lighting as subtle traffic shadows drift past outside, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "convenience store",
-      "magazine rack",
-      "standing",
-      "holding magazine",
-      "adjusting glasses",
-      "shopping basket",
+      "sitting on stool",
       "looking down",
-      "restrained slight smile",
-      "store aisle",
-      "afternoon",
-      "soft shelf lighting",
-      "warm indoor light",
-      "medium shot",
+      "off-camera gaze",
+      "convenience store",
+      "window counter",
+      "metal stool",
+      "open magazine",
+      "glossy pages",
+      "chilled drink can",
+      "paper receipt",
+      "reading frames",
+      "magazine rack",
+      "colorful spines",
+      "plastic basket",
+      "glass window",
+      "parked bicycles",
+      "street trees",
+      "drink chillers",
+      "tiled aisle",
+      "afternoon sunlight",
+      "fluorescent store light",
+      "warm and cool contrast",
+      "everyday slice of life",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -55,6 +68,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In a three-quarter medium shot at a convenience store magazine rack, she stands with a shopping basket marking a page with one hand while adjusting her glasses with a small smile in soft store light."
+    "animaCaption": "She sits on a metal stool at a convenience store window counter, looking down while holding open a glossy magazine page. A chilled drink can, small receipt, and folded reading frames rest nearby. Metal magazine racks packed with colorful spines sit below the bright window glass. Parked bicycles and street trees sit outside left, while glowing drink chillers line the aisle right. Warm afternoon sunlight contrasts with cool store fluorescents, captured in an elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "open glossy magazine and chilled drink can on counter",
+        "bbox": [
+          0.54,
+          0.42,
+          0.78,
+          0.72
+        ]
+      },
+      {
+        "caption": "metal rack packed with colorful magazine spines",
+        "bbox": [
+          0.36,
+          0.68,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "bright convenience store window showing bicycles and trees",
+        "bbox": [
+          0.1,
+          0.04,
+          0.56,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,57 +1,64 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phrolova_sc03",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3503,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "立于雨中水榭栈道轻抚黑纱，低眸望向彼岸花海",
+    "action": "优雅跪坐在雨湿的木栈道边缘，一手轻扶雕花木栏，低头凝望水面上随着雨滴荡开的绯红彼岸花倒影",
     "adult": false,
-    "animaCaption": "Standing on a wooden pier beside a still lake bordered by vibrant red spider lilies in a gentle evening rain, she touches the edge of her sheer black veil as ripples mirror the crimson blooms.",
-    "camera": "全身镜头，水面倒影对称构图",
+    "animaCaption": "She kneels on rain-darkened boards of a lakeside pavilion walkway, hand on the carved rail while gazing down at spider lilies in the mirror water. Dense red spider lilies, a low bronze lantern, and a dark stepping stone frame the edge. Water sheen on cedar planks, floating petals, and low mist enrich the foreground. Pavilion pillars retreat into rain left, scarlet blossoms meet reeds right, and misty hills fade under slate clouds behind. Cool indigo light clashes with crimson blooms and lantern glow in a low-angle wide shot.",
+    "camera": "略低视角的斜侧广角，贴近镜湖水面突出涟漪倒影与栈道纵深",
     "category": "索拉里斯日常",
     "characterId": "phrolova_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "水岸盛开着大片火红彼岸花的静谧镜湖木栈道上，细雨蒙蒙，弗洛洛披着半透黑蕾丝头纱低头凝视水中花影。",
+    "description": "暮色细雨笼罩着镜湖水榭，她安静跪坐在临水木栈道的柱旁，指尖轻拂身侧湿润的深色花茎，低眸凝视倒映红花的微澜水面。",
     "id": "wuwa_phrolova_sc03",
-    "lighting": "暮雨银灰漫射光与彼岸花艳红高饱和对比",
-    "location": "彼岸花镜湖水榭栈道",
+    "lighting": "阴雨傍晚幽暗冷青的水雾天色，与栈道檐下孤悬暖灯及鲜艳赤红花海形成冷冽浓郁的视觉反差",
+    "location": "彼岸花镜湖水榭木栈道",
     "mature": false,
-    "mood": "凄美静谧",
+    "mood": "幽邃、凄美、雨幕中寂静流淌的宿命意境",
     "negativeTokens": [
       "sunny beach"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "mirror_lake_mourning_veil",
-    "promptProse": "On a rain-darkened wooden jetty beside a mirror-still lake ringed with crimson spider lilies, Phrolova stands in a spider-lily embroidered black chiffon gown and sheer lace veil.",
+    "promptProse": "She kneels on the rain-darkened planks of a lakeside wooden pavilion walkway, resting one hand on a carved railing while looking down at crimson spider lilies reflected in the rippling mirror water. Clustered along the wet bank bloom dense red spider lilies, a weathered bronze lantern hanging low from the eaves, and a smooth dark stone stepping block. Details include glistening water streaks along old cedar boards, scattered fallen petals floating near the pier posts, and curling mist clinging low above the lake edge. To the left, curving wooden pavilion pillars retreat into steady dusk rain; to the right, unbroken fields of scarlet flowers border shadowy reeds; behind, distant misty hills dissolve beneath heavy slate clouds. Cool indigo rainlight clashes with crimson petals and warm lantern amber as steady raindrops ripple the glassy surface, in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "long hair",
-      "eyepatch",
-      "red flower",
-      "black dress",
-      "chiffon",
-      "floral embroidery",
-      "red flowers",
-      "black veil",
-      "bare shoulders",
-      "standing",
-      "hand near veil",
-      "looking down",
-      "gentle expression",
-      "wooden dock",
-      "mirror lake",
-      "red spider lilies",
-      "light rain",
-      "water ripples",
-      "twilight",
-      "full body"
+      "kneeling on wooden walkway",
+      "hand on carved rail",
+      "looking down at water",
+      "crimson spider lilies",
+      "mirror lake surface",
+      "rain-darkened wood planks",
+      "lakeside wooden pavilion",
+      "weathered bronze lantern",
+      "dark stepping stone",
+      "glistening water streaks",
+      "floating red petals",
+      "low lake mist",
+      "curving pavilion pillars",
+      "shadowy lake reeds",
+      "distant misty hills",
+      "heavy slate clouds",
+      "steady dusk rain",
+      "concentric rain ripples",
+      "indigo rainlight",
+      "warm lantern amber",
+      "vivid crimson contrast",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "shallow depth of field",
+      "melancholic poetic mood",
+      "ancient waterside architecture"
     ],
-    "recommendedSize": "1344x768",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -66,6 +73,41 @@
       "full body"
     ],
     "timeOfDay": "傍晚",
-    "title": "弗洛洛 · 彼岸花镜湖水榭暮雨黑纱"
+    "title": "弗洛洛 · 彼岸花镜湖水榭暮雨",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "dense crimson spider lilies",
+        "bbox": [
+          0.58,
+          0.6,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "weathered bronze pavilion lantern",
+        "bbox": [
+          0.16,
+          0.1,
+          0.44,
+          0.24
+        ]
+      },
+      {
+        "caption": "dark stone stepping block",
+        "bbox": [
+          0.74,
+          0.12,
+          0.9,
+          0.3
+        ]
+      }
+    ]
   }
 }

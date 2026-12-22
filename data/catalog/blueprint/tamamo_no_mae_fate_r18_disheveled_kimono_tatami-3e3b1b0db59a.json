@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_r18_disheveled_kimono_tatami",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19127,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-06T07:11:12.252399300+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_r18_disheveled_kimono_tatami",
     "characterId": "tamamo_no_mae_fate",
-    "title": "玉藻前 · 褪肩青蓝和服的榻榻米侍奉",
+    "title": "月影内殿 · 格子纸窗下的静夜榻榻米",
     "category": "成人",
-    "action": "跪坐于月影榻榻米上，青蓝和服与绯红腰带解松褪至腰间、宽袖垂落臂弯，微倾身吐息凝望",
+    "action": "跪坐在月影榻榻米软垫上，双手轻扶折扇，低眸望向地面银白窗影",
     "location": "月光透过格子纸窗洒入的静谧神社内殿榻榻米",
     "timeOfDay": "深夜",
-    "lighting": "暖橘纸灯映亮微红胸口与锁骨，清冷月色勾勒滑落肩头的蓝白振袖轮廓",
-    "camera": "pov, medium shot, warm paper lantern lighting",
-    "mood": "炽热顺从、经典和服半褪带来的极致视觉张力与深情吐息",
+    "lighting": "清冽月光透窗洒下几何银纹，与微弱烛火暖光交织",
+    "camera": "略高机位斜侧广角构图，古雅幽邃景深",
+    "mood": "静谧魅惑、充满古社月夜灵气的清幽感",
     "adult": true,
     "sampleRating": "R18",
     "kreaStyleHint": "r18_sensual_cg",
     "animaStyleHint": "r18_sensual_cg",
-    "description": "静谧无人的内殿榻榻米间，纸灯暖光与窗外清冽月影交织。玉藻前亲手解开绯红腰带，令标志性的青蓝和风振袖顺着光洁香肩滑落至腰际，雪白宽大袖摆慵懒地挂在臂弯两侧。平日总在人前元气嬉笑的良妻狐此刻双颊绯红、呼吸微乱，饱满雪白的胸口在柔光下毫无保留地敞露，湿润的琥珀金瞳直直凝望着眼前的你，轻颤着倾身靠近。",
+    "description": "月光穿透格子纸窗洒入的静谧神社内殿榻榻米上，她温顺跪坐在软垫边，双手轻拢膝畔折扇，视线微垂望向地面纵横交错的银白窗影。",
     "outfitId": "standard",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,22 +37,39 @@
       "r18"
     ],
     "promptTokens": [
-      "pov",
-      "medium shot",
-      "kneeling on tatami floor",
-      "leaning slightly forward toward viewer",
-      "heavy blush",
-      "parted lips",
-      "moist adoring amber eyes",
-      "looking at viewer",
-      "secluded traditional Japanese shrine room",
-      "warm paper andon lantern glow",
-      "pale moonlight through shoji lattice",
-      "intimate soft shadows"
+      "kneeling",
+      "looking down",
+      "off-camera gaze",
+      "shrine inner hall",
+      "tatami mat",
+      "fox ears",
+      "fox tail",
+      "folding fan",
+      "lacquered table",
+      "ceramic sake carafe",
+      "porcelain cups",
+      "folded linen cloth",
+      "bronze incense burner",
+      "incense smoke",
+      "cherry petals",
+      "melted wax",
+      "shoji lattice screens",
+      "window shadows",
+      "shadowed alcove",
+      "calligraphy scroll",
+      "clay flower vase",
+      "silver moonlight",
+      "warm candle glow",
+      "cool indigo shadows",
+      "serene midnight",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Captured in an intimate first-person medium shot inside a secluded moonlit Japanese shrine chamber lit by a warm paper lantern, Tamamo-no-Mae kneels on tatami mats leaning tenderly toward the viewer with heavy blush, moist amber eyes, and breathless parted lips.",
-    "animaCaption": "Kneeling on moonlit tatami mats in warm paper-lantern light, her cobalt-blue Caster kimono and crimson obi are loosened and slipped down off her shoulders to her waist, exposing her flushed bare breasts while her wide white furisode sleeves hang off her elbows as she leans breathlessly toward the viewer.",
+    "promptProse": "She kneels gracefully on a woven straw tatami mat in a moonlit shrine hall at night, resting her hands by a folding fan while looking down at floor shadows. Nearby on a low black lacquered table sit a white ceramic sake carafe, two tiny porcelain cups, and a folded linen cloth tucked beside a bronze incense burner curling thin pale smoke. Stray cherry petals rest lightly along the tatami seam, melted wax glistens in a small corner holder, and faint dew clings beyond the wooden window sill. Left, shoji screens cast silver grids; right, a calligraphy scroll hangs above a clay vase. Cool lunar silver highlights mingle softly with warm amber candle reflections as incense wisps float in a slightly elevated candid wide shot with depth of field.",
+    "animaCaption": "She kneels on a tatami mat inside a moonlit shrine hall at night, resting her hands near a wooden folding fan while looking down at lattice floor shadows. A ceramic sake carafe, two tiny cups, and a folded linen cloth beside a smoking incense burner sit on a low lacquered table. Stray cherry petals dot the mat seam, wax pools in a corner holder, and cool dew touches the sill. Translucent shoji screens glow silver on the left, while a calligraphy scroll hangs above a clay vase on the right. Silver moonlight meets warm candle glow in a slightly elevated candid wide shot.",
     "nsfwTokens": [
       "blue kimono",
       "open kimono",
@@ -66,6 +83,41 @@
       "nsfw"
     ],
     "nsfwProse": "Her cobalt-blue kimono and crimson obi sash are untied and slipped down around her waist, leaving her bare breasts, flushed chest, and shoulders completely exposed while her wide white furisode sleeves drape loosely over her forearms.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.29,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "translucent shoji lattice screen glowing with bright silver moonlight grids",
+        "bbox": [
+          0.06,
+          0.04,
+          0.74,
+          0.25
+        ]
+      },
+      {
+        "caption": "low black lacquered table holding sake carafe, two cups, and smoking incense burner",
+        "bbox": [
+          0.54,
+          0.72,
+          0.85,
+          0.94
+        ]
+      },
+      {
+        "caption": "faded calligraphy scroll hanging above a dark clay vase inside the alcove",
+        "bbox": [
+          0.08,
+          0.74,
+          0.48,
+          0.94
+        ]
+      }
+    ]
   }
 }

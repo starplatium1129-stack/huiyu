@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "shorekeeper_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3349,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:28:42.580255300+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "shorekeeper_lingerie_whisper",
     "characterId": "shorekeeper",
-    "title": "守岸人 · 黑石水域的星痕祈愿",
+    "title": "黑石水镜 · 星核微光的静谧祈愿",
     "category": "私密内衣",
-    "action": "漂浮伫立在如镜面般的黑水池中央，透明水母般的轻纱羽衣在空中无重力飘动，淡蓝眼眸中流淌着古老数据星芒，双手捧着一颗发光的水晶星核。",
-    "location": "黑海岸核心星核水镜大厅，四周垂落着发光的数据水母与无垠的深海星云",
+    "action": "跪坐在镜面黑石水池浅台中央，低头凝视双手捧着的发光水晶星核",
+    "location": "黑海岸核心星核水镜大厅，垂落发光数据水母与深海星云",
     "timeOfDay": "文明复苏的沉静归宿之刻",
-    "lighting": "星核散发纯净透明的青蓝光芒，照亮若隐若现的白皙肌肤与如水波流淌的长发",
-    "camera": "low angle, wide shot",
-    "mood": "空灵、神圣、超越凡俗的数据神性与对命定之人的永恒守候",
+    "lighting": "水晶星核与浮游数据水母散发出冷冽幽蓝与银白微光",
+    "camera": "略低机位广角侧视构图，深邃空间景深",
+    "mood": "空灵沉静、宿命与柔光交织的静谧感",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "黑海岸核心星核水镜大厅，四周垂落着发光的数据水母与无垠的深海星云。漂浮伫立在如镜面般的黑水池中央，透明水母般的轻纱羽衣在空中无重力飘动，淡蓝眼眸中流淌着古老数据星芒，双手捧着一颗发光的水晶星核。 她微微抬眸轻语——“无论文明的浪潮如何冲刷这片黑石海滩……只要漂泊者回眸，我始终在此处静候。”",
+    "description": "黑海岸核心星核水镜大厅内，她安静跪坐在如镜面般的浅水石台上，双手轻捧发光的水晶星核，视线低垂注视掌心折射的淡蓝星芒。",
     "outfitId": "stellar_jellyfish_slip",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -36,25 +36,38 @@
       "low_angle"
     ],
     "promptTokens": [
-      "floating",
-      "holding",
-      "crystal",
-      "glowing",
-      "serene",
-      "looking at viewer",
-      "water",
-      "reflection",
-      "starry sky",
-      "nebula",
-      "light particles",
-      "night",
-      "blue lighting",
-      "low angle",
-      "wide shot"
+      "kneeling",
+      "looking down",
+      "off-camera gaze",
+      "cupping hands",
+      "glowing crystal core",
+      "obsidian platform",
+      "mirror water pool",
+      "water ripples",
+      "bioluminescent filaments",
+      "data jellyfish",
+      "prism shards",
+      "etched stone runes",
+      "holographic rings",
+      "dormant pedestal",
+      "curved pillar",
+      "silver circuitry",
+      "arched frames",
+      "deep-sea nebula",
+      "starfield reflection",
+      "floating light motes",
+      "cyan glow",
+      "dark slate shadows",
+      "ethereal atmosphere",
+      "cool rim light",
+      "glossy reflection",
+      "low-angle view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Hovering weightlessly above the dark mirror-like water pool at the heart of the Black Shores sanctuary, the Shorekeeper wears a crystalline azure gradient sheer slip gown whose gossamer tendrils drift effortlessly in the stillness. Cradling a luminous stellar crystal core between her open palms, she looks gently toward the viewer with calm, timeless devotion amidst floating glowing data particles. Pure cyan light radiates from the core and reflects seamlessly across the black water beneath her.",
-    "animaCaption": "Floating barefoot above a mirror-black sanctuary pool in a translucent azure gradient gossamer slip gown, the Shorekeeper cradles a glowing crystal core in both palms with serene devotion. Pure cyan light and floating stardust particles reflect across the still water.",
+    "promptProse": "She kneels serenely on a shallow obsidian platform in the center of a mirror-still water hall, gazing downward at a luminous crystalline core cradled gently between both hands. Translucent glowing filaments hang overhead like drifting deep-sea jellyfish, casting pale cyan reflections across the glossy black water and a circle of etched floor runes. Tiny droplets ripple outward from the rim of the stone dais, scattered light motes hover near a pair of smooth prism shards, and faint holographic rings flicker around an inactive pedestal. On the left rises a tall curved pillar traced with silver circuitry, while on the right luminous ribbons descend toward a vast starfield nebula shimmering behind arched obsidian frames. Cool bioluminescent highlights clash softly with the shadowed slate interior as light dust drifts through a low-angle candid wide shot with deep cinematic depth of field.",
+    "animaCaption": "She kneels on a shallow obsidian platform in a mirror-still water hall, looking down at a glowing crystal core cradled in both hands. Translucent luminous filaments drift overhead like deep-sea jellyfish, reflecting pale blue light onto the dark water and carved stone rings. Soft ripples spread beside the dais edge, two small prism shards rest nearby, and faint data circles pulse around a dormant pedestal. A tall silver-lined pillar rises on the left, while a vast nebula glows beyond dark arched frames on the right. Cool cyan radiance contrasts with shadowed black stone in a low-angle candid wide shot.",
     "nsfwTokens": [
       "blue nightgown",
       "sheer dress",
@@ -66,6 +79,41 @@
       "barefoot"
     ],
     "nsfwProse": "She wears a crystalline azure gradient sheer gossamer slip gown whose translucent tendril hem floats weightlessly around her bare legs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall curved obsidian pillar traced with faint silver geometric lines",
+        "bbox": [
+          0.05,
+          0.04,
+          0.84,
+          0.25
+        ]
+      },
+      {
+        "caption": "dormant stone pedestal surrounded by faint glowing holographic rings",
+        "bbox": [
+          0.46,
+          0.72,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "translucent glowing deep-sea jellyfish filaments suspended near the upper ceiling",
+        "bbox": [
+          0.04,
+          0.68,
+          0.38,
+          0.95
+        ]
+      }
+    ]
   }
 }

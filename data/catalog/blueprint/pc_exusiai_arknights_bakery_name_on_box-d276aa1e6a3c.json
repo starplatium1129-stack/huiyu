@@ -1,40 +1,55 @@
 {
   "kind": "blueprint",
   "id": "pc_exusiai_arknights_bakery_name_on_box",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3919,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "pc_exusiai_arknights_bakery_name_on_box",
     "characterId": "exusiai_arknights",
     "outfitId": "red_hooded_tee",
     "title": "能天使 · 把名字留在派盒上",
     "category": "泰拉日常",
-    "description": "街角窗台刚摆出新一炉苹果派，能天使抱起自己买下的纸盒。她的绯红连帽衫松松垂到短裤边，袖口腾出指尖去拉紧棉线。她留着盒盖上的空白角，准备补上分享人的名字。",
-    "location": "龙门街角的苹果派窗口",
-    "action": "用一只手托住纸盒，另一只手绕着盒角拉紧棉线。",
+    "description": "上午晴朗的龙门街角飘着苹果派香气，她坐在木质窗口凳上轻晃身体，双手绕着纸盒四角麻利拉紧棉线。",
+    "location": "龙门街角的苹果派外带窗口",
+    "action": "坐在外带木窗台前的高凳上，一手扶住方正纸派盒，另一手拉紧棉线打结，低头露出干脆笑容",
     "timeOfDay": "上午",
-    "lighting": "soft daylight",
-    "camera": "cowboy shot",
-    "mood": "轻快",
+    "lighting": "明快上午阳光斜照街角瓷砖与红白木牌，派盒边缘温暖透亮",
+    "camera": "斜侧微高广角拍摄，捕捉街角窗口的热闹生活气息",
+    "mood": "爽朗元气、忙碌开心、甜香满街",
     "promptTokens": [
-      "standing",
-      "bakery",
-      "shop window",
-      "holding box",
-      "paper box",
-      "string",
-      "light smile",
+      "sitting on stool",
       "looking down",
-      "outdoors",
-      "day",
-      "soft daylight",
-      "cowboy shot",
-      "three-quarter view"
+      "white pastry box",
+      "cotton twine",
+      "twine spool",
+      "felt marker",
+      "brass order bell",
+      "pickup window",
+      "apple pie stall",
+      "pastry crumbs",
+      "menu card",
+      "tiled awning",
+      "wooden street signs",
+      "city alley",
+      "morning sunlight",
+      "cool awning shadows",
+      "warm ceramic tiles",
+      "crisp daylight",
+      "gentle breeze",
+      "cheerful energy",
+      "weathered wood counter",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "lively street corner",
+      "warm atmosphere",
+      "natural textures",
+      "vibrant morning"
     ],
-    "promptProse": "At a street bakery window, she supports a pie box from below and pulls a cotton string snug around one corner. Morning light falls across the blank space left for a name.",
-    "animaCaption": "At the corner bakery window, she supports a warm pie box on one palm while pulling cotton string snug around the corner. Soft morning sunlight catches her bright smile and the blank lid space.",
+    "promptProse": "She perches energetically on a tall wooden stool beside the apple pie pickup window, looking cheerfully downward as one hand steadies a folded white pastry box and the other pulls natural cotton twine snug across the corner. A wooden spool of twine, a felt marker resting beside a cardboard stamp pad, and a small brass order bell sit across the sunlit ledge. Flaky pastry crumbs, tiny paper confetti scraps, and a taped handwritten menu card rest near the edge of the sill. Warm red-tiled awning slopes across the left overhang, hanging painted wooden signs frame the right post, and busy sun-washed Lungmen street alleys blur softly behind. Crisp morning sunlight bounces warmly off pale ceramic walls against cool awning shadows as gentle wind sways the hanging signs, framed in a slightly elevated three-quarter wide shot with depth of field.",
+    "animaCaption": "She sits brightly on a tall stool at a corner pie window, gazing down while steadying a white pastry box and pulling cotton twine tight. A twine spool, a felt marker, and a small brass order bell rest cleanly on the wooden counter. Loose pastry crumbs, tiny paper bits, and a taped menu card clutter the corner edge. Tiled awnings slant across the left, painted wooden signs hang right, and sunlit city alleys soften in the distance. Bright morning rays contrast with cool awning shade as wind rocks the signs, captured in an elevated wide shot.",
     "sceneTags": [
       "shop",
       "window",
@@ -55,6 +70,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "white folded pastry box tied with cotton twine",
+        "bbox": [
+          0.54,
+          0.36,
+          0.72,
+          0.56
+        ]
+      },
+      {
+        "caption": "wooden twine spool and small brass order bell",
+        "bbox": [
+          0.58,
+          0.66,
+          0.76,
+          0.84
+        ]
+      },
+      {
+        "caption": "taped handwritten menu card near the window frame",
+        "bbox": [
+          0.34,
+          0.08,
+          0.6,
+          0.26
+        ]
+      }
+    ]
   }
 }

@@ -1,50 +1,96 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_workshop_night_cooling_sweat",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2630,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "chen_qianyu_workshop_night_cooling_sweat",
     "characterId": "chen_qianyu",
     "outfitId": "endfield_work",
     "title": "陈千语 · 机械工坊的深夜微热",
     "category": "私密温存",
-    "description": "机械零件与精密仪器整齐摆放的工坊内，只有工作台上的聚光灯散发着暖光。刚完成设备调试的陈千语拉开工装拉链，露出紧身无袖背心勾勒出的矫健挺拔曲线。她微微仰起头用毛巾擦拭脖颈处的细汗，乌黑瞳仁在光影下拉出明澈光泽，透着干练而迷人的私密张力。",
-    "recommendedSize": "832x1216",
+    "description": "深夜微亮的机械工坊里，她倚靠在堆满工具的金属工作台边，微微仰头闭目迎着电风扇吹来的凉风小憩片刻。",
+    "recommendedSize": "1536x960",
     "location": "late night mechanical workshop with cooling fan",
-    "action": "拉开工装拉链露出无袖背心，微微仰头用毛巾擦拭脖颈细汗",
+    "action": "倚靠在金属工作台边，微微仰头迎着电风扇凉风小憩",
     "timeOfDay": "night",
-    "lighting": "dramatic industrial spotlight focusing on workbench in dim workshop",
-    "camera": "medium_shot",
-    "mood": "私密温存",
-    "promptProse": "Resting against a metal workbench in a dimly lit workshop, Chen Qianyu unzips her outer jacket over a fitted tank top. Sweat glistens on her bare collarbones as she dabs her neck with a towel, gazing intently forward.",
+    "lighting": "warm amber desk clamp lamp contrasting cool fluorescent ceiling glow and dark garage corners",
+    "camera": "slightly elevated three-quarter view across workbench, candid wide shot, depth of field",
+    "mood": "weary, relieved, late-night quiet grit",
+    "promptProse": "She leans back heavily against the edge of a scratched steel workbench, tilting her chin upward sideways with eyes half-closed to catch the cool draft from a spinning desk fan. An articulated brass clamp lamp, a sturdy cast-iron vise, and a half-assembled mechanical actuator occupy the oil-stained work surface beside her. Authentic workshop clutter fills the corner with scattered socket wrenches, coiled copper wiring, a chilled aluminum energy can, and a crumpled cotton rag. Pegboard tool racks span the shadowy left wall while rolled-up blueprints and tall metal shelving recede into the dim right bay. Warm amber task light highlights soft sheen across cool workshop blues as fluttering blue tape strips dance in the breeze, captured from a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "ponytail",
-      "black eyes",
-      "open jacket",
-      "tank top",
-      "bare shoulders",
-      "collarbone",
-      "perspiration",
-      "towel",
-      "workbench",
-      "workshop",
-      "night",
-      "spotlight",
-      "dim lighting",
-      "looking at viewer",
-      "medium shot"
+      "photo background",
+      "late-night workshop",
+      "mechanical workbench",
+      "leaning on table",
+      "chin tilted up",
+      "eyes half-closed",
+      "spinning metal fan",
+      "articulated clamp lamp",
+      "cast-iron vise",
+      "mechanical actuator",
+      "scratched steel surface",
+      "socket wrenches",
+      "coiled copper wiring",
+      "aluminum drink can",
+      "cotton shop rag",
+      "pegboard tool rack",
+      "rolled blueprints",
+      "metal storage shelving",
+      "oil stains",
+      "fluttering tape strip",
+      "warm amber task light",
+      "cool garage shadows",
+      "nighttime atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "quiet late-night mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Chen Qianyu resting in a workshop in an unzipped jacket, wiping sweat from her neck.",
+    "animaCaption": "She leans against a scarred steel workbench, lifting her chin slightly toward a spinning metal fan to enjoy the cool late-night breeze. A bright clamp lamp, a heavy iron vise, and a dismantled mechanical unit cover the oil-darkened surface. Scattered wrenches, coiled copper wires, a cold aluminum can, and a cotton rag clutter the edge. Tool-laden pegboards line the left wall while rolled blueprints and tall steel racks fade into the right darkness. Warm amber desk glow meets cool overhead shadows as hanging tape flutters steadily, framed in a slightly elevated three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "spinning metal desk fan blowing past fluttering tape strip",
+        "bbox": [
+          0.28,
+          0.04,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "socket wrenches and coiled wire beneath bright clamp lamp",
+        "bbox": [
+          0.62,
+          0.06,
+          0.94,
+          0.34
+        ]
+      },
+      {
+        "caption": "pegboard tool rack and steel shelving in dim garage corner",
+        "bbox": [
+          0.14,
+          0.72,
+          0.82,
+          0.98
+        ]
+      }
+    ]
   }
 }

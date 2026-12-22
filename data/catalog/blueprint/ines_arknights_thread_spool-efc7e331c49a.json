@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ines_arknights_thread_spool",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2867,
   "createdAt": "2026-11-04T04:12:12.440020100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ines_arknights_thread_spool",
     "characterId": "ines_arknights",
     "outfitId": "thread_workshirt",
     "title": "伊内丝 · 线轴与针盒",
     "category": "泰拉日常",
-    "description": "她在几卷近似的深色线之间比较了很久，最后选了最不显眼的一卷。结账时才发现，你已经等在门边。",
-    "location": "手工材料店",
-    "action": "挑选一卷深色缝线",
+    "description": "上午的手工材料店安静整洁，她坐在高木凳上俯身靠近木质柜台，指尖轻轻挑选一卷深色缝线，身旁摊开着敞开的金属针盒。",
+    "location": "手工材料店的木质缝纫柜台旁",
+    "action": "坐在高木凳上身体微前倾，单手轻捏起一卷深色缝线，低头细看线色与纹理",
     "timeOfDay": "上午",
-    "lighting": "店内自然光",
-    "camera": "中近景，线轴在手边",
-    "mood": "专注",
+    "lighting": "大面积临街玻璃洒入柔和散射日光，木格线轴架投射出细腻色彩层次",
+    "camera": "侧前方略微抬高的广角抓拍，前景摆满整齐线卷与工具盒形成丰富色彩秩序",
+    "mood": "专注细腻、手作宁静、柔和自然",
     "sceneTags": [
       "standing",
       "holding spool of thread",
@@ -26,32 +26,78 @@
       "daylight",
       "medium close-up"
     ],
-    "promptProse": "At a sewing table cluttered with colorful fabric swatches and spools of thread, Ines delicately threads a needle, her focused gaze fixed on the task. Warm indoor lamplight catches the shimmer of metallic thread, neat sewing shears, and pin cushions, conveying a sense of tranquil, focused domestic craft.",
-    "animaCaption": "Beside a craft table strewn with fabric swatches and shears, she holds up a dark thread spool to inspect its shade with quiet focus. Soft morning window light brightens the tidy craft shop.",
+    "promptProse": "She sits on a smooth timber stool leaning toward a sunlit haberdashery counter, looking down as she selects a dark thread spool from an open wooden tray. Foreground props include a vintage tin needle box, brushed steel fabric shears, and a small velvet pincushion dotted with pearl pins. Cluttered gently across the counter rest coiled measuring tapes, chalk triangles, and scraps of folded linen cloth. On the left tower grid racks of colorful thread bobbins while a sunlit shop window faces quiet cobblestones in the right background. Soft north daylight skims smoothly over glossy silk threads as dust drifts slowly, captured in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits on a timber stool at the craft counter, looking down while selecting a dark thread spool from a tray. A tin needle box, fabric shears, and a pincushion rest nearby. Measuring tapes, tailor chalk, and folded linen cloth clutter the wood. Tall racks of colorful spools fill the left while a sunlit window glows on the right. Soft north daylight highlights glossy fine thread textures and polished wood grain cleanly, framed in a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "upper body",
-      "slightly high angle",
-      "three-quarter view",
-      "standing",
-      "holding thread spool",
-      "comparing threads",
+      "sitting on stool",
       "looking down",
-      "focused expression",
-      "craft table",
-      "fabric swatches",
-      "thread spools",
-      "sewing shears",
-      "window light",
-      "soft lighting",
-      "morning"
+      "craft shop counter",
+      "dark thread spool",
+      "wooden sorting tray",
+      "tin needle box",
+      "fabric shears",
+      "velvet pincushion",
+      "measuring tape",
+      "tailor chalk",
+      "folded linen cloth",
+      "bobbin racks",
+      "colorful threads",
+      "cobblestone view",
+      "sunlit window",
+      "soft daylight",
+      "wood grain texture",
+      "quiet focus",
+      "artisan workspace",
+      "orderly clutter",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "natural colors",
+      "subtle dust motes"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "open wooden tray with dark thread spools",
+        "bbox": [
+          0.58,
+          0.46,
+          0.8,
+          0.72
+        ]
+      },
+      {
+        "caption": "vintage tin needle box and fabric shears",
+        "bbox": [
+          0.68,
+          0.08,
+          0.92,
+          0.34
+        ]
+      },
+      {
+        "caption": "tall grid rack of colorful thread bobbins",
+        "bbox": [
+          0.1,
+          0.02,
+          0.64,
+          0.28
+        ]
+      }
+    ]
   }
 }

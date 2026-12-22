@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "specter_arknights_seaside_walk",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3028,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "specter_arknights_seaside_walk",
     "characterId": "specter_arknights",
     "outfitId": "undercurrent",
     "title": "幽灵鲨 · 海边散步",
     "category": "泰拉日常",
-    "description": "她在栈道上停下，安静听了一阵海浪。风吹起围巾时，她轻轻将它按住。",
-    "location": "海边栈道",
-    "action": "扶着栏杆看海",
+    "description": "晴朗白日的木质海边栈道，她轻倚着被海风吹褪色的栏杆，侧头远眺蔚蓝海浪与飞鸥。",
+    "location": "开阔晴朗的海边木栈道",
+    "action": "舒适斜倚在斑驳的白色木栏杆上，双手轻搭扶手，转头迎着和煦海风远眺波光粼粼的海面",
     "timeOfDay": "白日",
-    "lighting": "阴天海岸柔光",
-    "camera": "远景，海面与栈道同框",
-    "mood": "平静",
+    "lighting": "明亮清透的白日阳光直射波浪，在白色栏杆与深蓝海面间洒下耀眼高光",
+    "camera": "略低的斜侧三分之二宽幅构图，木栈道笔直延伸至蔚蓝远方",
+    "mood": "舒朗、明澈、充满海风气息与轻松惬意的白昼",
     "sceneTags": [
       "standing",
       "coastal boardwalk",
@@ -25,29 +25,83 @@
       "overcast daylight",
       "wide shot"
     ],
-    "promptProse": "Standing on a weathered wooden coastal boardwalk overlooking a surging, tempestuous gray ocean, Specter gazes out toward the churning foam, holding her dark shawl tight against the gale. Low scudding clouds, soaring sea gulls, and salty ocean spray surround her tall, gothic silhouette with an untamed, oceanic majesty.",
-    "animaCaption": "Standing along a weathered coastal boardwalk above a surging gray sea, she grips her dark shawl tightly against the wind while gazing toward the churning foam. Low storm clouds and soaring gulls heighten the moody ocean air.",
+    "promptProse": "She leans casually along the sun-bleached wooden railing of a breezy seaside boardwalk, resting both hands smoothly on the weathered top plank gazing out across sparkling blue waves. Nearby sit a mounted binocular post, a woven straw bag by a bench, and a chilled glass bottle. Coastal boardwalk details include faint dried salt film dusting metal bolts, pale wooden planks showing soft sandy grit, and stray white gull feathers resting near her feet. On the left, grassy coastal dunes climb softly behind swaying reeds, while on the right endless turquoise ocean flashes brightly beneath puffy white clouds and gliding seabirds. Crisp midday sunlight contrasts cool rail shadows as steady coastal wind ruffles sea grass blades, captured in a slightly low three-quarter candid wide shot with bright crisp depth of field.",
+    "animaCaption": "She leans on the sun-bleached railing of a breezy seaside boardwalk, hands resting lightly while gazing out over sparkling blue waves. A coin-operated binocular post, woven straw bag, and chilled glass bottle sit nearby. Dried salt film, sandy grit, and gull feathers scatter across worn planks near her feet. Grassy dunes rise leftward while endless turquoise ocean sparkles under white clouds on the right. Bright midday sun contrasts crisp rail shadows in a slightly low candid wide shot.",
     "promptTokens": [
-      "standing",
-      "weathered coastal boardwalk",
-      "surging tempestuous ocean",
-      "churning sea foam",
-      "holding shawl against gale",
-      "low storm clouds",
-      "soaring sea gulls",
-      "salty spray",
-      "tall gothic silhouette",
-      "oceanic majesty",
-      "soft daylight",
-      "wide shot"
+      "seaside boardwalk",
+      "daytime",
+      "leaning on railing",
+      "looking away",
+      "looking out",
+      "wooden railing",
+      "sun-bleached wood",
+      "binocular post",
+      "straw bag",
+      "glass bottle",
+      "salt film",
+      "sandy grit",
+      "gull feathers",
+      "wooden planks",
+      "coastal dunes",
+      "swaying reeds",
+      "turquoise ocean",
+      "sparkling waves",
+      "white clouds",
+      "seabirds",
+      "bright sunlight",
+      "crisp shadows",
+      "sea breeze",
+      "open horizon",
+      "relaxing day",
+      "slightly low angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "coin-operated metal binocular post bolted to boardwalk",
+        "bbox": [
+          0.22,
+          0.68,
+          0.68,
+          0.88
+        ]
+      },
+      {
+        "caption": "woven straw bag resting beside sunlit timber bench leg",
+        "bbox": [
+          0.6,
+          0.12,
+          0.84,
+          0.3
+        ]
+      },
+      {
+        "caption": "grassy coastal dunes rising behind swaying reeds",
+        "bbox": [
+          0.18,
+          0.04,
+          0.48,
+          0.26
+        ]
+      }
+    ]
   }
 }

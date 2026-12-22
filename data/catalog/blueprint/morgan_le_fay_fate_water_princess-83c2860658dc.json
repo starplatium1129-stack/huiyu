@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "morgan_le_fay_fate_water_princess",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 193,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "negativeTokens": [
       "cropped feet"
@@ -13,13 +13,13 @@
     "title": "摩根 · 夏之水妃",
     "category": "度假海滨",
     "characterId": "morgan_le_fay_fate",
-    "description": "盛夏的海滩上，换上水妃泳装的摩根难得露出浅淡的笑意，银发被海风扬起，白纱裙摆在水边轻轻荡漾——「这个夏天……偶尔也容许本王任性一次。」",
+    "description": "蔚蓝明净的盛夏海滩浅浪边，她优雅地坐在被海水冲刷平滑的白石上，指尖轻拂透明浪花，侧头静望远方海天一线。",
     "location": "盛夏海滩",
-    "action": "穿白色挂颈泳装和轻薄白色罩裙沿浅浪水边漫步，侧头微笑",
+    "action": "坐在海滩浅浪边的平滑白石上，指尖轻拂浪花侧望蔚蓝海面",
     "timeOfDay": "白天",
-    "lighting": "海滩阳光",
-    "camera": "full-body side view, walking at the waterline",
-    "mood": "难得松弛",
+    "lighting": "通透炽烈的夏日阳光洒在蔚蓝海面与白石表面，泛起清凉晶莹的碎钻波光",
+    "camera": "slightly elevated three-quarter wide shot, shimmering ocean bokeh, depth of field",
+    "mood": "清雅、明朗、带着女王罕见放松下来的盛夏清凉感",
     "sceneTags": [
       "summer_waterline",
       "walking",
@@ -32,26 +32,78 @@
       "beach_daylight",
       "full_body"
     ],
-    "promptProse": "Morgan smiles toward the viewer as she walks through shallow surf, her wrap moving in the breeze above sunlit ripples.",
+    "promptProse": "She sits poised atop a smooth wave-washed white boulder along the edge of a sparkling summer beach, trailing her fingertips lightly through the lapping clear tide while gazing sideways across the deep blue ocean. A woven reed parasol leans open into the sand behind the rock beside a chilled glass goblet and a folded ivory linen cloth. Tiny glistening pebbles, pale sea-foam lace, and wet dark tide marks rim the curving base of the stone near her feet. Translucent azure surf sweeps across the left foreground, sunlit grassy cliffs curve gently toward the right, and wispy fair-weather clouds float high across the bright sky background. Crisp summer daylight sparkles intensely against cool turquoise rock shadows as soft sea spray lifts in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sarong",
-      "walking",
-      "shallow water",
-      "beach",
-      "full body",
-      "smile",
-      "looking at viewer",
-      "shallow surf",
-      "wind",
-      "sunlight"
+      "sitting on boulder",
+      "trailing fingertips in water",
+      "looking to the side",
+      "off-camera gaze",
+      "poised posture",
+      "smooth white coastal rock",
+      "clear shallow tide",
+      "sea foam lace",
+      "woven reed parasol",
+      "chilled glass goblet",
+      "folded ivory linen cloth",
+      "glistening pebbles",
+      "wet tide marks",
+      "azure ocean waves",
+      "sunlit coastal cliffs",
+      "wispy white clouds",
+      "bright blue sky",
+      "summer midday sunlight",
+      "sparkling water glints",
+      "cool turquoise shadows",
+      "gentle sea spray",
+      "fresh coastal breeze",
+      "clean natural palette",
+      "open seascape",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "water_princess",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her wrap moves in the breeze above the shallow ripples."
+    "animaCaption": "She sits gracefully on a smooth white coastal boulder by the clear tide, brushing her fingertips through gentle sea foam while looking sideways across the ocean. A woven reed parasol stands open nearby beside a glass goblet and a neatly folded ivory linen cloth. Smooth wet pebbles, glistening foam lace, and curving tide lines surround the base of the stone. Clear azure waves sweep across the left, pale sunlit cliffs frame the right, and thin white clouds drift above the bright horizon behind her. Brilliant midday sunlight contrasts with cool turquoise shadows as delicate sea spray shimmers in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "open woven reed parasol angled beside the coastal boulder",
+        "bbox": [
+          0.06,
+          0.68,
+          0.64,
+          0.96
+        ]
+      },
+      {
+        "caption": "folded ivory linen cloth and chilled goblet on the rock ledge",
+        "bbox": [
+          0.64,
+          0.7,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "clear azure waves breaking into foam across the left foreground",
+        "bbox": [
+          0.46,
+          0.02,
+          0.94,
+          0.3
+        ]
+      }
+    ]
   }
 }

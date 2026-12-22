@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_market_basket",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2988,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "hoshiguma_arknights_market_basket",
     "characterId": "hoshiguma_arknights",
     "outfitId": "ronin_huntress",
     "title": "星熊 · 夜市带回的点心",
     "category": "泰拉日常",
-    "description": "她绕了半圈，买到你说想尝的点心。纸袋还有些烫，她一边换手一边招呼你找个座位。",
-    "location": "龙门夜市",
-    "action": "提着装点心的纸袋",
+    "description": "夜晚夜市灯笼成串热闹非凡，她斜倚在红漆木柱旁，单手稳提装着刚出炉点心的牛皮纸袋，微侧头望向人影熙攘的亮光摊位。",
+    "location": "红灯笼高悬的龙门夜市木柱旁",
+    "action": "斜倚在灯笼摊旁的木柱边，一手提着散发微热的牛皮纸点心袋，侧头望向热闹摊位",
     "timeOfDay": "夜晚",
-    "lighting": "摊位暖灯",
-    "camera": "中景，夜市招牌虚化",
-    "mood": "愉快",
+    "lighting": "头顶红金纸灯笼暖光洒满街道，与远端霓虹青蓝夜空形成撞色",
+    "camera": "略低斜三分之二广角构图，带夜市灯串景深虚化",
+    "mood": "鲜活、温暖而充满市井烟火气的夏夜",
     "sceneTags": [
       "standing",
       "holding paper bag",
@@ -26,26 +26,77 @@
       "warm lantern light",
       "medium shot"
     ],
-    "promptProse": "Walking through a vibrant Lungmen night market, Hoshiguma carries a paper bag of freshly prepared snacks. Warm lantern lights from nearby stalls cast a cozy, orange glow on her face, while the bustling, blurred night scene in the background adds a lively atmosphere to the intimate moment.",
-    "animaCaption": "Walking through a bustling night market, she carries a paper bag of fresh snacks in one hand as she pauses in the crowd. Warm orange lantern glow from nearby food stalls softens her face against the blurred night street.",
+    "promptProse": "She leans her back against a painted wooden market pillar beneath glowing crimson paper lanterns, holding a braided-handle kraft paper bag of warm pastries while looking sideways down the lively lane. On a nearby folding stool rest a stacked bamboo steamer, a plastic cup of iced citrus tea, and neatly folded paper napkins. Damp street puddles, fallen paper skewers, and warm reflection streaks trace the bustling flagstones near her feet. A steamy pastry stall glows brightly on the left, colorful hanging cloth banners sway on the right, and distant neon-lit balconies vanish into deep blue night behind her. Warm red-gold lantern glow clashes vividly with cool cyan neon haze as cooking steam rises in a low-angle three-quarter wide shot.",
+    "animaCaption": "She leans against a painted market pillar beneath red paper lanterns, holding a paper bag of warm pastries while looking sideways down the lane. A bamboo steamer, iced citrus tea, and folded napkins rest on a low stool nearby. Damp puddles and glowing streaks reflect across the busy flagstones. A steaming stall glows left, hanging cloth banners sway right, and neon balconies fade behind. Warm lantern light meets cool cyan haze as steam drifts in a low-angle wide shot.",
     "promptTokens": [
-      "standing",
-      "holding paper bag",
-      "street food",
+      "leaning on pillar",
+      "looking to the side",
+      "off-camera gaze",
+      "paper pastry bag",
+      "red paper lanterns",
+      "wooden pillar",
+      "bamboo steamer",
+      "iced citrus tea",
+      "folded napkins",
+      "folding stool",
+      "damp flagstones",
+      "puddle reflections",
+      "pastry stall",
+      "hanging banners",
+      "neon balconies",
       "night market",
-      "warm lantern light",
-      "medium shot",
-      "Lungmen night market",
-      "bustling background",
-      "cozy lighting"
+      "rising steam",
+      "red-gold glow",
+      "cyan neon haze",
+      "warm cool contrast",
+      "lively atmosphere",
+      "low-angle view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.34,
+      0.85,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing red paper lanterns overhead",
+        "bbox": [
+          0.04,
+          0.04,
+          0.28,
+          0.56
+        ]
+      },
+      {
+        "caption": "steaming bamboo pastry stall counter",
+        "bbox": [
+          0.46,
+          0.06,
+          0.86,
+          0.32
+        ]
+      },
+      {
+        "caption": "distant cyan neon balconies in haze",
+        "bbox": [
+          0.14,
+          0.7,
+          0.6,
+          0.96
+        ]
+      }
+    ]
   }
 }

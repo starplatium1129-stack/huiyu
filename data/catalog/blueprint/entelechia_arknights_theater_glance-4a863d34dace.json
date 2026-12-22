@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "entelechia_arknights_theater_glance",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3023,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "entelechia_arknights_theater_glance",
     "characterId": "entelechia_arknights",
     "outfitId": "standard",
-    "title": "隐德来希 · 散场的眼神",
+    "title": "隐德来希 · 歌剧院门厅散场余韵",
     "category": "亲密时刻",
-    "description": "人群散去，她回头轻触领口，笑问那句台词是否也让你想起了两人之间的约定。",
-    "location": "剧场门厅",
-    "action": "回身倾首，指尖轻搭领口",
+    "description": "夜晚演出散场后的华丽歌剧院门厅，她斜倚绒面立柱旁栏杆回首侧望璀璨水晶吊灯下的长廊。",
+    "location": "铺设红毯的华丽歌剧院夜间门厅",
+    "action": "斜倚丝绒栏杆扶手，单手轻触节目单，侧目望向空旷大厅",
     "timeOfDay": "夜晚",
-    "lighting": "门厅金色灯光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "水晶吊灯暖金光晕与廊角幽暗酒红阴影形成戏剧性明暗对比",
+    "camera": "微低机位三分之二斜角宽景，浅景深",
+    "mood": "华美、深沉、散场后的暧昧寂静",
     "sceneTags": [
       "touching collar",
       "looking over shoulder",
@@ -26,31 +26,84 @@
       "warm light",
       "medium close-up"
     ],
-    "promptProse": "In the opulent, velvet-lined grand foyer of an opera house after the final applause, Entelechia lightly touches the jewel at her collar, glancing back over her shoulder toward the viewer with a conspiratorial, bewitching smile. Enormous crystal chandeliers cast dazzling golden light over marble grand staircases, gilded railings, and the departing, murmuring crowd in the grand hall.",
-    "animaCaption": "Pausing in an opulent opera foyer after the show, she touches the jewel at her collar and glances back over her shoulder with a bewitching, conspiratorial smile. Crystal chandeliers bathe the marble staircase in golden light.",
+    "promptProse": "Leaning lightly against the gilded brass rail of a velvet-draped mezzanine balustrade after the final applause, she rests one forearm on the polished wood while looking to the side toward the emptying foyer, her fingers holding a folded paper opera program. Two slender crystal champagne flutes on a small marble side table and a fallen crimson rosebud rest in the foreground. Discarded ticket stubs, crumpled foil candy wrappers, and a faint smudge of dust line the plush carpet edge near her feet. Sweeping grand staircases descend beneath velvet banners to the left, while soaring arched mirrors reflect rows of warm sconces along the corridor on the right. Golden chandelier radiance contrasts sharply against deep burgundy shadows as faint dust motes drift through the warm air, captured in a slightly low-angle three-quarter candid wide shot.",
+    "animaCaption": "She leans against a gilded brass balustrade above a velvet foyer after the show, holding a folded program and looking to the side. Crystal flutes sit on a small marble side table alongside a single crimson rosebud. Dropped ticket stubs and creases on the thick carpet edge lie near her feet. A sweeping grand staircase curves downward to the left, while tall arched mirrors glow with sconces on the right. Warm chandelier light splits deep burgundy shadows as dust motes float in a slightly low wide candid shot.",
     "promptTokens": [
-      "standing",
-      "opera house foyer",
-      "hand on collar",
-      "looking back",
-      "looking at viewer",
-      "teasing smile",
+      "1girl",
+      "solo",
+      "leaning against rail",
+      "looking to the side",
+      "profile",
+      "pointy ears",
+      "horns",
+      "gilded balustrade",
+      "opera program",
+      "velvet foyer",
       "crystal chandelier",
-      "marble staircase",
-      "velvet curtains",
-      "golden lighting",
-      "warm indoor lighting",
-      "over-the-shoulder",
+      "marble side table",
+      "champagne flutes",
+      "crimson rosebud",
+      "ticket stubs",
+      "plush carpet",
+      "grand staircase",
+      "arched mirrors",
+      "wall sconces",
+      "night",
+      "post performance",
+      "empty lobby",
+      "warm gold light",
+      "burgundy shadows",
+      "dramatic contrast",
+      "dust motes",
+      "slightly low angle",
       "three-quarter view",
-      "eye level"
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "small marble side table with two crystal flutes",
+        "bbox": [
+          0.64,
+          0.12,
+          0.92,
+          0.3
+        ]
+      },
+      {
+        "caption": "ornate crystal chandelier hanging overhead",
+        "bbox": [
+          0.02,
+          0.16,
+          0.24,
+          0.56
+        ]
+      },
+      {
+        "caption": "tall arched mirror reflecting warm wall sconces",
+        "bbox": [
+          0.18,
+          0.72,
+          0.78,
+          0.98
+        ]
+      }
+    ]
   }
 }

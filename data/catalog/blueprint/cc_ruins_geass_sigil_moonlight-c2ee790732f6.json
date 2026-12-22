@@ -1,47 +1,60 @@
 {
   "kind": "blueprint",
   "id": "cc_ruins_geass_sigil_moonlight",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1307,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:55:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
-    "action": "迎着夜风立于断壁残垣之上，纯白拘束带飘舞，额间Geass红光微闪，侧身回眸从容浅笑",
-    "camera": "cowboy shot, low angle, dramatic wind perspective",
+    "action": "斜坐倚靠钟楼破损石垛，指尖轻绕碎石旁银链，侧眸远眺深夜月光",
+    "camera": "略低三四分广角构图，凸显高耸残垣与悬月空间感，横图构图",
     "category": "身份高光",
     "characterId": "cc_code_geass",
     "coverageTags": [
       "iconic",
       "contract"
     ],
-    "description": "荒芜的钟楼废墟顶端，夜风吹卷起纯白拘束服的松散系带在风中猎猎作响。C.C.站在残垣断壁之上面迎夜风，额前泛起血红色的飞鸟状Geass契约印记，翠绿色如瀑长发肆意飞舞。她微微转过头，金珀色的双瞳深邃地注视着你，嘴角扬起一抹神秘从容的浅笑——「你我都清楚，我们不仅是契约者……还是背负世间所有罪孽的共犯。」",
+    "description": "明月高悬的深夜废墟高处，C.C.斜倚在哥特钟楼破碎石垛旁，指尖轻晃垂坠的小巧银链，冷漠侧目望向荒凉月夜远空。",
     "id": "cc_ruins_geass_sigil_moonlight",
-    "lighting": "清冷苍穹月色与额间飞鸟Geass的幽红荧光",
-    "location": "废弃哥特式钟楼残垣断壁高处",
-    "mood": "神秘孤高",
+    "lighting": "清冷银白月光勾勒断壁剪影，额前微弱绯红印记点亮暗部",
+    "location": "月明深夜的废弃哥特式钟楼残垣断壁高处",
+    "mood": "神秘、疏离、孤傲",
     "negativeTokens": [],
     "outfitId": "official_straitjacket",
-    "promptProse": "Captured from a dramatic low cowboy angle atop the crumbling stone ramparts of a gothic clock tower at midnight, C.C. stands against the night wind with loose white straps and long hair streaming behind her, turning back with an enigmatic smile as the crimson bird-shaped Geass sigil glows softly on her forehead. Cool silver moonlight outlines the jagged ruins against the dark sky.",
+    "promptProse": "C.C. sits leaning casually against a crumbling gothic stone merlon atop the ruined clock tower, trailing her fingers near a weathered iron lantern while looking out sideways across the moonlit clouds. A shattered copper gear wheel, a cracked slate gargoyle fragment, and stray masonry chunks lie resting near her feet on the narrow rampart. Tattered ivy vines cling desperately to damp limestone seams, dry pigeon feathers catch in deep rubble cracks, and moss streaks stain the weathered coping edge. The jagged hollow arch of the collapsed bell frame looms starkly to the left, while distant dark hills dissolve beneath a luminous full moon on the right. Stark silver moonlight contrasts sharply with deep obsidian shadows and a faint crimson shimmer near her brow as wind whips loose dust in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "gothic clock tower ruins",
-      "broken stone ramparts",
-      "standing",
-      "looking back",
-      "looking at viewer",
-      "enigmatic calm smile",
-      "glowing red forehead mark",
-      "wind",
-      "flowing white straps",
-      "windblown hair",
-      "night sky",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning against stone wall",
+      "looking to the side",
+      "clock tower ruins",
+      "gothic architecture",
+      "broken parapet",
+      "iron lantern",
+      "copper gear wheel",
+      "stone rubble",
+      "gargoyle fragment",
+      "ivy vines",
+      "moss stains",
+      "dry feathers",
+      "collapsed bell arch",
       "full moon",
-      "cool silver moonlight",
-      "crimson eye-level glow",
-      "cowboy shot",
+      "night sky",
+      "drifting clouds",
+      "distant hills",
+      "silver moonlight",
+      "crimson glow",
+      "obsidian shadows",
+      "high contrast",
+      "windblown dust",
       "low angle",
-      "depth of field"
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "mysterious mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "ruins",
       "clock_tower",
@@ -55,7 +68,42 @@
       "enigmatic_smile"
     ],
     "timeOfDay": "月明深夜",
-    "title": "C.C. · 废墟月下的契约魔女",
-    "animaCaption": "From a dramatic low cowboy angle atop moonlit clock tower ruins, she stands with loose white straps streaming in the wind, turning back with an enigmatic smile as a red Geass sigil glows on her forehead."
+    "title": "C.C. · 钟楼残垣月下小憩",
+    "animaCaption": "C.C. sits leaning against a crumbling gothic merlon atop the clock tower, trailing fingers near an iron lantern while looking sideways at moonlit clouds. A broken copper gear and a cracked stone fragment rest near her feet. Tattered ivy clings to damp seams beside dry feathers and moss-stained coping. A jagged collapsed bell arch looms to the left, while distant hills fade under the full moon on the right. Silver moonlight meets obsidian shadows and a faint crimson glow in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "shattered copper clock gear resting among stone rubble",
+        "bbox": [
+          0.68,
+          0.66,
+          0.92,
+          0.92
+        ]
+      },
+      {
+        "caption": "weathered iron lantern on narrow rampart ledge",
+        "bbox": [
+          0.54,
+          0.14,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "luminous full moon framed beside jagged clock tower arch",
+        "bbox": [
+          0.08,
+          0.68,
+          0.36,
+          0.94
+        ]
+      }
+    ]
   }
 }

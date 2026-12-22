@@ -1,45 +1,94 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_terrace_coffee_pout",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2097,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "amau_ako_terrace_coffee_pout",
     "characterId": "amau_ako",
     "outfitId": "midnight_backless_gown",
-    "title": "天雨亚子 · 露台咖啡座的别扭娇嗔",
+    "title": "天雨亚子 · 露台咖啡座的夜风",
     "category": "日常相处",
-    "description": "晚宴间隙避开喧嚣的高空露台，夜空繁星点点，微凉的晚风吹拂着亚子的发梢。她双手抱胸倚靠在栏杆边，脸颊鼓起可爱的弧度娇嗔地别过头去，蔚蓝眼眸因老师的一句戏谑而闪烁着羞恼与掩饰不住的欢喜。",
-    "recommendedSize": "832x1216",
-    "location": "quiet outdoor terrace overlooking night skyline",
-    "action": "她双手抱胸倚靠在栏杆边，脸颊鼓起可爱的弧度娇嗔地别过头去",
+    "description": "俯瞰城市夜景的静谧露台咖啡座，她坐在黑色铁艺椅上轻倚桌沿，侧头望着栏杆外流动的暖黄车灯。",
+    "recommendedSize": "1536x960",
+    "location": "俯瞰城市夜景的户外露台咖啡座",
+    "action": "坐在铁艺椅上轻靠桌边，侧头静望远处的城市灯海",
     "timeOfDay": "night",
-    "lighting": "soft blue moonlight and distant city bokeh lights",
-    "camera": "medium_shot",
-    "mood": "傲娇与温存",
-    "promptProse": "On a quiet balcony overlooking the city skyline under moonlight, Amau Ako crosses her arms with deeply blushing cheeks, pouting adorably as cool breezes rustle her twin tails.",
+    "lighting": "桌面暖黄玻璃小夜灯照亮咖啡杯，与远处冷蓝城市夜空形成温柔对比",
+    "camera": "略高角度四分之三宽幅取景，背景光斑柔和虚化",
+    "mood": "惬意、微拗而充满都市夜色氛围",
+    "promptProse": "She sits at a small wrought-iron terrace cafe table overlooking the glowing skyline, leaning one elbow lightly on the tabletop while looking away toward distant amber city lights. A steaming ceramic coffee cup sits on a dark saucer beside a glass candleholder casting soft golden reflections across the painted metal surface. Realistic cafe clutter includes a folded paper napkin, a miniature silver spoon, and a slim leather notebook tucked beside the sugar dish. To the left, potted olive branches line the glass safety rail; to the right, warm wooden decking leads toward dim interior cafe windows under a starless indigo sky. Intimate warm candlelight contrasts with cool blue twilight haze as faint steam drifts past the glass, framed in a slightly elevated three-quarter wide shot with creamy bokeh depth.",
     "promptTokens": [
-      "standing",
-      "balcony",
-      "leaning on railing",
-      "arms crossed",
-      "pout",
-      "blush",
+      "sitting at table",
       "looking away",
-      "wind",
-      "night sky",
-      "starry sky",
-      "city lights",
-      "moonlight",
-      "medium shot",
-      "three-quarter view"
+      "off-camera gaze",
+      "outdoor terrace cafe",
+      "wrought-iron table",
+      "coffee cup",
+      "dark saucer",
+      "glass candleholder",
+      "steaming drink",
+      "paper napkin",
+      "silver spoon",
+      "leather notebook",
+      "sugar dish",
+      "potted olive tree",
+      "glass railing",
+      "wooden decking",
+      "cafe windows",
+      "city skyline",
+      "amber bokeh",
+      "indigo night sky",
+      "warm candlelight",
+      "cool twilight haze",
+      "urban evening",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Leaning against the high terrace railing with her arms crossed, she puffs her flushed cheeks and glances sideways in a flustered pout. Cool moonlight and distant skyline bokeh soften the evening breeze.",
+    "animaCaption": "She sits at a wrought-iron terrace table overlooking the city skyline, leaning lightly on her elbow while looking away at amber lights. A steaming coffee cup sits beside a glass candleholder glowing across the dark metal surface. A paper napkin, silver spoon, and slim notebook rest beside a sugar dish. Potted olive branches line the rail on the left, while warm cafe windows glow behind wooden decking on the right. Warm candlelight contrasts with cool urban haze as steam curls upward in an elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.85,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming coffee cup and glowing glass candleholder on table",
+        "bbox": [
+          0.54,
+          0.44,
+          0.78,
+          0.72
+        ]
+      },
+      {
+        "caption": "potted olive branches beside glass terrace railing",
+        "bbox": [
+          0.24,
+          0.04,
+          0.76,
+          0.26
+        ]
+      },
+      {
+        "caption": "warmly lit cafe windows along wooden terrace deck",
+        "bbox": [
+          0.16,
+          0.7,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

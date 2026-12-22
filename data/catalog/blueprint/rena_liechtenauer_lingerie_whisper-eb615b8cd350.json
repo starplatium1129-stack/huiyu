@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3499,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:32:54.561858100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "rena_liechtenauer_lingerie_whisper",
     "characterId": "rena_liechtenauer",
-    "title": "蕾娜·莉希特娜瓦 · 海岛宿所的展翅流风",
+    "title": "蕾娜·莉希特娜瓦 · 海岛宿所的晚风窗台",
     "category": "私密内衣",
-    "action": "坐在窗台上摇晃着长腿，金发双马尾在晚风中扬起，一手扶着窗框，一手拉着吊带向你欢快地打着招呼，充满无拘无束的飞翔活力。",
+    "action": "侧坐在木质窗台上轻晃双脚，一手扶住窗框边缘，目光安静地望向窗外海面上的月光波纹",
     "location": "反重力鞋合宿宿舍海景木窗前，窗外是泛着碎银月光的黑夜大海",
     "timeOfDay": "深夜FC特训归来",
-    "lighting": "窗外皎洁的海上月光照亮金发双马尾，室内暖光从背后勾勒出匀称紧致的运动体态",
-    "camera": "low angle, close-up",
-    "mood": "空竞少女的洒脱与野性，海风拂面般的畅快自由与明朗魅力",
+    "lighting": "清冷的银白月光从海面洒入窗台，与室内角落暖黄台灯形成温柔的冷暖明暗对比",
+    "camera": "略高角度的四分之三斜侧广角抓拍，浅景深自然虚化窗外海平线与前景桌面",
+    "mood": "自在、宁静、微凉海风与深夜余韵",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "反重力鞋合宿宿舍海景木窗前，窗外是泛着碎银月光的黑夜大海。坐在窗台上摇晃着长腿，金发双马尾在晚风中扬起，一手扶着窗框，一手拉着吊带向你欢快地打着招呼，充满无拘无束的飞翔活力。 她微微抬眸轻语——“前辈！即使到了睡觉时间，蕾娜的心也还在天空中翱翔呢！今晚……要不要一起来蕾娜的梦里飞翔呢？”",
+    "description": "深夜特训归来的海景木窗前，她侧坐在宽敞的木质窗台上，一手扶着旧窗框，望向窗外碎银般摇曳的夜海与远方星光，晚风拂过室内。",
     "outfitId": "sky_mesh_racerback",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,23 +38,39 @@
       "low_angle"
     ],
     "promptTokens": [
-      "sitting",
-      "windowsill",
+      "sitting on windowsill",
+      "looking out window",
+      "off-camera gaze",
       "hand on window frame",
-      "waving",
-      "bright smile",
-      "looking at viewer",
-      "wind",
-      "ocean",
-      "moonlight",
-      "warm room light",
-      "night",
-      "low angle",
-      "close-up"
+      "wooden windowsill",
+      "coastal dormitory room",
+      "night ocean view",
+      "moonlit waves",
+      "silver moonlight",
+      "warm desk lamp",
+      "cool and warm contrast",
+      "sheer curtains",
+      "billowing curtains",
+      "glass of water",
+      "folded linen cloth",
+      "open notebook",
+      "coiled cables",
+      "ceramic mugs",
+      "low wooden desk",
+      "weathered wood grain",
+      "distant lighthouse",
+      "night sky",
+      "sea breeze",
+      "shallow depth of field",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "intimate atmosphere",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Perched on the open wooden windowsill of her seaside dormitory at night, Lena Liechtenauer swings her bare legs in a sky-blue breathable sports-mesh racerback camisole and sporty side-striped boyshorts. Holding the window frame as sea breeze lifts her blonde hair and flashing a bright grin with sparkling purple eyes, she is framed by the moonlit sea.",
-    "animaCaption": "Perched on the wooden dormitory windowsill swinging her bare legs in a sky-blue sports-mesh racerback camisole and striped boyshorts, she steadies one hand on the frame and greets the viewer with a breezy, radiant grin. Silver ocean moonlight behind her meets warm indoor lamplight.",
+    "promptProse": "She sits sideways on the wide wooden windowsill with one hand resting lightly against the weathered frame, looking out toward the moonlit night sea in quiet off-camera reflection. On the interior ledge beside her sit a cool glass of water, a folded linen cloth, and a small brass desk lamp glowing softly. Nearby everyday clutter includes coiled charging cables, a scuffed training notebook left open, and a pair of ceramic mugs near the edge of a low desk. To the left, sheer pale curtains billow inward with the sea breeze, while the dark windowpanes open right toward the shimmering silver horizon and a distant lighthouse blinking faintly in the background. Cool silver moonlight contrasts sharply with the warm amber interior glow as curtains sway in passing air, captured from a slightly elevated three-quarter view in a candid wide shot with natural depth of field.",
+    "animaCaption": "She sits sideways on a wide wooden windowsill, one hand steadying the painted frame while looking out over the dark moonlit ocean. Beside her rest a glass of water, a folded linen cloth, and a small warm lamp. A cluttered low desk holds an open notebook, coiled cables, and two ceramic mugs. Billowing sheer curtains frame the left side, while open glass panels reveal silver ripples and a distant lighthouse along the background horizon. Cool moonlight meets warm amber glow as the curtains drift, seen in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [
       "blue mesh camisole",
       "racerback tank top",
@@ -65,6 +81,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a sky-blue and white breathable sports-mesh racerback camisole paired with sporty side-striped sleep boyshorts.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.1,
+      0.32,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "small brass desk lamp glowing warmly on the ledge",
+        "bbox": [
+          0.56,
+          0.08,
+          0.84,
+          0.27
+        ]
+      },
+      {
+        "caption": "billowing sheer pale curtains beside the wooden window",
+        "bbox": [
+          0.06,
+          0.02,
+          0.8,
+          0.24
+        ]
+      },
+      {
+        "caption": "open training notebook and ceramic mug on the low desk",
+        "bbox": [
+          0.68,
+          0.72,
+          0.92,
+          0.96
+        ]
+      }
+    ]
   }
 }

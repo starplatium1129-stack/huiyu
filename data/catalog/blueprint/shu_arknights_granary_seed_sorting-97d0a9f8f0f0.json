@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_granary_seed_sorting",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 707,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
     "id": "shu_arknights_granary_seed_sorting",
     "characterId": "shu_arknights",
-    "title": "黍 · 逛市场时替你挑一只甜桃",
-    "description": "周末市场里，黍穿大荒农业天师原作衣装，托着挑好的桃子轻轻递向你。另一只手提着布袋，神情温和又带一点肯定，像是认真选出了你会喜欢的甜度；衣袖蓝色衬里和金绳扣在摊棚下清晰可见。",
+    "title": "黍 · 晨间农贸摊前细挑鲜甜水蜜桃",
+    "description": "上午清亮阳光穿过彩条布棚照进热闹的街区农贸市场，黍微微俯身在木箱水果摊前，低头双手轻捧一只饱满粉嫩的水蜜桃端详果皮绒毛，嘴角含着温润笑意。摊位斜木筐里码着整齐的水蜜桃、青提与带露水的小番茄，台边搁着鼓鼓的帆布购物袋、手写纸板价签与一杆电子秤，左侧果蔬摊位沿着人群街巷延展，右侧遮阳棚阴影下堆着折叠塑料筐与纸箱。",
     "category": "相伴日常",
-    "location": "街区周末水果市场",
-    "action": "一手递出挑好的桃子，一手提着布袋",
-    "mood": "从容细心的体贴",
-    "lighting": "市场遮棚下柔和晨光",
+    "location": "街区周末农贸市场彩棚水果摊前",
+    "action": "在农贸市场水果木箱前微微俯身，低头细心挑选饱满水蜜桃",
+    "mood": "鲜活温润的周末市集生活气息",
+    "lighting": "布棚透出的柔和上午暖阳与摊下清新阴影",
     "timeOfDay": "上午",
-    "camera": "warm first-person slightly low three-quarter market-stall angle with ripe peach extended forward under shaded canopy, cowboy shot",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "outfitId": "standard",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "peach",
       "fruit_basket",
@@ -35,22 +35,36 @@
       "depth_of_field"
     ],
     "promptTokens": [
+      "leaning forward",
+      "looking down",
+      "holding peach",
+      "inspecting fruit",
+      "gentle smile",
       "peach",
-      "shopping bag",
-      "market",
-      "cowboy shot",
-      "offering fruit",
-      "standing",
-      "looking at viewer",
-      "light smile",
-      "morning light",
-      "pov",
-      "slightly low angle",
+      "green grapes",
+      "cherry tomatoes",
+      "wooden crates",
+      "price tag",
+      "digital scale",
+      "canvas tote",
+      "produce bags",
+      "farmers market",
+      "market stall",
+      "awning",
+      "cardboard box",
+      "plastic crates",
+      "outdoors",
+      "morning",
+      "filtered sunlight",
+      "dappled light",
+      "slightly elevated angle",
       "three-quarter view",
-      "foreshortening",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "Framed from a warm first-person slightly low three-quarter perspective beneath the shaded market canopy, Shu extends a freshly chosen peach toward the viewer with one hand while carrying a cloth bag in the other, soft morning light touching her calm smile.",
+    "promptProse": "She leans gently over a slanted wooden fruit crate beneath a shaded weekend market canopy, looking down with a serene smile as she turns a ripe blushing peach carefully in her palms to check its skin. Packed neatly in neighboring timber crates are mounds of fresh peaches, green grapes, and dewy cherry tomatoes marked with handwritten cardboard price tags. Resting beside the scale on the stall edge are a full canvas shopping tote, a roll of thin produce bags, and a small plastic coin dish. Sunlit market stalls and blurred morning shoppers line the lively open-air lane to the left, while stacked collapsible plastic crates and cardboard boxes fill the cool shaded recess behind the awning on the right. Soft filtered morning daylight warms the fruit colors and contrasts with the shaded canopy interior; framed from a slightly elevated three-quarter candid wide angle.",
     "negativeTokens": [],
     "adult": false,
     "sampleRating": "All",
@@ -58,6 +72,41 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "Framed from a warm first-person slightly low three-quarter angle beneath the morning market canopy, Shu offers a fresh peach forward with gentle foreshortening while holding her cloth shopping bag."
+    "animaCaption": "Leaning gently over slanted wooden crates at a weekend fruit stall, she looks down smiling calmly while inspecting a ripe blushing peach in her hands. Neighboring crates overflow with fresh peaches, green grapes, and cherry tomatoes beside handwritten cardboard price signs, a digital scale, a canvas tote bag, and rolled produce bags. Sunlit market stalls stretch down the morning lane to the left while stacked plastic crates and cardboard boxes sit in the shaded interior on the right. Filtered morning daylight illuminates the fresh produce against soft canopy shade, framed from a slightly elevated three-quarter candid angle.",
+    "mossCharacterBox": [
+      0.09,
+      0.5,
+      0.98,
+      0.92
+    ],
+    "mossObjects": [
+      {
+        "caption": "Slanted wooden market crates brimming with ripe pink peaches, green grapes, and handwritten cardboard price signs.",
+        "bbox": [
+          0.5,
+          0.06,
+          0.96,
+          0.52
+        ]
+      },
+      {
+        "caption": "Full canvas shopping tote beside a compact digital produce scale and a roll of thin plastic bags on the stall edge.",
+        "bbox": [
+          0.64,
+          0.34,
+          0.98,
+          0.62
+        ]
+      },
+      {
+        "caption": "Stacked collapsible plastic fruit crates and folded cardboard boxes in the shaded stall recess.",
+        "bbox": [
+          0.22,
+          0.78,
+          0.78,
+          0.99
+        ]
+      }
+    ]
   }
 }

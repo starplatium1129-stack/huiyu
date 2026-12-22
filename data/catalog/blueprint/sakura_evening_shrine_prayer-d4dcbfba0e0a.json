@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "sakura_evening_shrine_prayer",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 187,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "sakura_evening_shrine_prayer",
-    "title": "间桐樱 · 郊外神社祈愿（想象）",
+    "title": "间桐樱 · 郊外神社祈愿",
     "category": "现代日常",
     "characterId": "matou_sakura",
     "outfitId": "white_summer_sundress",
     "adult": false,
-    "description": "樱站在木制绘马架前，一手托住小木牌，另一手把红绳系上横杆。确认挂稳后，她垂眸默念希望同行者平安的心愿；白色夏裙与发间红缎带被晚风轻轻拂动。此处为场景创作中的虚构小神社，不作为圆藏山原作地点还原。",
+    "description": "黄昏石阶尽头的静谧小神社，她俯身轻靠绘马架旁系好红绳，垂眸默念心愿。",
     "location": "冬木近郊的虚构小神社绘马架",
-    "action": "一手托绘马另一手系红绳，确认挂稳后垂眸祈愿",
+    "action": "微微俯身倚靠在木质绘马架侧栏旁，一手托着木质绘马牌，另一手细致系紧红绳，垂眼安静祈愿",
     "timeOfDay": "evening",
-    "lighting": "golden_hour",
-    "camera": "medium shot",
-    "mood": "怅惘追忆",
+    "lighting": "纸灯笼暖光与暮蓝天色相互映衬，在木纹绘马与石灯上洒下柔和金辉",
+    "camera": "稍斜的三分之二宽幅构图，石阶与古树形成框景",
+    "mood": "虔诚、柔和、带着黄昏微凉空气的温情",
     "sceneTags": [
       "imagined_shrine",
       "ema_rack",
@@ -31,31 +31,79 @@
       "sunset_light",
       "medium_shot"
     ],
-    "promptProse": "Sakura holds the ema in her left hand and ties its red cord to the shrine rack with her right; evening light warms the wood.",
+    "promptProse": "She leans lightly beside the low wooden votive plaque rack at a quiet hillside shrine, steadying a cedar plaque while tying its crimson cord and looking down at ink script. Rows of hanging plaques clack nearby beside a brass bell rope and a mossy stone basin. Everyday details include damp stone paving seams, scattered camellia petals near the rack base, and a few curled fallen maple leaves resting near her feet. On the left, a painted vermilion pillar glows beside warm paper lanterns, while on the right worn stone steps descend beneath arching cedar boughs toward a dim blue town horizon. Warm amber lantern light contrasts twilight indigo shadows as a cool breeze sways hanging plaques gently, captured in a slightly elevated three-quarter candid wide shot with lush depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "standing",
-      "ema",
-      "wooden plaque",
-      "red string",
-      "tying cord",
+      "small shrine",
+      "ema rack",
+      "leaning",
       "looking down",
-      "gentle expression",
-      "shrine",
-      "wind",
-      "sunset",
-      "golden hour",
-      "warm lighting",
-      "medium shot"
+      "wooden plaques",
+      "red cord",
+      "cedar wood",
+      "paper lanterns",
+      "vermilion pillar",
+      "stone basin",
+      "bamboo ladle",
+      "mossy stone",
+      "stone steps",
+      "camellia petals",
+      "maple leaves",
+      "braided bell rope",
+      "cedar trees",
+      "twilight sky",
+      "amber lantern light",
+      "cool indigo shadows",
+      "gentle breeze",
+      "swaying plaques",
+      "dusk atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
     "negativeTokens": [
       "readable writing"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Cradling a wooden ema in her left hand while tying its red cord to the rack with her right, she lowers her gaze in quiet evening prayer. Warm golden-hour sunlight bathes the shrine wood and stirs her summer dress."
+    "animaCaption": "She leans beside a wooden votive plaque rack at a quiet shrine, holding a cedar plaque while tying its red cord and looking down softly. Rows of hanging plaques, a braided bell rope, and a mossy stone basin with bamboo ladle sit nearby. Damp seams, camellia petals, and fallen maple leaves scatter near her feet. A vermilion pillar and glowing lanterns frame the left while stone steps descend under cedars toward twilight blue hills on the right. Warm lantern glow contrasts cool dusk shadows in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "rows of hanging cedar votive plaques tied with red cords",
+        "bbox": [
+          0.22,
+          0.08,
+          0.56,
+          0.32
+        ]
+      },
+      {
+        "caption": "mossy stone water basin with bamboo ladle",
+        "bbox": [
+          0.58,
+          0.66,
+          0.84,
+          0.88
+        ]
+      },
+      {
+        "caption": "warm glowing paper lantern hanging near vermilion pillar",
+        "bbox": [
+          0.12,
+          0.04,
+          0.32,
+          0.18
+        ]
+      }
+    ]
   }
 }

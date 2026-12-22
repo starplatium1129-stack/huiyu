@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "artoria_pendragon_alter_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3521,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-11-26T11:55:13.650183+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "artoria_pendragon_alter_lingerie_whisper",
     "characterId": "artoria_pendragon_alter",
-    "title": "阿尔托莉雅·Alter · 废墟王座上的深夜快餐",
+    "title": "阿尔托莉雅·Alter · 暗黑起居厅的深夜快餐",
     "category": "私密内衣",
-    "action": "大马金刀地靠坐在软皮单人沙发上，单手拿着吃了一半的豪华芝士汉堡，金色眼眸带着冷峻而霸道的神色扫过来，命令你坐到身边",
-    "location": "迦勒底私人居室改装的暗黑起居厅",
+    "action": "斜靠于深黑皮质单人沙发上，单手拿着吃到一半的芝士汉堡，侧目冷淡望向茶几上的饮品与屏幕",
+    "location": "暗黑工业风改造的私人起居厅",
     "timeOfDay": "深夜",
-    "lighting": "电视机屏幕泛出的冷蓝光线与角落暗红霓虹招牌光，交织出哥特街头与暗黑王者的冷冽氛围",
-    "camera": "low angle, medium shot",
-    "mood": "冷酷傲慢、暴君威严与毫无道理的吃货反差萌",
+    "lighting": "头顶低照度冷白灯带与屏幕青蓝微光交错，真皮表面泛起锐利暗哑高光",
+    "camera": "略低机位斜侧广角构图，突出暗调金属线条与沙发厚重感",
+    "mood": "冷峻、慵懒、反差感十足的深夜独处氛围",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@reDrop",
-    "description": "迦勒底深夜的私人起居室。黑化阿尔托莉雅褪去笨重的漆黑铠甲，穿上一件线条利落的黑曜哥特蕾丝紧身束胸吊带。她随性地陷在真皮沙发中，翘起一条腿，手里握着咬去大半的快餐汉堡。金色的眼眸冷漠扫来，指了指身旁的空位——「看什么看，杂兵。宵夜的汉堡要是冷了就失去了原有的意义。命令你坐到这里……还有，把桌上的红茶端过来。」",
+    "description": "冷峻暗调的私人起居厅里灯光微弱，她大马金刀地斜靠在软皮单人沙发上，单手握着汉堡包装纸，目光冷淡地瞥向桌面屏幕。",
     "outfitId": "obsidian_boned_corset_set",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,24 +40,37 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "sitting",
-      "leather sofa",
-      "crossed legs",
-      "holding burger",
-      "eating",
-      "cold gaze",
-      "looking at viewer",
-      "dark room",
-      "television glow",
-      "blue light",
-      "red neon",
-      "night",
-      "low angle",
-      "medium shot"
+      "slouching in armchair",
+      "looking to the side",
+      "off-camera gaze",
+      "black leather armchair",
+      "dark lounge",
+      "cheeseburger",
+      "foil wrapper",
+      "glowing tablet",
+      "metal coffee table",
+      "paper soda cup",
+      "folded linen cloth",
+      "matte tray",
+      "french fries",
+      "crumpled napkins",
+      "ketchup packet",
+      "concrete panels",
+      "steel rack",
+      "metallic shutters",
+      "cyan screen glow",
+      "amber strips",
+      "lighting contrast",
+      "floating dust",
+      "low-angle view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "sci-fi lounge"
     ],
     "negativeTokens": [],
-    "promptProse": "Late at night inside her darkened lounge, Artoria Pendragon Alter lounges with one leg crossed on a black leather sofa in a gothic boned black satin corset camisole with scalloped lace and micro silk tap shorts. Holding a half-eaten cheeseburger while fixing the viewer with an imperious golden stare, she is lit by cold blue screen glow and crimson neon.",
-    "animaCaption": "Sprawled imperiously with one leg crossed on a dark leather sofa in a gothic black lace corset camisole and silk tap shorts, she holds a half-eaten cheeseburger and fixes the viewer with a cool, commanding stare. Cold blue television light and dim red neon carve moody shadows across the room.",
+    "promptProse": "She slouches comfortably in a deep black leather armchair inside the dark lounge, holding a half-eaten cheeseburger in foil paper while glancing sideways toward a glowing tablet screen on the low table. A brushed-metal coffee table holds a striped paper soda cup beside a folded dark linen cloth and a matte black tray. Scattered french fries in a cardboard carton, crumpled paper napkins, and a small ketchup packet add unapologetic late-night clutter. On the left, dark concrete wall panels support a minimal steel rack, while on the right sealed metallic viewport shutters reflect faint corridor lights in the background. Cool cyan screen glow clashes crisply against dim overhead amber strips as subtle dust drifts through the room, captured from a low-angle three-quarter wide view with depth of field.",
+    "animaCaption": "She slouches in a black leather armchair in the dark lounge, holding a cheeseburger while glancing at a glowing tablet. A metal coffee table holds a paper soda cup beside a folded dark cloth and matte tray. Cardboard fries, crumpled napkins, and a ketchup packet scatter casually across the table surface. Concrete panels hold a steel rack on the left, while metallic shutters reflect corridor lights in the right background. Cyan screen glow contrasts with dim amber strips as dust drifts in a low-angle three-quarter wide shot.",
     "nsfwTokens": [
       "black corset camisole",
       "black lace lingerie",
@@ -68,6 +81,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a gothic boned black satin corset camisole trimmed with sheer scalloped lace and metal eyelets, paired with tailored black silk tap shorts.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "metal coffee table with soda cup and fries",
+        "bbox": [
+          0.54,
+          0.66,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "dark concrete panel wall and steel rack",
+        "bbox": [
+          0.1,
+          0.02,
+          0.86,
+          0.22
+        ]
+      },
+      {
+        "caption": "metallic viewport shutters reflecting corridor light",
+        "bbox": [
+          0.06,
+          0.68,
+          0.44,
+          0.98
+        ]
+      }
+    ]
   }
 }

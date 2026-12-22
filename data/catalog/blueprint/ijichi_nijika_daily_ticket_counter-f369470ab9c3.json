@@ -1,39 +1,59 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_daily_ticket_counter",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2003,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "ijichi_nijika_daily_ticket_counter",
-    "title": "伊地知虹夏 · 开场前的零钱盒",
-    "description": "STARRY开门前，虹夏把找零的钱币分进小格，抬头确认你手里的票。吧台后的灯刚亮，鼓点还没从排练室传出来。",
+    "title": "伊地知虹夏 · STARRY开场前整理零钱",
+    "description": "开场前的傍晚在Livehouse入口售票柜台后，她俯身靠在木质台面上专注将硬币分拣进金属零钱盒。",
     "promptTokens": [
-      "safe",
       "1girl",
       "solo",
-      "standing",
-      "livehouse",
+      "sitting",
+      "leaning forward",
+      "looking down",
+      "side view",
       "ticket counter",
-      "coins",
-      "cash box",
-      "sorting",
-      "looking at viewer",
-      "smile",
-      "warm lighting"
+      "livehouse",
+      "metal cash tray",
+      "sorting coins",
+      "paper tickets",
+      "rubber stamp",
+      "stamp pad",
+      "clipboard",
+      "guest list",
+      "flyer stacks",
+      "rubber bands",
+      "plastic crate",
+      "sticker door",
+      "stage hallway",
+      "concrete stairs",
+      "evening",
+      "pre-show",
+      "warm amber lamp",
+      "cool basement shadows",
+      "dust motes",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Before the doors open at STARRY, Nijika wears a red band T-shirt and black pleated midi skirt behind the ticket counter. She sorts coins into a small cash tray, looking up toward the viewer. Warm counter lamps light her hands and the quiet entrance.",
-    "animaCaption": "The coins remain in the cash tray beneath her hands; no readable ticket text is required.",
-    "camera": "medium shot",
-    "recommendedSize": "1216x832",
-    "lighting": "warm counter lamps",
-    "location": "STARRY入口柜台",
+    "promptProse": "Seated on a tall stool and leaning over a cluttered underground livehouse ticket counter, she sorts yen coins into a metal cash tray while looking down at bundled paper tickets. A stamp pad, red rubber stamp, and guest-list clipboard rest on the scuffed counter in the foreground. Flyer stacks, rubber bands, and a plastic crate tuck beneath the counter near her feet. A sticker-covered black door leads to the stage hallway to the left, while concrete entrance stairs descend beneath neon signs on the right. Warm amber desk lamps illuminate the counter against cool basement shadows as faint dust drifts upward, captured in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She sits on a tall stool leaning over a livehouse ticket counter, sorting coins into a metal tray while looking down at paper tickets. A stamp pad, rubber stamp, and guest-list clipboard rest on the counter ahead. Flyer stacks, rubber bands, and a plastic crate sit near her feet under the desk. A sticker-covered door leads to the stage hallway to the left, while concrete entrance stairs descend on the right. Warm amber lamps light the desk against cool basement shadows in a slightly elevated wide candid shot.",
+    "camera": "微俯三分之二广角斜拍，前台海报墙增加生活感",
+    "recommendedSize": "1536x960",
+    "lighting": "柜台暖黄吊灯照亮桌面零钱与纸票，与昏暗阶梯入口形成对比",
+    "location": "贴满演出海报的STARRY入口售票柜台",
     "characterId": "ijichi_nijika",
     "outfitId": "livehouse_staff",
-    "action": "把找零硬币分入零钱盒，抬头确认来客",
+    "action": "坐靠售票高凳微俯身，双手将硬币分入零钱盒，垂眸核对门票",
     "timeOfDay": "开场前的傍晚",
-    "mood": "忙碌而亲切",
+    "mood": "干练、亲切、开场前紧张有序的烟火气",
     "category": "日常相处",
     "sceneTags": [
       "standing",
@@ -52,6 +72,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "small metal cash tray with coins and paper tickets",
+        "bbox": [
+          0.58,
+          0.36,
+          0.78,
+          0.56
+        ]
+      },
+      {
+        "caption": "sticker-covered black door leading to stage hall",
+        "bbox": [
+          0.1,
+          0.02,
+          0.76,
+          0.24
+        ]
+      },
+      {
+        "caption": "narrow concrete entrance stairs under dim neon glow",
+        "bbox": [
+          0.12,
+          0.7,
+          0.8,
+          0.98
+        ]
+      }
     ]
   }
 }

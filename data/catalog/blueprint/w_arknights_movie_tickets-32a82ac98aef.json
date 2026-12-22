@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "w_arknights_movie_tickets",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2936,
   "createdAt": "2026-11-04T04:28:09.832851600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "w_arknights_movie_tickets",
     "characterId": "w_arknights",
     "outfitId": "w_standard",
     "title": "W / 维什戴尔 · 电影票根",
     "category": "泰拉日常",
-    "description": "她晃了晃手里的两张票，故意不先说片名。直到检票口快到了，W才把其中一张塞给你，示意赶紧跟上。",
-    "location": "电影院门口",
-    "action": "拿着两张电影票回头",
+    "description": "傍晚电影院门口霓虹初亮，她侧身倚着售票处旁的金属栏杆，指间夹着两张纸质电影票歪头看向街角的海报灯箱。",
+    "location": "霓虹初亮的电影院门厅外栏杆旁",
+    "action": "倚坐在门厅外低矮的金属栏杆上，指间轻夹两张电影票根，侧头望向右侧明亮的电影海报灯箱",
     "timeOfDay": "傍晚",
-    "lighting": "影院招牌暖光",
-    "camera": "中景，票根与入口同框",
-    "mood": "狡黠",
+    "lighting": "傍晚天际余留深紫暮色，影院屋檐暖橙霓虹与灯箱冷白光交错映在湿润地砖上",
+    "camera": "斜侧略低广角，自然带出影院招牌灯带与街角黄昏景深",
+    "mood": "轻松、灵动、带着街头约会前夕的雀跃感",
     "sceneTags": [
       "standing",
       "holding tickets",
@@ -26,29 +26,80 @@
       "warm sign light",
       "medium shot"
     ],
-    "promptProse": "Outside the glowing entrance of a vintage cinema at dusk, W wiggles two paper movie tickets between her fingers, looking back over her shoulder with an impatient, impish smirk. Dazzling marquee signage in red and yellow casts bright highlights across her jacket, while movie posters and a bustling evening crowd add lively energy to the city street.",
-    "animaCaption": "Outside the glowing cinema entrance at dusk, she wiggles two paper movie tickets between her fingers and glances back with an impish smirk. Bright red-and-gold marquee lights gleam across posters and the lively street.",
+    "promptProse": "She perches sideways against a brushed steel guardrail outside a small cinema entrance, holding two crisp paper movie tickets between her fingers while looking to the side toward a glowing poster lightbox. Next to her sit a round concrete planter holding low shrubs, a metal ticket stub bin, and the corner edge of a brass-framed bulletin board. Details include a crumpled receipt tucked near her feet, taped schedule flyers fluttering at one corner, and faint scuff marks along the tiled pavement. To the left, warm backlit glass doors reveal a dim carpeted lobby; to the right, illuminated film posters line the brick facade; behind, dusk traffic taillights streak gently along a narrow avenue. Warm orange marquee bulbs contrast against twilight violet sky as gentle breeze shifts the loose flyers, in a low-angle three-quarter wide shot.",
+    "animaCaption": "She perches sideways on a steel rail outside a cinema, holding two paper tickets and looking toward a bright poster lightbox on the right. A concrete planter, a ticket bin, and a brass-framed board anchor the midground. A crumpled receipt, fluttering schedule flyers, and tile scuffs ground the sidewalk. Warm glass doors glow on the left, illuminated posters line the brick wall right, and dusk taillights fade down the street behind. Orange marquee lights meet violet twilight in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "cinema entrance",
-      "vintage marquee sign",
+      "perching on guardrail",
+      "looking to the side",
       "holding movie tickets",
-      "looking back over shoulder",
-      "impish smirk",
-      "glowing neon lights",
-      "movie posters",
-      "bustling evening crowd",
-      "street reflections",
-      "dusk",
-      "medium shot"
+      "two paper tickets",
+      "cinema entrance",
+      "brushed steel guardrail",
+      "poster lightbox",
+      "concrete planter",
+      "low shrubs",
+      "ticket stub bin",
+      "brass bulletin board",
+      "crumpled receipt",
+      "schedule flyers",
+      "tiled sidewalk",
+      "scuff marks",
+      "glass lobby doors",
+      "brick wall facade",
+      "orange marquee bulbs",
+      "violet twilight sky",
+      "blurred taillights",
+      "narrow city avenue",
+      "warm cool lighting",
+      "evening breeze",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing movie poster lightbox",
+        "bbox": [
+          0.16,
+          0.68,
+          0.72,
+          0.92
+        ]
+      },
+      {
+        "caption": "concrete sidewalk planter",
+        "bbox": [
+          0.64,
+          0.08,
+          0.9,
+          0.28
+        ]
+      },
+      {
+        "caption": "metal ticket stub bin",
+        "bbox": [
+          0.66,
+          0.6,
+          0.88,
+          0.72
+        ]
+      }
+    ]
   }
 }

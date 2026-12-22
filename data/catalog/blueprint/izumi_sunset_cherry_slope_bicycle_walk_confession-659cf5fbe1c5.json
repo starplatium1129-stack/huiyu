@@ -1,49 +1,96 @@
 {
   "kind": "blueprint",
   "id": "izumi_sunset_cherry_slope_bicycle_walk_confession",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2621,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "izumi_sunset_cherry_slope_bicycle_walk_confession",
-    "title": "波岛出海 · 樱花坂道黄昏的单车推行与心意 (POV)",
+    "title": "波岛出海 · 樱花坂道黄昏的单车小憩",
     "category": "校园日常",
     "outfitId": "junior_school_sailor_cardigan",
-    "description": "东京都郊外坡道两侧盛开着淡粉樱花，黄昏夕阳把整个坡道染成赤金。第一人称POV视角下，出海推着带车筐的淑女单车漫步，停步抬头看向镜头前的你，双颊绯红、眼眸闪动地倾诉着对同人创作的心意，纯情又羞涩。",
+    "description": "落满粉樱的郊外坂道浸润在橙金夕阳中，她扶着带车筐的单车倚停在护栏边，低头带着微红脸颊轻轻整理书包。",
     "location": "sloping suburban residential avenue flanked by blooming cherry blossoms and glowing sunset",
-    "action": "第一人称POV视角下，出海推着带车筐的淑女单车漫步，停步抬头看向镜头前的你",
+    "action": "扶着带车筐的单车倚停在樱花坂道护栏边，低头脸红整理书包带",
     "timeOfDay": "黄昏",
-    "lighting": "斜照坡道的浓郁赤金夕阳光晕与树影",
-    "camera": "first-person pov, eye-level, medium shot",
-    "mood": "纯真羞涩",
-    "promptProse": "In a first-person POV perspective, Izumi pauses while pushing her bicycle up a sun-drenched cherry blossom slope, looking up directly at the viewer with blushing cheeks and an earnest confession about her dreams.",
+    "lighting": "浓烈低角度黄昏暖阳自坡顶斜泻而下，穿透樱花枝叶洒下温柔粉金逆光",
+    "camera": "slightly low angled slope view, candid wide shot, depth of field",
+    "mood": "青涩、温柔、樱花坂道黄昏里的心动静谧",
+    "promptProse": "She leans shyly against the white metal guardrail along a sloping cherry-blossom avenue, steadying her bicycle with one hand while looking downward with flushed cheeks at the canvas satchel in the wire basket. Curved handlebars, a round brass bell, and a rolled sketchbook stuffed inside the basket sit prominently beside her. Scattered pink petals drift along the asphalt curb beside weathered white lane paint and twig shadows near her feet. On the left, blooming sakura trees arch over low residential walls and gates; on the right, sloped rooftops and utility poles step downward toward valley haze; in the background, the amber sun sinks behind suburban hills. Warm apricot-gold backlight illuminates falling petals against cool slate road shadows as evening breeze sweeps downhill, framed from a slightly low angled candid wide shot.",
     "promptTokens": [
-      "pov",
-      "looking at viewer",
-      "1girl",
-      "solo",
-      "sloping road",
-      "cherry blossoms",
-      "falling petals",
-      "bicycle",
-      "pushing bicycle",
-      "sunset",
-      "golden hour",
-      "evening sunlight",
-      "blushing",
-      "shy smile",
-      "fluttering",
-      "long shadows",
-      "medium shot"
+      "leaning on guardrail",
+      "looking down blushing",
+      "steadying city bicycle",
+      "wire bicycle basket",
+      "canvas satchel bag",
+      "rolled sketchbook",
+      "brass bicycle bell",
+      "chrome handlebars",
+      "sloping suburban avenue",
+      "blooming cherry blossoms",
+      "falling sakura petals",
+      "asphalt curb",
+      "white lane paint",
+      "near her feet",
+      "low residential walls",
+      "wooden utility poles",
+      "sloped suburban roofs",
+      "distant sunset hills",
+      "apricot-gold backlight",
+      "cool slate shadows",
+      "drifting pink petals",
+      "warm evening breeze",
+      "nostalgic spring dusk",
+      "slightly low angle",
+      "angled slope view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "tender youth atmosphere"
     ],
-    "animaCaption": "Golden sunset rays filter through falling cherry petals as Izumi looks straight at the viewer with flushed cheeks while pushing her bicycle.",
+    "animaCaption": "She leans gently against a hillside guardrail beside a classic city bicycle, looking downward with faint blush as she steadies a canvas satchel inside the wire basket. Curved chrome handlebars, a tiny brass bell, and a rolled sketchbook peek clearly from the bicycle front. Fresh pink cherry petals cling to the asphalt curb and painted lane edge near her feet. Blooming sakura trees arch over low walls on the left, sloping roofs and poles drop right, and a glowing sunset sinks between hills behind. Warm golden backlight catches drifting petals against cool road shadows in a slightly low wide shot.",
     "characterId": "hashima_izumi",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.25,
+      0.87,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "a classic bicycle with a wire front basket and sketchbook",
+        "bbox": [
+          0.46,
+          0.5,
+          0.88,
+          0.82
+        ]
+      },
+      {
+        "caption": "blooming cherry blossom branches arching across the top left",
+        "bbox": [
+          0.02,
+          0.02,
+          0.42,
+          0.36
+        ]
+      },
+      {
+        "caption": "a glowing amber sunset sinking behind distant suburban hills",
+        "bbox": [
+          0.22,
+          0.72,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

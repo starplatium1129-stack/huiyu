@@ -1,43 +1,61 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_r18_viewport",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 725,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "倚在舷窗旁侧身回眸，一手向画面外同伴伸出，拉链裙随站姿自然垂落。",
+    "action": "斜靠并坐在舷窗内侧低台上，一手轻贴玻璃窗沿，侧眸凝望舷窗外的辽阔星海",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate medium shot",
+    "camera": "略微侧后方的宽幅环境构图，突出巨大舷窗与深空纵深",
     "category": "成人",
     "characterId": "perlica_arknights",
-    "description": "巨大的强化玻璃舷窗外是一望无际的静谧星海与流转星云，只着拉链连衣裙的佩丽卡倚着舷窗侧身回眸，星光为她完美的胴体镀上了一层梦幻银边。她向你伸出修长的指尖——「在宇宙的尺度下生命何其渺小……但此刻你的心跳与体温，对我而言便是整个宇宙的意义。」",
+    "description": "深夜安静的终末地舰船观景廊道，深邃星云透入弧形舷窗，她侧身倚坐在窗台宽边上，指尖轻抵微凉玻璃，安静望向窗外流转的星河。",
     "id": "perlica_arknights_r18_viewport",
     "kreaStyleHint": "",
-    "lighting": "starlight through the window",
-    "location": "终末地舰舷窗",
-    "mood": "静谧亲近",
+    "lighting": "舷窗外银蓝星光与廊道内暖橙地面踢脚灯形成静谧冷暖反差",
+    "location": "终末地舰船弧形舷窗长廊，深空星云与金属肋梁交错",
+    "mood": "沉静、温柔、略带宇宙孤寂感",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "zip_front_dress",
-    "promptProse": "Perlica leans by the viewport in her zip-front dress, reaching back toward the off-frame Administrator; starlight edges her profile against the nebula.",
+    "promptProse": "She sits sideways leaning against the thick alloy frame of the curved observation viewport, looking out into the starfield while resting one palm gently against the cool glass. Along the deep window ledge sit a capped thermal flask, a compact handheld tablet showing dimmed orbital charts, and a folded soft blanket near her feet. Nearby on the paneled deck rest a coiled deck tether, a small calibration marker, and faint scuff marks along the floor guide strip. Heavy ribbed bulkhead trusses curve across the left side of the corridor, while the expansive curved glass spans the right and background toward distant nebula clouds. Silver-blue starlight contrasts cleanly with dim amber floor strip lighting as faint orbital dust drifts outside, framed in a candid wide three-quarter shot with cinematic depth of field.",
     "promptTokens": [
-      "adult",
-      "zip-front dress",
-      "standing",
-      "leaning",
-      "reaching out",
-      "looking back",
-      "viewport",
-      "stars",
-      "reaching back",
-      "starlight",
-      "nebula"
+      "sitting sideways",
+      "leaning against window",
+      "looking out window",
+      "off-camera gaze",
+      "curved observation viewport",
+      "starfield nebula",
+      "deep space",
+      "sci-fi ship corridor",
+      "alloy window frame",
+      "thermal flask",
+      "handheld tablet",
+      "soft blanket",
+      "near her feet",
+      "coiled tether",
+      "calibration marker",
+      "floor guide strip",
+      "ribbed bulkhead trusses",
+      "scuffed metal deck",
+      "cool glass reflection",
+      "silver blue starlight",
+      "amber floor strips",
+      "cold warm contrast",
+      "orbital dust",
+      "quiet atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cinematic sci-fi framing"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "viewport",
@@ -48,6 +66,41 @@
     ],
     "timeOfDay": "夜晚",
     "title": "佩丽卡 · 舷窗星海",
-    "animaCaption": "She reaches back toward the off-frame Administrator beside the viewport."
+    "animaCaption": "She sits sideways leaning against the curved observation viewport frame, looking out at the starfield with one hand on the glass. A thermal flask, dimmed tablet, and soft blanket rest along the wide window ledge. A coiled tether, calibration marker, and scuffed guide strip mark the deck. Ribbed metal trusses rise on the left while curved glass and nebula clouds fill the right and background. Silver starlight meets amber floor lighting in a candid three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide window ledge with thermal flask and tablet",
+        "bbox": [
+          0.62,
+          0.56,
+          0.84,
+          0.88
+        ]
+      },
+      {
+        "caption": "expansive curved viewport revealing nebula clouds",
+        "bbox": [
+          0.1,
+          0.54,
+          0.6,
+          0.96
+        ]
+      },
+      {
+        "caption": "ribbed alloy bulkhead truss and deck strip",
+        "bbox": [
+          0.12,
+          0.03,
+          0.84,
+          0.25
+        ]
+      }
+    ]
   }
 }

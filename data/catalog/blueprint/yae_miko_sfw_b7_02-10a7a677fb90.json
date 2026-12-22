@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_sfw_b7_02",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 33,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "yae_miko_sfw_b7_02",
-    "title": "八重神子 · 八重堂的催稿地狱",
+    "title": "八重神子 · 八重堂的催稿审阅",
     "category": "日常生活",
     "characterId": "yae_miko",
     "outfitId": "sfw_editor",
-    "description": "出版社编辑部，她把一叠退稿拍在桌上，笑容温柔地说着让作者冷汗直流的话；「重写」两个字用她的声音说出来格外动听，也格外恐怖。",
+    "description": "阳光洒满的和风编辑办公室内，她坐于宽大木桌前一手轻按退稿，另一手执红笔低头指向需修改的段落。",
     "location": "八重堂编辑办公桌",
-    "action": "一手按住退稿，另一手指向需要修改的段落，带着温和却不容回避的笑意。",
+    "action": "坐在编辑办公桌前，一手按住退稿另一手执红笔低头指向修改段落",
     "timeOfDay": "日间",
-    "lighting": "office_light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "日间清澈阳光透过木格纸窗洒下，原木桌面与书卷纸页温润明亮",
+    "camera": "略高角度四分之三侧拍，稿纸堆景深虚化",
+    "mood": "从容、戏谑、雅致",
     "sceneTags": [
       "publishing_office",
       "manuscript",
@@ -30,27 +30,41 @@
       "office_light",
       "medium_shot"
     ],
-    "promptProse": "Yae Miko steadies the manuscript stack with one hand and points to a revision for the writer across the desk. Warm office light falls over the papers and her courteous, knowing smile.",
+    "promptProse": "She sits comfortably behind a broad cedar editorial desk pressing one palm flat against a draft page, pointing a red brush pen downward to look closely at revisions. Towering stacks of bundled light-novel manuscripts, a black lacquer inkstone, and a celadon teacup sit arranged across the spacious wooden workspace. A carved wooden stamp, loose crimson correction slips, and a folded linen cloth clutter the desk corner casually near her wrist. Lattice shoji screens glowing with soft garden light stretch across the left background, while tidy wooden shelving overflowing with bound volumes anchors the right wall. Bright natural daylight balances rich cedar wood shadows as thin steam drifts upward in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "sitting",
-      "office",
-      "wooden desk",
-      "paper",
-      "stack of papers",
-      "pointing",
-      "hand on desk",
-      "looking at viewer",
-      "smug",
-      "smile",
-      "bookshelf",
-      "indoors",
-      "daylight",
-      "warm lighting",
-      "medium shot",
-      "three-quarter view"
+      "sitting at desk",
+      "holding brush pen",
+      "pointing at manuscript",
+      "looking down",
+      "off-camera gaze",
+      "traditional publishing desk",
+      "cedar editorial table",
+      "stacked manuscripts",
+      "lacquer inkstone",
+      "celadon teacup",
+      "wooden seal stamp",
+      "red correction slips",
+      "folded linen cloth",
+      "shoji lattice window",
+      "garden daylight",
+      "wooden bookshelves",
+      "bound light novels",
+      "curling tea steam",
+      "warm wood grain",
+      "calm authority",
+      "playful focus",
+      "daytime interior",
+      "orderly clutter",
+      "east asian office",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "soft window glow",
+      "bright daylight"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -58,6 +72,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Behind a busy publishing desk, she pins a stack of manuscripts under one hand and points out a passage needing revision. Soft office daylight frames her courteous yet unmistakably ruthless smile."
+    "animaCaption": "She sits poised behind a wide cedar editorial desk pressing one hand on a draft sheet, pointing a red brush pen down at marked edits. High stacks of bundled manuscripts, a lacquer inkstone, and a warm celadon teacup spread across the wooden desk. A wooden seal stamp, loose red edit slips, and a folded linen cloth rest casually along the rim. Bright shoji lattice windows line the left wall, while tall shelves of bound books anchor the right background. Clean daytime window light contrasts softly with warm cedar shadows in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.17,
+      0.29,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall stack of bundled draft manuscripts beside celadon teacup",
+        "bbox": [
+          0.5,
+          0.69,
+          0.94,
+          0.96
+        ]
+      },
+      {
+        "caption": "glowing shoji lattice window filtering daylight on left",
+        "bbox": [
+          0.05,
+          0.02,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "wooden bookshelf packed with bound volumes on upper right",
+        "bbox": [
+          0.06,
+          0.71,
+          0.48,
+          0.97
+        ]
+      }
+    ]
   }
 }

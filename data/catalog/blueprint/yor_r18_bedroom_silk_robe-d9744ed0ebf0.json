@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "yor_r18_bedroom_silk_robe",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 817,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "yor_r18_bedroom_silk_robe",
-    "title": "约尔·福杰 · 浴后睡袍",
+    "title": "约尔·福杰 · 夜色床畔微光",
     "category": "私密写真",
     "characterId": "yor_forger",
     "outfitId": "black_silk_robe",
     "adult": true,
-    "description": "卧房内烛影微光，刚沐浴出来的约尔站在床边，薄透的真丝睡袍从雪白的香肩缓缓滑落，露出无瑕的后背与饱满诱人的身体曲线。她低着头轻声细语——「劳埃德先生……今晚阿尼亚已经睡得很熟了……接下来的时间，就只有我们两个人了呢。」",
-    "location": "主卧床边",
-    "action": "浴后站在床边，睡袍滑落肩头",
+    "description": "深夜安静的主卧床畔，暖黄床头灯映亮木质床沿与柔软薄被，她轻靠床头斜坐歇息，指尖轻抚温热茶杯，目光安静望向窗外月影。",
+    "location": "暖灯柔和的主卧床边",
+    "action": "放松斜坐在床沿软垫与薄被之间，一手轻托床头木柜上的温热陶瓷杯，偏头安静望向微暗的百叶窗外",
     "timeOfDay": "night",
-    "lighting": "卧房烛光在真丝睡袍边缘形成柔和暖亮部",
-    "camera": "side view, medium shot, horizontal framing",
-    "mood": "柔媚诱人",
+    "lighting": "床头布艺台灯洒下柔和暖琥珀微光，与窗缝透入的清冷月蓝色调在墙面形成静谧层次",
+    "camera": "略微抬高的斜侧广角，自然带出床铺纹理、床头小桌与安静私密的夜间空间",
+    "mood": "放松、柔谧、卸下一整天疲惫后的温暖夜晚",
     "sceneTags": [
       "bedroom",
       "silk_robe",
@@ -29,22 +29,37 @@
       "night",
       "soft_glow"
     ],
-    "promptProse": "Adult Yor stands beside the bed after her bath, the black silk robe slipping from one shoulder as she lowers her gaze. Candlelight traces the soft fabric folds.",
+    "promptProse": "She sits relaxed against the corner of a made bed, resting one hand near a warm ceramic mug on the wooden nightstand while looking away toward the curtained bedroom window. Across the mattress drape a folded linen cloth, two plush pillows with subtle creases, and a warm throw blanket pooled near her feet. Details include a small glass water carafe, an open paperback resting face-down on the wood, and faint warm reflections gleaming on the brass lamp base. To the left, heavy sheer curtains sway beside shadowed wall framing; to the right, a quiet walnut wardrobe sits dimly in warm dusk tone; behind, a subtle framed landscape print hangs above the headboard. Warm amber bedside lamplight contrasts against cool moonlight edging the window slats as gentle night air shifts the curtain hem, in a selevated three-quarter wide shot.",
     "promptTokens": [
-      "Yor Forger",
-      "black silk robe",
-      "off shoulder",
-      "standing",
-      "bedroom",
-      "candlelight",
-      "wet hair",
-      "looking down",
-      "night",
-      "medium shot",
-      "from side"
+      "sitting on bed edge",
+      "looking away at window",
+      "hand near ceramic mug",
+      "warm bedside lamp",
+      "wooden nightstand",
+      "folded linen cloth",
+      "plush pillows",
+      "soft throw blanket",
+      "glass water carafe",
+      "open paperback book",
+      "brass lamp base",
+      "sheer window curtains",
+      "walnut wooden wardrobe",
+      "framed landscape print",
+      "quiet bedroom interior",
+      "wooden headboard",
+      "amber lamplight",
+      "cool moonlight slats",
+      "warm cool contrast",
+      "swaying curtain hem",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "peaceful night mood",
+      "soft fabric textures",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "nsfwProse": "",
     "nsfwTokens": [
       "topless"
@@ -53,6 +68,41 @@
     "animaStyleHint": "r18_elegant_boudoir",
     "adultArtistHint": "@rella",
     "sampleRating": "R15",
-    "animaCaption": "She lowers her gaze beside the bed as the robe slips from one shoulder after her bath."
+    "animaCaption": "She sits relaxed along the edge of a quiet bed, hand resting near a warm ceramic mug while gazing toward the curtained window. A folded linen cloth, creased pillows, and a soft throw blanket rest across the mattress. A glass carafe, a face-down book, and a brass lamp base fill the nightstand. Sheer curtains stir left, a walnut wardrobe sits in shade right, and a framed print hangs behind. Amber lamplight meets cool moonlight edges in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "bedside lamp on nightstand",
+        "bbox": [
+          0.22,
+          0.66,
+          0.64,
+          0.88
+        ]
+      },
+      {
+        "caption": "glass water carafe and mug",
+        "bbox": [
+          0.54,
+          0.56,
+          0.72,
+          0.7
+        ]
+      },
+      {
+        "caption": "swaying sheer bedroom curtains",
+        "bbox": [
+          0.1,
+          0.08,
+          0.78,
+          0.26
+        ]
+      }
+    ]
   }
 }

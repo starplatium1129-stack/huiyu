@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "rosa_arknights_concert_program",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2951,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "rosa_arknights_concert_program",
     "characterId": "rosa_arknights",
     "outfitId": "masterpiece",
     "title": "早露 · 音乐会节目单",
     "category": "泰拉日常",
-    "description": "演出还没开始，早露先把节目单从头读到尾。看到熟悉的曲目时，她轻声念了一遍名字。",
-    "location": "音乐厅门厅",
-    "action": "翻看节目单",
+    "description": "傍晚华丽而安静的音乐厅门厅内，大理石柱列映着暖金水晶吊灯，她轻坐在丝绒长椅边缘，双手捧着烫金节目单低头安静翻阅。",
+    "location": "典雅宏伟的古典音乐厅门厅，大理石廊柱、丝绒长椅与水晶吊灯",
+    "action": "端坐在深红丝绒长椅上，双手轻捧烫金边音乐会节目单，低垂眼眸安静翻看曲目页",
     "timeOfDay": "傍晚",
-    "lighting": "大厅灯光",
-    "camera": "中景，节目单和门厅背景可见",
-    "mood": "期待",
+    "lighting": "头顶水晶吊灯洒下温润金光，与拱窗外渐深的钴蓝暮色形成高贵对比",
+    "camera": "沿大理石门厅斜向拉开的略高广角，凸显廊柱纵深与光影秩序",
+    "mood": "端庄、沉静、期待乐章启幕",
     "sceneTags": [
       "standing",
       "holding program",
@@ -25,28 +25,79 @@
       "warm lighting",
       "medium shot"
     ],
-    "promptProse": "Standing in a refined, high-ceilinged theater foyer, Rosa holds a glossy concert program in her hands, her eyes tracing the schedule with refined interest. Gilded wall sconces cast a sophisticated, warm light across her formal attire, with marble columns, red velvet carpets, and the anticipation of the upcoming performance reflected in the grand hall's elegant architecture.",
-    "animaCaption": "Standing gracefully in the grand theater foyer, she holds open a glossy concert program in both hands, calmly tracing the schedule. Warm gilded sconces glow across marble columns and crimson velvet carpets.",
+    "promptProse": "She sits gracefully on the plush edge of a crimson velvet banquette beneath towering marble lobby columns, looking down serenely as she turns the stiff gilt-edged pages of an open concert program. Beside her on the padded seat rest a compact leather clutch, a pair of folding brass opera glasses, and a neatly folded linen handkerchief. Subtle lobby traces add authenticity: polished checkerboard marble floor tiles reflecting glittering overhead light, a wooden placard easel showing evening timings, and a few stray programs tucked cleanly into a corner holder. On the left, grand carved mahogany hall doors rest slightly ajar beneath warm brass sconces, while the right opens through tall arched glass onto twilight city lamps under deep cobalt sky. Radiant warm chandelier illumination sweeps effortlessly over gleaming stone and soft velvet nap, captured in a slightly elevated three-quarter wide shot with refined depth of field.",
+    "animaCaption": "She sits on a crimson velvet banquette under marble lobby columns, looking down while turning pages of a gilt-edged concert program. A leather clutch, brass opera glasses, and folded handkerchief sit beside her. Checkerboard marble reflections, a placard easel, and corner holders fill the hall. Carved mahogany doors sit ajar on the left while arched glass shows twilight lamps under cobalt sky right. Warm chandelier light sweeps stone and velvet in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "theater foyer",
-      "glossy concert program",
-      "reading intently",
-      "refined formal attire",
-      "gilded wall sconces",
-      "marble columns",
-      "red velvet carpets",
-      "sophisticated atmosphere",
-      "warm ambient lighting",
-      "medium shot"
+      "sitting on bench",
+      "looking down",
+      "off-camera gaze",
+      "reading program",
+      "gilt-edged program",
+      "crimson velvet bench",
+      "marble lobby columns",
+      "leather clutch",
+      "brass opera glasses",
+      "folded linen handkerchief",
+      "checkerboard marble floor",
+      "wooden placard easel",
+      "mahogany hall doors",
+      "brass wall sconces",
+      "arched glass windows",
+      "twilight city lamps",
+      "cobalt dusk sky",
+      "crystal chandelier glow",
+      "warm gold illumination",
+      "cool twilight contrast",
+      "classical concert hall",
+      "refined evening mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "elegant reflections"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "leather clutch and brass opera glasses on bench",
+        "bbox": [
+          0.6,
+          0.56,
+          0.86,
+          0.84
+        ]
+      },
+      {
+        "caption": "carved mahogany doors beneath glowing brass sconces",
+        "bbox": [
+          0.1,
+          0.03,
+          0.8,
+          0.25
+        ]
+      },
+      {
+        "caption": "arched lobby windows facing cobalt twilight lamps",
+        "bbox": [
+          0.1,
+          0.64,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

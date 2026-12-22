@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_camellya_sc07",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3107,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "跪坐丝绒卧榻倾身向前，肩带滑落指尖触唇",
+    "action": "跪坐于昏暗暖光的红丝绒卧榻上，单指轻触唇畔侧目望向摇曳烛影",
     "adult": false,
-    "animaCaption": "Kneeling on a plush velvet couch with one crimson silk strap slipping off her shoulder, she leans forward with a finger to her lips and a flushed, teasing smile under dim warm lamplight.",
-    "camera": "中近景，微俯视",
+    "animaCaption": "She kneels gracefully on a plush crimson velvet daybed, resting a fingertip thoughtfully near her lip while glancing sideways toward flickering candlelight. A cut-glass decanter, a gleaming red wine glass, and a dish holding fallen camellia petals sit on the black lacquer table beside her. Dripping wax pools, an open silk fan, and a slipping dark throw add tactile warmth. Heavy brocade drapery shadows the arched window on the left, while a glowing brass candelabra illuminates carved dark wood on the right. Moody amber-red light drifts across smoky shadows in a slightly elevated three-quarter wide view.",
+    "camera": "slightly elevated three-quarter wide shot, intimate dramatic depth of field",
     "category": "索拉里斯私密",
     "characterId": "camellya_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "r15_intimate"
     ],
-    "description": "深夜私密厢房内，猩红真丝吊带睡袍的细肩带顺着白皙肩头滑落，椿跪坐在丝绒软垫上倾身逼近，指尖轻勾唇角。",
+    "description": "深夜的赤花丝绒私密厢房光线迷离幽暗，桌上红烛投下摇曳金红光影。她跪坐于蓬松的深红丝绒卧榻上，单指轻触唇畔侧目望向静静燃着的烛影。",
     "id": "wuwa_camellya_sc07",
-    "lighting": "床头暖红壁灯勾勒真丝高光与锁骨阴影",
+    "lighting": "moody low crimson-amber candlelight cutting across plush velvet shadows and glossy glass",
     "location": "黑海岸赤花丝绒私密厢房",
     "mature": false,
-    "mood": "危险暧昧",
+    "mood": "alluring, velvety, hushed twilight",
     "negativeTokens": [
       "nude",
       "explicit"
@@ -29,31 +29,36 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "scarlet_silk_slip_r15",
-    "promptProse": "Kneeling on a deep crimson velvet daybed in a dimly lit private chamber, Camellya leans close as a thin silk strap slips off her bare shoulder, touching one finger to her parted lips with a sultry smile.",
+    "promptProse": "She kneels softly across the cushioned surface of a deep scarlet velvet daybed, touching one fingertip lightly against her lower lip while looking sideways toward the flickering shadow of a tall candle flame. On the ornate black-lacquer side table sit a crystal decanter, a stemmed wine glass catching amber glints, and a porcelain dish scattered with crimson camellia petals. Intimate evening details rest nearby, including hardened pools of dark wax, a half-folded silk fan, and a draped velvet throw slipping toward the rug. On the left, heavy brocade curtains frame an ornate arched lattice window in night shadow, while the right glows softly from a brass candelabra casting warm streaks along carved dark paneling. Rich golden-red candlelight pierces curling smoke tendrils against cool charcoal shadows from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "two-tone hair",
-      "long hair",
-      "ahoge",
-      "tacet mark on chest",
-      "red slip dress",
-      "silk",
-      "lace trim",
-      "off shoulder",
-      "thin straps",
-      "kneeling",
-      "leaning forward",
-      "finger to lips",
-      "seductive smile",
-      "blush",
-      "looking at viewer",
-      "velvet couch",
-      "canopy curtains",
-      "dim lighting",
-      "warm red light",
-      "from above",
-      "medium close-up"
+      "kneeling on daybed",
+      "fingertip near lip",
+      "looking sideways",
+      "gazing at candlelight",
+      "scarlet velvet daybed",
+      "draped velvet throw",
+      "black lacquer side table",
+      "cut-glass decanter",
+      "wine glass",
+      "crimson camellia petals",
+      "porcelain petal dish",
+      "open silk fan",
+      "brass candelabra",
+      "flickering candle flames",
+      "dripping dark wax",
+      "brocade curtains",
+      "arched lattice window",
+      "carved dark paneling",
+      "moody crimson lighting",
+      "warm amber highlights",
+      "charcoal shadows",
+      "curling smoke tendrils",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "kneeling",
@@ -68,6 +73,41 @@
       "medium close-up"
     ],
     "timeOfDay": "深夜",
-    "title": "椿 · 红丝绒卧榻滑落肩带挑逗"
+    "title": "椿 · 红丝绒卧榻的暗夜微醺",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall brass candelabra glowing with flickering amber flames and melting wax",
+        "bbox": [
+          0.16,
+          0.68,
+          0.62,
+          0.88
+        ]
+      },
+      {
+        "caption": "a cut-glass decanter and wine glass on a black lacquer table with red petals",
+        "bbox": [
+          0.58,
+          0.62,
+          0.8,
+          0.84
+        ]
+      },
+      {
+        "caption": "heavy dark brocade curtains framing an arched shadowed lattice window",
+        "bbox": [
+          0.06,
+          0.02,
+          0.78,
+          0.24
+        ]
+      }
+    ]
   }
 }

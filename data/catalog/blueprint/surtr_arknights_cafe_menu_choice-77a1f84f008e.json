@@ -1,39 +1,54 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_cafe_menu_choice",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 692,
   "createdAt": null,
-  "updatedAt": "2026-11-22T01:44:28.428547400+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "characterId": "surtr_arknights",
     "outfitId": "ice_cream_cafe_casual",
     "id": "surtr_arknights_cafe_menu_choice",
     "title": "史尔特尔 · 街角甜品柜前的香草之选",
     "category": "现代日常",
-    "location": "街角冰淇淋专门店柜台",
+    "location": "街角冰淇淋专门店的玻璃冷藏柜前",
     "timeOfDay": "下午",
-    "mood": "认真挑选",
-    "description": "街角甜品店里，史尔特尔站在玻璃展示柜前逐一审视冰淇淋口味牌。她一手轻轻扶住包带，另一手确信地点向香草口味，神情专注而认真——「就这个。别把旁边的坚果混进去，我要先尝原来的味道。」",
-    "action": "站在冷藏柜前，单手扶包带，另一手指向香草冰淇淋口味牌",
-    "promptProse": "In profile at a low glass freezer counter, Surtr points through the sloping pane at a shallow metal tub of pale vanilla gelato, her finger stopping just above the glass. Her other hand steadies the strap of her shoulder bag where it crosses a soft grey knit sweater. The pale vanilla sits between a green pistachio tub and a dark chocolate tub, each with a small card clipped to its edge. At the far end of the counter, a register and wall menu anchor the space. Afternoon light from the side window warms the wool and the wood base of the counter, while the cooler freezer light stays on the metal trays.",
+    "mood": "松弛、微甜、带着淡淡酷意",
+    "description": "下午的街角冰淇淋店里凉意清甜，她斜倚在冷藏柜前的玻璃边沿，抬手轻指香草口味牌，目光略微偏向柜内排列整齐的冰品。",
+    "action": "斜倚在冷藏玻璃柜边，一手轻指口味标签，视线落在柜内香草冰淇淋桶上",
+    "promptProse": "She leans casually against the front edge of a frosted glass display counter, looking down to the side as she points toward a small vanilla flavor placard. Deep metal tubs of swirled ice cream gleam beneath stacked waffle cone holders and a stainless scoop cradle. Stray receipt strips, a tipped cardboard coaster, and tiny wooden tasting spoons gather near the narrow ordering ledge. Pastel tiled walls and potted herbs line the left interior while wide streetfront windows open to passing pedestrians and sunlit pavement on the right. Cool cabinet light meets warm afternoon glare and faint condensation droplets in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "standing",
+      "1girl",
+      "leaning against counter",
+      "looking to the side",
       "pointing",
-      "shoulder bag",
-      "display case",
-      "ice cream tub",
-      "menu board",
-      "cafe",
-      "counter",
-      "cash register",
-      "window light",
-      "from side",
-      "medium shot"
+      "ice cream shop",
+      "glass display case",
+      "flavor placard",
+      "metal tubs",
+      "waffle cones",
+      "scoop holder",
+      "receipt strips",
+      "wooden spoons",
+      "cardboard coaster",
+      "pastel tiles",
+      "potted herbs",
+      "streetfront window",
+      "sunlit pavement",
+      "condensation",
+      "cool white light",
+      "warm afternoon glow",
+      "glass reflection",
+      "casual mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "camera": "from side, medium shot",
-    "lighting": "侧窗暖光擦过毛衣，展示柜冷白灯照出一排金属冰柜盒",
-    "recommendedSize": "1152x1536",
+    "camera": "略微抬高的侧面四分之三广角构图，店内陈设自然收拢",
+    "lighting": "冷柜内透出的清凉白光与店外午后暖阳在玻璃面上交错反光",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -50,6 +65,41 @@
       "from side"
     ],
     "negativeTokens": [],
-    "animaCaption": "In profile, she points down with her fingertip above the glass toward a pale vanilla tub in the row of recessed metal trays. The other hand steadies her shoulder bag strap."
+    "animaCaption": "She leans against a frosted glass display counter, looking down to the side while pointing at a vanilla flavor placard. Metal ice cream tubs, stacked waffle cones, and a scoop cradle shine beneath the glass. Stray receipts, a coaster, and tiny wooden spoons clutter the ledge. Pastel tiles line the left wall, while sunlit street windows reveal pavement on the right. Cool fridge light clashes with warm glare and condensation in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.12,
+      0.27,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a frosted glass ice cream display counter filled with metal tubs",
+        "bbox": [
+          0.46,
+          0.04,
+          0.9,
+          0.56
+        ]
+      },
+      {
+        "caption": "a stack of crisp waffle cones beside a stainless scoop holder",
+        "bbox": [
+          0.36,
+          0.6,
+          0.62,
+          0.78
+        ]
+      },
+      {
+        "caption": "a sunlit streetfront window overlooking sidewalk pavement on the right",
+        "bbox": [
+          0.12,
+          0.76,
+          0.7,
+          0.97
+        ]
+      }
+    ]
   }
 }

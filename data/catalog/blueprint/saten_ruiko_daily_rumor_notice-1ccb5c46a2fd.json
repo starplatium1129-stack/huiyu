@@ -1,39 +1,57 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_daily_rumor_notice",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2019,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "saten_ruiko_daily_rumor_notice",
-    "title": "佐天泪子 · 公告栏里藏着一条线索",
-    "description": "放学路上的社区公告栏换了新海报。泪子凑近看一张旧街区照片，回头朝你招手，说照片里的那口井她好像见过。",
+    "title": "佐天泪子 · 公告栏里的旧线索",
+    "description": "放学后的社区公告栏前微风渐凉，她微微前倾指尖轻点泛黄旧照片，眼神好奇地仔细端详。",
     "promptTokens": [
-      "safe",
-      "1girl",
-      "solo",
-      "standing",
       "bulletin board",
-      "photograph",
+      "after school",
+      "leaning",
+      "looking to the side",
       "pointing",
-      "looking back",
-      "beckoning",
-      "curious",
-      "street",
-      "afternoon light"
+      "old photograph",
+      "glass frame",
+      "cork board",
+      "flyers",
+      "festival poster",
+      "pushpins",
+      "wooden frame",
+      "ivy planter",
+      "concrete curb",
+      "autumn leaves",
+      "chalk marks",
+      "sidewalk",
+      "utility poles",
+      "apartment balconies",
+      "blooming hedges",
+      "golden hour",
+      "glass reflection",
+      "cool shadows",
+      "light breeze",
+      "slightly low angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Ruiko pauses at a neighborhood bulletin board in her white-and-navy sailor uniform. She points to an old street photograph pinned among the notices and glances back toward the viewer, beckoning with her free hand. Afternoon light falls on the glass-fronted board.",
-    "animaCaption": "The clue is a picture of a well in the posted photograph, with no readable headline needed.",
-    "camera": "cowboy shot",
-    "recommendedSize": "832x1216",
-    "lighting": "afternoon daylight",
-    "location": "社区公告栏前",
+    "promptProse": "She leans in close beside a weathered wooden neighborhood bulletin board, resting one hand on the frame while her other fingertip traces a yellowed photograph behind protective glass as she looks closely to the side. Pinned across the cork surface overlap handwritten lost-pet flyers, colorful festival schedules, and a small brass pushpin box wedged inside the bottom ledge. Everyday street clutter includes a potted ivy planter sitting beside concrete curbs, stray autumn leaves tucked near the post base, and chalk hopscotch markings fading near her feet. On the left, low concrete hedges frame blooming shrubs in golden light, while on the right quiet utility poles and apartment balconies stretch down the sloping sidewalk. Rich late-afternoon sun flashes warmly across glass reflections against cool building shade as wind lifts loose flyer corners, captured in a slightly low three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She leans beside a wooden neighborhood bulletin board, pointing at a yellowed photograph behind glass while looking intently to the side. Handwritten flyers, festival notices, and brass pushpins fill the cork surface beneath a small ledge. Potted ivy, dry leaves, and faded chalk marks appear near her feet. Blooming hedges glow on the left while utility poles line a sloping sidewalk on the right. Warm afternoon sunlight glints on glass against cool shade in a slightly low candid wide shot.",
+    "camera": "略低的斜侧宽幅抓拍，街头人行道与电线杆延伸至远方",
+    "recommendedSize": "1536x960",
+    "lighting": "温暖斜阳自街角房屋间隙洒下，玻璃表面映出树木与云朵倒影",
+    "location": "放学后夕阳斜照的社区公告栏前",
     "characterId": "saten_ruiko",
     "outfitId": "sakugawa_sailor",
-    "action": "指着公告栏里的旧照片回头招呼你",
+    "action": "侧身轻倚着玻璃公告栏木框，一手扶住书包带，另一手指尖轻点玻璃上的泛黄剪报，专注细看字迹",
     "timeOfDay": "放学后",
-    "mood": "发现线索的兴奋",
+    "mood": "好奇、鲜活、充满校园日常探索乐趣的黄昏",
     "category": "日常相处",
     "sceneTags": [
       "standing",
@@ -52,6 +70,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden cork bulletin board layered with pinned flyers",
+        "bbox": [
+          0.16,
+          0.06,
+          0.6,
+          0.34
+        ]
+      },
+      {
+        "caption": "potted ivy planter resting on concrete curb",
+        "bbox": [
+          0.64,
+          0.66,
+          0.86,
+          0.84
+        ]
+      },
+      {
+        "caption": "sloping residential sidewalk lined with utility poles",
+        "bbox": [
+          0.22,
+          0.72,
+          0.6,
+          0.96
+        ]
+      }
     ]
   }
 }

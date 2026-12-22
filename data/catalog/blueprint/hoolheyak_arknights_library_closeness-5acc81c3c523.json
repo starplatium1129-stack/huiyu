@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "hoolheyak_arknights_library_closeness",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2905,
   "createdAt": "2026-11-04T04:19:24.444282600+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "hoolheyak_arknights_library_closeness",
     "characterId": "hoolheyak_arknights",
     "outfitId": "library_inklace",
-    "title": "霍尔海雅 · 借来的那页",
+    "title": "霍尔海雅 · 私人书室借阅的一页",
     "category": "亲密时刻",
-    "description": "她将书举到你们之间，等你读完也没有移开，只从书页上方看着你，慢悠悠追问答案。",
+    "description": "夜色静谧的私人书室里，台灯在胡桃木长桌洒下暖黄光晕，她坐在桌前轻翻烫金古籍，低头细读泛黄书页露出浅笑。",
     "location": "私人书室",
-    "action": "举书靠近，从书页上方注视镜头",
+    "action": "坐在胡桃木长桌前轻翻烫金古籍，低头细读泛黄书页浅笑",
     "timeOfDay": "夜晚",
-    "lighting": "台灯下的暖光",
-    "camera": "近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "翠绿玻璃台灯洒下集中暖金桌面光，四周高耸书架隐入柔和深棕暗部",
+    "camera": "slightly elevated three-quarter view, candid wide shot, shallow depth of field",
+    "mood": "知性、静雅、灯下共读的私密氛围",
     "sceneTags": [
       "holding open book",
       "looking over book",
@@ -27,30 +27,79 @@
       "lamplight",
       "close-up"
     ],
-    "promptProse": "Sitting intimately close across a polished walnut reading table in a private archive, Ho'olheyak tilts a heavy gilt-edged codex just low enough to meet the viewer's eyes with an enigmatic, teasing smile. Warm amber light from a fringed reading lamp illuminates the fine print of ancient script, soft dust motes, and the playful challenge in her glowing aqua eyes.",
-    "animaCaption": "Leaning close across the walnut archive table, she tilts a heavy gilt-edged codex just below her eyes and meets the viewer's gaze with a teasing smile. Warm amber lamplight pools over ancient script and dust motes.",
+    "promptProse": "She sits at a polished walnut desk in a quiet private library, resting one hand on an open gilt-edged volume while smiling softly downward at the yellowed pages. A brass banker lamp with a green glass shade casts warm light beside a ceramic teacup and cloth-bound research notes. An uncapped fountain pen, a ribbon bookmark, and small reading notes sit slightly askew on the wood grain. On the left, floor-to-ceiling mahogany bookshelves hold packed volumes and maps; on the right, heavy dark drapes hang beside a rain-streaked window; in the background, a rolling wooden ladder rests against upper shelves in warm shadow. Rich golden desk light contrasts cool-slate night outside as dust drifts through the lamp beam, shot from a slightly elevated three-quarter wide angle with shallow depth of field.",
+    "animaCaption": "She sits at a walnut desk inside a quiet private study, turning a yellowed page of an open gilt-edged book while looking downward with a faint smile. A green-shaded brass banker lamp, a ceramic teacup, and cloth-bound notebooks sit near her elbow. A fountain pen, a ribbon bookmark, and loose note slips scatter across the wood surface. Tall mahogany bookshelves line the left, dark drapes frame a night window right, and a rolling wooden ladder rests against upper shelves behind. Warm golden lamp light meets cool night shadow as dust drifts softly, captured in an elevated three-quarter wide shot.",
     "promptTokens": [
-      "sitting",
-      "leaning forward",
-      "private archive",
-      "walnut table",
-      "holding open book",
-      "peeking over book",
-      "looking at viewer",
-      "teasing smile",
-      "reading lamp",
-      "night",
-      "warm lamplight",
+      "sitting at walnut desk",
+      "looking down at book",
+      "turning yellowed page",
+      "gilt-edged antique volume",
+      "private library study",
+      "green banker lamp",
+      "ceramic teacup",
+      "cloth-bound notebooks",
+      "fountain pen",
+      "ribbon bookmark",
+      "loose note slips",
+      "polished wood grain",
+      "floor-to-ceiling bookshelves",
+      "rolling wooden ladder",
+      "heavy dark drapes",
+      "night window",
+      "warm golden desk light",
+      "deep brown shadows",
+      "cool slate exterior",
+      "floating dust motes",
+      "cozy academic clutter",
+      "slightly elevated angle",
       "three-quarter view",
-      "eye level"
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "quiet nocturnal study"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.86,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "a brass banker lamp with a green glass shade",
+        "bbox": [
+          0.34,
+          0.12,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "an open gilt-edged antique book on the walnut desk",
+        "bbox": [
+          0.64,
+          0.35,
+          0.84,
+          0.6
+        ]
+      },
+      {
+        "caption": "tall mahogany bookshelves with a rolling wooden ladder",
+        "bbox": [
+          0.06,
+          0.66,
+          0.64,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "maomao_sfw_b9_05",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1709,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:42:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "maomao_sfw_b9_05",
     "title": "猫猫 · 海滨药草茶的苦味研究",
     "category": "海滨度假",
     "characterId": "maomao",
     "outfitId": "sfw_beach",
-    "description": "猫猫穿着深绿色泳装外搭短披肩，坐在海边摊位前研究一杯冷泡药草茶；她尝过后皱眉，又加了一片柑橘，把调好的杯子推向镜头，蓝瞳里全是“这次可以了”的认真。",
-    "location": "harbor herb market by the sea",
-    "action": "海港摊位试喝冷泡药草茶，调好苦味后把成品推向镜头",
+    "description": "晴朗的海港集市微风拂面，木质茶摊棚下飘着柑橘与草本的清苦香气。她坐在木长凳前，轻晃插着柑橘片的冷泡药草茶，低头细细观察茶汤色泽。",
+    "location": "harbor herb market tea stall by the sea",
+    "action": "坐在海港木质茶摊前，轻晃玻璃杯中插着柑橘片的冷泡药草茶，低头细看茶汤色泽。",
     "timeOfDay": "日间",
-    "lighting": "clear afternoon light on glass and green leaves",
-    "camera": "eye-level medium shot across sunlit seaside herb stall with harbor water behind",
-    "mood": "把假日也做成一场药理研究",
+    "lighting": "bright breezy seaside daylight filtered through woven reed awning slats, shimmering azure water reflections bouncing up from the harbor",
+    "camera": "slightly angled candid wide shot looking diagonally past the wooden tea counter toward the bay，宽画幅",
+    "mood": "brisk, inquisitive, sunlit coastal market",
     "sceneTags": [
       "swimsuit",
       "deep_green_swimsuit",
@@ -30,28 +30,39 @@
       "small_satisfaction",
       "afternoon_light"
     ],
-    "promptProse": "Framed in a clear eye-level medium shot across a wooden herb stall overlooking the harbor, Maomao sits sliding a glass of cold-brewed herbal tea garnished with a fresh citrus slice across the counter toward the viewer, her expression earnest and quietly satisfied. Crisp afternoon sunlight sparkles on the glass, dried leaves, and bright sea beyond.",
+    "promptProse": "She sits on a weathered bench at an open-air wooden tea stall, swirling a glass cup of cold-brewed amber herbal tea garnished with a citrus wheel while looking down thoughtfully at the infusion. Lining the timber counter are a stoneware teapot, three ceramic sample bowls holding dried bark and berries, and a bamboo whisk on a woven mat. Practical market clutter softens the edge, including a stray dried orange peel, damp cup rings, and a crumpled wax-paper packet tied with red string. To the left woven reed awnings shade burlap spice sacks and wooden crates, to the right sparkling harbor waves lap timber piers with fishing boats, and hazy islands sit across the bay background. Crisp water reflections ripple across awning slats swaying gently in the breeze from a slightly angled candid wide shot.",
     "promptTokens": [
-      "harbor market",
-      "wooden stall",
-      "seaside background",
-      "sitting",
-      "offering drink",
-      "glass of herbal tea",
-      "citrus slice",
-      "dried herbs",
-      "looking at viewer",
-      "satisfied expression",
-      "daytime",
-      "clear afternoon sunlight",
-      "glass reflections",
-      "sea breeze",
-      "medium shot",
-      "eye level",
-      "depth of field"
+      "sitting at tea stall",
+      "swirling teacup",
+      "looking down",
+      "off-camera gaze",
+      "cold-brewed herbal tea",
+      "citrus wheel",
+      "glass cup",
+      "rough timber counter",
+      "stoneware teapot",
+      "dried herb bowls",
+      "bamboo whisk",
+      "woven mat",
+      "dried orange peel",
+      "wax-paper packet",
+      "burlap spice sacks",
+      "reed awning",
+      "wooden crates",
+      "harbor water",
+      "timber pier",
+      "moored fishing boats",
+      "distant islands",
+      "water caustics",
+      "seaside daylight",
+      "warm awning shade",
+      "sea breeze motion",
+      "slightly angled view",
+      "candid wide shot",
+      "shallow depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -61,6 +72,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "In an eye-level medium shot across a seaside herb stall, she sits sliding a citrus-garnished glass of herbal tea toward the viewer with a satisfied gaze in clear afternoon sunlight."
+    "animaCaption": "She sits on a wooden bench at an open-air harbor tea stall, swirling a glass cup of cold-brewed herbal tea with citrus while looking down at the amber liquid. A stoneware teapot, ceramic bowls of dried herbs, and a bamboo whisk line the rough counter. A stray citrus peel, damp cup rings, and a tied paper packet add authentic market texture. Woven awnings and burlap sacks stand on the left, sparkling harbor waves and fishing boats fill the right, and distant islands fade behind. Bright coastal light bounces off rippling sea water in a slightly angled candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "timber tea counter with stoneware teapot and dried herb bowls",
+        "bbox": [
+          0.56,
+          0.36,
+          0.94,
+          0.86
+        ]
+      },
+      {
+        "caption": "burlap spice sacks stacked beneath shaded woven reed awning",
+        "bbox": [
+          0.14,
+          0.02,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "sparkling blue harbor water with moored wooden fishing boats",
+        "bbox": [
+          0.12,
+          0.68,
+          0.68,
+          0.98
+        ]
+      }
+    ]
   }
 }

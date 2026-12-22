@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_studio",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 319,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "hatsune_miku_studio",
-    "title": "初音未来 · 录音棚",
+    "title": "初音未来 · 录音棚试音间隙",
     "category": "音乐日常",
     "characterId": "hatsune_miku",
-    "description": "专业录音棚内柔和的暖光下，头戴大号监听耳机的初音未来站在防喷麦克风前，睫毛微颤全情投入地哼唱着由你谱写的新旋律。录制完毕后她摘下耳机兴奋地向你招手——「Master！刚才那一段副歌的情感表达怎么样？这次的新歌，我真的超级超级喜欢！」",
-    "location": "录音室",
-    "action": "录音刚结束，一手拿下监听耳机，另一手向控制室挥手，防喷麦克风留在架上",
+    "description": "白天温暖的隔音录音棚内，她斜倚可调高脚凳轻摘一侧监听耳机，低头翻看谱架上的乐谱批注。",
+    "location": "铺设声学海绵与木饰面的现代录音棚",
+    "action": "坐靠录音高脚凳，一手轻摘监听耳机，垂眸查看防喷麦旁的乐谱",
     "timeOfDay": "白天",
-    "lighting": "暖色录音室灯光",
-    "camera": "medium shot",
-    "mood": "专注可爱",
+    "lighting": "暖色棚顶轨道灯打在木质地板与谱架上，与隔音玻璃后幽蓝控台光形成对比",
+    "camera": "微俯三分之二侧角广角抓拍，前景麦克风架形成层次",
+    "mood": "专注、轻松、刚完成录制的满足感",
     "sceneTags": [
       "recording_booth",
       "take_finished",
@@ -29,31 +29,84 @@
       "warm_studio_light",
       "medium_shot"
     ],
-    "promptProse": "After the take, Miku lifts her headphones with one hand and waves toward the control-room window with the other, the microphone still on its stand in the warm recording-studio light.",
+    "promptProse": "Perching casually on a padded swivel stool inside a cozy soundproof recording booth, she lifts one ear cup of her studio headphones with her right hand while looking down at a pencil-marked lyric sheet clipped to a sheet holder. A large condenser microphone behind a round pop filter sits on a tripod in the foreground beside a wooden acoustic panel. Coiled braided audio cables, a half-drunk plastic water bottle, and two sharpened wooden pencils clutter the dark studio carpet near her feet. Textured gray acoustic foam tiles line the wall to the left, while a thick double-pane observation window reveals the glowing blue mixing console and blurred dials on the right. Warm overhead track lighting illuminates the booth against cool blue control-room spill as the hanging headphone cord sways slightly, shot from a slightly elevated candid wide angle.",
     "promptTokens": [
-      "standing",
-      "recording studio",
-      "vocal booth",
-      "holding headphones",
-      "waving",
-      "looking at viewer",
-      "excited smile",
+      "1girl",
+      "solo",
+      "perching",
+      "swivel stool",
+      "looking down",
+      "side view",
+      "studio headphones",
+      "lifting headphones",
       "condenser microphone",
       "pop filter",
-      "control room window",
-      "acoustic panels",
-      "warm studio lighting",
+      "sheet holder",
+      "lyric sheet",
+      "pencil marks",
+      "audio cables",
+      "water bottle",
+      "wooden pencils",
+      "acoustic foam",
+      "wooden slats",
+      "observation window",
+      "mixing console",
+      "recording booth",
+      "daytime",
+      "music studio",
+      "warm track lights",
+      "cool blue spill",
+      "swaying cord",
+      "slightly elevated angle",
       "three-quarter view",
-      "medium shot"
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "v2_classic",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Standing beside the pop-filtered condenser microphone after finishing a take, she lifts her studio headphones with one hand and waves eagerly toward the control-room glass. Warm booth lighting bathes her bright smile."
+    "animaCaption": "She perches on a padded studio stool inside a recording booth, lifting one headphone cup while looking down at a marked lyric sheet. A condenser microphone with a round pop filter sits in front of her beside wooden acoustic slats. Coiled cables, a water bottle, and wooden pencils lie on the dark carpet near her feet. Gray acoustic foam covers the wall to the left, while an observation window shows a glowing blue mixer on the right. Warm booth lamps balance cool control-room light as the cable sways in a slightly elevated wide candid shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "condenser microphone with round pop filter on tripod",
+        "bbox": [
+          0.34,
+          0.14,
+          0.72,
+          0.3
+        ]
+      },
+      {
+        "caption": "sheet holder displaying a pencil-marked lyric sheet",
+        "bbox": [
+          0.54,
+          0.56,
+          0.88,
+          0.74
+        ]
+      },
+      {
+        "caption": "double-pane studio window showing glowing mixing console",
+        "bbox": [
+          0.12,
+          0.68,
+          0.54,
+          0.98
+        ]
+      }
+    ]
   }
 }

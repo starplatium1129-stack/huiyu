@@ -1,47 +1,61 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_sfw_b9_03",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 792,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:28:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
-    "action": "家政教室，她系着素雅围裙把刚出炉的饼干装进口袋，准备慰问学生会的后辈",
+    "action": "侧身轻倚在浅木色烘焙台边，双手细致地将晾凉的手工曲奇装入小纸袋并轻折袋口，目光柔和低垂",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "warm three-quarter medium shot beside home-economics baking counter and cookie cooling rack",
+    "camera": "略微抬高的四分之三侧面广角，前景面粉筛与背景黑板层次分明，宽画幅",
     "category": "日常生活",
     "characterId": "maria_mikhailovna_kujou",
     "coverageTags": [
       "daily"
     ],
-    "description": "家政教室，她系着素雅围裙把刚出炉的饼干装进口袋，准备慰问学生会的后辈；系丝带时哼着歌，嘴角是发自内心的愉悦——以及一点点等着看妹妹反应的期待。",
+    "description": "明亮温暖的家政教室里黄油甜香弥漫，她轻倚在烘焙台边，小心翼翼地将刚出炉的金黄曲奇装进透明小袋，垂眸露出温和笑意。",
     "id": "maria_mikhailovna_kujou_sfw_b9_03",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "kitchen_light",
-    "location": "家政教室烘焙台",
-    "mood": "自然日常",
+    "lighting": "午后清朗窗光均匀洒满台面与烤箱金属门，金黄曲奇泛着温暖烘焙色泽",
+    "location": "阳光充沛的家政教室烘焙台前",
+    "mood": "温暖、贤惠、充满治愈人心的校园日常",
     "negativeTokens": [],
     "outfitId": "sfw_home",
-    "promptProse": "Framed in a warm three-quarter medium shot beside the baking counter of a sunlit home-economics classroom, Maria stands in a simple apron tying a neat ribbon around a paper bag packed with freshly baked cookies, a gentle, joyful smile on her face beside the cooling rack. Soft warm indoor daylight illuminates the golden biscuits and counter.",
+    "promptProse": "She leans gently against the pale laminated baking counter of the home economics room, placing freshly baked golden butter cookies into crisp parchment pouches while looking down with warm concentration. A wire cooling rack holds rows of star-shaped biscuits beside an open ceramic flour jar and a silicone spatula. Light dustings of white flour, a crumpled waxed paper sheet, and scattered sugar sprinkles mark the smooth work surface. On the left, tall classroom windows wash over tidy wooden stools and hanging utensils; on the right, stainless steel ovens and a dusty chalkboard frame neat rows of spice shelves in the background. Soft golden daylight brightens rising pastry warmth as delicate flour motes hang briefly in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "home economics classroom",
-      "baking counter",
-      "cooling rack",
-      "fresh cookies",
-      "standing",
-      "tying gift bag ribbon",
-      "both hands",
+      "leaning against counter",
+      "packing cookies",
       "looking down",
-      "warm joyful smile",
-      "daytime",
-      "bright warm kitchen lighting",
-      "soft countertop shadows",
-      "medium shot",
+      "baking counter",
+      "golden butter cookies",
+      "parchment pouches",
+      "wire cooling rack",
+      "ceramic flour jar",
+      "silicone spatula",
+      "flour dusting",
+      "waxed paper",
+      "sugar sprinkles",
+      "classroom windows",
+      "wooden stools",
+      "hanging utensils",
+      "stainless steel oven",
+      "chalkboard",
+      "spice shelves",
+      "home economics room",
+      "bright daylight",
+      "warm reflections",
+      "soft shadows",
+      "floating flour motes",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "cozy mood",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "baking",
@@ -56,7 +70,42 @@
       "medium_shot"
     ],
     "timeOfDay": "日间",
-    "title": "玛夏 · 烤饼干的慰问",
-    "animaCaption": "In a warm three-quarter medium shot at a classroom baking counter, she stands tying a ribbon onto a cookie gift bag with both hands and a joyful smile beside a cooling rack in warm daylight."
+    "title": "玛夏 · 烘焙台的暖心饼干",
+    "animaCaption": "She leans against the baking counter, sliding golden cookies into parchment pouches while looking down calmly. A wire cooling rack, ceramic flour jar, and silicone spatula sit neatly across the midground. Flour dustings, waxed paper, and sugar sprinkles clutter the work surface. Tall windows and wooden stools brighten the left, while steel ovens and a chalkboard anchor the right wall. Soft daylight catches subtle warmth and floating flour motes in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "mossCharacterBox": [
+      0.14,
+      0.35,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "wire cooling rack filled with golden cookies",
+        "bbox": [
+          0.58,
+          0.12,
+          0.8,
+          0.34
+        ]
+      },
+      {
+        "caption": "ceramic flour jar and silicone spatula",
+        "bbox": [
+          0.56,
+          0.68,
+          0.82,
+          0.88
+        ]
+      },
+      {
+        "caption": "stainless steel classroom oven in background",
+        "bbox": [
+          0.22,
+          0.72,
+          0.64,
+          0.94
+        ]
+      }
+    ]
   }
 }

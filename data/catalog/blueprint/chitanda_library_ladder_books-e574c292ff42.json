@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "chitanda_library_ladder_books",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1483,
   "createdAt": null,
-  "updatedAt": "2026-11-21T19:19:41.751431800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "chitanda_library_ladder_books",
     "title": "千反田爱瑠 · 书架上层的意外发现",
     "category": "校园日常",
     "characterId": "chitanda_eru",
     "outfitId": "sfw_library_cardigan",
-    "description": "周末的图书馆里，爱瑠踩上木梯的第一级，翻开刚抽出的旧书。一片干叶从书页间滑下来，她赶紧用指尖接住，紫眼一下睁大了。",
-    "location": "图书馆高书架",
-    "action": "踩着木梯第一级，从旧书页间接住滑出的干叶",
+    "description": "午后寂静的图书馆散发着旧纸墨香，她坐在移动木梯中级阶梯上微仰头接住书页间滑落的干叶，目光充满惊喜好奇。",
+    "location": "阳光斜照的高耸木质图书馆书架",
+    "action": "稳坐于移动木梯台阶上，双手微抬接住滑落的干枯书签叶，低头端详旧书",
     "timeOfDay": "afternoon",
-    "lighting": "soft library aisle light",
-    "camera": "three quarter view, full body",
-    "mood": "探求真相、灵动明媚",
+    "lighting": "高窗午后斜阳穿过书架间缝隙，照亮浮动的纸尘与泛黄旧书脊",
+    "camera": "略低的仰角四分之三构图，突出高耸书墙与光束纵深",
+    "mood": "好奇、温柔、静谧书香",
     "sceneTags": [
       "library",
       "bookshelf",
@@ -30,25 +30,39 @@
       "aisle_lighting",
       "medium_shot"
     ],
-    "promptProse": "At the end of a quiet library aisle, Chitanda rests one foot on the first step of a low wooden ladder and keeps the other planted on the boards. She cradles the old clothbound book she has just opened and catches the dried leaf slipping between its pages, holding it by the stem. She studies its faded ochre veins with wide violet eyes. A high window throws soft afternoon light along the cable stitches in her moss-green cardigan and the brass label holders on the shelves. A full-length angle shows the open book, her hand with the leaf and her footing.",
+    "promptProse": "She sits carefully on the sturdy second step of a rolling library ladder leaning against towering oak shelves, cradling an open hardcover volume while looking down gently at a crisp dried leaf fluttering from between its pages. Brass ladder rails, gilt-spined encyclopedias, and tilted bookends frame the foreground and midground. Everyday reading details include a small wooden step stool, a penciled index card, and a pale cloth silk bookmark peeking out of stacked journals. Endless rows of leather-bound volumes climb tightly up the left side, a sunlit oak reading table rests down the right aisle, and tall arched glass windows glow dimly in the quiet background. Slanted golden afternoon rays illuminate swirling dust motes across deep warm shadows as the dried leaf drifts softly, shot as a slightly low three-quarter candid wide view.",
     "promptTokens": [
-      "library",
-      "bookshelf",
-      "stepladder",
-      "standing",
-      "holding book",
-      "open book",
-      "leaf",
+      "sitting on ladder",
+      "reading book",
       "looking down",
-      "wide-eyed",
-      "window",
-      "window light",
-      "wooden floor",
-      "three quarter view",
-      "full body"
+      "library",
+      "tall bookshelves",
+      "rolling wooden ladder",
+      "brass rail",
+      "dried leaf",
+      "open hardcover",
+      "leather books",
+      "index card",
+      "stacked journals",
+      "bookends",
+      "reading table",
+      "arched window",
+      "afternoon sunlight",
+      "golden sunbeam",
+      "floating dust",
+      "warm shadows",
+      "old paper scent",
+      "quiet aisle",
+      "curious mood",
+      "oak wood",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -56,6 +70,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One loafer rests on the first rung of the low wooden library ladder while the other stays on the floor. Holding the old book open in her left hand, she catches the dry leaf by its stem with her right."
+    "animaCaption": "She sits carefully on a rolling wooden library ladder, looking down gently at a crisp dried leaf slipping from an open hardcover book. Gleaming brass rails, gilt-spined encyclopedias, and tilted bookends line the midground. Everyday details include a penciled index card, stacked journals, and a pale woven cloth bookmark. Towering oak bookshelves climb tightly up the left, a sunlit reading table sits right, and tall arched windows glow dimly behind. Golden afternoon sunbeams light swirling dust motes above deep warm shadows, in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "towering oak bookshelf filled with weathered leather-bound volumes",
+        "bbox": [
+          0.06,
+          0.04,
+          0.9,
+          0.26
+        ]
+      },
+      {
+        "caption": "long sunlit oak reading table with stacked journals on right aisle",
+        "bbox": [
+          0.62,
+          0.66,
+          0.92,
+          0.96
+        ]
+      },
+      {
+        "caption": "fluttering dried maple leaf hovering above open book pages",
+        "bbox": [
+          0.36,
+          0.44,
+          0.54,
+          0.6
+        ]
+      }
+    ]
   }
 }

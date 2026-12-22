@@ -1,49 +1,98 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_camisole_balcony_night_breeze",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2683,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kouzuki_kallen_camisole_balcony_night_breeze",
     "characterId": "kouzuki_kallen",
     "outfitId": "silk_camisole_nightwear",
-    "title": "红月卡莲 · 私密寝室的真丝吊带独语",
+    "title": "红月卡莲 · 星空阳台门前的微风独语",
     "category": "私密温存",
-    "description": "阿什弗德学园宿舍静谧的夜间，阳台门微开，晚风带来夜樱的幽香。卡莲换下战衣，仅穿着一袭深红色真丝细吊带睡裙坐在床头。火红的刺猬头短发在夜色中柔和垂顺，光洁修长的双腿并拢。平日里冲锋陷阵的黑色骑士团王牌，此刻眼波流转满是女儿家的羞怯与深情，静静注视着眼前的信赖之人。",
-    "recommendedSize": "832x1216",
-    "location": "peaceful student dorm room opening to starry balcony",
-    "action": "平日里冲锋陷阵的黑色骑士团王牌，此刻眼波流转满是女儿家的羞怯与深情",
+    "description": "宁静的学生宿舍通向繁星微亮的阳台，夜风轻拂窗纱，她倚坐在阳台玻璃门旁的低椅上，双手轻扶杯身，目光望向远方夜空。",
+    "recommendedSize": "1536x960",
+    "location": "通向星空阳台的宁静学生宿舍房间内",
+    "action": "侧倚在玻璃门旁的软垫低椅上，双手轻捧温热玻璃杯，望向阳台外繁星闪烁的夜空",
     "timeOfDay": "night",
-    "lighting": "soft silver moonlight blending with warm bedside glow",
-    "camera": "medium_shot",
-    "mood": "动情与神圣",
-    "promptProse": "Sitting on her bed in a sleek crimson silk camisole slip dress, Kouzuki Kallen rests under the moonlight. Her spiky red hair softens in the breeze as she looks forward with flushed cheeks and deep, tender trust.",
+    "lighting": "室内温暖小台灯与阳台外清凉星光夜色在玻璃边缘形成细腻冷暖对比",
+    "camera": "微俯斜侧广角构图，前景自然虚化书桌与窗纱边角",
+    "mood": "宁静、柔和、微凉而带有夜风松弛感",
+    "promptProse": "She sits slightly reclined in a cushioned armchair beside an open glass balcony door, cradling a warm ceramic cup gently in both hands while gazing away toward the starry night horizon. Nearby sit a compact round stool holding a folded dark linen cloth near her feet and a paperback novel laid open face down. Clutter includes a coiled desk-lamp cord, a small potted herb resting on the window ledge, and a pair of earbuds beside a keychain. To the left stands a tidy wooden desk bathed in dim warm light, to the right the open sliding door reveals a metal balcony railing silhouetted against deep indigo sky, and a folded bed fades behind her. Warm indoor tungsten light contrasts cleanly with cool nocturnal skylight as sheer white curtains billow gently inward, in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short hair",
-      "camisole",
-      "slip dress",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "sitting on bed",
-      "bedroom",
-      "moonlight",
+      "sitting reclined",
+      "holding warm cup",
+      "looking out window",
+      "averted gaze",
+      "cushioned armchair",
+      "open balcony door",
+      "starry night sky",
+      "wooden stool",
+      "folded linen cloth",
+      "paperback novel",
+      "potted herb",
+      "earbuds",
+      "keychain",
+      "wooden desk",
+      "metal railing",
+      "sheer white curtains",
+      "dorm room",
+      "tidy bed",
+      "lamp cord",
+      "night breeze",
+      "warm tungsten light",
+      "cool indigo skylight",
+      "curtain billowing",
       "night",
-      "blush",
-      "gentle smile",
-      "looking at viewer",
-      "medium shot"
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "peaceful mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kallen sitting on her bed in a crimson silk camisole, looking forward with a tender blush.",
+    "animaCaption": "She sits reclined in a cushioned chair beside an open balcony door, holding a warm ceramic cup and gazing out at the starry night. A compact stool holds a folded dark linen cloth and an open paperback novel nearby. Clutter includes a lamp cord, a small potted herb, and earbuds beside a keychain. A wooden desk glows softly on the left, the metal balcony railing silhouettes the right, and a neat bed recedes behind her. Warm tungsten light meets cool night air as sheer curtains sway, framed in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "an open sliding balcony door with a dark metal railing and starry night sky",
+        "bbox": [
+          0.06,
+          0.72,
+          0.82,
+          0.98
+        ]
+      },
+      {
+        "caption": "a wooden student desk holding a dim warm lamp and keychain",
+        "bbox": [
+          0.3,
+          0.03,
+          0.86,
+          0.24
+        ]
+      },
+      {
+        "caption": "a small round stool supporting a folded dark linen cloth and open book",
+        "bbox": [
+          0.68,
+          0.6,
+          0.94,
+          0.86
+        ]
+      }
+    ]
   }
 }

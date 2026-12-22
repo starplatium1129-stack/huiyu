@@ -1,44 +1,56 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_daily_council_staples",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1983,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-08T12:55:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "togakushi_touko_daily_council_staples",
     "title": "户隐憧子 · 最后一叠申请表",
-    "description": "憧子把申请表的边角在桌面磕齐，按住订书机。你问还有多少，她抬眼笑了笑：“这叠弄完，今天就到这里吧。”",
+    "description": "傍晚金红霞光洒入安静的学生会室，木质长桌上铺满整理妥当的文件。她坐在长桌前低头专注工作，双手仔细按齐最后一叠申请表，准备装订收尾。",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "student council room",
-      "wooden desk",
-      "stacked application forms",
-      "sitting",
+      "sitting at council table",
       "aligning paper stack",
-      "hand on stapler",
-      "looking up",
-      "looking at viewer",
-      "warm gentle smile",
-      "late afternoon",
-      "low sunset window light",
-      "golden office glow",
-      "medium shot",
+      "looking down",
+      "off-camera gaze",
+      "student council office",
+      "heavy desk stapler",
+      "application forms",
+      "wire inbox tray",
+      "ceramic tea mug",
+      "red rubber stamp",
+      "scattered silver staples",
+      "sticky notes",
+      "ring binders",
+      "capped highlighter",
+      "metal filing cabinets",
+      "magnetic whiteboard",
+      "wide sliding windows",
+      "orange sunset clouds",
+      "long amber beams",
+      "cool interior shadows",
+      "warm cool contrast",
+      "laminated wood table",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "diligent calm mood",
+      "school paperwork"
     ],
-    "promptProse": "Framed horizontally in a warm three-quarter medium shot at the student council desk in late afternoon, Touko sits tapping a final stack of application forms neatly square with one hand while her other rests on the stapler, looking up at the viewer with a gentle, relieved smile. Low golden sunset light slants through the office window across the paperwork.",
-    "animaCaption": "In a warm horizontal three-quarter medium shot at the student council desk, she sits aligning a stack of forms with one hand on the stapler and looking up with a gentle smile in sunset window light.",
-    "camera": "warm horizontal three-quarter medium shot across sunset-lit student council desk",
-    "recommendedSize": "1216x832",
-    "lighting": "late afternoon window light",
-    "location": "学生会室",
+    "promptProse": "She sits focused at a long laminated student council table, looking down intently while squaring the edges of a final neat stack of application forms between both hands beside a heavy desk stapler. A wire inbox tray overflowing with approved folders, a ceramic mug of lukewarm green tea, and a red rubber approval stamp sit within easy reach. Realistic office clutter includes spilled silver staples, pastel sticky notes sticking out of binders, a capped highlighter, and a crooked wall calendar pinned nearby. Tall metal filing cabinets and a whiteboard covered in schedule magnets line the left background, while wide sliding windows on the right glow deeply with golden-orange sunset clouds. Warm evening rays contrast with cool shadow corridors as loose paper corners stir gently in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She sits at a long student council table, looking down while squaring a final stack of application forms between both hands beside a stapler. A wire inbox tray, ceramic tea mug, and red rubber stamp sit neatly beside her. Scattered staples, protruding sticky notes, a highlighter, and cluttered binders add everyday school authenticity. Metal cabinets and a magnetic whiteboard stand on the left, while wide windows reveal glowing sunset clouds on the right. Warm amber evening beams contrast with cool shadowed corners in a slightly elevated wide shot.",
+    "camera": "slightly elevated three-quarter wide shot, candid composition, shallow depth of field，宽画幅",
+    "recommendedSize": "1536x960",
+    "lighting": "long amber sunset beams casting warm stripes across cluttered desks and cool interior corners",
+    "location": "warm sunlit student council office in the late afternoon",
     "characterId": "togakushi_touko",
     "outfitId": "school_sweater",
-    "action": "按齐申请表，准备订好最后一叠",
+    "action": "坐在学生会室长桌前，低头双手按齐最后一叠申请表准备装订",
     "timeOfDay": "傍晚",
-    "mood": "温和从容",
+    "mood": "diligent, calm, accomplished",
     "category": "日常相处",
     "sceneTags": [
       "sitting",
@@ -57,6 +69,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.15,
+      0.24,
+      0.89,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "council desk with aligned paper stack, stapler, and inbox tray",
+        "bbox": [
+          0.56,
+          0.52,
+          0.96,
+          0.9
+        ]
+      },
+      {
+        "caption": "metal filing cabinets and magnetic whiteboard on left",
+        "bbox": [
+          0.04,
+          0,
+          0.72,
+          0.22
+        ]
+      },
+      {
+        "caption": "wide sliding windows filled with golden sunset clouds",
+        "bbox": [
+          0.06,
+          0.62,
+          0.54,
+          0.99
+        ]
+      }
     ]
   }
 }

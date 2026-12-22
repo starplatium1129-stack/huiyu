@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ptilopsis_arknights_rain_beret",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3054,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ptilopsis_arknights_rain_beret",
     "characterId": "ptilopsis_arknights",
     "outfitId": "serenity",
     "title": "白面鸮 · 雨停后的街道",
     "category": "亲密时刻",
-    "description": "雨刚停，她扶住帽子回过身，向你伸出手，说湿滑路面上保持同行距离更安全。",
-    "location": "街边",
-    "action": "扶帽回眸，伸手示意同行",
+    "description": "雨后清透的城市街角，湿润柏油路倒映着暖色橱窗霓虹，她屈膝坐在公交候车亭长椅旁，一手轻搭身侧透明长伞，侧首望向放晴的街景。",
+    "location": "雨后初晴的街边石砖道与候车亭，路面水洼倒映柔和天光",
+    "action": "安静坐在街边金属长椅边缘，一手轻扶斜靠的透明雨伞，侧眸望向湿润街角",
     "timeOfDay": "雨后",
-    "lighting": "湿润街道反光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "雨后斜阳穿过云层缝隙，与渐亮的暖色街灯共同照亮湿润水洼",
+    "camera": "贴近湿润地面的略低斜拍广角，带出清晰水面反光与街景纵深",
+    "mood": "澄澈、宁静、微带雨后清新凉意",
     "sceneTags": [
       "holding beret",
       "looking back",
@@ -26,31 +26,80 @@
       "streetlight reflections",
       "medium close-up"
     ],
-    "promptProse": "On a freshly washed city pavement glistening after a rainstorm, Ptilopsis adjusts her beret with one hand while extending her other hand toward the viewer. Wet streetlamps cast long golden reflections across the asphalt beside her neatly folded umbrella.",
-    "animaCaption": "Steadying her wool beret against the damp after-rain breeze, she turns back along the glistening sidewalk and extends one hand to walk together. Wet cobblestones mirror warm evening streetlamps behind her folded umbrella.",
+    "promptProse": "She sits neatly on the slatted edge of a damp steel transit bench beneath the rain canopy, looking sideways down the clearing street while resting one hand on the curved handle of a clear umbrella. A closed paper notebook, a small canvas tote bag, and a tin lozenge case rest beside her on the bench slats. Everyday street details dot the ground, including scattered fallen leaves floating in mirror-like puddles, a damp brochure tucked by the bench leg, and tiny beads of rainwater dripping from the glass shelter edge. To the left sits a glowing transit timetable kiosk lined with wet decals, while the right sweeps along glistening asphalt toward distant brick storefronts bathed in pastel sunset break. Soft golden-blue after-rain light glimmers across wet ripples and falling drips, captured in a low-angle three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She sits on a damp steel transit bench under a glass canopy, looking sideways along the clearing street while holding a clear umbrella handle. A paper notebook, canvas tote, and small tin rest beside her on the slats. Fallen leaves float in puddles near a damp brochure and dripping shelter glass. A lit timetable kiosk sits on the left while wet brick storefronts recede on the right. Soft after-rain light shimmers across puddles in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "adjusting headwear",
-      "outstretched hand",
-      "looking back",
-      "closed umbrella",
-      "wet street",
-      "puddles",
-      "streetlamp",
-      "outdoors",
-      "evening",
-      "warm lighting",
-      "reflections",
-      "upper body",
-      "over-the-shoulder"
+      "sitting on bench",
+      "looking to the side",
+      "off-camera gaze",
+      "holding umbrella handle",
+      "clear plastic umbrella",
+      "transit shelter bench",
+      "rain canopy",
+      "paper notebook",
+      "canvas tote bag",
+      "small tin case",
+      "fallen leaves",
+      "mirror puddles",
+      "rainwater drips",
+      "timetable kiosk",
+      "wet asphalt street",
+      "brick storefronts",
+      "after-rain sky",
+      "golden blue twilight",
+      "neon puddle reflections",
+      "photo background",
+      "modern urban street",
+      "damp steel texture",
+      "fresh atmosphere",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "cinematic street lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear umbrella leaning beside canvas tote on bench",
+        "bbox": [
+          0.46,
+          0.54,
+          0.88,
+          0.78
+        ]
+      },
+      {
+        "caption": "lit transit timetable kiosk with wet decals",
+        "bbox": [
+          0.12,
+          0.04,
+          0.82,
+          0.25
+        ]
+      },
+      {
+        "caption": "glistening wet street reflecting brick storefronts",
+        "bbox": [
+          0.22,
+          0.68,
+          0.82,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,42 +1,57 @@
 {
   "kind": "blueprint",
   "id": "ao_sacred_tree_midnight_miko_robe_frenzy",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2344,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-11-22T02:45:10.022381400+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ao_sacred_tree_midnight_miko_robe_frenzy",
     "characterId": "sorakado_ao",
     "outfitId": "miko_shrine_garb",
-    "title": "空门苍 · 御神木下的深宵秘事",
+    "title": "空门苍 · 御神木下的深宵",
     "category": "私密温存",
-    "description": "满月洒在幽暗的后山御神木下。巫女服的白色襦袢散乱开来，苍双手攀着粗壮的树干，绯袴被完全褪至膝头，在夏夜清凉的山风中发出了甜腻的娇喘。",
-    "recommendedSize": "832x1216",
-    "location": "secluded clearing beneath gigantic ancient sacred cedar tied with shimenawa ropes",
-    "action": "巫女服的白色襦袢散乱开来，苍双手攀着粗壮的树干，绯袴被完全褪至膝头",
+    "description": "深夜幽静的林间空地上，她坐在古老御神木粗壮的树根旁，抬头静望注连绳上被夜风吹拂的白色纸垂。",
+    "recommendedSize": "1024x1536",
+    "location": "系着粗大注连绳的古老御神木林间空地",
+    "action": "靠坐在古老巨木盘结的树根旁，仰望夜风中轻摆的白色纸垂",
     "timeOfDay": "night",
-    "lighting": "luminous full moon casting dramatic silver beams and deep forest shadows",
-    "camera": "from behind, medium shot",
-    "mood": "柔媚与神圣",
-    "promptProse": "Beneath the massive sacred tree behind the mountain shrine at midnight, Ao presses both palms into the furrowed bark while looking back over her shoulder. Cool silver moonlight filters through the canopy onto her flushed cheek.",
+    "lighting": "透过树冠倾泻的清冷月光与远处石灯笼的微弱暖橙光线交相辉映",
+    "camera": "竖幅低角度广角构图，仰视凸显千年巨木的巍峨",
+    "mood": "神秘、庄严而静谧",
+    "promptProse": "She sits quietly against the moss-covered gnarled roots of an immense ancient cedar tree, looking up and to the side at crisp white paper zigzags swaying beneath a thick braided shimenawa rope. A small stone lantern rests beside the clearing path, casting a soft amber halo across damp fallen cedar needles and smooth river stones. Natural forest clutter includes curled tree bark fragments, clusters of pale woodland moss, and a wooden prayer plaque tied neatly with red cord near her feet. To the left, shadowed fern undergrowth frames a mossy stone boundary marker; to the right, slender bamboo stalks rise straight into misty moonlight filtering through towering cedar branches. Silver lunar rays pierce deep forest gloom alongside warm lantern flicker as night breeze stirs the paper streamers, framed in a low-angle vertical wide shot with cinematic depth of field.",
     "promptTokens": [
-      "shrine",
-      "tree",
-      "forest",
-      "standing",
-      "hands on tree",
-      "looking back",
-      "heavy blush",
-      "open mouth",
-      "sweat",
-      "night",
-      "moonlight",
-      "from behind",
-      "medium shot"
+      "sitting by roots",
+      "looking up",
+      "looking to the side",
+      "off-camera gaze",
+      "ancient sacred cedar",
+      "gnarled tree roots",
+      "shimenawa rope",
+      "white paper streamers",
+      "stone lantern",
+      "cedar needles",
+      "river stones",
+      "woodland moss",
+      "bark fragments",
+      "wooden prayer plaque",
+      "red cord",
+      "fern undergrowth",
+      "stone marker",
+      "bamboo stalks",
+      "forest clearing",
+      "midnight mist",
+      "silver moonlight",
+      "warm lantern flicker",
+      "night breeze",
+      "tall tree canopy",
+      "low-angle view",
+      "vertical framing",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Bracing both hands against the rough trunk of the sacred tree at midnight, she wears her white miko top splayed loose and scarlet hakama pulled down to her knees, baring her hips as she glances back breathless in the moonlight.",
+    "animaCaption": "She sits against the mossy roots of a gigantic ancient cedar, looking up and sideways at white paper streamers hanging from a braided shimenawa rope. A stone lantern casts warm light over damp cedar needles and smooth river stones. Bark fragments, pale moss, and a wooden prayer plaque clutter the ground near her feet. Fern undergrowth lines a stone marker on the left, while bamboo rises into mist on the right. Silver moonlight meets lantern warmth as breeze sways the streamers, captured in a low-angle vertical wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -53,6 +68,41 @@
       "bare ass",
       "disheveled clothes"
     ],
-    "nsfwProse": "Her white wide-sleeved miko kosode hangs disheveled off her shoulders and her scarlet hakama is pulled down around her knees, leaving her hips and rear bare to the night air."
+    "nsfwProse": "Her white wide-sleeved miko kosode hangs disheveled off her shoulders and her scarlet hakama is pulled down around her knees, leaving her hips and rear bare to the night air.",
+    "mossCharacterBox": [
+      0.54,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "braided shimenawa rope with swaying white paper streamers",
+        "bbox": [
+          0.22,
+          0.16,
+          0.44,
+          0.84
+        ]
+      },
+      {
+        "caption": "glowing stone lantern beside damp cedar needle path",
+        "bbox": [
+          0.64,
+          0.68,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "caption": "wooden prayer plaque tied near mossy roots",
+        "bbox": [
+          0.72,
+          0.08,
+          0.88,
+          0.26
+        ]
+      }
+    ]
   }
 }

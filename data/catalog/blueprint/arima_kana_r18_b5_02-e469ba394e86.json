@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_r18_b5_02",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 979,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "淋浴下湿身赤裸手探腿间，水流冲刷短发，咬唇仰头带泪自抚",
+    "action": "坐在湿润的石纹矮凳上，低头轻拂凝满水珠的镜面边缘",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "intimate vertical medium shot",
+    "camera": "略高角度四分之三宽幅取景，前景玻璃水珠自然虚化",
     "category": "水光湿身",
     "characterId": "arima_kana",
     "coverageTags": [
@@ -17,12 +17,12 @@
       "wet",
       "special_nsfw"
     ],
-    "description": "卸掉舞台浓妆的加奈赤裸着站在花洒下。湿透的红色短发贴在颈项，温水顺着眼角冲刷走白天积攒的委屈。她的单手在水雾中探向腿心，饱满的红唇咬得泛白——「十秒就能哭出来的天才童星……为什么唯独在你面前……眼泪怎么也止不住啊……」",
+    "description": "深夜安静的现代公寓浴室里，她坐在雾气缭绕的磨砂玻璃门旁矮凳上，低头看着温水沿指尖滴落水面。",
     "id": "arima_kana_r18_b5_02",
     "kreaStyleHint": "",
-    "lighting": "liquid_reflection_lighting",
-    "location": "加奈公寓浴室·深夜",
-    "mood": "湿身水光与私密自持",
+    "lighting": "柔和暖黄镜前灯穿透薄薄水汽，在浅色瓷砖上折射出宁静光晕",
+    "location": "深夜暖灯与水汽交融的公寓浴室",
+    "mood": "安静、舒缓且带夜色松弛感",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -32,26 +32,38 @@
       "wet pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She stands under the shower spray after removing her stage makeup, one hand between her thighs as tears mix with the water.",
+    "promptProse": "She sits quietly on a smooth waterproof stool inside the softly steamed apartment bathroom, looking down at warm water shimmering lightly inside a shallow ceramic basin beside her. A fogged glass partition catches subtle amber reflections from a sleek vanity bar light mounted above a minimalist mirror. Realistic evening clutter includes two neat skincare bottles on a marble tray, a folded linen cloth draped on a dry chrome rail, and faint droplets trailing down the glazed wall tiles. To the left, a frosted door closes softly against the dim apartment hallway; to the right, a deep porcelain tub and steady chrome faucet gleam beneath drifting curls of vapor. Warm vanity glow contrasts with cool shadowed ceramic surfaces as condensation slides slowly downward, framed in a slightly elevated three-quarter wide shot with soft depth of field.",
     "promptTokens": [
-      "shower",
-      "bathroom",
-      "nude",
-      "standing",
-      "wet hair",
-      "wet skin",
-      "water droplets",
-      "steam",
-      "masturbation",
-      "hand between legs",
-      "biting lip",
-      "crying",
-      "looking up",
-      "soft lighting",
-      "water reflection",
-      "medium shot"
+      "sitting on stool",
+      "looking down",
+      "off-camera gaze",
+      "modern bathroom",
+      "warm water",
+      "ceramic basin",
+      "foggy glass partition",
+      "vanity mirror",
+      "amber wall light",
+      "skincare bottles",
+      "marble tray",
+      "folded linen cloth",
+      "chrome rail",
+      "porcelain tub",
+      "chrome faucet",
+      "glazed wall tiles",
+      "condensation droplets",
+      "rising steam",
+      "frosted door",
+      "late night",
+      "warm and cool contrast",
+      "calm mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "atmospheric vapor"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R18",
     "sceneTags": [
       "wet",
@@ -67,7 +79,42 @@
       "completely_nude"
     ],
     "timeOfDay": "night",
-    "title": "有马加奈 · 淋浴间卸妆水雾中的湿身独奏",
-    "animaCaption": "Under the warm shower spray, she stands nude with soaked red hair clinging to her neck, biting her lip as one hand slides between her thighs. Tears mingle with water gleaming over her flushed skin."
+    "title": "有马加奈 · 深夜浴室的水雾",
+    "animaCaption": "She sits on a waterproof stool in a steamed bathroom, looking down at warm water inside a shallow ceramic basin. Fogged glass reflects soft amber vanity lighting mounted above a sleek mirror. Skincare bottles on a tray, a folded linen cloth, and wall droplets add lived-in detail. A frosted door sits left, while a porcelain tub and chrome faucet gleam in mist on the right. Warm vanity light contrasts with cool wet tiles as steam drifts upward in an elevated wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "marble tray with skincare bottles beside steamed mirror",
+        "bbox": [
+          0.22,
+          0.04,
+          0.56,
+          0.26
+        ]
+      },
+      {
+        "caption": "folded linen cloth draped neatly over chrome rail",
+        "bbox": [
+          0.58,
+          0.06,
+          0.84,
+          0.24
+        ]
+      },
+      {
+        "caption": "porcelain tub and gleaming faucet surrounded by soft steam",
+        "bbox": [
+          0.5,
+          0.66,
+          0.9,
+          0.96
+        ]
+      }
+    ]
   }
 }

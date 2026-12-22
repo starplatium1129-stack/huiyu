@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "w_arknights_costume_mirror",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2941,
   "createdAt": "2026-11-04T04:28:09.832851600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "w_arknights_costume_mirror",
     "characterId": "w_arknights",
     "outfitId": "wisadel_supernova",
     "title": "W / 维什戴尔 · 镜子前的红丝带",
     "category": "泰拉日常",
-    "description": "她对着镜子把红丝带重新系好，发现两边长度不一样，又不耐烦地拆开重来。",
-    "location": "后台更衣间",
-    "action": "对着镜子整理红色丝带",
+    "description": "下午安静的后台化妆间里，她斜坐在木质矮凳上轻靠桌沿，对着带灯圆镜细致理平手里的深红丝带，神情专注又带点狡黠。",
+    "location": "光线暖黄的后台化妆镜台前",
+    "action": "侧坐在圆凳上微微前倾，双手轻理着一截深红绸带，视线落在镜中自己的手部与丝带结上",
     "timeOfDay": "下午",
-    "lighting": "镜前灯光",
-    "camera": "中景，镜子与丝带同框",
-    "mood": "认真",
+    "lighting": "化妆镜周围一圈暖色灯泡打亮桌面与面颊，与房间后景幽暗的木质隔间形成鲜明反差",
+    "camera": "略微俯拍的斜侧过肩广角，借助镜面虚实层次扩展空间",
+    "mood": "惬意、隐秘、带着戏谑余味的后台午后",
     "sceneTags": [
       "standing",
       "adjusting ribbon",
@@ -26,33 +26,80 @@
       "vanity lights",
       "medium shot"
     ],
-    "promptProse": "Before a backstage vanity surrounded by glowing marquee bulbs, Wis'adel frowns playfully at her reflection, adjusting a bright crimson satin ribbon around her collar. The dressing table is strewn with stage props, explosive dummies, and colorful pins, with costumes hanging on rolling racks in the warm, cluttered theater background.",
-    "animaCaption": "Before the backstage vanity lit by glowing marquee bulbs, she gives her reflection a playful frown while adjusting a crimson ribbon at her collar. Warm dressing-room light spills over scattered props and costume racks.",
+    "promptProse": "She sits sideways on a padded wooden stool in front of a lit vanity mirror, leaning sforward while looking down at a crimson silk ribbon coiled loosely between her fingers. Spread across the varnished tabletop sit brass hairpins in a tin dish, two glass perfume bottles, and a small hand mirror angled beside a porcelain cup. Clutter includes torn paper tissue strips, stray ribbon threads near the edge, and a chalk mark scribbled on the mirror corner. To the left, stacked wooden storage crates and coiled black cables rest in shadow; to the right, a dark heavy curtain partitions the quiet dressing alcove; behind, faint afternoon daylight leaks through a high frosted transom window. Warm bulb glow around the mirror contrasts with cool shadowed wood as dust specks drift above the table, in a selevated three-quarter wide shot.",
+    "animaCaption": "She sits sideways on a wooden stool at a lit vanity table, leaning forward and looking down at a crimson ribbon in her fingers. A tin dish of brass hairpins, glass perfume bottles, and a porcelain cup rest across the wood. Scattered tissue strips, loose threads, and a tiny chalk note mark the counter. Stacked crates and cables sit on the left, a dark curtain hangs right, and a frosted transom glows dimly behind. Warm vanity bulbs meet cool shadow in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
+      "sitting on wooden stool",
+      "leaning forward",
+      "looking down at ribbon",
+      "crimson silk ribbon",
+      "lit vanity mirror",
+      "warm mirror bulbs",
+      "varnished wooden tabletop",
+      "brass hairpins",
+      "tin dish",
+      "glass perfume bottles",
+      "hand mirror",
+      "porcelain cup",
+      "paper tissue strips",
+      "loose ribbon threads",
+      "chalk mark on glass",
+      "stacked wooden crates",
+      "coiled black cables",
+      "dark partition curtain",
+      "frosted transom window",
+      "warm amber glow",
+      "cool shadowed background",
+      "dust motes",
       "backstage dressing room",
-      "vanity mirror",
-      "marquee lightbulbs",
-      "adjusting red ribbon",
-      "playful frown",
-      "props",
-      "table",
-      "costume rack",
-      "warm cluttered background",
-      "theatrical atmosphere",
-      "medium shot",
-      "lamp",
-      "glow",
-      "vanity",
-      "warm lighting"
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "intimate backstage mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "lit round vanity mirror",
+        "bbox": [
+          0.12,
+          0.14,
+          0.6,
+          0.44
+        ]
+      },
+      {
+        "caption": "glass perfume bottles on counter",
+        "bbox": [
+          0.58,
+          0.16,
+          0.78,
+          0.32
+        ]
+      },
+      {
+        "caption": "stacked wooden storage crates",
+        "bbox": [
+          0.56,
+          0.74,
+          0.88,
+          0.94
+        ]
+      }
+    ]
   }
 }

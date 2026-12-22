@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_garden_plans",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 486,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:55:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "aisha_greyrat_garden_plans",
-    "title": "爱夏·花宴之前",
+    "title": "爱夏 · 花宴之前",
     "outfitId": "formal_gown",
-    "action": "左手托住布置板，右手用铅笔标记长桌的位置",
-    "location": "宅邸庭院",
+    "action": "坐在花园石凳上，低头在木板草图上标注位置",
+    "location": "修剪整齐的宅邸花园长廊旁",
     "timeOfDay": "上午",
-    "lighting": "明亮的自然光",
-    "mood": "自信而有条理",
-    "camera": "wide horizontal garden shot framing her on the left with banquet tables and flowerbeds ahead",
+    "lighting": "柔和的上午阳光透过花架藤蔓，在石凳与草图上洒下细腻叶影",
+    "mood": "专注、明朗而充满期待",
+    "camera": "略高角度四分之三宽幅取景，背景花园层次分明，宽画幅",
     "category": "日常",
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "garden",
       "manor",
@@ -24,30 +24,76 @@
       "flowers",
       "fantasy"
     ],
-    "description": "爱夏站在庭院石径的一侧，左臂托住布置板，右手用铅笔在图上标出花宴长桌的位置。酒红与象牙白的长袖礼服垂至脚踝。横幅中人物位于左侧，右侧石径通向尚未摆满的长桌和花圃；晨光同时照亮图板边缘与桌面，呈现布置尚在进行的一刻。",
-    "promptProse": "Composed wide in a bright morning manor garden, Aisha stands along the left side of the stone path balancing a layout clipboard on her left forearm while marking table positions with a pencil in her right hand. Crisp morning sunlight illuminates the clipboard, blooming flowerbeds, and partly arranged banquet tables receding down the walkway.",
+    "description": "上午阳光明媚的宅邸庭院里，她坐在石制长凳上，低头用铅笔在木质布置板上标记长桌位置。",
+    "promptProse": "She sits on a carved stone garden bench beneath a timber pergola, looking down as she traces small markings with a wooden pencil across a pinned layout board. A terracotta planter filled with pale roses sits beside the bench next to a brass watering can and rolled parchment diagrams tied with twine. Everyday garden clutter includes clipped twigs, a small ceramic saucer, and a folded linen cloth draped over the bench end. To the left, a gravel path winds past trimmed boxwood hedges toward a sunlit manor archway; to the right, wooden trellis vines frame blooming flowerbeds. Dappled morning sunlight contrasts with cool leafy shade as stray petals drift down, captured in a slightly elevated three-quarter wide shot with soft depth of field.",
     "promptTokens": [
-      "manor garden",
-      "stone path",
-      "standing",
-      "holding clipboard",
-      "holding pencil",
-      "writing",
+      "sitting on bench",
       "looking down",
-      "focused slight smile",
-      "banquet table",
+      "off-camera gaze",
+      "stone garden bench",
+      "wooden pergola",
+      "layout board",
+      "wooden pencil",
+      "terracotta planter",
+      "pale roses",
+      "brass watering can",
+      "rolled parchment",
+      "twine",
+      "clipped twigs",
+      "ceramic saucer",
+      "folded linen cloth",
+      "gravel path",
+      "boxwood hedges",
+      "manor archway",
+      "trellis vines",
       "flowerbeds",
-      "morning",
-      "bright morning sunlight",
-      "crisp shadows",
-      "wide shot",
-      "full body",
-      "off-center composition",
-      "depth of field"
+      "dappled morning light",
+      "leafy shadow",
+      "drifting petals",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "peaceful garden"
     ],
     "adult": false,
     "characterId": "aisha_greyrat",
     "negativeTokens": [],
-    "animaCaption": "In a wide horizontal morning garden shot, she stands on the left balancing a clipboard on her forearm and marking banquet table plans with a pencil as sunlit flowerbeds stretch behind."
+    "animaCaption": "She sits on a stone garden bench beneath a wooden pergola, looking down while marking a pinned layout board with a pencil. A terracotta rose planter sits beside a brass watering can and rolled parchment diagrams. Clipped twigs, a ceramic saucer, and a folded linen cloth add natural detail along the stone edge. A gravel path curves past boxwood hedges on the left, while trellised vines border flowerbeds on the right. Morning sunlight filters through leaves as petals drift downward, framed in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "terracotta planter with pale roses beside bench",
+        "bbox": [
+          0.54,
+          0.08,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "brass watering can and rolled parchment diagrams",
+        "bbox": [
+          0.62,
+          0.64,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "sunlit timber pergola draped in climbing vines",
+        "bbox": [
+          0.09,
+          0.04,
+          0.28,
+          0.94
+        ]
+      }
+    ]
   }
 }

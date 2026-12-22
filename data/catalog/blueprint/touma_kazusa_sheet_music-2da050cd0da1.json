@@ -1,43 +1,94 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_sheet_music",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2385,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "touma_kazusa_sheet_music",
     "characterId": "touma_kazusa",
     "outfitId": "winter_coat",
-    "title": "冬马和纱 · 翻页的间隙",
+    "title": "冬马和纱 · 傍晚琴房的谱页整理",
     "category": "练习之后",
-    "description": "离开前，和纱站在琴凳旁，把散落的谱纸对齐收进文件夹。",
-    "location": "piano room",
-    "action": "离开前，和纱站在琴凳旁，把散落的谱纸对齐收进文件夹",
+    "description": "傍晚的琴房染上柔和余晖，她坐在琴凳上微微前倾，双手轻轻对齐散落在膝旁与琴盖边缘的乐谱纸，准备收进深色文件夹。",
+    "location": "傍晚余晖洒落的钢琴练习室",
+    "action": "坐在琴凳上仔细对齐散落的乐谱纸并收入文件夹，目光垂落在谱面上",
     "timeOfDay": "evening",
-    "lighting": "warm room light",
-    "camera": "cowboy shot",
-    "mood": "日常",
-    "promptProse": "Gathering loose, ink-annotated sheets of music into a black leather portfolio on the piano bench, Kazusa looks up sharply toward the doorway as if interrupted. The quiet music room is bathed in the cool silver twilight of early winter, with frost feathering the corners of the tall windows and a discarded woolen scarf draped over a chair.",
+    "lighting": "落日斜光穿过窗户将白谱纸染成淡金色，钢琴漆面映出暖红余光",
+    "camera": "略微抬高的四分之三角度广角构图，画面安宁平衡",
+    "mood": "柔和、从容、练习结束的余韵",
+    "promptProse": "She sits forward on a cushioned piano bench beside an upright black piano, looking down calmly as she aligns scattered sheets of printed music into a neat dark folder. A folded woolen blanket drapes over a chair corner near a small ceramic pencil cup and a tarnished pocket watch. Loose corner clips, stray handwritten annotations, and a soft microfiber cloth rest on the closed key lid. Tall windows bathed in fading orange light anchor the left side while wooden floor planks and a quiet hall door recede toward the right wall. Warm sunset beams mingle with deepening twilight shadows in a slightly elevated three-quarter candid wide shot with crisp depth of field.",
     "promptTokens": [
-      "standing",
+      "1girl",
+      "sitting on bench",
+      "leaning forward",
+      "looking down",
       "sheet music",
-      "folder",
-      "black leather portfolio",
+      "dark folder",
+      "upright piano",
       "piano bench",
-      "looking up",
-      "cool silver twilight",
-      "frosted window corners",
-      "discarded woolen scarf",
-      "quiet music room",
-      "cowboy shot"
+      "soft blanket",
+      "pencil cup",
+      "pocket watch",
+      "paper clips",
+      "handwritten notes",
+      "microfiber cloth",
+      "wooden floor",
+      "hall door",
+      "sunset window",
+      "orange glow",
+      "twilight shadows",
+      "calm atmosphere",
+      "evening practice",
+      "warm tones",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Standing beside the piano bench as she gathers loose annotated scores into a black leather portfolio, she glances up sharply toward the doorway. Cool silver twilight filters through frost-edged windows across the quiet practice room.",
+    "animaCaption": "She sits forward on a piano bench beside a black upright piano, looking down while stacking loose music sheets into a dark folder. A soft blanket drapes over a chair beside a pencil cup and a pocket watch. Loose clips, notes, and a cloth dot the closed lid. Sunset windows glow on the left, while floorboards lead to a door on the right. Warm dusk rays blend with quiet shadows in a slightly elevated three-quarter candid wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a black upright piano with a closed lid holding a cloth and notes",
+        "bbox": [
+          0.16,
+          0.6,
+          0.82,
+          0.92
+        ]
+      },
+      {
+        "caption": "tall windows glowing softly with fading orange evening sunlight",
+        "bbox": [
+          0.08,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "a soft blanket draped casually over a wooden chair corner",
+        "bbox": [
+          0.58,
+          0.08,
+          0.9,
+          0.3
+        ]
+      }
+    ]
   }
 }

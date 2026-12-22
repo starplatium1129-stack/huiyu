@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3275,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-20T09:56:49.046962+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kurokawa_akane_lingerie_whisper",
     "characterId": "kurokawa_akane",
-    "title": "黑川茜 · 剧本沉思的入戏私眸",
+    "title": "黑川茜 · 深夜研读剧本的专注入戏",
     "category": "私密内衣",
-    "action": "趴在绵软的大床上，双腿在身后轻快翘起交叠，下巴抵在枕芯上，翻动剧本的指尖微顿，含情脉脉地仰眸微笑，眼神深邃得能让人陷落。",
-    "location": "整洁温馨的现代公寓卧室，床头散落着彩色荧光标记的厚厚剧本",
+    "action": "俯卧在绵软大床上，下巴轻抵枕芯，指尖微顿停在展开的剧本页上，低头专注研读台词",
+    "location": "整洁温馨的现代公寓卧室，床头散落着彩色标记的厚厚剧本",
     "timeOfDay": "夜深研读台词时分",
-    "lighting": "床头台灯投射出暖橙色漫射光，在发丝与丝绸睡裙上滑过温润的光泽",
-    "camera": "side view, full body",
-    "mood": "全神贯注的演员魅力与私下纯粹依恋的融合，深情而动人",
+    "lighting": "床头柔和阅读灯集中照亮剧本纸页与枕面，周围夜色温馨静谧",
+    "camera": "微俯三分之二侧角广角构图，前景自然虚化荧光笔盒",
+    "mood": "沉浸、细腻、柔和而充满专注魅力",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "整洁温馨的现代公寓卧室，床头散落着彩色荧光标记的厚厚剧本。趴在绵软的大床上，双腿在身后轻快翘起交叠，下巴抵在枕芯上，翻动剧本的指尖微顿，含情脉脉地仰眸微笑，眼神深邃得能让人陷落。 她微微抬眸轻语——“为了揣摩这个角色……我试着换上了最接近她心境的私服。现在的我，能够走入你的内心了吗？”",
+    "description": "整洁温馨的现代公寓卧室里，床头铺满用荧光笔仔细标记的厚厚剧本，她俯卧在绵软大床上，指尖停顿在翻开的台词页上，垂眸沉浸。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -42,28 +42,43 @@
       "full_body"
     ],
     "promptTokens": [
-      "lying",
-      "on stomach",
-      "feet up",
-      "crossed ankles",
-      "chin on pillow",
-      "open book",
-      "paper",
-      "looking at viewer",
-      "gentle smile",
-      "bed",
-      "pillow",
-      "lamp",
-      "warm lighting",
-      "side view",
-      "full body"
+      "lying on stomach",
+      "resting chin on pillow",
+      "looking down",
+      "reading script",
+      "averted gaze",
+      "cream bed",
+      "plump pillow",
+      "annotated script",
+      "highlighter markers",
+      "spiral notebook",
+      "folded linen cloth",
+      "tea mug",
+      "coaster",
+      "clipped paper stacks",
+      "reading glasses",
+      "light-wood nightstand",
+      "reading lamp",
+      "gray curtains",
+      "tidy bookshelf",
+      "handwritten notes",
+      "warm focused light",
+      "cool night shadows",
+      "gentle breeze",
+      "late night",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "quiet focus"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Seen from the side across her soft apartment bed late at night with highlighted acting scripts spread near the pillows, Akane lies on her stomach in a shimmering lavender silk camisole slip with a deep open back. Resting her chin on a pillow with her bare legs bent upward and ankles crossed behind her, she pauses with her fingertips on a script page and gazes toward the viewer with a tender, captivating smile under warm bedside lamplight.",
-    "animaCaption": "Lying on her stomach on the bed seen from the side, she rests her chin on a pillow beside highlighted scripts with her bare legs bent up and crossed behind her, smiling warmly at the viewer under amber bedside lamplight.",
+    "promptProse": "She lies on her stomach across a soft cream bed inside a tidy modern apartment, resting her chin on a pillow while looking down at an annotated script page. Nearby rest yellow and pink highlighters, a spiral notebook, and a folded pale linen cloth. Clutter includes a ceramic tea mug beside a coaster, clipped script stacks, and reading glasses by the lamp. To the left stands a light-wood nightstand with a warm articulated reading lamp, to the right drawn gray curtains soften faint city glow outside the window, and a tidy bookshelf fades gently into the background. Warm focused reading light contrasts with cool muted night shadows as paper edges lift slightly in the breeze, in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "animaCaption": "She lies on her stomach on a soft cream bed, resting her chin on a pillow and looking down at an annotated script. Colorful highlighters, a spiral notebook, and a folded pale linen cloth rest in the midground. Clutter includes a tea mug, clipped script stacks, and reading glasses. A light-wood nightstand with a reading lamp sits on the left, gray curtains cover the right window, and a tidy bookshelf fades behind her. Warm task light meets cool quiet night shadows, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
     "nsfwTokens": [
       "purple nightgown",
       "silk",
@@ -75,6 +90,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a pearlescent lavender watered-silk camisole slip with delicate double straps and a deep-V open back over her bare shoulders and bare legs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.86,
+      0.74
+    ],
+    "mossObjects": [
+      {
+        "caption": "a light-wood nightstand with a warm reading lamp and resting glasses",
+        "bbox": [
+          0.22,
+          0.04,
+          0.84,
+          0.24
+        ]
+      },
+      {
+        "caption": "an open annotated script stack accompanied by colorful highlighter markers",
+        "bbox": [
+          0.64,
+          0.3,
+          0.94,
+          0.68
+        ]
+      },
+      {
+        "caption": "drawn gray apartment curtains blocking soft night city light",
+        "bbox": [
+          0.06,
+          0.74,
+          0.76,
+          0.97
+        ]
+      }
+    ]
   }
 }

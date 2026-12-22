@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "jeanne_ruler_banner_orleans",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 231,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:20:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "jeanne_ruler_banner_orleans",
     "title": "圣女贞德 · 奥尔良山岗的圣旗展开",
     "category": "战斗高光",
     "characterId": "jeanne_d_arc",
-    "description": "狂风撕扯着战云，身着白银胸铠Ruler圣装的贞德立于山岗之巅。她双手高举神圣战旗吾主在此（Luminosité Éternelle），白披风在罡风中猎猎翻卷，旗面的圣辉劈开铅灰色的天空。金色的长辫与旗杆成一线绷直，紫蓝色的眼眸里没有半分动摇——圣女的祈祷，此刻化为一面绝不可能倒下的战旗。",
-    "location": "奥尔良郊外山岗最高点",
-    "action": "双手高举圣旗吾主在此，旗离地迎风展开，白披风与金辫齐扬",
+    "description": "战云翻涌的山岗高处风声猎猎，她单膝跪在青草与碎石交错的坡顶，双手紧握长杆圣旗斜指长空，目光遥望远方被云光穿透的城郭。",
+    "location": "奥尔良郊外风卷云涌的山岗高点",
+    "action": "单膝跪在山岗高处的碎石草坡上，双手紧握长杆圣旗支撑于身侧，偏头远眺云层下的城郊",
     "timeOfDay": "战云白昼",
-    "lighting": "圣旗迸发的白金圣辉与铅灰战云形成明暗对撞",
-    "camera": "full-body shot, low angle",
-    "mood": "神圣凛然、战旗不倒",
+    "lighting": "厚重乌云撕开一道金色天光，耀眼斜阳穿透风尘照亮迎风舒展的旗面与草浪",
+    "camera": "极具气势的低角度仰拍广角视角，突出猎猎长旗与辽阔翻涌的天幕比例，宽画幅",
+    "mood": "庄严壮阔、逆风无畏、史诗光影",
     "sceneTags": [
       "orleans_ridge",
       "raised_banner",
@@ -29,28 +29,37 @@
       "holy_light",
       "full_body"
     ],
-    "promptProse": "Captured from a heroic low full-body angle atop a windswept hilltop ridge overlooking Orleans beneath leaden storm clouds, Jeanne plants her stance and raises her sacred banner Luminosite Eternelle high with both hands as her white cape and golden braid stream in the gale. Radiant white-gold light breaks from the banner, cleaving the dark sky in dramatic contrast.",
+    "promptProse": "She kneels on one knee atop a windswept grassy ridge overlooking distant ramparts, gripping the wooden staff of a tall billowing standard while looking away toward breaking storm clouds. Foreground details feature crushed wild thyme, pale limestone pebbles, and the iron ferrule planted firmly in turf. Subtle battlefield clutter marks the hillside with charred wooden splinters, a dropped leather waterskin, and flattened tall grass. Storm-darkened woods plunge down the left slope while golden crepuscular rays sweep across misty distant towers in the right background. Dramatic sunburst warmth breaks through slate-gray clouds as wild wind snaps the fabric banner taut, captured in a sweeping low-angle wide shot.",
     "promptTokens": [
-      "hilltop ridge",
-      "dark storm clouds",
-      "standing",
-      "raising holy banner",
-      "both hands on flagpole",
-      "flowing white banner",
-      "billowing white cape",
-      "resolute fierce gaze",
-      "looking ahead",
-      "gale wind",
-      "windblown braid",
-      "dramatic sky",
-      "white-gold holy light",
-      "high contrast rim light",
-      "from below",
-      "full body",
-      "depth of field"
+      "kneeling on one knee",
+      "looking away",
+      "windswept ridge",
+      "tall banner staff",
+      "billowing standard",
+      "iron ferrule",
+      "limestone pebbles",
+      "wild grass",
+      "charred splinters",
+      "waterskin",
+      "dark hillside woods",
+      "distant towers",
+      "breaking storm clouds",
+      "golden sunbeams",
+      "crepuscular rays",
+      "slate gray sky",
+      "epic landscape",
+      "high wind",
+      "drifting mist",
+      "heroic mood",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "dramatic contrast",
+      "dynamic motion"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -61,6 +70,41 @@
       "iconic",
       "signature"
     ],
-    "animaCaption": "From a heroic low full-body angle atop a windswept ridge under storm clouds, she lifts her sacred banner high with both hands as her cape billows in radiant white-gold holy light."
+    "animaCaption": "She kneels on one knee on a windswept ridge, gripping a tall billowing banner staff and looking away toward storm-lit hills. Crushed grass, limestone pebbles, and an iron ferrule anchor the foreground. Charred splinters and a waterskin lie nearby. Dark woods drop along the left while golden sunbeams pierce distant misty towers on the right. Dramatic golden sunbeams slice cleanly through heavy dark clouds as strong wind pulls the tall banner taut, framed in a sweeping low-angle wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall wooden staff with billowing standard",
+        "bbox": [
+          0.09,
+          0.58,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "limestone pebbles and flattened ridge grass",
+        "bbox": [
+          0.74,
+          0.06,
+          0.95,
+          0.38
+        ]
+      },
+      {
+        "caption": "distant misty city towers on horizon",
+        "bbox": [
+          0.3,
+          0.72,
+          0.52,
+          0.96
+        ]
+      }
+    ]
   }
 }

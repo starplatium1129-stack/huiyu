@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "texas_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3288,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T02:12:34.754508900+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "texas_arknights_swimsuit_allure",
     "characterId": "texas_arknights",
     "title": "德克萨斯 · 码头暗礁的片刻沉寂",
     "category": "夏日海滩",
-    "action": "踩在巨大的混凝土消波块上，迎着凛冽海风站立，一手插在低腰短裤腰带边缘，咬断嘴里的巧克力棒，狼耳微贴迎风，灰黑眸子里没有任何多余波澜",
-    "location": "废弃集装箱码头尽头的风浪防浪石堆",
+    "action": "坐在混凝土消波块上迎风歇息，唇间轻衔巧克力棒，目光偏向远海浪线",
+    "location": "废弃集装箱码头尽头的防浪石堆",
     "timeOfDay": "傍晚",
-    "lighting": "冷蓝海风和深灰混凝土占大面，末一截晚霞勾亮狼耳和海沫",
-    "camera": "from side, three quarter view, full body",
-    "mood": "冷峻帅气、内敛可靠、沉默温情",
+    "lighting": "阴沉傍晚的低垂天光与远处码头橙黄航标灯形成冷峻层次",
+    "camera": "偏低的四分之三角度广角抓拍，突出混凝土块与大海的开阔对比",
+    "mood": "冷峻、克制、海风中的沉默",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "集装箱码头外海风强劲的日落时分。德克萨斯身着企鹅物流极简黑皮带扣哑光分体泳衣，外套低腰工装泳裤。她伫立在消波块上咬断巧克力棒，狼耳逆着海风微压，眼神冷冽如昔，但在风浪声中，她安静地为你挡住扑面而来的潮沫。",
+    "description": "傍晚的废弃集装箱码头海风凛冽，她坐在巨大的混凝土消波块边缘，单手垂搭膝上，唇边衔着一截巧克力棒，侧目望向波涛翻涌的灰色海面。",
     "outfitId": "summer_sunbreeze",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -36,33 +36,80 @@
       "pocky in mouth"
     ],
     "promptTokens": [
-      "standing",
-      "tetrapod",
-      "concrete",
-      "harbor",
-      "crane (machine)",
-      "shipping container",
-      "waves",
-      "sea foam",
-      "ocean",
-      "pocky in mouth",
-      "hand in pocket",
-      "sunset",
-      "wind",
-      "from side",
-      "full body"
+      "1girl",
+      "sitting",
+      "looking away",
+      "chocolate stick",
+      "concrete tetrapod",
+      "breakwater",
+      "dockside",
+      "rusted bollard",
+      "mooring rope",
+      "enamel mug",
+      "salt crust",
+      "barnacles",
+      "paper wrapper",
+      "shipping cranes",
+      "cargo containers",
+      "choppy sea",
+      "harbor beacon",
+      "sea spray",
+      "overcast sky",
+      "evening twilight",
+      "cool slate tones",
+      "amber glow",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "From the side of the old cargo harbor, Texas stands on the broad sloping arm of a concrete tetrapod, with its other arms interlocked into the breakwater below. She hooks one hand into the edge of her low swim shorts and bites a thin chocolate stick. The wind pushes her black hair and tail toward the docks. Pale foam runs through the angles between the concrete arms. Farther back, rusted cranes and empty containers stand in steel-blue silhouettes below a last strip of amber at the horizon.",
-    "animaCaption": "She stands sideways on the broad branch of a four-armed concrete tetrapod, one hand hooked at her waistband and a thin chocolate stick between her teeth. White water threads through the gaps in the staggered breakwater below.",
+    "promptProse": "She sits quietly perched along the broad flank of a weathered concrete tetrapod, looking away across the choppy harbor water with a thin chocolate biscuit stick resting between her lips. A rusted iron bollard stands nearby beside a coiled damp mooring rope and a chipped enamel mug holding cold tea. Scattered sea salt crusts, tiny gray barnacles, and a crumpled paper wrapper cling to the rough concrete seams. Weathered shipping cranes and dark corrugated containers anchor the left pier while slate-blue waves and distant breakwater beacons stretch across the right horizon. Cool overcast evening light meets faint amber harbor glow and windblown spray in a low-angle three-quarter candid wide shot with crisp depth of field.",
+    "animaCaption": "She sits on a weathered concrete tetrapod, looking away over choppy water with a chocolate biscuit stick at her lips. A rusted bollard, coiled mooring rope, and an enamel mug sit close by. Salt crusts, barnacles, and a paper wrapper dot the stone. Shipping cranes and containers line the left pier, while slate waves and harbor beacons stretch right. Cool overcast dusk light meets amber harbor glow and blowing sea spray in a low-angle three-quarter candid wide shot.",
     "nsfwTokens": [
       "black bikini",
       "black shorts",
       "belt buckle"
     ],
-    "nsfwProse": "She wears a matte black two-piece with understated leather buckles and low-waisted utility swim shorts."
+    "nsfwProse": "She wears a matte black two-piece with understated leather buckles and low-waisted utility swim shorts.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "rusted shipping cranes and corrugated cargo containers on the left pier",
+        "bbox": [
+          0.1,
+          0.02,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "a coiled damp mooring rope beside a rusted iron bollard",
+        "bbox": [
+          0.64,
+          0.64,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "caption": "distant amber breakwater beacons glowing across choppy slate waves",
+        "bbox": [
+          0.34,
+          0.76,
+          0.56,
+          0.97
+        ]
+      }
+    ]
   }
 }

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_sfw_b8_05",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1415,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:42:14.601948+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "海滨贩卖机前比较冷饮性价比，坐到海堤边贴脸降温并偷偷得意",
+    "action": "坐在海滨混凝土防波堤上将冰镇饮料罐贴在脸颊降温，侧望海面",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "three quarter view, medium shot",
+    "camera": "low-angle three-quarter candid wide shot stretching along the seawall",
     "category": "海滨度假",
     "characterId": "shirogane_kei",
     "coverageTags": [
@@ -17,32 +17,48 @@
       "summer",
       "beach"
     ],
-    "description": "圭穿着蓝灰色泳装外搭轻薄风衣，蹲在自动贩卖机前认真比较两种冷饮；她最终选择最划算的一瓶，坐到海堤边把罐子贴在脸上，蓝眼睛里藏着小小的得意。",
+    "description": "午后海风清亮，她坐在海滨混凝土防波堤上，把刚从贩卖机买到的冰镇饮料罐轻轻贴在脸颊旁降温，侧首望向波光跃动的海面。",
     "id": "shirogane_kei_sfw_b8_05",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "warm afternoon light with cool can highlights",
+    "lighting": "明媚日间海风阳光，混凝土墙面反射柔和亮光，冷饮罐表面凝结清凉水珠",
     "location": "seaside shopping street and seawall",
-    "mood": "把节俭过成小小胜利",
+    "mood": "清爽、悠闲、夏日海滨日常",
     "negativeTokens": [],
     "outfitId": "sfw_beach",
-    "promptProse": "Seated along the sunlit concrete seawall beside a coastal street vending machine on a warm afternoon, Kei wears her slate-blue one-piece swimsuit under a lightweight pale-grey zip windbreaker. Pressing a freshly chilled beverage can gratefully against her cheek to cool off, she looks sideways toward the viewer with a small, satisfied smirk over snagging the best bargain. Bright afternoon sun glints off the cool aluminum can and the sparkling blue ocean behind her.",
+    "promptProse": "She sits relaxed atop a sunlit concrete seawall, turning her gaze sideways over the sparkling bay while pressing a chilled aluminum drink can lightly against her cheek. Beside her on the weathered ledge sit a second unopened soda can, a canvas shoulder bag, and a tiny receipt folded beneath a smooth stone. Around the curb below appear tufts of coastal grass, faint dried salt stains, and scattered tiny shell fragments near her feet. A bright glowing vending machine and shaded arcade awning anchor the far left corner, while calm turquoise waters, anchored buoys, and hazy summer clouds open across the right background. Crisp midday sun illuminates condensation beads dripping down the can as sea breeze moves stray strands of hair, shot from a low-angle three-quarter candid wide view.",
     "promptTokens": [
       "sitting",
-      "holding can",
-      "can",
-      "drink against cheek",
-      "smug",
-      "slight smile",
-      "looking at viewer",
       "seawall",
-      "ocean",
+      "looking sideways",
+      "drink can",
+      "aluminum can",
+      "condensation beads",
+      "cooling cheek",
+      "canvas bag",
+      "second soda can",
+      "folded receipt",
+      "concrete ledge",
+      "coastal grass",
+      "salt stains",
+      "shell fragments",
+      "near her feet",
       "vending machine",
-      "sunlight",
-      "afternoon",
-      "three quarter view",
-      "medium shot"
+      "street awning",
+      "turquoise water",
+      "anchored buoys",
+      "summer clouds",
+      "midday sunlight",
+      "crisp shadows",
+      "sea breeze",
+      "refreshing mood",
+      "coastal street",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "swimsuit",
@@ -57,7 +73,42 @@
     ],
     "timeOfDay": "日间",
     "title": "白银圭 · 海边自动贩卖机的冷饮选择",
-    "animaCaption": "Seated along the sunlit concrete seawall in her slate-blue swimsuit and light grey windbreaker, Kei presses a chilled drink can against her cheek with a small, satisfied smile. Warm afternoon sun glints off the can and the sparkling sea behind her.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits on a sunlit concrete seawall, looking sideways at the bay while pressing a chilled aluminum drink can to her cheek. A second soda can, canvas bag, and folded receipt rest on the ledge beside her. Coastal grass, salt stains, and shell bits dot the curb near her feet. A vending machine and awning frame the far left while turquoise water and buoys stretch across the right. Bright sun glints off condensation beads in a low-angle three-quarter wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing beverage vending machine tucked beneath a shaded street awning",
+        "bbox": [
+          0.16,
+          0.02,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "a canvas bag and unopened soda can resting on the concrete ledge",
+        "bbox": [
+          0.58,
+          0.14,
+          0.86,
+          0.34
+        ]
+      },
+      {
+        "caption": "sparkling turquoise bay water with floating buoys and summer clouds",
+        "bbox": [
+          0.22,
+          0.7,
+          0.66,
+          0.98
+        ]
+      }
+    ]
   }
 }

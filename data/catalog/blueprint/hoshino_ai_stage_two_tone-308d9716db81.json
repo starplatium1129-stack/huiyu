@@ -1,41 +1,58 @@
 {
   "kind": "blueprint",
   "id": "hoshino_ai_stage_two_tone",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 951,
   "createdAt": null,
-  "updatedAt": "2026-11-29T15:32:22.014742900+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
-    "action": "镜头前比偶像手势",
-    "camera": "slightly low angle, three-quarter medium shot",
+    "action": "坐于舞台发光台阶，双手摊开节目台本，垂眸浏览流程批注",
+    "camera": "微俯三分之二广角抓拍，摇臂与监视器营造现场层次",
     "category": "舞台演出",
     "characterId": "hoshino_ai",
     "coverageTags": [],
-    "description": "音乐番组录影棚里，星野爱一身白上粉下的双色裙装，对着镜头比出偶像手势，紫发间的水晶发饰闪着微光——「电视里的我，也要让大家心跳加速才行呢。」",
+    "description": "白天明亮绚丽的电视音乐录影棚内，她坐于舞台台阶边缘，低头专注翻看色彩鲜明的节目台本。",
     "id": "hoshino_ai_stage_two_tone",
-    "lighting": "棚内柔光",
-    "location": "电视录影棚",
-    "mood": "元气满格",
+    "lighting": "棚顶冷白演播室主光与LED屏暖粉渐变形成通透高反差氛围",
+    "location": "布满灯阵与摄像摇臂的电视音乐录影棚",
+    "mood": "明快、专业、录影间隙的真实松弛感",
     "negativeTokens": [],
     "outfitId": "stage_two_tone",
-    "promptProse": "Framed from an upbeat slightly low three-quarter medium shot on a dazzling daytime television music-show stage, Hoshino Ai poses in her white-and-pink two-tone stage dress and brown belt. Flashing a dazzling wink with a peace sign beside her cheek, she beams beneath crisp studio lights and vibrant geometric stage backdrops.",
+    "promptProse": "Sitting neatly on the illuminated acrylic riser steps of a vibrant daytime television music studio stage, she balances an open spiral-bound cue script across her lap while looking down at colorful highlighter notes during a brief camera reset. A tripod studio monitor displaying live color bars and a wheeled headset cart sit nearby in the foreground. Thick taped cable bundles, a capped plastic tea bottle, and curled gaffer tape scraps scatter across the glossy dark studio floor near her feet. A massive curved LED backdrop glows with pastel geometric shapes to the left, while towering overhead light grids and a sleek black camera crane stretch across the soundstage on the right. Crisp white broadcast lighting blends with vivid pink LED reflections as crew dust particles shimmer gently, captured in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "standing",
-      "peace sign",
-      "wink",
-      "open mouth",
-      "smile",
-      "looking at viewer",
+      "1girl",
+      "solo",
+      "sitting",
+      "stage steps",
+      "looking down",
+      "side view",
+      "cue script",
+      "spiral notebook",
+      "highlighter notes",
+      "acrylic riser",
       "tv studio",
-      "stage",
-      "stage lights",
-      "bright lighting",
-      "indoors",
-      "slightly low angle",
+      "tripod monitor",
+      "color bars",
+      "cable bundles",
+      "tea bottle",
+      "gaffer tape",
+      "glossy floor",
+      "led backdrop",
+      "pastel graphics",
+      "overhead light grid",
+      "camera crane",
+      "daytime",
+      "music show set",
+      "broadcast lighting",
+      "pink reflections",
+      "crisp highlights",
+      "slightly elevated angle",
       "three-quarter view",
-      "medium shot"
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "tv_studio",
       "recording",
@@ -49,10 +66,45 @@
       "medium_shot"
     ],
     "timeOfDay": "白天",
-    "title": "星野爱 · 电视录制",
+    "title": "星野爱 · 电视录影棚休息翻台本",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Captured from a lively slightly low three-quarter angle on a bright television music-show set, Ai flashes an energetic wink and crisp peace sign beside her cheek in her white-and-pink two-tone stage dress. Colorful geometric studio panels and crisp broadcast lights frame her sparkling idol pose.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits on illuminated stage steps in a daytime TV music studio, looking down at a spiral-bound cue script with highlighter marks. A tripod monitor and a rolling cart sit in the foreground. Taped cables, a tea bottle, and gaffer tape scraps lie near her feet on the glossy floor. A curved LED wall glows with pastel shapes to the left, while a camera crane sweeps across the right. Bright white studio lights mix with pink LED reflections in a slightly elevated wide candid shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tripod studio monitor showing color bars",
+        "bbox": [
+          0.46,
+          0.06,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "glowing curved LED backdrop with pastel shapes",
+        "bbox": [
+          0.06,
+          0.02,
+          0.44,
+          0.3
+        ]
+      },
+      {
+        "caption": "sleek black studio camera crane stretching across set",
+        "bbox": [
+          0.08,
+          0.66,
+          0.66,
+          0.98
+        ]
+      }
+    ]
   }
 }

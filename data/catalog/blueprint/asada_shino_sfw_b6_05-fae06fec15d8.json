@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_sfw_b6_05",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1377,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:55:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "asada_shino_sfw_b6_05",
     "title": "朝田诗乃 · 玻璃海滩的耳机假日",
     "category": "海滨度假",
     "characterId": "asada_shino",
     "outfitId": "sfw_beach",
-    "description": "诗乃穿着蓝灰运动泳装，坐在折叠沙滩椅上调试防水耳机；她把一只耳机递向镜头分享海浪声，另一只手压住被风吹起的短外套，眼神比游戏里更放松。",
+    "description": "宁静的玻璃鹅卵石海滩上，她坐在折叠沙滩椅上低头调试防水耳机线缆，身旁散落着彩光海玻璃与便携播放器，不时侧目望向海浪。",
     "location": "quiet glass-pebble beach",
-    "action": "沙滩椅上调试防水耳机，把一只耳机递向镜头分享海浪声",
+    "action": "坐在折叠沙滩椅上调试防水耳机，侧目望向海浪",
     "timeOfDay": "日间",
-    "lighting": "soft afternoon sun reflected on calm water",
-    "camera": "medium shot, horizontal framing",
-    "mood": "脱离任务后的轻松连接",
+    "lighting": "crisp coastal daylight, sparkling specular reflections on wet sea glass and waves",
+    "camera": "low slightly angled three-quarter view, candid wide shot, deep horizon depth，宽画幅",
+    "mood": "breezy, peaceful, solitary seaside holiday",
     "sceneTags": [
       "swimsuit",
       "athletic_swimsuit",
@@ -30,27 +30,39 @@
       "sea_breeze",
       "afternoon_light"
     ],
-    "promptProse": "Framed horizontally in a relaxed three-quarter medium shot on a quiet glass-pebble beach, Shino sits in a folding beach chair extending one waterproof earphone toward the viewer while her other hand holds down her wind-lifted jacket, smiling easily. Soft afternoon sunlight shimmers across the calm water and smooth shoreline pebbles.",
+    "promptProse": "She settles back into a low folding wooden beach chair, adjusting a pair of compact waterproof earphones with both hands while glancing sideways across the rolling turquoise waves. Hundreds of frosted emerald, cobalt, and amber glass pebbles blanket the wet shoreline around a striped canvas parasol anchored near her feet. A portable audio player, a chilled aluminum soda can, and a zipped nylon gear pouch rest on the flat driftwood plank serving as a side table. Calm foam-crested surf sweeps from the left foreground while distant rocky headlands and wispy clouds stretch across the right horizon. Bright coastal sunlight glints sharply off wet pebbles against cooler parasol shadows as sea spray mist drifts past, captured from a low angled three-quarter wide shot.",
     "promptTokens": [
-      "pebble beach",
-      "calm ocean",
-      "folding beach chair",
-      "sitting",
-      "offering earphone",
-      "holding jacket down",
-      "looking at viewer",
-      "relaxed gentle smile",
-      "sea breeze",
-      "windblown hair",
-      "daytime",
-      "soft afternoon sunlight",
-      "water reflections",
-      "medium shot",
+      "photo background",
+      "glass-pebble beach",
+      "coastal daylight",
+      "sitting in beach chair",
+      "adjusting earphones",
+      "looking sideways",
+      "looking at ocean",
+      "folding wooden chair",
+      "waterproof earphones",
+      "striped canvas parasol",
+      "frosted glass pebbles",
+      "turquoise waves",
+      "portable audio player",
+      "aluminum soda can",
+      "nylon gear pouch",
+      "driftwood plank",
+      "foaming surf",
+      "rocky headlands",
+      "wispy clouds",
+      "sea spray mist",
+      "wet shore reflections",
+      "crisp sunlight",
+      "cool parasol shadow",
+      "low camera angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "deep horizon",
+      "peaceful seaside mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -60,6 +72,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "In a horizontal three-quarter medium shot on a pebble beach, she sits in a folding chair offering one earphone toward the viewer while steadying her jacket with a relaxed smile in soft afternoon sunlight."
+    "animaCaption": "She relaxes in a low folding beach chair, fine-tuning waterproof earphones while looking sideways toward the gentle ocean waves. Frosted green, blue, and amber glass pebbles cover the shore beside a striped canvas parasol. A portable audio player, an aluminum soda can, and a small nylon pouch rest on a driftwood plank nearby. Foaming surf rolls in from the left while distant coastal cliffs and pale clouds extend along the right horizon. Crisp daylight sparkles on wet pebbles beside cool parasol shade as salt breeze stirs the air, framed in a low three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "striped canvas parasol anchored in colorful glass pebbles",
+        "bbox": [
+          0.04,
+          0.02,
+          0.56,
+          0.26
+        ]
+      },
+      {
+        "caption": "driftwood side plank with portable audio player and soda can",
+        "bbox": [
+          0.64,
+          0.66,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "turquoise foaming waves meeting glistening pebble shoreline",
+        "bbox": [
+          0.34,
+          0.68,
+          0.6,
+          0.98
+        ]
+      }
+    ]
   }
 }

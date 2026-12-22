@@ -1,48 +1,94 @@
 {
   "kind": "blueprint",
   "id": "asia_bedroom_trembling_nun_devotion",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2235,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "asia_bedroom_trembling_nun_devotion",
     "characterId": "asia_argento",
     "outfitId": "holy_nun_habit",
-    "title": "爱西亚 · 卧室烛光下的圣洁白袍",
+    "title": "爱西亚 · 烛光微曳的深夜静守",
     "category": "私密温存",
-    "description": "静谧寝室内点着几支柔和的香氛蜡烛，月光与烛火交织出安宁的暖色。爱西亚换上一袭纯白棉质轻纱睡裙，双手交叠放在胸前捧着小巧的银质十字架。金黄色的柔顺短发在烛光下熠熠生辉，翠绿的眼眸盛满了对心上人的无限依恋与毫无杂质的纯洁信任，脸颊微红，宛如降临凡间的小小圣女。",
-    "recommendedSize": "832x1216",
-    "location": "quiet candlelit bedroom with fluttering sheer curtains",
-    "action": "换上一袭纯白棉质轻纱睡裙",
+    "description": "安静的卧室里只有几支白烛散着柔光，她坐在床沿双手轻搭膝前，目光安静地低垂落在地板上晃动的烛影里。",
+    "recommendedSize": "1536x960",
+    "location": "微风吹拂薄纱帘幕的宁静烛光卧室",
+    "action": "坐于床沿微倾上身，指尖轻抵柔和薄被，目光低垂静观床畔蜡烛微光",
     "timeOfDay": "night",
-    "lighting": "warm flickering candlelight creating an angelic halo of golden light",
-    "camera": "medium_shot",
-    "mood": "宁静与神圣",
-    "promptProse": "Sitting quietly on a bed surrounded by warm candlelight, Asia Argento wears a simple white cotton nightdress. Her hands rest over her heart holding a cross pendant, smiling with pure, angelic innocence.",
+    "lighting": "暖黄烛火从床头柜散开柔晕，窗外深蓝夜风轻轻拂动纱帘",
+    "camera": "略俯角四分之三广角构图，浅景深凸显烛火散景与静谧空间感",
+    "mood": "柔和、静谧、略带腼腆温存的深夜氛围",
+    "promptProse": "She sits quietly near the edge of the softly lit bed inside the candlelit bedroom, resting her hands calmly on her lap while looking down toward wavering shadows across the wooden floor. A small cluster of beeswax pillar candles glows on a ceramic tray beside a folded linen cloth and a soft wool blanket. A folded handkerchief, a resting matchbox, and a cool teacup rest delicately along the nightstand edge. On the left, a modest oak wardrobe recedes into warm dusk, while on the right fluttering translucent curtains frame a dark starry sky in the background. Warm amber candlelight contrasts softly against cool indigo night air as the curtain billows gently inward, captured in a slightly elevated three-quarter wide view with depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short hair",
-      "nightgown",
-      "white dress",
-      "bare shoulders",
-      "collarbone",
-      "cross necklace",
       "sitting on bed",
-      "candlelight",
-      "bedroom",
-      "blush",
-      "gentle smile",
-      "looking at viewer",
-      "medium shot"
+      "looking down",
+      "off-camera gaze",
+      "candlelit bedroom",
+      "beeswax candles",
+      "ceramic tray",
+      "folded linen cloth",
+      "soft wool blanket",
+      "folded handkerchief",
+      "matchbox",
+      "teacup",
+      "oak wardrobe",
+      "translucent curtains",
+      "starry sky",
+      "wooden floor",
+      "wavering shadows",
+      "amber candlelight",
+      "indigo night air",
+      "lighting contrast",
+      "billowing curtain",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background",
+      "serene night"
     ],
     "negativeTokens": [],
-    "animaCaption": "Asia sitting peacefully on a candlelit bed in a white nightdress with a cross pendant.",
+    "animaCaption": "She sits near the edge of the candlelit bed, resting her hands while looking down at wavering floor shadows. Beeswax pillar candles glow on a ceramic tray beside a folded linen cloth and soft blanket. A folded handkerchief, a matchbox, and a cool teacup rest neatly along the nightstand edge. An oak wardrobe recedes on the left, while fluttering translucent curtains frame a starry sky in the right background. Amber candlelight contrasts with cool indigo air as curtains billow in a slightly elevated three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "beeswax candles on ceramic tray on nightstand",
+        "bbox": [
+          0.48,
+          0.68,
+          0.82,
+          0.92
+        ]
+      },
+      {
+        "caption": "modest oak wardrobe receding on left wall",
+        "bbox": [
+          0.08,
+          0.02,
+          0.88,
+          0.22
+        ]
+      },
+      {
+        "caption": "fluttering translucent curtains over night sky",
+        "bbox": [
+          0.06,
+          0.68,
+          0.46,
+          0.98
+        ]
+      }
+    ]
   }
 }

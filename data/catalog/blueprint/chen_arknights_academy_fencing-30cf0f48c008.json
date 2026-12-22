@@ -1,46 +1,60 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_academy_fencing",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 646,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "一手握细剑刺向前方，另一手抬在身后保持平衡，呈标准刺击预备姿势",
+    "action": "单膝跪坐在白色击剑道边缘，一手握住细剑剑柄撑地，侧望前方的计分灯与剑道",
     "adult": false,
-    "camera": "medium shot, eye level",
+    "camera": "略低的侧向广角构图，突出修长剑道透视与高耸穹顶",
     "category": "泰拉回忆",
     "characterId": "chen_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "维多利亚皇家近卫学院的旧击剑馆，晨光斜照木地板。学员时代的陈身着藏青礼服制服，手持细剑摆出标准刺击姿势，动作干净利落——「剑术的第一课不是出剑，是收剑。风笛，再来一次。」",
+    "description": "上午的皇家击剑馆明亮宽敞，她半跪歇息在训练垫边缘，单手轻扶细剑护手，目光冷静地望向铺满光影的长长剑道。",
     "id": "chen_arknights_academy_fencing",
-    "lighting": "cool morning light through tall hall windows",
-    "location": "维多利亚皇家近卫学院击剑馆",
-    "mood": "英气锐利",
+    "lighting": "高大拱窗将上午天光铺满打蜡木地板，金属剑身泛着锐利冷亮光泽",
+    "location": "高窗采光的学院古典击剑馆",
+    "mood": "冷静、自律、专注沉思",
     "negativeTokens": [
       "modern gym equipment"
     ],
     "outfitId": "cadet_royal_guard",
-    "promptProse": "She takes a precise fencing stance with one hand holding the rapier forward and the other raised behind for balance. Tall windows cast cool morning light along the blade and wooden floor.",
+    "promptProse": "She kneels calmly on one knee beside a long metallic fencing piste, resting her palm atop the swept hilt of an upright steel foil while looking away down the bright polished lane. A coiled scoring reel, a chalked floor marker, and a second practice blade rest neatly in the foreground. Small training clutter includes a folded linen cloth, a glass water bottle, and a scuffed wooden scorebook tucked near the bench. Tall arched academy windows flood the left wall with crisp light, dark wood-paneled racks of blades line the right side, and deep crimson banners hang quietly against stone pillars in the background. Clear morning sun strikes razor-sharp glints off steel while floating dust settles over cool shadows, captured in a low-angle three-quarter candid wide shot.",
     "promptTokens": [
+      "kneeling",
+      "looking away",
       "fencing hall",
-      "wooden floor",
-      "tall windows",
-      "standing",
-      "fencing",
-      "holding rapier",
-      "rapier",
-      "extended arm",
-      "serious",
-      "morning",
-      "cool sunlight",
-      "window light",
-      "eye level",
-      "medium shot"
+      "steel foil",
+      "fencing piste",
+      "polished wood floor",
+      "scoring reel",
+      "chalk marker",
+      "spare blade",
+      "folded linen cloth",
+      "water bottle",
+      "scorebook",
+      "arched windows",
+      "weapon rack",
+      "stone pillars",
+      "crimson banners",
+      "academy interior",
+      "morning sunlight",
+      "sharp steel glint",
+      "floating dust",
+      "cool shadows",
+      "disciplined mood",
+      "classic architecture",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "architectural backdrop"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "fencing",
       "training",
@@ -49,7 +63,42 @@
       "wooden_floor"
     ],
     "timeOfDay": "上午",
-    "title": "陈 · 军校剑术课",
-    "animaCaption": "Poised in a crisp fencing stance on the polished hall floor, she levels her gloved rapier forward while extending her free arm behind for balance. Cool morning light streams through tall windows across the gleaming blade."
+    "title": "陈 · 军校剑术馆",
+    "animaCaption": "She kneels calmly on one knee beside a long metallic fencing piste, resting one hand on an upright steel foil while looking down the lane. A coiled scoring reel, chalk floor marker, and spare practice blade lie ahead. Clutter includes a folded linen cloth, clear water bottle, and scuffed wooden scorebook. Tall arched academy windows brighten the left wall, blade racks line the right, and crimson banners hang behind. Morning sunlight sparkles crisply on steel above polished wood shadows, in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "coiled black scoring reel mounted beside metallic fencing strip",
+        "bbox": [
+          0.62,
+          0.66,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "wooden wall rack filled with aligned practice steel foils",
+        "bbox": [
+          0.16,
+          0.72,
+          0.6,
+          0.96
+        ]
+      },
+      {
+        "caption": "tall arched sunlit window casting long floor highlights",
+        "bbox": [
+          0.06,
+          0.04,
+          0.56,
+          0.24
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_sfw_b8_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1669,
   "createdAt": null,
-  "updatedAt": "2026-12-08T13:07:00.000Z",
+  "updatedAt": "2026-12-22T18:40:39.819766+00:00",
   "data": {
     "id": "yanami_anna_sfw_b8_06",
     "title": "八奈见杏菜 · 夏日祭的苹果糖与金鱼",
     "category": "日常生活",
     "characterId": "yanami_anna",
     "outfitId": "sfw_festival",
-    "description": "浴衣祭典，她双手分别拿着苹果糖与捞金鱼袋，站在捞水球的摊位前陷入幸福的两难；烟火亮起时抬头看天，嘴角的糖渍在火光下发亮。",
-    "location": "夏祭捞水球摊旁",
-    "action": "浴衣祭典，她双手分别拿着苹果糖与捞金鱼袋，站在捞水球的摊位前陷入幸福的两难",
+    "description": "夜晚热闹的夏祭捞水球摊旁，她蹲在木质矮凳上，左手握着晶亮苹果糖、右手提着小金鱼袋，低头陷入可爱又幸福的两难之中。",
+    "location": "灯笼高挂的夏祭捞水球摊旁",
+    "action": "坐在摊位前的小木凳上，一手拿着红色苹果糖一手提着金鱼水袋，左右打量面前的彩球水池露出一脸纠结微笑",
     "timeOfDay": "傍晚或夜间",
-    "lighting": "warm lantern light and fireworks",
-    "camera": "festive three-quarter medium shot beside summer festival stall lit by lanterns and fireworks",
-    "mood": "自然日常",
+    "lighting": "摊位暖红纸灯笼照亮满池彩色水球与糖霜光泽，与后方幽暗夏夜林荫形成欢快反差",
+    "camera": "略微抬高的斜侧广角，自然带出满池水球、摊位灯帘与热闹祭典背景，横图构图",
+    "mood": "欢快、娇憨、充满甜香与热闹烟火气的夏祭夜晚",
     "sceneTags": [
       "festival",
       "apple_candy",
@@ -31,27 +31,39 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "Framed in a festive three-quarter medium shot beside a summer festival water-balloon stall at night, Anna stands happily undecided with a red candy apple in one hand and a glowing goldfish bag in the other, looking up in delight as fireworks brighten her smile above warm paper lanterns.",
+    "promptProse": "She sits on a low wooden stool by a summer festival balloon booth, holding a red candied apple and a goldfish bag while looking down thoughtfully at the floating balloons. Directly ahead stretches a round plastic tub filled with colorful striped water balloons, wooden scoops along the rim, and a small coin tray weighted by glass marbles. Stall details include splashed water droplets glistening across damp tarps, folded cardboard boxes stacked behind the counter, and stray paper strips curling beneath the stool legs. To the left, warm paper lanterns dangle from timber beams above wooden signs; to the right, glowing food stalls bustle along the pebbled lane; behind, blurred festival crowds move under dark summer trees. Warm lantern orange clashes happily with cool indigo evening sky as gentle water ripples wobble beneath the bright bulbs, in a selevated three-quarter wide shot.",
     "promptTokens": [
-      "summer festival",
-      "water balloon stall",
-      "standing",
-      "holding candy apple",
-      "holding goldfish bag",
-      "looking up",
-      "delighted sparkling eyes",
-      "sugar glaze",
-      "night",
-      "blooming fireworks",
-      "hanging paper lanterns",
-      "warm lantern glow",
-      "colorful night highlights",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "sitting on wooden stool",
+      "looking down thoughtfully",
+      "red candied apple",
+      "clear goldfish bag",
+      "summer festival booth",
+      "colorful water balloons",
+      "round plastic tub",
+      "wooden scoop sticks",
+      "coin tray",
+      "glass marbles",
+      "splashed water droplets",
+      "damp booth tarp",
+      "stacked cardboard boxes",
+      "curling paper strips",
+      "glowing paper lanterns",
+      "timber booth beams",
+      "pebbled festival lane",
+      "food stalls",
+      "blurred festival crowd",
+      "dark summer trees",
+      "warm orange lantern glow",
+      "cool indigo night sky",
+      "rippling tub water",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "joyful festival atmosphere",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -59,6 +71,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In a festive three-quarter medium shot by a night festival stall, she stands holding a candy apple in one hand and a goldfish bag in the other, looking up delightedly under warm lanterns and fireworks."
+    "animaCaption": "She sits on a low wooden stool by a festival water-balloon booth, holding a red candied apple and a goldfish bag while looking down at the floating balloons. A round tub of striped balloons, wooden scoops, and a coin tray sit before her. Damp tarp splashes, stacked boxes, and paper strips clutter the stall edge. Red lanterns hang left, bustling booths glow right, and blurred crowds pass beneath dark trees behind. Warm lantern light meets indigo night in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tub of colorful water balloons",
+        "bbox": [
+          0.58,
+          0.56,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "glowing red paper lanterns",
+        "bbox": [
+          0.1,
+          0.08,
+          0.42,
+          0.34
+        ]
+      },
+      {
+        "caption": "glossy red candied apple",
+        "bbox": [
+          0.42,
+          0.24,
+          0.58,
+          0.38
+        ]
+      }
+    ]
   }
 }

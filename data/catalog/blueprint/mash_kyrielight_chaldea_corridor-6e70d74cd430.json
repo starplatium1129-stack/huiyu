@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_chaldea_corridor",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 199,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:42:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "negativeTokens": [
       "tablet",
       "readable report text"
     ],
     "id": "mash_kyrielight_chaldea_corridor",
-    "title": "玛修 · 迦勒底走廊",
+    "title": "玛修 · 迦勒底走廊窗畔的观测记录",
     "category": "近未来",
     "characterId": "mash_kyrielight",
-    "description": "迦勒底明亮的走廊里，玛修抱着一叠文件快步走来，黑裙外搭着灰外套，红领结在灯光下一晃一晃，右眼被粉色刘海遮住却挡不住她的笑容——「前辈，今天的观测报告已经整理好了。」",
-    "location": "迦勒底走廊",
-    "action": "双臂抱稳纸质观测文件快步走来，戴着眼镜向同行者微笑",
+    "description": "明亮洁净的迦勒底近未来走廊里，斜照的雪原天光沿着玻璃栏杆流淌。她倚靠在窗边长椅旁，双手捧着厚厚的纸质观测文件低头仔细核对。",
+    "location": "Chaldea bright futuristic corridor",
+    "action": "倚靠在明亮的迦勒底走廊窗边长椅旁，低头认真核对手中厚厚的纸质观测文件。",
     "timeOfDay": "白天",
-    "lighting": "走廊灯光",
-    "camera": "clean eye-level full-body frontal shot down sunlit futuristic facility corridor",
-    "mood": "认真元气",
+    "lighting": "cool sterile silver daylight streaming across angled observation windows, punctuated by subtle pale cyan status strips along the floor trim",
+    "camera": "low-angle diagonal wide shot following the sleek receding corridor panels, crisp depth of field，宽画幅",
+    "mood": "diligent, calm, crystalline sci-fi clarity",
     "sceneTags": [
       "chaldea_corridor",
       "walking",
@@ -34,29 +34,77 @@
       "ceiling_light",
       "medium_shot"
     ],
-    "promptProse": "Captured in a crisp eye-level full-body shot down a bright Chaldea facility corridor, Mash walks briskly toward the viewer cradling a neat stack of paper observation reports in both arms, offering a gentle, dependable smile through her glasses. Even overhead corridor lighting reflects cleanly off the polished floor and hallway panels.",
+    "promptProse": "She leans comfortably beside a padded corridor bench along the observation wall, holding open a thick bound clipboard of observation logs while looking down intently to verify plotted figures. Resting on the bench seat are a slim silver stylus pen, a translucent stylus cup, and a folded paper star chart clipped by metal. Subtle lived-in details soften the clean hallway, including multicolored index tabs jutting from pages, faint pencil notes along a margin, and a dropped paperclip glistening on the tile. To the left angled composite windows reveal sunlit glacial ridges, to the right brushed white panels glow with thin cyan navigation strips, and sliding bulkhead doors recede down the background. Cool mountain daylight reflects along the glass rail against pale blue floor accents in a low-angle diagonal wide shot.",
     "promptTokens": [
+      "leaning beside bench",
+      "reading bound documents",
+      "looking down",
+      "off-camera gaze",
+      "paper observation logs",
+      "clipboard",
+      "padded bench",
+      "silver stylus",
+      "metal binder clip",
+      "index tabs",
+      "paperclip",
+      "star chart",
       "futuristic corridor",
-      "walking",
-      "holding papers",
-      "both arms",
-      "clipboard and reports",
-      "looking at viewer",
-      "gentle smile",
-      "glasses",
-      "bright ceiling lights",
-      "warm indoor lighting",
-      "clean reflections",
-      "full body",
-      "frontal view",
-      "eye level",
-      "depth of field"
+      "angled windows",
+      "glacial snow ridges",
+      "brushed white panels",
+      "cyan status strips",
+      "bulkhead sliding door",
+      "matte tile floor",
+      "glass railing",
+      "cool silver daylight",
+      "pale blue accents",
+      "sci-fi architecture",
+      "low-angle view",
+      "diagonal leading lines",
+      "wide shot",
+      "candid framing",
+      "shallow depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "chaldea_casual",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "In a crisp eye-level full-body shot in a bright futuristic corridor, she walks briskly toward the viewer cradling paper reports in both arms with a gentle smile under clean overhead corridor lights."
+    "animaCaption": "She leans beside a minimalist padded corridor bench, holding a thick bound stack of observation records while looking down intently to check printed logs. A silver stylus, a clipped paper chart, and a sleek tablet rest on the bench seat beside her. Multicolored index tabs, margin scribbles, and a tiny dropped paperclip ground the futuristic corridor. Angled observation windows reveal sunlit snowy ridges on the left, clean white walls with cyan trim line the right, and sliding bulkhead doors vanish behind. Cool silver daylight plays softly against pale cyan floor strips in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.9,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "minimalist corridor bench holding tablet, chart, and stylus",
+        "bbox": [
+          0.58,
+          0.54,
+          0.88,
+          0.86
+        ]
+      },
+      {
+        "caption": "tall angled observation windows revealing bright glacial ridges",
+        "bbox": [
+          0.04,
+          0.02,
+          0.68,
+          0.26
+        ]
+      },
+      {
+        "caption": "sliding metallic bulkhead door with subtle cyan trim strips",
+        "bbox": [
+          0.14,
+          0.72,
+          0.76,
+          0.96
+        ]
+      }
+    ]
   }
 }

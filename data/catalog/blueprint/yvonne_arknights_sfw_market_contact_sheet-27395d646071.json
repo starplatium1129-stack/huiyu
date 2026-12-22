@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "yvonne_arknights_sfw_market_contact_sheet",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 746,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "yvonne_arknights_sfw_market_contact_sheet",
     "characterId": "yvonne_arknights",
     "outfitId": "selfie_casual",
     "title": "伊冯 · 自助照相机吐出四格相纸",
     "category": "终末地街拍",
-    "description": "街市收摊前，伊冯从自助照相机的取纸口抽出刚印好的四格相纸，举到灯箱旁端详。莓粉连帽外套敞开，银扣在梅紫工装短裙腰间一闪。她朝最后一格里自己眯起的眼睛笑了一声。",
+    "description": "入夜的街市闪烁着暖黄灯箱，她蹲坐在自助照相机旁的铁皮踏凳上，捏着刚吐出还带余温的四格相纸举到灯箱边低头端详。",
     "location": "终末地街市自助照相机旁",
-    "action": "抽出四格相纸举到灯箱边低头看",
+    "action": "轻坐在照相机出纸口旁的低矮折叠凳上，双手捏住刚打印出的四格相纸凑近灯箱微光低头细看",
     "timeOfDay": "入夜",
-    "lighting": "灯箱白光照亮相纸和面颊，街口带微弱紫色余光",
-    "camera": "斜侧全身含取纸口",
-    "mood": "觉得自己的表情好笑",
+    "lighting": "夜晚照相机灯箱的冷白荧光与周边市集暖橙灯串交织在金属机身与她的侧脸上",
+    "camera": "略微抬高的斜侧广角，自然带出灯箱标识、出纸槽与热闹夜色背景",
+    "mood": "新奇、轻快、带着市集小冒险与即时显影惊喜的夜晚",
     "sceneTags": [
       "pink_hoodie",
       "white_shirt",
@@ -34,35 +34,80 @@
       "night",
       "full_body"
     ],
-    "promptProse": "Yvonne pulls a fresh strip of four photos from a booth in the closing street market. Her berry-pink hoodie hangs open over a cropped white tee, a silver buckle at the waist of her plum cargo skirt. She tips the paper into the booth light and laughs at her narrowed eyes in the last frame.",
-    "animaCaption": "The strip of photos bends in one hand as she leans closer to see the last frame.",
+    "promptProse": "She sits on a low folding stool beside a compact market photo booth at night, holding a freshly printed four-frame photo strip near the glowing lightbox panel while looking down intently at the images. Beside her rest the brushed metal dispenser slot, a scratched coin return tray, and a worn laminated instruction placard fixed with corner rivets. Details include curled sticker remnants clinging to the booth corner, faint scuff marks near the base panel, and damp asphalt reflecting bright overhead bulbs. To the left, tall metal booth curtains hang sajar against soft interior glow; to the right, bustling evening stalls line the gravel alley with hanging lamps; behind, blurred city signage glows against a dark twilight sky. Cool fluorescent booth light contrasts crisply with warm amber market lanterns as evening breeze sways the curtain hem lightly, in a selevated three-quarter wide shot.",
+    "animaCaption": "She sits on a low stool beside a street photo booth at night, holding a four-frame photo strip near the glowing lightbox while looking down intently. A metal dispenser slot, coin tray, and riveted instruction card anchor the booth. Sticker remnants, base scuffs, and damp asphalt add grit. Booth curtains hang ajar left, lantern-lit market stalls line the alley right, and dark twilight signage glows behind. Cool fluorescent light meets warm market amber in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "pink hoodie",
-      "white shirt",
-      "crop top",
-      "miniskirt",
-      "white socks",
-      "sneakers",
-      "standing",
-      "holding",
-      "paper",
-      "looking down",
-      "smile",
-      "street",
-      "night",
-      "full body"
+      "sitting on folding stool",
+      "looking down at strip",
+      "four-frame photo strip",
+      "glowing lightbox panel",
+      "street photo booth",
+      "metal dispenser slot",
+      "scratched coin tray",
+      "laminated instruction placard",
+      "curled sticker remnants",
+      "booth base scuffs",
+      "damp reflective asphalt",
+      "ajar booth curtain",
+      "lantern-lit market stalls",
+      "gravel evening alley",
+      "hanging market lamps",
+      "blurred night signage",
+      "dark twilight sky",
+      "cool fluorescent glow",
+      "warm amber lanterns",
+      "warm cool contrast",
+      "swaying curtain hem",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "playful night market",
+      "photo background"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "illuminated photo booth lightbox",
+        "bbox": [
+          0.14,
+          0.1,
+          0.64,
+          0.34
+        ]
+      },
+      {
+        "caption": "metal photo dispenser slot",
+        "bbox": [
+          0.58,
+          0.24,
+          0.78,
+          0.38
+        ]
+      },
+      {
+        "caption": "lantern-lit evening market stalls",
+        "bbox": [
+          0.24,
+          0.68,
+          0.68,
+          0.94
+        ]
+      }
     ]
   }
 }

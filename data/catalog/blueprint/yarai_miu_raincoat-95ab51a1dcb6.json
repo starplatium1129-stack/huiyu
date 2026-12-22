@@ -1,42 +1,56 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_raincoat",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2397,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-08T13:25:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "yarai_miu_raincoat",
     "characterId": "yarai_miu",
     "outfitId": "security_uniform",
     "title": "矢来美羽 · 雨后的街角",
     "category": "巡逻",
-    "description": "雨刚停，街角的积水映出招牌。美羽收起伞，回头确认路口已经恢复通行。",
-    "location": "street corner after rain",
-    "action": "美羽收起伞，回头确认路口已经恢复通行",
+    "description": "雨停后的夜晚街角空气清冽，她轻靠在红绿灯旁的护栏上，低头将刚收起的长柄伞轻轻甩干，侧眸确认路口交通已经恢复通畅。",
+    "location": "雨后反光的夜晚城市街角",
+    "action": "侧身轻倚街角低矮金属护栏，双手收拢滴水的透明雨伞，回头确认积水倒映霓虹的十字路口已恢复通行",
     "timeOfDay": "night",
-    "lighting": "storefront light",
-    "camera": "cinematic slightly low three-quarter over-the-shoulder street-corner angle with neon puddle reflections as she looks back smiling, cowboy shot",
-    "mood": "放心",
-    "promptProse": "Captured from a crisp slightly low three-quarter perspective on a rain-washed street corner at dusk, Miu holds a closed umbrella at her side and glances back over her shoulder with a sparkling smile as storefront lights shimmer across sidewalk puddles.",
+    "lighting": "雨后柏油路倒映着红绿灯与便利店暖白灯牌，冷蓝湿光与暖色霓虹在空气里交融清晰",
+    "camera": "略低视角的斜侧广角，借用湿润地面倒影扩大街角纵深感，宽画幅",
+    "mood": "清冽、安心、雨霁后街市重新归于平静的夜色",
+    "promptProse": "She leans against a corner pedestrian guardrail after the rain, securing a rolled wet clear umbrella with both hands while looking to the side toward the clearing intersection. Beside her base sit a small orange traffic cone, a dark cast-iron street bollard, and broad puddles reflecting glowing signal colors. Details include glistening water trails running toward the storm drain, scattered soggy leaves pasted to the curbstone, and faint tire mist lingering in the cool air. To the left, a lit convenience store window warms the damp sidewalk; to the right, striped crosswalk markings fade into reflective asphalt; behind, distant apartment windows twinkle beneath clearing indigo clouds. Cool aquamarine street reflections contrast sharply with warm amber shop light and emerald traffic signals as delicate droplets fall from the folded umbrella tip, in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "rain-slick street corner",
-      "standing",
-      "holding closed umbrella",
-      "looking back",
-      "bright amused smile",
-      "puddle neon reflections",
-      "clearing twilight sky",
-      "evening",
-      "slightly low angle",
-      "over-the-shoulder",
+      "leaning against guardrail",
+      "looking to the side",
+      "rolled clear umbrella",
+      "after rain night street",
+      "pedestrian guardrail",
+      "small orange traffic cone",
+      "cast-iron bollard",
+      "reflective asphalt puddles",
+      "storm drain grate",
+      "soggy fallen leaves",
+      "curbstone water trails",
+      "convenience store window",
+      "striped crosswalk",
+      "distant apartment windows",
+      "clearing indigo clouds",
+      "wet neon reflections",
+      "warm amber shop light",
+      "emerald traffic signal",
+      "cool aquamarine shadows",
+      "falling water droplets",
+      "crisp night air",
+      "low-angle wide shot",
       "three-quarter view",
-      "cowboy shot",
-      "depth of field"
+      "candid framing",
+      "shallow depth of field",
+      "calm urban night",
+      "photo background"
     ],
-    "animaCaption": "Captured from a crisp slightly low three-quarter angle over wet street reflections at dusk, she holds her closed umbrella at her side and looks back over her shoulder with a bright, amused smile.",
+    "animaCaption": "She leans against a corner guardrail after rain, rolling a wet clear umbrella shut while looking sideways at the quiet intersection. A small orange cone, dark bollard, and bright puddles sit nearby. Water trails run to the drain past wet leaves and faint tire mist. A glowing convenience store window warms the sidewalk left, crosswalk lines stretch right, and apartment windows blink under clearing clouds behind. Cool wet reflections meet amber light and emerald signals in a low-angle wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -52,6 +66,41 @@
       "slightly_low_angle",
       "over_the_shoulder",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "small orange traffic cone",
+        "bbox": [
+          0.66,
+          0.62,
+          0.88,
+          0.78
+        ]
+      },
+      {
+        "caption": "convenience store lit window",
+        "bbox": [
+          0.16,
+          0.08,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "reflective corner puddle",
+        "bbox": [
+          0.74,
+          0.36,
+          0.9,
+          0.88
+        ]
+      }
     ]
   }
 }

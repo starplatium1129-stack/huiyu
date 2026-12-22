@@ -1,46 +1,95 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_evening_banquet_reception",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2096,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "amau_ako_evening_banquet_reception",
     "characterId": "amau_ako",
     "outfitId": "midnight_backless_gown",
-    "title": "天雨亚子 · 迎宾晚宴上的优雅行政官",
+    "title": "天雨亚子 · 晚宴廊柱的静歇",
     "category": "礼服名流",
-    "description": "学园政商名流云集的迎宾大宴会厅，璀璨的水晶吊灯倾泻下万道流光。亚子换上一袭深蓝近夜色的露背晚礼服，白皙无瑕的美背在华灯下耀眼夺目。她优雅地端着香槟杯侧身回眸，看到携伴而来的老师时，端庄的面具下悄悄泛起了一抹羞涩的红晕。",
-    "recommendedSize": "832x1216",
-    "location": "luxurious grand ballroom banquet",
-    "action": "她优雅地端着香槟杯侧身回眸，看到携伴而来的老师时，端庄的面具下悄悄泛起了一抹羞涩的红晕",
+    "description": "灯火辉煌的古典宴会厅一侧，她轻倚着洁白的大理石立柱，低头看着手中轻晃的高脚玻璃杯。",
+    "recommendedSize": "1536x960",
+    "location": "华丽典雅的古典宴会厅侧廊",
+    "action": "斜倚大理石廊柱，低头端详杯中泛着微光的香槟气泡",
     "timeOfDay": "night",
-    "lighting": "dazzling sparkling chandelier brilliance and warm golden banquet illumination",
-    "camera": "three quarter view, cowboy shot",
-    "mood": "动情与私密",
-    "promptProse": "Inside a grand academy banquet hall beneath sparkling crystal chandeliers, Amau Ako stands near the draped marble columns in her midnight-blue backless evening gown. Holding a tall flute of pale champagne by the stem, she turns back over her bare shoulder toward the viewer as a faint bashful blush breaks through her formal composure. Warm golden banquet light glints across her silver necklace, the polished floor, and the deep velvet curtains behind her.",
+    "lighting": "水晶吊灯洒下璀璨暖金色光辉，大理石地面与廊柱背面泛着柔和冷影",
+    "camera": "略高角度四分之三宽幅构图，虚化前景宾客桌花",
+    "mood": "华贵、沉稳且略带抽离感",
+    "promptProse": "She leans gracefully against a towering fluted marble column along the quiet perimeter of a grand banquet hall, looking down at delicate bubbles rising inside a slender champagne flute. A round high-top table draped in ivory linen stands nearby, topped with a brass floral centerpiece and a small silver tray. Subtle evening clutter includes folded cream menu cards, an extra crystal goblet, and a stray white rose petal on the gleaming parquet edge. To the left, gilded balcony railings overlook soft chandelier glow; to the right, expansive arched windows mirror distant golden lights against a deep indigo night sky. Warm glittering chandelier light contrasts with cool shadow along the column base as soft ambiance drifts through the hall, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "standing",
-      "looking over shoulder",
-      "holding wine glass",
-      "champagne",
-      "blush",
-      "shy",
-      "ballroom",
-      "chandelier",
-      "marble floor",
-      "curtains",
-      "warm lighting",
-      "night",
-      "three quarter view",
-      "cowboy shot"
+      "leaning against column",
+      "looking down",
+      "off-camera gaze",
+      "fluted marble column",
+      "grand banquet hall",
+      "champagne flute",
+      "rising bubbles",
+      "linen-draped table",
+      "brass centerpiece",
+      "silver tray",
+      "menu cards",
+      "crystal goblet",
+      "white rose petal",
+      "parquet floor",
+      "gilded railing",
+      "crystal chandelier",
+      "arched windows",
+      "indigo night sky",
+      "golden reflection",
+      "warm sparkle",
+      "cool shadow contrast",
+      "refined atmosphere",
+      "evening reception",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "classical interior"
     ],
     "negativeTokens": [],
-    "animaCaption": "Standing beneath the grand ballroom chandeliers in her midnight-blue backless gown, Ako holds a champagne flute and turns back over her bare shoulder with a bashful blush. Warm golden banquet light catches her silver necklace and the draped hall behind her.",
+    "animaCaption": "She leans against a fluted marble column beside a grand banquet hall, looking down at rising bubbles in a champagne flute. A linen-draped round table holds a brass floral centerpiece and a silver tray. Menu cards, an extra goblet, and a fallen white petal clutter the table edge. Gilded balcony rails rise on the left, while tall arched windows mirror golden lights against night on the right. Warm chandelier sparkle contrasts with cool marble shadow in a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.3,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "linen-draped table with brass floral centerpiece and goblets",
+        "bbox": [
+          0.54,
+          0.58,
+          0.9,
+          0.86
+        ]
+      },
+      {
+        "caption": "glowing crystal chandelier above gilded balcony railing",
+        "bbox": [
+          0.09,
+          0.08,
+          0.3,
+          0.42
+        ]
+      },
+      {
+        "caption": "tall arched window mirroring golden hall lights at night",
+        "bbox": [
+          0.16,
+          0.72,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

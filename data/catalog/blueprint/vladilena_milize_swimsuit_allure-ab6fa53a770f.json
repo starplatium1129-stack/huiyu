@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "vladilena_milize_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3310,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "vladilena_milize_swimsuit_allure",
     "characterId": "vladilena_milize",
-    "title": "芙拉蒂蕾娜 · 白银防波堤的知觉同步",
+    "title": "芙拉蒂蕾娜 · 白银防波堤长堤上的海风远眺",
     "category": "夏日海滩",
-    "action": "单手扶在海港铁质栏杆上迎风眺望，银白色长发在海风中激扬如瀑，白皙的脸上带着一丝因首次穿泳装而浮现的羞涩红晕，紫红色眸子转过来看向对方，眼神执着而清澈",
-    "location": "阳光耀眼的白色混凝土海港长堤",
+    "action": "侧身坐在白色混凝土防波堤石阶上，单手轻扶铁栏远眺晴空下的碧海帆影",
+    "location": "阳光耀眼的白色混凝土海港防波堤长堤",
     "timeOfDay": "上午",
-    "lighting": "高明度清爽晨光，银发反光闪闪生辉",
-    "camera": "仰视半身特写，展现白发与海平线、蓝天的广阔对比",
-    "mood": "坚毅纯真、军人端庄下的少女羞涩与信赖",
+    "lighting": "通透的上午海滨日光在白混凝土与海面波光上反射出洁净明亮的冷暖层次",
+    "camera": "略高角度四分之三侧视，开阔海港宽幅景深镜头",
+    "mood": "澄澈、优雅、开阔、海风微凉",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "日光清澈的白色海港长堤。芙拉蒂蕾娜·米利杰换上指挥官军规雅白与普鲁士蓝挂脖泳装，单手搭在防浪栏杆上眺望海天交界。银白长发在海风中翻飞如雪，察觉到你的注视，她转过脸来，带着一丝军装之外的少女羞涩与坚定的信赖，微笑着分享此刻的广袤晴空。",
+    "description": "阳光明澈的白色混凝土海港防波堤上，她侧身坐在略带海风微凉的石阶边缘，指尖轻扶身旁白色铁栏杆远眺碧蓝海面上的点点帆影，氛围清爽而优雅。",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,29 +37,82 @@
       "steadfast_trust"
     ],
     "promptTokens": [
-      "standing",
+      "1girl",
+      "solo",
+      "sitting",
+      "looking to the side",
       "hand on railing",
-      "windblown hair",
-      "blush",
-      "gentle smile",
-      "looking at viewer",
-      "ocean",
-      "blue sky",
-      "outdoors",
+      "breakwater",
+      "concrete steps",
+      "iron railing",
+      "harbor",
+      "white lighthouse",
+      "distant sailboats",
+      "blue sea",
+      "clear sky",
+      "hardcover book",
+      "canvas tote",
+      "water bottle",
+      "linen cloth",
+      "salt stains",
       "morning",
-      "morning light",
-      "close-up",
-      "low angle"
+      "bright sunlight",
+      "sharp shadows",
+      "sea breeze",
+      "sparkling water",
+      "horizon",
+      "coastal scenery",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Vladilena Milizé standing gallantly beside a whitewashed harbor railing beneath a vibrant blue morning sky. She wears a crisp military-inspired halter bikini in immaculate white and Prussian navy with silver emblem accents and a pleated side skirt. Her breathtaking silver hair billows in the offshore gale while her vivid violet eyes turn toward the viewer with an earnest, heartfelt blush.",
-    "animaCaption": "Hand resting on the harbor railing in a white-and-navy halter bikini, she turns toward you with a shy blush as sea wind lifts her silver hair. Crisp morning sunlight gleams against the blue sky.",
+    "promptProse": "She sits sideways on sun-bleached steps of a whitewashed concrete breakwater, resting one hand on the iron railing while looking out toward distant sails on the blue sea. A ribbon-marked hardcover novel sits beside a canvas tote and a chilled bottle of sparkling water along the ledge. Salt stains along concrete cracks, a folded pale linen cloth near her feet, and a stray white feather add coastal realism. A weathered lighthouse beacon and clean railing perspective lead diagonally to the left, while sunlit turquoise ripples dot the harbor horizon on the right. Bright morning sunlight casts sharp geometric railing shadows across pale stone as sea breeze stirs the tide, shot from a slightly elevated three-quarter view in a candid wide shot with depth of field.",
+    "animaCaption": "She sits sideways on white concrete breakwater steps, resting one hand on the iron rail while looking out toward harbor sails. A hardcover novel, canvas tote, and chilled water bottle sit beside her. Salt marks, a folded linen cloth near her feet, and a gull feather soften the bright stone. A white lighthouse and railing stretch to the left, while sunlit blue harbor water sparkles on the right. Crisp morning sun casts geometric shadows as sea breeze ripples the sea, in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [
       "halter bikini",
       "white bikini",
       "bare shoulders",
       "collarbone"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.12,
+      0.28,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "whitewashed concrete breakwater and distant harbor lighthouse",
+        "bbox": [
+          0.06,
+          0.02,
+          0.54,
+          0.25
+        ]
+      },
+      {
+        "caption": "canvas tote bag, hardcover book, and sparkling water bottle",
+        "bbox": [
+          0.6,
+          0.08,
+          0.88,
+          0.27
+        ]
+      },
+      {
+        "caption": "sunlit vibrant blue harbor sea with distant sailboats",
+        "bbox": [
+          0.12,
+          0.65,
+          0.78,
+          0.98
+        ]
+      }
+    ]
   }
 }

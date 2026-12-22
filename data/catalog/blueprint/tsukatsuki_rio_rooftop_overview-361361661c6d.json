@@ -1,51 +1,62 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_rooftop_overview",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 878,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:55:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
-    "action": "俯瞰城市",
+    "action": "斜倚楼顶玻璃护栏远眺，视线落在暮色笼罩的城市天际线上",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "wide shot, rear three-quarter view, rooftop edge and city below visible",
+    "camera": "略微抬高的四分之三角度广角构图，开阔城市全景纵深延展，宽画幅",
     "category": "研讨会日常",
     "characterId": "tsukatsuki_rio",
     "coverageTags": [
       "iconic"
     ],
-    "description": "千年科学学园千米摩天楼顶的天台上，黑色风衣下摆在狂风中猎猎作响。莉音双手插兜俯瞰着脚下整座璀璨的科技之城，红瞳中映着星火——「整座城市的运作逻辑都在我的计算之内。但唯独你……老师，你每一次做出的选择，都会彻底打破我的精密模型呢。」",
+    "description": "傍晚的城市灯火渐次亮起，她斜倚在学院楼顶的透明玻璃护栏边，微风轻扬发梢，目光安静地投向远方交错的科技高楼与晚霞。",
     "id": "tsukatsuki_rio_rooftop_overview",
     "kreaStyleHint": "",
-    "lighting": "城市灯火与暮色",
-    "location": "千年科学学园楼顶",
-    "mood": "王者冷娇",
+    "lighting": "傍晚淡紫晚霞与渐次亮起的都市冷蓝霓虹共同勾勒出宁静轮廓",
+    "location": "千年科学学园傍晚楼顶平台",
+    "mood": "沉静、辽阔、冷静掌控",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "winter_coat",
-    "promptProse": "Framed in a sweeping rear three-quarter wide shot near the edge of a kilometer-high Millennium skyscraper rooftop at dusk, Rio stands with both hands tucked into her black coat pockets as high-altitude wind whips her coat hem, gazing silently down over the glittering futuristic metropolis and glowing neon transit lines below.",
+    "promptProse": "She leans calmly against a sleek tempered-glass rooftop railing, resting one hand on the metallic rail cap while looking away across the glowing modern metropolis far below. Clean geometric concrete planters line the terrace beside a small brushed-metal weather sensor and an unlit floor beacon. Stray windblown petals, subtle rainwater stains, and faint scuff marks dot the pale stone deck. White futuristic rooftop structures anchor the left corner while layered skyscrapers and glowing skybridges recede toward the horizon on the right. Soft indigo twilight meets crisp cyan tower lights and drifting evening clouds in a slightly elevated three-quarter candid wide shot with vast depth of field.",
     "promptTokens": [
-      "skyscraper rooftop",
-      "rooftop ledge",
-      "sprawling futuristic city below",
-      "standing",
-      "hands in coat pockets",
-      "looking down over city",
-      "calm contemplative profile",
-      "high-altitude wind",
-      "fluttering black coat hem",
-      "dusk",
-      "glowing city lights",
-      "neon transit lines",
-      "twilight sky",
-      "wide shot",
-      "rear three-quarter view",
-      "depth of field"
+      "1girl",
+      "leaning on railing",
+      "looking away",
+      "glass railing",
+      "rooftop terrace",
+      "city skyline",
+      "skyscrapers",
+      "skybridge",
+      "concrete planter",
+      "weather sensor",
+      "floor beacon",
+      "stone deck",
+      "windblown petals",
+      "rooftop structure",
+      "indigo twilight",
+      "cyan lights",
+      "evening clouds",
+      "breeze",
+      "minimalist design",
+      "expansive view",
+      "calm atmosphere",
+      "futuristic city",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "sci-fi architecture"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "millennium",
@@ -55,7 +66,42 @@
       "overlook"
     ],
     "timeOfDay": "傍晚",
-    "title": "调月莉音 · 千年楼顶俯瞰",
-    "animaCaption": "In a sweeping rear three-quarter wide shot on a high skyscraper rooftop at dusk, she stands with hands in her coat pockets as wind whips her black coat overlooking glowing futuristic city lights."
+    "title": "调月莉音 · 千年楼顶的暮色俯瞰",
+    "animaCaption": "She leans against a glass rooftop railing, resting one hand on the rail while looking away over the glowing city. Concrete planters, a metal weather sensor, and a floor beacon line the terrace. Windblown petals and light stains dot the stone deck. White rooftop structures anchor the left, while layered skyscrapers and skybridges stretch right. Indigo twilight clouds blend softly with glowing cyan tower lights far below in a slightly elevated three-quarter candid wide shot with vast depth.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "white geometric futuristic rooftop structures framing the left corner",
+        "bbox": [
+          0.1,
+          0.02,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "clean concrete planters and a brushed-metal weather sensor on deck",
+        "bbox": [
+          0.64,
+          0.62,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "layered glowing skyscrapers and skybridges under indigo twilight",
+        "bbox": [
+          0.14,
+          0.7,
+          0.62,
+          0.97
+        ]
+      }
+    ]
   }
 }

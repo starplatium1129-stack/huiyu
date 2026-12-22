@@ -1,42 +1,57 @@
 {
   "kind": "blueprint",
   "id": "shizuka_living_room_sofa_drunk_pout",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2247,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-11-22T02:52:01.228988200+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "shizuka_living_room_sofa_drunk_pout",
     "characterId": "shizuka_hiratsuka",
     "outfitId": "relaxing_home_oversized_sweatshirt",
-    "title": "平冢静 · 客厅沙发落肩卫衣的微醺轻叹",
+    "title": "平冢静 · 客厅沙发深夜微醺轻叹",
     "category": "私密温存",
-    "description": "深夜温暖的单身公寓客厅内，矮桌上摆着已喝空的啤酒罐。平冢静穿着舒适宽松的花灰廓形大卫衣与居家短裤，侧身歪靠在柔软的沙发扶手旁。宽大的卫衣领口自然滑落一侧，露出白皙性感的香肩与优美锁骨。微醺的酒意染红了成熟英丽的面颊，她以单手托腮，眼波迷离地注视着眼前，展露出平日难以见到的可爱娇嗔与成熟女性的微叹。",
-    "recommendedSize": "832x1216",
-    "location": "lived-in cozy bachelor apartment living room with empty beer cans on table",
-    "action": "穿着舒适宽松的花灰廓形大卫衣与居家短裤",
+    "description": "周末深夜温馨杂乱的客厅内，她慵懒地窝坐在旧布艺沙发的转角靠垫里，一手轻搭在膝旁抱枕上，微微歪头望向茶几上排成一排的空啤酒罐。",
+    "recommendedSize": "1536x960",
+    "location": "充满生活气息的单身公寓客厅，矮茶几上摆着数个喝空的啤酒罐",
+    "action": "慵懒窝坐在旧布艺沙发转角软垫中，单手轻抵抱枕边缘，神态微醺地偏头凝视茶几上排开的空啤酒罐",
     "timeOfDay": "night",
-    "lighting": "warm dim floor lamp casting rich amber hues across living room",
-    "camera": "medium shot, eye level",
-    "mood": "动情与反差",
-    "promptProse": "In a warm late-night apartment living room with empty beer cans resting on the coffee table, Shizuka leans sideways against the sofa armrest and props her flushed cheek in her palm. Her eyes look soft and tipsy as she pouts toward the viewer.",
+    "lighting": "电视机散发出幽蓝微光，与身侧暖橘色立灯相互映衬，勾勒出真实的都市深夜独处氛围",
+    "camera": "略低角度的四分之三斜侧广角抓拍，利用前景空罐与遥控器营造极具带入感的居家景深",
+    "mood": "慵懒、放松、充满都市微醺生活气的深夜客厅",
+    "promptProse": "She sinks comfortably into the corner cushions of a plush fabric living room sofa, resting one arm loosely across a soft throw pillow while looking off to the side at empty cans lined up on the low table. In front of her sit four chilled aluminum beer cans, a half-open bag of salted snacks, and a black plastic remote control tossed sideways. A folded soft blanket, scattered coasters, and a magazine rest near her feet. To the left, a tall potted indoor plant reaches toward warm wall art beneath the floor lamp, while faint blue light flickers across the dark hallway and kitchen counter in the right background. Cozy warm amber lamp light blends softly against cool television glow as subtle reflections shimmer across the aluminum cans, captured in a low-angle three-quarter candid wide shot with natural depth of field.",
     "promptTokens": [
-      "sitting",
-      "sofa",
-      "hand on cheek",
-      "drunk",
-      "pout",
-      "heavy blush",
-      "looking at viewer",
-      "beer can",
-      "table",
-      "living room",
-      "night",
-      "warm lighting",
-      "medium shot"
+      "lounging on sofa",
+      "looking to the side",
+      "off-camera gaze",
+      "arm on throw pillow",
+      "plush fabric sofa",
+      "corner sofa cushions",
+      "low wooden table",
+      "empty aluminum beer cans",
+      "salted snack bag",
+      "black remote control",
+      "folded soft blanket",
+      "near her feet",
+      "scattered coasters",
+      "glossy magazine",
+      "tall potted plant",
+      "framed wall art",
+      "warm floor lamp",
+      "cool blue TV glow",
+      "dark hallway",
+      "kitchen counter background",
+      "metallic can reflections",
+      "cozy lived-in apartment",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "relaxed late-night mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Slouched against her apartment sofa armrest beside empty beer cans on the low table, she rests her cheek in one hand with a tipsy flushed pout as her oversized grey sweatshirt slips off one bare shoulder.",
+    "animaCaption": "She sinks into the corner cushions of a plush fabric sofa, arm over a throw pillow while glancing sideways at empty cans on the table. Four aluminum beer cans, a snack bag, and a dark remote sit across the low wood surface. A slipped soft blanket, scattered coasters, and a magazine rest near her feet. A tall potted plant and warm floor lamp stand left, while dim blue TV glow reaches the kitchen counter in the right background. Warm amber light meets cool midnight flicker across metallic cans, framed in a low-angle three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -52,6 +67,41 @@
       "shorts",
       "bare legs"
     ],
-    "nsfwProse": "Her oversized heather-grey sweatshirt hangs loosely off one shoulder to reveal her collarbone and bare shoulder above casual lounge shorts and bare legs."
+    "nsfwProse": "Her oversized heather-grey sweatshirt hangs loosely off one shoulder to reveal her collarbone and bare shoulder above casual lounge shorts and bare legs.",
+    "mossCharacterBox": [
+      0.1,
+      0.24,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "four aluminum beer cans and snack bag on coffee table",
+        "bbox": [
+          0.6,
+          0.6,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "tall potted indoor plant placed beside warm floor lamp",
+        "bbox": [
+          0.1,
+          0.02,
+          0.78,
+          0.22
+        ]
+      },
+      {
+        "caption": "folded soft blanket slipped onto rug near sofa edge",
+        "bbox": [
+          0.7,
+          0.16,
+          0.92,
+          0.38
+        ]
+      }
+    ]
   }
 }

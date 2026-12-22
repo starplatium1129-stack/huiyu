@@ -1,58 +1,64 @@
 {
   "kind": "blueprint",
   "id": "wuwa_camellya_sc04",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3104,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "海风中伸出手掌邀舞，薄纱裙摆飞扬",
+    "action": "侧身坐在海崖天然石阶上，单手轻拢被海风吹起的发丝偏头俯瞰海浪",
     "adult": false,
-    "animaCaption": "Standing on a sea cliff as golden sunset light sweeps across the waves, she extends one hand toward the viewer while the sea breeze lifts her tulle gown and two-tone hair.",
-    "camera": "全身镜头，广角海岸线构图",
+    "animaCaption": "Sitting sideways on a weathered basalt cliff step at sunset, she brushes windblown hair behind her ear while gazing out over foaming waves with an unhurried enigmatic smile. An antique brass storm lantern and fallen crimson camellia blossoms rest on the dark rock beside tufted coastal grass and smooth pebbles. The molten crimson-gold sea horizon opens wide to the left while rugged dark basalt crags tower in cool shadow on the right. Fiery sunset backlighting rims her hair and floating petals in the sea breeze, framed from a slightly elevated three-quarter candid wide angle.",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "索拉里斯日常",
     "characterId": "camellya_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "海浪拍打的黑海岸玄武岩悬崖上，海风吹起椿的象牙白薄纱露背晚礼服与双色长发，她伸出手邀约共舞。",
+    "description": "黄昏赤金晚霞铺满黑海岸外海，椿侧身坐在玄武岩海崖边缘的天然石阶上，单手轻拂被海风吹乱的发梢，微微偏头望向下方翻涌的银白海浪，唇角挂着几分漫不经心的弧度。身旁暗色岩面上放着一盏熄灭的复古铜提灯与几片随风飘落的红山茶花瓣，石阶缝隙长着迎风摇曳的海滨野草与零散碎石，左侧辽阔海平面浸染绯红落日余晖，右侧则是陡峭冷峻的深灰玄武岩崖壁。",
     "id": "wuwa_camellya_sc04",
-    "lighting": "落日熔金逆光与海面波光反射",
-    "location": "黑海岸玄武岩海崖",
+    "lighting": "低垂落日绯金逆光轮廓与深灰海崖冷影",
+    "location": "黑海岸黄昏玄武岩海崖石阶",
     "mature": false,
-    "mood": "浪漫炽烈",
+    "mood": "热烈瑰丽又带着一丝疏离的海岸暮色",
     "negativeTokens": [
       "indoor"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "starlight_gossamer_gown",
-    "promptProse": "On a dramatic basalt cliff overlooking the foaming ocean at sunset, Camellya reaches out an inviting hand as the coastal wind billows the sheer tulle sleeves of her ivory and ruby evening gown.",
+    "promptProse": "She sits sideways on a natural weathered basalt step near the edge of a coastal cliff at sunset, brushing windblown strands of hair behind her ear with one hand as she gazes out over the foaming sea below with an enigmatic, unhurried smile. Resting on the dark rock ledge beside her are an unlit antique brass storm lantern and a small cluster of fallen crimson camellia blossoms. Tufted seaside grass, smooth pebbles, and a discarded ribbon tie mark the crevices of the wind-scoured stone near her feet. The vast ocean horizon glows molten crimson and gold beneath a sinking sun to the left, while rugged slate-grey basalt crags rise sharply in cool shadow on the right. Strong sunset backlighting rims her hair and silhouettes the swirling petals against the dusk mist; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "two-tone hair",
-      "long hair",
-      "ahoge",
-      "evening gown",
-      "backless dress",
-      "white and red dress",
-      "sheer sleeves",
-      "tulle",
-      "standing",
-      "outstretched hand",
-      "looking at viewer",
-      "smile",
-      "wind",
-      "flowing hair",
-      "ocean cliff",
-      "crashing waves",
+      "sitting",
+      "cliff edge",
+      "looking to the side",
+      "hair behind ear",
+      "windblown hair",
+      "enigmatic smile",
+      "basalt rock",
+      "brass lantern",
+      "camellia petals",
+      "floating petals",
+      "coastal grass",
+      "pebbles",
+      "ocean",
+      "foaming waves",
+      "horizon",
+      "sea cliff",
+      "outdoors",
       "sunset",
-      "golden hour",
+      "crimson sky",
       "backlighting",
       "rim light",
-      "full body"
+      "warm and cool contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background"
     ],
-    "recommendedSize": "1344x768",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -67,6 +73,32 @@
       "full body"
     ],
     "timeOfDay": "黄昏",
-    "title": "椿 · 海岸悬崖日落星辉礼裙"
+    "title": "椿 · 暮色玄武岩海崖石阶观浪",
+    "mossCharacterBox": [
+      0.08,
+      0.48,
+      0.97,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Antique brass storm lantern and scattered crimson camellia blossoms resting on a dark basalt rock ledge.",
+        "bbox": [
+          0.62,
+          0.16,
+          0.94,
+          0.44
+        ]
+      },
+      {
+        "caption": "Glowing crimson-gold ocean sunset and foaming surf stretching across the left horizon.",
+        "bbox": [
+          0.1,
+          0.02,
+          0.62,
+          0.42
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "rias_gremory_sfw_wardrobe_pearl_ribbon",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 1289,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "rias_gremory_sfw_wardrobe_pearl_ribbon",
     "characterId": "rias_gremory",
     "outfitId": "sfw_white_bridal_gown",
     "title": "莉雅丝 · 晨光试衣间的珍珠织带",
     "category": "婚纱试装",
-    "description": "落地窗边的更衣间还有些凉。莉雅丝提起珍珠织带的一端，低头把扭起的白缎裙摆顺好。鱼尾裙在木地板上铺出一道柔和的弧，红发垂到肩前，光线落在布面上。",
-    "location": "老宅临窗试衣间",
-    "action": "一手拿起珍珠织带，低头理顺婚纱裙摆",
+    "description": "上午清朗的老宅临窗试衣间内，柔和阳光穿过白纱窗帘洒满地毯，她端坐在软垫矮凳边缘，双手轻捻一串温润珍珠织带垂眸细看。",
+    "location": "古典老宅明亮临窗试衣间，三折古铜镜、浅色帷幔与软垫凳",
+    "action": "优雅坐在丝绒软垫矮凳边缘，一手轻捻柔亮珍珠织带，低头细致打量光洁珠泽",
     "timeOfDay": "上午",
-    "lighting": "高窗进来的柔光映在白缎褶皱和木地板上",
-    "camera": "竖幅侧前全身",
-    "mood": "从容细致",
+    "lighting": "上午清澈日光穿透白纱柔和铺展，在珍珠与古铜镜框上折射暖润高光",
+    "camera": "侧前方微斜的广角构图，借三折镜与窗光营造典雅纵深",
+    "mood": "优雅、温柔、满怀期待的晨间宁静",
     "sceneTags": [
       "wedding_dress",
       "white_dress",
@@ -32,33 +32,82 @@
       "morning",
       "full_body"
     ],
-    "promptProse": "Rias stands in a tall-windowed fitting room, lifting a pearl ribbon with one hand as she straightens the white satin at her feet. Her off-shoulder mermaid wedding gown fans gently across the floorboards, and a loose strand of long crimson hair falls into the pale morning light.",
-    "animaCaption": "The ribbon hangs from her raised hand while she checks the curve of the satin train below.",
+    "promptProse": "She sits poised on the tufted edge of a pale cushioned vanity stool near the tall window, looking down serenely while lifting a delicate strand of luminous pearl ribbon between her fingertips. Arranged neatly on a low marble side table beside her sit an open velvet jewelry box, a small brass pincushion, and a pair of slender silver embroidery scissors. Subtle details soften the corner: coiled silk threads on the rug, faint light flares on hardwood, and gentle ripples in sheer drapes. Along the left side rises a tall hinged antique bronze mirror angled slightly toward the light, while the right opens through tall French panes onto sunlit estate treetops. Bright airy morning daylight wraps gracefully around soft cream plaster walls and warm brass trim, captured in a slightly elevated three-quarter wide shot with clean depth of field.",
+    "animaCaption": "She sits on the tufted edge of a cushioned stool near the tall window, looking down while holding a luminous pearl ribbon between her fingers. An open velvet box, brass pincushion, and silver scissors sit on the marble side table. Stray silk threads, floor light flares, and rippling drapes soften the room. An antique hinged bronze mirror sits left while tall French panes frame sunlit treetops right. Airy morning daylight fills the room in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "wedding dress",
-      "white dress",
-      "off shoulder",
-      "long dress",
-      "holding",
-      "ribbon",
+      "sitting on stool",
       "looking down",
-      "standing",
-      "window",
-      "wooden floor",
-      "morning",
-      "full body"
+      "off-camera gaze",
+      "holding pearl ribbon",
+      "luminous pearl ribbon",
+      "tufted vanity stool",
+      "marble side table",
+      "velvet jewelry box",
+      "brass pincushion",
+      "silver embroidery scissors",
+      "coiled silk threads",
+      "plush woven rug",
+      "antique bronze mirror",
+      "hinged trifold mirror",
+      "sheer window drapes",
+      "french window panes",
+      "sunlit estate treetops",
+      "cream plaster walls",
+      "bright morning daylight",
+      "warm brass highlights",
+      "soft pearl luster",
+      "classical manor interior",
+      "graceful airy mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "delicate morning light"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "marble side table with velvet box and silver scissors",
+        "bbox": [
+          0.58,
+          0.58,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "tall antique hinged bronze mirror angled to window",
+        "bbox": [
+          0.1,
+          0.03,
+          0.8,
+          0.25
+        ]
+      },
+      {
+        "caption": "tall french window panes with sheer sunlit drapes",
+        "bbox": [
+          0.1,
+          0.66,
+          0.52,
+          0.96
+        ]
+      }
     ]
   }
 }

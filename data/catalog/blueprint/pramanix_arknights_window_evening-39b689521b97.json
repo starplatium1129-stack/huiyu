@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "pramanix_arknights_window_evening",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2853,
   "createdAt": "2026-11-04T04:07:12.451480400+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "pramanix_arknights_window_evening",
     "characterId": "pramanix_arknights",
     "outfitId": "lamplight_shawl",
     "title": "初雪 · 灯下的低声交谈",
     "category": "亲密时刻",
-    "description": "灯下的雪光落在她发梢。她回身伸出手，邀请你到窗边，声音轻得像怕惊动这场雪。",
-    "location": "山间客舍",
-    "action": "倚窗回望，伸手邀请对方靠近",
+    "description": "夜晚宁静的山间客舍内，烛光与暖黄壁灯摇曳柔和光影，她斜倚在窗边扶手椅里，微微侧过身抬手轻指桌面热茶，眼神温柔宁静。",
+    "location": "木质山间客舍窗边，深色窗框、暖黄壁灯与远山雪夜",
+    "action": "斜倚坐在窗边木质扶手椅上，一手轻搭扶手微微侧首，含笑望向身侧桌面微光",
     "timeOfDay": "夜晚",
-    "lighting": "一盏暖灯照亮侧脸",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "温暖烛火橘光与窗外清冽深蓝夜空形成安静舒适的冷暖层次",
+    "camera": "略微侧斜的广角构图，借窗光与椅背形成柔和包裹感",
+    "mood": "安详、温柔、适合低声夜话",
     "sceneTags": [
       "leaning against window",
       "reaching toward viewer",
@@ -27,31 +27,80 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "Standing beside a multi-paned parlor window overlooking the village's evening lights, Pramanix extends a warm, welcoming hand toward the viewer with a tender, reassuring smile. A glowing bronze oil lamp on the sill casts rich golden highlights over her silver embroidered robes, while outside, dusk settles in deep indigo over the snowcapped Kjerag peaks.",
-    "animaCaption": "From the frosted mountain lodge window, she turns back with a quiet smile and extends one hand to invite the viewer nearer. Warm amber oil-lamp light grazes her profile against snowy night peaks outside.",
+    "promptProse": "She settles diagonally into a cushioned oak armchair beside the lodge window, looking softly to the side toward the low table while resting one open hand lightly on the wooden armrest. A glass teapot glowing over a small tea warmer, two ceramic cups, and a folded linen napkin sit arranged neatly on the round side table. Subtle lived-in clutter adds intimacy through a brass candleholder with melted wax drips, a closed hardcover novel, and faint steam curling beside the frosted glass corner. On the left, dark carved wood beams and a woven wall tapestry frame the warm corner, while the right opens through tall paned windows onto moonlit snow ridges. Flickering amber candlelight contrasts gently with crisp cobalt nightlight outside, captured in a candid three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She leans back in a cushioned oak armchair by the window, looking softly sideways while resting one hand on the armrest. A glass teapot on a warmer, two ceramic cups, and a folded napkin sit on the round table. A brass candleholder, closed novel, and faint steam curl near the frosted glass. Carved wood beams and a tapestry line the left while moonlit snow ridges appear through the right window. Warm candlelight meets cobalt nightlight in a candid three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "leaning",
-      "window",
-      "outstretched hand",
-      "looking back",
-      "gentle smile",
-      "oil lamp",
-      "snowy mountains",
-      "indoors",
-      "night",
-      "lamplight",
-      "warm lighting",
-      "upper body",
-      "over-the-shoulder"
+      "sitting in armchair",
+      "leaning back",
+      "looking to the side",
+      "off-camera gaze",
+      "oak armchair",
+      "mountain lodge window",
+      "glass teapot",
+      "tea warmer",
+      "ceramic teacups",
+      "folded linen napkin",
+      "brass candleholder",
+      "melted wax drips",
+      "closed hardcover novel",
+      "curling steam",
+      "frosted glass corner",
+      "carved wood beams",
+      "woven wall tapestry",
+      "moonlit snow ridges",
+      "warm candlelight",
+      "cobalt nightlight",
+      "cold warm contrast",
+      "cozy wood grain",
+      "quiet night atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "intimate warmth"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "round table with glass teapot and brass candleholder",
+        "bbox": [
+          0.58,
+          0.56,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "paned lodge window overlooking moonlit snow ridges",
+        "bbox": [
+          0.1,
+          0.58,
+          0.54,
+          0.96
+        ]
+      },
+      {
+        "caption": "dark carved timber beams and wall tapestry",
+        "bbox": [
+          0.12,
+          0.03,
+          0.82,
+          0.25
+        ]
+      }
+    ]
   }
 }

@@ -1,47 +1,97 @@
 {
   "kind": "blueprint",
   "id": "ram_bedside_book",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2055,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "ram_bedside_book",
     "title": "拉姆 · 床边的书",
     "category": "私密时光",
     "outfitId": "ivory_robe",
-    "description": "拉姆穿着浴袍倚坐在床头，书本半合在膝上。台灯还亮着，她看向门口，像是在等一句晚安。",
-    "location": "卧室床边",
-    "action": "倚坐床头看向门口",
+    "description": "静谧柔和的夜晚卧室，暖色床头灯将浅色床品染上温柔微光。她倚靠在床头软枕上，膝头摊放半合的布面精装书，侧目安静望向暖灯。",
+    "location": "夜间柔和暖光下的温馨卧室床边",
+    "action": "倚靠在床头软枕上，膝头摊放半合的布面精装书，侧目望向暖色床头灯",
     "timeOfDay": "夜晚",
-    "lighting": "床头台灯",
-    "camera": "three quarter view, medium shot",
-    "mood": "亲近而安静",
-    "promptProse": "Propped against soft pillows and the dark wooden headboard in her belted ivory bathrobe, Ram rests a half-closed clothbound book lightly across her lap with one hand keeping her place. Hearing quiet footsteps, she lifts her gaze calmly toward the bedroom doorway under the gentle pool of the bedside lamp. Warm amber lamplight traces her cheek, the folded sheets, and the wooden nightstand beside her.",
+    "lighting": "床头暖灯漫射微光与深夜淡蓝阴影交融",
+    "camera": "略高斜侧广角抓拍，床单褶皱柔和虚化",
+    "mood": "娴静慵懒、私密安心",
+    "promptProse": "She reclines gracefully against stacked plush headboard pillows on a neatly layered bed, a half-closed linen hardcover book resting open on a soft blanket draped over her lap as she looks sideways toward a glowing bedside lamp. A small ceramic teacup sits beside a round analog alarm clock on the low walnut nightstand right next to the mattress. A slipped satin page marker, a glass carafe with inverted lid tumbler, and a tiny lavender sprig vase crowd the wooden surface gently. On the left, pleated cream curtains filter soft moonlight along a pale paneled wall, while on the right recessed wooden paneling and warm lamp glow dissolve into cozy night depth. Velvety peach lamp light softens against cool twilight shadows across rumpled sheets as dust drifts faintly near the lampshade, captured from a slightly high oblique candid wide angle.",
     "promptTokens": [
-      "sitting",
-      "on bed",
-      "pillow",
-      "holding book",
-      "book",
-      "looking at viewer",
-      "bedroom",
-      "nightstand",
-      "lamp",
-      "warm lighting",
-      "night",
-      "indoors",
-      "three quarter view",
-      "medium shot"
+      "reclining against pillows",
+      "leaning on headboard",
+      "looking to the side",
+      "off-camera gaze",
+      "half-open hardcover book",
+      "linen book cover",
+      "page marker",
+      "soft blanket",
+      "plush white pillows",
+      "rumpled bed sheets",
+      "bedside table lamp",
+      "analog alarm clock",
+      "walnut nightstand",
+      "small ceramic teacup",
+      "glass water carafe",
+      "dried flower vase",
+      "pleated cream curtains",
+      "dim moonlight",
+      "paneled bedroom wall",
+      "cozy bedroom",
+      "warm peach lamp glow",
+      "cool night shadows",
+      "gentle fabric folds",
+      "tranquil evening",
+      "slightly elevated angle",
+      "oblique wide shot",
+      "candid framing",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Leaning back against the headboard in her ivory bathrobe with a half-closed book resting on her lap, Ram looks calmly toward the doorway. Warm bedside lamplight softens the pillows and shadows of the quiet bedroom.",
+    "animaCaption": "She leans comfortably against thick headboard pillows beneath a soft blanket, keeping a half-open clothbound book resting over her lap while looking sideways toward the warm bedside lamp. A classic analog alarm clock and small teacup sit neatly on the wooden nightstand beside her. A curled page marker, glass water tumbler, and delicate dried flower bud vase tidy the nightstand corner. On the left, tall draped curtains glow dimly in cool moonlight, while warm lamp tones wrap the headboard and wall to the right. Soft amber light balances tranquil blue shadows across gentle sheet folds, shot from an elevated candid wide angle.",
     "characterId": "ram",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.24,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm fabric-shaded bedside lamp glowing on a dark walnut nightstand",
+        "bbox": [
+          0.22,
+          0.68,
+          0.64,
+          0.9
+        ]
+      },
+      {
+        "caption": "half-open clothbound hardcover book with slim page marker resting on soft blanket",
+        "bbox": [
+          0.58,
+          0.34,
+          0.8,
+          0.6
+        ]
+      },
+      {
+        "caption": "small round analog alarm clock beside tiny glass vase on wooden surface",
+        "bbox": [
+          0.58,
+          0.66,
+          0.8,
+          0.82
+        ]
+      }
+    ]
   }
 }

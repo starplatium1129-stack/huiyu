@@ -1,46 +1,95 @@
 {
   "kind": "blueprint",
   "id": "frenda_street_cafe_crepe_date_tease",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2305,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "frenda_street_cafe_crepe_date_tease",
     "characterId": "frenda_seivelun",
     "outfitId": "casual_sweet_hoodie_denim",
-    "title": "芙兰达 · 街头露天甜品桌的奶油沾鼻尖",
+    "title": "芙兰达 · 街头露天甜品桌的奶油可丽饼",
     "category": "假日出行",
-    "description": "学园都市繁华商业街的遮阳伞下，芙兰达鼻尖沾了一点草莓可丽饼奶油。当你失笑伸手替她擦拭并抿进口中时，金发少女瞬间整张脸涨红，慌乱地挥舞小拳头假装生气。",
-    "recommendedSize": "832x1216",
+    "description": "阳光明媚的午后，白色大遮阳伞覆盖着街边露天甜品桌。她坐在藤编小椅上，双手捧着沾满奶油的草莓可丽饼，带着羞怯笑意低头端详。",
+    "recommendedSize": "1536x960",
     "location": "sunny outdoor pedestrian cafe under large white umbrella",
-    "action": "被替擦掉鼻尖奶油并抿入口中，金发少女瞬间满脸涨红捂住脸颊",
+    "action": "坐在遮阳伞下露天甜品桌前，捧着沾满奶油的草莓可丽饼害羞低头",
     "timeOfDay": "afternoon",
-    "lighting": "bright cheerful sunlit afternoon dappling through parasol",
-    "camera": "close-up",
-    "mood": "傲娇与动情",
-    "promptProse": "At a sunny cafe table, blonde Frenda Seivelun blushes furiously with wide blue eyes as partner wipes sweet cream from her nose.",
+    "lighting": "bright filtered midday sunlight under canvas umbrella with dappled leaf shadows on pavement",
+    "camera": "slightly elevated three-quarter candid wide shot, airy street bokeh",
+    "mood": "sweet, bright, playful",
+    "promptProse": "Sitting happily on a curved woven bistro chair under a wide canvas umbrella, she cradles a paper-wrapped strawberry crepe topped with fluffy cream and looks shyly downward at it. A round white marble-top table holds a glass carafe of iced citrus water, a brass napkin dispenser, and a tiny potted succulent beside her elbow. Crumpled wax paper corners, a small plastic spoon, and a couple of scattered strawberry crumbs rest casually near the table edge. Cobblestone sidewalk planters bloom along the left promenade, striped café awnings shade the right storefront, and sunlit pedestrians stroll past softly blurred in the background. Soft white umbrella diffusion balances bright midday sun against crisp cool pavement shadows as a light breeze lifts the umbrella fringe, shot from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "sitting",
-      "outdoor cafe",
-      "white parasol",
-      "cafe table",
+      "sitting on bistro chair",
+      "holding crepe",
+      "looking down",
+      "off-camera gaze",
       "strawberry crepe",
-      "cream on nose",
-      "heavy blush",
-      "flustered pout",
-      "wide eyes",
-      "looking at viewer",
-      "dappled sunlight",
-      "warm afternoon light",
+      "whipped cream",
+      "paper cone wrapper",
+      "white marble table",
+      "canvas cafe umbrella",
+      "glass water carafe",
+      "citrus slices",
+      "brass napkin dispenser",
+      "potted succulent",
+      "plastic spoon",
+      "wax paper",
+      "cobblestone promenade",
+      "flower planters",
+      "striped awnings",
+      "distant pedestrians",
+      "filtered sunlight",
+      "dappled leaf shadows",
+      "gentle breeze",
+      "outdoor cafe",
+      "slightly elevated angle",
       "three-quarter view",
-      "eye level"
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "At a street cafe table under a white parasol with crepe cream on her nose, she flushes crimson and pouts in flustered surprise. Dappled afternoon sunlight dances across her wide blue eyes.",
+    "animaCaption": "She sits on a woven bistro chair beneath a broad white umbrella, holding a paper-wrapped strawberry cream crepe while looking down shyly. On the marble bistro table sit a glass carafe of citrus water, a brass napkin dispenser, and a small potted succulent. Folded wax paper, a tiny spoon, and stray crumbs sit loosely near the metal rim. Flower planters line the left walkway, striped cafe awnings shade the right shop, and sunlit passersby blur gently behind. Filtered white canvas light contrasts with dappled pavement shadows as wind stirs the umbrella edge in a slightly elevated wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.14,
+      0.32,
+      0.9,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "round marble cafe table with glass water carafe and potted succulent",
+        "bbox": [
+          0.58,
+          0.14,
+          0.88,
+          0.38
+        ]
+      },
+      {
+        "caption": "blooming cobblestone sidewalk flower planter on the left",
+        "bbox": [
+          0.34,
+          0.02,
+          0.78,
+          0.2
+        ]
+      },
+      {
+        "caption": "large white canvas cafe umbrella canopy above the table",
+        "bbox": [
+          0.02,
+          0.18,
+          0.14,
+          0.88
+        ]
+      }
+    ]
   }
 }

@@ -1,48 +1,63 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_swimsuit_pool",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 902,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "戴耳麦端果汁站立",
+    "action": "坐在泳池边木质躺椅上，低头端详小圆桌上的冰镇果汁与波光",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "slightly low three-quarter poolside angle with bright water reflections and sunglasses glint, medium shot",
+    "camera": "略高角度四分之三宽幅构图，展现开阔池面与明快夏日层次",
     "category": "泳装夏日",
     "characterId": "asuma_toki",
     "coverageTags": [
       "daily"
     ],
-    "description": "夏日湛蓝的度假泳池边，时身穿蓝白配色的特工分体泳装，腰间依然严谨地系着战术小包，手里端着一杯椰汁。她面无表情地戴着遮阳镜——「泳池区域警戒无异常……主人，时已经做好了随时为您下水排查危险的准备，Peace ✌️。」",
+    "description": "晴朗白昼的露天泳池边，她坐在蓝白条纹的沙滩躺椅上，低头看着小圆桌上插着吸管的冰镇橙汁玻璃杯。",
     "id": "asuma_toki_swimsuit_pool",
     "kreaStyleHint": "",
-    "lighting": "泳池反光与阳光",
-    "location": "千年夏日泳池",
-    "mood": "冷娇脱线",
+    "lighting": "明媚阳光直射湛蓝池水，跳跃的水波光斑映亮白色池边遮阳伞与木甲板",
+    "location": "阳光璀璨的现代露天泳池甲板",
+    "mood": "冷静、清凉而惬意",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "swimsuit",
-    "promptProse": "Shot from a cool, slightly low three-quarter angle along the bright swimming pool deck, Toki stands on covert watch holding a chilled coconut drink as summer sunlight and water reflections gleam across her swimsuit and tactical belt.",
+    "promptProse": "She reclines calmly on a sleek teak poolside lounger shaded beneath a wide cream patio umbrella, looking down thoughtfully at a tall glass of chilled citrus juice resting on a low side table. Condensation streams down the clear glass beside a bright paper straw, a pair of dark sunglasses, and a compact white wireless earpiece case. Realistic poolside clutter includes a neatly folded linen cloth draped over the chair corner, a plastic key band, and faint wet ripples along the pale stone deck coping. To the left, shimmering turquoise pool water reflects clear sky and white lane floats; to the right, potted palms border frosted glass resort cabanas under crisp afternoon clouds. Bright direct sunlight contrasts gracefully with cool blue umbrella shade as gentle breeze sways the palm fronds, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "pool",
-      "sunglasses",
-      "coconut drink",
-      "standing",
-      "headset",
-      "holding drink",
-      "sunlight",
-      "water reflection",
-      "medium shot",
-      "from below",
-      "slightly low angle",
+      "reclining on lounger",
+      "looking down",
+      "off-camera gaze",
+      "outdoor swimming pool",
+      "teak lounger",
+      "cream patio umbrella",
+      "citrus juice glass",
+      "paper straw",
+      "condensation",
+      "dark sunglasses",
+      "earpiece case",
+      "side table",
+      "folded linen cloth",
+      "plastic key band",
+      "stone deck coping",
+      "turquoise pool water",
+      "lane floats",
+      "potted palms",
+      "glass cabanas",
+      "summer clouds",
+      "direct sunlight",
+      "cool umbrella shade",
+      "water shimmer",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "millennium",
@@ -56,7 +71,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "白天",
-    "title": "飞鸟马时 · 泳池潜伏任务",
-    "animaCaption": "Shot from a cool slightly low three-quarter poolside angle, she surveys the sunlit deck with sunglasses and coconut drink in hand."
+    "title": "飞鸟马时 · 泳池边的夏日饮品",
+    "animaCaption": "She reclines on a teak poolside lounger beneath a cream patio umbrella, looking down at chilled citrus juice on a side table. Condensation beads the glass beside a straw, dark sunglasses, and a small wireless earpiece case. A folded linen cloth, plastic key band, and wet ripples add relaxed poolside clutter. Turquoise water and lane floats sparkle left, while potted palms border glass cabanas right. Bright sunlight contrasts with cool umbrella shade as palms sway in an elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall glass of citrus juice, sunglasses, and earpiece case on table",
+        "bbox": [
+          0.54,
+          0.58,
+          0.8,
+          0.84
+        ]
+      },
+      {
+        "caption": "sparkling turquoise pool water with white floating lane lines",
+        "bbox": [
+          0.34,
+          0.04,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "wide cream patio umbrella shading poolside deck",
+        "bbox": [
+          0.09,
+          0.14,
+          0.26,
+          0.82
+        ]
+      }
+    ]
   }
 }

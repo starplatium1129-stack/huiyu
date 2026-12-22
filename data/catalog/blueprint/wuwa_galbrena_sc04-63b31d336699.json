@@ -1,53 +1,67 @@
 {
   "kind": "blueprint",
   "id": "wuwa_galbrena_sc04",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3804,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "坐于营地木箱双手捧热咖啡杯，火光映照柔和微笑",
+    "action": "坐于星空荒原营地木箱上双手捧着热锡杯咖啡，凝望跳动篝火浅笑",
     "adult": false,
-    "animaCaption": "Seated on a wooden crate beside a crackling campfire beneath a starry canyon sky, she wraps both gloved hands around a warm tin mug and offers a rare, gentle smile.",
-    "camera": "中近景，平视",
+    "animaCaption": "She sits on a weathered wooden supply crate cupping a tin mug of hot coffee, gazing sideways toward the crackling campfire with a soft smile. A soot-darkened kettle hangs above bright embers near a rolled canvas bedroll and a low camp stool. Dry twigs, a metal lid, and ash specks rest scattered across dusty stones near her feet. Tall canyon cliffs frame the starry right background, while stacked expedition crates anchor the left shadow edge. Warm orange firelight contrasts sharply with deep indigo night shadows as sparks drift upward in a low-angle candid wide shot.",
+    "camera": "低角度斜侧宽景，火星漂浮深景深",
     "category": "索拉里斯日常",
     "characterId": "galbrena_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "群星璀璨的荒原峡谷营地里，跃动的篝火驱散夜寒，嘉贝莉娜披着靛蓝几何纹羊毛斗篷坐在木箱上，手捧搪瓷咖啡杯难得露出柔和笑意。",
+    "description": "繁星低垂的荒原峡谷营地里，她坐在厚实的木质补给箱上双手捧着滚烫锡杯，安静凝望跳动的篝火微露浅笑。",
     "id": "wuwa_galbrena_sc04",
-    "lighting": "篝火暖橙跃动火光与深蓝银河夜空对比",
+    "lighting": "篝火炽热橘红火光与深蓝星空荒原冷夜形成鲜明戏剧对比",
     "location": "荒原峡谷星空篝火营地",
     "mature": false,
-    "mood": "外冷内暖",
+    "mood": "旷达、温暖、野性宁静",
     "negativeTokens": [
       "crowd"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "campfire_wool_poncho",
-    "promptProse": "Beside a crackling campfire in a quiet rocky canyon under the Milky Way, Galbrena wears a heavy charcoal-and-indigo woven poncho and holds a steaming tin mug with a softened, genuine smile.",
+    "promptProse": "She sits on a weathered wooden supply crate cradling a dented tin coffee mug in both hands, gazing sideways into a crackling desert campfire with a faint relaxed smile. A blackened metal kettle hangs over glowing embers beside a rugged canvas bedroll and a low folding stool across the dusty ground. Scattered dry twigs, a loose metal canteen lid, and stray ash flecks litter the flat sandstone rocks near her feet. Jagged red-rock canyon walls rise sharply into the dark right background beneath a brilliant band of stars, while a parked expedition crate stack anchors the left edge. Fiery amber flames contrast vividly against cold indigo desert shadows as glowing sparks spiral upward in a low-angle candid wide shot.",
     "promptTokens": [
-      "blue streaks",
-      "medium hair",
-      "poncho",
-      "blue and black",
-      "black sweater",
-      "pants",
-      "gloves",
-      "sitting on wooden crate",
-      "campfire",
-      "holding tin mug",
-      "gentle smile",
-      "looking at viewer",
-      "rocky canyon",
-      "starry night",
-      "warm firelight",
-      "medium close-up"
+      "sitting on crate",
+      "cupping tin mug",
+      "gazing at fire",
+      "off-camera gaze",
+      "wasteland canyon camp",
+      "crackling campfire",
+      "glowing embers",
+      "wooden supply crate",
+      "dented tin mug",
+      "soot-darkened kettle",
+      "canvas bedroll",
+      "camp stool",
+      "dry twigs",
+      "canteen lid",
+      "sandstone rocks",
+      "canyon cliffs",
+      "starry night sky",
+      "expedition crates",
+      "amber firelight",
+      "indigo night shadows",
+      "rising sparks",
+      "faint smile",
+      "desert solitude",
+      "outdoor warmth",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid composition",
+      "depth of field",
+      "cinematic night",
+      "rugged landscape"
     ],
-    "recommendedSize": "1344x768",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",
@@ -61,6 +75,41 @@
       "medium close-up"
     ],
     "timeOfDay": "夜晚",
-    "title": "嘉贝莉娜 · 荒原篝火旁披靛蓝羊毛斗篷煮咖啡"
+    "title": "嘉贝莉娜 · 荒原篝火旁的深夜热咖啡",
+    "mossCharacterBox": [
+      0.19,
+      0.31,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "crackling campfire with glowing embers and blackened kettle",
+        "bbox": [
+          0.48,
+          0.03,
+          0.92,
+          0.3
+        ]
+      },
+      {
+        "caption": "jagged canyon cliffs rising under dense starry night sky",
+        "bbox": [
+          0.04,
+          0.69,
+          0.56,
+          0.97
+        ]
+      },
+      {
+        "caption": "rolled canvas bedroll and camp stool on dusty ground",
+        "bbox": [
+          0.64,
+          0.7,
+          0.94,
+          0.95
+        ]
+      }
+    ]
   }
 }

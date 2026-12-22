@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "scathach_summer_beach_black_bikini",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 246,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "scathach_summer_beach_black_bikini",
-    "title": "斯卡哈 · 夏海黑纱的女王度假",
+    "title": "斯卡哈 · 夏海遮阳伞下的女王度假",
     "category": "海滨度假",
     "characterId": "scathach_fate",
-    "description": "黑色细带比基尼勾勒出斯卡哈经年武艺淬炼出的完美身段，紫色的薄纱罗裙在腰际松松打结。她斜倚在沙滩遮阳伞下，长发铺满白沙如夜色倾泻，指间摇晃着一杯冰镇果汁——「不死者连晒伤都不会有……不过，你若想替我补涂防晒，倒也不必客气。」",
+    "description": "正午海风拂过南方群岛白沙海滩，她斜倚在宽大遮阳伞下的亚麻垫上，一手支撑身体一手轻摇插着柠檬片的冰果汁，侧首望向波光粼粼的蔚蓝海面。",
     "location": "南方群岛白沙海滩",
-    "action": "斜倚遮阳伞下摇晃果汁，黑比基尼紫纱裙，长发铺白沙望向你",
+    "action": "斜倚在遮阳伞下亚麻垫上，一手撑身一手轻摇冰果汁，侧望蔚蓝海面",
     "timeOfDay": "正午",
-    "lighting": "炽白阳光与碧海反光，肌肤泛着健康光泽",
-    "camera": "medium shot, lounging under parasol, tropical sea sparkle, teasing mood",
-    "mood": "女王惬意、挑逗从容",
+    "lighting": "正午明朗阳光穿透遮阳伞边缘，冷调伞荫与炽亮海面反光形成鲜明对照",
+    "camera": "low-angle three-quarter candid wide shot, expansive coastal depth of field",
+    "mood": "慵懒、明快、夏日光感充沛",
     "sceneTags": [
       "tropical_beach",
       "parasol_shade",
@@ -29,26 +29,41 @@
       "summer_light",
       "medium_shot"
     ],
-    "promptProse": "Scathach reclines on the folded towel under the parasol, one hand supporting her, the other holding juice; the sea glitters beyond the cool shade.",
+    "promptProse": "She reclines on a wide linen mat beneath a striped beach umbrella, looking sideways out toward the shimmering sea while swirling a tall glass of iced citrus juice. A woven wicker tote, a pair of round sunglasses, and a sweating condensation-covered pitcher sit neatly in the foreground sand. Scattered beside the mat are half-buried seashells, a paperback novel weighted down by a smooth pebble, and loose dry sand grains near her feet. To the left, the angled wooden pole and scalloped edge of the umbrella cast sharp shade, while turquoise waves and a distant volcanic headland stretch across the right background. Crisp midday sunlight glints off ice cubes as a warm sea breeze lifts stray hair, captured in a low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
       "reclining",
-      "beach",
-      "parasol",
-      "towel",
-      "holding glass",
-      "juice",
-      "looking at viewer",
-      "teasing smile",
-      "ocean",
-      "parasol shade",
-      "sunlight",
-      "medium shot",
-      "eye level"
+      "leaning on hand",
+      "looking sideways",
+      "gazing at ocean",
+      "iced citrus juice",
+      "condensation glass",
+      "lemon slice",
+      "linen mat",
+      "beach umbrella",
+      "wicker tote",
+      "round sunglasses",
+      "frosted pitcher",
+      "paperback book",
+      "smooth pebble",
+      "seashells",
+      "white sand",
+      "near her feet",
+      "turquoise waves",
+      "ocean foam",
+      "distant headland",
+      "midday sunlight",
+      "sharp shade",
+      "sun glints",
+      "summer breeze",
+      "bright contrast",
+      "coastal horizon",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -59,6 +74,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "Reclining under the parasol on white sand in her black bikini and purple sarong, she props herself on one hand while swirling chilled juice with a teasing smile. Midday sunlight sparkles on the sea beyond the shade."
+    "animaCaption": "She reclines on a linen mat under a beach umbrella, gazing sideways at the turquoise sea while swirling iced citrus juice. A wicker tote, round sunglasses, and a frosted pitcher rest on the white sand nearby. Everyday clutter includes scattered seashells, a pebble-weighted paperback, and windblown sand near her feet. The umbrella pole frames the left edge while rolling ocean waves and a distant headland open across the right background. Bright midday sun contrasts with cool shade as ice clinks gently in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.84,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall glass pitcher and wicker tote resting on the white sand",
+        "bbox": [
+          0.58,
+          0.08,
+          0.9,
+          0.3
+        ]
+      },
+      {
+        "caption": "a striped beach umbrella casting shade overhead",
+        "bbox": [
+          0.02,
+          0.04,
+          0.34,
+          0.68
+        ]
+      },
+      {
+        "caption": "a shimmering turquoise sea and distant coastal headland",
+        "bbox": [
+          0.34,
+          0.72,
+          0.68,
+          0.98
+        ]
+      }
+    ]
   }
 }

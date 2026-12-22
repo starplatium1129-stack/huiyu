@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "violet_evergarden_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3525,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-11-22T03:52:49.080019200+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "violet_evergarden_lingerie_whisper",
     "characterId": "violet_evergarden",
-    "title": "薇尔莉特·伊芙加登 · 打字机旁的银臂温存",
+    "title": "薇尔莉特·伊芙加登 · 打字机旁的静夜来信",
     "category": "私密内衣",
-    "action": "坐在古董打字机前，修长的银色义肢手指正小心翼翼地抚过刚打好的情书羊皮纸，金色盘发微微松散，宝石蓝眼眸纯净如初融之海，静静凝视着走近的少佐。",
-    "location": "C.H邮政公司阁楼寝室，桌上摆着翡翠胸针与一束盛开的紫罗兰",
+    "action": "安静坐在古董打字机前的圆凳上，指尖轻抚刚键入完毕的羊皮纸信笺，视线垂向桌面翡翠胸针与紫罗兰花束",
+    "location": "欧式复古阁楼书房寝室，古董机械打字机、斜顶木窗与花瓶",
     "timeOfDay": "深夜替人代写情书告罄后",
-    "lighting": "桌面黄铜绿罩台灯在羊皮纸与金发上投下典雅温润的暖光，义肢金属关节反射出冷银光辉",
-    "camera": "front view, medium shot",
-    "mood": "从战场杀戮兵器蜕变为懂得爱为何物的人偶，凄美、圣洁而纯粹至极",
+    "lighting": "暖黄煤油风桌灯柔和照亮纸面与木纹，斜窗外洒入幽蓝月光",
+    "camera": "略高角度四分之三广角取景，典雅浅景深",
+    "mood": "纯净、温柔、怀旧、宁静",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "C.H邮政公司阁楼寝室，桌上摆着翡翠胸针与一束盛开的紫罗兰。坐在古董打字机前，修长的银色义肢手指正小心翼翼地抚过刚打好的情书羊皮纸，金色盘发微微松散，宝石蓝眼眸纯净如初融之海，静静凝视着走近的少佐。 她微微抬眸轻语——“少佐……通过为无数人书写爱意，我终于渐渐明白了这个词的重量。今夜……我也想将这句话，传达给您。”",
+    "description": "邮政公司阁楼寝室深夜微亮，她坐在古董打字机前，轻抚刚打印完毕的羊皮纸信笺，静望桌上翡翠胸针与紫罗兰。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,24 +40,37 @@
       "front_view"
     ],
     "promptTokens": [
-      "sitting",
-      "wooden desk",
-      "typewriter",
-      "letter",
+      "sitting upright",
+      "wooden stool",
+      "looking down",
+      "antique typewriter",
+      "parchment letter",
+      "attic bedroom",
+      "oak writing table",
       "emerald brooch",
-      "violets",
-      "flower vase",
-      "gentle smile",
-      "looking at viewer",
-      "attic",
-      "desk lamp",
-      "warm lighting",
-      "front view",
-      "medium shot"
+      "folded linen cloth",
+      "purple violets",
+      "glass vase",
+      "brass desk lamp",
+      "envelopes",
+      "wax seal stamp",
+      "sealing wax",
+      "china teacup",
+      "timber rafters",
+      "dormer window",
+      "moonlight",
+      "lace curtains",
+      "wooden trunk",
+      "warm amber light",
+      "silver window light",
+      "dust motes",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "In her warm lamp-lit C.H. Postal attic room beside fresh violets and her cherished emerald brooch, Violet rests her articulated silver fingers lightly beside a half-written letter in the typewriter and offers a quiet, hard-won smile.",
-    "animaCaption": "Seated at her wooden attic desk before an antique typewriter, half-typed parchment letter, emerald brooch, and bouquet of fresh violets, she turns with a serene heartfelt smile wearing a Victorian ivory lace-trimmed slip nightgown accented with a forest-green velvet bust bow.",
+    "promptProse": "She sits on a wooden stool before an antique typewriter, looking down at a freshly typed parchment letter beneath her fingertips. A scarred oak table holds an emerald brooch on a folded linen cloth, a vase of purple violets, and a brass desk lamp. Blank envelopes, a wax seal stamp with crimson wax, and a china teacup clutter the far corner. Attic rafters frame a dormer window over moonlit roofs on the left, while lace curtains and a wooden trunk sit in the right background. Warm lamplight bathes the brass against cool silver window light as dust floats in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "She sits on a wooden stool at an antique typewriter, looking down gently at a freshly typed parchment letter. An oak table holds an emerald brooch on a folded linen cloth, purple violets, and a brass desk lamp. Blank envelopes, a wax seal stamp, red sealing wax, and a teacup clutter the desk corner. Attic rafters frame a moonlit dormer window on the left, while a wooden trunk fills the right background. Warm lamplight meets cool silver moonlight as dust drifts in a slightly elevated three-quarter view, candid wide shot.",
     "nsfwTokens": [
       "white nightgown",
       "ivory dress",
@@ -67,6 +80,41 @@
       "bare shoulders"
     ],
     "nsfwProse": "She wears a floor-length Victorian ivory slip gown edged with delicate lace and a small forest-green velvet ribbon bow at the bust.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.25,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "Brass desk lamp and clear vase of fresh purple violets",
+        "bbox": [
+          0.36,
+          0.73,
+          0.74,
+          0.94
+        ]
+      },
+      {
+        "caption": "Sloped attic dormer window glowing with cool moonlight",
+        "bbox": [
+          0.04,
+          0.02,
+          0.48,
+          0.24
+        ]
+      },
+      {
+        "caption": "Vintage wooden trunk sitting softly in shadowed corner",
+        "bbox": [
+          0.66,
+          0.76,
+          0.9,
+          0.96
+        ]
+      }
+    ]
   }
 }

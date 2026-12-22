@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "fiammetta_arknights_window_seat",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2983,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "fiammetta_arknights_window_seat",
     "characterId": "fiammetta_arknights",
     "outfitId": "cafe_cardigan",
     "title": "菲亚梅塔 · 靠窗的位置",
     "category": "亲密时刻",
-    "description": "你提议下次再来，她低头喝了口咖啡，抬眼时脸上有点热，却还是认真说了声好。",
+    "description": "傍晚的咖啡馆里，暖橙色夕阳透过宽大的玻璃窗洒在桌面上。她坐在靠窗座位双手捧着温热瓷杯，微侧脸望向窗外绚丽的晚霞。",
     "location": "咖啡馆",
-    "action": "捧杯侧身，带一点羞意看向镜头",
+    "action": "坐在夕阳靠窗座位双手捧杯，侧颜望向窗外晚霞",
     "timeOfDay": "傍晚",
-    "lighting": "落日暖光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "warm sunset amber streaming through window against cool shaded cafe interior",
+    "camera": "slightly angled side three-quarter candid wide shot, shallow depth of field",
+    "mood": "calm, golden, reflective",
     "sceneTags": [
       "sitting",
       "holding coffee cup",
@@ -28,30 +28,80 @@
       "sunset light",
       "medium close-up"
     ],
-    "promptProse": "Sitting at a cozy window seat in a sunset-drenched café, Fiammetta gently cradles a warm coffee cup, looking toward the viewer with a shy, endearing blush and a quiet smile. Golden hour light spills across her face and the wooden table, illuminating floating dust motes and creating a warm, comfortable atmosphere of shared, unspoken warmth.",
-    "animaCaption": "Seated by a sunlit cafe window, she cradles a warm coffee cup in both hands and turns toward the viewer with a shy blush and quiet smile. Golden sunset light spills across the wooden table and floating dust motes.",
+    "promptProse": "Sitting quietly on a curved cushioned chair beside a tall cafe window, she cradles a warm ceramic mug with both hands and gazes sideways out toward the glowing sunset clouds. A small matte saucer, a glass tumbler of amber iced water, and a folded linen cloth rest smoothly on the sunlit walnut tabletop. A tiny silver spoon, a brown sugar packet, and faint circular cup rings sit casually near the window sill. Sheer pale curtains billow faintly along the left window frame, bookshelves and green potted ferns fill the right wall, and glowing amber rooftops fade into the dusk background. Rich golden-orange sunset rays slash across cool muted interior shadows while delicate steam wisps curl from the mug, captured in a slightly angled three-quarter candid wide shot.",
+    "animaCaption": "She sits on a cushioned cafe chair beside a tall window, cradling a ceramic mug in both hands while gazing sideways at sunset clouds. On the sunlit walnut table sit a matte saucer, a glass of water, and a folded linen cloth. A small silver spoon, a sugar packet, and faint cup rings mark the wooden edge near the sill. Sheer curtains sway along the left glass, bookshelves and potted ferns line the right wall, and warm rooftops glow faintly beyond. Orange sunset beams cut through cool shadowed interiors as thin steam lifts in a slightly angled three-quarter candid wide shot.",
     "promptTokens": [
-      "sitting",
-      "cafe window seat",
-      "wooden table",
-      "holding coffee cup",
-      "both hands",
-      "looking at viewer",
-      "shy blush",
-      "soft smile",
-      "dust motes",
-      "golden hour",
-      "warm sunset light",
+      "sitting by window",
+      "cupping mug",
+      "looking out window",
+      "off-camera gaze",
+      "side profile",
+      "ceramic coffee mug",
+      "rising steam",
+      "matte saucer",
+      "glass water tumbler",
+      "folded linen cloth",
+      "walnut table",
+      "silver spoon",
+      "sugar packet",
+      "sheer curtains",
+      "tall cafe window",
+      "wooden bookshelves",
+      "potted ferns",
+      "sunset clouds",
+      "amber rooftops",
+      "golden hour rays",
+      "cool interior shadows",
+      "curtain motion",
+      "cozy cafe",
+      "slightly angled view",
       "three-quarter view",
-      "eye level"
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.36,
+      0.9,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall cafe window with sheer curtains glowing in golden sunset",
+        "bbox": [
+          0.05,
+          0.02,
+          0.76,
+          0.32
+        ]
+      },
+      {
+        "caption": "glass tumbler, matte saucer, and linen cloth on walnut table",
+        "bbox": [
+          0.6,
+          0.16,
+          0.88,
+          0.44
+        ]
+      },
+      {
+        "caption": "wooden bookshelf with potted green ferns along right wall",
+        "bbox": [
+          0.1,
+          0.74,
+          0.68,
+          0.97
+        ]
+      }
+    ]
   }
 }

@@ -1,49 +1,97 @@
 {
   "kind": "blueprint",
   "id": "modernia_bodysuit_hangar_rest_touch",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2701,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "modernia_bodysuit_hangar_rest_touch",
     "characterId": "modernia",
     "outfitId": "pilgrim_bodysuit",
-    "title": "神罚 · 朝圣者整备室的战衣微解",
+    "title": "神罚 · 朝圣者整备室的休整时刻",
     "category": "战斗高光",
-    "description": "地表废墟要塞内安静的整备室，四周放着武器补给箱。卸下厚重机动装甲的神罚只穿着贴身的朝圣者黑白科技连体衣，拉链微开露出精致锁骨。她坐在金属箱上，轻轻晃着修长的双腿。深红眼眸中没有了战场上的杀戮冷酷，双手交叠在膝上，乖巧地等待着指挥官为她检查机体。",
-    "recommendedSize": "832x1216",
+    "description": "工业感十足的废墟整备室里，她坐在厚重金属弹药箱上稍作喘息，侧目静静望向头顶闪烁的琥珀色应急灯光。",
+    "recommendedSize": "1536x960",
     "location": "industrial sci-fi maintenance bay in surface ruins with amber emergency lamps",
-    "action": "身穿贴身黑白科技连体衣，拉链微开露出精致锁骨，坐在金属箱上",
+    "action": "坐在整备室金属弹药箱上稍作休息，侧目望向琥珀色应急灯光",
     "timeOfDay": "afternoon",
-    "lighting": "warm amber industrial spotlights cutting through dusty air",
-    "camera": "cowboy_shot",
-    "mood": "动情与默契",
-    "promptProse": "Resting on an ammo crate inside a maintenance bay, Modernia wears her form-fitting pilgrim bodysuit unzipped slightly at the neck. Her silver bob hair catches warm amber spotlights as she looks up with total, gentle trust.",
+    "lighting": "琥珀色应急灯与破损穹顶漏下的冷蓝天光形成冷暖撞色，金属表面泛起磨损拉丝质感",
+    "camera": "low-angle diagonal wide shot, gritty cinematic atmosphere, depth of field",
+    "mood": "沉静、沧桑、带着废土整备间隙的温柔休憩感",
+    "promptProse": "She sits resting atop a scuffed olive-drab metal supply crate inside a ruined industrial maintenance bay, leaning slightly forward on one hand while gazing sideways toward a glowing amber emergency lamp. A heavy hydraulic wrench, a diagnostic data tablet, and a canteen clipped to coiled cable lie stacked on the neighboring steel workbench. Oil smudges, chipped warning stripes, and scattered brass bolts litter the cracked concrete floor beneath exposed wiring conduits. Tall rusted gantry frames dominate the left wall, half-open blast doors reveal overgrown ruins on the right, and high broken rafters open to a pale overcast sky in the deep background. Warm amber hazard light contrasts starkly with cool steel-blue skylight as faint dust drifts through a low-angle diagonal wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short hair",
-      "bodysuit",
-      "unzipped",
-      "bare shoulders",
-      "collarbone",
-      "sitting",
-      "crate",
-      "hangar",
-      "sci-fi",
-      "industrial",
-      "dim lighting",
-      "gentle smile",
-      "looking at viewer",
-      "cowboy shot"
+      "sitting on metal crate",
+      "resting posture",
+      "looking to the side",
+      "off-camera gaze",
+      "sci-fi maintenance bay",
+      "olive-drab supply crate",
+      "amber emergency lamp",
+      "steel workbench",
+      "hydraulic wrench",
+      "diagnostic tablet",
+      "coiled power cables",
+      "oil smudges",
+      "warning stripes",
+      "brass bolts",
+      "cracked concrete floor",
+      "rusted gantry frame",
+      "heavy blast doors",
+      "overgrown surface ruins",
+      "broken roof rafters",
+      "overcast skylight",
+      "warm amber lighting",
+      "cool steel-blue contrast",
+      "floating dust motes",
+      "industrial texture",
+      "low-angle view",
+      "diagonal framing",
+      "candid wide shot",
+      "depth of field",
+      "cinematic ruins"
     ],
     "negativeTokens": [],
-    "animaCaption": "Modernia resting in a sci-fi maintenance bay in her unzipped tech bodysuit, smiling gently.",
+    "animaCaption": "She sits atop a weathered olive-drab metal crate inside a ruined maintenance bay, resting quietly while looking sideways toward an amber emergency lamp. A hydraulic wrench, a data tablet, and coiled cable bundles sit across the scarred steel workbench beside her. Oil stains, chipped yellow warning stripes, and stray brass bolts mark the cracked concrete floor. Rusted gantry beams tower on the left, cracked blast doors frame ruined greenery on the right, and broken rafters rise against overcast sky behind her. Warm amber hazard glow meets cool blue skylight shadows as dust floats in a low-angle diagonal wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "scarred steel workbench holding tools and a diagnostic tablet",
+        "bbox": [
+          0.46,
+          0.68,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "rusted gantry frame and glowing amber emergency lamp",
+        "bbox": [
+          0.06,
+          0.02,
+          0.68,
+          0.26
+        ]
+      },
+      {
+        "caption": "weathered metal supply crate underneath the resting figure",
+        "bbox": [
+          0.64,
+          0.28,
+          0.95,
+          0.68
+        ]
+      }
+    ]
   }
 }

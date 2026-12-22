@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_augusta_sc07",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3607,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
-    "action": "单手扶住湿润白丝浴巾边缘倚靠石柱，水珠滑落锁骨",
+    "action": "侧身坐在大理石温泉池畔石凳上，轻拂肩头水珠望向池面袅袅上升的黄昏热雾",
     "adult": false,
-    "animaCaption": "Leaning against a warm marble column in a steam-filled bathhouse wrapped in a gold-trimmed white silk bath sheet, she holds the damp fabric at her chest and looks over with wet red hair and a soft blush.",
-    "camera": "中景，平视",
+    "animaCaption": "She sits sideways on a warmed marble bench beside steaming mineral pools, lightly brushing water droplets from her shoulder while gazing across swirling dusk mist. A bronze oil lamp on a carved pedestal and a small stone basin with floating laurel leaves rest nearby. Clinging damp petals, a folded dry linen cloth on the bench end, and wet stone prints near her feet ground the tranquil bathhouse. Fluted marble pillars fade into shadow on the left, while turquoise thermal water reflects twilight arches on the right. Amber lamplight meets cool misty dusk as vapor rises in an elevated three-quarter candid wide shot.",
+    "camera": "略高机位四分之三广角抓拍，将成排石柱、涟漪池面与层叠水雾尽数展开",
     "category": "索拉里斯私密",
     "characterId": "augusta_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "r15_intimate"
     ],
-    "description": "水汽氤氲的七丘大理石温泉行宫廊柱间，刚出浴的奥古斯塔仅裹着金线回纹白丝浴巾，湿润红发贴在肩头，双颊微红坦然回望。",
+    "description": "黄昏雾气缭绕的七丘大理石温泉行宫廊柱间，她侧身坐在温热池畔石凳上轻拂水珠望向袅袅热雾。",
     "id": "wuwa_augusta_sc07",
-    "lighting": "夕阳余晖穿透温泉水雾与火盆暖光",
-    "location": "七丘大理石温泉行宫廊柱间",
+    "lighting": "温润黄昏紫红天光透过廊柱间隙，与低处铜制油灯琥珀火光柔和交映",
+    "location": "黄昏雾气弥漫、油灯摇曳的七丘大理石温泉行宫廊柱间",
     "mature": false,
-    "mood": "英气妩媚",
+    "mood": "慵懒高贵、温润梦幻",
     "negativeTokens": [
       "nude",
       "explicit"
@@ -29,30 +29,36 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "thermae_silk_wrap_r15",
-    "promptProse": "Stepping from the warm mineral pools into a steam-veiled marble colonnade, Augusta leans against a pillar wrapped in a gold-bordered white silk bath sheet, water droplets gleaming on her bare shoulders.",
+    "promptProse": "She sits sideways on a smooth warmed marble bench beside steaming mineral pools inside a dusky colonnade, lightly brushing gleaming water droplets from her shoulder while looking out serenely across drifting warm mist. A carved stone pedestal holding a flickering bronze oil lamp stands beside her next to a shallow marble basin filled with floating laurel leaves. Damp golden petals cling along the tiled coping, a neatly folded dry linen cloth waits on the far bench edge, and dark wet footprints curve gently along the stone deck near her feet. Tall fluted marble pillars recede into dim amber shadows to the left, while serene turquoise pool water mirrors dusk-lit arches and glowing lanterns on the right. Warm bronze lamplight contrasts softly against cool twilight steam as rising ribbons of vapor curl upward in a slightly elevated three-quarter candid wide shot with dreamy depth of field.",
     "promptTokens": [
-      "long hair",
-      "wet hair",
-      "tall",
-      "towel",
-      "white silk",
-      "gold trim",
-      "wet skin",
-      "bare shoulders",
-      "cleavage",
-      "standing",
-      "leaning against marble pillar",
-      "holding towel edge",
-      "blush",
-      "slight smile",
-      "looking at viewer",
-      "steam",
-      "marble bathhouse",
-      "sunset light",
-      "warm lighting",
-      "medium shot"
+      "marble colonnade",
+      "thermal mineral pool",
+      "marble bench",
+      "sitting sideways",
+      "looking out",
+      "water droplets",
+      "rising steam",
+      "bronze oil lamp",
+      "carved pedestal",
+      "marble water basin",
+      "laurel leaves",
+      "damp petals",
+      "folded linen cloth",
+      "wet footprints",
+      "fluted marble pillars",
+      "turquoise water",
+      "arches reflection",
+      "dusk twilight",
+      "warm amber lamplight",
+      "cool violet mist",
+      "ancient palace thermae",
+      "serene regal mood",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "atmospheric steam"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "standing",
@@ -68,6 +74,41 @@
       "medium shot"
     ],
     "timeOfDay": "傍晚",
-    "title": "奥古斯塔 · 温泉行宫雾气廊柱间金边白丝浴袍"
+    "title": "奥古斯塔 · 温泉行宫雾气廊柱间小憩",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "flickering bronze oil lamp mounted atop a carved marble pedestal",
+        "bbox": [
+          0.36,
+          0.12,
+          0.82,
+          0.27
+        ]
+      },
+      {
+        "caption": "shallow marble basin holding clear water and floating laurel leaves",
+        "bbox": [
+          0.58,
+          0.64,
+          0.84,
+          0.86
+        ]
+      },
+      {
+        "caption": "neatly folded dry linen cloth resting on warmed marble bench corner",
+        "bbox": [
+          0.6,
+          0.18,
+          0.78,
+          0.35
+        ]
+      }
+    ]
   }
 }

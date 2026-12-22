@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_r18_study_desk_surrender",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19149,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-20T05:54:20.851373600+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "remielle_dan_r18_study_desk_surrender",
     "characterId": "remielle_dan",
-    "title": "蕾米埃尔·丹 · 秘阁长桌畔半褪礼装的共犯时刻",
+    "title": "蕾米埃尔·丹 · 秘阁长桌畔的烛光静默",
     "category": "成人",
-    "action": "半坐于微暗秘阁橡木书桌边缘，白紫礼装束腰系带完全松解滑落胸前，双腿交叠含情凝望镜头",
-    "location": "烛光与淡紫微光映照的达识结社私密书房",
+    "action": "安静半坐于橡木长桌边缘，一手轻撑桌沿，目光柔和垂向桌面展开的古老卷轴与微光水晶",
+    "location": "烛光与淡紫微光交映的私密书房",
     "timeOfDay": "深夜",
-    "lighting": "案头暖烛与窗外冷月蓝辉交融，勾勒散落衣襟、雪白肌肤与白色过膝袜细腻光感",
-    "camera": "medium shot, intimate desk-edge framing, rich chiaroscuro glow",
-    "mood": "禁忌浪漫、褪去从容伪装后展露炽热渴望的深夜独处",
+    "lighting": "暖金蜡烛与幽微淡紫水晶光晕交织，古书脊与木纹笼罩在神秘柔和的暗影里",
+    "camera": "微低斜侧广角构图，透过前景黄铜星象仪与书堆虚化取景",
+    "mood": "神秘、幽雅、私密、静谧张力",
     "adult": true,
     "sampleRating": "R18",
     "kreaStyleHint": "r18_sensual_cg",
     "animaStyleHint": "r18_sensual_cg",
-    "description": "深夜的秘阁书房早已被关上门扉，案头烛火在旧卷宗边缘投下摇曳暖光。蕾米埃尔·丹轻盈坐上橡木长桌边缘，那件象征初代虚狩威严的白紫挂脖礼装已被解开胸前系带半褪至腰间，仅余分体袖套与白色过膝长袜轻裹肌肤。洁白羽翼微微轻颤，她微仰脖颈、双颊泛起难得一见的浓烈绯红，粉紫双眸水光潋滟地锁住你——「既然都闯进我的秘密里了……今晚的答案，就由你亲手来揭晓吧。」",
+    "description": "烛光与淡紫微光映照的私密书房内，她半坐于厚重橡木长桌边缘，指尖轻抚桌畔泛黄羊皮卷，目光垂向桌角微晃的紫罗兰光晕。",
     "outfitId": "disheveled_ribbon_corset",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -36,28 +36,42 @@
       "r18"
     ],
     "promptTokens": [
-      "dim private archive study at midnight",
-      "antique oak desk edge",
-      "warm flickering desk candles",
-      "sitting on desk edge",
-      "leaning slightly back on hands",
-      "disheveled unlaced white and purple bodice",
-      "white wings trembling slightly behind",
-      "deep rosy blush",
-      "parted lips",
-      "passionate alluring gaze",
-      "looking at viewer",
-      "warm candlelight and cool moonlight contrast",
-      "medium shot",
-      "shallow depth of field"
+      "perching on desk",
+      "looking down",
+      "off-camera gaze",
+      "oak study desk",
+      "violet runes",
+      "crystal paperweight",
+      "parchment map",
+      "brass candelabra",
+      "dripping wax",
+      "leather grimoire",
+      "glass inkwell",
+      "brass seals",
+      "hourglass",
+      "antique ledgers",
+      "shadowed bookcases",
+      "arched window",
+      "hanging tapestries",
+      "golden candlelight",
+      "lavender glow",
+      "dust motes",
+      "secret study",
+      "arcane atmosphere",
+      "rich wood grain",
+      "depth of field",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "cinematic lighting"
     ],
     "negativeTokens": [
       "swords",
       "crowd",
       "daylight"
     ],
-    "promptProse": "Composed as an evocative midnight medium shot inside a candlelit private study, Remielle Dan perches gracefully on the edge of the oak desk leaning back slightly on her hands, her flushed cheeks and glistening pink-violet eyes holding the viewer in a passionate, intimate gaze as warm candlelight plays across her wings and disheveled attire.",
-    "animaCaption": "In a candlelit midnight study medium shot sitting on an oak desk edge, she leans back slightly with her white-and-violet halter dress unlaced and slipped below her bare breasts while still wearing her detached sleeves and white thigh-high stockings.",
+    "promptProse": "She perches gracefully along the polished edge of a heavy oak study desk illuminated by faint violet runes, resting one hand gently beside a rolled parchment map while looking quietly down toward a glowing crystal paperweight. On the foreground dark timber surface sit a tarnished brass candelabra dripping warm wax, an open leather-bound grimoire filled with fine ink diagrams, and a delicate glass inkwell. Grounded arcane clutter gathers near her feet and desk corner with scattered brass seals, a crumpled velvet scrap resting beside a small hourglass, and stacked antique ledgers. To the left loom towering shadowed bookcases tucked behind faint violet mist, while a narrow arched window and dark hanging tapestries recede deep into the quiet right background. Rich golden candlelight weaves elegantly through cool lavender shadow glow as fine dust hovers inside the beam from a low-angle three-quarter wide shot.",
+    "animaCaption": "She perches along a heavy oak study desk lit by faint violet runes, looking down quietly at a glowing crystal paperweight beside a parchment map. A brass candelabra dripping wax, an open leather grimoire, and a glass inkwell sit on the foreground desk. Brass seals, a small hourglass, and stacked antique ledgers add scholarly clutter. Towering shadowed bookcases stand on the left while an arched window and tapestries recede into the right background. Golden candlelight blends with lavender shadow glow in a low-angle three-quarter wide shot.",
     "nsfwTokens": [
       "disheveled clothes",
       "dress pulled down",
@@ -70,6 +84,41 @@
       "nsfw"
     ],
     "nsfwProse": "Her white-and-violet Void Hunter halter bodice is completely unlaced and slipped down around her waist, fully baring her breasts and smooth midriff in warm candlelight while she wears only her detached sleeves and white thigh-high stockings.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.86,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass candelabra dripping wax and open grimoire",
+        "bbox": [
+          0.46,
+          0.04,
+          0.84,
+          0.28
+        ]
+      },
+      {
+        "caption": "glowing lavender crystal paperweight and hourglass",
+        "bbox": [
+          0.58,
+          0.72,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "towering shadowed bookcases",
+        "bbox": [
+          0.04,
+          0.76,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

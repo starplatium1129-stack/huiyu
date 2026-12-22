@@ -1,47 +1,93 @@
 {
   "kind": "blueprint",
   "id": "kurisu_lab_oscilloscope_dr_pepper_debate",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2563,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "kurisu_lab_oscilloscope_dr_pepper_debate",
-    "title": "牧濑红莉栖 · 实验室屏幕前的学术交锋",
+    "title": "牧濑红莉栖 · 实验室屏幕前的夜间思考",
     "category": "日常陪伴",
     "outfitId": "lab_coat_classic",
-    "description": "未来道具研究所深夜，示波器与多联显视屏泛着冰蓝冷光。红莉栖单手插在大白褂兜里，另一手握着Dr.Pepper罐头，神采飞扬地向冈伦阐述时间跳跃理论。",
-    "location": "cluttered Akihabara lab room with glowing CRT monitors, oscilloscopes, and tangled cables",
-    "action": "红莉栖单手插在大白褂兜里，另一手握着Dr.Pepper罐头",
+    "description": "夜晚的秋叶原狭窄实验室里荧光闪烁，她坐在转椅上单手托着微凉的碳酸饮料罐，身体微倾低头盯着示波器上跳动的绿色波形。",
+    "location": "堆满旧显示器与线缆的深夜实验室",
+    "action": "坐在旋转办公椅上身体微前倾，一手轻握冰镇红罐碳酸饮料，低头专注注视示波器绿色波形",
     "timeOfDay": "夜晚",
-    "lighting": "多联屏幕荧光与暖钨丝台灯",
-    "camera": "wide medium shot",
-    "mood": "聪慧自信",
-    "promptProse": "Kurisu stands in the dimly lit Akihabara lab holding a can of Dr. Pepper, animatedly arguing theory in the cold glow of multiple CRT monitors.",
+    "lighting": "老式显像管屏幕与绿色示波器发出幽冷微光，与桌角暖黄台灯交织出浓厚极客氛围",
+    "camera": "略微侧后的斜向广角抓拍，将杂乱而充满故事感的实验桌面层次展现无遗",
+    "mood": "理智专注、深夜极客、怀旧科幻",
+    "promptProse": "She sits forward on a swivel lab chair beside a glowing workbench, looking intently at flickering green sine waves on an oscilloscope while holding a chilled red soda can. Foreground details feature stacked CRT monitors, tangled rubber coaxial cables, and a scratched steel soldering stand. Authentic lab clutter crowds the surface with yellowed spiral notebooks, loose microchips in plastic trays, and crumpled snack wrappers. Heavy metal storage shelves jammed with spare parts anchor the left wall while a dark shuttered window reflects amber street glare in the right background. Cool phosphor screen light clashes vividly against a warm desk lamp pool as dust drifts gently above warm vents, captured in a candid three-quarter wide shot.",
     "promptTokens": [
-      "electronics lab",
+      "sitting on swivel chair",
+      "looking down",
+      "cluttered lab",
+      "oscilloscope waves",
+      "green phosphor glow",
+      "red soda can",
       "crt monitors",
-      "oscilloscope",
-      "messy cables",
-      "holding can",
-      "soda can",
-      "standing",
-      "gesturing",
-      "lab coat",
-      "confident smile",
-      "blue screen glow",
-      "wide shot",
-      "desk lamp",
-      "warm ambient light",
-      "soft shadows"
+      "coaxial cables",
+      "soldering stand",
+      "spiral notebooks",
+      "microchip trays",
+      "snack wrappers",
+      "metal shelves",
+      "spare electronics",
+      "shuttered window",
+      "warm desk lamp",
+      "amber street glare",
+      "dust motes",
+      "night research",
+      "geek atmosphere",
+      "candid wide shot",
+      "three-quarter view",
+      "depth of field",
+      "film grain",
+      "retro sci-fi",
+      "photo background"
     ],
-    "animaCaption": "Blue monitor glow reflects across her lab coat and chestnut hair as she gestures with the soda can. The desk lamp reveals her face, oscilloscopes and cables beside the glowing monitors.",
+    "animaCaption": "She sits on a swivel chair before a cluttered lab bench, looking intently at glowing green oscilloscope waves while holding a red soda can. CRT monitors, coaxial cables, and a soldering stand occupy the foreground. Spiral notebooks, microchip trays, and snack wrappers crowd the desk. Packed metal shelves line the left while dark window glass reflects street glare on the right. Cool screen glow mixes with warm desk light, framed in a candid three-quarter wide shot.",
     "characterId": "makise_kurisu",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing green oscilloscope screen on bench",
+        "bbox": [
+          0.36,
+          0.56,
+          0.64,
+          0.84
+        ]
+      },
+      {
+        "caption": "stacked CRT monitors and tangled cables",
+        "bbox": [
+          0.16,
+          0.04,
+          0.7,
+          0.32
+        ]
+      },
+      {
+        "caption": "yellowed notebooks and soldering stand",
+        "bbox": [
+          0.68,
+          0.64,
+          0.94,
+          0.92
+        ]
+      }
+    ]
   }
 }

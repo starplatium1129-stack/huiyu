@@ -1,44 +1,56 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_daily_market_tomatoes",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2020,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-08T12:45:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "saten_ruiko_daily_market_tomatoes",
     "title": "佐天泪子 · 这一袋可以做晚饭",
-    "description": "周末菜市里，泪子把一颗熟番茄放进纸袋，又低头数了数。她已经想好晚饭要做什么，顺手把袋口折得平平整整。",
+    "description": "周末上午的社区菜市场人声热闹，她蹲在蔬果木箱前挑拣熟透番茄，满眼雀跃地装入纸袋。",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "farmers market",
-      "vegetable stall",
-      "woven baskets",
-      "standing",
-      "holding ripe tomato",
-      "open paper bag",
+      "street market",
+      "morning",
+      "crouching",
       "looking down",
-      "warm cheerful smile",
-      "fresh produce",
+      "ripe tomatoes",
+      "paper bag",
+      "wooden crates",
+      "radishes",
+      "eggplants",
+      "brass scale",
+      "chalkboard signs",
+      "striped awning",
+      "canvas tarp",
+      "coiled twine",
+      "cardboard boxes",
+      "green leaves",
+      "damp stone pavement",
+      "narrow lane",
+      "bright sunlight",
+      "cool shadows",
+      "vivid colors",
       "weekend morning",
-      "filtered awning daylight",
-      "bright natural colors",
-      "medium shot",
+      "gentle breeze",
+      "slightly low angle",
       "three-quarter view",
-      "depth of field"
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Framed horizontally in a warm three-quarter medium shot beside a weekend neighborhood produce stall, Ruiko stands smiling happily as she lowers a ripe red tomato into an open paper shopping bag, mentally counting ingredients for dinner. Bright morning daylight filters softly through the market awning onto baskets of fresh vegetables.",
-    "animaCaption": "In a warm three-quarter medium shot at a weekend farmers market stall, she stands lowering a ripe tomato into an open paper bag with a cheerful smile under sunlit awning daylight.",
-    "camera": "lively horizontal three-quarter medium shot beside sunlit weekend vegetable stall",
-    "recommendedSize": "1216x832",
-    "lighting": "market awning daylight",
-    "location": "周末的社区菜市场",
+    "promptProse": "She crouches beside a low wooden stool along an open-air neighborhood produce stall, carefully lowering ripe red tomatoes into a crisp brown paper bag while looking down at their glossy skins. Stacked in tilted crates around her lie bunches of leafy radishes, shiny purple eggplants, and a brass hanging scale swaying gently above chalk price boards. Everyday market clutter includes damp cardboard corners, coiled green twine beside metal clips, and stray fallen basil leaves near her feet. On the left, striped canvas awnings filter bright sunlight into warm golden wedges, while on the right narrow market lanes curve past bustling stalls toward blue morning sky. Crisp daylight highlights vivid produce colors against cool tarp shadows as awning edges ripple in light gusts, captured in a slightly low three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She crouches beside a wooden produce stall, placing ripe tomatoes into a brown paper bag while looking down cheerfully. Tilted crates of radishes, purple eggplants, and a hanging brass scale surround chalk price signs. Damp cardboard, coiled twine, and stray green leaves rest near her feet. Striped canvas awnings shade the left while busy market lanes wind beneath blue sky on the right. Bright morning sun highlights vivid produce colors against cool shade in a slightly low candid wide shot.",
+    "camera": "略低的斜侧三分之二宽幅构图，展现鲜活市集纵深，宽画幅",
+    "recommendedSize": "1536x960",
+    "lighting": "清朗晨光穿透帆布遮阳棚缝隙，在彩色蔬果与湿润石板上跃动",
+    "location": "周末阳光明亮的社区露天菜市场",
     "characterId": "saten_ruiko",
     "outfitId": "weekend_salopette",
-    "action": "把挑好的番茄放进纸袋",
+    "action": "蹲坐在铺着油布的矮木板凳旁，双手捧着两颗红润番茄放进牛皮纸袋，垂眸细看果皮光泽",
     "timeOfDay": "周末上午",
-    "mood": "盘算晚饭的愉快",
+    "mood": "明快、元气、洋溢着生活暖意的周末上午",
     "category": "日常相处",
     "sceneTags": [
       "standing",
@@ -56,6 +68,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tilted wooden crates brimming with bright red tomatoes",
+        "bbox": [
+          0.56,
+          0.64,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "hanging brass market scale above chalk price board",
+        "bbox": [
+          0.16,
+          0.08,
+          0.48,
+          0.28
+        ]
+      },
+      {
+        "caption": "striped canvas awning overhead filtering morning sunlight",
+        "bbox": [
+          0.06,
+          0.04,
+          0.22,
+          0.62
+        ]
+      }
     ]
   }
 }

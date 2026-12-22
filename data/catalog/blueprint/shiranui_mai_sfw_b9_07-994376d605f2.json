@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shiranui_mai_sfw_b9_07",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1747,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "shiranui_mai_sfw_b9_07",
     "title": "不知火舞 · 夏祭折扇与苹果糖",
     "category": "节日约会",
     "characterId": "shiranui_mai",
     "outfitId": "sfw_festival",
-    "description": "不知火舞穿着红白浴衣站在苹果糖摊前，折扇轻轻挡住被糖浆黏住的手指；她把刚挑好的苹果糖递向镜头，红白灯笼映出高马尾和明朗笑容。",
-    "location": "small-town summer festival",
-    "action": "苹果糖摊前用折扇解开黏住的手指，再把亮晶晶的糖果递向镜头",
+    "description": "小镇夏祭暖灯沿街串成金河，她倚在苹果糖摊边木凳上轻扇折扇端详手里晶莹红糖果。",
+    "location": "灯笼高挂的小镇夏祭糖果摊前",
+    "action": "倚在夏祭苹果糖摊边木凳上用折扇轻扇微风端详糖果",
     "timeOfDay": "傍晚或夜间",
-    "lighting": "warm lantern light under the night sky",
-    "camera": "medium shot",
-    "mood": "不知火流继承人的轻快祭典",
+    "lighting": "摊位暖红纸灯笼光芒洒满木台，与身后靛蓝夏夜人群散景交融",
+    "camera": "略高俯角三分之四广角抓拍，浅景深",
+    "mood": "明媚热络的夏祭风情",
     "sceneTags": [
       "summer_festival",
       "red_yukata",
@@ -30,25 +30,40 @@
       "night",
       "night_light"
     ],
-    "promptProse": "Mai stands alone at the festival candy stall in her red-and-white yukata, her dark high ponytail outlined by paper lanterns. She extends a red candy apple straight toward the off-camera viewer and holds the folding fan over the sticky fingers of her other hand. The warm light falls across her smile and the trays at her elbow.",
+    "promptProse": "Perching casually on a low wooden stool beside a lantern-lit candy stall, she looks sideways smiling while inspecting a glossy red candy apple and cooling herself with a folding fan. Rows of wrapped candied fruit and an enamel jar of bamboo sticks crowd the timber counter beside her elbow. A wooden cash box, spilled sugar sprinkles, and a tilted paper festival mask add warm lived-in energy near the awning post. The glowing candy-apple stall fills the left, while strings of bobbing paper lanterns and blurred festival-goers meander down the night street on the right. Radiant amber and crimson lantern light contrasts against deep blue summer night shadows as moths flutter near the bulbs, captured from a slightly elevated three-quarter candid wide angle with depth of field.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "standing",
+      "perching",
+      "on stool",
+      "looking to the side",
       "candy apple",
-      "offering food",
       "folding fan",
       "summer festival",
+      "food stall",
       "paper lantern",
-      "looking at viewer",
-      "bright smile",
+      "warm glow",
+      "night market",
+      "wooden counter",
+      "skewer",
+      "festival mask",
+      "cash box",
       "night",
-      "warm lantern light",
-      "medium shot",
-      "eye level"
+      "crowd bokeh",
+      "string lights",
+      "crimson lighting",
+      "amber light",
+      "deep blue sky",
+      "nostalgic",
+      "lively",
+      "candid",
+      "slightly elevated",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,6 +72,41 @@
       "daily"
     ],
     "compositionIntent": "single",
-    "animaCaption": "At the summer festival stall in her red-and-white yukata, she offers a glossy candy apple toward you while shielding her sticky fingers behind a folding fan. Warm lantern light illuminates her bright smile."
+    "animaCaption": "Perching on a wooden stool beside a glowing summer festival candy stall, she looks to the side smiling while admiring a glossy red candy apple and holding a folding fan. Neat rows of candied fruit and jars of skewers fill the narrow counter beside her. A wooden cash box, stray sugar crumbs, and a tilted paper mask hang nearby. The bright red-lit stall occupies the left, while hanging paper lanterns and strolling crowd silhouettes stretch into the night on the right. Warm crimson lantern glow contrasts with cool summer night shadows as moths circle softly overhead, viewed from a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.37,
+      0.88,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing candy-apple stall packed with red candied fruit",
+        "bbox": [
+          0.06,
+          0.02,
+          0.9,
+          0.38
+        ]
+      },
+      {
+        "caption": "glossy red candy apple held on wooden skewer",
+        "bbox": [
+          0.43,
+          0.39,
+          0.57,
+          0.51
+        ]
+      },
+      {
+        "caption": "strings of glowing paper lanterns receding down lane",
+        "bbox": [
+          0.04,
+          0.68,
+          0.42,
+          0.98
+        ]
+      }
+    ]
   }
 }

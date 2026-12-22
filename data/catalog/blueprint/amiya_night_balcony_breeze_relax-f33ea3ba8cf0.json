@@ -1,53 +1,98 @@
 {
   "kind": "blueprint",
   "id": "amiya_night_balcony_breeze_relax",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2627,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "amiya_night_balcony_breeze_relax",
     "characterId": "amiya",
     "outfitId": "restday_knit",
-    "title": "阿米娅 · 舰桥露台的晚风小憩",
+    "title": "阿米娅 · 舰桥夜风热饮",
     "category": "私密温存",
-    "description": "深夜舰桥外缘的观景露台上，微凉的晚风拂过纯黑发丝与毛茸茸的修长兔耳。阿米娅换上了厚实温暖的浅驼色落肩针织毛衣，双手捧着温热的红茶杯，倚在金属栏杆旁。她微微侧过头，深棕色的眼眸倒映着远方璀璨的荒原星空，卸下罗德岛领袖的沉重担子，展露出只属于少女时分的恬静与依恋。",
-    "recommendedSize": "832x1216",
-    "location": "observation deck of landship bridge under starry sky",
-    "action": "双手捧着温热红茶杯倚在金属栏杆旁，晚风拂过发梢，回眸恬静微笑",
+    "description": "繁星夜幕下的罗德岛舰桥观测露台，阿米娅靠坐在金属护栏旁的折叠箱椅上，双手捧着冒热气的陶杯望向远方地平线。",
+    "recommendedSize": "1536x960",
+    "location": "深夜航行中的陆行舰舰桥外侧金属观测露台",
+    "action": "倚坐于观测甲板金属护栏旁的折叠凳上，双手捧着温热陶杯眺望星空",
     "timeOfDay": "night",
-    "lighting": "cool starlight and distant nebulae mixed with soft warm deck footlights",
-    "camera": "medium_shot",
-    "mood": "宁静祥和",
-    "promptProse": "Standing at the landship observation railing under a canopy of stars, Amiya holds a warm steaming mug. Her oversized knit sweater slips softly over one shoulder as she turns with a peaceful, loving gaze in the cool night breeze. Distant starlight and faint nebulae glow above the observation deck, blending with the gentle amber illumination of low deck footlights along the railing.",
+    "lighting": "舱门暖橙灯光与舰外冷蓝星夜、警示灯微光交错",
+    "camera": "略高三四分广角构图，保留舰体轮廓与深远夜空",
+    "mood": "治愈、放松、轻微疲惫后的宁静",
+    "promptProse": "Amiya sits perched on a folded utility stool beside the cold metal observation railing of the landship deck, cradling a steaming ceramic mug in both hands while looking out toward the distant starry horizon. A small steel clipboard, a folded linen cloth, and a thermos flask sit on a riveted crate near her feet. Faint water rings stain the scuffed crate top, a coiled yellow safety cable hangs loosely off the lower stanchion, and a half-peeled tea sachet wrapper rests tucked under the flask. Heavy riveted bulkhead doors spill warm amber corridor light to the left, while towering antenna masts and blurred ground lights glide past beneath the night sky on the right. Warm cabin spill clashes with crisp indigo starlight as wispy tea steam curls upward in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
       "1girl",
       "solo",
       "rabbit ears",
-      "brown eyes",
-      "sweater",
-      "oversized sweater",
-      "off-shoulder sweater",
-      "bare shoulders",
-      "collarbone",
+      "sitting",
+      "perching",
+      "looking out",
       "holding mug",
-      "balcony",
-      "railing",
-      "night sky",
-      "stars",
-      "wind",
-      "gentle smile",
-      "looking at viewer",
-      "medium shot",
-      "starlight",
-      "soft lighting"
+      "steaming tea",
+      "ceramic mug",
+      "observation deck",
+      "metal railing",
+      "landship bridge",
+      "folded stool",
+      "steel clipboard",
+      "thermos flask",
+      "linen cloth",
+      "riveted crate",
+      "water rings",
+      "safety cable",
+      "bulkhead doors",
+      "antenna masts",
+      "starry sky",
+      "distant horizon",
+      "warm cabin light",
+      "cool starlight",
+      "rising steam",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Amiya standing on an observation deck in an oversized sweater under a starry sky. Distant starlight and faint nebulae glow above the observation deck, blending with the gentle amber illumination of low deck footlights along the railing.",
+    "animaCaption": "Amiya perches on a utility stool beside the landship observation railing, holding a steaming mug while looking out at the starry horizon. A steel clipboard, a folded linen cloth, and a thermos rest on a riveted crate near her feet. Water rings mark the crate top beside a coiled yellow cable and a stray tea wrapper. Bulkhead doors spill warm light to the left, while antenna masts pass beneath dark clouds on the right. Warm cabin light meets cool indigo starlight as curling steam rises in a slightly elevated three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.13,
+      0.3,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "riveted metal crate with thermos flask and steel clipboard",
+        "bbox": [
+          0.64,
+          0.66,
+          0.92,
+          0.92
+        ]
+      },
+      {
+        "caption": "steaming ceramic mug held near metal railing",
+        "bbox": [
+          0.46,
+          0.36,
+          0.6,
+          0.52
+        ]
+      },
+      {
+        "caption": "coiled yellow safety cable hanging on lower deck stanchion",
+        "bbox": [
+          0.7,
+          0.08,
+          0.94,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,47 +1,56 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_harbor",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2390,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-08T13:05:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "yarai_miu_harbor",
     "characterId": "yarai_miu",
     "outfitId": "security_uniform",
     "title": "矢来美羽 · 港口晚班",
     "category": "巡逻",
-    "description": "码头的灯刚亮起。美羽沿着栏杆检查停泊区，手里拿着折好的巡逻图。",
-    "location": "harbor walkway",
-    "action": "美羽沿着栏杆检查停泊区，手里拿着折好的巡逻图",
+    "description": "傍晚海风微凉的港口步道上，她倚靠着防锈铁栏杆稍作停顿，双手摊开折叠巡逻图核对停泊区，海面上渔船灯火渐渐亮起。",
+    "location": "灯火初亮的港口步道栏杆旁",
+    "action": "侧倚着港口铁栏杆，双手拿着折叠的纸质巡逻地图，低头核对后再抬眸望向停泊区摇曳的船灯",
     "timeOfDay": "evening",
-    "lighting": "harbor lamps",
-    "camera": "sweeping slightly low three-quarter wide shot along coastal harbor railing with silhouetted cranes and twilight water",
-    "mood": "警觉",
-    "promptProse": "Captured in a sweeping slightly low three-quarter wide shot along a coastal harbor pier at dusk, Miu leans lightly against the iron railing checking a folded patrol chart in both hands with composed attentiveness while silhouetted cranes, ships, and first evening beacons shimmer across the orange-violet water.",
+    "lighting": "傍晚沉静海面泛着幽蓝暮光，与岸边暖橙港口钠灯在波浪间拉出长长倒影",
+    "camera": "斜侧略低广角，沿着海岸栏杆与栈桥灯列向远处港口自然延伸，宽画幅",
+    "mood": "沉着、安静、带着海风咸味与夜间守望的踏实感",
+    "promptProse": "She leans her back sideways against a weathered iron harbor railing, holding a folded paper patrol map open in both hands while looking down to verify berth numbers along the quiet pier. Nearby sit a heavy cast-iron mooring bollard, a coiled wet hemp rope, and a painted wooden crate tucked beside a yellow beacon post. Dock details include faint salt crusts flaking on dark steel, damp concrete patches near puddles, and a few windblown gull feathers caught along the curb. To the left, moored fishing boats rock beneath amber mast lights; to the right, low concrete seawall paths curve past quiet warehouse doors; behind, distant harbor cranes silhouette against fading indigo dusk. Warm orange dock lamps contrast richly with cool deep-blue sea reflections as gentle ripples lap against the pilings, in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "coastal harbor walkway",
-      "iron pier railing",
-      "silhouetted harbor cranes",
-      "moored ships",
-      "standing",
-      "leaning against railing",
-      "holding folded patrol map",
-      "both hands",
-      "looking out over harbor",
-      "composed attentive expression",
-      "dusk",
-      "orange violet twilight sky",
-      "early harbor lamps",
-      "calm water reflections",
-      "slightly low angle",
+      "leaning against iron rail",
+      "looking down at map",
+      "folded paper patrol map",
+      "weathered harbor railing",
+      "iron mooring bollard",
+      "coiled wet hemp rope",
+      "wooden dock crate",
+      "yellow beacon post",
+      "salt crusts on steel",
+      "damp concrete patches",
+      "gull feathers",
+      "moored fishing boats",
+      "amber mast lights",
+      "concrete seawall path",
+      "warehouse doors",
+      "distant harbor cranes",
+      "fading indigo dusk",
+      "orange dock sodium lamps",
+      "deep-blue sea reflections",
+      "gentle harbor ripples",
+      "wooden pier pilings",
+      "low-angle wide shot",
       "three-quarter view",
-      "wide shot",
-      "depth of field"
+      "candid framing",
+      "shallow depth of field",
+      "calm evening patrol",
+      "photo background"
     ],
-    "animaCaption": "In a sweeping slightly low three-quarter wide shot along a twilight harbor railing, she leans reviewing a folded patrol chart in both hands as cranes and harbor lamps reflect across calm dusk water.",
+    "animaCaption": "She leans sideways against a weathered iron harbor rail, holding a folded patrol map while looking down near the quiet pier. A mooring bollard, coiled hemp rope, and yellow beacon post occupy the foreground. Salt crusts, damp concrete patches, and gull feathers ground the edge. Moored boats glow with amber mast lights left, warehouse doors border the seawall right, and distant cranes fade into indigo dusk. Warm dock lamps meet deep-blue waves in a low-angle three-quarter wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
@@ -57,6 +66,41 @@
       "slightly_low_angle",
       "three_quarter_view",
       "wide_shot"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "iron bollard with coiled rope",
+        "bbox": [
+          0.64,
+          0.64,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "yellow beacon post",
+        "bbox": [
+          0.22,
+          0.72,
+          0.72,
+          0.86
+        ]
+      },
+      {
+        "caption": "moored fishing boat lights",
+        "bbox": [
+          0.28,
+          0.08,
+          0.6,
+          0.28
+        ]
+      }
     ]
   }
 }

@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_tea_change",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 898,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:53:39.052011800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "礼裙肩带松开，双手伸向背后卡住的拉链，回头向画面外同伴求助。",
+    "action": "侧身坐在雕花丝绒扶手椅上，双手微抬轻理脑后散落发梢，目光微微偏开投向一旁的鎏金穿衣镜框",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "eye level, medium shot",
+    "camera": "略微侧后的四分之三角度广角，前景茶具与古典壁炉丰富画面层次",
     "category": "成人私密",
     "characterId": "misono_mika",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "茶话会结束后的私密更衣室内，未花解开了纯白礼装的肩带，粉色秀发散落在白皙无暇的香肩与羽翼上。她转过身眨着湿润的金眸，双颊微红地咬住下唇——「老师……拉链卡住了，能不能帮帮我呀？……呜，眼睛不准乱看奇怪的地方哦☆」",
+    "description": "夜晚的崔尼蒂茶话会私人休息室暖黄幽静，鎏金镜框与蕾丝茶桌典雅奢华，她轻坐于丝绒长椅边微偏头整理发饰，神态娇俏中带着一丝慌张。",
     "id": "misono_mika_tea_change",
     "kreaStyleHint": "",
-    "lighting": "暖色更衣灯",
-    "location": "崔尼蒂茶话会更衣室",
-    "mood": "优雅诱惑",
+    "lighting": "暖橘壁灯与枝形吊灯洒下柔和辉光，窗外夜色深蓝透过纱帘映衬出浪漫层次",
+    "location": "崔尼蒂茶话会古典休息室梳妆镜前",
+    "mood": "典雅、私密、带着甜美俏皮的夜色氛围",
     "negativeTokens": [],
     "nsfwProse": "Her sleeveless gold-embroidered white tea-party ballgown has both straps slipped off her shoulders and its back zipper caught halfway down her bare back.",
     "nsfwTokens": [
@@ -35,22 +35,38 @@
       "white gloves"
     ],
     "outfitId": "tea_party_dress",
-    "promptProse": "Inside Trinity's quiet dressing room at night, Mika reaches both gloved hands behind her back to tug at the caught zipper of her gold-embroidered white ballgown, its straps slipped off her bare shoulders. Looking back over her shoulder with a flustered blush to ask for help, she stands bathed in warm vanity lighting.",
+    "promptProse": "She perches delicately on a tufted velvet armchair beside the ornate gilded vanity, raising one hand to adjust a pearl hairpin while looking to the side toward the quiet doorway. A round marble tea table holds a delicate porcelain teapot, twin gilt-rimmed cups, and a two-tiered pastry tray. Scattered pink macaron crumbs, a folded linen cloth, and a tiny perfume atomizer decorate the polished surface. On the left, tall arched windows draped in sheer ivory curtains reveal deep midnight blue sky; on the right, classic paneled walls frame a glowing crystal sconce and an antique wooden wardrobe in the background. Soft golden lamplight illuminates warm dust motes in a slightly elevated three-quarter candid wide shot with rich depth of field.",
     "promptTokens": [
-      "standing",
-      "hands behind back",
-      "looking back",
-      "blush",
-      "flustered",
-      "dressing room",
-      "mirror",
-      "curtain",
-      "warm light",
-      "night",
-      "eye level",
-      "medium shot"
+      "perching on armchair",
+      "adjusting hairpin",
+      "looking to the side",
+      "velvet armchair",
+      "gilded vanity",
+      "marble tea table",
+      "porcelain teapot",
+      "gilt-rimmed cups",
+      "pastry tray",
+      "macaron crumbs",
+      "folded linen cloth",
+      "perfume atomizer",
+      "arched windows",
+      "ivory curtains",
+      "midnight blue sky",
+      "paneled walls",
+      "crystal wall sconce",
+      "antique wardrobe",
+      "warm golden lamplight",
+      "soft shadows",
+      "ornate decor",
+      "classic room",
+      "drifting dust motes",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "romantic mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "trinity",
@@ -60,8 +76,43 @@
       "intimate"
     ],
     "timeOfDay": "夜晚",
-    "title": "圣园未花 · 更衣室里的心跳瞬间",
-    "animaCaption": "Standing in the warmly lit changing room with both gloved hands reaching behind her back toward a stuck zipper, she glances back over her shoulder with a flustered blush as her white ballgown straps slip off her shoulders. Soft dressing lamps warm her bare back.",
-    "compositionIntent": "single"
+    "title": "圣园未花 · 茶话会休息室的夜色心跳",
+    "animaCaption": "She perches on a velvet armchair beside a gilded vanity, adjusting a pearl hairpin while looking to the side at the doorway. A marble tea table holds a porcelain teapot, gilt cups, and a pastry tray. Macaron crumbs, a folded linen cloth, and a perfume atomizer sit on the surface. Arched windows and ivory curtains frame midnight sky on the left, while a glowing sconce and wardrobe line the right. Golden lamplight catches drifting dust in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.35,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "marble tea table with porcelain teapot and pastry tray",
+        "bbox": [
+          0.58,
+          0.1,
+          0.86,
+          0.34
+        ]
+      },
+      {
+        "caption": "glowing crystal wall sconce beside antique wardrobe",
+        "bbox": [
+          0.18,
+          0.72,
+          0.68,
+          0.94
+        ]
+      },
+      {
+        "caption": "tall arched window draped in sheer ivory curtains",
+        "bbox": [
+          0.06,
+          0.04,
+          0.5,
+          0.24
+        ]
+      }
+    ]
   }
 }

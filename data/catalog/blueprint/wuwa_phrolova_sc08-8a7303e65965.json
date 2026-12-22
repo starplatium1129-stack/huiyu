@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phrolova_sc08",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3508,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "斜倚丝绒长椅指尖轻拉胸前红丝带，脸红微喘",
+    "action": "斜倚猩红丝绒长椅靠垫，指尖轻抚扶手侧望幽暗烛火",
     "adult": false,
-    "animaCaption": "Reclining on a crimson velvet sofa in a black lace lingerie set laced with red satin ribbons, she hooks one finger into the ribbon bow at her chest and gazes up with parted lips and a deep blush.",
-    "camera": "中景，微俯视斜角",
+    "animaCaption": "She reclines across a tufted crimson velvet chaise resting her fingertips on the carved armrest, gazing sideways toward flickering candlelight. A brass candelabrum, a glass decanter, and a small dark tray sit neatly on the low obsidian table beside her. A single dark rose petal, cooled wax drops, and a folded linen cloth rest along the table edge. Tall stone pilasters and crimson drapes frame the left background, while recessed arched niches disappear into shadow on the right. Warm amber candlelight contrasts starkly against deep garnet shadows in a low-angle candid wide shot.",
+    "camera": "低角度广角斜侧拍，烛光散景柔和",
     "category": "索拉里斯私密",
     "characterId": "phrolova_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "r15_intimate"
     ],
-    "description": "暗红色天鹅绒长椅上，弗洛洛身着暗红丝带十字绑缚的黑蕾丝内衣与吊袜黑丝，斜倚扶手轻拉胸前丝带蝴蝶结，赤瞳微颤。",
+    "description": "幽暗奢华的猩红会客厅里，她斜倚在深红天鹅绒长椅靠垫间，指尖轻抚扶手侧目安静凝望着摇曳的暗夜烛火。",
     "id": "wuwa_phrolova_sc08",
-    "lighting": "落地红纱灯罩暖红暗调光影",
-    "location": "残星会私密猩红会客厅",
+    "lighting": "低矮黄铜烛台洒出温暖暗橙微光，四周深红帷幔与石柱浸入神秘阴影",
+    "location": "私密猩红会客厅",
     "mature": false,
-    "mood": "危险诱惑",
+    "mood": "幽寂、高雅、微冷",
     "negativeTokens": [
       "nude",
       "explicit"
@@ -29,29 +29,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "crimson_ribbon_lingerie_r15",
-    "promptProse": "Lounging against crimson velvet cushions in a private parlor, Phrolova wears a black Chantilly lace bra and garter set laced with scarlet satin ribbons, tugging lightly at the center ribbon with a flushed gaze.",
+    "promptProse": "She reclines gracefully against dark plum cushions along a tufted crimson velvet chaise, trailing her fingertips lightly over the carved armrest while looking sideways at flickering candlelight. A tarnished multi-arm brass candelabrum, an ornate glass decanter, and a small shallow tray rest across the low obsidian side table beside her. A fallen dark rose petal, dripping cooled wax trails, and a folded linen cloth clutter the gleaming dark tabletop quietly. Tall dark stone pilasters and pleated crimson drapes anchor the left wall, while recessed arched wall niches fade into deep shadow along the right background. Warm wavering amber candlelight cuts starkly against brooding garnet shadows as thin wax smoke curls upward in a low-angle candid wide shot.",
     "promptTokens": [
-      "long hair",
-      "eyepatch",
-      "red flower",
-      "black bra",
-      "lace",
-      "red ribbons",
-      "garter belt",
-      "black thighhighs",
-      "cleavage",
-      "reclining",
-      "velvet couch",
-      "finger on ribbon",
-      "blush",
-      "parted lips",
-      "looking at viewer",
-      "dim lighting",
-      "warm red light",
-      "from above",
-      "medium shot"
+      "reclining on chaise",
+      "hand on armrest",
+      "gazing at candle",
+      "off-camera gaze",
+      "crimson private lounge",
+      "velvet chaise",
+      "dark plum cushions",
+      "brass candelabrum",
+      "glass decanter",
+      "obsidian side table",
+      "dark rose petal",
+      "dripping candle wax",
+      "folded linen cloth",
+      "carved wood armrest",
+      "stone pilasters",
+      "pleated crimson drapes",
+      "arched wall niches",
+      "flickering amber light",
+      "garnet shadows",
+      "curling wax smoke",
+      "quiet decadence",
+      "midnight stillness",
+      "dramatic elegance",
+      "moody interior",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid composition",
+      "depth of field",
+      "rich chiaroscuro",
+      "gothic parlor"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "reclining",
@@ -65,6 +76,41 @@
       "medium shot"
     ],
     "timeOfDay": "深夜",
-    "title": "弗洛洛 · 猩红天鹅绒沙发暗红丝带十字绑缚内衣"
+    "title": "弗洛洛 · 猩红长椅的暗夜烛火小憩",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall brass candelabrum casting warm light on obsidian table",
+        "bbox": [
+          0.46,
+          0.69,
+          0.94,
+          0.96
+        ]
+      },
+      {
+        "caption": "pleated crimson velvet drapes beside tall left stone pilaster",
+        "bbox": [
+          0.05,
+          0.02,
+          0.84,
+          0.26
+        ]
+      },
+      {
+        "caption": "recessed gothic arched niche in upper right shadow wall",
+        "bbox": [
+          0.06,
+          0.72,
+          0.42,
+          0.96
+        ]
+      }
+    ]
   }
 }

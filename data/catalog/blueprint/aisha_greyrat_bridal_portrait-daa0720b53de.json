@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_bridal_portrait",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 488,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:30:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "aisha_greyrat_bridal_portrait",
-    "title": "爱夏·花廊下的回眸",
+    "title": "爱夏 · 花廊暮色小憩",
     "outfitId": "sfw_bridal",
-    "action": "抬手扶住头纱边缘，转头望向镜头",
-    "location": "宅邸花园花廊",
+    "action": "侧坐在雕花石椅上，轻抚膝上白玫瑰与满天星花束，侧首望向花廊外暮色花园",
+    "location": "傍晚盛开的宅邸花园木构石柱花廊",
     "timeOfDay": "傍晚",
-    "lighting": "柔和的金色夕光",
-    "mood": "优雅而清醒",
-    "camera": "cowboy shot, three-quarter view beneath floral garden arbor with golden sunset backlighting",
+    "lighting": "金色夕阳斜穿藤蔓叶隙，形成温暖丁达尔光束与柔冷廊下阴影",
+    "mood": "柔和、恬静、眷恋",
+    "camera": "略高机位三四分广角偷拍视角，自然景深虚化前景花枝，横图构图",
     "category": "唯美",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bridal",
       "wedding",
@@ -24,31 +24,80 @@
       "veil",
       "adult_portrait"
     ],
-    "description": "花廊下，爱夏身体朝向石径，转头望向镜头，一只手轻扶被微风带起的头纱边缘，另一只手自然垂在腰侧。象牙白蕾丝长袖与象牙白腰带呼应白色发带。镜头取至大腿上部，白花只沿画面两侧形成边框，夕阳透过头纱，脸部保留柔和反光。",
-    "promptProse": "Captured in a three-quarter cowboy shot beneath a flower-draped garden arbor at golden hour, Aisha turns back toward the viewer as one hand catches the edge of her wind-lifted veil and the other rests lightly at her waist. Low sunset light streams through the translucent veil while soft warm reflections illuminate her face between framing white blooms.",
+    "description": "傍晚金色余晖穿透爬满繁花的宅邸花廊，爱夏侧坐在石雕长椅上，指尖轻理白玫瑰花束，侧眸望向庭院深处。",
+    "promptProse": "Aisha sits sideways on a carved limestone bench inside a blooming garden arbor, cradling a lush bouquet of white roses while looking out past the ivy-draped arch toward the evening lawn. A woven wicker basket, a satin-wrapped keepsake ribbon spool, and a ceramic teacup rest on the bench edge near her feet. Fallen rose petals dust the mossy flagstones, trimmed climbing vines trail loosely from the latticework, and a watering can leans awkwardly by the pillar base. Dense flowering bushes hedge the winding gravel path to the left, while sunlit stone terrace steps descend toward the distant mansion lawn on the right. Warm golden-hour shafts pierce cool arbor shadows as loose petals drift across a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "standing",
-      "looking back",
-      "looking at viewer",
-      "holding veil",
-      "gentle smile",
+      "1girl",
+      "solo",
+      "sitting",
+      "sideways on bench",
+      "looking away",
+      "holding bouquet",
+      "white roses",
       "garden arbor",
-      "white flowers",
-      "stone path",
-      "wind",
-      "sunset",
+      "carved stone bench",
+      "ivy vines",
+      "climbing flowers",
+      "wicker basket",
+      "ceramic teacup",
+      "fallen petals",
+      "mossy flagstones",
+      "watering can",
+      "gravel path",
+      "flowering hedges",
+      "stone terrace steps",
+      "estate garden",
       "golden hour",
-      "backlighting",
-      "warm rim light",
-      "cowboy shot",
+      "warm sunlight",
+      "dappled light",
+      "cool shadows",
+      "drifting petals",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "romantic atmosphere"
     ],
     "adult": false,
     "characterId": "aisha_greyrat",
     "negativeTokens": [
       "burgundy sash"
     ],
-    "animaCaption": "In a three-quarter cowboy shot beneath a white-flowered garden arbor, she turns back toward the viewer catching her wind-lifted veil with one hand, backlit by warm golden sunset light."
+    "animaCaption": "Aisha sits sideways on a carved stone bench beneath a blooming arbor, cradling white roses while looking out into the evening garden. A wicker basket, a teacup, and a ribbon spool rest beside her on the mossy ledge. Fallen petals scatter across damp flagstones beside trailing vines and a tilted watering can. Flowering hedges border the gravel path to the left, while sunlit terrace steps descend toward the distant lawn on the right. Warm golden-hour light pierces cool arbor shadows as petals drift in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "lush bouquet of white roses held over the stone bench",
+        "bbox": [
+          0.54,
+          0.24,
+          0.72,
+          0.46
+        ]
+      },
+      {
+        "caption": "woven wicker basket and ceramic teacup on bench edge",
+        "bbox": [
+          0.6,
+          0.66,
+          0.82,
+          0.86
+        ]
+      },
+      {
+        "caption": "tilted metal watering can near mossy pillar base",
+        "bbox": [
+          0.72,
+          0.08,
+          0.94,
+          0.26
+        ]
+      }
+    ]
   }
 }

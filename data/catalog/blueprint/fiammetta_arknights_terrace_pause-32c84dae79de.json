@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "fiammetta_arknights_terrace_pause",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2984,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "fiammetta_arknights_terrace_pause",
     "characterId": "fiammetta_arknights",
     "outfitId": "terrace_plum",
-    "title": "菲亚梅塔 · 露台的晚风",
+    "title": "菲亚梅塔 · 露台晚风与远方灯火",
     "category": "亲密时刻",
-    "description": "风凉起来，她伸手拉住你，带你站到挡风的一侧。等你靠近，她才松开手，低声问要不要多待一会儿。",
-    "location": "露台",
-    "action": "倚栏回眸，轻轻握住镜头前的手",
+    "description": "晴朗夜晚的高层石砌露台上，她斜倚宽厚石栏俯瞰远方绵延城市灯海，享受晚风吹拂。",
+    "location": "俯瞰都市灯火的雅致高层露台",
+    "action": "双臂轻搭露台石栏微倾身躯，偏头迎风远眺城市夜景",
     "timeOfDay": "夜晚",
-    "lighting": "城市灯光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "室内门廊透出暖橙灯光与夜空冷蓝星辉及远方霓虹交映",
+    "camera": "微俯三分之二宽广斜角抓拍，背景城市光斑虚化",
+    "mood": "松弛、微凉、夜色开阔",
     "sceneTags": [
       "leaning on railing",
       "reaching toward viewer",
@@ -28,32 +28,83 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "Under a vast, clear night sky on an elegant terrace railing, Fiammetta turns back to reach for the viewer's hand with a soft, gentle smile that lightens her usually stern demeanor. The distant, sprawling city lights below create a mesmerizing bokeh effect, while cool, nocturnal air rustles her plumage, enhancing the intimate, peaceful connection.",
-    "animaCaption": "Leaning lightly against a night terrace railing, she glances back over her shoulder with a soft smile and reaches out to take the viewer's hand. Cool evening air drifts past while sprawling city lights blur into bokeh below.",
+    "promptProse": "Leaning her forearms against the weathered limestone railing of an elevated night terrace, she tilts her head to the side into the cool breeze while looking out over the distant sprawling city lights. A small wrought-iron bistro table holding a glass tumbler of amber tea and a folded napkin sits nearby in the foreground. Wind-blown dry leaves, faint rain rings on the stone coping, and a ceramic ashtray rest near her feet along the tiled terrace edge. Warmly lit glass terrace doors sit slightly ajar to the left, while manicured boxwood planters give way to a glittering urban skyline beneath clear indigo skies on the right. Soft amber interior glow contrasts against cool sapphire twilight as distant wind sways potted foliage, captured in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She leans her forearms on a limestone terrace railing at night, tilting her head to the side and looking out over distant city lights. A wrought-iron bistro table with a glass of amber tea sits in the foreground. Fallen dry leaves, water rings on the stone ledge, and a ceramic dish rest near her feet. Warm glass doors sit ajar to the left, while boxwood planters frame the glittering skyline on the right. Warm interior light balances cool blue night air as leaves stir in a slightly elevated wide candid shot.",
     "promptTokens": [
-      "standing",
-      "terrace railing",
-      "leaning on railing",
-      "reaching out",
-      "looking back",
-      "looking at viewer",
-      "gentle smile",
+      "1girl",
+      "solo",
+      "leaning against rail",
+      "looking out",
+      "side view",
+      "bird ears",
+      "limestone railing",
+      "elevated terrace",
       "city lights",
-      "bokeh",
+      "skyline",
+      "bistro table",
+      "amber tea",
+      "glass tumbler",
+      "folded napkin",
+      "dry leaves",
+      "tiled floor",
+      "glass doors",
+      "boxwood planters",
       "night sky",
-      "cool night lighting",
-      "rim light",
-      "over-the-shoulder",
+      "stars",
+      "clear night",
+      "evening breeze",
+      "warm amber glow",
+      "cool blue night",
+      "bokeh lights",
+      "slightly elevated angle",
       "three-quarter view",
-      "eye level"
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "wrought-iron bistro table with glass of tea",
+        "bbox": [
+          0.62,
+          0.08,
+          0.92,
+          0.28
+        ]
+      },
+      {
+        "caption": "warmly lit terrace glass doors slightly ajar",
+        "bbox": [
+          0.12,
+          0.02,
+          0.56,
+          0.22
+        ]
+      },
+      {
+        "caption": "glittering city skyline at night beyond the railing",
+        "bbox": [
+          0.22,
+          0.64,
+          0.7,
+          0.98
+        ]
+      }
+    ]
   }
 }

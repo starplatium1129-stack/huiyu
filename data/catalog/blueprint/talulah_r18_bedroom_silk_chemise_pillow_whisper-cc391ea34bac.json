@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "talulah_r18_bedroom_silk_chemise_pillow_whisper",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1935,
   "createdAt": "2026-10-25T03:46:32.566833200+00:00",
-  "updatedAt": "2026-11-22T03:20:28.393381800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "talulah_r18_bedroom_silk_chemise_pillow_whisper",
     "characterId": "talulah_arknights",
-    "title": "塔露拉 · 暖光卧室双人床深红吊带的枕边私语",
-    "description": "温馨卧室的松软双人床上，塔露拉仅身穿一袭极薄的深红丝绸吊带睡裙侧卧在雪白枕褥间。极细的肩带滑落至臂弯，胸前黑色蕾丝领口随着平复的心跳微微起伏。她一手轻攥着被单边缘，龙角抵着你的指尖，在床头暖灯下流露出毫无防备的全然交付。",
+    "title": "暖灯枕畔 · 深夜双人床的柔和低语",
+    "description": "深夜暖色调的私密卧室内，她慵懒侧卧在松软双人枕间，一手轻拢微皱床单，视线安静望向床头暖橘台灯映亮的玻璃水杯与暗木墙面。",
     "category": "成人",
-    "location": "暖色调私密寝室双人大床软枕间",
-    "action": "侧卧松软枕间，吊带滑落臂弯，一手攥被单，眼神迷离微喘凝视",
-    "mood": "极致温存",
-    "lighting": "床头暖色小台灯泛出的朦胧昏黄柔光",
+    "location": "暖色调私密寝室的双人大床软枕间",
+    "action": "侧卧在松软床枕间，指尖轻攥被角，侧望向床头暖橘台灯微光",
+    "mood": "深沉温柔、带着微弱疲惫与依恋感的静谧深夜",
+    "lighting": "低矮暖橘床头灯在枕畔铺开柔绒般暗金光影",
     "timeOfDay": "深夜",
-    "camera": "high angle, cowboy shot",
+    "camera": "略高机位斜侧广角构图，温柔私密景深",
     "outfitId": "private_silk_chemise",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -32,23 +32,39 @@
       "blush"
     ],
     "promptTokens": [
-      "lying",
-      "on side",
-      "grabbing bedsheet",
-      "blush",
-      "parted lips",
-      "looking at viewer",
-      "bed",
-      "pillow",
-      "white sheets",
-      "lamp",
-      "warm lighting",
-      "bedroom",
-      "high angle",
-      "cowboy shot"
+      "lying on side",
+      "reclining",
+      "looking to the side",
+      "off-camera gaze",
+      "double bed",
+      "plush pillows",
+      "rumpled blankets",
+      "walnut nightstand",
+      "bedside lamp",
+      "glass tumbler",
+      "brass dish",
+      "hairpins",
+      "folded linen cloth",
+      "paperback book",
+      "textured sheets",
+      "heavy curtains",
+      "wood paneling",
+      "ajar doorway",
+      "warm amber light",
+      "midnight slate shadows",
+      "dust motes",
+      "soft glow",
+      "quiet bedroom",
+      "intimate warmth",
+      "late night",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Lying on her side amid soft white pillows on a wide wooden bed late at night, Talulah wears a thin deep-crimson silk chemise trimmed with black lace whose slender strap has slipped partway down her arm. Her fingers curl gently into the rumpled bedsheet as her tail rests across the mattress and she looks up toward the viewer with parted lips and a warm, vulnerable blush. Soft amber bedside lamplight warms her bare collarbone and the sheen of crimson silk.",
-    "animaCaption": "Lying on her side amid white pillows in a black-lace-trimmed crimson silk chemise with one strap slipped off her arm, Talulah grips the sheet edge and gazes up with parted lips and flushed cheeks. Soft bedside lamplight warms her bare collarbone and silk folds.",
+    "promptProse": "She lies gently on her side nestled between plush deep-cream pillows on a warm-toned double bed late at night, curling one hand lightly around the rumpled blanket edge while looking sideways toward the soft orange bedside lamp. On the dark walnut nightstand sit a simple glass tumbler of water, a tiny brass dish holding two hairpins, and a folded linen cloth resting next to a closed paperback book. Soft shadows pool along the textured bedsheets, faint dust particles hang glowing near the lamp shade, and a subtle crease indents the empty pillow beside her. To the left heavy taupe curtains cover tall bedroom windows against the quiet city night, while on the right pale wood paneling leads toward a dimly lit hallway doorway resting slightly ajar. Rich amber bedside lighting softens cool midnight slate tones in a slightly elevated candid wide shot with shallow focus.",
+    "animaCaption": "She lies sideways between plush cream pillows on a warm double bed at night, holding the rumpled blanket edge while looking sideways at the bedside lamp. A water tumbler, a brass dish with hairpins, and a folded linen cloth beside a paperback rest on the walnut nightstand. Soft folds shadow the sheets, faint dust glows near the shade, and a crease marks the neighboring pillow. Heavy taupe curtains drape the left windows, while dark wood paneling leads to a slightly ajar doorway on the right. Amber lamplight softens cool midnight tones in a slightly elevated candid wide shot.",
     "negativeTokens": [
       "nude",
       "topless"
@@ -69,6 +85,41 @@
       "cleavage"
     ],
     "nsfwProse": "She wears a minimal deep-crimson silk chemise trimmed with black lace along the sweetheart neckline, one spaghetti strap slipped down her arm to bare her shoulder, collarbone, and cleavage.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.27,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm glowing orange bedside lamp beside a water glass and paperback on walnut wood",
+        "bbox": [
+          0.46,
+          0.74,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "heavy taupe curtains draped cleanly across tall dark bedroom windows",
+        "bbox": [
+          0.06,
+          0.04,
+          0.82,
+          0.24
+        ]
+      },
+      {
+        "caption": "slightly ajar dark wooden bedroom door revealing faint shadow in the hallway",
+        "bbox": [
+          0.08,
+          0.74,
+          0.42,
+          0.94
+        ]
+      }
+    ]
   }
 }

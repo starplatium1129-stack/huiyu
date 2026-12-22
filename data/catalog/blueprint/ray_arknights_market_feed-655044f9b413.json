@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ray_arknights_market_feed",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2909,
   "createdAt": "2026-11-04T04:21:58.632181200+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ray_arknights_market_feed",
     "characterId": "ray_arknights",
     "outfitId": "market_sandcoat",
     "title": "莱伊 · 兽粮的选择",
     "category": "泰拉日常",
-    "description": "她把两袋兽粮并排放在架边，逐项看配料。选定之后，莱伊又核对了一次包装上的适用说明。",
-    "location": "宠物用品店",
-    "action": "查看两袋兽粮的配料表",
+    "description": "白日温馨明亮的宠物用品店内，原木货架整齐码放着牛皮纸粮袋与零食罐，她半蹲在低层货架旁，双手对比两袋兽粮背面的配料标签。",
+    "location": "明亮温暖的社区宠物用品店，木质货架、牛皮纸粮袋与编织篮",
+    "action": "半蹲在木质货架下层前，双手各扶一袋牛皮纸兽粮，低头认真核对背面配料表",
     "timeOfDay": "白日",
-    "lighting": "店内明亮灯光",
-    "camera": "中景，货架和包装同框",
-    "mood": "认真",
+    "lighting": "门窗洒入柔和自然白日光，与暖木货架和草编纹理相得益彰",
+    "camera": "沿货架通道斜拍的略高广角，保留整齐陈列与舒适空间感",
+    "mood": "认真、温柔、充满生活细腻感",
     "sceneTags": [
       "standing",
       "holding pet food bag",
@@ -26,28 +26,80 @@
       "bright indoor light",
       "medium shot"
     ],
-    "promptProse": "In an aromatic pet merchant's stall in an open-air desert bazaar, Ray carefully compares two canvas sacks of dried seed mix and protein pellets, her nose wrinkling with discernment. Colorful woven saddle blankets, ceramic pet bowls, and tethered friendly desert beasts surround her in the bright, dusty marketplace sunlight.",
-    "animaCaption": "At the open-air desert bazaar pet stall, she holds two canvas sacks of seed mix side by side, comparing them with a discerning, focused gaze. Bright dusty marketplace sunlight falls across woven blankets and ceramic bowls.",
+    "promptProse": "She crouches neatly on the tiled aisle floor beside the bottom wooden shelf of the supply shop, looking down closely as she turns two kraft-paper feed bags to compare their printed ingredient labels. Ceramic food bowls, stacked tins of dried treats, and a shallow wicker basket of woven chew toys rest right beside her on the display ledge. Subtle realistic touches scatter around the aisle: a small chalk promo board propped against the shelf base, a rolled kraft scoop bag, and stray hay wisps beside a storage crate. On the left, tall pegboards hang braided rope leads and small brass bells, while the right opens past clear window decals toward bright sunlit street greenery. Soft even daytime window light brightens matte paper textures and natural wood grains, captured in a slightly elevated three-quarter wide shot with gentle depth of field.",
+    "animaCaption": "She crouches by the lower shelf of the pet supply shop, looking down while comparing ingredient labels on two kraft feed bags. Ceramic bowls, treat tins, and a basket of chew toys sit beside her. A chalk promo board, scoop bag, and stray hay wisps line the floor. Pegboards with rope leads and brass bells anchor the left while sunlit street greenery shows on the right. Soft daylight highlights matte paper in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "desert bazaar pet stall",
-      "comparing feed sacks",
-      "holding seed bags",
-      "discerning focused expression",
-      "woven saddle blankets",
-      "ceramic bowls",
-      "desert marketplace sunshine",
-      "lively outdoor market",
-      "warm ambient lighting",
-      "medium shot"
+      "crouching",
+      "looking down",
+      "off-camera gaze",
+      "reading label",
+      "kraft paper feed bags",
+      "printed ingredient labels",
+      "wooden shop shelf",
+      "ceramic food bowls",
+      "stacked treat tins",
+      "wicker toy basket",
+      "chalk promo board",
+      "scoop bag",
+      "stray hay wisps",
+      "tiled aisle floor",
+      "wooden pegboard",
+      "braided rope leads",
+      "brass bells",
+      "storefront window decals",
+      "sunlit greenery",
+      "soft natural daylight",
+      "warm wood grain",
+      "matte paper texture",
+      "photo background",
+      "cozy supply shop",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.9,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic bowls and treat tins on display shelf",
+        "bbox": [
+          0.54,
+          0.58,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "pegboard hanging braided leads and brass bells",
+        "bbox": [
+          0.12,
+          0.03,
+          0.78,
+          0.24
+        ]
+      },
+      {
+        "caption": "sunlit storefront window with greenery outside",
+        "bbox": [
+          0.1,
+          0.64,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

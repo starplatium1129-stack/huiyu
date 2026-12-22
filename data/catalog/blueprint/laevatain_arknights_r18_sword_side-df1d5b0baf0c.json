@@ -1,44 +1,61 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_r18_sword_side",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 734,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "赤身侧卧在床单上，指尖搭在床头大剑熔光剑柄上",
+    "action": "侧卧在床榻深处，偏头望向身旁大剑剑柄泛起的暗橙微光",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate close shot",
+    "camera": "低机位侧斜广角构图，突出床畔武器轮廓与狭长舱室的静谧张力",
     "category": "成人",
     "characterId": "laevatain_arknights",
-    "description": "昏暗的卧室床单上，赤身侧卧的莱万汀指尖搭在床头大剑的熔光剑柄上，修长丰满的大腿毫无防备地大开。她微眯起紫色的眼眸拉近你的身躯——「在战场上我是你最锋利的剑刃……而在今夜的床上，我只想做被你征服的女人。」",
+    "description": "深夜私人舱室安静无声，暗红壁灯低垂，她侧卧在深灰软被上，指尖轻轻搭在床头立着的炽热大剑剑柄护手上。",
     "id": "laevatain_arknights_r18_sword_side",
     "kreaStyleHint": "",
-    "lighting": "thin ember light",
-    "location": "终末地私人舱室",
-    "mood": "警戒下的柔软",
+    "lighting": "床头大剑金属刃缘透出的余烬红光与门缝微弱冷光在深灰床单上交叠",
+    "location": "昏暗静谧且放置着巨剑的终末地私人舱室",
+    "mood": "克制、深沉、伴随余烬微光的深夜独处感",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "nipples"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Laevatain lies on her side, one hand on the glowing greatsword hilt beside the bed, turning toward her off-frame companion. Ember light catches her fingers and the nearest sheet folds.",
+    "promptProse": "She reclines on her side across a soft dark blanket inside the quiet cabin, gazing sideways toward the faintly ember-lit hilt of a greatsword propped beside the bed. The massive scarred blade leans against a steel weapon rack next to a low alloy nightstand bearing an empty ceramic mug and a compact digital clock. A folded linen cloth rests near her feet, while a coiled charging cord and two dog-eared maintenance manuals lie stacked beneath the table lip. To the left ribbed armored wall panels frame a recessed sleeping alcove, on the right a heavy locker bay stands in deep shadow, and an exhaust vent hums softly across the rear bulkhead. Warm crimson metal glow contrasts against cool slate ambient light as faint dust drifts through the narrow beam, captured in a low-angle candid wide shot with soft depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
-      "on side",
-      "greatsword",
-      "bed",
-      "ember glow",
-      "hand on hilt",
-      "looking at viewer",
-      "close up"
+      "reclining on side",
+      "looking to the side",
+      "off-camera gaze",
+      "soft dark blanket",
+      "greatsword hilt",
+      "steel weapon rack",
+      "scarred metal blade",
+      "alloy nightstand",
+      "ceramic mug",
+      "digital clock",
+      "folded linen cloth",
+      "charging cord",
+      "maintenance manuals",
+      "armored wall panels",
+      "metal lockers",
+      "exhaust vent",
+      "sleeping alcove",
+      "ember red glow",
+      "cool slate shadow",
+      "drifting dust motes",
+      "sci-fi private cabin",
+      "low-angle wide shot",
+      "candid framing",
+      "depth of field",
+      "cinematic tension",
+      "muted metallic palette",
+      "atmospheric lighting"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "quarters",
@@ -48,7 +65,42 @@
       "ember"
     ],
     "timeOfDay": "深夜",
-    "title": "莱万汀 · 剑侧夜话",
-    "animaCaption": "Her hand rests on the glowing sword hilt beside the bed as she turns toward her offscreen companion."
+    "title": "剑侧夜话的余温舱室",
+    "animaCaption": "She reclines on her side atop a dark soft blanket, looking sideways toward the faintly glowing hilt of a greatsword propped next to the bed. The weathered greatsword rests on a steel rack beside an alloy nightstand with a ceramic mug and glowing digital clock. A folded linen cloth sits near the foot edge, with a coiled cord and worn manuals tucked below the shelf. Armored wall panels line the left alcove, shadowed lockers fill the right, and a narrow vent crosses the back wall. Warm ember light meets cool slate shadows as dust drifts slowly, framed from a low-angle candid wide perspective.",
+    "mossCharacterBox": [
+      0.28,
+      0.3,
+      0.84,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a scarred greatsword leaning against a steel weapon rack beside the bed",
+        "bbox": [
+          0.08,
+          0.06,
+          0.82,
+          0.28
+        ]
+      },
+      {
+        "caption": "an alloy nightstand holding a ceramic mug and compact digital clock",
+        "bbox": [
+          0.48,
+          0.72,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "shadowed metal locker doors along the right bulkhead",
+        "bbox": [
+          0.1,
+          0.76,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

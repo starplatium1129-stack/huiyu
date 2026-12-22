@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reze_old_bookstore_reading",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 429,
   "createdAt": null,
-  "updatedAt": "2026-11-21T19:19:41.751431800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "reze_old_bookstore_reading",
     "title": "蕾塞 · 旧书店午后",
@@ -12,13 +12,13 @@
     "characterId": "reze_chainsaw",
     "outfitId": "sfw_bookshop_corduroy",
     "adult": false,
-    "description": "弥漫着旧纸墨香的街角二手书店内，蕾塞靠在狭窄的书架旁静静翻看着一本时尚杂志，阳光在她的发梢镀上一层柔金。她合上书页转过身对你轻轻一笑——「即便是在遥远寒冷的北方雪国，人们对温暖与自由的向往，也和此刻站在这里的我们一模一样呢。」",
-    "location": "街角旧书店",
-    "action": "靠在书架旁翻杂志",
+    "description": "午后慵懒的街角旧书店内，泛黄纸页散发陈旧油墨香气，她斜靠坐在低矮木箱凳上，翻阅一本旧杂志，微微偏头望向斜洒尘光的橱窗。",
+    "location": "狭小安静的街角旧书店，高耸木架、叠放旧杂志与午后斜阳",
+    "action": "斜靠坐在高耸书架旁的低矮木凳上，手中轻轻翻开一本泛黄杂志，侧首望向窗外静谧午后光斑",
     "timeOfDay": "afternoon",
-    "lighting": "午后街窗侧光照到杂志和半边脸",
-    "camera": "three quarter view, medium shot",
-    "mood": "悠闲放松",
+    "lighting": "午后金黄斜阳穿透积灰玻璃，在书脊与旧杂志纸页上切出柔和光带",
+    "camera": "沿窄小书架过道斜拍的略高广角，保留光束中的尘埃空气感",
+    "mood": "慵懒、静谧、带一丝怀旧气息",
     "sceneTags": [
       "bookstore",
       "bookshelves",
@@ -29,31 +29,78 @@
       "casual",
       "dusty_sunbeams"
     ],
-    "promptProse": "Reze rests one shoulder against the end of a narrow shelf in a corner secondhand bookshop. She cradles an open fashion magazine below her chest and curls one thin page from its top corner, watching the illustration underneath. The cuffs of her wine-red jacket frame her hands, and the open white collar leaves her pin choker visible. A low crate of used magazines anchors the near corner. A band of late-afternoon light from the shop window falls across the paper and one side of her face, while staggered shelves recede into the cooler rear aisle. Frame the page turn and the aisle in a three-quarter mid shot.",
+    "promptProse": "She perches relaxed against the weathered side panel of a towering bookshelf on a low wooden step stool, looking slightly off to the side while holding an open vintage magazine across her lap. Beside her on the floor stack sit bundled paperback novels tied with brown twine, a cracked ceramic mug, and a brass desk bell half-hidden behind paperbacks. Rich clutter fills every niche: faded stickers peeling from covers, curled bookmarks slipping from spines, and dust motes floating through slanted light. On the left, floor-to-ceiling cedar shelves bend slightly under rows of yellowed periodicals, while the right frames the gritty storefront window looking out onto quiet afternoon utility poles and warm brick walls. Golden slanted sunlight contrasts warmly against deep dusty wood shadows, captured in a slightly elevated three-quarter wide shot with soft vintage depth of field.",
     "promptTokens": [
-      "standing",
-      "leaning",
-      "open magazine",
-      "holding magazine",
-      "turning page",
-      "reading",
-      "looking down",
-      "bookstore",
-      "bookshelf",
-      "magazine rack",
-      "book stack",
-      "window",
-      "sunbeam",
-      "three quarter view",
-      "medium shot"
+      "sitting on stool",
+      "leaning against bookshelf",
+      "looking to the side",
+      "off-camera gaze",
+      "open vintage magazine",
+      "wooden step stool",
+      "twine-tied book stacks",
+      "cracked ceramic mug",
+      "brass desk bell",
+      "peeling price stickers",
+      "curling bookmarks",
+      "floating dust motes",
+      "cedar bookshelves",
+      "yellowed periodicals",
+      "dusty storefront window",
+      "utility poles",
+      "warm brick walls",
+      "golden slanted sunlight",
+      "deep dusty shadows",
+      "nostalgic ink paper",
+      "photo background",
+      "old corner bookstore",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "lazy afternoon mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Her shoulder rests against the end of the shelf as she lifts one page of the open fashion magazine by its corner. Side light from the street window catches her face and fingers, and the shelves recede into shade behind her."
+    "animaCaption": "She perches on a low step stool leaning against a tall bookshelf, looking softly sideways while holding an open vintage magazine. Twine-tied paperback stacks, a cracked ceramic mug, and a brass bell rest on the floor. Peeling price stickers, curling bookmarks, and drifting dust fill the narrow aisle. Cedar shelves packed with periodicals line the left while the dusty window frames warm brick walls on the right. Golden sunbeams cut dim shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "twine-tied stacks of paperback books on wooden floor",
+        "bbox": [
+          0.6,
+          0.56,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "tall cedar bookshelves bending with yellowed periodicals",
+        "bbox": [
+          0.1,
+          0.03,
+          0.86,
+          0.27
+        ]
+      },
+      {
+        "caption": "dusty storefront window lit by golden sunbeams",
+        "bbox": [
+          0.1,
+          0.64,
+          0.52,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,38 +1,54 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_daily_council_dice",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2007,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "fujiwara_chika_daily_council_dice",
     "title": "藤原千花 · 规则我还没讲完呢",
-    "description": "学生会桌上铺开了棋盘。千花捏着一枚骰子，另一只手挡住你正要伸向棋子的方向，笑着表示先听她把规则讲完。",
+    "description": "放学后的学生会室洒满温暖夕光。她坐在长桌前捏起一枚彩色骰子，低头兴致勃勃地研究铺开的桌游棋盘与规则卡片。",
     "promptTokens": [
-      "safe",
-      "1girl",
-      "solo",
-      "sitting",
+      "sitting at table",
+      "leaning forward",
+      "looking down",
+      "off-camera gaze",
+      "holding colorful die",
+      "unfolded board game",
+      "wooden tokens",
+      "rule cards",
+      "polished long table",
+      "open pencil case",
+      "juice carton",
+      "sticky notes",
+      "tall school windows",
+      "curtain edges",
+      "wooden bookcases",
+      "framed chalkboard",
       "student council room",
-      "board game",
-      "dice",
-      "raised hand",
-      "playful smile",
-      "looking at viewer",
-      "window light"
+      "after-school light",
+      "golden sunbeams",
+      "mahogany shadows",
+      "paper flutter",
+      "playful energy",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
-    "promptProse": "Chika sits at the student-council table in her black school dress. She holds a single die between her fingertips and raises her free hand toward the viewer, smiling as she explains a board game laid out before her. Daylight from the tall windows lights the pieces.",
-    "animaCaption": "Only Chika is visible; her raised palm addresses the viewer across the game board.",
-    "camera": "medium shot",
-    "recommendedSize": "1216x832",
-    "lighting": "afternoon window light",
+    "promptProse": "Sitting leaned forward on a tufted wooden chair at the long council table, she pinches a colorful polyhedral die between two fingers while gazing down intently at an unfolded game board. Painted cardboard tiles, stacked miniature wooden tokens, and a fanned row of bright rule cards spread across the dark polished table surface. An open pencil case, a half-empty juice carton with a straw, and scattered crumpled sticky notes clutter the corner near her forearm. Tall draped classroom windows flood warm light from the left wall, stately wooden bookcases line the right side, and a framed chalkboard rests softly in the background. Golden after-school sunbeams cut across deep mahogany shadows as a slight breeze lifts one paper rule card, captured in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She leans forward on a wooden chair at the council table, pinching a colorful die between her fingers while looking down at an open board game. Colorful game tiles, wooden player tokens, and fanned rule cards spread across the polished dark tabletop. An open pencil case, a juice carton with a straw, and scribbled sticky notes scatter near the edge. Tall sunlit windows line the left wall, heavy bookcases sit on the right, and a framed chalkboard fades into the rear. Warm golden late-afternoon beams contrast with cool wood shadows as a card corner flutters in a slightly elevated wide shot.",
+    "camera": "slightly elevated three-quarter candid wide shot over board game table, shallow depth of field",
+    "recommendedSize": "1536x960",
+    "lighting": "warm golden after-school window light contrasting with cool polished mahogany shadows",
     "location": "学生会室的长桌",
     "characterId": "fujiwara_chika",
     "outfitId": "shuchiin_uniform",
-    "action": "捏住骰子，举手请你先听完规则",
+    "action": "坐在学生会室长桌前捏起一枚骰子，低头兴致勃勃研究桌游棋盘",
     "timeOfDay": "放学后",
-    "mood": "兴致勃勃",
+    "mood": "cheerful, playful, warm",
     "category": "日常相处",
     "sceneTags": [
       "sitting",
@@ -50,6 +66,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "unfolded colorful board game with wooden tokens on dark table",
+        "bbox": [
+          0.62,
+          0.14,
+          0.89,
+          0.5
+        ]
+      },
+      {
+        "caption": "tall sunlit windows casting warm beams along the left wall",
+        "bbox": [
+          0.05,
+          0.02,
+          0.58,
+          0.24
+        ]
+      },
+      {
+        "caption": "heavy wooden bookcase stacked with binders on the right wall",
+        "bbox": [
+          0.06,
+          0.72,
+          0.66,
+          0.97
+        ]
+      }
     ]
   }
 }

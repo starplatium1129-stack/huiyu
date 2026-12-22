@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shinano_sfw_rooftop_telescope_focus",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3448,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "shinano_sfw_rooftop_telescope_focus",
     "characterId": "shinano",
     "outfitId": "wisteria_constellation_open_robe",
     "title": "信浓 · 拨正旧观星镜的旋钮",
     "category": "天台观星",
-    "description": "屋顶观星台的旧铜镜筒转得很慢。信浓扶稳镜架，轻拧旋钮，等视野里最亮的一点不再抖动。足踝附近的墨紫袍尾被风掀起，紫藤和银线星群随着衣褶展开，白绸内搭与同色长裙依然完整。",
+    "description": "晴朗夜空下的观星台外侧，她坐在高脚圆凳上轻扶黄铜望远镜，静心拨动焦距旋钮。",
     "location": "圆顶观星台外侧的旧铜望远镜旁",
-    "action": "扶稳望远镜支架，慢慢拨动镜筒焦距旋钮",
+    "action": "轻靠在铁质高脚凳上，双手稳稳扶住黄铜镜筒支架，侧首微眯着眼细调焦距旋钮",
     "timeOfDay": "晴朗夜晚",
-    "lighting": "远处星光冷淡，观星台低位灯微亮衣袍上的银线",
-    "camera": "微仰斜侧全身（from side, three-quarter view, slightly low angle, full body），观星镜、深空星穹与袍尾分占纵深",
-    "mood": "放缓动作的凝神",
+    "lighting": "深蓝星穹与微凉银月照亮铜管包浆，与室内窗缝漏出的暖黄灯光呼应",
+    "camera": "微仰角三分之二侧面宽幅构图，金属圆顶与星海形成辽阔视野",
+    "mood": "宁静、沉思、充满复古天文气息的清澄夜晚",
     "sceneTags": [
       "robe",
       "white_skirt",
@@ -32,33 +32,84 @@
       "low_angle",
       "three_quarter_view"
     ],
-    "promptProse": "Viewed from a slightly low side-three-quarter full-body perspective on the open rooftop observatory beneath a starry sky, Shinano steadies an antique brass telescope while gently turning its focus knob, low lamplight picking out silver constellation threads along her midnight-purple open robe and opaque white skirt as the hem lifts in the breeze.",
-    "animaCaption": "Framed from a slightly low side-three-quarter full-body angle on the starlit rooftop observatory, Shinano steadies an old brass telescope with one hand while slowly turning its focus knob with the other. The wisteria-and-constellation embroidered train of her open purple chiffon robe drifts gently over her opaque white skirt in the night breeze.",
+    "promptProse": "She sits on a tall cast-iron stool beside a vintage brass telescope on the observation deck, fingers gently turning the knurled focus wheel peering sideways along the gleaming tube. Nearby sit a tripod tray with eyepieces, an open logbook under a red clip light, and a ceramic mug. Quiet deck details include faint oxidation streaks on bolted steel plates, fallen night moths resting near the rail rim, and scattered brass lens caps sitting near her feet. On the left, a curved observatory dome reflects silver starlight across dark aluminum panels, while on the right low iron guardrails open toward endless shimmering water and distant harbor beacons. Cool midnight indigo contrasts subtle red task lighting as gentle coastal breeze sways stray lanyard cords, captured in a slightly low three-quarter candid wide shot with crisp depth of field.",
+    "animaCaption": "She sits on a tall stool beside a vintage brass telescope, adjusting the focus knob carefully while looking along the gleaming tube. Glass eyepieces, an open logbook under a red clip light, and a ceramic mug rest on a tripod tray nearby. Faint steel oxidation, coiled cable, and spare lens caps sit near her feet. A curved observatory dome gleams on the left while iron rails face distant harbor lights on the right. Cool starlight contrasts warm task light in a slightly low candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "robe",
-      "white skirt",
-      "standing",
-      "holding",
-      "telescope",
-      "rooftop",
-      "night",
+      "observatory deck",
+      "clear night",
+      "sitting",
+      "looking to the side",
+      "brass telescope",
+      "focus knob",
+      "iron stool",
+      "tripod tray",
+      "glass eyepieces",
+      "leather logbook",
+      "red clip light",
+      "ceramic mug",
+      "coiled cable",
+      "lens caps",
+      "steel deck",
+      "observatory dome",
+      "iron guardrail",
+      "distant harbor",
       "starry sky",
-      "from side",
-      "full body",
+      "silver moonlight",
+      "indigo shadows",
+      "amber window light",
+      "coastal breeze",
+      "vintage instrument",
       "slightly low angle",
-      "three-quarter view"
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "vintage brass telescope angled upward on heavy tripod",
+        "bbox": [
+          0.16,
+          0.56,
+          0.78,
+          0.9
+        ]
+      },
+      {
+        "caption": "leather logbook glowing under tiny red clip light",
+        "bbox": [
+          0.54,
+          0.12,
+          0.76,
+          0.32
+        ]
+      },
+      {
+        "caption": "curved aluminum observatory dome under starry night sky",
+        "bbox": [
+          0.06,
+          0.04,
+          0.38,
+          0.28
+        ]
+      }
     ]
   }
 }

@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_ciel_tsukihime_lingerie_window_linen",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19024,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "pc_ciel_tsukihime_lingerie_window_linen",
     "characterId": "ciel_tsukihime",
     "outfitId": "holy_white_lace_lingerie",
-    "title": "希耶尔 · 晨光白幔间的静谧羞赧",
-    "description": "清晨的柔和天光穿透教堂宿舍的亚麻白帘，希耶尔摘下眼镜放在床头木柜上，坐在铺着素色床单的床沿轻理着白色过膝袜缘。察觉到视线落在纯白花纹蕾丝上时，她轻轻咬住下唇，耳根泛起淡淡红晕，却没有躲闪。",
-    "location": "晨光微透的简约欧式寝室床边",
-    "action": "坐在床沿整理白丝袜口，摘下眼镜羞赧抬头相望",
+    "title": "希耶尔 · 晨光白幔间的静谧微澜",
+    "description": "柔亮清晨的简约欧式寝室里，她坐在铺着素净亚麻的床沿，低头轻理床畔折起的白布，神情沉静微柔。",
+    "location": "晨光微透、垂挂白幔的简约欧式寝室床边",
+    "action": "安静坐在床沿边，手指轻触身侧微皱的亚麻床单，视线垂向床头桌上的书签与茶杯",
     "timeOfDay": "柔亮清晨",
-    "lighting": "穿透白窗帘的清澈漫射晨光，凸显蕾丝织纹与细腻肤色",
-    "camera": "侧前方微俯中景（medium shot, three-quarter view, slightly high angle），床头眼镜与素白床幔入画",
-    "mood": "圣洁、羞怯、温柔坦诚",
+    "lighting": "清透清晨日光透过薄白纱帘洒满床沿，空气中浮现柔和暖白光感",
+    "camera": "略高斜侧广角构图，透过前景窗帘边角虚化，构图简约通透",
+    "mood": "素净、安静、温柔、清透",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bedroom",
       "sitting_on_bed",
@@ -35,21 +35,37 @@
       "high_angle"
     ],
     "promptTokens": [
-      "bedroom",
-      "sitting on bed",
-      "adjusting thighhighs",
-      "blushing",
-      "looking at viewer",
+      "sitting on bed edge",
+      "looking down",
+      "off-camera gaze",
+      "white linen bed",
+      "casement window",
+      "translucent curtains",
+      "ceramic teacup",
+      "open book",
+      "brass bookmark",
+      "bedside table",
+      "woven basket",
+      "folded linen cloth",
+      "pocket watch",
+      "alarm clock",
+      "paneled wall",
+      "wooden wardrobe",
       "morning sunlight",
-      "white curtains",
-      "glasses on nightstand",
-      "soft light",
-      "medium shot",
+      "diffused daylight",
+      "soft shadows",
+      "gentle breeze",
+      "minimalist bedroom",
+      "clean interior",
+      "airy mood",
+      "depth of field",
+      "slightly elevated angle",
       "three-quarter view",
-      "slightly high angle"
+      "candid wide shot",
+      "photo background"
     ],
-    "promptProse": "Captured from a gentle slightly high three-quarter angle beside the sun-dappled bed, Ciel sets her glasses neatly on the wooden nightstand and sits at the mattress edge smoothing the top of her white thigh-high stockings. Soft morning light through white linen curtains traces her white floral lace lingerie and garter straps as she glances up with a quiet blush.",
-    "animaCaption": "Viewed from a slightly high three-quarter angle beside the sunlit bed with her glasses resting on the nightstand, Ciel sits in delicate white floral lace lingerie and garter belt smoothing her white thigh-high stockings. Soft morning sun filtering through sheer linen curtains catches her shy, warm blush.",
+    "promptProse": "She sits gracefully on the edge of a neatly made bed draped in crisp white linen, looking softly down toward her hands resting beside a folded edge of fabric. On the foreground bedside table sit a small ceramic tray, a ceramic teacup on a saucer, and a slender brass bookmark sticking out of an open book. Quiet morning clutter appears along the floor with a woven basket holding a folded linen cloth near her feet, a small pocket watch, and an alarm clock ticking calmly. To the left rise tall casement windows framed by billowing translucent curtains, while a pale paneled wall and simple wooden wardrobe recede into the right background. Bright diffused daylight washes across soft cool linen shadows as a gentle breeze lifts the curtain edge from a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits on the edge of a bed draped in crisp white linen, looking down toward her hands beside the mattress edge. A ceramic teacup, a wooden bookmark, and an open book rest on the foreground bedside table. A woven basket with a folded linen cloth near her feet, a pocket watch, and a small alarm clock add subtle clutter. Tall casement windows with translucent curtains frame the left while a paneled wall and wooden wardrobe stand in the right background. Soft diffused morning light sweeps across cool shadows as curtains drift in a slightly elevated three-quarter wide shot.",
     "negativeTokens": [],
     "nsfwTokens": [
       "white lace lingerie",
@@ -60,6 +76,41 @@
     "nsfwProse": "Delicate white floral lace and matching garter straps frame her figure cleanly in the translucent morning light.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "open book and teacup on bedside table",
+        "bbox": [
+          0.5,
+          0.72,
+          0.82,
+          0.94
+        ]
+      },
+      {
+        "caption": "tall window with billowing translucent curtains",
+        "bbox": [
+          0.04,
+          0.02,
+          0.74,
+          0.26
+        ]
+      },
+      {
+        "caption": "woven basket with folded linen cloth",
+        "bbox": [
+          0.7,
+          0.06,
+          0.92,
+          0.24
+        ]
+      }
     ]
   }
 }

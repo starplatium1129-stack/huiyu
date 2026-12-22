@@ -1,45 +1,94 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_chocolate_launch",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2797,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "gamma_shadow_chocolate_launch",
     "characterId": "gamma_shadow",
     "outfitId": "bank_office_suit",
     "title": "伽玛 · 巧克力新品发布会",
     "category": "商会帝国",
-    "description": "发布会开始前，伽玛在四越商会的展台前揭开绸布，露出摆放整齐的巧克力礼盒。她俯身检查包装，脸上带着满意的微笑。",
-    "recommendedSize": "832x1216",
-    "location": "elegant product launch hall with a chandelier and a display table of chocolate gift boxes",
-    "action": "在商会展台前揭开绸布展示巧克力礼盒，俯身检查包装满意微笑",
+    "description": "水晶吊灯璀璨的展厅内，她倚在丝绒长展台边轻轻掀起深色绸布一角，低头细看排列整齐的烫金巧克力礼盒并露出满意浅笑。",
+    "recommendedSize": "1536x960",
+    "location": "水晶吊灯下的商会新品展厅与礼盒长台",
+    "action": "倚靠在长展台边缘，轻掀深色绸布展示整齐陈列的巧克力礼盒，低头核对包装细节",
     "timeOfDay": "day",
-    "lighting": "发布会大厅水晶吊灯的璀璨灯光",
-    "camera": "medium_shot",
-    "mood": "自信从容",
-    "promptProse": "Before the presentation, Gamma stands alone beneath the chandelier and lifts the cloth from a display of Mitsugoshi chocolate gift boxes.",
+    "lighting": "华丽吊灯暖金光晕与大厅侧窗柔光交织，在丝绒与烫金纸盒上泛出光泽",
+    "camera": "略低斜三分之二广角构图，突出大厅对称纵深",
+    "mood": "华美、从容而充满商业自信的揭幕时刻",
+    "promptProse": "She leans gracefully beside a velvet-draped presentation table inside a grand launch hall, lifting one corner of dark silk cloth while looking down at embossed chocolate gift boxes. Nearby rest a stack of cream tasting brochures, a brass display plaque, and a porcelain platter glistening with neat dark truffles. Trimmed gold ribbon ends, a tiny notepad, and faint glass reflections mark the polished edge near her hand. Tall marble columns frame the left hall edge, draped banner frames line the right side, and shimmering chandelier tiers glow across the arched rear gallery. Warm golden chandelier light contrasts against cool marble shadows as silk settles gently in a low-angle candid three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "leaning forward",
-      "banquet hall",
-      "display table",
-      "lifting silk cloth",
+      "leaning on table",
+      "looking down",
+      "off-camera gaze",
+      "velvet display table",
       "chocolate gift boxes",
-      "neat rows",
-      "satisfied smile",
+      "dark silk cloth",
+      "dark truffles",
+      "porcelain platter",
+      "brass plaque",
+      "tasting brochures",
+      "gold ribbon trim",
+      "pocket notepad",
+      "marble columns",
+      "banner frames",
       "crystal chandelier",
-      "warm chandelier lighting",
+      "arched gallery",
+      "launch hall",
+      "warm gold light",
+      "cool marble shadows",
+      "rich reflections",
+      "elegant atmosphere",
+      "gentle fabric motion",
+      "low-angle view",
       "three-quarter view",
-      "medium shot"
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "In the quiet launch hall, Gamma lifts the silk drape off a display table of Mitsugoshi chocolate gift boxes, leaning in with a satisfied smile. Bright crystal chandelier light gleams across the neatly boxed rows.",
+    "animaCaption": "She leans beside a velvet-draped display table in the launch hall, lifting dark silk cloth while looking down at embossed chocolate boxes. Cream tasting brochures, a brass plaque, and a platter of dark truffles sit neatly nearby. Gold ribbon trims, a pocket notepad, and soft reflections dot the polished table edge. Marble columns rise on the left, banner frames line the right, and glowing chandeliers fill the rear gallery. Warm golden light contrasts with cool marble shadow in a low-angle three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.34,
+      0.85,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "stack of embossed chocolate gift boxes",
+        "bbox": [
+          0.56,
+          0.56,
+          0.8,
+          0.82
+        ]
+      },
+      {
+        "caption": "tall fluted marble gallery column",
+        "bbox": [
+          0.08,
+          0.03,
+          0.82,
+          0.24
+        ]
+      },
+      {
+        "caption": "glowing crystal chandelier overhead",
+        "bbox": [
+          0.04,
+          0.38,
+          0.24,
+          0.72
+        ]
+      }
+    ]
   }
 }

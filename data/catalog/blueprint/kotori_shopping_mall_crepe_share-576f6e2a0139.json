@@ -1,46 +1,93 @@
 {
   "kind": "blueprint",
   "id": "kotori_shopping_mall_crepe_share",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2252,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "kotori_shopping_mall_crepe_share",
     "characterId": "kotori_itsuka",
     "outfitId": "raizen_junior_uniform",
-    "title": "五河琴里 · 商业街双人分享草莓可丽饼",
+    "title": "五河琴里 · 商业街午后的草莓可丽饼",
     "category": "假日出行",
-    "description": "热闹的商业步行街上，琴里双手举着一个大号草莓奶油可丽饼送到你的唇边。少女满脸通红却眼神骄傲，微仰着小脑袋满心期待你夸奖她的挑选。",
-    "recommendedSize": "832x1216",
-    "location": "bustling outdoor shopping pedestrian arcade with hanging paper banners",
-    "action": "少女满脸通红却眼神骄傲，微仰着小脑袋满心期待你夸奖她的挑选",
+    "description": "午后的露天商业街人声鼎沸、彩旗招展，她坐在喷泉旁的长木椅上，双手举起盛满奶油草莓的可丽饼微倾身体，满眼得意地看着点心。",
+    "recommendedSize": "1536x960",
+    "location": "彩旗飘扬的露天商业步行街长椅旁",
+    "action": "坐在步行街木长椅上轻轻晃脚，双手捧起刚买来的草莓可丽饼，低头得意地端详上面的奶油与果粒",
     "timeOfDay": "afternoon",
-    "lighting": "warm sunny afternoon daylight",
-    "camera": "close-up",
-    "mood": "温存与治愈",
-    "promptProse": "Holding up a giant strawberry crepe to partner mouth, Kotori Itsuka blushes with a proud joyful grin under sunny street daylight.",
+    "lighting": "明快午后阳光穿透上方彩色遮阳旗帜，在石砖地面铺开斑驳活泼的几何阴影",
+    "camera": "略高的斜侧广角抓拍，将甜品前景、热闹商铺与蓝天彩旗自然收入",
+    "mood": "活泼明朗、假日甜蜜、轻松欢愉",
+    "promptProse": "She sits perched happily on a slatted cedar bench along a lively pedestrian arcade, looking down proudly at a freshly folded strawberry crepe resting in both hands. Foreground details feature the crinkled wax-paper cone, a tiny plastic spoon, and a chilled iced lemonade cup sitting beside her. Everyday shopping clutter dots the bench with crinkled paper gift bags, folded mall flyers, and stray fallen petals near the brick seam. Brightly colored glass storefronts line the left arcade while fluttering overhead paper banners and drifting weekend shoppers recede toward the sunny right background. Warm crisp afternoon sunlight splashes brightly through fluttering banners as breeze stirs her hair ribbons, captured in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "close-up",
-      "slightly high angle",
-      "standing",
-      "holding crepe",
-      "both hands",
+      "sitting on bench",
+      "looking down",
+      "shopping arcade",
       "strawberry crepe",
-      "feeding viewer",
-      "looking up",
-      "blush",
-      "proud smile",
-      "shopping street",
+      "wax paper cone",
+      "plastic spoon",
+      "iced lemonade cup",
+      "paper gift bags",
+      "mall flyers",
+      "fallen petals",
+      "cedar bench",
+      "glass storefronts",
       "hanging banners",
-      "warm sunlight",
-      "afternoon"
+      "weekend shoppers",
+      "brick pavement",
+      "afternoon sunlight",
+      "fluttering flags",
+      "dappled shadows",
+      "holiday joy",
+      "sweet mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "vibrant daylight",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Offering a loaded strawberry cream crepe with both hands along the lively pedestrian arcade, she tilts her head up with a proud, blushing smile. Warm afternoon sunlight brightens the banner-lined street.",
+    "animaCaption": "She sits on a wooden bench along a sunny shopping arcade, looking down proudly at a strawberry crepe held in both hands. An iced lemonade cup and paper cone sit in the foreground. Gift bags, flyers, and stray petals clutter the bench edge. Glass storefronts line the left while hanging paper banners and blurred shoppers fill the right background. Bright warm afternoon sunlight splashes brightly through fluttering paper banners across brick pavers, framed in a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "fresh strawberry crepe in wax paper cone",
+        "bbox": [
+          0.46,
+          0.42,
+          0.68,
+          0.58
+        ]
+      },
+      {
+        "caption": "crinkled paper gift bags on wooden bench",
+        "bbox": [
+          0.64,
+          0.68,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "hanging paper banners over arcade",
+        "bbox": [
+          0.09,
+          0.04,
+          0.34,
+          0.32
+        ]
+      }
+    ]
   }
 }

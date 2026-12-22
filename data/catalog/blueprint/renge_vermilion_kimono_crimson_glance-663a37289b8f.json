@@ -1,61 +1,96 @@
 {
   "kind": "blueprint",
   "id": "renge_vermilion_kimono_crimson_glance",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2590,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-08T12:36:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "renge_vermilion_kimono_crimson_glance",
-    "title": "莲华 · 绯红浮世万华的深凝",
+    "title": "莲华 · 绯红浮世万华的烛火静坐",
     "category": "日常陪伴",
     "outfitId": "vermilion_mangekyou_kimono",
-    "description": "漆黑屏风前，莲华端立正中，绯红浮世和服上的金色刺绣在微弱烛火中流光溢彩。她双手交叠于广袖之内，赤红双眸穿透迷雾，仿佛能洞悉一切前世今生。",
-    "location": "dark minimalist tatami interior with subtle gold-accented black partition",
-    "action": "端立正中，绯红浮世和服上的金色刺绣在微弱烛火中流光溢彩，双手交叠于广袖之内",
+    "description": "幽暗的榻榻米室内只有烛火摇曳，她跪坐在金箔黑屏风前侧首端详折扇与跳动焰心。",
+    "location": "金箔黑屏风前的极简暗调和室",
+    "action": "跪坐在金箔屏风前的榻榻米上侧首拨弄折扇与烛火",
     "timeOfDay": "夜晚",
-    "lighting": "万华镜结界漫天绯红纸伞与华美朱红行灯暖辉",
-    "camera": "mesmerizing frontal cowboy shot before black-and-gold screen lit by scarlet andon lanterns",
-    "mood": "妖艳威严",
-    "promptProse": "Framed in a mesmerizing frontal cowboy shot before a dark gold-accented folding screen in a hushed tatami room at night, Renge stands centered with both hands tucked gracefully inside her wide vermilion kimono sleeves, fixing the viewer with an intense, hypnotic crimson gaze amid drifting petals and ornate paper lanterns. Rich scarlet and warm amber light illuminates the gold embroidery.",
+    "lighting": "低矮烛台散发的摇曳暖橙光影，在金箔屏风与暗墙上拉出深邃明暗反差",
+    "camera": "低机位侧三分之四广角抓拍，浅景深，横图构图",
+    "mood": "幽玄静谧",
+    "promptProse": "Kneeling gracefully on woven tatami mats before a dark gold-accented folding screen, she looks to the side at a flickering brass candle flame while resting one hand on a partially opened lacquered folding fan. A low blackened-wood tea tray holds a porcelain cup, a glazed saucer, and a slender brass snuffer on the tatami near her feet. Tiny droplets of cooled wax bead down the candle stand beside scattered crimson maple leaves and fine tatami weave shadows. The gold-leafed black partition spans across the background to the left, while shadowed cedar pillars and a dim recessed alcove recede into darkness on the right. Warm trembling candlelight carves luminous amber highlights against deep charcoal shadows as a thin thread of smoke curls upward, captured from a low-angle three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "dark minimalist tatami room",
-      "black gold folding screen",
-      "standing",
-      "hands tucked in wide sleeves",
-      "front-facing poised stance",
-      "looking at viewer",
-      "intense hypnotic crimson gaze",
-      "subtle enigmatic smile",
-      "traditional andon lanterns",
-      "floating crimson paper umbrellas",
-      "drifting sakura petals",
+      "1girl",
+      "kneeling",
+      "seiza",
+      "looking to the side",
+      "folding fan",
+      "candle",
+      "candlelight",
+      "brass candlestick",
+      "tatami",
+      "folding screen",
+      "gold leaf",
+      "dark interior",
+      "japanese room",
+      "wooden tray",
+      "porcelain teacup",
+      "maple leaf",
+      "wax drips",
+      "smoke",
+      "cedar pillar",
+      "tokonoma",
+      "chiaroscuro",
       "night",
-      "warm scarlet amber glow",
-      "volumetric lantern light",
-      "cowboy shot",
-      "frontal view",
-      "depth of field"
+      "warm lighting",
+      "deep shadows",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "moody atmosphere"
     ],
-    "animaCaption": "In a mesmerizing frontal cowboy shot before a dark folding screen, she stands with hands tucked inside wide kimono sleeves fixing the viewer with an intense crimson gaze amid warm scarlet paper lanterns.",
+    "animaCaption": "Kneeling on woven tatami before a gold-accented black folding screen, she looks to the side toward a flickering brass candle while holding a lacquered folding fan. A low dark-wood tray carries a porcelain teacup, glazed saucer, and brass snuffer on the floor near her feet. Cooled wax drips down the candle stand beside two dry crimson maple leaves. The ornate folding screen rises to the left, while shadowed cedar beams and a recessed alcove fade into darkness on the right. Intimate amber candlelight contrasts sharply with deep shadows as wispy smoke drifts upward, viewed from a low-angle three-quarter wide shot.",
     "characterId": "renge_mangekyou",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "sceneTags": [
-      "tatami_room",
-      "folding_screen",
-      "standing",
-      "hands_in_sleeves",
-      "andon_lanterns",
-      "crimson_umbrellas",
-      "sakura_petals",
-      "hypnotic_gaze",
-      "night",
-      "cowboy_shot"
+    "mossCharacterBox": [
+      0.15,
+      0.35,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall brass candlestick with flickering warm flame",
+        "bbox": [
+          0.38,
+          0.14,
+          0.82,
+          0.28
+        ]
+      },
+      {
+        "caption": "dark gold-accented folding screen behind her",
+        "bbox": [
+          0.06,
+          0.04,
+          0.72,
+          0.56
+        ]
+      },
+      {
+        "caption": "low wooden tray with porcelain teacup on tatami",
+        "bbox": [
+          0.69,
+          0.67,
+          0.92,
+          0.91
+        ]
+      }
     ]
   }
 }

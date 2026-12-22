@@ -1,55 +1,65 @@
 {
   "kind": "blueprint",
   "id": "wuwa_iuno_sc02",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3702,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "双手轻捧发光星象水晶球，侧头微撇嘴",
+    "action": "坐在圆顶观测室桌前微微前倾，双手轻护发光星象水晶球低头推演星轨",
     "adult": false,
-    "animaCaption": "Holding a glowing crystal sphere between both hands beside a large brass telescope, she glances toward the viewer with a slight pout beneath the constellation-lit observatory dome.",
-    "camera": "中近景，平视，巨大黄铜望远镜背景",
+    "animaCaption": "Sitting forward at a heavy dark desk under a domed telescope chamber late at night, she cups both hands near a luminous crystal orb on its brass stand while studying its swirling starlight with focused concentration. An open celestial almanac, gilt astrological cards, a brass magnifier, a half-burned candle, and a ceramic teacup scatter across the velvet desk cloth. A tall brass telescope points through the open dome slit on the left while an iron ladder and scroll shelves sit in shadow on the right. Soft blue crystal radiance lights her hands against faint projected star charts, shot from a slightly elevated three-quarter candid wide angle.",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "索拉里斯日常",
     "characterId": "iuno_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "黄铜天文望远镜圆顶观测室内，星图投影在拱顶流转，尤诺披着金星刺绣半透披风裙，双手捧着星光水晶球低声解读星谕。",
+    "description": "深夜观星塔黄铜望远镜圆顶室内投射出柔和旋转的星轨光点，尤诺坐在天鹅绒软垫高背椅上微微前倾，双手轻护在桌案底座上的发光星象水晶球两侧，低头微蹙眉尖仔细推演球内星云变化。厚重深木桌面上铺着绒布占星垫、摊开的皮面天文年鉴与几张倒扣的鎏金星象牌，桌角摆着熄灭的细蜡烛、黄铜放大镜与一只冷掉的瓷茶杯，左侧高大黄铜折射望远镜斜指敞开的穹顶缝隙，右侧则是旋转铁梯与堆满卷轴的木架。",
     "id": "wuwa_iuno_sc02",
-    "lighting": "水晶球内部银河微光映照脸庞与圆顶星图",
-    "location": "观星塔黄铜望远镜圆顶室",
+    "lighting": "水晶球冷蓝星辉微光与穹顶投影星点柔和照明",
+    "location": "观星塔黄铜望远镜圆顶室占星木桌前",
     "mature": false,
-    "mood": "傲娇认真",
+    "mood": "幽静神秘的深夜天文占星氛围",
     "negativeTokens": [
       "noon"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "observatory_star_cape_dress",
-    "promptProse": "Inside the domed telescope chamber illuminated by projected star charts, Iuno wears a constellation-embroidered sheer capelet over her navy dress, cradling a luminous crystal orb.",
+    "promptProse": "She sits forward in a cushioned wooden chair at a heavy dark study desk beneath the observatory dome late at night, resting both hands lightly around a softly glowing crystal astrolabe orb on its brass stand as she studies the drifting starlight inside with a concentrated little pout. Across the velvet-draped tabletop lie an open leather-bound celestial almanac, several gilt-edged astrological cards laid face down, and a brass magnifying glass. A half-burned taper candle in a saucer, a cool ceramic teacup, and a brass pen rest casually near the table corner. A towering brass refracting telescope angles upward through the open dome slit to the left, while a curved iron library ladder and shelves packed with rolled charts fill the dim right background. Luminous sapphire glow from the crystal sphere illuminates her fingertips against the projected constellations overhead; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "twin tails",
-      "long hair",
-      "crescent hair ornament",
-      "blue dress",
-      "sleeveless dress",
-      "sheer capelet",
-      "star print",
-      "gold embroidery",
-      "standing",
-      "holding glowing crystal ball",
-      "pouting slightly",
-      "looking at viewer",
-      "observatory dome",
+      "sitting",
+      "leaning forward",
+      "looking down",
+      "crystal ball",
+      "glowing orb",
+      "astrology",
+      "open book",
+      "tarot cards",
+      "magnifying glass",
+      "taper candle",
+      "teacup",
+      "velvet cloth",
+      "wooden desk",
       "brass telescope",
-      "starry ceiling",
+      "observatory dome",
+      "projected stars",
+      "constellations",
+      "scroll shelves",
+      "iron ladder",
+      "indoors",
       "night",
-      "soft blue light",
-      "medium close-up"
+      "blue glow",
+      "dim lighting",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -62,6 +72,41 @@
       "medium close-up"
     ],
     "timeOfDay": "深夜",
-    "title": "尤诺 · 望远镜圆顶下占星水晶球占卜"
+    "title": "尤诺 · 圆顶望远镜室伏案端详星象水晶球",
+    "mossCharacterBox": [
+      0.08,
+      0.46,
+      0.97,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Luminous crystal orb glowing with swirling blue starlight on an ornate brass stand atop a velvet-draped desk.",
+        "bbox": [
+          0.48,
+          0.24,
+          0.88,
+          0.56
+        ]
+      },
+      {
+        "caption": "Open leather celestial almanac, gilt astrological cards, brass magnifying glass, and ceramic teacup on the desk.",
+        "bbox": [
+          0.58,
+          0.04,
+          0.96,
+          0.34
+        ]
+      },
+      {
+        "caption": "Large antique brass refracting telescope angled toward the starry night slit of the domed observatory.",
+        "bbox": [
+          0.04,
+          0.02,
+          0.62,
+          0.34
+        ]
+      }
+    ]
   }
 }

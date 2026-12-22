@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_flower_field",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 4,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "raiden_shogun_flower_field",
     "title": "雷电将军 · 花海逆光",
     "category": "现代日常",
     "characterId": "raiden_shogun",
-    "description": "晚风吹过郊野的波斯菊，雷电影穿着长袖紫色便裙，在花田小径上停下脚步。她回身望向你，紫色长辫垂在肩后，辫梢与衣裙一同被风轻轻带起。夕阳沿着她的侧脸镀出暖边，花海在身后缓缓摇动，她伸出一只空着的手，像是邀请你把剩下的路一起走完。",
-    "location": "郊野波斯菊花田小径",
-    "action": "站在花田小径上回身伸手，长辫与裙摆随晚风轻扬，露出温柔浅笑。",
+    "description": "日落时分的郊野波斯菊花田小径旁，晚风拂起漫野粉紫花海，她坐在低矮木质围栏横梁旁，指尖轻掠近处花瓣，侧眸望向落日余晖。",
+    "location": "郊野波斯菊花田与蜿蜒土路小径，远山轮廓浸入橘紫晚霞",
+    "action": "轻坐在花田边的低矮原木围栏旁，一手轻触摇曳的波斯菊花茎，侧首遥望晚风中的夕阳",
     "timeOfDay": "sunset",
-    "lighting": "golden hour rim light",
-    "camera": "luminous slightly low three-quarter sunset angle along swaying cosmos path as she turns back extending an open hand, medium shot",
-    "mood": "静谧温柔",
+    "lighting": "低角度落日金色逆光穿透花瓣与发丝，渲染出温柔通透的轮廓光",
+    "camera": "低机位略带倾斜的广角逆光构图，花海虚化前景衬托辽阔感",
+    "mood": "温柔、静谧、充满黄昏诗意",
     "sceneTags": [
       "cosmos_field",
       "meadow_path",
@@ -36,27 +36,40 @@
       "foreshortening",
       "depth_of_field"
     ],
-    "promptProse": "Captured from a luminous slightly low three-quarter perspective along the sunlit cosmos meadow path, Ei turns back offering an open hand toward the viewer while golden-hour rim light catches her windblown braid and swaying flowers.",
+    "promptProse": "She sits casually along a weathered timber bench set beside the cosmos flower path, looking away toward the glowing horizon while her fingertips brush softly across nearby pink blossoms. A woven wicker basket holding a small bundle of cut wildflowers, a folded linen cloth, and a lacquered wooden water flask rest beside her on the bench. Natural outdoor details line the gravel border: stray fallen petals scattered across dark soil, tall swaying meadow grass, and tiny golden pollen motes suspended in the breeze. On the left, rustic wooden fence posts recede up a gentle slope dotted with sparse trees, while the right and background stretch across endless violet-and-pink flower beds beneath amber sunset clouds. Radiant golden backlight glows translucently through delicate petals and swirling wind currents, captured in a low-angle three-quarter wide shot with dreamy depth of field.",
     "promptTokens": [
-      "reaching",
-      "looking back",
-      "smile",
-      "cosmos",
-      "field",
-      "sunset",
-      "standing",
-      "open hand",
-      "windblown braid",
-      "windblown clothes",
-      "rim light",
-      "medium shot",
-      "slightly low angle",
+      "sitting on bench",
+      "touching flowers",
+      "looking away",
+      "off-camera gaze",
+      "cosmos flower field",
+      "pink violet blossoms",
+      "weathered timber bench",
+      "wicker basket",
+      "wildflower bundle",
+      "folded linen cloth",
+      "lacquered water flask",
+      "gravel dirt path",
+      "fallen petals",
+      "swaying meadow grass",
+      "golden pollen motes",
+      "wooden fence posts",
+      "gentle hillside",
+      "distant mountains",
+      "amber sunset clouds",
+      "golden backlight",
+      "translucent petals",
+      "soft wind motion",
+      "photo background",
+      "natural outdoor field",
+      "low-angle wide shot",
       "three-quarter view",
-      "foreshortening",
-      "depth of field"
+      "candid framing",
+      "depth of field",
+      "poetic dusk atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "cinematic_film_still",
     "animaStyleHint": "cinematic_film_still",
     "outfitId": "modern_clothes",
@@ -67,6 +80,41 @@
     "sampleRating": "SFW",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Captured from a luminous slightly low three-quarter angle down the golden cosmos trail, she turns back extending an open hand toward you as evening wind lifts her braid and skirt hem."
+    "animaCaption": "She sits on a weathered timber bench beside the cosmos field, looking away toward sunset while lightly brushing pink petals. A wicker basket of wildflowers, folded linen cloth, and wooden flask rest beside her. Fallen petals, swaying grass, and golden pollen drift over the gravel border. Rustic fence posts climb a grassy slope on the left while endless pink flowers meet amber sunset clouds on the right. Warm golden backlight illuminates delicate petals in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "wicker basket with wildflowers and flask on bench",
+        "bbox": [
+          0.6,
+          0.54,
+          0.86,
+          0.8
+        ]
+      },
+      {
+        "caption": "endless cosmos flower beds under amber sunset",
+        "bbox": [
+          0.18,
+          0.56,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "rustic wooden fence posts along grassy slope",
+        "bbox": [
+          0.24,
+          0.03,
+          0.76,
+          0.24
+        ]
+      }
+    ]
   }
 }

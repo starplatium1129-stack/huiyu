@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_library",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 340,
   "createdAt": null,
-  "updatedAt": "2026-10-28T04:03:33.409Z",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "yukinoshita_yukino_library",
-    "title": "雪之下雪乃 · 图书馆午后",
+    "title": "雪之下雪乃 · 市立图书馆午后静思",
     "category": "现代校园",
     "characterId": "yukinoshita_yukino",
-    "description": "市立图书馆靠窗的安静角落，金色光尘在书架间的斜阳中缓缓浮动。雪乃倚靠在沉重的老木桌旁，神情专注而清冷。察觉到你的注视，她微微合拢书脊，淡淡地开口——「在图书馆里一直盯着同伴看可不是什么有教养的行为。……不过，这本小说确实很有深度。」",
+    "description": "安静的市立图书馆窗边长桌旁，她坐于木椅上将手中精装小说半合，侧目望向高窗斜洒而入的阳光与飘浮微尘。",
     "location": "市立图书馆窗边长桌旁",
-    "action": "倚在窗边木桌旁，将小说合拢一半，抬眼看同行者",
+    "action": "坐在窗边木桌旁将小说合拢一半，侧目望向高窗洒入的阳光微尘",
     "timeOfDay": "午后",
-    "lighting": "高窗斜光",
-    "camera": "medium shot, face and half-closed novel visible",
-    "mood": "宁静自持",
+    "lighting": "午后清冷明亮的高窗天光斜照，桌面木纹与纸页边缘泛出柔和光晕",
+    "camera": "略高角度四分之三侧拍，长桌纵深虚化",
+    "mood": "清冷、知性、宁静",
     "sceneTags": [
       "public_library",
       "window_table",
@@ -29,27 +29,82 @@
       "afternoon_light",
       "medium_shot"
     ],
-    "promptProse": "Yukino holds her novel half closed in one hand and rests the other on the table edge, raising a questioning gaze toward the viewer. High-window sunlight catches the book spine and the dust drifting between the shelves.",
+    "promptProse": "She sits composedly in a bentwood library chair resting one slender hand on a half-closed hardcover novel, looking sideways toward sunlit dust drifting down from tall windows. Two stacked thick essays, a thin metal bookmark, and a sleek black fountain pen sit precisely spaced across the gleaming long oak table. A small cork coaster, a glass bottle of iced green tea, and a neatly folded linen cloth rest quietly beside her wrist. Towering rows of cataloged bookshelves recede steadily into the right background, while wide high municipal windows flood the left wall with soft afternoon sky. Cool crisp skylight contrasts gently with warm polished-oak shadows as fine dust floats peacefully in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "novel",
-      "hand on table",
-      "looking at viewer",
-      "library",
-      "afternoon",
-      "medium shot",
-      "half-closed book",
-      "questioning gaze",
-      "sunlight",
-      "dust"
+      "sitting in library chair",
+      "half-closed novel",
+      "looking sideways",
+      "off-camera gaze",
+      "photo background",
+      "municipal library",
+      "long oak table",
+      "hardcover novel",
+      "metal bookmark",
+      "black fountain pen",
+      "stacked literary books",
+      "iced tea bottle",
+      "cork coaster",
+      "folded linen cloth",
+      "tall high windows",
+      "cataloged bookshelves",
+      "floating dust motes",
+      "bentwood chair",
+      "cool afternoon skylight",
+      "warm oak shadows",
+      "calm intellect",
+      "quiet solitude",
+      "crisp daylight",
+      "orderly desk",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "soft natural contrast",
+      "realistic interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "school_uniform",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand holds the novel while the other rests on the table edge."
+    "animaCaption": "She sits serenely in a wooden library chair resting one hand over a half-closed novel, gazing sideways at drifting sunbeams from the tall windows. Stacked literary volumes, a metal bookmark, and a sleek fountain pen rest neatly along the polished oak table. A glass bottle of iced tea, a cork coaster, and a folded linen cloth sit quietly nearby. Long rows of tall bookshelves anchor the right background, while bright high windows illuminate the left wall. Cool clear afternoon daylight balances warm oak shadows as tiny motes drift gently in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.17,
+      0.29,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall sunlit library windows casting angled afternoon rays",
+        "bbox": [
+          0.04,
+          0.02,
+          0.72,
+          0.27
+        ]
+      },
+      {
+        "caption": "rows of towering cataloged bookshelves on right background",
+        "bbox": [
+          0.08,
+          0.7,
+          0.84,
+          0.97
+        ]
+      },
+      {
+        "caption": "glass bottle of iced tea and bookmark on table corner",
+        "bbox": [
+          0.68,
+          0.04,
+          0.94,
+          0.27
+        ]
+      }
+    ]
   }
 }

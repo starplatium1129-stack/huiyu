@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "sakaki_yumiko_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3374,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:31:57.687955200+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "sakaki_yumiko_lingerie_whisper",
     "characterId": "sakaki_yumiko",
-    "title": "榊由美子 · 裁纸刀芒下的冷冽心扉",
+    "title": "榊由美子 · 红木书房高背椅中的深夜阅读",
     "category": "私密内衣",
-    "action": "靠坐在高背皮椅中，指间漫不经心地转动着折叠美工刀，黑色长发垂落至腰际，紫眸带着防御性的冷淡睨视，却掩不住微微泛红的耳垂。",
-    "location": "美滨学园豪华宿舍套房，红木书架与昂贵地毯，角落堆放着精装箱套小说",
+    "action": "安静斜靠在高背皮椅里，指间漫不经心地轻转折叠裁纸刀，侧垂目光落在一旁精装小说泛白的书页上",
+    "location": "美滨学园豪华宿舍套房，红木书架与厚绒地毯，角落堆放着精装书盒",
     "timeOfDay": "午夜深更的对峙时刻",
-    "lighting": "窗外冰冷月光与书桌台灯的暖黄色调切出强烈的冷暖反差，轮廓分明",
-    "camera": "eye level, medium shot",
-    "mood": "带刺黑玫瑰的严苛防线，千金大小姐的高傲与极度缺乏安全感的内心",
+    "lighting": "黄铜落地阅读灯洒出偏暖聚光，四周红木书架与厚重窗帘沉入克制的深棕暗影",
+    "camera": "略高角度的四分之三斜侧广角抓拍，前景精装书盒与深色地毯建立沉稳层次",
+    "mood": "冷冽、克制、安静而锋利的高雅午夜氛围",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "美滨学园豪华宿舍套房，红木书架与昂贵地毯，角落堆放着精装箱套小说。靠坐在高背皮椅中，指间漫不经心地转动着折叠美工刀，黑色长发垂落至腰际，紫眸带着防御性的冷淡睨视，却掩不住微微泛红的耳垂。 她微微抬眸轻语——“大半夜擅自进女孩子的房间……雄二，你真以为我手里的刀片只是用来削铅笔的吗？”",
+    "description": "午夜安静的学园套房内，她优雅地斜靠在高背深色皮椅中，指尖轻转动着合拢的金属裁纸刀，微垂目光望向腿旁茶几上翻开的小说。",
     "outfitId": "violet_velvet_chemise",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,25 +39,37 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "sitting",
-      "armchair",
-      "holding",
-      "box cutter",
-      "glare",
-      "blush",
-      "looking at viewer",
-      "bookshelf",
-      "books",
-      "bedroom",
-      "lamp",
-      "moonlight",
-      "night",
-      "eye level",
-      "medium shot"
+      "reclining in armchair",
+      "looking to the side",
+      "off-camera gaze",
+      "silver pocket cutter",
+      "tufted leather armchair",
+      "mahogany side table",
+      "open hardcover novel",
+      "brass bookmark",
+      "porcelain espresso cup",
+      "crystal glass with ice",
+      "stacked book box sets",
+      "rolled magazine",
+      "pen tray",
+      "mahogany bookshelves",
+      "plush patterned rug",
+      "tall pleated drapes",
+      "city lights at night",
+      "brass floor lamp",
+      "focused warm pool light",
+      "deep brown shadows",
+      "metallic glint",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "refined quiet mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Leaning back in a high-backed leather armchair inside her mahogany-lined Mihama dormitory suite late at night, Yumiko wears a deep royal-purple velvet camisole slip with a sheer black lace chest panel. Casually turning a folded utility knife between her fingers, she fixes the viewer with a sharp defensive glare that cannot quite hide the faint blush tinting her ears. Cool window moonlight contrasts cleanly with the warm desk lamp glow beside her tall bookshelves.",
-    "animaCaption": "Reclining in a high-backed leather armchair in her purple velvet and sheer black lace camisole slip, Yumiko twirls a utility knife while shooting a sharp defensive glare with faintly flushed ears. Warm lamplight and cool moonlight meet across her mahogany bookshelves.",
+    "promptProse": "She leans back into a tall tufted leather armchair, casually rolling a closed silver pocket cutter between her fingers while glancing sideways toward an open hardcover novel on the nearby side table. On the polished mahogany table sit a porcelain espresso cup, a crystal glass with melting ice, and a sleek brass bookmark resting across the crisp pages. Refined clutter collects around the base: neatly stacked collector box sets of novels, a rolled architectural magazine, and a small velvet-lined pen tray. To the left, floor-to-ceiling mahogany bookshelves cast deep shadows across a plush patterned rug, while on the right tall pleated drapes frame city night glints in the background. Focused warm floor-lamp light contrasts sharply with cool shadowed wood paneling as subtle reflections glint off the metal cutter, shot from a slightly elevated three-quarter candid wide angle with soft depth of field.",
+    "animaCaption": "She leans into a tall tufted leather armchair, rolling a closed silver pocket cutter while looking sideways at an open novel. A mahogany side table holds an espresso cup, a glass with ice, and a brass bookmark. Stacked collector book boxes, a rolled magazine, and a small pen tray gather nearby. Floor-to-ceiling mahogany bookshelves line the left wall, while tall pleated drapes frame distant city lights on the right background. Warm focused lamplight cuts across deep shadows with metallic glints on the cutter, seen in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [
       "lingerie",
       "purple camisole",
@@ -69,6 +81,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a deep royal-purple velvet camisole slip inset with a sheer black spiderweb lace chest panel and delicate gold clasps.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.1,
+      0.28,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open hardcover novel and espresso cup on mahogany table",
+        "bbox": [
+          0.58,
+          0.66,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "floor-to-ceiling mahogany bookshelf packed with novels",
+        "bbox": [
+          0.06,
+          0.02,
+          0.84,
+          0.23
+        ]
+      },
+      {
+        "caption": "stacked collector book box sets beside chair leg",
+        "bbox": [
+          0.68,
+          0.08,
+          0.92,
+          0.26
+        ]
+      }
+    ]
   }
 }

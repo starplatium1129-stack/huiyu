@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_von_einzbern_ice_cream",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 162,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:12:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "illyasviel_von_einzbern_ice_cream",
-    "title": "伊莉雅丝菲尔 · 冰淇淋店",
+    "title": "伊莉雅丝菲尔 · 甜品店露台品尝香草甜筒",
     "category": "现代日常",
     "characterId": "illyasviel_von_einzbern",
-    "description": "阳光明媚的冬木市步行街甜品店外，换上现代可爱洋装的伊莉雅高高举起超大球的香草冰淇淋甜筒，两颗小虎牙在阳光下闪闪发亮——「哇——大哥哥快看！外面的冰淇淋比城堡里的甜一百倍！作为奖励，我允许大哥哥舔第一口哦！」",
-    "location": "冬木市步行街甜品店外",
-    "action": "站在甜品店外举起香草球甜筒给同行者看，开心露出笑容",
+    "description": "晴朗白天的冬木市步行街甜品店外，伊莉雅丝菲尔坐在彩绘铁艺小圆桌旁的高脚凳上，双脚轻晃，低头满脸雀跃地看着手里刚融化一点的超大号香草华夫甜筒。桌面上放着小份草莓圣代杯、纸巾盒与滴落一两滴奶渍的木质托盘，桌边挂着小帆布包并散落着糖纸与小票，左侧是挂着彩条遮阳篷与黑板菜单的甜品店橱窗，右侧则是日光灿烂的步行街石砖与行道树。",
+    "location": "冬木市步行街甜品店露天小圆桌旁",
+    "action": "坐在甜品店外高脚凳上微微前倾，低头欣喜端详手中超大号香草华夫甜筒",
     "timeOfDay": "白天",
-    "lighting": "明亮日光",
-    "camera": "cheerful eye-level medium shot outside sunlit pedestrian-street ice cream shop",
-    "mood": "天真雀跃",
+    "lighting": "明亮通透的晴日暖阳与彩条遮阳篷柔和阴影",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field，横图构图",
+    "mood": "轻快甜美的夏日步行街日常",
     "sceneTags": [
       "fuyuki_pedestrian_street",
       "ice_cream_shop_exterior",
@@ -30,28 +30,40 @@
       "daylight",
       "medium_shot"
     ],
-    "promptProse": "Framed in a cheerful eye-level medium shot outside a sunny pedestrian-street dessert shop in Fuyuki, Illya stands proudly lifting an oversized vanilla waffle cone in one hand while opening her free hand excitedly toward the viewer with a beaming smile and tiny fang. Bright daytime sunlight illuminates the lively street front and creamy scoop.",
+    "promptProse": "She perches eagerly on a painted metal café stool outside a sunny pedestrian-street dessert shop, leaning slightly forward as she gazes happily at an oversized double-scoop vanilla waffle cone held in both hands. Across the small round bistro table sit a wooden serving tray, a chilled glass dish of berry gelato with a tiny metal spoon, and a metal napkin dispenser. A crumpled paper receipt, a spare plastic spoon wrapper, and a compact crossbody bag hooked on the adjacent chair back add casual lived-in detail. Striped canvas awnings, a chalked A-frame menu board, and bright display glass frame the shopfront to the left, while sunlit cobblestone paving and leafy street trees open down the bustling walkway on the right. Crisp daytime sunlight sparkles on the melting cream and casts clean awning shade across the table; shot from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "pedestrian shopping street",
-      "ice cream shop exterior",
-      "standing",
-      "holding ice cream cone",
+      "sitting",
+      "leaning forward",
+      "looking at food",
+      "holding ice cream",
+      "ice cream cone",
       "vanilla ice cream",
       "waffle cone",
-      "raising cone",
-      "open free hand",
-      "looking at viewer",
-      "delighted bright smile",
-      "small fang",
-      "daytime",
-      "bright afternoon sunlight",
-      "warm street colors",
-      "medium shot",
-      "eye level",
-      "depth of field"
+      "gelato",
+      "wooden tray",
+      "napkin dispenser",
+      "bistro table",
+      "cafe stool",
+      "receipt",
+      "chalkboard menu",
+      "striped awning",
+      "dessert shop",
+      "storefront",
+      "pedestrian street",
+      "street trees",
+      "outdoors",
+      "day",
+      "bright sunlight",
+      "awning shade",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "dreamy_pastel",
     "animaStyleHint": "dreamy_pastel",
     "outfitId": "casual",
@@ -60,6 +72,32 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "In a cheerful eye-level medium shot outside a sunlit ice-cream shop, she stands lifting an oversized vanilla waffle cone proudly with an excited beaming smile in bright daytime sunlight."
+    "animaCaption": "Perching on a painted café stool outside a sunny dessert shop, she leans forward happily looking at an oversized double-scoop vanilla waffle cone held in both hands. A wooden tray, a small berry gelato dish, a napkin dispenser, a crumpled receipt, and a spoon wrapper sit across the round bistro table. Striped awnings and a chalkboard menu stand along the shopfront to the left while sunlit paving stones and green street trees stretch down the walkway on the right. Bright daytime sunlight catches the melting scoop against soft awning shade, framed from a slightly elevated three-quarter candid wide angle.",
+    "mossCharacterBox": [
+      0.07,
+      0.48,
+      0.98,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Small round café bistro table holding a wooden tray, a berry gelato dish with spoon, napkin holder, and a paper receipt.",
+        "bbox": [
+          0.58,
+          0.14,
+          0.98,
+          0.56
+        ]
+      },
+      {
+        "caption": "Wooden A-frame chalkboard menu sign standing beside the striped-awning dessert shop storefront on the left.",
+        "bbox": [
+          0.24,
+          0.02,
+          0.82,
+          0.28
+        ]
+      }
+    ]
   }
 }

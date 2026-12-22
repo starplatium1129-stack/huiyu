@@ -1,60 +1,105 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_festival",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2399,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-08T13:05:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "yarai_miu_festival",
     "characterId": "yarai_miu",
     "outfitId": "lavender_knit",
     "title": "矢来美羽 · 摊位前的选择",
     "category": "节日",
-    "description": "夜市摊位摆着两种颜色的手工饰品。美羽拿起其中一枚，认真看了看。",
-    "location": "night market stall",
-    "action": "美羽拿起其中一枚，认真看了看",
+    "description": "傍晚夜市小摊灯串明亮，她微微俯身靠在木质摊台前，指尖拿起一枚精巧的玻璃饰品仔细端详，周围人声微喧而她格外专注。",
+    "location": "灯串温暖的夜市手作摊位前",
+    "action": "俯身轻倚在铺着亚麻布的摊位台前，指尖举起一枚透光玻璃小饰物，偏头低眸仔细端详其纹路",
     "timeOfDay": "evening",
-    "lighting": "stall lantern light",
-    "camera": "festive slightly low three-quarter medium shot before lantern-lit night market craft stall",
-    "mood": "犹豫",
-    "promptProse": "Framed from a lively slightly low three-quarter medium perspective beside a glowing night-market craft stall, Miu stands holding up a small handmade ornament between her fingers to inspect its colors closely with a curious, gentle smile as strings of warm red lanterns and bustling stalls blur into rich evening bokeh behind her.",
+    "lighting": "摊位上方一串暖黄灯泡打亮玻璃与木纹，与夜空中逐渐沉暗的深蓝街景形成温馨反差",
+    "camera": "略微抬高的斜侧广角，透过前景手工木盒与暖光虚化构图，宽画幅",
+    "mood": "温和、细致、充满市井烟火与发现小物件喜悦的夜晚",
+    "promptProse": "She leans gently over a linen-draped wooden market stall counter, lifting a delicate translucent glass trinket between her fingers while looking down intently at its etched pattern. Arranged neatly before her lie velvet display trays of painted charms, tiny carved wooden boxes, and a ceramic coin dish gleaming under string lights. Realistic night-market details include a curled price tag tied with cotton string, light scuff marks on the table corners, and a thermos resting tucked behind a folded cloth. To the left, hanging fairy bulbs frame colorful cloth pennants; to the right, warm illuminated neighboring stalls curve down a busy lane; in the background, blurred evening visitors stroll beneath deep twilight sky. Warm amber string bulbs contrast with cool slate-blue dusk as delicate shadows shimmer inside the glass piece, in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "night market craft stall",
-      "handmade ornaments display",
-      "standing",
-      "holding small handmade charm",
-      "inspecting ornament closely",
-      "looking down",
-      "curious gentle smile",
-      "strings of red paper lanterns",
-      "bustling festival stalls behind",
-      "summer night",
-      "warm stall lantern light",
-      "colorful evening bokeh",
-      "slightly low angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "leaning over stall counter",
+      "looking down closely",
+      "holding glass trinket",
+      "translucent glass charm",
+      "night market stall",
+      "linen-draped table",
+      "velvet display trays",
+      "carved wooden boxes",
+      "ceramic coin dish",
+      "curled price tag",
+      "cotton string",
+      "table corner scuffs",
+      "tucked metal thermos",
+      "warm string lights",
+      "cloth pennants",
+      "neighboring market stalls",
+      "busy evening lane",
+      "blurred pedestrians",
+      "deep twilight sky",
+      "warm amber glow",
+      "cool slate-blue shadows",
+      "glass light refraction",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "cozy night market",
+      "photo background"
     ],
-    "animaCaption": "From a slightly low three-quarter medium angle at a lantern-lit night market craft stall, she stands holding a small handmade ornament to inspect it closely with a curious smile amid warm evening bokeh.",
+    "animaCaption": "She leans lightly over a linen-draped market stall, holding up a small translucent glass trinket and looking down closely at its pattern. Velvet trays of charms, tiny wooden boxes, and a ceramic coin dish line the table. A curled price tag, table scuffs, and a tucked thermos add lived-in detail. String lights and pennants hang left, glowing stalls curve down the lane right, and twilight visitors blur behind. Warm amber bulbs meet cool blue dusk in a slightly elevated three-quarter wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "sceneTags": [
-      "night_market",
-      "craft_stall",
-      "handmade_ornament",
-      "standing",
-      "inspecting_item",
-      "curious_smile",
-      "paper_lanterns",
-      "warm_lantern_light",
+      "summer_festival",
+      "paper_lantern",
+      "festival_stalls",
       "night",
-      "medium_shot"
+      "playful_smile",
+      "warm_lantern_light",
+      "slightly_low_angle",
+      "three_quarter_view",
+      "depth_of_field"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "velvet trays of painted charms",
+        "bbox": [
+          0.58,
+          0.14,
+          0.86,
+          0.44
+        ]
+      },
+      {
+        "caption": "ceramic coin dish on counter",
+        "bbox": [
+          0.6,
+          0.62,
+          0.78,
+          0.78
+        ]
+      },
+      {
+        "caption": "warm overhead string bulbs",
+        "bbox": [
+          0.1,
+          0.12,
+          0.3,
+          0.86
+        ]
+      }
     ]
   }
 }

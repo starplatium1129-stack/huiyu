@@ -1,41 +1,95 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_balcony",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2405,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_balcony",
     "characterId": "bazett_fraga_mcremitz",
     "outfitId": "irish_linen_shirt_casual",
-    "title": "巴泽特·弗拉加·马克雷米兹 · 阳台上的盆栽",
+    "title": "巴泽特 · 阳台上的盆栽",
     "category": "居家日常",
-    "description": "清晨的阳台上，她给窗边的盆栽浇水，等泥土湿透后才放下水壶。",
-    "location": "apartment balcony",
-    "action": "清晨的阳台上，她给窗边的盆栽浇水，等泥土湿透后才放下水壶",
+    "description": "清晨明亮的公寓阳台上，她屈膝蹲在窗边一排陶土花盆旁，低头握着喷壶静静等泥土慢慢湿透。",
+    "location": "清晨阳光斜照的现代公寓阳台",
+    "action": "屈膝蹲在阳台的陶土盆栽旁，低头认真给绿植浇水",
     "timeOfDay": "morning",
-    "lighting": "morning sunlight",
-    "camera": "medium shot",
-    "mood": "平静",
-    "promptProse": "On a narrow brick balcony on a clear morning, Bazett holds a green metal watering can, carefully hydrating a terracotta pot of red geraniums on the sill. Soft morning sunlight illuminates the red-brick railings, with city rooftops and church steeples stretching quietly into the distance.",
+    "lighting": "清爽柔和的金色晨光穿过护栏缝隙，在水珠与叶片上折射出通透微光",
+    "camera": "略高角度四分之三宽幅构图，自然呈现阳台植物与远景",
+    "mood": "平静、踏实而富有晨间生活气息",
+    "promptProse": "She crouches carefully beside a tidy row of weathered terracotta plant pots along a sunny apartment balcony ledge, looking down intently as she tilts a matte green watering can until the dark soil turns evenly damp. Fresh basil, trailing ivy, and small leafy geraniums thrive across wooden plant stands beside a pair of small steel pruning shears. Everyday balcony clutter includes a folded linen cloth resting on a metal stool, scattered dry soil pellets, and glistening water puddles forming under ceramic saucers. To the left, clear sliding balcony doors reflect soft kitchen morning light; to the right, painted iron railings frame bright neighboring rooftops beneath pale blue dawn skies. Warm crisp morning sunlight contrasts cleanly with cool tiled floor shadows as tiny water drops shimmer on green leaves, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "standing",
-      "brick balcony",
-      "holding watering can",
-      "watering potted plant",
-      "red geraniums",
-      "city rooftops in background",
+      "crouching",
+      "looking down",
+      "off-camera gaze",
+      "apartment balcony",
+      "terracotta pots",
+      "green watering can",
+      "damp soil",
+      "fresh basil",
+      "trailing ivy",
+      "geraniums",
+      "wooden plant stand",
+      "pruning shears",
+      "folded linen cloth",
+      "metal stool",
+      "ceramic saucers",
+      "water droplets",
+      "sliding glass doors",
+      "iron railings",
+      "neighboring rooftops",
+      "pale blue sky",
       "morning sunlight",
-      "calm expression",
-      "medium shot"
+      "cool tile shadow",
+      "sparkling water",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Standing on a narrow brick balcony in crisp morning air, she tilts a green metal watering can to hydrate potted red geraniums along the sill. Soft sunrise light warms the brickwork and distant city rooftops behind her.",
+    "animaCaption": "She crouches beside a row of terracotta pots on a sunny apartment balcony, looking down while pouring water from a matte green can. Basil, trailing ivy, and leafy geraniums fill wooden stands beside steel pruning shears. A folded linen cloth, dry soil specks, and saucer puddles clutter the tiles. Sliding glass doors reflect soft indoor light left, while iron railings overlook sunlit rooftops right. Morning sunlight contrasts with cool floor shadows as droplets sparkle in an elevated three-quarter wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "row of terracotta pots filled with basil and geraniums",
+        "bbox": [
+          0.54,
+          0.48,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "matte green watering can pouring onto damp potting soil",
+        "bbox": [
+          0.46,
+          0.42,
+          0.72,
+          0.64
+        ]
+      },
+      {
+        "caption": "iron balcony railing overlooking sunlit morning rooftops",
+        "bbox": [
+          0.12,
+          0.66,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

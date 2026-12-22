@@ -1,49 +1,97 @@
 {
   "kind": "blueprint",
   "id": "scarlet_nikke_morning_porch_tea_peace",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2706,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "scarlet_nikke_morning_porch_tea_peace",
     "characterId": "scarlet_nikke",
     "outfitId": "izakaya_floral_yukata",
     "title": "红莲 · 晨光檐廊的清茶独坐",
     "category": "日常约会",
-    "description": "拂晓时分深山草庐的木质缘侧，远山笼罩在淡淡晨雾之中。红莲身着花纹素雅的日式浴衣，盘腿席地而坐。晨露未干，她双手捧着粗陶茶碗慢啜，白发随意扎在脑后，侧颜在微曦金光中显得格外清丽出尘。听见身后的脚步声，她微微侧头轻笑，拍了拍身旁的空位。",
-    "recommendedSize": "832x1216",
-    "location": "quiet rustic mountain cottage veranda overlooking mist-veiled valley",
-    "action": "身着浴衣盘腿坐在廊边，双手捧着粗陶茶碗慢啜，安享晨曦宁静",
+    "description": "清晨山间木屋檐廊静谧安详，远方山谷笼罩在淡白晨雾中。她盘腿坐在檐廊边双手捧着粗陶茶碗慢啜，安静望向雾中远山。",
+    "recommendedSize": "1536x960",
+    "location": "俯瞰晨雾山谷的静谧山间木屋檐廊",
+    "action": "盘腿坐在晨雾山谷前的木质檐廊边，双手捧着粗陶茶碗慢啜望向远山",
     "timeOfDay": "morning",
-    "lighting": "soft pristine dawn light filtering through morning mountain mist",
-    "camera": "cowboy_shot",
-    "mood": "宁静祥和",
-    "promptProse": "Seated cross-legged on a wooden veranda in the peaceful dawn mist, Scarlet cradles an earthenware teacup in her floral yukata. Her long white hair glows in early sunbeams as she pats the space beside her with a gentle smile.",
+    "lighting": "柔和清凉的清晨散射天光与暖金斜阳初绽",
+    "camera": "略低斜侧檐廊广角，雾谷群山层叠延展",
+    "mood": "超然澄澈、静心悠远",
+    "promptProse": "She sits cross-legged calmly at the weathered edge of an elevated timber cottage veranda, cupping a chunky dark stoneware tea bowl between both palms while gazing out quietly across a misty green mountain valley. A small matte iron kettle rests quietly atop a woven straw trivet beside a smooth river stone paperweight on the worn cedar boards. Faint morning dew beads, three curled dry bamboo leaves, and a slim wooden tea scoop dot the quiet sunlit deck edge. On the left, translucent ribbons of dawn fog weave gently through layered cedar ridges beneath pale apricot skies, while on the right shadowed sliding lattice doors lead inward to dim rustic rooms. Soft pearly morning light brushes warm cedar grain against cool misty slate blues as delicate tea steam rises upward, photographed from a slightly low candid wide angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "ponytail",
-      "yellow eyes",
-      "yukata",
-      "collarbone",
-      "sitting",
-      "veranda",
-      "teacup",
-      "morning light",
-      "fog",
-      "mountains",
-      "gentle smile",
-      "looking at viewer",
-      "cowboy shot"
+      "sitting cross-legged",
+      "wooden porch edge",
+      "holding stoneware teacup",
+      "looking at mountains",
+      "off-camera gaze",
+      "rough ceramic tea bowl",
+      "rising tea steam",
+      "matte iron kettle",
+      "woven straw trivet",
+      "wooden tea scoop",
+      "river stone weight",
+      "weathered cedar veranda",
+      "morning dew droplets",
+      "dry bamboo leaves",
+      "mist-veiled valley",
+      "layered mountain ridges",
+      "soft dawn fog",
+      "pale apricot sky",
+      "rustic sliding lattice doors",
+      "mountain cottage",
+      "cool morning mist",
+      "gentle golden sunrise",
+      "warm wood grain",
+      "zen peaceful atmosphere",
+      "slightly low angle",
+      "oblique wide shot",
+      "candid framing",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Scarlet sitting on a mountain veranda in a floral yukata at dawn, drinking tea peacefully.",
+    "animaCaption": "She sits cross-legged calmly along a rustic wooden mountain veranda, cradling a rough dark stoneware teacup with both hands while gazing serenely away toward fog-veiled valleys. A classic cast-iron kettle and bamboo coaster sit quietly beside her on the smooth sunlit cedar planks. Glistening morning dew drops, tiny fallen bamboo leaves, and a delicate wooden scoop rest near the porch lip. On the left, soft white mist curls silently over layered blue-green mountain ridges, while dim wooden lattice doors frame cozy shadow to the right. Gentle dawn sunlight washes across cool pale fog as delicate steam drifts slowly, framed from a low candid wide angle.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.87,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "matte black cast-iron kettle resting beside woven trivet on cedar planks",
+        "bbox": [
+          0.6,
+          0.64,
+          0.86,
+          0.86
+        ]
+      },
+      {
+        "caption": "translucent dawn fog drifting gently across layered blue-green mountain ridges",
+        "bbox": [
+          0.1,
+          0.04,
+          0.64,
+          0.32
+        ]
+      },
+      {
+        "caption": "tiny curled bamboo leaves and dew beads resting on weathered wooden edge",
+        "bbox": [
+          0.76,
+          0.14,
+          0.94,
+          0.42
+        ]
+      }
+    ]
   }
 }

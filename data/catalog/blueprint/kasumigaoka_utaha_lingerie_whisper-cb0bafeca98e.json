@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "kasumigaoka_utaha_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3198,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "kasumigaoka_utaha_lingerie_whisper",
     "characterId": "kasumigaoka_utaha",
-    "title": "霞之丘诗羽 · 翘二郎腿踩在电脑椅上的脚尖挑逗",
+    "title": "霞之丘诗羽 · 写字台旋转椅上的深夜稿笺",
     "category": "私密内衣",
-    "action": "侧坐在旋转电脑椅上，修长黑丝长腿优雅交叠，脚尖挂着脱下一半的拖鞋轻轻晃动，红唇轻扬吐露毒舌私语",
-    "location": "精品酒店商务套房写字台旋转皮椅上",
+    "action": "侧坐在黑色旋转皮椅上微倚扶手，指尖轻转桌沿钢笔，偏头望向摊开的笔记本稿页",
+    "location": "精品酒店商务套房的写字台与旋转皮椅旁",
     "timeOfDay": "深夜",
-    "lighting": "液晶笔记本电脑屏幕幽蓝光线与房内落地壁灯，在酒红高开叉真丝睡裙与油亮黑丝连裤袜上流转出致命的冷艳",
-    "camera": "极度撩人且充满压迫感的中低视角特写，将天才畅销轻小说家的修长黑丝美腿与御姐气场推至顶峰",
-    "mood": "毒舌腹黑、极度性感、掌控一切的高岭之花调教",
+    "lighting": "写字台暖黄灯罩洒下集中光圈，窗外夜色城市霓虹在玻璃上泛起微弱冷光",
+    "camera": "微俯斜侧广角构图，浅景深自然虚化前景咖啡杯",
+    "mood": "知性、微倦、沉静而带有夜晚私语感",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "轻小说截稿闭关的豪华酒店套房。销量百万的霞诗子老师（霞之丘诗羽），身穿一袭酒红高开叉真丝吊带裙，下身依然穿着那双标志性的半透明超薄黑色连裤袜。她斜靠在旋转真皮办公椅中，两条修长完美的美腿优雅交叠，脚尖上挂着一双毛绒拖鞋若即若离地晃荡着。修长玉指轻轻推了推黑框眼镜，红眸带着玩味的微光睨视着站在桌前的伦理同学——「哎呀……伦理君，面对我熬夜赶出来的最终卷初稿，你的视线却完全集中在我的腿上呢……呵呵，真是个诚实的变态伦理君。想要获得下一章的原稿，就亲自过来帮我把拖鞋穿好如何？」",
+    "description": "深夜安静的酒店商务套房内，她侧坐在宽大的皮革旋转椅上，单手轻抵下巴，另一手拨弄钢笔帽，目光沉静地望向桌面手稿。",
     "outfitId": "sensual_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,27 +37,76 @@
       "femme_fatale_author"
     ],
     "promptTokens": [
-      "cowboy shot",
-      "slightly low angle",
+      "sitting sideways",
+      "leaning on armrest",
+      "looking down",
+      "holding fountain pen",
+      "averted gaze",
+      "leather swivel chair",
+      "wooden writing desk",
+      "open manuscript",
+      "brass desk lamp",
+      "espresso cup",
+      "ceramic saucer",
+      "folded linen cloth",
+      "crumpled paper",
+      "sparkling water glass",
+      "dimmed laptop",
+      "paneled wall",
+      "abstract print",
+      "sheer curtains",
+      "city bokeh",
+      "night window",
+      "warm lamplight",
+      "cool neon reflection",
+      "coffee steam",
+      "night",
+      "photo background",
+      "slightly elevated angle",
       "three-quarter view",
-      "burgundy silk slip",
-      "high slit",
-      "sheer black pantyhose",
-      "sitting",
-      "swivel chair",
-      "crossed legs",
-      "dangling slipper",
-      "glasses",
-      "smirk",
-      "looking at viewer",
-      "laptop",
-      "desk lamp",
-      "warm dim lighting"
+      "candid wide shot",
+      "depth of field",
+      "quiet mood"
     ],
     "negativeTokens": [],
-    "promptProse": "Utaha Kasumigaoka commanding the room from her swivel chair in a luxury hotel suite while writing her novel. Dressed in a provocative wine-red silk slip with a sky-high slit revealing her flawless sheer black pantyhose-clad legs, she lounges with crossed thighs, a hotel slipper dangling from her pointed toe. Peering over her glasses with a venomous, intoxicating smirk, she challenges the viewer. The narrow warm beam of an antique brass desk lamp pools across manuscript pages and black coffee mugs, casting long sultry shadows over her crossed legs.",
-    "animaCaption": "Lounging in the hotel swivel chair in a high-slit burgundy silk slip and sheer black pantyhose, she dangles a slipper from one crossed foot and smirks over her glasses. Warm desk lamplight pools across the suite.",
+    "promptProse": "She sits sideways in a leather swivel desk chair beside a wide wooden writing table, leaning her elbow on the armrest holding a fountain pen and looking down at an open manuscript. Nearby sit a ceramic espresso cup on a saucer, a brass desk lamp, and a folded dark linen cloth draped near her feet on the ottoman edge. Clutter includes crumpled drafts beside a wastebasket, a glass of sparkling water, and a dimmed laptop. To the left stretches a tall paneled wall with a framed abstract print, to the right floor-to-ceiling sheer drapes frame faint city bokeh through dark glass, and a narrow suite entrance recedes behind her. Warm desk lamplight contrasts with cool ambient neon reflections as faint coffee steam curls upward, in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "animaCaption": "She sits sideways on a leather swivel chair, resting her elbow on the armrest and looking down at an open manuscript. A brass desk lamp, an espresso cup, and a folded dark linen cloth rest nearby. Clutter includes crumpled paper drafts, a glass of sparkling water, and a dimmed laptop. Paneled walls anchor the left side, city lights glow dimly through right-side curtains, and the suite doorway fades behind her. Warm desk glow meets cool night neon as faint steam rises, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "a wooden desk with a glowing brass lamp, espresso cup, and open manuscript",
+        "bbox": [
+          0.42,
+          0.04,
+          0.9,
+          0.3
+        ]
+      },
+      {
+        "caption": "tall windows with sheer drapes showing blurred night city lights",
+        "bbox": [
+          0.06,
+          0.74,
+          0.8,
+          0.98
+        ]
+      },
+      {
+        "caption": "a dimmed laptop resting beside a half-empty glass of water",
+        "bbox": [
+          0.6,
+          0.68,
+          0.92,
+          0.92
+        ]
+      }
+    ]
   }
 }

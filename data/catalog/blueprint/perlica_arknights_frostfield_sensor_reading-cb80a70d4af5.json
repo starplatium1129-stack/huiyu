@@ -1,44 +1,57 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_frostfield_sensor_reading",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 742,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:36:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "characterId": "perlica_arknights",
     "outfitId": "sub_zero_frostfield_parka",
     "id": "perlica_arknights_frostfield_sensor_reading",
-    "title": "佩丽卡 · 雪原观测站读数",
+    "title": "佩丽卡 · 雪原观测站的清晨读数",
     "category": "科幻探索",
-    "location": "雪原观测站入口",
+    "location": "冻土雪原边缘的科研观测站入口",
     "timeOfDay": "清晨",
-    "mood": "沉着专注",
-    "description": "清晨的雪原观测站外，佩丽卡穿着厚实的白蓝拼色防寒派克服，保暖长裤和手套挡住冷风。她站在固定的传感器旁，一手稳住读数板，另一手按下确认键，回头示意记录完成——「读数已经稳定。我们进站核对下一组数据。」",
-    "action": "站在传感器旁，一手托读数板，另一手按下确认键",
-    "promptProse": "Framed in a crisp three-quarter medium shot beside the sensor mast outside a snowy field monitoring station at dawn, Perlica stands bundled in her cold-weather parka steadying a data tablet in one gloved hand while pressing the confirmation button with the other, looking back with a calm, reassuring gaze. Cool blue snowlight meets the warm amber doorway lamp.",
+    "mood": "坚毅清醒，广袤寒冷中的科研探索",
+    "description": "黎明初现的冻土雪原观测站外，她蹲在金属传感器支架旁操作坚固数据平板，认真核对风速与低温读数。",
+    "action": "蹲在雪原传感器支架旁低头操作数据读数平板",
+    "promptProse": "She crouches carefully beside a frost-covered steel sensor mast outside the monitoring station, looking down intently as both hands operate a rugged waterproof data tablet. A coiled yellow signal probe, an aluminum instrument carrying case, and a small tripod anemometer rest in the packed snow beside her knee. Fresh snowdrift ripples, scattered metallic cable ties, and faint frost crystals cling around the base anchor bolts near her feet. The weathered prefabricated monitoring module glows warmly to the left, while windswept icy ridges and distant glacial peaks vanish into the right horizon. Cold blue dawn shadows contrast with soft amber cabin lights and crisp screen glow as fine snow flurries drift sideways in a low-angle three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "snowy monitoring station",
-      "station doorway",
-      "fixed sensor mast",
-      "standing",
-      "holding data tablet",
-      "pressing sensor button",
-      "looking back",
-      "looking at viewer",
-      "calm reassuring smile",
-      "falling light snow",
-      "early morning",
-      "cool blue snowlight",
-      "warm doorway lamp",
-      "warm cool contrast",
-      "medium shot",
+      "1girl",
+      "solo",
+      "crouching",
+      "looking down",
+      "focused expression",
+      "feather ears",
+      "rugged tablet",
+      "data reading",
+      "sensor mast",
+      "anemometer",
+      "snowy field",
+      "monitoring station",
+      "instrument case",
+      "signal probe",
+      "frost crystals",
+      "packed snow",
+      "anchor bolts",
+      "glacial peaks",
+      "icy ridges",
+      "dawn",
+      "falling snow",
+      "cold blue shadows",
+      "amber cabin light",
+      "sci-fi outpost",
+      "windswept",
+      "low-angle wide shot",
       "three-quarter view",
-      "depth of field"
+      "depth of field",
+      "cinematic lighting",
+      "atmospheric"
     ],
-    "camera": "crisp three-quarter medium shot outside snowy outpost entrance balancing cool snowlight and warm doorway lamp",
-    "lighting": "雪原清晨冷光与入口暖灯",
-    "recommendedSize": "1152x1536",
+    "camera": "略低斜侧广角抓拍，呈现辽阔雪线与观测站铁塔纵深，横图构图",
+    "lighting": "清晨粉金破晓微光与雪地冷蓝阴影及平板荧光交相辉映",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -61,6 +74,41 @@
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "In a crisp three-quarter medium shot outside a snowy monitoring station at dawn, she stands holding a tablet and confirming a sensor reading while looking back calmly between cool snowlight and a warm doorway lamp."
+    "animaCaption": "Crouching beside a frosted sensor mast, she looks down intently while operating a rugged waterproof data tablet. A coiled signal probe, a metal instrument case, and a tripod anemometer sit on the packed snow nearby. Snowdrift ripples and frost crystals cling to the anchor bolts near her feet. The warm lit monitoring module anchors the left, while icy ridges recede toward the right horizon. Cold blue dawn light clashes with amber station glow as flurries blow across a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "frost-covered steel sensor mast with anemometer",
+        "bbox": [
+          0.06,
+          0.64,
+          0.82,
+          0.86
+        ]
+      },
+      {
+        "caption": "weathered prefabricated monitoring station glowing warmly",
+        "bbox": [
+          0.12,
+          0.02,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "aluminum instrument case resting in packed snow",
+        "bbox": [
+          0.64,
+          0.08,
+          0.88,
+          0.32
+        ]
+      }
+    ]
   }
 }

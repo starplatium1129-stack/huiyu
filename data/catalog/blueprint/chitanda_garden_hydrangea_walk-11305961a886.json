@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "chitanda_garden_hydrangea_walk",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1485,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:02:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "chitanda_garden_hydrangea_walk",
-    "title": "千反田爱瑠 · 豪农深宅紫阳花径的雨后漫步",
+    "title": "千反田爱瑠 · 雨后紫阳花畔",
     "category": "专属羁绊",
     "characterId": "chitanda_eru",
     "outfitId": "casual_summer_onepiece",
-    "description": "雨过天晴的日式庭院。爱瑠穿着素雅的浅紫无袖连衣裙，提着淡紫色裙摆漫步在水珠晶莹的蓝色与紫色绣球花海中。她侧头回眸伸手接住从花瓣滑落的雨滴，神情自豪又带着大小姐对这片土地的深沉眷恋。",
-    "location": "日式深宅庭院紫阳花石子径",
-    "action": "一手微提淡紫裙摆停在花径，另一手接住花瓣滑落的雨滴，回眸浅笑。",
+    "description": "雨后初晴的深宅庭院中，千反田爱瑠半蹲在湿润石子径旁，伸出掌心轻轻承接紫阳花瓣滑落的水珠，紫眸好奇地凝视水滴。",
+    "location": "雨后初晴的日式深宅庭院紫阳花石子径",
+    "action": "屈膝半蹲于雨后紫阳花石子小径，伸手轻接花瓣滴落的雨水，低头专注凝视",
     "timeOfDay": "雨后初晴",
-    "lighting": "雨洗碧空的明净天光与花瓣雨露折射",
-    "camera": "graceful three-quarter full-body shot along rain-washed hydrangea garden path",
-    "mood": "名门风范、土地的自豪",
+    "lighting": "雨后柔澈日光穿过云隙，湿润叶面与水珠折射清新晶莹高光",
+    "camera": "略高三四分自然广角构图，花团前景虚化营造纵深，横图构图",
+    "mood": "清新、好奇、宁静雅致",
     "sceneTags": [
       "garden",
       "hydrangea",
@@ -32,28 +32,41 @@
       "open_palm",
       "catching_raindrop"
     ],
-    "promptProse": "Framed in a luminous three-quarter full-body shot along a rain-washed gravel path bordered by blue and violet hydrangeas in a traditional estate garden, Eru lifts her skirt hem slightly with one hand while extending her other open palm to catch a droplet slipping from a wet blossom, turning back with a gentle smile. Clear post-rain daylight sparkles across the drenched petals.",
+    "promptProse": "Eru crouches gently beside a rain-washed gravel garden path, holding out her open palm beneath a heavy blue hydrangea cluster while looking down closely at a falling water droplet. A bamboo-handled paper parasol rests propped near her feet beside glossy wet stepping stones and a small ceramic garden lantern cap. Tiny fallen petals stick to damp dark pebbles, glistening snail trails shimmer faintly across the mossy rock edge, and pooled rainwater dims the narrow stone gutter. Thick violet and sky-blue hydrangea bushes crowd the garden wall to the left, while the shadowed wooden eaves of the traditional estate peek beyond wet bamboo on the right. Soft post-rain sunlight glistens off emerald leaves and cool slate stones as a single clear drop slips midair in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "japanese garden",
-      "stone path",
-      "blooming hydrangeas",
-      "wet petals",
-      "after rain",
-      "standing",
-      "skirt hold",
+      "1girl",
+      "solo",
+      "crouching",
+      "looking down",
       "open palm",
       "catching raindrop",
-      "looking back",
-      "looking at viewer",
-      "gentle proud smile",
-      "fresh clear daylight",
-      "sparkling droplets",
-      "full body",
+      "hydrangeas",
+      "blue flowers",
+      "violet flowers",
+      "wet gravel path",
+      "japanese garden",
+      "paper parasol",
+      "stepping stones",
+      "fallen petals",
+      "mossy rocks",
+      "rain gutter",
+      "stone wall",
+      "wooden eaves",
+      "estate house",
+      "wet bamboo",
+      "post-rain",
+      "water droplets",
+      "emerald leaves",
+      "soft daylight",
+      "fresh atmosphere",
+      "photo background",
+      "slightly elevated angle",
       "three-quarter view",
+      "candid wide shot",
       "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -62,6 +75,41 @@
       "daily",
       "nature"
     ],
-    "animaCaption": "In a three-quarter full-body shot on a rain-washed hydrangea path, she lifts her skirt slightly with one hand and catches a falling raindrop in her open palm, turning back with a gentle smile in bright post-rain light."
+    "animaCaption": "Eru crouches beside a rain-washed gravel path, holding out her open palm under blue hydrangeas while looking down at a falling droplet. A paper parasol leans near her feet beside wet stepping stones and a small lantern cap. Fallen petals cling to damp pebbles beside faint glistening rock edges and a shallow rainwater gutter. Blue and violet hydrangeas crowd the wall to the left, while traditional estate eaves appear past wet bamboo on the right. Soft post-rain sunlight sparkles on green leaves in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "bamboo-handled paper parasol resting beside wet gravel path",
+        "bbox": [
+          0.6,
+          0.66,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "dense cluster of rain-beaded blue and violet hydrangeas",
+        "bbox": [
+          0.14,
+          0.04,
+          0.6,
+          0.34
+        ]
+      },
+      {
+        "caption": "wet moss-lined stepping stones and shallow rainwater gutter",
+        "bbox": [
+          0.76,
+          0.14,
+          0.96,
+          0.56
+        ]
+      }
+    ]
   }
 }

@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_hitachi_mako_rain_shutter",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19007,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "pc_hitachi_mako_rain_shutter",
     "characterId": "hitachi_mako",
     "outfitId": "private_robe",
     "title": "常陆茉子 · 夜雨压上纸门",
-    "description": "一阵风把廊下的风铃吹到了门框上。茉子穿着系好的象牙色长睡袍出门，双手将木窗推回原位，直到门栓扣响才松开。",
+    "description": "夜间细雨淅淅沥沥打向旧屋木窗，她跪坐在内廊榻榻米边缘俯身推合木格雨户，神情安静地看着雨丝顺窗檐滑落。",
     "location": "旧屋内廊与面对庭院的木窗",
-    "action": "用双手推合木窗，腰带将长睡袍系紧",
+    "action": "跪坐在面对庭院的木廊边缘，双手轻推滑动的木格雨窗，低头侧望庭院里被雨打湿的石灯与竹叶",
     "timeOfDay": "夜间",
-    "lighting": "室内纸灯映在门槛，庭院的雨是冷蓝色",
-    "camera": "从内廊平视的背侧全身",
-    "mood": "清醒，仔细听门栓合拢",
+    "lighting": "室内一盏昏黄地灯与屋外幽蓝雨夜形成温润宁静的冷暖反差",
+    "camera": "自内廊斜侧拍摄的广角构图，透过半合木窗展现庭院雨景纵深",
+    "mood": "沉静安稳、雨夜清幽、暖灯依依",
     "category": "日常",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "rain",
       "window",
@@ -34,23 +34,77 @@
       "full_body"
     ],
     "promptTokens": [
-      "rain",
-      "window",
-      "indoors",
-      "night",
-      "standing",
-      "wood",
-      "paper lantern",
-      "from behind",
-      "full body"
+      "kneeling",
+      "looking to the side",
+      "looking out",
+      "wooden window shutter",
+      "sliding shutter",
+      "japanese veranda",
+      "paper floor lantern",
+      "lacquer tray",
+      "ceramic teapot",
+      "teacup",
+      "folded linen cloth",
+      "shoji screens",
+      "wet bamboo",
+      "mossy stone lantern",
+      "night rain",
+      "falling raindrops",
+      "maple leaves",
+      "damp wooden sill",
+      "amber interior glow",
+      "slate-blue shadows",
+      "warm and cool contrast",
+      "rainy courtyard",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "tranquil night",
+      "weathered timber",
+      "serene shelter"
     ],
-    "promptProse": "Mako slides the wooden shutter closed from the inside hallway. An ivory ankle-length robe wraps over her and closes with a cotton sash, its broad sleeves hanging as she grips the frame. The warm paper lamp touches the threshold while the rain outside stays blue.",
-    "animaCaption": "Both wide sleeves lift as she guides the shutter home; the cotton sash keeps the robe closed.",
+    "promptProse": "She kneels calmly on the smooth wooden corridor floor beside the sliding garden shutter, gazing sideways out into the rainy courtyard while both hands ease the heavy slatted frame along its groove. A glowing paper floor lantern casts amber light across a small low lacquer tray holding a ceramic teapot and a single warm cup. Damp rainwater streaks darken the outer sill near two fallen maple leaves and a folded linen cloth tucked dry against the pillar. Warm shoji paper screens line the left hallway, dark wet bamboo bends softly in the right garden, and a moss-covered stone lantern shimmers in the distant rainy twilight. Rich golden indoor light contrasts deeply with cool slate-blue rain shadows as falling drops ripple off the eaves, captured in a low-angle three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She kneels gracefully along a wooden veranda corridor, looking sideways into the rainy garden while sliding a timber window shutter closed. A soft paper floor lantern warms a low tray holding a ceramic teapot and one teacup. Raindrops darken the wooden sill near stray maple leaves and a dry folded linen cloth. Shoji paper screens glow on the left, wet bamboo sways right, and a stone garden lantern fades softly into blue night. Amber interior glow contrasts with cool rain shadows as drops cascade from the eaves, framed in a low-angle wide shot.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing paper floor lantern on the wooden corridor",
+        "bbox": [
+          0.5,
+          0.1,
+          0.82,
+          0.28
+        ]
+      },
+      {
+        "caption": "low lacquer tray with ceramic teapot and teacup",
+        "bbox": [
+          0.66,
+          0.34,
+          0.84,
+          0.56
+        ]
+      },
+      {
+        "caption": "wet bamboo and stone lantern visible through window",
+        "bbox": [
+          0.16,
+          0.68,
+          0.66,
+          0.92
+        ]
+      }
     ]
   }
 }

@@ -1,43 +1,56 @@
 {
   "kind": "blueprint",
   "id": "yami_rooftop_sunset_hair_flowing_wind",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1224,
   "createdAt": null,
-  "updatedAt": "2026-11-26T10:59:06.195656700+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "双手轻扶铁丝网侧立，晚风将及踝金色长发大面积吹拂卷起，红眸凝望远方落日",
-    "camera": "from below, wide shot",
+    "action": "坐在高台水泥坎上，一手轻握铁丝网网格稳住身形，偏头静望漫天晚霞与被夕阳染金的远山城市",
+    "camera": "略低视角的斜侧广角，突出天台铁网透视、大面积飘扬长发与壮丽晚霞",
     "category": "黄昏意境",
     "characterId": "golden_darkness",
     "coverageTags": [
       "scenic"
     ],
-    "description": "彩南高中空无一人的天台铁丝网边，金红色的壮烈夕阳席卷长空。小暗双手扶着微凉的铁网护栏侧立，晚风将她足足有数米长、及踝的金色秀发大面积吹拂飞散开来，在落日余晖中宛如一轮金色的烈日幕布。她侧过脸庞，红瞳静静注视着远方，展现出顶级刺客孤独而又向往光明的复杂心境。",
+    "description": "日落时分高空天台晚风呼啸，她坐在铁丝网边缘的水泥基座上，轻手扶着铁网侧望远方落日，及踝金色长发被夕阳与风吹拂得绚烂飞扬。",
     "id": "yami_rooftop_sunset_hair_flowing_wind",
-    "lighting": "浓烈壮丽的金红晚霞逆光穿透发丝形成的剔透轮廓光晕",
+    "lighting": "炽烈金红落日从地平线低斜照来，穿透飞扬发丝形成耀眼轮廓光，背光处沉入温柔紫蓝",
     "location": "学园高空天台铁丝网边缘",
-    "mood": "凄美辽阔",
+    "mood": "宁静、辽阔、带着一丝孤清与晚风余温的日落时刻",
     "negativeTokens": [],
     "outfitId": "gothic_dress",
-    "promptProse": "Standing alone beside the chain-link fence on the empty school rooftop in her black leather gothic mini-dress and detached flared sleeves, Golden Darkness rests both hands lightly against the cool metal wire. High evening gusts sweep her ankle-length hair wide across the crimson sunset sky like a billowing golden curtain as she gazes silently out toward the distant horizon. Intense crimson-gold backlight cuts through her streaming hair and casts a sharp luminous rim along the rooftop rail.",
+    "promptProse": "She sits along the raised concrete curb beneath a tall rooftop chain-link fence, gripping one wire diamond while looking away toward the sinking orange sun as wind lifts her long golden hair across the frame. Beside her sit a small steel bench bolted to the pavement, a resting tin canister, and a neat coil of cable tied beside the corner post. Details include weathered paint flecks flaking along fence poles, a stray dry leaf pressed against the mesh, and faint water stains drying near the concrete expansion joint. To the left, shadowed elevator housings and ventilation ducts rest against cooling sky; to the right, unbroken chain-link mesh frames blazing gold clouds; behind, layered city blocks fade into warm evening mist. Brilliant amber backlighting contrasts starkly with deep violet foreground shadows as hair strands sweep horizontally in the breeze, in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "hands on fence",
-      "chain-link fence",
-      "rooftop",
-      "looking away",
-      "wind",
-      "floating hair",
-      "serene",
-      "clouds",
-      "outdoors",
-      "sunset",
-      "rim light",
-      "from below",
-      "wide shot"
+      "sitting on concrete curb",
+      "hand on chain-link fence",
+      "looking away at sunset",
+      "long flowing golden hair",
+      "rooftop chain-link fence",
+      "bolted steel bench",
+      "small tin canister",
+      "coiled rooftop cable",
+      "flaking pole paint",
+      "dry leaf on mesh",
+      "concrete expansion joint",
+      "drying water stains",
+      "elevator housing",
+      "ventilation ducts",
+      "blazing sunset clouds",
+      "distant city blocks",
+      "warm evening mist",
+      "amber backlighting",
+      "hair rim lighting",
+      "deep violet shadows",
+      "strong evening wind",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "shallow depth of field",
+      "quiet twilight mood",
+      "photo background"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "rooftop",
       "chainlink_fence",
@@ -53,7 +66,42 @@
     ],
     "timeOfDay": "日落",
     "title": "金色暗影 · 暮色天台的金晖拂面",
-    "animaCaption": "Standing beside the rooftop chain-link fence in her black leather gothic dress, she rests both hands on the wire and gazes toward the horizon as sunset gusts sweep her long hair across the sky. Fierce crimson-gold backlight rims her silhouette from a low wide angle.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits on a concrete curb beside a rooftop chain-link fence, resting one hand on the mesh while gazing away at the sinking sun as wind sweeps her long golden hair. A bolted steel bench, a small tin canister, and coiled cable sit nearby. Flaking paint, a caught dry leaf, and drying concrete stains add detail. Rooftop ducts sit left, mesh frames blazing clouds right, and misty city blocks stretch behind. Golden backlighting meets violet shade in a low-angle wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall chain-link wire fence",
+        "bbox": [
+          0.1,
+          0.52,
+          0.72,
+          0.94
+        ]
+      },
+      {
+        "caption": "bolted steel rooftop bench",
+        "bbox": [
+          0.68,
+          0.62,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "rooftop ventilation housing",
+        "bbox": [
+          0.24,
+          0.08,
+          0.66,
+          0.26
+        ]
+      }
+    ]
   }
 }

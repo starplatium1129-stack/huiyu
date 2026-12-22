@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_sfw_b8_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1414,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "矮桌旁核对完花束预算合上家计簿，向镜头露出没有超支的满足笑",
+    "action": "跪坐在矮桌前核对完花束预算合上家计簿，低头露出满足浅笑",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium full shot, vertical framing",
+    "camera": "slightly elevated three-quarter candid wide shot, cozy apartment perspective",
     "category": "圣洁花嫁",
     "characterId": "shirogane_kei",
     "coverageTags": [
@@ -17,33 +17,48 @@
       "bridal",
       "daily"
     ],
-    "description": "圭穿着简洁的银白婚纱坐在矮桌前，旁边仍放着她整理过的家计簿与一束便宜但新鲜的小花；她核对完最后一笔预算，才抬眼向镜头露出“这次没有超支”的满足笑。",
+    "description": "清晨柔和光线洒进朴实温馨的客厅，她跪坐在矮桌前核对完花束预算后合上蓝色家计簿，低头看着旁边的鲜切花束露出满足浅笑。",
     "id": "shirogane_kei_sfw_b8_04",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "gentle morning light across the low table",
+    "lighting": "清澈晨光透过阳台窗纱柔和照亮矮桌，色调温暖干净",
     "location": "Shirogane family apartment living room",
-    "mood": "把精打细算也变成花嫁幸福",
+    "mood": "踏实、温馨、精打细算后的小满足",
     "negativeTokens": [],
     "outfitId": "sfw_bridal",
-    "promptProse": "Seated at the low table, Kei rests a hand on the closed household ledger and smiles, an inexpensive fresh bouquet beside it in the morning light.",
+    "promptProse": "She kneels calmly beside a low compact living-room table, looking down with a pleased smile as her fingers rest on a closed household ledger book. Next to the notebook sit a modest bouquet of white lilies wrapped in kraft paper, a basic pocket calculator, and a ceramic mug of morning tea. Realistic clutter includes clipped budget receipts weighed down by a small coin jar, a plastic ballpoint pen, and a tiny wooden coaster slightly misaligned. Pale balcony curtains glow warmly along the left edge, while a modest sofa with a folded soft blanket and framed calendar occupy the right background. Gentle morning light catches tiny water droplets on the flower stems against quiet soft shadows, framed from a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
+      "kneeling",
+      "looking down",
+      "pleased smile",
       "low table",
-      "flower bouquet",
-      "closed ledger",
-      "hand on book",
-      "looking at viewer",
-      "proud smile",
-      "living room",
-      "morning",
-      "morning light",
-      "soft lighting",
-      "cowboy shot",
-      "eye level"
+      "household ledger",
+      "closed notebook",
+      "white lily bouquet",
+      "kraft paper wrap",
+      "pocket calculator",
+      "tea mug",
+      "receipts",
+      "coin jar",
+      "ballpoint pen",
+      "wooden coaster",
+      "balcony curtains",
+      "modest sofa",
+      "soft blanket",
+      "wall calendar",
+      "water droplets",
+      "morning sunlight",
+      "soft shadows",
+      "warm apartment",
+      "tidy home",
+      "calm atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "natural light",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "wedding_dress",
@@ -57,7 +72,42 @@
       "morning_light"
     ],
     "timeOfDay": "清晨",
-    "title": "白银圭 · 预算表旁的银色花嫁",
-    "animaCaption": "At the low apartment table in her silver-white wedding gown and lace gloves, she rests a hand on the closed ledger beside a fresh bouquet with a proud, under-budget smile. Gentle morning light softens the room."
+    "title": "白银圭 · 预算表旁的清晨花束",
+    "animaCaption": "She kneels beside a low living-room table, looking down with a satisfied smile as her hand rests on a closed ledger book. A modest lily bouquet in kraft paper, pocket calculator, and tea mug sit nearby. Clipped receipts, a coin jar, and a plastic pen add everyday clutter. Bright balcony curtains glow on the left while a modest sofa with a soft blanket sits on the right. Soft morning sunlight highlights dew on the petals in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "a bouquet of white lilies wrapped in kraft paper beside a calculator",
+        "bbox": [
+          0.56,
+          0.14,
+          0.88,
+          0.42
+        ]
+      },
+      {
+        "caption": "sheer balcony curtains glowing brightly in morning sunlight",
+        "bbox": [
+          0.02,
+          0.02,
+          0.66,
+          0.24
+        ]
+      },
+      {
+        "caption": "a modest living-room sofa draped with a folded soft blanket",
+        "bbox": [
+          0.34,
+          0.72,
+          0.82,
+          0.98
+        ]
+      }
+    ]
   }
 }

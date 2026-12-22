@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_albedo_overlord_hermes_citadel_watch",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19012,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-26T15:28:54.466147500+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "pc_albedo_overlord_hermes_citadel_watch",
     "characterId": "albedo_overlord",
     "outfitId": "hermes_black_armor",
     "title": "雅儿贝德 · 断壁城头的不破守势",
-    "description": "风暴压境前的黑石城垣上，乌云低垂，雷光在远天隐隐翻涌。雅儿贝德单手按在立于身前的战斧长柄上，黑铠缝隙透出冷冽的紫光，沉稳如铁壁般守住身后的王座通途，眼神冷肃却透着绝对的忠贞。",
+    "description": "雷雨将至的暗沉黄昏压过黑石城垣，她斜倚在残破城垛上单手扶住长柄武器，昂首凝视远方翻涌的雷云与天际线。",
     "location": "乌云压顶的纳萨力克外围黑石城垣",
-    "action": "立于城垛前扶柄驻足，昂首审视远方天际",
+    "action": "斜倚在冷硬黑石城垛旁，单手稳扶雕花金属长柄，微侧头望向远方滚涌的暗紫雷云",
     "timeOfDay": "雷雨前黄昏",
-    "lighting": "风暴铅灰天光与铠甲紫芒、远处闪电微光冷暖对冲",
-    "camera": "略低仰角全身，凸显重铠体量与压迫气场",
-    "mood": "冷肃、威严、寸步不让",
+    "lighting": "厚重雷云缝隙透出冷冽暗金余光，照亮城石棱角与金属冷辉",
+    "camera": "低角度仰拍斜侧广角取景，强调黑石城墙的宏伟压迫感",
+    "mood": "威严凛冽、风云欲来、沉静戒备",
     "category": "巡游战影",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "castle_wall",
       "storm_clouds",
@@ -33,24 +33,77 @@
       "full_body"
     ],
     "promptTokens": [
-      "castle rampart",
+      "leaning against battlement",
+      "looking away",
+      "looking out",
+      "obsidian citadel wall",
+      "ornate polearm",
+      "iron brazier",
+      "glowing embers",
+      "stone gargoyle",
+      "gothic spires",
       "storm clouds",
-      "holding battle axe",
-      "standing",
-      "from below",
-      "full body",
-      "wind",
-      "hair blowing",
-      "serious expression",
-      "dramatic lighting"
+      "lightning mist",
+      "ancient flagstones",
+      "cracked mortar",
+      "dry lichen",
+      "drifting ash",
+      "fortress cliff",
+      "mountain ridges",
+      "dark fantasy",
+      "silver cloud break",
+      "charcoal shadows",
+      "fierce wind",
+      "dramatic lighting",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "epic scale",
+      "solemn mood",
+      "weathered stone"
     ],
-    "promptProse": "Albedo stands immovable along a dark stone rampart beneath gathering storm clouds, one gauntleted hand resting on the upright haft of her battle axe. Gusts whip her black hair past her retracted helm as luminous purple seams pulse along her heavy plate armor against the slate-grey sky.",
-    "animaCaption": "Seen from a low angle on the stone rampart, she rests her hand on her battle axe as storm winds sweep her hair.",
+    "promptProse": "She leans sideways against a notched obsidian battlement atop the citadel wall, lifting her gaze away toward churning storm clouds while steadying an ornate dark metal polearm beside her. Weathered iron braziers flickering with faint amber coals and carved stone gargoyle ledges frame the high parapet. Wind-blown soot, cracked mortar pebbles, and dried lichen patches cling inside the rain-worn stonework near her feet. Shattered Gothic spires pierce the bruised left sky, sheer fortress drops plunge away on the right flank, and rolling black mountain ridges fade into distant lightning mist behind. Cold silver cloud breaks slash across heavy charcoal shadows as fierce wind whips drifting ash across the rampart, captured in a low-angle three-quarter wide shot with depth of field.",
+    "animaCaption": "She leans calmly against a carved black stone battlement, looking away toward rolling storm clouds while holding a dark metal polearm. Iron braziers glowing faintly with embers and weathered stone gargoyles line the wide fortress parapet. Loose mortar pebbles, wind-blown ash, and dry lichen fill cracks along the ancient flagstones. Broken Gothic spires rise on the left, steep cliff mist drops right, and jagged dark ridges loom under distant lightning. Pale silver sunset breaks pierce heavy storm shadows as sharp wind sweeps ash, framed in a dramatic low-angle wide shot.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "action"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "iron brazier flickering with warm amber embers",
+        "bbox": [
+          0.46,
+          0.1,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "ornate dark metal polearm resting against stone",
+        "bbox": [
+          0.14,
+          0.62,
+          0.84,
+          0.74
+        ]
+      },
+      {
+        "caption": "carved stone gargoyle ledge overlooking the drop",
+        "bbox": [
+          0.42,
+          0.76,
+          0.72,
+          0.94
+        ]
+      }
     ]
   }
 }

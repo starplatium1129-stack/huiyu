@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "maomao_sfw_b9_07",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1715,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "maomao_sfw_b9_07",
     "title": "猫猫 · 夜市药草茶的闻香",
     "category": "街巷日常",
     "characterId": "maomao",
     "outfitId": "sfw_market",
-    "description": "猫猫穿着外出襦裙，在药草茶摊前端起小杯闻香；她用指尖拨开杯沿的香叶，确认不是可疑配方后才小口品尝，蓝瞳里闪过满意的亮光。",
-    "location": "evening herb market outside the palace",
-    "action": "夜市茶摊先闻香拨开香叶，确认安全后小口品尝露出满意亮光",
+    "description": "宫墙外的傍晚药草夜市灯火初上，她坐在茶摊低矮木凳上，微低头拨开漂浮的香叶轻嗅茶香，神情谨慎又透出满意的微光。",
+    "location": "宫墙外灯笼初上的傍晚药草茶摊",
+    "action": "安坐于路边茶摊木凳上，一手轻托粗陶茶碗，另一手用竹签轻拨水面浮叶闻香，目光落入袅袅茶烟中",
     "timeOfDay": "傍晚或夜间",
-    "lighting": "warm red lantern light after sunset",
-    "camera": "medium shot",
-    "mood": "药师式的夜市美食勘验",
+    "lighting": "暖红纸灯笼与炭炉火光映亮木台茶具，远处暮色天光偏蓝冷，形成鲜明烟火气",
+    "camera": "略微侧后的四分之三角度广角，前景茶具与绵延夜市摊位交织",
+    "mood": "烟火气十足、机敏、带着微小的愉悦",
     "sceneTags": [
       "night_market",
       "herbal_tea",
@@ -31,24 +31,39 @@
       "evening",
       "night_light"
     ],
-    "promptProse": "After sunset, she holds the small cup near her lips with one hand and draws the aromatic leaf aside with the other, a satisfied glance warmed by the red market lanterns.",
+    "promptProse": "She sits casually on a weathered wooden stool at the evening herb market stall, lifting a coarse clay teacup near her chin while nudging floating leaves aside with a slender bamboo pick and looking down at the steaming brew. A small charcoal brazier warms an iron kettle beside ceramic spice canisters and tied bundles of aromatic grasses on the timber counter. Scattered star anise pods, damp tea drips, and a pair of copper coins lie beside a cracked bamboo coaster. On the left, crimson paper lanterns glow beneath tattered canvas awnings; on the right, misty dusk street stalls recede behind drifting crowds and flickering braziers. Warm lantern amber clashes gently against cool twilight blue as fragrant steam curls upward in a candid three-quarter wide shot with lively depth of field.",
     "promptTokens": [
-      "standing",
-      "holding teacup",
-      "tea",
-      "herb leaf",
-      "night market",
-      "stall",
-      "inspecting",
-      "slight smile",
-      "red lanterns",
-      "lantern",
-      "warm lighting",
-      "night",
-      "medium shot"
+      "sitting on stool",
+      "holding clay teacup",
+      "looking down",
+      "steaming herb tea",
+      "bamboo pick",
+      "charcoal brazier",
+      "iron kettle",
+      "ceramic canisters",
+      "herb bundles",
+      "star anise",
+      "copper coins",
+      "bamboo coaster",
+      "timber counter",
+      "red paper lanterns",
+      "canvas awnings",
+      "night market stalls",
+      "dusk street",
+      "cool twilight blue",
+      "warm amber glow",
+      "curling steam",
+      "bustling background",
+      "rustic pottery",
+      "smoke wisps",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cozy atmosphere",
+      "rich textures"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -56,6 +71,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "At the evening herb-market tea stall, Maomao raises a small teacup near her lips while her other hand nudges an aromatic leaf aside with a satisfied glint in her eyes. Warm red lantern light bathes her rose blouse and the drifting steam."
+    "animaCaption": "She sits on a wooden stool at the evening tea stall, cradling a clay teacup while nudging floating leaves aside and looking down at the steam. A charcoal brazier warms an iron kettle beside spice canisters and herb bundles. Star anise, tea drips, and copper coins rest near a bamboo coaster. Red lanterns glow under awnings on the left, while dusk market stalls recede on the right. Warm amber lantern light meets cool twilight and curling steam in a candid three-quarter wide shot with depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.35,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "charcoal brazier and steaming iron kettle",
+        "bbox": [
+          0.54,
+          0.12,
+          0.82,
+          0.32
+        ]
+      },
+      {
+        "caption": "glowing red paper lanterns hanging under awning",
+        "bbox": [
+          0.06,
+          0.08,
+          0.3,
+          0.28
+        ]
+      },
+      {
+        "caption": "ceramic spice canisters and bundled dried herbs",
+        "bbox": [
+          0.56,
+          0.68,
+          0.84,
+          0.9
+        ]
+      }
+    ]
   }
 }

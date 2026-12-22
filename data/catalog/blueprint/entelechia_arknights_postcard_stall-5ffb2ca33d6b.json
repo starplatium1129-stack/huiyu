@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "entelechia_arknights_postcard_stall",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3018,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "entelechia_arknights_postcard_stall",
     "characterId": "entelechia_arknights",
     "outfitId": "city_cape",
-    "title": "隐德来希 · 旧街景",
+    "title": "隐德来希 · 旧街景明信片摊",
     "category": "泰拉日常",
-    "description": "她翻到一张旧街景，认出画中的建筑，便问摊主是否还有同一系列。",
-    "location": "明信片摊",
-    "action": "翻看旧街景明信片",
+    "description": "下午微风轻拂的街角书报亭旁，她坐在木质高凳上轻轻翻阅旋转铁架上的泛黄旧街景明信片，神情安静悠然。",
+    "location": "阳光斜照的下午露天明信片摊",
+    "action": "轻坐于摊位旁的高脚木凳上，指尖拨动铁丝架上的旧明信片，低头细看褪色街景",
     "timeOfDay": "下午",
-    "lighting": "街道日光",
-    "camera": "中景，卡片架入画",
-    "mood": "好奇",
+    "lighting": "午后斜阳穿透行道树叶，在老明信片纸面与铁丝架上洒下温暖复古光影",
+    "camera": "略高的侧面四分之三广角构图，带出街角摊位与复古街道",
+    "mood": "怀旧、松弛、午后慢时光",
     "sceneTags": [
       "standing",
       "holding postcard",
@@ -26,28 +26,80 @@
       "daylight",
       "medium shot"
     ],
-    "promptProse": "At an open-air vintage postcard kiosk on a sunlit cobblestone promenade, Entelechia delicately slides a sepia-toned architectural card from a revolving wire rack. Dappled sunlight filters through the canvas umbrella canopy, illuminating stacks of antique stamps, tourist maps, and the picturesque European canal and arched stone bridges in the tranquil background.",
-    "animaCaption": "At an open-air cobblestone kiosk, she delicately slides a sepia architectural postcard from a revolving wire rack with a refined, curious gaze. Dappled sunlight filters beneath the canvas umbrella with a quiet canal beyond.",
+    "promptProse": "She perches lightly on a worn wooden stool beside a rotating wire postcard rack at a sunlit street stall, gently turning a faded sepia-toned streetscape card while looking down thoughtfully at its corners. Stacked vintage magazines, wooden clipping boxes, and brass paperweights occupy the foreground and midground. Quiet stall details include scattered twine curls, a small metal coin tray, and fallen dry leaves caught beside the pavement curb. Pastel striped canvas awnings shade the left edge, bustling café tables recede down the right sidewalk, and sunlit stone townhouses line the quiet afternoon street behind. Warm golden afternoon rays filter beneath tree shade to highlight textured paper edges, captured in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She perches lightly on a worn wooden stool beside a rotating wire postcard rack, looking down thoughtfully at a vintage sepia streetscape card. Stacked old magazines, wooden clipping boxes, and brass paperweights anchor the midground. Small stall details include curled packing twine, a metal coin tray, and fallen dry leaves along the curb. Pastel striped awnings shade the left edge, sidewalk café tables sit right, and sunlit stone townhouses line the quiet street behind. Warm afternoon sunlight highlights textured paper edges beneath cool tree shade, in a candid wide shot.",
     "promptTokens": [
-      "standing",
-      "open-air postcard kiosk",
-      "revolving wire rack",
-      "holding sepia postcard",
-      "antique stamps and maps",
-      "canvas umbrella shade",
-      "dappled sunlight",
-      "cobblestone promenade",
-      "European canal and bridge",
-      "refined curious gaze",
-      "medium shot"
+      "perching on stool",
+      "looking down",
+      "postcard stall",
+      "wire display rack",
+      "vintage postcard",
+      "sepia photo",
+      "stacked magazines",
+      "wooden box",
+      "brass paperweight",
+      "twine",
+      "coin tray",
+      "fallen leaves",
+      "striped awning",
+      "cafe tables",
+      "stone townhouses",
+      "afternoon sunlight",
+      "tree shade",
+      "textured paper",
+      "nostalgic mood",
+      "retro street",
+      "quiet pause",
+      "warm highlights",
+      "cool shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "rotating metal wire rack packed with vintage sepia postcards",
+        "bbox": [
+          0.14,
+          0.62,
+          0.78,
+          0.9
+        ]
+      },
+      {
+        "caption": "wooden stall table stacked with magazines and brass coin tray",
+        "bbox": [
+          0.6,
+          0.06,
+          0.9,
+          0.28
+        ]
+      },
+      {
+        "caption": "striped canvas awning casting diagonal shade over stone curb",
+        "bbox": [
+          0.04,
+          0.04,
+          0.26,
+          0.44
+        ]
+      }
+    ]
   }
 }

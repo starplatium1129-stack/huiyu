@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "blemishine_arknights_bakery_share",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3011,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "blemishine_arknights_bakery_share",
     "characterId": "blemishine_arknights",
     "outfitId": "wheat_check",
     "title": "瑕光 · 刚烤好的面包",
     "category": "泰拉日常",
-    "description": "她从店里出来，纸袋里装着刚烤好的面包。热气透过袋口冒出来，她提议先分一块尝尝。",
-    "location": "面包店外",
-    "action": "双手捧着纸袋",
+    "description": "清晨街角的面包店外飘着麦香，她坐在木质长椅上双手捧着温热的牛皮纸袋，微低头看着袋口露出的金黄面包。",
+    "location": "清晨阳光柔和的街角面包店外",
+    "action": "坐在店门外木椅上微微前倾，双手捧着热气微散的牛皮纸袋低头端详",
     "timeOfDay": "清晨",
-    "lighting": "店窗暖光",
-    "camera": "中景，面包和纸袋可见",
-    "mood": "期待",
+    "lighting": "初升晨光斜洒在砖墙与遮阳棚上，给刚出炉的面包纸袋镀上一层暖黄轮廓",
+    "camera": "略高的四分之三自然广角构图，带出街角橱窗与石板路",
+    "mood": "温暖、轻松、充满烟火气",
     "sceneTags": [
       "standing",
       "holding paper bag",
@@ -26,27 +26,80 @@
       "morning light",
       "medium shot"
     ],
-    "promptProse": "Stepping out from a cozy artisan bakery in early morning, Blemishine beams brightly while clutching a warm brown paper bag filled with crusty baguettes. Golden dawn light washes over the cobblestone street, illuminating glass bakery displays of fruit tarts and pastries, while mouthwatering steam wafts into the crisp morning air.",
-    "animaCaption": "Pausing outside a cobblestone artisan bakery at dawn, she cradles a brown paper bag of steaming crusty bread in both hands with a beaming smile. Golden morning light catches the rising vapor and pastry displays behind her.",
+    "promptProse": "She sits brightly on a narrow timber bench outside a cozy corner bakery, cradling a warm brown kraft paper bag filled with crusty loaves while looking down at the golden bread peeking over the rim. A chalkboard menu easel, terracotta flower pots, and a brass shop bell frame the foreground and midground. Resting beside her sit a small ceramic espresso cup, crumpled paper napkins, and golden pastry crumbs scattered along the weathered slats. The glowing bakery display window lines the left edge, patterned cobblestone paving stretches toward the right, and low pastel townhouses fade down the sunlit morning street behind. Warm sunrise rays soften cool blue awning shadows as faint steam rises from the bag, shot as a slightly elevated three-quarter candid wide view.",
+    "animaCaption": "She sits brightly on a narrow timber bench outside a cozy corner bakery, looking down at golden bread inside a warm kraft paper bag. A chalkboard easel, terracotta flower pots, and brass bell anchor the midground. Small details include a ceramic espresso cup, crumpled paper napkins, and golden pastry crumbs. A bright display window lines the left, patterned cobblestones stretch right, and morning townhouses recede behind. Warm early sun softens cool awning shadows as fragrant steam rises gently, in a slightly elevated candid wide shot.",
     "promptTokens": [
-      "standing",
+      "sitting on bench",
       "holding paper bag",
-      "warm fresh bread",
-      "artisan bakery storefront",
+      "looking down",
+      "bakery exterior",
+      "fresh bread",
+      "kraft paper bag",
+      "timber bench",
+      "chalkboard menu",
+      "terracotta flower pot",
+      "brass shop bell",
+      "espresso cup",
+      "paper napkin",
+      "pastry crumbs",
+      "display window",
+      "striped awning",
       "cobblestone street",
-      "golden dawn light",
-      "pastry displays",
-      "steam rising",
-      "cheerful bright smile",
-      "medium shot"
+      "morning townhouses",
+      "warm sunrise",
+      "rising steam",
+      "soft blue shadows",
+      "brick facade",
+      "cozy street",
+      "morning warmth",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.86,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden chalkboard menu easel beside bakery storefront",
+        "bbox": [
+          0.42,
+          0.68,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "warm kraft paper bag holding freshly baked crusty loaves",
+        "bbox": [
+          0.46,
+          0.36,
+          0.66,
+          0.52
+        ]
+      },
+      {
+        "caption": "cluster of terracotta flower pots along stone stoop",
+        "bbox": [
+          0.58,
+          0.04,
+          0.88,
+          0.24
+        ]
+      }
+    ]
   }
 }

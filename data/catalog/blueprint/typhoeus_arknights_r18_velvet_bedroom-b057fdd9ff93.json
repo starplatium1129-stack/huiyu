@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "typhoeus_arknights_r18_velvet_bedroom",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19091,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-11-27T02:39:02.455123100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "typhoeus_arknights_r18_velvet_bedroom",
     "characterId": "typhoeus_arknights",
-    "title": "提弗洛斯 · 暖灯卧榻暗梅蕾丝轻依",
+    "title": "提弗洛斯 · 暖灯卧榻的静夜微光",
     "category": "成人",
-    "action": "跪坐软床边缘细肩带微滑微抿红唇望来",
-    "location": "基地私密暖灯卧房",
+    "action": "安静跪坐在铺着软毯的床铺边缘，双手轻搭在身前柔软织物上，视线偏往右侧暖灯与窗外夜色",
+    "location": "现代温馨私密卧房，深色丝绒靠背、暖色床头灯与浅灰木地板",
     "timeOfDay": "深夜",
-    "lighting": "床头暖橘台灯与窗外柔和夜色",
-    "camera": "cowboy shot",
-    "mood": "暧昧私密",
+    "lighting": "琥珀色床头小灯渲染出温暖舒适的主光区，远处角落保留沉静灰蓝暗部",
+    "camera": "略高角度四分之三广角取景，柔焦浅景深",
+    "mood": "柔暖、安静、私密、松弛",
     "adult": true,
     "sampleRating": "R15",
-    "description": "关上房门后，暖橘色的床头灯把整张软床烘得柔和静谧。提弗洛斯换上暗梅紫丝绒薄纱寝衣跪坐在柔软床褥间，黑色细带轻轻滑过白皙肩头，双腿交叠着把龙尾温柔绕到身侧。她抬眸看着你，平日猎手的果断化作只对你流露的柔软依赖。",
+    "description": "基地暖灯点缀的私密卧房里，她跪坐在柔软床榻边缘，侧首静望床头暖橘色玻璃灯罩下的光晕。",
     "outfitId": "plum_velvet_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [],
     "sceneTags": [
       "bedroom",
@@ -32,23 +32,71 @@
       "sensual"
     ],
     "promptTokens": [
-      "adult",
-      "cowboy shot",
+      "kneeling",
+      "on bed edge",
+      "looking to the side",
       "bedroom",
-      "kneeling on bed",
-      "strap slip",
-      "cleavage",
-      "blush",
-      "parted lips",
-      "looking at viewer",
-      "warm bedside lamp light",
-      "soft rumpled bedsheets",
-      "intimate atmosphere"
+      "velvet pillows",
+      "soft blanket",
+      "walnut nightstand",
+      "amber bedside lamp",
+      "glass lamp shade",
+      "ceramic teacup",
+      "folded linen cloth",
+      "leather journal",
+      "pen",
+      "glass jar",
+      "dark curtains",
+      "narrow window",
+      "plaster wall",
+      "upholstered bench",
+      "warm amber glow",
+      "muted indigo shadows",
+      "cozy atmosphere",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Kneeling across soft rumpled bedsheets in the amber glow of a bedside lamp, Typhoeus wears translucent dark-plum velvet lace lingerie with one narrow strap slipping down her shoulder, gazing at the viewer with flushed cheeks.",
-    "animaCaption": "She kneels on the soft bedsheets in warm lamp light with a slipping strap, gazing intimately at the viewer with a soft blush.",
+    "promptProse": "She kneels gracefully near the cushioned edge of a plush bed layered with deep plum velvet pillows, looking off to the side toward a warm glowing amber bedside lamp. A compact walnut nightstand displays a faceted glass lamp shade, a ceramic saucer holding a cooled teacup, and a neatly folded linen cloth. A slim leather journal with a pen tucked inside, a small glass jar of balm, and a soft blanket corner bunched near her feet add understated domestic clutter. Tall dark curtains frame a narrow city window on the left wall, while matte plaster paneling and a low upholstered bench sit softly out of focus in the right background. Cozy amber lamplight pools warmly against muted cool indigo shadows as curtain hems drift slightly in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "She kneels near the edge of a plush bed with velvet pillows, looking aside at a warm amber bedside lamp. A walnut nightstand holds the faceted glass lamp, a ceramic teacup on a saucer, and a folded linen cloth. A leather journal with pen, a glass jar, and a soft blanket near her feet add quiet clutter. Dark curtains frame a left window, while plaster paneling and a low bench fill the right background. Warm lamplight meets muted cool shadows as curtains shift in a slightly elevated three-quarter view, candid wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.15,
+      0.25,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "Walnut nightstand with glowing amber faceted glass lamp",
+        "bbox": [
+          0.42,
+          0.74,
+          0.78,
+          0.95
+        ]
+      },
+      {
+        "caption": "Dark pleated curtains framing narrow night window",
+        "bbox": [
+          0.04,
+          0.02,
+          0.56,
+          0.22
+        ]
+      },
+      {
+        "caption": "Low upholstered bench softly blurred along wall",
+        "bbox": [
+          0.68,
+          0.04,
+          0.9,
+          0.25
+        ]
+      }
+    ]
   }
 }

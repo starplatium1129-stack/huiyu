@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_bookstore",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 48,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "sakurajima_mai_bookstore",
     "title": "樱岛麻衣 · 街角书店",
     "category": "现代日常",
     "characterId": "sakurajima_mai",
-    "description": "午后的街角书店里，麻衣换上茶棕灯芯绒外套、象牙白高领针织衫和藏蓝直筒长裤，倚着书架，双手托住刚选好的文集，用摊开的书页遮住唇边的笑。近处小展示台上摆着几本封面朝上的书与纸书签，木书架向后转进较窄的阅读过道，尽头可见店门磨砂玻璃。暖色吊灯从右上照亮书页断面、兔子发夹与外套纹理，书背间留出较暗缝隙——「没想到你也会对这种古典小说感兴趣……读完之后，要不要和我交换一下读后感？」",
-    "location": "街角书店文集书架旁，阅读过道延伸至磨砂玻璃店门",
-    "action": "倚着书架，双手托住打开的文集，让书页遮住唇边，望向画面外的同行者。",
+    "description": "午后安静的街角独立书店文集区，过道尽头透出磨砂玻璃门微光。她轻倚在木质书架旁双手托住打开的文集，低头专注品读。",
+    "location": "阳光斜射过道的午后街角独立书店文集区",
+    "action": "倚靠在木质书架旁双手托住打开的文集，低头专注品读书页",
     "timeOfDay": "午后",
-    "lighting": "warm pendant light from the upper right on page edges and corduroy; dimmer shelf recesses",
-    "camera": "medium shot, eye level",
-    "mood": "沉静知性",
+    "lighting": "磨砂店门透入的清透自然光与木质书架柔影",
+    "camera": "略低过道深透视斜拍广角，前排书架微虚",
+    "mood": "静谧文艺、气质沉静",
     "sceneTags": [
       "corner_bookstore",
       "essay_collection",
@@ -30,32 +30,81 @@
       "warm_pendant_light",
       "medium_shot"
     ],
-    "promptProse": "Leaning against the shelf, Mai hides her smile behind the open book held in both hands and looks toward her off-frame companion. The upper-right pendant warms the page edges, rabbit clip and corduroy texture, leaving shelf recesses dark. Books and paper bookmarks lie on the foreground display; shelves turn into a narrow rear aisle ending at the frosted-glass door.",
+    "promptProse": "She leans effortlessly with one shoulder against the warm oak side of a tall literature shelf, holding an open paperback essay collection flat in both hands while looking down intently at the printed text. A slender canvas tote rests quietly on the scuffed hardwood floor near her feet beside a small wooden step bench tucked neatly under the lower bay. Slim vertical aisle dividers, faded paper belly-bands slipped slightly askew, and a curled sticky price label lend quiet bookstore authenticity. On the left, dense columns of muted cream and navy book spines lead smoothly toward a bright frosted glass shop door, while on the right shadowed wooden display cubes frame quiet stacks of poetry journals. Airy cool afternoon light from the doorway balances rich honey wood shadows as faint dust sparkles midair, captured from a slightly low perspective candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "leaning against bookshelf",
-      "holding open book",
-      "both hands",
-      "book covering mouth",
-      "looking at viewer",
-      "subtle smile",
-      "bookstore",
-      "bookshelves",
-      "pendant light",
-      "warm lighting",
+      "leaning on bookshelf",
+      "holding open paperback",
+      "looking down",
+      "off-camera gaze",
+      "essay collection book",
+      "turning paper page",
+      "tall oak bookshelves",
+      "muted book spines",
+      "canvas tote bag",
+      "wooden step bench",
+      "paper book bands",
+      "genre divider tabs",
+      "poetry journals",
+      "display cubes",
+      "frosted glass shop door",
+      "reading aisle",
+      "scuffed hardwood floor",
+      "independent bookstore",
+      "afternoon daylight",
+      "cool doorway glow",
+      "honey wood shadows",
+      "floating dust",
+      "quiet literary mood",
+      "minimalist elegance",
+      "slightly low angle",
+      "deep aisle perspective",
+      "candid wide shot",
       "depth of field",
-      "medium shot",
-      "eye level"
+      "photo background"
     ],
     "negativeTokens": [
       "readable text"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "sfw_bookshop_corduroy",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Leaning against the wooden shelves, she raises an open book in both hands to hide her smile while glancing knowingly toward her companion. Warm pendant light catches the page edges and leaves the deeper stacks dim."
+    "animaCaption": "She leans calmly against a tall oak bookshelf inside a quiet corner bookshop, cradling an open paperback while looking down attentively at the pages. A canvas tote rests near her feet beside a compact wooden step stool. Muted genre tabs, slipped paper book bands, and faint chalk markers detail the timber rows. Leftward narrow aisles guide toward sunlit frosted entrance glass, while low shelves of literary journals sit shaded to the right. Crisp afternoon daylight illuminates drifting dust against dark oak shadows, framed from a low candid wide angle.",
+    "mossCharacterBox": [
+      0.12,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "open paperback essay book cradled carefully between hands near oak shelving",
+        "bbox": [
+          0.4,
+          0.36,
+          0.58,
+          0.56
+        ]
+      },
+      {
+        "caption": "tall oak shelves lined with muted cream and navy literature book spines",
+        "bbox": [
+          0.06,
+          0.04,
+          0.78,
+          0.3
+        ]
+      },
+      {
+        "caption": "sturdy cream canvas tote bag resting cleanly on polished wooden floor",
+        "bbox": [
+          0.72,
+          0.66,
+          0.94,
+          0.86
+        ]
+      }
+    ]
   }
 }

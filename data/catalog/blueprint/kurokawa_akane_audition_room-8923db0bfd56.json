@@ -1,40 +1,58 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_audition_room",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 960,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
-    "action": "白墙前入戏试镜",
-    "camera": "medium shot, holding script",
+    "action": "坐在试镜间折叠椅上低头用荧光笔标注纸质剧本",
+    "camera": "微俯斜侧宽景抓拍，将专注神态与试镜室陈设自然收入",
     "category": "现代都市",
     "characterId": "kurokawa_akane",
     "coverageTags": [],
-    "description": "试镜间的白墙前，黑川茜收起所有犹豫，一瞬间进入角色，蓝紫瞳孔里的星芒若隐若现——「角色活在剧本里……而演员，是把她们请进现实的人。」",
+    "description": "明亮而安静的试镜间内，少女坐在黑色折叠椅上微微俯身，手握黄色荧光笔低头专注地在纸质剧本边缘写下人物心理标注。",
     "id": "kurokawa_akane_audition_room",
-    "lighting": "棚内白光",
-    "location": "试镜间",
-    "mood": "专注入戏",
+    "lighting": "顶部均质白色演播室柔光清晰明亮，桌面反射柔和纸面微光",
+    "location": "明亮素净的室内试镜间",
+    "mood": "专注、克制、蓄力备战",
     "negativeTokens": [],
     "outfitId": "school_uniform",
-    "promptProse": "Akane holds her script just below her chest against the plain audition-room wall. Her gaze has sharpened into the role beneath the even white studio light.",
+    "promptProse": "Sitting forward on a metal folding chair in the audition room, she balances a thick stapled script across her knees while looking down to highlight a line with a yellow marker. A water bottle with a peeled label, a black ballpoint pen, and a spare printed sheet rest on the next chair. Grey masking tape marks on the vinyl floor, dog-eared script corners, and a lanyard peeking from her tote add studio realism. Acoustic panels and a numbered doorway close the left wall, while a smudged whiteboard and camera tripod rest on the right. Even white studio light softens charcoal floor shadows, a loose script page curls gently in the air draft, captured from a slightly elevated three-quarter candid wide angle with depth of field.",
     "promptTokens": [
-      "standing",
+      "1girl",
+      "solo",
+      "sitting",
+      "leaning forward",
+      "looking down",
+      "focused expression",
+      "folding chair",
+      "paper script",
+      "highlighter",
+      "ballpoint pen",
+      "water bottle",
+      "canvas tote",
       "audition room",
-      "white wall",
-      "holding script",
-      "script",
-      "both hands",
-      "star-shaped pupils",
-      "focused",
-      "serious",
-      "looking at viewer",
-      "daylight",
-      "white lighting",
-      "medium shot"
+      "studio",
+      "floor tape mark",
+      "dog-eared pages",
+      "acoustic panel",
+      "wooden door",
+      "whiteboard",
+      "camera tripod",
+      "air draft",
+      "curling paper",
+      "even white lighting",
+      "soft shadows",
+      "daytime",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "audition",
       "studio",
@@ -45,7 +63,42 @@
       "focus"
     ],
     "timeOfDay": "白天",
-    "title": "黑川茜 · 试镜间",
-    "animaCaption": "Against the bare white audition wall, Akane clasps her script below her chest and slips cleanly into character, faint stars kindling in her focused eyes. Even white studio light sharpens every calm line of her poise."
+    "title": "黑川茜 · 试镜间的剧本推敲",
+    "animaCaption": "Seated forward on a folding chair, she rests a thick paper script on her knees and looks down carefully while marking lines with a highlighter. A half-peeled water bottle, a ballpoint pen, and spare printed notes lie on the neighboring chair. Floor tape marks, dog-eared script corners, and a tote bag lanyard add genuine rehearsal realism. Acoustic panels and a numbered door frame the left wall, while a smudged whiteboard and camera tripod stand on the right. Clean white studio light balances soft floor shadows as a page lifts slightly, shot in an elevated candid wide view.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.85,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open stapled paper script with yellow marker lines and ballpoint pen",
+        "bbox": [
+          0.54,
+          0.56,
+          0.78,
+          0.8
+        ]
+      },
+      {
+        "caption": "wall-mounted whiteboard covered in faint smudged rehearsal schedule notes",
+        "bbox": [
+          0.1,
+          0.68,
+          0.54,
+          0.96
+        ]
+      },
+      {
+        "caption": "acoustic foam wall paneling beside a numbered studio doorway",
+        "bbox": [
+          0.08,
+          0.02,
+          0.76,
+          0.26
+        ]
+      }
+    ]
   }
 }

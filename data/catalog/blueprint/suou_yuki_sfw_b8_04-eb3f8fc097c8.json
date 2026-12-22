@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "suou_yuki_sfw_b8_04",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 787,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "礼堂花卡旁以淑女姿态整理缎带，确认无人后向镜头淘气眨眼",
+    "action": "坐在礼堂花架旁低头整理精致花卡与纸绳花结，嘴角藏着俏皮笑意",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "cowboy shot",
+    "camera": "slightly elevated angled three-quarter wide shot, candid framing, soft bokeh",
     "category": "圣洁花嫁",
     "characterId": "suou_yuki",
     "coverageTags": [
@@ -17,34 +17,48 @@
       "bridal",
       "daily"
     ],
-    "description": "有希穿着端庄白色婚纱坐在宣传板旁，黑色半扎发用紫色缎带固定；她先以淑女姿态整理桌上的花卡，确认四下无人后才对镜头露出“俺模式”的淘气眨眼。",
+    "description": "黄昏暖光洒满布置中的学生会礼堂，白玫瑰花架散发淡淡清香。她坐在礼堂木椅上低头整理精致花卡与丝带花结，嘴角带着一丝俏皮的浅笑。",
     "id": "suou_yuki_sfw_b8_04",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "soft afternoon light over violet decorations",
-    "location": "student council hall prepared for a ceremony",
-    "mood": "淑女端庄与宅系淘气的花嫁切换",
+    "lighting": "warm amber dusk light streaming through tall arched windows against cool shaded wood",
+    "location": "student council ceremonial hall decorated with white floral stands",
+    "mood": "graceful, playful, ceremonial",
     "negativeTokens": [],
     "outfitId": "sfw_bridal",
-    "promptProse": "Seated beside the publicity board, Yuki arranges flower cards and winks toward the camera, a purple satin ribbon tying her half-up hair in the afternoon light.",
+    "promptProse": "She sits on a velvet-cushioned wooden chair beside a tall floral arrangement, looking downward with a subtle playful smile as her fingers straighten cream-colored name cards and delicate floral ties. A brass-rimmed tray of ivory roses, a wooden card box, and a pair of small silver craft scissors rest on a narrow draped side table nearby. Ceremonial preparation clutter includes snipped green stems, loose white petals on the floorboards, scattered paper tags, and a spool of pale twine. Tall floral stands line the left wall beneath hanging banners, while arched glass windows and rows of empty wooden seating recede into the right background. Warm dusk sunbeams cut diagonally through dusty air against deep hall shadows as dust motes hover in a slightly elevated wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "half-up hair",
-      "purple hair ribbon",
-      "arranging cards",
-      "flower cards",
-      "wink",
-      "playful smile",
-      "looking at viewer",
-      "hall",
-      "afternoon",
-      "soft lighting",
-      "window light",
-      "cowboy shot",
-      "eye level"
+      "sitting on wooden chair",
+      "arranging name cards",
+      "looking down",
+      "playful subtle smile",
+      "off-camera gaze",
+      "student council hall",
+      "white rose arrangement",
+      "floral stand",
+      "cream place cards",
+      "brass tray",
+      "wooden card box",
+      "silver craft scissors",
+      "snipped green stems",
+      "spool of twine",
+      "stray white petals",
+      "paper tags",
+      "side table",
+      "linen cloth",
+      "arched tall windows",
+      "empty wooden seating",
+      "warm dusk sunlight",
+      "diagonal light shafts",
+      "dust motes",
+      "cool hall shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "soft bokeh",
+      "photo background",
+      "polished parquet floor"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "wedding_dress",
@@ -58,7 +72,42 @@
       "afternoon_light"
     ],
     "timeOfDay": "黄昏",
-    "title": "周防有希 · 学生会礼堂的双面花嫁",
-    "animaCaption": "Next to the decorated hall display in her white wedding gown and purple sash, she tidies the floral cards before tossing the camera a playful wink. Soft afternoon window light washes over the ceremony hall."
+    "title": "周防有希 · 学生会礼堂的花卡整理",
+    "animaCaption": "She sits on a cushioned wooden chair next to a floral stand, smiling playfully downward as she aligns cream place cards and delicate floral ties. A brass tray of white roses, a wooden card box, and silver craft scissors sit on the nearby side table. Snipped stems, stray petals, loose paper tags, and a spool of twine scatter lightly across the wood. Tall flower stands border the left wall, while arched windows and rows of chairs fill the right background. Amber dusk light streams diagonally across cool hall shadows in an elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.9,
+      0.59
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall white rose floral stand beside draped side table",
+        "bbox": [
+          0.16,
+          0.03,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "side table holding brass tray, card box, and scissors",
+        "bbox": [
+          0.58,
+          0.56,
+          0.94,
+          0.84
+        ]
+      },
+      {
+        "caption": "tall arched windows and rows of empty hall seating",
+        "bbox": [
+          0.06,
+          0.65,
+          0.64,
+          0.99
+        ]
+      }
+    ]
   }
 }

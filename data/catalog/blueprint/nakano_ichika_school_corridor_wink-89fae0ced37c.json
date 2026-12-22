@@ -1,41 +1,95 @@
 {
   "kind": "blueprint",
   "id": "nakano_ichika_school_corridor_wink",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1949,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "nakano_ichika_school_corridor_wink",
-    "title": "中野一花 · 旭高校走廊的调侃眨眼",
+    "title": "中野一花 · 旭高校走廊窗畔小憩",
     "outfitId": "asahi_high_school_uniform",
     "category": "校园日常",
-    "description": "课间走廊微风穿过窗棂，一花轻倚着窗台护栏。她微微侧过头，眼眸弯成调皮的月牙，朝着迎面走来的少年俏皮眨眼，嘴角浮现出一抹从容戏谑却暗藏娇羞的微笑。",
-    "recommendedSize": "832x1216",
+    "description": "阳光明亮的教学楼走廊窗边，她悠闲地侧倚在洁白窗台旁，微歪着头望向窗外宽阔操场露出轻松笑意。",
+    "recommendedSize": "1536x960",
     "location": "school corridor",
-    "action": "她微微侧过头，眼眸弯成调皮的月牙，朝着迎面走来的少年俏皮眨眼",
+    "action": "悠闲倚靠在阳光洒满的教学楼走廊窗边，侧头望向窗外操场轻笑",
     "timeOfDay": "day",
-    "lighting": "bright sunlight through window",
-    "camera": "medium_shot",
-    "mood": "俏皮灵动",
-    "promptProse": "In a bright sunlit school hallway, Nakano Ichika leans comfortably against the windowpane with a yellow cardigan tied around her waist. She gives a playful wink and a teasing smile toward the viewer, her pink hair catching the afternoon glow.",
+    "lighting": "通透明亮的日间日光从连排窗户斜射入廊，在打蜡木地板上铺开一长串菱格光影",
+    "camera": "diagonal corridor perspective wide shot, natural daylight, depth of field",
+    "mood": "明快、灵动、充满青春校园走廊特有的轻松午间节奏",
+    "promptProse": "She leans comfortably against the wide sunlit sill of an open school corridor window, resting one elbow loosely on the painted wood ledge while looking sideways out over the bright athletic field with an easy smile. A small stack of bound notebooks and a chilled canned tea rest beside her elbow along the warm concrete sill. Scuffed sneakers marks, a pinned paper notice board, and a blue fire bucket near the classroom sliding door add authentic school realism. Long rows of tall aluminum-framed windows flood the left wall, wooden sliding classroom doors run down the right, and the polished waxed hallway narrows gracefully into sunny background haze. Bright midday window light casts crisp diagonal floor panels against cool ceiling shadows while breeze stirs the corridor curtains in a diagonal perspective wide shot.",
     "promptTokens": [
-      "school hallway",
-      "window",
-      "leaning on railing",
-      "winking",
-      "playful smirk",
-      "blush",
-      "looking at viewer",
-      "sunlight",
-      "window light",
-      "medium shot"
+      "leaning on windowsill",
+      "elbow on ledge",
+      "looking out window",
+      "easy smile",
+      "off-camera gaze",
+      "school corridor",
+      "aluminum-framed windows",
+      "painted wood sill",
+      "stacked notebooks",
+      "canned tea",
+      "cork bulletin board",
+      "pinned paper notices",
+      "wooden sliding doors",
+      "waxed hardwood floor",
+      "diagonal window light",
+      "cool ceiling shadows",
+      "outdoor athletic field",
+      "bright midday sun",
+      "breeze-stirred curtains",
+      "clean hallway perspective",
+      "youthful campus vibe",
+      "subtle floor scuffs",
+      "airy daylight",
+      "architectural depth",
+      "diagonal framing",
+      "slightly elevated angle",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Leaning against the sunlit hallway window, she winks playfully with a subtle teasing blush.",
+    "animaCaption": "She leans against a sunlit school corridor windowsill, resting one elbow on the ledge while looking sideways toward the sports field with a gentle smile. Stacked notebooks and a chilled canned tea sit on the sill right beside her. Pinned flyers on a cork board, faint floor scuffs, and a sliding door add daily texture. Tall windows line the left, wooden classroom doors run right, and the hallway stretches into bright depth behind her. Diagonal sunbeams cut across cool shadows as air moves the curtains in a diagonal wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "characterId": "nakano_ichika"
+    "characterId": "nakano_ichika",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "stack of bound notebooks and chilled canned tea on windowsill",
+        "bbox": [
+          0.46,
+          0.04,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "cork bulletin board pinned with notices beside classroom door",
+        "bbox": [
+          0.18,
+          0.68,
+          0.62,
+          0.94
+        ]
+      },
+      {
+        "caption": "polished waxed hallway floor striped with diagonal sunlight",
+        "bbox": [
+          0.68,
+          0.62,
+          0.96,
+          0.98
+        ]
+      }
+    ]
   }
 }

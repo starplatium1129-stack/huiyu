@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_lumina_balcony_wine",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19143,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-20T18:13:29.843821700+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "remielle_dan_lumina_balcony_wine",
     "characterId": "remielle_dan",
     "title": "蕾米埃尔·丹 · 罗斯凯利法星夜露台举杯",
     "category": "盛装礼宴",
-    "action": "手执晶莹香槟杯轻倚高空雕花石栏，夜风轻拂樱粉短发与洁白羽梢，回眸邀你共饮",
-    "location": "俯瞰霓虹海湾与璀璨都市灯海的高空晚宴石栏露台",
+    "action": "轻倚高空雕花石栏手执晶莹香槟杯，侧颜望向璀璨霓虹海湾",
+    "location": "俯瞰霓虹海湾的高空晚宴石栏露台",
     "timeOfDay": "夜晚",
-    "lighting": "宴会厅暖金门光与都市紫蓝霓虹星海形成华丽冷暖对比，流光漫过丝绒礼裙与羽翼边缘",
-    "camera": "cowboy shot, three-quarter front view, city lights bokeh",
-    "mood": "华贵浪漫、微醺撩人、邀你步入共犯舞步的星夜邂逅",
+    "lighting": "暖白露台壁灯轮廓与都市霓虹海湾冷紫倒影",
+    "camera": "略低斜侧广角，灯海焦外形成璀璨光斑",
+    "mood": "华丽高雅、夜色微醺",
     "adult": false,
     "sampleRating": "All",
     "kreaStyleHint": "light_novel_cover",
     "animaStyleHint": "light_novel_cover",
-    "description": "晚宴大厅的爵士乐在身后化作柔和背景，夜风拂过俯瞰整座霓虹都市的高空露台。换上紫金丝绒露背长裙的蕾米埃尔·丹轻倚石栏，洁白羽翼在星光下微微舒展。她手持泛着金色气泡的细脚香槟杯，回头朝你轻扬下颌，粉紫眸光比整片都市夜景更让人移不开眼——「宴会里的寒暄太无聊了。比起舞伴，不如陪我做一回逃席的共犯吧？」",
+    "description": "俯瞰璀璨霓虹海湾与都市灯海的高空石栏露台。她轻倚雕花石栏手执晶莹香槟杯，侧颜望向夜色下波光流动的海湾。",
     "outfitId": "new_eridu_velvet_gown",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "formal"
     ],
@@ -36,31 +36,80 @@
       "bokeh"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "high-altitude stone terrace balcony",
-      "panoramic neon night city skyline bokeh",
-      "starry night sky",
-      "standing beside railing",
-      "one hand resting on stone railing",
-      "other hand holding champagne flute by stem",
-      "alluring playful smile",
-      "looking at viewer",
-      "warm ballroom backlight and cool violet city glow",
-      "wind softly lifting pink short hair",
-      "cowboy shot",
-      "three-quarter view",
-      "shallow depth of field"
+      "leaning on balustrade",
+      "holding champagne flute",
+      "profile view",
+      "looking at city lights",
+      "off-camera gaze",
+      "carved marble railing",
+      "crystal wine glass",
+      "rising bubbles",
+      "glass candle votive",
+      "silver cocktail tray",
+      "folded linen napkin",
+      "fallen petals",
+      "neon harbor skyline",
+      "bay water reflections",
+      "high-rise balcony",
+      "wrought-iron lamps",
+      "climbing jasmine vines",
+      "glass ballroom doors",
+      "night cityscape",
+      "bokeh city lights",
+      "warm amber sconces",
+      "cool sapphire night",
+      "high contrast evening",
+      "luxury terrace",
+      "slightly low angle",
+      "side wide shot",
+      "candid framing",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "swords",
       "weapons",
       "crowd"
     ],
-    "promptProse": "Composed as an elegant three-quarter cowboy shot on a high-altitude terrace overlooking a shimmering neon city skyline at night, Remielle Dan rests one hand lightly on the stone balustrade and raises a sparkling champagne flute cleanly by its stem in her other hand, smiling playfully at the viewer as warm ballroom light rims her pink hair and white wings.",
-    "animaCaption": "In an elegant three-quarter cowboy shot on a starry terrace overlooking neon city lights, she stands beside the railing with one hand on the stone and the other cleanly holding a champagne flute by its stem, smiling playfully at the viewer.",
+    "promptProse": "She leans poised against a cool carved marble balustrade high above a glittering harbor city, gently swirling a crystal champagne flute in one hand while gazing in serene profile out over the luminous bay. A small silver cocktail tray holding a folded linen napkin and tiny glass candle votive rests securely along the wide stone parapet beside her wrist. Faint water condensation rings, drifting golden flower petals, and a forgotten silver dessert fork dot the weathered terrace edge. On the left, vast midnight water mirrors magenta and amber skyline reflections below sweeping suspension lights, while on the right wrought-iron terrace lamps and climbing jasmine vines lead into dimmed glass ballroom doors. Warm tungsten balcony sconces clash softly against cool sapphire night sky as fine champagne bubbles stream upward, shot from a slightly low side-angle candid wide view.",
+    "animaCaption": "She leans along a carved stone balcony railing above a glowing harbor city, holding a crystal champagne flute while turning her profile toward distant lights. A glowing candle holder and folded white napkin rest neatly on the broad stone ledge. Fallen petals, tiny dew beads, and a silver coaster scatter beside the rail corner. Leftward neon towers shimmer across dark bay waters, while brass lamps and glass doors frame the terrace rightward. Soft amber lantern glow balances cool navy shadows as delicate bubbles rise, framed from a low candid wide view.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.13,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall crystal champagne flute gleaming with golden rising effervescent bubbles",
+        "bbox": [
+          0.34,
+          0.28,
+          0.56,
+          0.4
+        ]
+      },
+      {
+        "caption": "flickering glass candle votive and silver coaster on broad carved stone ledge",
+        "bbox": [
+          0.56,
+          0.68,
+          0.82,
+          0.88
+        ]
+      },
+      {
+        "caption": "glowing neon skyline reflecting brightly across dark harbor waters far below",
+        "bbox": [
+          0.1,
+          0.04,
+          0.62,
+          0.32
+        ]
+      }
+    ]
   }
 }

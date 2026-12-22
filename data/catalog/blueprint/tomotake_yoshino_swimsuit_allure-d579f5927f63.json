@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "tomotake_yoshino_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3295,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "tomotake_yoshino_swimsuit_allure",
     "characterId": "tomotake_yoshino",
-    "title": "朝武芳乃 · 鸟居倒影下的神女涉足",
+    "title": "朝武芳乃 · 黎明海上鸟居石阶的静谧涉水",
     "category": "夏日海滩",
-    "action": "赤足踩在漫过脚踝的温润潮水中，双手合拢护在胸前，乌黑长发梳成优雅神职发髻，晨雾中带着一丝神圣与清纯的羞涩，回身迎上对方的目光",
-    "location": "涨潮时半浸入海水的朱红色海上鸟居之下",
+    "action": "轻蹲在半浸潮水的鸟居青石台阶上，低头伸出指尖轻触倒映晨霞的澄净水面",
+    "location": "涨潮时半浸入海水的朱红色海上鸟居石阶旁",
     "timeOfDay": "黎明",
-    "lighting": "破晓时分紫粉色朝霞漫射，水面如镜倒映鸟居与身影",
-    "camera": "庄重对称中景，朱红鸟居框架住宁静海面与神圣少女",
-    "mood": "神圣清丽、温婉含羞、和风雅致",
+    "lighting": "黎明初升的粉金色晨霞穿透薄雾，在镜面般的海水与朱漆木柱上泛出柔和灵光",
+    "camera": "略高角度四分之三侧视，空灵宽幅景深构图",
+    "mood": "静谧、圣洁、空灵、黎明",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "破晓潮平的海上鸟居圣域。朝武芳乃身着穗织神子紫藤印花和风裹身泳装，涉步于镜面般的浅波之中。朝霞如紫雾般笼罩海天，她双手端庄拢于胸前，微红着脸回头看向陪伴在侧的你，神职巫女的高洁端丽与少女初露心扉的娇羞融为一体。",
+    "description": "破晓晨雾萦绕的海上朱红鸟居之下，她轻蹲在半浸潮水的青石台阶上，指尖轻轻触碰倒映霞光的澄净水面，荡开的细微涟漪让整幅画面宛如静谧的神域。",
     "outfitId": "hoori_wisteria_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,29 +37,81 @@
       "tranquil"
     ],
     "promptTokens": [
-      "standing",
-      "wading",
-      "barefoot",
-      "hands together",
-      "blush",
-      "looking at viewer",
-      "torii",
-      "water reflection",
-      "outdoors",
+      "1girl",
+      "solo",
+      "crouching",
+      "looking down",
+      "touching water",
+      "water ripples",
+      "vermilion torii gate",
+      "torii in sea",
+      "stone steps",
+      "mossy stone",
+      "stone lantern",
+      "offering tray",
+      "barnacles",
+      "floating leaves",
+      "linen cloth",
+      "mirror reflection",
+      "calm shallows",
+      "morning mist",
       "dawn",
-      "soft light",
-      "cowboy shot",
-      "eye level"
+      "rose gold sky",
+      "indigo shadow",
+      "pine cliffs",
+      "sacred shrine atmosphere",
+      "serene",
+      "ethereal lighting",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Yoshino Tomotake wading barefoot within the mirror-calm shallows under a majestic vermilion torii gate standing in the sea at dawn. She wears an exquisite pale wisteria-purple wrap bikini adorned with floating floral motifs and tied with clean white silk sashes. With her glossy black hair held by a priestess ornament, she clasps her hands demurely over her chest with a saintly yet tenderly blushing expression.",
-    "animaCaption": "Wading barefoot in mirror-calm shallows beneath a sea torii at dawn, she clasps her hands shyly in a wisteria-print wrap bikini with white silk cords. Soft pink dawn light reflects across the water.",
+    "promptProse": "She crouches lightly on mossy stone steps emerging from mirror-calm shallows beneath a majestic vermilion torii gate, looking down as her fingertip ripples the glassy water. A weathered stone lantern rests beside the lower step alongside a small wooden offering tray drifting near the tide edge. Barnacles on damp stone cracks, a folded linen cloth on a dry ledge, and fallen floating leaves add quiet authenticity. Misty pine-covered shoreline rocks fade gently to the left, while soaring vermilion pillars mirror unbroken across pink dawn water on the right. Soft rose-gold sunrise glow pierces cool indigo mist as concentric rings expand outward, framed from a slightly elevated three-quarter view in a candid wide shot with depth of field.",
+    "animaCaption": "She crouches on mossy stone steps in calm shallows beneath a vermilion torii gate, looking down as her fingertip ripples the glassy water. A weathered stone lantern and floating wooden offering tray rest nearby. Barnacles on damp stone, a folded linen cloth, and drifting leaves add tranquil detail. Misty pine rocks fade to the left, while vermilion torii pillars mirror across dawn water on the right. Rose-gold sunrise pierces cool mist as delicate ripples expand, in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [
       "purple bikini",
       "wrap bikini",
       "bare shoulders",
       "thighs"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.17,
+      0.24,
+      0.87,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "massive vermilion torii gate rising from glassy dawn sea",
+        "bbox": [
+          0.02,
+          0.56,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "weathered mossy stone lantern beside the wet stairs",
+        "bbox": [
+          0.4,
+          0.04,
+          0.76,
+          0.22
+        ]
+      },
+      {
+        "caption": "small wooden offering tray floating on calm water",
+        "bbox": [
+          0.74,
+          0.58,
+          0.91,
+          0.78
+        ]
+      }
+    ]
   }
 }

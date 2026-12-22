@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "hoolheyak_arknights_bookstore_ladder",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2900,
   "createdAt": "2026-11-04T04:19:24.444282600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "hoolheyak_arknights_bookstore_ladder",
     "characterId": "hoolheyak_arknights",
     "outfitId": "bookshop_herringbone",
-    "title": "霍尔海雅 · 书架高处",
+    "title": "霍尔海雅 · 书架高处的微尘",
     "category": "泰拉日常",
-    "description": "她看中书架最上层的一本书，却先问了店员能否借用梯子。书取下来后，她翻开目录，很快找到了想看的章节。",
-    "location": "旧书店",
-    "action": "站在书架前查看高处的书",
+    "description": "午后旧书店高耸的木质书架间浮尘微闪，她稳坐在滑动木梯中层横档上，轻伸指尖拂开高处精装典籍的书脊，低头端详烫金书名。",
+    "location": "阳光斜射的高耸旧书店滑动木梯旁",
+    "action": "稳坐在滑动木梯横档上，单手扶稳铁轨，另一手轻抚抽出一本高处精装旧书",
     "timeOfDay": "午后",
-    "lighting": "书店窗光",
-    "camera": "中景，书架纵向延伸",
-    "mood": "探索",
+    "lighting": "窄长天光穿过高窗映亮书架木纹与飘浮尘埃",
+    "camera": "略低仰角竖构图，尽显顶天立地书架纵深",
+    "mood": "幽静、优雅而充满旧纸墨香的午后",
     "sceneTags": [
       "standing",
       "looking up",
@@ -26,27 +26,77 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "Standing on the brass rungs of a rolling wooden library ladder in an atmospheric antiquarian bookshop, Ho'olheyak gazes upward along towering mahogany shelves stacked to the ceiling with gold-leaf tomes. Warm ambient lamplight catches her grey hair and the intricate leather bindings, highlighting a serene book-browsing moment in the sunlit aisle.",
-    "animaCaption": "Balanced on the brass rungs of a rolling library ladder, she steadies herself along the rail and gazes upward at towering mahogany shelves of leather-bound tomes. Warm lamplight softens the quiet antiquarian bookshop aisle.",
+    "promptProse": "She perches carefully midway up a rolling oak library ladder, steadying one palm on the brass rail while reaching upward to tilt a clothbound tome off a high shelf and looking sideways at its gilt spine. Rows of embossed leather volumes, tucked linen ribbon markers, and slender glass paperweights crowd the recessed wooden alcoves. Soft paper dust, slipped index cards, and stacked spare bundles clutter the patterned runner rug far below her feet. Floor-to-ceiling bookshelves rise steeply along the left edge, arched clerestory windows illuminate the right wall, and dim shadowed aisles recede quietly in the rear. Warm slanting sunbeams spark floating dust motes against deep mahogany gloom in a low-angle vertical wide shot.",
+    "animaCaption": "She perches midway up a rolling oak ladder, gripping the brass rail while tilting a high clothbound volume and looking sideways at its spine. Embossed leather books, tucked ribbon markers, and glass paperweights fill the deep shelves. Loose index cards and stacked bundles rest along the aisle runner far below. Tall shelves soar on the left, high arched windows brighten the right, and shadowy stacks fade behind. Slanting sunbeams ignite floating dust motes in a low-angle vertical wide shot.",
     "promptTokens": [
-      "standing",
-      "on ladder",
-      "bookshop",
-      "ladder",
-      "bookshelves",
-      "looking up",
-      "books",
-      "warm lighting",
-      "lamplight",
-      "medium shot"
+      "perching on ladder",
+      "looking to the side",
+      "off-camera gaze",
+      "rolling oak ladder",
+      "brass rail",
+      "clothbound book",
+      "gilt spine",
+      "tall bookshelves",
+      "leather volumes",
+      "index cards",
+      "glass paperweight",
+      "runner rug",
+      "stacked books",
+      "clerestory windows",
+      "old bookstore",
+      "slanted sunbeams",
+      "floating dust",
+      "mahogany shadows",
+      "warm cool contrast",
+      "scholarly mood",
+      "vertical architecture",
+      "low-angle view",
+      "vertical framing",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.84,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall mahogany shelf of embossed books",
+        "bbox": [
+          0.06,
+          0.03,
+          0.82,
+          0.27
+        ]
+      },
+      {
+        "caption": "slanted sunlit clerestory window panes",
+        "bbox": [
+          0.08,
+          0.72,
+          0.44,
+          0.96
+        ]
+      },
+      {
+        "caption": "stacked bundled books on aisle floor",
+        "bbox": [
+          0.76,
+          0.68,
+          0.94,
+          0.92
+        ]
+      }
+    ]
   }
 }

@@ -1,46 +1,62 @@
 {
   "kind": "blueprint",
   "id": "la_folia_cruise_suite_bed_proactive_kiss",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2199,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-22T03:52:43.307622700+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "la_folia_cruise_suite_bed_proactive_kiss",
     "characterId": "la_folia_rihavein",
     "outfitId": "aldikia_royal_uniform",
-    "title": "拉·芙利亚 · 邮轮套房的白银军服从容浅酌",
+    "title": "邮轮套房的星海浅酌",
     "category": "私密温存",
-    "description": "豪华邮轮全景贵宾套房内，华灯初上，落地窗外是泛着粼粼波光的浩瀚海景。拉·芙利亚身着一袭尊贵的阿尔迪基亚亲卫白银军服，军装外套前襟轻展，金色肩章在暖光下生辉。银白长发如月光流淌在肩后，她侧坐在丝绒贵妃榻上，指尖执着剔透的水晶香槟杯，蔚蓝眼眸流转着王族特有的端庄与不加掩饰的深情。",
-    "recommendedSize": "832x1216",
-    "location": "luxurious cruise ship grand suite overlooking starry night ocean",
-    "action": "身着一袭尊贵的阿尔迪基亚亲卫白银军服，军装外套前襟轻展",
+    "description": "深夜远洋邮轮套房落地窗畔，海面星光微闪，她侧坐在矮桌旁的绒面长椅上望向窗外漆黑海平线，轻扶高脚酒杯边缘。",
+    "recommendedSize": "1536x960",
+    "location": "俯瞰星空夜海的豪华远洋邮轮海景大套房",
+    "action": "侧坐在窗畔软垫长椅上，视线转向窗外远海灯光，指尖轻触水晶酒杯底座",
     "timeOfDay": "night",
-    "lighting": "warm crystal chandelier glow mixing with deep indigo ocean moonlight",
-    "camera": "three quarter view, cowboy shot",
-    "mood": "温存与端庄",
-    "promptProse": "Seated gracefully on a plush velvet chaise inside a grand cruise-ship suite overlooking the moonlit ocean at night, Princess La Folia wears her white gold-epauleted royal military uniform with the jacket front and collar loosened over her pale collarbone and black thighhighs. Holding a tall crystal flute of champagne lightly in her gloved fingertips, she meets the viewer's gaze with regal poise and unmistakable warm affection as chandelier glow mingles with silver moonlight on the sea.",
+    "lighting": "室内壁灯与桌面台灯散发温暖金光，落地玻璃外深蓝夜海与微弱星光形成冷暖对冲",
+    "camera": "略低机位侧后四分之三广角取景，以杯盏与桌沿作前景虚化，拉出套房纵深",
+    "mood": "静奢、松弛、带着远航夜色的微醺宁静",
+    "promptProse": "She sits sideways on a plush cushioned window bench, turning her gaze outward toward the dark horizon while her fingers rest gently against the stem of a crystal wine glass. A polished marble low table occupies the center midground, holding an ice bucket, a half-full glass bottle, and a brass table lamp with a pleated shade. Beside the tray lie a folded linen napkin, a silver room-service coaster, and an unopened deck itinerary card curling slightly at one corner. Panoramic floor-to-ceiling windows stretch across the left and background over a starry ocean, while on the right a neatly made suite bed and warm walnut paneling frame the room. Golden sconce light contrasts with deep navy moonlight as tiny ripples shimmer across the dark water outside, captured in a low-angle three-quarter wide shot with soft depth of field.",
     "promptTokens": [
-      "sitting",
-      "couch",
-      "holding wine glass",
-      "champagne",
-      "looking at viewer",
-      "gentle smile",
-      "window",
-      "ocean",
-      "moonlight",
-      "chandelier",
-      "warm lighting",
-      "night",
-      "three quarter view",
-      "cowboy shot"
+      "sitting sideways",
+      "looking out window",
+      "off-camera gaze",
+      "cruise suite",
+      "window bench",
+      "crystal wine glass",
+      "marble low table",
+      "ice bucket",
+      "glass bottle",
+      "brass table lamp",
+      "folded linen napkin",
+      "metal coaster",
+      "itinerary card",
+      "floor-to-ceiling window",
+      "starry ocean",
+      "night horizon",
+      "walnut wall paneling",
+      "plush bedding",
+      "soft blanket",
+      "warm sconce light",
+      "cool navy moonlight",
+      "water reflection",
+      "rippling sea",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "luxury interior",
+      "cinematic mood",
+      "photo background"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "animaCaption": "Seated on the velvet cruise-suite chaise in her loosened white gold-epauleted royal uniform and black thighhighs, La Folia holds a crystal champagne flute and gazes forward with regal warmth. Golden chandelier light mingles with ocean moonlight beyond the tall window.",
+    "animaCaption": "She sits sideways on a cushioned window bench, looking out toward the dark ocean horizon while holding the stem of a crystal wine glass. A polished marble coffee table stands nearby with a silver ice bucket, a glass bottle, and a pleated brass lamp. A folded linen napkin, a metal coaster, and a slightly curled itinerary card clutter the tabletop edge. Floor-to-ceiling windows span the left and background above a starry sea, while walnut paneling and a suite bed anchor the right side. Warm amber interior light offsets deep navy night reflections as water ripples outside, shot from a low-angle wide perspective.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -57,6 +73,41 @@
       "black thighhighs",
       "gloves"
     ],
-    "nsfwProse": "She wears her immaculate white Aldikia royal parade uniform with gold epaulets, its front jacket and collar loosened to show her collarbone above her tailored miniskirt and black thighhighs."
+    "nsfwProse": "She wears her immaculate white Aldikia royal parade uniform with gold epaulets, its front jacket and collar loosened to show her collarbone above her tailored miniskirt and black thighhighs.",
+    "mossCharacterBox": [
+      0.22,
+      0.22,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "a marble coffee table with an ice bucket, bottle, and glowing pleated lamp",
+        "bbox": [
+          0.56,
+          0.52,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "floor-to-ceiling suite windows overlooking the starry night ocean",
+        "bbox": [
+          0.06,
+          0.04,
+          0.62,
+          0.66
+        ]
+      },
+      {
+        "caption": "a suite bed covered with a soft blanket along the right wall",
+        "bbox": [
+          0.46,
+          0.72,
+          0.78,
+          0.98
+        ]
+      }
+    ]
   }
 }

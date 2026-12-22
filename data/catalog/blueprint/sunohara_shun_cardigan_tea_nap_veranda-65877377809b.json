@@ -1,55 +1,96 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_cardigan_tea_nap_veranda",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2669,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "sunohara_shun_cardigan_tea_nap_veranda",
     "characterId": "sunohara_shun",
     "outfitId": "casual_teacher_cardigan",
-    "title": "春原瞬 · 庭院廊下的落肩毛衣小憩",
+    "title": "春原瞬 · 庭院廊下的茶香小憩",
     "category": "休闲时光",
-    "description": "午后微风吹拂的梅花园庭院木廊，竹影斑驳摇曳。瞬脱去繁重教服，身穿宽松轻软的浅米色落肩针织开衫，领口微垂露出优雅纤秀的颈项与锁骨。她侧卧在长木椅软垫上，怀中抱着温热的瓷茶壶，呼吸匀长平静，虎耳微微耸动，展现出卸下育幼重担后的极致惬意。",
-    "recommendedSize": "832x1216",
+    "description": "竹影婆娑的传统木质回廊沐浴在柔和午后光线里，庭院池水中锦鲤缓缓游动。她侧卧在厚实的亚麻软垫上，怀抱温热瓷茶壶，静静望着竹影与水面。",
+    "recommendedSize": "1536x960",
     "location": "peaceful shaded wooden veranda overlooking bamboo courtyard pond",
-    "action": "她侧卧在长木椅软垫上，怀中抱着温热的瓷茶壶，呼吸匀长平静，虎耳微微耸动",
+    "action": "侧卧在竹林庭院木廊软垫上，怀抱温热瓷茶壶静望竹影锦鲤",
     "timeOfDay": "afternoon",
-    "lighting": "soft dappled sunlight through bamboo leaves creating peaceful patterns",
-    "camera": "cowboy_shot",
-    "mood": "温存与宁静",
-    "promptProse": "Reclining on a shaded garden veranda with bamboo rustling in the breeze, Shun wears a cozy off-shoulder cardigan. Dappled afternoon sunbeams dance across her bare collarbone as she smiles with gentle, sleepy warmth.",
+    "lighting": "soft warm afternoon sun filtering through bamboo leaves over cool cedar shade",
+    "camera": "slightly elevated diagonal wide shot, candid framing, natural depth of field",
+    "mood": "serene, cozy, drowsy",
+    "promptProse": "She reclines sideways across thick woven cushions on a shaded cedar veranda, cradling a warm celadon teapot in her arms while gazing peacefully toward drifting koi in the garden pond. A low lacquered tray holding two small porcelain cups and a bamboo whisk rests close to her elbow beside a neatly folded linen blanket. Natural clutter includes scattered dry bamboo leaves on the floorboards, a brass wind chime cord hanging overhead, and a worn straw mat curling at one corner. Open wooden sliding doors reveal tatami matting on the left, while lush green bamboo stalks, moss-covered stones, and rippling pond water fill the right background. Filtered golden sun dapples cool timber shadows as gentle ripples expand across a slightly elevated diagonal candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "animal ears",
-      "tiger ears",
-      "halo",
-      "cardigan",
-      "off-shoulder sweater",
-      "bare shoulders",
-      "collarbone",
-      "reclining",
-      "veranda",
-      "bamboo",
-      "garden",
-      "afternoon",
-      "mature female",
-      "peaceful",
-      "looking at viewer",
-      "cowboy shot",
-      "sunlight",
+      "reclining sideways",
+      "cradling teapot",
+      "gazing at pond",
+      "off-camera gaze",
+      "cedar wooden veranda",
+      "woven floor cushions",
+      "celadon ceramic teapot",
+      "lacquered tea tray",
+      "porcelain teacups",
+      "folded linen blanket",
+      "dry bamboo leaves",
+      "straw mat",
+      "wind chime",
+      "sliding wooden doors",
+      "tatami interior",
+      "bamboo grove",
+      "moss-covered rocks",
+      "courtyard pond",
+      "swimming koi fish",
+      "water ripples",
       "dappled sunlight",
-      "warm lighting"
+      "warm cool contrast",
+      "swaying shadows",
+      "slightly elevated angle",
+      "diagonal wide shot",
+      "candid framing",
+      "natural depth of field",
+      "peaceful atmosphere"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shun lounging on a wooden veranda in an off-shoulder cardigan, smiling in dappled sunlight.",
+    "animaCaption": "She reclines sideways on woven cushions along a cedar veranda, hugging a warm celadon teapot while gazing out at koi swimming in the pond. A low lacquered tray holds two porcelain cups near a folded linen blanket. Dry bamboo leaves dot the wooden planks beside a curling straw mat and hanging wind chime. Shaded sliding doors border the left interior, and tall bamboo stalks with mossy rocks frame the rippling pond on the right. Warm filtered sunlight contrasts with cool veranda shade as bamboo shadows sway across a slightly elevated wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.22,
+      0.19,
+      0.87,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "lacquered tea tray with porcelain cups beside cushions",
+        "bbox": [
+          0.64,
+          0.59,
+          0.92,
+          0.84
+        ]
+      },
+      {
+        "caption": "open wooden sliding doors leading to dim tatami room",
+        "bbox": [
+          0.06,
+          0.01,
+          0.68,
+          0.19
+        ]
+      },
+      {
+        "caption": "courtyard pond with swimming koi and mossy rocks",
+        "bbox": [
+          0.14,
+          0.64,
+          0.62,
+          0.99
+        ]
+      }
+    ]
   }
 }

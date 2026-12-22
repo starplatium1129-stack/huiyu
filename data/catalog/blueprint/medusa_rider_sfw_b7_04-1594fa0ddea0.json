@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "medusa_rider_sfw_b7_04",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 280,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "medusa_rider_sfw_b7_04",
-    "title": "美杜莎 Rider · 暮色图书馆的紫色花嫁",
+    "title": "美杜莎 Rider · 暮色图书馆的旧书与花束",
     "category": "圣洁花嫁",
     "characterId": "medusa_rider",
     "outfitId": "sfw_bridal",
-    "description": "美杜莎穿着深紫婚纱坐在高窗旁，极长紫发顺着椅背落下，捧花里夹着一本合上的旧书；她轻轻抚过书脊，摘下眼镜直视镜头，安静表情里有罕见的信任。",
-    "location": "quiet old library in Fuyuki",
-    "action": "坐在高窗旁，左手轻抚膝上捧花中的旧书，右手拿着摘下的眼镜，安静直视画面外",
+    "description": "冬木安静的旧图书馆被黄昏染成温润的琥珀色，高耸的木书架间静得只能听见尘埃落定。她端坐在高窗旁的木椅上，左手轻抚膝上与花束并置的旧书，右手轻捏眼镜望向窗外暮色。",
+    "location": "quiet old library in Fuyuki at dusk",
+    "action": "坐在暮色高窗旁的木椅上，左手轻抚膝上旧书与捧花，右手捏着眼镜侧目望向窗外。",
     "timeOfDay": "黄昏",
-    "lighting": "violet twilight crossing tall shelves",
-    "camera": "cowboy shot, eye-level",
-    "mood": "沉默骑手的信任花嫁",
+    "lighting": "warm honeyed late-sunset light slanting diagonally across tall antique shelves against deep dusty indigo interior shadows",
+    "camera": "slightly elevated angled wide shot peering past a foreground wooden reading table, painterly depth of field",
+    "mood": "hushed, timeless, melancholic elegance",
     "sceneTags": [
       "wedding_dress",
       "bridal_veil",
@@ -29,21 +29,39 @@
       "trusting_gaze",
       "twilight"
     ],
-    "promptProse": "Medusa rests her left hand on the book among the flowers on her lap, glasses in her right, meeting the viewer's gaze in violet window twilight.",
+    "promptProse": "She sits composed on a carved oak chair beside a tall arched library window, resting her left hand on an antique book beside a pale bouquet while holding rimless glasses and gazing out at dusk. On the worn green-felt reading table sit a brass banker lamp switched off, a wooden catalog drawer pulled open, and a cooled porcelain teacup. Timeless clutter lingers softly, including a frayed satin bookmark hanging from pages, loose penciled slip notes, and fine golden dust inside carved grooves. To the left towering windows glow with amber and rose sunset clouds, to the right mahogany bookshelves bulge with weathered cloth spines, and narrow reading aisles disappear into shadowed background. Warm slanted evening light carves amber dust shafts across cool indigo shelves in a slightly elevated candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "bouquet",
-      "old book",
-      "glasses removed",
-      "library window",
-      "sitting",
-      "looking at viewer",
-      "twilight",
-      "cowboy shot"
+      "sitting in wooden chair",
+      "holding glasses",
+      "hand on antique book",
+      "looking out window",
+      "off-camera gaze",
+      "pale flower bouquet",
+      "leather-bound book",
+      "oak reading chair",
+      "green-felt table",
+      "brass banker lamp",
+      "card-catalog drawer",
+      "porcelain teacup",
+      "frayed bookmark",
+      "slip notes",
+      "dust motes",
+      "tall arched window",
+      "mahogany bookshelves",
+      "weathered book spines",
+      "reading aisles",
+      "sunset clouds",
+      "warm amber rays",
+      "cool indigo shadows",
+      "quiet old library",
+      "slightly elevated angle",
+      "angled wide shot",
+      "candid framing",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -53,6 +71,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "Her left hand rests on the book among her flowers; her right holds the removed glasses."
+    "animaCaption": "She sits poised on a dark oak chair beside a tall library window, resting one hand on an antique book beside a pale flower bouquet while holding her glasses and gazing out at dusk. A worn reading table holds a brass lamp, an open wooden catalog drawer, and a porcelain teacup. A frayed bookmark, loose slip notes, and fine shelf dust add quiet age. Tall arched windows frame rose sunset clouds on the left, mahogany bookshelves tower on the right, and dim reading aisles fade behind. Amber sunset rays slice through cool indigo shadows in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.15,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched library window glowing with amber sunset clouds",
+        "bbox": [
+          0.04,
+          0.02,
+          0.68,
+          0.26
+        ]
+      },
+      {
+        "caption": "green-felt reading table with brass lamp and open catalog drawer",
+        "bbox": [
+          0.56,
+          0.56,
+          0.92,
+          0.92
+        ]
+      },
+      {
+        "caption": "towering mahogany bookshelves packed with old cloth-bound volumes",
+        "bbox": [
+          0.04,
+          0.72,
+          0.74,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_morning_jog",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 324,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "hatsune_miku_morning_jog",
-    "title": "初音未来 · 晨跑",
+    "title": "初音未来 · 清晨滨海步道慢跑歇息",
     "category": "现代日常",
     "characterId": "hatsune_miku",
-    "description": "清晨薄雾初散的滨海步道上，身穿清爽运动短装的初音未来迈着轻快的步伐晨跑，马尾在晨风中欢快摆动。她放慢脚步回过头向你露出活力四射的笑容——「早上好 Master！早晨的海风真的太清爽啦！呼吸新鲜空气之后，今天的声音状态绝对是满分哦！」",
+    "description": "清晨的滨海步道海雾尚未完全散去，朝阳洒下清亮金光。她双手扶着木质护栏微微俯身喘息，侧望海面微光与远处朝霞。",
     "location": "清晨滨海步道",
-    "action": "沿滨海步道慢跑，放缓一步并回头微笑，双臂保持自然跑姿",
+    "action": "扶着滨海步道木质护栏微微俯身喘息，侧望清晨海雾与朝阳",
     "timeOfDay": "清晨",
-    "lighting": "柔和晨光",
-    "camera": "medium shot",
-    "mood": "活力清爽",
+    "lighting": "cool misty dawn blue meeting warm peach sunrise rays across weathered timber railing",
+    "camera": "low-angle three-quarter candid wide shot along boardwalk, expansive coastal depth",
+    "mood": "fresh, invigorating, serene",
     "sceneTags": [
       "seaside_promenade",
       "jogging",
@@ -29,32 +29,81 @@
       "morning_light",
       "full_body"
     ],
-    "promptProse": "She slows her jog on the seaside promenade and glances back toward the viewer, keeping her arms in their running rhythm; soft morning light reaches her face as the sea haze clears.",
+    "promptProse": "Leaning forward with both palms braced on a dew-damp wooden boardwalk railing to catch her breath, she turns her head sideways to gaze out across the misty sunrise ocean. A sleek matte water bottle with a flip spout, a small wireless earbud case, and a coiled white wristband rest on the wide cedar rail beside her forearm. Glistening morning dew beads, stray pine needles, and tiny grains of drifted sea sand speckle the plank seams near her feet. The curving timber boardwalk stretches toward distant grassy dunes on the left, calm glittering ocean swells fill the right horizon, and golden morning haze softens rising clouds in the background. Peach-gold sunrise rays slice through cool slate-blue sea mist as thin wisps of morning breath fade in the air, framed in a low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "jogging",
-      "running pose",
-      "looking back",
-      "looking at viewer",
-      "bright smile",
-      "seaside promenade",
-      "ocean railing",
-      "morning mist",
-      "windblown twintails",
-      "soft morning light",
-      "sunlight",
+      "leaning on railing",
+      "catching breath",
+      "looking to the side",
+      "off-camera gaze",
+      "wooden boardwalk railing",
+      "dew-damp timber",
+      "sports water bottle",
+      "earbud case",
+      "morning dew beads",
+      "pine needles",
+      "sea sand",
+      "weathered cedar planks",
+      "grassy coastal dunes",
+      "calm ocean swells",
+      "sea mist",
+      "sunrise haze",
+      "peach morning light",
+      "cool dawn blue",
+      "soft rim lighting",
+      "fresh air",
+      "coastal boardwalk",
+      "morning jog break",
+      "low-angle view",
       "three-quarter view",
-      "medium shot"
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "river"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "outfitId": "sporty_athleisure",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Slowing her stride along the misty seaside promenade, she keeps her arms in easy running rhythm and glances back with a bright smile as her twintails sway. Soft morning sunlight filters through the clearing coastal haze."
+    "animaCaption": "She leans slightly forward with both hands resting on a damp wooden boardwalk railing, gazing sideways out toward the misty dawn ocean. A matte sports water bottle, an earbud case, and a white wristband rest neatly along the broad cedar rail. Morning dew drops, tiny pine needles, and windblown sea sand speckle the wooden planks near her feet. The boardwalk curves past grassy dunes on the left, gentle ocean swells stretch along the right, and soft sunrise haze glows behind. Warm peach morning light contrasts with cool blue sea mist in a low-angle three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.15,
+      0.28,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "matte sports water bottle and earbud case on damp cedar railing",
+        "bbox": [
+          0.54,
+          0.66,
+          0.78,
+          0.9
+        ]
+      },
+      {
+        "caption": "curving boardwalk and grassy dunes fading into mist on the left",
+        "bbox": [
+          0.16,
+          0.02,
+          0.68,
+          0.26
+        ]
+      },
+      {
+        "caption": "glittering sunrise ocean horizon and low peach morning clouds",
+        "bbox": [
+          0.14,
+          0.64,
+          0.44,
+          0.97
+        ]
+      }
+    ]
   }
 }

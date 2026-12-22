@@ -1,42 +1,55 @@
 {
   "kind": "blueprint",
   "id": "faln_touden_daily_bread_soup",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2024,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "faln_touden_daily_bread_soup",
     "title": "法琳 · 汤还要再凉一会儿",
-    "description": "旅店厨房的小锅刚离火。法琳舀起一勺蔬菜汤轻轻吹气，另一只手把碗端稳，等温度合适才请你尝。",
+    "description": "傍晚旅店共用厨房暖烟袅袅，她坐在粗木长凳上双手稳端陶碗，微低头轻吹勺中冒着热气的蔬菜浓汤。",
     "promptTokens": [
-      "safe",
-      "1girl",
-      "solo",
-      "standing",
-      "rustic kitchen",
+      "sitting on bench",
+      "looking down",
+      "off-camera gaze",
+      "stoneware bowl",
+      "wooden spoon",
+      "rising steam",
       "vegetable soup",
-      "bowl",
-      "spoon",
-      "blowing",
-      "steam",
-      "gentle smile",
-      "hearth light",
+      "wooden table",
+      "rustic bread",
+      "cutting board",
+      "ceramic pitcher",
+      "butter crock",
+      "bread crumbs",
+      "checkered napkin",
+      "brick hearth",
+      "cast-iron ladles",
+      "copper pots",
+      "frosted window",
+      "evening kitchen",
+      "inn interior",
+      "amber firelight",
+      "cool twilight",
+      "warm cool contrast",
+      "cozy atmosphere",
+      "slightly elevated view",
       "three-quarter view",
-      "side angle",
-      "medium shot"
+      "wide shot",
+      "depth of field"
     ],
-    "promptProse": "Viewed from a warm three-quarter side angle inside a rustic inn kitchen, Falin wears an oatmeal linen dress and terracotta apron as she supports a bowl of vegetable soup and blows softly across a spoonful. Warm hearth light reaches her gentle smile and the bread resting beside the pot on the counter.",
-    "animaCaption": "Captured from a cozy side three-quarter angle in a hearth-lit kitchen, Falin steadies a steaming bowl of vegetable soup in one hand while gently blowing across a raised spoonful in her linen dress and terracotta apron.",
-    "camera": "side three-quarter view, medium shot",
-    "recommendedSize": "1216x832",
-    "lighting": "warm kitchen hearth",
-    "location": "旅店的共用厨房",
+    "promptProse": "She sits squarely on a smooth wooden bench at a communal kitchen table, cradling a stoneware bowl while looking down to gently blow across a steaming wooden spoon. On the scrubbed tabletop sit a sliced rustic bread loaf on a cedar board, a stoneware pitcher, and a half-empty butter crock. Stray bread crumbs, knotted twine, and a damp checkered napkin clutter the space beside the warm bowl. A brick hearth glows along the left wall hung with cast-iron ladles, frosted dusk windows line the right, and stacked copper pots gleam across the rear shelves. Amber hearthlight clashes softly with pale evening blue as delicate steam curls upward in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits on a wooden bench at the kitchen table, holding a stoneware bowl and looking down to blow on a steaming spoon. Sliced rustic bread on a board, a ceramic pitcher, and a butter crock sit nearby. Bread crumbs, loose twine, and a checkered napkin scatter across the worn wood grain. A glowing brick hearth anchors the left wall, dusk windows brighten the right, and copper pots line the rear shelves. Warm firelight meets cool twilight blue as soft steam rises in a slightly elevated wide shot.",
+    "camera": "微俯斜三分之二视角，广角温暖构图",
+    "recommendedSize": "1536x960",
+    "lighting": "炉火橙红与窗边暮蓝天光柔和交融，照亮升腾蒸汽",
+    "location": "木质旅店共用厨房与暖炉餐桌",
     "characterId": "faln_touden",
     "outfitId": "inn_apron",
-    "action": "端稳汤碗，吹凉勺中的蔬菜汤",
+    "action": "坐在木长凳上端稳粗陶汤碗，低头轻吹木勺里热气腾腾的蔬菜汤",
     "timeOfDay": "用餐前的傍晚",
-    "mood": "温和体贴",
+    "mood": "安心、朴素而富有生活烟火气的黄昏",
     "category": "日常相处",
     "sceneTags": [
       "standing",
@@ -56,6 +69,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.85,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "sliced bread loaf on wooden board",
+        "bbox": [
+          0.58,
+          0.12,
+          0.82,
+          0.33
+        ]
+      },
+      {
+        "caption": "glowing brick hearth with iron ladles",
+        "bbox": [
+          0.12,
+          0.03,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "shelves of gleaming copper pots",
+        "bbox": [
+          0.14,
+          0.69,
+          0.58,
+          0.96
+        ]
+      }
     ]
   }
 }

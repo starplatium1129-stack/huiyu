@@ -1,41 +1,57 @@
 {
   "kind": "blueprint",
   "id": "eunectes_arknights_mech_garage",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 586,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "仰头调试机甲臂的管线",
-    "camera": "medium shot, low angle",
+    "action": "坐在滚动铁凳上微仰起头，手握钢制扳手拧紧垂落机甲臂上的液压管线接头",
+    "camera": "略低斜角广角构图，突出机械臂体量与人物姿态",
     "category": "泰拉日常",
     "characterId": "eunectes_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "巨大开阔的罗德岛工程机库内，身穿工装热裤的斐迪亚工程师森蚺正仰着头，熟练地用扳手调试着巨型机甲‘丑东西’粗壮机械臂的液压管线。她抹了一把脸上的机油开心地笑了起来——「博士快看！动力核心的输出功率又提升了百分之十五！这就是钢铁与机械的终极浪漫！」",
+    "description": "宽阔的机工坊里吊索垂落，她斜坐在带滚轮的矮铁凳上仰头扶稳液压管线，用扳手细细拧紧机甲机械臂的金属接口。",
     "id": "eunectes_arknights_mech_garage",
-    "lighting": "bright workshop lights",
-    "location": "罗德岛机工坊",
-    "mood": "狂热专注",
+    "lighting": "工坊高窗天光与吊灯暖黄光斑交错，在油润钢面上拉出高光",
+    "location": "罗德岛机工坊机械臂检修区",
+    "mood": "沉稳、专注而充满金属温度的日常检修",
     "negativeTokens": [],
     "outfitId": "standard",
-    "promptProse": "Looking up at the giant mech arm, she turns a wrench on a hydraulic fitting beneath the workshop lights, a smear of oil on her cheek.",
+    "promptProse": "She perches on a low wheeled steel stool beneath a suspended mechanical arm, tightening a brass hydraulic coupling with a heavy wrench while looking up toward the joint. Nearby sit an open red toolbox, coiled rubber hoses, and a smudged blueprint clipboard resting on a rolling metal cart. Dark grease smudges, scattered hex bolts, and a tin mug cling to the scarred concrete floor near her feet. Steel gantry girders climb the left wall beside hanging chains, bright rolling bay doors open on the right, and massive shadowed chassis frames fill the rear hall. Overhead amber work lamps cut against cool skylight beams as faint oil vapor rises in a low-angle candid wide shot.",
     "promptTokens": [
-      "standing",
+      "perching on stool",
       "looking up",
-      "turning wrench",
-      "holding wrench",
-      "giant mech arm",
-      "hydraulic pipes",
-      "engineering hangar",
-      "oil smudge on cheek",
-      "excited grin",
-      "bright workshop lighting",
-      "medium shot",
-      "low angle"
+      "off-camera gaze",
+      "mechanical arm",
+      "hydraulic coupling",
+      "steel wrench",
+      "wheeled stool",
+      "red toolbox",
+      "rubber hoses",
+      "blueprint clipboard",
+      "metal cart",
+      "hex bolts",
+      "tin mug",
+      "concrete floor",
+      "grease smudges",
+      "steel gantry",
+      "hanging chains",
+      "open bay doors",
+      "mech workshop",
+      "industrial hall",
+      "amber work lamps",
+      "cool skylight",
+      "metallic highlights",
+      "faint vapor",
+      "low-angle view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "workshop",
       "mecha",
@@ -45,6 +61,41 @@
     ],
     "timeOfDay": "白天",
     "title": "森蚺 · 机甲工坊",
-    "animaCaption": "Looking up beneath the towering mech arm in the hangar, she cranks a heavy wrench on a hydraulic fitting with an eager grin. Bright workshop lamps glint off steel pipes and a smear of oil on her cheek."
+    "animaCaption": "She perches on a wheeled steel stool beneath a suspended mechanical arm, adjusting a brass coupling with a wrench while looking up. An open red toolbox, coiled rubber hoses, and a blueprint clipboard crowd the rolling cart nearby. Grease marks, stray hex bolts, and a tin mug scatter around the scarred concrete floor. Steel girders and chains rise on the left, open bay doors brighten the right, and shadowed mech frames fill the rear. Warm work lamps contrast with cool skylight in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "open red metal toolbox on cart",
+        "bbox": [
+          0.58,
+          0.08,
+          0.86,
+          0.31
+        ]
+      },
+      {
+        "caption": "hanging hydraulic mechanical arm",
+        "bbox": [
+          0.08,
+          0.42,
+          0.44,
+          0.84
+        ]
+      },
+      {
+        "caption": "bright open hangar bay door",
+        "bbox": [
+          0.16,
+          0.74,
+          0.68,
+          0.97
+        ]
+      }
+    ]
   }
 }

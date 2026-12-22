@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_bunker_corridor_pod_inspection",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1109,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "yorha_2b_bunker_corridor_pod_inspection",
-    "title": "2B · 残破大教堂的纯白誓约花嫁",
+    "title": "2B · 残破大教堂的纯白誓约花束",
     "category": "纯白誓约",
     "characterId": "yorha_2b",
     "outfitId": "sfw_lunar_tear_bridal_white",
     "coverageTags": [
       "iconic"
     ],
-    "description": "常年长满常春藤的人类旧世界大教堂废墟内，彩色玻璃残窗倾泻下如梦似幻的金色丁达尔光束。2B褪去了冰冷的黑色战斗装甲，解下了眼罩，露出一双清澈深邃如蓝宝石般的动人双眸与唇下泪痣。她身披一袭圣洁无暇的纯白蕾丝露肩花嫁婚纱，半透明的头纱随神殿微风轻柔飘拂，双手捧着一束盛开的纯白月之泪花束。这位冷艳的人造人士兵眼角第一次泛起属于少女爱情的幸福泪花，嘴角扬起极度罕见的温柔浅笑——「只要与你在一起……即使是数据构筑的心脏……也在为你真正跳动。」",
-    "location": "大教堂遗迹圣坛前彩色光束台阶上",
-    "action": "身穿纯白露肩婚纱头戴半透头纱，解下眼罩蓝眸流光，双手捧月之泪捧花温柔浅笑",
+    "description": "残破大教堂的彩色玻璃光束洒落在圣坛石阶，她端坐在石阶上低头轻抚怀中洁白的月之泪花束。",
+    "location": "大教堂遗迹圣坛彩色光束石阶",
+    "action": "坐在残破大教堂圣坛石阶上低头轻抚怀中洁白月之泪花束",
     "timeOfDay": "下午",
-    "lighting": "破碎彩色花窗倾泻入圣殿的灿烂丁达尔光束与白色花瓣飘飞的唯美神圣光辉",
-    "camera": "cowboy shot, ruined altar and bouquet visible",
-    "mood": "圣洁唯美",
+    "lighting": "金色天光穿透残缺彩窗斜射圣坛，与深邃废墟阴影形成强烈圣洁对比",
+    "camera": "略高角度三分之二侧面抓拍宽幅构图，景深衬托废墟纵深",
+    "mood": "静谧庄严、哀美纯净、宿命微光",
     "sceneTags": [
       "church",
       "ruins",
@@ -34,27 +34,39 @@
       "blue_eyes",
       "gentle_smile"
     ],
-    "promptProse": "2B holds the white Lunar Tears in both hands near the ruined altar, her uncovered blue eyes turned toward the viewer with a quiet smile. Golden light through the broken stained glass catches the edge of her veil.",
+    "promptProse": "She sits gracefully on the worn stone steps before a ruined cathedral altar, looking down gently as one hand brushes the delicate petals of a white Lunar Tear bouquet resting in her lap. Scattered across the cracked marble near her feet lie a weathered brass candleholder and two fallen white blossoms catching stray sunbeams. Crumbled mortar dust, creeping ivy tendrils threading through flagstones, and windblown ash flakes lend poignant age to the sanctuary. Broken gothic nave pillars rise along the shadowed aisle to the left, while shattered stained-glass lancets stream golden afternoon beams from the right. Radiant shafts pierce cool dusty darkness as drifting pollen and floating embers stir gently in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "standing",
+      "1girl",
+      "solo",
+      "sitting",
+      "stone steps",
+      "looking down",
+      "white bouquet",
+      "lunar tear flowers",
       "ruined cathedral",
-      "stained glass",
-      "ivy",
-      "white flowers",
-      "bouquet",
-      "holding bouquet",
-      "blue eyes",
-      "gentle smile",
-      "looking at viewer",
-      "petals",
-      "afternoon",
-      "sunlight",
-      "sunbeam",
-      "backlit",
-      "cowboy shot"
+      "gothic altar",
+      "cracked marble",
+      "brass candleholder",
+      "fallen petals",
+      "creeping ivy",
+      "mortar dust",
+      "broken pillars",
+      "shattered stained glass",
+      "golden light beams",
+      "afternoon sun",
+      "drifting pollen",
+      "deep shadows",
+      "sanctuary ruins",
+      "quiet atmosphere",
+      "high contrast lighting",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "identityTokensOverride": [
       "2b (nier:automata)",
       "1girl",
@@ -66,6 +78,41 @@
       "nier:automata"
     ],
     "identityProseOverride": "YoRHa No.2 Type B from NieR:Automata, an adult android with a silver-white bob, uncovered sapphire-blue eyes and a beauty mark below the left corner of her lips.",
-    "animaCaption": "Unmasked before the ruined cathedral altar, she holds a white Lunar Tears bouquet in both hands with a rare, tender smile. Golden afternoon sunbeams stream through broken stained glass across her sheer bridal veil."
+    "animaCaption": "She sits on worn stone steps before a ruined cathedral altar, looking down while brushing the petals of a white Lunar Tear bouquet in her lap. A weathered brass candleholder and fallen white blossoms lie on the cracked marble near her feet. Crumbled mortar dust, creeping ivy, and windblown flakes show quiet decay. Broken gothic pillars rise in shadow to the left, while shattered stained glass streams golden light from the right. Radiant sunbeams slice through dusty air with drifting pollen in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.35,
+      0.88,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "broken gothic nave pillars rising into dim shadow",
+        "bbox": [
+          0.04,
+          0.03,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "shattered stained-glass window pouring golden light beams",
+        "bbox": [
+          0.04,
+          0.72,
+          0.64,
+          0.96
+        ]
+      },
+      {
+        "caption": "weathered brass candleholder and fallen petals on marble steps",
+        "bbox": [
+          0.68,
+          0.62,
+          0.9,
+          0.86
+        ]
+      }
+    ]
   }
 }

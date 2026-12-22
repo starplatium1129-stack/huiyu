@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "pozyomka_arknights_window_snow",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2934,
   "createdAt": "2026-11-04T04:26:05.975831300+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "pozyomka_arknights_window_snow",
     "characterId": "pozyomka_arknights",
     "outfitId": "snowy_plains_in_words",
     "title": "鸿雪 · 雪停以后的灯",
     "category": "亲密时刻",
-    "description": "雪停后，她回头发现你还在，便轻轻招手请你靠近。远处窗灯亮起时，她没有移开视线。",
-    "location": "客舍窗边",
-    "action": "靠窗回眸，指尖轻触窗框",
+    "description": "夜晚雪停后的木质客舍窗边，室内台灯泛着橘黄暖光，窗外积雪在蓝夜中静默闪烁，她斜坐在宽窗台上，指尖轻触冰凉窗框望向夜雪。",
+    "location": "安静的山间客舍木窗边，窗外覆盖新雪的松枝与蓝黑夜空",
+    "action": "斜坐在客舍宽大木窗台上，一手轻触结着薄霜的木窗框，侧首望向窗外雪停后的微光",
     "timeOfDay": "夜晚",
-    "lighting": "室内暖灯与窗外雪光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "室内暖黄台灯光晕与窗外冷蓝雪夜光形成温柔冷暖对比",
+    "camera": "略微侧后的宽幅室内构图，以深色窗框框出静谧雪景",
+    "mood": "宁静、柔和、安心的冬夜温存",
     "sceneTags": [
       "leaning against window",
       "looking over shoulder",
@@ -28,31 +28,80 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "Standing beside a frosted multi-pane salon window watching silent winter snowflakes fall into the glowing twilight street, Pozyomka looks back over her shoulder, extending a welcoming hand toward the viewer. The room's roaring stone fireplace casts dancing golden and amber reflections across her knit shawl and the frosted glass, creating an inviting sanctuary from the winter chill.",
-    "animaCaption": "With her fingertips resting on the frosted window frame after the snowfall, she glances back over her shoulder and beckons warmly. Soft amber indoor lamplight meets the pale glow of snowy windows outside.",
+    "promptProse": "She sits sideways on the broad cedar window seat of the quiet mountain lodge, looking out through the glass while her fingertips brush gently against the frost-rimmed timber frame. A shaded brass table lamp, a steaming porcelain mug, and an open pocket journal rest on the low wooden side stool beside her. Subtle lived-in details include a folded wool throw draped near her feet, a small dish holding dried pine cones, and faint condensation fogging the bottom corners of the windowpanes. Dark timber paneling and a neatly stacked firewood box occupy the left wall, while the right and background reveal snow-laden pine branches glowing softly beneath a clear deep-blue winter sky. Warm amber lamplight pools over wood grain against crisp indigo snowlight, captured in a candid three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She sits sideways on the cedar window seat, looking out at the quiet snow while touching the frosted wooden frame. A shaded brass lamp, steaming mug, and pocket journal sit on a low side stool. A folded throw near her feet, dried pine cones, and light glass fog add warmth. Timber paneling and firewood line the left while snow-heavy pine branches rest against the blue night sky on the right. Warm lamp glow meets cold snowlight in a candid three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "leaning",
-      "window",
-      "touching window",
-      "looking back",
-      "beckoning",
-      "gentle smile",
-      "snow",
-      "indoors",
-      "night",
-      "warm lighting",
-      "lamplight",
-      "upper body",
-      "over-the-shoulder"
+      "sitting sideways",
+      "touching window frame",
+      "looking out window",
+      "off-camera gaze",
+      "cedar window seat",
+      "frosted glass panes",
+      "snowy pine branches",
+      "winter night sky",
+      "brass table lamp",
+      "steaming porcelain mug",
+      "pocket journal",
+      "low wooden stool",
+      "folded throw",
+      "near her feet",
+      "dried pine cones",
+      "window condensation",
+      "timber wall paneling",
+      "firewood box",
+      "warm amber lamplight",
+      "indigo snowlight",
+      "cold warm contrast",
+      "quiet mountain lodge",
+      "cozy winter interior",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "peaceful atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass lamp and steaming mug on wooden side stool",
+        "bbox": [
+          0.58,
+          0.04,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "frosted glass window framing snow-covered pines",
+        "bbox": [
+          0.1,
+          0.56,
+          0.66,
+          0.96
+        ]
+      },
+      {
+        "caption": "stacked firewood box beside dark timber paneling",
+        "bbox": [
+          0.68,
+          0.58,
+          0.92,
+          0.88
+        ]
+      }
+    ]
   }
 }

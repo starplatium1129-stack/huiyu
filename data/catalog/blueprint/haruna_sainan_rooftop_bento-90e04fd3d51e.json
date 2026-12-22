@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "haruna_sainan_rooftop_bento",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1762,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:42:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "haruna_sainan_rooftop_bento",
     "title": "西连寺春菜 · 彩南高校天台的心意便当",
     "characterId": "sairenji_haruna",
     "outfitId": "sainan_uniform",
     "category": "日常萌趣",
-    "action": "坐在长凳上，双手从底部托住已打开的便当盒，举在膝头上方，略朝画外的梨斗递出，抬眼含羞邀请分享",
-    "camera": "medium shot, seated eye-level, intimate charming framing",
-    "lighting": "天台明朗的夏日日光与铁丝网投下的几何微影",
+    "action": "坐在绿色长凳上，双手托着打开的精致便当盒低头轻笑",
+    "camera": "slightly elevated three-quarter candid wide shot across rooftop bench, shallow depth of field，宽画幅",
+    "lighting": "bright crisp midday sunlight with soft sky-blue fill and clean bench shadows",
     "location": "彩南高校教学楼天台防护铁丝网旁的绿色长凳",
-    "mood": "纯情心动",
+    "mood": "sweet, bright, everyday",
     "timeOfDay": "午间",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "rooftop",
       "bench",
@@ -31,35 +31,78 @@
     "coverageTags": [
       "iconic"
     ],
-    "description": "微风拂过彩南高校天台的防护铁丝网。春菜坐在绿色长凳上，双手从底部托稳已打开的自制便当，举在膝头上方，稍稍朝画外走近的梨斗递出。盒内的厚蛋烧清晰可见，她抬眼望着对方，脸颊泛红，轻声邀请——「结城君如果不介意的话……要尝尝看我做的厚蛋烧吗？」",
+    "description": "午间的学校天台微风清爽，蓝天白云高远。她坐在铁丝网旁的绿色长凳上，双手托着打开的精致便当盒低头轻笑。",
     "promptTokens": [
+      "sitting on bench",
+      "holding bento box",
+      "looking down",
+      "off-camera gaze",
+      "wooden bento box",
+      "rice balls",
+      "rolled omelet",
+      "green tea bottle",
+      "wooden chopsticks",
+      "folded linen cloth",
+      "green slatted bench",
+      "soy sauce dropper",
+      "wire safety fence",
+      "concrete parapet",
       "school rooftop",
-      "chainlink fence",
-      "green bench",
-      "sitting",
-      "holding bento",
-      "both hands",
-      "open bento box",
-      "rolled omelette",
-      "chopsticks",
-      "offering bento",
-      "looking up",
-      "looking at viewer",
-      "shy smile",
-      "soft blush",
-      "breeze",
+      "town rooftops",
+      "fluffy white clouds",
       "blue sky",
-      "warm midday sunlight",
-      "medium shot",
-      "depth of field"
+      "midday sunlight",
+      "mesh shadows",
+      "breeze motion",
+      "everyday warmth",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
-    "promptProse": "Framed in a warm seated eye-level medium shot on the school rooftop beside the chain-link fence, Haruna sits on the green bench supporting an open homemade bento box with both hands above her lap, extending it gently toward the viewer with rolled omelette visible inside. She looks up with a shy smile and soft blush as bright summer daylight and a light breeze cross the rooftop under a clear blue sky.",
+    "promptProse": "Sitting happily on a painted green slatted rooftop bench, she cradles an open two-tier wooden bento box on her lap and looks softly downward with a gentle smile. Neatly packed rice balls, rolled golden omelet slices, a green tea bottle, and wooden chopsticks wrapped in paper rest beside her on the bench. A folded plaid linen cloth, a tiny plastic soy-sauce dropper, and stray sesame crumbs sit casually near the bento lid. Tall galvanized wire safety fencing frames the bright left skyline, weathered concrete parapet walls border the right edge, and sprawling sunlit town rooftops rest beneath fluffy clouds in the background. Clear midday sun casts sharp diagonal mesh shadows across warm concrete as a soft breeze tugs at the linen cloth corner, framed in a slightly elevated three-quarter candid wide shot.",
     "negativeTokens": [
       "nsfw",
       "nude"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "In a seated eye-level medium shot on the school rooftop bench, she supports an open bento box with both hands toward the viewer, looking up with a shy blush in bright midday sunlight."
+    "animaCaption": "She sits gently on a green slatted rooftop bench, cradling an open wooden bento box in both hands while looking down with a soft smile. Beside her lie rice balls, golden omelet slices, a chilled green tea bottle, and paper-sleeved chopsticks on the bench. A folded plaid linen cloth, a small sauce dropper, and stray sesame grains rest beside the open lid. Wire rooftop fencing spans the left sky, concrete walls edge the right, and sunlit town rooftops stretch far below fluffy clouds. Crisp noon daylight throws angled mesh shadows across warm concrete as wind stirs the cloth in a slightly elevated wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.32,
+      0.9,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "open wooden bento lid, green tea bottle, and folded linen cloth on bench",
+        "bbox": [
+          0.58,
+          0.68,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "galvanized wire rooftop safety fence against bright blue sky",
+        "bbox": [
+          0.04,
+          0.02,
+          0.74,
+          0.28
+        ]
+      },
+      {
+        "caption": "sunlit town rooftops and white clouds stretching in distance",
+        "bbox": [
+          0.14,
+          0.7,
+          0.44,
+          0.97
+        ]
+      }
+    ]
   }
 }

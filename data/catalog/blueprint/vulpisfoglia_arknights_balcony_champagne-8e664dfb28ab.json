@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "vulpisfoglia_arknights_balcony_champagne",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2865,
   "createdAt": "2026-11-04T04:09:13.633613700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "vulpisfoglia_arknights_balcony_champagne",
     "characterId": "vulpisfoglia_arknights",
     "outfitId": "champagne_dress",
     "title": "忍冬 · 露台上的一杯",
     "category": "亲密时刻",
-    "description": "她举杯碰过你的杯沿，却没有立刻离开，而是侧身靠近，笑着问今晚能否先把日程忘掉。",
-    "location": "夜间露台",
-    "action": "倚栏举杯，侧身向镜头微笑",
+    "description": "雨夜叙拉古高层酒店露台，她侧身坐在湿润的铁艺椅上轻晃水晶高脚杯，俯瞰霓虹倒映的长街。",
+    "location": "俯瞰雨后霓虹倒映街景的高层酒店夜间铁艺露台",
+    "action": "侧身坐在高层酒店露台铁艺椅上，轻晃手中起泡酒水晶杯俯瞰雨夜长街",
     "timeOfDay": "夜晚",
-    "lighting": "灯串与远处城市夜景",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "室内暖黄壁灯侧光与城市雨夜霓虹冷紫蓝反光形成电影感冷暖对撞",
+    "camera": "略高机位四分之三广角抓拍，前景高脚杯折射雨光并展开深邃街景",
+    "mood": "成熟从容、暧昧微醺",
     "sceneTags": [
       "leaning on railing",
       "holding wine glass",
@@ -28,32 +28,78 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "Standing against the dark wrought-iron railing of a high hotel balcony overlooking the rain-slicked neon avenues of Siracusa, Vulpisfoglia raises a crystal flute of sparkling wine with a charismatic, confident smirk. Dazzling city lights and glowing reflections illuminate the wet pavement below, while evening winds gently flutter her golden fox ears and elegant champagne dress.",
-    "animaCaption": "Leaning by the wrought-iron balcony rail after clinking glasses, she holds a champagne flute and tilts closer with an easy, confident smirk. Warm string lights and night city lamps shimmer behind her.",
+    "promptProse": "She sits sideways in a dark wrought-iron chair beside the wet balcony railing of a high hotel suite, gently swirling a crystal flute of sparkling wine while gazing down over rain-slicked neon avenues below. A small marble-topped bistro table stands beside her holding a chilled green champagne bottle resting inside a beaded silver ice bucket. Raindrops cling tightly to the wrought-iron scrollwork, a folded linen napkin lies damp beside a silver coaster, and slick puddles shimmer across the dark terrace tiles near her feet. Warmly lit French suite doors draped in sheer inner curtains frame the left wall, while glittering wet boulevards and glowing amber streetlamps stretch into misty Siracusan darkness on the right. Soft interior gold contrasts sharply with cool midnight rain reflections as delicate bubbles rise inside the flute in a slightly elevated three-quarter candid wide shot with cinematic bokeh.",
+    "animaCaption": "She sits sideways in a dark wrought-iron balcony chair overlooking a rainy city, gently swirling a crystal flute of sparkling wine while gazing down at glowing streets. A small marble bistro table beside her carries a chilled bottle in a silver ice bucket. Rain droplets bead on curved iron railings, a damp linen napkin sits by a coaster, and dark wet tiles shine near her feet. Warm French suite doors anchor the left side, while rain-slicked avenues and neon reflections spread across the right night skyline. Amber interior light contrasts with cool nocturnal blues in an elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "leaning",
+      "hotel balcony",
       "wrought-iron railing",
-      "holding glass",
-      "champagne flute",
-      "smirk",
-      "looking at viewer",
-      "balcony",
-      "string lights",
-      "city lights",
-      "outdoors",
-      "night",
-      "warm lighting",
-      "ambient light",
-      "medium close-up",
-      "three-quarter view"
+      "wrought-iron chair",
+      "sitting sideways",
+      "looking down",
+      "fox ears",
+      "crystal wine flute",
+      "sparkling wine",
+      "champagne bottle",
+      "silver ice bucket",
+      "marble bistro table",
+      "raindrops on iron",
+      "damp linen napkin",
+      "wet terrace tiles",
+      "french suite doors",
+      "rain-slicked avenues",
+      "neon street reflections",
+      "night rain",
+      "warm wall sconce",
+      "cool midnight blue",
+      "cinematic bokeh",
+      "mature calm mood",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "marble bistro table holding chilled bottle inside silver ice bucket",
+        "bbox": [
+          0.54,
+          0.12,
+          0.86,
+          0.33
+        ]
+      },
+      {
+        "caption": "dark wrought-iron balcony railing glistening with night raindrops",
+        "bbox": [
+          0.42,
+          0.62,
+          0.9,
+          0.98
+        ]
+      },
+      {
+        "caption": "warmly lit French suite door framed by soft inner sheer curtains",
+        "bbox": [
+          0.06,
+          0.02,
+          0.64,
+          0.24
+        ]
+      }
+    ]
   }
 }

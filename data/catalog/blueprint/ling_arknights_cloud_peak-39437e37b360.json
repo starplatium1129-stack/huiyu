@@ -1,42 +1,56 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_cloud_peak",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 653,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "立于山巅仰望银河伸臂虚握流星",
-    "camera": "wide shot",
+    "action": "斜坐于绝顶青石边缘，单手轻撑石面，另一手缓缓抬向夜空虚揽流光，目光悠远地投向璀璨银河",
+    "camera": "低角度广角斜拍，前景青石与松枝呼应远方无垠云海与星空",
     "category": "泰拉自然",
     "characterId": "ling_arknights",
-    "description": "绝顶之上，云海在脚下翻涌成浪，银河横贯天际。令立于山巅青石之上，极长的蓝发在夜风中如瀑飘散，龙角映着星辉，墨青旗袍的下摆轻轻翻飞。她抬手虚握一颗流星的余光，声音飘渺如吟——「朝菌不知晦朔，蟪蛄不知春秋。而我看过太多春秋，仍觉得人间有趣。」",
+    "description": "深夜绝顶云海翻涌如潮，她斜倚在青石台边仰望横亘天际的银河，指尖轻抬仿佛揽住一缕星辉，身畔酒壶与枯枝在夜风中静默。",
     "id": "ling_arknights_cloud_peak",
-    "lighting": "starry sky glow, pale blue moonlight, drifting cloud mist rim light",
-    "location": "绝顶云海青石",
-    "mood": "苍茫空灵",
+    "lighting": "清冽星辉与冷白月色勾勒山石棱角，云海泛着幽蓝微光，远空点缀流星银痕",
+    "location": "云海翻涌的高山绝顶青石台",
+    "mood": "疏阔、孤高、带着微醺诗意",
     "negativeTokens": [
       "city skyline"
     ],
     "outfitId": "standard",
-    "promptProse": "Standing on the summit stone above the cloud sea, she extends one hand toward the passing meteor, her hair streaming beneath the Milky Way.",
+    "promptProse": "She sits casually on the mossy rim of the high mountain stone terrace, lifting one open hand toward the sweeping night sky while gazing away at the arched ribbon of stars. A weathered ceramic wine gourd and a pair of small jade cups rest on the flat rock beside her curled fingers. Fallen pine needles, a smooth river pebble, and a weathered bamboo fan lie scattered along a shallow crevice near the edge. To the left, a gnarled ancient pine reaches out across the abyss; to the right, jagged limestone peaks pierce a glowing sea of clouds fading into the indigo horizon. Crisp starlight meets silver cloud-mist as brisk wind pulls delicate mist trails upward in a low-angle candid wide shot with expansive depth of field.",
     "promptTokens": [
-      "standing",
-      "outstretched arm",
-      "reaching up",
-      "looking up",
+      "sitting on stone",
+      "raised open hand",
+      "looking away",
       "mountain peak",
+      "mossy stone terrace",
+      "ceramic wine gourd",
+      "jade cups",
+      "fallen pine needles",
+      "bamboo fan",
+      "river pebble",
+      "gnarled ancient pine",
+      "limestone peaks",
       "sea of clouds",
+      "starry night sky",
       "milky way",
       "shooting star",
-      "wind",
-      "flowing hair",
-      "moonlight",
-      "starlight",
-      "rim light",
-      "wide shot"
+      "silver mist",
+      "indigo horizon",
+      "crisp starlight",
+      "moonlit edges",
+      "deep shadows",
+      "rising clouds",
+      "mountain wind",
+      "rocky crevice",
+      "low-angle view",
+      "candid wide shot",
+      "expansive depth of field",
+      "poetic atmosphere"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "starry_sky",
       "cloud",
@@ -48,6 +62,41 @@
     ],
     "timeOfDay": "深夜",
     "title": "令 · 云海山巅观星",
-    "animaCaption": "Poised atop the summit stone above a rolling sea of clouds, Ling stretches one slender arm toward a streaking meteor as the mountain wind whips her long hair and teal qipao. Pale moonlight and Milky Way starlight silver her dragon horns."
+    "animaCaption": "She sits on the mossy edge of the stone terrace, lifting one hand toward the stars while looking away across the sky. A ceramic wine gourd and small jade cups rest on the flat rock beside her. Fallen pine needles, a river pebble, and a bamboo fan scatter near the crevice. A gnarled pine extends on the left, while jagged peaks rise above a cloud sea on the right. Crisp starlight catches drifting mist in a low-angle candid wide shot with sweeping depth of field.",
+    "mossCharacterBox": [
+      0.18,
+      0.35,
+      0.88,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered ceramic wine gourd and jade cups",
+        "bbox": [
+          0.64,
+          0.16,
+          0.84,
+          0.34
+        ]
+      },
+      {
+        "caption": "gnarled ancient pine branch extending over cliffs",
+        "bbox": [
+          0.1,
+          0.02,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "weathered bamboo fan resting on flat stone",
+        "bbox": [
+          0.74,
+          0.68,
+          0.9,
+          0.88
+        ]
+      }
+    ]
   }
 }

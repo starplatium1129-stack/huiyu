@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_arima_kana_boudoir_mirror_dressroom",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19022,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "pc_arima_kana_boudoir_mirror_dressroom",
     "characterId": "arima_kana",
     "outfitId": "nsfw_boudoir",
     "title": "有马加奈 · 化妆镜灯下的绯绒独白",
-    "description": "收工后的私人试衣间里，一圈暖白灯泡将全身镜映得明亮。加奈换上深绯丝绒与黑蕾丝交叉绑带内衣，抬手整理着略显拘谨的吊袜带扣，瞥见镜里推门进来的人时顿时双颊飞红，嘴硬地偏开头却没有把门推上。",
+    "description": "深夜收工后的私人化妆间安静温暖，她坐在丝绒圆凳上轻整理桌边发饰与剧本，听到轻响后略带害羞地微微偏头避开视线。",
     "location": "暖白灯泡环绕的私人化妆镜与丝绒试衣间",
-    "action": "站在全身镜前轻触腰间吊袜带扣，猝不及防被撞见后脸红偏头",
+    "action": "坐在丝绒圆凳上微微侧身，指尖轻拨桌边金属发夹，羞涩偏头望向温暖镜灯映出的角落",
     "timeOfDay": "深夜收工后",
-    "lighting": "化妆镜环灯的柔和正面光与背后暖暗天鹅绒帘反差",
-    "camera": "中近景平视，突出深绯丝绒质感与傲娇窘迫神情",
-    "mood": "羞窘、强撑镇定、暗暗期待被夸奖",
+    "lighting": "环绕化妆镜的暖白圆灯泡发出柔润辉光，与深绯丝绒帘幕的沉静暗部形成质感对比",
+    "camera": "略偏斜的广角拍摄，利用镜面反射增加空间纵深与私密感",
+    "mood": "收工松弛、微微羞涩、柔暖细腻",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R15",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "dressing_room",
       "vanity_mirror",
@@ -33,22 +33,37 @@
       "indoors"
     ],
     "promptTokens": [
-      "standing",
-      "dressing room",
-      "vanity mirror",
-      "velvet curtain",
-      "heavy blush",
-      "embarrassed",
+      "sitting on stool",
+      "looking to the side",
       "looking away",
-      "indoors",
-      "night",
-      "lamplight",
-      "warm lighting",
-      "three-quarter view",
-      "medium shot"
+      "vanity mirror",
+      "warm round bulbs",
+      "velvet vanity stool",
+      "open script",
+      "brass hairpin tray",
+      "perfume bottles",
+      "wooden hairbrush",
+      "dried petals",
+      "crimson velvet drapes",
+      "dark wood counter",
+      "room divider",
+      "lounge sofa",
+      "incandescent glow",
+      "burgundy shadows",
+      "warm and deep contrast",
+      "polished glass",
+      "mirror reflection",
+      "late night quiet",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "intimate warmth",
+      "cinematic glow",
+      "dressing room"
     ],
-    "promptProse": "In a quiet private dressing room illuminated by warm vanity mirror bulbs, Kana Arima pauses mid-motion with her fingers resting on the clasp of her wine-red velvet suspender belt. Caught off guard, her cheeks flush bright crimson as she glances sideways with flustered pride rather than stepping behind the velvet curtain.",
-    "animaCaption": "In burgundy velvet and black-lace lingerie with sheer thighhighs before the vanity mirror, she freezes at her garter clasp and glances aside with a deep blush. Warm mirror bulbs glow against the dark velvet curtains.",
+    "promptProse": "She sits gracefully on a plush velvet vanity stool before the illuminated dressing mirror, turning her head slightly away to the side while resting one hand lightly near an open script and a brass hairpin tray. A row of glowing warm vanity bulbs, frosted glass perfume bottles, and a neatly rolled paper schedule occupy the dark wood counter. Scattered floral petals, a discarded wooden brush, and faint lipstick tube reflections dot the polished tabletop. Heavy crimson velvet drapes frame the left alcove, soft pleated room dividers edge the right corner, and a dimly lit resting sofa fades gently into the cozy background. Warm incandescent bulb glow meets deep burgundy shadows across reflective glass as night quiet settles over the room, captured in a slightly elevated three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She sits on a velvet vanity stool in front of a glowing dressing mirror, turning her gaze softly to the side near an open script and hairpin tray. Warm round mirror bulbs, glass perfume bottles, and a rolled schedule sit neatly along the dark tabletop. A wooden hairbrush, scattered dried petals, and metallic tube reflections dot the polished surface. Crimson velvet drapes line the left corner, soft room dividers sit right, and a shadowed lounge sofa rests behind. Golden bulb light contrasts with deep burgundy shadows in the quiet late-night room, framed in an elevated wide shot.",
     "negativeTokens": [],
     "nsfwTokens": [
       "burgundy lingerie",
@@ -62,6 +77,41 @@
     "nsfwProse": "Crossed black floral lace straps trace across her chest above the structured wine-red velvet lingerie and matching garter straps.",
     "coverageTags": [
       "boudoir"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "illuminated vanity mirror lined with warm round bulbs",
+        "bbox": [
+          0.08,
+          0.06,
+          0.72,
+          0.34
+        ]
+      },
+      {
+        "caption": "glass perfume bottles and brass hairpin tray",
+        "bbox": [
+          0.56,
+          0.62,
+          0.76,
+          0.84
+        ]
+      },
+      {
+        "caption": "heavy crimson velvet drape framing the corner",
+        "bbox": [
+          0.06,
+          0.78,
+          0.88,
+          0.96
+        ]
+      }
     ]
   }
 }

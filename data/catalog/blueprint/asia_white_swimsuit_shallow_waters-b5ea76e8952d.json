@@ -1,45 +1,95 @@
 {
   "kind": "blueprint",
   "id": "asia_white_swimsuit_shallow_waters",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2769,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "asia_white_swimsuit_shallow_waters",
     "characterId": "asia_argento",
     "outfitId": "modest_pure_white_swimsuit",
-    "title": "爱西亚 · 浅海清波中荷叶边泳衣的羞涩戏水",
+    "title": "爱西亚 · 浅海清波的羞涩戏水",
     "category": "High School DxD",
-    "description": "热带清澈见底的浅滩上，爱西亚穿着保守而纯洁的纯白荷叶边连体泳衣，双手小心翼翼捧起海水，微风吹拂金色发丝。",
-    "recommendedSize": "832x1216",
+    "description": "晴朗白昼的热带浅滩中，她蹲坐在及踝清澈海水里，双手捧起晶莹水花低头微笑，阳光将水底白沙映出柔和波纹。",
+    "recommendedSize": "1536x960",
     "location": "清澈如琉璃的热带海滨浅滩",
-    "action": "站在及踝海水中微屈双膝，双手舀起透明海水，羞涩地转头注视，双颊泛起粉嫩红晕",
+    "action": "蹲坐在及踝海水中，双手舀起透明海水低头微笑",
     "timeOfDay": "晴朗白昼",
-    "lighting": "明净的白日日光，海水波光折射出剔透如宝石的微芒",
-    "camera": "全身侧视，构图纯粹干净，突显无邪少女感",
-    "mood": "纯情清澈，羞涩惹怜",
-    "promptProse": "Asia Argento wades shyly through the crystal-clear ankle-deep turquoise shallows of a tranquil tropical beach. She is dressed in a modest pure-white one-piece swimsuit adorned with delicate ruffled trims along the neckline and hips. Cupping clear seawater between her trembling hands, she glances up toward the viewer with rosy cheeks and innocent, bashful emerald eyes beneath warm summer sunlight.",
+    "lighting": "bright midday tropical sun, refracted caustic patterns across crystal water and white sand",
+    "camera": "slightly elevated three-quarter view over water surface, candid wide shot, depth of field",
+    "mood": "bright, innocent, refreshing summer joy",
+    "promptProse": "She crouches low in ankle-deep translucent turquoise water, cupping clear seawater in both hands while smiling down at the sparkling ripples pooling between her fingers. Smooth white coral sand, scattered spiral seashells, and luminous caustic light rings cover the shallow seabed directly beneath her knees. Further along the damp tideline sit a woven reed basket, a plastic water bottle, and a pair of rounded coral stones left half-submerged. Gentle sunlit swells roll in from the left while leaning tropical palms and bright limestone cliffs curve along the right background shore. Brilliant overhead sunlight sparkles across cool blue depths as falling droplets scatter into rings, framed from a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "white one-piece swimsuit",
-      "ruffled trim",
-      "knee-deep in water",
-      "cupping sea water",
-      "turquoise ocean",
-      "shallow beach",
-      "splashing water",
-      "bright sunshine",
-      "shy blush",
-      "looking at viewer",
-      "sunlight",
-      "water reflection",
-      "warm lighting"
+      "photo background",
+      "tropical beach shallows",
+      "sunny summer day",
+      "crouching in water",
+      "cupping seawater",
+      "looking down",
+      "gentle smile",
+      "ankle-deep water",
+      "crystal turquoise sea",
+      "white coral sand",
+      "spiral seashells",
+      "water caustics",
+      "rippling droplets",
+      "woven reed basket",
+      "water bottle",
+      "smooth coral stones",
+      "damp tideline",
+      "tropical palm trees",
+      "limestone cliffs",
+      "summer clouds",
+      "bright sunlight",
+      "specular water glint",
+      "cool blue depths",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "refreshing summer mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Asia wades hesitantly through sparkling turquoise shallows, shyly cupping crystal water with flushed cheeks under the tropical sun.",
+    "animaCaption": "She crouches in ankle-deep crystal seawater, scooping translucent water with both hands while smiling downward at the shimmering ripples. Bright white coral sand, spiral seashells, and dancing caustic light lines pattern the seabed beneath her. A woven reed basket, a clear water bottle, and smooth coral stones rest along the damp shoreline nearby. Sunlit turquoise swells glide in from the left while leaning palm trees and pale cliffs stretch toward the right background. Bright summer sunlight contrasts cool aqua reflections as glistening droplets fall back into rings, captured from a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven reed basket and clear water bottle on wet white sand",
+        "bbox": [
+          0.62,
+          0.04,
+          0.9,
+          0.28
+        ]
+      },
+      {
+        "caption": "leaning tropical palm trees framing bright limestone cliffs",
+        "bbox": [
+          0.06,
+          0.72,
+          0.48,
+          0.98
+        ]
+      },
+      {
+        "caption": "spiral seashells scattered beneath rippling water caustics",
+        "bbox": [
+          0.7,
+          0.7,
+          0.94,
+          0.94
+        ]
+      }
+    ]
   }
 }

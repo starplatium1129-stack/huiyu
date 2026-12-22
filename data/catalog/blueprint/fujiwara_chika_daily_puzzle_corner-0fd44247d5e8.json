@@ -1,44 +1,55 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_daily_puzzle_corner",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2008,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-08T12:12:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "fujiwara_chika_daily_puzzle_corner",
     "title": "藤原千花 · 最后一块在这里",
-    "description": "书店的桌游角摆着一幅没拼完的拼图。千花把找到的角片贴到空位边上，抬眼看你，显然等着一句夸奖。",
+    "description": "下午的书店桌游角阳光柔和安静。她坐在木桌旁低头微笑，小心翼翼地将找到的最后一块拼图角片对准空位。",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "bookstore",
-      "game corner",
-      "wooden table",
-      "sitting",
+      "sitting on stool",
+      "looking down",
+      "off-camera gaze",
+      "placing puzzle piece",
       "jigsaw puzzle",
-      "holding puzzle piece",
-      "smug proud smile",
-      "looking at viewer",
-      "bookshelves background",
-      "afternoon",
-      "warm reading lamps",
-      "cozy golden lighting",
-      "medium shot",
+      "cork mat",
+      "open box lid",
+      "sorting tray",
+      "spare puzzle pieces",
+      "wooden hobby table",
+      "ceramic mug",
+      "tea bag tag",
+      "brass bookmark",
+      "tall wooden shelves",
+      "boxed board games",
+      "potted ficus plant",
+      "cozy bookstore",
+      "reading lamps",
+      "dust motes",
+      "warm track light",
+      "afternoon daylight",
+      "soft shadows",
+      "quiet atmosphere",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
-    "promptProse": "Framed horizontally in a warm three-quarter medium shot at a bookstore board-game corner, Chika sits by a nearly finished jigsaw puzzle holding the final corner piece just above its slot, looking up at the viewer with a proud, expectant smile. Soft golden reading lamps warm the wooden tabletop and nearby bookshelves.",
-    "animaCaption": "In a warm three-quarter medium shot at a bookstore puzzle table, she sits holding the last puzzle piece above its corner slot and looking up at the viewer with a proud smug smile under warm reading lamps.",
-    "camera": "warm three-quarter medium shot across bookstore game table framing puzzle piece and smug smile",
-    "recommendedSize": "1216x832",
-    "lighting": "warm reading lamps",
+    "promptProse": "Sitting snugly on a low round wooden stool at a bookstore hobby table, she lowers a single missing jigsaw corner piece toward an open gap while gazing down with focused delight. A nearly finished colorful landscape puzzle on a cork mat, its open cardboard box lid, and a shallow plastic sorting tray anchor the foreground. Stray unplaced puzzle pieces, a ceramic mug with a tea bag tag, and a brass bookmark rest casually along the pale wood table edge. Floor-to-ceiling wooden shelves stacked with boxed games rise along the left aisle, a potted ficus plant sits near the right window, and cozy reading lamps glow softly in the background. Warm track-light pools blend into gentle afternoon daylight as a single dust speck shimmers in the sunbeam, framed in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She sits on a round wooden stool in a cozy bookstore corner, carefully aligning the final jigsaw corner piece while looking down eagerly. A nearly completed puzzle on a cork mat, an open box lid, and a shallow sorting tray cover the foreground tabletop. Spare cardboard pieces, a ceramic teacup, and a brass bookmark rest near the wooden edge. Tall shelves of boxed games line the left wall, a potted green plant sits on the right, and warm lamps glow softly behind. Soft amber track lighting blends with cool window light in a slightly elevated three-quarter candid wide shot.",
+    "camera": "slightly elevated three-quarter candid wide shot across puzzle table, shallow depth of field，宽画幅",
+    "recommendedSize": "1536x960",
+    "lighting": "soft warm pendant track light mixing with pale afternoon window daylight",
     "location": "书店的桌游角",
     "characterId": "fujiwara_chika",
     "outfitId": "boardgame_sailor",
-    "action": "把找到的拼图角片移到对应空位",
+    "action": "坐在书店桌游角低头把找到的最后一块拼图角片对准空位",
     "timeOfDay": "下午",
-    "mood": "等着被夸奖",
+    "mood": "cozy, delighted, quiet",
     "category": "日常相处",
     "sceneTags": [
       "sitting",
@@ -56,6 +67,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.15,
+      0.3,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "nearly finished jigsaw puzzle on cork mat with open box lid",
+        "bbox": [
+          0.6,
+          0.16,
+          0.88,
+          0.5
+        ]
+      },
+      {
+        "caption": "tall wooden bookstore shelves filled with colorful boxed games",
+        "bbox": [
+          0.04,
+          0.02,
+          0.72,
+          0.25
+        ]
+      },
+      {
+        "caption": "potted green ficus plant beside window on the right",
+        "bbox": [
+          0.22,
+          0.74,
+          0.84,
+          0.96
+        ]
+      }
     ]
   }
 }

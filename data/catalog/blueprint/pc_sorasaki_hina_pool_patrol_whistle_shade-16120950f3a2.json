@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_pool_patrol_whistle_shade",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19074,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "pc_sorasaki_hina_pool_patrol_whistle_shade",
     "characterId": "sorasaki_hina",
     "outfitId": "summer_pool_patrol",
     "title": "空崎日奈 · 泳池遮阳棚下的巡查小歇",
-    "description": "烈日炎炎的格黑娜夏日泳池正热闹非凡，日奈套着轻盈透气的白纱防晒开衫立在遮阳棚边缘，一手轻扶搭在帽檐旁的太阳镜、一手提着一瓶冰矿泉水仔细巡视泳道秩序。见泳池里暂时风平浪静，她才微微松开眉头，朝走来的你轻声道一句辛苦了。",
+    "description": "盛夏晴朗午后阳光炽烈，她坐在白色遮阳棚阴凉处的折叠椅上轻晃手中的冰水杯，侧头望向波光粼粼的泳池水面。",
     "location": "盛夏晴朗泳池旁的白色遮阳棚阴凉处",
-    "action": "立于遮阳棚边手持冰水巡视泳池，转头露出浅淡温柔笑意",
+    "action": "安静坐在遮阳棚阴凉处的折叠椅上，一手轻握冰水杯，另一手轻搭椅侧金属哨，侧头望向波光泳池",
     "timeOfDay": "晴朗午后",
-    "lighting": "棚下清爽阴影与背后湛蓝泳池耀眼日光形成鲜明层次",
-    "camera": "slightly low three-quarter angle beneath white poolside canopy, sparkling lanes behind, medium shot",
-    "mood": "尽责、清爽、劳逸结合的难得温和",
+    "lighting": "棚外耀眼日光与池面湛蓝反光洒入棚下阴凉，清凉通透层次分明",
+    "camera": "自阴凉棚内向外斜侧广角拍摄，凸显明暗对比与盛夏空气感",
+    "mood": "清凉惬意、温柔松弛、盛夏安宁",
     "category": "盛夏水色",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "poolside",
       "sun_shade",
@@ -37,28 +37,77 @@
       "bokeh"
     ],
     "promptTokens": [
-      "outdoor swimming pool",
+      "sitting on folding chair",
+      "looking to the side",
+      "looking away",
+      "iced water glass",
       "white shade canopy",
-      "standing",
-      "holding chilled water bottle",
-      "sheer cardigan fluttering in breeze",
-      "gentle relieved smile",
-      "sparkling pool background",
-      "summer afternoon",
-      "medium shot",
-      "outdoors",
+      "metal whistle",
+      "lanyard",
+      "clipboard chart",
+      "water carafe",
+      "aluminum side table",
+      "condensation droplets",
+      "turquoise pool",
+      "sparkling water ripples",
+      "white awning poles",
+      "palm fronds",
+      "azure summer sky",
+      "dazzling glare",
+      "cool pale shade",
+      "warm and cool contrast",
+      "summer breeze",
+      "light tiles",
+      "low-angle wide shot",
       "three-quarter view",
-      "slightly low angle",
       "depth of field",
-      "bokeh"
+      "candid framing",
+      "photo background",
+      "refreshing calm",
+      "bright afternoon"
     ],
-    "promptProse": "Shot from a slightly low three-quarter angle beneath the cool edge of a white poolside shade canopy, Hina holds a chilled water bottle while summer wind lifts her sheer knit cardigan, her guarded brow softening into a calm greeting smile against sparkling swimming lanes.",
-    "animaCaption": "Shot from a slightly low three-quarter angle under the poolside canopy edge, she holds a chilled water bottle as summer wind ripples her sheer white cardigan.",
+    "promptProse": "She relaxes calmly seated on a canvas folding chair beneath the cool white canopy beside the sunny pool, turning her gaze sideways away from the viewer toward sparkling blue ripples while holding a chilled glass of iced water. A sleek metal whistle on a dark lanyard, a clipboard chart, and a condensation-beaded carafe rest on the low aluminum side table beside her. Damp water droplets, stray breeze-blown petals, and faint cool tile shadows gather near the white canopy base. Dazzling turquoise pool water shimmers brightly across the left edge, crisp white metal awning poles frame the right side, and lush green palm fronds sway against the deep azure summer sky behind. Intense sunlit water glare contrasts sharply with soft pale shade under the tent as warm wind ruffles the canopy valance, shot in a low-angle three-quarter wide view with shallow depth of field.",
+    "animaCaption": "She sits calmly on a canvas folding chair under a white poolside canopy, looking sideways at sparkling blue water while holding a chilled glass of iced water. A metal whistle on a lanyard, a clipboard, and a frosted water carafe rest on the small side table. Cool condensation drops, tiny petals, and dappled shadows mark the light tiles near the chair. Bright turquoise pool lanes glitter on the left, white canopy poles sit right, and green palms rise against a clear summer sky. Blazing afternoon glare meets refreshing pale shade as warm breeze lifts the awning edge, captured in a low-angle wide shot.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "beach"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "chilled glass of iced water resting near her hand",
+        "bbox": [
+          0.46,
+          0.42,
+          0.58,
+          0.52
+        ]
+      },
+      {
+        "caption": "aluminum side table with water carafe and whistle",
+        "bbox": [
+          0.58,
+          0.64,
+          0.84,
+          0.86
+        ]
+      },
+      {
+        "caption": "white metal canopy pole sunlit beside the blue pool",
+        "bbox": [
+          0.06,
+          0.08,
+          0.86,
+          0.24
+        ]
+      }
     ]
   }
 }

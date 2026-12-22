@@ -1,49 +1,65 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_r18_apartment",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 542,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "坐在沙发扶手边，解开领口",
+    "action": "倚坐在深色皮质沙发扶手边，手执玻璃杯，安静望向窗外霓虹夜色",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate medium shot",
+    "camera": "斜后方三分之二广角，前景茶几杯盏轻虚，都市景深辽阔",
     "category": "成人",
     "characterId": "chen_arknights",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "深夜温馨的单身公寓客厅里，卸下重担的陈坐在沙发扶手旁，制服衬衫的领扣被随意解开两颗，露出白皙性感的锁骨。她微红着脸端起啤酒罐小酌一口——「呼……终于能把近卫局的规矩全抛在脑后了。博士……今晚可以留下来陪我喝完这罐酒吗？」",
+    "description": "高楼公寓的落地窗外流淌着霓虹都市的璀璨灯河，她放松地倚坐在深色皮质沙发扶手旁，单手轻持玻璃威士忌杯，视线穿过昏暗客厅安静望向窗外遥远的高架桥与雨夜灯火。",
     "id": "chen_arknights_r18_apartment",
     "kreaStyleHint": "",
-    "lighting": "warm living-room lamp",
-    "location": "龙门公寓",
-    "mood": "卸甲后的温柔",
+    "lighting": "窗外青蓝与洋红霓虹余光映亮半边轮廓，室内台灯投下克制的暖橘光晕",
+    "location": "落地窗外映着霓虹夜景的现代都市高层公寓客厅",
+    "mood": "干练克制、夜晚独处时难得松弛的都市氛围",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "standard",
-    "promptProse": "She sits beside the sofa armrest with her shirt's upper buttons undone, holding a beer can and looking toward the viewer with a faint blush. The living-room lamp warms the can and skirt edge.",
+    "promptProse": "She perches sideways against the wide armrest of a dark leather sofa in a high-rise apartment, loosely holding a heavy cut-glass tumbler while looking out toward the glowing city skyline. A low walnut coffee table beside her carries a half-empty glass carafe, a ceramic ashtray coaster, and a sleek black tablet screen resting face down. Subtle lived-in details include a stack of bound case folders on the shelf, a damp folded umbrella leaning near the entry wall, and a tiny succulent planter on the window ledge. On the left recessed warm wall lamps cast soft amber light over minimalist concrete panels, while to the right floor-to-ceiling rain-flecked glass frames glowing red and cyan towers. Cool neon city hues slice against muted warm interior shadows as faint rain streaks glint across the panes in a slightly elevated candid wide shot.",
     "promptTokens": [
-      "apartment",
-      "sofa",
-      "white shirt",
-      "loosened collar",
-      "black pleated skirt",
-      "beer can",
-      "sitting",
-      "blush",
+      "perching on sofa",
+      "leaning on armrest",
+      "holding glass tumbler",
+      "looking out window",
+      "gazing aside",
+      "dark leather sofa",
+      "high-rise apartment",
+      "walnut coffee table",
+      "glass carafe",
+      "slate coaster",
+      "dark tablet",
+      "bound folders",
+      "potted succulent",
+      "floor-to-ceiling window",
+      "rain streaks",
+      "neon skyline",
+      "concrete wall panels",
+      "recessed amber sconce",
+      "cyan neon glow",
+      "magenta city lights",
+      "warm interior shadows",
+      "color contrast",
+      "reflective glass",
+      "calm solitary mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
       "night",
-      "holding can",
-      "looking at viewer",
-      "unbuttoned shirt",
-      "lamp",
-      "warm lighting"
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "apartment",
@@ -53,7 +69,42 @@
       "casual"
     ],
     "timeOfDay": "夜晚",
-    "title": "陈 · 居所夜话",
-    "animaCaption": "She sits beside the sofa armrest with the beer can in hand."
+    "title": "陈 · 都市公寓的夜灯独酌",
+    "animaCaption": "She sits sideways on the armrest of a dark leather sofa, holding a heavy glass tumbler while gazing out at the neon skyline. A walnut coffee table holds a glass carafe, a slate coaster, and a dark tablet face down. Everyday details include stacked bound folders, a folded umbrella near the wall, and a small potted succulent. Recessed wall sconces glow amber against concrete panels on the left, while rain-speckled glass windows reveal distant city lights on the right. Cool cyan and magenta neon meets warm interior shadow as raindrops catch light in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.9,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "floor-to-ceiling window with neon skyline",
+        "bbox": [
+          0.06,
+          0.62,
+          0.78,
+          0.96
+        ]
+      },
+      {
+        "caption": "walnut coffee table with carafe and coaster",
+        "bbox": [
+          0.66,
+          0.04,
+          0.92,
+          0.3
+        ]
+      },
+      {
+        "caption": "recessed warm sconce on concrete wall",
+        "bbox": [
+          0.1,
+          0.04,
+          0.42,
+          0.22
+        ]
+      }
+    ]
   }
 }

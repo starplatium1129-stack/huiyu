@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shiranui_mai_sfw_b9_02",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1738,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:42:14.601948+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "shiranui_mai_sfw_b9_02",
-    "title": "不知火舞 · 灶前的大和抚子",
+    "title": "不知火舞 · 灶前的便当准备",
     "category": "日常生活",
     "characterId": "shiranui_mai",
     "outfitId": "sfw_home",
-    "description": "她系着围裙在灶前做杂煮与便当，动作娴熟温柔；便当盒里给某人的那份明显更用心——格斗场上的女王在厨房只是普通的女孩子。",
-    "location": "家中厨房便当台",
-    "action": "她系着围裙在灶前做杂煮与便当，动作娴熟温柔",
+    "description": "日间温馨明亮的家中厨房，她轻靠在流理台边缘，垂眼细致摆盘刚做好的便当菜色。",
+    "location": "家中阳光明亮的厨房便当台",
+    "action": "侧身轻倚在温润木质流理台边缘，一手握住竹筷夹起玉子烧放进漆器便当盒，专注低头摆盘",
     "timeOfDay": "日间",
-    "lighting": "warm_light",
-    "camera": "three quarter view, medium shot",
-    "mood": "自然日常",
+    "lighting": "明亮窗光照亮白色瓷砖与蒸腾锅气，铜锅与餐具泛着温暖光泽",
+    "camera": "微高俯角三分之二侧面宽幅构图，展现精致料理与生活烟火",
+    "mood": "温暖、贤惠、充满家用料理香气的惬意日间",
     "sceneTags": [
       "kitchen",
       "lunch_box",
@@ -31,25 +31,41 @@
       "warm_light",
       "medium_shot"
     ],
-    "promptProse": "Standing at the warm sunlit kitchen counter in her rolled-sleeve cream cotton shirt and scarlet embroidered apron, Mai carefully arranges crisp simmered vegetables into a wooden bento box using slender cooking chopsticks. Beside her elbow, a simmering clay pot of ozoni soup sends fragrant white steam curling upward into the quiet home kitchen. Soft warm light highlights her tender, domestic smile and the neatly packed lunch.",
+    "promptProse": "She leans comfortably beside a sunlit kitchen counter, using slender bamboo chopsticks to nestle rolled omelet slices into a lacquered lunch box looking down at the tidy arrangement. Across the counter sit a simmering clay pot, a cutting board with scallions, and a folded linen cloth beside ceramic jars. Cozy kitchen clutter includes scattered sesame seeds on clean slate tiles, a damp ladle resting inside a saucer, and a bright glass vase of kitchen herbs near the sink edge. On the left, open frosted windows filter soft daylight across hanging copper pans, while on the right pale wood cabinets frame a tidy drying rack gleaming with freshly rinsed bowls. Crisp daylight contrasts cozy shadow pockets under shelves as warm steam drifts slowly toward the hood, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "standing",
-      "cooking",
-      "holding chopsticks",
-      "bento",
-      "pot",
-      "steam",
-      "gentle smile",
+      "home kitchen",
+      "daytime",
+      "leaning",
       "looking down",
-      "kitchen",
-      "counter",
-      "warm lighting",
-      "indoors",
-      "three quarter view",
-      "medium shot"
+      "bamboo chopsticks",
+      "lunch box",
+      "rolled omelet",
+      "clay pot",
+      "cutting board",
+      "scallions",
+      "folded linen cloth",
+      "ceramic jars",
+      "sesame seeds",
+      "soup ladle",
+      "herb vase",
+      "copper pans",
+      "frosted window",
+      "wooden cabinets",
+      "drying rack",
+      "clean bowls",
+      "rising steam",
+      "warm daylight",
+      "soft shadows",
+      "cozy home",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,7 +73,42 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Standing at the kitchen counter in her scarlet apron and rolled-sleeve shirt, Mai uses chopsticks to place fresh vegetables neatly into a bento box beside a steaming soup pot. Warm indoor light illuminates her gentle, focused smile.",
-    "compositionIntent": "single"
+    "animaCaption": "She leans by a sunlit kitchen counter, using bamboo chopsticks to arrange rolled omelet inside a lacquered lunch box while looking down warmly. A simmering clay pot, wooden board with scallions, and folded linen cloth sit near ceramic jars. Stray sesame seeds, a resting ladle, and fresh herbs add everyday warmth. Frosted windows brighten hanging copper pans on the left while wooden cabinets and rinsed bowls fill the right. Crisp daylight highlights rising steam in a slightly elevated candid wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open lacquered bento box filled with neat colorful side dishes",
+        "bbox": [
+          0.56,
+          0.58,
+          0.78,
+          0.84
+        ]
+      },
+      {
+        "caption": "simmering clay pot releasing thin steam curls",
+        "bbox": [
+          0.38,
+          0.08,
+          0.64,
+          0.3
+        ]
+      },
+      {
+        "caption": "hanging polished copper pans gleaming beside frosted window",
+        "bbox": [
+          0.08,
+          0.06,
+          0.34,
+          0.28
+        ]
+      }
+    ]
   }
 }

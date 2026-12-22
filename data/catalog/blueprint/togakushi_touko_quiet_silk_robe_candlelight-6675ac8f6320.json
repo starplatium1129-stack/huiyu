@@ -1,51 +1,94 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_quiet_silk_robe_candlelight",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2649,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "togakushi_touko_quiet_silk_robe_candlelight",
     "characterId": "togakushi_touko",
     "outfitId": "quiet_silk_robe",
-    "title": "户隐憧子 · 烛光寝室的真丝晨袍独语",
+    "title": "户隐憧子 · 烛光寝室的静谧独语",
     "category": "私密温存",
-    "description": "温暖烛火摇曳的静谧寝室，深色丝绒床单上散落着翻开的书页。憧子身穿深紫色的长款真丝睡袍，腰带松垮地挽在腰际，胸前若隐若现露出优雅迷人的锁骨线条。平日在学院里雷厉风行的前辈，此刻端着酒杯静静坐在床边，微醺的眼眸深邃而含蓄，透着成熟女性无尽的魅力。",
-    "recommendedSize": "832x1216",
-    "location": "sophisticated modern master bedroom with warm candlelight and velvet accents",
-    "action": "平日在学院里雷厉风行的前辈，此刻端着酒杯静静坐在床边，微醺的眼眸深邃而含蓄",
+    "description": "柔和烛光照亮的主卧床沿，她端着玻璃酒杯静静坐在柔软绒毯旁，神情沉稳而含蓄。",
+    "recommendedSize": "1536x960",
+    "location": "现代精致主卧，天鹅绒靠枕、暖色烛台与深色胡桃木边柜",
+    "action": "安静地坐在床榻边缘，双手轻握玻璃酒杯停留在膝前，视线垂向杯中摇曳的烛影",
     "timeOfDay": "night",
-    "lighting": "intimate amber candle flames reflecting off dark silk fabric and crystal glass",
-    "camera": "medium_shot",
-    "mood": "宁静祥和",
-    "promptProse": "Seated upon the edge of a velvet bed in warm candlelight, Touko Togakushi holds a delicate crystal glass. Her deep purple silk robe drapes loosely over bare collarbones as she looks forward with alluring, mature tenderness.",
+    "lighting": "暖金色多点烛光为主光源，房间角落沉入柔和深褐阴影",
+    "camera": "略高角度四分之三广角取景，柔焦浅景深",
+    "mood": "沉静、温婉、优雅、微醺",
+    "promptProse": "She sits quietly on the edge of a plush bed beside layered velvet pillows, looking down into a crystal wine glass resting calmly between her hands. A cluster of pillar candles sits in a shallow brass tray on the walnut nightstand next to a folded linen cloth and a dark glass bottle. An open hardcover novel lying face down, a pair of reading glasses, and a small ceramic dish with a wax trimmer add lived-in texture near the lamp base. Sheer floor-length drapes frame a darkened balcony window along the left wall, while a framed abstract canvas and upholstered armchair anchor the right background. Rich golden candlelight casts rippling reflections across the glass as gentle wisps of candle smoke curl upward in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "brown eyes",
-      "robe",
-      "silk robe",
-      "open collar",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "sitting on bed",
-      "wine glass",
-      "candlelight",
-      "bedroom",
-      "dim lighting",
-      "alluring smile",
-      "looking at viewer",
-      "medium shot"
+      "sitting on bed edge",
+      "looking down",
+      "crystal wine glass",
+      "master bedroom",
+      "velvet pillows",
+      "soft blanket",
+      "pillar candles",
+      "brass tray",
+      "walnut nightstand",
+      "wine bottle",
+      "folded linen cloth",
+      "open novel",
+      "reading glasses",
+      "ceramic dish",
+      "sheer drapes",
+      "balcony window",
+      "framed abstract art",
+      "upholstered armchair",
+      "golden candlelight",
+      "warm shadows",
+      "glass reflections",
+      "rising smoke",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Touko sitting on a candlelit bed in a silk robe holding a glass of wine with an alluring gaze.",
+    "animaCaption": "She sits quietly on the edge of a bed near velvet pillows, looking down into a crystal wine glass held gently. Pillar candles burn in a brass tray on the walnut nightstand beside a dark bottle and a folded linen cloth. An open novel, reading glasses, and a small dish with a wax trimmer rest near the base. Sheer drapes frame a dark window on the left, while framed art and an armchair fill the right background. Golden candlelight reflects on the glass as smoke drifts upward in a slightly elevated three-quarter view, candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.15,
+      0.27,
+      0.87,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "Pillar candles burning in shallow brass tray on nightstand",
+        "bbox": [
+          0.46,
+          0.05,
+          0.74,
+          0.24
+        ]
+      },
+      {
+        "caption": "Open novel and reading glasses on dark wood table",
+        "bbox": [
+          0.72,
+          0.04,
+          0.9,
+          0.26
+        ]
+      },
+      {
+        "caption": "Upholstered armchair beside framed wall canvas",
+        "bbox": [
+          0.22,
+          0.75,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

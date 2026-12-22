@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "horn_arknights_postcard_view",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3001,
   "createdAt": "2026-11-04T04:41:33.226964100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "horn_arknights_postcard_view",
     "characterId": "horn_arknights",
     "outfitId": "postcard_tweed",
     "title": "号角 · 街景明信片",
     "category": "泰拉日常",
-    "description": "她从架上抽出一张旧街景，辨认画里的钟楼。发现它还在，号角便把明信片放进购物篮。",
-    "location": "街角文具店",
-    "action": "挑选明信片",
+    "description": "下午街角文具店静谧明亮，她坐在靠窗木凳上轻轻翻动牛皮纸托盘里的风景明信片，低头欣赏一张画着钟楼街景的旧卡。",
+    "location": "下午阳光斜入的街角文具店木架旁",
+    "action": "坐在木凳上指尖翻检木托盘内的风景明信片，低头端详街景画面",
     "timeOfDay": "下午",
-    "lighting": "店内暖光",
-    "camera": "中景，明信片架同框",
-    "mood": "好奇",
+    "lighting": "斜射午后暖光穿过街窗落在泛黄纸卡与橡木纹路上",
+    "camera": "微俯斜三分之二广角构图，带前景文具架层次",
+    "mood": "平和、精致而富有纸墨温度的午后",
     "sceneTags": [
       "standing",
       "holding postcard",
@@ -26,27 +26,78 @@
       "warm light",
       "medium shot"
     ],
-    "promptProse": "Inside an antique stationery boutique lined with mahogany display cases, Horn inspects a fine architectural postcard of Victoria's capital spires against the window light. Glass jars of vintage fountain pens, brass seals, and calligraphy paper rolls on the counter surround her focused, nostalgic gaze.",
-    "animaCaption": "Inside a mahogany-lined stationery boutique, she holds an architectural postcard up toward the window light to inspect its fine lines. Vintage fountain pens and brass seals on the counter frame her nostalgic gaze.",
+    "promptProse": "She sits comfortably on a low wooden bench beside a corner stationery rack, flipping thoughtfully through scenic city postcards in a kraft tray while looking down at a clocktower illustration. On the nearby oak shelf rest glass inkwells, bundled brass pens, and stacked cream letter envelopes tied with twine. Curled paper price tags, fine rubber shavings, and soft sun dust marks dot the dark wood edge near her knee. Display racks of pastel notebooks cover the left wall, bright windowpanes reveal a quiet cobblestone corner on the right, and warm wooden cabinets recede behind her. Golden afternoon light glints gently over matte paper grain against cool interior shade in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits on a low wooden bench beside a stationery rack, flipping through postcards in a kraft tray while looking down at a clocktower print. Glass inkwells, brass pens, and twine-tied envelopes sit neatly on the oak shelf. Paper price tags and tiny dust flecks rest along the wooden edge. Notebook racks fill the left wall, bright windows frame the right street, and wooden cabinets sit behind. Warm afternoon sun highlights crisp paper textures in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "antique stationery shop",
-      "mahogany display cases",
-      "inspecting architectural postcard",
-      "vintage fountain pens",
-      "brass wax seals",
-      "calligraphy paper rolls",
-      "window daylight",
-      "nostalgic focused gaze",
-      "medium shot"
+      "sitting on bench",
+      "looking down",
+      "off-camera gaze",
+      "kraft postcard tray",
+      "scenic postcard",
+      "wooden bench",
+      "oak shelf",
+      "glass inkwells",
+      "brass pens",
+      "cream envelopes",
+      "twine bundle",
+      "notebook racks",
+      "price tags",
+      "windowpanes",
+      "cobblestone street",
+      "stationery shop",
+      "afternoon sunlight",
+      "matte paper grain",
+      "cool interior shade",
+      "quiet calm",
+      "wooden cabinet",
+      "warm daylight",
+      "slightly elevated view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.85,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "display rack of pastel notebooks",
+        "bbox": [
+          0.1,
+          0.03,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "kraft tray filled with scenic postcards",
+        "bbox": [
+          0.56,
+          0.54,
+          0.8,
+          0.78
+        ]
+      },
+      {
+        "caption": "sunlit window showing cobblestone corner",
+        "bbox": [
+          0.12,
+          0.72,
+          0.58,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,47 +1,95 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_town_map",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2420,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-11-22T02:47:23.077200300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "rena_liechtenauer_town_map",
     "characterId": "rena_liechtenauer",
     "outfitId": "hoori_kimono",
     "title": "蕾娜·莉希特娜瓦 · 地图上的岔路",
     "category": "穗织漫步",
-    "description": "走到街角时，蕾娜把地图摊开，发现自己刚才走过了一个路口。她用指尖沿着路线折回去，重新确认神社的方向。",
-    "location": "old town street",
-    "action": "把地图摊开用指尖沿着路线折回，重新确认神社方向",
+    "description": "清晨阳光澄亮的古镇石板街旁，传统木构商铺刚刚拉开木门，她屈膝坐在石阶边缘，双手摊开折叠小镇地图，指尖沿小路仔细辨认神社方向。",
+    "location": "古镇石板老街石阶旁，木格商铺门檐与远处山间绿树",
+    "action": "坐在街边青石台阶上，将折起的古镇地图平铺在身前膝上，指尖沿路线轻点并侧首辨认路口",
     "timeOfDay": "morning",
-    "lighting": "morning sunlight",
-    "camera": "three quarter view, medium shot",
-    "mood": "好奇",
-    "promptProse": "Pausing at a sunlit junction of a traditional wooden old-town street in the morning, Lena holds an unfolded paper town map open in front of her in her white kimono and red pleated skirt. She bends her head thoughtfully to trace a branching lane backward with her fingertip, checking which turn leads up toward the local shrine. Crisp morning sunlight brightens the timber storefronts, tiled eaves, and the creased paper in her hands.",
+    "lighting": "清晨清朗斜阳映亮石板纹路与深色木檐，阴影干净透亮",
+    "camera": "略高的斜侧广角街景，拉出蜿蜒老街与远山树影纵深",
+    "mood": "明朗、好奇、满怀清晨漫步的期待",
+    "promptProse": "She sits casually on the clean edge of a low granite stoop beside the quiet old-town lane, looking down and slightly to the side while tracing a curved route across an unfolded tourist map. Resting beside her on the stone step sit a small cloth drawstring pouch, a clear bottle of green tea, and a stamped paper booklet. Subtle morning town details animate the path: damp mist receding from stone drainage grooves, a freshly swept bamboo broom leaning by a shop corner, and drooping potted azaleas lined along the timber threshold. On the left, dark louvered wooden storefronts open beneath hanging fabric banners, while the right curves up a gentle cobblestone slope toward cedar treetops and bright blue morning sky. Crisp morning sunlight paints long clean shadows across weathered stone grains, captured in a slightly elevated three-quarter wide shot with airy depth of field.",
     "promptTokens": [
-      "standing",
-      "holding paper",
-      "map",
+      "sitting on stone step",
       "looking down",
-      "curious",
-      "old town",
-      "japanese architecture",
-      "street",
-      "wooden building",
-      "morning",
-      "sunlight",
-      "outdoors",
-      "three quarter view",
-      "medium shot"
+      "looking to the side",
+      "off-camera gaze",
+      "unfolded town map",
+      "tracing route",
+      "granite stoop",
+      "drawstring pouch",
+      "green tea bottle",
+      "stamped booklet",
+      "damp stone grooves",
+      "bamboo broom",
+      "potted azaleas",
+      "louvered wooden storefronts",
+      "hanging fabric banners",
+      "cobblestone slope",
+      "cedar treetops",
+      "blue morning sky",
+      "crisp morning sunlight",
+      "long clean shadows",
+      "photo background",
+      "old town street",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "bright morning stroll"
     ],
-    "animaCaption": "Standing at a sunlit corner of the traditional wooden old-town street in her white-and-red kimono, Lena holds an unfolded paper map open and traces a backtracked street with her fingertip. Crisp morning light falls across the paper folds and timber eaves behind her.",
+    "animaCaption": "She sits on a low granite stoop by the old-town lane, looking down sideways while tracing a route across an unfolded map. A drawstring pouch, green tea bottle, and stamped booklet rest on the step. Damp stone grooves, a bamboo broom, and potted azaleas detail the street. Louvered wooden storefronts line the left while a cobblestone slope rises toward cedar trees on the right. Crisp morning sun paints long clean shadows in a slightly elevated three-quarter wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "open folded map and tea bottle on granite stoop",
+        "bbox": [
+          0.58,
+          0.52,
+          0.86,
+          0.82
+        ]
+      },
+      {
+        "caption": "louvered wooden storefronts with hanging banners",
+        "bbox": [
+          0.1,
+          0.03,
+          0.78,
+          0.25
+        ]
+      },
+      {
+        "caption": "curving cobblestone street leading toward cedar trees",
+        "bbox": [
+          0.12,
+          0.6,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

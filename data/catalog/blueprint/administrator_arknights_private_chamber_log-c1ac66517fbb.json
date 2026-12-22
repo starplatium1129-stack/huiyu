@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_private_chamber_log",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 754,
   "createdAt": null,
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "administrator_arknights_private_chamber_log",
     "characterId": "administrator_arknights",
-    "title": "管理员 · 雨夜等你讲完今天的事",
-    "description": "雨夜在家，管理员穿浅灰家居长裤套装，盘坐在沙发一侧，双手松松抱住靠垫。她把脸转向你专心听，眉眼放松，身旁留着位置；茶几上的两杯热饮和雨痕窗形成安稳的陪伴感。",
+    "title": "管理员 · 雨夜安静倾听",
+    "description": "雨夜的客厅里，她盘坐在柔软的地毯上怀抱厚靠垫，侧耳倾听雨声与低语，目光安静地落在茶几冒热气的陶瓷杯与窗玻璃雨痕上。",
     "category": "相伴日常",
     "location": "雨夜家中客厅",
-    "action": "盘坐抱着靠垫，露出面部专心听镜头位置的你说话",
-    "mood": "安稳的倾听与陪伴",
-    "lighting": "沙发旁暖色落地灯",
+    "action": "盘坐抱着靠垫，侧头望向雨夜茶几上的热杯与窗外雨痕",
+    "mood": "宁静、安心、治愈",
+    "lighting": "室内暖黄落地灯与窗外冷蓝雨光柔和交错，玻璃雨滴折射微光",
     "timeOfDay": "雨夜",
-    "camera": "adjacent sofa-side three-quarter angle against rainy night window, medium shot",
+    "camera": "略高角度四分之三侧拍，宽幅生活景深",
     "outfitId": "gray_piped_pajamas",
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "couch",
       "rain",
@@ -35,30 +35,77 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "indoors",
-      "sofa",
-      "sitting",
-      "cushion",
-      "rain",
-      "window",
-      "night",
-      "medium shot",
-      "crossed legs",
-      "hugging pillow",
-      "looking at viewer",
-      "floor lamp",
-      "mug",
-      "light smile",
-      "warm lighting",
-      "from side",
+      "sitting cross-legged",
+      "hugging cushion",
+      "looking down",
+      "off-camera gaze",
+      "photo background",
+      "rainy night",
+      "cozy living room",
+      "woven cream rug",
+      "walnut coffee table",
+      "steaming ceramic mug",
+      "amber glass lamp",
+      "water carafe",
+      "cork coaster",
+      "paper notes",
+      "charger cable",
+      "rain-streaked window",
+      "potted fern",
+      "fabric sofa",
+      "warm lamplight",
+      "cool blue rainlight",
+      "curling steam",
+      "indoor shelter",
+      "quiet mood",
+      "wood floor",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "soft shadows",
+      "realistic interior"
     ],
-    "promptProse": "Framed from an intimate sofa-side three-quarter angle, she sits cross-legged hugging a cushion and listens to the viewer with her face uncovered, leaving a seat beside her as warm floor lamplight illuminates two mugs against the rain-dark window.",
+    "promptProse": "She sits cross-legged on a woven cream rug with her arms wrapped around a plush linen cushion, looking downward toward a steaming ceramic mug. A low walnut coffee table holds a small amber glass lamp and a rain-spotted glass carafe in the midground. Folded paper notes, a coiled phone charger cable, and a slightly skewed coaster scatter casually across the tabletop. Tall rain-streaked windows line the back wall on the right, while a deep fabric sofa frames the left edge beside a potted indoor fern. Warm golden lamplight contrasts with cool slate-blue rain outside as steam curls upward in a slightly elevated three-quarter candid wide shot.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Framed from an adjacent sofa-side three-quarter angle against the rain-streaked night window, she hugs a cushion and listens softly while leaving a seat beside her."
+    "animaCaption": "She sits cross-legged on a woven rug hugging a soft linen cushion, gazing down at a steaming ceramic mug. A walnut coffee table in front of her holds an amber table lamp and a glass water carafe. Tucked paper notes, a coiled charger cord, and an offset cork coaster rest near the cup. A plush sofa sits along the left edge, while rain-streaked windows and a potted fern occupy the background right. Warm interior lamplight meets cool blue rainlight as thin steam drifts upward in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.31,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "walnut coffee table with steaming ceramic mug and glass carafe",
+        "bbox": [
+          0.58,
+          0.04,
+          0.94,
+          0.33
+        ]
+      },
+      {
+        "caption": "tall rain-streaked living room window showing night city glow",
+        "bbox": [
+          0.06,
+          0.69,
+          0.62,
+          0.97
+        ]
+      },
+      {
+        "caption": "potted green fern resting in the corner beside the window",
+        "bbox": [
+          0.56,
+          0.78,
+          0.95,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "morgan_le_fay_fate_r18_queen_chamber",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 195,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "negativeTokens": [],
     "adult": true,
     "sampleRating": "R15",
     "id": "morgan_le_fay_fate_r18_queen_chamber",
-    "title": "摩根 · 冬宫晴光羊毛地毯",
+    "title": "冬宫晨殿的雪霁晴光",
     "category": "成人",
     "characterId": "morgan_le_fay_fate",
-    "description": "冬宫高大透光穹顶下，明亮雪霁阳光倾泻在厚实纯白羊毛地毯上，摩根银白长发铺展，斜倚凝视，冰蓝眼眸化为对夫婿无尽的深情，无瑕雪肤与优美起伏的王后胴体在明澈天光中圣洁晶莹。",
-    "location": "冬宫王后晨殿",
-    "action": "雪霁阳光前羊毛地毯上斜倚凝视",
+    "description": "雪霁初晴的冬宫晨殿内银白阳光洒满羊毛地毯，她斜倚在厚实软毯与抱枕上，平静望向落地拱窗外覆盖新雪的庭院。",
+    "location": "雪霁阳光照入的冬宫王后晨殿羊毛地毯",
+    "action": "安静斜倚在厚实米白羊毛地毯与靠枕间，单手轻支侧身，视线望向窗外积雪庭院",
     "timeOfDay": "清晨",
-    "lighting": "高窗倾泻的透亮晨曦与银雪天光",
-    "camera": "medium shot, reclining gracefully on white wool rug in sunlit winter palace dome",
-    "mood": "绝对深情",
+    "lighting": "雪地反射的清透银白晨光盈满殿堂，淡金光束在雕花地面与瓷具边缘勾出冷雅光辉",
+    "camera": "略高斜角广角取景，以雪光窗廊和地毯质感呈现清冷高雅的宫廷晨间画卷",
+    "mood": "高洁、宁静、宛如雪后清晨般澄明疏离的宫廷气息",
     "sceneTags": [
       "palace",
       "wool_carpet",
@@ -33,21 +33,37 @@
       "lying",
       "daylight"
     ],
-    "promptProse": "Morgan reclines on the white wool rug, black silk mantle at her waist, looking toward the viewer. Snow-softened morning light descends through the high palace windows.",
+    "promptProse": "She reclines gracefully on a plush ivory wool rug propped by soft cushions, supporting herself gently on one palm while looking sideways toward a snow-covered courtyard. A gilded low table rests in the midground holding a blue-and-white porcelain teapot, a slender teacup, and a frosted glass vase filled with frosty winter twigs. A folded linen cloth sits beside the table leg alongside a silver tray with two frosted biscuits and a bookmark in an ancient book. To the left tall arched glass doors reveal sunlit snowbanks, on the right marble pilasters catch white reflections, and carved walls close the background. Cool silver snowlight contrasts with pale gold sunlight as fine motes drift inside the beam, captured in a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult Morgan",
-      "black silk mantle",
-      "bare breasts",
-      "reclining",
-      "rug",
-      "blue lining",
-      "morning light",
-      "looking at viewer",
-      "wool rug"
+      "reclining on rug",
+      "looking out window",
+      "off-camera gaze",
+      "ivory wool rug",
+      "soft cushions",
+      "gilded low table",
+      "porcelain teapot",
+      "teacup",
+      "frosted glass vase",
+      "winter twigs",
+      "folded linen cloth",
+      "silver tray",
+      "sugar biscuits",
+      "ancient book",
+      "arched glass doors",
+      "snowy courtyard",
+      "marble pilasters",
+      "carved palace walls",
+      "cool snowlight",
+      "pale gold sunbeams",
+      "drifting dust motes",
+      "winter royal chamber",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "serene majesty"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "black_silk_mantle",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -57,6 +73,41 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "The silk mantle rests at her waist on the white wool rug."
+    "animaCaption": "She reclines gracefully on an ivory wool rug against soft cushions, looking sideways out through tall glass doors at a snowy courtyard. A gilded low table holds a blue-and-white porcelain teapot, a slender teacup, and a frosted vase of winter twigs. A folded linen cloth, a silver biscuit tray, and a book with a protruding bookmark rest quietly near the table base. Arched doors open to sparkling snow on the left, marble pilasters gleam on the right, and pale carved walls frame the background. Cool silver snowlight blends with soft gold morning rays as dust motes drift gently, shot from a slightly elevated wide angle.",
+    "mossCharacterBox": [
+      0.26,
+      0.28,
+      0.84,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched glass doors revealing a sunlit snow-covered palace garden",
+        "bbox": [
+          0.06,
+          0.04,
+          0.62,
+          0.3
+        ]
+      },
+      {
+        "caption": "a gilded low table holding a porcelain teapot and vase of winter twigs",
+        "bbox": [
+          0.5,
+          0.68,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "polished pale marble pilasters lining the sunlit right chamber wall",
+        "bbox": [
+          0.08,
+          0.74,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "muelsyse_arknights_window_lights",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2883,
   "createdAt": "2026-11-04T04:14:35.971176500+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "muelsyse_arknights_window_lights",
     "characterId": "muelsyse_arknights",
     "outfitId": "citywater_silver",
-    "title": "缪尔赛思 · 灯火映在玻璃上",
+    "title": "缪尔赛思 · 高层落地窗上的都市灯火",
     "category": "亲密时刻",
-    "description": "她数着窗外的灯火，忽然转身靠近，问你有没有发现玻璃里也映着两个人的影子。",
-    "location": "高处窗边",
-    "action": "靠窗转身，双手搭在窗沿看向镜头",
+    "description": "深夜的高层公寓里，她屈膝坐在落地窗边的软榻上，指尖轻点微凉玻璃上的霓虹倒影，凝望窗外流光溢彩的城市。",
+    "location": "俯瞰霓虹都市的高层落地窗边软榻",
+    "action": "屈膝坐在高层落地窗边软榻上指尖轻点玻璃倒影",
     "timeOfDay": "夜晚",
-    "lighting": "城市灯火与柔和室内光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "室内琥珀色落地灯暖光与窗外青蓝都市霓虹形成强烈冷暖对冲",
+    "camera": "略高斜侧广角抓拍，利用玻璃双层倒影增强空间纵深",
+    "mood": "静谧私密，略带清冷的温柔",
     "sceneTags": [
       "leaning toward viewer",
       "looking at viewer",
@@ -28,31 +28,82 @@
       "soft lamplight",
       "medium close-up"
     ],
-    "promptProse": "Standing before a panoramic floor-to-ceiling high-rise window overlooking a neon-drenched metropolis at night, Muelsyse turns playfully back toward the viewer, pointing to their twin reflections transparently mirrored on the dark glass. Warm amber room lighting softly illuminates her silhouette and aqua hair tips, contrasting against the endless galaxy of city lights outside.",
-    "animaCaption": "Resting her hands along the panoramic high-rise sill, she turns toward the viewer with a playful smile beside their twin reflections in the glass. Warm amber room light contrasts with sparkling city bokeh outside.",
+    "promptProse": "She sits with knees drawn up on the cushioned window bench beside the floor-to-ceiling glass, looking sideways at her faint reflection while one fingertip touches the cool pane. A small glass carafe of water, an open sketchbook with pencil strokes, and a tiny potted succulent rest beside her on the narrow walnut ledge. A crumpled sketching tissue, two scattered graphite pencils, and a soft folded throw pillow edge sit near her feet on the plush bench. Dark glass reflections of the amber floor lamp glow to the left, while a towering metropolis drenched in cyan and neon lights spreads far across the right window. Warm interior amber meets cold electric city blue as faint rain droplets slide down the glass in a slightly elevated three-quarter wide shot with depth of field.",
+    "animaCaption": "Sitting with knees drawn up on the window bench, she looks sideways while touching her faint reflection on the tall glass. A glass water carafe, an open sketchbook, and a potted succulent sit on the narrow walnut ledge. A crumpled tissue and scattered pencils rest near her feet on the cushioned seat. Warm amber lamp reflections shine on the left, while a cyan neon cityscape glows outside to the right. Cozy amber indoor light contrasts with cold city neon as droplets slip down in a slightly elevated wide shot.",
     "promptTokens": [
-      "standing",
-      "leaning on windowsill",
-      "looking at viewer",
-      "playful smile",
-      "window",
-      "reflection",
+      "1girl",
+      "solo",
+      "sitting",
+      "knees up",
+      "window bench",
+      "looking to the side",
+      "pointy ears",
+      "gentle expression",
+      "touching glass",
+      "floor-to-ceiling window",
       "city lights",
+      "neon metropolis",
+      "glass reflection",
+      "water carafe",
+      "open sketchbook",
+      "potted succulent",
+      "graphite pencils",
+      "walnut ledge",
+      "amber lamp",
+      "rain droplets",
       "night",
-      "warm lighting",
-      "bokeh",
-      "indoors",
+      "warm indoor light",
+      "cool neon glow",
+      "high-rise interior",
+      "intimate mood",
+      "photo background",
+      "slightly elevated angle",
       "three-quarter view",
-      "medium shot",
+      "wide shot",
       "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "panoramic window overlooking glowing neon city skyline",
+        "bbox": [
+          0.06,
+          0.64,
+          0.8,
+          0.98
+        ]
+      },
+      {
+        "caption": "glass water carafe and open sketchbook on walnut ledge",
+        "bbox": [
+          0.58,
+          0.06,
+          0.82,
+          0.28
+        ]
+      },
+      {
+        "caption": "warm amber floor lamp illuminating left corner",
+        "bbox": [
+          0.06,
+          0.04,
+          0.56,
+          0.24
+        ]
+      }
+    ]
   }
 }

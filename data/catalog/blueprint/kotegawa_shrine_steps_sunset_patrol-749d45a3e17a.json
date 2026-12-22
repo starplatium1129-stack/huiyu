@@ -1,39 +1,55 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_shrine_steps_sunset_patrol",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1256,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "手按红色风纪袖章伫立石阶顶端迎风侧立，黑长直发丝飞舞，眼神清澈而坚定",
-    "camera": "full body, low angle, three-quarter view, sweeping town view",
+    "action": "斜坐在石阶旁的宽阔石栏边缘，一手轻扶腿上笔记本，侧身望向夕阳笼罩的城镇远景",
+    "camera": "略低角度的斜侧广角视角，顺着层叠石阶向朱红鸟居门框层层推进",
     "category": "黄昏巡礼",
     "characterId": "kotegawa_yui",
     "coverageTags": [
       "scenic"
     ],
-    "description": "俯瞰彩南町全景的神社长石阶顶端，一轮壮丽的金红落日将石鸟居与落樱染成暖橙色。唯手扶着身侧的红色风纪袖章，停步伫立在石阶中央。晚风将她齐腰的乌黑长发与水手服百褶裙吹拂起动人的弧度，深琥珀色的眸子静静守望着下方的街道，展现出恪尽职守的风纪委员令人心动的责任美感。",
+    "description": "日落时分红霞漫天，高耸石阶与朱红鸟居静谧庄重，她坐在石阶中段侧边石栏上，手扶木质记录本，安静望向山下染金的城镇。",
     "id": "kotegawa_shrine_steps_sunset_patrol",
-    "lighting": "浓烈宏大的金红晚霞逆光勾勒出的发丝金边与石阶阴影深度",
-    "location": "彩南神社高耸石阶与朱红鸟居前",
-    "mood": "庄严凄美",
+    "lighting": "炽烈晚霞将朱红鸟居与石灯笼染上琥珀金边，林荫台阶沉入深邃紫蓝暗影",
+    "location": "黄昏余晖中的神社石阶与朱红鸟居旁",
+    "mood": "黄昏静谧、庄重悠远、秋日温柔",
     "negativeTokens": [],
     "outfitId": "sainan_uniform",
-    "promptProse": "Yui rests one hand on her discipline armband at the top of the shrine steps, facing the evening wind. Low golden-red sunlight rims her black hair and casts deep stair shadows toward the town below.",
+    "promptProse": "She sits sideways along a broad mossy stone balustrade overlooking sweeping shrine steps, looking away across the glowing town below while resting one hand on a wooden patrol notebook. Foreground details feature a weathered stone lantern carved with kanji, fallen crimson maple leaves, and pale lichen clinging to steps. Natural shrine clutter includes scattered dry twigs, small copper coins beside an offering box rail, and drifted pine needles. Towering dark cedar trunks frame the left staircase while vivid vermilion torii gates glow against fiery sunset clouds in the right background. Warm amber dusk rays clash sharply with cool violet forest shadows as evening wind sweeps maple leaves downward, captured in a dramatic low-angle wide shot.",
     "promptTokens": [
-      "standing",
-      "stone stairs",
-      "shrine",
-      "wind",
-      "sunset",
-      "hand on armband",
-      "determined",
-      "rim light",
-      "full body",
-      "low angle"
+      "sitting on balustrade",
+      "looking away",
+      "shrine stone steps",
+      "vermilion torii",
+      "stone lantern",
+      "wooden notebook",
+      "fallen maple leaves",
+      "mossy lichen",
+      "pine needles",
+      "cedar trunks",
+      "offering rail",
+      "distant sunset town",
+      "fiery dusk clouds",
+      "amber backlight",
+      "violet shadows",
+      "drifting leaves",
+      "evening breeze",
+      "serene shrine",
+      "autumn warmth",
+      "sacred calm",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "rich contrast",
+      "timeless mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "shrine",
       "stone_stairs",
@@ -46,7 +62,42 @@
       "hand_on_armband"
     ],
     "timeOfDay": "日落",
-    "title": "古手川唯 · 彩南神社黄昏的风纪巡查",
-    "animaCaption": "One hand rests on the discipline armband above the stone shrine steps."
+    "title": "古手川唯 · 神社石阶的黄昏巡查",
+    "animaCaption": "She sits on a mossy stone balustrade beside shrine steps, looking away toward the sunset town while holding a wooden notebook. A carved stone lantern and fallen maple leaves fill the foreground. Dry twigs and pine needles speckle the weathered steps. Dark cedar trees rise along the left while glowing vermilion torii gates stand against dusk clouds on the right. Warm amber sun meets violet shadows as leaves drift past, framed in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered stone lantern with maple leaves",
+        "bbox": [
+          0.56,
+          0.06,
+          0.92,
+          0.3
+        ]
+      },
+      {
+        "caption": "vermilion torii gate under sunset clouds",
+        "bbox": [
+          0.1,
+          0.66,
+          0.56,
+          0.96
+        ]
+      },
+      {
+        "caption": "mossy stone balustrade and steps",
+        "bbox": [
+          0.68,
+          0.58,
+          0.94,
+          0.9
+        ]
+      }
+    ]
   }
 }

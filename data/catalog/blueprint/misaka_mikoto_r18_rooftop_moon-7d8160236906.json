@@ -1,49 +1,60 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_r18_rooftop_moon",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 399,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "正面微侧站立，一手捏住胸前卡死的拉链、一手绷紧裙摆，领口与侧缝在相反受力下敞开",
+    "action": "侧身轻坐在临窗低矮软皮沙发沿，一手轻扶扶手，另一手指尖轻碰冰凉玻璃杯沿，目光偏望窗外灯火与明月",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "cowboy shot, low-angle three-quarter view beside the moonlit observation window",
+    "camera": "略微侧后的四分之三广角，强调高层俯瞰夜景的通透纵深感",
     "category": "成人",
     "characterId": "misaka_mikoto",
-    "description": "二十岁后的美琴参加完学园都市研究晚宴，独自躲进高层观景台的私密休息间。深蓝礼裙的前拉链卡在胸骨下方，她一手捏住发烫的金属拉片、一手向下绷紧裙摆，拉开的领口挤出成熟胸线，侧缝也因受力绽开露出黑色蕾丝与大腿勒痕。月光和电弧映亮她通红的耳尖——「不许笑！一定是电磁场让拉链卡住了……先把视线移开，我自己能处理。」",
+    "description": "深夜高层观景台私人休息间静谧开阔，落地窗外学园都市灯海璀璨，她坐在低矮真皮沙发边，单手轻触冷饮杯壁，目光投向窗外无垠夜色。",
     "id": "misaka_mikoto_r18_rooftop_moon",
     "kreaStyleHint": "",
-    "lighting": "落地窗月光、城市霓虹与礼裙边缘的细微电弧",
-    "location": "学园都市高层观景台私人休息间",
-    "mood": "成年晚宴后的狼狈傲娇与紧绷张力",
+    "lighting": "室内暖黄暗灯低调柔和，窗外都市蓝金灯海与高空银月洒入清澈逆光",
+    "location": "高层观景台私人休息间落地窗前",
+    "mood": "安静、微醺、都市夜景特有的浪漫疏离",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "navy_front_zip_gown",
-    "promptProse": "Captured from a low three-quarter perspective beside the panoramic night lounge glass, Mikoto pulls at the jammed front zipper and dress hem in opposite directions, parting her navy evening gown over black lace lingerie as moonlight, neon glow, and tiny blue sparks trace the fabric edge.",
+    "promptProse": "She perches softly on the edge of a low dark leather sofa beside the floor-to-ceiling observation glass, resting one hand on the smooth armrest while looking away across the glittering night skyline. A low smoked-glass coffee table holds a half-filled citrus drink glass, a small coaster, and a resting silver phone. Scattered folded napkins, a tiny bowl of salted nuts, and a decorative ceramic tray sit near the table corner. On the left, heavy velvet wall drapes absorb dim warm recessed lighting; on the right, expansive steel-mullioned windows reveal glowing highways, high-rise towers, and a pale crescent moon floating over distant clouds. Cool city bokeh glows against warm interior amber as condensation beads gently down the glass in a candid three-quarter wide shot with sleek depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "navy evening dress",
-      "stuck front zipper",
-      "black lace lingerie",
-      "partially exposed breast",
-      "pulling hem",
-      "lounge",
-      "moonlight",
-      "standing",
-      "pulling zipper",
-      "neon lights",
-      "electric sparks",
-      "cowboy shot",
-      "low angle",
+      "perching on sofa",
+      "looking out window",
+      "leather sofa",
+      "observation glass",
+      "city skyline",
+      "smoked-glass table",
+      "citrus drink glass",
+      "coaster",
+      "folded napkins",
+      "ceramic tray",
+      "velvet drapes",
+      "recessed lighting",
+      "steel mullions",
+      "glowing highways",
+      "high-rise towers",
+      "crescent moon",
+      "condensation beads",
+      "city bokeh",
+      "cool blue night",
+      "warm amber glow",
+      "soft shadows",
+      "luxury lounge",
+      "modern glass",
+      "quiet atmosphere",
       "three-quarter view",
-      "from below"
+      "candid wide shot",
+      "sleek depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "observation_lounge",
@@ -59,7 +70,42 @@
       "from_below"
     ],
     "timeOfDay": "夜晚",
-    "title": "御坂美琴 · 城市观景层的礼裙拉链事故",
-    "animaCaption": "Shot from a dramatic low three-quarter angle beside the floor-to-ceiling observation lounge window, Mikoto tugs her jammed navy front-zip evening gown in opposite directions, parting the neckline over black lace lingerie and a partially exposed breast. Crisp moonlight mixes with city neon and tiny blue electric arcs along the strained fabric."
+    "title": "御坂美琴 · 夜间观景层的微醺月影",
+    "animaCaption": "She perches on a low leather sofa beside the observation glass, resting one hand on the armrest while looking away across the night skyline. A smoked-glass table holds a citrus drink, coaster, and phone. Folded napkins, a nut bowl, and a ceramic tray sit near the corner. Velvet drapes frame dim warm lighting on the left, while steel-framed windows reveal glowing highways and a crescent moon on the right. City bokeh meets amber lamplight in a candid three-quarter wide shot with depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.35,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "smoked-glass coffee table with citrus drink glass",
+        "bbox": [
+          0.62,
+          0.14,
+          0.88,
+          0.36
+        ]
+      },
+      {
+        "caption": "tall velvet drapes beside dim recessed wall light",
+        "bbox": [
+          0.06,
+          0.04,
+          0.72,
+          0.22
+        ]
+      },
+      {
+        "caption": "crescent moon over glittering high-rise skyline",
+        "bbox": [
+          0.1,
+          0.66,
+          0.44,
+          0.94
+        ]
+      }
+    ]
   }
 }

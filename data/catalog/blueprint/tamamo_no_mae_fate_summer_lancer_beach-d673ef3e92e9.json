@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_summer_lancer_beach",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19123,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-08T12:55:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_summer_lancer_beach",
     "characterId": "tamamo_no_mae_fate",
-    "title": "玉藻前 · 盛夏海岸枪狐阳伞与比基尼戏水",
+    "title": "玉藻前 · 盛夏白沙海滩阳伞下的椰汁小憩",
     "category": "夏日海滩",
-    "action": "肩扛彩条沙滩阳伞立于澄澈碧海浅浪中，松开白衬衫滑落一肩，俏皮眨眼散发夏日魅力",
-    "location": "碧海蓝天与巍峨积云相映的热带白沙海滩浅水区",
+    "action": "斜倚在彩条沙滩阳伞下的草席上，手持冰镇青椰侧目望向海浪",
+    "location": "热带白沙海滩彩条阳伞与编制草席下",
     "timeOfDay": "正午",
-    "lighting": "通透炽烈的盛夏阳光洒在海面碎波与湿润锁骨水珠上，色彩鲜明饱满",
-    "camera": "cowboy shot, low angle, bright tropical sunlight rim light",
-    "mood": "热烈奔放、极具夏日枪狐诱惑与元气反差的轻度撩人",
+    "lighting": "正午刺眼热带阳光与阳伞清凉蓝调投影强烈反差",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field，横图构图",
+    "mood": "明艳热烈又惬意俏皮的盛夏海滩假日",
     "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "anime_key_visual",
     "animaStyleHint": "anime_key_visual",
-    "description": "蔚蓝苍穹下耸立着雪白壮阔的盛夏积云，晶莹海浪轻拍细腻白沙。换上蓝白条纹比基尼与双马尾草帽灵基的「夏日枪狐」玉藻前将彩条沙滩遮阳伞飒爽地扛在肩头，未扣扣子的半透白色度假衬衫慵懒地滑落一侧香肩。细密海水珠沿着光洁锁骨与平坦小腹滑落，她单手叉腰朝你狡黠眨眼——「海边的玉藻可不会客气哦，御主准备好迎接盛夏的猛烈攻势了吗♡」",
+    "description": "正午晴空与巍峨积云映照着热带白沙海滩，玉藻前斜倚在插稳沙滩的彩条大阳伞下方的编制草席上，单手支地、另一手轻摇插着彩伞吸管的冰镇青椰，侧目望向浪花翻涌的碧海，神情慵懒俏皮。草席边放着防晒油、藤编手提篮与一只透明防水手机袋，沙地上散落着几枚贝壳、大框墨镜与半露沙面的彩色沙滩球，左侧澄澈浅浪泛着翡翠色泽，右侧则是高耸椰树与晴朗积云。",
     "outfitId": "summer_lancer_bikini",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "swimsuit"
     ],
@@ -37,33 +37,84 @@
       "r15"
     ],
     "promptTokens": [
-      "tropical white sand beach",
-      "sparkling turquoise surf",
-      "towering summer cumulus clouds",
-      "standing",
-      "striped beach parasol over shoulder",
-      "hand on hip",
-      "playful confident wink",
-      "slight blush",
-      "looking at viewer",
-      "water droplets on shoulders",
-      "wet skin",
+      "reclining",
+      "on elbow",
+      "looking to the side",
+      "playful smile",
+      "holding coconut",
+      "coconut drink",
+      "paper straw",
+      "beach mat",
+      "striped parasol",
+      "wicker basket",
+      "waterproof pouch",
+      "smartphone",
+      "sunglasses",
+      "seashells",
+      "beach ball",
+      "white sand",
+      "turquoise ocean",
+      "shallow waves",
+      "cumulus clouds",
+      "palm trees",
+      "tropical beach",
+      "summer",
+      "outdoors",
       "noon",
-      "bright tropical sunlight",
-      "warm rim light",
-      "cowboy shot",
-      "low angle",
-      "depth of field"
+      "bright sunlight",
+      "umbrella shade",
+      "high contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "kimono",
       "hakama",
       "tabi"
     ],
-    "promptProse": "Captured in a vibrant low-angle cowboy shot along sparkling turquoise tropical surf beneath towering summer cumulus clouds at noon, Tamamo-no-Mae stands resting a colorful striped beach parasol jauntily over one shoulder with her other hand on her hip, water droplets glistening on her shoulders as she flashes a playful, confident wink. Clear midday sunlight saturates the sea and sky.",
-    "animaCaption": "In a vibrant low-angle cowboy shot in sparkling turquoise surf under summer clouds, she stands resting a striped beach parasol over her shoulder with one hand on her hip and a playful sunlit wink.",
+    "promptProse": "She reclines lightly on one elbow across a woven reed beach mat beneath a tilted striped parasol, holding a fresh chilled green coconut with a colorful paper straw as she gazes out toward the sunlit surf with a playful, relaxed smile. Beside her on the mat sit a woven wicker beach basket, a bottle of tanning oil, and a smartphone sealed inside a clear waterproof pouch. Scattered across the bright white sand nearby are oversized sunglasses, a couple of smooth seashells, and a half-buried striped beach ball. Crystal-clear turquoise shallows and white foam roll across the left shore under towering summer cumulus clouds, while leaning coconut palms frame the bright sandy cove on the right. Intense tropical midday sun saturates the ocean and contrasts crisply with the cool shaded mat; captured from a slightly elevated three-quarter candid wide angle.",
+    "animaCaption": "Reclining lightly on one elbow over a woven beach mat under a striped parasol, she holds a chilled green coconut with a paper straw while gazing playfully out toward the turquoise surf. A wicker beach basket, tanning oil bottle, smartphone in a waterproof pouch, sunglasses, seashells, and a beach ball scatter across the mat and pale sand. Clear emerald shallows and towering summer cumulus clouds stretch across the left horizon while leaning palm trees brighten the right shore. Crisp tropical midday sunlight contrasts with cool parasol shade, framed from a slightly elevated three-quarter candid wide angle.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.1,
+      0.44,
+      0.96,
+      0.9
+    ],
+    "mossObjects": [
+      {
+        "caption": "Woven wicker beach basket, tanning oil bottle, and oversized sunglasses resting on a reed beach mat.",
+        "bbox": [
+          0.58,
+          0.1,
+          0.92,
+          0.42
+        ]
+      },
+      {
+        "caption": "Bright striped beach ball and smooth seashells half-buried in sun-bleached white sand at lower left.",
+        "bbox": [
+          0.76,
+          0.04,
+          0.99,
+          0.28
+        ]
+      },
+      {
+        "caption": "Colorful striped beach parasol canopy tilted against a vivid blue sky with towering white cumulus clouds.",
+        "bbox": [
+          0,
+          0.22,
+          0.28,
+          0.82
+        ]
+      }
+    ]
   }
 }

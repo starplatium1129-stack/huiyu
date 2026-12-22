@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "haruna_poolside_towel_cooling",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1765,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:12:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "haruna_poolside_towel_cooling",
-    "title": "西连寺春菜 · 校园泳池畔的清凉微风与毛巾",
+    "title": "西连寺春菜 · 校园泳池畔的清凉微风",
     "characterId": "sairenji_haruna",
     "outfitId": "school_swimsuit",
     "category": "夏日清凉",
-    "action": "坐在泳池瓷砖边沿，白毛巾自然搭在双肩，双手撑在身体两侧的池沿上；双脚浸入水中轻轻踢动，在脚边溅起小水花",
-    "camera": "medium shot, poolside angle, sparkling water surface",
-    "lighting": "盛夏明媚骄阳在波光粼粼的蔚蓝池水上折射出的跳动光斑",
+    "action": "坐在泳池瓷砖边沿，双手撑在池沿，双脚浸入水中轻踢溅起水花，低头看波光",
+    "camera": "slightly elevated three-quarter candid wide shot along pool edge, shallow depth of field，宽画幅",
+    "lighting": "bright summer afternoon sunlight with shimmering aqua pool caustics and crisp fence shadows",
     "location": "彩南高校室外游泳池畔蓝色防滑瓷砖地面",
-    "mood": "清纯夏日",
+    "mood": "refreshing, breezy, summery",
     "timeOfDay": "午后",
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "poolside",
       "swimming_pool",
@@ -31,33 +31,79 @@
     "coverageTags": [
       "iconic"
     ],
-    "description": "阳光炽烈的彩南高校泳池边。春菜身穿深蓝色的学校死库水泳装，胸前绣着工整的「西连寺」名牌。她坐在池边将双脚探入清凉的池水中轻轻踢起水花，一条雪白的毛巾披在柔弱的肩头。水滴顺着微湿的蓝紫色短发滑落，映照出少女纯净无瑕的初夏美感。",
+    "description": "午后阳光洒满彩南高校室外游泳池畔的蓝色防滑瓷砖。她坐在泳池边沿双手撑地，双脚浸在清凉池水中轻踢溅起水花，低头凝望粼粼波光。",
     "promptTokens": [
-      "school swimming pool",
-      "blue tiled poolside",
       "sitting on pool edge",
+      "hands braced back",
       "feet in water",
-      "kicking water",
-      "water splashes",
-      "hands resting on tiles",
-      "white towel on shoulders",
-      "wet skin",
-      "water droplets",
-      "gentle shy smile",
-      "looking at viewer",
-      "summer afternoon",
-      "bright sunlight",
-      "sparkling water reflections",
-      "medium shot",
-      "depth of field"
+      "looking down",
+      "off-camera gaze",
+      "splashing water droplets",
+      "blue pool tiles",
+      "rippling pool water",
+      "aqua caustics",
+      "sports bottle",
+      "folded linen cloth",
+      "swimming goggles",
+      "wet footprints",
+      "floating lane marker",
+      "chain-link fence",
+      "green ivy",
+      "white starting blocks",
+      "school building",
+      "cumulus clouds",
+      "summer sunlight",
+      "crisp shadows",
+      "dynamic splash",
+      "outdoor pool",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
-    "promptProse": "Framed horizontally in a refreshing poolside medium shot along the sunlit blue tiles of the school swimming pool, Haruna sits on the edge with a white towel draped over her shoulders and hands braced on the tiles beside her, dipping her feet into the clear water to send bright little splashes outward with a gentle blush. Sparkling summer sunlight dances across the pool surface and damp droplets.",
+    "promptProse": "Sitting relaxedly on the sunlit edge of a blue non-slip tiled pool deck with both hands braced flat behind her, she dips her feet into the sparkling water and looks downward at gentle splashes. A frosted plastic sports bottle, a neatly folded pale linen cloth, and a pair of swimming goggles rest on the warm tile margin beside her hip. Beaded wet footprints, stray fallen sakura leaves, and a tiny orange pool lane float bob nearby along the gutter edge. Chain-link school fencing draped in green ivy stretches along the left perimeter, bright white starting blocks rise on the right edge, and soft cumulus clouds drift above the school building in the background. Bright summer sunlight ignites crisp aqua water ripples against cool pale concrete shadows as shimmering droplets leap midair, framed in a slightly elevated three-quarter candid wide shot.",
     "negativeTokens": [
       "nsfw",
       "nude"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "In a sunlit poolside medium shot, she sits on the blue tiles with a white towel over her shoulders and hands braced on the edge, kicking small splashes in the clear pool with a gentle blush in bright summer light."
+    "animaCaption": "She sits on the blue tiled edge of an outdoor school pool with hands braced behind her, gazing downward as her feet gently splash the sparkling water. A frosted sports bottle, a folded linen cloth, and clear swimming goggles lie beside her on the warm tiles. Wet puddle marks, small stray leaves, and a floating orange lane marker drift along the rim. Ivy-covered fencing borders the left, white starting blocks sit on the right, and a school building rests under fluffy clouds behind. Crisp afternoon sun sparks bright aqua caustics against cool shadows as water droplets fly in a slightly elevated wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "frosted sports bottle, folded linen cloth, and goggles on blue tiles",
+        "bbox": [
+          0.6,
+          0.68,
+          0.85,
+          0.92
+        ]
+      },
+      {
+        "caption": "ivy-draped chain-link fence bordering the left side of pool",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.25
+        ]
+      },
+      {
+        "caption": "white starting block mounted beside sparkling aqua pool edge",
+        "bbox": [
+          0.22,
+          0.72,
+          0.58,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "misaki_mental_out_queen_gesture",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 401,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
-    "action": "白手套手指抵太阳穴施展心理掌握，星瞳狡黠，从容微笑",
+    "action": "坐在常盘台中庭雕花石凳上轻点遥控器望向侧方",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot",
+    "camera": "略高斜侧广角抓拍，前景纳入庭院花丛与石径",
     "category": "战斗高光",
     "characterId": "shokuhou_misaki",
     "coverageTags": [
@@ -17,32 +17,48 @@
       "iconic",
       "signature"
     ],
-    "description": "女王蜂缓缓抬起雪白的手套手指，轻轻抵在太阳穴旁——那是最优雅的支配手势。星形的瞳孔里闪过狡黠的光，常盘台的中庭在她的一次眨眼间秩序井然。米色毛衣背心与灰裙勾勒出从容的仪态，手提包里的遥控器排成一列，仿佛整个学园都是她的舞台——「心理掌握，全员听我指挥哦♪」",
+    "description": "阳光透过常盘台中庭的绿荫洒落在雕花石凳上，她优雅地坐着并将目光投向侧方喷泉，指尖轻按随身遥控器。",
     "id": "misaki_mental_out_queen_gesture",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "明亮校园阳光与中庭绿荫",
-    "location": "常盘台中学中庭",
-    "mood": "女王气场、游刃有余",
+    "lighting": "午后明亮自然日光穿过树叶形成斑驳光影与清透逆光",
+    "location": "常盘台中学阳光中庭花园",
+    "mood": "从容优雅，略带神秘掌控感",
     "negativeTokens": [],
     "outfitId": "official_tokiwadai_uniform",
-    "promptProse": "Misaki touches her temple with a gloved finger as she uses Mental Out, her remote-control bag at her side. Bright courtyard sunlight contrasts with green shade behind her.",
+    "promptProse": "She sits gracefully on a carved stone garden bench in the sunlit courtyard, looking off to the side toward the fountain while lightly pressing a sleek white remote control. A structured leather handbag, a ceramic teacup on a saucer, and a small unopened letter envelope rest neatly beside her on the stone ledge. Scattered white camellia petals, a dropped bookmark tassel, and faint leaf shadows dot the cobblestone path near her feet. Trimmed boxwood hedges and blooming rose arches rise to the left, while a tiered marble fountain and classical school colonnades stretch across the right background. Crisp afternoon sunlight pierces cool canopy shade as stray petals drift sideways across a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "standing",
-      "hand at temple",
-      "finger to temple",
-      "shoulder bag",
-      "star-shaped pupils",
-      "smirk",
-      "confident",
-      "looking at viewer",
-      "school courtyard",
-      "outdoors",
-      "afternoon",
-      "sunlight",
+      "1girl",
+      "solo",
+      "sitting",
+      "stone bench",
+      "looking to the side",
+      "confident smile",
+      "holding remote",
+      "remote control",
+      "courtyard",
+      "school garden",
+      "handbag",
+      "teacup",
+      "envelope",
+      "camellia petals",
+      "cobblestone path",
+      "boxwood hedges",
+      "rose arch",
+      "marble fountain",
+      "colonnade",
+      "tree shade",
       "dappled sunlight",
-      "medium shot"
+      "afternoon",
+      "bright outdoors",
+      "green foliage",
+      "relaxed posture",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "school_uniform",
@@ -55,7 +71,42 @@
       "iconic"
     ],
     "timeOfDay": "午后",
-    "title": "食蜂操祈 · 心理掌握的女王仪态",
-    "animaCaption": "Touching one white-gloved fingertip gracefully to her temple in the Tokiwadai courtyard, Misaki flashes a sly, regal smirk with star-shaped pupils as her remote-filled bag rests at her hip. Bright afternoon sunlight filters through leafy courtyard shade."
+    "title": "食蜂操祈 · 中庭石凳上的遥控轻点",
+    "animaCaption": "Sitting on a carved stone bench, she looks sideways toward the courtyard fountain while tapping a white remote control. A structured handbag, a teacup on a saucer, and a sealed envelope rest beside her on the bench. Fallen camellia petals and dappled leaf shadows dot the cobblestones near her feet. Boxwood hedges and rose arches frame the left, while a marble fountain and school colonnades fill the right background. Bright afternoon sunlight cuts through cool tree shade as loose petals drift past a slightly elevated wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tiered marble courtyard fountain glistening in sun",
+        "bbox": [
+          0.22,
+          0.68,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "trimmed boxwood hedge with blooming rose arch",
+        "bbox": [
+          0.06,
+          0.02,
+          0.64,
+          0.25
+        ]
+      },
+      {
+        "caption": "structured handbag and teacup resting on stone bench",
+        "bbox": [
+          0.54,
+          0.14,
+          0.75,
+          0.31
+        ]
+      }
+    ]
   }
 }

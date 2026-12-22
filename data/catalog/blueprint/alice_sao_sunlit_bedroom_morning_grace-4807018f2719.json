@@ -1,46 +1,96 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_sunlit_bedroom_morning_grace",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2003,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "alice_sao_sunlit_bedroom_morning_grace",
     "characterId": "alice_sao",
-    "title": "爱丽丝 · 晨曦微光中的金色温情",
+    "title": "爱丽丝 · 晨曦微光中的宁静侧影",
     "outfitId": "silk_sanctuary_nightgown",
     "category": "私密温存",
-    "description": "清晨阳光照进静谧卧室，身穿纯白丝质睡袍的爱丽丝坐在床沿，金色的发辫垂在微露的雪白肩头，回眸注视着醒来的爱人，目光充满毫无保留的眷恋。",
-    "recommendedSize": "832x1216",
-    "location": "serene sun-filled bedroom",
-    "action": "坐在床沿，金色的发辫垂在微露的雪白肩头，回眸注视着醒来的爱人，目光充满毫无保留的眷恋",
+    "description": "晨光洒满的木质卧房里，她坐在柔软的床沿轻轻撑着床褥，侧目望向被金色阳光照亮的雕花窗台与花瓶。",
+    "recommendedSize": "1536x960",
+    "location": "宁静明亮的晨光卧房",
+    "action": "坐在床沿轻撑床褥，侧目望向晨光洒落的雕花窗台",
     "timeOfDay": "day",
-    "lighting": "pristine morning sun rays illuminating flowing golden locks",
-    "camera": "close-up",
-    "mood": "神圣纯洁",
-    "promptProse": "Perched gracefully at the edge of a sunlit bed in soft morning light, Alice looks over her shoulder in a white silk gown, her lustrous golden braid catching the daybreak glow with an affectionate smile.",
+    "lighting": "柔和金色晨光斜穿过纱帘，在地板与白褥间铺出温暖明暗",
+    "camera": "略高角度四分之三侧拍，宽幅柔和景深",
+    "mood": "温柔、纯净、明朗",
+    "promptProse": "She sits perched along the edge of a carved timber bed with one palm resting on the linen mattress, looking sideways toward the sunlit windowsill. A tall ceramic pitcher holding freshly cut white lilies sits on the wooden sill beside billowing sheer curtains. A small folded handkerchief, a resting comb, and a tilted teacup clutter the bedside oak cabinet. Open arched windows frame rolling morning hills on the right background, while a rustic wooden wardrobe and woven tapestry fill the left wall. Radiant pale gold daylight contrasts softly against cool ivory shadows as sheer fabric sways gently in a slightly elevated candid wide shot.",
     "promptTokens": [
-      "sitting",
-      "on bed",
-      "white sheets",
-      "white nightgown",
-      "bare shoulders",
-      "braid",
-      "looking back",
-      "looking at viewer",
-      "gentle smile",
-      "bedroom",
-      "morning",
-      "sunlight",
-      "window light",
-      "close-up",
-      "over-the-shoulder"
+      "sitting on bed edge",
+      "leaning on palm",
+      "looking sideways",
+      "looking out window",
+      "off-camera gaze",
+      "sunlit bedroom",
+      "carved timber bed",
+      "linen mattress",
+      "ceramic pitcher",
+      "white lilies",
+      "sheer curtains",
+      "arched wooden window",
+      "bedside oak cabinet",
+      "wooden comb",
+      "folded linen cloth",
+      "small teacup",
+      "rustic wardrobe",
+      "woven tapestry",
+      "rolling morning hills",
+      "pale gold sunlight",
+      "cool ivory shadows",
+      "swaying fabric",
+      "peaceful atmosphere",
+      "fantasy cottage",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "soft natural light",
+      "serene morning"
     ],
-    "animaCaption": "Perched at the edge of the white-sheeted bed, she glances back over her bare shoulder with a tender morning smile. Clear daybreak sunlight catches her golden braid and the folds of her silk gown.",
+    "animaCaption": "She sits on the edge of a carved wooden bed leaning slightly on one palm, gazing sideways toward the bright windowsill. A ceramic pitcher of white lilies rests beside sheer billowing curtains on the sill. A wooden comb, a folded linen cloth, and a small teacup sit scattered on the bedside cabinet. Arched windows reveal soft morning hills on the right, while a rustic wardrobe anchors the left background. Warm pale gold sunlight contrasts with cool indoor shadows as the curtain drifts gently in a slightly elevated candid wide shot.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "negativeTokens": []
+    "negativeTokens": [],
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic pitcher with white lilies on sunlit arched windowsill",
+        "bbox": [
+          0.18,
+          0.7,
+          0.64,
+          0.95
+        ]
+      },
+      {
+        "caption": "bedside oak cabinet with wooden comb and small teacup",
+        "bbox": [
+          0.58,
+          0.04,
+          0.92,
+          0.23
+        ]
+      },
+      {
+        "caption": "rustic timber wardrobe resting against the left wall",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.22
+        ]
+      }
+    ]
   }
 }

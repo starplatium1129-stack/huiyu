@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "reze_chainsaw_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3260,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:53:39.052011800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "reze_chainsaw_lingerie_whisper",
     "characterId": "reze_chainsaw",
-    "title": "蕾塞 · 水花沉溺的引信耳语",
+    "title": "蕾塞 · 夏夜花火窗台上的侧畔耳语",
     "category": "私密内衣",
-    "action": "侧坐在窗台上，单手拉着脖颈上的黑项圈，紫黑短发随风轻拂，咬着下唇露出顽皮而危险的笑容，眼神勾魂摄魄。",
+    "action": "侧坐在微凉的窗台上微微后倚，手指轻搭在窗沿铁栏边，侧过脸静望远方夜空绽放的花火",
     "location": "老旧公寓高层露台窗台，远处夜空中依稀绽放着夏日祭典的绚烂花火",
     "timeOfDay": "夏夜花火大会的终章",
-    "lighting": "远方夜空中夏日烟花爆发出的红绿紫三色绚烂光华，将窗台边缘照耀得梦幻迷离",
-    "camera": "side view, medium shot",
-    "mood": "致命特工的危险罗曼史，甜美诱人与随时引爆的狂乱交织",
+    "lighting": "远处花火转瞬即逝的橙金与玫红闪光掠过轮廓，与室内幽蓝昏暗的夜影形成强烈反差",
+    "camera": "略低角度的斜侧广角抓拍，利用前景窗框营造偷窥般的电影景深层次",
+    "mood": "慵懒、危险而浪漫的夏夜余温",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "老旧公寓高层露台窗台，远处夜空中依稀绽放着夏日祭典的绚烂花火。侧坐在窗台上，单手拉着脖颈上的黑项圈，紫黑短发随风轻拂，咬着下唇露出顽皮而危险的笑容，眼神勾魂摄魄。 她微微抬眸轻语——“电次君……真的要逃跑吗？乡村的老鼠和城市的老鼠……今晚，你只想落入哪一只的陷阱里呢？”",
+    "description": "夏夜祭典的尾声，她侧坐在老旧公寓高层的露台窗台上，一手轻扶斑驳的水泥窗沿，偏头望向远处夜空中缓缓散开的彩色花火余烬。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,24 +40,37 @@
       "side_view"
     ],
     "promptTokens": [
-      "sitting",
-      "windowsill",
-      "touching choker",
-      "biting lip",
-      "playful smile",
-      "looking at viewer",
-      "wind",
-      "apartment window",
-      "fireworks",
-      "colorful night sky",
-      "city rooftops",
-      "night",
-      "side view",
-      "medium shot"
+      "perching on window ledge",
+      "looking away",
+      "off-camera gaze",
+      "hand on railing",
+      "concrete balcony ledge",
+      "rusted iron rail",
+      "aging apartment",
+      "summer fireworks",
+      "distant golden sparks",
+      "city rooftops at night",
+      "power lines",
+      "glass soda bottle",
+      "water condensation",
+      "aluminum ashtray",
+      "portable desk fan",
+      "stacked paperbacks",
+      "ceramic planter",
+      "peeling wallpaper",
+      "indigo night shadows",
+      "warm firework glow",
+      "drifting faint haze",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cinematic mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Perched sideways on the open windowsill of an old high-rise apartment as summer festival fireworks bloom overhead, Reze wears a smoky-violet sheer floral-lace cropped bralette, cheeky briefs, and her signature black velvet choker. Tugging lightly at the collar while biting her lip in a teasing, wistful smile, she catches colorful bursts of firework light.",
-    "animaCaption": "Perched sideways on an open apartment windowsill in a smoky-violet sheer floral-lace bralette and briefs, she tugs lightly at her black velvet pin choker while biting her lower lip with a playful, bittersweet smile. Bursting summer festival fireworks wash colorful light across the night sky.",
+    "promptProse": "She perches sideways on the narrow concrete ledge of an aging apartment balcony window, resting one palm against the rusted iron rail as she turns her head away toward distant summer fireworks. On the ledge and floor beside her sit a half-empty glass soda bottle with condensation, an aluminum ashtray, and a battered portable fan humming softly. Everyday clutter fills the edge of the room: stacked paperbacks near the doorway, a crumpled convenience store receipt, and a ceramic planter with wilting herbs. To the left, peeling indoor wallpaper fades into cool blue shadow, while the right opens past power lines toward sprawling city rooftops and bursting golden sparks across the night sky in the background. Fleeting warm firework bursts cut across deep indigo shadows as stray smoke drifts past the rail, captured in a low-angle three-quarter candid wide shot with cinematic depth of field.",
+    "animaCaption": "She sits sideways on a concrete apartment window ledge, hand resting on the rusted rail while looking away toward distant summer fireworks. A cool glass bottle, a small metal ashtray, and a worn portable fan sit close by. Stacked paperbacks, a stray receipt, and a dry ceramic planter add lived-in clutter. Peeling indoor walls darken the left side, while city rooftops, power lines, and fading golden fireworks fill the right background sky. Warm sparks flash against cool night shadows as faint haze drifts, framed in a low-angle three-quarter candid wide shot.",
     "nsfwTokens": [
       "purple lace bra",
       "sheer bralette",
@@ -68,6 +81,41 @@
       "bare shoulders"
     ],
     "nsfwProse": "She wears a smoky-violet sheer floral-lace cropped bralette and low-rise cheeky briefs paired with her black velvet pin-ring choker.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.1,
+      0.28,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "half-empty glass soda bottle with condensation on ledge",
+        "bbox": [
+          0.68,
+          0.64,
+          0.89,
+          0.77
+        ]
+      },
+      {
+        "caption": "worn portable fan resting beside stacked paperbacks",
+        "bbox": [
+          0.6,
+          0.04,
+          0.91,
+          0.24
+        ]
+      },
+      {
+        "caption": "ceramic planter with small herbs on the balcony corner",
+        "bbox": [
+          0.64,
+          0.79,
+          0.92,
+          0.95
+        ]
+      }
+    ]
   }
 }

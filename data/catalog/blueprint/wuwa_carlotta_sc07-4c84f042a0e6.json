@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_carlotta_sc07",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3207,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "坐于床沿单手轻拢滑落的真丝晨袍，羞赧侧目",
+    "action": "坐于白纱落地窗畔的床沿，单手轻扶膝头侧目望向晨光花园",
     "adult": false,
-    "animaCaption": "Sitting on the edge of a silk-draped bed beside sheer morning curtains, her ivory silk robe falls loosely open over a pink lace chemise and white thigh-highs as she looks over with a soft blush.",
-    "camera": "中景，平视，床沿与落地帘构图",
+    "animaCaption": "She sits along the edge of a carved ivory bed with one hand resting lightly on her knee, gazing sideways out the tall sheer-curtained window. A gilded side table holds a porcelain teacup and a crystal vase of white roses beside a folded soft blanket. A brass saucer, a tiny hairpin on a linen cloth, and fallen petals rest along the marble edge. Tall sunlit windows anchor the left wall, while ornate wall moldings and a framed mirror fill the right background. Warm pale gold morning light balances cool shaded corners as curtains sway in a slightly elevated candid wide shot.",
+    "camera": "略高角度四分之三侧拍，柔焦晨光宽景",
     "category": "索拉里斯私密",
     "characterId": "carlotta_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "r15_intimate"
     ],
-    "description": "清晨阳光透过薄纱落地帘照进莫塔里主卧，珂莱塔赤足坐在丝绸床沿，象牙白真丝晨袍领口微敞，露出玫瑰蕾丝衬裙与白丝美腿。",
+    "description": "莫塔里庄园宽敞的主卧落地窗边，她坐于白纱帘畔的床沿单手轻扶膝头，侧目望向晨光洒落的修剪花园。",
     "id": "wuwa_carlotta_sc07",
-    "lighting": "落地白纱帘透入的柔亮晨光与逆光发丝",
-    "location": "莫塔里庄园主卧落地窗边",
+    "lighting": "清晨柔和金白阳光穿透落地白纱帘，在雕花床沿与石材地面拉出温柔光带",
+    "location": "庄园主卧落地窗边",
     "mature": false,
-    "mood": "慵懒娇羞",
+    "mood": "静谧、优雅、清晨暖意",
     "negativeTokens": [
       "nude",
       "explicit"
@@ -29,30 +29,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "ivory_silk_robe_r15",
-    "promptProse": "Bathed in soft morning sunlight filtering through sheer white curtains, Carlotta sits on the edge of her bed in an unfastened ivory silk robe over a dusty-rose lace chemise and white thigh-high stockings.",
+    "promptProse": "She sits gracefully along the edge of a carved ivory bed beside tall sheer curtains with one palm resting lightly on her knee, looking sideways out toward the sunlit garden. A gilded side table holds a delicate porcelain teacup and a crystal vase filled with pale white roses beside a folded soft blanket. A tiny brass saucer, a stray pearl hairpin resting on a linen cloth, and scattered rose petals clutter the marble floor corner. Tall floor-to-ceiling windows flood the left wall with morning lawn light, while molded plaster panels and an ornate mirror anchor the right background. Radiant pale gold daylight contrasts softly with cool champagne shadows as sheer drapery drifts gently in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "long hair",
-      "earrings",
-      "white bathrobe",
-      "silk",
-      "unfastened",
-      "pink chemise",
-      "lace trim",
-      "white thighhighs",
-      "sitting on bed",
-      "crossed legs",
-      "hand on collarbone",
-      "blush",
-      "slight smile",
-      "looking at viewer",
-      "luxury bedroom",
+      "sitting on bed edge",
+      "hand on knee",
+      "looking out window",
+      "off-camera gaze",
+      "estate master bedroom",
+      "carved ivory bed",
       "sheer white curtains",
-      "morning",
-      "window light",
-      "soft lighting",
-      "medium shot"
+      "floor-to-ceiling window",
+      "gilded side table",
+      "porcelain teacup",
+      "crystal vase",
+      "white roses",
+      "folded soft blanket",
+      "brass saucer",
+      "linen cloth",
+      "rose petals",
+      "marble floor",
+      "plaster moldings",
+      "ornate mirror",
+      "sunlit garden view",
+      "pale gold sunlight",
+      "champagne shadows",
+      "swaying drapery",
+      "serene elegance",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "soft morning haze",
+      "refined interior"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "sitting on bed",
@@ -68,6 +78,41 @@
       "medium shot"
     ],
     "timeOfDay": "清晨",
-    "title": "珂莱塔 · 庄园主卧落地窗前真丝晨袍微敞"
+    "title": "珂莱塔 · 庄园主卧落地窗前的清晨光影",
+    "mossCharacterBox": [
+      0.17,
+      0.28,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall sheer-curtained window overlooking sunlit estate garden",
+        "bbox": [
+          0.05,
+          0.02,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "gilded side table with porcelain teacup and white rose vase",
+        "bbox": [
+          0.54,
+          0.69,
+          0.94,
+          0.95
+        ]
+      },
+      {
+        "caption": "ornate wall mirror mounted against molded right background",
+        "bbox": [
+          0.06,
+          0.72,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_neon_lounge_accomplice",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19145,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-20T18:13:29.843821700+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "remielle_dan_neon_lounge_accomplice",
     "characterId": "remielle_dan",
-    "title": "蕾米埃尔·丹 · 霓虹暗廊里的共犯邀约",
+    "title": "蕾米埃尔·丹 · 霓虹暗廊里的丝绒酒廊",
     "category": "暗黑魅惑",
-    "action": "在紫红霓虹交错的私密酒廊丝绒沙发上交叠修长双腿前倾，轻勾指尖朝你递出危险信号",
-    "location": "新艾利都暗街霓虹光影流转的私人丝绒卡座酒廊",
+    "action": "坐在紫红霓虹交错的丝绒沙发上交叠双腿，单手支颐侧望玻璃杯中光影",
+    "location": "霓虹光影流转的深夜私人丝绒卡座酒廊",
     "timeOfDay": "深夜",
-    "lighting": "霓虹紫红与电光青沿漆皮抹胸与网袜高光流动，暗调丝绒背景烘托强烈私密张力",
-    "camera": "medium shot, low angle across lounge sofa, dramatic neon rim light",
-    "mood": "坏女人气场全开、危险撩人又充满掌控感的午夜私语",
+    "lighting": "洋红与幽紫霓虹暗光搭配琥珀杯底反光",
+    "camera": "低角度斜侧广角抓拍，前排酒杯折射虚化",
+    "mood": "迷离微醺、暗夜优雅",
     "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "moody_night_scene",
     "animaStyleHint": "moody_night_scene",
-    "description": "私人酒廊的紫红霓虹透过百叶窗切出迷离光带，半透明全息短外套从蕾米埃尔·丹雪白的肩头滑落。她慵懒地靠在深色丝绒沙发中，交叠着套有精致网袜的修长双腿微微倾身靠近，纤细指尖朝你轻勾示意。粉紫双眸在暗光下宛如锁定猎物的宝石，唇畔弧度既危险又令人沉溺——「外面的眼睛太多了……坐近一点，我的共犯先生，让我听听你的秘密。」",
+    "description": "深夜暗街霓虹流转的私人丝绒卡座酒廊。她坐在紫红霓虹交错的丝绒沙发上交叠双腿，单手支颐侧望玻璃杯中流转光影。",
     "outfitId": "cyber_neon_clubwear",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -36,22 +36,35 @@
       "r15"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "dim cyberpunk private velvet lounge",
-      "magenta and violet neon venetian blind light",
-      "plush dark velvet sofa",
-      "sitting with legs crossed",
-      "matching black fishnet pantyhose on both legs",
-      "leaning forward teasingly",
-      "resting chin lightly on hand",
-      "alluring mischievous smirk",
-      "intense pink-violet gaze",
-      "looking at viewer",
-      "glossy neon rim highlights",
-      "medium shot",
-      "slight low angle",
-      "moody shallow depth of field"
+      "sitting in velvet booth",
+      "crossed legs",
+      "chin resting on palm",
+      "looking to the side",
+      "off-camera gaze",
+      "cut-glass rocks tumbler",
+      "melting ice cubes",
+      "amber cocktail",
+      "black marble table",
+      "slate coaster",
+      "brass stirrer",
+      "citrus peel garnish",
+      "glossy matchbook",
+      "tufted plum velvet",
+      "ribbed glass partition",
+      "magenta neon streaks",
+      "dim bottle shelves",
+      "private night lounge",
+      "moody bar interior",
+      "violet neon glow",
+      "obsidian shadows",
+      "high contrast night",
+      "faint indoor haze",
+      "glass refraction",
+      "low oblique angle",
+      "candid wide shot",
+      "foreground blur",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "swords",
@@ -61,10 +74,45 @@
       "asymmetrical stockings",
       "beckoning finger"
     ],
-    "promptProse": "Shot from a seductive slight low angle inside a dim private cyberpunk lounge streaked with magenta and violet neon light, Remielle Dan sits on a plush velvet sofa with crossed legs wearing matching black fishnet pantyhose on both legs, leaning forward with her chin resting lightly on one hand and locking onto the viewer with an alluring mischievous smirk.",
-    "animaCaption": "From a moody low-angle medium shot on a dark velvet lounge sofa lit by magenta and violet neon strips, she sits with crossed legs in matching black fishnet pantyhose, leaning forward with her chin resting lightly on one hand and smiling playfully at the viewer.",
+    "promptProse": "She sits reclined deep within a tufted plum velvet lounge booth with her legs crossed gracefully, propping her chin on one delicate palm while glancing sideways at swirling ice cubes inside a cut-glass rocks tumbler. A sleek black marble cocktail table before her displays a small crystal bowl of citrus twists beside a damp square slate coaster. Melting condensation droplets, a slender brass stirrer, and an unopened glossy matchbook lie casually along the glossy tabletop edge. On the left, frosted ribbed glass partitions bend flickering magenta alley neon into painterly streaks, while on the right shadowed paneled walls hold dim back-lit shelves of amber bottles. Moody violet and magenta neon washes sharply across rich velvet shadows as faint cigar-like haze catches stray beams, photographed from a low oblique candid wide view.",
+    "animaCaption": "She sits back in a plush plum velvet booth with crossed legs, resting her cheek on one hand while gazing aside into a neon-lit rocks glass. A dark marble table holds a frosted coaster, glowing ice cubes, and orange peels. Water droplets, a slim metal stirrer, and a paper matchbook clutter the polished dark edge. On the left, ribbed glass bends magenta neon streaks inside, while shadowed shelves of amber bottles recede rightward. Violet neon clashes with obsidian booth shadows as fine mist drifts slowly, framed from a low candid wide angle.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "faceted rocks glass holding glowing ice cubes and swirling amber drink",
+        "bbox": [
+          0.58,
+          0.48,
+          0.82,
+          0.64
+        ]
+      },
+      {
+        "caption": "ribbed frosted glass wall bending bright magenta neon alley light into streaks",
+        "bbox": [
+          0.08,
+          0.04,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "dimly lit lounge shelves lined with amber glass bottles in shadow",
+        "bbox": [
+          0.12,
+          0.7,
+          0.68,
+          0.94
+        ]
+      }
+    ]
   }
 }

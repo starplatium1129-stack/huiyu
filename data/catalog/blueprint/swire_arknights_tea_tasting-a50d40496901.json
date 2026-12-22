@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "swire_arknights_tea_tasting",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3112,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "swire_arknights_tea_tasting",
     "characterId": "swire_arknights",
     "outfitId": "tea_jade",
     "title": "诗怀雅 · 新茶试饮",
     "category": "泰拉日常",
-    "description": "她尝了一口新茶，先说香气不错，又把另一杯推给你，等着听你的评价。",
-    "location": "茶馆",
-    "action": "端杯品茶",
+    "description": "幽静典雅的传统茶馆里，阳光透过竹帘洒在深色红木茶案上。她端坐在圆凳前轻举青瓷品茗杯，微微低头细嗅清冽的乌龙新茶香气。",
+    "location": "refined traditional wooden teahouse with bamboo blinds",
+    "action": "坐在红木茶案前轻举青瓷茶杯品鉴乌龙新茶，低头闻香",
     "timeOfDay": "下午",
-    "lighting": "窗边散射光",
-    "camera": "中近景，茶杯和桌面清晰",
-    "mood": "放松",
+    "lighting": "warm directional sunlight slatted through bamboo blinds against cool shaded brick",
+    "camera": "slightly elevated three-quarter wide shot, candid framing, natural depth of field",
+    "mood": "calm, discerning, refined",
     "sceneTags": [
       "sitting",
       "holding tea cup",
@@ -25,33 +25,80 @@
       "window light",
       "medium close-up"
     ],
-    "promptProse": "Seated at a carved rosewood table in a private tea pavilion, Swire delicately raises a pale celadon cup of rare vintage oolong tea to her lips. A dark Yixing clay pot and an inscribed bamboo tea tray steam gently in the filtered daylight.",
-    "animaCaption": "Seated at a carved rosewood tea table in soft afternoon window light, she lowers a celadon cup with a pleased smile while nudging a freshly poured cup across the tray toward you.",
+    "promptProse": "She sits composed on a low wooden stool before a dark rosewood tea table, lifting a small celadon tasting cup close beneath her nose with eyes lowered to savor the aroma of fresh oolong. A clay Yixing teapot, a bamboo tea tray catching dark drips, and two open ceramic canisters of rolled tea leaves sit centered between her hands. Authentic teahouse clutter includes stray dry tea leaves spilled beside a brass scoop, a damp woven tea cloth, and a tiny wooden timer resting near the tray corner. Carved ink-wash scrolls and dark wooden shelving line the left wall, while sunlit bamboo blinds reveal lush courtyard foliage faintly visible along the right side. Golden striped sunlight contrasts against cool interior wood shadows as faint steam ribbons curl upward in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits on a wooden stool before a rosewood tea table, raising a tiny celadon cup while looking downward to savor the aroma of freshly brewed oolong. A clay teapot, slotted bamboo tray, and open leaf canisters fill the workspace. Spilled tea leaves, a brass scoop, a damp woven cloth, and a small timer add realistic texture. Wooden shelving and hanging scrolls line the left wall, while sunlit bamboo blinds glow on the right. Striped afternoon sunlight illuminates rising steam wisps against cool shaded timber in an elevated wide shot.",
     "promptTokens": [
-      "sitting",
-      "holding cup",
-      "teacup",
-      "teapot",
-      "tea tray",
-      "steam",
-      "gentle smile",
-      "looking at viewer",
-      "teahouse",
-      "wooden table",
-      "indoors",
-      "afternoon",
-      "window light",
-      "soft lighting",
-      "medium close-up",
-      "three-quarter view"
+      "sitting on wooden stool",
+      "holding celadon teacup",
+      "smelling tea aroma",
+      "looking down",
+      "off-camera gaze",
+      "rosewood tea table",
+      "Yixing clay teapot",
+      "slotted bamboo tray",
+      "ceramic leaf canisters",
+      "rolled oolong leaves",
+      "brass tea scoop",
+      "woven tea cloth",
+      "rising steam wisps",
+      "hanging ink scroll",
+      "wooden tea shelves",
+      "bamboo window blinds",
+      "striped sunlight",
+      "courtyard foliage",
+      "traditional teahouse",
+      "warm cool contrast",
+      "dark timber grain",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "natural depth of field",
+      "refined calm mood",
+      "artisan ceramics",
+      "dusty light shafts"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.24,
+      0.89,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "rosewood tea table with clay teapot and bamboo tray",
+        "bbox": [
+          0.56,
+          0.52,
+          0.94,
+          0.88
+        ]
+      },
+      {
+        "caption": "wooden tea shelves and hanging scroll along left wall",
+        "bbox": [
+          0.06,
+          0,
+          0.74,
+          0.23
+        ]
+      },
+      {
+        "caption": "sunlit bamboo window blinds glowing over courtyard greenery",
+        "bbox": [
+          0.05,
+          0.68,
+          0.54,
+          0.99
+        ]
+      }
+    ]
   }
 }

@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "alya_r18_shower_steam_translucent",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 785,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "全裸立于花洒水幕下，水珠顺着白皙肩颈与胸腹流淌，仰头轻抚锁骨",
+    "action": "坐在湿润的瓷砖矮凳上，低头静看落在手心的温热水珠",
     "adult": true,
     "adultArtistHint": "@rella",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "cowboy shot, eye level",
+    "camera": "略高角度四分之三宽幅取景，前景水雾与玻璃水珠虚化",
     "category": "成人",
     "characterId": "alisa_mikhailovna_kujou",
-    "description": "被浓郁水汽包裹的玻璃淋浴间内，温热的花洒水幕顺着艾莉银白湿发与玲珑曼妙的娇躯流淌而下。她抬手轻轻抚过优美的锁骨，眼波流转满是动情——「水流好舒服……但被你隔着玻璃这么一直看着，身体……反而变得更烫了。」",
+    "description": "夜晚充满水汽的现代浴室里，她坐在磨砂玻璃门旁的温润瓷砖长凳上，低头看着指尖接住的温热细水珠。",
     "id": "alya_r18_shower_steam_translucent",
     "kreaStyleHint": "",
-    "lighting": "soft diffused warm bathroom light filtered through steam",
-    "location": "现代浴室淋浴间",
-    "mood": "温润湿热与纯净诱惑",
+    "lighting": "顶部暖色防雾嵌灯穿透浓密水汽，在浅灰石纹瓷砖上晕出柔光",
+    "location": "水雾氤氲的现代瓷砖淋浴间",
+    "mood": "静谧、温润而放松",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -26,23 +26,38 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Viewed through the steamy shower glass, she tilts her face upward beneath the water with one hand at her collarbone. Warm bathroom light diffuses through the steam and outlines her wet hair.",
+    "promptProse": "She sits quietly on a smooth built-in ceramic shower bench beside the foggy glass partition, looking down as warm water droplets collect along her upturned palm. A brushed steel rain showerhead arcs overhead above matte slate wall tiles glistening with fine condensation streams. Everyday bathroom clutter includes two ceramic dispenser bottles in a recessed niche, a folded linen cloth resting on a dry teak shelf outside the glass, and faint soap bubbles draining slowly. To the left, frosted glass doors diffuse cool amber corridor light; to the right, a slatted floor drain collects steady rivulets below rising ribbons of steam. Soft warm overhead lighting contrasts with cool damp tile reflections as steam curls continuously upward, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "nude",
-      "shower",
-      "frosted glass",
-      "steam",
-      "wet hair",
-      "standing",
-      "looking up",
-      "hand on collarbone",
-      "cowboy shot",
-      "wet skin",
+      "sitting on bench",
+      "looking down",
+      "off-camera gaze",
+      "modern bathroom",
+      "shower room",
+      "foggy glass partition",
+      "warm water",
       "water droplets",
-      "warm lighting",
-      "backlighting"
+      "ceramic bench",
+      "slate wall tiles",
+      "brushed steel showerhead",
+      "condensation",
+      "recessed wall niche",
+      "ceramic dispenser bottles",
+      "folded linen cloth",
+      "teak shelf",
+      "slatted floor drain",
+      "rising steam",
+      "water vapor",
+      "soft overhead light",
+      "damp tile reflection",
+      "warm and cool contrast",
+      "tranquil atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "shower",
@@ -54,7 +69,42 @@
       "intimate"
     ],
     "timeOfDay": "夜晚",
-    "title": "艾莉莎·米哈伊洛夫娜·九条 · 浴室水汽·湿发与薄透水痕",
-    "animaCaption": "Her face tilts into the water, one hand resting at her collarbone behind the steamy glass."
+    "title": "艾莉莎 · 浴室水汽与暖灯",
+    "animaCaption": "She sits on a built-in ceramic bench beside a foggy glass partition, looking down at warm water droplets pooling on her palm. A brushed steel showerhead rises above glistening slate wall tiles. Ceramic dispenser bottles fill a wall niche, and a folded linen cloth rests on a dry teak shelf. Frosted glass glows dimly on the left, while a slatted drain gathers water rivulets on the right. Warm overhead light contrasts with cool damp tile reflections as steam drifts upward, captured in an elevated wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "foggy glass shower partition covered in condensation streaks",
+        "bbox": [
+          0.12,
+          0.04,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "recessed tile niche holding two ceramic dispenser bottles",
+        "bbox": [
+          0.28,
+          0.68,
+          0.56,
+          0.88
+        ]
+      },
+      {
+        "caption": "folded linen cloth resting on dry teak shelf",
+        "bbox": [
+          0.62,
+          0.7,
+          0.82,
+          0.94
+        ]
+      }
+    ]
   }
 }

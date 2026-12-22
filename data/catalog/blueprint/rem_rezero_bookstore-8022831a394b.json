@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_bookstore",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 438,
   "createdAt": null,
-  "updatedAt": "2026-11-29T14:58:32.284726700+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "rem_rezero_bookstore",
     "title": "雷姆 · 街角书店",
     "category": "现代日常",
     "characterId": "rem_rezero",
-    "description": "午后静谧的街角书店里，雷姆站在厚厚的烹饪食谱书架前，极其认真地比对着异世界各地的特色炖肉菜谱。察觉到你在身旁，她转过脸认真地向你请教——「昴君家乡特产的蛋包饭……雷姆查了好多资料，今晚一定要为昴君做出一模一样的味道！」",
-    "location": "街角书店",
-    "action": "认真挑选食谱",
+    "description": "午后安静温馨的街角书店，阳光穿过磨砂橱窗洒在木质书架间。她轻倚在食谱区书架旁，低头认真翻看打开的插图食谱书页。",
+    "location": "阳光通透的午后街角独立书店",
+    "action": "轻倚在街角书店木质书架旁，低头认真翻看插图食谱书页",
     "timeOfDay": "午后",
-    "lighting": "柔和自然光",
-    "camera": "medium shot, slightly high-angle side three-quarter view along the wooden bookstore shelves",
-    "mood": "认真专注",
+    "lighting": "斜射进街边橱窗的自然日光与柔和室内木色反光",
+    "camera": "略高过道三分之二斜拍广角，前排书脊虚化",
+    "mood": "安静温婉、充满生活气息",
     "sceneTags": [
       "bookstore",
       "cookbook",
@@ -28,30 +28,81 @@
       "three_quarter_view",
       "side_angle"
     ],
-    "promptProse": "Captured from a cozy slightly high side three-quarter angle along the narrow bookstore aisle, Rem pauses with an open cookbook in her hands, one finger holding her place on an illustrated recipe as she turns fondly toward the viewer in clear daylight.",
+    "promptProse": "She leans gently against the warm oak frame of a tall bookstore shelf along a quiet aisle, cradling an open illustrated cookbook between both hands while looking down closely at the bright printed recipes. A wheeled wooden step stool stands slightly askew beside her lower leg, topped with a small cardboard box of newly unpacked paperbacks. Handwritten shelf talker cards, dangling twine price tags, and a faint smudge of chalk on the aisle marker add lived-in bookstore detail. On the left, floor-to-ceiling rows of colorful spines run steadily toward a frosted glass entrance washed in bright afternoon sun, while on the right wooden display tables hold stacked culinary magazines. Airy daylight meets warm chestnut shadows down the narrow passage as a page turns cleanly between her fingers, photographed from a slightly elevated candid wide angle.",
     "promptTokens": [
-      "cookbook",
-      "reading",
-      "page turning",
-      "bookshelf",
-      "bookstore",
-      "daylight",
-      "open cookbook",
-      "finger on page",
-      "looking at viewer",
-      "medium shot",
-      "slightly high angle",
+      "leaning on bookshelf",
+      "holding open book",
+      "looking down",
+      "off-camera gaze",
+      "illustrated cookbook",
+      "turning paper page",
+      "tall oak bookshelves",
+      "colorful book spines",
+      "wooden step stool",
+      "cardboard book box",
+      "handwritten shelf cards",
+      "paper bookmarks",
+      "display table",
+      "culinary magazines",
+      "frosted glass doorway",
+      "independent bookstore",
+      "narrow reading aisle",
+      "warm wood floor",
+      "afternoon daylight",
+      "soft indoor shadows",
+      "natural warm bounce",
+      "floating dust",
+      "quiet urban afternoon",
+      "cozy atmosphere",
+      "slightly elevated angle",
       "three-quarter view",
-      "side angle"
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "casual",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Viewed from a quiet slightly high side three-quarter angle between wooden bookstore shelves, Rem holds an open illustrated cookbook with one finger marking a recipe and turns warmly toward the viewer beside her. Soft afternoon daylight spills across the pages."
+    "animaCaption": "She leans calmly against a sturdy wooden shelf inside a cozy corner bookstore, holding open an illustrated cookbook and looking down attentively at the colorful pages. A low wooden step stool sits beside her feet near neatly stacked unread volumes on the bottom tier. Hand-lettered section cards, thin paper bookmarks, and curled price stickers decorate the worn shelf edges. Leftward rows of crowded bookshelves guide the eye toward bright frosted storefront glass, while low tables of magazines fill the shaded right side. Gentle afternoon sunbeams cross rich wood shadows as soft dust dances in the aisle, framed from a slightly elevated candid wide view.",
+    "mossCharacterBox": [
+      0.12,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "open illustrated cookbook with bright photographs held flat near wooden shelves",
+        "bbox": [
+          0.42,
+          0.38,
+          0.62,
+          0.58
+        ]
+      },
+      {
+        "caption": "low wooden bookstore step stool resting on polished floorboards beside paperbacks",
+        "bbox": [
+          0.68,
+          0.14,
+          0.92,
+          0.32
+        ]
+      },
+      {
+        "caption": "crowded rows of colorful printed book spines receding toward frosted sunlit door",
+        "bbox": [
+          0.08,
+          0.04,
+          0.72,
+          0.28
+        ]
+      }
+    ]
   }
 }

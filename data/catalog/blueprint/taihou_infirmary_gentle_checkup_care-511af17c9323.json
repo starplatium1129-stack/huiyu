@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "taihou_infirmary_gentle_checkup_care",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1078,
   "createdAt": null,
-  "updatedAt": "2026-12-20T09:56:49.046962+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "taihou_infirmary_gentle_checkup_care",
-    "title": "大凤 · 私密保健室的贴身诊疗",
+    "title": "大凤 · 保健室诊查桌前的细心记录",
     "category": "制服医护",
     "characterId": "taihou_azur",
     "outfitId": "school_nurse",
     "coverageTags": [
       "nurse"
     ],
-    "description": "拉紧遮光帘的港区医务室诊查床前，大凤身穿粉色紧身护士超短裙，领口敞开露出惹火深沟。她将银色的听诊器贴在指挥官心口处，自己饱满柔软的巨乳却有意无意地压在对方的手臂上。她吐气如兰地贴近耳畔轻语——「指挥官大人的心跳……好快呢。是不是因为只有大凤在身边而感到兴奋了呢？」",
-    "location": "港区医务室病床遮帘内",
-    "action": "在诊查床边弯腰倾身，一手握听诊器贴近对方胸前，一手撑在床沿稳定身体，眼神迷离",
+    "description": "港区医务室柔和帘幕光影内，她坐在诊查床旁的圆凳上低头整理病历夹与听诊器。",
+    "location": "下午阳光穿过淡色布帘的港区医务室诊查隔间内",
+    "action": "坐在医务室诊查床旁金属圆凳上，低头整理听诊器软管并在病历夹上做记录",
     "timeOfDay": "下午",
-    "lighting": "白布帘过滤出的柔和苍白冷光与肌肤粉红暖色",
-    "camera": "medium shot, pov, face and stethoscope hand visible",
-    "mood": "暧昧撩人",
+    "lighting": "淡米色遮帘过滤出柔软温暖的下午漫射日光，金属托盘泛起清晰微光",
+    "camera": "略高机位四分之三广角抓拍，利用前景帘幕边缘营造纵深与私密感",
+    "mood": "安静细致、温和安心",
     "sceneTags": [
       "infirmary",
       "nurse",
@@ -34,24 +34,73 @@
       "looking_at_viewer",
       "twintails"
     ],
-    "promptProse": "Standing beside the examination bed and leaning forward in the curtained infirmary, Taihou presses the stethoscope forward with one hand while bracing her free hand on the bed edge, gazing intently at the viewer in pale curtain-filtered light.",
+    "promptProse": "She sits calmly on a round swivel stool beside an examination bed inside a curtained harbor infirmary, looking down intently as she straightens a stainless stethoscope curled beside an open aluminum medical clipboard. A wheeled stainless instrument tray holding glass disinfectant bottles and neatly rolled gauze sits directly to one side of the crisp bedsheet. A ballpoint pen rests across the lined chart paper, a slightly crinkled thermometer pouch waits next to a box of cotton swabs, and a clean step stool sits near her feet. Translucent beige privacy curtains illuminated by late afternoon sun enclose the left side, while the tidy white examination bed and a pale wood medicine cabinet occupy the right. Soft curtain-filtered daylight contrasts with cool shaded folds beneath the bed as a faint breeze ripples the lower curtain hem in an elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "standing",
-      "leaning forward",
-      "stethoscope",
+      "harbor infirmary",
+      "privacy curtains",
+      "sitting on stool",
+      "looking down",
       "examination bed",
-      "infirmary",
-      "pov",
-      "medium shot",
-      "listening",
-      "holding stethoscope",
-      "hand on bed",
-      "looking at viewer",
-      "curtain light"
+      "stainless stethoscope",
+      "medical clipboard",
+      "chart paper",
+      "ballpoint pen",
+      "wheeled instrument tray",
+      "disinfectant bottles",
+      "rolled gauze",
+      "cotton swabs",
+      "step stool",
+      "medicine cabinet",
+      "crisp white sheets",
+      "afternoon sunlight",
+      "filtered daylight",
+      "soft shadows",
+      "gentle breeze",
+      "calm atmosphere",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "indoor clinic",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "compositionIntent": "single",
-    "animaCaption": "Leaning forward beside the examination bed, she holds the stethoscope toward the viewer with one hand while bracing her other palm on the bed edge."
+    "animaCaption": "She sits on a round stool beside a harbor infirmary examination bed, gazing down carefully as she arranges a stethoscope next to an open medical clipboard. A wheeled stainless tray holding glass bottles and rolled gauze stands within reach beside the crisp mattress. A pen rests on the chart sheet, an opened thermometer pouch sits by cotton swabs, and a low step stool waits near her feet. Sunlit privacy curtains hang softly to the left, while the white bed and pale medicine cabinet fill the right. Warm filtered daylight meets cool under-bed shadow as the curtain sways in an elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.32,
+      0.88,
+      0.61
+    ],
+    "mossObjects": [
+      {
+        "caption": "wheeled stainless instrument tray with glass bottles and rolled gauze",
+        "bbox": [
+          0.46,
+          0.66,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "translucent beige privacy curtain illuminated softly by afternoon sun",
+        "bbox": [
+          0.06,
+          0.02,
+          0.9,
+          0.24
+        ]
+      },
+      {
+        "caption": "low white clinic step stool positioned beside examination bed frame",
+        "bbox": [
+          0.74,
+          0.34,
+          0.92,
+          0.56
+        ]
+      }
+    ]
   }
 }

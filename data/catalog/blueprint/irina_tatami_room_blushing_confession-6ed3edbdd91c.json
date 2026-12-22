@@ -1,41 +1,54 @@
 {
   "kind": "blueprint",
   "id": "irina_tatami_room_blushing_confession",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2223,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-22T03:52:17.365591300+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "irina_tatami_room_blushing_confession",
     "characterId": "irina_shidou",
     "outfitId": "kuoh_academy_uniform",
-    "title": "紫藤伊莉娜 · 和室榻榻米的驹王制服解衣圣愿",
+    "title": "紫藤伊莉娜 · 榻榻米和室的静夜祈愿",
     "category": "私密温存",
-    "description": "日式和室的静谧卧房内，微风拂过纸拉门。伊莉娜身着驹王学园女生制服端坐于榻榻米上，白衬衫纽扣微解，展露出优美光洁的肩颈线条。栗色双马尾搭在身前，少女双手合十紧扣着胸前的纯银十字架项链，脸颊与耳根透着熟透苹果般的红晕，琥珀色的清澈眸子带着羞怯却坚毅的决意，静静迎着前方的目光。",
-    "recommendedSize": "832x1216",
-    "location": "traditional Japanese bedroom with tatami and sliding doors",
-    "action": "栗色双马尾搭在身前，少女双手合十紧扣着胸前的纯银十字架项链，脸颊与耳根透着熟透苹果般的红晕",
+    "description": "传统日式榻榻米和室内灯光温黄，她端坐在坐垫上双手紧扣纯银十字架，微红脸颊侧首望向障子纸门。",
+    "recommendedSize": "1536x960",
+    "location": "铺设榻榻米与障子纸门的传统日式和室",
+    "action": "安静跪坐在榻榻米草垫上，双手合十轻扣纯银十字架，脸颊微红地侧首望向透进月色的障子纸门",
     "timeOfDay": "night",
-    "lighting": "soft diffused amber ambient lantern light casting tender highlights",
-    "camera": "medium shot, eye level",
-    "mood": "神圣与反差",
-    "promptProse": "Inside a serene tatami room lit softly by a paper lantern beside the shoji screens, Irina sits upright clasping her silver cross pendant against her chest with a shy, resolute gaze and flushed ears.",
+    "lighting": "低矮和纸落地灯散发柔和暖橘光晕，与纸门外清冷青蓝庭院月色形成静雅反差",
+    "camera": "略低斜侧广角抓拍，将榻榻米纹理、矮木桌与和室纵深层次细腻展现",
+    "mood": "纯情、害羞、静雅和风",
+    "promptProse": "She kneels shyly upon a woven floor cushion inside a traditional tatami bedroom, clasping a slender silver cross pendant gently in folded hands while turning her blushing gaze sideways toward the moonlit shoji sliding doors. Fragrant woven straw mats, a low dark timber tea table, and a softly glowing square paper floor lantern shape the serene interior. Two ceramic teacups, a small folded linen cloth, and a lacquered tray rest neatly beside the corner of the table. Translucent paper shoji screens reveal faint bamboo silhouettes on the left, an alcove holding a hanging calligraphy scroll sits right, and dark wooden beams frame the quiet background. Warm amber paper-lantern glow contrasts richly with cool silvery moonlight outside the screens as calm night air stills the room, framed in a slightly low three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "sitting",
-      "seiza",
+      "kneeling on cushion",
       "clasped hands",
-      "cross necklace",
-      "heavy blush",
-      "looking at viewer",
-      "tatami",
-      "japanese room",
-      "shoji",
-      "paper lantern",
-      "warm lighting",
-      "medium shot"
+      "holding silver cross",
+      "looking sideways",
+      "woven tatami mat",
+      "shoji sliding doors",
+      "low timber table",
+      "paper floor lantern",
+      "ceramic teacups",
+      "folded linen cloth",
+      "lacquered tray",
+      "bamboo silhouettes",
+      "hanging scroll alcove",
+      "dark wood beams",
+      "traditional Japanese room",
+      "warm amber lantern",
+      "cool silvery moonlight",
+      "warm and cool contrast",
+      "quiet night air",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "serene shy mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Sitting neatly on the quiet tatami room mats with both hands clasped tightly around her silver cross necklace, she meets the viewer's eyes with an earnest crimson blush as the top buttons of her Kuoh Academy white shirt hang undone beneath her black capelet.",
+    "animaCaption": "She kneels gently on a woven cushion inside a tatami room, clasping a silver cross pendant while looking sideways toward moonlit shoji doors. Straw tatami mats, a low wooden table, and a warm paper floor lantern anchor the calm space. Two ceramic teacups, a folded linen cloth, and a lacquered tray rest neatly near the corner. Shoji screens show bamboo shadows on the left, a scroll alcove sits right, and dark wood beams frame the rear. Warm lantern glow contrasts smoothly with silvery moonlight beyond the paper, captured in a low three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -51,6 +64,41 @@
       "pleated skirt",
       "black thighhighs"
     ],
-    "nsfwProse": "She wears her Kuoh Academy uniform with the white blouse unbuttoned at the collar to show her bare collarbone beneath the black shoulder capelet, magenta pleated skirt, and black thigh-high stockings."
+    "nsfwProse": "She wears her Kuoh Academy uniform with the white blouse unbuttoned at the collar to show her bare collarbone beneath the black shoulder capelet, magenta pleated skirt, and black thigh-high stockings.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.87,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "moonlit shoji sliding door revealing faint bamboo silhouettes",
+        "bbox": [
+          0.06,
+          0.02,
+          0.8,
+          0.26
+        ]
+      },
+      {
+        "caption": "glowing square paper floor lantern beside alcove",
+        "bbox": [
+          0.48,
+          0.72,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "low timber table with ceramic teacups and lacquered tray",
+        "bbox": [
+          0.64,
+          0.14,
+          0.95,
+          0.4
+        ]
+      }
+    ]
   }
 }

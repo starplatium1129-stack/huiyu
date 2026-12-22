@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_r18_parlor_desk_doggystyle",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 30,
   "createdAt": null,
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "hu_tao_r18_parlor_desk_doggystyle",
-    "title": "胡桃 · 红木书案的墨香与绯红微醺",
+    "title": "胡桃 · 红木书案的墨香与暖灯",
     "category": "成人",
     "characterId": "hu_tao",
-    "description": "往生堂深处的堂主书房内，窗外竹影摇曳。胡桃端坐在光洁厚重的红木书案边缘，一身利落修身的黑红相间短旗袍衬出轻盈腰身与修长美腿，黑色长袜勾勒出优美腿型。她单手支着案上的账本，另一手拈着毛笔笔杆点在唇间，面颊带着浅浅微醺的绯红，梅花眸中波光荡漾——「哎呀，今晚的账本好像怎么算都不对……要不，你亲自过来帮本堂主核对一遍？」",
-    "location": "往生堂红木书案边缘长椅旁",
-    "action": "端坐红木书案边，单腿轻踩脚踏，一手撑桌一手持毛笔抵唇，歪头笑睨观众",
+    "description": "深夜的往生堂书房墨香幽远，她端坐于红木书案旁的木凳上，一手轻握毛笔抵在唇边望向宣纸诗笺。",
+    "location": "往生堂红木书案边缘的长椅旁",
+    "action": "端坐在红木书案边的木凳上，一手轻撑桌面，一手持毛笔轻抵唇畔低头凝视案上微干的诗稿",
     "timeOfDay": "深夜",
-    "lighting": "书案红烛暖光与窗外竹影月华",
-    "camera": "slightly low dutch angle, three-quarter deskside perspective, cowboy shot, depth of field",
-    "mood": "少女堂主工作之余的俏皮调侃与亲密",
+    "lighting": "案头暖色宫灯照亮宣纸与砚台，四周高耸的深木书架浸在幽蓝静夜影中",
+    "camera": "略低斜侧广角抓拍，将书案文房道具、人物侧影与身后牌匾纵深结合",
+    "mood": "俏皮、雅致、夜深人静",
     "sceneTags": [
       "wangsheng_parlor",
       "mahogany_desk",
@@ -31,32 +31,43 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Framed from a slightly low, gently tilted three-quarter angle beside the mahogany desk at night, Hu Tao perches atop the polished wood in crimson-and-black lace lingerie, garter straps, and black stockings, bracing one hand on the edge while touching a calligraphy brush to her lips with a playful blush in warm red candlelight.",
+    "promptProse": "She sits perched on a dark wooden bench beside a polished rosewood writing desk, resting one elbow lightly along the edge while holding a bamboo calligraphy brush near her chin and looking down at an unfinished ink scroll. A carved inkstone, brass paperweights, and a softly glowing paper desk lantern illuminate the smooth timber workspace. Crumpled draft sheets, a small ceramic brush rest, and an open ledger notebook clutter the corner near her resting hand. Tall dark lattice screens filter cool moonlight across the left wall, ceiling-high wooden scroll racks fill the right side, and hanging crimson banners recede into the dim background. Warm amber lantern light contrasts richly against deep charcoal shadows as gentle incense smoke wisps slowly upward, framed in a slightly low three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "sitting",
-      "wooden desk",
-      "leaning forward",
-      "holding brush",
-      "mischievous smile",
-      "blush",
-      "looking at viewer",
-      "parlor",
-      "scrolls",
-      "red candles",
-      "warm lantern light",
-      "cowboy shot",
-      "from below",
-      "slightly low angle",
-      "dutch angle",
+      "sitting on bench",
+      "leaning on desk",
+      "holding calligraphy brush",
+      "looking down",
+      "rosewood writing desk",
+      "ink scroll",
+      "carved inkstone",
+      "brass paperweight",
+      "paper desk lantern",
+      "crumpled draft sheets",
+      "ceramic brush rest",
+      "open ledger",
+      "lattice screen",
+      "moonlight spill",
+      "scroll racks",
+      "hanging crimson banners",
+      "ancient study room",
+      "warm amber glow",
+      "charcoal shadows",
+      "incense smoke",
+      "timber interior",
+      "polished wood grain",
+      "low-angle view",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "literary night mood",
+      "warm and cool contrast"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -76,7 +87,42 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Framed from a slightly low, gently tilted three-quarter deskside angle in crimson-and-black lace lingerie and stockings, she props one foot on the footrest and touches a brush to her lips. Warm red candlelight glows across antique scrolls behind her.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits on a dark wooden bench beside a rosewood desk, resting one elbow down while holding a calligraphy brush near her chin and looking at an ink scroll. A carved inkstone, brass weights, and a glowing paper lantern anchor the cluttered writing surface. Draft papers, a ceramic brush rest, and an open ledger sit scattered nearby. Lattice screens let cool moonlight enter on the left, scroll racks rise right, and hanging banners darken behind. Warm lantern glow contrasts with deep ink shadows as faint incense rises slowly, captured in a low three-quarter candid wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.3,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "rosewood desk corner with glowing lantern and inkstone",
+        "bbox": [
+          0.44,
+          0.04,
+          0.88,
+          0.34
+        ]
+      },
+      {
+        "caption": "wooden scroll racks stacked with rolled manuscripts",
+        "bbox": [
+          0.08,
+          0.72,
+          0.84,
+          0.96
+        ]
+      },
+      {
+        "caption": "latticed window screen glowing softly with cool moonlight",
+        "bbox": [
+          0.06,
+          0.03,
+          0.48,
+          0.24
+        ]
+      }
+    ]
   }
 }

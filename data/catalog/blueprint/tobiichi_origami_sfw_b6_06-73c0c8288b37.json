@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_sfw_b6_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 95,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:55:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "tobiichi_origami_sfw_b6_06",
     "title": "鸢一折纸 · 夏日祭的射击摊",
     "category": "日常生活",
     "characterId": "tobiichi_origami",
     "outfitId": "sfw_school",
-    "description": "祭典射击摊，她以精密到可怕的枪法横扫奖品，摊主脸色发青；抱着赢来的玩偶转身递出去时依然面无表情：「给你。」",
-    "location": "夏祭游戏摊奖品架前",
-    "action": "双手将赢来的玩偶递向画外同行者，软木弹玩具枪平放在射击摊柜台上",
+    "description": "灯笼通明的夏祭射击摊前，她微微俯身靠着木制柜台，软木气枪规整放好，双手低头端详赢来的小毛绒玩偶。",
+    "location": "傍晚或夜间挂满纸灯笼、奖品架琳琅满目的夏日祭射击摊前",
+    "action": "俯身靠在夏祭射击摊木质柜台边缘，低头双手端详刚赢来的小毛绒玩偶",
     "timeOfDay": "傍晚或夜间",
-    "lighting": "lantern",
-    "camera": "charming eye-level medium shot before lantern-lit summer festival shooting stall",
-    "mood": "自然日常",
+    "lighting": "暖红与琥珀色纸灯笼近景照明，与远处夜空深蓝暮色形成浓郁节庆对比",
+    "camera": "略高机位四分之三广角抓拍，将奖品木架、木台与热闹祭典灯火纳入景深，横图构图",
+    "mood": "冷静反差萌、热闹温馨",
     "sceneTags": [
       "festival",
       "stuffed_toy",
@@ -31,29 +31,40 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "Framed in a charming eye-level medium shot before a lantern-lit summer festival shooting stall stacked with prizes, Origami stands with the cork rifle laid neatly on the counter, extending a newly won plush toy toward the viewer with both hands and an utterly composed, deadpan expression. Warm paper lanterns cast cheerful golden glow across the night stall.",
+    "promptProse": "She leans forward gently against the worn wooden counter of a lantern-lit summer festival shooting stall, looking down intently as she holds and examines a small newly won plush mascot with both hands. A wooden cork rifle rests neatly aligned on the scarred counter beside a small tin saucer containing two leftover cork pellets. Loose festival ticket stubs, a folded paper fan, and a small vinyl pouch sit next to the booth edge near her feet, while stray confetti clings to the damp gravel lane. Tiered wooden prize shelves crowded with boxed sweets and colorful plush dolls rise to the left, while glowing red-and-white paper lanterns guide the eye down a bustling evening lane on the right. Warm amber lantern glow contrasts sharply with deep twilight indigo as gentle evening smoke drifts past in a slightly elevated three-quarter candid wide shot with soft bokeh.",
     "promptTokens": [
       "summer festival",
-      "shooting game stall",
+      "shooting gallery stall",
+      "wooden counter",
+      "leaning on counter",
+      "looking down",
+      "small plush toy",
+      "cork rifle",
+      "cork pellets",
+      "tin saucer",
       "prize shelves",
-      "cork rifle on counter",
-      "standing",
-      "offering stuffed plush toy",
-      "both hands",
-      "looking at viewer",
-      "deadpan composed expression",
-      "night",
-      "hanging paper lanterns",
-      "warm festival lantern glow",
-      "colorful night bokeh",
-      "medium shot",
-      "eye level",
-      "depth of field"
+      "boxed sweets",
+      "paper lanterns",
+      "ticket stubs",
+      "folded paper fan",
+      "vinyl pouch",
+      "gravel lane",
+      "evening festival",
+      "warm amber light",
+      "deep indigo twilight",
+      "lantern bokeh",
+      "festive smoke",
+      "nostalgic atmosphere",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "slice of life",
+      "photo background"
     ],
     "negativeTokens": [
       "rifle in hands"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -61,6 +72,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In an eye-level medium shot before a lantern-lit festival shooting stall, she stands with a cork rifle on the counter offering a won plush toy with both hands and a calm deadpan expression in warm lantern glow."
+    "animaCaption": "She leans against the wooden counter of a festival shooting stall, looking down at a newly won plush toy. A neatly laid cork rifle and a tiny tin saucer of spare cork pellets rest directly on the counter in front of her. Scattered paper ticket stubs, a folded festival fan, and a small vinyl pouch near her feet bring authentic stall texture. Packed wooden prize shelves line the left side, while rows of glowing paper lanterns recede along the evening festival lane on the right. Warm amber glow contrasts against deep blue twilight in an elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden cork rifle resting neatly beside a tin saucer of pellets on counter",
+        "bbox": [
+          0.6,
+          0.56,
+          0.78,
+          0.84
+        ]
+      },
+      {
+        "caption": "tiered wooden prize shelves packed with colorful plush toys and boxed sweets",
+        "bbox": [
+          0.08,
+          0.04,
+          0.74,
+          0.3
+        ]
+      },
+      {
+        "caption": "row of glowing red and white paper lanterns hanging above festival stall",
+        "bbox": [
+          0.05,
+          0.64,
+          0.34,
+          0.96
+        ]
+      }
+    ]
   }
 }

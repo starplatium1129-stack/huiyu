@@ -1,43 +1,55 @@
 {
   "kind": "blueprint",
   "id": "astraea_morning_bed_angelic_surrender",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2213,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-22T03:44:26.342520+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "astraea_morning_bed_angelic_surrender",
     "characterId": "astraea",
     "outfitId": "pure_white_lace_camisole",
-    "title": "阿斯特蕾亚 · 晨光羽落的忠诚依偎",
+    "title": "阿斯特蕾亚 · 晨光羽落的安静依偎",
     "category": "私密温存",
-    "description": "金灿灿的初阳洒在纯白的床单上，几根洁白的羽毛散落在凌乱的枕席间。阿斯特蕾亚侧躺在被窝里，单手护着胸前滑落的睡衣，白皙修长的双腿在晨曦中展露出毫无修饰的自然美感。她微微仰起头，金色眸子中盛满了像向日葵般灿烂的笑容，满心欢喜地迎接着两人同在的清晨。",
-    "recommendedSize": "832x1216",
-    "location": "sun-drenched morning bedroom with white ruffled sheets",
-    "action": "侧躺在被窝里，单手护着胸前滑落的睡衣",
+    "description": "明朗晨光透过白色荷叶边窗帘洒入卧室，她侧躺在松软被窝间，单手轻抓柔软被角，目光安静地望向枕畔飘落的一片轻羽。",
+    "recommendedSize": "1536x960",
+    "location": "晨光洒满与白色荷叶边床品的卧室",
+    "action": "侧卧于蓬松白被中，指尖轻拢被角边缘，视线柔和地停留在枕边静止的细羽上",
     "timeOfDay": "morning",
-    "lighting": "golden morning sunshine warming the entire bedroom with vibrant glow",
-    "camera": "eye level, medium shot",
-    "mood": "明媚欢欣",
-    "promptProse": "Resting on her side across sun-drenched white bedsheets scattered with white feathers, Astraea wears a pure white gossamer slip chemise trimmed with soft swan feathers along its sweetheart neckline. Lightly holding the slipping fabric at her chest as her angel wings spread across the mattress, she smiles radiantly in warm morning sunbeams.",
+    "lighting": "通透暖白的清晨日光盈满床面，细节柔和无强烈暗部",
+    "camera": "微俯角四分之三广角取景，凸显轻盈层叠的白色床品肌理",
+    "mood": "纯粹、柔和、满溢信任感的宁静清晨",
+    "promptProse": "She lies quietly on her side tucked beneath ruffled white sheets in the sunlit morning bedroom, holding the soft blanket edge gently while gazing sideways at a single stray white feather resting on the pillow. A plump down cushion cradles her head beside a folded linen cloth and a pale wooden bedside table. A tiny glass vase with baby's breath, a small wooden comb, and a porcelain cup of warm water clutter the tabletop lightly. On the left, airy painted paneling borders a simple vanity stool, while on the right tall open windows billow translucent white curtains against soft morning skies in the background. Radiant golden sunlight contrasts delicately against pale blue-white shadows as curtains drift slowly inward, captured in a slightly elevated three-quarter wide view with depth of field.",
     "promptTokens": [
-      "lying",
-      "on side",
-      "on bed",
-      "holding clothes",
-      "radiant smile",
-      "blush",
-      "looking at viewer",
-      "white sheets",
-      "feathers",
-      "bedroom",
-      "morning",
-      "sunbeams",
-      "eye level",
-      "medium shot"
+      "lying on side",
+      "looking to the side",
+      "off-camera gaze",
+      "ruffled white sheets",
+      "soft blanket",
+      "stray white feather",
+      "down cushion",
+      "folded linen cloth",
+      "wooden bedside table",
+      "glass vase",
+      "wooden comb",
+      "porcelain cup",
+      "painted paneling",
+      "vanity stool",
+      "open windows",
+      "translucent curtains",
+      "morning skies",
+      "golden sunlight",
+      "pale shadows",
+      "lighting contrast",
+      "drifting curtains",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "serene bedroom"
     ],
     "negativeTokens": [],
-    "animaCaption": "Lying on her side across sunlit white ruffled sheets scattered with downy feathers, she catches the slipping neckline of her feather-trimmed white gossamer chemise with one hand and beams with a bright morning blush. Golden sunbeams fill the cozy bedroom.",
+    "animaCaption": "She lies sideways beneath ruffled white sheets, gazing at a stray white feather resting on her pillow. A down cushion supports her head beside a folded linen cloth and pale wooden bedside table. A glass vase, a wooden comb, and a porcelain cup add subtle morning clutter to the tabletop. Painted paneling borders a vanity stool on the left, while billowed curtains frame morning skies in the right background. Golden sunlight meets pale blue-white shadows as curtains drift in a slightly elevated three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -53,6 +65,41 @@
       "bare shoulders",
       "bare legs"
     ],
-    "nsfwProse": "She wears a pure white gossamer slip chemise trimmed with soft downy swan feathers along its sweetheart neckline and airy micro-hem, slipping slightly at one shoulder."
+    "nsfwProse": "She wears a pure white gossamer slip chemise trimmed with soft downy swan feathers along its sweetheart neckline and airy micro-hem, slipping slightly at one shoulder.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.85,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass vase and porcelain cup on bedside table",
+        "bbox": [
+          0.52,
+          0.68,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "painted paneling and vanity stool on left",
+        "bbox": [
+          0.1,
+          0.02,
+          0.86,
+          0.22
+        ]
+      },
+      {
+        "caption": "open window with billowing translucent curtains",
+        "bbox": [
+          0.06,
+          0.68,
+          0.48,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_veranda_rain_tea",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 708,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "shu_arknights_veranda_rain_tea",
     "characterId": "shu_arknights",
-    "title": "黍 · 听雨时把热茶移到你身边",
-    "description": "雨天家中檐廊，黍穿青黛交领常服坐在小茶桌边，把一杯热茶轻轻移到你面前，另一只手压住被风掀起的薄毯。她微微转头笑着看你，身旁空椅已经摆好，雨水落在栏外。",
+    "title": "黍 · 檐廊听雨的温热茶盏",
+    "description": "午后绵绵细雨落下，她安静坐在带顶棚的木质檐廊矮桌前，一手轻扶温热陶土茶杯，侧首望向檐外湿润的庭院绿意与滴滴落下的雨帘。",
     "category": "相伴日常",
     "location": "家中带顶棚的檐廊",
-    "action": "将茶杯移向镜头，另一手压住薄毯并看你",
-    "mood": "细致安稳的陪伴",
-    "lighting": "雨天冷柔光与檐下暖灯",
+    "action": "坐在带顶棚的木质檐廊矮桌前，轻扶热茶杯望向檐外绵绵细雨",
+    "mood": "清幽、舒缓、听雨品茶的宁静",
+    "lighting": "阴雨午后的清冷天光映亮湿润青石与绿叶，檐下暖茶与木色形成静谧对比",
     "timeOfDay": "下午",
-    "camera": "cozy slightly high three-quarter veranda-table angle framing steaming teacup sliding forward and cool rain beyond railing, medium shot",
+    "camera": "slightly elevated three-quarter candid wide shot framing rain curtain and garden",
     "outfitId": "evening_hanfu",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "rain",
       "table",
@@ -37,29 +37,78 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "tea",
-      "blanket",
-      "veranda",
-      "rain",
-      "medium shot",
-      "sitting",
-      "light smile",
-      "looking at viewer",
-      "wind",
-      "warm lighting",
-      "cool lighting",
-      "from above",
-      "slightly high angle",
+      "sitting cross-legged",
+      "looking out",
+      "looking sideways",
+      "holding teacup",
+      "clay teacup",
+      "rising steam",
+      "stoneware teapot",
+      "roasted chestnuts",
+      "linen cloth",
+      "low cedar table",
+      "covered veranda",
+      "woven mat",
+      "rain droplets",
+      "rain chain",
+      "moss flecks",
+      "near her feet",
+      "hydrangeas",
+      "wet bamboo",
+      "garden stones",
+      "sliding wooden doors",
+      "falling drizzle",
+      "overcast rainlight",
+      "cool-warm contrast",
+      "quiet garden",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Captured from a cozy slightly elevated three-quarter perspective across the veranda table, Shu slides a hot teacup toward the viewer with one hand while holding down her breeze-lifted blanket with the other where warm lamplight meets cool rain.",
+    "promptProse": "She sits cross-legged on a woven mat along a covered wooden veranda, gazing sideways out through falling drizzle while resting her fingertips around a warm clay teacup. On the low cedar table beside her sit a dark stoneware teapot, a small ceramic saucer of roasted chestnuts, and a folded damp linen cloth. Everyday veranda details include a few blown droplets speckling the outer plank edge, a ceramic rain chain dripping gently, and stray moss flecks near her feet. Rain-slicked garden stones, glossy green hydrangeas, and wet bamboo stalks anchor the left exterior, while dark sliding wooden doors and soft interior shadows line the right background. Cool silver rainlight contrasts softly with warm wood grain as fine steam rises into the damp air, framed from a slightly elevated three-quarter candid wide shot.",
     "negativeTokens": [],
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Captured from a cozy slightly elevated three-quarter angle across the lamplit veranda table, Shu slides a steaming teacup toward you with one hand while pinning her wind-lifted blanket against cool rain outside."
+    "animaCaption": "She sits on a woven mat along a covered wooden veranda, gazing sideways at gentle rain while holding a warm clay teacup. A stoneware teapot, a saucer of chestnuts, and a damp linen cloth sit on the low table. Blown raindrops, a dripping rain chain, and moss flecks near her feet ground the scene. Wet garden stones and hydrangeas brighten the left while dark sliding doors rest right. Cool rainlight contrasts with warm wood and rising steam in a slightly elevated wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "wet green hydrangeas and falling rain outside the wooden veranda",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "a dark stoneware teapot and warm clay teacup on a low table",
+        "bbox": [
+          0.58,
+          0.14,
+          0.88,
+          0.42
+        ]
+      },
+      {
+        "caption": "dark sliding wooden doors sheltering the quiet hallway",
+        "bbox": [
+          0.1,
+          0.72,
+          0.74,
+          0.96
+        ]
+      }
+    ]
   }
 }

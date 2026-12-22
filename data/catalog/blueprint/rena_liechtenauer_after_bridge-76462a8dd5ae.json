@@ -1,60 +1,96 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_after_bridge",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2495,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-08T12:36:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "rena_liechtenauer_after_bridge",
     "characterId": "rena_liechtenauer",
     "outfitId": "blue_cardigan",
-    "title": "蕾娜·莉希特娜瓦 · 再走一次的桥",
+    "title": "蕾娜·莉希特娜瓦 · 再走一次的木桥",
     "category": "恋爱后日谈",
-    "description": "蕾娜拉着你走上那座熟悉的木桥，提醒你看水里慢慢飘走的落叶。她记得第一次来穗织时，自己也在这里停了很久。",
-    "location": "wooden bridge over a stream",
-    "action": "holding her partner’s hand on a wooden bridge",
+    "description": "傍晚金光斜照清澈溪流与古老木桥。她俯身倚靠在温润木质桥栏杆上，侧颜微笑着望向夕阳下闪烁金光的溪水。",
+    "location": "傍晚清溪上方的温润木质小桥",
+    "action": "俯身倚靠在清溪木桥栏杆上，侧颜微笑着望向夕阳溪水",
     "timeOfDay": "late afternoon",
-    "lighting": "warm daylight",
-    "camera": "warm POV three-quarter cowboy shot on wooden footbridge over leaf-strewn stream",
-    "mood": "喜悦",
-    "promptProse": "Captured in a warm POV three-quarter cowboy shot crossing a familiar wooden footbridge over a clear stream in late afternoon, Rena turns back toward the viewer with a bright, nostalgic smile and reaches one hand invitingly forward, gesturing toward the drifting leaves below. Golden late-afternoon daylight sparkles along the railings and water.",
+    "lighting": "低斜夕阳暖金逆光与树影斑驳倒影",
+    "camera": "略低斜侧桥面广角，远山与柳枝柔化，宽画幅",
+    "mood": "怀旧温暖、释然静谧",
+    "promptProse": "She leans forward casually with both forearms resting on the weathered cedar railing of a rustic footbridge, turning her profile with a warm nostalgic smile as she watches golden ripples slide down the clear stream below. A small woven satchel bag hangs loosely from a timber post beside a tiny cluster of wildflowers tucked in the railing crevice. Fallen maple leaves, faint moss creeping over damp plank seams, and delicate spider silk threads glimmering in sunlight scatter along the bridge edge. On the left, sparkling amber shallows curl over pale mossy riverstones bordered by leaning tall grass, while on the right quiet dirt footpaths wind gently beneath glowing hillside pines. Warm late-afternoon backlighting wraps golden rim edges against cool forest shadows as dry leaves drift slowly downstream, captured from a slightly low candid wide angle.",
     "promptTokens": [
-      "wooden footbridge",
-      "clear stream below",
-      "drifting autumn leaves on water",
-      "walking",
-      "looking back",
-      "looking at viewer",
-      "reaching hand toward viewer",
-      "warm nostalgic smile",
-      "late afternoon",
-      "warm golden daylight",
-      "shimmering water reflections",
-      "dappled trees",
-      "pov",
-      "cowboy shot",
-      "three-quarter view",
-      "depth of field"
+      "leaning on bridge rail",
+      "resting forearms",
+      "profile smile",
+      "looking at stream",
+      "off-camera gaze",
+      "weathered cedar bridge",
+      "wooden planks",
+      "clear shallow stream",
+      "golden water ripples",
+      "riverstones",
+      "woven satchel bag",
+      "meadow wildflowers",
+      "fallen leaves",
+      "mossy railing seams",
+      "swaying tall grass",
+      "hillside pine trees",
+      "dirt footpath",
+      "rustic countryside",
+      "late afternoon sun",
+      "golden rim light",
+      "cool forest shadows",
+      "warm wood grain",
+      "nostalgic atmosphere",
+      "gentle breeze",
+      "slightly low angle",
+      "oblique wide shot",
+      "candid framing",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "In a warm POV three-quarter cowboy shot on a wooden footbridge over a stream, she turns back with a nostalgic smile reaching one hand invitingly toward the viewer in golden late-afternoon light.",
+    "animaCaption": "She leans warmly against a worn wooden footbridge railing with folded arms, watching sunlit creek ripples glide past with a gentle sideways smile. A woven strap bag rests over the corner post beside tiny meadow blossoms. Dry leaves, pale lichen patches, and weathered nail heads dot the timber planks. To the left, shallow water sparkles over smooth pebbles and swaying reeds, while a dirt path winds into pine trees rightward. Late-afternoon sunlight creates golden rim edges against shaded greenery as ripples shimmer steadily, framed in a low candid wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "sceneTags": [
-      "wooden_bridge",
-      "stream",
-      "drifting_leaves",
-      "walking",
-      "looking_back",
-      "reaching_hand",
-      "warm_smile",
-      "pov",
-      "late_afternoon",
-      "cowboy_shot"
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.87,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "small woven strap bag hanging casually against weathered cedar bridge post",
+        "bbox": [
+          0.46,
+          0.68,
+          0.78,
+          0.86
+        ]
+      },
+      {
+        "caption": "sparkling golden stream curving over pale mossy stones and swaying reeds",
+        "bbox": [
+          0.34,
+          0.04,
+          0.9,
+          0.32
+        ]
+      },
+      {
+        "caption": "scattered dry leaves and soft green lichen resting along textured wooden planks",
+        "bbox": [
+          0.76,
+          0.56,
+          0.94,
+          0.82
+        ]
+      }
     ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "pramanix_arknights_shared_umbrella",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2854,
   "createdAt": "2026-11-04T04:07:12.451480400+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "pramanix_arknights_shared_umbrella",
     "characterId": "pramanix_arknights",
     "outfitId": "casters_frost",
-    "title": "初雪 · 伞下半步",
+    "title": "初雪 · 雪镇木檐下的轻收油纸伞",
     "category": "亲密时刻",
-    "description": "雪落得密了，她把伞向你倾斜，肩膀轻轻碰到你的。初雪没有退开，只低声提醒前面的路有些滑。",
-    "location": "雪镇街道",
-    "action": "撑伞靠近，抬眼望向镜头",
+    "description": "傍晚细雪飘洒的雪镇木屋廊沿下，她端坐休息，轻轻收拢沾满积雪的油纸伞，目光投向街对面暖黄的灯笼。",
+    "location": "傍晚细雪纷飞的雪镇木屋廊沿",
+    "action": "坐在雪镇木屋廊沿轻收积雪油纸伞望向街灯",
     "timeOfDay": "傍晚",
-    "lighting": "街灯映亮飘雪",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "暖黄纸灯笼光晕映红檐角，与暮蓝雪景形成温柔冷暖对比",
+    "camera": "略高斜侧广角抓拍，前景保留飘雪与木廊柱纵深",
+    "mood": "宁静清寒，蕴含暖意的冬日黄昏",
     "sceneTags": [
       "holding umbrella",
       "close to viewer",
@@ -28,32 +28,82 @@
       "evening",
       "medium close-up"
     ],
-    "promptProse": "Walking along a snow-dusted village lane during a soft evening snowfall, Pramanix holds a heavy oiled-paper umbrella overhead, pulling the viewer half a step closer under the shared canopy. Warm yellow lantern light spilling from rustic chalet windows reflects off the fresh powdery snow, highlighting her shy, blushing smile and the gentle flakes resting on her dark eyelashes.",
-    "animaCaption": "Tilting a shared oiled-paper umbrella closer along the snowy village lane, she steps near and looks up with a shy, rosy smile as flakes brush her lashes. Warm evening streetlamps glow softly over the fresh snow.",
+    "promptProse": "She sits gracefully on the raised wooden veranda edge of a snow-dusted chalet, looking softly to the side toward the village lane while closing a damp oiled-paper umbrella dusted with fresh snow. A small wooden lantern stand, a brass pocket bell, and a ceramic tea cup warming on a coaster rest quietly on the polished timber beside her. Melted snow damp spots, stray pine needles, and soft powdered drifts gather lightly near her feet below the porch step. Warm yellow paper lanterns glow beneath carved wooden eaves to the left, while crooked snow-laden rooftops trail off into the dusky blue mountain valley on the right. Cozy amber lantern glow contrasts against cool twilight snowfall as delicate flakes drift diagonally across a slightly elevated three-quarter wide shot with depth of field.",
+    "animaCaption": "Sitting on a snowy wooden veranda, she looks sideways toward the village lane while closing a snow-dusted oiled-paper umbrella. A wooden lantern stand, a brass handbell, and a warm ceramic cup sit on the timber beside her. Damp melted spots and scattered pine needles rest near her feet by the porch step. Warm yellow paper lanterns line the eaves on the left, while snowy rooftops fade into twilight on the right. Golden lantern glow contrasts with cool evening blue as snowflakes drift in a slightly elevated wide shot.",
     "promptTokens": [
-      "standing",
-      "holding umbrella",
-      "oil-paper umbrella",
-      "leaning forward",
-      "looking up",
-      "looking at viewer",
-      "blush",
-      "gentle smile",
-      "snowing",
-      "street",
-      "outdoors",
-      "evening",
-      "lantern light",
-      "upper body",
-      "eye level"
+      "1girl",
+      "solo",
+      "sitting",
+      "wooden veranda",
+      "looking to the side",
+      "serene expression",
+      "snow leopard ears",
+      "closing umbrella",
+      "oiled-paper umbrella",
+      "snow-dusted",
+      "snowy village",
+      "wooden chalet",
+      "paper lantern",
+      "brass bell",
+      "ceramic cup",
+      "melted snow",
+      "pine needles",
+      "snowy rooftops",
+      "mountain valley",
+      "twilight",
+      "evening snowfall",
+      "falling snow",
+      "warm amber glow",
+      "cool blue shadows",
+      "winter",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "atmospheric"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.86,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "damp snow-dusted oiled-paper umbrella leaning open",
+        "bbox": [
+          0.42,
+          0.56,
+          0.84,
+          0.86
+        ]
+      },
+      {
+        "caption": "glowing yellow paper lantern beneath carved chalet eaves",
+        "bbox": [
+          0.06,
+          0.04,
+          0.42,
+          0.25
+        ]
+      },
+      {
+        "caption": "small brass handbell and ceramic tea cup on porch",
+        "bbox": [
+          0.58,
+          0.12,
+          0.78,
+          0.3
+        ]
+      }
+    ]
   }
 }

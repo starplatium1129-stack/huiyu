@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "typhoeus_arknights_winter_market",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19085,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-11-27T02:39:02.455123100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
     "id": "typhoeus_arknights_winter_market",
     "characterId": "typhoeus_arknights",
     "title": "提弗洛斯 · 雪夜集市暖灯热饮摊",
     "category": "相伴日常",
-    "action": "雪夜街灯下递来一杯热姜茶",
-    "location": "开拓前哨冬季夜市",
+    "action": "俯身靠在木质热饮摊台前，低头用木勺搅拌冒热气的热姜茶",
+    "location": "开拓前哨冬季雪夜集市木质热饮摊",
     "timeOfDay": "夜晚",
-    "lighting": "摊位暖黄串灯与冷蓝雪夜环境光交织",
-    "camera": "medium shot",
-    "mood": "轻快亲近",
-    "description": "雪花落在派克外套厚实的毛领上很快融成水珠，提弗洛斯从热饮摊接过两只纸杯，顺手把更烫的那一杯往你手心里一塞。身后暖黄串灯映亮她微红的鼻尖与弯弯的眼角——「再站一会儿手都要冻僵了，边喝边把这条街逛完吧。」",
+    "lighting": "串灯暖黄灯光与冷蓝雪夜背景强烈冷暖对比",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
+    "mood": "寒冷雪夜中热腾腾的市集烟火感",
+    "description": "开拓前哨的雪夜集市亮起成串暖黄灯珠，提弗洛斯俯身靠在木质热饮摊台前，低头认真地用木勺搅拌刚冲好的热姜茶，唇角带着轻快笑意。木台上摆着冒热气的铜壶、玻璃罐装肉桂姜片与一排纸杯，摊角散落着硬币零钱盘、毛线手套与纸袋装烤栗子，左侧是人影绰绰的雪地集市帐篷，右侧暖灯照亮木棚与飘落的细雪。",
     "outfitId": "sami_winter_parka",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -31,22 +31,76 @@
       "drink"
     ],
     "promptTokens": [
-      "medium shot",
-      "standing",
-      "holding paper cup",
-      "offering drink",
-      "warm smile",
-      "looking at viewer",
-      "winter night street market",
+      "leaning on counter",
+      "looking down",
+      "stirring",
+      "wooden spoon",
+      "paper cup",
+      "hot drink",
+      "steam",
+      "copper kettle",
+      "glass jars",
+      "cinnamon",
+      "roasted chestnuts",
+      "paper bag",
+      "coin tray",
+      "wooden stall",
+      "night market",
       "string lights",
-      "light snow falling",
-      "warm lantern glow",
-      "bokeh background"
+      "warm bulbs",
+      "falling snow",
+      "snowy lane",
+      "market tents",
+      "winter",
+      "outdoors",
+      "night",
+      "warm and cool contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Under strings of warm lanterns at a snowy outpost night market, Typhoeus holds out a steaming paper cup of hot drink toward the viewer with a bright, inviting smile.",
-    "animaCaption": "She stands beneath warm winter market lights in light falling snow, extending a steaming cup toward the viewer with a cheerful smile.",
+    "promptProse": "She leans comfortably forward over the rough timber counter of a winter night-market drink stall, looking down with a bright smile as she stirs a steaming paper cup of spiced ginger tea with a wooden spoon. Spread across the counter beside her hands are a hammered copper kettle, glass jars of dried ginger slices and cinnamon sticks, and a neat stack of paper sleeves. A shallow coin tray, a crumpled brown paper bag of roasted chestnuts, and a pair of thick knit mittens sit casually near the counter edge. Snow-dusted market canopies and warm glowing stalls stretch down the bustling snowy lane to the left, while strings of amber Edison bulbs hang across the timber booth frame behind her on the right. Thick steam curls upward into the crisp blue night air as snowflakes catch the golden bulb light; framed from a slightly elevated three-quarter candid wide angle.",
+    "animaCaption": "Leaning forward over a rough wooden night-market drink counter, she looks down smiling while stirring a steaming paper cup of ginger tea with a wooden spoon. A hammered copper kettle, glass jars of cinnamon and ginger, stacked cup sleeves, a coin tray, and a paper bag of roasted chestnuts crowd the timber counter. Snow-covered market tents line the cold blue lane to the left while glowing amber string lights hang across the wooden stall behind her on the right. Rising steam and drifting snowflakes contrast the warm golden booth with the dark winter night, shot from a slightly elevated three-quarter candid wide angle.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.09,
+      0.5,
+      0.98,
+      0.92
+    ],
+    "mossObjects": [
+      {
+        "caption": "Hammered copper kettle, glass jars of cinnamon sticks and ginger slices, and stacked paper cups on a timber counter.",
+        "bbox": [
+          0.5,
+          0.1,
+          0.92,
+          0.5
+        ]
+      },
+      {
+        "caption": "Steaming paper cup of spiced ginger tea beside a brown paper bag of roasted chestnuts and a small coin tray.",
+        "bbox": [
+          0.68,
+          0.34,
+          0.98,
+          0.62
+        ]
+      },
+      {
+        "caption": "Strings of glowing warm amber Edison bulbs draped across snow-dusted wooden market eaves.",
+        "bbox": [
+          0.04,
+          0.06,
+          0.34,
+          0.62
+        ]
+      }
+    ]
   }
 }

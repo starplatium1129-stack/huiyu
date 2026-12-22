@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "virtuosa_arknights_instrument_case",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3099,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-11-06T14:56:43.161Z",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "virtuosa_arknights_instrument_case",
     "characterId": "virtuosa_arknights",
     "outfitId": "rehearsal_ribbon",
-    "title": "塑心 · 收好的琴弓",
+    "title": "塑心 · 排练后的收弓时刻",
     "category": "泰拉日常",
-    "description": "练习结束，她擦拭琴弓，将它扣回琴盒。确认乐谱也收好后，她才合上盖子。",
-    "location": "排练室",
-    "action": "将琴弓放进琴盒",
+    "description": "下午的排练室光线温柔，她坐在木椅上微微俯身，指尖细致地将擦净的琴弓放入铺着丝绒内衬的敞开琴盒里，神情宁静从容。",
+    "location": "木质地板温润的下午排练室",
+    "action": "坐在木椅上俯身将琴弓收入敞开的丝绒琴盒，目光垂落在弓身与盒槽",
     "timeOfDay": "下午",
-    "lighting": "窗边侧光",
-    "camera": "中景，琴盒和琴弓清晰",
-    "mood": "平静",
+    "lighting": "下午高窗斜洒下柔和金光，丝绒内衬与抛光琴木泛着温润质感",
+    "camera": "略微抬高的四分之三角度广角构图，画面构图舒朗克制",
+    "mood": "沉静、细致、排练落幕的安然",
     "sceneTags": [
       "standing",
       "instrument case",
@@ -26,29 +26,79 @@
       "window light",
       "medium shot"
     ],
-    "promptProse": "In a sunlit rehearsal room, Virtuosa stands over an antique wooden table, meticulously securing a polished wooden cello bow into the plush velvet clips of an open instrument case. Beside the case rest an amber rosin cake, a soft cleaning cloth, and loose manuscript sheets under cool morning window light.",
-    "animaCaption": "She fastens the cello bow into its velvet-lined case compartment, lingering a moment to inspect the tension before closing the brass latches.",
+    "promptProse": "She sits quietly on a bentwood rehearsal chair beside a low padded bench holding an open velvet-lined instrument case, looking down calmly as she settles a polished wooden bow gently inside its brass clasp. A small amber rosin block rests near a folded microfiber cloth and a loose coil of spare strings on the bench corner. Tiny white rosin dust flakes, a wooden pencil, and stray sheet music tabs dot the warm floorboards. Tall acoustic wood panels frame the left wall while wide sunlit practice mirrors reflect distant folded chairs across the right background. Soft afternoon sunbeams float over velvet texture and glossy wood grain in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She sits on a rehearsal chair beside an open velvet-lined instrument case, looking down while settling a wooden bow into its clasp. An amber rosin block, a soft cloth, and spare strings rest close by. White rosin dust, a pencil, and music tabs dot the floorboards. Wood acoustic panels line the left wall, while sunlit mirrors reflect chairs right. Afternoon rays float over velvet and wood grain in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "standing",
-      "placing cello bow in case",
-      "open instrument case",
-      "plush velvet lining",
-      "rosin block",
-      "cleaning cloth",
-      "wooden music table",
+      "1girl",
+      "sitting on chair",
+      "leaning forward",
+      "looking down",
+      "instrument case",
+      "velvet lining",
+      "wooden bow",
       "rehearsal room",
-      "sheet music",
-      "arched window",
-      "soft window light",
-      "medium shot"
+      "rosin block",
+      "soft cloth",
+      "spare strings",
+      "rosin dust",
+      "wooden pencil",
+      "floorboards",
+      "acoustic panels",
+      "wall mirror",
+      "folded chairs",
+      "afternoon sunlight",
+      "sunbeams",
+      "warm wood tone",
+      "calm focus",
+      "gentle lighting",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "an open velvet-lined wooden instrument case resting on a low bench",
+        "bbox": [
+          0.5,
+          0.44,
+          0.82,
+          0.78
+        ]
+      },
+      {
+        "caption": "tall acoustic wood panels lining the left rehearsal room wall",
+        "bbox": [
+          0.06,
+          0.02,
+          0.8,
+          0.26
+        ]
+      },
+      {
+        "caption": "wide sunlit practice mirrors reflecting empty chairs on the right",
+        "bbox": [
+          0.12,
+          0.72,
+          0.76,
+          0.97
+        ]
+      }
+    ]
   }
 }

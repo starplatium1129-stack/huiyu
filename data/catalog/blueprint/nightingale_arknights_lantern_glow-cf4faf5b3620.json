@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "nightingale_arknights_lantern_glow",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3042,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "nightingale_arknights_lantern_glow",
     "characterId": "nightingale_arknights",
     "outfitId": "iakhu_flows",
     "title": "夜莺 · 灯笼亮起时",
     "category": "泰拉日常",
-    "description": "灯笼亮起来后，她一盏一盏地看过去，找到那盏画着小鸟的灯，悄悄笑了。",
-    "location": "街区广场",
-    "action": "仰头看灯笼",
+    "description": "傍晚初暗的石砖广场渐渐点亮暖光，她安静坐在喷泉旁的石阶上，微仰头望向刚悬起的一串暖黄纸灯笼。",
+    "location": "暮色初临的街区石砖广场",
+    "action": "安静坐在广场喷泉边的石阶上，一手轻搭石面，仰头望向逐渐亮起的串串暖灯笼",
     "timeOfDay": "傍晚",
-    "lighting": "灯笼暖光",
-    "camera": "中景，灯串与人物同框",
-    "mood": "欣喜",
+    "lighting": "橙黄灯笼光晕渐次晕开，与暮蓝天空和清冷石砖形成静谧冷暖对照",
+    "camera": "低角度斜侧广角拍摄，利用灯笼串形成向上延伸的视觉弧线",
+    "mood": "沉静温柔、暮色微暖、微微出神",
     "sceneTags": [
       "standing",
       "looking up",
@@ -27,27 +27,80 @@
       "warm light",
       "medium shot"
     ],
-    "promptProse": "Standing in a cobblestone town square at dusk during a lantern festival, Nightingale looks up in quiet awe as dozens of warm paper lanterns illuminate with golden candlelight. The soft amber glow reflects off her flowing white robes and luminous expression, while historic timbered buildings and quiet festival crowds recede into gentle shadow.",
-    "animaCaption": "Standing in a cobblestone town square at dusk, she lifts her gaze in quiet awe as glowing paper lanterns brighten overhead. Soft amber candlelight reflects across her flowing robes while timbered buildings recede into shadow.",
+    "promptProse": "She sits calmly on the carved stone rim of an evening square fountain, lifting her gaze upward away from the viewer toward a glowing string of newly lit paper lanterns swaying overhead. Beside her rest a small brass hand lantern turned low and a folded parchment map tucked near the stone edge. Drifting autumn leaves, faint damp rings from splashed fountain water, and stray pebbles gather along the worn plaza flagstones. Strings of golden lanterns swoop diagonally from the left balcony arches, dark stone colonnades shade the right border, and quiet twilight towers silhouette against the deep blue background sky. Warm amber lantern pools contrast with cool indigo dusk as gentle breeze stirs the lantern cords, framed in a low-angle three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She sits quietly on the stone edge of a square fountain, glancing upward away from the viewer toward newly lit paper lanterns swaying above. A dim brass hand lantern and a folded parchment map rest beside her on the smooth stone. Loose leaves, damp water streaks, and tiny pebbles dot the worn plaza tiles near the rim. Golden lantern strings arc from left arches, shadowed stone pillars frame the right, and distant towers rise against twilight blue. Amber lantern glow meets cool evening shade as wind sways the cords, captured in a low-angle candid wide shot.",
     "promptTokens": [
-      "standing",
-      "town square at dusk",
-      "glowing paper lanterns",
-      "looking up in awe",
-      "amber candlelight reflections",
-      "flowing white robes",
-      "historic timbered buildings",
-      "gentle evening shadows",
-      "peaceful spiritual warmth",
-      "medium shot"
+      "sitting on stone rim",
+      "looking up",
+      "looking away",
+      "paper lanterns",
+      "brass hand lantern",
+      "square fountain",
+      "parchment map",
+      "plaza flagstones",
+      "stone arches",
+      "colonnade pillars",
+      "distant towers",
+      "twilight sky",
+      "autumn leaves",
+      "damp stone",
+      "warm amber glow",
+      "indigo dusk",
+      "warm and cool contrast",
+      "swaying cords",
+      "gentle breeze",
+      "soft reflections",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "candid framing",
+      "evening plaza",
+      "atmospheric bokeh",
+      "serene nightfall",
+      "quiet wonder"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.36,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "small brass hand lantern glowing softly on the stone",
+        "bbox": [
+          0.6,
+          0.24,
+          0.78,
+          0.36
+        ]
+      },
+      {
+        "caption": "string of warm amber paper lanterns swaying overhead",
+        "bbox": [
+          0.06,
+          0.12,
+          0.28,
+          0.78
+        ]
+      },
+      {
+        "caption": "folded parchment map tucked on the fountain ledge",
+        "bbox": [
+          0.66,
+          0.62,
+          0.8,
+          0.78
+        ]
+      }
+    ]
   }
 }

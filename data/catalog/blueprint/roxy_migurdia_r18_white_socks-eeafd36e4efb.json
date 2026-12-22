@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_r18_white_socks",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 462,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "坐在椅子上，一只脚朝观者伸出，另一只脚自然落在椅前",
+    "action": "安静侧坐在复古木椅上，双脚轻放于地毯边缘，微低头看着桌面上摇曳油灯旁的羽毛笔与旧卷轴",
     "adult": true,
     "adultArtistHint": "@tiv",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "pov, foot focus, foreshortening",
+    "camera": "略高角度的四分之三斜侧广角构图，凸显椅脚地毯与桌边灯影的空间感",
     "category": "成人",
     "characterId": "roxy_migurdia",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "昏暗书房里，成年洛琪希仅穿纯白过膝袜坐在木椅上，将一只脚朝你伸过来，另一只脚自然落在椅前。油灯照着她略带羞意的神情——「为什么特意让我换上这双白色长袜呢？……要是你真的喜欢看的话，随你怎么看都可以哦。」",
+    "description": "深夜微凉的宿舍书桌前，她安静地侧坐在雕花木椅上，一手轻搭在膝旁扶手上，低头望向桌角油灯映照下发亮的木纹与搁置的羽毛笔。",
     "id": "roxy_migurdia_r18_white_socks",
     "kreaStyleHint": "",
-    "lighting": "warm oil lamp",
-    "location": "成人研修院宿舍",
-    "mood": "小巧羞怯",
+    "lighting": "油灯橘黄烛火从右侧斜照，将左侧墙角与木架映入深沉柔和的青灰夜影",
+    "location": "古老魔法研修院宿舍书桌与木椅旁，油灯暖光在木地板上铺开",
+    "mood": "朴素、幽静、充满古老油灯温度的夜晚",
     "negativeTokens": [
       "long ears"
     ],
@@ -31,22 +31,37 @@
       "pussy"
     ],
     "outfitId": "white_thighhighs_only",
-    "promptProse": "Seen from the viewer's perspective, adult Roxy sits in a chair and extends one white-stockinged foot toward the camera. Her other foot rests on the floor beside the chair, while warm oil-lamp light fills the study.",
+    "promptProse": "She sits sideways on a sturdy carved wooden chair beside her study table, resting one palm along the smooth armrest while gazing downward at the flickering pool of light around a brass oil lamp. Placed near her feet on the woven wool rug sit a low wooden footstool, a leather satchel buckled shut, and an unrolled parchment chart corner. Everyday desk clutter includes a small glass ink bottle, a trimmed quill resting on a saucer, and stubby candles beside stacked primers. On the left, a thick stone wall supports wooden pegs and a dark window looking out to misty hills, while on the right tall shelves disappear into warm lamp-lit shadow in the background. Warm orange oil light balances cool indigo window shadows as dust specks glow faintly in the beam, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "topless",
-      "bottomless",
-      "white thighhighs",
-      "chair",
-      "study",
-      "oil lamp",
-      "foot focus",
-      "sitting",
-      "extended leg",
-      "foreshortening",
-      "pov",
-      "looking at viewer"
+      "sitting on wooden chair",
+      "looking down",
+      "off-camera gaze",
+      "hand on chair armrest",
+      "carved wooden chair",
+      "woven wool rug",
+      "wooden footstool",
+      "leather satchel",
+      "near her feet",
+      "brass oil lamp",
+      "flickering amber light",
+      "glass ink bottle",
+      "feather quill",
+      "wax candle stubs",
+      "stacked leather primers",
+      "parchment scroll",
+      "stone dormitory wall",
+      "misty night window",
+      "tall wooden shelves",
+      "floating dust specks",
+      "warm orange contrast",
+      "cool indigo shadow",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "quiet night atmosphere"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "wooden_study",
@@ -58,7 +73,42 @@
       "intimate"
     ],
     "timeOfDay": "夜晚",
-    "title": "洛琪希 · 白丝与油灯",
-    "animaCaption": "Seated in the chair, she extends one white-stockinged foot toward the viewer, close to the camera. Her other foot rests on the floor beside the chair."
+    "title": "洛琪希 · 油灯木椅间的深夜独坐",
+    "animaCaption": "She sits sideways on a carved wooden chair, hand resting on the armrest while looking down toward a flickering brass oil lamp. A low footstool, closed leather satchel, and rug edge sit near her feet. An ink bottle, feathered quill, short wax candles, and stacked leather primers clutter the desk. A stone wall and misty dark window appear on the left, while tall bookshelves fade into warm shadow on the right background. Orange lamp glow contrasts with cool night indigo as dust motes float, framed in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.1,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "flickering brass oil lamp and stacked books on desk",
+        "bbox": [
+          0.36,
+          0.68,
+          0.72,
+          0.92
+        ]
+      },
+      {
+        "caption": "leather satchel resting beside low wooden footstool",
+        "bbox": [
+          0.68,
+          0.08,
+          0.92,
+          0.28
+        ]
+      },
+      {
+        "caption": "stone window revealing misty dark hills at night",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.22
+        ]
+      }
+    ]
   }
 }

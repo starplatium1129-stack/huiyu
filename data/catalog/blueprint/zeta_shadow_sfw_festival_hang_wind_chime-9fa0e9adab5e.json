@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_sfw_festival_hang_wind_chime",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 3515,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "zeta_shadow_sfw_festival_hang_wind_chime",
     "characterId": "zeta_shadow",
     "outfitId": "matsuri_happi",
     "title": "泽塔 · 鸟居旁挂起第一只风铃",
     "category": "祭典帮手",
-    "description": "祭典尚未开场，鸟居旁的摊架只挂好半串灯。泽塔抬手把一只玻璃风铃系到横梁，长尾从印着金色豹纹的黑法披后轻轻摆过去。她退半步，听铃舌在第一阵晚风里响了一声。",
-    "location": "鸟居旁临时搭起的祭典摊架",
-    "action": "踮脚抬手给横梁系上玻璃风铃",
+    "description": "黄昏暖光洒满鸟居旁的祭典木摊架，她轻巧跪坐在铺好布垫的矮木梯上，伸手将第一只剔透玻璃风铃稳稳系向横梁，眼眸专注而安静。",
+    "location": "鸟居旁临时搭起的祭典木摊架",
+    "action": "安稳跪在矮木凳上抬起双臂，指尖仔细打结将绘纹玻璃风铃系在摊架横梁上，神情认真专注",
     "timeOfDay": "黄昏",
-    "lighting": "夕光透过薄玻璃风铃，暖色纸灯照到法披的金边",
-    "camera": "略低机位全身含横梁",
-    "mood": "悄悄得意",
+    "lighting": "夕阳暖金斜照木架与通透玻璃风铃，折射出清脆柔和的虹彩光斑，背景渐渐沉入暮紫",
+    "camera": "略低视角的斜侧广角，突出高举悬系的风铃、朱红鸟居与黄昏余光",
+    "mood": "专注、轻巧、带着夏祭拉开序幕前微凉晚风的宁静期待",
     "sceneTags": [
       "happi",
       "leopard_print",
@@ -36,37 +36,81 @@
       "from_below",
       "full_body"
     ],
-    "promptProse": "Before the festival opens, Zeta ties a glass wind chime to a stall beam beside the shrine gate. Her short black happi has golden leopard-print borders over a white tunic, dark shorts and tabi with wooden geta. She steps back just as the breeze makes the chime ring once.",
-    "animaCaption": "Her hand steadies the glass while she tightens the knot above it, with the first lit lantern at her shoulder.",
+    "promptProse": "She kneels on a low wooden bench by a festival stall, reaching upward with both hands to tie a delicate painted glass wind chime onto the overhead crossbar while looking up intently at the knot. Resting along the bench edge sit a box of wrapped chimes, a spool of red silk thread, and tiny brass scissors gleaming in sunset light. Details include fluttering paper strips attached beneath the chime, faint sawdust specks resting on raw pine boards, and a folded linen cloth on a crate. To the left, a towering vermilion torii pillar catches fiery evening light; to the right, rows of unlit paper lanterns sway along twine lines; behind, lush shrine cedars darken beneath twilight amber sky. Golden sunset rays refract through clear glass into cool purple shadows as evening breeze stirs the dangling paper tag, in a low-angle three-quarter wide shot.",
+    "animaCaption": "She kneels on a sturdy wooden step bench at a festival stall, reaching up to tie a glass wind chime onto the crossbar while gazing at the knot. A box of wrapped chimes, red thread, and brass scissors sit nearby. Paper strips, pine sawdust, and a draped linen cloth add detail. A vermilion torii pillar catches sunset left, unlit lanterns sway right, and dark cedars base under twilight behind. Golden rays refract through glass into cool purple shade in a low-angle wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "happi",
-      "leopard print",
-      "japanese clothes",
-      "shorts",
-      "tabi",
-      "geta",
-      "standing",
-      "reaching",
-      "holding",
-      "wind chime",
-      "shrine",
-      "lantern",
-      "festival",
-      "sunset",
-      "from below",
-      "full body"
+      "kneeling on step bench",
+      "reaching upward tying",
+      "looking up at knot",
+      "painted glass wind chime",
+      "festival timber stall",
+      "overhead wood crossbar",
+      "box of wrapped chimes",
+      "red silk thread spool",
+      "tiny brass scissors",
+      "fluttering paper strip",
+      "pine board sawdust",
+      "folded linen cloth",
+      "vermilion torii pillar",
+      "unlit paper lanterns",
+      "twine lantern lines",
+      "dark shrine cedars",
+      "twilight amber sky",
+      "golden sunset refraction",
+      "cool purple shadows",
+      "glass light glint",
+      "evening breeze",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "shallow depth of field",
+      "quiet preparation mood",
+      "ancient shrine festival"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "painted glass wind chime",
+        "bbox": [
+          0.1,
+          0.42,
+          0.3,
+          0.56
+        ]
+      },
+      {
+        "caption": "box of tissue-wrapped chimes",
+        "bbox": [
+          0.66,
+          0.62,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "vermilion torii pillar",
+        "bbox": [
+          0.1,
+          0.08,
+          0.84,
+          0.24
+        ]
+      }
     ]
   }
 }

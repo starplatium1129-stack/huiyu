@@ -1,50 +1,97 @@
 {
   "kind": "blueprint",
   "id": "atago_night_peignoir_enticement",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2158,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "atago_night_peignoir_enticement",
     "characterId": "atago_azur",
     "outfitId": "silk_peignoir_nightgown",
-    "title": "爱宕 · 月下床榻的薄纱黑袍",
+    "title": "爱宕 · 月下窗畔的柔和夜影",
     "category": "私密温存",
-    "description": "静谧卧房的落地窗前月华如练。爱宕身穿黑色半透真丝睡袍跪坐在床垫中央，领口微松展现出令人屏息的曼妙曲线与如脂雪肌。犬耳随着心跳轻微摇动，金色眸子中水光潋滟，她单手轻抚胸前微敞的丝绸，神情极尽温存而又饱含对心上人的无限倾慕。",
-    "recommendedSize": "832x1216",
-    "location": "dim moonlit bedroom with sheer curtains",
-    "action": "身穿黑色半透真丝睡袍跪坐在床垫中央",
+    "description": "清冷月色透过落地纱帘洒在松软床榻上，她跪坐在床褥中央微微低垂视线，指尖轻抚折叠整齐的亚麻布角，夜晚卧室安静得仿佛能听见窗外微风拂动纱帘的声响。",
+    "recommendedSize": "1536x960",
+    "location": "拉着轻薄白纱帘的月光昏暗卧室床榻",
+    "action": "跪坐在松软床褥中央，微微侧首低垂视线望向手边的折叠亚麻布与月光",
     "timeOfDay": "night",
-    "lighting": "cool silver moonlight filtering through transparent curtains onto dark sheets",
-    "camera": "cowboy_shot",
-    "mood": "柔媚与神圣",
-    "promptProse": "Kneeling gracefully in the center of a bed bathed in moonlight, Atago wears a sheer black silk peignoir that slips off her bare shoulder. Her dog ears perk gently as she looks forward with deep devotion.",
+    "lighting": "冷银色月光自右侧窗棂倾泻，与左侧床头暖黄小夜灯形成冷暖对比",
+    "camera": "低角度侧向广角抓拍，前景床尾微虚，浅景深",
+    "mood": "清冷静谧、幽微含蓄的月夜氛围",
+    "promptProse": "She kneels on the plush mattress center, turning her head gently sideways to gaze out through the sheer curtains toward the silver moonlit garden while her fingers rest on a folded linen cloth. Soft layered pillows and a rumpled cream blanket cluster around her knees across the wide wooden bed frame. Everyday bedside details include an unread paperback with a ribbon bookmark, a glass carafe of water on a cork coaster, and a ceramic diffuser releasing faint vapor. To the left a low nightstand holds a glowing amber nightlight, while on the right tall windows cast crisp leaf shadows across the wall behind the bed. Cool moonlight splits against the warm bedside glow as breeze lifts the sheer drapery in a low-angle candid wide shot with soft foreground blur.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "dog ears",
-      "golden eyes",
-      "nightgown",
-      "robe",
-      "sheer clothing",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "kneeling",
-      "bed",
-      "moonlight",
-      "bedroom",
-      "blush",
-      "looking at viewer",
-      "cowboy shot"
+      "kneeling on bed",
+      "looking sideways",
+      "looking out window",
+      "gazing aside",
+      "wide wooden bed",
+      "cream blanket",
+      "folded linen cloth",
+      "layered pillows",
+      "sheer curtains",
+      "moonlit window",
+      "glass water carafe",
+      "cork coaster",
+      "paperback book",
+      "ceramic diffuser",
+      "wooden nightstand",
+      "amber nightlight",
+      "leaf shadows",
+      "cool moonlight",
+      "warm lamp glow",
+      "color contrast",
+      "breeze moving curtains",
+      "dim bedroom",
+      "soft foreground blur",
+      "low-angle view",
+      "candid wide shot",
+      "depth of field",
+      "night",
+      "intimate mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Atago kneeling on a bed in a sheer black silk robe under cool silver moonlight.",
+    "animaCaption": "She kneels upright on the center of a wide mattress, looking sideways toward the moonlit window while resting her fingertips on a folded linen cloth. Soft cream blankets and layered pillows gather across the rumpled bed surface. Realistic details include a paperback book with a bookmark, a glass water carafe, and a ceramic diffuser. On the left a nightstand lamp radiates soft amber light, while tall sheer curtains frame moonlit foliage on the right. Cool silver beams contrast with warm shadows as curtain folds sway gently in a low-angle candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.13,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall window with billowing sheer curtains",
+        "bbox": [
+          0.06,
+          0.7,
+          0.78,
+          0.98
+        ]
+      },
+      {
+        "caption": "wooden nightstand with glowing amber nightlight",
+        "bbox": [
+          0.46,
+          0.03,
+          0.88,
+          0.24
+        ]
+      },
+      {
+        "caption": "glass carafe and paperback book on tray",
+        "bbox": [
+          0.68,
+          0.66,
+          0.9,
+          0.86
+        ]
+      }
+    ]
   }
 }

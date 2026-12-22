@@ -1,45 +1,59 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_icecream_break",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 724,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:28:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
-    "action": "举着三球抹茶草莓冰淇淋，紫色眼眸微弯，黑色弯角与尾巴在休息区明亮灯光下清晰可见。",
-    "camera": "bright eye-level medium shot beside cold-drink vending machine framing oversized ice cream cone",
+    "action": "坐在休息区金属长凳上捧着三球冰淇淋甜筒开心低头品尝",
+    "camera": "微俯斜侧宽景抓拍，展现科幻休息区与轻松日常的反差，横图构图",
     "category": "塔罗斯科幻",
     "characterId": "laevatain_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "休息区明亮的冷饮自动贩卖机前，莱瓦汀举着超大号的三球抹茶草莓冰淇淋甜筒，两只紫色的眼眸闪闪发亮，头顶的黑色弯角随着兴奋轻轻抖动——「哈！大战一场之后大口吃冰淇淋简直是世上最棒的享受！管理员，你要不要也尝尝这一大口？超级过瘾！」",
+    "description": "塔罗斯-II 基地休息区的冷饮贩卖机前，少女坐在金属长凳上开心捧着三球抹茶草莓冰淇淋甜筒，低头打量慢慢融化的奶霜。",
     "id": "laevatain_arknights_icecream_break",
-    "lighting": "bright industrial canteen light",
-    "location": "塔罗斯-II 基地休息区冷饮自动贩卖机前",
-    "mood": "可爱反差萌",
+    "lighting": "贩卖机冷青灯箱光与休息区暖黄顶灯交汇在光滑合金地面",
+    "location": "塔罗斯-II 基地休息区冷饮贩卖机前",
+    "mood": "惬意、甜美、轻松补给",
     "negativeTokens": [],
     "outfitId": "street_cafe_sweet",
-    "promptProse": "Framed in a bright eye-level medium shot before a cold-drink vending machine in the Talos-II base lounge, Laevatain stands holding up an oversized three-scoop matcha-and-strawberry ice cream cone toward the viewer with sparkling eyes and an exuberant grin, her tail swaying happily behind her. Crisp canteen lighting catches the melting scoops.",
+    "promptProse": "Sitting relaxed on an aluminum lounge bench before the vending machine, she holds a tall three-scoop matcha-and-strawberry waffle cone with both hands while looking down happily at the melting cream. A small printed receipt, a paper napkin around the crisp cone, and a cold soda can on the bench anchor the foreground. Scuff trails across the composite floor, a crooked map flyer on the glass cabinet, and a canvas supply pack near her feet give natural outpost warmth. Glowing vending bays and recycling bins line the left bulkhead, while slanted windows showing arid frontier hills open on the right. Cool turquoise display light meets warm lounge lamps, a tiny drop trails down the cone edge, captured from a slightly elevated three-quarter candid wide angle with depth of field.",
     "promptTokens": [
-      "sci-fi base lounge",
+      "1girl",
+      "solo",
+      "horns",
+      "curved horns",
+      "sitting",
+      "leaning forward",
+      "looking down",
+      "happy smile",
+      "ice cream cone",
+      "matcha ice cream",
+      "strawberry ice cream",
+      "paper napkin",
+      "metal bench",
       "vending machine",
-      "standing",
-      "holding ice cream cone",
-      "three-scoop ice cream",
-      "matcha and strawberry scoops",
-      "raising cone toward viewer",
-      "looking at viewer",
-      "excited delighted grin",
-      "swaying tail",
+      "soda can",
+      "receipt",
+      "supply pack",
+      "recycling bin",
+      "scuffed floor",
+      "base flyer",
+      "observation window",
+      "frontier hills",
+      "sci-fi lounge",
       "afternoon",
-      "bright industrial canteen lighting",
-      "crisp highlights",
-      "medium shot",
-      "eye level",
+      "cyan and warm contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
       "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "scifi_corridor",
       "canteen",
@@ -48,7 +62,42 @@
       "endfield"
     ],
     "timeOfDay": "午后",
-    "title": "莱瓦汀 · 塔罗斯补给·冰淇淋的双重享受",
-    "animaCaption": "In a bright eye-level medium shot beside a base lounge vending machine, she stands raising a three-scoop matcha-and-strawberry cone toward the viewer with an exuberant grin in crisp canteen light."
+    "title": "莱万汀 · 塔罗斯基地的冰淇淋小憩",
+    "animaCaption": "Seated on a brushed-metal lounge bench before a vending machine, she holds a tall three-scoop matcha-and-strawberry cone and looks down cheerfully. A paper napkin, a small printed receipt, and a cold soda can sit beside her on the bench. Floor scuffs, a tilted map flyer, and a canvas supply pack near her feet add lived-in outpost detail. Glowing vending bays line the left bulkhead, while angled windows overlook pale frontier hills on the right. Cool cyan machine light blends with warm lounge lamps as cream softens, shot in an elevated candid wide view.",
+    "mossCharacterBox": [
+      0.16,
+      0.36,
+      0.85,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing refrigerated vending machine lined with chilled cans and glass panels",
+        "bbox": [
+          0.08,
+          0.02,
+          0.82,
+          0.28
+        ]
+      },
+      {
+        "caption": "chilled soda can and small printed receipt resting on the metal bench",
+        "bbox": [
+          0.6,
+          0.66,
+          0.78,
+          0.84
+        ]
+      },
+      {
+        "caption": "slanted observation window revealing arid frontier hills under pale sky",
+        "bbox": [
+          0.1,
+          0.68,
+          0.52,
+          0.98
+        ]
+      }
+    ]
   }
 }

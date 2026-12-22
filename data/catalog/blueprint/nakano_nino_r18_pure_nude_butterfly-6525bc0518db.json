@@ -1,48 +1,56 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_r18_pure_nude_butterfly",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1864,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "nakano_nino_r18_pure_nude_butterfly",
     "characterId": "nakano_nino",
-    "title": "中野二乃 · 戴着蝴蝶发饰的纯白床单私密高潮",
+    "title": "主卧晨床的纯白柔光",
     "category": "私密情欲",
     "outfitId": "nsfw_nude",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tony taka",
-    "description": "深夜的中野家卧室内，二乃侧卧在整洁舒适的大床上。标志性的黑色双蝴蝶发饰别在粉色秀发间，发丝随性铺展在枕面。她一手拉着身前被角，脸颊泛着动人绯红，虽然神情带着标志性的娇蛮与别扭，眸光中却洋溢着毫无保留的眷恋与深情。",
-    "action": "侧卧在柔软被褥上，标志性的双黑蝶发饰斜倚枕间，粉色长发如缎披散，眼神虽带着娇蛮傲娇的羞红，指尖却不自觉拉紧身前被角，凝视着视线不放",
-    "location": "深夜主卧纯白大床",
+    "description": "深夜安静主卧内纯白被褥层次柔软，暖黄床头灯轻柔映照枕畔，她侧卧在叠层软被间，指尖轻拢被角，目光微微偏转望向窗帘光影。",
+    "action": "安静侧卧在柔软纯白被褥上，指尖轻拢被角，微微偏头望向暖灯与落地窗纱",
+    "location": "纯白大床且暖灯柔照的深夜安静主卧",
     "timeOfDay": "深夜",
-    "mood": "炽烈绝顶",
-    "lighting": "柔和漫射壁灯与静谧夜色交织",
-    "camera": "intimate slightly high three-quarter bedside angle looking down across rumpled white sheets, butterfly ribbons, and warm lamp glow, cowboy shot",
+    "mood": "柔和、娇羞、静谧安详且富有电影呼吸感的深夜卧房",
+    "lighting": "柔和床头灯暖金微光晕开纯白织物褶皱，窗帘边沿渗入静谧的淡蓝都市夜色",
+    "camera": "略高斜角广角取景，以软枕与台灯前景打造克制而细腻的私密室内层次",
     "promptTokens": [
-      "long hair",
-      "butterfly hair ornament",
-      "black ribbon",
-      "bare shoulders",
-      "collarbone",
-      "lying on side",
-      "holding blanket",
-      "hand on sheets",
-      "tsundere blush",
-      "looking at viewer",
+      "reclining on side",
+      "holding blanket edge",
+      "looking to the side",
+      "off-camera gaze",
       "white bedding",
-      "bed",
-      "bedroom",
-      "warm nightstand lamp",
-      "soft shadows",
-      "cowboy shot",
-      "from above",
-      "slightly high angle",
+      "soft blanket",
+      "stacked pillows",
+      "walnut nightstand",
+      "pleated fabric lamp",
+      "glass perfume bottle",
+      "ceramic dish",
+      "folded linen cloth",
+      "hand mirror",
+      "postcard",
+      "sheer window drapes",
+      "indigo streetlight",
+      "wood wall paneling",
+      "upholstered headboard",
+      "cotton folds",
+      "warm amber glow",
+      "cool blue shadows",
+      "quiet master bedroom",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "cinematic softness",
+      "photo background"
     ],
     "sceneTags": [
       "bedroom",
@@ -58,17 +66,52 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Captured from an intimate slightly high three-quarter perspective looking down over rumpled white sheets, Nino lies on her side with twin black butterfly ribbons in her loose pink hair, clutching the blanket edge near her bare shoulders and collarbone under warm nightstand lamplight.",
+    "promptProse": "She reclines softly on her side atop crisp white sheets and stacked pillows, gathering the corner of a soft blanket gently in her fingers while looking sideways toward the warm bedside lamp. A sleek walnut nightstand occupies the foreground right holding a pleated fabric lamp, a small glass perfume bottle, and a ceramic dish with hairpins resting neatly inside. A folded linen cloth sits near the footboard alongside a slender hand mirror and an unopened postcard resting calmly beside the lamp cord. To the left sheer white window drapes diffuse faint indigo streetlight from the quiet neighborhood, on the right minimalist wood paneling anchors the wall, and a soft upholstered headboard spans the peaceful background. Warm amber lamp glow contrasts gently with cool blue night shadows across layered cotton folds, captured in a slightly elevated three-quarter wide shot with velvety depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Captured from an intimate slightly high three-quarter bedside angle under warm nightstand lamplight, Nino lies nude on her side amid rumpled white bedding wearing only her black butterfly ribbons, clutching the sheet corner near her collarbone and cleavage with a defiant blush.",
+    "animaCaption": "She reclines on her side atop crisp white bedding, gently holding the corner of a soft blanket while gazing sideways toward a warm bedside lamp. A walnut nightstand holds a pleated fabric lamp, a glass perfume bottle, and a small ceramic dish with resting hairpins. A folded linen cloth, a slender hand mirror, and an unopened postcard lie neatly near the bedside edge. Sheer drapes glow softly with blue streetlight on the left, wood paneling lines the right, and an upholstered headboard fills the background. Warm amber glow softens cool night shadows across crisp layered sheets, shot from a slightly elevated wide angle.",
     "nsfwTokens": [
       "cleavage",
       "bare legs"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "a pleated fabric lamp and glass perfume bottle on a walnut nightstand",
+        "bbox": [
+          0.46,
+          0.7,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "sheer white drapes diffusing soft blue streetlight along the left wall",
+        "bbox": [
+          0.06,
+          0.04,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "a slender hand mirror and folded linen cloth near the bottom left edge",
+        "bbox": [
+          0.68,
+          0.08,
+          0.9,
+          0.3
+        ]
+      }
+    ]
   }
 }

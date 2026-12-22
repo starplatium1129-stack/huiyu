@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "reze_cafe_crossroad_smile",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 422,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "reze_cafe_crossroad_smile",
     "characterId": "reze_chainsaw",
-    "title": "蕾塞 · 街角咖啡馆·柜台托腮与狡黠微笑",
-    "description": "阳光透过木格窗洒在街角十字路口的复古咖啡馆里，穿着围裙的蕾塞单手托腮趴在木质吧台前。她歪着头看向推门而入的电次，紫发在光影中跳跃，绽放出纯真又狡黠的明媚笑容——「电次君！今天又来找我喝咖啡了吗？要是每天都来的话，我可是会误以为你喜欢上我了哦。」",
+    "title": "蕾塞 · 街角咖啡馆的柜台托腮",
+    "description": "午后阳光透入街角老式咖啡馆，窗外十字路口车流如织。她伏在温润木质柜台前单手托腮，侧目望向窗外浅笑。",
     "outfitId": "cafe_apron_outfit",
     "sceneTags": [
       "cafe",
@@ -21,34 +21,89 @@
       "blush",
       "daylight"
     ],
-    "promptProse": "Reze props her chin on one hand at the counter, smiling mischievously at the entering viewer; window light catches her hair and the wooden bar.",
+    "promptProse": "She leans lazily across a glossy walnut cafe counter resting her cheek inside one cupped palm, glancing sideways with a playful light smile out toward a sun-drenched street crossroad beyond the wide glass. A small white porcelain cup of dark coffee sits cleanly on a scalloped saucer beside a metal napkin holder and a tiny glass bud vase holding one white daisy. A folded printed receipt, three tiny sugar packets, and bright circular water rings mark the sunlit varnished counter surface. On the left, gleaming brass espresso pipes and hanging ceramic mugs fill the dim coffee bar interior, while on the right tall plate-glass panes reveal zebra crosswalk stripes and sunlit passing bicycles. Crisp afternoon sunlight carves warm golden pools across deep espresso shadows as tiny steam wisps drift up lazily, framed from a low oblique candid wide angle.",
     "promptTokens": [
-      "chin rest",
-      "smile",
-      "espresso machine",
-      "cafe counter",
-      "afternoon",
-      "looking at viewer",
-      "mischievous smile",
-      "window light",
-      "medium shot"
+      "leaning on counter",
+      "chin resting on palm",
+      "looking out window",
+      "playful smile",
+      "off-camera gaze",
+      "walnut cafe counter",
+      "white porcelain coffee cup",
+      "scalloped saucer",
+      "single white daisy",
+      "glass bud vase",
+      "sugar packets",
+      "metal napkin holder",
+      "folded receipt",
+      "water ring mark",
+      "brass espresso machine",
+      "hanging ceramic mugs",
+      "tall plate-glass window",
+      "sunny street crossroad",
+      "zebra crosswalk",
+      "passing bicycles",
+      "afternoon sunbeams",
+      "golden counter glow",
+      "warm espresso shadows",
+      "vintage corner cafe",
+      "low oblique angle",
+      "candid wide shot",
+      "foreground blur",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
     "adult": false,
     "recommendedEngine": "anima-miaomiao-v1.2",
     "category": "日常羁绊",
-    "location": "街角咖啡馆柜台",
-    "action": "托腮微笑，阳光透窗",
+    "location": "阳光洒满的街角老式咖啡馆木质柜台",
+    "action": "伏在阳光透入的木质咖啡柜台前单手托腮，侧目望向窗外十字路口浅笑",
     "timeOfDay": "afternoon",
-    "lighting": "window_light",
-    "camera": "medium_portrait",
-    "mood": "俏皮灵动",
-    "recommendedSize": "1152x1536",
+    "lighting": "斜射午后日光透过玻璃窗形成的亮斑与柜台暖影",
+    "camera": "斜侧柜台低机位广角，前景咖啡具柔化",
+    "mood": "灵动俏皮、午后微光",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She props her chin on one hand and smiles toward the viewer entering the cafe."
+    "animaCaption": "She props her chin on one palm across a polished wooden cafe counter, smiling sideways toward the bright city intersection outside. A white coffee cup, saucer, and single daisy in a slim glass vase brighten the counter. Tiny sugar sachets, a steel napkin dispenser, and a damp ring dot the wooden ledge. On the left, shiny espresso chrome and hanging cups crowd the inner bar, while tall glass windows frame crosswalk lines rightward. Sharp afternoon sun illuminates drifting coffee vapor against shaded wood, captured in a low candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "white porcelain coffee cup beside slim glass vase holding a single daisy",
+        "bbox": [
+          0.58,
+          0.36,
+          0.84,
+          0.62
+        ]
+      },
+      {
+        "caption": "gleaming chrome espresso machine and hanging ceramic mugs behind dark bar",
+        "bbox": [
+          0.14,
+          0.04,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "sunlit corner street crossroad with zebra stripes framed through tall cafe glass",
+        "bbox": [
+          0.08,
+          0.68,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

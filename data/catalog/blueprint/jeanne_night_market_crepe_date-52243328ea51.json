@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "jeanne_night_market_crepe_date",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 236,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "jeanne_night_market_crepe_date",
     "title": "圣女贞德 · 夜市可丽饼的约会",
     "category": "街头约会",
     "characterId": "jeanne_d_arc",
-    "description": "贞德双手捧着一块涂满草莓与奶油的可丽饼，小心翼翼地咬下第一口——下一瞬，她的眼睛倏地睁大，金色的眉毛幸福地舒展开来。身着便服披肩的她全然不顾圣女形象地小口小口吃着，嘴角沾上一点奶油也浑然不觉。夜市的暖红灯笼在她紫蓝色的眼眸里跳动，映出满溢的、毫无防备的幸福。",
-    "location": "夜市街角小吃摊前",
-    "action": "双手捧可丽饼小口品尝，眼睛惊喜睁大，嘴角沾着奶油浑然不觉",
+    "description": "夜晚的夜市街角暖灯闪烁，她坐在小吃摊前的矮木凳上，双手捧着刚做好的草莓可丽饼低头小口品尝，眼里满是雀跃。",
+    "location": "灯笼高悬的夜市街角小吃摊前",
+    "action": "坐在摊前矮木凳上微微前倾，双手捧住纸托草莓可丽饼，低头欣喜地小口品尝",
     "timeOfDay": "夜晚",
-    "lighting": "暖红灯笼串光与摊位蒸汽暖光笼罩侧脸",
-    "camera": "close-up",
-    "mood": "幸福满溢、反差萌",
+    "lighting": "摊位暖黄串灯与远处霓虹灯牌交织，在纸托与面皮上勾勒温暖油亮的色彩反光",
+    "camera": "斜前方微抬的广角抓拍视角，背景拉出夜市人潮与层叠灯笼的绚丽虚化",
+    "mood": "热闹甜美、烟火温暖、轻松雀跃",
     "sceneTags": [
       "night_market",
       "strawberry_crepe",
@@ -29,26 +29,37 @@
       "red_lantern_light",
       "medium_closeup"
     ],
-    "promptProse": "Still holding the crepe in both hands, she widens her eyes after the first bite, unaware of the cream at her mouth beneath the warm market lanterns.",
+    "promptProse": "She sits happily on a compact wooden stool near a glowing corner street-food stall, looking down in delight as both hands hold a freshly folded strawberry crepe. Foreground props include the paper-wrapped dessert dusted with cream, a small tray of napkins, and a chilled glass bottle of sparkling soda. Realistic night-market clutter fills the counter edge with metal squeeze bottles, scattered strawberry stems, and dangling handwritten price tags. Warm backlit food displays anchor the left side while glowing paper lanterns and drifting twilight crowds blur across the right background. Golden string-bulb light mixes vividly with cool cobalt night sky as sweet steam wisps upward, captured in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "close-up",
-      "eye level",
-      "three-quarter view",
-      "standing",
-      "holding crepe",
-      "both hands",
+      "sitting on stool",
+      "looking down",
+      "night market stall",
       "strawberry crepe",
-      "cream on face",
-      "wide eyes",
-      "surprised smile",
-      "night market",
-      "food stall",
+      "paper wrap",
+      "whipped cream",
+      "napkin tray",
+      "soda bottle",
+      "squeeze bottles",
+      "price tags",
+      "wooden stool",
       "paper lanterns",
-      "warm lighting",
-      "night"
+      "string bulbs",
+      "warm stall glow",
+      "cobalt night sky",
+      "blurred crowd",
+      "street food",
+      "sweet steam",
+      "festive evening",
+      "vivid bokeh",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "natural grain",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -59,6 +70,41 @@
       "date",
       "girlfriend"
     ],
-    "animaCaption": "Cradling a strawberry crepe in both hands at a night-market stall, she widens her eyes in delight after a bite, unaware of cream by her lip. Warm red lanterns shine across her smiling face."
+    "animaCaption": "She sits on a wooden stool outside a glowing street stall, looking down joyfully while holding a strawberry crepe. A napkin tray and sparkling soda bottle rest in the foreground. Squeeze bottles, berry stems, and price tags clutter the stall counter. Warm food displays frame the left while hanging lanterns and blurred crowds fill the right night street. Golden string bulbs contrast vividly with deep cobalt night sky as warm steam rises softly, framed in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "paper-wrapped strawberry crepe with cream",
+        "bbox": [
+          0.46,
+          0.44,
+          0.68,
+          0.6
+        ]
+      },
+      {
+        "caption": "glowing night market food display counter",
+        "bbox": [
+          0.28,
+          0.03,
+          0.86,
+          0.3
+        ]
+      },
+      {
+        "caption": "hanging paper lanterns in bokeh",
+        "bbox": [
+          0.1,
+          0.66,
+          0.42,
+          0.95
+        ]
+      }
+    ]
   }
 }

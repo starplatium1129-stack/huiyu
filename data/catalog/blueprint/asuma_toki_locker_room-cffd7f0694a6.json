@@ -1,54 +1,61 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_locker_room",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 876,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "坐在更衣室长凳上，黑白战术连体衣拉链滑落至腰侧，双手轻按长凳边缘，修长双腿并拢斜放，侧头露出无口冷娇浅笑",
+    "action": "坐于长凳边缘轻按凳面，侧头安静望着半开的金属储物柜与挂灯微光",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "cowboy shot, sitting on wooden bench, soft locker room lighting",
+    "camera": "略低机位斜侧广角构图，长凳透视线条引导视觉走向纵深",
     "category": "成人私密",
     "characterId": "asuma_toki",
     "coverageTags": [
       "daily"
     ],
-    "description": "任务归来后的 C&C 专属更衣室内，时坐在长木凳上更换装备。紧致的黑白战术衣拉链拉开至腰间，露出光滑无瑕的后背与优美肩颈线。整齐的储物柜前，她双腿并拢斜坐，双手撑在身侧凳面，金发随侧头动作轻垂，深蓝双瞳带着任务圆满达成的纯真与信任。",
+    "description": "夜晚的更衣室安静空旷，她坐在木质长凳边缘双手轻撑凳面，微偏过头望向一旁半开的金属储物柜门，唇角浮起一丝极浅笑意。",
     "id": "asuma_toki_locker_room",
     "kreaStyleHint": "",
-    "lighting": "冷白更衣室灯",
-    "location": "千年C&C更衣室",
-    "mood": "冷静暴露",
+    "lighting": "顶部节能灯管散出微冷青白光，储物柜阴影深邃干净",
+    "location": "冷白灯影下的深夜战术更衣室",
+    "mood": "松弛、安静、带着一丝冷冽反差的夜晚氛围",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "black_white_combat_suit",
-    "promptProse": "Toki sits sideways on a wooden bench inside the Millennium C&C locker room, her black-and-white combat suit unzipped to the waist to bare her shoulders and upper back while her legs stay neatly together and both hands brace on the bench edge. Soft indoor lighting illuminates rows of metal lockers behind her composed profile.",
+    "promptProse": "She sits quietly along the slatted wooden bench inside the empty locker room at night, resting both palms beside her hips while turning her head away toward an ajar metallic locker door. A dark gym duffle bag rests farther down the bench next to a folded linen cloth and a brushed-steel water bottle. A tiny rubber band, a small plastic comb, and a damp coaster mark scatter casually along the smooth bench plank. On the left, rows of slate-blue numbered lockers stretch into shadow, while on the right tiled corridor doorways open toward faint amber hallway lighting in the background. Cool overhead fluorescent light contrasts against warm distant hallway glow as subtle vent air stirs a loose paper notice, captured from a slightly low three-quarter wide view.",
     "promptTokens": [
-      "halo",
-      "side ponytail",
-      "black and white combat suit",
-      "front zipper unzipped",
-      "off-shoulder",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "bare legs",
       "sitting on bench",
-      "legs together",
-      "hands on bench",
-      "looking at viewer",
-      "subtle smile",
+      "looking to the side",
+      "off-camera gaze",
+      "wooden bench",
       "locker room",
-      "lockers",
-      "soft indoor lighting",
-      "rim light",
-      "cowboy shot"
+      "ajar locker",
+      "duffle bag",
+      "folded linen cloth",
+      "steel water bottle",
+      "rubber band",
+      "plastic comb",
+      "water marks",
+      "numbered lockers",
+      "slate-blue metal",
+      "tiled doorway",
+      "amber hallway light",
+      "fluorescent light",
+      "lighting contrast",
+      "paper notice",
+      "slightly low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "quiet night",
+      "sci-fi base",
+      "clean shadows"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "locker_room",
@@ -59,7 +66,7 @@
       "lockers"
     ],
     "timeOfDay": "夜晚",
-    "title": "飞鸟马时 · C&C更衣室半脱",
+    "title": "飞鸟马时 · 更衣室长凳的片刻宁静",
     "identityProseOverride": "Asuma Toki from Blue Archive, with loose blonde hair, blue eyes and a halo.",
     "identityTokensOverride": [
       "toki (blue archive)",
@@ -72,7 +79,42 @@
       "halo",
       "blue_archive"
     ],
-    "animaCaption": "She sits on the locker room bench with combat suit unzipped off her shoulders.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits on the slatted wooden bench in the empty locker room, looking toward an ajar metallic locker. A dark duffle bag sits beside a folded linen cloth and a brushed-steel water bottle on the bench. A rubber band, a plastic comb, and faint water marks scatter lightly along the plank surface. Numbered slate-blue lockers stretch along the left, while a doorway opens to amber hallway light on the right background. Cool fluorescent light meets warm hallway glow as air stirs a notice in a slightly low wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "duffle bag and steel water bottle on bench",
+        "bbox": [
+          0.54,
+          0.68,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "rows of slate-blue numbered lockers on left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.88,
+          0.22
+        ]
+      },
+      {
+        "caption": "tiled doorway opening to amber hallway light",
+        "bbox": [
+          0.08,
+          0.68,
+          0.46,
+          0.96
+        ]
+      }
+    ]
   }
 }

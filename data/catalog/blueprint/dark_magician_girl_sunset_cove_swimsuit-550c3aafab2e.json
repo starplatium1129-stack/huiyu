@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_sunset_cove_swimsuit",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19109,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-08T12:02:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "dark_magician_girl_sunset_cove_swimsuit",
     "characterId": "dark_magician_girl",
-    "title": "黑魔导女孩 · 暮色海湾礁石的蓝粉泳装戏水",
+    "title": "黑魔导女孩 · 暮色礁石海湾浅滩拾贝",
     "category": "夏日海滩",
-    "action": "赤足踏在泛金浅浪礁滩上，抬手轻拢被海风吹乱的金发侧身回望眨眼",
-    "location": "被夕阳染金的半私密礁石海湾浅滩",
+    "action": "微微蹲身在暮色海湾潮湿礁石边，一手轻拢海风吹乱的长发，低头拾起浅浪冲来的粉色海螺",
+    "location": "夕阳染金的半私密礁石海湾浅滩",
     "timeOfDay": "黄昏",
-    "lighting": "浓烈橘红与粉紫落日余晖斜照海面与水珠，勾勒出肌肤柔和的蜜金高光",
-    "camera": "cowboy shot, low angle, warm backlit rim light",
-    "mood": "明艳魅惑、带着夏日海风与少女狡黠甜意的轻度撩人",
+    "lighting": "低垂落日珊瑚金强烈逆光轮廓与礁石海面暖冷反射",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field，横图构图",
+    "mood": "明媚烂漫又充满活力的暮色海湾假日",
     "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "anime_key_visual",
     "animaStyleHint": "anime_key_visual",
-    "description": "落日将整片隐秘海湾浸成融化的蜜糖与珊瑚粉。赤足踩在浅水浪花中的黑魔导女孩换上蓝粉荷叶边系带比基尼，腰间半透薰衣草薄纱随海风轻舞。晶莹水珠顺着锁骨与微湿发梢滑落，她抬起一手将耳畔湿发拢向脑后，微微俯身朝你狡黠一笑——「视线都粘在泳装上啦？要是不趁现在多看两眼，天黑可就没机会咯。」",
+    "description": "落日熔金将半私密礁石海湾的浅滩染成珊瑚与琥珀色，黑魔导女孩微微蹲身在泛着碎金涟漪的潮湿礁石边缘，一手轻拢被海风吹乱的金发，另一手低头拾起浪花冲上来的粉色海螺，唇边扬起明朗俏皮的笑意。身旁平滑礁岩上搁着编织沙滩袋、大框太阳镜与一双随手脱下的草编凉鞋，浅水洼里倒映着绚丽晚霞与几枚闪亮小贝壳，左侧开阔海湾海浪拍岸溅起晶莹水花，右侧则是被夕阳镶上金边的陡峭礁岩与海滨松影。",
     "outfitId": "starry_resort_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "swimsuit"
     ],
@@ -37,23 +37,37 @@
       "r15"
     ],
     "promptTokens": [
-      "rocky beach cove",
-      "shallow surf",
-      "standing",
-      "barefoot",
-      "brushing hair behind ear",
-      "playful teasing wink",
-      "slight blush",
-      "looking at viewer",
+      "crouching",
+      "looking down",
+      "picking up seashell",
+      "hair behind ear",
+      "windblown hair",
+      "playful smile",
+      "seashell",
+      "tide pool",
+      "wet rocks",
+      "pebbles",
+      "mesh beach bag",
+      "sunglasses",
+      "woven beach mat",
+      "rocky cove",
+      "sea cliffs",
+      "coastal pines",
+      "ocean waves",
+      "water spray",
       "water droplets",
-      "wet skin",
-      "sea breeze",
-      "coral gold sunset",
-      "sparkling waves",
-      "warm backlit rim light",
-      "cowboy shot",
-      "low angle",
-      "depth of field"
+      "outdoors",
+      "sunset",
+      "coral sky",
+      "golden hour",
+      "backlighting",
+      "rim light",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "wizard hat",
@@ -61,10 +75,45 @@
       "magic staff",
       "boots"
     ],
-    "promptProse": "Captured from a flattering low-angle cowboy shot ankle-deep in the sparkling shallow surf of a secluded rocky cove at sunset, Dark Magician Girl brushes damp golden hair behind her ear as sunlit water droplets glisten on her shoulders, flashing a playful, teasing wink at the viewer. Rich coral-and-gold sunset light rims her hair and fluttering sheer wrap.",
-    "animaCaption": "From a low-angle cowboy shot in sparkling sunset cove shallows, she stands brushing damp hair behind her ear with glistening water droplets and gives the viewer a playful wink in warm golden sunset rim light.",
+    "promptProse": "She crouches lightly on a smooth wet tide-pool boulder at the edge of a secluded rocky cove at sunset, brushing windblown hair back with one hand while looking down with a bright, playful smile to pick up a pink spiral seashell from the shallow foam. Resting higher up on a dry flat rock ledge beside her are a woven mesh beach tote, a pair of sunglasses, and a rolled striped towel. Sparkling tide-pool water, smooth wet pebbles, and tiny scattered shells surround her bare feet along the shoreline. Molten gold-and-coral sunset waves curl gently across the open cove to the left, while craggy backlit sea cliffs and wind-sculpted coastal pines rise in deep shadow on the right. Rich sunset rim light catches water droplets and sea spray against the shimmering surf; framed from a slightly elevated three-quarter candid wide angle.",
+    "animaCaption": "Crouching lightly on a wet tide-pool rock in a secluded rocky cove at sunset, she brushes windblown hair back while smiling playfully down as she picks up a pink spiral seashell from shallow surf. A mesh beach tote, sunglasses, and a rolled striped towel sit on a dry boulder ledge beside tide pools and wet pebbles. Coral-and-gold sunset waves roll across the open left cove while shadowed sea cliffs and coastal pines frame the right. Glowing sunset backlighting rims water droplets and sea spray, shot from a slightly elevated three-quarter candid wide angle.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.09,
+      0.46,
+      0.98,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Woven mesh beach bag, sunglasses, and rolled striped towel resting on a dry sunset-lit coastal boulder.",
+        "bbox": [
+          0.46,
+          0.7,
+          0.88,
+          0.98
+        ]
+      },
+      {
+        "caption": "Sparkling golden tide pool with smooth wet pebbles and small scattered pink seashells at lower left.",
+        "bbox": [
+          0.68,
+          0.08,
+          0.99,
+          0.48
+        ]
+      },
+      {
+        "caption": "Glowing coral-and-gold sunset ocean surf rolling into the open rocky cove on the left.",
+        "bbox": [
+          0.08,
+          0.02,
+          0.58,
+          0.4
+        ]
+      }
+    ]
   }
 }

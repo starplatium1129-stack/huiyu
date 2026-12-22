@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_r18_b7_02",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 39,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "yae_miko_r18_b7_02",
-    "title": "八重神子 · 影向山露天汤池神樱落花水光",
+    "title": "八重神子 · 影向山夜樱汤池的微澜",
     "category": "成人",
     "characterId": "yae_miko",
-    "description": "影向山顶的露天私汤里，热汽蒸腾，水面上漂浮着几瓣粉嫩的神樱落花。八重神子优雅地斜倚在池边的朱红栏杆上，身裹一条洁白濡湿的温泉浴巾，长长的粉色狐耳惬意地微微耷拉。粉色秀发散落在清澈微澜的水波中，她单手支颐，紫水晶般的狐眸含着三分调侃与七分情致，波光流转地注视着走来的你——「哎呀呀……偷看神明沐浴的小家伙，怎么站在那儿发呆呢？」",
+    "description": "深夜的影向山山巅温泉静谧雅致，古老的朱红鸟居与神樱树影掩映在缭绕热气中，水面倒映着点点暖黄纸灯。",
     "location": "影向山山巅秘境温泉·夜",
-    "action": "倚在汤池朱栏边，单手托腮，白浴巾浸水贴身，狐耳微动，紫眸流转轻笑",
+    "action": "倚坐在温泉池畔的朱红木栏边，单手托腮，微侧脸庞注视着随水雾飘落在池面的粉白神樱花瓣",
     "timeOfDay": "night",
-    "lighting": "神樱荧光与露天温泉月色柔光",
-    "camera": "from front, facing viewer, eye level medium shot",
-    "mood": "千年狐仙神明的高贵优雅与从容戏谑",
+    "lighting": "暖橙色和纸灯笼照亮朱栏与水雾，与清冷的深蓝山夜天空形成柔美对比",
+    "camera": "微俯拍斜侧面广角构图，兼顾神樱枝干、水面花瓣与山谷远景",
+    "mood": "慵懒、雅致、带着神明特有的从容与仙气",
     "sceneTags": [
       "onsen",
       "cherry_blossoms",
@@ -27,38 +27,42 @@
       "bath_towel",
       "facing_viewer"
     ],
-    "promptProse": "Yae Miko sits immersed in the mountain hot spring facing the viewer, wrapped in a sheer wet towel that reveals her delicate collarbone, cleavage, and shoulders kissed by sakura petals and water droplets; warm lantern light illuminates her enchanting, playful fox smile.",
+    "promptProse": "She leans lazily against a weathered vermilion wooden railing beside the steaming outdoor pool, propping her chin lightly on one palm while looking sideways at pale cherry blossoms drifting across the dark water. On the flat stone ledge nearby rest a floating cedar tray holding a ceramic sake flask, two shallow porcelain cups, and a glowing hexagonal paper lantern. Wet pink sakura petals scattered along the timber posts, subtle condensation glistening on the damp rocks, and a folded linen cloth behind the pillar adds quiet realism. To the left arch gnarled sacred cherry branches heavy with blossoms, to the right stretches a misty drop over dark forested valleys, and distant shrine roofs glow faintly in the background. Warm amber lantern light glimmers through cool indigo mountain mist as steam ribbons curl gracefully upward, framed from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "from front",
-      "facing viewer",
-      "looking at viewer",
-      "eye contact",
-      "fox ears",
-      "white bath towel wrap",
-      "wrapped in towel",
-      "wet towel",
-      "wet skin",
-      "water droplets",
-      "plunging neckline",
-      "cleavage",
-      "bare shoulders",
-      "delicate collarbone",
-      "bare legs",
-      "onsen",
-      "steamy water",
-      "floating pink sakura petals",
-      "sacred mountain rocks",
-      "warm lantern light",
-      "alluring smile",
-      "flushed cheeks",
-      "upper body"
+      "leaning against railing",
+      "resting chin on palm",
+      "looking aside",
+      "off-camera gaze",
+      "vermilion wooden railing",
+      "steaming hot spring",
+      "warm water",
+      "floating sakura petals",
+      "cedar tray",
+      "ceramic flask",
+      "porcelain cups",
+      "paper lantern",
+      "wet rocks",
+      "folded linen cloth",
+      "sacred cherry tree",
+      "misty valley",
+      "shrine roofs",
+      "amber lantern light",
+      "indigo night mist",
+      "rising steam",
+      "water reflections",
+      "mountain onsen",
+      "traditional shrine aesthetic",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "serene elegance"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -69,6 +73,41 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Facing the viewer in the mountain onsen, her wet towel wrap showcases her delicate collarbone, cleavage, and sakura-kissed skin."
+    "animaCaption": "She leans against a vermilion railing by a steaming mountain pool, resting her chin on her palm while looking aside at drifting cherry blossoms. A floating cedar tray holds a ceramic flask, porcelain cups, and a glowing paper lantern rests on the stone rim. Wet sakura petals, glistening rock moisture, and a folded linen cloth behind the pillar add quiet realism. Gnarled cherry branches arch from the left, misty valleys fall right, and shrine roofs glow in the background. Warm amber lantern light shines through cool blue mist as steam curls upward in a slightly elevated wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.86,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing hexagonal paper lantern on stone ledge",
+        "bbox": [
+          0.34,
+          0.68,
+          0.72,
+          0.88
+        ]
+      },
+      {
+        "caption": "floating cedar tray with ceramic flask and cups",
+        "bbox": [
+          0.64,
+          0.26,
+          0.88,
+          0.56
+        ]
+      },
+      {
+        "caption": "gnarled cherry blossom branches overhead",
+        "bbox": [
+          0.02,
+          0.02,
+          0.34,
+          0.68
+        ]
+      }
+    ]
   }
 }

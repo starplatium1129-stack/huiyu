@@ -1,50 +1,98 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_summer_yukata_fireworks_terrace",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2641,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "saten_ruiko_summer_yukata_fireworks_terrace",
     "characterId": "saten_ruiko",
     "outfitId": "summer_yukata",
-    "title": "佐天泪子 · 夏夜花火的浴衣回眸",
+    "title": "佐天泪子 · 夏夜花火高台的仰望欢笑",
     "category": "私享时刻",
-    "description": "学园都市祭典的静谧高台露台，远方夜空绽放开璀璨绚烂的花火。佐天泪子身穿深蓝底金鱼花纹的日式浴衣，黑亮的长发别着清雅的白花发饰。她单手按着随晚风微敞的衣襟，在花火余烬映照的微光中转头微笑，双眸波光流转，透出少女特有的明媚与心动。",
-    "recommendedSize": "832x1216",
-    "location": "scenic hill terrace overlooking city festival fireworks display",
-    "action": "身穿深蓝浴衣按着被晚风吹拂的衣襟，仰望漫天花火欣喜微笑",
+    "description": "夏夜花火在山丘高台上方绚烂绽放，她坐在石阶上双手撑膝满脸笑意仰望夜空。",
+    "recommendedSize": "1536x960",
+    "location": "俯瞰夏日祭典的山丘观景高台",
+    "action": "坐在山丘观景台石阶上双手撑膝仰望漫天花火",
     "timeOfDay": "night",
-    "lighting": "vibrant multi-colored fireworks flashes illuminating night sky and balcony",
-    "camera": "cowboy_shot",
-    "mood": "温存与幽微",
-    "promptProse": "Standing on a scenic overlook as colorful fireworks burst across the night sky, Ruiko Saten wears a navy floral yukata. Her black hair flutters with a white flower ornament as she looks back with a glowing, radiant smile.",
+    "lighting": "绽放烟花洒下红金青紫瞬时彩光，与高台石阶暗影形成鲜明反差",
+    "camera": "低机位广角仰拍三分之四抓拍，浅景深",
+    "mood": "鲜活欢畅的夏夜回忆",
+    "promptProse": "Sitting happily on the broad stone steps of a hilltop overlook terrace, she looks up at the night sky in delighted wonder with both palms braced comfortably against her knees. A small round paper fan and a half-finished bottle of ramune soda rest beside her on the cool granite ledge near her feet. A crumpled festival brochure, scattered paper napkin corners, and glowing warm pebble highlights bring lived-in festivity to the terrace steps. Dark pine branches and a low wooden railing lean into frame to the left, while the glittering distant city bay and bursting fireworks bloom across the wide sky on the right. Brilliant magenta and gold firework flashes illuminate her profile against deep indigo shadows as trailing ember sparks dissolve slowly overhead, framed from a low-angle three-quarter candid wide shot with depth of field.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "long hair",
-      "brown eyes",
-      "flower hair ornament",
-      "yukata",
-      "collarbone",
+      "sitting",
+      "on steps",
+      "looking up",
+      "smiling",
       "fireworks",
+      "summer festival",
       "night sky",
-      "festival",
-      "terrace",
-      "wind",
-      "radiant smile",
-      "looking at viewer",
-      "cowboy shot",
+      "hill overlook",
+      "stone terrace",
+      "granite steps",
+      "paper fan",
+      "ramune bottle",
+      "wooden railing",
+      "pine tree",
+      "city lights",
+      "festival brochure",
+      "sparks",
+      "colorful lighting",
+      "gold glow",
       "night",
-      "lantern"
+      "deep indigo",
+      "backlighting",
+      "joyful",
+      "nostalgic",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Ruiko in a floral yukata looking back as festival fireworks illuminate the night sky.",
+    "animaCaption": "Sitting on the broad granite steps of a hilltop overlook, she looks up joyfully at bursting fireworks while bracing both hands on her knees. A round paper fan and chilled ramune bottle rest on the stone step beside her near her feet. A folded festival flyer and stray paper scrap lie tucked along the terrace curb. Silhouetted pine branches and a wooden rail frame the left, while the glittering city lights and blossoming fireworks fill the right sky. Bright gold and pink firework flashes contrast with indigo night shadows as fading sparks drift downward, captured in a low-angle three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.22,
+      0.25,
+      0.89,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "bursting colorful fireworks blooming over night city",
+        "bbox": [
+          0.04,
+          0.49,
+          0.46,
+          0.96
+        ]
+      },
+      {
+        "caption": "round paper fan and ramune bottle on stone step",
+        "bbox": [
+          0.68,
+          0.59,
+          0.91,
+          0.81
+        ]
+      },
+      {
+        "caption": "silhouetted pine branches framing left side",
+        "bbox": [
+          0.03,
+          0.01,
+          0.48,
+          0.24
+        ]
+      }
+    ]
   }
 }

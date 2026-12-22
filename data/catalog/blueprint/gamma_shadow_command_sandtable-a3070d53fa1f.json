@@ -1,47 +1,95 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_command_sandtable",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2796,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-11-22T03:42:14.601948+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "gamma_shadow_command_sandtable",
     "characterId": "gamma_shadow",
     "outfitId": "slime_bodysuit",
-    "title": "伽玛 · 地下指挥所的沙盘部署",
+    "title": "伽玛 · 地下指挥所沙盘部署",
     "category": "头脑军师",
-    "description": "阴影庭园地下指挥所内，伽玛站在巨大的沙盘前调动棋子。暗影与阿尔法不在时，这里由她坐镇——每一步调动都精确如账目。",
-    "recommendedSize": "832x1216",
-    "location": "underground command chamber of shadow garden with a giant strategy sand table and wall maps",
-    "action": "站在巨大沙盘前从容调动棋子，目光严谨沉着，掌控全局",
+    "description": "地下石砌指挥室沉静肃穆，她双手按在巨大雕花沙盘边缘微微俯身，目光沉着地落在微缩地形之间，稳稳移动一枚木质棋子。",
+    "recommendedSize": "1536x960",
+    "location": "悬挂地图与巨大策略沙盘的地下指挥室",
+    "action": "双手撑在沙盘木框边俯身低头，指尖沉稳地将一枚标记棋子推至目标高地",
     "timeOfDay": "night",
-    "lighting": "沙盘上方魔石吊灯的冷白光与地图墙的微光",
-    "camera": "three quarter view, cowboy shot",
-    "mood": "宁静与端庄",
-    "promptProse": "Inside Shadow Garden's stone underground command chamber at night, Gamma stands poised over a vast strategic sand table in her gold-accented black slime suit and high-collared jacket. Reaching gracefully across the relief terrain to slide a carved marker piece into position, she surveys the wall maps behind her with composed, exacting precision. Cool white light from an overhead magic-stone chandelier sharpens the edges of the terrain and glints along the golden trim of her cuffs.",
+    "lighting": "沙盘上方吊灯倾洒暖黄光池，四周壁挂地图沉入幽深冷青阴影",
+    "camera": "略高斜三分之二广角构图，尽览沙盘与墙壁纵深",
+    "mood": "冷峻、运筹帷幄而极富战略张力",
+    "promptProse": "She leans both hands firmly on the carved oak rim of a giant strategy sand table, moving a small wooden marker piece across miniature ridges while looking down in quiet concentration. On the table border rest brass compass dividers, rolled vellum campaign maps, and a low oil lamp casting warm amber pools. Fine shifted sand grains, stacked spare markers, and tiny ink blotters clutter the dark wooden rail near her wrists. Pinned wall maps cover the left stone alcove, iron candle sconces climb the right pillar, and dark vaulted archways recede into the silent underground chamber. Concentrated warm overhead light cuts sharply into cool shadowed walls in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "leaning forward",
-      "reaching",
-      "serious",
-      "map",
-      "table",
-      "chess piece",
-      "command room",
-      "chandelier",
-      "indoors",
-      "night",
-      "cool lighting",
-      "three quarter view",
-      "cowboy shot"
+      "leaning on table",
+      "looking down",
+      "off-camera gaze",
+      "strategy sand table",
+      "wooden marker",
+      "miniature terrain",
+      "carved oak rim",
+      "brass dividers",
+      "vellum maps",
+      "oil lamp",
+      "sand grains",
+      "spare markers",
+      "ink blotter",
+      "pinned wall maps",
+      "iron sconces",
+      "stone pillar",
+      "vaulted archways",
+      "underground chamber",
+      "warm light pool",
+      "cool shadows",
+      "dramatic contrast",
+      "strategic mood",
+      "fantasy command room",
+      "slightly elevated view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Standing beside the vast strategic sand table in the underground command chamber, Gamma reaches calmly forward to reposition a marker piece with poised precision. Cool white light from the overhead stone chandelier illuminates the terrain and wall maps behind her.",
+    "animaCaption": "She leans on the oak rim of a giant strategy sand table, pushing a small wooden marker while looking down over miniature terrain. Brass dividers, rolled vellum maps, and a glowing oil lamp sit along the wide border. Shifted sand grains, spare markers, and tiny ink blotters clutter the wooden edge. Pinned maps line the left wall, iron sconces light the right pillar, and dark vaults recede behind. Warm overhead light pools sharply against cool shadowed stone in a slightly elevated wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.19,
+      0.35,
+      0.84,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "giant carved sand table with terrain",
+        "bbox": [
+          0.54,
+          0.14,
+          0.9,
+          0.86
+        ]
+      },
+      {
+        "caption": "pinned tactical wall maps in alcove",
+        "bbox": [
+          0.1,
+          0.03,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "burning iron wall sconce on pillar",
+        "bbox": [
+          0.14,
+          0.76,
+          0.48,
+          0.94
+        ]
+      }
+    ]
   }
 }

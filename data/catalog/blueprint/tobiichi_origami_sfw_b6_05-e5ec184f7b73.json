@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_sfw_b6_05",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 94,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:48:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "tobiichi_origami_sfw_b6_05",
-    "title": "鸢一折纸 · AST 休假海滩的测风",
+    "title": "鸢一折纸 · AST 休假海滩的测风记录",
     "category": "海滨度假",
     "characterId": "tobiichi_origami",
     "outfitId": "sfw_beach",
-    "description": "折纸穿着蓝白运动泳装坐在浮标旁，认真记录风速，却被飞来的海鸥叼走了纸角；她追到浅水边，白发被海风吹乱，最后面无表情地举起找回的记录本。",
-    "location": "quiet coastal training reserve",
-    "action": "浮标旁记录风速被海鸥抢纸，追入浅水后举起找回的记录本",
+    "description": "日间宁静的海滨保护区浅滩礁石旁，她蹲在微湿沙滩上摊开找回的记录本，用铅笔认真补录风速读数。",
+    "location": "日间海浪轻拍、游人稀少的海岸训练保护区浅滩",
+    "action": "蹲在浅滩礁石旁沙地上，低头用铅笔在湿润的风速记录本上认真补录数据",
     "timeOfDay": "日间",
-    "lighting": "hard blue daylight softened by sea haze",
-    "camera": "eye-level full-body coastal shot beside orange buoy and shallow sunlit surf",
-    "mood": "严谨少女的意外休假",
+    "lighting": "清朗日间海面日光照射在湿沙与橘色浮标上，水波折射出细碎银光",
+    "camera": "略低机位广角斜拍，贴近浅滩泡沫与礁石拉出开阔海平线，横图构图",
+    "mood": "专注冷静、清爽开阔",
     "sceneTags": [
       "swimsuit",
       "athletic_swimsuit",
@@ -30,28 +30,38 @@
       "deadpan",
       "summer"
     ],
-    "promptProse": "Framed in a clean eye-level full-body shot along the shallow sunlit surf of a quiet coastal reserve, Origami stands ankle-deep beside a bobbing orange buoy with her hair wind-tousled, holding up her recovered wind-log notebook with an utterly composed deadpan expression. Haze-softened blue coastal daylight reflects crisply across the rippling shallows.",
+    "promptProse": "She crouches low beside smooth tidal rocks along the shallow sunlit surf of a quiet coastal reserve, looking down intently as she writes updated wind measurements with a wooden pencil into a slightly damp spiral notebook balanced on her knee. A bright weathered orange mooring buoy rests half-buried in wet sand nearby alongside a compact handheld anemometer attached to a wrist lanyard. Clumps of damp seaweed, scattered shell fragments, and receding dark footprints trail in the wet sand near her feet, while fine sea salt dusts the notebook cover. Low rocky outcrops and sparse coastal grass rise to the left, while foaming turquoise waves sweep smoothly toward a clean distant horizon on the right. Bright midday sunlight glints sharply off wet stone and shallow water as white sea spray drifts lightly across a slightly low-angle candid wide shot with wide depth of field.",
     "promptTokens": [
-      "coastal beach",
-      "shallow water",
-      "orange buoy",
-      "standing",
-      "holding notebook",
-      "raising notebook",
-      "looking at viewer",
-      "composed deadpan expression",
-      "windblown hair",
-      "seagull in distance",
-      "sea haze",
-      "crisp blue daylight",
+      "coastal reserve",
+      "quiet beach",
+      "shallow surf",
+      "crouching on sand",
+      "looking down",
+      "spiral notebook",
+      "wooden pencil",
+      "damp paper",
+      "orange mooring buoy",
+      "handheld anemometer",
+      "tidal rocks",
+      "wet sand",
+      "seaweed",
+      "shell fragments",
+      "footprints",
+      "turquoise waves",
+      "sea foam",
+      "coastal grass",
+      "distant horizon",
+      "midday sunlight",
       "water reflections",
-      "full body",
-      "wide shot",
-      "eye level",
-      "depth of field"
+      "sea spray",
+      "crisp shadows",
+      "low-angle wide shot",
+      "candid shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -61,6 +71,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "In an eye-level full-body coastal shot beside an orange buoy, she stands in shallow surf holding up her recovered notebook with a calm deadpan expression and windblown hair in crisp blue daylight."
+    "animaCaption": "She crouches beside smooth rocks along a quiet coastal beach, looking down seriously while jotting notes into a slightly damp spiral wind-log notebook. A weathered orange buoy half-settled in wet sand and a small handheld anemometer lie in the foreground. Damp seaweed, pale shell fragments, and fading wet footprints trail near her feet along the tide line. Coastal rock outcrops anchor the left side, while clear foaming waves roll out toward the wide sunlit horizon on the right. Crisp midday sun reflects across shallow water as sea breeze stirs light spray in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered bright orange mooring buoy resting half-buried in wet beach sand",
+        "bbox": [
+          0.48,
+          0.1,
+          0.82,
+          0.32
+        ]
+      },
+      {
+        "caption": "compact handheld anemometer lying beside pale shell fragments on smooth rock",
+        "bbox": [
+          0.64,
+          0.66,
+          0.85,
+          0.84
+        ]
+      },
+      {
+        "caption": "low mossy coastal rock outcrop covered with damp seaweed near tide line",
+        "bbox": [
+          0.34,
+          0.02,
+          0.84,
+          0.24
+        ]
+      }
+    ]
   }
 }

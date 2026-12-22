@@ -1,42 +1,55 @@
 {
   "kind": "blueprint",
   "id": "nakano_itsuki_intimate_snow_hot_spring",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1978,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-11-22T03:53:39.052011800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "nakano_itsuki_intimate_snow_hot_spring",
-    "title": "中野五月 · 雪见温泉中的红晕容颜",
+    "title": "雪见温泉的红灯暖雾",
     "outfitId": "white_bath_wrap",
     "category": "私密温存",
-    "description": "飘雪冬夜的露天岩石温泉中，雪花落在热气蒸腾的泉水边缘。五月依着温润石壁浸泡在汤泉中，微醺的酡红染上双颊，眼波流转满是温软爱意。",
-    "recommendedSize": "832x1216",
-    "location": "snow-covered outdoor rock onsen",
-    "action": "五月依着温润石壁浸泡在汤泉中，微醺的酡红染上双颊，眼波流转满是温软爱意",
+    "description": "冬夜雪见露天石砌温泉水汽蒸腾，池畔红灯笼柔光微闪，她斜倚在温润天然岩壁上，目光柔和地望向落雪的竹篱。",
+    "recommendedSize": "1536x960",
+    "location": "白雪覆盖且水汽氤氲的露天岩石温泉",
+    "action": "安静斜倚在温润石壁间浸泡于温泉暖水中，轻偏头望向飘满细雪的灯笼与竹篱",
     "timeOfDay": "night",
-    "lighting": "soft wooden lanterns glowing amid falling snow",
-    "camera": "eye level, medium shot",
-    "mood": "田园与雪景",
-    "promptProse": "Leaning back against snow-dusted stones inside a steaming outdoor rock onsen at night, Itsuki Nakano wears a fluffy white cotton bath towel wrapped securely around her chest. With snowflakes melting along her bare shoulders and a soft, rosy blush on her cheeks, she smiles warmly under glowing wooden lanterns.",
+    "lighting": "池畔和纸灯笼的暖橘光线穿透白雾，与池边厚厚积雪反射的冷蓝夜色冷暖交织",
+    "camera": "微俯斜角广角构图，借蒸汽层次与落雪石灯营造极富冬夜禅意的温泉画境",
+    "mood": "温润、惬意、伴随雪落无声的冬夜治愈放松感",
+    "promptProse": "She rests softly against the warm smooth rock wall of an outdoor stone hot spring, gazing sideways peacefully toward snowflakes drifting gently past a glowing lantern. Steaming mineral water fills the foreground basin around a floating hinoki wood tray carrying a small ceramic flask and two tiny stoneware cups. A neatly folded linen cloth perches dry atop a flat snow-dusted boulder beside scattered pine needles glistening with melted droplets. To the left weathered bamboo fencing holds thick pillows of winter snow, on the right a rustic stone lantern glows softly among dark evergreens, and distant snow-blanketed ridges vanish into the quiet night background. Warm amber lantern glow contrasts richly with crisp indigo snowlight as dense white steam curls upward into the falling flakes, captured in a slightly elevated three-quarter wide shot with soft depth of field.",
     "promptTokens": [
-      "soaking",
-      "leaning on rocks",
-      "head tilt",
-      "blush",
-      "gentle smile",
-      "looking at viewer",
-      "hot spring",
-      "snow",
+      "leaning on rock wall",
+      "looking to the side",
+      "off-camera gaze",
+      "outdoor rock onsen",
+      "warm water",
+      "rising steam",
       "falling snow",
-      "steam",
-      "wooden lantern",
-      "night",
-      "eye level",
-      "medium shot"
+      "hinoki wood tray",
+      "ceramic flask",
+      "stoneware cups",
+      "folded linen cloth",
+      "snow-dusted boulder",
+      "pine needles",
+      "bamboo fencing",
+      "stone lantern",
+      "evergreen branches",
+      "snowy mountain ridges",
+      "amber lantern glow",
+      "indigo snowlight",
+      "swirling mist motion",
+      "japanese winter night",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "tranquil healing mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Resting against the snow-dusted rocks of the steaming outdoor bath wrapped in a fluffy white bath towel, she tilts her head toward the viewer with heat-flushed cheeks and a tender smile. Warm lantern glow illuminates drifting winter snowflakes in the mist.",
+    "animaCaption": "She rests back against the smooth rock wall of a snowy outdoor onsen, gazing sideways peacefully at falling snowflakes near a lantern. Warm steaming water surrounds a floating hinoki wood tray carrying a ceramic flask and two small stoneware cups. A folded linen cloth rests dry atop a flat snow-dusted rock beside glistening pine needles. Snow-capped bamboo fencing lines the left edge, a glowing stone lantern sits among evergreens on the right, and snowy ridges darken the background. Warm amber lantern rays meet cool indigo snowlight as rising steam blends with snow, shot from a slightly elevated wide angle.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -52,6 +65,41 @@
       "bare shoulders",
       "collarbone"
     ],
-    "nsfwProse": "She wears a fluffy white cotton bath towel wrapped securely around her torso with bare shoulders glistening beneath melting snowflakes."
+    "nsfwProse": "She wears a fluffy white cotton bath towel wrapped securely around her torso with bare shoulders glistening beneath melting snowflakes.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a floating hinoki wood tray holding a ceramic flask and stoneware cups",
+        "bbox": [
+          0.64,
+          0.08,
+          0.88,
+          0.34
+        ]
+      },
+      {
+        "caption": "a glowing rustic stone lantern nestled among snow-covered evergreens",
+        "bbox": [
+          0.16,
+          0.72,
+          0.62,
+          0.94
+        ]
+      },
+      {
+        "caption": "snow-capped bamboo fencing framing the left edge of the hot spring",
+        "bbox": [
+          0.06,
+          0.04,
+          0.5,
+          0.28
+        ]
+      }
+    ]
   }
 }

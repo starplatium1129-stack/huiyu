@@ -1,39 +1,57 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_ship_corridor",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 726,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
-    "action": "双手抱胸倚靠在合金舱壁旁，尾巴轻摆，挑眉看向迎面走来的人",
-    "camera": "medium shot",
+    "action": "倚靠合金舱壁低头翻阅泛光的战术平板",
+    "camera": "略低角度斜侧宽景抓拍，利用走廊透视线拉出深邃科幻空间",
     "category": "塔罗斯科幻",
     "characterId": "laevatain_arknights",
-    "description": "战舰金属走廊昏暗的过道内，莱万汀双手抱胸倚靠在合金舱壁旁，一头如烈焰般的红发在白炽灯下格外耀眼。她挑起眉毛看向迎面走来的你——「今天的战术模拟我又拿了全队第一名哦！管理员，答应我的特辣火锅大餐，今晚可绝对不准赖账！」",
+    "description": "安静的终末地研究舰合金走廊里，少女单肩轻倚着冰冷舱壁，低头专注翻阅手中泛着青蓝微光的战术平板。",
     "id": "laevatain_arknights_ship_corridor",
-    "lighting": "cool corridor light",
-    "location": "终末地研究舰",
-    "mood": "闲散警戒",
+    "lighting": "顶置冷白条形灯带均匀照亮舱壁接缝，平板微光映出柔和面部层次",
+    "location": "终末地研究舰金属走廊",
+    "mood": "冷静、专注、舰船日常",
     "negativeTokens": [],
     "outfitId": "standard",
-    "promptProse": "Laevatain leans against the metal corridor wall with folded arms, raising an eyebrow at the approaching viewer. Cool overhead light makes her red hair stand out against the dim passage.",
+    "promptProse": "Leaning one shoulder against the ribbed alloy bulkhead, she taps a slim tactical tablet while looking down attentively at glowing telemetry charts. A magnetic stylus clips along the bezel, and a scuffed insulated mug sits atop a low metal cabinet beside her. Subtle scuff streaks near her feet, taped hazard stencils along the deck seams, and a clipped maintenance log hanging by the hatch add vessel realism. Reinforced airlock hatches and recessed status panels line the left wall, while converging overhead light strips guide the corridor toward a bright viewport door on the right. Crisp cool-white illumination contrasts with amber gauges and blue screen glow, dust specks drift in faint ventilation draft, shot from a slightly low three-quarter candid wide angle with depth of field.",
     "promptTokens": [
-      "standing",
+      "1girl",
+      "solo",
+      "horns",
+      "curved horns",
       "leaning",
-      "crossed arms",
-      "spacecraft interior",
-      "metal corridor",
-      "indoors",
-      "raised eyebrow",
-      "confident smirk",
-      "looking at viewer",
-      "tail",
-      "overhead lighting",
-      "cool lighting",
-      "medium shot"
+      "looking down",
+      "calm expression",
+      "tactical tablet",
+      "stylus",
+      "glowing screen",
+      "insulated mug",
+      "metal cabinet",
+      "alloy bulkhead",
+      "ship corridor",
+      "airlock hatch",
+      "status panel",
+      "hazard stencil",
+      "maintenance log",
+      "scuffed floor",
+      "viewport",
+      "overhead light strips",
+      "cool white light",
+      "amber gauge",
+      "sci-fi",
+      "warm and cool contrast",
+      "dust motes",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "scifi_corridor",
       "ship",
@@ -42,7 +60,42 @@
       "endfield"
     ],
     "timeOfDay": "白天",
-    "title": "莱万汀 · 舰内走廊",
-    "animaCaption": "Leaning back against the alloy bulkhead with crossed arms and a lazily swaying tail, Laevatain arches an eyebrow at the approaching viewer. Cool overhead corridor lighting catches her fiery red hair along the dim steel passage."
+    "title": "莱万汀 · 舰内走廊的数据核阅",
+    "animaCaption": "Leaning against the ribbed alloy corridor wall, she taps a slim tactical tablet and looks down intently at glowing telemetry charts. A clipped stylus lines the bezel, and a scuffed insulated mug rests on a low metal cabinet nearby. Deck scuff streaks, hazard stencils, and a hanging maintenance log add lived-in shipboard texture. Reinforced hatches and status panels line the left wall, while converging overhead lights lead to a distant viewport on the right. Cool deck light meets amber gauges and blue screen glow in faint air draft, captured in a low candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "scuffed insulated travel mug sitting atop a low metal corridor cabinet",
+        "bbox": [
+          0.54,
+          0.08,
+          0.8,
+          0.24
+        ]
+      },
+      {
+        "caption": "reinforced alloy airlock hatch with glowing recessed status panels",
+        "bbox": [
+          0.14,
+          0.02,
+          0.72,
+          0.2
+        ]
+      },
+      {
+        "caption": "long converging steel corridor leading toward a distant bright viewport door",
+        "bbox": [
+          0.14,
+          0.66,
+          0.78,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,60 +1,98 @@
 {
   "kind": "blueprint",
   "id": "izumi_sunset_slope_bicycle_walk_blush",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2312,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-08T12:20:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "izumi_sunset_slope_bicycle_walk_blush",
     "characterId": "hashima_izumi",
     "outfitId": "junior_school_sailor_cardigan",
-    "title": "波岛出海 · 黄昏坡道并肩推车的深情告白",
+    "title": "波岛出海 · 黄昏坡道的单车停驻",
     "category": "校园日常",
-    "description": "放学后红霞满天的长长樱花坡道上，并肩推着单车的出海突然停下脚步。少女双手揪着水手服开衫下摆，双马尾在晚风中轻晃，脸颊红透、用尽全身力气大喊“前辈是我一个人的”。",
-    "recommendedSize": "832x1216",
-    "location": "scenic sloping suburban street flanked by green hedges bathed in sunset",
-    "action": "少女双手揪着水手服开衫下摆，双马尾在晚风中轻晃，脸颊红透、用尽全身力气大喊",
+    "description": "夕阳将绿篱夹道的郊外坡道染成琥珀金红，女孩轻倚在通勤自行车车架旁，双手搭在车把上微微低头望向路面的长长斜影。",
+    "recommendedSize": "1536x960",
+    "location": "绿篱夹道的黄昏郊外坡道",
+    "action": "倚靠在通勤自行车旁，手扶车把微红着脸低头看路面夕阳斜影",
     "timeOfDay": "sunset",
-    "lighting": "brilliant golden hour sunset painting sky and asphalt in crimson gold",
-    "camera": "emotional eye-level cowboy shot on crimson-gold sunset suburban slope beside parked bicycle",
-    "mood": "神圣纯洁",
-    "promptProse": "Framed in an emotional eye-level cowboy shot along a hedge-lined suburban slope at sunset with a commuter bicycle paused beside her, Izumi stands clutching her cardigan hem tightly with both hands, looking up at the viewer with a burning crimson blush and heartfelt determination as evening wind lifts her twintails. Brilliant golden-red sunset light bathes the asphalt and sky.",
+    "lighting": "低角度金红色日落逆光勾勒发丝与车轮辐条，路面拉出修长冷蓝阴影",
+    "camera": "略低角度斜侧宽景抓拍，浅景深虚化坡底街镇，横图构图",
+    "mood": "心动、腼腆、温暖暮色",
+    "promptProse": "Leaning lightly against the frame of a parked commuter bicycle on the suburban slope, she rests both hands on the curved handlebars while looking down shyly toward the pavement shadows. A wire front basket holding a folded sketchbook, a weathered brass bicycle bell, and sunlit spinning spokes catch the foreground focus. Fallen dry leaves tucked along the curb gutter, minor scuff marks on the asphalt, and a faded painted speed sign beside the hedge add everyday neighborhood realism. Trimmed green privacy hedges and wooden utility poles climb the embankment to the left, while tiled suburban rooftops and distant power lines drop down into the glowing valley on the right. Rich golden-red sunset backlight slices across cool indigo slope shadows, a gentle breeze ripples the hedge leaves, shot from a slightly low three-quarter candid wide angle with soft depth of field.",
     "promptTokens": [
-      "suburban slope street",
-      "green hedges",
-      "bicycle beside her",
-      "standing",
-      "tugging cardigan hem",
-      "both hands",
-      "looking up",
-      "looking at viewer",
-      "heavy crimson blush",
-      "earnest flustered expression",
-      "windblown hair",
+      "1girl",
+      "solo",
+      "leaning",
+      "looking down",
+      "light blush",
+      "commuter bicycle",
+      "handlebars",
+      "wire basket",
+      "sketchbook",
+      "bicycle bell",
+      "suburban slope",
+      "green hedge",
+      "curb gutter",
+      "fallen leaves",
+      "asphalt road",
+      "utility pole",
+      "power lines",
+      "tiled rooftops",
+      "distant town",
       "sunset",
       "golden hour",
-      "crimson orange sky",
-      "warm backlit glow",
-      "cowboy shot",
-      "depth of field"
+      "backlight",
+      "long shadows",
+      "warm and cool contrast",
+      "blowing leaves",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "In an emotional cowboy shot on a sunset suburban slope beside a bicycle, she stands clutching her cardigan hem with both hands and looking up with a heavy crimson blush in golden-hour light.",
+    "animaCaption": "Leaning against a paused commuter bicycle on a sloped street, she grips the handlebars and looks down bashfully at the long shadow. A wire basket with a sketchbook, a small brass bell, and glowing wheel spokes sit in the foreground. Dry leaves along the curb, scuffed asphalt, and a worn roadside sign give lived-in texture. Green hedges and utility poles line the left embankment, while suburban roofs descend into the valley on the right. Golden-red sunset backlight meets cool blue shadows as wind stirs the leaves, framed in a low three-quarter candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "sceneTags": [
-      "suburban_slope",
-      "bicycle",
-      "standing",
-      "tugging_clothes",
-      "heavy_blush",
-      "looking_up",
-      "sunset",
-      "golden_hour",
-      "cowboy_shot"
+    "mossCharacterBox": [
+      0.12,
+      0.34,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "parked commuter bicycle with metal wire basket and glowing spokes",
+        "bbox": [
+          0.4,
+          0.48,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "trimmed green suburban hedge with scattered dry leaves at the curb",
+        "bbox": [
+          0.14,
+          0.02,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "wooden utility pole silhouetted against the glowing valley rooftops",
+        "bbox": [
+          0.06,
+          0.74,
+          0.56,
+          0.96
+        ]
+      }
     ]
   }
 }

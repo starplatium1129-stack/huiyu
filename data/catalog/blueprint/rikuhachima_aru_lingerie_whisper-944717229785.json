@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3435,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "rikuhachima_aru_lingerie_whisper",
     "characterId": "rikuhachima_aru",
-    "title": "陆八魔阿露 · 硬汉恶徒的彻底露馅",
+    "title": "陆八魔阿露 · 后室皮沙发旁的深夜账目时刻",
     "category": "私密内衣",
-    "action": "靠在皮沙发扶手上，单手试图摆出冷酷无情的恶党黑手党大佬姿态，但一看到老师目光扫过胸口，立刻手忙脚乱涨红了脸。",
-    "location": "便利屋68事务所后室，红色天鹅绒沙发旁堆着未付的拉面账单与通缉令",
+    "action": "斜靠在旧沙发厚实的扶手旁，一手轻搭在桌面账单堆边缘，目光微偏地审视旁边的报销单据",
+    "location": "便利屋68事务所后室，红色天鹅绒旧沙发旁堆着未付的拉面账单与办公文件夹",
     "timeOfDay": "深夜整理账目后的突发会面",
-    "lighting": "桌面复古绿罩台灯在酒红沙发上投下浓郁复古的光晕，衬托出阿露丰满艳丽的身段",
-    "camera": "slightly high three-quarter backroom angle past unpaid bills and desk lamp foreground, medium shot",
-    "mood": "装腔作势的大佬气场与瞬间破功的少女娇羞，极度搞笑可爱",
+    "lighting": "头顶老旧黄铜吊灯投下偏暖的局促聚光，四周高柜与百叶窗后透入冷青色夜街霓虹",
+    "camera": "略低角度的四分之三斜侧广角视角，前景散落着账本与咖啡杯，层次鲜明",
+    "mood": "诙谐、烟火气十足的深夜加班独处感",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",
-    "description": "便利屋68事务所后室，红色天鹅绒沙发旁堆着未付的拉面账单与通缉令。靠在皮沙发扶手上，单手试图摆出冷酷无情的恶党黑手党大佬姿态，但一看到老师目光扫过胸口，立刻手忙脚乱涨红了脸。 她微微抬眸轻语——“咳！听好了老师，本事务所的硬汉恶徒可不会因为这点装束动摇……呀！不许直勾勾看那里啦呜呜！”",
+    "description": "深夜整理完事务所账目后，她略显疲惫地靠坐在红色天鹅绒与旧皮沙发的扶手边，手指轻按在桌角散落的拉面账单上，偏头看向一旁堆积的文件。",
     "outfitId": "crimson_velvet_bustier_set",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -44,28 +44,37 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "sitting",
-      "couch",
-      "red sofa",
-      "office",
-      "papers",
-      "poster",
-      "desk lamp",
-      "blush",
-      "sweat",
-      "flustered",
-      "looking at viewer",
-      "night",
-      "warm lighting",
-      "medium shot",
+      "leaning on sofa armrest",
+      "looking to the side",
+      "off-camera gaze",
+      "crimson velvet sofa",
+      "curved leather armrest",
+      "scarred coffee table",
+      "open spiral ledger",
+      "red calculator",
+      "crumpled paper bills",
+      "canned coffee",
+      "bundled envelopes",
+      "metal filing cabinet",
+      "corkboard with notes",
+      "venetian blinds",
+      "overhead pendant lamp",
+      "warm tungsten light",
+      "cyan neon glow",
+      "night office backroom",
+      "everyday clutter",
+      "rubber bands",
+      "small desk globe",
+      "low-angle view",
       "three-quarter view",
-      "slightly high angle",
-      "blurred foreground",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "lived-in interior",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Framed from a slightly elevated three-quarter angle past foreground stacks of unpaid ramen bills and a green-shaded desk lamp, Aru sits on the red velvet office sofa in a magenta-and-black lace ruffle-trimmed bustier set, her suave outlaw pose crumbling into a panicked blush and nervous sweat.",
-    "animaCaption": "Framed from a slightly elevated three-quarter backroom angle past stacks of unpaid bills, Aru tries to hold a suave outlaw pose on the red velvet sofa in magenta-and-black lace lingerie while breaking into a panicked blush.",
+    "promptProse": "She leans back against the curved leather armrest of a worn crimson velvet sofa, resting one elbow near a messy stack of receipts while glancing sideways toward a cluttered low coffee table. In front of her sit an open spiral ledger, a bright red calculator, and a ceramic ashtray holding a coiled paperclip. Everyday office clutter crowds the surface: crumpled ramen bills stamped unpaid, two half-empty canned coffees, and rubber-banded envelopes leaning against a small desk globe. To the left, a battered metal filing cabinet stands beneath a corkboard pinned with yellow notes, while venetian blinds on the right filter faint cyan city light across the background wall. Warm overhead tungsten light clashes with cool cyan street glow as paper corners curl slightly under the ceiling fan, shot from a low-angle three-quarter candid wide view with natural depth of field.",
+    "animaCaption": "She leans against the armrest of a worn crimson velvet sofa, glancing sideways toward a messy coffee table filled with paperwork. An open spiral ledger, a red calculator, and a small tray sit in the foreground. Unpaid ramen bills, two canned coffees, and bundled envelopes clutter the scarred wooden surface. A dented metal cabinet and pinned corkboard line the left wall, while right-side blinds filter cool cyan street light into the background. Warm overhead lamp glow meets dim neon shadows as papers rustle faintly, captured in a low-angle three-quarter candid wide shot.",
     "nsfwTokens": [
       "lingerie",
       "bustier",
@@ -77,6 +86,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a magenta-and-black lace ruffle-trimmed push-up bustier lingerie set with velvet accents and a deep sweetheart neckline.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.1,
+      0.24,
+      0.87,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "open spiral ledger and red calculator on low table",
+        "bbox": [
+          0.64,
+          0.56,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "canned coffees and bundled envelopes near table corner",
+        "bbox": [
+          0.58,
+          0.78,
+          0.82,
+          0.96
+        ]
+      },
+      {
+        "caption": "metal filing cabinet beneath pinned corkboard on left",
+        "bbox": [
+          0.12,
+          0.02,
+          0.84,
+          0.22
+        ]
+      }
+    ]
   }
 }

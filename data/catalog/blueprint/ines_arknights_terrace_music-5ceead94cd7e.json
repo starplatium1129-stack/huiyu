@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ines_arknights_terrace_music",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2875,
   "createdAt": "2026-11-04T04:12:12.440020100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "ines_arknights_terrace_music",
     "characterId": "ines_arknights",
     "outfitId": "terrace_silk",
-    "title": "伊内丝 · 露台上的余音",
+    "title": "伊内丝 · 音乐厅露台暮色余音",
     "category": "亲密时刻",
-    "description": "音乐隔着玻璃变得很轻。她靠近一些听你说话，片刻后才侧过脸，低声把自己的回答告诉你。",
-    "location": "音乐厅露台",
-    "action": "倚栏靠近，侧头聆听",
+    "description": "黄昏暮色降临的音乐厅宽阔石露台上，她斜倚雕刻石栏微侧身，静静聆听厅门缝隙传出的悠扬余音。",
+    "location": "俯瞰幽静庭院的音乐厅宽阔石砌露台",
+    "action": "单臂轻倚露台石栏微侧身，轻握折起的演出手册，侧耳倾听厅内乐声",
     "timeOfDay": "夜晚",
-    "lighting": "露台灯光与城市夜色",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "半敞厅门涌出的温暖金光与靛蓝暮色天空形成鲜明冷暖对比",
+    "camera": "微俯三分之二广角斜拍，石柱与暮色花园营造深邃空间感",
+    "mood": "内敛、幽远、乐曲散尽后的余韵回味",
     "sceneTags": [
       "leaning on railing",
       "leaning toward viewer",
@@ -27,31 +27,83 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "On a wide stone terrace overlooking a quiet garden at dusk, Ines leans against the balustrade and looks back toward the viewer. Warm golden light spills from an open doorway, highlighting her silhouette and horns against the indigo twilight sky and distant garden lanterns.",
-    "animaCaption": "Leaning close along the stone terrace balustrade, she tilts her head attentively toward the viewer in the quiet night. Warm doorway light rims her silhouette against distant garden lanterns.",
+    "promptProse": "Leaning one shoulder gracefully against a carved stone terrace railing overlooking a quiet dusk garden, she rests a folded concert program on the wide balustrade while looking to the side toward the warm golden light spilling from the hall doorway to listen to the lingering notes. A slender glass carafe of water and a single inverted wine glass rest on a low stone plinth in the foreground. Wind-blown dry autumn leaves, weathered stone crevices, and faint evening dampness cling to the broad flagstone paving near her feet. A tall arched doorway pours warm amber light across the stone threshold to the left, while trimmed garden hedges and silhouetted cypress trees dissolve into deep indigo twilight on the right. Rich golden interior glow contrasts softly against cool sapphire dusk shadows as distant breeze stirs stray leaves, captured in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She leans against a carved stone terrace railing at dusk, holding a folded concert program and looking to the side toward warm doorway light. A glass water carafe and an empty wine glass rest on a low plinth ahead. Dry autumn leaves and dampness mark the broad flagstones near her feet. A tall arched door spills amber light to the left, while garden hedges fade into indigo twilight on the right. Warm interior glow contrasts cool dusk shadows as leaves drift in a slightly elevated wide candid shot.",
     "promptTokens": [
-      "medium shot",
-      "eye level",
-      "three-quarter view",
-      "standing",
-      "leaning on railing",
-      "head tilt",
-      "looking at viewer",
-      "gentle expression",
+      "1girl",
+      "solo",
+      "leaning against rail",
+      "looking to the side",
+      "profile",
+      "horns",
+      "stone railing",
       "stone terrace",
-      "open doorway",
-      "warm lighting",
-      "rim light",
-      "garden lanterns",
-      "night sky"
+      "concert program",
+      "water carafe",
+      "wine glass",
+      "stone plinth",
+      "autumn leaves",
+      "flagstone paving",
+      "evening dampness",
+      "arched doorway",
+      "warm spill light",
+      "garden hedges",
+      "cypress trees",
+      "indigo twilight",
+      "twilight",
+      "concert hall",
+      "golden amber glow",
+      "cool sapphire shadows",
+      "drifting leaves",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.32,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched doorway spilling warm amber light",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "glass water carafe and wine glass on low stone plinth",
+        "bbox": [
+          0.64,
+          0.14,
+          0.9,
+          0.32
+        ]
+      },
+      {
+        "caption": "quiet garden hedges and cypress trees in indigo dusk",
+        "bbox": [
+          0.22,
+          0.66,
+          0.72,
+          0.98
+        ]
+      }
+    ]
   }
 }

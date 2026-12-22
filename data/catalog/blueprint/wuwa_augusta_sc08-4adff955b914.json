@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_augusta_sc08",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3608,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "单膝跪于丝绒床榻单手轻触金色腰链，双颊微红",
+    "action": "单膝跪坐于暖炉火光照耀的丝绒床榻上，侧目凝望跳动炉火",
     "adult": false,
-    "animaCaption": "Kneeling on a broad velvet-draped bed in a scarlet satin lingerie set accented with gold waist chains and red thigh-highs, she rests one hand on her hip and gazes directly at the viewer with flushed cheeks.",
-    "camera": "中景，平视",
+    "animaCaption": "She rests on one knee across a deep crimson velvet bed trimmed with gold linen, turning her head sideways to gaze quietly at glowing fireplace flames. Plump embroidered bolsters, a folded red throw blanket, and a silver goblet on a gilded tray rest near the pillows. A dripping wax candle, a sealed scroll, and a tiny bronze paperweight occupy the carved side table. A grand pillared marble hearth burns brightly on the left, while tall draped windows sink into cool night shadows on the right. Warm leaping embers illuminate plush velvet textures in a low-angle three-quarter wide shot.",
+    "camera": "low-angle three-quarter wide shot, regal chiaroscuro depth of field",
     "category": "索拉里斯私密",
     "characterId": "augusta_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "r15_intimate"
     ],
-    "description": "垂挂红金丝绸帐幔的执政官私人寝殿内，奥古斯塔身着烈日金链赤红丝缎内衣与红丝过膝袜，单膝跪在宽大丝绒床榻上直率凝视。",
+    "description": "深夜的红金丝绒寝殿静谧庄严，壁炉跳动着炽烈而温暖的橙红火光。她单膝跪坐于宽阔丝绒床榻边缘，侧目安静凝望不远处摇曳的炉火。",
     "id": "wuwa_augusta_sc08",
-    "lighting": "壁炉暖火与青铜油灯金辉勾勒健美线条",
+    "lighting": "rich glowing orange hearth fire contrasting against deep crimson shadows and cool moonlight",
     "location": "七丘执政官红金丝绒寝殿",
     "mature": false,
-    "mood": "炽烈坦诚",
+    "mood": "regal, contemplative, quiet embers",
     "negativeTokens": [
       "nude",
       "explicit"
@@ -29,29 +29,37 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "crimson_gold_lingerie_r15",
-    "promptProse": "In the warm firelight of her crimson-and-gold bedchamber, Augusta kneels on the plush mattress in a scarlet satin bra, matching briefs, red thigh-highs, and delicate gold waist chains.",
+    "promptProse": "She kneels on one knee atop a sumptuous crimson velvet bed draped with gold-trimmed linen, turning her gaze calmly sideways toward the leaping flames of a grand marble fireplace. Near the corner of the mattress sit stacked embroidered bolster pillows, a folded crimson throw blanket, and a gilded wooden tray holding a silver goblet. Lived-in royal touches linger along the carved bedside stand, including a guttering beeswax taper, a wax-sealed scroll, and a small brass lion paperweight. On the left rises the massive pillared hearth ablaze with orange embers behind scrolled bronze bars, while the right reveals tall arched windows veiled by heavy crimson drapery fading into dark indigo night. Flickering firelight casts bold amber rim light and swirling ember sparks across rich velvet folds from a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "long hair",
-      "tall",
-      "red bra",
-      "satin",
-      "red panties",
-      "waist chain",
-      "red thighhighs",
-      "large breasts",
-      "kneeling",
-      "bed",
-      "hand on hip",
-      "blush",
-      "parted lips",
-      "looking at viewer",
-      "luxury bedroom",
-      "red and gold curtains",
-      "warm firelight",
-      "night",
-      "medium shot"
+      "kneeling on one knee",
+      "looking sideways",
+      "gazing at firelight",
+      "composed expression",
+      "crimson velvet bed",
+      "gold-trimmed linen",
+      "embroidered bolster pillows",
+      "grand marble fireplace",
+      "bronze hearth grate",
+      "glowing embers",
+      "silver goblet",
+      "gilded wooden tray",
+      "beeswax taper candle",
+      "wax-sealed scroll",
+      "bronze paperweight",
+      "carved bedside table",
+      "heavy crimson drapery",
+      "arched night window",
+      "classical bedchamber",
+      "warm orange firelight",
+      "cool indigo shadows",
+      "floating ember sparks",
+      "regal chiaroscuro",
+      "low-angle shot",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "kneeling",
@@ -66,6 +74,41 @@
       "medium shot"
     ],
     "timeOfDay": "深夜",
-    "title": "奥古斯塔 · 寝宫红金丝缎束腰内衣与金腰链"
+    "title": "奥古斯塔 · 炉火寝宫的静夜小憩",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a grand pillared marble fireplace glowing with embers behind a bronze grate",
+        "bbox": [
+          0.1,
+          0.03,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "a gilded tray holding a gleaming silver goblet beside crimson velvet pillows",
+        "bbox": [
+          0.54,
+          0.64,
+          0.76,
+          0.84
+        ]
+      },
+      {
+        "caption": "a melting beeswax taper candle and sealed scroll on a carved side table",
+        "bbox": [
+          0.46,
+          0.78,
+          0.72,
+          0.95
+        ]
+      }
+    ]
   }
 }

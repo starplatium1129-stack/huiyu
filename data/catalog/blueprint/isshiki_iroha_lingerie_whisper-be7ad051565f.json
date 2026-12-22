@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "isshiki_iroha_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3318,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:25:37.899333700+00:00",
   "data": {
     "id": "isshiki_iroha_lingerie_whisper",
     "characterId": "isshiki_iroha",
-    "title": "一色彩羽 · 假意嫌弃的小恶魔撒娇",
+    "title": "一色彩羽 · 地毯上的草莓牛奶时光",
     "category": "私密内衣",
-    "action": "坐在地毯上两膝并拢，手里拿着一罐草莓牛奶，歪头露出经典的狡黠嫌弃脸，眼神却满是撩人与期待",
-    "location": "总武高学生会值班室客宿沙发羊毛地毯上",
+    "action": "坐在柔软的羊毛地毯上两膝并拢，双手捧着一罐草莓牛奶，微微歪头侧望茶几上的甜点盒",
+    "location": "学生会值班休息室的沙发羊毛地毯上",
     "timeOfDay": "晚间",
-    "lighting": "学生会办公室调暗的暖色壁灯，在软萌奶黄莫代尔吊带裙上投下柔嫩的暖光",
-    "camera": "极具杀伤力的小恶魔微俯特写，完美展现‘防空警报常开’却步步紧逼的小恶魔学妹特质",
-    "mood": "狡黠小恶魔、欲擒故纵、充满诱惑力的高段位撒娇",
+    "lighting": "室内暖黄落地灯与百叶窗漏出的暮色微光交织，在地毯与木地板上留下温和阴影",
+    "camera": "略高斜侧广角抓拍，将前景饮料罐、靠垫与身后整洁办公区层次呈现，宽画幅",
+    "mood": "灵动、俏皮、轻松日常",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "总武高学生会合宿值班的深夜。小恶魔学妹一色彩羽换上一件软萌奶黄荷叶边莫代尔吊带裙，双腿并拢斜坐在沙发旁的地毯上。她手里捧着一盒插着吸管的草莓牛奶，把下巴微微一歪，露出了她最标志性的那抹似笑非笑的狡黠神情。她假模假样地用双手挡在胸前，眼睛却笑眯眯地凝视着大老师（或你）——「八幡学长……大半夜特意拿着热毛巾进女孩子的房间……那个，对不起，虽然您人很好，但我们是不可能的，请不要试图对我进行心理诱导……啊，刚才那个是装的啦，学长，草莓牛奶帮我开一下嘛♡」",
+    "description": "安静暖黄的休息室羊毛地毯上，她并膝端坐手捧冰凉草莓牛奶，微微歪头露出狡黠又轻松的笑意。",
     "outfitId": "sensual_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -31,33 +31,81 @@
       "strawberry_milk",
       "pastel_buttercream_slip",
       "frilled_hem",
-      "sitting",
+      "kneeling_slant",
       "smug_side_glance",
       "light_brown_hair",
       "little_devil_kouhai"
     ],
     "promptTokens": [
-      "medium shot",
-      "slightly high angle",
-      "buttercream slip dress",
-      "ruffled hem",
-      "thin straps",
-      "bare shoulders",
-      "bare legs",
-      "sitting on carpet",
-      "holding strawberry milk",
-      "head tilt",
-      "teasing smirk",
-      "looking at viewer",
-      "sofa",
-      "dim lighting",
-      "wall lamp",
-      "warm lighting"
+      "sitting on rug",
+      "knees tucked",
+      "holding milk carton",
+      "tilting head",
+      "looking sideways",
+      "wool rug",
+      "strawberry milk carton",
+      "corduroy sofa",
+      "throw pillows",
+      "tall floor lamp",
+      "glass coffee table",
+      "paper wrappers",
+      "stacked folders",
+      "ballpoint pen",
+      "pastry box",
+      "window blinds",
+      "metal filing cabinet",
+      "cork bulletin board",
+      "student lounge room",
+      "amber lamp glow",
+      "cool twilight blue",
+      "warm and cool contrast",
+      "floating dust",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "playful cozy mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Iroha Isshiki displaying her masterclass little-devil tactics during an overnight student council duty. Clothed in a sweet buttercream-yellow ruffled modal slip dress, she sits with ankles tucked neatly beneath her on the carpet holding a strawberry milk. Tilting her head with her trademark mock-rejection smirk, her hazel eyes gleam with irresistible, teasing charm.",
-    "animaCaption": "Curled on the carpet in a ruffled buttercream slip dress, she holds a strawberry milk carton and tilts her head with a teasing little-devil smirk. Dimmed warm wall lamps soften the late-night office.",
+    "promptProse": "She sits neatly with knees tucked together on a plush cream wool rug beside a low sofa, holding a chilled pink strawberry milk carton in both hands while tilting her head playfully and looking sideways toward a pastry box on the table. A worn corduroy couch, scattered square throw pillows, and a glowing tall floor lamp frame the lounge corner. Two empty paper wrappers, a neat stack of student council folders, and a resting ballpoint pen clutter the low glass coffee table. Horizontal window blinds filter faint indigo dusk on the left, a tall metal filing cabinet stands quietly on the right, and cork bulletin boards dot the distant background wall. Cozy amber lamp glow contrasts softly with cool twilight blue beyond the blinds as faint dust floats gently upward, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "animaCaption": "She sits on a plush wool rug beside a low sofa, cradling a cold strawberry milk carton while tilting her head sideways toward the coffee table. A corduroy couch, square throw pillows, and a warm tall lamp anchor the quiet lounge space. Loose paper wrappers, stacked folders, and a ballpoint pen clutter the low glass tabletop. Window blinds show indigo dusk on the left, a metal cabinet stands right, and cork boards hang far behind. Warm amber lamp light meets cool twilight shadows softly, captured in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.87,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "low glass coffee table with pastry box and stacked folders",
+        "bbox": [
+          0.54,
+          0.7,
+          0.9,
+          0.96
+        ]
+      },
+      {
+        "caption": "warm tall floor lamp beside horizontal window blinds",
+        "bbox": [
+          0.06,
+          0.04,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "corduroy sofa armrest with square throw pillow",
+        "bbox": [
+          0.42,
+          0.14,
+          0.72,
+          0.32
+        ]
+      }
+    ]
   }
 }

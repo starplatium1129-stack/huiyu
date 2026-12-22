@@ -1,47 +1,95 @@
 {
   "kind": "blueprint",
   "id": "atago_morning_gentle_wake_up",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2154,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "atago_morning_gentle_wake_up",
     "characterId": "atago_azur",
     "outfitId": "cozy_domestic_apron",
-    "title": "爱宕 · 清晨床畔的温柔唤醒",
+    "title": "爱宕 · 清晨床畔的温柔晨光",
     "category": "日常约会",
-    "description": "阳光柔和地洒在卧室床头，爱宕系着围裙俯身坐在床沿。她嘴角含着无尽宠溺的笑意，玉手轻柔拂开你额前的碎发，黑色犬耳欢快地微动，厨房飘来早点的醇香。",
-    "recommendedSize": "832x1216",
+    "description": "晨光洒满的宽敞主卧中，她侧坐在柔软床沿，轻抚着床头木质早餐托盘上的温热茶具，温柔望向窗外初阳。",
+    "recommendedSize": "1536x960",
     "location": "sunlit master bedroom in the morning",
-    "action": "系着围裙俯身坐在床沿，轻柔拂开额前碎发宠溺微笑",
+    "action": "侧坐在晨光洒满的床沿，轻抚床头早餐托盘，温柔望向窗外",
     "timeOfDay": "morning",
-    "lighting": "warm gentle morning sunshine filtering through sheer white curtains",
-    "camera": "upper_body",
-    "mood": "温存与治愈",
-    "promptProse": "Leaning over the bed in an apron in morning sunlight, Atago smiles with pure pampering devotion, gently brushing hair from partner forehead.",
+    "lighting": "soft golden morning light through sheer drapes, luminous indoor bloom, gentle shadows",
+    "camera": "slightly elevated three-quarter view, candid wide shot, shallow depth of field",
+    "mood": "warm, nurturing, serene morning intimacy",
+    "promptProse": "She perches sideways along the edge of a wide king mattress, resting one palm against a wooden breakfast tray while turning her gentle gaze out toward the bright morning window. Ivory linen bedding, rumpled satin pillows, and a folded soft blanket pool effortlessly across the sunlit duvet beside her. The tray displays a porcelain teapot, two steaming teacups, a small glass jar of marmalade, and a tiny silver butter knife beside toasted slices. Tall draped windows brighten the left wall while a warm walnut wardrobe and potted olive branch calm the dim right background. Golden dawn shafts illuminate delicate wisps of steam over cool shadowed bedding, captured from a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "sitting",
-      "on bed",
-      "leaning forward",
-      "reaching toward viewer",
-      "gentle smile",
-      "looking down",
-      "looking at viewer",
-      "bedroom",
-      "sheer curtains",
-      "morning",
-      "sunlight",
-      "window light",
-      "upper body",
-      "low angle",
-      "pov"
+      "photo background",
+      "sunlit master bedroom",
+      "golden morning light",
+      "perching on bed edge",
+      "touching breakfast tray",
+      "looking out window",
+      "gentle expression",
+      "king mattress",
+      "ivory linen sheets",
+      "satin pillows",
+      "soft folded blanket",
+      "wooden breakfast tray",
+      "porcelain teapot",
+      "steaming teacups",
+      "marmalade jar",
+      "butter knife",
+      "toasted bread slices",
+      "sheer draped window",
+      "walnut wardrobe",
+      "potted olive branch",
+      "rising tea steam",
+      "luminous morning bloom",
+      "cool sheet shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "serene morning mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Warm morning sunshine filters through sheer curtains as she perches on the bed edge in her apron and leans close. With an indulgent smile, she reaches out to brush stray hair from the viewer's forehead.",
+    "animaCaption": "She sits sideways on the edge of a wide mattress, resting her hand beside a wooden breakfast tray while gazing gently out the sunlit window. Ivory linen sheets, plump satin pillows, and a soft folded blanket lie tousled behind her. A porcelain teapot, steaming teacups, toast, and a small marmalade jar crowd the bedside tray. Sheer draped windows fill the left side while a walnut wardrobe and potted branch sit against the shaded right wall. Warm morning rays glow through rising tea steam over cool sheet folds, framed in a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden breakfast tray holding porcelain teapot and steaming cups",
+        "bbox": [
+          0.58,
+          0.06,
+          0.9,
+          0.32
+        ]
+      },
+      {
+        "caption": "sheer draped window glowing with warm morning sunlight",
+        "bbox": [
+          0.06,
+          0.02,
+          0.5,
+          0.28
+        ]
+      },
+      {
+        "caption": "walnut wardrobe beside a potted olive branch",
+        "bbox": [
+          0.14,
+          0.72,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

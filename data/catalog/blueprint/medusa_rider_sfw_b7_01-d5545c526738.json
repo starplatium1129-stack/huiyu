@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "medusa_rider_sfw_b7_01",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 277,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:28:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "medusa_rider_sfw_b7_01",
-    "title": "美杜莎 Rider · 书店文库本的站立阅读",
+    "title": "美杜莎 · 书店角落的安静阅读",
     "category": "日常生活",
     "characterId": "medusa_rider",
     "outfitId": "sfw_casual",
-    "description": "书店角落，她戴着眼镜站在文库本书架前静静翻阅，长发垂落遮出私密的空间；店员经过时她礼貌地让出半步，全程没有一句话却气场安定。",
-    "location": "书店文库书架",
-    "action": "书店角落，她戴着眼镜站在文库本书架前静静翻阅，长发垂落遮出私密的空间",
+    "description": "安静的现代书店文库本过道，高耸书架隔出一方私密角落，她轻倚书架木柱，低头静静翻阅手中的袖珍文库本，神情沉静悠然。",
+    "location": "书店文库本高耸书架过道角落",
+    "action": "侧身轻倚在深色木质书架侧板旁，双手捧着打开的文库本静静翻页，目光专注低垂落于纸页文字",
     "timeOfDay": "日间",
-    "lighting": "shop_light",
-    "camera": "tranquil three-quarter medium shot in quiet paperback bookstore corner",
-    "mood": "自然日常",
+    "lighting": "柔和顶灯自过道上方倾泻而下，书脊色彩沉稳温润，木地板泛出低调柔光",
+    "camera": "略微斜侧的过道广角抓拍，两侧高大书架自然拉出纵深透视，宽画幅",
+    "mood": "静谧、知性、不受打扰的午后独处",
     "sceneTags": [
       "bookstore",
       "paperback",
@@ -30,29 +30,38 @@
       "shop_light",
       "medium_shot"
     ],
-    "promptProse": "Framed in a tranquil three-quarter medium shot in a quiet corner aisle of a bookstore, Medusa stands poised wearing her glasses and cradling an open paperback in both hands, her long hair draping softly forward to create a calm private space as she reads. Soft indoor bookstore light warms the open pages and rows of spines.",
+    "promptProse": "She leans calmly against the side panel of a tall dark wooden bookcase in the quiet paperback aisle, holding an open pocket novel with both hands while looking down intently at the dense printed lines. A small stack of selected paperbacks rests on a low wooden step stool beside her shoulder-height shelf. Slip-in paper bookmarks, a tiny tote handle, and a small brass clip sit neatly on the stool corner. To the left, colorful book spines rise densely toward warm ceiling track lights; to the right, a narrow carpeted walkway recedes past wooden end-cap signs toward bright storefront windows in the background. Soft indoor illumination balances shaded shelf niches as a single page bends gently mid-turn in a candid three-quarter wide shot with quiet depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "quiet bookstore",
-      "tall bookshelves",
-      "standing",
-      "holding open paperback",
-      "both hands",
-      "reading",
-      "glasses",
+      "leaning against bookcase",
+      "reading pocket novel",
       "looking down",
-      "calm serene expression",
-      "curtain of long hair",
-      "daytime",
-      "soft bookstore lighting",
-      "warm shelf shadows",
-      "medium shot",
+      "tall wooden shelves",
+      "paperback books",
+      "colorful book spines",
+      "low step stool",
+      "stacked paperbacks",
+      "paper bookmarks",
+      "brass clip",
+      "carpeted aisle",
+      "track lighting",
+      "storefront windows",
+      "end-cap sign",
+      "bookstore interior",
+      "turning page",
+      "warm overhead light",
+      "shaded niches",
+      "wood grain",
+      "quiet corner",
+      "soft reflections",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "peaceful atmosphere",
+      "rich detail",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -61,6 +70,41 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "In a quiet three-quarter medium shot by bookstore shelves, she stands wearing glasses and holding an open paperback in both hands beneath the curtain of her long hair in soft shop light."
+    "animaCaption": "She leans against a tall wooden bookcase in the paperback aisle, holding an open pocket novel while looking down at the pages. Selected paperbacks rest on a low step stool beside her. Paper bookmarks and a small brass clip sit near the stool corner. Dense rows of colorful book spines rise on the left, while the quiet aisle recedes toward distant storefront windows on the right. Soft overhead lighting accents a gently turning page in a candid three-quarter wide shot with depth of field.",
+    "mossCharacterBox": [
+      0.14,
+      0.36,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall wooden bookcase packed with paperbacks",
+        "bbox": [
+          0.06,
+          0.04,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "low wooden step stool holding stacked books",
+        "bbox": [
+          0.64,
+          0.68,
+          0.92,
+          0.88
+        ]
+      },
+      {
+        "caption": "bright distant storefront window down the aisle",
+        "bbox": [
+          0.16,
+          0.72,
+          0.56,
+          0.92
+        ]
+      }
+    ]
   }
 }

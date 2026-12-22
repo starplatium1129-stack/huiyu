@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_iuno_sc08",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3708,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "跪坐深蓝丝绒软榻双臂轻环胸前，傲娇脸红喘息",
+    "action": "跪坐深蓝丝绒软榻上，抬头凝视半空缓缓旋转的星象投影",
     "adult": false,
-    "animaCaption": "Kneeling on a deep blue velvet couch in a sapphire satin lingerie set and white thigh-highs, she holds her arms close to her chest and gazes up with parted lips and a bright blush.",
-    "camera": "中景，微俯视",
+    "animaCaption": "She kneels peacefully on a midnight-blue velvet daybed resting her hands together, looking upward toward slowly spinning golden star projections. A brass armillary sphere, stacked leather atlases, and a glowing celestial globe rest along the dark wooden console nearby. Rolled parchment star charts, a brass compass, and a small glass lens lie scattered near her knee. Tall curved bookshelves anchor the left wall, while luminous orbital rings arch overhead toward the right dome. Warm golden starlight contrasts deeply against astral-indigo shadows as glowing motes float upward in a low-angle candid wide shot.",
+    "camera": "低角度广角斜侧拍，星轨漂浮景深",
     "category": "索拉里斯私密",
     "characterId": "iuno_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "r15_intimate"
     ],
-    "description": "私密星象书房的深蓝天鹅绒软榻上，尤诺身着月华银边宝蓝丝缎内衣与白丝过膝袜，双臂轻掩胸口微蹙眉头，满面通红。",
+    "description": "穹顶高耸的观星塔私密书房里，她跪坐在深蓝丝绒软榻上微微抬头，安静凝视着半空中缓缓旋转的金色星象投影。",
     "id": "wuwa_iuno_sc08",
-    "lighting": "星象仪投射的幽蓝星点与壁灯暖辉",
+    "lighting": "悬浮金色星轨投影散发璀璨微光，照亮深蓝软榻与四壁古典星图",
     "location": "观星塔私密星象书房软榻",
     "mature": false,
-    "mood": "傲娇破防",
+    "mood": "神秘、悠远、沉静",
     "negativeTokens": [
       "nude",
       "explicit"
@@ -29,29 +29,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "sapphire_ribbon_lingerie_r15",
-    "promptProse": "Under the faint starlight projections of her private study, Iuno kneels on a midnight-blue velvet couch in a silver-trimmed sapphire satin bra, matching panties, and white thigh-high stockings.",
+    "promptProse": "She kneels gracefully on a plush midnight-blue velvet daybed with her hands resting on her lap, tilting her head upward away from the viewer to watch rotating golden star projections. A gleaming brass armillary sphere, stacked leather astronomy atlases, and a glowing constellation globe float and rest across the dark walnut side console. Curled parchment star charts, a tiny brass compass, and a stray glass lens clutter the cushion edge near her knees. Towering curved bookshelves packed with ancient scrolls circle the left background wall, while radiant golden orbital rings arc high across the upper right dome. Warm celestial gold glow contrasts dramatically with deep astral-indigo shadows as shimmering star motes drift slowly in a low-angle candid wide shot.",
     "promptTokens": [
-      "twin tails",
-      "long hair",
-      "crescent hair ornament",
-      "blue bra",
-      "satin",
-      "blue panties",
-      "lace trim",
-      "white thighhighs",
-      "kneeling",
-      "velvet couch",
-      "arms near chest",
-      "heavy blush",
-      "parted lips",
-      "looking at viewer",
-      "private study",
-      "starry projections",
-      "dim blue light",
-      "from above",
-      "medium shot"
+      "kneeling on daybed",
+      "looking upward",
+      "watching starlight",
+      "off-camera gaze",
+      "astronomical library",
+      "midnight-blue velvet",
+      "floating star projection",
+      "golden orbital rings",
+      "brass armillary sphere",
+      "leather atlases",
+      "celestial globe",
+      "parchment star charts",
+      "brass compass",
+      "glass lens",
+      "curved bookshelves",
+      "ancient scrolls",
+      "observatory dome",
+      "walnut console",
+      "shimmering motes",
+      "warm celestial gold",
+      "astral-indigo shadows",
+      "mystic serenity",
+      "arcane astronomy",
+      "quiet wonder",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid composition",
+      "depth of field",
+      "volumetric starlight",
+      "fantasy observatory"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "kneeling",
@@ -65,6 +76,41 @@
       "medium shot"
     ],
     "timeOfDay": "深夜",
-    "title": "尤诺 · 天文书库软垫宝蓝丝缎内衣与白丝"
+    "title": "尤诺 · 天文书库软榻的星象静夜",
+    "mossCharacterBox": [
+      0.18,
+      0.29,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing golden star projection rings arcing across upper right",
+        "bbox": [
+          0.04,
+          0.68,
+          0.44,
+          0.97
+        ]
+      },
+      {
+        "caption": "brass armillary sphere and leather atlases on walnut console",
+        "bbox": [
+          0.54,
+          0.04,
+          0.92,
+          0.28
+        ]
+      },
+      {
+        "caption": "curved dark bookshelf packed with ancient rolled star charts",
+        "bbox": [
+          0.06,
+          0.02,
+          0.5,
+          0.26
+        ]
+      }
+    ]
   }
 }

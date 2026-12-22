@@ -1,47 +1,63 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_curtsey",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 867,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:12:19.020125100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "提裙行礼",
+    "action": "倚靠在阳光长廊窗台边整理执勤记事本，平静望向窗外",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "slightly low three-quarter corridor angle emphasizing vanishing perspective lines, medium shot",
+    "camera": "angled corridor perspective three-quarter view, candid wide shot, depth of field",
     "category": "特工日常",
     "characterId": "asuma_toki",
     "coverageTags": [
       "iconic"
     ],
-    "description": "千年学园阳光斑驳的长廊上，身穿经典黑白女仆装的时微微提起蕾丝裙摆，向迎面走来的你行了一个无可挑剔的皇家礼。虽然面无表情，但蔚蓝的眼眸却透着一丝认真的呆萌——「早上好，主人。今天的女仆兼护卫任务已启动……请问需要时为您提供什么服务呢？Peace ✌️。」",
+    "description": "上午阳光倾泻的千年科学学园走廊里，她倚靠在明亮窗台边翻阅执勤记事本，神情沉静地望向窗外微风拂过的绿荫中庭。",
     "id": "asuma_toki_curtsey",
     "kreaStyleHint": "",
-    "lighting": "走廊窗光",
+    "lighting": "clean crisp morning sunlight through tall architectural windows, long diagonal floor shadows",
     "location": "千年科学学园走廊",
-    "mood": "优雅脱线",
+    "mood": "composed, crisp, serene morning duty",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "candc_maid",
-    "promptProse": "Framed from a slightly low three-quarter angle down the sunlit Millennium corridor with repeating window frames receding in perspective, Toki pinches each edge of her maid skirt for a precise, deadpan curtsey.",
+    "promptProse": "She leans lightly against a wide sunlit window ledge in the academy corridor, holding an open coil-bound notebook while gazing calmly out through the glass toward the courtyard trees. Polished terrazzo tiles reflect tall vertical window mullions, steel handrails, and the clean geometry of brushed aluminum lockers. Beside her elbow rest a silver stylus pen, a laminated access pass, and a chilled stainless steel tumbler with faint water beads. Expansive sunlit glass panels line the left wall while minimalist classroom doors and recessed ceiling lights march deep into the right background. Crisp morning sunlight cuts long bright parallelograms across cool shaded tiles as courtyard leaves sway outside, captured from an angled three-quarter candid wide shot.",
     "promptTokens": [
-      "corridor",
-      "curtsey",
-      "morning",
-      "medium shot",
-      "looking at viewer",
-      "skirt hold",
-      "window light",
-      "from below",
-      "slightly low angle",
+      "photo background",
+      "modern academy corridor",
+      "morning sunlight",
+      "leaning on windowsill",
+      "looking out window",
+      "calm expression",
+      "open coil notebook",
+      "silver stylus pen",
+      "laminated access pass",
+      "stainless steel tumbler",
+      "polished terrazzo floor",
+      "tall glass windows",
+      "window mullions",
+      "steel handrails",
+      "brushed aluminum lockers",
+      "minimalist hallway doors",
+      "recessed ceiling lights",
+      "courtyard greenery",
+      "swaying leaves",
+      "long floor shadows",
+      "diagonal light shafts",
+      "clean architectural lines",
+      "cool shadow contrast",
+      "angled corridor view",
       "three-quarter view",
-      "perspective",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "serene morning mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "millennium",
@@ -56,7 +72,42 @@
       "depth_of_field"
     ],
     "timeOfDay": "上午",
-    "title": "飞鸟马时 · 千年走廊提裙礼",
-    "animaCaption": "Framed from a slightly low three-quarter corridor angle along repeating sunlit architectural lines, she pinches each maid skirt edge in a crisp curtsey."
+    "title": "飞鸟马时 · 千年走廊窗畔小憩",
+    "animaCaption": "She leans calmly against a wide sunlit corridor windowsill, cradling an open coil-bound notebook while looking out toward swaying courtyard greenery. Polished terrazzo floors reflect tall steel-framed windows and brushed aluminum lockers along the hallway. A silver stylus, a laminated pass, and a stainless steel tumbler sit beside her on the smooth ledge. Tall glass panes dominate the left while crisp white classroom doors recede deep down the right corridor. Bright morning shafts cast sharp shadows across cool tiled surfaces as leaves drift outside, framed in an angled three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall sunlit academy window overlooking green courtyard trees",
+        "bbox": [
+          0.06,
+          0.02,
+          0.58,
+          0.28
+        ]
+      },
+      {
+        "caption": "stainless steel tumbler and laminated pass on windowsill",
+        "bbox": [
+          0.56,
+          0.06,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "brushed aluminum lockers receding down polished corridor",
+        "bbox": [
+          0.18,
+          0.68,
+          0.84,
+          0.96
+        ]
+      }
+    ]
   }
 }

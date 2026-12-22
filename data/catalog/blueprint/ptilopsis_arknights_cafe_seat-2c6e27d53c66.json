@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ptilopsis_arknights_cafe_seat",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3053,
   "createdAt": "2026-11-04T04:44:31.169195600+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "ptilopsis_arknights_cafe_seat",
     "characterId": "ptilopsis_arknights",
     "outfitId": "amber_cardigan",
-    "title": "白面鸮 · 同桌的休息时间",
+    "title": "白面鸮 · 咖啡馆的傍晚小憩",
     "category": "亲密时刻",
-    "description": "她把计时器收好，托腮看着你，认真宣布：“接下来的休息时间，分配给你。”",
-    "location": "咖啡馆",
-    "action": "托腮看向镜头，露出浅笑",
+    "description": "傍晚暖色斜阳透过落地窗照进木质咖啡馆卡座。她安静坐在卡座里单手托腮，低头看着冒着热气的陶瓷拿铁杯轻笑。",
+    "location": "傍晚暖光洒落的木质街角咖啡馆卡座",
+    "action": "坐在木质咖啡卡座里单手托腮，低头看着陶瓷拿铁杯轻笑",
     "timeOfDay": "傍晚",
-    "lighting": "咖啡馆暖光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "傍晚低角度金色余晖与室内吊灯暖光融合",
+    "camera": "略高斜侧广角抓拍，窗边光晕柔和",
+    "mood": "温和宁静、放松惬意",
     "sceneTags": [
       "sitting",
       "chin on hand",
@@ -28,31 +28,81 @@
       "warm light",
       "medium close-up"
     ],
-    "promptProse": "Sitting in a cozy wooden cafe booth, Ptilopsis rests her chin in one hand while gazing directly at the viewer across two ceramic latte mugs. Her laboratory lanyard lies neatly folded beside a saucer as warm pendant lamps illuminate her subtly softened gaze.",
-    "animaCaption": "Chin propped lightly on one hand across the wooden cafe booth, she meets the viewer's eyes with a rare, quiet smile beside two steaming coffee mugs. Warm pendant lights soften the evening interior around her.",
+    "promptProse": "She sits comfortably inside a timber cafe booth with one elbow propped on the honey-toned tabletop and her cheek resting lightly against her hand, looking down with a subtle smile at a steaming ceramic latte cup. A small silver spoon lies across a ribbed white saucer beside a glass carafe of water dotted with lemon slices and condensation. Two folded paper napkins, a tiny brass sugar dish, and a slim closed pocket notebook rest neatly near the booth corner. On the left, wide cafe glass frames amber dusk traffic and leafy sidewalk shadows, while on the right brick accent walls, hanging filament bulbs, and empty chairs stretch toward a misty espresso counter. Low golden evening light washes across warm wood grain against cool slate shadows as delicate coffee steam drifts sideways, captured from a slightly elevated candid wide angle.",
+    "animaCaption": "She sits quietly in a wooden cafe booth with her chin resting lightly on one palm, gazing down with a gentle smile at a ceramic cup of patterned latte. A glass water carafe, white saucer, and miniature brass spoon rest cleanly across the polished tabletop. Crisp paper napkins, a ceramic sugar pot, and a slim closed notebook gather along the far table corner. On the left, sunset glows through tall cafe glass onto street trees, while pendant bulbs and an espresso bar recede on the right. Warm dusk sunbeams cut through gentle shadow as fine steam rises lazily, framed in an elevated candid wide view.",
     "promptTokens": [
-      "sitting",
-      "head rest",
+      "sitting in cafe booth",
       "chin on hand",
-      "looking at viewer",
-      "light smile",
-      "coffee mug",
-      "lanyard",
-      "cafe",
-      "booth",
-      "indoors",
-      "evening",
-      "warm lighting",
-      "upper body",
-      "eye level"
+      "looking down",
+      "gentle smile",
+      "off-camera gaze",
+      "ceramic latte cup",
+      "latte art foam",
+      "rising steam",
+      "white ribbed saucer",
+      "silver coffee spoon",
+      "glass water carafe",
+      "lemon slices",
+      "paper napkins",
+      "ceramic sugar pot",
+      "pocket notebook",
+      "wooden tabletop",
+      "pendant filament bulbs",
+      "brick wall interior",
+      "tall cafe windows",
+      "evening street trees",
+      "espresso bar background",
+      "golden dusk sunlight",
+      "warm wood tones",
+      "cool slate shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic cup filled with steaming latte art on a white ribbed saucer",
+        "bbox": [
+          0.58,
+          0.44,
+          0.78,
+          0.62
+        ]
+      },
+      {
+        "caption": "clear glass carafe holding chilled water and yellow lemon slices",
+        "bbox": [
+          0.46,
+          0.68,
+          0.8,
+          0.84
+        ]
+      },
+      {
+        "caption": "tall sunlit cafe window overlooking leafy dusk trees outside",
+        "bbox": [
+          0.08,
+          0.04,
+          0.62,
+          0.26
+        ]
+      }
+    ]
   }
 }

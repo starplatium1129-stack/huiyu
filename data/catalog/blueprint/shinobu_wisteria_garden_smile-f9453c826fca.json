@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shinobu_wisteria_garden_smile",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1449,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "仰头立于花帘下，花瓣落发，转身浅笑藏悲",
+    "action": "侧身安静坐在 生满青苔的青石凳上，一手轻托落入掌心的紫藤花瓣，仰首静望头顶垂落的紫色花帘",
     "adult": false,
     "animaStyleHint": "anime_slice_of_life",
-    "camera": "medium shot, wisteria canopy, petal light, bittersweet mood",
+    "camera": "微仰角三分之二侧面宽幅构图，紫色花串如瀑布垂落前景",
     "category": "专属羁绊",
     "characterId": "kochou_shinobu",
     "coverageTags": [
@@ -17,26 +17,48 @@
       "story",
       "emotional"
     ],
-    "description": "紫藤花帘垂落如瀑，忍站在花架下仰头让花影落在脸上。她忽然开口，声音轻得像花瓣——「紫藤花的毒对鬼致命……对我也一样哦。所以呐，在我还笑得出来的日子里……要一起看更多、更多的花才行。」转过身来，微笑之下第一次露出了真实的悲伤。",
+    "description": "满开午后的紫藤花架下微风轻扬，她坐在庭院石凳上轻触飘落花瓣，侧首淡笑神态温柔。",
     "id": "shinobu_wisteria_garden_smile",
     "kreaStyleHint": "anime_slice_of_life",
-    "lighting": "紫藤花帘过滤的淡紫光",
+    "lighting": "午后暖阳穿透重重花穗，在地面与石桌上洒下如梦似幻的淡紫光影",
     "location": "藤园紫藤花架下",
-    "mood": "向死而生、温柔悲伤",
+    "mood": "静美、缥缈、温柔中隐约透出一缕轻愁的午后",
     "negativeTokens": [],
     "outfitId": "official_demon_slayer_uniform",
-    "promptProse": "Shinobu turns from the hanging wisteria toward the viewer, a trace of sadness held in her small smile. Sunlight filters through the violet flowers and falls in soft patches over her shoulders.",
+    "promptProse": "She sits quietly on a carved grey stone garden bench beneath cascading wisteria trellises, cradling a few freshly fallen violet petals in her palm gazing up into shimmering blossom curtains. Beside her sit a ceramic tea bowl on a coaster, a closed bamboo fan, and a folded linen cloth. Garden clutter includes drifted mauve petals blanketing gravel paths, damp moss patches hugging stone base legs, and tiny fallen vine twigs resting near her feet. On the left, gnarled wisteria trunks climb dark timber posts into glowing purple canopies, while on the right quiet stone stepping tiles curve past calm koi pond reflections toward shaded trees. Filtered golden afternoon sun sparkles through translucent violet petals against cool shaded foliage as breeze sends blossoms raining gently, captured in a slightly low three-quarter candid wide shot with dreamy depth of field.",
     "promptTokens": [
-      "wisteria",
-      "bittersweet smile",
-      "garden",
-      "medium shot",
-      "standing",
-      "turning toward viewer",
+      "wisteria garden",
+      "afternoon",
+      "sitting",
+      "looking up",
+      "looking away",
+      "wisteria blossoms",
+      "violet flowers",
+      "wooden trellis",
+      "stone bench",
+      "fallen petals",
+      "ceramic tea bowl",
+      "bamboo fan",
+      "folded linen cloth",
+      "gravel path",
+      "mossy stone",
+      "gnarled trunks",
+      "stepping stones",
+      "koi pond",
+      "shimmering reflections",
+      "shade trees",
+      "filtered sunlight",
+      "dreamy glow",
+      "cool shadows",
+      "gentle breeze",
       "falling petals",
-      "dappled sunlight"
+      "slightly low angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "wisteria",
@@ -50,6 +72,41 @@
     ],
     "timeOfDay": "满开午后",
     "title": "蝴蝶忍 · 紫藤花下的秘密",
-    "animaCaption": "She turns from the hanging wisteria toward the viewer with sadness held within her small smile."
+    "animaCaption": "She sits on a carved stone bench beneath heavy wisteria trellises, holding fallen violet petals while gazing up through swaying flower curtains. A ceramic tea bowl, closed bamboo fan, and folded linen cloth rest beside her. Drifted petals, mossy stone feet, and fine vine twigs scatter along the gravel. Gnarled trunks climb dark posts on the left while stepping stones lead toward a quiet pond on the right. Filtered sunlight glows through violet blossoms in a slightly low candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic tea bowl and bamboo fan resting on stone bench",
+        "bbox": [
+          0.58,
+          0.64,
+          0.78,
+          0.84
+        ]
+      },
+      {
+        "caption": "gnarled wisteria trunk climbing dark wooden trellis post",
+        "bbox": [
+          0.16,
+          0.04,
+          0.82,
+          0.24
+        ]
+      },
+      {
+        "caption": "cascading violet wisteria blossom curtains overhead",
+        "bbox": [
+          0.06,
+          0.14,
+          0.28,
+          0.88
+        ]
+      }
+    ]
   }
 }

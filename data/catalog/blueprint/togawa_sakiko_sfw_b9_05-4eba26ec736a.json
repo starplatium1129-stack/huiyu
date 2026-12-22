@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "togawa_sakiko_sfw_b9_05",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1752,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:45:09.309283800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "togawa_sakiko_sfw_b9_05",
     "title": "丰川祥子 · 海边闭园后的蓝色灯串",
     "category": "海滨度假",
     "characterId": "togawa_sakiko",
     "outfitId": "sfw_beach",
-    "description": "祥子穿着深蓝泳装外搭黑色薄衫，坐在空舞台边拆下一串灯饰；海风把蓝发两侧的发带吹起，她把最后一盏灯重新点亮，抬头看向镜头时笑容带着少见的轻松。",
-    "location": "closed seaside concert stage",
-    "action": "闭园舞台边重新点亮最后一串灯饰，海风吹起发带并轻松抬头",
+    "description": "闭园后的海滨露天舞台安静空旷，清凉海风轻轻吹拂木质台沿。她坐在舞台木沿上低头专注理顺最后一串蓝色灯饰，身后海天一色宁静开阔。",
+    "location": "closed open-air seaside wooden concert stage overlooking ocean",
+    "action": "坐在闭园海滨舞台木沿上低头解开最后一串蓝色灯饰，海风轻拂",
     "timeOfDay": "日间",
-    "lighting": "blue dusk with warm bulbs and ocean haze",
-    "camera": "three quarter view, medium shot",
-    "mood": "演出结束后才属于自己的假日",
+    "lighting": "clear bright coastal daylight softened by cool sea mist and glowing blue glass bulbs",
+    "camera": "low-angle diagonal wide shot along stage edge, candid framing, crisp depth of field",
+    "mood": "calm, wistful, breezy",
     "sceneTags": [
       "swimsuit",
       "indigo_swimsuit",
@@ -29,25 +29,40 @@
       "ocean",
       "dusk"
     ],
-    "promptProse": "Sitting on the wooden edge of an empty seaside concert stage after closing hours in her indigo one-piece swimsuit and black sheer overshirt, Sakiko carefully untangles a strand of hanging fairy lights across her lap. As she twists the final warm bulb back to life in her fingers, she lifts her gaze toward the viewer with a rare, unburdened smile while the sea breeze lifts her ribbons. Deep blue coastal dusk settles over the hazy ocean behind the stage while the glowing bulbs cast warm gold across her hands.",
+    "promptProse": "She sits quietly along the weathered wooden edge of an empty seaside concert stage, looking down intently while her fingers untangle the last strand of blue glass string lights across her lap area. A coiled black extension cord, a battered canvas tool pouch, and a wooden crate holding unlit bulb spools rest beside her hip on the sun-bleached decking. Realistic post-event clutter includes strips of peeled gaffer tape, stray confetti specks stuck in plank seams, a half-full plastic water bottle, and salt haze dulling dark metal hardware. Empty folded metal chairs and coiled speaker cables occupy the left stage wing, while wide sparkling ocean waves and pale sunlit clouds stretch far across the right horizon. Cool ocean breeze contrasts with bright daylight glinting off blue glass bulbs in a low-angle diagonal candid wide shot.",
     "promptTokens": [
-      "sitting",
-      "stage",
-      "string lights",
-      "glowing",
-      "holding",
-      "looking at viewer",
-      "gentle smile",
-      "wind",
-      "ocean",
-      "outdoors",
-      "dusk",
-      "warm lighting",
-      "three quarter view",
-      "medium shot"
+      "sitting on stage edge",
+      "untangling string lights",
+      "looking down",
+      "off-camera gaze",
+      "blue glass bulbs",
+      "closed seaside stage",
+      "weathered wooden decking",
+      "extension cord",
+      "canvas tool pouch",
+      "wooden bulb crate",
+      "peeled gaffer tape",
+      "confetti specks",
+      "plastic water bottle",
+      "folded metal chairs",
+      "speaker cables",
+      "salt haze",
+      "sparkling ocean waves",
+      "open blue sky",
+      "pale coastal clouds",
+      "clear bright daylight",
+      "cobalt light glints",
+      "cool sea breeze",
+      "low-angle perspective",
+      "diagonal wide shot",
+      "candid framing",
+      "crisp depth of field",
+      "photo background",
+      "calm wistful mood",
+      "bleached wood grain"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,7 +72,42 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "Seated at the edge of the closed seaside stage in her black sheer overshirt over her indigo swimsuit, Sakiko lights the last bulb along a strand of string lights and looks up with an easy smile. Warm bulb glow illuminates her fingers against the cool blue ocean dusk.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits on the weathered wooden edge of a closed seaside stage, gazing downward while gently untangling a strand of blue glass string lights. A coiled black cable, canvas tool pouch, and wooden bulb crate rest nearby on the planks. Peeled gaffer tape, tiny confetti specks, and a plastic water bottle scatter lightly across the deck. Folded chairs and speaker stacks line the left wing, while vast sparkling ocean waves fill the right horizon. Clear coastal sun glints off cobalt glass bulbs in a low-angle diagonal candid wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.27,
+      0.89,
+      0.57
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden crate with coiled black cable and tool pouch",
+        "bbox": [
+          0.56,
+          0.04,
+          0.94,
+          0.28
+        ]
+      },
+      {
+        "caption": "tangled strand of glowing blue glass string lights",
+        "bbox": [
+          0.58,
+          0.56,
+          0.9,
+          0.84
+        ]
+      },
+      {
+        "caption": "wide open ocean horizon beneath pale coastal clouds",
+        "bbox": [
+          0.12,
+          0.62,
+          0.54,
+          0.99
+        ]
+      }
+    ]
   }
 }

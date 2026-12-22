@@ -1,37 +1,53 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_rooftop_confession",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 1845,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "nakano_miku_rooftop_confession",
     "characterId": "nakano_miku",
-    "title": "中野三玖 · 天台微风中的心意传达",
+    "title": "中野三玖 · 天台微风中的黄昏静思",
     "category": "校园日常",
     "outfitId": "asahi_high_school_uniform",
-    "description": "放学后的旭高校天台铁丝网前，金色黄昏夕阳洒满地砖。微风拂起三玖的栗棕发丝与绿色开衫衣角，少女双手背在身后，微红着脸颊抬起澄澈的群青水眸，认真而坚定地注视着你——「因为是你相信了我……所以这一次，轮到我走到你身边了。」",
-    "action": "双手背在身后站在天台围网旁，微红着脸注视前方",
+    "description": "放学后的开阔天台上，她轻倚在被晚霞镀金的防护铁丝网边微微红着脸，指尖轻触耳机线侧目望向夕阳街景。",
+    "action": "倚靠在天台防护铁丝网边微红着脸，指尖轻触耳机线望向夕阳街景",
     "location": "旭高校放学后的开阔天台",
     "timeOfDay": "黄昏",
-    "mood": "深情真挚",
-    "lighting": "天际铺展的金橙色落日暖光",
-    "camera": "tender slightly low three-quarter rooftop angle along sunset chain-link fence as evening breeze lifts her hair, cowboy shot",
+    "mood": "含蓄、青涩、带着晚风轻拂心事的淡淡心动感",
+    "lighting": "橘粉紫交融的黄昏逆光洒满天台边缘，将发丝与铁丝网轮廓勾勒出温柔金边",
+    "camera": "diagonal side-angle wide shot, sunset rim light, shallow depth of field",
     "promptTokens": [
-      "rooftop",
-      "chainlink fence",
-      "hands behind back",
-      "blush",
-      "wind",
-      "sunset",
-      "golden hour",
-      "serene",
-      "cowboy shot",
-      "looking at viewer",
-      "slightly low angle",
-      "three-quarter view",
-      "depth of field"
+      "leaning against fence",
+      "touching headphone cord",
+      "looking to the side",
+      "looking at skyline",
+      "off-camera gaze",
+      "subtle blush",
+      "school rooftop",
+      "chain-link fence",
+      "concrete rooftop ledge",
+      "canvas school bag",
+      "paperback book",
+      "matcha milk carton",
+      "trapped dry leaves",
+      "weathered concrete texture",
+      "rooftop stairwell housing",
+      "distant city skyline",
+      "crimson-gold clouds",
+      "evening sunset glow",
+      "warm rim lighting",
+      "cool indigo shadows",
+      "gentle dusk breeze",
+      "nostalgic silence",
+      "adolescent warmth",
+      "wide open sky",
+      "diagonal side angle",
+      "candid wide shot",
+      "shallow depth of field",
+      "cinematic lens haze",
+      "photo background"
     ],
     "sceneTags": [
       "rooftop",
@@ -46,12 +62,47 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Framed from a tender slightly low three-quarter perspective beside the rooftop chain-link fence in glowing golden sunset, Miku tucks both hands behind her back as evening wind brushes her hair and her deep blue eyes meet the viewer sincerely.",
+    "promptProse": "She leans shyly back against the sun-warmed chain-link fence of an empty school rooftop, touching the cord of her headphones lightly with one fingertip while gazing sideways across the glowing evening townscape. A concrete ledge beside her holds a small canvas school bag, a closed paperback history book, and a chilled carton of matcha milk. Faint rain stains, stray dried leaves trapped against the fence base, and weathered chalk scuffs texture the wide concrete terrace. The towering diamond-mesh fence angles along the left edge, a pale concrete stairwell housing stands to the right, and layered crimson-gold sunset clouds stretch above distant city rooftops in the background. Warm apricot rim light glows vividly against cool indigo rooftop shadows as gentle dusk wind lifts dust across a diagonal side-angle wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Framed from a tender slightly low three-quarter angle beside the golden sunset rooftop fence, Miku keeps both hands tucked behind her back looking over with rosy cheeks and quiet heartfelt sincerity."
+    "animaCaption": "She leans softly against the chain-link fence of an open school rooftop, lightly touching a headphone cord while looking sideways over the sunset townscape. A canvas bag, a small paperback book, and a chilled matcha milk carton rest on the concrete ledge nearby. Trapped dry leaves, faint concrete stains, and subtle scuff marks add authentic evening realism along the terrace floor. The sunlit wire fence sweeps down the left, the stairwell door rises on the right, and distant rooftops glow beneath crimson-violet sunset clouds. Golden dusk backlighting contrasts against cool indigo shadows as breeze moves quietly in a diagonal side-angle wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "canvas school bag and matcha milk carton on concrete ledge",
+        "bbox": [
+          0.64,
+          0.68,
+          0.94,
+          0.94
+        ]
+      },
+      {
+        "caption": "sunlit chain-link rooftop fence sweeping along the left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "concrete rooftop stairwell housing lit by warm sunset glow",
+        "bbox": [
+          0.14,
+          0.72,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "typhoeus_arknights_r18_hot_spring",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19090,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-11-27T02:39:02.455123100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "typhoeus_arknights_r18_hot_spring",
     "characterId": "typhoeus_arknights",
-    "title": "提弗洛斯 · 雪夜露天暖泉解乏雾气",
+    "title": "提弗洛斯 · 雪夜露天暖泉的雾气",
     "category": "成人",
-    "action": "靠在温泉池石沿湿润浴巾微松羞涩望来",
-    "location": "雪夜私密露天温泉",
+    "action": "安静靠坐在温热的天然石沿旁，温水浸没肩下，视线偏往池畔落雪的石灯笼与水雾",
+    "location": "日式雪夜私密露天温泉，天然青石池沿、竹篱与覆雪松树",
     "timeOfDay": "深夜",
-    "lighting": "石灯笼暖光穿透缭绕白雾与微弱雪夜月色",
-    "camera": "cowboy shot",
-    "mood": "温热含羞",
+    "lighting": "庭院石灯笼透出温暖橘光，穿透缭绕雾气与深蓝雪夜形成强烈冷暖对比",
+    "camera": "略高角度四分之三广角取景，柔雾浅景深",
+    "mood": "静谧、温热、舒缓、幽美",
     "adult": true,
     "sampleRating": "R15",
-    "description": "飘雪落在滚烫的露天汤池上方很快化作白雾。提弗洛斯只裹一条浸湿的米白华夫格浴巾倚在温润石壁旁，双颊被水汽熏出浅红，浴巾边沿随呼吸微微下滑，露出圆润肩线与深邃锁骨。她尾尖轻拨池水，低声唤你坐近些。",
+    "description": "深夜飘雪的私密露天温泉中，白雾缭绕在青石池面，她安静倚在温热池沿望向积雪松枝。",
     "outfitId": "cedar_bath_wrap",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [],
     "sceneTags": [
       "hot_spring",
@@ -32,24 +32,73 @@
       "sensual"
     ],
     "promptTokens": [
-      "adult",
-      "cowboy shot",
-      "outdoor hot spring",
-      "leaning on rock",
-      "steaming water",
-      "wet skin",
-      "loose towel wrap",
-      "cleavage",
-      "blush",
-      "looking at viewer",
-      "warm lantern light",
-      "night snow",
-      "sensual"
+      "resting",
+      "in hot spring",
+      "warm water",
+      "looking to the side",
+      "snowy night",
+      "mossy boulders",
+      "rising steam",
+      "stone lantern",
+      "cedar tray",
+      "ceramic carafe",
+      "small cups",
+      "folded linen cloth",
+      "pine needles",
+      "wooden bucket",
+      "wooden ladle",
+      "frost",
+      "bamboo fence",
+      "pine trees",
+      "falling snow",
+      "mountain silhouettes",
+      "warm amber light",
+      "cool blue snowlight",
+      "water ripples",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Leaning against the warm stones of a steaming outdoor hot spring at night while snowflakes melt in the mist, Typhoeus holds her damp cream bath wrap loosely across her chest with flushed cheeks and an inviting gaze.",
-    "animaCaption": "She leans back against the wet hot spring rocks in swirling steam, her damp bath wrap slipping slightly as she looks warmly at the viewer.",
+    "promptProse": "She rests calmly against smooth mossy boulders lining an outdoor natural hot spring filled with steaming warm water, looking off to the side toward snowflakes drifting past a stone lantern. A small cedar tray floating near the stone rim holds a ceramic sake carafe, two miniature cups, and a folded linen cloth resting neatly on dry rock. Scattered pine needles stuck to wet dark slate, a wooden bucket with ladle, and a thin crust of unmelted frost clutter the outer pool edge. Snow-laden bamboo fencing winds across the left perimeter behind feathery pine boughs, while dark mountain silhouettes sit under a hazy indigo sky in the right background. Warm amber lantern radiance cuts brightly through thick white steam and cool blue snowlight as ripples glide softly in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "She rests against mossy stones inside a steaming outdoor hot spring, looking aside at falling snow and a lantern. A floating cedar tray holds a ceramic carafe, tiny cups, and a folded linen cloth on dry rock. Wet pine needles, a wooden bucket with ladle, and rim frost clutter the dark pool edge. Snowy bamboo fencing and pine boughs fill the left, while dark peaks fade under indigo sky on the right. Warm lantern light cuts through steam and cool blue snow in a slightly elevated three-quarter view, candid wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.25,
+      0.85,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "Glowing carved stone lantern dusted with fresh snow",
+        "bbox": [
+          0.22,
+          0.04,
+          0.62,
+          0.22
+        ]
+      },
+      {
+        "caption": "Wooden bucket and ladle beside folded linen cloth on stone",
+        "bbox": [
+          0.64,
+          0.74,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "Snow-covered bamboo fencing and dark pine branches",
+        "bbox": [
+          0.05,
+          0.74,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

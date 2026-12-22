@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "talulah_flower_market_camellia_glance",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1931,
   "createdAt": "2026-10-25T03:46:32.566833200+00:00",
-  "updatedAt": "2026-12-08T12:55:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "talulah_flower_market_camellia_glance",
     "characterId": "talulah_arknights",
-    "title": "塔露拉 · 假日温室花市挑选白山茶花",
-    "description": "绿意盎然的阳光温室花房内，塔露拉身着一袭优雅的黑金丝绒长裙。她停步在层层叠叠的木质花架前，白皙的手指轻轻托起一朵盛开的雪白山茶花，低头轻嗅清甜的花香。银灰长发自然垂落肩头，龙角与花朵交相辉映，展现出难能可贵的恬静温婉。",
+    "title": "塔露拉 · 温室花市的白山茶",
+    "description": "上午的城市植物温室暖阳盈室，她坐在花架旁的木凳上微微前倾，双手轻托一盆盛开的白山茶低头轻嗅，神情温婉安宁。",
     "category": "相伴日常",
-    "location": "阳光充盈的城市植物温室花坊一隅",
-    "action": "俯身轻托白山茶花低头轻嗅，神情温婉安宁",
-    "mood": "岁月静好",
-    "lighting": "玻璃花房顶棚洒下的大片柔和漫射天光",
+    "location": "阳光充盈的城市植物温室花坊",
+    "action": "坐在木凳上俯身轻托白山茶花盆低头嗅闻，神态宁静舒展",
+    "mood": "温柔、治愈、满室花香",
+    "lighting": "玻璃穹顶筛落下来的上午柔光穿透枝叶，白色花瓣泛着温润半透明光泽",
     "timeOfDay": "上午",
-    "camera": "graceful slightly high three-quarter glasshouse angle past foreground fern leaves onto cupped white camellia blossom, cowboy shot",
+    "camera": "略微抬高的四分之三角度广角构图，花架绿意层层簇拥，宽画幅",
     "outfitId": "draco_regal_gown",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "greenhouse",
       "flower_market",
@@ -37,33 +37,74 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "glass botanical greenhouse",
-      "flower market",
-      "wooden plant shelves",
-      "potted ferns",
-      "standing",
-      "leaning slightly forward",
-      "cupping white camellia",
-      "smelling flower",
-      "dragon horns",
-      "dragon tail",
+      "1girl",
+      "sitting on bench",
+      "leaning forward",
       "looking down",
-      "serene gentle smile",
-      "morning",
-      "diffused greenhouse daylight",
-      "soft leaf shadows",
-      "from above",
-      "slightly high angle",
+      "white camellia",
+      "terracotta pot",
+      "flower market",
+      "greenhouse",
+      "brass watering can",
+      "clay saucers",
+      "plant stakes",
+      "fallen petals",
+      "potting soil",
+      "garden twine",
+      "slatted table",
+      "potted ferns",
+      "trailing ivy",
+      "ironwork frame",
+      "glass panes",
+      "morning sunlight",
+      "mist droplets",
+      "warm green palette",
+      "slightly elevated angle",
       "three-quarter view",
-      "blurred foreground",
-      "cowboy shot",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Viewed from a graceful slightly high three-quarter cowboy angle framed past soft foreground greenhouse ferns, Talulah pauses beside wooden flower shelves leaning gently forward to cup a blooming white camellia in her fingers and breathe in its scent with a rare, serene smile. Soft diffused morning daylight fills the glasshouse.",
-    "animaCaption": "From a graceful slightly high three-quarter cowboy angle past blurred greenhouse ferns, she leans forward gently cupping a blooming white camellia to smell its scent with a serene smile in diffused morning daylight.",
+    "promptProse": "She sits leaning forward on a simple wooden bench inside a sunlit conservatory, looking down gently as she cups a blooming white camellia in a terracotta pot close to inhale its scent. A brass long-spout watering can rests beside stacked clay saucers and handwritten wooden plant stakes along the slatted display table. Fallen pale petals, spilled damp potting soil, and coiled garden twine gather across the tile shelf. Lush potted ferns and trailing ivy crowd the left ironwork frame while misted glass panes and bright garden beds open along the right wall. Soft morning rays sparkle across suspended mist droplets in a slightly elevated three-quarter candid wide shot with lush depth of field.",
+    "animaCaption": "She sits leaning forward on a wooden bench in a sunlit conservatory, looking down while smelling a blooming white camellia. A brass watering can, stacked clay saucers, and wooden plant stakes line the table. Fallen petals, damp soil, and coiled twine dot the ledge. Lush ferns crowd the left ironwork, while misted glass panes brighten the right wall. Bright morning rays sparkle delicately through drifting greenhouse mist in a slightly elevated three-quarter candid wide shot with soft focus.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.13,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a brass long-spout watering can beside stacked clay plant saucers",
+        "bbox": [
+          0.56,
+          0.62,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "lush potted ferns and trailing ivy hanging along dark ironwork",
+        "bbox": [
+          0.08,
+          0.02,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "a blooming white camellia held gently inside a clay pot",
+        "bbox": [
+          0.4,
+          0.44,
+          0.6,
+          0.6
+        ]
+      }
     ]
   }
 }

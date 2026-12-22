@@ -1,38 +1,55 @@
 {
   "kind": "blueprint",
   "id": "yoshino_winter_snowy_shrine_stairs",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1147,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "单手撑红油纸伞伫立雪地回眸，木屐踩在雪中，哈出一缕白汽，眼神脉脉",
-    "camera": "full body, three-quarter view",
+    "action": "侧身轻坐在朱红鸟居旁的覆雪石阶上，单手撑起朱红油纸伞遮住斜阳与残雪，偏头温柔望向雪雾初散的参道",
+    "camera": "略低仰拍的竖幅斜侧广角，突出石阶纵深、高大鸟居与晴朗雪空",
     "category": "雪野静修",
     "characterId": "tomotake_yoshino",
     "coverageTags": [
       "snow"
     ],
-    "description": "覆盖着厚厚纯白新雪的神社漫长参道石阶上，两排朱红灯笼在雪地中分外夺目。芳乃手撑一把传统的重樱朱红油纸伞，脚踏木屐伫立在积雪中央。她撑伞侧身回眸，银白长发与绯红和服在银装素裹的世界中呈现出极高的视觉对比，呵出的一团淡淡白汽在寒风中化作缱绻的柔情。",
+    "description": "大雪初霁的上午，朱红鸟居与石阶覆盖着蓬松白雪，她稳步轻蹲在覆雪石阶旁，手撑朱红油纸伞轻触檐下垂雪，侧头露出温婉轻笑。",
     "id": "yoshino_winter_snowy_shrine_stairs",
-    "lighting": "漫天白雪折射出的高纯度清冷白光与红伞内部的朱红暖调",
-    "location": "大雪初霁的神社参道石阶与朱红鸟居下",
-    "mood": "空灵唯美",
+    "lighting": "初晴冬日清朗阳光洒在洁白雪面与朱红鸟居上，冷白雪影与暖红油纸伞形成鲜明雅致对比",
+    "location": "大雪初霁的神社石阶与朱红鸟居",
+    "mood": "澄明、静雅、满溢冬日初霁暖意与古社静谧的画面",
     "negativeTokens": [],
     "outfitId": "shrine_maiden",
-    "promptProse": "Yoshino pauses sideways on the snowy steps beneath her red umbrella, a small breath cloud escaping into the cold. Cool snow-reflected light contrasts with the warm red tint beneath the canopy.",
+    "promptProse": "She sits on a snow-dusted stone step beneath a towering vermilion torii gate, tilting a crimson oiled-paper umbrella above her shoulder while looking to the side toward the glistening shrine path. Resting near her sit a smooth weathered stone lantern crowned with thick white snow, shallow wooden ladle racks, and freshly brushed step corners showing dark granite. Details include delicate icicles catching sunlight along the timber beam, tiny pale footprints trailing downhill, and soft powdery snow dusting pine needles. To the left, snow-laden cedar trunks soar straight toward pale blue sky; to the right, stone balustrades curve uphill toward the distant wooden hall; behind, rising morning mist sparkles across high mountain ridges. Crisp pale sunshine contrasts with cool sapphire snow shadows and vermilion lacquer as faint snow flecks drift from overhead branches, in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "red umbrella",
-      "visible breath",
-      "shrine stairs",
-      "snow",
-      "full body",
-      "standing",
-      "holding umbrella",
-      "sunlight",
-      "warm lighting"
+      "sitting on stone step",
+      "looking to the side",
+      "crimson paper umbrella",
+      "vermilion torii gate",
+      "snowy shrine stairs",
+      "snow-capped stone lantern",
+      "weathered granite steps",
+      "delicate sunlight icicles",
+      "pale snow footprints",
+      "frost-dusted pine needles",
+      "snow-laden cedar trunks",
+      "stone balustrades",
+      "distant wooden shrine hall",
+      "morning mountain mist",
+      "pale winter blue sky",
+      "crisp winter sunshine",
+      "sapphire snow shadows",
+      "vermilion lacquer contrast",
+      "drifting snow flecks",
+      "vertical shrine architecture",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "shallow depth of field",
+      "serene winter morning",
+      "ancient shrine atmosphere"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "snow",
       "winter",
@@ -47,6 +64,41 @@
     "title": "朝武芳乃 · 初雪初霁的红伞回眸",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She pauses sideways beneath the red umbrella as one breath cloud escapes into the cold."
+    "animaCaption": "She sits on a snow-dusted stone step under a tall vermilion torii gate, tilting a red oiled-paper umbrella while gazing sideways down the glistening path. A snow-capped stone lantern and brushed dark granite edges sit nearby. Delicate icicles catch sun near pale downhill footprints and pine needles dusted with frost. Snow-laden cedars rise left, stone rails climb toward the shrine hall right, and misty ridges glow behind. Crisp sunlight meets sapphire snow shadows and bright lacquer in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.26,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "crimson oiled-paper umbrella",
+        "bbox": [
+          0.16,
+          0.22,
+          0.44,
+          0.72
+        ]
+      },
+      {
+        "caption": "snow-capped granite stone lantern",
+        "bbox": [
+          0.54,
+          0.68,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "tall vermilion torii gate beam",
+        "bbox": [
+          0.09,
+          0.08,
+          0.28,
+          0.92
+        ]
+      }
+    ]
   }
 }

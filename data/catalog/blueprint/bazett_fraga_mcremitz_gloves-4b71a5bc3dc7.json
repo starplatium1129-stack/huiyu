@@ -1,41 +1,95 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_gloves",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2400,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_gloves",
     "characterId": "bazett_fraga_mcremitz",
     "outfitId": "dark_suit",
-    "title": "巴泽特·弗拉加·马克雷米兹 · 街口的手套",
+    "title": "巴泽特 · 街口斑马线的夜灯",
     "category": "夜间行动",
-    "description": "夜里的街口很安静。巴泽特拉紧手套，确认前方没有行人后才准备穿过马路。",
-    "location": "quiet city crossing",
-    "action": "拉紧手套，确认前方没有行人后才准备穿过马路",
+    "description": "安静微凉的夜晚十字路口，她斜倚着金属交通灯立柱，侧头望向马路对面刚转绿灯的空旷斑马线。",
+    "location": "安静空旷的现代城市夜间路口",
+    "action": "斜倚路口金属灯柱，侧头确认对面斑马线与车流状况",
     "timeOfDay": "night",
-    "lighting": "streetlamp light",
-    "camera": "cowboy shot",
-    "mood": "警觉",
-    "promptProse": "Standing beneath the amber glow of a cast-iron streetlamp at a quiet cobbled street corner at night, Bazett fastens the wrist strap of her black leather glove. Light reflects off the damp granite stones and quiet shopfronts in the misty night.",
+    "lighting": "街道上方冷白色路灯与红绿灯散发出的彩色光斑倒映在微湿路面",
+    "camera": "略低角度四分之三宽幅构图，透视延伸出空旷的夜间街道",
+    "mood": "冷峻、警惕而静谧",
+    "promptProse": "She leans her shoulder calmly against a dark painted traffic light pole at the quiet edge of an empty city intersection, looking away across broad white crosswalk stripes toward the glowing green pedestrian signal. A compact leather shoulder bag rests at her hip beside a low concrete bollard and a clean stainless steel litter bin. Realistic night-street clutter includes faint tire tracks across damp asphalt, a few fallen plane-tree leaves caught along the curb grate, and distant orange sodium streetlamps receding evenly. To the left, darkened brick storefronts mirror faint blue traffic lights behind shuttered panes; to the right, wide empty lanes curve softly under tall office towers sparkling sparsely against an indigo sky. Cool silver streetlighting contrasts crisply with emerald signal glow shimmering across the pavement as night breeze stirs dry leaves, framed in a low-angle three-quarter wide shot with clean depth of field.",
     "promptTokens": [
-      "standing",
-      "adjusting gloves",
-      "black gloves",
-      "cobbled street",
-      "streetlamp",
-      "night",
-      "wet pavement",
-      "calm expression",
-      "cowboy shot"
+      "leaning against pole",
+      "looking away",
+      "off-camera gaze",
+      "city intersection",
+      "traffic light pole",
+      "crosswalk stripes",
+      "green pedestrian signal",
+      "leather shoulder bag",
+      "concrete bollard",
+      "steel litter bin",
+      "damp asphalt",
+      "curb grate",
+      "fallen leaves",
+      "brick storefronts",
+      "shuttered windows",
+      "office towers",
+      "empty road lanes",
+      "indigo night sky",
+      "sodium streetlamps",
+      "emerald signal glow",
+      "cool silver light",
+      "pavement reflection",
+      "quiet urban night",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Paused at a misty cobbled corner at night, she pulls the wrist strap of her black leather glove snug with calm, steady focus. Amber streetlamp light glints across the damp granite pavement and quiet shopfronts.",
+    "animaCaption": "She leans against a dark traffic light pole at a quiet city intersection, looking away across white crosswalk stripes toward the green signal. A leather bag sits beside a concrete bollard and stainless litter bin. Damp asphalt marks, fallen leaves on a grate, and distant sodium lamps add realistic texture. Shuttered brick storefronts stand left, while empty lanes curve past office towers right. Cool streetlighting contrasts with emerald signal glow shimmering across pavement in a low-angle wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.86,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "white crosswalk stripes reflecting green pedestrian signal",
+        "bbox": [
+          0.64,
+          0.44,
+          0.94,
+          0.94
+        ]
+      },
+      {
+        "caption": "shuttered brick storefront mirroring faint blue night light",
+        "bbox": [
+          0.16,
+          0.04,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "concrete bollard and street grate with fallen leaves",
+        "bbox": [
+          0.62,
+          0.06,
+          0.9,
+          0.28
+        ]
+      }
+    ]
   }
 }

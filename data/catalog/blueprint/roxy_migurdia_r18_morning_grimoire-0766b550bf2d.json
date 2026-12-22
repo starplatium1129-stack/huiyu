@@ -1,47 +1,61 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_r18_morning_grimoire",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 463,
   "createdAt": null,
-  "updatedAt": "2026-11-21T07:55:25.190699800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "晨光里趴在床上翻看魔法书，双腿翘起",
+    "action": "安静俯卧在松软的床铺间，双手轻托下颌翻看摊开的厚重魔导书，低头专注凝视泛黄书页",
     "adult": true,
     "adultArtistHint": "@kousaki rui",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "side view, medium shot, horizontal framing",
+    "camera": "略高角度的四分之三俯拍斜侧广角抓拍，凸显古书细节与虚化的宿舍书架背景",
     "category": "成人",
     "characterId": "roxy_migurdia",
-    "description": "清晨的第一抹金色晨曦透过窗帘缝隙洒在大床上，洛琪希光着身子趴在松软的棉被里翻看魔法书，雪白圆润的翘臀与修长小腿在晨光下一览无遗。她侧过头软软一笑——「早上好。昨晚折腾得那么晚……今天早上的魔术课，我们一起翘掉好不好？」",
+    "description": "柔和清晨阳光照入研修院宿舍，她安静地俯卧在松软床榻上，双肘支在摊开的厚重皮面魔导书旁，低头专注地研读泛黄书页上的符文注释。",
     "id": "roxy_migurdia_r18_morning_grimoire",
     "kreaStyleHint": "",
-    "lighting": "soft morning light",
-    "location": "成人研修院宿舍",
-    "mood": "认真慵懒",
+    "lighting": "清透的金色晨光穿过菱形窗格斜洒在书页与木地板上，浮尘在光束中缓慢旋转",
+    "location": "古老魔法研修院的木质学生宿舍，窗格透入斜射晨光",
+    "mood": "宁静、勤勉、带有魔法学院晨曦气息的私密独处",
     "negativeTokens": [
       "long ears"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "unclothed",
-    "promptProse": "Roxy lies prone with feet raised, one hand holding the grimoire open as she turns toward the viewer; morning light crosses book and bedding.",
+    "promptProse": "She lies prone across soft neutral bedsheets with both elbows braced beside an open leather-bound grimoire, turning a yellowing parchment page carefully while looking down at intricate inked diagrams. On the mattress edge and bedside stool rest a brass inkwell, a trimmed feather quill, and a small glass vial glowing faintly amber. Scholarly clutter fills the room: stacked reference scrolls tied with twine, a half-empty tin teacup, and chalk notes scribbled across a portable wooden slate. To the left, leaded diamond windowpanes admit tall shafts of morning light across worn floorboards, while wooden bookshelves crowded with weathered tomes line the right background wall. Bright golden dawn rays contrast softly with cool stone-wall shadows as fine dust motes drift upward, framed in a slightly elevated three-quarter candid wide shot with lush depth of field.",
     "promptTokens": [
-      "nude",
-      "on stomach",
-      "feet up",
-      "crossed ankles",
-      "grimoire",
-      "reading",
-      "bed",
-      "morning",
-      "holding book",
-      "looking at viewer",
-      "morning light",
-      "medium shot",
-      "from side"
+      "lying prone on bed",
+      "looking down at book",
+      "off-camera gaze",
+      "reading open grimoire",
+      "leather-bound tome",
+      "yellowing parchment",
+      "inked magic diagrams",
+      "soft neutral bedding",
+      "brass inkwell",
+      "feather quill",
+      "amber glass vial",
+      "tied parchment scrolls",
+      "tin teacup",
+      "wooden chalk slate",
+      "leaded diamond window",
+      "golden morning light",
+      "floating dust motes",
+      "wooden bookshelves",
+      "weathered magic books",
+      "worn wooden floorboards",
+      "magic academy dorm",
+      "cool wall shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "quiet scholarly mood"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "wooden_bedroom",
@@ -52,7 +66,42 @@
       "intimate"
     ],
     "timeOfDay": "清晨",
-    "title": "洛琪希 · 晨光魔导书",
-    "animaCaption": "One hand holds the grimoire open as she turns toward the viewer, both feet raised behind her."
+    "title": "洛琪希 · 晨光魔导书与宿舍枕榻",
+    "animaCaption": "She lies prone on soft bedsheets, elbows resting beside an open leather grimoire while looking down at intricate parchment pages. A brass inkwell, feather quill, and small amber glass vial sit on the nearby wooden stool. Tied parchment scrolls, a tin teacup, and a chalk slate clutter the edge of the room. Diamond windowpanes cast angled light from the left, while crowded wooden bookshelves fill the right background. Warm golden morning beams lift swirling dust motes against cool interior shadows, seen in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.22,
+      0.84,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "open leather-bound grimoire with parchment pages on bed",
+        "bbox": [
+          0.58,
+          0.44,
+          0.88,
+          0.72
+        ]
+      },
+      {
+        "caption": "brass inkwell feather quill and amber vial on wooden stool",
+        "bbox": [
+          0.48,
+          0.76,
+          0.82,
+          0.96
+        ]
+      },
+      {
+        "caption": "leaded diamond window streaming golden morning light",
+        "bbox": [
+          0.06,
+          0.02,
+          0.68,
+          0.2
+        ]
+      }
+    ]
   }
 }

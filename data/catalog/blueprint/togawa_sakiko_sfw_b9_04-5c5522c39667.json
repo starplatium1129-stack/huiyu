@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "togawa_sakiko_sfw_b9_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1751,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:55:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "togawa_sakiko_sfw_b9_04",
-    "title": "丰川祥子 · Ave Mujica 的黑蓝花嫁",
+    "title": "丰川祥子 · 后台钢琴旁的静夜旋律",
     "category": "圣洁花嫁",
     "characterId": "togawa_sakiko",
     "outfitId": "sfw_bridal",
-    "description": "祥子穿着黑蓝色婚礼礼服坐在钢琴旁，羽毛半面具放在捧花边；她轻触琴键弹出一段克制旋律，抬眼面对镜头时，舞台上的高贵与卸下面具后的真心同时出现。",
-    "location": "Ave Mujica backstage ceremony room",
-    "action": "后台钢琴旁弹完克制旋律抬眼，舞台高贵与卸下面具后的真心同时出现",
+    "description": "静谧典雅的后台仪式室里，柔和壁灯照亮光洁如镜的黑色三角钢琴与白花。她坐在琴凳上刚刚弹完一段克制旋律，低头静静凝望黑白琴键与白玫瑰。",
+    "location": "quiet backstage ceremony room with polished black grand piano",
+    "action": "坐在后台三角钢琴前，弹完克制旋律后低头凝望黑白琴键与白玫瑰",
     "timeOfDay": "夜间",
-    "lighting": "blue stage lamps with a warm piano rim light",
-    "camera": "medium full shot, vertical framing",
-    "mood": "把面具放下的音乐花嫁",
+    "lighting": "warm intimate sconce and candle glow contrasted with deep velvet shadows",
+    "camera": "angled over-the-shoulder wide shot along piano curve, shallow depth of field，宽画幅",
+    "mood": "melancholic, poetic, hushed",
     "sceneTags": [
       "wedding_dress",
       "bridal_veil",
@@ -30,29 +30,42 @@
       "stage_light",
       "night"
     ],
-    "promptProse": "Framed vertically in an evocative three-quarter cowboy shot beside a grand piano in a quiet backstage room at night, Sakiko sits with her hands resting lightly on the keys after a restrained melody, her removed feather half-mask lying beside her bridal bouquet as she looks toward the viewer with both aristocratic poise and unguarded sincerity. Cool blue stage lamps rim her veil against a warm golden glow along the piano.",
+    "promptProse": "She sits upright on a padded wooden bench before an open black grand piano, letting her fingertips linger gently above the ivory keys while looking down contemplatively at the keyboard and nearby white blooms. Hand-annotated sheet music rests open on the polished music desk beside a silver metronome and a small crystal vase of pale white roses placed atop the curved lid. Quiet backstage details include faint pencil markings on paper margins, a folded linen cloth draped by the bench corner, and soft amber reflections stretching across lacquered ebony wood. Heavy pleated stage curtains and an ornate wall sconce anchor the left wall, while shadowed wooden paneling and a ajar corridor door recede softly into the right background. Warm localized sconce light cuts delicately through rich velvet darkness as dust drifts slowly in an angled wide shot.",
     "promptTokens": [
-      "backstage ceremony room",
-      "grand piano",
-      "bridal bouquet on piano",
-      "removed feather half-mask",
-      "sitting at piano",
-      "hands resting on piano keys",
-      "looking up",
-      "looking at viewer",
-      "noble sincere smile",
-      "night",
-      "cool blue stage lamps",
-      "warm piano rim light",
-      "dramatic dual lighting",
-      "cowboy shot",
-      "three-quarter view",
-      "depth of field"
+      "sitting at grand piano",
+      "fingers on ivory keys",
+      "looking down",
+      "off-camera gaze",
+      "black grand piano",
+      "padded wooden bench",
+      "annotated sheet music",
+      "silver metronome",
+      "crystal rose vase",
+      "white roses",
+      "lacquered ebony reflection",
+      "folded linen cloth",
+      "pencil markings",
+      "pleated velvet curtains",
+      "ornate wall sconce",
+      "wood paneling",
+      "ajar backstage door",
+      "ceremony room",
+      "warm amber glow",
+      "deep velvet shadows",
+      "dust motes",
+      "warm cool contrast",
+      "angled perspective",
+      "over-the-shoulder view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "poetic melancholic mood",
+      "glossy wood texture"
     ],
     "negativeTokens": [
       "mask worn"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -62,6 +75,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "In a vertical three-quarter cowboy shot at a backstage grand piano at night, she rests her hands on the keys beside a removed feather mask and bouquet, looking at the viewer with a noble sincere smile in blue-and-warm dual lighting."
+    "animaCaption": "She sits on a padded bench before a black grand piano, fingertips resting gently on ivory keys as she gazes down quietly at the keyboard. Annotated sheet music stands on the wooden desk beside a silver metronome and a crystal vase of white roses. Pencil markings, a folded linen cloth, and glossy reflections enrich the lacquered ebony wood. Heavy pleated curtains and a glowing wall sconce border the left, while shadowed paneling and a cracked door fade on the right. Warm amber sconce light contrasts with deep velvet shadows in an angled wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.23,
+      0.89,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "polished black grand piano with sheet music and white roses",
+        "bbox": [
+          0.34,
+          0.52,
+          0.94,
+          0.96
+        ]
+      },
+      {
+        "caption": "pleated stage curtains illuminated by warm wall sconce",
+        "bbox": [
+          0.04,
+          0,
+          0.86,
+          0.21
+        ]
+      },
+      {
+        "caption": "shadowed paneling and slightly ajar backstage corridor door",
+        "bbox": [
+          0.12,
+          0.72,
+          0.34,
+          0.98
+        ]
+      }
+    ]
   }
 }

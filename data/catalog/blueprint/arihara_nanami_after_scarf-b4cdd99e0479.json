@@ -1,45 +1,57 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_after_scarf",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2505,
   "createdAt": "2026-10-28T03:43:11.609957400+00:00",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "arihara_nanami_after_scarf",
     "characterId": "arihara_nanami",
     "outfitId": "yellow_cardigan",
     "title": "在原七海 · 围巾织好了",
     "category": "恋爱后日谈",
-    "description": "围巾终于织完，七海把它展开给你看，又认真检查了一遍针脚。你说很喜欢，她这才把围巾递过来，脸上露出一点笑意。",
+    "description": "午后的客厅沙发上，她低头整理刚织好的粗棒针毛线织物，茶几上散落着木质织针与毛线团，嘴角浮现安心的浅笑。",
     "location": "living room sofa",
-    "action": "你说很喜欢，她这才把围巾递过来，脸上露出一点笑意",
+    "action": "坐在客厅沙发上低头整理刚织好的毛线织物，露出浅浅笑意",
     "timeOfDay": "afternoon",
-    "lighting": "window light",
-    "camera": "first-person slightly high three-quarter sofa angle with finished knitted wool scarf held forward, medium shot",
-    "mood": "欣喜",
-    "promptProse": "Seen from an affectionate first-person slightly high three-quarter angle beside the sunlit living room sofa, Nanami beams with a small proud smile holding out her newly finished wool scarf as bright rays through sheer curtains highlight its knit texture.",
+    "lighting": "soft afternoon window light, warm diffused glow, gentle indoor shadows",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field，宽画幅",
+    "mood": "cozy, accomplished, quiet domestic warmth",
+    "promptProse": "She sits comfortably on a plush fabric sofa, bending her head downward with a faint smile as her hands smooth out a freshly knitted wool strip across her lap. A pair of bamboo knitting needles, a half-wound yarn ball, and a woven wicker craft basket rest on the low wooden coffee table before her. Everyday clutter fills the edge with a chipped ceramic mug, small brass scissors, and a folded instruction booklet held by a wooden clip. A sunlit balcony window opens on the left while a potted fern and an oak bookshelf line the warm plaster wall in the right background. Soft afternoon sunlight grazes her hands against cooler sofa recesses as loose fibers tremble gently, shot from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "cozy living room",
-      "plush sofa",
-      "sitting",
-      "offering knitted wool scarf",
-      "both hands",
-      "proud gentle smile",
-      "looking at viewer",
-      "sheer curtains",
-      "afternoon",
-      "warm window sunlight",
-      "soft knit texture",
-      "pov",
-      "slightly high angle",
+      "photo background",
+      "modern living room",
+      "afternoon window light",
+      "sitting on sofa",
+      "looking down",
+      "gentle smile",
+      "knitted wool fabric",
+      "bamboo knitting needles",
+      "chunky yarn ball",
+      "wicker craft basket",
+      "plush fabric sofa",
+      "low wooden coffee table",
+      "ceramic mug",
+      "brass craft scissors",
+      "folded paper booklet",
+      "wooden clip",
+      "potted green fern",
+      "oak bookshelf",
+      "balcony window",
+      "soft cushions",
+      "woven rug",
+      "warm plaster wall",
+      "diffused sunlight",
+      "indoor shadow contrast",
+      "slightly elevated angle",
       "three-quarter view",
-      "foreshortening",
-      "medium shot",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "cozy domestic mood"
     ],
-    "animaCaption": "Seen from an affectionate first-person slightly high three-quarter angle beside the sunlit sofa, she holds out her newly knitted wool scarf with a small, proud smile.",
-    "recommendedSize": "832x1216",
+    "animaCaption": "She sits relaxed on a soft fabric sofa, looking down with a gentle smile while smoothing a freshly knitted wool strip over her lap. Bamboo knitting needles, a chunky yarn ball, and a wicker basket sit on the low coffee table. A ceramic mug, brass scissors, and a folded craft booklet clutter the tabletop beside her hands. A bright window sits on the left while a potted fern and wooden bookshelf occupy the right background wall. Diffused afternoon light highlights the textured wool against cool cushion shadows, captured in a slightly elevated three-quarter wide shot.",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
@@ -56,6 +68,41 @@
       "pov",
       "slightly_high_angle",
       "three_quarter_view"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "low wooden coffee table holding yarn balls and wicker basket",
+        "bbox": [
+          0.64,
+          0.06,
+          0.96,
+          0.34
+        ]
+      },
+      {
+        "caption": "potted green fern beside an oak bookshelf",
+        "bbox": [
+          0.16,
+          0.72,
+          0.74,
+          0.96
+        ]
+      },
+      {
+        "caption": "ceramic mug and brass scissors on sofa side tray",
+        "bbox": [
+          0.54,
+          0.7,
+          0.72,
+          0.88
+        ]
+      }
     ]
   }
 }

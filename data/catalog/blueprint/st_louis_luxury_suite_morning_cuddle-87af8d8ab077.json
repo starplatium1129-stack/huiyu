@@ -1,41 +1,59 @@
 {
   "kind": "blueprint",
   "id": "st_louis_luxury_suite_morning_cuddle",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2165,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-11-22T02:52:01.228988200+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "st_louis_luxury_suite_morning_cuddle",
     "characterId": "st_louis_azur",
     "outfitId": "eagle_union_uniform",
-    "title": "圣路易斯 · 晨曦套房的露肩军服优雅早安",
+    "title": "晨曦顶层 · 丝滑软床的温柔早安",
     "category": "私密温存",
-    "description": "奢华高层套房主卧被初升的朝阳染上一层柔和的金辉。圣路易斯坐在床沿，身穿标志性的白蓝联邦露肩军官制服。短款深蓝外套轻挽在圆润的香肩两侧，白色百褶短裙衬托出匀称修长的双腿。她双手交叠伸了个舒缓的懒腰，天蓝色长发在晨风中微扬，眼波流转间尽显成熟舰娘特有的端庄与娇媚。",
-    "recommendedSize": "832x1216",
-    "location": "sunlit penthouse master bed with silk sheets",
-    "action": "坐在床沿，身穿标志性的白蓝联邦露肩军官制服，短款深蓝外套轻挽在圆润的香肩两侧",
+    "description": "阳光洒满的高层套房主卧内，她慵懒坐在蓬松软床边缘，指尖轻拢枕畔温热床单，侧目望向落地窗外被晨光染亮的云海与城市天际。",
+    "recommendedSize": "1536x960",
+    "location": "晨光洒满的顶层豪华套房主卧",
+    "action": "坐在床沿轻扶蓬松枕头，微偏头望向落地窗外的明亮晨曦",
     "timeOfDay": "morning",
-    "lighting": "warm golden morning sunbeams streaming through sheer drapes",
-    "camera": "cowboy shot, eye level",
-    "mood": "浪漫温存",
-    "promptProse": "Warm early sunlight fills a luxury high-rise suite bedroom where St. Louis sits perched on the edge of the bed with her arms raised in a graceful morning stretch. She glances toward the viewer with poise and gentle, inviting warmth.",
+    "lighting": "清透金色晨光穿过白纱帘，在床面拉出柔和光影",
+    "camera": "略高机位斜侧广角构图，清透自然景深",
+    "mood": "慵懒温暖、充满新一日清新气息的私密早晨",
+    "promptProse": "She sits comfortably along the edge of a sunlit king bed with white blankets in a penthouse suite, resting her hand on a pillow while looking toward the morning skyline. On the walnut nightstand sit a white ceramic coffee mug, a small crystal vase holding two fresh cream roses, and a brass table clock showing early morning. Faint sunlight highlights dust floating above the plush rug, a pair of glass coasters rest slightly askew, and a closed hardcover book lies face down near the foot of the bed. Left, white drapes soften oak floor light; right, tall windows show morning clouds over rooftops. Warm sunrise illumination blends with cool crisp blue shadows along the far wall as sheer curtains sway subtly, framed in an angled candid wide shot with depth of field.",
     "promptTokens": [
       "sitting",
-      "bed",
-      "stretching",
-      "arms up",
-      "seductive smile",
-      "looking at viewer",
-      "bedroom",
-      "hotel room",
-      "morning",
-      "sunbeam",
-      "warm lighting",
-      "cowboy shot"
+      "looking away",
+      "looking out window",
+      "off-camera gaze",
+      "penthouse bedroom",
+      "king bed",
+      "rumpled blankets",
+      "soft pillows",
+      "walnut nightstand",
+      "ceramic coffee mug",
+      "crystal vase",
+      "cream roses",
+      "brass clock",
+      "glass coasters",
+      "hardcover book",
+      "sheer white drapes",
+      "oak flooring",
+      "plush rug",
+      "floor-to-ceiling window",
+      "morning clouds",
+      "city skyline",
+      "warm sunrise light",
+      "cool interior shadows",
+      "dust motes",
+      "airy atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seated along the sunlit hotel suite bed edge, she laces her fingers overhead in a languid morning stretch as her cropped navy naval jacket slips off her bare shoulders above her white pleated miniskirt and thigh-high stockings.",
+    "animaCaption": "She sits on the edge of a sunlit penthouse bed with rumpled white blankets, resting one hand on a pillow while looking away toward the window. A ceramic coffee mug, a small vase with two cream roses, and a brass clock sit on the walnut nightstand. Dust glows in the sunbeams, glass coasters rest askew, and a hardcover book lies near the bed corner. Sheer white drapes soften light across oak flooring on the left, while tall windows show bright morning clouds on the right. Warm sunrise glow meets crisp blue shadows in a slightly elevated candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -52,6 +70,41 @@
       "white thighhighs",
       "gloves"
     ],
-    "nsfwProse": "She wears her signature Eagle Union uniform with the cropped navy jacket resting off her bare shoulders, paired with a short white pleated skirt, gloves, and white thigh-high stockings."
+    "nsfwProse": "She wears her signature Eagle Union uniform with the cropped navy jacket resting off her bare shoulders, paired with a short white pleated skirt, gloves, and white thigh-high stockings.",
+    "mossCharacterBox": [
+      0.14,
+      0.29,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "walnut nightstand with a ceramic coffee mug, rose vase, and brass clock",
+        "bbox": [
+          0.46,
+          0.73,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "sheer white curtains filtering bright golden morning sunlight across the floor",
+        "bbox": [
+          0.06,
+          0.04,
+          0.82,
+          0.25
+        ]
+      },
+      {
+        "caption": "tall glass window opening onto soft bright clouds and distant city rooftops",
+        "bbox": [
+          0.08,
+          0.72,
+          0.42,
+          0.95
+        ]
+      }
+    ]
   }
 }

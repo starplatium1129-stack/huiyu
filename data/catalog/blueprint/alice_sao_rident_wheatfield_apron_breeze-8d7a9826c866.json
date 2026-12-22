@@ -1,50 +1,98 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_rident_wheatfield_apron_breeze",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2692,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "alice_sao_rident_wheatfield_apron_breeze",
     "characterId": "alice_sao",
     "outfitId": "rident_village_apron_dress",
-    "title": "爱丽丝 · 卢利特麦浪中的农家围裙回首",
+    "title": "爱丽丝 · 卢利特麦浪午后",
     "category": "田园日常",
-    "description": "金黄麦浪滚滚起伏的卢利特村原野，午后微风吹过草木清香。爱丽丝穿着朴素纯净的村姑蓝色棉布长裙与白色围裙，金发扎成温柔的单马尾。她弯腰将刚采摘的野花束抱在怀中，回过头来向你展露出毫无骑士重担的明朗笑颜，金黄色的阳光洒在她泛着健康红晕的脸颊上，宛如大地之母般纯善动人。",
-    "action": "穿着朴素纯净的村姑蓝色棉布长裙与白色围裙",
-    "recommendedSize": "832x1216",
-    "location": "sun-drenched golden wheat field beside a small wooden cottage under clear blue sky",
+    "description": "晴朗午后的卢利特村外，爱丽丝半蹲在金色麦田田埂旁，轻拨满载野花的藤篮，低头端详手中刚摘下的蓝星花。",
+    "action": "屈膝蹲坐在麦浪田埂边，轻捧刚摘下的野生蓝花与麦穗，低头安静凝视",
+    "recommendedSize": "1536x960",
+    "location": "阳光洒满的卢利特村金色麦田与木屋土径旁",
     "timeOfDay": "afternoon",
-    "lighting": "brilliant golden afternoon sunlight sweeping across the endless fields",
-    "camera": "full_body",
-    "mood": "宁静与神圣",
-    "promptProse": "Standing amidst golden swaying wheat in Rulid Village, Alice wears a simple peasant dress and white apron holding a cluster of wildflowers. Afternoon sunbeams highlight her golden ponytail as she smiles back with pastoral radiance.",
+    "lighting": "明澈午后阳光穿透麦芒，形成温暖通透的金黄逆光",
+    "camera": "略高角度三四分广角构图，麦浪前景柔焦",
+    "mood": "朴素、明朗、宁静",
+    "promptProse": "Alice crouches beside a narrow dirt footpath at the edge of swaying golden wheat, cradling a fresh bunch of wild bluebells while looking down closely at the petals. A woven reed basket brimming with cut grain stalks, a folded linen cloth, and a clay water jug sit near her feet in the flattened grass. Loose wheat husks speckle the dry soil, a wooden garden trowel rests half-hidden under clover leaves, and a few windblown poppies tangle along the fence line. A rustic split-rail fence borders the small timber cottage to the left, while rolling amber fields stretch toward pine foothills on the right. Bright afternoon sunlight ignites golden rim light on the moving grain stalks in a slightly elevated three-quarter candid wide shot with shallow depth of field.",
     "promptTokens": [
       "1girl",
       "solo",
-      "long hair",
-      "ponytail",
-      "apron",
-      "dress",
-      "bare arms",
-      "collarbone",
-      "flowers",
-      "wheat field",
-      "field",
-      "sunlight",
-      "afternoon",
-      "wind",
-      "radiant smile",
-      "looking at viewer",
-      "full body"
+      "crouching",
+      "looking down",
+      "holding wildflowers",
+      "bluebells",
+      "golden wheat field",
+      "dirt footpath",
+      "reed basket",
+      "linen cloth",
+      "clay water jug",
+      "wooden trowel",
+      "wild poppies",
+      "split rail fence",
+      "wooden cottage",
+      "wheat husks",
+      "clover leaves",
+      "rolling hills",
+      "pine forest",
+      "clear blue sky",
+      "afternoon sunlight",
+      "golden rim light",
+      "swaying grass",
+      "breeze",
+      "rural village",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "natural light"
     ],
     "negativeTokens": [],
-    "animaCaption": "Alice in an apron holding wildflowers amidst golden wheat fields, smiling radiantly.",
+    "animaCaption": "Alice crouches by a dirt path beside golden wheat, holding wild bluebells while looking down at the delicate petals. A reed basket of cut grain, a folded linen cloth, and a clay water jug sit near her feet. Wheat husks cover dry soil beside a small wooden trowel and tangled poppies along the fence. A split-rail fence fronts a timber cottage to the left, while rolling amber fields reach pine hills on the right. Warm afternoon sunlight backlights the swaying wheat in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven reed basket filled with cut wheat stalks",
+        "bbox": [
+          0.64,
+          0.64,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "clay water jug resting on folded linen cloth",
+        "bbox": [
+          0.68,
+          0.12,
+          0.92,
+          0.28
+        ]
+      },
+      {
+        "caption": "rustic wooden cottage behind split rail fence",
+        "bbox": [
+          0.16,
+          0.04,
+          0.5,
+          0.34
+        ]
+      }
+    ]
   }
 }

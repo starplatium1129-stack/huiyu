@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "furina_r18_royal_suite_silk_spread",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 17,
   "createdAt": null,
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "furina_r18_royal_suite_silk_spread",
-    "title": "芙宁娜 · 贵宾套房的丝绸初绽",
+    "title": "芙宁娜 · 贵宾套房的深蓝缎榻",
     "category": "私密情欲",
     "characterId": "furina",
-    "description": "歌剧院顶层奢华的贵宾套房内，深蓝帷幔低垂，壁炉炭火跳跃着暖红的光晕。芙宁娜身着一袭轻盈的象牙白真丝吊带睡裙，抱膝斜倚在深蓝色缎面床褥间。双色蓝白长发如波浪般披散在身周，泛红的面颊带着一丝害羞与如释重负的纯真，双眸水润明澈地注视着走近的你——「今晚……没有观众，也没有剧本。只许看着真实的芙宁娜哦。」",
-    "location": "歌剧院顶层贵宾套房大床",
-    "action": "斜倚于深蓝缎面床榻，双腿屈膝侧拢，双手轻抱膝头，双眸明亮含情直视观众",
+    "description": "歌剧院顶层贵宾套房灯影摇曳，她斜倚在深蓝缎面床榻上屈膝抱腿，侧眸望向阳台夜色。",
+    "location": "歌剧院顶层贵宾套房的宽大雕花床榻",
+    "action": "斜倚于深蓝缎面床榻间双腿屈膝侧拢，双手轻抱膝头，侧首静静凝望远处阳台外的星夜灯火",
     "timeOfDay": "夜晚",
-    "lighting": "壁炉暖火与床头灯暖调侧光",
-    "camera": "high-angle three-quarter bedside view, looking up from blue silk sheets, cowboy shot",
-    "mood": "舞台落幕后的纯粹与温柔依恋",
+    "lighting": "水晶吊灯余光与床边暖金烛台交错，勾勒出深蓝缎面褶皱与镀金雕花轮廓",
+    "camera": "略高斜侧宽景抓拍，浅景深突出床榻层次与远景阳台夜幕",
+    "mood": "华丽、宁静、柔和私密",
     "sceneTags": [
       "opera_house",
       "royal_suite",
@@ -31,39 +31,43 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "Captured from a gentle high-angle three-quarter view beside the canopy bed, Furina sits with knees drawn up in a lustrous white silk slip dress revealing her slender collarbone, soft cleavage, and bare legs against deep blue sheets, glancing up with tear-kissed heterochromatic eyes in warm chandelier light.",
+    "promptProse": "She leans sideways against thick navy bolsters on an ornate suite bed, drawing her knees gently to one side with arms loosely looped around them while gazing away toward the moonlit balcony doors. Deep sapphire satin sheets, carved gilded bedposts, and an embroidered bolster cushion frame the center of the mattress. A silver tray holding a crystal glass, scattered theater ticket stubs, and a brass candlestick rest haphazardly on the inlaid side table. Tall draped balcony doors open to distant harbor lights on the left, a tufted chaise lounge anchors the right corner, and tall damask wall panels recede into the background. Warm candlelight glints against deep indigo moonlight as sheer balcony drapes sway slowly, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "looking at viewer",
-      "eye contact",
-      "white silk slip dress",
-      "silk sheen",
-      "thin shoulder straps",
-      "plunging neckline",
-      "cleavage",
-      "bare shoulders",
-      "delicate collarbone",
-      "soft curves",
-      "bare legs",
-      "knees up",
-      "sitting on bed",
-      "blue silk sheets",
-      "blushing face",
-      "teary heterochromia eyes",
-      "crystal chandelier",
-      "warm romantic lighting",
-      "cowboy shot",
-      "from above",
-      "high angle",
-      "looking up",
+      "reclining on bed",
+      "hugging knees",
+      "looking away",
+      "looking out balcony",
+      "sapphire bedding",
+      "satin sheets",
+      "gilded bedpost",
+      "navy bolsters",
+      "tasseled cushion",
+      "silver tray",
+      "crystal glass",
+      "brass candlestick",
+      "paper ticket stubs",
+      "inlaid side table",
+      "balcony doors",
+      "tufted chaise lounge",
+      "damask wall panel",
+      "royal suite interior",
+      "distant harbor lights",
+      "warm candlelight",
+      "indigo moonlight",
+      "swaying curtains",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "cinematic lighting",
+      "atmospheric shadows"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -75,6 +79,41 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "Captured from a gentle high-angle three-quarter bedside view, her white silk slip reveals her collarbone, cleavage, and bare legs as she looks up from the blue sheets."
+    "animaCaption": "She reclines diagonally against navy bolsters on a grand bed, hugging her tucked knees while looking away toward the open balcony doors. Sapphire satin bedding, gilded bedposts, and tasseled cushions anchor the foreground and center. A silver tray with a crystal glass, stray paper tickets, and a brass candlestick clutter the side table. Draped balcony doors frame distant lights on the left, a tufted chaise sits on the right, and damask panels cover the back wall. Golden candlelight contrasts with indigo night tones as curtains drift gently, captured in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "ornate side table with silver tray and brass candlestick",
+        "bbox": [
+          0.46,
+          0.73,
+          0.85,
+          0.96
+        ]
+      },
+      {
+        "caption": "tall balcony doors with swaying sheer drapes and night lights",
+        "bbox": [
+          0.06,
+          0.03,
+          0.82,
+          0.25
+        ]
+      },
+      {
+        "caption": "carved gilded bedpost and stacked navy cushions",
+        "bbox": [
+          0.12,
+          0.22,
+          0.56,
+          0.34
+        ]
+      }
+    ]
   }
 }

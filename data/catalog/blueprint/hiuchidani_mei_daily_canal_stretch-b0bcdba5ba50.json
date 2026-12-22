@@ -1,41 +1,53 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_daily_canal_stretch",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 1992,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "hiuchidani_mei_daily_canal_stretch",
-    "title": "火打谷爱衣 · 跑完再绕一圈",
-    "description": "河堤跑道旁，爱衣一手扶着栏杆，弯起一条腿拉伸。她看见你走近，点了点空着的步道，像是在提议再走一小段。",
+    "title": "火打谷爱衣 · 河堤边的晨间拉伸",
+    "description": "清晨微风拂过清澈运河堤岸，她坐在低矮石沿上舒展双臂轻柔前倾拉伸，目光落在波光粼粼的水面与岸边嫩草上。",
     "promptTokens": [
-      "safe",
-      "1girl",
-      "solo",
-      "standing",
-      "stretching",
-      "one leg raised",
-      "hand on railing",
-      "riverside",
-      "running track",
-      "smile",
-      "morning light",
-      "low angle",
-      "side three-quarter view",
-      "full body"
+      "sitting on curb",
+      "stretching forward",
+      "looking down",
+      "off-camera gaze",
+      "concrete canal curb",
+      "running path",
+      "water flask",
+      "sports pouch",
+      "coiled earphones",
+      "dandelion puffs",
+      "dew-bright grass",
+      "green embankment",
+      "steel railing",
+      "calm canal",
+      "arched bridge",
+      "morning mist",
+      "low sunrise",
+      "rippling water",
+      "cool morning shade",
+      "fresh breeze",
+      "outdoor exercise",
+      "low-angle view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Captured from a dynamic low three-quarter side angle along a quiet canal running track, Mei wears a white-and-violet track jacket and black joggers. Balancing solidly on one foot with a hand on the railing, she pulls her raised ankle toward her hip for a quadriceps stretch as clear morning light shimmers across the water.",
-    "animaCaption": "Shot from a crisp low three-quarter side angle along a sunlit riverside running path, Mei steadies one hand on the metal railing in her violet-and-white track jacket while drawing her raised ankle back for a morning stretch.",
-    "camera": "low angle, side three-quarter view, full body",
-    "recommendedSize": "832x1216",
-    "lighting": "clear morning daylight",
-    "location": "河堤边的跑步道",
+    "promptProse": "She sits sideways on a low concrete canal curb along the morning running path, leaning smoothly forward into a gentle stretch while looking down across dew-bright grass blades. On the curb nearby rest a small woven sports pouch, a chilled water flask, and coiled white earphones. Stray dandelion puffs, damp pavement seams, and pale morning shadows cross the concrete track near her feet. Green embankment slopes climb gently on the left, a painted steel railing borders the right canal edge, and distant arched bridges dissolve into sunlit morning mist. Warm low sunrise light glints across rippling water against cool fresh shadows in a low-angle candid three-quarter wide shot.",
+    "animaCaption": "She sits on a low concrete canal curb, leaning forward into a gentle stretch while looking down at dew-bright grass. A small sports pouch, water flask, and coiled earphones rest beside her on the stone edge. Dandelion puffs, damp cracks, and pale shadows line the quiet morning path. Green embankments rise on the left, steel railings border the right canal, and distant bridges fade in mist. Warm sunrise sparkles across rippling water in a low-angle three-quarter wide shot.",
+    "camera": "微低斜角广角构图，拉阔河堤步道延伸感",
+    "recommendedSize": "1536x960",
+    "lighting": "低斜清晨金光照亮河面碎波与金属栏杆，草坡保留微凉晨露色",
+    "location": "晨雾渐散的河堤跑步道与石质护沿",
     "characterId": "hiuchidani_mei",
     "outfitId": "sport_track",
-    "action": "扶栏杆做单腿站立拉伸",
+    "action": "坐在河堤石沿上轻轻前倾做腿部拉伸，双手搭在前方沿石，神情舒畅",
     "timeOfDay": "清晨",
-    "mood": "轻快自如",
+    "mood": "清爽、充满活力且自在放松的晨跑尾声",
     "category": "日常相处",
     "sceneTags": [
       "standing",
@@ -54,6 +66,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "water flask and earphones on curb",
+        "bbox": [
+          0.62,
+          0.62,
+          0.84,
+          0.84
+        ]
+      },
+      {
+        "caption": "green sloped grassy embankment",
+        "bbox": [
+          0.16,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "sunlit canal water and distant bridge",
+        "bbox": [
+          0.18,
+          0.68,
+          0.64,
+          0.97
+        ]
+      }
     ]
   }
 }

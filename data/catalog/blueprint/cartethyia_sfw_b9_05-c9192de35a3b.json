@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "cartethyia_sfw_b9_05",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1649,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "cartethyia_sfw_b9_05",
     "title": "卡提希娅 · 溪湾里的流浪骑士假日",
     "category": "海滨度假",
     "characterId": "cartethyia",
     "outfitId": "sfw_beach",
-    "description": "卡提希娅穿着浅蓝长裙式泳装坐在溪海交界的石头上，脱下靴子让脚尖碰水，金发长辫落到肩前；她把一枚花冠放在膝上，对镜头露出久违的轻松笑容。",
+    "description": "溪水汇入蔚蓝大海的礁石湾畔，她坐在光滑溪石上轻点清凉水面，身旁放着编织野花花环，侧颜望向拂面的海风。",
     "location": "Egra coastal stream beside the sea",
-    "action": "溪海交界石头上脱靴试水，把花冠放膝上享受没有旅路的一天",
+    "action": "坐在溪海交界光滑石头上轻点水面，膝旁放着花环，侧望海风",
     "timeOfDay": "日间",
-    "lighting": "clear afternoon light on river and surf",
-    "camera": "full-body shot",
-    "mood": "终于停下脚步的骑士假日",
+    "lighting": "bright clear coastal afternoon sun, shimmering creek caustics, crisp airy sea shadows",
+    "camera": "low slightly elevated three-quarter wide view, natural depth of field",
+    "mood": "free-spirited, breezy, restorative holiday",
     "sceneTags": [
       "swimsuit",
       "long_skirt_swimsuit",
@@ -31,25 +31,39 @@
       "afternoon_light",
       "barefoot"
     ],
-    "promptProse": "She sits on a rock where the stream meets the sea, her removed boots beside her and bare toes touching the water. The flower crown rests on her knees as she smiles toward the viewer, sunlight following the current.",
+    "promptProse": "She sits comfortably on a broad sun-warmed river stone where a clear coastal stream meets the sea, dipping her fingertips into the rippling flow while glancing sideways toward the ocean breeze. A freshly woven garland of pale daisies and wildflowers rests beside her on the mossy boulder above rounded jade pebbles. Natural travel clutter includes a corked glass canteen, a folded parchment map tucked beneath a flat pebble, and drifting dandelion seeds caught in the reeds. Glistening stream rapids curve down from the left green hillside while expansive turquoise coastal waters and distant sea cliffs stretch across the right horizon. Bright coastal sunlight glints off moving ripples against cool shaded reeds as wind rustles the tall grass, captured from a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "coast",
-      "stream",
-      "flower crown",
-      "sitting",
-      "barefoot",
-      "long swim dress",
-      "afternoon",
-      "full body",
-      "rock",
-      "feet in water",
-      "boots set aside",
-      "smile",
-      "looking at viewer",
-      "sunlight"
+      "coastal stream fantasy",
+      "sunny coastal cove",
+      "sitting on river boulder",
+      "dipping fingers in water",
+      "looking sideways",
+      "breezy expression",
+      "woven flower garland",
+      "white daisies",
+      "rounded stream pebbles",
+      "clear creek rapids",
+      "mossy stone edge",
+      "corked glass canteen",
+      "parchment map",
+      "flat weight pebble",
+      "coastal reeds",
+      "dandelion seeds",
+      "green grassy hillside",
+      "turquoise ocean horizon",
+      "distant sea cliffs",
+      "swaying tall grass",
+      "water caustics",
+      "bright afternoon sun",
+      "cool shaded reeds",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "natural depth of field",
+      "free-spirited mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -59,6 +73,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "Her flower crown rests on her knees and her boots beside the rock."
+    "animaCaption": "She sits relaxed on a smooth sun-warmed boulder beside a coastal stream, trailing her fingers through clear water while looking sideways into the sea breeze. A woven garland of white daisies and wildflowers sits beside her above rounded glistening stream pebbles. A corked glass canteen, a weighted parchment map, and tufts of soft reeds gather along the mossy bank. Clear rapids wind down from the left grassy slope while bright turquoise ocean and distant cliffs span the right horizon. Crisp afternoon sunlight sparkles on moving water beside cool bank shadows as wind stirs the grass, framed in a low three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven daisy garland resting beside corked glass canteen",
+        "bbox": [
+          0.64,
+          0.68,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "clear stream rapids cascading past green coastal reeds",
+        "bbox": [
+          0.16,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "distant limestone sea cliffs over shimmering turquoise bay",
+        "bbox": [
+          0.12,
+          0.7,
+          0.44,
+          0.98
+        ]
+      }
+    ]
   }
 }

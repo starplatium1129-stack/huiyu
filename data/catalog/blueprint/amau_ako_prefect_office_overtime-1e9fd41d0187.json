@@ -1,59 +1,96 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_prefect_office_overtime",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2094,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-08T11:55:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "amau_ako_prefect_office_overtime",
     "characterId": "amau_ako",
     "outfitId": "slate_offduty_blouse_skirt",
     "title": "天雨亚子 · 风纪委办公室的通宵校对",
     "category": "风纪日常",
-    "description": "歌赫娜风纪委员会高层办公室，深夜的台灯照亮了堆积如山的通报公文。亚子身着端庄严整的露胸风纪制服，神情专注而微带疲倦，修长玉指按在文件页边缘。她抬头望向进门的老师，湛蓝眼眸中带着严苛与悄然松口气的反差神采。",
-    "recommendedSize": "832x1216",
-    "location": "Gehenna Prefect Team executive office",
-    "action": "她抬头望向进门的老师，湛蓝眼眸中带着严苛与悄然松口气的反差神采",
+    "description": "深夜安静的办公室内，她俯身坐在文件桌前右手轻点纸页边缘，全神贯注地低头核对着成排的签批报告。",
+    "recommendedSize": "1536x960",
+    "location": "宽敞庄重的风纪委行政办公室",
+    "action": "深夜俯身伏案校对报告，指尖轻点文件页边低头审阅",
     "timeOfDay": "night",
-    "lighting": "focused warm desk lamp glow with deep shadows in the background",
-    "camera": "three-quarter cowboy shot across late-night executive desk lit by warm lamp against dark shadows",
-    "mood": "典雅端庄",
-    "promptProse": "Framed in a focused three-quarter cowboy shot across her dark mahogany desk late at night, Amau Ako sits amid neatly stacked Gehenna Prefect Team documents with slender fingers resting on a report page, lifting her gaze toward the viewer with a blend of stern professionalism and quiet relief. A warm desk lamp carves pools of golden light out of the shadowed executive office.",
+    "lighting": "冷白屏幕光与桌面暖橙台灯交汇，窗外夜色深沉",
+    "camera": "略高角度斜后四分之三拍，宽幅景深，宽画幅",
+    "mood": "严谨、安静、夜深",
+    "promptProse": "She leans forward in a tufted leather swivel chair with her fingertip resting on a typed report margin, looking down carefully while proofreading dense lines of text. An open ring binder, a sleek glowing tablet, and a tall metallic desk organizer stand neatly spaced across the polished walnut table. A half-used bottle of correction fluid, spare brass paperclips, and a skewed ceramic teacup clutter the corner near her hand. Broad glass windows overlooking quiet dark courtyards stretch across the left background, while framed wall charts and tall filing cabinets fill the right. Warm amber task light contrasts against cool pale-blue nocturnal light as paper pages rustle softly in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "executive office",
-      "mahogany desk",
-      "stacks of documents",
-      "sitting",
       "leaning forward",
-      "hand on paperwork",
-      "looking up",
-      "looking at viewer",
-      "stern relieved expression",
-      "night",
-      "warm desk lamp",
-      "deep office shadows",
-      "chiaroscuro lighting",
-      "cowboy shot",
+      "sitting in swivel chair",
+      "proofreading report",
+      "looking down",
+      "off-camera gaze",
+      "photo background",
+      "executive office",
+      "late night overtime",
+      "leather swivel chair",
+      "walnut desk",
+      "open ring binder",
+      "glowing tablet",
+      "metal desk organizer",
+      "brass paperclips",
+      "correction fluid",
+      "ceramic teacup",
+      "tall dark windows",
+      "framed wall charts",
+      "filing cabinets",
+      "warm task lamp",
+      "cool blue night light",
+      "focused quiet",
+      "orderly clutter",
+      "paper pages",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "crisp shadows",
+      "realistic workspace"
     ],
     "negativeTokens": [],
-    "animaCaption": "In a three-quarter cowboy shot at her late-night office desk, she sits resting a hand on stacked documents and looking up with a stern yet quietly relieved gaze in warm desk-lamp light.",
+    "animaCaption": "She leans forward in a leather office chair tapping the edge of a typed report, looking down attentively at the sheet. An open ring binder, a dimly lit tablet, and a metal desk organizer arrange across the walnut surface. Loose brass paperclips, correction fluid, and a half-empty teacup rest casually beside the binder. Tall dark windows line the left wall, while framed charts and steel filing cabinets fill the right background. Warm task light meets cool nocturnal blue light as paper curls slightly in a slightly elevated candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "sceneTags": [
-      "office",
-      "mahogany_desk",
-      "paperwork",
-      "night",
-      "sitting",
-      "looking_up",
-      "desk_lamp",
-      "warm_lighting",
-      "deep_shadows",
-      "cowboy_shot"
+    "mossCharacterBox": [
+      0.16,
+      0.29,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "open ring binder and metal organizer on walnut desk corner",
+        "bbox": [
+          0.58,
+          0.04,
+          0.93,
+          0.28
+        ]
+      },
+      {
+        "caption": "tall steel filing cabinets beside framed wall charts on right",
+        "bbox": [
+          0.08,
+          0.7,
+          0.82,
+          0.97
+        ]
+      },
+      {
+        "caption": "dark glass office window reflecting faint desk lamp glow",
+        "bbox": [
+          0.05,
+          0.02,
+          0.54,
+          0.26
+        ]
+      }
     ]
   }
 }

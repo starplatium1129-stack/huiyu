@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_camellya_sc06",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3106,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "单手持剑挥舞旋转，花瓣随风飞散",
+    "action": "半蹲在大理石光影交界处，单手握着细长剑柄将剑尖轻抵地面，偏头凝视随风旋落的红花瓣",
     "adult": false,
-    "animaCaption": "Mid-spin across a sun-streaked marble hall, she flourishes a slender sword with a confident grin as crimson petals swirl through the golden sunset beams.",
-    "camera": "全身镜头，动态低机位仰拍",
+    "animaCaption": "She crouches low on polished marble, resting her hand on a slender silver blade tip while gazing sideways at drifting red petals. A wooden rack, scattered blossoms, and a brass pillar brazier occupy the foreground. Faint scuff arcs mark the stone near chipped trim and a coiled linen wrap. Tall fluted columns cast twilight shadows left, open arches show coastal dusk right, and a stone dais recedes behind. Amber sunbeams clash with slate-blue shade as petals swirl past in a low-angle wide shot.",
+    "camera": "略低视角的斜侧广角，突出高耸廊柱、漫天飞瓣与开阔大厅的张力",
     "category": "索拉里斯日常",
     "characterId": "camellya_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "落日余晖斜射进空旷的大理石练剑厅，椿身着黑曜石刺绣剑舞修身服，单手挽出剑花，赤红花瓣随剑气旋舞。",
+    "description": "傍晚夕阳穿透大厅高窗，她微俯身轻蹲在大理石地面，单手稳持细剑斜指地面，侧目望着在暮风中缓缓飘散的红山茶花瓣。",
     "id": "wuwa_camellya_sc06",
-    "lighting": "高窗斜射的暖橙夕阳与尘埃光柱",
-    "location": "黑海岸大理石练剑厅",
+    "lighting": "落日琥珀斜光长长拉过抛光大理石地面，与厅内深蓝阴影形成强烈而利落的明暗切割",
+    "location": "黑海岸大理石练剑大厅",
     "mature": false,
-    "mood": "酣畅凌厉",
+    "mood": "凌厉、绚烂、动静相生的暮色余韵",
     "negativeTokens": [
       "helmet",
       "heavy armor"
@@ -29,29 +29,36 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "obsidian_fencing_attire",
-    "promptProse": "In a grand marble training hall pierced by shafts of amber evening light, Camellya executes a fluid sword flourish in a fitted black brocade vest, surrounded by swirling red camellia petals.",
+    "promptProse": "She crouches in a poised low stance on a polished marble hall floor, resting one hand on the hilt of a slender silver blade angled down toward the stone while looking sideways at drifting red petals. Near the foreground lie a wooden practice weapon rack, scattered crimson blossoms caught in subtle sunbeams, and a shallow brass brazier glowing by the pillar base. Everyday hall details include faint scuff arcs etched across the marble reflection, chipped mortar along the floor trim, and a coiled linen wrap resting near the bench. To the left, tall fluted columns cast long rhythmic bars of twilight shadow; to the right, open arched colonnades reveal darkening coastal skies; behind, a stepped stone dais recedes beneath amber dusk light. Warm sunset beams slice through cool slate-blue stone shadows as loose petals spiral through the air, in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "two-tone hair",
-      "long hair",
-      "ahoge",
-      "black vest",
-      "sleeveless",
-      "red trim",
-      "fitted pants",
-      "leather gloves",
-      "standing",
-      "holding sword",
-      "dynamic pose",
-      "confident grin",
-      "flying red petals",
-      "marble training hall",
-      "arched windows",
-      "sunset",
-      "sunbeams",
-      "low angle",
-      "full body"
+      "crouching on marble floor",
+      "looking to the side",
+      "holding slender silver blade",
+      "blade tip on stone",
+      "drifting red petals",
+      "grand marble hall",
+      "polished floor reflections",
+      "wooden weapon rack",
+      "shallow brass brazier",
+      "scuff arcs on marble",
+      "chipped floor trim",
+      "coiled linen wrap",
+      "fluted stone columns",
+      "open arched colonnades",
+      "coastal dusk sky",
+      "stepped stone dais",
+      "amber sunset sunbeams",
+      "slate-blue stone shadows",
+      "dramatic light contrast",
+      "swirling petals",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "shallow depth of field",
+      "graceful stillness",
+      "fantasy hall architecture"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -66,6 +73,41 @@
       "full body"
     ],
     "timeOfDay": "傍晚",
-    "title": "椿 · 暮色训练厅单手剑舞残影"
+    "title": "椿 · 暮色训练厅单手剑舞残影",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden practice weapon rack",
+        "bbox": [
+          0.46,
+          0.08,
+          0.84,
+          0.26
+        ]
+      },
+      {
+        "caption": "shallow brass pillar brazier",
+        "bbox": [
+          0.58,
+          0.72,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "slender silver blade hilt",
+        "bbox": [
+          0.42,
+          0.5,
+          0.78,
+          0.68
+        ]
+      }
+    ]
   }
 }

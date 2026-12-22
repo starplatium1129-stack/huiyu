@@ -1,53 +1,97 @@
 {
   "kind": "blueprint",
   "id": "ayase_morning_bed_flawless_wife_cuddle",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2261,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "ayase_morning_bed_flawless_wife_cuddle",
     "characterId": "ayase_aragaki",
     "outfitId": "sheer_violet_silk_slip_nightgown",
-    "title": "新垣绫濑 · 晨光微熹的完美娇妻依偎",
+    "title": "新垣绫濑 · 晨光微熹的枕畔苏醒",
     "category": "私密温存",
-    "description": "初升暖阳穿透薄纱窗帘洒在纯白床褥间。绫濑侧躺在松软的羽绒被中，一头乌黑秀发在枕头间铺陈出优美弧度。轻薄睡裙的肩带滑落至手臂，露出纤细精致的锁骨与雪肌。刚刚醒来的美少女双眸含着晨曦的微光，伸手轻轻搭在空出的枕畔，向你展露出毫无防备、宛如完美新婚娇妻般甜美的微笑。",
-    "recommendedSize": "832x1216",
-    "location": "sunlit master bedroom with soft billowing white curtains",
-    "action": "刚刚醒来的美少女双眸含着晨曦的微光，伸手轻轻搭在空出的枕畔",
+    "description": "柔和的朝阳穿过轻轻拂动的白纱帘洒在宽大主卧床上，她刚刚醒来侧身倚靠着软枕，一手轻搭在空出的枕畔，睡眼朦胧却带着清澈的微光，静静望向窗外亮起的晴朗天色。",
+    "recommendedSize": "1536x960",
+    "location": "白纱帘轻扬的晨光主卧宽大床榻",
+    "action": "侧卧在阳光洒落的枕畔，一手轻搭空出的枕面，视线望向亮起的窗外",
     "timeOfDay": "morning",
-    "lighting": "warm golden morning sunbeams flooding the pristine white bedroom",
-    "camera": "medium_shot",
-    "mood": "宁静与神圣",
-    "promptProse": "Lying on her side in bright morning sheets, Ayase Aragaki reaches a gentle hand forward from beneath the quilt. Her slip dress sits softly off one shoulder as she beams with flawless, wifely devotion.",
+    "lighting": "通透温暖的清晨阳光透纱而入，把白色床褥染上柔亮金边",
+    "camera": "低角度床沿平视略斜广角，白纱帘前景微虚，景深清透",
+    "mood": "温柔澄澈、安心治愈的晨间唤醒氛围",
+    "promptProse": "She reclines sideways across plump morning pillows, resting one outstretched palm softly against the empty pillow beside her while looking past the bed toward the sunlit balcony window. Layered white linen sheets and a lightweight cream quilt sweep gently across the broad oak platform bed. Realistic morning details include a ceramic coaster beneath a glass of water, a folded wristwatch on the nightstand, and a small bud vase holding two fresh white tulips. On the left translucent curtains billow inward over pale hardwood planks, while to the right a minimalist wooden dresser reflects soft daylight beside a framed watercolor landscape. Bright golden morning sun illuminates cool shadowed folds across the bedding as wind lifts the curtain edge in a low-angle candid wide shot with airy depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "aragaki ayase",
-      "long hair",
-      "brown eyes",
-      "nightgown",
-      "slip dress",
-      "bare shoulders",
-      "collarbone",
-      "lying on bed",
-      "bed sheets",
-      "pillow",
-      "reaching out",
-      "morning light",
-      "sunbeam",
-      "bedroom",
-      "blush",
-      "radiant smile",
-      "looking at viewer",
-      "medium shot"
+      "reclining on bed",
+      "hand on pillow",
+      "looking out window",
+      "gazing aside",
+      "oak platform bed",
+      "white linen sheets",
+      "cream quilt",
+      "plump pillows",
+      "billowing sheer curtains",
+      "balcony window",
+      "glass of water",
+      "ceramic coaster",
+      "wristwatch",
+      "bud vase",
+      "white tulips",
+      "wooden nightstand",
+      "wooden dresser",
+      "framed watercolor",
+      "hardwood floor",
+      "golden morning sunlight",
+      "cool linen shadows",
+      "airy atmosphere",
+      "calm morning mood",
+      "gentle breeze",
+      "low-angle view",
+      "candid wide shot",
+      "depth of field",
+      "morning",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Ayase waking up on white bedsheets with bare shoulders, smiling with tender wifely affection.",
+    "animaCaption": "She reclines sideways on plump white pillows, resting one hand on the empty pillow beside her while gazing toward the sunlit balcony window. Soft white linen sheets and a cream quilt cover the wide oak bed. Everyday details include a glass of water on a coaster, a wristwatch, and a tiny vase with white tulips. On the left billowing sheer curtains brighten pale wood flooring, while a wooden dresser and framed watercolor hang on the right. Bright golden sunlight contrasts with cool linen shadows as the curtain drifts gently in a low-angle candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "billowing white sheer curtains in bright sun",
+        "bbox": [
+          0.04,
+          0.02,
+          0.72,
+          0.25
+        ]
+      },
+      {
+        "caption": "bud vase with white tulips on nightstand",
+        "bbox": [
+          0.46,
+          0.74,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "framed watercolor landscape above dresser",
+        "bbox": [
+          0.1,
+          0.72,
+          0.42,
+          0.94
+        ]
+      }
+    ]
   }
 }

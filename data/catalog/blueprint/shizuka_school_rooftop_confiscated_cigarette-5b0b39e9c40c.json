@@ -1,48 +1,96 @@
 {
   "kind": "blueprint",
   "id": "shizuka_school_rooftop_confiscated_cigarette",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2246,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "shizuka_school_rooftop_confiscated_cigarette",
     "characterId": "shizuka_hiratsuka",
     "outfitId": "white_lab_coat_teacher_attire",
-    "title": "平冢静 · 放学天台被没收香烟的愣神",
+    "title": "平冢静 · 放学天台的晚风小憩",
     "category": "校园日常",
-    "description": "放学后空旷的学校天台铁丝网旁，金辉洒满地面。被你突然伸手拿走唇边尚未点燃的香烟并直视双眼，平时帅气豪爽的静老师瞬间僵住，整张脸通红，结结巴巴地偏过头，展现出绝顶的静可爱。",
-    "recommendedSize": "832x1216",
+    "description": "金色夕阳染红放学后的城市天际线，她侧身倚靠在天台铁丝网护栏边的混凝土台座上，低头把玩未点燃的香烟盒，随后抬眼远望晚风中的城市灯海。",
+    "recommendedSize": "1536x960",
     "location": "breezy school rooftop against golden afternoon city skyline",
-    "action": "被你突然伸手拿走唇边尚未点燃的香烟并直视双眼，平时帅气豪爽的静老师瞬间僵住，整张脸通红",
+    "action": "倚靠在金色夕阳下的天台铁丝网护栏边，低头把玩未点燃的香烟盒望向城市天际线",
     "timeOfDay": "sunset",
-    "lighting": "warm amber sunset casting long romantic shadows across concrete roof",
-    "camera": "close-up",
-    "mood": "动情与反差",
-    "promptProse": "By a school rooftop fence at golden sunset, Shizuka Hiratsuka blushes intensely with stunned purple eyes as partner takes away her unlit cigarette.",
+    "lighting": "浓郁落日金辉穿透铁丝网格，勾勒出柔和轮廓光与长长的天台斜影",
+    "camera": "low-angle diagonal wide shot along the chain-link fence toward the horizon",
+    "mood": "洒脱、略带倦意、暮色辽阔",
+    "promptProse": "She perches sideways against a low concrete ledge beside the rooftop chain-link fence, looking downward and slightly outward toward the sunset horizon while turning an unlit crushed cigarette box in her fingers. A thermos tumbler, a clipped metal pen, and a folded newspaper rest beside her on the dusty ledge. Rooftop clutter includes a rusted ventilation pipe corner, scattered dry leaves caught against the wire mesh, and faint chalk marks near her feet. The tall galvanized fence and concrete parapet stretch along the left foreground, while glowing amber apartment blocks and hazy sunset clouds spread across the right skyline. Rich golden-hour backlight contrasts against deep violet shadows as evening wind sweeps stray hair across the frame, captured in a low-angle diagonal wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "school rooftop",
+      "leaning",
+      "perching",
+      "concrete ledge",
+      "looking down",
+      "looking away",
+      "unlit cigarette box",
       "chain-link fence",
-      "cigarette",
-      "confiscated cigarette",
-      "heavy blush",
-      "flustered",
-      "wide eyes",
-      "looking at viewer",
-      "sunset",
-      "golden hour",
-      "warm lighting",
-      "close-up",
-      "eye level",
-      "pov"
+      "thermos tumbler",
+      "metal pen",
+      "folded newspaper",
+      "ventilation pipe",
+      "dry leaves",
+      "wire mesh",
+      "chalk marks",
+      "near her feet",
+      "school rooftop",
+      "city skyline",
+      "apartment blocks",
+      "sunset clouds",
+      "golden-hour backlight",
+      "violet shadows",
+      "warm-cool contrast",
+      "evening breeze",
+      "nostalgic dusk",
+      "low-angle view",
+      "diagonal composition",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Caught by the rooftop fence as her unlit cigarette is plucked away, Shizuka freezes with wide eyes and a furious blush. Warm amber sunset light glows across the breeze-swept school roof.",
+    "animaCaption": "She leans sideways on a concrete ledge by the rooftop fence, gazing down and outward while turning an unlit cigarette box between her fingers. A thermos tumbler, metal pen, and folded newspaper sit close beside her. A rusted vent corner, dry leaves caught in wire mesh, and faint chalk marks near her feet add detail. The tall fence runs left while golden city blocks and sunset clouds span the right horizon. Warm backlight contrasts with violet shadows in a low-angle diagonal wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a weathered concrete ledge holding a thermos tumbler and folded newspaper",
+        "bbox": [
+          0.58,
+          0.08,
+          0.88,
+          0.32
+        ]
+      },
+      {
+        "caption": "a tall galvanized chain-link fence glowing in golden sunlight",
+        "bbox": [
+          0.02,
+          0.02,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "a golden-hour city skyline under hazy sunset clouds",
+        "bbox": [
+          0.16,
+          0.7,
+          0.6,
+          0.98
+        ]
+      }
+    ]
   }
 }

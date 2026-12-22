@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "belfast_azur_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3205,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:31:32.803642+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "belfast_azur_swimsuit_allure",
     "characterId": "belfast_azur",
@@ -14,7 +14,7 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "royal_corset_peplum_swimdress",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -29,14 +29,14 @@
       "bare shoulders"
     ],
     "nsfwProse": "She wears a Victorian navy-blue and white lace-corseted swimdress with a scalloped peplum hem, detached white lace wrist cuffs, and a silver bell choker.",
-    "title": "贝尔法斯特 · 私人游艇露台上的海景红茶奉纳",
-    "action": "手托精美银质托盘，优雅微倾身躯递上盛有冰柠檬红茶的骨瓷茶杯，另一手轻按被风吹拂的裙摆",
-    "location": "停泊在静谧蔚蓝海湾中央的豪华游艇飞桥露台",
+    "title": "贝尔法斯特 · 私人游艇露台的海景红茶",
+    "action": "微微俯身游艇柚木茶几旁将冰柠檬红茶斟入骨瓷茶杯",
+    "location": "静谧蔚蓝海湾豪华游艇飞桥露台",
     "timeOfDay": "午后",
-    "lighting": "纯净明亮的热带海光经过遮阳白帆软化，勾勒出优雅起伏的柔和轮廓与银发反光",
-    "camera": "eye level, medium shot",
-    "mood": "优雅从容、无可挑剔的侍奉与专属主人的温柔宠溺",
-    "description": "游艇在微波荡漾的海湾里静静泊着，帆布遮阳顶下飘着大吉岭红茶的清香。贝尔法斯特端着银盘款款走来，白蓝相间的连体泳裙将曼妙曲线收束得极致端庄。她微倾下身，递上凝着微凉水汽的骨瓷茶杯，唇边带着专属的从容笑意——「贵安，主人。在这难得的避暑时光里，女仆长自然也要随时相伴左右。请用茶，今天的防晒与行程，贝尔法斯特都已为您妥善安排。」",
+    "lighting": "明媚午后阳光透过遮阳帆洒下清亮光斑，海面波光映照银质茶具",
+    "camera": "略高角度三分之二侧面抓拍宽幅构图，通透清爽景深",
+    "mood": "优雅从容、夏日晴朗、海风徐来",
+    "description": "午后晴空与蔚蓝海湾相接，她在游艇飞桥柚木茶几旁微微俯身，将冰柠檬红茶斟入骨瓷茶杯。",
     "sceneTags": [
       "yacht_deck",
       "tea_service",
@@ -48,23 +48,73 @@
       "ocean_backdrop"
     ],
     "promptTokens": [
-      "standing",
+      "1girl",
+      "solo",
       "leaning forward",
-      "holding tray",
+      "looking down",
+      "pouring tea",
+      "glass pitcher",
+      "iced lemon tea",
+      "bone-china teacup",
       "silver tray",
-      "teacup",
-      "gentle smile",
-      "looking at viewer",
-      "yacht deck",
-      "white awning",
-      "ocean",
-      "afternoon",
-      "soft sunlight",
-      "eye level",
-      "medium shot"
+      "teak table",
+      "sliced lemon",
+      "crystal tumblers",
+      "condensation",
+      "linen cloth",
+      "sun parasol",
+      "deck loungers",
+      "canvas awning",
+      "yacht flybridge",
+      "chrome railing",
+      "turquoise bay",
+      "calm ocean",
+      "afternoon sunlight",
+      "sea reflection",
+      "photo background",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid",
+      "wide shot",
+      "depth of field"
     ],
-    "promptProse": "Standing on the sunlit flybridge of a luxury yacht anchored in a calm blue bay, Belfast wears a lavish navy-blue and snow-white corseted lace swimdress with a ruffled peplum hem, detached lace wrist cuffs, and a silver bell choker. Offering a porcelain teacup of iced lemon tea on a silver tray with flawless poise, she smiles warmly under shaded afternoon sea light.",
-    "animaCaption": "Leaning forward gracefully on the shaded yacht flybridge in a navy-and-white lace-corseted maid swimdress and detached lace cuffs, she presents an iced teacup on a silver tray while steadying her wind-lifted hem. Soft afternoon sunlight gleams off the calm blue bay behind her.",
-    "compositionIntent": "single"
+    "promptProse": "She leans gracefully over a teak coffee table on a sunlit yacht flybridge, looking down attentively as she pours iced lemon tea from a glass pitcher into a bone-china teacup on a silver tray. Alongside the tray sit a chilled bowl of sliced citrus, silver sugar tongs, and sparkling crystal tumblers catching bright sky. Beads of cold condensation dampening the tabletop, a folded white linen cloth anchored by a pebble, and a half-open sun parasol lend coastal realism. White padded deck loungers curve beneath a shaded canvas awning to the left, while the chrome railing overlooks a calm turquoise bay on the right. Crisp afternoon sunlight flashes off silver edges against cool awning shade as rippling reflections dance gently in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She leans gracefully over a teak coffee table on a sunlit yacht flybridge, looking down while pouring iced lemon tea from a glass pitcher into a bone-china teacup on a silver tray. Sliced citrus, silver tongs, and crystal tumblers accompany the tea set. Condensation rings, a folded linen cloth, and an angled sun parasol add lived-in ease. Padded white deck loungers sit beneath a canvas awning to the left, while the chrome rail overlooks a calm turquoise bay on the right. Bright sunlight sparkles off silver tea ware against cool shade in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.85,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "silver tea tray with glass pitcher and bone-china teacup",
+        "bbox": [
+          0.56,
+          0.44,
+          0.86,
+          0.78
+        ]
+      },
+      {
+        "caption": "white padded yacht loungers beneath shaded canvas awning",
+        "bbox": [
+          0.16,
+          0.04,
+          0.84,
+          0.3
+        ]
+      },
+      {
+        "caption": "calm turquoise ocean bay beyond chrome yacht railing",
+        "bbox": [
+          0.06,
+          0.68,
+          0.54,
+          0.97
+        ]
+      }
+    ]
   }
 }

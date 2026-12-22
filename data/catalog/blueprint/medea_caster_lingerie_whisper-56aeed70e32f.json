@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "medea_caster_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3343,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T11:55:13.650183+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "medea_caster_lingerie_whisper",
     "characterId": "medea_caster",
-    "title": "美狄亚 · 紫罗兰工坊的魔女幽会",
+    "title": "紫罗兰工坊的魔力蝶影",
     "category": "私密内衣",
-    "action": "优雅倚坐在低矮长榻上，指尖凝结出一只幽紫的魔力蝴蝶，金发挽起露出优美颈项，狭长美眸带着成熟魅惑的浅笑，静静看着步入工坊的丈夫。",
-    "location": "柳洞寺后山秘密魔术工坊，一侧案台上整齐摆放着未拼装的城堡手办",
+    "action": "斜倚在铺着暗紫软垫的低矮长榻上，指尖微抬，低头注视浮游的幽紫光蝶",
+    "location": "一侧案台摆放未拼装城堡模型的柳洞寺后山秘密魔术工坊",
     "timeOfDay": "午夜魔术研习之时",
-    "lighting": "指尖魔力蝴蝶散发神秘幽紫冷光，工坊四角的古铜烛台提供跳跃的暖橙底光",
-    "camera": "from side, medium shot",
-    "mood": "神代魔女的成熟高雅、深邃知性与私下对待爱侣的无尽柔情",
+    "lighting": "幽紫魔力微光映亮木质长榻与四周古籍书卷，墙边纸灯笼散出柔和温黄底光",
+    "camera": "略低斜角广角构图，借木格障子门与案台模型营造神秘而典雅的奇幻纵深",
+    "mood": "神秘、温婉、带着夜间私密工坊专注与优雅的微光氛围",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@reDrop",
-    "description": "柳洞寺后山秘密魔术工坊，一侧案台上整齐摆放着未拼装的城堡手办。优雅倚坐在低矮长榻上，指尖凝结出一只幽紫的魔力蝴蝶，金发挽起露出优美颈项，狭长美眸带着成熟魅惑的浅笑，静静看着步入工坊的丈夫。 她微微抬眸轻语——“宗一郎大人的品味果然最深得我心……不过今晚，这间魔术工房就只属于你我二人哦。”",
+    "description": "午夜秘密魔术工坊静谧深邃，案台上整齐摆着未拼装的木质城堡模型，她斜倚在低矮木榻上，凝神望向指尖浮起的幽紫微光蝶影。",
     "outfitId": "royal_purple_velvet_slip",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,27 +40,41 @@
       "side_view"
     ],
     "promptTokens": [
-      "sitting",
-      "couch",
-      "butterfly",
-      "magic",
-      "glowing",
-      "gentle smile",
-      "looking at viewer",
-      "workbench",
-      "scroll",
-      "candelabra",
-      "candlelight",
-      "night",
-      "from side",
-      "medium shot"
+      "reclining on daybed",
+      "looking down",
+      "off-camera gaze",
+      "magic workshop",
+      "violet cushions",
+      "glowing butterfly",
+      "purple magic light",
+      "miniature castle model",
+      "brass tweezers",
+      "glass vials",
+      "parchment scrolls",
+      "incense burner",
+      "rising smoke wisps",
+      "carved wooden box",
+      "tatami mat",
+      "shoji sliding doors",
+      "bamboo shadows",
+      "potion shelves",
+      "paper lanterns",
+      "warm amber glow",
+      "moonlit interior",
+      "wooden beams",
+      "fantasy craft room",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "mystical atmosphere"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Reclining gracefully on a low divan inside her candlelit secret workshop behind Ryuudou Temple at midnight, Medea wears a deep royal-purple velvet slip dress with a sheer black spiderweb chest panel and gold runic trim. Conjuring a glowing violet magical butterfly above her upturned fingertips beside a workbench holding scrolls and a half-assembled model castle, she gazes affectionately toward her partner in warm bronze candlelight.",
-    "animaCaption": "Seated gracefully in her candlelit temple workshop wearing a deep-purple velvet and sheer black lace slip dress, Medea balances a glowing violet magical butterfly over her fingertips with an affectionate smile. Bronze candelabras illuminate scrolls and her model workbench behind her.",
+    "promptProse": "She reclines gracefully on a low wooden daybed lined with deep violet cushions, raising one hand gently as she gazes down at a luminous purple butterfly hovering above her fingertips. A polished low workbench occupies the midground right, displaying an unfinished miniature castle model kit, brass tweezers, and small glass glue bottles. Rolled parchment scrolls, a ceramic incense burner releasing pale smoke, and a carved wooden box rest casually near the tatami border. To the left traditional shoji sliding doors glow faintly with moonlit bamboo shadows, on the right dark shelves hold tall rows of potion vials, and hanging paper lanterns illuminate the timber background. Cool violet magical light contrasts gracefully with warm amber paper lanterns as incense smoke curls slowly upward, captured in a low-angle three-quarter wide shot with soft depth of field.",
+    "animaCaption": "She reclines on a low wooden daybed with violet cushions, gazing softly down at a glowing purple magical butterfly hovering near her fingertips. A side workbench displays an unfinished miniature castle model, fine brass tweezers, and tiny glass bottles. Rolled parchment scrolls, a smoking ceramic incense burner, and a carved wooden box clutter the tatami border. Shoji sliding doors reveal moonlit bamboo shadows on the left, potion shelves stand on the right, and warm paper lanterns line the background. Violet magical glow contrasts against warm lantern light as thin smoke rises, framed from a low-angle wide perspective.",
     "nsfwTokens": [
       "purple dress",
       "velvet",
@@ -72,6 +86,41 @@
       "cleavage"
     ],
     "nsfwProse": "She wears a deep royal-purple velvet sweetheart slip dress paneled with sheer black spiderweb lace across the chest and edged in gold runic embroidery, baring her shoulders and cleavage.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a low workbench holding an unfinished miniature castle model and tools",
+        "bbox": [
+          0.5,
+          0.66,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "shoji sliding doors etched with moonlit bamboo shadows",
+        "bbox": [
+          0.08,
+          0.04,
+          0.62,
+          0.26
+        ]
+      },
+      {
+        "caption": "a ceramic incense burner emitting thin wisps of smoke near the edge",
+        "bbox": [
+          0.68,
+          0.14,
+          0.88,
+          0.28
+        ]
+      }
+    ]
   }
 }

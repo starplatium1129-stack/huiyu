@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "elaina_r18_starry_tower",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 388,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "elaina_r18_starry_tower",
-    "title": "伊雷娜 · 星光塔顶",
+    "title": "伊雷娜 · 星光塔顶的夜风",
     "category": "成人",
     "characterId": "elaina",
-    "description": "耸立在古城之巅的钟楼露台上，伊蕾娜仅着薄纱睡衣倚在石质栏杆旁，清冷月华将她曼妙绝伦的身段勾勒得如梦似幻。她迎着夜风向你伸出手——「在这个离星空最近的地方，哪怕发生什么不为人知的秘密旅行回忆……也是完全可以被原谅的吧？」",
-    "location": "魔女塔顶",
-    "action": "倚在石质栏杆旁",
+    "description": "高耸的石砌塔顶直抵星空，她斜倚在雕花石栏旁双手轻托下颌，安静地俯瞰着沉睡在星辉中的远方灯海与云层。",
+    "location": "直抵星河的古老石砌塔顶平台",
+    "action": "倚坐于微凉的石质塔顶护栏内沿，单肘轻撑栏面，视线悠然望向星空与云海",
     "timeOfDay": "夜晚",
-    "lighting": "cool starlight and candlelight",
-    "camera": "cowboy shot, low angle",
-    "mood": "星空下的俏皮",
+    "lighting": "银白星辉与暖黄塔顶提灯交相映照，把古老石雕边缘勾勒得柔和通透",
+    "camera": "垂直微仰角构图，突出塔顶孤高感与漫天星河",
+    "mood": "空灵、惬意、俯瞰尘世",
     "sceneTags": [
       "witch_tower",
       "starry_sky",
@@ -25,28 +25,37 @@
       "intimate",
       "stone_balustrade"
     ],
-    "promptProse": "She rests one hand on the stone balustrade and extends the other toward the viewer. Wind moves her robe at the clock-tower terrace; moonlight outlines the small star embroidered at her cuff while a candle lights the nearby stone.",
+    "promptProse": "She sits perched along the broad carved stone parapet at the summit of an ancient tower, leaning one elbow comfortably against weathered limestone while looking out across drifting clouds beneath a blaze of stars. A wrought-iron star lantern, stacked astronomy charts, and a brass spyglass occupy the foreground and midground. Quiet rooftop details include spilled wax rings, tiny glowing dust motes, and dry moss nestled inside stone crevices. Ornate gothic battlements curve dramatically along the left edge, an arched wooden hatch door glows dimly on the right, and distant luminous clouds blanket the valley far below. Warm amber lantern rays illuminate stone edges against cool infinite cosmos as night breeze stirs high above, framed in a vertical three-quarter candid shot with deep atmospheric clarity.",
     "promptTokens": [
-      "sheer robe",
-      "open clothes",
-      "topless",
-      "tower",
+      "perching on parapet",
+      "looking out",
+      "tower summit",
+      "stone battlements",
       "starry sky",
-      "wind",
-      "blush",
-      "cowboy shot",
-      "from below",
-      "silver gray robe",
-      "star embroidery",
-      "standing",
-      "reaching",
-      "stone balustrade",
-      "hand on railing",
-      "moonlight",
-      "candle"
+      "sea of clouds",
+      "iron lantern",
+      "astronomy charts",
+      "brass spyglass",
+      "melted wax",
+      "mossy stone",
+      "arched hatch door",
+      "glowing dust",
+      "gothic stonework",
+      "infinite cosmos",
+      "amber lantern glow",
+      "indigo night",
+      "warm cool contrast",
+      "high altitude",
+      "gentle night wind",
+      "fantasy tower",
+      "serene solitude",
+      "vertical composition",
+      "three-quarter view",
+      "candid framing",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1024x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -55,6 +64,41 @@
     "adultArtistHint": "@kousaki rui",
     "outfitId": "star_edge_sleep_robe",
     "sampleRating": "R15",
-    "animaCaption": "One hand rests on the balustrade as the other reaches toward the viewer."
+    "animaCaption": "She sits perched along a carved stone tower parapet, leaning comfortably on weathered limestone while looking out across drifting moonlit clouds and stars. A glowing wrought-iron lantern, stacked astronomy charts, and a polished brass spyglass anchor the midground. Small rooftop details include hardened wax rings, tiny glowing dust motes, and dry moss inside stone cracks. Ornate gothic battlements curve dramatically left, a dim arched wooden hatch glows right, and luminous cloud banks float far below. Warm lantern light contrasts deeply with infinite indigo starlight high above, in a vertical candid shot.",
+    "mossCharacterBox": [
+      0.32,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing wrought-iron lantern hung from stone battlement bracket",
+        "bbox": [
+          0.22,
+          0.72,
+          0.5,
+          0.94
+        ]
+      },
+      {
+        "caption": "vast glowing sea of clouds floating beneath bright Milky Way",
+        "bbox": [
+          0.04,
+          0.06,
+          0.28,
+          0.92
+        ]
+      },
+      {
+        "caption": "brass spyglass resting atop rolled astronomy charts on stone ledge",
+        "bbox": [
+          0.72,
+          0.08,
+          0.92,
+          0.34
+        ]
+      }
+    ]
   }
 }

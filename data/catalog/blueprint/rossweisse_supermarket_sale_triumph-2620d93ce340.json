@@ -1,59 +1,96 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_supermarket_sale_triumph",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2764,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-08T13:15:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "rossweisse_supermarket_sale_triumph",
     "characterId": "rossweisse",
     "outfitId": "bargain_shopper_apron",
-    "title": "罗丝薇瑟 · 特卖货架前的围裙持家得意",
+    "title": "罗丝薇瑟 · 生鲜超市特卖柜前的精打细算",
     "category": "High School DxD",
-    "description": "喧闹的百货超市生鲜区，罗丝薇瑟身穿居家条纹围裙，手中高举半价抢购到的顶级特价牛肉，脸上洋溢着贤妻良母般的自豪胜利。",
-    "recommendedSize": "832x1216",
+    "description": "傍晚生鲜区冷白灯光明亮，她俯身在冷藏柜前认真端详贴着半价黄标签的霜降牛肉。",
+    "recommendedSize": "1536x960",
     "location": "温馨明亮的生鲜超市特卖专区",
-    "action": "一手挎着装满特价食材的菜篮，另一手得意地展示半价标签商品，银发别在耳后露出灿烂笑颜",
+    "action": "微微俯身在超市冷藏柜前拿起半价黄标签牛肉比对",
     "timeOfDay": "傍晚限时抢购时间",
-    "lighting": "明亮均匀的超市暖白顶灯，货架琳琅满目反射生活烟火气",
-    "camera": "lively eye-level medium shot in bright supermarket aisle framing half-price pack and proud grin",
-    "mood": "持家温馨，可爱喜悦",
-    "promptProse": "Rossweisse beams with unbridled domestic pride in the bustling fresh meat aisle of a neighborhood supermarket. Wearing a simple striped kitchen apron over her casual everyday sweater, she holds up a plastic tray of premium marbled beef adorned with a bright yellow 50%-off discount sticker. Her silver hair is neatly tucked behind her ear as her face lights up with thrifty homemaker satisfaction.",
+    "lighting": "冷藏柜明亮冷白灯光照亮新鲜肉品与鲜黄价签，与暖木色过道背景交融",
+    "camera": "略高俯角三分之四广角抓拍，浅景深，横图构图",
+    "mood": "鲜活接地气的小确幸",
+    "promptProse": "Leaning forward over the cool open rim of a supermarket chiller case, she looks down intently while inspecting a plastic tray of marbled beef marked with a bright yellow half-price sticker. Her hand rests on a green wire shopping basket holding scallions, a milk carton, and eggs. Price-tag holders clip unevenly along the shelf edge, faint frost condenses on the inner glass, and rolled produce bags hang near her elbow. Stacked meat trays and glowing red discount banners fill the refrigerated aisle to the left, while warm wood-toned signage and distant shoppers drift down the corridor on the right. Crisp cold chiller light illuminates the tray against softer warm ceiling fixtures as faint chilled mist curls over the rim, shot from a slightly elevated three-quarter candid wide angle with depth of field.",
     "promptTokens": [
-      "neighborhood supermarket",
-      "fresh meat aisle",
-      "stocked shelves",
-      "standing",
-      "holding shopping basket",
-      "holding discounted beef pack",
-      "yellow half-price sticker",
-      "looking at viewer",
-      "triumphant proud grin",
-      "tucked silver hair",
+      "1girl",
+      "leaning forward",
+      "looking down",
+      "holding tray",
+      "supermarket",
+      "meat aisle",
+      "refrigerated display",
+      "discount sticker",
+      "yellow label",
+      "shopping basket",
+      "green onions",
+      "milk carton",
+      "egg carton",
+      "sale banner",
+      "price tags",
+      "condensation",
+      "cold mist",
+      "store aisle",
+      "grocery shopping",
       "evening",
-      "bright warm supermarket lights",
-      "lively store atmosphere",
-      "medium shot",
-      "eye level",
-      "depth of field"
+      "cool lighting",
+      "warm ambient",
+      "everyday life",
+      "candid",
+      "slightly elevated",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "In a lively eye-level medium shot in a bright supermarket aisle, she stands with a shopping basket raising a half-price beef pack with a proud triumphant grin under warm store lights.",
+    "animaCaption": "Leaning over a supermarket chilled meat display, she looks down carefully while holding a wrapped tray of marbled beef with a yellow discount sticker. A green wire shopping basket beside her holds scallions, milk, and a carton of eggs. Clipped price tags, faint condensation beads, and loose thin produce bags clutter the metal shelf edge. Rows of packaged trays and red sale signs line the left side, while warm-lit supermarket aisles stretch into the distance on the right. Cool refrigerator lighting highlights the sticker against softer ceiling glow as wisps of cold mist drift upward, framed in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "sceneTags": [
-      "supermarket",
-      "aisle",
-      "standing",
-      "shopping_basket",
-      "discounted_food",
-      "triumphant_smile",
-      "bright_lighting",
-      "evening",
-      "medium_shot"
+    "mossCharacterBox": [
+      0.13,
+      0.37,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "open refrigerated display case packed with meat trays",
+        "bbox": [
+          0.46,
+          0.02,
+          0.96,
+          0.44
+        ]
+      },
+      {
+        "caption": "green wire shopping basket with groceries",
+        "bbox": [
+          0.58,
+          0.65,
+          0.92,
+          0.89
+        ]
+      },
+      {
+        "caption": "bright yellow half-price sticker on marbled beef tray",
+        "bbox": [
+          0.42,
+          0.31,
+          0.56,
+          0.46
+        ]
+      }
     ]
   }
 }

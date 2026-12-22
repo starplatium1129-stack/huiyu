@@ -1,48 +1,96 @@
 {
   "kind": "blueprint",
   "id": "la_folia_rihavein_aldikia_uniform_throne_command",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2744,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "la_folia_rihavein_aldikia_uniform_throne_command",
     "characterId": "la_folia_rihavein",
     "outfitId": "aldikia_royal_uniform",
-    "title": "拉·芙利亚 · 王宫宝座上的银发王女仪态",
+    "title": "拉·芙利亚 · 王宫宝座上的仪礼沉思",
     "category": "职场日常",
-    "description": "阿尔迪基亚王宫庄严的金銮殿内，彩色琉璃窗透射入神圣的光晕。拉·芙利亚身穿一袭英姿飒爽的雪白王家军礼服，手按精雕细琢的皇家乐剑端坐于王座之上。银白长发披散在金色肩章上，祖母绿眼眸平静如深潭。在众臣退去的大殿中，她微微歪头望向阶下的你，嘴角扬起唯你专享的狡黠而宠溺的浅笑。",
-    "action": "身穿一袭英姿飒爽的雪白王家军礼服",
-    "recommendedSize": "832x1216",
+    "description": "宏伟如教堂般的王宫宝座厅里，午后光束穿过高耸的彩色玻璃窗，在大理石地面铺开瑰丽光斑。她端坐于鎏金宝座上，手扶礼仪细剑，侧目望向彩绘光柱静静沉思。",
+    "action": "端坐于彩窗映照的鎏金宝座之上，手扶礼仪细剑剑柄，侧目望向斜落的彩绘光柱。",
+    "recommendedSize": "1536x960",
     "location": "magnificent cathedral-like royal throne room with stained glass windows",
     "timeOfDay": "afternoon",
-    "lighting": "dramatic shafts of colorful stained-glass light piercing grand palace hall",
-    "camera": "full_body",
-    "mood": "温存与端庄",
-    "promptProse": "Seated upon a gilded throne in an ornate palace hall, La Folia holds a ceremonial rapier in her crisp white Aldikian uniform. Beams of stained-glass light illuminate her silver hair as she smiles with regal, fond devotion.",
+    "lighting": "towering shafts of afternoon light colored ruby, sapphire, and gold through stained glass windows contrasting cool marble vaults",
+    "camera": "slightly low wide architectural shot angled off-center to showcase soaring stained glass pillars",
+    "mood": "regal, solemn, luminous royal stillness",
+    "promptProse": "She sits composed on an ornate gilded throne atop crimson steps, one hand resting on the silver hilt of a ceremonial rapier leaning beside her while gazing sideways toward a shaft of colored light. On a nearby carved pedestal rest a wax-sealed parchment decree, a velvet cushion bearing a signet ring, and a heavy brass candlestick. Subtle details soften the grandeur, including stray flaking gold leaf along the molding, scuffed velvet runner seams, and floating specks of incense dust. To the left colossal stained glass windows cast jewel-toned stripes across pillars, to the right carved marble columns recede past gilded sconces, and vaulted cathedral arches rise into the shadowed background. Brilliant stained-glass sunlight collides with cool slate stone as dust drifts slowly in a slightly low off-center wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "military uniform",
-      "white uniform",
-      "epaulets",
-      "sword",
-      "rapier",
-      "throne",
-      "palace",
-      "stained glass",
-      "sunbeam",
-      "smirk",
-      "looking at viewer",
-      "full body"
+      "sitting on throne",
+      "poised royal posture",
+      "hand on sword hilt",
+      "looking to the side",
+      "off-camera gaze",
+      "gilded throne",
+      "ceremonial rapier",
+      "crimson dais steps",
+      "marble pedestal",
+      "sealed parchment scroll",
+      "velvet cushion",
+      "brass candlestick",
+      "stained glass windows",
+      "cathedral arches",
+      "carved marble pillars",
+      "gilded sconces",
+      "velvet floor runner",
+      "colored light shafts",
+      "ruby and sapphire glow",
+      "incense dust",
+      "cool stone shadows",
+      "warm gold highlights",
+      "majestic interior",
+      "slightly low angle",
+      "off-center framing",
+      "wide shot",
+      "deep depth of field",
+      "cinematic lighting"
     ],
     "negativeTokens": [],
-    "animaCaption": "La Folia sitting on a gilded throne in her white royal uniform holding a rapier.",
+    "animaCaption": "She sits composed on an ornate gilded throne atop crimson steps, resting one hand on a ceremonial rapier hilt while looking to the side toward glowing light shafts. A carved pedestal holds a wax-sealed parchment decree, a velvet cushion, and a brass candlestick. Subtle scuffs along the runner edge and faint drifting dust soften the grand hall. Towering stained glass windows illuminate the left, carved marble pillars line the right, and high vaulted arches fade into the background. Jewel-toned sunbeams cut sharply through cool shadows as incense dust drifts in a slightly low wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall jewel-toned stained glass lancet windows casting colored rays",
+        "bbox": [
+          0.02,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "carved stone pedestal with sealed parchment and brass candlestick",
+        "bbox": [
+          0.58,
+          0.62,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "carved marble column lined with ornate gilded wall sconces",
+        "bbox": [
+          0.08,
+          0.74,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,48 +1,61 @@
 {
   "kind": "blueprint",
   "id": "iori_r18_tactical_stocking_fingering",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 937,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "被按在集装箱铁壁上，紧身衣拉链拉开，内裤拨至一侧，承受手指快速抽插抽搐",
+    "action": "紧贴集装箱铁壁蹲伏，一手轻按冰冷金属墙面稳住身形，偏头警觉望向通道深处",
     "adult": true,
     "adultArtistHint": "@urakata",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "cowboy shot, vertical framing",
+    "camera": "低角度贴地斜向广角视角，狭窄夹缝向远方亮光出口收束",
     "category": "潜行私密",
     "characterId": "shiromi_iori",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "废弃机库阴暗无人的集装箱夹缝中，伊织被按在冰冷的铁壁上。紧身潜行衣的拉链被一路拉至腹部，内裤被粗暴地扯向一侧，手指在湿润敏感的花蕊中肆意抽插搅动，爱液不断顺着大腿滑落。她捂住自己的嘴巴拼命压抑喘息，眼角泛着屈辱又舒服的泪水——「唔嗯……！不要在那里抠……巡逻队就在外面……会被听到的……嗯啊……！」",
+    "description": "深夜的要塞机库灯火昏暗，她蹲靠在冰冷的集装箱铁壁旁，一手扶着金属肋板倾听远处脚步声，神色警惕地偏头望向阴影走廊。",
     "id": "iori_r18_tactical_stocking_fingering",
     "kreaStyleHint": "",
-    "lighting": "狭缝透入的一缕微弱月光与战术手电反光",
-    "location": "要塞机库阴暗集装箱夹缝",
-    "mood": "禁忌刺激",
+    "lighting": "头顶高压钠灯与走廊红色警示灯交错，在波纹钢板与油润水泥地上切割出冷硬明暗",
+    "location": "深夜要塞机库的集装箱夹缝间",
+    "mood": "紧张潜行、冷硬工业、警觉克制",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "tactical_night_ops",
-    "promptProse": "Iori covers her mouth with one hand against the container wall in the abandoned hangar’s narrow gap. Moonlight catches her open tactical suit; reflected flashlight light reaches the metal wall.",
+    "promptProse": "She crouches tightly against a corrugated steel shipping container wall inside a cavernous hangar, looking sideways down the shadowed gap as one hand braces on a riveted rib. Foreground props include a coiled steel winch cable, a dented aluminum supply crate, and a muted tactical lantern resting near her feet. Industrial clutter litters the concrete floor with stray hex bolts, dark oil smudges, and scattered caution tape fragments. Towering stacked cargo containers rise along the left while faint emergency beacon lights glow down the narrow right corridor. Cold fluorescent ceiling haze clashes with sharp crimson warning reflections as distant steam vents pulse, captured in a tense low-angle wide shot.",
     "promptTokens": [
-      "adult",
-      "open black tactical bodysuit",
-      "topless",
-      "sweat",
-      "blush",
-      "standing",
-      "container",
-      "hangar",
-      "moonlight",
-      "hand over mouth",
-      "flashlight reflection",
-      "metal wall",
-      "cowboy shot"
+      "crouching against wall",
+      "looking sideways",
+      "fortress hangar",
+      "corrugated steel",
+      "shipping container",
+      "riveted metal rib",
+      "winch cable",
+      "aluminum supply crate",
+      "small lantern",
+      "concrete floor",
+      "hex bolts",
+      "oil smudges",
+      "caution tape",
+      "cargo stacks",
+      "narrow corridor",
+      "red warning light",
+      "cold fluorescent haze",
+      "steam vent",
+      "stealth tension",
+      "industrial grit",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "stark shadow contrast",
+      "metallic reflections"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "hangar",
@@ -58,7 +71,42 @@
       "teary_eyes"
     ],
     "timeOfDay": "深夜",
-    "title": "银镜伊织 · 战术紧身衣下的秘密开发",
-    "animaCaption": "She covers her mouth against the container wall, reflected flashlight light reaching the metal beside her."
+    "title": "银镜伊织 · 机库集装箱夹缝的深夜潜伏",
+    "animaCaption": "She crouches against a corrugated steel container wall, looking sideways down the narrow gap with one hand bracing on metal. A coiled winch cable, aluminum crate, and small lantern rest nearby. Hex bolts, oil smudges, and torn caution tape clutter the concrete. Stacked containers tower on the left while red beacon lights glow along the right corridor. Cold overhead fluorescent haze meets stark crimson warning glare along damp corrugated steel walls, framed in a tense low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "dented aluminum supply crate and coiled cable",
+        "bbox": [
+          0.7,
+          0.06,
+          0.95,
+          0.32
+        ]
+      },
+      {
+        "caption": "small glowing lantern near concrete wall",
+        "bbox": [
+          0.74,
+          0.66,
+          0.9,
+          0.8
+        ]
+      },
+      {
+        "caption": "tall corrugated steel container wall",
+        "bbox": [
+          0.09,
+          0.02,
+          0.66,
+          0.28
+        ]
+      }
+    ]
   }
 }

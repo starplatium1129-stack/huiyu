@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "vulpisfoglia_arknights_fan_and_glance",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2864,
   "createdAt": "2026-11-04T04:09:13.633613700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "vulpisfoglia_arknights_fan_and_glance",
     "characterId": "vulpisfoglia_arknights",
     "outfitId": "synesthesia_black_dress",
     "title": "忍冬 · 扇后的笑意",
     "category": "亲密时刻",
-    "description": "折扇遮住半张脸，只露出带笑的眼睛。她缓缓收拢扇骨，问你方才那句夸奖是不是只说了一半。",
-    "location": "剧院休息厅",
-    "action": "半掩折扇，挑眉望向镜头",
+    "description": "金碧辉煌的剧院私人休息厅里，她斜倚在深色丝绒沙发一角，轻展黑金折扇望向一侧桌上的茶点。",
+    "location": "琥珀色吊灯照耀、镶嵌鎏金护墙板的私人剧院休息厅",
+    "action": "斜靠剧院私人休息厅丝绒沙发扶手，轻展黑金折扇望向一侧鎏金矮桌茶点",
     "timeOfDay": "夜晚",
-    "lighting": "壁灯暖光",
-    "camera": "近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "暖琥珀水晶吊灯从上方倾泻柔光，丝绒材质与鎏金木饰呈现浓郁明暗层次",
+    "camera": "略高机位四分之三广角抓拍，利用前景扶手与茶桌形成典雅纵深",
+    "mood": "优雅游刃、暗藏锋芒",
     "sceneTags": [
       "holding folding fan",
       "fan near face",
@@ -28,32 +28,78 @@
       "warm light",
       "close-up"
     ],
-    "promptProse": "Lowering an ornate dark silk folding fan with intricate gold embroidery just below her lips, Vulpisfoglia fixes the viewer with an intensely playful, predatory amber gaze. Warm amber chandeliers in the private opera salon illuminate gilded wall panels, plush velvet draperies, and her statuesque, commanding presence.",
-    "animaCaption": "Lowering a gold-embroidered dark silk folding fan just below her lips, she holds the viewer in a teasing, confident gaze with a playful smirk. Warm chandelier light gleams across gilded panels and velvet draperies in the private salon.",
+    "promptProse": "She reclines gracefully against the cushioned arm of a plush dark velvet sofa inside a private opera salon, looking calmly to the side while partially opening an ornate black-and-gold folding fan near her chin. A low polished mahogany side table sits in front of the sofa holding a fine bone-china teacup and a tiered silver plate of delicate evening pastries. A creased golden opera program rests beside a pair of small brass opera glasses, faint tea ripples inside the cup, and the fringed edge of a deep crimson rug lies flat near her feet. Gilded wall paneling and tall arched curtains frame the shadowed doorway to the left, while warm amber chandeliers illuminate plush booth seating and velvet shadows on the right. Rich golden chandelier light contrasts with deep espresso salon shadows as dust motes drift in an elevated three-quarter candid wide shot.",
+    "animaCaption": "She reclines casually against the velvet arm of a dark sofa in a private opera salon, looking to the side while unfolding an ornate black-and-gold fan. A polished mahogany table in front holds a bone-china teacup and a small silver tray of pastries. A folded golden opera program, small brass opera glasses, and a fringed crimson rug edge near her feet ground the room naturally. Gilded wall panels rise to the left, while warm chandeliers illuminate plush booth seating on the right. Rich amber glow contrasts against deep salon shadows in an elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "standing",
-      "folding fan",
-      "holding fan",
-      "fan over mouth",
-      "smirk",
-      "raised eyebrow",
-      "looking at viewer",
-      "opera salon",
-      "chandelier",
-      "velvet curtains",
-      "indoors",
-      "night",
-      "warm lighting",
-      "close-up",
-      "three-quarter view"
+      "private opera salon",
+      "dark velvet sofa",
+      "reclining on sofa",
+      "looking to the side",
+      "fox ears",
+      "black and gold fan",
+      "ornate folding fan",
+      "mahogany side table",
+      "bone-china teacup",
+      "silver pastry tray",
+      "opera program",
+      "brass opera glasses",
+      "crimson rug",
+      "gilded wall paneling",
+      "amber chandelier",
+      "arched curtains",
+      "plush seating",
+      "opulent interior",
+      "warm golden light",
+      "deep espresso shadows",
+      "floating dust motes",
+      "elegant composed mood",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.31,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "mahogany side table with bone-china teacup and silver plate of pastries",
+        "bbox": [
+          0.58,
+          0.6,
+          0.86,
+          0.86
+        ]
+      },
+      {
+        "caption": "folded golden opera program beside brass opera glasses on velvet cushion",
+        "bbox": [
+          0.54,
+          0.14,
+          0.72,
+          0.3
+        ]
+      },
+      {
+        "caption": "ornate gilded wall panel illuminated by warm amber chandelier glow",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.25
+        ]
+      }
+    ]
   }
 }

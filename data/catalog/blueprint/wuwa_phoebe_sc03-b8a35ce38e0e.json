@@ -1,52 +1,67 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phoebe_sc03",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3303,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "蹲在码头石阶双手捧起发光金色海灯，眼眸闪亮",
+    "action": "蹲在码头石阶双手捧起发光金色海灯，低头准备轻放水面",
     "adult": false,
-    "animaCaption": "Crouching on the stone steps of a lantern-lit harbor at night, she cradles a glowing golden paper lantern in both hands with a joyful smile as hundreds of lights drift across the sea behind her.",
-    "camera": "中近景，平视，海面灯火虚化背景",
+    "animaCaption": "She crouches carefully on pale limestone pier steps cradling a glowing golden paper lantern, looking downward toward the rippling night water. Scores of floating lanterns drift across the dark harbor beside braided mooring ropes wrapped around a stone bollard. Wet stone reflections, fallen flower petals, and a folded lantern base rest near her feet. Illuminated white stone arches frame the left bank, while dark waters carry lanterns toward the right distance. Warm honey-gold lantern glow balances cool indigo-teal harbor shadows as gentle ripples shimmer in a slightly elevated candid wide shot.",
+    "camera": "略高角度四分之三侧拍，水灯倒影虚化",
     "category": "索拉里斯日常",
     "characterId": "phoebe_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "海灯节夜晚的拉古那白石码头边，成千上万盏金色莲花水灯随海浪漂远，菲比身着白蓝水手领巡游裙蹲在石阶上双手捧灯许愿。",
+    "description": "倒映星灯的海灯节白石码头上，她蹲在临水石阶前双手轻捧发光的金色纸灯，低头满怀温柔地准备放飞入水。",
     "id": "wuwa_phoebe_sc03",
-    "lighting": "海灯暖金火光映照脸庞与海面星灯",
-    "location": "拉古那海灯节白石码头",
+    "lighting": "金色海灯暖光映亮面部与涟漪水面，与深夜碧蓝河港形成梦幻对照",
+    "location": "海灯节白石码头",
     "mature": false,
-    "mood": "憧憬喜悦",
+    "mood": "温暖、祈愿、浪漫",
     "negativeTokens": [
       "daylight"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "harbor_lantern_sailor_dress",
-    "promptProse": "Kneeling on the seaside stone steps during Ragunna's lantern festival, Phoebe holds a warm glowing paper lantern in both palms, wearing a nautical white-and-cerulean pleated sailor dress.",
+    "promptProse": "She crouches delicately on pale carved limestone pier steps cradling a glowing golden paper water lantern with both hands, looking down warmly at the dark rippling harbor. Dozens of softly lit floating lanterns drift lazily across the glassy lagoon while thick braided mooring ropes rest coiled along the stone bollard beside her. Damp water splashes, scattered fallen petals, and a spare folded paper lantern base mark the wet stone steps near her feet. Curved whitewashed stone arches and glowing canal bridges line the distant left bank, while drifting lanterns recede toward dark cypress silhouettes on the right. Radiant honey-gold lantern glow contrasts beautifully against cool teal-indigo harbor water as ripples shimmer gently in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "long hair",
-      "sailor collar",
-      "white and blue dress",
-      "pleated skirt",
-      "gold trim",
       "crouching",
-      "holding glowing lantern",
-      "smile",
-      "looking at viewer",
-      "stone harbor steps",
-      "floating lanterns on sea",
-      "night",
-      "warm lantern light",
-      "bokeh",
-      "medium close-up"
+      "holding paper lantern",
+      "looking down",
+      "off-camera gaze",
+      "lantern festival pier",
+      "white limestone steps",
+      "glowing golden lantern",
+      "floating water lanterns",
+      "rippling harbor water",
+      "braided mooring rope",
+      "stone bollard",
+      "fallen flower petals",
+      "wet stone reflections",
+      "whitewashed arches",
+      "canal bridge",
+      "cypress silhouettes",
+      "honey-gold glow",
+      "teal-indigo water",
+      "night festival",
+      "warm devotion",
+      "peaceful celebration",
+      "glimmering reflections",
+      "fantasy harbor",
+      "calm ripples",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "luminous bokeh",
+      "dreamy night"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "crouching",
@@ -61,6 +76,41 @@
       "medium close-up"
     ],
     "timeOfDay": "夜晚",
-    "title": "菲比 · 拉古那海灯节码头放飞水灯"
+    "title": "菲比 · 海灯节码头的金色祈愿",
+    "mossCharacterBox": [
+      0.19,
+      0.29,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "cluster of floating golden lanterns drifting across left harbor",
+        "bbox": [
+          0.16,
+          0.02,
+          0.72,
+          0.27
+        ]
+      },
+      {
+        "caption": "stone mooring bollard wrapped with thick braided rope on right",
+        "bbox": [
+          0.58,
+          0.7,
+          0.94,
+          0.95
+        ]
+      },
+      {
+        "caption": "lit whitewashed canal bridge arching across upper right bank",
+        "bbox": [
+          0.06,
+          0.69,
+          0.36,
+          0.97
+        ]
+      }
+    ]
   }
 }

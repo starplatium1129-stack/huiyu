@@ -1,38 +1,54 @@
 {
   "kind": "blueprint",
   "id": "nanami_kitchen_tamagoyaki_tasting",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2286,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "nanami_kitchen_tamagoyaki_tasting",
     "characterId": "aoyama_nanami",
     "outfitId": "devoted_housewife_gingham_apron",
-    "title": "青山七海 · 厨房灶台前的特制厚蛋烧试吃",
+    "title": "青山七海 · 灶台旁的厚蛋烧试味",
     "category": "现代日常",
-    "description": "傍晚樱花庄温暖的厨房内，扎着马尾系着围裙的七海刚煎好香气四溢的关西风厚蛋烧。她用筷子夹起一块吹了吹递到你嘴边，红着脸颊眼含期待地等待你的评价。",
-    "recommendedSize": "832x1216",
-    "location": "cozy communal dormitory kitchen with pots and pans",
-    "action": "她用筷子夹起一块吹了吹递到你嘴边，红着脸颊眼含期待地等待你的评价",
+    "description": "午后暖阳照进温馨的宿舍厨房，她靠坐在灶台旁的高凳上，手握木筷夹起一块刚煎好的金黄厚蛋烧，低头轻吹热气。",
+    "recommendedSize": "1536x960",
+    "location": "温馨热闹的合租宿舍厨房",
+    "action": "坐在厨房岛台高凳上，手持竹筷夹起一片温热厚蛋烧轻吹散热，低头满含期待地端详色泽",
     "timeOfDay": "afternoon",
-    "lighting": "warm golden evening sunlight pouring through kitchen window",
-    "camera": "medium shot",
-    "mood": "温存与神圣",
-    "promptProse": "In a cozy kitchen wearing a pink apron, Nanami Aoyama feeds partner a piece of rolled egg on chopsticks, blushing warmly with hopeful amber eyes.",
+    "lighting": "窗外斜射午后日光与炉灶上方的暖黄小灯交叠，泛出温润食物光泽",
+    "camera": "沿灶台斜侧广角拍摄，前景餐具轻微虚化增强临场感",
+    "mood": "家常温暖、认真用心、烟火气息",
+    "promptProse": "She perches casually on a high wooden stool beside the sunlit stove counter, looking down with gentle concentration as bamboo chopsticks lift a warm golden slice of rolled omelet into rising steam. A rectangular cast-iron pan, a ceramic serving plate, and a tiny wooden soy dish rest on the tiled counter directly ahead of her. Cracked eggshells in a bowl, a damp folded linen cloth, and scattered scallion flecks clutter the wooden cutting board edge. Hanging copper pots gleam along the left brick wall, an open spice rack fills the right corner, and a sunlit kitchen window opens onto leafy courtyard trees in the background. Warm afternoon sun meets soft stove-lamp highlights across stainless surfaces as pale steam curls upward, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "standing",
-      "kitchen",
-      "cooking",
-      "apron",
-      "holding chopsticks",
-      "tamagoyaki",
-      "blushing",
-      "sweet smile",
-      "afternoon sunlight",
-      "medium shot"
+      "sitting on stool",
+      "looking down",
+      "bamboo chopsticks",
+      "rolled omelet",
+      "rising steam",
+      "cast-iron pan",
+      "ceramic plate",
+      "soy dish",
+      "cutting board",
+      "folded linen cloth",
+      "eggshell bowl",
+      "green onion flecks",
+      "hanging copper pots",
+      "spice rack",
+      "tiled countertop",
+      "kitchen window",
+      "courtyard greenery",
+      "warm afternoon light",
+      "stove lamp glow",
+      "soft highlights",
+      "cozy kitchen",
+      "wood and steel textures",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "homey atmosphere",
+      "culinary detail"
     ],
     "negativeTokens": [
       "kneeling",
@@ -41,11 +57,46 @@
       "2girls",
       "clone"
     ],
-    "animaCaption": "Standing squarely beside the kitchen stove in her pink gingham apron, Nanami holds up a piece of rolled egg with chopsticks toward the viewer with a bright shy smile.",
+    "animaCaption": "She sits on a tall wooden stool by a cozy kitchen stove, gazing down attentively while bamboo chopsticks lift a golden slice of rolled omelet. A rectangular iron pan, a white ceramic plate, and a small condiment dish sit across the tiled countertop. Eggshell halves, a damp folded linen cloth, and chopped green onion bits lie beside the cutting board. Hanging pots line the left backsplash, a crowded spice shelf borders the right, and a bright garden window glows behind. Warm window light blends with stove-lamp glow as thin steam drifts upward, captured in an elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "rectangular cast-iron pan resting on the stovetop",
+        "bbox": [
+          0.58,
+          0.14,
+          0.78,
+          0.36
+        ]
+      },
+      {
+        "caption": "ceramic plate with golden sliced rolled omelet",
+        "bbox": [
+          0.56,
+          0.62,
+          0.76,
+          0.84
+        ]
+      },
+      {
+        "caption": "wooden cutting board with chopped green onions",
+        "bbox": [
+          0.72,
+          0.38,
+          0.9,
+          0.62
+        ]
+      }
+    ]
   }
 }

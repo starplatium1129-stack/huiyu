@@ -1,47 +1,94 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_intimate_bedroom_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2116,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "sunohara_shun_intimate_bedroom_whisper",
     "characterId": "sunohara_shun",
     "outfitId": "plum_garden_qipao_robe",
-    "title": "春原瞬 · 居室烛光下的深情私语",
+    "title": "春原瞬 · 居室烛光下的梅香静夜",
     "category": "私密温存",
-    "description": "檀香袅袅的静谧卧房，雕花烛台跳跃着暖橙色的微光。瞬被老师轻柔环住腰肢，向来稳重大方的大姐姐教官此刻双颊泛起动人情潮，美眸迷离含水。她微微前倾朱唇凑在老师耳际，呼出的热气带着淡淡梅香，低语着长久以来深埋心底的少女依恋。",
-    "recommendedSize": "832x1216",
-    "location": "dim oriental master bedroom beside wooden screen",
-    "action": "她微微前倾朱唇凑在老师耳际，呼出的热气带着淡淡梅香，低语着长久以来深埋心底的少女依恋",
+    "description": "静谧的东方木构卧室里，雕花屏风隔出一隅温暖烛光。她跪坐在矮榻软垫旁微微垂眸，轻柔整理案头插着寒梅枝的青瓷花瓶与茶盏。",
+    "recommendedSize": "1536x960",
+    "location": "dim oriental master bedroom beside carved wooden screen",
+    "action": "跪坐在木屏风旁暖烛矮榻上，微微垂眸整理案头梅枝茶盏",
     "timeOfDay": "night",
-    "lighting": "intimate warm candlelight flickering with soft shadows",
-    "camera": "close-up",
-    "mood": "温存与动情",
-    "promptProse": "Bathed in soft candlelight beside an oriental folding screen, Sunohara Shun leans intimately close with heavily flushed cheeks and melting green eyes, whispering softly.",
+    "lighting": "flickering amber candlelight contrasting with cool moonlight through lattice window",
+    "camera": "slightly elevated three-quarter wide shot, intimate candid framing, soft focus background",
+    "mood": "warm, hush, serene",
+    "promptProse": "She kneels gracefully beside a low wooden daybed near a carved folding screen, looking down softly while adjusting a slender plum blossom branch inside a pale jade vase. A small round brass candle stand, two covered ceramic teacups, and a sandalwood incense dish rest together on the dark lacquered side table. Quiet room details include a soft blanket folded at the bed edge, several fallen pink plum petals on the polished grain, and a brass snuffer lying beside melted wax drips. Painted silk panels of the folding screen rise on the left, while a dimly lit carved lattice window lets pale blue moonlight spill across the far right floor. Warm flickering candle glow contrasts with cool nocturnal shadows as thin incense smoke rises in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "leaning forward",
-      "close proximity",
-      "parted lips",
-      "heavy blush",
-      "affectionate gaze",
-      "looking at viewer",
-      "bedroom",
-      "folding screen",
-      "night",
-      "candlelight",
-      "warm lighting",
-      "close-up",
-      "eye level",
-      "pov"
+      "kneeling posture",
+      "arranging plum branch",
+      "looking down",
+      "off-camera gaze",
+      "oriental wooden bedroom",
+      "carved folding screen",
+      "painted silk panels",
+      "low wooden daybed",
+      "jade ceramic vase",
+      "plum blossoms",
+      "brass candle stand",
+      "flickering candlelight",
+      "covered teacups",
+      "sandalwood incense dish",
+      "rising incense smoke",
+      "soft blanket",
+      "fallen petals",
+      "melted wax",
+      "brass snuffer",
+      "dark lacquered table",
+      "lattice window",
+      "cool moonlight",
+      "amber blue contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "soft focus background",
+      "hushed atmosphere"
     ],
     "negativeTokens": [],
-    "animaCaption": "Beside the carved wooden screen in the quiet bedroom, Shun leans intimately close with deeply flushed cheeks, parted lips, and melting eyes. Warm flickering candlelight softens the shadows across her face.",
+    "animaCaption": "She kneels beside a low wooden bed next to a folding screen, gazing downward while arranging a plum branch inside a jade vase. A brass candle stand, covered ceramic teacups, and incense dish occupy the dark lacquered table. A folded soft blanket, fallen pink petals, and wax drips near a brass snuffer add quiet authenticity. A painted folding screen stands on the left, while a lattice window admits cool moonlight on the right background. Amber candlelight plays against deep blue shadows as delicate incense wisps curl upward in an elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.15,
+      0.3,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved folding screen with painted silk panels on left",
+        "bbox": [
+          0.05,
+          0.01,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "lacquered side table with jade vase, candle stand, and teacups",
+        "bbox": [
+          0.54,
+          0.58,
+          0.92,
+          0.86
+        ]
+      },
+      {
+        "caption": "carved lattice window illuminated by cool moonlight",
+        "bbox": [
+          0.08,
+          0.72,
+          0.62,
+          0.99
+        ]
+      }
+    ]
   }
 }

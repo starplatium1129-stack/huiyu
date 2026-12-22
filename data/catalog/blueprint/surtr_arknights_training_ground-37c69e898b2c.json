@@ -1,42 +1,56 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_training_ground",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 520,
   "createdAt": null,
-  "updatedAt": "2026-11-22T02:12:34.754508900+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "单手斜持巨剑垂于焦痕地面，嘴角微扬自信而立",
-    "camera": "three quarter view, full body",
+    "action": "坐在低矮装备箱上单手扶住斜靠的巨剑，目光斜向演武场高处光束",
+    "camera": "偏低的四分之三角度广角构图，突出地下场地的开阔金属质感",
     "category": "泰拉日常",
     "characterId": "surtr_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "训练结束后的战术演武场内，地面留着几道炽热灼烧后的焦黑划痕，空气中弥漫着淡淡余烟。史尔特尔单手将莱瓦汀斜垂在身侧，嘴角泛起一抹自信的浅笑，清晨阳光穿透高处的气窗洒在战靴旁。",
+    "description": "清晨的地下战术演武场余烟未散，她坐在低矮的训练木箱上微微后仰，单手搭在身旁斜靠的巨剑柄端，偏头望向场地尽头的通风高窗。",
     "id": "surtr_arknights_training_ground",
-    "lighting": "高采光窗斜向冷白日光照亮灰地，巨剑尖留一点余红，焦痕边残烟贴地",
-    "location": "罗德岛地下战术演武场",
-    "mood": "自信傲然",
+    "lighting": "高窗斜落下的冷白晨光穿透薄烟，地面焦痕处微弱余温泛着橘光",
+    "location": "罗德岛地下战术演武场焦痕区",
+    "mood": "利落、炽热、战后片刻松弛",
     "negativeTokens": [],
     "outfitId": "prelude_to_transcendence",
-    "promptProse": "Surtr stands at the end of a black gouge across the concrete training floor, her greatsword angled down beside one boot and its red tip hanging just above the scorched groove. Her hand stays loose on the hilt and a slight smile softens her expression. High industrial windows cast slanting bars of cool morning light across the floor and along the gold embroidery on her velvet vest. The leather skirt and lace sleeves keep their separate textures in the same light. A dented practice target and dark wall panels recede behind her while the last smoke stays low over the groove.",
+    "promptProse": "She sits resting on a scarred metal equipment crate with one hand resting lightly on the hilt of a dark greatsword propped beside her, looking away toward the high vents. Charred scorch marks fan across concrete tiles near a coiled training cable and an unlatched canteen. Loose ceramic shrapnel, faint chalk boundary lines, and a bent practice marker litter the floor perimeter. Reinforced steel pillars and weapon racks anchor the left wall while shadowed blast doors and dusty sunbeams extend across the right side. Cool morning shafts slice through drifting ash haze against faint orange embers in a low-angle three-quarter candid wide shot with crisp depth of field.",
     "promptTokens": [
-      "standing",
-      "holding sword",
-      "greatsword",
-      "smirk",
-      "training",
-      "floor",
-      "window light",
-      "sunbeam",
-      "morning",
-      "smoke",
-      "embers",
-      "three quarter view",
-      "full body"
+      "1girl",
+      "sitting on crate",
+      "looking away",
+      "dark greatsword",
+      "propped weapon",
+      "training ground",
+      "scorch marks",
+      "concrete floor",
+      "metal crate",
+      "coiled cable",
+      "metal canteen",
+      "ceramic shrapnel",
+      "chalk lines",
+      "steel pillars",
+      "weapon rack",
+      "blast door",
+      "ash haze",
+      "faint embers",
+      "morning sunbeams",
+      "cool white light",
+      "industrial interior",
+      "dust motes",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "sci-fi facility"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "training",
       "greatsword",
@@ -48,6 +62,41 @@
     ],
     "timeOfDay": "清晨",
     "title": "史尔特尔 · 演武场焦痕处的歇息",
-    "animaCaption": "She stands at the end of a long black slash across the floor, holding her greatsword down beside her with its tip just off the concrete. Thin smoke along the mark catches the light from the high windows."
+    "animaCaption": "She sits on a metal crate with one hand on a propped dark greatsword, looking away toward high vents. Scorch marks cross concrete tiles beside a coiled cable and an open canteen. Ceramic chips, chalk lines, and a bent marker scatter nearby. Steel pillars and racks line the left wall, while blast doors and sunbeams fill the right. Cool morning rays pierce drifting ash haze over faint warm embers in a low-angle three-quarter candid wide shot with soft depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a massive dark greatsword leaning diagonally beside a metal crate",
+        "bbox": [
+          0.22,
+          0.58,
+          0.86,
+          0.78
+        ]
+      },
+      {
+        "caption": "reinforced steel pillars and weapon racks along the left concrete wall",
+        "bbox": [
+          0.1,
+          0.02,
+          0.82,
+          0.26
+        ]
+      },
+      {
+        "caption": "an unlatched metal canteen and coiled cable on scorched tiles",
+        "bbox": [
+          0.74,
+          0.62,
+          0.94,
+          0.88
+        ]
+      }
+    ]
   }
 }

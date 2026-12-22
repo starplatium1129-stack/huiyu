@@ -1,47 +1,60 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_r18_pinafore_evening",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 971,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "丝绒更衣帘前侧身回眸整理挂脖礼服优雅微笑",
+    "action": "坐在试衣室软垫长凳上微微侧身，一手轻扶垂落的丝绒更衣帘，偏头安静望向墙角暖灯",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "cowboy shot, rear three-quarter view",
+    "camera": "略微侧向的广角抓拍构图，突出典雅室内陈设与温柔光影层次",
     "category": "成人",
     "characterId": "kurokawa_akane",
     "coverageTags": [
       "intimate"
     ],
-    "description": "精品店私密试衣间内柔和环光下，黑川茜身着挂脖露背晚礼服站在垂落的丝绒更衣帘旁，侧身回眸带着甜美自信的微笑与星眸，展露出优美的背部曲线、纤细腰肢与高挑身姿，单人私享纯净无镜面干扰。",
+    "description": "灯光柔和的精品店试衣更衣室优雅静谧，她坐在圆润的软垫长凳边缘，一手轻扶深色丝绒帘幕，偏头温柔望向一侧柔和壁灯。",
     "id": "kurokawa_akane_r18_pinafore_evening",
     "kreaStyleHint": "",
-    "lighting": "试衣间柔和环形灯光与温暖漫射光",
-    "location": "精品店试衣更衣室",
-    "mood": "私密挑逗",
+    "lighting": "两侧暖金壁灯与柔和顶灯交织，丝绒帘褶呈现细腻哑光质感与深邃柔和暗影",
+    "location": "暖灯柔照的精品店试衣更衣室",
+    "mood": "优雅恬静、柔和精致、私密舒缓",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "halter_evening_gown",
-    "promptProse": "Adult Akane stands beside the velvet fitting-room curtain in her halter evening gown, lightly adjusting the fabric at her waist as she looks back with a confident smile. Soft ring lighting outlines the open back, and warm diffuse fill keeps the shaded side readable.",
+    "promptProse": "She sits poised along the corner of a tufted velvet bench inside a quiet boutique fitting alcove, looking sideways toward a glowing brass sconce while lightly touching a heavy velvet curtain. Foreground props include polished dark oak flooring, a gilded vanity tray holding pearl pins, and a folded linen cloth resting neatly on the cushion. Subtle room clutter remains tasteful with glossy shopping bags tucked beside the bench, a discarded paper tag, and a slender brass shoehorn near her feet. Deep emerald velvet curtains frame the left doorway while tall beveled mirrors reflect warm amber hallway light across the right background. Soft diffused tungsten illumination highlights lush curtain folds as shadows settle gently across corners, captured in a candid three-quarter wide shot.",
     "promptTokens": [
-      "halter dress",
-      "1girl",
-      "solo",
-      "adult",
-      "backless dress",
-      "standing",
-      "looking back",
+      "sitting on bench",
+      "looking sideways",
+      "boutique alcove",
       "velvet curtain",
-      "fitting room",
-      "confident smile",
-      "soft lighting",
-      "cowboy shot",
-      "rear three-quarter view"
+      "tufted bench",
+      "brass sconce",
+      "gilded tray",
+      "pearl pins",
+      "folded linen cloth",
+      "shopping bags",
+      "paper tag",
+      "brass shoehorn",
+      "beveled mirror",
+      "oak flooring",
+      "warm amber glow",
+      "soft tungsten light",
+      "deep shadows",
+      "elegant calm",
+      "refined interior",
+      "rich drapery",
+      "candid wide shot",
+      "three-quarter view",
+      "depth of field",
+      "natural grain",
+      "warm muted tones",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "fitting_room",
@@ -54,7 +67,42 @@
       "bright_room"
     ],
     "timeOfDay": "室内",
-    "title": "黑川茜 · 优雅试衣间挂脖露背",
-    "animaCaption": "She adjusts the gown at her waist beside the velvet fitting-room curtain."
+    "title": "黑川茜 · 精品店丝绒帘前的安静一瞥",
+    "animaCaption": "She sits on a tufted velvet bench inside a boutique fitting alcove, looking sideways at a brass sconce while touching a heavy curtain. A gilded tray of pearl pins and folded linen cloth occupy the foreground. Shopping bags, a paper tag, and a brass shoehorn sit near the bench. Emerald velvet curtains anchor the left while beveled mirrors reflect warm light on the right. Soft tungsten light sculpts lush folds, framed in a candid three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy emerald velvet curtain folds",
+        "bbox": [
+          0.1,
+          0.02,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "gilded tray with pearl pins on bench",
+        "bbox": [
+          0.66,
+          0.64,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "beveled glass mirror reflecting hallway light",
+        "bbox": [
+          0.12,
+          0.7,
+          0.62,
+          0.96
+        ]
+      }
+    ]
   }
 }

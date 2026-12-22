@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3411,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:44:26.342520+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "aozaki_aoko_lingerie_whisper",
     "characterId": "aozaki_aoko",
-    "title": "苍崎青子 · 洋馆阁楼地板上的伸懒腰",
+    "title": "苍崎青子 · 洋馆阁楼地板的清晨伸展",
     "category": "私密内衣",
-    "action": "盘腿坐在洋馆旧木地板上，双臂高高举过头顶用力伸了个懒腰，短背心下摆微微上提露出结实紧致的马甲线，爽朗利落的眼眸带着笑意看过来",
-    "location": "久远寺邸阁楼青子的简朴房间",
+    "action": "盘腿坐在温暖木地板上高举双臂舒展腰背，侧头望向斜顶矮窗透进的明媚日光",
+    "location": "洋馆阁楼旧木地板简朴房间",
     "timeOfDay": "清晨",
-    "lighting": "晨初清冽的朝霞斜穿过百叶窗，在地板上切出一道道金橙色的条纹光斑",
-    "camera": "low angle, medium shot",
-    "mood": "爽朗果决、英气勃发与充满活力的夏晨",
+    "lighting": "清亮斜射的清晨天窗日光洒在旧木地板纹理上，角落保留温和暗部",
+    "camera": "略低机位斜侧广角构图，带出阁楼斜顶结构与温暖生活气息",
+    "mood": "爽朗、自在、充满朝气的清晨松弛感",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "久远寺洋馆迎来第一缕朝阳。第五魔法使苍崎青子没有名门魔术师的繁文缛节，只穿着一件深蓝纯棉工字背心和松垮的平角运动短裤。她盘腿坐在擦得发亮的木地板上，双手十指交叉翻掌向上，舒展着紧致健美的身体，修长的马甲线在晨曦中展露无遗。她侧头迎上你的视线，挑了挑眉爽快一笑——「哈啊——睡得真饱！喂，草十郎……或者不管是哪位，既然醒了就别赖床，今天洋馆的庭院除草可是轮到你了！」",
+    "description": "简洁明净的阁楼木地板上阳光温暖，她盘腿坐着高举双臂用力伸了个懒腰，目光爽朗地斜望向矮窗外明澈的晨空。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,24 +40,36 @@
       "low_angle"
     ],
     "promptTokens": [
-      "sitting",
-      "on bed",
-      "leaning back",
-      "arms behind back",
-      "smirk",
-      "confident",
-      "looking at viewer",
-      "bedroom",
-      "wide window",
-      "city lights",
-      "warm lamp",
-      "night",
-      "low angle",
-      "medium shot"
+      "sitting cross-legged",
+      "stretching overhead",
+      "looking to the side",
+      "off-camera gaze",
+      "weathered floorboards",
+      "attic room",
+      "low wooden table",
+      "folded cotton blanket",
+      "ceramic mug",
+      "rising steam",
+      "stacked magazines",
+      "wooden coaster",
+      "canvas bag",
+      "sloped ceilings",
+      "timber bookcase",
+      "dormer window",
+      "blue sky",
+      "rooftops",
+      "morning sunlight",
+      "attic shadows",
+      "lighting contrast",
+      "low-angle view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Perched on the edge of her bed inside a spacious attic room at night, Aoko Aozaki leans back effortlessly on both palms in a deep navy ribbed cotton racerback crop tank and loose heather-grey sleep boxers. Showing her toned midriff and dashing smirk, she is framed against wide breezy windows and warm indoor lamplight.",
-    "animaCaption": "Sitting at the edge of her bed leaning back on both palms in a navy ribbed racerback crop tank and loose grey sleep boxers, she flashes a bold, carefree smirk toward the viewer. Warm room lamplight outlines her athletic figure beside the wide breezy night window.",
+    "promptProse": "She sits cross-legged on the warm weathered floorboards of the attic room, raising both arms overhead in a deep stretch while looking sideways toward the bright dormer window. A low square wooden table rests nearby beside a folded cotton blanket and a simple ceramic mug of steaming tea. A small stack of magazines, a misplaced wooden coaster, and a canvas tote bag lean casually against the wainscoting. On the left, sloped plaster ceilings meet a narrow timber bookcase, while on the right an open dormer window frames crisp blue sky and rooftops in the background. Bright morning sunlight strikes across deep attic shadows as subtle steam curls upward from the mug, photographed from a slightly low three-quarter wide view with depth of field.",
+    "animaCaption": "She sits cross-legged on weathered attic floorboards, stretching overhead while looking sideways at the bright dormer window. A low wooden table sits nearby beside a folded cotton blanket and a steaming ceramic mug. Stacked magazines, a wooden coaster, and a canvas bag lean casually against the wainscoting. Sloped ceilings meet a timber bookcase on the left, while the dormer window shows blue sky in the right background. Bright morning sunlight contrasts with attic shadows as tea steam rises in a slightly low three-quarter wide shot.",
     "nsfwTokens": [
       "navy tank top",
       "racerback crop top",
@@ -68,6 +80,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a deep navy ribbed cotton racerback crop tank revealing her toned midriff paired with loose heather-grey jersey sleep boxers.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming ceramic mug on low wooden table",
+        "bbox": [
+          0.56,
+          0.68,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "narrow timber bookcase along left sloped wall",
+        "bbox": [
+          0.12,
+          0.02,
+          0.86,
+          0.24
+        ]
+      },
+      {
+        "caption": "open dormer window framing bright sky",
+        "bbox": [
+          0.06,
+          0.68,
+          0.42,
+          0.96
+        ]
+      }
+    ]
   }
 }

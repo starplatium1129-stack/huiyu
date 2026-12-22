@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_r18_b9_03",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1697,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_r18_b9_03",
-    "title": "艾尔菲利亚 · 礼装被冰晶冻住拉链的更衣事故",
+    "title": "艾尔菲利亚 · 冰晶梳妆台的清晨",
     "category": "更衣事故",
     "characterId": "elfaria_alvis_serfort",
-    "description": "冰之精灵不小心将法袍后背的金属拉链冻成坚冰。艾尔菲利亚一手撑在冰雕梳妆台上，另一手伸向背后冻结的拉链，身体前倾塌腰，过紧的礼袍被冻结绷紧，饱满的胸脯从领口深陷溢出，下身白丝袜被冰霜划出破口。她咬着下唇回头求助——「威尔……用你的双手把它融化掉好不好？好冷……但是后背又好烫……」",
-    "location": "至高塔卧房更衣室·清晨",
-    "action": "一手撑冰雕梳妆台前倾，另一手伸向背后冻结的拉链，回眸咬唇求助",
+    "description": "清晨的至高塔室内凝结着剔透冰晶，她轻倚在冰雕梳妆台旁指尖触碰凝霜的镜面，目光侧向窗外纷飞的细腻雪光。",
+    "location": "冰晶萦绕的至高塔室内梳妆台前·清晨",
+    "action": "单手轻撑冰雕梳妆台边缘微微前倾，指尖轻触霜花镜面，侧脸望向窗外晨雪",
     "timeOfDay": "dawn",
-    "lighting": "morning window light refracted through the crystal vanity and frost",
-    "camera": "three-quarter rear view, cowboy shot",
-    "mood": "意外失控与羞赧",
+    "lighting": "清冷天蓝与珍珠白晨光穿透冰花窗棂，在镜面与水晶瓶上折射出晶莹虹彩",
+    "camera": "略高的侧面四分之三广角构图，突出冰晶折射与精致室内层次",
+    "mood": "清冷、静谧、微含柔意",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -30,25 +30,35 @@
       "stuck_zipper",
       "frozen"
     ],
-    "promptProse": "Seen from a three-quarter rear angle, Elfaria stands before the ice-carved vanity with both hands braced neatly on its edge, glancing back over her shoulder in embarrassment as the rear seam of her frosted blue gown stays half open in morning window light.",
+    "promptProse": "She leans softly with one palm resting against the edge of an intricately sculpted crystal vanity table, lightly brushing a frosted mirror frame while looking away toward drifting snowflakes beyond a tall arched window. Faceted glass perfume bottles, a silver hairbrush, and sparkling ice blossoms occupy the foreground and midground. Delicate morning details include a folded white linen cloth, tiny fallen frost shards, and warm pale-gold light pooling across marble tiles. Pale icy drapes frame the left window opening, crystalline wall sconces shimmer on the right, and sunlit snow-covered spires rise quietly in the misty background. Cool azure dawn highlights mingle with delicate prism glints as tiny frost crystals float slowly indoors, shot as a slightly elevated three-quarter candid wide view.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "light blue robe",
-      "white embroidered panels",
-      "long sleeves",
-      "white stockings",
-      "open back",
-      "bare back",
-      "standing",
-      "vanity",
-      "looking back",
-      "blush",
-      "frost",
-      "hands on vanity",
-      "window light",
-      "three-quarter rear view",
-      "cowboy shot"
+      "leaning on table",
+      "looking away",
+      "crystal vanity",
+      "frosted mirror",
+      "ice blossoms",
+      "perfume bottles",
+      "silver hairbrush",
+      "folded linen cloth",
+      "frost shards",
+      "marble floor",
+      "arched window",
+      "falling snow",
+      "pale drapes",
+      "crystal sconce",
+      "snowy spires",
+      "azure dawn light",
+      "prismatic glints",
+      "cool palette",
+      "delicate frost",
+      "floating ice dust",
+      "fantasy palace",
+      "serene winter",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "architectural backdrop"
     ],
     "negativeTokens": [
       "extra hands",
@@ -56,7 +66,7 @@
       "floating hand",
       "disconnected hand"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -69,7 +79,42 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Both hands rest clearly on the frost-rimmed crystal vanity as Elfaria glances back over her shoulder with flushed cheeks, the back lacing of her light blue robe loosely parted.",
-    "compositionIntent": "single"
+    "animaCaption": "She leans softly with one palm resting against a sculpted crystal vanity table, looking away toward drifting morning snowflakes beyond an arched window. Faceted glass perfume bottles, a polished silver hairbrush, and sparkling ice blossoms sit ahead. Small morning details include a folded white linen cloth, tiny frost shards, and sunlit marble tiles. Pale icy drapes frame the left window, crystalline sconces shimmer right, and sunlit snowy spires rise quietly behind. Cool azure daylight sparks delicate prismatic glints across drifting indoor frost, in a slightly elevated candid wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "ornate frosted mirror framed by sparkling translucent ice blossoms",
+        "bbox": [
+          0.1,
+          0.64,
+          0.6,
+          0.92
+        ]
+      },
+      {
+        "caption": "faceted glass perfume bottles resting on carved crystal vanity ledge",
+        "bbox": [
+          0.58,
+          0.6,
+          0.86,
+          0.88
+        ]
+      },
+      {
+        "caption": "tall arched frosty window framing drifting snow and distant spires",
+        "bbox": [
+          0.06,
+          0.04,
+          0.56,
+          0.26
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "albedo_throne_room_hermes_armor_strike",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1296,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:55:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "albedo_throne_room_hermes_armor_strike",
-    "title": "雅儿贝德 · 赫尔墨斯三层黑铠之威",
+    "title": "雅儿贝德 · 王座阶前的沉斧守望",
     "category": "身份高光",
     "characterId": "albedo_overlord",
-    "description": "纳萨力克大坟墓王座之厅巍峨的台阶前，雅儿贝德身披全覆式纯黑重铠赫尔墨斯·特里斯墨吉斯特斯。漆黑战甲缝隙中流淌着幽紫魔力光纹，手中双手巨斧狠狠顿在地面上震碎白玉石板，头顶双角威严耸立，金色竖瞳中闪烁着斩杀一切入侵者的绝顶霸气——「竟敢以肮脏的脚踏入安兹大人的圣域，在此受碎骨之刑吧！」",
-    "location": "纳萨力克大坟墓王座之厅宏伟阶梯前",
-    "action": "身着黑色全身重铠双手持战斧顿地，漆黑羽翼展开，金色竖瞳冰冷俯瞰前方",
+    "description": "纳萨力克王座之厅幽光弥漫，雅儿贝德半跪在黑曜石巨阶上，双手扶住重型战斧长柄，冷眼望向殿侧燃起的幽蓝火盆。",
+    "location": "纳萨力克大坟墓王座之厅大理石与黑曜石巨阶前",
+    "action": "单膝跪坐于宏伟阶梯转台，漆黑羽翼半收，双手扶住战斧斧柄侧目俯瞰殿侧火光",
     "timeOfDay": "王座幽光",
-    "lighting": "宏伟水晶吊灯幽绿光辉与战甲紫色魔力流光",
-    "camera": "full body, from below",
-    "mood": "绝对威严",
+    "lighting": "幽蓝烛火与暗金穹顶冷光交错，强明暗对比映亮金属与羽毛质感",
+    "camera": "低角度三四分广角构图，仰视宏大柱廊与阶梯纵深，横图构图",
+    "mood": "威严、肃杀、压迫",
     "sceneTags": [
       "throne_room",
       "marble_floor",
@@ -28,33 +28,81 @@
       "curved_horns",
       "intense_gaze"
     ],
-    "promptProse": "Captured from a dramatic low full-body angle before the towering marble steps of the Nazarick throne room, Albedo stands in imposing full black armor with her dark wings flared wide, gripping her massive battle axe with both hands as its blade shatters the marble floor beneath her. Eerie green chandelier light and glowing purple armor seams frame her fierce downward gaze.",
+    "promptProse": "Albedo kneels on one knee atop the sweeping obsidian steps of the grand throne hall, resting both hands atop her heavy battle axe shaft while looking sideways toward the flickering brazier gallery. Her massive dark wings curve tightly behind the stone riser, flanking carved floor reliefs and the axe blade planted cleanly near her feet. Fine stone grit gathers along the stair molding, dripping wax coats the tall iron candelabra bases, and faint scorch marks darken the brazier rims. Colossal fluted marble columns march beside crimson banners to the left, while the stepped dais climbs toward the shadowed throne canopy on the right. Cold blue brazier glow collides with muted amber ceiling beams as embers curl upward in a dramatic low-angle three-quarter wide shot.",
     "promptTokens": [
+      "1girl",
+      "solo",
+      "curved horns",
+      "white horns",
+      "dark wings",
+      "kneeling",
+      "one knee down",
+      "looking to the side",
+      "battle axe",
+      "weapon planted",
       "throne room",
-      "marble steps",
-      "standing",
-      "holding battle axe",
-      "both hands",
-      "weapon planted in floor",
-      "cracked marble",
-      "spread black wings",
-      "looking down",
-      "looking at viewer",
-      "fierce commanding gaze",
-      "crystal chandelier",
-      "eerie green lighting",
-      "purple energy glow",
-      "from below",
-      "full body",
+      "obsidian steps",
+      "grand staircase",
+      "marble columns",
+      "carved floor relief",
+      "iron candelabra",
+      "melted wax",
+      "glowing brazier",
+      "blue firelight",
+      "banners",
+      "stone grit",
+      "soot marks",
+      "rising embers",
+      "gothic architecture",
+      "dim amber light",
+      "high contrast",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
       "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "hermes_black_armor",
     "coverageTags": [
       "iconic",
       "combat"
     ],
-    "animaCaption": "From a dramatic low full-body angle in the throne room, she stands with flared black wings planting her battle axe into cracked marble with a fierce gaze under eerie green chandelier light and purple armor glow."
+    "animaCaption": "Albedo kneels on one knee on the obsidian throne room steps, resting both hands on her massive battle axe while looking sideways toward the braziers. Her dark wings curve behind the stone riser beside carved floor reliefs near her feet. Fine grit fills stair seams, melted wax coats iron candelabra bases, and soot darkens each brazier rim. Fluted marble columns line the gallery to the left, while the grand dais climbs toward the throne canopy on the right. Cool blue firelight meets dim amber glow as embers rise in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.12,
+      0.3,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy battle axe planted vertically against stone steps",
+        "bbox": [
+          0.22,
+          0.14,
+          0.9,
+          0.32
+        ]
+      },
+      {
+        "caption": "tall iron brazier flickering with blue firelight",
+        "bbox": [
+          0.2,
+          0.76,
+          0.82,
+          0.94
+        ]
+      },
+      {
+        "caption": "melted wax buildup around candelabra base",
+        "bbox": [
+          0.72,
+          0.04,
+          0.95,
+          0.18
+        ]
+      }
+    ]
   }
 }

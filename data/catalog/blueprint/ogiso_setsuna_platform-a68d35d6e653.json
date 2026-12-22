@@ -1,60 +1,95 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_platform",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2375,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-12-08T11:48:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "ogiso_setsuna_platform",
     "characterId": "ogiso_setsuna",
     "outfitId": "winter_coat",
     "title": "小木曾雪菜 · 站台上的消息",
     "category": "城市日常",
-    "description": "列车还没到站，雪菜看了一眼手机里的消息，抬头望向轨道另一端。",
-    "location": "train platform",
-    "action": "列车还没到站，雪菜看了一眼手机里的消息，抬头望向轨道另一端",
+    "description": "傍晚晚霞染紫了空旷的电车站台，她安静坐在候车长椅上低头看了一眼手机里的消息，随后望向远处渐暗的铁轨另一端。",
+    "location": "傍晚霞光下的电车站台",
+    "action": "安静坐在站台长椅上，手里轻握亮着微光的手机，抬头望向轨道尽头的暮色信号灯",
     "timeOfDay": "evening",
-    "lighting": "platform lights",
-    "camera": "melancholic three-quarter medium shot along twilight train platform with glowing station lamps",
-    "mood": "等待",
-    "promptProse": "Framed in a quiet three-quarter medium shot near the safety line of a chilly train platform at winter dusk, Setsuna stands pressing her phone against her chest and gazing wistfully down the misty empty tracks as the evening breeze lifts her scarf. Cold overhead halogen platform lamps illuminate faint white vapor from her breath against deep blue twilight.",
+    "lighting": "天际紫橘晚霞与站台顶部冷白灯管交错，金属轨道泛出细长反光",
+    "camera": "沿站台纵深斜侧广角拍摄，引导视线投向远方轨道弯道，宽画幅",
+    "mood": "微凉期待、城市孤寂、暮色温柔",
+    "promptProse": "She sits quietly near the edge of a brushed-metal station bench, turning her gaze sideways away from the viewer down the empty tracks while resting a glowing smartphone lightly in her hands. A structured dark tote bag, a paper transit card holder, and a warm canned coffee sit neatly beside her on the slatted seat. Faint scuff marks, a dropped ticket stub, and drifting dry leaves rest near the yellow tactile paving strip. Tall concrete platform pillars march away along the left side, steel rails curve off into dusk on the right, and distant illuminated city towers glow against the violet background sky. Cool overhead fluorescent light meets warm sunset horizons as evening wind stirs loose leaves along the tracks, captured in a low-angle three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
+      "sitting on bench",
+      "looking to the side",
+      "looking away",
+      "smartphone glow",
       "train platform",
-      "railway tracks",
-      "standing",
-      "holding phone to chest",
-      "looking down tracks",
-      "wistful expression",
-      "visible breath",
-      "fluttering scarf",
-      "station clock",
-      "dusk",
-      "winter evening",
-      "cold halogen lamps",
-      "blue twilight",
-      "medium shot",
+      "metal bench",
+      "dark tote bag",
+      "transit card holder",
+      "canned coffee",
+      "yellow tactile paving",
+      "paper ticket stub",
+      "dry leaves",
+      "concrete pillars",
+      "steel train rails",
+      "distant city skyline",
+      "violet dusk sky",
+      "overhead fluorescent light",
+      "amber horizon",
+      "warm and cool contrast",
+      "evening breeze",
+      "reflective rails",
+      "low-angle wide shot",
       "three-quarter view",
-      "depth of field"
+      "depth of field",
+      "candid framing",
+      "photo background",
+      "urban twilight",
+      "quiet anticipation"
     ],
-    "animaCaption": "In a three-quarter medium shot on a chilly train platform at dusk, she stands pressing her phone to her chest and gazing down the misty tracks as cold halogen lamps catch her visible breath.",
+    "animaCaption": "She sits calmly on a metal train platform bench, glancing away down the empty tracks while holding a softly lit smartphone. A dark tote bag, a transit pass holder, and a warm canned coffee rest neatly beside her. Scuff marks, a stray paper stub, and dry leaves dot the edge near the yellow platform strip. Concrete pillars line the left edge, steel rails stretch right, and glowing city towers silhouette against twilight violet. Cool overhead lights contrast with amber sunset skies as breeze rolls along the platform, framed in a low-angle wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "sceneTags": [
-      "train_platform",
-      "dusk",
-      "winter",
-      "standing",
-      "holding_phone",
-      "looking_away",
-      "visible_breath",
-      "station_clock",
-      "halogen_lamps",
-      "medium_shot"
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing smartphone held gently between her hands",
+        "bbox": [
+          0.46,
+          0.42,
+          0.56,
+          0.52
+        ]
+      },
+      {
+        "caption": "dark structured tote bag resting on the bench",
+        "bbox": [
+          0.62,
+          0.64,
+          0.84,
+          0.82
+        ]
+      },
+      {
+        "caption": "tall concrete pillar along the empty platform",
+        "bbox": [
+          0.06,
+          0.08,
+          0.84,
+          0.24
+        ]
+      }
     ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ines_arknights_dressing_room",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2873,
   "createdAt": "2026-11-04T04:12:12.440020100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "ines_arknights_dressing_room",
     "characterId": "ines_arknights",
     "outfitId": "melodic_flutter",
-    "title": "伊内丝 · 演出前的停顿",
+    "title": "伊内丝 · 演出前的化妆镜停顿",
     "category": "亲密时刻",
-    "description": "她在镜前整理领口，透过镜面看向你。听完你的评价，伊内丝稍稍偏过头，嘴角终于有了一点笑意。",
+    "description": "开场前安静的剧院化妆间里，她坐在环绕暖灯球的化妆台前，指尖轻拂发梢，垂眸专注端详镜中倒影。",
     "location": "剧院化妆间",
-    "action": "扶镜回眸，指尖整理领口",
+    "action": "坐在灯球环绕的化妆台前，指尖轻拂发梢并专注端详镜中倒影",
     "timeOfDay": "夜晚",
-    "lighting": "化妆镜的柔和灯光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "一排圆润暖黄化妆镜灯球柔和照亮面容与桌面物件，背后房间沉入幽暗紫灰阴影",
+    "camera": "angled over-shoulder three-quarter view, candid wide shot, shallow depth of field",
+    "mood": "沉静、克制、登台前独处的微妙张力",
     "sceneTags": [
       "adjusting collar",
       "looking at viewer through mirror",
@@ -26,32 +26,79 @@
       "vanity lights",
       "medium close-up"
     ],
-    "promptProse": "Inside a backstage dressing room with glowing marquee bulbs, Ines sits at a vanity table, adjusting her collar while glancing back at the viewer through the mirror with a slight, subtle smile. Makeup palettes, brushes, and performance garments on the dressing table are reflected in the large vanity mirror.",
-    "animaCaption": "Seated before the backstage vanity framed by warm marquee bulbs, she adjusts her collar with one hand and catches the viewer's eye in the mirror with a faint smile. Makeup palettes and brushes line the lit counter.",
+    "promptProse": "She sits composed on a cushioned swivel stool before an illuminated vanity mirror in a quiet theater dressing room, lifting her fingertips near her cheek while gazing sideways at her reflection. A row of warm vanity bulbs frames an open cosmetics box, glass perfume bottles, and a velvet tray of hairpins. A slim makeup brush, a folded linen tissue, and a taped cue sheet sit casually along the countertop. On the left, a tall brass floor lamp glows beside vintage framed playbills; on the right, pale roses rest in a glass pitcher near the shadowed doorway; in the background, heavy dark curtains conceal the dim backstage corridor. Warm golden bulb light carves crisp highlights across glass against cool charcoal shadows as faint powder motes linger, framed from an angled over-shoulder three-quarter wide shot.",
+    "animaCaption": "She sits on a cushioned stool in front of a bright theater vanity mirror, touching her fingertips near her temple while looking intently at her mirror reflection. Warm round bulbs frame glass perfume bottles, a dark cosmetics case, and a velvet tray holding silver hairpins. A slim brush, folded linen tissue, and a taped cue sheet lie across the cluttered table edge. Framed vintage playbills hang along the left wall, pale roses sit in a glass pitcher on the right, and velvet curtains shadow the back door. Warm mirror light contrasts cool backstage shadows in an angled three-quarter wide shot.",
     "promptTokens": [
-      "upper body",
-      "over-the-shoulder",
+      "sitting at vanity mirror",
+      "looking at mirror reflection",
+      "fingertips near temple",
+      "theater dressing room",
+      "round vanity light bulbs",
+      "illuminated mirror frame",
+      "glass perfume bottles",
+      "wooden cosmetics case",
+      "velvet hairpin tray",
+      "makeup brush",
+      "folded linen tissue",
+      "taped cue sheet",
+      "cushioned swivel stool",
+      "framed vintage playbills",
+      "glass pitcher of roses",
+      "dark velvet curtains",
+      "backstage doorway",
+      "warm golden bulb light",
+      "cool charcoal shadows",
+      "glossy mirror reflection",
+      "subtle powder motes",
+      "angled over-shoulder view",
       "three-quarter view",
-      "sitting",
-      "adjusting collar",
-      "looking at viewer",
-      "mirror reflection",
-      "slight smile",
-      "dressing room",
-      "vanity mirror",
-      "vanity lights",
-      "makeup brushes",
-      "warm lighting",
-      "soft lighting",
-      "night"
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "quiet pre-show poise"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.3,
+      0.88,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "a wide vanity mirror lined with round warm light bulbs",
+        "bbox": [
+          0.09,
+          0.14,
+          0.66,
+          0.56
+        ]
+      },
+      {
+        "caption": "glass perfume bottles and a velvet tray on the counter",
+        "bbox": [
+          0.64,
+          0.62,
+          0.86,
+          0.86
+        ]
+      },
+      {
+        "caption": "a glass pitcher holding pale roses near the doorway",
+        "bbox": [
+          0.44,
+          0.78,
+          0.78,
+          0.94
+        ]
+      }
+    ]
   }
 }

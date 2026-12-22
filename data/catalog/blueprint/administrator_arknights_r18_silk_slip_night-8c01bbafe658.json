@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_r18_silk_slip_night",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 769,
   "createdAt": null,
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "administrator_arknights_r18_silk_slip_night",
     "characterId": "administrator_arknights",
-    "title": "管理员 · 私人寝舱夜半春光",
-    "description": "私人寝舱床沿，黑银丝绸细吊带从香肩滑脱，傲人饱满的丰盈胸脯与挺拔粉晕在柔光下彻底暴露，眸光闪烁着帝王般的高贵与动情。",
+    "title": "管理员 · 私人寝舱夜半静谧",
+    "description": "深夜的私人卧舱内灯光低沉，她斜倚在柔软的床褥边缘，目光低垂落在床头温热的茶杯上，四周弥漫着安静而克制的松弛氛围。",
     "category": "成人",
-    "location": "最高管理员奢华卧舱",
-    "action": "黑银丝绸细吊带从香肩滑脱，傲人饱满的丰盈胸脯与挺拔粉晕在柔光下彻底暴露",
-    "mood": "高傲诱惑",
-    "lighting": "床头暖调嵌灯与月色交织",
+    "location": "高层私人卧舱，落地舷窗与弧形木质墙面",
+    "action": "斜倚在床铺边缘，指尖轻抵床单褶皱，视线安静地落在窗外微光与桌面器皿上",
+    "mood": "私密、沉静、微醺般的深夜松弛感",
+    "lighting": "暖色床头壁灯与舷窗外冷青色星港微光交织，形成柔和明暗过渡",
     "timeOfDay": "夜晚",
-    "camera": "intimate high-angle three-quarter bedside view, looking up, cowboy shot",
+    "camera": "微俯角四分之三侧景广角构图，浅景深自然虚化前景金属边框",
     "outfitId": "silk_nightgown",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -33,25 +33,35 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "bedroom",
-      "bed",
-      "sitting",
-      "black silk nightgown",
-      "silver trim",
-      "strap slip",
-      "topless",
-      "looking at viewer",
-      "cowboy shot",
-      "bedside lamp",
-      "moonlight",
-      "night",
-      "from above",
-      "high angle",
-      "looking up",
+      "reclining on bed",
+      "looking down",
+      "off-camera gaze",
+      "platform bed",
+      "stacked pillows",
+      "folded linen blanket",
+      "ceramic mug",
+      "brushed-brass lamp",
+      "recessed control panel",
+      "glass carafe",
+      "crumpled napkin",
+      "timepiece tray",
+      "wood-paneled wall",
+      "panoramic viewport",
+      "orbital lights",
+      "darkened corridor",
+      "amber lamplight",
+      "cool blue window light",
+      "lighting contrast",
+      "floating dust motes",
+      "depth of field",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "wide shot",
+      "candid framing",
+      "night cabin interior",
+      "quiet atmosphere"
     ],
-    "promptProse": "Captured from an intimate high-angle three-quarter view beside the cabin bed, she sits on the mattress edge looking up as the left strap of her silver-trimmed black silk nightgown falls off her shoulder between warm bedside lamplight and cool moonlight.",
+    "promptProse": "She reclines against stacked pillows along the edge of the wide platform bed, turning her gaze downward toward a warm ceramic mug resting near her hand. A recessed control panel glows softly beside a folded linen blanket and a brushed-brass reading lamp on the low bedside shelf. A half-open glass carafe, a crumpled paper napkin, and a small glass tray holding a timepiece add lived-in evening clutter. On the left, curved wood-paneled cabinetry leads toward a darkened corridor, while on the right a panoramic viewport overlooks distant orbital lights in the background. Amber bedside lamps clash gently with cool blue window light as faint dust drifts through the air, captured from a slightly elevated three-quarter wide-angle view.",
     "negativeTokens": [],
     "coverageTags": [
       "special_nsfw"
@@ -63,6 +73,41 @@
     "adultArtistHint": "@rella",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Captured from an intimate high-angle three-quarter bedside view, she glances up as her left silk nightgown strap slips off her shoulder at the bed edge."
+    "animaCaption": "She reclines against pillows along the platform bed, looking down at a warm ceramic mug near her hand. A glowing recessed panel sits beside a folded linen blanket and a brushed-brass lamp on the bedside shelf. A glass carafe, a crumpled napkin, and a small timepiece tray scatter realistic clutter across the surface. Curved wood cabinetry occupies the left, while a panoramic viewport opens to distant orbital lights on the right background. Warm amber lamplight meets cool blue window glow with drifting dust motes in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic mug and brushed-brass lamp on bedside shelf",
+        "bbox": [
+          0.54,
+          0.68,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "curved wood-paneled cabinetry on the left wall",
+        "bbox": [
+          0.12,
+          0.02,
+          0.88,
+          0.22
+        ]
+      },
+      {
+        "caption": "panoramic viewport showing distant orbital lights",
+        "bbox": [
+          0.08,
+          0.66,
+          0.48,
+          0.98
+        ]
+      }
+    ]
   }
 }

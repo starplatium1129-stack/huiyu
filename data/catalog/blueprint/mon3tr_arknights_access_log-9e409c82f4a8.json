@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_access_log",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3066,
   "createdAt": "2026-11-04T04:46:53.580783100+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "mon3tr_arknights_access_log",
     "characterId": "mon3tr_arknights",
     "outfitId": "standard",
     "title": "Mon3tr · 权限记录",
     "category": "泰拉日常",
-    "description": "她对着屏幕核对记录表，发现日期填错一格，便请同事确认正确的修改步骤。",
-    "location": "办公室",
-    "action": "查看桌上的记录表",
+    "description": "上午的舰内办公室冷静高效，她端坐在工位桌前低头翻阅纸质权限记录表与终端屏幕，指尖轻点行间核对数据，神色专注。",
+    "location": "简洁规整的舰内办公室办公桌前",
+    "action": "端坐在人体工学椅上微向前倾，双手扶着展开的权限记录表细致核对，目光专注低垂落向表格条目",
     "timeOfDay": "上午",
-    "lighting": "明亮室内光",
-    "camera": "medium shot, 中景，记录表与终端同框",
-    "mood": "认真",
+    "lighting": "冷白均匀的室内条形顶灯与窗侧柔光交融，金属桌面泛出干净微光",
+    "camera": "略微俯拍的四分之三角度广角，前景文件夹与背景玻璃隔断纵深清晰",
+    "mood": "冷静、理智、有条不紊的日常工作氛围",
     "sceneTags": [
       "standing",
       "reading document",
@@ -26,27 +26,80 @@
       "bright light",
       "medium shot"
     ],
-    "promptProse": "Standing before a luminous holographic terminal in a Rhodes Island server room, Mon3tr tilts her head with a focused gaze as cascading green data logs illuminate her face and cat ears, one hand raised toward the floating interface beside sleek server racks and indicator lights.",
-    "animaCaption": "Standing before a luminous holographic terminal in a sleek server room, she tilts her head with a focused gaze and raises one hand toward cascading green data logs. Cool screen glow illuminates her face and server indicators.",
+    "promptProse": "She sits neatly at the brushed aluminum office desk, pressing one finger lightly against a printed access log sheet while looking down intently at the aligned data columns. Twin slim monitors glow softly beside a docked tablet, a black stylus, and a tidy steel pen holder. A half-filled thermal mug, sticky index tabs, and clipped reference folders clutter the clean desk corner. On the left, frosted glass office partitions separate the room from faint corridor shadows; on the right, modular storage cabinets support potted indoor ferns beneath glowing ventilation strips in the background. Crisp overhead LED light reflects evenly across smooth metallic surfaces as a single corner page bends softly in a slightly elevated three-quarter candid wide shot with sharp depth of field.",
+    "animaCaption": "She sits at the aluminum office desk, pointing along a printed access log while looking down at the columns. Twin slim monitors glow beside a docked tablet, stylus, and pen holder. A thermal mug, sticky tabs, and clipped folders sit neatly on the corner. Frosted glass partitions border the left, while modular cabinets and ferns line the right wall. Crisp overhead light gleams off clean metal in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "standing",
-      "holographic terminal",
-      "green data screen",
-      "server room",
-      "hand raised",
-      "cat ears",
-      "crystal tail",
-      "server racks",
-      "screen glow",
-      "medium shot"
+      "sitting at desk",
+      "reviewing access log",
+      "looking down",
+      "aluminum office desk",
+      "printed log sheet",
+      "twin slim monitors",
+      "docked tablet",
+      "black stylus",
+      "steel pen holder",
+      "thermal mug",
+      "sticky index tabs",
+      "clipped folders",
+      "frosted glass partition",
+      "storage cabinets",
+      "potted indoor fern",
+      "ventilation strips",
+      "ergonomic chair",
+      "crisp LED lighting",
+      "clean reflections",
+      "cool neutral palette",
+      "sci-fi office",
+      "organized clutter",
+      "calm focus",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "sharp depth of field",
+      "clean framing"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.35,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "twin glowing office monitors on brushed metal desk",
+        "bbox": [
+          0.34,
+          0.08,
+          0.68,
+          0.32
+        ]
+      },
+      {
+        "caption": "thermal mug and clipped folders near desk corner",
+        "bbox": [
+          0.64,
+          0.68,
+          0.86,
+          0.88
+        ]
+      },
+      {
+        "caption": "modular cabinets with potted indoor fern",
+        "bbox": [
+          0.18,
+          0.72,
+          0.68,
+          0.94
+        ]
+      }
+    ]
   }
 }

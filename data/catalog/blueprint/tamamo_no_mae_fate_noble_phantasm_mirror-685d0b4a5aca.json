@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_noble_phantasm_mirror",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19117,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-08T13:25:00.000Z",
+  "updatedAt": "2026-12-22T18:12:16.562366400+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_noble_phantasm_mirror",
     "characterId": "tamamo_no_mae_fate",
     "title": "玉藻前 · 水天日光天照八野镇石降临",
     "category": "剧情任务",
-    "action": "凌空轻舞于泛起金波的水面之上，催动身后旋转的古铜神镜绽放樱雨与日轮咒光",
-    "location": "暮色朱红鸟居环绕的古老神社镜池结界",
+    "action": "跪坐于泛起金波的神社镜池水台之上，催动身后旋转古铜神镜仰望樱雨",
+    "location": "ancient shrine mirror pond framed by vermilion torii gates at dusk",
     "timeOfDay": "黄昏",
-    "lighting": "背后旋转古铜神镜迸发炽热金白日光法阵，樱瓣与绯红鸟居边缘映满耀眼流光",
-    "camera": "dynamic low angle, wide shot, dramatic foreshortening, radial magical framing",
-    "mood": "华美庄严、兼具神性辉光与灵狐轻盈舞姿的宝具解放瞬间",
+    "lighting": "radiant amber twilight and golden water reflections contrasted with deep violet sky",
+    "camera": "dramatic low-angle wide shot across mirror water, cinematic depth of field，横图构图",
+    "mood": "sacred, grand, breathtaking",
     "adult": false,
     "sampleRating": "All",
     "kreaStyleHint": "anime_promo_art",
     "animaStyleHint": "anime_promo_art",
-    "description": "黄昏浸染的古神社镜池表面骤然荡开一圈圈金白涟漪，朱红鸟居在灵力之风中映出绚丽光晕。玉藻前轻盈凌空起舞，青蓝振袖与雪白宽袖翻飞如蝶，毛茸茸的樱粉大狐尾随魔力舒展。她身后巨大的古老铜镜缓缓旋转，迸发出万道璀璨日轮光纹与漫天飞舞的绯樱花瓣与符箓，笑意既狡黠甜美又透出天照分灵的绝世华彩。",
+    "description": "暮色浸染的古老神社镜池结界中，朱红鸟居环抱泛起金波的水面。她跪坐在悬浮镜池水台之上，催动身后旋转的古铜神镜，仰首望向漫天樱雨。",
     "outfitId": "standard",
-    "recommendedSize": "1344x768",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic",
       "story"
@@ -38,30 +38,75 @@
       "dynamic"
     ],
     "promptTokens": [
-      "shinto shrine pool",
-      "vermilion torii gates",
-      "twilight mist",
-      "floating in midair",
-      "dynamic dance pose",
-      "outstretched arms",
-      "giant bronze mirror",
-      "golden sun runes",
-      "swirling sakura petals",
-      "floating paper talismans",
+      "kneeling on stone platform",
+      "looking upward",
+      "off-camera gaze",
+      "sacred mirror pond",
+      "floating bronze mirror",
+      "solar engraved crests",
       "golden water ripples",
-      "windswept fox tail",
-      "confident enchanting smile",
-      "looking at viewer",
-      "radiant backlighting",
-      "low angle",
-      "wide shot",
-      "depth of field"
+      "paper talismans",
+      "mossy stone lanterns",
+      "vermilion torii gates",
+      "swirling sakura petals",
+      "ancient cedar trees",
+      "violet twilight sky",
+      "molten gold reflections",
+      "floating embers",
+      "wet stone seams",
+      "mythic shrine barrier",
+      "dramatic lighting",
+      "warm gold glow",
+      "deep indigo shadows",
+      "low-angle perspective",
+      "wide composition",
+      "cinematic depth of field",
+      "sacred atmosphere",
+      "radiant mist",
+      "symmetrical ripples",
+      "ornate bronze patina",
+      "magical ambience"
     ],
     "negativeTokens": [],
-    "promptProse": "Captured in a sweeping low-angle widescreen action shot above a glowing shrine mirror pool at twilight, Tamamo-no-Mae floats in a graceful dynamic dance with arms outstretched as a giant ornate bronze sacred mirror revolves behind her in a blaze of golden sun runes. Swirling cherry petals and glowing paper talismans spiral past vermilion torii gates in radiant backlighting.",
-    "animaCaption": "In a sweeping low-angle wide shot above golden shrine water ripples at twilight, she floats in a dynamic dance unleashing a giant rotating bronze sacred mirror behind her amid swirling sakura petals and glowing talismans.",
+    "promptProse": "She kneels serenely atop a circular carved stone platform resting over a sacred mirror pond, tilting her head upward to gaze at luminous cherry petals swirling through the twilight air. A monumental floating ancient bronze mirror etched with geometric solar crests spins gently behind her shoulders while golden energy ripples radiate outward across the shallow pool. Sacred shrine details include mossy lantern pedestals emerging from the water, drifted wet petals clinging to damp stone seams, and floating paper talismans gently circling the platform edge. Tall vermilion torii gates stand in rhythmic succession along the left water horizon, while gnarled sacred cedars and drifting twilight clouds fill the right distance. Warm molten gold reflections clash dramatically with deep indigo dusk as luminous embers drift upward in a dramatic low-angle wide shot.",
+    "animaCaption": "She kneels serenely on a stone platform above a glowing mirror pond, looking upward toward swirling cherry petals falling through dusk. A massive rotating bronze mirror engraved with solar motifs floats behind her as golden ripples expand across the pool. Mossy stone lanterns, damp fallen petals, and circling paper talismans detail the sacred water edge. Rows of vermilion torii gates line the left horizon, while ancient cedar trees and violet twilight clouds anchor the right. Radiant amber reflections meet deep indigo shadows in a dramatic low-angle wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing bronze mirror arc rising above left horizon",
+        "bbox": [
+          0.04,
+          0.14,
+          0.36,
+          0.4
+        ]
+      },
+      {
+        "caption": "successive vermilion torii gates set in mirror pond",
+        "bbox": [
+          0.14,
+          0.01,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "mossy stone lantern rising beside glowing pond ripples",
+        "bbox": [
+          0.36,
+          0.72,
+          0.88,
+          0.96
+        ]
+      }
+    ]
   }
 }

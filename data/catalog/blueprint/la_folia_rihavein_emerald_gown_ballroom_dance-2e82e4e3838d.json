@@ -1,51 +1,96 @@
 {
   "kind": "blueprint",
   "id": "la_folia_rihavein_emerald_gown_ballroom_dance",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2745,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "la_folia_rihavein_emerald_gown_ballroom_dance",
     "characterId": "la_folia_rihavein",
     "outfitId": "regal_ballroom_emerald_gown",
-    "title": "拉·芙利亚 · 宫廷舞厅的祖母绿露背晚礼服",
+    "title": "拉·芙利亚 · 宫廷舞厅的水晶吊灯回旋",
     "category": "礼服名流",
-    "description": "王宫镜厅晚宴落幕时分，辉煌的水晶吊灯下余香未散。拉·芙利亚身穿一袭极具奢华质感的祖母绿无袖露背丝绒晚礼服，白皙无瑕的整个美背如凝脂般诱人。她手挽晚宴手包在光洁如镜的大理石地面上轻盈回旋，银发如瀑布飞扬，在万众瞩目的璀璨宫廷中，眼波流转只锁定你一人的身影。",
-    "action": "身穿一袭极具奢华质感的祖母绿无袖露背丝绒晚礼服",
-    "recommendedSize": "832x1216",
-    "location": "hall of mirrors ballroom with gilded baroque architecture and crystal chandeliers",
+    "description": "镜厅舞厅金碧辉煌，巨型水晶吊灯将星点暖光折射在巴洛克式拱镜之中。她轻倚在雕花大理石栏柱边，手执绘金折扇，侧目静望头顶璀璨摇曳的灯火。",
+    "action": "轻倚在镜厅雕花大理石栏柱边，单手轻执绘金折扇，侧目仰望璀璨的水晶吊灯。",
+    "recommendedSize": "1536x960",
+    "location": "hall of mirrors ballroom with gilded baroque architecture and crystal chandelier",
     "timeOfDay": "night",
-    "lighting": "brilliant golden chandelier luminescence reflecting on polished marble floor",
-    "camera": "full_body",
-    "mood": "华贵魅惑",
-    "promptProse": "Spinning with graceful poise across a marble palace ballroom, La Folia wears an emerald velvet backless gown. Her flowing silver hair catches the chandelier light as she turns with captivating, royal elegance.",
+    "lighting": "dazzling warm sparkle from multi-tiered crystal chandeliers reflecting across gilded mirrors against cool midnight window shadows",
+    "camera": "low-angle diagonal wide shot capturing mirrored depth and crystal ceiling geometry",
+    "mood": "opulent, dreamy, poised evening gala",
+    "promptProse": "She leans gracefully against a carved white marble balustrade above the parquet floor, holding a partially opened gilded fan while glancing up sideways toward the sparkling crystal chandelier. On a nearby pedestal stand a coupe glass of pale champagne, a floral urn holding white garden roses, and an embossed invitation card. Quiet gala details linger nearby, including fallen rose petals along the molding, faint wax drips on a holder, and a stray gilded tassel on the ledge. To the left towering gilt-framed mirrors multiply glowing candle reflections, to the right tall draped terrace doors reveal deep sapphire night gardens, and sweeping baroque moldings converge toward the distant background. Warm crystal shimmer contrasts against cool night reflections as dust sparkles overhead in a low-angle diagonal wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "evening gown",
-      "emerald dress",
-      "backless dress",
-      "bare back",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "ballroom",
-      "chandelier",
-      "marble",
-      "dancing",
-      "night",
-      "seductive smile",
-      "looking at viewer",
-      "full body"
+      "leaning against balustrade",
+      "holding folding fan",
+      "looking up sideways",
+      "off-camera gaze",
+      "marble balustrade",
+      "crystal chandelier",
+      "hall of mirrors",
+      "baroque architecture",
+      "gilded mirrors",
+      "parquet dance floor",
+      "champagne coupe",
+      "white garden roses",
+      "floral urn",
+      "invitation card",
+      "fallen petals",
+      "candle wax drips",
+      "draped terrace doors",
+      "night garden",
+      "golden sparkle",
+      "warm candlelight",
+      "cool blue glass",
+      "mirror reflections",
+      "opulent interior",
+      "low-angle view",
+      "diagonal framing",
+      "wide shot",
+      "cinematic bokeh",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "La Folia dancing in an emerald backless velvet gown in a grand palace ballroom.",
+    "animaCaption": "She leans gracefully against a carved marble balustrade above a polished ballroom floor, holding a gilded folding fan while looking up and sideways toward the crystal chandelier. A nearby pedestal holds a champagne coupe, a vase of white garden roses, and an embossed invitation card. Fallen petals, subtle wax drips, and a faint glass ring add authentic gala texture. Tall arched gilt mirrors line the left wall, dark night terrace doors frame the right, and baroque moldings stretch across the background. Dazzling amber chandelier light meets cool midnight glass reflections in a low-angle wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.9,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "multi-tiered crystal chandelier glowing with warm amber candles",
+        "bbox": [
+          0.02,
+          0.36,
+          0.3,
+          0.84
+        ]
+      },
+      {
+        "caption": "marble pedestal holding champagne coupe and white rose urn",
+        "bbox": [
+          0.54,
+          0.58,
+          0.9,
+          0.86
+        ]
+      },
+      {
+        "caption": "tall arched gilt-framed mirror reflecting glowing ballroom",
+        "bbox": [
+          0.06,
+          0.02,
+          0.78,
+          0.24
+        ]
+      }
+    ]
   }
 }

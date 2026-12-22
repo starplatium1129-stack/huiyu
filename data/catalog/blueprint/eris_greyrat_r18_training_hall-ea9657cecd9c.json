@@ -1,52 +1,60 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_r18_training_hall",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 482,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "晨练后倚木柱解领立姿微嗔擦汗",
+    "action": "背倚粗壮的红松木柱轻坐于擦亮的木地板上，一手轻搭膝侧，侧脸望向窗外晨光",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "full-length shot, full body view, dynamic morning sunbeam",
+    "camera": "略低的侧面四分之三广角构图，突出道馆木柱节奏与宽阔地板",
     "category": "成人",
     "characterId": "eris_greyrat",
     "coverageTags": [],
-    "description": "晨练后的道馆木柱旁，艾莉丝解开练功服领口立姿擦汗，修长健美的全身线条尽收眼底，微蹙眉头带着傲娇的红晕，晶莹汗珠滑过锁骨、平坦腹部、挺拔双峰与修长美腿，斜射晨光充满张力。",
+    "description": "清晨阳光照入清净的木质剑道馆，她倚靠在粗壮木柱旁微微喘息，目光侧向斜倚在墙边的木刀与飘浮微尘。",
     "id": "eris_greyrat_r18_training_hall",
     "kreaStyleHint": "",
-    "lighting": "道场高窗倾泻的明亮晨光与通透天光",
-    "location": "晨光剑道馆",
-    "mood": "热烈傲娇",
+    "lighting": "低角度清晨日光穿过木格滑门洒满馆内，在抛光松木板面切出笔直明暗条纹",
+    "location": "晨光透入的传统木质剑道馆",
+    "mood": "英气、松弛、晨练余韵",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "inn_rest_shirt",
-    "promptProse": "After practice, she stands against the wooden pillar with her shirt collar loosened, wiping sweat from her forehead with one hand. Morning light from the high dojo windows reaches her flushed face and the training floor.",
+    "promptProse": "She sits leaning back against a thick weathered cedar pillar on the gleaming hardwood floor of a morning dojo, resting one palm flat on cool polished planks while looking away toward slanted golden sunlight streaming across the hall. A polished wooden practice sword, a folded linen cloth, and a cool ceramic water flask occupy the foreground and midground. Morning training details include stray chalk smudges, floating sunlit dust motes, and faint sweat droplets dark against pale wood grain. Tall sliding lattice shoji doors line the left edge, neat weapon racks hold practice blades along the right wall, and a quiet framed calligraphy scroll hangs high in the shadowed background. Crisp amber sunrise bars slice brightly through cool indigo interior shade as gentle breeze stirs distant garden bamboo, framed in a low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult",
-      "cream shirt",
-      "rolled sleeves",
-      "open clothes",
-      "topless",
-      "brown pants",
-      "brown boots",
-      "sweat",
-      "standing",
-      "leaning",
-      "wiping sweat",
-      "wooden pillar",
-      "dojo",
-      "morning light",
-      "blush",
-      "frown",
-      "sunlight",
-      "full body"
+      "sitting on floor",
+      "leaning against pillar",
+      "looking away",
+      "wooden dojo",
+      "cedar pillar",
+      "wooden sword",
+      "folded linen cloth",
+      "ceramic water flask",
+      "polished hardwood",
+      "chalk smudge",
+      "sunlit dust",
+      "shoji doors",
+      "weapon rack",
+      "calligraphy scroll",
+      "garden bamboo",
+      "morning sunlight",
+      "light stripes",
+      "amber glow",
+      "cool interior shadows",
+      "crisp contrast",
+      "traditional architecture",
+      "calm energy",
+      "post-training rest",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "dojo",
@@ -63,7 +71,42 @@
       "daylight"
     ],
     "timeOfDay": "清晨",
-    "title": "艾莉丝 · 道馆木柱微汗傲娇",
-    "animaCaption": "She wipes her forehead against the wooden pillar after practice."
+    "title": "艾莉丝 · 晨光剑道馆的歇息",
+    "animaCaption": "She sits leaning back against a thick weathered cedar pillar on a gleaming sunlit dojo floor, looking away toward bright striped morning rays. A polished wooden practice sword, folded linen cloth, and cool ceramic water flask rest nearby. Small training details include stray chalk smudges, floating sunlit dust motes, and faint dark droplets on pale wood. Sliding lattice shoji doors line the left, neat wooden weapon racks hold blades right, and a framed calligraphy scroll hangs behind. Crisp amber sunrise bars cut brightly across cool interior shadows, in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "polished wooden practice sword resting flat beside ceramic water flask",
+        "bbox": [
+          0.66,
+          0.58,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "sliding wooden lattice shoji doors pouring striped morning sunbeams",
+        "bbox": [
+          0.06,
+          0.04,
+          0.62,
+          0.26
+        ]
+      },
+      {
+        "caption": "wall-mounted wooden weapon rack neatly holding aligned practice blades",
+        "bbox": [
+          0.16,
+          0.72,
+          0.62,
+          0.96
+        ]
+      }
+    ]
   }
 }

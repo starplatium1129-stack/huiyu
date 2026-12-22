@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "michiru_rooftop_lemon_candy_sunset_blush",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1788,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "michiru_rooftop_lemon_candy_sunset_blush",
-    "title": "松岛满 · 天台黄昏的柠檬糖与傲娇逞强",
+    "title": "松岛满 · 天台黄昏的柠檬糖",
     "characterId": "matsushima_michiru",
     "outfitId": "mihama_uniform",
     "adult": false,
     "category": "标志日常",
-    "description": "美浜学园开阔的天台上，落日余晖将天空染成绚烂的橘红与晚霞金紫。海风吹起满亮金色的长双马尾与黑色发带，制服领带轻扬。她双手叉腰背靠着铁丝网栏杆，嘴里叼着一根晶莹透明的黄色柠檬味棒棒糖，鼓着一边腮帮子别过头，脸颊泛着滚烫的通红红晕——「哼！我才不是特意在这里等你的呢！别自作多情了笨蛋雄二！」那副努力装作威风凛凛却藏不住羞赧情愫的假傲娇神态令人忍俊不禁又无比怜爱。",
-    "location": "美浜学园视野辽阔、落日镕金的学校天台铁丝网旁",
-    "action": "双手叉腰侧身靠在铁丝网上，嘴里叼着柠檬味棒棒糖鼓着腮帮子，满脸通红地别过头傲娇轻哼",
+    "description": "落日镕金的学校天台视野辽阔，晚风吹动铁丝网上的旧锁扣，她侧身倚靠网栏，嘴里含着柠檬糖鼓起腮帮，别过头望向远方云霞。",
+    "location": "视野辽阔的学校天台铁丝网栏旁",
+    "action": "侧身懒洋洋地倚靠在天台铁丝网上，一手轻搭网柱另一手垂指身侧，嘴角含着柠檬糖棒别过脸望向晚霞",
     "timeOfDay": "傍晚",
-    "lighting": "浓烈而壮丽的夕阳余晖逆光，在金色双马尾发丝边缘勾勒出闪闪发光的暖金轮廓光",
-    "camera": "medium shot, slightly low Dutch three-quarter angle against the glowing sunset rooftop sky",
-    "mood": "元气傲娇",
-    "recommendedSize": "1152x1536",
+    "lighting": "炙热落日自海湾方向斜照天台，把铁丝网与水泥墙染成灿烂金红与紫蓝阴影",
+    "camera": "略低机位广角侧拍，天台水塔与辽阔夕阳海平线拉开空间感",
+    "mood": "明亮、傲娇、带着青春特有的酸甜余韵",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic",
       "character_featured"
@@ -48,37 +48,75 @@
       "three_quarter_view"
     ],
     "promptTokens": [
+      "leaning against fence",
+      "holding lollipop",
+      "looking away",
       "school rooftop",
       "chain-link fence",
-      "sunset",
-      "golden hour",
-      "glowing sky",
-      "dramatic clouds",
-      "holding lollipop",
-      "candy in mouth",
-      "hands on hips",
-      "pouting",
-      "heavy blush",
-      "looking away",
-      "bleached hair",
-      "twintails",
-      "very long hair",
-      "hair ribbon",
-      "wind blown hair",
-      "detailed background",
-      "cinematic lighting",
-      "standing",
-      "leaning on fence",
-      "rim light",
-      "medium shot",
-      "dutch angle",
-      "slightly low angle",
-      "three-quarter view"
+      "lemon lollipop",
+      "concrete parapet",
+      "latched gate",
+      "weathered bench",
+      "canvas pouch",
+      "chalk doodles",
+      "metal stairwell door",
+      "long cobalt shadows",
+      "town rooftops",
+      "bay water",
+      "amber clouds",
+      "blazing sunset",
+      "golden glare",
+      "metallic sheen",
+      "evening breeze",
+      "open horizon",
+      "youthful nostalgia",
+      "warm highlights",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cinematic framing",
+      "photo background"
     ],
-    "promptProse": "Framed from a lively slightly low Dutch three-quarter perspective along the Mihama Academy rooftop fence at golden hour, Michiru stands hands on hips with waist-length blonde twintails streaming in the wind, turning away in an exaggerated blushing pout with a lemon lollipop bulging in her cheek.",
+    "promptProse": "She leans sideways against the tall galvanized chain-link fence of the school rooftop, holding a pale yellow lemon lollipop while turning her head away toward the blazing sunset horizon. A weathered concrete parapet and a rusted latch gate sit beside a discarded plastic bench near the center. Scattered candy wrappers tucked in her palm, faint chalk doodles on the floor, and a forgotten canvas pouch clutter the sunlit deck corner. To the left, tall metal staircase doors cast long cobalt shadows across the concrete; to the right, expansive amber clouds stretch over distant town rooftops and sparkling bay water in the background. Brilliant sunset glare catches stray hair strands and shimmering fence wire in a low-angle three-quarter candid wide shot with crisp depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Shot from a playful slightly low Dutch three-quarter angle against the fiery rooftop sunset and chain-link fence, Michiru plants both hands on her hips with her bleached blonde twintails fluttering in the breeze. Turning her heavily blushed face aside in a classic tsundere pout, she keeps a lemon lollipop tucked against her cheek."
+    "animaCaption": "She leans sideways against the rooftop chain-link fence, holding a lemon lollipop while looking away at the blazing sunset. A concrete parapet and latched gate sit beside a weathered bench. A neat canvas pouch and faint ground chalk marks clutter the deck corner. Metal staircase doors cast long shadows on the left, while amber clouds stretch over town rooftops and bay water on the right. Sunset glare brightens the wire mesh in a low-angle three-quarter candid wide shot with depth of field.",
+    "mossCharacterBox": [
+      0.14,
+      0.35,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall galvanized chain-link rooftop fence",
+        "bbox": [
+          0.06,
+          0.04,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "weathered bench resting beside concrete parapet",
+        "bbox": [
+          0.64,
+          0.68,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "metal stairwell door casting long evening shadows",
+        "bbox": [
+          0.24,
+          0.76,
+          0.62,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,57 +1,61 @@
 {
   "kind": "blueprint",
   "id": "shiki_nsfw_tatami_kimono_supine_devotion",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1351,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "侧卧在和室草席被褥上，深蓝和服衣襟微敞露出白皙锁骨与肩颈，单手轻轻攥住衣角，在竹影月色与灯影交织中偏头凝望",
+    "action": "安静侧卧在松软的和室被褥上，单手轻搭身旁折起的软被一角，偏首静静注视窗纸摇曳的清冷竹影",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "intimate high-angle three-quarter bedside view looking down across moonlit futon, loosened blue kimono collar, and bare shoulder, cowboy shot",
+    "camera": "略高角度的四分之三斜侧广角视角，前景虚化茶器托盘，凸显空灵优雅的和室纵深",
     "category": "私密温存",
     "characterId": "ryougi_shiki",
     "coverageTags": [
       "daily"
     ],
-    "description": "幽暗静谧的和室草席上，两仪式的深蓝和服腰带稍稍松解，衣襟向外微敞，勾勒出优雅清瘦的锁骨与肩颈弧线。她侧身卧在厚实被褥上，单手抓着和服边缘，平时凌厉的眼神在清冷月光与暖黄纸灯下罕见地融化为克制而真挚的羞涩柔光。",
+    "description": "深夜幽静的私密和室内，她安静地侧卧在散发淡香的蔺草软榻上，单手轻抵枕边，偏头静望障子窗外被月光拉长的细碎竹影。",
     "id": "shiki_nsfw_tatami_kimono_supine_devotion",
     "kreaStyleHint": "r18_explicit_h_cg",
-    "lighting": "障子门透进来的清冷月光与床头昏暗暖油灯",
-    "location": "散发着蔺草清香的私密和室软榻中央",
-    "mood": "深情交付",
+    "lighting": "银白月光与低矮座灯柔和交融，在草席纹理与暗木拉门间铺开清冷而温柔的静夜反差",
+    "location": "散发着蔺草清香的私密和室软榻中央，竹影映在窗纸上",
+    "mood": "冷冽中带着柔和温存、静水深流般的深夜禅意",
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "casual_blue_kimono",
-    "promptProse": "Seen from an intimate high-angle three-quarter perspective looking down over the moonlit tatami futon, Ryougi Shiki lies on her side with her dark-blue kimono loosened off her shoulders and one hand holding the fabric edge, gazing softly up beneath cool shoji moonlight and warm paper-lantern glow.",
+    "promptProse": "She reclines quietly on her side across a low cushioned futon laid over fresh rush-scented tatami mats, resting one hand loosely against the edge of a folded dark blanket while gazing sideways toward bamboo shadows on the paper window. A cedar tray holds a matte black teapot, a porcelain cup, and a folded linen cloth. Nearby rest a stone paperweight, an incense dish, and a wooden comb by the pillow. Pale tatami meets dark timber left, while moonlit shoji doors frame swaying bamboo right. Cool silver moonlight balances the muted amber glow of a low paper lamp as faint incense smoke curls upward, captured in a slightly elevated three-quarter candid wide shot with serene depth of field.",
     "promptTokens": [
-      "short black hair",
-      "dark eyes",
-      "blue kimono",
-      "loosened kimono",
-      "off-shoulder",
-      "collarbone",
-      "bare shoulders",
-      "lying on side",
-      "resting head on arm",
-      "hand on kimono",
-      "subtle blush",
-      "looking at viewer",
-      "futon",
-      "tatami",
-      "japanese room",
-      "shoji",
-      "moonlight",
-      "paper lantern",
-      "soft lighting",
-      "cowboy shot",
-      "from above",
-      "high angle",
+      "reclining on side",
+      "looking to the side",
+      "off-camera gaze",
+      "hand on folded blanket",
+      "tatami rush mats",
+      "low cushioned futon",
+      "dark folded blanket",
+      "cedar serving tray",
+      "matte black teapot",
+      "porcelain teacup",
+      "folded linen cloth",
+      "ceramic incense dish",
+      "curling incense smoke",
+      "wooden comb",
+      "smooth paperweight stone",
+      "dark timber wall slats",
+      "moonlit shoji doors",
+      "bamboo silhouettes",
+      "silver moonlight",
+      "low paper lamp",
+      "muted amber glow",
+      "minimalist Japanese room",
+      "slightly elevated angle",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "serene intimate mood",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "japanese_room",
@@ -67,11 +71,46 @@
       "depth_of_field"
     ],
     "timeOfDay": "深夜",
-    "title": "两仪式 · 榻榻米和服半敞的深情仰卧",
+    "title": "两仪式 · 蔺草和室月影间的静谧侧卧",
     "nsfwTokens": [
       "bare legs"
     ],
-    "animaCaption": "Seen from an intimate high-angle three-quarter view over the moonlit tatami futon, Shiki reclines on her side with her blue kimono loosened off one bare shoulder and bare legs peeking free, resting her cheek on one arm as she gazes softly upward.",
-    "compositionIntent": "single"
+    "animaCaption": "She lies on her side across a cushioned tatami futon, hand resting on a dark folded blanket while looking toward moonlit shoji shadows. A cedar tray holds a matte black teapot, a porcelain cup, and a folded linen cloth. A smooth paperweight, ceramic incense dish, and wooden comb rest quietly nearby. Pale tatami panels align with dark timber slats on the left, while bright shoji doors frame swaying bamboo silhouettes in the right background. Cool silver moonlight softens faint amber lamp glow as delicate incense smoke drifts, seen in a slightly elevated three-quarter candid wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "cedar tray with matte black teapot and porcelain cup",
+        "bbox": [
+          0.64,
+          0.68,
+          0.89,
+          0.9
+        ]
+      },
+      {
+        "caption": "moonlit shoji door with slender bamboo silhouettes",
+        "bbox": [
+          0.06,
+          0.72,
+          0.78,
+          0.98
+        ]
+      },
+      {
+        "caption": "ceramic incense dish with faint smoke beside low lamp",
+        "bbox": [
+          0.54,
+          0.04,
+          0.84,
+          0.22
+        ]
+      }
+    ]
   }
 }

@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_starlight_balcony_waltz",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19108,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-08T12:02:00.000Z",
+  "updatedAt": "2026-12-22T17:52:54.654737100+00:00",
   "data": {
     "id": "dark_magician_girl_starlight_balcony_waltz",
     "characterId": "dark_magician_girl",
-    "title": "黑魔导女孩 · 星穹露台蓝金礼裙回眸",
+    "title": "黑魔导女孩 · 星穹露台流星",
     "category": "盛装礼宴",
-    "action": "戴丝绒长手套的指尖轻抚大理石露台栏杆，在流星划过夜空之际含笑回眸",
+    "action": "倚坐于石雕露台栏杆内侧边缘，指尖轻触冰凉石纹，仰首望向划过夜空的流星",
     "location": "星光璀璨的古典石雕夜宴高台露台",
     "timeOfDay": "深夜",
-    "lighting": "清冷银蓝星月光勾勒肩颈与礼裙裙摆，背后宴会大厅玻璃门透出柔和鎏金暖光",
-    "camera": "medium full shot, looking back over shoulder, graceful diagonal framing",
-    "mood": "浪漫梦幻、难得一见的典雅心动瞬间",
+    "lighting": "清亮银蓝星光与廊门漏出的温暖烛火交相辉映",
+    "camera": "略低三四分广角构图，尽收浩瀚星空与流星弧光，横图构图",
+    "mood": "浪漫、梦幻、宁静",
     "adult": false,
     "sampleRating": "All",
     "kreaStyleHint": "moody_night_scene",
     "animaStyleHint": "moody_night_scene",
-    "description": "舞厅内的弦乐声在微风中化作温柔背景。换上一袭深蓝丝绒与星纱露肩礼裙的黑魔导女孩独自走上露台透气，星辰刺绣随着裙摆轻晃泛起碎光。听到你推开落地玻璃门的动静，她扶着冰凉的大理石栏杆缓缓回眸，夜风撩起金色发丝与耳畔星坠，平日俏皮的眼中此刻满是澄澈温柔——「下一支曲子，可以只留给我吗？」",
+    "description": "深夜星河璀璨的古典高台露台，黑魔导女孩半倚着石雕栏杆，指尖轻抚温凉石面，仰头微笑凝望划过天际的流星。",
     "outfitId": "arcane_starlight_gown",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -36,33 +36,81 @@
       "moonlight"
     ],
     "promptTokens": [
+      "1girl",
+      "solo",
+      "sitting",
+      "perching",
+      "looking up",
+      "shooting star",
+      "starry night",
       "marble balcony",
       "stone balustrade",
-      "standing",
-      "hand on railing",
-      "looking back",
-      "looking at viewer",
-      "tender enchanting smile",
-      "windblown hair",
-      "night sky",
-      "meteor shower",
-      "starry sky",
-      "warm ballroom light behind",
-      "cool silver moonlight",
-      "rim light",
-      "cowboy shot",
+      "brass telescope",
+      "crystal carafe",
+      "goblets",
+      "marble table",
+      "jasmine petals",
+      "iron sconce",
+      "melted wax",
+      "star chart notebook",
+      "arched windows",
+      "palace hall",
+      "cypress trees",
+      "glowing clouds",
+      "sapphire starlight",
+      "warm candlelight",
+      "meteor streak",
+      "romantic mood",
+      "low angle",
       "three-quarter view",
-      "depth of field"
+      "wide shot",
+      "depth of field",
+      "magical night"
     ],
     "negativeTokens": [
       "wizard hat",
       "witch hat",
       "magic staff"
     ],
-    "promptProse": "Framed in a romantic three-quarter cowboy shot on a carved marble palace balcony beneath a night sky streaked with shooting stars, Dark Magician Girl rests one gloved hand on the stone balustrade and turns gracefully back over her shoulder with a tender smile. Warm golden ballroom light spilling from the glass doors balances cool silver moonlight along her hair.",
-    "animaCaption": "In a three-quarter cowboy shot on a marble night balcony under shooting stars, she rests one gloved hand on the railing and turns back with a tender smile between warm ballroom light and cool moonlight.",
+    "promptProse": "Dark Magician Girl sits perched gently on a wide stone balustrade corner of the high palace balcony, resting one hand on the carved scroll molding while looking up toward a bright shooting star arcing across the midnight sky. A slender brass telescope on a folding tripod, a crystal carafe, and two fluted goblets rest on a small round marble table near her feet. Fallen night-blooming jasmine petals speckle the damp stone tiles, cooling wax trails down the lip of a wrought-iron sconce, and a silk bookmark peeks from a closed star chart notebook. Warm candlelight spills through tall arched palace windows to the left, while sculpted cypress treetops silhouette against distant glowing clouds on the right. Crisp sapphire starlight contrasts with golden hall spill as meteor sparks fade across a low-angle three-quarter wide shot with luminous depth of field.",
+    "animaCaption": "Dark Magician Girl perches on the stone balcony corner, resting one hand on carved molding while looking up at a bright shooting star. A brass telescope, a crystal carafe, and two goblets sit on a marble table near her feet. Fallen jasmine petals dot stone tiles beside cooling wax and a closed star chart notebook. Candlelight spills through tall arched windows to the left, while cypress trees rise against glowing clouds on the right. Sapphire starlight meets golden hall spill as meteor sparks fade in a low-angle wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "slender brass telescope mounted on folding tripod",
+        "bbox": [
+          0.34,
+          0.7,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "round marble table with crystal carafe and two goblets",
+        "bbox": [
+          0.64,
+          0.08,
+          0.92,
+          0.3
+        ]
+      },
+      {
+        "caption": "bright shooting star streaking across starry midnight sky",
+        "bbox": [
+          0.06,
+          0.42,
+          0.22,
+          0.78
+        ]
+      }
+    ]
   }
 }

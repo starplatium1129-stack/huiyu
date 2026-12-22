@@ -1,46 +1,57 @@
 {
   "kind": "blueprint",
   "id": "yukina_apartment_kitchen_stew",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2190,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-08T14:51:10.930272700+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "yukina_apartment_kitchen_stew",
     "characterId": "himeragi_yukina",
     "outfitId": "cozy_domestic_knit_apron",
     "title": "姬柊雪菜 · 公寓厨房的细致熬汤",
     "category": "日常约会",
-    "description": "暖意融融的公寓厨房里，炉灶上的汤锅正咕嘟咕嘟冒着热气，飘散着日式高汤的浓郁香气。系着围裙的雪菜单手持木勺尝过汤汁，微微侧过身来，清澈褐眸带着满心期待与害羞。她用另一只手轻护在勺下，将木勺递到你唇边示意尝尝咸淡，神态洋溢着新婚妻子般的体贴与柔情。",
-    "recommendedSize": "1152x1536",
+    "description": "傍晚暖光照亮温馨公寓厨房，她微微俯身在冒热气的炖锅前，用木勺舀起热汤轻吹试味。",
+    "recommendedSize": "1536x960",
     "location": "暖光温馨的公寓厨房料理台",
-    "action": "侧身手执木勺向前递送喂食，另一手虚托勺底温声示意",
+    "action": "微微俯身料理台前用木勺从炖锅舀汤轻吹试味",
     "timeOfDay": "傍晚晚餐时分",
-    "lighting": "抽油烟机料理暖光与客厅温馨灯火",
-    "camera": "第一人称喂饭视角中近景，木勺水汽与娇俏面庞特写",
-    "mood": "脉脉温情，居家日常",
-    "promptProse": "Inside a cozy modern kitchen filled with delicious culinary steam, Yukina stands cooking beside a bubbling stove. Wearing a warm knit sweater beneath a cute kitchen apron, she gracefully offers a wooden soup spoon toward the viewer with one hand while cupping her other hand beneath it. Her cheeks blush with earnest wifely pride and sweet affection as she asks for a taste test.",
+    "lighting": "灶台上方暖黄吊灯与傍晚窗外微蓝暮色交织，蒸汽泛起柔亮高光",
+    "camera": "略高角度三分之二侧面抓拍宽幅构图，柔和生活感景深",
+    "mood": "温暖烟火气、细致居家、舒缓安心",
+    "promptProse": "She leans slightly over a warm apartment kitchen counter beside a bubbling ceramic stew pot, looking down thoughtfully as she raises a wooden ladle to gently test the simmering broth. Along the tiled backsplash sit a wooden cutting board holding sliced carrots, a small porcelain tasting dish, and a cluster of ceramic spice jars. A folded linen cloth beside the sink, faint condensation on a nearby glass lid, and a handwritten recipe card propped against a jar add cozy everyday clutter. The stainless gas range and glowing exhaust hood anchor the left, while a dusk-lit kitchen window revealing soft blue evening sky opens on the right. Warm pendant light catches curling curls of white steam drifting upward in a slightly elevated three-quarter candid wide shot with natural depth of field.",
     "promptTokens": [
+      "1girl",
       "solo",
-      "standing",
-      "cooking",
-      "holding spoon",
-      "wooden spoon",
-      "feeding",
-      "sweater",
-      "apron",
-      "kitchen",
-      "steaming pot",
-      "stove",
-      "warm lighting",
-      "indoors",
-      "smile",
-      "blush",
-      "looking at viewer",
-      "medium shot"
+      "leaning forward",
+      "looking down",
+      "wooden ladle",
+      "ceramic stew pot",
+      "bubbling broth",
+      "rising steam",
+      "apartment kitchen",
+      "countertop",
+      "cutting board",
+      "sliced carrots",
+      "tasting dish",
+      "spice jars",
+      "linen cloth",
+      "glass pot lid",
+      "recipe card",
+      "gas stove",
+      "kitchen window",
+      "blue dusk sky",
+      "warm pendant light",
+      "cozy interior",
+      "photo background",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Offering a wooden spoon of soup toward the viewer in the warm kitchen, smiling affectionately in her apron and sweater.",
+    "animaCaption": "She leans over a warm kitchen counter beside a bubbling ceramic stew pot, looking down while lifting a wooden ladle to test the simmering broth. A cutting board with sliced carrots, a tasting dish, and ceramic spice jars fill the countertop. A folded linen cloth, a steamy glass lid, and a propped recipe card create lived-in warmth. The gas stove anchors the left, while a dusk kitchen window showing blue evening sky sits on the right. Warm pendant light backlights drifting white steam in a slightly elevated three-quarter candid wide shot with natural depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -49,6 +60,41 @@
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.13,
+      0.36,
+      0.85,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "bubbling ceramic stew pot with rising white steam on gas stove",
+        "bbox": [
+          0.46,
+          0.08,
+          0.82,
+          0.36
+        ]
+      },
+      {
+        "caption": "cutting board with sliced carrots and spice jars on counter",
+        "bbox": [
+          0.6,
+          0.6,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "kitchen window showing soft blue dusk sky",
+        "bbox": [
+          0.06,
+          0.72,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

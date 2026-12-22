@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3182,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.823417100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "laevatain_arknights_lingerie_whisper",
     "characterId": "laevatain_arknights",
-    "title": "莱万汀 · 余烬熔炉的体温协议",
+    "title": "余烬熔炉的深夜生活舱",
     "category": "私密内衣",
-    "action": "盘腿坐在隔热金属工作台边缘，赤足悬空轻晃，单手撑在台面，热烈赤瞳注视着管理员，胸前轻纱透着灼热体温与若隐若现的源石纹理。",
-    "location": "终末地重工业前哨站生活舱，全息投影熔炉数据在暗处闪烁橙光",
+    "action": "盘腿坐在隔热金属工作台边缘，单手撑住台面，低眸注视膝前微亮的监测终端",
+    "location": "全息熔炉数据微闪的终末地重工业前哨站生活舱",
     "timeOfDay": "深宵检修间歇",
-    "lighting": "控制台全息屏幕散发的荧光橙红暖光，在金属表面与少女锁骨间投下火热高光",
-    "camera": "eye level, medium shot",
-    "mood": "工业科幻风格的硬朗与内在炽热情感的奇妙融合",
+    "lighting": "全息面板投射出的橙红余烬辉光与舱顶冷白检修灯形成强烈工业风冷暖对冲",
+    "camera": "略低机位斜角广角构图，以工作台线缆与全息光幕构建空间纵深",
+    "mood": "安静、炽热、带着科幻工业深夜值守的疏离温度",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
-    "description": "终末地重工业前哨站生活舱，全息投影熔炉数据在暗处闪烁橙光。盘腿坐在隔热金属工作台边缘，赤足悬空轻晃，单手撑在台面，热烈赤瞳注视着管理员，胸前轻纱透着灼热体温与若隐若现的源石纹理。 她微微抬眸轻语——“这身衣物的散热效率符合协议要求。管理员……你的心率监测正在飙升，是因为温度过高，还是因为我？”",
+    "description": "深夜重工业前哨站生活舱内，全息熔炉数据泛着温热橙光，她盘腿坐在隔热金属工作台边，低头检视手中发微光的矿石样本盒。",
     "outfitId": "ember_mesh_bralette",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,27 +40,41 @@
       "eye_level"
     ],
     "promptTokens": [
-      "sitting",
-      "cross-legged",
-      "barefoot",
-      "workbench",
-      "hologram",
-      "orange light",
-      "looking at viewer",
-      "confident",
-      "sci-fi",
-      "metal",
-      "dark room",
-      "night",
-      "eye level",
-      "medium shot"
+      "sitting cross-legged",
+      "looking down",
+      "off-camera gaze",
+      "metal workbench",
+      "brushed alloy",
+      "holographic display",
+      "furnace schematics",
+      "mineral sample case",
+      "steel toolkit",
+      "thermos mug",
+      "rubber mat",
+      "hex bolts",
+      "coiled cable",
+      "diagnostic clipboard",
+      "bulkhead door",
+      "server racks",
+      "industrial viewport",
+      "distant gantries",
+      "orange hologram glow",
+      "cool overhead light",
+      "rising vent vapor",
+      "sci-fi outpost",
+      "heavy industry cabin",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "cinematic contrast"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Sitting cross-legged on the edge of an insulated metal workbench inside an Endfield industrial outpost living cabin at night, Laevatain wears a fiery orange-red geometric cutout bralette with sheer dark mesh panels and straps. Bracing one palm on the metal edge with her bare feet dangling loosely, she fixes an intense, confident gaze on the viewer as glowing orange holographic furnace telemetry casts hot highlights across her collarbone and dark metal walls.",
-    "animaCaption": "Seated barefoot on the metal outpost workbench in her fiery orange geometric mesh bralette and straps, Laevatain braces one hand on the edge and holds an intense, teasing gaze. Glowing orange holographic furnace readouts highlight her collarbone against the dark cabin.",
+    "promptProse": "She sits cross-legged on the edge of an insulated metal workbench, bracing one hand on the brushed alloy surface while looking down at a faintly glowing mineral sample case. Holographic furnace schematics hover in the midground beside a rugged steel toolkit and a heavy insulated thermos mug resting on a rubber mat. Scattered hex bolts, a coiled braided power cable, and a slightly scuffed diagnostic clipboard sit near the back lip of the counter. On the left a reinforced bulkhead door seals the corridor, server racks blink quietly on the right, and a narrow frosted viewport overlooks shadowed industrial gantries in the background. Warm amber hologram light contrasts with cool sterile overhead strips as faint heat vents shimmer upward, captured in a low-angle three-quarter wide shot with crisp depth of field.",
+    "animaCaption": "She sits cross-legged on an insulated metal workbench, leaning one hand on the alloy edge while gazing down at a glowing mineral sample case. Floating holographic furnace charts glow beside a steel toolkit and a scuffed insulated thermos on a dark rubber mat. Loose hex bolts, a coiled power cable, and a diagnostic clipboard crowd the rear edge of the counter. A sealed bulkhead door anchors the left wall, blinking server racks line the right, and a narrow viewport shows dark gantries in the background. Orange hologram glow contrasts with cool white ceiling strips as warm vent vapor rises, framed in a low-angle wide shot.",
     "nsfwTokens": [
       "orange lingerie",
       "bralette",
@@ -72,6 +86,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a fiery orange-red geometric cutout bralette paneled with sheer dark mesh and tactical strap accents over matching briefs, baring her toned midriff and bare legs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.32,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "a floating orange holographic furnace schematic panel",
+        "bbox": [
+          0.14,
+          0.06,
+          0.48,
+          0.32
+        ]
+      },
+      {
+        "caption": "a rugged steel toolkit and insulated thermos mug on the workbench",
+        "bbox": [
+          0.58,
+          0.68,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "blinking server racks mounted along the right cabin wall",
+        "bbox": [
+          0.14,
+          0.74,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "vivy_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3356,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:49.080019200+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "vivy_lingerie_whisper",
     "characterId": "vivy",
-    "title": "Vivy · 舞台聚光灯后的音符心跳",
+    "title": "Vivy · 巡演后台的音符静思",
     "category": "私密内衣",
-    "action": "坐在后台更衣间的梳妆凳上，一手轻轻按在左胸金属音律核心处，幽蓝长发披在肩后，青碧眼眸闪烁着初次理解人类爱意后的震颤与光芒，直视着面前的观众。",
-    "location": "近未来主题公园巨蛋舞台后室，全息音乐波形发生器在空气中泛起涟漪",
+    "action": "端坐在简洁金属梳妆凳上，一手轻按心口位置，视线偏往镜台旁缓缓起伏的淡蓝全息音律波形",
+    "location": "近未来主题公园巨蛋后台更衣室，发光梳妆镜、全息音符波形发生器",
     "timeOfDay": "百年巡演终幕后台",
-    "lighting": "梳妆台冷白环形灯与全息乐谱的青蓝光芒交相辉映，在冰肌玉骨上勾勒出未来科技质感",
-    "camera": "from below, medium shot",
-    "mood": "歌姬AI在漫长岁月里用歌声寻觅“倾注心意”的终极命题，崇高、清冷而深情",
+    "lighting": "全息青蓝光波与环形梳妆灯的柔和暖白光交织出梦幻舞台后台感",
+    "camera": "略高角度四分之三广角取景，细腻科技感浅景深",
+    "mood": "纯净、震颤、梦幻、安宁",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "近未来主题公园巨蛋舞台后室，全息音乐波形发生器在空气中泛起涟漪。坐在后台更衣间的梳妆凳上，一手轻轻按在左胸金属音律核心处，幽蓝长发披在肩后，青碧眼眸闪烁着初次理解人类爱意后的震颤与光芒，直视着面前的观众。 她微微抬眸轻语——“我的机能……是为了唱歌而存在的。但此时此刻，胸口这串异常的震颤……就是人类所说的‘爱’吗？”",
+    "description": "百年巡演落幕后的近未来巨蛋后台，她安静坐在梳妆圆凳上，轻按胸前微光，静望漂浮的淡蓝音律波形。",
     "outfitId": "silver_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,23 +39,35 @@
       "low_angle"
     ],
     "promptTokens": [
-      "sitting",
-      "stool",
+      "sitting upright",
+      "vanity stool",
       "hand on chest",
-      "looking at viewer",
-      "hologram",
-      "soundwave",
-      "backstage",
-      "dressing room",
-      "futuristic",
-      "blue lighting",
-      "glowing",
-      "from below",
-      "medium shot"
+      "looking to the side",
+      "backstage room",
+      "holographic soundwaves",
+      "cyan holograms",
+      "illuminated mirror",
+      "vanity counter",
+      "crystal vase",
+      "white rose",
+      "glass carafe",
+      "folded linen cloth",
+      "musical score sheets",
+      "coiled headset",
+      "metal tray",
+      "acoustic panels",
+      "glass partition",
+      "dim corridor",
+      "warm pearl lighting",
+      "floating particles",
+      "futuristic interior",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Viewed from a slightly low angle inside a quiet futuristic concert backstage room filled with floating holographic melody waveforms, Vivy rests one palm over her chest as soft azure stage light illuminates her thoughtful, newly awakened gaze.",
-    "animaCaption": "Seated on a backstage dressing-room stool surrounded by drifting holographic audio waveforms in soft cyan light, she presses one hand gently over her heart with a contemplative gaze wearing a translucent fiber-optic cyan sheer teddy bodysuit traced with luminescent soundwave piping.",
+    "promptProse": "She sits upright on a padded brushed-steel vanity stool inside a quiet backstage suite, resting one hand gently over her heart while looking off to the side at glowing cyan soundwave holograms drifting above the console. A sleek illuminated vanity counter holds a clear crystal vase holding a single white rose, an ornate glass carafe, and a neatly folded linen cloth. A scattered sheet of handwritten musical scores, a compact headset resting coiled near the mirror rim, and a small aluminum tray clutter the polished edge. Softly glowing halo mirror lights anchor the left wall beside acoustic paneling, while translucent glass partition walls reveal dimmed auditorium corridors across the right background. Warm pearl vanity lights balance shimmering cyan holographic ripples as faint particles float past in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "She sits on a steel vanity stool backstage, resting a hand over her heart while looking aside at cyan holograms. An illuminated counter holds a crystal vase with one white rose, a glass carafe, and a folded linen cloth. Musical score sheets, a coiled headset, and a small metal tray clutter the mirror edge. Glowing vanity lights line the left wall, while glass partitions show dim corridors across the right background. Warm pearl light meets shimmering cyan ripples as particles drift in a slightly elevated three-quarter view, candid wide shot.",
     "nsfwTokens": [
       "cyan bodysuit",
       "sheer bodysuit",
@@ -65,6 +77,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a futuristic crystalline-cyan sheer lace and mesh teddy bodysuit traced along the waist with glowing fiber-optic soundwave piping.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.25,
+      0.87,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "Glowing vanity mirror counter with white rose in crystal vase",
+        "bbox": [
+          0.22,
+          0.03,
+          0.8,
+          0.25
+        ]
+      },
+      {
+        "caption": "Floating cyan holographic soundwave ribbons in mid-air",
+        "bbox": [
+          0.14,
+          0.73,
+          0.48,
+          0.94
+        ]
+      },
+      {
+        "caption": "Glass partition revealing softly lit backstage corridor",
+        "bbox": [
+          0.52,
+          0.75,
+          0.88,
+          0.96
+        ]
+      }
+    ]
   }
 }

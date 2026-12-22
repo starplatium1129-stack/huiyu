@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "ram_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3202,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:53:39.052011800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ram_lingerie_whisper",
     "characterId": "ram",
-    "title": "拉姆 · 更衣帷幔后的毒舌警诫",
+    "title": "拉姆 · 更衣帷幔后的静夜低语",
     "category": "私密内衣",
-    "action": "双手抱胸斜倚在衣柜门前，粉色短发微遮独眼，居高临下地微扬下巴，嘴角挑着毒舌却不自觉脸颊泛着浅红。",
-    "location": "罗兹瓦尔宅邸女仆休息室，古典木衣柜前挂着换下的黑白女仆围裙",
+    "action": "斜倚在半掩的胡桃木衣柜门侧，双臂轻环微扬下巴，侧首冷淡中带着一丝柔和微红望向一旁",
+    "location": "古典宅邸优雅休息室，胡桃木衣柜、半垂浅色帷幔与温暖台灯",
     "timeOfDay": "夜间女仆勤务交接完毕后",
-    "lighting": "墙面黄铜烛台摇曳的温热烛光，将少女单薄玲珑的身影投射在雕花木衣柜上",
-    "camera": "low angle, medium shot",
-    "mood": "外冷内热的毒舌姐姐反差，严厉训诫中的一丝娇嗔",
+    "lighting": "床头暖橙台灯斜照帷幔褶皱，在木门与地板上拉出温柔阴影",
+    "camera": "略低的侧向广角构图，借半垂帷幔营造柔和私密纵深",
+    "mood": "矜持、傲娇、静谧中的 subtle 温柔",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "罗兹瓦尔宅邸女仆休息室，古典木衣柜前挂着换下的黑白女仆围裙。双手抱胸斜倚在衣柜门前，粉色短发微遮独眼，居高临下地微扬下巴，嘴角挑着毒舌却不自觉脸颊泛着浅红。 她微微抬眸轻语——“巴鲁斯，竟然大摇大摆地擅自闯进拉姆的更衣时间……眼珠如果不想要的话，拉姆现在就替你挖出来。”",
+    "description": "夜间勤务交接后的宅邸休息室内，温暖台灯照亮古典雕花木衣柜与浅色帷幔，她双手抱胸斜倚在衣柜门旁，微扬下巴侧眸看向窗边微光。",
     "outfitId": "crimson_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -36,24 +36,38 @@
       "low_angle"
     ],
     "promptTokens": [
-      "standing",
       "leaning against wardrobe",
-      "crossed arms",
-      "proud glare",
-      "blush",
-      "looking down",
-      "open wardrobe",
-      "hanging maid uniform",
-      "bedroom",
-      "wall candlestick",
-      "warm candlelight",
-      "night",
-      "low angle",
-      "medium shot"
+      "arms folded",
+      "looking away",
+      "looking to the side",
+      "off-camera gaze",
+      "antique walnut wardrobe",
+      "cream fabric curtain",
+      "upholstered bench",
+      "folded linen cloth",
+      "wooden brush box",
+      "porcelain trinket dish",
+      "taper candle",
+      "brass saucer",
+      "glass perfume bottle",
+      "molded wainscoting",
+      "gilded oval mirror",
+      "patterned carpet",
+      "dim moonlight",
+      "warm amber lamplight",
+      "soft shadow contrast",
+      "classical manor bedroom",
+      "rich wood trim",
+      "intimate quiet mood",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "cinematic interior lighting"
     ],
     "negativeTokens": [],
-    "promptProse": "Standing with arms crossed against an open wooden wardrobe door inside Roswaal's mansion at night, Ram wears a crimson-berry square-neck sheer corset nightdress laced beneath the bust with black cords. With her black-and-white maid apron hanging behind her and a sharp yet faintly blushing glare on her face, she is lit by flickering brass wall candlelight.",
-    "animaCaption": "Leaning haughtily against an open wooden wardrobe door where her maid uniform hangs, she folds her arms in a crimson square-neck sheer corset nightdress with black underbust lacing and shoots down a proud, faintly blushing glare. Flickering brass wall candlelight warms the quiet maid quarters.",
+    "promptProse": "She leans casually sideways against the paneled door of the tall antique walnut wardrobe, looking off to the side with her chin lightly lifted and arms loosely folded near her chest. A draped cream curtain hangs softly beside an upholstered dressing bench holding a folded linen cloth and an ornate wooden brush box. Quiet lived-in touches scatter nearby, including a small porcelain trinket dish, a half-burned taper candle on a brass saucer, and a slender glass perfume bottle catching warm lamp glare. On the left, heavy molded wainscoting supports a gilded oval wall mirror angled slightly downward, while the right opens past pale curtains toward dim moonlight filtering across a patterned carpet. Warm amber lamplight bathes curved wood trim against cool shadowed corners, captured in a low-angle three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She leans sideways against the antique walnut wardrobe door, looking off to the side with chin lifted and arms loosely folded. A cream curtain hangs beside a dressing bench holding a folded linen cloth and wooden brush box. A porcelain trinket dish, taper candle, and glass perfume bottle rest nearby. A gilded oval mirror hangs on the left wainscot while dim moonlight softens the patterned carpet on the right. Warm amber lamplight meets cool shadows in a low-angle three-quarter wide shot.",
     "nsfwTokens": [
       "crimson corset nightdress",
       "sheer nightgown",
@@ -64,6 +78,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a deep crimson-berry square-neck sheer corset nightdress cinching her waist with black underbust lace-up cords and a scalloped hem.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "upholstered bench with folded linen cloth and brush box",
+        "bbox": [
+          0.6,
+          0.6,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "gilded oval mirror mounted on paneled wall",
+        "bbox": [
+          0.14,
+          0.04,
+          0.54,
+          0.24
+        ]
+      },
+      {
+        "caption": "perfume bottle and taper candle on wooden chest",
+        "bbox": [
+          0.62,
+          0.06,
+          0.86,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,61 +1,93 @@
 {
   "kind": "blueprint",
   "id": "kanzaki_fallen_angel_maid_tea_serving",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2298,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-08T12:20:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "kanzaki_fallen_angel_maid_tea_serving",
     "characterId": "kanzaki_kaori",
     "outfitId": "fallen_angel_maid_uniform",
-    "title": "神裂火织 · 客厅特制堕天使女仆装递茶",
+    "title": "神裂火织 · 客厅午后的红茶托盘",
     "category": "现代日常",
-    "description": "公寓客厅的明媚阳光下，换上短款堕天使女仆装的神裂火织双手端着茶盘。平时威风凛凛的圣人满面绯红、眼角噙着娇羞泪水，双腿并拢结结巴巴地为你奉上红茶。",
-    "recommendedSize": "832x1216",
-    "location": "bright cozy modern living room with coffee table",
-    "action": "双手端着茶盘满面绯红，双腿并拢结结巴巴奉上红茶",
+    "description": "明媚温馨的现代客厅里，她规矩地坐在布艺沙发边缘，双手稳稳端着冒热气的红茶托盘放在身前，微微别开视线神色拘谨。",
+    "recommendedSize": "1536x960",
+    "location": "阳光充沛的现代居家客厅茶几旁",
+    "action": "规矩端坐在沙发边缘，双手稳托放有瓷杯与茶壶的木质托盘，目光微微偏开望向茶几",
     "timeOfDay": "afternoon",
-    "lighting": "soft bright daylight pouring through sheer living room curtains",
-    "camera": "clean eye-level cowboy shot in sunlit apartment living room framing shy tea service",
-    "mood": "反差动情",
-    "promptProse": "Framed in a clean eye-level cowboy shot inside a bright modern living room lit through sheer afternoon curtains, Kaori Kanzaki stands stiffly with knees pressed together and both hands gripping a wooden tea tray with a porcelain cup, blushing crimson with shy teary eyes as she offers black tea. Soft daylight fills the cozy room.",
+    "lighting": "落地窗洒入明亮柔和的午后阳光，在浅色木茶几与瓷杯边缘折射温润奶白高光",
+    "camera": "斜前方微高的广角抓拍视角，自然收纳茶几前景、沙发与明亮窗景，宽画幅",
+    "mood": "拘谨羞涩、午后温煦、居家宁静",
+    "promptProse": "She sits upright along the edge of a soft fabric sofa, looking slightly aside toward the coffee table while holding a wooden serving tray with a steaming porcelain teapot and two cups. Foreground details feature the low oak coffee table, a small tiered plate of biscuits, and a folded linen cloth resting neatly beside a coaster. Everyday living-room clutter adds warmth with a ceramic tissue box, stacked glossy magazines, and a half-knit yarn basket near the rug corner. A framed wall print and tall potted ficus anchor the left while sheer sunlit curtains billow softly across the right background. Bright afternoon sunlight washes gently over pale wood as tea steam curls upward, captured in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "bright modern living room",
+      "sitting on sofa",
+      "looking away",
+      "modern living room",
+      "wooden serving tray",
+      "porcelain teapot",
+      "teacups",
+      "oak coffee table",
+      "biscuit plate",
+      "folded linen cloth",
+      "glossy magazines",
+      "yarn basket",
+      "potted ficus",
       "sheer curtains",
-      "coffee table",
-      "standing",
-      "holding serving tray",
-      "both hands",
-      "porcelain teacup",
-      "heavy crimson blush",
-      "teary shy eyes",
-      "looking down",
-      "flustered expression",
-      "afternoon",
-      "soft bright window light",
-      "warm indoor glow",
-      "cowboy shot",
-      "eye level",
-      "depth of field"
+      "woven rug",
+      "rising steam",
+      "afternoon sunlight",
+      "soft warm glow",
+      "gentle shadows",
+      "cozy interior",
+      "shy calm mood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "natural grain",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "In an eye-level cowboy shot in a sunlit living room, she stands holding a tea tray with both hands, blushing crimson with shy teary eyes as soft afternoon light filters through sheer curtains.",
+    "animaCaption": "She sits along the edge of a sofa, looking slightly aside while balancing a wooden tray with a teapot and cups. A low oak table, biscuit plate, and folded linen cloth occupy the foreground. Magazines, a tissue box, and a yarn basket clutter the cozy room. A potted ficus stands on the left while sunlit sheer curtains glow on the right. Warm afternoon daylight illuminates gentle wisps of rising tea steam across the pale wooden table, framed in a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "sceneTags": [
-      "living_room",
-      "standing",
-      "serving_tray",
-      "teacup",
-      "heavy_blush",
-      "shy_tears",
-      "looking_down",
-      "sheer_curtains",
-      "afternoon_light",
-      "cowboy_shot"
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden tray with porcelain teapot and teacups",
+        "bbox": [
+          0.48,
+          0.42,
+          0.68,
+          0.66
+        ]
+      },
+      {
+        "caption": "low oak coffee table with biscuit plate",
+        "bbox": [
+          0.68,
+          0.08,
+          0.92,
+          0.38
+        ]
+      },
+      {
+        "caption": "sunlit sheer curtains and potted ficus",
+        "bbox": [
+          0.1,
+          0.68,
+          0.62,
+          0.96
+        ]
+      }
     ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_von_einzbern_carousel",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 164,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:42:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "illyasviel_von_einzbern_carousel",
     "title": "伊莉雅丝菲尔 · 旋转木马",
     "category": "现代日常",
     "characterId": "illyasviel_von_einzbern",
-    "description": "白天的游乐园里，伊莉雅坐在镀金白木马上，一手握住立柱稳住身体。看到台下为她拍照的同行者，她抬起另一手兴奋挥舞，银白长发随着木马转动轻轻扬起。",
+    "description": "明朗的游乐园白天，她稳稳坐在镀金雕花白马上，一手握住黄铜立柱，另一手轻扬侧望四周缤纷闪烁的游园灯饰。",
     "location": "游乐园",
-    "action": "坐在木马上，一手握立柱，另一手向台下摄影者挥手",
+    "action": "坐在镀金白马上，一手握黄铜立柱，另一手轻扬望向游乐园彩色灯饰",
     "timeOfDay": "白天",
-    "lighting": "明亮日光",
-    "camera": "slightly low medium shot looking up toward gilded carousel horse and joyful wave",
-    "mood": "梦幻快乐",
+    "lighting": "柔和明亮日光穿透彩色顶棚，木马金漆与暖黄串灯交织出梦幻光斑",
+    "camera": "slightly elevated three-quarter angled view, candid wide shot, shallow depth of field，宽画幅",
+    "mood": "纯真、欢快、童话般明朗的游园时光",
     "sceneTags": [
       "daytime_amusement_park",
       "white_carousel_horse",
@@ -30,35 +30,79 @@
       "daylight",
       "medium_shot"
     ],
-    "promptProse": "Captured from a slightly low medium angle in a sunlit daytime amusement park, Illya rides a gilded white carousel horse, gripping its gleaming brass pole with one hand while waving enthusiastically down toward the viewer with the other. Bright afternoon sunlight catches her joyful smile, wind-lifted hair, and colorful carousel ornaments.",
+    "promptProse": "She sits delighted on a painted white carousel horse with gilded trim, gripping the brass pole with one hand while lifting the other and gazing sideways at twinkling amusement park lights. The ornate wooden saddle, carved rose garlands, and glossy spiral brass poles gleam closely in the warm afternoon air. A folded paper park map near the wooden floor plate, minor brass scuff marks, and sunlight reflections add realistic charm below. On the left, neighboring painted steeds rise along scalloped panels; on the right, pastel awning flags and round festoon bulbs stretch into the bright plaza; in the background, Ferris wheel spokes turn against pale blue sky and puffy clouds. Clear daylight mingles with warm bulb glow against shaded canopy recesses as the ride spins gently, framed from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "amusement park",
-      "carousel",
-      "carousel horse",
-      "sitting",
-      "holding pole",
-      "brass pole",
-      "waving",
-      "looking down",
-      "looking at viewer",
-      "bright happy smile",
-      "windblown hair",
-      "colorful pennants",
-      "daytime",
-      "bright sunlight",
-      "warm highlights",
-      "medium shot",
-      "slightly low angle",
-      "depth of field"
+      "sitting on carousel horse",
+      "looking sideways at lights",
+      "holding brass pole",
+      "gilded white carousel horse",
+      "amusement park carousel",
+      "ornate painted saddle",
+      "spiral brass poles",
+      "carved rose garlands",
+      "warm festoon string bulbs",
+      "painted wooden deck",
+      "light scuff marks",
+      "pastel scalloped canopy",
+      "distant ferris wheel",
+      "striped awning flags",
+      "pale blue afternoon sky",
+      "soft white clouds",
+      "soft spinning motion blur",
+      "bright natural daylight",
+      "warm carnival bulb glow",
+      "dreamy bokeh lights",
+      "glossy painted wood",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "joyful fairy-tale mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "outfitId": "casual",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "From a slightly low medium angle on a gilded white carousel horse, she grips the brass pole with one hand and waves joyfully down at the viewer in bright daytime sunlight."
+    "animaCaption": "She sits brightly on a painted white carousel horse, holding the polished brass pole with one hand and raising the other as she looks sideways at colorful park lights. A gilded sculpted saddle, painted floral trim, and spiral brass poles shine brightly around her. Light scuffs on the wooden platform and glowing bulb reflections texture the circular deck below. Other pastel horses curve along the left, warm string lights and striped awnings open right, and a distant Ferris wheel turns against bright clouds behind her. Crisp afternoon daylight blends with glowing carnival bulbs as gentle motion blurs the edge in an elevated wide shot.",
+    "mossCharacterBox": [
+      0.15,
+      0.31,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "a sculpted white carousel horse with gilded floral trim",
+        "bbox": [
+          0.5,
+          0.22,
+          0.88,
+          0.72
+        ]
+      },
+      {
+        "caption": "warm glowing carnival festoon bulbs along the canopy rim",
+        "bbox": [
+          0.06,
+          0.08,
+          0.24,
+          0.9
+        ]
+      },
+      {
+        "caption": "a distant Ferris wheel silhouette against bright sky",
+        "bbox": [
+          0.22,
+          0.76,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

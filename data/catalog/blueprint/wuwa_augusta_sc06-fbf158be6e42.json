@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_augusta_sc06",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3606,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "坐于大理石喷泉池沿伸掌喂食白鸽，温柔微笑",
+    "action": "坐于大理石喷泉池沿伸掌喂食白鸽，低头温柔微笑",
     "adult": false,
-    "animaCaption": "Seated on the rim of a sunlit marble courtyard fountain shaded by olive trees, she extends an open palm to feed white doves with a relaxed, gentle smile.",
-    "camera": "中景，平视，喷泉水花与橄榄树背景",
+    "animaCaption": "She sits composedly on the smooth marble ledge of a courtyard fountain, offering seeds from her open palm while looking downward gently at white doves pecking beside her feet. A small linen pouch, a polished bronze pitcher, and a fresh olive sprig rest along the rim. Scattered seed husks, glistening water drops, and fallen leaves cover the sunlit travertine pavers. A carved tiered marble fountain sparkles on the left, while gnarled olive trees and sunlit stone colonnades recede to the right. Dappled golden afternoon sunlight dances across rippling water in a slightly elevated three-quarter wide view.",
+    "camera": "slightly elevated three-quarter wide shot, breezy sunlit depth of field",
     "category": "索拉里斯日常",
     "characterId": "augusta_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "阳光明媚的私人庭院大理石喷泉旁，橄榄树枝叶婆娑，奥古斯塔卸下冠冕身着纯白亚麻金绳长裙，伸掌喂食落下的白鸽。",
+    "description": "下午的七丘私人橄榄树庭院阳光灿烂，大理石喷泉潺潺流水。她安坐于光滑的喷泉池沿上伸掌递出麦粒，低头微笑着看白鸽在脚边轻啄。",
     "id": "wuwa_augusta_sc06",
-    "lighting": "地中海晴朗午后阳光与喷泉水花彩虹",
+    "lighting": "bright Mediterranean afternoon sunlight dappled through silvery olive leaves",
     "location": "七丘执政官私人橄榄树庭院",
     "mature": false,
-    "mood": "卸甲松弛",
+    "mood": "noble, peaceful, sunlit grace",
     "negativeTokens": [
       "armor",
       "weapons"
@@ -29,30 +29,36 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "villa_linen_chiton",
-    "promptProse": "Without her crown or armor, Augusta relaxes on the stone ledge of a courtyard fountain shaded by silver-green olive trees, feeding white doves in a simple white linen Grecian dress.",
+    "promptProse": "She sits gracefully on the carved marble rim of a sunlit courtyard fountain, extending one open palm scattered with golden seeds while looking down warmly at two white doves fluttering near her feet. Beside her on the stone ledge sit a woven linen grain pouch, a bronze water pitcher, and an unrolled parchment scroll anchored by a laurel sprig. Natural courtyard touches dot the warm travertine tiles, including fallen olive leaves, tiny glistening splashes along the pool rim, and scattered seed husks. On the left, a multi-tiered lion-carved stone fountain spills sparkling arcs of clear water, while the right opens toward twisted silver-green olive trees and warm classical colonnade arches in the sunlit distance. Crisp afternoon sunbeams filter through rustling branches onto dancing water ripples from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "long hair",
-      "tall",
-      "white dress",
-      "grecian dress",
-      "sleeveless",
-      "gold belt",
-      "bare shoulders",
-      "sandals",
-      "sitting",
-      "marble fountain",
-      "outstretched hand",
-      "white doves",
+      "sitting on fountain ledge",
+      "feeding doves",
+      "looking down",
       "gentle smile",
-      "looking at viewer",
-      "olive trees",
-      "sunlit courtyard",
-      "water splashes",
-      "afternoon",
-      "bright sunlight",
-      "medium shot"
+      "white doves",
+      "marble fountain rim",
+      "tiered stone fountain",
+      "sparkling water arcs",
+      "linen seed pouch",
+      "bronze water pitcher",
+      "olive leaf sprig",
+      "travertine courtyard tiles",
+      "scattered seed husks",
+      "fallen olive leaves",
+      "twisted olive trees",
+      "classical stone colonnade",
+      "roman courtyard architecture",
+      "bright mediterranean sunlight",
+      "dappled leaf shadows",
+      "water ripples",
+      "fluttering dove wings",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "warm serene atmosphere"
     ],
-    "recommendedSize": "1344x768",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "sitting",
@@ -67,6 +73,41 @@
       "medium shot"
     ],
     "timeOfDay": "下午",
-    "title": "奥古斯塔 · 橄榄树庭院喷泉旁喂食白鸽"
+    "title": "奥古斯塔 · 橄榄树庭院喷泉旁喂食白鸽",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tiered carved marble fountain pouring clear sparkling water into a basin",
+        "bbox": [
+          0.08,
+          0.03,
+          0.72,
+          0.27
+        ]
+      },
+      {
+        "caption": "two white doves pecking golden grain near a woven linen seed pouch",
+        "bbox": [
+          0.64,
+          0.44,
+          0.88,
+          0.66
+        ]
+      },
+      {
+        "caption": "a gleaming bronze water pitcher resting beside olive sprigs on warm stone",
+        "bbox": [
+          0.54,
+          0.68,
+          0.78,
+          0.86
+        ]
+      }
+    ]
   }
 }

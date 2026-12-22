@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ubel_frieren_sfw_b6_04",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 130,
   "createdAt": null,
-  "updatedAt": "2026-12-08T13:05:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "ubel_frieren_sfw_b6_04",
-    "title": "尤贝尔 · 黑森林宅邸的花嫁试探",
+    "title": "尤贝尔 · 黑森林宅邸的藤蔓花束",
     "category": "圣洁花嫁",
     "characterId": "ubel_frieren",
     "outfitId": "sfw_bridal",
-    "description": "尤贝尔穿着黑色婚纱靠在藤蔓拱门旁，绿发侧马尾被头纱轻轻压住；她没有按仪式站直，而是伸手拨弄捧花里的小刀形叶片，用半睁的紫瞳向镜头露出像在提问的笑。",
+    "description": "黄昏时分的黑森林老宅花园静谧幽深，石阶爬满苍翠藤蔓。她坐在藤蔓拱门旁的石阶边，低头用指尖轻拨捧花里的嫩绿叶片浅笑。",
     "location": "overgrown forest manor garden",
-    "action": "藤蔓拱门旁拨弄捧花里的叶片，头纱压住侧马尾，半睁紫瞳试探回眸",
+    "action": "坐在藤蔓拱门石阶旁，低头用指尖拨弄捧花里的叶片浅笑",
     "timeOfDay": "黄昏",
-    "lighting": "violet twilight with firefly pinpoints",
-    "camera": "atmospheric three-quarter cowboy shot by vine-draped forest manor arch at twilight",
-    "mood": "危险好奇心里的花嫁反差",
+    "lighting": "warm amber dusk light piercing dark forest canopy with cool twilight mist",
+    "camera": "slightly elevated three-quarter wide shot, soft botanical foreground blur，宽画幅",
+    "mood": "enchanted, quiet, wistful dusk",
     "sceneTags": [
       "wedding_dress",
       "bridal_veil",
@@ -29,28 +29,37 @@
       "teasing_smile",
       "twilight"
     ],
-    "promptProse": "Framed in an atmospheric three-quarter cowboy shot beside an overgrown vine archway in a forest manor garden at dusk, Ubel leans casually against the greenery in her black bridal gown and veil, holding a wildflower bouquet in one hand while idly turning a blade-shaped leaf with the other and glancing back with half-lidded, teasing violet eyes amid drifting fireflies.",
+    "promptProse": "She sits casually on the mossy stone steps beneath an overgrown garden archway, tilting her head down with a faint smile as her fingertips brush the green leaves of a wildflower bouquet resting on her knee. Beside her on the weathered step sit a tarnished silver pruning shear, a twine spool, and a cracked ceramic planter. Small natural details populate the stonework, including fallen white petals, curling ivy tendrils, and damp lichen clinging to the cracked mortar. On the left, a wrought-iron lantern hangs from the tangled ivy arch, while the right opens toward a misty forest manor facade with warm lit upper windows in the distance. Amber dusk sunlight slips between towering pines and touches the fluttering loose petals from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "overgrown manor garden",
-      "vine archway",
-      "wildflowers",
-      "leaning against arch",
-      "bridal veil",
-      "holding bouquet in one hand",
-      "turning blade-shaped leaf",
-      "looking back",
-      "looking at viewer",
-      "half-closed teasing eyes",
-      "knowing playful smile",
-      "dusk",
-      "violet twilight",
-      "glowing fireflies",
-      "soft twilight rim light",
-      "cowboy shot",
+      "sitting on stone steps",
+      "looking down",
+      "gentle smile",
+      "touching flower leaves",
+      "white wildflower bouquet",
+      "mossy stone staircase",
+      "ivy-covered archway",
+      "overgrown garden",
+      "wrought-iron lantern",
+      "antique pruning shears",
+      "hemp twine spool",
+      "cracked clay planter",
+      "fallen white petals",
+      "creeping ivy tendrils",
+      "damp lichen",
+      "misty forest manor",
+      "warm manor windows",
+      "pine tree canopy",
+      "amber dusk lighting",
+      "cool twilight mist",
+      "botanical foreground blur",
+      "drifting petals",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
       "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -60,6 +69,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "In a three-quarter cowboy shot by an overgrown vine arch at violet twilight, she leans holding a bouquet while turning a blade-shaped leaf and glancing back with half-closed teasing eyes among glowing fireflies."
+    "animaCaption": "She sits on mossy stone steps beneath an ivy-covered archway, looking downward with a subtle smile while brushing her fingertips over the leaves of a white bouquet in her lap. Tarnished pruning shears, a spool of hemp twine, and a cracked clay pot rest on the steps beside her. Fallen white petals, creeping ivy, and damp moss scatter across the weathered stone. An antique wrought-iron lantern anchors the left arch, while a shadowy manor house glows faintly through dusk mist on the right. Low amber twilight cuts across drifting petals in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "a lush white wildflower bouquet with dark green leaves resting near stone steps",
+        "bbox": [
+          0.54,
+          0.42,
+          0.72,
+          0.58
+        ]
+      },
+      {
+        "caption": "an antique wrought-iron lantern hanging from a tangled ivy archway",
+        "bbox": [
+          0.08,
+          0.04,
+          0.42,
+          0.24
+        ]
+      },
+      {
+        "caption": "tarnished pruning shears and a twine spool beside a cracked clay pot",
+        "bbox": [
+          0.64,
+          0.68,
+          0.86,
+          0.88
+        ]
+      }
+    ]
   }
 }

@@ -1,48 +1,55 @@
 {
   "kind": "blueprint",
   "id": "yukina_train_station_umbrella_share",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2191,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-11-08T13:12:09.860563600+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "yukina_train_station_umbrella_share",
     "characterId": "himeragi_yukina",
     "outfitId": "saikai_academy_uniform",
     "title": "姬柊雪菜 · 雨后车站的倾斜伞面",
     "category": "日常约会",
-    "description": "放学后细雨濛濛的电车站台外，柏油路面倒映着昏黄的街灯微光。雪菜双手紧握着一把透明雨伞的伞柄，整个人悄悄挨近你的身侧。她不动声色地将整把伞面大半倾斜到你的头顶，任凭自己的半边肩膀和水手服被绵密雨丝浸湿。面对你的目光，少女慌乱地低下头注视着雨水中的鞋尖，耳尖泛起羞怯的绯红。",
-    "recommendedSize": "1152x1536",
+    "description": "阴雨黄昏的电车站台外街角，她轻倚着金属雨棚立柱在长椅边缘坐下，微微倾斜手中的浅色雨伞，低头藏着一丝羞涩的温柔。",
+    "recommendedSize": "1536x960",
     "location": "细雨霏霏的电车站台外街角",
-    "action": "单侧共伞倾斜伞面紧挨身侧，微垂臻首耳红羞涩",
+    "action": "轻坐在车站雨棚下的金属长椅边缘，双手略微倾斜手中的长柄雨伞，低头看着脚边被雨滴打湿的亮面地砖",
     "timeOfDay": "阴雨黄昏",
-    "lighting": "湿润路面反光与复古街灯温暖的漫射光辉",
-    "camera": "中景并肩视角，伞面水珠滑落与湿润肩膀细节突出",
-    "mood": "朦胧纯爱，青涩守护",
-    "promptProse": "Standing on a rain-slicked city sidewalk beside a train station at dusk, Yukina shares a transparent vinyl umbrella, deliberately tilting it toward the viewer. The misty rain dampens one shoulder of her dark sailor uniform as she huddles close under the shelter. Blushing deeply with shy, downcast eyes, her gentle devotion is highlighted by golden street lamps reflecting off puddles on the asphalt.",
+    "lighting": "黄昏暖橙便利店与路灯映照在湿润地砖上，与灰青雨夜街色形成温暖而含蓄的对比",
+    "camera": "略微抬高的斜侧广角，自然带出车站招牌灯箱、雨丝与街角黄昏层次",
+    "mood": "含蓄、柔软、带着微凉细雨与心意悄悄靠近的黄昏",
+    "promptProse": "She sits on the edge of a slender metal bench beneath a train station shelter, angling a pale clear umbrella ssideways while looking down shyly at glossy wet pavement tiles. Nearby rest a painted steel shelter post, a brushed aluminum timetable display box, and a small yellow tactile paving strip running alongside the curb. Details include beaded water droplets hanging from the canopy lip, a faint damp footprint trail approaching the bench, and stray fallen petals sticking to wet stone. To the left, warm backlit station ticket gates glow calmly inside glass panes; to the right, a quiet rain-slicked avenue reflects blurred dusk headlights; behind, passing commuter train windows streak across the elevated track. Warm amber station lamps contrast with cool slate-blue rain shadows as steady drizzle ripples in shallow curb puddles, in a selevated three-quarter wide shot.",
     "promptTokens": [
-      "solo",
-      "standing",
-      "holding umbrella",
-      "transparent umbrella",
-      "tilting umbrella",
-      "sailor uniform",
-      "wet shoulder",
-      "wet clothes",
-      "rain",
-      "rainy day",
-      "street corner",
-      "train station",
-      "street lamp",
-      "wet ground",
-      "reflections",
-      "blush",
-      "shy",
-      "looking down",
-      "medium shot"
+      "sitting on metal bench",
+      "looking down shyly",
+      "tilted clear umbrella",
+      "train station shelter",
+      "painted steel post",
+      "timetable display box",
+      "yellow tactile paving",
+      "glossy wet tiles",
+      "canopy water droplets",
+      "damp footprint trail",
+      "fallen wet petals",
+      "backlit ticket gates",
+      "glass station doors",
+      "rain-slicked avenue",
+      "blurred dusk headlights",
+      "passing commuter train",
+      "elevated train track",
+      "amber station lamps",
+      "cool slate-blue rainlight",
+      "steady drizzle ripples",
+      "curb puddles",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "tender rainy dusk",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Sharing a transparent umbrella on a rainy evening, tilting the canopy forward while blushing with downcast eyes.",
+    "animaCaption": "She sits neatly on a metal station bench beneath a shelter, tilting a pale clear umbrella sideways while looking down shyly at wet tiles. A painted shelter post, a timetable box, and yellow tactile paving line the curb. Canopy droplets, faint damp footprints, and stuck petals add detail. Warm ticket gates glow left, a slick avenue reflects headlights right, and a passing train streaks above behind. Amber station lamps meet cool blue rain shadows in a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -51,6 +58,41 @@
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "pale clear tilted umbrella",
+        "bbox": [
+          0.12,
+          0.24,
+          0.44,
+          0.64
+        ]
+      },
+      {
+        "caption": "illuminated station timetable box",
+        "bbox": [
+          0.24,
+          0.72,
+          0.64,
+          0.9
+        ]
+      },
+      {
+        "caption": "warm backlit station glass doors",
+        "bbox": [
+          0.2,
+          0.08,
+          0.72,
+          0.24
+        ]
+      }
+    ]
   }
 }

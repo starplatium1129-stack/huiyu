@@ -1,52 +1,98 @@
 {
   "kind": "blueprint",
   "id": "amiya_greenhouse_mist_barefoot_stretch",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2628,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "amiya_greenhouse_mist_barefoot_stretch",
     "characterId": "amiya",
     "outfitId": "greenhouse_work",
     "title": "阿米娅 · 绿植温室的水汽晨光",
     "category": "私享时刻",
-    "description": "晨光斜照的罗德岛生态温室，自动喷淋系统在翠绿花叶间弥散开轻盈的水汽彩虹。阿米娅穿着轻便的棉麻工装无袖短裙，赤着双足踩在温润的木质步道上，正轻轻伸展微酸的腰肢。薄薄的晨汗濡湿了鬓角碎发，她转头擦汗，在光影折射中展露出毫无防备的明媚笑颜。",
-    "recommendedSize": "832x1216",
-    "location": "humid misted greenhouse among exotic plants",
-    "action": "穿着轻便的棉麻工装无袖短裙，赤着双足踩在温润的木质步道上",
+    "description": "清晨雾气弥漫的植物温室里，她坐在温润的木质花架步道边沿舒展双臂，仰望玻璃穹顶洒下的金色晨光与细密水雾。",
+    "recommendedSize": "1536x960",
+    "location": "雾气弥漫的异域绿植温室",
+    "action": "坐在木质花架步道边沿舒展双臂，仰望晨光与漂浮水汽",
     "timeOfDay": "morning",
-    "lighting": "brilliant morning sunbeams piercing greenhouse glass and mist",
-    "camera": "cowboy_shot",
-    "mood": "神圣纯洁",
-    "promptProse": "Stretching her arms in a humid, sun-drenched greenhouse, Amiya stands barefoot on a wooden path. Morning sunbeams illuminate floating water mist and blooming flowers as she turns with a bright, welcoming smile.",
+    "lighting": "金色晨光穿透湿润雾气形成柔和光柱，叶片露珠闪耀微光",
+    "camera": "低角度仰拍宽景，雾气层叠景深",
+    "mood": "清新、生机、治愈",
+    "promptProse": "She sits along the edge of a damp cedar boardwalk stretching both arms upward, tilting her head away to watch golden morning mist drift through the glass canopy. A galvanized copper watering can, glossy terracotta planters, and trailing fern fronds crowd the wooden ledge beside her feet. A damp linen cloth, a coiled garden twine spool, and scattered fallen petals rest carelessly across the plank walkway. Lush tropical palms and overhead misting pipes rise on the left background, while arching glass ribs frame blooming white orchids along the right wall. Warm amber sunbeams slice through cool jade humidity as shimmering water droplets drift slowly in a low-angle candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "rabbit ears",
-      "brown eyes",
-      "sleeveless dress",
-      "bare arms",
-      "bare shoulders",
-      "collarbone",
-      "barefoot",
-      "stretching",
-      "greenhouse",
-      "plants",
-      "flowers",
-      "sunbeam",
-      "morning light",
-      "water droplets",
-      "bright smile",
-      "looking at viewer",
-      "cowboy shot"
+      "sitting on boardwalk",
+      "stretching arms",
+      "looking up",
+      "off-camera gaze",
+      "misted greenhouse",
+      "cedar walkway",
+      "copper watering can",
+      "terracotta planters",
+      "fern fronds",
+      "linen cloth",
+      "garden twine spool",
+      "fallen petals",
+      "tropical palms",
+      "misting pipes",
+      "glass dome canopy",
+      "white orchids",
+      "morning mist",
+      "golden sunbeams",
+      "jade humidity",
+      "glistening dew",
+      "fresh atmosphere",
+      "botanical sanctuary",
+      "natural growth",
+      "damp wood texture",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid composition",
+      "depth of field",
+      "volumetric light",
+      "serene morning"
     ],
     "negativeTokens": [],
-    "animaCaption": "Amiya stretching barefoot in a sunlit greenhouse filled with mist and blooming flowers.",
+    "animaCaption": "She sits on the edge of a cedar greenhouse boardwalk stretching her arms upward, gazing up and away into sunlit morning mist. A copper watering can, terracotta planters, and arching fern fronds rest along the damp planks near her feet. A folded linen cloth, garden twine, and fallen green petals scatter lightly beside her. Tall tropical palms fill the left background, while glass greenhouse ribs and blooming white orchids line the right side. Golden morning rays pierce cool emerald fog as fine mist hangs suspended in a low-angle candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.13,
+      0.3,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "copper watering can resting among glossy terracotta planters",
+        "bbox": [
+          0.6,
+          0.04,
+          0.94,
+          0.29
+        ]
+      },
+      {
+        "caption": "blooming white orchids climbing along glass greenhouse ribs",
+        "bbox": [
+          0.12,
+          0.7,
+          0.76,
+          0.97
+        ]
+      },
+      {
+        "caption": "overhead misting pipe arching through tropical palm fronds",
+        "bbox": [
+          0.04,
+          0.02,
+          0.36,
+          0.28
+        ]
+      }
+    ]
   }
 }

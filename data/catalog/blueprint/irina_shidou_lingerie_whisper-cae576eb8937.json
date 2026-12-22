@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "irina_shidou_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3462,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "irina_shidou_lingerie_whisper",
     "characterId": "irina_shidou",
-    "title": "紫藤伊莉娜 · 祈祷十字架贴在心口的纯情",
+    "title": "紫藤伊莉娜 · 深夜祈愿的静谧微光",
     "category": "私密内衣",
-    "action": "跪坐在被褥前，手里紧紧握着光之十字架吊坠贴在胸口，金褐双马尾垂落，虔诚祈祷完后转头羞红了脸",
-    "location": "兵藤宅客房兼伊莉娜寝室单人软床前",
+    "action": "安静跪坐在软床前微微低头，双手紧握小巧的银色十字架吊坠轻贴心口，神情虔诚安详",
+    "location": "温馨客房单人软床前的被褥上",
     "timeOfDay": "深夜",
-    "lighting": "床头台灯纯净柔和的光晕与手中发光十字架微弱圣光交相辉映，烘托出纯白圣痕刺绣分体吊带的圣洁感",
-    "camera": "充满虔诚神性与初恋娇羞的中景平视，将圣剑使的坚定信仰与少女纯情巧妙结合",
-    "mood": "圣洁虔诚、初恋悸动、毫无污秽的纯白之恋",
+    "lighting": "床畔暖黄小灯柔柔洒落在发梢与被褥褶皱上，远端窗外泛着静谧深蓝月光",
+    "camera": "略高斜侧广角抓拍，将暖色床灯、窗帘与房间纵深安静呈现",
+    "mood": "纯真、虔诚、安静温柔",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "兵藤宅深夜静谧的客房。大天使米迦勒的王牌圣剑使紫藤伊莉娜，换上一套绣有金线圣痕的纯白真丝细带分体睡衣。她双膝跪在床前地板上，手里紧紧攥着散发微光的光之十字架吊坠，虔诚地闭目为一诚哥祈祷。金褐色的高双马尾随着身子轻轻摆动。晨祷与夜祷完毕后，她睁开眼看见推门的一诚，脸颊腾地一下烧红，慌忙把十字架按在胸前起伏的心口上——「一、一诚君！不要不敲门就进来啦！……我刚才在很认真地向主祈求我们的未来呢！……真是的，不准盯着我身上的睡衣看啦，很害羞的！」",
+    "description": "深夜客房安静祥和，她跪坐在柔软被褥前手握光之十字架贴在心口，低头闭目虔诚祈祷。",
     "outfitId": "pure_white_saint_camisole",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,27 +37,73 @@
       "holy_sword_maiden"
     ],
     "promptTokens": [
-      "medium shot",
-      "eye level",
-      "white silk camisole",
-      "gold embroidery",
-      "white panties",
-      "bare shoulders",
-      "barefoot",
-      "kneeling",
-      "bedroom rug",
-      "holding cross pendant",
-      "hands on chest",
-      "blush",
-      "looking at viewer",
-      "bedside lamp",
-      "soft warm lighting",
-      "night"
+      "kneeling on blanket",
+      "clasping cross pendant",
+      "eyes closed",
+      "looking down",
+      "serene pose",
+      "silver cross pendant",
+      "soft folded blanket",
+      "cotton sheets",
+      "cream pillows",
+      "warm bedside lamp",
+      "leather-bound book",
+      "wooden box",
+      "water glass",
+      "nightstand",
+      "drawn curtains",
+      "framed print",
+      "wooden wall trim",
+      "guest bedroom",
+      "amber bedside light",
+      "slate-blue shadows",
+      "quiet night atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "gentle peaceful mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Irina Shidou finishing her nightly devotions in her room at the Hyoudou residence. Adorned in a pure white silk camisole embroidered with golden angelic crests and matching briefs, she kneels upon a bedroom rug. Clasping a luminous crucifix pendant over her beating heart as her twin tails sway, she turns with an adorable, blushing expression of devout and romantic innocence.",
-    "animaCaption": "Kneeling on the rug in a gold-embroidered white silk camisole and matching briefs, she presses her cross pendant to her chest with a shy blush. Warm bedside lamplight softens the quiet midnight room.",
+    "promptProse": "She kneels serenely on a soft folded blanket beside a tidy guest bed, holding a small gleaming cross pendant gently over her heart while bowing her head downward with eyes softly closed. Smooth cotton sheets, stacked cream pillows, and a small glowing warm bedside lamp frame the quiet evening nook. A leather-bound devotional book, a neat wooden rosary box, and a half-full glass of water rest carefully on the compact nightstand. Dark drawn curtains conceal faint night light along the left wall, a framed landscape print hangs on the right, and warm wood trim encloses the calm background. Soft amber bedside light contrasts gently with cool slate-blue shadows across the floor as quiet air settles around the bed, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She kneels calmly on a soft blanket beside the bed, clasping a tiny glowing cross pendant against her heart while looking gently downward. Smooth cotton sheets, stacked pillows, and a warm bedside lamp frame the quiet evening space. A leather-bound book, a small wooden box, and a glass of water sit neatly on the nightstand. Drawn curtains line the left wall, a landscape print hangs right, and wooden trim borders the rear. Warm amber glow contrasts softly with cool blue room shadows, captured in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.87,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "compact nightstand holding warm lamp and leather book",
+        "bbox": [
+          0.44,
+          0.72,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "drawn window curtains along shadowed left wall",
+        "bbox": [
+          0.06,
+          0.03,
+          0.78,
+          0.24
+        ]
+      },
+      {
+        "caption": "stacked cream pillows on tidy guest bed corner",
+        "bbox": [
+          0.58,
+          0.14,
+          0.9,
+          0.36
+        ]
+      }
+    ]
   }
 }

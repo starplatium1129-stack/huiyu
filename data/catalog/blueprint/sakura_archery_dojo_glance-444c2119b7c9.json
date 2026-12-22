@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "sakura_archery_dojo_glance",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 177,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "sakura_archery_dojo_glance",
     "characterId": "matou_sakura",
-    "title": "间桐樱 · 弓道场·夕阳引弓与凛然英姿",
-    "description": "夕阳金光穿透弓道场的木格拉门，换上整洁弓道服的樱挺拔站立，神情肃穆而专注地拉开长弓。利箭破空正中靶心的瞬间，她放下长弓转头看向你，眼神由凛然化作娇羞——「今天学长来看我练习……所以我才能射出这么满意的一箭呢。」",
+    "title": "间桐樱 · 弓道场·夕阳引弓与静默余韵",
+    "description": "黄昏暮光斜照木质弓道场，她跪坐在廊下席垫旁整理长弓，垂眼细看箭羽轻颤。",
     "outfitId": "kyudo_gi",
     "sceneTags": [
       "archery_dojo",
@@ -24,19 +24,37 @@
       "sunset_light",
       "full_body"
     ],
-    "promptProse": "After the shot, Sakura lowers her bow beside her leg and turns with a shy smile across the sunset-lit dojo.",
+    "promptProse": "She kneels quietly on a woven rush mat along the open wooden archery dojo corridor, both hands beside a tall lacquered bow on low pegs as she looks down at arrow fletching. Nearby sit a bamboo quiver with striped shafts, a ceramic resin dish, and a folded linen cloth. Everyday dojo details include faint scuffs on waxed floorboards, stray cedar needles blown onto the porch step, and a brass rack holding spare bowstrings near her feet. On the left, heavy timber pillars frame rolled blinds glowing warm gold, while on the right a grassy shooting lane stretches toward straw targets sheltered beneath dark eaves. Rich evening sunlight cuts amber shafts across deep cedar shadows as dry breeze stirs distant grass tips, captured in a low-angle three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "archery",
-      "bow beside leg",
-      "gloves",
-      "dojo",
-      "sunset",
-      "full body",
-      "standing",
-      "looking back",
-      "shy smile",
-      "lowered bow",
-      "sunset light"
+      "archery dojo",
+      "wooden corridor",
+      "kneeling",
+      "looking down",
+      "lacquered bow",
+      "feathered arrows",
+      "bamboo quiver",
+      "ceramic dish",
+      "folded linen cloth",
+      "woven mat",
+      "waxed wood floor",
+      "cedar pillars",
+      "rolled blinds",
+      "shooting lane",
+      "straw targets",
+      "cedar needles",
+      "spare bowstrings",
+      "amber sunlight",
+      "evening shadows",
+      "warm glow",
+      "gentle breeze",
+      "traditional architecture",
+      "calm atmosphere",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "nocked arrow"
@@ -44,16 +62,51 @@
     "adult": false,
     "recommendedEngine": "anima-miaomiao-v1.2",
     "category": "日常羁绊",
-    "location": "弓道场",
-    "action": "射箭结束后放低长弓，站稳回首，表情由专注转为羞涩微笑",
+    "location": "传统木质弓道场道廊边缘",
+    "action": "端正跪坐在光滑木地板边缘的草席垫上，双手轻放于横置的长弓与箭筒旁，低头注视夕阳下的箭羽",
     "timeOfDay": "evening",
-    "lighting": "warm sunset entering the open side of the dojo",
-    "camera": "full-body shot, lowered longbow and stable stance visible",
-    "mood": "专注坚毅",
-    "recommendedSize": "1152x1536",
+    "lighting": "橘红斜阳穿过敞开拉门照亮木纹，与室内深褐色柱影交织出温润层次",
+    "camera": "斜侧低机位宽幅构图，拉门与靶场纵深自然延伸",
+    "mood": "克制、专注、余韵悠长的黄昏静谧",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She lowers the bow beside her leg and turns back with a shy smile after the shot."
+    "animaCaption": "She kneels on a woven mat inside an open wooden archery dojo, resting her hands beside a lacquered bow while looking down at feathered arrows. A bamboo quiver, small ceramic resin dish, and folded linen cloth sit on the sill nearby. Scuffed floor planks, fallen cedar needles, and spare bowstrings appear near her feet. Timber pillars glow gold on the left while a grassy range leads toward straw targets on the right. Amber sunset beams contrast deep cedar shadows in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "bamboo quiver filled with feathered archery arrows",
+        "bbox": [
+          0.46,
+          0.66,
+          0.8,
+          0.84
+        ]
+      },
+      {
+        "caption": "small ceramic resin dish and folded linen cloth on sill",
+        "bbox": [
+          0.58,
+          0.1,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "round straw archery targets across grassy lane",
+        "bbox": [
+          0.22,
+          0.74,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

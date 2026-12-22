@@ -1,50 +1,64 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_cafe_black",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 880,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "端黑咖啡审视对方",
+    "action": "坐在咖啡店木桌前轻举黑咖啡杯，低头看着桌上的糖包与甜甜圈浅笑",
     "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "close-up, shallow depth of field",
+    "camera": "slightly elevated three-quarter wide shot, candid composition, shallow depth of field",
     "category": "研讨会日常",
     "characterId": "tsukatsuki_rio",
     "coverageTags": [
       "daily"
     ],
-    "description": "清静的高级咖啡馆角落，莉音端起无糖黑咖啡轻抿一口，血红色的眼眸静静注视着对面手忙脚乱加糖的你。她唇角难得扬起一抹极浅的弧度——「纯黑咖啡能让人保持绝对的理智。不过……偶尔尝一口你推过来的甜甜圈，似乎也不算逻辑错误。」",
+    "description": "简约静谧的现代咖啡店里，午后光线落在宽敞的浅色木桌面上。她端坐在简约餐椅上轻举黑咖啡杯，低头看着桌上的糖包与糖霜甜甜圈浅浅微笑。",
     "id": "tsukatsuki_rio_cafe_black",
     "kreaStyleHint": "",
-    "lighting": "咖啡店暖光",
-    "location": "千年校外咖啡店",
-    "mood": "冷娇审视",
+    "lighting": "clean soft afternoon sunlight streaming through floor-to-ceiling panes against matte grey walls",
+    "location": "minimalist modern neighborhood cafe in the afternoon",
+    "mood": "calm, understated, sweet",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "charcoal_offshoulder_knit",
-    "promptProse": "Rio holds black coffee near her lips, watching the viewer’s hand add sugar across the table with a faint smile; warm cafe light catches the cup beside their shared doughnut.",
+    "promptProse": "She sits composed on a minimalist bentwood chair beside a bright oak cafe table, raising a matte black ceramic mug of coffee lightly while looking downward with a subtle smile at a glazed donut on a white plate. Several kraft paper sugar packets, a slender brass stirrer, and a thin notebook opened beside an uncapped gel pen rest neatly near the saucer. Understated cafe clutter includes faint dry espresso stains on a wooden coaster, a stray crumb dusting the porcelain rim, and a small potted olive tree tucked beside the table leg. Matte concrete walls and minimalist oak shelving line the left interior, while tall sunlit storefront glass on the right reveals blurred urban trees and passing daylight. Clean cool afternoon daylight warms naturally across pale wood grain as faint steam drifts off the mug in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "sitting",
-      "holding cup",
-      "coffee cup",
-      "doughnut",
-      "table",
-      "faint smile",
-      "looking at viewer",
-      "cafe",
-      "indoors",
-      "afternoon",
-      "warm lighting",
-      "soft shadows",
-      "close-up",
-      "eye level",
-      "shallow depth of field"
+      "sitting on bentwood chair",
+      "holding black mug",
+      "looking down",
+      "subtle gentle smile",
+      "off-camera gaze",
+      "minimalist modern cafe",
+      "pale oak table",
+      "matte black coffee mug",
+      "glazed donut plate",
+      "kraft sugar packets",
+      "brass coffee stirrer",
+      "open notebook",
+      "gel pen",
+      "wooden coaster",
+      "pastry crumbs",
+      "rising coffee steam",
+      "potted olive tree",
+      "matte concrete wall",
+      "minimalist oak shelves",
+      "floor-to-ceiling windows",
+      "urban street trees",
+      "soft afternoon daylight",
+      "warm cool balance",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "calm understated mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "cafe",
@@ -53,7 +67,42 @@
       "cold_face"
     ],
     "timeOfDay": "下午",
-    "title": "调月莉音 · 黑咖啡与卸下防备",
-    "animaCaption": "Holding a cup of black coffee near her lips across a quiet cafe table, she watches you beside a shared doughnut with a faint, amused smile. Warm afternoon light softens her composed gaze."
+    "title": "调月莉音 · 黑咖啡与甜甜圈",
+    "animaCaption": "She sits on a bentwood chair at a pale oak cafe table, holding a matte black mug of coffee while smiling softly down at a glazed donut. Kraft sugar packets, a brass stirrer, and an open notebook with a gel pen rest beside her plate. A wooden coaster, stray donut crumbs, and a potted olive plant add understated realism. Matte concrete walls and shelving border the left, while sunlit glass windows reveal leafy street trees on the right. Soft natural afternoon light glides across warm oak and rising coffee steam in a wide shot.",
+    "mossCharacterBox": [
+      0.15,
+      0.24,
+      0.89,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "oak table holding matte black mug, donut plate, and notebook",
+        "bbox": [
+          0.56,
+          0.52,
+          0.94,
+          0.88
+        ]
+      },
+      {
+        "caption": "matte concrete wall with minimalist oak shelves on left",
+        "bbox": [
+          0.06,
+          0,
+          0.74,
+          0.22
+        ]
+      },
+      {
+        "caption": "tall sunlit storefront window revealing leafy urban trees",
+        "bbox": [
+          0.04,
+          0.62,
+          0.54,
+          0.99
+        ]
+      }
+    ]
   }
 }

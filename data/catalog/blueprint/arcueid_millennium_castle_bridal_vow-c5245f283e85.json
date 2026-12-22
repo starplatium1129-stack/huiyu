@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "arcueid_millennium_castle_bridal_vow",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1324,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:55:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
-    "action": "身着纯白王后花嫁大礼服与长头纱，头戴王冠，捧花步向视角，眼含热泪幸福微笑",
-    "camera": "cowboy shot, slightly low angle, grand regal bridal view",
+    "action": "坐在铺满白玫瑰的大理石圣坛台阶上轻捧白山茶花束，侧颜仰望破晓圣光",
+    "camera": "低角度广角斜侧拍，宏伟柱廊纵深，宽画幅",
     "category": "纯白誓约",
     "characterId": "arcueid_brunestud",
     "coverageTags": [
@@ -15,34 +15,47 @@
       "romantic",
       "vow"
     ],
-    "description": "梦幻般的千年之城巍峨主殿内，无尽的纯白蔷薇从王座阶梯一直蔓延至殿门。爱尔奎特身披纯白层叠华丽大礼服与及地透明蕾丝长头纱，头戴精致的金色真祖王冠。原本桀骜冷酷的白姬，此刻眼中满含幸福的泪光，双手捧着一束白山茶向你轻步走来——「跨越千年的孤寂与轮回，我的王座与我的永恒……自此刻起全都是你的。」",
+    "description": "圣洁宏伟的大理石王座大殿圣坛前，她坐在铺满白玫瑰的宽大台阶上双手轻捧白山茶花束，侧颜仰望着倾泻而下的破晓圣光。",
     "id": "arcueid_millennium_castle_bridal_vow",
-    "lighting": "王城高耸穹顶透射下来的纯白神圣天光",
+    "lighting": "破晓金白圣光穿透高耸彩绘穹顶洒下，在大理石地面折射出圣洁光晕",
     "location": "千年之城晶莹大理石王座大殿圣坛前",
-    "mood": "神圣至高",
+    "mood": "圣洁、永恒、壮美",
     "negativeTokens": [],
     "outfitId": "archetype_earth_regal_gown",
-    "promptProse": "Captured in a grand slightly low cowboy shot before the rose-lined marble throne steps of the Millennium Castle, Arcueid walks gracefully toward the viewer holding a bouquet of white camellias in both hands, her long lace veil trailing softly and eyes shining with happy tears and a radiant smile. Pure white dawn light pours from the soaring dome above.",
+    "promptProse": "She sits gracefully on broad white marble sanctuary steps scattered with white rose petals, cradling a lush bouquet of white camellias while tilting her head upward toward the dawn light. Tall fluted marble pillars, gleaming bronze incense braziers, and overflowing floral urns flank the grand staircase symmetrically across the midground. Fallen pearl petals, faint golden dust motes, and hairline mineral veins shimmer across the mirror-like pale stone steps near her feet. Soaring arched stained-glass windows flood the upper right background with radiant morning haze, while distant carved colonnades recede into cool ivory shadows on the left. Brilliant dawn sunbeams contrast with serene silver-blue stone shadows as petals drift downward in a low-angle candid wide shot.",
     "promptTokens": [
-      "marble palace hall",
-      "throne steps",
-      "white roses",
-      "walking forward",
-      "holding bouquet",
-      "white camellias",
-      "both hands",
-      "long lace veil",
-      "looking at viewer",
-      "happy tears",
-      "radiant serene smile",
-      "soaring dome",
-      "dawn light",
-      "sacred sunbeams",
-      "cowboy shot",
-      "slightly low angle",
-      "depth of field"
+      "sitting on marble steps",
+      "holding flower bouquet",
+      "looking upward",
+      "off-camera gaze",
+      "marble sanctuary",
+      "white camellia bouquet",
+      "white rose petals",
+      "grand altar staircase",
+      "fluted marble pillars",
+      "bronze braziers",
+      "floral stone urns",
+      "stained-glass arches",
+      "carved colonnades",
+      "reflective stone floor",
+      "mineral veins",
+      "floating petals",
+      "radiant dawn beams",
+      "golden morning haze",
+      "silver-blue shadows",
+      "god rays",
+      "sacred stillness",
+      "eternal vow",
+      "monumental scale",
+      "fantasy cathedral",
+      "low-angle wide shot",
+      "three-quarter framing",
+      "candid composition",
+      "depth of field",
+      "luminous highlights",
+      "epic architecture"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "palace",
       "throne_room",
@@ -56,7 +69,42 @@
       "serene_smile"
     ],
     "timeOfDay": "破晓圣光",
-    "title": "爱尔奎特 · 千年王城的真祖花嫁",
-    "animaCaption": "In a grand slightly low cowboy shot in the marble castle hall, she walks forward holding white camellias in both hands with a radiant teary smile and trailing veil under sacred white dawn light."
+    "title": "爱尔奎特 · 千年王城的破晓誓约",
+    "animaCaption": "She sits on wide white marble altar steps strewn with white rose petals, cradling a bouquet of white camellias while gazing up into the dawn light. Towering fluted pillars, bronze braziers, and grand floral urns line the radiant staircase edges. Scattered petals, gleaming mineral veins, and gentle dust glisten across the smooth stone steps near her feet. High arched windows pour luminous golden haze from the upper right, while pale carved colonnades fade into cool shadows on the left. Radiant golden sunbeams contrast against serene silver-blue marble shadows as petals fall in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall fluted marble pillar beside bronze brazier and floral urn",
+        "bbox": [
+          0.06,
+          0.02,
+          0.88,
+          0.27
+        ]
+      },
+      {
+        "caption": "soaring arched window pouring radiant golden dawn rays",
+        "bbox": [
+          0.04,
+          0.7,
+          0.62,
+          0.97
+        ]
+      },
+      {
+        "caption": "marble step cluster strewn with fallen white rose petals",
+        "bbox": [
+          0.72,
+          0.7,
+          0.96,
+          0.96
+        ]
+      }
+    ]
   }
 }

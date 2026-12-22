@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "shiina_mashiro_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3324,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:46.154516500+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "shiina_mashiro_lingerie_whisper",
     "characterId": "shiina_mashiro",
-    "title": "椎名真白 · 樱花庄画架下的素白晨梦",
+    "title": "椎名真白 · 樱花庄画架下的破晓涂抹",
     "category": "私密内衣",
-    "action": "毫无防备地赤足站在落地画架前，手里拿着画笔在空气中虚画，纯白长发凌乱披散在几近透明的睡衣上，赤眸单纯清澈如初生婴儿。",
-    "location": "樱花庄202号画室，满地散落的画布、油画颜料罐与未完成的年轮蛋糕包装",
+    "action": "盘腿坐在铺满画布的木地板上，低头用画笔蘸取颜料细致勾勒膝前未完成的画框边缘",
+    "location": "樱花庄202号画室木质画架旁",
     "timeOfDay": "初夏破晓六点",
-    "lighting": "清晨澄澈高亮度的纯白晨曦洒满画室，在透明的睡衣与白皙肌肤上泛起朦胧圣光",
-    "camera": "front view, low angle, wide shot",
-    "mood": "天才艺术家的极致纯粹与毫无生活常识的天然纯美，不食人间烟火",
+    "lighting": "清晨窗外渗入的淡金色破晓柔光斜洒在满地画布与微尘空气中",
+    "camera": "略高角度四分之三侧视，自然宽幅景深镜头",
+    "mood": "宁静、纯澈、专注、清晨微凉",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "樱花庄202号画室，满地散落的画布、油画颜料罐与未完成的年轮蛋糕包装。毫无防备地赤足站在落地画架前，手里拿着画笔在空气中虚画，纯白长发凌乱披散在几近透明的睡衣上，赤眸单纯清澈如初生婴儿。 她微微抬眸轻语——“空太……今天想看什么颜色的画？……还有，帮我穿衣服。”",
+    "description": "初夏破晓六点的樱花庄202号画室里，她盘腿坐在满地画布的木地板上低头蘸取颜料为未完成画框勾线，柔和晨曦与凌乱画具交织出纯澈而安静的艺术空间。",
     "outfitId": "nsfw_boudoir",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,25 +38,41 @@
       "front_view"
     ],
     "promptTokens": [
-      "standing",
-      "holding paintbrush",
-      "easel",
+      "1girl",
+      "solo",
+      "sitting cross-legged",
+      "looking down",
+      "paintbrush",
       "canvas",
-      "paint",
-      "expressionless",
-      "looking at viewer",
+      "wooden easel",
+      "oil paint",
+      "paint tins",
+      "wooden palette",
+      "mason jars",
       "art studio",
-      "messy room",
-      "indoors",
-      "morning",
-      "sunlight",
-      "front view",
-      "low angle",
-      "wide shot"
+      "wooden floor",
+      "paint splatters",
+      "sketchbook",
+      "baumkuchen wrappers",
+      "linen cloth",
+      "sliding door",
+      "morning window",
+      "dawn",
+      "rose gold sky",
+      "dust motes",
+      "soft sunlight",
+      "cool shadows",
+      "cluttered room",
+      "photo background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Standing completely unguarded and barefoot before a tall wooden easel in her cluttered Sakura Hall art studio at dawn, Mashiro wears a featherweight semi-translucent white chiffon slip dress with fragile thin straps. Holding a paintbrush lightly aloft as though sketching in midair, she gazes down toward the viewer with calm, translucent innocence amidst scattered canvases and oil paint jars. Bright pale morning sunlight floods the room and turns the sheer white fabric softly luminous.",
-    "animaCaption": "Standing barefoot beside her tall wooden easel in a sheer white spaghetti-strap chiffon slip dress, Mashiro holds a paintbrush midair and gazes calmly toward the viewer among scattered studio canvases. Bright dawn sunlight turns the translucent fabric luminous.",
+    "promptProse": "She sits cross-legged on the paint-speckled wooden floor of the Sakura Hall art room at dawn, looking down quietly while dipping a fine brush into paint for a small unfinished canvas beside her knee. A tall wooden easel stands nearby among dented paint tins, a stained palette, and cloudy brush jars. Baumkuchen wrappers beside an open sketchbook, leaning stretched canvases, and a folded linen cloth near her feet fill the room with daily life. A sliding paper screen door rests in shadow to the left, while a broad eastern window glowing with rose-gold morning sky opens on the right. Gentle dawn light slices through cool interior shadows as dust motes drift upward, photographed from a slightly elevated three-quarter view in a candid wide shot with depth of field.",
+    "animaCaption": "She sits cross-legged on a paint-flecked wooden floor at dawn, looking down while dipping a brush to outline a small canvas. A tall wooden easel, dented paint tins, a stained palette, and brush jars surround her. Baumkuchen wrappers, leaning canvases, and a linen cloth near her feet add studio clutter. A sliding screen door sits in shadow to the left, while a dawn-lit window glows on the right. Soft morning sun meets cool shade with floating dust motes, in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [
       "white nightgown",
       "slip dress",
@@ -68,6 +84,41 @@
       "barefoot"
     ],
     "nsfwProse": "She wears a featherweight pure white semi-translucent double-layer chiffon slip dress with ultra-thin straps, standing barefoot on the studio floor.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.87,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall wooden easel holding a large unfinished painting",
+        "bbox": [
+          0.06,
+          0.62,
+          0.72,
+          0.9
+        ]
+      },
+      {
+        "caption": "dented paint tins, stained palette, and cloudy brush jars",
+        "bbox": [
+          0.64,
+          0.08,
+          0.9,
+          0.27
+        ]
+      },
+      {
+        "caption": "leaning stack of stretched canvases against the left wall",
+        "bbox": [
+          0.24,
+          0.03,
+          0.6,
+          0.2
+        ]
+      }
+    ]
   }
 }

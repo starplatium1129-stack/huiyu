@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "kazuki_snowy_mountain_ridge_solitary_stride",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1170,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "kazuki_snowy_mountain_ridge_solitary_stride",
-    "title": "风见一姬 · 朔风飞雪中的傲雪回眸",
+    "title": "风见一姬 · 朔风飞雪中的傲雪回望",
     "category": "绝境求生",
     "characterId": "kazami_kazuki",
     "outfitId": "white_dress",
     "coverageTags": [
       "snow"
     ],
-    "description": "白雪覆盖的荒凉雪山山脊之巅，狂暴的暴风雪呼啸撕扯着天地。一姬踏在深厚的积雪之中，不仅毫无畏惧，反而在风雪中心停步侧身回眸。雪花沾落在她如瀑布般的长长银发与长长睫毛上，深红色的眼眸在纯白的世界中璀璨如火，展现出与天地抗争的超越性生命力量。",
-    "location": "暴风雪席卷的陡峭雪山山脊",
-    "action": "在深雪中独立驻足侧身回眸，风雪撕扯长发与白裙，红瞳如炬傲雪凌霜",
+    "description": "暴风雪席卷陡峭雪山山脊，她蹲伏在背风的黑色玄武岩凹处稳住重心，一手按住冰岩边缘，冷静偏头望向风雪翻涌的深谷。",
+    "location": "暴风雪席卷的高耸雪山山脊",
+    "action": "蹲伏在山脊背风的黑色冰岩旁，单手按住结霜岩角，偏头冷静望向飞雪笼罩的深渊山谷",
     "timeOfDay": "白天",
-    "lighting": "暴风雪中极高亮度的白光漫射与冷冽灰影",
-    "camera": "full body, 3/4 dynamic perspective, majestic snowscape scale",
-    "mood": "傲岸超凡",
+    "lighting": "雪云裂隙透下的冷冽白光锐利勾勒雪脊棱线，呼啸风雪在逆光中化作斜飞银丝",
+    "camera": "低角度广角构图，放大险峻山脊与翻滚风雪的压迫纵深",
+    "mood": "冷峻决绝、绝境孤傲、风雪凛冽",
     "sceneTags": [
       "snow",
       "snowstorm",
@@ -31,20 +31,72 @@
       "very_long_hair",
       "red_eyes"
     ],
-    "promptProse": "Kazuki pauses on the snowy ridge and looks back, holding her ground as the blizzard whips her hair and white dress.",
+    "promptProse": "She crouches steadily in the lee of a jagged ice-crusted rock outcrop along a steep alpine ridge, bracing one hand on frozen stone while looking sideways over a churning snowy gorge. Foreground props include half-buried steel trekking poles, a frost-encrusted canvas rucksack, and wind-scoured blue glacier ice. Natural mountain clutter shows jagged loose slate shards, drifting powdery snow plumes, and crystalline rime coating dark rock faces. Sheer snow-blasted peaks tower along the left frame while endless swirling blizzard clouds sweep across the vast right valley. Stark silver skylight slices diagonally through icy blue mist as spindrift whips horizontally past the ridge, captured in a dramatic low-angle wide shot.",
     "promptTokens": [
-      "looking back",
-      "snow",
-      "mountain",
-      "blizzard",
-      "full body",
-      "standing",
-      "windblown hair",
-      "windblown clothes",
-      "reflected light"
+      "crouching on rock",
+      "looking sideways",
+      "snowy mountain ridge",
+      "jagged basalt",
+      "blue glacier ice",
+      "trekking poles",
+      "canvas rucksack",
+      "rime frost",
+      "slate shards",
+      "snowy gorge",
+      "blizzard clouds",
+      "swirling spindrift",
+      "sheer alpine peaks",
+      "icy blue mist",
+      "stark silver light",
+      "high wind",
+      "dramatic survival",
+      "wild ridge",
+      "horizontal snow",
+      "cold starkness",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "high contrast",
+      "crisp frost texture"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
-    "animaCaption": "She holds her ground on the ridge while the blizzard pulls at her hair and white dress."
+    "recommendedSize": "1536x960",
+    "animaCaption": "She crouches beside an ice-crusted rock on a steep snowy ridge, bracing one hand and looking sideways across a storm-filled gorge. Steel trekking poles, a canvas rucksack, and blue glacier ice rest nearby. Loose slate shards and thick rime frost encrust the rocks. Jagged peaks rise on the left while swirling blizzard clouds engulf the right valley. Cold silver skylight cuts starkly through icy blue mist as powdery spindrift whips fiercely sideways, framed in a dramatic low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "frost-encrusted canvas rucksack and poles",
+        "bbox": [
+          0.64,
+          0.08,
+          0.92,
+          0.36
+        ]
+      },
+      {
+        "caption": "jagged ice-crusted basalt rock outcrop",
+        "bbox": [
+          0.16,
+          0.02,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "swirling blizzard clouds over deep gorge",
+        "bbox": [
+          0.1,
+          0.68,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

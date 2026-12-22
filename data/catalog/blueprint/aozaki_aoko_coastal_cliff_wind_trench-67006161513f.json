@@ -1,47 +1,59 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_coastal_cliff_wind_trench",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2680,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "aozaki_aoko_coastal_cliff_wind_trench",
     "characterId": "aozaki_aoko",
     "outfitId": "traveler_trench_coat",
-    "title": "苍崎青子 · 沿海断崖的风衣长风孤傲",
+    "title": "苍崎青子 · 沿海断崖的晚风远眺",
     "category": "都市风景",
-    "description": "三咲町郊外俯瞰大海的陡峭断崖上，晚风猎猎。青子身穿敞开的经典卡其色长风衣，内穿贴身黑色高领衫与紧身牛仔裤。海浪拍打悬崖掀起千堆雪，落日晚霞染红了半边苍穹。她单手按住被风狂乱吹卷的赤红长发，眼眸如鹰隼般锐利从容，向你展露出作为旅途行者的绝世英姿与无拘无束的自由灵魂。",
-    "recommendedSize": "832x1216",
-    "location": "coastal cliff overlooking churning ocean waves under sunset sky",
-    "action": "她单手按住被风狂乱吹卷的赤红长发，眼眸如鹰隼般锐利从容",
+    "description": "海浪翻涌的黄昏断崖边，她坐在风化的护栏石阶上，单手轻按被海风吹乱的发丝，静静远眺染成绯金色的海面与云层。",
+    "recommendedSize": "1536x960",
+    "location": "俯瞰翻涌海浪的夕阳沿海断崖",
+    "action": "坐在沿海断崖护栏石阶上单手按住发丝，远眺夕阳海面",
     "timeOfDay": "sunset",
-    "lighting": "dramatic golden and crimson sunset rays cutting through sea mist",
-    "camera": "full body, heroic low-angle three-quarter shot from below against the sunset cliff",
-    "mood": "端庄与快意",
-    "promptProse": "Captured from a striking low three-quarter full-body angle looking up against the blazing coastal sunset, Aozaki Aoko stands proudly on the cliff edge while ocean winds billow her open trench coat and sweep her long red hair aside, framing her fierce, confident expression.",
+    "lighting": "海平面落日洒下炽烈橘金逆光，礁岩暗面呈现深蓝海雾冷调",
+    "camera": "低角度广角斜侧拍，辽阔海岸线纵深",
+    "mood": "孤傲、辽阔、自由",
+    "promptProse": "She sits perched on a weathered concrete coastal cliff step with one palm tucked beside her face against the wind, looking far out across the churning sunset sea. A rusted iron guardrail, wind-bent tufts of pale sea grass, and jagged dark basalt rocks frame the cliffside edge next to her. Scattered dry pebbles, salt-crusted cracks in the stone, and a stray dry leaf cling to the weathered concrete step near her feet. Rolling crimson waves break far below along the left horizon, while distant steep headlands and towering amber cumulus clouds fill the right background. Blazing sunset rim light contrasts against cool steel-blue sea spray shadows as wind whips grass blades in a low-angle candid wide shot.",
     "promptTokens": [
-      "red hair",
-      "long hair",
-      "trench coat",
-      "open coat",
-      "jeans",
-      "collarbone",
-      "cliff",
-      "ocean",
-      "waves",
-      "sunset",
-      "golden hour",
-      "wind",
-      "intense look",
-      "looking at viewer",
-      "low angle",
-      "from below",
+      "sitting on stone step",
+      "hand near face",
+      "looking at horizon",
+      "off-camera gaze",
+      "photo background",
+      "coastal cliff",
+      "sunset ocean",
+      "churning waves",
+      "rusted iron guardrail",
+      "windswept sea grass",
+      "basalt rocks",
+      "weathered concrete",
+      "dry pebbles",
+      "salt-crusted cracks",
+      "distant headlands",
+      "amber cumulus clouds",
+      "strong sea wind",
+      "crimson horizon",
+      "sunset rim light",
+      "steel-blue shadows",
+      "sea spray mist",
+      "vast solitude",
+      "dramatic coast",
+      "open air",
+      "low-angle wide shot",
       "three-quarter view",
-      "full body"
+      "candid composition",
+      "depth of field",
+      "cinematic landscape",
+      "realistic outdoor"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shot from a heroic low three-quarter angle from below atop the rugged coastal cliff, Aoko stands tall as the ocean gale whips her open trench coat and long red hair against a blazing golden sunset. Her intense, untamed gaze commands the horizon above crashing waves.",
+    "animaCaption": "She sits on a weathered concrete step overlooking a coastal cliff, raising one hand gently against the breeze while gazing out at the sunset sea. A rusted iron guardrail, windswept sea grass, and dark basalt stones mark the cliff edge beside her. Loose pebbles, salt-weathered cracks, and dry blades rest scattered along the stone near her feet. Churning orange-lit waves roll along the left horizon, while distant rocky headlands rise beneath glowing clouds on the right. Warm amber rim light contrasts sharply with cool slate-blue ocean shadows in a low-angle candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -58,6 +70,41 @@
       "from_below",
       "three_quarter_view",
       "full_body"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "rusted iron guardrail and windswept sea grass on cliffside",
+        "bbox": [
+          0.44,
+          0.68,
+          0.92,
+          0.97
+        ]
+      },
+      {
+        "caption": "churning sunset ocean waves stretching across left horizon",
+        "bbox": [
+          0.1,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "distant rocky headland rising under glowing amber clouds",
+        "bbox": [
+          0.08,
+          0.69,
+          0.42,
+          0.97
+        ]
+      }
     ]
   }
 }

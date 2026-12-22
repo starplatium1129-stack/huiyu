@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "w_arknights_balcony_wind",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2945,
   "createdAt": "2026-11-04T04:28:09.832851600+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "w_arknights_balcony_wind",
     "characterId": "w_arknights",
     "outfitId": "balcony_silver",
-    "title": "W / 维什戴尔 · 露台上的悄悄话",
+    "title": "W / 维什戴尔 · 高空露台的夜风轻笑",
     "category": "亲密时刻",
-    "description": "她搭着栏杆凑近，像要说什么秘密，却先笑了：“放心，这次你可以猜得再大胆一点。”",
+    "description": "夜晚的工业风高空露台猎猎起风，远处城市霓虹在低空雾霭中闪烁。她俯身倚靠在冰冷钢制护栏上，侧颜望向夜风中的城市远景勾起一抹狡黠轻笑。",
     "location": "露台",
-    "action": "俯身靠栏，侧头注视镜头",
+    "action": "俯身倚靠在工业风高空露台护栏上，侧颜望向夜风中的城市远景坏笑",
     "timeOfDay": "夜晚",
-    "lighting": "露台灯与远处城市灯火",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "cool neon-blue skyline haze contrasting with harsh amber industrial balcony bulkhead lamp",
+    "camera": "low-angle diagonal wide shot, expansive urban night depth of field",
+    "mood": "rebellious, breezy, electric night",
     "sceneTags": [
       "leaning on railing",
       "leaning toward viewer",
@@ -28,33 +28,78 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "Leaning over an industrial high-rise balcony railing, Sarkaz mercenary W leans in close toward the viewer with her trademark sharp-toothed mischievous grin. Night winds whip through her short white hair and coat tassels, while below them, the vast cybernetic metropolis of neon signs, illuminated highways, and drifting airships casts vibrant reflections in her glowing crimson eyes.",
-    "animaCaption": "Resting her forearms on the high-rise balcony railing, she leans close with a tilted head and sharp mischievous grin as night wind whips her hair. Warm terrace light and distant city lights shimmer across the skyline.",
+    "promptProse": "She leans her forearms casually across the cold riveted steel railing of a high-altitude industrial terrace, turning her profile sideways with a wicked half-smile as she surveys the sprawling night skyline. On the grated metal floor beside her stand an empty tin ammo crate repurposed as a side seat, a scratched steel thermos, and a small windproof lighter resting on the ledge. Gritty rooftop clutter appears naturally, including coiled caution tape, two weathered ventilation ducts, and scattered soot specks carried by the gust. To the left, concrete support pillars and an amber caged bulkhead lamp cast harsh orange light, while the right plunges into shimmering cyan tower beacons and distant highway light trails drifting beneath misty clouds. Sharp wind motion ripples the haze as dramatic amber and electric-blue rim lighting frames the terrace from a low-angle diagonal wide shot.",
+    "animaCaption": "She leans both forearms on the weathered steel railing of a high industrial balcony, gazing sideways in profile toward the glowing night city with a mischievous smirk. A dented steel thermos, a tin utility crate, and a metallic lighter rest nearby on the ledge. Exposed conduit pipes, peeling concrete, and scattered rooftop grit line the floor grating. A caged amber bulkhead lamp illuminates the concrete pillar on the left, while towering skyline beacons and misty neon streaks stretch across the right. Gusting night air sweeps past in a sharp contrast of orange and cool blue from a low-angle diagonal wide view.",
     "promptTokens": [
-      "balcony",
       "leaning on railing",
-      "leaning forward",
-      "head tilt",
-      "mischievous grin",
-      "looking at viewer",
-      "wind",
-      "floating hair",
-      "cityscape",
-      "city lights",
-      "outdoors",
-      "night",
-      "warm lighting",
-      "rim lighting",
-      "upper body",
-      "dutch angle"
+      "profile view",
+      "looking sideways",
+      "looking at skyline",
+      "mischievous smirk",
+      "industrial steel balcony",
+      "riveted metal railing",
+      "grated metal floor",
+      "caged amber bulkhead lamp",
+      "concrete pillar",
+      "dented steel thermos",
+      "utility tin crate",
+      "windproof metal lighter",
+      "exposed conduit pipes",
+      "ventilation ducts",
+      "sprawling night skyline",
+      "distant neon haze",
+      "highway light trails",
+      "misty night clouds",
+      "gusting wind",
+      "orange blue lighting contrast",
+      "urban dystopian mood",
+      "low-angle shot",
+      "diagonal wide shot",
+      "depth of field",
+      "cinematic rim light"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a caged amber industrial bulkhead lamp mounted on a weathered concrete pillar",
+        "bbox": [
+          0.1,
+          0.04,
+          0.44,
+          0.22
+        ]
+      },
+      {
+        "caption": "a sprawling night city skyline glowing with misty blue tower beacons",
+        "bbox": [
+          0.12,
+          0.66,
+          0.7,
+          0.96
+        ]
+      },
+      {
+        "caption": "a dented steel thermos and utility tin crate on grated metal flooring",
+        "bbox": [
+          0.64,
+          0.16,
+          0.88,
+          0.34
+        ]
+      }
+    ]
   }
 }

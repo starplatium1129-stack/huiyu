@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "matsushima_michiru_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3530,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-11-29T15:09:17.226807400+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "matsushima_michiru_lingerie_whisper",
     "characterId": "matsushima_michiru",
-    "title": "松岛满 · 柠檬汽水与假装傲慢",
+    "title": "柠檬汽水与宿舍夜灯",
     "category": "私密内衣",
-    "action": "双手叉腰站在床铺前，金色双马尾甩动，挺起胸脯却瞬间泄气红了脸，转过身双手捂脸偷瞄，嘴硬地嚷嚷，脚趾在软垫上不自在地抠紧。",
-    "location": "美滨学园女生宿舍，桌上摆着柠檬汽水拉环罐与彩色维生素软糖",
+    "action": "屈膝坐在床沿软垫上，双手抱着淡黄抱枕，偏头望向书桌旁的闹钟与汽水罐",
+    "location": "桌上摆着柠檬汽水罐与彩色软糖的美滨学园女生宿舍",
     "timeOfDay": "午夜突击查房时刻",
-    "lighting": "天花板吸顶灯的纯白荧光与书桌台灯形成明亮清爽的现代卧室采光",
-    "camera": "medium shot, slightly high-angle three-quarter dorm-desk view under bright study lamplight",
-    "mood": "笨拙金发傲娇的滑稽与纯情，元气搞怪又极度惹人喜爱",
+    "lighting": "夹式小台灯散发出温暖鹅黄光圈，窗外校园路灯透过米白窗帘染上淡青夜色",
+    "camera": "略高侧角广角构图，借凌乱可爱的书桌小物与软垫前景传递生活化青春气息",
+    "mood": "俏皮、轻快、带着深夜偷吃零食小秘密的松弛感",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "美滨学园女生宿舍，桌上摆着柠檬汽水拉环罐与彩色维生素软糖。双手叉腰站在床铺前，金色双马尾甩动，挺起胸脯却瞬间泄气红了脸，转过身双手捂脸偷瞄，嘴硬地嚷嚷，脚趾在软垫上不自在地抠紧。 她微微抬眸轻语——“哼！这可是本小姐作为完美金发傲娇的终极睡衣装扮！雄二你那是什么眼神啊！给我好好夸我啊！”",
+    "description": "午夜安静的女生宿舍内，书桌上摆着拉环汽水罐与彩色软糖罐，她跪坐在床沿软垫边，双手轻捧暖黄抱枕，视线羞怯地撇向一侧书架。",
     "outfitId": "lemon_dot_camisole",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,28 +41,41 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "sitting",
-      "chair",
-      "pout",
-      "heavy blush",
-      "looking at viewer",
-      "desk",
-      "soda can",
-      "candy",
-      "bedroom",
-      "desk lamp",
-      "night",
-      "indoors",
-      "medium shot",
-      "slightly high angle",
-      "three-quarter view"
+      "sitting on cushion",
+      "hugging pillow",
+      "looking to the side",
+      "off-camera gaze",
+      "dorm room",
+      "wooden study desk",
+      "lemon soda can",
+      "gummy candy jar",
+      "clip-on desk lamp",
+      "alarm clock",
+      "sticky notes",
+      "pencil case",
+      "open comic book",
+      "soft blanket",
+      "pale window curtains",
+      "crowded bookshelf",
+      "wooden bed frame",
+      "warm yellow light",
+      "cool streetlight tint",
+      "campus night",
+      "playful clutter",
+      "everyday realism",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cozy mood",
+      "photo background"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Captured from a cute slightly high three-quarter perspective beside her bright dorm desk at night, Michiru sits backwards straddling her study chair in her lemon-yellow white-polka-dot ruffled camisole and bloomer shorts, glaring sideways with puffed, heavily blushed cheeks next to lemon soda and candy.",
-    "animaCaption": "Viewed from a playful slightly high three-quarter angle beside her cluttered Mihama dorm study desk at night, Michiru straddles her chair backwards in a lemon-yellow polka-dot ruffled camisole and puff bloomer shorts. Beside an open lemon soda can and gummy packets, she puffs her cheeks in a deeply blushing tsundere pout under the desk lamp.",
+    "promptProse": "She sits tucked up on a soft floor cushion beside the bed, hugging a plush pale pillow against herself while glancing away sideways toward the glowing bedside alarm clock. A cluttered wooden study desk dominates the midground with an opened lemon soda can, a glass jar of colorful vitamin gummies, and a clip-on desk lamp. Scattered sticky notes, a pastel pencil case, and a paperback comic book turned face-down clutter the corner near her feet. To the left pale curtains cover a dorm window glowing faintly with campus streetlights, on the right a neatly stacked bookshelf rises beside the wall, and the low wooden bed frame spans the background. Warm buttery desk light contrasts softly with cool midnight blue window tint as tiny fizz bubbles pop silently in the glass, captured in a slightly elevated candid wide shot with natural depth of field.",
+    "animaCaption": "She sits tucked onto a soft cushion beside the dorm bed, hugging a pale pillow while glancing sideways at a glowing bedside alarm clock. A wooden study desk carries an opened lemon soda can, a jar of colorful gummy candies, and a warm clip-on desk lamp. Sticky notes, a pastel pencil case, and an open face-down comic book rest casually near her feet. Pale curtains filter streetlight glow on the left, a crowded bookshelf fills the right, and the bed frame anchors the background. Warm buttery lamp light meets cool night tint through the blinds, framed in a slightly elevated candid wide shot.",
     "nsfwTokens": [
       "yellow camisole",
       "polka dot",
@@ -73,6 +86,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a bright lemon-yellow white-polka-dot ruffled camisole paired with high-waisted ruffled bloomer shorts, showing her bare shoulders and legs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a wooden study desk with a lemon soda can and colorful gummy jar",
+        "bbox": [
+          0.46,
+          0.66,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "pale dorm window curtains glowing softly with cool exterior streetlight",
+        "bbox": [
+          0.06,
+          0.04,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "a glowing bedside alarm clock and comic book near the floor edge",
+        "bbox": [
+          0.64,
+          0.08,
+          0.86,
+          0.26
+        ]
+      }
+    ]
   }
 }

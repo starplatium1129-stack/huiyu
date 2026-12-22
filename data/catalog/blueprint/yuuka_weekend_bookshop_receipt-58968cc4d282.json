@@ -1,42 +1,53 @@
 {
   "kind": "blueprint",
   "id": "yuuka_weekend_bookshop_receipt",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 947,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "characterId": "hayase_yuuka",
     "outfitId": "casual_date",
     "id": "yuuka_weekend_bookshop_receipt",
     "title": "优香 · 周末书店的小票",
     "category": "现代日常",
-    "location": "街角书店门外",
+    "location": "阳光温暖的街角书店门外长椅",
     "timeOfDay": "下午",
-    "mood": "轻快认真",
-    "description": "周末的街角书店门外，优香穿着米色风衣、奶油色高领毛衣和藏青格裙，肩上挎着小黑包。她一手抱住刚买的两本书，另一手看着收据核对金额，确认无误后露出轻松的笑容——「书买到了，预算也正好。接下来可以慢慢逛回去。」",
-    "action": "站在书店门外，一手抱住两本书，另一手查看收据",
-    "promptProse": "Standing just outside a corner neighborhood bookstore on a weekend afternoon in her cropped camel jacket, ivory blouse, and navy A-line skirt, Yuuka tucks two newly purchased books securely against one arm with a small black bag slung at her shoulder. With her free hand, she holds up the printed paper receipt to verify the total, relaxing into a satisfied, pleased smile once every yen balances with her budget. Gentle afternoon daylight reflects off the bookstore display window and warms the quiet streetfront.",
+    "mood": "认真、踏实、充满精打细算可爱生活感的周末午后",
+    "description": "下午阳光舒朗的街角书店门外，她坐在木质长椅上，膝上叠着两本刚买的新书，低头认真捏着长长的小票纸条逐行核算金额。",
+    "action": "端坐在书店门外木椅上，一手扶住膝头两本牛皮纸包书，另一手拿着细长纸质收据低头认真核对数字",
+    "promptProse": "She sits on a wooden bench outside a sunny corner bookshop, balancing two kraft-wrapped books across her lap while looking down at a long paper receipt held between her fingers. Next to her sit a small ceramic potted olive tree, a woven chalkboard A-frame sign placed by the curb, and a brass-framed shop window glowing inside. Street details include dry leaves swept near the bench legs, faint shoe scuffs across sunlit concrete tiles, and a paper bookmark corner peeking sout of the top book. To the left, tall wooden glass doors reveal stacked interior shelves; to the right, a quiet brick sidewalk curves beside parked bicycles; behind, warm sunlit storefront awnings line the peaceful avenue. Crisp afternoon sunlight contrasts with shaded window glass as soft tree shadows shift lazily across the receipt paper, in a selevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "holding book",
-      "book",
-      "paper",
-      "shoulder bag",
-      "gentle smile",
-      "bookstore",
-      "storefront",
-      "shop window",
-      "street",
-      "outdoors",
-      "afternoon",
-      "warm sunlight",
-      "three quarter view",
-      "medium shot"
+      "sitting on wooden bench",
+      "looking down at receipt",
+      "long paper receipt",
+      "two wrapped books",
+      "kraft paper book covers",
+      "corner bookshop exterior",
+      "potted olive tree",
+      "chalkboard A-frame sign",
+      "brass-framed window",
+      "dry fallen leaves",
+      "sunlit concrete tiles",
+      "peeking paper bookmark",
+      "wooden glass doors",
+      "interior book shelves",
+      "brick sidewalk",
+      "parked bicycles",
+      "storefront fabric awnings",
+      "peaceful weekend avenue",
+      "afternoon natural sunlight",
+      "soft glass reflections",
+      "dappled tree shadows",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "tidy cozy afternoon",
+      "photo background"
     ],
-    "camera": "three quarter view, medium shot",
-    "lighting": "书店橱窗前温和的午后日光",
-    "recommendedSize": "1152x1536",
+    "camera": "略微抬高的斜侧广角，自然带出书店复古橱窗、盆栽与安静街角",
+    "lighting": "下午明朗暖阳透过遮阳篷洒在木椅与纸页上，店门内透出舒适的暖黄灯光与玻璃反光",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -60,6 +71,41 @@
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Outside the corner bookstore in her camel jacket and navy A-line skirt, Yuuka hugs two new books against one arm while checking the paper receipt in her other hand with a satisfied smile. Soft afternoon daylight glows across the bookshop display window."
+    "animaCaption": "She sits neatly on a wooden bench outside a corner bookshop, balancing two kraft-wrapped books on her lap while looking down at a long receipt. A potted olive tree, a chalkboard A-frame sign, and a brass-framed window sit nearby. Dry leaves, concrete scuffs, and a peeking bookmark add realistic charm. Tall wooden doors show shelves left, a brick sidewalk passes bicycles right, and sunny awnings line the lane behind. Crisp sun meets soft glass reflections in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "chalkboard A-frame sidewalk sign",
+        "bbox": [
+          0.54,
+          0.68,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "potted ceramic olive tree",
+        "bbox": [
+          0.34,
+          0.1,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "long paper receipt strip",
+        "bbox": [
+          0.4,
+          0.42,
+          0.6,
+          0.56
+        ]
+      }
+    ]
   }
 }

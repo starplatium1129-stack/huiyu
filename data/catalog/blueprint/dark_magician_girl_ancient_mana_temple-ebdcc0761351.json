@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_ancient_mana_temple",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19104,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-08T12:02:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "dark_magician_girl_ancient_mana_temple",
     "characterId": "dark_magician_girl",
-    "title": "黑魔导女孩 · 古埃及星夜神殿与玛娜的祈愿",
+    "title": "黑魔导女孩 · 星夜神殿与金色光球",
     "category": "奇幻",
-    "action": "立于古埃及砂岩回廊柱间，双手轻捧悬浮金色魔导光球仰望星河",
-    "location": "俯瞰尼罗河星夜的古埃及王宫砂岩神殿回廊",
+    "action": "跪坐于刻满象形文字的砂岩矮台上，双手轻拢悬浮的金色魔导光球，仰首望向星河",
+    "location": "俯瞰尼罗河星夜的古埃及砂岩神殿回廊",
     "timeOfDay": "星夜",
-    "lighting": "掌心暖金魔力微光与神殿铜炉火光交织，深邃靛蓝银河与月色勾勒远景轮廓",
-    "camera": "wide shot, rule of thirds, atmospheric architectural framing",
-    "mood": "神秘庄严、带着三千年思念与祈愿的温柔辉光",
+    "lighting": "璀璨金色魔法光球自掌心照亮四周石柱浮雕，与清冷宝蓝星夜形成梦幻对撞",
+    "camera": "微低角度广角构图，突出巨型石柱阵与尼罗河星夜纵深，宽画幅",
+    "mood": "神秘、圣洁、充满魔力",
     "adult": false,
     "sampleRating": "All",
     "kreaStyleHint": "fantasy_painting",
     "animaStyleHint": "fantasy_painting",
-    "description": "三千年前的古埃及王宫高台之上，晚风掠过刻满象形文字的宏伟砂岩列柱，远方尼罗河在银河倒影下静静流淌。化回学徒玛娜装束的她赤足轻步于石阶之上，双手捧起一枚缓缓旋转的金色魔导光球。跳动的铜炉火光映亮她额间金饰与澄澈绿瞳，仿佛正将一份跨越千年的守护祈愿悄悄托付给星夜。",
+    "description": "尼罗河畔的古埃及砂岩神殿在星夜下静穆壮丽，她安静跪坐在巨柱阴影间的石台上，双手轻捧悬浮金色光球仰望漫天星河。",
     "outfitId": "egyptian_mana",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic",
       "story"
@@ -38,22 +38,32 @@
       "mystical"
     ],
     "promptTokens": [
-      "ancient egyptian temple",
-      "sandstone columns",
-      "hieroglyphs",
-      "temple terrace",
-      "standing",
-      "holding magic orb",
-      "golden light orb",
+      "kneeling",
       "looking up",
-      "gentle wistful smile",
-      "fire braziers",
-      "starry night sky",
-      "moonlit river valley",
-      "warm golden rim light",
-      "floating light particles",
-      "wide shot",
-      "rule of thirds",
+      "ancient temple",
+      "sandstone pillars",
+      "floating golden orb",
+      "magic light",
+      "hieroglyphics",
+      "bronze brazier",
+      "lotus petals",
+      "clay vessels",
+      "stone dust",
+      "Nile river",
+      "distant pyramids",
+      "Milky Way",
+      "starry night",
+      "desert night",
+      "warm gold glow",
+      "midnight blue shadows",
+      "floating sparks",
+      "mystical atmosphere",
+      "ancient Egypt",
+      "fantasy shrine",
+      "grand architecture",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
       "depth of field"
     ],
     "negativeTokens": [
@@ -61,10 +71,45 @@
       "witch hat",
       "modern clothes"
     ],
-    "promptProse": "Framed off-center in a sweeping wide shot along an ancient Egyptian sandstone colonnade overlooking a moonlit desert river valley, Mana stands between carved hieroglyphic pillars cradling a softly hovering golden orb of magic light with a gentle, wistful smile. Flickering temple braziers cast warm golden rim light against the vast indigo starry sky.",
-    "animaCaption": "In a wide rule-of-thirds shot between towering sandstone temple pillars under a starry night sky, she stands cupping a glowing golden magic orb with a gentle smile in warm brazier light.",
+    "promptProse": "She kneels gracefully on a low carved sandstone platform between colossal temple pillars, cupping a floating golden orb of gentle arcane light in both palms while looking up toward a vast river of stars. Hieroglyphic wall reliefs, flickering bronze oil braziers, and scattered lotus petals frame the foreground and midground. Ancient temple details include weathered clay vessels, faded lapis stone dust, and smooth river pebbles tucked near step joints. Towering lotus-crowned columns march down the left colonnade, the dark shimmering Nile glides quietly on the right, and distant desert pyramids silhouette beneath the Milky Way behind. Warm radiant gold glow cuts brilliantly through cool midnight-blue shadows as golden sparks drift upward, seen from a low-angle three-quarter candid wide shot.",
+    "animaCaption": "She kneels gracefully on a carved sandstone platform between colossal temple pillars, looking up toward bright stars while cupping a floating golden orb. Ancient hieroglyphic reliefs, flickering bronze oil braziers, and scattered lotus petals anchor the midground. Quiet temple details include weathered clay vessels, lapis stone dust, and smooth river pebbles. Towering lotus-crowned columns march left, the dark shimmering Nile gleams right, and distant desert pyramids silhouette beneath the Milky Way behind. Warm golden magic contrasts sharply with cool indigo night as sparks float, in a low-angle candid wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "floating luminous golden arcane orb hovering with drifting sparks",
+        "bbox": [
+          0.34,
+          0.42,
+          0.52,
+          0.6
+        ]
+      },
+      {
+        "caption": "carved sandstone pillar covered in ancient hieroglyphic reliefs",
+        "bbox": [
+          0.04,
+          0.04,
+          0.9,
+          0.26
+        ]
+      },
+      {
+        "caption": "flickering bronze temple oil brazier beside clay vessels",
+        "bbox": [
+          0.54,
+          0.7,
+          0.88,
+          0.92
+        ]
+      }
+    ]
   }
 }

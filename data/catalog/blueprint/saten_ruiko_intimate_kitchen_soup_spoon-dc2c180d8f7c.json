@@ -1,47 +1,95 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_intimate_kitchen_soup_spoon",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2040,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "characterId": "saten_ruiko",
     "outfitId": "weekend_salopette",
     "id": "saten_ruiko_intimate_kitchen_soup_spoon",
-    "title": "佐天泪子 · 宿舍厨房并肩的试喝心动",
+    "title": "佐天泪子 · 宿舍厨房的试喝热汤",
     "category": "私密温存",
-    "description": "狭小却井井有条的单身公寓厨房里，砂锅正咕嘟咕嘟翻滚着暖胃的味噌蔬菜汤。泪子系着格子围裙，用木勺轻轻盛起一小口汤，小心翼翼地吹去热气后递到少年唇边。在两人极其贴近的目光对视中，泪子的长睫毛微微轻颤，嘴角扬起全世界最温暖治愈的笑意。",
-    "recommendedSize": "832x1216",
-    "location": "cozy small apartment kitchen",
-    "action": "在两人极其贴近的目光对视中，泪子的长睫毛微微轻颤，嘴角扬起全世界最温暖治愈的笑意",
+    "description": "黄昏温暖的小公寓厨房，灶台炖锅冒着轻柔热气。她轻倚在傍晚厨房灶台旁举起盛满热汤的木勺，低头轻轻吹散热气微笑。",
+    "recommendedSize": "1536x960",
+    "location": "黄昏暖灯下的温馨小公寓厨房",
+    "action": "倚在傍晚小厨房灶台旁举起盛满热汤的木勺，低头轻轻吹散热气微笑",
     "timeOfDay": "dusk",
-    "lighting": "warm golden kitchen light illuminating steam",
-    "camera": "close-up",
-    "mood": "温存与治愈",
-    "promptProse": "In a cozy apartment kitchen at dusk, Saten Ruiko offers a spoonful of warm homemade soup toward the viewer, gently blowing away the steam. In her plaid apron and black hair flower, her hazel eyes glow with wholesome, heartfelt domestic affection.",
+    "lighting": "油烟机暖黄小灯与窗外蓝紫黄昏微光交织",
+    "camera": "略高斜侧厨房过道广角，前景调味瓶微虚",
+    "mood": "烟火温馨、邻家治愈",
+    "promptProse": "She leans comfortably sideways against the tiled counter edge of a compact apartment kitchen, lifting a wooden ladle brimming with steaming golden broth while looking down to blow gently across the surface with a bright smile. An enameled cream cooking pot bubbles softly on the gas burner beside a dark cedar chopping board holding sliced pale scallions. Splashed broth droplets, two small glass spice jars, a slightly damp folded dishcloth, and a ceramic spoon rest crowd the narrow stainless ledge. On the left, a small sliding kitchen window lets cool violet twilight drift across hanging aluminum utensils, while on the right pale tiled walls hold a dish drying rack beside warm recessed overhead light. Cozy amber stove light contrasts naturally against cool evening window tones as billowing steam coils gracefully upward, captured from a slightly elevated candid wide angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "plaid apron",
-      "cooking",
-      "wooden spoon",
-      "feeding",
-      "steaming soup",
-      "clay pot",
-      "kitchen",
-      "looking at viewer",
-      "warm smile",
-      "blush",
-      "warm lighting",
-      "close-up",
-      "eye level",
-      "pov"
+      "leaning on kitchen counter",
+      "holding wooden ladle",
+      "blowing on soup",
+      "looking down",
+      "gentle smile",
+      "off-camera gaze",
+      "steaming golden broth",
+      "cream enamel pot",
+      "gas stove burner",
+      "rising thick steam",
+      "cedar chopping board",
+      "sliced green scallions",
+      "glass spice jars",
+      "folded dishcloth",
+      "ceramic spoon rest",
+      "hanging metal utensils",
+      "small dusk window",
+      "white kitchen tiles",
+      "dish drying rack",
+      "small apartment kitchen",
+      "amber range hood light",
+      "violet twilight contrast",
+      "lived-in home warmth",
+      "glossy stainless ledge",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Holding out a wooden spoon of steaming miso soup in the cozy kitchen, she gently blows across the broth while meeting your eyes with a warm, blushing smile. Golden kitchen light catches the curling steam between you.",
+    "animaCaption": "She leans casually beside the tiled counter of a small kitchen, raising a wooden ladle of steaming soup while blowing gently and smiling downward. A speckled enamel pot simmers softly next to chopped scallions on a cutting board. Tiny spice jars, a folded dishcloth, and a white ceramic spoon rest line the metal edge. On the left, twilight peeks through a compact window past hanging tools, while dish racks and clean tiles warm softly rightward. Golden hood light blends with cool dusk shadows as fragrant steam rises, framed in an elevated candid wide view.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.87,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "cream enameled cooking pot simmering softly with thick billowing golden steam",
+        "bbox": [
+          0.56,
+          0.44,
+          0.86,
+          0.72
+        ]
+      },
+      {
+        "caption": "wooden cutting board holding freshly sliced green scallions beside small spice jars",
+        "bbox": [
+          0.64,
+          0.72,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "small kitchen window glowing softly with deep violet evening dusk sky",
+        "bbox": [
+          0.1,
+          0.04,
+          0.56,
+          0.24
+        ]
+      }
+    ]
   }
 }

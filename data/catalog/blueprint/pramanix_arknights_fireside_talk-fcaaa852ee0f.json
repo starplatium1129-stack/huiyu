@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "pramanix_arknights_fireside_talk",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2855,
   "createdAt": "2026-11-04T04:07:12.451480400+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "pramanix_arknights_fireside_talk",
     "characterId": "pramanix_arknights",
     "outfitId": "hearth_burgundy",
-    "title": "初雪 · 炉火旁的约定",
+    "title": "初雪 · 炉火旁的暖饮静坐",
     "category": "亲密时刻",
-    "description": "炉火映在杯沿。她向你靠近一点，轻声问明天能否只陪她走一段路，得到回答后才露出笑意。",
-    "location": "山间壁炉旁",
-    "action": "双手捧杯，微微倾身看向镜头",
+    "description": "冬夜山间木屋壁炉燃烧正旺，橙红火光铺满地面厚毯。她安静坐在壁炉前厚羊毛毯上双手捧着热香料饮，静静凝望跳动的火苗。",
+    "location": "燃着柴火的山间木屋壁炉前",
+    "action": "坐在壁炉前厚羊毛毯上双手捧着热香料饮，静静凝望跳动的壁炉火苗",
     "timeOfDay": "夜晚",
-    "lighting": "壁炉暖光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "跳动炉火的琥珀橙光与木屋深处冷蓝夜影",
+    "camera": "略低侧后方三分之二广角，炉火柔和溢光",
+    "mood": "安详温暖、神圣静谧",
     "sceneTags": [
       "sitting",
       "holding cup",
@@ -29,32 +29,81 @@
       "night",
       "medium close-up"
     ],
-    "promptProse": "Sitting gracefully on a thick sheepskin rug beside a roaring stone fireplace in a mountain sanctuary, Pramanix cradles a steaming stoneware mug of spiced winter cider, leaning closer with an affectionate, tranquil smile. Dancing firelight casts amber warmth over her soft silver hair and patterned knit shawl, while outside the timber walls, a silent blizzard blankets the dark pine forest.",
-    "animaCaption": "Cradling a steaming stoneware mug in both hands beside the stone hearth, she leans slightly closer and meets the viewer's gaze with a soft, inviting smile. Dancing amber firelight warms her knit shawl in the quiet night.",
+    "promptProse": "She sits cross-legged on a thick cream woven wool rug before a crackling stone hearth, cupping a steaming earthenware mug of spiced drink in both hands while gazing steadily into the dancing orange flames. A small silver bell rests quietly on a carved cedar side stool, and a shallow basket of split birch logs sits near the soot-darkened hearth edge. Scattered pine cones, fine pale ash flecks on dark slate tiles, and a folded plaid blanket trail softly behind her knees. On the left, rough granite fireplace stones glow vividly under stacked embers, while on the right timber wall beams and a frosted mullioned window frame pale snowy night outside. Flickering amber firelight carves crisp highlights across deep indigo shadows as drifting embers curl upward, captured from a slightly low three-quarter candid wide view.",
+    "animaCaption": "She sits comfortably on a thick wool rug before a roaring stone fireplace, cradling a warm ceramic mug with both hands while gazing softly at the flickering flames. A wicker basket of split firewood and a small brass bell sit neatly beside the slate hearth. Dry pine cones, faint ash specks, and a soft folded blanket scatter gently across the rug edge. On the left, rough hearth stones shine orange beneath glowing logs, while frosted wooden windowpanes reveal dark winter night to the right. Dancing firelight contrasts deeply with chilly blue shadows as tiny sparks float upward, framed from a low candid wide angle.",
     "promptTokens": [
-      "sitting",
-      "leaning forward",
-      "holding cup",
-      "mug",
-      "steam",
-      "looking at viewer",
-      "gentle smile",
-      "fireplace",
-      "rug",
-      "indoors",
-      "night",
-      "firelight",
-      "warm lighting",
-      "upper body",
-      "three-quarter view"
+      "sitting on wool rug",
+      "cross-legged pose",
+      "holding warm mug",
+      "gazing at fire",
+      "off-camera gaze",
+      "stone fireplace",
+      "crackling firewood",
+      "orange flames",
+      "drifting sparks",
+      "earthenware mug",
+      "rising steam",
+      "spiced hot drink",
+      "birch firewood basket",
+      "dark slate hearth",
+      "small brass bell",
+      "soft blanket",
+      "pine cones",
+      "timber cabin interior",
+      "frosted windowpane",
+      "winter night outside",
+      "warm firelight",
+      "indigo shadow contrast",
+      "cozy hearth glow",
+      "rustic wood texture",
+      "slightly low angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "rough stone fireplace hearth with glowing orange wood logs and rising sparks",
+        "bbox": [
+          0.16,
+          0.04,
+          0.84,
+          0.36
+        ]
+      },
+      {
+        "caption": "wicker basket overflowing with split birch firewood logs beside dark slate tile",
+        "bbox": [
+          0.6,
+          0.72,
+          0.89,
+          0.94
+        ]
+      },
+      {
+        "caption": "handcrafted earthenware mug radiating faint steam between cupped palms",
+        "bbox": [
+          0.46,
+          0.38,
+          0.62,
+          0.5
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "swire_arknights_festival_fan",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3115,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "swire_arknights_festival_fan",
     "characterId": "swire_arknights",
     "outfitId": "prosperous_visage",
-    "title": "诗怀雅 · 扇子后的一笑",
+    "title": "诗怀雅 · 宴会厅的彩绘折扇",
     "category": "亲密时刻",
-    "description": "她用折扇半掩笑意，倾身问你有没有听清邀请，等你的视线落到她脸上才缓缓合扇。",
-    "location": "节庆宴会厅",
-    "action": "折扇半掩，俯身挑眉看向镜头",
+    "description": "金红交织的节庆宴会厅灯火辉煌，雕花宫灯散发暖融融的光芒。她坐在铺着素色亚麻桌布的长桌旁，手执彩绘折扇半掩唇角，侧望廊外流动的灯火。",
+    "location": "opulent oriental festival banquet hall draped with glowing lanterns",
+    "action": "坐在宴会厅铺着亚麻桌布的长桌旁，手执彩绘折扇半掩唇角侧望灯火",
     "timeOfDay": "夜晚",
-    "lighting": "宴会厅暖光",
-    "camera": "中近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "rich warm lantern glow contrasted against deep crimson shadowed rafters",
+    "camera": "slightly elevated diagonal wide shot, candid composition, shallow depth of field",
+    "mood": "festive, poised, atmospheric",
     "sceneTags": [
       "holding folding fan",
       "fan near face",
@@ -29,32 +29,80 @@
       "warm light",
       "medium close-up"
     ],
-    "promptProse": "In a luxurious banquet ballroom, Swire leans forward across a linen-clad table, playfully concealing her smile behind a painted silk folding fan. Her sharp, calculating golden eyes and raised brow gaze intently at the viewer beneath glittering crystal chandeliers.",
-    "animaCaption": "In the festive banquet hall, she hides her smile behind a painted silk folding fan and arches a playful eyebrow over its rim at you. Warm crystal chandelier light glints across her sharp golden eyes.",
+    "promptProse": "She sits upright in a carved lacquer chair beside a long banquet table covered in a pale linen cloth, lifting a painted folding fan lightly near her lips while glancing sideways toward floating hall lanterns. A porcelain wine ewer, small gilded bowls, and a ceramic platter of delicate mooncakes rest gracefully within arm's reach across the crisp tablecloth. Festive table clutter includes a fallen red paper tassel, scattered melon seed shells in a saucer, wooden chopsticks on ceramic rests, and faint wax pools beside brass candlesticks. Massive vermilion lacquered pillars line the left corridor, while strings of glowing golden paper lanterns recede across the deep wooden hall on the right. Warm amber lantern illumination contrasts with rich burgundy shadows as lantern tassels sway lightly in a slightly elevated diagonal wide shot.",
+    "animaCaption": "She sits on a carved lacquer chair beside a banquet table lined with pale linen cloth, holding a painted folding fan near her lips while looking sideways toward glowing lanterns. A porcelain ewer, gilded bowls, and mooncake platter sit nearby on the table. A fallen red tassel, chopsticks on rests, and melted wax near brass candlesticks add lively realism. Vermilion pillars anchor the left side, while rows of golden paper lanterns recede into the right hall background. Warm amber light glows against deep crimson shadows in an elevated diagonal wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "leaning forward",
+      "sitting on lacquer chair",
       "holding folding fan",
-      "fan covering mouth",
-      "arched eyebrow",
-      "playful gaze",
-      "looking at viewer",
-      "banquet hall",
-      "crystal chandelier",
-      "night",
-      "warm lighting",
-      "upper body",
-      "eye level",
-      "depth of field"
+      "looking sideways",
+      "off-camera gaze",
+      "oriental banquet hall",
+      "pale linen tablecloth",
+      "painted paper fan",
+      "porcelain wine ewer",
+      "gilded bowls",
+      "mooncake platter",
+      "wooden chopsticks",
+      "brass candlesticks",
+      "red paper tassel",
+      "vermilion pillars",
+      "golden paper lanterns",
+      "carved wooden rafters",
+      "festive lighting",
+      "amber glow",
+      "crimson shadows",
+      "swaying lantern tassels",
+      "warm cool contrast",
+      "slightly elevated angle",
+      "diagonal wide shot",
+      "candid framing",
+      "shallow depth of field",
+      "ceremonial atmosphere",
+      "handcrafted porcelain",
+      "rich wood grain"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.89,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "banquet table with porcelain ewer, mooncakes, and candlesticks",
+        "bbox": [
+          0.58,
+          0.52,
+          0.96,
+          0.92
+        ]
+      },
+      {
+        "caption": "massive vermilion lacquered pillar along left side",
+        "bbox": [
+          0.02,
+          0,
+          0.86,
+          0.19
+        ]
+      },
+      {
+        "caption": "rows of glowing golden paper lanterns overhead",
+        "bbox": [
+          0.04,
+          0.56,
+          0.44,
+          0.98
+        ]
+      }
+    ]
   }
 }

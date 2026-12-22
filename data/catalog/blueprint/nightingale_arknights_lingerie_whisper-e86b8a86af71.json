@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "nightingale_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3154,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.488962600+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "nightingale_arknights_lingerie_whisper",
     "characterId": "nightingale_arknights",
     "title": "夜莺 · 金笼花影间的遗忘微澜",
     "category": "私密内衣",
-    "action": "虚弱却温柔地侧靠在软垫上，修长指尖托着笼中无形的光雀，苍白发丝如细雪倾泻，碧绿双眸倒映着你的身影。",
-    "location": "罗德岛特殊疗养温室病房，悬挂的金丝鸟笼在微风中轻晃",
+    "action": "侧靠在蓬松软垫上，修长指尖轻触笼畔微光，视线柔缓地望向窗外晨雾与摇曳的鸟笼",
+    "location": "悬挂金丝鸟笼与垂藤的温室疗养病房",
     "timeOfDay": "破晓露水未晞之时",
-    "lighting": "清冷苍白的晨光穿过雾化玻璃，将整个空间浸染在纯净柔和的高调冷白光中",
-    "camera": "eye level, medium shot",
-    "mood": "脆弱、圣洁而充满深沉怜悯的治愈之美，如水晶般易碎",
+    "lighting": "破晓冷白晨光穿过玻璃穹顶，与金色微粒和室内暖烛交织出朦胧光晕",
+    "camera": "微低斜侧广角构图，透过前景蕨叶与铁艺栏杆虚化取景，景深悠远",
+    "mood": "空灵、脆弱、温柔、宁静",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
-    "description": "罗德岛特殊疗养温室病房，悬挂的金丝鸟笼在微风中轻晃。虚弱却温柔地侧靠在软垫上，修长指尖托着笼中无形的光雀，苍白发丝如细雪倾泻，碧绿双眸倒映着你的身影。 她微微抬眸轻语——“记忆就像流沙……但唯独博士掌心的温度，无论黑夜多漫长，我都能清晰地回忆起来。”",
+    "description": "破晓露水未晞的温室病房内，她虚弱却温柔地侧靠软垫，指尖轻托微光，望向半空中轻晃的金丝鸟笼。",
     "outfitId": "feather_jacquard_robe",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -38,23 +38,38 @@
       "eye_level"
     ],
     "promptTokens": [
-      "leaning back",
-      "cushions",
-      "raised hand",
-      "soft smile",
-      "looking at viewer",
-      "golden birdcage",
-      "greenhouse",
-      "white flowers",
-      "frosted glass",
-      "dawn",
-      "pale morning light",
-      "eye level",
-      "medium shot"
+      "leaning sideways",
+      "looking away",
+      "off-camera gaze",
+      "wicker daybed",
+      "ivory cushions",
+      "gilded birdcage",
+      "hanging cage",
+      "greenhouse ward",
+      "arched glass panes",
+      "white teacup",
+      "botanical ledger",
+      "brass lantern",
+      "fallen white petals",
+      "folded linen cloth",
+      "glass vial",
+      "misting bottle",
+      "trailing ivy",
+      "wrought-iron shelves",
+      "morning fog",
+      "condensation",
+      "luminous motes",
+      "warm cool contrast",
+      "ethereal atmosphere",
+      "depth of field",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "soft lighting"
     ],
     "negativeTokens": [],
-    "promptProse": "Nightingale reclines softly against pale cushions inside Rhodes Island's convalescent greenhouse at dawn, wearing a gossamer ivory-white double-layer silk robe woven with subtle feather patterns and tied with silver ribbons. Lifting slender fingertips beneath a swaying golden birdcage, she regards the viewer with gentle blue eyes in cool frosted-glass morning light.",
-    "animaCaption": "Resting softly against pale cushions in a gossamer ivory feather-jacquard silk robe, she lifts her fingertips gently beside a swaying golden birdcage and gazes toward the viewer with quiet serenity. Cool misty dawn light filters through the greenhouse glass over white blossoms.",
+    "promptProse": "She leans softly sideways against stacked ivory cushions on a wicker daybed, looking away toward a hanging gilded birdcage swaying gently above the greenhouse floor. In the foreground stand a delicate white teacup on a porcelain saucer, an open botanical ledger, and a small brass lantern emitting a steady amber flicker. Quiet daily clutter gathers nearby with fallen white petals scattered over a folded linen cloth, a glass medicine vial, and a damp ceramic misting bottle near her feet. To the left rise arched glass panes veiled in pale dawn fog, while trailing ivy vines and dark wrought-iron shelves recede deep into the right background. Crisp silver morning light blends with warm drifting luminous motes as condensation rolls down the glass from a low angled three-quarter wide shot.",
+    "animaCaption": "She leans sideways against ivory cushions on a wicker daybed, looking away toward a hanging gilded birdcage swaying in the morning breeze. A white teacup, an open botanical ledger, and a flickering brass lantern rest in the foreground. Fallen white petals on a folded linen cloth, a glass vial, and a ceramic misting bottle sit near her feet. Foggy arched glass panes stand on the left while ivy vines and wrought-iron shelves stretch into the right background. Pale silver dawn meets warm floating light motes with condensation streaking the glass in a low three-quarter wide shot.",
     "nsfwTokens": [
       "white silk robe",
       "ivory nightgown",
@@ -63,6 +78,41 @@
       "loose sleeves",
       "bare shoulders"
     ],
-    "nsfwProse": "She wears a gossamer ivory-white double-layer silk slip robe woven with subtle feather jacquard and fastened by slender silver ribbons."
+    "nsfwProse": "She wears a gossamer ivory-white double-layer silk slip robe woven with subtle feather jacquard and fastened by slender silver ribbons.",
+    "mossCharacterBox": [
+      0.2,
+      0.25,
+      0.85,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "hanging gilded birdcage",
+        "bbox": [
+          0.04,
+          0.7,
+          0.42,
+          0.9
+        ]
+      },
+      {
+        "caption": "brass lantern and botanical ledger on side table",
+        "bbox": [
+          0.58,
+          0.04,
+          0.88,
+          0.26
+        ]
+      },
+      {
+        "caption": "porcelain teacup and fallen white petals",
+        "bbox": [
+          0.66,
+          0.72,
+          0.88,
+          0.94
+        ]
+      }
+    ]
   }
 }

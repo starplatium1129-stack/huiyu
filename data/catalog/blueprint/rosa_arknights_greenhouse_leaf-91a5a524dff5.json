@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "rosa_arknights_greenhouse_leaf",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2952,
   "createdAt": "2026-11-04T04:36:35.463404+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "rosa_arknights_greenhouse_leaf",
     "characterId": "rosa_arknights",
     "outfitId": "greenhouse_sage",
     "title": "早露 · 温室里的新叶",
     "category": "泰拉日常",
-    "description": "花盆里长出一片浅色的新叶。早露没有碰它，只把写着日期的标签往旁边挪了挪。",
-    "location": "温室",
-    "action": "观察花盆里的新叶",
+    "description": "上午通透温暖的玻璃温室内，金属拱架与繁茂绿植层次交错，她蹲坐在陶土花盆旁的长木台边，指尖轻托一株刚抽出的嫩绿新叶低眸观察。",
+    "location": "阳光通透的玻璃温室，铸铁拱架、木质花台与层层叠叠的陶土盆栽",
+    "action": "轻蹲在低矮木质育苗台旁，指尖温柔托起嫩绿新叶，垂眸仔细端详叶脉上的细小露珠",
     "timeOfDay": "上午",
-    "lighting": "温室透射日光",
-    "camera": "中景，植株与玻璃窗同框",
-    "mood": "欣喜",
+    "lighting": "上午日光穿透微雾玻璃屋顶洒下均匀暖光，新叶呈现半透明翠绿光泽",
+    "camera": "沿温室花架通道斜拍的略低广角，营造葱郁纵深与柔和景深",
+    "mood": "宁静、柔和、充满生机与希望",
     "sceneTags": [
       "standing",
       "looking at plant",
@@ -26,27 +26,80 @@
       "sunlight",
       "medium shot"
     ],
-    "promptProse": "Within the humid, lush expanse of a vast Victorian-style greenhouse, Rosa gently inspects a broad, vibrant green tropical leaf, brushing away a droplet of condensation. Sunlight filters through the overhead glass panels in hazy, diffused shafts, illuminating the exotic foliage, mossy path, and a hanging metal thermometer, creating a serene, immersive botanical environment.",
-    "animaCaption": "Along the mossy path of a lush Victorian greenhouse, she tilts a broad green tropical leaf lightly between her fingertips to brush away a bead of condensation. Hazy diffused sunlight filters down through the overhead glass.",
+    "promptProse": "She crouches lightly beside a slatted cedar potting bench inside the sunlit glass conservatory, looking down closely as she cups a tiny translucent new leaf sprouting from a fresh terracotta pot. Arranged neatly along the bench edge sit a brass long-spout watering can, a small wooden hand fork, and a stack of blank clay plant markers. Realistic botanical clutter adds warmth: damp potting soil dusted across the cedar planks, faint condensation pearls sliding down the glass roof panes, and trailing fern fronds arching softly over lower shelves. On the left, dark wrought-iron arches support hanging ivy baskets glowing against bright morning haze, while the right path recedes past lush broadleaf planters toward double glass garden doors. Soft diffused daylight passes evenly through glass and leaf canopy alike, captured in a low-angle three-quarter wide shot with gentle depth of field.",
+    "animaCaption": "She crouches beside a cedar potting bench inside the glass conservatory, looking down while cupping a tiny translucent new leaf in a terracotta pot. A brass watering can, wooden hand fork, and clay markers rest nearby. Damp soil dust, roof condensation, and arching ferns detail the room. Iron arches hold hanging ivy left while lush planters lead toward garden doors right. Soft diffused daylight filters evenly through damp glass and fresh foliage in a candid low-angle three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "Victorian greenhouse",
-      "inspecting broad green leaf",
-      "dewdrop condensation",
-      "diffused hazy sunlight",
-      "exotic botanical foliage",
-      "mossy path",
-      "hanging thermometer",
-      "serene immersive environment",
-      "medium shot"
+      "crouching",
+      "looking down",
+      "off-camera gaze",
+      "inspecting new leaf",
+      "translucent green leaf",
+      "terracotta flower pot",
+      "cedar potting bench",
+      "brass watering can",
+      "wooden hand fork",
+      "clay plant markers",
+      "damp potting soil",
+      "glass roof condensation",
+      "arching fern fronds",
+      "wrought iron arches",
+      "hanging ivy baskets",
+      "broadleaf planters",
+      "glass garden doors",
+      "morning conservatory haze",
+      "diffused natural daylight",
+      "backlit foliage glow",
+      "botanical greenhouse",
+      "warm terracotta tones",
+      "fresh vibrant mood",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "peaceful morning light"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass watering can and clay markers on cedar bench",
+        "bbox": [
+          0.56,
+          0.56,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "wrought iron arches supporting hanging ivy baskets",
+        "bbox": [
+          0.1,
+          0.03,
+          0.68,
+          0.25
+        ]
+      },
+      {
+        "caption": "broadleaf planters along conservatory center aisle",
+        "bbox": [
+          0.18,
+          0.62,
+          0.58,
+          0.96
+        ]
+      }
+    ]
   }
 }

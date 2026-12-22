@@ -1,45 +1,64 @@
 {
   "kind": "blueprint",
   "id": "byakuya_r18_public_bath_steam",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 837,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "打烊后淋浴，疲惫地靠着瓷砖墙",
+    "action": "坐在湿润的木质矮凳上，背脊轻倚微暖的瓷砖墙面，视线安静垂向地面水流",
     "adult": true,
     "adultArtistHint": "@rella",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "cowboy shot",
+    "camera": "略高的侧面四分之三广角构图，透过前景水雾自然取景",
     "category": "私密写真",
     "characterId": "mimori_byakuya",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "女仆咖啡店打烊后，白夜拖着疲惫的身体走进狭小的员工淋浴间。热水冲下来的一瞬间，她长长地舒了口气，靠着瓷砖墙仰起头，水珠顺着银白的发丝滑落。她小声嘟囔着——「……今天的营业额，够交这个月房租了……明天也要加油。」",
+    "description": "深夜打烊后的瓷砖空间弥漫着温暖水汽，她坐在矮木凳上轻轻靠着微潮的瓷砖墙面，目光低垂望向地面流动的温水。",
     "id": "byakuya_r18_public_bath_steam",
     "kreaStyleHint": "",
-    "lighting": "dim fluorescent light, cascading water, soft steam haze",
-    "location": "女仆咖啡店员工淋浴间",
-    "mood": "疲惫松弛",
+    "lighting": "磨砂玻璃顶灯穿过浓重蒸汽柔柔洒下，在浅色方格瓷砖与水珠上晕出柔和光环",
+    "location": "水汽氤氲的深夜瓷砖浴室",
+    "mood": "疲惫、松弛、安静疗愈",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "bath_towel",
-    "promptProse": "Adult Byakuya leans against the shower tiles, towel secured around her, face tilted up beneath the water. A dim fluorescent lamp catches droplets in the steam.",
+    "promptProse": "She sits quietly on a low slatted cedar stool, resting her shoulder gently against pale damp ceramic wall tiles while looking down at warm water swirling toward a floor drain. Swirling steam clouds, a wooden bucket, and a neatly folded linen cloth occupy the foreground and midground. Beside the bench sit an amber pump bottle, a fogged wall mirror streaked with droplets, and a frosted glass shower enclosure partially ajar. Stacked white tiled shelves line the left wall, chrome piping and a handheld fixture glisten on the right, and warm mist fills the quiet tiled alcove behind. Diffused overhead tungsten light melts into cool pale-blue shadow corners as condensation trickles slowly down glass, framed from a slightly elevated three-quarter candid wide shot with misty depth of field.",
     "promptTokens": [
-      "adult",
-      "wet towel",
-      "standing",
+      "sitting on stool",
       "leaning against wall",
-      "shower",
+      "looking down",
+      "ceramic tile wall",
+      "warm steam",
+      "warm water",
+      "cedar stool",
+      "wooden bucket",
+      "folded linen cloth",
+      "floor drain",
+      "amber bottle",
+      "fogged mirror",
       "water droplets",
-      "steam",
-      "tiles",
-      "head tilted back",
-      "fluorescent lighting"
+      "frosted glass",
+      "chrome fixture",
+      "tiled shelf",
+      "wet floor",
+      "condensation",
+      "soft tungsten light",
+      "cool steam shadows",
+      "diffused glow",
+      "quiet midnight",
+      "relaxing atmosphere",
+      "misty depth",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -50,7 +69,42 @@
       "water"
     ],
     "timeOfDay": "深夜",
-    "title": "深森白夜 · 女仆店打烊后的员工淋浴",
-    "animaCaption": "The towel stays secured around her beneath the shower water."
+    "title": "深森白夜 · 打烊后的温水休憩",
+    "animaCaption": "She sits quietly on a low slatted cedar stool leaning softly against damp ceramic tiles, looking down at warm swirling water. Thick rising steam, a wooden bucket, and a neatly folded linen cloth sit nearby. Details include an amber pump bottle, fogged wall mirror, and glistening droplets on frosted glass. White tiled shelves line the left, chrome fixtures mark the right, and warm mist fills the background alcove. Soft warm ceiling light diffuses gently through cool steam shadows, in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden slatted bucket holding warm water and folded linen cloth",
+        "bbox": [
+          0.64,
+          0.62,
+          0.9,
+          0.86
+        ]
+      },
+      {
+        "caption": "fogged wall mirror streaked with slow water condensation",
+        "bbox": [
+          0.1,
+          0.68,
+          0.44,
+          0.92
+        ]
+      },
+      {
+        "caption": "frosted glass partition framing stacked amber ceramic bottles",
+        "bbox": [
+          0.28,
+          0.04,
+          0.78,
+          0.24
+        ]
+      }
+    ]
   }
 }

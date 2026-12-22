@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "cheshire_summer_ocean_splash_sunshine",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1089,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "cheshire_summer_ocean_splash_sunshine",
-    "title": "柴郡 · 盛夏蔚蓝浪花的猫耳嬉水",
+    "title": "柴郡 · 盛夏蔚蓝浪花的浅滩嬉水",
     "category": "海滨盛夏",
     "characterId": "cheshire_azur",
     "outfitId": "summer_bikini",
     "coverageTags": [
       "summer"
     ],
-    "description": "碧海连天的热带白沙滩上，浪花欢快地拍打礁石。柴郡戴着带猫耳开孔的宽檐草帽，粉白荷叶边比基尼衬托出她惊人饱满的丰腴身段。她双手捧起清凉的海水向镜头泼洒，晶莹剔透的水珠在阳光下折射成绚烂彩虹，纯真无邪的笑容洋溢着夏日特有的充沛活力。",
-    "location": "热带海岛细白沙滩浪花边",
-    "action": "站在浅海中双手扬起浪花水珠，草帽微歪，粉色比基尼胸口水珠滚落",
+    "description": "正午的热带白沙滩耀眼明亮，她坐在清澈见底的浅浪水花间双手轻拍水面，侧头笑着望向溅起的晶莹水珠。",
+    "location": "阳光充沛的热带细白沙滩浅海",
+    "action": "坐于清澈温暖的浅海浪花之中，双手轻扬激起晶莹水滴，侧脸望向跳跃的水花",
     "timeOfDay": "正午",
-    "lighting": "明烈热带骄阳与澄澈海面折射的晶莹焦散光斑",
-    "camera": "cowboy shot, action shot, water splashing in foreground",
-    "mood": "热情开朗",
+    "lighting": "盛夏正午日光穿透翡翠色浅海，在细白沙底折射出绚丽晃动的波光网纹",
+    "camera": "略高的侧向广角构图，定格晶莹水花与渐变海天",
+    "mood": "欢快、明媚、盛夏活力",
     "sceneTags": [
       "beach",
       "ocean",
@@ -32,22 +32,74 @@
       "fake_hair_ornament",
       "summer"
     ],
-    "promptProse": "She splashes seawater toward the viewer with both hands, spray filling the foreground. Her cat-ear headband fits through openings in the straw hat. Sunlight catches the droplets above the sand and nearby rocks.",
+    "promptProse": "She sits playfully in shallow crystal-clear turquoise surf along a white tropical shoreline, scooping glistening seawater upward with both palms while looking sideways at sparkling droplets suspended in sunlight. Curling white foam arcs, submerged rippled sand, and drifting pink seashells dominate the foreground and midground. Nearby along the dry upper beach rest a folded striped beach blanket, a wooden coconut cup with a straw, and scattered coral fragments. Endless azure ocean stretches brightly across the left side, swaying green palm silhouettes curve along the right cove, and bright puffy clouds float across a radiant sky behind. Brilliant midday sunshine ignites silver glints inside airborne splashes above cool aquamarine shadows, captured in a slightly elevated three-quarter candid wide shot with crisp shutter detail.",
     "promptTokens": [
-      "beach",
-      "splashing",
-      "grin",
-      "summer",
-      "standing",
-      "ocean",
-      "both hands",
+      "sitting in shallow water",
+      "splashing water",
+      "looking away",
+      "tropical beach",
+      "turquoise surf",
+      "white sand",
+      "sea foam",
       "water droplets",
-      "sunlight",
-      "caustics",
-      "cowboy shot"
+      "seashells",
+      "coral fragments",
+      "folded blanket",
+      "coconut cup",
+      "palm trees",
+      "azure ocean",
+      "puffy clouds",
+      "midday sunlight",
+      "crystal water",
+      "caustic ripples",
+      "bright highlights",
+      "aquamarine shadows",
+      "summer heat",
+      "joyful mood",
+      "motion droplets",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
-    "animaCaption": "Spray fills the foreground; her cat-ear headband fits through openings in the straw hat."
+    "recommendedSize": "1536x960",
+    "animaCaption": "She sits playfully in shallow crystal-clear turquoise surf, scooping sparkling seawater upward with both palms while looking sideways at bright airborne splashes. Curling white foam, rippled submerged sand, and pale pink seashells fill the foreground. Clutter ashore includes a folded soft beach blanket, wooden coconut cup, and scattered coral fragments. Endless azure ocean spreads left, swaying green palm trees curve right, and puffy clouds drift overhead. Bright midday sun sparkles through flying droplets over cool aquamarine water shadows, in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "arc of sparkling airborne seawater droplets catching bright sun",
+        "bbox": [
+          0.22,
+          0.56,
+          0.54,
+          0.82
+        ]
+      },
+      {
+        "caption": "folded soft beach blanket and coconut cup resting on pale dry sand",
+        "bbox": [
+          0.62,
+          0.7,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "curved cluster of swaying tropical palm fronds on right cove",
+        "bbox": [
+          0.06,
+          0.72,
+          0.42,
+          0.96
+        ]
+      }
+    ]
   }
 }

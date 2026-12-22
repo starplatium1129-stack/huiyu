@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "shiina_mahiru_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3314,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T03:52:46.154516500+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "shiina_mahiru_swimsuit_allure",
     "characterId": "shiina_mahiru",
-    "title": "椎名真昼 · 阳伞下为周端送冰镇蜂蜜柠檬水的一步温存",
+    "title": "椎名真昼 · 阳伞海畔的冰镇蜂蜜柠檬水",
     "category": "夏日海滩",
-    "action": "缓步踏出遮阳伞的阴影，双手稳稳端着托盘上的两杯冰镇蜂蜜柠檬水，在盛夏微风中展颜绽开温柔无暇的天使笑颜",
+    "action": "安静坐在阳伞阴凉处的躺椅边缘，双手轻扶着盛有两杯冰镇柠檬水的木托盘，侧目望向阳光闪耀的碧蓝海面",
     "location": "私人度假海滩遮阳躺椅与清澈浅湾旁",
     "timeOfDay": "初夏正午",
-    "lighting": "明丽温润的正午阳光给亚麻色的长发镀上一层梦幻般的光晕，清澈的大海在身后展现出渐变翡翠色",
-    "camera": "eye level, cowboy shot",
-    "mood": "极致温婉、全心照料与毫无保留的依赖与深情",
+    "lighting": "明媚炽烈的盛夏正午日光被宽大白色阳伞柔化为清凉阴影，玻璃杯壁折射出通透金黄光斑",
+    "camera": "略高角度的四分之三斜侧广角视角，前景冰凉柠檬饮品与远景碧海层次明快",
+    "mood": "清爽、温柔、满溢盛夏果香的宁静度假时光",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "海滩的喧闹在她的步履间仿佛都化作了温柔的背景音。真昼身着洁白中透着淡淡杏粉的飘逸泳裙，手臂上戴着防晒的薄蕾丝长套，端着调配好的冰镇柠檬水穿过金黄沙滩。走到你身前时，她微微歪头，琥珀色的双眸中倒映着你一人的身影，声音柔和得像融化的棉花糖——「周君，日光很强，不要晒太久了哦。这是按你喜欢的甜度调好的蜂蜜柠檬水……后背的防晒霜，等喝完水之后，我再来帮你仔细补一遍吧。」",
+    "description": "初夏正午明亮的海边，她轻坐在遮阳躺椅旁的白色折叠凳上，双手稳稳端着放有两杯冰镇蜂蜜柠檬水的木托盘，偏头望向清澈起伏的浅湾浪花。",
     "outfitId": "azure_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,25 +39,38 @@
       "romantic_domestic"
     ],
     "promptTokens": [
-      "walking",
-      "holding tray",
-      "lemonade",
-      "glass",
-      "gentle smile",
-      "soft blush",
-      "looking at viewer",
-      "beach",
-      "sand",
-      "beach umbrella",
-      "ocean",
-      "outdoors",
-      "sunlight",
-      "eye level",
-      "cowboy shot"
+      "sitting on beach lounger",
+      "looking out to sea",
+      "off-camera gaze",
+      "holding wooden tray",
+      "iced honey lemonade",
+      "tall glass condensation",
+      "floating lemon slices",
+      "clear ice cubes",
+      "wide canvas parasol",
+      "wooden beach chair",
+      "woven straw basket",
+      "near her feet",
+      "folded linen cloth",
+      "open paperback book",
+      "smooth sea shell",
+      "pale beach sand",
+      "wooden boardwalk posts",
+      "turquoise ocean waves",
+      "clear blue horizon",
+      "midday sunlight",
+      "cool umbrella shade",
+      "summer coastal breeze",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "refreshing atmosphere",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Stepping gracefully out from beneath a shaded beach umbrella onto the warm golden sand, Mahiru wears a modest milky-white swimdress patterned with faint apricot blossoms, layered flutter ruffles, and sheer white sun sleeves. Carrying a serving tray holding two chilled glasses of honey lemonade with steady care, she tilts her head slightly and offers a radiant, devoted smile with a soft blush. Clear midday sunshine sparkles across the turquoise bay behind her.",
-    "animaCaption": "Stepping barefoot onto sunlit beach sand in her white-and-apricot floral swimdress and sheer sun sleeves, Mahiru carries a tray with two glasses of iced lemonade and smiles tenderly toward the viewer. Bright midday sun shines over the turquoise water behind her.",
+    "promptProse": "She sits comfortably on the edge of a shaded wooden beach lounger beneath a wide canvas parasol, steadying a light oak tray holding two tall glasses of iced honey lemonade while looking sideways toward the sparkling bay. Sunlight glints softly through floating lemon slices, clear ice cubes, and chilled condensation trickling onto paper coasters. A woven basket sits near her feet beside a weighted paperback and folded linen cloth. To the left, curving pale sand and low wooden boardwalk posts frame the quiet shoreline, while bright turquoise waves roll gently toward a distant cloudless horizon on the right background. Crisp midday sunlight creates cool clean shade beneath the umbrella as heat shimmer flickers over the far sand, captured in a slightly elevated three-quarter candid wide shot with bright depth of field.",
+    "animaCaption": "She sits on the edge of a shaded beach lounger, holding a wooden tray with two iced honey lemonades while gazing toward the sunlit bay. Clear ice cubes, lemon slices, and cool droplets catch bright light on the glass rims. A woven basket sits near her feet beside a weighted paperback and a folded linen cloth. Pale sand and wooden posts frame the left side, while calm turquoise waves stretch toward a clear horizon in the right background. Clean parasol shade softens vivid midday sunlight as faint breezes ruffle the canvas, framed in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [
       "white swimsuit",
       "swimdress",
@@ -69,6 +82,41 @@
       "barefoot"
     ],
     "nsfwProse": "She wears a milky-white and soft apricot floral ruffled swimdress paired with sheer elbow-length white sun sleeves, walking barefoot over the sand.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.1,
+      0.28,
+      0.87,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven straw basket resting on pale sand near chair",
+        "bbox": [
+          0.68,
+          0.08,
+          0.92,
+          0.26
+        ]
+      },
+      {
+        "caption": "wide white canvas parasol casting cool summer shade",
+        "bbox": [
+          0.02,
+          0.04,
+          0.26,
+          0.66
+        ]
+      },
+      {
+        "caption": "folded linen cloth draped over adjacent lounger arm",
+        "bbox": [
+          0.62,
+          0.72,
+          0.88,
+          0.94
+        ]
+      }
+    ]
   }
 }

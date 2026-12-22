@@ -1,41 +1,54 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_first_record_at_home",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3939,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-08T13:25:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "yarai_miu_first_record_at_home",
     "characterId": "yarai_miu",
     "outfitId": "green_loungewear",
     "title": "矢来美羽 · 唱针落下之前",
     "category": "居家日常",
-    "description": "窗边的矮柜上刚摆好旧唱机。美羽俯身捏住唱片两侧，等孔眼对准短轴才松手。唱片还没开始转，百叶窗的亮纹已经横过哑光的黑色唱盘。",
-    "location": "矮柜旁的客厅",
-    "action": "捏住唱片边缘，把唱片垂直放到唱机轴上",
+    "description": "午后阳光温暖的客厅矮柜旁，她安稳跪坐在软地毯上，屏息捏住黑胶唱片边缘轻放向唱机轴心，神情安静而珍重。",
+    "location": "阳光洒满的客厅矮柜旁",
+    "action": "跪坐在客厅浅色编织地毯上，双手轻捏黑胶唱片外沿，小心翼翼对准唱机中心转轴准备放下",
     "timeOfDay": "午后",
-    "lighting": "百叶窗透进的阳光",
-    "camera": "warm slightly high three-quarter front-side turntable angle framing vinyl rim, spindle, and striped afternoon sunbeams, medium shot",
-    "mood": "闲适",
+    "lighting": "午后清透阳光斜照木质矮柜与黑胶纹路，在房间深处保留柔和温暖的阴影层次",
+    "camera": "略微俯拍的斜侧广角，自然带出唱机细节、唱片封套与客厅午后氛围，宽画幅",
+    "mood": "屏息、柔和、满溢居家仪式感与音乐期待的午后",
     "promptTokens": [
-      "solo",
-      "living room",
-      "standing",
-      "bending over turntable",
-      "holding vinyl record",
-      "both hands",
-      "aligning over spindle",
-      "looking down",
-      "striped afternoon sunbeams",
-      "from side",
-      "slightly high angle",
-      "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "kneeling on woven rug",
+      "looking down carefully",
+      "holding vinyl record edge",
+      "glossy black vinyl",
+      "turntable spindle",
+      "brushed silver tonearm",
+      "walnut wooden console",
+      "open record cover",
+      "velvet cleaning brush",
+      "ceramic coffee mug",
+      "cork coaster",
+      "twisted wool throw",
+      "floating dust motes",
+      "potted monstera plant",
+      "sheer window curtains",
+      "stacked floor books",
+      "cream living room wall",
+      "cushioned sofa",
+      "warm afternoon sunbeams",
+      "soft timber shadows",
+      "vinyl groove reflections",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "peaceful home ritual",
+      "cozy sunlit room",
+      "photo background"
     ],
-    "promptProse": "Framed from a warm slightly high front-side angle beside her living-room turntable, Miu leans forward in pale green loungewear holding a vinyl record by its rim with both hands to lower it onto the spindle through narrow stripes of afternoon sun.",
-    "animaCaption": "Framed from a warm slightly high front-side angle beside the living-room turntable, she bends over holding an old vinyl record by its edges to align it above the spindle in striped afternoon sun.",
+    "promptProse": "She kneels on a woven living room rug beside a low walnut console, holding a glossy black vinyl record by its outer edges while looking down intently at the turntable spindle. Resting on the wood sit a brushed silver tonearm lifted off its dock, an open cardboard record cover, and a small velvet cleaning brush. Realistic home clutter includes a ceramic coffee mug on a cork mat, a stwisted wool throw edge near her feet, and stray dust motes drifting across the turntable lid. To the left, potted monstera leaves catch bright afternoon sun beside sheer curtains; to the right, stacked floor books lean against a cream wall; behind, a quiet cushioned sofa rests beneath warm afternoon light. Bright golden window beams contrast with gentle indoor timber shadows as light glints along the vinyl grooves, in a selevated three-quarter wide shot.",
+    "animaCaption": "She kneels on a woven rug by a walnut console, carefully holding a black vinyl record by its edges while looking down at the turntable spindle. A raised silver tonearm, open cover, and velvet brush sit across the wood. A coffee mug, twisted throw blanket corner, and drifting dust motes add warmth. Monstera leaves and sheer curtains catch sun left, stacked books lean right, and a quiet sofa sits behind. Golden sunbeams glint across the vinyl grooves in a slightly elevated three-quarter wide shot.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
@@ -46,7 +59,7 @@
     "rating": "All",
     "sampleRating": "All",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "living_room",
       "turntable",
@@ -58,6 +71,41 @@
       "slightly_high_angle",
       "three_quarter_view",
       "looking_down"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "turntable with silver tonearm",
+        "bbox": [
+          0.46,
+          0.5,
+          0.78,
+          0.84
+        ]
+      },
+      {
+        "caption": "potted monstera plant",
+        "bbox": [
+          0.16,
+          0.08,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "ceramic coffee mug on coaster",
+        "bbox": [
+          0.58,
+          0.8,
+          0.72,
+          0.92
+        ]
+      }
     ]
   }
 }

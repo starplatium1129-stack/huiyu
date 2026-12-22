@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3367,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.823417100+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "rossy_arknights_swimsuit_allure",
     "characterId": "rossy_arknights",
-    "title": "洛茜 · 礁石滩脚踏冲浪板比出胜利手势的灿烂欢呼",
+    "title": "洛茜 · 黑页岩海岸擦拭冲浪板的午间休整",
     "category": "夏日海滩",
-    "action": "单脚踩在斜插在沙滩上的黄黑相间冲浪板上，一手搭在板端，另一手高高举起比出胜利的V字手势",
+    "action": "单膝蹲在黑色页岩沙滩的黄黑冲浪板旁，低头双手配合着给板面均匀涂抹防滑蜡",
     "location": "塔卫二外海巨浪冲刷的黑色页岩冲浪海岸",
     "timeOfDay": "阳光明媚的正午",
-    "lighting": "强烈的双日高空日光直射在泛着水光的冲浪板与防晒泳衣上，高对比度明艳夏日运动感",
-    "camera": "low angle, wide shot",
-    "mood": "充满干劲、朝气蓬勃与无所畏惧的拓荒者豪情",
+    "lighting": "正午晴朗高光穿透碧蓝浪尖与飞溅水雾，在湿润黑页岩上反射出锐利亮点",
+    "camera": "略高角度四分之三侧视，开阔纪实海岸景深镜头",
+    "mood": "飒爽、自由、野性、明朗",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "刚刚征服了高达三米的异星巨浪。洛茜浑身湿淋淋地拖着冲浪板走上黑沙滩，拉链半开的潜水服衬托出充满活力的健美体魄，护目镜推在棕色短发上笑得肆无忌惮。她踩着冲浪板朝管理员用力挥动手臂，阳光晒得她健康的皮肤泛起麦色光晕——「哈！管理员，看见刚才那一波漂亮的浪头了吗！塔卫二的巨浪比模拟舱刺激一万倍！再休息十分钟，下一趟冲浪比赛，你可千万别落后啊！」",
+    "description": "塔卫二外海巨浪拍岸的黑色页岩沙滩上，她单膝蹲在斜倚的黄黑冲浪板旁低头认真给板面打蜡，正午阳光下飞溅的浪花与粗犷海岸线构成鲜明野性张力。",
     "outfitId": "pioneer_surf_wetsuit",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -39,25 +39,42 @@
       "high_energy"
     ],
     "promptTokens": [
-      "standing",
+      "1girl",
+      "solo",
+      "crouching",
+      "kneeling on one knee",
+      "looking down",
+      "wolf ears",
       "surfboard",
-      "v",
-      "goggles on head",
-      "grin",
-      "looking at viewer",
-      "beach",
+      "yellow and black",
+      "surf wax",
+      "dark shale beach",
       "black sand",
-      "ocean",
-      "waves",
-      "water droplets",
-      "outdoors",
-      "sunlight",
-      "low angle",
-      "wide shot"
+      "turquoise waves",
+      "ocean breakers",
+      "sea spray",
+      "volcanic cliffs",
+      "gear bag",
+      "aluminum flask",
+      "coiled leash",
+      "kelp",
+      "linen cloth",
+      "midday",
+      "bright sunlight",
+      "harsh contrast",
+      "windswept",
+      "sci-fi frontier coast",
+      "horizon",
+      "wet rock",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Fresh from riding towering breakers onto a dark shale beach, Rossi stands barefoot on the black sand in her wet lemon-yellow and carbon-black front-zip wetsuit monokini with goggles pushed up onto her forehead. Bracing one foot boldly on her yellow-and-black surfboard planted in the sand, she flashes a high-energy peace sign and wide sun-drenched grin toward the viewer. Harsh midday sun glints brightly off crashing turquoise waves and droplets beading across her neoprene swimwear.",
-    "animaCaption": "Standing on the black sand beach with one foot propped on her surfboard in a wet yellow-and-black front-zip wetsuit monokini, Rossi flashes a triumphant peace sign and bright grin with goggles pushed up on her head. Midday sunlight gleams over crashing surf behind her.",
+    "promptProse": "She crouches on one knee across wet dark shale sand beside a leaning yellow-and-black surfboard, looking down while rubbing a white wax block along the deck. A coiled black leash trails toward an open canvas gear bag and a scuffed aluminum water flask resting on flat rock. A damp linen cloth near her feet, wet pebbles, and dark kelp ribbons scatter along the rough tide line. Jagged volcanic cliffs and windswept scrub rise steeply to the left, while towering turquoise breakers roll toward the horizon on the right. Harsh midday sunlight glints across wet black shale as sea spray drifts past, framed from a slightly elevated three-quarter view in a candid wide shot with depth of field.",
+    "animaCaption": "She crouches on one knee on dark shale sand beside a yellow-and-black surfboard, looking down while waxing the deck. A coiled leash, open gear bag, and scratched aluminum flask rest on nearby stone. A sandy linen cloth near her feet, wet pebbles, and kelp ribbons scatter along the tide line. Volcanic cliffs rise to the left, while towering turquoise breakers crash across the open sea on the right. Bright midday sun glints on wet rock as sea spray drifts past, in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [
       "one-piece swimsuit",
       "yellow swimsuit",
@@ -69,6 +86,41 @@
       "bare legs"
     ],
     "nsfwProse": "She wears a wet lemon-yellow and carbon-black ergonomic wetsuit monokini with its front zipper pulled partly open over her athletic figure.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.25,
+      0.86,
+      0.53
+    ],
+    "mossObjects": [
+      {
+        "caption": "leaning yellow-and-black surfboard resting on dark shale sand",
+        "bbox": [
+          0.22,
+          0.54,
+          0.9,
+          0.72
+        ]
+      },
+      {
+        "caption": "open canvas gear bag and scratched aluminum water flask",
+        "bbox": [
+          0.64,
+          0.06,
+          0.88,
+          0.24
+        ]
+      },
+      {
+        "caption": "towering turquoise ocean breakers and white sea foam",
+        "bbox": [
+          0.14,
+          0.73,
+          0.72,
+          0.98
+        ]
+      }
+    ]
   }
 }

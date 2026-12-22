@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_r18_b7_03",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 40,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "yae_miko_r18_b7_03",
-    "title": "八重神子 · 神社更衣室朱红礼袍系带被狐尾缠死的事故",
+    "title": "八重神子 · 神社内殿更衣室黄昏丝带",
     "category": "更衣事故",
     "characterId": "yae_miko",
-    "description": "换装大祭典礼服时，后背复杂的朱红系带被不听使唤的毛茸茸狐尾紧紧卷成死结。神子双手撑在梳妆台上，身体前倾塌腰，过紧的礼服把丰满成熟的胸部勒得几乎破衣而出，长裙卡在腰间，露出一览无遗的圆润翘臀与被系带勒出红痕的白嫩大腿。她侧脸回头，耳朵微抖咬唇娇嗔——「不准乱摸尾巴根部……要是再害我发抖……绝对把你变成小狐狸的玩具！」",
+    "description": "黄昏微光穿透鸣神大社木格子窗，她轻靠在朱漆梳妆台旁坐下，双手撑着桌面微微侧头，身后蓬松狐尾俏皮地缠住了垂落的朱红丝带。",
     "location": "鸣神大社内殿更衣室·黄昏",
-    "action": "双手撑住梳妆台，侧头回望；身后的狐尾缠住礼袍系带。",
+    "action": "斜坐在梳妆台前矮垫上，双手轻撑朱漆台沿，略显无奈地偏头看向身后被狐尾缠成一团的朱红丝带",
     "timeOfDay": "afternoon",
-    "lighting": "warm_cinematic_lighting",
-    "camera": "three-quarter rear view, cowboy shot",
-    "mood": "意外失控与羞赧",
+    "lighting": "夕阳斜照穿透纸障子格子门，在深色榻榻米与朱漆木面上洒下温暖琥珀金辉与幽深紫影",
+    "camera": "略微抬高的斜侧广角，自然带出纸门光格、梳妆镜台与室内安静层次",
+    "mood": "慵懒、俏皮、带着神社黄昏幽静气息的小插曲",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -30,25 +30,35 @@
       "fox_ears",
       "fox_tail"
     ],
-    "promptProse": "Yae Miko braces both hands on the vanity and looks back for help as her tails knot the robe cords and pull its bodice open.",
+    "promptProse": "She sits sideways on a low woven cushion beside a lacquered wooden vanity, bracing both hands along the table edge while looking over her shoulder at a crimson silk cord tangled around her fox tails. Arranged across the polished surface sit a round bronze mirror, a smoking ceramic incense burner, and a carved wooden hair comb on a tray. Everyday shrine details include a folded linen cloth resting near the corner, scattered dried cherry petals tucked against the floorboard groove, and a paper charm near the mirror. To the left, warm backlit shoji lattice doors glow with amber dusk; to the right, a dark wooden folding screen divides the inner chamber; behind, quiet tatami mats recede toward recessed alcove shelves. Rich golden sunset rays contrast against cool plum-tinted indoor shadows as delicate incense smoke curls lazily upward, in a selevated three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "white kimono",
-      "red hakama",
-      "single fox tail",
-      "fox ears",
-      "standing",
-      "vanity",
-      "looking back",
-      "sunset",
-      "hands on vanity",
-      "open clothes",
-      "bare shoulders",
-      "blush",
-      "warm lighting",
-      "three-quarter rear view",
-      "cowboy shot"
+      "sitting on woven cushion",
+      "hands bracing table",
+      "looking over shoulder",
+      "bushy fox tails",
+      "tangled crimson silk cord",
+      "lacquered wooden vanity",
+      "round bronze mirror",
+      "ceramic incense burner",
+      "rising incense smoke",
+      "carved wooden comb",
+      "folded linen cloth",
+      "dried cherry petals",
+      "small paper charm",
+      "backlit shoji doors",
+      "lattice wooden frame",
+      "dark folding screen",
+      "woven tatami mats",
+      "recessed alcove shelves",
+      "shrine inner chamber",
+      "golden sunset light",
+      "plum indoor shadows",
+      "warm cool contrast",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "playful quiet mood",
+      "traditional wood architecture"
     ],
     "negativeTokens": [
       "extra tail",
@@ -56,7 +66,7 @@
       "floating cords",
       "extra arms"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -72,7 +82,42 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Standing beside the sunlit shrine vanity with both hands braced neatly on the tabletop, Yae Miko looks back over her shoulder blushing as her red-and-white robe slips gently off one shoulder.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits sideways on a low cushion at a lacquered vanity, hands braced on the edge while looking sideways at a crimson cord tangled near her fox tails. A round bronze mirror, a smoking incense burner, and a wooden comb sit on the table. A folded linen cloth, stray dried petals, and a paper charm clutter the corner. Backlit shoji doors glow left, a dark folding screen rests right, and tatami mats recede into dusk behind. Amber sunset meets cool plum shadows as incense drifts in a slightly elevated three-quarter wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "round bronze vanity mirror",
+        "bbox": [
+          0.16,
+          0.12,
+          0.56,
+          0.34
+        ]
+      },
+      {
+        "caption": "ceramic incense burner with smoke",
+        "bbox": [
+          0.54,
+          0.18,
+          0.72,
+          0.32
+        ]
+      },
+      {
+        "caption": "dark wooden folding screen",
+        "bbox": [
+          0.18,
+          0.74,
+          0.82,
+          0.94
+        ]
+      }
+    ]
   }
 }

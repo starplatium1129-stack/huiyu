@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_rainwashed_paddy_inspection",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 706,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:28:32.218139+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "shu_arknights_rainwashed_paddy_inspection",
     "characterId": "shu_arknights",
-    "title": "黍 · 阳台种菜也要教你一起做",
-    "description": "家中阳台菜箱前，黍穿鼠尾草绿亚麻衬衫与米白长裤，把刚摘的小番茄放在金色手心递给你看。她侧身笑着指向结实的枝条，像在教你判断熟没熟；龙尾沿菜箱外侧自然弯过，不碰枝叶。",
+    "title": "黍 · 阳台种菜的晨间采摘",
+    "description": "上午清亮阳光照在绿意盎然的家庭阳台上，她蹲在木质蔬菜种植箱旁，低头轻托刚摘下挂着水珠的小番茄仔细端详枝叶。",
     "category": "相伴日常",
     "location": "家中阳台蔬菜种植箱",
-    "action": "展示掌心小番茄，另一手指着枝条与你分享",
-    "mood": "耐心温柔的共同生活",
-    "lighting": "清晨左侧日光，栏杆与枝叶投影，柔和环境反光",
+    "action": "蹲在阳台蔬菜种植箱旁，低头轻托刚摘下的熟透小番茄细看枝叶",
+    "mood": "清新、专注、充满生活生机",
+    "lighting": "上午明朗自然光穿透绿叶，叶脉通透翠绿，水珠与红润番茄形成清新生动对比",
     "timeOfDay": "上午",
-    "camera": "bright first-person slightly high three-quarter balcony angle framing cherry tomato in palm, potted vine, and curved dragon tail, cowboy shot",
+    "camera": "low-angle three-quarter candid wide shot through tomato vines",
     "outfitId": "field_work",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "balcony",
       "tomato_plant",
@@ -35,26 +35,78 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "tomato",
-      "balcony",
-      "cowboy shot",
-      "open palm",
-      "pointing",
-      "looking at viewer",
-      "light smile",
-      "morning light",
-      "pov",
-      "slightly high angle",
+      "crouching",
+      "looking down",
+      "cradling tomatoes",
+      "cherry tomatoes",
+      "tomato vines",
+      "cedar planter box",
+      "reed mat",
+      "metal watering can",
+      "pruning shears",
+      "bamboo basket",
+      "damp soil flecks",
+      "plant markers",
+      "green twine",
+      "balcony tiles",
+      "water droplets",
+      "balcony railing",
+      "sunlit rooftops",
+      "morning clouds",
+      "crisp sunlight",
+      "translucent leaves",
+      "soft shade",
+      "swaying vines",
+      "fresh produce",
+      "home gardening",
+      "low-angle view",
       "three-quarter view",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "promptProse": "Seen from a bright first-person slightly elevated three-quarter angle on the morning balcony, Shu displays a ripe cherry tomato in her palm while pointing toward its vine branch, sunlight filtering through leaves as her dragon tail curves clear of the planter.",
+    "promptProse": "She crouches comfortably on a woven reed mat beside a raised cedar planter box, looking down gently while cradling a ripe cluster of glistening cherry tomatoes still clinging to the vine. A small metal watering can, a pair of wooden-handled pruning shears, and a shallow bamboo harvest basket sit right beside her knee. Realistic balcony clutter includes damp soil flecks scattered on the tiles, a couple of handwritten wooden plant markers, and coiled green twine leaning against the planter wall. Lush potted tomato vines and the apartment railing fill the left edge, while neighboring sunlit rooftops and bright morning clouds recede across the right background. Crisp sunlight sparkles through leaf water droplets against soft underside shade as leaves sway faintly, shot from a low-angle three-quarter candid wide view.",
     "negativeTokens": [],
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Seen from a bright first-person slightly elevated three-quarter balcony angle, Shu holds out a cherry tomato in one open palm while pointing to its leafy branch with her tail curving clear of the planter."
+    "animaCaption": "She crouches on a reed mat beside a raised cedar planter box, looking down gently at ripe cherry tomatoes cradled in her hand. A metal watering can, pruning shears, and a bamboo basket sit close beside her. Damp soil flecks, wooden plant markers, and coiled twine clutter the sunlit tiles. Potted tomato vines line the left railing while sunlit rooftops and clouds fill the right distance. Crisp daylight sparkles on wet leaves against soft shade in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "a raised cedar planter box brimming with ripe cherry tomato vines",
+        "bbox": [
+          0.24,
+          0.04,
+          0.86,
+          0.32
+        ]
+      },
+      {
+        "caption": "a metal watering can and bamboo harvest basket on the balcony tile",
+        "bbox": [
+          0.62,
+          0.66,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "sunlit neighborhood rooftops beneath bright morning clouds",
+        "bbox": [
+          0.06,
+          0.72,
+          0.44,
+          0.98
+        ]
+      }
+    ]
   }
 }

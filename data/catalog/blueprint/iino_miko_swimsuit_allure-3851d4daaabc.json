@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3424,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-29T15:20:36.189311800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "iino_miko_swimsuit_allure",
     "characterId": "iino_miko",
-    "title": "伊井野弥子 · 沙滩防风木栏边的泳装风纪巡视报告",
+    "title": "伊井野弥子 · 防风木栏边的巡视记录板",
     "category": "夏日海滩",
-    "action": "双手紧紧抱着防水文件板挡在胸前，小脸涨得通红，硬撑着严肃认真的风纪委员表情对你提出警告",
-    "location": "热闹沙滩与木质防风长廊的交界入口处",
+    "action": "斜坐在防风木栏边，双手抱紧防水文件板挡在身前，低头核对夹着纸页的清单",
+    "location": "海滩与木质防风长廊的交界入口处",
     "timeOfDay": "上午十点半",
-    "lighting": "穿透防风木廊格栅的明朗条纹光栅，照亮她白皙娇小的脸庞与快要滴出血来的粉红耳廓",
-    "camera": "slightly low angle, three-quarter medium close-up",
-    "mood": "一本正经、害羞到极点却硬撑规矩的可爱反差萌",
+    "lighting": "明朗的上午日光斜穿过木质栏杆缝隙，在沙面与纸页上投下清晰条纹阴影，海面反光轻轻映亮木纹",
+    "camera": "略微抬高的四分之三广角抓拍视角，浅景深自然虚化远处的沙滩遮阳伞与海浪",
+    "mood": "认真拘谨、海风轻快、夏日明亮",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "海滩入口处人声鼎沸。弥子穿着挑选了整整三天的保守白色荷叶边泳装，手里死死攥着防水记录板挡在胸前，两条低马尾随着剧烈的呼吸微颤。看到你走过来，她整张脸瞬间像熟透的苹果，却依然强行抬起下巴维持着风纪委员的威严——「先、先生！请留步！虽然这里是海水浴场，但露出度过高的着装也是要登记批评的！……我、我身上的可不是什么可爱比基尼，这是符合道德规范的标准学生活动装！不准笑！」",
+    "description": "午后海风掠过沙滩与木质防风长廊的交界入口，她坐在长廊矮木栏上微倾身体，抱着防水记录板低头核对条目，神情紧张又认真。",
     "outfitId": "white_ruffled_tankini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,24 +37,38 @@
       "medium_close_up"
     ],
     "promptTokens": [
-      "standing",
-      "holding clipboard",
-      "clipboard",
-      "heavy blush",
-      "glaring",
-      "embarrassed",
-      "beach",
-      "wooden fence",
-      "boardwalk",
-      "morning",
-      "sunlight",
-      "slightly low angle",
+      "perched on rail",
+      "looking down",
+      "waterproof clipboard",
+      "paper checklist",
+      "wooden windbreak",
+      "boardwalk entrance",
+      "braided lanyard",
+      "plastic whistle",
+      "water bottle",
+      "drifted sand",
+      "coiled hemp rope",
+      "fallen pamphlet",
+      "weathered timber",
+      "turquoise surf",
+      "distant beach umbrellas",
+      "morning sunlight",
+      "slat shadows",
+      "sea breeze",
+      "fluttering paper",
+      "coastal haze",
+      "slightly elevated angle",
       "three-quarter view",
-      "medium close-up"
+      "candid wide shot",
+      "depth of field",
+      "natural grain",
+      "high contrast light",
+      "summer atmosphere",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Shot from a slightly low three-quarter angle beside the weathered wooden boardwalk fence on a bright morning beach, Iino Miko wears a modest white ruffled tankini and open pastel-peach cardigan, clutching her clipboard defensively as she delivers a stern yet fiercely blushing lecture.",
-    "animaCaption": "Framed from a slightly low three-quarter medium close-up beside the sunlit wooden beach boardwalk fence, Miko clutches a waterproof clipboard to her chest in her modest white ruffled tankini and open pastel-peach cardigan, glaring in scarlet embarrassment.",
+    "promptProse": "She perches sideways on a weathered wooden windbreak rail, gripping a waterproof clipboard close and looking down at the clipped checklist. Foreground details feature a plastic whistle on a braided lanyard, a metal folding ruler, and a small bottle of clear water resting on the rail. Scattered beside the timber posts sit drifted dry sand, a coiled hemp rope, and a fallen beach pamphlet. To the left stretches a shaded boardwalk ramp while bright open sand and turquoise surf extend across the right background. Crisp mid-morning sunlight stripes the boards as salt wind ruffles the clipped papers, captured in a slightly elevated three-quarter wide shot with soft depth of field.",
+    "animaCaption": "She perches on a wooden windbreak rail, holding a waterproof clipboard and looking down at the paper checklist. A whistle lanyard and a water bottle rest near her on the weathered beam. Drifted sand, coiled rope, and a stray pamphlet clutter the timber base. A shaded boardwalk runs along the left while sunlit beach sand and rolling waves fill the right background. Bright morning sunlight casts slat shadows as wind flutters the pages, framed in a slightly elevated three-quarter wide shot.",
     "nsfwTokens": [
       "white swimsuit",
       "tankini",
@@ -65,6 +79,41 @@
       "orange ribbon"
     ],
     "nsfwProse": "She wears a modest white double-ruffled tankini with high-waisted boy-short bottoms under an open pastel-peach sun cardigan, her low pigtails tied with orange ribbons.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "waterproof clipboard with clipped paper sheets",
+        "bbox": [
+          0.42,
+          0.44,
+          0.66,
+          0.6
+        ]
+      },
+      {
+        "caption": "weathered wooden windbreak rail and posts",
+        "bbox": [
+          0.56,
+          0.04,
+          0.96,
+          0.48
+        ]
+      },
+      {
+        "caption": "coiled hemp rope on drifted beach sand",
+        "bbox": [
+          0.76,
+          0.68,
+          0.95,
+          0.89
+        ]
+      }
+    ]
   }
 }

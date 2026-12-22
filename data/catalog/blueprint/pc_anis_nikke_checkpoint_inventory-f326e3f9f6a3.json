@@ -1,42 +1,55 @@
 {
   "kind": "blueprint",
   "id": "pc_anis_nikke_checkpoint_inventory",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3913,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "pc_anis_nikke_checkpoint_inventory",
     "characterId": "anis_nikke",
     "outfitId": "surface_supply_jacket",
     "title": "阿尼斯 · 风口的最后一箱",
     "category": "前线日常",
-    "description": "风从倾倒的路障中间钻过来，差点揭走最后一只补给箱上的清单。阿尼斯用手套压住纸张，拇指按住肩带的通话键报数。浅灰防风夹克上的黄色救援标带让接应的人能从扬尘里认出她。",
-    "location": "地表旧公路补给点",
-    "action": "用手套按住货箱清单，另一手按下肩带上的通话键。",
+    "description": "午后强风掠过地表旧公路的补给站点，她半坐在金属货箱边缘轻按被风掀起的纸质清单，偏头操作耳边通讯键确认记录。",
+    "location": "地表旧公路补给检查站",
+    "action": "侧坐在密封金属补给箱上，一手压住随风翻飞的货箱清单，另一手按住通讯器，目光偏向远方公路",
     "timeOfDay": "午后",
-    "lighting": "overcast daylight",
-    "camera": "slightly low angle, three-quarter side cowboy shot",
-    "mood": "警觉",
+    "lighting": "午后略带风沙感的暖白日光拉长机械货箱阴影，金属棱角反光硬朗",
+    "camera": "低角度斜侧广角拍摄，纳入破旧公路、货箱与远处荒原层次",
+    "mood": "干练务实、风沙微躁、从容沉稳",
     "promptTokens": [
-      "standing",
-      "crate",
-      "paper manifest",
-      "radio",
-      "gloves",
-      "wind",
-      "dust",
-      "road",
-      "outdoors",
-      "cloudy sky",
-      "overcast",
-      "soft lighting",
-      "slightly low angle",
+      "sitting on crate",
+      "looking to the side",
+      "looking away",
+      "manifest clipboard",
+      "supply crate",
+      "field radio",
+      "aluminum canteen",
+      "stenciled cases",
+      "concrete barrier",
+      "highway checkpoint",
+      "tie-down straps",
+      "loose gravel",
+      "shipping sticker",
+      "rusted steel poles",
+      "dust haze",
+      "distant ruins",
+      "arid horizon",
+      "cracked asphalt",
+      "strong wind",
+      "warm afternoon light",
+      "deep metallic shadows",
+      "harsh highlights",
+      "low-angle wide shot",
       "three-quarter view",
-      "cowboy shot"
+      "depth of field",
+      "sci-fi outpost",
+      "gritty realism",
+      "focused calm"
     ],
-    "promptProse": "Shot from a grounded slightly low three-quarter side angle beside the final supply crate at a windswept roadblock, Anis holds a snapping paper manifest flat under one gloved hand and presses the radio clipped to her harness with the other as dust drifts across concrete barriers behind her.",
-    "animaCaption": "At the windswept highway checkpoint, Anis pins a fluttering manifest onto the last supply crate with one gloved palm while pressing her harness radio. Flat overcast light cuts through drifting dust behind the barricades.",
+    "promptProse": "She sits sideways on the corner of a rugged olive-green supply crate at the windy outpost, turning her gaze sideways away from the viewer along the cracked highway while pressing a fluttering manifest clipboard flat with one hand. A compact field radio unit, stacked stenciled ammo cases, and a scratched aluminum water canteen rest atop the adjacent crate. Gravel grit, coiled tie-down straps, and a curled shipping sticker clutter the weathered asphalt near the barricade base. Concrete Jersey barriers angle across the left foreground, rusted steel canopy poles frame the right corner, and hazy sun-bleached ruins stretch across the distant arid horizon. Crisp afternoon sunlight cuts through drifting dust haze against deep metallic shadows as gusts whip loose paper corners, captured in a low-angle three-quarter wide shot with depth of field.",
+    "animaCaption": "She sits casually on the edge of a rugged supply crate at an open checkpoint, looking sideways down the cracked highway while pinning a fluttering clipboard sheet. A field radio, stenciled metal cases, and a dented aluminum canteen sit beside her on the crates. Loose gravel, coiled straps, and a peeling shipping label litter the dusty asphalt base. Concrete barriers run along the left, rusted canopy poles sit right, and hazy ruins fade into the dry horizon. Harsh warm daylight slices across crisp shadows as strong wind tugs paper corners, framed in a low-angle wide shot.",
     "sceneTags": [
       "outdoors",
       "road",
@@ -57,6 +70,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "rugged olive-green supply crate with metal latches",
+        "bbox": [
+          0.58,
+          0.12,
+          0.88,
+          0.42
+        ]
+      },
+      {
+        "caption": "compact field radio and aluminum canteen on crate",
+        "bbox": [
+          0.52,
+          0.64,
+          0.76,
+          0.84
+        ]
+      },
+      {
+        "caption": "weathered concrete highway barrier on the left",
+        "bbox": [
+          0.42,
+          0.02,
+          0.72,
+          0.24
+        ]
+      }
+    ]
   }
 }

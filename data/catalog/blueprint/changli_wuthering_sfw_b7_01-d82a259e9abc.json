@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "changli_wuthering_sfw_b7_01",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1633,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "changli_wuthering_sfw_b7_01",
     "title": "长离 · 边庭的沙盘推演",
     "category": "日常生活",
     "characterId": "changli_wuthering",
     "outfitId": "sfw_formal",
-    "description": "今州边庭，她俯身在巨大的沙盘/棋盘前移动棋子，指尖悬停在最后一手之上；抬眼微笑的瞬间，对手的命运已在局中——军师的日常即是布局。",
+    "description": "今州边庭的静谧厅堂内，她俯身在宏大的木质沙盘棋盘前，指尖轻移温润玉子，低头凝视错综复杂的棋局。",
     "location": "今州边庭棋盘桌",
-    "action": "今州边庭，她俯身在巨大的沙盘/棋盘前移动棋子，指尖悬停在最后一手之上",
+    "action": "俯身在巨大的沙盘棋盘前移动棋子，低头凝视棋局",
     "timeOfDay": "日间",
-    "lighting": "afternoon_light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "warm carved-screen daylight blending with soft amber lantern glow, deep lacquer shadows",
+    "camera": "slightly elevated three-quarter wide view across game table, cinematic depth of field",
+    "mood": "strategic, composed, elegant ancient serenity",
     "sceneTags": [
       "board_game",
       "game_piece",
@@ -30,21 +30,39 @@
       "afternoon_light",
       "medium_shot"
     ],
-    "promptProse": "Leaning over the large strategy board, she moves a piece and lifts her eyes toward the viewer. Afternoon light reveals the arrangement on the grid.",
+    "promptProse": "She leans forward gracefully beside a vast carved rosewood strategy table, sliding a smooth white jade piece between two fingers while gazing downward with calm focus over the intricate board. Miniature sculpted ridges, lacquered wooden bridges, and tiny crimson markers sit arranged across the sand-filled tactical grid. Surrounding tabletop items include an open bamboo scroll, a bronze brush rest holding an ink brush, and a small celadon teacup releasing faint warmth. Open lattice windows spill pale daylight across the left corridor while towering dark pillars and suspended silk lanterns recede into the deep right hall. Warm amber lantern light glints along polished jade against cool shadowed timber as incense smoke curls lazily, framed from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "courtyard",
-      "strategy board",
-      "moving piece",
-      "smile",
-      "afternoon",
-      "leaning forward",
-      "holding piece",
-      "looking at viewer",
-      "afternoon light",
-      "medium shot"
+      "ancient eastern hall",
+      "strategy sand table",
+      "leaning over board",
+      "moving jade piece",
+      "looking down",
+      "focused expression",
+      "carved rosewood table",
+      "white jade game piece",
+      "miniature terrain ridges",
+      "lacquered wooden bridges",
+      "crimson tactical markers",
+      "sand grid board",
+      "bamboo scroll",
+      "bronze brush rest",
+      "calligraphy ink brush",
+      "celadon teacup",
+      "carved lattice windows",
+      "dark timber pillars",
+      "suspended silk lanterns",
+      "incense smoke wisp",
+      "warm amber glow",
+      "pale daylight contrast",
+      "deep lacquer shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "cinematic depth of field",
+      "composed strategic mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -53,6 +71,41 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "She lifts her eyes toward the viewer after moving the piece."
+    "animaCaption": "She leans over a grand carved rosewood strategy table, guiding a polished white jade piece carefully while looking down intently at the sand-table layout. Miniature terrain ridges, lacquered markers, and tiny wooden bridges populate the detailed grid. An unrolled bamboo scroll, a bronze brush rest, and a pale celadon teacup sit neatly beside the border. Carved lattice screens filter daylight on the left while tall timber columns and warm silk lanterns stretch into the right background. Amber lantern reflections glow over cool lacquer shadows as delicate incense drifts upward, captured in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "bamboo scroll and celadon teacup beside carved table border",
+        "bbox": [
+          0.6,
+          0.04,
+          0.9,
+          0.3
+        ]
+      },
+      {
+        "caption": "suspended silk lanterns glowing beside dark timber columns",
+        "bbox": [
+          0.06,
+          0.72,
+          0.48,
+          0.96
+        ]
+      },
+      {
+        "caption": "miniature sculpted terrain and crimson markers in sand grid",
+        "bbox": [
+          0.62,
+          0.68,
+          0.94,
+          0.96
+        ]
+      }
+    ]
   }
 }

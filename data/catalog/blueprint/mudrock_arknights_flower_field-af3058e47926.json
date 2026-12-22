@@ -1,40 +1,55 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_flower_field",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 579,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "弯腰捡起一朵野花",
-    "camera": "medium shot",
+    "action": "蹲坐在青草花坡上，低头端详掌心刚采下的白色野雏菊浅笑",
+    "camera": "low-angle three-quarter wide shot, lush botanical foreground bokeh, depth of field",
     "category": "泰拉自然",
     "characterId": "mudrock_arknights",
-    "description": "莱塔尼亚郊外盛开着各色野花的宁静草坡上，换上素白连衣裙的泥岩弯下腰，小心翼翼地用粗糙但温柔的指尖摘下一朵雏菊捧在掌心。她转过身有些害羞地递给你——「大地不仅孕育了坚硬的磐石，也孕育了这么温柔的花朵……送给你，博士。」",
+    "description": "微风拂过的泰拉原野花坡上，她轻巧蹲坐在繁盛的野花草丛间，低头温柔端详着掌心刚采下的白色野雏菊，唇角泛起恬淡浅笑。",
     "id": "mudrock_arknights_flower_field",
-    "lighting": "bright flower-field light",
+    "lighting": "清朗温和的午后天光透过稀疏云层洒满原野，花瓣边缘泛起通透柔光",
     "location": "泰拉原野花田",
-    "mood": "反差温柔",
+    "mood": "纯粹、宁静、充满劫后重生的柔软生机感",
     "negativeTokens": [],
     "outfitId": "white_plain_dress",
-    "promptProse": "Still slightly bent on the grassy slope, she extends the freshly picked daisy in her open palm toward the viewer with a shy smile.",
+    "promptProse": "She crouches gently amidst a sunlit hillside meadow carpeted with tall wild grass, cupping a freshly picked white daisy in both palms while looking down at its delicate petals with a quiet smile. A small weathered wicker basket lined with soft linen cloth rests beside her knees, half-filled with trimmed stems of chamomile and pale clover. Damp soil specks cling to the basket rim next to a few snipped green blades and a fallen dandelion seed puff resting on the moss. Swaying stalks of golden rye frame the left foreground, rolling green foothills speckled with yellow wildflowers rise to the right, and distant stone ruins sit calmly beneath drifting clouds in the background. Soft afternoon sunlight breaks through thin clouds over cool mossy shadows while breeze ripples the field in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "bending over",
-      "holding flower",
-      "daisy",
-      "outstretched hand",
-      "shy smile",
-      "looking at viewer",
-      "flower field",
-      "grass",
-      "outdoors",
-      "afternoon",
-      "sunlight",
-      "soft lighting",
-      "three-quarter view",
-      "medium shot"
+      "crouching",
+      "cupping flower",
+      "looking down",
+      "gentle smile",
+      "off-camera gaze",
+      "white wild daisy",
+      "wicker flower basket",
+      "lined linen cloth",
+      "chamomile stems",
+      "pale clover",
+      "tall meadow grass",
+      "wildflower hillside",
+      "dandelion seed puff",
+      "golden rye stalks",
+      "distant stone ruins",
+      "rolling green hills",
+      "drifting clouds",
+      "wide open sky",
+      "filtered afternoon sun",
+      "translucent petals",
+      "cool mossy shadows",
+      "wind-swept motion",
+      "organic natural texture",
+      "soft bokeh foreground",
+      "low-angle view",
+      "three-quarter angle",
+      "candid wide shot",
+      "depth of field",
+      "serene fantasy meadow"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "flower_field",
       "wildflowers",
@@ -47,6 +62,41 @@
     "title": "泥岩 · 花田拾花",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Crouched slightly on the sunlit grassy slope, she holds out a freshly picked daisy in her open palm toward the viewer. Her shy, gentle smile softens under the bright afternoon glow across the wildflower field."
+    "animaCaption": "She crouches quietly in a lush sunlit hillside meadow, gently holding a single white daisy in her palms while smiling downward at its petals. A small wicker basket lined with soft linen cloth sits nearby, brimming loosely with freshly gathered chamomile and clover. Loose grass blades, tiny soil flecks, and drifting dandelion seeds add grounded organic texture around her knees. Tall golden grass blurs along the left edge, wildflower slopes climb gently on the right, and distant weathered ruins rest beneath wide drifting clouds. Filtered afternoon daylight illuminates delicate translucent petals over cool green shadows in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "small wicker basket filled with chamomile and clover",
+        "bbox": [
+          0.56,
+          0.68,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "tall golden grass stalks swaying in the left foreground",
+        "bbox": [
+          0.22,
+          0.02,
+          0.94,
+          0.26
+        ]
+      },
+      {
+        "caption": "weathered stone ruins resting along the distant ridge",
+        "bbox": [
+          0.12,
+          0.7,
+          0.34,
+          0.96
+        ]
+      }
+    ]
   }
 }

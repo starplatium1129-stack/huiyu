@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "virtuosa_arknights_candle_conversation",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3105,
   "createdAt": "2026-11-04T04:49:19.360555+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "virtuosa_arknights_candle_conversation",
     "characterId": "virtuosa_arknights",
     "outfitId": "candle_satin",
-    "title": "塑心 · 烛光下的对话",
+    "title": "塑心 · 烛光茶室的静谧微光",
     "category": "亲密时刻",
-    "description": "她托腮靠近，等你讲完，才用指尖轻敲杯沿：“接下来的故事，我能不能也有一席之地？”",
+    "description": "夜晚的木质茶室弥漫着淡雅茶香，黄铜烛台火光轻轻摇曳。她坐在红木茶桌前单手托腮，安静垂眸凝望跳跃在茶杯与桌面之间的暖色烛影。",
     "location": "茶室",
-    "action": "托腮倾身，烛光下凝视镜头",
+    "action": "坐在红木茶桌前单手托腮，凝望黄铜烛台摇曳的暖色火光",
     "timeOfDay": "夜晚",
-    "lighting": "烛光暖光",
-    "camera": "近景，人物神态与互动清晰",
-    "mood": "亲密",
+    "lighting": "intimate flickering beeswax candlelight balanced by deep mahogany shadows and cool night air",
+    "camera": "slightly elevated three-quarter wide shot, rich warm shadows, shallow depth of field",
+    "mood": "hushed, hypnotic, quiet warmth",
     "sceneTags": [
       "sitting",
       "chin on hand",
@@ -27,32 +27,79 @@
       "candlelight",
       "close-up"
     ],
-    "promptProse": "Across a polished mahogany table in a dim salon, Virtuosa rests her chin in one delicate hand and leans close to the viewer in warm candlelight. A flickering brass candelabra, twin porcelain teacups, and a delicate silver pot cast dancing amber reflections between them.",
-    "animaCaption": "Resting her chin in one palm across the polished mahogany table, she leans closer past porcelain teacups and a silver pot with a playful, searching gaze. Warm candlelight flickers gently across her face in the dim salon.",
+    "promptProse": "She sits composedly at a polished rosewood tea table, cradling her chin softly in one palm while fixing her sideways gaze on the trembling flame of a tall brass candlestick. Before her rest a translucent bone-china teapot, two small gilded cups steaming faintly, and a lacquered tray holding candied citrus peel. Quiet tabletop details fill the perimeter, including a tiny brass snuffer, a folded silk tea cloth, and a stray wax droplet hardened on the saucer. To the left, a dark wooden lattice screen filters cool blue moonlight from the garden, while the right recedes toward antique tea canisters, ceramic jars, and shadowed wood paneling. Warm amber candlelight flickers across delicate rising steam plumes against rich cool shadows from a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits gracefully at a dark rosewood tea table, resting her chin on one hand while watching the flickering flame of a brass candlestick off to the side. A delicate bone-china teapot, two steaming porcelain cups, and a lacquered tray of citrus peel sit before her. Nearby rest a small brass candle snuffer, a folded silk cloth, and hardened wax specks. A wooden lattice screen frames cool moonlight on the left, while antique tea shelves dissolve into dark shadows on the right. Flickering golden candlelight contrasts with deep cool room shadows in a slightly elevated three-quarter wide view.",
     "promptTokens": [
-      "sitting",
-      "chin rest",
-      "leaning forward",
-      "looking at viewer",
-      "warm smile",
-      "candle",
-      "teacup",
-      "teapot",
-      "wooden table",
-      "indoors",
-      "night",
-      "candlelight",
-      "warm lighting",
-      "close-up",
-      "eye level"
+      "photo background",
+      "sitting at tea table",
+      "chin on hand",
+      "looking sideways",
+      "gazing at candlelight",
+      "polished rosewood table",
+      "tall brass candlestick",
+      "flickering beeswax flame",
+      "bone-china teapot",
+      "gilded tea cups",
+      "rising tea steam",
+      "lacquered snack tray",
+      "candied citrus peel",
+      "brass candle snuffer",
+      "folded silk cloth",
+      "wax droplets",
+      "wooden lattice screen",
+      "antique tea canisters",
+      "ceramic storage jars",
+      "dark wood paneling",
+      "warm amber candlelight",
+      "cool moonlight hint",
+      "rich chiaroscuro shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "R15",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall ornate brass candlestick with a flickering beeswax flame",
+        "bbox": [
+          0.22,
+          0.64,
+          0.68,
+          0.84
+        ]
+      },
+      {
+        "caption": "a bone-china teapot and two steaming gilded cups on a lacquered tray",
+        "bbox": [
+          0.58,
+          0.34,
+          0.78,
+          0.58
+        ]
+      },
+      {
+        "caption": "a dark carved wooden lattice screen backlit by faint cool moonlight",
+        "bbox": [
+          0.06,
+          0.02,
+          0.76,
+          0.24
+        ]
+      }
+    ]
   }
 }

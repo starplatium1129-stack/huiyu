@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_sfw_b6_06",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1608,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "mouri_ran_sfw_b6_06",
     "title": "毛利兰 · 雪夜的等待",
     "category": "日常生活",
     "characterId": "mouri_ran",
     "outfitId": "sfw_winter",
-    "description": "冬夜玄关，她裹着手织围巾等一个晚归的人，手里捧着重新热过的牛奶；听到脚步声的瞬间眼睛亮起来——等待对她而言不是苦，是信任。",
-    "location": "冬夜家中玄关",
-    "action": "冬夜玄关，她裹着手织围巾等一个晚归的人，手里捧着重新热过的牛奶",
+    "description": "冬夜家中玄关安静温暖，门外雪花无声飘落，她安静坐在玄关木阶上，双手捧着温热的瓷杯热牛奶，目光温柔偏望毛玻璃大门。",
+    "location": "冬夜安静温暖的家宅玄关木阶上",
+    "action": "坐在玄关干燥的木质台阶边，双手轻轻捧着重新热过的陶瓷牛奶杯，微侧头望向映着雪影的毛玻璃大门",
     "timeOfDay": "傍晚或夜间",
-    "lighting": "lamplight",
-    "camera": "three-quarter side angle, slightly high angle, medium shot",
-    "mood": "自然日常",
+    "lighting": "玄关顶灯洒下柔和暖黄光晕，与大门外冷冽幽蓝的雪夜形成温柔冷暖对照",
+    "camera": "略微侧后的四分之三角度广角，前景鞋柜拖鞋与门口雪光自然呼应",
+    "mood": "温暖、安静、充满守候与归属感的冬夜",
     "sceneTags": [
       "entrance_hall",
       "scarf",
@@ -30,26 +30,39 @@
       "slightly_high_angle",
       "medium_shot"
     ],
-    "promptProse": "Captured from a cozy slightly high three-quarter angle beside the foyer key tray on a snowy evening, Ran keeps her navy winter coat and knitted scarf on while cradling a steaming mug of warm milk in both hands, greeting the viewer with soft lamplit warmth.",
+    "promptProse": "She sits patiently on the warm raised wooden step of the quiet winter entryway, cradling a steaming ceramic mug of hot milk with both hands while looking to the side toward the frosted front door glass. A neatly tucked wooden entryway cabinet holds a ceramic key tray, a resting umbrella holder, and a small framed family photo. Scattered dry snow specks melted near the doormat, tidy woven mats, and a folded linen cloth accent the homey threshold. On the left, dim cozy hallway light spills from the living room passage behind a curtain; on the right, cool sapphire light filters through textured glass panes showing silently falling snowflakes outside. Warm amber interior glow comforts the icy blue night air as delicate steam rises above the mug in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "standing",
-      "holding cup",
-      "both hands",
-      "mug",
-      "steam",
-      "smile",
-      "looking up",
-      "entrance hall",
-      "winter",
-      "night",
-      "lamplight",
-      "warm lighting",
+      "sitting on wood step",
+      "cradling steaming mug",
+      "looking to the side",
+      "house entryway",
+      "hot milk mug",
+      "frosted front door",
+      "wooden cabinet",
+      "ceramic key tray",
+      "umbrella holder",
+      "framed photo",
+      "melted snow specks",
+      "doormat",
+      "folded linen cloth",
+      "hallway passage",
+      "curtain edge",
+      "falling snowflakes",
+      "warm amber glow",
+      "cool sapphire night",
+      "rising steam",
+      "winter contrast",
+      "cozy home",
+      "quiet waiting",
+      "soft shadows",
+      "slightly elevated angle",
       "three-quarter view",
-      "slightly high angle",
-      "medium shot"
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -59,6 +72,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Inside the lamp-lit winter entryway, Ran waits in her navy coat and knitted scarf, cradling a steaming mug of warm milk in both hands. She looks up with brightening eyes and a tender smile under the warm foyer glow."
+    "animaCaption": "She sits on the wooden entryway step, cradling a steaming mug of hot milk while looking to the side at the frosted door glass. A wooden cabinet holds a key tray, umbrella holder, and small photo frame. Melted snow specks, neat woven mats, and a folded linen cloth mark the threshold. Warm hallway light glows on the left, while blue winter light reveals falling snow outside on the right. Cozy amber light meets icy blue night and rising steam in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.35,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden entryway cabinet with key tray and photo frame",
+        "bbox": [
+          0.22,
+          0.04,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "frosted front door revealing falling winter snow",
+        "bbox": [
+          0.08,
+          0.68,
+          0.8,
+          0.96
+        ]
+      },
+      {
+        "caption": "umbrella holder resting beside melted snow near doormat",
+        "bbox": [
+          0.64,
+          0.66,
+          0.92,
+          0.86
+        ]
+      }
+    ]
   }
 }

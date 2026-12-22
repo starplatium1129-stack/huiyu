@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_beach_day",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 489,
   "createdAt": null,
-  "updatedAt": "2026-12-08T11:30:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "aisha_greyrat_beach_day",
-    "title": "爱夏·潮线之外",
+    "title": "爱夏 · 潮线之外",
     "outfitId": "sfw_beach",
-    "action": "一手扶住草帽帽檐，另一手拢住被海风吹起的罩衫侧摆",
-    "location": "六面世界海滨",
+    "action": "坐在平滑浮木上，侧头远眺海面与远处的白帆",
+    "location": "阳光明媚的海岸沙滩与浅浪边",
     "timeOfDay": "白天",
-    "lighting": "明亮的海面反光",
-    "mood": "轻松而警觉",
-    "camera": "wide coastal full-body shot with open ocean horizon and breezy shoreline framing",
+    "lighting": "明亮的正午海边日光洒满沙滩，海浪反光在浮木与贝壳上跳跃",
+    "mood": "明快、开阔而惬意",
+    "camera": "低角度宽幅四分之三视角，前景贝壳虚化突出远海，宽画幅",
     "category": "日常",
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "beach",
       "sea",
@@ -24,26 +24,37 @@
       "swimsuit",
       "summer"
     ],
-    "description": "爱夏穿着深绿连身泳装、亚麻罩衫与平底凉鞋，站在潮线之外的干沙上。一手扶住草帽帽檐，另一手拢住罩衫侧摆，目光追随右侧刚退去的浪花。横幅给海面留出空间，海风将发带和衣摆带向同一侧；明亮沙地反光照亮面部，浅色礁石压住远景。",
-    "promptProse": "Framed wide in a breezy full-body coastal shot beyond the tide line, Aisha stands on dry sand steadying her straw hat with one hand while gathering her windblown cover-up with the other, watching the receding waves to her right. Bright sunlight reflected off the pale sand softly illuminates her face against the blue ocean and distant rocky shore.",
+    "description": "晴朗白昼的海滨浅滩，她坐在被海水打磨平滑的浮木上，侧头眺望远方翻涌的白色浪线。",
+    "promptProse": "She sits comfortably on a sun-bleached piece of smooth driftwood above the damp tide line, looking out toward the horizon where gentle white waves break across turquoise water. A woven reed basket sits beside her on the dry sand along with a corked glass bottle and a pair of small pale seashells. Scattered pebbles, tangled kelp strands, and a folded linen cloth resting over a flat stone add natural coastal clutter near her feet. To the left, shallow foam curls diagonally onto the golden shore; to the right, grassy sand dunes rise gently beneath bright cumulus clouds and distant cliffs. Crisp daylight contrasts with cool blue wave shadows as sea breeze ripples the tall dune grass, framed in a low-angle three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "standing",
-      "beach",
-      "ocean",
-      "shoreline",
-      "holding hat",
-      "wind",
-      "windblown hair",
-      "looking to the side",
-      "gentle smile",
-      "shallow waves",
-      "rocky shore",
-      "bright sunlight",
-      "sand-reflected light",
-      "clear sky",
-      "wide shot",
-      "full body",
-      "depth of field"
+      "sitting on driftwood",
+      "looking out to sea",
+      "off-camera gaze",
+      "coastal beach",
+      "tide line",
+      "turquoise water",
+      "white foam waves",
+      "woven reed basket",
+      "corked glass bottle",
+      "pale seashells",
+      "sun-bleached driftwood",
+      "golden sand",
+      "scattered pebbles",
+      "dried kelp",
+      "folded linen cloth",
+      "grassy sand dunes",
+      "distant cliffs",
+      "cumulus clouds",
+      "bright daylight",
+      "cool blue shadow",
+      "sea breeze",
+      "windblown grass",
+      "water sparkle",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "coastal atmosphere"
     ],
     "adult": false,
     "characterId": "aisha_greyrat",
@@ -51,6 +62,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In a wide full-body shoreline shot, she stands on dry sand steadying her hat and windblown cover-up while watching waves to her right under bright sand-reflected sunlight."
+    "animaCaption": "She sits on sun-bleached driftwood above the wet tide line, looking out toward the horizon over rolling turquoise waves. A woven reed basket rests beside her with a corked glass bottle and pale seashells. Small pebbles, dried kelp, and a folded linen cloth on a flat stone clutter the sand near her feet. Foaming surf sweeps in from the left, while grassy dunes climb toward bright clouds and cliffs on the right. Bright sunlight contrasts with cool blue shadows as breeze bends the dune grass, captured in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.85,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven reed basket and glass bottle resting on sand",
+        "bbox": [
+          0.58,
+          0.6,
+          0.82,
+          0.84
+        ]
+      },
+      {
+        "caption": "sun-bleached driftwood log along the tide line",
+        "bbox": [
+          0.64,
+          0.16,
+          0.9,
+          0.72
+        ]
+      },
+      {
+        "caption": "grassy sand dunes under bright cumulus clouds",
+        "bbox": [
+          0.14,
+          0.68,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

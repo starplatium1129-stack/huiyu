@@ -1,46 +1,62 @@
 {
   "kind": "blueprint",
   "id": "st_louis_cabana_sunbed_straddle",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2164,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-11-22T03:20:28.393381800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "st_louis_cabana_sunbed_straddle",
     "characterId": "st_louis_azur",
     "outfitId": "passionate_sunset_bikini",
-    "title": "圣路易斯 · 海滨卧榻的日光浴凝望",
+    "title": "落日海滨 · 纯白凉亭卧榻的金色余晖",
     "category": "私密温存",
-    "description": "私人海滩木屋的白色遮阳卧榻上，阳光与海浪波光粼粼。圣路易斯斜倚在柔软的纯白靠垫间，身着大胆而精致的落日渐变比基尼，微湿的冰蓝长发垂在饱满胸口。她单手将墨镜推至头顶，眼眸中波光荡漾，以毫无拘束的自信身姿展露着无可挑剔的黄金比例身段。",
-    "recommendedSize": "832x1216",
-    "location": "secluded luxury beach resort cabana in late afternoon",
-    "action": "斜倚在柔软的纯白靠垫间，身着大胆而精致的落日渐变比基尼",
+    "description": "傍晚私密豪华海滨度假凉亭内，她慵懒斜倚在松软的纯白靠垫与编织卧榻间，指尖轻碰微凉玻璃杯壁，视线望向海平面沉落的琥珀色夕阳。",
+    "recommendedSize": "1536x960",
+    "location": "傍晚私密豪华海滨度假凉亭的纯白卧榻",
+    "action": "斜倚在松软纯白靠垫间，一手轻扶玻璃杯，视线望向海平线落日",
     "timeOfDay": "sunset",
-    "lighting": "dazzling tropical daylight reflected off blue water with soft cloth canopy shade",
-    "camera": "three quarter view, full body",
-    "mood": "明媚自信",
-    "promptProse": "Reclining barefoot among crisp white cushions on a secluded beach resort cabana sunbed in late afternoon, St. Louis wears a glamorous sapphire-and-lavender halter string bikini laced with cross-torso straps. Raising one hand to push her designer sunglasses onto her damp hair, she gazes toward the viewer with an effortless, radiant smile as tropical sunset rays filter beneath the white canvas canopy across her glistening skin.",
+    "lighting": "暖金落日斜穿白色薄帘，在卧榻与水面洒下蜜糖光斑",
+    "camera": "微高机位斜侧广角构图，温柔海风景深",
+    "mood": "慵懒惬意、洒满落日暖香的私密度假感",
+    "promptProse": "She reclines languidly among plush white cushions on a wide woven daybed in a beach cabana at late afternoon, resting one hand by a citrus glass while looking toward sunset. On the low teak side table sit a glass pitcher filled with fruit slices, a woven straw fan, and a neatly folded linen cloth beside coral shells. Fine golden sand dusts the corner planks, condensation drips onto a cork coaster, and sheer canopy curtains ripple gently against the dark timber posts. Left, palm fronds stripe the deck; right, turquoise waves glitter under an orange sky. Rich amber sunset light balances cool sea-breeze shadows in the interior as sheer fabric billows softly, framed in an angled candid wide shot with dreamy bokeh.",
     "promptTokens": [
       "reclining",
-      "adjusting eyewear",
-      "sunglasses on head",
-      "confident",
-      "smile",
-      "looking at viewer",
-      "sunbed",
-      "beach",
-      "canopy",
-      "ocean",
-      "sunlight",
-      "sunset",
-      "three quarter view",
-      "full body"
+      "leaning back",
+      "looking out",
+      "off-camera gaze",
+      "beach cabana",
+      "woven daybed",
+      "white cushions",
+      "low teak table",
+      "citrus glass",
+      "glass pitcher",
+      "woven fan",
+      "folded linen cloth",
+      "coral shells",
+      "cork coaster",
+      "condensation droplets",
+      "sheer curtains",
+      "timber posts",
+      "fine sand",
+      "palm fronds",
+      "wooden deck",
+      "turquoise waves",
+      "sunset horizon",
+      "orange sky",
+      "warm amber light",
+      "striped shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "animaCaption": "Reclining barefoot on the white beach cabana sunbed in her sapphire-and-lavender cross-strap string bikini, St. Louis pushes her sunglasses up onto her hair and meets the viewer with a radiant, confident smile. Late-afternoon sunbeams filter under the canopy across the cushions.",
+    "animaCaption": "She reclines among plush white cushions on a woven daybed in a private beach cabana at sunset, looking away toward the glowing horizon. A citrus glass pitcher, a woven fan, and a folded linen cloth beside two coral shells rest on the low teak table. Light sand dusts the deck edge, water drips onto a coaster, and sheer curtains flutter along timber posts. Palm fronds cast striped shadows across the left side, while turquoise waves glitter beneath an orange sky on the right. Warm sunset light meets cool sea shadows in a slightly elevated candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -57,6 +73,41 @@
       "bare shoulders",
       "barefoot"
     ],
-    "nsfwProse": "She wears a daring sapphire-and-lavender halter string bikini with criss-cross torso straps and low side-tie strings, barefoot on the sunbed with sunglasses pushed up on her hair."
+    "nsfwProse": "She wears a daring sapphire-and-lavender halter string bikini with criss-cross torso straps and low side-tie strings, barefoot on the sunbed with sunglasses pushed up on her hair.",
+    "mossCharacterBox": [
+      0.15,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "low teak side table with a glass citrus pitcher, fan, and coral shells",
+        "bbox": [
+          0.54,
+          0.74,
+          0.85,
+          0.94
+        ]
+      },
+      {
+        "caption": "billowing sheer white cabana curtain catching golden light beside a timber post",
+        "bbox": [
+          0.06,
+          0.04,
+          0.78,
+          0.25
+        ]
+      },
+      {
+        "caption": "tropical palm fronds overhanging the bright sunset beach vista",
+        "bbox": [
+          0.05,
+          0.7,
+          0.36,
+          0.96
+        ]
+      }
+    ]
   }
 }

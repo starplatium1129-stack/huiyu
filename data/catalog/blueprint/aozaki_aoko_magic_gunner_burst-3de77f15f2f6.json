@@ -1,47 +1,58 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_magic_gunner_burst",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1981,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "aozaki_aoko_magic_gunner_burst",
     "characterId": "aozaki_aoko",
-    "title": "苍崎青子 · 久远寺洋馆的黑胶唱片与手冲咖啡",
+    "title": "苍崎青子 · 洋馆黑胶与手冲咖啡",
     "outfitId": "cozy_knit_loungewear",
     "category": "日常闲暇",
-    "description": "午后阳光斜照进久远寺洋馆的宽敞客厅。青子随性地席地坐在厚实的绒毛地毯上，一手托着下巴，一手端着香气扑鼻的手冲黑咖啡。身旁的复古黑胶唱片机流淌着慢板爵士乐，她带着大姐姐专属的洒脱微笑注视着你。",
-    "recommendedSize": "1216x832",
-    "location": "sunlit Kuonji mansion living room with plush floor rug and vinyl turntable",
-    "action": "身旁的复古黑胶唱片机流淌着慢板爵士乐，她带着大姐姐专属的洒脱微笑注视着你",
+    "description": "阳光洒满的洋馆客厅里，她坐在厚实的绒毛地毯上托腮闭目轻听黑胶唱片机，身旁矮几上放着刚冲好的手冲咖啡。",
+    "recommendedSize": "1536x960",
+    "location": "铺有厚绒毯与黑胶唱机的阳光洋馆客厅",
+    "action": "坐在绒毯上托腮聆听黑胶唱片机，侧目看着身旁手冲咖啡",
     "timeOfDay": "afternoon",
-    "lighting": "warm golden afternoon sunlight streaming through tall mansion windows",
-    "camera": "cowboy shot, slightly high-angle three-quarter view beside the vinyl turntable and floor rug",
-    "mood": "温存与幽微",
-    "promptProse": "Seen from a cozy slightly high three-quarter angle inside the sunlit living room of Kuonji mansion, Aozaki Aoko sits comfortably on a plush floor rug beside a spinning record player, resting her chin in one palm while sipping warm pour-over coffee with an affectionate smile.",
+    "lighting": "午后暖阳穿过格栅长窗照亮木地板与黑胶盘面，空气温暖慵懒",
+    "camera": "略高角度四分之三侧拍，柔暖景深",
+    "mood": "慵懒、复古、雅致",
+    "promptProse": "She sits cross-legged on a plush patterned floor rug resting her chin in one palm, looking sideways at a spinning vintage vinyl turntable. A polished walnut cabinet holds the wooden record player beside a low brass side table with a glass pour-over coffee carafe. Scattered vinyl record covers, a warm ceramic dripper cup, and a folded linen cloth rest casually along the rug edge. Tall sunlit bay windows with heavy parted drapes fill the left background wall, while framed classical paintings and a brick hearth stand on the right. Rich golden afternoon sunlight contrasts with warm mahogany shadows as the black record spins smoothly in a slightly elevated candid wide shot.",
     "promptTokens": [
-      "living room",
-      "rug",
-      "coffee table",
-      "record player",
-      "vinyl record",
-      "steaming mug",
-      "holding mug",
-      "sitting on floor",
-      "resting chin",
-      "chin rest",
-      "gentle smile",
-      "soft blush",
-      "looking at viewer",
-      "afternoon sun",
-      "window light",
-      "warm lighting",
+      "sitting cross-legged",
+      "chin on palm",
+      "looking sideways",
+      "off-camera gaze",
+      "photo background",
+      "mansion living room",
+      "plush patterned rug",
+      "vinyl turntable",
+      "spinning black record",
+      "walnut cabinet",
+      "brass side table",
+      "pour-over coffee carafe",
+      "ceramic coffee mug",
+      "vinyl record covers",
+      "linen cloth",
+      "sunlit bay windows",
+      "parted heavy drapes",
+      "framed paintings",
+      "brick hearth",
+      "afternoon sunlight",
+      "mahogany shadows",
+      "warm dust motes",
+      "vintage leisure",
+      "quiet warmth",
+      "slightly elevated angle",
       "three-quarter view",
-      "slightly high angle",
-      "cowboy shot"
+      "candid wide shot",
+      "depth of field",
+      "rich wood textures",
+      "realistic interior"
     ],
-    "animaCaption": "Viewed from a slightly high three-quarter angle in the sunlit Kuonji mansion parlor, Aoko sits relaxed on a plush rug beside a spinning vinyl turntable, propping her chin on one hand while holding a steaming mug of pour-over coffee. Golden afternoon window light warms her fond smile.",
+    "animaCaption": "She sits cross-legged on a plush patterned rug resting her chin on her palm, gazing sideways at a spinning vintage vinyl record player. A walnut media cabinet supports the turntable next to a low brass table holding a glass pour-over coffee carafe. Pulled vinyl covers, a ceramic dripper mug, and a folded linen cloth scatter lightly nearby. Sunlit bay windows frame the left wall, while classical framed paintings and a brick hearth anchor the right background. Golden afternoon light balances warm mahogany shadows as dust floats lazily in a slightly elevated candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
@@ -68,6 +79,41 @@
       "window_light",
       "three_quarter_view",
       "high_angle"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "vintage wooden vinyl turntable spinning on walnut cabinet",
+        "bbox": [
+          0.36,
+          0.04,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "brass side table holding glass pour-over coffee carafe",
+        "bbox": [
+          0.6,
+          0.69,
+          0.94,
+          0.95
+        ]
+      },
+      {
+        "caption": "tall sunlit bay window framed by heavy parted drapes",
+        "bbox": [
+          0.04,
+          0.02,
+          0.35,
+          0.26
+        ]
+      }
     ]
   }
 }

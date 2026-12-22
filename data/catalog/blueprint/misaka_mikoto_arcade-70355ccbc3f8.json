@@ -1,48 +1,63 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_arcade",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 395,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:21:32.549057800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "右手握摇杆，左手停在落爪按钮，盯住箱内呱太；机械爪悬在玩偶上方。",
+    "action": "微微倾身倚靠抓娃娃机前台边缘，一手轻推红色摇杆，另一手停在落爪按钮上，目光紧盯玻璃箱内悬挂的机械爪与青蛙玩偶",
     "animaStyleHint": "anime_promo_art",
-    "camera": "front three-quarter view, cowboy shot",
+    "camera": "略微侧后的四分之三角度广角，整排街机霓虹纵深向远处延伸",
     "category": "现代日常",
     "characterId": "misaka_mikoto",
     "coverageTags": [
       "daily"
     ],
-    "description": "学园都市游戏中心里，美琴换上奶油白与砖红拼色棒球夹克、白T恤和深色牛仔短裤，短裤内搭不透黑色打底裤。她右手握住抓娃娃机摇杆，左手停在落爪按钮上，目光紧追玻璃箱内的限定呱太。近处控制台有投币槽，箱内玩偶铺在绒布台面上，机械爪悬在目标上方；后方成排街机沿过道延伸，地面还能看见相邻机台的彩色反光。机内白光照亮绿色玩偶和她靠近玻璃的脸，右侧屏幕蓝粉光染在夹克袖边，玻璃保留细微反射与较暗的框边——「往左一点……再往后一点……抓住了！哈哈！看到了吗！只要本王牌出手，就没有抓不到的限定呱太！」",
+    "description": "午后热闹的大型游戏中心霓虹流转，她倾身倚靠抓娃娃机玻璃橱窗，一手稳握摇杆，一手悬停落爪按钮，双眼紧紧锁定箱内的青蛙玩偶。",
     "id": "misaka_mikoto_arcade",
     "kreaStyleHint": "anime_promo_art",
-    "lighting": "white crane-cabinet light on face and toy; blue-pink arcade screen glow from the right",
-    "location": "大型游戏中心抓娃娃机前，街机列与过道向后延伸",
-    "mood": "热血专注",
+    "lighting": "五彩霓虹灯管与机器冷白内光交织，在玻璃橱窗与抛光地板映出绚丽倒影",
+    "location": "大型游戏中心抓娃娃机前过道",
+    "mood": "专注、跃跃欲试、充满都市活力",
     "negativeTokens": [
       "hand through glass",
       "arm clipping glass",
       "reaching into machine"
     ],
     "outfitId": "sfw_arcade_varsity",
-    "promptProse": "Standing beside the brightly lit crane machine in a bustling neon arcade, Mikoto smiles proudly while hugging a green Gekota plush doll against her chest in crisp cabinet glow.",
+    "promptProse": "She leans eagerly against the glossy control deck of the brightly lit claw machine, gripping the red joystick with one hand while hovering over the drop button and looking down intently inside the glass case. Plush green frog dolls crowd the white prize tray directly beneath a poised chrome mechanical claw. A plastic coin cup, a few spare arcade tokens, and a small vinyl wristband rest beside the coin slot edge. To the left, tall rows of glowing rhythm arcade cabinets recede down the lively aisle; to the right, neon signage reflects vividly across scuffed tiled flooring toward distant capsule machines. Vivid magenta and cyan lights shimmer off the curved glass as the claw cable trembles gently in a candid three-quarter wide shot with energetic depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "standing",
-      "arcade",
-      "crane game",
-      "standing beside machine",
-      "holding plush",
-      "Gekota plush",
-      "happy smile",
-      "neon light",
-      "cabinet glow",
-      "front three-quarter view",
-      "cowboy shot"
+      "leaning on arcade deck",
+      "gripping joystick",
+      "looking down",
+      "claw machine",
+      "chrome mechanical claw",
+      "plush frog dolls",
+      "glass display case",
+      "red joystick",
+      "drop button",
+      "plastic coin cup",
+      "arcade tokens",
+      "vinyl wristband",
+      "glowing cabinets",
+      "neon signage",
+      "tiled floor reflections",
+      "capsule machines",
+      "busy arcade aisle",
+      "magenta cyan glow",
+      "vibrant highlights",
+      "deep aisle shadows",
+      "curved glass glare",
+      "modern interior",
+      "playful energy",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "lively mood",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "arcade",
       "crane_game",
@@ -62,8 +77,43 @@
       "high_angle"
     ],
     "timeOfDay": "午后",
-    "title": "御坂美琴 · 游戏厅",
-    "animaCaption": "Standing happily in front of the glowing arcade crane cabinet, Mikoto hugs a small green Gekota plush she just won against her chest with a proud grin under neon arcade lights.",
-    "compositionIntent": "single"
+    "title": "御坂美琴 · 游戏厅抓娃娃机",
+    "animaCaption": "She leans against the claw machine deck, gripping the red joystick while hovering over the button and looking inside the glass case. Plush green frog dolls sit beneath a poised chrome claw. A coin cup, spare tokens, and a vinyl band rest beside the slot. Glowing arcade cabinets recede on the left, while neon lights reflect off tiled floors near capsule machines on the right. Vibrant magenta and cyan light gleams across the glass in a candid three-quarter wide shot with depth of field.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.35,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "lit claw machine filled with plush green frog dolls",
+        "bbox": [
+          0.12,
+          0.06,
+          0.84,
+          0.32
+        ]
+      },
+      {
+        "caption": "plastic cup and arcade tokens on control ledge",
+        "bbox": [
+          0.64,
+          0.66,
+          0.84,
+          0.84
+        ]
+      },
+      {
+        "caption": "row of glowing neon arcade cabinets down aisle",
+        "bbox": [
+          0.1,
+          0.7,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

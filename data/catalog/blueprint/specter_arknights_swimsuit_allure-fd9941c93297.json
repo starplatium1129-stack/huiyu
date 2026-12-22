@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "specter_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3151,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.488962600+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "specter_arknights_swimsuit_allure",
     "characterId": "specter_arknights",
-    "title": "幽灵鲨 · 潮音白石阶上的咏叹",
+    "title": "潮音石阶 · 清晨废墟海浪的银白咏叹",
     "category": "夏日海滩",
-    "action": "优雅单手提着微湿的黑白裙摆，一步步踏入清凉海水，另一只手轻抚过长卷银发，嘴角挂着难以捉摸而优雅沉醉的微笑，微微昂首倾听潮鸣",
+    "action": "坐在临海白大理石台阶边缘，指尖轻触清凉海水，侧首望向海平线晨光",
     "location": "临海旧教堂废墟坍塌入海的白大理石台阶",
     "timeOfDay": "清晨",
-    "lighting": "晨雾中穿透的冷冽天光与微弱暖曦",
-    "camera": "three quarter view, cowboy shot",
-    "mood": "优雅癫狂、哥特神秘、唯美从容",
+    "lighting": "清透破晓金粉光束穿透海雾，映亮白石与浪沫",
+    "camera": "微低机位斜侧广角构图，开阔海岸景深",
+    "mood": "空灵静谧、优雅沉醉的清晨潮鸣",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "旧日海滨教堂废墟的破晓清晨。幽灵鲨身着深渊雕塑家复古修女风束腰泳裙，提着荷叶裙摆缓缓步入海浪。清冷晨雾从海面蒸腾，她轻抚微湿的银色卷发，倾听着潮水拍打残柱的声响，笑容中兼具艺术家的狂热与深海血脉的幽玄。",
+    "description": "清晨海雾轻笼的旧教堂废墟坍塌白石阶上，她安静坐在被浪花拍湿的宽大石级边缘，指尖轻掠水面微凉泡沫，仰首侧望向辽阔海平线晨光。",
     "outfitId": "abyssal_corset_swimdress",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,23 +37,39 @@
       "enigmatic"
     ],
     "promptTokens": [
-      "wading",
-      "holding skirt",
-      "touching hair",
-      "enigmatic smile",
-      "looking at viewer",
-      "wet hair",
-      "marble stairs",
-      "submerged ruins",
-      "ocean",
+      "sitting sideways",
+      "looking away",
+      "off-camera gaze",
+      "touching water",
+      "white marble steps",
+      "coastal ruins",
+      "gothic arches",
+      "broken columns",
+      "dawn sea",
+      "lapping foam",
+      "reed basket",
+      "brass handbell",
+      "folded linen cloth",
+      "smooth pebble",
+      "sea moss",
+      "broken masonry",
+      "tidal pools",
+      "small shells",
       "morning mist",
-      "cool daylight",
-      "three quarter view",
-      "cowboy shot"
+      "silver waves",
+      "sunrise horizon",
+      "gold morning light",
+      "azure shadows",
+      "wet stone reflection",
+      "coastal spray",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "promptProse": "Specter descends the submerged white marble steps of a ruined seaside chapel into the dawn tide, wearing a gothic black-and-white boned corset swimdress with tiered lace ruffles and a cross choker. Lifting one damp edge of her skirt while brushing back her wet white curls, she offers a serene, enigmatic smile through cool morning mist.",
-    "animaCaption": "Stepping down submerged white marble ruins into cool morning surf in a black-and-white gothic corset swimdress, she lifts her damp ruffled hem with one hand while brushing wet curls back with the other. Pale mist drifts around the broken columns in soft dawn light.",
+    "promptProse": "She sits sideways along the wet lower edge of collapsed white marble steps entering the dawn sea, dipping her fingers into shallow foam while looking toward the glowing horizon. On the dry upper stone slab sit a small woven reed basket, an antique brass handbell tarnished by sea salt, and a folded linen cloth weighed down by a smooth pebble. Dark green sea moss clings to the submerged step cracks, broken masonry fragments scatter across the shallow surf, and translucent shells rest in tiny tidal pools. Left, gothic chapel arches rise above rock; right, silver waves stretch toward morning mist. Cool azure sea shadows balance crisp sunrise highlights flashing across wet marble and drifting spray, framed in a low-angle three-quarter candid wide shot with wide depth of field.",
+    "animaCaption": "She sits sideways on collapsed white marble steps entering the calm dawn sea, dipping her fingers into shallow foam while looking away toward the horizon. A small reed basket, a tarnished brass handbell, and a folded linen cloth anchored by a pebble rest on the dry step above. Green sea moss fills the stone cracks, broken rubble sits in the surf, and tiny shells glitter in tidal pockets. Weathered gothic chapel arches rise on the left, while silver morning waves stretch wide across the right ocean. Cool sea shadows meet bright sunrise highlights in a low-angle three-quarter candid wide shot.",
     "nsfwTokens": [
       "black and white swimdress",
       "corset swimsuit",
@@ -62,6 +78,41 @@
       "cross choker",
       "bare shoulders"
     ],
-    "nsfwProse": "She wears a gothic nun-inspired black-and-white boned corset swimdress with tiered ruffled lace skirts and a cross-motif choker."
+    "nsfwProse": "She wears a gothic nun-inspired black-and-white boned corset swimdress with tiered ruffled lace skirts and a cross-motif choker.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.87,
+      0.69
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered gothic stone arches and broken chapel columns framing the coast",
+        "bbox": [
+          0.05,
+          0.04,
+          0.66,
+          0.27
+        ]
+      },
+      {
+        "caption": "woven reed basket and tarnished brass handbell on a dry marble step",
+        "bbox": [
+          0.56,
+          0.72,
+          0.84,
+          0.93
+        ]
+      },
+      {
+        "caption": "gentle morning surf lapping across submerged mossy marble fragments",
+        "bbox": [
+          0.68,
+          0.05,
+          0.9,
+          0.27
+        ]
+      }
+    ]
   }
 }

@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_r18_mist_form_aftereffect",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2834,
   "createdAt": "2026-10-31T04:39:58.773044+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "eta_shadow_r18_mist_form_aftereffect",
     "characterId": "eta_shadow",
     "outfitId": "slime_bodysuit",
-    "title": "埃塔 · 雾化实验的衣物错位",
+    "title": "埃塔 · 雾化实验后的安静记录",
     "category": "研究秘辛",
-    "description": "雾化重组实验刚结束，埃塔的史莱姆战服在重组时出了点小差错——衣料错位地贴在身上，半透明的史莱姆还在缓缓流动。她面无表情地低头检查，在记录板上写下：“副作用：羞耻。建议忽略。”",
-    "recommendedSize": "1152x1536",
-    "location": "阴影庭园地下实验室·实验场",
-    "action": "低头检查错位的半透明史莱姆衣，手持记录板，表情平淡",
+    "description": "阴影庭园地下实验室深夜灯影里，她歪坐在矮石凳上伏案低头，一手捏着记录板，一手端详玻璃瓶中缓慢沉降的半透明薄雾。",
+    "recommendedSize": "1536x960",
+    "location": "阴影庭园地下石砌实验室与雾化反应台",
+    "action": "坐在石凳上微微前倾，低头对照玻璃瓶里的薄雾记录实验数据，神情困倦而专注",
     "timeOfDay": "深夜",
-    "lighting": "purple glow of the mist formation circle",
-    "camera": "cowboy shot, slightly low-angle three-quarter view from the glowing runic floor",
-    "mood": "平淡荒诞",
+    "lighting": "反应台冷蓝荧光映亮玻璃壁，后方壁灯投下暖琥珀暗影",
+    "camera": "微俯斜三分之二视角，广角构图，景深柔和",
+    "mood": "静谧、怪诞又克制的深夜研究氛围",
     "sceneTags": [
       "laboratory",
       "mist",
@@ -29,22 +29,36 @@
       "low_angle",
       "looking_down"
     ],
-    "promptProse": "Framed from a slightly low three-quarter angle looking upward from the luminous purple magic circle in her underground laboratory, Eta holds her clipboard and inspects her misaligned, half-translucent black slime bodysuit, pleated skirt, and gartered black thighhighs with total deadpan calm amidst clinging violet mist.",
+    "promptProse": "She sits hunched forward on a low stone stool beside a dark slate bench, looking down at a glass flask swirling with pale translucent mist. On the bench rest a wooden clipboard with scribbled diagrams, brass calipers, and a coiled copper condensing tube. Dried wax drips, chalk equations, and stray quill feathers scatter around ceramic reagent jars near her elbow. Shelves of stoppered vials rise along the left stone wall, iron piping frames the right arch, and misty containment rings glow across the shadowed rear chamber. Cold cerulean luminescence clashes with dim amber wall sconces as curling vapor drifts upward in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "holding clipboard",
+      "sitting on stool",
+      "hunched forward",
       "looking down",
-      "expressionless",
-      "magic circle",
-      "mist",
-      "underground lab",
-      "laboratory",
-      "purple glow",
-      "dim lighting",
-      "night",
-      "cowboy shot",
+      "off-camera gaze",
+      "glass flask",
+      "swirling mist",
+      "slate workbench",
+      "wooden clipboard",
+      "brass calipers",
+      "copper tubing",
+      "chalk equations",
+      "wax drips",
+      "quill feathers",
+      "ceramic jars",
+      "stoppered vials",
+      "stone wall",
+      "iron pipes",
+      "archway",
+      "containment rings",
+      "underground laboratory",
+      "cerulean glow",
+      "amber sconces",
+      "warm cool contrast",
+      "drifting vapor",
+      "depth of field",
+      "slightly elevated angle",
       "three-quarter view",
-      "slightly low angle"
+      "wide shot"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -63,7 +77,42 @@
       "black thighhighs"
     ],
     "nsfwProse": "Her black slime bodysuit and pleated skirt have reformed half-translucent and misaligned over her torso, paired with slim garter straps and black thighhighs.",
-    "animaCaption": "Shot from a slightly low three-quarter angle rising from the pulsing purple runic circle, Eta stands holding her clipboard and looks down with a flat, sleepy deadpan at her misaligned, semi-translucent black slime bodysuit and gartered thighhighs. Faint violet glow shines straight through the clinging mist and sheer fabric.",
-    "compositionIntent": "single"
+    "animaCaption": "She sits hunched on a low stone stool beside a slate workbench, looking down at a flask of swirling pale mist. A wooden clipboard, brass calipers, and a copper condensing tube crowd the midground surface. Wax drips, chalk notes, and spare quill feathers litter the edges around ceramic jars. Vial shelves line the left stone wall, iron pipes frame the right arch, and glowing rings fill the dark background. Cool blue light meets warm amber sconces as vapor curls in a slightly elevated three-quarter wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.85,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass flask with pale mist on slate bench",
+        "bbox": [
+          0.46,
+          0.54,
+          0.67,
+          0.72
+        ]
+      },
+      {
+        "caption": "wooden shelf lined with stoppered vials",
+        "bbox": [
+          0.12,
+          0.04,
+          0.76,
+          0.29
+        ]
+      },
+      {
+        "caption": "glowing circular containment rings",
+        "bbox": [
+          0.18,
+          0.7,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

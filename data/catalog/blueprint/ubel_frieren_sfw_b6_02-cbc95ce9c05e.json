@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "ubel_frieren_sfw_b6_02",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 128,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:45:09.309283800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "ubel_frieren_sfw_b6_02",
     "title": "尤贝尔 · 黑暗料理的现场",
     "category": "日常生活",
     "characterId": "ubel_frieren",
     "outfitId": "sfw_kitchen",
-    "description": "借住处的厨房，她哼着歌往锅里投入颜色可疑的食材，锅里冒出不该出现的颜色的蒸汽；端上桌时一脸期待地盯着试吃者，黑暗料理名不虚传。",
-    "location": "借宿处厨房",
-    "action": "借住处的厨房，她哼着歌往锅里投入颜色可疑的食材，锅里冒出不该出现的颜色的蒸汽",
+    "description": "借宿处简陋的木质厨房灶台前，她俯身靠着灶沿兴致勃勃地往冒泡铁锅里投入诡异紫色食材。",
+    "location": "日间采光简朴、柴火噼啪作响的借宿处乡村木质厨房",
+    "action": "俯身靠在简陋木灶台前，低头将诡异的紫色食材投入冒着奇异蒸汽的冒泡铁锅",
     "timeOfDay": "日间",
-    "lighting": "warm_light",
-    "camera": "three quarter view, medium shot",
-    "mood": "自然日常",
+    "lighting": "侧面小窗洒入清冷自然日光，与灶膛橘红火光及锅中紫雾蒸汽交织",
+    "camera": "略高机位四分之三广角抓拍，完整交代杂乱案板与冒泡大锅",
+    "mood": "古灵精怪、危险又滑稽",
     "sceneTags": [
       "kitchen",
       "pot",
@@ -31,25 +31,37 @@
       "warm_light",
       "medium_shot"
     ],
-    "promptProse": "Standing beside the rustic stove of a borrowed kitchen in her forest-green shirt and plain linen apron, Ubel leans cheerfully over a simmering iron pot of dubious stew. She drops a suspiciously colored vegetable into the broth with casual amusement as thick, eerie green steam curls upward, shooting the viewer a sly, expectant grin. Warm overhead kitchen light fills the wooden counter, spice jars, and the rising green vapor around her hand.",
+    "promptProse": "She leans eagerly over a rustic brick-and-wood stove inside a borrowed cottage kitchen, looking down with an amused smirk as she drops bizarre glowing purple root slices into a bubbling iron pot of dubious stew. A chipped stoneware mortar and pestle smeared with pale green paste sits next to a heavily scarred wooden chopping board piled with mismatched herbs. Dark soot rings the clay stove rim, stray ash and dropped herb stems litter the timber edge, and a bundle of split firewood leans in a wicker basket near her feet. Rough-hewn plaster walls hung with tarnished copper ladles anchor the left side, while a small timber-framed window admits bright daylight across cluttered shelves on the right. Cool window sunlight clashes humorously against fiery orange hearth glow and swirling violet steam in a slightly elevated three-quarter candid wide shot with lively depth of field.",
     "promptTokens": [
-      "standing",
-      "cooking",
-      "pot",
-      "stew",
-      "holding vegetable",
-      "steam",
-      "smug",
-      "looking at viewer",
-      "kitchen",
-      "stove",
-      "indoors",
-      "warm lighting",
-      "three quarter view",
-      "medium shot"
+      "rustic cottage kitchen",
+      "brick stove",
+      "leaning over pot",
+      "looking down",
+      "bubbling iron pot",
+      "dubious stew",
+      "violet steam",
+      "purple root slices",
+      "mortar and pestle",
+      "chopping board",
+      "mismatched herbs",
+      "soot stains",
+      "firewood basket",
+      "split logs",
+      "copper ladles",
+      "plaster walls",
+      "cluttered shelves",
+      "timber window",
+      "orange hearth glow",
+      "cool daylight",
+      "magical fantasy cooking",
+      "mischievous mood",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "fantasy slice of life"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,7 +69,42 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Standing at the kitchen stove in her linen apron, Ubel drops a strange vegetable into the simmering pot as eerie green steam curls upward and gives the viewer an expectant grin. Warm kitchen lighting highlights the counter and rising vapor.",
-    "compositionIntent": "single"
+    "animaCaption": "She leans playfully over a rustic cottage stove, gazing down with a mischievous smile as she drops purple root slices into a bubbling iron pot emitting strange steam. A chipped mortar and pestle beside a scarred chopping board of odd herbs crowd the foreground table. Soot stains, dropped stems, and a wicker basket of split firewood near her feet add charming rustic mess. Plaster walls lined with copper ladles sit to the left, while a bright cottage window illuminates cluttered shelves on the right. Orange hearth glow meets cool daylight and swirling violet vapor in an elevated three-quarter candid wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.12,
+      0.34,
+      0.87,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy bubbling iron pot emitting swirling violet steam atop brick hearth",
+        "bbox": [
+          0.46,
+          0.38,
+          0.78,
+          0.66
+        ]
+      },
+      {
+        "caption": "scarred wooden chopping board with odd herbs and chipped mortar and pestle",
+        "bbox": [
+          0.58,
+          0.66,
+          0.84,
+          0.9
+        ]
+      },
+      {
+        "caption": "wicker basket stuffed with split firewood resting on rustic stone floor",
+        "bbox": [
+          0.64,
+          0.08,
+          0.9,
+          0.28
+        ]
+      }
+    ]
   }
 }

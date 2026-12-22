@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_augusta_sc09",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3609,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "坐于床沿双臂向后撑开任由红披风滑落，全裸坦露喘息",
+    "action": "侧坐在雕花石榻边缘，一手轻扶身侧厚重的暗红织毯，微微侧首望向窗外燃着火盆的露台与远山夜色",
     "adult": true,
-    "animaCaption": "Sitting on the edge of her bed wearing only her golden laurel crown and an unclasped crimson cloak draped off her shoulders, she leans back completely nude with flushed cheeks and parted lips.",
-    "camera": "中景，平视",
+    "animaCaption": "She sits on the edge of a carved stone bed, leaning a palm on a folded crimson blanket while looking aside toward the arched terrace window. A bronze table holds a ceramic pitcher, metal goblets, and a sealed parchment scroll. A melted pillar candle, dry laurel leaves, and a rolled linen sheet near her feet clutter the quiet space. Fluted marble columns stand on the left, dark hills appear beyond the right balcony, and a shadowed vault fills the background. Amber candlelight meets cool moonlight as faint embers drift past, framed in a low-angle three-quarter wide shot.",
+    "camera": "微低角度四分之三广角构图，突出穹顶石柱与深邃景深",
     "category": "深层欢愉",
     "characterId": "augusta_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "深夜私密寝殿的红金丝绒床沿上，奥古斯塔解开战甲与礼裙，仅戴日轮黄金桂冠与猩红天鹅绒披风，披风向两侧滑落露出全裸丰盈躯体。",
+    "description": "深夜的执政官寝殿静谧而威严，青铜灯台与壁炉微火照亮大理石地面，折迭整齐的织毯与案几上的羊皮卷轴诉说着漫长政务后的歇息。",
     "id": "wuwa_augusta_sc09",
-    "lighting": "暖金烛火与壁炉火光映照古铜高光肌肤",
-    "location": "七丘执政官私密寝殿",
+    "lighting": "暖金色烛火与冷青色月光在石柱和地面形成强烈明暗对比",
+    "location": "七丘执政官私密石砌寝殿",
     "mature": true,
-    "mood": "霸气沦陷",
+    "mood": "庄重、深沉、内敛而静谧",
     "negativeTokens": [
       "censored",
       "mosaic"
@@ -34,29 +34,37 @@
       "sweat"
     ],
     "outfitId": "unclasped_crimson_cloak_r18",
-    "promptProse": "Having unclasped her armor and ceremonial dress in the privacy of her chamber, Augusta sits on the bed wearing only her golden sun-laurel crown and open crimson cloak, baring her full breasts and body in warm firelight.",
+    "promptProse": "She perches along the carved edge of a low stone bed platform, leaning one hand on a folded crimson wool blanket while turning her gaze away toward a tall arched balcony window. Nearby rests a hammered bronze side table carrying a ceramic wine pitcher, two shallow metal goblets, and a wax-sealed parchment scroll weighed down by a smooth dark stone. A half-burned tallow pillar candle, scattered laurel leaves on the tray, and a rolled linen sheet near her feet ground the room. To the left rise fluted marble columns draped with heavy dark banners, to the right opens the stone terrace framing distant terraced hills, and the vaulted coffered ceiling recedes into shadow behind her. Warm amber firelight clashes with cool silver moonlight drifting across the flagstones as embers rise outside, framed from a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "long hair",
-      "gold laurel crown",
-      "tall",
-      "nude",
-      "open cloak",
-      "red cape",
-      "bare breasts",
-      "nipples",
-      "sitting on bed",
-      "leaning back",
-      "hands on bed",
-      "spread legs",
-      "heavy blush",
-      "parted lips",
-      "looking at viewer",
-      "bedroom",
-      "red velvet curtains",
-      "warm firelight",
-      "medium shot"
+      "sitting on bed edge",
+      "leaning on hand",
+      "looking away",
+      "off-camera gaze",
+      "carved stone bed",
+      "folded crimson blanket",
+      "bronze side table",
+      "ceramic pitcher",
+      "metal goblets",
+      "parchment scroll",
+      "wax seal",
+      "pillar candle",
+      "laurel leaves",
+      "linen sheet",
+      "fluted marble columns",
+      "arched balcony window",
+      "flagstone floor",
+      "coffered ceiling",
+      "distant hills",
+      "amber candlelight",
+      "cool moonlight",
+      "rising embers",
+      "chiaroscuro lighting",
+      "ancient classical interior",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -73,6 +81,41 @@
       "medium shot"
     ],
     "timeOfDay": "深夜",
-    "title": "奥古斯塔 · 卸甲披风下全裸与日轮黄金桂冠"
+    "title": "奥古斯塔 · 暮夜寝殿中的黄金桂冠余晖",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.89,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "bronze side table with pitcher and goblets",
+        "bbox": [
+          0.52,
+          0.68,
+          0.84,
+          0.9
+        ]
+      },
+      {
+        "caption": "folded crimson wool blanket on stone bed",
+        "bbox": [
+          0.58,
+          0.16,
+          0.82,
+          0.38
+        ]
+      },
+      {
+        "caption": "tall arched balcony window with night sky",
+        "bbox": [
+          0.1,
+          0.72,
+          0.62,
+          0.98
+        ]
+      }
+    ]
   }
 }

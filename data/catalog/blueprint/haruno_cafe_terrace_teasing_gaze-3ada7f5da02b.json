@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "haruno_cafe_terrace_teasing_gaze",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 369,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "haruno_cafe_terrace_teasing_gaze",
-    "title": "雪之下阳乃 · 露天咖啡馆的墨镜戏谑注视",
+    "title": "雪之下阳乃 · 露天咖啡馆的墨镜侧眸",
     "category": "日常约会",
     "characterId": "yukinoshita_haruno",
     "outfitId": "casual_winter_trenchcoat",
-    "description": "成熟魔性大姐姐的登场高光。阳乃翘着二郎腿坐在遮阳伞下的藤椅上，米色长风衣敞开露出高领毛衣勾勒出的惊人上围与黑色丝袜长腿。她单手将墨镜稍稍拉低至鼻梁，深邃锐利的凤眸直勾勾盯着你，嘴角扬起让人捉摸不透却心跳加速的妖艳戏谑。",
+    "description": "午后阳光柔和地洒在千叶商业街的露天咖啡座上。她靠坐在藤编休闲椅中，指尖轻托墨镜边缘，侧目悠闲打量着繁华街景。",
     "location": "千叶商业街露天咖啡座",
-    "action": "翘腿二郎腿拉低墨镜，风衣敞开黑丝长腿交叠，凤眸戏谑妖艳",
+    "action": "靠坐在露天藤椅上交叠双腿，单指微拉墨镜侧目打量街景",
     "timeOfDay": "午后阳光",
-    "lighting": "遮阳伞边缘切下的高对比金色阳光与藤椅阴影",
-    "camera": "medium shot, outdoor cafe, sunglasses pulled down, crossed legs, smirk",
-    "mood": "魔性御姐、从容戏弄",
+    "lighting": "warm dappled afternoon sun filtering through striped cafe awning against cool street shadows",
+    "camera": "slightly angled three-quarter candid wide shot across terrace edge, shallow depth of field",
+    "mood": "chic, playful, effortless",
     "sceneTags": [
       "cafe",
       "sunglasses",
@@ -30,23 +30,39 @@
       "mature_female",
       "iconic"
     ],
-    "promptProse": "From the wicker chair, Haruno lowers her sunglasses with one finger and meets the viewer's gaze. Sunlight at the parasol edge cuts across her open coat while her crossed legs rest in shade.",
+    "promptProse": "Reclining comfortably inside a curved rattan terrace chair, she touches one fingertip casually to the rim of dark sunglasses resting near her hand while gazing sideways down the sunlit shopping street. A small round brass-rimmed bistro table holds an iced latte glass with layered milk, a ceramic saucer with a pastry fork, and a sleek leather clutch. A half-unwrapped sugar cube, folded magazine pages fluttering faintly, and wet condensation rings dot the tabletop. Lush potted olive trees line the left terrace divider, striped canvas cafe awnings shade the right window glass, and softly blurred afternoon shoppers stroll past the background curb. Warm golden sunbeams pierce cool blue-gray street shadows while a light breeze turns a corner of the magazine page, shot from a slightly angled three-quarter candid wide angle.",
     "promptTokens": [
-      "cafe",
-      "terrace",
-      "sitting",
-      "crossed legs",
-      "sunglasses",
-      "lowering sunglasses",
-      "teasing smirk",
-      "blush",
-      "looking at viewer",
-      "sunlight",
-      "afternoon sun",
-      "medium shot"
+      "reclining in chair",
+      "rattan terrace chair",
+      "looking to the side",
+      "off-camera gaze",
+      "dark sunglasses",
+      "brass-rimmed table",
+      "iced latte glass",
+      "ceramic saucer",
+      "pastry fork",
+      "leather clutch",
+      "open magazine",
+      "sugar packet",
+      "condensation rings",
+      "potted olive trees",
+      "striped canvas awning",
+      "cafe glass window",
+      "shopping street",
+      "blurred pedestrians",
+      "warm dappled sun",
+      "cool street shadows",
+      "fluttering pages",
+      "afternoon breeze",
+      "chic terrace",
+      "slightly angled view",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,6 +73,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Lowering her sunglasses at the cafe terrace table, she smiles with teasing elder-sister charm."
+    "animaCaption": "She leans back calmly in a rattan terrace chair, fingertip grazing the frame of dark sunglasses while looking sideways toward the lively shopping street. On the brass-rimmed table sit an iced latte glass, a ceramic saucer with a small fork, and a sleek leather clutch. A paper sugar packet, fluttering magazine pages, and condensation rings clutter the surface nearby. Potted olive trees border the left terrace, striped awnings shade the right cafe glass, and pedestrians blur gently behind. Golden afternoon sun contrasts with cool shaded stone as the breeze lifts a page edge in a slightly angled wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.9,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "iced latte glass, ceramic saucer, and open magazine on brass table",
+        "bbox": [
+          0.58,
+          0.66,
+          0.87,
+          0.92
+        ]
+      },
+      {
+        "caption": "potted olive tree flanking the left edge of cafe terrace",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.25
+        ]
+      },
+      {
+        "caption": "striped canvas cafe awning overhead casting angled shadows",
+        "bbox": [
+          0.02,
+          0.62,
+          0.22,
+          0.97
+        ]
+      }
+    ]
   }
 }

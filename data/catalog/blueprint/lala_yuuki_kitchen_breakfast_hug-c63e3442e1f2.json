@@ -1,44 +1,59 @@
 {
   "kind": "blueprint",
   "id": "lala_yuuki_kitchen_breakfast_hug",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1231,
   "createdAt": null,
-  "updatedAt": "2026-11-27T02:53:05.533562500+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "张开双臂欢快扑向前方迎接拥抱，粉红长发与爱心尾巴轻快扬起，笑容灿烂如阳",
-    "camera": "cowboy shot",
+    "action": "俯身趴在清晨阳光洒落的木质餐桌边，双手托腮兴奋地端详眼前丰盛的早点。",
+    "camera": "slightly elevated candid wide shot across the breakfast tabletop, shallow depth of field",
     "category": "日常热恋",
     "characterId": "lala_satalin_deviluke",
     "coverageTags": [
       "daily"
     ],
-    "description": "晨光温馨的结城家厨房餐桌前，空气中弥漫着刚烤好的吐司香气。看到刚刚走下楼梯的梨斗，菈菈发出一声元气满满的欢呼，整个人像考拉一样毫无保留地飞扑进梨斗怀中。双手紧紧搂住梨斗的脖子，饱满柔软的巨乳深深压在梨斗胸口，身后黑色爱心尾巴快活地绕在两人腰间，绿宝石般的大眼睛笑成月牙——「梨斗——！早上好！菈菈今天也超级超级喜欢你哦！」",
+    "description": "清晨金色的阳光洒满温馨的起居室餐桌，烤吐司与煎蛋卷的香气四溢。她俯身趴在暖融融的餐桌边缘，兴致勃勃地近距离端详刚端上桌的精致早点。",
     "id": "lala_yuuki_kitchen_breakfast_hug",
-    "lighting": "厨房大窗洒入的温润晨曦与白瓷餐具的柔和光晕",
-    "location": "结城家温馨起居室与餐桌旁",
-    "mood": "甜美热烈",
+    "lighting": "bright warm morning sunlight flooding through sheer kitchen curtains, soft airy bounce across pale wood surfaces",
+    "location": "cozy sunny suburban home dining room and kitchen corner",
+    "mood": "cheerful, cozy, bright everyday morning",
     "negativeTokens": [
       "pov hands"
     ],
     "outfitId": "sainan_uniform",
-    "promptProse": "Bounding joyfully forward across the sunlit Yuuki kitchen with both arms flung wide open for a warm morning hug, Lala beams at the viewer as her long pink hair and heart-tipped tail flutter cheerfully behind her, with a breakfast table of toast and plates glowing in the morning window light.",
+    "promptProse": "She sits leaning forward over a pale oak dining table, resting her chin on folded arms while looking down excitedly at a steaming breakfast plate. Spread before her are golden buttered toast, a ceramic bowl of miso soup, and two chilled glasses of bright orange juice. Lived-in morning clutter fills the corner, including an open jam jar with a sticky spoon, a crumpled paper napkin, and a small bottle cap flipped upside down. To the left sunlit patio doors glow through swaying white lace curtains, to the right a kitchen counter holds a humming toaster and drying mugs, and wooden stairs recede into the bright background. Crisp golden rays illuminate wisps of rising steam against cool tiled shadows in a slightly elevated candid wide shot.",
     "promptTokens": [
-      "cowboy shot",
-      "leaning forward",
-      "open arms",
-      "outstretched arms",
-      "bright smile",
-      "open mouth",
-      "blush",
-      "looking at viewer",
-      "sunlit home kitchen",
-      "breakfast table",
+      "sitting at dining table",
+      "leaning over table",
+      "chin on arms",
+      "looking down at food",
+      "off-camera gaze",
+      "oak dining table",
+      "breakfast plate",
+      "buttered toast",
+      "miso soup bowl",
+      "orange juice glass",
+      "strawberry jam jar",
+      "crumpled napkin",
+      "steam wisps",
+      "white lace curtains",
+      "patio doors",
+      "kitchen counter",
+      "toaster",
+      "drying mugs",
+      "wooden staircase",
       "morning sunlight",
-      "window light",
-      "hair fluttering"
+      "warm golden rays",
+      "cool tile shadows",
+      "cozy home interior",
+      "slightly elevated angle",
+      "candid wide shot",
+      "shallow depth of field",
+      "natural lighting",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "kitchen",
       "hugging",
@@ -50,9 +65,44 @@
       "ahoge"
     ],
     "timeOfDay": "早晨",
-    "title": "菈菈 · 结城家清晨的飞扑拥抱",
+    "title": "菈菈 · 结城家清晨餐桌的元气早餐",
     "compositionIntent": "single",
     "characterTokens": [],
-    "animaCaption": "She leans eagerly forward toward the viewer with both arms stretched wide open for a morning hug, beaming happily in the sunlit kitchen."
+    "animaCaption": "She leans eagerly over a pale oak dining table, resting her chin on folded arms while looking down cheerfully at a steaming breakfast plate. Golden buttered toast, a ceramic bowl of miso soup, and glasses of orange juice fill the tabletop before her. An open jam jar with a spoon, a crumpled napkin, and a stray bottle cap add lived-in warmth. Bright lace-curtained doors shine on the left, a kitchen counter with a toaster stands on the right, and warm home stairs fade behind. Morning sunbeams catch rising steam wisps in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "breakfast plates with toast, soup bowl, and orange juice glasses",
+        "bbox": [
+          0.58,
+          0.44,
+          0.94,
+          0.9
+        ]
+      },
+      {
+        "caption": "sunlit patio window framed by swaying white lace curtains",
+        "bbox": [
+          0.04,
+          0.02,
+          0.66,
+          0.26
+        ]
+      },
+      {
+        "caption": "tidy kitchen counter with toaster and stacked ceramic mugs",
+        "bbox": [
+          0.22,
+          0.72,
+          0.72,
+          0.98
+        ]
+      }
+    ]
   }
 }

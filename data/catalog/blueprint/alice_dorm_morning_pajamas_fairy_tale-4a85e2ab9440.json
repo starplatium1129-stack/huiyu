@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "alice_dorm_morning_pajamas_fairy_tale",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 1895,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-10-24T16:47:42.715918+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "alice_dorm_morning_pajamas_fairy_tale",
     "characterId": "alice_nikke",
-    "title": "爱丽丝 · 宿舍绒毛睡袍与床头童话绘本",
-    "description": "清晨的方舟前哨基地宿舍，爱丽丝穿着连帽垂耳兔绒毛睡袍盘坐在大床上。怀中抱着巨大的粉色胡萝卜抱枕，膝头摊开一本色彩斑斓的立体童话书，仰起头对走进房间的你露出天真无邪的晨间甜笑。",
+    "title": "爱丽丝 · 宿舍晨光与床头童话绘本",
+    "description": "清晨的前哨基地卧房里，她盘坐在蓬松的床褥上抱着胡萝卜抱枕，低头翻看摊开的童话绘本，晨光穿过百叶窗洒在床沿。",
     "category": "相伴日常",
-    "location": "前哨基地爱丽丝的宿舍卧房",
-    "action": "抱着胡萝卜抱枕盘坐床上，抬头对镜头露出甜美晨笑",
-    "mood": "纯真甜美",
-    "lighting": "清晨柔和白光透过百叶窗洒在被褥上",
+    "location": "前哨基地宿舍卧房",
+    "action": "抱着胡萝卜抱枕盘坐床上，低头翻看床头童话绘本",
+    "mood": "童趣、清晨、温暖",
+    "lighting": "清晨金白阳光透过百叶窗形成斜向条纹光影，室内空气清透",
     "timeOfDay": "早晨",
-    "camera": "medium shot, slightly high angle",
+    "camera": "略高角度侧前方宽景，温柔浅景深",
     "outfitId": "cozy_rabbit_fleece_pajamas",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -32,26 +32,77 @@
       "morning_light"
     ],
     "promptTokens": [
-      "indoor",
-      "bedroom",
-      "sitting on bed",
-      "cozy rabbit fleece pajamas",
-      "hood down",
-      "holding carrot plushie",
-      "open storybook on knees",
-      "looking at viewer",
-      "bright sweet smile",
+      "sitting cross-legged",
+      "holding plush cushion",
+      "reading picture book",
+      "looking down",
+      "off-camera gaze",
+      "photo background",
+      "cozy dorm bedroom",
+      "rumpled cream duvet",
+      "orange carrot cushion",
+      "open illustrated book",
+      "wooden nightstand",
+      "ceramic mug",
+      "brass reading lamp",
+      "soft blanket",
+      "colored pencils",
+      "wooden bookmark",
+      "slatted window blinds",
+      "storage crates",
+      "postcard prints",
       "morning sunlight",
-      "fluffy blanket",
-      "pastel room",
-      "medium shot",
-      "soft warm lighting"
+      "striped shadows",
+      "floating dust motes",
+      "airy atmosphere",
+      "soft focus background",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "warm palette",
+      "quiet morning"
     ],
-    "promptProse": "Sitting cross-legged on her ruffled dorm bed, she hugs a giant plush carrot and looks up with an innocent smile. Gentle morning sunlight streams through the blinds onto her pastel pajamas and open picture book.",
-    "animaCaption": "She hugs her carrot plushie on the bed and smiles up at the viewer in morning light.",
+    "promptProse": "She sits cross-legged on a rumpled cream duvet cradling a plush orange carrot cushion while looking down at an open illustrated storybook. A bedside wooden nightstand supports a small ceramic mug and a brass gooseneck reading lamp next to a folded soft blanket. A wooden bookmark, a couple of colored pencils, and a crinkled snack wrapper rest scattered near the nightstand edge. Slatted blinds brighten the left background window, while stacked storage crates and framed postcard prints line the right wall. Crisp golden morning rays stripe the cool white bedding as tiny dust motes float through a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She sits cross-legged on a rumpled cream duvet hugging a plush orange carrot pillow, looking down at an open fairy-tale picture book. A wooden nightstand beside her holds a ceramic morning mug and a brass reading lamp next to a soft blanket. Colored pencils, a thin wooden bookmark, and a folded paper slip rest casually along the table edge. Bright slatted blinds fill the left wall, while tidy storage boxes and small pinned postcards decorate the right background. Golden morning stripes contrast with cool shaded corners as dust floats in a slightly elevated candid wide shot.",
     "negativeTokens": [],
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden nightstand holding brass reading lamp and ceramic mug",
+        "bbox": [
+          0.46,
+          0.04,
+          0.9,
+          0.28
+        ]
+      },
+      {
+        "caption": "sunlit window with slatted blinds casting golden stripes",
+        "bbox": [
+          0.05,
+          0.03,
+          0.45,
+          0.28
+        ]
+      },
+      {
+        "caption": "wall board with pinned postcard prints on the right",
+        "bbox": [
+          0.14,
+          0.74,
+          0.56,
+          0.96
+        ]
+      }
     ]
   }
 }

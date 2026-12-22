@@ -1,40 +1,57 @@
 {
   "kind": "blueprint",
   "id": "lucy_lunar_regolith_earthrise_walking",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1100,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "戴着透明面罩密闭头盔立于月球灰白岩原，仰望漆黑星空中的蔚蓝地球。",
-    "camera": "wide shot, lunar landscape with the entire standing figure visible",
+    "action": "单膝轻蹲坐在灰白月面玄武岩块上，一手稳稳按在身侧岩石表面，另一手轻搭膝头，仰首望向远方漆黑天际中的蔚蓝地球",
+    "camera": "低机位广角斜拍，将前景月壤脚印与远方悬浮地球纳入辽阔构图",
     "category": "月面追寻",
     "characterId": "lucy_cyberpunk",
     "coverageTags": [
       "space"
     ],
-    "description": "寂静无声的月球静海灰白平原上，无数环形山延绵至星空尽头。露西身穿轻型白色太空服，戴好透明面罩的密闭头盔。她独立在细密的月壤上，在没有风的真空中，仰望着漆黑天幕中那一颗璀璨升起的蔚蓝地球。没有枪声、没有荒坂、没有杀戮，透明面罩倒映着地球的蓝光，嘴角泛起释怀而又悲悯的微笑。",
+    "description": "宁静海陨石坑边缘万籁俱寂，灰白月壤延展至漆黑天际，她单膝蹲坐在月面玄武岩边，目光穿过深邃星海凝望远方悬空的蔚蓝地球。",
     "id": "lucy_lunar_regolith_earthrise_walking",
-    "lighting": "没有大气散射的极高对比度宇宙阳光与蔚蓝地球的柔和反光",
-    "location": "月球表面宁静海陨石坑边缘",
-    "mood": "空灵唯美",
+    "lighting": "强烈无散射日光在月面切出锐利黑白明暗线，蔚蓝地球散发清透柔光映亮岩缘",
+    "location": "月球表面宁静海陨石坑边缘岩台",
+    "mood": "苍茫、孤寂、蕴含遥远温柔的憧憬",
     "negativeTokens": [],
     "outfitId": "moon_spacesuit",
-    "promptProse": "Lucy gazes at Earth through her clear helmet visor on the windless lunar plain. Direct sunlight casts a sharp shadow beside her boots; Earth reflects in the visor.",
+    "promptProse": "She kneels quietly on a pale basalt ledge along the lunar crater rim, steadying one hand against the textured rock while looking away toward the radiant blue Earth rising above the dark horizon. Sharp grey regolith ridges curve past her feet beside a compact metallic core-sample case and a resting beacon rod. Scattered angular pebbles, shallow dusty footprints, and a fine dusting of silver powder mark the barren ledge. To the left, jagged crater walls drop sharply into pitch-black shadow; to the right, distant sunlit highlands glow starkly beneath an endless starfield in the background. Unfiltered solar glare contrasts cleanly with sapphire earthshine as faint dust settles gently in a low-angle candid wide shot with vast depth of field.",
     "promptTokens": [
-      "space helmet",
-      "transparent visor",
-      "moon surface",
-      "earthrise",
-      "wide shot",
-      "standing",
-      "looking up",
-      "emotional smile",
-      "sunlight",
-      "sharp shadow",
-      "visor reflection"
+      "kneeling on rock",
+      "looking away",
+      "lunar crater rim",
+      "pale basalt ledge",
+      "grey regolith",
+      "blue earthrise",
+      "starry black sky",
+      "metallic sample case",
+      "beacon rod",
+      "angular pebbles",
+      "dusty footprints",
+      "silver moon dust",
+      "jagged crater wall",
+      "deep ink shadows",
+      "sunlit highlands",
+      "sharp horizon line",
+      "sapphire earthshine",
+      "harsh sunlight",
+      "high contrast",
+      "barren landscape",
+      "vast emptiness",
+      "crater abyss",
+      "distant mountains",
+      "low-angle view",
+      "candid wide shot",
+      "vast depth of field",
+      "cinematic framing",
+      "quiet wonder"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "moon",
       "space",
@@ -46,7 +63,42 @@
       "emotional_smile"
     ],
     "timeOfDay": "外太空",
-    "title": "露西 · 荒凉月表的蔚蓝地出漫步",
-    "animaCaption": "Earth reflects in her clear visor above the sharp shadow beside her boots."
+    "title": "露西 · 荒凉月表的蔚蓝地出",
+    "animaCaption": "She kneels on a pale basalt ledge at the crater rim, steadying one hand on the rock while looking away at the blue Earth above the horizon. Grey regolith ridges surround a metallic sample case and a small beacon rod near her feet. Angular pebbles, dusty footprints, and silver powder texture the barren ledge. Jagged crater walls fall into deep shadow on the left, while bright highlands stretch beneath a starry void on the right. Harsh sunlight meets sapphire earthshine in a low-angle candid wide shot with vast depth of field.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "compact metallic sample case resting on regolith",
+        "bbox": [
+          0.7,
+          0.14,
+          0.88,
+          0.32
+        ]
+      },
+      {
+        "caption": "slender metallic beacon rod angled in crater dust",
+        "bbox": [
+          0.56,
+          0.72,
+          0.86,
+          0.88
+        ]
+      },
+      {
+        "caption": "glowing blue earth rising above dark horizon",
+        "bbox": [
+          0.1,
+          0.66,
+          0.32,
+          0.88
+        ]
+      }
+    ]
   }
 }

@@ -1,51 +1,98 @@
 {
   "kind": "blueprint",
   "id": "stella_bridal_suite_ecstatic_surrender",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2189,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "stella_bridal_suite_ecstatic_surrender",
     "characterId": "stella_vermillion",
     "outfitId": "honeymoon_sheer_camisole",
-    "title": "史黛菈 · 烛光寝室的真丝吊带独诉",
+    "title": "烛光蜜月 · 洁白床榻的柔情静夜",
     "category": "私密温存",
-    "description": "新婚套房内烛光摇曳，纯白的大床上散落着绯红色的玫瑰花瓣。史黛菈身着轻薄修身的黑色半透吊带睡裙侧坐在床头，火红的长发披散在光洁如玉的香肩上。她微微抬眸凝望，眼角含着动人的泪光与无尽的欢欣，红唇微启，在静谧的夜色中倾诉着将一切献给心上人的崇高誓约。",
-    "recommendedSize": "832x1216",
-    "location": "luxury honeymoon master suite with white linen",
-    "action": "身穿半透睡裙侧坐在床头，红发披肩，微微抬眸柔情凝望",
+    "description": "柔和烛光摇曳的豪华蜜月主卧内，她侧坐在铺满洁白床单的大床边沿，微垂眼帘凝视床头玻璃杯中折射的暖金烛焰，长发柔顺披落肩畔。",
+    "recommendedSize": "1536x960",
+    "location": "烛光摇曳的豪华蜜月主卧套房，洁白床品与柔纱",
+    "action": "侧坐在洁白软床边沿，指尖轻理枕边发丝，低眸望向床头暖金烛焰",
     "timeOfDay": "night",
-    "lighting": "soft flickering candlelight creating warm intimate halo around figure",
-    "camera": "medium_shot",
-    "mood": "温存与神圣",
-    "promptProse": "Sitting on a soft white bed decorated with rose petals in flickering candlelight, Stella Vermillion wears a sheer black silk camisole. A single tear of joy catches the light on her flushed cheek as she smiles with total devotion.",
+    "lighting": "成排暖黄香薰烛光在白床品上泛起柔和蜜糖色晕",
+    "camera": "略高机位斜侧广角构图，温柔梦幻散景",
+    "mood": "浪漫私密、温情脉脉的烛光之夜",
+    "promptProse": "She sits sideways along the cushioned head of a luxury honeymoon bed draped in crisp white blankets, gently touching a strand of loose hair while looking down toward the glowing scented candles on the bedside table. On the marble ledge sit three frosted glass votives, a crystal carafe beside two stemmed glasses, and a folded linen cloth resting next to a silver tray. Scattered crimson rose petals curve across the rumpled corner sheet, tiny wax pools shimmer inside the holders, and a delicate plain ribbon lies loosely curled on the bench. To the left soft floor-length curtains frame the darkened balcony doors reflecting faint city lights, while on the right a recessed wall niche holds framed artwork bathed in warm golden light. Intimate amber candlelight softens deep evening blues as tiny flames flicker delicately in a slightly elevated candid wide shot with creamy bokeh.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "twintails",
-      "nightgown",
-      "camisole",
-      "sheer clothing",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "sitting on bed",
+      "sitting sideways",
+      "looking down",
+      "off-camera gaze",
+      "touching hair",
+      "honeymoon suite",
+      "white blankets",
+      "soft pillows",
+      "marble nightstand",
+      "scented candles",
+      "glass votives",
+      "crystal carafe",
+      "stemmed glasses",
+      "silver tray",
+      "folded linen cloth",
       "rose petals",
-      "candlelight",
-      "bedroom",
-      "tear",
-      "blush",
-      "looking at viewer",
-      "medium shot"
+      "melted wax",
+      "curled ribbon",
+      "long curtains",
+      "balcony doors",
+      "framed artwork",
+      "warm candlelight",
+      "evening blue shadows",
+      "flickering flame",
+      "bokeh lights",
+      "romantic quiet",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Stella sitting on a candlelit bed in a sheer nightgown, tears of happiness gleaming in her eyes.",
+    "animaCaption": "She sits sideways near the head of a white honeymoon bed, gently brushing her hair while looking down toward glowing bedside candles. Three frosted glass votives, a crystal carafe with two glasses, and a folded linen cloth rest on the marble nightstand. Red rose petals scatter across the sheet corner, melted wax glistens in holders, and a plain ribbon curls loosely nearby. Long curtains frame dark balcony doors on the left, while framed art glows warmly on the right wall. Amber candlelight meets deep evening shadows in a slightly elevated candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.15,
+      0.28,
+      0.87,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "cluster of glowing frosted glass candles and crystal carafe on a marble nightstand",
+        "bbox": [
+          0.46,
+          0.73,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "long draped curtains framing glass balcony doors with soft evening reflections",
+        "bbox": [
+          0.06,
+          0.04,
+          0.82,
+          0.24
+        ]
+      },
+      {
+        "caption": "framed minimalist painting softly lit inside a warm recessed wall niche",
+        "bbox": [
+          0.1,
+          0.72,
+          0.38,
+          0.93
+        ]
+      }
+    ]
   }
 }

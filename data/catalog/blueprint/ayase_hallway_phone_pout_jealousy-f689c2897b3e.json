@@ -1,42 +1,96 @@
 {
   "kind": "blueprint",
   "id": "ayase_hallway_phone_pout_jealousy",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2257,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "ayase_hallway_phone_pout_jealousy",
     "characterId": "ayase_aragaki",
     "outfitId": "chiba_private_school_uniform",
-    "title": "新垣绫濑 · 玄关走廊的鼓腮吃醋查岗",
+    "title": "新垣绫濑 · 玄关台阶的鼓腮看手机",
     "category": "现代日常",
-    "description": "公寓玄关木地板上，刚进门的绫濑拿着你的手机，鼓起腮帮气呼呼地盯着你。明明在吃醋查岗，却因为满脸绯红与娇嗔的眼神，显得可爱到让人恨不得立刻把她抱紧。",
-    "recommendedSize": "832x1216",
+    "description": "午后的公寓玄关木台阶上，她屈膝坐着低头盯着手机屏幕，双颊微鼓泛红，身旁放着帆布手提袋与钥匙盘，透出可爱的闷气。",
+    "recommendedSize": "1536x960",
     "location": "apartment entryway genkan with wood flooring",
-    "action": "明明在吃醋查岗，却因为满脸绯红与娇嗔的眼神，显得可爱到让人恨不得立刻把她抱紧",
+    "action": "坐在木质玄关台阶上低头盯着手机屏幕，双颊微鼓泛红",
     "timeOfDay": "afternoon",
-    "lighting": "warm indoor entrance spotlighting",
-    "camera": "cowboy_shot",
-    "mood": "神圣纯洁",
-    "promptProse": "Holding partner smartphone in the entryway, Ayase Aragaki puffs her cheeks in adorable jealousy, blushing furiously with possessive violet eyes.",
+    "lighting": "warm afternoon corridor sunlight meeting cooler slate entryway tile shadows",
+    "camera": "slightly elevated three-quarter view down the hallway, candid wide shot, depth of field",
+    "mood": "sulky, endearing, relatable modern slice of life",
+    "promptProse": "She sits on the raised wooden step of a compact apartment genkan, hunching slightly forward with puffed rosy cheeks as she stares down intently at the glowing smartphone held in both hands. Polished cedar floorboards, matte slate entry tiles, and an inset wooden storage cabinet define the tidy Japanese foyer. Everyday clutter collects near the wall with a canvas tote bag, a brass key tray holding apartment keys, and a slim umbrella resting in a ceramic stand. The closed steel entrance door occupies the left wall while a warm sunlit hallway with framed snapshots recedes deep toward the right. Soft late-afternoon light spills from the corridor against cool shadowed entry tiles as dust drifts lazily, framed from a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "hallway",
-      "entryway",
-      "holding phone",
-      "pouting",
-      "puffed cheeks",
-      "looking at viewer",
-      "blushing",
-      "cowboy shot",
-      "sunlight",
-      "warm lighting"
+      "photo background",
+      "japanese apartment genkan",
+      "afternoon indoor light",
+      "sitting on wooden step",
+      "looking down",
+      "puffed rosy cheeks",
+      "holding smartphone",
+      "glowing phone screen",
+      "cedar wood flooring",
+      "matte slate tiles",
+      "wooden storage cabinet",
+      "canvas tote bag",
+      "brass key tray",
+      "metal apartment keys",
+      "ceramic umbrella stand",
+      "folded compact umbrella",
+      "steel entrance door",
+      "intercom wall panel",
+      "framed hallway photos",
+      "narrow corridor",
+      "dust motes",
+      "cool screen glow",
+      "warm corridor sunlight",
+      "slate tile shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "sulky cute mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Ayase Aragaki pouting with puffed cheeks checking phone in hallway.",
+    "animaCaption": "She sits on the wooden step of an apartment genkan, cheeks lightly puffed as she leans forward and glares down at her glowing smartphone. Warm cedar flooring, matte slate entry tiles, and a tall built-in wooden cabinet frame the tidy foyer. A canvas tote bag, a brass dish with keys, and a ceramic umbrella stand clutter the corner. The steel front door borders the left while a sunlit interior hallway stretches toward the right background. Cool phone glow meets warm afternoon corridor shafts as dust drifts softly, captured in a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic umbrella stand beside closed steel apartment door",
+        "bbox": [
+          0.26,
+          0.04,
+          0.88,
+          0.24
+        ]
+      },
+      {
+        "caption": "brass key tray on wooden entryway cabinet shelf",
+        "bbox": [
+          0.24,
+          0.74,
+          0.44,
+          0.94
+        ]
+      },
+      {
+        "caption": "canvas tote bag slumped against wooden hallway edge",
+        "bbox": [
+          0.64,
+          0.7,
+          0.94,
+          0.94
+        ]
+      }
+    ]
   }
 }

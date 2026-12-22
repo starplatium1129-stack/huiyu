@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "eunectes_arknights_r18_river_dusk",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 593,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "站在浅水回望，湿发贴在颊边",
+    "action": "坐在苔藓河石上，指尖轻划缓缓流淌的浅水，侧头望向河湾尽头的暮霭与垂藤",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate medium shot",
+    "camera": "微俯斜三分之二广角构图，突出水面反射与河湾纵深",
     "category": "成人",
     "characterId": "eunectes_arknights",
-    "description": "夕阳西下的热带河湾里，赤身沐浴的森蚺从清凉的水中站起身，湿漉漉的墨绿长发贴在锁骨两旁，水流顺着她完美无瑕的健美身材曲线滴落。她回眸露出充满野性魅力的微笑——「萨贡的夜晚来得很快哦……博士，再不过来抱紧我的话，我可就要游走咯。」",
+    "description": "雨林河湾被夕照染成琥珀与绛紫，她半坐在温润青苔巨石上轻拂水面波纹，湿润发梢贴在颊侧，静静侧望远方薄雾。",
     "id": "eunectes_arknights_r18_river_dusk",
     "kreaStyleHint": "",
-    "lighting": "golden dusk on water",
-    "location": "阿卡胡拉雨林河湾",
-    "mood": "爽朗魅惑",
+    "lighting": "低垂晚霞铺满水面，林荫处化作深青冷暗阴影",
+    "location": "阿卡胡拉雨林河湾暮色浅滩",
+    "mood": "潮湿、静谧又带着暮色余温的秘境氛围",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -26,20 +26,38 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She stands in the shallow river and looks back with a smile, her wet hair resting beside her face in the sunset light.",
+    "promptProse": "She sits sideways on a smooth mossy boulder at the river edge, trailing fingertips through slow shallow ripples while looking away toward the misty bend. A folded linen cloth, a woven reed basket, and flat river pebbles rest together across a dry stone slab nearby. Floating broad leaves, wet twig fragments, and tiny water striders disturb the glassy edge near her feet. Dense rainforest ferns crowd the left bank, hanging lianas frame the right shore, and violet dusk clouds reflect along the distant winding channel. Amber sunset light glides across rippling water against deep emerald canopy shadows in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
-      "standing",
-      "looking back",
-      "wet hair",
-      "river",
-      "sunset",
-      "smile",
-      "shallow water"
+      "sitting on boulder",
+      "looking away",
+      "off-camera gaze",
+      "mossy river rock",
+      "shallow water",
+      "trailing fingertips",
+      "water ripples",
+      "folded linen cloth",
+      "reed basket",
+      "flat pebbles",
+      "floating leaves",
+      "wet twigs",
+      "rainforest ferns",
+      "hanging lianas",
+      "river bend",
+      "misty dusk",
+      "sunset reflection",
+      "amber light",
+      "emerald shadows",
+      "tropical forest",
+      "warm cool contrast",
+      "gentle mist",
+      "quiet mood",
+      "slightly elevated view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "natural scenery"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "river",
@@ -50,6 +68,41 @@
     ],
     "timeOfDay": "黄昏",
     "title": "森蚺 · 河湾暮色",
-    "animaCaption": "Her wet hair rests beside her face in the shallow river."
+    "animaCaption": "She sits sideways on a mossy boulder at the river bend, trailing fingertips through shallow ripples while looking away toward drifting mist. A folded linen cloth, woven reed basket, and flat pebbles lie on a dry rock slab nearby. Floating leaves, wet twigs, and faint foam trace the quiet water edge. Lush ferns bank the left shore, hanging vines frame the right, and dusk clouds glow over the rear channel. Warm sunset reflects against cool emerald shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.23,
+      0.34,
+      0.86,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "folded linen cloth and woven basket on slab",
+        "bbox": [
+          0.6,
+          0.08,
+          0.84,
+          0.3
+        ]
+      },
+      {
+        "caption": "lush rainforest fern cluster",
+        "bbox": [
+          0.16,
+          0.02,
+          0.56,
+          0.25
+        ]
+      },
+      {
+        "caption": "hanging jungle lianas over glowing river",
+        "bbox": [
+          0.1,
+          0.68,
+          0.72,
+          0.96
+        ]
+      }
+    ]
   }
 }

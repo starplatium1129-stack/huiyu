@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_camellya_sc10",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3110,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "全裸浸于花瓣温泉池边，双手撑石俯身湿发垂落",
+    "action": "伏坐在温热的天然玄武岩池边，双手轻按湿润的石沿，微垂眼帘注视着漂浮在身前水面的红山茶花瓣",
     "adult": true,
-    "animaCaption": "Leaning completely nude on the wet stone rim of a steaming hot spring strewn with red petals, she glistens with water across her bare breasts. Cool moonlight and warm lantern light soften her flushed, parted lips.",
-    "camera": "中近景，水齐腰际视角",
+    "animaCaption": "She rests along a wet ledge of dark basalt rock at the spring's edge, bracing her palms gently while looking down at floating red camellia petals. A glowing stone lantern, a cedar bucket with a bamboo dipper, and a folded linen cloth sit on the dry stones. Wild ferns, mineral waterline marks, and damp petals tucked among pebbles surround the rim. Volcanic cliffs rise on the left, a moonlit sea bay opens on the right, and dark pine trees sit in the background. Indigo moonlight blends with warm lantern reflections as steam drifts sideways in an elevated side-angle wide shot.",
+    "camera": "微俯拍斜侧面广角构图，突出深色岩石与飘花水面的色彩对比",
     "category": "深层欢愉",
     "characterId": "camellya_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "雾气氤氲的露天赤花温泉池畔，水面漂浮着层层绯红山茶花瓣，全裸的椿湿发贴在肩头，双臂搭在池边石阶上俯身凝视。",
+    "description": "夜幕下的海边私密温泉被深色礁石环抱，水面漂浮着点点红花，微凉海风吹过热气腾腾的池面，带来湿润与静谧。",
     "id": "wuwa_camellya_sc10",
-    "lighting": "月光冷蓝与池畔石灯暖橙水波反光",
-    "location": "黑海岸私密花瓣温泉池",
+    "lighting": "幽蓝月色笼罩岩壁与远处海面，池边暖黄石灯在水波上投下碎金倒影",
+    "location": "黑海岸私密岩壁花瓣温泉池",
     "mature": true,
-    "mood": "炙热迷离",
+    "mood": "神秘、寂静、带着微凉的诗意",
     "negativeTokens": [
       "swimsuit",
       "towel",
@@ -36,26 +36,37 @@
       "explicit"
     ],
     "outfitId": "petal_bath_unclad_r18",
-    "promptProse": "Soaking in a steam-veiled stone hot spring blanketed with crimson camellia petals, Camellya leans forward completely unclothed against the wet pool edge, water droplets beading over her bare breasts.",
+    "promptProse": "She sits crouched along a smooth ledge of dark basalt stone beside the steaming spring, leaning her hands lightly on the wet rock while looking down at crimson camellia petals swirling past her fingertips. On the mossy boulder edge rest a weathered stone lantern radiating warm light, a small cedar bucket with a bamboo dipper, and a folded linen cloth stacked near the dry side. Clustered fern fronds, dark mineral rings etched along the waterline, and damp fallen blossoms between pebbles add coastal detail. To the left rise jagged volcanic cliffs wrapped in creeping ivy, to the right low natural rocks open toward a moonlit bay, and dark pine silhouettes frame the hazy night horizon. Cool indigo moonlight meets golden lantern reflections across the warm water as delicate steam ribbons drift sideways, captured in an elevated side-angle wide shot.",
     "promptTokens": [
-      "hot spring",
-      "outdoor bath",
-      "wet hair",
-      "wet skin",
-      "leaning forward",
-      "red petals",
-      "steam",
-      "heavy blush",
-      "parted lips",
-      "looking at viewer",
+      "crouching on rock ledge",
+      "leaning on wet stone",
+      "looking down",
+      "off-camera gaze",
+      "basalt rock",
+      "steaming hot spring",
+      "warm water",
+      "floating camellia petals",
       "stone lantern",
-      "night",
-      "moonlight",
-      "warm lighting",
-      "upper body",
-      "high angle"
+      "cedar bucket",
+      "bamboo dipper",
+      "folded linen cloth",
+      "mossy boulders",
+      "fern fronds",
+      "volcanic cliffs",
+      "creeping ivy",
+      "moonlit bay",
+      "pine silhouettes",
+      "indigo moonlight",
+      "golden reflections",
+      "drifting steam",
+      "water ripples",
+      "slightly elevated view",
+      "side angle",
+      "candid wide shot",
+      "depth of field",
+      "night mist"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -75,6 +86,41 @@
       "medium close-up"
     ],
     "timeOfDay": "夜晚",
-    "title": "椿 · 红椿花瓣温泉池全裸湿身依偎"
+    "title": "椿 · 黑海岸花瓣温泉的夜雾涟漪",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing weathered stone lantern",
+        "bbox": [
+          0.24,
+          0.06,
+          0.62,
+          0.24
+        ]
+      },
+      {
+        "caption": "cedar bucket and bamboo dipper",
+        "bbox": [
+          0.58,
+          0.69,
+          0.84,
+          0.88
+        ]
+      },
+      {
+        "caption": "floating red camellia petals on dark water",
+        "bbox": [
+          0.68,
+          0.2,
+          0.94,
+          0.56
+        ]
+      }
+    ]
   }
 }

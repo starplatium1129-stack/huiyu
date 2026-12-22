@@ -1,56 +1,65 @@
 {
   "kind": "blueprint",
   "id": "wuwa_iuno_sc03",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3703,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
-    "action": "立于书架木梯怀抱星图古籍，微红耳根回眸",
+    "action": "坐在滚动木梯中段台阶上低头翻阅烫金星图古籍",
     "adult": false,
-    "animaCaption": "Standing on a wooden library ladder with a stack of leather-bound star atlases in her arms, she looks back over her shoulder with a faint blush in the afternoon window light.",
-    "camera": "全身镜头，螺旋书架纵深构图",
+    "animaCaption": "She perches halfway up a rolling wooden ladder, looking down as she turns the gilded pages of an open star atlas on her lap. A leather-bound ledger and a brass astrolabe gauge rest on the wooden step beside her. Parchment bookmarks, chalk shelf markings, and a forgotten reading glass below create scholarly clutter. Curved bookshelves packed with scrolls climb high to the left, while an arched stone balustrade opens toward the atrium on the right. Diagonal afternoon sunbeams illuminate drifting motes and a fluttering page in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "camera": "略高角度斜侧抓拍宽幅构图，景深清晰突出木梯与穹顶纵深",
     "category": "索拉里斯日常",
     "characterId": "iuno_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "摆放着古老星象手稿的螺旋书架图书馆内，尤诺身着银扣立领衬衫与藏青百褶裙，踩在移动木梯上怀抱厚重星图典籍回眸。",
+    "description": "午后斜阳穿过穹顶天窗，少女坐在滚动木梯中段台阶上，怀抱并低头翻阅烫金星图古籍。",
     "id": "wuwa_iuno_sc03",
-    "lighting": "高窗洒入的清亮午后阳光与书页微尘",
+    "lighting": "午后清亮天光自高窗倾泻，与深色木质书架阴影形成层次分明的冷暖对比",
     "location": "七丘神殿螺旋星象图书馆",
     "mature": false,
-    "mood": "知性清甜",
+    "mood": "沉静博雅、专注求索、古典瑰丽",
     "negativeTokens": [
       "modern computers"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "astrolabe_scholar_blouse",
-    "promptProse": "Halfway up a rolling wooden ladder in Septimont's celestial archive, Iuno hugs a stack of gilded star atlases in a silver-buttoned blouse and navy pleated skirt, glancing back over her shoulder.",
+    "promptProse": "She perches comfortably halfway up a rolling wooden ladder inside a soaring spiral library, looking down intently while turning the gilded pages of an open star atlas resting across her lap. Beside her on the wide timber step sit a second leather-bound ledger and a coiled brass astrolabe gauge gleaming quietly. Slipped parchment bookmarks, faint chalk notes along a nearby shelf edge, and a brass desk bell left on the lower reading table add scholarly authenticity. Towering curved bookshelves packed with weathered scrolls curve upward to the left, while a sunlit stone balustrade overlooking the circular atrium opens on the right. Crisp afternoon shafts slice diagonally through drifting motes as a page flutters lightly in a slightly elevated three-quarter candid wide shot with deep layered focus.",
     "promptTokens": [
-      "twin tails",
-      "long hair",
-      "crescent hair ornament",
-      "white blouse",
-      "blue ribbon",
-      "navy skirt",
-      "pleated skirt",
-      "kneehighs",
-      "loafers",
-      "standing on wooden ladder",
-      "holding stack of books",
-      "looking back",
-      "slight blush",
-      "looking at viewer",
-      "grand library",
+      "1girl",
+      "solo",
+      "perching",
+      "sitting",
+      "rolling wooden ladder",
+      "looking down",
+      "open star atlas",
+      "gilded pages",
+      "leather ledger",
+      "brass astrolabe",
+      "parchment bookmarks",
+      "spiral library",
       "tall bookshelves",
-      "afternoon",
-      "window light",
-      "full body"
+      "ancient scrolls",
+      "stone balustrade",
+      "circular atrium",
+      "afternoon sunbeams",
+      "dust motes",
+      "chalk markings",
+      "fluttering page",
+      "high ceiling",
+      "warm wood tones",
+      "cool stone shadow",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid",
+      "wide shot",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -64,6 +73,41 @@
       "full body"
     ],
     "timeOfDay": "下午",
-    "title": "尤诺 · 螺旋星象图书馆抱书阶梯回眸"
+    "title": "尤诺 · 螺旋星象图书馆木梯取阅星图",
+    "mossCharacterBox": [
+      0.16,
+      0.35,
+      0.84,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "open gilded star atlas and brass astrolabe on ladder step",
+        "bbox": [
+          0.46,
+          0.42,
+          0.72,
+          0.64
+        ]
+      },
+      {
+        "caption": "curved wooden bookshelves filled with aged scrolls",
+        "bbox": [
+          0.04,
+          0.03,
+          0.94,
+          0.32
+        ]
+      },
+      {
+        "caption": "arched stone balustrade overlooking the sunlit atrium",
+        "bbox": [
+          0.18,
+          0.72,
+          0.86,
+          0.97
+        ]
+      }
+    ]
   }
 }

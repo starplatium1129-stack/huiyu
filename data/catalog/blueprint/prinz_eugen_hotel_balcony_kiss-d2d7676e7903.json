@@ -1,55 +1,98 @@
 {
   "kind": "blueprint",
   "id": "prinz_eugen_hotel_balcony_kiss",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 2152,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "prinz_eugen_hotel_balcony_kiss",
     "characterId": "prinz_eugen",
     "outfitId": "unfading_smile_bikini",
-    "title": "欧根亲王 · 海景阳台的夜风回首",
+    "title": "欧根亲王 · 海景阳台的月夜回首",
     "category": "私密温存",
-    "description": "度假套房的海景玻璃露台上，微咸湿润的夜风拂动纱帘。欧根身穿明艳的比基尼，背倚着晶莹剔透的玻璃护栏。手中轻晃着高脚红酒杯，红色挑染随风掠过锁骨。她微微仰头回首，嘴角含着三分醉意与七分挑逗，在星海与浪花拍打声中勾人心魄。",
-    "recommendedSize": "832x1216",
-    "location": "luxurious oceanfront suite balcony under moonlight and crashing waves",
-    "action": "她微微仰头回首，嘴角含着三分醉意与七分挑逗，在星海与浪花拍打声中勾人心魄",
+    "description": "月色与浪涛相伴的豪华海景套房阳台上，她微倚石质栏杆轻晃高脚杯，仰头侧望漫天繁星与月光碎海。",
+    "recommendedSize": "1536x960",
+    "location": "月色清澈、浪声阵阵的海景套房阳台",
+    "action": "斜倚白色石质阳台栏杆，轻握半杯微红酒液，仰首侧望海面月色与夜风吹动的纱幔",
     "timeOfDay": "night",
-    "lighting": "ambient starlight and soft luxury patio floor downlights",
-    "camera": "medium_shot",
-    "mood": "浪漫温存",
-    "promptProse": "Leaning back against a glass resort balcony railing overlooking the moonlit ocean, Prinz Eugen holds a delicate wine glass. Wearing a chic bikini, her hair flutters in the sea breeze as she looks over her shoulder with a seductive smile.",
+    "lighting": "清冷银蓝月光映亮海浪与阳台石面，室内暖黄落地灯自门缝洒出柔和余晖",
+    "camera": "微低斜侧广角构图，透过前景玻璃门框与摇曳白纱虚化取景",
+    "mood": "醉意微醺、浪漫、夜海辽阔、温柔",
+    "promptProse": "She leans sideways against the cool stone balustrade of a luxury oceanfront balcony while seated on a narrow cushioned bench, gazing dreamily upward toward a luminous moon shimmering over dark rolling waves. On the foreground wrought-iron bistro table sit a half-empty long-stemmed wine glass, a frosted glass bottle resting inside a silver ice bucket, and a small flickering votive candle. Quiet terrace details soften the corner with a folded soft blanket near her feet, condensation droplets trailing down the bucket rim, and a stray white petal blown across the tiles. To the left extends the open dark ocean striped with silver moonbeams, while billowing sheer terrace curtains and a warm golden hotel suite glow in the right background. Crisp moonlight mingles richly with warm indoor amber light as sea wind ripples the curtains gently from a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "red hair streak",
-      "side tail",
-      "mole under eye",
-      "bikini",
-      "bare shoulders",
-      "collarbone",
-      "balcony",
-      "glass railing",
-      "ocean",
-      "night",
+      "leaning against balustrade",
+      "seated on bench",
+      "looking upward",
+      "off-camera gaze",
+      "oceanfront balcony",
+      "stone railing",
+      "rolling waves",
+      "luminous moon",
       "wine glass",
-      "wind",
-      "sultry smile",
-      "looking at viewer",
-      "medium shot",
-      "moonlight",
-      "starlight",
-      "soft lighting"
+      "ice bucket",
+      "votive candle",
+      "bistro table",
+      "folded soft blanket",
+      "condensation droplets",
+      "white petal",
+      "terrace tiles",
+      "sheer curtains",
+      "golden suite glow",
+      "silver moonbeams",
+      "sea wind",
+      "warm cool contrast",
+      "romantic night",
+      "coastal terrace",
+      "depth of field",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Prinz Eugen in a bikini holding a wine glass on a moonlit resort balcony above the sea.",
+    "animaCaption": "She leans sideways against a stone balcony balustrade on a narrow bench, gazing upward at the moon over dark rolling waves. A half-empty wine glass, a silver ice bucket, and a flickering votive candle rest on the bistro table. A folded soft blanket near her feet, condensation droplets, and a stray white petal accent the terrace tiles. Silver moonbeams cross the dark ocean on the left while sheer curtains and a warm suite glow in the right background. Crisp moonlight meets amber indoor light with wind-rippled curtains in a low-angle three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "compositionIntent": "single",
     "identityProseOverride": "Prinz Eugen from Azur Lane, with ash grey hair in elegant twin braids with a striking crimson streak, alluring amber eyes, and a signature beauty mark beneath her right eye.",
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.86,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "moonlit ocean waves beyond stone railing",
+        "bbox": [
+          0.04,
+          0.02,
+          0.6,
+          0.26
+        ]
+      },
+      {
+        "caption": "wine glass and silver ice bucket on bistro table",
+        "bbox": [
+          0.58,
+          0.72,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "billowing sheer curtains with golden suite light",
+        "bbox": [
+          0.08,
+          0.74,
+          0.52,
+          0.96
+        ]
+      }
+    ]
   }
 }

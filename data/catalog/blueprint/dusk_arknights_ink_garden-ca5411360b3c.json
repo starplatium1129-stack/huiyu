@@ -1,37 +1,53 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_ink_garden",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 566,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "执笔立于池边，墨点晕开",
-    "camera": "medium shot, painterly",
+    "action": "盘腿轻坐于池边扁平青石上，单手持狼毫毛笔轻触水面，视线垂落注视晕开的墨纹",
+    "camera": "略高的侧面四分之三广角构图，留足留白意境与池塘倒影",
     "category": "泰拉古风",
     "characterId": "dusk_arknights",
-    "description": "水墨晕染的画境庭院之中，青墨长发的龙女夕手持巨大的狼毫画笔立于莲池之畔。笔尖轻点水面瞬间化开千层墨浪，她眼角泪痣在淡墨中格外清冷妖娆——「天地不过方寸画卷，凡人庸庸碌碌皆入画中。喂，那边的呆子，站在那儿发什么愣？要是敢踩脏我的画卷，就把你画进石头里关上一百年。」",
+    "description": "清晨的岁家庭院云雾轻笼，她坐在池畔青石上微微俯身持毛笔轻点水面，漆黑墨迹在清澈池水中悄然晕开，目光宁静低垂。",
     "id": "dusk_arknights_ink_garden",
-    "lighting": "soft misty morning",
-    "location": "岁家庭院",
-    "mood": "清雅出尘",
+    "lighting": "柔和晨光穿过薄雾与竹叶，在泛白水面上衬托出深邃游动的墨色线条",
+    "location": "水墨氤氲的古风青石庭院池畔",
+    "mood": "清幽、空灵、文人雅趣",
     "negativeTokens": [],
     "outfitId": "standard",
-    "promptProse": "She dips the brush tip into the pond with both hands, watching black ink rings expand among the lotus leaves in dawn light.",
+    "promptProse": "She sits serenely on a flat mossy boulder beside a tranquil garden pond, dipping the tip of a slender bamboo brush into the glassy water while looking down at curling ink plumes blooming beneath the surface. A dark slate inkstone, floating bamboo leaves, and curved stepping stones occupy the foreground and midground. Quiet painterly clutter includes a small porcelain water dropper, rolled rice-paper scrolls, and smooth gray pebbles arranged neatly beside her. Slender green bamboo stalks rise softly along the left edge, weathered wooden lattice corridors frame the right bank, and misty craggy rockery dissolves into pale dawn fog in the background. Soft silver morning light balances deep charcoal ink tones as ripples expand slowly, captured in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "lotus pond",
-      "large brush",
-      "ink",
-      "dawn mist",
-      "standing",
+      "sitting on boulder",
       "holding brush",
-      "both hands",
       "looking down",
-      "lotus leaves",
-      "morning light",
-      "medium shot"
+      "ink garden",
+      "pondside",
+      "bamboo brush",
+      "ink ripples",
+      "slate inkstone",
+      "floating bamboo leaves",
+      "stepping stones",
+      "porcelain dropper",
+      "rolled scrolls",
+      "smooth pebbles",
+      "green bamboo",
+      "wooden corridor",
+      "misty rockery",
+      "morning fog",
+      "silver daylight",
+      "charcoal ink",
+      "minimalist contrast",
+      "tranquil water",
+      "classical aesthetics",
+      "fantasy garden",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "garden",
       "ink_wash",
@@ -41,6 +57,41 @@
     ],
     "timeOfDay": "清晨",
     "title": "夕 · 水墨庭院",
-    "animaCaption": "She dips the brush tip into the pond as black ink rings expand."
+    "animaCaption": "She sits serenely on a flat mossy pondside boulder, looking down calmly while dipping a slender bamboo brush into curling water ink. A dark slate inkstone, floating bamboo leaves, and curved stepping stones anchor the midground. Small painterly details include a porcelain water dropper, rolled rice-paper scrolls, and smooth gray pebbles. Slender green bamboo rises softly left, weathered wooden lattice corridors border the right, and misty craggy rockery fades behind. Soft silver morning light frames deep charcoal ink ripples across quiet glassy water, in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "curling tendrils of dark ink blooming softly inside glassy pond water",
+        "bbox": [
+          0.58,
+          0.56,
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "caption": "dark slate inkstone and rolled rice-paper scrolls on flat rock",
+        "bbox": [
+          0.64,
+          0.08,
+          0.9,
+          0.28
+        ]
+      },
+      {
+        "caption": "slender mossy green bamboo stalks rising through pale morning mist",
+        "bbox": [
+          0.06,
+          0.04,
+          0.52,
+          0.22
+        ]
+      }
+    ]
   }
 }

@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "arcueid_morning_bed_catlike_pounce_cuddle",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1319,
   "createdAt": null,
-  "updatedAt": "2026-12-20T09:53:51.650908500+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "俯卧在晨光大床上，双手撑住床垫探身微笑，双腿在身后轻快翘起交叠，露出可爱小虎牙",
-    "camera": "side view, full body",
+    "action": "俯卧在晨光大床上，双手撑住床垫微抬上身，侧目望向窗外晨光",
+    "camera": "slightly elevated three-quarter view, candid wide shot, shallow depth of field",
     "category": "晨间女友",
     "characterId": "arcueid_brunestud",
     "coverageTags": [
@@ -15,32 +15,45 @@
       "sweet",
       "catlike"
     ],
-    "description": "温暖的卧室晨光透过白纱帘洒在床上。爱尔奎特像一只好奇又黏人的大白猫一样扑上床榻，俯卧着双手撑在柔软床垫上探身，金发凌乱垂落，小巧的虎牙微微探出唇瓣。她双腿在身后轻快翘起交叠，金色发梢在晨曦中闪耀，眨巴着红宝石眼眸向你索吻——「早安！今天的太阳好舒服，快点陪我出门玩，不然我就咬你咯！」",
+    "description": "洒满金色晨光的公寓主卧柔软大床上，她俯卧撑起上身，像慵懒的白猫般侧目望向窗外初升的阳光，微尘在光束中轻舞。",
     "id": "arcueid_morning_bed_catlike_pounce_cuddle",
-    "lighting": "柔和透亮的晨曦丁达尔光束",
+    "lighting": "warm morning sunlight streaming through sheer curtains, soft golden rim light, cool shadow folds",
     "location": "洒满金色阳光的公寓主卧柔软大床",
-    "mood": "元气撒娇",
+    "mood": "warm, sleepy, tender morning calm",
     "negativeTokens": [],
     "outfitId": "casual_summer_sundress",
-    "promptProse": "Seen from the side across the sunlit bed, Arcueid Brunestud lies on her stomach, planting both palms on the rumpled mattress to prop up her chest like a playful cat. Her bare legs bend upward behind her with crossed ankles as she turns toward the viewer, flashing a bright smile with a small fang peeking out under soft morning light filtering through the sheer curtains.",
+    "promptProse": "She lounges prone across a plush mattress, propping her upper body on both palms as she turns her head sideways to gaze toward the sunlit bedroom window. Rumpled ivory cotton sheets, stacked down pillows, and a pale knit throw wrap across the wide wooden bed frame. Beside the headboard sit an analog alarm clock, a half-empty glass carafe, and a curled paperback novel with a folded corner. Sheer linen curtains billow on the left while warm oak floorboards and a low bedside dresser recede toward the back right wall. Golden morning rays slice across cool shaded folds as floating dust motes drift slowly past, captured from a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "bedroom",
-      "bed",
-      "on stomach",
-      "hands on bed",
-      "feet up",
-      "crossed ankles",
-      "looking at viewer",
-      "smile",
-      "fang",
-      "blush",
-      "morning",
-      "window light",
-      "sheer curtains",
-      "side view",
-      "full body"
+      "photo background",
+      "modern apartment bedroom",
+      "morning sunlight",
+      "prone pose",
+      "propped on palms",
+      "looking sideways",
+      "looking out window",
+      "plush mattress",
+      "ivory cotton sheets",
+      "down pillows",
+      "soft knit throw",
+      "wooden bed frame",
+      "sheer linen curtains",
+      "oak floorboards",
+      "bedside nightstand",
+      "analog alarm clock",
+      "glass water carafe",
+      "paperback novel",
+      "billowing curtains",
+      "floating dust motes",
+      "golden rim light",
+      "warm sunlight shafts",
+      "cool sheet shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "soft morning mood"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -61,6 +74,41 @@
     "timeOfDay": "清晨",
     "title": "爱尔奎特 · 晨曦床榻的白猫飞扑撒娇",
     "compositionIntent": "single",
-    "animaCaption": "Lying on her stomach on the bed with both palms planted on the mattress, she turns toward the viewer with a bright fanged smile while her bare feet kick up crossed behind her."
+    "animaCaption": "She lounges prone on a plush mattress, bracing her palms on the bedding while glancing sideways toward the bright window. Rumpled ivory sheets, plump down pillows, and a soft knit throw span the wide bed. An analog alarm clock, a glass carafe, and a resting paperback clutter the nightstand. Billowing sheer curtains frame the left window while warm oak flooring and a dresser stretch behind her to the right. Golden dawn shafts cut across cool sheet shadows as dust motes drift upward, framed in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.84,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden nightstand with analog alarm clock and glass carafe",
+        "bbox": [
+          0.46,
+          0.04,
+          0.82,
+          0.24
+        ]
+      },
+      {
+        "caption": "sheer linen curtains billowing over a bright morning window",
+        "bbox": [
+          0.05,
+          0.02,
+          0.45,
+          0.26
+        ]
+      },
+      {
+        "caption": "stacked down pillows and soft knit throw on bed corner",
+        "bbox": [
+          0.58,
+          0.72,
+          0.92,
+          0.96
+        ]
+      }
+    ]
   }
 }

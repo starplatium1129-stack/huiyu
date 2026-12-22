@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_sfw_b5_09",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1538,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "takarada_rikka_sfw_b5_09",
-    "title": "宝多六花 · 体育仓库后的喘息",
+    "title": "宝多六花 · 体育仓库后的阴凉喘息",
     "category": "日常生活",
     "characterId": "takarada_rikka",
     "outfitId": "sfw_sports",
-    "description": "不擅长出风头的她被迫参加班级接力练习，结束后躲在体育仓库阴影里喝水喘气；汗水顺着下巴滴落，嘴上说着「累死了我不要干了」却没有真的走掉。",
-    "location": "操场旁体育器材仓库",
-    "action": "练习后在阴影里喝水，一手扶腰，疲惫却没有离开。",
+    "description": "日间的操场旁热意渐起，她坐在体育器材仓库后方的水泥台阶上，双手捧着拧开的塑料水瓶轻饮一口，偏头望向阳光炙热的空旷跑道。",
+    "location": "操场旁的体育器材仓库阴影处",
+    "action": "坐在水泥台阶上喝水歇息，目光斜向仓库外耀眼的操场阳光",
     "timeOfDay": "日间",
-    "lighting": "daylight",
-    "camera": "medium shot",
-    "mood": "自然日常、细腻表情",
+    "lighting": "屋檐投下的清凉蓝灰阴影与外侧刺眼的日间阳光形成鲜明反差",
+    "camera": "略微抬高的侧面四分之三广角抓拍，金属卷帘门与地面线条简洁利落",
+    "mood": "慵懒、真实、青春午后的松弛",
     "sceneTags": [
       "takarada_rikka",
       "sportswear",
@@ -34,26 +34,38 @@
       "daylight",
       "waist_up"
     ],
-    "promptProse": "After relay practice, she drinks from a bottle with one hand, the other at her waist, in the storehouse doorway between daylight and shaded equipment.",
+    "promptProse": "She sits resting on a narrow concrete step in the cool shade behind a school storage shed, looking away toward the sunlit track while holding a plastic water bottle near her lips. A scuffed mesh ball bag stuffed with rubber volleyballs rests beside a chipped wooden clipboard and a dusty metal padlock. Dry grass blades, tiny gravel pebbles, and a dropped hair tie scatter across the cracked asphalt edge. Corrugated gray siding and a weathered shutter door fill the left background while blazing green turf and chain-link fencing stretch toward the far right corner. Crisp afternoon heatwaves shimmer just beyond deep blue shadow lines in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "standing",
-      "drinking",
-      "holding bottle",
+      "1girl",
+      "sitting on steps",
+      "looking away",
       "water bottle",
-      "hand on hip",
-      "sweat",
-      "tired",
-      "storehouse",
-      "doorway",
-      "indoors",
-      "daylight",
-      "dappled shadow",
-      "backlighting",
-      "medium shot",
-      "three-quarter view"
+      "drinking water",
+      "storage shed",
+      "concrete steps",
+      "corrugated wall",
+      "shutter door",
+      "mesh ball bag",
+      "volleyball",
+      "wooden clipboard",
+      "metal padlock",
+      "cracked asphalt",
+      "dry grass",
+      "gravel",
+      "chain-link fence",
+      "sunny track",
+      "deep shade",
+      "harsh sunlight",
+      "blue gray shadow",
+      "summer afternoon",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -61,6 +73,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Catching her breath in the shaded storehouse doorway, she lifts a water bottle to her lips with one hand while propping the other on her hip. Bright outside daylight glints off sweat along her chin."
+    "animaCaption": "She sits on a concrete step behind a storage shed, looking away toward a bright track while drinking from a plastic bottle. A mesh ball bag, a chipped clipboard, and a metal padlock sit close by. Dry grass, gravel, and a dropped hair tie dot the cracked asphalt. Corrugated siding fills the left wall, while sunny turf and fencing open to the right. Deep blue shade contrasts with dazzling glare in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.25,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a mesh bag filled with scuffed volleyballs resting near the wall",
+        "bbox": [
+          0.56,
+          0.6,
+          0.88,
+          0.86
+        ]
+      },
+      {
+        "caption": "a weathered corrugated metal wall and shutter door behind the steps",
+        "bbox": [
+          0.08,
+          0.02,
+          0.78,
+          0.3
+        ]
+      },
+      {
+        "caption": "a chain-link fence bordering a sunlit green sports field",
+        "bbox": [
+          0.14,
+          0.74,
+          0.68,
+          0.97
+        ]
+      }
+    ]
   }
 }

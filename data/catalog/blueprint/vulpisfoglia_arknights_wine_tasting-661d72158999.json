@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "vulpisfoglia_arknights_wine_tasting",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2857,
   "createdAt": "2026-11-04T04:09:13.633613700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "vulpisfoglia_arknights_wine_tasting",
     "characterId": "vulpisfoglia_arknights",
     "outfitId": "wine_velvet",
     "title": "忍冬 · 迟到的品酒会",
     "category": "泰拉日常",
-    "description": "品酒会已经快结束，她才从容赶到。忍冬向主人道过歉，举起杯子看了一眼颜色，认真问还能不能留下最后一轮。",
+    "description": "傍晚的小型酒吧灯光幽暖，红木吧台映着琥珀色酒瓶微光。她坐在高脚吧台凳上轻轻摇晃高脚杯，低垂眼眸专注观察杯中宝石红酒液的折射光泽。",
     "location": "小型酒吧",
-    "action": "举杯观察酒色",
+    "action": "坐在红木吧台高脚凳上轻晃红酒杯，专注观察杯中宝石红酒色",
     "timeOfDay": "傍晚",
-    "lighting": "吧台琥珀色灯光",
-    "camera": "中近景，酒杯与人物同框",
-    "mood": "闲适",
+    "lighting": "warm amber pendant lights reflecting off ruby glass and dark polished mahogany",
+    "camera": "slightly elevated three-quarter wide shot, warm bokeh depth of field",
+    "mood": "poised, mellow, evening unwind",
     "sceneTags": [
       "holding wine glass",
       "bar counter",
@@ -25,31 +25,79 @@
       "evening",
       "medium close-up"
     ],
-    "promptProse": "Sitting at a speakeasy mahogany bar lined with backlit bottles of vintage amaro, Vulpisfoglia gently swirls a glass of deep ruby wine, looking toward the viewer with a subtle, knowing smile. Brass accents, smoked mirrors, and warm amber bar lighting illuminate the polished counter and her tailored suit.",
-    "animaCaption": "Seated at the polished mahogany speakeasy bar, she gently swirls a glass of deep ruby wine while eyeing the viewer with a subtle, knowing smile. Warm amber lighting gleams off backlit vintage bottles and smoked mirrors behind her.",
+    "promptProse": "She sits comfortably on a swivel barstool at a glossy mahogany counter, swirling a crystal wine glass lightly between her fingers while looking down intently at the ruby liquid catching the light. Directly in front of her stand an uncorked vintage bottle, a small slate plate holding aged cheese wedges, and a folded linen napkin. Realistic bar clutter fills the dark surface, including a damp cork resting beside a brass corkscrew, two circular condensation rings, and a bowl of olives tucked near the corner. To the left, backlit shelves glitter with amber liquor bottles and hanging stemware, while the right recedes toward quiet velvet booth seating and rain-speckled glass windows in twilight. Rich warm pendant highlights contrast with deep mahogany shadows and swirling crimson reflections from a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits perched on a tall leather barstool along a mahogany counter, gently swirling a crystal wine glass while looking down at the ruby glow inside. A dark uncorked wine bottle, a slate board of cheese wedges, and a folded linen napkin rest nearby. A stray cork, a brass waiter's corkscrew, and faint glass rings add natural texture to the wood. Illuminated rows of liquor bottles fill the shelves on the left, while shadowed velvet booths and twilight windows fade out on the right. Warm amber pendant lights catch the moving wine surface in a slightly elevated three-quarter wide view.",
     "promptTokens": [
-      "sitting",
-      "bar",
-      "bar counter",
-      "holding wine glass",
-      "red wine",
-      "gentle smile",
-      "looking at viewer",
-      "bottles in background",
-      "mirror",
-      "indoors",
-      "evening",
-      "warm lighting",
-      "upper body",
-      "three-quarter view"
+      "photo background",
+      "sitting on barstool",
+      "looking down",
+      "swirling wine glass",
+      "crystal stemware",
+      "ruby red wine",
+      "mahogany bar counter",
+      "uncorked vintage bottle",
+      "slate cheese board",
+      "aged cheese wedges",
+      "bowl of olives",
+      "brass corkscrew",
+      "wine cork",
+      "folded linen napkin",
+      "water ring marks",
+      "backlit liquor shelves",
+      "amber glass bottles",
+      "hanging wine glasses",
+      "velvet bar booths",
+      "rainy twilight window",
+      "warm pendant lights",
+      "deep wood shadows",
+      "rich bokeh",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a crystal wine glass filled with swirling ruby red wine reflecting warm light",
+        "bbox": [
+          0.46,
+          0.44,
+          0.64,
+          0.56
+        ]
+      },
+      {
+        "caption": "an uncorked dark vintage wine bottle next to a brass corkscrew and cork",
+        "bbox": [
+          0.36,
+          0.66,
+          0.72,
+          0.8
+        ]
+      },
+      {
+        "caption": "backlit amber liquor bottles and hanging stemware along dark wood shelves",
+        "bbox": [
+          0.06,
+          0.02,
+          0.66,
+          0.26
+        ]
+      }
+    ]
   }
 }

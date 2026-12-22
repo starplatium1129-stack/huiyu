@@ -1,47 +1,98 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_dorm_balcony_night_breeze",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2645,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "shirai_kuroko_dorm_balcony_night_breeze",
     "characterId": "shirai_kuroko",
     "outfitId": "cafe_checks",
-    "title": "白井黑子 · 宿舍阳台晚风中的红茶回眸",
+    "title": "白井黑子 · 宿舍阳台晚风中的红茶小憩",
     "category": "私享时刻",
-    "description": "常盘台学生宿舍静谧的夜间阳台，微凉夜风拂过茶色双马尾发丝。黑子换上了便服格子衬衫与小百褶裙，双手托着温热的瓷茶杯，倚在雕花栏杆旁。没有了风纪委员臂章的束缚，红棕色的美眸在柔和灯光下显得格外澄澈柔美，唇角挂着只对特定之人展现的静谧微笑。",
-    "recommendedSize": "832x1216",
-    "location": "classical elegant academy dorm balcony overlooking night city lights",
-    "action": "没有了风纪委员臂章的束缚，红棕色的美眸在柔和灯光下显得格外澄澈柔美",
+    "description": "学园都市夜景在阳台下方璀璨铺展，她坐在铁艺椅上轻捧骨瓷红茶杯望向远方灯火。",
+    "recommendedSize": "1536x960",
+    "location": "俯瞰都市夜景的典雅宿舍阳台",
+    "action": "坐在宿舍阳台铁艺椅上轻捧骨瓷红茶杯望向都市夜景",
     "timeOfDay": "night",
-    "lighting": "cool city skyline luminescence paired with warm vintage terrace light",
-    "camera": "cowboy_shot",
-    "mood": "温存与宁静",
-    "promptProse": "Leaning gracefully against a dorm balcony railing holding a delicate teacup, Kuroko Shirai wears a casual plaid blouse. Her brown twintails drift in the night breeze as she looks forward with a soft, affectionate smile.",
+    "lighting": "室内暖黄落地灯透过纱帘漫出，与阳台外湛蓝夜空霓虹遥相呼应",
+    "camera": "略高俯角三分之四广角抓拍，浅景深",
+    "mood": "优雅舒缓的夜晚小憩",
+    "promptProse": "Sitting poised on a cushioned wrought-iron chair at an elegant academy dorm balcony, she looks out to the side over shimmering night city lights while holding a delicate porcelain teacup near her chest. A small round mosaic bistro table holds a matching porcelain teapot, a lace-edged coaster, and an open pocket-sized notebook. A faint tea ring marks the ceramic saucer beside a silver spoon and two tiny sugar cubes resting neatly in a shallow dish. Tall glass French doors draped with billowing sheer white curtains glow softly to the left, while the ornamental iron balustrade opens onto sweeping sparkling city towers on the right. Warm interior amber glow contrasts cleanly with cool midnight-blue city air as wispy pale steam drifts up from the teacup, shot from a slightly elevated three-quarter candid wide angle with depth of field.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "twintails",
-      "plaid shirt",
-      "collarbone",
+      "sitting",
+      "on chair",
+      "looking to the side",
       "teacup",
+      "black tea",
       "balcony",
-      "railing",
-      "city lights",
+      "dormitory",
+      "wrought iron chair",
+      "mosaic table",
+      "teapot",
+      "notebook",
+      "silver spoon",
+      "french doors",
+      "sheer curtains",
+      "steam",
       "night",
-      "wind",
-      "gentle smile",
-      "looking at viewer",
-      "cowboy shot"
+      "city lights",
+      "balustrade",
+      "elegant",
+      "cozy",
+      "warm lighting",
+      "cool night",
+      "deep blue sky",
+      "quiet evening",
+      "slightly elevated",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kuroko standing on a night balcony with a cup of tea in a casual blouse, smiling softly.",
+    "animaCaption": "Sitting in a wrought-iron chair on a dorm balcony, she looks to the side across glittering city lights while cradling a porcelain teacup. A round mosaic table beside her holds a teapot, lace coaster, and small notebook. A tiny silver spoon, sugar cubes, and faint saucer ring add evening detail near her hand. Lit French doors with fluttering curtains glow to the left, while the ornate balustrade overlooks city towers on the right. Warm amber room light contrasts with cool indigo air as steam curls upward, framed in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.15,
+      0.34,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "round mosaic table with porcelain teapot and notebook",
+        "bbox": [
+          0.54,
+          0.62,
+          0.89,
+          0.88
+        ]
+      },
+      {
+        "caption": "lit French doors with billowing sheer white curtains",
+        "bbox": [
+          0.06,
+          0.02,
+          0.86,
+          0.29
+        ]
+      },
+      {
+        "caption": "sparkling city skyline lights beyond iron railing",
+        "bbox": [
+          0.16,
+          0.72,
+          0.5,
+          0.98
+        ]
+      }
+    ]
   }
 }

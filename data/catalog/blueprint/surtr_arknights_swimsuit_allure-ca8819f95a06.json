@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3245,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-22T01:44:28.428547400+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "surtr_arknights_swimsuit_allure",
     "characterId": "surtr_arknights",
     "title": "史尔特尔 · 赤岩礁滩的冰淇淋小憩",
     "category": "夏日海滩",
-    "action": "单脚踩在岩石上，一手拿冰淇淋甜筒轻尝，另一手叉腰侧视",
-    "location": "烈日灼晒的红色岩礁浅水湾",
+    "action": "坐在临海礁石边轻持甜筒冰淇淋，目光微微低垂望向浅水波光",
+    "location": "烈日下的红色岩礁浅水湾",
     "timeOfDay": "正午",
-    "lighting": "正午直射光照亮发梢和树莓冰球，赤岩台阶投下硬边阴影",
-    "camera": "from below, three quarter view, full body",
-    "mood": "孤傲火辣",
+    "lighting": "正午烈日将海面与红岩照得通透鲜明，礁石凹槽投下利落深影",
+    "camera": "稍低的四分之三广角抓拍，海浪与礁石线条自然延展",
+    "mood": "炽夏、随性、清爽明快",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "正午烈日烤炙的赤色礁石浅湾，海水在热浪下波光粼粼。史尔特尔单脚踏在滚烫的平整岩壁上，一手拿着双球树莓冰淇淋甜筒小心品尝，另一手叉腰。察觉到目光后挑起红瞳冷冷瞥来，嘴里虽抱怨着炎热，手里的甜食却丝毫没有放下的意思。",
+    "description": "正午的红色岩礁浅水湾阳光灼烈，她坐在光滑的红褐礁石边缘，一手拿着融化微淌的冰淇淋甜筒，视线垂向海面闪亮的碎浪。",
     "outfitId": "colorful_wonderland_cw03",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,28 +37,40 @@
       "sunlight"
     ],
     "promptTokens": [
-      "standing",
-      "leg up",
-      "hand on own hip",
-      "holding ice cream",
-      "ice cream cone",
+      "1girl",
+      "sitting on rock",
       "looking to the side",
-      "rock",
-      "cliff",
-      "beach",
-      "shallow water",
-      "sunlight",
-      "shadow",
-      "from below",
-      "three quarter view",
-      "full body"
+      "ice cream cone",
+      "waffle cone",
+      "red rocks",
+      "coastal bay",
+      "woven beach mat",
+      "sunglasses case",
+      "glass soda bottle",
+      "condensation",
+      "seashells",
+      "wet pebbles",
+      "paper napkin",
+      "crimson cliffs",
+      "turquoise water",
+      "shallow waves",
+      "sea spray",
+      "midday sunlight",
+      "sharp shadows",
+      "bright reflection",
+      "summer heat",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Seen from below across the cove, Surtr puts one foot on a low ledge of red sandstone, her free hand planted on her hip. She brings a double scoop of raspberry ice cream to her lips and glances sideways as the breeze catches the end of her red hair. The ledge casts a clean shadow over the tidal shelf in front. Behind her, warm red rock shelves descend into clear blue shallows, with a stripe of bright foam at the mouth of the bay. The sharp midday light picks out the bright piping on her athletic swimwear.",
-    "animaCaption": "She plants one foot on a step of red rock and lifts a raspberry double-scoop cone to her lips, with her free hand on her hip. The rock shelves step down behind her to clear blue water in the cove.",
+    "promptProse": "She sits relaxed along the smooth ledge of a sun-baked red coastal rock, looking down to the side while holding a melting waffle cone ice cream near her lips. A flat woven beach mat lies nearby beside a dark sunglasses case and a chilled glass soda bottle beading with condensation. Stray seashells, wet pebbles, and a crumpled paper napkin cluster in a shallow rock crevice. Layered crimson cliffs frame the left shoreline while sparkling turquoise shallows and distant sea spray expand toward the right horizon. Bright midday sun carves sharp shadows across rippling water, captured in a low-angle three-quarter candid wide shot with crisp depth of field.",
+    "animaCaption": "She sits on a sun-baked red coastal rock, looking down to the side while holding a melting ice cream cone. A woven mat, a sunglasses case, and a chilled glass bottle rest beside her. Stray shells, wet pebbles, and a crumpled napkin fill a crevice. Crimson cliffs line the left shore, while turquoise shallows and sea spray open to the right. Strong midday sun casts crisp dark shadows across sparkling rippling water in a low-angle three-quarter candid wide shot.",
     "nsfwTokens": [
       "black bikini",
       "halterneck",
@@ -66,6 +78,41 @@
       "orange trim",
       "belt buckle"
     ],
-    "nsfwProse": "Surtr wears her carbon-black athletic halter bikini, with crossed straps, bright magma-orange piping and small metal buckles."
+    "nsfwProse": "Surtr wears her carbon-black athletic halter bikini, with crossed straps, bright magma-orange piping and small metal buckles.",
+    "mossCharacterBox": [
+      0.14,
+      0.25,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a melting waffle cone ice cream held near the rocky edge",
+        "bbox": [
+          0.38,
+          0.56,
+          0.58,
+          0.68
+        ]
+      },
+      {
+        "caption": "a chilled glass soda bottle and sunglasses case on a woven mat",
+        "bbox": [
+          0.68,
+          0.64,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "layered red coastal cliffs meeting shallow turquoise waves",
+        "bbox": [
+          0.1,
+          0.02,
+          0.64,
+          0.28
+        ]
+      }
+    ]
   }
 }

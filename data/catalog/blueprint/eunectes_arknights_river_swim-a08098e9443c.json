@@ -1,38 +1,55 @@
 {
   "kind": "blueprint",
   "id": "eunectes_arknights_river_swim",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 588,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "站在浅水中，水花四溅",
-    "camera": "full-body shot",
+    "action": "坐在温暖河边石台上轻拍清凉水面，侧头望着被激起的小水花与漂流树叶",
+    "camera": "微高斜角广角构图，明亮通透景深",
     "category": "泰拉自然",
     "characterId": "eunectes_arknights",
-    "description": "萨贡雨林清凉见底的天然河湾浅滩上，森蚺穿着工装靴站在齐膝深的溪水中，强壮有力的粗长蛇尾在水面猛地一摆拍击出漫天晶莹的水花。她转过头冲岸边的你爽朗大笑——「雨林里的河水最解暑了！博士别站在岸上干看着，快跳下来和我一起游泳抓鱼！」",
+    "description": "午后阳光洒满清澈的阿卡胡拉浅滩，她坐在被晒暖的砂岩水沿上轻晃水面，细碎水花在翠绿林影里闪闪发亮。",
     "id": "eunectes_arknights_river_swim",
-    "lighting": "bright water-reflected light",
-    "location": "阿卡胡拉雨林河湾",
-    "mood": "欢快自由",
+    "lighting": "明亮午后树影斑驳洒在清澈溪水与石面上",
+    "location": "阿卡胡拉雨林阳光浅滩与平坦砂岩",
+    "mood": "明快、清凉、充满野趣的雨林午后",
     "negativeTokens": [
       "barefoot"
     ],
     "outfitId": "standard",
-    "promptProse": "Standing knee-deep with her boots submerged, she laughs and waves toward the viewer on the bank as her tail sends spray across the bright water.",
+    "promptProse": "She sits on a sunlit sandstone ledge along the clear river cove, splashing bright droplets upward with one hand while looking sideways across the rippling current. Nearby rest a carved wooden gourd, a dry rolled mat, and smooth pale river stones arranged beside shaded reeds. Scattered blossom petals, pebble grit, and bright sun-dappled foam collect around the wet rock rim near her feet. Overarching palm fronds shade the left bank, moss-covered boulders anchor the right edge, and shimmering sunlit forest climbs the far hillside. High afternoon sunlight sparkles through airborne water beads against cool green river depths in a slightly elevated candid wide shot.",
     "promptTokens": [
-      "waving",
-      "laughing",
-      "river",
-      "splashing",
-      "afternoon",
-      "full body",
-      "standing",
-      "knee-deep water",
-      "tail spray",
-      "sunlight"
+      "sitting on ledge",
+      "looking to the side",
+      "off-camera gaze",
+      "sandstone rock",
+      "clear river",
+      "water droplets",
+      "rippling current",
+      "wooden gourd",
+      "rolled mat",
+      "smooth stones",
+      "river reeds",
+      "floating petals",
+      "sunlit foam",
+      "palm fronds",
+      "mossy boulders",
+      "jungle hillside",
+      "afternoon sunlight",
+      "dappled shadows",
+      "sparkling spray",
+      "emerald water",
+      "natural oasis",
+      "fresh breeze",
+      "motion blur droplets",
+      "slightly elevated view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "river",
       "water",
@@ -41,7 +58,42 @@
       "splash"
     ],
     "timeOfDay": "午后",
-    "title": "森蚺 · 河湾",
-    "animaCaption": "She waves toward the viewer on the bank as her tail sends up spray."
+    "title": "森蚺 · 晴午河湾",
+    "animaCaption": "She sits on a warm sandstone ledge by the clear cove, flicking bright water droplets while looking sideways at the rippling current. A wooden gourd, rolled woven mat, and smooth stones sit together near shaded reeds. Drifting petals, wet sand grit, and sunlit foam gather along the rocky rim. Palm fronds curve over the left bank, mossy boulders frame the right, and bright jungle hills rise behind. Afternoon sunlight sparkles on flying water spray in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.35,
+      0.85,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden gourd and rolled mat on stone",
+        "bbox": [
+          0.59,
+          0.08,
+          0.83,
+          0.29
+        ]
+      },
+      {
+        "caption": "overarching green palm fronds",
+        "bbox": [
+          0.06,
+          0.02,
+          0.48,
+          0.31
+        ]
+      },
+      {
+        "caption": "mossy boulders in sunlit river",
+        "bbox": [
+          0.36,
+          0.7,
+          0.8,
+          0.96
+        ]
+      }
+    ]
   }
 }

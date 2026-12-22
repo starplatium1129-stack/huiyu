@@ -1,48 +1,92 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_rain_bridge",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2080,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "yorha_a2_rain_bridge",
     "title": "A2 · 断桥避雨",
     "category": "废土行旅",
     "outfitId": "wasteland_cloak",
-    "description": "雨落在断桥下的水面上。A2 倚在桥墩阴影里，收拢斗篷，等远处的机械巡逻经过。",
-    "location": "城市断桥下",
-    "action": "靠桥墩避雨观察远处",
+    "description": "阴雨连绵的城市断桥下方，她背靠潮湿厚重的水泥桥墩席地坐下，安静抱着膝头凝望雨幕深处若隐若现的灰暗街区。",
+    "location": "雨幕笼罩的城市断桥桥墩下",
+    "action": "靠坐在粗大混凝土桥墩旁的干燥石台上，双臂轻环膝头，偏头凝视桥外淅沥雨线与水面涟漪",
     "timeOfDay": "雨天",
-    "lighting": "阴雨天光与水面反光",
-    "camera": "medium shot",
-    "mood": "戒备",
-    "promptProse": "Under a ruined bridge, A2 gathers her grey cloak and watches the distant road while rain ripples the water beyond the pillar.",
+    "lighting": "阴沉灰蓝的雨天漫射光映亮桥下水洼边缘，桥洞深处保持厚重沉稳的暗青灰影调",
+    "camera": "略低视角的斜侧广角，从桥洞内向外取景，突出雨幕层次与建筑体量",
+    "mood": "冷寂、坚忍、在废土暴雨里安静歇息的一瞬",
+    "promptProse": "She sits huddled back against a massive damp concrete bridge pier beneath a shattered urban overpass, resting one forearm over her bent knee while looking away into the steady curtain of gray rain. Surrounding her shelter lie scattered dry pebbles, an overturned rusted tin barrel, and a thin iron strip wedged beside shallow puddles. Details include dark rainwater streaks staining vertical concrete, damp patches of pale green moss hugging the base seam, and faint splashes bouncing along the broken edge. To the left, thick shadowed bridge pillars recede quietly into deep concrete gloom; to the right, jagged broken deck slabs pour steady water curtains; behind, blurred ruined apartment blocks fade silently into pale mist. Cool slate daylight contrasts softly with charcoal underpass shadows as steady raindrops ripple across pooling water, in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "leaning against wall",
-      "pillar",
-      "under bridge",
-      "ruins",
-      "holding cloak",
-      "looking away",
-      "serious",
-      "rain",
-      "water",
-      "ripples",
-      "overcast",
-      "diffused lighting",
-      "shadow",
-      "medium shot",
-      "from side"
+      "sitting against bridge pier",
+      "forearm resting on knee",
+      "looking away at rain",
+      "shattered urban overpass",
+      "massive concrete pier",
+      "overturned rusted barrel",
+      "dry shelter pebbles",
+      "shallow puddles",
+      "vertical rain streaks",
+      "pale green moss",
+      "broken deck slabs",
+      "pouring rain curtain",
+      "shadowed bridge pillars",
+      "ruined apartment blocks",
+      "pale rainy mist",
+      "cool slate daylight",
+      "charcoal underpass shadows",
+      "concentric rain ripples",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "shallow depth of field",
+      "quiet stoic shelter",
+      "wasteland rain atmosphere",
+      "wet concrete texture"
     ],
-    "animaCaption": "Sheltered in the shadow of a concrete bridge pillar, she draws her grey cloak tight and watches the distant road with quiet vigilance. Overcast storm light glints across rain-rippled water beyond the ruins.",
+    "animaCaption": "She sits back against a heavy concrete pier under a broken overpass, resting her forearm on her knee while looking out at steady rain. Dry pebbles, an overturned rusted barrel, and puddles mark the shelter edge. Rainwater streaks, pale moss, and concrete splashes add grit. Shadowed pillars retreat left, broken slabs pour rain curtains right, and ruined blocks fade into mist behind. Cool slate light meets charcoal underpass shadows in a low-angle three-quarter wide shot.",
     "characterId": "yorha_a2",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.86,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "overturned rusted tin barrel",
+        "bbox": [
+          0.64,
+          0.64,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "pouring concrete slab rain curtain",
+        "bbox": [
+          0.12,
+          0.68,
+          0.58,
+          0.94
+        ]
+      },
+      {
+        "caption": "shadowed massive bridge pillars",
+        "bbox": [
+          0.1,
+          0.08,
+          0.72,
+          0.24
+        ]
+      }
+    ]
   }
 }

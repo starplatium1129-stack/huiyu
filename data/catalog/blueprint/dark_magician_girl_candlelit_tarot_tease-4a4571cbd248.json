@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_candlelit_tarot_tease",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19111,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-08T12:02:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "dark_magician_girl_candlelit_tarot_tease",
     "characterId": "dark_magician_girl",
-    "title": "黑魔导女孩 · 烛光秘阁的私密占卜邀约",
+    "title": "黑魔导女孩 · 烛光秘阁的私密占卜时刻",
     "category": "亲密时刻",
-    "action": "跪俯在铺满丝绒靠枕的矮榻边缘前倾靠近镜头，将一张烫金命运牌轻抵唇边",
+    "action": "跪坐于铺满丝绒靠枕的矮榻边缘，低头翻开一张烫金命运牌",
     "location": "帷幔低垂、点满香薰蜡烛的深夜魔导秘阁软榻",
     "timeOfDay": "深夜",
-    "lighting": "摇曳暖金烛火自下而上轻抚锁骨与胸口蕾丝，幽暗蓝紫帷幔营造私密包裹感",
-    "camera": "pov, medium close-up, leaning forward, eye-level intimate framing",
-    "mood": "暧昧魅惑、带着小恶魔般近距离挑逗的炽热氛围",
+    "lighting": "warm flickering candlelight with soft amber rim light against deep violet shadows",
+    "camera": "slightly elevated three-quarter view, candid wide shot, shallow depth of field，宽画幅",
+    "mood": "intimate, quiet, mysterious",
     "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "moody_night_scene",
     "animaStyleHint": "moody_night_scene",
-    "description": "深夜秘阁内暗香浮动，几十支细长白蜡烛在蓝绒帷幔间洒下微醺暖光。软榻绒毯上扇形排开几张烫金魔导占卜牌，黑魔导女孩膝行俯身凑近到几乎能听见呼吸的距离。半透粉纱睡袍松散敞开，蓝粉蕾丝勾勒出饱满柔美的曲线。她将最后一张未翻开的命运牌轻抵在微扬的粉唇边，翡翠绿眸在烛火下闪烁着小恶魔般的狡黠诱惑——「猜猜看，今晚抽到的奖励是什么？」",
+    "description": "深夜魔导秘阁中帷幔低垂，香薰蜡烛散发暖黄微光。她跪坐在铺满丝绒靠枕的矮榻边缘，低头翻开一张烫金命运牌，神情专注而温柔。",
     "outfitId": "velvet_silk_lingerie",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,33 +37,79 @@
       "r15"
     ],
     "promptTokens": [
-      "candlelit chamber",
-      "blue velvet drapes",
-      "velvet cushions",
-      "kneeling",
-      "leaning forward",
-      "holding tarot card",
-      "card against lips",
-      "looking at viewer",
-      "alluring playful smile",
-      "soft blush",
-      "scattered tarot cards",
-      "night",
-      "warm flickering candlelight",
-      "intimate shadows",
-      "pov",
-      "medium close-up",
-      "depth of field"
+      "kneeling pose",
+      "looking down",
+      "off-camera gaze",
+      "gilded tarot card",
+      "velvet daybed",
+      "plush cushions",
+      "walnut tray",
+      "brass incense burner",
+      "rising incense smoke",
+      "small glass vial",
+      "melted beeswax candles",
+      "dried lavender",
+      "folded linen cloth",
+      "carved wooden ledge",
+      "plum curtains",
+      "stone alcove",
+      "leather grimoires",
+      "wooden rafters",
+      "warm candlelight",
+      "amber rim light",
+      "deep violet shadows",
+      "arcane sanctuary",
+      "candlelit interior",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "rich textures"
     ],
     "negativeTokens": [
       "wizard hat",
       "witch hat",
       "magic staff"
     ],
-    "promptProse": "Seen in a widescreen eye-level POV medium close-up across plush midnight-blue velvet cushions strewn with gilded tarot cards, Dark Magician Girl kneels leaning intimately forward toward the viewer, pressing a single ornate card teasingly against her lips with a playful blush and alluring emerald gaze. Warm flickering candlelight illuminates her shoulders and scattered cards.",
-    "animaCaption": "In an eye-level POV medium close-up on candlelit blue velvet cushions, she kneels leaning forward pressing a gilded tarot card against her lips with a playful blush in warm flickering candlelight.",
+    "promptProse": "Kneeling gently on the edge of a low velvet daybed, she looks downward at a gilded tarot card held carefully between her fingertips. A dark walnut tray bearing an open brass incense burner, a fanned stack of gilded tarot cards, and a small glass vial rests on the cushions before her. Half-melted beeswax candles, stray dried lavender sprigs, and a folded linen cloth scatter casually across the carved bedside ledge. Heavy plum-colored curtains drape down the left side, an arched stone alcove shelves dusty leather grimoires on the right, and dim lantern-lit rafters fade into the background. Warm flickering candlelight carves amber highlights against deep violet shadows while faint curls of incense drift upward, framed in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She kneels on a low velvet daybed, eyes lowered intently toward a gilded tarot card turning in her fingers. In front of her sit a brass incense burner, a fanned deck of tarot cards, and a small glass vial on a walnut tray. Melted beeswax candles, dried lavender sprigs, and a folded linen cloth clutter the carved ledge nearby. Plum curtains frame the left side, stone shelves of old books fill the right, and shadowed rafters recede behind her. Warm amber candlelight contrasts with deep violet gloom as incense smoke curls lazily, captured from a slightly elevated three-quarter candid wide angle.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.9,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "walnut tray with fanned tarot cards and brass incense burner",
+        "bbox": [
+          0.64,
+          0.14,
+          0.89,
+          0.36
+        ]
+      },
+      {
+        "caption": "cluster of melted beeswax candles on carved stone ledge",
+        "bbox": [
+          0.46,
+          0.72,
+          0.82,
+          0.93
+        ]
+      },
+      {
+        "caption": "heavy draped plum curtains hanging on the left wall",
+        "bbox": [
+          0.05,
+          0.02,
+          0.88,
+          0.24
+        ]
+      }
+    ]
   }
 }

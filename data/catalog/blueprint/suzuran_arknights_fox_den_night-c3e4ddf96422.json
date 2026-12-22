@@ -1,49 +1,60 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_fox_den_night",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 641,
   "createdAt": null,
-  "updatedAt": "2026-11-29T13:33:24.743876600+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "蜷成一团，尾巴盖在身上",
-    "camera": "cozy slightly high three-quarter bedside angle looking down into warm amber-lit nest of nine fluffy tails and bright expectant eyes, medium shot",
+    "action": "蜷缩在宿舍软床与蓬松靠枕环绕中，低头翻看睡前故事书浅笑",
+    "camera": "slightly elevated diagonal wide shot, cozy candid framing, shallow depth of field",
     "category": "泰拉日常",
     "characterId": "suzuran_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "夜晚温馨的宿舍小床上，丽萨整个人像只可爱的小狐狸一样蜷缩成一团，九条蓬松厚实的大尾巴把身体团团包裹起来当做最温暖的被子。她露出小脑袋向你眨巴着大眼睛——「博士，九尾的毛皮超级暖和哦！今晚想听博士讲睡前故事再睡觉……」",
+    "description": "柔和夜灯照亮温馨的罗德岛宿舍，软绵绵的枕头与毛毯围成一个温暖小窝。她蜷缩在柔软床褥间，低头安静翻看手中的睡前绘本，神情恬淡。",
     "id": "suzuran_arknights_fox_den_night",
-    "lighting": "dim warm lamp",
-    "location": "罗德岛·铃兰宿舍",
-    "mood": "安心软糯",
+    "lighting": "warm amber bedside lamp glow against cool pale moonlight from rounded cabin window",
+    "location": "cozy futuristic Rhodes Island dormitory bedroom at night",
+    "mood": "comforting, innocent, drowsy",
     "negativeTokens": [
       "daylight"
     ],
     "outfitId": "cozy_fluffy_pajamas",
-    "promptProse": "Captured from a cozy slightly elevated three-quarter perspective beside her dormitory bed at night, Suzuran curls snugly inside a ring of her nine fluffy tails in cream fleece pajamas, peeking up with bright hopeful eyes bathed in soft amber nightstand light.",
+    "promptProse": "She curls comfortably atop a plush bed surrounded by piled pillows and a fluffy soft blanket, looking down with a quiet smile while turning the pages of an illustrated storybook. A small round wooden nightstand holds a glowing mushroom lamp, a ceramic mug of warm milk, and a tiny potted succulent beside her. Cozy bedroom clutter includes colored pencils spilling from a tin cup, a plush fox toy tucked near the headboard, and several stacked picture books resting near her feet. Smooth modular metal panels and pinned botanical sketches decorate the left wall, while a rounded cabin porthole window on the right looks out onto misty night stars. Warm amber lamplight contrasts softly with cool blue moonlight as page edges gently lift in a slightly elevated diagonal candid wide shot.",
     "promptTokens": [
-      "curled up",
-      "on bed",
-      "looking at viewer",
+      "curling up on bed",
+      "reading storybook",
+      "looking down",
       "gentle smile",
-      "pillow",
-      "blanket",
-      "nightstand",
-      "lamp",
-      "bedroom",
-      "indoors",
-      "night",
-      "warm lighting",
-      "medium shot",
-      "from above",
-      "slightly high angle",
-      "three-quarter view",
-      "looking up",
-      "depth of field"
+      "off-camera gaze",
+      "plush pillows",
+      "fluffy soft blanket",
+      "round wooden nightstand",
+      "glowing mushroom lamp",
+      "ceramic milk mug",
+      "potted succulent",
+      "colored pencils tin",
+      "plush fox toy",
+      "stacked picture books",
+      "modular cabin wall",
+      "botanical sketches",
+      "rounded porthole window",
+      "starry night sky",
+      "dormitory bedroom",
+      "warm amber glow",
+      "cool blue moonlight",
+      "warm cool contrast",
+      "slightly elevated angle",
+      "diagonal wide shot",
+      "candid framing",
+      "shallow depth of field",
+      "cozy bedtime mood",
+      "soft fabric texture",
+      "sci-fi interior"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "dorm",
       "night",
@@ -58,7 +69,42 @@
     ],
     "timeOfDay": "夜晚",
     "title": "铃兰 · 窝里夜话",
-    "animaCaption": "Captured from a cozy slightly elevated three-quarter bedside angle under warm amber lamplight, Suzuran curls into a soft nest of her nine fluffy golden tails peeking upward with bright expectant eyes for a bedtime story.",
-    "compositionIntent": "single"
+    "animaCaption": "She curls comfortably on a soft bed nestled in pillows and a thick blanket, smiling down while turning pages of an illustrated storybook. A round nightstand holds a glowing mushroom lamp, a mug of warm milk, and a potted succulent. Colored pencils in a tin, a plush toy, and stacked picture books scatter nearby. Modular cabin walls with pinned botanical sketches frame the left, while a rounded window reveals starry night skies on the right. Warm amber lamp glow meets cool blue moonlight in a slightly elevated diagonal wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "round wooden nightstand with glowing mushroom lamp and mug",
+        "bbox": [
+          0.36,
+          0.66,
+          0.86,
+          0.91
+        ]
+      },
+      {
+        "caption": "modular wall with pinned botanical sketches and shelves",
+        "bbox": [
+          0.06,
+          0.01,
+          0.64,
+          0.26
+        ]
+      },
+      {
+        "caption": "rounded cabin window looking out at misty night sky",
+        "bbox": [
+          0.08,
+          0.72,
+          0.48,
+          0.98
+        ]
+      }
+    ]
   }
 }

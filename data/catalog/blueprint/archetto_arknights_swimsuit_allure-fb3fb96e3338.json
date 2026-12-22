@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "archetto_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3129,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:29:48.202513500+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "archetto_arknights_swimsuit_allure",
     "characterId": "archetto_arknights",
@@ -14,7 +14,7 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "landen_coastal_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -29,14 +29,14 @@
       "gold cross"
     ],
     "nsfwProse": "She wears a church-white and ultramarine halter bikini accented with small gold cross charms and high-waisted cutout bottoms under an open sheer navy chiffon shirt.",
-    "title": "空弦 · 海崖石阶上的午后麦酒海风",
-    "action": "坐在背靠海崖的旧石阶上，双手握着木质马克杯小口品尝冰镇麦汁，羽耳随着清脆海浪声轻微颤动",
+    "title": "空弦 · 海崖石阶的午后麦酒海风",
+    "action": "坐于斑驳海崖石阶上双手握持木质马克杯，侧头迎着海风远眺波光粼粼的海面",
     "location": "临海修道院山崖下的古老石阶与海鸥岩",
     "timeOfDay": "午后",
-    "lighting": "温暖的斜射午后阳光从悬崖一侧穿透云层，给古旧石壁与白蓝泳装镀上一层柔和油画感暖调",
-    "camera": "three quarter view, medium shot",
-    "mood": "宁谧恬淡、虔诚自然与充满生活情趣的休憩",
-    "description": "海崖边长满石蚕花的老石阶上，海风送来微咸的浪沫与麦芽的醇香。席德佳将双腿自然垂在阶边，双手捧着自酿的冰镇修道院麦汁抿了一小口，惬意地眯起双眸。听到走近的脚步声，她微笑着拍了拍身旁的空位——「兰登修道院秘方的夏日冷麦饮，加了一点海盐柠檬，口感格外清爽。走累了吧？坐下一起歇歇脚，听听远处的潮声。」",
+    "lighting": "明快清澈的午后海滨日光洒满石灰岩阶面，海崖投下凉爽蓝灰阴影",
+    "camera": "略低视角的斜侧广角构图，兼顾海崖肌理与开阔海天纵深",
+    "mood": "爽朗、惬意、充满海盐气息的午后松弛感",
+    "description": "阳光明亮的午后海风清凉，她坐在背靠海崖的古老石阶上，双手捧着木质马克杯轻抿冰镇麦汁，目光望向远处蔚蓝海平线。",
     "sceneTags": [
       "cliff_stairs",
       "wooden_mug",
@@ -48,21 +48,69 @@
       "relaxed"
     ],
     "promptTokens": [
-      "sitting",
-      "stone stairs",
-      "holding wooden mug",
-      "gentle smile",
-      "looking at viewer",
-      "sea cliff",
-      "wildflowers",
-      "ocean",
-      "breeze",
-      "afternoon",
-      "warm sunlight",
-      "three quarter view",
-      "medium shot"
+      "sitting on steps",
+      "looking out to sea",
+      "off-camera gaze",
+      "limestone steps",
+      "wooden tankard",
+      "woven picnic basket",
+      "folded linen cloth",
+      "corked glass bottle",
+      "paper wrap",
+      "seagull feather",
+      "sand grains",
+      "mossy cliff wall",
+      "coastal shrubs",
+      "ocean waves",
+      "sea stacks",
+      "turquoise horizon",
+      "afternoon sunlight",
+      "cliffside shadows",
+      "lighting contrast",
+      "sea spray mist",
+      "slightly low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "fantasy coast",
+      "open air"
     ],
-    "promptProse": "Archetto sits on weathered coastal stone steps beneath an old cliffside monastery, wearing a white and ultramarine halter bikini with gold cross charms and an open sheer navy chiffon cover-up shirt. Holding a rustic wooden mug of chilled malt brew in both hands, she smiles softly toward the viewer in slanting warm afternoon sunlight.",
-    "animaCaption": "Seated on weathered stone steps beside the sea cliff in a white-and-navy halter bikini and open sheer navy cover-up, she cradles a wooden mug of chilled malt brew with a gentle, inviting smile. Slanting afternoon sunlight warms the coastal rocks and sparkling ocean behind her."
+    "promptProse": "She sits comfortably on weathered limestone steps carved into the seaside cliff, holding a carved wooden tankard with both hands while gazing out toward the sparkling turquoise horizon. A small woven picnic basket rests beside a folded linen cloth and a corked glass bottle set in the shaded step corner. Crushed barley pretzels in paper, a stray seagull feather, and damp sand grains collect lightly around the stone edge. On the left, ancient mossy cliff walls rise steeply behind sparse coastal shrubs, while on the right foaming ocean waves roll past rocky sea stacks in the sunlit background. Bright afternoon sunlight contrasts cleanly with cool cliffside shadows as sea spray mist drifts sideways in the breeze, photographed in a slightly low three-quarter wide shot.",
+    "animaCaption": "She sits on weathered cliffside limestone steps, holding a wooden tankard while looking out toward the turquoise horizon. A woven picnic basket sits beside a folded linen cloth and a corked bottle in the shaded corner. Pretzels on paper, a seagull feather, and stray sand grains scatter lightly along the stone edge. Mossy cliff walls rise on the left, while foaming waves roll past sea stacks in the sunlit right background. Bright afternoon sun contrasts with cool cliff shadows as sea spray drifts in a slightly low wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.24,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven picnic basket and glass bottle on step",
+        "bbox": [
+          0.54,
+          0.68,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "mossy cliff wall and coastal shrubs on left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.86,
+          0.22
+        ]
+      },
+      {
+        "caption": "foaming waves and sea stacks in ocean background",
+        "bbox": [
+          0.08,
+          0.66,
+          0.48,
+          0.98
+        ]
+      }
+    ]
   }
 }

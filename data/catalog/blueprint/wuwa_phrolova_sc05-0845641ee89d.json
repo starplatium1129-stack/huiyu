@@ -1,56 +1,62 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phrolova_sc05",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3505,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
-    "action": "立于红叶石阶上轻扶银柄手杖，微侧头凝望",
+    "action": "侧身坐在古堡青苔石阶矮栏上，双手搭在银柄手杖顶端偏头凝视飘落红叶",
     "adult": false,
-    "animaCaption": "Standing on stone steps carpeted with crimson autumn leaves, she rests both gloved hands on a silver-topped cane as golden afternoon light filters through the trees.",
-    "camera": "全身镜头，石阶纵深构图",
+    "animaCaption": "Sitting sideways on a moss-edged stone balustrade along an autumn castle gallery, she rests both hands atop a silver-handled walking cane while watching crimson maple leaves drift by. A vintage dark leather valise, ribbon-tied poetry book, and furled umbrella sit beside her above mossy steps carpeted in red and gold leaves. Sunlit stone arches open onto a maple-filled courtyard to the left while vine-draped masonry recedes in cool shadow on the right. Warm afternoon autumn light glints off the silver cane and falling leaves against aged stone, shot from a slightly elevated three-quarter candid wide angle.",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
     "category": "索拉里斯日常",
     "characterId": "phrolova_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
     ],
-    "description": "铺满红枫与银杏落叶的古老石阶长廊上，弗洛洛身着暗金滚边短斗篷与高腰马裤装，双手轻握银柄手杖，微风吹动银白长发。",
+    "description": "秋日午后暖阳穿过斑驳枫林洒满古堡石阶长廊，弗洛洛侧身坐在铺满落叶的青苔石阶矮栏上，双掌轻叠搭在斜立身前的银柄手杖顶端，微微偏头凝视随风旋落的火红枫叶，神情沉静淡然。石栏一旁放着深色复古皮质手提箱、一本系着丝带的诗集与一柄收拢的长伞，石阶上层层叠叠铺满红黄落叶与细碎青苔，左侧透空石拱外是漫山红叶的幽静庭院，右侧则是爬满枯藤的斑驳石壁与修长斜影。",
     "id": "wuwa_phrolova_sc05",
-    "lighting": "秋日暖金斜阳穿透红叶林荫",
-    "location": "秋日古堡红叶石阶长廊",
+    "lighting": "秋日午后低斜琥珀阳光与石拱长廊清冷幽影",
+    "location": "秋日古堡红叶石阶长廊矮栏旁",
     "mature": false,
-    "mood": "沉静从容",
+    "mood": "典雅萧瑟的秋日古堡午后诗意",
     "negativeTokens": [
       "snow"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "gothic_capelet_travelling_suit",
-    "promptProse": "On moss-edged stone steps strewn with crimson autumn foliage, Phrolova wears a gold-braided charcoal shoulder capelet and tailored riding trousers, resting her gloved hands upon a silver cane.",
+    "promptProse": "She sits sideways on a moss-edged low stone balustrade along the autumn castle staircase, resting both hands lightly atop the silver pommel of an upright walking cane as she gazes quietly at crimson maple leaves drifting past in the breeze. Beside her on the wide stone ledge sit a vintage dark leather valise, a ribbon-tied pocket poetry book, and a neatly furled black umbrella. Thick drifts of scarlet and ochre autumn leaves blanket the worn mossy stone steps around her feet. Open Gothic stone arches reveal a sunlit courtyard of glowing red maples to the left, while weathered vine-covered masonry casts crisp cool shadows down the receding gallery on the right. Low golden afternoon sunlight catches the drifting leaves and polished silver cane against shadowed stone; framed from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "long hair",
-      "eyepatch",
-      "red flower",
-      "black capelet",
-      "gold trim",
-      "red vest",
-      "black pants",
-      "ankle boots",
-      "gloves",
-      "standing",
+      "sitting",
+      "stone balustrade",
+      "looking to the side",
       "holding cane",
-      "stone steps",
-      "autumn leaves",
+      "silver cane",
+      "vintage suitcase",
+      "poetry book",
+      "closed umbrella",
+      "red maple leaves",
       "falling leaves",
-      "slight smile",
-      "looking at viewer",
+      "autumn leaves",
+      "mossy steps",
+      "stone arches",
+      "castle gallery",
+      "vines",
+      "autumn",
+      "outdoors",
       "afternoon",
-      "golden hour",
-      "full body"
+      "golden sunlight",
+      "long shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "blurred background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "All",
     "sceneTags": [
       "standing",
@@ -64,6 +70,32 @@
       "full body"
     ],
     "timeOfDay": "下午",
-    "title": "弗洛洛 · 秋日落叶石阶长廊漫步"
+    "title": "弗洛洛 · 秋日红叶石阶长廊小憩",
+    "mossCharacterBox": [
+      0.08,
+      0.46,
+      0.97,
+      0.88
+    ],
+    "mossObjects": [
+      {
+        "caption": "Vintage dark leather valise, ribbon-tied pocket book, and neatly furled black umbrella on a mossy stone ledge.",
+        "bbox": [
+          0.54,
+          0.12,
+          0.9,
+          0.44
+        ]
+      },
+      {
+        "caption": "Weathered stone steps thickly blanketed with crimson and golden autumn maple leaves.",
+        "bbox": [
+          0.72,
+          0.04,
+          0.99,
+          0.56
+        ]
+      }
+    ]
   }
 }

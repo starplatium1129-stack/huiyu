@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "hoolheyak_arknights_velvet_midnight_whisper",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 3087,
   "createdAt": "2026-11-04T15:22:22.723187200+00:00",
-  "updatedAt": "2026-11-22T02:41:25.094970500+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "hoolheyak_arknights_velvet_midnight_whisper",
     "characterId": "hoolheyak_arknights",
-    "title": "霍尔海雅 · 丝绒暮夜的呢喃",
+    "title": "霍尔海雅 · 丝绒暮夜的窗畔呢喃",
     "category": "亲密时刻",
-    "action": "侧卧在红丝绒金边贵妃榻上蛇尾缠绕大腿慵懒回眸微笑",
-    "location": "暮色高空奢华套房",
+    "action": "斜倚在深红丝绒金边贵妃榻上，单手轻持高脚玻璃杯靠于扶手，侧首悠闲远眺高空夜景",
+    "location": "暮色高空奢华套房的深红丝绒贵妃榻",
     "timeOfDay": "暮夜",
-    "lighting": "落地窗外繁华都市夜景光斑与室内琥珀色暖光交织的轮廓光",
-    "camera": "from side, cowboy shot",
-    "mood": "极致慵懒魅惑",
+    "lighting": "暖金壁灯光泽与落地窗外紫蓝暮夜天际线交汇，在丝绒褶皱与金边上勾勒出细腻轮廓",
+    "camera": "略低角度斜侧宽景抓拍，将落地窗城市天际与室内奢华层次自然拉开",
+    "mood": "高贵、神秘、暮夜微醺",
     "adult": true,
     "sampleRating": "R15",
-    "description": "暮色降临，高层套房的落地窗外亮起繁华都市的璀璨光斑。霍尔海雅斜倚在复古红丝绒贵妃榻上，一袭半透视黑蕾丝薄纱睡裙勾勒出曼妙起伏的曲线，翠鳞蛇尾亲昵而慵懒地缠上修长双腿。她轻托香腮，青色蛇眸泛着微醺与试探的波光，朝你嫣然一笑——「长夜漫漫，这个故事的后半段……要近一点听吗？」",
+    "description": "高空奢华套房暮色低沉，她斜倚在深红丝绒贵妃榻上，指尖轻晃高脚杯凝望落地窗外璀璨灯火。",
     "outfitId": "sheer_black_lace_babydoll",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [],
     "sceneTags": [
       "twilight",
@@ -35,28 +35,40 @@
       "side_view"
     ],
     "promptTokens": [
-      "lying",
-      "on side",
-      "couch",
-      "propping chin",
-      "looking at viewer",
-      "seductive smile",
-      "blush",
-      "wine glass",
-      "window",
-      "city lights",
-      "bokeh",
-      "night",
-      "rim light",
-      "from side",
-      "cowboy shot"
+      "reclining on chaise",
+      "holding stemmed glass",
+      "looking sideways",
+      "looking out window",
+      "crimson velvet chaise",
+      "gold trim molding",
+      "dark cushions",
+      "brass side table",
+      "marble tabletop",
+      "gilded decanter",
+      "folded coasters",
+      "feather quill",
+      "panoramic window",
+      "twilight cityscape",
+      "amber skyline lights",
+      "mahogany bookshelf",
+      "dark wallpaper",
+      "luxury high-rise suite",
+      "warm sconce light",
+      "violet dusk glow",
+      "warm and cool contrast",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "sophisticated mood",
+      "cinematic lighting"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "In a dimly lit high-rise suite at twilight, Ho'olheyak reclines on her side along a crimson velvet chaise lounge, propping her chin on one hand while her snake tail coils lazily around her stockinged legs. Through the tall panoramic window behind her, bokeh of evening city lights shimmers beside sheer drapes and a crystal wine glass on the side table. Warm amber room light rims her grey hair, feathered head wings, and sheer black lace as she meets the viewer's gaze with a knowing smile.",
-    "animaCaption": "Reclining on her side along the crimson velvet chaise in her sheer black lace babydoll and garter-held thighhighs, Ho'olheyak props her chin on one hand as her snake tail coils around her legs. Warm interior light and sparkling city bokeh beyond the tall window catch her playful, knowing smile.",
+    "promptProse": "She reclines diagonally along a deep crimson velvet chaise trimmed with muted gold molding, resting a stemmed glass gently near the armrest while looking sideways out over a sprawling twilight cityscape. Plush dark cushions, a polished brass side table, and a tall floor-to-ceiling window anchor the opulent high-rise lounge. An open gilded decanter, two folded parchment coasters, and a slender feather quill sit casually on the marble tabletop. Floor-to-ceiling panes reveal glowing amber skyline towers on the left, shadowed mahogany bookshelves line the right wall, and patterned dark wallpaper fades softly into the rear. Warm amber sconce glow contrasts against rich violet-blue dusk outside the glass as distant city lights twinkle subtly, framed in a slightly low three-quarter candid wide shot with cinematic depth of field.",
+    "animaCaption": "She lounges across a crimson velvet chaise with gold trim, resting a stemmed glass near her hand while gazing away toward the glowing twilight skyline. Dark velvet cushions, a sleek brass table, and towering panoramic windows define the upscale suite. A gilded decanter, paper coasters, and a decorative feather quill clutter the small marble surface. City lights sparkle outside the left panes, mahogany bookshelves line the right, and patterned dark walls recede behind. Warm sconce light contrasts with deep violet dusk across the soft velvet folds, captured in a low three-quarter candid wide shot.",
     "nsfwTokens": [
       "black lingerie",
       "babydoll",
@@ -68,6 +80,41 @@
       "black thighhighs"
     ],
     "nsfwProse": "She wears a sheer black lace babydoll negligee with a plunging neckline revealing deep cleavage and bare shoulders, paired with garter straps and sheer black thighhighs.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "panoramic window revealing glowing twilight city skyline",
+        "bbox": [
+          0.06,
+          0.02,
+          0.8,
+          0.28
+        ]
+      },
+      {
+        "caption": "brass marble side table with gilded decanter and coasters",
+        "bbox": [
+          0.48,
+          0.72,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "shadowed mahogany bookshelf along right interior wall",
+        "bbox": [
+          0.1,
+          0.78,
+          0.56,
+          0.97
+        ]
+      }
+    ]
   }
 }

@@ -1,43 +1,55 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_research_deck",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 714,
   "createdAt": null,
-  "updatedAt": "2026-12-08T12:36:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
-    "action": "扶着栏杆仰望巨型天体",
-    "camera": "expansive three-quarter wide shot on upper research-ship deck framed against immense ringed planet",
+    "action": "斜倚在金属护栏内侧，双肘轻抵栏杆横梁，仰头望向夜空中的巨型天体",
+    "camera": "低角度广角斜构图，拉大护栏与巨型天体的空间尺度，宽画幅",
     "category": "塔罗斯科幻",
     "characterId": "perlica_arknights",
-    "description": "先遣研究舰顶层甲板上，夜风吹拂着佩丽卡干练利落的制服风衣。她双手扶着合金栏杆，仰望着天幕中缓缓旋转的巨大异星天体与璀璨星环，眼底泛起少有的柔和——「在这浩瀚孤独的星海深处……能与您并肩站在同一个指挥甲板上，是我执行过的最荣幸的使命。」",
+    "description": "夜色中的终末地研究舰露天甲板上，巨大的异星环带天体低垂地平线，她倚靠在金属护栏旁双手搭在栏杆上，仰眸凝望苍穹。",
     "id": "perlica_arknights_research_deck",
-    "lighting": "starlight and distant planet glow",
-    "location": "终末地研究舰甲板",
-    "mood": "宇宙辽阔",
+    "lighting": "天体冰蓝反光铺满甲板边缘，与舰桥舱门透出的暖黄灯光对照",
+    "location": "终末地研究舰露天甲板，金属护栏外悬挂着巨大异星环带天体",
+    "mood": "宏大、澄澈、充满探索敬畏感",
     "negativeTokens": [],
     "outfitId": "research_deck_uniform",
-    "promptProse": "Framed in an expansive three-quarter wide shot on the top observation deck of the pioneer research vessel at night, Perlica stands with both hands gripping the alloy railing as night wind lifts her coat, gazing up in quiet awe at an immense ringed planet dominating the starry sky. Cool starlight and soft planetary glow rim her silhouette.",
+    "promptProse": "She leans her forearms along the damp steel safety rail of the open research deck, looking upward and away toward the immense ringed planet suspended over the horizon. Mounted beside the rail rest a weathered beacon lamp, a bolted sensor tripod, and a heavy latched equipment crate. Across the grated walkway sit a coiled utility hose, scattered frost crystals near the rivet seams, and a laminated deck checklist clipped to a rail box. On the left rises the tiered superstructure with recessed warm cabin hatches, while the right and background open onto vast night clouds and the luminous planetary ring. Pale blue celestial light sweeps across wet steel surfaces against warm amber hatch glows as wispy vapor streams past, captured in a low-angle three-quarter wide shot with deep focus.",
     "promptTokens": [
-      "research ship deck",
-      "alloy railing",
-      "standing",
-      "both hands on railing",
+      "leaning against railing",
       "looking up",
-      "soft awe-struck smile",
-      "night wind",
-      "flowing coat hem",
-      "vast starry sky",
-      "giant ringed planet",
-      "luminous planetary rings",
-      "night",
-      "cool starlight",
-      "subtle planet glow",
-      "wide shot",
+      "looking away",
+      "off-camera gaze",
+      "research ship deck",
+      "steel safety rail",
+      "ringed giant planet",
+      "sci-fi exterior",
+      "beacon lamp",
+      "sensor tripod",
+      "equipment crate",
+      "grated metal walkway",
+      "coiled utility hose",
+      "frost crystals",
+      "rivet seams",
+      "clipped checklist",
+      "tiered superstructure",
+      "cabin hatches",
+      "night clouds",
+      "pale blue planetlight",
+      "warm amber glow",
+      "wet steel reflections",
+      "drifting vapor",
+      "atmospheric perspective",
+      "low-angle wide shot",
       "three-quarter view",
-      "depth of field"
+      "candid framing",
+      "depth of field",
+      "epic scale"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "ship_deck",
       "stars",
@@ -49,6 +61,41 @@
     "title": "佩丽卡 · 研究舰甲板",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "In an expansive three-quarter wide shot on a research-ship deck at night, she stands gripping the alloy railing with both hands and gazing up softly at an immense ringed planet under cool starlight."
+    "animaCaption": "She leans her forearms on the steel rail of the research deck, looking upward toward a massive ringed planet. A beacon lamp, sensor tripod, and latched equipment crate sit beside the railing. A coiled hose, frost specks, and clipped checklist rest along the grated walkway. Tiered cabin hatches glow warmly on the left while night clouds and planetary rings span the right background. Pale celestial light meets amber cabin glow in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "giant ringed planet hanging above night clouds",
+        "bbox": [
+          0.09,
+          0.52,
+          0.5,
+          0.96
+        ]
+      },
+      {
+        "caption": "bolted sensor tripod and latched crate",
+        "bbox": [
+          0.58,
+          0.58,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "tiered deck superstructure with amber hatch",
+        "bbox": [
+          0.14,
+          0.04,
+          0.78,
+          0.26
+        ]
+      }
+    ]
   }
 }

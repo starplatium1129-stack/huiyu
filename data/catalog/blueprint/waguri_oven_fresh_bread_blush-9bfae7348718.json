@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "waguri_oven_fresh_bread_blush",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1503,
   "createdAt": null,
-  "updatedAt": "2026-12-08T13:05:00.000Z",
+  "updatedAt": "2026-12-22T18:40:24.317000900+00:00",
   "data": {
     "id": "waguri_oven_fresh_bread_blush",
     "title": "和栗薰子 · 烘焙体验课的第一盘饼干",
     "category": "居家日常",
     "characterId": "waguri_kaoruko",
     "outfitId": "sfw_refined_daily",
-    "description": "周末烘焙体验课上，薰子穿奶油棕格纹衬衫和薄荷绿围裙，戴厚隔热手套将刚出炉的饼干盘放上木台。黑紫色长发束好，蓝眼认真比较几块不太规则的饼干，随后为自己的第一次成果露出灿烂笑容。这是体验课，并非自家蛋糕店。",
-    "location": "周末烘焙体验教室",
-    "action": "戴隔热手套放下饼干盘，检查初次成果后开心微笑。",
+    "description": "周末清晨的烘焙教室里，她坐在木质高脚凳上，借着折叠隔热布垫稳稳放下刚出炉的饼干烤盘，低头微笑端详金黄色的初次成果。",
+    "location": "阳光温暖的周末烘焙教室",
+    "action": "坐在工作台前的木质高脚凳上，双手隔着厚实的折叠麻布将刚烤好的饼干盘轻轻放在台面，低头露出欣慰微笑",
     "timeOfDay": "morning",
-    "lighting": "bright soft window light",
-    "camera": "bright three-quarter medium shot beside wooden baking-class table in morning window light",
-    "mood": "贤惠能干、温馨甜美",
+    "lighting": "清晨明亮自然光从大窗倾洒在木质料理台上，与烘焙烤箱散发的暖琥珀光交织",
+    "camera": "略微抬高的斜侧广角，清晰展现工作台面、金黄饼干与敞开教室的层次感，宽画幅",
+    "mood": "温暖、踏实、满溢黄油甜香与成就感的晨间时光",
     "sceneTags": [
       "baking",
       "cookie",
@@ -30,29 +30,41 @@
       "window_light",
       "medium_shot"
     ],
-    "promptProse": "Framed in a bright three-quarter medium shot beside the wooden counter of a weekend baking studio in the morning, Kaoruko stands with her long dark hair neatly tied back and thick oven mitts lowering a tray of freshly baked, slightly uneven cookies onto the table, beaming with proud delight. Soft morning window light warms the golden cookies and apron.",
+    "promptProse": "She sits on a tall wooden stool at a sunlit kitchen island, setting down a warm steel baking tray of golden butter cookies on folded linen pads while looking down with a pleased smile. Arranged on the butcher-block counter sit a stainless cooling rack, a glass jar of coarse sugar, and a small handwritten recipe card smudged with flour. Counter details include a fine dusting of white flour across the timber grain, a wooden rolling pin, a tin spoon, and stray parchment paper curling at the corners. To the left, tiled wall racks hold copper mixing bowls and whisks; to the right, broad sunlit windows reveal green garden foliage outside; behind, a brushed steel deck oven glows in the shaded corner. Crisp morning daylight contrasts with warm oven amber as sweet steam curls up from cookies, in a selevated three-quarter wide shot.",
     "promptTokens": [
-      "baking classroom",
-      "wooden work table",
-      "standing",
-      "wearing oven mitts",
-      "holding hot baking tray",
-      "both hands",
-      "fresh baked cookies",
-      "hair tied back",
-      "looking down at cookies",
-      "radiant proud smile",
-      "morning",
-      "bright soft window light",
-      "warm bakery tones",
-      "medium shot",
-      "three-quarter view",
-      "depth of field"
+      "sitting on wooden stool",
+      "looking down smiling",
+      "setting baking tray",
+      "golden butter cookies",
+      "steel baking tray",
+      "folded linen pads",
+      "butcher-block counter",
+      "stainless cooling rack",
+      "glass sugar jar",
+      "handwritten recipe card",
+      "flour dusting",
+      "wooden rolling pin",
+      "tin measuring spoon",
+      "curling parchment paper",
+      "copper mixing bowls",
+      "metal whisks",
+      "tiled kitchen wall",
+      "sunlit garden windows",
+      "steel deck oven",
+      "rising cookie steam",
+      "morning natural daylight",
+      "warm oven amber",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "cozy baking classroom",
+      "natural wood grain",
+      "photo background"
     ],
     "negativeTokens": [
       "bakery cashier counter"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -60,6 +72,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "In a bright three-quarter medium shot in a morning baking class, she stands with hair tied back lowering a fresh cookie tray in thick oven mitts onto the wooden table with a radiant proud smile."
+    "animaCaption": "She sits on a wooden stool at a bright baking counter, setting down a tray of golden cookies on folded linen pads while looking down happily. A cooling rack, a sugar jar, and a flour-dusted recipe card rest nearby. Light flour dusting, a wooden rolling pin, and curling parchment paper clutter the wood. Copper bowls hang on the tiled wall left, sunny windows frame greenery right, and a glowing steel oven sits behind. Morning daylight meets warm steam in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "steel tray of golden cookies",
+        "bbox": [
+          0.56,
+          0.36,
+          0.78,
+          0.68
+        ]
+      },
+      {
+        "caption": "glass jar of coarse sugar",
+        "bbox": [
+          0.46,
+          0.7,
+          0.68,
+          0.82
+        ]
+      },
+      {
+        "caption": "copper mixing bowls on wall rack",
+        "bbox": [
+          0.16,
+          0.1,
+          0.48,
+          0.28
+        ]
+      }
+    ]
   }
 }

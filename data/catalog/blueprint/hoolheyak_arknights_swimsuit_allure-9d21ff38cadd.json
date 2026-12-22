@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "hoolheyak_arknights_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3126,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:29:48.202513500+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "hoolheyak_arknights_swimsuit_allure",
     "characterId": "hoolheyak_arknights",
-    "title": "霍尔海雅 · 潮汐神殿石阶上的羽蛇私语",
+    "title": "霍尔海雅 · 潮汐神殿石阶的午后私语",
     "category": "夏日海滩",
-    "action": "单手支着下巴侧卧在没入水中的古老遗迹石阶上，长长的蛇尾在清澈水底轻轻摆动激起微漪，金色眼眸戏谑含笑",
-    "location": "临海半淹没的史前神庙白石祭坛与清澈海潮交汇处",
+    "action": "单手支着下巴侧卧在没入浅水的古老白石阶梯上，另一手轻触清澈水面，侧眸望向远方海潮",
+    "location": "临海半淹没的史前神庙白石祭坛与浅水交汇处",
     "timeOfDay": "午后",
-    "lighting": "热带炽阳斜穿古老神庙残缺的石拱，在翡翠般透亮的海水底投射出蛇鳞般的跃动波光",
-    "camera": "high angle, medium shot",
-    "mood": "神秘莫测、玩味戏弄与充满致命诱惑的知性掌控欲",
+    "lighting": "明澈午后日光穿透清浅海水投下闪烁焦散光斑，古石柱影与蔚蓝海面层次分明",
+    "camera": "略高斜侧宽景抓拍，将水面焦散波纹、遗迹石柱与海平线尽收眼底",
+    "mood": "神秘、慵懒、古韵清朗",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "半沉入海水的神殿残柱在碧波中若隐若现。霍尔海雅优雅地侧卧在潮水浸润的石阶上，孔雀蓝的金属光泽泳装如第二层皮肤般贴合，青绿色的羽翼收拢在身后，修长有力的蛇尾在水底荡漾起一圈圈金色的涟漪。她微微抬眸，指尖拂过唇瓣，声音轻缓如羽毛滑过心尖——「看啊，连数千年前的文明，最终也会顺从地沉眠在海浪之下。那么你呢，年轻的学者？站在这么高的台阶上，不准备下来……听我为你解读这片水域沉睡的真正秘密吗？」",
+    "description": "临海半淹没的古老白石祭坛沐浴着午后阳光，她单手支颐侧卧于浅水石阶，悠然望向荡漾海波。",
     "outfitId": "kukulkan_plume_monokini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,27 +37,40 @@
       "playful_smirk"
     ],
     "promptTokens": [
-      "lying",
-      "on side",
-      "finger to mouth",
-      "smirk",
-      "looking at viewer",
-      "marble",
-      "stairs",
-      "ruins",
-      "shallow water",
-      "ripples",
-      "water reflections",
-      "sunlight",
-      "high angle",
-      "medium shot"
+      "reclining on stone step",
+      "propping chin",
+      "looking away",
+      "looking at ocean",
+      "ancient white stone",
+      "half-submerged temple",
+      "marble ruin columns",
+      "shallow turquoise water",
+      "water caustics",
+      "drifting ripples",
+      "wet seashells",
+      "sea glass",
+      "moss patches",
+      "eroded crevices",
+      "broken colonnade",
+      "fallen stone blocks",
+      "summer ocean horizon",
+      "pale clouds",
+      "bright afternoon sunlight",
+      "cool stone shadows",
+      "lapping waves",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "mythic serene mood",
+      "ancient ruins"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Ho'olheyak reclines sideways on partially submerged white marble steps of an ancient coastal temple, resting one elbow on the damp stone while brushing a fingertip lightly against her lips. Her fitted peacock-blue and gold cutout monokini gleams in the afternoon sun as her long snake tail trails beneath the clear turquoise shallows, sending ripples across the stone. Bright sunlight slants through broken temple arches overhead, casting shimmering caustic patterns across the water and her grey hair.",
-    "animaCaption": "Reclining sideways on the half-submerged white marble temple steps in her peacock-blue cutout monokini and sheer turquoise shawl, Ho'olheyak touches a fingertip to her lips with a teasing smirk. Her snake tail trails beneath the clear shallow tide as afternoon sunlight casts shimmering ripples across the ancient stone.",
+    "promptProse": "She reclines gracefully on her side across a sun-warmed white stone step half-submerged in clear shallow surf, propping her chin on one palm while looking away across the sparkling horizon. Weathered marble ruin columns, gently lapping turquoise water, and delicate feather accents drifting on the tide frame the ancient altar. A few wet sea shells, a smooth piece of sea glass, and small moss patches cling to the eroded stone crevices beside her. Broken colonnade pillars rise along the left in golden sunlight, carved fallen stone blocks anchor the right edge, and vast shimmering ocean meets pale summer clouds in the background. Bright sunlight dances across rippling water caustics in contrast to cool stone column shadows as gentle waves lap the steps, framed in a slightly elevated three-quarter candid wide shot with crisp depth of field.",
+    "animaCaption": "She reclines on a half-submerged white stone step, propping her chin lightly while gazing sideways toward the bright ocean horizon. Weathered ruin columns, shallow turquoise water, and drifting ripples surround the sunlit temple edge. Wet seashells, smooth sea glass, and tiny moss tufts rest inside carved stone crevices nearby. Tall broken pillars rise on the left, fallen masonry sits on the right, and calm sea stretches endlessly behind. Warm sunlight sparkles across moving caustics against cool pillar shadows, captured in a slightly elevated three-quarter candid wide shot.",
     "nsfwTokens": [
       "blue swimsuit",
       "one-piece swimsuit",
@@ -69,6 +82,41 @@
       "shawl"
     ],
     "nsfwProse": "She wears a fitted metallic peacock-blue cutout highleg monokini clasped with slender gold snake ornaments, draped with a translucent turquoise silk shawl across her bare arms.",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.85,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered marble ruin column rising beside sunlit surf",
+        "bbox": [
+          0.06,
+          0.04,
+          0.76,
+          0.26
+        ]
+      },
+      {
+        "caption": "carved fallen stone block with moss near water edge",
+        "bbox": [
+          0.46,
+          0.74,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "wet seashells and shimmering water caustics on step",
+        "bbox": [
+          0.72,
+          0.16,
+          0.95,
+          0.42
+        ]
+      }
+    ]
   }
 }

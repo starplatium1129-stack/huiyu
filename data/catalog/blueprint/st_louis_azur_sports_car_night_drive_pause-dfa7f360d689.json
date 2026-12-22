@@ -1,50 +1,98 @@
 {
   "kind": "blueprint",
   "id": "st_louis_azur_sports_car_night_drive_pause",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2719,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "st_louis_azur_sports_car_night_drive_pause",
     "characterId": "st_louis_azur",
     "outfitId": "luxurious_wheels_cocktail",
-    "title": "圣路易斯 · 豪华跑车驾驶座的午夜回眸",
+    "title": "圣路易斯 · 海岸观景台的跑车夜色",
     "category": "都市夜话",
-    "description": "都会沿海公路旁的观景休息区，敞篷跑车停在海崖边。圣路易斯身穿一袭紧身露肩深蓝礼服裙坐在驾驶席上，冰蓝色的长发在夜风中轻扬。她单手搭在真皮方向盘上，另一只手优雅地托着下巴，后方是如梦似幻的繁华夜城霓虹。紫色眸子深情凝视，向你展现出香车美人的极致都市魅力。",
-    "action": "坐在跑车驾驶席上，单手搭在真皮方向盘上，侧首递来迷人浅笑",
-    "recommendedSize": "832x1216",
+    "description": "夜色海风吹拂海岸观景台，她坐在敞篷跑车驾驶席上，单手轻搭真皮方向盘，侧首远眺山脚下璀璨绵延的夜海湾灯火。",
+    "action": "坐在敞篷跑车驾驶席上，单手搭在真皮方向盘上侧首远眺夜海湾灯火",
+    "recommendedSize": "1536x960",
     "location": "convertible sports car interior parked at scenic coastal night overlook",
     "timeOfDay": "night",
-    "lighting": "vibrant city neon and dashboard LED lights illuminating luxury car and dress",
-    "camera": "cowboy_shot",
-    "mood": "浪漫温存",
-    "promptProse": "Sitting in the driver seat of a sleek convertible overlooking a glowing nocturnal bay, St. Louis wears an off-shoulder navy cocktail dress. Her long blue hair flutters in the sea breeze as she looks back with a glamorous, captivating smile.",
+    "lighting": "仪表盘幽蓝微光与海岸观景台暖色街灯映亮真皮内饰，远方湾区灯火如星河闪烁",
+    "camera": "low-angle three-quarter wide shot across the car hood and coastal vista",
+    "mood": "从容、迷人、充满都市夜游气息",
+    "promptProse": "She sits comfortably in the leather bucket seat of a parked convertible sports car, gazing sideways over the shimmering bay lights while resting one hand lightly atop the stitched steering wheel. Glowing analog dials and a sleek matte dashboard occupy the immediate foreground beside an open center console tray holding a metal key fob. Subtle lived-in details include a takeaway espresso cup secured in the holder, faint coastal mist beading along the windshield corner, and a folded paper road map tucked in the side door pocket. The sweeping dark hood curve and low windshield pillar anchor the left foreground, while glowing harbor bridges and twinkling hillside city lights spread across the right background. Soft cyan dashboard glow contrasts vividly with warm amber overlook lamps as night breeze stirs across the open cabin, shot from a low-angle three-quarter wide angle.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "purple eyes",
-      "evening gown",
-      "cocktail dress",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "sports car",
-      "steering wheel",
-      "city lights",
-      "night",
-      "wind",
-      "seductive smile",
-      "looking at viewer",
-      "cowboy shot"
+      "sitting",
+      "convertible interior",
+      "looking sideways",
+      "hand on steering wheel",
+      "leather steering wheel",
+      "bucket seat",
+      "analog dials",
+      "sleek dashboard",
+      "center console",
+      "metal key fob",
+      "espresso cup",
+      "windshield mist",
+      "paper road map",
+      "door pocket",
+      "sweeping car hood",
+      "windshield pillar",
+      "coastal overlook",
+      "bay lights",
+      "harbor bridge",
+      "hillside city",
+      "night sky",
+      "cyan dashboard glow",
+      "amber streetlights",
+      "warm-cool contrast",
+      "night breeze",
+      "low-angle view",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "St. Louis sitting in a convertible sports car at night in an off-shoulder dress, smiling alluringly.",
+    "animaCaption": "She sits in the leather seat of a parked convertible sports car, looking sideways at bay lights with one hand on the steering wheel. Analog dials, a sleek dashboard, and a center tray with a metal key fob sit in front of her. A takeaway espresso cup, misty windshield corner, and tucked road map add realistic clutter. The dark car hood frames the left while glowing harbor lights stretch across the right bay. Cyan dashboard glow contrasts with amber lamps in a low-angle three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "a leather steering wheel and glowing cyan analog dashboard dials",
+        "bbox": [
+          0.46,
+          0.12,
+          0.88,
+          0.4
+        ]
+      },
+      {
+        "caption": "the sleek dark curved hood and low windshield pillar of a sports car",
+        "bbox": [
+          0.56,
+          0.02,
+          0.92,
+          0.24
+        ]
+      },
+      {
+        "caption": "shimmering harbor bridges and city lights across a dark night bay",
+        "bbox": [
+          0.16,
+          0.7,
+          0.58,
+          0.98
+        ]
+      }
+    ]
   }
 }

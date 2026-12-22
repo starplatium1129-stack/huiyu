@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_r18_cryo_fluid_translucent",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 771,
   "createdAt": null,
-  "updatedAt": "2026-11-29T12:55:45.529568200+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "administrator_arknights_r18_cryo_fluid_translucent",
     "characterId": "administrator_arknights",
-    "title": "管理员 · 净化凝胶透湿苏醒",
-    "description": "苏醒池温润凝胶将纯白薄袍彻底浸润透明，紧密包裹每一寸紧实起伏的女性曲线，挺立乳晕与私密轮廓纤毫毕现。",
+    "title": "管理员 · 清晨休眠池的苏醒",
+    "description": "清晨柔光洒入休眠修复舱，她半靠在浅水池温润的石质阶沿边，低头注视水面荡开的波纹。",
     "category": "成人",
-    "location": "休眠修复凝胶池",
-    "action": "苏醒池温润凝胶将纯白薄袍彻底浸润透明，紧密包裹每一寸紧实起伏的女性曲线",
-    "mood": "空灵诱惑",
-    "lighting": "池底透射的清澈蓝光与白色探灯",
+    "location": "晨光透入的圆形休眠修复浅水池",
+    "action": "半靠浅水池石沿，低头轻触微微泛光的温热池水",
+    "mood": "宁静、新生与科幻清冷感",
+    "lighting": "顶部天窗洒落的青白晨光与池底微弱蓝绿灯带交融，水汽折射柔光",
     "timeOfDay": "早晨",
-    "camera": "elevated high angle looking down into glowing recovery pool, looking up, full body",
+    "camera": "略高角度四分之三宽幅构图，柔和景深捕捉水雾",
     "outfitId": "cryo_recovery_garb",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "pool",
       "bio_fluid",
@@ -32,26 +32,36 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "pool",
-      "wet clothes",
-      "white tunic",
-      "sleeveless",
-      "black piping",
-      "yellow tab",
-      "see-through",
-      "wet hair",
-      "standing",
-      "full body",
-      "blue lighting",
-      "white lighting",
-      "water",
-      "wet",
-      "from above",
-      "high angle",
-      "looking up",
+      "reclining",
+      "looking down",
+      "off-camera gaze",
+      "recovery basin",
+      "warm water",
+      "concentric ripples",
+      "curved stone rim",
+      "brushed titanium rail",
+      "glass diagnostic console",
+      "telemetry display",
+      "condensation droplets",
+      "steel conduit",
+      "folded linen cloth",
+      "glass sample vials",
+      "steel tray",
+      "frosted wall panel",
+      "floor grate",
+      "rising vapor",
+      "sealed hatch",
+      "morning skylight",
+      "teal underwater glow",
+      "sci-fi laboratory",
+      "cool atmospheric light",
+      "steam drifting",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
       "depth of field"
     ],
-    "promptProse": "Viewed from an elevated high-angle perspective looking down across the recovery bath, she stands with bio-gel clinging translucently to her sleeveless white tunic as blue underlighting rises through the fluid and white examination light catches her wet hair.",
+    "promptProse": "She reclines against the curved smooth stone rim of a shallow circular recovery basin, looking down at faint concentric ripples radiating across the warm water around her fingertips. Brushed titanium railing arches along the wet step beside a recessed glass diagnostic console displaying muted telemetry curves. Condensation beads on steel conduit pipes, a folded linen cloth rests on a dry bench, and small glass sample vials sit neatly in a steel tray. On the left, frosted containment panels soften incoming dawn haze; on the right, circular floor grates and rising vapor lead toward the sealed laboratory hatch. Cool morning skylight mixes with soft teal underwater glow as mist drifts upward, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -61,6 +71,41 @@
     "adultArtistHint": "@rella",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Viewed from an elevated high-angle perspective looking down into the glowing recovery pool, blue light rises through the gel beneath her translucent wet tunic."
+    "animaCaption": "She reclines against the curved stone rim of a shallow recovery basin, looking down at gentle ripples spreading across the warm water. Brushed titanium rails line the wet step beside a recessed glass console showing faint telemetry lines. Condensation clings to conduit pipes, a folded linen cloth sits on a bench, and glass vials fill a tray. Frosted panels glow softly on the left, while floor grates and drifting vapor lead toward a sealed hatch on the right. Morning skylight meets teal underwater glow as steam curls upward, framed in an elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "shallow circular water basin with teal underwater glow",
+        "bbox": [
+          0.56,
+          0.14,
+          0.92,
+          0.86
+        ]
+      },
+      {
+        "caption": "recessed glass diagnostic console with muted telemetry",
+        "bbox": [
+          0.22,
+          0.7,
+          0.56,
+          0.94
+        ]
+      },
+      {
+        "caption": "folded linen cloth resting on dry metallic bench",
+        "bbox": [
+          0.46,
+          0.06,
+          0.66,
+          0.24
+        ]
+      }
+    ]
   }
 }

@@ -1,47 +1,95 @@
 {
   "kind": "blueprint",
   "id": "alpha_combat_stance_slime_blade",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2469,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "alpha_combat_stance_slime_blade",
     "characterId": "alpha_shadow",
     "outfitId": "business_suit",
-    "title": "阿尔法 · 晨光窗台的领带系理",
+    "title": "阿尔法 · 晨光窗台的静谧时刻",
     "category": "日常温情",
-    "description": "晨光熹微的华贵公寓卧室内，阿尔法踩着柔软地毯微踮脚尖，白皙指尖轻柔地为眼前的少年整理领带与衣领，唇角含着沉静而全心托付的温柔浅笑。",
-    "recommendedSize": "832x1216",
-    "location": "luxurious sun-drenched private suite bedroom beside tall sheer-curtained windows",
-    "action": "踩着柔软地毯微踮脚尖，白皙指尖轻柔地为眼前的少年整理领带与衣领",
+    "description": "阳光洒满的高层套房窗边，她坐在铺着浅色靠垫的宽大飘窗上，侧头望向薄纱窗帘外微亮的城市天际线。",
+    "recommendedSize": "1536x960",
+    "location": "晨光通透的落地窗与白纱窗帘套房",
+    "action": "坐在飘窗软垫上，侧头静望窗外晨光与城市天际",
     "timeOfDay": "morning",
-    "lighting": "warm diffused morning sunbeams glowing through white sheer curtains",
-    "camera": "medium close-up",
-    "mood": "温存与宁静",
-    "promptProse": "In a sunlit private bedroom, elegant blonde elf Alpha gently straightens the partner's necktie with slender fingers, gazing up with deep serene devotion as morning light warms the room.",
+    "lighting": "明亮清透的清晨阳光透过薄纱帘，在地毯与木地板上留下柔和光影",
+    "camera": "略高角度四分之三宽幅取景，薄纱微风轻拂形成自然前景",
+    "mood": "柔和、清澈而宁静",
+    "promptProse": "She perches quietly on the wide upholstered window seat beside tall floor-to-ceiling panes, looking out through billowing sheer white curtains toward the morning sky. A small white porcelain teacup rests on a round oak side table beside an open hardcover book and a slender glass vase holding two eucalyptus stems. Subtle lived-in details include a folded soft blanket across the cushion corner, a brass reading lamp, and a sleek wooden bookmark. To the left, soft cream drapery catches warm backlight; to the right, plush neutral carpet leads past a carved armchair into a bright sunlit suite interior. Diffused golden daylight contrasts gently with cool window glass reflections as breeze stirs the sheer fabric, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "standing",
-      "standing close",
-      "adjusting necktie",
-      "hands raised",
-      "looking up",
-      "gentle smile",
-      "light blush",
-      "bedroom",
-      "tall window",
-      "sheer curtains",
-      "morning light",
-      "window light",
-      "sunbeam",
-      "medium close-up",
-      "pov"
+      "perching on window seat",
+      "looking out window",
+      "off-camera gaze",
+      "tall glass window",
+      "sheer white curtains",
+      "porcelain teacup",
+      "round oak table",
+      "open hardcover book",
+      "glass vase",
+      "eucalyptus stems",
+      "soft blanket",
+      "brass reading lamp",
+      "wooden bookmark",
+      "plush carpet",
+      "carved armchair",
+      "sunlit suite",
+      "morning sky",
+      "warm backlight",
+      "cool glass reflection",
+      "diffused daylight",
+      "billowing fabric",
+      "soft shadow",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "serene interior"
     ],
     "negativeTokens": [],
-    "animaCaption": "Standing close beside the sheer-curtained bedroom window, she lifts slender fingers to straighten the viewer's necktie with a quiet, devoted smile. Warm morning sunlight streams through the white fabric onto her face.",
+    "animaCaption": "She perches on a wide upholstered window seat beside tall panes, looking out through sheer white curtains toward morning light. A porcelain teacup sits on a round oak table beside an open book and a vase with eucalyptus stems. A folded soft blanket, brass lamp, and wooden bookmark add quiet everyday texture. Cream drapery glows on the left, while neutral carpet leads toward an armchair inside on the right. Warm backlight contrasts with cool glass reflections as breeze ripples the curtains, captured in an elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.84,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "round oak side table with teacup and open book",
+        "bbox": [
+          0.54,
+          0.58,
+          0.86,
+          0.82
+        ]
+      },
+      {
+        "caption": "billowing sheer white curtains glowing in morning light",
+        "bbox": [
+          0.09,
+          0.04,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "glass vase with fresh eucalyptus stems",
+        "bbox": [
+          0.36,
+          0.64,
+          0.58,
+          0.76
+        ]
+      }
+    ]
   }
 }

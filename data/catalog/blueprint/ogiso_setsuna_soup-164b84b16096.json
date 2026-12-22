@@ -1,42 +1,95 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_soup",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2376,
   "createdAt": "2026-10-28T02:51:28.359224600+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ogiso_setsuna_soup",
     "characterId": "ogiso_setsuna",
     "outfitId": "rehearsal_knit",
     "title": "小木曾雪菜 · 厨房里的试味",
     "category": "居家日常",
-    "description": "锅里的汤刚煮好，雪菜舀起一小勺尝了尝，看看味道是否合适。",
-    "location": "home kitchen",
-    "action": "锅里的汤刚煮好，雪菜舀起一小勺尝了尝，看看味道是否合适",
+    "description": "清晨阳光照亮干净柔和的居家厨房，她坐在吧台高凳上倾身握着木勺，轻吹热气低头品尝刚煮好的清汤。",
+    "location": "清晨阳光柔和的居家厨房",
+    "action": "坐在厨房高凳上微微前倾，木勺轻舀热汤吹散热气，低头细品滋味",
     "timeOfDay": "morning",
-    "lighting": "morning window light",
-    "camera": "medium shot",
-    "mood": "自在",
-    "promptProse": "In a brightly lit, cozy home kitchen, Setsuna holds a small porcelain spoon near her lips, gently blowing on steaming vegetable soup with a proud smile. Stainless steel saucepans simmer on the stove, with freshly chopped carrots on the cutting board and soft morning sunlight filling the room.",
+    "lighting": "柔和晨光透过窗帘洒满米白瓷砖与白蒸汽，画面清澈温暖",
+    "camera": "斜侧微高广角拍摄，捕捉锅具蒸汽与窗边光斑",
+    "mood": "安宁温馨、居家温柔、暖意融融",
+    "promptProse": "She perches gently on a pale wooden counter stool beside the morning range, gazing downward away from the viewer while lifting a small wooden ladle of steaming broth to blow away the heat. An enameled cream pot, a small ceramic saucer, and a glass spice shaker sit neatly across the sunlit tiled counter. A damp folded linen cloth, tiny parsley flakes, and a stray wooden chopstick rest beside the chopping board edge. Bright sheer curtains soften daylight pouring from the left window, clean matte cabinets line the right wall, and potted kitchen herbs blur warmly along the background sill. Crisp morning sun backlights curling pale steam against soft neutral room shadows, framed in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "standing",
-      "cozy home kitchen",
-      "holding spoon",
-      "spoon to mouth",
-      "steaming food",
-      "saucepan",
-      "cutting board",
+      "sitting on stool",
+      "leaning forward",
+      "looking down",
+      "wooden ladle",
+      "steaming soup",
+      "home kitchen",
+      "cream enamel pot",
+      "ceramic saucer",
+      "glass spice shaker",
+      "folded linen cloth",
+      "chopping board",
+      "parsley flecks",
+      "wooden chopsticks",
+      "sheer curtains",
+      "tiled countertop",
+      "matte cabinets",
+      "potted herbs",
       "morning sunlight",
-      "gentle smile",
-      "medium shot"
+      "backlit steam",
+      "soft neutral shadows",
+      "peaceful morning",
+      "warm home",
+      "elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "cozy daylight",
+      "clean interior"
     ],
-    "animaCaption": "Beside the simmering stove in a tidy home kitchen, she lifts a porcelain spoon of steaming soup toward her lips and blows gently with a proud smile. Soft morning sunlight brightens the cutting board and steam rising from the pot.",
+    "animaCaption": "She sits leaning forward on a light wooden stool by a home stove, looking down while lifting a wooden ladle of steaming soup to cool. A cream enamel pot, a small saucer, and a glass shaker rest neatly on the tiled countertop. A folded linen cloth, faint herb flecks, and spare chopsticks sit beside the wooden board. Sheer sunlit curtains diffuse light on the left, clean cabinets anchor the right, and potted herbs sit softly behind. Soft dawn sun illuminates drifting white steam over calm morning shadows, captured in an elevated three-quarter wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "cream enamel soup pot steaming on the stove",
+        "bbox": [
+          0.54,
+          0.14,
+          0.78,
+          0.36
+        ]
+      },
+      {
+        "caption": "folded linen cloth and wooden cutting board",
+        "bbox": [
+          0.66,
+          0.62,
+          0.86,
+          0.86
+        ]
+      },
+      {
+        "caption": "small potted herbs along the sunlit window sill",
+        "bbox": [
+          0.22,
+          0.06,
+          0.44,
+          0.22
+        ]
+      }
+    ]
   }
 }

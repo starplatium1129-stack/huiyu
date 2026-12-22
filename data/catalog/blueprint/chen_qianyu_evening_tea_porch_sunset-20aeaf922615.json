@@ -1,52 +1,96 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_evening_tea_porch_sunset",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2629,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "chen_qianyu_evening_tea_porch_sunset",
     "characterId": "chen_qianyu",
     "outfitId": "tea_linen",
     "title": "陈千语 · 檐廊夕阳下的茶香独酌",
     "category": "私享时刻",
-    "description": "终末地基地后方幽静的木质檐廊，暮色金辉浸染着远方起伏的山脉。陈千语身着透气柔软的深青色亚麻茶服，领口微松展现出精致优美的锁骨与雪颈。她单手托腮跪坐在席垫上，细品着杯中泛起微光的清茶，微风拂动乌黑的高马尾，冷峻的神色在黄昏中渐渐融化为脉脉温情。",
-    "recommendedSize": "832x1216",
+    "description": "夕阳染红的传统木质檐廊上，她跪坐在柔软席垫上单手托腮，轻捧温热粗陶茶杯，静静望向微风吹拂的庭院。",
+    "recommendedSize": "1536x960",
     "location": "traditional wooden porch overlooking garden at sunset",
-    "action": "身着青色亚麻茶服，单手托腮跪坐在席垫上，在夕阳下静静品茗",
+    "action": "单手托腮跪坐在木廊席垫上，轻捧茶杯望向夕阳庭院",
     "timeOfDay": "sunset",
-    "lighting": "dazzling orange and gold sunset lighting casting warm highlights on linen and skin",
-    "camera": "cowboy_shot",
-    "mood": "温存与宁静",
-    "promptProse": "Sitting gracefully on a wooden porch as the sun sets over distant mountains, Chen Qianyu wears a relaxed linen robe. A cool breeze flutters her black ponytail as she cradles a teacup with calm, tender eyes.",
+    "lighting": "warm crimson-gold sunset rays across polished cedar boards, deep tranquil interior eaves shadows",
+    "camera": "low slightly elevated three-quarter view along engawa, candid wide shot, depth of field",
+    "mood": "tranquil, reflective, nostalgic golden hour",
+    "promptProse": "She kneels softly on a woven straw cushion along the sunlit wooden engawa porch, resting one cheek on her palm while cradling a warm stoneware teacup and gazing sideways out into the sunset garden. Polished cedar floorboards stretch cleanly beneath a low carved balustrade overlooking mossy stepping stones and a tranquil stone basin. Quiet evening clutter adds a squat cast-iron teapot on a wooden trivet, a small dish of roasted rice crackers, and two fallen maple leaves settled near the porch edge. A sliding shoji screen opens from the dim left interior while warm bamboo groves and amber sunset skies glow beyond the right courtyard wall. Rich golden rays slice deeply into cool interior shadows as rising tea steam catches firelight, captured from a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "ponytail",
-      "black eyes",
-      "robe",
-      "linen clothes",
-      "open collar",
-      "bare shoulders",
-      "collarbone",
-      "sitting",
-      "porch",
-      "teacup",
-      "sunset",
-      "golden hour",
-      "mountains",
-      "wind",
-      "gentle smile",
-      "looking at viewer",
-      "cowboy shot"
+      "photo background",
+      "traditional wooden porch",
+      "golden hour sunset",
+      "kneeling on cushion",
+      "cheek on palm",
+      "holding stoneware teacup",
+      "looking at garden",
+      "woven straw cushion",
+      "polished cedar engawa",
+      "cast-iron teapot",
+      "wooden trivet",
+      "rice crackers plate",
+      "fallen maple leaves",
+      "mossy stepping stones",
+      "stone water basin",
+      "shoji sliding screen",
+      "bamboo grove",
+      "amber sunset sky",
+      "courtyard wall",
+      "rising tea steam",
+      "crimson-gold rays",
+      "deep eaves shadows",
+      "warm wood sheen",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "reflective tranquil mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Chen Qianyu drinking tea on a wooden porch against a brilliant mountain sunset.",
+    "animaCaption": "She kneels on a woven cushion along a traditional wooden porch, resting her cheek against one palm while holding a stoneware cup and looking out at the garden. Warm cedar boards border mossy stepping stones, clipped shrubs, and a quiet carved stone basin. A squat iron teapot on a wooden trivet, roasted rice crackers, and two dry leaves sit nearby. Open shoji screens anchor the dim left side while glowing bamboo stalks and amber clouds fill the right distance. Deep sunset gold clashes with cool indoor eaves shadows as steam curls upward, framed in a slightly elevated three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "open shoji sliding screen framing dim interior wall",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "cast-iron teapot and rice crackers resting on wooden trivet",
+        "bbox": [
+          0.64,
+          0.68,
+          0.92,
+          0.94
+        ]
+      },
+      {
+        "caption": "stone water basin nestled among glowing sunset bamboo",
+        "bbox": [
+          0.22,
+          0.72,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

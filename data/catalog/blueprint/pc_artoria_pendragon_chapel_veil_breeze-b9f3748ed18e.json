@@ -1,40 +1,55 @@
 {
   "kind": "blueprint",
   "id": "pc_artoria_pendragon_chapel_veil_breeze",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3914,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-29T13:46:43.975206700+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "pc_artoria_pendragon_chapel_veil_breeze",
     "characterId": "artoria_pendragon",
     "outfitId": "bridal_dress",
-    "title": "阿尔托莉雅 · 礼拜堂门边的白纱",
+    "title": "阿尔托莉雅 · 礼拜堂门边的晨风",
     "category": "圣洁花嫁",
-    "description": "礼拜堂的厚门只开了一扇，晨风把长头纱向门外带。阿尔托莉雅停在门槛上，一手扶着石门，一手拢住纱边。象牙色缎面从心形领口垂到石阶，带着穿过门缝的窄窄亮边。",
-    "location": "石砌礼拜堂门槛",
-    "action": "一手托起被风吹起的长头纱，另一手扶住古老石门。",
+    "description": "清晨纯净的曙光穿过石砌礼拜堂拱门，她斜倚在古老石门框旁一手轻按门扉，偏头望向被晨风吹动的院中白花与光尘。",
+    "location": "清晨阳光柔和的石砌礼拜堂门槛",
+    "action": "斜倚在古老石砌拱门边缘，一手轻扶厚重橡木门扇，侧头望向门外阳光洒满的石庭院",
     "timeOfDay": "清晨",
-    "lighting": "morning backlighting",
-    "camera": "solemn low-angle three-quarter full-body chapel doorway shot backlit by radiant morning sun as long bridal veil streams past stone arch",
-    "mood": "庄重",
+    "lighting": "圣洁晨光从门外大面积倾泻而入，在石板与飘动光尘上绘出清透轮廓光",
+    "camera": "自堂内向外略低机位斜拍，利用石拱门框塑造庄严景深",
+    "mood": "圣洁宁静、晨风轻拂、温柔端庄",
     "promptTokens": [
-      "church",
-      "doorway",
-      "holding",
-      "veil",
-      "full body",
-      "standing",
-      "backlighting",
-      "morning",
-      "wind",
-      "from below",
-      "low angle",
+      "leaning against archway",
+      "looking to the side",
+      "looking away",
+      "stone chapel doorway",
+      "weathered oak door",
+      "white lilies",
+      "ceramic vase",
+      "wrought-iron lantern",
+      "woven runner",
+      "carved limestone",
+      "drifting petals",
+      "dust motes",
+      "fluted stone pillars",
+      "stained glass window",
+      "morning garden",
+      "worn doorstep",
+      "backlit dawn",
+      "golden sunrise",
+      "cool slate shadows",
+      "dramatic rim light",
+      "gentle breeze",
+      "serene majesty",
+      "low-angle wide shot",
       "three-quarter view",
-      "depth of field"
+      "depth of field",
+      "sacred architecture",
+      "ethereal morning",
+      "peaceful calm"
     ],
-    "promptProse": "Captured from a solemn low-angle three-quarter full-body perspective at the stone chapel threshold, radiant morning backlight streams through the open doorway as Artoria braces the stone frame and catches her billowing long bridal veil.",
-    "animaCaption": "Captured from a solemn low-angle three-quarter full-body view inside the sunlit stone chapel doorway, morning backlight halos her bridal gown as she catches the windblown edge of her long white veil.",
+    "promptProse": "She leans gently against the carved limestone archway of the old chapel entrance, turning her gaze sideways away from the viewer toward sunlit courtyard blossoms while resting one hand against the weathered oak door. A tall wrought-iron lantern post, a ceramic vase of white lilies, and a narrow woven runner carpet sit quietly along the stone threshold. Drifting white petals, fine mortar dust, and shallow worn grooves scatter across the sunlit doorstep near her feet. Massive fluted stone pillars frame the left interior shadow, arched stained-glass panels glint softly along the right wall, and bright morning gardens stretch across the open background. Radiant golden sunrise backlights swirling dust motes against cool slate chapel shadows as gentle breeze stirs the lilies, shot in a low-angle three-quarter wide view with shallow depth of field.",
+    "animaCaption": "She leans calmly against a carved stone chapel doorway, looking sideways toward sunlit blossoms while resting one hand on the oak door. An iron lantern post, white lilies in a ceramic vase, and a pale woven runner line the threshold. Stray white petals, tiny dust motes, and worn stone grooves collect near the sunlit doorstep. Tall fluted stone pillars shadow the left, stained glass gleams quietly right, and bright garden greenery glows beyond the arch. Backlit golden dawn pierces cool chapel shadows as soft breeze moves the blooms, framed in a low-angle wide shot.",
     "sceneTags": [
       "church",
       "doorway",
@@ -57,6 +72,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic vase filled with fresh white lilies",
+        "bbox": [
+          0.52,
+          0.64,
+          0.8,
+          0.82
+        ]
+      },
+      {
+        "caption": "tall wrought-iron lantern post near the stone arch",
+        "bbox": [
+          0.22,
+          0.1,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "weathered oak chapel door framed by carved stone",
+        "bbox": [
+          0.1,
+          0.76,
+          0.88,
+          0.96
+        ]
+      }
+    ]
   }
 }

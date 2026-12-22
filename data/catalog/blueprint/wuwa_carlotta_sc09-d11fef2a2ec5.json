@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_carlotta_sc09",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3209,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
-    "action": "跪坐扶手椅双臂轻掩却难遮春光，白丝手套轻抚胸口",
+    "action": "斜坐在深红天鹅绒扶手椅上，手肘轻靠扶手并轻托下颌，目光转向矮桌上的水晶香槟杯与演出节目单",
     "adult": true,
-    "animaCaption": "Kneeling nude on a plush velvet armchair wearing only white satin opera gloves and white garter thigh-highs, she presses one gloved hand near her bare chest while biting her lip with a deep blush.",
-    "camera": "中景，平视偏低视角",
+    "animaCaption": "She sits back in a tufted burgundy velvet armchair, resting her chin on her hand while looking down at an open opera program on the table. A mahogany side table holds a crystal champagne flute, a folding paper fan, and brass opera glasses. A stray ticket stub, faint glass condensation rings, and a small matchbook clutter the tabletop. Heavy gold-tasseled curtains frame the left beside dim theater tiers, a gilt mirror hangs on the right, and paneled walls fill the background. Warm amber sconce light cuts through deep velvet shadows as bubbles rise inside the flute in an elevated wide shot.",
+    "camera": "微俯拍斜侧面广角构图，利用门廊与帷幕营造私密纵深",
     "category": "深层欢愉",
     "characterId": "carlotta_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "深夜私密贵宾室内，厚重礼裙已滑落脚边，珂莱塔仅保留齐肘白丝缎面长手套与吊袜白丝，双颊绯红跪坐在丝绒扶手椅上轻咬下唇。",
+    "description": "歌剧落幕后的私密贵宾室安静了下来，重重叠叠的帷幕隔绝了大厅喧嚣，桌面留着半杯起泡酒、金边节目单与折扇。",
     "id": "wuwa_carlotta_sc09",
-    "lighting": "水晶壁灯暖金光晕与丝绒阴影",
+    "lighting": "壁灯的暖琥珀光线在天鹅绒与水晶杯上折射出细腻光泽",
     "location": "歌剧院私密丝绒贵宾室",
     "mature": true,
-    "mood": "羞耻动情",
+    "mood": "复古、典雅、带着落幕后的松弛与微醺",
     "negativeTokens": [
       "censored",
       "mosaic"
@@ -34,29 +34,36 @@
       "spread legs"
     ],
     "outfitId": "unfastened_opera_gloves_r18",
-    "promptProse": "Having shed her ball gown in the privacy of a velvet-draped opera box, Carlotta kneels nude on an armchair wearing only white opera gloves and garter stockings, blushing furiously as she bites her lower lip.",
+    "promptProse": "She settles back into a tufted burgundy velvet armchair, resting one elbow on the rolled arm and cupping her chin while looking down toward an open gilded opera program on the nearby table. On the polished mahogany side table stand a half-filled crystal champagne flute, a folded lace-edged paper fan, and an ornate brass opera glass resting on its dark velvet pouch. A discarded ticket stub, faint rings of condensation under the glass, and a small porcelain ashtray beside a matchbook add authentic post-performance clutter. Gold-tasseled curtains hang left beside balcony tiers, a gilt mirror reflects light right, and paneled walls recede behind. Soft amber sconce light contrasts with deep burgundy darkness as faint champagne bubbles rise inside the flute, framed from a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "long hair",
-      "earrings",
-      "nude",
-      "opera gloves",
-      "white gloves",
-      "garter belt",
-      "white thighhighs",
-      "bare breasts",
-      "nipples",
-      "kneeling",
-      "velvet armchair",
-      "hand on chest",
-      "heavy blush",
-      "biting lip",
-      "looking at viewer",
-      "private opera box",
-      "velvet curtains",
-      "warm chandelier light",
-      "medium shot"
+      "sitting in armchair",
+      "resting chin on hand",
+      "looking down",
+      "off-camera gaze",
+      "burgundy velvet armchair",
+      "mahogany side table",
+      "crystal champagne flute",
+      "opera program",
+      "folding paper fan",
+      "brass opera glasses",
+      "ticket stub",
+      "matchbook",
+      "gold-tasseled curtains",
+      "theater balcony",
+      "gilt mirror",
+      "wall sconce",
+      "wood paneling",
+      "rising bubbles",
+      "warm amber lighting",
+      "deep velvet shadows",
+      "reflected light",
+      "vintage opera house",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cinematic mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -74,6 +81,41 @@
       "medium shot"
     ],
     "timeOfDay": "深夜",
-    "title": "珂莱塔 · 舞会后贵宾室褪去礼裙仅留白丝长手套"
+    "title": "珂莱塔 · 歌剧院贵宾室的散场余音",
+    "mossCharacterBox": [
+      0.14,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "mahogany table with champagne flute and opera glasses",
+        "bbox": [
+          0.5,
+          0.67,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "gilt-framed wall mirror and glowing sconce",
+        "bbox": [
+          0.14,
+          0.72,
+          0.48,
+          0.94
+        ]
+      },
+      {
+        "caption": "heavy gold-tasseled burgundy curtains",
+        "bbox": [
+          0.02,
+          0.02,
+          0.86,
+          0.22
+        ]
+      }
+    ]
   }
 }

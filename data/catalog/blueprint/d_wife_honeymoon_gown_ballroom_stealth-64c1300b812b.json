@@ -1,53 +1,98 @@
 {
   "kind": "blueprint",
   "id": "d_wife_honeymoon_gown_ballroom_stealth",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2729,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
     "id": "d_wife_honeymoon_gown_ballroom_stealth",
     "characterId": "d_killer_wife",
     "outfitId": "covert_honeymoon_gown",
-    "title": "D · 蜜月晚宴的深红露背礼服",
+    "title": "D · 金廊夜宴暗影警觉",
     "category": "礼服名流",
-    "description": "执行伪装侦察任务的奢华游轮宴会厅回廊，烛光在水晶壁灯间跳跃。D身穿一袭惊艳的深红丝缎深V露背长礼服，裙裾拖地。精致大腿袜带上隐藏着微型飞刀，白皙如玉的背部线条优雅修长。她挽着手包侧身回眸，红眸中带着特工的敏锐机警，与对心上人毫不保留的信赖依恋。",
-    "action": "她挽着手包侧身回眸，红眸中带着特工的敏锐机警，与对心上人毫不保留的信赖依恋",
-    "recommendedSize": "832x1216",
-    "location": "gilded ornate ballroom corridor lined with marble columns and crystal chandeliers",
+    "description": "水晶吊灯辉映的镀金宴会走廊内，D侧倚大理石巨柱，指尖轻按怀中金属手包搭扣，冷峻侧眸扫视廊道尽头映出的微光人影。",
+    "action": "侧倚镀金大厅大理石柱，指尖轻扣金属晚宴手包，侧眸警惕扫视廊道尽头",
+    "recommendedSize": "1536x960",
+    "location": "水晶吊灯通明的镀金大理石晚宴走廊",
     "timeOfDay": "night",
-    "lighting": "dazzling golden chandelier luminescence reflecting off crimson satin",
-    "camera": "full_body",
-    "mood": "浪漫温存",
-    "promptProse": "Standing in an ornate gilded corridor in a dramatic backless crimson gown, D turns with poised grace. Crystal chandeliers illuminate her bare back and flowing brown hair as her crimson eyes hold a steady, alluring gaze.",
+    "lighting": "华丽暖金吊灯辉光与柱后深邃冷暗阴影形成戏剧性明暗分割",
+    "camera": "略高三四分广角偷拍视角，借柱廊透视强化潜行张力",
+    "mood": "华丽、机警、暗藏锋芒",
+    "promptProse": "D leans back subtly behind a massive fluted marble column inside the gilded ballroom corridor, gripping the brass clasp of a sleek dark clutch while looking sideways sharply down the empty hall. A silver champagne flute left halfway full, a folded gilded invitation card, and polished crimson carpet runner edges rest on a side console table near her feet. Tiny wax drippings spot the dark mahogany pedestal, faint surface scuffs dull the mirrored brass floor strip, and a slightly askew velvet stanchion cord dangles beside the far doorway. Tall gilded mirrors and shimmering crystal chandeliers flood the grand gallery to the left, while shadowy arched alcove doors recede into cool blue darkness on the right. Opulent amber chandelier glow cuts sharply against deep slate pillar shadows as faint light flickers across a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
       "1girl",
       "solo",
-      "brown hair",
-      "long hair",
-      "red eyes",
-      "evening gown",
-      "red dress",
-      "backless dress",
-      "bare back",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "standing",
-      "chandelier",
-      "palace",
-      "corridor",
-      "night",
-      "alluring",
-      "looking at viewer",
-      "full body"
+      "leaning against pillar",
+      "looking to the side",
+      "holding clutch",
+      "brass clasp",
+      "marble column",
+      "gilded corridor",
+      "ballroom hallway",
+      "crystal chandelier",
+      "champagne flute",
+      "console table",
+      "invitation card",
+      "crimson carpet",
+      "wax drippings",
+      "gilded mirror",
+      "velvet cord",
+      "alcove doors",
+      "ornate molding",
+      "warm amber light",
+      "cool dark shadows",
+      "sharp contrast",
+      "high tension",
+      "elegant stealth",
+      "reflective floor",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "cinematic light"
     ],
     "negativeTokens": [],
-    "animaCaption": "D standing in an ornate gilded corridor in a backless red evening gown, looking back.",
+    "animaCaption": "D leans subtly behind a fluted marble column in the gilded corridor, gripping a dark clutch clasp while looking sideways down the hall. A half-full champagne flute and folded invitation sit on a console table near her feet. Wax drippings spot the pedestal beside scuffed brass floor trim and a loose velvet cord. Mirrors and crystal chandeliers glow brightly to the left, while shadowed alcove doors fade into blue darkness on the right. Warm chandelier light splits sharp pillar shadows in a slightly elevated three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.89,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "console table holding champagne flute and gilded invitation",
+        "bbox": [
+          0.6,
+          0.66,
+          0.9,
+          0.92
+        ]
+      },
+      {
+        "caption": "shimmering crystal chandelier illuminating gilded corridor ceiling",
+        "bbox": [
+          0.04,
+          0.1,
+          0.28,
+          0.44
+        ]
+      },
+      {
+        "caption": "fluted marble column casting deep shadow across carpet",
+        "bbox": [
+          0.08,
+          0.04,
+          0.92,
+          0.26
+        ]
+      }
+    ]
   }
 }

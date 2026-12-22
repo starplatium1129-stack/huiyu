@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_spring_cafe_date",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19122,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-08T12:55:00.000Z",
+  "updatedAt": "2026-12-22T18:12:05.837039900+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_spring_cafe_date",
     "characterId": "tamamo_no_mae_fate",
-    "title": "玉藻前 · 樱花季河畔咖啡馆的春日约会",
+    "title": "玉藻前 · 樱花季河畔咖啡馆的春日午后",
     "category": "现代日常",
-    "action": "坐在盛樱河岸的复古咖啡馆窗边，双手捧起樱花抹茶拿铁略微前倾含笑凝望你",
-    "location": "窗外樱花拂水、温暖惬意的河畔露天咖啡馆",
+    "action": "坐在盛樱河岸咖啡馆窗边，双手捧着樱花抹茶拿铁望向飘樱水面",
+    "location": "cozy riverside cafe overlooking blooming cherry trees and canal",
     "timeOfDay": "午后",
-    "lighting": "柔和暖白午后日光与窗外淡粉樱花散景温柔映亮发丝与针织衫质感",
-    "camera": "close-up, by window, shallow depth of field, warm afternoon bokeh",
-    "mood": "甜美放松、洋溢心动微甜气息的现代恋人午后约会",
+    "lighting": "soft radiant spring afternoon sunlight warming wooden table against cool water reflections",
+    "camera": "slightly elevated three-quarter wide shot, candid framing, airy depth of field，宽画幅",
+    "mood": "warm, romantic, refreshing",
     "adult": false,
     "sampleRating": "All",
     "kreaStyleHint": "soft_daily_illustration",
     "animaStyleHint": "soft_daily_illustration",
-    "description": "春风吹过河畔盛开的樱花大道，花瓣隔着明亮玻璃窗缓缓飘落。难得换上一身粉白现代针织开衫与百褶连衣裙的玉藻前坐在咖啡馆靠窗木桌对面，桌面上摆着精致的樱花马卡龙与拉花拿铁。她双手捧着温热瓷杯轻轻抵在下巴旁，一双琥珀金瞳在柔和日光下亮晶晶地看着你——「像这样只属于我们两人的现代约会，比平安京的宫廷赏樱还要让人心动百倍呢♡」",
+    "description": "春意盎然的河畔咖啡馆外樱枝低垂拂水，温暖阳光洒满原木窗台。她坐在靠窗木椅上，双手轻捧温热的樱花抹茶拿铁，侧眸望向飘落樱瓣的河面。",
     "outfitId": "chaldea_spring_casual",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -36,24 +36,35 @@
       "romantic"
     ],
     "promptTokens": [
+      "sitting by window",
+      "cupping ceramic mug",
+      "looking out window",
+      "off-camera gaze",
       "riverside cafe",
-      "by window",
-      "wooden table",
-      "blooming cherry blossoms outside",
-      "sitting",
-      "cupping warm latte mug",
-      "both hands",
-      "leaning slightly forward",
-      "sakura macarons on table",
-      "looking at viewer",
-      "sweet adoring smile",
-      "soft blush",
-      "spring afternoon",
-      "warm sunlit window",
-      "creamy bokeh",
-      "close-up",
-      "upper body",
-      "depth of field"
+      "wooden window table",
+      "matcha latte mug",
+      "wooden serving tray",
+      "flaky croissant",
+      "brass teaspoon",
+      "glass bud vase",
+      "sakura twig",
+      "paper napkin",
+      "pastry crumbs",
+      "stray pink petal",
+      "exposed brick wall",
+      "coffee bean jars",
+      "blooming cherry trees",
+      "canal water view",
+      "drifting petals",
+      "spring afternoon sunlight",
+      "cool water reflections",
+      "warm wood grain",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "airy spring mood"
     ],
     "negativeTokens": [
       "kimono",
@@ -61,10 +72,45 @@
       "armor",
       "mirror"
     ],
-    "promptProse": "Framed in a warm upper-body close-up beside a bright riverside cafe window overlooking blooming cherry trees in spring afternoon, Tamamo-no-Mae sits cupping a warm ceramic latte mug in both hands beside pastel sakura macarons, leaning slightly forward with sparkling amber eyes and a sweet, adoring smile. Soft afternoon sunlight fills the window with creamy pink bokeh.",
-    "animaCaption": "In a warm upper-body close-up by a sunlit riverside cafe window with blooming cherry trees outside, she cups a warm latte in both hands leaning forward with a sweet adoring smile in soft spring light.",
+    "promptProse": "She sits comfortably at a sunlit wooden window table inside a riverside cafe, cupping a warm ceramic mug of cherry matcha latte with both hands while gazing sideways out toward blossoms drifting along the canal. A small wooden tray holding a flaky croissant, a brass teaspoon, and a tiny glass bud vase with a single sakura twig rests neatly before her. Realistic cafe clutter includes a folded paper napkin, light flour crumbs across the plate, faint condensation rings, and a stray pink petal resting near the window frame. Exposed brick shelving stacked with coffee beans and glass jars frames the left interior, while tall openable windows reveal flowering cherry boughs arching over sparkling river water on the right. Soft golden spring light warms the wood grain against cool sky reflections as petals drift outside in a slightly elevated three-quarter wide shot.",
+    "animaCaption": "She sits by a bright window inside a riverside cafe, cradling a ceramic mug of sakura matcha latte while gazing sideways at petals floating on the canal. A wooden tray holds a croissant, brass spoon, and single-twig bud vase nearby. Light crumbs, a paper napkin, condensation rings, and one stray petal add casual realism. Brick shelves lined with coffee jars anchor the left wall, while open windows frame blooming cherry trees and shimmering water on the right. Radiant spring sunlight warms the tabletop in a slightly elevated three-quarter wide shot.",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.15,
+      0.24,
+      0.89,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden table with matcha latte, croissant tray, and bud vase",
+        "bbox": [
+          0.56,
+          0.52,
+          0.94,
+          0.88
+        ]
+      },
+      {
+        "caption": "brick shelving lined with glass coffee jars on left",
+        "bbox": [
+          0.06,
+          0,
+          0.72,
+          0.22
+        ]
+      },
+      {
+        "caption": "open cafe window framing blooming cherry trees and canal",
+        "bbox": [
+          0.04,
+          0.58,
+          0.54,
+          0.99
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shinano_sfw_tide_staff_at_jetty",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3446,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-29T14:29:21.718130+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "shinano_sfw_tide_staff_at_jetty",
     "characterId": "shinano",
     "outfitId": "indigo_starlight_wrap_monokini",
     "title": "信浓 · 记下清晨第一道潮线",
     "category": "潮池观测",
-    "description": "潮水刚过石桩的第一道刻度，信浓便俯下身，用手指在水线旁比了一下。靛蓝裹身泳衣外的星纹薄纱被海风吹向身后，水边那一点新升的日光，恰好照亮了月牙别针。",
+    "description": "清晨薄雾笼罩海边防波堤，她蹲坐在干燥石阶边缘，指着水尺刻度安静记录涨落潮位。",
     "location": "海边防波堤内侧有潮尺的浅潮池",
-    "action": "站在浅水中，指向石桩上的新潮位",
+    "action": "蹲坐在防波堤边缘干燥石块上，一手轻按记事夹板，另一手指向浸在清澈浅水中的木质潮尺刻度",
     "timeOfDay": "清晨",
-    "lighting": "晨光由海面反射到潮尺和银色刺绣上",
-    "camera": "微仰侧面全身（from side, slightly low angle, full body），石质潮尺、水线与晨光海面拉出空间纵深",
-    "mood": "安静而专注",
+    "lighting": "柔和粉金晨光穿透海雾，在清澈潮池与湿润鹅卵石间洒下细腻反光",
+    "camera": "略高的斜侧三分之二宽幅构图，堤坝与远海构成平稳地平线",
+    "mood": "安谧、微凉、充满海潮节律与清晨仪式感的时刻",
     "sceneTags": [
       "swimsuit",
       "monokini",
@@ -32,33 +32,84 @@
       "full_body",
       "low_angle"
     ],
-    "promptProse": "Captured from a slightly low side full-body vantage along a sheltered morning tide pool, Shinano stands beside a stone tide gauge and points to the first watermark as a fresh ripple arrives, early daylight catching the silver embroidery on the star-patterned chiffon drape lifting behind her opaque indigo swimsuit.",
-    "animaCaption": "Seen from a slightly low side full-body angle beside the sheltered morning tide pool, Shinano stands pointing to the first mark on the stone tide gauge as a gentle ripple reaches it. Sea breeze lifts the star-embroidered chiffon drape behind her opaque indigo wrap monokini in crisp early sunlight.",
+    "promptProse": "She crouches calmly on a dry concrete block along the inner breakwater jetty, holding a wooden clipboard lightly pointing at tide marks on a submerged measuring staff while looking down at clear water. Beside her sit a canvas pouch, a glass bottle, and a folded linen cloth. Coastal details include glistening green algae clinging to wet stone seams, tiny darting minnows over pale pebbles, and bleached seashells scattered near her feet. On the left, massive concrete tetrapods break gentle pastel swells, while on the right calm harbor waters mirror pale peach clouds rising behind distant headland cliffs. Soft rose-gold dawn light contrasts cool slate sea shadows as light tide ripples lap rhythmically against the staff, captured in a slightly elevated three-quarter candid wide shot with airy depth of field.",
+    "animaCaption": "She crouches on a dry breakwater stone, resting a clipboard near her knee while pointing toward tide marks on a wooden staff in clear shallow water. A canvas pouch, glass sample bottle, and folded linen cloth sit nearby. Green algae, tiny pebbles, and bleached shells scatter near her feet. Concrete tetrapods meet soft waves on the left while calm water mirrors dawn clouds on the right. Rose-gold morning light contrasts cool sea shadows as ripples lap softly in a slightly elevated candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "swimsuit",
-      "monokini",
-      "standing",
+      "breakwater jetty",
+      "early morning",
+      "crouching",
+      "looking down",
       "pointing",
-      "water",
-      "beach",
-      "sunlight",
-      "morning",
-      "outdoors",
-      "from side",
-      "full body",
-      "slightly low angle"
+      "tide staff",
+      "shallow tide pool",
+      "wooden clipboard",
+      "canvas pouch",
+      "sample bottle",
+      "folded linen cloth",
+      "green algae",
+      "wet stones",
+      "pebbles",
+      "seashells",
+      "concrete tetrapods",
+      "calm sea",
+      "pastel clouds",
+      "headland cliffs",
+      "morning mist",
+      "rose-gold dawn",
+      "cool slate shadows",
+      "gentle ripples",
+      "quiet coast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "candid",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "marked wooden tide measuring staff set in clear shallow pool",
+        "bbox": [
+          0.24,
+          0.66,
+          0.8,
+          0.84
+        ]
+      },
+      {
+        "caption": "canvas field pouch and glass sample bottle on stone",
+        "bbox": [
+          0.56,
+          0.1,
+          0.78,
+          0.3
+        ]
+      },
+      {
+        "caption": "massive weathered concrete tetrapods breaking pastel surf",
+        "bbox": [
+          0.18,
+          0.04,
+          0.48,
+          0.28
+        ]
+      }
     ]
   }
 }

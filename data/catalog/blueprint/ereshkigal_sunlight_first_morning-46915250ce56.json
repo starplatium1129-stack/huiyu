@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "ereshkigal_sunlight_first_morning",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 266,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ereshkigal_sunlight_first_morning",
     "title": "埃列什基伽勒 · 初次朝阳的誓约",
     "category": "专属羁绊",
     "characterId": "ereshkigal_fate",
-    "description": "【地面上·黎明】这是她第一次站在地面上等日出。金色的朝阳越过高山的那一刻，埃列什基伽勒睁大了红瞳，长杖从手里滑落也浑然不觉——「原来阳光……这么烫啊。冥界没有这个……只有冰冷的魂火……呐，明天、明天的日出……也可以一起看吗？」",
-    "location": "地面山岗观日点",
-    "action": "在想象中的首次地面日出时伸手迎光，刚滑落的长兵器躺在脚边岩石上",
+    "description": "黎明破晓的山岗洒满第一缕暖金朝阳，她坐在苔石上微微伸手迎接光芒，刚滑落的金属长枪静静躺在脚边岩石上。",
+    "location": "迎来破晓朝阳的开阔地面山岗",
+    "action": "安静坐在微凉的山岗青石上，一手轻抬迎向初升朝阳，侧脸望向绚丽金红天际",
     "timeOfDay": "黎明",
-    "lighting": "金色朝阳铺满全身的强光",
-    "camera": "wide shot",
-    "mood": "初次朝阳、纯真感动",
+    "lighting": "崭新金橙朝阳穿透云海倾泻而下，照亮草坡与金属长枪边缘，温暖治愈",
+    "camera": "微低角度广角构图，舒展辽阔云海与破晓天际",
+    "mood": "释然、感动、充满希望",
     "sceneTags": [
       "imagined_first_sunrise",
       "mountain_ridge",
@@ -29,21 +29,38 @@
       "sunrise_light",
       "full_body"
     ],
-    "promptProse": "Awed by her first sunrise above ground, she reaches toward the golden light spilling over the mountains. Her forgotten polearm lies on the rock beside her boots.",
+    "promptProse": "She sits gently atop a broad sunlit boulder along a windswept hilltop ridge, lifting one palm toward the first warm rays of morning while looking away across a blazing golden sunrise horizon. A slender bronze-and-gold polearm rests horizontally across mossy rock beside her feet alongside swaying golden meadow grass. Dawn details include sparkling morning dew beading on grass blades, scattered quartz pebbles, and pale mist lifting softly from lower ridges. Vast sunlit clouds roll smoothly across the left valley, wild mountain blossoms cling to rocks on the right, and layered lavender peaks fade into radiant morning light behind. Radiant gold-amber sunbeams break cleanly across cool dawn-blue stone shadows as breeze ripples the ridge, captured in a low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "reaching",
-      "polearm",
-      "mountain",
-      "sunrise",
-      "wide shot",
-      "standing",
-      "surprised",
-      "weapon on ground",
-      "golden light",
-      "full body"
+      "sitting on boulder",
+      "reaching toward light",
+      "looking away",
+      "hilltop ridge",
+      "first sunrise",
+      "golden polearm",
+      "mossy rock",
+      "morning dew",
+      "quartz pebbles",
+      "swaying grass",
+      "wildflowers",
+      "sea of clouds",
+      "mountain peaks",
+      "valley mist",
+      "orange sunrise",
+      "golden sunbeams",
+      "dawn blue shadows",
+      "warm cool contrast",
+      "hopeful mood",
+      "fresh breeze",
+      "fantasy landscape",
+      "peaceful vow",
+      "expansive sky",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -54,6 +71,41 @@
       "story",
       "emotional"
     ],
-    "animaCaption": "Her forgotten polearm lies beside her boots as she reaches toward her first sunrise."
+    "animaCaption": "She sits gently atop a broad sunlit hilltop boulder, lifting one hand toward the morning sun while looking out over the blazing golden horizon. A slender ornate golden polearm rests across mossy rock beside her amid swaying meadow grass. Small dawn details include sparkling morning dew, scattered quartz pebbles, and pale rising valley mist. Vast sunlit cloud banks roll left, wild mountain flowers dot rocks right, and layered lavender peaks fade behind. Warm sunrise rays pierce cleanly through cool dawn shadows across the ridge, in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "slender ornate metal polearm resting across mossy stone beside boulder",
+        "bbox": [
+          0.68,
+          0.56,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "blazing golden sunrise cresting over rolling valley cloud banks",
+        "bbox": [
+          0.06,
+          0.04,
+          0.42,
+          0.4
+        ]
+      },
+      {
+        "caption": "clusters of pale wildflowers and dewy meadow grass along rocky edge",
+        "bbox": [
+          0.58,
+          0.04,
+          0.88,
+          0.24
+        ]
+      }
+    ]
   }
 }

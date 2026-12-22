@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_ogiso_setsuna_beach_tape_repair",
-  "revision": 1,
+  "revision": 2,
   "sortOrder": 19009,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-11-26T14:45:50.125803100+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "pc_ogiso_setsuna_beach_tape_repair",
     "characterId": "ogiso_setsuna",
     "outfitId": "silver_summer_bikini",
     "title": "小木曾雪菜 · 胶带粘住了海风",
-    "description": "临时表演摊的节目纸被风掀起一角。雪菜把胶带扯出一段，抬手压住高处的纸边。背后的木台还没人站，只有试音箱外亮着一盏绿灯。",
+    "description": "傍晚金橙晚霞铺满海滨木舞台，她坐在舞台边缘矮凳上俯身压实木板上的节目单，海风轻掀纸角，眼神专注而明亮。",
     "location": "海滨夏日活动的木舞台旁",
-    "action": "踮脚将纸节目单用胶带贴在木板上",
+    "action": "坐在木舞台边缘矮凳上微微前倾，一手按住被海风吹动的纸节目单，另一手贴紧透明胶带",
     "timeOfDay": "傍晚",
-    "lighting": "海面反光照亮木板，试音箱亮着小绿灯",
-    "camera": "从侧面平视的全身",
-    "mood": "专心，在上台前做最后一件小事",
+    "lighting": "炽烈夕阳从海平面低角度斜射，在木板与蓝色海浪上拉出明亮金辉",
+    "camera": "斜侧低角度广角拍摄，捕捉海岸线、木舞台与晚霞层次",
+    "mood": "海风清爽、忙碌认真、夏末温柔",
     "category": "日常",
     "compositionIntent": "single",
     "adult": false,
     "sampleRating": "All",
-    "recommendedSize": "896x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "beach",
       "stage",
@@ -35,24 +35,77 @@
       "from_side"
     ],
     "promptTokens": [
-      "beach",
-      "stage",
-      "paper",
-      "arm up",
-      "standing",
-      "outdoors",
-      "sea",
-      "sunset",
-      "full body",
-      "from side"
+      "sitting on stool",
+      "leaning forward",
+      "looking down",
+      "paper program sheet",
+      "clear adhesive tape",
+      "tape dispenser",
+      "wooden stage",
+      "canvas utility bag",
+      "glass soda bottle",
+      "fine beach sand",
+      "thumbtacks",
+      "string bulbs",
+      "wooden signpost",
+      "ocean ripples",
+      "golden sunset",
+      "indigo sea breeze",
+      "warm and cool contrast",
+      "fluttering paper",
+      "coastal wind",
+      "weathered planks",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "candid framing",
+      "photo background",
+      "summer evening",
+      "focused calm",
+      "seaside festival"
     ],
-    "promptProse": "Setsuna stretches up to tape a fluttering program to a notice board beside the beach stage. The navy neckerchief and sailor-collared swimsuit are paired with the pleated skirt from the outfit. A small speaker sits at the edge of the platform while late light grazes her raised hand.",
-    "animaCaption": "She pins the paper with her palm long enough for a strip of tape to hold its corner down.",
+    "promptProse": "She leans forward perched on a low folding stool beside the seaside wooden stage, gazing intently downward away from the viewer while pressing a strip of clear adhesive tape over the fluttering corner of a paper program sheet. A plastic tape dispenser, a small canvas utility bag, and a resting glass soda bottle sit neatly along the sunlit timber edge. Fine wind-blown sand grains, two spare thumbtacks, and curled backing tape fragments scatter near the plank seams. Glowing golden ocean ripples shimmer across the left horizon, a painted wooden signpost borders the right side, and strung festival bulbs begin to warm the twilight background sky. Rich amber sunset light clashes with cool indigo sea breezes as stray tape corners tremble in the wind, captured in a low-angle three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She sits leaning forward on a low stool at a seaside wooden stage, looking down intently while taping a fluttering paper program sheet onto the plank. A clear tape dispenser, a canvas bag, and a glass soda bottle rest nearby on the timber ledge. Fine beach sand, spare tacks, and tiny paper scraps scatter near the weathered board cracks. Sunlit ocean waves sparkle on the left, a painted signpost stands right, and warm string bulbs glow softly across the dusk sky. Golden sunset meets cool sea blue as brisk wind ripples the loose paper edge, framed in a low-angle wide shot.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "paper program sheet taped onto the wooden board",
+        "bbox": [
+          0.46,
+          0.56,
+          0.72,
+          0.8
+        ]
+      },
+      {
+        "caption": "plastic tape dispenser and glass soda bottle",
+        "bbox": [
+          0.64,
+          0.14,
+          0.82,
+          0.32
+        ]
+      },
+      {
+        "caption": "glowing festival string bulbs over the ocean dusk",
+        "bbox": [
+          0.06,
+          0.08,
+          0.28,
+          0.62
+        ]
+      }
     ]
   }
 }

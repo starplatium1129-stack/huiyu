@@ -1,39 +1,54 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_daily_dinner_omelet",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2006,
   "createdAt": "2026-10-26T12:45:22.504+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "ijichi_nijika_daily_dinner_omelet",
     "title": "伊地知虹夏 · 煎蛋卷要趁热吃",
-    "description": "厨房的小煎锅还放在灶台上。虹夏用锅铲把刚卷好的蛋卷移到盘里，回头提醒你先把餐垫铺好。",
+    "description": "晚饭前的家中厨房弥漫着黄油香气，她倚在灶台边微微俯身，用木柄锅铲将金黄蛋卷小心移向白瓷盘，目光专注地落在锅沿。",
     "promptTokens": [
-      "safe",
-      "1girl",
-      "solo",
-      "standing",
-      "kitchen",
-      "cooking",
-      "omelet",
-      "spatula",
-      "plate",
-      "looking back",
-      "smile",
-      "warm lighting"
+      "leaning against counter",
+      "looking down",
+      "home kitchen",
+      "tiled backsplash",
+      "golden omelet",
+      "frying pan",
+      "wooden spatula",
+      "ceramic plate",
+      "butter dish",
+      "spice rack",
+      "folded linen cloth",
+      "cracked eggshells",
+      "refrigerator magnets",
+      "rising steam",
+      "twilight window",
+      "rooftop silhouette",
+      "warm pendant light",
+      "cool dusk contrast",
+      "stainless sink",
+      "home cooking",
+      "evening atmosphere",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "shallow depth of field",
+      "natural warmth",
+      "photo background"
     ],
-    "promptProse": "Nijika stands at a small kitchen counter in a cream knit shirt, navy trousers, and a blue apron. She uses a spatula to slide a rolled omelet from the pan onto a plate, glancing back toward the viewer with a practical smile. Warm kitchen lighting falls on the breakfast-sized pan.",
-    "animaCaption": "The spatula supports the omelet between the pan rim and the plate on the counter.",
-    "camera": "medium shot",
-    "recommendedSize": "1216x832",
-    "lighting": "warm kitchen light",
-    "location": "家中的厨房",
+    "promptProse": "She leans casually against the tiled kitchen counter, lowering her gaze toward the sizzling skillet as she slides a golden omelet onto a ceramic plate with a spatula. Foreground props include a shallow nonstick frying pan, a warm glazed plate, and a small butter dish with a steel knife. Everyday clutter gathers along the backsplash with a spice rack, a damp folded linen cloth, and two cracked eggshells in a bowl. On the left stands a humming refrigerator lined with magnets while a steamy window overlooks twilight rooftops in the right background. Warm overhead bulb light clashes softly with cool dusk rays as wisps of steam curl upward, captured in a candid low-angle wide shot.",
+    "animaCaption": "She leans against the kitchen counter, looking down as she transfers a golden omelet from a skillet onto a ceramic plate. A spatula, a butter dish, and a warm plate occupy the foreground counter. A spice rack, folded linen cloth, and eggshells in a bowl add daily clutter. The refrigerator sits on the left while a dusk window glows across the right background. Warm pendant light meets twilight blue as steam rises, framed in a candid angled wide shot.",
+    "camera": "侧面低角度广角构图，突出热气升腾的料理前景与厨房景深层次",
+    "recommendedSize": "1536x960",
+    "lighting": "灶台上方暖黄吊灯照亮热腾腾的煎锅与白瓷盘，右侧窗缝透入最后一缕淡橘色暮光",
+    "location": "家中温馨整洁的厨房灶台前",
     "characterId": "ijichi_nijika",
     "outfitId": "home_apron",
-    "action": "用锅铲把蛋卷移到盘里",
+    "action": "倚靠在厨房灶台边微微前倾，双手握住锅铲与瓷盘边缘，低头将刚煎好的蛋卷移入盘中",
     "timeOfDay": "晚饭前",
-    "mood": "熟练又有些操心",
+    "mood": "居家温暖、烟火气息、轻松亲切",
     "category": "日常相处",
     "sceneTags": [
       "standing",
@@ -52,6 +67,41 @@
     "compositionIntent": "single",
     "coverageTags": [
       "daily"
+    ],
+    "mossCharacterBox": [
+      0.12,
+      0.3,
+      0.92,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "frying pan with golden omelet on stove",
+        "bbox": [
+          0.56,
+          0.56,
+          0.78,
+          0.86
+        ]
+      },
+      {
+        "caption": "ceramic plate and butter dish on counter",
+        "bbox": [
+          0.64,
+          0.08,
+          0.88,
+          0.34
+        ]
+      },
+      {
+        "caption": "spice rack and folded linen cloth",
+        "bbox": [
+          0.36,
+          0.74,
+          0.56,
+          0.95
+        ]
+      }
     ]
   }
 }

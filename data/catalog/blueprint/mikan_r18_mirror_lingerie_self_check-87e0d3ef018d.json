@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "mikan_r18_mirror_lingerie_self_check",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1781,
   "createdAt": "2026-10-21T15:20:00.000000000+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "mikan_r18_mirror_lingerie_self_check",
-    "title": "结城美柑 · 穿衣镜前的侧影对视与慌乱遮挡",
+    "title": "结城美柑 · 镜前黄昏的轻怯侧影",
     "characterId": "yuuki_mikan",
     "outfitId": "boyfriend_shirt_lingerie",
     "adult": true,
     "category": "镜前心动",
-    "action": "侧立在落地穿衣镜前打量衣着，察觉到门外视线，慌忙双臂交叉在身前护住，双颊通红咬唇僵立",
-    "camera": "three-quarter view, mirror reflection framing, intimate composition",
-    "lighting": "窗外暮色与卧房壁灯在镜面上折射出通透双重光影",
-    "location": "少女卧房角落带有木框椭圆落地穿衣镜的区域",
-    "mood": "慌乱羞耻",
+    "action": "安坐在穿衣镜前的软垫圆凳上，上身微侧双手轻拢身前，目光微垂偏望镜框木纹一侧，脸颊带着暮色暖晕",
+    "camera": "略微侧后的四分之三角度广角，借助落地镜折射增加空间层次",
+    "lighting": "傍晚低垂的橘金余晖从窗侧斜照，将镜面与米色墙纸染上一层细腻暖意",
+    "location": "卧房角落木框椭圆落地穿衣镜前",
+    "mood": "私密、安静、细腻温暖的暮色悸动",
     "timeOfDay": "黄昏",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bedroom",
       "full_length_mirror",
@@ -36,31 +36,77 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "黄昏时分的卧房角落，椭圆落地镜里清晰映照出美柑纤巧的侧身身影。她正有些不好意思地审视着自己的成长曲线，突然在镜中与推门而入的视线撞个正着。整个人像是被按下了暂停键，小恶魔妹妹瞬间变成受惊的小鹿，双手紧紧交叉护在身前，整张脸从耳垂红到了脖颈。",
+    "description": "黄昏暖光斜照的少女卧房角落，木框椭圆落地镜泛着温润光影，她坐在镜前圆凳上微偏头注视镜框边缘，双肩微收神情腼腆。",
     "promptTokens": [
-      "bedroom",
-      "full length mirror",
-      "mirror reflection",
-      "standing",
-      "side view",
-      "hands over chest",
-      "bare shoulders",
-      "bare legs",
-      "barefoot",
-      "short hair",
-      "single side bun",
-      "heavy blush",
-      "biting lip",
-      "embarrassed",
-      "soft indoor light",
-      "crossed arms",
-      "evening light"
+      "sitting on stool",
+      "folded hands",
+      "looking down",
+      "oval floor mirror",
+      "curved wood frame",
+      "upholstered round stool",
+      "knit floor rug",
+      "drawer cabinet",
+      "hairpin dish",
+      "folded linen cloth",
+      "paperback book",
+      "half-drawn curtains",
+      "study desk",
+      "soft blanket",
+      "tidy bed edge",
+      "amber twilight",
+      "lavender shadows",
+      "dust motes",
+      "warm wallpaper",
+      "polished floorboards",
+      "cozy bedroom",
+      "quiet dusk",
+      "soft reflection",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "delicate mood",
+      "photo background"
     ],
-    "promptProse": "Standing in profile before a tall oval dressing mirror, Mikan freezes in sudden bashful shock as she spots the viewer reflected in the glass. She instantly crosses both arms over her chest in panicked modesty, biting her lip with a vivid crimson blush spreading across her cheeks and neck.",
+    "promptProse": "She sits quietly on a low upholstered round stool beside the oval wooden floor mirror, resting her folded hands near her lap while looking down slightly away from the glass reflection. A small knit rug anchors the polished floorboards between the curved mirror frame and a bedside drawer cabinet. A stray ceramic hairpin dish, a folded linen cloth, and a closed paperback book rest along the cabinet top. On the left, warm dusk light slants through half-drawn curtains across a corner study desk; on the right, a soft blanket drapes over the edge of the tidy bed in the background. Soft amber twilight deepens into lavender wall shadows as dust motes drift gently past the mirror in a candid three-quarter wide shot with delicate depth of field.",
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She sees the viewer in the oval mirror and crosses both arms over her chest.",
-    "sampleRating": "R15"
+    "animaCaption": "She sits on an upholstered stool beside an oval floor mirror, resting folded hands near her lap while looking down away from the reflection. A knit rug anchors the floor between the mirror frame and a drawer cabinet. A hairpin dish, folded linen cloth, and paperback book rest on the cabinet. Dusk light cuts past curtains on the left, while a soft blanket drapes the bed edge on the right. Warm twilight fades into lavender shadows in a candid three-quarter wide shot with depth of field.",
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.36,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall oval wooden-framed floor mirror",
+        "bbox": [
+          0.08,
+          0.08,
+          0.84,
+          0.34
+        ]
+      },
+      {
+        "caption": "drawer cabinet with ceramic hairpin dish",
+        "bbox": [
+          0.54,
+          0.68,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "soft blanket draped over edge of bed",
+        "bbox": [
+          0.36,
+          0.72,
+          0.74,
+          0.96
+        ]
+      }
+    ]
   }
 }

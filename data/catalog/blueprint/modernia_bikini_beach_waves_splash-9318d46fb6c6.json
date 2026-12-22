@@ -1,51 +1,97 @@
 {
   "kind": "blueprint",
   "id": "modernia_bikini_beach_waves_splash",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2702,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "modernia_bikini_beach_waves_splash",
     "characterId": "modernia",
     "outfitId": "summer_halter_bikini",
-    "title": "神罚 · 碧海清波的挂脖比基尼笑靥",
+    "title": "神罚 · 碧海清波的夏日浅滩戏水",
     "category": "盛夏海滨",
-    "description": "夏日碧蓝的海水轻柔拍打着白沙滩，神罚赤足涉在清澈见底的浅浪中。深蓝色的挂脖比基尼衬托出娇美动人的雪白肌肤，水珠在阳光下像碎钻般泛光。她双手撩起一捧清凉的海水向镜头泼洒，脸上洋溢着如孩童般最纯粹烂漫的笑容，落日前的海风吹拂着她银白的短发。",
-    "recommendedSize": "832x1216",
+    "description": "碧海白沙的热带浅滩边，她屈膝坐在清澈浅浪里，双手拨弄晶莹海水侧头开怀大笑，阳光在水花上跃动闪烁。",
+    "recommendedSize": "1536x960",
     "location": "pristine tropical beach with turquoise waves and white sand",
-    "action": "赤足涉在清澈见底的浅浪中，深蓝色的挂脖比基尼衬托出娇美动人的雪白肌肤",
+    "action": "屈膝坐在清澈浅浪白沙滩上，双手拨弄晶莹海水开怀大笑",
     "timeOfDay": "afternoon",
-    "lighting": "brilliant tropical sunlight glistening on splashing water drops and azure sea",
-    "camera": "full_body",
-    "mood": "神圣与明媚",
-    "promptProse": "Wading through crystal turquoise waves on a white sand beach, Modernia wears a chic navy halter bikini. She playfully splashes water forward with a radiant, carefree laugh as the afternoon sun makes the droplets sparkle.",
+    "lighting": "明亮通透的盛夏午后日光直射碧蓝浅海，浪花泡沫与飞溅水滴折射出耀眼白光",
+    "camera": "low-angle side-three-quarter wide shot, crisp shutter motion, depth of field",
+    "mood": "明亮、雀跃、充满纯真无忧的盛夏海风气息",
+    "promptProse": "She sits crouched with knees bent in the crystal-clear shallows of a white sand beach, sweeping both hands playfully through the foaming surf while laughing sideways at the flying droplets. A small cluster of smooth seashells, a woven straw basket, and a rolled striped linen cloth sit safely higher up the dry sand slope behind her. Wet rippled sand, scattered coral fragments, and faint drifting seaweed threads trace the curving waterline near her feet. Sparkling turquoise swells roll across the left foreground, pale shoreline dunes lined with leaning palms sweep along the right, and layered cumulus clouds tower above the distant bright horizon. Crisp afternoon sunlight ignites icy white specular glints against deep cerulean shadows as frozen sea spray sparkles in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short hair",
-      "bikini",
-      "halter bikini",
-      "bare shoulders",
-      "collarbone",
-      "barefoot",
-      "wading",
-      "splashing water",
-      "water droplets",
-      "beach",
-      "ocean",
-      "waves",
-      "sunlight",
-      "radiant smile",
-      "looking at viewer",
-      "full body"
+      "sitting in shallow water",
+      "knees bent",
+      "splashing seawater",
+      "laughing sideways",
+      "off-camera gaze",
+      "tropical white sand beach",
+      "turquoise waves",
+      "crystal clear shallows",
+      "sea foam",
+      "flying water droplets",
+      "woven straw basket",
+      "rolled linen cloth",
+      "smooth seashells",
+      "coral fragments",
+      "rippled wet sand",
+      "palm-lined dunes",
+      "cumulus clouds",
+      "bright horizon",
+      "summer afternoon sun",
+      "glittering highlights",
+      "cool cerulean shadows",
+      "dynamic motion",
+      "fresh sea breeze",
+      "natural outdoor light",
+      "low-angle view",
+      "three-quarter angle",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Modernia playfully splashing water in a navy bikini on a sunny tropical beach.",
+    "animaCaption": "She sits with knees bent inside clear shallow surf along a white tropical beach, scooping bright seawater with both hands while laughing sideways at the splashes. Smooth seashells, a woven straw basket, and a rolled linen cloth rest safely back on the dry sand. Rippled wet sand, coral fragments, and delicate seaweed threads line the foamy shoreline near her feet. Turquoise waves sweep across the left, pale dunes with leaning palms curve along the right, and puffy cumulus clouds fill the bright background sky. Bright summer sunlight highlights sparkling water spray against cool sea shadows in a low-angle three-quarter wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven straw basket and rolled linen cloth on dry white sand",
+        "bbox": [
+          0.46,
+          0.74,
+          0.76,
+          0.96
+        ]
+      },
+      {
+        "caption": "foaming turquoise waves rolling across the left shoreline",
+        "bbox": [
+          0.36,
+          0.02,
+          0.92,
+          0.3
+        ]
+      },
+      {
+        "caption": "smooth seashells scattered along the wet rippled sand edge",
+        "bbox": [
+          0.76,
+          0.7,
+          0.95,
+          0.92
+        ]
+      }
+    ]
   }
 }

@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "w_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3133,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T12:27:56.130917+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "w_arknights_swimsuit_allure",
     "characterId": "w_arknights",
-    "title": "W · 浅滩爆破狂想曲",
+    "title": "W · 浅滩废弃浮标的烈日午后",
     "category": "夏日海滩",
-    "action": "大大咧咧地坐在锈迹斑斑的浮标上，一手将水枪像榴弹发射器一样扛在肩上，白发红眸，露出标志性嘲弄而疯癫的咧嘴大笑，萨卡兹恶魔角在烈日下闪闪发亮",
-    "location": "散落着生锈水雷外壳与废弃浮标的荒凉浅滩",
+    "action": "大喇喇坐在锈迹斑斑的巨大金属浮标顶部，一手随意把玩肩上的玩具水枪，视线斜望向远处涌动的白浪与海鸥",
+    "location": "散落着生锈水雷外壳与废弃浮标的荒凉海边浅滩，碧蓝浪花与砾石海岸",
     "timeOfDay": "正午",
-    "lighting": "刺目正午强光，高对比度色彩与金属锈迹质感",
-    "camera": "low angle, cowboy shot",
-    "mood": "狂气疯批、恶作剧坏笑、佣兵式肆意妄为",
+    "lighting": "正午明烈海边日光直晒，铁锈橙红与碧蓝海水形成鲜明高反差",
+    "camera": "略低角度斜侧广角取景，开阔通透浅景深",
+    "mood": "狂放、明朗、戏谑、燥热",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "退潮浅滩废弃金属浮标周围。W身穿狂热佣兵红黑涂鸦防晒拉链潜水短衣，毫无淑女包袱地骑坐在浮标顶端。她将改装水枪重重扛在肩上，赤红的双眼弯成狡黠的弧度，咧开嘴露出标志性的恶作剧狂笑，准备随时用带着薄荷冲击的水炮将你淋个透心凉。",
+    "description": "正午刺眼阳光洒满荒凉浅滩，她大大咧咧地坐在生锈浮标上，肩扛水枪望向远处起伏的海浪与礁石。",
     "outfitId": "graffiti_rashguard_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,24 +37,35 @@
       "chaotic_mercenary"
     ],
     "promptTokens": [
-      "sitting",
-      "rusty buoy",
-      "holding water gun",
-      "over shoulder",
-      "crazy smile",
-      "open mouth",
-      "looking at viewer",
-      "water splash",
-      "shallow water",
-      "ocean",
-      "noon",
-      "harsh sunlight",
-      "low angle",
-      "cowboy shot"
+      "sitting perched",
+      "rusted steel buoy",
+      "plastic water blaster",
+      "looking to the side",
+      "shallow beach",
+      "foaming surf",
+      "driftwood plank",
+      "cooler box",
+      "soda can",
+      "folded linen cloth",
+      "barnacled chain",
+      "fishing rope",
+      "sea glass",
+      "wet pebbles",
+      "corroded mine shell",
+      "rocky headlands",
+      "drifting clouds",
+      "midday sunlight",
+      "sharp shadows",
+      "sea spray",
+      "high contrast",
+      "low-angle wide shot",
+      "three-quarter framing",
+      "depth of field",
+      "coastal ruins"
     ],
     "negativeTokens": [],
-    "promptProse": "W perches recklessly atop a massive rusted sea buoy in sun-drenched shallows, wearing a carbon-black cropped zip-up rashguard splashed with crimson graffiti and worn partially unzipped over red tie-side micro bikini bottoms. Shouldering an oversized pressurized water cannon with a wicked, razor-sharp grin, she leans toward the camera amid blazing midday sun and flying water spray.",
-    "animaCaption": "Perched astride a rusted naval buoy in shallow surf in a partly unzipped black-and-crimson graffiti cropped rashguard and red micro bikini bottoms, she hoists a bulky water cannon onto one shoulder and flashes a reckless grin. Blazing midday sunlight explodes across flying sea spray.",
+    "promptProse": "She sits perched casually atop a massive rusted orange steel mooring buoy resting in shallow foaming surf, balancing a chunky plastic water blaster over one shoulder while looking off to the side toward crashing waves. A weathered driftwood plank nearby holds an open insulated cooler box, a crushed soda can, and a folded linen cloth pinned beneath a smooth stone. Barnacle-encrusted chain links, tangled blue fishing rope, and scattered sea-glass shards litter the wet pebbled shoreline near her feet. A half-submerged corroded naval mine shell tilts dramatically along the left shallows, while sunlit rocky headlands and bright drifting clouds dominate the right background. Blazing midday sunlight creates sharp shadows and sparkling sea spray as bright waves surge across the pebbles in a low-angle wide shot, candid three-quarter framing, depth of field.",
+    "animaCaption": "She perches casually on a rusted orange buoy in shallow surf, balancing a water blaster while looking toward waves. A driftwood plank holds a cooler box, a crushed soda can, and a folded linen cloth weighted by a stone. Barnacled chain links, tangled fishing rope, and sea glass clutter the wet pebbles near her feet. A corroded mine shell tilts in the left shallows, while rocky headlands and bright clouds fill the right background. Blazing midday sun sparks sea spray across waves in a low-angle wide shot, candid framing.",
     "nsfwTokens": [
       "cropped rashguard",
       "black and red jacket",
@@ -64,6 +75,41 @@
       "bare midriff",
       "bare legs"
     ],
-    "nsfwProse": "She wears a carbon-black cropped zip-up rashguard sprayed with crimson graffiti, worn partly unzipped over red tie-side micro bikini bottoms."
+    "nsfwProse": "She wears a carbon-black cropped zip-up rashguard sprayed with crimson graffiti, worn partly unzipped over red tie-side micro bikini bottoms.",
+    "mossCharacterBox": [
+      0.14,
+      0.25,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "Half-submerged corroded metal shell resting in shallow surf",
+        "bbox": [
+          0.36,
+          0.02,
+          0.78,
+          0.23
+        ]
+      },
+      {
+        "caption": "Open cooler box and folded linen cloth on driftwood",
+        "bbox": [
+          0.64,
+          0.74,
+          0.9,
+          0.95
+        ]
+      },
+      {
+        "caption": "Sunlit rocky coastal headlands beneath bright clouds",
+        "bbox": [
+          0.06,
+          0.73,
+          0.42,
+          0.96
+        ]
+      }
+    ]
   }
 }

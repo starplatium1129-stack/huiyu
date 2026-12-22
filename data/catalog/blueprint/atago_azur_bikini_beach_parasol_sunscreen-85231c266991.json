@@ -1,51 +1,95 @@
 {
   "kind": "blueprint",
   "id": "atago_azur_bikini_beach_parasol_sunscreen",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2716,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "atago_azur_bikini_beach_parasol_sunscreen",
     "characterId": "atago_azur",
     "outfitId": "midsummer_march_bikini",
-    "title": "爱宕 · 盛夏沙滩阳伞下的比基尼娇颜",
+    "title": "爱宕 · 盛夏沙滩阳伞下的午后小憩",
     "category": "盛夏海滨",
-    "description": "夏日碧海蓝天的热带白沙滩上，遮阳伞投下清凉的阴影。爱宕身穿性感的白色盛夏比基尼，斜靠在沙滩椅上。手中握着防晒霜喷雾，圆润饱满的胸口与纤细腰肢在阳光反射下闪烁着健康诱人的光泽。黑发随风散落，犬耳乖巧地搭在发间，她微笑着向你招手，邀请你来帮大姐姐涂抹后背的防晒霜。",
-    "action": "身穿性感的白色盛夏比基尼，斜靠在沙滩椅上，手中握着防晒霜喷雾",
-    "recommendedSize": "832x1216",
-    "location": "tropical beach with turquoise water under colorful beach parasol",
+    "description": "蔚蓝海面闪烁着盛夏日光，她慵懒地斜靠在彩色遮阳伞下的沙滩椅上，手中轻握防晒喷雾瓶，目光惬意地望向起伏的白浪。",
+    "action": "斜靠于遮阳伞下木质沙滩椅上轻握喷雾瓶，侧头安静远眺碧绿浪花与天际线",
+    "recommendedSize": "1536x960",
+    "location": "碧海白沙与彩色遮阳伞下的热带海滩",
     "timeOfDay": "afternoon",
-    "lighting": "bright sun filtering through parasol canvas casting soft warm glow on skin",
-    "camera": "cowboy_shot",
-    "mood": "浪漫温存",
-    "promptProse": "Reclining under a beach parasol on white tropical sand, Atago wears an alluring white bikini. Holding a sunscreen bottle, her black dog ears twitch playfully as she smiles with irresistible, pampering warmth.",
+    "lighting": "明艳午后阳光洒满金色沙滩，遮阳伞下投出清凉温柔的蓝紫阴影",
+    "camera": "略低机位斜侧广角构图，带出沙滩椅透视与开阔海景层次",
+    "mood": "明媚、慵懒、充满度假气息的盛夏午后氛围",
+    "promptProse": "She reclines lazily on a striped wooden beach lounger shaded by a colorful umbrella on the tropical shoreline, holding a small sunscreen spray bottle while gazing away toward sparkling turquoise waves. A woven straw tote rests beside a folded linen cloth and a tall chilled glass of lemonade buried slightly in the sand. A pair of sunglasses, a few pink seashells, and scattered dry sand grains rest casually along the wooden armrest. On the left, leaning palm fronds sway across pale dune grasses, while on the right gentle white surf rolls continuously toward distant hazy clouds in the sunny background. Brilliant afternoon sunlight contrasts cleanly with cool umbrella shade as ocean spray glimmers faintly above the tide line, framed in a slightly low three-quarter wide view with depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "dog ears",
-      "golden eyes",
-      "bikini",
-      "white bikini",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "sunscreen",
-      "parasol",
-      "beach",
-      "ocean",
-      "sunlight",
-      "reclining",
-      "playful smile",
-      "looking at viewer",
-      "cowboy shot"
+      "reclining on lounger",
+      "looking out to sea",
+      "off-camera gaze",
+      "beach lounger",
+      "colorful umbrella",
+      "spray bottle",
+      "tropical beach",
+      "turquoise waves",
+      "woven straw tote",
+      "folded linen cloth",
+      "lemonade glass",
+      "sunglasses",
+      "pink seashells",
+      "sand grains",
+      "palm fronds",
+      "dune grasses",
+      "white surf",
+      "hazy clouds",
+      "afternoon sunlight",
+      "umbrella shade",
+      "lighting contrast",
+      "ocean spray",
+      "slightly low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Atago under a beach parasol in a white bikini holding sunscreen, smiling warmly.",
+    "animaCaption": "She reclines on a wooden beach lounger beneath a colorful umbrella, holding a spray bottle and gazing at turquoise waves. A woven straw tote sits beside a folded linen cloth and a glass of lemonade in the sand. Sunglasses, pink seashells, and stray sand grains rest casually along the wooden armrest. Leaning palm fronds sway left across dune grasses, while white surf rolls toward hazy clouds in the right background. Bright afternoon sun contrasts with cool umbrella shade as spray glimmers in a slightly low wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven straw tote and lemonade glass in sand",
+        "bbox": [
+          0.54,
+          0.68,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "leaning palm fronds and dune grasses on left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.84,
+          0.22
+        ]
+      },
+      {
+        "caption": "turquoise ocean surf and hazy summer clouds",
+        "bbox": [
+          0.08,
+          0.66,
+          0.44,
+          0.98
+        ]
+      }
+    ]
   }
 }

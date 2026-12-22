@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "muelsyse_arknights_museum_postcard",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2878,
   "createdAt": "2026-11-04T04:14:35.971176500+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:30:54.595389700+00:00",
   "data": {
     "id": "muelsyse_arknights_museum_postcard",
     "characterId": "muelsyse_arknights",
     "outfitId": "museum_scientist",
-    "title": "缪尔赛思 · 展厅的明信片",
+    "title": "缪尔赛思 · 自然博物馆商店挑拣植物明信片",
     "category": "泰拉日常",
-    "description": "她从架上抽出两张植物画，认真比较背面的说明，最后把其中一张递给你：“这张的叶形画得更准。”",
-    "location": "自然博物馆商店",
-    "action": "比较两张植物明信片",
+    "description": "上午明朗日光穿过落地橱窗洒进自然博物馆纪念品商店，缪尔赛思微微俯身在木质旋转明信片展示架前，双手并排举起两张印有灭绝古植物的精美明信片细细比对，眼角含着欣喜雀跃的笑意。身旁展台上码着微型生态玻璃瓶、干花压制书签与成摞植物野外图鉴，桌角放着小巧购物篮、圆珠笔与几张挑好的明信片，左侧阳光橱窗摆满绿植盆栽，右侧则是排满标本画框与纪念品的暖木展柜。",
+    "location": "自然博物馆纪念品商店明信片展架旁",
+    "action": "在自然博物馆商店木质展示架前微微俯身，双手举起两张植物明信片细细比对",
     "timeOfDay": "上午",
-    "lighting": "展厅柔光",
-    "camera": "中近景，明信片在画面前方",
-    "mood": "轻快",
+    "lighting": "上午橱窗明亮自然日光与展柜暖色射灯柔和混合",
+    "camera": "slightly elevated three-quarter view, candid wide shot, depth of field",
+    "mood": "明快清新充满好奇心的博物小店日常",
     "sceneTags": [
       "standing",
       "holding postcards",
@@ -26,32 +26,69 @@
       "soft light",
       "medium close-up"
     ],
-    "promptProse": "Standing beside a rotating display stand in a sunlit botanical museum gift shop, Muelsyse compares two beautifully printed postcards of extinct flora, holding them up to catch the window light. Surrounded by glass terrariums, pressed plant bookmarks, and shelves of nature field guides, she turns to the viewer with an earnest, enthusiastic discussion.",
-    "animaCaption": "Beside the rotating gift-shop rack, she holds two botanical postcards up to the light and turns with an eager smile. Soft morning window light brightens the glass terrariums and nature guides around her.",
+    "promptProse": "She leans slightly forward beside a wooden rotating postcard rack in a sunlit botanical museum gift shop, holding two finely printed botanical postcards side by side toward the window light as she compares their illustrations with an eager, delighted smile. Arranged along the display table beside her are miniature glass moss terrariums, laminated pressed-leaf bookmarks, and neat stacks of illustrated field guides. A small woven shopping basket holding a few already-chosen cards, a stray wooden pencil, and a paper receipt sit near the counter corner. Bright floor-to-ceiling storefront windows lined with potted ferns flood the left side with crisp daylight, while warm oak shelves of framed plant prints and ceramic planters recede softly on the right. Natural morning sunlight catches the glossy card edges and glass terrariums; framed from a slightly elevated three-quarter candid wide angle.",
+    "animaCaption": "Leaning forward beside a wooden postcard rack in a sunlit botanical museum shop, she holds two printed plant postcards side by side to compare their details with a delighted smile. Miniature glass terrariums, pressed-leaf bookmarks, stacked field guides, and a small shopping basket with chosen cards line the wooden display table. Bright storefront windows with potted ferns illuminate the left side while warm oak shelves of framed botanical prints recede on the right. Crisp morning daylight glints off the glossy postcards and glass jars, shot from a slightly elevated three-quarter candid wide angle.",
     "promptTokens": [
-      "standing",
+      "leaning forward",
+      "looking at postcard",
       "holding postcard",
-      "postcards",
-      "botanical illustration",
-      "smile",
-      "looking at viewer",
+      "delighted smile",
+      "postcard rack",
+      "botanical prints",
+      "glass terrarium",
+      "bookmarks",
+      "field guides",
+      "shopping basket",
+      "wooden display table",
       "museum shop",
-      "terrarium",
-      "shelves",
+      "gift shop",
+      "potted ferns",
+      "framed prints",
+      "storefront window",
+      "indoors",
       "morning",
-      "window light",
-      "soft lighting",
+      "bright daylight",
+      "warm shop lighting",
+      "slightly elevated angle",
       "three-quarter view",
-      "medium shot",
-      "depth of field"
+      "candid wide shot",
+      "depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.09,
+      0.48,
+      0.98,
+      0.9
+    ],
+    "mossObjects": [
+      {
+        "caption": "Wooden rotating postcard stand filled with colorful illustrated botanical postcards beside a sunlit window.",
+        "bbox": [
+          0.14,
+          0.08,
+          0.92,
+          0.44
+        ]
+      },
+      {
+        "caption": "Miniature glass moss terrariums, stacked nature field guides, and a small woven shopping basket on a display table.",
+        "bbox": [
+          0.56,
+          0.68,
+          0.98,
+          0.98
+        ]
+      }
+    ]
   }
 }

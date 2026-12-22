@@ -1,42 +1,58 @@
 {
   "kind": "blueprint",
   "id": "d_wife_bridal_bed_true_confession",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2177,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-11-22T03:44:26.342520+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "d_wife_bridal_bed_true_confession",
     "characterId": "d_killer_wife",
     "outfitId": "bridal_white_silk_peignoir",
-    "title": "D · 新婚卧榻的白丝睡袍独白",
+    "title": "D · 晨光白榻的安静誓约",
     "category": "私密温存",
-    "description": "静谧卧室内只有床头一盏泛黄的小台灯亮着。D身穿纯白色的半透真丝晨袍坐在床沿，黑色短斧静静藏在床头柜暗格。她解开晨袍系带，露出雪白精致的锁骨与腰线，双手交叠放在膝头。杀手冰冷的防备在这一刻彻底消融，红眸深情地仰望着你，仿佛在无声诉说着愿将灵魂托付的誓约。",
-    "recommendedSize": "832x1216",
-    "location": "intimate sunlit bedroom with billowing sheer curtains",
-    "action": "杀手冰冷的防备在这一刻彻底消融，红眸深情地仰望着你，仿佛在无声诉说着愿将灵魂托付的誓约",
+    "description": "清晨柔软的阳光穿透轻飘的白纱窗帘，洒满整洁素雅的卧室大床。她安静侧卧在松软枕畔，长发铺陈在纯白亚麻布上，视线越过床尾柔和投向窗外随风摇曳的树影，仿佛将一切防备尽数放下。",
+    "recommendedSize": "1536x960",
+    "location": "白纱帘轻扬的明亮晨间卧室大床",
+    "action": "侧卧在阳光洒落的松软枕畔，目光柔和越过床尾望向窗外树影",
     "timeOfDay": "morning",
-    "lighting": "intimate soft amber bedside lamp casting long gentle shadows",
-    "camera": "eye level, medium shot",
-    "mood": "动情与神圣",
-    "promptProse": "Sitting quietly on the edge of the bed inside an intimate bedroom, D wears a bridal-white translucent silk peignoir edged with scalloped French lace parted softly at the collar. Her unguarded purple eyes meet the viewer with calm, heartfelt devotion under soft amber bedside lamplight.",
+    "lighting": "清亮柔和的朝阳穿透白纱帘，把室内染成通透的暖白与淡金色",
+    "camera": "略高侧向广角拍摄，前景枕畔白花轻虚，景深清雅",
+    "mood": "温柔澄明、仿佛尘埃落定般的安心晨光氛围",
+    "promptProse": "She reclines softly on her side across a broad white bed, resting her folded hands near her cheek on a crisp linen pillow while gazing peacefully toward billowing morning curtains. Smooth layered white sheets and a quilted cream blanket gather around her knees across the pale oak frame. Quiet bedside details include a ceramic vase holding fresh white roses, a silver wedding band resting beside a crystal tumbler, and a linen-bound notebook lying open. On the left towering sheer drapes sway gently over sun-dappled floorboards, while to the right a minimalist wooden wardrobe catches soft diagonal daylight. Airy golden sunlight tempers cool shadowed sheet folds as curtain fabric flutters smoothly in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "sitting",
-      "on bed",
-      "gentle smile",
-      "blush",
-      "looking at viewer",
-      "bedroom",
-      "sheer curtains",
-      "bedside lamp",
-      "warm amber light",
-      "soft shadows",
-      "quiet room",
-      "eye level",
-      "medium shot"
+      "reclining on bed",
+      "folded hands",
+      "looking out window",
+      "gazing aside",
+      "broad white bed",
+      "linen pillow",
+      "white sheets",
+      "cream blanket",
+      "oak bed frame",
+      "billowing sheer curtains",
+      "sunlit window",
+      "ceramic vase",
+      "white roses",
+      "crystal tumbler",
+      "linen notebook",
+      "wooden floorboards",
+      "minimalist wardrobe",
+      "golden morning light",
+      "cool linen shadows",
+      "airy atmosphere",
+      "gentle breeze",
+      "calm intimate mood",
+      "serene bedroom",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "morning",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seated quietly on the edge of the bed in a sheer bridal-white lace-trimmed silk peignoir parted softly at the collar, she gazes toward the viewer with unguarded, gentle devotion. Warm amber bedside lamplight casts long soft shadows across the billowing curtains.",
+    "animaCaption": "She reclines peacefully on a broad white bed, resting folded hands near her cheek while looking out toward swaying sheer curtains. Crisp linen pillows and a quilted cream blanket cover the pale oak frame. Small details include a ceramic vase of white roses, a glass water tumbler, and an open linen notebook. Tall sheer drapes flutter brightly over wood flooring on the left, while a minimalist wardrobe catches soft light on the right. Airy golden sunbeams meet cool sheet shadows as curtains move gently in a slightly elevated candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -53,6 +69,41 @@
       "collarbone",
       "barefoot"
     ],
-    "nsfwProse": "She wears a translucent bridal-white silk peignoir edged with scalloped French lace, draped loosely open at the collar over bare shoulders."
+    "nsfwProse": "She wears a translucent bridal-white silk peignoir edged with scalloped French lace, draped loosely open at the collar over bare shoulders.",
+    "mossCharacterBox": [
+      0.24,
+      0.22,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall billowing sheer curtains in sunlight",
+        "bbox": [
+          0.04,
+          0.02,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "vase with white roses on bedside table",
+        "bbox": [
+          0.46,
+          0.74,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "minimalist wooden wardrobe wall",
+        "bbox": [
+          0.08,
+          0.74,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

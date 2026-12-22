@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_morning_tea",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1762,
   "createdAt": "2026-10-25T10:00:00+00:00",
-  "updatedAt": "2026-11-26T17:17:07.929422400+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
     "id": "si_arknights_morning_tea",
     "characterId": "si_arknights",
     "title": "祀 · 晨光窗台沏一盏清茶",
     "category": "相伴日常",
-    "action": "坐在窗边木桌前双手推递热茶",
+    "action": "坐在晨光窗台木桌前双手轻捧冒热气的青瓷茶杯，侧望窗外晨景",
     "location": "基地生活区窗台",
     "timeOfDay": "清晨",
-    "lighting": "温暖柔和的侧向晨曦",
-    "camera": "medium shot",
-    "mood": "温馨恬静",
-    "description": "清晨基地生活区洒满金色晨光，祀拢了拢天青云纹盘扣茶服的宽袖，纤细的手指轻捏白瓷茶夹，将刚沏好的清茶推到你面前。澄净的蓝眸含着温软的笑意，青翠的龙角在晨曦中泛着剔透的微光——「新采的茶芽，水温正好，趁热尝尝吧。」",
+    "lighting": "清晨澄澈斜光透过玻璃窗洒在桌面，茶烟微亮，室内轮廓柔和通透",
+    "camera": "side-angled three-quarter candid wide shot framing window vista and warm cup",
+    "mood": "宁静、清透、温柔的清晨开端",
+    "description": "清晨柔和光线洒满生活区窗台，她安静坐在木桌前双手轻捧冒着细微热气的青瓷茶杯，侧望窗外清朗晨景与摇曳树梢。",
     "outfitId": "sfw_tea_cardigan",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -32,22 +32,75 @@
       "table"
     ],
     "promptTokens": [
-      "medium shot",
-      "sitting at table",
-      "holding teacup",
-      "offering tea",
-      "morning light",
-      "sunlight through window",
-      "wooden table",
-      "steaming teacup",
-      "gentle smile",
-      "looking at viewer",
-      "cozy atmosphere"
+      "sitting",
+      "cradling teacup",
+      "looking out window",
+      "looking sideways",
+      "celadon teacup",
+      "rising steam",
+      "glass teapot",
+      "tea leaves",
+      "bamboo saucer",
+      "ceramic lid",
+      "linen coaster",
+      "tea tin",
+      "wooden spoon",
+      "timber table",
+      "windowpanes",
+      "morning treetops",
+      "trailing plants",
+      "minimalist shelf",
+      "soft pillows",
+      "morning sunlight",
+      "golden glare",
+      "airy shadows",
+      "swaying leaves",
+      "peaceful morning",
+      "side-angled view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Si sits beside a sunlit window in a celadon silk modern hanfu cardigan with frog buttons, leaning forward slightly as she slides a steaming ceramic teacup across the wooden table with a gentle, warm smile.",
-    "animaCaption": "She slides the steaming teacup forward across the wooden table with both hands as sunlight slants through the window.",
+    "promptProse": "She sits peacefully at a narrow sunlit timber table beside the window, cradling a steaming celadon teacup in both hands while gazing sideways out at swaying morning treetops. A tall glass infusion pot filled with unfurling tea leaves rests beside a small bamboo saucer and a ceramic lid. Realistic morning clutter includes a slightly skewed linen coaster, a tiny tin caddy with its lid resting upright, and a stray wooden spoon. Wide clean windowpanes bathed in pale golden light frame the left side, while a minimalist indoor shelf with small trailing plants and soft pillows recedes along the right background. Bright morning glare kisses rising steam against cool airy shadows as leaves stir gently outside, composed from a side-angled three-quarter candid wide shot.",
+    "animaCaption": "She sits at a narrow sunlit table by the window, cradling a steaming celadon teacup while gazing sideways at morning treetops. A glass tea pot with unfurling leaves, bamboo saucer, and ceramic lid sit beside her. A skewed linen coaster, open tea tin, and wooden spoon clutter the corner. Bright clean windowpanes line the left while a minimalist shelf with trailing plants sits right. Crisp golden light shines through rising steam in a side-angled three-quarter wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide windowpanes opening onto sunlit morning treetops",
+        "bbox": [
+          0.02,
+          0.02,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "a glass infusion teapot and open tea tin on the sunlit table",
+        "bbox": [
+          0.58,
+          0.14,
+          0.88,
+          0.42
+        ]
+      },
+      {
+        "caption": "a minimalist wall shelf holding small trailing green plants",
+        "bbox": [
+          0.12,
+          0.72,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

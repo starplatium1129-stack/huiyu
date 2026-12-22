@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "utaha_nsfw_senpai_straddle",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1436,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:25:49.757873800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "utaha_nsfw_senpai_straddle",
-    "title": "霞之丘诗羽 · 深夜书房·半解黑蕾丝与踩椅褪袜",
+    "title": "霞之丘诗羽 · 深夜书房的转椅小憩",
     "category": "私密写真",
     "characterId": "kasumigaoka_utaha",
-    "description": "截稿后的深夜书房静谧无声，桌边散落着厚厚的手稿与半杯红酒，黄铜台灯散发着温暖柔和的琥珀色光芒。诗羽有些慵懒地深陷在深色真皮转椅中，身上的纯黑蕾丝吊带微松，细肩带滑落至一侧臂弯，勾勒出丰满雪白的胸脯与精致锁骨。她一条修长饱满的美腿踩在转椅边缘，大腿内侧受力陷出极其迷人的软肉弧度；白皙修长的指尖正优雅地卷着薄透的黑色连裤袜边缘，顺着小腿线条缓缓褪至脚踝。另一只脚半勾着黑色尖头细高跟鞋，红酒般的绯红双瞳在微乱的黑长直发丝间带着三分醉意与狡黠微笑着注视着你——「霞诗子老师今晚的特别取材……可不准移开视线哦，后辈君。」",
-    "location": "深夜公寓书房，暖黄台灯照亮的真皮转椅旁",
-    "action": "斜倚真皮转椅，单腿屈膝踩在椅沿，大腿受力微陷，修长指尖将透肉黑丝缓缓褪至脚踝，红瞳微醺戏谑回眸",
+    "description": "深夜温暖台灯照亮的书房内，她斜倚在真皮转椅上，单脚轻抵椅沿，侧眸望向桌面上铺开的稿纸。",
+    "location": "深夜现代公寓书房，真皮转椅、胡桃木书桌与暖黄台灯",
+    "action": "斜倚在真皮转椅靠背上，单腿自然屈起轻靠在椅沿旁，视线偏往书桌上摊开的笔记本与台灯",
     "timeOfDay": "深夜",
-    "lighting": "warm amber brass desk lamp, soft atmospheric shadow, golden skin highlights",
-    "camera": "from below, full body",
-    "mood": "知性微醺、毒舌慵懒、压倒性进攻与从容挑逗",
-    "recommendedSize": "1152x1536",
+    "lighting": "暖黄台灯集中照亮稿纸与桌案，窗外深蓝夜色柔和退入背景",
+    "camera": "略高角度四分之三广角取景，细腻浅景深",
+    "mood": "慵懒、知性、微暖、沉静",
+    "recommendedSize": "1536x960",
     "adult": true,
     "adultEligibility": "adult",
     "sampleRating": "R15",
@@ -43,22 +43,34 @@
       "night",
       "intimate"
     ],
-    "promptProse": "Viewed from a low vertical angle in a hushed late-night study bathed in amber light from a brass desk lamp, Utaha leans back in her leather swivel chair beside stacked manuscripts and red wine, eyeing the viewer with a tipsy, teasing smile.",
+    "promptProse": "She leans comfortably back in a tufted dark leather swivel chair with one knee tucked casually near the seat edge, looking off to the side toward manuscript pages spread beneath the warm desk lamp. A dark walnut study desk displays an articulated brass lamp, an open silver laptop, and a porcelain coffee mug resting on a folded linen cloth. Crumpled sticky notes, two capped gel pens, a small hardcover thesaurus, and a nearly empty glass bottle clutter the desk margin. Tall bookshelves tightly packed with literature volumes line the left wall, while Venetian blinds partly cover a quiet night window showing distant bokeh lights in the right background. Focused golden desk lamplight casts crisp shadows against cool midnight blue tones as faint steam curls upward in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "reclining",
-      "office chair",
-      "leg up",
-      "smirk",
-      "blush",
-      "looking at viewer",
-      "study",
-      "manuscripts",
-      "wine glass",
-      "desk lamp",
-      "warm lighting",
-      "night",
-      "from below",
-      "full body"
+      "leaning back",
+      "leather swivel chair",
+      "knee tucked up",
+      "looking to the side",
+      "study room",
+      "walnut desk",
+      "brass desk lamp",
+      "manuscript pages",
+      "open laptop",
+      "porcelain coffee mug",
+      "folded linen cloth",
+      "sticky notes",
+      "gel pens",
+      "thesaurus",
+      "glass bottle",
+      "crowded bookshelves",
+      "venetian blinds",
+      "night window",
+      "bokeh lights",
+      "warm desk lamplight",
+      "midnight blue shadows",
+      "coffee steam",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
     "nsfwTokens": [
@@ -72,7 +84,42 @@
       "dangling shoe"
     ],
     "nsfwProse": "Her black eyelash-lace camisole has slipped below her bare breasts while both hands slowly peel sheer black pantyhose down her raised leg and her other foot dangles a pointed black stiletto heel.",
-    "animaCaption": "Reclining lazily in a dark leather study chair beside scattered manuscripts and a half-finished glass of red wine, she props one foot on the seat edge to roll her sheer black pantyhose toward her ankle while her black lace camisole rests slipped below her bare breasts.",
-    "compositionIntent": "single"
+    "animaCaption": "She leans back in a dark leather swivel chair with one knee tucked up, looking aside at manuscript pages. A walnut desk holds a brass lamp, an open laptop, and a porcelain mug atop a folded linen cloth. Sticky notes, gel pens, a small thesaurus, and a glass bottle clutter the desk margin. Crowded bookshelves line the left wall, while blinds cover a night window with bokeh lights on the right. Golden lamplight contrasts with midnight shadows as steam curls in a slightly elevated three-quarter view, candid wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.87,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "Brass desk lamp lighting open laptop and manuscript pages",
+        "bbox": [
+          0.42,
+          0.04,
+          0.84,
+          0.26
+        ]
+      },
+      {
+        "caption": "Tall wooden bookshelves filled with stacked literature",
+        "bbox": [
+          0.04,
+          0.02,
+          0.42,
+          0.21
+        ]
+      },
+      {
+        "caption": "Venetian blinds covering night window with bokeh lights",
+        "bbox": [
+          0.06,
+          0.75,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

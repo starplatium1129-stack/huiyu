@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "pozyomka_arknights_pencil_box",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2927,
   "createdAt": "2026-11-04T04:26:05.975831300+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "pozyomka_arknights_pencil_box",
     "characterId": "pozyomka_arknights",
     "outfitId": "official_standard",
     "title": "鸿雪 · 一盒削好的铅笔",
     "category": "泰拉日常",
-    "description": "她翻看铅笔盒上的标记，选了一盒更适合画草图的，又请店员另外包好，打算送给朋友。",
-    "location": "文具店",
-    "action": "比较两盒不同硬度的铅笔",
+    "description": "上午阳光清朗的街角文具店内，原木货架陈列着整齐笔盒与笔记本，她蹲身在陈列台旁，手托两盒不同硬度的铅笔低头仔细比对。",
+    "location": "温馨明亮的木质文具店，陈列柜台、彩色笔筒与手账货架",
+    "action": "轻蹲在低矮木质展示台前，双手分别捧着两盒削好的铅笔，垂眸认真端详笔芯标号",
     "timeOfDay": "上午",
-    "lighting": "店窗日光",
-    "camera": "中近景，铅笔盒清晰",
-    "mood": "认真",
+    "lighting": "临街橱窗洒入清透上午日光，柔和提亮原木纹理与彩纸光泽",
+    "camera": "略高的斜侧广角构图，自然纳入整排文具陈列与窗光",
+    "mood": "轻松、细致、充满生活小确幸",
     "sceneTags": [
       "standing",
       "holding pencil box",
@@ -26,31 +26,80 @@
       "window light",
       "medium close-up"
     ],
-    "promptProse": "In an upscale boutique stationery shop filled with bespoke paper and artists' tools, Pozyomka thoughtfully examines an opened cedar wood box containing freshly sharpened graphite sketching pencils of varying hardness. Sunlight illuminates glass display cases of sealing waxes, imported inks, and her connoisseur-like appraisal of the fine artist materials.",
-    "animaCaption": "In a quiet stationery shop beside glass display cases, she opens a cedar pencil box to compare freshly sharpened sketching pencils. Crisp morning window light glints over rows of ink bottles and fine paper.",
+    "promptProse": "She crouches comfortably beside a low pine display table inside the sunlit stationery shop, looking down intently as she compares two open tin boxes of freshly sharpened wooden pencils. Neat stacks of linen-bound notebooks, ceramic jars filled with fountain pens, and sample swatch cards spread across the tabletop in front of her. Everyday shop details include a small brass sharpener dish, rolled kraft wrapping twine, and handwritten price tags clipped along the shelf lip. On the left, tall wooden pegboards display rulers, erasers, and ink bottles, while the right frames the storefront glass window looking out onto quiet morning cobblestones. Bright natural daylight washes softly across cedar shavings and matte paper textures, captured in a slightly elevated three-quarter wide shot with gentle depth of field.",
+    "animaCaption": "She crouches beside a low pine display table in the stationery shop, looking down while comparing two open tins of sharpened pencils. Linen notebooks, ceramic pen jars, and swatch cards cover the tabletop. A brass sharpener dish, kraft twine, and handwritten price tags rest on the shelf lip. Wooden pegboards hold rulers and ink on the left while the bright storefront window faces morning cobblestones on the right. Crisp daylight highlights matte paper in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "standing",
-      "stationery shop",
-      "holding pencil",
-      "pencil case",
-      "pencils",
-      "display case",
+      "crouching",
       "looking down",
-      "focused",
-      "indoors",
-      "morning",
-      "window light",
-      "soft daylight",
-      "upper body",
-      "three-quarter view"
+      "off-camera gaze",
+      "comparing pencils",
+      "wooden pencil tins",
+      "sharpened pencils",
+      "pine display table",
+      "linen notebooks",
+      "ceramic pen jars",
+      "fountain pens",
+      "swatch cards",
+      "brass sharpener",
+      "kraft twine",
+      "handwritten price tags",
+      "wooden pegboard",
+      "ink bottles",
+      "stationery shop interior",
+      "storefront window",
+      "morning cobblestones",
+      "bright natural daylight",
+      "warm wood grain",
+      "matte paper texture",
+      "soft shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cozy retail atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
       "daily"
     ],
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.9,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "pine display table with notebooks and pen jars",
+        "bbox": [
+          0.56,
+          0.56,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "wooden pegboard wall holding ink bottles and rulers",
+        "bbox": [
+          0.12,
+          0.04,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "bright storefront window overlooking cobblestones",
+        "bbox": [
+          0.1,
+          0.62,
+          0.52,
+          0.96
+        ]
+      }
+    ]
   }
 }

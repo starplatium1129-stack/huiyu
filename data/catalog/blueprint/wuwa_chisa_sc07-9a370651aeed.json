@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_chisa_sc07",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3907,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:11:35.216433100+00:00",
   "data": {
-    "action": "坐于书桌旋转椅双腿微并，轻捏睡衣领口脸红凝视",
+    "action": "坐于暖黄台灯下的书桌转椅上，低头整理翻开的笔记本与钢笔",
     "adult": false,
-    "animaCaption": "Seated in a desk chair beside a warm bedside lamp in her dormitory room, her crimson-piped ivory silk pajama shirt is unbuttoned at the collar as she looks over with rosy cheeks.",
-    "camera": "中景，平视",
+    "animaCaption": "She sits in a cushioned swivel chair beneath a glowing desk lamp, looking down quietly while straightening an open notebook and fountain pen. An articulated metal lamp, a warm ceramic mug, and a small digital clock occupy the birch desktop. Binder clips, a roll of masking tape, and a tucked memo note clutter the front corner. Mounted wall shelves hold paperbacks on the right, while a dark reflective window frames the left background. Amber desk light contrasts with cool midnight-blue shadows in a slightly elevated three-quarter candid wide shot.",
+    "camera": "斜侧略高宽景，近景台灯与书架微虚",
     "category": "索拉里斯私密",
     "characterId": "chisa_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "r15_intimate"
     ],
-    "description": "深夜学生宿舍暖黄台灯下，千咲穿着绯红滚边象牙白真丝睡衣衬衫，纽扣解开几颗露出白皙锁骨与修长双腿，坐在椅上害羞低头。",
+    "description": "深夜安静的宿舍里，她坐在暖黄台灯照亮的转椅上微微低头，双手细心整理着翻开的笔记本与黑色钢笔。",
     "id": "wuwa_chisa_sc07",
-    "lighting": "书桌护眼台灯暖黄聚光与窗外深蓝夜色",
-    "location": "星炬学院宿舍深夜书桌旁",
+    "lighting": "暖黄台灯光束聚焦桌面笔记，与窗外深蓝夜色形成温柔冷暖反差",
+    "location": "宿舍深夜书桌旁",
     "mature": false,
-    "mood": "纯情腼腆",
+    "mood": "安宁、专注、深夜温柔",
     "negativeTokens": [
       "nude",
       "explicit"
@@ -29,29 +29,40 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "dorm_silk_pajama_shirt_r15",
-    "promptProse": "In the warm pool of light from her dormitory desk lamp, Chisa sits in a crimson-piped ivory silk pajama shirt worn loosely unbuttoned at the neck, blushing softly as she meets your eyes.",
+    "promptProse": "She sits angled in a cushioned swivel chair under a warm glowing desk lamp, looking down gently while aligning an open lined notebook beside a capped fountain pen. A sleek articulated metal lamp, a small ceramic mug of herbal tea, and a compact desk clock sit arranged across the birch wood desktop. Two loose binder clips, a half-used roll of masking tape, and a folded memo slip clutter the edge near her wrist. Compact wall shelves filled with paperbacks line the right background, while a dark dorm window streaked with faint reflections anchors the left side. Cozy golden task light contrasts sharply against cool slate-blue midnight shadows as gentle steam rises in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "long hair",
-      "blunt bangs",
-      "red hair ribbon",
-      "white shirt",
-      "pajamas",
-      "red trim",
-      "unbuttoned",
-      "bare thighs",
-      "sitting",
-      "desk chair",
-      "hand near collar",
-      "blush",
-      "slight smile",
-      "looking at viewer",
-      "dormitory room",
-      "desk lamp",
-      "warm lighting",
-      "night",
-      "medium shot"
+      "sitting in swivel chair",
+      "organizing notebook",
+      "looking down",
+      "off-camera gaze",
+      "photo background",
+      "late night dorm room",
+      "birch wood desk",
+      "articulated desk lamp",
+      "open lined notebook",
+      "fountain pen",
+      "ceramic tea mug",
+      "compact desk clock",
+      "binder clips",
+      "masking tape",
+      "folded memo slip",
+      "wall bookshelves",
+      "paperback books",
+      "dark night window",
+      "glass reflections",
+      "amber task light",
+      "midnight-blue shadows",
+      "curling tea steam",
+      "quiet study",
+      "cozy solitude",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "intimate glow",
+      "realistic interior"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "sitting",
@@ -67,6 +78,41 @@
       "medium shot"
     ],
     "timeOfDay": "深夜",
-    "title": "千咲 · 宿舍书桌台灯下象牙白真丝睡衣微敞"
+    "title": "千咲 · 宿舍书桌台灯下的深夜整理",
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.89,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "articulated metal desk lamp casting warm light over mug",
+        "bbox": [
+          0.16,
+          0.04,
+          0.72,
+          0.27
+        ]
+      },
+      {
+        "caption": "wall bookshelf holding neat rows of paperback books",
+        "bbox": [
+          0.08,
+          0.7,
+          0.56,
+          0.96
+        ]
+      },
+      {
+        "caption": "small desk clock and binder clips on right desk corner",
+        "bbox": [
+          0.64,
+          0.71,
+          0.93,
+          0.95
+        ]
+      }
+    ]
   }
 }

@@ -1,40 +1,55 @@
 {
   "kind": "blueprint",
   "id": "pc_mash_kyrielight_shield_drill_target_reset",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 3929,
   "createdAt": "2026-11-26T14:45:50.125803100+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
     "id": "pc_mash_kyrielight_shield_drill_target_reset",
     "characterId": "mash_kyrielight",
     "outfitId": "combat_armor",
     "title": "玛修 · 练习场的盾尖和粉笔线",
     "category": "战斗训练",
-    "description": "训练暂停后，玛修把大盾的底尖靠在粉笔线上，弯身把滚到脚边的训练标靶捡起来。顶灯压出黑曜胸甲的紫边和钢靴每一片活动甲。她重新摆正标靶，准备从同一个位置练下一组防守。",
+    "description": "日间室内防护训练区整洁宽敞，她半跪在粉笔划出的校准线旁一手稳扶巨型金属盾边缘，另一手拾起倒地的训练标靶。",
     "location": "迦勒底室内防护训练区",
-    "action": "把大盾底尖停在粉笔线上，一手扶盾，另一手收回掉落的训练标靶。",
+    "action": "单膝跪在地面粉笔标记线旁，一手稳稳扶住倚地的大盾，另一手俯身收回掉落的训练标靶",
     "timeOfDay": "日间",
-    "lighting": "overhead light",
-    "camera": "full body, from below",
-    "mood": "坚定",
+    "lighting": "高挑金属顶灯洒下明亮清冷白光，盾面金属棱角与粉笔线清晰利落",
+    "camera": "低角度斜侧广角拍摄，纳入巨盾体量与开阔训练馆纵深",
+    "mood": "严谨踏实、专注认真、井然有序",
     "promptTokens": [
-      "standing",
-      "bending over",
-      "shield",
-      "holding shield",
-      "reaching",
-      "target",
-      "training room",
-      "chalk line",
-      "indoors",
-      "overhead lighting",
-      "soft lighting",
-      "full body",
-      "from below"
+      "kneeling",
+      "looking down",
+      "massive steel shield",
+      "practice target disc",
+      "chalk calibration line",
+      "training bay floor",
+      "timer console",
+      "wooden target frame",
+      "foam baton rack",
+      "chalk dust",
+      "rubber floor scuffs",
+      "coiled cable",
+      "concrete blast wall",
+      "observation glass",
+      "numbered floor markers",
+      "brushed metal",
+      "industrial LED lights",
+      "cool daylight",
+      "crisp specular highlights",
+      "slate shadows",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "candid framing",
+      "sci-fi training room",
+      "disciplined focus",
+      "clean geometry",
+      "spacious interior"
     ],
-    "promptProse": "Between repetitions, she sets the point of her large shield on a chalk line and stoops to pick up the practice target at her foot. Overhead light keeps both the chalk mark and the target in view.",
-    "animaCaption": "Bracing the tip of her large shield along the chalk line, she stoops with one hand to pick up a fallen practice target. Cool overhead training-room lights catch the violet trim across her obsidian armor.",
+    "promptProse": "She kneels carefully on one knee beside a crisp white chalk calibration line across the training bay floor, looking downward as one hand steadies a massive steel shield edge and the other retrieves a fallen practice target disc. A padded wooden training frame, a digital timer console, and a neat metal rack of foam batons line the perimeter behind her. Faint white chalk dust, scuffed rubber mat marks, and a coiled diagnostic cable scatter near the heavy steel base. Reinforced concrete blast walls angle along the left side, numbered floor bay markers stretch across the right mat, and illuminated observation glass glows calmly in the high background. Cool overhead industrial LEDs bounce crisp specular highlights off brushed metal against deep slate floor shadows, captured in a low-angle three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She kneels on one knee beside a white chalk line on the training floor, gazing down while steadying a giant metal shield and picking up a fallen target disc. A wooden target frame, a timer console, and a rack of foam batons sit neatly along the bay edge. Chalk dust, rubber floor scuffs, and a coiled cable lie near the heavy shield tip. Reinforced concrete walls frame the left, numbered floor lines stretch right, and high glass observation windows glow behind. Bright industrial lighting casts crisp highlights across brushed steel and slate shadows, framed in a low-angle wide shot.",
     "sceneTags": [
       "shield",
       "holding_shield",
@@ -52,6 +67,41 @@
     "adult": false,
     "sampleRating": "SFW",
     "compositionIntent": "single",
-    "recommendedSize": "1152x1536"
+    "recommendedSize": "1536x960",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "massive brushed steel shield resting on the chalk line",
+        "bbox": [
+          0.22,
+          0.56,
+          0.88,
+          0.82
+        ]
+      },
+      {
+        "caption": "fallen practice target disc near white chalk dust",
+        "bbox": [
+          0.68,
+          0.16,
+          0.84,
+          0.34
+        ]
+      },
+      {
+        "caption": "digital timer console mounted near the edge",
+        "bbox": [
+          0.34,
+          0.08,
+          0.62,
+          0.24
+        ]
+      }
+    ]
   }
 }

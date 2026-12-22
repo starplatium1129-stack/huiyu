@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_r18_queen_chamber",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 998,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
   "data": {
-    "action": "落地窗台前立姿伸手回眸微笑",
+    "action": "斜倚在落地窗前的软垫矮榻上，一手轻搭雕刻窗框，偏头安静望向晨雾渐散的远山",
     "adult": true,
     "adultArtistHint": "@atdan",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "full body, eye-level side three-quarter view",
+    "camera": "略高的斜侧广角构图，凸显高挑落地窗与宏伟宫廷内景的柔美纵深",
     "category": "成人",
     "characterId": "krista_lenz",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "王宫高大拱形落地窗前，明亮清澈的晨光倾泻，希斯特里亚金发如金丝散落，娇小玲珑的女神身姿立于晨光窗前，在透亮日光中散发着圣洁纯美的光彩，蔚蓝眼眸满含爱意微笑着伸出手。",
+    "description": "清晨的王宫寝殿洒满柔和金色曦光，她倚坐在高大落地窗前的软垫坐榻上，双手轻交叠于窗台边，偏头静静凝望远处云雾散开的山谷。",
     "id": "krista_lenz_r18_queen_chamber",
     "kreaStyleHint": "",
-    "lighting": "高大拱形落地窗倾泻的明亮金色晨曦与透亮漫射日光",
-    "location": "王宫阳光寝殿",
-    "mood": "圣洁依恋",
+    "lighting": "初升晨光穿过轻薄白纱倾泻而入，把深色雕花地板与软垫染上一层金辉",
+    "location": "晨曦初照的王宫阳光寝殿窗前",
+    "mood": "晨曦纯净、静谧柔美、优雅安然",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -29,21 +29,36 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Historia looks back from the arched window, smiling and extending a hand toward the viewer. Morning light catches her blonde hair; the window recess and shaded floor recede into the palace chamber.",
+    "promptProse": "She sits comfortably along a cushioned window daybed beside towering palace glass doors, looking away into morning mist across distant hills while one hand rests lightly on the sill. Foreground props include a soft blanket draped over the cushion edge, a gilded ceramic teacup, and a small brass bedside bell. Subtle chamber clutter remains serene with an open leather-bound journal, a silver letter opener, and drifted white blossoms near the baseboard. Heavy pale silk drapes frame the left archway while golden dawn mist rises softly above royal gardens beyond the right panes. Warm sunrise gold contrasts delicately with cool indigo room corners as gossamer curtains drift inward, captured in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
-      "standing",
-      "reaching out",
-      "looking back",
-      "arched window",
-      "palace",
-      "morning light",
-      "smile",
-      "shaded floor"
+      "sitting on daybed",
+      "looking away",
+      "palace chamber",
+      "tall glass window",
+      "soft blanket",
+      "gilded teacup",
+      "brass bell",
+      "leather journal",
+      "silver letter opener",
+      "blossom petals",
+      "pale silk drapes",
+      "dawn mist",
+      "royal gardens",
+      "distant hills",
+      "golden sunrise",
+      "indigo corners",
+      "drifting curtains",
+      "quiet morning",
+      "refined elegance",
+      "soft glow",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "delicate highlights",
+      "classical fantasy"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "palace",
@@ -59,7 +74,42 @@
       "daylight"
     ],
     "timeOfDay": "清晨",
-    "title": "希斯特里亚 · 王宫落地窗晨曦",
-    "animaCaption": "She offers her hand toward the viewer from the arched window."
+    "title": "希斯特里亚 · 王宫落地窗的晨曦",
+    "animaCaption": "She sits on a cushioned window daybed beside tall palace glass, looking away into morning mist over distant hills. A soft blanket, gilded teacup, and brass bell rest in the foreground. A leather journal and letter opener sit neatly nearby. Pale silk drapes anchor the left while dawn gardens glow outside on the right. Warm sunrise gold meets cool indigo corner shadows as light gossamer curtains drift gently inward on dawn air, framed in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.14,
+      0.34,
+      0.9,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "soft blanket draped across cushioned daybed",
+        "bbox": [
+          0.66,
+          0.06,
+          0.94,
+          0.38
+        ]
+      },
+      {
+        "caption": "gilded teacup and small brass bell",
+        "bbox": [
+          0.6,
+          0.66,
+          0.84,
+          0.88
+        ]
+      },
+      {
+        "caption": "tall glass window glowing with dawn mist",
+        "bbox": [
+          0.1,
+          0.68,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

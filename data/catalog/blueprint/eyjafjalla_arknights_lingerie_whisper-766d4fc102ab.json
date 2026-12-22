@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_lingerie_whisper",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3235,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
   "data": {
     "id": "eyjafjalla_arknights_lingerie_whisper",
     "characterId": "eyjafjalla_arknights",
-    "title": "艾雅法拉 · 听力受损后的温柔探身倾听",
+    "title": "艾雅法拉 · 观测病房的温柔倾听",
     "category": "私密内衣",
-    "action": "坐在床边将身体微微向前倾靠，一只小手轻拢耳畔，粉眸专注地注视你的口型，脸上满是令人怜惜的温婉与专注",
-    "location": "罗德岛医疗观测区单人病房床榻旁",
+    "action": "坐在床沿微微前倾，一手轻拢耳畔，温柔注视床头手写便签与桌面",
+    "location": "医疗观测区单人病房的整洁床榻旁",
     "timeOfDay": "睡前",
-    "lighting": "床头台灯散发出的柔和奶油色暖光，将粉色羊毛开衫与棉质睡裙衬托得格外温软治愈",
-    "camera": "充满细腻情感的近景平视微俯，捕捉少女因听觉受损而极其专注又温柔动人的神情",
-    "mood": "温婉纤柔、让人心疼的坚强与纯粹的信赖依恋",
+    "lighting": "床头阅读灯散发出温润柔和的米白光晕，与窗外夜色形成宁静反差",
+    "camera": "略高侧向三分之二广角，前景医疗推车一角微虚，景深清晰",
+    "mood": "令人怜惜、专注温婉又安心的睡前静谧氛围",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
-    "description": "夜深人静的医疗隔离单人房。矿石病晚期的艾雅法拉刚结束日常声波理疗，换上一件淡粉色的软羊毛针织开衫与纯棉衬裙。两只可爱的绵羊卷角倚在软枕旁。看见前辈走入房间，她连忙坐直身子，一只柔荑轻轻拢在耳后，将脸庞轻轻向前探出，粉紫色的眼眸极其认真地凝视着你的嘴唇。她微微一笑，声音软糯而清甜——「前辈……抱歉，今晚耳朵里火山的杂音又有点吵呢。可以请您……坐得离艾雅法拉更近一点说话吗？」",
+    "description": "安静整洁的医疗观测区单人病房里，床头柔光灯照亮淡白色床榻。她坐在床沿把身体微微前倾，一只小手轻拢在耳畔，温柔专注的目光安静停留在近旁桌面的手写便签与笔记本上。",
     "outfitId": "soft_nightdress",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,21 +39,36 @@
     "promptTokens": [
       "sitting on bed",
       "leaning forward",
-      "hand cupping ear",
-      "looking at viewer",
-      "gentle smile",
-      "sheep horns",
-      "medical room",
-      "bedside lamp",
-      "soft pillows",
-      "warm bedside lamplight",
-      "soft cream lighting",
+      "hand near ear",
+      "looking down",
+      "gazing aside",
+      "single room bed",
+      "white sheets",
+      "folded knit blanket",
+      "rolling tray table",
+      "open notepad",
+      "lidded ceramic mug",
+      "dried wildflowers",
+      "glass jar",
+      "pen pouch",
+      "wall reading lamp",
+      "beige paneling",
+      "closed window blinds",
+      "compact shelf",
+      "warm reading light",
+      "cool slate shadows",
+      "clean medical room",
+      "gentle attentive mood",
+      "slightly elevated angle",
       "three-quarter view",
-      "close-up"
+      "candid wide shot",
+      "depth of field",
+      "bedtime",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Eyjafjalla sitting gently on her bedside in the Rhodes Island medical wing. She wears a cozy pale-pink fluffy wool cardigan layered over a modest white cotton slip dress, with her spiraled sheep horns resting against her soft curls. Leaning forward with one hand cupping her ear to listen with heartwarming dedication, her pink eyes convey fragile, unwavering affection.",
-    "animaCaption": "Perched on the bedside in a soft pink cardigan over a lacy white cotton slip, she leans forward cupping one ear to read your lips. Warm lamplight softens her bare collarbone and tender smile.",
+    "promptProse": "She sits perched gently near the side of a tidy single medical room bed, leaning slightly forward with one hand cupped delicately behind her ear while looking down thoughtfully at an open handwritten notepad on the rolling tray. Crisp white sheets and a neatly folded pale knit blanket rest smoothly behind her against the quiet padded headboard. Realistic room details include a lidded ceramic mug, a small glass jar holding dried wildflowers, and a soft fabric pen pouch. On the left a soft-shaded wall lamp warms pale beige paneling, while to the right closed blinds cover a dark evening window beside a compact monitoring shelf. Gentle warm bedside illumination softens cool slate shadows across the clean floor as a single notepad page turns slightly in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "She sits gently on the edge of a tidy single bed, leaning forward with one hand cupped near her ear while gazing at an open notepad on the rolling tray. Crisp white bedding and a folded pale blanket line the headboard. Everyday details include a lidded ceramic mug, dried wildflowers in a glass jar, and a pen pouch. A warm wall lamp lights beige paneling on the left, while closed blinds and a small shelf rest on the right. Soft warm reading light contrasts with quiet slate shadows as a notebook page lifts gently in a slightly elevated candid wide shot.",
     "nsfwTokens": [
       "pastel pink knit cardigan",
       "white cotton slip",
@@ -61,6 +76,41 @@
       "bare shoulders",
       "collarbone"
     ],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.14,
+      0.26,
+      0.9,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "rolling tray table with notepad and mug",
+        "bbox": [
+          0.54,
+          0.64,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "warm-shaded wall reading lamp",
+        "bbox": [
+          0.12,
+          0.04,
+          0.44,
+          0.22
+        ]
+      },
+      {
+        "caption": "closed blinds and compact room shelf",
+        "bbox": [
+          0.1,
+          0.72,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

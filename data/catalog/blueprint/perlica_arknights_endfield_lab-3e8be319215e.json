@@ -1,42 +1,59 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_endfield_lab",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 712,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
   "data": {
-    "action": "站在全息投影前核对数据",
-    "camera": "medium shot",
+    "action": "俯身实验台单手轻触耳麦核对全息能源网数据",
+    "camera": "略高斜侧广角抓拍，将全息网、实验台与机械臂一并收入",
     "category": "塔罗斯科幻",
     "characterId": "perlica_arknights",
     "coverageTags": [
       "iconic"
     ],
-    "description": "终末地工业先遣基地核心实验室内，身为监管人的佩丽卡正伫立在巨大的全息三维星图投影前，神情严谨专注地校对着开拓区源石能源的输送网络数据。她扶了扶耳侧的通讯发饰转过身——「管理员，塔罗斯II星域的基础设施建设进度已达标，下一阶段的拓荒方案需要您的最终授权。」",
+    "description": "冷冽高科技的终末地实验室内，她俯身在操作台前轻触耳麦，专注核对眼前悬浮的能源网全息投影。",
     "id": "perlica_arknights_endfield_lab",
-    "lighting": "cool lab light with hologram glow",
-    "location": "终末地实验室",
-    "mood": "冷静专业",
+    "lighting": "全息青蓝投影光映照操作台，与后方暗灰仪器舱形成鲜明对比",
+    "location": "冷色调高科技终末地能源实验室",
+    "mood": "冷静严谨，充满科幻科研张力",
     "negativeTokens": [],
     "outfitId": "standard",
-    "promptProse": "One hand touches the communicator by her ear as she turns from the glowing energy-network projection toward the offscreen Administrator. Cool laboratory light surrounds the glowing hologram.",
+    "promptProse": "She leans forward over a sleek dark-slate laboratory console, looking intently sideways at a glowing holographic energy-network grid while one hand rests lightly against her ear communicator. A handheld spectrum scanner, two glass sample vials in a rack, and a docked data pad crowd the illuminated workbench beside her elbow. Tangled fiber-optic test leads, a tiny calibration screw, and subtle scuff marks sit neatly along the floor channel near her feet. Vertical glowing containment cylinders pulse softly to the left, while precision robotic test arms and frosted server panels frame the right background. Crisp cyan holographic radiance cuts across cool slate laboratory shadows as floating UI rings drift gently in a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "standing",
-      "laboratory",
-      "hologram",
-      "holographic interface",
-      "hand to ear",
-      "headset",
-      "turning",
-      "looking at viewer",
-      "indoors",
-      "cool lighting",
-      "ambient lighting",
-      "medium shot",
-      "three-quarter view"
+      "1girl",
+      "solo",
+      "leaning",
+      "over console",
+      "looking to the side",
+      "focused expression",
+      "feather ears",
+      "touching earpiece",
+      "ear communicator",
+      "holographic projection",
+      "energy network",
+      "sci-fi laboratory",
+      "workbench",
+      "spectrum scanner",
+      "sample vials",
+      "data pad",
+      "fiber-optic cables",
+      "containment cylinders",
+      "robotic arm",
+      "server panels",
+      "cyan glow",
+      "blue hologram",
+      "cool shadows",
+      "high-tech",
+      "daytime",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "cinematic lighting"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "laboratory",
       "hologram",
@@ -45,9 +62,44 @@
       "data"
     ],
     "timeOfDay": "白天",
-    "title": "佩丽卡 · 终末地实验室",
+    "title": "佩丽卡 · 终末地实验室的全息核验",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Touching the slim communicator beside her ear, she turns from a sweeping holographic energy map to meet the Administrator's gaze with composed authority. Cool laboratory lighting highlights the luminous projection."
+    "animaCaption": "Leaning over a dark laboratory console, she looks sideways at a glowing holographic energy grid while touching her ear communicator. A spectrum scanner, glass sample vials, and a data pad sit across the illuminated workbench. Fiber-optic test leads and a calibration screw rest along the floor channel near her feet. Glowing containment cylinders line the left wall, while robotic arms and server panels anchor the right. Cyan hologram glow contrasts sharply with cool lab shadows as UI rings hover in a slightly elevated wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.87,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "floating cyan holographic energy-network projection",
+        "bbox": [
+          0.16,
+          0.62,
+          0.6,
+          0.94
+        ]
+      },
+      {
+        "caption": "vertical glowing containment cylinder on left wall",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.23
+        ]
+      },
+      {
+        "caption": "sample vial rack and spectrum scanner on console",
+        "bbox": [
+          0.58,
+          0.08,
+          0.82,
+          0.3
+        ]
+      }
+    ]
   }
 }
