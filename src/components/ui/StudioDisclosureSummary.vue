@@ -51,17 +51,19 @@ onScopeDispose(() => {
   interpolate-size:allow-keywords;
   overflow:clip;
   contain:layout;
+  opacity:1;
 }
 :where(details[data-studio-disclosure]:not([open]))::details-content {
   block-size:0;
+  opacity:0;
 }
 @media (prefers-reduced-motion:no-preference) {
   :where(details[data-studio-disclosure])::details-content {
-    transition:block-size var(--motion-route) var(--ease-out), content-visibility var(--motion-route) allow-discrete;
+    transition:block-size var(--motion-control) var(--ease-out), opacity 180ms var(--ease-out), content-visibility var(--motion-control) allow-discrete;
   }
 }
 :root[data-motion='full'] :where(details[data-studio-disclosure])::details-content {
-  transition:block-size var(--motion-route) var(--ease-out), content-visibility var(--motion-route) allow-discrete;
+  transition:block-size var(--motion-control) var(--ease-out), opacity 180ms var(--ease-out), content-visibility var(--motion-control) allow-discrete;
 }
 :root:is([data-motion='reduce'], [data-motion='reduced'], [data-reduced-motion='true']) :where(details[data-studio-disclosure])::details-content {
   transition:none;

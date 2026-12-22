@@ -18,10 +18,10 @@
           :searchable="compactCatalog && groups.length > 6" :search-placeholder="t('searchSeriesHint')" />
         <div class="directory-count"><span role="status">{{ t('foundCharacters', { count: results.length }) }}</span><button v-if="query || series" type="button" @click="clearFilters">{{ t('clearFilters') }}</button></div>
       </div>
-      <div ref="list" v-content-motion:up="`${series}:${page}`" class="directory-list tw:min-h-[120px] tw:overflow-y-auto" role="group" :aria-label="t('characterList')" @keydown="onListKeys">
+      <div ref="list" v-content-motion:fade="series" class="directory-list tw:min-h-[120px] tw:overflow-y-auto" role="group" :aria-label="t('characterList')" @keydown="onListKeys">
         <MeasuredVirtualRows ref="characterRows" :items="visibleResults" :item-key="item => item.id" :estimate="catalog ? (compactCatalog ? 68 : 230) : 72" :threshold="24" :keep-keys="tabStopId ? [tabStopId] : []" v-slot="{ item }">
         <button v-if="catalog" type="button" class="directory-item" :data-character="item.id" :tabindex="tabStopId === item.id ? 0 : -1" @focus="focusedId = item.id" :aria-pressed="selectedId === item.id" @click="emit('select', item.id)">
-          <CharacterPortrait :src="resolveRuntimeUrl(item.image)" :name="item.name" />
+          <CharacterPortrait :src="resolveRuntimeUrl(item.image)" :name="item.name" :eager="Boolean(pageSize)" />
           <span class="directory-label">
             <strong>{{ item.name }}</strong>
               <small>{{ labelForSource(item.source) }}</small>
@@ -50,6 +50,21 @@
     </div>
   </aside>
 </template>
+<script lang="ts">
+import { franchiseKey, franchiseLabel } from '@/utils/franchiseLabel'
+
+const sharedZhCollator = new Intl.Collator('zh-CN')
+const sharedSourceLabelCache = new Map<string, string>()
+
+function labelForSource(source: string): string {
+  let cached = sharedSourceLabelCache.get(source)
+  if (cached === undefined) {
+    cached = franchiseLabel(franchiseKey(source))
+    sharedSourceLabelCache.set(source, cached)
+  }
+  return cached
+}
+</script>
 <script setup lang="ts">
 import { characterLibraryText as t } from '@/i18n/characterLibrary'
 import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
@@ -57,8 +72,7 @@ import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
 import { computed, nextTick, onUnmounted, ref, useId, watch } from 'vue'
 import { useMediaQuery } from '@vueuse/core'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
-import CharacterPortrait from './CharacterPortrait.vue'
-import { franchiseKey, franchiseLabel } from '@/utils/franchiseLabel'
+import CharacterPortrait, { warmCharacterPortraits } from './CharacterPortrait.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioSearch from '@/components/ui/StudioSearch.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
@@ -84,7 +98,12 @@ watch(compactCatalog, async () => {
 const seriesQuery = ref('')
 const query = defineModel<string>('search', { default: '' })
 const series = ref('')
-const page = ref(1)
+function pageOfSelected(items: readonly DirectoryCharacter[], id: string, size: number) {
+  if (!size || !id) return 1
+  const index = items.findIndex(item => item.id === id)
+  return index >= 0 ? Math.floor(index / size) + 1 : 1
+}
+const page = ref(pageOfSelected(props.items, props.selectedId, props.pageSize))
 const list = ref<HTMLElement | null>(null)
 type RowNavigator = { reveal(index: number): Promise<HTMLElement | null> }
 const railRows = ref<RowNavigator | null>(null), characterRows = ref<RowNavigator | null>(null)
@@ -96,40 +115,18 @@ function clearFilters() {
 }
 const selected = computed(() => props.items.find(item => item.id === props.selectedId))
 let locateFrame = 0
-onUnmounted(() => cancelAnimationFrame(locateFrame))
-/** 选中项变化时把结果区落到它所在的页并滚入视野：打开弹窗即可看到当前角色，不用先找页。 */
-watch([() => props.selectedId, () => props.pageSize], async () => {
-  await nextTick()
-  const index = results.value.findIndex(item => item.id === props.selectedId)
-  if (props.pageSize && index >= 0) page.value = Math.floor(index / props.pageSize) + 1
-  await nextTick()
+let prewarmTimer: ReturnType<typeof setTimeout> | undefined
+onUnmounted(() => {
   cancelAnimationFrame(locateFrame)
-  // Position the supplemental directory after the main page's first paint;
-  // scrollIntoView otherwise forces the whole newly mounted page to lay out.
-  locateFrame = requestAnimationFrame(() => {
-    locateFrame = requestAnimationFrame(() => {
-      locateFrame = 0
-      list.value?.querySelector<HTMLElement>('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest' })
-    })
-  })
-}, { immediate: true })
-const zhCollator = new Intl.Collator('zh-CN')
-const sourceLabelCache = new Map<string, string>()
-function labelForSource(source: string): string {
-  let cached = sourceLabelCache.get(source)
-  if (cached === undefined) {
-    cached = franchiseLabel(franchiseKey(source))
-    sourceLabelCache.set(source, cached)
-  }
-  return cached
-}
+  clearTimeout(prewarmTimer)
+})
 const groups = computed(() => {
   const counts = new Map<string, number>()
   for (const item of props.items) { const key = franchiseKey(item.source); counts.set(key, (counts.get(key) || 0) + 1) }
   return [...counts].map(([key, count]) => {
     const label = franchiseLabel(key)
     return { key, count, label, text: [key, label].join(' ').toLocaleLowerCase() }
-  }).sort((a, b) => (props.catalog ? b.count - a.count : 0) || zhCollator.compare(a.label, b.label))
+  }).sort((a, b) => (props.catalog ? b.count - a.count : 0) || sharedZhCollator.compare(a.label, b.label))
 })
 const indexed = computed(() => props.items.map(item => {
   const key = franchiseKey(item.source)
@@ -146,14 +143,35 @@ const results = computed(() => {
   const term = query.value.trim().toLocaleLowerCase()
   const selectedSeries = series.value
   if (!term && !selectedSeries) return props.items
+  // Skip building the full lowercase search index when only filtering by series.
+  if (!term) return props.items.filter(item => franchiseKey(item.source) === selectedSeries)
   const exact: DirectoryCharacter[] = [], remaining: DirectoryCharacter[] = []
   for (const row of indexed.value) {
-    if (selectedSeries && row.key !== selectedSeries || term && !row.text.includes(term)) continue
+    if (selectedSeries && row.key !== selectedSeries || !row.text.includes(term)) continue
     if (row.name === term) exact.push(row.item)
     else remaining.push(row.item)
   }
   return exact.length ? exact.concat(remaining) : remaining
 })
+/** 选中项变化时把结果区落到它所在的页并滚入视野：打开弹窗即可看到当前角色，不用先找页。 */
+watch([() => props.selectedId, () => props.pageSize], async () => {
+  const targetPage = pageOfSelected(results.value, props.selectedId, props.pageSize)
+  if (props.pageSize && targetPage !== page.value) page.value = targetPage
+  await nextTick()
+  cancelAnimationFrame(locateFrame)
+  // Position the supplemental directory after the main page's first paint;
+  // scrollIntoView otherwise forces the whole newly mounted page to lay out.
+  locateFrame = requestAnimationFrame(() => {
+    locateFrame = requestAnimationFrame(() => {
+      locateFrame = 0
+      const container = list.value
+      const activeEl = container?.querySelector<HTMLElement>('[aria-pressed="true"]')
+      if (!container || !activeEl) return
+      const box = activeEl.getBoundingClientRect(), host = container.getBoundingClientRect()
+      if (box.top < host.top || box.bottom > host.bottom) activeEl.scrollIntoView({ block: 'nearest' })
+    })
+  })
+}, { immediate: true })
 const pageCount = computed(() => props.pageSize ? Math.max(1, Math.ceil(results.value.length / props.pageSize)) : 1)
 /** 页码跳转选项：1 … pageCount，供 StudioSelect 渲染（原生分页 <select> 已迁移）。 */
 const pageOptions = computed(() => Array.from({ length: pageCount.value }, (_, i) => ({ value: i + 1, label: String(i + 1) })))
@@ -171,7 +189,20 @@ watch(visibleResults, async items => {
 })
 watch([query, series], () => { page.value = 1 })
 watch(pageCount, count => { page.value = Math.min(page.value, count) })
-watch(page, async () => { await nextTick(); if (list.value) list.value.scrollTop = 0 })
+watch(page, () => { if (list.value) list.value.scrollTop = 0 }, { flush: 'post' })
+watch([() => props.catalog, () => props.pageSize, page, results], ([isCatalog, size, currentPage, listItems]) => {
+  clearTimeout(prewarmTimer)
+  if (!isCatalog || !size || !listItems.length) return
+  prewarmTimer = setTimeout(() => {
+    const urls: string[] = []
+    for (const targetPage of [currentPage + 1, currentPage - 1]) {
+      if (targetPage < 1 || targetPage > Math.ceil(listItems.length / size)) continue
+      const slice = listItems.slice((targetPage - 1) * size, targetPage * size)
+      for (const item of slice) if (item.image) urls.push(resolveRuntimeUrl(item.image))
+    }
+    warmCharacterPortraits(urls)
+  }, 60)
+}, { immediate: true })
 let focusRevision = 0
 async function focusRow(rows: RowNavigator | null, index: number) {
   const revision = ++focusRevision

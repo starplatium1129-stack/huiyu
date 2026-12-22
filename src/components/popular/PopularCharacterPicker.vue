@@ -8,7 +8,7 @@ import type { PopularCharacter, PopularOutfit } from '@/utils/popularContent'
 import { franchiseKey, franchiseLabel } from '@/utils/franchiseLabel'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import CharacterDirectoryDialog from '@/components/library/CharacterDirectoryDialog.vue'
-import CharacterPortrait from '@/components/library/CharacterPortrait.vue'
+import CharacterPortrait, { warmCharacterPortraits } from '@/components/library/CharacterPortrait.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 
 const props = defineProps<{
@@ -30,6 +30,15 @@ const searchProxy = computed({ get: () => props.search, set: value => emit('upda
 const directoryItems = computed(() => directoryOpened.value
   ? props.characters.map(character => ({ id: character.id, name: character.displayName, source: character.franchise, aliases: character.aliases, image: popularPortraitSrc(character.id) }))
   : [])
+function prewarmBrowser() {
+  if (!props.characters.length) return
+  directoryOpened.value = true
+  const selectedIdx = props.characters.findIndex(item => item.id === props.selectedCharacterId)
+  const start = selectedIdx >= 0 ? Math.floor(selectedIdx / 18) * 18 : 0
+  warmCharacterPortraits(
+    props.characters.slice(start, start + 18).map(character => resolveRuntimeUrl(popularPortraitSrc(character.id))),
+  )
+}
 function openBrowser(event: MouseEvent) {
   directoryOpened.value = true
   if (event.currentTarget instanceof HTMLElement) void browser.value?.open(event.currentTarget)
@@ -59,7 +68,7 @@ const sourceLabel = computed(() => {
   <div class="popular-picker tw:grid tw:gap-s-4">
     <!-- 当前角色：状态与「浏览全部」同处一个按钮，只保留一层稳定底色 + 一个强调动作，
          不再让卡片和浏览按钮各自成框、各自打开同一个弹窗。 -->
-    <button type="button" class="character-browse-button tw:grid tw:gap-0 tw:w-full tw:min-w-0 tw:p-0 tw:rounded-lg tw:overflow-hidden tw:text-left tw:cursor-pointer" aria-haspopup="dialog" @click="openBrowser">
+    <button type="button" class="character-browse-button tw:grid tw:gap-0 tw:w-full tw:min-w-0 tw:p-0 tw:rounded-lg tw:overflow-hidden tw:text-left tw:cursor-pointer" aria-haspopup="dialog" @pointerenter.once="prewarmBrowser" @focusin.once="prewarmBrowser" @click="openBrowser">
       <span class="character-browse-trigger tw:flex tw:items-center tw:gap-s-3 tw:min-w-0 tw:p-s-3">
         <CharacterPortrait :src="resolveRuntimeUrl(selectedCharacter ? popularPortraitSrc(selectedCharacter.id) : undefined)" :name="selectedCharacter?.displayName || t('characterFallback')" />
         <span v-content-motion:fade="selectedCharacterId" class="character-current-text tw:min-w-0 tw:grid tw:gap-s-2">

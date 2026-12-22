@@ -68,7 +68,7 @@
             <div role="status" class="hero-fallback-copy"><strong class="hero-fallback-text">{{ t('portraitFailed') }}</strong><p>{{ t('portraitFailedDetails', { name: heroName }) }}</p></div>
             <button type="button" class="btn btn-ghost btn-sm" @click="retryHero"><ArchiveIcon name="refresh" />{{ t('reload') }}</button>
           </div>
-          <p v-else-if="!heroLoaded" class="hero-loading" :class="{ 'over-art': displayedMuse }" role="status">{{ t('portraitLoading', { name: heroName }) }}</p>
+          <p v-else-if="showHeroLoading" class="hero-loading" :class="{ 'over-art': displayedMuse }" role="status">{{ t('portraitLoading', { name: heroName }) }}</p>
         </aside>
         <div class="hero-stage-motes" aria-hidden="true">
           <span v-for="mote in HERO_MOTES" :key="mote.id" class="hero-mote" :style="mote.style" />
@@ -476,8 +476,29 @@ watch([homeMuse, () => heroImage.value.src, heroLoaded], ([muse, src, loaded]) =
   }
   if (paintedHeroes[muse]?.src === src) displayedMuse.value = muse
 }, { immediate: true, flush: 'sync' })
+const showHeroLoading = ref(false)
+watch(
+  [heroLoaded, heroFailed, () => heroImage.value.src, displayedMuse, homeMuse],
+  ([loaded, failed, src, shown, muse], _, onCleanup) => {
+    const alreadyReady = loaded || failed || !src
+      || preloadedHeroUrls.has(src)
+      || (shown === muse && paintedHeroes[muse]?.src === src)
+    if (alreadyReady) {
+      showHeroLoading.value = false
+      return
+    }
+    showHeroLoading.value = false
+    const timer = setTimeout(() => { showHeroLoading.value = true }, 240)
+    onCleanup(() => clearTimeout(timer))
+  },
+  { immediate: true, flush: 'sync' },
+)
 watch([foreground, heroLoaded], ([shown, loaded]) => {
-  if (shown && loaded) warmAlternateHero(heroes.value[homeMuse.value].alternateImage)
+  if (!shown || !loaded) return
+  const current = heroes.value[homeMuse.value]
+  const other = heroes.value[homeMuse.value === 'nene' ? 'natsume' : 'nene']
+  warmAlternateHero(other.image)
+  warmAlternateHero(current.alternateImage)
 })
 watch(runtimeResourceIdentity, () => { delete paintedHeroes.nene; delete paintedHeroes.natsume; preloadedHeroUrls.clear(); displayedMuse.value = null }, { flush: 'sync' })
 watch(displayedMuse, (next, prev) => {

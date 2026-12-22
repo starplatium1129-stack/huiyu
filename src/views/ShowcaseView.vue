@@ -219,14 +219,13 @@ const showcaseEager = computed(() => new Set(paged.value.slice(0, 6).map(entry =
 .showcase-page .showcase-toolbar.is-albums { width:fit-content; max-width:100%; }
 .search-field { flex:1 1 300px; @apply tw:min-w-0; }
 .showcase-page .search-row { flex:1 1 min(100%,36rem); min-width:0; }
-.showcase-filters { margin:0; min-width:min(100%,160px); max-width:100%; }
-.showcase-filters[open] { flex-basis:100%; }
+.showcase-filters { margin:0; flex:1 0 100%; min-width:0; max-width:100%; padding-top:var(--s-2); border-top:1px solid var(--border-soft); }
 .showcase-filters > summary { gap:var(--s-3); min-height:var(--control-height); @apply tw:text-secondary tw:text-label; }
 .showcase-filters > summary > span:first-child { @apply tw:shrink-0 tw:font-semibold; }
 .filter-summary { margin-inline-start:auto; @apply tw:overflow-hidden tw:text-ellipsis tw:whitespace-nowrap tw:text-muted; }
 .filter-summary + :deep(.studio-disclosure-chevron) { margin-inline-start:0; }
 .showcase-filters > summary:focus-visible { outline:none; box-shadow:var(--focus-shadow); @apply tw:rounded-sm; }
-.filter-details { @apply tw:flex tw:flex-wrap; align-items:end; gap:var(--s-4); padding:var(--s-3) 0 0; border-top:1px solid var(--border-soft); }
+.filter-details { @apply tw:flex tw:flex-wrap; align-items:end; gap:var(--s-4); padding:var(--s-2) 0 var(--s-1); }
 .filter-dropdowns { @apply tw:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); flex:1 1 320px; @apply tw:min-w-0 tw:gap-s-3 tw:items-center; }
 .filter-dropdowns label,.rating-options { @apply tw:grid tw:min-w-0 tw:gap-s-2 tw:text-secondary tw:text-label-xs; }
 .rating-options { @apply tw:min-w-0; }
