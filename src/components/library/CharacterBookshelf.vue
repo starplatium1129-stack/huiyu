@@ -13,14 +13,14 @@
       <StudioSearch :id="searchId" ref="searchInput" v-model="query" class="bookshelf-search" :label="t('searchShelf')" :placeholder="t('searchShelfHint')" @keydown="onSearchKeydown" />
     </div>
 
-    <div v-content-motion:up="`${showingShelf}:${series}:${page}`">
+    <div v-content-motion:[shelfMotionDir]="`${showingShelf}:${series}:${page}`">
     <template v-if="showingShelf">
       <div v-if="groups.length" ref="shelfGrid" class="bookshelf-grid tw:grid" role="group" :aria-label="t('seriesShelf')">
         <article v-for="group in visibleGroups" :key="group.key" class="bookshelf-work tw:min-w-0 tw:flex tw:flex-col tw:items-center tw:rounded-lg tw:cursor-pointer">
         <button type="button" class="bookshelf-open tw:w-full tw:flex tw:flex-col tw:items-center tw:p-0 tw:rounded-lg tw:cursor-pointer" :data-franchise="group.key" :aria-label="t('seriesCount', { series: group.label, count: group.count })" @click="enterGroup(group.key)">
           <span class="bookshelf-cover-stage tw:relative tw:block tw:w-full tw:mb-s-4 tw:isolate" :class="{ 'is-empty': !group.covers.length }" aria-hidden="true">
             <span v-for="(cover, index) in group.covers" :key="cover.id" class="bookshelf-cover tw:absolute tw:left-[21%] tw:top-[5%] tw:w-[58%] tw:h-[86%] tw:rounded-lg tw:overflow-hidden" :data-slot="coverSlot(group.key, index, group.covers.length)">
-              <CharacterPortrait :preview="shelfPortrait(cover.image)" :src="cover.image" :fallback="cover.fullImage" :name="cover.name" />
+              <CharacterPortrait :preview="shelfPortrait(cover.image)" :src="cover.image" :fallback="cover.fullImage" :name="cover.name" :eager="index === 0" />
             </span>
             <span v-if="!group.covers.length" class="bookshelf-cover-placeholder tw:absolute tw:flex tw:flex-col tw:items-center tw:justify-center tw:gap-s-3 tw:rounded-lg tw:text-muted tw:text-label-xs"><ArchiveIcon name="gallery" /><span>{{ t('coverPending') }}</span></span>
           </span>
@@ -44,7 +44,7 @@
       </div>
       <div ref="characterGrid" class="bookshelf-characters tw:grid" role="group" :aria-label="t('characterList')">
         <button v-for="item in visibleResults" :key="item.id" type="button" class="bookshelf-character tw:relative tw:flex tw:flex-col tw:items-stretch tw:min-w-0 tw:p-s-2 tw:rounded-lg tw:text-primary tw:text-left tw:cursor-pointer" :data-character="item.id" :data-list-key="item.id" :aria-pressed="selectedId === item.id" @click="emit('select', item.id)">
-          <CharacterPortrait :preview="shelfPortrait(item.image)" :src="item.image" :fallback="item.fullImage" :name="item.name" />
+          <CharacterPortrait :preview="shelfPortrait(item.image)" :src="item.image" :fallback="item.fullImage" :name="item.name" eager />
           <span class="bookshelf-character-copy tw:grid tw:gap-s-1"><strong>{{ item.name }}</strong><small>{{ franchiseLabel(franchiseKey(item.source)) || t('unknownSeries') }}</small></span>
           <span v-if="selectedId === item.id" class="bookshelf-selected tw:absolute tw:right-s-3 tw:top-s-3 tw:grid tw:w-[28px] tw:h-[28px] tw:rounded-pill tw:text-primary"><ArchiveIcon name="success" /><span class="sr-only">{{ t('selectedCharacter') }}</span></span>
           <CardEdgeLight />
@@ -66,6 +66,16 @@ import type { DirectoryCharacter } from '@/components/library/CharacterDirectory
 import { franchiseKey, franchiseLabel } from '@/utils/franchiseLabel'
 
 const PAGE_SIZE = 24
+const zhCollator = new Intl.Collator('zh-CN')
+const labelCache = new Map<string, string>()
+function cachedFranchiseLabel(key: string): string {
+  let label = labelCache.get(key)
+  if (label === undefined) {
+    label = franchiseLabel(key) || ''
+    labelCache.set(key, label)
+  }
+  return label
+}
 
 export interface CharacterBookshelfState {
   query: string
@@ -80,34 +90,41 @@ export function useCharacterBookshelf(items: MaybeRefOrGetter<readonly Directory
   const series = ref(initial?.series ?? null)
   const page = ref(initial?.page ?? 1)
   const term = computed(() => query.value.trim().toLocaleLowerCase())
-  const indexed = computed(() => toValue(items).map(item => {
-    const key = franchiseKey(item.source)
-    return {
+  const keyed = computed(() => toValue(items).map(item => ({ item, key: franchiseKey(item.source) })))
+  const searchIndexed = computed(() => {
+    if (!term.value) return null
+    return keyed.value.map(({ item, key }) => ({
       item, key, name: item.name.toLocaleLowerCase(),
-      text: [item.id, item.name, item.source, franchiseLabel(key), ...(item.aliases || [])].join(' ').toLocaleLowerCase(),
-    }
-  }))
+      text: [item.id, item.name, item.source, cachedFranchiseLabel(key), ...(item.aliases || [])].join(' ').toLocaleLowerCase(),
+    }))
+  })
   const groups = computed(() => {
     const grouped = new Map<string, DirectoryCharacter[]>()
-    for (const { item, key } of indexed.value) {
+    for (const { item, key } of keyed.value) {
       const members = grouped.get(key) || []
       members.push(item)
       grouped.set(key, members)
     }
     return [...grouped].map(([key, members]) => ({
-      key, label: franchiseLabel(key) || t('unknownSeries'), count: members.length,
+      key, label: cachedFranchiseLabel(key) || t('unknownSeries'), count: members.length,
       // 只用目录已有画像；待生成占位不作为封面，也不复制少量画像来凑叠卡。
       covers: members.filter(item => item.image?.trim() && !item.image.includes('portrait-pending')).slice(0, 5),
-    })).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'zh-CN'))
+    })).sort((a, b) => b.count - a.count || zhCollator.compare(a.label, b.label))
   })
   const activeGroup = computed(() => groups.value.find(group => group.key === series.value))
   const showingShelf = computed(() => mode.value === 'shelf' && !term.value && series.value === null)
   const results = computed(() => {
     const keyword = term.value, selectedSeries = series.value
+    if (!keyword) {
+      if (selectedSeries === null) return keyed.value.map(row => row.item)
+      const list: DirectoryCharacter[] = []
+      for (const row of keyed.value) if (row.key === selectedSeries) list.push(row.item)
+      return list
+    }
     const exact: DirectoryCharacter[] = [], remaining: DirectoryCharacter[] = []
     // Exact names come first; both groups retain the original catalogue order.
-    for (const row of indexed.value) {
-      if (keyword ? !row.text.includes(keyword) : selectedSeries !== null && row.key !== selectedSeries) continue
+    for (const row of searchIndexed.value || []) {
+      if (!row.text.includes(keyword)) continue
       if (row.name === keyword) exact.push(row.item)
       else remaining.push(row.item)
     }
@@ -131,8 +148,10 @@ export function useCharacterBookshelf(items: MaybeRefOrGetter<readonly Directory
 <script setup lang="ts">
 import { characterLibraryText as t } from '@/i18n/characterLibrary'
 import { captureScrollAnchor, restoreScrollAnchor, type ScrollAnchor } from '@/utils/scrollAnchor'
+import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
+import { scheduleIdlePrewarm } from '@/utils/asyncPanelCache'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
-import CharacterPortrait from './CharacterPortrait.vue'
+import CharacterPortrait, { warmCharacterPortraits } from './CharacterPortrait.vue'
 import StudioSearch from '@/components/ui/StudioSearch.vue'
 import StudioPagination from '@/components/ui/StudioPagination.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
@@ -174,6 +193,34 @@ function advanceCover(key: string, length: number) {
   coverOffsets.value[key] = (coverOffset(key, length) + 1) % length
 }
 const { query, series, page, term, groups, visibleGroups, activeGroup, showingShelf, results, pageCount, visibleResults, openGroup, changeMode, clearSearch, snapshot } = useCharacterBookshelf(() => props.items, props.initialState)
+const shelfMotionDir = ref<'up' | 'fade'>('up')
+watch([showingShelf, series, page], ([nextShelf, nextSeries], [prevShelf, prevSeries]) => {
+  shelfMotionDir.value = nextShelf === prevShelf && nextSeries === prevSeries ? 'fade' : 'up'
+}, { flush: 'sync' })
+function portraitUrlFor(item: DirectoryCharacter): string {
+  const raw = shelfPortrait(item.image) || item.image || item.fullImage || ''
+  return raw && !raw.includes('portrait-pending') ? resolveRuntimeUrl(raw) : ''
+}
+watch([showingShelf, page, groups, results], (_, __, onCleanup) => {
+  const urls: string[] = []
+  const targets = [page.value + 1, page.value - 1].filter(p => p >= 1 && p <= pageCount.value)
+  for (const targetPage of targets) {
+    const start = (targetPage - 1) * PAGE_SIZE
+    if (showingShelf.value) {
+      for (const group of groups.value.slice(start, start + PAGE_SIZE)) {
+        const lead = group.covers[0]
+        if (lead) { const url = portraitUrlFor(lead); if (url) urls.push(url) }
+      }
+    } else {
+      for (const item of results.value.slice(start, start + PAGE_SIZE)) {
+        const url = portraitUrlFor(item)
+        if (url) urls.push(url)
+      }
+    }
+  }
+  if (!urls.length) return
+  onCleanup(scheduleIdlePrewarm([() => warmCharacterPortraits(urls)], 120))
+}, { immediate: true })
 useListTransition(characterGrid, () => visibleResults.value.map(item => item.id))
 
 function focusResults() {

@@ -2,7 +2,7 @@
   <section
     v-content-motion:fade="kind === 'filtered'"
     class="empty-state archive-state-panel"
-    :class="{ compact, illustrated: !!$slots.illustration, 'has-chibi': !!$slots.chibi && !$slots.illustration }"
+    :class="{ compact, illustrated: !!$slots.illustration, 'has-chibi': !!$slots.chibi && !$slots.illustration, 'is-loading-deferred': kind === 'loading' && !loadingVisible }"
     :data-kind="kind"
     :data-character="character || undefined"
     :role="role"
@@ -24,9 +24,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import ArchiveIcon, { type ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 import StudioOrbitSpinner from '@/components/ui/StudioOrbitSpinner.vue'
+
+const LOADING_REVEAL_DELAY_MS = 200
 
 const props = withDefaults(defineProps<{
   kind: 'loading' | 'empty' | 'filtered' | 'error' | 'success' | 'warning'
@@ -47,6 +49,14 @@ const props = withDefaults(defineProps<{
 })
 
 const role = computed(() => (props.kind === 'error' || props.kind === 'warning') ? 'alert' : props.kind === 'loading' ? 'status' : undefined)
+
+const loadingVisible = ref(false)
+watch(() => props.kind === 'loading', (pending, _, onCleanup) => {
+  loadingVisible.value = false
+  if (!pending) return
+  const timer = setTimeout(() => { loadingVisible.value = true }, LOADING_REVEAL_DELAY_MS)
+  onCleanup(() => clearTimeout(timer))
+}, { immediate: true, flush: 'sync' })
 
 const iconName = computed<ArchiveIconName>(() => ({
   loading: 'refresh',
@@ -129,7 +139,9 @@ const iconName = computed<ArchiveIconName>(() => ({
 
 [data-character='nene'] { --state-character: var(--nene-violet); }
 [data-character='natsume'] { --state-character: var(--natsume-amber); }
-[data-kind='loading'] { --state-accent: var(--archive-blue); }
+[data-kind='loading'] { --state-accent: var(--archive-blue); transition: opacity var(--motion-hover) var(--ease-out); }
+.archive-state-panel.is-loading-deferred { opacity: 0; pointer-events: none; transition: none; }
+:root[data-reduced-motion='true'] .archive-state-panel[data-kind='loading'] { transition: none; }
 [data-kind='empty'] { --state-accent: var(--state-character, var(--accent)); }
 [data-kind='filtered'] { --state-accent: var(--state-character, var(--archive-blue)); }
 [data-kind='error'] { --state-accent: var(--danger-text); }

@@ -16,10 +16,16 @@ const panel: ShallowRef<Component | null> = shallowRef(initialComponent)
 const host = ref<HTMLElement | null>(null)
 const loading = ref(false), failed = ref(false), retried = ref(false)
 const showSpinner = ref(false)
+const showFeedback = ref(false)
 watch(loading, (pending, _, onCleanup) => {
   showSpinner.value = false
-  if (!pending || props.skeleton) return
-  const timer = setTimeout(() => { showSpinner.value = active }, 180)
+  showFeedback.value = false
+  if (!pending) return
+  const timer = setTimeout(() => {
+    if (!active) return
+    showFeedback.value = true
+    if (!props.skeleton) showSpinner.value = true
+  }, 180)
   onCleanup(() => clearTimeout(timer))
 }, { flush: 'sync' })
 let available: Component | null = initialComponent, active = true, disposed = false
@@ -55,7 +61,7 @@ onActivated(() => {
   if (available) panel.value = available
   else if (!failed.value) void load()
 })
-onDeactivated(() => { active = false; showSpinner.value = false })
+onDeactivated(() => { active = false; showSpinner.value = false; showFeedback.value = false })
 onBeforeUnmount(() => { disposed = true })
 </script>
 
@@ -63,11 +69,13 @@ onBeforeUnmount(() => { disposed = true })
   <div ref="host" class="async-panel" role="region" :aria-label="label" :aria-busy="loading" tabindex="-1">
     <div v-if="panel" class="async-panel-content"><slot :component="panel" /></div>
     <slot v-else name="feedback" :failed="failed" :retried="retried" :retry="retry" :reload="reload">
-      <StudioPageSkeleton v-if="!failed && skeleton" :variant="skeleton" :label="t('panelOpening', { name: label })" />
-      <div v-else class="async-panel-feedback">
-        <p v-if="failed" role="alert">{{ t(retried ? 'panelReload' : 'panelLoadFailed', { name: label }) }}</p>
-        <p v-else class="async-panel-loading" role="status"><span class="async-panel-spinner-slot" aria-hidden="true"><StudioOrbitSpinner v-if="showSpinner" /></span>{{ t('panelOpening', { name: label }) }}</p>
-        <button v-if="failed" class="btn btn-ghost btn-sm" type="button" @click="retried ? reload() : retry()">{{ retried ? t('reloadApp') : t('retry') }}</button>
+      <div class="async-panel-feedback-shell" :class="{ 'is-deferred': !failed && !showFeedback }">
+        <StudioPageSkeleton v-if="!failed && skeleton" :variant="skeleton" :label="t('panelOpening', { name: label })" />
+        <div v-else class="async-panel-feedback">
+          <p v-if="failed" role="alert">{{ t(retried ? 'panelReload' : 'panelLoadFailed', { name: label }) }}</p>
+          <p v-else class="async-panel-loading" role="status"><span class="async-panel-spinner-slot" aria-hidden="true"><StudioOrbitSpinner v-if="showSpinner" /></span>{{ t('panelOpening', { name: label }) }}</p>
+          <button v-if="failed" class="btn btn-ghost btn-sm" type="button" @click="retried ? reload() : retry()">{{ retried ? t('reloadApp') : t('retry') }}</button>
+        </div>
       </div>
     </slot>
   </div>
@@ -76,6 +84,9 @@ onBeforeUnmount(() => { disposed = true })
 <style scoped>
 .async-panel { min-width:0; }
 .async-panel:focus-visible { outline:none; box-shadow:var(--focus-shadow); border-radius:var(--r-md); }
+.async-panel-feedback-shell { opacity:1; transition:opacity var(--motion-hover) var(--ease-out); }
+.async-panel-feedback-shell.is-deferred { opacity:0; pointer-events:none; transition:none; }
+:root[data-reduced-motion='true'] .async-panel-feedback-shell { transition:none; }
 .async-panel-feedback { display:grid; align-content:center; justify-items:start; min-height:180px; gap:var(--s-3); padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-surface); color:var(--text-primary); }
 .async-panel-feedback p { margin:0; line-height:var(--lh-body); }
 .async-panel-loading { display:flex; align-items:center; gap:var(--s-3); }

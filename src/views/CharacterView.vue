@@ -41,7 +41,7 @@
               :alt="frame.token === paintedPortrait?.token ? (portraitPending || portraitError ? t('lastPortraitAlt', { name: current.name }) : current.portrait?.alt || current.name) : ''" :aria-hidden="frame.token !== paintedPortrait?.token ? 'true' : undefined"
               loading="eager" decoding="async" @load="measurePortrait"
               @error="onPortraitError" />
-            <span v-if="!paintedPortrait && portraitPending" class="portrait-loading" role="status"><ArchiveIcon name="image" />{{ t('portraitLoading') }}</span>
+            <span v-if="!paintedPortrait && showPortraitLoading" class="portrait-loading" role="status"><ArchiveIcon name="image" />{{ t('portraitLoading') }}</span>
             <div v-if="!paintedPortrait && portraitView.state === 'missing'" class="portrait-missing" role="status">
               <ArchiveIcon name="image" class="portrait-missing-icon" />
               <strong class="portrait-missing-title">{{ portraitView.reason === 'empty' ? t('portraitUnregistered') : t('portraitMissing') }}</strong>
@@ -346,9 +346,16 @@ const portraitMissingText = computed(() => ({
   broken: t('portraitFilesFailed'),
   nothumb: t('portraitNoThumbnail'),
 })[portraitView.value.reason])
+const showPortraitLoading = ref(false)
+watch(portraitPending, (pending, _, onCleanup) => {
+  showPortraitLoading.value = false
+  if (!pending) return
+  const timer = setTimeout(() => { showPortraitLoading.value = true }, 220)
+  onCleanup(() => clearTimeout(timer))
+}, { immediate: true, flush: 'sync' })
 const portraitFeedback = computed(() => {
   if (!paintedPortrait.value) return ''
-  if (portraitPending.value) return t('holdingPortrait')
+  if (portraitPending.value) return showPortraitLoading.value ? t('holdingPortrait') : ''
   if (portraitError.value) return t('retainedPortrait')
   return paintedPortrait.value.state === 'fallback' && current.value && !isPopularPortraitPending(current.value.id)
     ? t('thumbnailHint') : ''

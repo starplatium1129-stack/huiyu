@@ -13,8 +13,8 @@
     <section class="pop-hero" data-route-arrive v-content-motion:fade="selectedId" :aria-label="popularScenesText('currentScenes')">
       <figure v-if="selectedCharacter" class="pop-character-art">
         <RuntimeImage :src="portraitSrc(selectedId)" v-slot="{ image, loaded, failed }">
-          <img v-if="image.src && !failed" v-bind="image" :alt="selectedCharacter.displayName" decoding="async" :class="{ 'pop-character-ready': loaded }" />
-          <ArchiveIcon v-if="!loaded" class="pop-character-placeholder" name="image" />
+          <img v-if="image.src && !failed" v-bind="image" :alt="selectedCharacter.displayName" decoding="async" :class="{ 'pop-character-ready': loaded || isPortraitWarmed(image.src) }" />
+          <ArchiveIcon v-if="!loaded && !isPortraitWarmed(image.src)" class="pop-character-placeholder" name="image" />
         </RuntimeImage>
       </figure>
       <div class="pop-hero-copy">
@@ -26,12 +26,12 @@
       <p class="pop-hero-stat" :aria-label="popularScenesText('stats')"><strong v-if="!loading && !loadError">{{ totalScenes }}</strong><span>{{ loading ? popularScenesText('organizing') : loadError ? popularScenesText('unavailable') : popularScenesText('available') }}</span></p>
     </section>
 
-    <ArchiveStatePanel v-if="loading || (samplesPending && ratingFilter !== 'all')" kind="loading" heading-level="h3" :character="selectedId" :title="popularScenesText('loading')" />
+    <ArchiveStatePanel v-if="(loading && !hasLoadedContent) || (samplesPending && ratingFilter !== 'all')" kind="loading" heading-level="h3" :character="selectedId" :title="popularScenesText('loading')" />
     <ArchiveStatePanel v-else-if="loadError" kind="error" heading-level="h3" :character="selectedId" :title="popularScenesText('failed')" :message="loadError">
       <button class="btn btn-primary" type="button" @click="retryScenes">{{ popularScenesText('reload') }}</button>
     </ArchiveStatePanel>
 
-    <div v-else class="pop-content" data-route-arrive v-content-motion:up="true">
+    <div v-else class="pop-content" :class="{ 'is-revalidating': showSwitchPending }" data-route-arrive v-content-motion:up="true">
       <div class="browse-toolbar pop-toolbar" data-fluid-glass="regular" data-liquid-only v-glass-optics>
         <div class="pop-toolbar-row">
           <StudioSearch v-model="query" class="pop-search-field" id="popularSceneSearch" :label="popularScenesText('search')" :placeholder="popularScenesText('searchHint')" />
@@ -160,7 +160,9 @@ import { useScrollReveal } from '@/composables/useScrollReveal'
 import { useBrowseSearch } from '@/composables/useBrowseSearch'
 
 import { popularPortraitSrc } from '@/utils/popularPortraitSource'
-import { ref, computed, nextTick, onActivated, onDeactivated, onUnmounted, watch } from 'vue'
+import { isPortraitWarmed, warmCharacterPortraits } from '@/components/library/CharacterPortrait.vue'
+import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
+import { ref, shallowRef, computed, nextTick, onActivated, onDeactivated, onUnmounted, watch } from 'vue'
 import { onBeforeRouteLeave, useRoute, useRouter, type LocationQueryRaw } from 'vue-router'
 import { useSceneStore } from '@/stores/sceneStore'
 import BrowsingCharacterDirectory from '@/components/library/BrowsingCharacterDirectory.vue'
@@ -259,7 +261,29 @@ const characterAtmosphereStyle = useCharacterAtmosphere(
   () => selectedId.value,
   () => selectedId.value ? [{ id: selectedId.value, accent_color: portraitPalette.value.accent }] : [],
 )
-const pool = computed(() => sceneStore.blueprintsForCharacter(selectedId.value))
+const rawPool = computed(() => sceneStore.blueprintsForCharacter(selectedId.value))
+const retainedPool = shallowRef<SceneBlueprint[]>([])
+const hasLoadedContent = ref(rawPool.value.length > 0)
+watch([rawPool, loading], ([nextPool, isLoading]) => {
+  if (!isLoading) {
+    retainedPool.value = nextPool
+    if (nextPool.length > 0 || selectedId.value) hasLoadedContent.value = true
+  } else if (nextPool.length > 0) {
+    retainedPool.value = nextPool
+    hasLoadedContent.value = true
+  }
+}, { immediate: true, flush: 'sync' })
+const pool = computed(() => (loading.value && !rawPool.value.length && hasLoadedContent.value ? retainedPool.value : rawPool.value))
+const showSwitchPending = ref(false)
+watch(loading, (pending, _, onCleanup) => {
+  showSwitchPending.value = false
+  if (!pending || !hasLoadedContent.value) return
+  const timer = setTimeout(() => { showSwitchPending.value = true }, 200)
+  onCleanup(() => clearTimeout(timer))
+}, { immediate: true, flush: 'sync' })
+watch(selectedId, id => {
+  if (id) warmCharacterPortraits([resolveRuntimeUrl(portraitSrc(id))])
+}, { immediate: true })
 const outfitName = useBlueprintOutfitNames(() => inLibrary.value && pool.value.some(bp => bp.outfitId) ? selectedId.value : '')
 function outfitLabel(blueprint: SceneBlueprint | null): string {
   return outfitName(blueprint?.outfitId)

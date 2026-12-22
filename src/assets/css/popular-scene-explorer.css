@@ -125,6 +125,8 @@
 }
 :global(.scene-artwork-viewer .pop-viewer-draw:focus-visible) { outline:none; box-shadow:var(--focus-shadow); }
 
+.popular-scene-library .pop-content { transition:opacity var(--motion-hover) var(--ease-out); }
+.popular-scene-library .pop-content.is-revalidating { opacity:.72; pointer-events:none; }
 /* The same bounded image focus used by the artwork and reference libraries. */
 .popular-scene-library .pop-grid .pop-card { --card-focus-lift:var(--card-tier-list-lift); --card-focus-scale:var(--card-tier-list-scale); transition:opacity var(--motion-surface) var(--ease-out),transform var(--motion-route) var(--spring-soft); }
 .popular-scene-library .pop-grid .pop-card[data-reveal][data-revealed][data-reveal-wave]:not(:hover):not(:focus-within) { transition:none; }
@@ -138,8 +140,8 @@
 }
 @media (prefers-reduced-motion:reduce) {
   :global(:root:not([data-motion='full']) .popular-scene-library .pop-card) { --card-focus-lift:0px; --card-focus-scale:1; transition:none; }
-  :global(:root:not([data-motion='full']) .popular-scene-library :is(.pop-thumb img,.pop-thumb-hint)) { transition:none; transform:none; }
+  :global(:root:not([data-motion='full']) .popular-scene-library :is(.pop-thumb img,.pop-thumb-hint,.pop-content)) { transition:none; transform:none; }
 }
 :global(:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .popular-scene-library .pop-card) { --card-focus-lift:0px; --card-focus-scale:1; transition:none; }
-:global(:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .popular-scene-library :is(.pop-thumb img,.pop-thumb-hint)) { transition:none; transform:none; }
+:global(:root:is([data-motion='reduce'],[data-motion='reduced'],[data-reduced-motion='true']) .popular-scene-library :is(.pop-thumb img,.pop-thumb-hint,.pop-content)) { transition:none; transform:none; }
 @media (forced-colors:active) { .pop-thumb:focus-visible::before { display:none; } .pop-thumb:focus-visible { outline:2px solid Highlight; outline-offset:-4px; } }
