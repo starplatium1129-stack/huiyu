@@ -54,6 +54,14 @@
                 />
               </Transition>
             </div>
+            <span
+              v-if="heroSheenSeq > 0"
+              :key="heroSheenSeq"
+              class="anime-cel-sheen anime-cel-sheen--overlay hero-sheen"
+              aria-hidden="true"
+              @animationend="heroSheenSeq = 0"
+              @animationcancel="heroSheenSeq = 0"
+            />
           </div>
           <div v-if="heroFailed" class="hero-fallback is-current" :class="[homeMuse, { 'over-art': displayedMuse }]">
             <ArchiveIcon name="image" />
@@ -347,7 +355,6 @@ import { useSceneStore } from '@/stores/sceneStore'
 useScrollReveal()
 const heroStage = ref<HTMLElement | null>(null)
 const heroParallax = useStageParallax(heroStage)
-const recentTilt = useListArtworkTilt('.recent-cover-plane', () => !recentWorksLoading.value, { maxTilt: 4.5, maxLift: 4 })
 const popTilt = useListArtworkTilt('.pop-portrait-plane', () => true, { maxTilt: 3.5, maxLift: 2 })
 const motionReduced = useMotionPreference()
 const popCruisePaused = ref(false)
@@ -402,6 +409,7 @@ const draftTitle = ref<string | null>(null)
 const draftHint = computed(() => draftTitle.value === null ? '' : t('lastDraft', { title: draftTitle.value || t('unfinished') }))
 const { recentWorks, loading: recentWorksLoading, error: recentWorksError, sourceRevision: recentSourceRevision,
   recentCovers, loadCovers, coverUrl, previewUrl, load: loadRecentWorks, markPainted, releaseUnusedCovers } = useHomeRecentWorks(recentGrid, foreground)
+const recentTilt = useListArtworkTilt('.recent-cover-plane', () => !recentWorksLoading.value, { maxTilt: 4.5, maxLift: 4 })
 watch(recentSourceRevision, () => {
   awaitingProfile = true
   draftTitle.value = null
@@ -432,6 +440,8 @@ const creationEntries = computed(() => [
   { id: 'archive', title: shellText('navLookbook'), action: t('openLookbook'), to: '/showcase', art: archiveArt.value },
 ])
 const heroImmediate = ref(false)
+const heroSheenSeq = ref(0)
+const heroSheenPending = ref(false)
 const heroName = computed(() => homeMuse.value === 'nene' ? t('nene') : t('natsume'))
 const { displayTheme } = useTheme()
 const { heroes } = useHomeHeroes(() => opened.value, () => displayTheme.value)
@@ -470,8 +480,24 @@ watch([foreground, heroLoaded], ([shown, loaded]) => {
   if (shown && loaded) warmAlternateHero(heroes.value[homeMuse.value].alternateImage)
 })
 watch(runtimeResourceIdentity, () => { delete paintedHeroes.nene; delete paintedHeroes.natsume; preloadedHeroUrls.clear(); displayedMuse.value = null }, { flush: 'sync' })
+watch(displayedMuse, (next, prev) => {
+  if (!next || !prev || next === prev) return
+  if (heroSheenPending.value && !heroImmediate.value && !motionReduced.value) {
+    heroSheenPending.value = false
+    heroSheenSeq.value += 1
+  } else {
+    heroSheenPending.value = false
+  }
+})
+watch(motionReduced, reduced => {
+  if (reduced) { heroSheenPending.value = false; heroSheenSeq.value = 0 }
+})
 function selectMuse(muse: 'nene' | 'natsume', event: MouseEvent) {
-  heroImmediate.value = event.detail === 0
+  const isKeyboard = event.detail === 0
+  heroImmediate.value = isKeyboard
+  if (muse === homeMuse.value) return
+  heroSheenPending.value = !isKeyboard && !motionReduced.value
+  if (isKeyboard) heroSheenSeq.value = 0
   homeMuse.value = muse
 }
 function retryHero(event: MouseEvent) {
