@@ -104,10 +104,14 @@
           :key="h.id"
           class="recent-card"
           :disabled="recentWorksLoading"
-          type="button" :aria-label="t('viewWork', { title: h.sceneTitle || h.scene || t('untitled') })" @click="openRecentPreview(h, $event)"
+          type="button" :aria-label="t('viewWork', { title: h.sceneTitle || h.scene || t('untitled') })"
+          @pointerenter="recentTilt.enter" @pointermove="recentTilt.move" @pointerleave="recentTilt.reset" @pointercancel="recentTilt.reset" @focus="recentTilt.reset"
+          @click="openRecentPreview(h, $event)"
         >
           <div ref="recentCovers" class="recent-cover" :data-artwork-id="h.id" :data-image-id="h.image_id">
-            <HomeArtworkCover :key="h.image_id" :src="coverUrl(h)" @painted="markPainted(h, $event)" @retired="releaseUnusedCovers" />
+            <div class="recent-cover-plane">
+              <HomeArtworkCover :key="h.image_id" :src="coverUrl(h)" @painted="markPainted(h, $event)" @retired="releaseUnusedCovers" />
+            </div>
           </div>
           <div class="recent-body">
             <div class="recent-title">{{ h.sceneTitle || h.scene || t('untitled') }}</div>
@@ -177,13 +181,18 @@
                   :key="c.id"
                   class="pop-card-mini"
                   :to="`/popular-scenes?character=${encodeURIComponent(c.id)}`"
+                  @pointerenter="popTilt.enter" @pointermove="popTilt.move" @pointerleave="popTilt.reset" @pointercancel="popTilt.reset" @focus="popTilt.reset"
                 >
-                  <RuntimeImage
-                    :src="artworkReady.characters ? portraitSrc(c.id) : undefined"
-                    :alt="c.displayName"
-                    loading="lazy"
-                    decoding="async"
-                  ><template #fallback><span class="pop-portrait-fallback" aria-hidden="true"><ArchiveIcon name="image" /></span></template></RuntimeImage>
+                  <span class="pop-portrait-frame">
+                    <span class="pop-portrait-plane">
+                      <RuntimeImage
+                        :src="artworkReady.characters ? portraitSrc(c.id) : undefined"
+                        :alt="c.displayName"
+                        loading="lazy"
+                        decoding="async"
+                      ><template #fallback><span class="pop-portrait-fallback" aria-hidden="true"><ArchiveIcon name="image" /></span></template></RuntimeImage>
+                    </span>
+                  </span>
                   <span class="pop-cap">
                     <span class="pop-cap-name">{{ c.displayName }}</span>
                     <span class="pop-cap-franchise">{{ franchiseLabel(c.franchise) }}</span>
@@ -197,13 +206,18 @@
                   class="pop-card-mini"
                   tabindex="-1"
                   :to="`/popular-scenes?character=${encodeURIComponent(c.id)}`"
+                  @pointerenter="popTilt.enter" @pointermove="popTilt.move" @pointerleave="popTilt.reset" @pointercancel="popTilt.reset"
                 >
-                  <RuntimeImage
-                    :src="artworkReady.characters ? portraitSrc(c.id) : undefined"
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                  ><template #fallback><span class="pop-portrait-fallback" aria-hidden="true"><ArchiveIcon name="image" /></span></template></RuntimeImage>
+                  <span class="pop-portrait-frame">
+                    <span class="pop-portrait-plane">
+                      <RuntimeImage
+                        :src="artworkReady.characters ? portraitSrc(c.id) : undefined"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      ><template #fallback><span class="pop-portrait-fallback" aria-hidden="true"><ArchiveIcon name="image" /></span></template></RuntimeImage>
+                    </span>
+                  </span>
                   <span class="pop-cap">
                     <span class="pop-cap-name">{{ c.displayName }}</span>
                     <span class="pop-cap-franchise">{{ franchiseLabel(c.franchise) }}</span>
@@ -270,6 +284,7 @@ function recentImageSource(id: string | number) {
   return recentGrid.value?.querySelector<HTMLImageElement>(`.recent-cover[data-artwork-id="${CSS.escape(String(id))}"] img[data-painted]`) ?? null
 }
 function openRecentPreview(item: ArtworkRecord, event: MouseEvent) {
+  recentTilt.flatten()
   recentPreviewSource.value = (event.currentTarget as HTMLElement).querySelector('img[data-painted]')
   recentPreview.value = item
   recentPreviewRequest.value++
@@ -318,6 +333,7 @@ import ArchiveStatePanel from '@/components/visual/ArchiveStatePanel.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import CardEdgeLight from '@/components/visual/CardEdgeLight.vue'
 import { useStageParallax } from '@/composables/useStageParallax'
+import { useListArtworkTilt } from '@/composables/useArtworkTilt'
 import { useMotionPreference } from '@/composables/useMotionPreference'
 import HomeChapterArt from '@/components/home/HomeChapterArt.vue'
 import { useHomeChapterArt } from '@/composables/useHomeChapterArt'
@@ -331,6 +347,8 @@ import { useSceneStore } from '@/stores/sceneStore'
 useScrollReveal()
 const heroStage = ref<HTMLElement | null>(null)
 const heroParallax = useStageParallax(heroStage)
+const recentTilt = useListArtworkTilt('.recent-cover-plane', () => !recentWorksLoading.value, { maxTilt: 4.5, maxLift: 4 })
+const popTilt = useListArtworkTilt('.pop-portrait-plane', () => true, { maxTilt: 3.5, maxLift: 2 })
 const motionReduced = useMotionPreference()
 const popCruisePaused = ref(false)
 const HERO_MOTES: ReadonlyArray<{ id: number; style: CSSProperties }> = [

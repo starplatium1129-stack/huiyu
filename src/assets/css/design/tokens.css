@@ -249,6 +249,13 @@
   --motion-route: 460ms;
   --motion-route-cut: 520ms;
   --motion-atmosphere: 620ms;
+  /* Card hover tiers: showcase (gallery/recent/editorial) vs list (dense browse/marquee). */
+  --card-tier-showcase-lift: -6px;
+  --card-tier-showcase-scale: 1.04;
+  --card-tier-showcase-tilt: 1;
+  --card-tier-list-lift: -3px;
+  --card-tier-list-scale: 1.03;
+  --card-tier-list-tilt: 0;
   --spring-bounce: cubic-bezier(.34, 1.46, .64, 1); /* 温润有机回弹 */
   --spring-soft:   cubic-bezier(.18, 1, .32, 1);    /* 丝滑长尾阻尼 */
   --ease-out: cubic-bezier(.22, 1, .36, 1);         /* 经典 iOS 长尾缓出：即时起手、丝滑落位 */

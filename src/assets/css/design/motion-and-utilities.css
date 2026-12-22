@@ -303,6 +303,64 @@
 /* ── Archive 质感扩展：硬质面板、刻度、微型坐标与网格底纹 ── */
 
 /* ── 数字/内容变化高亮 ── */
+.rolling-number {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+  vertical-align: baseline;
+}
+.rolling-number-track {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.15;
+}
+.rolling-digit-slot {
+  position: relative;
+  display: inline-block;
+  height: 1.15em;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+.rolling-digit-reel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate3d(0, calc(var(--rolling-digit, 0) * -10%), 0);
+  transition: none;
+  will-change: transform;
+}
+.rolling-number[data-animated='true'] .rolling-digit-reel {
+  transition: transform var(--motion-surface) var(--spring-gentle-ease);
+}
+.rolling-digit-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.15em;
+  line-height: 1.15em;
+}
+.rolling-char {
+  display: inline-flex;
+  align-items: center;
+  height: 1.15em;
+  line-height: 1.15em;
+}
+@keyframes rolling-number-bounce {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+.rolling-number[data-bouncing='true'],
+.task-center-content[data-completing='true'] {
+  animation: rolling-number-bounce 380ms var(--spring-bounce);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) .rolling-digit-reel { transition: none; }
+  :root:not([data-motion='full']) :is(.rolling-number[data-bouncing='true'], .task-center-content[data-completing='true']) { animation: none; }
+}
+:root:is([data-motion='reduce'], [data-motion='reduced'], [data-reduced-motion='true']) .rolling-digit-reel { transition: none; }
+:root:is([data-motion='reduce'], [data-motion='reduced'], [data-reduced-motion='true']) :is(.rolling-number[data-bouncing='true'], .task-center-content[data-completing='true']) { animation: none; }
 
 /* Theme colors commit together; local control motion remains available. */
 :root[data-theme-changing] *,

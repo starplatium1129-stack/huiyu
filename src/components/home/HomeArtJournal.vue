@@ -94,7 +94,7 @@ function excerpt(story?: string) { return (story || t('journalStoryFallback')).r
 .journal-error { margin:0 0 var(--s-4); }
 .journal-state { margin:var(--s-4) 0 0; }
 .journal-spread { grid-template-columns: 1.2fr 1fr; gap: var(--s-5); }
-.journal-entry { --card-focus-lift:-8px; --card-focus-scale:1.06; @apply tw:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); @apply tw:items-center tw:gap-s-5 tw:text-primary tw:min-w-0; }
+.journal-entry { --card-focus-lift:var(--card-tier-showcase-lift); --card-focus-scale:var(--card-tier-showcase-scale); @apply tw:grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); @apply tw:items-center tw:gap-s-5 tw:text-primary tw:min-w-0; }
 .journal-entry.lead { grid-row: span 2; @apply tw:flex tw:flex-col tw:items-stretch; }
 .journal-art { background: var(--bg-surface); aspect-ratio: 4 / 5; --sensitive-preview-position: center 32%; transition:transform var(--motion-route) var(--spring-soft); }
 .journal-missing { position:absolute; inset:0; }

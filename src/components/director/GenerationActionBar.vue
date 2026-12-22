@@ -26,7 +26,7 @@
           <span class="generation-action-caption" data-press-content aria-hidden="true">
             <span>{{ action.text }}</span>
           </span>
-          <strong v-if="showProgress && progressValue !== null" class="generation-percent" aria-hidden="true">{{ progressValue }}%</strong>
+          <strong v-if="showProgress && progressValue !== null" class="generation-percent" aria-hidden="true"><StudioRollingNumber :value="progressValue" suffix="%" decorative /></strong>
           <span class="generation-track" :data-visible="showProgress || undefined" aria-hidden="true">
             <span v-if="showProgress && progressValue === null" class="generation-track-sweep" />
             <span v-else-if="showProgress" class="generation-track-fill" :style="{ '--generation-progress': (progressValue ?? 0) / 100 }" />
@@ -57,6 +57,7 @@ import { suppressAccidentalStop } from '@/utils/drawingFeedback'
 import { prefersReducedMotion } from '@/utils/motionPreference'
 import type { AnimaSizeLimits } from '@/types/anima'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import StudioRollingNumber from '@/components/ui/StudioRollingNumber.vue'
 import GenerationSizePicker from './GenerationSizePicker.vue'
 import { RouterLink } from 'vue-router'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'

@@ -1,16 +1,31 @@
 <template>
   <button class="task-center-button tw:inline-flex tw:items-center tw:justify-center tw:gap-s-2 tw:rounded-md tw:text-primary tw:cursor-pointer"
     data-spring-button type="button" aria-haspopup="dialog" :aria-label="activeCount ? t('activeTasks', { count: activeCount }) : t('tasks')" @click="opened = true">
-    <span class="task-center-content" data-press-content>
-      <ArchiveIcon name="queue" /><span class="task-center-label">{{ t('tasks') }}</span><strong v-if="activeCount">{{ activeCount > 99 ? '99+' : activeCount }}</strong>
+    <span class="task-center-content" data-press-content :data-completing="completing || undefined"
+      @animationend.self="completing = false" @animationcancel.self="completing = false">
+      <ArchiveIcon name="queue" /><span class="task-center-label">{{ t('tasks') }}</span><strong v-if="activeCount"><StudioRollingNumber :value="activeCount > 99 ? 99 : activeCount" :suffix="activeCount > 99 ? '+' : ''" :bounce-key="badgeBounce" /></strong>
     </span>
   </button>
 </template>
 <script setup lang="ts">
+import { ref, watch } from 'vue'
 import { shellText as t } from '@/i18n/shell'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import StudioRollingNumber from '@/components/ui/StudioRollingNumber.vue'
 import { useTaskCenter } from '@/composables/useTaskCenter'
+import { prefersReducedMotion } from '@/utils/motionPreference'
+
 const { opened, activeCount } = useTaskCenter()
+const completing = ref(false)
+const badgeBounce = ref(0)
+watch(activeCount, (next, prev) => {
+  if (typeof prev !== 'number' || next >= prev || document.hidden || prefersReducedMotion()) return
+  if (next > 0) badgeBounce.value += 1
+  else {
+    completing.value = false
+    requestAnimationFrame(() => { completing.value = true })
+  }
+})
 </script>
 <style scoped>
 @reference "../../assets/css/tailwind.css";

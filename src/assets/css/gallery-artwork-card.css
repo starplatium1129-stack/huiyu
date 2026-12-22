@@ -5,7 +5,7 @@
 /* Keep card geometry real when a cached wall is reattached. A shared intrinsic
    height collapses mixed portrait/landscape rows before their next paint. */
 .artwork { @apply tw:w-full tw:relative tw:m-0 tw:overflow-hidden; border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-surface); box-shadow:inset 0 1px 0 var(--glass-highlight); }
-:root body .gallery-page .artwork { --card-focus-lift:-8px; --card-focus-scale:1.04; border-radius:var(--r-lg); transition:opacity var(--motion-surface) var(--ease-out),transform var(--motion-route) var(--spring-soft); }
+:root body .gallery-page .artwork { --card-focus-lift:var(--card-tier-showcase-lift); --card-focus-scale:var(--card-tier-showcase-scale); border-radius:var(--r-lg); transition:opacity var(--motion-surface) var(--ease-out),transform var(--motion-route) var(--spring-soft); }
 :root body .gallery-page .artwork:not(.artwork-selected) { box-shadow:inset 0 1px 0 var(--glass-highlight); }
 :root body .gallery-page .artwork:not(.artwork-selectable):not(.artwork-pending):has(:focus-visible) { border-color:var(--border-strong); box-shadow:inset 0 1px 0 var(--glass-highlight), var(--shadow-md); }
 .artwork:has(:focus-visible) .artwork-name { color:var(--text-primary); }

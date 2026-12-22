@@ -40,7 +40,7 @@
     </div>
     <div v-show="!albumsOpen" v-content-motion:fade.defer="!albumsOpen && (trashMode ? 'trash' : 'works')" class="gallery-image-browse">
     <div ref="imageHeading" class="gallery-summary" aria-live="polite" tabindex="-1">
-      <span class="gallery-count"><strong>{{ trashMode ? g('trash') : collectionTitle }}</strong>{{ trashMode ? (trashLoading ? g('reading') : trashError ? g('countUnknown') : galleryWorkCount(trashItems.length)) : countLabel }}</span>
+      <span class="gallery-count"><strong>{{ trashMode ? g('trash') : collectionTitle }}</strong><template v-if="galleryCountParts">{{ galleryCountParts.before }}<StudioRollingNumber :value="galleryCountParts.value" />{{ galleryCountParts.after }}</template><template v-else>{{ galleryCountText }}</template></span>
       <div class="gallery-manage-controls" role="group" :aria-label="g('manage')">
         <button v-if="!trashMode" ref="selectionToggle" class="gallery-filter gallery-select-toggle" type="button" :class="{ active: selectMode }" :aria-pressed="selectMode" :disabled="!selectMode && !visible.length" @click="toggleSelectMode"><ArchiveIcon name="pin" />{{ selectMode ? g('stopSelecting') : g('select') }}</button>
         <button class="gallery-filter gallery-trash-toggle" type="button" :class="{ active: trashMode }" :aria-pressed="trashMode" @click="selectMode && toggleSelectMode(); toggleTrashMode()"><ArchiveIcon name="trash" />{{ !trashLoading && !trashError && trashItems.length ? g('trashWithCount', { count: trashItems.length }) : g('trash') }}</button>
@@ -297,6 +297,7 @@ import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import StudioCopyButton from '@/components/ui/StudioCopyButton.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import StudioFavoriteButton from '@/components/ui/StudioFavoriteButton.vue'
+import StudioRollingNumber from '@/components/ui/StudioRollingNumber.vue'
 import GalleryArtworkCard from '@/components/gallery/GalleryArtworkCard.vue'
 import GalleryVirtualRows from '@/components/gallery/GalleryVirtualRows.vue'
 import GalleryArtworkTags from '@/components/gallery/GalleryArtworkTags.vue'
@@ -396,6 +397,23 @@ const {
   viewerLoadFailed, retryViewerImage, neighborPreviews, parentImageUrl, parentImageLabel,
   parentImageStatus, current, characterName, facts, downloadCurrent, downloading, bulkDownload, bulkDownloading, bulkDownloadProgress, copyPrompt,
 } = workspace
+
+const galleryCountText = computed(() => (
+  trashMode.value
+    ? (trashLoading.value ? g('reading') : trashError.value ? g('countUnknown') : galleryWorkCount(trashItems.value.length))
+    : countLabel.value
+))
+const galleryCountParts = computed(() => {
+  if (trashMode.value && (trashLoading.value || trashError.value)) return null
+  const value = trashMode.value
+    ? trashItems.value.length
+    : (galleryIndexLoading.value || galleryError.value ? visible.value.length : visibleTotal.value)
+  const text = galleryCountText.value
+  const token = String(value)
+  const at = text.indexOf(token)
+  if (at < 0) return null
+  return { before: text.slice(0, at), value, after: text.slice(at + token.length) }
+})
 
 function applyOrganizationChanges(changes: ArtworkOrganizationChange[]) {
   const source = captureGallerySource()

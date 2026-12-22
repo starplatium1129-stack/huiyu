@@ -116,7 +116,7 @@
 .scene-grid :deep(.sc-meta) { display:none; }
 .scene-grid :deep(.sc:is(.scene-selected,:focus-within)) { border-color:var(--border-strong); }
 /* 分层轻弹 + 图片延迟微推近（修复 560ms --motion-atmosphere 黏滞悬停） */
-.scene-grid :deep(.sc) { --card-focus-lift:-8px; --card-focus-scale:1.06; transition:opacity var(--motion-surface) var(--ease-out),transform var(--motion-route) var(--spring-soft); }
+.scene-grid :deep(.sc) { --card-focus-lift:var(--card-tier-list-lift); --card-focus-scale:var(--card-tier-list-scale); transition:opacity var(--motion-surface) var(--ease-out),transform var(--motion-route) var(--spring-soft); }
 .scene-grid :deep(.sc[data-reveal][data-revealed][data-reveal-wave]:not(:hover):not(:focus-within)) { transition:none; }
 .scene-grid :deep(.sc-thumb) { transition:opacity var(--motion-hover) var(--ease-out),transform var(--motion-art-hover) var(--spring-soft) 40ms; }
 .scene-grid :deep(.sc:is(:focus-visible,:has(:focus-visible))) { transform:none; transition:none; border-color:var(--border-strong); box-shadow:var(--shadow-md); }
