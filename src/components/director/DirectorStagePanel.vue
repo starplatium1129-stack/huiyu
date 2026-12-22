@@ -592,5 +592,5 @@ async function interrogateCurrentImage() {
     console.warn('[interrogate]', msg)
   }
 }
-defineExpose({ playClear, interrogateBusy, interrogateError, interrogateReview, cancelInterrogate: cancel, interrogateCurrentImage, interrogateClipboardImage, triggerInterrogatePick, onInterrogatePaste })
+defineExpose({ playClear, flattenTilt: tilt.flatten, interrogateBusy, interrogateError, interrogateReview, cancelInterrogate: cancel, interrogateCurrentImage, interrogateClipboardImage, triggerInterrogatePick, onInterrogatePaste })
 </script>

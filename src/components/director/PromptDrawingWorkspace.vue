@@ -52,7 +52,7 @@
           <button class="focus-mode-btn" type="button" data-spring-button
             :aria-label="pb.focusMode ? t('exitFocusAria') : t('enterFocusAria')"
             :aria-pressed="pb.focusMode"
-            @click="pb.focusMode = !pb.focusMode">
+            @click="focusTransition.toggle()">
             <span class="focus-mode-icon" data-press-content aria-hidden="true">
               <ArchiveIcon name="expand" /><ArchiveIcon name="compress" />
             </span>
@@ -357,7 +357,7 @@ import {
 import { peekAsyncPanel, prefetchAsyncPanel, scheduleIdlePrewarm } from '@/utils/asyncPanelCache'
 import StudioDropdownMenu from '@/components/ui/StudioDropdownMenu.vue'
 import { useDirectorLayout, useDrawingWorkspaceControls } from '@/composables/prompt/useDirectorLayout'
-import { usePanelMotion } from '@/composables/usePanelMotion'
+import { useCanvasLayoutFlip, useDirectorFocusTransition, usePanelMotion } from '@/composables/usePanelMotion'
 import DirectorResizeHandle from '@/components/director/DirectorResizeHandle.vue'
 import DirectorLayoutControls from '@/components/director/DirectorLayoutControls.vue'
 import DeferredDialogHost from '@/components/director/DeferredDialogHost.vue'
@@ -502,7 +502,28 @@ const {
   openMaterials, openRecovery, toggleLayout, closeCompactMaterials,
   resetLayout, editDescription, focusDescription, clearCanvasResult,
 } = useDrawingWorkspaceControls({ workspace, layoutRoot, stagePanel, directorLayout })
-const animateRails = () => directorLayout.desktop.value && !pb.focusMode && !directorLayout.dragging.value
+const stageHost = () => layoutRoot.value?.querySelector<HTMLElement>('#drawing-canvas') ?? null
+const canvasFlip = useCanvasLayoutFlip({
+  stageRoot: stageHost,
+  source: () => [materialsVisible.value, inspectorVisible.value] as const,
+  enabled: () => animateRails() && !directorLayout.compact.value,
+  beforeMeasure: () => stagePanel.value?.flattenTilt?.(),
+})
+const focusTransition = useDirectorFocusTransition({
+  stageRoot: stageHost,
+  focusMode: () => pb.focusMode,
+  setFocusMode: value => { pb.focusMode = value },
+  dragging: () => Boolean(directorLayout.dragging.value),
+  beforeMeasure: () => {
+    canvasFlip.settle()
+    stagePanel.value?.flattenTilt?.()
+  },
+  fallbackFlip: canvasFlip.runManualFlip,
+  restoreFocus: () => {
+    layoutRoot.value?.closest('.pb')?.querySelector<HTMLButtonElement>('.focus-mode-btn')?.focus({ preventScroll: true })
+  },
+})
+const animateRails = () => directorLayout.desktop.value && !pb.focusMode && !directorLayout.dragging.value && !focusTransition.transitioning.value
 usePanelMotion(
   () => layoutRoot.value?.querySelector<HTMLElement>('#drawing-materials') ?? null,
   () => materialsVisible.value,
@@ -515,6 +536,12 @@ usePanelMotion(
   () => animateRails() ? directorLayout.inspectorWidth.value : null,
   'right',
 )
+watch(() => directorLayout.dragging.value, dragging => {
+  if (dragging) {
+    canvasFlip.settle()
+    focusTransition.cancel()
+  }
+}, { flush: 'sync' })
 function onSelectDirectorMode(value: AcceptableValue | AcceptableValue[]) {
   if (value === 'basic' || value === 'pro') setDirectorMode(value)
 }

@@ -125,6 +125,25 @@
 }
 .pb.journal-workspace.focus-mode { --drawing-navigation-height:0px; }
 .pb.journal-workspace.focus-mode .director-inspector { @apply tw:hidden; }
+:root[data-director-focus-transition]::view-transition { pointer-events:none; }
+:root[data-director-focus-transition]::view-transition-group(root) { animation:none; }
+:root[data-director-focus-transition]::view-transition-old(root),
+:root[data-director-focus-transition]::view-transition-new(root) {
+  animation-duration:var(--motion-surface);
+  animation-timing-function:var(--ease-out);
+  mix-blend-mode:normal;
+}
+:root[data-director-focus-transition]::view-transition-group(director-focus-art) {
+  animation-duration:var(--motion-route);
+  animation-timing-function:var(--spring-gentle-ease);
+}
+:root[data-director-focus-transition]::view-transition-old(director-focus-art),
+:root[data-director-focus-transition]::view-transition-new(director-focus-art) {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  mix-blend-mode:normal;
+}
 
 /* Keep the canvas frame in the route while its image tools load on demand. */
 .pb .stage-slot { position:relative; }
