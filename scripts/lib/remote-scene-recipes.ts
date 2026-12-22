@@ -1,6 +1,5 @@
 import { createRequire } from 'node:module';
 import { DatabaseSync } from 'node:sqlite';
-import { deflateRawSync } from 'node:zlib';
 import * as snapshots from './catalog-snapshot.ts';
 import * as anima from './generation/anima-model-catalog.ts';
 import adapters from '../../tools/inference/adapter-models.json' with { type: 'json' };
@@ -29,8 +28,52 @@ const WARDROBE = OUTFIT_BUNDLES.map(outfit => ({ ...outfit, key: `studio/${outfi
 const WARDROBE_BY_KEY = new Map(WARDROBE.map(outfit => [outfit.key, outfit]));
 type Binding = { character: string; loraId: string; loraStrength: number };
 
-// Store exact compiler output. A scene and its alternate outfits share a
-// compression dictionary, and a request reads only the selected two rows.
+function utf8StringPatch(base: string, next: string): [number, number, string] | null {
+  const a = Buffer.from(base, 'utf8');
+  const b = Buffer.from(next, 'utf8');
+  const limit = Math.min(a.length, b.length);
+  let prefix = 0;
+  while (prefix < limit && a[prefix] === b[prefix]) prefix++;
+  // Align prefix back to a UTF-8 character boundary.
+  while (prefix > 0 && (a[prefix] & 0xc0) === 0x80) prefix--;
+  let suffix = 0;
+  const maxSuffix = limit - prefix;
+  while (suffix < maxSuffix && a[a.length - 1 - suffix] === b[b.length - 1 - suffix]) suffix++;
+  // Align suffix boundary back to a UTF-8 character boundary.
+  while (suffix > 0 && (a[a.length - suffix] & 0xc0) === 0x80) suffix--;
+  const middle = b.subarray(prefix, b.length - suffix).toString('utf8');
+  return [prefix, a.length - suffix, middle];
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+function diffRecipe(base: unknown, next: unknown): unknown {
+  if (typeof base === 'string' && typeof next === 'string') {
+    const patch = utf8StringPatch(base, next);
+    if (patch) {
+      const encoded = { $s: patch };
+      if (JSON.stringify(encoded).length < JSON.stringify(next).length) return encoded;
+    }
+    return next;
+  }
+  if (isPlainObject(base) && isPlainObject(next)) {
+    const out: Record<string, unknown> = {};
+    for (const key of Object.keys(next)) {
+      if (!(key in base)) out[key] = next[key];
+      else if (JSON.stringify(base[key]) !== JSON.stringify(next[key])) out[key] = diffRecipe(base[key], next[key]);
+    }
+    for (const key of Object.keys(base)) {
+      if (!(key in next)) out[key] = null;
+    }
+    return out;
+  }
+  return next;
+}
+
+// Store uncompressed JSON (v4) and structural+UTF-8-range diffs for outfit overrides so
+// NSIS SOLID LZMA compresses across all scenes/outfits instead of 40k isolated deflate streams.
 export function* compileRecipes(rows: Row[], lane = 0, lanes = 1, only?: ReadonlySet<string>): Generator<CompiledRecipe> {
   const profile = resolveModelProfile(parsePresetCatalog(presets).modelProfiles, ANIMA, 'anima');
   if (!profile || profile.model_id !== ANIMA) throw Error('远程场景缺少 MiaoMiao 1.6 编译配置');
@@ -82,8 +125,12 @@ export function* compileRecipes(rows: Row[], lane = 0, lanes = 1, only?: Readonl
     if (only && targetKey && !only.has(targetKey)) return false;
     return ++order % lanes === lane;
   }
-  function record(kind: string, id: string, raw: Buffer, outfit?: string, dictionary?: Buffer): CompiledRecipe {
-    return { order, kind, id, outfit, data: deflateRawSync(raw, { dictionary, chunkSize: 1024 }) };
+  function record(kind: string, id: string, raw: Buffer, outfit?: string, baseRaw?: Buffer): CompiledRecipe {
+    if (outfit !== undefined && baseRaw !== undefined) {
+      const patch = diffRecipe(JSON.parse(baseRaw.toString('utf8')), JSON.parse(raw.toString('utf8')));
+      return { order, kind, id, outfit, data: Buffer.from(JSON.stringify(patch), 'utf8') };
+    }
+    return { order, kind, id, outfit, data: raw };
   }
   for (const outfit of WARDROBE) {
     if (!selected(`outfit:${outfit.key}`)) continue;
@@ -150,7 +197,8 @@ export function writeRecipes(file: string, records: Iterable<CompiledRecipe>) {
   const db = new DatabaseSync(file);
   let written = 0;
   try {
-    db.exec(`PRAGMA user_version = 3;
+    db.exec(`PRAGMA page_size = 16384;
+      PRAGMA user_version = 4;
       CREATE TABLE recipes (kind TEXT NOT NULL, id TEXT NOT NULL, recipe BLOB NOT NULL,
         PRIMARY KEY (kind, id)) WITHOUT ROWID, STRICT;
       CREATE TABLE outfit_overrides (kind TEXT NOT NULL, scene TEXT NOT NULL, outfit TEXT NOT NULL, recipe BLOB NOT NULL,

@@ -16,7 +16,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import studioOriginal from '@/assets/illustrations/atelier-studio-768.webp'
+import studioOriginal from '@/assets/illustrations/chapters/atelier-studio-1200.avif'
 import neneHeader from '@/assets/illustrations/nene-moonlit-study-header-1024.webp'
 import natsumeHeader from '@/assets/illustrations/natsume-rainy-cafe-header-1024.webp'
 import neneStudyChibi from '../../../assets/chibi/nene-study.webp'

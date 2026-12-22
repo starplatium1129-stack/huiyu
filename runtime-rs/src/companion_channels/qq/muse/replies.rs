@@ -367,12 +367,33 @@ pub(super) mod attachment {
         entry: &Entry,
         selection: Selection,
     ) -> Result<()> {
-        let file =
-            tokio::fs::File::open(app.config.assets_root().join("characters/nene-home-cg.jpg")).await?;
-        let mut bytes = Vec::new();
-        file.take(IMAGE_LIMIT as u64 + 1)
-            .read_to_end(&mut bytes)
-            .await?;
+        let chars_dir = app.config.assets_root().join("characters");
+        let jpg_path = chars_dir.join("nene-home-cg.jpg");
+        let bytes = match tokio::fs::File::open(&jpg_path).await {
+            Ok(file) => {
+                let mut buf = Vec::new();
+                file.take(IMAGE_LIMIT as u64 + 1)
+                    .read_to_end(&mut buf)
+                    .await?;
+                buf
+            }
+            Err(err) if err.kind() == std::io::ErrorKind::NotFound => {
+                // Slim bundles omit the redundant 560 KiB JPG master; transcode the bundled WebP.
+                let webp_bytes = tokio::fs::read(chars_dir.join("nene-home-cg-1024.webp")).await?;
+                tokio::task::spawn_blocking(move || -> Result<Vec<u8>> {
+                    let img = image::load_from_memory(&webp_bytes)
+                        .map_err(|e| ApiError::new(500, "QQ_MUSE_IMAGE_ENCODE", format!("decode nene-home-cg-1024.webp: {e}")))?;
+                    let mut out = std::io::Cursor::new(Vec::new());
+                    img.to_rgb8()
+                        .write_to(&mut out, image::ImageFormat::Jpeg)
+                        .map_err(|e| ApiError::new(500, "QQ_MUSE_IMAGE_ENCODE", format!("encode nene JPEG: {e}")))?;
+                    Ok(out.into_inner())
+                })
+                .await
+                .map_err(|e| ApiError::new(500, "QQ_MUSE_IMAGE_ENCODE", format!("transcode task failed: {e}")))??
+            }
+            Err(err) => return Err(err.into()),
+        };
         send(
             app,
             mailbox,

@@ -8,18 +8,23 @@ const isPortrait = (relative: string) => /^characters\/popular-[a-z0-9_-]+\.(png
 const isParticle = (relative: string) => /^particles\/p_[a-z0-9_-]+\.json$/i.test(relative);
 const isDeferredPortraitAsset = (relative: string) => isPortrait(relative) || isParticle(relative);
 const isBuiltinLive2d = (relative: string) => /^live2d(?:\/|$)/i.test(relative);
+// Redundant multi-format/master hero renditions and Vite-bundled chibi images are
+// omitted from slim installers while keeping source files in the repository.
+const isSlimRedundantImage = (relative: string) =>
+  /^chibi(?:\/|$)/i.test(relative)
+  || /^characters\/(?:nene|natsume)-(?:home-cg\.jpg|home-cg-512\.(?:webp|avif)|home-cg-1024\.avif|official\.webp)$/i.test(relative);
 /** Brand masters produce the shipped SVG/ICO/tray assets; they are not runtime URLs.
  * Slim installers omit full-res popular portraits and their particle point clouds
- * (bundled in the on-demand portraits media pack) plus built-in Live2D character
- * packs (optional Live2D extension, unless AICS_BUNDLE_LIVE2D=1) while retaining
- * thumbnails and core hero art. */
+ * (bundled in the on-demand portraits media pack), redundant hero/chibi image formats,
+ * plus built-in Live2D character packs (optional Live2D extension, unless
+ * AICS_BUNDLE_LIVE2D=1) while retaining thumbnails and core hero art. */
 function includeAsset(relative: string, profile = 'full'): boolean {
   if (relative === 'app-icon.png' || relative === 'brand-mark.svg'
     || /\.(?:[cm]?ts|map)$/i.test(relative)
     || /^(?:character-references|live2d-candidates)(?:\/|$)/i.test(relative)) {
     return false;
   }
-  if (profile === 'slim' && isDeferredPortraitAsset(relative)) return false;
+  if (profile === 'slim' && (isDeferredPortraitAsset(relative) || isSlimRedundantImage(relative))) return false;
   if (profile === 'slim' && process.env.AICS_BUNDLE_LIVE2D !== '1' && isBuiltinLive2d(relative)) return false;
   return true;
 }

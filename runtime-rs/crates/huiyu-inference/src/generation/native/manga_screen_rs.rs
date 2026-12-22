@@ -803,28 +803,6 @@ fn print_screen(cover: &[f32], size: Size, pitch: f64) -> Vec<bool> {
         }
         hits >= 5
     };
-    #[cfg(windows)]
-    if super::postprocess::eligible(size.w, size.h) {
-        let mut params = vec![size.w as u32, size.h as u32];
-        for (&(index, _, weight), cosine) in xs
-            .iter()
-            .chain(&ys)
-            .zip(cos_x.iter().chain(&neg_half_cos_y))
-        {
-            params.extend([index as u32, weight.to_bits(), cosine.to_bits()]);
-        }
-        if let Some(result) = super::postprocess::screen(cover, &params) {
-            return result
-                .into_iter()
-                .enumerate()
-                .map(|(i, hit)| match hit {
-                    0 => false,
-                    1 => true,
-                    _ => sample(i % size.w, i / size.w),
-                })
-                .collect();
-        }
-    }
     size.rows(false, |y, row| {
         for (x, pixel) in row.iter_mut().enumerate() {
             *pixel = sample(x, y);

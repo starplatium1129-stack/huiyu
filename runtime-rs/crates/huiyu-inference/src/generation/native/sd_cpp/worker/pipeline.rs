@@ -479,18 +479,8 @@ pub(in super::super) async fn execute(
         let input = source
             .as_ref()
             .or_else(|| composite.as_ref().map(|c| &c.reference));
-        let prepare = sharpen && !hires && server.identity.backend == "cuda0"
-            && server.identity.placement == WeightPlacement::AnimaResident
-            && server.split_kernels && server.identity.model_id == "anima-miaomiao-8step-v1.0-sdcpp"
-            && !cancel.is_cancelled();
-        let pass = pass_shm(server, job, payload, input, &refs, composite.as_deref(), cancel);
-        // Both branches must finish before the slot can be handed off, even on cancel.
-        let (result, ()) = tokio::join!(pass, async {
-            if prepare {
-                crate::generation::native::postprocess::prepare_sharpening().await;
-            }
-        });
-        FinalFrame::Shm(result?)
+        let result = pass_shm(server, job, payload, input, &refs, composite.as_deref(), cancel).await?;
+        FinalFrame::Shm(result)
     };
     set_stage(job, "saving").await;
     // DX12 sharpening is still GPU work. Wait for its readback and drop

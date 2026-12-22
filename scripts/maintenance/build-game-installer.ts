@@ -141,8 +141,22 @@ async function buildGameInstaller({ preview = false, capture = false, page = 'we
   if (vendor && crypto.createHash('sha256').update(vendor).digest('hex') !== TEMPLATE_HASH) throw new Error('Pinned Tauri installer template hash mismatch');
   const generated = path.join(INSTALLER, 'generated');
   fs.mkdirSync(generated, { recursive: true });
-  // Embedded in the uninstaller itself, not in the directory it will delete.
-  if (vendor) (require('./build-modern-installer.ts') as typeof import('./build-modern-installer.ts')).buildModernInstaller({ uninstall: true });
+  const modernDir = path.join(generated, 'modern');
+  if (vendor) {
+    fs.mkdirSync(modernDir, { recursive: true });
+    // Compact visual assets for AyakiInstaller.exe & HuiyuUninstaller.exe so the
+    // 550 KiB full keyart and 124 KiB icon are not duplicated verbatim 3 times.
+    await sharp(path.join(ROOT, 'assets/characters/nene-home-cg.jpg'))
+      .resize({ width: 960, withoutEnlargement: true })
+      .jpeg({ quality: 78, mozjpeg: true })
+      .toFile(path.join(modernDir, 'Keyart.jpg'));
+    await sharp(path.join(INSTALLER, '../icons/icon-256.png'))
+      .resize(128, 128)
+      .png({ compressionLevel: 9, palette: true })
+      .toFile(path.join(modernDir, 'RailIcon.png'));
+    // Embedded in the uninstaller itself, not in the directory it will delete.
+    (require('./build-modern-installer.ts') as typeof import('./build-modern-installer.ts')).buildModernInstaller({ uninstall: true });
+  }
   const framework = path.join(process.env.WINDIR || 'C:/Windows', 'Microsoft.NET/Framework64/v4.0.30319');
   const cleanupExe = path.join(generated, 'HuiyuResourceCleanup.exe');
   const cleanupReceipt = path.join(generated, 'resource-cleanup-build.json');
@@ -169,10 +183,12 @@ async function buildGameInstaller({ preview = false, capture = false, page = 'we
     console.log('[installer] resource cleanup tool ready');
     return;
   }
-  const background = path.join(generated, 'atelier-background.bmp');
-  await bitmap(path.join(INSTALLER, 'atelier-keyart.png'), background);
+  // Match the 96 DPI NSIS left-panel art dimensions (422x596 in game-frame.nsh);
+  // LoadImageW scales smoothly on higher DPI without shipping a 3.4 MiB 998x1200 BMP.
+  const leftFile = path.join(generated, 'atelier-left.bmp');
   const leftArt = await sharp(path.join(INSTALLER, 'atelier-keyart.png')).resize(1920, 1200).extract({ left: 0, top: 0, width: 998, height: 1200 }).png().toBuffer();
-  await bitmap(leftArt, path.join(generated, 'atelier-left.bmp'), 998, 1200);
+  await bitmap(leftArt, leftFile, 422, 596);
+  const background = leftFile;
   const uiFile = path.join(INSTALLER, 'game-ui.nsh');
   fs.writeFileSync(path.join(generated, 'installer.nsi'), customizeTemplate(vendor.toString('utf8'), background, uiFile));
   if (preview) {

@@ -80,15 +80,6 @@ pub(super) fn sharpen(
     if cancel.is_cancelled() {
         return Err(closed());
     }
-    #[cfg(windows)]
-    if let Some(output) =
-        super::super::postprocess::sharpen(pixels, width, height, channels, strength)
-    {
-        if cancel.is_cancelled() {
-            return Err(closed());
-        }
-        return Ok(output);
-    }
     // Every RGB byte is overwritten below; avoid copying the entire source image first.
     let mut output = vec![0u8; pixels.len()];
     let limits = &*LOBE_LIMIT;

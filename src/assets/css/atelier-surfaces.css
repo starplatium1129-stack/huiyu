@@ -62,9 +62,9 @@
     margin-bottom:var(--folio-space);
   }
   & .gallery-title { --section-spot:url('../illustrations/atelier-collection-spot-256.webp'); }
-  & .showcase-heading h1 { --section-spot:url('../illustrations/home-archive-768.webp'); }
+  & .showcase-heading h1 { --section-spot:url('../illustrations/chapters/home-archive-960.avif'); }
   & .library-header h1 { --section-spot:url('../illustrations/atelier-character-spot.webp'); }
-  & .video-header h1 { --section-spot:url('../illustrations/home-motion-768.webp'); }
+  & .video-header h1 { --section-spot:url('../illustrations/chapters/home-motion-960.avif'); }
   & .studio-title h1 { --section-spot:url('../illustrations/atelier-projects-spot.webp'); }
   & .scene-atlas .title { --section-spot:url('../illustrations/atelier-inspiration-spot-256.webp'); }
   @media(min-width:769px) {

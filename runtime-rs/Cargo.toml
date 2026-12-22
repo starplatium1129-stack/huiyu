@@ -89,17 +89,13 @@ rkyv = "0.8"
 mimalloc = { version = "0.1", default-features = false }
 memmap2 = "0.9"
 rayon = "1"
-# Maintainer's public mirror; keep the exact Git revision pinned.
-rustxng = { git = "https://gitlab.com/sahenjp/rustxng-mirror.git", rev = "08338038491d57adcfa4990ddf3d8925af292f4e", default-features = false }
-icu_collator = "2"
-icu_locale = "2"
 sys-locale = "0.3"
-chrono = { version = "0.4", default-features = false, features = ["std"] }
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
 libloading = "0.9"
 libc = "0.2"
 tempfile = "3"
 sevenz-rust2 = "0.25"
-windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Networking_WinHttp", "Win32_Security_Cryptography", "Win32_Storage_Xps", "Win32_System_Memory", "Win32_System_Pipes", "Win32_System_JobObjects", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Globalization", "Win32_Graphics_Gdi", "Win32_Networking_WinHttp", "Win32_Security_Cryptography", "Win32_Storage_Xps", "Win32_System_Memory", "Win32_System_Pipes", "Win32_System_JobObjects", "Win32_System_LibraryLoader", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
 
 [dependencies]
 huiyu-desktop-protocol.workspace = true
@@ -145,7 +141,6 @@ reqwest.workspace = true
 aws-lc-rs.workspace = true
 regex.workspace = true
 mimalloc = { workspace = true, optional = true }
-rustxng.workspace = true
 chrono.workspace = true
 libc.workspace = true
 tempfile.workspace = true

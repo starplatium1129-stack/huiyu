@@ -45,9 +45,6 @@ tempfile.workspace = true
 
 [target.'cfg(windows)'.dependencies]
 half = "2.7"
-wgpu = { version = "27", default-features = false, features = ["dx12", "wgsl"] }
-pollster = "0.3"
-bytemuck = "1"
 libloading.workspace = true
 windows-sys.workspace = true
 

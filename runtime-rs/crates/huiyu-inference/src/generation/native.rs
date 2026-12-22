@@ -14,8 +14,6 @@ use output::input;
 mod model_layout;
 pub mod manga_line_onnx;
 mod manga_screen_rs;
-#[cfg(windows)]
-mod postprocess;
 pub use input::InputFile;
 use input::RunFiles;
 pub use model_layout::model_issue;

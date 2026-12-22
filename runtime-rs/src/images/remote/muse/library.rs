@@ -28,10 +28,58 @@ pub(super) fn open_bundled_library(config: &crate::config::Config) -> Result<Con
     )
     .map_err(|_| unavailable())?;
     let version: i64 = db.pragma_query_value(None, "user_version", |row| row.get(0))?;
-    if version != 3 {
+    if !matches!(version, 3 | 4) {
         return Err(unavailable());
     }
     Ok(db)
+}
+
+fn apply_recipe_patch(base: &mut Value, patch: Value) -> Result<()> {
+    match (base, patch) {
+        (Value::String(text), Value::Object(mut map)) if map.len() == 1 && map.contains_key("$s") => {
+            let Some(Value::Array(parts)) = map.remove("$s") else {
+                return Err(unavailable());
+            };
+            if parts.len() != 3 {
+                return Err(unavailable());
+            }
+            let start = parts[0].as_u64().ok_or_else(unavailable)? as usize;
+            let end = parts[1].as_u64().ok_or_else(unavailable)? as usize;
+            let middle = parts[2].as_str().ok_or_else(unavailable)?;
+            if start > end
+                || end > text.len()
+                || !text.is_char_boundary(start)
+                || !text.is_char_boundary(end)
+            {
+                return Err(unavailable());
+            }
+            let next_len = start + middle.len() + (text.len() - end);
+            if next_len > 131072 {
+                return Err(unavailable());
+            }
+            let mut replaced = String::with_capacity(next_len);
+            replaced.push_str(&text[..start]);
+            replaced.push_str(middle);
+            replaced.push_str(&text[end..]);
+            *text = replaced;
+            Ok(())
+        }
+        (Value::Object(base_map), Value::Object(patch_map)) => {
+            for (key, value) in patch_map {
+                match base_map.get_mut(&key) {
+                    Some(existing) => apply_recipe_patch(existing, value)?,
+                    None => {
+                        base_map.insert(key, value);
+                    }
+                }
+            }
+            Ok(())
+        }
+        (target, replacement) => {
+            *target = replacement;
+            Ok(())
+        }
+    }
 }
 
 pub(super) fn open_catalog(config: &crate::config::Config) -> Result<crate::catalog::Catalog> {
@@ -161,6 +209,7 @@ pub(super) fn studio_wardrobe(
 
 pub(super) struct RecipeLibrary {
     pub(super) db: Connection,
+    version: i64,
     pub(super) catalog: crate::catalog::Catalog,
     snapshots: PathBuf,
     loras: PathBuf,
@@ -168,8 +217,11 @@ pub(super) struct RecipeLibrary {
 
 impl RecipeLibrary {
     pub(super) fn new(config: &crate::config::Config, loras: PathBuf) -> Result<Self> {
+        let db = open_bundled_library(config)?;
+        let version: i64 = db.pragma_query_value(None, "user_version", |row| row.get(0))?;
         Ok(Self {
-            db: open_bundled_library(config)?,
+            db,
+            version,
             catalog: open_catalog(config)?,
             snapshots: config.app_root.join("data/catalog"),
             loras,
@@ -222,6 +274,36 @@ impl RecipeLibrary {
             .query_row("SELECT recipe FROM recipes WHERE kind=?1 AND id=?2", [kind, id], |row| row.get(0))
             .optional()?
             .ok_or_else(recipe_missing)?;
+        if self.version == 4 {
+            if bytes.len() > 131072 {
+                return Err(unavailable());
+            }
+            if let Some(outfit) = outfit {
+                let alternate: Vec<u8> = self
+                    .db
+                    .query_row(
+                        "SELECT recipe FROM outfit_overrides WHERE kind=?1 AND scene=?2 AND outfit=?3",
+                        [kind, id, outfit],
+                        |row| row.get(0),
+                    )
+                    .optional()?
+                    .ok_or_else(|| {
+                        ApiError::new(
+                            422,
+                            "OUTFIT_INCOMPATIBLE",
+                            "这套服装不能用于该场景，请选同一角色的完整服装 ID；多人和无角色场景需要保留原配方",
+                        )
+                    })?;
+                if alternate.len() > 131072 {
+                    return Err(unavailable());
+                }
+                let mut base: Value = serde_json::from_slice(&bytes)?;
+                let patch: Value = serde_json::from_slice(&alternate)?;
+                apply_recipe_patch(&mut base, patch)?;
+                return Ok(serde_json::from_value(base)?);
+            }
+            return Ok(serde_json::from_slice(&bytes)?);
+        }
         let mut decoded = Vec::new();
         DeflateDecoder::new(bytes.as_slice()).take(131073).read_to_end(&mut decoded)?;
         if decoded.len() > 131072 {

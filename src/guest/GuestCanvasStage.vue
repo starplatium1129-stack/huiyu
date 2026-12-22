@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import atelierStudioArt from '@/assets/illustrations/atelier-studio-768.webp'
+import atelierStudioArt from '@/assets/illustrations/chapters/atelier-studio-1200.avif'
 import neneStudyArt from '@/assets/illustrations/nene-moonlit-study-header-1024.webp'
 import natsumeCafeArt from '@/assets/illustrations/natsume-rainy-cafe-header-1024.webp'
 import StudioOrbitSpinner from '@/components/ui/StudioOrbitSpinner.vue'

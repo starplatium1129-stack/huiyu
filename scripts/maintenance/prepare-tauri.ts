@@ -63,7 +63,8 @@ async function prepareTauri(options: PrepareOptions = {}) {
     }
     const build = async (directory: string) => {
       await runBuildTool(process.execPath, [vite, 'build', ...(desktop ? ['--mode', 'desktop'] : []), '--outDir', directory], root, true, webEnvironment);
-      if (!fs.existsSync(path.join(directory, 'index.html'))) throw Error('Desktop bundled UI was not built');
+      const requiredEntry = desktop && process.env.AICS_BUNDLED_UI_VERIFIED !== '1' ? 'resource-assistant.html' : 'index.html';
+      if (!fs.existsSync(path.join(directory, requiredEntry))) throw Error('Desktop bundled UI was not built');
       const relative = path.relative(root, directory);
       if (desktop) purgeWoffFonts(root, relative);
       else {

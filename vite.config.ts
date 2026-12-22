@@ -16,7 +16,6 @@ import { commonBootSources, heavyPackagesInModules, type ChunkHeavyPackages } fr
 
 import { routeByteHints } from './scripts/lib/route-byte-hints.mts'
 import { studioBrowserCatalogs } from './scripts/lib/studio-browser-catalogs.mts'
-import { chineseFontSubsets } from './scripts/lib/chinese-font-subsets.mts'
 
 const runtimeRequire = createRequire(import.meta.url)
 const startupAssets = ['favicon.svg', 'logo.svg', 'logo-light.svg', 'theme-bootstrap.js']
@@ -490,21 +489,21 @@ export default defineConfig(async ({ mode }): Promise<UserConfig> => {
       return JSON.stringify({ models })
     },
   }
+  const desktopShellOnly = mode === 'desktop' && process.env.AICS_BUNDLED_UI_VERIFIED !== '1'
   const plugins = [
     studioBrowserCatalogs(),
-    routeByteHints(),
-    chineseFontSubsets(),
+    ...(desktopShellOnly ? [] : [routeByteHints()]),
     directModelCatalog,
     componentTailwindPlugin(tailwindCache),
     tailwindcss(),
     vue(),
     dataVersionPlugin(),
-    firstScreenModuleInventory(),
+    ...(desktopShellOnly ? [] : [firstScreenModuleInventory()]),
     chatCardPresentation(),
     manualStylesPlugin(tailwindCache),
     ...(mode === 'desktop' ? [] : [guestShareBuild(tailwindCache)]),
   ]
-  if (mode === 'desktop') plugins.push({
+  if (mode === 'desktop' && !desktopShellOnly) plugins.push({
     name: 'desktop-startup-assets',
     generateBundle() {
       const fs = runtimeRequire('node:fs') as typeof import('node:fs')
@@ -579,11 +578,13 @@ export default defineConfig(async ({ mode }): Promise<UserConfig> => {
     // 固定构建目标，别随 Vite 默认值漂移；与 package.json 的 browserslist 对齐
     target: ['chrome111', 'edge111', 'firefox128', 'safari16.4'],
     rolldownOptions: {
-      input: {
-        main: resolve(projectRoot, 'index.html'),
-        companion: resolve(projectRoot, 'companion.html'),
-        'resource-assistant': resolve(projectRoot, 'resource-assistant.html'),
-      },
+      input: desktopShellOnly
+        ? { 'resource-assistant': resolve(projectRoot, 'resource-assistant.html') }
+        : {
+          main: resolve(projectRoot, 'index.html'),
+          companion: resolve(projectRoot, 'companion.html'),
+          'resource-assistant': resolve(projectRoot, 'resource-assistant.html'),
+        },
       preserveEntrySignatures: false,
       output: {
         strictExecutionOrder: true,

@@ -3,7 +3,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { isDeepStrictEqual } from 'node:util';
-import { gzipSync, gunzipSync } from 'node:zlib';
+import { gunzipSync } from 'node:zlib';
 import { resolveSafe } from './delivery-paths.ts';
 
 export const CATALOG_PACK = 'data/catalog/seed.sqlite';
@@ -129,12 +129,18 @@ export function readSnapshot(root: string): { records: RecordRow[]; retired: Rec
   const db = new DatabaseSync(resolveSafe(root, CATALOG_PACK), { readOnly: true });
   try {
     db.exec('PRAGMA trusted_schema=OFF; PRAGMA query_only=ON;');
-    if (db.prepare('PRAGMA application_id').get()?.application_id !== APPLICATION_ID || db.prepare('PRAGMA user_version').get()?.user_version !== 1) {
+    const userVersion = db.prepare('PRAGMA user_version').get()?.user_version;
+    if (db.prepare('PRAGMA application_id').get()?.application_id !== APPLICATION_ID || (userVersion !== 1 && userVersion !== 2)) {
       throw Error('Unsupported catalog seed pack');
     }
+    const decodeBlob = (rawBlob: Uint8Array, maxOutputLength: number) => {
+      if (userVersion === 1) return gunzipSync(rawBlob, { maxOutputLength });
+      if (rawBlob.byteLength > maxOutputLength) throw Error('Catalog seed blob exceeds decoded size limit');
+      return Buffer.from(rawBlob.buffer, rawBlob.byteOffset, rawBlob.byteLength);
+    };
     const blob = db.prepare('SELECT manifest FROM seed_metadata WHERE id = 1').get()?.manifest;
     if (!(blob instanceof Uint8Array)) throw Error('Catalog seed manifest is missing');
-    const manifest = JSON.parse(gunzipSync(blob, { maxOutputLength: MAX_MANIFEST_BYTES }).toString('utf8'));
+    const manifest = JSON.parse(decodeBlob(blob, MAX_MANIFEST_BYTES).toString('utf8'));
     if (manifest.version !== 1 || !Array.isArray(manifest.files) || !Array.isArray(manifest.retired ?? [])) throw Error('Catalog seed manifest is invalid');
     const names = new Set(manifest.files);
     if (!names.size || names.size !== manifest.files.length || names.size + (manifest.retired?.length ?? 0) > MAX_RECORDS) throw Error('Catalog seed manifest contains an invalid record count');
@@ -143,7 +149,7 @@ export function readSnapshot(root: string): { records: RecordRow[]; retired: Rec
     let total = 0;
     for (const row of db.prepare('SELECT kind, id, record FROM seed_records').iterate()) {
       if (records.length >= MAX_RECORDS || !(row.record instanceof Uint8Array)) throw Error('Invalid catalog seed record count or kind');
-      const data = gunzipSync(row.record, { maxOutputLength: MAX_RECORD_BYTES });
+      const data = decodeBlob(row.record, MAX_RECORD_BYTES);
       total += data.length;
       if (total > MAX_TOTAL_BYTES) throw Error('Catalog seed records exceed the decoded size limit');
       const record: RecordRow = JSON.parse(data.toString('utf8'));
@@ -187,13 +193,15 @@ export function writeCatalogPack(root: string, destination: string, expected: Re
   const DatabaseSync = openSqlite();
   const db = new DatabaseSync(destination);
   try {
-    db.exec(`PRAGMA page_size=16384; PRAGMA application_id=${APPLICATION_ID}; PRAGMA user_version=1; PRAGMA journal_mode=DELETE;
+    // Store raw UTF-8 JSON (v2) so NSIS SOLID LZMA compresses across all records
+    // instead of fighting 7,000+ independent per-row gzip streams.
+    db.exec(`PRAGMA page_size=16384; PRAGMA application_id=${APPLICATION_ID}; PRAGMA user_version=2; PRAGMA journal_mode=DELETE;
       CREATE TABLE seed_metadata(id INTEGER PRIMARY KEY CHECK(id=1), manifest BLOB NOT NULL) STRICT;
       CREATE TABLE seed_records(kind TEXT NOT NULL, id TEXT NOT NULL, record BLOB NOT NULL, PRIMARY KEY(kind,id)) STRICT;
       BEGIN;`);
-    db.prepare('INSERT INTO seed_metadata VALUES(1, ?)').run(gzipSync(manifest, { level: 3 }));
+    db.prepare('INSERT INTO seed_metadata VALUES(1, ?)').run(manifest);
     const insert = db.prepare('INSERT INTO seed_records VALUES(?, ?, ?)');
-    for (const record of source.records) insert.run(record.kind, record.id, gzipSync(raw.get(record.kind + ':' + record.id)!, { level: 3 }));
+    for (const record of source.records) insert.run(record.kind, record.id, raw.get(record.kind + ':' + record.id)!);
     db.exec('COMMIT');
   } finally { db.close(); }
   if (fs.statSync(destination).size > MAX_PACK_BYTES) throw Error('Catalog seed pack exceeds the file size limit');

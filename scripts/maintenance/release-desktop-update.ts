@@ -346,7 +346,7 @@ async function main() {
   const artifact = artifacts[artifacts.length - 1];
   const verifiedBuild = await binding.verifyBuildParallel(ROOT, path.join(BUNDLE_DIR, artifact.exe), 'release');
   const installerScript = fs.readFileSync(path.join(ROOT, 'desktop-tauri/src-tauri/target/release/nsis/x64/installer.nsi'), 'utf8');
-  if (!/SetCompressor \/SOLID "(?:zlib|lzma)"/.test(installerScript) || !installerScript.includes('!define INSTALLWEBVIEW2MODE "embedBootstrapper"') || installerScript.includes('Function GameCheckUpgradeResources')) {
+  if (!/SetCompressor \/SOLID "(?:zlib|lzma)"/.test(installerScript) || !/!define INSTALLWEBVIEW2MODE "(?:embedBootstrapper|downloadBootstrapper)"/.test(installerScript) || installerScript.includes('Function GameCheckUpgradeResources')) {
     fail('发行需要带 WebView2 联网安装引导的压缩完整包（zlib 或 lzma）；本机升级包或旧安装包不可复用，请重新运行 release:desktop');
   }
   if (PUBLISH) assertNativeReleaseIntegrity(path.join(ROOT, 'desktop-tauri/src-tauri/resources/Engine'));

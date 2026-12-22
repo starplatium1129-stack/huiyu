@@ -24,7 +24,17 @@ fn invalid() -> ApiError {
     ApiError::invalid("内置目录资源包格式、记录身份或大小无效")
 }
 
-fn decode<T: serde::de::DeserializeOwned>(bytes: &[u8], max: usize) -> Result<(T, usize)> {
+fn decode<T: serde::de::DeserializeOwned>(
+    bytes: &[u8],
+    max: usize,
+    gzipped: bool,
+) -> Result<(T, usize)> {
+    if !gzipped {
+        if bytes.len() > max {
+            return Err(invalid());
+        }
+        return Ok((serde_json::from_slice(bytes)?, bytes.len()));
+    }
     let mut decoder = GzDecoder::new(bytes);
     let mut decoded = Vec::new();
     (&mut decoder)
@@ -34,6 +44,15 @@ fn decode<T: serde::de::DeserializeOwned>(bytes: &[u8], max: usize) -> Result<(T
         return Err(invalid());
     }
     Ok((serde_json::from_slice(&decoded)?, decoded.len()))
+}
+
+fn is_gzipped(db: &Connection) -> Result<bool> {
+    let version: i64 = db.pragma_query_value(None, "user_version", |row| row.get(0))?;
+    match version {
+        1 => Ok(true),
+        2 => Ok(false),
+        _ => Err(invalid()),
+    }
 }
 
 /// Only the installer-produced seed uses this encoding. Never extract
@@ -55,14 +74,14 @@ pub(super) fn open(directory: &Path) -> Result<Option<Connection>> {
     db.execute_batch("PRAGMA trusted_schema=OFF; PRAGMA query_only=ON;")?;
     let app_id: i64 = db.pragma_query_value(None, "application_id", |row| row.get(0))?;
     let version: i64 = db.pragma_query_value(None, "user_version", |row| row.get(0))?;
-    if app_id != APPLICATION_ID || version != 1 {
+    if app_id != APPLICATION_ID || !matches!(version, 1 | 2) {
         return Err(invalid());
     }
     Ok(Some(db))
 }
 
-fn record(bytes: &[u8], kind: &str, id: &str) -> Result<(Record, usize)> {
-    let (record, size): (Record, _) = decode(bytes, MAX_RECORD_BYTES)?;
+fn record(bytes: &[u8], kind: &str, id: &str, gzipped: bool) -> Result<(Record, usize)> {
+    let (record, size): (Record, _) = decode(bytes, MAX_RECORD_BYTES, gzipped)?;
     if record.kind != kind || record.id != id || record.revision < 1 {
         return Err(invalid());
     }
@@ -111,12 +130,14 @@ fn compare_files(left: &Path, right: &Path) -> std::io::Result<bool> {
 }
 
 pub(super) fn read(db: &Connection) -> Result<(Vec<Record>, Vec<Record>)> {
+    let gzipped = is_gzipped(db)?;
     let mut statement = db.prepare("SELECT manifest FROM seed_metadata WHERE id=1")?;
     let mut rows = statement.query([])?;
     let row = rows.next()?.ok_or_else(invalid)?;
     let (manifest, _): (Manifest, _) = decode(
         row.get_ref(0)?.as_blob().map_err(|_| invalid())?,
         MAX_MANIFEST_BYTES,
+        gzipped,
     )?;
     if manifest.version != 1
         || manifest.files.is_empty()
@@ -157,7 +178,7 @@ pub(super) fn read(db: &Connection) -> Result<(Vec<Record>, Vec<Record>)> {
         }
         let decoded = batch
             .into_par_iter()
-            .map(|(kind, id, bytes)| record(&bytes, &kind, &id))
+            .map(|(kind, id, bytes)| record(&bytes, &kind, &id, gzipped))
             .collect::<Result<Vec<_>>>()?;
         for (record, size) in decoded {
             total += size;
@@ -181,13 +202,14 @@ pub(super) fn read(db: &Connection) -> Result<(Vec<Record>, Vec<Record>)> {
 }
 
 pub(super) fn find(db: &Connection, kind: &str, id: &str) -> Result<Option<Record>> {
+    let gzipped = is_gzipped(db)?;
     let mut statement =
         db.prepare_cached("SELECT record FROM seed_records WHERE kind=?1 AND id=?2")?;
     let mut rows = statement.query(params![kind, id])?;
     let Some(row) = rows.next()? else {
         return Ok(None);
     };
-    record(row.get_ref(0)?.as_blob().map_err(|_| invalid())?, kind, id)
+    record(row.get_ref(0)?.as_blob().map_err(|_| invalid())?, kind, id, gzipped)
         .map(|(record, _)| Some(record))
 }
 
@@ -208,14 +230,17 @@ mod tests {
         let value = json!({
             "kind": "scene", "id": "test", "revision": 1, "sortOrder": 0, "data": {}
         });
-        let gzip = gzip(&serde_json::to_vec(&value).unwrap());
-        assert!(decode::<Value>(&gzip, 1).is_err());
-        assert!(decode::<Value>(&gzip[..gzip.len() - 1], 1024).is_err());
+        let raw = serde_json::to_vec(&value).unwrap();
+        let gzip = gzip(&raw);
+        assert!(decode::<Value>(&gzip, 1, true).is_err());
+        assert!(decode::<Value>(&gzip[..gzip.len() - 1], 1024, true).is_err());
         let mut trailing = gzip.clone();
         trailing.push(0);
-        assert!(decode::<Value>(&trailing, 1024).is_err());
-        assert!(record(&gzip, "scene", "other").is_err());
-        assert_eq!(record(&gzip, "scene", "test").unwrap().0.id, "test");
+        assert!(decode::<Value>(&trailing, 1024, true).is_err());
+        assert!(record(&gzip, "scene", "other", true).is_err());
+        assert_eq!(record(&gzip, "scene", "test", true).unwrap().0.id, "test");
+        assert!(decode::<Value>(&raw, 1, false).is_err());
+        assert_eq!(record(&raw, "scene", "test", false).unwrap().0.id, "test");
     }
 
     #[test]
