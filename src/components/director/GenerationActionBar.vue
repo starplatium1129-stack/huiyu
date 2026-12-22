@@ -20,13 +20,21 @@
         >
           <span class="generation-action-icon" aria-hidden="true" :class="{ 'is-completing': completing }"
             @animationend.self="completing = false" @animationcancel.self="completing = false">
-            <ArchiveIcon :name="action.icon" />
-            <span v-if="cancellationPending" class="generation-stop-spinner" />
+            <Transition name="gen-icon">
+              <ArchiveIcon :key="action.icon" :name="action.icon" class="generation-icon-glyph" />
+            </Transition>
+            <Transition name="gen-spinner">
+              <span v-if="cancellationPending" class="generation-stop-spinner" />
+            </Transition>
           </span>
           <span class="generation-action-caption" data-press-content aria-hidden="true">
-            <span>{{ action.text }}</span>
+            <Transition :name="captionTransition">
+              <span :key="action.text" class="generation-action-label">{{ action.text }}</span>
+            </Transition>
           </span>
-          <strong v-if="showProgress && progressValue !== null" class="generation-percent" aria-hidden="true"><StudioRollingNumber :value="progressValue" suffix="%" decorative /></strong>
+          <Transition name="gen-percent">
+            <strong v-if="showProgress && progressValue !== null" class="generation-percent" aria-hidden="true"><StudioRollingNumber :value="progressValue" suffix="%" decorative /></strong>
+          </Transition>
           <span class="generation-track" :data-visible="showProgress || undefined" aria-hidden="true">
             <span v-if="showProgress && progressValue === null" class="generation-track-sweep" />
             <span v-else-if="showProgress" class="generation-track-fill" :style="{ '--generation-progress': (progressValue ?? 0) / 100 }" />
@@ -36,7 +44,9 @@
     </div>
     <div class="gen-bar-meta">
       <div class="gen-bar-status">
-        <span role="status"><ArchiveIcon :name="statusIcon" />{{ statusSummary }}</span>
+        <Transition name="gen-status" mode="out-in">
+          <span :key="status" role="status"><ArchiveIcon :name="statusIcon" />{{ statusSummary }}</span>
+        </Transition>
         <button v-if="cancelling" class="btn btn-quiet gen-bar-recovery" type="button" @click="openGenerationTasks">{{ t('showTasks') }}</button>
         <button v-else-if="presentation.needsReview && !presentation.resultRead" class="btn btn-quiet gen-bar-recovery" type="button" @click="$emit('cancel')">{{ t('cancelOriginal') }}</button>
         <RouterLink v-if="!checkingModel && !online && !busy" class="gen-bar-recovery" :to="{ path: '/control', query: { engine: engine === 'moss' || engine === 'qwen' ? 'native' : engine, model: setupModel } }">{{ setupModel ? t('prepareModel') : t('checkDrawing') }}</RouterLink>
@@ -174,12 +184,19 @@ const emit = defineEmits<{
 const generationBar = ref<HTMLElement | null>(null)
 const sizeActive = ref(true)
 const completing = ref(false)
+const captionTransition = ref<'gen-caption-up' | 'gen-caption-down'>('gen-caption-up')
+const ACTIVE_STATUSES = new Set<keyof typeof actions>(['preparing', 'drawing', 'cancelling', 'retry-stop', 'reading'])
 // Only a live completion gets the checkmark motion. Restoring an existing
 // result or reactivating a cached workspace must not announce it again.
 watch(status, (next, previous) => {
+  const enteringActive = ACTIVE_STATUSES.has(next) && !ACTIVE_STATUSES.has(previous)
+  const returningToRest = !ACTIVE_STATUSES.has(next) && ACTIVE_STATUSES.has(previous)
+  if (enteringActive) captionTransition.value = 'gen-caption-up'
+  else if (returningToRest) captionTransition.value = 'gen-caption-down'
+  else captionTransition.value = 'gen-caption-up'
   completing.value = next === 'success' && (previous === 'drawing' || previous === 'reading' || previous === 'preparing')
     && sizeActive.value && !document.hidden && !prefersReducedMotion()
-})
+}, { flush: 'sync' })
 useResizeObserver(() => sizeActive.value ? generationBar.value : null, ([entry]) => {
   if (entry && sizeActive.value) emit('resize', entry.borderBoxSize[0].blockSize)
 }, { box: 'border-box' })

@@ -50,8 +50,17 @@ function generate(event: MouseEvent) {
       <div id="video-generation-summary" role="status"><strong>{{ submitTitle }}</strong><p v-if="submitDescription">{{ submitDescription }}</p></div>
       <slot name="recovery" />
     </div>
-    <button class="btn btn-primary btn-lg" type="button" aria-describedby="video-generation-summary" :aria-disabled="!canGenerate" @click="generate">
-      <ArchiveIcon name="play" />{{ submitting ? t('submitting') : t('generate') }}
+    <button class="btn btn-primary btn-lg video-generate-btn" type="button" aria-describedby="video-generation-summary" :aria-disabled="!canGenerate" @click="generate">
+      <span class="video-gen-icon" aria-hidden="true">
+        <Transition name="video-gen-swap">
+          <ArchiveIcon :key="submitting ? 'busy' : 'ready'" :name="submitting ? 'refresh' : 'play'" :class="{ 'is-spinning': submitting }" />
+        </Transition>
+      </span>
+      <span class="video-gen-caption">
+        <Transition name="video-gen-label">
+          <span :key="submitting ? 'submitting' : 'generate'">{{ submitting ? t('submitting') : t('generate') }}</span>
+        </Transition>
+      </span>
     </button>
     <p class="video-generation-notice" role="status">{{ notice }}</p>
     <p v-if="error" class="video-generation-error" role="alert">{{ error }}</p>
@@ -76,7 +85,25 @@ function generate(event: MouseEvent) {
 .video-generation-summary { display:grid; min-inline-size:0; justify-items:start; gap:var(--s-1); overflow-wrap:anywhere; }
 .video-generation-summary strong { color: var(--text-primary); font-size: var(--fs-body-sm); }
 .video-generation-summary p { margin: var(--s-1) 0 0; color: var(--text-muted); font-size: var(--fs-label-sm); line-height: var(--lh-body); }
-.video-generation-bar > .btn { white-space: nowrap; }
+.video-generation-bar > .btn { white-space: nowrap; transition: transform var(--spring-press-duration) var(--spring-press-ease), background-color var(--motion-control) var(--ease-out), border-color var(--motion-control) var(--ease-out), color var(--motion-control) var(--ease-out); }
+.video-gen-icon { position:relative; display:inline-grid; place-items:center; inline-size:18px; block-size:18px; flex:none; }
+.video-gen-icon > .archive-icon { grid-area:1/1; inline-size:18px; block-size:18px; }
+.video-gen-icon > .is-spinning { animation:video-gen-spin 1s linear infinite; }
+.video-gen-caption { display:inline-grid; align-items:center; overflow:hidden; }
+.video-gen-caption > span { grid-area:1/1; }
+.video-gen-swap-enter-active, .video-gen-swap-leave-active,
+.video-gen-label-enter-active, .video-gen-label-leave-active { transition:opacity 180ms var(--ease-out), transform 220ms var(--ease-out); }
+.video-gen-swap-enter-from { opacity:0; transform:scale(.6) rotate(14deg); }
+.video-gen-swap-leave-to { opacity:0; transform:scale(.6) rotate(-14deg); }
+.video-gen-label-enter-from { opacity:0; transform:translateY(8px); }
+.video-gen-label-leave-to { opacity:0; transform:translateY(-8px); }
+@keyframes video-gen-spin { to { transform:rotate(1turn); } }
+:global(:root[data-reduced-motion='true']) .video-generation-bar > .btn,
+:global(:root[data-reduced-motion='true']) .video-gen-swap-enter-active,
+:global(:root[data-reduced-motion='true']) .video-gen-swap-leave-active,
+:global(:root[data-reduced-motion='true']) .video-gen-label-enter-active,
+:global(:root[data-reduced-motion='true']) .video-gen-label-leave-active { transition:none; }
+:global(:root[data-reduced-motion='true']) .video-gen-icon > .is-spinning { animation:none; }
 .video-generation-bar > .btn[aria-disabled="true"] { color:var(--text-disabled); background:var(--bg-elevated); cursor:not-allowed; }
 .video-generation-notice,.video-generation-error { grid-column:1 / -1; margin:0; color:var(--text-secondary); font-size:var(--fs-label-sm); overflow-wrap:anywhere; }
 .video-generation-notice:empty { position:absolute; }
