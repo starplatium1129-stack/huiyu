@@ -48,6 +48,7 @@
     </div>
 
     <div ref="selectionDock" class="gallery-selection-dock" :data-fluid-glass="selectMode ? 'clear' : undefined" v-glass-optics="selectMode">
+    <FluidTransition small panel=".gallery-bulkbar">
     <div v-if="selectMode" class="gallery-bulkbar" role="region" :aria-label="g('bulkActions')">
       <span class="gallery-bulk-count" aria-live="polite"><ArchiveIcon name="success" />{{ g('selected') }} <strong>{{ selectedIds.size }}</strong><span>/ {{ visible.length }}</span></span>
       <span class="gallery-bulk-actions">
@@ -63,6 +64,7 @@
         <button class="btn btn-ghost btn-sm" type="button" @click="finishSelection">{{ g('done') }}</button>
       </span>
     </div>
+    </FluidTransition>
     <GalleryOrganization v-if="visitedPanels.organization" :active="selectMode" :ids="[...selectedIds]" :projects="projects" @changed="applyOrganizationChanges" @reconcile="loadGalleryStorage" />
     </div>
 

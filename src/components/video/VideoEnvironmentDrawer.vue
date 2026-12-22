@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import type { VideoModelStatus, VideoStatusResponse } from '@/api/videoApi'
 import type { StudioMode } from '@/composables/video/useVideoRequest'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import FluidTransition from '@/components/visual/FluidTransition.vue'
 import { videoPromptToolsText as t } from '@/i18n/videoPromptTools'
 
 const props = defineProps<{
@@ -34,6 +35,7 @@ defineExpose({ focusPanel: () => panel.value?.focus() })
 </script>
 
 <template>
+  <FluidTransition small panel=".video-env-drawer">
   <section v-if="open" id="video-environment" ref="panel" class="video-panel video-env-drawer" tabindex="-1"
     aria-labelledby="video-environment-title" @keydown.esc.stop="emit('close')">
     <header class="video-panel-heading video-panel-heading--compact">
@@ -65,10 +67,11 @@ defineExpose({ focusPanel: () => panel.value?.focus() })
       </div>
     </div>
   </section>
+  </FluidTransition>
 </template>
 
 <style scoped>
-.video-env-drawer { margin-bottom:var(--s-4); padding:var(--s-4); }
+.video-env-drawer { margin-bottom:var(--s-4); padding:var(--s-4); transform-origin:top center; --surface-enter-y:-8px; --surface-enter-scale:.99; }
 .video-env-drawer:focus-visible { outline:2px solid var(--focus-color); outline-offset:2px; }
 .video-panel-heading,.video-env-links { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--s-2); }
 .video-panel-heading { margin-block-end:var(--s-3); }

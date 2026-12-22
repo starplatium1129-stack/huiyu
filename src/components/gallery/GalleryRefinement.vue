@@ -2,6 +2,7 @@
 import { galleryText as g } from '@/i18n/gallery'
 import { computed, nextTick, onDeactivated, onScopeDispose, ref, shallowRef, useId } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import FluidTransition from '@/components/visual/FluidTransition.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioToggleIcon from '@/components/ui/StudioToggleIcon.vue'
 import type { SmartAlbumRule } from '@/application/artwork/smartAlbums'
@@ -96,7 +97,8 @@ defineExpose({ focusTag })
 <template>
   <!-- The controls share the toolbar's layout, without adding a second surface. -->
   <div class="gallery-refinement">
-    <button ref="trigger" class="gallery-refine-toggle" type="button" :aria-expanded="expanded" :aria-controls="panelId" @click="toggle">
+    <button ref="trigger" class="gallery-refine-toggle" type="button" :aria-expanded="expanded" :aria-controls="panelId"
+      @pointerenter.once="loadPanels" @focusin.once="loadPanels" @click="toggle">
       <ArchiveIcon name="pin" /><span class="studio-control-label">{{ g('filterArtwork') }}</span><span v-if="chips.length" class="gallery-refine-count">{{ chips.length }}</span><StudioToggleIcon :active="expanded" />
     </button>
     <div v-if="chips.length" ref="activeFilters" class="gallery-active-filters" role="group" :aria-label="g('activeFilters')">
@@ -106,7 +108,8 @@ defineExpose({ focusTag })
       </button>
       <button class="btn btn-quiet btn-sm gallery-filter-reset" type="button" @click="reset">{{ g('clearFilters') }}</button>
     </div>
-    <section v-show="expanded" v-content-motion:down.defer="expanded && (panels && !directoryLoading ? 'ready' : 'loading')" :id="panelId" class="gallery-refine-panel" :aria-label="g('filterConditions')" :aria-busy="loading || directoryLoading" @keydown.esc="close">
+    <FluidTransition small panel=".gallery-refine-panel">
+    <section v-show="expanded" :id="panelId" class="gallery-refine-panel" :aria-label="g('filterConditions')" :aria-busy="loading || directoryLoading" @keydown.esc="close">
       <div v-if="directoryLoading" class="gallery-refine-feedback">
         <ArchiveIcon name="pin" /><p role="status">{{ g('loadingFilters') }}</p>
       </div>
@@ -124,6 +127,7 @@ defineExpose({ focusTag })
       </template>
       <div v-else class="gallery-refine-feedback"><ArchiveIcon name="pin" /><p :role="loadError ? 'alert' : 'status'">{{ loadError ? g('filtersUnavailable') : g('preparingFilters') }}</p><button v-if="loadError" class="btn btn-ghost btn-sm" type="button" @click="loadPanels">{{ g('retry') }}</button></div>
     </section>
+    </FluidTransition>
   </div>
 </template>
 
@@ -140,7 +144,7 @@ defineExpose({ focusTag })
 .gallery-filter-chip > .archive-icon { flex-shrink:0; width:14px; height:14px; color:var(--text-secondary); }
 .gallery-filter-reset { margin-left:auto; }
 .gallery-refine-toggle:focus-visible,.gallery-filter-chip:focus-visible { outline:none; box-shadow:var(--focus-shadow); }
-.gallery-refine-panel { display:grid; align-content:start; flex:1 0 100%; min-width:0; min-height:calc(200px + var(--s-4) + 1px); gap:var(--s-4); padding-top:var(--s-4); border-top:1px solid var(--border-soft); }
+.gallery-refine-panel { display:grid; align-content:start; flex:1 0 100%; min-width:0; min-height:calc(200px + var(--s-4) + 1px); gap:var(--s-4); padding-top:var(--s-4); border-top:1px solid var(--border-soft); transform-origin:top center; --surface-enter-y:-8px; --surface-enter-scale:.99; }
 .gallery-refine-feedback { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:var(--s-3); min-height:200px; padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-lg); color:var(--text-secondary); background:var(--bg-base); }
 .gallery-refine-feedback > svg { width:32px; height:32px; color:var(--accent); }
 .gallery-refine-feedback p { margin:0; font:400 var(--fs-label-sm)/var(--lh-body) var(--font-sans); }

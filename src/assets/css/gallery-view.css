@@ -39,10 +39,15 @@
 .gallery-filter:focus-visible { outline:none; box-shadow:var(--focus-shadow); }
 
 /* 固定操作层不改变展墙位置；额外尾部空间让最后一幅能滚到操作层上方。 */
-.gallery-selection-dock { position:fixed; z-index:var(--z-sticky); left:50%; bottom:var(--s-4); transform:translateX(-50%); width:min(calc(100% - var(--s-5) * 2),1080px); display:flex; flex-direction:column; gap:var(--s-2); max-height:50dvh; pointer-events:none; }
+.gallery-selection-dock { position:fixed; z-index:var(--z-sticky); left:0; right:0; bottom:var(--s-4); margin-inline:auto; width:min(calc(100% - var(--s-5) * 2),1080px); display:flex; flex-direction:column; gap:var(--s-2); max-height:50dvh; pointer-events:none; opacity:1; translate:0 0; scale:1; transform-origin:bottom center; transition:opacity var(--motion-control) var(--ease-out), translate var(--motion-control) var(--spring-soft), scale var(--motion-control) var(--spring-soft); }
 .gallery-selection-dock:has(> .gallery-bulkbar, > .gallery-organization) { padding:var(--s-3); border:1px solid var(--border-strong); border-radius:var(--r-lg); background:var(--bg-surface); box-shadow:var(--shadow-lg); pointer-events:auto; }
+@starting-style {
+  .gallery-selection-dock:has(> .gallery-bulkbar, > .gallery-organization) { opacity:0; translate:0 14px; scale:.985; }
+}
+.gallery-selection-dock:has(> .gallery-bulkbar[data-fluid-leaving]):not(:has(> .gallery-organization)) { opacity:0; translate:0 12px; scale:.985; pointer-events:none; }
+:root[data-reduced-motion='true'] .gallery-selection-dock { transition:none; }
 .gallery-image-browse:has(.gallery-selection-dock > .gallery-bulkbar, .gallery-selection-dock > .gallery-organization) { padding-bottom:calc(var(--gallery-dock-height,140px) + var(--s-5)); }
-.gallery-bulkbar { @apply tw:flex tw:items-center tw:gap-s-3 tw:flex-wrap; flex-shrink:0; min-height:var(--control-height); }
+.gallery-bulkbar { @apply tw:flex tw:items-center tw:gap-s-3 tw:flex-wrap; flex-shrink:0; min-height:var(--control-height); --surface-enter-y:6px; --surface-enter-scale:.992; }
 .gallery-bulk-actions { @apply tw:flex tw:flex-wrap tw:items-center tw:gap-s-2 tw:ml-auto; }
 .gallery-bulk-count { display:flex; align-items:center; gap:var(--s-2); color:var(--text-primary); font:500 var(--fs-label-sm) var(--font-sans); white-space:nowrap; }
 .gallery-bulk-count > .archive-icon,.gallery-bulk-count strong { color:var(--accent); }

@@ -101,7 +101,7 @@
             </footer>
             <details class="pop-scene-details" :open="openDetails.has(blueprint.id)" @toggle="setDetailsOpen(blueprint.id, $event)">
               <StudioDisclosureSummary>{{ popularScenesText('details') }}</StudioDisclosureSummary>
-              <div v-if="openDetails.has(blueprint.id)" data-disclosure-content>
+              <div v-if="visitedDetails.has(blueprint.id)" data-disclosure-content>
               <p v-if="blueprint.description" class="pop-full-description">{{ displayBlueprintDescription(blueprint) }}</p>
               <dl class="pop-decision">
                 <div v-if="outfitLabel(blueprint)"><dt>{{ popularScenesText('outfit') }}</dt><dd>{{ outfitLabel(blueprint) }}</dd></div>
@@ -379,12 +379,18 @@ function openPreview(blueprint: SceneBlueprint, event: MouseEvent) {
 }
 const loadSentinel = ref<HTMLElement | null>(null)
 const openDetails = ref(new Set<string>())
+const visitedDetails = ref(new Set<string>())
 let moreObserver: IntersectionObserver | undefined
 function loadMore() { visibleCount.value = Math.min(visibleCount.value + pageSize, filtered.value.length) }
 function setDetailsOpen(id: string, event: Event) {
-  if ((event.target as HTMLDetailsElement).open) openDetails.value.add(id)
-  else openDetails.value.delete(id)
+  if ((event.target as HTMLDetailsElement).open) {
+    openDetails.value.add(id)
+    visitedDetails.value.add(id)
+  } else {
+    openDetails.value.delete(id)
+  }
 }
+watch(selectedId, () => { openDetails.value.clear(); visitedDetails.value.clear() })
 watch([selectedId, listQuery, category, ratingFilter], () => { visibleCount.value = pageSize; previewId.value = null })
 function observeLoadSentinel(element: HTMLElement | null) {
   moreObserver?.disconnect()
