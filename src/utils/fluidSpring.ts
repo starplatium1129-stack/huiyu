@@ -2,12 +2,14 @@ import { cancelFrame, frame, spring, type FrameData } from 'motion'
 import { listenMotionChanges, prefersReducedMotion } from './motionPreference'
 
 /** Interaction tuning adapted from Caho1/open-claude-ui, MIT © 2026 Caho1. */
-const SURFACE_SPRING = { stiffness: 300, damping: 28, mass: 1 } as const
+const SURFACE_SPRING = { stiffness: 340, damping: 32, mass: 1 } as const
 export const SURFACE_FREQUENCY = Math.sqrt(SURFACE_SPRING.stiffness / SURFACE_SPRING.mass) / (2 * Math.PI)
 export const SURFACE_DAMPING = SURFACE_SPRING.damping / (2 * Math.sqrt(SURFACE_SPRING.stiffness * SURFACE_SPRING.mass))
-export const SELECTION_SPRING = { frequency: 3.7, damping: .78 } as const
-export const TOGGLE_SPRING = { frequency: 2.9, damping: .78 } as const
-export const GALLERY_SPRING = { frequency: 3.5, damping: .93 } as const
+export const SELECTION_SPRING = { frequency: 3.9, damping: .82 } as const
+export const TOGGLE_SPRING = { frequency: 3.1, damping: .80 } as const
+export const GALLERY_SPRING = { frequency: 3.6, damping: .94 } as const
+const WAAPI_SAMPLE_HZ = 120
+const WAAPI_MAX_SAMPLES = 180
 
 /** Adapt Motion's generator to the mutable presentation captured by WAAPI owners. */
 export class FluidSpring {
@@ -127,7 +129,7 @@ export function createContentSpring(
       spring.step(seconds)
       // Native keyframes interpolate samples linearly. Adopt that exact pose,
       // keeping the analytic velocity, even for a large interrupted card move.
-      const cursor = Math.min(seconds * 60, samples.length - 1), frame = Math.floor(cursor)
+      const cursor = Math.min(seconds * WAAPI_SAMPLE_HZ, samples.length - 1), frame = Math.floor(cursor)
       const value = samples[frame][index] + ((samples[frame + 1]?.[index] ?? samples[frame][index]) - samples[frame][index]) * (cursor - frame)
       spring.value = index === options.opacity ? Math.max(0, Math.min(1, value)) : value
     })
@@ -151,13 +153,13 @@ export function createContentSpring(
         return copy
       })
       samples = [origin.values]
-      for (let index = 0; index < 90 && copies.some(spring => !spring.settled); index++) {
-        samples.push(copies.map(spring => spring.step(1 / 60)))
+      for (let index = 0; index < WAAPI_MAX_SAMPLES && copies.some(spring => !spring.settled); index++) {
+        samples.push(copies.map(spring => spring.step(1 / WAAPI_SAMPLE_HZ)))
       }
       const frames = samples.map(frame)
       const token = revision
       try {
-        effect = element.animate(frames, { duration: Math.max(1, (frames.length - 1) * 1000 / 60), fill: 'both', easing: 'linear' })
+        effect = element.animate(frames, { duration: Math.max(1, (frames.length - 1) * 1000 / WAAPI_SAMPLE_HZ), fill: 'both', easing: 'linear' })
         void effect.finished.then(() => { if (token === revision) finish() }, () => { if (token === revision) finish() })
       } catch { finish() }
     },

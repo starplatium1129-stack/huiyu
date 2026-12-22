@@ -35,6 +35,7 @@
 .gallery-filter { @apply tw:relative; z-index:var(--z-raised); min-height:var(--control-height); padding:0 var(--s-3); border:1px solid transparent; @apply tw:rounded-sm; background:transparent; @apply tw:text-secondary; font:500 var(--fs-label-sm)/var(--lh-label) var(--font-sans); @apply tw:cursor-pointer; }
 .gallery-select-toggle { min-width:84px; }
 .gallery-filter:not(:disabled):hover { border-color:var(--border-strong); background:transparent; @apply tw:text-primary; }
+.studio-segments .gallery-filter:not(:disabled):hover { border-color:transparent; }
 .gallery-filter:disabled { color:var(--text-disabled); cursor:default; }
 .gallery-filter:focus-visible { outline:none; box-shadow:var(--focus-shadow); }
 

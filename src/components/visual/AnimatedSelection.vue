@@ -37,8 +37,9 @@ const highlight = ref<HTMLElement | null>(null)
 let resize: ResizeObserver | undefined
 let mutations: MutationObserver | undefined
 let fluid: ReturnType<typeof createFluidMotion> | undefined
-let underline: ContentSpring | undefined
-let stopUnderlineListener: (() => void) | undefined
+let springFlight: ContentSpring | undefined
+let highlightAnim: Animation | undefined
+let stopFlightListener: (() => void) | undefined
 let settlingScrub = false
 let suspended = false
 let globalListenersBound = false
@@ -202,14 +203,17 @@ function paintScrubPose([x, y, width, height, sheen, sheenX]: ScrubPose, baseW: 
     highlight.value.style.transform = `translateX(${sheenX}%)`
   }
 }
-function clearUnderline() {
-  underline?.cancel()
-  underline = undefined
-  stopUnderlineListener?.()
-  stopUnderlineListener = undefined
+function clearFlight() {
+  springFlight?.cancel()
+  springFlight = undefined
+  highlightAnim?.cancel()
+  highlightAnim = undefined
+  stopFlightListener?.()
+  stopFlightListener = undefined
+  setLiquidMoving(false)
 }
 function disposeMotion() {
-  clearUnderline()
+  clearFlight()
   fluid?.dispose()
   fluid = undefined
   settlingScrub = false
@@ -420,21 +424,65 @@ function mutated(records: MutationRecord[]) {
   if (records.some(record => record.type === 'childList')) observeControls()
   refreshLayout()
 }
-function moveUnderline(el: HTMLElement, from: Measurement | null, to: Measurement) {
+function moveComposited(el: HTMLElement, from: Measurement | null, to: Measurement, isUnderline: boolean) {
   const { x, y, width, height } = to
-  // The resting style is also the fallback on interruption or reduced motion.
+  // Resting style doubles as instant fallback on interruption or reduced motion.
   el.style.transform = `translate3d(${x}px,${y}px,0)`
-  if (!from || from.control === to.control || prefersReducedMotion()) { clearUnderline(); return }
-  // The browser interpolates the line. Retarget the same spring so a second
-  // selection takes over at the current position and velocity.
-  underline ??= createContentSpring(el, [from.x, from.y, from.width, from.height],
-    ([left, top, w, h]) => ({
-      transform: `translate3d(${left}px,${top}px,0) scale(${w / destination!.width},${h / destination!.height})`,
-    }), { frequency: 5, damping: .93 })
-  stopUnderlineListener ??= listenMotionChanges(() => {
-    if (document.hidden || prefersReducedMotion()) clearUnderline()
+  if (!from || from.control === to.control || prefersReducedMotion()) { clearFlight(); return }
+
+  const liquid = !isUnderline && supportsDropletVariant() && canUseLiquidGlassMotion()
+  const allowStretch = !isUnderline && (props.stretch || liquid) && !keyboardInput
+  springFlight ??= createContentSpring(
+    el,
+    [from.x, from.y, from.width, from.height],
+    ([left, top, w, h]) => {
+      const target = destination!
+      const baseW = Math.max(1, target.width)
+      const baseH = Math.max(1, target.height)
+      let extension = 0
+      let leadingLeft = left
+      let squishY = 1
+      if (allowStretch) {
+        const dx = target.x - left
+        const distX = Math.abs(dx)
+        if (distX > 0.5) {
+          const ramp = Math.min(1, distX / Math.max(24, baseW * 0.55))
+          const eased = ramp * ramp * (3 - 2 * ramp)
+          extension = Math.min(baseW * (liquid ? 0.54 : 0.44), distX * (liquid ? 0.34 : 0.24) * eased)
+          leadingLeft = dx < 0 ? left - extension * 0.62 : left - extension * 0.38
+          if (liquid) squishY = Math.max(0.90, 1 / Math.sqrt((w + extension) / Math.max(1, w)))
+        }
+      }
+      return {
+        transform: `translate3d(${leadingLeft.toFixed(2)}px,${top.toFixed(2)}px,0) scale(${((w + extension) / baseW).toFixed(4)},${((h / baseH) * squishY).toFixed(4)})`,
+      }
+    },
+    isUnderline
+      ? { frequency: 5, damping: 0.93 }
+      : liquid
+        ? { frequency: 4.1, damping: 0.74 }
+        : { frequency: SELECTION_SPRING.frequency, damping: SELECTION_SPRING.damping },
+  )
+  stopFlightListener ??= listenMotionChanges(() => {
+    if (document.hidden || prefersReducedMotion()) clearFlight()
   })
-  underline.to([x, y, width, height], clearUnderline)
+  if (liquid && !keyboardInput) {
+    setLiquidMoving(true)
+    const light = highlight.value
+    if (light && typeof light.animate === 'function') {
+      highlightAnim?.cancel()
+      const dir = Math.sign(x - from.x) || 1
+      highlightAnim = light.animate(
+        [
+          { opacity: 0, transform: `translate3d(${-dir * 26}%,0,0)` },
+          { opacity: 0.88, transform: `translate3d(${dir * 6}%,0,0)`, offset: 0.38 },
+          { opacity: 0, transform: `translate3d(${dir * 28}%,0,0)` },
+        ],
+        { duration: 300, easing: 'cubic-bezier(.22, 1, .36, 1)' },
+      )
+    }
+  }
+  springFlight.to([x, y, width, height], clearFlight)
 }
 function render() {
   const el = indicator.value
@@ -446,7 +494,7 @@ function render() {
     el.style.opacity = '0'
     return
   }
-  const { x, y, width, height, control } = measurement
+  const { x, y, width, height } = measurement
   const previous = destination
   destination = measurement
   if (scrubbing) return
@@ -455,42 +503,9 @@ function render() {
   el.style.width = width + 'px'
   el.style.height = height + 'px'
   el.style.opacity = '1'
-  if (props.variant === 'underline' && !props.stretch) {
-    moveUnderline(el, previous, measurement)
-    return
-  }
-  fluid ??= createFluidMotion([x, y, width, height], ([left, top, width, height]) => {
-    if (!destination) return
-    const { x: targetX, y: targetY, width: baseWidth, height: baseHeight } = destination
-    // Lucian #039 / #043 · MIT (c) 2026 Seokwoooo. Smooth C1 stretch ramp
-    // elongates during long leaps and tapers softly to 0 without cusps on overshoot.
-    const dx = targetX - left
-    const distX = Math.abs(dx)
-    const liquid = document.documentElement.dataset.glassMaterial === 'liquid'
-    let extension = 0
-    let leadingLeft = left
-    let squishY = 1
-    if ((props.stretch || liquid) && !keyboardInput && distX > 0.5) {
-      const ramp = Math.min(1, distX / Math.max(24, baseWidth * 0.6))
-      const eased = ramp * ramp * (3 - 2 * ramp)
-      extension = Math.min(baseWidth * (liquid ? 0.56 : 0.48), distX * (liquid ? 0.30 : 0.26) * eased)
-      leadingLeft = dx < 0 ? left - extension : left
-      if (liquid) squishY = 1 - Math.min(0.08, (extension / Math.max(1, baseWidth)) * 0.22)
-    }
-    el.style.transform = `translate3d(${leadingLeft}px,${top}px,0) scale(${(width + extension) / baseWidth},${(height / baseHeight) * squishY})`
-    // Light travels with the existing geometry spring and disappears when settled.
-    // No timer, layout read, restarting keyframe or extra animation loop on rapid input.
-    const energy = Math.min(1, Math.hypot(dx, targetY - top, (baseWidth - width) * 0.5, (baseHeight - height) * 0.5) / Math.max(40, baseWidth))
-    setLiquidMoving(liquid && !keyboardInput && energy > 0.14 && canUseLiquidGlassMotion())
-    const light = highlight.value
-    if (light) {
-      light.style.opacity = String(energy * (liquid ? 0.85 : 0.42))
-      light.style.transform = `translate3d(${Math.sign(dx) * energy * (liquid ? 22 : 14)}%,0,0)`
-    }
-  }, SELECTION_SPRING.frequency, SELECTION_SPRING.damping)
-  // Layout changes under the same selection snap. Selecting another control
-  // retargets the current spring and preserves its velocity.
-  fluid.to([x, y, width, height], !previous || previous.control === control, () => setLiquidMoving(false))
+  // Run all click/keyboard selection transitions on Chromium's off-main-thread
+  // WAAPI compositor at 120Hz (zero WebGL contexts, zero main-thread rAF drops).
+  moveComposited(el, previous, measurement, props.variant === 'underline' && !props.stretch)
 }
 
 onMounted(() => {

@@ -39,17 +39,13 @@
     border:1px solid var(--border-soft);
     background:color-mix(in srgb,var(--bg-elevated) 70%,var(--bg-surface));
   }
+  & .page-main :is(.gallery-toolbar,.browse-toolbar) .studio-segments { border-color:transparent; }
   & .page-main .studio-segments :is([aria-pressed=true],[aria-current=page],[data-state=on],[aria-checked=true]) {
     color:var(--accent); font-weight:650;
   }
 
   /* Navigation and section openings */
   @media(min-width:1201px) {
-    & .nav .nav-inner :is(.nav-brand,.nav-links,.nav-utilities) {
-      border:1px solid var(--workspace-edge);
-      box-shadow:var(--workspace-inset);
-      border-radius:16px;
-    }
     & .nav .nav-inner .nav-links { --selection-radius:12px; }
     & .nav .nav-links > a.active { font-weight:700; color:var(--accent); }
     & .nav .nav-links > a.active .archive-icon { color:var(--accent); }
@@ -208,9 +204,11 @@
   & .atelier-signature span { width:2.8em; height:1px; background:currentColor; }
   & .home-page .hero-orbit::after { background:linear-gradient(90deg,var(--bg-surface),transparent 24%); }
   & .home-page .hero-title { font-weight:600; line-height:1.28; }
+  & .home-page:is(:lang(en),:lang(ja)) .hero-title { line-height:1.18; }
   & .home-page .hero-title-accent { display:block; }
   & .home-hero .ctas .btn { font-size:1rem; min-height:48px; padding-inline:var(--s-5); border-radius:24px; }
   & .home-hero .hero-muses { margin-top:var(--s-5); border:0; background:transparent; gap:6px; }
+  & .home-page:is(:lang(en),:lang(ja)) .home-hero .hero-muses { margin-top:var(--s-4); }
   & .hero-muses button img { border-radius:50%; border:1px solid var(--border-soft); margin-right:6px; }
   & .hero-muses button[aria-pressed=false] img { opacity:.78; }
   & .home-page :is(.home-section-head,.journal-heading) { align-items:center; border-bottom:1px solid var(--folio-edge); padding-bottom:var(--s-3); }

@@ -21,20 +21,20 @@ const REDUCED_FADE_DURATION = 110
 
 let cachedRouteCurve: { samples: number[]; duration: number } | undefined
 
-/** Sample the critically-damped arrival curve once; WAAPI plays it on the compositor. */
+/** Sample the critically-damped arrival curve once at 120Hz; WAAPI plays it on the compositor. */
 function routeArrivalCurve() {
   if (cachedRouteCurve) return cachedRouteCurve
   // Exact closed-form critically damped spring (damping = 1): x(t) = 1 - (1 + ωt)e^(-ωt).
   const omega = 2 * Math.PI * ROUTE_SPRING_FREQUENCY
   const samples = [0]
-  for (let index = 1; index <= 60; index++) {
-    const wt = omega * (index / 60)
+  for (let index = 1; index <= 120; index++) {
+    const wt = omega * (index / 120)
     const value = 1 - (1 + wt) * Math.exp(-wt)
     if (value >= 0.996) break
     samples.push(value)
   }
   samples.push(1)
-  cachedRouteCurve = { samples, duration: Math.max(220, (samples.length - 1) * 1000 / 60) }
+  cachedRouteCurve = { samples, duration: Math.max(220, (samples.length - 1) * 1000 / 120) }
   return cachedRouteCurve
 }
 

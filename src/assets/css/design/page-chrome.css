@@ -39,6 +39,7 @@
 }
 .filter-pill:hover { border-color:var(--border-strong); background:var(--bg-elevated); @apply tw:text-primary; }
 .filter-pill.active:where(:not(:hover)) { border-color:var(--border-strong); background:var(--bg-elevated); color:var(--text-primary); }
+.studio-segments .filter-pill:is(:hover, .active) { border-color:transparent; background:transparent; }
 
 /* 空态是首次使用最常看到的画面：给它画框感与一点氛围，
    而不是一个孤零零的小图标 */

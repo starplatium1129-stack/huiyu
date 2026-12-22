@@ -244,6 +244,7 @@ pub fn open_atelier(app: &AppHandle, gateway_url: &str, target: Option<&str>) {
                 if let Err(error) = crate::window_icon::set_window_icons(&win) { state.warn(&format!("set atelier icons failed: {error}")); }
                 if presentation.maximized { let _ = win.maximize(); }
                 crate::window_presentation::restore_zoom(&win);
+                crate::window_presentation::init_window_chrome(&win);
                 let show_result = if crate::ui_entry::isolated_hidden() { Ok(()) } else { win.show() };
                 let visible = win.is_visible().unwrap_or(false);
                 crate::webview_memory::visibility(&win, visible);

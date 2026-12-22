@@ -157,6 +157,7 @@ import StudioPagination from '@/components/ui/StudioPagination.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import CardEdgeLight from '@/components/visual/CardEdgeLight.vue'
 import { useListTransition } from '@/composables/useListTransition'
+import { cancelSharedCoverFlight, captureSharedCover, playSharedCoverFlight } from '@/utils/sharedElementFlight'
 
 const props = defineProps<{ items: readonly DirectoryCharacter[]; selectedId?: string; initialState?: CharacterBookshelfState }>()
 const emit = defineEmits<{ select: [id: string] }>()
@@ -170,7 +171,7 @@ let shelfAnchor: ScrollAnchor | null = null
 let shelfPage = props.initialState?.mode === 'shelf' ? props.initialState.page : 1
 let cancelRestore = () => {}
 let revision = 0
-function interruptNavigation() { cancelRestore(); return ++revision }
+function interruptNavigation() { cancelRestore(); cancelSharedCoverFlight(); return ++revision }
 onScopeDispose(interruptNavigation)
 const coverOffsets = ref<Record<string, number>>({})
 function shelfPortrait(source?: string) {
@@ -231,11 +232,20 @@ function focusResults() {
   if (heading.getBoundingClientRect().top < offset) heading.scrollIntoView({ block: 'start', behavior: 'instant' })
 }
 async function enterGroup(key: string) {
+  const group = groups.value.find(item => item.key === key)
+  const leadId = group ? activeCover(key, group.covers)?.id : undefined
+  const coverEl = shelfGrid.value?.querySelector<HTMLElement>(`[data-franchise="${CSS.escape(key)}"] .bookshelf-cover[data-slot="0"]`)
+  const cover = captureSharedCover(coverEl)
   const version = interruptNavigation(); shelfAnchor = captureScrollAnchor()
   shelfPage = page.value
   openGroup(key); await nextTick()
   if (version !== revision) return
   focusResults()
+  if (cover) {
+    const targetCard = (leadId && characterGrid.value?.querySelector<HTMLElement>(`[data-character="${CSS.escape(leadId)}"] .character-portrait`))
+      || characterGrid.value?.querySelector<HTMLElement>('.bookshelf-character .character-portrait')
+    playSharedCoverFlight(cover, targetCard)
+  }
 }
 async function switchMode(value: 'shelf' | 'characters') {
   if (value === 'shelf' && showingShelf.value || value === 'characters' && !showingShelf.value && series.value === null && !term.value) return
@@ -250,6 +260,11 @@ async function switchMode(value: 'shelf' | 'characters') {
 }
 async function backToShelf() {
   const key = series.value
+  const group = key ? groups.value.find(item => item.key === key) : undefined
+  const leadId = key && group ? activeCover(key, group.covers)?.id : undefined
+  const sourcePortrait = (leadId && characterGrid.value?.querySelector<HTMLElement>(`[data-character="${CSS.escape(leadId)}"] .character-portrait`))
+    || characterGrid.value?.querySelector<HTMLElement>('.bookshelf-character .character-portrait')
+  const cover = captureSharedCover(sourcePortrait)
   const version = interruptNavigation()
   changeMode('shelf')
   await nextTick()
@@ -260,6 +275,10 @@ async function backToShelf() {
   if (shelfAnchor) cancelRestore = restoreScrollAnchor(shelfAnchor, { immediate: true, shouldContinue: () => version === revision && showingShelf.value })
   const origin = [...(shelfGrid.value?.querySelectorAll<HTMLButtonElement>('[data-franchise]') || [])].find(button => button.dataset.franchise === key)
   ;(origin || searchInput.value)?.focus({ preventScroll: true })
+  if (cover && origin) {
+    const targetCover = origin.querySelector<HTMLElement>('.bookshelf-cover[data-slot="0"]') ?? origin
+    playSharedCoverFlight(cover, targetCover)
+  }
 }
 async function clearQuery() { const version = interruptNavigation(); clearSearch(); await nextTick(); if (version === revision) searchInput.value?.focus() }
 async function changePage(value: number) {

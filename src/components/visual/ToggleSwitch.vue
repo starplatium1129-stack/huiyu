@@ -2,7 +2,7 @@
   <SwitchRoot
     class="toggle-switch"
     data-token-accent
-    :class="{ 'toggle-switch-icon-only': !hasSlotContent, 'is-pressing': pressing }"
+    :class="{ 'toggle-switch-icon-only': !hasSlotContent, 'is-pressing': pressing, 'is-flowing': flowing }"
     :data-character="character || undefined"
     :model-value="modelValue"
     :disabled="disabled"
@@ -54,6 +54,7 @@ const slider = ref<HTMLElement | null>(null)
 const fill = ref<HTMLElement | null>(null)
 const knobSurface = ref<HTMLElement | null>(null)
 const pressing = ref(false)
+const flowing = ref(false)
 type DragState = {
   id: number; startX: number; baseProgress: number; progress: number; dragged: boolean; rtl: boolean
   lastX: number; lastTime: number; vx: number; rubber: number; liquid: boolean
@@ -70,6 +71,7 @@ function prewarmKnob() {
 }
 
 function paintProgress(progress: number) {
+  const delta = Math.abs(progress - presentedProgress)
   presentedProgress = progress
   const knob = slider.value?.lastElementChild as HTMLElement | undefined
   const off = knob?.children[1] as SVGElement | undefined
@@ -79,14 +81,24 @@ function paintProgress(progress: number) {
   if (fill.value) fill.value.style.opacity = String(opacity)
   if (off) { off.style.opacity = String(1 - opacity); off.style.transform = `scale(${1 - .2 * progress})` }
   if (on) { on.style.opacity = String(opacity); on.style.transform = `scale(${.6 + .4 * progress}) rotate(${-30 * (1 - progress)}deg)` }
+  if (flowing.value && !drag?.dragged && knobSurface.value) {
+    const stretch = 1 + Math.min(0.32, delta * 3.8)
+    knobSurface.value.style.transform = `scale(${stretch.toFixed(4)},${(1 / Math.sqrt(stretch)).toFixed(4)})`
+  }
+}
+function clearFlowing() {
+  flowing.value = false
+  if (!drag?.dragged) knobSurface.value?.style.removeProperty('transform')
 }
 function animateProgress(progress: number) {
+  flowing.value = canUseLiquidGlassMotion()
   motion ??= createFluidMotion([presentedProgress], ([value]) => paintProgress(value), TOGGLE_SPRING.frequency, TOGGLE_SPRING.damping)
-  motion.to([progress])
+  motion.to([progress], false, clearFlowing)
 }
 function stopMotion() {
   motion?.dispose()
   motion = undefined
+  clearFlowing()
 }
 function resetProgress() {
   paintProgress(Number(props.modelValue))

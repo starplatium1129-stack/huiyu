@@ -1,5 +1,6 @@
 import { nextTick, onDeactivated, onScopeDispose, ref, watch, type Ref } from 'vue'
 import { captureScrollAnchor, restoreScrollAnchor, watchForUserScroll, type ScrollAnchor } from '@/utils/scrollAnchor'
+import { cancelSharedCoverFlight, captureSharedCover, playSharedCoverFlight, type SharedCoverSnapshot } from '@/utils/sharedElementFlight'
 
 // Both the panel and the grid translate as they appear. Layout offsets
 // exclude those temporary transforms, so repeated switches don't drift.
@@ -25,7 +26,12 @@ export function useAlbumNavigation<T extends string>(selection: Ref<T>, section?
   let panelReady = !section
   let waitingForPanel = -1
 
-  function cancel() { revision++; cancelRestore(); stopUserScroll() }
+  function cancel() { revision++; cancelRestore(); stopUserScroll(); cancelSharedCoverFlight() }
+  function findLeadGridImage() {
+    const host = imageHeading.value?.parentElement
+    if (!host) return null
+    return host.querySelector<HTMLElement>('.sample .sample-image, .gallery-card img, [data-card-id] img')
+  }
   function restore(anchor: ScrollAnchor | null, turn: number) {
     if (!anchor) return
     stopUserScroll = watchForUserScroll(cancel)
@@ -58,7 +64,7 @@ export function useAlbumNavigation<T extends string>(selection: Ref<T>, section?
     panelReady = true
     if (waitingForPanel === revision) void arriveAlbums(revision)
   }
-  async function arriveAlbums(turn: number) {
+  async function arriveAlbums(turn: number, cover?: SharedCoverSnapshot | null) {
     await nextTick()
     if (turn !== revision) return
     renderedSection = section?.value ?? ''
@@ -103,13 +109,15 @@ export function useAlbumNavigation<T extends string>(selection: Ref<T>, section?
     const destination = { ...anchor, top: target }
     albumPositions.set(renderedSection, { anchor: destination, focusedId: selected.dataset.albumId || '', coverTop: offset })
     restore(destination, turn)
+    if (cover) playSharedCoverFlight(cover, selected)
   }
   async function showAlbums() {
     if (albumsOpen.value) return
+    const cover = captureSharedCover(findLeadGridImage())
     cancel(); const turn = revision
     imageAnchor = captureScrollAnchor()
     albumsOpen.value = true
-    await arriveAlbums(turn)
+    await arriveAlbums(turn, cover)
   }
   async function showImages() {
     if (!albumsOpen.value) return
@@ -122,6 +130,8 @@ export function useAlbumNavigation<T extends string>(selection: Ref<T>, section?
     restore(imageAnchor, turn)
   }
   async function openAlbum(id: T) {
+    const sourceCard = albumRoot.value?.querySelector<HTMLElement>(`[data-album-id="${CSS.escape(id)}"]`)
+    const cover = captureSharedCover(sourceCard)
     cancel(); const turn = revision
     rememberAlbums()
     selection.value = id
@@ -131,6 +141,7 @@ export function useAlbumNavigation<T extends string>(selection: Ref<T>, section?
     if (turn !== revision) return
     imageHeading.value?.focus({ preventScroll: true })
     imageHeading.value?.scrollIntoView({ block: 'start', behavior: 'instant' })
+    if (cover) playSharedCoverFlight(cover, findLeadGridImage())
   }
   if (section) watch(section, (_next, previous) => {
     if (!albumsOpen.value) return

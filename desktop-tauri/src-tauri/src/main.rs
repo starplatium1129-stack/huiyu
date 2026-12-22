@@ -170,6 +170,7 @@ fn main() {
             bridge::get_window_state,
             window_presentation::window_zoom_get,
             window_presentation::window_zoom_set,
+            window_presentation::window_backdrop_set,
             bridge::open_workspace,
             bridge::webview_shm_attach,
             bridge::webview_shm_release,

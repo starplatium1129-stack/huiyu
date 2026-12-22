@@ -20,6 +20,9 @@ export type SurfaceLayers = (el: HTMLElement, opacity: { opacity: number }[], ti
   target: number, add: (animation: Animation) => void) => void
 type SurfaceOptions = { animatePanel?: boolean; small?: boolean; layers?: SurfaceLayers }
 
+const SURFACE_SAMPLE_HZ = 120
+const SURFACE_MAX_SAMPLES = 240
+
 function compositedMotion(el: HTMLElement, panel: HTMLElement, initial: Presentation, frequency: number, damping: number,
   transform: ((progress: number) => string) | undefined, write: (progress: number, backdrop?: boolean, opacity?: number) => void,
   layered?: SurfaceLayers,
@@ -30,7 +33,9 @@ function compositedMotion(el: HTMLElement, panel: HTMLElement, initial: Presenta
   // briefly revealing the departing text again. Both channels survive reversal.
   const alpha = new FluidSpring(initial.opacity ?? Math.max(0, Math.min(1, initial.value)), damping < 1 ? 8 : frequency)
   alpha.velocity = initial.opacityVelocity ?? (damping < 1 ? 0 : initial.velocity)
-  let effects: Animation[] = [], origin = { ...initial, opacity: alpha.value, opacityVelocity: alpha.velocity }
+  let activeFrequency = frequency, activeDamping = damping, activeAlphaFrequency = alpha.frequency
+  let effects: Animation[] = []
+  let origin = { ...initial, target: initial.value, opacity: alpha.value, opacityVelocity: alpha.velocity }
   let done: (() => void) | undefined, version = 0, active = false, disposed = false
   let fallback: ReturnType<typeof createFluidMotion> | null = null
   const cancel = () => { for (const effect of effects.splice(0)) effect.cancel() }
@@ -42,10 +47,15 @@ function compositedMotion(el: HTMLElement, panel: HTMLElement, initial: Presenta
   const stopPreference = listenMotionChanges(() => { if (document.hidden || prefersReducedMotion()) finish() })
   const capture = () => {
     if (active && effects[0]) {
-      spring.value = origin.value; spring.velocity = origin.velocity
-      alpha.value = origin.opacity; alpha.velocity = origin.opacityVelocity
       const elapsed = Math.max(0, Number(effects[0].currentTime) || 0) / 1000
-      spring.step(elapsed); alpha.step(elapsed)
+      const replay = new FluidSpring(origin.value, activeFrequency, activeDamping)
+      replay.velocity = origin.velocity; replay.to(origin.target)
+      replay.step(elapsed)
+      spring.value = replay.value; spring.velocity = replay.velocity
+      const alphaReplay = new FluidSpring(origin.opacity, activeAlphaFrequency)
+      alphaReplay.velocity = origin.opacityVelocity; alphaReplay.to(origin.target)
+      alphaReplay.step(elapsed)
+      alpha.value = alphaReplay.value; alpha.velocity = alphaReplay.velocity
     }
     return { value: spring.value, velocity: spring.velocity, opacity: alpha.value, opacityVelocity: alpha.velocity }
   }
@@ -60,22 +70,28 @@ function compositedMotion(el: HTMLElement, panel: HTMLElement, initial: Presenta
       cancel(); done = callback; active = true; spring.to(targets[0]); alpha.to(targets[0])
       write(spring.value, false, alpha.value)
       if (instant || document.hidden || prefersReducedMotion()) { finish(); return }
-      origin = { value: spring.value, velocity: spring.velocity, opacity: alpha.value, opacityVelocity: alpha.velocity }
-      const sample = new FluidSpring(spring.value, frequency, damping)
+      // macOS asymmetric surface physics: openings settle with light elasticity,
+      // while dismissals are critically damped and ~30% brisker without rebound.
+      const closing = targets[0] === 0
+      activeFrequency = closing ? frequency * 1.32 : frequency
+      activeDamping = closing ? 1 : damping
+      activeAlphaFrequency = closing ? Math.max(9.5, activeFrequency) : alpha.frequency
+      origin = { value: spring.value, velocity: spring.velocity, target: spring.target, opacity: alpha.value, opacityVelocity: alpha.velocity }
+      const sample = new FluidSpring(spring.value, activeFrequency, activeDamping)
       sample.velocity = spring.velocity; sample.to(spring.target)
-      const fade = new FluidSpring(alpha.value, alpha.frequency)
+      const fade = new FluidSpring(alpha.value, activeAlphaFrequency)
       fade.velocity = alpha.velocity; fade.to(alpha.target)
       const progress = [sample.value]
       const opacity = [{ opacity: fade.value }]
-      for (let frame = 0; frame < 120 && (!sample.settled || !fade.settled); frame++) {
-        progress.push(sample.step(1 / 60)); opacity.push({ opacity: fade.step(1 / 60) })
+      for (let frame = 0; frame < SURFACE_MAX_SAMPLES && (!sample.settled || !fade.settled); frame++) {
+        progress.push(sample.step(1 / SURFACE_SAMPLE_HZ)); opacity.push({ opacity: fade.step(1 / SURFACE_SAMPLE_HZ) })
         // Release an invisible menu without waiting for subpixel spring travel.
         // Dialog scrims and thumbnail flights have their own, longer timelines.
         if (!layered && !(el instanceof HTMLDialogElement) && targets[0] === 0
           && fade.value <= 1 / 255 && fade.velocity <= 0) break
       }
       const transforms = transform ? progress.map(value => ({ transform: transform(value) })) : null
-      const timing = { duration: Math.max(1, (progress.length - 1) * 1000 / 60), fill: 'both' as const, easing: 'linear' }
+      const timing = { duration: Math.max(1, (progress.length - 1) * 1000 / SURFACE_SAMPLE_HZ), fill: 'both' as const, easing: 'linear' }
       try {
         const root = el.animate(panel === el && transforms ? opacity.map((value, index) => ({ ...value, ...transforms[index] })) : opacity,
           layered ? { ...timing, pseudoElement: '::before' } : timing)
@@ -154,24 +170,24 @@ export function createFluidSurface(panelSelector?: string, options: SurfaceOptio
     const tooltip = options.small && panel.classList.contains('studio-tooltip')
     const themeStyle = document.documentElement.dataset.themeStyle || 'atelier'
     const modalStyle = !options.small && !isFullscreenViewer ? themeStyle : null
-    const spring = tooltip ? 8
-      : options.small ? 6.4
+    const spring = tooltip ? 8.4
+      : options.small ? 6.2
       : isFullscreenViewer ? 3.2
       : modalStyle === 'terraria' ? 6.0
       : modalStyle === 'manga' ? 5.2
-      : 5.0
-    const damping = options.small && !tooltip ? .98
+      : 5.2
+    const damping = options.small && !tooltip ? .88
       : modalStyle === 'terraria' ? .96
       : modalStyle === 'manga' ? .85
-      : modalStyle === 'atelier' ? .98
+      : modalStyle === 'atelier' ? .92
       : 1
 
     // Even an identity transform changes the containing block for fixed children.
     // Reka may flip data-side after mount. Leave direction in CSS so the
     // running keyframes follow the resolved side, including after a resize.
     const scale = options.small
-      ? parseFloat(getComputedStyle(panel).getPropertyValue('--surface-enter-scale')) || .972
-      : modalStyle === 'terraria' ? .95 : modalStyle === 'manga' ? .956 : .974
+      ? parseFloat(getComputedStyle(panel).getPropertyValue('--surface-enter-scale')) || .956
+      : modalStyle === 'terraria' ? .95 : modalStyle === 'manga' ? .956 : .962
     const transform = stationary ? undefined : (progress: number) => {
       if (modalStyle === 'terraria') {
         const stepped = Math.max(0, Math.min(1, Math.round(progress * 5) / 5))
@@ -181,7 +197,7 @@ export function createFluidSurface(panelSelector?: string, options: SurfaceOptio
       const remaining = 1 - progress
       const shift = options.small
         ? `translate(calc(var(--surface-enter-x, 0px) * ${remaining}), calc(var(--surface-enter-y, 0px) * ${remaining}))`
-        : `translateY(${(remaining * (modalStyle === 'manga' ? 14 : 9)).toFixed(2)}px)`
+        : `translate(calc(var(--dialog-enter-x, 0px) * ${remaining}), calc(var(--dialog-enter-y, ${modalStyle === 'manga' ? '14px' : '10px'}) * ${remaining}))`
       const tilt = modalStyle === 'manga' ? ` rotate(${(-0.85 * remaining).toFixed(3)}deg)` : ''
       return `${shift} scale(${(scale + (1 - scale) * progress).toFixed(4)})${tilt}`
     }

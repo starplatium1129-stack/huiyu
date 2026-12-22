@@ -25,7 +25,11 @@ function createDialogExit(source: HTMLDialogElement, state: { value: number; vel
   const panel = source.cloneNode(true) as HTMLDialogElement
   panel.setAttribute('open', '')
   panel.removeAttribute('data-fluid-dialog')
+  const enterX = style.getPropertyValue('--dialog-enter-x').trim()
+  const enterY = style.getPropertyValue('--dialog-enter-y').trim()
   panel.style.cssText += `;position:fixed;inset:auto;margin:0;box-sizing:border-box;left:${rect.left - (1 - matrix.a) * origin[0] - matrix.e}px;top:${rect.top - (1 - matrix.d) * origin[1] - matrix.f}px;width:${rect.width / matrix.a}px;height:${rect.height / matrix.d}px;max-width:none;max-height:none;opacity:1;transform:none;transform-origin:${style.transformOrigin};animation:none;transition:none;`
+  if (enterX) panel.style.setProperty('--dialog-enter-x', enterX)
+  if (enterY) panel.style.setProperty('--dialog-enter-y', enterY)
   source.querySelectorAll('canvas').forEach((canvas, index) => {
     const copy = panel.querySelectorAll('canvas')[index]
     if (copy && canvas.width && canvas.height) {
@@ -165,9 +169,30 @@ export function useFluidDialog(dialog: Ref<HTMLDialogElement | null>, imageMotio
       // coordinates yet. Always cancel that trip before the first fade frame.
       window.scrollTo({ left: previousScrollX, top: previousScrollY, behavior: 'instant' })
       trackClose(el)
-      // Centered native modals settle around their own center; anchored popovers
-      // keep Reka's collision-aware origin in StudioPopover instead.
-      el.style.transformOrigin = 'center center'
+      // Anchor centered modals subtly toward their trigger button (macOS spatial
+      // continuity) without dragging large sheets off-center.
+      const sourceRect = !el.hasAttribute('data-image-transition') && returnFocus?.isConnected && returnFocus.getClientRects().length
+        ? returnFocus.getBoundingClientRect()
+        : null
+      if (sourceRect && sourceRect.width > 0 && sourceRect.height > 0) {
+        const dialogRect = el.getBoundingClientRect()
+        const sx = sourceRect.left + sourceRect.width / 2
+        const sy = sourceRect.top + sourceRect.height / 2
+        const dx = sx - (dialogRect.left + dialogRect.width / 2)
+        const dy = sy - (dialogRect.top + dialogRect.height / 2)
+        const maxOx = dialogRect.width * 0.34, maxOy = dialogRect.height * 0.34
+        const ox = Math.max(-maxOx, Math.min(maxOx, dx * 0.45))
+        const oy = Math.max(-maxOy, Math.min(maxOy, dy * 0.45))
+        el.style.transformOrigin = `calc(50% + ${ox.toFixed(1)}px) calc(50% + ${oy.toFixed(1)}px)`
+        const tx = Math.max(-20, Math.min(20, dx * 0.08))
+        const ty = Math.max(-14, Math.min(18, dy * 0.08))
+        el.style.setProperty('--dialog-enter-x', `${tx.toFixed(1)}px`)
+        el.style.setProperty('--dialog-enter-y', `${ty.toFixed(1)}px`)
+      } else {
+        el.style.transformOrigin = 'center center'
+        el.style.removeProperty('--dialog-enter-x')
+        el.style.removeProperty('--dialog-enter-y')
+      }
     }
     surface.enter(el, () => {})
   }
@@ -177,6 +202,7 @@ export function useFluidDialog(dialog: Ref<HTMLDialogElement | null>, imageMotio
     exit?.cancel()
     exit = createDialogExit(el, surface.capture(el) ?? { value: 1, velocity: 0 }, surface)
     surface.dispose(el); el.style.transform = ''; el.style.opacity = ''
+    el.style.removeProperty('--dialog-enter-x'); el.style.removeProperty('--dialog-enter-y')
     el.close(); onNativeClose(); after?.()
   }
   function dispose() {

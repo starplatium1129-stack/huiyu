@@ -1,12 +1,17 @@
 import type { ObjectDirective } from 'vue'
+import { hostApi, invokeHost } from '@/platform/desktop/hostApi'
 import { observeWindowVisibility } from '@/platform/windowVisibility'
 import { scheduleBackgroundSteps } from './taskScheduler'
 import { prefersReducedMotion } from './motionPreference'
 
-const surfaces = new Set<HTMLElement>()
-const observers = new Set<(element: HTMLElement, mounted: boolean) => void>()
+const appearanceListeners = new Set<() => void>()
 let renderer: ReturnType<typeof import('./fluidGlassRenderer').mountFluidGlass> | undefined
 let glassFallbacks: MediaQueryList[] | undefined
+
+export function listenGlassChanges(listener: () => void): () => void {
+  appearanceListeners.add(listener)
+  return () => { appearanceListeners.delete(listener) }
+}
 
 function fallbackQueries() {
   return glassFallbacks ??= ['(forced-colors: active)', '(prefers-contrast: more)', '(prefers-reduced-transparency: reduce)']
@@ -28,25 +33,8 @@ export function prewarmGlassSurface(element: HTMLElement | null) {
   if (element && renderer && canUseLiquidGlassMotion()) renderer.prewarmGlassElement(element)
 }
 
-function update(element: HTMLElement, enabled: boolean) {
-  if (enabled === surfaces.has(element)) return
-  if (enabled) surfaces.add(element)
-  else surfaces.delete(element)
-  for (const observer of observers) observer(element, enabled)
-}
-
-export const glassOptics: ObjectDirective<HTMLElement, boolean | undefined> = {
-  mounted: (element, binding) => update(element, binding.value !== false),
-  updated: (element, binding) => update(element, binding.value !== false),
-  unmounted: element => update(element, false),
-}
-
-/** Only authored surfaces are registered. KeepAlive roots can reappear later. */
-export function observeGlassSurfaces(observer: (element: HTMLElement, mounted: boolean) => void) {
-  observers.add(observer)
-  for (const element of surfaces) observer(element, true)
-  return () => { observers.delete(observer) }
-}
+/** Directive retained for component compatibility; optical glass now renders on GPU without per-element SVG filters. */
+export const glassOptics: ObjectDirective<HTMLElement, boolean | undefined> = {}
 
 let installed: (() => void) | undefined
 
@@ -60,8 +48,25 @@ export function installFluidGlass(): () => void {
   let visible = !document.hidden
   let mount: typeof import('./fluidGlassRenderer').mountFluidGlass | undefined
   let pending: (() => void) | undefined
+  let lastBackdropKey = ''
+  function syncNativeBackdrop() {
+    const host = hostApi()
+    if (!host || host.window.getCurrentWindow().label !== 'atelier') return
+    // Keep native Windows 11 rounded corners and dark/light window frame synced
+    // while preserving WebView2's fast opaque DirectComposition swapchain path.
+    const mode = 'none'
+    const dark = root.dataset.theme !== 'light'
+    const key = `${mode}:${dark}`
+    if (key === lastBackdropKey) return
+    lastBackdropKey = key
+    delete root.dataset.nativeMica
+    void invokeHost<{ supported: boolean; active: boolean }>('window_backdrop_set', { mode, dark })
+      .catch(() => {})
+  }
   function reconcile() {
     if (disposed) return
+    syncNativeBackdrop()
+    for (const listener of appearanceListeners) listener()
     if (!allowsLiquidGlass()) {
       pending?.(); pending = undefined
       renderer?.stop(); renderer = undefined
@@ -84,12 +89,13 @@ export function installFluidGlass(): () => void {
     ], { spacing: 0 })
   }
   const preferences = new MutationObserver(reconcile)
-  preferences.observe(root, { attributes: true, attributeFilter: ['data-glass-material', 'data-fluid-effects', 'data-reduced-glass', 'data-theme-style'] })
+  preferences.observe(root, { attributes: true, attributeFilter: ['data-glass-material', 'data-fluid-effects', 'data-reduced-glass', 'data-theme-style', 'data-theme', 'data-reduced-motion', 'style'] })
   queries.forEach(query => query.addEventListener('change', reconcile))
   const stopVisibility = observeWindowVisibility(value => { visible = value; reconcile() })
   installed = () => {
     if (disposed) return
     disposed = true; pending?.(); pending = undefined
+    delete root.dataset.nativeMica
     preferences.disconnect()
     queries.forEach(query => query.removeEventListener('change', reconcile))
     stopVisibility()
