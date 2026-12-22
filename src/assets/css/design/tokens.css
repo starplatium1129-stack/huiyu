@@ -56,9 +56,9 @@
   --elevation-polaroid: inset 0 1px 0 var(--glass-highlight), var(--shadow-md);
   --elevation-popover: var(--shadow-lg);
   --glass-action-surface: initial;
-  --glass-atmosphere-display: block;
-  --glass-atmosphere-aura: 36%;
-  --glass-atmosphere-aura-secondary: 26%;
+  --glass-atmosphere-display: none;
+  --glass-atmosphere-aura: 0%;
+  --glass-atmosphere-aura-secondary: 0%;
   --glass-atmosphere-highlight: color-mix(in srgb, var(--glass-highlight) 85%, transparent);
   --glass-atmosphere-highlight-stop: 70%;
 

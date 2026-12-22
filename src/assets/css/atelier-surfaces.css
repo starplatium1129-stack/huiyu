@@ -14,9 +14,7 @@
   --spark-accent:var(--editorial-gold);
   &[data-theme-palette="yozakura"] { --spark-accent:var(--accent-violet); }
   --folio-paper:linear-gradient(120deg,var(--folio-tint),var(--bg-surface) 65%);
-  --folio-halo:radial-gradient(ellipse at 14% 0%,var(--accent-soft),transparent 58%);
-  & .page-root { background:var(--folio-halo) top / 100% 55vh no-repeat; }
-  &[data-theme='light'] .page-root { background:none; }
+  & .page-root { background:none; }
   & :is(.page-main,.control-page,.appearance-dialog) :is(.btn,.studio-select-trigger,.studio-search-input,.studio-segments button) {
     font-size:var(--folio-label);
   }
