@@ -122,11 +122,18 @@ onUnmounted(() => {
 })
 const groups = computed(() => {
   const counts = new Map<string, number>()
-  for (const item of props.items) { const key = franchiseKey(item.source); counts.set(key, (counts.get(key) || 0) + 1) }
+  for (const item of props.items) {
+    const key = franchiseKey(item.source)
+    if (!key) continue
+    counts.set(key, (counts.get(key) || 0) + 1)
+  }
   return [...counts].map(([key, count]) => {
     const label = franchiseLabel(key)
     return { key, count, label, text: [key, label].join(' ').toLocaleLowerCase() }
   }).sort((a, b) => (props.catalog ? b.count - a.count : 0) || sharedZhCollator.compare(a.label, b.label))
+})
+watch(groups, list => {
+  if (series.value && !list.some(group => group.key === series.value)) series.value = ''
 })
 const indexed = computed(() => props.items.map(item => {
   const key = franchiseKey(item.source)

@@ -109,4 +109,9 @@ export default {
   manifestReadTimeout: "Loading the sample catalog timed out. Check the connection and try again.",
   manifestReadFailed: "The sample catalog is unavailable.",
   blueprintReadFailed: "Could not load character blueprints.",
+  studioCharacters: "Studio characters",
+  pickCharacterTitle: "Filter lookbook by character",
+  pickCharacterHint: "Browse by series, search by name, or pick a portrait to filter samples.",
+  clearCharacterFilter: "Clear character filter",
+  loadingDirectory: "Loading character directory…",
 } satisfies Readonly<Record<ShowcaseMessageKey, string>>

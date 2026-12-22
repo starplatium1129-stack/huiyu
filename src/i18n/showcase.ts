@@ -109,6 +109,11 @@ const messages = {
   manifestReadTimeout: "读取样张清单超时，请检查连接后重试",
   manifestReadFailed: "样张清单暂时无法读取",
   blueprintReadFailed: "角色蓝图读取失败",
+  studioCharacters: "工作室角色",
+  pickCharacterTitle: "按角色筛选参考画册",
+  pickCharacterHint: "按作品分类、搜索名称或浏览肖像，快速定位想看的角色样张。",
+  clearCharacterFilter: "清除角色筛选",
+  loadingDirectory: "正在读取角色目录…",
 } as const
 
 export type ShowcaseMessageKey = keyof typeof messages

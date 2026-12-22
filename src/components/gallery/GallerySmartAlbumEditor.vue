@@ -15,12 +15,12 @@
       <div class="smart-album-body">
         <div class="smart-album-name"><label :for="nameId">{{ t('name') }}</label><input :id="nameId" ref="nameInput" v-model="title" class="input" :maxlength="ARTWORK_PROJECT_TITLE_LIMIT" :disabled="busy" :aria-invalid="!!nameError || undefined" :aria-describedby="nameError ? nameErrorId : undefined" required autocomplete="off" :placeholder="t('example')" @blur="nameTouched = true" /><p v-if="nameError" :id="nameErrorId" class="smart-album-error" role="alert">{{ nameError }}</p></div>
         <div class="smart-album-fields">
-          <div class="smart-album-field"><span>{{ t('character') }}</span><StudioSelect v-model="rule.characterId" :label="t('role')" :disabled="busy" :options="roleOptions" /></div>
+          <div class="smart-album-field"><span>{{ t('character') }}</span><StudioSelect v-model="rule.characterId" :label="t('role')" :disabled="busy" :options="roleOptions" :searchable="roleOptions.length > 8" virtualize /></div>
           <div class="smart-album-field"><span>{{ t('scope') }}</span><StudioSelect v-model="rule.projectId" :label="t('scopeAria')" :disabled="busy" :options="projectOptions" /></div>
         </div>
         <div class="smart-album-field">
           <span>{{ t('tags') }}</span>
-          <div class="smart-album-tag-picker"><StudioSelect v-model="tagChoice" :label="t('addTag')" :disabled="busy || rule.tags.length >= 64" :options="availableTags" /><StudioSelect v-model="rule.tagMatch" :label="t('matchMode')" :disabled="busy || rule.tags.length < 2" :options="[{value:'all',label:t('matchAll')},{value:'any',label:t('matchAny')}]" /></div>
+          <div class="smart-album-tag-picker"><StudioSelect v-model="tagChoice" :label="t('addTag')" :disabled="busy || rule.tags.length >= 64" :options="availableTags" :searchable="availableTags.length > 8" virtualize /><StudioSelect v-model="rule.tagMatch" :label="t('matchMode')" :disabled="busy || rule.tags.length < 2" :options="[{value:'all',label:t('matchAll')},{value:'any',label:t('matchAny')}]" /></div>
           <div v-if="rule.tags.length" class="smart-album-tag-list" :aria-label="t('selectedTags')">
             <button v-for="tag in rule.tags" :key="tag" class="btn btn-quiet btn-sm smart-album-tag" type="button" :disabled="busy" :aria-label="t('removeTag', { tag })" @click="rule.tags = rule.tags.filter(value => value !== tag)"><span class="studio-control-label">{{ tag }}</span><ArchiveIcon name="close" /></button>
           </div>

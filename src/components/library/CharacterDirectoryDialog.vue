@@ -53,7 +53,10 @@ defineExpose({ open })
           <p>{{ description }}</p>
           <slot name="notice" />
         </div>
-        <button type="button" :aria-label="t('closePicker')" @click="motion.close()"><ArchiveIcon name="close" /></button>
+        <div class="character-browser-heading-actions">
+          <slot name="actions" :close="() => motion.close()" />
+          <button type="button" class="character-browser-close" :aria-label="t('closePicker')" @click="motion.close()"><ArchiveIcon name="close" /></button>
+        </div>
       </header>
       <CharacterDirectory v-if="directoryLoaded" v-model:search="search" :items="items" :selected-id="selectedId"
         catalog :page-size="18" @select="select" @dismiss="motion.close()" />
@@ -70,7 +73,8 @@ defineExpose({ open })
 .character-browser-heading { @apply tw:flex tw:items-start tw:justify-between tw:gap-s-3 tw:shrink-0; }
 .character-browser-heading h2 { @apply tw:m-0 tw:text-title-xs tw:leading-body; }
 .character-browser-heading p { margin: var(--s-1) 0; @apply tw:text-label tw:text-muted tw:leading-body; }
-.character-browser-heading > button { @apply tw:grid; place-items: center; @apply tw:shrink-0 tw:w-[40px] tw:h-[40px]; border: 1px solid var(--border-soft); @apply tw:rounded-md; background: var(--bg-deep); @apply tw:text-primary tw:cursor-pointer; }
-.character-browser-heading > button:focus-visible { outline: none; box-shadow: var(--focus-shadow); }
+.character-browser-heading-actions { @apply tw:flex tw:items-center tw:gap-s-2 tw:shrink-0; }
+.character-browser-close { @apply tw:grid; place-items: center; @apply tw:shrink-0 tw:w-[40px] tw:h-[40px]; border: 1px solid var(--border-soft); @apply tw:rounded-md; background: var(--bg-deep); @apply tw:text-primary tw:cursor-pointer; }
+.character-browser-close:focus-visible { outline: none; box-shadow: var(--focus-shadow); }
 @media (max-width: 540px) { .character-browser-dialog { @apply tw:p-s-3; } }
 </style>

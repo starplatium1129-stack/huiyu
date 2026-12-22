@@ -1,7 +1,7 @@
 <template>
   <div class="collection-filters" role="group" :aria-label="t('filters')">
-    <label class="collection-field"><span>{{ t('character') }}</span><StudioSelect v-model="character" :label="t('byCharacter')" :options="characterOptions" /></label>
-    <label v-if="tags.length" class="collection-field"><span>{{ t('tags') }}</span><StudioSelect v-model="tag" :label="t('filterTags')" :options="[{value:'',label:t('allTags')}, ...tags]" /></label>
+    <label class="collection-field"><span>{{ t('character') }}</span><StudioSelect v-model="character" :label="t('byCharacter')" :options="characterOptions" :searchable="characterOptions.length > 8" virtualize /></label>
+    <label v-if="tags.length" class="collection-field"><span>{{ t('tags') }}</span><StudioSelect v-model="tag" :label="t('filterTags')" :options="[{value:'',label:t('allTags')}, ...tags]" :searchable="tags.length > 8" virtualize /></label>
     <button class="btn btn-quiet btn-sm collection-save" type="button" :disabled="disabled" @click="smartRule ? emit('edit') : emit('save')"><ArchiveIcon :name="smartRule ? 'book' : 'pin'" />{{ smartRule ? t('editSmart') : t('saveSmart') }}</button>
     <p v-if="smartRule" class="collection-rule"><ArchiveIcon name="refresh" /><span>{{ t('automatic', { value1: smartAlbumSummary(smartRule, characterName) }) }}</span></p>
   </div>

@@ -109,4 +109,9 @@ export default {
   manifestReadTimeout: "サンプル一覧の読み込みがタイムアウトしました。接続を確認して再試行してください",
   manifestReadFailed: "サンプル一覧を読み込めません",
   blueprintReadFailed: "キャラクターの設計図を読み込めません",
+  studioCharacters: "スタジオキャラクター",
+  pickCharacterTitle: "キャラクターでサンプルを絞り込む",
+  pickCharacterHint: "作品シリーズや検索・ポートレートから見たいキャラクターを選べます。",
+  clearCharacterFilter: "キャラクター絞り込みを解除",
+  loadingDirectory: "キャラクター一覧を読み込み中…",
 } satisfies Readonly<Record<ShowcaseMessageKey, string>>

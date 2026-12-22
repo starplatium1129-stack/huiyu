@@ -15,7 +15,7 @@
           <AnimatedSelection />
           <button v-for="opt in SCOPE_OPTS" :key="opt.v" class="filter-pill" :class="{active:scope===opt.v}" type="button" :aria-pressed="scope===opt.v" @click="scope=opt.v">{{ opt.l }}</button>
         </div>
-        <button v-if="hasFilters && !albumsOpen" class="btn btn-quiet btn-sm" type="button" @click="resetFromControl">{{ t('clearFilters') }}</button>
+        <button v-if="hasFilters && !albumsOpen" class="btn btn-quiet btn-sm" type="button" @click="handleResetFilters">{{ t('clearFilters') }}</button>
       </div>
       <details v-show="!albumsOpen" class="showcase-filters" @toggle="onFilterDisclosure">
         <StudioDisclosureSummary><span>{{ t('refine') }}</span><span class="filter-summary">{{ filterSummary }}</span></StudioDisclosureSummary>
@@ -24,7 +24,40 @@
             <label for="showcaseTypeSelect">{{ t('workType') }}
               <StudioSelect id="showcaseTypeSelect" v-model="typeFilter" :label="t('filterType')"
                 :options="typeOptions" /></label>
-            <label for="showcaseCharSelect">{{ t('characters') }}
+            <div v-if="useCharacterBrowser" class="character-filter-field">
+              <span id="showcaseCharLabel">{{ t('characters') }}</span>
+              <div class="character-filter-control" :class="{ 'has-selection': charFilter !== 'all' }">
+                <button
+                  id="showcaseCharSelect"
+                  ref="charTrigger"
+                  type="button"
+                  class="character-filter-trigger"
+                  aria-labelledby="showcaseCharLabel showcaseCharValue"
+                  aria-haspopup="dialog"
+                  @pointerenter="prewarmCharacterBrowser"
+                  @focusin="prewarmCharacterBrowser"
+                  @click="openCharacterBrowser"
+                >
+                  <span v-if="selectedCharacterThumb" class="character-filter-avatar" aria-hidden="true">
+                    <img :src="selectedCharacterThumb" alt="" decoding="async" />
+                  </span>
+                  <ArchiveIcon v-else name="character" class="character-filter-icon" />
+                  <span id="showcaseCharValue" class="character-filter-value">{{ selectedCharacterLabel }}</span>
+                  <span v-if="charFilter === 'all' && characterDirectoryItems.length" class="character-filter-count">{{ characterDirectoryItems.length }}</span>
+                  <ArchiveIcon name="search" class="character-filter-search" />
+                </button>
+                <button
+                  v-if="charFilter !== 'all'"
+                  type="button"
+                  class="character-filter-clear"
+                  :aria-label="t('clearCharacterFilter')"
+                  @click="clearCharacterFilter"
+                >
+                  <ArchiveIcon name="close" />
+                </button>
+              </div>
+            </div>
+            <label v-else for="showcaseCharSelect">{{ t('characters') }}
               <StudioSelect id="showcaseCharSelect" v-model="charFilter" :label="t('filterCharacter')"
                 :options="characterOptions" /></label>
           </div>
@@ -68,7 +101,7 @@
       :title="entries.length ? t('noMatchingSamples') : t('noSamples')"
     >
       <template v-if="activeStudioCharacter" #chibi><AtelierEmptyArt :character="activeStudioCharacter" variant="chibi" /></template>
-      <button v-if="hasFilters" class="btn btn-primary" type="button" @click="resetFromControl">{{ t('resetFilters') }}</button>
+      <button v-if="hasFilters" class="btn btn-primary" type="button" @click="handleResetFilters">{{ t('resetFilters') }}</button>
       <RouterLink v-else class="btn btn-primary" to="/scene-explorer">{{ t('browseScenes') }}</RouterLink>
     </ArchiveStatePanel>
 
@@ -89,6 +122,35 @@
       <button class="btn btn-ghost load-more" type="button" @click="loadMore">{{ t('loadMore', { count: filtered.length - paged.length }) }}</button>
     </div>
     </div>
+
+    <!-- 角色筛选弹窗（按作品分类 + 肖像网格 + 实时搜索） -->
+    <component
+      :is="characterDirectoryDialogComp"
+      v-if="characterDirectoryDialogComp && useCharacterBrowser"
+      ref="charBrowser"
+      v-model:search="charBrowserSearch"
+      :title="t('pickCharacterTitle')"
+      :description="t('pickCharacterHint')"
+      :items="characterDirectoryItems"
+      :selected-id="charFilter === 'all' ? '' : charFilter"
+      @select="selectCharacterFromBrowser"
+    >
+      <template #notice>
+        <p v-if="!directoryReady && !directoryError" role="status">{{ t('loadingDirectory') }}</p>
+        <div v-else-if="directoryError" class="character-browser-notice">
+          <p role="status">{{ t('directoryError') }}</p>
+          <button type="button" class="btn btn-quiet btn-sm" @click="readDirectory">{{ t('retry') }}</button>
+        </div>
+      </template>
+      <template #actions="{ close }">
+        <button
+          v-if="charFilter !== 'all'"
+          type="button"
+          class="btn btn-ghost btn-sm"
+          @click="charFilter = 'all'; close()"
+        >{{ typeFilter === 'popular' ? t('allPopular') : t('allCharacters') }}</button>
+      </template>
+    </component>
 
     <!-- 查看器 dialog -->
     <Teleport to="body">
@@ -143,7 +205,7 @@
 
 <script setup lang="ts">
 import { showcaseText as t } from '@/i18n/showcase'
-import { computed, defineAsyncComponent, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, ref, shallowRef, watch } from 'vue'
 import '@/assets/css/viewer.css'
 import ArchiveStatePanel from '@/components/visual/ArchiveStatePanel.vue'
 import AtelierEmptyArt from '@/components/visual/AtelierEmptyArt.vue'
@@ -154,7 +216,9 @@ import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import StudioRollingNumber from '@/components/ui/StudioRollingNumber.vue'
 import ArtworkViewerStage, { prewarmArtworkViewer } from '@/components/gallery/ArtworkViewerStage.vue'
-import { scheduleIdlePrewarm } from '@/utils/asyncPanelCache'
+import { loadAsyncPanel, scheduleIdlePrewarm } from '@/utils/asyncPanelCache'
+import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
+import { warmCharacterPortraits } from '@/components/library/CharacterPortrait.vue'
 import GalleryVirtualRows from '@/components/gallery/GalleryVirtualRows.vue'
 import { buildMasonryGroups, useMasonryColumns } from '@/composables/gallery/useGalleryListMotion'
 import { showcasePreviewDimensions, type ShowcaseEntry } from '@/utils/showcaseManifest'
@@ -165,6 +229,12 @@ import { useShowcaseView } from '@/composables/useShowcaseView'
 import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 
 const StudioSelect = defineAsyncComponent(() => import('@/components/ui/StudioSelect.vue'))
+const loadCharacterDirectoryDialog = () => import('@/components/library/CharacterDirectoryDialog.vue')
+type CharacterDirectoryDialogComponent = Awaited<ReturnType<typeof loadCharacterDirectoryDialog>>['default']
+const characterDirectoryDialogComp = shallowRef<CharacterDirectoryDialogComponent | null>(null)
+const charBrowser = ref<{ open: (source: HTMLElement) => void } | null>(null)
+const charTrigger = ref<HTMLButtonElement | null>(null)
+const charBrowserSearch = ref('')
 const filtersVisited = ref(false)
 function onFilterDisclosure(event: Event) {
   if ((event.currentTarget as HTMLDetailsElement).open) filtersVisited.value = true
@@ -181,11 +251,59 @@ const {
   viewerInfoEl, viewerInfoClose, viewerInfoToggle, viewerClose,
   narrowViewer, openViewerInfo, closeViewerInfo, viewerSurface, viewerImageFailed,
   ratingLabel, typeLabel, charLabel, filterSummary, hasFilters, thumbSrc, imgSrc,
-  typeOptions, characterOptions, filtered, paged, listRoot,
+  typeOptions, characterOptions, characterDirectoryItems, selectedCharacterItem, filtered, paged, listRoot,
   currentIdx, currentEntry, viewerStory, viewerMeta, viewerDetailsFailed, viewerDetailsAttempt,
-  destinationError, retryDestination, workspaceTarget,
+  directoryReady, directoryError, readDirectory, destinationError, retryDestination, workspaceTarget,
   openViewer, toggleOriginalViewer, closeViewer, openRandom, resetFromControl, loadManifest,
 } = useShowcaseView()
+const useCharacterBrowser = computed(() => characterDirectoryItems.value.length > 6)
+watch(typeFilter, () => { charBrowserSearch.value = '' })
+const selectedCharacterLabel = computed(() => (
+  charFilter.value === 'all'
+    ? (typeFilter.value === 'popular' ? t('allPopular') : t('allCharacters'))
+    : (selectedCharacterItem.value?.name || charLabel(charFilter.value))
+))
+const selectedCharacterThumb = computed(() => (
+  selectedCharacterItem.value?.image ? resolveRuntimeUrl(selectedCharacterItem.value.image) : ''
+))
+function prewarmCharacterBrowser() {
+  if (!characterDirectoryDialogComp.value) {
+    void loadAsyncPanel(loadCharacterDirectoryDialog, 'showcase:character-browser')
+      .then(mod => { characterDirectoryDialogComp.value = mod.default })
+      .catch(() => {})
+  }
+  if (!characterDirectoryItems.value.length) return
+  const selectedIdx = charFilter.value === 'all'
+    ? 0
+    : characterDirectoryItems.value.findIndex(item => item.id === charFilter.value)
+  const start = selectedIdx >= 0 ? Math.floor(selectedIdx / 18) * 18 : 0
+  warmCharacterPortraits(
+    characterDirectoryItems.value.slice(start, start + 18).map(item => resolveRuntimeUrl(item.image)),
+  )
+}
+async function openCharacterBrowser(event: MouseEvent) {
+  const source = (event.currentTarget as HTMLElement | null) ?? charTrigger.value
+  prewarmCharacterBrowser()
+  if (!characterDirectoryDialogComp.value) {
+    try {
+      const mod = await loadAsyncPanel(loadCharacterDirectoryDialog, 'showcase:character-browser')
+      characterDirectoryDialogComp.value = mod.default
+      await nextTick()
+    } catch { return }
+  }
+  if (source && source.isConnected) charBrowser.value?.open(source)
+}
+function selectCharacterFromBrowser(id: string) {
+  charFilter.value = id
+}
+function clearCharacterFilter() {
+  charFilter.value = 'all'
+  charTrigger.value?.focus({ preventScroll: true })
+}
+function handleResetFilters(event: MouseEvent) {
+  charBrowserSearch.value = ''
+  void resetFromControl(event)
+}
 // Warm only the viewer code once the grid exists. Originals still load on demand.
 watch(listRoot, (grid, _, onCleanup) => {
   if (grid) onCleanup(scheduleIdlePrewarm([() => {
@@ -228,7 +346,36 @@ const showcaseEager = computed(() => new Set(paged.value.slice(0, 6).map(entry =
 .showcase-filters > summary:focus-visible { outline:none; box-shadow:var(--focus-shadow); @apply tw:rounded-sm; }
 .filter-details { @apply tw:flex tw:flex-wrap; align-items:end; gap:var(--s-4); padding:var(--s-2) 0 var(--s-1); }
 .filter-dropdowns { @apply tw:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); flex:1 1 320px; @apply tw:min-w-0 tw:gap-s-3 tw:items-center; }
-.filter-dropdowns label,.rating-options { @apply tw:grid tw:min-w-0 tw:gap-s-2 tw:text-secondary tw:text-label-xs; }
+.filter-dropdowns label,.filter-dropdowns .character-filter-field,.rating-options { @apply tw:grid tw:min-w-0 tw:gap-s-2 tw:text-secondary tw:text-label-xs; }
+.character-filter-control { position:relative; display:flex; align-items:stretch; min-width:0; }
+.character-filter-trigger {
+  display:flex; align-items:center; gap:var(--s-2); flex:1 1 auto; min-width:0;
+  min-height:var(--control-height); padding:0 var(--s-3);
+  border:1px solid var(--border-soft); border-radius:var(--r-md);
+  background:var(--bg-surface); color:var(--text-primary);
+  font:500 var(--fs-label-sm)/var(--lh-label) var(--font-sans);
+  text-align:left; cursor:pointer;
+  transition:border-color var(--motion-hover) var(--ease-out), background-color var(--motion-hover) var(--ease-out);
+}
+.character-filter-control.has-selection .character-filter-trigger { padding-inline-end:calc(var(--s-3) + 28px); border-color:var(--border-strong); background:var(--bg-elevated); }
+.character-filter-trigger:hover { border-color:var(--border-strong); background:var(--bg-elevated); }
+.character-filter-trigger:focus-visible { outline:none; box-shadow:var(--focus-shadow); }
+.character-filter-avatar { width:24px; height:24px; flex:none; border-radius:var(--r-sm); overflow:hidden; border:1px solid var(--border-soft); background:var(--bg-base); }
+.character-filter-avatar img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 20%; }
+.character-filter-icon { width:16px; height:16px; flex:none; color:var(--text-secondary); }
+.character-filter-value { flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.character-filter-count { flex:none; color:var(--text-muted); font:600 var(--fs-mono-xs)/1 var(--font-mono); font-variant-numeric:tabular-nums; }
+.character-filter-search { width:14px; height:14px; flex:none; color:var(--text-muted); }
+.character-filter-clear {
+  position:absolute; right:var(--s-1); top:50%; transform:translateY(-50%);
+  display:grid; place-items:center; width:28px; height:28px; padding:0;
+  border:0; border-radius:var(--r-sm); background:transparent; color:var(--text-secondary); cursor:pointer;
+  transition:color var(--motion-hover) var(--ease-out), background-color var(--motion-hover) var(--ease-out);
+}
+.character-filter-clear:hover { color:var(--text-primary); background:var(--bg-hover); }
+.character-filter-clear:focus-visible { outline:none; box-shadow:var(--focus-shadow); }
+.character-filter-clear .archive-icon { width:14px; height:14px; }
+.character-browser-notice { @apply tw:flex tw:items-center tw:flex-wrap tw:gap-s-2; }
 .rating-options { @apply tw:min-w-0; }
 .showcase-results-heading { @apply tw:flex tw:items-baseline tw:justify-between tw:flex-wrap; gap:var(--s-2) var(--s-4); @apply tw:mb-s-4; }
 .showcase-results-heading h2 { margin:0; font:600 var(--fs-body)/var(--lh-label) var(--font-sans); }

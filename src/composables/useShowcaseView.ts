@@ -10,6 +10,12 @@ import { useRoute, useRouter } from 'vue-router'
 import { type ShowcaseEntry, type ShowcaseEntryType, type ShowcaseRating } from '@/utils/showcaseManifest'
 
 import { characterParticleTheme } from '@/utils/characterTheme'
+import { characterArtEntry } from '@/platform/characterArtState'
+import { popularPortraitSrc } from '@/utils/popularPortraitSource'
+import neneShelfPortrait from '@/assets/illustrations/nene-portrait-384.webp'
+import natsumeShelfPortrait from '@/assets/illustrations/natsume-portrait-384.webp'
+import neneNatsumeShelfPortrait from '@/assets/illustrations/nene-natsume-summer-outing-header-1024.webp'
+import type { DirectoryCharacter } from '@/components/library/CharacterDirectory.vue'
 import type StudioSearch from '@/components/ui/StudioSearch.vue'
 import { useShowcaseAlbums, orderShowcaseEntries, showcaseDestination } from '@/composables/showcase/useShowcaseAlbums'
 import { useAlbumNavigation } from '@/composables/gallery/useAlbumNavigation'
@@ -20,6 +26,7 @@ import { canFeatureArtist, useFeaturedArtists } from '@/composables/useFeaturedA
 import { useToast } from '@/composables/useToast'
 
 const PAGE_SIZE = 24
+const zhCollator = new Intl.Collator('zh-CN')
 export const SCOPE_OPTS = [{ v: 'all', get l() { return t('all') } }, { v: 'featured', get l() { return t('featured') } }] as const
 const TYPE_OPTS = [{ v: 'all', get l() { return t('allTypes') } }, { v: 'scene', get l() { return t('scene') } }, { v: 'popular', get l() { return t('popular') } }, { v: 'artist', get l() { return t('artist') } }, { v: 'lora', l: 'LoRA' }] as const
 const CHAR_OPTS = [{ v: 'all', get l() { return t('allCharacters') } }, { v: 'nene', l: '宁宁' }, { v: 'natsume', l: '夏目' }, { v: 'triad', get l() { return t('duo') } }] as const
@@ -185,7 +192,7 @@ export function useShowcaseView() {
       seen.add(entry.char)
       options.push({ v: entry.char, l: charLabel(entry.char) })
     }
-    return options.sort((a, b) => a.l.localeCompare(b.l, 'zh-CN'))
+    return options.sort((a, b) => zhCollator.compare(a.l, b.l))
   })
 
   const allCharOptions = computed<{ v: string; l: string }[]>(() => {
@@ -194,6 +201,16 @@ export function useShowcaseView() {
     }
     if (typeFilter.value === 'scene' || typeFilter.value === 'lora') {
       return [...charOpts.value]
+    }
+    if (typeFilter.value === 'artist') {
+      const seen = new Set<string>()
+      const options: { v: string; l: string }[] = []
+      for (const entry of entries.value) {
+        if (entry.type !== 'artist' || seen.has(entry.char)) continue
+        seen.add(entry.char)
+        options.push({ v: entry.char, l: charLabel(entry.char) })
+      }
+      return [{ v: 'all', l: t('allCharacters') }, ...options.sort((a, b) => zhCollator.compare(a.l, b.l))]
     }
     // 全部类型下：全部角色 + 工作室角色 + 热门角色
     const base = [...charOpts.value]
@@ -204,6 +221,42 @@ export function useShowcaseView() {
   })
   const typeOptions = computed(() => TYPE_OPTS.map(option => ({ value: option.v, label: option.l })))
   const characterOptions = computed(() => allCharOptions.value.map(option => ({ value: option.v, label: option.l })))
+  const characterDirectoryItems = computed<DirectoryCharacter[]>(() => {
+    const byId = new Map(sceneStore.directoryCharacters.map(character => [character.id, character]))
+    const studioGroup = t('studioCharacters')
+    const portraitVersion = sceneStore.version || 3
+    const studioImage = (id: string) => (
+      id === 'nene' ? (characterArtEntry('nene')?.thumbnailUrl || neneShelfPortrait)
+        : id === 'natsume' ? (characterArtEntry('natsume')?.thumbnailUrl || natsumeShelfPortrait)
+          : neneNatsumeShelfPortrait
+    )
+    return allCharOptions.value
+      .filter(option => option.v !== 'all')
+      .map(option => {
+        if (option.v === 'nene' || option.v === 'natsume' || option.v === 'triad') {
+          return {
+            id: option.v,
+            name: charLabel(option.v),
+            source: studioGroup,
+            aliases: [option.l, option.v],
+            image: studioImage(option.v),
+          }
+        }
+        const entry = byId.get(option.v)
+        return {
+          id: option.v,
+          name: entry?.displayName || option.l,
+          source: entry?.franchise || '',
+          aliases: entry?.aliases,
+          image: popularPortraitSrc(option.v, portraitVersion),
+        }
+      })
+  })
+  const selectedCharacterItem = computed(() => (
+    charFilter.value === 'all'
+      ? null
+      : characterDirectoryItems.value.find(item => item.id === charFilter.value) ?? null
+  ))
 
   const filtered = computed(() => {
     const source = orderedEntries.value, term = searchTerm.value
@@ -442,9 +495,9 @@ export function useShowcaseView() {
     viewerInfoEl, viewerInfoClose, viewerInfoToggle, viewerClose,
     narrowViewer, openViewerInfo, closeViewerInfo, viewerSurface, viewerImageFailed,
     ratingLabel, typeLabel, charLabel, filterSummary, hasFilters, thumbSrc, imgSrc,
-    typeOptions, characterOptions, filtered, paged, listRoot,
+    typeOptions, characterOptions, characterDirectoryItems, selectedCharacterItem, filtered, paged, listRoot,
     currentIdx, currentEntry, viewerStory, viewerMeta, viewerDetailsFailed, viewerDetailsAttempt,
-    destinationError, retryDestination, workspaceTarget,
+    directoryReady, directoryError, readDirectory, destinationError, retryDestination, workspaceTarget,
     openViewer, toggleOriginalViewer, closeViewer, openRandom, resetFromControl, loadManifest,
   }
 }

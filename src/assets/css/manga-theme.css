@@ -99,6 +99,9 @@
     background:linear-gradient(118deg,transparent 2%,var(--m-paper) 21% 35%,transparent 60%),var(--m-screen),var(--m-paper);
   }
   & .home-hero .hero-title { font-weight:800; line-height:1.3; letter-spacing:.025em; }
+  & .home-page:is(:lang(en),:lang(ja)) .home-hero .hero-title { line-height:1.18; letter-spacing:.01em; }
+  & .home-page:is(:lang(en),:lang(ja)) .manga-imprint { margin-bottom:.75rem; }
+  & .home-page:is(:lang(en),:lang(ja)) .home-hero .ctas { margin-block:clamp(16px,1.8vw,28px) 10px; }
   & .hero-title-accent { display:block; position:relative; width:fit-content; }
   & .hero-title-accent svg { position:absolute; top:94%; left:0; width:90%; height:.32em; opacity:.66; }
   & .manga-imprint {
@@ -112,7 +115,7 @@
   & .hero-muses button img { border-radius:50%; border:1px solid var(--m-line); margin-right:5px; }
   & .hero-muses button[aria-pressed=false] img { filter:grayscale(.8); }
   @media (min-width:1101px) {
-    & .home-page .home-hero { block-size:clamp(420px, min(34cqi,61dvh),680px); }
+    & .home-page .home-hero { min-block-size:clamp(420px, min(34cqi,61dvh),680px); }
     & .home-hero .hero-orbit {
       inline-size:62%; aspect-ratio:auto; mask-image:none;
       clip-path:polygon(13% 0,100% 0,100% 100%,0 100%);

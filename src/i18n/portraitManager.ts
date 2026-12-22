@@ -62,6 +62,16 @@ const messages = {
   replaced: "已替换立绘，关联缩略图和粒子已同步更新",
   unconfirmed: "原来源的形象保存结果尚未确认，请回到原来源核对；不会自动重试或绑定当前来源",
   saveFailed: "保存失败，请重试",
+  searchPlaceholder: "搜索角色名或作品…",
+  rosterCount: "{count} 位角色",
+  customCount: "已自定义 {count}",
+  noMatches: "没有匹配的角色",
+  portraitTab: "立绘",
+  particleTab: "粒子",
+  viewMode: "当前形象视图",
+  dropHint: "拖放图片到此处，或点击下方选择",
+  dropActive: "松开即可载入替换预览",
+  rechoose: "更换图片",
 } as const
 
 export type PortraitManagerMessageKey = keyof typeof messages

@@ -46,7 +46,7 @@
   @apply tw:relative tw:isolate tw:grid;
   grid-template-columns: minmax(0, 1fr);
   inline-size: 100%;
-  block-size: clamp(440px, min(36cqi, 72dvh), 660px);
+  min-block-size: clamp(440px, min(36cqi, 72dvh), 660px);
   overflow: clip;
   @apply tw:rounded-stage;
   --hero-accent: var(--nene-violet);
@@ -88,22 +88,25 @@
   transform: translate3d(calc(var(--stage-px, 0) * 5px), calc(var(--stage-py, 0) * 3px), 0);
 }
 .hero-title { margin: 0; max-inline-size: 10.5em; font: 500 clamp(2.4rem, 4.1cqw, 4.6rem)/1.18 var(--font-serif); text-wrap: balance; @apply tw:text-primary; }
-/* Latin headings need room for whole words without increasing the stage height. */
-.home-page:lang(en) .hero-title { max-inline-size:14em; font-size:clamp(1.85rem, 4cqw, 4.4rem); }
+/* Non-Chinese headings wrap more words/kana; scale cleanly so CTA & muse switch never clip. */
+.home-page:lang(en) .hero-copy { padding-block: clamp(28px, 3.2cqw, 56px); }
+.home-page:lang(en) .hero-title { max-inline-size: 16ch; font-size: clamp(1.75rem, 2.75cqw, 3.25rem); line-height: 1.14; }
+.home-page:lang(ja) .hero-copy { padding-block: clamp(28px, 3.2cqw, 56px); }
+.home-page:lang(ja) .hero-title { max-inline-size: 12em; font-size: clamp(1.85rem, 3.1cqw, 3.6rem); line-height: 1.2; }
 .hero-title-accent { @apply tw:text-accent; }
 .ctas { margin-top: var(--s-5); }
 .ctas .btn { @apply tw:text-body-sm; }
 .ctas .btn-primary { background: var(--accent); }
 .continue-hint { @apply tw:mt-s-3 tw:text-secondary tw:text-label-sm; }
 .hero-orbit {
-  grid-area: 1 / 1;
-  justify-self: end;
-  align-self: stretch;
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
   inline-size: auto;
   max-inline-size: 100%;
   block-size: 100%;
   aspect-ratio: 16 / 9;
-  @apply tw:relative tw:min-w-0;
+  @apply tw:min-w-0;
   overflow: clip;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.28) 9%, rgb(0 0 0 / 0.85) 18%, #000 28%);
   mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0 / 0.28) 9%, rgb(0 0 0 / 0.85) 18%, #000 28%);
@@ -122,6 +125,8 @@
   }
   .hero-copy { max-inline-size: none; padding-inline: clamp(var(--s-4), 3cqi, var(--s-7)); }
   .hero-orbit {
+    position: relative;
+    inset: auto;
     grid-area: 1 / 2;
     inline-size: 100%;
     aspect-ratio: auto;
@@ -429,7 +434,7 @@
   .home-hero { grid-template-columns: minmax(0, 1fr); block-size: auto; min-block-size: 0; max-block-size: none; }
   .hero-copy { grid-area: auto; max-width: none; @apply tw:p-s-5; }
   .hero-muses { @apply tw:mt-s-5; }
-  .hero-orbit { grid-area: auto; justify-self: stretch; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; min-block-size: 220px; -webkit-mask-image: none; mask-image: none; }
+  .hero-orbit { position: relative; inset: auto; grid-area: auto; justify-self: stretch; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; min-block-size: 220px; -webkit-mask-image: none; mask-image: none; }
   .hero-character.nene { object-position: 90% 24%; }
   .hero-character.natsume { object-position: 94% 12%; }
   .hero-fallback, .hero-loading { inset: 0; }
