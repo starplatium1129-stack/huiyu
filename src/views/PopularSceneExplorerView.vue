@@ -23,7 +23,7 @@
         <p v-if="characterJpOrnament" class="pop-hero-jp" :lang="characterJpLang">{{ characterJpOrnament }}</p>
         <p v-if="selectedCharacter" class="pop-hero-note">{{ characterChapterQuote }}</p>
       </div>
-      <p class="pop-hero-stat" :aria-label="popularScenesText('stats')"><strong v-if="!loading && !loadError">{{ totalScenes }}</strong><span>{{ loading ? popularScenesText('organizing') : loadError ? popularScenesText('unavailable') : popularScenesText('available') }}</span></p>
+      <p class="pop-hero-stat" :aria-label="popularScenesText('stats')"><strong v-if="!loading && !loadError"><StudioRollingNumber :value="totalScenes" /></strong><span>{{ loading ? popularScenesText('organizing') : loadError ? popularScenesText('unavailable') : popularScenesText('available') }}</span></p>
     </section>
 
     <ArchiveStatePanel v-if="(loading && !hasLoadedContent) || (samplesPending && ratingFilter !== 'all')" kind="loading" heading-level="h3" :character="selectedId" :title="popularScenesText('loading')" />
@@ -50,7 +50,7 @@
         </div>
       </div>
       <div class="pop-results-bar">
-        <span class="pop-count" role="status"><strong>{{ paged.length }}</strong>{{ popularScenesText('count', { length: filtered.length }) }}</span>
+        <span class="pop-count" role="status"><strong><StudioRollingNumber :value="paged.length" /></strong><template v-if="filteredCountParts">{{ filteredCountParts.before }}<StudioRollingNumber :value="filteredCountParts.value" />{{ filteredCountParts.after }}</template><template v-else>{{ filteredCountText }}</template></span>
         <button v-if="query.trim() || category !== 'all' || ratingFilter !== 'all'" class="btn btn-quiet btn-sm" type="button" @click="resetFilters">{{ popularScenesText('clear') }}</button>
         <StudioTooltip :content="popularScenesText('adultHint')">
           <span class="pop-count mature-hint" tabindex="0">{{ popularScenesText('adultCount', { adultCount }) }}</span>
@@ -178,6 +178,7 @@ import {
 import ArchiveStatePanel from '@/components/visual/ArchiveStatePanel.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
+import StudioRollingNumber from '@/components/ui/StudioRollingNumber.vue'
 import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 import { characterParticleTheme } from '@/utils/characterTheme'
 import { useCharacterAtmosphere } from '@/composables/useCharacterAtmosphere'
@@ -339,6 +340,15 @@ const filtered = computed(() => {
 
 const visibleCount = ref(pageSize)
 const paged = computed(() => filtered.value.slice(0, visibleCount.value))
+const filteredCountText = computed(() => popularScenesText('count', { length: filtered.value.length }))
+const filteredCountParts = computed(() => {
+  const value = filtered.value.length
+  const text = filteredCountText.value
+  const token = String(value)
+  const at = text.indexOf(token)
+  if (at < 0) return null
+  return { before: text.slice(0, at), value, after: text.slice(at + token.length) }
+})
 const listRoot = ref<HTMLElement | null>(null)
 useListTransition(listRoot, () => paged.value.map(blueprint => blueprint.id))
 useScrollReveal()

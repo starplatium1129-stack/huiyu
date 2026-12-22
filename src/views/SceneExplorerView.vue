@@ -133,7 +133,7 @@
 
     <header class="scene-results-heading">
       <div><h2>{{ sortBy === 'favorite' && !showHidden ? t('myFavorites') : tierLabel }}<span v-if="activeTheme !== 'all'"> · {{ activeThemeLabel }}</span></h2></div>
-      <div class="scene-results-meta"><span class="scene-count" role="status" aria-live="polite">{{ loading ? t('reading') : loadError ? t('readFailed') : `${Math.min(visible, filtered.length)} / ${filtered.length}` }}</span><button v-if="searchQuery || activeTheme !== 'all' || activeFacetCount" class="btn btn-quiet btn-sm scene-reset" type="button" @click="resetFilters">{{ t('reset') }}</button></div>
+      <div class="scene-results-meta"><span class="scene-count" role="status" aria-live="polite"><template v-if="loading">{{ t('reading') }}</template><template v-else-if="loadError">{{ t('readFailed') }}</template><template v-else><StudioRollingNumber :value="Math.min(visible, filtered.length)" /> / <StudioRollingNumber :value="filtered.length" /></template></span><button v-if="searchQuery || activeTheme !== 'all' || activeFacetCount" class="btn btn-quiet btn-sm scene-reset" type="button" @click="resetFilters">{{ t('reset') }}</button></div>
     </header>
 
     <ArchiveStatePanel
@@ -247,6 +247,7 @@ import { prefetchAsyncPanel } from '@/utils/asyncPanelCache'
 import StudioSearch from '@/components/ui/StudioSearch.vue'
 import StudioPopover from '@/components/ui/StudioPopover.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
+import StudioRollingNumber from '@/components/ui/StudioRollingNumber.vue'
 import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 import StudioFavoriteButton from '@/components/ui/StudioFavoriteButton.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'

@@ -2,7 +2,7 @@
   <article class="page showcase-page">
     <header class="showcase-heading" data-route-arrive>
       <div class="heading-copy tw:min-w-0">
-        <div class="heading-title"><h1 data-screentone-furniture>{{ t('title') }}</h1><span class="collection-count"><strong>{{ manifestLoading && !entries.length ? '—' : entries.length }}</strong> {{ t('sampleUnit') }}</span></div>
+        <div class="heading-title"><h1 data-screentone-furniture>{{ t('title') }}</h1><span class="collection-count"><strong v-if="manifestLoading && !entries.length">—</strong><strong v-else><StudioRollingNumber :value="entries.length" /></strong> {{ t('sampleUnit') }}</span></div>
       </div>
       <div class="hero-actions tw:flex tw:gap-s-2 tw:flex-wrap"><button class="btn btn-primary" type="button" :disabled="manifestLoading || !filtered.length" @click="openRandom"><ArchiveIcon name="spark" /> {{ t('randomSample') }}</button><RouterLink to="/scene-explorer" class="btn btn-ghost"><ArchiveIcon name="scene" />{{ t('sceneGallery') }}</RouterLink><button class="btn btn-ghost showcase-refresh" type="button" :disabled="manifestLoading" :aria-label="manifestLoading ? t('loadingBook') : t('refreshBook')" @click="loadManifest(true)"><ArchiveIcon name="refresh" /></button></div>
     </header>
@@ -44,7 +44,7 @@
       <ArchiveStatePanel v-else-if="unavailable || (!manifestLoading && !albums.length)" compact heading-level="h3" :character="activeStudioCharacter" :kind="unavailable ? 'error' : 'empty'" :title="unavailable ? t('albumReadFailed') : t('noAlbums')"><button class="btn btn-ghost" type="button" @click="showImages">{{ t('backToWall') }}</button></ArchiveStatePanel>
     </div>
     <div v-show="!albumsOpen" v-content-motion:left.defer="!albumsOpen" class="showcase-image-browse">
-    <div ref="imageHeading" class="showcase-results-heading" tabindex="-1"><div class="showcase-result-location"><button v-if="selectedAlbum || typeFilter !== 'all'" type="button" class="showcase-album-back" @click="showAlbums"><ArchiveIcon name="chevron-down" />{{ t('backToAlbums') }}</button><h2>{{ selectedAlbum?.title || (typeFilter === 'all' ? t('allSamples') : typeLabel(typeFilter)) }}</h2></div><span class="result-meta" id="resultMeta" role="status"><strong>{{ paged.length }}</strong> / {{ filtered.length }}</span></div>
+    <div ref="imageHeading" class="showcase-results-heading" tabindex="-1"><div class="showcase-result-location"><button v-if="selectedAlbum || typeFilter !== 'all'" type="button" class="showcase-album-back" @click="showAlbums"><ArchiveIcon name="chevron-down" />{{ t('backToAlbums') }}</button><h2>{{ selectedAlbum?.title || (typeFilter === 'all' ? t('allSamples') : typeLabel(typeFilter)) }}</h2></div><span class="result-meta" id="resultMeta" role="status"><strong><StudioRollingNumber :value="paged.length" /></strong> / <StudioRollingNumber :value="filtered.length" /></span></div>
     <ArchiveStatePanel
       v-if="unavailable"
       class="empty empty-block"
@@ -152,6 +152,7 @@ import StudioSearch from '@/components/ui/StudioSearch.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
+import StudioRollingNumber from '@/components/ui/StudioRollingNumber.vue'
 import ArtworkViewerStage, { prewarmArtworkViewer } from '@/components/gallery/ArtworkViewerStage.vue'
 import { scheduleIdlePrewarm } from '@/utils/asyncPanelCache'
 import GalleryVirtualRows from '@/components/gallery/GalleryVirtualRows.vue'

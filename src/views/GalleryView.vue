@@ -50,7 +50,7 @@
     <div ref="selectionDock" class="gallery-selection-dock" :data-fluid-glass="selectMode ? 'clear' : undefined" v-glass-optics="selectMode">
     <FluidTransition small panel=".gallery-bulkbar">
     <div v-if="selectMode" class="gallery-bulkbar" role="region" :aria-label="g('bulkActions')">
-      <span class="gallery-bulk-count" aria-live="polite"><ArchiveIcon name="success" />{{ g('selected') }} <strong>{{ selectedIds.size }}</strong><span>/ {{ visible.length }}</span></span>
+      <span class="gallery-bulk-count" aria-live="polite"><ArchiveIcon name="success" />{{ g('selected') }} <strong><StudioRollingNumber :value="selectedIds.size" /></strong><span>/ <StudioRollingNumber :value="visible.length" /></span></span>
       <span class="gallery-bulk-actions">
         <button class="btn btn-primary btn-sm" type="button" :disabled="selectedIds.size < 2 || selectedIds.size > 4" @pointerenter="prewarmCompare" @focus="prewarmCompare" @click="compareSelected">{{ g('compareSelected') }}</button>
         <button class="btn btn-ghost btn-sm" type="button" :disabled="!selectedIds.size || bulkDownloading || downloading" :aria-busy="bulkDownloading || undefined" @click="bulkDownload">

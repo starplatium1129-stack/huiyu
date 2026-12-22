@@ -155,23 +155,23 @@ export function createFluidSurface(panelSelector?: string, options: SurfaceOptio
     const themeStyle = document.documentElement.dataset.themeStyle || 'atelier'
     const modalStyle = !options.small && !isFullscreenViewer ? themeStyle : null
     const spring = tooltip ? 8
-      : options.small ? 5.6
+      : options.small ? 6.4
       : isFullscreenViewer ? 3.2
       : modalStyle === 'terraria' ? 6.0
       : modalStyle === 'manga' ? 5.2
-      : 4.1
-    const damping = options.small && !tooltip ? .92
+      : 5.0
+    const damping = options.small && !tooltip ? .98
       : modalStyle === 'terraria' ? .96
       : modalStyle === 'manga' ? .85
-      : modalStyle === 'atelier' ? .92
+      : modalStyle === 'atelier' ? .98
       : 1
 
     // Even an identity transform changes the containing block for fixed children.
     // Reka may flip data-side after mount. Leave direction in CSS so the
     // running keyframes follow the resolved side, including after a resize.
     const scale = options.small
-      ? parseFloat(getComputedStyle(panel).getPropertyValue('--surface-enter-scale')) || .965
-      : modalStyle === 'terraria' ? .95 : modalStyle === 'manga' ? .956 : .968
+      ? parseFloat(getComputedStyle(panel).getPropertyValue('--surface-enter-scale')) || .972
+      : modalStyle === 'terraria' ? .95 : modalStyle === 'manga' ? .956 : .974
     const transform = stationary ? undefined : (progress: number) => {
       if (modalStyle === 'terraria') {
         const stepped = Math.max(0, Math.min(1, Math.round(progress * 5) / 5))
@@ -181,7 +181,7 @@ export function createFluidSurface(panelSelector?: string, options: SurfaceOptio
       const remaining = 1 - progress
       const shift = options.small
         ? `translate(calc(var(--surface-enter-x, 0px) * ${remaining}), calc(var(--surface-enter-y, 0px) * ${remaining}))`
-        : `translateY(${(remaining * (modalStyle === 'manga' ? 14 : 12)).toFixed(2)}px)`
+        : `translateY(${(remaining * (modalStyle === 'manga' ? 14 : 9)).toFixed(2)}px)`
       const tilt = modalStyle === 'manga' ? ` rotate(${(-0.85 * remaining).toFixed(3)}deg)` : ''
       return `${shift} scale(${(scale + (1 - scale) * progress).toFixed(4)})${tilt}`
     }
