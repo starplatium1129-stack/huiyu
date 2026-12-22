@@ -1,40 +1,96 @@
 {
   "kind": "blueprint",
   "id": "beta_kotatsu_late_night_writing",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2512,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "beta_kotatsu_late_night_writing",
     "characterId": "beta_shadow",
     "outfitId": "manuscript_pajamas",
-    "title": "贝塔 · 案前秉烛的夏目赶稿录",
+    "title": "贝塔 · 案前秉烛的深夜赶稿",
     "category": "创作沉浸",
-    "description": "四越地下编辑部的小阁间内。稿纸在暖炉案几上堆叠如山。贝塔抱着软绵绵的抱枕趴在桌前，咬着羽毛笔尾巴苦思下一章《暗影大人传记》的高潮段落，发梢微微散乱却充满狂热干劲。",
-    "recommendedSize": "832x1216",
-    "location": "cluttered cozy writer den with stacks of parchment, ink pots, and warm hearth glow",
-    "action": "抱着软绵绵的抱枕趴在桌前，咬着羽毛笔尾巴苦思下一章《暗影大人传记》的高潮段落",
+    "description": "堆满羊皮纸手稿的温馨深夜书斋里，她抱着软绵绵的织物抱枕趴在厚实木桌前，指尖轻转着羽毛笔尾端苦思情节，目光安静落在烛火映亮的草稿上。",
+    "recommendedSize": "1536x960",
+    "location": "堆满羊皮纸卷、墨水瓶与暖光壁炉的深夜作家书斋",
+    "action": "抱枕趴在堆满稿纸的木桌前轻转羽毛笔，目光低垂苦思。",
     "timeOfDay": "night",
-    "lighting": "warm amber hearth light and a desktop brass reading lantern",
-    "camera": "medium_shot",
-    "mood": "柔媚与神圣",
-    "promptProse": "Beta in striped loungewear leans on a manuscript-covered desk hugging a pillow, biting her quill pen in late night writer inspiration.",
+    "lighting": "暖金蜂蜡烛火与壁炉余晖包裹桌面，四周堆叠的书架融进暗暖阴影",
+    "camera": "略高斜侧广角构图，充分展现散乱稿纸、烛台与温馨杂乱的创作角",
+    "mood": "沉浸、温馨、充满深夜灵感迸发的书卷气息",
+    "promptProse": "She leans softly forward over a cluttered oak writing table hugging a plump soft cushion to her chest, tapping the tip of a white feather quill gently against her cheek while looking down at crowded parchment drafts. Three mismatched ceramic ink pots, a low brass candlestick burning steadily, and a steaming earthenware mug rest precariously amid overlapping manuscripts. Crumpled draft balls dot the wooden floor beside her chair, dried wax drips down a stoneware saucer, and folded ribbon bookmarks spill from towering book piles. On the left stacked wooden crates overflow with tied parchment scrolls, while a glowing stone hearth warms the shadowed timber paneling in the right background. Rich golden candlelight contrasts against deep mahogany room shadows as warm wax embers flicker gently, framed from a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "messy room",
-      "writing desk",
-      "scattered papers",
-      "quill",
-      "holding pillow",
-      "lantern",
-      "warm lighting",
-      "medium shot"
+      "leaning on desk",
+      "hugging cushion",
+      "looking down",
+      "off-camera gaze",
+      "writer den",
+      "oak table",
+      "parchment drafts",
+      "feather quill",
+      "ink pots",
+      "brass candlestick",
+      "candlelight",
+      "earthenware mug",
+      "crumpled paper",
+      "wax drips",
+      "stoneware saucer",
+      "book piles",
+      "ribbon bookmarks",
+      "wooden crates",
+      "tied scrolls",
+      "stone hearth",
+      "timber paneling",
+      "flickering flame",
+      "golden glow",
+      "mahogany shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "cozy study"
     ],
     "negativeTokens": [],
-    "animaCaption": "Beta in late-night author mode hugging a pillow and chewing her quill over manuscripts.",
+    "animaCaption": "She leans over a cluttered oak desk hugging a soft cushion, looking down at parchment drafts. Mismatched ink pots, a burning brass candlestick, and a steaming mug crowd the overlapping pages. Crumpled draft balls, wax drips, and ribbon bookmarks litter the cozy writer corner. Crates of tied scrolls sit left, while a glowing stone hearth warms paneling rightward. Warm golden candlelight contrasts with deep mahogany shadows as small embers flicker in a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "burning brass candlestick and ink pots on parchment",
+        "bbox": [
+          0.54,
+          0.54,
+          0.84,
+          0.84
+        ]
+      },
+      {
+        "caption": "glowing stone hearth warming dark timber paneling",
+        "bbox": [
+          0.16,
+          0.68,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "wooden crates overflowing with tied parchment scrolls",
+        "bbox": [
+          0.24,
+          0.02,
+          0.82,
+          0.26
+        ]
+      }
+    ]
   }
 }

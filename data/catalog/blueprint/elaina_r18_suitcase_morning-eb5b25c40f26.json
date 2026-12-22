@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "elaina_r18_suitcase_morning",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 390,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "elaina_r18_suitcase_morning",
-    "title": "伊雷娜 · 晨光与旅行箱",
+    "title": "伊雷娜 · 晨光与敞开的旅行箱",
     "category": "成人",
     "characterId": "elaina",
-    "description": "清晨金色阳光洒满房间，伊蕾娜穿着单薄的象牙白衬衫坐在敞开的大号旅行箱旁整理衣物。她伸了个大大的懒腰，衣摆滑落露出紧致平坦的小腹——「呜哇——睡得好饱！今天又是崭新的旅程……在出发之前，不打算帮我把这件衣服扣好吗？」",
-    "location": "旅店房间",
-    "action": "坐在敞开的旅行箱旁举臂伸懒腰，整理好的衣物留在箱内",
+    "description": "清晨的异国旅店客房内，她坐在木地板上的复古旅行箱旁轻伸双臂，微偏视线望向百叶窗缝隙透入的金色晨光。",
+    "location": "晨光洒满的温馨旅店木地板与旅行箱旁",
+    "action": "安静坐于复古旅行箱旁的软垫上，双手轻搭膝侧仰望微开的晨窗。",
     "timeOfDay": "清晨",
-    "lighting": "soft morning light through the window",
-    "camera": "medium shot, from the side",
-    "mood": "慵懒自在",
+    "lighting": "柔和金黄色晨光斜铺木地板，映亮黄铜箱扣与空气中浮游的微尘。",
+    "camera": "略高四分之三广角抓拍，行李箱与木床形成惬意旅途构图。",
+    "mood": "轻松、惬意、充满旅途清晨的明朗期待。",
     "sceneTags": [
       "inn_room",
       "suitcase",
@@ -25,26 +25,39 @@
       "travel",
       "intimate"
     ],
-    "promptProse": "Seated beside the open suitcase, she stretches both arms upward with a sleepy smile. Soft morning window light reaches her cuffs and the folded clothes inside the case.",
+    "promptProse": "She sits comfortably beside an open vintage leather suitcase resting on a honey-toned inn floor, stretching her arms overhead while looking sideways toward morning sunlight spilling across the sill. Tucked inside and beside the brass-latched trunk sit a folded linen cloth, a aged travel journal, and a brass compass balanced on a rolled parchment map. Charming traveler clutter gathers nearby, including scattered city stamps, a ceramic mug of warm coffee on a coaster, and tiny dust motes drifting across the warm sunbeam. To the left open tall wooden-shuttered windows framing pastel terracotta rooftops outside, while an unmade wooden bed and a hanging brass lantern occupy the background right. Warm golden morning beams slice sharply across blue hallway shadows as gentle air stirs the sheer window curtain, captured in a slightly elevated three-quarter view, candid wide shot with depth of field.",
     "promptTokens": [
-      "open shirt",
-      "topless",
-      "suitcase",
-      "blush",
-      "inn",
-      "morning light",
-      "medium shot",
-      "ivory shirt",
-      "gray cuffs",
-      "sitting",
-      "stretching",
-      "arms up",
-      "sleepy smile",
-      "window light",
-      "folded clothes"
+      "inn bedroom",
+      "vintage leather suitcase",
+      "brass trunk latches",
+      "sitting beside suitcase",
+      "stretching lightly",
+      "looking to the side",
+      "folded linen cloth",
+      "travel journal",
+      "brass compass",
+      "parchment map",
+      "coffee mug",
+      "wooden shutters",
+      "pastel rooftops",
+      "honey wood floor",
+      "wooden bed",
+      "brass hanging lantern",
+      "sheer curtain",
+      "morning sunbeams",
+      "floating dust motes",
+      "cool shadows",
+      "wanderlust mood",
+      "fantasy inn",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "warm morning light",
+      "travel clutter",
+      "crisp wood grain"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -53,6 +66,41 @@
     "adultArtistHint": "@hiten (hitenkei)",
     "outfitId": "ivory_travel_shirt",
     "sampleRating": "R15",
-    "animaCaption": "She stretches beside the open suitcase in the morning light."
+    "animaCaption": "She sits beside an open vintage leather suitcase on an inn floor, stretching lightly while looking toward sunny windows. A folded linen cloth, a aged travel journal, and a brass compass atop a map sit inside the trunk. City stamps, a coffee mug on a coaster, and floating dust motes enrich the quiet traveler corner. Wooden shutters frame pastel rooftops left, while a cozy bed and brass lantern fill the background right. Golden morning rays cut through cool shadows calmly, shot as a slightly elevated three-quarter candid wide angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.27,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "open vintage leather suitcase holding compass and folded linen",
+        "bbox": [
+          0.6,
+          0.56,
+          0.84,
+          0.82
+        ]
+      },
+      {
+        "caption": "wooden-shuttered window overlooking sunlit pastel terracotta roofs",
+        "bbox": [
+          0.1,
+          0.03,
+          0.54,
+          0.22
+        ]
+      },
+      {
+        "caption": "ceramic coffee mug resting on cork coaster on wood floor",
+        "bbox": [
+          0.68,
+          0.14,
+          0.82,
+          0.25
+        ]
+      }
+    ]
   }
 }

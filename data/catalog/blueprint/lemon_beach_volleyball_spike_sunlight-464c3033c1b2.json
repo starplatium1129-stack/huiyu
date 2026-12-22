@@ -1,44 +1,94 @@
 {
   "kind": "blueprint",
   "id": "lemon_beach_volleyball_spike_sunlight",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2597,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "lemon_beach_volleyball_spike_sunlight",
-    "title": "烧盐柠檬 · 碧海热浪里的沙排飞身重扣",
+    "title": "烧盐柠檬 · 碧海热浪里的沙排跃动",
     "category": "假日出行",
     "outfitId": "summer_citrus_yellow_bikini",
-    "description": "三河湾蔚蓝海岸的洁白沙滩排球网前，浪花飞溅。身穿亮黄运动比基尼的柠檬高高跃起凌空暴扣，健硕小麦色身躯在烈日下划出充满力量感的流线，阳光明澈耀眼。",
-    "location": "sun-drenched ocean beach volleyball court with crashing turquoise waves in background",
-    "action": "身穿亮黄运动比基尼的柠檬高高跃起凌空暴扣，健硕小麦色身躯在烈日下划出充满力量感的流线",
+    "description": "阳光炽烈的海滨排球场上，她弓步蹲伏在细沙边线旁准备发球，海风吹拂着球网与彩旗。",
+    "location": "阳光洒满的碧海沙滩排球场，远处翻涌着松石绿海浪",
+    "action": "半跪蹲在细沙边线旁，双手轻托排球望向海风吹动的球网",
     "timeOfDay": "白天",
-    "lighting": "热带烈阳直射与沙滩白光耀斑",
-    "camera": "wide dynamic action shot",
-    "mood": "健康火辣",
-    "promptProse": "Lemon leaps high above the beach volleyball net in her citrus yellow bikini, spiking the ball with vibrant athletic energy beneath the blazing summer sun.",
+    "lighting": "正午明朗烈日直射，沙粒与浪花闪烁细碎高光",
+    "camera": "低角度广角抓拍，球网与浪线在斜向透视中延伸",
+    "mood": "明快、炽热、充满夏日活力",
+    "promptProse": "She crouches on one knee along the warm sand boundary of a sunlit beach volleyball court, holding a yellow-and-blue volleyball steady while looking sideways toward the swaying net. Scuffed boundary tape stretches across bright fine sand past a tall wooden net post and a coiled rope marker. A half-empty sports water bottle, a folded linen cloth, and a woven straw tote rest casually near her feet beside scattered seashell fragments. Vibrant turquoise surf and distant white seafoam roll across the right horizon, while a low wooden lifeguard platform and fluttering triangular pennants anchor the left background. Brilliant midday sunlight casts crisp shadows over drifting sand grains in a low-angle candid wide shot with natural depth of field.",
     "promptTokens": [
-      "ocean beach",
+      "crouching",
+      "kneeling on sand",
+      "looking to the side",
+      "off-camera gaze",
+      "beach volleyball",
       "volleyball net",
-      "volleyball",
-      "waves",
-      "white sand",
-      "leaping",
-      "spiking ball",
-      "athletic body",
-      "water droplets",
-      "bright sunlight",
-      "action shot",
-      "wide shot"
+      "wooden net post",
+      "boundary tape",
+      "fine white sand",
+      "sports water bottle",
+      "folded linen cloth",
+      "woven tote bag",
+      "seashell fragments",
+      "turquoise ocean waves",
+      "seafoam",
+      "wooden lifeguard tower",
+      "fluttering pennants",
+      "midday sunlight",
+      "crisp shadows",
+      "drifting sand grains",
+      "summer sky",
+      "low-angle wide shot",
+      "candid framing",
+      "three-quarter view",
+      "depth of field",
+      "bright outdoor lighting",
+      "photo background"
     ],
-    "animaCaption": "Sea spray and sand glisten in the bright sunlight as she spikes the volleyball mid-air.",
+    "animaCaption": "She crouches on one knee beside the sand boundary line, holding a volleyball and looking sideways toward the net. Stretched boundary tape runs past a weathered wooden net post and a coiled line marker. A clear sports bottle, folded linen cloth, and woven tote sit nearby among pale shell bits. Rolling turquoise waves fill the right background while a wooden watch stand and fluttering pennants rise on the left. Harsh midday sun illuminates flying grains of sand through a low-angle candid wide shot with shallow depth of field.",
     "characterId": "yakishio_lemon",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.24,
+      0.32,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "stretched volleyball net on weathered wooden post",
+        "bbox": [
+          0.12,
+          0.08,
+          0.48,
+          0.44
+        ]
+      },
+      {
+        "caption": "woven tote bag and water bottle on sand",
+        "bbox": [
+          0.68,
+          0.72,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "wooden lifeguard platform near coastal line",
+        "bbox": [
+          0.14,
+          0.74,
+          0.42,
+          0.94
+        ]
+      }
+    ]
   }
 }

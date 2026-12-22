@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "kaoruko_nsfw_bedroom_pantyhose_solo",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1516,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kaoruko_nsfw_bedroom_pantyhose_solo",
-    "title": "和栗薰子 · 闺房床褥开档黑丝的柔情自持",
+    "title": "和栗薰子 · 深夜卧室的静谧独处",
     "category": "私密自持",
     "characterId": "waguri_kaoruko",
-    "description": "毕业后留存的桔梗女子学园制服褪在床边，薰子只穿着一条剪开开档的薄透黑丝裤袜，仰卧在粉红色的床褥上。手指在腿间探寻出湿润的蜜液，两腿难耐地来回摩擦——「如果被以前的同学知道我满脑子都是凛太郎……肯定会被笑话的吧……可是……停不下来了……」",
-    "location": "薰子卧室大床·深夜",
-    "action": "仰卧粉色床褥黑丝撕裂开档自抚，双腿夹紧摩擦，黑紫长发散落娇喘连连",
+    "description": "柔和夜灯笼罩的私人卧房内，她半靠在松软床褥与靠枕间，手捧温热的洋甘菊花茶杯，微垂眼眸望向床头微光与窗外深蓝夜色。",
+    "location": "cozy softly lit private bedroom at late night",
+    "action": "斜靠在铺满淡粉软毯与靠枕的大床上，双手轻捧一只温热陶瓷茶杯，目光安静垂向杯口袅袅热气与窗外夜色。",
     "timeOfDay": "深夜",
-    "lighting": "柔和暖光与唯美阴影交错",
-    "camera": "medium shot, full-body shot, first-person view, from above",
-    "mood": "唯美动情、私密深情",
+    "lighting": "暖琥珀色床头小灯铺满床褥与木质家具，与窗外微弱冷蓝月光形成温柔对比。",
+    "camera": "略高斜侧广角构图，兼顾床头小物、软毯层次与夜窗剪影。",
+    "mood": "柔谧、安心、温暖",
     "sceneTags": [
       "indoors",
       "bedroom",
@@ -25,29 +25,42 @@
       "warm_lighting",
       "medium_shot"
     ],
-    "promptProse": "Adult Kaoruko lies on the pink floral comforter and touches herself through the torn crotch of her tights beneath warm bedside lights.",
+    "promptProse": "She reclines softly against stacked pillows and a plush pastel blanket on a cozy bedroom bed at night, looking down toward wisps of steam rising from a warm ceramic teacup held in both hands. A linen-shaded bedside lamp, a small open hardcover book, and a glass vase holding dried chamomile rest on the smooth wooden nightstand. A soft bookmark ribbon, folded paper tissue, and a coiled phone charger add quiet everyday realism beside the lamp base. Sheer curtains flutter lightly by the left window, upholstered headboard panels frame the right, and a tidy wall shelf with framed prints recedes into the shadowed background. Warm amber lamplight pools across cool bluish moonlight shadows in a slightly elevated three-quarter candid wide shot, depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "medium shot",
-      "indoors",
-      "bedroom",
-      "bed",
-      "night",
-      "warm lighting",
-      "topless",
-      "torn pantyhose",
-      "black pantyhose",
-      "masturbation",
-      "on back",
-      "legs together",
-      "fairy lights",
-      "adult",
-      "lying on back",
-      "pink comforter",
-      "bedside light"
+      "reclining",
+      "leaning on pillows",
+      "looking down",
+      "off-camera gaze",
+      "ceramic teacup",
+      "soft blanket",
+      "plush pillows",
+      "wooden nightstand",
+      "bedside lamp",
+      "open book",
+      "dried chamomile",
+      "glass vase",
+      "bookmark ribbon",
+      "phone charger",
+      "sheer curtains",
+      "night window",
+      "headboard",
+      "framed prints",
+      "cozy bedroom",
+      "warm amber light",
+      "cool moonlight",
+      "lighting contrast",
+      "rising steam",
+      "late night quiet",
+      "photo background",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "soft interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -58,6 +71,41 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "Her hand stays at the torn tights above the floral comforter."
+    "animaCaption": "Reclining comfortably against stacked pillows and a soft blanket, she looks down at faint steam from a warm ceramic teacup in her hands. A fabric-shaded lamp, an open book, and a vase of dried flowers sit on the wooden nightstand. A bookmark ribbon, coiled charger cord, and small ceramic dish add gentle lived-in clutter. Curtained windows line the left wall, the padded headboard anchors the right, and quiet shelves recede behind. Amber bedside glow balances cool moonlight shadows in a candid elevated wide shot.",
+    "mossCharacterBox": [
+      0.23,
+      0.3,
+      0.87,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "linen-shaded bedside lamp and dried chamomile vase on nightstand",
+        "bbox": [
+          0.42,
+          0.05,
+          0.84,
+          0.25
+        ]
+      },
+      {
+        "caption": "open hardcover book resting beside a ribbon on the soft blanket",
+        "bbox": [
+          0.68,
+          0.66,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "sheer white curtains softly lit by blue night window glow",
+        "bbox": [
+          0.04,
+          0.01,
+          0.44,
+          0.2
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "hori_kyouko_r18_b5_02",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1564,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "hori_kyouko_r18_b5_02",
-    "title": "堀京子 · 疲惫家事后浴室的水光湿身独奏",
+    "title": "堀京子 · 夜间浴缸水汽小憩",
     "category": "水光湿身",
     "characterId": "hori_kyouko",
-    "description": "忙完一整天家务与做饭后。京子随手用鲨鱼夹把长发挽在脑后，浸泡在热水浴缸中。脖颈和锁骨上青紫的吻痕在白汽中分外显眼。她的手指探入两腿之间，满足而动情地弓起脚趾——「被宫村留下的痕迹……摸上去还是烫的呢……」",
-    "location": "堀家浴室·夜",
-    "action": "浴缸中鲨鱼夹挽发露锁骨吻痕，单手探入腿间自抚，弓起脚趾轻颤",
+    "description": "结束忙碌日常的深夜安静浴室内，她靠坐在温热白色浴缸边沿，轻阖双眼或微垂视线望着漂浮水雾与木质小桶。",
+    "location": "夜间水雾柔和的家中瓷砖浴室",
+    "action": "安静斜靠在白色浴缸内壁，低头凝望温热水面涟漪与上升热雾",
     "timeOfDay": "night",
-    "lighting": "liquid_reflection_lighting",
-    "camera": "intimate vertical medium shot",
-    "mood": "湿身水光与私密自持",
+    "lighting": "柔和暖白顶灯照亮弥漫水汽，在浅色瓷砖上映射温柔光斑",
+    "camera": "略高斜侧广角，前景浴沿与木桶虚化",
+    "mood": "舒缓松弛",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,25 +30,36 @@
       "water_droplets",
       "wet_skin"
     ],
-    "promptProse": "Adult Hori relaxes in the deep ceramic tub after housework, her hair clipped into a bun. One hand rests beneath the water between her thighs.",
+    "promptProse": "She leans back peacefully against the curved edge of a deep white home bathtub late at night, looking down quietly at gentle steam curling across the warm clear water. On the wide tiled rim in the foreground sit a pale plastic water basin, a folded soft linen cloth, and a frosted pump bottle of lavender bath soap. Everyday household clutter includes fine condensation running down the cream ceramic wall tiles, a small waterproof timer sitting crookedly by the faucet, and faint ripples gliding past the metal drain. A textured glass sliding door holds soft hall glow along the left, while hanging baskets and dark shampoo trays line the right background shelf. Warm overhead bath lighting blends gently with cool shadows cast in tiled corners as white vapor rises steadily, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "adult",
-      "bathroom",
-      "bathtub",
-      "bathing",
-      "topless",
-      "updo",
-      "hair clip",
-      "hickey",
-      "masturbation",
-      "biting lip",
-      "steam",
-      "water reflection",
-      "medium shot",
-      "soft lighting"
+      "leaning back",
+      "sitting in bathtub",
+      "looking down",
+      "home bathroom",
+      "deep white bathtub",
+      "warm clear water",
+      "rising steam",
+      "water basin",
+      "folded linen cloth",
+      "lavender soap bottle",
+      "cream ceramic tiles",
+      "condensation beads",
+      "waterproof timer",
+      "metal faucet",
+      "water ripples",
+      "sliding glass door",
+      "storage shelves",
+      "soft warm overhead light",
+      "cool tiled shadows",
+      "vapor haze",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "relaxing domestic mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -61,6 +72,41 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She rests in the ceramic tub with her hair clipped into a bun."
+    "animaCaption": "She leans back calmly inside a white home bathtub at night, looking down at gentle steaming water ripples. A pale water basin, a folded linen cloth, and a lavender soap bottle rest on the foreground rim. Condensation beads on cream wall tiles, a crooked waterproof timer, and faint surface ripples add lived-in detail. A textured sliding door glows dimly on the left, while small storage shelves anchor the right background. Warm bathroom lighting meets soft tiled shadows in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a frosted soap bottle and folded linen cloth on the tiled rim",
+        "bbox": [
+          0.56,
+          0.54,
+          0.86,
+          0.84
+        ]
+      },
+      {
+        "caption": "a textured glass bathroom door glowing faintly on the left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.62,
+          0.24
+        ]
+      },
+      {
+        "caption": "a pale water basin sitting beside the metal faucet",
+        "bbox": [
+          0.62,
+          0.14,
+          0.88,
+          0.36
+        ]
+      }
+    ]
   }
 }

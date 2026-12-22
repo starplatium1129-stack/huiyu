@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "mahiru_sofa_pillow_evening",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1471,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "mahiru_sofa_pillow_evening",
-    "title": "椎名真昼 · 抱枕旁的读书便签",
+    "title": "抱枕旁的夜晚读书便签",
     "category": "居家日常",
     "characterId": "shiina_mahiru",
     "outfitId": "sfw_refined_daily",
-    "description": "傍晚客厅里，真昼穿奶油色麻花毛衣和浅蓝家居长裤，盘腿坐在沙发上。她把白熊抱枕搁在膝间，认真将一张叶形书签夹进读到一半的书，发现夹反后忍不住轻轻笑了。",
-    "location": "客厅沙发",
-    "action": "盘腿坐在抱枕旁，把夹反的叶形书签转正，轻轻一笑。",
+    "description": "安静的客厅沙发上，她盘腿坐在松软抱枕旁，轻抚手中的叶形书签将其转正，嘴角挂着温柔浅笑。",
+    "location": "暖灯亮起的居家客厅沙发",
+    "action": "盘腿坐在沙发软垫上，低头整理夹在书页间的叶形书签",
     "timeOfDay": "evening",
-    "lighting": "warm floor lamp",
-    "camera": "medium shot, environmental portrait",
-    "mood": "私人空间卸下防备、依赖感",
+    "lighting": "落地灯洒下温润琥珀光晕，与窗外深蓝夜色交织",
+    "camera": "侧上方三分之四角度，广角自然抓拍，浅景深",
+    "mood": "温暖、舒缓、宁静的居家夜晚",
     "sceneTags": [
       "cross-legged",
       "on_sofa",
@@ -31,21 +31,38 @@
       "evening",
       "medium_shot"
     ],
-    "promptProse": "Bear cushion in her lap, Mahiru holds the book open with one hand and turns the leaf bookmark with the other, smiling beneath the floor lamp.",
+    "promptProse": "She sits cross-legged on a plush cream sofa beside an embroidered cushion, holding a small open novel in her lap while looking down to adjust a delicate leaf-shaped bookmark. A low walnut coffee table rests in front of her, topped with a steaming porcelain teacup and a folded soft blanket draped over the corner. Scattered coaster mats, a brass reading pen, and a tiny stack of sticky notes occupy the table edge near her feet. To the left stands a tall fabric floor lamp casting soft golden light across framed wall prints, while dark rain-softened apartment windows stretch along the right background. Warm interior lamp glow blends against cool evening blue outside as steam curls gently upward, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "cross-legged",
-      "bear cushion",
-      "bookmark",
-      "book",
-      "sofa",
-      "holding book",
+      "sitting cross-legged",
+      "holding open book",
+      "looking down",
       "gentle smile",
-      "floor lamp",
-      "warm lighting",
-      "medium shot"
+      "plush cream sofa",
+      "embroidered cushion",
+      "leaf-shaped bookmark",
+      "walnut coffee table",
+      "porcelain teacup",
+      "rising steam",
+      "folded soft blanket",
+      "coaster mats",
+      "sticky notes",
+      "reading pen",
+      "fabric floor lamp",
+      "framed wall prints",
+      "night window",
+      "cozy living room",
+      "warm amber glow",
+      "cool blue evening",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "domestic calm",
+      "photo background",
+      "soft interior shadows"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -53,6 +70,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The bear cushion rests in her lap as she turns the leaf bookmark with her free hand."
+    "animaCaption": "She sits cross-legged on a soft sofa near a throw pillow, looking down while turning a leaf-shaped bookmark inside a novel. A walnut coffee table with a steaming teacup and folded blanket fills the foreground. Coasters, sticky notes, and a reading pen rest neatly along the table edge. A glowing floor lamp illuminates framed prints on the left, while dark evening windows occupy the right wall. Warm amber light contrasts with cool night tones as faint steam rises in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.19,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "porcelain teacup with gentle steam on table",
+        "bbox": [
+          0.58,
+          0.16,
+          0.78,
+          0.34
+        ]
+      },
+      {
+        "caption": "tall fabric floor lamp glowing softly",
+        "bbox": [
+          0.08,
+          0.04,
+          0.68,
+          0.22
+        ]
+      },
+      {
+        "caption": "folded soft blanket draped near sofa corner",
+        "bbox": [
+          0.62,
+          0.66,
+          0.9,
+          0.92
+        ]
+      }
+    ]
   }
 }

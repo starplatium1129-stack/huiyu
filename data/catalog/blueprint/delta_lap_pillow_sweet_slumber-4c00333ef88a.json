@@ -1,42 +1,83 @@
 {
   "kind": "blueprint",
   "id": "delta_lap_pillow_sweet_slumber",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2478,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "delta_lap_pillow_sweet_slumber",
     "characterId": "delta_shadow",
     "outfitId": "tribal_fur_bikini",
-    "title": "德尔塔 · 阳光树荫下的忠犬打盹",
+    "title": "德尔塔 · 橡树荫下的午后小憩",
     "category": "静谧小憩",
-    "description": "午后微风轻拂的大树草坪下，德尔塔将脸枕在少年的膝头甜美入睡，毛茸茸的长尾巴轻轻环在两人身边，犬耳不时因梦境微微抖动。",
-    "recommendedSize": "832x1216",
-    "location": "lush grassy hill under giant shady oak tree on a gentle breezy afternoon",
-    "action": "将脸枕在少年的膝头甜美入睡，毛茸茸的长尾巴轻轻环在两人身边，犬耳不时因梦境微微抖动",
+    "description": "微风轻拂的青草山坡上，她蜷缩侧卧在巨型橡树浓荫下的软垫毛毯上，轻闭双眼安静打盹，面庞沐浴着碎金光影。",
+    "recommendedSize": "1536x960",
+    "location": "巨型橡树树荫下的青草山坡",
+    "action": "侧卧在树荫铺开的浅色软毯上，头枕着卷起的厚毛毯边缘，面庞安详微侧避开刺眼阳光",
     "timeOfDay": "afternoon",
-    "lighting": "soft dappled leaf shadows and warm peaceful sunlight",
-    "camera": "full_body",
-    "mood": "宁静与治愈",
-    "promptProse": "Under a shady tree on grassy hill, black-haired wolf girl Delta sleeps curled up peacefully on a lap pillow.",
+    "lighting": "午后阳光穿透繁密橡叶洒下跳动光斑，与远方明朗草坡形成柔美层次",
+    "camera": "微俯侧视四分之三宽幅构图，留出开阔山坡与流云天空",
+    "mood": "静谧、甜美、悠闲治愈",
+    "promptProse": "She reclines peacefully on her side atop a soft woven blanket spread beneath a massive shady oak tree, resting her head lightly on a rolled cushion while looking away in serene afternoon repose. A wicker picnic basket, a glass water jug, and an open sketchbook sit neatly beside the blanket corner. Scattered clover blooms, stray oak leaves, and tiny dandelion tufts clutter the lush green grass border. On the left, rough gnarled bark and low arching branches shade the resting hollow, while on the right, breezy sunlit hills slope down toward pale horizon clouds. Cool dappled tree shadows contrast against radiant warm grass bright with breeze-swept motion in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "outdoors",
-      "day",
-      "grass",
-      "lap pillow",
-      "sleeping",
-      "peaceful expression",
-      "full body",
-      "dappled sunlight",
-      "warm lighting",
-      "soft lighting"
+      "reclining",
+      "looking away",
+      "giant oak tree",
+      "woven blanket",
+      "rolled cushion",
+      "wicker picnic basket",
+      "glass water jug",
+      "open sketchbook",
+      "clover blooms",
+      "oak leaves",
+      "dandelions",
+      "lush grass",
+      "gnarled bark",
+      "overhanging branches",
+      "sunlit hills",
+      "horizon clouds",
+      "dappled shade",
+      "warm afternoon light",
+      "gentle breeze",
+      "peaceful nap",
+      "idyllic hillside",
+      "natural textures",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Sleeping peacefully on a grassy lap pillow beneath the shade tree, dappled sunlight warms her relaxed expression.",
+    "animaCaption": "She reclines peacefully on a woven blanket beneath a giant shady oak tree, head resting on a rolled cushion while facing away from bright glare. A wicker basket, glass jug, and open sketchbook sit along the blanket edge. Clover blooms, fallen oak leaves, and dandelions clutter the surrounding grass. Gnarled bark and overhanging limbs anchor the left, while sunlit hills roll rightward toward soft clouds. Dappled cool shade contrasts with warm breezy pasture in a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.34,
+      0.24,
+      0.8,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "Wicker picnic basket, glass jug, and sketchbook on blanket edge",
+        "bbox": [
+          0.54,
+          0.68,
+          0.82,
+          0.92
+        ]
+      },
+      {
+        "caption": "Massive gnarled oak trunk and cool overhanging foliage",
+        "bbox": [
+          0.1,
+          0.04,
+          0.68,
+          0.26
+        ]
+      }
+    ]
   }
 }

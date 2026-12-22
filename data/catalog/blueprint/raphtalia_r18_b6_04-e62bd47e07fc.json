@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "raphtalia_r18_b6_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1576,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
   "data": {
     "id": "raphtalia_r18_b6_04",
-    "title": "拉芙塔莉雅 · 旅馆草席床褥上的忠诚自持独奏",
+    "title": "边境旅馆草席上的夜灯微光",
     "category": "私密自持",
     "characterId": "raphtalia",
-    "description": "胸口奴隶纹在月光下隐隐发烫。拉芙塔莉雅赤裸着躺在简陋的草席上，棕色尾巴紧紧抱在怀里。手指在湿成一片的私处深处剧烈抽送，胸口的奴隶纹随着快感发出微弱的红光——「尚文大人……我的一切都是您赐予的……包括这具因您而发情的身躯……哈啊……」",
-    "location": "边境旅馆房间·深夜",
-    "action": "仰卧草席全裸自抚，胸口奴隶纹发烫微光，抱尾巴弓身娇喘绝顶",
+    "description": "深夜安静的边境木屋旅馆里，她斜倚在铺着草席与毛毯的矮榻上，轻抱软枕，偏头静望窗外透入的薄雾月光。",
+    "location": "边境旅馆简朴木屋房间·深夜",
+    "action": "斜倚在草席床褥上，轻揽抱枕一角，视线静望窗缝漏入的微凉月色",
     "timeOfDay": "night",
-    "lighting": "silver_moonlight",
-    "camera": "full-body shot, from above",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "床头矮桌油灯泛出暖琥珀光晕，与木窗外青灰夜雾交织",
+    "camera": "略高的斜侧三分之四广角抓拍，柔焦景深，宽画幅",
+    "mood": "朴素、安详、略带依恋的深夜旅舍",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,21 +30,38 @@
       "raccoon_tail",
       "slave_crest"
     ],
-    "promptProse": "Adult Raphtalia hugs her tail to her chest while fingering herself on the inn straw mat, her chest crest glowing faint red beneath the shuttered moonlight.",
+    "promptProse": "She reclines softly across a woven straw mat and thick soft blanket on a low wooden inn bed, resting her cheek against a folded pillow while looking out to the side toward the misty night window. A weathered timber stool beside her holds a flickering brass oil lamp casting gentle ripples across the plank wall. A clay water pitcher, a wooden drinking cup, and a folded linen cloth sit neatly on the rough wooden floor nearby. To the left stands a heavy oak chest stamped with travel straps, while ajar wooden shutters frame quiet rooftops under a pale silver moon to the right. Warm golden lamplight contrasts gently against cool blue midnight shadows as tiny dust motes float upward, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "nude",
-      "glowing tattoo",
-      "on back",
-      "spread legs",
-      "fingering",
-      "straw mat",
-      "inn",
-      "moonlight",
-      "full body",
-      "from above"
+      "reclining on bed",
+      "resting on pillow",
+      "looking out window",
+      "gentle expression",
+      "frontier fantasy inn",
+      "woven straw mat",
+      "soft wool blanket",
+      "low wooden bed",
+      "timber stool",
+      "brass oil lamp",
+      "clay water pitcher",
+      "wooden cup",
+      "folded linen cloth",
+      "oak travel chest",
+      "plank wood wall",
+      "open wooden shutters",
+      "moonlit rooftops",
+      "silver moonlight",
+      "warm amber lamplight",
+      "cool blue shadows",
+      "floating dust",
+      "quiet midnight",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "rustic calm"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -60,6 +77,41 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Lying on her back with her legs parted, she hugs her tail to her chest beneath the crest's faint red glow."
+    "animaCaption": "She reclines on a woven straw mat and soft blanket in a frontier inn, looking out to the side toward a misty window. A flickering brass oil lamp on a timber stool anchors the foreground edge. A clay pitcher, wooden cup, and folded linen cloth rest quietly beside the bed. A heavy oak travel chest sits left while open shutters reveal moonlit rooftops to the right. Warm amber lamplight balances cool night blue in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.8,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "flickering brass oil lamp on wooden stool",
+        "bbox": [
+          0.28,
+          0.08,
+          0.62,
+          0.24
+        ]
+      },
+      {
+        "caption": "clay water pitcher and folded linen cloth",
+        "bbox": [
+          0.64,
+          0.68,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "open wooden shutters framing moonlit sky",
+        "bbox": [
+          0.06,
+          0.68,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,42 +1,83 @@
 {
   "kind": "blueprint",
   "id": "delta_hunting_triumph_pounce",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2476,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "delta_hunting_triumph_pounce",
     "characterId": "delta_shadow",
     "outfitId": "slime_bodysuit",
-    "title": "德尔塔 · 林间凯旋的扑怀撒娇",
+    "title": "德尔塔 · 森林空地的凯旋雀跃",
     "category": "忠犬喜悦",
-    "description": "原始林地树影斑驳，刚击败魔物的德尔塔单膝跪地，金色眼眸闪烁兴奋光彩，黑犬耳与尾巴剧烈晃动，猛地扑向眼前的暗影寻求摸头奖赏。",
-    "recommendedSize": "832x1216",
-    "location": "dense primeval forest clearing with sunbeams cutting through giant trees",
-    "action": "单膝跪地，金色眼眸闪烁兴奋光彩，黑犬耳与尾巴剧烈晃动，猛地扑向眼前的暗影寻求摸头奖赏",
+    "description": "阳光穿透巨树的原始森林空地上，她单膝跪在厚实青苔草坪间，微仰侧头望向枝叶缝隙洒下的金光，身旁散落着猎获的树枝与松果。",
+    "recommendedSize": "1536x960",
+    "location": "阳光穿透树冠的原始森林空地",
+    "action": "单膝轻跪在松软青苔草地上，双手轻撑草面微微前倾，目光望向侧前方林间飞过的小鸟",
     "timeOfDay": "day",
-    "lighting": "dappled forest canopy sunlight illuminating wild black hair and amber eyes",
-    "camera": "medium_shot",
-    "mood": "温存与神圣",
-    "promptProse": "In a sunlit forest, wolf-girl Delta in black suit pounces forward joyfully with wagging tail and sparkling yellow eyes.",
+    "lighting": "粗壮树冠切开明亮日光，在绿荫、飞尘与苔藓石块间形成鲜活光柱",
+    "camera": "略低角度四分之三宽幅构图，拉出参天古木纵深与空气感",
+    "mood": "欢快、野性、生机勃勃",
+    "promptProse": "She kneels eagerly on one knee across a sunlit patch of soft moss inside a dense primeval forest clearing, looking up to the side toward bright sunbeams slanting between giant trunks. Fallen mossy logs, clusters of pale woodland ferns, and a smooth river boulder anchor the immediate foreground. Scattered dry twigs, cracked pine cones, and fluttering golden leaves clutter the rich forest floor around her knees. On the left, towering ancient bark columns disappear into emerald canopy mist, while on the right, wildflower thickets glow under shimmering midday light. Radiant golden shafts contrast sharply against cool deep woodland shadows as pollen and loose leaves drift across the air in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "forest",
       "kneeling",
-      "pounce",
-      "smiling",
-      "wagging tail",
-      "fangs",
-      "looking up",
-      "medium shot",
-      "dappled sunlight",
-      "warm lighting"
+      "looking away",
+      "forest clearing",
+      "soft moss",
+      "mossy logs",
+      "woodland ferns",
+      "river boulder",
+      "dry twigs",
+      "pine cones",
+      "fallen leaves",
+      "ancient trees",
+      "giant trunks",
+      "emerald mist",
+      "wildflower thickets",
+      "sunbeams",
+      "golden shafts",
+      "deep woodland shadow",
+      "drifting pollen",
+      "primeval nature",
+      "lush foliage",
+      "joyful energy",
+      "midday light",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kneeling in the dappled forest sunlight with a wagging tail, she looks up eagerly for affectionate headpats.",
+    "animaCaption": "She kneels on one knee upon soft moss in a primeval forest clearing, looking upward sideways at golden sunbeams through giant trees. Mossy logs, woodland ferns, and a smooth boulder frame the foreground. Dry twigs, pine cones, and fallen leaves clutter the forest floor. Massive trunks fade leftward into green mist, while wildflowers glow brightly on the right. Crisp shafts of sunlight balance deep cool forest shadows over drifting pollen in a low-angle three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Moss-covered fallen log and woodland ferns in foreground",
+        "bbox": [
+          0.58,
+          0.04,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "Towering sunlit tree trunks and golden pollen shafts",
+        "bbox": [
+          0.1,
+          0.68,
+          0.66,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,36 +1,54 @@
 {
   "kind": "blueprint",
   "id": "alya_summer_festival_yukata",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 778,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "手持红彤彤的苹果糖递向镜头，回眸浅笑",
-    "camera": "medium shot",
+    "action": "微倚石灯笼侧旁，指尖轻拈晶莹红亮苹果糖，侧头望向飘扬的灯笼与夜色。",
+    "camera": "略低角度四分之三广角抓拍，石阶与灯笼纵深延展。",
     "category": "和风奇幻",
     "characterId": "alisa_mikhailovna_kujou",
-    "description": "绚丽的夏日祭典灯笼长廊下，第一次换上和风淡蓝浴衣的艾莉将手里的红色苹果糖递到你面前，银发盘在脑后露出修长雪白的颈线——「这个叫苹果糖的东西比想象中甜得多呢。……要尝一口吗？只有一口哦。」",
+    "description": "热闹温馨的夏夜神社步道旁，她靠在石灯笼基座边低头端详手中的晶莹苹果糖，红白纸灯在夜空中暖暖摇曳。",
     "id": "alya_summer_festival_yukata",
-    "lighting": "warm red and amber lantern illumination, night festival glow",
-    "location": "神社夏日祭典步道",
-    "mood": "节日欢快与温柔娇俏",
+    "lighting": "成排纸灯笼投出浓郁暖橙光晕，与墨蓝夏夜天空形成节日感反差。",
+    "location": "神社夏日祭典石灯笼步道旁",
+    "mood": "明快、浪漫、洋溢夏夜祭典的温柔烟火气。",
     "negativeTokens": [],
     "outfitId": "summer_yukata",
-    "promptProse": "Looking back with a small smile, she offers the candied apple toward the viewer beneath the corridor of festival lanterns. Their amber light glints on the sugar coating.",
+    "promptProse": "She leans against the carved granite base of a moss-touched shrine lantern, holding a glossy crimson candied apple slightly outward while looking sideways toward glowing festival stalls. Nearby sit a weathered wooden offering railing, a woven festival basket, and a folded linen cloth draped over a resting bench slat. Authentic summer night details enrich the stone path, including paper lantern tassels swaying in the breeze, scattered cypress needles, and a wooden ema plaque dangling close behind. To the left wind bustling wooden booths shimmering with golden string lights, while stone shrine steps beneath arched torii gates climb into a indigo sky filled with drifting sparks in the background right. Warm amber lantern glow illuminates sugary crimson shine against night shadows as gentle festival breezes ripple the hanging paper, framed in a low-angle three-quarter view, candid shot with festive depth of field.",
     "promptTokens": [
-      "festival",
-      "candy apple",
-      "offering",
-      "lantern",
-      "night",
-      "medium shot",
-      "looking back",
-      "smile",
-      "holding candy",
-      "lantern light"
+      "shrine festival path",
+      "stone lantern",
+      "leaning against lantern",
+      "looking to the side",
+      "candied apple",
+      "glossy crimson sugar",
+      "wooden railing",
+      "woven festival basket",
+      "folded linen cloth",
+      "paper lantern tassels",
+      "cypress needles",
+      "wooden ema plaque",
+      "glowing festival stalls",
+      "string lights",
+      "stone shrine steps",
+      "torii gates",
+      "indigo summer sky",
+      "warm amber glow",
+      "cool night shadows",
+      "gentle breeze",
+      "festive atmosphere",
+      "fantasy shrine night",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "soft bokeh lights",
+      "traditional wood texture",
+      "summer night"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "festival",
       "lanterns",
@@ -43,7 +61,7 @@
       "light_blue_yukata"
     ],
     "timeOfDay": "夏夜",
-    "title": "艾莉莎·米哈伊洛夫娜·九条 · 夏日祭典·和风浴衣与苹果糖",
+    "title": "艾莉莎 · 夏夜神社的苹果糖与灯笼",
     "identityTokensOverride": [
       "alisa_mikhailovna_kujou",
       "tokidoki_bosotto_roshia-go_de_dereru_tonari_no_alya-san",
@@ -55,6 +73,41 @@
       "blue_ribbon"
     ],
     "identityProseOverride": "Alisa Mikhailovna Kujou from Alya Sometimes Hides Her Feelings in Russian, with silver hair pinned into a bun with blue ribbons and blue eyes.",
-    "animaCaption": "She offers the candy apple toward the viewer beneath the festival lanterns."
+    "animaCaption": "She leans beside a stone shrine lantern, holding a glossy candied apple while looking sideways toward glowing festival stalls. A wooden railing, a woven basket, and a folded linen cloth resting on a bench anchor the side edge. Swaying paper tassels, cypress needles, and a hanging ema plaque bring genuine summer festival detail. Golden stalls curve left, while stone steps and torii gates ascend into indigo sky across the background right. Warm amber lanterns glow against cool night shadows as breezes move the paper, shot in a low-angle candid wide angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.27,
+      0.89,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved granite shrine lantern glowing warmly along path",
+        "bbox": [
+          0.22,
+          0.04,
+          0.68,
+          0.2
+        ]
+      },
+      {
+        "caption": "bustling wooden festival stalls draped in golden paper lanterns",
+        "bbox": [
+          0.26,
+          0.62,
+          0.62,
+          0.92
+        ]
+      },
+      {
+        "caption": "small wooden ema plaque dangling gently from shrine rail",
+        "bbox": [
+          0.62,
+          0.6,
+          0.78,
+          0.74
+        ]
+      }
+    ]
   }
 }

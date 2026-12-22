@@ -1,42 +1,93 @@
 {
   "kind": "blueprint",
   "id": "acheron_rain_platform",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2058,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-10-27T15:18:03.111576800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "acheron_rain_platform",
-    "title": "黄泉 · 雨中的站台",
+    "title": "黄泉 · 雨夜站台的静默等候",
     "category": "银河旅途",
     "outfitId": "wanderer",
-    "description": "站台的雨棚挡住大半雨水。黄泉握着刀鞘立在边缘，望着轨道另一端渐渐靠近的灯光。",
-    "location": "雨中车站站台",
-    "action": "扶着刀鞘等候",
+    "description": "空无一人的雨夜车站站台上，她微倚着冷硬的钢铁立柱安静歇息，一手轻扶身旁的长刀鞘，目光垂向被站灯映红的湿滑铁轨。",
+    "location": "细雨绵绵、灯光倒映的空旷车站站台",
+    "action": "单肩轻靠站台铁柱微微低头，一手安静扶稳长长的刀鞘，垂眸凝视雨滴敲打水洼",
     "timeOfDay": "雨夜",
-    "lighting": "列车远灯与雨棚冷光",
-    "camera": "cowboy shot",
-    "mood": "克制而期待",
-    "promptProse": "Acheron stands under the station canopy with one hand on her sheathed sword, watching a distant train light approach through the rain.",
+    "lighting": "站台顶灯散发出冷白与微红交错的光晕，雨丝在昏暗夜色中泛起银色反光",
+    "camera": "略低角度的斜侧广角抓拍，延伸的站台与铁轨营造强烈的孤寂纵深",
+    "mood": "冷冽、孤寂而充满宿命电影感的雨夜",
+    "promptProse": "Leaning quietly against a riveted dark steel pillar on a deserted rain-swept station platform, she looks down thoughtfully while resting one hand lightly along the scabbard of a sheathed blade beside her. Damp yellow tactile paving tiles and shimmering mirror-like puddles line the concrete edge at her feet. Atmospheric platform clutter includes a faded metal bench slick with rain, an unlit vintage clock hanging overhead, and a lone stray ticket soaked flat against the drainage grate. To the left, parallel steel train tracks vanish into dense swirling fog illuminated by distant crimson signal lights, while to the right illuminated vending signs cast faint amber streaks across empty shelter glass. Cool blue night rain contrasts sharply with crimson reflections across wet asphalt as steady droplets bounce off the roof overhang, captured in a low-angle three-quarter candid wide shot with cinematic depth of field.",
     "promptTokens": [
       "train platform",
-      "station canopy",
-      "standing under canopy",
-      "rain",
-      "hand on sword sheath",
-      "sheathed sword",
-      "distant train lights",
-      "night",
-      "cool light",
-      "cowboy shot"
+      "rainy night",
+      "steel pillar",
+      "leaning against pillar",
+      "looking down",
+      "sheathed blade",
+      "scabbard",
+      "tactile paving",
+      "puddles",
+      "metal bench",
+      "hanging clock",
+      "train tracks",
+      "crimson signal",
+      "swirling fog",
+      "shelter glass",
+      "wet concrete",
+      "rain streaks",
+      "water ripples",
+      "cool blue night",
+      "red reflections",
+      "high contrast",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "solitary mood"
     ],
-    "animaCaption": "Under the station canopy she rests a hand on the sheathed sword and watches the distant train light.",
+    "animaCaption": "Leaning against a steel pillar on a deserted rainy station platform, she looks down while resting one hand on a sheathed blade scabbard. Damp yellow tactile tiles and mirror-like puddles line the concrete edge. A wet metal bench, a hanging clock, and a soaked stray ticket clutter the floor. Steel train tracks vanish into crimson-lit fog on the left, while shelter glass gleams faintly on the right. Cool night rain contrasts with red signal reflections across wet pavement, framed in a low-angle candid wide shot.",
     "characterId": "acheron",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.36,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wet metal station bench under shelter",
+        "bbox": [
+          0.62,
+          0.66,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "crimson signal light glowing in distant fog",
+        "bbox": [
+          0.28,
+          0.08,
+          0.44,
+          0.22
+        ]
+      },
+      {
+        "caption": "long sheathed blade scabbard at side",
+        "bbox": [
+          0.5,
+          0.3,
+          0.86,
+          0.4
+        ]
+      }
+    ]
   }
 }

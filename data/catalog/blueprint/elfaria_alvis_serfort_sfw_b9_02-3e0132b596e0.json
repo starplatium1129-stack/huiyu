@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_sfw_b9_02",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1686,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_sfw_b9_02",
-    "title": "艾尔菲利亚 · 冰之魔法的茶会",
+    "title": "艾尔菲利亚 · 冰之魔法的庭院茶会",
     "category": "日常生活",
     "characterId": "elfaria_alvis_serfort",
     "outfitId": "sfw_garden",
-    "description": "塔中庭，她用冰魔法冻住茶杯外壁做冰镇茶，又细心地在杯垫上凝出小花形状的霜；一个人也要讲究的下午茶，是深居生活的仪式感。",
-    "location": "高塔庭院茶桌",
-    "action": "塔中庭，她用冰魔法冻住茶杯外壁做冰镇茶，又细心地在杯垫上凝出小花形状的霜",
+    "description": "高塔阳光洒满的庭院石桌旁，她静静坐着轻抬指尖，让透明冰花与霜纹在茶杯外壁和杯垫上缓缓绽放。",
+    "location": "高塔中庭石砌茶桌，藤蔓拱廊与淡白花丛环绕",
+    "action": "静坐在庭院雕花石椅上，指尖微悬茶杯旁，低头专注凝视凝结的小霜花",
     "timeOfDay": "日间",
-    "lighting": "afternoon_light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "清亮日光照耀杯壁冰晶折射彩虹微光，四周藤廊留有清爽暗影",
+    "camera": "略高的四分之三广角取景，细腻呈现冰霜纹理与花园景深",
+    "mood": "精巧、清澈、带着静谧魔法趣味的午后",
     "sceneTags": [
       "garden",
       "tea_table",
@@ -30,23 +30,37 @@
       "afternoon_light",
       "medium_shot"
     ],
-    "promptProse": "She holds a fingertip above the chilled cup while small frost flowers gather on its coaster. Afternoon light through the courtyard catches the icy cup wall.",
+    "promptProse": "She sits poised at a carved white stone tea table in a sunlit tower courtyard, hovering her slender fingertips beside a glass teacup while looking down at delicate crystalline frost flowers blooming across its chilled rim. A silver teapot, two stacked porcelain saucers, and a small tiered tray holding pale pastries shine quietly at the table center. Tiny sparkling ice shavings, a folded linen cloth, and a stray fallen white petal scatter across the smooth stone edge. Vine-draped stone columns and shaded garden hedges frame the left background, while arched balcony rails and drifting white clouds glow across the bright right sky. Crisp midday sunlight glints rainbow-bright off icy crystals against cool shaded stone as faint chill mist swirls softly in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "tea",
-      "ice magic",
-      "courtyard",
-      "afternoon",
-      "medium shot",
-      "cup",
-      "saucer",
-      "frost flowers",
-      "raised finger",
-      "afternoon light"
+      "sitting at table",
+      "looking down",
+      "off-camera gaze",
+      "courtyard tea table",
+      "frost crystals",
+      "ice flower",
+      "glass teacup",
+      "silver teapot",
+      "porcelain saucers",
+      "pastry tray",
+      "folded linen cloth",
+      "fallen white petal",
+      "chill mist",
+      "carved stone chair",
+      "vine-draped columns",
+      "garden hedges",
+      "stone arches",
+      "drifting clouds",
+      "rainbow ice glints",
+      "bright daylight",
+      "cool shade contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "fantasy tea party"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -54,6 +68,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her fingertip hovers above the chilled cup as frost flowers gather on its coaster."
+    "animaCaption": "She sits at a carved stone courtyard table, holding her fingertips near a chilled glass teacup while looking down at blooming frost patterns. A silver teapot, porcelain saucers, and delicate pastry stand occupy the bright tabletop. Tiny ice sparkles, a folded linen cloth, and a white petal scatter near the cup's coaster. Vine-wrapped columns and shaded hedges line the left side while high stone arches reveal open clouds on the right. Bright sunlight splits into tiny glints across cool frost mist in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "frost-rimmed glass teacup and silver teapot",
+        "bbox": [
+          0.58,
+          0.6,
+          0.86,
+          0.86
+        ]
+      },
+      {
+        "caption": "vine-draped stone columns bordering shaded garden",
+        "bbox": [
+          0.1,
+          0.04,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "high arched terrace overlooking open white clouds",
+        "bbox": [
+          0.1,
+          0.66,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

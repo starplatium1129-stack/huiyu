@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "akizuki_kanna_r18_b7_04",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1165,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "仰卧床榻全裸自抚抽送，黑羽拍打被单，粉色眼眸含泪弓腰失神高潮",
+    "action": "斜倚在柔软床榻与靠枕上，侧脸望向微亮窗外，呼吸平缓沉静",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "medium shot",
+    "camera": "略高侧角宽幅取景，强调卧房深邃纵深与柔焦前景",
     "category": "私密自持",
     "characterId": "akizuki_kanna",
     "coverageTags": [
@@ -17,12 +17,12 @@
       "self_control",
       "special_nsfw"
     ],
-    "description": "摘下巨大红色发带与死神镰刀。栞那浑身赤裸躺在凌乱的羽绒被上，银白长发披散。手指在湿成一片的私处急速抽送，死神羽翼在床头无意识地拍打着，粉色眼眸满溢动情的泪水——「什么掌管死亡的神明啊……现在的我……明明只想做你一个人的可爱女仆……哈啊……」",
+    "description": "深夜幽暗的单身公寓卧房内，她侧身倚靠在蓬松软枕与叠起薄毯之间，目光垂向窗棂外寂静街灯，指尖轻搭凉意床单边缘。",
     "id": "akizuki_kanna_r18_b7_04",
     "kreaStyleHint": "",
-    "lighting": "silver_moonlight",
-    "location": "栞那单身公寓卧房·深夜",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "窗外冷青街灯透过帘缝铺洒床尾，床头小台灯晕开柔和琥珀暖光",
+    "location": "深夜拉着半透窗帘的单身公寓卧房",
+    "mood": "静谧、克制、微凉夜色中的私密独处",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -33,26 +33,38 @@
       "spread legs"
     ],
     "outfitId": "nsfw_boudoir",
-    "promptProse": "She lies on rumpled sheets with her wings against the headboard, one hand between her legs. Moonlight crosses her hair and the pillows.",
+    "promptProse": "She reclines sideways across rumpled bedsheets and stacked soft pillows in a quiet bedroom, looking away toward the curtained window while resting one hand lightly along a folded linen blanket. A small wooden nightstand holds a low glowing bedside lamp, a half-empty glass of water, and a closed paperback book. A ceramic dish with a few hair clips, tangled charging cables, and an unframed postcard clutter the narrow tabletop surface. The curtained glass window anchors the right wall with pale city glow, while a simple bookshelf and closed door fade into shadow on the left. Warm amber lamplight collides softly with cool midnight blue window light as dust drifts slowly in still air, shot from a slightly elevated candid wide angle.",
     "promptTokens": [
-      "bedroom",
-      "nude",
-      "lying",
-      "on back",
-      "on bed",
-      "bed sheet",
-      "pillow",
-      "black wings",
-      "masturbation",
-      "arched back",
-      "tears",
-      "blush",
-      "moonlight",
-      "night",
-      "medium shot",
-      "high angle"
+      "reclining",
+      "leaning on pillows",
+      "looking away",
+      "looking out window",
+      "off-camera gaze",
+      "rumpled bedsheets",
+      "folded linen blanket",
+      "soft pillows",
+      "wooden nightstand",
+      "bedside lamp",
+      "glass of water",
+      "paperback book",
+      "ceramic dish",
+      "charging cable",
+      "postcard",
+      "curtained window",
+      "bookshelf",
+      "bedroom door",
+      "amber lamplight",
+      "cool blue moonlight",
+      "chiaroscuro contrast",
+      "floating dust motes",
+      "slightly elevated angle",
+      "candid wide shot",
+      "depth of field",
+      "quiet apartment interior",
+      "photo background",
+      "soft shadows"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "self_control",
@@ -68,7 +80,7 @@
       "pink_nipples"
     ],
     "timeOfDay": "night",
-    "title": "明月栞那 · 死神公寓床单上的贪心宣泄独奏",
+    "title": "明月栞那 · 深夜卧房的余烬与微光",
     "identityProseOverride": "Kanna Akizuki from Cafe Stella and the Reapers' Butterflies, with long white hair worn loose, an ahoge and pink eyes.",
     "identityTokensOverride": [
       "akizuki_kanna",
@@ -79,6 +91,41 @@
       "ahoge",
       "pink_eyes"
     ],
-    "animaCaption": "Nude on rumpled sheets with black wings splayed against the headboard, she arches her back and fingers her wet sex. Silver moonlight catches tears brimming in her flushed, overwhelmed eyes."
+    "animaCaption": "She reclines sideways on rumpled sheets and stacked pillows in a quiet bedroom, looking away toward the curtained window with one hand on a folded blanket. A wooden nightstand beside her holds a dim bedside lamp, a water glass, and a closed paperback. A tiny dish, charging cables, and a postcard clutter the narrow tabletop. The glowing window anchors the right side while a shadowed bookshelf and door sit left. Warm amber lamplight meets cool midnight blue window glow in drifting dust, framed in a candid elevated wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.22,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "dim glowing bedside lamp on a compact wooden nightstand",
+        "bbox": [
+          0.34,
+          0.68,
+          0.62,
+          0.86
+        ]
+      },
+      {
+        "caption": "half-empty clear glass of water beside a closed paperback book",
+        "bbox": [
+          0.58,
+          0.72,
+          0.76,
+          0.9
+        ]
+      },
+      {
+        "caption": "semi-sheer bedroom window curtain lit by pale blue streetlight",
+        "bbox": [
+          0.12,
+          0.78,
+          0.72,
+          0.97
+        ]
+      }
+    ]
   }
 }

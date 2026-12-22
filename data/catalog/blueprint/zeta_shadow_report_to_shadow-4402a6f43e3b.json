@@ -1,48 +1,96 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_report_to_shadow",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2806,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "zeta_shadow_report_to_shadow",
     "characterId": "zeta_shadow",
     "outfitId": "slime_bodysuit",
-    "title": "泽塔 · 只留给一人的报告",
+    "title": "泽塔 · 空置王座前的静默呈报",
     "category": "谍报潜行",
-    "description": "庭园谒见厅里，泽塔单膝跪在空着的王座前，握着刚封好的谍报卷轴。月光照在她抬起的脸上；等暗影大人回来，这份报告会先交到他手里。",
-    "recommendedSize": "832x1216",
-    "location": "shadow garden audience chamber with an empty dark throne and high moonlit windows",
-    "action": "单膝跪在空置王座前，双手手持密报卷轴抬头仰望",
+    "description": "月光穿透高耸拱窗的暗影谒见厅里，她单膝跪在空置的黑色石质王座前，双手平举封蜡密报卷轴，目光安静仰望向空荡的王座高台。",
+    "recommendedSize": "1536x960",
+    "location": "月光照入的暗影谒见厅与空置黑石王座前",
+    "action": "单膝跪于空置王座阶前，双手捧起封蜡密报卷轴，目光微仰。",
     "timeOfDay": "night",
-    "lighting": "谒见厅高窗漏下的冷峻月光",
-    "camera": "medium_shot",
-    "mood": "神圣与默契",
-    "promptProse": "Zeta kneels alone before an empty throne, holding a sealed intelligence report as moonlight falls through the high windows.",
+    "lighting": "清冷银色月光自高窗斜洒黑耀石地面，边缘点缀微弱幽紫壁火",
+    "camera": "低角度斜侧广角构图，突出哥特拱柱与空王座的庄严寂寥",
+    "mood": "肃穆、忠诚、带着幽暗秘仪氛围",
+    "promptProse": "She kneels on one knee upon the stepped obsidian dais before an empty dark stone throne, lifting a wax-sealed parchment scroll with both hands while looking up and slightly away toward the shadowed seat. A carved bronze candle stand, a discarded ivory quill beside a small ink dish, and a folded velvet banner rest on the lower marble ledge. Fine dust sparkles within shafts of moonlight, faint scuff marks trace the stone steps, and a single melted wax seal flake sits beside her knee. On the left towering fluted gothic columns support arched stone ribs, while tall lancet windows spill pale silver beams across the empty audience hall floor in the right background. Stark moonlight shadows contrast with tiny violet wall sconces flickering gently over polished obsidian, captured in a low-angle three-quarter wide shot with depth of field.",
     "promptTokens": [
       "kneeling",
-      "one knee",
-      "throne room",
-      "throne",
-      "holding scroll",
-      "both hands",
+      "one knee down",
       "looking up",
-      "serious",
-      "high windows",
-      "indoors",
-      "night",
-      "moonlight",
-      "cool lighting",
-      "medium shot",
-      "three-quarter view"
+      "off-camera gaze",
+      "parchment scroll",
+      "wax seal",
+      "obsidian dais",
+      "empty stone throne",
+      "bronze candle stand",
+      "ivory quill",
+      "ink dish",
+      "velvet banner",
+      "marble ledge",
+      "dust motes",
+      "wax flake",
+      "gothic columns",
+      "stone ribs",
+      "lancet windows",
+      "audience hall",
+      "silver moonlight",
+      "violet sconces",
+      "polished obsidian",
+      "deep shadows",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "dark fantasy"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kneeling on one knee before the empty dark throne, she holds a sealed intelligence scroll in both hands with solemn devotion. Cold moonlight pours from the high chamber windows across her upturned face.",
+    "animaCaption": "She kneels before an empty dark throne, raising a wax-sealed scroll while looking up toward the seat. A bronze candle stand, an ivory quill, and a folded banner rest along the marble ledge. Dust floats in moonlight beams beside faint step scuffs and a tiny flake of red wax. Fluted gothic columns rise on the left, while tall lancet windows illuminate the hall rightward. Silver moonlight contrasts with flickering violet sconces in a low-angle three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.28,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "empty dark carved stone throne atop stepped dais",
+        "bbox": [
+          0.1,
+          0.58,
+          0.72,
+          0.94
+        ]
+      },
+      {
+        "caption": "wax-sealed parchment scroll held over stone steps",
+        "bbox": [
+          0.42,
+          0.38,
+          0.58,
+          0.58
+        ]
+      },
+      {
+        "caption": "tall fluted gothic column bathed in pale moonlight",
+        "bbox": [
+          0.09,
+          0.02,
+          0.8,
+          0.24
+        ]
+      }
+    ]
   }
 }

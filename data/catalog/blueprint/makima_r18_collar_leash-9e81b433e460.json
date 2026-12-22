@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "makima_r18_collar_leash",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 421,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "makima_r18_collar_leash",
-    "title": "玛奇玛 · 支配者的游戏·项圈与温柔低语",
+    "title": "玛奇玛 · 幽暗客厅的静夜低语",
     "category": "成人",
     "characterId": "makima",
-    "description": "幽暗的卧房厚地毯上，颈间戴着皮质铆钉项圈的玛奇玛端正地跪坐在你面前，饱满的身段在微弱烛光下散发着极致的肉感与支配的反差。她将牵引绳递到你手里，唇角泛起玩味的弧度——「今晚……就把主导权暂时交到你的手里。可千万不要让我失望哦。」",
+    "description": "深夜微光的公寓起居室内，她优雅地屈膝坐在厚实深灰地毯上，一手轻搭身旁的真皮矮凳边缘，一手轻捻一段酒红丝带，神情沉静望向落地窗夜色。",
     "location": "幽暗卧房厚地毯",
-    "action": "端正跪坐卧房厚地毯，一手将牵引绳末端递向画面外同伴，唇角含笑。",
+    "action": "端正跪坐在幽暗室内的厚实编织地毯上，指尖轻轻绕着一段暗红丝带，侧首望向落地窗外静谧的城市夜景与微弱霓虹。",
     "timeOfDay": "深夜",
-    "lighting": "dim candlelight",
-    "camera": "cowboy shot, slightly low angle",
-    "mood": "极致掌控与支配",
+    "lighting": "极简落地灯散出昏暖侧光，与落地窗透入的冰冷城市蓝光在深色地毯与墙面形成克制对比。",
+    "camera": "略低斜侧广角构图，拉长地面暗影与窗边冷暖光带。",
+    "mood": "克制、神秘、沉静",
     "sceneTags": [
       "bedroom",
       "thick_carpet",
@@ -29,23 +29,41 @@
       "dominant",
       "red_hair"
     ],
-    "promptProse": "Makima kneels on the bedroom rug, offering her collar leash to the off-frame viewer. Candlelight catches its metal studs and her smile.",
+    "promptProse": "She kneels poised and upright across a thick charcoal woven rug inside a dimly lit modern apartment, looking to the side toward a tall night window while loosely turning a crimson silk ribbon between her fingers. A half-filled crystal glass, a matte ceramic ashtray, and a slender brass floor lamp sit arranged beside a low leather ottoman. An open paperback novel, a coaster ring mark, and soft indentations across the plush rug lend realistic quiet detail. Dark floor-to-ceiling drapery frames the left window, muted concrete walls line the right, and faint amber city lights shimmer through sheer glass in the background. Warm low lamplight slices across cold slate blue shadows in a poised low-angle three-quarter candid wide shot, depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
-      "black leather collar",
-      "metal studs",
-      "leash",
       "kneeling",
-      "offering",
-      "carpet",
-      "candlelight",
-      "offering leash",
-      "smile"
+      "upright posture",
+      "looking to the side",
+      "off-camera gaze",
+      "silk ribbon",
+      "charcoal woven rug",
+      "dim apartment",
+      "leather ottoman",
+      "crystal glass",
+      "brass floor lamp",
+      "ceramic tray",
+      "paperback novel",
+      "heavy drapery",
+      "night window",
+      "concrete wall",
+      "distant city lights",
+      "amber lamplight",
+      "slate blue shadows",
+      "dramatic contrast",
+      "minimalist room",
+      "quiet atmosphere",
+      "late night",
+      "poised mood",
+      "photo background",
+      "realistic texture",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "cinematic shadow"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "leash, collar, dominant, seductive_smile, barefoot, 5_toes, city_night_view, soft lighting",
@@ -60,6 +78,41 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She offers the collar leash toward the viewer outside the frame."
+    "animaCaption": "Kneeling poised on a thick charcoal rug in a dim apartment, she looks to the side toward the night window while turning a crimson silk ribbon. A crystal glass, a ceramic tray, and a brass floor lamp sit near a low leather ottoman. An open paperback book and subtle rug footprints add quiet realism. Heavy drapery borders the left window, minimalist walls fill the right, and distant city lights glow behind. Warm lamplight cuts cool slate shadows in a calm low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.23,
+      0.3,
+      0.89,
+      0.61
+    ],
+    "mossObjects": [
+      {
+        "caption": "slender brass floor lamp casting soft amber light beside ottoman",
+        "bbox": [
+          0.16,
+          0.68,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "crystal glass and open paperback resting on low leather ottoman",
+        "bbox": [
+          0.6,
+          0.06,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "tall apartment window showing faint blurred city lights at night",
+        "bbox": [
+          0.04,
+          0.01,
+          0.56,
+          0.24
+        ]
+      }
+    ]
   }
 }

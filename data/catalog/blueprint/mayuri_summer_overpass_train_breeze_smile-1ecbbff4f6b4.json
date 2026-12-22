@@ -1,44 +1,94 @@
 {
   "kind": "blueprint",
   "id": "mayuri_summer_overpass_train_breeze_smile",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2568,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "mayuri_summer_overpass_train_breeze_smile",
-    "title": "椎名真由理 · 铁道天桥上的盛夏回眸",
+    "title": "椎名真由理 · 铁道天桥盛夏微风",
     "category": "假日出行",
     "outfitId": "pale_blue_sundress",
-    "description": "烈日灼灼的秋叶原总武线铁道天桥上，深蓝晴空下翻滚着巨型白积雨云。真由理双手按着便帽回首灿烂欢笑，浅蓝裙摆在风中如花绽放。",
-    "location": "elevated urban pedestrian bridge over bustling railway tracks beneath towering summer clouds",
-    "action": "真由理双手按着便帽回首灿烂欢笑，浅蓝裙摆在风中如花绽放",
+    "description": "盛夏积雨云高耸的城市铁道人行天桥上，她轻倚在金属栏杆旁，侧望下方驶过的电车与耀眼晴空，笑容轻快明朗。",
+    "location": "横跨铁道线路的城市高架人行天桥",
+    "action": "倚靠天桥金属护栏，侧头望向远处高耸的夏季积雨云",
     "timeOfDay": "白天",
-    "lighting": "盛夏明晃晃白日阳光直射",
-    "camera": "wide shot, landscape composition",
-    "mood": "明媚治愈",
-    "promptProse": "Mayuri laughs radiantly on a pedestrian train bridge under towering summer clouds, holding down her sun hat as a breeze catches her blue dress.",
+    "lighting": "盛夏正午明亮日光配合金属栏杆投影与清透天光",
+    "camera": "略低三分之二侧角广角，前景栏杆引导视线",
+    "mood": "明快夏意",
+    "promptProse": "She leans lightly against the painted steel railing of an elevated pedestrian overpass, looking away toward the horizon where towering summer clouds pile above the city skyline. In the foreground, weathered handrail bolts, a half-finished plastic bottle of citrus soda, and a folded paper transit map rest along the wide concrete ledge. Everyday urban details include faint rust streaks near the fence posts, a discarded bus receipt caught in a mesh corner, and tiny glare reflections dancing along the metal bar. Steel wire fencing extends diagonally along the left, while parallel railway tracks, overhead catenary cables, and a passing commuter train stretch across the right background. Bright summer sunlight clashes with crisp blue shadows cast across the deck as wind sweeps loose petals past, framed in a slightly low three-quarter candid wide shot with rich depth of field.",
     "promptTokens": [
-      "pedestrian bridge",
+      "leaning against railing",
+      "looking away",
+      "pedestrian overpass",
+      "steel handrail",
+      "concrete ledge",
+      "citrus soda bottle",
+      "folded transit map",
+      "wire mesh fence",
       "railway tracks",
-      "train",
-      "cumulonimbus clouds",
-      "blue sky",
-      "holding hat",
-      "turning around",
-      "radiant smile",
-      "fluttering",
-      "bright sunlight",
-      "summer day",
-      "wide shot"
+      "overhead catenary cables",
+      "commuter train",
+      "towering cumulus clouds",
+      "summer sky",
+      "rust streaks",
+      "sunlight reflections",
+      "city skyline",
+      "passing wind",
+      "floating petals",
+      "bright daylight",
+      "crisp shadows",
+      "painted metal",
+      "weathered concrete",
+      "low three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "airy summer atmosphere",
+      "photo background"
     ],
-    "animaCaption": "Summer sunlight brightens her sweet smile as the breeze catches her hat and dress on the footbridge.",
+    "animaCaption": "She leans against the steel railing of an elevated pedestrian overpass, looking away toward towering summer clouds. A half-finished citrus soda bottle, painted handrail bolts, and a folded transit map rest along the foreground ledge. Faint rust streaks, a stray paper receipt, and bright sunlight reflections mark the weathered concrete and steel. Wire fencing stretches down the left side, while railway tracks and a passing train cut across the right background. Harsh summer sun meets crisp deck shadows in a breezy, slightly low three-quarter candid wide shot with depth of field.",
     "characterId": "shiina_mayuri",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "a passing commuter train on parallel railway tracks",
+        "bbox": [
+          0.46,
+          0.62,
+          0.84,
+          0.98
+        ]
+      },
+      {
+        "caption": "towering white summer cumulus clouds in the blue sky",
+        "bbox": [
+          0.02,
+          0.34,
+          0.38,
+          0.96
+        ]
+      },
+      {
+        "caption": "a clear plastic soda bottle resting on the railing ledge",
+        "bbox": [
+          0.58,
+          0.14,
+          0.78,
+          0.28
+        ]
+      }
+    ]
   }
 }

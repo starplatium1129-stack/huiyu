@@ -1,39 +1,57 @@
 {
   "kind": "blueprint",
   "id": "yoshino_school_classroom_window_gaze",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1144,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "端庄端坐课桌前侧头望向窗外远山，黑丝长腿并拢斜放，单手轻抚领口领带",
-    "camera": "cowboy shot, eye level",
+    "action": "端坐在靠窗课桌前，侧首望向窗外远山，指尖轻搭在摊开的书页边缘。",
+    "camera": "略高斜侧广角构图，自然景深",
     "category": "校园清纯",
     "characterId": "tomotake_yoshino",
     "coverageTags": [
       "school"
     ],
-    "description": "穗织学园午休时间的空教室靠窗座位上，微风掀动窗帘。芳乃端庄地坐在木椅上，身穿整洁的白色水手服百褶裙，修长笔直的美腿包裹在细腻透肉的黑色连裤袜中自然并拢。她侧着脸凝视窗外远处的青山神社，单手轻轻拨弄着胸前的红色丝带，褪去巫女姬的光环后呈现出普通高中少女最纯粹的青春美感。",
+    "description": "午后空无一人的教室里，她端坐在靠窗课桌前，轻托下巴侧首望向窗外远山，微风拂动白色窗帘。",
     "id": "yoshino_school_classroom_window_gaze",
-    "lighting": "大玻璃窗倾泻而入的明媚日光与蓝天反射的清亮天光",
-    "location": "学园空无一人的采光教室靠窗课桌",
-    "mood": "清纯优雅",
+    "lighting": "柔和午后阳光透过大窗斜洒在木课桌与粉笔灰微光上，室内一侧呈现清爽冷调阴影。",
+    "location": "空无一人的采光教室靠窗课桌",
+    "mood": "清澈、安静、悠远",
     "negativeTokens": [],
     "outfitId": "school_uniform",
-    "promptProse": "Seated by the classroom window with knees together, Yoshino touches her ribbon with one hand as she gazes toward the mountain shrine outside.",
+    "promptProse": "She sits neatly at a wooden desk beside tall classroom windows, looking out sideways toward misty green mountains beyond the open glass pane. An open notebook, a fountain pen resting on a pale blotter, and a small stack of textbooks occupy the tabletop in front of her. Beside the desk leg rests a canvas school satchel, while a stray eraser shaving trail and a capped water bottle sit near the window sill. To the left, rows of empty wooden desks and chairs recede toward a green chalkboard covered in faint chalk dust, and on the right, translucent white curtains billow gently over a sunlit tree canopy. Crisp afternoon sunlight contrasts with cool indoor shadows as curtains ripple in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "window seat",
-      "looking outside",
-      "classroom",
-      "noon",
-      "cowboy shot",
       "sitting",
-      "knees together",
-      "hand on ribbon",
-      "contemplative",
-      "sunlight"
+      "looking out window",
+      "looking to the side",
+      "wooden desk",
+      "classroom window",
+      "distant mountains",
+      "open notebook",
+      "fountain pen",
+      "textbook stack",
+      "canvas satchel",
+      "eraser shavings",
+      "water bottle",
+      "window sill",
+      "empty desks",
+      "green chalkboard",
+      "chalk dust",
+      "white curtains",
+      "billowing fabric",
+      "tree canopy",
+      "afternoon sunlight",
+      "cool shadows",
+      "quiet classroom",
+      "wood grain",
+      "dust motes",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "classroom",
       "desk",
@@ -45,9 +63,44 @@
       "contemplative"
     ],
     "timeOfDay": "午后",
-    "title": "朝武芳乃 · 穗织学园的黑丝少女心",
+    "title": "采光教室靠窗的远山凝思",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand touches her ribbon as she looks toward the mountain shrine beyond the window."
+    "animaCaption": "She sits at a wooden classroom desk beside tall windows, looking out toward distant green mountains. An open notebook, fountain pen, and stacked textbooks rest on the tabletop. A canvas satchel, eraser shavings, and a water bottle clutter the desk edge and sill. Empty desks recede toward a dusty chalkboard on the left, while white curtains billow on the right. Bright afternoon light contrasts with cool room shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "open notebook and stacked textbooks on desk",
+        "bbox": [
+          0.54,
+          0.44,
+          0.68,
+          0.66
+        ]
+      },
+      {
+        "caption": "empty wooden desks and green chalkboard",
+        "bbox": [
+          0.18,
+          0.04,
+          0.68,
+          0.34
+        ]
+      },
+      {
+        "caption": "billowing white curtains at open window",
+        "bbox": [
+          0.1,
+          0.68,
+          0.66,
+          0.96
+        ]
+      }
+    ]
   }
 }

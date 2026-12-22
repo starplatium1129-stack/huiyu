@@ -1,40 +1,93 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_restaurant_gourmet_critique",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2118,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kurodate_haruna_restaurant_gourmet_critique",
     "characterId": "kurodate_haruna",
     "outfitId": "gourmet_executive_fur_coat",
-    "title": "黑馆晴奈 · 米其林餐厅的优雅品鉴",
+    "title": "黑馆晴奈 · 深夜餐厅优雅品鉴",
     "category": "名流美馔",
-    "description": "学园都市顶奢法式餐厅的高级靠窗专座，璀璨的水晶吊灯将银质餐具照得流光溢彩。晴奈端坐在天鹅绒高背椅上，白手套轻握精美的银质餐叉。她微微侧过头，猩红眼眸带着真正鉴赏家的审慎与满意，向对座的老师投来赞赏而优雅的迷人注视。",
-    "recommendedSize": "832x1216",
-    "location": "luxury high-end fine dining restaurant",
-    "action": "她微微侧过头，猩红眼眸带着真正鉴赏家的审慎与满意，向对座的老师投来赞赏而优雅的迷人注视",
+    "description": "灯光雅致的高端餐厅靠窗餐桌旁，她端坐于丝绒座椅间，微侧头审慎欣赏瓷盘中的精致料理与摇曳烛影。",
+    "recommendedSize": "1536x960",
+    "location": "灯光雅致的高端米其林餐厅餐桌旁",
+    "action": "端坐在丝绒餐椅上微侧头审视前景精致摆盘，神情优雅满足",
     "timeOfDay": "night",
-    "lighting": "brilliant sparkling chandelier radiance and soft table candlelight",
-    "camera": "medium_shot",
-    "mood": "典雅端庄",
-    "promptProse": "Seated at an opulent fine dining table beneath crystal chandeliers, Kurodate Haruna holds a silver fork with poised aristocratic elegance, her ruby eyes glowing softly.",
+    "lighting": "桌心细长烛火与温暖吊灯洒下柔和金光，窗外都市夜色深邃迷人",
+    "camera": "略高斜侧广角，前景高脚杯与餐盘虚化层次丰富",
+    "mood": "高雅从容",
+    "promptProse": "She sits gracefully in a plush velvet chair beside a white-linen table inside an upscale fine dining restaurant at night, turning slightly to look down sideways at an artfully plated dish garnished with delicate microgreens. On the crisp tablecloth in the foreground sit a crystal goblet catching golden highlights, polished silver flatware, and a slender brass taper candle flickering calmly. Authentic dining details include a folded heavy menu card beside a small butter dish, faint condensation glistening along a chilled glass neck, and soft wax tears clinging near the candle base. Dark paneled booths and subtle oil paintings decorate the left wall, while towering floor-to-ceiling windows reveal glittering night skyline lights across the right background. Warm amber candlelight contrasts richly against deep indigo night glass as gentle steam wisps curl upward, captured in a slightly elevated three-quarter candid wide shot with creamy bokeh.",
     "promptTokens": [
-      "holding fork",
-      "restaurant",
-      "table",
-      "food",
-      "wine glass",
-      "elegant smile",
-      "chandelier",
-      "night",
-      "medium shot"
+      "sitting in chair",
+      "looking down",
+      "looking to the side",
+      "fine dining restaurant",
+      "white-linen table",
+      "artfully plated dish",
+      "microgreens garnish",
+      "crystal goblet",
+      "silver flatware",
+      "brass taper candle",
+      "menu card",
+      "butter dish",
+      "dark paneled booth",
+      "oil painting",
+      "floor-to-ceiling window",
+      "night city skyline",
+      "flickering candle flame",
+      "rising steam",
+      "amber candlelight",
+      "deep indigo glass",
+      "warm luxurious contrast",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "creamy bokeh",
+      "depth of field",
+      "elegant serene mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Haruna holding a silver fork with a poised, aristocratic smile in a luxury restaurant.",
+    "animaCaption": "She sits gracefully at a white-linen fine dining table at night, looking down sideways at an artfully plated dish. A crystal goblet, polished silver flatware, and a flickering brass taper candle anchor the foreground. A heavy menu card, a small butter dish, and chilled glass droplets enrich the refined setting. Dark paneled booths line the left wall, while tall windows showcase sparkling city lights in the right background. Warm amber candlelight meets deep indigo shadows in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a brass taper candle and crystal goblet on crisp white linen",
+        "bbox": [
+          0.46,
+          0.14,
+          0.82,
+          0.36
+        ]
+      },
+      {
+        "caption": "an artfully plated gourmet dish with polished silver flatware",
+        "bbox": [
+          0.64,
+          0.42,
+          0.9,
+          0.72
+        ]
+      },
+      {
+        "caption": "tall windows glowing with glittering night city lights",
+        "bbox": [
+          0.06,
+          0.68,
+          0.6,
+          0.98
+        ]
+      }
+    ]
   }
 }

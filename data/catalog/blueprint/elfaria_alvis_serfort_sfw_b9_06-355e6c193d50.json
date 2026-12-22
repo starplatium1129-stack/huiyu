@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_sfw_b9_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1690,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_sfw_b9_06",
     "title": "艾尔菲利亚 · 旧物盒里的回忆",
     "category": "日常生活",
     "characterId": "elfaria_alvis_serfort",
     "outfitId": "sfw_study",
-    "description": "她跪坐在储藏室打开旧木盒，里面是与青梅竹马儿时的小物件；拿起一枚旧发卡端详许久，表情是深居高塔的人独有的、漫长的怀念。",
-    "location": "储藏室旧木盒旁",
-    "action": "她跪坐在储藏室打开旧木盒，里面是与青梅竹马儿时的小物件",
+    "description": "傍晚安静的木质储藏室里，她跪坐在微亮的地上轻启旧木盒，低头端详着儿时珍藏的小物件与暖色尘光。",
+    "location": "夕阳透入的安静木质储藏室旧木盒旁",
+    "action": "安静跪坐于木地板上双手捧开旧木盒盖，目光温柔低垂凝视盒中小物。",
     "timeOfDay": "傍晚或夜间",
-    "lighting": "lamplight",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "低角度斜阳透过高窗照亮空气中漂浮的微尘，与阴影木箱形成温柔对比。",
+    "camera": "略高四分之三广角抓拍，木架与旧箱构筑出温暖怀旧纵深。",
+    "mood": "怀旧、温柔、略带珍视与安静感伤。",
     "sceneTags": [
       "keepsake_box",
       "wooden_box",
@@ -30,25 +30,38 @@
       "lamplight",
       "medium_shot"
     ],
-    "promptProse": "Kneeling beside the open wooden keepsake box, she lifts a worn hairclip and studies it quietly. Lamplight reaches its dulled metal and the old objects inside the box.",
+    "promptProse": "She kneels on plank flooring inside a quiet attic storage room, lifting the lid of a weathered cedar keepsake box while looking down fondly at childhood trinkets inside. Resting beside the open box are a pressed flower bookmark, a tarnished silver key, and a blue river pebble wrapped in a folded linen cloth. Nostalgic attic clutter frames her quietly, including faded twine loops, stacks of yellowed envelopes tied in string, and golden dust motes dancing inside a narrow sunbeam. To the left sits a arched gable window dimmed by evening light, while sturdy pine storage shelves loaded with wicker trunks and glass jars fade into cozy gloom across the background right. Warm amber sunset rays contrast umber wood shadows as dust settles across the open box lid, captured in a slightly elevated three-quarter view, candid shot with quiet depth of field.",
     "promptTokens": [
-      "storage room",
-      "wooden box",
-      "open box",
-      "folded cloth",
-      "kneeling",
-      "holding hairclip",
+      "attic storage room",
+      "plank wooden floor",
+      "kneeling gently",
       "looking down",
-      "nostalgic",
-      "evening",
-      "warm lamp light",
-      "dim lighting",
-      "soft shadows",
-      "three-quarter view",
-      "medium shot"
+      "cedar keepsake box",
+      "childhood trinkets",
+      "pressed flower bookmark",
+      "silver key",
+      "blue river pebble",
+      "folded linen cloth",
+      "faded twine",
+      "yellowed envelopes",
+      "arched gable window",
+      "pine storage shelves",
+      "wicker trunks",
+      "glass jars",
+      "golden sunbeam",
+      "floating dust motes",
+      "amber dusk light",
+      "deep umber shadows",
+      "nostalgic warmth",
+      "fantasy attic",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "aged wood texture",
+      "tender quiet mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -56,6 +69,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Kneeling in the quiet storage room beside an open wooden keepsake box, she lifts a worn childhood hairclip and studies it in silent longing. Warm lamp light catches the dulled metal and neatly folded cloth inside."
+    "animaCaption": "She kneels on attic plank flooring, opening a weathered cedar keepsake box while looking down at small childhood trinkets. A pressed flower bookmark, a silver key, and a smooth pebble rest beside a folded linen cloth. Faded twine, bundled yellowed envelopes, and glowing dust motes ground the nostalgic quiet corner. A small arched gable window glows softly left, while pine shelves and wicker trunks recede into background right. Warm amber rays meet deep umber shadows tenderly, shot in a slightly elevated three-quarter candid wide angle.",
+    "mossCharacterBox": [
+      0.17,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "open weathered cedar keepsake box filled with trinkets",
+        "bbox": [
+          0.6,
+          0.58,
+          0.78,
+          0.78
+        ]
+      },
+      {
+        "caption": "small arched gable window admitting golden evening sunbeam",
+        "bbox": [
+          0.12,
+          0.04,
+          0.44,
+          0.2
+        ]
+      },
+      {
+        "caption": "pine shelves loaded with wicker trunks and glass jars",
+        "bbox": [
+          0.14,
+          0.7,
+          0.62,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,42 +1,94 @@
 {
   "kind": "blueprint",
   "id": "kirie_candelabra_velvet_armchair_majesty",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2594,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kirie_candelabra_velvet_armchair_majesty",
-    "title": "篝之雾枝 · 银烛暗室里的血族威严",
+    "title": "银烛暗室里的天鹅绒静思",
     "category": "日常陪伴",
     "outfitId": "gothic_vampire_gown",
-    "description": "四柱大床旁的幽暗寝室，多头银烛台静静燃烧。雾枝端坐在暗红天鹅绒高背扶手椅中，双手交叠于蕾丝裙裾之上，赤红双眸在跳跃的火苗中流转着至高威严。",
-    "location": "opulent gothic private bedchamber beside heavy velvet curtains and tall candelabra",
-    "action": "雾枝端坐在暗红天鹅绒高背扶手椅中，双手交叠于蕾丝裙裾之上",
+    "description": "幽深典雅的哥特式暗室中，她端坐在暗红天鹅绒高背扶手椅上，双手安静交叠于膝前，目光微侧望向银烛跳动火光。",
+    "location": "深重丝绒帷幔与高脚银烛台暗室",
+    "action": "端坐在暗红高背扶手椅上，侧首凝望银烛台跃动的暖黄火光。",
     "timeOfDay": "夜晚",
-    "lighting": "西洋古堡暗室银质多头烛台明亮烛火与壁炉红光",
-    "camera": "cowboy shot",
-    "mood": "高贵神秘",
-    "promptProse": "Kirie sits upright in a velvet wingback chair beside a candelabra, hands folded in her lap as her hypnotic crimson gaze holds the viewer.",
+    "lighting": "高大银烛台散发摇曳暖金光芒，将丝绒质感与背景冷蓝暗影映衬得分外典雅。",
+    "camera": "略低角度斜侧广角，层次浅景深",
+    "mood": "威严、神秘、古典",
+    "promptProse": "She sits composed deep inside a grand crimson velvet high-back armchair beside heavy draped curtains, looking to the side silently at flickering golden flames from a tall silver candelabra. A low carved mahogany side table holds an antique leather grimoire, a cut-crystal goblet filled with dark liquid, and a small brass bell. Fallen melted wax drops, a curled parchment scroll, and faint dust motes rest along the woven Persian rug border near her feet. On the left, towering pleated velvet drapes frame shadowed arched paneling, while glowing tall tapers illuminate ornate gold picture frames in the background on the right. Warm candlelight contrasts dramatically with deep obsidian room shadows in a candid low-angle wide shot, depth of field.",
     "promptTokens": [
-      "sitting in velvet armchair",
-      "black gothic dress",
+      "sitting",
+      "looking to the side",
+      "velvet armchair",
+      "high-back chair",
       "silver candelabra",
-      "bright candlelight",
-      "fireplace glow",
-      "antique castle room",
-      "smirk",
-      "wine goblet",
-      "volumetric warm lighting",
-      "majestic aura"
+      "flickering flames",
+      "mahogany table",
+      "antique grimoire",
+      "crystal goblet",
+      "brass bell",
+      "wax drips",
+      "parchment scroll",
+      "persian rug",
+      "velvet drapes",
+      "arched paneling",
+      "gold frames",
+      "gothic bedchamber",
+      "dust motes",
+      "warm candlelight",
+      "obsidian shadows",
+      "regal mood",
+      "late night",
+      "ancient luxury",
+      "dark liquid",
+      "depth of field",
+      "low-angle wide shot",
+      "candid angled framing"
     ],
-    "animaCaption": "Multiple flickering silver candelabras bathe Kirie in dramatic golden warmth as she sits regally upon the velvet chair.",
+    "animaCaption": "She sits composed in a crimson velvet high-back armchair, looking to the side at flames atop a tall silver candelabra. A carved mahogany table holds an antique grimoire, crystal goblet, and brass bell. Wax drips and a parchment scroll rest on the patterned rug border. Heavy velvet drapes frame arched paneling on the left, while candlelight glints off ornate frames on the right. Warm gold light meets deep obsidian shadows in a candid low-angle wide shot, depth of field.",
     "characterId": "kagari_no_kirie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall silver candelabra with flickering tapers",
+        "bbox": [
+          0.18,
+          0.68,
+          0.72,
+          0.88
+        ]
+      },
+      {
+        "caption": "mahogany table with grimoire and crystal goblet",
+        "bbox": [
+          0.58,
+          0.14,
+          0.84,
+          0.34
+        ]
+      },
+      {
+        "caption": "heavy pleated dark velvet drapes on left",
+        "bbox": [
+          0.1,
+          0.04,
+          0.82,
+          0.22
+        ]
+      }
+    ]
   }
 }

@@ -1,40 +1,52 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_snowfield_march",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 577,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "扛着战锤稳步前行",
-    "camera": "full-body shot",
+    "action": "屈膝半跪在厚雪覆盖的岩块边缘，单手按住立在身旁的巨型战锤柄部，目光微垂落在雪面",
+    "camera": "微低角度四分之三宽幅构图，强调旷野纵深与巨石比例",
     "category": "泰拉自然",
     "characterId": "mudrock_arknights",
-    "description": "风雪呼啸的莱塔尼亚荒原之上，穿着全套厚重萨卡兹战甲的泥岩单手扛着比人还高的巨型破城战锤，在及膝的深雪中迈着如山岳般坚实沉稳的步伐。她回头确认同伴的距离——「大家跟紧我。只要我的护盾还在，就没有任何风雪与敌人能伤到你们。」",
+    "description": "漫天飞雪的北境荒原上，她跪坐在半埋进雪堆的巨大岩石旁，沉重战锤斜倚肩侧，低头看着被风吹散的细碎雪粒。",
     "id": "mudrock_arknights_snowfield_march",
-    "lighting": "pale snow light",
-    "location": "北境雪原",
-    "mood": "沉默坚毅",
+    "lighting": "阴冷灰蓝的天光穿透暴雪，与远处微弱的营火琥珀点光形成苍凉对比",
+    "location": "北境荒原雪坡岩石旁",
+    "mood": "坚毅、孤寂、沉稳厚重",
     "negativeTokens": [],
     "outfitId": "standard",
-    "promptProse": "Mudrock carries the engineering warhammer over one shoulder and glances back to check her companions beyond the frame.",
+    "promptProse": "She kneels beside a rime-covered boulder on a windswept northern snowfield, looking down calmly at drifting snow crystals while resting one hand against the long steel shaft of a massive warhammer. Jagged rock formations, stacked wooden supply crates, and a weathered metal lantern sit embedded in deep drifts nearby. Scattered pebbles exposed by wind, faint foot tracks filling with powder, and small dried lichen tufts clutter the icy slope. On the left, desolate crags fade into heavy whiteout haze, while on the right, distant rusted ruins and low pine silhouettes break the pale horizon. Cool steel-gray overcast light contrasts with faint amber glow inside the lantern as snow sweeps sideways in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "walking",
-      "warhammer",
-      "weapon over shoulder",
-      "looking back",
+      "kneeling",
+      "looking down",
       "snowfield",
-      "deep snow",
-      "snowing",
-      "wind",
-      "outdoors",
-      "daylight",
-      "sunlight",
-      "soft lighting",
-      "slightly low angle",
-      "full body"
+      "massive warhammer",
+      "ice-dusted boulder",
+      "jagged rocks",
+      "supply crates",
+      "metal lantern",
+      "drifting snow",
+      "icy slope",
+      "exposed pebbles",
+      "dried lichen",
+      "desolate crags",
+      "whiteout haze",
+      "rusted ruins",
+      "pine silhouettes",
+      "overcast sky",
+      "steel-gray palette",
+      "amber lantern glow",
+      "sweeping blizzard",
+      "northern wilderness",
+      "heavy texture",
+      "quiet endurance",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "snowfield",
       "snow",
@@ -44,7 +56,7 @@
       "back_view"
     ],
     "timeOfDay": "白天",
-    "title": "泥岩 · 雪原行军",
+    "title": "泥岩 · 北境雪原的沉稳歇息",
     "nsfwTokens": [],
     "nsfwProse": "",
     "identityTokensOverride": [
@@ -54,6 +66,32 @@
       "arknights"
     ],
     "identityProseOverride": "Mudrock from Arknights, enclosed in her sealed heavy armor and helmet.",
-    "animaCaption": "Striding through knee-deep snow with her massive warhammer slung over one shoulder, she glances back with calm vigilance. Pale winter sunlight cuts through wind-whipped snow across her heavy Sarkaz armor."
+    "animaCaption": "She kneels beside a ice-dusted boulder on an open snowfield, looking down at wind-driven snow while gripping the shaft of a heavy warhammer. Jagged rocks, buried wooden crates, and a dull metal lantern sit in the snow. Windblown pebbles, fading footprints, and dry lichen clutter the icy slope. Desolate ridges vanish into leftward haze, while rusted ruins and dark pines dot the right horizon. Cold overcast light meets weak lantern glow amid sweeping snow in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.26,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Massive steel warhammer leaning vertically beside frosted rock",
+        "bbox": [
+          0.16,
+          0.64,
+          0.86,
+          0.86
+        ]
+      },
+      {
+        "caption": "Partially buried wooden supply crate and glowing metal lantern",
+        "bbox": [
+          0.56,
+          0.08,
+          0.84,
+          0.28
+        ]
+      }
+    ]
   }
 }

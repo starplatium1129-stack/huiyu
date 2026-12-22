@@ -1,48 +1,95 @@
 {
   "kind": "blueprint",
   "id": "kirie_gothic_throne_wine_goblet_command",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2364,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kirie_gothic_throne_wine_goblet_command",
     "characterId": "kagari_no_kirie",
     "outfitId": "gothic_vampire_gown",
-    "title": "篝之雾枝 · 古堡王座上的鲜血邀约",
+    "title": "篝之雾枝 · 古堡王座暗红烛光",
     "category": "日常陪伴",
-    "description": "蛛网与烛火交织的阴暗大厅中，雾枝优雅地斜倚在高背天鹅绒王座上。她摇晃着盛有暗红液体的水晶高脚杯，染血的薄唇扬起冰冷的弧度，向跪在阶下的俘虏投下命令般的目光。",
-    "recommendedSize": "1216x832",
-    "location": "grand decaying Victorian gothic hall with stone arches, spiderwebs, and crystal chandeliers",
-    "action": "她摇晃着盛有暗红液体的水晶高脚杯，染血的薄唇扬起冰冷的弧度",
+    "description": "破败华丽的维多利亚哥特古堡大厅内，她优雅斜坐在高背雕花石座上，侧眸凝望轻晃的暗红水晶高脚杯。",
+    "recommendedSize": "1536x960",
+    "location": "石拱垂落蛛网的哥特古堡王座大厅",
+    "action": "优雅斜坐在雕花王座上，侧头轻晃手中的暗红液体水晶高脚杯",
     "timeOfDay": "night",
-    "lighting": "flickering candelabra flame casting dancing sinister shadows across stone masonry",
-    "camera": "medium_shot",
-    "mood": "傲娇与柔媚",
-    "promptProse": "Sitting on an ornate velvet throne in a gothic hall, black-haired Kirie swirls red wine in a crystal glass, staring down with imperious cold eyes.",
+    "lighting": "水晶吊灯与摇曳高烛台投射浓烈暗金光芒，与古堡深影强烈对比",
+    "camera": "低角度斜侧广角，突显哥特穹顶庄严压迫感",
+    "mood": "华丽冷峻",
+    "promptProse": "She sits poised sideways upon an ornate carved stone throne inside a decaying Victorian gothic hall at night, looking to the side with cool composure while gently swirling dark crimson liquid inside a crystal goblet. Across the cracked checkered marble floor in the foreground rise a tall wrought-iron candelabra, scattered wilted dark roses, and melted wax pools gleaming amber. Atmospheric historic details include delicate cobwebs strung between pillar capitals, drifting dust motes caught in candle halos, and weathered velvet tassels frayed along the throne arm. Soaring pointed stone arches dominate the left aisle, while a fractured crystal chandelier and shadowy stained-glass windows rise across the right background. Flickering golden candlelight slices sharply against cold moonlight blue shadows as faint smoke curls from dying wicks, captured in a low-angle three-quarter candid wide shot with dramatic depth of field.",
     "promptTokens": [
-      "throne",
-      "castle hall",
-      "chandelier",
-      "candelabra",
-      "candlelight",
-      "warm lighting",
-      "soft shadows",
-      "wine glass",
-      "red liquid",
-      "choker",
-      "looking down",
-      "haughty gaze",
-      "medium shot"
+      "sitting sideways",
+      "looking to the side",
+      "carved stone throne",
+      "gothic castle hall",
+      "crystal wine goblet",
+      "dark crimson liquid",
+      "wrought-iron candelabra",
+      "wilted dark roses",
+      "melted wax pools",
+      "cracked marble floor",
+      "cobwebs",
+      "dust motes",
+      "pointed stone arches",
+      "crystal chandelier",
+      "stained glass window",
+      "candle smoke",
+      "golden candlelight",
+      "cold moonlight shadows",
+      "high chiaroscuro contrast",
+      "victorian decay",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "regal gothic mood"
     ],
     "negativeTokens": [
       "underexposed",
       "silhouette"
     ],
-    "animaCaption": "The candelabra lights her face and crimson goblet while she looks down from the gothic throne.",
+    "animaCaption": "She sits sideways upon an ornate stone throne in a gothic hall, looking sideways while swirling a crystal goblet. A tall wrought-iron candelabra, wilted dark roses, and melted wax pools mark the cracked marble foreground. Delicate cobwebs, floating dust motes, and frayed velvet tassels enhance the decaying aristocratic interior. Soaring stone arches line the left aisle, while a crystal chandelier and stained glass fill the right background. Golden candlelight clashes against cold blue shadows in a low-angle three-quarter candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall wrought-iron candelabra dripping melted amber wax",
+        "bbox": [
+          0.14,
+          0.08,
+          0.8,
+          0.28
+        ]
+      },
+      {
+        "caption": "a crystal goblet shimmering with dark crimson liquid",
+        "bbox": [
+          0.4,
+          0.5,
+          0.58,
+          0.64
+        ]
+      },
+      {
+        "caption": "soaring gothic arches and dusty stained glass on the right",
+        "bbox": [
+          0.06,
+          0.68,
+          0.64,
+          0.98
+        ]
+      }
+    ]
   }
 }

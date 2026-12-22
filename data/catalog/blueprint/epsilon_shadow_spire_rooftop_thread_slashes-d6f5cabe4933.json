@@ -1,46 +1,92 @@
 {
   "kind": "blueprint",
   "id": "epsilon_shadow_spire_rooftop_thread_slashes",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2549,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "epsilon_shadow_spire_rooftop_thread_slashes",
     "title": "厄普西隆 · 哥特尖塔之巅的月夜罗网",
     "category": "精密斩击",
     "outfitId": "slime_bodysuit",
-    "description": "巨大血色圆月悬挂在王都哥特钟塔后方。厄普西隆卓立在滴水兽雕像上，十指弹动布下漫天交错的深紫魔力斩击丝线，目光睥睨冷酷。",
-    "location": "gothic cathedral gargoyle spire overlooking a sprawling moonlit fantasy city",
-    "action": "卓立在滴水兽雕像上，十指弹动布下漫天交错的深紫魔力斩击丝线，目光睥睨冷酷",
+    "description": "月色冷冽的哥特式大教堂尖塔之巅，她半蹲伏在石雕滴水兽旁，指尖牵引着纵横交错的幽紫光丝俯瞰夜城。",
+    "location": "哥特尖塔石雕滴水兽高处，脚下是月光铺洒的宏大幻想都市",
+    "action": "轻蹲伏于石雕滴水兽基座旁，十指微张牵引幽紫魔力细丝，冷峻望向远方夜城",
     "timeOfDay": "夜晚",
-    "lighting": "巨月冷辉与魔力丝线紫芒",
-    "camera": "wide cinematic landscape",
-    "mood": "冷酷致命",
-    "promptProse": "Epsilon balances effortlessly on a gothic gargoyle under a massive full moon, weaving glowing purple slime threads into a deadly aerial net with a haughty smile.",
+    "lighting": "满月冷银光辉与幽紫细丝荧光在深灰石雕上划出锐利反光",
+    "camera": "低角度仰斜广角构图，凸显高耸哥特尖塔与交错光丝的竖向张力",
+    "mood": "凛冽、神秘、凌驾于夜色之上的锋利美感",
+    "promptProse": "She crouches lightly beside a carved gothic stone gargoyle high atop a moonlit cathedral spire, extending her fingers gracefully to weave razor-thin glowing violet threads while looking away over the sprawling sleeping city. Fine violet energy lines crisscross cleanly past jagged pointed limestone finials and cold dew-dampened roof tiles. Drifting night mist, stray chipped stone flecks, and faint moonlit frost cling along the narrow stone ledge near her feet. Steep ribbed flying buttresses plunge downward across the left frame, while a vast glowing silver moon and misty medieval rooftops recede sharply into the deep right horizon. Stark silver moonlight contrasts sharply with electric violet thread glow as wind tugs fine wisps of fog past in a dramatic low-angle vertical wide shot with crisp depth of field.",
     "promptTokens": [
-      "cathedral spire",
-      "gargoyle",
-      "huge moon",
-      "night sky",
-      "magic threads",
-      "perched pose",
-      "fingers spread",
-      "lethal smirk",
-      "purple magic glow",
-      "moonlight",
-      "rim light",
-      "wide shot",
-      "soft fill light",
-      "illuminated city"
+      "crouching",
+      "perching",
+      "looking away",
+      "off-camera gaze",
+      "gothic cathedral spire",
+      "stone gargoyle",
+      "glowing violet threads",
+      "energy lines",
+      "limestone finials",
+      "damp slate roof",
+      "frost crystals",
+      "flying buttresses",
+      "full silver moon",
+      "sprawling night city",
+      "misty rooftops",
+      "night fog",
+      "high contrast moonlight",
+      "violet magic glow",
+      "dramatic shadows",
+      "vertical composition",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "dark fantasy"
     ],
-    "animaCaption": "Phosphorescent purple threads crisscross the moonlight behind her poised silhouette. Moonlight and the glowing threads illuminate her face, the spire and the city behind her.",
+    "animaCaption": "She crouches beside a stone gargoyle atop a towering gothic spire, guiding luminous violet energy threads while looking away over a moonlit city. Razor-thin glowing lines slice past jagged carved finials and damp slate shingles. Fine frost, drifting mist, and tiny stone chips mark the steep ledge near her feet. Steep flying buttresses plunge down the left side while a huge silver moon shines over distant misty rooftops on the right. Crisp moonlight clashes vividly with glowing violet threads in a low-angle vertical wide shot with rich depth of field.",
     "characterId": "epsilon_shadow",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.8,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved gothic stone gargoyle jutting from spire",
+        "bbox": [
+          0.58,
+          0.08,
+          0.86,
+          0.36
+        ]
+      },
+      {
+        "caption": "crisscrossing luminous violet magic threads",
+        "bbox": [
+          0.1,
+          0.62,
+          0.48,
+          0.94
+        ]
+      },
+      {
+        "caption": "glowing full moon over misty medieval skyline",
+        "bbox": [
+          0.12,
+          0.08,
+          0.34,
+          0.38
+        ]
+      }
+    ]
   }
 }

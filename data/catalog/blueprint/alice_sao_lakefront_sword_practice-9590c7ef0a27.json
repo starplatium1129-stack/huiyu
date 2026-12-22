@@ -1,44 +1,93 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_lakefront_sword_practice",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2001,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "alice_sao_lakefront_sword_practice",
     "characterId": "alice_sao",
-    "title": "爱丽丝 · 澄澈湖畔的晨雾剑舞",
+    "title": "爱丽丝 · 澄澈湖畔的晨雾休憩",
     "outfitId": "golden_integrity_knight_armor",
     "category": "骑士信仰",
-    "description": "薄雾弥漫的宁静湖畔，爱丽丝专心致志演练着整合骑士高超剑术，金光剑气在水面上激荡起晶莹水花与层层涟漪。",
-    "recommendedSize": "832x1216",
-    "location": "misty forest lake shore",
-    "action": "专心致志演练着整合骑士高超剑术，金光剑气在水面上激荡起晶莹水花与层层涟漪",
+    "description": "晨雾缭绕的森林湖畔，她单膝跪在浅滩光滑圆石旁轻拭剑锋，金色晨光穿过薄雾激荡出晶莹水花。",
+    "recommendedSize": "1536x960",
+    "location": "晨雾轻浮的森林湖畔浅水鹅卵石岸",
+    "action": "单膝跪于湖边平坦大石上，双手轻扶长剑低头凝视倒映晨曦的湖水。",
     "timeOfDay": "day",
-    "lighting": "ethereal morning light piercing through misty woodland canopy",
-    "camera": "medium_shot",
-    "mood": "专注坚毅",
-    "promptProse": "By the calm, misty edge of a forest lake at daybreak, Alice executes a flawless sword kata, the golden edge of her blade cutting through swirling water vapor.",
+    "lighting": "破晓金色阳光穿透淡青色湖雾，在水面波纹与金属剑刃上折射星芒。",
+    "camera": "略低角度四分之三广角抓拍，广阔湖面与远山森林展开纵深。",
+    "mood": "澄澈、庄重、宁静而蕴含骑士坚毅。",
+    "promptProse": "She kneels on one knee beside a misty forest lake shore, resting both palms on the hilt of a slender golden sword planted in wet gravel while looking down at ripples crossing the mirror surface. On a flat boulder close by rest a folded linen cloth, a strapped leather scabbard, and a brass canteen catching the soft dawn glint. Fine lakeside details scatter naturally around her, including glistening pebbles, beads of morning dew along reed blades, and stray mist ribbons curling off the water. To the left extends the calm expansive lake reflecting distant snow-dusted peaks, while dense evergreen pines bathed in sunlit haze anchor the background right. Warm golden dawn rays pierce blue lake mist to sparkle along metallic sword edges as gentle breezes bend the reeds, framed in a low-angle three-quarter view, candid shot with cinematic depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "braid",
-      "sword",
-      "lake",
-      "water",
-      "mist",
-      "forest",
-      "morning",
-      "dynamic pose",
-      "medium shot",
-      "dappled sunlight"
+      "misty forest lake",
+      "pebble shoreline",
+      "kneeling on one knee",
+      "looking down",
+      "golden sword hilt",
+      "leather scabbard",
+      "folded linen cloth",
+      "brass canteen",
+      "mirror water ripples",
+      "dewy reeds",
+      "wet smooth pebbles",
+      "drifting mist ribbons",
+      "evergreen pine forest",
+      "distant mountain peaks",
+      "dawn sunlight rays",
+      "cool blue haze",
+      "metallic glint",
+      "morning breeze",
+      "fantasy lakeside",
+      "serene resolve",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "lush atmosphere",
+      "warm cool contrast",
+      "crisp nature texture",
+      "soft morning fog"
     ],
-    "animaCaption": "Alice practicing an elegant sword strike by a misty forest lake at dawn.",
+    "animaCaption": "She kneels beside a misty lake shore, resting her hands on a golden sword hilt while looking down at calm ripples. A folded linen cloth, a leather scabbard, and a brass canteen lie cleanly on a nearby flat boulder. Wet rounded pebbles, dewy reed blades, and thin mist ribbons enrich the serene lakeshore edge. The wide mirror lake stretches left toward faint peaks, while hazy evergreen pines define the right background. Golden dawn shafts glitter on steel against cool blue mist, captured in a low-angle three-quarter candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "negativeTokens": []
+    "negativeTokens": [],
+    "mossCharacterBox": [
+      0.22,
+      0.27,
+      0.88,
+      0.57
+    ],
+    "mossObjects": [
+      {
+        "caption": "strapped leather scabbard and folded linen cloth on flat stone",
+        "bbox": [
+          0.64,
+          0.6,
+          0.82,
+          0.82
+        ]
+      },
+      {
+        "caption": "golden dawn mist curling softly across mirror lake surface",
+        "bbox": [
+          0.26,
+          0.04,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "tall dewy green lake reeds swaying gently near gravel shore",
+        "bbox": [
+          0.54,
+          0.1,
+          0.84,
+          0.24
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "waguri_bakery_window_sweet_wave",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1502,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "waguri_bakery_window_sweet_wave",
-    "title": "和栗薰子 · 烘焙课后的窗口招手",
+    "title": "和栗薰子 · 烘焙教室午后饼干",
     "category": "烘焙日常",
     "characterId": "waguri_kaoruko",
     "outfitId": "bakery_pastry_apron",
-    "description": "烘焙体验结束，薰子还穿着黄毛衣和棕围裙，站在教室临街窗口举起一袋自己做的饼干。黑紫色长发被方巾束好，她用空着的一只手轻轻挥挥，蓝眼里的笑意坦率明亮；这里是体验课堂，并非她家的店铺。",
-    "location": "烘焙体验教室临街窗口",
-    "action": "举起体验课做好的饼干袋，朝窗外轻轻挥手。",
+    "description": "阳光明亮的街边烘焙教室窗台前，她安坐在高脚木凳上，低头微笑着查看纸袋里刚烤好的酥脆饼干。",
+    "location": "烘焙体验教室临街玻璃窗前",
+    "action": "坐在窗边高脚木凳上低头轻捧牛皮纸饼干袋，嘴角泛起甜美笑意",
     "timeOfDay": "afternoon",
-    "lighting": "soft frontal daylight",
-    "camera": "medium shot",
-    "mood": "天使降临、极致治愈",
+    "lighting": "午后晴朗日光穿过明亮窗玻璃，照亮木质台面与浅金糕点",
+    "camera": "略高斜侧广角，前景饼干袋与烘焙器具清晰",
+    "mood": "甜美温暖",
     "sceneTags": [
       "baking_classroom",
       "window",
@@ -30,23 +30,40 @@
       "daylight",
       "medium_shot"
     ],
-    "promptProse": "She raises her homemade cookie bag in one hand and waves to the viewer outside with the other, smiling from the baking classroom window.",
+    "promptProse": "She perches happily on a wooden stool beside the sunlit counter of a neighborhood baking classroom, looking down with a gentle smile while holding a tied kraft paper bag filled with freshly baked golden cookies. Across the flour-dusted wood counter sit a wire cooling rack, a glass jar of brown sugar, and a small brass bell beside a neatly folded linen cloth. Warm workshop clutter includes a stray dusting of white flour near the corner, a stainless whisk resting on a ceramic plate, and handwritten recipe cards clipped beside a timer. Warm tiled walls and hanging copper pans fill the left side, while clear street-facing glass windows reveal sunlit tree branches across the right background. Bright honey afternoon sun balances cool indoor shadows as faint warmth rises from the pastries, framed in a slightly elevated three-quarter candid wide shot with soft bokeh.",
     "promptTokens": [
-      "twin braids",
-      "cookies",
-      "window",
-      "medium shot",
-      "holding cookie bag",
-      "waving",
-      "smile",
-      "classroom window",
-      "sunlight",
-      "soft lighting"
+      "perching on stool",
+      "looking down",
+      "baking classroom",
+      "wooden counter",
+      "kraft paper bag",
+      "baked golden cookies",
+      "wire cooling rack",
+      "glass sugar jar",
+      "folded linen cloth",
+      "flour dusting",
+      "stainless whisk",
+      "ceramic plate",
+      "recipe cards",
+      "kitchen timer",
+      "copper pans",
+      "tiled kitchen wall",
+      "street window",
+      "sunlit tree branches",
+      "warm honey sunlight",
+      "soft room shadows",
+      "wood grain",
+      "cozy bakery atmosphere",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "sweet warm mood",
+      "photo background"
     ],
     "negativeTokens": [
       "bakery cashier counter"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -54,6 +71,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She waves toward the viewer outside with her free hand."
+    "animaCaption": "She perches on a wooden stool beside a sunlit baking counter, looking down smiling at a paper cookie bag. A wire cooling rack, a glass sugar jar, and a folded linen cloth rest on the flour-dusted foreground table. A stray patch of flour, a stainless whisk, and clipped handwritten recipe cards add realistic kitchen detail. Hanging copper pans mark the left wall, while bright street windows show sunlit trees in the right background. Warm honey sunlight meets soft interior shadows in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tied kraft paper bag of golden cookies near a cooling rack",
+        "bbox": [
+          0.56,
+          0.16,
+          0.88,
+          0.44
+        ]
+      },
+      {
+        "caption": "copper pans hanging along a warm tiled left wall",
+        "bbox": [
+          0.06,
+          0.02,
+          0.52,
+          0.24
+        ]
+      },
+      {
+        "caption": "bright street-facing windows showing sunlit tree branches",
+        "bbox": [
+          0.06,
+          0.68,
+          0.6,
+          0.98
+        ]
+      }
+    ]
   }
 }

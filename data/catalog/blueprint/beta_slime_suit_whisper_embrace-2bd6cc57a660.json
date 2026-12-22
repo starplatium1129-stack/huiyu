@@ -1,46 +1,94 @@
 {
   "kind": "blueprint",
   "id": "beta_slime_suit_whisper_embrace",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2471,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "beta_slime_suit_whisper_embrace",
     "characterId": "beta_shadow",
     "outfitId": "slime_bodysuit",
-    "title": "贝塔 · 暗影身侧的史莱姆紧贴",
+    "title": "贝塔 · 荧光石廊中的低语驻足",
     "category": "暗夜密语",
-    "description": "昏暗地宫通道内，贝塔双手轻抱在胸前紧挨在暗影身侧。紧贴身躯的黑色史莱姆战服泛着微光，少女仰起小脸，湛蓝眼眸中满是温热的倾慕。",
-    "recommendedSize": "832x1216",
-    "location": "shadowy underground stone corridor with glowing crystal moss",
-    "action": "双手轻抱在胸前紧挨在暗影身侧，紧贴身躯的黑色史莱姆战服泛着微光，少女仰起小脸",
+    "description": "点缀青绿荧光苔藓的幽深石廊里，她轻倚在微凉的拱形石柱旁，双手安静合拢在身前，目光微微仰向天花板垂落的微光晶簇。",
+    "recommendedSize": "1536x960",
+    "location": "生长着荧光苔藓与晶簇的地下石砌走廊",
+    "action": "轻倚石廊拱柱双手合拢身前，目光微仰注视垂落晶光。",
     "timeOfDay": "night",
-    "lighting": "subtle blue magical ambiance highlighting sleek curves and alluring cleavage",
-    "camera": "close-up",
-    "mood": "温存与神圣",
-    "promptProse": "In a dark stone corridor, busty silver-haired Beta in tight black bodysuit gazes up at Shadow with adoring flushed eyes.",
+    "lighting": "岩壁青绿荧光与远端壁炬暖橙火光交错，石砖边缘泛出微湿反光",
+    "camera": "略低斜侧广角构图，拉长拱形石廊的纵深透视",
+    "mood": "神秘、轻柔、带着悄然秘语的氛围",
+    "promptProse": "She leans softly against a cool carved stone pillar inside an underground corridor, folding her hands gently near her collarbone while looking up and to the side toward clusters of softly glowing crystal moss. A small open notebook tied with twine, a tarnished brass pocket lantern resting on a low step, and scattered mineral shards sit near the pillar base. Damp puddles mirror flickering moss light across uneven flagstones, tiny root tendrils thread through mortar cracks, and faint chalk arrow marks point down the passage. On the left ribbed stone arches carry clusters of pale blue-green crystals, while the shadowed vaulted hallway narrows toward a distant glowing brazier in the right background. Ethereal cyan luminescence contrasts with warm amber firelight far down the hall as drifting spores shimmer midair, framed from a low-angle three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "dungeon",
-      "stone corridor",
-      "crystal moss",
-      "clasped hands",
+      "leaning against pillar",
       "looking up",
-      "blush",
-      "adoring expression",
-      "large breasts",
-      "blue light",
-      "dim lighting",
-      "soft lighting",
-      "from above",
+      "off-camera gaze",
+      "underground corridor",
+      "carved stone pillar",
+      "crystal moss",
+      "open notebook",
+      "brass lantern",
+      "mineral shards",
+      "damp puddles",
+      "uneven flagstones",
+      "mortar cracks",
+      "chalk marks",
+      "ribbed stone arches",
+      "pale crystals",
+      "vaulted hallway",
+      "distant brazier",
+      "drifting spores",
+      "cyan luminescence",
+      "amber firelight",
+      "wet stone reflections",
+      "low angle",
       "three-quarter view",
-      "close-up"
+      "wide shot",
+      "depth of field",
+      "dark fantasy",
+      "atmospheric mist"
     ],
     "negativeTokens": [],
-    "animaCaption": "Nestled close in the shadowy stone corridor, she clasps both hands gently at her chest and gazes up with flushed, devoted eyes. Faint blue light from crystal moss glints softly along her black slime suit.",
+    "animaCaption": "She leans against a carved stone pillar with folded hands, looking up toward glowing crystal moss. An open twine-tied notebook, a brass lantern, and mineral shards rest near the pillar base. Damp puddles mirror soft light across flagstones beside tiny roots and chalk arrow marks. Ribbed arches and pale crystals anchor the left, and the vaulted corridor narrows toward firelight rightward. Cyan luminescence meets distant amber firelight across wet flagstones in a low-angle three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "tarnished brass pocket lantern glowing on stone step",
+        "bbox": [
+          0.64,
+          0.1,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "carved pillar wrapped in glowing crystal moss",
+        "bbox": [
+          0.1,
+          0.04,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "distant amber brazier illuminating vaulted stone hall",
+        "bbox": [
+          0.28,
+          0.72,
+          0.58,
+          0.92
+        ]
+      }
+    ]
   }
 }

@@ -1,45 +1,93 @@
 {
   "kind": "blueprint",
   "id": "la_folia_hotel_suite_whisper_plan",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2198,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "la_folia_hotel_suite_whisper_plan",
     "characterId": "la_folia_rihavein",
     "outfitId": "regal_ballroom_emerald_gown",
-    "title": "拉·芙利亚 · 晚宴酒廊的耳畔低语",
+    "title": "拉·芙利亚 · 晚宴酒廊的夜景微语",
     "category": "浪漫约会",
-    "description": "国宾馆奢华套房长椅上，身穿祖母绿抹胸大礼服的王女侧坐在你身旁。她纤细如玉的脚尖轻蹭你的裤腿，凑近耳边用温热的气音述说让整个大陆震颤的双人蜜月计划。",
-    "recommendedSize": "832x1216",
-    "location": "opulent presidential hotel suite lounge",
-    "action": "她纤细如玉的脚尖轻蹭你的裤腿，凑近耳边用温热的气音述说让整个大陆震颤的双人蜜月计划",
+    "description": "俯瞰璀璨夜空的总统套房酒廊内，她斜靠在深色皮质软沙发扶手上，轻摇盛着琥珀香槟的水晶杯，目光悠远落向落地窗外灯海。",
+    "recommendedSize": "1536x960",
+    "location": "落地窗俯瞰璀璨都市夜色的豪华套房酒廊",
+    "action": "优雅斜倚在酒廊软沙发宽扶手上，指尖轻拈水晶杯沿，偏头望向窗外流光溢彩的城市夜景",
     "timeOfDay": "night",
-    "lighting": "crystal chandelier warm bokeh with midnight city lights outside",
-    "camera": "upper_body",
-    "mood": "温存与俏皮",
-    "promptProse": "Whispering cheekily in partner ear on a velvet sofa in an emerald gown, La Folia smiles with brilliant emerald eyes under crystal chandeliers.",
+    "lighting": "暖金壁灯映照桌面水晶与玻璃反光，巨大落地窗透入深蓝紫都市散景",
+    "camera": "略高侧角宽幅取景，奢华桌面与远方灯海层叠铺展",
+    "mood": "华丽、从容、暗夜酒廊里的浪漫默契",
+    "promptProse": "She reclines gracefully against the plush armrest of a low lounge sofa inside a dimly lit penthouse suite, looking away toward twinkling city lights while holding a sparkling crystal champagne flute lightly at her side. A sleek dark glass coffee table displays a silver ice bucket, a second untouched glass, and a small bowl of chilled fruit. Folded cocktail napkins, a resting brass room key, and condensation rings clutter the reflective tabletop surface. Floor-to-ceiling windows reveal sprawling glittering skylines across the right wall, while framed abstract artwork and warm sconces soften the left lounge corner. Warm amber wall glow clashes gently with cool indigo city bokeh as rising champagne bubbles shimmer subtly, captured from a slightly elevated candid wide shot.",
     "promptTokens": [
-      "penthouse",
-      "couch",
-      "whispering",
-      "ear whisper",
-      "tiara",
-      "emerald dress",
-      "teasing smile",
-      "upper body",
-      "chandelier",
-      "warm lighting",
-      "city lights",
-      "glowing",
-      "soft lighting"
+      "reclining",
+      "leaning on sofa",
+      "looking away",
+      "looking out window",
+      "off-camera gaze",
+      "plush lounge sofa",
+      "champagne flute",
+      "dark glass table",
+      "silver ice bucket",
+      "fruit bowl",
+      "cocktail napkins",
+      "brass key",
+      "condensation rings",
+      "floor-to-ceiling window",
+      "city skyline lights",
+      "warm wall sconce",
+      "abstract artwork",
+      "amber interior glow",
+      "indigo night bokeh",
+      "sparkling bubbles",
+      "glass reflections",
+      "slightly elevated angle",
+      "candid wide shot",
+      "depth of field",
+      "luxury suite",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "La Folia whispering intimately in an opulent ballroom gown on a velvet couch.",
+    "animaCaption": "She reclines against the plush armrest of a low lounge sofa in a penthouse suite, looking away toward city lights while holding a crystal champagne flute. A dark glass coffee table holds a silver ice bucket, another glass, and chilled fruit. Cocktail napkins, a brass key, and condensation rings rest on the dark surface. Tall windows reveal glittering skylines right while warm sconces line the shadowed left wall. Warm amber lamplight contrasts cool indigo city bokeh as bubbles glint softly, shot from an elevated candid wide angle.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "silver champagne ice bucket beside a bowl of chilled fresh fruit",
+        "bbox": [
+          0.58,
+          0.66,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "small glowing brass wall sconce softening the dark left corner",
+        "bbox": [
+          0.18,
+          0.06,
+          0.42,
+          0.22
+        ]
+      },
+      {
+        "caption": "tall glass window reflecting warm light over sprawling city bokeh",
+        "bbox": [
+          0.1,
+          0.72,
+          0.6,
+          0.96
+        ]
+      }
+    ]
   }
 }

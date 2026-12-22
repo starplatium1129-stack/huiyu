@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "taihou_moonlit_harbor_carrier_flightdeck",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1081,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "taihou_moonlit_harbor_carrier_flightdeck",
-    "title": "大凤 · 极夜港口的烈焰航母出击",
+    "title": "大凤 · 极夜港口的烈焰甲板",
     "category": "装母威仪",
     "characterId": "taihou_azur",
     "outfitId": "sakura_kimono",
     "coverageTags": [
       "carrier"
     ],
-    "description": "暗夜茫茫的要塞海面上，大凤立于自己巨大的重樱装甲航母飞行甲板之上。炽烈的红莲业火从甲板边缘升腾而起，引导着烈焰缭绕的舰载战机呼啸升空划破夜空。她站在烈火与狂风中心，双眸闪烁着狂热霸道的红芒——「重樱装甲航空母舰大凤，为了指挥官大人，将一切来犯之敌焚烧殆尽！」",
-    "location": "夜间深海航空母舰飞行甲板",
-    "action": "站在装甲甲板上扬起振袖号令战机起飞，周身红莲烈焰升腾，霸气凛然",
+    "description": "深夜开阔的航母飞行甲板上，她倚靠舰桥钢护栏侧身望向升腾的赤红焰火与深海浪涛，月色与火星交映壮阔海面。",
+    "location": "夜间深海航空母舰宽阔飞行甲板护栏边",
+    "action": "微倚飞行甲板金属护栏，单手轻抬指尖，侧目望向海面腾起的火光与战机航迹。",
     "timeOfDay": "深夜",
-    "lighting": "夜空冰冷月色与甲板升腾的滚滚红莲烈焰对冲",
-    "camera": "wide shot, low angle, flight deck scale visible",
-    "mood": "狂霸毁灭",
+    "lighting": "深蓝冷月光与赤红烈焰火光强烈交错，火星在湿润钢板上拉出长倒影。",
+    "camera": "略低角度广角斜拍，甲板跑道线一路延伸至远海星空。",
+    "mood": "凛然、热烈、壮阔而带有夜战史诗张力。",
     "sceneTags": [
       "aircraft_carrier",
       "flight_deck",
@@ -31,21 +31,74 @@
       "twintails",
       "ocean"
     ],
-    "promptProse": "Taihou raises a wide sleeve to signal launch from the armored flight deck; fiery aircraft climb behind her above red deck flames and the cold moonlit horizon.",
+    "promptProse": "She leans steadily against a heavy riveted steel guard rail along a carrier flight deck at night, resting one palm flat on the cold beam while looking sideways toward rising crimson embers over the water. Nearby sit an amber runway marker beacon, coiled heavy mooring rope, and a weathered steel tie-down hatch stamped with faint painted numerals. Rugged deck details surround her, including rain-slick painted lane stripes, scattered glowing ash flecks, and faint puddles reflecting the crimson flare. To the left extends the stark angled flight deck converging into dark ocean mist, while the towering steel island superstructure and distant harbor searchlights anchor the background right. Fiery orange sparks cut dramatically across deep indigo moonlight as sea wind whips glowing embers sideways, shot from a low-angle three-quarter view, candid wide shot with cinematic depth of field.",
     "promptTokens": [
-      "aircraft carrier",
-      "fire",
-      "aircraft",
-      "moonlight",
-      "low angle",
-      "wide shot",
-      "raised sleeve",
-      "signaling",
-      "aircraft launch",
-      "flight deck"
+      "aircraft carrier deck",
+      "riveted steel rail",
+      "leaning against rail",
+      "looking to the side",
+      "crimson embers",
+      "runway beacon light",
+      "coiled mooring rope",
+      "painted deck stripes",
+      "rain-slick steel",
+      "ash flecks",
+      "puddle reflection",
+      "angled flight deck",
+      "island superstructure",
+      "harbor searchlights",
+      "deep ocean mist",
+      "night sky",
+      "moonlight contrast",
+      "fiery orange sparks",
+      "indigo shadows",
+      "heavy sea wind",
+      "epic maritime mood",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "cinematic drama",
+      "sci-fi naval",
+      "dramatic lighting",
+      "metallic texture"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
-    "animaCaption": "She raises a wide sleeve to signal the aircraft lifting from the armored flight deck behind her."
+    "recommendedSize": "1536x960",
+    "animaCaption": "She leans against a riveted steel rail on a carrier flight deck, looking sideways at rising crimson embers above dark water. An amber runway beacon, coiled mooring rope, and painted deck hatches sit prominently in the foreground. Rain-slick lane stripes, glowing ash flecks, and small reflections add realistic texture across the steel deck. The long angled runway extends left into mist, while the island superstructure and searchlights anchor the background right. Fiery sparks clash with cool indigo moonlight in heavy wind, framed as a low-angle three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.27,
+      0.89,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "amber runway marker beacon glowing on rain-slick deck",
+        "bbox": [
+          0.6,
+          0.12,
+          0.78,
+          0.25
+        ]
+      },
+      {
+        "caption": "heavy coiled mooring rope near steel tie-down hatch",
+        "bbox": [
+          0.64,
+          0.62,
+          0.84,
+          0.82
+        ]
+      },
+      {
+        "caption": "towering steel carrier island superstructure lit by searchlights",
+        "bbox": [
+          0.1,
+          0.66,
+          0.56,
+          0.94
+        ]
+      }
+    ]
   }
 }

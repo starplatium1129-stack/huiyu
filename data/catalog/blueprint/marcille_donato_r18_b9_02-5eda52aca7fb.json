@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "marcille_donato_r18_b9_02",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1727,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "marcille_donato_r18_b9_02",
-    "title": "玛露希尔 · 地下矮人温汤水光湿身独奏",
+    "title": "地下矮人温汤的雾气夜息",
     "category": "水光湿身",
     "characterId": "marcille_donato",
-    "description": "在击退炎龙后的休整时刻。玛露希尔赤裸着身躯浸泡在清澈的温泉中，金发散落在水面上。单手在热水中抚弄着自己娇嫩的花核，精灵耳朵无力地耷拉着，眼角闪烁着疲惫与快感交织的水雾——「好想回地面吃正常的面包……可是……被莱欧斯碰过的地方……一直在发烫……」",
+    "description": "幽静的地底矮人遗迹温汤中，她微闭双眼斜靠在温热石阶边缘，长发漂浮在水面，静静感受雾气与暖泉。",
     "location": "地下五层矮人古遗迹温泉·夜",
-    "action": "斜靠矮人浴池金发浮水，尖耳耷拉手探水底自抚，委屈抽泣轻喘",
+    "action": "斜靠在石砌浴池边缘，双臂轻搭温热岩壁，偏头望向飘散水雾",
     "timeOfDay": "night",
-    "lighting": "liquid_reflection_lighting",
-    "camera": "intimate vertical medium shot",
-    "mood": "湿身水光与私密自持",
+    "lighting": "岩缝嵌灯与微光苔藓映出暖金与幽蓝交错的朦胧雾光",
+    "camera": "略高的斜侧三分之四广角抓拍，柔焦蒸汽景深",
+    "mood": "幽谧、温热、带着遗迹神秘感的夜晚",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,25 +30,38 @@
       "ruins",
       "dungeon"
     ],
-    "promptProse": "Marcille rests in the underground pool, her loose blonde hair floating on the surface, touching herself underwater with drooping ears and a tear on her cheek.",
+    "promptProse": "She reclines against the smooth carved stone ledge of an ancient underground hot spring, letting warm rippling water rise near her shoulders while looking away into the curling mist. Weathered dwarven masonry blocks surround the steaming pool edge beside a glowing oil lantern perched on a mossy step. A small wooden ladle, a folded pale linen cloth, and a ceramic flask rest together on the flat stone rim near her elbow. Towering carved stone arches curve upward along the left wall of the cavern, while dark subterranean tunnels and faint glowing moss crystals glimmer in the right background. Warm amber lantern light breaks through dense rising steam against deep indigo cavern shadows as gentle concentric ripples spread outward, framed from a slightly elevated three-quarter wide shot with soft depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
-      "pointed ears",
-      "masturbation",
-      "hand between legs",
-      "geothermal pool",
-      "cave",
-      "steam",
-      "floating hair",
-      "tears",
-      "water reflection",
-      "medium shot",
-      "soft lighting"
+      "reclining in hot spring",
+      "leaning against stone ledge",
+      "looking away",
+      "relaxed expression",
+      "underground hot spring",
+      "warm rippling water",
+      "rising steam",
+      "carved dwarven masonry",
+      "mossy stone steps",
+      "amber oil lantern",
+      "wooden ladle",
+      "folded linen cloth",
+      "ceramic flask",
+      "cavern arches",
+      "subterranean tunnel",
+      "glowing moss crystals",
+      "wet stone surface",
+      "warm lantern glow",
+      "deep indigo shadows",
+      "misty atmosphere",
+      "concentric water ripples",
+      "fantasy ruin",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "soft depth of field",
+      "tranquil night"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -74,6 +87,41 @@
       "hair down"
     ],
     "identityProseOverride": "Marcille Donato from Delicious in Dungeon, with loose long blonde hair, a high forehead, pointed ears and green eyes.",
-    "animaCaption": "Her loose hair floats on the underground pool around her drooping ears."
+    "animaCaption": "She reclines against the carved stone rim of an underground hot spring, looking away toward the curling vapor. Warm water, mossy dwarven blocks, and an oil lantern anchor the foreground ledge. A wooden ladle, folded linen cloth, and ceramic flask rest neatly beside her elbow. Massive carved stone arches rise to the left while shadowy cavern corridors and glowing moss fade into the right background. Amber lantern light pierces swirling steam against cool cave shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.26,
+      0.3,
+      0.78,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing amber oil lantern on mossy stone ledge",
+        "bbox": [
+          0.28,
+          0.1,
+          0.56,
+          0.26
+        ]
+      },
+      {
+        "caption": "folded linen cloth and wooden ladle on stone rim",
+        "bbox": [
+          0.64,
+          0.68,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "ancient carved dwarven stone arch in mist",
+        "bbox": [
+          0.06,
+          0.62,
+          0.5,
+          0.98
+        ]
+      }
+    ]
   }
 }

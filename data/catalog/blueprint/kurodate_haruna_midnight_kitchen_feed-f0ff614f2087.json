@@ -1,40 +1,91 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_midnight_kitchen_feed",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2121,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kurodate_haruna_midnight_kitchen_feed",
     "characterId": "kurodate_haruna",
     "outfitId": "penthouse_silk_bathrobe",
-    "title": "黑馆晴奈 · 深夜厨房的亲昵喂食",
+    "title": "黑馆晴奈 · 深夜大理石厨房浓汤",
     "category": "私密日常",
-    "description": "私人高层套房现代感十足的极简大理石厨房内，暖黄色射灯打在光洁的料理台上。晴奈换上了宽松的黑金丝绸睡袍，领口微敞露出动人的锁骨。她手持小银勺，轻轻舀起一勺冒着热气的特制浓汤送至老师唇边，眼眸中褪去了所有杀伐果断，只剩下少女般的娇媚与期待。",
-    "recommendedSize": "832x1216",
-    "location": "luxury penthouse modern marble kitchen",
-    "action": "她手持小银勺，轻轻舀起一勺冒着热气的特制浓汤送至老师唇边，眼眸中褪去了所有杀伐果断",
+    "description": "深夜静谧的现代大理石厨房中岛旁，她优雅端坐在高脚凳上，低头用银勺轻轻舀起热气袅袅的特制浓汤。",
+    "recommendedSize": "1536x960",
+    "location": "深夜现代大理石奢华厨房中岛",
+    "action": "坐在高脚凳上轻倚大理石中岛，低头用小银勺轻舀热气蒸腾的浓汤",
     "timeOfDay": "night",
-    "lighting": "warm focused spotlighting on marble kitchen counter",
-    "camera": "close-up",
-    "mood": "温存与俏皮",
-    "promptProse": "Leaning over a sleek marble kitchen counter in her loose black silk robe, Kurodate Haruna offers a silver spoon with a playful, heavily blushing smile.",
+    "lighting": "岛台上方低垂暖光吊灯聚拢光晕，与窗外深蓝都市夜色呼应",
+    "camera": "略高斜侧广角，前景餐具质感细腻",
+    "mood": "柔和精致",
+    "promptProse": "She sits poised on a cushioned barstool at a sleek white marble kitchen island late at night, looking down gently while lifting a small silver spoon full of steaming golden broth from a ceramic bowl. Across the gleaming stone counter rest a copper saucepan still faintly steaming, a wooden cutting board holding sliced green herbs, and a folded dark linen cloth. Refined domestic clutter includes two porcelain spice pinch bowls, fine droplets of condensation on a crystal water glass, and faint warm reflections rippling across stainless stove dials. Minimalist dark oak cabinetry fills the left wall, while tall frameless night windows frame twinkling penthouse city lights across the right background. Focused warm pendant light contrasts smoothly against cool indigo twilight shadows as soft vapor curls upward, framed in a slightly elevated three-quarter candid wide shot with rich depth of field.",
     "promptTokens": [
-      "holding spoon",
-      "feeding",
-      "kitchen",
-      "counter",
-      "blush",
-      "playful smile",
-      "warm lighting",
-      "night",
-      "close-up"
+      "sitting on barstool",
+      "looking down",
+      "marble kitchen island",
+      "silver spoon",
+      "steaming ceramic bowl",
+      "golden broth",
+      "copper saucepan",
+      "wooden cutting board",
+      "sliced green herbs",
+      "folded linen cloth",
+      "spice pinch bowls",
+      "crystal water glass",
+      "dark oak cabinetry",
+      "frameless night window",
+      "penthouse city lights",
+      "rising steam",
+      "warm pendant lighting",
+      "cool indigo shadows",
+      "polished stone reflections",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "refined cozy mood",
+      "smooth white marble",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Haruna offering a spoonful of delicacy with an alluring, playful smile in the kitchen.",
+    "animaCaption": "She sits on a barstool at a white marble island at night, looking down while lifting steaming broth on a spoon. A copper saucepan, sliced herbs on a wooden board, and a folded linen cloth occupy the foreground. Ceramic spice bowls, a crystal water glass, and stove dial reflections add refined midnight kitchen detail. Dark oak cabinets line the left, while frameless windows showcase distant city lights in the right background. Warm pendant light meets cool indigo shadows in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a steaming ceramic bowl and copper saucepan on white marble",
+        "bbox": [
+          0.58,
+          0.42,
+          0.88,
+          0.76
+        ]
+      },
+      {
+        "caption": "dark oak minimalist kitchen cabinets along the left wall",
+        "bbox": [
+          0.06,
+          0.02,
+          0.68,
+          0.24
+        ]
+      },
+      {
+        "caption": "tall frameless night windows glowing with city lights",
+        "bbox": [
+          0.06,
+          0.68,
+          0.58,
+          0.98
+        ]
+      }
+    ]
   }
 }

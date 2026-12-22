@@ -1,40 +1,97 @@
 {
   "kind": "blueprint",
   "id": "epsilon_morning_mirror_precise_measurement",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2521,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "epsilon_morning_mirror_precise_measurement",
     "characterId": "epsilon_shadow",
     "outfitId": "dressing_silk_chemise",
-    "title": "厄普西隆 · 晨起明镜的毫米级微调",
+    "title": "厄普西隆 · 晨起明镜的细致校验",
     "category": "绝密匠心",
-    "description": "清晨阳光透入的私密更衣室。厄普西隆站在立地全身镜前，神情严肃紧绷如同面对生死决战，双手十指流动着细密的魔力，将贴身史莱姆薄膜以毫米为单位细致按压聚拢，誓要维持神话般的完美轮廓。",
-    "recommendedSize": "832x1216",
+    "description": "晨光斜入的华丽起居室内，她坐在雕花梳妆台前的软垫圆凳上，指尖微凝幽蓝细光，侧首认真比对立镜边缘的刻度与笔记。",
+    "recommendedSize": "1536x960",
     "location": "sunlit private boudoir dressing chamber with full-length ornate mirror",
-    "action": "站在立地全身镜前，神情严肃紧绷如同面对生死决战，双手十指流动着细密的魔力",
+    "action": "坐在华丽梳妆台前的软凳上，侧身对着雕花落地镜与手写记录，指尖流转着微弱魔力光丝，神情专注严肃。",
     "timeOfDay": "morning",
-    "lighting": "crisp early morning daylight slanting through lace sheer curtains",
-    "camera": "medium_shot",
-    "mood": "私密与坚毅",
-    "promptProse": "Epsilon in a mint chemise stands before a boudoir mirror, with intense concentration using magic threads to adjust her slime body contours.",
+    "lighting": "柔和金白晨光透过高窗薄纱洒在镜面与金漆雕花上，映出微蓝的魔力辉光。",
+    "camera": "略高斜侧广角构图，兼顾梳妆台细节与落地镜反射景深。",
+    "mood": "严谨、幽谧、华贵",
+    "promptProse": "She sits upright on a velvet-cushioned stool before a gilded dressing table, looking to the side toward a tall ornate mirror while tracing faint blue arcane measurements along the edge of a silver caliper. A coiled brass measuring tape, an open leather ledger, and three cut-glass scent bottles sit arranged across the marble tabletop. Stray parchment scraps, a spilled silver pin dish, and a tipped porcelain inkwell add realistic clutter beside the candleholder. A draped arched window occupies the left wall, the tall gilded mirror anchors the right foreground, and plush canopy drapery fills the quiet background. Crisp morning sunbeams cut through warm indoor haze while swirling blue motes shimmer across a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "dressing room",
-      "standing mirror",
-      "magic",
-      "adjusting clothes",
-      "serious face",
-      "reflection",
-      "morning light",
-      "medium shot"
+      "sitting on stool",
+      "looking to the side",
+      "off-camera gaze",
+      "silver caliper",
+      "arcane glow",
+      "blue light motes",
+      "gilded dressing table",
+      "marble tabletop",
+      "ornate mirror",
+      "brass measuring tape",
+      "leather ledger",
+      "cut-glass bottles",
+      "parchment scraps",
+      "porcelain inkwell",
+      "pin dish",
+      "brass candlestick",
+      "arched window",
+      "sheer curtains",
+      "canopy drapery",
+      "parquet floor",
+      "morning sunbeams",
+      "dust motes",
+      "warm and cool light",
+      "specular reflections",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "fantasy chamber",
+      "intricate interior"
     ],
     "negativeTokens": [],
-    "animaCaption": "Epsilon diligently calibrating her slime body contours in front of her vanity mirror.",
+    "animaCaption": "Sitting upright on a cushioned stool by a gilded vanity, she looks to the side at a tall mirror while adjusting a silver caliper glowing faintly blue. A brass measuring tape, an open leather ledger, and glass bottles line the marble surface. Parchment slips, a small pin tray, and an inkwell scatter beside a brass candlestick. An arched window frames the left, the ornate mirror anchors the right, and soft drapery recedes behind. Cool magic glints meet warm sunlight as floating dust glows in a candid elevated wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.22,
+      0.27,
+      0.89,
+      0.59
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall gilded full-length mirror reflecting morning window light",
+        "bbox": [
+          0.09,
+          0.61,
+          0.9,
+          0.93
+        ]
+      },
+      {
+        "caption": "marble vanity tabletop with leather ledger and glass bottles",
+        "bbox": [
+          0.56,
+          0.04,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "arched window with translucent morning curtains on the left",
+        "bbox": [
+          0.05,
+          0.01,
+          0.56,
+          0.2
+        ]
+      }
+    ]
   }
 }

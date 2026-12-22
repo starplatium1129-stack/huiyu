@@ -1,42 +1,97 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_kitchen_receipt_checking",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2226,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "rossweisse_kitchen_receipt_checking",
     "characterId": "rossweisse",
     "outfitId": "bargain_shopper_apron",
-    "title": "罗丝薇瑟 · 厨房桌前的特卖小票核对",
+    "title": "罗丝薇瑟 · 厨房餐桌的特卖账单",
     "category": "现代日常",
-    "description": "阳光和煦的午后厨房餐桌旁，罗丝薇瑟围着粉色小碎花围裙，认真敲着计算器核对超市打折小票。被你从身后搂住时，她放下笔回头露出极甜的居家小妻子微笑。",
-    "recommendedSize": "832x1216",
+    "description": "午后温暖居家的厨房餐桌旁，她端坐在木椅上微微前倾，一手按住桌上拉长的超市小票，一手飞快轻点便携计算器，神情认真而节俭。",
+    "recommendedSize": "1536x960",
     "location": "warm cozy domestic kitchen and dining area",
-    "action": "围着粉色小碎花围裙，认真敲着计算器核对超市打折小票，被你从身后搂住时",
+    "action": "坐在餐桌木椅上俯身核对一长串超市特卖小票，右手熟练按动计算器按键，侧首仔细对照记账本上的预算数字。",
     "timeOfDay": "afternoon",
-    "lighting": "gentle afternoon sunlight filtering through kitchen curtains",
-    "camera": "medium_shot",
-    "mood": "温存与神圣",
-    "promptProse": "Sitting at a kitchen table with a calculator and bargain receipts, Rossweisse smiles with pure domestic joy as partner hugs her shoulders.",
+    "lighting": "明亮温和的午后窗光洒满浅木餐桌与灶台，瓷杯与金属锅具泛出柔和居家反光。",
+    "camera": "略高斜侧广角抓拍，将餐桌账单、购物袋与后方温馨厨房层次收入。",
+    "mood": "居家、认真、温馨",
+    "promptProse": "She sits upright in a wooden dining chair leaning slightly over a sunlit kitchen table, looking down intently at a long paper grocery receipt while tapping numbers on a compact plastic calculator. An open lined budget notebook, a red ballpoint pen, and a ceramic mug of cooled tea rest cleanly across the oak surface. Two overflowing kraft paper shopping bags with leafy greens peeking out, a stray coin pile, and a damp dishcloth lend authentic everyday realism. A bright curtained window illuminates the left counter, tidy cabinets and a stove anchor the right, and a humming refrigerator fills the warm background. Golden afternoon sunlight blends with soft kitchen lamp warmth as fine steam drifts past a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "kitchen",
-      "dining table",
-      "sitting",
+      "sitting at table",
+      "leaning forward",
+      "looking down",
+      "off-camera gaze",
       "calculator",
-      "holding pen",
-      "receipts",
-      "smiling",
-      "apron",
-      "warm lighting",
-      "medium shot"
+      "grocery receipt",
+      "budget notebook",
+      "ballpoint pen",
+      "ceramic mug",
+      "oak dining table",
+      "kraft shopping bags",
+      "leafy greens",
+      "loose coins",
+      "dishcloth",
+      "curtained window",
+      "kitchen counter",
+      "wooden cabinets",
+      "gas stove",
+      "refrigerator",
+      "domestic kitchen",
+      "afternoon sunlight",
+      "warm indoor light",
+      "soft reflections",
+      "everyday realism",
+      "photo background",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cozy home"
     ],
     "negativeTokens": [],
-    "animaCaption": "Rossweisse in apron checking grocery receipts happily at the kitchen table.",
+    "animaCaption": "Sitting at a sunlit kitchen table, she looks down earnestly at a long paper receipt while tapping a compact calculator. An open budget notebook, a red pen, and a ceramic tea mug sit neatly on the oak tabletop. Kraft grocery bags holding fresh greens, loose coins, and a folded dishcloth add lived-in clutter. A bright window frames the left, cabinets and a stove sit right, and a refrigerator anchors the rear. Warm afternoon light brightens soft shadows in a cozy elevated candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "compact calculator and long grocery receipt next to budget notebook",
+        "bbox": [
+          0.6,
+          0.62,
+          0.86,
+          0.86
+        ]
+      },
+      {
+        "caption": "two kraft paper shopping bags brimming with leafy greens on counter",
+        "bbox": [
+          0.46,
+          0.04,
+          0.84,
+          0.25
+        ]
+      },
+      {
+        "caption": "bright sunlit kitchen window draped with light linen curtains",
+        "bbox": [
+          0.05,
+          0.02,
+          0.44,
+          0.23
+        ]
+      }
+    ]
   }
 }

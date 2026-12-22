@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_r18_academy_bath",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 460,
   "createdAt": null,
-  "updatedAt": "2026-11-21T07:55:25.190699800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "浸泡在拉诺亚魔法学院石砌温水浴池中，双手轻柔梳理着湿润的发辫",
+    "action": "安静靠坐温水池石阶边，双手轻拢发梢，目光低垂望向平静水面。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "intimate medium shot, waterline view",
+    "camera": "略高四分之三广角抓拍，石柱与蒸汽拉出层次。",
     "category": "成人",
     "characterId": "roxy_migurdia",
-    "description": "弥漫着浓厚水雾的石砌大浴池里，洛琪希整个人浸在清澈的水中，水蓝色发丝漂浮在水面上。水流勾勒出她娇小玲珑却比例完美的雪白身躯，她红着脸把下半张脸埋入水中——「进、进来之前好歹先敲一下门啊……不过既然进来了，就只能麻烦你帮我擦背了。」",
+    "description": "静谧的魔法学院石砌浴室内，她靠在温热池水边缘低头轻梳湿润发梢，暖黄壁灯在蒸腾水雾中晕开柔和光圈。",
     "id": "roxy_migurdia_r18_academy_bath",
     "kreaStyleHint": "",
-    "lighting": "warm steam and soft lamplight",
-    "location": "魔法成人研修院浴室",
-    "mood": "小巧羞涩",
+    "lighting": "黄铜壁灯暖光在氤氲白雾里形成柔和光晕，水面倒映细碎金波。",
+    "location": "石砌学院温水池畔与壁灯水雾中",
+    "mood": "柔和、宁静、放松而带着书卷气的夜晚。",
     "negativeTokens": [
       "robe",
       "hat",
@@ -27,19 +27,38 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "bath_towels",
-    "promptProse": "Seen at water level, Roxy lowers the bottom half of her face into the bath, her blue hair floating around her; warm lamplight diffuses through the steam.",
+    "promptProse": "She rests calmly on a submerged stone ledge inside a warm arched academy bathhouse, gently smoothing her damp hair between her fingers while looking down at the rippling surface. On the dry marble rim sit a folded linen cloth, a small glass bottle of lavender bath oil, and a carved wooden comb resting on a ceramic soap dish. Authentic atmospheric clutter enriches the stone edge, including glistening condensation droplets, a floating wooden bath thermometer, and a stray candle stub glowing beside the drain edge. To the left rise fluted stone pillars topped by frosted arched windows catching cool night sky, while vaulted masonry ceilings and brass wall lanterns fade into warm mist across the background right. Amber lantern glow fractures across swirling water ripples against deep cool steam shadows, shot from a slightly elevated three-quarter view, candid wide shot with soft depth of field.",
     "promptTokens": [
-      "wet towel",
-      "bathing",
-      "wet hair",
-      "waterline",
-      "stone bath",
-      "steam",
-      "floating hair",
-      "warm lighting",
-      "medium shot"
+      "stone bathhouse",
+      "arched masonry ceiling",
+      "submerged stone ledge",
+      "leaning calmly",
+      "looking down",
+      "warm water",
+      "swirling steam",
+      "folded linen cloth",
+      "glass bath oil bottle",
+      "wooden comb",
+      "ceramic soap dish",
+      "condensation droplets",
+      "wooden thermometer",
+      "brass wall lantern",
+      "fluted stone pillars",
+      "frosted arched window",
+      "glowing candle",
+      "water ripples",
+      "amber light glow",
+      "cool night shadows",
+      "magical academy interior",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "peaceful solitude",
+      "wet stone texture",
+      "soft mist haze",
+      "quiet evening"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "academy_bath",
@@ -50,7 +69,42 @@
       "intimate"
     ],
     "timeOfDay": "夜晚",
-    "title": "洛琪希 · 成人研修院浴室",
-    "animaCaption": "She lowers the bottom half of her face into the bath as her hair floats around her."
+    "title": "洛琪希 · 学院石砌温水池的静谧夜晚",
+    "animaCaption": "She rests on a submerged stone ledge in a vaulted academy bathhouse, smoothing damp hair while looking down at warm water. A folded linen cloth, a glass bottle of bath oil, and a wooden comb sit cleanly along the marble rim. Condensation droplets, a floating wooden thermometer, and a small glowing candle bring quiet detail to the edge. Fluted pillars and frosted windows anchor the left, while masonry vaults and brass lanterns fade into right-hand mist. Amber lantern light glints across ripples amid cool steam shadows, captured in a slightly elevated three-quarter candid wide frame.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass wall lantern glowing softly through rising steam",
+        "bbox": [
+          0.18,
+          0.72,
+          0.42,
+          0.86
+        ]
+      },
+      {
+        "caption": "folded linen cloth and wooden comb on marble rim",
+        "bbox": [
+          0.62,
+          0.12,
+          0.78,
+          0.27
+        ]
+      },
+      {
+        "caption": "fluted stone pillar bordering frosted arched window",
+        "bbox": [
+          0.1,
+          0.03,
+          0.62,
+          0.18
+        ]
+      }
+    ]
   }
 }

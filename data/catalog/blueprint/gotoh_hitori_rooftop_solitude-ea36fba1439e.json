@@ -1,42 +1,57 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_rooftop_solitude",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1004,
   "createdAt": null,
-  "updatedAt": "2026-10-28T15:50:22.440360200+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "坐在天台长椅上咬着筷子凝望天空",
-    "camera": "medium shot, low angle",
+    "action": "缩坐在天台长椅边缘轻咬筷子，低头看着手中打开的便当盒。",
+    "camera": "略高俯拍斜侧广角，自然景深",
     "category": "校园日常",
     "characterId": "gotoh_hitori",
     "coverageTags": [
       "daily"
     ],
-    "description": "空旷安静的教学楼天台铁丝网旁，微风拂过蔚蓝天际。后藤一里坐在长椅上打开便当盒，微风掀动水手服的领巾，她咬着筷子望向远方的积雨云，享受着无拘无束的片刻独处——「不用看别人脸色的天台……是世界上最棒的秘密宝座。」",
+    "description": "晴朗白天的学校天台角落，她安静坐在长椅边缘轻咬木筷，微低着头望着眼前展开的便当盒与淡淡云影。",
     "id": "gotoh_hitori_rooftop_solitude",
-    "lighting": "明媚正午天光与开阔天际反光",
-    "location": "学校教学楼天台边缘",
-    "mood": "自在惬意",
+    "lighting": "明朗午后阳光照亮灰色水泥与铁丝网，长椅一侧落有清爽蓝灰树影。",
+    "location": "学校教学楼天台长椅",
+    "mood": "安静、内敛、日常",
     "negativeTokens": [],
     "outfitId": "shuka_summer_uniform",
-    "promptProse": "Her open lunch rests on her lap as she lightly holds the chopsticks between her lips, gazing past the rooftop fence at the clouds.",
+    "promptProse": "She sits slightly hunched at the quiet corner of a weathered painted wooden bench on a school rooftop, looking down shyly while nibbling on a wooden chopstick above an open bento lunchbox. Beside her rests a small zipped canvas lunch pouch, a capped green tea carton, and a scuffed dark guitar case leaning securely against the bench leg. Scattered stray rice grains, a folded plastic wrapper, and a few windblown dry leaves punctuate the sunlit concrete near her feet. On the left, tall galvanized chain-link fencing overlooks blue summer sky and drifting cumulus clouds, while an angled stairwell roof casts crisp slate shadows on the right. Bright daylight contrasts neatly with cool diagonal shade across a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
       "sitting",
-      "bench",
-      "bento",
-      "chopsticks",
-      "fence",
-      "rooftop",
-      "clouds",
-      "noon",
-      "from below",
-      "looking away",
+      "looking down",
+      "wooden bench",
+      "rooftop corner",
+      "open bento box",
+      "wooden chopsticks",
+      "lunch pouch",
+      "green tea carton",
+      "guitar case",
+      "chain-link fence",
+      "dry leaves",
+      "concrete deck",
+      "stairwell roof",
+      "cumulus clouds",
       "blue sky",
-      "medium shot",
-      "sunlight"
+      "crisp shadows",
+      "midday sunlight",
+      "quiet school",
+      "lunch break",
+      "diagonal shade",
+      "painted wood",
+      "weathered metal",
+      "solitude",
+      "calm afternoon",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "school_rooftop",
       "chainlink_fence",
@@ -48,9 +63,44 @@
       "wind_blown"
     ],
     "timeOfDay": "白天",
-    "title": "后藤一里 · 天台午休时光",
+    "title": "天台长椅上的午休独处",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "The open lunch rests on her lap, chopsticks lightly held between her lips."
+    "animaCaption": "She sits slightly hunched on a weathered wooden rooftop bench, looking down while nibbling a chopstick above an open bento box. A lunch pouch, green tea carton, and leaned dark guitar case sit beside her. Stray wrappers and dry leaves scatter across sunlit concrete. Tall chain-link fencing opens onto blue sky and clouds on the left, while a stairwell casts sharp shadows on the right. Crisp daylight meets cool shade in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark guitar case leaning against wooden bench",
+        "bbox": [
+          0.42,
+          0.1,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "green tea carton and lunch pouch on bench",
+        "bbox": [
+          0.58,
+          0.62,
+          0.78,
+          0.82
+        ]
+      },
+      {
+        "caption": "tall chain-link fence against bright summer sky",
+        "bbox": [
+          0.1,
+          0.04,
+          0.42,
+          0.34
+        ]
+      }
+    ]
   }
 }

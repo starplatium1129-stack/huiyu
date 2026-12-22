@@ -1,45 +1,97 @@
 {
   "kind": "blueprint",
   "id": "renge_tatami_kiseru_smoke_kaleidoscope_recline",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2358,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "renge_tatami_kiseru_smoke_kaleidoscope_recline",
     "characterId": "renge_mangekyou",
     "outfitId": "vermilion_mangekyou_kimono",
-    "title": "莲华 · 万华镜前的青烟萦绕",
+    "title": "莲华 · 幽暗榻榻米的万华镜烟雾",
     "category": "日常陪伴",
-    "description": "昏暗的和室中央，鎏金的万华镜静静散发着幽微的光芒。莲华斜倚在朱红色的榻榻米案几旁，指尖拈着青铜烟管轻吐出一缕薄雾，赤瞳在袅袅青烟后带着看透一切的戏谑浅笑。",
-    "recommendedSize": "832x1216",
+    "description": "幽静微暗的古老旅馆和室内，她斜倚在朱红漆木矮几旁，指尖轻拈一支古铜长烟管，侧首静观淡青薄雾袅袅缭绕过黄铜万华镜表面。",
+    "recommendedSize": "1536x960",
     "location": "dim shadowy ryokan tatami chamber with antique brass kaleidoscope on lacquer table",
-    "action": "斜倚在朱红色的榻榻米案几旁，指尖拈着青铜烟管轻吐出一缕薄雾",
+    "action": "斜靠在朱红漆木矮几旁，一手轻搭案几边缘，一手拈着青铜烟管，眼神慵懒而深邃地望着桌上的黄铜万华镜与浮动青烟。",
     "timeOfDay": "night",
-    "lighting": "warm flickering paper lantern and glowing kaleidoscope gems casting jewel patterns",
-    "camera": "medium_shot",
-    "mood": "幽邃",
-    "promptProse": "Lounging on tatami in a rich vermilion kimono, Renge blows scented curls of smoke from her pipe, watching through mysterious ruby eyes.",
+    "lighting": "一盏昏黄地灯与纸拉门透出的清冷月光交织，淡青烟缕在明暗之间柔和散开。",
+    "camera": "略低斜侧广角构图，透过案几万华镜与烟雾构建纵深幽谧感。",
+    "mood": "迷离、典雅、幽寂",
+    "promptProse": "She reclines languidly on woven tatami mats beside a low vermilion lacquer table in a shadowed ryokan room, looking to the side toward an antique brass kaleidoscope while resting a slender bronze kiseru pipe between her fingers. A small ceramic incense dish, a glazed teapot, and a folded linen cloth sit gracefully across the polished red lacquer surface. Faint drifting ribbons of pale blue smoke, stray ash flecks, and aged mat grain enrich the quiet interior. Translucent shoji screens glow dimly with moonlight on the left, a dark wooden alcove pillar anchors the right, and a hanging ink scroll recedes into the shadowy background. Warm amber floor lantern glow collides with cool silver moonlight as curling smoke floats past a low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "tatami",
-      "holding pipe",
-      "kiseru",
-      "smoke",
-      "kaleidoscope",
       "reclining",
-      "mysterious smile",
-      "lantern light",
-      "medium shot",
-      "paper lantern",
-      "warm ambient light",
-      "lacquer table",
-      "soft shadows"
+      "leaning on table",
+      "looking to the side",
+      "off-camera gaze",
+      "brass kaleidoscope",
+      "bronze kiseru pipe",
+      "vermilion lacquer table",
+      "tatami mats",
+      "incense dish",
+      "glazed teapot",
+      "folded linen cloth",
+      "drifting smoke",
+      "blue smoke ribbons",
+      "shoji screens",
+      "moonlight glow",
+      "wooden alcove pillar",
+      "ink scroll",
+      "ryokan chamber",
+      "floor lantern",
+      "amber glow",
+      "silver moonlight",
+      "warm and cool contrast",
+      "shadowy interior",
+      "mystic atmosphere",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "historic japanese",
+      "serene mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Renge smoking her slender kiseru pipe beside an ornate kaleidoscope on tatami. Lantern light reveals her face, the pipe and the kaleidoscope on the lacquer table.",
+    "animaCaption": "Reclining on tatami mats beside a vermilion lacquer table, she looks to the side at a brass kaleidoscope while holding a slender bronze pipe. An incense dish, a glazed teapot, and a folded cloth sit on the polished red surface. Wisps of blue-gray smoke and faint ash detail the quiet room. Moonlit shoji screens line the left, a dark timber pillar anchors the right, and an ink scroll fades behind. Warm lantern light meets cool moonlight in a serene low-angle candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.61
+    ],
+    "mossObjects": [
+      {
+        "caption": "antique brass kaleidoscope resting on polished vermilion lacquer table",
+        "bbox": [
+          0.58,
+          0.62,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "moonlit translucent shoji screen framing the left ryokan wall",
+        "bbox": [
+          0.06,
+          0.01,
+          0.68,
+          0.24
+        ]
+      },
+      {
+        "caption": "glowing low floor paper lantern casting amber light near table edge",
+        "bbox": [
+          0.64,
+          0.1,
+          0.89,
+          0.26
+        ]
+      }
+    ]
   }
 }

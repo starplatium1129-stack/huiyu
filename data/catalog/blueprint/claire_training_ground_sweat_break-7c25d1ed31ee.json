@@ -1,42 +1,97 @@
 {
   "kind": "blueprint",
   "id": "claire_training_ground_sweat_break",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2486,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "claire_training_ground_sweat_break",
     "characterId": "claire_kagenou",
     "outfitId": "midgar_academy_uniform",
-    "title": "克莱尔 · 晨曦剑术训练场的微汗喘息",
+    "title": "克莱尔 · 晨曦训练场的微汗歇息",
     "category": "晨曦剑影",
-    "description": "清晨的学院演武场草坪上，克莱尔将重剑插入地面，一手擦拭着颈间细汗。晨光勾勒出高马尾与挺拔脊背的优美弧线，转头望向来人时神采奕奕。",
-    "recommendedSize": "832x1216",
+    "description": "清晨薄雾未散的草地训练场中，她半跪在石拱廊旁的草坡上休息，重剑斜插在湿润泥土里，侧首望向远处的石柱长影，用折叠亚麻布轻拭颈侧细汗。",
+    "recommendedSize": "1536x960",
     "location": "dewy morning grassy training field flanked by medieval stone arches",
-    "action": "将重剑插入地面，一手擦拭着颈间细汗，晨光勾勒出高马尾与挺拔脊背的优美弧线",
+    "action": "半跪在训练场草地上歇息，一手轻扶插在泥土里的重剑剑柄，另一手拿着折叠亚麻布擦拭额角与颈侧汗珠，目光投向侧面晨光中的石拱。",
     "timeOfDay": "morning",
-    "lighting": "crisp golden morning sunlight illuminating athletic ponytail and dewy grass",
-    "camera": "medium_shot",
-    "mood": "朝气蓬勃",
-    "promptProse": "On a grassy training field at dawn, black-haired ponytail Claire leans on her sword hilt and wipes sweat with a confident smile.",
+    "lighting": "斜射的金色晨曦穿过中世纪石拱，在湿润草叶与石面留下冷暖交错的长影与轻盈逆光。",
+    "camera": "略微抬高的四分之三角度广角抓拍，前景虚化草叶，景深层次分明。",
+    "mood": "凛冽、自律、松弛",
+    "promptProse": "She kneels on one knee across the dewy grass beside a heavy broadsword planted upright in dark soil, looking to the side toward the sunlit stone arches while dabbing perspiration with a folded linen cloth. Near her resting hand lie a wooden water canteen, a notched training whetstone, and a coiled hemp rope. Scuffed boot tracks, scattered dandelion stems, and a slightly tilted wooden target frame mark the worn practice yard. Medieval limestone arches line the left edge, an open rolling meadow stretches across the right, and mist-draped cypress trees close the far background. Low golden sunrise slices across cool blue shade as drifting pollen floats past a slightly elevated three-quarter view, candid wide shot, shallow depth of field.",
     "promptTokens": [
-      "outdoors",
-      "morning",
-      "training ground",
-      "holding sword",
-      "sweat",
-      "wiping sweat",
-      "confident",
-      "medium shot",
-      "morning sunlight",
-      "warm lighting"
+      "kneeling",
+      "one knee",
+      "looking to the side",
+      "off-camera gaze",
+      "resting",
+      "broadsword in ground",
+      "folded linen cloth",
+      "wooden water canteen",
+      "whetstone",
+      "hemp rope",
+      "wooden target frame",
+      "dewy grass",
+      "dark soil",
+      "dandelion stems",
+      "scuffed turf",
+      "medieval stone arches",
+      "limestone pillars",
+      "rolling meadow",
+      "cypress trees",
+      "morning mist",
+      "golden sunrise",
+      "long shadows",
+      "backlit mist",
+      "drifting pollen",
+      "cool blue shade",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "fantasy training ground",
+      "detailed environment"
     ],
     "negativeTokens": [],
-    "animaCaption": "Taking a refreshing breath with a gentle flush after morning sword practice on the grounds.",
+    "animaCaption": "Kneeling on one knee beside a broadsword driven into dewy earth, she looks to the side toward morning light while holding a folded linen cloth. A wooden canteen, a rough whetstone, and a coiled rope sit near her feet on the grass. Mud scuffs, crushed clover, and a leaning wooden practice post scatter across the worn turf. Limestone arches border the left, sunlit pasture opens to the right, and hazy trees fill the rear. Warm dawn beams pierce cool shadows while mist drifts across a candid elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy broadsword planted vertically in dark damp soil",
+        "bbox": [
+          0.36,
+          0.18,
+          0.86,
+          0.31
+        ]
+      },
+      {
+        "caption": "wooden water canteen and whetstone resting on dewy grass",
+        "bbox": [
+          0.74,
+          0.63,
+          0.91,
+          0.79
+        ]
+      },
+      {
+        "caption": "weathered medieval limestone arch pillar on the left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.82,
+          0.21
+        ]
+      }
+    ]
   }
 }

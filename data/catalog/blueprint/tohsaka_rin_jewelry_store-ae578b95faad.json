@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_jewelry_store",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 151,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "tohsaka_rin_jewelry_store",
-    "title": "远坂凛 · 珠宝店",
+    "title": "远坂凛 · 珠宝店展柜前的凝神端详",
     "category": "现代日常",
     "characterId": "tohsaka_rin",
-    "description": "高档商业街珠宝专柜明亮的射灯下，凛正两眼发光地趴在展示柜玻璃前，极其认真地评估着一枚顶级未加工红宝石的魔力储量与净度——「这颗宝石的纯度和折射率简直无可挑剔！要是能用来刻印高阶诅咒……啊，价格竟然有这么多零？！」",
-    "location": "商场珠宝店",
-    "action": "认真端详展示柜里的宝石",
+    "description": "白昼的现代商场珠宝店内，她轻靠在低矮的玻璃展示柜前微倾身体，托腮细看绒布托盘里闪烁微光的切面宝石。",
+    "location": "现代商场珠宝精品店",
+    "action": "双手轻搭玻璃展示柜边缘俯身靠看，单手轻点下巴，目光专注停留在红色宝石切面上",
     "timeOfDay": "白天",
-    "lighting": "明亮柜台灯",
-    "camera": "medium shot",
-    "mood": "傲娇专注",
+    "lighting": "展柜内高色温射灯打亮璀璨火彩，与店外柔和暖白的通道光线形成精致对比",
+    "camera": "微俯四分之三宽幅构图，突出玻璃折射与首饰陈列纵深",
+    "mood": "专注、精致、从容自信",
     "sceneTags": [
       "jewelry_counter",
       "glass_display",
@@ -29,33 +29,71 @@
       "counter_light",
       "medium_shot"
     ],
-    "promptProse": "Rin studies the uncut ruby with both palms on the counter, the display lamp lighting its rough facets.",
+    "promptProse": "She leans gently over a polished glass jewelry display counter, resting her chin lightly on one hand while looking down intently at a crimson faceted gem nestled inside a dark velvet tray. Small acrylic price risers, a brass magnifying loupe, and a folded linen polishing pad sit aligned across the glass top. Subtle fingerprint smudges near the rail, stray lint specks, and a neat leather brochure clutter the counter edge. On the left, tall mirrored wall panels reflect warm recessed spotlights, while on the right, frosted boutique doors open toward blurred daylight shoppers in the mall corridor. Crisp white showcase beams contrast with amber marble shadows across shimmering reflections in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
       "leaning forward",
-      "hands on counter",
-      "display case",
-      "ruby",
-      "gemstone",
       "looking down",
-      "raised eyebrow",
-      "focused",
-      "jewelry shop",
-      "indoors",
-      "bright lighting",
-      "spotlight",
-      "medium shot",
-      "three-quarter view"
+      "glass display counter",
+      "crimson gemstone",
+      "velvet tray",
+      "brass loupe",
+      "polishing pad",
+      "price risers",
+      "leather brochure",
+      "mirrored wall",
+      "frosted glass doors",
+      "marble floor",
+      "jewelry boutique",
+      "mall corridor",
+      "spotlight beams",
+      "refracted light",
+      "amber shadows",
+      "polished reflections",
+      "subtle dust",
+      "refined elegance",
+      "focused expression",
+      "modern interior",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "readable price labels"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "light_novel_cover",
     "animaStyleHint": "light_novel_cover",
     "outfitId": "red_turtleneck",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Leaning eagerly over the glass jewelry counter with both palms planted on the edge, she examines an uncut ruby with sharp eyes and a raised brow. Crisp showcase spotlights glint off the raw crimson facets below her."
+    "animaCaption": "She leans over a glass jewelry counter resting her chin on one hand, looking down closely at a crimson gem in a dark velvet tray. Price risers, a brass loupe, and a polishing pad sit neatly nearby. Faint smudges, lint specks, and a leather brochure clutter the edge. Mirrored walls brighten the left, while frosted doors lead rightward toward daylight shoppers. Crisp showcase lights contrast with warm marble shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Illuminated velvet tray with faceted crimson gem and brass loupe",
+        "bbox": [
+          0.58,
+          0.24,
+          0.86,
+          0.6
+        ]
+      },
+      {
+        "caption": "Tall mirrored wall panels reflecting warm boutique spotlights",
+        "bbox": [
+          0.1,
+          0.04,
+          0.64,
+          0.26
+        ]
+      }
+    ]
   }
 }

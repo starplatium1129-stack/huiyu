@@ -1,40 +1,95 @@
 {
   "kind": "blueprint",
   "id": "irina_street_corner_running_hug",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2222,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "irina_street_corner_running_hug",
     "characterId": "irina_shidou",
     "outfitId": "kuoh_academy_uniform",
-    "title": "紫藤伊莉娜 · 黄昏街角的飞扑相拥",
+    "title": "紫藤伊莉娜 · 黄昏街角的夕阳驻足",
     "category": "日常约会",
-    "description": "放学后的黄昏十字路口，金红夕阳染红了街景。伊莉娜远远望见你，欢呼着飞奔过来一把扑进你的怀中，书包甩在身后，整个人挂在你身上开心地蹭着你的脸颊。",
-    "recommendedSize": "832x1216",
-    "location": "sunset urban street intersection near park",
-    "action": "伊莉娜远远望见你，欢呼着飞奔过来一把扑进你的怀中，书包甩在身后",
+    "description": "落日余晖染橘的街角公园旁，她轻靠在红白斑驳的栏杆边微微前倾，手中拎着放学提包轻晃，目光满含笑意望向被夕阳拉长的十字路口。",
+    "recommendedSize": "1536x960",
+    "location": "夕阳染橘的城市街角路口与公园护栏旁",
+    "action": "轻靠公园铁质护栏微微前倾，目光望向金色余晖中的街角。",
     "timeOfDay": "sunset",
-    "lighting": "warm nostalgic golden hour sunset glow washing over street",
-    "camera": "cowboy_shot",
-    "mood": "温存与神圣",
-    "promptProse": "Running and leaping into partner arms at a sunset street corner, Irina giggles with pure joy, nuzzling his cheek affectionately.",
+    "lighting": "浓烈的橙金日落逆光洒满街面与树梢，沥青路面泛起温暖余光",
+    "camera": "略低斜侧广角抓拍，将十字路口、电线杆与绚丽晚霞尽收眼底",
+    "mood": "灿烂、温暖、洋溢放学后的轻快喜悦",
+    "promptProse": "She leans lightly forward against a low painted metal railing beside a quiet urban street corner, resting one hand on the warm top bar while looking away down the sun-drenched crosswalk. A canvas shoulder bag swung neatly beside her hip, a glowing pedestrian signal box, and a small potted geranium perched near the curb ledge anchor the foreground. Wind-blown ginkgo leaves scatter along painted white stripes, faint chalk doodles mark the concrete sidewalk, and a forgotten paper leaflet catches against the fence base. On the left leafy park trees cast golden dappled shadows over a wooden bench, while utility poles, distant commuter buses, and vivid orange-pink sunset clouds stretch across the right background. Warm amber sunset backlight clashes with cool violet building shadows as drifting hair strands catch bright rim light, framed from a low-angle three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "street",
-      "sunset",
-      "running hug",
-      "embracing",
-      "nuzzling",
-      "happy smile",
-      "golden hour",
-      "cowboy shot"
+      "photo background",
+      "leaning against rail",
+      "looking away",
+      "off-camera gaze",
+      "metal railing",
+      "street corner",
+      "crosswalk",
+      "canvas shoulder bag",
+      "signal box",
+      "potted geranium",
+      "ginkgo leaves",
+      "chalk doodles",
+      "paper leaflet",
+      "concrete sidewalk",
+      "park trees",
+      "wooden bench",
+      "utility poles",
+      "sunset clouds",
+      "orange-pink sky",
+      "amber backlight",
+      "violet shadows",
+      "rim lighting",
+      "warm glow",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "candid framing"
     ],
     "negativeTokens": [],
-    "animaCaption": "Irina leaping into partner arms with an energetic hug at a sunset street corner.",
+    "animaCaption": "She leans forward against a painted metal railing beside a street corner, looking down the crosswalk. A canvas shoulder bag, a pedestrian signal box, and a potted geranium anchor the foreground. Ginkgo leaves scatter on white stripes beside faint sidewalk chalk and a drifting leaflet. Leafy park trees anchor the left, and utility poles with glowing sunset clouds stretch rightward. Warm amber sunset backlight meets cool violet building shadows in a low-angle three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing pedestrian signal box beside sunlit crosswalk",
+        "bbox": [
+          0.14,
+          0.72,
+          0.66,
+          0.92
+        ]
+      },
+      {
+        "caption": "leafy park trees framing shaded wooden bench",
+        "bbox": [
+          0.1,
+          0.02,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "canvas shoulder bag resting near painted metal rail",
+        "bbox": [
+          0.56,
+          0.16,
+          0.82,
+          0.34
+        ]
+      }
+    ]
   }
 }

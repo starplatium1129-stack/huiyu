@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "taihou_evening_banquet_balcony_toast",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1079,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "taihou_evening_banquet_balcony_toast",
-    "title": "大凤 · 盛宴露台的月下独酌",
+    "title": "悬崖城堡露台的月下举杯",
     "category": "奢华晚宴",
     "characterId": "taihou_azur",
     "outfitId": "forbidden_banquet",
     "coverageTags": [
       "gala"
     ],
-    "description": "高耸于悬崖军港之上的欧式迎宾馆宴会露台，夜风吹拂着白色帷幔。大凤身着露背深红丝绒晚礼服，单手轻托郁金香香槟杯，背对着满天繁星与下方喧嚣的港口灯火。她微微侧过无瑕的后背，美背线条一路凹陷至腰窝，回眸举杯邀约——「嘈杂的人群太碍眼了……大凤只要能和指挥官大人在这月色下单独共饮，就足够了。」",
+    "description": "夜晚悬崖城堡的露天大理石露台上，她轻倚在汉白玉护栏边，指尖轻晃晶莹香槟杯，偏头静望海面洒满的银白月辉。",
     "location": "悬崖城堡宴会厅露天大理石露台",
-    "action": "手举香槟杯倚靠汉白玉护栏回眸，露背晚礼服展现无瑕背部与曼妙腰臀",
+    "action": "斜倚在汉白玉护栏旁，单手轻举香槟高脚杯，侧脸望向月光海面",
     "timeOfDay": "夜晚",
-    "lighting": "皎洁圆月与露台银质蜡烛台摇曳的冷暖交织",
-    "camera": "cowboy shot, rear 3/4 view, open back focus",
-    "mood": "高贵迷离",
+    "lighting": "宴会厅拱门漏出璀璨暖金灯辉，与外侧幽蓝月夜海景交相辉映",
+    "camera": "略高的斜侧三分之四广角抓拍，华美浅景深",
+    "mood": "奢华、优雅、略带孤傲的盛宴之夜",
     "sceneTags": [
       "balcony",
       "banquet",
@@ -31,20 +31,73 @@
       "moonlight",
       "harbor_view"
     ],
-    "promptProse": "Taihou rests one hand on the terrace railing, raising champagne toward the viewer over her shoulder; candlelight warms red velvet beneath moonlit drapes, harbor lights below.",
+    "promptProse": "She leans gracefully against a carved white marble balustrade overlooking a moonlit cliffside sea, gently tilting a slender crystal champagne flute while looking away toward the shimmering tide. Warm golden light spills across polished stone tiles from towering arched banquet doors beside a small silver ice bucket. Scattered ivory rose petals, a brass candleholder, and a folded linen napkin rest on the wide marble coping stone nearby. Ornate stone columns framed by trailing ivy anchor the left archway, while deep sapphire ocean waves glitter beneath a pale full moon and distant headland lanterns on the right. Rich amber chandelier warmth contrasts dramatically against cool silvery coastal night shadows as gentle breeze moves nearby ivy leaves, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "champagne",
-      "looking back",
-      "terrace",
-      "moonlight",
-      "cowboy shot",
-      "hand on railing",
-      "holding glass",
-      "harbor lights",
-      "candlelight"
+      "leaning against balustrade",
+      "holding champagne flute",
+      "looking away",
+      "poised expression",
+      "cliffside castle balcony",
+      "white marble railing",
+      "arched banquet doors",
+      "chandelier glow",
+      "silver ice bucket",
+      "ivory rose petals",
+      "brass candleholder",
+      "folded linen napkin",
+      "polished marble floor",
+      "stone columns",
+      "trailing ivy",
+      "moonlit ocean",
+      "pale full moon",
+      "distant headland lights",
+      "warm amber light",
+      "cool silver shadows",
+      "gentle sea breeze",
+      "opulent night",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "elegant evening"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
-    "animaCaption": "One hand rests on the railing while the other raises champagne over her shoulder toward the viewer."
+    "recommendedSize": "1536x960",
+    "animaCaption": "She leans against a white marble balcony railing holding a crystal champagne flute, looking away toward the moonlit sea. Tall arched banquet doors, polished stone tiles, and a silver ice bucket anchor the terrace foreground. Rose petals, a brass candleholder, and a folded napkin rest quietly along the coping stone. Ivy-draped stone columns rise left while glittering ocean waves and a pale moon fill the right background. Warm golden ballroom glow contrasts with cool silver night shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "silver champagne ice bucket near balcony edge",
+        "bbox": [
+          0.6,
+          0.12,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "tall glowing arched doorway to the banquet hall",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "moonlit ocean waves beneath pale night sky",
+        "bbox": [
+          0.12,
+          0.66,
+          0.64,
+          0.98
+        ]
+      }
+    ]
   }
 }

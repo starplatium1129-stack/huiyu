@@ -1,40 +1,96 @@
 {
   "kind": "blueprint",
   "id": "alpha_office_tea_break_smile",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2468,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "alpha_office_tea_break_smile",
     "characterId": "alpha_shadow",
     "outfitId": "white_evening_dress",
-    "title": "阿尔法 · 指挥官书房的红茶片刻",
+    "title": "阿尔法 · 书房壁炉畔的红茶片刻",
     "category": "日常温情",
-    "description": "温暖壁炉火光映照着书房的大理石案几。阿尔法端着精致骨瓷茶杯递到身前，纯白露背长裙衬托着优雅温婉的身段，唇角勾起唯有独处时才会展露的会心笑意。",
-    "recommendedSize": "832x1216",
-    "location": "luxurious commander office with roaring stone fireplace and velvet drapery",
-    "action": "端着精致骨瓷茶杯递到身前，纯白露背长裙衬托着优雅温婉的身段",
+    "description": "壁炉火焰跃动的奢华书房内，她轻靠在雕花橡木书桌边，双手捧着盛满琥珀色红茶的骨瓷茶杯，目光安静垂落在袅袅升起的热气上。",
+    "recommendedSize": "1536x960",
+    "location": "燃着石质壁炉的奢华木质书房",
+    "action": "轻靠橡木书桌双手捧着骨瓷茶杯，目光低垂注视茶汤热气。",
     "timeOfDay": "night",
-    "lighting": "warm amber fireplace glow highlighting delicate bare shoulders and radiant blonde locks",
-    "camera": "medium_shot",
-    "mood": "温存与治愈",
-    "promptProse": "Sitting beside a fireplace in a white backless gown, blonde Alpha offers a steaming teacup with a fond gentle smile.",
+    "lighting": "跳跃的橙红壁炉暖光与深色天鹅绒帷幕及窗外冷月色相映",
+    "camera": "略高斜侧广角构图，舒展呈现壁炉、书架与厚重木桌的暖意",
+    "mood": "温婉、从容、令人安心的深夜静谧",
+    "promptProse": "She leans lightly against the corner of a carved mahogany writing desk in a grand hearth-lit study, cradling a delicate bone-china teacup and saucer while looking down at swirling steam above the amber tea. A silver teapot, a small porcelain sugar bowl, and a leather-bound ledger open to inked columns rest beside her forearm on the polished wood. A dropped brass letter opener sits next to a stack of ribbon-tied envelopes, faint wax drips crust a tall candlestick, and reading bookmarks poke from layered folios. On the left a roaring stone fireplace glows beneath dark paneled shelves, while heavy velvet drapery frames tall mullioned windows overlooking misty night grounds in the right background. Rich golden hearth light contrasts with cool blue window reflections across glossy wood as embers drift upward, framed in a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "indoors",
-      "fireplace",
-      "warm lighting",
-      "teacup",
+      "leaning against desk",
+      "looking down",
+      "off-camera gaze",
+      "bone-china teacup",
       "saucer",
-      "sitting",
-      "smile",
-      "medium shot"
+      "amber tea",
+      "rising steam",
+      "silver teapot",
+      "sugar bowl",
+      "mahogany desk",
+      "open ledger",
+      "brass letter opener",
+      "tied envelopes",
+      "candlestick",
+      "bookmarks",
+      "stone fireplace",
+      "roaring fire",
+      "embers",
+      "bookshelves",
+      "velvet drapery",
+      "mullioned window",
+      "night grounds",
+      "golden hearth light",
+      "cool window blue",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "warm atmosphere"
     ],
     "negativeTokens": [],
-    "animaCaption": "Sitting beside the crackling fireplace with a teacup and saucer, she smiles with warm affection in the hearth glow.",
+    "animaCaption": "She leans against a carved mahogany desk cradling a teacup, looking down at swirling amber steam. A silver teapot, a sugar bowl, and an open ledger rest beside her on polished wood. A brass letter opener, tied envelopes, and a dripped candlestick clutter the desk corner. A roaring stone fireplace glows left, while velvet drapery frames dark mullioned windows rightward. Golden hearth light contrasts with cool blue glass in a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "roaring stone fireplace casting golden embers",
+        "bbox": [
+          0.16,
+          0.02,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "silver teapot and sugar bowl on mahogany desk",
+        "bbox": [
+          0.56,
+          0.64,
+          0.8,
+          0.9
+        ]
+      },
+      {
+        "caption": "velvet drapery beside tall dark mullioned window",
+        "bbox": [
+          0.09,
+          0.72,
+          0.66,
+          0.96
+        ]
+      }
+    ]
   }
 }

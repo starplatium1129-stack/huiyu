@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yatogami_tohka_r18_b6_02",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 97,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "yatogami_tohka_r18_b6_02",
-    "title": "夜刀神十香 · 浴室洗净黄豆粉奶油的水光湿身",
+    "title": "夜刀神十香 · 温水浴池的轻柔水光",
     "category": "水光湿身",
     "characterId": "yatogami_tohka",
-    "description": "吃黄豆粉面包弄得满身糖浆后的清洗时刻。十香赤裸着坐在温水池中，残留的奶油与水流混合在丰满的乳沟处。单手在热水中懵懂地抚摸着自己泛滥成灾的花瓣，紫眸闪烁着天真的水光——「士道平时喂我吃面包的时候……身体就会像这样……流出好多好甜的水呢……」",
-    "location": "五河家大浴室·夜",
-    "action": "斜坐浴池水流冲刷巨乳奶油，单手探入腿心自抚，舔唇懵懂娇喘",
+    "description": "温暖水汽萦绕的日式大浴室内，她斜坐在温热池边浅阶上，低头微笑着轻捧滑落水流的清澈水花。",
+    "location": "宽敞温润的日式大浴室，石砖池壁与袅袅升腾的温热白雾",
+    "action": "斜坐在浴池边缘浅台阶上，双手轻拢清凉水流，视线垂向荡开的涟漪",
     "timeOfDay": "night",
-    "lighting": "liquid_reflection_lighting",
-    "camera": "cowboy shot",
-    "mood": "湿身水光与私密自持",
+    "lighting": "柔和暖黄磨砂壁灯穿透轻柔水雾，在水波与瓷砖上反射细碎金芒",
+    "camera": "略高的四分之三广角取景，呈现柔和蒸气、水面波纹与木质浴盆细节",
+    "mood": "温暖、纯真、轻快而充满水汽光泽",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,21 +30,37 @@
       "water_droplets",
       "wet_skin"
     ],
-    "promptProse": "Tohka rinses snack cream and soy powder from her chest in the Itsuka bath while her other hand moves beneath the water between her thighs.",
+    "promptProse": "She sits slightly angled on the shallow submerged step of a spacious Japanese soaking tub, cupping clear warm pouring water softly in both hands while looking down at sparkling expanding ripples. A small hinoki wooden wash bucket rests neatly beside a ceramic dish holding smooth soap and a natural sponge along the tiled rim. Scattered water droplets gleam across pale slate edges near a neatly folded linen cloth and a glass tumbler of cool tea. Steamy frosted sliding doors and pale cypress shelving line the left wall, while a warm wooden stool and brass shower fixture recede gently into mist on the right background. Soft amber frosted sconces contrast nicely with cool pale water highlights as silky steam curls upward in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "adult",
-      "nude",
-      "sitting",
-      "cream on body",
-      "masturbation",
-      "bathtub",
-      "steam",
-      "cowboy shot",
-      "water reflection",
-      "soft lighting"
+      "sitting on bath step",
+      "looking down",
+      "off-camera gaze",
+      "japanese bathhouse",
+      "warm water",
+      "pouring water",
+      "water ripples",
+      "hinoki wooden bucket",
+      "ceramic soap dish",
+      "natural sponge",
+      "folded linen cloth",
+      "pale slate tiles",
+      "glass tumbler",
+      "frosted sliding doors",
+      "cypress shelves",
+      "wooden stool",
+      "brass shower fixture",
+      "rising steam",
+      "amber wall sconces",
+      "bright water glints",
+      "soft mist",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "warm relaxing mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -59,6 +75,41 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "One hand rinses cream and soy powder from her chest while the other stays beneath the water."
+    "animaCaption": "She sits angled on a shallow step of a warm tiled bath, cupping clear pouring water while looking down at shimmering ripples. A hinoki wooden bucket, ceramic soap dish, and natural sponge sit neatly along the wet ledge. Sparkling droplets cling to pale slate edges next to a folded linen cloth and a cool glass cup. Frosted sliding doors and cypress shelves line the left wall while a wooden stool and brass fixture soften inside mist on the right. Warm amber wall lamps mingle with bright water glints in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "hinoki wooden bucket and soap dish on rim",
+        "bbox": [
+          0.58,
+          0.08,
+          0.84,
+          0.3
+        ]
+      },
+      {
+        "caption": "warm frosted sliding glass door behind steam",
+        "bbox": [
+          0.1,
+          0.06,
+          0.5,
+          0.26
+        ]
+      },
+      {
+        "caption": "wooden bath stool and brass fixture in mist",
+        "bbox": [
+          0.46,
+          0.68,
+          0.86,
+          0.94
+        ]
+      }
+    ]
   }
 }

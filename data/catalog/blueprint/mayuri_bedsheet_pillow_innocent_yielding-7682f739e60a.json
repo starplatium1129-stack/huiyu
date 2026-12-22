@@ -1,46 +1,95 @@
 {
   "kind": "blueprint",
   "id": "mayuri_bedsheet_pillow_innocent_yielding",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2332,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "mayuri_bedsheet_pillow_innocent_yielding",
     "characterId": "shiina_mayuri",
     "outfitId": "soft_cotton_pajamas",
-    "title": "椎名真由理 · 被窝里的纯情袒露",
+    "title": "椎名真由理 · 柔和被窝里的静夜安眠",
     "category": "私密温存",
-    "description": "暖和的被褥中，平日里单纯的青梅竹马羞得将半张脸埋在枕头里。睡衣裤管早已褪落在一旁，感受着掌心覆上柔软腰际时的微颤，她带着鼻音软糯地回应着每一次触碰。",
-    "recommendedSize": "832x1216",
-    "location": "cozy cluttered bedroom under heavy cotton blankets with plush toys nearby",
-    "action": "睡衣裤管早已褪落在一旁，感受着掌心覆上柔软腰际时的微颤，她带着鼻音软糯地回应着每一次触碰",
+    "description": "略显凌乱却温暖温馨的卧室夜色里，她侧卧在蓬松的棉被与软枕之间，闭眼微微侧向床边散落着缝纫小物的矮柜。",
+    "recommendedSize": "1536x960",
+    "location": "铺着厚实棉被、摆满玩偶的温馨卧室",
+    "action": "侧身蜷卧在厚实软被与抱枕间，轻闭双眼放松休息，面朝床边柔和暖黄的小夜灯",
     "timeOfDay": "night",
-    "lighting": "warm dim glow from an Upa nightlight casting gentle amber across smooth skin",
-    "camera": "cowboy_shot",
-    "mood": "宁静与神圣",
-    "promptProse": "Tucked beneath warm quilts with discarded pajama pants, Mayuri buries her blushing face into a pillow, gasping with shy sweet ecstasy.",
+    "lighting": "床头小夜灯洒下温和琥珀色光线，窗帘缝隙隐约透出城市深蓝夜色",
+    "camera": "略高角度的斜侧广角抓拍，完整呈现整洁中带生活感的床角与玩偶",
+    "mood": "柔软、安心而富有童话般治愈气息的静夜",
+    "promptProse": "Reclining peacefully on her side beneath a thick soft blanket and fluffy pillows, she closes her eyes gently while facing toward the warm glow of a small bedside lamp. A pair of colorful handmade plush toys nestles right beside her resting arm along the folded cotton sheets. Everyday bedroom clutter includes a small wooden sewing box left slightly ajar, a stray spool of pale thread, and a half-finished sketchbook resting on the cluttered nightstand. To the left, tall curtains frame a quiet strip of deep indigo night sky over neighboring rooftops, while to the right a bulletin board pinned with pastel paper notes catches faint golden light. Soft amber lamplight shapes delicate creases across the bedding as dust motes settle lazily in the quiet air, captured in a slightly elevated three-quarter candid wide shot with gentle depth of field.",
     "promptTokens": [
-      "bed",
-      "futon",
-      "under blanket",
-      "bare legs",
-      "bare thighs",
-      "face in pillow",
-      "heavy blush",
-      "trembling",
-      "cowboy shot",
+      "cozy bedroom",
+      "night",
+      "reclining",
+      "eyes closed",
+      "soft blanket",
+      "fluffy pillows",
+      "plush toys",
       "bedside lamp",
-      "warm lighting",
-      "glowing",
-      "soft lighting"
+      "wooden sewing box",
+      "spool of thread",
+      "sketchbook",
+      "nightstand",
+      "tall curtains",
+      "indigo sky",
+      "bulletin board",
+      "paper notes",
+      "cotton sheets",
+      "amber lamplight",
+      "warm glow",
+      "soft shadows",
+      "intimate atmosphere",
+      "slightly elevated",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "peaceful mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Mayuri lying vulnerable under soft bedsheets, blushing deeply into her pillow with sweet surrender.",
+    "animaCaption": "Reclining on her side beneath a thick soft blanket and fluffy pillows, she rests with closed eyes facing a warm bedside lamp. Colorful handmade plush toys nestle against the folded cotton sheets beside her arm. A small wooden sewing box, a spool of thread, and a sketchbook clutter the nightstand. Tall curtains border a strip of indigo night sky on the left, while a pinned bulletin board glows faintly on the right. Soft amber lamplight outlines delicate bedding folds in the quiet room, framed in a slightly elevated candid wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.28,
+      0.28,
+      0.78,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "small wooden sewing box and glowing bedside lamp",
+        "bbox": [
+          0.28,
+          0.08,
+          0.62,
+          0.24
+        ]
+      },
+      {
+        "caption": "colorful handmade plush toys on pillows",
+        "bbox": [
+          0.46,
+          0.68,
+          0.74,
+          0.88
+        ]
+      },
+      {
+        "caption": "pinned bulletin board with pastel paper notes",
+        "bbox": [
+          0.1,
+          0.72,
+          0.42,
+          0.92
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_r18_b9_04",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1698,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_r18_b9_04",
-    "title": "艾尔菲利亚 · 塔顶羽绒大床上的纯白融化独奏",
+    "title": "至高塔顶的雪夜微眠",
     "category": "私密自持",
     "characterId": "elfaria_alvis_serfort",
-    "description": "孤独统治塔顶的思念之夜。艾尔菲利亚赤裸地躺在纯白羽绒大床上，冰蓝长发铺满床榻。手指在湿热滑腻的穴肉深处急速抽送，冰雪魔力在四周凝聚成雪花飞舞，泪水顺着冰蓝色的眼眸滑落——「威尔……威尔……只要能和你重聚……哪怕从至高塔坠落也无所谓……哈啊……」",
-    "location": "至高塔顶层寝殿·极夜",
-    "action": "仰卧羽绒大床全裸自抚抽送，雪花环绕长发飘散，泪洒枕巾弓身绝顶",
+    "description": "极夜雪花纷飞的高塔顶层寝殿内，她轻倚在厚实蓬松的纯白羽绒床褥间，侧首静看高窗外缓缓飘落的冰蓝细雪。",
+    "location": "至高魔法塔顶层寝殿羽绒大床",
+    "action": "半倚在蓬松纯白羽绒软枕间，侧首静看高窗外纷飞雪影，神情纯净安宁。",
     "timeOfDay": "night",
-    "lighting": "cool aurora light through the skylight and faint glow from magical snowflakes",
-    "camera": "intimate vertical medium shot",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "冰蓝色极夜星月光芒洒满床榻，与案头水晶夜灯柔和的浅白微光交织。",
+    "camera": "略高俯拍斜侧广角，通透浅景深",
+    "mood": "纯净、清冷、梦幻",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,26 +30,38 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "She touches herself alone beneath the aurora skylight, with her hair spread across the white down bedding and faintly glowing magical snowflakes drifting above.",
+    "promptProse": "She reclines softly among fluffy white down pillows on a broad elevated bed inside a soaring crystal tower bedroom, looking away toward silent snowflakes spiraling past tall frosted lancet windows. A slender silver bedside table holds a glowing frost-crystal lamp, a closed embossed spellbook, and a translucent glass goblet. Tiny glittering frost crystals, fallen silver petals, and a folded soft blanket cluster neatly near the curved bed rail. On the left, pale carved ice pillars shimmer faintly beside drifting blue drapes, while star-strewn night sky and distant snow peaks glow outside the panoramic arch on the right. Soft white lamp radiance contrasts gently with deep glacial blue moonlight as icy motes float through a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "bedroom",
-      "bed",
-      "white bedding",
-      "skylight",
-      "night",
-      "aurora",
-      "snowflakes",
-      "lying",
-      "on back",
-      "hair spread out",
-      "tears",
-      "cool moonlight",
-      "aurora light",
-      "from above",
-      "medium shot"
+      "reclining",
+      "looking away",
+      "looking out window",
+      "down pillows",
+      "elevated bed",
+      "crystal tower",
+      "frosted windows",
+      "falling snow",
+      "silver table",
+      "crystal lamp",
+      "spellbook",
+      "glass goblet",
+      "frost crystals",
+      "silver petals",
+      "folded blanket",
+      "ice pillars",
+      "blue drapes",
+      "starry sky",
+      "snow peaks",
+      "glacial moonlight",
+      "soft white glow",
+      "floating motes",
+      "winter night",
+      "serene fantasy",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -69,6 +81,41 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Lying nude on white down bedding with legs parted and back arched, she fingers herself in tearful longing while her hair fans across the pillows. Cool aurora light from the skylight glints off drifting snowflakes."
+    "animaCaption": "She reclines among white down pillows on an elevated tower bed, looking away at snowflakes drifting past frosted lancet windows. A silver table holds a glowing crystal lamp, embossed spellbook, and glass goblet. Frost crystals, pale petals, and a folded blanket gather near the bed rail. Carved ice pillars glow beside blue drapes on the left, while snowy peaks shine under stars on the right. Soft lamp light meets glacial moonlight in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "silver bedside table with glowing crystal lamp",
+        "bbox": [
+          0.46,
+          0.68,
+          0.78,
+          0.9
+        ]
+      },
+      {
+        "caption": "tall frosted lancet window showing snowy peaks",
+        "bbox": [
+          0.1,
+          0.66,
+          0.48,
+          0.96
+        ]
+      },
+      {
+        "caption": "carved ice pillar and flowing blue drape",
+        "bbox": [
+          0.1,
+          0.04,
+          0.78,
+          0.24
+        ]
+      }
+    ]
   }
 }

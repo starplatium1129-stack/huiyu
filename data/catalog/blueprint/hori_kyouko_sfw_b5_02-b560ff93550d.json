@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "hori_kyouko_sfw_b5_02",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1554,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "hori_kyouko_sfw_b5_02",
-    "title": "堀京子 · 超市晚市的特价攻略",
+    "title": "晚市超市的折扣蔬菜",
     "category": "日常生活",
     "characterId": "hori_kyouko",
     "outfitId": "sfw_weekend",
-    "description": "傍晚超市，她推着购物车熟练比对特价标签，把限时折扣的食材快速放进篮子；动作干脆利落，脸上是抢到好货的实在开心，完全没有校园女神包袱。",
-    "location": "傍晚超市冷藏货架",
-    "action": "推着购物车比较折扣标签，把选中的蔬菜放进篮子。",
+    "description": "夜晚灯火明亮的超市冷藏区，她微俯身轻靠着金属购物车，拿起一盒贴着特价黄签的蔬菜仔细比较，神态认真。",
+    "location": "傍晚超市生鲜冷藏货架前",
+    "action": "微俯身轻靠购物车把手，比较两盒蔬菜的折扣标签，视线专注商品",
     "timeOfDay": "夜晚",
-    "lighting": "store_light",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常、细腻表情",
+    "lighting": "冷白货架灯管均匀铺满过道，彩印海报增添生活暖色",
+    "camera": "斜侧三分之四角度，广角自然抓拍，真实日常景深",
+    "mood": "干练、接地气、充满烟火气的傍晚",
     "sceneTags": [
       "supermarket",
       "shopping_cart",
@@ -31,22 +31,38 @@
       "store_light",
       "medium_shot"
     ],
-    "promptProse": "She lowers the selected vegetables into the cart, one hand still on its handle and her gaze on the discount label; store light catches her satisfied smile.",
+    "promptProse": "She leans lightly over the metal handlebar of a shopping cart beside an open refrigerated produce case, comparing two wrapped trays of fresh greens while looking down attentively at bright yellow discount stickers. Mist rises softly from chilled bins packed with glossy peppers, bundled scallions, and plastic-wrapped leafy cabbages. Small handwritten price clips, a woven store basket resting inside her cart, and stray torn produce bags clutter the lower shelf edge. Long brightly stocked snack aisles stretch deep into the left distance, while stacked checkout counters and glowing storefront glass shimmer across the right background. Crisp cool supermarket lighting contrasts softly against warm paper signage reflections as cool mist drifts lazily upward, captured from a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "shopping cart",
-      "groceries",
-      "smile",
-      "supermarket",
-      "medium shot",
-      "ponytail",
-      "vegetables",
-      "price tag",
-      "holding package",
-      "evening",
-      "store lighting"
+      "leaning on shopping cart",
+      "comparing produce",
+      "looking down",
+      "focused expression",
+      "supermarket interior",
+      "metal shopping cart",
+      "refrigerated produce case",
+      "yellow discount stickers",
+      "fresh green vegetables",
+      "bell peppers",
+      "bundled scallions",
+      "cooler mist",
+      "price clips",
+      "store basket",
+      "produce bag roll",
+      "grocery aisles",
+      "checkout counters",
+      "storefront glass",
+      "cool fluorescent light",
+      "warm signage accents",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "everyday errand",
+      "photo background",
+      "evening shopping"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -56,6 +72,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand lowers vegetables into the cart while the other holds its handle."
+    "animaCaption": "She leans against a shopping cart handle near a chilled produce shelf, comparing vegetable packs while looking down at yellow discount tags. Fresh peppers, scallions, and leafy greens line the misty open cooler in the foreground. Small price clips, a store basket, and rolled produce bags add realistic clutter. Long grocery aisles stretch left while bright checkout lanes and storefront glass glow toward the right. Cool white store lights illuminate soft cooler mist in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "open refrigerated shelf filled with fresh greens",
+        "bbox": [
+          0.12,
+          0.04,
+          0.84,
+          0.36
+        ]
+      },
+      {
+        "caption": "metal shopping cart carrying plastic basket",
+        "bbox": [
+          0.56,
+          0.56,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "bright supermarket checkout lanes in distance",
+        "bbox": [
+          0.12,
+          0.68,
+          0.58,
+          0.98
+        ]
+      }
+    ]
   }
 }

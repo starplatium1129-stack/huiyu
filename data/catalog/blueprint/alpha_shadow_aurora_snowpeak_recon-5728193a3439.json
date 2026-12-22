@@ -1,47 +1,94 @@
 {
   "kind": "blueprint",
   "id": "alpha_shadow_aurora_snowpeak_recon",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2533,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "alpha_shadow_aurora_snowpeak_recon",
-    "title": "阿尔法 · 玻璃花房的白玫瑰相赠",
+    "title": "玻璃花房的白玫瑰微光",
     "category": "假日闲暇",
     "outfitId": "white_evening_dress",
-    "description": "阳光和煦的欧式温室玻璃花房内，绿意葱郁。阿尔法身穿优雅的纯白礼裙，素手轻剪下一支盛放的白玫瑰递上前，金发在光束中宛若流金，眼神深情而庄重。",
-    "location": "lush botanical conservatory glasshouse filled with blooming white roses and ferns",
-    "action": "身穿优雅的纯白礼裙，素手轻剪下一支盛放的白玫瑰递上前，金发在光束中宛若流金，眼神深情而庄重",
+    "description": "午后阳光穿透繁茂的玻璃温室穹顶，她轻坐在石制长凳边缘，低头用花剪修剪手中刚摘下的纯白玫瑰。",
+    "location": "盛放白玫瑰与蕨类的玻璃温室",
+    "action": "坐在石制长凳边缘，双手轻握银色花剪修剪白玫瑰枝干，神情柔和专注。",
     "timeOfDay": "afternoon",
-    "lighting": "radiant dappled sunlight streaming through curved glasshouse panels and leafy canopy",
-    "camera": "cowboy shot",
-    "mood": "温存与神圣",
-    "promptProse": "Inside a sunlit glass conservatory surrounded by blooming white roses, Alpha gracefully extends a single white blossom forward, her eyes shimmering with tender devotion.",
+    "lighting": "高大玻璃窗格洒下清澈斜射光柱，照亮白色花瓣与悬浮水雾微尘。",
+    "camera": "略高俯拍三分之二广角，通透浅景深",
+    "mood": "纯净、优雅、静谧",
+    "promptProse": "She sits lightly on a weathered carved stone bench inside a towering botanical glasshouse, looking down thoughtfully as she trims the stem of a freshly cut white rose with slender brass shears. Beside her on the mossy slab rests a shallow wicker harvest basket lined with linen and filled with several dewy white blooms. A small copper watering can, a clay planter, and two fallen white petals scatter near her feet along the damp flagstone path. On the left, dense emerald ferns cascade around wrought-iron pillars, while arched iron-framed glass panes open onto bright garden trees on the right. Soft silver sunlight beams cut through humid misty shade as droplets sparkle in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "greenhouse",
-      "glasshouse",
-      "botanical garden",
-      "white roses",
-      "ferns",
-      "holding flower",
+      "sitting",
+      "looking down",
+      "stone bench",
+      "botanical glasshouse",
       "white rose",
-      "offering flower",
-      "graceful pose",
-      "gentle smile",
-      "soft blush",
-      "sunbeams",
-      "light shafts",
-      "sunlight",
-      "cowboy shot"
+      "brass shears",
+      "wicker basket",
+      "linen lining",
+      "copper watering can",
+      "clay planter",
+      "fallen petals",
+      "damp flagstones",
+      "emerald ferns",
+      "wrought-iron pillars",
+      "glass arches",
+      "garden trees",
+      "volumetric sunbeams",
+      "water droplets",
+      "humid mist",
+      "soft shadows",
+      "afternoon light",
+      "conservatory",
+      "serene mood",
+      "floral aroma",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot"
     ],
-    "animaCaption": "Offering a freshly picked white rose in the sunlit glasshouse, she smiles with graceful devotion.",
+    "animaCaption": "She sits on a carved stone bench inside a tall glasshouse, looking down while trimming a white rose with brass shears. A wicker basket lined with linen holds freshly gathered white blooms. A copper watering can, clay pot, and fallen petals rest along the damp flagstones. Lush emerald ferns curl around iron pillars on the left, while bright glass arches shine on the right. Soft sunbeams cut through misty shade in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "characterId": "alpha_shadow",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wicker basket full of white roses",
+        "bbox": [
+          0.58,
+          0.14,
+          0.82,
+          0.34
+        ]
+      },
+      {
+        "caption": "copper watering can on damp flagstones",
+        "bbox": [
+          0.68,
+          0.64,
+          0.88,
+          0.82
+        ]
+      },
+      {
+        "caption": "arched glass panes and trailing ferns",
+        "bbox": [
+          0.1,
+          0.66,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

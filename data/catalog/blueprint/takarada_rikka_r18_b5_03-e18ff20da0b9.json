@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_r18_b5_03",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1555,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "takarada_rikka_r18_b5_03",
-    "title": "宝多六花 · 电器店柜台百褶裙被抽屉夹住的受力事故",
+    "title": "宝多六花 · 电器店柜台的卡顿抽屉",
     "category": "更衣事故",
     "characterId": "takarada_rikka",
-    "description": "低头找古董线缆时，制服短裙被生锈的铁抽屉死死咬住。六花一手撑在木柜台上，另一手轻拉卡住的裙摆，身体前倾塌腰，裙摆被拉扯得高高扬起，那双令人疯狂的极品肉感美腿与浅灰纯棉胖次完全暴露无遗。她侧脸回头，满脸涨红——「快点啦！抽屉滑轨锈死了……要是被店里进来的客人看到……我就不用做人了！」",
-    "location": "Junk Shop柜台下·放学后",
-    "action": "一手撑柜台，另一手试着拉开被抽屉滑轨卡住的裙摆，回头向画外求助",
+    "description": "放学后的复古电器杂货店柜台前，她俯身扶着旧木柜台低头查看卡住的滑轨抽屉，略显困扰地轻蹙眉头。",
+    "location": "光线暖黄的复古电器杂货店，堆满旧收音机与工具的木柜台",
+    "action": "俯身撑着旧木柜台边缘，另一手轻轻晃动卡住的木抽屉，低头检查金属滑轨",
     "timeOfDay": "afternoon",
-    "lighting": "warm_cinematic_lighting",
-    "camera": "cowboy shot, three-quarter rear view",
-    "mood": "意外失控与羞赧",
+    "lighting": "店头吊灯暖光与橱窗外斜照的午后夕阳交织出怀旧光影",
+    "camera": "略高的四分之三广角取景，完整收入旧电器货架与柜台细节",
+    "mood": "日常、真实、带着点小麻烦的放学后时光",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -30,29 +30,38 @@
       "skirt_lift",
       "stuck_clothes"
     ],
-    "promptProse": "Rikka braces one hand on the shop counter, the other freeing her skirt from the drawer runner, looking back toward the offscreen viewer for help.",
+    "promptProse": "She leans one hand on the scuffed timber counter of a cozy vintage electronics shop while kneeling slightly to tug gently at a jammed wooden drawer, looking down at the metal slide rail. A small Phillips screwdriver, a coiled strip of black electrical tape, and a dusty multimeter rest neatly atop the glass display mat. Loose brass screws, a folded linen cloth, and curling paper receipts scatter across the sunlit counter edge beside an old desk fan. Crowded wooden shelves stocked with retro radios and spare cables climb up the left wall, while a sunlit sliding storefront window glows softly behind potted ferns on the right background. Warm overhead bulb light balances late afternoon gold pouring through the door as faint dust glints in a slightly elevated three-quarter candid wide shot with realistic depth of field.",
     "promptTokens": [
-      "adult",
-      "white shirt",
-      "navy cardigan",
-      "grey pleated skirt",
-      "skirt lift",
-      "grey cotton panties",
-      "thick thighs",
-      "bent over",
-      "looking back",
-      "blush",
-      "counter",
-      "drawer",
-      "junk shop",
-      "cowboy shot",
-      "hand on counter",
-      "freeing skirt",
-      "sunlight",
-      "warm lighting"
+      "leaning on counter",
+      "crouching slightly",
+      "looking down",
+      "off-camera gaze",
+      "vintage electronics shop",
+      "wooden counter",
+      "jammed drawer",
+      "metal slide rail",
+      "screwdriver",
+      "electrical tape",
+      "multimeter",
+      "brass screws",
+      "paper receipts",
+      "folded linen cloth",
+      "retro radios",
+      "coiled cables",
+      "potted ferns",
+      "storefront window",
+      "dust motes",
+      "warm pendant light",
+      "afternoon sunlight",
+      "nostalgic atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -65,6 +74,41 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Her skirt catches in the drawer runner beside her braced hand."
+    "animaCaption": "She leans one hand on a worn wooden shop counter, crouching slightly to inspect a jammed drawer while looking down at the metal track. A screwdriver, roll of black tape, and dusty multimeter rest neatly on the glass display surface. Stray screws, curling receipts, and a folded linen cloth clutter the sunlit counter edge. Shelves packed with vintage radios and tangled cables line the left wall while late afternoon light enters through the right storefront glass. Warm shop bulbs mix with golden window sunbeams in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "shelves packed with retro radios and cables",
+        "bbox": [
+          0.1,
+          0.04,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "jammed wooden drawer with multimeter on counter",
+        "bbox": [
+          0.58,
+          0.62,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "sunlit glass shop window with potted ferns",
+        "bbox": [
+          0.12,
+          0.68,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

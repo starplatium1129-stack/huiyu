@@ -1,42 +1,94 @@
 {
   "kind": "blueprint",
   "id": "michiru_rooftop_sunset_popsicle_bite",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2318,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "michiru_rooftop_sunset_popsicle_bite",
     "characterId": "hyoudou_michiru",
     "outfitId": "tsubaki_sleeveless_sailor_uniform",
-    "title": "冰堂美智留 · 学校天台夕阳下的双棒冰棍抢食",
+    "title": "天台夕阳下的双棒冰棍",
     "category": "校园日常",
-    "description": "夏日落日熔金的天台铁丝网旁，美智留无袖水手服下露出修长手臂。她毫无防备地凑上来一口咬住你手中的双棒冰棍，狡黠地眨眼咽下，微风吹乱黑色短发，洋溢着无限青梅竹马的心动。",
-    "recommendedSize": "832x1216",
-    "location": "school rooftop terrace surrounded by chain-link fence at dusk",
-    "action": "她毫无防备地凑上来一口咬住你手中的双棒冰棍，狡黠地眨眼咽下，微风吹乱黑色短发",
+    "description": "黄昏校园天台上，她轻靠在铁丝网护栏旁，双手掰开双棒冰棍微偏过头，夕阳把微风吹动的发梢镀上一层金边。",
+    "recommendedSize": "1536x960",
+    "location": "黄昏铁丝网环绕的学校天台",
+    "action": "轻靠天台铁丝网栏杆，手持融化中的双棒冰棍，侧眸望向染红的天际线",
     "timeOfDay": "sunset",
-    "lighting": "brilliant golden hour twilight painting the rooftop in rich amber and orange",
-    "camera": "cowboy_shot",
-    "mood": "温存与俏皮",
-    "promptProse": "On a windy school rooftop at sunset, short-haired Michiru Hyoudou takes a playful bite from partner popsicle, winking with her signature beauty mark in golden light.",
+    "lighting": "绯红落日斜穿金属网格，在水泥地面拉出细长格子暗影",
+    "camera": "略低的斜侧三分之四广角抓拍，通透景深",
+    "mood": "爽朗、青春、略带调皮的放学夕阳",
+    "promptProse": "She leans playfully against a weathered chain-link fence on a quiet school rooftop, holding a cold twin popsicle slightly tilted while looking to the side toward the glowing horizon. Peeling pastel wrapper paper and a wooden bench sit beside her hip near the dusty concrete ledge. A forgotten school tote bag, a half-empty canned drink, and a tiny pocket keychain rest near the bench corner. Along the left stretches the faded blue rooftop stairwell door, while bright orange sunset clouds and distant neighborhood rooftops spread across the right background. Vibrant crimson dusk sunlight catches drifting dust and warm rim highlights against cool slate shadows as evening wind ripples across the wire mesh, framed from a low-angle three-quarter wide shot with soft depth of field.",
     "promptTokens": [
-      "rooftop",
-      "fence",
-      "sunset",
-      "popsicle",
-      "eating",
-      "winking",
-      "wind blown hair",
-      "beauty mark",
-      "golden hour",
-      "cowboy shot"
+      "leaning against fence",
+      "holding popsicle",
+      "looking to the side",
+      "playful smirk",
+      "school rooftop",
+      "chain-link fence",
+      "twin popsicle",
+      "paper wrapper",
+      "concrete rooftop deck",
+      "wooden bench",
+      "canvas school bag",
+      "canned drink",
+      "pocket keychain",
+      "stairwell door",
+      "sunset clouds",
+      "distant rooftops",
+      "crimson sky",
+      "warm rim lighting",
+      "mesh grid shadows",
+      "evening breeze",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "soft depth of field",
+      "youthful dusk",
+      "photo background",
+      "nostalgic summer"
     ],
     "negativeTokens": [],
-    "animaCaption": "Michiru Hyoudou biting partner popsicle playfully on sunset rooftop.",
+    "animaCaption": "She leans against a chain-link rooftop fence holding a twin popsicle, looking to the side toward the crimson sky. A weathered wooden bench and peeled paper wrapper sit nearby on the concrete deck. A canvas school bag, canned drink, and keychain add everyday clutter near the corner. A blue stairwell door stands to the left while vivid orange clouds and town rooftops unfold across the right. Warm dusk sunlight contrasts with cool mesh shadows in a low-angle three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "twin popsicle held in late afternoon light",
+        "bbox": [
+          0.36,
+          0.44,
+          0.5,
+          0.58
+        ]
+      },
+      {
+        "caption": "weathered rooftop bench and canvas bag",
+        "bbox": [
+          0.6,
+          0.08,
+          0.9,
+          0.32
+        ]
+      },
+      {
+        "caption": "chain-link fence against glowing orange sunset sky",
+        "bbox": [
+          0.06,
+          0.64,
+          0.66,
+          0.98
+        ]
+      }
+    ]
   }
 }

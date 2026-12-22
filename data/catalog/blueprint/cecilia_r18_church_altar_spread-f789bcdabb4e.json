@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "cecilia_r18_church_altar_spread",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 842,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
   "data": {
-    "action": "修女长袍褪尽，虔诚又迷乱",
+    "action": "轻跪于祭坛木质跪垫前低头合掌，目光垂向金色烛焰。",
     "adult": true,
     "adultArtistHint": "@rella",
     "adultEligibility": "adult",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "cowboy shot, first-person view from above",
+    "camera": "略低斜侧广角构图，拉出哥特石拱与彩窗的崇高寂静，宽画幅",
     "category": "私密写真",
     "characterId": "saint_cecilia",
-    "description": "深夜寂静无人的大教堂内，纯白的修女袍已被褪在神圣的祭坛石阶旁。赤裸的圣女面色潮红地仰卧在洁白的织锦软垫上，薄荷绿发凌乱眼含水光，颤抖着向你献上全部身心——「如果与你相爱也是神明的旨意……那么今夜，就请将我的一切彻底占有吧，劳伦斯。」",
+    "description": "深夜幽静的石砌小教堂内，她轻跪在祭坛前铺着白布的木质跪垫上，双手合拢轻抵额前，目光平静垂落在跳跃的金色烛火与白花之间。",
     "id": "cecilia_r18_church_altar_spread",
     "kreaStyleHint": "r18_elegant_boudoir",
-    "lighting": "candlelight",
-    "location": "教堂祭坛前",
-    "mood": "柔媚诱人",
+    "lighting": "成排蜂蜡烛火散发出温暖琥珀光晕，与彩绘玻璃透入的幽蓝月辉形成对照",
+    "location": "烛火微亮的深夜教堂圣洁祭坛前",
+    "mood": "圣洁、静谧、充满古典油画质感",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -27,21 +27,39 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Cecilia lies on the white altar-step cushion, her removed habit beside the dais; candlelight catches her hair and flushed face.",
+    "promptProse": "She kneels gracefully on a cushioned oak kneeler before a pale marble altar, folding her hands quietly beneath her chin while looking down toward a cluster of gently flickering beeswax tapers. An open gilded prayer book resting on a linen altar cover, a silver censer chain, and a glass vase of white lilies sit neatly across the carved stone table. Soft pools of melted tallow harden beside brass candle saucers, scattered lily petals dot the marble edge, and faint incense ribbons curl slowly upward. On the left dark walnut pews march into deep shadows beside stone columns, while tall arched stained-glass windows glow faintly with deep midnight indigo in the right background. Warm amber candlelight bathes golden stone carving against cool moonlit blue haze as dust motes drift through incense smoke, framed in a low-angle three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "adult",
-      "nude",
-      "church",
-      "altar",
-      "on back",
-      "cushion",
-      "discarded white habit",
-      "candlelight",
-      "blush",
-      "from above",
-      "cowboy shot"
+      "kneeling",
+      "on kneeler",
+      "looking down",
+      "off-camera gaze",
+      "marble altar",
+      "beeswax candles",
+      "flickering flame",
+      "gilded book",
+      "linen cover",
+      "silver censer",
+      "white lilies",
+      "glass vase",
+      "melted tallow",
+      "brass saucers",
+      "lily petals",
+      "incense smoke",
+      "walnut pews",
+      "stone columns",
+      "stained glass",
+      "arched window",
+      "midnight indigo",
+      "amber candlelight",
+      "moonlit haze",
+      "dust motes",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "gothic chapel"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "cathedral_altar",
@@ -56,7 +74,42 @@
       "holy_blush"
     ],
     "timeOfDay": "night",
-    "title": "塞西莉亚 · 圣洁祭坛·修女长袍褪尽与虔诚迷乱",
-    "animaCaption": "From above, she lies on her back on the altar-step cushion while her removed habit lies beside the dais."
+    "title": "塞西莉亚 · 圣堂烛光下的静默祈愿",
+    "animaCaption": "She kneels on an oak kneeler before a marble altar, looking down toward flickering beeswax tapers. An open gilded book, a silver censer, and white lilies rest across the linen cover. Melted tallow, stray lily petals, and curling incense ribbons soften the stone edge. Dark walnut pews anchor the left, while tall stained-glass windows glow indigo rightward. Warm amber candlelight contrasts with cool blue moonlit haze over carved stone in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "white lilies and beeswax tapers on marble altar",
+        "bbox": [
+          0.38,
+          0.56,
+          0.72,
+          0.86
+        ]
+      },
+      {
+        "caption": "tall arched stained-glass window glowing midnight indigo",
+        "bbox": [
+          0.09,
+          0.68,
+          0.58,
+          0.96
+        ]
+      },
+      {
+        "caption": "rows of dark walnut pews in shadowy nave",
+        "bbox": [
+          0.24,
+          0.02,
+          0.8,
+          0.26
+        ]
+      }
+    ]
   }
 }

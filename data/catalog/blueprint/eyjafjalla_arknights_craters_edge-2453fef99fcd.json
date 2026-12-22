@@ -1,38 +1,59 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_craters_edge",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 547,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "蹲在岩缘采集样本",
-    "camera": "wide shot, dramatic scale",
+    "action": "蹲在火山口边缘的平缓玄武岩上，一手拿着地质锤轻敲岩石样本，另一手稳住装有标贴的玻璃样本管，低头仔细观察。",
+    "camera": "略高斜侧广角构图，兼顾脚下采样细节与远处壮阔火山口。",
     "category": "泰拉自然",
     "characterId": "eyjafjalla_arknights",
     "coverageTags": [
       "iconic"
     ],
-    "description": "翻滚着刺鼻硫磺气体的活火山口断崖边缘，艾雅法拉蹲在滚烫的岩壁旁小心翼翼地用小铁铲采集凝固岩浆样本。微风吹动她毛茸茸的羊耳，她回头向你露出安心的微笑——「前辈请站在安全线后面！有小黑和小白保护我，采集工作马上就结束了哦！」",
+    "description": "白昼晴朗而风劲的火山口岩缘上，她屈膝蹲在深色玄武岩台边，小心用金属地质锤敲下泛着硫磺晶体光的岩样，神情专注沉静。",
     "id": "eyjafjalla_arknights_craters_edge",
-    "lighting": "harsh volcanic light and steam",
+    "lighting": "清朗高空日光与火山口升腾的淡白硫烟交织，冷灰玄武岩与暖黄硫磺晶体形成鲜明反差。",
     "location": "火山口",
-    "mood": "勇气与热忱",
+    "mood": "专注、宏伟、严谨",
     "negativeTokens": [],
     "outfitId": "standard",
-    "promptProse": "With a scoop against the cooled magma at the crater wall, she glances back reassuringly toward the viewer beyond the safety line.",
+    "promptProse": "She crouches carefully on a flat shelf of dark basalt beside a volcanic crater rim, looking down at a cluster of pale yellow sulfur crystals while holding a small steel geological hammer in one hand. An open canvas sample satchel, labeled glass specimen vials, and a brass compass rest on the pitted stone beside her feet. Loose volcanic pumice, scribbled notebook pages weighted by pebbles, and fine gray ash scatter around the makeshift survey spot. Jagged obsidian ridges slope down on the left, billowing steam vents curl across the right caldera drop, and distant ash-dusted peaks pierce the bright high-altitude sky. Crisp alpine sunlight contrasts dark volcanic stone as thin wisps of steam drift past an elevated three-quarter candid wide shot.",
     "promptTokens": [
       "crouching",
-      "scoop",
-      "rock sample",
-      "volcano",
-      "steam",
-      "wide shot",
-      "looking back",
-      "safety line",
-      "harsh light"
+      "looking down",
+      "off-camera gaze",
+      "geological hammer",
+      "sulfur crystals",
+      "dark basalt",
+      "volcanic crater rim",
+      "sample satchel",
+      "glass specimen vials",
+      "brass compass",
+      "pumice stones",
+      "field notebook",
+      "gray ash",
+      "obsidian ridges",
+      "steam vents",
+      "caldera drop",
+      "distant peaks",
+      "high-altitude sky",
+      "crisp daylight",
+      "cool gray shadows",
+      "warm yellow mineral",
+      "textured rock",
+      "drifting steam",
+      "geology survey",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "dramatic landscape",
+      "natural environment"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "volcano",
       "crater",
@@ -41,7 +62,42 @@
       "research"
     ],
     "timeOfDay": "白天",
-    "title": "艾雅法拉 · 火山口边缘",
-    "animaCaption": "She glances back toward the viewer beyond the safety line, scoop against cooled magma."
+    "title": "艾雅法拉 · 火山口边缘的样本采集",
+    "animaCaption": "Crouching on a dark basalt ledge near a crater rim, she looks down intently at yellow sulfur crystals while holding a steel geological hammer. A canvas satchel, labeled glass vials, and a brass compass rest near her feet. Volcanic pumice, paper notes held by pebbles, and gray ash litter the rock surface. Steep dark ridges drop on the left, steam vents rise on the right, and mountain peaks line the bright horizon. Clear daylight highlights textured stone as steam drifts across a candid elevated wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.89,
+      0.61
+    ],
+    "mossObjects": [
+      {
+        "caption": "yellow sulfur crystal cluster growing on dark basalt rock",
+        "bbox": [
+          0.66,
+          0.14,
+          0.9,
+          0.33
+        ]
+      },
+      {
+        "caption": "canvas sample satchel with glass vials and compass on stone",
+        "bbox": [
+          0.62,
+          0.63,
+          0.89,
+          0.87
+        ]
+      },
+      {
+        "caption": "rising white steam vent curling over the right caldera edge",
+        "bbox": [
+          0.16,
+          0.71,
+          0.64,
+          0.96
+        ]
+      }
+    ]
   }
 }

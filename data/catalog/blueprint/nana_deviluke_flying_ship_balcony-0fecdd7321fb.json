@@ -1,39 +1,55 @@
 {
   "kind": "blueprint",
   "id": "nana_deviluke_flying_ship_balcony",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1265,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "单手扶着护盾栏杆眺望蔚蓝地球，微重力下长双马尾与爱心尾巴飘拂，神采飞扬",
-    "camera": "cowboy shot, low angle, sweeping cosmic planetary backdrop",
+    "action": "单手扶着护盾栏杆斜倚，侧头望向蔚蓝行星弧线与漫天星光",
+    "camera": "低角度斜侧广角，突显宇宙尺度",
     "category": "星际王族",
     "characterId": "nana_asta_deviluke",
     "coverageTags": [
       "royal"
     ],
-    "description": "停泊在地球轨道上的戴比路克王家战舰露天观景甲板边，浩瀚星空与地球的蔚蓝弧线近在咫尺。娜娜身穿暗红相间的王女科技短裙，单手扶着能量护盾栏杆。太空中的微重力让她的粉色长双马尾轻盈悬浮，黑色的爱心尾巴在身后自如舒展。她侧过脸庞注视着下方的蓝色行星，眼神中闪烁着对异星冒险的向往。",
+    "description": "悬浮于轨道上空的星际战舰露天观景台，她斜倚在泛着淡蓝微光的护盾栏杆边，侧望下方蔚蓝的地球弧线与深邃星海。",
     "id": "nana_deviluke_flying_ship_balcony",
-    "lighting": "地球大气层边缘折射的极亮蔚蓝弧光与深空繁星点点",
+    "lighting": "行星反照的清冽蓝光与甲板指示灯暖金微光交相辉映",
     "location": "轨道星际战舰露天观景甲板边缘",
-    "mood": "辽阔壮丽",
+    "mood": "昂扬壮阔",
     "negativeTokens": [],
     "outfitId": "deviluke_dress",
-    "promptProse": "Nana rests one hand on the energy rail, watching Earth below. Its blue arc edges her face as her twintails drift against the stars.",
+    "promptProse": "She leans against the sleek metallic rail of an open observation deck aboard an orbital starship, looking out toward the luminous blue curve of a planet suspended in deep space. In the foreground, glowing translucent energy barriers, brushed titanium deck plates, and a floating holographic star map tablet catch crisp orbital reflections. Authentic vessel details include recessed anchor bolts, warning stencil strips painted along the floor trim, and a tiny secured tool canister resting beside the rail base. Armored observation arches sweep upward along the left, while dense starfields, faint nebula ribbons, and the glowing atmospheric rim fill the right background. Cool azure planetshine clashes with warm amber deck LED lights as tiny drifting sparkles shimmer in zero gravity, captured in a low-angle three-quarter candid wide shot with deep focus.",
     "promptTokens": [
-      "hand on railing",
-      "looking down",
-      "spaceship",
-      "earth",
-      "stars",
-      "cowboy shot",
-      "low angle",
-      "floating hair",
-      "floating tail",
-      "blue rim light"
+      "leaning against rail",
+      "looking away",
+      "orbital starship",
+      "observation deck",
+      "metallic railing",
+      "energy barrier",
+      "holographic star map",
+      "titanium deck plates",
+      "caution stripes",
+      "metal canister",
+      "armored arches",
+      "curved blue planet",
+      "atmosphere glow",
+      "starfield",
+      "nebula dust",
+      "zero gravity sparkles",
+      "planetshine reflection",
+      "cool azure light",
+      "amber indicator lights",
+      "sci-fi architecture",
+      "high contrast space lighting",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "grand sci-fi mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "starship",
       "space",
@@ -48,9 +64,44 @@
       "one_hand_on_rail"
     ],
     "timeOfDay": "外太空",
-    "title": "娜娜 · 皇家战舰露台的星河眺望",
+    "title": "娜娜 · 星舰露台星河眺望",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand rests on the energy rail as her twintails drift above Earth's blue arc."
+    "animaCaption": "She leans against the metallic railing of an orbital starship deck, looking out toward a glowing blue planet. Translucent energy barriers, brushed titanium plates, and a floating holographic star map sit across the foreground. Recessed floor bolts, painted caution strips, and a clamped metal canister ground the futuristic terrace. Sleek armored arches frame the left edge, while sparkling starfields and planet curvature fill the right background. Cool blue planetshine contrasts with warm amber deck lights in a low-angle three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.86,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing translucent blue energy railing barrier",
+        "bbox": [
+          0.44,
+          0.08,
+          0.84,
+          0.44
+        ]
+      },
+      {
+        "caption": "a massive curved blue planet glowing against deep space",
+        "bbox": [
+          0.06,
+          0.52,
+          0.72,
+          0.98
+        ]
+      },
+      {
+        "caption": "a floating holographic star map console beside the rail",
+        "bbox": [
+          0.58,
+          0.58,
+          0.86,
+          0.82
+        ]
+      }
+    ]
   }
 }

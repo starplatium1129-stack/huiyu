@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_rooftop",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 148,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "tohsaka_rin_rooftop",
-    "title": "远坂凛 · 学校天台",
+    "title": "远坂凛 · 暮色天台的铁网远眺",
     "category": "现代魔术",
     "characterId": "tohsaka_rin",
-    "description": "放学后的穗群原学园天台上，凛双手扶着铁丝围网，俯瞰冬木市。深棕色双马尾随暮风轻舞；她侧过头望向同行者，嘴角浮起不肯直说关心的笑意。",
-    "location": "学校天台",
-    "action": "双手撑在铁丝网上俯瞰校园，双马尾在晚霞中随风轻舞",
+    "description": "晚霞烧透的学校天台上，她双手扶住冰凉铁丝网微微前倾，目光穿透夕阳余晖望向远方错落街景，发梢在暮风里轻柔舞动。",
+    "location": "晚霞漫天的现代学校天台铁丝网边",
+    "action": "略微前倾双手轻按铁丝网菱格，微偏头迎向柔和夕照与清凉晚风，安静俯瞰校园操场",
     "timeOfDay": "黄昏",
-    "lighting": "burning sunset glow",
-    "camera": "medium shot",
-    "mood": "傲然自信",
+    "lighting": "灼暖橙红夕阳斜射金属网格与水泥地面，远处街区浸入柔和青紫暮色",
+    "camera": "略低侧斜宽幅取景，借辽阔晚霞与城市轮廓构筑抒情透视",
+    "mood": "澄明、傲然、黄昏余韵下的魔术师孤高",
     "sceneTags": [
       "school_rooftop",
       "wire_fence",
@@ -29,20 +29,73 @@
       "sunset_light",
       "medium_shot"
     ],
-    "promptProse": "Rin keeps both hands on the rooftop fence and smiles teasingly toward the viewer, wind lifting her twintails into the sunset’s warm edge.",
+    "promptProse": "She leans forward gently gripping a tall diamond-patterned chain-link fence along a quiet school rooftop at vivid sunset, looking far away across warm orange rooftops while evening wind sweeps loose strands softly to the side. A worn metal handrail runs cleanly beneath her elbows beside a weathered green painted stairwell bulkhead door. Cracked concrete seams, a stray fallen dry leaf, and faint water stains texture the dusty rooftop floor near her feet. Tall dark utility poles pierce glowing clouds on the left horizon, while peaceful town blocks and a sunlit school track spread deep into twilight on the right. Rich crimson-gold sunset glow casts crisp violet grid shadows across pale concrete as dusk breeze rolls past, captured in a low-angle candid wide shot.",
     "promptTokens": [
-      "hands on fence",
-      "looking back",
-      "rooftop",
-      "sunset",
-      "medium shot",
-      "teasing smile",
-      "windblown hair",
-      "rim light"
+      "leaning on fence",
+      "gripping wire",
+      "looking away",
+      "looking at horizon",
+      "off-camera gaze",
+      "chain-link fence",
+      "school rooftop",
+      "vivid sunset",
+      "metal handrail",
+      "stairwell bulkhead door",
+      "cracked concrete",
+      "dry leaf",
+      "water stains",
+      "utility poles",
+      "town rooftops",
+      "school running track",
+      "crimson-gold sky",
+      "violet grid shadows",
+      "dusk breeze",
+      "warm rim lighting",
+      "low-angle view",
+      "candid wide shot",
+      "depth of field",
+      "nostalgic twilight",
+      "photo background",
+      "composed mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "school_uniform",
-    "animaCaption": "Both hands remain on the fence as she turns back toward the viewer, her twintails lifted by the wind."
+    "animaCaption": "She leans forward gripping a chain-link fence on a quiet school rooftop at sunset, looking far away over glowing rooftops as wind moves loose hair softly. A worn metal handrail runs beside a painted green stairwell bulkhead door. Concrete cracks, a dry leaf, and faint stains texture the dusty rooftop edge. Dark utility poles rise left while town blocks and a school track fade right. Crimson-gold sunset casts crisp violet fence shadows across concrete, shot from a low-angle candid wide view.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered green painted steel stairwell bulkhead door on roof",
+        "bbox": [
+          0.22,
+          0.68,
+          0.82,
+          0.94
+        ]
+      },
+      {
+        "caption": "tall dark utility poles silhouetted against bright sunset clouds",
+        "bbox": [
+          0.09,
+          0.04,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "crisp violet diamond fence shadow falling across dusty concrete",
+        "bbox": [
+          0.74,
+          0.12,
+          0.94,
+          0.44
+        ]
+      }
+    ]
   }
 }

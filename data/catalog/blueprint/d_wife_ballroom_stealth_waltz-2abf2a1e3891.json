@@ -1,43 +1,95 @@
 {
   "kind": "blueprint",
   "id": "d_wife_ballroom_stealth_waltz",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2174,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "d_wife_ballroom_stealth_waltz",
     "characterId": "d_killer_wife",
     "outfitId": "covert_honeymoon_gown",
-    "title": "D · 假面华筵的暗线华尔兹",
+    "title": "D · 水晶宴厅的廊柱回眸",
     "category": "浪漫约会",
-    "description": "璀璨水晶吊灯下的盛大舞池，身穿露背黑丝缎晚礼裙的D与你在乐声中旋转起舞。她一手搭在你的肩头，将脸颊凑近耳畔假借汇报搜查动向，眼中却闪烁着真切的深情。",
-    "recommendedSize": "832x1216",
-    "location": "luxurious crystal ballroom filled with dancing couples",
-    "action": "她一手搭在你的肩头，将脸颊凑近耳畔假借汇报搜查动向，眼中却闪烁着真切的深情",
+    "description": "灯火璀璨的水晶舞厅边缘，她轻倚在大理石廊柱旁，指尖轻拈一柄金属饰边面具，目光安静侧望向旋转闪烁的巨大水晶吊灯与人群轮廓。",
+    "recommendedSize": "1536x960",
+    "location": "挂满水晶吊灯的奢华宴会舞厅廊柱边",
+    "action": "轻倚大理石廊柱手持面具，目光侧移望向舞池灯影。",
     "timeOfDay": "night",
-    "lighting": "spectacular golden chandelier bokeh and opulent velvet ballroom ambiance",
-    "camera": "medium_shot",
-    "mood": "温存与私密",
-    "promptProse": "Waltzing closely across a grand chandelier-lit ballroom in a black backless gown, D whispers secrets with glistening devoted purple eyes.",
+    "lighting": "璀璨香槟金吊灯光辉洒在大理石地面，边缘融进暗琥珀色阴影",
+    "camera": "略低斜侧广角构图，突出挑高穹顶与舞池虚化的华丽景深",
+    "mood": "华丽、暗流涌动、优雅而警觉",
+    "promptProse": "She leans poised against a fluted marble column along the shadowed perimeter of a grand crystal ballroom, holding a delicate filigree masquerade mask near her shoulder while looking to the side across blurred golden lights. A stemmed champagne flute resting on a brass rail ledge, a folded embossed invitation card, and a small lacquered compact rest neatly beside her elbow. Faint scuff marks gleam across the waxed parquet border, a fallen white carnation petal drifts near the baseboard, and condensation beads on the chilled glass rim. On the left crimson velvet drapes frame tall gilded mirrors, while soaring arched balconies and sparkling tiered chandeliers shimmer above distant silhouettes in the right background. Radiant champagne gold chandelier light contrasts with deep velvety pillar shadows as subtle dust sparkles midair, captured from a low-angle three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "ballroom",
-      "waltz",
-      "dancing",
-      "hand on shoulder",
-      "whispering",
-      "backless dress",
-      "chandeliers",
-      "medium shot",
-      "chandelier light",
-      "warm ambient light",
-      "ballroom interior"
+      "photo background",
+      "leaning against column",
+      "looking to the side",
+      "off-camera gaze",
+      "marble column",
+      "masquerade mask",
+      "crystal ballroom",
+      "champagne flute",
+      "brass rail",
+      "invitation card",
+      "lacquered compact",
+      "waxed parquet",
+      "white petal",
+      "condensation",
+      "crimson drapes",
+      "gilded mirror",
+      "arched balconies",
+      "tiered chandelier",
+      "distant silhouettes",
+      "champagne gold light",
+      "deep shadows",
+      "bokeh lights",
+      "dust sparkles",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "elegant evening"
     ],
     "negativeTokens": [],
-    "animaCaption": "D dancing a close waltz in a backless black gown under crystal chandeliers. The chandeliers softly light her face and the ballroom behind her.",
+    "animaCaption": "She leans against a fluted marble column holding a masquerade mask, looking to the side at golden lights. A champagne flute, an embossed invitation, and a small lacquered compact sit on the brass ledge. Waxed parquet scuffs, a fallen white petal, and glass condensation mark the quiet border. Crimson drapes and gilded mirrors anchor the left, and tiered chandeliers glow rightward. Champagne gold chandelier light meets velvety dark pillar shadows in a low-angle three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "champagne flute and embossed card on brass ledge",
+        "bbox": [
+          0.56,
+          0.54,
+          0.78,
+          0.74
+        ]
+      },
+      {
+        "caption": "fluted marble column beside crimson velvet drapes",
+        "bbox": [
+          0.09,
+          0.02,
+          0.86,
+          0.26
+        ]
+      },
+      {
+        "caption": "sparkling tiered crystal chandelier over blurred ballroom",
+        "bbox": [
+          0.1,
+          0.56,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

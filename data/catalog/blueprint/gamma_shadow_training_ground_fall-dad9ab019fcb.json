@@ -1,46 +1,93 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_training_ground_fall",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2803,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "gamma_shadow_training_ground_fall",
     "characterId": "gamma_shadow",
     "outfitId": "slime_bodysuit",
-    "title": "伽玛 · 训练场上的平地摔",
+    "title": "训练场泥地上的委屈一跤",
     "category": "头脑军师",
-    "description": "庭园训练场上，伽玛难得亲自下场练习剑术。理论她倒背如流，身体却完全不听话——这一跤摔得结结实实，她坐在地上，眼眶发红，却还是攥紧了剑。",
-    "recommendedSize": "832x1216",
-    "location": "shadow garden training ground with wooden dummies and weapon racks",
-    "action": "练剑不慎结实摔坐在地，揉着膝盖委屈抿嘴，却仍倔强想要站起",
+    "description": "日光明亮的训练场上，她不小心摔坐在松软泥地上，轻揉膝盖鼓起脸颊，眼神倔强地偏头看向不远处的木制假人。",
+    "recommendedSize": "1536x960",
+    "location": "木制假人与兵器架环绕的训练场",
+    "action": "摔坐在泥地尘土中，一手轻揉膝盖，微偏头望着掉在一旁的木剑",
     "timeOfDay": "day",
-    "lighting": "训练场正午的明亮日光",
-    "camera": "full_shot",
-    "mood": "呆萌执着",
-    "promptProse": "Gamma understands every sword form perfectly under the harsh afternoon sunlight — her feet simply refuse. Fallen in the dust but unbowed, she grips her sword again.",
+    "lighting": "晴朗日光洒满训练场，浮起的尘土在光束中泛出暖金色",
+    "camera": "略高的斜侧三分之四广角抓拍，生动日常景深",
+    "mood": "可爱、笨拙、带着倔强干劲的午后",
+    "promptProse": "She sits tumbled on the dusty packed-earth ground of an open training courtyard, pressing one palm gently against her scraped knee while looking to the side in stubborn embarrassment at her dropped wooden practice sword. Billowing tufts of light dust settle slowly around carved training marks and scattered dry twigs in the foreground. A dented leather water flask, a spare wooden dowel, and a tiny cloth pouch lie resting near the edge of the ring. Rows of battered wooden sparring dummies and dark weapon racks line the left stone wall, while towering green cypress trees and sunlit castle battlements rise across the right background. Crisp daytime sunlight illuminates golden dust clouds against cool courtyard wall shadows as stray leaves flutter past, captured from a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "sitting on ground",
-      "fallen",
-      "holding wooden sword",
+      "sitting on dusty ground",
       "rubbing knee",
-      "teary eyes",
-      "determined pout",
-      "training ground",
-      "wooden dummies",
+      "looking to the side",
+      "stubborn pout",
+      "fantasy training ground",
+      "packed earth courtyard",
+      "dropped wooden sword",
+      "rising dust cloud",
+      "dry twigs",
+      "scuffed ground marks",
+      "leather water flask",
+      "cloth pouch",
+      "wooden sparring dummies",
       "weapon racks",
-      "dust cloud",
-      "bright noon sunlight",
-      "cast shadows",
+      "stone courtyard wall",
+      "tall cypress trees",
+      "sunlit castle battlements",
+      "fluttering leaves",
+      "bright daylight",
+      "golden dust motes",
+      "cool wall shadows",
+      "slightly elevated angle",
       "three-quarter view",
-      "full body"
+      "candid wide shot",
+      "depth of field",
+      "lighthearted moment"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seated in the training-ground dust beside wooden dummies, Gamma rubs her knee with teary eyes yet keeps a stubborn grip on her practice sword. Bright midday sunlight casts crisp shadows across the yard.",
+    "animaCaption": "She sits fallen on a dusty packed-earth training ground, rubbing one knee gently while looking to the side at a dropped wooden sword. Settling dust, dry twigs, and scuffed dirt marks fill the immediate foreground. A leather water flask, spare dowel, and small cloth pouch rest nearby. Battered wooden dummies and weapon racks line the left stone wall while tall cypress trees and sunlit battlements rise on the right. Bright daylight catches golden dust clouds in a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "dropped wooden practice sword in the dirt",
+        "bbox": [
+          0.68,
+          0.62,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "battered wooden sparring dummies and weapon rack",
+        "bbox": [
+          0.12,
+          0.04,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "sunlit castle battlements behind cypress trees",
+        "bbox": [
+          0.06,
+          0.68,
+          0.48,
+          0.98
+        ]
+      }
+    ]
   }
 }

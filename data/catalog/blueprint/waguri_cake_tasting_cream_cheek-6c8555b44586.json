@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "waguri_cake_tasting_cream_cheek",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1505,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "waguri_cake_tasting_cream_cheek",
-    "title": "和栗薰子 · 蛋糕店里的第一小口",
+    "title": "蛋糕店靠窗的第一小口",
     "category": "街头约会",
     "characterId": "waguri_kaoruko",
     "outfitId": "sfw_cake_cafe",
-    "description": "作为客人来到蛋糕店的薰子穿草莓红开衫和奶油色衬衫，坐在靠窗小桌前小心切下一角蛋糕。她先看了看漂亮的切面，再尝第一口，黑紫长发旁的蓝眼一下子亮起来；桌边还放着出门时带来的小挎包。",
-    "location": "蛋糕店靠窗座位",
-    "action": "切下一小角蛋糕观察切面，尝第一口时眼睛亮起来。",
+    "description": "阳光柔和的甜品店靠窗卡座上，她坐在木椅里轻握银色小叉，眼眸发亮地低头观察刚切开的小角草莓蛋糕。",
+    "location": "明亮温暖的街角蛋糕店靠窗座位",
+    "action": "坐在靠窗木椅上，持小叉切下一角蛋糕，满怀期待地低头凝视切面",
     "timeOfDay": "afternoon",
-    "lighting": "soft cake-shop window light",
-    "camera": "medium shot",
-    "mood": "吃货满足、绝世可爱",
+    "lighting": "午后阳光穿透干净玻璃窗，把奶油与瓷盘映出温柔暖光",
+    "camera": "略高的斜侧三分之四广角抓拍，奶油感浅景深",
+    "mood": "甜蜜、轻盈、充满幸福感的午后约会",
     "sceneTags": [
       "cake_shop",
       "customer",
@@ -30,29 +30,41 @@
       "window_light",
       "medium_shot"
     ],
-    "promptProse": "Her eyes brighten with the first forkful of cake at the sunlit customer table; the neatly cut slice rests on the plate beside her small handbag.",
+    "promptProse": "She sits brightly in a cushioned cafe chair beside a sunlit plate-glass window, holding a tiny silver dessert fork poised above a slice of layered strawberry cake while looking down eagerly at its neat cross-section. Glossy white ceramic plates, a delicate glass teapot, and a folded paper napkin anchor the warm walnut tabletop beside her hands. Scattered powdered sugar crumbs, a tiny creamer pitcher, and a striped menu card add realistic afternoon cafe clutter nearby. Soft potted greenery and wooden menu boards line the cozy left interior, while quiet tree-lined street pavement and dappled sunlight glow softly outside the right window. Warm golden afternoon light blends tenderly with cool glass reflections as faint tea steam rises, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "sitting",
-      "cafe",
-      "by window",
-      "cake",
-      "plate",
-      "holding fork",
-      "eating",
-      "handbag",
-      "table",
-      "happy",
-      "bright eyes",
-      "afternoon",
-      "window light",
-      "soft sunlight",
-      "medium shot",
-      "three-quarter view"
+      "sitting in cafe chair",
+      "holding dessert fork",
+      "looking down",
+      "delighted smile",
+      "cozy cake shop",
+      "window seat",
+      "strawberry cake slice",
+      "silver dessert fork",
+      "white ceramic plate",
+      "glass teapot",
+      "folded paper napkin",
+      "sugar crumbs",
+      "tiny creamer pitcher",
+      "menu card",
+      "walnut tabletop",
+      "potted plants",
+      "chalkboard menu",
+      "plate-glass window",
+      "sunlit street outside",
+      "tree shadows",
+      "warm afternoon light",
+      "cool glass reflections",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "sweet mood"
     ],
     "negativeTokens": [
       "shop apron"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -61,6 +73,41 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "Seated at a sunlit cake-shop window table beside her small handbag, she tastes the first forkful of cake as her blue eyes brighten with delight. Soft afternoon window light warms the plate and porcelain."
+    "animaCaption": "She sits beside a bright cafe window holding a tiny silver fork above a strawberry cake slice, looking down with bright anticipation. Ceramic plates, a glass teapot, and folded napkins rest on the warm walnut table. Sugar crumbs, a tiny creamer, and a menu card add sweet everyday clutter. Potted plants and menu boards line the left wall while a sunlit street glows beyond the right glass. Soft afternoon sunlight contrasts with cool window shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.85,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "layered strawberry cake slice on ceramic plate",
+        "bbox": [
+          0.56,
+          0.34,
+          0.84,
+          0.58
+        ]
+      },
+      {
+        "caption": "glass teapot with faint steam on walnut table",
+        "bbox": [
+          0.46,
+          0.12,
+          0.78,
+          0.3
+        ]
+      },
+      {
+        "caption": "bright cafe window overlooking sunlit street",
+        "bbox": [
+          0.06,
+          0.66,
+          0.66,
+          0.98
+        ]
+      }
+    ]
   }
 }

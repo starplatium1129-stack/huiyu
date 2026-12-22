@@ -1,43 +1,93 @@
 {
   "kind": "blueprint",
   "id": "michiru_rehearsal_studio_headphone_share_tease",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2624,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "michiru_rehearsal_studio_headphone_share_tease",
-    "title": "冰堂美智留 · 排练室地毯上的耳机强塞分享",
+    "title": "冰堂美智留 · 排练室木地板的耳机分享",
     "category": "现代日常",
     "outfitId": "rock_guitarist_tank_top_jeans",
-    "description": "隔音乐器排练室木地板上，美智留大大咧咧盘腿坐在吉他音箱旁，单手把大号头戴式耳机的一侧强行塞进你耳朵，贴得极近眨眼大笑，分享刚录好的新歌Demo。",
-    "location": "soundproof band rehearsal studio floor scattered with cable coils and amplifier heads",
-    "action": "隔音乐器排练室木地板上，美智留大大咧咧盘腿坐在吉他音箱旁",
+    "description": "隔音排练室的木地板上，她盘腿靠在吉他音箱旁，低头笑着理顺手中的黑色监听耳机线。",
+    "location": "散落着线缆与音箱头的隔音排练室木地板",
+    "action": "盘腿坐在吉他音箱旁，双手轻理黑色监听耳机线，视线垂向线材",
     "timeOfDay": "下午",
-    "lighting": "排练室天顶日光灯管与柔和补光",
-    "camera": "wide medium shot",
-    "mood": "亲昵不设防",
-    "promptProse": "Michiru sits cross-legged on the studio floor, playfully pressing a headphone cup to partner ear as she shares her latest track with a wide laugh.",
+    "lighting": "顶部暖色轨灯照亮乐器金属件，墙面吸音棉处于柔和暗调中",
+    "camera": "略高的四分之三广角取景，凸显前景线缆与背景音箱墙层次",
+    "mood": "松弛、随性、充满乐队排练的鲜活感",
+    "promptProse": "She sits cross-legged on the scuffed hardwood floor of a band rehearsal studio beside a heavy amplifier stack, untangling a pair of over-ear studio headphones while looking down at the coiled cable. An electric guitar rests safely in an angled floor stand beside a compact silver pedalboard and a weathered music stand. Stray guitar picks, a half-empty canned drink, and a spiral lyric notebook scatter across the timber boards near her feet. Textured acoustic foam panels line the left wall, while a tall microphone stand and coiled speaker cords fill the shadowy right background. Warm overhead track lights gleam across chrome amp knobs against dark corner shadows as a stray cord sways slightly in a slightly elevated three-quarter candid wide shot with natural depth of field.",
     "promptTokens": [
-      "rehearsal studio",
-      "music studio",
-      "amplifiers",
-      "cables",
       "sitting cross-legged",
-      "sharing headphones",
-      "holding headphones",
-      "leaning close",
-      "boisterous laugh",
-      "indoor lighting",
-      "wide shot"
+      "looking down",
+      "off-camera gaze",
+      "rehearsal studio",
+      "guitar amplifier",
+      "studio headphones",
+      "coiled audio cable",
+      "electric guitar",
+      "guitar stand",
+      "effects pedalboard",
+      "music stand",
+      "guitar picks",
+      "lyric notebook",
+      "aluminum drink can",
+      "hardwood floor",
+      "acoustic foam panels",
+      "microphone stand",
+      "warm track lighting",
+      "metallic reflections",
+      "dim studio corners",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "music room atmosphere",
+      "photo background"
     ],
-    "animaCaption": "Studio fluorescent light reflects off the amplifier chrome as she leans close to share her music.",
+    "animaCaption": "She sits cross-legged next to a large amplifier stack, looking down as she untangles wired studio headphones. An electric guitar sits in a metal stand beside a compact effects pedalboard and a folding music stand. Guitar picks, a drink can, and a lyric notebook clutter the worn wooden floor. Dark acoustic foam panels cover the left wall while a microphone stand and coiled cables occupy the right background. Warm overhead spotlights glint off metal amp knobs against dim studio shadows in a slightly elevated three-quarter candid wide shot.",
     "characterId": "hyoudou_michiru",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy black guitar amplifier with chrome knobs",
+        "bbox": [
+          0.34,
+          0.06,
+          0.82,
+          0.3
+        ]
+      },
+      {
+        "caption": "electric guitar resting on angled floor stand",
+        "bbox": [
+          0.22,
+          0.72,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "compact effects pedalboard and coiled cables",
+        "bbox": [
+          0.72,
+          0.34,
+          0.92,
+          0.62
+        ]
+      }
+    ]
   }
 }

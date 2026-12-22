@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "medusa_rider_r18_b7_02",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 302,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "medusa_rider_r18_b7_02",
-    "title": "美杜莎 Rider · 希腊古神殿温水池",
+    "title": "美杜莎 Rider · 古神殿温水池的静夜浮光",
     "category": "水光湿身",
     "characterId": "medusa_rider",
-    "description": "静谧的大理石池边。美杜莎赤裸着身体浸在温热的水中，极长的紫发漂浮在水面犹如蛇群。锁链武器静静躺在池边，单手在水底轻抚着自己饱满滚烫的密核，修长的美腿在水波中微微张开——「曾经被诸神诅咒的身体……在Master的抚摸下……竟然会如此灼热……」",
+    "description": "深夜的古希腊地下石殿温水池中，她静静斜倚在光滑大理石池壁旁，修长指尖轻拨浮水涟漪，侧眼凝望池畔青铜灯盏的跳跃火光。",
     "location": "古希腊神殿地下温水池·夜",
-    "action": "斜靠大理石池壁极长紫发浮水，水下自抚修长美腿微张，魔眼含水动情轻喘",
+    "action": "斜靠在大理石池壁内沿，一手轻托浮动的橄榄叶水面，目光静望向神殿高柱间透入的月辉",
     "timeOfDay": "night",
-    "lighting": "liquid_reflection_lighting",
-    "camera": "intimate vertical medium shot",
-    "mood": "湿身水光与私密自持",
+    "lighting": "摇曳青铜火盆的暖金光芒倒映在翡翠水面上，与上方冷蓝天窗月色交错",
+    "camera": "微俯四分之三宽幅构图，强调宏伟多立克柱廊与水面反光",
+    "mood": "神秘、优雅、古雅静谧",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,23 +30,37 @@
       "marble",
       "steam"
     ],
-    "promptProse": "Medusa reclines against the marble pool edge, touching herself underwater with her long violet hair floating across the surface.",
+    "promptProse": "She reclines gracefully along the smooth stone edge of an ancient subterranean temple pool, looking away toward warm bronze braziers flickering between tall marble columns. A shallow stone basin, folded linen sheets, and a bronze oil amphora rest neatly across the broad wet ledge. Scattered floating olive leaves, gleaming water beads, and fine mineral salt marks clutter the pale marble lip. On the left, massive fluted Doric pillars plunge into tranquil emerald reflections, while on the right, carved relief arches recede into hushed candlelit shadows. Warm amber brazier light contrasts sharply with cool silver moonlight streaming from an overhead oculus across drifting steam in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
       "reclining",
-      "head back",
-      "masturbation",
-      "hand between legs",
-      "marble pool",
-      "torchlight",
-      "floating hair",
-      "water reflection",
-      "medium shot"
+      "looking away",
+      "ancient temple pool",
+      "marble wall",
+      "warm water",
+      "bronze braziers",
+      "stone basin",
+      "folded linen sheets",
+      "bronze amphora",
+      "olive leaves",
+      "water beads",
+      "salt marks",
+      "doric columns",
+      "emerald water",
+      "carved arches",
+      "overhead oculus",
+      "silver moonlight",
+      "amber firelight",
+      "steam mist",
+      "water caustics",
+      "ancient greece",
+      "mysterious calm",
+      "grand architecture",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -61,6 +75,32 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "Her long violet hair floats across the surface beside the marble pool edge."
+    "animaCaption": "She reclines against the marble edge of a subterranean temple pool, looking away toward flickering bronze braziers between tall columns. A stone basin, folded linen sheets, and an oil amphora rest nearby. Olive leaves, water beads, and mineral marks clutter the wet ledge. Massive Doric pillars mirror into emerald water leftward, while carved arches vanish rightward into shadow. Amber brazier light contrasts with cool oculus moonlight across faint steam in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "Fluted marble Doric pillars mirrored in emerald temple water",
+        "bbox": [
+          0.1,
+          0.04,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "Flickering bronze brazier and oil amphora on stone ledge",
+        "bbox": [
+          0.44,
+          0.7,
+          0.84,
+          0.94
+        ]
+      }
+    ]
   }
 }

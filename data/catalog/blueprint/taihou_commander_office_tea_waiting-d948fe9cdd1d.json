@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "taihou_commander_office_tea_waiting",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1076,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "taihou_commander_office_tea_waiting",
-    "title": "大凤 · 官邸深夜的温情侍奉",
+    "title": "大凤 · 深夜红木书桌热茶静候",
     "category": "日常侍奉",
     "characterId": "taihou_azur",
     "outfitId": "forbidden_banquet",
     "coverageTags": [
       "daily"
     ],
-    "description": "反锁的指挥官办公室内，窗外月色宁谧。大凤身穿一袭紧致勾勒曼妙漏斗身材的深绯绒面露背晚礼服，将一杯精心泡制的养生红茶轻柔端到书桌旁。她身姿前倾俯首，硕大双峰在深低领口下剧烈起伏，手指温柔拂过指挥官的脸颊，眼神带着近乎病态的温柔——「指挥官大人辛苦了……今晚就由大凤来全权接管您的身心吧……」",
-    "location": "指挥官办公室宽大红木书桌旁",
-    "action": "茶杯已放在书桌上，单手轻触指挥官的脸颊，俯身注视对方。",
+    "description": "深夜灯光温润的宏伟红木办公室里，她轻伏在宽大桌边，低头凝望尚冒热气的骨瓷茶杯与钢笔文件，静静等待夜晚延续。",
+    "location": "深夜灯光柔和的红木书桌旁",
+    "action": "伏坐在宽大红木桌沿，低头轻扶骨瓷茶杯碟静候对方归来",
     "timeOfDay": "深夜",
-    "lighting": "台灯暖金光源与窗外皎洁银白月光的明暗交织",
-    "camera": "medium shot, low angle, face and desk visible",
-    "mood": "痴缠温存",
+    "lighting": "绿色玻璃银行台灯发出温润暖光，与窗外深蓝夜色形成经典对比",
+    "camera": "略高斜侧广角，书桌物件丰富有序",
+    "mood": "温情幽静",
     "sceneTags": [
       "office",
       "desk",
@@ -31,22 +31,74 @@
       "twintails",
       "gentle_smile"
     ],
-    "promptProse": "Taihou leans beside the Commander’s desk, one gloved hand touching the viewer’s cheek, tea on its saucer; warm lamplight meets moonlight along her shoulder.",
+    "promptProse": "She leans softly across the edge of a wide mahogany desk in a quiet office late at night, looking down tenderly at a delicate porcelain teacup resting beside a neat stack of bound ledgers. On the dark leather blotter sit a glowing brass banker's lamp, a fountain pen uncapped near an inkwell, and a silver sugar tray catching warm golden reflections. Refined everyday clutter includes a folded paper memo tucked under a brass paperweight, faint tea rings along a linen coaster, and a tilted vintage timepiece ticking quietly nearby. Tall dark wood bookshelves dominate the left wall, while arched night windows frame distant twinkling harbor lights across the right background. Rich amber lamp glow contrasts against cool indigo moonlight as wispy tea steam curls upward, framed in a slightly elevated three-quarter candid wide shot with lush depth of field.",
     "promptTokens": [
-      "tea",
-      "cheek touch",
-      "office",
-      "medium shot",
-      "low angle",
-      "leaning forward",
-      "gloved hand on cheek",
-      "tea on saucer",
-      "lamplight",
-      "moonlight"
+      "leaning on desk",
+      "looking down",
+      "mahogany desk",
+      "porcelain teacup",
+      "steaming tea",
+      "leather desk blotter",
+      "brass banker lamp",
+      "fountain pen",
+      "glass inkwell",
+      "silver sugar tray",
+      "bound ledgers",
+      "brass paperweight",
+      "vintage timepiece",
+      "linen coaster",
+      "wooden bookshelves",
+      "arched night window",
+      "distant harbor lights",
+      "rising steam",
+      "amber lamp glow",
+      "cool indigo moonlight",
+      "rich warm shadows",
+      "polished wood grain",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "quiet elegant mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "compositionIntent": "single",
-    "animaCaption": "One gloved hand touches the viewer's cheek while the tea rests on its saucer beside the desk."
+    "animaCaption": "She leans softly across a wide mahogany desk at night, looking down at a steaming porcelain teacup. A brass banker's lamp, an uncapped fountain pen, and bound ledgers sit cleanly across the leather blotter. A folded memo under a paperweight, a linen coaster, and a resting vintage timepiece add quiet lived-in detail. Dark bookshelves rise along the left, while arched night windows reveal distant harbor lights in the right background. Warm amber lamp light meets cool blue moonlight as tea steam curls in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing brass desk lamp with warm amber shade",
+        "bbox": [
+          0.22,
+          0.1,
+          0.56,
+          0.32
+        ]
+      },
+      {
+        "caption": "a steaming porcelain teacup on a linen coaster beside bound ledgers",
+        "bbox": [
+          0.6,
+          0.42,
+          0.88,
+          0.72
+        ]
+      },
+      {
+        "caption": "tall arched night windows overlooking distant harbor lights",
+        "bbox": [
+          0.06,
+          0.68,
+          0.62,
+          0.98
+        ]
+      }
+    ]
   }
 }

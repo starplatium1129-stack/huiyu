@@ -1,46 +1,92 @@
 {
   "kind": "blueprint",
   "id": "claire_tournament_podium_blade_salute",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2527,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "claire_tournament_podium_blade_salute",
     "characterId": "claire_kagenou",
     "outfitId": "tournament_knight_coat",
-    "title": "克莱尔 · 剑斗擂台的拔剑致礼",
+    "title": "克莱尔 · 剑斗擂台的黄昏剑礼",
     "category": "学院名宿",
-    "description": "米德加武斗大会中央擂台之上。漫天喧嚣的欢呼声中。克莱尔昂然拔出佩剑立于眉心行标准骑士礼，黑色长发随长袍下摆在风中昂扬翻卷，作为学园顶尖魔剑士的傲骨与气魄展露无遗。",
-    "recommendedSize": "832x1216",
-    "location": "stone arena dueling ring surrounded by roaring tiered spectator stands and fluttering pennants",
-    "action": "昂然拔出佩剑立于眉心行标准骑士礼，黑色长发随长袍下摆在风中昂扬翻卷",
+    "description": "金色黄昏笼罩的石砌剑斗擂台上，她单膝跪在场地中央石纹前，双手扶剑低头行庄重骑士礼。",
+    "recommendedSize": "1536x960",
+    "location": "宏大石砌剑斗擂台，四周是层层看台与迎风猎猎的旗帜",
+    "action": "单膝跪在擂台刻纹石地上，将细剑竖立身前，双手按柄低头致礼",
     "timeOfDay": "golden_hour",
-    "lighting": "dramatic sunset edge lighting highlighting polished steel blade and coat gold trim",
-    "camera": "full_body",
-    "mood": "英武昂扬",
-    "promptProse": "Claire in a teal duelist frock coat stands in an arena ring, raising her drawn sword in a proud martial salute as wind whips her coat.",
+    "lighting": "热烈橘金落日从看台上方斜射，给浮尘与剑锋镀上璀璨光边",
+    "camera": "略低的四分之三广角取景，凸显宏伟环形看台与旌旗猎猎的气势",
+    "mood": "庄严、荣光、充满昂扬骑士精神的黄昏",
+    "promptProse": "She kneels solemnly on one knee atop the scarred flagstone floor of a vast dueling arena, holding the gleaming upright blade of her sword centered before her while looking down in quiet ceremonial respect. Carved geometric arena markings circle outward past a fallen pennant corner and scuffed duelists' chalk lines near her knee. Drifting arena dust, stray dry leaves, and tiny metallic glints cling to the sunlit stone cracks below. Tiered sandstone spectator stands crowded with blurred silhouettes rise along the left curve, while fluttering crimson banners and towering stone arches blaze under golden dusk on the right background. Dramatic low amber sunset clashes boldly with deep cool stadium shadows as dust swirls past in a slightly low three-quarter candid wide shot with cinematic depth of field.",
     "promptTokens": [
-      "arena",
-      "stadium",
-      "flags",
-      "holding sword",
-      "sword salute",
-      "standing tall",
-      "wind",
-      "sharp eyes",
-      "golden hour",
-      "full body",
-      "sunset",
-      "glowing",
-      "soft lighting",
-      "rim light"
+      "kneeling",
+      "looking down",
+      "off-camera gaze",
+      "stone dueling arena",
+      "upright sword",
+      "steel blade",
+      "carved stone floor",
+      "arena chalk lines",
+      "swirling dust",
+      "dry leaves",
+      "tiered spectator stands",
+      "stone arches",
+      "fluttering crimson banners",
+      "pennants",
+      "golden hour sunset",
+      "amber rim light",
+      "deep arena shadows",
+      "dramatic contrast",
+      "knightly salute",
+      "grand fantasy stadium",
+      "slightly low angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "heroic mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Standing tall on the sunlit arena stage, she raises her polished blade in a proud martial salute.",
+    "animaCaption": "She kneels solemnly inside a grand stone dueling ring, bracing her upright sword steadily while looking down in silent salute. Carved ring markings, scuffs, and chalk dust radiate across worn pale flagstones around her. Fine swirling grit and a stray fallen leaf gather inside narrow stone seams below. Massive curved spectator stands rise across the left rim while fluttering crimson pennants catch fierce sunset rays on the right. Low golden dusk light slices dramatically against deep arena shadows as dust glows in a slightly low three-quarter candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tiered stone spectator stands curving around arena",
+        "bbox": [
+          0.1,
+          0.04,
+          0.6,
+          0.3
+        ]
+      },
+      {
+        "caption": "fluttering crimson banners against golden sky",
+        "bbox": [
+          0.09,
+          0.66,
+          0.44,
+          0.96
+        ]
+      },
+      {
+        "caption": "scarred arena flagstones with carved circle",
+        "bbox": [
+          0.68,
+          0.62,
+          0.9,
+          0.92
+        ]
+      }
+    ]
   }
 }

@@ -1,45 +1,97 @@
 {
   "kind": "blueprint",
   "id": "ao_shrine_steps_midday_nap_broom",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2340,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "ao_shrine_steps_midday_nap_broom",
     "characterId": "sorakado_ao",
     "outfitId": "miko_shrine_garb",
-    "title": "空门苍 · 神社拜殿前的午后困意",
+    "title": "神社木阶上的午后小憩",
     "category": "日常陪伴",
-    "description": "神社红色的鸟居在蝉鸣中投下斑驳的长影。苍手里的竹扫帚靠在廊柱旁，整个人蜷在木阶梯上打盹，侧马尾随着均匀的呼吸轻轻晃动，嘴角挂着满足的弧度。",
-    "recommendedSize": "1216x832",
-    "location": "weathered wooden steps of mountain shrine under grand vermilion torii gate and cedar trees",
-    "action": "苍手里的竹扫帚靠在廊柱旁，整个人蜷在木阶梯上打盹，侧马尾随着均匀的呼吸轻轻晃动",
+    "description": "午后阳光透过高大杉树洒在山间神社木阶上，她蜷坐在石栏旁静静打盹，身旁倚着一把竹扫帚。",
+    "recommendedSize": "1536x960",
+    "location": "朱红鸟居与杉树下的神社木阶",
+    "action": "蜷坐在木阶梯边缘微低着头安静打盹，身旁倚放着竹扫帚。",
     "timeOfDay": "afternoon",
-    "lighting": "dappled golden sunbeams filtering through cedar needles onto scarlet hakama",
-    "camera": "medium_shot",
-    "mood": "动情与宁静",
-    "promptProse": "Napping peacefully on ancient shrine steps in her miko vestments, blue-haired Ao curls up with a broom resting beside her under warm tree shadows.",
+    "lighting": "林间斑驳日影与温和午后光束交错落在朱红鸟居与青苔石阶上。",
+    "camera": "略高俯拍斜侧广角，柔焦浅景深",
+    "mood": "闲适、安宁、温暖",
+    "promptProse": "She curls comfortably on a weathered wooden step beneath a mountain shrine porch, eyes closed and head lowered sideways in a peaceful midday nap. Leaning upright against the adjacent vermilion pillar is a long bamboo broom beside a wooden dustpan filled with dry cedar needles. Scattered crimson leaves, a small chipped stone lantern base, and a coiled garden cord rest along the mossy lower step near her feet. On the left, dark cedar trunks frame dappled patches of sunlit gravel, while the grand vermilion torii gate rises brightly down the slope on the right. Warm golden sunbeams pierce cool emerald tree shade as tiny dust specks drift in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "shrine",
-      "torii gate",
-      "sitting on steps",
-      "sleeping",
+      "sitting",
+      "curled up",
+      "eyes closed",
+      "looking down",
+      "wooden steps",
+      "mountain shrine",
       "bamboo broom",
+      "wooden dustpan",
+      "cedar needles",
+      "vermilion pillar",
+      "crimson leaves",
+      "stone lantern",
+      "mossy stone",
+      "sunlit gravel",
+      "cedar trees",
+      "vermilion torii",
       "dappled sunlight",
-      "afternoon sunlight",
-      "warm lighting",
-      "peaceful expression",
-      "medium shot"
+      "emerald shade",
+      "midday nap",
+      "dust motes",
+      "weathered wood",
+      "peaceful atmosphere",
+      "summer afternoon",
+      "quiet slope",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot"
     ],
     "negativeTokens": [
       "underexposed",
       "silhouette"
     ],
-    "animaCaption": "She naps in the afternoon sunlight on the shrine steps, with the bamboo broom leaning against the post beside her.",
+    "animaCaption": "She curls on a weathered wooden shrine step, head resting sideways in a quiet midday nap. A bamboo broom leans against a vermilion pillar beside a wooden dustpan holding cedar needles. Scattered crimson leaves, a stone lantern base, and coiled cord rest near the lower steps. Dark cedar trees frame sunlit gravel on the left, while a red torii gate shines on the right. Warm dappled sunlight meets cool shade in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "bamboo broom leaning against vermilion pillar",
+        "bbox": [
+          0.18,
+          0.12,
+          0.8,
+          0.28
+        ]
+      },
+      {
+        "caption": "wooden dustpan with fallen cedar needles",
+        "bbox": [
+          0.68,
+          0.64,
+          0.88,
+          0.84
+        ]
+      },
+      {
+        "caption": "distant vermilion torii gate in trees",
+        "bbox": [
+          0.12,
+          0.68,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,40 +1,55 @@
 {
   "kind": "blueprint",
   "id": "iori_sunset_ramen_street_casual",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 927,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "坐在红色路边铁栏杆上，慌张将丸子竹签藏在身后，尾巴绷直，脸颊绯红",
-    "camera": "medium shot, eye level",
+    "action": "坐在路边红色铁栏杆上，微侧头望向巷口夕阳轻藏手中的竹签小食",
+    "camera": "略低斜侧广角，街巷招牌形成纵深",
     "category": "街头日常",
     "characterId": "shiromi_iori",
     "coverageTags": [
       "daily"
     ],
-    "description": "歌赫娜商业街狭窄热闹的黄昏街角，红色灯笼悄然亮起。伊织换上了便服挂脖吊带与牛仔短裤，手里拿着一串刚买的烤丸子坐在路边栏杆上。突然看到路过的老师，她慌忙把丸子藏到身后，尾巴猛地绷直——「老、老师？！你怎么会在这里？！我只是刚好路过巡视食品安全……才不是嘴馋在偷吃零食呢！」",
+    "description": "黄昏余晖洒满的热闹拉面街巷口，她安坐在红色金属护栏上，微微侧身把丸子竹签藏到身侧，神态略带窘迫可爱。",
     "id": "iori_sunset_ramen_street_casual",
-    "lighting": "温暖橙红晚霞与街边红色纸灯笼暖光",
-    "location": "歌赫娜美食商业街黄昏小巷",
-    "mood": "慌张可爱",
+    "lighting": "浓郁落日橘光与暖黄店铺招牌灯交融，地面映出温暖长影",
+    "location": "黄昏余晖浸染的美食商业街小巷",
+    "mood": "热闹俏皮",
     "negativeTokens": [],
     "outfitId": "casual_streetwear",
-    "promptProse": "Iori hides a dumpling skewer behind her when she notices the viewer. Her tail straightens above the roadside railing, framed by sunset and shop lanterns.",
+    "promptProse": "She perches lightly on a bright red steel curb railing along a food alley at sunset, looking away toward the glowing horizon while tucking a bamboo dango skewer behind her. On the aged sidewalk lie faded crosswalk stripes, a glowing menu board, and warm puddles reflecting lantern strings. Street clutter includes a folded napkin near a drain cover, stacked blue plastic crates, and soft steam drifting from a nearby doorway. Wooden storefronts draped with dyed noren curtains line the left, while sunset skies and utility poles stretch down the right background. Golden sunset hues clash with cool violet shadows as breeze stirs hanging banners, framed in a slightly low three-quarter candid wide shot.",
     "promptTokens": [
-      "sitting",
-      "railing",
-      "dumplings",
-      "surprised",
-      "street",
-      "sunset",
-      "medium shot",
-      "holding food behind back",
-      "blush",
-      "raised tail",
-      "lantern light"
+      "perching on railing",
+      "looking away",
+      "sunset food alley",
+      "red steel railing",
+      "dango bamboo skewer",
+      "paper menu board",
+      "sidewalk puddles",
+      "crosswalk stripes",
+      "plastic delivery crates",
+      "folded napkin",
+      "drain cover",
+      "drifting steam",
+      "wooden storefronts",
+      "noren curtains",
+      "utility poles",
+      "hanging lanterns",
+      "golden sunset sky",
+      "violet alley shadows",
+      "warm evening glow",
+      "evening breeze",
+      "slightly low three-quarter view",
+      "candid wide shot",
+      "soft bokeh",
+      "depth of field",
+      "playful nostalgic mood",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "street",
       "alley",
@@ -48,7 +63,42 @@
       "demon_tail"
     ],
     "timeOfDay": "黄昏日落",
-    "title": "银镜伊织 · 黄昏拉面街的偶遇",
-    "animaCaption": "She hides the dumpling skewer behind her as her tail straightens above the railing."
+    "title": "银镜伊织 · 黄昏美食街偶遇",
+    "animaCaption": "She perches on a red steel curb railing in a sunset food alley, looking away while hiding a dango skewer. Faded crosswalk paint, a glowing menu board, and warm sidewalk reflections anchor the bustling foreground. Stacked plastic crates, a folded napkin near a drain, and drifting ramen steam add realistic street clutter. Wooden storefronts with noren curtains line the left, while glowing sunset skies and poles frame the right background. Golden sunset light meets cool violet shadows in a slightly low three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a wooden ramen storefront with glowing lanterns and noren",
+        "bbox": [
+          0.08,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "stacked blue plastic crates beside a glowing menu board",
+        "bbox": [
+          0.58,
+          0.68,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "overhead utility poles framed by warm orange sunset sky",
+        "bbox": [
+          0.02,
+          0.56,
+          0.44,
+          0.98
+        ]
+      }
+    ]
   }
 }

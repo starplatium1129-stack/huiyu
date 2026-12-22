@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "haruno_nsfw_wine_bath_solo",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 377,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "haruno_nsfw_wine_bath_solo",
-    "title": "雪之下阳乃 · 豪华大理石浴缸的红酒水光独奏",
+    "title": "雪之下阳乃 · 凌晨大理石浴缸的红酒夜色",
     "category": "水光湿身",
     "characterId": "yukinoshita_haruno",
-    "description": "飘散着玫瑰花瓣的按摩浴缸，阳乃斜倚在温水中，一杯红酒搁在池边。她只穿着一件湿透半透明的黑色蕾丝连体衣，指尖在激荡的水流中用力揉按着自己，仰头发出沙哑的喘息——「真是的……为什么要生在雪之下家啊……哈啊……好想把一切都毁掉……」",
-    "location": "公寓主卫·凌晨",
-    "action": "斜靠大理石浴缸湿透黑蕾丝贴身，单手探入水底急促自抚，仰头迷离喘息",
+    "description": "凌晨幽暗的主卫里，她慵懒倚靠在温热的大理石浴缸边沿，指尖轻搭盛有红酒的高脚杯，目光迷离望向雾气缭绕的深色落地窗。",
+    "location": "凌晨雾气弥漫、摆放着大理石浴缸的静谧公寓主卫",
+    "action": "斜靠在温热大理石浴缸内沿，手肘搭着干爽浴边，侧眸静静望向微光透入的雾面玻璃",
     "timeOfDay": "深夜",
-    "lighting": "柔和暖光与唯美阴影交错",
-    "camera": "cowboy shot, eye level",
-    "mood": "唯美动情、私密深情",
+    "lighting": "低矮香薰烛光与暗暖壁灯在荡漾水面拉出琥珀波光，窗外夜色冷青深邃",
+    "camera": "略高斜角宽幅取景，水雾与倒影层层叠合营造沉静氛围",
+    "mood": "慵懒、微醺、深夜卸下防备后的静谧奢雅",
     "sceneTags": [
       "apartment",
       "bedroom",
@@ -25,30 +25,39 @@
       "cowboy_shot",
       "eye_level"
     ],
-    "promptProse": "Haruno reclines in the marble jacuzzi with the wine glass resting on the tub rim, one hand between her thighs beneath the water.",
+    "promptProse": "She leans back resting comfortably along the curved rim of a deep marble bathtub filled with steaming warm water, looking away toward a fogged dark window while resting one hand lightly near a stemmed glass of dark red wine. A narrow wooden bath caddy holds a glowing cream pillar candle, a small glass jar of bath salts, and a folded linen cloth. Wet footprints, scattered water droplets, and tiny floating condensation beads cover the polished stone ledge beside the brass faucet. Sleek tiled walls and hanging greenery frame the left alcove, while blurred night city lights twinkle faintly through steamed glass on the right. Warm amber candlelight flickers gently across cool slate marble shadows as thin steam curls steadily upward, framed in a slightly elevated candid wide shot.",
     "nsfwProse": "",
     "promptTokens": [
-      "cowboy shot",
-      "eye level",
-      "apartment",
-      "bedroom",
-      "night",
-      "warm lighting",
-      "black teddy",
-      "lace",
-      "wet clothes",
-      "see-through clothes",
-      "wine glass",
-      "female masturbation",
-      "bathtub",
-      "rose petals",
-      "chandelier",
       "reclining",
+      "leaning on tub rim",
+      "looking away",
+      "looking out window",
+      "off-camera gaze",
       "marble bathtub",
-      "hand between legs"
+      "steaming warm water",
+      "red wine glass",
+      "wooden bath caddy",
+      "pillar candle",
+      "bath salt jar",
+      "folded linen cloth",
+      "brass faucet",
+      "water droplets",
+      "dark tiled wall",
+      "indoor greenery",
+      "fogged glass window",
+      "blurred city lights",
+      "amber candlelight",
+      "cool slate marble",
+      "rising steam",
+      "soft reflections",
+      "slightly elevated angle",
+      "candid wide shot",
+      "depth of field",
+      "quiet night interior",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -59,6 +68,41 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "The wine glass rests on the tub rim while one hand remains beneath the water between her thighs."
+    "animaCaption": "She leans back along the curved rim of a deep marble tub filled with steaming warm water, looking away toward a fogged window beside a stemmed glass of red wine. A wooden bath caddy holds a lit pillar candle, bath salt jar, and folded linen cloth. Water droplets and faint condensation beads cover the polished ledge near the brass faucet. Dark tiled walls frame the left alcove while distant city lights shimmer through steamed glass right. Warm amber candlelight contrasts cool slate marble shadows through drifting steam, captured in an elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.24,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "stemmed glass of dark red wine beside a glowing pillar candle",
+        "bbox": [
+          0.54,
+          0.66,
+          0.82,
+          0.9
+        ]
+      },
+      {
+        "caption": "folded soft linen cloth resting on the polished marble tub ledge",
+        "bbox": [
+          0.64,
+          0.08,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "steam-fogged dark bathroom window revealing distant city bokeh",
+        "bbox": [
+          0.1,
+          0.72,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

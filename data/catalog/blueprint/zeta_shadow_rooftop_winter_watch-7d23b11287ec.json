@@ -1,47 +1,83 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_rooftop_winter_watch",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2805,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "zeta_shadow_rooftop_winter_watch",
     "characterId": "zeta_shadow",
     "outfitId": "spy_trench_coat",
-    "title": "泽塔 · 冬夜屋顶的监视",
+    "title": "泽塔 · 冬夜学园屋顶的静默守望",
     "category": "谍报潜行",
-    "description": "冬夜，泽塔蹲在学园屋顶的阴影里俯瞰灯火。金色的长尾在寒风中轻轻摆动，她把教团今晚的动向一一记下，一言不发。",
-    "recommendedSize": "832x1216",
-    "location": "snowy academy rooftop at night overlooking warm window lights below",
-    "action": "蹲在学园屋顶阴影里俯瞰灯火，长尾在寒风中摆动，默记教团动向",
+    "description": "寒雪飘落的冬夜学园屋顶上，她轻盈蹲伏在积雪覆盖的屋脊阴影里，双臂环膝静静俯瞰下方透出暖光的教室窗户。",
+    "recommendedSize": "1536x960",
+    "location": "冬夜学园覆雪屋顶",
+    "action": "低姿蹲伏在覆雪的屋顶瓦檐后方，指尖轻抵潮湿瓦片，目光越过屋檐安静俯瞰远方灯火",
     "timeOfDay": "night",
-    "lighting": "雪夜屋顶的清冷月光与楼下温暖的窗光",
-    "camera": "full_shot",
-    "mood": "并肩默契",
-    "promptProse": "On a winter rooftop, Zeta watches the academy lights in silence, memorizing the cult's movements one by one.",
+    "lighting": "冷蓝雪夜被下方教室窗户透出的点点琥珀灯火点亮，形成鲜明冷暖对比",
+    "camera": "略高角度的四分之三宽幅构图，拉出屋脊到下方庭院的立体落差",
+    "mood": "冷静、敏锐、静谧暗涌",
+    "promptProse": "She crouches silently within the deep shadow of a snow-dusted rooftop ridge, looking down away from her perch toward warm amber windows glowing across the academy courtyard below. Ice-rimed slate tiles, a stone chimney cover, and thin icicles dangling from copper gutters anchor the immediate foreground. Scattered wind-carved snow ripples, loose mortar grit, and frozen pine twigs clutter the dark ledge near her feet. On the left, arched gothic dorm gables fade into falling midnight flurries, while on the right, tall courtyard evergreens cast long shadows across untouched drifts. Crisp silver moonlight contrasts against warm golden window panes as gentle snow blows sideways in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
       "crouching",
-      "rooftop",
-      "snow",
-      "winter",
-      "wind",
       "looking down",
-      "serious",
-      "tail",
-      "school building",
-      "outdoors",
-      "night",
-      "moonlight",
-      "shadow",
-      "full body",
-      "high angle"
+      "snowy rooftop",
+      "slate tiles",
+      "stone chimney",
+      "hanging icicles",
+      "copper gutters",
+      "snow ripples",
+      "pine twigs",
+      "gothic gables",
+      "academy courtyard",
+      "glowing windows",
+      "evergreen trees",
+      "snow drifts",
+      "falling flurries",
+      "silver moonlight",
+      "amber window glow",
+      "midnight snow",
+      "stealthy stillness",
+      "winter night",
+      "fantasy academy",
+      "dramatic depth",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Crouched in the snowy shadows of the academy rooftop in her dark trench coat, she surveys the lit windows below as winter wind stirs her scarf and golden tail. Pale moonlight outlines the snow-dusted ledge.",
+    "animaCaption": "She crouches silently behind a snow-covered academy roof ridge, looking down toward warm amber windows glowing in the courtyard below. Slate tiles, a stone chimney, and hanging icicles frame the immediate foreground. Wind-blown snow ripples, fine grit, and pine twigs clutter the ledge. Gothic dorm gables vanish leftward into falling snow, while dark evergreens shadow the right yard. Cold silver moonlight contrasts with golden window light amid drifting flurries in a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.26,
+      0.3,
+      0.8,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "Stone chimney cover and dangling icicles along roof gutter",
+        "bbox": [
+          0.18,
+          0.04,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "Warm glowing academy courtyard windows under falling snow",
+        "bbox": [
+          0.46,
+          0.68,
+          0.88,
+          0.96
+        ]
+      }
+    ]
   }
 }

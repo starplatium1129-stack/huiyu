@@ -1,44 +1,93 @@
 {
   "kind": "blueprint",
   "id": "komari_library_high_shelf_tiptoe_wobble",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2601,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "komari_library_high_shelf_tiptoe_wobble",
-    "title": "小鞠知花 · 图书馆顶层书架的踮脚惊呼",
+    "title": "小鞠知花 · 图书馆高架的仰望寻书",
     "category": "校园日常",
     "outfitId": "tsuwabuki_oversized_sailor_uniform",
-    "description": "安静高大的红木图书馆过道尽头，尘埃在阳光光柱中漂浮。小鞠踮着小脚尖使劲伸长手臂去够最顶层的大部头小说，重心不稳向后歪倒，惊慌失措瞪大双眼。",
-    "location": "quiet high-ceilinged school library aisle lined with towering polished oak bookshelves",
-    "action": "小鞠踮着小脚尖使劲伸长手臂去够最顶层的大部头小说，重心不稳向后歪倒，惊慌失措瞪大双眼",
+    "description": "挑高安静的学校图书馆过道里，她坐在低矮的木质踏凳边缘略微倾身，抬头仰望着高处书架上厚重的硬壳小说。",
+    "location": "高挑安静、排列着橡木书架的学校图书馆过道",
+    "action": "跪坐在木质脚踏凳上伸长手臂轻触高层书脊，微偏着头紧张地盯着摇晃的厚重书册",
     "timeOfDay": "下午",
-    "lighting": "高拱窗透入的书架丁达尔灰尘光束",
-    "camera": "wide shot, landscape composition",
-    "mood": "惊慌可爱",
-    "promptProse": "Chika Komari stretches precariously on tiptoes for a high library book, wobbling backward with wide panicked eyes in the sunlit aisle.",
+    "lighting": "高处气窗倾泻下柔和午后光柱，照亮浮游的书尘与温润木纹",
+    "camera": "略低角度的斜侧广角，突出耸立书架带来的纵向纵深感",
+    "mood": "安静、专注且略带一丝紧张小插曲的校园午后",
+    "promptProse": "Kneeling cautiously atop a sturdy low wooden library step stool, she stretches one hand up toward a thick clothbound novel on a high shelf while looking up intently at its slipping spine. Polished oak bookshelves crowded with numbered paperbacks and tilted reference binders tower smoothly along the aisle beside her. Realistic library clutter includes a stray brass bookend, a plastic reading slip peeking from a lower shelf, and a small notebook left open on the rolling return cart nearby. To the left, tall narrow clerestory windows pour angled shafts of afternoon daylight through floating dust motes, while to the right the carpeted corridor recedes into shadowed reading tables and green desk lamps. Warm golden sunlight contrasts against deep mahogany shadows as a loose bookmark flutters slightly, shot in a low-angle three-quarter candid wide view with deep perspective.",
     "promptTokens": [
-      "library",
-      "bookshelves",
-      "books",
+      "school library",
+      "oak bookshelves",
+      "step stool",
+      "kneeling",
+      "looking up",
+      "clothbound novel",
+      "book spines",
+      "brass bookend",
+      "reading slip",
+      "open notebook",
+      "rolling book cart",
+      "carpeted aisle",
+      "clerestory windows",
+      "reading tables",
+      "desk lamps",
       "sunbeams",
       "dust motes",
-      "tiptoe",
-      "stretching arms",
-      "losing balance",
-      "surprised face",
-      "teary eyes",
       "afternoon light",
-      "wide shot"
+      "warm wood tones",
+      "deep shadows",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "quiet mood"
     ],
-    "animaCaption": "Sunlight filtering through library shelves catches her trembling hands reaching for the top book.",
+    "animaCaption": "Kneeling cautiously on a low wooden library step stool, she reaches toward a thick clothbound novel while looking up intently at its spine. Polished oak bookshelves packed with numbered books tower beside the narrow aisle. A brass bookend, protruding paper slips, and an open notebook sit on a nearby rolling cart. Clerestory windows cast shafts of afternoon light on the left, while the aisle recedes past green desk lamps on the right. Warm sunbeams illuminate drifting dust motes against deep wood shadows, framed in a low-angle candid wide shot.",
     "characterId": "komari_chika",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.22,
+      0.36,
+      0.84,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "rolling wooden book return cart with notebook",
+        "bbox": [
+          0.6,
+          0.12,
+          0.9,
+          0.32
+        ]
+      },
+      {
+        "caption": "towering polished oak bookshelf with books",
+        "bbox": [
+          0.06,
+          0.68,
+          0.9,
+          0.96
+        ]
+      },
+      {
+        "caption": "low wooden library step stool",
+        "bbox": [
+          0.76,
+          0.38,
+          0.92,
+          0.6
+        ]
+      }
+    ]
   }
 }

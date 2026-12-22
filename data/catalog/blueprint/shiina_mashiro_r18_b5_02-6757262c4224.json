@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "shiina_mashiro_r18_b5_02",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1524,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "shiina_mashiro_r18_b5_02",
-    "title": "椎名真白 · 樱花庄木桶浴缸的懵懂水光湿身",
+    "title": "椎名真白 · 樱花庄木浴桶的静夜水汽",
     "category": "水光湿身",
     "characterId": "shiina_mashiro",
-    "description": "生活自理能力为零的世界级画家。真白穿着纯白棉质吊带直接走进了热气腾腾的浴池，薄薄的棉布浸水后完全贴在平坦的小腹与娇嫩的胸脯上，近乎全裸。她坐在池水中，困惑地用手轻抚自己发烫的花核——「空太不在的话……水温好像……一直在上升呢。」",
+    "description": "木香氤氲的樱花庄大浴场夜间，她静静斜靠在温热桧木浴桶内壁边缘，指尖轻点泛起柔和涟漪的热水，目光安静出神地望着漂浮水汽与木格窗。",
     "location": "樱花庄大浴场·夜",
-    "action": "斜坐浴池湿透吊带完全透明贴身，指尖懵懂自抚，金发浮水纯净出神",
+    "action": "安静斜倚在冒着暖雾的圆形桧木浴桶边缘，指尖轻轻拨动水面波纹，侧首静望高处磨砂木窗外淡淡的夜樱暗影。",
     "timeOfDay": "night",
-    "lighting": "liquid_reflection_lighting",
-    "camera": "intimate vertical medium shot",
-    "mood": "湿身水光与私密自持",
+    "lighting": "暖黄壁灯穿透浓郁乳白水汽，在温润桧木纹理与波光水面映出柔美光晕，窗外带微冷夜蓝。",
+    "camera": "略高斜侧广角构图，透过前景木桶与水雾呈现温静治愈感。",
+    "mood": "氤氲、纯净、宁静",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,27 +30,41 @@
       "steam",
       "water_droplets"
     ],
-    "promptProse": "Still wearing her camisole, Mashiro sits in Sakurasou's cedar bath and touches herself beneath the water, looking upward with a bewildered blush.",
+    "promptProse": "She reclines calmly against the smooth rim of a steaming round hinoki wood soaking tub at night, looking to the side toward a frosted lattice window while gently tapping ripples across the warm water. A small cedar bath bucket, a folded white linen cloth, and a floating wooden dipper rest cleanly across the tiled bench beside the tub. Glistening water droplets, pale steam curls, and damp cedar seams enrich the peaceful bathhouse interior. A misty high window glows softly blue on the left, tiled shower walls line the right, and warm wooden wall slats recede into dense quiet steam behind. Amber sconce light diffuses warmly through rising mist against cool night window glow in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "adult",
-      "1girl",
-      "solo",
-      "white camisole",
-      "wet clothes",
-      "see-through",
-      "sitting",
-      "masturbation",
-      "wooden bath",
-      "steam",
-      "blush",
-      "hand between legs",
-      "looking up",
-      "water reflection",
-      "medium shot",
-      "soft lighting"
+      "reclining",
+      "soaking tub",
+      "looking to the side",
+      "off-camera gaze",
+      "warm water",
+      "hinoki wood tub",
+      "cedar bath bucket",
+      "wooden dipper",
+      "folded linen cloth",
+      "tiled bench",
+      "water ripples",
+      "water droplets",
+      "rising steam",
+      "frosted lattice window",
+      "wooden wall slats",
+      "japanese bathhouse",
+      "amber wall sconce",
+      "cool night blue",
+      "soft diffusion",
+      "misty atmosphere",
+      "quiet night",
+      "serene mood",
+      "photo background",
+      "realistic wood",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "tranquil bath",
+      "warm lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -63,6 +77,41 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She looks upward from the cedar bath while one hand remains beneath the water."
+    "animaCaption": "Reclining inside a steaming round wooden soaking tub at night, she looks to the side at a frosted window while tracing ripples in warm water. A cedar bucket, a folded linen cloth, and a wooden dipper rest on the nearby tiled bench. Water droplets and thick rising steam soften the quiet wood grain. A blue-lit frosted window sits left, pale tiles line the right, and cedar slats fade behind. Warm sconce light glows through mist against cool night air in a candid elevated wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.86,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "small cedar bath bucket and wooden dipper on wet tiled bench",
+        "bbox": [
+          0.58,
+          0.66,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "frosted lattice bathhouse window glowing with cool night blue",
+        "bbox": [
+          0.06,
+          0.02,
+          0.44,
+          0.25
+        ]
+      },
+      {
+        "caption": "amber glass wall sconce glowing warmly through bath steam",
+        "bbox": [
+          0.16,
+          0.72,
+          0.38,
+          0.88
+        ]
+      }
+    ]
   }
 }

@@ -1,44 +1,97 @@
 {
   "kind": "blueprint",
   "id": "misuzu_engawa_dinosaur_plush_gao_yawn",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2584,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "misuzu_engawa_dinosaur_plush_gao_yawn",
-    "title": "神尾观铃 · 蝉鸣缘侧的千头恐龙与嘎嗷",
+    "title": "神尾观铃 · 蝉鸣缘侧的恐龙与午后",
     "category": "日常陪伴",
     "outfitId": "dinosaur_home_tshirt",
-    "description": "神尾家老屋长长的木制缘侧上，檐角铜风铃清脆作响。观铃抱着巨大的千头龙毛绒玩偶，靠在柱子边大口打着哈欠，双手握拳举在颊边可爱的“嘎嗷~”。",
+    "description": "蝉声起伏的夏日木质缘侧上，她盘腿坐在阴凉檐廊边，怀里紧紧抱着一只胖乎乎的恐龙毛绒玩偶，侧头眯起双眼望向洒满阳光的庭院风铃。",
     "location": "traditional wooden Japanese engawa porch overlooking sunlit yard with fluttering wind chime",
-    "action": "抱着巨大的千头龙毛绒玩偶打哈欠，双手握拳举在颊边做出可爱的嘎嗷姿势",
+    "action": "盘坐在阴凉的木质缘侧廊板上，双臂环抱着柔软的恐龙玩偶打了个小哈欠，偏头望向阳光下轻轻摇曳的玻璃风铃。",
     "timeOfDay": "下午",
-    "lighting": "庭院树荫洒下的柔和斑驳午阳",
-    "camera": "wide medium shot",
-    "mood": "憨态可爱",
-    "promptProse": "Misuzu sits on her wooden porch hugging a giant green dinosaur plush, striking a playful \"Gao\" pose with a sleepy, cheerful yawn.",
+    "lighting": "灼亮清透的夏日下午日光洒满庭院草坪，缘侧檐下保留凉爽的深木色阴影。",
+    "camera": "略低斜侧广角构图，透过风铃与垂帘自然望向明亮庭院。",
+    "mood": "慵懒、盛夏、怀旧",
+    "promptProse": "She sits cross-legged on the cool wooden planks of a traditional engawa porch, hugging a large plump green dinosaur plush while looking out to the side toward a sunlit garden yard and fluttering glass wind chime. A frosted pitcher of barley tea, two clear drinking glasses, and a hand-held paper fan rest on a small slatted tray beside her. Faint water rings, a stray wooden clothespin, and drifting dandelion fluff speckle the sun-baked edge of the veranda. Open sliding glass doors line the left edge, lush summer bamboo borders the right garden fence, and bright white cumulus clouds tower over the distant neighborhood background. Blazing afternoon sunlight contrasts crisp porch shade as summer breeze lifts the chime ribbon in a low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "engawa",
-      "veranda",
-      "wind chime",
+      "sitting cross-legged",
+      "hugging plush",
+      "looking out",
+      "off-camera gaze",
       "dinosaur plush",
-      "holding plushie",
-      "sitting on porch",
-      "paw pose",
-      "cute yawn",
-      "shorts",
-      "dappled sunlight",
-      "afternoon sun",
-      "wide shot"
+      "wooden engawa",
+      "glass wind chime",
+      "barley tea pitcher",
+      "clear glasses",
+      "paper fan",
+      "wooden tray",
+      "water rings",
+      "sliding glass doors",
+      "sunlit garden",
+      "bamboo fence",
+      "cumulus clouds",
+      "summer sky",
+      "blazing sunlight",
+      "cool eaves shade",
+      "high contrast",
+      "gentle breeze",
+      "nostalgic summer",
+      "traditional house",
+      "photo background",
+      "realistic wood",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "peaceful afternoon"
     ],
-    "animaCaption": "Gentle summer breeze stirs the porch windchime as she hugs her plushie with a happy grin.",
+    "animaCaption": "Sitting cross-legged on a shaded wooden engawa porch, she hugs a large green dinosaur plush while looking out toward a sunlit yard and glass wind chime. A pitcher of barley tea, two glasses, and a paper fan sit on a small wooden tray. Faint glass rings and sun-warmed wood grain detail the quiet porch ledge. Sliding doors frame the left, green bamboo lines the right, and summer clouds tower across the rear sky. Bright sunlight meets cool eaves shade as wind stirs the chime in a low-angle candid wide shot.",
     "characterId": "kamio_misuzu",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.89,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear pitcher of iced barley tea with glasses on wooden tray",
+        "bbox": [
+          0.64,
+          0.64,
+          0.88,
+          0.86
+        ]
+      },
+      {
+        "caption": "glass summer wind chime with paper strip hanging from eaves",
+        "bbox": [
+          0.1,
+          0.72,
+          0.36,
+          0.86
+        ]
+      },
+      {
+        "caption": "open wooden sliding door frame along the shaded left edge",
+        "bbox": [
+          0.02,
+          0.01,
+          0.78,
+          0.21
+        ]
+      }
+    ]
   }
 }

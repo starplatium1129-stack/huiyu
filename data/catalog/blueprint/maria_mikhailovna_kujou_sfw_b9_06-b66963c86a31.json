@@ -1,43 +1,58 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_sfw_b9_06",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 795,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "踮起脚尖，双手将写好的绘马挂在神社木架上",
+    "action": "轻靠坐在木架前的矮石阶边，双手托着系好红绳的绘马挂上横木，低头注视字迹",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "full body, eye-level",
+    "camera": "微侧四分之三宽幅构图，展现层叠绘马与远方神社屋檐",
     "category": "日常生活",
     "characterId": "maria_mikhailovna_kujou",
     "coverageTags": [
       "daily"
     ],
-    "description": "冬装参拜，她在绘马上认真写下给妹妹和朋友的愿望，唯独没写自己；挂绘马时踮起脚尖，晨光落在她永远微笑的脸上，温柔里有一点不易察觉的孤单。",
+    "description": "晴朗的冬日神社绘马架前，她轻坐在木质踏台上微微前倾，双手认真系好写满心愿的木质绘马，目光温柔落在绳结上。",
     "id": "maria_mikhailovna_kujou_sfw_b9_06",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "winter_sun",
-    "location": "冬日神社绘马架",
-    "mood": "自然日常",
+    "lighting": "清透的冬日晨光穿过松枝洒落木架，在素白积雪与木牌间拉出干净明暗层次",
+    "location": "冬日神社绘马架前",
+    "mood": "虔诚、温柔、清冷安宁",
     "negativeTokens": [],
     "outfitId": "sfw_winter",
-    "promptProse": "Maria stands on tiptoe, looping the ema onto the shrine rack with both hands in winter morning light.",
+    "promptProse": "She perches carefully beside the timber pillar of a wooden ema prayer rack, looking down warmly as her fingers knot a crimson cord securing a fresh cedar plaque. Rows of overlapping wooden plaques, a small stone water basin, and a brass ladle sit within clear view around her. Fallen evergreen needles, thin patches of rime along the timber edge, and stray dried maple leaves clutter the gravel margin near her feet. On the left, sunlit plaque rows ripple gently beneath a tiled eaves beam, while on the right, mossy stone steps and a distant cedar hall fade into soft morning mist. Bright pale gold sunlight contrasts against cool azure shadows as loose prayer cords sway subtly in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "ema",
-      "hanging",
-      "tiptoes",
-      "shrine",
-      "winter",
-      "both hands",
-      "raised arms",
-      "visible breath",
-      "smile",
-      "sunlight",
-      "full body"
+      "perching",
+      "looking down",
+      "wooden prayer plaques",
+      "crimson cord",
+      "shrine ema rack",
+      "cedar timber",
+      "stone water basin",
+      "bamboo ladle",
+      "gravel ground",
+      "evergreen needles",
+      "rime patches",
+      "dried leaves",
+      "tiled eaves",
+      "mossy stone steps",
+      "distant shrine hall",
+      "morning mist",
+      "pale gold sunlight",
+      "cool azure shadows",
+      "swaying cords",
+      "winter morning",
+      "traditional architecture",
+      "quiet devotion",
+      "gentle motion",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "shrine",
@@ -52,7 +67,33 @@
       "medium_shot"
     ],
     "timeOfDay": "日间",
-    "title": "玛夏 · 新年参拜的为家人许愿",
-    "animaCaption": "Both hands loop the ema onto the rack while she balances on tiptoe."
+    "title": "玛夏 · 冬日神社绘马架的祈愿时刻",
+    "animaCaption": "She perches beside a wooden shrine prayer rack, looking down as her hands tie a crimson cord onto a fresh cedar plaque. Overlapping prayer plaques, a stone water basin, and a bamboo ladle sit nearby. Evergreen needles, rime patches, and dried leaves clutter the gravel edge. Sunlit eaves and swaying plaques span the left side, while mossy steps and a cedar hall recede rightward into mist. Pale golden sunlight balances cool blue shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Overlapping wooden prayer plaques hanging under tiled eaves",
+        "bbox": [
+          0.16,
+          0.04,
+          0.72,
+          0.32
+        ]
+      },
+      {
+        "caption": "Mossy stone steps and distant cedar hall in morning mist",
+        "bbox": [
+          0.22,
+          0.7,
+          0.8,
+          0.94
+        ]
+      }
+    ]
   }
 }

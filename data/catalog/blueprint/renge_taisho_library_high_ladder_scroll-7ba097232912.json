@@ -1,44 +1,54 @@
 {
   "kind": "blueprint",
   "id": "renge_taisho_library_high_ladder_scroll",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2588,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "renge_taisho_library_high_ladder_scroll",
     "title": "莲华 · 大正洋风文库的高梯秘卷",
     "category": "校园日常",
     "outfitId": "taisho_retro_hakama",
-    "description": "大正时期高耸入云的红木藏书阁内，彩绘玻璃窗将斜阳切成五彩光斑。莲华身穿暗紫细纹袴装驻足在木梯高处，手中取下一卷古卷，居高临下露出傲然轻笑。",
-    "location": "towering multi-story Taisho-era library with mahogany book stacks and stained glass arched windows",
-    "action": "身穿暗紫细纹袴装驻足在木梯高处，手中取下一卷古卷，居高临下露出傲然轻笑",
+    "description": "挑高宏伟的大正洋风文库中，她稳稳坐栖在滑轨红木高梯顶端横档上，手中轻展一卷泛黄古卷，低眉含笑打量精致墨迹。",
+    "location": "挑高红木书架与彩绘玻璃拱窗的大正洋风文库",
+    "action": "稳稳栖坐在高耸木梯横阶上微侧身倚住书柜，双手轻展古旧卷轴，垂眸细读文字",
     "timeOfDay": "下午",
-    "lighting": "高窗彩绘玻璃斑斓夕阳斜射",
-    "camera": "wide shot, landscape composition",
-    "mood": "知性傲然",
-    "promptProse": "Renge stands high on a rolling library ladder in a Taisho study pulling a rare volume, glancing down with a haughty, knowing smirk.",
+    "lighting": "午后彩绘拱窗斜洒瑰丽柔光切开书脊，层叠红木阴影深邃沉静",
+    "camera": "略低仰角竖幅广角取景，凸显高耸书墙与彩色光尘",
+    "mood": "雅致、博闻、时光沉淀的知性秘境",
+    "promptProse": "She perches carefully seated across an upper rung of a tall rolling mahogany library ladder against towering bookshelves, looking downward with an amused smile as she unrolls an aged parchment scroll held gently between both hands. Stacks of leatherbound volumes lean snugly beside an open brass shelf label and a hanging velvet-corded bookmark. Faint dust flecks, worn ladder brass rails, and a stray dropped paper slip add realistic detail along the dark timber ledges. Arched stained-glass windows flood pale amber and teal shafts down the left balcony, while endless vertical rows of antique spines vanish upward into shadow on the right. Warm glowing window beams slice through deep cool library gloom as dust motes drift slowly, captured in a low-angle candid vertical wide shot.",
     "promptTokens": [
-      "taisho library",
-      "tall bookshelves",
-      "library ladder",
-      "stained glass",
-      "ancient book",
-      "standing on ladder",
-      "hakama",
+      "perching",
+      "sitting on ladder",
       "looking down",
-      "haughty smirk",
-      "stained glass light",
-      "dust motes",
-      "wide shot",
-      "ambient light",
-      "mahogany bookshelves",
-      "interior lighting",
-      "warm ambient light"
+      "off-camera gaze",
+      "rolling mahogany ladder",
+      "parchment scroll",
+      "towering bookshelves",
+      "leatherbound volumes",
+      "brass shelf label",
+      "paper slip",
+      "stained-glass arched window",
+      "upper balcony",
+      "antique book spines",
+      "dark timber ledges",
+      "brass rail",
+      "floating dust motes",
+      "warm amber beam",
+      "cool deep shadows",
+      "library gloom",
+      "low-angle view",
+      "vertical wide shot",
+      "candid framing",
+      "depth of field",
+      "classical archive",
+      "intellectual atmosphere",
+      "rich wood tones"
     ],
-    "animaCaption": "Stained glass window patterns project jewel tones across her hakama as she looks down. Warm library light illuminates her face, scroll and the nearby bookshelves.",
+    "animaCaption": "She perches seated on an upper rung of a rolling mahogany library ladder, looking down with a quiet smile while unrolling an aged parchment scroll. Leatherbound books lean beside a brass shelf label and hanging bookmark. Fine dust, brass ladder rails, and a stray paper slip dot dark timber ledges. Arched stained-glass windows shine left while towering antique bookshelves climb right. Warm stained-glass light beams cut deep library gloom through floating dust, shot from a low-angle vertical wide view.",
     "characterId": "renge_mangekyou",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [
       "underexposed",
       "silhouette"
@@ -46,6 +56,41 @@
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.34,
+      0.24,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched stained-glass window pouring warm amber and teal rays",
+        "bbox": [
+          0.09,
+          0.04,
+          0.56,
+          0.3
+        ]
+      },
+      {
+        "caption": "row of aged leatherbound antique volumes with brass shelf labels",
+        "bbox": [
+          0.34,
+          0.72,
+          0.78,
+          0.96
+        ]
+      },
+      {
+        "caption": "worn rolling brass rail securing the mahogany ladder to shelving",
+        "bbox": [
+          0.76,
+          0.64,
+          0.92,
+          0.9
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "fubuki_one_punch_sfw_b6_03",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1591,
   "createdAt": null,
-  "updatedAt": "2026-10-31T01:36:41.952851900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "fubuki_one_punch_sfw_b6_03",
-    "title": "吹雪 · 夜色车窗的霓虹",
+    "title": "吹雪 · 夜间车窗流动霓虹",
     "category": "日常生活",
     "characterId": "fubuki_one_punch",
     "outfitId": "sfw_evening",
-    "description": "她的轿车后座，毛领外套搭在膝上，她望着窗外流动的霓虹若有所思；手机屏幕亮着姐姐的新闻，她看了一眼便按灭——不追、不看、不比较，但都知道。",
-    "location": "夜间轿车后座",
-    "action": "她的轿车后座，毛领外套搭在膝上，她望着窗外流动的霓虹若有所思",
+    "description": "夜间行驶的宽敞轿车后座内，她安静斜靠在真皮座椅靠背上，侧目望向车窗外流淌的都市霓虹与雨丝光影。",
+    "location": "夜间都市行驶的轿车真皮后座",
+    "action": "斜靠在轿车真皮后座上，手扶车门扶手侧望窗外流光霓虹",
     "timeOfDay": "傍晚或夜间",
-    "lighting": "念动力超能翠绿辉光破晓与夜空狂风",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "流动的品红与青蓝霓虹透过车窗洒在真皮座椅上，明暗交替细腻",
+    "camera": "略高斜侧车内广角，前景座椅边缘柔和虚化",
+    "mood": "冷艳若思",
     "sceneTags": [
       "car_interior",
       "rear_seat",
@@ -30,21 +30,36 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "Her fur-collared coat lies across her lap beside the darkened phone as she looks through the rear-seat window; passing neon moves over her thoughtful face.",
+    "promptProse": "She leans back gracefully into the dark leather rear seat of a sleek sedan gliding through the city at night, looking out through the rain-speckled side window at passing ribbons of glowing neon. On the center armrest sit a sleek stainless thermos, a folded dark linen cloth, and subtle colorful reflections dancing smoothly across the polished wood door trim. Realistic interior details include faint condensation near the bottom glass seal, a tucked parking pass tucked inside the door slot, and distant brake light streaks across dark glass. Shadowed front seat headrests frame the left edge, while blurred skyscraper signage and wet glowing traffic lanes rush past in the right background. Cool cyan and warm magenta neon sweep across deep cabin shadows as rain beads drift sideways across the pane, framed in a slightly elevated three-quarter candid wide shot with cinematic bokeh.",
     "promptTokens": [
-      "summoning telekinesis",
-      "glowing green aura",
-      "floating rocks",
-      "windblown dark dress",
-      "fur coat",
-      "night sky",
-      "dramatic green lighting",
-      "city ruins",
-      "powerful battle pose",
-      "volumetric rays"
+      "leaning back",
+      "sitting in car",
+      "looking out window",
+      "leather rear seat",
+      "night sedan interior",
+      "rain-speckled window",
+      "stainless thermos",
+      "folded linen cloth",
+      "wood door trim",
+      "window condensation",
+      "drifting rain beads",
+      "neon light streaks",
+      "blurred city towers",
+      "headrest silhouettes",
+      "cyan neon glow",
+      "magenta reflections",
+      "deep cabin shadows",
+      "cinematic color contrast",
+      "motion bokeh",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "reflective night mood",
+      "dark glass sheen",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -52,6 +67,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Swirling emerald psychic waves illuminate floating boulders and Fubuki's dark coat against the nighttime battlefield."
+    "animaCaption": "She leans back in the dark leather rear seat of a night sedan, looking out at passing city neon. A stainless thermos, a folded dark linen cloth, and glowing wood door trim anchor the foreground interior. Condensation along the glass edge, rain beads, and colored reflections streak across the smooth side window. Front seat headrests darken the left side, while blurred traffic lights and towers pass in the right background. Cyan and magenta neon lights glide against deep cabin shadows in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a sleek stainless thermos resting on the leather armrest",
+        "bbox": [
+          0.62,
+          0.14,
+          0.86,
+          0.34
+        ]
+      },
+      {
+        "caption": "a rain-speckled car window filled with glowing neon city streaks",
+        "bbox": [
+          0.06,
+          0.56,
+          0.66,
+          0.98
+        ]
+      },
+      {
+        "caption": "dark shadowed front seat headrest framing the left side",
+        "bbox": [
+          0.1,
+          0.02,
+          0.72,
+          0.24
+        ]
+      }
+    ]
   }
 }

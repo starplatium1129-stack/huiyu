@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_r18_b8_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1552,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "shinjou_akane_r18_b8_04",
-    "title": "新条茜 · 假想世界崩塌后的被单失声痛哭",
+    "title": "新条茜 · 黎明微光下的床角静坐",
     "category": "私密自持",
     "characterId": "shinjou_akane",
-    "description": "整个房间被砸得粉碎。茜浑身赤裸蜷缩在床角的被单里，短发凌乱。手指在滚烫湿滑的私处急促抽送，眼泪崩溃般涌出，彻底褪去创世神的虚妄，流露出最真实的孤独与恐惧——「神明也好……怪兽也好……我全都不想要了……只要抱着我就好……」",
-    "location": "怪兽被消灭后的混乱卧室·凌晨",
-    "action": "蜷缩床角全裸自抚抽送，短发散乱泪如雨下，弓身颤抖绝望高潮",
+    "description": "清晨微暗的凌乱卧室内，她抱膝蜷坐在床垫一角，侧头将目光投向窗帘缝隙透入的冷白晨光与桌上的空杯。",
+    "location": "黎明微亮的凌乱卧室床角",
+    "action": "抱膝缩坐在床角边缘，下巴轻抵膝头，视线安静落在散落着塑料模型盒的地板与晨光里",
     "timeOfDay": "dawn",
-    "lighting": "pale dawn light entering the damaged bedroom window",
-    "camera": "intimate vertical medium shot",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "凌晨青灰的微弱天光斜切进凌乱室内，与未熄的显示屏蓝光形成微弱冷暖层差",
+    "camera": "微俯四分之三宽幅构图，以大面积留白强化孤寂与沉思感",
+    "mood": "疲惫、释然、微凉寂静",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,24 +30,37 @@
       "pink_nipples",
       "spread_legs"
     ],
-    "promptProse": "Akane curls on the mattress among shattered monster figures, touching herself while crying in the pale dawn light.",
+    "promptProse": "She sits curled up in the corner of an unmade bed with her knees drawn close, looking away toward the pale dawn light slipping past the blinds. A crumpled soft blanket, an overturned ceramic mug, and a pair of dark headphones sit within reach across the wrinkled sheets. Scattered empty soda cans, stray plastic model sprues, and crumpled paper tissues clutter the floor beside the bedframe. On the left, slatted window blinds cast crisp gray bands across messy posters, while on the right, a glowing computer monitor and cluttered desk recede into dim shadow. Cool slate-blue dawn light contrasts with faint cyan screen glow as dust motes drift slowly in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "adult",
-      "1girl",
-      "solo",
-      "nude",
+      "sitting",
       "curled up",
-      "masturbation",
-      "crying",
-      "mattress",
-      "broken figurines",
-      "bedroom",
-      "dawn",
-      "shattered figures",
-      "dawn light"
+      "looking away",
+      "unmade bed",
+      "soft blanket",
+      "overturned mug",
+      "headphones",
+      "soda cans",
+      "plastic model scraps",
+      "paper tissues",
+      "slatted window blinds",
+      "wall posters",
+      "computer monitor",
+      "cluttered desk",
+      "dawn light",
+      "slate-blue morning",
+      "cyan screen glow",
+      "dust motes",
+      "messy bedroom",
+      "quiet solitude",
+      "reflective atmosphere",
+      "soft shadows",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -63,6 +76,32 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She curls among the shattered monster figures on the mattress."
+    "animaCaption": "She sits curled against the bed corner with knees tucked close, looking away toward pale dawn light through the blinds. A crumpled blanket, an overturned mug, and dark headphones lie nearby on the sheets. Empty soda cans, plastic model scraps, and paper tissues clutter the floor. Slatted blinds cast gray stripes leftward across wall posters, while a glowing monitor and messy desk fill the right background. Cool morning light balances soft cyan screen glow over floating dust in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.3,
+      0.28,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "Glowing computer monitor and cluttered desk in dim shadow",
+        "bbox": [
+          0.3,
+          0.7,
+          0.76,
+          0.96
+        ]
+      },
+      {
+        "caption": "Slatted window blinds admitting cool pale dawn stripes",
+        "bbox": [
+          0.1,
+          0.04,
+          0.58,
+          0.26
+        ]
+      }
+    ]
   }
 }

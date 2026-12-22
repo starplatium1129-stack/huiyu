@@ -1,41 +1,93 @@
 {
   "kind": "blueprint",
   "id": "epsilon_infinity_pool_posing",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2519,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "epsilon_infinity_pool_posing",
     "characterId": "epsilon_shadow",
     "outfitId": "azure_monokini",
-    "title": "厄普西隆 · 天际泳池的黄金比例",
+    "title": "厄普西隆 · 天际无边泳池的池畔休憩",
     "category": "精雕绝艳",
-    "description": "四越度假顶层的天际无边泳池畔。厄普西隆单手支在池边台阶上，在艳阳下自信挺胸，展现出史莱姆百分之百精准塑形勾勒出的惊人曲线，眼角微挑，嘴角挂着“胜过贝塔”的得意微笑。",
-    "recommendedSize": "832x1216",
-    "location": "rooftop infinity pool overlooking a sunlit capital skyline",
-    "action": "单手支在池边台阶上，在艳阳下自信挺胸，展现出史莱姆百分之百精准塑形勾勒出的惊人曲线",
+    "description": "俯瞰阳光王都的高空无边泳池畔，她优雅斜坐于微温白石池沿，单手撑住池阶边缘，目光远眺城市天际线，池面波光闪烁如碎金。",
+    "recommendedSize": "1536x960",
+    "location": "俯瞰阳光王都天际线的顶层无边泳池",
+    "action": "侧坐在光滑石质池畔台阶上，单手轻支温热池边石面，微抬下颌望向远方都市轮廓",
     "timeOfDay": "afternoon",
-    "lighting": "dazzling bright sun casting crystalline water highlights across sleek swimwear",
-    "camera": "full_body",
-    "mood": "俏皮与私密",
-    "promptProse": "Epsilon strikes a proud glamorous pose on the steps of a rooftop infinity pool in an azure monokini, smirking confidently in bright sun.",
+    "lighting": "午后澄澈阳光斜照碧蓝水面，波纹光斑轻晃在石沿与玻璃栏杆上",
+    "camera": "略高侧角宽幅取景，借无边水线连接远处城市天际",
+    "mood": "优雅、自信、晴空高处的明媚奢雅",
+    "promptProse": "She sits gracefully along the smooth sunlit marble edge of a rooftop infinity pool overlooking a bright capital skyline, looking away toward distant towers while bracing one palm casually against the warm wet tile step. A tall chilled citrus drink with a paper umbrella rests on a sleek low teak side table beside a folded linen cloth. Dark wet footprints, glistening pool ripples, and a pair of resting sunglasses clutter the sunlit deck stones near her feet. Glass safety railings and potted palms line the left terrace, while the mirror-flat turquoise water drops straight toward sunlit spires across the right background. Crisp afternoon sunlight dances in sparkling caustic waves over pale stone as a light breeze ripples the surface, framed in a slightly elevated candid wide shot.",
     "promptTokens": [
-      "infinity pool",
-      "rooftop",
-      "city view",
-      "sunlight",
-      "water ripples",
-      "hands on hips",
-      "smirk",
-      "confident",
-      "full body"
+      "sitting",
+      "seated on pool edge",
+      "looking away",
+      "off-camera gaze",
+      "rooftop infinity pool",
+      "marble edge",
+      "wet tile step",
+      "chilled citrus drink",
+      "teak side table",
+      "folded linen cloth",
+      "sunglasses",
+      "wet footprints",
+      "glass railing",
+      "potted palms",
+      "turquoise pool water",
+      "capital skyline",
+      "clear blue sky",
+      "afternoon sunlight",
+      "caustic water reflections",
+      "gentle breeze ripples",
+      "clean architectural lines",
+      "slightly elevated angle",
+      "candid wide shot",
+      "depth of field",
+      "luxury terrace",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Epsilon posing proudly in a rooftop infinity pool showing off her engineered curves.",
+    "animaCaption": "She sits on the sunlit marble edge of a rooftop infinity pool above a bright city skyline, looking away toward distant towers with one hand braced on the wet step. A chilled citrus drink sits on a teak side table next to a folded linen cloth. Wet footprints, ripples, and sunglasses rest on the warm stone deck nearby. Glass railings and potted palms line the left terrace while turquoise water meets the skyline right. Bright afternoon sun casts rippling caustic reflections across pale stone, shot from a slightly elevated candid wide angle.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall chilled citrus drink resting on a low teak side table",
+        "bbox": [
+          0.56,
+          0.68,
+          0.8,
+          0.88
+        ]
+      },
+      {
+        "caption": "neatly folded light linen cloth beside resting dark sunglasses",
+        "bbox": [
+          0.68,
+          0.14,
+          0.86,
+          0.36
+        ]
+      },
+      {
+        "caption": "sunlit potted palm tree positioned along the glass balcony rail",
+        "bbox": [
+          0.14,
+          0.04,
+          0.62,
+          0.24
+        ]
+      }
+    ]
   }
 }

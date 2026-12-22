@@ -1,44 +1,57 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_armor_workshop",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 576,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "单膝跪地调试装甲关节",
-    "camera": "medium shot",
+    "action": "单膝跪在金属格栅地板上，双手持工具调试重型机械组件，视线专注下方",
+    "camera": "略高的斜侧三分之四广角抓拍，硬朗景深",
     "category": "泰拉日常",
     "characterId": "mudrock_arknights",
     "coverageTags": [
       "iconic",
       "daily"
     ],
-    "description": "罗德岛重型装备工坊内，身形娇小的泥岩单膝跪在巨大的重型动力防护服旁，一丝不苟地调试着液压关节与厚重的合金装甲板。擦去脸颊上的机油灰尘后，她转过脸露出纯净的微笑——「这套装甲虽然沉重笨拙，但只要能穿上它守护同伴，我就不会感到丝毫疲惫。」",
+    "description": "明亮而略显杂乱的工业整备间里，她单膝跪在厚重合金部件旁，手握扳手专注调节液压接口，神情沉稳。",
     "id": "mudrock_arknights_armor_workshop",
-    "lighting": "workshop lamps",
-    "location": "罗德岛整备间",
-    "mood": "专注温柔",
+    "lighting": "顶棚高挂的冷白工矿灯倾泻而下，焊接架泛出微弱暖橙指示光",
+    "location": "工业整备间操作台旁",
+    "mood": "沉稳、硬核、专注安静的工坊日间",
     "negativeTokens": [],
     "outfitId": "elite2",
-    "promptProse": "Kneeling beside the empty power armor, she fits the wrench into its exposed knee joint, steadying the fitting with her other hand above the open toolbox.",
+    "promptProse": "She kneels on one knee beside a heavy industrial hydraulic frame inside a spacious maintenance bay, tightening a recessed bolt with a steel torque wrench while looking down attentively at the precision joint. Thick braided cables, diagnostic monitors, and an open rolling tool chest sit closely beside her across the grated steel flooring. Oil-smudged rags, scattered metal washers, and a chipped insulated thermos rest neatly near the base of the workbench. Towering steel gantries and spare alloy crates line the left wall, while sunlit frosted clerestory windows and a glowing overhead crane recede into the right background. Cool overhead work lamps carve crisp metallic highlights against deep slate shadows as faint dust motes drift across the sunbeams, captured from a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "kneeling",
-      "holding wrench",
-      "mechanical repair",
-      "power armor",
-      "toolbox",
-      "tools",
-      "oil smudge",
-      "gentle smile",
-      "workshop",
-      "indoors",
-      "lamplight",
-      "warm lighting",
+      "kneeling on one knee",
+      "using torque wrench",
+      "looking down",
+      "focused expression",
+      "industrial workshop",
+      "hydraulic mechanical frame",
+      "metal grating floor",
+      "braided cables",
+      "diagnostic monitors",
+      "rolling tool chest",
+      "metal washers",
+      "shop rags",
+      "insulated thermos",
+      "steel gantries",
+      "alloy storage crates",
+      "clerestory windows",
+      "overhead crane",
+      "cool work lights",
+      "amber indicator glow",
+      "metallic highlights",
+      "slate shadows",
+      "floating dust",
+      "sci-fi hangar",
+      "slightly elevated angle",
       "three-quarter view",
-      "medium shot"
+      "candid wide shot",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "workshop",
       "armor",
@@ -47,9 +60,44 @@
       "rhodes_island"
     ],
     "timeOfDay": "白天",
-    "title": "泥岩 · 装甲整备",
+    "title": "整备间的机械关节调试",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Kneeling beside her empty power armor over an open toolbox, she turns a wrench on the exposed knee joint while steadying the frame with her other hand. Warm workshop lamps glint on the steel plates and her gentle smile."
+    "animaCaption": "She kneels on one knee next to a heavy hydraulic assembly, using a steel wrench while looking down at the joint. Braided cables, diagnostic screens, and an open tool chest occupy the metal floor foreground. Scattered washers, dark shop rags, and a chipped thermos rest near her knee. Steel gantries and crates stack along the left wall while bright clerestory windows open high on the right. Cool white work lamps contrast with warm warning lights in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy hydraulic frame and braided cables",
+        "bbox": [
+          0.22,
+          0.06,
+          0.88,
+          0.36
+        ]
+      },
+      {
+        "caption": "open rolling tool chest with steel wrenches",
+        "bbox": [
+          0.56,
+          0.68,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "overhead steel gantry and bright clerestory window",
+        "bbox": [
+          0.06,
+          0.62,
+          0.44,
+          0.98
+        ]
+      }
+    ]
   }
 }

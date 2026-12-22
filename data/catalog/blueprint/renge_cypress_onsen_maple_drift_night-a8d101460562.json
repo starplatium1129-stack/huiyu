@@ -1,44 +1,93 @@
 {
   "kind": "blueprint",
   "id": "renge_cypress_onsen_maple_drift_night",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2589,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "renge_cypress_onsen_maple_drift_night",
-    "title": "莲华 · 桧木温泉畔的枫叶月夜冷泉",
+    "title": "莲华 · 桧木温泉畔的枫叶月夜",
     "category": "假日出行",
     "outfitId": "inn_bath_yukata",
-    "description": "深山秘汤温泉旅馆庭园内，蒸腾雾气在清冷月光下袅袅升起。莲华身披宽松浅青浴衣坐在桧木池畔，白皙双足浸入温润泉水中，飘落的红枫在水面荡起层层涟漪。",
-    "location": "tranquil outdoor cedar hot spring pavilion surrounded by red maple trees under full moon",
-    "action": "身披宽松浅青浴衣坐在桧木池畔，白皙双足浸入温润泉水中，飘落的红枫在水面荡起层层涟漪",
+    "description": "满月高悬的露天桧木温泉亭内，她安然坐在微温桧木池沿，双足轻点荡起涟漪的温润泉水，静静俯瞰漂浮水面的绯红枫叶。",
+    "location": "满月下红枫环绕的静谧露天桧木温泉亭",
+    "action": "坐靠在散发木香的桧木池沿边，低头注视轻轻荡开波纹的水面与飘落红枫",
     "timeOfDay": "夜晚",
-    "lighting": "清冷满月光华与温泉池畔地灯",
-    "camera": "wide shot, landscape composition",
-    "mood": "清冷脱俗",
-    "promptProse": "Renge sits at the cedar edge of an outdoor hot spring dipping her bare feet, watching crimson maple leaves drift across moonlit waters.",
+    "lighting": "清冷满月银辉倾泻枫林与水汽，木柱纸灯笼散发温润琥珀光晕",
+    "camera": "略高斜角宽幅取景，借热气蒸腾与倒影凸显东方禅意",
+    "mood": "澄净、悠远、秋夜月华下的微凉静谧",
+    "promptProse": "She sits serenely along the smooth warm rim of an outdoor cedar hot spring bath beneath a glowing autumn full moon, looking downward peacefully as floating crimson maple leaves ripple gently across steaming water near her feet. A small hinoki wooden bucket rests beside a folded linen cloth and a soft glowing stone garden lantern. Fallen damp maple leaves, smooth wet river stones, and clear pooled splash droplets edge the mossy rock rim. Ancient crimson maple branches arch down across the left frame, while translucent night mist drifts past dark timber pavilion eaves on the right. Warm amber lantern light melts softly against cool silver moonlit steam as delicate ripples expand outward, framed in a slightly elevated candid wide shot.",
     "promptTokens": [
-      "hot spring",
-      "onsen",
-      "steam",
-      "cypress wood",
-      "maple leaves",
-      "full moon",
-      "feet in water",
-      "sitting on edge",
-      "water ripples",
-      "moonlight",
-      "soft fill light",
-      "wide shot"
+      "sitting",
+      "seated on bath rim",
+      "looking down",
+      "off-camera gaze",
+      "cedar hot spring",
+      "steaming water",
+      "floating maple leaves",
+      "hinoki wooden bucket",
+      "folded linen cloth",
+      "stone garden lantern",
+      "wet river stones",
+      "mossy rim",
+      "crimson maple branches",
+      "autumn full moon",
+      "timber pavilion eaves",
+      "night mist",
+      "expanding ripples",
+      "warm amber lantern",
+      "cool silver moonlight",
+      "soft steam diffusion",
+      "slightly elevated angle",
+      "candid wide shot",
+      "depth of field",
+      "zen autumn night",
+      "natural outdoor onsen",
+      "tranquil atmosphere"
     ],
-    "animaCaption": "Steam rises through pale moonlight as fallen maple leaves circle around her feet.",
+    "animaCaption": "She sits serenely on the warm rim of a cedar hot spring bath under a full moon, looking down peacefully at floating red maple leaves across steaming water. A wooden bucket, a folded linen cloth, and a stone garden lantern sit nearby. Damp maple leaves, wet river stones, and splash droplets line the mossy rim. Crimson maple branches arch left while mist drifts past dark pavilion eaves right. Warm amber lantern glow contrasts cool moonlit steam over widening ripples, shot from an elevated candid wide view.",
     "characterId": "renge_mangekyou",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.84,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "small hinoki wooden bucket beside folded soft linen cloth on cedar",
+        "bbox": [
+          0.58,
+          0.12,
+          0.82,
+          0.34
+        ]
+      },
+      {
+        "caption": "glowing mossy stone garden lantern illuminating wet riverside rock",
+        "bbox": [
+          0.24,
+          0.68,
+          0.68,
+          0.9
+        ]
+      },
+      {
+        "caption": "floating crimson maple leaves drifting across steaming bath ripples",
+        "bbox": [
+          0.74,
+          0.56,
+          0.94,
+          0.92
+        ]
+      }
+    ]
   }
 }

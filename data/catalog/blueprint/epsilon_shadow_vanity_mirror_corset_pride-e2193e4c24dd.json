@@ -1,43 +1,97 @@
 {
   "kind": "blueprint",
   "id": "epsilon_shadow_vanity_mirror_corset_pride",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2550,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "epsilon_shadow_vanity_mirror_corset_pride",
-    "title": "厄普西隆 · 闺阁明镜前的自豪测量",
+    "title": "厄普西隆 · 华阁明镜前的得意演算",
     "category": "傲娇秘辛",
     "outfitId": "dressing_silk_chemise",
-    "description": "私密寝阁华丽金边穿衣镜前，厄普西隆单手叉腰，一手按在胸前史莱姆软垫上仔细校准曲线，扬起尖下巴露出绝对自信的得意笑容。",
+    "description": "晨光丰沛的奢华寝殿中，她斜坐在镀金椭圆镜旁的矮榻边缘，手持鹅毛笔在羊皮草图上勾画曲线，目光得意地偏望向镜框上的金纹刻度。",
     "location": "opulent private bedchamber with gilded full-length cheval dressing mirror and plush curtains",
-    "action": "单手叉腰，一手按在胸前史莱姆软垫上仔细校准曲线，扬起尖下巴露出绝对自信的得意笑容",
+    "action": "侧坐在天鹅绒矮榻边缘，一手撑在软垫上，一手捏着羽毛笔对照草图与铜质圆规，下巴微扬望向侧方的镀金立镜。",
     "timeOfDay": "早晨",
-    "lighting": "晨曦落地窗光与梳妆台暖灯",
-    "camera": "cowboy shot",
-    "mood": "自信得意",
-    "promptProse": "Epsilon in a silk dressing chemise stands before her ornate full-length mirror, hands adjusting her curves with an adorably smug blushing smile.",
+    "lighting": "明亮晨曦自高窗倾泻而下，在天鹅绒帘幕与镀金镜框间形成通透高光与柔和暗部。",
+    "camera": "略低角度斜侧广角构图，拉长垂坠帘幕与室内空间纵深。",
+    "mood": "自信、考究、明朗",
+    "promptProse": "She perches sideways on the edge of a tufted velvet chaise beside a gilded cheval mirror, looking away toward the brass scrollwork along the frame while holding a white quill pen over a rolled sketch. A polished brass compass, a lacquered tea tray, and a porcelain cup sit on a low inlaid side table within reach. Crumpled drafting sheets, a velvet ribbon spool, and two scattered wax seals clutter the patterned rug near her feet. Heavy tasseled curtains frame the left alcove, the tall mirror rests at an angle on the right, and dark walnut paneling recedes into the background. Warm morning beams highlight drifting motes against cool recessed shadows in a low-angle three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "bedchamber",
-      "full-length mirror",
-      "dressing room",
-      "hand on chest",
-      "hand on hip",
-      "smug expression",
-      "blushing",
-      "curvy silhouette",
-      "morning light",
-      "soft lighting",
-      "cowboy shot"
+      "perching",
+      "sitting sideways",
+      "looking away",
+      "off-camera gaze",
+      "tufted velvet chaise",
+      "quill pen",
+      "rolled sketch",
+      "gilded cheval mirror",
+      "brass compass",
+      "lacquered tea tray",
+      "porcelain cup",
+      "inlaid side table",
+      "drafting sheets",
+      "ribbon spool",
+      "wax seals",
+      "patterned rug",
+      "tasseled curtains",
+      "walnut paneling",
+      "morning sunlight",
+      "floating dust",
+      "soft shadows",
+      "warm highlights",
+      "gold reflections",
+      "ornate woodwork",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "opulent fantasy room",
+      "rich textures"
     ],
-    "animaCaption": "Morning mirror reflections capture her proud, self-satisfied adjustments.",
+    "animaCaption": "Perching on the edge of a tufted velvet chaise, she looks away toward a gilded cheval mirror while holding a quill over a sketch scroll. A brass compass, a tea tray, and a porcelain cup sit on a small inlaid table nearby. Crumpled draft sheets, a ribbon spool, and wax seals rest on the patterned carpet near her feet. Heavy curtains fill the left wall, the angled mirror occupies the right, and wood paneling spans the rear. Sunbeams pierce soft shade while dust floats across a candid low-angle wide shot.",
     "characterId": "epsilon_shadow",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.23,
+      0.29,
+      0.89,
+      0.61
+    ],
+    "mossObjects": [
+      {
+        "caption": "ornate gilded cheval dressing mirror angled on the right",
+        "bbox": [
+          0.1,
+          0.63,
+          0.91,
+          0.94
+        ]
+      },
+      {
+        "caption": "low inlaid side table holding brass compass and porcelain teacup",
+        "bbox": [
+          0.58,
+          0.05,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "heavy tasseled velvet window curtain framing the left side",
+        "bbox": [
+          0.02,
+          0.01,
+          0.72,
+          0.19
+        ]
+      }
+    ]
   }
 }

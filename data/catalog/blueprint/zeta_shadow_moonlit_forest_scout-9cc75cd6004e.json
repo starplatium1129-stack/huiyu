@@ -1,47 +1,96 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_moonlit_forest_scout",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2813,
   "createdAt": "2026-10-31T04:32:46.631595+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "zeta_shadow_moonlit_forest_scout",
     "characterId": "zeta_shadow",
     "outfitId": "desert_traveler_cloak",
-    "title": "泽塔 · 月夜森林的侦察",
+    "title": "泽塔 · 月夜林间的枝头侦察",
     "category": "谍报潜行",
-    "description": "月夜的密林里，泽塔蹲在树枝上俯瞰林间空地。篝火已经熄灭，散落的物件和脚印仍留在地上；她默记下离开的方向，准备继续追踪。",
-    "recommendedSize": "832x1216",
-    "location": "dense moonlit forest with a deserted clearing, an extinguished campfire and scattered supplies",
-    "action": "蹲在树枝上俯瞰林间空地，观察熄灭的篝火与散落脚印，默记追踪方向",
+    "description": "月光穿透密林树冠，她低伏蹲踞在粗壮横枝上俯瞰下方空地，冷眼扫过熄灭的篝火与凌乱脚印，默记追踪方向。",
+    "recommendedSize": "1536x960",
+    "location": "月色清冷的密林深处与荒废空地",
+    "action": "稳稳蹲在粗壮高枝上微微前倾，低头俯视林间熄灭的篝火与杂乱遗留物",
     "timeOfDay": "night",
-    "lighting": "密林枝叶间漏下的冷白月光",
-    "camera": "full_shot",
-    "mood": "潜行机警",
-    "promptProse": "From a high branch, Zeta silently studies the deserted clearing below, where an extinguished campfire and scattered supplies remain in the moonlight.",
+    "lighting": "清冷银白月光切开浓密林荫，树皮纹理与冷灰炭屑在幽暗中形成强对比",
+    "camera": "微俯侧斜高位广角取景，纵深拉向林间空地",
+    "mood": "沉寂、敏锐、夜色下的潜行张力",
+    "promptProse": "She perches crouching along a thick bark-covered tree branch high above a quiet clearing, looking downward toward the forest floor while steadying one hand against the rough limb. Below her sits a cold stone fire ring filled with dead ash and charred split logs alongside an abandoned wooden crate. Scattered dry leaves, faint footprints in soft dirt, and a tipped tin mug clutter the edge of the trampled campsite. Dark pine boughs crowd the upper left frame while pale mist drifts past distant trunks across the lower right clearing. Crisp silver moonlight slices through deep indigo canopy shadows as wind rustles loose needles, captured in a high-angle oblique wide shot with layered depth of field.",
     "promptTokens": [
       "crouching",
-      "tree branch",
-      "forest",
+      "perching on branch",
       "looking down",
-      "serious",
-      "clearing",
-      "campfire",
-      "outdoors",
-      "night",
-      "moonlight",
-      "cool lighting",
-      "shadows",
-      "full body",
-      "high angle"
+      "off-camera gaze",
+      "rough tree bark",
+      "thick forest branch",
+      "moonlit forest",
+      "deserted clearing",
+      "stone fire ring",
+      "dead ash",
+      "charred logs",
+      "wooden crate",
+      "dry leaves",
+      "tipped tin mug",
+      "muddy tracks",
+      "pine boughs",
+      "forest mist",
+      "night sky",
+      "silver moonlight",
+      "deep indigo shadows",
+      "rim lighting",
+      "rustling needles",
+      "high-angle view",
+      "oblique wide shot",
+      "candid framing",
+      "depth of field",
+      "nocturnal atmosphere",
+      "cool palette"
     ],
     "negativeTokens": [],
-    "animaCaption": "Crouched silently on a high forest bough in her hooded cloak, she studies the deserted clearing with its dead campfire and scattered gear below. Cool moonlight filters through dense leaves onto her watchful gaze.",
+    "animaCaption": "She crouches on a thick tree branch high above a quiet clearing, looking down toward the ground with one hand braced on rough bark. Below lies a cold stone fire ring with dead ash, charred logs, and an abandoned wooden crate. Dry leaves, muddy tracks, and a tipped tin mug scatter near the dark campsite edge. Dense pine boughs crowd the left while pale mist hangs between distant trunks on the right. Silver moonlight cuts across deep forest shadows as needles shiver in breeze, framed in a high-angle wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
     "adult": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.14,
+      0.24,
+      0.62,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "extinguished stone fire ring with dead gray ash and charred logs",
+        "bbox": [
+          0.68,
+          0.52,
+          0.89,
+          0.78
+        ]
+      },
+      {
+        "caption": "abandoned weathered wooden crate resting on mossy forest dirt",
+        "bbox": [
+          0.62,
+          0.74,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "tipped tin mug lying among dry fallen forest leaves",
+        "bbox": [
+          0.76,
+          0.36,
+          0.9,
+          0.5
+        ]
+      }
+    ]
   }
 }

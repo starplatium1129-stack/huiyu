@@ -1,43 +1,93 @@
 {
   "kind": "blueprint",
   "id": "ao_sacred_tree_trunk_broom_snooze",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2578,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "ao_sacred_tree_trunk_broom_snooze",
-    "title": "空门苍 · 千年御神木下的扫帚瞌睡",
+    "title": "空门苍 · 御神木下的扫帚瞌睡",
     "category": "日常陪伴",
     "outfitId": "miko_shrine_garb",
-    "description": "空门神社参天御神木下，巨大盘根铺满青苔。本该清扫落叶的苍抱着竹扫帚靠在古树干上沉沉睡去，树叶在白衣绯袴上洒下一道道温柔光束。",
-    "location": "mossy roots of a colossal sacred cedar tree on peaceful shrine grounds",
-    "action": "本该清扫落叶的苍抱着竹扫帚靠在古树干上沉沉睡去，树叶在白衣绯袴上洒下一道道温柔光束",
+    "description": "神社安静祥和的千年御神木树荫下，本该清扫落叶的她抱紧竹扫帚靠坐在粗壮苔藓树干上，在温暖光斑里安心打盹。",
+    "location": "神社境内千年御神木的厚实苔藓树根处",
+    "action": "安静靠坐在粗壮古树干根盘旁，双手轻抱竹扫帚闭目小憩，微偏脸颊沐浴斑驳树影",
     "timeOfDay": "上午",
-    "lighting": "林荫筛下的丁达尔晨曦光束",
-    "camera": "cowboy shot",
-    "mood": "纯真安恬",
-    "promptProse": "Ao dozes off leaning against the mossy trunk of a colossal sacred cedar, hugging her bamboo broom in the dappled forest sunlight.",
+    "lighting": "上午清澈阳光穿透茂密雪松叶冠，在地面落叶与树皮间投下温暖光斑",
+    "camera": "略低角度的斜侧广角抓拍，突出参天古木与宁静神社的纵深",
+    "mood": "平和、悠闲且充满微风与草木清香的神社上午",
+    "promptProse": "Leaning comfortably back against the massive mossy trunk of a colossal sacred cedar tree, she dozes peacefully with her eyes closed while hugging a tall bamboo broom close beside her shoulder. Thick velvety moss mounds and a half-swept pile of golden fallen leaves gather directly around her feet. Quiet shrine clutter includes a small wooden dustpan resting crookedly beside a stone lantern, a braided straw shimenawa rope knotted high around the bark, and scattered pale pine cones across the gravel. To the left, dappled sunlit shrine grounds lead toward a weathered wooden torii gate half-hidden by bamboo stalks, while to the right ancient cedar shadows stretch softly over quiet stone steps. Gentle morning rays slice cleanly through rustling treetops as loose amber leaves drift downward through calm air, captured in a low-angle three-quarter candid wide shot with tranquil depth of field.",
     "promptTokens": [
-      "sacred tree",
-      "tree roots",
-      "moss",
-      "broom",
-      "holding broom",
-      "sitting against tree",
-      "sleeping",
-      "peaceful face",
-      "sunbeams",
-      "forest light",
-      "cowboy shot"
+      "shrine grounds",
+      "sacred cedar tree",
+      "mossy roots",
+      "leaning against tree",
+      "eyes closed",
+      "bamboo broom",
+      "fallen leaves",
+      "wooden dustpan",
+      "stone lantern",
+      "shimenawa rope",
+      "pine cones",
+      "gravel ground",
+      "wooden torii gate",
+      "bamboo stalks",
+      "stone steps",
+      "morning sunlight",
+      "dappled shadows",
+      "falling leaves",
+      "warm green tones",
+      "peaceful atmosphere",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "magic shrine",
+      "sleepy mood"
     ],
-    "animaCaption": "Morning sunbeams through ancient cedar boughs illuminate her peaceful sleeping face.",
+    "animaCaption": "Leaning back against the mossy trunk of a colossal sacred cedar, she dozes with closed eyes while hugging a tall bamboo broom. Velvety moss and a pile of golden fallen leaves gather around her feet. A wooden dustpan, a stone lantern, a braided straw rope, and pine cones dot the gravel. Sunlit shrine grounds lead toward a wooden torii gate on the left, while cedar shadows shade stone steps on the right. Soft morning sunlight drifts through rustling leaves and falling amber foliage, framed in a low-angle candid wide shot.",
     "characterId": "sorakado_ao",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall bamboo broom resting against tree trunk",
+        "bbox": [
+          0.34,
+          0.54,
+          0.84,
+          0.68
+        ]
+      },
+      {
+        "caption": "stone lantern beside wooden dustpan and leaves",
+        "bbox": [
+          0.56,
+          0.72,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "braided straw shimenawa rope around cedar bark",
+        "bbox": [
+          0.1,
+          0.16,
+          0.24,
+          0.64
+        ]
+      }
+    ]
   }
 }

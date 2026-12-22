@@ -1,38 +1,56 @@
 {
   "kind": "blueprint",
   "id": "yvonne_arknights_rooftop_selfie",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 735,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "举手机自拍",
-    "camera": "medium shot",
+    "action": "倚靠在金属护栏旁举着手机查看屏幕，神情轻松带笑。",
+    "camera": "略微仰拍的三分之二广角，通透景深",
     "category": "末世科幻",
     "characterId": "yvonne_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "基地天台的天光下，伊冯举着手机找了一百个角度，最后干脆把镜头对向蓝得透亮的天——「拍得好不好不重要，重要的是本天才的可爱要传遍全终末地！」",
+    "description": "晴朗白天，她在基地高处天台护栏边惬意倚靠，举起手机低看屏幕上的取景与晴空云层，微风吹动身旁彩旗。",
     "id": "yvonne_arknights_rooftop_selfie",
-    "lighting": "蓝天日光",
-    "location": "基地天台",
-    "mood": "元气俏皮",
+    "lighting": "明澈日光洒满白色金属地面与蓝天白云，栏杆在地面投下清晰利落的斜影。",
+    "location": "科幻基地天台护栏边",
+    "mood": "明快、自由、清新",
     "negativeTokens": [],
     "outfitId": "sfw_mint_rooftop_windbreaker",
-    "promptProse": "She holds the phone above eye level and tilts it to include the clear sky in her selfie, smiling beneath the rooftop daylight.",
+    "promptProse": "She leans casually against a sleek gray metal railing on a sunlit base rooftop, looking down at her raised smartphone screen as breeze stirs her hair. On a low steel utility crate beside her sit a cold canned drink with condensation, a compact handheld scanner, and a clipped ID tag lanyard. Scuffed deck markings, a coiled cable drum, and two small potted succulents cluster near the railing corner. On the left rise angular white antenna arrays and ventilation ducts beneath a bright azure sky, while distant industrial towers glint along the hazy horizon on the right. Crisp midday sunlight casts sharp diagonal shadows as tiny clouds drift overhead in a low-angle three-quarter wide shot, depth of field.",
     "promptTokens": [
+      "leaning",
+      "looking down",
+      "metal railing",
+      "rooftop deck",
       "smartphone",
-      "selfie",
-      "raised arm",
-      "rooftop",
-      "blue sky",
-      "medium shot",
-      "holding phone",
-      "smile",
-      "sunlight"
+      "steel crate",
+      "canned drink",
+      "condensation",
+      "handheld scanner",
+      "cable drum",
+      "deck markings",
+      "potted succulents",
+      "antenna arrays",
+      "ventilation ducts",
+      "industrial towers",
+      "azure sky",
+      "drifting clouds",
+      "sharp shadows",
+      "midday sunlight",
+      "sci-fi base",
+      "weathered steel",
+      "clear horizon",
+      "breeze",
+      "bright daylight",
+      "depth of field",
+      "low-angle wide shot",
+      "three-quarter view"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "rooftop",
       "selfie",
@@ -43,9 +61,44 @@
       "blue_sky"
     ],
     "timeOfDay": "白天",
-    "title": "伊冯 · 天台自拍",
+    "title": "基地天台的晴空随拍",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She angles the raised phone to include the clear sky above her smiling face."
+    "animaCaption": "She leans against a gray metal rooftop railing, looking down at a raised smartphone screen. A steel crate beside her holds a cold canned drink, handheld scanner, and coiled lanyard. Deck markings, a cable drum, and two potted succulents clutter the corner. White antenna arrays rise on the left under clear blue sky, while distant industrial towers stretch on the right. Bright sunlight casts sharp diagonal shadows across a low-angle three-quarter wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "steel crate with canned drink and scanner",
+        "bbox": [
+          0.58,
+          0.62,
+          0.84,
+          0.84
+        ]
+      },
+      {
+        "caption": "white rooftop antenna arrays",
+        "bbox": [
+          0.1,
+          0.04,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "potted succulents and coiled cable drum",
+        "bbox": [
+          0.64,
+          0.14,
+          0.86,
+          0.3
+        ]
+      }
+    ]
   }
 }

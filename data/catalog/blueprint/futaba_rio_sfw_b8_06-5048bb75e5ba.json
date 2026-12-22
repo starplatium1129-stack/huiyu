@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "futaba_rio_sfw_b8_06",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 63,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "futaba_rio_sfw_b8_06",
     "title": "双叶理央 · 书店科学区的新刊",
     "category": "日常生活",
     "characterId": "futaba_rio",
     "outfitId": "sfw_casual",
-    "description": "书店角落，她站在科学新书架前快速翻阅目录，发现想买的书时眼睛微微发亮；购物篮里却同时躺着一本恋爱小说，是她不示人的另一面。",
-    "location": "书店科学新刊架",
-    "action": "书店角落，她站在科学新书架前快速翻阅目录，发现想买的书时眼睛微微发亮",
+    "description": "日间安静的独立书店角落里，她轻倚高大木质书架翻阅新刊科学杂志，柔和自然光透过橱窗照亮纸页。",
+    "location": "安静明亮的现代书店科学新刊架旁",
+    "action": "侧倚高大书架边低头快速翻阅目录，眼神专注而微微发亮。",
     "timeOfDay": "日间",
-    "lighting": "shop_light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "柔和日间自然光与书架顶置暖色导轨灯交融，纸张泛着温和质感。",
+    "camera": "略高四分之三广角抓拍，书架通道透视出宁静层次。",
+    "mood": "知性、宁静、充满发现新知的轻快。",
     "sceneTags": [
       "bookstore",
       "science_book",
@@ -30,22 +30,38 @@
       "shop_light",
       "side_view"
     ],
-    "promptProse": "Holding the science book open, she marks an interesting chapter with one finger. Shop light falls across her intent profile and the paperback novel waiting in her basket.",
+    "promptProse": "She leans softly beside a tall oak bookshelf in the quiet science aisle of a sunlit bookshop, holding an open glossy hardcover toward the light while looking down curiously at its index page. Stacked cleanly along the protruding display ledge rest colorful physics paperbacks, a small ceramic bookend, and a neat wooden step stool tucked near her feet. Authentic bookshop details add charm, including printed handwritten staff recommendation cards, a tiny slip of paper bookmark, and soft sunlight patches illuminating dust motes in the aisle. To the left extends a bright street-facing display window lined with potted succulents, while endless rows of numbered timber shelves recede softly into the background right. Warm overhead track spotlights blend with crisp natural window daylight as a nearby hanging aisle sign sways faintly, shot from a slightly elevated three-quarter view, candid wide shot with crisp depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "book",
-      "shopping basket",
-      "bookstore",
-      "profile",
-      "medium shot",
-      "holding open book",
-      "finger on page",
-      "focused",
-      "shop light"
+      "independent bookshop",
+      "oak bookshelf",
+      "leaning against shelf",
+      "looking down",
+      "open hardcover book",
+      "science aisle",
+      "colorful paperbacks",
+      "ceramic bookend",
+      "wooden step stool",
+      "recommendation cards",
+      "paper bookmark",
+      "display window",
+      "potted succulents",
+      "timber book rows",
+      "aisle hanging sign",
+      "warm track spotlight",
+      "natural daylight",
+      "floating dust motes",
+      "soft wood texture",
+      "intellectual calm",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "cozy bookstore",
+      "gentle shadows",
+      "warm daylight"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -53,6 +69,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One finger marks the chapter above the paperback waiting in her basket."
+    "animaCaption": "She leans against a tall oak bookshelf in a sunlit science aisle, holding an open book while looking down at its index. Colorful physics paperbacks, a ceramic bookend, and a wooden step stool sit neatly along the display ledge. Recommendation cards, a paper bookmark, and dancing dust motes ground the calm independent bookshop. Bright display windows lined with succulents glow left, while numbered timber shelves recede softly right. Warm track lighting balances crisp daylight cleanly, captured in a slightly elevated three-quarter candid wide angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden step stool tucked beneath neatly stacked paperbacks",
+        "bbox": [
+          0.68,
+          0.6,
+          0.86,
+          0.8
+        ]
+      },
+      {
+        "caption": "bright street-facing bookshop window lined with potted succulents",
+        "bbox": [
+          0.14,
+          0.03,
+          0.58,
+          0.2
+        ]
+      },
+      {
+        "caption": "tall oak shelving filled with colorful science volumes",
+        "bbox": [
+          0.1,
+          0.66,
+          0.54,
+          0.94
+        ]
+      }
+    ]
   }
 }

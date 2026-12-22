@@ -1,42 +1,93 @@
 {
   "kind": "blueprint",
   "id": "shizuka_ramen_stall_warm_coffee",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2244,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "shizuka_ramen_stall_warm_coffee",
     "characterId": "shizuka_hiratsuka",
     "outfitId": "sports_car_drive_leather_jacket",
     "title": "平冢静 · 深夜拉面店外的暖罐咖啡",
     "category": "现代日常",
-    "description": "深夜吃完拉面后的寂静街道上，平冢静倚在红色跑车车门旁。她将一罐温热的罐装黑咖啡贴在你的脸颊上，嘴角扬起带着几分痞气的帅气宠溺笑意。",
-    "recommendedSize": "832x1216",
-    "location": "quiet late-night Japanese street outside a cozy ramen stall",
-    "action": "倚在红色跑车车门旁，将一罐温热的罐装黑咖啡贴在你的脸颊上",
+    "description": "深夜安静的街头拉面摊外，她慵懒倚靠在红色跑车车门旁，手握微温的黑咖啡罐望向暖黄门帘。",
+    "recommendedSize": "1536x960",
+    "location": "深夜静谧日本街头，暖黄灯笼拉面摊与停靠一旁的红色跑车",
+    "action": "背靠红色跑车车门微曲一膝，指尖轻握温热咖啡罐，侧头望着拉面摊暖灯",
     "timeOfDay": "night",
-    "lighting": "warm yellow glow from ramen paper lanterns cutting through crisp night air",
-    "camera": "cowboy_shot",
-    "mood": "温存与默契",
-    "promptProse": "Leaning on her red sports car on a night street, Shizuka Hiratsuka presses a warm canned coffee against partner cheek with a roguish loving smirk.",
+    "lighting": "拉面摊暖红灯笼光芒与路灯青白光影在微潮柏油路面上交融",
+    "camera": "略低的四分之三广角取景，拉出跑车流线与街头灯笼纵深",
+    "mood": "飒爽、温柔、略带沧桑而松弛的深夜",
+    "promptProse": "She leans back comfortably against the glossy door of a parked red sports car along a quiet late-night street, warming her palms around a canned black coffee while looking sideways toward a glowing ramen stall. A folded cloth napkin, car keys resting on the edge of a low concrete curb, and a small glass ashtray sit neatly nearby beside shimmering oil reflections. Damp fallen leaves and faint tire dampness cling to the dark asphalt edge near her feet. Crimson paper lanterns, billowing white cooking steam, and a wooden stool counter brighten the left sidewalk, while quiet shuttered shops and utility poles fade into the deep navy sky on the right background. Warm amber stall glow contrasts sharply against cool midnight street lighting as thin steam curls skyward in a slightly low three-quarter candid wide shot.",
     "promptTokens": [
-      "street",
-      "night",
-      "sports car",
-      "leaning on car",
-      "canned drink",
-      "lantern",
-      "smirk",
-      "warm smile",
-      "night lighting",
-      "cowboy shot"
+      "leaning against car",
+      "resting",
+      "looking to the side",
+      "off-camera gaze",
+      "red sports car",
+      "warm coffee can",
+      "late night street",
+      "ramen stall",
+      "paper lanterns",
+      "rising steam",
+      "wooden counter",
+      "car keys",
+      "concrete curb",
+      "damp asphalt",
+      "dry leaves",
+      "shuttered storefronts",
+      "utility poles",
+      "amber lantern glow",
+      "cool night lighting",
+      "color contrast",
+      "reflective pavement",
+      "slightly low angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shizuka Hiratsuka leaning on sports car with warm coffee at night.",
+    "animaCaption": "She leans casually against a red sports car door at midnight, holding a warm coffee can while looking sideways at a ramen stall. Car keys rest on a low concrete curb beside damp asphalt reflecting vivid red light. Stray dry leaves and subtle dampness gather along the gutter edge near her feet. Glowing paper lanterns and rising broth steam fill the left sidewalk while dark shuttered shops recede under a navy sky on the right. Warm amber lantern light clashes cleanly with cool night street shadows in a slightly low three-quarter candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing red ramen stall lanterns and rising steam",
+        "bbox": [
+          0.12,
+          0.04,
+          0.66,
+          0.3
+        ]
+      },
+      {
+        "caption": "glossy parked red sports car hood and door",
+        "bbox": [
+          0.46,
+          0.64,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "dark shuttered shops and street utility pole",
+        "bbox": [
+          0.1,
+          0.68,
+          0.44,
+          0.94
+        ]
+      }
+    ]
   }
 }

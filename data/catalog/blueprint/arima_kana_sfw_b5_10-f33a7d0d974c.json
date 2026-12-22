@@ -1,45 +1,59 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_sfw_b5_10",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 973,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "举起装着金鱼的小袋开怀大笑，另一手仍拿着纸网。",
+    "action": "单膝蹲坐在浅水捞鱼池边缘，一手轻举装有红色金鱼的透明水袋，另一手捏着湿润的纸网，眉眼弯弯地看向水袋",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot, environmental portrait",
+    "camera": "略低角度的斜侧广角抓拍，将流动人潮光晕与金鱼木槽自然框出",
     "category": "日常生活",
     "characterId": "arima_kana",
     "coverageTags": [
       "daily"
     ],
-    "description": "夏祭摊位，她挽起袖子全神贯注捞金鱼，浴衣袖摆滑下也顾不上；捞到之后高高举起战利品，虎牙都笑出来的瞬间，比舞台笑容更真实。",
+    "description": "灯笼通明的夏祭捞金鱼摊前，她蹲在浅水木槽边缘开怀大笑，一手高举装着金鱼的透明小水袋，目光兴奋地望着水中游动的小金鱼。",
     "id": "arima_kana_sfw_b5_10",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "warm lantern light at night",
-    "location": "夏祭捞金鱼摊",
-    "mood": "自然日常、细腻表情",
+    "lighting": "摊位上方暖红纸灯笼与水面折射波光交织，在热闹夜色中闪耀明亮高光",
+    "location": "暖色灯笼映照的夏祭露天捞金鱼摊位",
+    "mood": "热闹、明快且满溢夏祭烟火气与胜负喜悦的夜晚",
     "negativeTokens": [],
     "outfitId": "sfw_festival",
-    "promptProse": "She lifts her prize goldfish bag beside the festival basin while still holding the paper scoop. Lantern reflections ripple through the water.",
+    "promptProse": "Crouching excitedly beside the damp wooden rim of a summer festival goldfish-scooping trough, she smiles brightly while holding up a clear water bag carrying a bright red goldfish. Her other hand rests lightly near her knee holding a wet fragile paper scooping net. Authentic festival clutter includes a shallow plastic bowl half-filled with clear water, stacks of fresh white scooping nets piled beside a damp coin dish, and scattered water droplets darkening the wooden slat ledge. To the left, vibrant red and cream paper lanterns glow warmly over the striped stall counter, while to the right blurred festival stalls and soft golden bokeh light stretch down the lively night street. Warm tungsten stall lamps reflect sparkling ripples off the shallow tank water as gentle breezes swing hanging paper tassels, captured in a low-angle three-quarter candid wide shot with festive depth of field.",
     "promptTokens": [
-      "festival",
-      "goldfish",
-      "plastic bag",
-      "paper scoop",
-      "grin",
-      "lantern",
+      "summer festival",
+      "goldfish stall",
+      "crouching",
+      "looking to the side",
+      "goldfish bag",
+      "red goldfish",
+      "paper scooping net",
+      "wooden water trough",
+      "plastic bowl",
+      "coin dish",
+      "water droplets",
+      "paper lanterns",
+      "striped stall",
+      "festival bokeh",
+      "night street",
+      "hanging tassels",
       "night",
-      "goldfish scooping",
-      "holding bag",
-      "laughing",
-      "water reflection",
-      "lantern light",
-      "medium shot"
+      "warm tungsten light",
+      "water reflections",
+      "vibrant red",
+      "festive atmosphere",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "joyful mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "goldfish_scooping",
@@ -55,7 +69,42 @@
       "medium_shot"
     ],
     "timeOfDay": "夜晚",
-    "title": "有马加奈 · 祭典捞金鱼的胜负欲",
-    "animaCaption": "She lifts the goldfish bag in one hand, still holding the paper scoop in the other."
+    "title": "有马加奈 · 祭典捞金鱼的欢喜",
+    "animaCaption": "Crouching excitedly beside a summer festival goldfish-scooping trough, she smiles while raising a clear water bag holding a bright red goldfish. A wet paper scooping net rests in her other hand. A small plastic bowl, stacked dry nets, and a coin dish clutter the damp wooden ledge. Warm red and cream paper lanterns glow over the counter on the left, while blurred festival stalls sparkle on the right. Bright stall lamps cast shimmering ripples across the water in the night breeze, framed in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear plastic bag holding bright red goldfish",
+        "bbox": [
+          0.32,
+          0.56,
+          0.48,
+          0.68
+        ]
+      },
+      {
+        "caption": "glowing red and cream paper festival lanterns",
+        "bbox": [
+          0.06,
+          0.04,
+          0.24,
+          0.88
+        ]
+      },
+      {
+        "caption": "wooden goldfish-scooping trough with ripples",
+        "bbox": [
+          0.68,
+          0.14,
+          0.92,
+          0.62
+        ]
+      }
+    ]
   }
 }

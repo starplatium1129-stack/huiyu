@@ -1,47 +1,84 @@
 {
   "kind": "blueprint",
   "id": "misuzu_engawa_chilled_watermelon_gao_yawn",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2354,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "misuzu_engawa_chilled_watermelon_gao_yawn",
     "characterId": "kamio_misuzu",
     "outfitId": "dinosaur_home_tshirt",
-    "title": "神尾观铃 · 风铃回廊下的西瓜切盘",
+    "title": "神尾观铃 · 风铃回廊下的西瓜午后",
     "category": "日常陪伴",
-    "description": "缘侧木廊下的铁皮风铃叮咚作响。观铃抱着双腿坐在木地板上，看着盘子里切好的红西瓜，冷不丁打了个哈欠，发出“嘎欧”的可爱叹息，睫毛在阳光下镀上金边。",
-    "recommendedSize": "832x1216",
-    "location": "shady wooden veranda of a traditional Japanese coastal home overlooking lush yard",
-    "action": "观铃抱着双腿坐在木地板上，看着盘子里切好的红西瓜，冷不丁打了个哈欠，发出",
+    "description": "夏日下午的海边日式木回廊上，她抱膝安静坐在阴凉木地板上，目光惬意垂落在面前瓷盘里切得鲜红冰凉的西瓜上，微风吹响头顶玻璃风铃。",
+    "recommendedSize": "1536x960",
+    "location": "海边日式木造回廊阴凉处",
+    "action": "抱膝坐在平滑的木质檐廊上，手肘轻搭膝盖，低头望着瓷盘里的红西瓜轻打哈欠",
     "timeOfDay": "afternoon",
-    "lighting": "peaceful dappled shadows beneath overhanging roof tiles mixed with cicada hum",
-    "camera": "close-up",
-    "mood": "闲适童趣",
-    "promptProse": "Relaxing on the traditional porch beside fresh watermelon slices, blonde Misuzu yawns sweetly with knees hugged to her chest.",
+    "lighting": "盛夏烈日被深邃屋檐切开，庭院碧绿强光与室内清凉木影形成生动反差",
+    "camera": "微侧四分之三宽幅构图，留出绿意庭院与远处蓝色天空",
+    "mood": "慵懒、清爽、充满夏日怀旧感",
+    "promptProse": "She sits relaxed with her knees hugged close upon the shady wooden veranda of a traditional coastal home, looking down sleepily at bright red slices of chilled watermelon resting on a pale ceramic plate. A glass wind chime suspended under the eaves, a small wooden tray, and a tall tumbler of iced barley tea sit nearby. Scattered tiny black watermelon seeds, cool condensation rings, and a curled bamboo fan clutter the warm plank surface. On the left, lush sunlit garden shrubs shimmer beside stepping stones, while on the right, dark open sliding doors reveal quiet tatami room shadows inside. Bright summer glare contrasts sharply with cool porch shade as translucent wind-chime ribbons sway in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
       "sitting",
       "hugging knees",
-      "yawning",
-      "half-closed eyes",
-      "engawa",
-      "wooden porch",
-      "watermelon",
-      "plate",
-      "wind chime",
-      "afternoon",
-      "dappled sunlight",
-      "soft shadows",
-      "three-quarter view",
-      "slightly high angle",
-      "close-up"
+      "looking down",
+      "wooden veranda",
+      "sliced watermelon",
+      "ceramic plate",
+      "glass wind chime",
+      "iced barley tea",
+      "watermelon seeds",
+      "condensation rings",
+      "bamboo fan",
+      "garden shrubs",
+      "stepping stones",
+      "sliding doors",
+      "tatami shadow",
+      "summer sunlight",
+      "cool porch shade",
+      "swaying chimes",
+      "coastal home",
+      "traditional japan",
+      "sleepy nostalgia",
+      "lazy afternoon",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Curled on the shaded wooden veranda with knees hugged close beside sliced watermelon, she lets out a sleepy yawn under the wind chime. Dappled afternoon sunlight slips past the eaves onto her lashes.",
+    "animaCaption": "She sits hugging her knees along a shady wooden veranda, looking down sleepily at chilled red watermelon slices on a ceramic plate. A glass wind chime, small tray, and iced barley tea sit nearby. Watermelon seeds, wet rings, and a bamboo fan clutter the planks. Bright garden shrubs border stepping stones on the left, while open doors reveal cool tatami shadow rightward. Harsh summer glare meets refreshing porch shade as wind chimes sway in a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Ceramic plate of red watermelon slices and iced barley tea",
+        "bbox": [
+          0.58,
+          0.56,
+          0.84,
+          0.82
+        ]
+      },
+      {
+        "caption": "Sunlit lush garden shrubs and stepping stones beside veranda",
+        "bbox": [
+          0.22,
+          0.04,
+          0.78,
+          0.28
+        ]
+      }
+    ]
   }
 }

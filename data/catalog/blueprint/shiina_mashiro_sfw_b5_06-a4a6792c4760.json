@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shiina_mashiro_sfw_b5_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1517,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "shiina_mashiro_sfw_b5_06",
     "title": "椎名真白 · 雨中撑伞的猫步",
     "category": "日常生活",
     "characterId": "shiina_mashiro",
     "outfitId": "sfw_uniform",
-    "description": "放学小雨，她撑着伞沿着白线一步一步走猫步，积水溅起也不管；伞沿压得很低，只露出没有表情的半张脸，画面安静而奇妙。",
-    "location": "放学路上的白线旁",
-    "action": "压低雨伞，沿白线一步接一步地轻巧前行。",
+    "description": "细雨绵绵的放学路边，她低身蹲在湿润的白色标线旁，单手低倾透明雨伞挡住斜雨，目光安静落在水洼里倒映的树影与飘落的花瓣上。",
+    "location": "放学后湿润的柏油路白线旁",
+    "action": "低身蹲在路边白色标线旁轻倾透明雨伞，目光下垂注视水面涟漪。",
     "timeOfDay": "日间",
-    "lighting": "overcast_light",
-    "camera": "full body, eye level, shoes following the white road line visible",
-    "mood": "自然日常、细腻表情",
+    "lighting": "阴雨天柔和漫射冷光与远处便利店暖黄灯牌形成细腻冷暖对比",
+    "camera": "略高斜侧广角抓拍，浅景深自然虚化雨幕与街景",
+    "mood": "静谧、轻盈、带着微凉雨意",
     "sceneTags": [
       "umbrella",
       "walking",
@@ -30,20 +30,43 @@
       "street",
       "medium_full_shot"
     ],
-    "promptProse": "Mashiro follows the white road line, umbrella covering her upper face; overcast light reflects in puddles around her shoes.",
+    "promptProse": "She crouches lightly beside the wet painted white lane line along a quiet after-school road, tilting a clear plastic umbrella low over her shoulder while looking down at ripples in a shallow puddle. A bound art notebook inside a sealed clear pouch, a small canvas tote, and a fallen camellia blossom rest near her feet on the damp asphalt. Scattered maple leaves cling to the concrete curb, a rusted metal drain grate catches rainwater streams, and a bent paper bus ticket floats beside the edge. On the left rises a weathered utility pole beside stacked blue recycling crates, while a low block wall stretches along the right toward blurred residential rooftops and misty telephone wires in the background. Cool overcast daylight contrasts with a faint amber storefront glow through drifting rain streaks, framed from a slightly elevated three-quarter wide shot with soft depth of field.",
     "promptTokens": [
-      "umbrella",
-      "walking",
-      "rain",
-      "street",
-      "full body",
-      "holding umbrella",
-      "road marking",
-      "puddles",
-      "overcast light"
+      "photo background",
+      "crouching",
+      "looking down",
+      "off-camera gaze",
+      "clear umbrella",
+      "wet asphalt",
+      "white road line",
+      "rain puddle",
+      "water ripples",
+      "falling rain",
+      "bound sketchbook",
+      "clear pouch",
+      "canvas tote",
+      "camellia blossom",
+      "fallen leaves",
+      "concrete curb",
+      "drain grate",
+      "paper ticket",
+      "utility pole",
+      "recycling crates",
+      "low block wall",
+      "telephone wires",
+      "residential rooftops",
+      "overcast daylight",
+      "amber glow",
+      "cool tones",
+      "rain streaks",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "candid framing"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -51,6 +74,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her umbrella covers her upper face as her shoes follow the white road line through the puddles."
+    "animaCaption": "She crouches beside a wet white road line, tilting a clear umbrella low while looking down at rain ripples. A bound sketchbook in a clear pouch, a canvas tote, and a fallen camellia sit on the damp asphalt. Damp leaves cling to the curb beside a drain grate and a drifting paper ticket. On the left rises a utility pole near blue crates, while a low wall leads toward misty rooftops on the right. Overcast cool light meets a distant amber shop glow in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear umbrella tilted low above wet road",
+        "bbox": [
+          0.1,
+          0.28,
+          0.44,
+          0.72
+        ]
+      },
+      {
+        "caption": "bound sketchbook inside clear pouch near curb",
+        "bbox": [
+          0.68,
+          0.14,
+          0.88,
+          0.34
+        ]
+      },
+      {
+        "caption": "weathered utility pole and blue recycling crates",
+        "bbox": [
+          0.18,
+          0.03,
+          0.82,
+          0.22
+        ]
+      }
+    ]
   }
 }

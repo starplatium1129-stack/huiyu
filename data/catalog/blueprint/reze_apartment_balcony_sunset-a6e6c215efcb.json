@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reze_apartment_balcony_sunset",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 430,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "reze_apartment_balcony_sunset",
     "title": "蕾塞 · 公寓阳台黄昏",
@@ -12,13 +12,13 @@
     "characterId": "reze_chainsaw",
     "outfitId": "oversized_jacket_casual",
     "adult": false,
-    "description": "落日余晖洒满单身公寓的破旧小阳台，晾衣绳上的白色衬衫在晚风中轻轻摇曳。蕾塞双臂交叠倚靠在铁栏杆上，望着远处逐渐亮起的城市灯火，神情恬静——「每天看着太阳落山，就觉得今天又安安稳稳地度过了呢。真希望这样的日子能一直持续下去。」",
-    "location": "破旧公寓阳台",
-    "action": "靠在阳台栏杆上，晾衣绳随风轻摆",
+    "description": "老旧公寓的狭窄阳台栏杆边，她俯身轻靠着冰凉铁艺，晚风吹动晾衣绳，她安静望着橘红晚霞。",
+    "location": "老旧公寓水泥阳台，锈迹铁栏杆与随风摇曳的晾衣绳",
+    "action": "双肘轻撑在阳台铁栏杆上，侧眸静静望向沉入屋檐下的黄昏晚霞",
     "timeOfDay": "sunset",
-    "lighting": "golden_hour",
-    "camera": "medium_shot",
-    "mood": "静谧安详",
+    "lighting": "炽烈橘金夕阳斜染天空与阳台墙面，室内透出淡淡暗蓝阴影",
+    "camera": "略微侧斜的低角度广角取景，凸显高空晚霞与晾衣绳的动感线条",
+    "mood": "怀旧、略带忧郁而温柔的黄昏",
     "sceneTags": [
       "balcony",
       "sunset",
@@ -29,27 +29,77 @@
       "choker",
       "warm_tones"
     ],
-    "promptProse": "Reze rests crossed forearms on the rail, watching the first city lights; golden-hour light warms her profile and the white shirts moving on the clothesline.",
+    "promptProse": "She leans her forearms quietly against the weathered iron railing of a narrow apartment balcony, gazing out sideways across glowing rooftops bathed in sunset. A small clay pot holding rosemary, a chipped ceramic mug, and plastic clothespins clip neatly along the rough concrete sill. Overhead, an empty laundry rope sways gently above a stack of folded linen cloth resting on a low wooden stool. Faded plaster siding and a sliding aluminum glass door anchor the left wall, while tangled utility wires and silhouettes of apartment roofs melt into amber clouds on the right background. Deep orange sunset rays clash warmly against cool violet dusk shadows as the breeze moves hanging clips in a candid three-quarter wide shot with soft depth of field.",
     "promptTokens": [
-      "leaning",
-      "railing",
-      "laundry",
-      "balcony",
-      "sunset",
-      "crossed forearms",
-      "cityscape",
-      "evening glow",
-      "wind",
-      "golden hour",
-      "medium shot"
+      "leaning on railing",
+      "looking out window",
+      "looking away",
+      "off-camera gaze",
+      "apartment balcony",
+      "iron railing",
+      "concrete sill",
+      "laundry rope",
+      "plastic clothespins",
+      "clay herb pot",
+      "ceramic mug",
+      "wooden stool",
+      "folded linen cloth",
+      "sliding glass door",
+      "weathered plaster wall",
+      "utility wires",
+      "city rooftops",
+      "sunset clouds",
+      "orange sunset light",
+      "cool violet shadows",
+      "dusk breeze",
+      "three-quarter view",
+      "slightly low angle",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Her crossed forearms rest on the railing as the white shirts move on the clothesline behind her."
+    "animaCaption": "She leans her elbows on a weathered iron balcony railing, looking away toward warm sunset rooftops. A small clay herb pot, ceramic mug, and plastic clothespins rest along the narrow concrete ledge. Overhead, a taut laundry rope sways above a low wooden stool holding folded linen cloth. Aged plaster wall and a sliding glass door frame the left side while utility poles and distant roofs fade into amber clouds on the right. Rich orange dusk light meets cool violet shadows as the breeze lifts loose rope ends in a candid three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "clay herb pot and ceramic mug on railing sill",
+        "bbox": [
+          0.58,
+          0.66,
+          0.84,
+          0.88
+        ]
+      },
+      {
+        "caption": "laundry rope with plastic clothespins overhead",
+        "bbox": [
+          0.1,
+          0.08,
+          0.28,
+          0.72
+        ]
+      },
+      {
+        "caption": "distant rooftops beneath amber sunset clouds",
+        "bbox": [
+          0.22,
+          0.68,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

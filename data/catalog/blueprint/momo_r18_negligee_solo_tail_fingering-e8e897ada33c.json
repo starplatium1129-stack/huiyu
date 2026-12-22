@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "momo_r18_negligee_solo_tail_fingering",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1255,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "撩起睡裙微张双腿自慰，一手抚尾巴尖端，另一手轻触私处，双眸带泪低声倾诉独占欲",
+    "action": "安静坐在软床边缘微微前倾，目光低垂看着手中的花瓣与暖光。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "medium shot, seated intimacy, focus on emotional blushing expression and sheer negligee",
+    "camera": "微俯四分之三角度广角抓拍，柔焦虚化前景窗帘边缘。",
     "category": "私密探索",
     "characterId": "momo_velia_deviluke",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "深夜反锁的成年女性卧房大床上，梦梦身上的浅紫薄纱睡裙被轻轻撩起，露出雪白平坦的小腹与修长美腿。她一只玉手捏住自己敏感的黑色爱心恶魔尾巴尖端慢慢抚弄，另一只纤细的手指轻柔探入湿润花径。在睡裙下轻触自身，两颊泛起深情的红晕，嘴角挂着温柔而寂寞的微笑——「哈啊……梨斗先生……明明口口声声说要把您分给所有人……但梦梦的心里……却比任何人都渴望独占您呢……」",
+    "description": "深夜微光的卧房内，她坐在柔软床沿低头轻抚窗台垂下的花枝与身旁抱枕，月色透过薄纱窗帘铺满房间。",
     "id": "momo_r18_negligee_solo_tail_fingering",
     "kreaStyleHint": "",
-    "lighting": "床头暖紫小夜灯照射在泛红脸颊与雪白身段上的静谧光晕",
-    "location": "私密卧房被褥边缘坐姿",
-    "mood": "极乐沉沦",
+    "lighting": "淡青色月光穿过半透明窗帘，与床头小夜灯的暖杏微光交织。",
+    "location": "静谧卧房床沿与薄纱窗帘旁",
+    "mood": "柔和、静谧、略带少女细腻心事的夜色。",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -35,23 +35,38 @@
       "parted lips"
     ],
     "outfitId": "harem_negligee",
-    "promptProse": "Momo sits at the bed edge in her raised lavender negligee, one hand holding her tail tip, the other touching herself. Violet lamplight reaches her tearful face.",
+    "promptProse": "She sits along the edge of a cushioned bed draped with a soft blanket, leaning slightly forward to hold a pink blossom while looking down pensively at its petals. On the round bedside table rest a frosted glass nightlight, a porcelain carafe with an inverted tumbler, and a folded linen cloth resting beneath a brass tray. Everyday quiet clutter softens the corner, including a paperback book with a cord marker, two scattered soft petals on the comforter, and a glass bud vase. To the left hang sheer cream window curtains lifting in the midnight air, while warm paneled walls, a potted indoor greenery, and a framed botanical print fill the background right. Cool silver moonlight pools over the soft blanket against warm apricot nightlight tones as dust drifts lazily, captured in a slightly elevated three-quarter view, candid shot with dreamy depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "bed",
-      "bedroom",
-      "demon tail",
-      "teary eyes",
-      "heavy blush",
-      "night",
-      "dim lighting",
-      "lamplight",
-      "three-quarter view",
-      "medium shot"
+      "quiet bedroom",
+      "soft blanket",
+      "sitting on bed edge",
+      "looking down",
+      "pink blossom",
+      "round bedside table",
+      "frosted glass nightlight",
+      "porcelain carafe",
+      "folded linen cloth",
+      "brass tray",
+      "paperback book",
+      "glass bud vase",
+      "sheer cream curtains",
+      "potted indoor greenery",
+      "botanical wall print",
+      "paneled wood wall",
+      "cool moonlight",
+      "apricot nightlight",
+      "gentle breeze",
+      "soft shadows",
+      "dreamy atmosphere",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "calm solitude",
+      "pastel evening tones",
+      "gentle glow"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "masturbation",
@@ -64,7 +79,42 @@
       "teary_eyes"
     ],
     "timeOfDay": "深夜",
-    "title": "梦梦 · 闺房薄纱睡裙私密情愫独白",
-    "animaCaption": "Seated on the bed edge with her sheer lavender negligee lifted and legs parted, she strokes her tail tip with one hand while fingering herself with the other. Dim violet lamplight warms her tearful, flushed cheeks."
+    "title": "梦梦 · 深夜花影卧房的安静独处",
+    "animaCaption": "She sits on a cushioned bed edge beside a soft blanket, holding a pale pink blossom while looking down thoughtfully. A frosted nightlight, a porcelain carafe, and a folded linen cloth rest on the round bedside table. A paperback book, fallen petals, and a glass bud vase bring delicate everyday clutter to the room. Sheer cream curtains sway gently on the left, while warm paneled walls, a potted plant, and framed prints occupy the right. Silver moonlight blends with apricot nightlight glow in quiet air, framed as a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.29,
+      0.88,
+      0.57
+    ],
+    "mossObjects": [
+      {
+        "caption": "round wooden bedside table with frosted glass nightlight",
+        "bbox": [
+          0.46,
+          0.62,
+          0.78,
+          0.84
+        ]
+      },
+      {
+        "caption": "sheer cream curtains softly glowing in moonlight",
+        "bbox": [
+          0.1,
+          0.03,
+          0.68,
+          0.2
+        ]
+      },
+      {
+        "caption": "potted green indoor plant near paneled wall",
+        "bbox": [
+          0.36,
+          0.78,
+          0.68,
+          0.94
+        ]
+      }
+    ]
   }
 }

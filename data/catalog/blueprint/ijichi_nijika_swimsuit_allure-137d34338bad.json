@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3405,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "ijichi_nijika_swimsuit_allure",
     "characterId": "ijichi_nijika",
-    "title": "伊地知虹夏 · 冰镇西瓜切盘前的大笑分发",
+    "title": "遮阳伞下的冰镇西瓜盘",
     "category": "夏日海滩",
-    "action": "双手托着切成整齐三角形的大托盘冰镇红瓤西瓜，在海滩遮阳伞下爽朗大笑，向所有人大声招呼",
-    "location": "支着宽大遮阳伞与铺着草席的乐队海滩大本营",
+    "action": "跪坐在草席阴凉处，双手端着冰镇西瓜托盘，偏头爽朗大笑",
+    "location": "海滩宽大遮阳伞与草席营地",
     "timeOfDay": "正午盛夏",
-    "lighting": "灿烂饱满的高明度热带阳光洒在红瓤黑籽的西瓜与金黄发丝上，带来极其充盈的夏日生命力",
-    "camera": "medium shot, eye level, heart-melting leader-like radiance, infectious joy",
-    "mood": "开朗包容、如夏日阳光般可靠温暖的团队天使",
+    "lighting": "遮阳伞滤出柔和凉荫，外侧沙滩与碧海在正午阳光下闪闪发光",
+    "camera": "略高的斜侧三分之四广角抓拍，明亮夏日景深",
+    "mood": "热情、爽朗、活力四射的盛夏海边",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "海边的正午热浪滚滚，但只要虹夏在，整个营地就永远充满欢笑。她端着一大盘切好的冰镇西瓜从遮阳伞下跑过来，金色的侧马尾在跳跃间轻轻摆动，头顶的呆毛神气十足地晃悠着。她弯起红宝石般的眼睛，把最大的一块西瓜塞进你手里，笑得像太阳一样耀眼——「大家——！在大海里泡完水，绝对要吃一口冰西瓜才算过夏天啦！波奇酱，快从阴影里出来！这一块中间最甜的特意留给你哦，快来吃！」",
+    "description": "正午盛夏的海滩遮阳伞下，她跪坐在铺着编织草席的阴凉处，双手捧起装满三角红瓤西瓜的托盘，开怀大笑着偏头招呼同伴。",
     "outfitId": "sunburst_colorblock_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,23 +37,73 @@
       "radiant_sun"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "side ponytail",
-      "ahoge",
-      "orange and yellow bikini",
-      "holding tray of watermelon slices",
-      "beaming radiant smile",
-      "beach umbrella background",
-      "bright sunny noon",
-      "wholesome energy",
+      "kneeling on beach mat",
+      "holding watermelon tray",
+      "looking to the side",
+      "cheerful laugh",
+      "striped beach umbrella",
+      "woven straw mat",
+      "chilled watermelon slices",
+      "serving tray",
+      "blue cooler box",
+      "iced soda cups",
+      "folded linen cloth",
+      "watermelon seeds",
+      "beach chairs",
+      "duffel bags",
+      "golden sandy beach",
+      "turquoise ocean waves",
+      "bright blue sky",
+      "shade and sun contrast",
+      "midday sunlight",
+      "breezing umbrella fringe",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
       "depth of field",
-      "cinematic lighting"
+      "summer hangout",
+      "photo background",
+      "energetic mood"
     ],
     "negativeTokens": [],
-    "promptProse": "Ijichi Nijika carries a large wooden tray piled with chilled red watermelon slices under a beach umbrella in her sunny-orange colorblock bikini, beaming with irresistible, energetic warmth.",
-    "animaCaption": "Sweet red watermelon slices glisten under the blazing noon sun as the beloved drummer radiates summer joy.",
+    "promptProse": "She kneels happily on a woven straw beach mat under the cool shade of a wide striped umbrella, lifting a bright tray of chilled triangular watermelon slices while laughing warmly to the side. Crisp red fruit glistens beside a frosty blue cooler box and two plastic cups of iced soda resting on the sandy mat. Stray watermelon seeds, a folded linen cloth, and a pair of colorful flip-free wooden spoons scatter lightly near the edge. Shaded duffel bags and folded beach chairs sit neatly along the left pole, while blinding golden sand and sparkling turquoise waves blaze brightly across the right background. Cool overhead umbrella shade contrasts vibrantly against blazing midday sunlight as warm ocean breeze stirs the canvas fringe, captured from a slightly elevated three-quarter wide shot with depth of field.",
+    "animaCaption": "She kneels on a woven straw mat beneath a wide beach umbrella, holding up a tray of fresh watermelon slices while laughing to the side. A frosty blue cooler box and cold soda cups rest on the shaded mat foreground. Small watermelon seeds, a folded linen cloth, and wooden spoons add casual clutter. Beach chairs and bags sit left while sunlit golden sand and bright turquoise waves shimmer on the right. Cool umbrella shade contrasts vividly with blazing summer sunlight in a slightly elevated three-quarter wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tray of chilled triangular watermelon slices",
+        "bbox": [
+          0.4,
+          0.36,
+          0.58,
+          0.6
+        ]
+      },
+      {
+        "caption": "frosty blue cooler box on straw beach mat",
+        "bbox": [
+          0.58,
+          0.08,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "sunlit golden beach and turquoise ocean waves",
+        "bbox": [
+          0.1,
+          0.66,
+          0.62,
+          0.98
+        ]
+      }
+    ]
   }
 }

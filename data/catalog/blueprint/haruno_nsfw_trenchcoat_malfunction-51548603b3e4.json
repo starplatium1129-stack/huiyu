@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "haruno_nsfw_trenchcoat_malfunction",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 378,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:13:24.962184700+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "haruno_nsfw_trenchcoat_malfunction",
-    "title": "雪之下阳乃 · 玄关风衣内真空的黑丝撕裂事故",
+    "title": "雪之下阳乃 · 雨夜玄关的微醺驻足",
     "category": "更衣事故",
     "characterId": "yukinoshita_haruno",
-    "description": "阳乃裹着湿漉漉的卡其色双排扣风衣闯入，双手撑在鞋柜上。当她解开风衣纽扣时，里面竟然空无一物，只有被雨水浸湿、勾丝撕裂的黑色吊带袜勒在丰满大腿根部。她咬着唇转头，眼里满是危险的挑逗——「冷死了……快点用手帮姐姐暖一暖嘛……」",
-    "location": "八幡公寓玄关·雨夜",
-    "action": "撑鞋柜塌腰翘臀风衣大敞露真空，黑丝撕裂勒出大腿软肉，回眸戏谑喘息",
+    "description": "雨夜微寒的公寓玄关处，她单手撑靠在浅木鞋柜边缘微微前倾，另一手轻拨滴水的雨伞手柄，目光戏谑地望向门缝外昏暗的走廊。",
+    "location": "雨夜昏黄灯光下的公寓玄关鞋柜旁",
+    "action": "单手撑靠浅木鞋柜前倾驻足，目光侧望微湿的门廊。",
     "timeOfDay": "深夜",
-    "lighting": "柔和暖光与唯美阴影交错",
-    "camera": "medium shot, horizontal POV",
-    "mood": "唯美动情、私密深情",
+    "lighting": "玄关顶灯柔和暖黄，与门外雨夜走廊透入的清冷灰光形成对照",
+    "camera": "略低斜侧广角抓拍，利用玄关门框与鞋柜线条制造空间张力",
+    "mood": "微醺、慵懒、带着雨夜的都市松弛感",
     "sceneTags": [
       "apartment",
       "bedroom",
@@ -24,28 +24,40 @@
       "warm_lighting",
       "medium_shot"
     ],
-    "promptProse": "Haruno braces her hands on the entryway console, looking back with her soaked coat open and torn stockings still on.",
+    "promptProse": "She leans one palm onto the smooth oak top of a low entryway cabinet in a quiet rain-lit apartment foyer, shifting her weight slightly while looking to the side toward a frosted glass door panel. A dripping dark folding umbrella in a ceramic stand, a brass key dish holding apartment keys, and a folded linen cloth rest neatly beside her wrist. Wet footprints faintly track across cool slate tiles, a stray mail flyer curls near the doormat corner, and rain droplets bead along the outer aluminum threshold. On the left stacked storage boxes sit beneath a wall-mounted intercom screen, while the narrow hallway extends past warm paneled doors toward a dim kitchen lamp in the right background. Warm amber foyer light balances cool rain reflection off glossy tiles, framed in a low-angle three-quarter wide shot with depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "medium shot",
-      "apartment",
-      "bedroom",
-      "night",
-      "warm lighting",
-      "open coat",
-      "khaki double-breasted trench coat",
-      "naked coat",
-      "black thighhighs",
-      "torn clothes",
-      "bent over",
-      "looking back",
-      "wet skin",
-      "blush",
-      "entrance",
-      "hands on console"
+      "photo background",
+      "leaning on cabinet",
+      "looking to the side",
+      "off-camera gaze",
+      "apartment foyer",
+      "oak cabinet",
+      "frosted glass door",
+      "folding umbrella",
+      "ceramic stand",
+      "brass key dish",
+      "keys",
+      "folded linen cloth",
+      "slate tiles",
+      "wet footprints",
+      "mail flyer",
+      "doormat",
+      "rain droplets",
+      "aluminum threshold",
+      "intercom screen",
+      "hallway",
+      "kitchen lamp",
+      "amber foyer light",
+      "cool rain reflection",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "candid framing"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -56,6 +68,41 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "Both hands brace on the entryway console as she looks back over her soaked open coat."
+    "animaCaption": "She leans one palm onto a low oak entryway cabinet, looking to the side at a frosted door. A dripping umbrella in a ceramic stand, a brass key dish, and folded linen rest nearby. Wet prints mark slate tiles beside a curled mail flyer and droplets on the threshold. An intercom screen anchors the left, while the hallway leads toward a dim kitchen lamp rightward. Warm amber light meets cool rain reflections in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "dripping folding umbrella inside ceramic entryway stand",
+        "bbox": [
+          0.56,
+          0.08,
+          0.88,
+          0.26
+        ]
+      },
+      {
+        "caption": "brass key dish and folded linen cloth on oak cabinet",
+        "bbox": [
+          0.46,
+          0.6,
+          0.66,
+          0.84
+        ]
+      },
+      {
+        "caption": "frosted glass door glowing with cool rain light",
+        "bbox": [
+          0.1,
+          0.72,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

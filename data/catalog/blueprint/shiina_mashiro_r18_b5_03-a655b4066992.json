@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "shiina_mashiro_r18_b5_03",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1525,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "shiina_mashiro_r18_b5_03",
-    "title": "椎名真白 · 卧室换衣穿反小裤裤的笨拙事故",
+    "title": "椎名真白 · 清晨画桌边的安静整理",
     "category": "更衣事故",
     "characterId": "shiina_mashiro",
-    "description": "准备换成年礼服时因为穿反了内裤导致蕾丝细带卡在单侧大腿根部。真白双手撑在书桌上，纯白百褶裙高高堆在腰间，毫无遮掩的蜜桃臀与勒在细肉里的猫咪花纹小裤裤清晰可见。她慢半拍地回过头，面无表情却耳根绯红——「空太……真白动不了了。今天的内裤内裤任务……交给你。」",
-    "location": "真白房间·清晨",
-    "action": "撑书桌塌腰翘臀内裤卡腿细带勒肉，裙摆高撩露白臀，回眸呆萌求助",
+    "description": "破晓微光洒入凌乱温馨的画室卧室，她坐在木质书桌前的软凳上，轻抚摊开的画纸，目光安静落在窗外晨曦中。",
+    "location": "清晨微光照亮的画室书桌旁",
+    "action": "坐在画室书桌前低头翻看散落素描纸，神情呆萌安静",
     "timeOfDay": "dawn",
-    "lighting": "warm_cinematic_lighting",
-    "camera": "intimate horizontal medium shot",
-    "mood": "意外失控与羞赧",
+    "lighting": "清冷破晓蓝光与暖金晨曦交错落在木桌与画具上",
+    "camera": "略高斜侧广角，前景画具丰富",
+    "mood": "静谧纯真",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -30,26 +30,39 @@
       "panties_pull",
       "stuck_clothes"
     ],
-    "promptProse": "Mashiro braces over her study desk with her skirt lifted and patterned underwear caught around one thigh, looking back to ask for help dressing.",
+    "promptProse": "She sits quietly on a low wooden stool beside a paint-spotted desk in a cozy bedroom studio at dawn, looking down to the side at a curled sketchbook page resting beneath her fingertips. In the foreground, squeezed tubes of oil pigment, a chipped ceramic mug holding soaking brushes, and a folded soft blanket draped over the bed corner catch pale morning light. Authentic studio clutter includes scattered graphite pencils, a wooden palette speckled with dried pastel smears, and two empty glass milk bottles tucked beside the desk leg. Stacked canvas frames lean neatly against the left plaster wall, while sheer curtains frame cool blue dawn buildings across the right background window. Soft pearly sunrise clashes with lingering indigo corner shadows as faint dust motes float upward, captured in a slightly elevated three-quarter candid wide shot with gentle depth of field.",
     "promptTokens": [
-      "white pleated skirt",
-      "cat print panties",
-      "adult",
-      "1girl",
-      "solo",
-      "skirt lift",
-      "panties around one leg",
-      "bent over",
-      "looking back",
-      "blush",
-      "desk",
-      "bedroom",
-      "hands on desk",
-      "warm lighting",
-      "medium shot"
+      "sitting on stool",
+      "looking down",
+      "looking to the side",
+      "wooden desk",
+      "open sketchbook",
+      "oil paint tubes",
+      "ceramic mug",
+      "paintbrushes",
+      "folded soft blanket",
+      "graphite pencils",
+      "wooden palette",
+      "glass milk bottles",
+      "leaning canvases",
+      "plaster wall",
+      "sheer window curtains",
+      "dawn light",
+      "distant rooftops",
+      "floating dust motes",
+      "pearly sunrise",
+      "indigo shadows",
+      "soft natural contrast",
+      "wood texture",
+      "cozy art studio",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "serene morning mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -62,6 +75,41 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She braces on the study desk and looks back for help, the patterned underwear caught around one thigh."
+    "animaCaption": "She sits on a wooden stool beside a paint-spotted desk at dawn, looking down sideways at a curled sketchbook. Tubes of oil pigment, a mug of soaking brushes, and a soft folded blanket occupy the foreground. Scattered graphite pencils, a smeared wooden palette, and two glass milk bottles add lived-in studio clutter. Leaning canvas frames fill the left wall, while sheer curtains glow softly over dawn rooftops in the right background. Pearly morning light meets cool indoor shadows in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden canvas frames leaning against the left plaster wall",
+        "bbox": [
+          0.18,
+          0.04,
+          0.82,
+          0.28
+        ]
+      },
+      {
+        "caption": "an open sketchbook and oil paint tubes on the desk",
+        "bbox": [
+          0.58,
+          0.5,
+          0.86,
+          0.86
+        ]
+      },
+      {
+        "caption": "sheer curtains glowing with pale dawn sky light",
+        "bbox": [
+          0.06,
+          0.68,
+          0.58,
+          0.98
+        ]
+      }
+    ]
   }
 }

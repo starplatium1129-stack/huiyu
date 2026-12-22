@@ -1,40 +1,93 @@
 {
   "kind": "blueprint",
   "id": "kamome_sea_cavern_lantern_guidance",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2347,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kamome_sea_cavern_lantern_guidance",
     "characterId": "kushima_kamome",
     "outfitId": "seaside_sailor_onepiece",
-    "title": "久岛鸥 · 秘密洞窟前的烛光相遇",
+    "title": "久岛鸥 · 秘密海洞的提灯引路",
     "category": "日常陪伴",
-    "description": "潮水退去的岩石洞窟入口，海浪在脚下沙沙作响。鸥举起提灯照亮潮湿的岩壁，回过头向落后的同伴伸出手，水手裙摆在幽暗的洞口宛如一朵静谧绽放的白花。",
-    "recommendedSize": "832x1216",
-    "location": "hidden sea cave entrance surrounded by tide pools and dripping mossy stalactites",
-    "action": "鸥举起提灯照亮潮湿的岩壁，回过头向落后的同伴伸出手",
+    "description": "潮水退去的隐秘海蚀洞口，她半蹲在青苔湿岩边缘高举暖黄提灯，照亮前方滴水的钟乳石壁与清澈潮池。",
+    "recommendedSize": "1536x960",
+    "location": "潮池环绕、钟乳石滴水的隐秘海蚀洞口",
+    "action": "屈膝蹲在湿润岩台上侧身回举玻璃提灯，目光安静落在摇曳灯光照亮的岩壁纹理上",
     "timeOfDay": "afternoon",
-    "lighting": "warm flickering golden lantern flame cutting through mysterious cool ocean shadows",
-    "camera": "cowboy_shot",
-    "mood": "温存与私密",
-    "promptProse": "Holding a glowing lantern inside a tide cave, Kamome reaches out her hand with a sweet inviting expression, her sailor dress gleaming warmly.",
+    "lighting": "提灯暖橘光晕温暖近处湿岩，洞口外海面涌入清冷碧绿天光形成强烈冷暖对比",
+    "camera": "略低侧斜宽幅取景，借嶙峋洞壁框住海面微光",
+    "mood": "神秘、好奇、夏日海岛探险的静谧浪漫",
+    "promptProse": "She crouches cautiously on a damp mossy rock shelf near the entrance of a hidden coastal sea cave, looking to the side across glittering water walls while holding a glowing brass glass lantern out toward the stone. A worn canvas knapsack leans behind her feet beside a small glass bottle holding rolled parchment and a smooth flat pebble. Tiny reflective tide pools, dripping stalactites, and scattered pale barnacle shells texture the jagged wet cavern floor. Dark jagged limestone walls arch overhead along the left cavity, while bright turquoise sea glare pours steadily into the sunlit right opening. Warm amber lantern glow dances against cool sea-green shadows as water droplets splash softly into clear pools, shot from a low-angle candid wide view.",
     "promptTokens": [
-      "cave",
+      "crouching",
+      "looking to the side",
+      "off-camera gaze",
+      "brass glass lantern",
       "holding lantern",
-      "lantern light",
-      "reaching towards viewer",
-      "sailor dress",
-      "gentle smile",
-      "rocks",
-      "cowboy shot"
+      "mossy rock shelf",
+      "sea cave entrance",
+      "canvas knapsack",
+      "glass bottle",
+      "rolled parchment",
+      "tide pools",
+      "dripping stalactites",
+      "barnacle shells",
+      "wet cavern floor",
+      "limestone arch",
+      "turquoise sea light",
+      "warm amber glow",
+      "cool sea-green shadows",
+      "water reflections",
+      "falling water droplets",
+      "low-angle view",
+      "candid wide shot",
+      "depth of field",
+      "coastal mystery",
+      "adventure mood",
+      "natural cavern lighting"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kamome holding a warm lantern in a sea cave, inviting her companion inside.",
+    "animaCaption": "She crouches on a mossy rock shelf inside a hidden coastal sea cave, looking sideways along wet cavern walls while lifting a glowing brass lantern. A worn canvas pack rests behind her beside a glass bottle and flat pebbles. Tide pools, dripping stalactites, and pale barnacle shells cover the damp stone floor. Dark limestone curves overhead left while bright turquoise ocean light floods the right opening. Warm amber lantern light contrasts cool sea-green shadows as droplets ripple clear pools, framed in a low-angle candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing brass glass lantern casting warm light across damp stone",
+        "bbox": [
+          0.34,
+          0.6,
+          0.62,
+          0.78
+        ]
+      },
+      {
+        "caption": "worn canvas knapsack resting against dark mossy rock ledges",
+        "bbox": [
+          0.64,
+          0.12,
+          0.86,
+          0.3
+        ]
+      },
+      {
+        "caption": "clear shallow tide pool reflecting light beside pale barnacle shells",
+        "bbox": [
+          0.72,
+          0.66,
+          0.92,
+          0.94
+        ]
+      }
+    ]
   }
 }

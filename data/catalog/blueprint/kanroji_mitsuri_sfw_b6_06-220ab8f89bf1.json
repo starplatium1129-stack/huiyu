@@ -1,46 +1,58 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_sfw_b6_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1463,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "冬夜屋内，她捧着热茶与草莓大福，脸颊被热气熏得微红",
+    "action": "跪坐在茶桌软垫上，双手轻捧热茶与草莓大福，微笑低头轻嗅甜香",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot",
+    "camera": "略高的斜侧三分之四广角抓拍，温馨柔焦景深",
     "category": "日常生活",
     "characterId": "kanroji_mitsuri",
     "coverageTags": [
       "daily"
     ],
-    "description": "冬夜屋内，她捧着热茶与草莓大福，脸颊被热气熏得微红；听到关于某人的话题时突然呛到、满脸通红地解释，满屋都是藏不住的心意。",
+    "description": "飘着轻雪的冬夜暖室里，她跪坐在低矮茶桌旁的软垫上，双手捧着热气腾腾的茶杯与草莓大福，脸颊被热气熏得微红。",
     "id": "kanroji_mitsuri_sfw_b6_06",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "lamplight",
-    "location": "冬夜暖室茶桌",
-    "mood": "自然日常",
+    "lighting": "桌面矮灯与炭火盆散发暖橘光晕，窗外雪花泛着清冷青蓝",
+    "location": "冬夜温暖的和风茶桌旁",
+    "mood": "甜蜜、温暖、充满治愈感的冬夜",
     "negativeTokens": [],
     "outfitId": "sfw_home",
-    "promptProse": "Startled by the familiar name, Mitsuri holds her teacup steady and blushes, her free hand lifted toward her mouth. Lamplight catches the steam beside the strawberry daifuku.",
+    "promptProse": "She kneels happily at a low polished timber tea table on a thick floral cushion, cradling a steaming ceramic teacup close beside a small plate of pink strawberry mochi while looking down warmly at the sweet treat. Soft white steam curls upward past a cast-iron kettle warming gently above a recessed brazier beside her knee. Scattered napkin sheets, a bamboo sweet pick, and a tiny dusting of powdered flour add cozy lived-in charm near the dish. Folding lattice screens with plum-blossom paint line the left interior wall, while open shoji shutters reveal gentle falling snow illuminated by indigo moonlight on the right. Warm amber hearth light blends richly against frosty winter blue shadows as delicate steam drifts upward, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "medium shot",
-      "eye level",
+      "kneeling on cushion",
+      "holding warm teacup",
+      "looking down",
+      "happy gentle smile",
+      "warm japanese room",
+      "low timber tea table",
+      "strawberry mochi",
+      "ceramic teacup",
+      "rising steam",
+      "cast-iron kettle",
+      "small brazier",
+      "paper napkins",
+      "bamboo sweet pick",
+      "floral cushion",
+      "plum-blossom screen",
+      "shoji sliding door",
+      "falling winter snow",
+      "indigo moonlight",
+      "warm amber hearth glow",
+      "cool blue shadows",
+      "traditional winter night",
+      "slightly elevated angle",
       "three-quarter view",
-      "sitting",
-      "holding teacup",
-      "hand near mouth",
-      "strawberry daifuku",
-      "steam",
-      "heavy blush",
-      "shy smile",
-      "indoors",
-      "winter",
-      "table lamp",
-      "warm lighting"
+      "candid wide shot",
+      "shallow depth of field",
+      "cozy sweetness"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "tea",
@@ -56,7 +68,42 @@
       "medium_shot"
     ],
     "timeOfDay": "傍晚或夜间",
-    "title": "甘露寺蜜璃 · 冬夜的草莓大福",
-    "animaCaption": "Steadying her steaming teacup beside a plate of strawberry daifuku, she lifts her free hand toward her mouth with a flustered, rosy blush. Soft warm lamplight fills the cozy winter tea room."
+    "title": "冬夜暖室的草莓大福",
+    "animaCaption": "She kneels on a plush cushion at a low timber tea table, holding a steaming teacup near a plate of strawberry mochi while looking down happily. A cast-iron kettle warming over a small brazier anchors the cozy foreground. Paper napkins, a bamboo pick, and light flour dusting rest beside the ceramic dish. Plum-painted screens stand left while shoji panes show falling snow outside on the right. Warm amber room glow contrasts softly with cool winter blue in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "plate of pink strawberry mochi on tea table",
+        "bbox": [
+          0.58,
+          0.36,
+          0.84,
+          0.62
+        ]
+      },
+      {
+        "caption": "cast-iron kettle warming over glowing brazier",
+        "bbox": [
+          0.5,
+          0.08,
+          0.84,
+          0.28
+        ]
+      },
+      {
+        "caption": "shoji window revealing softly falling night snow",
+        "bbox": [
+          0.06,
+          0.68,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

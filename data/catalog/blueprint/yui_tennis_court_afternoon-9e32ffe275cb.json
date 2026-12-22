@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "yui_tennis_court_afternoon",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 354,
   "createdAt": null,
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "yui_tennis_court_afternoon",
-    "title": "由比滨结衣 · 网球训练场",
+    "title": "由比滨结衣 · 午后球场的短暂休憩",
     "category": "现代校园",
     "characterId": "yuigahama_yui",
     "outfitId": "tennis_sportswear",
     "adult": false,
-    "description": "午后明亮的网球场上，结衣穿着清爽的网球运动装，握着球拍稍作休息。她擦去额头的汗珠，团子发髻被微风轻轻拂动，转头露出灿烂的笑容——「刚才那一球我可是用了全力哦！休息一下，再来一局吧。」",
-    "location": "学校网球场",
-    "action": "握着网球拍在场边擦汗，笑着准备下一局",
+    "description": "晴朗午后的学校网球场边，她坐在低矮的金属长椅上微微前倾，握着网球拍稍作休息，目光笑着望向场内滚落到白线旁的黄绿色网球。",
+    "location": "阳光明朗的学校硬地网球场边",
+    "action": "坐在场边长椅上握拍歇息，目光侧望场内白线旁的网球。",
     "timeOfDay": "afternoon",
-    "lighting": "sunny",
-    "camera": "medium_shot",
-    "mood": "活力充沛",
+    "lighting": "斜照的午后暖阳在绿色塑胶球场与铁丝网上拉出修长网状影子",
+    "camera": "略高斜侧广角抓拍，保持开阔球场透视与明亮色调",
+    "mood": "元气、清爽、充满校园午后活力",
     "sceneTags": [
       "tennis_court",
       "tennis_racket",
@@ -28,24 +28,80 @@
       "skirt_flaring",
       "action_shot"
     ],
-    "promptProse": "Yui holds her racket in one hand and wipes her forehead with the other, grinning before the next game.",
+    "promptProse": "She sits forward on a slatted green metal bench beside the baseline of an outdoor tennis court, resting a carbon racket across her knees while looking to the side at a stray yellow ball rolling near the white chalk line. A blue insulated sports jug, a perforated mesh ball basket, and a coiled white wristband rest neatly on the bench edge near her feet. Scattered scuff marks arc across the textured acrylic surface, a stray dried leaf snags along the bottom net cord, and a clipped practice schedule sits beside the water jug. On the left a chain-link fence screens leafy campus trees, while the taut net and blue-green court stretch across the right background under afternoon clouds. Golden sunlight casts crisp net shadows over cool sidelines as dust drifts, framed in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
+      "photo background",
+      "sitting",
+      "on bench",
+      "looking to the side",
+      "off-camera gaze",
       "tennis racket",
-      "wiping sweat",
-      "grin",
+      "metal bench",
       "tennis court",
-      "afternoon",
-      "holding racket",
-      "sunlight",
-      "medium shot"
+      "tennis ball",
+      "sports jug",
+      "mesh ball basket",
+      "white wristband",
+      "chalk line",
+      "scuff marks",
+      "dry leaf",
+      "tennis net",
+      "practice schedule",
+      "chain-link fence",
+      "campus trees",
+      "service box",
+      "afternoon clouds",
+      "golden sunlight",
+      "net shadows",
+      "warm highlights",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "candid framing"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand holds the racket while the other wipes her forehead before the next game."
+    "animaCaption": "She sits on a green metal court bench with a tennis racket, looking to the side at a stray ball. An insulated sports jug, a mesh ball basket, and a small white wristband rest along the bench. Scuff marks cross the acrylic floor while a dry leaf snags beside the net cord. Chain-link mesh and leafy trees frame the left, and the center net stretches rightward. Warm golden afternoon sunlight casts crisp shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "perforated mesh ball basket filled with tennis balls",
+        "bbox": [
+          0.56,
+          0.08,
+          0.84,
+          0.28
+        ]
+      },
+      {
+        "caption": "blue insulated sports jug on bench edge",
+        "bbox": [
+          0.52,
+          0.62,
+          0.72,
+          0.76
+        ]
+      },
+      {
+        "caption": "taut tennis net stretching across sunlit court",
+        "bbox": [
+          0.34,
+          0.64,
+          0.62,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "chitanda_nsfw_onsen_water_solo",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1492,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "chitanda_nsfw_onsen_water_solo",
-    "title": "千反田爱瑠 · 神社古泉的水光湿身独奏",
+    "title": "千反田爱瑠 · 神社古泉的清晨水雾",
     "category": "水光湿身",
     "characterId": "chitanda_eru",
-    "description": "晨雾中的岩石浴池，爱瑠浸在清泉中，薄透的白色衬衣被泉水彻底泡透，紧紧贴在丰满的胸腹曲线上。她有些出神地用指腹抚摸着自己的敏感点，困惑而动情地轻喘——「为什么一想到折木同学……心脏跳动的频率会完全失控呢……」",
-    "location": "千反田家庭院古温泉·清晨",
-    "action": "斜倚温泉石壁湿透薄衣贴身，单手探入清泉自抚，水光折射丰腴身段",
+    "description": "静谧清幽的古老庭院露天温泉里，她安静地斜倚在温热的天然石壁旁，轻捧一掬冒着白雾的清泉，紫眸专注地凝视着水面涟漪。",
+    "location": "晨雾缭绕的古老庭院天然石砌温泉",
+    "action": "安静斜倚在温润光滑的天然温泉石壁边，双手轻捧清泉水面，低垂眼眸欣赏飘散的水雾",
     "timeOfDay": "morning",
-    "lighting": "柔和暖光与唯美阴影交错",
-    "camera": "medium shot, first-person view",
-    "mood": "唯美动情、私密深情",
+    "lighting": "清晨金色阳光穿透竹林与浓密白雾，在清澈泉水与湿润青石上折射出晶莹光波",
+    "camera": "略高角度的斜侧广角抓拍，将天然石池、竹林红叶与氤氲热气尽收眼底",
+    "mood": "静谧、温润而充满自然禅意的清晨古泉",
     "sceneTags": [
       "morning",
       "onsen",
@@ -26,27 +26,38 @@
       "reclining",
       "medium_shot"
     ],
-    "promptProse": "She rests against the mossy stone with one hand between her thighs beneath the water. Early light filters through bamboo and steam.",
+    "promptProse": "Leaning serenely against smooth moss-kissed natural rock inside a secluded ancient courtyard hot spring, she looks down gracefully while trailing her fingertips through calm steaming warm water. Weathered river boulders and dark wet slate slabs edge the crystal-clear mineral pool around her shoulders. Quiet onsen clutter includes a wooden hinoki water bucket holding a floating dipper, a neatly folded linen cloth set high upon a dry flat boulder, and two stray crimson maple leaves drifting peacefully across the water. To the left, tall green bamboo stalks filter bright shafts of golden morning sunlight piercing billowing white mist, while to the right a traditional wooden shrine fence rises beside stone lanterns glowing softly in the shade. Warm amber sunrise gleams sharply across curling steam ribbons and glittering wet rock textures, captured in a slightly elevated three-quarter candid wide shot with dreamy depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "medium shot",
-      "reclining",
       "hot spring",
-      "white bath shirt",
-      "wet clothes",
-      "see-through",
-      "masturbation",
-      "bamboo",
+      "onsen",
+      "natural boulders",
+      "leaning against rock",
+      "looking down",
+      "warm water",
+      "rising steam",
+      "water ripples",
+      "hinoki bucket",
+      "wooden dipper",
+      "folded linen cloth",
+      "maple leaves",
+      "bamboo stalks",
+      "wooden fence",
+      "stone lanterns",
+      "wet slate",
       "morning mist",
-      "leaning",
-      "stone",
-      "water",
-      "steam",
-      "sunlight",
-      "pov"
+      "sunrise sunbeams",
+      "amber highlights",
+      "emerald shadows",
+      "slightly elevated",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "ancient shrine",
+      "serene mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -57,6 +68,41 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "She rests against the mossy stone with one hand beneath the water."
+    "animaCaption": "Leaning against moss-kissed natural rock in an ancient courtyard hot spring, she looks down while trailing her fingertips through steaming warm water. River boulders and dark wet slate line the crystal-clear pool. A hinoki wooden bucket with a dipper, a folded linen cloth on a dry stone, and drifting maple leaves rest nearby. Tall bamboo stalks filter bright morning sunbeams through white mist on the left, while a wooden fence and stone lanterns stand on the right. Warm sunrise shines through curling steam ribbons, framed in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.8,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden hinoki bucket and floating dipper",
+        "bbox": [
+          0.64,
+          0.68,
+          0.84,
+          0.84
+        ]
+      },
+      {
+        "caption": "folded linen cloth resting on dry boulder",
+        "bbox": [
+          0.56,
+          0.14,
+          0.72,
+          0.3
+        ]
+      },
+      {
+        "caption": "stone lantern behind bamboo fence",
+        "bbox": [
+          0.22,
+          0.76,
+          0.56,
+          0.92
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "fubuki_one_punch_r18_b6_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1606,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
   "data": {
     "id": "fubuki_one_punch_r18_b6_04",
-    "title": "吹雪 · 奢华天鹅绒大床上的女王臣服宣泄",
+    "title": "吹雪 · 深夜主卧天鹅绒床畔的静谧",
     "category": "私密自持",
     "characterId": "fubuki_one_punch",
-    "description": "卸下所有首领架子的沉沦时刻。吹雪赤裸着躺在深绿天鹅绒大床上，短发散在昂贵的枕头上。两根修长的手指在湿热泥泞的下身深处急速抽送，成熟妖艳的身体随着剧烈的高潮弓起，眼角泛着臣服与被征服的快乐泪水——「不用再逞强了……不用再维持体面了……只要被你彻底占有……哈啊……」",
-    "location": "吹雪顶层主卧·深夜",
-    "action": "仰卧天鹅绒大床全裸手指自抚抽送，巨乳狂颤，翡翠眸含泪失神绝顶",
+    "description": "深夜高耸落地窗外的繁华夜景映照下，她慵懒仰靠在深色天鹅绒大床上，柔和望向窗外流光天际线。",
+    "location": "奢华高层顶楼卧室，深色天鹅绒大床与全景落地窗夜景",
+    "action": "慵懒仰靠在柔软天鹅绒枕边，指尖轻搭薄被边缘，侧眸望向落地窗外璀璨夜色",
     "timeOfDay": "night",
-    "lighting": "silver_moonlight",
-    "camera": "intimate vertical medium shot",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "都市霓虹冷蓝微光透过巨幅落地窗，与床头暖琥珀台灯交融出高级层次",
+    "camera": "略高的四分之三广角取景，凸显奢华床榻质感与无限延展的都市夜幕，宽画幅",
+    "mood": "高贵、沉静、慵懒而充满都会电影感的深夜",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,24 +30,36 @@
       "bare_breasts",
       "huge_breasts"
     ],
-    "promptProse": "Alone on the emerald velvet sheets, she touches herself while arching away from the mattress; silver moonlight falls across her face and the folds beneath her.",
+    "promptProse": "She reclines gracefully across plush pillows atop a broad dark velvet bed inside a soaring penthouse bedroom, resting one relaxed hand against a soft blanket while looking out sideways across the glittering midnight skyline. A slim marble nightstand holds a crystal water decanter, a delicate glass tumbler, and a small glowing amber table lamp. Soft rumpled sheet folds, a neatly folded linen cloth, and a closed hardcover novel rest calmly across the spacious mattress edge. Heavy floor-to-ceiling curtains frame the left perimeter, while sweeping panoramic glass windows expose distant shimmering city lights and drifting clouds on the right background. Warm intimate amber lamplight contrasts smoothly with cool silver-blue city reflections as gentle sheen sweeps across velvet in a slightly elevated three-quarter candid wide shot with creamy depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
-      "on back",
-      "on bed",
-      "spread legs",
-      "masturbation",
-      "arched back",
-      "blush",
-      "tears",
-      "green sheets",
-      "moonlight",
-      "medium shot"
+      "reclining",
+      "resting on pillows",
+      "looking out window",
+      "looking away",
+      "off-camera gaze",
+      "dark velvet bed",
+      "soft blanket",
+      "marble nightstand",
+      "crystal decanter",
+      "glass tumbler",
+      "amber table lamp",
+      "hardcover book",
+      "folded linen cloth",
+      "floor-to-ceiling curtains",
+      "panoramic glass windows",
+      "midnight city skyline",
+      "shimmering lights",
+      "warm amber lamplight",
+      "cool blue skyline glow",
+      "luxury penthouse",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -63,6 +75,41 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Lying on her back with her legs parted, her back arches above the emerald velvet sheets while moonlight falls across her face."
+    "animaCaption": "She reclines across plush dark velvet pillows inside a high-rise penthouse bedroom, resting one hand on a soft blanket while looking away at night city lights. A marble nightstand holds a crystal decanter, water glass, and glowing amber table lamp beside the bed. Gentle sheet folds, a folded linen cloth, and a closed hardcover book rest calmly near the edge. Floor-to-ceiling drapes line the left wall while panoramic windows display shimmering towers and clouds on the right. Warm amber lamplight blends smoothly against cool blue skyline reflections in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.86,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "marble nightstand holding decanter and amber lamp",
+        "bbox": [
+          0.46,
+          0.06,
+          0.84,
+          0.28
+        ]
+      },
+      {
+        "caption": "panoramic glass windows showing midnight skyline",
+        "bbox": [
+          0.09,
+          0.62,
+          0.6,
+          0.96
+        ]
+      },
+      {
+        "caption": "floor-to-ceiling heavy curtains along left wall",
+        "bbox": [
+          0.09,
+          0.02,
+          0.44,
+          0.18
+        ]
+      }
+    ]
   }
 }

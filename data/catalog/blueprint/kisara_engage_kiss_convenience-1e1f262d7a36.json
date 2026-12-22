@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "kisara_engage_kiss_convenience",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 510,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kisara_engage_kiss_convenience",
-    "title": "木更 · 便利店日常",
+    "title": "深夜便利店的饮料货架前",
     "category": "现代日常",
     "characterId": "kisara_engage_kiss",
-    "description": "深夜的便利店灯光明亮，木更提着购物篮沿着货架慢慢挑选，最后认真比较起几款能量饮料。她回头望向修，带着一贯的关切与期待——「今晚还要忙很久吗？饮料我来挑，不过忙完以后也要好好休息哦。」",
-    "location": "契约者公寓楼下便利店",
-    "action": "提着购物篮在便利店挑选能量饮料",
+    "description": "夜晚明亮的街角便利店里，她微微蹲身在冷藏饮料柜前，目光扫过一排能量饮料，身旁放着一只塑料购物篮。",
+    "location": "公寓楼下的夜间街角便利店",
+    "action": "在冷藏货架前微蹲挑选饮料，指尖轻点瓶身，视线停在价格标签上",
     "timeOfDay": "夜晚",
-    "lighting": "明亮灯光",
-    "camera": "medium shot",
-    "mood": "活泼日常",
+    "lighting": "顶棚冷白荧光灯均匀铺满过道，窗外夜色泛出淡淡霓虹",
+    "camera": "走廊斜侧方的三分之四广角抓拍，真实日常景深",
+    "mood": "轻快、烟火气十足的都市夜晚",
     "sceneTags": [
       "convenience_store",
       "snacks",
@@ -24,25 +24,79 @@
       "night",
       "indoor"
     ],
-    "promptProse": "She carries the shopping basket on one forearm and raises an energy drink with her free hand, comparing it with the cans on the lit shelf.",
+    "promptProse": "She crouches lightly in front of a glowing glass beverage cooler inside a quiet convenience store, reaching one hand toward the chilled shelves while looking to the side at the neatly aligned rows of cans. A plastic shopping basket rests beside her feet on the speckled linoleum floor next to a bright yellow wet-floor placard. Cluttered promotional stickers, tiny price tags, and a small stack of boxed snacks line the lower shelf edge. To the left extends the brightly lit aisle stocked with instant noodles and magazines, while the glass storefront behind her reveals dark city pavement and drifting streetlight bokeh to the right. Cool overhead fluorescent tubes contrast softly with warm amber street reflections outside as cooler condensation beads down the glass, captured from a candid angled wide shot with natural depth of field.",
     "promptTokens": [
-      "shopping basket",
-      "energy drink",
+      "crouching",
+      "reaching toward shelf",
+      "looking to the side",
+      "focused expression",
       "convenience store",
-      "night",
-      "medium shot",
-      "holding drink",
-      "shelves",
-      "bright lighting"
+      "glass beverage cooler",
+      "rows of canned drinks",
+      "plastic shopping basket",
+      "linoleum floor",
+      "wet-floor sign",
+      "price tags",
+      "promotional stickers",
+      "boxed snacks",
+      "magazine rack",
+      "fluorescent lighting",
+      "glass storefront",
+      "night city street",
+      "streetlight bokeh",
+      "condensation droplets",
+      "quiet late night",
+      "candid angle",
+      "three-quarter view",
+      "wide shot",
+      "natural depth of field",
+      "everyday clutter",
+      "photo background",
+      "urban night"
     ],
     "negativeTokens": [
       "readable brand labels"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "casual",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The basket rests on one forearm while her free hand raises an energy drink."
+    "animaCaption": "She crouches before a lit beverage cooler inside a convenience store, reaching toward the shelf while looking to the side at the drinks. Chilled cans, glass doors, and a plastic basket sit prominently in the foreground. Small price tags, promotional stickers, and boxed snacks add realistic clutter along the aisle edge. Brightly stocked shelves stretch left while dark evening glass and distant street bokeh appear to the right. Cool white store lighting contrasts with warm outdoor reflections in a candid angled wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "illuminated glass beverage cooler filled with cans",
+        "bbox": [
+          0.1,
+          0.04,
+          0.86,
+          0.42
+        ]
+      },
+      {
+        "caption": "plastic shopping basket resting on the floor",
+        "bbox": [
+          0.68,
+          0.56,
+          0.9,
+          0.78
+        ]
+      },
+      {
+        "caption": "night storefront glass with street bokeh",
+        "bbox": [
+          0.12,
+          0.7,
+          0.74,
+          0.98
+        ]
+      }
+    ]
   }
 }

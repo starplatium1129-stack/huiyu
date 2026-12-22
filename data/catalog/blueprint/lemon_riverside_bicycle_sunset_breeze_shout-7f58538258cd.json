@@ -1,45 +1,95 @@
 {
   "kind": "blueprint",
   "id": "lemon_riverside_bicycle_sunset_breeze_shout",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2596,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "lemon_riverside_bicycle_sunset_breeze_shout",
-    "title": "烧盐柠檬 · 盛夏河堤单车的晚霞疾呼",
+    "title": "盛夏河堤单车的晚霞",
     "category": "假日出行",
     "outfitId": "tsuwabuki_summer_sailor_uniform",
-    "description": "丰桥市河堤青草斜坡上，漫天绚烂赤红晚霞将波光粼粼的河面染透。柠檬单脚踏地扶着自行车，迎着凉爽晚风回头向推车的你大声呼喊催促，短发狂飞，笑容烂漫。",
-    "location": "grassy riverside levee path beside shimmering wide river at golden sunset",
-    "action": "柠檬单脚踏地扶着自行车，迎着凉爽晚风回头向推车的你大声呼喊催促，短发狂飞，笑容烂漫",
+    "description": "黄昏晚霞映红广阔河堤，她坐在停稳的轻便单车上单脚撑地，迎着清爽晚风侧首望向波光粼粼的宽阔河面。",
+    "location": "晚霞映照的青草河堤小径",
+    "action": "坐在单车座上单脚支地歇息，侧首望向落日映红的宽阔水面。",
     "timeOfDay": "黄昏",
-    "lighting": "河面与天际交融的浓郁黄昏赤金逆光",
-    "camera": "wide shot, landscape composition",
-    "mood": "盛夏纯恋",
-    "promptProse": "Lemon pauses on her bicycle along the grassy river embankment at sunset, laughing and calling back as evening winds sweep across the golden river.",
+    "lighting": "绚丽橙红落日余晖铺满青草堤坡与水面，单车金属框泛起耀眼暖色高光。",
+    "camera": "低角度斜侧广角取景，深邃景深",
+    "mood": "爽朗、青春、奔放",
+    "promptProse": "She perches paused atop a sky-blue commuter bicycle along a grassy riverside levee path, looking away happily toward shimmering amber waves while balancing lightly with one foot braced on the gravel edge. Clipped into the front wire basket rest a damp white sports bottle, a folded canvas linen cloth, and a bright yellow small notebook. Scattered dandelion fluff, loose white pebbles, and a rusty milepost marker dot the warm path edge near her bicycle tire. On the left, grassy embankment slopes drop quietly into shadowy reeds and wildflowers, while a wide sparkling river mirrors glowing apricot sunset clouds beneath a distant steel bridge on the right. Radiant golden-hour backlighting balances cool twilight shadows in a candid low-angle wide shot, depth of field.",
     "promptTokens": [
-      "riverbank",
-      "grassy hill",
-      "bicycle",
-      "sunset",
-      "golden hour",
-      "cumulonimbus clouds",
-      "waving arm",
-      "turning around",
-      "broad smile",
-      "wind blown hair",
-      "evening glow",
-      "water reflection",
-      "wide shot"
+      "sitting",
+      "perching",
+      "looking away",
+      "blue bicycle",
+      "wire basket",
+      "sports bottle",
+      "folded linen cloth",
+      "yellow notebook",
+      "riverside levee",
+      "gravel path",
+      "dandelion fluff",
+      "white pebbles",
+      "milepost marker",
+      "grassy slope",
+      "river reeds",
+      "wildflowers",
+      "wide river",
+      "steel bridge",
+      "apricot clouds",
+      "sunset glow",
+      "amber backlighting",
+      "twilight shadows",
+      "summer evening",
+      "fresh breeze",
+      "depth of field",
+      "low-angle wide shot",
+      "candid angled framing",
+      "photo background"
     ],
-    "animaCaption": "The glowing sunset reflects on the river surface as she calls out from beside her bicycle.",
+    "animaCaption": "She pauses perched on a sky-blue bicycle along a grassy river levee, looking away at glowing sunset water. A wire basket holds a sports bottle, folded linen cloth, and yellow notebook. Dandelion fluff, pebbles, and a milepost dot the path edge. Grassy banks drop into shadowy reeds on the left, while a wide river mirrors sunset clouds beneath a bridge on the right. Warm golden backlighting meets cool dusk shadows in a candid low-angle wide shot, depth of field.",
     "characterId": "yakishio_lemon",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wire bicycle basket with bottle and notebook",
+        "bbox": [
+          0.46,
+          0.56,
+          0.68,
+          0.78
+        ]
+      },
+      {
+        "caption": "distant steel bridge over glowing sunset river",
+        "bbox": [
+          0.18,
+          0.64,
+          0.48,
+          0.96
+        ]
+      },
+      {
+        "caption": "grassy embankment slope and wild reeds",
+        "bbox": [
+          0.48,
+          0.04,
+          0.86,
+          0.28
+        ]
+      }
+    ]
   }
 }

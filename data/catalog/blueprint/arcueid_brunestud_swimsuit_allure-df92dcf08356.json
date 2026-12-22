@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arcueid_brunestud_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3305,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "arcueid_brunestud_swimsuit_allure",
     "characterId": "arcueid_brunestud",
@@ -14,21 +14,21 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "silver_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "title": "爱尔奎特 · 浪花初涌时的踏水奔跃",
-    "action": "迎着扑来的清凉海浪轻盈跃起，双臂自然张开拥抱夏日海风，金发飞舞，赤足在白浪上踢起晶莹水花",
-    "location": "广袤无垠的纯白珊瑚沙滩与碧绿浅海浪区",
+    "title": "爱尔奎特 · 盛阳白滩的踏浪小憩",
+    "action": "半蹲坐于白浪退去的浅滩边缘，指尖轻划清凉海水，侧目望向明亮海平线",
+    "location": "广袤无垠的纯白珊瑚沙滩，碧绿透明浅海浪轻轻涌来",
     "timeOfDay": "上午盛阳",
-    "lighting": "透亮澄澈的高明度自然光，纯白浪花与雪白肌肤折射出近乎发光的清透纯白",
-    "camera": "full shot, dynamic low angle, freeze-motion action capture, boundless sea horizon",
-    "mood": "天真烂漫、野性纯粹与毫无防备的巨大喜悦",
-    "description": "对真祖而言，盛夏的正午烈日不再是灼人的约束，而是充满生命力的乐园。爱尔奎特赤足踩碎一道白浪，像初次来到海边的小动物一样迎着潮水轻盈跃起，溅起的晶莹水珠在日光下如同散落的碎钻。她回过身，红瞳里满是璀璨的光彩，大声呼喊——「看啊！浪花扑过来了！踩在水里痒痒的，太神奇了！快点跟上来，比比看谁先游到前面的礁石！」",
+    "lighting": "盛阳洒满浪花与白沙，折射出清冽耀眼的松石绿光芒",
+    "camera": "低角度广角构图，拉长洁白浪线与广袤碧海的通透景深",
+    "mood": "自由、明亮、充满生命力与夏日清凉感",
+    "description": "阳光炽亮的纯白珊瑚沙滩上，她半跪坐在碧绿浅浪边缘，俯身轻触清凉浪花，侧头望向无垠海平线。",
     "sceneTags": [
       "coral_beach",
       "leaping_pose",
@@ -40,22 +40,69 @@
       "pure_joy"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short blonde hair",
-      "white bandeau bikini",
-      "leaping in water",
-      "splashing surf",
-      "arms outstretched",
-      "exuberant smile",
-      "pristine white sand",
-      "turquoise ocean",
-      "bright sunny day",
-      "motion blur in water",
+      "kneeling",
+      "crouching",
+      "looking away",
+      "off-camera gaze",
+      "white coral beach",
+      "turquoise sea waves",
+      "shallow water",
+      "seafoam",
+      "seashells",
+      "pale driftwood",
+      "clear glass bottle",
+      "folded linen cloth",
+      "damp sand",
+      "palm fronds",
+      "summer cumulus clouds",
+      "bright horizon",
+      "radiant morning sun",
+      "emerald reflections",
+      "crisp water droplets",
+      "open coastal view",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
       "depth of field",
-      "cinematic lighting"
+      "bright summer mood",
+      "photo background"
     ],
-    "promptProse": "Arcueid Brunestud leaps gleefully through the crashing turquoise waves in her minimalist white bandeau bikini, arms outstretched and golden hair dancing in the brilliant coastal sunlight.",
-    "animaCaption": "Pure white breakers explode into sparkling mist around her as she leaps with unbounded, childlike joy."
+    "promptProse": "She kneels lightly in the cool receding foam along a wide white coral beach, brushing one palm across the shallow turquoise tide while looking away toward the distant sparkling horizon. Smooth pearly seashells gather closely around a half-buried piece of pale driftwood and a small clear glass bottle near her knee. Tiny sparkling water droplets cling to fine coral sand beside a neatly folded linen cloth left dry further back. Bright foaming surf rolls across the left shoreline, while lush sunlit palm fronds and towering summer clouds frame the distant right coast. Radiant morning sunlight glints cleanly off translucent emerald shallows as fresh waves hiss softly across a low-angle candid wide shot with broad depth of field.",
+    "animaCaption": "She kneels near the edge of clear foaming surf on a white coral beach, touching shallow water while looking away toward the horizon. Pearly seashells, weathered driftwood, and a clear glass bottle rest neatly nearby on damp sand. Sparkling droplets scatter over fine sand near a folded linen cloth further up the shore. Rolling white seafoam sweeps along the left while sunlit palm fronds and summer clouds brighten the right coast. Vivid morning sun gleams through turquoise shallows as waves glide past in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "translucent turquoise wave rolling across white sand",
+        "bbox": [
+          0.58,
+          0.04,
+          0.88,
+          0.34
+        ]
+      },
+      {
+        "caption": "weathered driftwood and shells on damp shore",
+        "bbox": [
+          0.64,
+          0.66,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "bright summer clouds above distant coastal palms",
+        "bbox": [
+          0.09,
+          0.66,
+          0.38,
+          0.96
+        ]
+      }
+    ]
   }
 }

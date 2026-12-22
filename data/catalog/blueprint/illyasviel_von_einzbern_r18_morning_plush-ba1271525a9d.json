@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_von_einzbern_r18_morning_plush",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 168,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "illyasviel_von_einzbern_r18_morning_plush",
-    "title": "伊莉雅丝菲尔 · 晨光与玩偶",
+    "title": "伊莉雅丝菲尔 · 晨光与熊形靠垫",
     "category": "成人",
     "characterId": "illyasviel_von_einzbern",
-    "description": "二十岁以上成年后的伊莉雅独自在四柱大床上醒来，大号熊形靠垫垫在背后而不是抱在怀里。红色睡衣敞到腰际，她把修长双腿收进晨光，一手揉着困倦红瞳，另一手探入下摆；成熟身体与银色长发铺在白床单间——「早安……今天不需要谁陪我玩，只想把醒来的第一段时间留给自己。」",
-    "location": "城堡卧室",
-    "action": "靠坐在熊形靠垫前醒来，一手揉眼睛，另一手留在睡衣下摆内",
+    "description": "城堡宽敞卧室的清晨，她倚靠在松软的熊形靠垫前缓缓醒来，目光微垂向窗帘缝隙间洒在床单上的第一缕暖阳。",
+    "location": "欧洲古典城堡的采光卧室",
+    "action": "半靠在床头的大号熊形靠垫上，抬手轻揉睡眼，另一手搭在厚实软被边缘",
     "timeOfDay": "清晨",
-    "lighting": "pale dawn light through frosty window",
-    "camera": "medium shot, high angle",
-    "mood": "纯真慵懒",
+    "lighting": "清透柔和的晨光穿透薄纱窗帘，照亮床头浮尘与淡色织物",
+    "camera": "略偏侧面的高角度广角抓拍，将床铺、床头柜与高窗纳入同一画面",
+    "mood": "柔软、慵懒且充满清晨宁静感的室内氛围",
     "sceneTags": [
       "castle_bedroom",
       "bed",
@@ -25,24 +25,38 @@
       "frosty_window",
       "intimate"
     ],
-    "promptProse": "The age-twenty-plus Illyasviel sits against a bear-shaped cushion, rubbing one sleepy eye while her other hand rests beneath the shirt hem.",
+    "promptProse": "Sitting drowsily against an oversized plush bear cushion on a wide canopy bed, she rubs one eye lightly while looking away toward the morning sunbeams crossing the soft blanket. Carved dark-wood headboard panels and ruffled linen pillows frame her resting space in the midground. Everyday bedside clutter includes a porcelain bedside lamp, an open picture book turned face-down, and a small brass alarm clock ticking beside a glass carafe. To the left, tall arched castle windows draped in sheer ivory curtains glow with pale golden dawn light, while to the right a patterned rug stretches across polished parquet flooring toward an antique wooden chest. Crisp morning rays gently brighten the swirling dust motes and wrinkled cotton folds, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "red nightshirt",
-      "open shirt",
-      "topless",
-      "sitting",
-      "rubbing eyes",
+      "castle bedroom",
       "canopy bed",
-      "bear cushion",
-      "morning",
-      "adult",
-      "sleepy",
-      "hand under shirt",
-      "morning sunlight",
-      "window light"
+      "sitting in bed",
+      "looking away",
+      "plush bear cushion",
+      "soft blanket",
+      "carved headboard",
+      "linen pillows",
+      "porcelain lamp",
+      "open book",
+      "brass alarm clock",
+      "glass carafe",
+      "arched window",
+      "ivory curtains",
+      "patterned rug",
+      "parquet floor",
+      "wooden chest",
+      "morning light",
+      "dawn sunbeams",
+      "dust motes",
+      "soft shadows",
+      "warm highlights",
+      "slightly elevated",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "peaceful mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -51,6 +65,41 @@
     "adultArtistHint": "@tiv",
     "outfitId": "red_cotton_nightshirt",
     "sampleRating": "R15",
-    "animaCaption": "She rubs one eye while her other hand stays beneath the nightshirt hem."
+    "animaCaption": "Sitting drowsily against an oversized plush bear cushion on a wide canopy bed, she rubs one eye while looking toward sunbeams across the soft blanket. Carved headboard panels and ruffled pillows frame the resting space behind her. A porcelain bedside lamp, an open book, and a brass alarm clock sit near a glass carafe. Tall arched windows with ivory curtains brighten the left wall, while a patterned rug leads toward a wooden chest on the right. Soft dawn light illuminates floating dust motes and wrinkled cotton folds, framed in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.8,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "oversized plush bear cushion behind bed",
+        "bbox": [
+          0.24,
+          0.56,
+          0.6,
+          0.78
+        ]
+      },
+      {
+        "caption": "porcelain lamp and brass alarm clock on nightstand",
+        "bbox": [
+          0.36,
+          0.14,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "tall arched window with ivory curtains",
+        "bbox": [
+          0.06,
+          0.02,
+          0.52,
+          0.18
+        ]
+      }
+    ]
   }
 }

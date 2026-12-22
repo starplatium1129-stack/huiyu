@@ -1,41 +1,96 @@
 {
   "kind": "blueprint",
   "id": "beta_classroom_spectacles_glance",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2511,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "beta_classroom_spectacles_glance",
     "characterId": "beta_shadow",
     "outfitId": "student_disguise_uniform",
-    "title": "贝塔 · 窗边课桌后的文学少女",
+    "title": "贝塔 · 拱窗书厅的笔记时刻",
     "category": "学院日常",
-    "description": "米德加学园的午后自习室内。贝塔坐在靠窗的橡木课桌旁，指尖轻扶圆框眼镜的镜腿，另一只手在摊开的手札上飞速记录暗影大人的行踪，偶一抬头时慌忙用书卷掩住视线。",
-    "recommendedSize": "832x1216",
-    "location": "sunlit academy library study hall with tall gothic bookshelves and arched bay windows",
-    "action": "坐在靠窗的橡木课桌旁，指尖轻扶圆框眼镜的镜腿，另一只手在摊开的手札上飞速记录暗影大人的行踪",
+    "description": "阳光透过高大拱形彩窗洒满的学院图书馆里，她端坐在靠窗的厚重橡木课桌旁，一手轻扶桌面旁的圆框镜架，另一手执羽毛笔在摊开的手札上飞速书写。",
+    "recommendedSize": "1536x960",
+    "location": "挑高哥特书架与拱形落地窗环绕的学院图书馆",
+    "action": "端坐靠窗橡木课桌旁执笔记录手札，目光低垂专注纸页。",
     "timeOfDay": "afternoon",
-    "lighting": "slanted golden afternoon sunlight filtering through diamond-paned windowpanes",
-    "camera": "cowboy_shot",
-    "mood": "宁静与神圣",
-    "promptProse": "Beta disguised as an academy student sits at a library desk pushing up round spectacles, surprised while writing in her notebook.",
+    "lighting": "柔和午后金色阳光自高大拱窗斜入，照亮漂浮微尘与温润木质书架",
+    "camera": "略高斜侧广角构图，拉长高耸书架、拱窗与厚重木桌的学术纵深",
+    "mood": "沉静、雅致、散发着羊皮纸与旧书墨香",
+    "promptProse": "She sits poised at a heavy oak study desk beside tall arched bay windows in a sunlit academy library, touching one fingertip lightly to resting round spectacles while guiding a quill across an open leather-bound journal and looking down. A faceted glass inkwell, a brass magnifying glass, and stacked clothbound reference volumes rest neatly within easy reach along the worn tabletop. Thin paper bookmarks poke from thick pages, a wooden pen rest catches tiny ink smudges, and golden dust sparkles inside sloping sunbeams. On the left towering gothic bookshelves climb toward carved timber balconies, while arched leaded windows open onto sunlit stone courtyards and swaying cypresses in the right background. Warm amber afternoon sun contrasts richly with cool deep library shadows as loose journal pages flutter faintly, framed from a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "classroom",
-      "library",
-      "bookshelves",
-      "desk",
-      "holding notebook",
-      "feather pen",
-      "pushing glasses",
-      "afternoon light",
-      "cowboy shot"
+      "sitting",
+      "at desk",
+      "writing",
+      "looking down",
+      "off-camera gaze",
+      "academy library",
+      "oak desk",
+      "open journal",
+      "feathered quill",
+      "round spectacles",
+      "glass inkwell",
+      "magnifying glass",
+      "reference volumes",
+      "paper bookmarks",
+      "pen rest",
+      "ink smudges",
+      "gothic bookshelves",
+      "timber balconies",
+      "arched bay window",
+      "leaded glass",
+      "cypress trees",
+      "dust sparkles",
+      "amber sunlight",
+      "deep library shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "fantasy academy"
     ],
     "negativeTokens": [],
-    "animaCaption": "Beta adjusting her glasses while taking secret notes at an academy library desk.",
+    "animaCaption": "She sits at a heavy oak library desk writing with a quill, looking down at an open journal. A glass inkwell, a brass magnifier, and stacked reference volumes sit neatly within reach. Paper bookmarks, a wooden pen rest, and sparkling sunbeam dust add quiet scholarly detail. Gothic bookshelves rise left, while arched leaded windows frame sunlit cypresses rightward. Warm amber afternoon sun meets deep library shadows inside sloping dust beams in a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "towering gothic bookshelves rising toward timber balcony",
+        "bbox": [
+          0.09,
+          0.02,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "tall arched leaded window overlooking sunlit courtyard",
+        "bbox": [
+          0.1,
+          0.68,
+          0.64,
+          0.96
+        ]
+      },
+      {
+        "caption": "stacked reference volumes and glass inkwell on oak",
+        "bbox": [
+          0.58,
+          0.54,
+          0.84,
+          0.84
+        ]
+      }
+    ]
   }
 }

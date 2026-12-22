@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "medusa_rider_r18_b7_03",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 303,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "medusa_rider_r18_b7_03",
-    "title": "美杜莎 Rider · 锁链缠绕紧身皮衣拉链卡死的受力事故",
+    "title": "美杜莎 · 深夜藏书室的古籍与锁链",
     "category": "更衣事故",
     "characterId": "medusa_rider",
-    "description": "保养武器时不慎将无铭短剑的锁链卷进了高叉紧身皮衣的拉链滑轨里。美杜莎双手撑在低矮的书架上，身体被迫塌腰翘起，过紧的皮衣把丰满的大腿与圆润的蜜桃臀勒出深深的肉痕，前胸皮衣绷裂露出深沟与乳晕。她侧脸回头，眼罩微松露出羞怯的单眼——「Master……请用令咒下令让我保持冷静……身体被勒得太紧……好难受……」",
-    "location": "卫宫邸藏书室·深夜",
-    "action": "俯身靠着低矮书架，短剑锁链卡住衣服拉链，回头时松动眼罩露出一只眼睛",
+    "description": "静谧的深夜藏书室里，她斜倚低矮红木书架旁低头整理一卷古书与金属细链，月光与烛火勾勒出沉静幽深的书架走廊。",
+    "location": "古典宅邸深夜木质藏书室低矮书架旁",
+    "action": "微屈膝斜倚低矮书架，低头轻抚摊开的古籍与身旁盘绕的金属细链。",
     "timeOfDay": "night",
-    "lighting": "warm_cinematic_lighting",
-    "camera": "intimate horizontal medium shot",
-    "mood": "意外失控与羞赧",
+    "lighting": "高窗冷月光与桌角黄铜蜡烛暖光交错，尘埃在光束中缓缓浮游。",
+    "camera": "略低角度的四分之三斜侧广角抓拍，书架透视纵深强烈。",
+    "mood": "神秘、沉静、幽暗中透着古典书香。",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -30,26 +30,39 @@
       "entangled",
       "stuck_zipper"
     ],
-    "promptProse": "Medusa braces both palms on the low bookshelf as her dagger chain catches the suit zipper, looking back with one mystic eye revealed beneath the slipping blindfold.",
+    "promptProse": "She leans softly against a low mahogany bookshelf, resting one palm along the spine of an open ledger while looking down toward a coiled iron chain resting on the wooden ledge. On the nearby reading stool sit a tall brass candlestick, three thick antique hardcovers, and a small magnifying glass with a horn handle. Realistic library clutter surrounds her, including slipped parchment bookmarks, a glass inkwell with a dried nib pen, and a folded linen cloth tucked beside stacked volumes near her feet. To the left rise tall arched windows barred with delicate ironwork, while deep rows of floor-to-ceiling bookcases recede into muted darkness across the right background. Cool moonlight beams slice through warm candlelit amber as fine paper dust drifts in the still air, framed in a low-angle three-quarter view, candid wide shot with rich depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "black leather bodysuit",
-      "stuck zipper",
-      "tangled chain",
-      "cleavage",
-      "slipping blindfold",
-      "leaning forward",
-      "looking over shoulder",
+      "private library",
+      "mahogany bookshelf",
+      "leaning against shelf",
+      "looking down",
+      "open ledger",
+      "coiled iron chain",
+      "brass candlestick",
+      "antique hardcovers",
+      "magnifying glass",
+      "parchment bookmarks",
+      "glass inkwell",
+      "nib pen",
+      "folded linen cloth",
+      "stacked books",
+      "arched windows",
+      "iron window bars",
+      "deep bookshelves",
+      "moonlight beams",
+      "warm candle glow",
+      "floating dust",
+      "dark wood paneling",
+      "mysterious calm",
+      "low-angle wide shot",
       "three-quarter view",
-      "bookshelf",
-      "hands on bookshelf",
-      "one eye visible",
-      "warm lighting",
-      "medium shot"
+      "depth of field",
+      "gothic interior",
+      "chiaroscuro lighting",
+      "aged paper texture"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -62,6 +75,41 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Her dagger chain catches the suit zipper beneath the slipping blindfold."
+    "animaCaption": "She leans against a low mahogany bookshelf, resting her hand on an open ledger while looking down at a coiled iron chain. A brass candlestick, antique hardcovers, and a horn-handled magnifying glass sit on the wooden stool beside her. Parchment bookmarks, a glass inkwell, and a folded linen cloth beside stacked books near her feet add clutter. Tall arched iron-barred windows rise on the left, while deep bookcases fade into darkness across the background right. Moonlight meets warm candle glow through drifting dust, captured as a low-angle three-quarter candid wide shot with shallow depth.",
+    "mossCharacterBox": [
+      0.16,
+      0.27,
+      0.89,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall brass candlestick burning on wooden reading stool",
+        "bbox": [
+          0.46,
+          0.62,
+          0.72,
+          0.76
+        ]
+      },
+      {
+        "caption": "stack of thick antique hardcover books on shelf",
+        "bbox": [
+          0.64,
+          0.12,
+          0.84,
+          0.28
+        ]
+      },
+      {
+        "caption": "tall arched window casting moonlight beams across wood floor",
+        "bbox": [
+          0.1,
+          0.03,
+          0.55,
+          0.2
+        ]
+      }
+    ]
   }
 }

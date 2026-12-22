@@ -1,40 +1,94 @@
 {
   "kind": "blueprint",
   "id": "mayuri_vending_machine_split_popsicle_sunshine",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2330,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "mayuri_vending_machine_split_popsicle_sunshine",
     "characterId": "shiina_mayuri",
     "outfitId": "sunflower_summer_tshirt",
-    "title": "椎名真由理 · 万宝屋前的夏日冰棒",
+    "title": "椎名真由理 · 自动贩卖机旁的夏日冰棒",
     "category": "假日出行",
-    "description": "秋叶原街角的自动贩卖机旁，真由理掰开双棒冰，将多的一半递了过来。蝉鸣声中，她嘴里咬着冰棒，发梢随着蹦跳的脚步一晃一晃。",
-    "recommendedSize": "832x1216",
-    "location": "sun-baked Tokyo side street next to a colorful drink vending machine",
-    "action": "蝉鸣声中，她嘴里咬着冰棒，发梢随着蹦跳的脚步一晃一晃",
+    "description": "蝉鸣阵阵的东京盛夏小巷里，她靠坐在自动贩卖机旁的矮石阶上，微偏头望着手里融化出细密水珠的蓝色冰棒。",
+    "recommendedSize": "1536x960",
+    "location": "阳光炙烤的东京街角与彩色自动贩卖机旁",
+    "action": "坐在贩卖机旁阴凉处的水泥矮阶上，一手轻握滴着水珠的双棒冰棍，微微歪头端详冰棒",
     "timeOfDay": "afternoon",
-    "lighting": "intense midsummer daylight casting sharp shadows and brilliant highlights on yellow t-shirt",
-    "camera": "medium_shot",
-    "mood": "幽微与明媚",
-    "promptProse": "Standing in bright summer sunshine by a vending machine, Mayuri happily shares a split popsicle, smiling radiantly in her yellow tee.",
+    "lighting": "盛夏午后高对比度明朗阳光，屋檐阴影在滚烫沥青路上切出清晰边界",
+    "camera": "略低角度的斜侧街头广角，展现老巷电线杆与贩卖机色彩",
+    "mood": "明亮、怀旧且洋溢着盛夏蝉鸣感的街角午后",
+    "promptProse": "Sitting playfully on a low shaded concrete step beside a bright drink vending machine, she looks down cheerfully at a split blue popsicle melting lightly in her hand. A small paper wrapper and a glistening chilled soda bottle rest right next to her knee on the step edge. Realistic street clutter includes an aluminum recycling bin overflowing slightly with empty cans, a parked bicycle basket draped with a light shopping bag, and a potted marigold beside the utility pole. To the left, sunlit stucco walls and tangled overhead power lines vanish down the quiet Tokyo side street, while to the right bright green leaves cast crisp dappled shadows across the warm asphalt. Harsh summer daylight bounces vividly off metallic surfaces as heat shimmer rises slightly above the distant pavement, shot in a low-angle three-quarter candid wide view with natural depth of field.",
     "promptTokens": [
+      "Tokyo side street",
       "vending machine",
-      "street",
-      "summer sunlight",
-      "holding popsicle",
-      "sharing",
-      "cheerful smile",
-      "yellow shirt",
-      "medium shot"
+      "concrete step",
+      "sitting",
+      "looking down",
+      "blue popsicle",
+      "paper wrapper",
+      "soda bottle",
+      "recycling bin",
+      "bicycle basket",
+      "potted marigold",
+      "utility pole",
+      "power lines",
+      "stucco walls",
+      "asphalt road",
+      "leafy shadows",
+      "summer afternoon",
+      "bright sunlight",
+      "high contrast",
+      "heat shimmer",
+      "vivid colors",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "nostalgic summer"
     ],
     "negativeTokens": [],
-    "animaCaption": "Mayuri offering half of a double popsicle on a sunny city corner with a sunny smile.",
+    "animaCaption": "Sitting on a low shaded concrete step beside a bright vending machine, she looks down at a split blue popsicle in her hand. A paper wrapper and a chilled soda bottle sit right beside her on the ledge. An aluminum recycling bin, a bicycle basket, and potted marigolds clutter the narrow curb. Sunlit stucco walls and power lines stretch along the Tokyo alley on the left, while bright leaves shade warm asphalt on the right. Crisp summer sunlight gleams off metal surfaces with faint distant heat shimmer, framed in a low-angle candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.22,
+      0.36,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "brightly lit drink vending machine",
+        "bbox": [
+          0.1,
+          0.04,
+          0.84,
+          0.3
+        ]
+      },
+      {
+        "caption": "recycling bin and bicycle basket",
+        "bbox": [
+          0.56,
+          0.7,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "chilled soda bottle and paper wrapper",
+        "bbox": [
+          0.7,
+          0.34,
+          0.84,
+          0.46
+        ]
+      }
+    ]
   }
 }

@@ -1,45 +1,95 @@
 {
   "kind": "blueprint",
   "id": "delta_shadow_goldfish_scoop_matsuri_joy",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2544,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "delta_shadow_goldfish_scoop_matsuri_joy",
-    "title": "德尔塔 · 祭典水盆前的大狗扑鱼",
+    "title": "祭典水盆前的扑鱼雀跃",
     "category": "祭典玩闹",
     "outfitId": "matsuri_happi",
-    "description": "四越夜市捞金鱼摊位前，红纸灯笼光辉下，德尔塔咬着烤肉签蹲在水盆旁，毛茸茸的大狗尾巴剧烈摇晃，两眼放光盯着游动的小鱼。",
-    "location": "vibrant festival stall alley with red paper lanterns and wooden water tubs",
-    "action": "咬着烤肉签蹲在水盆旁，毛茸茸的大狗尾巴剧烈摇晃，两眼放光盯着游动的小鱼",
+    "description": "夏夜热闹的祭典摊位巷弄里，她蹲在浅木水盆旁，目光发亮紧盯着游动的小金鱼，手中轻握捞鱼纸网。",
+    "location": "挂满红灯笼的祭典水盆摊位",
+    "action": "蹲在木制水盆旁双眼发亮盯着水里小金鱼，手握纸网全神贯注。",
     "timeOfDay": "夜晚",
-    "lighting": "红纸灯笼与水波暖红倒影",
-    "camera": "wide shot, landscape composition",
-    "mood": "天真活泼",
-    "promptProse": "Delta crouches enthusiastically beside a festival goldfish tub in her festive happi, tail wagging into a blur as she zeroes in on swimming fish.",
+    "lighting": "一串串暖红色纸灯笼高悬照亮水面反光，与夜色深处青蓝天际相辉映。",
+    "camera": "略高俯拍斜侧广角，层次浅景深",
+    "mood": "热闹、欢快、童趣",
+    "promptProse": "She crouches excitedly beside a broad wooden water tub at a lively summer festival stall, looking down intently as bright orange goldfish dart past the shimmering ripples. Resting on the wet plank ledge sit a plastic scoop bowl, two spare fragile paper nets, and a half-eaten wooden skewer on a small paper napkin. Dripped water puddles, stray paper confetti, and a coiled twine string clutter the damp ground near her feet. On the left, glowing rows of crimson paper lanterns line bustling wooden stall awnings, while dusk blue sky fades above blurred festival crowds receding down the alley on the right. Warm lantern glow dances across wet water reflections against cool twilight shade in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "festival stall",
-      "water tank",
-      "goldfish",
-      "paper lantern",
       "crouching",
-      "holding scoop",
-      "wagging tail",
-      "sparkling eyes",
-      "open mouth",
-      "meat skewer",
-      "lantern light",
-      "water reflection",
-      "wide shot"
+      "looking down",
+      "wooden water tub",
+      "goldfish",
+      "paper net",
+      "festival stall",
+      "plastic bowl",
+      "wooden skewer",
+      "paper napkin",
+      "water puddles",
+      "damp planks",
+      "paper confetti",
+      "crimson lanterns",
+      "lantern glow",
+      "wooden awning",
+      "summer festival",
+      "blurred crowds",
+      "twilight sky",
+      "alleyway",
+      "shimmering ripples",
+      "warm amber light",
+      "cool dusk shade",
+      "lively atmosphere",
+      "nighttime",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "photo background"
     ],
-    "animaCaption": "Red lantern reflections ripple in the water basin as her dog tail wags with delight.",
+    "animaCaption": "She crouches beside a wooden tub at a summer festival stall, looking down intently at darting orange goldfish. A plastic bowl, spare paper nets, and a paper napkin holding a skewer sit on the damp ledge. Water puddles and stray confetti spot the ground. Glowing crimson paper lanterns line wooden stalls on the left, while blurred crowds recede beneath twilight sky on the right. Warm lantern light shimmers across water ripples in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "characterId": "delta_shadow",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden tub full of swimming goldfish",
+        "bbox": [
+          0.56,
+          0.54,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "hanging crimson paper lanterns along stalls",
+        "bbox": [
+          0.1,
+          0.04,
+          0.44,
+          0.34
+        ]
+      },
+      {
+        "caption": "plastic scoop bowl and spare paper nets",
+        "bbox": [
+          0.48,
+          0.14,
+          0.66,
+          0.32
+        ]
+      }
+    ]
   }
 }

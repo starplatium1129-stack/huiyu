@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3393,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "inaba_meguru_swimsuit_allure",
     "characterId": "inaba_meguru",
-    "title": "因幡巡 · 充气火烈鸟上的甜蜜戏弄",
+    "title": "露天泳池的火烈鸟浮排午后",
     "category": "夏日海滩",
-    "action": "斜倚在粉红色的充气火烈鸟浮排颈项上，单手拉低头顶的心形粉色墨镜，露出小虎牙狡黠浅笑",
-    "location": "度假酒店被热带繁花掩映的湛蓝露天景观泳池",
+    "action": "斜倚在粉色充气火烈鸟浮排上，单手扶住颈部，侧脸望向水面反光",
+    "location": "度假酒店热带繁花掩映的露天景观泳池",
     "timeOfDay": "盛夏午后",
-    "lighting": "明净透亮的热带纯白日光照亮池水，水底晃动的波光倒影在粉色浮排与娇嫩肌肤上投下跃动水纹",
-    "camera": "medium shot, slightly high angle, bright modern visual-novel aesthetic, flirtatious charm",
-    "mood": "活泼俏皮、小恶魔式的娇媚撩人与纯情恋爱心动",
+    "lighting": "盛夏阳光穿过棕榈叶片，在碧蓝池面洒下跃动波纹",
+    "camera": "略高俯拍的三分之四角度，广角自然抓拍，柔和景深",
+    "mood": "明亮、慵懒、满溢假日气息的午后",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "露天泳池的水面漂着几瓣落下的朱槿花。巡斜躺在巨大的粉色火烈鸟浮圈上，修长白皙的双腿在清澈池水里轻轻晃悠，单手勾下鼻梁上的心形墨镜，露出一颗可爱的小虎牙。她眨了眨琥珀色的灵动双眸，语调甜得像加了三倍糖的草莓刨冰——「学长～你在池边看了这么久，目光可是一直没从我的新泳衣上移开哦？怎么样，比平时更有女孩子魅力吧？如果想要靠近一点仔细看的话……现在跳下水还来得及哦♪」",
+    "description": "盛夏午后的度假泳池中，她斜倚在粉色充气火烈鸟浮排边缘，偏头望向池畔椰影与闪烁波光，神态俏皮。",
     "outfitId": "pink_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,24 +37,73 @@
       "afternoon_sun"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short hair",
-      "amber eyes",
-      "pink ruffled bikini",
-      "riding pink flamingo float",
-      "peering over heart sunglasses",
-      "fang",
-      "resort pool",
-      "tropical foliage background",
-      "playful flirtatious pose",
+      "reclining on inflatable float",
+      "leaning elbow",
+      "looking to the side",
+      "playful expression",
+      "pink flamingo float",
+      "outdoor swimming pool",
+      "turquoise water",
+      "water caustics",
+      "stone pool deck",
+      "woven basket",
+      "iced juice glass",
+      "folded linen cloth",
+      "hibiscus petals",
+      "tropical foliage",
+      "palm leaves",
+      "resort archway",
+      "poolside loungers",
+      "bright afternoon sunlight",
+      "sharp reflections",
+      "rippling surface",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
       "depth of field",
-      "cinematic lighting"
+      "summer resort",
+      "photo background",
+      "warm daylight"
     ],
     "negativeTokens": [],
-    "promptProse": "Inaba Meguru reclines teasingly upon a pink inflatable flamingo pool float in her cherry-pink ruffled bikini, peeking over tinted heart sunglasses with a sweet fanged grin.",
-    "animaCaption": "Rippling azure pool water sparkles against the pink flamingo float as she flashes an irresistible, playful wink.",
+    "promptProse": "She reclines lazily across a large pink inflatable flamingo float drifting in a sunlit outdoor pool, resting one elbow along its curved neck while looking to the side toward the sparkling water. Rippling turquoise tiles shimmer beneath the translucent surface beside a striped ceramic rim and a pair of floating hibiscus petals. On the stone deck nearby sit a woven straw basket, a small glass of iced juice, and folded pale linen cloth. Tropical foliage and blooming bougainvillea line the left terrace, while low poolside loungers and a resort archway fade softly into the right background. Crisp midday sunlight splashes shimmering caustic patterns across the rippling water, framed from a slightly elevated three-quarter wide shot with gentle depth of field.",
+    "animaCaption": "She reclines on a pink inflatable flamingo float in a bright pool, looking to the side toward the sunlit ripples. Clear turquoise water, pool tiles, and drifting petals surround the float in the foreground. A woven basket, an iced glass, and folded linen cloth rest on the stone edge. Lush palm leaves and flowers border the left terrace while shaded loungers curve along the right background. Strong afternoon sunlight casts dancing water reflections as ripples expand outward in a slightly elevated three-quarter wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.78,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "pink inflatable flamingo float on turquoise water",
+        "bbox": [
+          0.34,
+          0.2,
+          0.86,
+          0.76
+        ]
+      },
+      {
+        "caption": "woven basket and iced glass on the stone rim",
+        "bbox": [
+          0.6,
+          0.76,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "tropical foliage and flowers lining the left edge",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.24
+        ]
+      }
+    ]
   }
 }

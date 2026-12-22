@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_r18_b9_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 807,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
   "data": {
-    "action": "仰卧厚被抱枕自抚，巨乳挤压深沟，双腿轻分爱液湿透床单，柔情高潮",
+    "action": "斜倚蓬松厚被环抱靠枕休憩，目光温柔侧望霜花窗格。",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate vertical medium shot",
+    "camera": "略高斜侧广角构图，舒展呈现柔软床铺与冰霜窗景的冷暖对比，宽画幅",
     "category": "私密自持",
     "characterId": "maria_mikhailovna_kujou",
     "coverageTags": [
@@ -17,31 +17,50 @@
       "self_control",
       "special_nsfw"
     ],
-    "description": "在温暖厚重的羽绒被深处。玛夏浑身赤裸躺在床上，将枕头紧紧搂在丰满的双峰之间。指尖在湿热甘甜的爱液深处轻柔揉按，浅棕卷发如云雾散开，嘴唇溢出包容一切的深情喘息——「哪怕艾莉也喜欢你……玛夏姐姐也绝对不会退让的哦……因为政近君……是我最宝贝的人……」",
+    "description": "窗外雪花飞舞的冬夜卧房里，她舒展地斜倚在蓬松厚实的白色羽绒被与软枕间，双臂环抱着柔软靠枕，目光温柔望向被霜花映亮的窗格。",
     "id": "maria_mikhailovna_kujou_r18_b9_04",
     "kreaStyleHint": "",
-    "lighting": "warm_cinematic_lighting",
-    "location": "玛夏公寓卧房·暴风雪夜",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "床头暖金台灯与壁挂串灯照亮厚实软被，窗外漫出幽冷雪夜蓝光",
+    "location": "窗外暴风雪漫天的温暖冬夜公寓卧房",
+    "mood": "柔软、温暖、充满被冬夜包裹的安全感",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "nsfw_boudoir",
-    "promptProse": "Adult Masha holds a pillow against her chest and touches herself beneath the down comforter while a blizzard rages outside.",
+    "promptProse": "She reclines warmly among deep plush white feather pillows on a wide winter bed, hugging a soft knitted cushion while looking to the side toward frost-patterned windowpanes glowing with faint snowy blue light. A steaming ceramic mug of herbal tea, a glass candle jar casting gentle amber flicker, and a wooden coaster rest neatly on the pale birch nightstand. Soft folded blankets pile smoothly across the mattress edge, a closed hardcover novel lies upside down beside a brass bookmark, and delicate snow crystals cling outside the lower sill. On the left a warm fabric-shaded floor lamp illuminates cream wallpaper and tiny string lights, while wide insulated windows overlook swirling midnight snowfall against distant pines in the right background. Golden tungsten light contrasts with icy indigo winter as snow drifts past, framed in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "nude",
-      "masturbation",
-      "on back",
-      "spread legs",
-      "pillow",
-      "under covers",
-      "bed",
-      "blizzard",
-      "hugging pillow",
-      "warm lighting",
-      "medium shot"
+      "photo background",
+      "reclining",
+      "on bed",
+      "hugging cushion",
+      "looking out window",
+      "off-camera gaze",
+      "winter bed",
+      "feather pillows",
+      "soft blanket",
+      "frost window",
+      "steaming mug",
+      "herbal tea",
+      "candle jar",
+      "wooden coaster",
+      "birch nightstand",
+      "hardcover novel",
+      "brass bookmark",
+      "snow crystals",
+      "floor lamp",
+      "string lights",
+      "cream wallpaper",
+      "midnight snowfall",
+      "distant pines",
+      "golden tungsten",
+      "icy blue night",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "cozy winter"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "self_control",
@@ -57,7 +76,42 @@
       "pink_nipples"
     ],
     "timeOfDay": "night",
-    "title": "玛夏 · 冬日厚羽绒被下的深情母性独奏",
-    "animaCaption": "Lying on her back with her legs parted, one arm holds the pillow against her chest while her other hand stays beneath the down comforter."
+    "title": "玛夏 · 暴雪夜羽绒被畔的温暖独处",
+    "animaCaption": "She reclines among plush feather pillows hugging a soft cushion, looking toward frost-patterned windows. A steaming mug of tea, a glowing candle jar, and a wooden coaster sit on the nightstand. Piled soft blankets, a closed hardcover novel, and sill snow crystals fill the warm corner. A shaded floor lamp glows left, while wide windows frame swirling midnight snow rightward. Golden interior light contrasts with icy indigo winter in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming mug and glowing candle jar on birch nightstand",
+        "bbox": [
+          0.54,
+          0.06,
+          0.84,
+          0.28
+        ]
+      },
+      {
+        "caption": "frost-patterned window overlooking midnight snowfall",
+        "bbox": [
+          0.09,
+          0.66,
+          0.64,
+          0.96
+        ]
+      },
+      {
+        "caption": "warm fabric-shaded floor lamp beside cream wall",
+        "bbox": [
+          0.12,
+          0.02,
+          0.56,
+          0.22
+        ]
+      }
+    ]
   }
 }

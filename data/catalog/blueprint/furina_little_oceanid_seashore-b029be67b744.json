@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "furina_little_oceanid_seashore",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 15,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "furina_little_oceanid_seashore",
-    "title": "芙宁娜 · 澄澈水畔假日",
+    "title": "芙宁娜 · 澄澈浅滩的浪花假日",
     "category": "唯美假日",
     "characterId": "furina",
-    "description": "远离喧嚣的枫丹隐秘海湾，阳光洒在如水晶般透亮的碧蓝浅滩上。芙宁娜轻轻挽起华美礼裙的下摆，赤足漫步在清凉的海水中，回眸朝镜头绽放出纯真无邪的笑容——「偶尔离开歌剧院，赤脚走在水里的感觉……真的好舒服呢！」",
-    "location": "枫丹清澈浅滩与阳光白沙",
-    "action": "提裙赤足踏在清澈浅水之中，回眸浅笑，水花飞溅",
+    "description": "正午明媚的清澈海滨浅滩上，她轻坐在露水微湿的白沙矮礁边缘，双脚轻浸在透明蔚蓝的海水中，侧头望向泛起银沫的小浪花。",
+    "location": "清澈浅滩与阳光白沙",
+    "action": "坐在平坦洁白的浅滩礁石上，双手轻撑沙面，低头欣喜看着透明浪花拂过脚边",
     "timeOfDay": "正午",
-    "lighting": "热带清澈阳光与水底波光粼粼折射",
-    "camera": "full-body shot, eye level",
-    "mood": "纯真唯美",
+    "lighting": "正午明亮日光穿透清澈浅水，在细软白沙上织出粼粼波纹光网",
+    "camera": "略低角度四分之三宽幅构图，拉出广阔海岸线与碧蓝天际",
+    "mood": "明快、纯净、轻盈惬意",
     "sceneTags": [
       "beach",
       "shallow_water",
@@ -29,27 +29,69 @@
       "sunlight_reflection",
       "sea"
     ],
-    "promptProse": "She lifts her ballgown clear of the shallows and looks back laughing as her feet splash through the water.",
+    "promptProse": "She sits playfully atop a smooth sun-warmed rock beside crystal-clear turquoise shallows, looking down to the side as sparkling white foam brushes gently past her feet. Scattered pearlescent seashells, a translucent glass float bottle, and a small blue starfish rest along the glistening sand curve. Fine wet sand grains, tiny water bubbles, and drifting sea foam ribbons clutter the shallow tide line. On the left, sunlit chalk cliffs frame the calm cove curving out to sea, while on the right, rolling azure waves glitter beneath fluffy bright cumulus clouds. Radiant noon sunlight contrasts with vibrant teal water caustics shimmering across shifting ripples in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "barefoot",
-      "holding skirt",
-      "looking back",
-      "laughing",
-      "beach",
-      "shallow water",
-      "splashing",
-      "full body",
-      "sunlight",
-      "water reflection"
+      "sitting",
+      "looking down",
+      "turquoise shallows",
+      "smooth rock",
+      "white sea foam",
+      "pearlescent seashells",
+      "glass float bottle",
+      "blue starfish",
+      "wet white sand",
+      "water bubbles",
+      "tide line",
+      "chalk cliffs",
+      "calm cove",
+      "azure waves",
+      "cumulus clouds",
+      "noon sunlight",
+      "teal caustics",
+      "sparkling ripples",
+      "bright summer",
+      "clear water",
+      "joyful holiday",
+      "coastal scenery",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "fantasy shore"
     ],
     "negativeTokens": [
       "cropped feet"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "opera_ballgown",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She lifts the ballgown clear of the shallow water while splashing barefoot."
+    "animaCaption": "She sits on a smooth rock beside clear turquoise shallows, looking down sideways as soft white foam glides near her feet. Seashells, a glass float, and a small starfish rest on the wet sand. Bubbles, sand grains, and drifting foam clutter the tide line. Bright chalk cliffs curve along the left cove, while azure waves sparkle under cumulus clouds on the right. Clear noon sunlight dances over bright teal caustics in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Pearlescent seashells, glass float, and starfish on wet sand",
+        "bbox": [
+          0.6,
+          0.68,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "Sunlit white chalk cliffs curving beside clear azure cove",
+        "bbox": [
+          0.1,
+          0.04,
+          0.56,
+          0.3
+        ]
+      }
+    ]
   }
 }

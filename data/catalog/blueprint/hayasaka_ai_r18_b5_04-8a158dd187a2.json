@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_r18_b5_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1428,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "俯卧床榻双腿大开反手插穴自抚，金发披散埋枕痛哭，汗水淋漓高潮抽搐",
+    "action": "安静伏卧在松软床枕之间，微侧首将视线藏入阴影与柔软枕畔。",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "intimate vertical medium shot",
+    "camera": "略高俯拍斜侧广角，柔和浅景深",
     "category": "私密自持",
     "characterId": "hayasaka_ai",
     "coverageTags": [
@@ -17,12 +17,12 @@
       "self_control",
       "special_nsfw"
     ],
-    "description": "没有窃听器，没有大小姐，没有角色扮演。早坂爱彻底赤裸地趴在凌乱的大床上，金色长发全散。她将整根手指毫无节制地插进爱液横流的小穴深处，脸颊埋在被子里痛哭出声——「伪装了这么多年……连自己喜欢谁都快不知道了……只有这里的快感……是真的啊……」",
+    "description": "深夜安静的单身公寓卧房内，她伏卧在松软床榻枕靠间，将面庞轻埋进柔软臂弯，床头微光照亮凌乱被角。",
     "id": "hayasaka_ai_r18_b5_04",
     "kreaStyleHint": "",
-    "lighting": "warm_cinematic_lighting",
-    "location": "早坂自己的单身公寓·深夜",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "床头暖色小灯照亮浅灰被面褶皱，窗外霓虹城市透出冷蓝色微弱轮廓光。",
+    "location": "单身公寓深夜卧房床榻",
+    "mood": "疲惫、宣泄、静谧",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -37,23 +37,38 @@
       "wet skin"
     ],
     "outfitId": "nsfw_boudoir",
-    "promptProse": "She lies across the tangled sheets with her face in a pillow, one hand between her thighs and her hair spread over the mattress.",
+    "promptProse": "She reclines facedown sideways into stacked soft cotton pillows on a rumpled modern bed, looking away quietly into the shadows along the pale headboard. A low oak nightstand nearby holds a glowing small glass lamp, a half-empty water tumbler, and a face-down smartphone beside a small tissue box. A crumpled paper tissue, a stray hair elastic, and a neatly folded soft blanket gather along the bed edge near her feet. On the left, sheer charcoal curtains hang softly beside a narrow window tracing distant cool blue city lights, while a quiet minimalist desk stands dark in the corner on the right. Warm amber lamp glow contrasts softly with deep indigo night shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "lying on stomach",
-      "bedroom",
-      "rumpled bedsheets",
-      "face in pillow",
-      "messy blonde hair",
-      "crying",
-      "tears",
-      "sweat",
-      "night",
-      "moonlight",
-      "soft warm lighting",
-      "high angle",
-      "medium shot"
+      "reclining",
+      "looking away",
+      "soft pillows",
+      "rumpled bed",
+      "cotton sheets",
+      "oak nightstand",
+      "glass lamp",
+      "water tumbler",
+      "smartphone",
+      "tissue box",
+      "hair elastic",
+      "folded blanket",
+      "charcoal curtains",
+      "narrow window",
+      "city lights",
+      "minimalist desk",
+      "warm amber glow",
+      "indigo shadows",
+      "late night",
+      "quiet apartment",
+      "soft fabric",
+      "headboard",
+      "moody interior",
+      "restful stillness",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "self_control",
@@ -69,7 +84,42 @@
       "spread_legs"
     ],
     "timeOfDay": "night",
-    "title": "早坂爱 · 褪去所有假面的床单泪眼宣泄",
-    "animaCaption": "Lying nude on her stomach across tangled sheets, she buries her crying face in a pillow and arches her back while fingering herself between spread thighs. Soft moonlight and warm shadows trace her damp skin."
+    "title": "深夜公寓里的卸下疲惫",
+    "animaCaption": "She reclines sideways into soft cotton pillows on a rumpled bed, looking away into dim shadows. An oak nightstand holds a glowing glass lamp, water tumbler, smartphone, and tissue box. A hair elastic and folded blanket rest along the mattress edge. Charcoal curtains frame cool city lights through the left window, while a dark desk stands on the right. Warm lamp glow meets deep indigo shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "oak nightstand with glowing lamp and tumbler",
+        "bbox": [
+          0.42,
+          0.68,
+          0.78,
+          0.92
+        ]
+      },
+      {
+        "caption": "charcoal curtains framing narrow night window",
+        "bbox": [
+          0.1,
+          0.04,
+          0.76,
+          0.24
+        ]
+      },
+      {
+        "caption": "folded soft blanket at bed corner",
+        "bbox": [
+          0.68,
+          0.16,
+          0.9,
+          0.44
+        ]
+      }
+    ]
   }
 }

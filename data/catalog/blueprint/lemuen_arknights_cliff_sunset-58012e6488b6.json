@@ -1,41 +1,54 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_cliff_sunset",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 558,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "停驻在崖边观景处，端坐于轮椅静赏晚霞",
-    "camera": "wide shot, back three-quarter",
+    "action": "端坐轮椅双手轻搭扶手，侧头望向悬崖外的晚霞与远山。",
+    "camera": "略低角度的四分之三广角抓拍，广阔天空与云海形成壮阔景深。",
     "category": "泰拉自然",
     "characterId": "lemuen_arknights",
-    "description": "黄昏夕阳如熔金般洒满拉特兰边缘的观景悬崖，蕾缪安将轮椅停驻在石栏旁，静静欣赏着天际翻滚的壮美晚霞。微风吹动她粉色的长发，她侧过头温和地开口——「哪怕双腿暂时无法站立，只要有你推着我，这片大地上所有的美景我都依然能够尽收眼底。」",
+    "description": "黄昏的拉特兰郊外悬崖观景台，她安坐于轮椅上侧首望向远方云海与落日余晖，石栏与野草被染上温暖金色。",
     "id": "lemuen_arknights_cliff_sunset",
-    "lighting": "orange and violet sunset",
-    "location": "拉特兰郊外悬崖",
-    "mood": "辽阔悠远",
+    "lighting": "低角度夕阳金橙色逆光，石栏阴影与云海高光拉出丰富层次。",
+    "location": "拉特兰郊外高崖石砌观景台",
+    "mood": "宁静、释然、温暖而辽阔的黄昏余韵。",
     "negativeTokens": [],
     "outfitId": "standard",
-    "promptProse": "Lemuen rests with folded hands beside the clifftop railing, turning her head toward the viewer behind her wheelchair. Orange sunset rims her hair against the violet sky.",
+    "promptProse": "She sits calmly in a sleek dark-metal wheelchair near the stone overlook wall, resting her hands on the armrests while looking out toward the glowing horizon. Beside the wheelchair sit a carved limestone parapet, a brushed steel telescope post, and a folded linen cloth draped across a low stone bench. Small realistic details scatter across the paving slabs, including windblown golden grass blades, a weathered stone plaque, and a sealed travel thermos tucked inside a side pouch. To the left rises a pale arched stone marker bordering the cliffside path, while the right falls away into layered canyon ridges and bright cathedral spires glowing faintly in the distant background. Low amber sunset light casts long shadows across the flagstones as warm breezes sweep fine grass seeds past, captured in a low-angle three-quarter view, candid wide shot with cinematic depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "wheelchair",
-      "lap blanket",
-      "folded hands",
-      "halo",
-      "wings",
-      "cliff",
-      "sunset",
-      "from behind",
-      "turning head",
-      "looking back",
-      "railing",
-      "rim light",
-      "wide shot"
+      "cliff overlook",
+      "limestone parapet",
+      "sitting in wheelchair",
+      "looking out to horizon",
+      "sunset clouds",
+      "golden hour",
+      "canyon ridges",
+      "distant white spires",
+      "stone paving slabs",
+      "steel telescope post",
+      "stone bench",
+      "folded linen cloth",
+      "golden grass",
+      "weathered stone plaque",
+      "travel thermos",
+      "arched stone marker",
+      "long shadows",
+      "amber backlighting",
+      "warm atmospheric haze",
+      "windblown grass seeds",
+      "high altitude",
+      "serene horizon",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "fantasy architecture",
+      "dramatic sky",
+      "clean stone texture"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "cliff",
       "sunset",
@@ -46,6 +59,41 @@
     ],
     "timeOfDay": "黄昏",
     "title": "蕾缪安 · 拉特兰悬崖",
-    "animaCaption": "She turns her head toward the viewer behind the wheelchair while her hands remain folded on her lap."
+    "animaCaption": "She sits calmly in a dark-metal wheelchair beside a limestone cliff overlook, looking sideways toward the sunset horizon. A stone parapet, a steel viewing telescope, and a low bench with a folded linen cloth anchor the foreground. Windblown golden grass, a weathered stone plaque, and a travel thermos pouch rest naturally nearby. An arched stone marker anchors the left edge, while canyon ridges and distant pale spires glow on the right background. Amber sunset light stretches long shadows as grass drifts in the breeze, framed as a low-angle three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.25,
+      0.9,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "brushed steel viewing telescope mounted beside parapet",
+        "bbox": [
+          0.35,
+          0.68,
+          0.72,
+          0.86
+        ]
+      },
+      {
+        "caption": "carved pale arched stone marker on cliff path",
+        "bbox": [
+          0.15,
+          0.04,
+          0.58,
+          0.2
+        ]
+      },
+      {
+        "caption": "folded linen cloth resting on low limestone bench",
+        "bbox": [
+          0.68,
+          0.58,
+          0.82,
+          0.74
+        ]
+      }
+    ]
   }
 }

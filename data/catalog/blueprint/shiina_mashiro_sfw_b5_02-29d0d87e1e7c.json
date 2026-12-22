@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shiina_mashiro_sfw_b5_02",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1514,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "shiina_mashiro_sfw_b5_02",
-    "title": "椎名真白 · 年轮蛋糕的仪式感",
+    "title": "椎名真白 · 午后矮桌前的年轮蛋糕",
     "category": "日常生活",
     "characterId": "shiina_mashiro",
     "outfitId": "sfw_home",
-    "description": "矮桌前，她把年轮蛋糕端端正正摆在盘子中央，双手扶膝盯着它看了足足十秒才下叉；咬下第一口时眼睛几不可察地弯了一下，是她最大的表情幅度。",
+    "description": "阳光安静铺满的樱花庄起居室矮桌前，她端正跪坐在厚坐垫上，双手轻扶膝前，专注而认真地端详瓷盘里切好的金黄年轮蛋糕。",
     "location": "樱花庄居室矮桌前",
-    "action": "跪坐在矮桌前，双手扶膝认真端详年轮蛋糕。",
+    "action": "端正跪坐在矮木桌前的柔软坐垫上，双手自然扶于身前，一动不动地垂眸凝视瓷盘里层次分明的年轮蛋糕。",
     "timeOfDay": "午后",
-    "lighting": "soft daylight",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常、细腻表情",
+    "lighting": "温和清朗的午后日光透过拉窗斜铺矮桌与榻榻米，蛋糕表面泛出温暖金黄光泽。",
+    "camera": "略高斜侧广角构图，突出矮桌点心、素净室内与散落画具的对比。",
+    "mood": "呆萌、安静、惬意",
     "sceneTags": [
       "kneeling",
       "low_table",
@@ -30,20 +30,41 @@
       "afternoon",
       "medium_shot"
     ],
-    "promptProse": "Kneeling at the low table, Mashiro watches the carefully centered cake with her hands on her knees, afternoon light crossing the tabletop.",
+    "promptProse": "She kneels upright on a flat cotton cushion before a low wooden chabudai table in a sunlit dorm room, looking down seriously at a round slice of golden baumkuchen cake resting on a simple white porcelain plate. A small silver pastry fork, a ceramic teacup of green tea, and a folded linen napkin sit arranged precisely beside the dish. A stray paperback art magazine, two capped marker pens, and an unrolled canvas tube lean lazily along the tatami wall. A bright sliding window fills the left side, tidy low wooden shelving borders the right, and a stack of framed canvases rests quietly in the background. Crisp afternoon daylight softens gentle shadows across smooth wood grain in a slightly elevated three-quarter candid wide shot, depth of field.",
     "promptTokens": [
-      "baumkuchen",
-      "plate",
-      "low table",
-      "medium shot",
       "kneeling",
-      "hands on knees",
-      "looking at food",
-      "fork",
-      "afternoon light"
+      "upright posture",
+      "looking down",
+      "off-camera gaze",
+      "baumkuchen cake",
+      "white porcelain plate",
+      "pastry fork",
+      "green tea cup",
+      "folded linen napkin",
+      "low wooden table",
+      "flat cushion",
+      "tatami mats",
+      "art magazine",
+      "marker pens",
+      "canvas tube",
+      "sliding window",
+      "low shelves",
+      "stacked canvases",
+      "dorm room",
+      "afternoon daylight",
+      "warm golden cake",
+      "soft shadows",
+      "quiet mood",
+      "photo background",
+      "realistic wood",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "slice of life"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -51,6 +72,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her hands rest on her knees as she studies the cake centered on the low table."
+    "animaCaption": "Kneeling upright on a flat cushion at a low wooden table, she looks down intently at a golden slice of baumkuchen on a white plate. A small fork, a green tea cup, and a folded linen napkin sit neatly beside the cake. An art magazine, marker pens, and a rolled canvas tube rest against the wall edge. A bright window sits left, low shelves border right, and stacked canvases fill the rear. Soft afternoon daylight warms smooth wood surfaces in a quiet elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.89,
+      0.61
+    ],
+    "mossObjects": [
+      {
+        "caption": "golden baumkuchen cake slice on white plate beside green tea cup",
+        "bbox": [
+          0.6,
+          0.62,
+          0.84,
+          0.86
+        ]
+      },
+      {
+        "caption": "stack of framed artist canvases leaning quietly along right shelf",
+        "bbox": [
+          0.18,
+          0.72,
+          0.68,
+          0.96
+        ]
+      },
+      {
+        "caption": "bright sunlit sliding window framing the left tatami wall",
+        "bbox": [
+          0.04,
+          0.01,
+          0.5,
+          0.23
+        ]
+      }
+    ]
   }
 }

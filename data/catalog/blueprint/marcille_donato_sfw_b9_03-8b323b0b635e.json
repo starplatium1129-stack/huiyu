@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "marcille_donato_sfw_b9_03",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1718,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "marcille_donato_sfw_b9_03",
-    "title": "玛露希尔 · 睡前的编发准备",
+    "title": "营地小镜前的睡前编发",
     "category": "日常生活",
     "characterId": "marcille_donato",
     "outfitId": "sfw_rest",
-    "description": "营地睡袋旁，她对着小镜子为明天编新的发型，手指灵活地穿梭；第二天大家会不会注意到——怀着这种小小期待入睡。",
-    "location": "营地睡袋旁小镜前",
-    "action": "营地睡袋旁，她对着小镜子为明天编新的发型，手指灵活地穿梭",
+    "description": "夜晚温暖的营地篝火旁，她盘腿坐在厚实软垫上，对着木框小镜专注梳理长发编出精致发辫。",
+    "location": "营地篝火旁的小镜前",
+    "action": "盘腿坐在铺开的毛毯上对着木框小镜低头编发，神情细致温柔。",
     "timeOfDay": "傍晚或夜间",
-    "lighting": "lamplight",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "跳跃温暖的橘红色篝火光辉照亮面部与梳妆小物，四周洞窟石壁沉入深蓝夜色。",
+    "camera": "略高俯拍斜侧广角，温暖浅景深",
+    "mood": "温馨、日常、安静",
     "sceneTags": [
       "camp",
       "sleeping_bag",
@@ -31,19 +31,38 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "Marcille braids her hair with both hands while watching the small mirror propped beside her sleeping bag. Lamplight catches the strands between her fingers.",
+    "promptProse": "She sits cross-legged on a spread wool camp blanket beside a crackling low hearth fire, looking down intently into a propped wooden hand mirror as her fingers carefully weave a neat braid. Beside the mirror rest a carved horn hair comb, a small earthenware jar of herbal balm, and two tiny coiled ribbon ties on a folded linen cloth. Scattered loose pine needles, a dented tin mug, and a strapped leather pack dot the mossy stone floor near her knees. On the left, stacked dry firewood sits dimly beside rugged cavern boulders, while flickering orange campfire flames rise softly beneath a tripod stew pot on the right. Warm amber firelight contrasts richly with cool indigo cave shadows as embers drift upward in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
+      "sitting",
+      "cross-legged",
+      "looking down",
+      "wooden mirror",
       "braiding hair",
-      "mirror",
-      "sleeping bag",
-      "camp",
-      "both hands",
-      "lamplight",
-      "night",
-      "medium shot"
+      "wool blanket",
+      "horn comb",
+      "balm jar",
+      "folded linen cloth",
+      "pine needles",
+      "tin mug",
+      "leather pack",
+      "mossy stone",
+      "dry firewood",
+      "cavern boulders",
+      "campfire flames",
+      "tripod stew pot",
+      "rising embers",
+      "amber firelight",
+      "indigo shadows",
+      "fantasy camp",
+      "nighttime",
+      "cozy warmth",
+      "crackling wood",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -51,6 +70,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Both hands braid her hair while she watches the mirror propped beside the sleeping bag."
+    "animaCaption": "She sits cross-legged on a camp blanket beside a crackling fire, looking down into a propped wooden mirror while weaving a braid. A horn comb, small balm jar, and coiled ties rest on a folded linen cloth. Pine needles, a tin mug, and a leather pack sit nearby. Dry firewood leans beside boulders on the left, while campfire flames lick a stew pot on the right. Warm firelight contrasts with cool cave shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "propped wooden mirror and horn comb on cloth",
+        "bbox": [
+          0.54,
+          0.58,
+          0.8,
+          0.86
+        ]
+      },
+      {
+        "caption": "campfire flames under tripod stew pot",
+        "bbox": [
+          0.34,
+          0.68,
+          0.78,
+          0.96
+        ]
+      },
+      {
+        "caption": "stacked firewood beside dark cave boulders",
+        "bbox": [
+          0.46,
+          0.06,
+          0.82,
+          0.28
+        ]
+      }
+    ]
   }
 }

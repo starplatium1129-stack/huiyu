@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "utaha_home_morning_coffee_scene",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1432,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "utaha_home_morning_coffee_scene",
-    "title": "霞之丘诗羽 · 居家的咖啡与睡袍",
+    "title": "霞之丘诗羽 · 周末午后的沙发咖啡",
     "category": "居家日常",
     "characterId": "kasumigaoka_utaha",
-    "description": "毒舌学姐难得关机。她穿着丝质睡袍窝在沙发里，黑发随意披散，捧着一杯冒热气的黑咖啡，杂志摊在膝上却一眼没看——「……你就坐那么远做什么。过来。学姐模式今天关机……只是一个想撒娇的女人而已，不许笑。」",
-    "location": "公寓客厅沙发",
-    "action": "睡袍窝沙发捧黑咖啡，披发红瞳慵懒，招手让你靠近",
+    "description": "安静整洁的现代公寓客厅里，她惬意地窝坐在柔软的布艺沙发一角，双手轻捧温热的黑咖啡杯，目光微垂向茶几上摊开的文稿。",
+    "location": "周末上午阳光洒入的现代公寓客厅沙发",
+    "action": "放松地窝坐在布艺沙发角落，双手捧着深色陶瓷咖啡杯，微垂眼眸望向散落茶几的草稿纸",
     "timeOfDay": "周末上午",
-    "lighting": "客厅落地窗的柔和晨光",
-    "camera": "medium shot, sofa lounging, coffee steam, lazy mood",
-    "mood": "卸下毒舌、慵懒撒娇",
+    "lighting": "清爽柔和的周末上午阳光穿透落地窗纱帘，咖啡表面泛起微弱暖光倒影",
+    "camera": "略偏侧面的平缓广角抓拍，前景书堆与咖啡壶营造舒适生活感",
+    "mood": "慵懒、优雅且充满文字气息的周末居家上午",
     "sceneTags": [
       "living_room",
       "sofa",
@@ -27,20 +27,39 @@
       "casual",
       "daily"
     ],
-    "promptProse": "Utaha beckons the offscreen viewer closer with coffee in one hand and an open magazine across her lap in curtain-filtered light.",
+    "promptProse": "Lounging comfortably deep inside a plush slate-gray fabric sofa, she looks down thoughtfully at a steaming mug of dark black coffee cupped softly in both hands. A sleek low oak coffee table directly in front of her holds printed manuscript pages weighted by a sleek fountain pen and a small folded linen cloth. Everyday apartment clutter includes a tall glass French press carafe, two stray sticky notes stuck crookedly onto an open laptop edge, and stacked literary paperbacks resting near the sofa base. To the left, wide sliding balcony windows veiled by translucent white curtains soften bright morning daylight, while to the right a minimalist floor bookshelf rises neatly beside a leafy potted monstera plant. Crisp morning light grazes rising tendrils of aromatic coffee steam across polished laminate flooring, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "hair down",
-      "coffee",
-      "magazine",
-      "sofa",
-      "morning",
-      "medium shot",
-      "sitting",
-      "beckoning",
-      "window light"
+      "modern apartment",
+      "living room",
+      "fabric sofa",
+      "lounging",
+      "looking down",
+      "black coffee mug",
+      "oak coffee table",
+      "manuscript pages",
+      "fountain pen",
+      "folded linen cloth",
+      "French press",
+      "open laptop",
+      "sticky notes",
+      "literary paperbacks",
+      "balcony windows",
+      "white curtains",
+      "bookshelf",
+      "potted monstera",
+      "rising steam",
+      "morning sunlight",
+      "soft shadows",
+      "clean interior",
+      "slightly elevated",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "relaxed mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -51,6 +70,41 @@
       "girlfriend",
       "morning"
     ],
-    "animaCaption": "One hand holds coffee while the open magazine rests across her lap as she beckons."
+    "animaCaption": "Lounging inside a plush gray fabric sofa, she looks down at a steaming mug of black coffee held in both hands. A low oak coffee table holds printed manuscript pages, a fountain pen, and a folded linen cloth. A glass French press, sticky notes on a laptop, and stacked paperbacks rest nearby. Sliding balcony windows with white curtains soften bright morning light on the left, while a bookshelf and potted monstera anchor the right. Crisp daylight catches delicate wisps of rising coffee steam, framed in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass French press and printed manuscript pages",
+        "bbox": [
+          0.6,
+          0.14,
+          0.84,
+          0.38
+        ]
+      },
+      {
+        "caption": "steaming dark ceramic coffee mug",
+        "bbox": [
+          0.46,
+          0.44,
+          0.58,
+          0.56
+        ]
+      },
+      {
+        "caption": "potted monstera beside minimalist bookshelf",
+        "bbox": [
+          0.22,
+          0.72,
+          0.82,
+          0.94
+        ]
+      }
+    ]
   }
 }

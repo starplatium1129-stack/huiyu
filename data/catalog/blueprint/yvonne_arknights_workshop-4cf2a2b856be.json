@@ -1,37 +1,54 @@
 {
   "kind": "blueprint",
   "id": "yvonne_arknights_workshop",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 732,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "维修台前调试双枪",
-    "camera": "medium shot",
+    "action": "伏坐在金属维修台前低头专注校调精密器械零件",
+    "camera": "略高斜侧广角，突显硬朗工业纵深",
     "category": "末世科幻",
     "characterId": "yvonne_arknights",
     "coverageTags": [
       "iconic"
     ],
-    "description": "终末地基地的维修车间里，伊冯咬着螺丝刀把刚修好的手枪转了个圈，粉色双马尾沾着机油，小角在射灯下反光——「本天才出品，保修十年，坏了大可来找我。」",
+    "description": "工业气息浓厚的科幻基地工坊内，她伏坐在金属维修台前，低头专注校调精密双枪组件，桌面整齐摆放着螺丝与仪表。",
     "id": "yvonne_arknights_workshop",
-    "lighting": "车间射灯",
-    "location": "终末地基地工坊",
-    "mood": "自信张扬",
+    "lighting": "顶部冷白工业探照灯照亮金属台面，与焊点橙红微光呼应",
+    "location": "科幻基地工业维修工坊台前",
+    "mood": "硬核专注",
     "negativeTokens": [],
     "outfitId": "combat_outfit",
-    "promptProse": "Yvonne spins the repaired handgun while holding a screwdriver between her teeth, oil marking her pink twin tails. Workshop spotlights catch her small horns.",
+    "promptProse": "She leans intently over a heavy steel repair bench inside an industrial sci-fi workshop, looking down steadily as she adjusts a delicate calibration dial along a disassembled twin-barrel device. On the oil-stained workbench in the foreground lie open magnetic parts trays, precision hex wrenches, and a diagnostic tablet glowing with pale cyan schematics. Authentic workshop clutter includes loose brass screws, a coiled insulated power cable, and faint smudge marks beside faded safety stencil lines. A tall pegboard holding neatly racked tools rises along the left wall, while towering steel cargo crates and glowing bay doors frame the right background. Cool overhead fluorescent strips contrast with warm orange indicator beacons as faint heat haze rises from soldering gear, captured in a slightly elevated three-quarter candid wide shot with crisp depth of field.",
     "promptTokens": [
-      "screwdriver in mouth",
-      "handgun",
+      "leaning over bench",
+      "looking down",
+      "steel repair bench",
+      "industrial workshop",
+      "disassembled mechanical device",
+      "calibration dial",
+      "magnetic parts tray",
+      "hex wrenches",
+      "diagnostic tablet",
+      "cyan schematics",
+      "brass screws",
+      "coiled power cable",
       "oil stains",
-      "workshop",
-      "workbench",
-      "medium shot",
-      "spinning handgun",
-      "spotlight"
+      "tool pegboard",
+      "steel cargo crates",
+      "bay doors",
+      "orange beacon light",
+      "fluorescent strips",
+      "heat haze",
+      "sci-fi metal texture",
+      "cool and warm contrast",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "focused technical mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "workshop",
       "engineer",
@@ -42,9 +59,44 @@
       "mechanical"
     ],
     "timeOfDay": "白天",
-    "title": "伊冯 · 废土工坊",
+    "title": "伊冯 · 基地工坊维修调试",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She spins the repaired handgun while the screwdriver remains between her teeth above the workbench."
+    "animaCaption": "She leans over a steel repair bench in an industrial workshop, looking down while calibrating a sleek metallic device. Magnetic parts trays, hex wrenches, and a glowing cyan diagnostic tablet anchor the foreground tabletop. Loose brass screws, coiled power cables, and smudged stencil markings enrich the rugged work surface. A full tool pegboard lines the left wall, while steel cargo crates and bay doors fill the right background. Cool overhead lights contrast with warm orange beacons in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing diagnostic tablet and metal trays on the workbench",
+        "bbox": [
+          0.58,
+          0.44,
+          0.88,
+          0.8
+        ]
+      },
+      {
+        "caption": "a steel pegboard filled with racked workshop tools",
+        "bbox": [
+          0.08,
+          0.02,
+          0.64,
+          0.24
+        ]
+      },
+      {
+        "caption": "stacked steel cargo crates near illuminated bay doors",
+        "bbox": [
+          0.14,
+          0.72,
+          0.74,
+          0.98
+        ]
+      }
+    ]
   }
 }

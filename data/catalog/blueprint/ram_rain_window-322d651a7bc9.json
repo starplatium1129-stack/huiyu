@@ -1,47 +1,83 @@
 {
   "kind": "blueprint",
   "id": "ram_rain_window",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2052,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "ram_rain_window",
-    "title": "拉姆 · 听雨的午后",
+    "title": "拉姆 · 小镇茶室的听雨午后",
     "category": "外出日常",
     "outfitId": "rose_cardigan",
-    "description": "雨把窗上的街景冲得模糊。拉姆在窗边坐下，双手捧着热茶，等雨势小一些再出门。",
-    "location": "小镇茶室窗边",
-    "action": "坐着捧茶看雨",
+    "description": "雨天午后的安静小镇茶室里，她坐在临窗的柔软木椅上，双手轻捧温热瓷杯，安静侧头望向布满雨滴的玻璃窗外与石板街景。",
+    "location": "雨天午后的小镇茶室窗边",
+    "action": "端坐在临窗木质圆桌旁，双手捧着热气微升的红茶杯，视线静静停在窗玻璃滑落的雨珠上",
     "timeOfDay": "雨天午后",
-    "lighting": "阴天窗光与杯上热气",
-    "camera": "medium shot",
-    "mood": "安静等待",
-    "promptProse": "Seated by a rain-streaked teahouse window, Ram warms both hands around a cup and watches the blurred street outside.",
+    "lighting": "阴雨天清澈的冷灰窗光与茶室内柔和暖黄吊灯形成沉静舒适的冷暖反差",
+    "camera": "微俯四分之三宽幅构图，拉出雨街虚影与茶室吧台层次",
+    "mood": "宁静、舒缓、淡淡惬意",
+    "promptProse": "She sits quietly beside a rain-streaked wooden cafe window, looking away outside while gently cradling a steaming porcelain teacup between both hands. A matching saucer, a small glass sugar jar, and an open folded newspaper rest neatly across the dark round tabletop. Scattered dry sugar crystals, a tiny brass teaspoon, and water beads condensing along the wooden sill clutter the window ledge. On the left, blurred glistening cobblestones and passing umbrellas fade behind vertical raindrops, while on the right, warm timber shelves and glowing amber pendant lamps fill the cozy interior background. Cool slate-blue rainy light contrasts against gentle honey lamp warmth as steam rises slowly in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
       "sitting",
-      "holding cup",
-      "teacup",
-      "steam",
-      "looking outside",
-      "teahouse",
-      "window",
-      "rain",
-      "raindrops",
-      "indoors",
-      "afternoon",
-      "overcast",
-      "window light",
-      "medium shot",
-      "from side"
+      "looking out window",
+      "rain-streaked window",
+      "porcelain teacup",
+      "steam wisps",
+      "saucer",
+      "glass sugar jar",
+      "folded newspaper",
+      "brass teaspoon",
+      "condensation beads",
+      "wooden sill",
+      "wet cobblestones",
+      "umbrellas",
+      "timber shelves",
+      "pendant lamps",
+      "slate-blue rainlight",
+      "honey lamp warmth",
+      "rainy afternoon",
+      "cozy tea shop",
+      "tranquil mood",
+      "soft reflections",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Warming both hands around a steaming teacup by the rain-streaked teahouse window, she watches the blurred village lane outside. Cool overcast afternoon light filters softly through the wet glass.",
+    "animaCaption": "She sits by a rain-streaked tea shop window, looking outside while holding a steaming porcelain teacup. A saucer, glass sugar jar, and folded newspaper sit on the dark table. Sugar crystals, a brass spoon, and condensation beads mark the wooden sill. Blurred wet streets and umbrellas pass leftward beyond raindrops, while warm timber shelves and amber lamps fill the right room. Cool blue rainlight contrasts with cozy amber glow in a slightly elevated three-quarter wide shot.",
     "characterId": "ram",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Rain-streaked cafe window showing blurred wet street outside",
+        "bbox": [
+          0.1,
+          0.04,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "Warm timber shelves and glowing amber pendant lamps",
+        "bbox": [
+          0.12,
+          0.7,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

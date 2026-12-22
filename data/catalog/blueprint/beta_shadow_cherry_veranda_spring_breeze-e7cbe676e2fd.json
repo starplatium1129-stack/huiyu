@@ -1,45 +1,92 @@
 {
   "kind": "blueprint",
   "id": "beta_shadow_cherry_veranda_spring_breeze",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2536,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "beta_shadow_cherry_veranda_spring_breeze",
-    "title": "贝塔 · 绯樱石庭的和风漫步",
+    "title": "贝塔 · 绯樱石庭的廊下静赏",
     "category": "假日闲暇",
     "outfitId": "sakura_kimono",
-    "description": "京都风格的枯山水和风庭院中，落樱在青石小径上铺满粉雪。贝塔身穿春樱和风小振袖，手撑绯红油纸伞回眸浅笑。",
-    "location": "tranquil zen garden with stone lanterns and fluttering cherry blossom petals",
-    "action": "身穿春樱和风小振袖，手撑绯红油纸伞回眸浅笑",
+    "description": "绯樱飘零的和风石庭缘侧木廊上，她优雅侧坐，手扶朱红油纸伞木柄，安静眺望落瓣缤纷的石灯笼。",
+    "location": "宁静的绯樱和风石庭，苍苔石灯笼与蜿蜒青石径",
+    "action": "侧坐在温润缘侧木廊边，手指轻扶斜倚身旁的绯红油纸伞柄，视线望向庭院落樱",
     "timeOfDay": "白天",
-    "lighting": "明澈春阳与树影斑驳",
-    "camera": "wide shot, landscape composition",
-    "mood": "温婉娇俏",
-    "promptProse": "Beta in a floral sakura kimono walks along a stone garden path holding a paper umbrella, looking back with a sweet blushing smile among drifting petals.",
+    "lighting": "清朗春光洒过屋檐与树冠，在白砂与木纹上绘出柔和光影",
+    "camera": "略高的四分之三广角取景，凸显木廊框景与深远樱庭层次",
+    "mood": "雅致、静谧、如诗如画的春日庭院",
+    "promptProse": "She sits gracefully along the polished wooden veranda overlooking a serene zen garden, resting one hand on the bamboo shaft of a crimson oil-paper parasol leaning beside her while looking away toward fluttering cherry blossoms. A small ceramic tea cup on a dark lacquered saucer rests neatly near a folded notebook and a slender brush pen. Stray pink petals scatter across the smooth cedar floorboards beside delicate wind-raked gravel grooves below. Dark timber sliding doors and soft paper shoji screens anchor the left wall, while a mossy stone lantern and arching cherry boughs fill the sunlit right garden. Warm spring daylight filters gently under deep eaves shadow as petals drift past in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
+      "sitting on veranda",
+      "leaning slightly",
+      "looking away",
+      "off-camera gaze",
+      "wooden veranda",
       "zen garden",
-      "stone lantern",
-      "stone path",
+      "crimson paper parasol",
+      "bamboo handle",
       "cherry blossoms",
-      "falling petals",
-      "holding umbrella",
-      "wagasa",
-      "walking",
-      "looking over shoulder",
-      "shy smile",
-      "dappled sunlight",
-      "spring day",
-      "wide shot"
+      "drifting petals",
+      "mossy stone lantern",
+      "raked white gravel",
+      "ceramic teacup",
+      "lacquered saucer",
+      "notebook",
+      "brush pen",
+      "shoji sliding screens",
+      "cedar floorboards",
+      "spring daylight",
+      "deep eaves shadow",
+      "serene courtyard",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
-    "animaCaption": "Pink petals drift past her red umbrella as she turns back with a soft smile.",
+    "animaCaption": "She sits on a polished cedar veranda beside a tranquil zen garden, holding the bamboo shaft of a crimson paper parasol while looking away at drifting blossoms. A ceramic teacup, lacquered saucer, and small notebook rest neatly on the warm floorboards beside her. Fallen pink petals scatter along the wood edge above neatly raked white gravel. Paper shoji screens line the left corridor while a mossy stone lantern and arching cherry branches brighten the right courtyard. Gentle spring sunlight blends with shaded eaves as petals fall softly in a slightly elevated three-quarter candid wide shot.",
     "characterId": "beta_shadow",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "crimson oil-paper parasol resting on wooden edge",
+        "bbox": [
+          0.16,
+          0.64,
+          0.66,
+          0.94
+        ]
+      },
+      {
+        "caption": "mossy stone lantern beside blooming cherry tree",
+        "bbox": [
+          0.22,
+          0.04,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "ceramic teacup and notebook on cedar planks",
+        "bbox": [
+          0.64,
+          0.66,
+          0.88,
+          0.88
+        ]
+      }
+    ]
   }
 }

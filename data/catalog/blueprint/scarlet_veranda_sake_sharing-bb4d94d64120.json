@@ -1,44 +1,93 @@
 {
   "kind": "blueprint",
   "id": "scarlet_veranda_sake_sharing",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2136,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "scarlet_veranda_sake_sharing",
     "characterId": "scarlet_nikke",
     "outfitId": "ronin_casual_haori",
-    "title": "红莲 · 檐下微风共饮小酌",
+    "title": "红莲 · 檐下微风的木廊小酌",
     "category": "日常小酌",
-    "description": "夏日傍晚的和风长廊缘侧，清风摇动檐下风铃。红莲盘腿倚着木柱，嘴角带着爽朗又宠溺的笑意，将手中的朱红酒盏递到你唇边，邀你同饮这一盏微醺。",
-    "recommendedSize": "832x1216",
-    "location": "traditional wooden veranda overlooking serene countryside garden",
-    "action": "盘腿倚着木柱，嘴角带着爽朗又宠溺的笑意，将手中的朱红酒盏递到你唇边，邀你同饮这一盏微醺",
+    "description": "俯瞰清幽庭院的传统木质长廊上，她盘腿倚靠温润木柱微微仰首，手中轻晃朱红酒盏，神情爽朗地望向轻摇的庭院翠竹。",
+    "recommendedSize": "1536x960",
+    "location": "俯瞰幽静乡野庭院的传统木质长廊檐下",
+    "action": "盘腿倚靠木廊圆柱放松侧身，单手端起朱漆酒盏微晃，目光悠闲望向庭院风中翠影",
     "timeOfDay": "afternoon",
-    "lighting": "golden late afternoon warmth with gentle shadows on wooden deck",
-    "camera": "cowboy_shot",
-    "mood": "温存与俏皮",
-    "promptProse": "Scarlet leans against a veranda pillar holding out a red sake cup with a charming smirk, summer breeze blowing through her white ponytail.",
+    "lighting": "午后斜阳温柔洒落木地板并映出红盏微光，深檐内侧幽凉舒适",
+    "camera": "略低侧斜宽幅取景，借深邃木廊与室外绿意对比层次",
+    "mood": "爽朗、惬意、微醺清风里的江湖雅趣",
+    "promptProse": "She sits cross-legged leaning comfortably against a thick weathered wooden pillar on a quiet countryside veranda, looking peacefully sideways out toward swaying garden bamboo while holding a vermilion lacquer sake cup gently in one hand. A dark ceramic bottle rests beside a second small saucer on a worn cedar plank along with a neatly folded linen cloth. Stray fallen green leaves, subtle woodgrain cracks, and faint cup rings mark the sunlit edge of the wide wooden porch. Lush moss-covered garden stones and a shallow stone basin brighten the right courtyard, while open dark sliding doors recede into cool shade on the left. Warm afternoon sunbeams cut cleanly across deep veranda shadows as breeze ripples through bamboo leaves, framed in a low-angle candid wide shot.",
     "promptTokens": [
-      "engawa",
+      "sitting",
+      "cross-legged",
+      "leaning against pillar",
+      "looking to the side",
+      "off-camera gaze",
       "wooden veranda",
-      "holding cup",
-      "sake cup",
-      "teasing smile",
-      "wind chime",
-      "summer breeze",
-      "cowboy shot",
-      "sunset",
-      "golden hour",
-      "warm lighting",
-      "soft lighting"
+      "weathered pillar",
+      "vermilion sake cup",
+      "ceramic sake bottle",
+      "folded linen cloth",
+      "cedar planks",
+      "fallen green leaves",
+      "woodgrain cracks",
+      "garden bamboo",
+      "mossy stones",
+      "stone water basin",
+      "open sliding doors",
+      "veranda shade",
+      "afternoon sunbeams",
+      "cool deep interior",
+      "rustling breeze",
+      "low-angle view",
+      "candid wide shot",
+      "depth of field",
+      "tranquil countryside",
+      "relaxed poetic mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Scarlet offering a sake cup on a breezy wooden veranda with a playful smile.",
+    "animaCaption": "She sits cross-legged leaning against a wooden pillar on a quiet countryside veranda, looking sideways at swaying bamboo while holding a vermilion lacquer sake cup. A ceramic bottle, a second saucer, and a folded linen cloth rest on cedar planks. Fallen leaves, woodgrain cracks, and faint cup rings mark the sunlit porch edge. Mossy stones and a water basin brighten the right garden while dark doors recede left. Warm afternoon sunlight cuts deep veranda shadows through rustling bamboo, shot from a low-angle candid wide view.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark ceramic sake bottle beside matching saucer on sunlit cedar",
+        "bbox": [
+          0.6,
+          0.64,
+          0.86,
+          0.86
+        ]
+      },
+      {
+        "caption": "moss-covered garden stone basin shining softly in afternoon light",
+        "bbox": [
+          0.54,
+          0.72,
+          0.84,
+          0.96
+        ]
+      },
+      {
+        "caption": "open traditional dark wooden sliding door framing cool room shade",
+        "bbox": [
+          0.14,
+          0.04,
+          0.66,
+          0.26
+        ]
+      }
+    ]
   }
 }

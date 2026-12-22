@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "chloe_von_einzbern_r18_b7_02",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 306,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "chloe_von_einzbern_r18_b7_02",
-    "title": "克洛伊 · 爱因兹贝伦大浴场的水光湿身补魔独奏",
+    "title": "古罗马大浴场的夜色水光",
     "category": "水光湿身",
     "characterId": "chloe_von_einzbern",
-    "description": "浮满玫瑰花瓣的大浴池。小黑坐在台阶上，身上的白色小浴巾被热水浸透紧贴在褐色娇嫩的躯体上。单手在热水中探入湿透的腿间自抚，舌尖舔舐着唇角的唇蜜，眼神迷离诱人——「伊莉雅那个胆小鬼不肯补魔……只能我自己在这里想你了呢……」",
-    "location": "城堡古罗马大浴场·夜",
-    "action": "斜坐浴池台阶湿透白毛巾透肉，单手探入水下自抚，舔唇诱惑轻喘",
+    "description": "夜晚古堡内的石砌罗马大浴场里，她斜坐在温热清澈的池边石阶上，手指轻拨水面，低头注视晃动的灯影。",
+    "location": "古堡古罗马石砌大浴场",
+    "action": "斜坐在浴池浅水石阶上，轻拨微澜水面，低头欣赏跳动烛影。",
     "timeOfDay": "night",
-    "lighting": "liquid_reflection_lighting",
-    "camera": "intimate vertical medium shot",
-    "mood": "湿身水光与私密自持",
+    "lighting": "墙面青铜火盆洒下温暖金橙色光辉，映亮缭绕水雾与水面翡翠色波纹。",
+    "camera": "略高俯拍斜侧广角，层次景深",
+    "mood": "舒缓、温暖、幽深",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,25 +30,38 @@
       "steam",
       "water_droplets"
     ],
-    "promptProse": "Adult Chloe sits on the submerged marble steps with a wet towel across her torso and one hand beneath the water between her thighs.",
+    "promptProse": "She sits sideways on the broad submerged marble steps of a grand arched Roman-style bathhouse, looking down playfully as her fingertips ripple the warm steaming pool water. Resting on the dry tiled coping beside her sit a small brass oil lamp, a neatly folded linen cloth, and a carved alabaster soap dish. Faint water puddles, two scattered floating flower petals, and glossy condensation beads line the pale stone bench edge. On the left, massive fluted marble columns rise into shadowed vaulted ceilings, while glowing bronze braziers reflect warmly across dark turquoise water toward the arched alcove on the right. Amber torchlight contrasts softly with cool steamy blue shadows as mist curls upward in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "adult",
-      "castle bath",
-      "wet white towel",
-      "see-through",
-      "bathing",
-      "masturbation",
-      "steam",
-      "candlelight",
       "sitting",
+      "looking down",
       "marble steps",
-      "hand between legs",
-      "wet skin",
-      "water reflection",
-      "medium shot"
+      "roman bathhouse",
+      "warm water",
+      "water ripples",
+      "rising steam",
+      "brass oil lamp",
+      "folded linen cloth",
+      "alabaster dish",
+      "floating petals",
+      "water puddles",
+      "fluted columns",
+      "vaulted ceiling",
+      "bronze braziers",
+      "turquoise water",
+      "arched alcove",
+      "amber firelight",
+      "blue shadows",
+      "misty air",
+      "ancient stone",
+      "late night",
+      "quiet sanctuary",
+      "condensation",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -61,6 +74,41 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She sits on the submerged marble steps with one hand beneath the water between her thighs."
+    "animaCaption": "She sits on the wide marble steps of an arched Roman bathhouse, looking down while rippling warm steaming water. A brass oil lamp, folded linen cloth, and alabaster dish rest on the stone coping. Water puddles, floating petals, and condensation dot the bench. Fluted marble columns rise on the left, while bronze braziers shimmer across turquoise water on the right. Amber firelight contrasts with cool misty shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass oil lamp and folded linen cloth on coping",
+        "bbox": [
+          0.46,
+          0.68,
+          0.72,
+          0.9
+        ]
+      },
+      {
+        "caption": "fluted marble column rising into shadow",
+        "bbox": [
+          0.1,
+          0.04,
+          0.82,
+          0.24
+        ]
+      },
+      {
+        "caption": "glowing bronze brazier beside dark arch",
+        "bbox": [
+          0.22,
+          0.7,
+          0.56,
+          0.94
+        ]
+      }
+    ]
   }
 }

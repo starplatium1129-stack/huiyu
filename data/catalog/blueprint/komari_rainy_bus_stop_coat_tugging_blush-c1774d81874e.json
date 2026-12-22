@@ -1,46 +1,94 @@
 {
   "kind": "blueprint",
   "id": "komari_rainy_bus_stop_coat_tugging_blush",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2600,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "komari_rainy_bus_stop_coat_tugging_blush",
-    "title": "小鞠知花 · 连绵梅雨车站下的伞尖偷望",
+    "title": "小鞠知花 · 梅雨车站的静静躲雨",
     "category": "假日出行",
     "outfitId": "tsuwabuki_oversized_sailor_uniform",
-    "description": "丰桥郊外连绵阴雨的乡村木造候车亭下，雨幕如帘。身材娇小的小鞠把大号书包紧抱在膝前，小心翼翼坐在长椅边缘，偷偷扯住你的衣角，水润小鹿眼满是信赖与害羞。",
-    "location": "rustic countryside bus shelter in steady summer downpour with green trees in distance",
-    "action": "身材娇小的小鞠把大号书包紧抱在膝前，小心翼翼坐在长椅边缘，偷偷扯住你的衣角",
+    "description": "绵绵夏雨中的乡间公交站亭里，她蜷坐在长椅边缘紧抱着大号书包，低头望着屋檐滴落的雨帘与路面积水。",
+    "location": "四周绿树环绕的乡间梅雨公交候车亭",
+    "action": "紧抱大号书包缩坐在木质长椅一角，微微侧脸低头注视亭外溅起涟漪的积水",
     "timeOfDay": "下午",
-    "lighting": "雨幕漫射清灰天光与路灯初亮暖光",
-    "camera": "wide shot, landscape composition",
-    "mood": "怜爱纯情",
-    "promptProse": "Tiny Chika Komari hugs her schoolbag tightly under a rainy bus shelter, shyly tugging partner coat sleeve with trembling, doe-eyed devotion.",
+    "lighting": "阴雨天柔和而微凉的青灰自然光，远景雨幕朦胧淡化",
+    "camera": "略偏侧面的平缓广角抓拍，前景透明雨伞与候车牌形成构图层次",
+    "mood": "微凉、潮湿而安静内敛的梅雨午后",
+    "promptProse": "Sitting timidly at the edge of a weathered wooden bench inside a rural bus shelter, she hugs a bulky canvas backpack against her lap while looking down at the rippling puddles beyond the eaves. A folded clear plastic umbrella drips steadily beside her knee on the damp concrete slab. Everyday shelter clutter includes a rusted timetable notice box, a stray wet leaf stuck to the bench slat, and a crushed paper transit ticket resting near the curb. To the left, lush dark-green cedar trees disappear behind dense sheets of steady summer rain, while to the right an empty asphalt road curves softly beneath gray overcast clouds. Cool diffused daylight glistens across wet metal posts and falling raindrops drumming against the corrugated roof, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "bus shelter",
-      "rain",
-      "puddles",
-      "rain streaks",
+      "rural bus shelter",
+      "summer rain",
       "wooden bench",
-      "hugging bag",
-      "tugging sleeve",
-      "blushing",
-      "doe eyes",
-      "rainy lighting",
-      "cool lighting",
-      "wide shot",
-      "diffused daylight",
-      "warm streetlight"
+      "sitting",
+      "looking down",
+      "canvas backpack",
+      "clear umbrella",
+      "wet concrete",
+      "puddles",
+      "timetable box",
+      "fallen leaf",
+      "paper ticket",
+      "corrugated roof",
+      "cedar trees",
+      "asphalt road",
+      "overcast sky",
+      "rain streaks",
+      "water ripples",
+      "cool daylight",
+      "gray blue tones",
+      "damp textures",
+      "slightly elevated",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "quiet mood"
     ],
-    "animaCaption": "Raindrops splash along the edge of the bus shelter roof as her small fingers clutch the sleeve. Diffused rainy daylight and the streetlamp reveal her face and the shelter bench.",
+    "animaCaption": "Sitting timidly at the edge of a wooden bench inside a rural bus shelter, she hugs a bulky canvas backpack while looking down at puddles beyond the eaves. A folded clear umbrella drips onto damp concrete beside her. A rusted timetable box, wet fallen leaves, and a stray paper ticket clutter the corner. Dark green trees blur behind dense summer rain on the left, while an empty asphalt road curves away on the right. Cool overcast daylight shimmers on wet metal posts and falling raindrops, framed in a slightly elevated candid wide shot.",
     "characterId": "komari_chika",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.84,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "folded clear plastic umbrella dripping water",
+        "bbox": [
+          0.58,
+          0.64,
+          0.88,
+          0.76
+        ]
+      },
+      {
+        "caption": "rusted metal bus timetable box",
+        "bbox": [
+          0.24,
+          0.12,
+          0.56,
+          0.26
+        ]
+      },
+      {
+        "caption": "wet asphalt road reflecting overcast sky",
+        "bbox": [
+          0.68,
+          0.78,
+          0.92,
+          0.98
+        ]
+      }
+    ]
   }
 }

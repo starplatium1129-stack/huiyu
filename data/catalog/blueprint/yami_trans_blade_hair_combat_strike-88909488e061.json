@@ -1,45 +1,54 @@
 {
   "kind": "blueprint",
   "id": "yami_trans_blade_hair_combat_strike",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1221,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "轻盈腾空而起，金色长发化作巨大锋利金属刀刃破空斩击，黑裙翻飞，杀意凌厉",
-    "camera": "full body, low angle, airborne figure and two hair blades striking the target visible",
+    "action": "单膝低伏于开阔水泥地面，侧头冷峻凝望前方，金属锋芒破空掠过",
+    "camera": "低角度斜侧广角，突显速度张力",
     "category": "致命杀手",
     "characterId": "golden_darkness",
     "coverageTags": [
       "combat"
     ],
-    "description": "夜色笼罩的彩南町高架公路桥下，路灯在水泥地面拉出长长的暗影。小暗完全激活生物变形能力，她金色长发的两束发梢化作数把闪耀着寒光的巨大精钢利刃破空扫过，将眼前的机械傀儡一刀两断。火花与狂风在身边激荡，她身穿黑色哥特战裙凌空跃起，深红的眼眸不带丝毫感情波动，展现出银河第一杀手的绝对战力。",
+    "description": "深夜开阔的高架桥下水泥地面上，她压低身形单膝稳伏，侧目凝望前方幽暗公路，金属光泽的锐利刃光划破夜空。",
     "id": "yami_trans_blade_hair_combat_strike",
-    "lighting": "刀刃斩断机械爆发出的炽烈橙红火花与冷蓝路灯逆光",
-    "location": "夜间高架桥下立柱与开阔公路水泥地面",
-    "mood": "冷酷凌厉",
+    "lighting": "冷白钠灯自上方倾泻，刀锋反射凌厉银芒，暗处阴影浓重",
+    "location": "夜间高架桥下立柱与开阔公路地面",
+    "mood": "冷冽锋利",
     "negativeTokens": [],
     "outfitId": "gothic_dress",
-    "promptProse": "She cuts a mechanical puppet with two transformed hair blades beneath the overpass. Orange-red sparks from the impact meet cool blue streetlight behind her.",
+    "promptProse": "She crouches low on one knee across smooth shadowed concrete beneath a cavernous highway overpass at night, looking sharply to the side as sleek metallic blades flash outward along a sweeping arc. Bright silver gleam cuts across scarred concrete pillars, scattered pebbles, and drifting dust spirals swirling along the cold road surface in the foreground. Realistic urban traces include faded yellow parking stripes, tiny dried leaves pushed against the curb seam, and dark oil stains beneath distant steel expansion joints. Massive cylindrical bridge columns anchor the left edge, while empty asphalt lanes and distant orange tunnel lights vanish into the right background. Stark cool fluorescent light slices against deep obsidian shadows as sparks scatter softly from grazing concrete, captured in a dynamic low-angle candid wide shot with sharp depth of field.",
     "promptTokens": [
-      "jumping",
-      "airborne",
-      "dynamic pose",
-      "hair transformation",
-      "blade",
-      "mechanical target",
-      "sparks",
-      "expressionless",
-      "overpass",
-      "concrete",
-      "night",
-      "streetlight",
-      "backlit",
-      "rim lighting",
-      "full body",
-      "from below"
+      "crouching low",
+      "kneeling",
+      "looking to the side",
+      "highway overpass",
+      "metallic blades",
+      "silver gleam",
+      "scarred concrete pillars",
+      "asphalt ground",
+      "loose pebbles",
+      "swirling dust",
+      "flying sparks",
+      "faded yellow lines",
+      "dry curb leaves",
+      "bridge columns",
+      "empty night road",
+      "distant orange lights",
+      "cool fluorescent light",
+      "deep obsidian shadows",
+      "dramatic high contrast",
+      "cold metal reflection",
+      "low-angle wide shot",
+      "dynamic candid framing",
+      "depth of field",
+      "tense combat mood",
+      "sharp atmosphere"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "highway_bridge",
       "sparks",
@@ -51,7 +60,42 @@
       "red_eyes"
     ],
     "timeOfDay": "深夜",
-    "title": "金色暗影 · 杀手本色的金发利刃斩击",
-    "animaCaption": "Leaping airborne beneath a concrete overpass, she cleaves a mechanical target with two sharp blades shaped from her golden hair. Hot orange impact sparks flare against cool blue streetlight backlighting."
+    "title": "金色暗影 · 高架桥夜袭利刃",
+    "animaCaption": "She crouches low beneath a dark highway overpass at night, looking sharply sideways as metallic blades gleam mid-arc. Silver flashes reflect off scarred concrete pillars, loose pebbles, and swirling road dust in the foreground. Faded yellow lane paint, dry leaves along the curb, and dark oil marks texture the wide ground. Heavy bridge columns rise on the left, while empty asphalt lanes and orange tunnel lights deepen the right background. Cool overhead light meets deep obsidian shadows with scattered sparks in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "sweeping metallic blades flashing with bright silver sparks",
+        "bbox": [
+          0.18,
+          0.56,
+          0.62,
+          0.96
+        ]
+      },
+      {
+        "caption": "massive scarred concrete bridge columns on the left",
+        "bbox": [
+          0.04,
+          0.02,
+          0.84,
+          0.26
+        ]
+      },
+      {
+        "caption": "faded yellow painted lines and pebbles across the night road",
+        "bbox": [
+          0.72,
+          0.26,
+          0.96,
+          0.84
+        ]
+      }
+    ]
   }
 }

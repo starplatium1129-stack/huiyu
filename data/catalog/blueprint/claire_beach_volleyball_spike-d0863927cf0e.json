@@ -1,42 +1,95 @@
 {
   "kind": "blueprint",
   "id": "claire_beach_volleyball_spike",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2525,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "claire_beach_volleyball_spike",
     "characterId": "claire_kagenou",
     "outfitId": "athletic_beach_bikini",
-    "title": "克莱尔 · 烈日沙滩的强袭扣杀",
+    "title": "烈日沙滩球网前的轻憩",
     "category": "魔剑英姿",
-    "description": "烈日照耀的金色沙滩排球场上。克莱尔凌空跃起，修长结实的腰腹线条与魔剑士的爆发力展露无遗，单臂蓄力重重下劈扣球，黑发在日光中飞舞，眼神充满毫不退让的炽热胜负欲。",
-    "recommendedSize": "832x1216",
-    "location": "sun-drenched ocean beach volleyball court with net and palm trees",
-    "action": "凌空跃起，修长结实的腰腹线条与魔剑士的爆发力展露无遗，单臂蓄力重重下劈扣球",
+    "description": "午后灿烂阳光下的海边沙滩排球场旁，她斜倚在木质球网立柱旁，单手轻托排球，侧首望向海浪拍岸的沙滩。",
+    "recommendedSize": "1536x960",
+    "location": "阳光明媚的海边沙滩排球场",
+    "action": "斜倚在球网木柱旁微屈膝歇息，低头轻拍怀中蓝白排球。",
     "timeOfDay": "afternoon",
-    "lighting": "intense blazing summer midday sunlight casting hard dynamic contrast",
-    "camera": "dynamic_angle",
-    "mood": "默契与坚毅",
-    "promptProse": "Claire in a sporty red bikini leaps powerfully above a beach volleyball net, arm cocked to spike with intense competitive eyes in bright sun.",
+    "lighting": "明亮午后阳光照亮金色细沙与蔚蓝海水，球网在地面投下清晰网格阴影。",
+    "camera": "低角度斜侧广角构图，清爽景深",
+    "mood": "明快、活力、爽朗",
+    "promptProse": "She leans back casually against the weathered wooden net post of a bright oceanfront volleyball court, looking away toward rolling turquoise waves while resting a scuffed white-and-blue volleyball against her hip. A folded striped linen cloth rests across a wooden cooler box beside two condensation-beaded sports bottles and a pair of rounded sunglasses. Fine kicked-up sand drifts over chalk boundary tape, a stray whistle lanyard, and small broken seashells scattered near her feet. On the left, taut white netting stretches across the sunlit court beneath swaying palm fronds, while sparkling sea foam and pale summer clouds fill the wide horizon on the right. Crisp golden sunlight cuts through breezy coastal shadows as dry sand blows lightly in a candid low-angle wide shot, depth of field.",
     "promptTokens": [
-      "beach",
-      "volleyball net",
-      "jumping",
-      "spike",
-      "action pose",
-      "dynamic angle",
-      "athletic",
-      "sweat",
-      "sunlight",
-      "full body"
+      "leaning",
+      "looking away",
+      "wooden net post",
+      "volleyball court",
+      "white volleyball",
+      "oceanfront beach",
+      "cooler box",
+      "folded linen cloth",
+      "sports bottles",
+      "sunglasses",
+      "boundary tape",
+      "seashells",
+      "warm sand",
+      "white netting",
+      "palm fronds",
+      "turquoise waves",
+      "sea foam",
+      "summer clouds",
+      "golden sunlight",
+      "grid shadows",
+      "coastal breeze",
+      "drifting sand",
+      "bright afternoon",
+      "wide horizon",
+      "depth of field",
+      "low-angle wide shot",
+      "candid angled framing",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Soaring above the beach net to deliver a powerful volleyball spike in the blazing sun.",
+    "animaCaption": "She leans against a wooden volleyball net post on a sunny beach, looking away at rolling turquoise waves while holding a volleyball. A cooler box holds a folded linen cloth, two cold bottles, and sunglasses. Boundary tape, seashells, and footprints scatter across the warm sand. Taut white netting stretches left beneath palm fronds, while sparkling sea foam meets summer clouds on the right. Bright sunlight throws crisp grid shadows in a candid low-angle wide shot, depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "cooler box with folded cloth and cold bottles",
+        "bbox": [
+          0.6,
+          0.62,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "stretched white volleyball net and palm trees",
+        "bbox": [
+          0.12,
+          0.04,
+          0.56,
+          0.3
+        ]
+      },
+      {
+        "caption": "turquoise ocean waves and white foam",
+        "bbox": [
+          0.22,
+          0.64,
+          0.52,
+          0.96
+        ]
+      }
+    ]
   }
 }

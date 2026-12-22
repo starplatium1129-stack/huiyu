@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "yatogami_tohka_sfw_b6_04",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 87,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "yatogami_tohka_sfw_b6_04",
-    "title": "夜刀神十香 · 紫晶穹顶下的花嫁",
+    "title": "紫晶穹顶下的誓约花束",
     "category": "圣洁花嫁",
     "characterId": "yatogami_tohka",
     "outfitId": "sfw_bridal",
-    "description": "十香穿上为她准备的纯白婚纱，紫黑长发与大蝴蝶结在浮空花瓣间轻轻飘动；她把捧花举到鼻尖闻了闻，发现自己真的要走向誓约时，紫瞳里满是坦率而灿烂的期待。",
-    "location": "crystal spirit cathedral above the city",
-    "action": "浮空花瓣间捧花闻香后迈向誓约，紫瞳里满是坦率期待",
+    "description": "黄昏时分的悬浮水晶圣殿中，她轻坐在石阶边缘，双手捧着盛放的白紫色花束低头嗅闻花香，花瓣在穹顶光辉间缓缓飘浮。",
+    "location": "悬浮于城市上方的紫晶穹顶圣殿",
+    "action": "轻坐在圣殿石阶上双手捧住花束，低头嗅闻花香，神情宁静期盼。",
     "timeOfDay": "黄昏",
-    "lighting": "violet sunset filtered through crystal panels",
-    "camera": "cowboy shot",
-    "mood": "纯真而热烈的誓约期待",
+    "lighting": "夕阳穿过彩色玻璃与紫晶拱顶，洒下金色与淡紫色交织的斜射光束。",
+    "camera": "略低角度广角构图，倾斜三分之二视角，浅景深",
+    "mood": "圣洁、憧憬、静美",
     "sceneTags": [
       "wedding_dress",
       "bridal_veil",
@@ -29,19 +29,39 @@
       "bright_smile",
       "twilight"
     ],
-    "promptProse": "She holds the bouquet near her nose with both hands, smiling toward the offscreen viewer beneath the violet-lit crystal dome and floating petals.",
+    "promptProse": "She sits gracefully on a broad pale marble step beneath a soaring amethyst crystal dome, looking down intently as she cradles a luminous bouquet of white lilies and violet blossoms. Tall carved stone lanterns stand along the aisle flanking a long translucent glass walkway etched with delicate geometric patterns. Fallen pale petals, two brass ribbon chimes, and faint crystalline motes gather along the step edges near her feet. To the left rise slender stained-glass arches overlooking twilight clouds, while distant floating spires shimmer beyond an open terrace on the right. Golden dusk rays pierce cool violet shadows as drifting petals float upward through a slightly low-angle wide shot, candid three-quarter framing, depth of field.",
     "promptTokens": [
+      "sitting",
+      "looking down",
+      "marble steps",
+      "amethyst dome",
+      "crystal cathedral",
+      "white lilies",
+      "violet blossoms",
       "bouquet",
-      "crystal dome",
-      "sunset",
-      "cowboy shot",
-      "holding bouquet",
-      "both hands",
-      "bright smile",
-      "petals"
+      "carved lanterns",
+      "glass walkway",
+      "geometric etching",
+      "floating petals",
+      "brass chimes",
+      "crystalline motes",
+      "stained-glass arches",
+      "floating spires",
+      "twilight clouds",
+      "open terrace",
+      "golden dusk rays",
+      "violet shadows",
+      "volumetric light",
+      "cathedral aisle",
+      "ethereal glow",
+      "falling petals",
+      "depth of field",
+      "low-angle wide shot",
+      "three-quarter view",
+      "fantasy architecture"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -51,6 +71,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "She holds the bouquet near her nose beneath floating petals and the violet-lit crystal dome."
+    "animaCaption": "She sits on a wide marble step beneath an amethyst dome, looking down while holding a bouquet of white lilies and violet blossoms. Carved lanterns line a glowing glass walkway etched with fine patterns. Fallen petals, brass chimes, and glowing motes gather near the steps. Stained-glass arches rise on the left, and distant floating spires shimmer beyond the right terrace. Golden dusk light cuts through violet shadows as petals drift upward in a low-angle wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall carved stone lantern along aisle",
+        "bbox": [
+          0.18,
+          0.06,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "stained-glass arch overlooking clouds",
+        "bbox": [
+          0.1,
+          0.72,
+          0.6,
+          0.96
+        ]
+      },
+      {
+        "caption": "scattered petals on etched marble step",
+        "bbox": [
+          0.76,
+          0.16,
+          0.94,
+          0.44
+        ]
+      }
+    ]
   }
 }

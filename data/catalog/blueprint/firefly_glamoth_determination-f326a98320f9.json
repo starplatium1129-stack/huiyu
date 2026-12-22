@@ -1,34 +1,51 @@
 {
   "kind": "blueprint",
   "id": "firefly_glamoth_determination",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1869,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "firefly_glamoth_determination",
     "characterId": "firefly_hsr",
     "title": "流萤 · 萤火破晓的星火决意",
     "category": "舞台演出",
     "outfitId": "sam_pilot_plugsuit",
-    "description": "破碎星海与燃烧的废墟之上，身着机甲战服的流萤单手紧按胸口，绿色荧光粒子在身周飞舞环绕。柔弱的少女展露出誓死守护爱人与世界的决绝气魄——「我梦见一片焦土……而在那焦土上，盛开着属于我们的花朵！」",
-    "action": "单手紧按心口，绿光萤火粒子环绕，神情坚毅决绝",
-    "location": "星海焦土与破晓天际",
+    "description": "破晓前的星海焦土高地上，她单膝跪在碎石与余烬之间轻按心口，翠绿萤火粒子环绕身侧映亮远方初升曙光。",
+    "action": "单膝跪于碎石高地一手轻抚心口，侧目望向地平线上破晓的曙光与萤火。",
+    "location": "星海焦土与破晓天际的高地碎石旁",
     "timeOfDay": "黎明",
-    "mood": "震撼悲壮",
-    "lighting": "绿色萤火荧光与破晓红光的强烈明暗交错",
-    "camera": "medium shot, dynamic low angle",
+    "mood": "坚毅、悲壮而充满希望与生命之光。",
+    "lighting": "翠绿微光粒子与破晓橙金天光交织，冷峻暗灰岩石拉出强烈层次。",
+    "camera": "略低角度四分之三广角抓拍，广阔星海与破晓云层气势磅礴。",
     "promptTokens": [
-      "glowing particles",
-      "green energy",
-      "hand on chest",
-      "determined look",
-      "ruins",
-      "dawn",
-      "sci-fi",
-      "dynamic angle",
-      "medium shot",
-      "low angle"
+      "scorched basalt ridge",
+      "kneeling on one knee",
+      "hand on heart",
+      "looking to the side",
+      "emerald glowing ember motes",
+      "glowing green particles",
+      "weathered steel shard",
+      "pale wildflower",
+      "fading ember cracks",
+      "gray ash flakes",
+      "jagged mountain ridges",
+      "cosmic indigo haze",
+      "sunrise horizon",
+      "heavy storm clouds",
+      "dawn light beams",
+      "slate smoke shadows",
+      "rising wind sparks",
+      "poignant resolve",
+      "sci-fi fantasy",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "epic scale",
+      "dramatic contrast",
+      "charred rock texture",
+      "hopeful atmosphere",
+      "dynamic particle motion"
     ],
     "sceneTags": [
       "sci-fi",
@@ -39,12 +56,47 @@
       "heroic",
       "dawn"
     ],
-    "promptProse": "Holding one hand firmly over her heart as luminous emerald sparks swirl around her mechanical plugsuit, she gazes into the horizon with unwavering resolve under the breaking dawn.",
+    "promptProse": "She kneels firmly on one knee across charred basalt rock above a vast scorched ridge, pressing one hand steadily over her heart while looking sideways toward emerging golden dawn light. Drifting closely around her rock perch float glowing emerald glowing ember motes, beside a weathered steel fragment half-buried in ash and a single pale surviving wildflower. Poignant battlefield details texture the broken earth, including faint fading ember cracks, scattered gray ash flakes, and shimmering green particles spiraling upward on morning wind. To the left stretch jagged silhouette ridges fading into deep cosmic indigo haze, while a sweeping sunrise glow tears through heavy storm clouds across the distant background right. Luminous emerald firelight cuts brilliantly against cold slate smoke shadows as embers carry skyward, framed in a low-angle three-quarter view, candid wide shot with cinematic depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She holds one hand over her heart while gazing toward the horizon."
+    "animaCaption": "She kneels on one knee over charred basalt rock, pressing her hand calmly to her heart while looking toward dawn. Glowing emerald glowing ember motes swirl beside a weathered steel shard and a single pale wildflower nearby. Fading ember cracks, drifting ash flakes, and spiraling green sparks give stark emotional landscape texture. Dark jagged ridges fade left into cosmic haze, while rising amber sunrise pierces storm clouds right. Emerald particle glow clashes against cool smoke shadows, captured in a low-angle three-quarter candid wide frame.",
+    "mossCharacterBox": [
+      0.18,
+      0.27,
+      0.89,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered steel shard half-buried beside pale wildflower",
+        "bbox": [
+          0.64,
+          0.6,
+          0.84,
+          0.82
+        ]
+      },
+      {
+        "caption": "swirling cluster of glowing emerald glowing ember motes",
+        "bbox": [
+          0.22,
+          0.08,
+          0.56,
+          0.26
+        ]
+      },
+      {
+        "caption": "golden dawn rays piercing heavy dark horizon clouds",
+        "bbox": [
+          0.1,
+          0.64,
+          0.38,
+          0.94
+        ]
+      }
+    ]
   }
 }

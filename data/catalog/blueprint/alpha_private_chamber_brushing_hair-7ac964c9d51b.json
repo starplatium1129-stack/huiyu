@@ -1,40 +1,94 @@
 {
   "kind": "blueprint",
   "id": "alpha_private_chamber_brushing_hair",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2509,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "alpha_private_chamber_brushing_hair",
     "characterId": "alpha_shadow",
     "outfitId": "private_nightwear",
     "title": "阿尔法 · 午夜静室的对镜梳发",
     "category": "私享时刻",
-    "description": "幽静的私人内殿烛光摇曳。阿尔法坐在深色雕花梳妆台前，银质发刷顺着及腰金发缓缓梳落，镜中倒映着褪去所有战意与防备的面容，透着独处时的轻柔与依赖。",
-    "recommendedSize": "832x1216",
-    "location": "dimly lit private bedchamber with heavy velvet drapes and warm candlelight",
-    "action": "坐在深色雕花梳妆台前，银质发刷顺着及腰金发缓缓梳落，镜中倒映着褪去所有战意与防备的面容",
+    "description": "烛光摇曳的私密静室内，她端坐在深色雕花梳妆台前，手持银质发刷缓缓梳理长发，目光安静凝视着铜镜中柔和的倒影。",
+    "recommendedSize": "1536x960",
+    "location": "厚重窗帷与暖烛环绕的古典木质卧房",
+    "action": "坐在雕花木椅上微微倾身，右手持银质发刷理顺发梢，低眼望着梳妆镜中的倒影",
     "timeOfDay": "night",
-    "lighting": "soft candle glow illuminating the mirror surface and casting gentle warm highlights on satin fabric",
-    "camera": "medium_shot",
-    "mood": "温存与动情",
-    "promptProse": "In a quiet candlelit bedroom, Alpha brushes her long hair before a vintage vanity mirror, her gaze soft and relaxed without commander armor.",
+    "lighting": "黄铜烛台跃动暖金火光勾勒发丝与木雕轮廓，墙角与窗帷沉入深暗冷影",
+    "camera": "微斜侧后方宽幅取景，借镜面虚影拓展室内层次",
+    "mood": "柔和、松弛、卸下重负后的宁静午夜",
+    "promptProse": "She sits gracefully on a cushioned carved wooden stool before an antique vanity mirror, looking downward at her own reflection while drawing a silver hairbrush smoothly through loose strands. A tarnished brass candelabra with dripping cream candles burns beside a crystal scent bottle and an open wooden jewelry box on the dark tabletop. A folded linen cloth, stray wax droplets, and a fallen ribbon pin clutter the polished edge near her resting elbow. Heavy pleated drapes cover the tall arched window on the left wall, while a shadowed canopy bed frame recedes deeper into the right background. Flickering golden candlelight warms polished mahogany against cool nocturnal gloom as delicate smoke wisps rise, framed in an angled candid wide shot with soft depth of field.",
     "promptTokens": [
-      "bedchamber",
-      "candlelight",
-      "vanity mirror",
-      "holding brush",
-      "brushing hair",
-      "looking over shoulder",
-      "soft lighting",
-      "medium shot"
+      "sitting",
+      "seated on stool",
+      "looking down",
+      "looking at mirror",
+      "off-camera gaze",
+      "antique vanity mirror",
+      "silver hairbrush",
+      "carved wooden stool",
+      "brass candelabra",
+      "melting cream candles",
+      "crystal bottle",
+      "wooden jewelry box",
+      "folded linen cloth",
+      "wax droplets",
+      "dark mahogany wood",
+      "heavy drapes",
+      "arched window",
+      "canopy bed frame",
+      "flickering candlelight",
+      "warm gold highlights",
+      "deep shadowed interior",
+      "rising smoke wisp",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "classical chamber",
+      "rich textures"
     ],
     "negativeTokens": [],
-    "animaCaption": "Brushing long golden hair before the vanity mirror, soft candlelight illuminates her peaceful reflection.",
+    "animaCaption": "She sits on a carved wooden stool before an antique vanity mirror, looking down at her reflection while brushing loose hair with a silver brush. A brass candelabra, a crystal scent bottle, and an open wooden box rest on the dark vanity. A folded linen cloth, wax drips, and a small pin scatter near the table edge. Heavy drapes cover a tall window on the left while a shadowed bed frame sits right. Warm flickering candlelight contrasts dark chamber shadows as faint smoke curls upward, captured in an angled candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tarnished brass candelabra holding lit dripping cream candles",
+        "bbox": [
+          0.3,
+          0.14,
+          0.62,
+          0.3
+        ]
+      },
+      {
+        "caption": "crystal scent bottle and open carved wooden box on dark wood",
+        "bbox": [
+          0.58,
+          0.68,
+          0.78,
+          0.86
+        ]
+      },
+      {
+        "caption": "antique framed mirror reflecting soft amber candle glow",
+        "bbox": [
+          0.12,
+          0.16,
+          0.56,
+          0.42
+        ]
+      }
+    ]
   }
 }

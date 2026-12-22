@@ -1,45 +1,60 @@
 {
   "kind": "blueprint",
   "id": "murasame_r18_tatami_doggystyle_thrust",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1130,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "跪坐榻榻米改良和服衣襟大敞露平胸香肩，呆毛微颤，双手护胸与下身指尖生疏自抚娇喘",
+    "action": "安静跪坐在草席中央微微低头，双手合拢温润陶盏，目光落在袅袅升起的清白茶雾上",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "medium shot, seated kimono perspective, focus on blushing face, ahoge, and parted lapels",
+    "camera": "略高侧角宽幅取景，强化古雅和室空间与安静呼吸感",
     "category": "深层欢愉",
     "characterId": "murasame",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "朝武家静谧幽暗的古雅和室内，微弱的月华透过木质窗棂洒在榻榻米上。丛雨精致可爱的改良巫女神刀和服衣襟被轻轻解开，纯白单衣大敞，露出雪白光洁的香肩与平坦娇嫩的可爱身躯，小巧红润的乳晕在微敞衣襟间若隐若现。她娇小可爱的身躯斜跪坐在榻榻米草席边缘，头顶呆毛轻颤，长长的红色发带随动作轻摆。小巧白嫩的手掌一手护在胸口，另一只手在和服下摆深处轻柔做着生疏羞涩的自我探索，红宝石般的双眸泛起动情清泪，贝齿咬着粉嫩下唇发出软糯微弱的抽泣娇喘——「呜……哈啊……明明是五百年的神刀……身体擅自变得这么热……太不知羞耻了……！」",
+    "description": "古朴静谧的温泉旅馆和室内，她端正跪坐在柔和草席上，轻捧着微烫陶制茶盏低眉轻嗅茶香，一旁纸窗映着静夜微风中的竹影。",
     "id": "murasame_r18_tatami_doggystyle_thrust",
     "kreaStyleHint": "r18_sensual_cg",
-    "lighting": "和风纸窗透入的清冷月光与床头行灯幽微暖金微光的古雅交织",
-    "location": "古朴和室幽暗榻榻米草席上",
-    "mood": "极乐沉沦",
+    "lighting": "矮几黄铜行灯晕开温润暖光，清冷月色透过格窗投出柔和几何木影",
+    "location": "木香沉静、纸窗摇曳竹影的古朴和室榻榻米",
+    "mood": "静谧、温雅、深夜温泉旅馆的悠然余韵",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_underkimono",
-    "promptProse": "Adult Murasame kneels on the tatami with her kimono open, one hand at her collarbone while the other touches herself beneath the hem.",
+    "promptProse": "She kneels serenely upright over golden-brown woven tatami mats inside an antique wooden inn room at night, looking downward gently at rising curls of tea steam while holding a rustic ceramic teacup in both hands. A low dark lacquer table holds a cast-iron teapot, a folded linen cloth, and a small dish of round sweet confections. Subtle woodgrain scratches, soft cushion folds, and a stray fallen tea leaf add quiet warmth around the central mat edge. Lattice sliding windows glow pale indigo with faint bamboo shadows on the right, while a shadowed wooden alcove hangs a quiet scroll on the left. Amber floor lantern glow balances cool nocturnal window light as delicate steam drifts steadily upward, captured in a slightly elevated candid wide shot.",
     "promptTokens": [
-      "white kimono",
-      "open clothes",
-      "topless",
       "kneeling",
-      "masturbation",
-      "hand under clothes",
-      "tatami",
-      "lantern",
-      "adult",
-      "open kimono",
-      "hand on collarbone"
+      "seated upright",
+      "looking down",
+      "off-camera gaze",
+      "woven tatami mats",
+      "antique wooden inn",
+      "ceramic teacup",
+      "tea steam",
+      "low lacquer table",
+      "cast-iron teapot",
+      "folded linen cloth",
+      "sweet confections",
+      "cushion folds",
+      "lattice sliding window",
+      "bamboo shadows",
+      "wooden alcove",
+      "hanging scroll",
+      "amber floor lantern",
+      "cool indigo moonlight",
+      "soft contrast",
+      "delicate steam motion",
+      "slightly elevated angle",
+      "candid wide shot",
+      "depth of field",
+      "tranquil traditional room",
+      "warm wood textures"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "tatami",
@@ -55,7 +70,42 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "丛雨 · 温泉旅馆古雅榻榻米改良和服衣襟大敞与娇羞自抚",
-    "animaCaption": "One hand rests at her collarbone while the other stays beneath the hem."
+    "title": "丛雨 · 幽暗和室的灯下茗茶",
+    "animaCaption": "She kneels upright on woven tatami mats in an antique wooden inn room at night, looking down at gentle tea steam while cupping a rustic ceramic teacup. A low lacquer table holds a cast-iron teapot, a linen cloth, and small sweets. Woodgrain scratches, cushion folds, and a stray leaf accent the quiet mat border. Lattice windows glow pale indigo on the right while a shadowed alcove hangs a scroll left. Amber lantern light contrasts cool night window glow through rising steam, framed in an elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "cast-iron teapot and sweet dish arranged neatly on low lacquer table",
+        "bbox": [
+          0.58,
+          0.62,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "glowing wooden floor lantern warming nearby dark alcove pillar",
+        "bbox": [
+          0.46,
+          0.08,
+          0.78,
+          0.24
+        ]
+      },
+      {
+        "caption": "lattice paper window illuminated softly by cool indigo moonlight",
+        "bbox": [
+          0.1,
+          0.72,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

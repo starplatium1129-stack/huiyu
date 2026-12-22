@@ -1,47 +1,85 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_phrase_notes",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2427,
   "createdAt": "2026-10-28T03:11:33.176784+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "rena_liechtenauer_phrase_notes",
     "characterId": "rena_liechtenauer",
     "outfitId": "blue_cardigan",
-    "title": "蕾娜·莉希特娜瓦 · 新学会的词",
+    "title": "蕾娜·莉希特娜瓦 · 晨光咖啡桌的生词笔记",
     "category": "语言学习",
-    "description": "蕾娜把刚听来的词写在小本子上，又对照旁边的解释念了一遍。写错的地方被划掉，空白处留给下一句。",
-    "location": "cafe table",
-    "action": "把听来的词句写进小本子，对照解释认真朗读，划掉错字重新确认",
+    "description": "上午阳光明媚的咖啡厅角落里，她微俯坐在圆木桌前，低头认真往小笔记本上抄写新学会的词句，指尖轻抵纸页核对解释。",
+    "location": "晨光洒落的咖啡厅圆桌",
+    "action": "端坐在咖啡厅木椅上微微前倾，左手压稳摊开的便携笔记本，右手握钢笔细致记录词句",
     "timeOfDay": "morning",
-    "lighting": "window light",
-    "camera": "medium shot",
-    "mood": "专注",
-    "promptProse": "At a cafe table, Lena writes a new Japanese word in her notebook and checks the explanation beside it.",
+    "lighting": "清爽晨光穿透窗玻璃斜洒在纸面与木纹间，通透洁净富有朝气",
+    "camera": "微俯四分之三宽幅构图，呈现桌面笔记本、咖啡杯与窗外街景",
+    "mood": "专注、认真、清朗积极",
+    "promptProse": "She sits leaning attentively over a sunlit round wooden cafe table, looking down intently while jotting freshly learned phrases into a compact spiral notebook with a dark fountain pen. A small porcelain espresso cup, a compact pocket dictionary, and a brass bookmark clip sit squarely beside her open page. Scattered erased pencil shavings, tiny sticky flags, and a damp coaster ring clutter the bright wood grain. On the left, wide cafe panes look out onto morning street awnings and green planters, while on the right, warm tiled walls and a distant chalkboard menu settle into soft shadow. Crisp golden morning sunlight contrasts with cool indoor corners as dust floats lazily in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
       "sitting",
-      "cafe",
-      "wooden table",
-      "writing",
-      "holding pencil",
-      "open notebook",
+      "leaning forward",
       "looking down",
-      "focused",
-      "teacup",
-      "indoors",
-      "morning",
-      "window light",
-      "soft lighting",
-      "medium shot",
-      "three-quarter view"
+      "spiral notebook",
+      "fountain pen",
+      "round wooden table",
+      "espresso cup",
+      "pocket dictionary",
+      "brass clip",
+      "pencil shavings",
+      "sticky flags",
+      "coaster ring",
+      "cafe window",
+      "street awnings",
+      "green planters",
+      "tiled wall",
+      "chalkboard menu",
+      "morning sunlight",
+      "cool indoor shadow",
+      "dust motes",
+      "language study",
+      "focused calm",
+      "bright cafe",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Seated at a quiet cafe table, she pencils a new Japanese phrase into her open notebook while leaning close to verify the notes beside it. Soft window daylight illuminates her earnest expression and neat handwriting.",
+    "animaCaption": "She sits leaning over a bright round cafe table, looking down while writing new phrases in a spiral notebook with a fountain pen. An espresso cup, pocket dictionary, and brass clip rest nearby. Pencil shavings, sticky flags, and a coaster ring clutter the wood surface. Wide panes reveal sunny awnings and planters on the left, while tiled walls and a chalkboard sit rightward in shadow. Clear morning sun meets cool corner shadows in a slightly elevated three-quarter wide shot.",
     "negativeTokens": [],
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Open spiral notebook, fountain pen, and pocket dictionary on table",
+        "bbox": [
+          0.56,
+          0.24,
+          0.86,
+          0.58
+        ]
+      },
+      {
+        "caption": "Sunlit cafe panes overlooking morning awnings and planters",
+        "bbox": [
+          0.1,
+          0.04,
+          0.6,
+          0.26
+        ]
+      }
+    ]
   }
 }

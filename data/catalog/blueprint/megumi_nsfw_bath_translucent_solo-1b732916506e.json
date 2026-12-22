@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "megumi_nsfw_bath_translucent_solo",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1448,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "megumi_nsfw_bath_translucent_solo",
-    "title": "加藤惠 · 浴后薄纱毛巾的水光独奏",
+    "title": "加藤惠 · 深夜浴室的微雾静憩",
     "category": "水光湿身",
     "characterId": "katou_megumi",
-    "description": "泡完热水澡的惠坐在水汽弥漫的瓷砖边缘，微湿的短发贴在白皙颈项。薄透的湿浴巾半掩着胸脯，单手在水汽氤氲中悄悄探入腿间——「明明是最普通的成年女性子……被伦也君那样看着……连自己都变得有些奇怪了呢。」",
-    "location": "浴室·深夜",
-    "action": "斜坐浴池边微湿浴巾半遮，单手探入腿间自抚，水珠顺锁骨滑落",
+    "description": "深夜雾气轻拢的现代浴室里，她斜坐在温热浴缸光滑的瓷边上，指尖轻拨起泛着水光的小木杓，目光平静垂落在如镜般微微波动的浴汤里。",
+    "location": "深夜雾气缭绕的简洁现代瓷砖浴室",
+    "action": "斜坐浴缸瓷边轻拨木杓水花，目光平静垂向水面。",
     "timeOfDay": "深夜",
-    "lighting": "柔和暖光与唯美阴影交错",
-    "camera": "medium shot, first-person view",
-    "mood": "唯美动情、私密深情",
+    "lighting": "柔和暖白吸顶光穿透薄雾，在瓷砖与水珠表面形成干净温润的反光",
+    "camera": "略高斜侧广角构图，保留浴缸弧线、雾面玻璃与整洁置物架",
+    "mood": "平和、清透、带着深夜浴后的松弛与安静",
     "sceneTags": [
       "indoors",
       "bathtub",
@@ -25,28 +25,41 @@
       "sitting",
       "medium_shot"
     ],
-    "promptProse": "Adult Megumi sits on the tiled bath edge and touches herself beneath a soaked white towel in the rising steam.",
+    "promptProse": "She sits sideways on the wide smooth porcelain rim of a modern soaking tub, resting one palm near her hip while dipping a wooden bath ladle into the steaming water and looking down at faint circular ripples. A folded soft linen cloth resting on a slatted cedar stool, two minimalist amber pump bottles, and a small plastic bath tray anchor the foreground. Fine condensation trails across clean square ceramic tiles, a faint ring of bath foam clings to the inner curve, and a small digital bath clock rests dry on the upper shelf. On the left a brushed aluminum shower rail and frosted sliding partition catch gentle steam highlights, while a tidy corner mirror and hanging eucalyptus sprig soften the right background. Warm diffused light balances cool tile shadows as vapor drifts softly, framed in a slightly elevated three-quarter wide shot.",
     "nsfwProse": "",
     "promptTokens": [
-      "medium shot",
-      "indoors",
-      "night",
-      "warm lighting",
+      "photo background",
       "sitting",
-      "wet towel",
-      "see-through",
-      "masturbation",
-      "hand between legs",
-      "sitting on edge",
-      "bathtub",
-      "steam",
-      "adult",
-      "bath edge",
-      "moonlight",
-      "soft lighting"
+      "on tub rim",
+      "looking down",
+      "off-camera gaze",
+      "soaking tub",
+      "wooden ladle",
+      "warm water",
+      "water ripples",
+      "rising steam",
+      "folded linen cloth",
+      "cedar stool",
+      "amber bottles",
+      "bath tray",
+      "condensation",
+      "ceramic tiles",
+      "bath foam",
+      "digital clock",
+      "shower rail",
+      "frosted partition",
+      "corner mirror",
+      "eucalyptus sprig",
+      "warm diffused light",
+      "cool tile shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "minimalist bath"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -57,6 +70,41 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "Her hand remains beneath the soaked towel at the tiled bath edge."
+    "animaCaption": "She sits sideways on a smooth soaking tub rim dipping a wooden ladle, looking down at ripples. A folded linen cloth on a cedar stool, amber pump bottles, and a tray anchor the corner. Condensation beads across clean ceramic tiles beside light bath foam and a small shelf clock. An aluminum rail and frosted door sit left, while a mirror and eucalyptus soften the right. Warm diffused light meets cool tile shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "folded linen cloth resting on slatted cedar stool",
+        "bbox": [
+          0.62,
+          0.08,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "minimalist amber pump bottles along tiled ledge",
+        "bbox": [
+          0.46,
+          0.68,
+          0.72,
+          0.9
+        ]
+      },
+      {
+        "caption": "frosted sliding partition softened by rising steam",
+        "bbox": [
+          0.09,
+          0.02,
+          0.6,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "makinohara_shouko_sfw_b8_05",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 56,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "makinohara_shouko_sfw_b8_05",
-    "title": "牧之原翔子 · 海堤长椅的柠檬汽水",
+    "title": "海堤长椅的柠檬汽水",
     "category": "海滨度假",
     "characterId": "makinohara_shouko",
     "outfitId": "sfw_beach",
-    "description": "翔子穿着浅蓝泳装外搭白色衬衫，坐在海堤长椅上把柠檬汽水递给镜头；她的长发被风吹向一侧，远处冲浪板与海鸟让这段休息显得明亮而安静。",
-    "location": "Shichirigahama seawall",
-    "action": "海堤长椅上递出柠檬汽水，长发被海风吹向一侧，安静看着明亮海岸",
+    "description": "晴朗的午后，她坐在七里滨海堤旁的木长椅上，轻握冰凉的柠檬汽水瓶，侧眸安静望着远方明亮的海岸线。",
+    "location": "七里滨海堤木长椅旁",
+    "action": "坐在海堤木长椅上，双手轻捧冰凉汽水瓶，安静眺望明亮海面",
     "timeOfDay": "日间",
-    "lighting": "bright afternoon haze over the horizon",
-    "camera": "medium shot, horizontal framing",
-    "mood": "把海边的安心递到镜头前",
+    "lighting": "明媚日光洒满海面与堤岸，微风吹动树影轻晃",
+    "camera": "斜侧三分之四角度，广角自然抓拍，清新景深",
+    "mood": "明朗、治愈、轻松惬意的海滨日间",
     "sceneTags": [
       "swimsuit",
       "pale_blue_swimsuit",
@@ -30,22 +30,39 @@
       "gentle_gaze",
       "afternoon_light"
     ],
-    "promptProse": "Shouko extends the lemon soda toward the viewer from the seawall bench, her hair blown to one side. Bright water behind her reflects through the bottle.",
+    "promptProse": "She sits comfortably on a weathered timber bench atop a concrete seawall, holding out a chilled glass bottle of sparkling lemon soda while looking out to the side toward the sunlit bay. Fine condensation trickles down the green glass label next to a small canvas tote bag resting beside her thigh on the slatted seat. A crumpled paper napkin, two smooth seashells, and a spare hair ribbon lie neatly near the corner of the bench. Along the left edge rises a painted railing overlooking coastal wildflowers, while glistening waves and distant green headlands stretch across the right background. Crisp daytime sunlight illuminates bright white seafoam against cool slatted bench shadows as gentle breeze moves nearby grass, captured from a candid three-quarter wide shot with soft depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "tote bag",
-      "lemon soda",
-      "bench",
-      "seawall",
-      "sitting",
-      "offering drink",
-      "wind",
-      "afternoon light",
-      "medium shot"
+      "sitting on bench",
+      "holding soda bottle",
+      "looking to the side",
+      "calm smile",
+      "seawall bench",
+      "lemon soda bottle",
+      "water condensation",
+      "canvas tote bag",
+      "wooden slats",
+      "seashells",
+      "paper napkin",
+      "hair ribbon",
+      "coastal railing",
+      "wildflowers",
+      "bright ocean waves",
+      "distant headlands",
+      "clear blue sky",
+      "seafoam",
+      "crisp daylight",
+      "cool shadows",
+      "sea breeze",
+      "candid angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "seaside promenade",
+      "photo background",
+      "refreshing mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -55,6 +72,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "She extends the lemon soda toward the viewer, hair blown to one side."
+    "animaCaption": "She sits on a weathered seawall bench holding a chilled lemon soda bottle, looking to the side across the bright coast. A canvas tote bag and condensation-beaded bottle rest on the wooden slats. Two smooth seashells, a paper napkin, and a small hair ribbon add light everyday clutter. A coastal railing and wildflowers frame the left while sparkling waves and distant headlands fill the right background. Bright midday sunlight contrasts with soft bench shadows as wind stirs coastal grass in a candid three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.85,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "chilled glass bottle of lemon soda",
+        "bbox": [
+          0.4,
+          0.44,
+          0.56,
+          0.56
+        ]
+      },
+      {
+        "caption": "canvas tote bag resting on the wooden bench",
+        "bbox": [
+          0.54,
+          0.12,
+          0.82,
+          0.3
+        ]
+      },
+      {
+        "caption": "bright ocean bay and distant green headland",
+        "bbox": [
+          0.16,
+          0.64,
+          0.6,
+          0.98
+        ]
+      }
+    ]
   }
 }

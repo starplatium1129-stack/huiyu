@@ -1,42 +1,94 @@
 {
   "kind": "blueprint",
   "id": "misuzu_breakwater_open_arms_flight_horizon",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2353,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "misuzu_breakwater_open_arms_flight_horizon",
     "characterId": "kamio_misuzu",
     "outfitId": "coastal_yellow_sundress",
-    "title": "神尾观铃 · 海天一色处的张臂飞翔",
+    "title": "神尾观铃 · 海堤尽头的海风远眺",
     "category": "假日出行",
-    "description": "长堤的尽头直插海中央，天地之间只有澄澈的碧蓝。观铃扔下草帽，踩在窄窄的水泥堤顶张开双臂，宛如一只即将振翅飞向长空的白色雏鸟，回眸露出毫无杂质的微笑。",
-    "recommendedSize": "832x1216",
-    "location": "narrow concrete sea embankment extending into the infinite sapphire ocean horizon",
-    "action": "观铃扔下草帽，踩在窄窄的水泥堤顶张开双臂，宛如一只即将振翅飞向长空的白色雏鸟",
+    "description": "延伸向蔚蓝海天一色处的水泥海堤上，她舒展双臂轻盈地坐在堤沿边缘，微仰起头迎着海风凝望辽阔地平线。",
+    "recommendedSize": "1536x960",
+    "location": "伸向无尽蔚蓝海洋地平线的窄长水泥防波堤",
+    "action": "坐在略窄的水泥堤沿边微仰起头迎风张开双臂，目光远眺海天交界的蔚蓝处",
     "timeOfDay": "afternoon",
-    "lighting": "brilliant azure daylight enveloping sea and sky into one seamless expanse of blue",
-    "camera": "cowboy_shot",
-    "mood": "神圣与快意",
-    "promptProse": "Balancing joyfully along the ocean seawall with arms outstretched, Misuzu turns with a breathtaking smile amidst endless blue sea and sky.",
+    "lighting": "清爽通透的盛夏午后日光，深蓝海面反射出细碎耀眼的银白波光",
+    "camera": "略低角度的斜后侧广角，突出海堤纵深感与浩瀚天空",
+    "mood": "自由、澄澈而隐含一丝辽远温柔的夏日午后",
+    "promptProse": "Sitting freely near the sun-warmed edge of a narrow concrete sea embankment, she raises her arms gently toward the rushing breeze while looking out across the endless sapphire horizon. A woven rattan bag rests beside a coiled mooring rope right on the weathered cement slab next to her. Coastal details include chalky white salt crust along the joints, a small faded tin of lemon drops, and scattered dry seagull feathers drifting near the lip. To the left, glistening ocean waves lap steadily against pale tetrapod blocks, while to the right towering white cumulus clouds rise above the curving coastal bay. Crisp afternoon sunshine sparkles across choppy silver crests as strong sea wind bends stray wisps of coastal grass, captured in a low-angle three-quarter candid wide shot with expansive depth of field.",
     "promptTokens": [
-      "seawall",
-      "ocean",
+      "concrete sea embankment",
+      "breakwater",
+      "sitting on ledge",
+      "looking away",
+      "arms raised",
+      "rattan bag",
+      "mooring rope",
+      "weathered cement",
+      "salt crust",
+      "candy tin",
+      "gull feathers",
+      "tetrapod blocks",
+      "sapphire ocean",
       "horizon",
-      "arms outstretched",
-      "balancing",
-      "radiant smile",
-      "wind blown dress",
-      "cowboy shot",
-      "sunlight",
-      "soft lighting"
+      "cumulus clouds",
+      "silver wave crests",
+      "sea breeze",
+      "summer afternoon",
+      "bright sunlight",
+      "clear blue sky",
+      "expansive composition",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "free mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Misuzu balancing on the breakwater with arms spread wide in the sea breeze.",
+    "animaCaption": "Sitting along the sun-warmed edge of a concrete sea embankment, she lifts her arms slightly into the breeze while looking toward the sapphire horizon. A woven rattan bag rests beside a coiled mooring rope on the weathered cement. Pale salt crust, a small candy tin, and loose gull feathers clutter the slab edge. Ocean waves lap against tetrapod blocks on the left, while tall cumulus clouds tower over the bay on the right. Crisp afternoon light sparkles across choppy waves in the strong wind, framed in a low-angle candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.2,
+      0.36,
+      0.8,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven rattan bag resting on concrete",
+        "bbox": [
+          0.7,
+          0.2,
+          0.84,
+          0.34
+        ]
+      },
+      {
+        "caption": "coiled mooring rope near embankment edge",
+        "bbox": [
+          0.72,
+          0.66,
+          0.88,
+          0.82
+        ]
+      },
+      {
+        "caption": "concrete tetrapod blocks along ocean waves",
+        "bbox": [
+          0.46,
+          0.04,
+          0.86,
+          0.2
+        ]
+      }
+    ]
   }
 }

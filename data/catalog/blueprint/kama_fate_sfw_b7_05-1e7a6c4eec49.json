@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "kama_fate_sfw_b7_05",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 299,
   "createdAt": null,
-  "updatedAt": "2026-11-02T05:05:48.579496300+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kama_fate_sfw_b7_05",
-    "title": "迦摩 · 银河海滩的冰镇果汁",
+    "title": "银河海滩的冰镇果汁",
     "category": "海滨度假",
     "characterId": "kama_fate",
     "outfitId": "sfw_beach",
-    "description": "迦摩以成年形态穿着黑红色泳装躺在星砂沙滩椅上，手边是被她嫌弃太甜的冰镇果汁；她用脚尖拨动发光贝壳，最后被远处的海豚跃起吸引，神情不自觉地柔软下来。",
-    "location": "celestial beach inside the Ooku universe",
-    "action": "星砂沙滩椅上嫌弃果汁太甜，见海豚跃起后不自觉露出柔软笑意",
+    "description": "梦幻璀璨的星砂海滩上，她斜倚在白色沙滩躺椅里，轻握插着吸管的冰镇果汁杯，侧脸望见远处跃出水面的海豚露出浅笑。",
+    "location": "梦幻璀璨的星砂银河海滩",
+    "action": "斜倚在白色沙滩躺椅上，手指轻晃果汁杯吸管，侧眸望向跃出水面的海豚",
     "timeOfDay": "日间",
-    "lighting": "bright cosmic noon with ruby water reflections",
-    "camera": "medium shot, horizontal framing",
-    "mood": "傲沉神明的意外休假",
+    "lighting": "星空海浪折射出瑰丽紫蓝微光，与躺椅旁的暖粉霞光温柔呼应",
+    "camera": "略高的斜侧三分之四广角抓拍，幻想感浅景深",
+    "mood": "梦幻、慵懒、悄然柔和下来的星夜海滩",
     "sceneTags": [
       "swimsuit",
       "resort_swimsuit",
@@ -30,22 +30,37 @@
       "soft_expression",
       "noon"
     ],
-    "promptProse": "Kama reclines with her rejected juice beside the beach chair, smiling at a dolphin leaping beyond the shore. Bright noon light scatters ruby reflections across the water.",
+    "promptProse": "She reclines lazily across a sleek white beach chair set upon glowing celestial star-sand, lightly swirling the straw inside a chilled fruit drink while looking away with a softened smile toward a distant leaping dolphin. Shimmering violet-blue tide sparkles gently beside a carved low table holding a frosted glass pitcher and a folded pale linen cloth. Scattered translucent star-pebbles, a tiny paper umbrella garnish, and a glossy seashell rest neatly on the tabletop corner. Lush glowing palm silhouettes frame the left horizon, while a sweeping starry galaxy arches brilliantly over glittering indigo waves to the right. Luminous nebula twilight blends gracefully against warm pink horizon reflections as faint stardust drifts downward, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "juice",
-      "deck chair",
-      "beach",
-      "dolphin",
-      "medium shot",
-      "reclining",
-      "smile",
-      "sunlight",
-      "water reflection"
+      "reclining in beach chair",
+      "holding iced juice",
+      "looking away",
+      "soft smile",
+      "celestial star-sand beach",
+      "glowing galaxy sky",
+      "white beach chair",
+      "chilled fruit drink",
+      "striped straw",
+      "frosted glass pitcher",
+      "folded linen cloth",
+      "star pebbles",
+      "paper drink umbrella",
+      "shiny seashell",
+      "palm silhouettes",
+      "shimmering indigo waves",
+      "violet nebula light",
+      "pink horizon glow",
+      "drifting stardust",
+      "fantasy coastline",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "dreamy atmosphere",
+      "serene night"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -55,6 +70,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "The juice rests beside her chair as she smiles at the dolphin leaping beyond the shore."
+    "animaCaption": "She reclines lazily on a white chair over glowing star-sand, holding a cold fruit drink while looking away with a soft smile toward the sea. A low table with a frosted pitcher and folded linen cloth rests beside her. Tiny star-pebbles, a drink umbrella, and a shiny seashell add delicate clutter. Palm silhouettes border the left edge while a brilliant galaxy arcs above shimmering indigo waves on the right. Luminous violet nebula light contrasts with soft pink reflections in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "chilled fruit drink and pitcher on low table",
+        "bbox": [
+          0.56,
+          0.64,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "glowing palm silhouettes along left horizon",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "sweeping galaxy arching over indigo waves",
+        "bbox": [
+          0.06,
+          0.56,
+          0.44,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "waguri_rain_shelter_hot_cocoa",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1507,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "waguri_rain_shelter_hot_cocoa",
-    "title": "和栗薰子 · 雨檐下慢慢变暖的双手",
+    "title": "雨檐下慢慢变暖的双手",
     "category": "专属羁绊",
     "characterId": "waguri_kaoruko",
     "outfitId": "official_chidori_uniform",
-    "description": "放学后遇雨，薰子穿整齐的校园制服坐在店铺屋檐下，用双手抱住一杯热可可。她拢好黑紫色发丝，看看雨滴沿伞尖落下，蓝眼里的神情渐渐安定；书包和合拢的伞都靠在身旁。",
-    "location": "放学路上的店铺屋檐",
-    "action": "双手捧住热可可，看着伞尖滴落的雨水渐渐放松。",
+    "description": "傍晚细雨绵绵，她在街角店铺屋檐下的木凳上坐着，双手捧住纸杯热可可，目光落在雨滴落下的水洼上。",
+    "location": "街角店铺雨檐下",
+    "action": "坐在木质长凳上双手捧着温热纸杯，侧目静看屋檐滴落的雨水与路面反光。",
     "timeOfDay": "evening",
-    "lighting": "soft reflected shop light",
-    "camera": "medium shot",
-    "mood": "屋檐避雨、小确幸",
+    "lighting": "店内透出暖橙色橱窗光，映亮潮湿的屋檐与冷蓝色雨幕。",
+    "camera": "低角度侧向三分之二广角，自然景深",
+    "mood": "温柔、宁静、微暖",
     "sceneTags": [
       "shop_awning",
       "bench",
@@ -32,22 +32,39 @@
       "shop_light",
       "medium_shot"
     ],
-    "promptProse": "She cups the hot cocoa in both hands under the shop eaves, watching rain drip from the folded umbrella propped beside her schoolbag.",
+    "promptProse": "She sits on a weathered wooden bench beneath a narrow shop awning, looking down to the side at silver raindrops splashing off the curb while warming her hands around a paper cup of hot cocoa. Beside her sits a clear plastic umbrella leaning against the storefront glass next to a folded canvas tote bag. A damp receipt flutters near a wicker basket of flyers, while a small puddle collects dark fallen leaves near her feet. On the left, a glowing bakery display window frames warm pastry trays, and on the right, a rain-slicked shopping lane recedes beneath misty streetlights. Warm amber window light contrasts with cool slate rain as droplets streak down in a low-angle wide shot, candid angled framing, depth of field.",
     "promptTokens": [
-      "cocoa",
-      "closed umbrella",
-      "rain",
-      "bench",
-      "medium shot",
-      "holding cup",
-      "both hands",
-      "folded umbrella",
-      "schoolbag",
-      "sunlight",
-      "soft lighting"
+      "sitting",
+      "looking to the side",
+      "wooden bench",
+      "shop awning",
+      "paper cup",
+      "hot cocoa",
+      "clear umbrella",
+      "canvas tote bag",
+      "bakery display window",
+      "pastry trays",
+      "flyer basket",
+      "damp receipt",
+      "fallen leaves",
+      "shallow puddle",
+      "wet pavement",
+      "raindrops",
+      "rainy evening",
+      "streetlights",
+      "warm amber glow",
+      "cool blue rain",
+      "misty street",
+      "storefront glass",
+      "quiet alley",
+      "reflections",
+      "depth of field",
+      "low-angle wide shot",
+      "candid angled framing",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -55,6 +72,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The folded umbrella leans beside her schoolbag under the shop eaves."
+    "animaCaption": "She sits on a wooden bench under a shop awning, looking down to the side while cradling a warm paper cup of hot cocoa. A clear umbrella leans against the glass beside a folded canvas tote. A damp receipt, flyer basket, and fallen leaves cluster near a shallow puddle. A glowing bakery window sits on the left, while a wet lane stretches beneath streetlights on the right. Warm window light meets cool rain droplets in a low-angle wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.2,
+      0.25,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear plastic umbrella leaning on glass",
+        "bbox": [
+          0.42,
+          0.56,
+          0.86,
+          0.72
+        ]
+      },
+      {
+        "caption": "warm illuminated bakery display window",
+        "bbox": [
+          0.16,
+          0.04,
+          0.7,
+          0.3
+        ]
+      },
+      {
+        "caption": "wicker flyer basket on wet stoop",
+        "bbox": [
+          0.64,
+          0.68,
+          0.84,
+          0.82
+        ]
+      }
+    ]
   }
 }

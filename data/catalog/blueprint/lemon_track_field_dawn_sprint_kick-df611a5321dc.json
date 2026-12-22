@@ -1,44 +1,94 @@
 {
   "kind": "blueprint",
   "id": "lemon_track_field_dawn_sprint_kick",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2595,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "lemon_track_field_dawn_sprint_kick",
-    "title": "烧盐柠檬 · 破晓跑道的弯道全速冲刺",
+    "title": "烧盐柠檬 · 破晓跑道的系带起跑",
     "category": "校园日常",
     "outfitId": "track_and_field_athletic_wear",
-    "description": "石蕗高中田径场红色塑胶跑道上，清晨第一道朝阳穿透薄雾。柠檬在弯道全力加速冲刺，健美小麦色肌肤与马甲线在晨曦中生辉，飞扬的泥土与汗珠折射金色朝芒。",
-    "location": "sunlit red running track curve around high school sports stadium with morning dew",
-    "action": "柠檬在弯道全力加速冲刺，健美小麦色肌肤与马甲线在晨曦中生辉，飞扬的泥土与汗珠折射金色朝芒",
+    "description": "晨露未干的红土跑道弯道上，她低身蹲踞在白线起跑器前，双手撑住微凉塑胶跑道调整姿态，目光专注锁定前方伸展的弯道弧线。",
+    "location": "晨光初露、白线清晰的高校红色塑胶跑道弯道",
+    "action": "屈膝单手扶地低姿蹲伏在起跑线前，身体蓄势微倾，目光坚定盯向前方弯道尽头",
     "timeOfDay": "清晨",
-    "lighting": "初升朝阳金光逆射与薄雾丁达尔光",
-    "camera": "wide dynamic sports action shot",
-    "mood": "元气健美",
-    "promptProse": "Lemon sprints powerfully around the curved running track in the golden morning mist, her toned tanned skin glistening with sweat in the sunrise.",
+    "lighting": "低平破晓金阳斜切草坪与跑道，晨露泛起清透微光与拉长的清晨暗影",
+    "camera": "略低贴地侧斜广角取景，顺白线弧度拉出强劲速度透视",
+    "mood": "昂扬、清爽、破晓操场满溢的青春活力",
+    "promptProse": "She crouches low in a coiled starting stance along the white painted curve of a dew-damp red running track at dawn, looking sharply ahead down the sunlit lane while pressing both fingertips firmly onto textured rubber turf. An old aluminum starting block rests anchored just behind her feet beside a plastic sports bottle and a rolled cloth resting on green grass. Scattered damp grass blades, chalk dust smudges, and tiny sparkling dew beads dust the bright white lane markings. A metal bleacher frame and tall chain-link fence border the left field edge, while hazy school buildings glow golden across the far right horizon. Low warm sunrise rays cut crisp long shadows across cool dawn dew as morning mist lifts gently, captured in a dynamic low-angle candid wide shot.",
     "promptTokens": [
-      "running track",
-      "sports field",
-      "stadium stands",
+      "crouching",
+      "starting stance",
+      "looking forward",
+      "off-camera gaze",
+      "red running track",
+      "white lane lines",
+      "aluminum starting block",
+      "textured rubber",
+      "plastic sports bottle",
+      "rolled cloth",
+      "green infield grass",
       "morning dew",
-      "sunbeams",
-      "sprinting",
-      "dynamic running pose",
-      "sweat droplet",
-      "determined smile",
-      "backlight",
-      "morning sun",
-      "wide shot"
+      "chalk dust",
+      "grass blades",
+      "metal bleachers",
+      "chain-link fence",
+      "school buildings",
+      "morning mist",
+      "low golden sunrise",
+      "long shadows",
+      "cool dawn air",
+      "vivid warm light",
+      "low-angle view",
+      "candid wide shot",
+      "depth of field",
+      "energetic mood",
+      "photo background"
     ],
-    "animaCaption": "Early morning rays pierce the stadium mist as her athletic stride kicks up track dust.",
+    "animaCaption": "She crouches low in a starting stance on a dewy red running track at dawn, looking forward down the lane with fingertips braced on textured rubber. An aluminum starting block rests behind her beside a sports bottle on damp grass. Loose grass blades, chalk smudges, and morning dew beads mark the white lane lines. Bleachers and fencing frame the left edge while school buildings glow golden right. Warm low sunrise rays cast long crisp shadows through lifting morning mist, framed in a low-angle candid wide shot.",
     "characterId": "yakishio_lemon",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.84,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "aluminum track starting block anchored tightly along white lines",
+        "bbox": [
+          0.62,
+          0.1,
+          0.86,
+          0.3
+        ]
+      },
+      {
+        "caption": "clear plastic sports bottle resting on damp green infield grass",
+        "bbox": [
+          0.64,
+          0.68,
+          0.86,
+          0.86
+        ]
+      },
+      {
+        "caption": "low sunlit metal bleacher frame along the misty left edge",
+        "bbox": [
+          0.16,
+          0.04,
+          0.48,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,43 +1,91 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_osmanthus_tree_sacred_vow",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1998,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "alice_sao_osmanthus_tree_sacred_vow",
     "characterId": "alice_sao",
     "title": "爱丽丝 · 金木樨树下的圣剑守护",
     "outfitId": "golden_integrity_knight_armor",
     "category": "骑士信仰",
-    "description": "盛开着满树芬芳的黄金金木樨树下，爱丽丝身披白金战甲与纯白披风，手按金木樨之剑剑柄，金色花瓣如雨洒落，气势威严圣洁。",
-    "recommendedSize": "832x1216",
-    "location": "cathedral courtyard with osmanthus tree",
-    "action": "身披白金战甲与纯白披风，手按金木樨之剑剑柄，金色花瓣如雨洒落，气势威严圣洁",
+    "description": "阳光洒落的圣殿中庭金木樨树下，她单膝跪坐在飘满金瓣的石台边，双手轻抚古剑剑柄低头默誓。",
+    "recommendedSize": "1536x960",
+    "location": "古圣堂石砌中庭，高耸的金木樨树随风洒下金色花雨",
+    "action": "单膝轻跪于青石台阶前，双手按在抵在地面的金色剑柄上，低头静默",
     "timeOfDay": "day",
-    "lighting": "glorious golden daylight cascading through blooming golden blossom boughs",
-    "camera": "medium_shot",
-    "mood": "神圣纯洁",
-    "promptProse": "Beneath a grand blooming osmanthus tree showering fragrant golden petals, Alice stands poised in her ornate Integrity Knight armor, resting her hand upon her sacred blade.",
+    "lighting": "纯净金色阳光穿过树冠倾泻而下，照亮飞舞花瓣与剑身微光",
+    "camera": "略低的四分之三广角取景，凸显巨树树冠、石拱长廊与花瓣雨景",
+    "mood": "圣洁、庄严、宁静而充满骑士信仰",
+    "promptProse": "She kneels gracefully on one knee atop sunlit flagstone beneath an ancient flowering osmanthus tree, resting both hands steadily atop the ornate golden hilt of a grounded sword while looking down in quiet resolve. Drifting amber petals blanket the smooth stone step beside a carved bronze incense brazier and a small fallen branch. Scattered moss tufts and pale stone seams trace the sunlit courtyard edge near her feet. Vaulted cathedral arches and carved limestone pillars run steadily down the left cloister, while radiant golden branches and sunlit mist rise skyward across the right background. Warm afternoon light bursts cleanly through cool shadowed stone arches as golden blossoms drift diagonally in a slightly low three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "braid",
-      "holding sword",
-      "tree",
-      "flowers",
-      "falling petals",
-      "day",
-      "medium shot",
-      "sunlight",
-      "warm lighting"
+      "kneeling",
+      "looking down",
+      "off-camera gaze",
+      "osmanthus tree",
+      "golden flower petals",
+      "drifting petals",
+      "ornate golden sword",
+      "stone sword hilt",
+      "cathedral courtyard",
+      "flagstone steps",
+      "bronze brazier",
+      "fallen branch",
+      "moss seams",
+      "limestone pillars",
+      "vaulted arches",
+      "cloister corridor",
+      "golden afternoon sunlight",
+      "cool stone shadows",
+      "sunbeams",
+      "sacred atmosphere",
+      "slightly low angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "fantasy courtyard"
     ],
-    "animaCaption": "Alice standing resolutely in golden armor beneath blooming osmanthus petals.",
+    "animaCaption": "She kneels on one knee beneath a towering osmanthus tree, clasping the ornate hilt of a grounded golden sword while looking down quietly. Fallen golden petals cover the flagstone steps beside a carved bronze brazier and a slender twig. Soft moss seams thread between bright stone tiles along the courtyard edge. Vaulted limestone arches line the left cloister while sweeping golden foliage fills the misty right sky. Radiant sunbeams slice through cool cathedral shadows as petals swirl gently in a slightly low three-quarter candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "negativeTokens": []
+    "negativeTokens": [],
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "vaulted limestone cathedral arches on left",
+        "bbox": [
+          0.1,
+          0.04,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "bronze brazier resting on petal-strewn stone",
+        "bbox": [
+          0.64,
+          0.66,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "towering golden osmanthus canopy glowing bright",
+        "bbox": [
+          0.09,
+          0.62,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

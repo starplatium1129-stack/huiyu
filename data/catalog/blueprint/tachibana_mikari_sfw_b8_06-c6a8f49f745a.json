@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "tachibana_mikari_sfw_b8_06",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1680,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "tachibana_mikari_sfw_b8_06",
-    "title": "橘美花莉 · 巧克力盒上的蝴蝶结",
+    "title": "橘美花莉 · 包装角落的蝴蝶结丝带",
     "category": "日常生活",
     "characterId": "tachibana_mikari",
     "outfitId": "sfw_refined_daily",
-    "description": "美花莉穿灰粉针织衫和象牙白半围裙坐在餐桌前，用细缎带给巧克力盒打结。栗棕色的长发在两侧各扎着小蝴蝶结垂在胸前。她发现缎带两边长短不一，抿起嘴唇拆开重来；桌上散落的备选小盒见证了这份专一的深情。",
+    "description": "午后暖阳洒落的餐桌一角，她微倾着身子坐在木椅上，指尖专注地拆开不对称的缎面丝带并重新系紧，目光紧紧落在精致的巧克力礼盒上。",
     "location": "餐桌包装小角落",
-    "action": "拆开不对称的蝴蝶结，认真重新系好，粉眸专注",
+    "action": "坐在午后采光良好的餐桌前微微低头，灵巧双手正在重新系好巧克力礼盒上的红色丝带蝴蝶结，神情认真细腻。",
     "timeOfDay": "afternoon",
-    "lighting": "soft afternoon window light",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常",
+    "lighting": "柔和明亮的午后窗光斜铺木质餐桌，在丝带光泽、礼盒烫金边与玻璃花瓶上折射出温润亮点。",
+    "camera": "略高斜侧广角抓拍，前景点缀散落丝带与剪刀，突出手作温度。",
+    "mood": "用心、甜美、细腻",
     "sceneTags": [
       "gift_wrapping",
       "ribbon",
@@ -33,27 +33,41 @@
       "afternoon",
       "medium_shot"
     ],
-    "promptProse": "Seated at the dining table, Mikari reties the chocolate box ribbon when its ends fall unevenly, afternoon light crossing the spare boxes.",
+    "promptProse": "She sits leaning gently forward at a sunlit wooden dining table corner, looking down intently while carefully re-tying a crimson satin ribbon bow across a small cream chocolate gift box. Polished craft scissors, a spool of gold-edged ribbon, and a square greeting card rest neatly beside the box on the warm oak surface. Curled ribbon trimmings, a tiny strip of clear tape, and faint wrapping paper creases add authentic handmade charm. A bright sheer-curtained window fills the left side, a simple glass vase with one white tulip rests to the right, and soft domestic shelving blurs into the sunlit rear. Golden afternoon daylight brightens gentle indoor shadows as crisp specular highlights gleam on satin in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "sitting",
-      "at table",
-      "tying ribbon",
-      "chocolate box",
-      "gift box",
-      "ribbon",
-      "concentrating",
+      "sitting at table",
+      "leaning forward",
       "looking down",
-      "dining room",
-      "table",
-      "indoors",
-      "afternoon",
-      "window light",
-      "soft lighting",
-      "medium shot",
-      "three-quarter view"
+      "off-camera gaze",
+      "tying ribbon",
+      "satin ribbon bow",
+      "chocolate gift box",
+      "craft scissors",
+      "ribbon spool",
+      "greeting card",
+      "oak dining table",
+      "wrapping paper",
+      "ribbon scraps",
+      "clear tape",
+      "sheer curtains",
+      "sunlit window",
+      "glass vase",
+      "white tulip",
+      "domestic shelves",
+      "afternoon daylight",
+      "warm oak tones",
+      "satin highlights",
+      "soft shadows",
+      "handmade charm",
+      "photo background",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "sweet mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -61,6 +75,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Leaning over the dining table in soft afternoon window light, she purses her lips in focus while retying a satin bow on a chocolate box. Spare gift boxes rest scattered beside her elbows."
+    "animaCaption": "Leaning forward at a sunlit dining table corner, she looks down intently while carefully re-tying a crimson ribbon bow on a chocolate gift box. Craft scissors, a ribbon spool, and a greeting card sit neatly on the oak tabletop. Curled ribbon scraps and creased wrapping paper add authentic handmade clutter. A bright curtained window sits left, a tulip vase rests right, and soft shelving fades behind. Warm afternoon daylight glistens off satin fabric in a gentle elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "cream chocolate gift box tied with crimson satin ribbon on table",
+        "bbox": [
+          0.6,
+          0.61,
+          0.86,
+          0.85
+        ]
+      },
+      {
+        "caption": "craft scissors and spool of gold-edged ribbon beside greeting card",
+        "bbox": [
+          0.62,
+          0.08,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "clear glass vase holding single white tulip in soft window light",
+        "bbox": [
+          0.16,
+          0.72,
+          0.56,
+          0.92
+        ]
+      }
+    ]
   }
 }

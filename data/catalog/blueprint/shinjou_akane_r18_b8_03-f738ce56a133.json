@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_r18_b8_03",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1551,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "shinjou_akane_r18_b8_03",
-    "title": "新条茜 · 粘土台毛衣被美工刀划破的走光事故",
+    "title": "新条茜 · 深夜粘土工作台的雕刻瞬间",
     "category": "更衣事故",
     "characterId": "shinjou_akane",
-    "description": "雕刻怪兽粘土时不慎划破了毛衣下摆与内衣吊带。茜一手按在粘土屑横飞的桌面上，毛衣侧边完全撕裂开，从胸侧到大腿根部的白皙软肉一览无遗，粉嫩乳晕在破口边缘若隐若现。她侧脸回头，赤瞳里闪烁着危险的病态光芒——「被划破了呢……要不要干脆……全部割开给你看？」",
-    "location": "制作台前·深夜",
-    "action": "撑粘土台塌腰回眸毛衣侧裂露侧乳，赤瞳狂气浅笑，指尖摩挲破口挑衅",
+    "description": "深夜安静的桌面模型工坊内，她伏倚在亮着台灯的粘土台旁，专注用雕刻刀细修怪兽小样。",
+    "location": "堆满工具与素模的深夜模型制作台，暖黄台灯照亮桌面",
+    "action": "俯身倚靠在粘土工作台边，指尖稳持雕刻工具，低头专注端详模型轮廓",
     "timeOfDay": "night",
-    "lighting": "warm_cinematic_lighting",
-    "camera": "intimate horizontal medium shot",
-    "mood": "意外失控与羞赧",
+    "lighting": "暖黄机械台灯形成聚焦亮区，房间其余角落浸在清冷蓝夜暗调中",
+    "camera": "略高的四分之三广角取景，凸显散落桌面工具与聚焦光影层次",
+    "mood": "专注、神秘、略带顽皮与安静沉浸感的深夜",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -30,29 +30,37 @@
       "torn_sweater",
       "open_clothes"
     ],
-    "promptProse": "Akane braces one hand on the clay bench, the other at her cut sweater seam, looking back; the modeling knife lies on the work surface.",
+    "promptProse": "She leans her forearms lightly across a cluttered late-night sculpting table, rotating a small clay miniature carefully while looking down at crisp carved ridges under a bright desk lamp. A green self-healing cutting mat, steel sculpting knives, and small jars of matte primer crowd the illuminated wooden center. Stray clay curls, a folded linen cloth, and fine sanding strips scatter across the edges near a half-empty glass mug. Stacked plastic storage bins and reference sketchbooks line the dark left shelving, while a dim window reflecting city nightlights and soft curtains recedes into the right background. Sharp warm lamp illumination cuts dramatically against cool midnight blue shadows as fine clay dust drifts in a slightly elevated three-quarter candid wide shot with creamy depth of field.",
     "promptTokens": [
-      "adult",
-      "1girl",
-      "solo",
-      "lavender sweater",
-      "torn clothes",
-      "sideboob",
-      "bare hips",
-      "bent over",
-      "looking back",
-      "modeling knife on workbench",
-      "clay",
-      "workshop",
-      "drop shoulder",
-      "ribbed hem",
-      "hand on bench",
-      "hand on sweater",
-      "modeling knife",
-      "warm lighting"
+      "leaning on desk",
+      "looking down",
+      "off-camera gaze",
+      "sculpting workbench",
+      "clay miniature",
+      "green cutting mat",
+      "metal sculpting knives",
+      "desk lamp",
+      "primer jars",
+      "clay shavings",
+      "sanding strips",
+      "folded linen cloth",
+      "ceramic mug",
+      "storage bins",
+      "reference sketchbooks",
+      "night window",
+      "dim curtains",
+      "warm amber spotlight",
+      "cool blue shadows",
+      "late night studio",
+      "fine dust particles",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -65,6 +73,41 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "The modeling knife stays on the work surface beside her braced hand."
+    "animaCaption": "She leans across a late-night sculpting table, holding a small clay miniature while looking down under a focused desk lamp. A green cutting mat, metal sculpting tools, and primer jars cover the bright center surface. Tiny clay shavings, sanding strips, and a folded linen cloth scatter beside a ceramic mug. Stacked storage drawers and sketchbooks anchor the shadowy left wall while a dim night window glows softly on the right. Warm amber task lighting contrasts with cool blue night shadows as dust drifts softly in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "adjustable desk lamp casting bright amber cone",
+        "bbox": [
+          0.1,
+          0.64,
+          0.44,
+          0.9
+        ]
+      },
+      {
+        "caption": "green cutting mat with sculpting knives and jars",
+        "bbox": [
+          0.6,
+          0.28,
+          0.88,
+          0.66
+        ]
+      },
+      {
+        "caption": "stacked storage bins and sketchbooks on shelf",
+        "bbox": [
+          0.14,
+          0.04,
+          0.62,
+          0.26
+        ]
+      }
+    ]
   }
 }

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "misaki_bridal_vow_white_chapel",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 406,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "捧白纱花束立于圣堂，星瞳湿润含笑",
+    "action": "侧靠圣堂白色雕花石柱，低头轻抚手中白花花束的缎带与花瓣",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "wide shot",
+    "camera": "略微低角度的四分之三广角取景，凸显圣堂拱顶与花束细腻质感",
     "category": "圣洁花嫁",
     "characterId": "shokuhou_misaki",
     "coverageTags": [
@@ -17,29 +17,46 @@
       "iconic",
       "romance"
     ],
-    "description": "女王蜂第一次没有使用任何能力，就得到了全场的心。纯白婚纱与头纱之下，星形的瞳孔罕见地湿润——「本小姐明明……可以操纵所有人的心……可你的这份心意，是怎么都无法被操纵的……所以、所以本小姐宣布：这份心理掌握，对你永久失效——因为根本不需要。」",
+    "description": "纯白大理石小圣堂的长椅过道旁，她轻靠着雕花石柱微微低头，双手托起洁白花束。",
     "id": "misaki_bridal_vow_white_chapel",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "圣堂彩窗折射的圣洁光柱",
-    "location": "学园都市小圣堂",
-    "mood": "女王真心、泪光圣洁",
+    "lighting": "高耸彩绘花窗透过纯净正午日光，在地面大理石投射柔和光斑",
+    "location": "纯白大理石圣堂，彩绘高窗洒下柔和正午光束",
+    "mood": "圣洁、纯净、带着柔和期待的午间",
     "negativeTokens": [
       "power gesture"
     ],
     "outfitId": "sfw_white_bridal_gown",
-    "promptProse": "She holds the white bouquet in both hands and smiles through tears toward the viewer, colored beams from the chapel's stained-glass windows crossing her veil.",
+    "promptProse": "She leans gently beside a fluted white marble column inside a luminous small chapel, cradling a lush bouquet of white roses and lilies while looking down at the delicate petals. Polished wooden pew rails extend smoothly toward the foreground past a ceramic vase holding fresh greenery and a brass candle holder. Scattered stray white petals, a cream ribbon spool, and a folded linen cloth rest quietly along the cool marble bench ledge beside her. Sun-dappled stained glass arches rise along the left wall, while gilded altar candle stands and soft radiant light fill the distant background on the right. Crisp midday shafts of white sunlight mix with delicate pastel glass reflections as floating dust glints softly in a slightly low three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "bouquet",
-      "chapel",
-      "stained glass",
-      "holding bouquet",
-      "both hands",
-      "tears",
-      "smile",
-      "light rays",
-      "wide shot"
+      "leaning against pillar",
+      "looking down",
+      "off-camera gaze",
+      "white marble chapel",
+      "fluted marble column",
+      "white floral bouquet",
+      "white roses",
+      "lilies",
+      "wooden pew benches",
+      "stained glass windows",
+      "brass candle holder",
+      "ceramic vase",
+      "fallen white petals",
+      "cream ribbon",
+      "folded linen cloth",
+      "marble floor reflections",
+      "gilded altar",
+      "tall vaulted arches",
+      "midday light shafts",
+      "pastel glass glow",
+      "floating dust motes",
+      "slightly low angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "serene atmosphere"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "wedding_dress",
@@ -52,7 +69,42 @@
       "romance"
     ],
     "timeOfDay": "婚礼正午",
-    "title": "食蜂操祈 · 星瞳花嫁的誓约",
-    "animaCaption": "Both hands hold the bouquet beneath colored light crossing her chapel veil."
+    "title": "食蜂操祈 · 圣堂白花与正午微光",
+    "animaCaption": "She leans beside a fluted marble column inside a bright white chapel, cradling a white floral bouquet while looking down at the blossoms. Smooth wooden pews frame the foreground beside a ceramic greenery vase and brass candle stand. Fallen white petals, a ribbon spool, and a folded linen cloth rest along the cool stone bench edge. Tall stained-glass arches rise across the left wall while soft golden altar light glows far to the right. Pure midday sunlight blends with soft pastel glass reflections as dust glints gently in a slightly low three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall stained glass window casting pastel glow",
+        "bbox": [
+          0.09,
+          0.06,
+          0.56,
+          0.3
+        ]
+      },
+      {
+        "caption": "wooden pew benches extending into foreground",
+        "bbox": [
+          0.6,
+          0.66,
+          0.9,
+          0.96
+        ]
+      },
+      {
+        "caption": "brass candle stands glowing near altar",
+        "bbox": [
+          0.22,
+          0.72,
+          0.52,
+          0.92
+        ]
+      }
+    ]
   }
 }

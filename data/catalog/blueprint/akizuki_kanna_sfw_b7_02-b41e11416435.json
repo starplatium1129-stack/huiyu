@@ -1,43 +1,60 @@
 {
   "kind": "blueprint",
   "id": "akizuki_kanna_sfw_b7_02",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1153,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "坐在休息室沙发上双手捧着误触后的手机，低头微微鞠躬道歉",
+    "action": "坐在布艺沙发上双手捧着智能手机，微微低头认真辨认屏幕。",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot",
+    "camera": "略高侧向广角构图，清爽浅景深",
     "category": "日常生活",
     "characterId": "akizuki_kanna",
     "coverageTags": [
       "daily"
     ],
-    "description": "休息室的沙发上，她双手捧着刚误触弹出通知的智能手机，低头向它微微鞠躬道歉；一根手指还犹豫地停在屏幕边缘，神情认真又窘迫。",
+    "description": "日间咖啡馆员工休息室的布艺沙发上，她微低着头双手捧着亮屏智能手机，略显认真地研究屏幕上的误触界面。",
     "id": "akizuki_kanna_sfw_b7_02",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "soft_light",
-    "location": "咖啡馆员工休息沙发",
-    "mood": "自然日常",
+    "lighting": "百叶窗筛入明亮柔和的自然日光，照亮沙发织物纹理与桌面茶具。",
+    "location": "咖啡馆员工休息室布艺沙发",
+    "mood": "认真、笨拙、温暖",
     "negativeTokens": [],
     "outfitId": "sfw_break",
-    "promptProse": "She holds the phone in both hands and gives it an apologetic little bow after an accidental tap. Screen light catches her hesitant fingertip.",
+    "promptProse": "She sits slightly forward on a plush olive fabric sofa in a cozy break room, looking down intently as she holds a glowing smartphone carefully with both hands. A low birch coffee table holds a small ceramic mug, a tiny printed manual folded open, and a plate with two butter cookies. Beside the sofa armrest rests a neat wicker basket of spare cloths, a clipped clipboard, and a small ballpoint pen near her feet. On the left, slatted blinds cast soft parallel bands across cream plaster walls, while a cork noticeboard and potted monstera frame the doorway on the right. Bright filtered daylight meets gentle shadowed corners as steam curls from the mug in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "indoors",
-      "sofa",
       "sitting",
+      "looking down",
+      "fabric sofa",
       "smartphone",
-      "medium shot",
-      "holding phone",
-      "both hands",
-      "bowed head",
-      "sheepish smile",
-      "screen light",
-      "soft lighting"
+      "coffee table",
+      "ceramic mug",
+      "rising steam",
+      "printed manual",
+      "butter cookies",
+      "ceramic plate",
+      "wicker basket",
+      "clipboard",
+      "ballpoint pen",
+      "slatted blinds",
+      "cream wall",
+      "cork noticeboard",
+      "potted monstera",
+      "break room",
+      "wood grain",
+      "filtered daylight",
+      "light stripes",
+      "soft shadows",
+      "cozy interior",
+      "daytime",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "break_room",
@@ -52,7 +69,42 @@
       "medium_shot"
     ],
     "timeOfDay": "日间",
-    "title": "明月栞那 · 智能手机苦战中",
-    "animaCaption": "She gives the phone a small apologetic bow after an accidental tap."
+    "title": "休息室沙发上的手机苦战",
+    "animaCaption": "She sits slightly forward on an olive fabric sofa, looking down carefully while holding a glowing smartphone with both hands. A birch coffee table holds a ceramic mug, open manual, and two butter cookies. A wicker basket, clipped clipboard, and ballpoint pen rest nearby. Slatted blinds stripe the left wall, while a corkboard and potted monstera stand on the right. Bright filtered daylight illuminates rising mug steam in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "birch coffee table with mug and cookies",
+        "bbox": [
+          0.6,
+          0.56,
+          0.86,
+          0.88
+        ]
+      },
+      {
+        "caption": "cork noticeboard and potted monstera",
+        "bbox": [
+          0.14,
+          0.72,
+          0.64,
+          0.96
+        ]
+      },
+      {
+        "caption": "slatted window blinds casting light stripes",
+        "bbox": [
+          0.1,
+          0.04,
+          0.58,
+          0.24
+        ]
+      }
+    ]
   }
 }

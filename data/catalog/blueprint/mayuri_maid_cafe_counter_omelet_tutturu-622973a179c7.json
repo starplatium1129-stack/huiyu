@@ -1,44 +1,93 @@
 {
   "kind": "blueprint",
   "id": "mayuri_maid_cafe_counter_omelet_tutturu",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2569,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "mayuri_maid_cafe_counter_omelet_tutturu",
-    "title": "椎名真由理 · MayQueen餐台前的嘟嘟噜爱心",
+    "title": "椎名真由理 · 咖啡厅木吧台的爱心蛋包",
     "category": "校园日常",
     "outfitId": "maid_mayqueen_uniform",
-    "description": "秋叶原MayQueen女仆咖啡厅温馨木质吧台前，真由理端着绘有番茄酱爱心的蛋包饭，歪头轻眨单眼展露招牌微笑，猫耳发箍在暖色调吊灯下格外俏皮。",
-    "location": "cozy vintage maid cafe counter adorned with lace placemats and floral teacups",
-    "action": "秋叶原MayQueen女仆咖啡厅温馨木质吧台前，真由理端着绘有番茄酱爱心的蛋包饭",
+    "description": "温馨复古的咖啡厅木质吧台后，她轻倚在柜台边双手捧着画有爱心番茄酱的蛋包饭白瓷盘，低头微笑打量盘缘精致刺绣餐垫。",
+    "location": "刺绣餐垫与花纹茶杯点缀的复古温馨咖啡厅吧台",
+    "action": "略微前倾轻倚木质吧台，双手稳稳托着热腾腾的蛋包饭白盘，低眸露出柔和满足的笑容",
     "timeOfDay": "下午",
-    "lighting": "复古咖啡馆暖金吊灯与桌上小台灯",
-    "camera": "wide medium shot",
-    "mood": "甜美可爱",
-    "promptProse": "Mayuri presents a fluffy omurice decorated with a ketchup heart at the maid cafe counter, tilting her head with a sunny, cheerful wink.",
+    "lighting": "暖黄吊灯直照木纹吧台与金黄蛋皮，后排玻璃柜与窗边流露清亮午后光",
+    "camera": "略高侧斜宽幅取景，沿吧台纵深收入花杯与咖啡机",
+    "mood": "明亮、甜暖、午后咖啡厅的治愈日常",
+    "promptProse": "She leans cheerfully against the polished edge of a cozy wooden cafe counter decorated with delicate floral teacups, looking downward smiling gently as she sets down a warm white plate of omelet rice topped with a ketchup heart. A shiny chrome espresso machine steams softly nearby beside stacked porcelain saucers and a small glass syrup dispenser. Folded paper napkins, wooden condiment caddies, and tiny sugar packets clutter the warm varnished bar surface. Tall sunlit storefront windows frame the left cafe corner, while chalkboard drink menus and warm hanging pendant lights stretch along the right wall. Golden pendant light blends softly with cool afternoon window bounce as delicate steam rises from the dish, captured in a slightly elevated candid wide shot.",
     "promptTokens": [
-      "maid cafe",
-      "cafe counter",
-      "plate of food",
-      "omurice",
-      "ketchup art",
-      "holding plate",
-      "cat ears",
-      "head tilt",
-      "wink",
-      "cheerful smile",
-      "warm lighting",
-      "wide shot"
+      "leaning on counter",
+      "looking down",
+      "smiling",
+      "off-camera gaze",
+      "wooden cafe counter",
+      "omelet rice plate",
+      "ketchup heart",
+      "floral teacups",
+      "chrome espresso machine",
+      "porcelain saucers",
+      "glass syrup jar",
+      "paper napkins",
+      "condiment caddy",
+      "sugar packets",
+      "sunlit storefront window",
+      "chalkboard menu",
+      "hanging pendant lights",
+      "rising food steam",
+      "golden warm light",
+      "cool window bounce",
+      "cozy vintage interior",
+      "slightly elevated angle",
+      "candid wide shot",
+      "depth of field",
+      "cheerful mood",
+      "photo background"
     ],
-    "animaCaption": "Warm chandelier light glistens on the freshly served omurice as she greets customers happily.",
+    "animaCaption": "She leans cheerfully against a cozy wooden cafe counter lined with floral teacups, looking down smiling gently while setting down a plate of ketchup-heart omelet rice. A chrome espresso machine steams beside stacked saucers and a glass syrup jar. Paper napkins, condiment caddies, and sugar packets clutter the varnished bar edge. Sunlit windows brighten the left corner while chalkboard menus and pendants line the right. Warm pendant light meets soft afternoon window glow through faint dish steam, framed in an elevated candid wide shot.",
     "characterId": "shiina_mayuri",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "warm white plate of omelet rice topped with ketchup heart",
+        "bbox": [
+          0.54,
+          0.44,
+          0.72,
+          0.64
+        ]
+      },
+      {
+        "caption": "shiny chrome espresso machine steaming beside stacked white saucers",
+        "bbox": [
+          0.3,
+          0.68,
+          0.68,
+          0.94
+        ]
+      },
+      {
+        "caption": "wooden chalkboard menu hanging beneath warm glowing pendant lights",
+        "bbox": [
+          0.09,
+          0.7,
+          0.34,
+          0.96
+        ]
+      }
+    ]
   }
 }

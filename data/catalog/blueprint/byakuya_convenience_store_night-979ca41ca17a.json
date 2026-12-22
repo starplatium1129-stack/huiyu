@@ -1,42 +1,60 @@
 {
   "kind": "blueprint",
   "id": "byakuya_convenience_store_night",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 826,
   "createdAt": null,
-  "updatedAt": "2026-11-26T10:59:06.195656700+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "打工下班数着硬币",
+    "action": "坐在便利店外长椅上低头清点掌心硬币，安静休憩。",
     "adult": false,
-    "camera": "medium shot, street-level portrait",
+    "camera": "略高斜侧广角抓拍，将长椅、橱窗反光与空旷街面完整收拢",
     "category": "日常羁绊",
     "characterId": "mimori_byakuya",
     "coverageTags": [
       "daily"
     ],
-    "description": "深夜结束了漫长便利店打工的白夜坐在街边长椅上，借着路灯微弱的光线一枚一枚仔细清点着今天赚到的零钱硬币。她小心地把硬币收进洗得发白的钱包里，舒心地呼出一口气——「太好了，这个月弟弟妹妹的伙食费和学费终于凑齐了……明天也要继续加油！」",
+    "description": "深夜结束打工后，她坐在便利店外的木条长椅上，微低着头专注清点掌心里的零碎硬币，目光落在摊开的透明小袋与几枚闪光硬币上。",
     "id": "byakuya_convenience_store_night",
-    "lighting": "weak streetlamp with convenience-store spill light",
-    "location": "便利店外的街边长椅",
-    "mood": "静谧安详",
+    "lighting": "便利店明亮冷白橱窗光与夜空微暖路灯形成典型深夜街角光比",
+    "location": "深夜亮着灯牌的便利店外街边长椅",
+    "mood": "朴实、微凉、带着深夜收工的踏实感",
     "negativeTokens": [],
     "outfitId": "tattered_oversized_jersey",
-    "promptProse": "She counts coins into her worn wallet on the bench, store light spilling across her lap beside the dim streetlamp.",
+    "promptProse": "She sits on a worn slatted bench outside a brightly lit corner convenience store late at night, cupping her hands over a neat row of silver and bronze coins while looking down at the quiet tally. A small zipped canvas pouch, a warm canned coffee sweating faintly, and a folded paper shift slip rest beside her on the wooden seat. A stray plastic straw wrapper lies near the concrete curb, faint prints mark the damp doormat, and stacked blue bread crates sit neatly by the glass entrance. On the left glowing automatic glass doors showcase snack aisles and cool fluorescent reflections, while a dark quiet crosswalk and parked bicycles fade into the right background. Cool storefront light spills over warm wood against indigo asphalt as a moth circles, framed in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "street",
-      "bench",
-      "coins",
-      "wallet",
+      "photo background",
       "sitting",
-      "night",
-      "medium shot",
+      "on bench",
+      "looking down",
+      "off-camera gaze",
+      "convenience store",
+      "slatted bench",
       "counting coins",
-      "holding wallet",
-      "store light",
-      "streetlamp"
+      "canvas pouch",
+      "canned coffee",
+      "paper shift slip",
+      "straw wrapper",
+      "concrete curb",
+      "blue bread crates",
+      "automatic glass doors",
+      "fluorescent light",
+      "snack aisles",
+      "crosswalk",
+      "parked bicycles",
+      "night asphalt",
+      "indigo sky",
+      "cool reflections",
+      "warm wood grain",
+      "moth silhouette",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "candid framing"
     ],
     "recommendedEngine": "anima-miaomiao-v1.2",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "convenience_store",
       "night",
@@ -51,7 +69,42 @@
       "off_shift"
     ],
     "timeOfDay": "night",
-    "title": "深森白夜 · 深夜便利店·打工下班与数硬币",
-    "animaCaption": "Store light falls across the coins and wallet in her lap."
+    "title": "深森白夜 · 深夜便利店外的硬币清点",
+    "animaCaption": "She sits on a slatted bench outside a night convenience store, looking down while counting small coins. A canvas pouch, a canned coffee, and a folded shift slip rest neatly beside her. A straw wrapper lies near the curb beside stacked blue crates and damp doormat prints. Bright glass doors anchor the left, and a quiet crosswalk with parked bicycles fades rightward. Cool fluorescent storefront light meets indigo asphalt in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing glass convenience store entrance and snack aisles",
+        "bbox": [
+          0.09,
+          0.02,
+          0.72,
+          0.32
+        ]
+      },
+      {
+        "caption": "canned coffee and folded shift slip on slatted bench",
+        "bbox": [
+          0.56,
+          0.64,
+          0.78,
+          0.86
+        ]
+      },
+      {
+        "caption": "stacked blue bread crates resting outside glass door",
+        "bbox": [
+          0.62,
+          0.08,
+          0.88,
+          0.28
+        ]
+      }
+    ]
   }
 }

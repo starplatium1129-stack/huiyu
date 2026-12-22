@@ -1,44 +1,93 @@
 {
   "kind": "blueprint",
   "id": "rose_oriana_campus_bench_bread_blush",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2554,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "rose_oriana_campus_bench_bread_blush",
     "title": "萝丝 · 学院长椅上的质朴甜意",
     "category": "心海幻境",
     "outfitId": "oriana_knight_uniform",
-    "description": "学园林荫道木制长椅上，午后阳光透过树叶洒下斑驳光点。萝丝双手捧着希德赠予的粗粮面包，两颊泛红陷入浪漫脑补的幸福浅笑。",
-    "location": "sunlit cobblestone academy garden avenue shaded by lush oak trees",
-    "action": "双手捧着希德赠予的粗粮面包，两颊泛红陷入浪漫脑补的幸福浅笑",
+    "description": "橡树荫庇的学院石板林荫道旁，她满怀珍重地坐在铸铁木长椅上，双手捧着一块朴素的粗粮面包，微垂眼帘露出幸福浅笑。",
+    "location": "绿荫浓密的阳光学院石板林荫道长椅",
+    "action": "安静坐在树荫下的学院长椅上，双手小心捧着牛皮纸托着的粗粮面包，低眉微笑",
     "timeOfDay": "下午",
-    "lighting": "树荫筛落的温暖阳光斑纹",
-    "camera": "cowboy shot",
-    "mood": "纯情幻想",
-    "promptProse": "Rose sits on an academy courtyard bench cherishing a simple bread roll with flushed cheeks, smiling in an innocent romantic reverie.",
+    "lighting": "午后阳光穿透繁茂橡树叶冠，在石板路面与长椅上铺满跳动光斑",
+    "camera": "略偏侧面的平缓广角抓拍，林荫大道在后方形成优雅纵深",
+    "mood": "温暖、质朴而带有一丝浪漫悸动的学院午后",
+    "promptProse": "Sitting gracefully on a scrolled wrought-iron and timber garden bench beneath lush oak trees, she looks down fondly at a rustic loaf of coarse brown bread wrapped lightly in wax paper between her hands. A small stack of ribbon-tied lecture notebooks rests beside her hip on the warm slats. Everyday campus clutter includes a fallen golden acorn, a small wicker basket sitting crookedly near the leg, and two fluttering parchment notes tucked under a brass pen. To the left, sunlit cobblestone pavement winds past manicured boxwood hedges and distant arched academy colonnades, while to the right ancient oak branches stretch low over mossy stone border walls. Warm afternoon rays sift through swaying green leaves to paint dappled gold across the ground, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "park bench",
       "academy garden",
-      "trees",
-      "holding bread",
-      "rustic bread",
-      "blushing",
-      "dreamy smile",
+      "garden bench",
       "sitting",
-      "wind blown bangs",
+      "looking down",
+      "rustic bread",
+      "wax paper",
+      "lecture notebooks",
+      "oak trees",
+      "acorn",
+      "wicker basket",
+      "parchment notes",
+      "brass pen",
+      "cobblestone path",
+      "boxwood hedges",
+      "stone colonnade",
+      "mossy wall",
       "dappled sunlight",
-      "afternoon sun",
-      "cowboy shot"
+      "golden afternoon",
+      "leaf shadows",
+      "gentle breeze",
+      "warm tones",
+      "slightly elevated",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "sweet mood"
     ],
-    "animaCaption": "Dappled sunbeams dance over her uniform as she cradles the bread happily.",
+    "animaCaption": "Sitting on a wrought-iron and timber garden bench beneath oak trees, she looks down fondly at a rustic brown bread loaf wrapped in wax paper. Ribbon-tied lecture notebooks rest on the wooden slats beside her. A fallen acorn, a small wicker basket, and parchment notes beneath a brass pen lie nearby. Sunlit cobblestones lead past hedges and academy colonnades on the left, while oak branches shade mossy stone walls on the right. Dappled golden afternoon light shimmers across moving leaves, framed in a slightly elevated candid wide shot.",
     "characterId": "rose_oriana",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "rustic brown bread loaf in wax paper",
+        "bbox": [
+          0.54,
+          0.42,
+          0.66,
+          0.56
+        ]
+      },
+      {
+        "caption": "stack of ribbon-tied lecture notebooks",
+        "bbox": [
+          0.62,
+          0.64,
+          0.78,
+          0.78
+        ]
+      },
+      {
+        "caption": "small wicker basket beside bench leg",
+        "bbox": [
+          0.74,
+          0.16,
+          0.9,
+          0.3
+        ]
+      }
+    ]
   }
 }

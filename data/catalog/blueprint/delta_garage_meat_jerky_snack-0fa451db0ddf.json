@@ -1,43 +1,93 @@
 {
   "kind": "blueprint",
   "id": "delta_garage_meat_jerky_snack",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2517,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "delta_garage_meat_jerky_snack",
     "characterId": "delta_shadow",
     "outfitId": "cargo_overalls",
     "title": "德尔塔 · 仓储木箱的特级肉干",
     "category": "工坊日常",
-    "description": "四越地下仓储库房内。德尔塔盘腿蹲坐在两米高的大木箱顶端，两腮塞得鼓鼓囊囊像只大松鼠，两手抓着比手臂还粗的熏烤肉干大口撕咬，警惕的兽瞳在昏暗库房中骨碌碌地转悠护食。",
-    "recommendedSize": "832x1216",
-    "location": "cavernous wooden supply warehouse filled with towering cargo crates and rope pulleys",
-    "action": "盘腿蹲坐在两米高的大木箱顶端，两腮塞得鼓鼓囊囊像只大松鼠",
+    "description": "挑高宽阔的木质仓库里，她盘腿坐在高高的货箱顶端，低头专注地咬着风干肉干，周围堆满绳索与滑轮。",
+    "recommendedSize": "1536x960",
+    "location": "堆满巨型货箱与滑轮的木质补给仓库",
+    "action": "盘腿坐在高耸的木箱顶上，双手抓着一块肉干放进嘴边，眼神紧盯着剩余的零食纸包",
     "timeOfDay": "afternoon",
-    "lighting": "warm dust-mote sunlight beaming down from high rafters onto weathered wooden boxes",
-    "camera": "cowboy_shot",
-    "mood": "野性灵动",
-    "promptProse": "Delta in denim overalls squats on a warehouse wooden crate, chewing voraciously on a huge smoked meat bone with puffed cheeks.",
+    "lighting": "高处气窗倾泻下粗壮的午后阳光束，照亮飘浮的木屑与微尘",
+    "camera": "略微仰拍的斜向广角，凸显仓库高度与层叠木箱结构",
+    "mood": "充满野性活力、松弛而带点憨趣的工坊午后",
+    "promptProse": "Sitting cross-legged atop a towering wooden cargo crate, she looks down eagerly at a thick strip of smoked jerky held in both hands while chewing happily. An open oiled-paper parcel and a heavy burlap grain sack rest beside her knee on the plank surface. Scattered around the crate ledges sit coiled hemp ropes, a brass-hinged iron lantern, and a handful of bent wooden shipping wedges. To the left, stacked supply boxes climb toward exposed timber rafters fitted with iron rope pulleys, while to the right a tall arched warehouse door casts a sharp parallelogram of golden light across the dusty floorboards. Thick afternoon sunbeams slice through drifting sawdust particles as a loose rope swings faintly, captured in a low-angle three-quarter wide shot with dramatic depth of field.",
     "promptTokens": [
-      "warehouse",
-      "crates",
-      "crouching",
-      "eating",
-      "meat",
-      "puffed cheeks",
-      "animal ears",
-      "tail",
-      "cowboy shot",
-      "sunbeams",
-      "warm lighting"
+      "wooden warehouse",
+      "cargo crate",
+      "sitting cross-legged",
+      "looking down",
+      "smoked jerky",
+      "oiled paper parcel",
+      "burlap sack",
+      "hemp rope",
+      "iron lantern",
+      "shipping wedges",
+      "timber rafters",
+      "rope pulleys",
+      "arched doorway",
+      "dusty floorboards",
+      "sawdust",
+      "afternoon sunbeams",
+      "golden light",
+      "deep shadows",
+      "warm wood grain",
+      "volumetric lighting",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "rustic workshop",
+      "relaxed energy"
     ],
     "negativeTokens": [],
-    "animaCaption": "Perched on wooden supply crates, warm sunbeams highlight her puffed cheeks as she munches happily.",
+    "animaCaption": "Sitting cross-legged atop a tall wooden cargo crate, she looks down eagerly at a thick strip of smoked jerky held in both hands. An open oiled-paper parcel and a heavy burlap sack sit beside her knee. Coiled hemp ropes, an iron lantern, and wooden shipping wedges clutter the nearby ledges. Stacked crates rise along the left beneath timber rafters and rope pulleys, while golden light enters from a tall warehouse door on the right. Bright sunbeams cut through drifting sawdust as a hanging rope sways slightly, framed in a low-angle three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.36,
+      0.66,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open oiled-paper parcel of jerky",
+        "bbox": [
+          0.54,
+          0.6,
+          0.66,
+          0.72
+        ]
+      },
+      {
+        "caption": "coiled hemp rope and iron lantern",
+        "bbox": [
+          0.7,
+          0.16,
+          0.88,
+          0.32
+        ]
+      },
+      {
+        "caption": "iron rope pulley hanging from timber rafter",
+        "bbox": [
+          0.1,
+          0.14,
+          0.32,
+          0.28
+        ]
+      }
+    ]
   }
 }

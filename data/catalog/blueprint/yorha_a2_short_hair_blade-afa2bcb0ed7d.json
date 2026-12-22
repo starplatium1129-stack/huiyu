@@ -1,42 +1,53 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_short_hair_blade",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2081,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "yorha_a2_short_hair_blade",
-    "title": "A2 · 短发与旧剑",
+    "title": "废墟边缘的傍晚拭剑",
     "category": "废土行旅",
     "outfitId": "damaged_combat",
-    "description": "短发的 A2 坐在高楼废墟边缘，旧剑横放在膝上。她用布擦过剑身，楼下的街道已长满绿植。",
-    "location": "高楼废墟边缘",
-    "action": "坐着擦拭膝上的剑",
+    "description": "傍晚残阳映照在高楼废墟边缘，她坐在断裂的混凝土梁上，低头用细布仔细擦拭横放在膝上的旧剑。",
+    "location": "高楼废墟边缘混凝土断梁",
+    "action": "坐在残破混凝土梁上低头擦拭旧剑，神情专注冷峻。",
     "timeOfDay": "傍晚",
-    "lighting": "夕光照亮剑身",
-    "camera": "medium shot",
-    "mood": "沉思",
-    "promptProse": "Short-haired A2 sits on the edge of a ruined high-rise, wiping the blade laid across her knees as evening light catches the metal.",
+    "lighting": "低垂的落日洒下琥珀色侧逆光，将碎石烟尘与剑刃边缘染上冷暖交织的辉光。",
+    "camera": "略微俯拍的广角三分之二视角，浅景深",
+    "mood": "苍凉、孤寂、沉稳",
+    "promptProse": "She sits perched on a cracked concrete ledge at the edge of a ruined skyscraper, looking down as she wipes the worn steel blade of a long sword resting across her lap with a small cloth. Beside her rests a dented metal canteen, a coiled spare strap, and a weathered canvas kit pouch half covered in gray dust. Loose chunks of rebar, dry tufts of grass, and drifting ash flecks scatter across the broken slab near her feet. On the left, jagged shattered walls frame a crumbling stairwell, while vine-draped skeletal towers rise above misty clouds on the right. Warm amber sunset backlighting slices through cool slate shadows as dust swirls past in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "short hair",
       "sitting",
-      "rooftop ledge",
-      "holding sword",
-      "cleaning weapon",
-      "cloth",
       "looking down",
-      "calm expression",
-      "ruined city",
-      "overgrown",
-      "outdoors",
-      "evening",
-      "sunset",
-      "warm lighting",
-      "medium shot",
-      "three-quarter view"
+      "concrete ledge",
+      "ruined skyscraper",
+      "worn steel blade",
+      "long sword",
+      "wiping blade",
+      "dented canteen",
+      "canvas pouch",
+      "coiled strap",
+      "broken rebar",
+      "dry grass",
+      "drifting ash",
+      "cracked stone",
+      "shattered walls",
+      "vine-draped ruins",
+      "misty clouds",
+      "amber sunset",
+      "backlighting",
+      "slate shadows",
+      "post-apocalyptic",
+      "dust particles",
+      "weathered metal",
+      "overgrown concrete",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot"
     ],
-    "animaCaption": "Short-haired and quiet on a ruined high-rise ledge, she wipes the old sword laid across her knees with a cloth. Warm evening sunlight glints along the steel above the overgrown streets below.",
+    "animaCaption": "She sits on a cracked concrete ledge atop a ruined tower, looking down while wiping a long steel sword across her lap. A dented canteen, coiled strap, and dusty canvas pouch sit beside her. Broken rebar, dry grass, and ash litter the slab. Shattered walls rise on the left, while vine-draped ruins loom through mist on the right. Warm sunset backlighting cuts through cool shadows as dust drifts in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "identityTokensOverride": [
       "yorha_type_a_no._2",
       "1girl",
@@ -49,11 +60,46 @@
     ],
     "identityProseOverride": "Adult A2 from NieR:Automata, an android with short white hair and uncovered blue eyes.",
     "characterId": "yorha_a2",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "dented metal canteen and dusty canvas pouch",
+        "bbox": [
+          0.6,
+          0.14,
+          0.82,
+          0.3
+        ]
+      },
+      {
+        "caption": "shattered concrete wall with rebar",
+        "bbox": [
+          0.12,
+          0.04,
+          0.64,
+          0.26
+        ]
+      },
+      {
+        "caption": "vine-draped ruined towers in distance",
+        "bbox": [
+          0.14,
+          0.66,
+          0.62,
+          0.96
+        ]
+      }
+    ]
   }
 }

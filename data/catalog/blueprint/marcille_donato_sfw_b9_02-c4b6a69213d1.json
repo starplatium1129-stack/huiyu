@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "marcille_donato_sfw_b9_02",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1717,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "marcille_donato_sfw_b9_02",
-    "title": "玛露希尔 · 营地里的香草面包",
+    "title": "玛露希尔 · 营地木箱旁的香草面包",
     "category": "日常生活",
     "characterId": "marcille_donato",
     "outfitId": "sfw_refined_daily",
-    "description": "营地午休，玛露希尔穿苔绿短斗篷和赭色长衫，坐在木箱上把一小片香草面包掰开。她先谨慎闻一闻，再把温热的断面转向日光，尖耳与挑起的眉一起显出终于放心的好奇。",
-    "location": "营地物资箱旁",
-    "action": "掰开香草面包，闻过后对着光检查松软内里。",
+    "description": "林间午后营地的木质物资箱旁，她坐在软布铺垫上微抬双手掰开金黄香草面包，对着穿过树荫的光斑认真打量松软面包内里。",
+    "location": "木箱与锅具环绕的森林正午营地",
+    "action": "坐在粗糙木箱边缘微向前倾，双手轻轻掰开刚烤好的香草面包，抬眸迎向漏光仔细端详",
     "timeOfDay": "noon",
-    "lighting": "soft midday shade",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常",
+    "lighting": "穿过树冠的正午光柱直照金黄面包屑与粗糙麻布，周围森林暗绿凉爽",
+    "camera": "略低侧斜宽幅取景，借近景食材与炊烟呈现轻松野营感",
+    "mood": "朴实、轻快、充满奇幻日常的烟火气",
     "sceneTags": [
       "camp",
       "sitting_on_box",
@@ -29,21 +29,38 @@
       "daylight",
       "medium_shot"
     ],
-    "promptProse": "Seated on a crate, Marcille holds broken herb bread below her nose, inspecting its interior in reflected midday light under the camp shade.",
+    "promptProse": "She sits on the edge of a weathered wooden supply crate inside a shaded forest campsite at noon, looking closely sideways at a torn golden herb loaf held up toward a bright beam of sunlight. A blackened iron cooking pot rests over cold camp stones beside a folded linen cloth holding bundled green rosemary and a wooden bowl. Crisp bread crumbs, twine scraps, and a chipped tin spoon clutter the rough plank surface near her knees. Mossy trunks and tied canvas tent ropes line the left clearing edge, while sunlit ferns and a winding dirt trail brighten the right forest depth. Warm golden sunbeams pierce cool emerald canopy shadows as drifting woodsmoke curls faintly upward, framed in a low-angle candid wide shot.",
     "promptTokens": [
-      "bread",
-      "wooden crate",
-      "camp",
-      "shade",
       "sitting",
-      "holding bread",
-      "raised eyebrows",
-      "curious",
-      "daylight",
-      "medium shot"
+      "seated on crate",
+      "looking to the side",
+      "off-camera gaze",
+      "wooden supply crate",
+      "herb bread loaf",
+      "iron cooking pot",
+      "camp stones",
+      "folded linen cloth",
+      "fresh rosemary",
+      "wooden bowl",
+      "bread crumbs",
+      "twine scraps",
+      "tin spoon",
+      "mossy tree trunks",
+      "canvas tent ropes",
+      "sunlit forest ferns",
+      "winding dirt trail",
+      "noon sunbeams",
+      "emerald canopy shadow",
+      "faint woodsmoke",
+      "low-angle view",
+      "candid wide shot",
+      "depth of field",
+      "rustic fantasy camp",
+      "warm natural lighting",
+      "inviting textures"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -51,6 +68,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She holds broken herb bread below her nose to inspect its interior."
+    "animaCaption": "She sits on a weathered wooden supply crate at a shaded forest camp at noon, looking sideways at a torn golden herb loaf held up to a sunbeam. An iron cooking pot sits on stones beside rosemary bundles and a wooden bowl. Bread crumbs, twine scraps, and a tin spoon clutter the rough crate surface. Mossy trunks and tent ropes frame the left while sunlit ferns open right. Warm sunbeams pierce cool emerald shade as faint smoke curls upward, captured in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "blackened iron cooking pot resting steadily over cold camp stones",
+        "bbox": [
+          0.58,
+          0.68,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "folded linen cloth holding fresh rosemary herbs and wooden bowl",
+        "bbox": [
+          0.64,
+          0.12,
+          0.86,
+          0.34
+        ]
+      },
+      {
+        "caption": "stretched canvas tent ropes tied beside mossy tree trunks",
+        "bbox": [
+          0.14,
+          0.04,
+          0.56,
+          0.24
+        ]
+      }
+    ]
   }
 }

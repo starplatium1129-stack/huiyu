@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tatsumaki_r18_b6_02",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1600,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "tatsumaki_r18_b6_02",
-    "title": "战栗的龙卷 · 私人豪华顶层浴缸念动力水波水光湿身",
+    "title": "战栗的龙卷 · 顶层套房浴池的浮水微光",
     "category": "水光湿身",
     "characterId": "tatsumaki",
-    "description": "超能力失控的自抚时刻。龙卷赤裸着浮在水波翻滚的巨大按摩浴缸中，念动力让水流如触手般环绕着她娇小雪白的躯体。单手在被念力激荡的热水中深掐自己的花核，翠绿短发微卷飘散，嘴里发出断断续续羞耻的怒哼——「可恶……为什么脑子里全是那家伙救我时的脸……哈啊……身体擅自……」",
-    "location": "英雄协会顶层套房浴室·夜",
-    "action": "念力浮空水流环绕全裸自抚，翠绿卷发飘散，单手深掐下体咬牙娇吟",
+    "description": "深夜的顶层套房浴室内，她靠坐在温热的大理石浴池边，侧眼望向水面漂浮的微光水波与窗外城市霓虹。",
+    "location": "高层套房大理石浴室·深夜",
+    "action": "斜靠在大理石浴池内侧，指尖轻触水面牵动悬浮的细小水珠，目光低垂落在涟漪上",
     "timeOfDay": "night",
-    "lighting": "liquid_reflection_lighting",
-    "camera": "intimate vertical medium shot",
-    "mood": "湿身水光与私密自持",
+    "lighting": "低色温壁灯与窗外冷蓝城市夜景交错，在水汽与玻璃面上拉出柔和反光",
+    "camera": "微俯四分之三角度，宽幅纪实取景，浅景深",
+    "mood": "静谧、克制、微光浮动",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,19 +30,39 @@
       "green_aura",
       "bathtub"
     ],
-    "promptProse": "Tatsumaki touches herself while levitating in the marble bath, psychic currents curling around her limbs.",
+    "promptProse": "She reclines against the smooth inner ledge of a deep marble soaking tub, looking down at hovering droplets of warm water drifting above her raised palm. A curved brass faucet, a folded linen cloth resting on a wooden caddy, and a frosted glass decanter sit within arm's reach along the rim. Scattered bath salt crystals, a ceramic dish holding small soap pebbles, and pale condensation droplets clutter the polished stone edge. On the left, dark floor-to-ceiling windows reveal distant city lights through thin steam, while on the right, fluted wall panels and a recessed alcove recede into shadow. Warm amber sconce glow contrasts against cool sapphire skylight reflections across the rippling bath surface in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "floating",
-      "green aura",
-      "jacuzzi",
-      "steam",
-      "masturbation",
-      "water reflection",
-      "medium shot",
-      "soft lighting"
+      "reclining",
+      "looking down",
+      "marble soaking tub",
+      "warm water",
+      "floating water droplets",
+      "raised hand",
+      "steam mist",
+      "brass faucet",
+      "wooden caddy",
+      "folded linen cloth",
+      "glass decanter",
+      "bath salt crystals",
+      "ceramic soap dish",
+      "condensation",
+      "panoramic window",
+      "distant city lights",
+      "fluted wall tiles",
+      "recessed alcove",
+      "amber sconce light",
+      "cool blue reflection",
+      "rippling surface",
+      "water caustics",
+      "night atmosphere",
+      "penthouse bathroom",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "quiet mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -60,6 +80,41 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "Psychic currents curl around her limbs as she levitates in the marble bath."
+    "animaCaption": "She reclines inside a deep marble soaking tub, looking down at warm water droplets floating above her raised hand. A brass spout, a folded linen cloth on a cedar tray, and a glass carafe rest along the stone rim. Fine salt crystals, smooth soap pebbles in a dish, and beaded steam mark the wet ledge. Leftward panoramic glass shows distant night towers, while shadowed fluted tiles line the right background. Amber sconce light meets cool blue city reflections over shifting mist and ripples in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.88,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "Brass spout and folded linen cloth on cedar tray along tub rim",
+        "bbox": [
+          0.56,
+          0.06,
+          0.82,
+          0.28
+        ]
+      },
+      {
+        "caption": "Panoramic night window with distant city lights and thin steam",
+        "bbox": [
+          0.1,
+          0.04,
+          0.56,
+          0.32
+        ]
+      },
+      {
+        "caption": "Warm fluted stone alcove with glowing wall sconce",
+        "bbox": [
+          0.12,
+          0.72,
+          0.72,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,45 +1,94 @@
 {
   "kind": "blueprint",
   "id": "claire_kagenou_dorm_rainy_research_desk",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2556,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "claire_kagenou_dorm_rainy_research_desk",
-    "title": "克莱尔 · 暴雨深夜的古文字解密",
+    "title": "克莱尔 · 暴雨深夜的伏案解密",
     "category": "长姐日常",
     "outfitId": "midnight_camisole_set",
-    "description": "学园宿舍深夜窗外雷雨交加，台灯在凌乱的书桌上打下温暖光晕。克莱尔身着暗紫吊带单手托腮研读魔力图谱，眉峰微聚，专注又迷人。",
-    "location": "cozy student dorm room at night, rain beating heavily against dark glass window",
-    "action": "身着暗紫吊带单手托腮研读魔力图谱，眉峰微聚，专注又迷人",
+    "description": "窗外暴雨敲打玻璃，她坐在温馨宿舍书桌前单手托腮，低眉专注研读铺开的古文字图谱与手绘笔记，台灯暖黄照亮微蹙眉峰。",
+    "location": "暴雨夜敲打深色玻璃窗的温暖宿舍书桌",
+    "action": "坐在木椅上微微前倾，左手托腮、右手持鹅毛笔停在图谱旁，低头凝神思索",
     "timeOfDay": "夜晚",
-    "lighting": "案头暖黄台灯与窗外闪电冷光",
-    "camera": "wide medium shot",
-    "mood": "知性深沉",
-    "promptProse": "Claire in a midnight camisole leans over research scrolls at her desk while rain lashes the window, lamp light warming her thoughtful expression.",
+    "lighting": "黄铜台灯晕出暖琥珀光池笼罩书页，暴雨窗外冷青闪电余辉隐约透入",
+    "camera": "略高侧角宽幅取景，桌边古籍与雨窗形成纵深对角",
+    "mood": "专注、沉静、雨夜书斋的知性张力",
+    "promptProse": "She sits leaning forward at a cluttered wooden study desk beside a rain-lashed dorm window, looking downward with furrowed concentration while resting her chin in one hand above open rune diagrams. An articulated brass desk lamp floods bright warm light across stacked leatherbound ledgers, an ink bottle, and a ceramic tea mug. Crumpled parchment notes, scattered wooden pencils, and a chipped saucer clutter the edge of the scratched desk surface. Thick rain streaks run down the dark glass pane on the left, while a neatly made wooden bed and tall bookshelf recede into shadow on the right. Warm amber lamplight fights cool storm-blue window reflections as droplets tremble across glass, framed in a slightly elevated candid wide shot with rich depth of field.",
     "promptTokens": [
-      "dorm room",
-      "desk",
-      "desk lamp",
-      "open scroll",
-      "books",
-      "rain on window",
-      "leaning on desk",
+      "sitting",
+      "leaning over desk",
       "chin in hand",
-      "focused eyes",
-      "lamp light",
-      "warm lighting",
-      "lightning flash",
-      "wide shot"
+      "looking down",
+      "off-camera gaze",
+      "wooden study desk",
+      "open rune diagrams",
+      "brass desk lamp",
+      "leatherbound books",
+      "ink bottle",
+      "ceramic tea mug",
+      "crumpled notes",
+      "wooden pencils",
+      "chipped saucer",
+      "rain-streaked window",
+      "dorm room",
+      "bookshelf",
+      "wooden bed frame",
+      "amber lamplight",
+      "cool storm blue",
+      "rain droplets on glass",
+      "dramatic light contrast",
+      "slightly elevated angle",
+      "candid wide shot",
+      "depth of field",
+      "focused mood",
+      "cozy night interior"
     ],
-    "animaCaption": "Warm desk lamp light illuminates her bare shoulders and the ancient scrolls.",
+    "animaCaption": "She sits leaning over a cluttered wooden desk by a rain-lashed dorm window, looking down with her chin resting in one hand over open rune diagrams. A brass desk lamp illuminates stacked leatherbound books, an ink bottle, and a ceramic mug. Crumpled notes, pencils, and a chipped saucer clutter the scratched wood surface. Streaked rainy glass anchors the left wall while a shadowed bookshelf and bed sit right. Warm amber lamplight contrasts cool blue storm reflections on trembling glass, framed in an elevated candid wide shot.",
     "characterId": "claire_kagenou",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing brass desk lamp shining over stacked leatherbound books",
+        "bbox": [
+          0.24,
+          0.64,
+          0.62,
+          0.86
+        ]
+      },
+      {
+        "caption": "ink bottle and open parchment rune diagrams spread across wood",
+        "bbox": [
+          0.62,
+          0.36,
+          0.84,
+          0.62
+        ]
+      },
+      {
+        "caption": "dark glass dorm window covered in running heavy rain streaks",
+        "bbox": [
+          0.1,
+          0.04,
+          0.68,
+          0.28
+        ]
+      }
+    ]
   }
 }

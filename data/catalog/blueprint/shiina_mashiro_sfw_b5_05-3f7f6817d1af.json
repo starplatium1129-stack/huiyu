@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shiina_mashiro_sfw_b5_05",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1516,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "shiina_mashiro_sfw_b5_05",
     "title": "椎名真白 · 画室里的赭色指印",
     "category": "日常生活",
     "characterId": "shiina_mashiro",
     "outfitId": "sfw_refined_daily",
-    "description": "画室窗边，真白穿燕麦色亚麻工作罩衫，坐在画架前用布擦掉手指上的赭色颜料。她发现纸角留下一个小指印，专注地歪头端详，随后换起画笔把它接成一片叶子。",
-    "location": "画室窗边画架",
-    "action": "擦去指上颜料，把纸角的意外指印补成一片叶子。",
+    "description": "光线通透的画室窗边，她坐在木凳上专注看着画纸角落的赭色指印，轻轻拿起细笔准备补画成叶片。",
+    "location": "洒满午后阳光的画室窗边，木质画架与颜料盘散落一旁",
+    "action": "坐在高木凳上略微前倾，指尖轻持细画笔，视线垂向画纸上的赭色叶纹",
     "timeOfDay": "afternoon",
-    "lighting": "clear soft window light",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常、细腻表情",
+    "lighting": "通透自然天光从高大玻璃窗倾泻而入，柔和照亮颜料质感与纸纹",
+    "camera": "略高的四分之三广角取景，兼顾画架画作与堆满工具的画室纵深",
+    "mood": "安静、专注、带着纯粹艺术气息的午后",
     "sceneTags": [
       "art_studio",
       "easel",
@@ -30,19 +30,38 @@
       "window_light",
       "medium_shot"
     ],
-    "promptProse": "Seated before the easel, Mashiro paints the ochre fingerprint into a leaf at the paper corner, cloth beside her; window light reaches the wet mark.",
+    "promptProse": "She sits quietly on a tall paint-speckled wooden stool beside an angled easel near a bright studio window, holding a fine wooden brush while looking down at an ochre smudge turning into a painted leaf on heavy paper. A worn glass jar of cloudy rinse water, ceramic palettes smeared with warm sienna pigment, and scattered wooden paint tubes rest on a side cart. Stray crumpled tissues, a folded linen cloth, and charcoal shavings clutter the sunlit pine floor near her feet. Stacked framed canvases lean densely against the left plaster wall, while tall multi-pane windows reveal sunlit treetops and drifting clouds on the right background. Crisp afternoon window daylight balances rich studio corner shadows as floating dust glints softly in a slightly elevated three-quarter candid wide shot with gentle depth of field.",
     "promptTokens": [
-      "paintbrush",
-      "cloth",
-      "easel",
-      "medium shot",
-      "sitting",
-      "painting leaf",
-      "focused",
-      "window light"
+      "sitting on stool",
+      "leaning slightly",
+      "looking down",
+      "off-camera gaze",
+      "wooden easel",
+      "fine paintbrush",
+      "ochre pigment",
+      "watercolor paper",
+      "ceramic palette",
+      "glass rinse jar",
+      "paint tubes",
+      "folded linen cloth",
+      "rolling art cart",
+      "stacked canvases",
+      "multi-pane studio window",
+      "paint-speckled floor",
+      "charcoal dust",
+      "crumpled tissues",
+      "treetops outside",
+      "soft natural daylight",
+      "studio corner shadows",
+      "floating dust motes",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -50,6 +69,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She paints the accidental ochre fingerprint into a leaf at the paper corner, the cloth resting beside her."
+    "animaCaption": "She sits on a paint-flecked wooden stool before a windowside easel, guiding a slender brush while looking down at warm ochre paint on heavy paper. A cloudy glass rinse jar, smeared ceramic palette, and squeezed paint tubes crowd a nearby rolling cart. Crumpled tissues, a folded linen cloth, and charcoal dust scatter across the sunlit floor below. Stacked canvases lean against the left wall while bright studio panes open onto treetops on the right. Soft window daylight meets quiet indoor shadows as dust floats in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden easel holding textured painted canvas",
+        "bbox": [
+          0.16,
+          0.62,
+          0.82,
+          0.9
+        ]
+      },
+      {
+        "caption": "rolling art cart with paint tubes and jar",
+        "bbox": [
+          0.56,
+          0.08,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "stacked canvases leaning against studio wall",
+        "bbox": [
+          0.12,
+          0.04,
+          0.52,
+          0.24
+        ]
+      }
+    ]
   }
 }

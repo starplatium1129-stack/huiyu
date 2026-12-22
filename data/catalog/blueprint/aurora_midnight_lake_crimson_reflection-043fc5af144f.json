@@ -1,41 +1,92 @@
 {
   "kind": "blueprint",
   "id": "aurora_midnight_lake_crimson_reflection",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2528,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "aurora_midnight_lake_crimson_reflection",
     "characterId": "aurora_shadow",
     "outfitId": "abyssal_blood_bikini",
-    "title": "奥萝拉 · 血月寒潭的指尖涟漪",
+    "title": "奥萝拉 · 血月寒潭指尖涟漪",
     "category": "魔女魅影",
-    "description": "静止在记忆断层的倒影深潭上。天上血月如盘。奥萝拉侧坐于水面之上，单足挑起一圈泛着绯红微光的涟漪，乌黑长发如瀑散落，指尖轻勾着发梢，以看透万载岁月的慵懒调侃目光注视着暗影大人。",
-    "recommendedSize": "832x1216",
-    "location": "surreal glass-calm lake surface beneath an ominous giant crimson blood moon",
-    "action": "侧坐于水面之上，单足挑起一圈泛着绯红微光的涟漪，乌黑长发如瀑散落，指尖轻勾着发梢",
+    "description": "巨大血月倒映在镜面般平静的午夜寒潭之上，她轻盈侧坐在微凉浅水面间，垂眸轻触水波泛起绯红涟漪。",
+    "recommendedSize": "1536x960",
+    "location": "巨型血月笼罩的镜面午夜寒潭",
+    "action": "侧坐在镜面般平静的寒潭浅水面，低头轻点指尖荡开绯红涟漪",
     "timeOfDay": "night",
-    "lighting": "hypnotic crimson moonbeams reflecting off dark liquid surface with eerie violet magical haze",
-    "camera": "full_body",
-    "mood": "俏皮灵动",
-    "promptProse": "Aurora in a strappy crimson bikini sits on a mirror lake under a giant blood moon, twirling her dark hair with a sly teasing glance.",
+    "lighting": "浓郁绯红血月倒映冰冷黑水，点点月辉在涟漪边缘闪烁微光",
+    "camera": "低角度斜侧广角，对称倒影极具张力",
+    "mood": "诡艳空灵",
+    "promptProse": "She sits sideways upon the surreal glass-calm surface of a midnight lake beneath an ominous giant crimson moon, looking down gracefully as one fingertip touches the dark water to send glowing red ripples outward. Perfect mirror reflections of scarlet clouds, crisp ripple rings, and tiny floating mist wisps stretch across the ink-black foreground water. Eerie natural details include pale fallen willow leaves drifting near the edge, faint crimson water droplets clinging to her fingertips, and delicate ice crystals gleaming along distant reeds. Twisted leafless lakeside silhouettes pierce the left horizon, while the colossal glowing blood moon hangs symmetrically across the right background sky. Deep obsidian shadows contrast strikingly against radiant scarlet highlights as thin lake fog glides slowly past, captured in a low-angle three-quarter candid wide shot with serene depth of field.",
     "promptTokens": [
-      "blood moon",
-      "reflection",
-      "water ripples",
-      "sitting",
-      "twirling hair",
-      "teasing smile",
-      "gothic",
-      "magical glow",
-      "full body"
+      "sitting sideways",
+      "looking down",
+      "touching water",
+      "glass-calm lake",
+      "giant crimson moon",
+      "glowing red ripples",
+      "mirror water reflection",
+      "scarlet clouds",
+      "ink-black water",
+      "floating mist",
+      "fallen willow leaves",
+      "frosted reeds",
+      "leafless tree silhouettes",
+      "crimson droplets",
+      "midnight fog",
+      "blood moon sky",
+      "obsidian shadows",
+      "vivid scarlet contrast",
+      "surreal fantasy lake",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "eerie serene mood",
+      "mystic atmosphere"
     ],
     "negativeTokens": [],
-    "animaCaption": "Aurora lounging on a blood moon mirror lake teasing with ripples and a knowing smirk.",
+    "animaCaption": "She sits sideways on a glass-calm midnight lake, looking down as her fingertip sends glowing red ripples outward. Scarlet cloud reflections, crisp concentric rings, and floating mist wisps spread across the ink-black foreground water. Drifting willow leaves, glowing droplets, and distant frosted reeds heighten the surreal stillness. Leafless twisted trees frame the left horizon, while an enormous crimson blood moon dominates the right background. Obsidian shadows clash with radiant scarlet reflections in a low-angle three-quarter candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.86,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "a colossal glowing crimson blood moon over the dark lake",
+        "bbox": [
+          0.04,
+          0.54,
+          0.54,
+          0.96
+        ]
+      },
+      {
+        "caption": "concentric glowing scarlet water ripples across mirror-black surface",
+        "bbox": [
+          0.64,
+          0.22,
+          0.94,
+          0.72
+        ]
+      },
+      {
+        "caption": "twisted leafless lakeside tree silhouettes along the left",
+        "bbox": [
+          0.16,
+          0.02,
+          0.68,
+          0.24
+        ]
+      }
+    ]
   }
 }

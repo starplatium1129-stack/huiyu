@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_cafeteria",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 152,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "tohsaka_rin_cafeteria",
-    "title": "远坂凛 · 食堂午餐",
+    "title": "学校食堂的午间餐盘",
     "category": "现代日常",
     "characterId": "tohsaka_rin",
-    "description": "中午喧闹的学校食堂里，身为全校憧憬的优等生高岭之花的凛端着特餐餐盘穿过人群，在你的对面大方坐下。她优雅地挽起发丝，微红着脸轻咳一声——「别多想，只是周围没有空位了而已……如果你不介意的话，我便当里的玉子烧可以分你一半。」",
-    "location": "学校食堂",
-    "action": "在同行者对面坐下，把餐盘放桌上，一手挽发，另一手将装着玉子烧的小碟推近",
+    "description": "阳光明媚的中午，她坐在学校食堂的长桌对面，将装着玉子烧的小碟轻轻推近，眉眼含笑地低头摆正木筷。",
+    "location": "明亮热闹的学校食堂长桌",
+    "action": "端坐在食堂长椅上，指尖将小碟玉子烧推向前方，目光落在餐盘料理上",
     "timeOfDay": "中午",
-    "lighting": "明亮日光",
-    "camera": "medium shot",
-    "mood": "利落日常",
+    "lighting": "高窗自然午后阳光斜射桌面，把瓷碟与热茶照得通透明亮",
+    "camera": "略高的斜侧三分之四广角抓拍，清晰日常景深",
+    "mood": "明快、亲切、烟火气十足的校园午间",
     "sceneTags": [
       "school_cafeteria",
       "sitting",
@@ -29,24 +29,78 @@
       "midday_light",
       "medium_shot"
     ],
-    "promptProse": "Rin slides tamagoyaki toward the viewer with one hand, tucking hair behind her ear with the other; midday light brightens the tray and her faint blush.",
+    "promptProse": "She sits neatly across a sunlit cafeteria table, sliding a small ceramic side dish forward with gentle fingertips while looking down at her neatly arranged lunch tray. Steam curls faintly from a bowl of clear soup beside rolled omelet slices, a mound of white rice, and a plastic tumbler of barley tea. Scattered paper napkin wrappers, a wooden chopstick wrapper, and a small spice shaker sit naturally near the corner of the tray. Brightly painted vending machines and noisy lunch counters line the distant left wall, while tall glass windows flood the right row of benches with crisp noon light and green courtyard shadows. Cheerful warm daylight contrasts softly against cool tiled floor reflections as students blur faintly across the background, captured from a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
+      "sitting at cafeteria table",
+      "sliding dish forward",
+      "looking down",
+      "warm smile",
+      "school cafeteria",
       "lunch tray",
-      "tamagoyaki",
-      "cafeteria",
-      "medium shot",
-      "sitting",
-      "tucking hair",
-      "blush",
-      "offering dish",
-      "sunlight"
+      "rolled omelet dish",
+      "steaming soup bowl",
+      "white rice bowl",
+      "barley tea glass",
+      "wooden chopsticks",
+      "paper napkin",
+      "spice shaker",
+      "laminate long table",
+      "vending machines",
+      "lunch counter",
+      "tall sunny windows",
+      "green courtyard view",
+      "tiled floor",
+      "blurred background diners",
+      "bright midday light",
+      "soft reflections",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "cheerful noon"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "school_uniform",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand slides the tamagoyaki dish toward the viewer while the other tucks hair behind her ear."
+    "animaCaption": "She sits at a bright school cafeteria table, sliding a small omelet dish forward while looking down at her lunch tray. A steaming soup bowl, white rice, and iced barley tea sit arranged on the plastic tray. Napkin wrappers, a chopstick wrapper, and a tiny spice shaker add natural clutter. Vending machines and counters line the left distance while sunlit tall windows frame green trees on the right. Crisp midday sunlight reflects softly off tiled floors in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.84,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "arranged lunch tray with omelet dish and soup",
+        "bbox": [
+          0.58,
+          0.28,
+          0.88,
+          0.66
+        ]
+      },
+      {
+        "caption": "tall sunlit windows overlooking courtyard trees",
+        "bbox": [
+          0.06,
+          0.7,
+          0.64,
+          0.98
+        ]
+      },
+      {
+        "caption": "distant vending machines along the cafeteria wall",
+        "bbox": [
+          0.16,
+          0.04,
+          0.56,
+          0.24
+        ]
+      }
+    ]
   }
 }

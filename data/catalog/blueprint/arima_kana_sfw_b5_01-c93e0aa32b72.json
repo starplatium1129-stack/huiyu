@@ -1,42 +1,60 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_sfw_b5_01",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 968,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "握着麦克风完成歌曲结尾定格，红瞳专注而额角带汗。",
+    "action": "半蹲稳住收尾姿势，双手轻握无线麦克风，侧眸望向满场漂浮彩带",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot, environmental portrait",
+    "camera": "低仰角度的三分之四广角抓拍，强烈现场感景深",
     "category": "日常生活",
     "characterId": "arima_kana",
     "coverageTags": [
       "iconic",
       "daily"
     ],
-    "description": "加奈穿着红白打歌服，握住麦克风完成歌曲结尾的定格。红色短发下的额角泛着汗光，她目光明亮而专注，背景收进暗色舞台，只留下追光照亮层叠裙摆。",
+    "description": "绚丽喧闹的演出舞台上，她微微蹲屈重心轻握无线麦克风完成收尾定格，额角带着细汗，侧脸望向飘散的彩带灯光。",
     "id": "arima_kana_sfw_b5_01",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "spotlight",
-    "location": "B小町演出舞台",
-    "mood": "自然日常、细腻表情",
+    "lighting": "五彩舞台追光交错打亮台沿，背景台下座席化作璀璨荧光海洋",
+    "location": "绚丽聚光灯闪烁的演出舞台",
+    "mood": "耀眼、热血、成就感满满的演出高潮",
     "negativeTokens": [],
     "outfitId": "sfw_stage",
-    "promptProse": "She grips the microphone in her final singing pose, sweat catching the concentrated spotlight at her temple. The spotlight illuminates her layered skirt against the dark stage.",
+    "promptProse": "She drops into a poised half-crouched finale pose near the edge of a glowing concert stage, gripping a wireless microphone tightly while looking away toward the glittering sea of drifting confetti. Polished black stage flooring reflects swirling magenta and amber beam lights beside floor wedge monitors and a coiled audio cable. Scattered metallic streamers, a half-empty water bottle, and glowing tape marks dot the dark wood edge near her feet. Tall truss rigging and billowing fog machines tower along the left side, while rows of sparkling glowsticks blur softly into a vibrant night crowd across the right background. Crisp dazzling spotlights carve dramatic rim highlights against deep violet stage shadows as confetti flutters downward, captured from a low-angle three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "stage",
-      "microphone",
-      "spotlight",
-      "medium shot",
+      "half-crouched pose",
       "holding microphone",
-      "singing",
-      "sweat",
-      "determined",
-      "dark background"
+      "looking away",
+      "determined smile",
+      "concert stage",
+      "wireless microphone",
+      "falling confetti",
+      "metallic streamers",
+      "glossy stage floor",
+      "monitor wedges",
+      "audio cables",
+      "stage tape marks",
+      "water bottle",
+      "lighting trusses",
+      "stage fog",
+      "glowstick crowd",
+      "magenta spotlight",
+      "amber beam lights",
+      "violet shadows",
+      "dramatic rim lighting",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "live concert energy",
+      "photo background",
+      "bright finale"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "stage",
@@ -51,7 +69,42 @@
       "medium_shot"
     ],
     "timeOfDay": "日间",
-    "title": "有马加奈 · B小町舞台的定格",
-    "animaCaption": "She holds the final singing pose, sweat catching the spotlight at her temple."
+    "title": "演出舞台的定格微光",
+    "animaCaption": "She crouches in a poised finale stance near a bright stage edge, gripping a wireless microphone while looking away into falling confetti. Polished stage panels, monitor wedges, and audio cables anchor the immediate foreground. Metallic streamers, tape marks, and a small water bottle rest along the edge. Tall light trusses and faint fog stand left while a glowing crowd of lightsticks shimmers across the right background. Vivid magenta and gold spotlights contrast with deep violet shadows in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "wireless microphone held firmly during finale",
+        "bbox": [
+          0.36,
+          0.44,
+          0.52,
+          0.56
+        ]
+      },
+      {
+        "caption": "floor monitor wedge and coiled audio cable",
+        "bbox": [
+          0.68,
+          0.1,
+          0.92,
+          0.34
+        ]
+      },
+      {
+        "caption": "shimmering crowd of distant lightsticks",
+        "bbox": [
+          0.18,
+          0.66,
+          0.72,
+          0.98
+        ]
+      }
+    ]
   }
 }

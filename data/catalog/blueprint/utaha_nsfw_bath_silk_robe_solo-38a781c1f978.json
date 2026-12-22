@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "utaha_nsfw_bath_silk_robe_solo",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1439,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "utaha_nsfw_bath_silk_robe_solo",
-    "title": "霞之丘诗羽 · 浴后的丝绸湿身独奏",
+    "title": "深夜静谧浴室里的温水独处",
     "category": "单人成人",
     "characterId": "kasumigaoka_utaha",
-    "description": "写作卡稿的深夜，诗羽的解压方式是一缸热水与一件湿透的丝质睡袍。她斜倚在浴缸边，丝绸紧贴着成熟的曲线透出底色，红瞳半阖，指尖在水下描摹着记忆里的轮廓——「取材日记，第无数页：今晚验证了……独自一人时，回忆的精度足以……哈啊……禁止外传。」",
-    "location": "公寓浴室浴缸",
-    "action": "斜倚缸沿湿身丝袍，水下手指描摹回忆自抚",
+    "description": "深夜公寓浴室中，她斜倚在陶瓷浴缸边缘，指尖轻划过冒着热气的水面，目光低垂落在浮动的花瓣与倒影上。",
+    "location": "公寓浴室陶瓷浴缸",
+    "action": "斜倚在浴缸边缘，指尖轻触温热的水面，低头静静注视荡开的波纹。",
     "timeOfDay": "深夜",
-    "lighting": "浴室暖光与丝绸的湿润反光",
-    "camera": "medium shot, steam haze, wet silk robe, sensual solo framing",
-    "mood": "成熟自持、回忆取材",
+    "lighting": "磨砂壁灯投下柔和暖黄灯光，与窗外渗入的清冷月色形成温柔对比。",
+    "camera": "略高俯拍四分之三角度，自然宽幅取景，浅景深",
+    "mood": "宁静、松弛、私密",
     "sceneTags": [
       "nsfw",
       "solo",
@@ -27,22 +27,40 @@
       "masturbation",
       "steam"
     ],
-    "promptProse": "Utaha touches herself beneath the bathwater, her soaked robe translucent as she reclines against the rim. Warm bathroom light catches the wet silk.",
+    "promptProse": "She reclines against the cool curved rim of a deep ceramic bathtub, looking down thoughtfully as her fingertips trace slow ripples across the warm water. A small wooden bath tray holding a porcelain teacup and a tiny glass candle dish rests across the tub corner beside a folded linen cloth. Along the tiled ledge sit two amber pump bottles, a frosted glass jar of bath salts, and a damp ceramic soap saucer with faint droplets. On the left, pale square wall tiles catch drifting steam, while a narrow frosted window on the right glows faintly behind hanging greenery. Warm sconce light contrasts softly with cool blue moonlight as steam curls upward through a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "white silk robe",
-      "wet clothes",
-      "bath",
-      "steam",
-      "night",
       "reclining",
-      "see-through",
-      "masturbation",
-      "warm lighting",
-      "medium shot"
+      "looking down",
+      "ceramic bathtub",
+      "warm water",
+      "water ripples",
+      "rising steam",
+      "wooden bath tray",
+      "porcelain teacup",
+      "glass candle",
+      "folded linen cloth",
+      "amber bottles",
+      "bath salt jar",
+      "ceramic soap dish",
+      "tiled ledge",
+      "pale square tiles",
+      "frosted window",
+      "hanging greenery",
+      "water droplets",
+      "warm sconce light",
+      "cool moonlight",
+      "quiet bathroom",
+      "late night",
+      "soft shadows",
+      "gentle reflections",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -56,6 +74,41 @@
     "nsfwTokens": [
       "hand between legs"
     ],
-    "animaCaption": "Her soaked robe rests against the tub rim as one hand stays beneath the water."
+    "animaCaption": "She reclines against a ceramic bathtub rim, looking down at warm water rippling beneath her fingertips. A wooden tray holds a porcelain teacup and a small candle beside a folded linen cloth. Two amber bottles, a bath-salt jar, and a damp soap dish clutter the tiled ledge. Pale tiles rise on the left, and a frosted window with hanging greenery glows on the right. Soft warm wall light meets cool moonlight as steam drifts through a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden bath tray with teacup and candle",
+        "bbox": [
+          0.46,
+          0.14,
+          0.62,
+          0.34
+        ]
+      },
+      {
+        "caption": "amber bottles and bath salt jar on tiled ledge",
+        "bbox": [
+          0.34,
+          0.72,
+          0.56,
+          0.9
+        ]
+      },
+      {
+        "caption": "frosted window with hanging plant",
+        "bbox": [
+          0.1,
+          0.75,
+          0.42,
+          0.96
+        ]
+      }
+    ]
   }
 }

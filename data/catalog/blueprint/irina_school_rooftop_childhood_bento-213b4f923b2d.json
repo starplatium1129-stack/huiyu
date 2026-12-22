@@ -1,42 +1,95 @@
 {
   "kind": "blueprint",
   "id": "irina_school_rooftop_childhood_bento",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2220,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "irina_school_rooftop_childhood_bento",
     "characterId": "irina_shidou",
     "outfitId": "kuoh_academy_uniform",
-    "title": "紫藤伊莉娜 · 学校天台的青梅便当",
+    "title": "紫藤伊莉娜 · 晴空天台的爱心便当",
     "category": "日常约会",
-    "description": "正午阳光洒满学校天台，微风吹拂着栗色双马尾。伊莉娜双手捧着画有爱心番茄酱的蛋包饭送到你唇边，两手托腮露出如向日葵般灿烂元气的笑容，满心欢喜。",
-    "recommendedSize": "832x1216",
-    "location": "school rooftop under bright blue sunny sky",
-    "action": "伊莉娜双手捧着画有爱心番茄酱的蛋包饭送到你唇边，两手托腮露出如向日葵般灿烂元气的笑容",
+    "description": "蔚蓝晴空下的学校天台长椅上，她微微前倾双手捧着绘有爱心番茄酱的蛋包饭便当盒，侧目望向桌角微颤的发带与明媚阳光。",
+    "recommendedSize": "1536x960",
+    "location": "万里无云的晴朗学校天台与木质休息长椅",
+    "action": "坐在天台木长椅上微微倾身，双手小心捧着敞开的便当盒，低头微笑打量画好的爱心图案",
     "timeOfDay": "noon",
-    "lighting": "brilliant cheerful noon sunlight casting sharp clear shadows",
-    "camera": "cowboy_shot",
-    "mood": "温存与幽微",
-    "promptProse": "Standing on the school rooftop in uniform, Irina Shidou beams happily as she feeds partner omelet rice with a spoon in the sunshine.",
+    "lighting": "正午明朗暖阳毫无遮拦地洒落水泥地面，铁丝网投下清淡菱形格影",
+    "camera": "略高侧角四分之三宽幅取景，远景校园与澄澈蓝天舒展铺开",
+    "mood": "元气、纯粹、温暖明亮的青春午休",
+    "promptProse": "She sits on a sunlit wooden rooftop bench beside a tall chain-link safety fence, looking downward with a cheerful smile as she carefully holds an open bento box filled with ketchup-heart omelet rice. A checkered cloth wrapper lies spread beneath a metal thermos, a pair of wooden chopsticks, and a small plastic bottle of chilled green tea. Scattered rice crumbs, folded paper napkins, and a resting canvas tote clutter the weathered wooden slats beside her knee. The high wire fence and rooftop water tower frame the left side, while sunlit town rooftops and soft cumulus clouds drift across the right skyline. Bright noon sunlight paints crisp pale shadows over warm concrete as a gentle breeze flips napkin corners, captured from a slightly elevated candid wide shot.",
     "promptTokens": [
-      "rooftop",
-      "holding spoon",
+      "sitting",
+      "seated on bench",
+      "looking down",
+      "smiling",
+      "off-camera gaze",
+      "wooden rooftop bench",
+      "open bento box",
       "omelet rice",
-      "feeding viewer",
-      "bright smile",
-      "twintails",
-      "noon",
-      "cowboy shot",
-      "sunlight",
-      "shadow"
+      "checkered cloth",
+      "metal thermos",
+      "wooden chopsticks",
+      "green tea bottle",
+      "paper napkins",
+      "canvas tote bag",
+      "chain-link fence",
+      "rooftop concrete",
+      "water tower",
+      "town rooftops",
+      "blue sky",
+      "cumulus clouds",
+      "bright noon sunlight",
+      "geometric shadows",
+      "gentle breeze",
+      "slightly elevated angle",
+      "candid wide shot",
+      "depth of field",
+      "cheerful daylight",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Irina Shidou feeding omelet rice on the school rooftop with a sunny beaming smile.",
+    "animaCaption": "She sits on a sunlit wooden rooftop bench beside a chain-link fence, looking down cheerfully while holding an open bento box of omelet rice. A checkered cloth lies beneath a thermos, wooden chopsticks, and a bottle of green tea. Folded napkins and a canvas tote rest loosely along the weathered bench slats. The wire fence and rooftop tower frame the left while town rooftops open right under blue sky. Crisp noon sunlight casts pale geometric shadows as wind lifts a napkin edge, shot from an elevated candid wide angle.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "open bento box holding omelet rice decorated with ketchup heart",
+        "bbox": [
+          0.44,
+          0.44,
+          0.6,
+          0.6
+        ]
+      },
+      {
+        "caption": "metal thermos and chilled green tea bottle on checkered cloth",
+        "bbox": [
+          0.6,
+          0.66,
+          0.84,
+          0.88
+        ]
+      },
+      {
+        "caption": "weathered rooftop canvas tote bag resting on wooden bench slats",
+        "bbox": [
+          0.58,
+          0.12,
+          0.84,
+          0.3
+        ]
+      }
+    ]
   }
 }

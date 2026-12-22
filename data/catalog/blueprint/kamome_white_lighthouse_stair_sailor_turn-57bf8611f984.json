@@ -1,41 +1,84 @@
 {
   "kind": "blueprint",
   "id": "kamome_white_lighthouse_stair_sailor_turn",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2582,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kamome_white_lighthouse_stair_sailor_turn",
-    "title": "久岛鸥 · 白色灯塔旋梯的水手回眸",
+    "title": "久岛鸥 · 白色灯塔旋梯的海风回望",
     "category": "校园日常",
     "outfitId": "seaside_sailor_onepiece",
-    "description": "鸟白岛洁白灯塔外的螺旋石阶上，海风阵阵。鸥一手扶着水手裙摆，一手按住水手帽子，在阶梯中央停步回首，展露无忧无虑的俏皮笑颜。",
-    "location": "spiral stone staircase encircling a pristine white seaside lighthouse",
-    "action": "鸥一手扶着水手裙摆，一手按住水手帽子，在阶梯中央停步回首，展露无忧无虑的俏皮笑颜",
+    "description": "晴空下的白色灯塔外旋石阶上，她坐在宽阔石阶边缘歇脚，一手轻扶雕花铁栏杆，侧头望向阶梯下方波光粼粼的海面。",
+    "location": "白色海滨灯塔外旋石阶",
+    "action": "轻坐在白色螺旋石阶中段，单手轻扣海风微凉的铁栏杆，侧望向辽阔的蔚蓝海面",
     "timeOfDay": "白天",
-    "lighting": "纯白灯塔漫射日光与蔚蓝晴空",
-    "camera": "cowboy shot",
-    "mood": "俏皮活泼",
-    "promptProse": "Kamome pauses on the white lighthouse steps, looking back with a bright, mischievous grin against the summer blue sky.",
+    "lighting": "明亮海滨日光洒在洁白粉刷塔身与浅蓝阴影间，色调清透纯净",
+    "camera": "低角度仰拍三四分之三竖幅构图，突出螺旋阶梯与高耸塔身",
+    "mood": "明朗、轻快、无忧无虑",
+    "promptProse": "She sits resting gracefully halfway up a spiral stone staircase encircling a pristine white seaside lighthouse, looking away toward the glittering bay while resting one hand lightly against the cool iron railing. Painted white plaster curves, bolted iron balusters, and a small brass lantern bracket frame the narrow vertical climb. Stray dry sea grass stems, tiny flecks of weathered white paint, and faint sand grains clutter the stone step corners. On the left, the sweeping sea stretches under crisp horizon clouds, while on the right, the towering cylindrical lighthouse wall climbs steeply into deep azure sky. Brilliant midday sunshine contrasts with cool cerulean shadows sweeping across the curved stairs in a low-angle vertical three-quarter wide shot.",
     "promptTokens": [
-      "lighthouse",
-      "spiral stairs",
-      "blue sky",
-      "holding hat",
-      "turning back",
-      "playful smile",
-      "fluttering",
-      "bright sunlight",
-      "cowboy shot"
+      "sitting",
+      "looking away",
+      "spiral stone stairs",
+      "white lighthouse",
+      "iron railing",
+      "brass lantern bracket",
+      "white plaster",
+      "iron balusters",
+      "dry grass stems",
+      "paint flakes",
+      "fine sand",
+      "glittering bay",
+      "horizon clouds",
+      "azure sky",
+      "towering cylinder",
+      "midday sunshine",
+      "cerulean shadows",
+      "vertical architecture",
+      "coastal breeze",
+      "carefree mood",
+      "clean palette",
+      "bright summer",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Ocean wind whips around her as she pauses on the lighthouse stairs with a sunny grin.",
+    "animaCaption": "She sits halfway along the spiral stone stairs of a white seaside lighthouse, looking away across the sparkling bay while touching the iron railing. Smooth white plaster, iron balusters, and a brass bracket frame the climb. Dry grass stems, paint flakes, and fine sand clutter the stone steps. Open sea sparkles on the left, while the tall white tower rises sharply rightward against azure sky. Crisp sunlight meets cool blue stair shadows in a low-angle vertical three-quarter wide shot.",
     "characterId": "kushima_kamome",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.34,
+      0.28,
+      0.78,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "White cylindrical lighthouse wall rising into azure sky",
+        "bbox": [
+          0.1,
+          0.56,
+          0.6,
+          0.96
+        ]
+      },
+      {
+        "caption": "Sparkling blue bay and soft horizon clouds far below",
+        "bbox": [
+          0.16,
+          0.04,
+          0.66,
+          0.3
+        ]
+      }
+    ]
   }
 }

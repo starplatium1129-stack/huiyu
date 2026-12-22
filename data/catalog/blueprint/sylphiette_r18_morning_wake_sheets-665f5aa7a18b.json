@@ -1,44 +1,58 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_r18_morning_wake_sheets",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 473,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "慵懒苏醒，薄被滑落，揉着眼睛",
+    "action": "半靠在柔软的棉麻枕堆上轻揉眼角，另一只手搭在蓬松软被边缘，神情惺忪地望向窗边",
     "adult": true,
     "adultArtistHint": "@rella",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "cowboy shot, side view, face and rubbing hand visible",
+    "camera": "略高角度的斜侧广角抓拍，将宽敞木床、晨光窗户与木质家具自然纳入",
     "category": "私密写真",
     "characterId": "sylphiette",
-    "description": "清晨柔和温暖的阳光洒在宽大的双人床上，希露菲慵懒地翻了个身，滑落的薄被下展露出玲珑剔透的雪白胴体。她揉着惺忪的眼眸，软软地将脸颊贴在你的胸膛上——「唔……鲁迪的味道好安心……今天可以让我再赖床五分钟吗？」",
+    "description": "柔和晨曦洒满的主卧木床上，她半靠在松软的亚麻床枕间刚刚苏醒，抬手轻揉睡眼，目光安静地落向洒满阳光的窗台绿植。",
     "id": "sylphiette_r18_morning_wake_sheets",
     "kreaStyleHint": "",
-    "lighting": "morning_sunlight",
-    "location": "主卧大床",
-    "mood": "柔媚诱人",
+    "lighting": "清透温柔的金色晨光穿透米白薄帘，在蓬松床褥上勾勒柔和亮边",
+    "location": "采光充沛、铺设温暖木地板的主卧大床",
+    "mood": "温暖、纯净、安心且富有生活温度的清晨",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "nsfw_nude",
-    "promptProse": "Sylphiette lies on her side beneath a slipping sheet, rubbing one eye, cheek against her companion’s chest in warm morning light.",
+    "promptProse": "Sitting lazily propped against stacked linen pillows on a wide wooden bed, she rubs one eye lightly while looking away toward bright morning light pooling across the windowsill. Soft crumpled cotton sheets and a plump soft blanket gather comfortably around her resting space in the foreground. Quiet domestic clutter includes a small earthenware water pitcher beside a wooden mug, a brass candlestick unlit on the bedside chest, and a folded linen cloth draped smoothly over a nearby chair back. To the left, tall wooden-framed windows dressed in sheer cream curtains let in crisp golden sunrise glow, while to the right rustic exposed ceiling beams rise above a neatly woven floor rug. Gentle morning rays drift through tiny floating dust motes and warm fabric folds, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "adult",
-      "on side",
-      "rubbing eyes",
-      "bed",
-      "sheets",
-      "dawn",
-      "topless",
-      "cowboy shot",
-      "lying on side",
-      "rubbing eye",
-      "sheet",
-      "morning light"
+      "rustic bedroom",
+      "wooden bed",
+      "sitting in bed",
+      "looking away",
+      "linen pillows",
+      "soft blanket",
+      "cotton sheets",
+      "water pitcher",
+      "wooden mug",
+      "brass candlestick",
+      "folded linen cloth",
+      "wooden chair",
+      "tall windows",
+      "cream curtains",
+      "ceiling beams",
+      "woven rug",
+      "morning light",
+      "sunrise glow",
+      "dust motes",
+      "warm wood",
+      "soft shadows",
+      "slightly elevated",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "peaceful morning"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -51,7 +65,42 @@
       "intimate"
     ],
     "timeOfDay": "morning",
-    "title": "希露菲叶特 · 晨光苏醒",
-    "animaCaption": "Her cheek rests against her companion's chest beneath the slipping sheet."
+    "title": "希露菲叶特 · 晨光苏醒与软枕",
+    "animaCaption": "Sitting lazily propped against linen pillows on a wide wooden bed, she rubs one eye while looking toward bright morning light on the windowsill. Crumpled cotton sheets and a soft blanket surround her resting space. An earthenware water pitcher, a wooden mug, an unlit brass candlestick, and a folded linen cloth rest nearby. Wooden windows with sheer curtains pour golden sunrise glow on the left, while rustic beams rise over a woven rug on the right. Soft morning rays illuminate floating dust motes and fabric folds, framed in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.8,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall wooden window with sheer cream curtains",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "earthenware water pitcher and wooden mug on chest",
+        "bbox": [
+          0.46,
+          0.72,
+          0.72,
+          0.88
+        ]
+      },
+      {
+        "caption": "folded linen cloth over wooden chair back",
+        "bbox": [
+          0.62,
+          0.14,
+          0.9,
+          0.28
+        ]
+      }
+    ]
   }
 }

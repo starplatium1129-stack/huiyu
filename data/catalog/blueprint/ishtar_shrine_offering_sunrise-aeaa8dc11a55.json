@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "ishtar_shrine_offering_sunrise",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 255,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "ishtar_shrine_offering_sunrise",
     "title": "伊什塔尔 · 神殿供品的清晨",
     "category": "专属羁绊",
     "characterId": "ishtar_fate",
-    "description": "晨光穿过重建的神殿廊柱，你摆在她座前的供品是一份热腾腾的早餐。伊什塔尔盘腿坐在座台上，闻着香气眼睛都直了，却还要端着架子清清嗓子——「哼、这份心意本女神收下了。作为回礼……今天一天，你的运气由本女神亲自罩着。感恩吧，凡人。」",
-    "location": "重建神殿的座台",
-    "action": "盘腿坐座台前收供品，闻香眼亮，端架子清嗓",
+    "description": "破晓时分的重建神殿座台上，她盘腿端坐于石座边缘，饶有兴致地低头审视面前摆满鲜果与青金石器具的供盘。",
+    "location": "沐浴在晨光中的古风重建神殿座台",
+    "action": "盘腿坐在神殿石座台边缘，双手撑在身旁石沿上微微前倾，低头欣赏散发香气的供品",
     "timeOfDay": "清晨",
-    "lighting": "廊柱间的金色晨光",
-    "camera": "medium shot",
-    "mood": "女神口嫌体正直、晨间甜",
+    "lighting": "初升朝霞的金红光线穿过高耸石柱，在地面拉出庄严而明亮的光带",
+    "camera": "略低角度的斜向广角抓拍，突出石柱阵列与开阔天际",
+    "mood": "华丽、明朗而带着一丝神明骄傲与烟火气的清晨",
     "sceneTags": [
       "rebuilt_temple",
       "dais",
@@ -29,25 +29,38 @@
       "morning_light",
       "medium_shot"
     ],
-    "promptProse": "Ishtar sits before the steaming breakfast tray on the temple dais, trying to keep a formal expression while watching the food.",
+    "promptProse": "Sitting cross-legged on the raised limestone dais of a rebuilt ancient temple, she looks down proudly at a hammered bronze offering tray heaped with fresh figs, pomegranates, and honeyed flatbread. Lapis-blue glazed bowls and tall alabaster incense burners flank the low stone table right before her. Everyday shrine clutter includes a small reed broom leaning behind a pillar, scattered dried jasmine petals along the steps, and coiled linen ribbons used for morning garlands. To the left, massive fluted sandstone columns frame the glowing desert horizon under rosy dawn clouds, while to the right carved relief walls catch warm strips of early sunlight. Crisp sunrise rays slice through curling white incense smoke drifting skyward, captured in a low-angle three-quarter wide shot with sweeping depth of field.",
     "promptTokens": [
-      "medium shot",
-      "eye level",
-      "three-quarter view",
-      "sitting",
-      "crossed legs",
-      "hands on knees",
-      "looking at food",
-      "formal expression",
-      "breakfast tray",
-      "steam",
       "ancient temple",
-      "stone pillars",
-      "morning",
-      "warm sunlight"
+      "limestone dais",
+      "sitting cross-legged",
+      "looking down",
+      "bronze offering tray",
+      "figs",
+      "pomegranates",
+      "flatbread",
+      "lapis bowls",
+      "incense burners",
+      "reed broom",
+      "jasmine petals",
+      "linen ribbons",
+      "sandstone columns",
+      "carved relief wall",
+      "desert horizon",
+      "incense smoke",
+      "sunrise",
+      "golden dawn light",
+      "rosy clouds",
+      "long shadows",
+      "warm stone",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "regal morning"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_slice_of_life",
@@ -58,6 +71,41 @@
       "signature",
       "romance"
     ],
-    "animaCaption": "Sitting cross-legged on the temple dais with hands set neatly on her knees, she tries to keep a haughty composure while eyeing the steaming breakfast tray. Golden morning sunlight slants between the stone pillars."
+    "animaCaption": "Sitting cross-legged on the limestone dais of a rebuilt ancient temple, she looks down at a bronze offering tray piled with figs, pomegranates, and flatbread. Lapis-blue glazed bowls and alabaster incense burners sit on the low stone table before her. A reed broom leans near a pillar beside scattered jasmine petals and coiled linen ribbons. Massive sandstone columns frame the glowing dawn horizon on the left, while carved relief walls gleam on the right. Crisp sunrise rays pierce drifting incense smoke, framed in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.36,
+      0.8,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "bronze offering tray with figs and pomegranates",
+        "bbox": [
+          0.6,
+          0.42,
+          0.78,
+          0.62
+        ]
+      },
+      {
+        "caption": "tall alabaster incense burner with curling smoke",
+        "bbox": [
+          0.36,
+          0.72,
+          0.78,
+          0.86
+        ]
+      },
+      {
+        "caption": "fluted sandstone column bathed in dawn light",
+        "bbox": [
+          0.06,
+          0.04,
+          0.84,
+          0.2
+        ]
+      }
+    ]
   }
 }

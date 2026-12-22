@@ -1,41 +1,95 @@
 {
   "kind": "blueprint",
   "id": "alpha_resort_poolside_cocktail",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2507,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "alpha_resort_poolside_cocktail",
     "characterId": "alpha_shadow",
     "outfitId": "resort_swimsuit",
-    "title": "阿尔法 · 池畔金辉下的薄凉浅酌",
+    "title": "池畔金辉下的薄凉浅酌",
     "category": "假日闲暇",
-    "description": "盛夏午后无人的私人泳池畔，阿尔法侧倚在白色遮阳躺椅边，修长双腿没入清澈碧水中。她托着盛有冰镇特调的玻璃杯，金发在微风中轻拂，向身侧之人递来宁静从容的注视。",
-    "recommendedSize": "832x1216",
-    "location": "luxurious private infinity pool terrace overlooking an ocean horizon under sunny sky",
-    "action": "侧坐在泳池躺椅边，单手托着冰镇特调玻璃杯，双腿浸入水中，从容浅笑",
+    "description": "午后阳光洒满面朝蔚蓝大海的无边泳池露台，她侧坐在白色木质躺椅边缘，轻托冰镇玻璃杯，侧首望向远方海平线。",
+    "recommendedSize": "1536x960",
+    "location": "面海私密无边泳池露台",
+    "action": "侧坐在泳池躺椅边缘，手执冰镇玻璃杯轻晃冰块，望向远处湛蓝海面。",
     "timeOfDay": "afternoon",
-    "lighting": "sparkling tropical sunlight reflecting off crystal pool water with soft warm shadows",
-    "camera": "cowboy_shot",
-    "mood": "宁静与私密",
-    "promptProse": "Alpha sits by a crystal blue private pool terrace holding a cold summer drink, golden hair catching warm sunlight as water sparkles around her.",
+    "lighting": "明亮午后阳光在水面折出金色波光，白色遮阳伞投下清爽阴凉。",
+    "camera": "略高斜侧广角取景，通透浅景深",
+    "mood": "悠然、明媚、松弛",
+    "promptProse": "She sits sideways on the cushioned edge of a pale wooden pool lounger, looking away toward the shimmering blue ocean horizon while cradling a chilled glass filled with citrus drink and ice. On a low slatted side table beside her rest a pair of tortoiseshell sunglasses, a small bowl of sliced fruit, and a woven straw coaster. A neatly folded linen cloth lies near her feet next to tiny wet footprints and a stray hibiscus blossom on the travertine deck. On the left, a broad cream canvas parasol shades lush potted palms, while the glassy infinity pool edge merges seamlessly into endless turquoise sea on the right. Bright golden sunlight dances over crisp blue water ripples in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "poolside",
+      "sitting",
+      "looking away",
+      "pool lounger",
+      "wooden deck",
+      "citrus drink",
+      "ice cubes",
+      "chilled glass",
+      "side table",
+      "sunglasses",
+      "sliced fruit",
+      "straw coaster",
+      "folded linen cloth",
+      "hibiscus blossom",
+      "travertine tile",
+      "canvas parasol",
+      "potted palms",
+      "infinity pool",
+      "ocean horizon",
+      "turquoise water",
       "water ripples",
-      "sunlight",
-      "swimming pool",
-      "lounger",
-      "holding cup",
-      "drink",
-      "cowboy shot",
-      "gentle smile"
+      "sunlit reflections",
+      "afternoon sunlight",
+      "crisp shadows",
+      "luxury terrace",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Lounging beside the glistening swimming pool with a cool drink, summer sunlight sparkles across the water ripples.",
+    "animaCaption": "She sits on the edge of a pale pool lounger, looking away toward the ocean while holding a chilled citrus glass. A slatted side table holds sunglasses, sliced fruit, and a straw coaster. A folded linen cloth, wet marks, and a hibiscus bloom sit on the stone deck. A cream parasol and palms frame the left, while the infinity pool meets turquoise sea on the right. Bright afternoon sun shimmers on rippling water in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "side table with sunglasses and fruit bowl",
+        "bbox": [
+          0.56,
+          0.62,
+          0.82,
+          0.84
+        ]
+      },
+      {
+        "caption": "cream canvas parasol and potted palms",
+        "bbox": [
+          0.1,
+          0.04,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "infinity pool merging with ocean horizon",
+        "bbox": [
+          0.2,
+          0.64,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

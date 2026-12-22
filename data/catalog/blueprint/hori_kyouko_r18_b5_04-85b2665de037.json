@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "hori_kyouko_r18_b5_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1566,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "hori_kyouko_r18_b5_04",
-    "title": "堀京子 · 盛夏凉席上的咬痕与私密宣泄",
+    "title": "堀京子 · 盛夏草席上的午后小憩",
     "category": "私密自持",
     "characterId": "hori_kyouko",
-    "description": "风扇吱呀作响的闷热午后。京子只着一条棉质低腰胖次躺在竹席上，肩头清晰印着宫村整齐的牙印。她一边用指尖抚摸着牙印，一边将另一只手深深探入湿透的内裤缝隙，身体随着快感一阵阵抽搐——「就是这种感觉……被宫村支配、被宫村占有的感觉……哈啊……」",
-    "location": "堀家客房草席·夏日午后",
-    "action": "仰卧竹席手抚肩头齿痕，单手探入内裤自抚，双腿微屈抽搐轻喘",
+    "description": "盛夏安静的午后客房内，她侧倚在凉爽的编织竹草席上微屈双膝小憩，窗外蝉鸣阵阵，竹帘漏下细碎阳光。",
+    "location": "夏日午后铺有凉席的和风客房",
+    "action": "安静仰靠在草席软枕上微屈双膝，目光偏望透出光斑的竹帘窗外。",
     "timeOfDay": "afternoon",
-    "lighting": "warm_cinematic_lighting",
-    "camera": "intimate vertical medium shot",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "盛夏午后阳光穿过垂落的竹帘拉出细密光栅，氛围安静清凉。",
+    "camera": "略高四分之三广角抓拍，前景风铃与茶杯增添夏日清透感。",
+    "mood": "慵懒、安静、带着盛夏午后的微热与惬意。",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,23 +30,37 @@
       "hickey",
       "bare_breasts"
     ],
-    "promptProse": "Adult Hori lies on the mat, tracing the bite mark at her collarbone with one hand while the other reaches beneath her panties. An electric fan turns nearby.",
+    "promptProse": "She reclines lazily across a woven bamboo mat on a quiet guestroom floor on a summer afternoon, resting her hand near her shoulder while looking toward slats of light filtered through bamboo blinds. On a low wooden tray beside her sit a clear glass of iced barley tea, a painted paper round fan, and a folded linen cloth. Authentic warm-weather details dot the room, including condensation beads on the glass, a ceramic saucer, and a shadow of a glass wind chime drifting across the mat. To the left hang rolled bamboo blinds framing green garden foliage buzzing faintly outside, while timber closet doors and an airy white electric fan rest in the background right. Crisp afternoon sunbeams paint golden stripes across shaded reeds as wind stirs the paper fan edge, captured in a slightly elevated three-quarter view, candid shot with serene depth of field.",
     "promptTokens": [
-      "adult",
-      "bamboo mat",
-      "on back",
-      "topless",
-      "low-rise cotton panties",
-      "panties aside",
-      "hickey",
-      "masturbation",
-      "electric fan",
-      "afternoon",
-      "warm lighting",
-      "medium shot"
+      "summer guestroom",
+      "woven bamboo mat",
+      "reclining lazily",
+      "looking to the side",
+      "bamboo window blinds",
+      "iced barley tea",
+      "wooden serving tray",
+      "round paper fan",
+      "folded linen cloth",
+      "condensation beads",
+      "ceramic saucer",
+      "wind chime shadow",
+      "green garden foliage",
+      "timber closet doors",
+      "white electric fan",
+      "golden sun stripes",
+      "cool reed shadows",
+      "midsummer breeze",
+      "calm afternoon nap",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "nostalgic summer mood",
+      "natural wood grain",
+      "soft airy light"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -59,6 +73,41 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "One hand traces the collarbone bite mark beside the turning electric fan."
+    "animaCaption": "She reclines on a woven bamboo mat during summer afternoon, looking sideways toward light filtered through bamboo blinds. A wooden tray holds iced barley tea, a round paper fan, and a folded linen cloth cleanly nearby. Condensation beads, a ceramic saucer, and a wind chime shadow enrich the cool tatami corner. Bamboo blinds frame bright green garden leaves left, while timber doors and an electric fan sit right. Golden sun stripes contrast cool shaded reeds calmly, shot in a slightly elevated three-quarter candid wide angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.26,
+      0.87,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden tray holding iced barley tea and painted paper fan",
+        "bbox": [
+          0.58,
+          0.6,
+          0.78,
+          0.82
+        ]
+      },
+      {
+        "caption": "rolled bamboo blinds filtering bright summer garden light",
+        "bbox": [
+          0.1,
+          0.03,
+          0.56,
+          0.2
+        ]
+      },
+      {
+        "caption": "white oscillating electric fan resting near timber doors",
+        "bbox": [
+          0.36,
+          0.72,
+          0.72,
+          0.9
+        ]
+      }
+    ]
   }
 }

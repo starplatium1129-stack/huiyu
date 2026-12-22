@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "dorothy_nikke_sfw_b9_03",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1729,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "dorothy_nikke_sfw_b9_03",
     "title": "桃乐丝 · 温室花房的修剪",
     "category": "日常生活",
     "characterId": "dorothy_nikke",
     "outfitId": "sfw_garden",
-    "description": "伊甸园花房，她手持银剪修剪玫瑰，神情专注而温柔；剪掉枯枝的动作干净利落得近乎冷酷——她对待多余之物的方式向来如此。",
-    "location": "伊甸园玫瑰花房",
-    "action": "伊甸园花房，她手持银剪修剪玫瑰，神情专注而温柔",
+    "description": "日间晴朗的伊甸园玫瑰花房内，她坐在精致木凳上低头手持银色园艺剪修剪玫瑰花枝，阳光透过玻璃穹顶洒满花丛。",
+    "location": "阳光洒满的玫瑰花房花圃旁",
+    "action": "安静坐于白色木凳旁，手持银剪细致修剪玫瑰枝叶，目光专注而温柔。",
     "timeOfDay": "日间",
-    "lighting": "greenhouse_light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "通透日光照亮层叠玫瑰花瓣与玻璃铁艺框架，光影洁净明亮。",
+    "camera": "略高四分之三广角抓拍，玫瑰花拱与石道自然虚化。",
+    "mood": "优雅、宁静、精致而带有淡淡梦幻感。",
     "sceneTags": [
       "rose_garden",
       "garden_shears",
@@ -29,20 +29,39 @@
       "greenhouse_light",
       "medium_shot"
     ],
-    "promptProse": "She steadies the faded rose stem with one gloved hand and closes the small shears with the other. Greenhouse light falls across the petals and the trimmed branches.",
+    "promptProse": "She sits gracefully on a painted white wooden stool beside blooming blossom trellises inside an airy glass conservatory, snipping a pink stem with silver pruning shears while looking down at the blossom. On the nearby lattice table rest a woven floral basket, a glossy ceramic watering can, and a folded linen cloth draped over the corner. Delicate garden details enrich the stone path, including a few clipped green leaves, glistening droplets of fresh mist on terracotta pots, and a spare spool of florist twine. To the left climb lush ivory and blush blossom vines up arched panes, while symmetrical flagstone paths and sunlit garden fountains recede across the background right. Bright natural sunlight dances through glass dome mullions against soft green leafy shadows as loose petals drift slowly, captured in a slightly elevated three-quarter view, candid shot with lush depth of field.",
     "promptTokens": [
-      "greenhouse",
-      "shears",
-      "rose pruning",
-      "holding shears",
-      "gardening",
-      "gloves",
-      "focused",
-      "sunlight",
-      "medium shot"
+      "blossom conservatory",
+      "painted wooden stool",
+      "sitting on stool",
+      "looking down",
+      "silver pruning shears",
+      "pale pink blossom",
+      "woven floral basket",
+      "ceramic watering can",
+      "folded linen cloth",
+      "lattice garden table",
+      "clipped green leaves",
+      "terracotta pots",
+      "florist twine",
+      "blossom vines",
+      "arched glass panes",
+      "flagstone path",
+      "garden fountain",
+      "sunlit glass dome",
+      "dappled leaf shadows",
+      "floating petals",
+      "elegant serenity",
+      "fantasy garden",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "airy bright daylight",
+      "floral detail",
+      "delicate atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -50,6 +69,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One gloved hand steadies the rose stem while the other closes the small shears."
+    "animaCaption": "She sits on a white wooden stool in a sunlit blossom conservatory, snipping a stem with silver shears while looking down. A woven basket, a ceramic watering can, and a folded linen cloth sit across a nearby lattice table. Clipped green leaves, mist droplets on terracotta pots, and florist twine add realistic garden texture. Blush blossom vines climb arched panes on the left, while flagstone paths and sunlit fountains fade right. Bright daylight sparkles through dome mullions against green shade, shot in a slightly elevated three-quarter candid wide angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.27,
+      0.89,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic watering can and woven floral basket on lattice table",
+        "bbox": [
+          0.54,
+          0.6,
+          0.78,
+          0.82
+        ]
+      },
+      {
+        "caption": "climbing blush and ivory blossom vines on glass arch",
+        "bbox": [
+          0.1,
+          0.03,
+          0.62,
+          0.22
+        ]
+      },
+      {
+        "caption": "terracotta garden pots sparkling with water mist droplets",
+        "bbox": [
+          0.68,
+          0.14,
+          0.84,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "yui_service_club_sunset",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 348,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "yui_service_club_sunset",
     "characterId": "yuigahama_yui",
-    "title": "由比滨结衣 · 侍奉部活动室·夕阳余晖与微风红茶",
-    "description": "夕阳将侍奉部教室的一切染上蜜糖般的暖橙色，微风拂动窗帘与结衣蓬松的粉色团子发髻。她双手捧着小雪泡好的热红茶，向你露出毫无阴霾的灿烂笑容——「小企！今天的红茶超级香哦！大家能像这样每天聚在一起聊天，真的最喜欢了！」",
+    "title": "由比滨结衣 · 活动室的夕阳红茶",
+    "description": "总武高中侍奉部活动室的靠窗座位上，她轻倚着沐浴在晚霞中的窗台，双手端起温热的白瓷红茶杯，侧脸望向微风轻拂的窗外操场。",
     "outfitId": "sobu_uniform",
     "sceneTags": [
       "classroom",
@@ -20,36 +20,88 @@
       "window_light",
       "gentle_smile"
     ],
-    "promptProse": "Seated beside the sunlit clubroom window, Yui offers the red teacup toward the viewer with both hands and a bright smile.",
+    "promptProse": "Sitting softly by the tall sunlit window of a high school clubroom, she looks out toward the glowing evening sky while holding a warm white porcelain teacup near her chest. A polished long wooden conference table beside her holds a matching ceramic teapot, an open paperback novel, and a small tin of tea cookies. Everyday clubroom clutter includes stacked cardboard club boxes, a colorful clipboard with handwritten notes, and a stray mechanical pencil rolling against the desk edge. To the left, wide open sliding windows draped in billowing white sheer curtains bring in warm sunset air over distant campus rooftops, while to the right tall metal storage shelves and neatly lined club chairs fade into amber afternoon shade. Golden hour rays catch rising steam and drifting dust as curtains ripple, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "teacup",
-      "offering",
-      "smile",
-      "clubroom",
-      "sunset",
+      "school clubroom",
+      "long wooden table",
+      "window seat",
       "sitting",
-      "holding teacup",
-      "both hands",
-      "window light",
-      "medium shot"
+      "looking out window",
+      "porcelain teacup",
+      "ceramic teapot",
+      "open paperback",
+      "cookie tin",
+      "cardboard boxes",
+      "clipboard",
+      "mechanical pencil",
+      "sliding windows",
+      "sheer curtains",
+      "metal shelves",
+      "campus rooftops",
+      "rising steam",
+      "sunset",
+      "golden hour",
+      "amber shadows",
+      "gentle breeze",
+      "slightly elevated",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "nostalgic mood"
     ],
     "negativeTokens": [],
     "adult": false,
     "recommendedEngine": "anima-miaomiao-v1.2",
     "category": "日常羁绊",
-    "location": "总武高中侍奉部活动室",
-    "action": "坐在窗边端着红茶，夕阳洒在脸上",
+    "location": "染满金色夕阳余晖的总武高中侍奉部活动室",
+    "action": "安静坐在靠窗的折椅上双手捧着红茶杯，微微侧过脸望向晚霞漫天的窗外",
     "timeOfDay": "evening",
-    "lighting": "golden_hour",
-    "camera": "medium_portrait",
-    "mood": "温存暖意",
-    "recommendedSize": "1152x1536",
+    "lighting": "浓郁温暖的黄昏斜阳穿过宽大玻璃窗，在木质长桌与茶面上洒满流动金辉",
+    "camera": "略偏侧面的斜向广角抓拍，将长桌、书柜与飘动白色薄帘收入画框",
+    "mood": "温暖、怀旧且带着淡淡青春余韵的放学后黄昏",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic",
       "daily"
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both hands offer the red teacup toward the viewer beside the sunlit clubroom window."
+    "animaCaption": "Sitting by the sunlit window of a high school clubroom, she looks out toward the evening sky while holding a warm porcelain teacup. A long wooden table holds a matching teapot, an open paperback, and a tin of cookies. Stacked cardboard boxes, a clipboard with notes, and a stray pencil clutter the desk edge. Open windows with billowing white curtains face sunset rooftops on the left, while metal shelves fade into amber shade on the right. Golden light gleams through rising steam and drifting dust, framed in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.84,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic teapot and open paperback on wooden table",
+        "bbox": [
+          0.6,
+          0.6,
+          0.84,
+          0.84
+        ]
+      },
+      {
+        "caption": "billowing white sheer curtain by open window",
+        "bbox": [
+          0.06,
+          0.04,
+          0.66,
+          0.24
+        ]
+      },
+      {
+        "caption": "warm porcelain teacup in hands",
+        "bbox": [
+          0.46,
+          0.42,
+          0.58,
+          0.54
+        ]
+      }
+    ]
   }
 }

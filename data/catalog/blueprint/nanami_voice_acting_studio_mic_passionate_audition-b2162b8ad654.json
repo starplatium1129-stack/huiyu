@@ -1,43 +1,94 @@
 {
   "kind": "blueprint",
   "id": "nanami_voice_acting_studio_mic_passionate_audition",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2604,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "nanami_voice_acting_studio_mic_passionate_audition",
     "title": "青山七海 · 录音棚麦克风前的全力试音",
     "category": "现代日常",
     "outfitId": "suimei_school_uniform",
-    "description": "专业声优录音棚厚重的隔音室内，七海戴着监听耳机双手紧握台本站在专业悬挂麦克风前。她全情投入演绎台词，眼中泛着对梦想的滚烫泪光，神情坚毅动人。",
-    "location": "professional voice recording booth with soundproof foam walls and suspended studio condenser microphone",
-    "action": "她全情投入演绎台词，眼中泛着对梦想的滚烫泪光，神情坚毅动人",
+    "description": "铺满吸音棉的专业录音棚隔间内，她坐在高脚转椅边缘紧握着批注密布的台本，全神贯注地朝向悬吊的电容麦克风倾情演绎。",
+    "location": "配备吸音棉墙面与电容麦克风的专业录音棚隔间",
+    "action": "略微前倾坐在高脚圆凳上，一手扶住谱架上的台本，全神贯注地望向麦克风防喷罩上方",
     "timeOfDay": "下午",
-    "lighting": "录音棚顶棚聚光射灯与指示灯幽光",
-    "camera": "wide medium shot",
-    "mood": "梦想燃烧",
-    "promptProse": "Nanami stands before a professional studio microphone wearing headphones, clutching her audition script as she pours her soul into the performance.",
+    "lighting": "顶置冷白工作灯与控制台微弱暖黄指示灯交错，凸显面部专注神采",
+    "camera": "略偏侧面的斜向广角抓拍，隔音玻璃窗后的调音台增加空间纵深",
+    "mood": "专注、热血而带有一丝追梦张力的午后录音棚",
+    "promptProse": "Sitting forward on a tall padded studio stool inside a soundproof vocal booth, she looks intently past a circular mesh pop filter while gripping a thickly annotated paper script. A suspended brass-trimmed condenser microphone hangs steadily in front of her beside a tilted metal music stand. Realistic studio clutter includes a pair of colorful highlighter pens clipped to the stand lip, a half-empty plastic water bottle capped carefully on the corner table, and coiled black XLR cables resting along the carpeted floor. To the left, textured charcoal acoustic foam panels absorb the crisp ceiling light, while to the right a double-paned glass window reveals the dimly lit mixing console with tiny glowing red indicators. Crisp overhead task lighting illuminates subtle paper edges and dust particles floating in the still booth air, shot in a slightly elevated three-quarter candid wide view with shallow depth of field.",
     "promptTokens": [
-      "recording studio",
-      "studio microphone",
-      "headphones",
-      "holding script",
-      "soundproof walls",
-      "passionate expression",
-      "teary eyes",
-      "speaking",
-      "spotlight",
-      "indoor lighting",
-      "wide shot"
+      "recording booth",
+      "acoustic foam",
+      "studio stool",
+      "sitting",
+      "looking forward",
+      "condenser microphone",
+      "pop filter",
+      "music stand",
+      "annotated script",
+      "highlighter pens",
+      "water bottle",
+      "XLR cables",
+      "carpeted floor",
+      "glass window",
+      "mixing console",
+      "indicator lights",
+      "overhead light",
+      "cool white lighting",
+      "warm accents",
+      "focused shadows",
+      "still air",
+      "slightly elevated",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "determined mood"
     ],
-    "animaCaption": "Studio spotlight reflects in her determined, glistening amber eyes as she speaks into the microphone.",
+    "animaCaption": "Sitting forward on a tall studio stool in a vocal booth, she looks past a mesh pop filter while gripping an annotated paper script. A suspended condenser microphone hangs before her beside a tilted metal music stand. Highlighter pens, a plastic water bottle, and coiled XLR cables clutter the small corner. Charcoal acoustic foam lines the left wall, while a glass window reveals a dimly lit mixing console on the right. Crisp overhead lighting catches paper edges in the quiet booth, framed in a slightly elevated candid wide shot.",
     "characterId": "aoyama_nanami",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.36,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "suspended condenser microphone and pop filter",
+        "bbox": [
+          0.3,
+          0.24,
+          0.56,
+          0.38
+        ]
+      },
+      {
+        "caption": "tilted metal music stand with annotated script",
+        "bbox": [
+          0.54,
+          0.14,
+          0.86,
+          0.34
+        ]
+      },
+      {
+        "caption": "double-paned window looking into mixing console",
+        "bbox": [
+          0.18,
+          0.72,
+          0.62,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,43 +1,92 @@
 {
   "kind": "blueprint",
   "id": "power_sunny_park_meowy_cuddle",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1994,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "power_sunny_park_meowy_cuddle",
     "characterId": "power",
     "title": "帕瓦 · 午后草坪的猫咪午睡",
     "outfitId": "streetwear_denim_jacket",
     "category": "日常闲暇",
-    "description": "微风轻拂的阳光公园草地上，帕瓦仰面平躺在花草间，浅金长发散开，将爱猫咪咪紧紧抱在怀里，脸上露出少见的恬静无防备睡颜。",
-    "recommendedSize": "1216x832",
-    "location": "sunny grassy park lawn",
-    "action": "仰面平躺在花草间，浅金长发散开，将爱猫咪咪紧紧抱在怀里，脸上露出少见的恬静无防备睡颜",
+    "description": "阳光温暖的公园草坪花丛间，她仰面惬意地躺在软草上，怀里搂着熟睡的小猫，安然闭眼小憩。",
+    "recommendedSize": "1536x960",
+    "location": "阳光明媚的公园草坪，白雏菊与蒲公英散落其间",
+    "action": "仰躺在盛开小花的草坪上，双臂轻轻环抱着蜷缩熟睡的猫咪，安详闭眼",
     "timeOfDay": "day",
-    "lighting": "warm golden afternoon sunbeams filtering through tree canopy",
-    "camera": "wide_shot",
-    "mood": "宁静与神圣",
-    "promptProse": "Sprawled peacefully on a lush green lawn beneath sun-dappled trees, Power cuddles her beloved cat Meowy to her chest, her expression surprisingly calm and serene.",
+    "lighting": "午后明亮暖阳柔和倾泻，给草尖与猫毛镶上一圈蓬松金边",
+    "camera": "略高的俯斜四分之三广角取景，凸显柔软草坪与温暖午睡画面",
+    "mood": "惬意、柔软、难得毫无防备的宁静",
+    "promptProse": "She reclines peacefully on her back across a lush sunlit park lawn, cradling a curled sleeping house cat gently in her arms with eyes lightly closed away from the sky. Tiny white daisies and fluffy dandelions sprout tightly around her near a folded linen cloth spreading over soft clover. A dropped paperback comic, a small wooden hairbrush, and an uncapped water flask rest lazily in the nearby grass. Tall shaded oak trunks and curving gravel paths border the upper left edge, while golden open meadows and distant park benches glow across the right background. Soft afternoon sunlight bathes everything in warm rim highlights as drifting pollen sparkles gently in a slightly elevated three-quarter candid wide shot with dreamy depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "horns",
-      "red horns",
+      "reclining on grass",
       "lying down",
-      "grass",
-      "holding cat",
-      "cat",
-      "sunlight",
-      "peaceful",
-      "wide shot"
+      "eyes closed",
+      "off-camera gaze",
+      "sleeping cat",
+      "sunny park lawn",
+      "white daisies",
+      "dandelions",
+      "clover grass",
+      "folded linen cloth",
+      "paperback comic",
+      "wooden brush",
+      "water flask",
+      "oak tree trunks",
+      "gravel park path",
+      "wooden park bench",
+      "floating pollen",
+      "warm afternoon sunlight",
+      "golden rim light",
+      "soft natural shadows",
+      "peaceful nap",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Power napping peacefully on a grassy lawn while cuddling her cat.",
+    "animaCaption": "She reclines on her back across a sunny park lawn, gently holding a curled sleeping cat with closed eyes. White daisies and dandelions grow around a folded linen cloth spread beneath her over soft clover. A discarded comic book, small wooden brush, and water flask lie scattered nearby on the turf. Shaded oak trees and a gravel path frame the left background while golden meadows and park benches open to the right. Warm afternoon sun traces soft golden rims as pollen drifts gently in a slightly elevated three-quarter candid wide shot with soft bokeh.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "negativeTokens": []
+    "negativeTokens": [],
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.84,
+      0.74
+    ],
+    "mossObjects": [
+      {
+        "caption": "curled sleeping cat nestled near center grass",
+        "bbox": [
+          0.46,
+          0.42,
+          0.68,
+          0.62
+        ]
+      },
+      {
+        "caption": "shaded oak trunks along winding gravel path",
+        "bbox": [
+          0.09,
+          0.06,
+          0.48,
+          0.28
+        ]
+      },
+      {
+        "caption": "open meadow and distant wooden park bench",
+        "bbox": [
+          0.16,
+          0.72,
+          0.42,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,42 +1,84 @@
 {
   "kind": "blueprint",
   "id": "kurisu_auditorium_blackboard_chalk_equations",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2566,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kurisu_auditorium_blackboard_chalk_equations",
-    "title": "牧濑红莉栖 · 大学阶梯教室的黑板推演",
+    "title": "牧濑红莉栖 · 阶梯教室黑板前的推演",
     "category": "校园日常",
     "outfitId": "lab_coat_classic",
-    "description": "空旷的大学学术演讲厅黑板前，写满了复杂的神经科学与相对论公式。红莉栖两指夹着白色粉笔转身回眸，白大褂下是利落干练的天才学者风姿。",
-    "location": "vast university lecture hall with massive slate blackboard filled with chalk equations",
-    "action": "红莉栖两指夹着白色粉笔转身回眸，白大褂下是利落干练的天才学者风姿",
+    "description": "下午的大学阶梯教室里，她轻倚在宽大的讲台边缘，指尖夹着一截白色粉笔，侧头回望身后密布公式的深绿石板黑板。",
+    "location": "大学阶梯教室黑板与讲台旁",
+    "action": "微倚靠在木质讲台边缘，右手轻捏白色粉笔，目光侧回落在黑板上的复杂物理公式",
     "timeOfDay": "下午",
-    "lighting": "高窗斜射的学术阶梯光束",
-    "camera": "cowboy shot",
-    "mood": "意气风发",
-    "promptProse": "Kurisu turns from a blackboard dense with theoretical formulas holding chalk, raising an eyebrow with an amused, superior smirk.",
+    "lighting": "高侧窗倾泻的午后斜阳划过粉尘浮动的讲台，与黑板深沉暗绿形成清晰明暗层次",
+    "camera": "微侧低角度四分之三宽幅构图，囊括黑板公式与阶梯座椅纵深",
+    "mood": "睿智、利落、学术氛围浓郁",
+    "promptProse": "She leans casually against the front edge of a tall oak lectern inside a vast university lecture hall, looking to the side toward rows of dense white equations chalked across the massive slate blackboard. A dusty wooden chalk tray, a felt eraser block, and a sleek open laptop rest right beside her elbow. Scattered broken chalk stubs, handwritten note cards, and fine pale powder smudges clutter the dark ledge. On the left, tall clerestory windows pour bright afternoon beams across floating chalk dust, while on the right, curved wooden tiers of empty auditorium seats sweep upward into quiet shadow. Crisp golden window shafts contrast against deep slate-green shadows in a low-angle three-quarter wide shot.",
     "promptTokens": [
+      "leaning against lectern",
+      "looking to the side",
+      "chalk equations",
+      "slate blackboard",
+      "oak lectern",
+      "chalk tray",
+      "felt eraser",
+      "open laptop",
+      "chalk stubs",
+      "note cards",
+      "chalk powder",
+      "clerestory windows",
+      "tiered wooden seats",
       "lecture hall",
-      "chalkboard",
-      "equations",
-      "holding chalk",
-      "turning around",
-      "lab coat",
-      "shorts",
-      "smirk",
-      "afternoon light",
-      "cowboy shot"
+      "empty auditorium",
+      "afternoon sunbeams",
+      "floating dust",
+      "deep slate green",
+      "golden light",
+      "academic atmosphere",
+      "scholarly calm",
+      "architectural scale",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Chalk dust settles in the afternoon sunbeams as she turns back from the completed equation.",
+    "animaCaption": "She leans comfortably against an oak lectern inside a vast lecture hall, looking sideways at white chalk equations spanning a massive slate blackboard. A wooden chalk tray, felt eraser, and open laptop rest beside her. Broken chalk stubs, note cards, and pale dust clutter the ledge. Clerestory windows pour sunlight leftward through floating dust, while curved wooden seats climb rightward into shadow. Crisp golden shafts balance deep slate tones in a low-angle three-quarter wide shot.",
     "characterId": "makise_kurisu",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Massive slate blackboard covered in dense white chalk equations",
+        "bbox": [
+          0.1,
+          0.04,
+          0.56,
+          0.54
+        ]
+      },
+      {
+        "caption": "Curved wooden tiers of empty lecture hall seating",
+        "bbox": [
+          0.22,
+          0.7,
+          0.84,
+          0.96
+        ]
+      }
+    ]
   }
 }

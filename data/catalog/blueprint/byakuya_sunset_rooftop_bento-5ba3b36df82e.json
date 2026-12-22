@@ -1,45 +1,59 @@
 {
   "kind": "blueprint",
   "id": "byakuya_sunset_rooftop_bento",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 824,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "夕阳下吃便当，清贫的平静",
+    "action": "坐在天台水泥长椅上微低着头，一手托着便当盒，一手夹起米饭，神情平静地望向餐盒",
     "adult": false,
-    "camera": "medium shot, sitting on rooftop concrete steps eating bento",
+    "camera": "略微抬高的四分之三侧面广角抓拍，前景铁丝网浅景深虚化",
     "category": "日常羁绊",
     "characterId": "mimori_byakuya",
     "coverageTags": [
       "daily"
     ],
-    "description": "放学后染满晚霞的学校天台铁丝网旁，生活清贫却格外坚韧的白夜静静坐在水泥阶梯上，慢慢吃着只有一个腌梅子和白米饭的单薄便当。看到你走过来，她有些窘迫却依然露出平静而温柔的浅笑——「虽然便当很简单……但吃饱了就有力气继续去打工和战斗了。」",
+    "description": "夕阳斜照的学校天台长椅上，她独自安静地享用着简单的便当，目光落在手中的木筷与便当盒上，远处的城市天际线被染成暖橘色。",
     "id": "byakuya_sunset_rooftop_bento",
-    "lighting": "golden_hour",
-    "location": "学校天台",
-    "mood": "怅惘追忆",
+    "lighting": "低角度金色夕阳逆光勾勒轮廓，水泥地面拉出柔和长影",
+    "location": "夕阳下的学校天台与铁丝网边",
+    "mood": "静谧、克制而温暖的黄昏日常",
     "negativeTokens": [],
     "outfitId": "poor_school_uniform",
-    "promptProse": "Seated on the rooftop steps, she looks up shyly from the rice-and-plum bento; sunset casts fence shadows beside her worn schoolbag.",
+    "promptProse": "Sitting quietly on a weathered concrete bench on the school rooftop, she looks down at a modest wooden bento box resting on her lap while holding a pair of bamboo chopsticks. A small thermos flask and a neatly folded linen cloth sit beside her on the bench edge. Nearby lie a worn canvas satchel, a crushed cardboard juice carton, and a scuffed paperback notebook weighed down by a plastic ruler. To the left, tall chain-link fencing frames the glowing orange city skyline, while to the right a rusted rooftop stairwell door stands slightly ajar under fading clouds. Warm low-angle sunset light casts long violet shadows across the concrete floor as a gentle breeze lifts loose dust, captured in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "rooftop",
-      "concrete steps",
-      "chain-link fence",
+      "school rooftop",
+      "concrete bench",
       "sitting",
-      "bento",
-      "holding chopsticks",
-      "eating",
-      "schoolbag",
-      "looking up",
-      "gentle smile",
+      "looking down",
+      "wooden bento box",
+      "bamboo chopsticks",
+      "thermos flask",
+      "folded linen cloth",
+      "canvas satchel",
+      "paperback notebook",
+      "chain-link fence",
+      "city skyline",
+      "stairwell door",
+      "weathered concrete",
+      "rusted metal",
       "sunset",
       "golden hour",
-      "slightly high angle",
-      "medium shot"
+      "backlighting",
+      "long shadows",
+      "warm orange light",
+      "violet shadows",
+      "gentle breeze",
+      "slightly elevated",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "quiet mood"
     ],
     "recommendedEngine": "anima-miaomiao-v1.2",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "rooftop",
       "sunset",
@@ -52,6 +66,41 @@
     ],
     "timeOfDay": "sunset",
     "title": "深森白夜 · 学校天台·夕阳便当与清贫侧影",
-    "animaCaption": "Seated on the rooftop concrete steps beside her worn schoolbag, she pauses over a simple rice-and-plum bento and looks up with a shy, gentle smile. Golden sunset light casts chain-link shadows across her faded uniform."
+    "animaCaption": "Sitting quietly on a weathered concrete bench on the school rooftop, she looks down at a modest bento box resting on her lap with bamboo chopsticks in hand. A small thermos flask and a folded linen cloth rest beside her on the bench edge. A worn canvas satchel, a paper carton, and a scuffed notebook lie nearby. Chain-link fencing lines the left side against the glowing orange skyline, while a stairwell door sits to the right. Low golden sunset light stretches shadows across the concrete as a light breeze moves past, framed in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "small wooden bento box and bamboo chopsticks",
+        "bbox": [
+          0.56,
+          0.42,
+          0.68,
+          0.56
+        ]
+      },
+      {
+        "caption": "silver thermos flask on concrete bench",
+        "bbox": [
+          0.62,
+          0.64,
+          0.78,
+          0.74
+        ]
+      },
+      {
+        "caption": "worn canvas satchel resting on rooftop floor",
+        "bbox": [
+          0.74,
+          0.22,
+          0.91,
+          0.36
+        ]
+      }
+    ]
   }
 }

@@ -1,36 +1,56 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_lantern_festival",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 571,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "身着黑金旗袍执一盏纸灯，在融融暖光中回眸浅笑",
-    "camera": "medium shot",
+    "action": "侧倚在石桥雕花护栏上，一手提着散发柔光的描金纸灯笼，目光垂向桥下粼粼河面与飘远的河灯。",
+    "camera": "略低角度斜侧广角抓拍，灯笼串构成纵深透视。",
     "category": "泰拉古风",
     "characterId": "dusk_arknights",
-    "description": "岁节灯火通明的长桥之上，换上一袭玄黑织金改良旗袍的夕手执一盏精巧的兔子纸灯，在融融暖光次回眸浅笑，龙角在灯影下如温润青玉——「人间过节总是吵吵闹闹的……不过偶尔像这样与你并肩提灯走过长街，倒也算得上是一幅上佳的风俗画。」",
+    "description": "灯火如昼的炎国岁节水乡之夜，她侧倚在挂满赤红纸灯的雕花石桥栏杆旁，一手轻提描金纸灯笼，偏首静望桥下随波摇曳的河灯。",
     "id": "dusk_arknights_lantern_festival",
-    "lighting": "warm lantern glow",
-    "location": "炎国岁节灯会",
-    "mood": "烟火人间",
+    "lighting": "层层暖黄与朱红灯笼光晕映照青灰石栏与水面，与深靛色夜空形成浓烈冷暖对比。",
+    "location": "炎国岁节灯会石桥水巷",
+    "mood": "雅致、悠远、节庆",
     "negativeTokens": [],
     "outfitId": "festival_black_gold_qipao",
-    "promptProse": "She carries the small rabbit lantern along the bridge and looks back. Its warmth meets the repeated lights reflected on the river.",
+    "promptProse": "She leans lightly against the carved stone balustrade of an arched festival bridge, looking down toward the glowing canal water while holding a bamboo-framed paper lantern by its braided cord. A folding ink-painted fan, a small porcelain teacup, and a lacquered snack box rest on the wide stone ledge nearby. A few dropped petal scraps, melted wax flecks, and damp mossy grooves detail the weathered bridge rail. Rows of timber teahouses draped in red lanterns rise along the left bank, drifting river lanterns trail down the right canal, and tiered pagoda roofs sit in the misty background. Warm vermilion lantern light shimmers against deep slate night air as drifting paper ash floats past a low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "bridge",
-      "rabbit lantern",
-      "looking back",
-      "smile",
-      "river",
-      "night",
+      "leaning against balustrade",
+      "looking down",
+      "off-camera gaze",
       "holding lantern",
-      "warm lighting",
-      "water reflection",
-      "medium shot"
+      "paper lantern",
+      "braided cord",
+      "carved stone bridge",
+      "folding fan",
+      "porcelain teacup",
+      "lacquered box",
+      "fallen petals",
+      "mossy stonework",
+      "timber teahouses",
+      "red lanterns",
+      "river lanterns",
+      "canal water",
+      "water reflections",
+      "tiered pagoda",
+      "misty night",
+      "deep indigo sky",
+      "warm vermilion glow",
+      "cool night contrast",
+      "drifting ash",
+      "festive atmosphere",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "ancient eastern festival",
+      "cinematic lighting"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "lantern",
       "festival",
@@ -40,7 +60,42 @@
       "chinese_clothes"
     ],
     "timeOfDay": "夜晚",
-    "title": "夕 · 岁节灯会",
-    "animaCaption": "She looks back while carrying the rabbit lantern along the bridge."
+    "title": "夕 · 岁节灯会石桥微憩",
+    "animaCaption": "Leaning against the carved stone rail of a festival bridge, she looks down at the illuminated canal while holding a glowing paper lantern. A folding painted fan, a porcelain teacup, and a small lacquer box rest on the stone ledge. Fallen flower petals, wax specks, and faint moss mark the worn stonework. Lantern-lit timber facades line the left bank, floating river lanterns dot the right waterway, and pagoda silhouettes fill the background. Rich amber lantern glow contrasts cool night air as sparks drift in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.21,
+      0.36,
+      0.9,
+      0.67
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing bamboo-framed paper lantern suspended by a braided cord",
+        "bbox": [
+          0.34,
+          0.21,
+          0.65,
+          0.36
+        ]
+      },
+      {
+        "caption": "folding painted fan and lacquer snack box resting on stone ledge",
+        "bbox": [
+          0.64,
+          0.67,
+          0.8,
+          0.86
+        ]
+      },
+      {
+        "caption": "string of glowing vermilion festival lanterns along the left eaves",
+        "bbox": [
+          0.05,
+          0.02,
+          0.42,
+          0.24
+        ]
+      }
+    ]
   }
 }

@@ -1,46 +1,95 @@
 {
   "kind": "blueprint",
   "id": "kamome_sunset_wooden_pier_suitcase_farewell",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2580,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kamome_sunset_wooden_pier_suitcase_farewell",
-    "title": "久岛鸥 · 夕阳木栈桥上的皮箱回望",
+    "title": "夕阳木栈桥上的皮箱远眺",
     "category": "假日出行",
     "outfitId": "traveler_bohemian_dress",
-    "description": "金色落日将平静的海面染成绚烂赤金。鸥坐在她那只巨大的旧皮箱上，双腿悬空晃动，逆光勾勒出她头上的蝴蝶结发带，向岸边的伙伴依依挥手。",
-    "location": "weathered rustic wooden fishing pier stretching far into sunset sea",
-    "action": "鸥坐在她那只巨大的旧皮箱上，双腿悬空晃动，逆光勾勒出她头上的蝴蝶结发带",
+    "description": "黄昏金色海风轻拂的旧木栈桥尽头，她安静坐在宽大的复古旧皮箱上，侧首望向海天相接的落日余晖。",
+    "location": "伸向落日海面的旧木栈桥",
+    "action": "坐在复古旧皮箱上微摇双脚，侧首凝望海面闪烁的金色波光。",
     "timeOfDay": "黄昏",
-    "lighting": "海面反照的浓郁晚霞金红逆光",
-    "camera": "wide shot, landscape composition",
-    "mood": "离别温情",
-    "promptProse": "Kamome sits upon her oversized leather suitcase on a wooden ocean pier, waving goodbye with a bittersweet radiant smile in the fiery sunset glow.",
+    "lighting": "低垂落日在海面铺开灿烂金红色反光，栈桥木桩与皮箱拉出修长蓝紫投影。",
+    "camera": "低角度斜侧广角取景，深邃景深",
+    "mood": "怀旧、温暖、悠远",
+    "promptProse": "She sits calmly atop a large vintage brass-latched leather suitcase resting on a weathered wooden fishing pier, looking away toward the blazing sunset melting into the calm sea. Beside the suitcase sit a coiled hemp mooring rope, a small paper ticket tucked under a pebble, and a resting wooden fishing creel. Flaking silver paint, rusty nail heads, and scattered dried kelp strips line the worn planks near her feet. On the left, crooked wooden pilings trail back toward glowing coastal houses beneath pink dusk clouds, while open amber water sparkles outward to a tiny silhouetted lighthouse on the right. Intense golden backlighting meets cool violet plank shadows as gulls wheel faintly overhead in a candid low-angle wide shot, depth of field.",
     "promptTokens": [
-      "wooden pier",
-      "ocean",
-      "sunset",
-      "golden hour",
+      "sitting",
+      "looking away",
       "vintage suitcase",
-      "sitting on suitcase",
-      "waving hand",
-      "golden sea",
-      "bittersweet smile",
-      "backlight",
-      "water reflection",
-      "wide shot",
-      "golden fill light",
-      "soft shadows"
+      "brass latches",
+      "wooden pier",
+      "hemp rope",
+      "paper ticket",
+      "fishing creel",
+      "dried kelp",
+      "worn planks",
+      "wooden pilings",
+      "coastal houses",
+      "dusk clouds",
+      "sunset sea",
+      "amber water",
+      "distant lighthouse",
+      "golden backlighting",
+      "violet shadows",
+      "wheel gulls",
+      "sea breeze",
+      "nostalgic mood",
+      "evening glow",
+      "rusty nails",
+      "wide horizon",
+      "depth of field",
+      "low-angle wide shot",
+      "candid angled framing",
+      "photo background"
     ],
-    "animaCaption": "Golden sunset reflections flood the calm waters around the wooden pier as she waves softly. Light reflected from the sea reveals her face, suitcase and the pier.",
+    "animaCaption": "She sits on a vintage brass-latched suitcase on a weathered wooden pier, looking away at a blazing sunset over the sea. Coiled hemp rope, a paper ticket under a pebble, and a fishing creel sit nearby. Flaking paint and dried kelp dot the worn planks. Crooked pilings lead back to coastal houses on the left, while golden water shines toward a distant lighthouse on the right. Warm backlighting meets cool shadows in a candid low-angle wide shot, depth of field.",
     "characterId": "kushima_kamome",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "coiled hemp rope and wooden fishing creel",
+        "bbox": [
+          0.64,
+          0.14,
+          0.88,
+          0.34
+        ]
+      },
+      {
+        "caption": "wooden pilings leading toward coastal town",
+        "bbox": [
+          0.22,
+          0.04,
+          0.56,
+          0.26
+        ]
+      },
+      {
+        "caption": "sunset ocean sparkling toward distant lighthouse",
+        "bbox": [
+          0.16,
+          0.64,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

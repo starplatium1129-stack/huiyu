@@ -1,43 +1,93 @@
 {
   "kind": "blueprint",
   "id": "kirie_misty_rose_labyrinth_morning_dew",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2592,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kirie_misty_rose_labyrinth_morning_dew",
     "title": "篝之雾枝 · 晨雾玫瑰迷宫的微光指尖",
     "category": "假日出行",
     "outfitId": "crimson_silk_peignoir",
-    "description": "古堡后方盛开的血红玫瑰迷宫深处，破晓白雾如轻纱弥漫。身着丝绸长袍的雾枝指尖轻拈带露的花瓣，清晨第一缕阳光穿透雾霭，映出吸血鬼少女隐秘的脆弱与优雅。",
-    "location": "blooming red rose labyrinth garden shrouded in mystical morning ground fog at dawn",
-    "action": "身着丝绸长袍的雾枝指尖轻拈带露的花瓣，清晨第一缕阳光穿透雾霭",
+    "description": "晨雾缭绕的红玫瑰迷宫深处，她蹲跪在石砌花坛边缘，指尖轻触沾满朝露的玫瑰花瓣，神情静谧地凝视着微光。",
+    "location": "被神秘晨雾笼罩的红玫瑰迷宫花园",
+    "action": "单膝跪在铺满苔藓的石径旁，微伸指尖轻拈一朵沾着露水的红玫瑰，垂眸专注注视",
     "timeOfDay": "清晨",
-    "lighting": "破晓薄雾中的微光与湿润花瓣反光",
-    "camera": "wide shot, landscape composition",
-    "mood": "凄美幽玄",
-    "promptProse": "Kirie wanders through a fog-laden red rose maze at dawn, her slender fingers caressing a dew-covered rose with quiet, introspective elegance.",
+    "lighting": "黎明第一缕金色晨光穿透低垂薄雾，在花瓣露珠上折射出晶莹微光",
+    "camera": "略低角度的斜侧面广角，前景模糊的玫瑰藤蔓营造幽深层次",
+    "mood": "神秘、清冷而带着一丝温柔诗意的破晓时刻",
+    "promptProse": "Kneeling lightly beside a mossy stone planter in a sprawling rose labyrinth, she looks down gently while touching a dew-heavy crimson petal with her fingertips. Dense rosebushes studded with glistening buds and dark green thorns curve directly beside her resting knee. Quiet garden details include fallen red petals scattered on damp gravel, a weathered bronze garden lantern unlit beside the arch, and a small pewter watering can half-hidden behind ferns. To the left, tall manicured hedge walls vanish into drifting ribbons of silver morning fog, while to the right an ivy-wrapped stone arch catches the first warm sliver of dawn. Pale golden sunbeams pierce the cool mist as dew trembles along delicate spiderwebs, captured in a low-angle three-quarter candid wide shot with dreamy depth of field.",
     "promptTokens": [
-      "rose garden",
-      "red roses",
+      "rose labyrinth",
       "morning fog",
-      "mist",
-      "holding flower",
-      "touching rose",
-      "wistful expression",
+      "kneeling",
+      "looking down",
+      "crimson roses",
       "dew drops",
+      "mossy stone",
+      "gravel path",
+      "fallen petals",
+      "bronze lantern",
+      "watering can",
+      "ferns",
+      "hedge walls",
+      "ivy stone arch",
+      "spiderwebs",
       "dawn light",
-      "soft white light",
-      "wide shot"
+      "golden sunbeams",
+      "silver mist",
+      "cool shadows",
+      "soft bokeh",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "mystical garden",
+      "serene mood"
     ],
-    "animaCaption": "Morning mist swirls around her crimson robe as her fingers touch the dewy rose petals.",
+    "animaCaption": "Kneeling beside a mossy stone planter in a rose labyrinth, she looks down gently while brushing a dew-covered crimson petal. Dense rosebushes packed with buds and thorns arch along her resting space. Fallen petals on damp gravel, an unlit bronze lantern, and a pewter watering can rest nearby. Tall hedge walls fade into silver morning fog on the left, while an ivy-covered stone arch catches dawn light on the right. Pale golden rays pierce cool mist as dew glistens on spiderwebs, framed in a low-angle candid wide shot.",
     "characterId": "kagari_no_kirie",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "dew-covered crimson rosebush in stone planter",
+        "bbox": [
+          0.36,
+          0.08,
+          0.78,
+          0.34
+        ]
+      },
+      {
+        "caption": "weathered bronze garden lantern by arch",
+        "bbox": [
+          0.56,
+          0.72,
+          0.86,
+          0.86
+        ]
+      },
+      {
+        "caption": "pewter watering can beside fallen petals",
+        "bbox": [
+          0.74,
+          0.24,
+          0.9,
+          0.36
+        ]
+      }
+    ]
   }
 }

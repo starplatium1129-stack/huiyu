@@ -1,40 +1,56 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_post_office",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 616,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "将调好的粉色鸡尾酒沿吧台推向观众，雪克壶放在另一只手旁，困倦地轻轻打哈欠。",
-    "camera": "medium shot, slightly low angle",
+    "action": "伏靠在光滑吧台边缘，低头轻推玻璃酒杯与金属雪克壶",
+    "camera": "略高斜侧广角，前景酒杯形成虚化层次",
     "category": "泰拉都市",
     "characterId": "quillpen_arknights",
     "coverageTags": [
       "iconic"
     ],
-    "description": "多索雷斯喧闹的地下酒吧吧台前，睡眼惺忪的黎博利少女拉菲艾拉正单手极其熟练地翻飞摇晃着不锈钢调酒雪克壶。她打了个浅浅的哈欠，将一杯渐变粉色的特调鸡尾酒推到你面前——「唔……哈啊……这是加了双倍薄荷的‘多索雷斯之夜’。博士，喝了它就不困了哦。」",
+    "description": "海滨都市夜晚灯光暧昧的酒吧吧台后，她懒散地倚靠在光滑木制台面上，低头把一杯粉色调酒推向前侧，神色带着淡淡倦意。",
     "id": "quillpen_arknights_post_office",
-    "lighting": "warm ambient bar glow, colorful neon bokeh, soft spotlight",
-    "location": "多索雷斯酒吧吧台",
-    "mood": "慵懒微醺",
+    "lighting": "霓虹洋红与琥珀吊灯交错照射玻璃酒瓶，反射细碎高光",
+    "location": "夜间海滨都市酒吧木制吧台",
+    "mood": "慵懒迷离",
     "negativeTokens": [],
     "outfitId": "classic_bartender_apron",
-    "promptProse": "La Pluma slides the pink cocktail toward the viewer, her other hand beside the shaker, yawning softly as neon colors reflect on the glass.",
+    "promptProse": "She leans her forearms lazily across a polished mahogany bar counter late at night, looking down sideways while sliding a chilled glass of pink citrus cocktail across the wood. Beside her hands rest a frosted stainless cocktail shaker, a small dish of sliced lime wedges, and a folded paper coaster damp with rings of condensation. Lived-in tavern clutter includes a scattered jigger measure, two wooden stirrers on a tin tray, and dark glass droplets clinging to the bar rail. Rows of backlit liquor bottles gleam along mirrored shelves on the left, while warm pendant bulbs and neon harbor reflections flicker through the right background window. Magenta neon rim light contrasts with golden amber shadows as fine ice mist rises softly from the rim, framed in a slightly elevated three-quarter candid wide shot with creamy bokeh.",
     "promptTokens": [
-      "cocktail shaker",
-      "pink cocktail",
-      "sleepy",
-      "bar",
-      "neon lights",
-      "night",
-      "offering drink",
-      "yawning",
-      "warm lighting",
-      "medium shot",
-      "low angle"
+      "leaning on counter",
+      "looking down",
+      "looking to the side",
+      "mahogany bar counter",
+      "pink cocktail glass",
+      "stainless shaker",
+      "lime wedges",
+      "paper coaster",
+      "metal jigger",
+      "wooden stirrers",
+      "condensation rings",
+      "backlit bottle shelves",
+      "mirrored wall",
+      "pendant lamps",
+      "neon reflections",
+      "night harbor window",
+      "chilled mist",
+      "magenta rim light",
+      "amber interior glow",
+      "glass highlights",
+      "warm and cool contrast",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "bokeh background",
+      "relaxed lounge mood",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bar_counter",
       "cocktail_shaker",
@@ -45,9 +61,44 @@
       "bartender"
     ],
     "timeOfDay": "夜晚",
-    "title": "羽毛笔 · 多索雷斯调酒",
+    "title": "羽毛笔 · 海岸酒吧微醺夜班",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She slides the cocktail toward the viewer while her free hand stays beside the shaker."
+    "animaCaption": "She leans across a polished mahogany bar counter, looking down sideways while sliding a pink cocktail glass forward. A frosted stainless shaker, sliced lime wedges, and a damp paper coaster sit in the foreground. A metal jigger measure, wooden stirrers, and water droplets clutter the smooth dark bar surface. Backlit bottle shelves fill the left wall, while pendant lamps and neon reflections shine in the right background. Magenta neon glow meets amber bar shadows in a slightly elevated three-quarter candid wide shot with soft bokeh.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a chilled pink cocktail glass on a damp paper coaster",
+        "bbox": [
+          0.6,
+          0.44,
+          0.86,
+          0.64
+        ]
+      },
+      {
+        "caption": "a frosted stainless steel cocktail shaker on the dark wood counter",
+        "bbox": [
+          0.56,
+          0.18,
+          0.84,
+          0.36
+        ]
+      },
+      {
+        "caption": "illuminated rows of glass bottles on mirrored left shelves",
+        "bbox": [
+          0.06,
+          0.02,
+          0.6,
+          0.28
+        ]
+      }
+    ]
   }
 }

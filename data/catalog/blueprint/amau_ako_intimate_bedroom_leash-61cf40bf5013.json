@@ -1,47 +1,56 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_intimate_bedroom_leash",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2099,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "amau_ako_intimate_bedroom_leash",
     "characterId": "amau_ako",
     "outfitId": "silk_camisole_nightwear",
-    "title": "天雨亚子 · 居室床榻的温顺信赖",
+    "title": "居室床榻的柔和夜光",
     "category": "深层欢愉",
-    "description": "私密居所松软的床褥间，亚子身着轻薄的黑色蕾丝吊带。微卷的长发散落在枕间，她半跪在床榻上，眼眸泛着迷离水光，乖巧地倾身将头靠在老师掌心，展现出无与伦比的极尽柔顺与欢愉依赖。",
-    "recommendedSize": "832x1216",
-    "location": "intimate private bedroom soft bed",
-    "action": "微卷的长发散落在枕间，她半跪在床榻上，眼眸泛着迷离水光，乖巧地倾身将头靠在老师掌心",
+    "description": "安静私密的居室深夜里，她半跪在柔软床榻的蓬松枕间，微低头闭目浅笑，侧颊轻靠在松软被褥边缘。",
+    "recommendedSize": "1536x960",
+    "location": "柔和温暖的私密居室床榻",
+    "action": "半跪在软床枕间，轻偏头靠向松软被褥，视线低垂温顺安静",
     "timeOfDay": "night",
-    "lighting": "warm golden bedside lamp casting deep seductive silhouettes",
-    "camera": "medium_shot",
-    "mood": "柔媚与神圣",
-    "promptProse": "Kneeling on a luxurious soft bed in sheer black lace camisole, Amau Ako tilts her head affectionately into the viewer's palm, looking up with profound, flushed devotion.",
+    "lighting": "床头台灯洒下柔和琥珀光晕，与窗帘缝漏入的微凉月色融合",
+    "camera": "略高的斜侧三分之四广角抓拍，梦幻柔焦景深",
+    "mood": "信赖、依恋、安静柔和的深夜",
+    "promptProse": "She kneels softly across a wide bed heaped with plush linen pillows, tilting her head gently sideways while looking down toward her folded hands resting on the quilt. A warm parchment bedside lamp casts soft golden illumination across a neat oak nightstand holding a glass water tumbler and a folded linen cloth. Small everyday details including a tiny ceramic ring dish, a closed hardcover book, and a ribbon bookmark rest cleanly on the wood surface. Heavy velvet curtains hang along the left wall beside a soft armchair, while high bedroom windows hint at deep sapphire city night and distant stars to the right. Warm amber lamp glow contrasts delicately against cool twilight shadows as sheer edge drapes sway faintly, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "kneeling",
-      "on bed",
-      "bedroom",
-      "black silk camisole",
-      "lace trim",
-      "lingerie",
-      "black silk shorts",
-      "bare shoulders",
-      "collarbone",
-      "leaning into hand",
-      "looking up",
-      "blush",
-      "watery eyes",
-      "bedside lamp",
-      "warm lighting",
-      "night",
-      "medium shot",
-      "high angle"
+      "kneeling on bed",
+      "tilting head",
+      "looking down",
+      "gentle expression",
+      "cozy bedroom",
+      "plush linen pillows",
+      "soft quilt",
+      "oak nightstand",
+      "parchment bedside lamp",
+      "glass water tumbler",
+      "folded linen cloth",
+      "ceramic ring dish",
+      "closed hardcover book",
+      "ribbon bookmark",
+      "velvet curtains",
+      "soft armchair",
+      "high night window",
+      "sapphire night sky",
+      "distant stars",
+      "warm amber glow",
+      "cool twilight shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "quiet midnight"
     ],
     "negativeTokens": [],
-    "animaCaption": "On the soft bedroom mattress in a sheer black lace camisole and silk shorts, she kneels and leans her flushed cheek into the viewer's palm. Warm bedside lamplight gleams in her watery, devoted gaze.",
+    "animaCaption": "She kneels gently among plush pillows on a wide bed, tilting her head softly while looking down at her folded hands. A glowing parchment bedside lamp on an oak nightstand illuminates a water glass and folded linen cloth. A ceramic dish, closed book, and ribbon bookmark rest neatly beside it. Velvet curtains hang left while high windows hint at a dark starry night on the right. Warm amber light balances cool indigo shadows in a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "R15",
     "sampleRating": "R15",
@@ -50,6 +59,41 @@
     "nsfwTokens": [
       "cleavage",
       "bare thighs"
+    ],
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing parchment bedside lamp on oak nightstand",
+        "bbox": [
+          0.18,
+          0.08,
+          0.54,
+          0.24
+        ]
+      },
+      {
+        "caption": "ceramic dish and closed book on wood surface",
+        "bbox": [
+          0.56,
+          0.08,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "high night window showing dark sapphire sky",
+        "bbox": [
+          0.06,
+          0.7,
+          0.56,
+          0.98
+        ]
+      }
     ]
   }
 }

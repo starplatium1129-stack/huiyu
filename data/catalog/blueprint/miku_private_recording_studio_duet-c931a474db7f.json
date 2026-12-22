@@ -1,43 +1,96 @@
 {
   "kind": "blueprint",
   "id": "miku_private_recording_studio_duet",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2214,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "miku_private_recording_studio_duet",
     "characterId": "izayoi_miku",
     "outfitId": "diva_studio_cardigan",
-    "title": "诱宵美九 · 私人录音室的双人共鸣",
+    "title": "诱宵美九 · 私人录音室的微光哼唱",
     "category": "日常约会",
-    "description": "专业隔音录音室内暖光柔和，美九双手紧紧挽住你的手臂。两人共戴一副监听耳机，她紫发双马尾垂在胸前，紫晶眼眸盈满深情，与你轻声合唱着定情曲。",
-    "recommendedSize": "832x1216",
-    "location": "private luxury soundproof recording studio",
-    "action": "两人共戴一副监听耳机，她紫发双马尾垂在胸前，紫晶眼眸盈满深情，与你轻声合唱着定情曲",
+    "description": "隔音静谧的奢华私人录音室里，她坐在调音台前的软皮转椅上微微前倾，双手轻握立式电容麦的支架，目光温柔侧望向隔音玻璃后的暖光乐谱架。",
+    "recommendedSize": "1536x960",
+    "location": "铺设吸音木板的奢华私人隔音录音室",
+    "action": "坐在转椅上轻扶电容麦支架，目光侧望亮着暖光的乐谱架。",
     "timeOfDay": "afternoon",
-    "lighting": "warm moody acoustic studio lights with glowing equipment dials",
-    "camera": "cowboy_shot",
-    "mood": "温存与神圣",
-    "promptProse": "Sharing studio headphones in a cozy recording booth, Miku Izayoi clings to partner arm, singing tenderly with glowing purple eyes.",
+    "lighting": "吸音墙面隐藏式紫金氛围灯条与谱架暖黄射灯交织，金属网罩泛起微光",
+    "camera": "略低斜侧广角构图，兼顾电容麦、调音台与隔音观察窗景深",
+    "mood": "华美、深情、充满私人音乐厅的私密回响",
+    "promptProse": "She sits angled on a cushioned studio swivel stool beside a chrome condenser microphone boom stand, resting her fingertips lightly along the padded pop-filter clamp while looking to the side toward an illuminated sheet-music stand. Coiled black monitor headphones resting gently on the wood armrest, an open handwritten lyric notebook, and a warm glass tea cup sit neatly on a small side pedestal. Acoustic foam ridges line the lower trim, coiled XLR cables snake neatly across dark carpet tiles, and glowing amber LED volume bars pulse softly on the desk console. On the left thick angled observation glass reveals a dimly lit control room mixer, while warm slatted timber diffusers and glowing violet cove strips stretch across the right background. Soft violet accents contrast with golden chrome highlights as dust sparkles, framed in a low-angle three-quarter wide shot.",
     "promptTokens": [
+      "photo background",
+      "sitting",
+      "on stool",
+      "looking to the side",
+      "off-camera gaze",
       "recording studio",
-      "headphones",
-      "clinging to arm",
-      "microphone",
-      "singing",
-      "purple sweater",
-      "sweet smile",
-      "cowboy shot",
-      "glowing",
-      "soft lighting",
-      "warm lighting"
+      "condenser microphone",
+      "pop filter",
+      "music stand",
+      "monitor headphones",
+      "lyric notebook",
+      "tea cup",
+      "side pedestal",
+      "acoustic foam",
+      "coiled cables",
+      "carpet tiles",
+      "console meters",
+      "observation glass",
+      "mixing desk",
+      "timber diffusers",
+      "violet lighting",
+      "golden desk lamp",
+      "brushed chrome",
+      "dust sparkles",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "luxury studio"
     ],
     "negativeTokens": [],
-    "animaCaption": "Miku Izayoi singing a sweet duet while sharing headphones in a recording booth.",
+    "animaCaption": "She sits on a studio stool beside a chrome condenser microphone, looking toward a lit music stand. Monitor headphones, a lyric notebook, and a glass tea cup rest on a small side pedestal. Acoustic panels, coiled cables, and amber console meter bars enrich the dark carpet corner. Observation glass shows the mixer left, while timber diffusers and violet strips glow rightward. Soft violet accents meet golden desk-lamp chrome highlights across dark carpet in a low-angle three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "chrome condenser microphone stand with pop filter",
+        "bbox": [
+          0.22,
+          0.56,
+          0.72,
+          0.74
+        ]
+      },
+      {
+        "caption": "thick observation glass overlooking glowing control room",
+        "bbox": [
+          0.1,
+          0.02,
+          0.58,
+          0.3
+        ]
+      },
+      {
+        "caption": "illuminated sheet-music stand beside timber diffuser",
+        "bbox": [
+          0.28,
+          0.7,
+          0.78,
+          0.94
+        ]
+      }
+    ]
   }
 }

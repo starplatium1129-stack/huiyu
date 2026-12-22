@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_r18_b5_02",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1554,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "takarada_rikka_r18_b5_02",
-    "title": "宝多六花 · 暴雨阳台湿身白衬衫的潮湿独奏",
+    "title": "梅雨阳台的潮湿午后",
     "category": "水光湿身",
     "characterId": "takarada_rikka",
-    "description": "湿气浓重的午后。六花站在雨幕笼罩的阳台门边，被雨水泼湿的成年礼服白衬衫完全透明地贴在丰满的肉体上，黑色蕾丝内衣轮廓与肉感大腿曲线淋漓尽致。她有些烦躁又难耐地把手伸进百褶裙内，眼神迷离地轻咬指尖——「裕太到底什么时候回来啊……身体都快发霉了……」",
+    "description": "暴雨连绵的梅雨午后，她斜倚在公寓后阳台的玻璃拉门旁，微低头看着窗外密集雨线与溅起水花。",
     "location": "公寓后阳台·梅雨天",
-    "action": "靠阳台门湿透白衬衫透肉，手探裙底抚弄肉腿，咬指尖烦躁娇喘",
+    "action": "斜靠在湿润的玻璃拉门边缘，指尖轻触门框，侧脸望向屋外雨幕",
     "timeOfDay": "afternoon",
-    "lighting": "liquid_reflection_lighting",
-    "camera": "cowboy shot",
-    "mood": "湿身水光与私密自持",
+    "lighting": "灰青阴天散射光穿透雨帘，阳台上积水泛出清冷湿光",
+    "camera": "略高的斜侧三分之四广角抓拍，真实日常浅景深",
+    "mood": "潮湿、慵懒、略带闷热感的梅雨午后",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,30 +30,39 @@
       "wet_skin",
       "water_droplets"
     ],
-    "promptProse": "Rikka leans against the sliding balcony door, biting a fingertip while touching herself beneath her wet skirt; rain drips from her hair onto her soaked shirt.",
+    "promptProse": "She leans casually against the cool aluminum frame of a sliding glass balcony door during a heavy afternoon downpour, resting one wrist gently along her hip while looking away toward the sheets of falling rain. Wet concrete tiles glisten beside a dark metal railing lined with small potted ferns and a tilted plastic watering can. A ceramic ashtray, a half-full canned drink, and a neatly folded linen cloth rest quietly on a small outdoor stool near her elbow. A stacked laundry rack and cardboard storage bin occupy the sheltered left corner, while misty neighboring rooftops and drooping power lines vanish into gray storm clouds to the right. Cool overcast daylight produces soft metallic reflections across wet surfaces as raindrops splash continuously over the ledge, framed from a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "adult",
-      "white shirt",
-      "wet clothes",
-      "see-through",
-      "grey pleated skirt",
-      "thick thighs",
-      "leaning back",
-      "finger biting",
-      "masturbation",
-      "balcony",
-      "rain",
-      "cowboy shot",
-      "black lace lingerie",
-      "leaning",
-      "biting finger",
-      "wet hair",
-      "sunlight",
-      "water reflection",
-      "soft lighting"
+      "leaning against doorframe",
+      "resting casually",
+      "looking away",
+      "pensive expression",
+      "apartment balcony",
+      "heavy rainstorm",
+      "sliding glass door",
+      "wet concrete tiles",
+      "metal balcony railing",
+      "potted ferns",
+      "plastic watering can",
+      "outdoor stool",
+      "canned drink",
+      "folded linen cloth",
+      "cardboard storage bin",
+      "misty rooftops",
+      "power lines",
+      "gray storm clouds",
+      "raindrop splashes",
+      "overcast daylight",
+      "cool blue-gray tones",
+      "wet reflections",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "humid afternoon"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -66,6 +75,41 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "One hand stays beneath her wet skirt beside the sliding balcony door."
+    "animaCaption": "She leans against a damp sliding glass balcony door during a steady rainstorm, looking away toward the wet skyline. Glistening concrete tiles, a metal railing, and potted ferns frame the foreground balcony. A plastic watering can, canned drink, and folded linen cloth rest on a small stool. A sheltered storage bin sits left while blurred misty rooftops and sagging power lines recede into gray clouds on the right. Cool overcast light contrasts with glossy rainwater reflections in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "potted ferns along the wet metal railing",
+        "bbox": [
+          0.46,
+          0.68,
+          0.82,
+          0.94
+        ]
+      },
+      {
+        "caption": "small stool with watering can and folded linen",
+        "bbox": [
+          0.6,
+          0.08,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "misty rainy rooftops beyond the balcony ledge",
+        "bbox": [
+          0.06,
+          0.64,
+          0.5,
+          0.98
+        ]
+      }
+    ]
   }
 }

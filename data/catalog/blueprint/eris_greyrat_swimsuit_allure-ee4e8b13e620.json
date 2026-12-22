@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3271,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "eris_greyrat_swimsuit_allure",
     "characterId": "eris_greyrat",
-    "title": "艾莉丝 · 浪尖搏击后的沙滩战吼胜利姿态",
+    "title": "艾莉丝 · 浪尖搏击后的海角日出",
     "category": "夏日海滩",
-    "action": "赤足踩在金色沙滩上，单手叉腰，另一手挥拳击向天空，炽烈红发如火焰般四散飞舞，神情霸气傲然",
+    "action": "单膝跪于湿润金色沙滩上，一手轻撑沙地，一手高举望向飞溅的浪花。",
     "location": "激浪拍打的原始热带白沙海角",
     "timeOfDay": "盛夏上午",
-    "lighting": "直射的烈日阳光勾勒出结实矫健的腹肌与修长双腿，在红发与红装上燃起热烈的火光",
-    "camera": "full shot, low angle, dynamic and heroic framing, full of physical impact",
-    "mood": "狂野热烈、斗志昂扬与毫无矫饰的由衷痛快",
+    "lighting": "明艳夏日阳光照耀碧海白浪，飞溅水珠折射耀眼彩虹光晕。",
+    "camera": "略低角度四分之三广角抓拍，广阔海天与浪花更具冲击力。",
+    "mood": "豪爽、炽烈、洋溢着青春蓬勃活力。",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "刚刚在齐人高的巨浪里徒手击退了扑来的海魔兽，艾莉丝踏着飞溅的白浪大步走上沙滩。火红的长发湿透却依旧蓬松炸起，腰间系着的白外套随狂风翻飞。她单手叉腰，冲着天空用力挥出一记直拳，眼眸里燃烧着胜利的火焰，转头冲你大笑——「哈！看到了没有！就算是海里的魔兽，吃我一拳也得老老实实沉底！这片海滩从现在起归我们了！喂，鲁迪——快把烤肉架架起来，肚子饿扁了！」",
+    "description": "盛夏上午的原始白沙海角上，她半跪在被浪花拍打的湿润细沙上轻扬手臂，目光望向翻涌的蔚蓝海浪与晴空。",
     "outfitId": "boreas_crimson_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,25 +37,73 @@
       "radiant_roar"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "eris boreas greyrat",
-      "long wild red hair",
-      "red bikini",
-      "fingerless gloves",
-      "jacket around waist",
-      "triumphant raised fist",
-      "crashing waves",
-      "bright sunlight",
-      "athletic abs",
-      "fierce victorious grin",
+      "tropical white sand beach",
+      "rugged headland",
+      "kneeling on sand",
+      "fist raised",
+      "looking out to sea",
+      "crashing ocean surf",
+      "flying sea spray",
+      "white seafoam",
+      "canvas gear bag",
+      "wooden water flask",
+      "folded linen cloth",
+      "smooth pebble",
+      "coral stones",
+      "volcanic sea rocks",
+      "vibrant azure water",
+      "cumulus clouds",
+      "bright morning sun",
+      "silver water sparks",
+      "cobalt wave troughs",
+      "energetic vitality",
+      "low-angle wide shot",
+      "three-quarter view",
       "depth of field",
-      "cinematic lighting"
+      "dynamic motion",
+      "fantasy shore",
+      "crisp daylight",
+      "open ocean"
     ],
     "negativeTokens": [],
-    "promptProse": "Eris Boreas Greyrat stands triumphantly on a wave-battered sandy shore in her fierce crimson bikini, fist pumped high with wild red hair blazing under the scorching morning sun.",
-    "animaCaption": "Explosive breakers crash behind her as the ferocious swordswoman unleashes a victorious laugh across the beach.",
+    "promptProse": "She kneels triumphantly on wet golden sand along a rugged tropical headland, bracing one hand against the packed shore while raising her other fist toward flying ocean spray and looking out across crashing swells. Resting higher up the dry sandbank sit a woven canvas gear bag, a corked wooden water flask, and a folded linen cloth pinned down by a smooth pebble. Energetic shoreline details fill the foreground, including swirling white seafoam retreating past her knees, glistening droplets suspended midair, and a cluster of dark tide-smoothed coral stones. To the left stretch jagged volcanic sea rocks battered by bright surf, while endless vibrant azure water and towering sunlit cumulus clouds dominate the background right. Crisp high-morning sunlight turns airborne spray into dazzling silver sparks against deep cobalt wave troughs, shot from a low-angle three-quarter view, candid wide shot with dynamic depth of field.",
+    "animaCaption": "She kneels on wet golden sand along a tropical headland, raising a fist toward crashing surf while looking across the sea. A canvas gear bag, a wooden flask, and a folded linen cloth pinned by a pebble sit on dry sand. Swirling white seafoam, suspended water droplets, and dark coral stones add raw energetic shoreline detail. Jagged volcanic rocks rise left amidst spray, while vibrant azure ocean and tall cumulus clouds expand right. Morning sun sparks silver across crashing waves against cobalt troughs, framed as a low-angle candid wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.18,
+      0.27,
+      0.89,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "jagged dark volcanic sea rocks battered by white surf",
+        "bbox": [
+          0.22,
+          0.03,
+          0.62,
+          0.24
+        ]
+      },
+      {
+        "caption": "woven canvas gear bag and wooden flask on dry sandbank",
+        "bbox": [
+          0.64,
+          0.62,
+          0.82,
+          0.82
+        ]
+      },
+      {
+        "caption": "towering sunlit cumulus clouds over azure horizon",
+        "bbox": [
+          0.1,
+          0.64,
+          0.36,
+          0.94
+        ]
+      }
+    ]
   }
 }

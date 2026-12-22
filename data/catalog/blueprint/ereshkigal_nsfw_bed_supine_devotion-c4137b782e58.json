@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "ereshkigal_nsfw_bed_supine_devotion",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 271,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
   "data": {
     "id": "ereshkigal_nsfw_bed_supine_devotion",
-    "title": "埃列什基伽勒 · 冥府床褥的奉献夜",
+    "title": "埃列什基伽勒 · 冥府寝宫的微光夜思",
     "category": "成人私密",
     "characterId": "ereshkigal_fate",
-    "description": "亡者的国度第一次有了体温。埃列什基伽勒仰卧在铺满蓝色薄纱的大床上，双腿轻微分开，金发散落如流淌的月光——「人类与女神……生前与死后……哈啊……全部、全部都重叠在一起……灵魂也要、一起重叠……这种温暖……啊……比整个冥界都要重……」",
-    "location": "冥界寝宫大床",
-    "action": "仰卧冥界床褥双腿轻微分开自抚，超长金发如月光散落，红瞳失神泛起动情泪光",
+    "description": "深夜的冥府黑石寝宫内，她侧倚在垂落深蓝纱幔的宽大石床上，指尖轻抚床畔盛开的幽白微光花枝，侧望壁炉跳跃的青色烛火。",
+    "location": "冥府寝宫宽大床畔·深夜",
+    "action": "斜倚在叠起的柔软暗色枕垫间，单手轻触床头插着幽光花朵的青铜瓶，视线投向远方石柱烛火",
     "timeOfDay": "深夜",
-    "lighting": "魂火幽光与床褥纱幔的柔光",
-    "camera": "cowboy shot, first-person view from above",
-    "mood": "灵魂相叠、深情沉沦",
+    "lighting": "幽暗青灰的寝宫被温暖金色的悬浮魂灯照亮，勾勒出庄严神秘的冷暖对比",
+    "camera": "微俯四分之三宽幅构图，拉出宏大石柱回廊与床幔层次，宽画幅",
+    "mood": "庄严、温柔、微凉深沉",
     "sceneTags": [
       "nsfw",
       "lying_on_back",
@@ -28,26 +28,38 @@
       "glowing",
       "tears"
     ],
-    "promptProse": "She lies among pale-blue bed curtains, touching herself with her hair spread over the pillows in the soul glow.",
+    "promptProse": "She reclines gracefully upon plump dark pillows on a broad carved stone bed inside an ancient subterranean chamber, looking away toward rows of glowing floating lanterns. A folded obsidian blanket, a slender bronze vase holding pale luminous lilies, and a small carved stone dish rest quietly beside her. Scattered fallen petals, wax drips from tall tapers, and delicate brass rings clutter the dark bedside ledge. On the left, towering fluted basalt columns vanish into cool indigo cavern mist, while on the right, arched stone alcoves and warm gilded sconces illuminate shadowed reliefs in the background. Soft golden candle glow contrasts against deep sapphire ambient shadows as tiny shimmering motes drift slowly in a slightly elevated three-quarter wide shot.",
     "nsfwProse": "",
     "promptTokens": [
-      "topless",
-      "on back",
-      "on bed",
-      "spread legs",
-      "hand between legs",
-      "blush",
-      "tears",
-      "blue light",
-      "masturbation",
-      "hair spread out",
-      "bed curtains",
-      "pillow",
-      "cowboy shot",
-      "from above"
+      "reclining",
+      "looking away",
+      "carved stone bed",
+      "dark pillows",
+      "folded blanket",
+      "bronze vase",
+      "luminous lilies",
+      "stone dish",
+      "fallen petals",
+      "wax drips",
+      "brass rings",
+      "basalt columns",
+      "indigo cavern mist",
+      "arched alcoves",
+      "gilded sconces",
+      "floating lanterns",
+      "golden candle glow",
+      "sapphire shadows",
+      "shimmering motes",
+      "underworld palace",
+      "gothic fantasy",
+      "majestic solitude",
+      "quiet devotion",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -70,6 +82,32 @@
       "hair_down",
       "red_eyes"
     ],
-    "animaCaption": "Lying on her back with her legs parted, her hair spreads over the pillows beneath the pale-blue bed curtains."
+    "animaCaption": "She reclines on dark pillows across a carved stone bed inside a quiet subterranean hall, looking away toward glowing floating lanterns. A folded dark blanket, a bronze vase with pale lilies, and a stone dish rest nearby. Fallen petals, candle wax drips, and small brass rings clutter the bedside ledge. Basalt columns recede leftward into indigo mist, while arched alcoves and gilded sconces light the right background. Warm candlelight balances deep sapphire shadows and drifting motes in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.28,
+      0.28,
+      0.84,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "Bronze vase with pale luminous lilies on carved stone ledge",
+        "bbox": [
+          0.46,
+          0.7,
+          0.78,
+          0.9
+        ]
+      },
+      {
+        "caption": "Towering fluted basalt columns vanishing into indigo mist",
+        "bbox": [
+          0.1,
+          0.04,
+          0.68,
+          0.28
+        ]
+      }
+    ]
   }
 }

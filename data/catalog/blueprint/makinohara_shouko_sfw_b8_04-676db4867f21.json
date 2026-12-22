@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "makinohara_shouko_sfw_b8_04",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 55,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "makinohara_shouko_sfw_b8_04",
-    "title": "牧之原翔子 · 七里滨的潮声花嫁",
+    "title": "七里滨礼堂门口的潮声花束",
     "category": "圣洁花嫁",
     "characterId": "makinohara_shouko",
     "outfitId": "sfw_bridal",
-    "description": "翔子穿着柔和的白色婚纱站在敞开的礼堂门口，黑发被海风吹过肩头；她双手捧着白色小花，侧头听了一会潮声，再向镜头露出让人安心的温柔笑容。",
-    "location": "small chapel on Shichirigahama",
-    "action": "海边礼堂门口听潮声后捧花转身，露出让人安心的温柔笑",
+    "description": "黄昏海风拂过七里滨的小礼堂廊檐，她轻靠在白色木柱旁怀抱白色花束，侧头静听远处涌来的潮声。",
+    "location": "七里滨临海的白色小礼堂门口",
+    "action": "轻靠礼堂门口木柱，低头轻抱花束，侧脸迎着海风听潮声",
     "timeOfDay": "黄昏",
-    "lighting": "peach sunset and reflected ocean light",
-    "camera": "medium full shot, vertical framing",
-    "mood": "在海潮旁兑现的温柔承诺",
+    "lighting": "夕阳从海平面斜映进来，把白墙与花瓣染上温柔金边",
+    "camera": "略微低仰的三分之四广角抓拍，柔美景深",
+    "mood": "澄澈、安详、带着咸湿海风气息的黄昏",
     "sceneTags": [
       "wedding_dress",
       "bridal_veil",
@@ -29,21 +29,39 @@
       "gentle_smile",
       "sunset"
     ],
-    "promptProse": "At the seaside chapel door, Shouko holds the white bouquet in both hands and smiles toward the viewer. Peach sunset and sea reflections edge her veil.",
+    "promptProse": "She leans gently against a painted white timber pillar outside a small seaside chapel, cradling a fresh bouquet of pale roses while looking to the side toward the shimmering horizon. Weathered wooden double doors stand slightly ajar behind her shoulder beside a brass bell and a stone doorstep dusted with fine sand. A ribbon-tied program card, a pair of fallen white petals, and a small wicker basket rest quietly on the lower porch rail. To the left stretches the stone coastal path bordered by wild beach grass, while the wide golden ocean and soft evening clouds open across the right background. Low amber sunset rays rim the wooden doorway against cool sea-breeze shadows as stray petals drift sideways, framed from a low-angle three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "bouquet",
-      "chapel doorway",
-      "sunset",
-      "holding bouquet",
-      "both hands",
-      "gentle smile",
-      "water reflection",
-      "cowboy shot"
+      "leaning against pillar",
+      "cradling bouquet",
+      "looking to the side",
+      "serene expression",
+      "seaside chapel",
+      "white wooden pillar",
+      "pale rose bouquet",
+      "ajar wooden doors",
+      "brass wall bell",
+      "stone doorstep",
+      "beach sand",
+      "fallen petals",
+      "ribboned card",
+      "wicker basket",
+      "coastal pathway",
+      "wild beach grass",
+      "ocean horizon",
+      "golden sunset",
+      "evening clouds",
+      "warm rim lighting",
+      "cool sea shadows",
+      "drifting petals",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "peaceful dusk"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -53,6 +71,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "Both hands hold the white bouquet at the seaside chapel door."
+    "animaCaption": "She leans against a white wooden pillar outside a coastal chapel, holding a bouquet of pale roses while looking to the side toward the sea. Slightly ajar double doors, a brass bell, and sandy stone steps frame the foreground. Fallen petals, a ribboned card, and a wicker basket rest near the porch rail. Beach grass lines the left path while the shimmering golden ocean spreads across the right background. Warm sunset glow contrasts with cool coastal shadows as petals drift in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.36,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "fresh bouquet of pale roses held gently",
+        "bbox": [
+          0.38,
+          0.38,
+          0.56,
+          0.56
+        ]
+      },
+      {
+        "caption": "wicker basket and fallen petals on porch rail",
+        "bbox": [
+          0.64,
+          0.08,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "golden ocean horizon beneath soft dusk clouds",
+        "bbox": [
+          0.18,
+          0.66,
+          0.64,
+          0.98
+        ]
+      }
+    ]
   }
 }

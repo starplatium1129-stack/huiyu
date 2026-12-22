@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "medea_caster_sfw_b7_01",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 289,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "medea_caster_sfw_b7_01",
-    "title": "美狄亚 · 柳洞寺厨房的手作料理",
+    "title": "美狄亚 · 柳洞寺厨房的晨间料理",
     "category": "日常生活",
     "characterId": "medea_caster",
     "outfitId": "sfw_kitchen",
-    "description": "柳洞寺厨房，她把长袍袖子用襻带扎起、系着围裙做饭，尖耳从垂落的发丝间露出；尝味时专注的神情不像魔女，更像新婚的妻子。",
-    "location": "柳洞寺厨房",
-    "action": "柳洞寺厨房，她把长袍袖子用襻带扎起、系着围裙做饭，尖耳从垂落的发丝间露出",
+    "description": "清晨微光透入的柳洞寺老厨房里，她坐在灶台旁的矮木凳上专注照看砂锅热汤，轻抬木勺舀起清汤细看火候，蒸汽氤氲升腾。",
+    "location": "柳洞寺古雅厨房灶台旁",
+    "action": "坐在木质矮凳上微微前倾，双手稳握木勺轻轻搅动陶锅热汤，目光温柔落在热气上",
     "timeOfDay": "清晨",
-    "lighting": "morning_light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "柔和清晨阳光穿透木格窗洒过袅袅白汽，为古老灶台镀上一层温润金光",
+    "camera": "微俯四分之三宽幅构图，展现炊具、案板与木窗纵深",
+    "mood": "温煦、踏实、充满烟火气",
     "sceneTags": [
       "temple_kitchen",
       "pot",
@@ -31,22 +31,37 @@
       "morning_light",
       "medium_shot"
     ],
-    "promptProse": "Medea lifts the spoon to taste the dish, sleeves secured clear of the pot in the morning-lit temple kitchen.",
+    "promptProse": "She sits comfortably on a low wooden stool beside a traditional temple hearth, looking down attentively while gently stirring simmering broth inside a dark clay pot with a carved wooden ladle. A thick cedar cutting board, neatly sliced green scallions, and stoneware spice jars sit ready across the adjacent counter. Stray damp vegetable peels, scattered salt grains, and a folded linen kitchen cloth clutter the rustic tabletop edge. On the left, slatted timber windows catch crisp morning sunbeams glowing through rising steam, while on the right, iron hanging pans and stacked ceramic bowls fill the shadowy alcove. Warm hearth embers contrast with cool dawn shadows across swirling vapor in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "cooking spoon",
+      "sitting",
+      "looking down",
+      "wooden stool",
       "temple kitchen",
-      "tasting",
-      "holding spoon",
-      "pot",
-      "tied sleeves",
-      "focused",
-      "morning light",
-      "medium shot"
+      "clay pot",
+      "wooden ladle",
+      "simmering broth",
+      "rising steam",
+      "cutting board",
+      "sliced scallions",
+      "stoneware jars",
+      "vegetable peels",
+      "salt grains",
+      "folded linen cloth",
+      "timber windows",
+      "iron hanging pans",
+      "ceramic bowls",
+      "morning sunbeams",
+      "hearth embers",
+      "cool dawn shadow",
+      "swirling vapor",
+      "traditional japan",
+      "cozy morning",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -55,6 +70,32 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "She lifts the spoon to taste the dish, her tied sleeves held clear of the pot."
+    "animaCaption": "She sits on a low wooden stool beside a clay hearth, looking down carefully while stirring steaming broth with a wooden ladle. A cedar cutting board, sliced scallions, and spice jars sit neatly nearby. Vegetable peels, salt grains, and a folded linen cloth clutter the counter. Timber windows admit bright morning rays through steam on the left, while iron pans and ceramic bowls line the right alcove. Warm hearth light meets cool dawn shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Cedar cutting board, sliced scallions, and stoneware spice jars",
+        "bbox": [
+          0.56,
+          0.68,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "Slatted timber window glowing with morning beams and steam",
+        "bbox": [
+          0.1,
+          0.04,
+          0.56,
+          0.28
+        ]
+      }
+    ]
   }
 }

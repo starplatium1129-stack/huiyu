@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "amane_kitchen_apron_feast_service",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1176,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "amane_kitchen_apron_feast_service",
-    "title": "周防天音 · 美浜厨房的爱心大餐",
+    "title": "周防天音 · 傍晚木吧台的暖心汤勺",
     "category": "居家温情",
     "characterId": "suou_amane",
     "outfitId": "apron_casual",
     "coverageTags": [
       "daily"
     ],
-    "description": "弥漫着浓郁炸猪排与咖喱香气的美浜学园和式大厨房内，天音系着粉色围裙，正单手用汤勺盛起一勺热腾腾的秘制咖喱。她俯身探向坐在吧台前的雄二，领口微敞露出深邃诱人的事业线，一只手轻掩小口吹凉，深蓝的眼眸满是宠溺与爱意——「来，雄二，张嘴说‘啊——’♪ 味道怎么样？今天可是特意为你加了双份苹果和蜂蜜哦！」",
-    "location": "美浜学园公用大厨房木质吧台前",
-    "action": "系着粉色围裙俯身吹凉汤勺喂食，敞开领口露出丰满双峰，眼神极尽温柔宠溺",
+    "description": "傍晚温暖的木质厨房吧台前，她轻轻伏靠在台面边缘，低头吹凉木勺里热气袅袅的浓汤。",
+    "location": "暖黄灯光的公用大厨房，厚实木质吧台与陶锅汤品",
+    "action": "轻靠在木质吧台前微微俯身，双手捧起盛满热汤的木勺低头轻轻吹凉",
     "timeOfDay": "傍晚",
-    "lighting": "厨房暖橙色吊灯与锅中升腾的热气弥漫出的温馨光泽",
-    "camera": "upper body, eye level, pov",
-    "mood": "温馨宠溺",
+    "lighting": "吧台上方吊灯倾泻柔和琥珀光晕，与窗外渐暗的蓝紫暮色形成温暖反差",
+    "camera": "略高的四分之三广角取景，收入陶锅热气、餐具与整洁厨房纵深",
+    "mood": "温馨、治愈、充满居家烟火气的傍晚",
     "sceneTags": [
       "kitchen",
       "apron",
@@ -31,23 +31,72 @@
       "hair_rings",
       "gentle_smile"
     ],
-    "promptProse": "She leans across the counter, cooling a spoonful for Yuuji just outside the frame; pendant light catches the spoon and steam from the pot behind her.",
+    "promptProse": "She leans gently forward against a thick oak kitchen bar counter, cradling a wooden tasting spoon carefully while looking down to cool a gentle swirl of warm stew. A heavy ceramic pot sits quietly on a woven trivet beside a small dish of chopped green herbs and two stacked rice bowls. Stray wooden chopsticks, a folded linen cloth, and a glass salt cellar dot the sunlit wood grain near her elbows. Tiled backsplashes and hanging copper pans glint warmly along the left kitchen wall, while an arched pass-through window reveals fading indigo dusk light outside on the right background. Golden amber pendant lights clash cozily against cool twilight tones as delicate steam drifts upward in a slightly elevated three-quarter candid wide shot with creamy depth of field.",
     "promptTokens": [
-      "kitchen",
-      "curry",
-      "spoon",
-      "blowing",
+      "leaning on counter",
       "leaning forward",
-      "pov",
-      "upper body",
-      "feeding",
-      "gentle smile",
-      "steam",
-      "pendant lamp",
-      "warm lighting"
+      "looking down",
+      "off-camera gaze",
+      "oak kitchen counter",
+      "wooden tasting spoon",
+      "ceramic stew pot",
+      "woven trivet",
+      "rising steam",
+      "chopped green herbs",
+      "stacked rice bowls",
+      "wooden chopsticks",
+      "folded linen cloth",
+      "salt cellar",
+      "copper pans",
+      "tiled backsplash",
+      "kitchen window",
+      "indigo twilight",
+      "warm pendant lights",
+      "cozy home kitchen",
+      "amber glow",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
-    "animaCaption": "She cools the spoonful for Yuuji just outside the frame."
+    "recommendedSize": "1536x960",
+    "animaCaption": "She leans forward over a warm oak kitchen counter, steadying a wooden tasting spoon while looking down at swirling steam. A heavy ceramic pot rests on a woven trivet next to chopped herbs and neatly stacked bowls. Wooden chopsticks, a folded linen cloth, and a glass salt shaker scatter nearby on the smooth timber. Hanging copper pans shine against tiled walls on the left while deep dusk twilight glows beyond the right window. Warm pendant lights contrast cozily with cool evening blue as soft steam rises in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic stew pot steaming on woven trivet",
+        "bbox": [
+          0.58,
+          0.62,
+          0.86,
+          0.88
+        ]
+      },
+      {
+        "caption": "hanging copper pans against tiled kitchen wall",
+        "bbox": [
+          0.1,
+          0.04,
+          0.54,
+          0.28
+        ]
+      },
+      {
+        "caption": "kitchen window showing indigo evening sky",
+        "bbox": [
+          0.12,
+          0.68,
+          0.44,
+          0.94
+        ]
+      }
+    ]
   }
 }

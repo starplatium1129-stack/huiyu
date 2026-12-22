@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kazuki_night_sky_balcony_yuuji_thought",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1169,
   "createdAt": null,
-  "updatedAt": "2026-11-26T12:31:57.687955200+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kazuki_night_sky_balcony_yuuji_thought",
     "title": "风见一姬 · 繁星穹顶下的月下凝思",
@@ -14,13 +14,13 @@
     "coverageTags": [
       "night"
     ],
-    "description": "高耸于山巅的现代建筑顶层露天阳台上，满天浩瀚星河如银色缎带横跨苍穹。一姬倚靠在透明钢化玻璃护栏旁，单手轻轻将耳边被夜风拂乱的银丝挽至耳后。皎洁的银月洒下清辉，将她纯白的裙摆映照得如同发光的羽翼，深红的美眸倒映着繁星，无声诉说着对远方弟弟的深沉守护与执念。",
+    "description": "深夜山顶的露天大理石阳台上，她倚靠石栏低垂目光凝望远处山谷灯火与星海，清冷月色勾勒出静谧轮廓。",
     "location": "山顶观景露天大理石阳台护栏边",
-    "action": "倚靠栏杆轻挽耳侧白发侧身凝望星空，白裙随夜风飘拂，红眸含情脉脉",
+    "action": "倚靠大理石护栏，指尖轻拢耳侧发梢，侧身望向远方星空与山谷。",
     "timeOfDay": "夜晚",
-    "lighting": "漫天浩瀚银河与高悬明月的清冷皎洁月华",
-    "camera": "cowboy shot, low angle, vast starry sky background",
-    "mood": "深情凄美",
+    "lighting": "清冷月光与微弱星辉为主光，室内透出的暖琥珀色壁灯形成冷暖对比。",
+    "camera": "略微抬高的四分之三视角广角抓拍，浅景深，远山星河自然虚化。",
+    "mood": "静谧、深情、略带清冷的月下思绪。",
     "sceneTags": [
       "balcony",
       "night_sky",
@@ -31,21 +31,75 @@
       "white_dress",
       "wind"
     ],
-    "promptProse": "Kazuki tucks a strand behind her ear and leans against the glass balcony rail, watching the stars. Moonlight picks out her outline above the dark mountain slope.",
+    "promptProse": "She leans softly against a carved marble balcony rail, tucking a loose strand of hair behind her ear while looking out across the distant valley lights. Beside her elbow rest a brass railing finial, a porcelain teacup saucer, and a folded linen cloth draped over the balustrade ledge. Nearby sit an open hardcover notebook weighted by a silver fountain pen, a cool condensation ring on the stone coping, and a couple of fallen night-blooming petals. To the left, warm amber glass wall sconces flank open terrace doors leading into a dim study, while the right opens directly onto terraced pine ridges beneath a vast starry sky in the background. Cool silver moonlight contrasts sharply with the interior amber glow as night breezes stir drifting cloud wisps, captured in a slightly elevated three-quarter view, candid wide shot with soft depth of field.",
     "promptTokens": [
-      "tucking hair",
-      "leaning",
-      "railing",
-      "balcony",
-      "starry sky",
-      "night",
-      "cowboy shot",
-      "moonlight",
-      "wind",
-      "windblown clothes"
+      "marble balcony",
+      "carved balustrade",
+      "night sky",
+      "starfield",
+      "crescent moonlight",
+      "distant valley lights",
+      "leaning against rail",
+      "looking out over scenery",
+      "tucking hair behind ear",
+      "brass finial",
+      "porcelain teacup saucer",
+      "folded linen cloth",
+      "open hardcover notebook",
+      "silver fountain pen",
+      "condensation ring",
+      "fallen petals",
+      "amber glass wall sconce",
+      "terrace glass doors",
+      "pine ridges",
+      "drifting cloud wisps",
+      "cool moonlight",
+      "warm interior glow",
+      "cinematic contrast",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "natural stone texture",
+      "night breeze",
+      "quiet atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
-    "animaCaption": "She tucks a strand behind her ear and watches the stars from the glass balcony railing."
+    "recommendedSize": "1536x960",
+    "animaCaption": "She leans against a marble balcony rail at night, gently tucking her hair while looking out toward distant valley lights. A porcelain saucer, a brass finial, and a folded linen cloth rest along the smooth stone ledge. An open notebook, a silver fountain pen, and stray petals clutter the flat railing surface nearby. Warm amber terrace doors frame the left side, opening on the right toward pine ridges beneath a deep starry sky in the background. Silver moonlight meets warm interior amber as drifting mist passes, framed as a slightly elevated three-quarter candid wide shot with shallow depth of field.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "open hardcover notebook with silver fountain pen on marble ledge",
+        "bbox": [
+          0.58,
+          0.59,
+          0.72,
+          0.78
+        ]
+      },
+      {
+        "caption": "amber glass wall sconce glowing beside terrace doors",
+        "bbox": [
+          0.22,
+          0.06,
+          0.44,
+          0.19
+        ]
+      },
+      {
+        "caption": "porcelain teacup saucer resting on balustrade rail",
+        "bbox": [
+          0.52,
+          0.17,
+          0.62,
+          0.26
+        ]
+      }
+    ]
   }
 }

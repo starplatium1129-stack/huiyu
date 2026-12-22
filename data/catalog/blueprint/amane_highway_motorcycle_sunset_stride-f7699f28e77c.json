@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "amane_highway_motorcycle_sunset_stride",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1175,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "amane_highway_motorcycle_sunset_stride",
-    "title": "周防天音 · 沿海公路的机车烈焰英姿",
+    "title": "周防天音 · 沿海公路的机车日落",
     "category": "机车狂飙",
     "characterId": "suou_amane",
     "outfitId": "biker_jacket",
     "coverageTags": [
       "iconic"
     ],
-    "description": "落日熔金的沿海盘山公路观景台旁，浪涛拍打着断崖礁石。天音斜靠在一辆重型大排量黑色机车旁，单手取下全盔夹在腰际。她身穿短款机车皮衣与紧身牛仔热裤，饱满傲人的上围呼之欲出。酒红色的如瀑长发与招牌环形发圈在海风中狂野飞扬，深蓝如海的双眸带着豪爽明艳的笑意——「雄二，跟得上我的速度吗？抓紧我的腰，我们一起冲向地平线吧！」",
+    "description": "落日熔金的沿海悬崖公路边，她斜倚停驻的重型机车旁，单手抱着头盔低头望向海面波光与延伸向天际的公路。",
     "location": "沿海悬崖公路观景护栏与重型机车旁",
-    "action": "单手抱头盔斜靠机车，皮衣热裤展现极致漏斗身材，酒红发丝与发环随风激扬",
+    "action": "微倚停稳的重型机车坐垫旁，单手托着头盔侧头望向海面落日。",
     "timeOfDay": "日落",
-    "lighting": "壮丽金红晚霞逆光勾勒出的耀眼轮廓光与机车漆面高反光",
-    "camera": "cowboy shot, low dynamic angle, cinematic coastal horizon",
-    "mood": "豪爽飒爽",
+    "lighting": "低角度夕阳金红光芒洒满金属车身与柏油路面，拉出修长影子。",
+    "camera": "略低角度四分之三斜侧广角抓拍，公路与海平线气势开阔。",
+    "mood": "自由、飒爽、洋溢着海岸日落的速度余韵。",
     "sceneTags": [
       "motorcycle",
       "highway",
@@ -31,24 +31,73 @@
       "hair_rings",
       "large_breasts"
     ],
-    "promptProse": "She leans against the parked black motorcycle, holding her helmet at her hip. Golden-hour light rims her windblown hair and the paintwork, with breaking waves below the guardrail.",
+    "promptProse": "She leans effortlessly against the warm painted fuel tank of a parked heavyweight motorcycle along a coastal cliff pullout, cradling a glossy full-face helmet against her hip while looking sideways across the sunlit sea. Nearby rest a weathered galvanized guardrail, a leather tool roll strapped to the rear rack, and gleaming chrome exhaust pipes cooling in the wind. Authentic roadside details ground the gravel turnout, including tire scuffs on cracked asphalt, a couple of dry coastal weeds, and orange sunset dust drifting across the shoulder. To the left snakes the empty coastal highway disappearing toward distant cliffs, while a vast shimmering ocean glowing tangerine expands far beneath the horizon in the background right. Rich golden-red sunset beams flare along chrome spokes against slate rock shadows as ocean winds sweep warm air past, captured in a low-angle three-quarter view, candid shot with cinematic depth of field.",
     "promptTokens": [
-      "coastal road",
-      "motorcycle",
-      "helmet",
-      "leaning",
-      "sunset",
-      "holding helmet",
-      "wind",
-      "ocean",
-      "waves",
-      "guardrail",
-      "rim light",
-      "cowboy shot",
-      "low angle"
+      "coastal cliff highway",
+      "parked motorcycle",
+      "leaning against bike",
+      "looking out to sea",
+      "glossy helmet",
+      "chrome exhaust pipes",
+      "leather tool roll",
+      "galvanized guardrail",
+      "cracked asphalt",
+      "tire scuffs",
+      "dry coastal weeds",
+      "curving highway",
+      "distant rocky cliffs",
+      "ocean sunset",
+      "tangerine sky",
+      "golden chrome flare",
+      "slate shadows",
+      "long shadows",
+      "sea breeze",
+      "open freedom",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "photo background",
+      "warm sunset glow",
+      "rugged coastal mood",
+      "sharp metallic texture"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
-    "animaCaption": "Her helmet rests at her hip beside the parked black motorcycle."
+    "recommendedSize": "1536x960",
+    "animaCaption": "She leans against a parked heavyweight motorcycle along a coastal cliffside, holding a glossy helmet while looking across sunlit sea. A weathered guardrail, a leather tool roll, and gleaming chrome exhaust pipes anchor the nearby foreground. Tire scuffs, cracked asphalt, and dry coastal weeds add grounded roadside realism along the turnout. The curving highway trails left toward rocky headlands, while tangerine ocean reflections stretch across the right background. Golden sunset light flares across chrome against slate shadows in sea wind, shot in a low-angle three-quarter candid wide angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.25,
+      0.89,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "gleaming chrome exhaust pipes on parked heavyweight motorcycle",
+        "bbox": [
+          0.56,
+          0.56,
+          0.84,
+          0.84
+        ]
+      },
+      {
+        "caption": "empty coastal asphalt highway curving toward distant cliffs",
+        "bbox": [
+          0.28,
+          0.03,
+          0.62,
+          0.24
+        ]
+      },
+      {
+        "caption": "weathered metal coastal guardrail glowing in sunset orange",
+        "bbox": [
+          0.5,
+          0.62,
+          0.66,
+          0.94
+        ]
+      }
+    ]
   }
 }

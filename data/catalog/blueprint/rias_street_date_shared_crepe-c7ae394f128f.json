@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "rias_street_date_shared_crepe",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1276,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "rias_street_date_shared_crepe",
-    "title": "莉雅丝 · 商业街午后的甜蜜可丽饼",
+    "title": "莉雅丝 · 樱花商业街的草莓可丽饼",
     "category": "街头约会",
     "characterId": "rias_gremory",
-    "description": "繁华步行街的露天遮阳伞下，微风卷起路旁的樱花花瓣。莉雅丝穿着合身的驹王学园制服，双手捧着刚买的草莓奶油可丽饼，微红着脸颊将最顶端的新鲜草莓递向你的唇边，水蓝色的眼眸里满是期待——「啊——张嘴。听说这家店在人类情侣里很受欢迎，味道真的不错呢。」",
-    "location": "洒满落樱的商业步行街遮阳伞长椅",
-    "action": "坐在长椅上微倾身子，双手捧着草莓可丽饼向视角前方喂食，脸颊泛着淡淡红晕",
+    "description": "落樱缤纷的商业步行街遮阳伞长椅上，她轻轻侧身捧着草莓可丽饼，低头微笑着端详香甜奶油。",
+    "location": "洒满落樱的商业步行街，米白遮阳伞与木质长椅",
+    "action": "坐在长椅上微倾身子，双手捧着纸筒草莓可丽饼，视线垂向甜品",
     "timeOfDay": "午后晴天",
-    "lighting": "明亮通透的自然阳光与落樱微影",
-    "camera": "medium shot, slightly high angle",
-    "mood": "心动纯情",
+    "lighting": "柔和午后日光穿透树冠与遮阳伞边缘，洒下温暖通透光感",
+    "camera": "略高的四分之三广角取景，完整收入长椅、遮阳伞与漫天落樱",
+    "mood": "明朗、甜蜜、充满惬意午后时光",
     "sceneTags": [
       "street",
       "bench",
@@ -28,30 +28,78 @@
       "shy_smile",
       "blush"
     ],
-    "promptProse": "Seated beneath the parasol, she offers the crepe's top strawberry to the off-frame viewer with both hands; cherry-filtered sunlight scatters petal shadows beside the bench.",
+    "promptProse": "She sits comfortably on a slatted wooden bench beneath a wide cream parasol along a blossom-lined shopping promenade, cradling a fresh strawberry crepe paper cone while looking down at the swirled cream. Two chilled cafe cups with paper straws and a folded napkin rest beside a small shopping bag on the sunlit bench seat. Stray cherry petals gather along the cobblestone seam near her feet beside a dropped paper wrapper corner. Boutiques with warm window displays and wooden planter boxes line the left sidewalk, while pedestrians blurred in gentle distance and swaying sakura branches frame the right background. Bright afternoon sunlight contrasts warmly with crisp umbrella shade as pink petals drift diagonally across a slightly elevated three-quarter candid wide shot with soft bokeh.",
     "promptTokens": [
-      "crepe",
-      "strawberry",
-      "cafe",
-      "cherry blossoms",
-      "medium shot",
-      "sitting",
-      "holding food",
-      "both hands",
-      "feeding viewer",
-      "shy smile",
-      "blush",
-      "sunlight",
-      "high angle"
+      "sitting on bench",
+      "leaning slightly",
+      "looking down",
+      "off-camera gaze",
+      "strawberry crepe",
+      "whipped cream",
+      "paper cone",
+      "wooden street bench",
+      "cream parasol",
+      "iced cafe drinks",
+      "paper straws",
+      "shopping bag",
+      "cherry blossom petals",
+      "cobblestone sidewalk",
+      "planter boxes",
+      "boutique storefronts",
+      "sakura branches",
+      "shopping street",
+      "warm afternoon light",
+      "cool umbrella shade",
+      "drifting petals",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "official_kuoh_uniform",
     "coverageTags": [
       "date",
       "sweet",
       "daily"
     ],
-    "animaCaption": "Both hands offer the crepe's top strawberry toward the off-frame viewer beneath the parasol."
+    "animaCaption": "She sits on a wooden bench under a cream cafe parasol, holding a strawberry crepe cone while looking down at the berries. Two iced drinks with paper straws and a paper shopping bag rest beside her on the bench slats. Fallen cherry petals scatter across pale cobblestones near a small planter edge. Warm glass boutique windows line the left walkway while flowering sakura trees and blurred distant shops recede on the right. Soft afternoon sunlight clashes with cool parasol shade as petals drift across a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide cream parasol overhanging wooden bench",
+        "bbox": [
+          0.09,
+          0.08,
+          0.32,
+          0.72
+        ]
+      },
+      {
+        "caption": "iced cafe drinks and shopping bag on slats",
+        "bbox": [
+          0.6,
+          0.66,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "boutique storefronts beneath blooming sakura",
+        "bbox": [
+          0.18,
+          0.7,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

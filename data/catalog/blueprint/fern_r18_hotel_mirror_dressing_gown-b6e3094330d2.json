@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "fern_r18_hotel_mirror_dressing_gown",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 122,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "fern_r18_hotel_mirror_dressing_gown",
     "characterId": "fern_frieren",
-    "title": "菲伦 · 更衣镜前·睡袍滑落与镜中圆润倒影",
-    "description": "成年菲伦独自在旅馆更衣角整理丝质睡袍，腰后系带却卡进古镜雕花边框。她背对镜头扭身回望，一手够向被拉紧的系带，另一手按住从肩头滑落的衣料；镜面被蒸汽覆成柔光，只留下不成形的紫色轮廓，绝不出现第二张脸。紧绷丝绸勾出成熟圆润身段，她红着耳朵抱怨——「别看镜子，看着我的手……先把它解开。」",
+    "title": "菲伦 · 雾面镜畔的深夜静思",
+    "description": "深夜水汽未散的旅馆更衣镜前，她静静坐在木凳上微微侧身，指尖轻拭玻璃边缘模糊的薄雾。",
     "outfitId": "plum_silk_robe",
     "sceneTags": [
       "mirror",
@@ -22,22 +22,33 @@
       "fogged_mirror",
       "from_behind"
     ],
-    "promptProse": "Her sash catches on the mirror frame; she reaches back to free it while holding the slipping robe against her chest. Steam obscures any distinct reflection.",
+    "promptProse": "She sits quietly sideways on a smooth wooden stool beside a lightly fogged tall dressing mirror inside a peaceful hotel room, brushing one fingertip gently across the misty glass edge while looking sideways toward a warm wall lamp. A small ceramic saucer holding a pale hair clip, a neatly folded linen cloth, and a warm glass mug of herbal tea rest quietly on the nearby side stand. Soft steam condensation beads along the lower timber frame above faint reflections on the dark floorboards. Sheer cream window curtains anchor the left wall, while dimmed room shadows and glowing amber bedside lamps blur peacefully inside the fogged mirror on the right background. Warm golden wall sconces balance cool blue twilight corners as subtle vapor lingers softly in a slightly elevated three-quarter candid wide shot with creamy depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult",
-      "plum silk robe",
-      "wardrobe malfunction",
-      "covering breast",
-      "looking back",
-      "blush",
-      "fogged mirror",
-      "from behind",
-      "reaching back",
-      "holding robe",
-      "steam",
-      "warm lighting"
+      "sitting on stool",
+      "leaning slightly",
+      "looking to the side",
+      "off-camera gaze",
+      "fogged dressing mirror",
+      "condensation droplets",
+      "wooden mirror frame",
+      "ceramic dish",
+      "hair clip",
+      "folded linen cloth",
+      "warm herbal tea",
+      "side stand",
+      "smooth floorboards",
+      "sheer cream curtains",
+      "amber wall sconces",
+      "blurred mirror reflection",
+      "cool room shadows",
+      "lingering mist",
+      "quiet hotel room",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "soft lighting",
+      "photo background"
     ],
     "negativeTokens": [],
     "adult": true,
@@ -46,16 +57,51 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "category": "私密写真",
-    "location": "旅馆更衣镜前",
-    "action": "背对镜头扭身回望，一手够向卡在镜框的睡袍系带，一手按住滑肩衣料，雾镜只映模糊色块",
+    "location": "柔和暖光的旅馆更衣镜前，微雾镜面映出模糊暖黄光影",
+    "action": "侧坐在更衣镜前圆木凳上，一手轻扶微雾镜框，侧眸静静望向一旁暖灯",
     "timeOfDay": "night",
-    "lighting": "warm_light",
-    "camera": "back_view",
-    "mood": "柔媚诱人",
-    "recommendedSize": "1152x1536",
+    "lighting": "镜前柔和琥珀壁灯穿透薄雾，在深色木框与桌面反射温润微光",
+    "camera": "略高的四分之三广角取景，凸显雾镜质感与静谧夜间氛围",
+    "mood": "安宁、柔缓、略带羞怯的深夜私密时刻",
+    "recommendedSize": "1536x960",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
     "sampleRating": "R15",
-    "animaCaption": "Her sash catches on the mirror frame; steam obscures any distinct reflection."
+    "animaCaption": "She sits quietly on a wooden stool beside a lightly fogged dressing mirror, touching the misty glass edge while looking sideways toward a wall lamp. A ceramic dish with a hair clip, a folded linen cloth, and a warm glass tea mug sit on a small stand nearby. Fine condensation droplets cling along the dark wood mirror frame above smooth floorboards. Sheer curtains frame the left side while blurred amber lamps glow dimly across the foggy right mirror pane. Warm golden sconce light contrasts softly with cool room shadows in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall lightly fogged mirror in dark wood frame",
+        "bbox": [
+          0.1,
+          0.6,
+          0.72,
+          0.94
+        ]
+      },
+      {
+        "caption": "side stand with herbal tea mug and linen cloth",
+        "bbox": [
+          0.6,
+          0.08,
+          0.86,
+          0.3
+        ]
+      },
+      {
+        "caption": "sheer cream curtains catching subtle twilight",
+        "bbox": [
+          0.1,
+          0.04,
+          0.5,
+          0.24
+        ]
+      }
+    ]
   }
 }

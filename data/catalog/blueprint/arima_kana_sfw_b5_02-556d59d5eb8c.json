@@ -1,43 +1,61 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_sfw_b5_02",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 969,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "坐在地板标记旁喝水，看着镜中自己重新鼓劲。",
+    "action": "坐在木地板定位标记旁喝水歇息，目光侧望镜墙微光。",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot, environmental portrait",
+    "camera": "略低斜侧广角构图，借由镜墙延伸空旷排练室的空间纵深",
     "category": "日常生活",
     "characterId": "arima_kana",
     "coverageTags": [
       "daily"
     ],
-    "description": "空排练室，她对着整墙镜子反复练习同一个转身，地板上是贴着标记的胶带；休息时直接坐在地板上喝水，看着镜中的自己，表情在不甘与鼓劲之间切换。",
+    "description": "空旷明亮的排练室木地板上，她盘腿坐在贴着彩色定位胶带的地板旁，手里握着半瓶矿泉水稍作喘息，目光安静望向整面落地镜里微晃的日光。",
     "id": "arima_kana_sfw_b5_02",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "studio_light",
-    "location": "空排练室镜墙前",
-    "mood": "自然日常、细腻表情",
+    "lighting": "通透天光穿过高侧窗斜洒在浅色木地板与镜墙上，形成明朗冷暖层次",
+    "location": "贴着定位胶带的空旷舞蹈排练室落地镜墙前",
+    "mood": "清醒、坚韧、在短暂沉默后重新积蓄力量",
     "negativeTokens": [],
     "outfitId": "sfw_practice",
-    "promptProse": "During a rehearsal break she drinks water and studies her single corresponding reflection. Floor tape marks remain visible beside her knees.",
+    "promptProse": "She sits cross-legged on smooth blond hardwood beside strips of colored stage-mark tape in an empty rehearsal hall, resting an opened plastic water bottle against her knee while looking to the side toward bright reflections across the floor-to-ceiling mirror wall. A worn canvas duffel bag, a spiral-bound annotated script open flat, and a compact black Bluetooth speaker sit neatly within arm's reach. Subtle scuff marks trail along the waxed wood boards, a stray pencil rolls against the baseboard trim, and faint chalk dust lingers near the center X mark. On the left a heavy black curtain gathers beside a stack of folding metal chairs, while soaring tall mirrors double the bright window light across the right background. Crisp afternoon daylight balances cool interior wall shadows as fine floating dust sparkles through sunbeams, framed from a low-angle three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "dance studio",
-      "mirror",
-      "reflection",
-      "sitting on floor",
+      "photo background",
+      "sitting",
+      "cross-legged",
+      "looking to the side",
+      "off-camera gaze",
+      "rehearsal hall",
+      "hardwood floor",
+      "stage tape",
       "water bottle",
-      "drinking",
-      "tired",
-      "determined",
-      "floor tape",
-      "studio lighting",
-      "medium shot"
+      "mirror wall",
+      "canvas duffel bag",
+      "open script",
+      "bluetooth speaker",
+      "scuff marks",
+      "stray pencil",
+      "chalk dust",
+      "black curtain",
+      "folding chairs",
+      "tall mirrors",
+      "window light",
+      "sunbeams",
+      "dust sparkles",
+      "crisp daylight",
+      "cool shadows",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "candid framing"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "rehearsal_room",
@@ -52,8 +70,43 @@
       "studio_light"
     ],
     "timeOfDay": "日间",
-    "title": "有马加奈 · 排练室镜子前的独白",
+    "title": "有马加奈 · 排练室镜墙前的独白",
     "allowRepeatedSubject": true,
-    "animaCaption": "She drinks beside the floor markings and studies her single corresponding reflection."
+    "animaCaption": "She sits cross-legged beside stage-mark tape holding a water bottle, looking toward the mirror wall. A canvas duffel bag, an open annotated script, and a small speaker rest within reach. Wood scuff marks, a stray pencil, and faint chalk dust punctuate the empty practice floor. A black curtain and folding chairs sit left, while tall mirrors double window light rightward. Crisp afternoon daylight balances cool wall shadows across polished blond hardwood in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "open annotated script and black bluetooth speaker",
+        "bbox": [
+          0.64,
+          0.62,
+          0.86,
+          0.88
+        ]
+      },
+      {
+        "caption": "heavy black stage curtain and stacked folding chairs",
+        "bbox": [
+          0.14,
+          0.02,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "floor-to-ceiling mirror wall reflecting bright daylight",
+        "bbox": [
+          0.09,
+          0.64,
+          0.62,
+          0.96
+        ]
+      }
+    ]
   }
 }

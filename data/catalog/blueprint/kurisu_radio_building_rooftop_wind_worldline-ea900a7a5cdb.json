@@ -1,45 +1,55 @@
 {
   "kind": "blueprint",
   "id": "kurisu_radio_building_rooftop_wind_worldline",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2564,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kurisu_radio_building_rooftop_wind_worldline",
-    "title": "牧濑红莉栖 · 广播会馆天台的世界线风暴",
+    "title": "牧濑红莉栖 · 广播会馆天台的黄昏风声",
     "category": "假日出行",
     "outfitId": "tokyo_date_turtleneck",
-    "description": "秋叶原广播会馆天台铁网旁，阴云翻滚的黄昏天际线。红莉栖双手扶着生锈栏杆极目远眺秋叶原街景，狂风撕扯着酒红高领毛衣与长发，目光充满宿命与决意。",
-    "location": "windswept commercial rooftop overlooking Akihabara urban cityscape at overcast sunset",
-    "action": "红莉栖双手扶着生锈栏杆极目远眺秋叶原街景，狂风撕扯着酒红高领毛衣与长发，目光充满宿命与决意",
+    "description": "狂风呼啸的秋叶原广播会馆天台上，她双手扶住斑驳生锈的护栏极目远眺层叠都市，黄昏阴云裂开一道灼亮金缝，长发在风中剧烈翻飞。",
+    "location": "阴云翻涌、俯瞰秋叶原街景的商业大楼天台",
+    "action": "略微前倾双手稳握生锈铁护栏，侧首远眺低垂暮色下的错落高楼与远处高架铁轨",
     "timeOfDay": "黄昏",
-    "lighting": "阴云缝隙透下的苍凉暮光与都市反光",
-    "camera": "wide shot, landscape composition",
-    "mood": "宿命凄美",
-    "promptProse": "Kurisu grips the rooftop safety fence overlooking Akihabara as strong gusts whip her auburn hair, eyes full of bittersweet resolve beneath dusk clouds.",
+    "lighting": "铅灰厚云缝隙倾泻橘红晚霞，城市背面沉入冷青暮影，金属栏杆泛起锐利金边",
+    "camera": "略低侧斜宽幅取景，借辽阔天空与都市纵深凸显宿命感",
+    "mood": "决意、苍茫、黄昏风暴前的寂静张力",
+    "promptProse": "She leans forward gripping a rusted iron railing along a windswept commercial rooftop overlooking dense urban blocks at overcast sunset, looking far away toward the glowing horizon while wind sweeps loose strands across her shoulder. A humming gray air-conditioning condenser unit sits beside a thick steel access hatch and a faded painted warning sign. Weathered concrete cracks, stray dried leaves, and coiled roof drain wires clutter the windswept terrace near her feet. Tall dark billboard frames jut up along the left skyline, while glowing commuter windows and elevated tracks spread far into slate-blue twilight on the right. Dramatic amber cloud breaks clash against cool violet-gray shadows as swift gusts ripple dusk haze, framed in a low-angle candid wide shot.",
     "promptTokens": [
-      "rooftop",
-      "chainlink fence",
-      "cityscape",
-      "overcast sky",
-      "sunset",
-      "holding fence",
-      "wind blown hair",
-      "hair flapping",
-      "resolute expression",
-      "dusk lighting",
-      "cool lighting",
-      "wide shot",
-      "diffused sunset light",
-      "city reflection",
-      "soft fill light",
-      "reflected light",
-      "soft front lighting"
+      "leaning on railing",
+      "gripping rail",
+      "looking away",
+      "looking at horizon",
+      "off-camera gaze",
+      "rusted iron railing",
+      "commercial rooftop",
+      "overcast sunset",
+      "air-conditioning unit",
+      "steel access hatch",
+      "warning sign",
+      "cracked concrete",
+      "dried leaves",
+      "drain wires",
+      "dark billboard frame",
+      "urban skyline",
+      "elevated train tracks",
+      "glowing windows",
+      "amber cloud break",
+      "slate-blue twilight",
+      "dramatic sunset contrast",
+      "wind motion",
+      "low-angle view",
+      "candid wide shot",
+      "depth of field",
+      "cinematic tension",
+      "photo background"
     ],
-    "animaCaption": "Sunset breaks through storm clouds above the city as wind lashes her hair against the chainlink fence. Warm reflected sunset light reveals her face and the rooftop fence.",
+    "animaCaption": "She leans forward gripping a rusted iron railing on a windswept rooftop at sunset, looking far away across dense urban blocks as wind sweeps loose hair. A gray condenser unit, steel access hatch, and faded warning sign sit on the roof. Concrete cracks, dry leaves, and loose drain wires clutter the ground near her feet. Dark billboard frames rise left while glowing city windows spread into twilight right. Amber breaks in overcast clouds contrast cool slate shadows in strong gusts, captured in a low-angle candid wide shot.",
     "characterId": "makise_kurisu",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [
       "underexposed",
       "silhouette"
@@ -47,6 +57,41 @@
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered gray rooftop condenser unit resting beside metal piping",
+        "bbox": [
+          0.54,
+          0.68,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "dark steel billboard frame silhouetted against bright sunset clouds",
+        "bbox": [
+          0.09,
+          0.02,
+          0.56,
+          0.22
+        ]
+      },
+      {
+        "caption": "heavy rusted rooftop access hatch bolted into cracked gray concrete",
+        "bbox": [
+          0.68,
+          0.12,
+          0.88,
+          0.34
+        ]
+      }
+    ]
   }
 }

@@ -1,44 +1,97 @@
 {
   "kind": "blueprint",
   "id": "kanzaki_wind_turbine_bridge_yuisen_dawn_slash",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2611,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kanzaki_wind_turbine_bridge_yuisen_dawn_slash",
-    "title": "神裂火织 · 风力风车高桥上的唯闪破晓",
+    "title": "神裂火织 · 破晓风车桥的拔刀一瞬",
     "category": "现代日常",
     "outfitId": "saint_asymmetric_jeans_attire",
-    "description": "学园都市巨大风力发电机高架桥顶端，破晓第一抹晨曦切开云层。神裂火织瞬拔两米余长的“七天七刀”，超音速拔刀术撕裂长空，长马尾与单边撕裂牛仔裤在狂风中烈烈猎动。",
+    "description": "黎明红霞漫天的学园都市高桥上，她屈膝伏低重心稳稳抵住桥面护栏，单手按住斜置的长刀刀柄，侧目迎向呼啸海风与缓缓转动的巨型风车叶片。",
     "location": "wind-turbine suspension bridge high above Academy City skyline at breathtaking sunrise",
-    "action": "晨曦中瞬拔两米余长的七天七刀，超音速拔刀撕裂长空，长马尾随风猎猎",
+    "action": "屈膝压低身形倚靠高桥钢索边缘，一手轻按置于身侧的修长刀鞘与刀柄，偏首远望破晓金红云海与转动风轮。",
     "timeOfDay": "清晨",
-    "lighting": "破晓天际撕裂云层的烈日金芒与刀光白刃",
-    "camera": "wide dynamic action shot",
-    "mood": "圣人威仪",
-    "promptProse": "Saint Kaori Kanzaki executes an explosive draw of her nodachi Shichiten Shichitou atop a wind-turbine bridge, sunrise blazing along the razor edge.",
+    "lighting": "绚丽金橙破晓霞光穿透云层，在拉索、钢梁与柏油桥面上拉出锐利高光与深蓝阴影。",
+    "camera": "极具张力的低角度斜侧广角构图，凸显高桥透视与巨型风车尺度。",
+    "mood": "凛冽、辽阔、蓄势",
+    "promptProse": "She crouches low beside the steel cable barrier of a high wind-turbine suspension bridge at dawn, looking to the side toward the blazing horizon while gripping the hilt of a long slender blade resting diagonally across her knee. A coiled safety tether, painted lane reflectors, and brushed steel guardrail bolts line the concrete walkway near her feet. Wind-blown dust, faint tire scuffs, and glistening morning dew dot the elevated bridge deck. Towering white wind turbines spin along the left span, golden cloudbanks unfold over the city skyline to the right, and massive suspension cables sweep into the misty background. Fiery amber sunrise cuts through cold cobalt dawn air as gale-force breeze whips air streaks past a low-angle three-quarter candid wide shot.",
     "promptTokens": [
+      "crouching",
+      "low stance",
+      "looking to the side",
+      "off-camera gaze",
+      "long slender blade",
+      "gripping hilt",
       "suspension bridge",
+      "steel cables",
       "wind turbines",
-      "clouds",
-      "sunrise",
-      "golden hour",
-      "unsheathing",
-      "holding nodachi",
-      "giant sword",
-      "slashing pose",
-      "piercing eyes",
-      "blade glint",
-      "wide shot"
+      "concrete walkway",
+      "guardrail bolts",
+      "lane reflectors",
+      "morning dew",
+      "city skyline",
+      "cloudbanks",
+      "amber sunrise",
+      "cobalt dawn sky",
+      "dramatic contrast",
+      "high altitude",
+      "wind streaks",
+      "sweeping perspective",
+      "metallic sheen",
+      "sci-fi bridge",
+      "battle tension",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "cinematic sunrise",
+      "monumental scale"
     ],
-    "animaCaption": "Golden sunrise shatters the morning clouds as her two-meter nodachi flashes through the air.",
+    "animaCaption": "Crouching low beside a bridge steel cable railing at dawn, she looks to the side toward sunrise while gripping the hilt of a long slender blade. Guardrail bolts, painted lane reflectors, and a steel curb run near her feet on the walkway. Fine road grit, tire marks, and morning dew speckle the concrete deck. White wind turbines rise on the left, sunlit skyline opens to the right, and suspension cables soar behind. Brilliant amber sunrise cuts cold blue air in a dynamic low-angle candid wide shot.",
     "characterId": "kanzaki_kaori",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.89,
+      0.61
+    ],
+    "mossObjects": [
+      {
+        "caption": "long slender steel blade resting diagonally along her knee",
+        "bbox": [
+          0.46,
+          0.56,
+          0.84,
+          0.85
+        ]
+      },
+      {
+        "caption": "massive white wind turbine blades rising on the left edge",
+        "bbox": [
+          0.02,
+          0.01,
+          0.62,
+          0.24
+        ]
+      },
+      {
+        "caption": "steel suspension cables receding toward the sunlit skyline",
+        "bbox": [
+          0.04,
+          0.66,
+          0.48,
+          0.98
+        ]
+      }
+    ]
   }
 }

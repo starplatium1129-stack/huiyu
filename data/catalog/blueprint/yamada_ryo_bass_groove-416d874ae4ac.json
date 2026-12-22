@@ -1,34 +1,50 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_bass_groove",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 1829,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "yamada_ryo_bass_groove",
     "characterId": "yamada_ryo",
-    "title": "山田凉 · 地下律动的冷调低音",
+    "title": "山田凉 · 地下Livehouse的冷调低音",
     "category": "舞台演出",
     "outfitId": "live_grunge_black",
-    "description": "在STARRY昏暗狂热的现场，冷青色的侧逆光勾勒出凉修长的手臂与侧颜。她微微闭上双眼，怀中白色Fender贝斯爆发出一波波震撼心房的深沉低音，嘴角浮现出一抹自信而从容的微弧——「尽情沉醉在低音里吧，这就是我们的节奏。」",
-    "action": "微闭双眼全神贯注拨动贝斯琴弦，身姿修长律动",
-    "location": "Livehouse STARRY 演出舞台",
+    "description": "昏暗迷离的地下演出舞台上，她微靠在高脚圆凳上轻闭双眼，手指沉稳拨动着贝斯琴弦。",
+    "action": "半靠在黑色舞台高脚凳上，微闭双眼低头专注拨动电贝斯琴弦",
+    "location": "地下 Livehouse 演出舞台，音箱墙、线缆与冷蓝舞台聚光灯",
     "timeOfDay": "夜晚",
-    "mood": "沉静酷帅",
-    "lighting": "冷青色侧射灯与深蓝逆光剪影",
-    "camera": "medium shot, low angle, cinematic framing",
+    "mood": "冷峻、沉醉、极富节奏张力的现场律动",
+    "lighting": "顶置冷蓝与紫罗兰聚光灯刺破薄雾，在金属琴桥与地板上勾勒锐利光边",
+    "camera": "略低的四分之三广角取景，放大贝斯轮廓与背景音箱堆叠的纵深感",
     "promptTokens": [
-      "playing bass",
-      "bass guitar",
-      "fender precision bass",
-      "closed eyes",
-      "stage",
-      "blue lighting",
-      "rim light",
-      "medium shot",
-      "from below",
-      "leaning forward"
+      "perching on stool",
+      "sitting",
+      "eyes closed",
+      "looking down",
+      "off-camera gaze",
+      "electric bass guitar",
+      "underground livehouse",
+      "stage stool",
+      "amplifier stacks",
+      "floor monitor",
+      "microphone stand",
+      "coiled stage cables",
+      "guitar picks",
+      "water bottle",
+      "scuffed stage floor",
+      "stage haze",
+      "cyan spotlight",
+      "violet rim light",
+      "dramatic shadows",
+      "metallic reflections",
+      "slightly low angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "music performance",
+      "photo background"
     ],
     "sceneTags": [
       "stage",
@@ -40,12 +56,47 @@
       "blue_light",
       "cool_expression"
     ],
-    "promptProse": "She leans into her white Fender bass guitar with eyes half-closed beneath the cold blue stage rims, plucking the thick strings with confident effortless precision.",
+    "promptProse": "She perches coolly on a tall black stage stool inside a dim underground livehouse, cradling a gleaming electric bass guitar with eyes softly closed and head tilted down toward the fretboard. Heavy speaker cabinets stand behind a wedge monitor and a slender microphone stand casting sleek diagonal shadows across the scuffed dark stage planks. Coiled patch cables, spare guitar picks taped to the stand, and a small bottle of water scatter casually near the base of her stool. Towering amp stacks and tangled audio looms fill the moody left wing, while soft drifting stage haze and distant glowing exit signs recede into the deep right background. Piercing cyan and violet spotlights carve crisp rims through smoky air as suspended dust glows softly in a slightly low three-quarter candid wide shot with cinematic depth of field.",
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She plucks the thick bass strings beneath cold blue stage rim lights."
+    "animaCaption": "She perches on a tall black stage stool inside a dim livehouse, leaning over an electric bass guitar with eyes gently closed. A slanted floor monitor, heavy speaker cabinet, and microphone stand cast clean shadows across worn dark floorboards. Coiled cables, stray picks, and a small water bottle rest near the stool base. Stacked amplifier cabinets anchor the left wing while hazy stage lights and a faint exit glow fade into the right background. Sharp cyan and violet spotlights slice through smoky air in a slightly low three-quarter candid wide shot with rich bokeh.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "stacked black amplifier cabinets with cables",
+        "bbox": [
+          0.12,
+          0.04,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "angled stage monitor speaker on dark planks",
+        "bbox": [
+          0.64,
+          0.66,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "hazy cyan spotlights piercing dark stage air",
+        "bbox": [
+          0.09,
+          0.64,
+          0.36,
+          0.92
+        ]
+      }
+    ]
   }
 }

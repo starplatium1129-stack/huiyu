@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "yor_r18_penthouse_window_stiletto",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 812,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "yor_r18_penthouse_window_stiletto",
     "characterId": "yor_forger",
-    "title": "约尔·福杰 · 顶层安全屋·极简落地窗与黑色细高跟",
-    "description": "深夜完成暗杀任务的约尔回到秘密顶层安全屋。脱去沾染血雨硝烟的带刺黑礼裙，偌大的落地窗前只有繁华都市冰冷的冷蓝霓虹流淌。她赤裸地侧倚在大理石窗台上，身上不着寸缕，唯独脚下仍踩着那双细长的黑色尖头高跟鞋，足弓绷起优雅迷人的弧线。窗外的万家灯火与室内幽微的暖调地灯在她雪白的肌肤与起伏的腰线间交织，她轻轻回眸撩开发丝，眼神中退去了杀手的凛冽，唯有卸下重担后的从容与只属于你的温柔。",
+    "title": "顶层窗台前的深夜霓虹",
+    "description": "深夜高层公寓的全景落地窗边，她安静侧倚在大理石飘窗边缘，望向窗外闪烁的城市灯火，室内仅余柔和微光。",
     "outfitId": "black_stiletto_heels",
     "category": "私密写真",
-    "location": "高层安全屋全景落地窗边",
-    "action": "赤裸侧倚大理石飘窗边缘，脚踩黑色尖头细高跟，单手撩发回眸，远景都市冷色霓虹与室内微光勾勒修长身姿",
+    "location": "高层公寓全景落地窗边",
+    "action": "侧倚在大理石窗台边缘，一手轻扶窗框，侧首望向远方城市夜景。",
     "timeOfDay": "深夜",
-    "lighting": "顶层安全屋全景落地窗外繁华夜景灯火与室内暗光",
-    "camera": "full body, low angle, side profile, focus on long leg curves and arched feet",
-    "mood": "冷艳优雅、私密从容、卸下重担的微醺与释然",
-    "recommendedSize": "1152x1536",
+    "lighting": "室外冷蓝色都市霓虹映亮大理石台面，与室内角落暖色落地灯形成鲜明对比。",
+    "camera": "略低角度广角斜构图，自然景深",
+    "mood": "静谧、冷冽、沉思",
+    "recommendedSize": "1536x960",
     "recommendedEngine": "anima-miaomiao-v1.2",
     "adult": true,
     "adultEligibility": "adult",
@@ -42,16 +42,36 @@
       "detailed_background",
       "intimate"
     ],
-    "promptProse": "Yor rests nude on the marble window ledge in black heels, glancing back as cool blue city light meets dim warm interior light.",
+    "promptProse": "She leans sideways against the wide ledge of a pale marble bay window, looking away toward the glittering midnight skyline beyond the floor-to-ceiling glass. A low walnut side table holds a faceted crystal tumbler beside a slim brass coaster and an open hardcover architecture book. A folded soft blanket rests near the window cushion while a sleek remote control and a small ceramic dish sit half in shadow. On the left, dark floor drapes hang neatly beside recessed wall lighting, and on the right, misty tower silhouettes glow across a vast urban horizon. Cool indigo neon contrasts with faint warm interior light as distant traffic trails shimmer in a candid low-angle wide shot, depth of field.",
     "promptTokens": [
-      "black stiletto heels",
-      "penthouse window",
-      "city night lights",
-      "warm interior floor lamp",
-      "blush",
-      "sensual pose",
-      "bokeh",
-      "night skyline"
+      "leaning",
+      "looking away",
+      "looking out window",
+      "marble ledge",
+      "bay window",
+      "floor-to-ceiling glass",
+      "city skyline",
+      "midnight view",
+      "walnut side table",
+      "crystal tumbler",
+      "brass coaster",
+      "hardcover book",
+      "folded blanket",
+      "window cushion",
+      "remote control",
+      "ceramic dish",
+      "dark drapes",
+      "recessed lighting",
+      "indigo neon",
+      "warm lamp glow",
+      "urban horizon",
+      "penthouse interior",
+      "glass reflections",
+      "traffic lights",
+      "depth of field",
+      "low-angle wide shot",
+      "candid angled framing",
+      "photo background"
     ],
     "negativeTokens": [],
     "nsfwTokens": [
@@ -59,6 +79,41 @@
       "nipples"
     ],
     "nsfwProse": "",
-    "animaCaption": "The glittering tapestry of city night lights sparkles behind the panoramic glass as Yor poses with deadly elegance in her stilettos."
+    "animaCaption": "She leans against a pale marble bay window ledge, looking away at the midnight skyline through tall glass. A walnut side table holds a crystal tumbler, brass coaster, and open book. A folded blanket, remote control, and small ceramic dish rest near the cushion. Dark drapes hang on the left, while glowing skyscrapers fill the distant right horizon. Cool city neon meets faint warm lamp glow in a candid low-angle wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "walnut side table with crystal tumbler and book",
+        "bbox": [
+          0.56,
+          0.64,
+          0.84,
+          0.86
+        ]
+      },
+      {
+        "caption": "dark hanging drapes beside wall lighting",
+        "bbox": [
+          0.1,
+          0.04,
+          0.88,
+          0.22
+        ]
+      },
+      {
+        "caption": "panoramic midnight city skyline through glass",
+        "bbox": [
+          0.12,
+          0.56,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

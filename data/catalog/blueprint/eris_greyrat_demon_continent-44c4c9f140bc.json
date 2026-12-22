@@ -1,37 +1,52 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_demon_continent",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 475,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "持剑警戒前行",
-    "camera": "cowboy shot, hand on sword hilt looking across red wasteland",
+    "action": "单膝蹲伏在赤红巨石阴影下，右手紧握腰侧短剑剑柄，侧头警惕望向荒野远方",
+    "camera": "略低的四分之三广角取景，拉开赤红荒漠、巨石与苍穹的开阔纵深",
     "category": "冒险",
     "characterId": "eris_greyrat",
     "coverageTags": [],
-    "description": "荒芜的魔大陆旷野上，艾莉丝握紧剑柄警惕地环视四周，厚实的冒险者外套在热风中鼓起，红发被吹得凌乱却不减锐气——「敢挡路的，一剑劈了便是。」",
+    "description": "赤红岩土绵延的魔大陆荒野上，她半蹲伏在风化巨石旁，紧握剑柄目光锐利地扫视远方地平线。",
     "id": "eris_greyrat_demon_continent",
-    "lighting": "旷野烈日照耀",
-    "location": "魔大陆荒野",
-    "mood": "野性锐利",
+    "lighting": "高悬烈日照耀灼热红岩，巨石侧影呈现干冽深褐冷调对比",
+    "location": "赤红岩土与风化石柱交错的魔大陆荒野，尘烟在晴空下飘散",
+    "mood": "凌厉、坚韧、充满野性张力的异世界旅途",
     "negativeTokens": [],
     "outfitId": "dead_end_adventurer",
-    "promptProse": "She advances across the barren red terrain, one hand resting on the sheathed sword at her hip. Harsh sun catches her windblown jacket above the dust.",
+    "promptProse": "She crouches alertly in the narrow shade of a weathered red-rock boulder across the rugged Demon Continent wasteland, gripping the leather-wrapped hilt of her drawn sword while looking sideways toward the shimmering distant horizon. A worn canvas travel canteen, a coiled length of hemp rope, and a dry leather map tube rest tightly beside her crouched knee on baked gravel. Loose reddish pebbles, sparse brittle scrub grass, and swirling grit scatter across the sun-cracked earth near her feet. Jagged ochre rock spires pierce upward along the left edge, while endless crimson plains and towering pale dust clouds unfold across the right background. Blazing afternoon sun contrasts sharply against crisp boulder shadows as dry wind kicks faint grit past in a slightly low three-quarter candid wide shot with broad depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "hand on hilt",
-      "walking",
-      "wasteland",
-      "dust",
-      "sunlight",
-      "cowboy shot",
-      "wind",
-      "sheathed sword"
+      "crouching",
+      "kneeling alertly",
+      "looking to the side",
+      "off-camera gaze",
+      "red-rock wasteland",
+      "weathered boulder",
+      "sword hilt",
+      "drawn blade",
+      "travel canteen",
+      "coiled hemp rope",
+      "leather map tube",
+      "baked gravel",
+      "brittle scrub grass",
+      "jagged rock spires",
+      "crimson plains",
+      "swirling dust",
+      "pale dust clouds",
+      "harsh midday sun",
+      "crisp boulder shadows",
+      "high contrast",
+      "slightly low angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "fantasy desert"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "wilderness",
       "adventure",
@@ -42,7 +57,42 @@
       "wasteland"
     ],
     "timeOfDay": "白天",
-    "title": "艾莉丝 · 魔大陆同行",
-    "animaCaption": "Her hand rests on the sheathed sword at her hip as she advances."
+    "title": "艾莉丝 · 魔大陆荒野的警戒歇息",
+    "animaCaption": "She crouches alertly beside a weathered red-rock boulder in a vast wasteland, gripping her sword hilt while looking sideways across the horizon. A travel canteen, coiled hemp rope, and leather map tube rest beside her on baked reddish gravel. Sparse dry scrub and loose stones dot the cracked earth near her feet. Jagged ochre spires rise boldly along the left frame while endless crimson plains and pale dust clouds stretch into the right sky. Harsh midday sun contrasts with deep boulder shadows as wind blows fine dust in a slightly low three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered red-rock boulder casting cool shade",
+        "bbox": [
+          0.24,
+          0.04,
+          0.82,
+          0.28
+        ]
+      },
+      {
+        "caption": "travel canteen and coiled rope on cracked gravel",
+        "bbox": [
+          0.64,
+          0.66,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "jagged ochre spires beneath drifting dust clouds",
+        "bbox": [
+          0.1,
+          0.66,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,51 +1,62 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_r18_hospital_bed_intimacy",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1022,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
   "data": {
-    "action": "独自仰卧病床，一手绕绷带、一手腿间自抚",
+    "action": "半倚在素白床头枕靠上，低头注视手中轻握的小玻璃瓶，神情淡然安静。",
     "adult": true,
     "adultArtistHint": "@tony taka",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "high angle, top-down view, vertical foreshortening, pov",
+    "camera": "略高俯拍斜侧广角，柔和浅景深，宽画幅",
     "category": "私密情欲",
     "characterId": "ayanami_rei",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "成年丽独自在白色病床上屈起双膝，病号服完全敞开，一手缠住松散绷带，另一手在腿间探索，红瞳第一次显露自我欲望。",
+    "description": "深夜安静的单人病房内，她半倚在素白床枕间，低头静静注视指尖微光与窗台投下的清冷月影。",
     "id": "ayanami_rei_r18_hospital_bed_intimacy",
     "kreaStyleHint": "",
-    "lighting": "清冷皎洁月光与窗纱微光",
-    "location": "夜间单人病房床榻",
-    "mood": "深情缠绵",
+    "lighting": "高窗透入银蓝色月光铺满素白床面，与门廊角落微微亮起的暖色指示灯形成静谧对比。",
+    "location": "深夜单人病房窗边病床",
+    "mood": "静谧、清冷、疏离",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "hospital_bandages_gown",
-    "promptProse": "She lies on the bed holding a loose bandage with one hand while the other rests between her thighs. Moonlight enters through the curtains.",
+    "promptProse": "She reclines quietly against crisp white pillows on a narrow hospital bed near a tall window, looking down thoughtfully at a small clear glass vial resting loosely in her palm. A rolling steel tray table holds a stainless water pitcher, an inverted paper cup, and a small digital alarm clock glowing softly. A neatly folded pale blanket lies across the bed corner beside a stray medical chart clipped to a dark board. On the left, pale mint privacy curtains hang half drawn beside a cool tiled wall, while silver moonlight filters through horizontal blinds overlooking quiet trees on the right. Cool blue nocturnal beams contrast with faint amber night-light glow as curtains stir subtly in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "hospital",
-      "white hospital gown",
-      "open gown",
-      "topless",
-      "bandages",
-      "medical eyepatch",
-      "lying",
-      "knees up",
-      "masturbation",
-      "moonlight",
+      "reclining",
+      "looking down",
+      "white pillows",
       "hospital bed",
-      "white sheets",
-      "curtains",
-      "heavy blush",
-      "high angle",
-      "top-down view"
+      "glass vial",
+      "steel tray table",
+      "water pitcher",
+      "paper cup",
+      "digital clock",
+      "folded blanket",
+      "clipped chart",
+      "privacy curtains",
+      "tiled wall",
+      "horizontal blinds",
+      "quiet trees",
+      "silver moonlight",
+      "amber night light",
+      "cool blue shadows",
+      "late night",
+      "quiet room",
+      "minimalist interior",
+      "soft linen",
+      "gentle breeze",
+      "serene stillness",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "hospital_room",
@@ -58,7 +69,42 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "绫波丽 · 病房月色下的深情缠绵",
-    "animaCaption": "From a high angle, one hand holds the loose bandage while the other rests between her thighs, her knees raised."
+    "title": "病房月色下的安静独处",
+    "animaCaption": "She reclines against white pillows on a narrow bedside, looking down at a small clear glass vial in her hand. A steel tray table holds a water pitcher, paper cup, and glowing digital clock. A folded blanket and clipped chart rest near the foot of the bed. Pale privacy curtains hang on the left, while silver moonlight filters through blinds on the right. Cool nocturnal light meets faint amber glow in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "steel tray table with pitcher and clock",
+        "bbox": [
+          0.46,
+          0.66,
+          0.78,
+          0.9
+        ]
+      },
+      {
+        "caption": "privacy curtain half drawn on left",
+        "bbox": [
+          0.1,
+          0.04,
+          0.82,
+          0.22
+        ]
+      },
+      {
+        "caption": "horizontal window blinds glowing with moonlight",
+        "bbox": [
+          0.1,
+          0.68,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

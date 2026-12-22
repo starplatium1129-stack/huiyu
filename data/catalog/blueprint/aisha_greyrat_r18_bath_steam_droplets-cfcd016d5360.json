@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_r18_bath_steam_droplets",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 492,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "aisha_greyrat_r18_bath_steam_droplets",
-    "title": "爱夏·雾气私汤凝脂",
+    "title": "雾气私汤的石阶夜色",
     "outfitId": "nsfw_nude",
-    "action": "全裸坐在石砌温汤阶梯上，双膝微微分开，晶莹水珠沿锁骨与丰满双乳滚落，单手挽住湿润马尾回眸轻喘",
+    "action": "坐在温汤石砌阶梯上，手指轻拢湿润发梢，偏头望向暖雾与水纹",
     "location": "宅邸私人石砌温汤浴室",
     "timeOfDay": "深夜",
-    "lighting": "悬挂防风铜壁灯散发的温润暖光与水面漫反射",
-    "mood": "湿热潮红与纯粹肉感",
-    "camera": "medium shot, three-quarter view, high angle",
+    "lighting": "壁挂铜灯透出暖金光芒，水汽折射出柔美朦胧的高光",
+    "mood": "温热、静谧、略带私密诗意的深夜",
+    "camera": "略高的斜侧三分之四广角抓拍，柔雾浅景深",
     "category": "成人",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "adult_only",
       "bathhouse",
@@ -29,23 +29,35 @@
       "night",
       "lantern"
     ],
-    "description": "在深夜静谧的宅邸私密浴池中，温热的水汽在古朴石壁间徐徐蒸腾。爱夏褪去所有衣物全裸坐在浸没于温水中的青石阶梯上，双膝自然微分。滚烫的温泉水汽将雪白剔透的肌肤蒸透成诱人的淡绯色，晶莹剔透的水珠顺着优美锁骨、饱满娇挺的双乳与粉色乳头缓缓滑下，在紧致小腹与修长腿根凝聚滴落。她一手轻挽因吸饱水汽而服帖在颈侧的深栗红马尾，微张樱唇呼出微热白汽，眼神湿润而动情。",
-    "promptProse": "She sits on submerged stone steps, gathering her wet ponytail with one hand as she glances back. Warm wall-lamp light reflects from the water through the steam.",
+    "description": "深夜幽静的宅邸石砌温汤里，她坐在微暖的石阶边缘，双手轻撩湿润发尾，侧头静望飘散在空气里的柔白水雾。",
+    "promptProse": "She sits calmly along a submerged carved stone step inside a private masonry bathhouse, gathering a strand of damp hair gently over her shoulder while looking to the side toward the swirling vapor. Warm shimmering water laps softly against the mossy granite ledge beside a cedar rinsing bucket and a folded pale linen cloth. Smooth river pebbles, a small ceramic soap dish, and a wooden dipper rest quietly along the wet border. Tall arched limestone niches holding warm brass oil lamps line the left wall, while high frosted glass panes glow softly with cool midnight blue to the right. Rich golden lamplight pierces rising steam against gentle slate shadows as concentric ripples drift outward, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "hot spring",
-      "stone bath",
-      "steam",
-      "nude",
-      "sitting",
-      "wet hair",
-      "lantern",
-      "night",
-      "wet skin",
-      "water droplets",
-      "hair gathering",
-      "looking back",
-      "stone steps",
-      "warm lighting"
+      "sitting on stone step",
+      "gathering damp hair",
+      "looking to the side",
+      "serene expression",
+      "private stone bathhouse",
+      "warm rippling water",
+      "rising steam",
+      "carved granite steps",
+      "cedar rinsing bucket",
+      "folded linen cloth",
+      "smooth river pebbles",
+      "ceramic soap dish",
+      "wooden dipper",
+      "arched limestone niche",
+      "brass oil lamp",
+      "frosted glass window",
+      "wet stone surface",
+      "warm golden lamplight",
+      "cool blue shadows",
+      "concentric ripples",
+      "fantasy mansion bath",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "misty night"
     ],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -60,6 +72,41 @@
     "coverageTags": [
       "intimate"
     ],
-    "animaCaption": "She gathers her wet ponytail while seated on the submerged steps."
+    "animaCaption": "She sits on a wet carved stone step in a private masonry bathhouse, lightly holding a strand of damp hair while looking to the side through the mist. Warm rippling water, mossy granite blocks, and a cedar bucket frame the foreground ledge. Smooth pebbles, a ceramic dish, and a wooden dipper sit near the rim. Arched stone niches with warm brass lamps line the left wall while frosted high windows glow cool blue on the right. Warm golden light filters through swirling steam in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "cedar rinsing bucket and wooden dipper on ledge",
+        "bbox": [
+          0.6,
+          0.68,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "glowing brass oil lamp inside arched stone niche",
+        "bbox": [
+          0.14,
+          0.06,
+          0.48,
+          0.24
+        ]
+      },
+      {
+        "caption": "high frosted window glowing with cool night blue",
+        "bbox": [
+          0.06,
+          0.68,
+          0.48,
+          0.98
+        ]
+      }
+    ]
   }
 }

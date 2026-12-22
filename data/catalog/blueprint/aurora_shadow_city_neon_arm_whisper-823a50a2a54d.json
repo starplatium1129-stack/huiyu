@@ -1,44 +1,94 @@
 {
   "kind": "blueprint",
   "id": "aurora_shadow_city_neon_arm_whisper",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2562,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "aurora_shadow_city_neon_arm_whisper",
-    "title": "奥萝拉 · 霓虹雨夜的耳畔呢喃",
+    "title": "奥萝拉 · 霓虹雨夜的栏边低语",
     "category": "现世漫游",
     "outfitId": "modern_trench_date",
-    "description": "繁华现代商业街的细雨街角，霓虹招牌与路灯在湿漉地表倒映出迷离光斑。奥萝拉挽着暗影的手臂贴近他耳畔轻语，紫眸中流转着狐狸般的狡黠。",
-    "location": "rain-slicked metropolitan street corner illuminated by neon shop signs and streetlights",
-    "action": "挽着暗影的手臂贴近他耳畔轻语，紫眸中流转着狐狸般的狡黠",
+    "description": "雨后微湿的都市街角，她斜倚在湿亮铁质护栏旁微微侧首，目光轻移向远处街灯与橱窗倒影，神色带几分狡黠的静谧。",
+    "location": "霓虹招牌与路灯映照的雨夜都市街角",
+    "action": "单肘倚靠在湿润金属护栏上偏头侧望，指尖轻触护栏水珠，眼神落向街角车灯反光",
     "timeOfDay": "夜晚",
-    "lighting": "霓虹招牌彩光与细雨路灯暖黄倒影",
-    "camera": "cowboy shot",
-    "mood": "妩媚戏谑",
-    "promptProse": "Aurora in a modern camel coat links arms tightly in the rainy neon street, leaning close to whisper with a mischievous, sultry gaze.",
+    "lighting": "玫红与冰蓝霓虹在湿柏油地面拉出绚烂倒影，侧逆光点亮肩背轮廓与雨丝",
+    "camera": "略低侧斜广角纪实取景，背景霓虹散景纵深延伸",
+    "mood": "暧昧、狡黠、霓虹夜雨中的都市神秘感",
+    "promptProse": "She leans sideways against a wet dark metal street guardrail at a glistening city corner, looking to the side past passing traffic lights with one hand resting lightly over beaded rainwater. A clear plastic umbrella propped nearby drips steadily beside a warm glowing vending machine and a damp paper coffee cup. Crushed fallen ginkgo leaves, scattered rain puddles, and faint tire streaks clutter the textured asphalt curb around her feet. Tall shopfront awnings and glowing kanji neon signs climb the left facade, while distant crosswalks and blurred headlights recede deep into the right alley. Magenta and cyan neon reflections clash against deep slate shadows as fine drizzle drifts sideways, captured in a low-angle candid wide shot with creamy bokeh.",
     "promptTokens": [
-      "city street",
-      "neon lights",
-      "rainy night",
+      "leaning against rail",
+      "sideways pose",
+      "looking to the side",
+      "off-camera gaze",
+      "wet metal guardrail",
+      "rainy city street",
+      "neon signs",
+      "clear plastic umbrella",
+      "glowing vending machine",
+      "paper coffee cup",
+      "rain puddles",
       "wet asphalt",
-      "linking arms",
-      "whispering",
-      "teasing smile",
-      "trench coat",
-      "holding umbrella",
-      "colorful reflections",
-      "warm lighting",
-      "cowboy shot"
+      "fallen leaves",
+      "crosswalk",
+      "blurred headlights",
+      "shopfront awning",
+      "magenta neon",
+      "cyan reflection",
+      "night drizzle",
+      "specular highlights",
+      "deep slate shadows",
+      "low-angle view",
+      "candid wide shot",
+      "depth of field",
+      "creamy bokeh",
+      "photo background",
+      "urban night"
     ],
-    "animaCaption": "Vibrant neon street reflections shimmer on wet pavement as she whispers teasingly.",
+    "animaCaption": "She leans sideways against a wet metal guardrail at a rainy city corner, looking to the side toward blurred street traffic with one hand on the rail. A clear umbrella rests nearby next to a glowing vending machine and a damp paper cup. Fallen leaves, shallow puddles, and wet tire streaks clutter the dark asphalt curb. Neon shopfront signs rise along the left building while distant crosswalk lights fade right. Magenta and cyan neon glow contrasts cold night shadows in drifting drizzle, framed in a low-angle candid wide shot.",
     "characterId": "aurora_shadow",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear plastic umbrella propped wet against a metal street rail",
+        "bbox": [
+          0.54,
+          0.14,
+          0.89,
+          0.3
+        ]
+      },
+      {
+        "caption": "brightly illuminated sidewalk vending machine reflecting neon color",
+        "bbox": [
+          0.18,
+          0.72,
+          0.78,
+          0.94
+        ]
+      },
+      {
+        "caption": "damp paper coffee cup left on a wet concrete curb ledge",
+        "bbox": [
+          0.76,
+          0.62,
+          0.9,
+          0.74
+        ]
+      }
+    ]
   }
 }

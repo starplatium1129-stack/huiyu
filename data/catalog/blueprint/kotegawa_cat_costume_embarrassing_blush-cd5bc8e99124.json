@@ -1,42 +1,56 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_cat_costume_embarrassing_blush",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1258,
   "createdAt": null,
-  "updatedAt": "2026-11-02T05:05:48.579496300+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "戴猫爪手套双手护在深沟胸前，满面通红泪眼汪汪娇嗔，猫耳与尾巴紧绷微颤",
-    "camera": "medium shot, eye-level, extreme flustered blush focus",
+    "action": "局促地跪坐在浅色圆垫上微微缩肩，指尖轻掩微烫双颊，低头避开视线望向地面",
+    "camera": "微俯四分之三宽幅构图，以屏风与木箱营造私密小空间感",
     "category": "反差娇羞",
     "characterId": "kotegawa_yui",
     "coverageTags": [
       "cosplay"
     ],
-    "description": "文化祭后台挂满布帘的更衣室角落里，唯因为意外换装道具变成了一套紧身黑色皮革抹胸猫娘装。头顶戴着毛茸茸的黑色猫耳，胸前深低领口勒出令人惊叹的丰满乳沟，身后黑色猫尾巴随着动作僵硬地轻晃。她双手戴着毛绒猫爪手套护在胸前，脸蛋红透得几乎要滴出血来，眼角泛着泪花结结巴巴——「呜……！不准看……！快把头转过去！身为风纪委员竟然穿成这种……不知羞耻的样子……！」",
+    "description": "下午的更衣室屏风后方，她局促地抱膝坐在平滑木地板软垫上，双手轻捂脸颊两侧，视线害羞地低垂落在地板木纹间。",
     "id": "kotegawa_cat_costume_embarrassing_blush",
-    "lighting": "室内柔和暖黄顶灯与黑色皮革战装上的高光质感对比",
-    "location": "更衣室屏风布帘后木质地板上",
-    "mood": "极度羞耻",
+    "lighting": "柔和窗光穿过半透明布帘洒入室内，在暖色木纹地板上形成柔美过渡",
+    "location": "更衣室屏风布帘后木地板",
+    "mood": "害羞、微赧、可爱反差",
     "negativeTokens": [
       "nude"
     ],
     "outfitId": "cat_costume",
-    "promptProse": "Yui holds her plush paw mittens over the neckline of her black leotard, embarrassed beneath the warm dressing-room lights.",
+    "promptProse": "She kneels shyly atop a soft round cushion tucked behind a folding wooden dressing screen, looking down nervously at the smooth oak floorboards with her hands tucked close beneath her chin. A woven laundry basket, a small wooden stool, and a folded linen cloth rest quietly beside the screen edge. Stray hair clips, a small ceramic saucer, and thin dust tufts clutter the corner baseboards. On the left, translucent cream curtains glow gently with warm afternoon sunlight, while on the right, dark timber lockers and a hanging mirror recede into quiet room shadow. Soft diffused window light contrasts with cool shadowed corners as sheer curtains sway faintly in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "blush",
-      "dressing room",
-      "black leather leotard",
-      "strapless",
-      "cat ear headband",
-      "fake cat tail",
-      "paw mittens",
-      "heavy blush",
-      "teary eyes",
-      "warm lighting",
-      "medium shot"
+      "kneeling",
+      "looking down",
+      "folding wooden screen",
+      "round cushion",
+      "oak floorboards",
+      "woven basket",
+      "wooden stool",
+      "folded linen cloth",
+      "hair clips",
+      "ceramic saucer",
+      "dust tufts",
+      "cream curtains",
+      "timber lockers",
+      "hanging mirror",
+      "afternoon sunlight",
+      "diffused light",
+      "cool shadowed corners",
+      "swaying curtain",
+      "quiet room",
+      "shy mood",
+      "warm wood grain",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "cat_costume",
       "cat_ears",
@@ -48,9 +62,35 @@
       "teary_eyes"
     ],
     "timeOfDay": "下午",
-    "title": "古手川唯 · 羞耻万分的心跳猫娘变身",
+    "title": "古手川唯 · 屏风布帘后的害羞静坐",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Her plush paw mittens cover the leotard neckline beneath the dressing-room lights."
+    "animaCaption": "She kneels shyly on a round cushion behind a folding wooden screen, looking down at the smooth oak floor with her hands tucked under her chin. A woven basket, wooden stool, and folded linen cloth rest nearby. Stray hair clips, a small saucer, and dust clutter the baseboard. Glowing cream curtains soften the left side, while timber lockers and a mirror anchor the right shadow. Diffused afternoon light contrasts with cool interior corners in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.26,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Folding wooden screen and glowing cream curtain on left",
+        "bbox": [
+          0.1,
+          0.04,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "Woven basket and small wooden stool against timber lockers",
+        "bbox": [
+          0.54,
+          0.68,
+          0.86,
+          0.94
+        ]
+      }
+    ]
   }
 }

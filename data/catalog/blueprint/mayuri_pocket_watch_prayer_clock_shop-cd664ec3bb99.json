@@ -1,39 +1,55 @@
 {
   "kind": "blueprint",
   "id": "mayuri_pocket_watch_prayer_clock_shop",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2570,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-20T17:10:31.300767300+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "mayuri_pocket_watch_prayer_clock_shop",
-    "title": "椎名真由理 · 老钟表行廊下的金怀表祈愿",
+    "title": "椎名真由理 · 老钟表行廊下的怀表祈愿",
     "category": "日常陪伴",
     "outfitId": "sunflower_summer_tshirt",
-    "description": "下町老钟表铺斑驳木檐下，古老挂钟滴答作响。真由理双手将金色的老怀表轻贴在心口，闭上双眼虔诚祈祷伙伴们都能平安，神情圣洁柔和。",
-    "location": "vintage clock repair shop eaves with antique wall clocks ticking quietly in background",
-    "action": "双手将金色老怀表轻贴在心口，闭上双眼虔诚祈祷伙伴平安，神情圣洁柔和",
+    "description": "静谧滴答的老钟表行木廊下，她坐在褪色木凳上轻轻捧着金色老怀表贴近心口，双目轻闭静静祈愿。",
+    "location": "传出轻柔滴答声的老式钟表维修店屋檐廊下",
+    "action": "安静坐在木廊长凳上微低着头，双手将金色怀表轻贴在胸前，闭目凝神祈祷",
     "timeOfDay": "下午",
-    "lighting": "檐下柔和天光与橱窗微光",
-    "camera": "cowboy shot",
-    "mood": "深情祈福",
-    "promptProse": "Mayuri presses an antique gold pocket watch against her heart outside a quiet clockmaker shop, eyes closed in heartfelt, tender prayer.",
+    "lighting": "柔和午后阳光自老街屋檐斜射入廊下，金属怀表与古董钟盘泛出温润光泽",
+    "camera": "略偏侧面的平缓广角抓拍，前景挂钟玻璃橱窗形成景深映衬",
+    "mood": "怀旧、圣洁且充满时光静止感的温柔午后",
+    "promptProse": "Sitting quietly on a smooth wooden bench under the eaves of a vintage clock repair shop, she closes her eyes softly while cradling an antique gold pocket watch near her heart. A finely engraved brass chain trails gently across her folded fingers onto the polished wood below. Everyday shop clutter includes a tiny velvet-lined repair tray, two miniature magnifying loupes, and a faded paper repair ledger weighed down by a spare pendulum weight. To the left, rows of antique wall clocks with Roman numerals tick serenely behind dusty glass display panes, while to the right a sunlit narrow alley reveals potted ferns and weathered wooden shutters. Warm afternoon sunlight cuts softly beneath the dark timber awning, brightening floating dust motes and burnished brass reflections, captured in a candid three-quarter wide view with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "clock shop",
-      "antique clocks",
-      "holding pocket watch",
-      "hands on chest",
-      "closed eyes",
-      "prayer pose",
-      "gentle smile",
-      "natural light",
-      "cowboy shot"
+      "clock repair shop",
+      "wooden bench",
+      "sitting",
+      "eyes closed",
+      "gold pocket watch",
+      "brass chain",
+      "repair tray",
+      "magnifying loupes",
+      "paper ledger",
+      "pendulum weight",
+      "antique wall clocks",
+      "glass display",
+      "wooden eaves",
+      "potted ferns",
+      "wooden shutters",
+      "narrow alley",
+      "dust motes",
+      "afternoon sunlight",
+      "warm brass glow",
+      "soft shadows",
+      "nostalgic mood",
+      "slightly elevated",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "serene atmosphere"
     ],
-    "animaCaption": "Standing alone outside the quiet clockmaker shop, Mayuri cradles the gold pocket watch against her chest with closed eyes and a gentle smile.",
+    "animaCaption": "Sitting quietly on a wooden bench under vintage clock shop eaves, she closes her eyes while cradling an antique gold pocket watch. A delicate brass chain trails gently across her fingers. A velvet-lined repair tray, magnifying loupes, and a paper ledger sit beside a spare pendulum weight. Rows of antique wall clocks line the dusty display glass on the left, while a sunlit alley with potted ferns opens on the right. Warm afternoon light highlights dust motes and brass reflections beneath the dark awning, framed in a candid three-quarter wide shot.",
     "characterId": "shiina_mayuri",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [
       "extra legs",
       "background person",
@@ -45,6 +61,41 @@
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "compositionIntent": "single"
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.84,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "antique wall clocks behind dusty glass window",
+        "bbox": [
+          0.12,
+          0.04,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "velvet repair tray with magnifying loupes",
+        "bbox": [
+          0.66,
+          0.62,
+          0.84,
+          0.8
+        ]
+      },
+      {
+        "caption": "potted ferns beside weathered wooden shutters",
+        "bbox": [
+          0.5,
+          0.78,
+          0.88,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_sfw_b8_02",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1540,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "shinjou_akane_sfw_b8_02",
-    "title": "新条茜 · 房间里的怪兽制作台",
+    "title": "新条茜 · 房间里的怪兽模型工作台",
     "category": "日常生活",
     "characterId": "shinjou_akane",
     "outfitId": "sfw_model",
-    "description": "房间模型工作台前，茜戴着制作眼镜，用小打磨工具修整怪兽模型的背鳍。图纸、零件盘和盖好保护套的工具放在垫板旁，卫衣袖口收好，台灯照着她专注的侧脸。",
-    "location": "卧室怪兽模型工作台",
-    "action": "房间模型工作台前，茜戴着制作眼镜，用小打磨工具修整怪兽模型的背鳍",
+    "description": "日间明亮的卧室工作台前，她坐在旋转椅上俯身专注用小打磨棒修整怪兽模型的背鳍细节。",
+    "location": "明亮整洁的卧室模型工作台，架上陈列着已完成的小型怪兽素模",
+    "action": "坐在工作台前微倾身体，手握细小打磨工具低头仔细修整模型背鳍",
     "timeOfDay": "日间",
-    "lighting": "task_light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "午后清朗日光穿透百叶窗，在桌面与塑料模型上留下利落条形光影",
+    "camera": "略微侧斜的四分之三广角取景，兼顾桌面细部与背景陈列架",
+    "mood": "明亮、投入、富有宅系创作趣味的午后",
     "sceneTags": [
       "model_making",
       "monster_model",
@@ -30,26 +30,36 @@
       "task_light",
       "medium_shot"
     ],
-    "promptProse": "Akane steadies the monster figure with one hand and sands its back fin with the other; work light catches clay dust above the cutting mat.",
+    "promptProse": "She sits slightly hunched forward on a cushioned desk chair at a sunlit bedroom hobby workbench, carefully sanding a tiny monster figurine's dorsal fin while looking down intently through clear safety glasses. A slotted organizer holds fine emery sticks, hobby nippers, and capped acrylic paint bottles beside a crisp blue instruction sheet. Tiny white resin shavings, a coiled USB lamp cable, and a small folded linen cloth scatter across the pale cutting mat. Multi-tiered display shelves filled with unfinished figurines rise neatly along the left wall, while slatted window blinds and glowing white curtains frame the bright right background. Clean afternoon sunlight stripes diagonally across warm wooden edges and cool shaded shelf backs in a candid three-quarter wide shot with soft depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "workbench",
-      "kaiju figure",
-      "sanding",
-      "holding tool",
+      "sitting at desk",
+      "leaning forward",
+      "looking down",
+      "off-camera gaze",
+      "hobby workbench",
+      "miniature monster figure",
+      "sanding stick",
+      "clear safety glasses",
       "cutting mat",
-      "bedroom",
-      "focused expression",
-      "desk lamp",
-      "warm task lighting",
-      "from side",
-      "medium shot",
-      "depth of field"
+      "hobby nippers",
+      "acrylic paint bottles",
+      "instruction sheet",
+      "resin shavings",
+      "folded linen cloth",
+      "display shelves",
+      "slatted window blinds",
+      "bright daylight",
+      "striped shadows",
+      "bedroom interior",
+      "clean workspace",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "natural lighting",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,6 +67,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Wearing glasses at her bedroom workbench, she steadies a kaiju figure in one hand while carefully filing its dorsal fin with the other. Warm desk lamp light illuminates fine dust across the cutting mat."
+    "animaCaption": "She sits leaning forward at a sunlit bedroom workbench, sanding a miniature figurine's fin while looking down intently. An organizer holds sanding sticks, metal nippers, and acrylic paint bottles next to printed diagram sheets. Fine white dust, a lamp cord, and a folded linen cloth scatter across the pale cutting mat. Tall display shelves stacked with unpainted figures line the left side while sunlit slatted blinds brighten the right window. Clean striped daylight contrasts softly with shaded shelf corners in a candid three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall display shelves lined with miniature figures",
+        "bbox": [
+          0.1,
+          0.04,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "organizer holding paint bottles and hobby nippers",
+        "bbox": [
+          0.6,
+          0.66,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "slatted window blinds casting bright striped sun",
+        "bbox": [
+          0.1,
+          0.7,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cheshire_kitchen_baking_cat_cookies",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1090,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "cheshire_kitchen_baking_cat_cookies",
     "title": "柴郡 · 甜蜜厨房里的猫咪烘焙",
@@ -14,13 +14,13 @@
     "coverageTags": [
       "cooking"
     ],
-    "description": "洋溢着烤黄油香气的指挥官官邸厨房内，柴郡系着荷叶边围裙，鼻尖沾着一小抹白面粉。她小心翼翼地捧着刚出炉的烤盘，上面整齐排列着烤成金黄色的爱心印记饼干。她睁圆了碧绿的眸子满脸自豪求夸奖——「当当当~！柴郡亲手烤的爱心猫咪饼干！第一口必须喂给亲爱的吃~」",
-    "location": "暖色调欧式家庭厨房操作台",
-    "action": "双手戴防烫手套捧刚出炉的饼干烤盘，鼻尖沾着白面粉，骄傲求表扬",
+    "description": "傍晚暖色调的欧式家庭厨房中，她倚着操作台双手稳稳捧起刚出炉的猫咪曲奇烤盘，笑意盈盈低头闻着黄油香气。",
+    "location": "暖色调欧式家庭厨房操作台旁",
+    "action": "微倚操作台边缘双手托起刚出炉的烤盘，低头欣喜端详猫咪造型曲奇。",
     "timeOfDay": "傍晚",
-    "lighting": "烤箱内部暖橙火光与厨房吊灯的温馨暖黄色调",
-    "camera": "upper body, eye level",
-    "mood": "温馨甜美",
+    "lighting": "夕阳暖橘光从百叶窗斜洒，与暖黄吊灯交织出浓浓烘焙甜香感。",
+    "camera": "略高四分之三广角抓拍，前景面粉与打蛋器增添生活趣味。",
+    "mood": "甜蜜、轻快、洋溢成就感与幸福感。",
     "sceneTags": [
       "kitchen",
       "baking",
@@ -32,23 +32,73 @@
       "fake_hair_ornament",
       "proud"
     ],
-    "promptProse": "She presents the tray toward the viewer, both oven-mitted hands holding its edges level. Kitchen lamplight and the oven glow catch the heart-marked cookies beneath her proud smile.",
+    "promptProse": "She leans cheerfully beside a butcher-block kitchen island, presenting a warm metal baking sheet lined with cat-shaped golden cookies while looking down fondly at the freshly baked treats. Scattered across the timber countertop sit a ceramic mixing bowl dusted lightly with white flour, a wooden rolling pin, and a pair of star-shaped tin cookie cutters. Playful everyday baking clutter grounds the workspace, including a folded linen cloth near her elbow, faint sugar grains glistening on dark wood, and a small glass measuring cup of milk. To the left glows an arched lattice window revealing warm amber sunset skies, while cream subway tiles, hanging copper pans, and an open recipe book fill the background right. Rich golden oven warmth and evening sunbeams highlight delicate biscuit steam against cozy kitchen shadows, shot from a slightly elevated three-quarter view, candid wide shot with soft depth of field.",
     "promptTokens": [
-      "kitchen",
-      "baking tray",
-      "cookies",
-      "flour on face",
-      "smile",
-      "upper body",
-      "oven mitts",
-      "holding tray",
-      "both hands",
-      "proud",
-      "oven glow",
-      "warm lighting"
+      "european home kitchen",
+      "butcher-block island",
+      "leaning against counter",
+      "looking down",
+      "metal baking sheet",
+      "cat-shaped cookies",
+      "ceramic mixing bowl",
+      "dusted white flour",
+      "wooden rolling pin",
+      "cookie cutters",
+      "folded linen cloth",
+      "sugar grains",
+      "glass measuring cup",
+      "arched lattice window",
+      "amber sunset sky",
+      "cream subway tiles",
+      "hanging copper pans",
+      "open recipe book",
+      "warm golden steam",
+      "cozy baking light",
+      "sweet domestic mood",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "warm wood texture",
+      "cheerful warmth"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
-    "animaCaption": "Both oven-mitted hands hold the tray level as she presents the cookies toward the viewer."
+    "recommendedSize": "1536x960",
+    "animaCaption": "She leans beside a butcher-block kitchen island, holding a warm tray of cat-shaped cookies while looking down happily. A flour-dusted ceramic bowl, a wooden rolling pin, and tin cookie cutters clutter the bright countertop. A folded linen cloth, sugar grains, and a small milk cup add authentic home-baking texture. An arched window glows amber on the left, while copper pans and cream tiles line the background right. Evening sunbeams catch faint cookie steam against warm kitchen tones, framed in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "flour-dusted ceramic bowl beside wooden rolling pin on counter",
+        "bbox": [
+          0.58,
+          0.6,
+          0.78,
+          0.82
+        ]
+      },
+      {
+        "caption": "arched lattice window glowing warmly with amber sunset",
+        "bbox": [
+          0.1,
+          0.03,
+          0.52,
+          0.2
+        ]
+      },
+      {
+        "caption": "gleaming hanging copper pans mounted over cream subway tiles",
+        "bbox": [
+          0.14,
+          0.68,
+          0.42,
+          0.92
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shiranui_mai_sfw_b9_06",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1742,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "shiranui_mai_sfw_b9_06",
     "title": "不知火舞 · 练习扇上的新流苏",
     "category": "日常生活",
     "characterId": "shiranui_mai",
     "outfitId": "sfw_refined_daily",
-    "description": "练习后的道场里，舞穿靛蓝作务衣跪坐在坐垫上，把新的红流苏系到折扇柄上。她拉紧小结，展开扇面检查是否碰到扇骨，随后轻轻抖腕试出顺畅的一弧，高马尾随动作摆动。",
-    "location": "道场坐垫",
-    "action": "系紧扇柄新流苏，展开扇面轻抖手腕检查。",
+    "description": "晨光洒满的和风道场里，她端坐软垫上低头专注整理折扇扇柄的新流苏，木地板倒映着明亮的庭院光影。",
+    "location": "阳光通透的和风道场木质软垫旁",
+    "action": "静坐软垫上轻展折扇扇面，低头细致检查扇柄新系上的流苏。",
     "timeOfDay": "morning",
-    "lighting": "soft dojo morning light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "柔和清晨阳光从推开的廊道斜洒，木纹地板与扇面纸张泛着暖光。",
+    "camera": "略高四分之三角度广角抓拍，利用道场木柱形成框景。",
+    "mood": "专注、雅致、清朗利落的晨间练习氛围。",
     "sceneTags": [
       "dojo",
       "seiza",
@@ -30,23 +30,42 @@
       "morning_light",
       "medium_shot"
     ],
-    "promptProse": "Kneeling on a cushion, she holds the bamboo fan steady in one hand and tightens its new red tassel knot with the other in soft morning light.",
+    "promptProse": "She kneels calmly on a thick floor cushion inside a sunlit wooden dojo, smoothing a bright crimson tassel tied to a painted folding fan while looking down closely at the knot. Resting across a small lacquer mat in front of her are a spare bamboo fan frame, a spool of braided cord, and sharp brass sewing shears. Authentic morning practice clutter rests nearby, including trimmed red thread snippets, a folded linen cloth near her feet, and a ceramic mug of green tea. To the left open wide sliding timber doors overlooking a raked gravel courtyard and swaying maple branches, while polished cedar columns and a framed calligraphy banner line the background right. Bright morning sunbeams stripe across the gleaming floorboards against cool interior shade as loose thread ends tremble faintly, shot from a slightly elevated three-quarter view, candid wide shot with crisp depth of field.",
     "promptTokens": [
-      "folding fan",
-      "tassel",
-      "kneeling",
-      "dojo",
-      "medium shot",
-      "cushion",
-      "tying knot",
-      "satisfied smile",
-      "morning light"
+      "wooden dojo",
+      "floor cushion",
+      "kneeling calmly",
+      "looking down",
+      "painted folding fan",
+      "crimson tassel",
+      "bamboo fan frame",
+      "braided cord spool",
+      "brass shears",
+      "lacquer mat",
+      "thread snippets",
+      "folded linen cloth",
+      "ceramic tea mug",
+      "sliding timber doors",
+      "gravel courtyard",
+      "maple branches",
+      "cedar columns",
+      "calligraphy banner",
+      "morning sunbeams",
+      "polished wood floor",
+      "warm cool contrast",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "focused morning mood",
+      "traditional japanese architecture",
+      "natural wood grain",
+      "crisp daylight"
     ],
     "negativeTokens": [
       "electric fan",
       "fan blades"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -54,6 +73,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand steadies the bamboo fan while the other tightens its new tassel knot."
+    "animaCaption": "She kneels on a floor cushion in a bright wooden dojo, tying a crimson tassel onto a folding fan while looking down. A spare bamboo fan frame, braided cord, and brass shears sit cleanly atop a small lacquer mat. Red thread snippets, a folded linen cloth near her feet, and a green tea mug add realistic craft clutter. Open timber doors show a maple courtyard on the left, while cedar columns and a banner anchor the background right. Morning sunbeams stripe polished floorboards against soft shade, framed as a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "lacquer mat with spare bamboo fan frame and brass shears",
+        "bbox": [
+          0.6,
+          0.58,
+          0.78,
+          0.82
+        ]
+      },
+      {
+        "caption": "ceramic green tea mug resting on polished wood floor",
+        "bbox": [
+          0.66,
+          0.14,
+          0.8,
+          0.25
+        ]
+      },
+      {
+        "caption": "open sliding timber doors showing maple courtyard outside",
+        "bbox": [
+          0.12,
+          0.03,
+          0.58,
+          0.2
+        ]
+      }
+    ]
   }
 }

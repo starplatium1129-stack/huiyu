@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "medusa_rider_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3341,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-26T11:55:13.650183+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "medusa_rider_lingerie_whisper",
     "characterId": "medusa_rider",
-    "title": "美杜莎 Rider · 落地长镜畔的素颜流泻",
+    "title": "美杜莎 · 落地镜畔的深夜静谧",
     "category": "私密内衣",
-    "action": "席地倚靠在落地穿衣镜旁，修长双腿并拢斜伸，及脚踝的淡紫长发铺满木地板，无镜片眼镜架在鼻梁，侧眸凝视，神情宁静而深邃。",
-    "location": "现代极简风格公寓衣帽间，巨大的无框落地穿衣镜清晰映出修长背影",
+    "action": "席地倚靠在无框落地镜边缘，双腿自然斜伸，视线侧移望向一旁地灯",
+    "location": "现代极简风格公寓室内，宽大无框落地镜映出微光与木纹地板",
     "timeOfDay": "深夜沐浴后放松之时",
-    "lighting": "踢脚线隐藏式暖光灯带贴地向上洗光，在光洁地板与白皙肌理上勾勒出优美边缘线",
-    "camera": "wide shot, full body, 落地穿衣长镜前的大气全景，优雅修长体态与镜中背影相得益彰",
-    "mood": "成熟冷艳的御姐气质，高挑身段与柔顺长发带来的绝对视觉震撼",
+    "lighting": "暖黄落地灯在地板上晕开柔光，与窗外清冷夜色形成明暗对比",
+    "camera": "略低视角的四分之三广角取景，兼顾镜面空间延展与木地板质感",
+    "mood": "静谧、温柔、放松而私密的深夜",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@reDrop",
-    "description": "现代极简风格公寓衣帽间，巨大的无框落地穿衣镜清晰映出修长背影。席地倚靠在落地穿衣镜旁，修长双腿并拢斜伸，及脚踝的淡紫长发铺满木地板，无镜片眼镜架在鼻梁，侧眸凝视，神情宁静而深邃。 她微微抬眸轻语——“我这副身体……真的不会让你感到恐惧吗，御主？既然你不移开视线……那就请再看久一些吧。”",
+    "description": "深夜极简公寓室内，她席地倚靠在无框落地镜旁，神情宁静地侧眸望向一旁温暖的落地灯。",
     "outfitId": "obsidian_strappy_silk_set",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,19 +39,72 @@
       "full_body"
     ],
     "promptTokens": [
-      "wide shot",
-      "full body",
-      "standing before tall frameless mirror",
-      "mirror reflection of bare back",
-      "minimalist dressing room",
-      "soft diffused lighting",
-      "poised elegant posture",
-      "subtle composed gaze"
+      "sitting on floor",
+      "leaning against mirror",
+      "looking to the side",
+      "off-camera gaze",
+      "frameless mirror",
+      "warm oak floor",
+      "rimless eyeglasses",
+      "ceramic teacup",
+      "hardcover book",
+      "low wooden stool",
+      "soft blanket",
+      "folded linen cloth",
+      "glowing floor lamp",
+      "plaster wall",
+      "sheer curtains",
+      "night window twilight",
+      "amber lamplight",
+      "cool blue shadows",
+      "mirror reflection",
+      "minimalist apartment",
+      "slightly low angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "quiet late night",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Medusa stands tall and poised before an expansive full-length mirror in a minimalist dressing room, her reflection framed against clean architectural lines in quiet contemplation.",
-    "animaCaption": "Standing poised before a tall mirror in a minimalist room, admiring her reflection with calm, graceful elegance.",
+    "promptProse": "She sits resting sideways on a warm oak floor beside a tall frameless floor mirror, leaning lightly back against the glass edge while looking sideways toward a glowing floor lamp. Thin rimless spectacles rest safely atop a low wooden stool alongside a ceramic teacup and a closed hardcover book. A folded linen cloth, a soft knitted blanket edge, and stray bookmark ribbons trail softly across the polished wood planks. Clean plaster walls and a slender curtain rail anchor the left background, while the broad mirror surface reflects dimmed room shadows and distant night lights on the right. Soft amber lamplight clashes gently with cool blue window twilight as gentle dust floats in a slightly low three-quarter candid wide shot with creamy depth of field.",
+    "animaCaption": "She sits resting against the side of a tall frameless mirror on warm oak flooring, looking sideways toward a quiet lamp. Rimless glasses, a ceramic teacup, and a closed book sit neatly on a low wooden stool nearby. A soft blanket corner and folded linen cloth rest along the smooth floorboards. Minimal plaster walls and tall curtains line the left side while the mirror catches subtle blue night reflections on the right. Warm amber lamplight contrasts with cool twilight shadows across a slightly low three-quarter candid wide shot with soft bokeh.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall frameless mirror reflecting soft twilight",
+        "bbox": [
+          0.09,
+          0.62,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "low wooden stool with teacup and glasses",
+        "bbox": [
+          0.58,
+          0.08,
+          0.84,
+          0.28
+        ]
+      },
+      {
+        "caption": "warm glowing floor lamp casting soft aura",
+        "bbox": [
+          0.14,
+          0.08,
+          0.56,
+          0.24
+        ]
+      }
+    ]
   }
 }

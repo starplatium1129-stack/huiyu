@@ -1,45 +1,97 @@
 {
   "kind": "blueprint",
   "id": "shiroha_wooden_schoolhouse_rain_eaves_shelter",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2335,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "shiroha_wooden_schoolhouse_rain_eaves_shelter",
     "characterId": "naruse_shiroha",
     "outfitId": "island_white_sundress",
-    "title": "鸣濑白羽 · 木造旧校舍的避雨时光",
+    "title": "鸣濑白羽 · 旧校舍檐下的避雨时光",
     "category": "日常陪伴",
-    "description": "突如其来的骤雨敲打着旧校舍的走廊屋檐。白羽脱下浸湿的草帽抱在胸前，雨水顺着银白的发梢滴落。在狭窄的避雨檐下，两人的肩膀几乎紧紧贴在一起。",
-    "recommendedSize": "832x1216",
+    "description": "倾盆夏雨笼罩的岛屿木造旧校舍外廊下，她轻倚在斑驳木柱与窄檐之间，双手抱在身前，侧首静静凝望水帘般落下的檐雨与湿润草地。",
+    "recommendedSize": "1536x960",
     "location": "narrow wooden veranda of an antique rustic island school building during downpour",
-    "action": "在狭窄的避雨檐下，两人的肩膀几乎紧紧贴在一起",
+    "action": "安静倚靠在避雨木廊的旧木柱边，一手轻触栏杆上凉润的雨丝，微偏侧脸凝望雨帘之外被冲刷得翠绿发亮的草丛。",
     "timeOfDay": "afternoon",
-    "lighting": "cool moody rain ambience with silver reflections splashing off dark wooden floorboards",
-    "camera": "cowboy_shot",
-    "mood": "温存与宁静",
-    "promptProse": "Sheltered under wooden school eaves during summer rain, Shiroha clutches her straw hat, standing close with flushed cheeks and dripping white hair.",
+    "lighting": "阴沉雨幕散射出柔和冷青光感，濡湿的木阶、雨帘与水洼折射出清透微光。",
+    "camera": "略低斜侧广角构图，透过垂直雨帘与窄廊木柱勾勒清凉纵深。",
+    "mood": "清凉、安静、柔和",
+    "promptProse": "She leans quietly against a weathered wooden pillar along the narrow sheltered veranda of an antique island schoolhouse during a heavy downpour, looking out toward the silver curtain of rain falling from the eaves. A folded clear umbrella resting upright, a damp canvas bookbag, and a small puddle of rainwater sit neatly against the porch boards near her feet. Dark splash rings, mossy gaps between wooden slats, and stray soaked leaves decorate the rustic step edge. Aged timber sliding doors line the left wall, lush drenched grass sweeps across the right yard, and mist-veiled hills blur softly in the overcast background. Cool silver-green storm light sparkles off falling rain streaks and glossy puddles in a low-angle three-quarter candid wide shot, depth of field.",
     "promptTokens": [
-      "rain",
-      "rain drops",
-      "eaves",
-      "wooden building",
-      "holding hat",
-      "wet clothes",
-      "heavy blush",
-      "shy look",
-      "cowboy shot",
-      "sunlight",
-      "overcast",
-      "water reflection",
-      "soft lighting"
+      "leaning against pillar",
+      "looking out",
+      "off-camera gaze",
+      "sheltered veranda",
+      "wooden schoolhouse",
+      "weathered pillar",
+      "heavy downpour",
+      "falling rain",
+      "clear umbrella",
+      "canvas bookbag",
+      "rainwater puddles",
+      "splash rings",
+      "mossy wood",
+      "wet leaves",
+      "sliding timber doors",
+      "drenched grass",
+      "misty hills",
+      "overcast sky",
+      "cool silver light",
+      "green storm tones",
+      "rain streaks",
+      "glossy reflections",
+      "peaceful shelter",
+      "photo background",
+      "realistic rain",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "nostalgic summer"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shiroha sheltering from summer rain under school eaves, blushing in her white dress.",
+    "animaCaption": "Leaning against a weathered wooden pillar beneath narrow schoolhouse eaves, she looks out quietly at a heavy silver downpour. A clear umbrella, a damp canvas bag, and small puddles rest near her feet on the veranda. Splash marks, mossy seams, and wet leaves speckle the rough timber boards. Aged sliding doors border the left, drenched green grass expands right, and misty hills fade behind. Cool overcast storm light glints off falling rain in a serene low-angle candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.21,
+      0.29,
+      0.89,
+      0.61
+    ],
+    "mossObjects": [
+      {
+        "caption": "folded clear umbrella leaning beside damp canvas bag on porch boards",
+        "bbox": [
+          0.56,
+          0.64,
+          0.9,
+          0.85
+        ]
+      },
+      {
+        "caption": "weathered wooden porch pillar framing the left edge under rain eaves",
+        "bbox": [
+          0.02,
+          0.01,
+          0.88,
+          0.2
+        ]
+      },
+      {
+        "caption": "silver curtain of pouring rain splashing off drenched green yard",
+        "bbox": [
+          0.18,
+          0.72,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

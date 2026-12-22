@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "kama_fate_sfw_b7_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 300,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kama_fate_sfw_b7_06",
-    "title": "迦摩 · 新年神社的签运",
+    "title": "迦摩 · 冬日神社抽签处的得意签运",
     "category": "日常生活",
     "characterId": "kama_fate",
     "outfitId": "sfw_winter",
-    "description": "冬装参拜，她抽到大吉后举起来得意洋洋，说这是「魔王应得的运势」；风把签文吹走时被树枝挂住，她踮着脚够了半天够不到，最后装作毫不在意地离开。",
-    "location": "冬日神社抽签处",
-    "action": "冬装参拜，她抽到大吉后举起来得意洋洋，说这是「魔王应得的运势」",
+    "description": "冬日晴朗的神社抽签处旁，她倚坐在朱红木廊的台阶边缘，单手扬起刚抽到的纸签，斜睨着签纸上的文字露出轻快神情。",
+    "location": "冬日神社抽签处木廊",
+    "action": "半坐在朱红色木阶边缘，单臂微抬展示手中折叠白纸签，目光微偏落在签文上",
     "timeOfDay": "日间",
-    "lighting": "sunlight",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "冬日清冽阳光透过参天古杉斜洒在木柱与雪地残痕上，营造通透明亮反差",
+    "camera": "略低角度四分之三宽幅构图，拉出鸟居与签架纵深",
+    "mood": "轻快、得意、冬日清朗",
     "sceneTags": [
       "shrine",
       "fortune_slip",
@@ -30,23 +30,39 @@
       "sunlight",
       "medium_shot"
     ],
-    "promptProse": "Kama proudly lifts her lucky fortune slip at the winter shrine, smiling as sunlight reaches the raised paper.",
+    "promptProse": "She perches playfully on the edge of a vermilion wooden step beside the shrine fortune counter, looking down to the side at a crisp white paper fortune slip lifted in her hand. A hexagonal wooden shaking box, neatly bound stacks of paper slips, and a brass coin tray sit aligned along the counter behind her. Stray pine needles, tiny flecks of melting snow, and folded rejected fortunes tied to twine clutter the nearby post. On the left, a cedar rack crowded with knotted slips catches crisp winter sun, while on the right, ancient stone lanterns and a red torii path recede into shadowed cedar woods. Bright golden sunlight contrasts against cool indigo winter shadows as pale breath and tiny dust drift in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "omikuji",
-      "shrine",
-      "sunlight",
-      "medium shot",
-      "holding paper",
-      "smirk",
-      "winter",
-      "raised hand"
+      "perching",
+      "looking down",
+      "paper fortune slip",
+      "shrine fortune counter",
+      "vermilion wood step",
+      "wooden shaking box",
+      "brass coin tray",
+      "knotted slips",
+      "cedar rack",
+      "pine needles",
+      "melting snow",
+      "stone lanterns",
+      "torii gate",
+      "cedar forest",
+      "winter shrine",
+      "golden sunlight",
+      "cool indigo shadows",
+      "crisp daylight",
+      "gentle breeze",
+      "wooden architecture",
+      "traditional japan",
+      "playful mood",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "traditional details"
     ],
     "negativeTokens": [
       "readable fortune text"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -54,6 +70,32 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She raises her lucky fortune slip toward the sunlight with a proud smile."
+    "animaCaption": "She perches on a vermilion wooden step beside a shrine fortune counter, looking downward sideways at a white paper slip held up. A wooden shaking box, stacked slips, and a brass tray sit on the shelf. Pine needles, melting snow flecks, and tied paper knots clutter the nearby rack. A sunlit cedar rack anchors the left, while stone lanterns and a torii path fade into dark woods on the right. Crisp winter sun meets cool blue shadows across faint breeze in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Cedar fortune rack covered in knotted white paper slips",
+        "bbox": [
+          0.22,
+          0.04,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "Stone lanterns and vermilion torii path into winter cedars",
+        "bbox": [
+          0.14,
+          0.7,
+          0.72,
+          0.94
+        ]
+      }
+    ]
   }
 }

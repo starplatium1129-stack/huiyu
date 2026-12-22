@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "epsilon_shadow_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3508,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "epsilon_shadow_swimsuit_allure",
     "characterId": "epsilon_shadow",
@@ -14,21 +14,21 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "azure_monokini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "title": "厄普西隆 · 游艇无边水台上的琴音余韵",
-    "action": "单手握着纤细的高脚果汁杯，侧坐在游艇水上平台的软垫扶手椅上，修长双腿在澄澈水面优雅晃动，神情自信矜贵",
-    "location": "私人豪华游艇尾部延伸出的亲水甲板露台",
+    "title": "厄普西隆 · 游艇水台上的午后余韵",
+    "action": "优雅侧坐于甲板软垫扶手椅上，轻握细长高脚杯侧望澄澈水面。",
+    "location": "私人豪华游艇尾部亲水甲板露台",
     "timeOfDay": "午后阳光",
-    "lighting": "明净透亮的热带纯白日光照亮蔚蓝水面，在苍蓝连体泳装的银色滚边上激荡出耀眼的金属高光",
-    "camera": "medium shot, slightly low angle, chic resort luxury atmosphere",
-    "mood": "自信从容、自诩完美的傲娇与对专属赞美的渴望",
-    "description": "豪华游艇的亲水露台上，海浪随着节拍轻轻摇曳。厄普西隆身着精工剪裁的苍蓝镂空连体泳装，曼妙曲线在银边勾勒下无懈可击，轻薄的真丝披肩在海风中如羽翼般拂动。她浅啜了一口冰镇无酒精果饮，下巴微扬，蓝眸里带着一丝期待夸奖的得意——「怎么样？无论是刚才甲板上的肖邦夜曲，还是这身完美展现身材比例的泳装设计……全都是无可挑剔的顶级水准吧？别光顾着发呆，诚实把你的赞美说出来吧！」",
+    "lighting": "明媚午后阳光在柚木甲板与碧绿海面上反射晶莹波纹。",
+    "camera": "略高四分之三广角抓拍，延伸甲板与广阔海景舒展纵深。",
+    "mood": "精致、矜贵、明朗惬意的海上午后。",
+    "description": "阳光璀璨的午后，她安坐于豪华游艇尾部亲水甲板的软垫扶手椅上，侧身轻持高脚果汁杯望向波光粼粼的海面。",
     "sceneTags": [
       "yacht_platform",
       "cerulean_swimsuit",
@@ -41,24 +41,70 @@
       "resort_luxury"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "epsilon (the eminence in shadow)",
-      "purple hair",
-      "blue monokini",
-      "silver trim",
-      "cutout swimsuit",
-      "sheer shawl",
-      "sitting on yacht edge",
-      "feet in water",
-      "holding drink glass",
-      "confident proud smile",
-      "luxurious sea background",
-      "bright sunny day",
+      "yacht stern deck",
+      "teak planking",
+      "cushioned deck chair",
+      "sitting poised",
+      "looking out to sea",
+      "stemmed glass",
+      "amber juice",
+      "frosted ice bucket",
+      "folded linen cloth",
+      "sliced melon dish",
+      "coiled white rope",
+      "water droplets",
+      "chrome deck cleat",
+      "canvas awning",
+      "white yacht cabin",
+      "turquoise ocean",
+      "distant coastal hills",
+      "water caustics",
+      "bright afternoon sun",
+      "cool awning shadow",
+      "luxury seaside mood",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
       "depth of field",
-      "cinematic lighting"
+      "photo background",
+      "crisp clean lines",
+      "refreshing breeze"
     ],
-    "promptProse": "Epsilon sits poised on the swim platform of a luxury yacht in her precision-tailored cerulean monokini, dangling her legs above the water while smiling with aristocratic, confident charm.",
-    "animaCaption": "Bright afternoon sun gleams across her blue monokini's metallic trim as she gracefully awaits well-deserved praise."
+    "promptProse": "She sits poised in a cushioned teak deck chair aboard a sleek private yacht stern platform, holding a slender stemmed glass of amber juice while looking sideways across the glittering cove. On the low polished side table rest a frosted glass ice bucket, a folded linen cloth, and a silver fruit fork beside a dish of sliced melon. Authentic marine details texture the deck edge, including coiled white mooring line, water droplets darkening teak grain, and chrome cleat hardware gleaming in the sun. To the left rises the white curve of the yacht cabin deck shaded by a canvas awning, while vast shimmering turquoise water meets distant coastal hills in the background right. Bright afternoon sunbeams bounce sparkling caustics off the water against awning shadows as sea breezes ripple the awning edge, shot from a slightly elevated three-quarter view, candid shot with depth of field.",
+    "animaCaption": "She sits poised in a cushioned deck chair on a yacht stern platform, holding juice while looking across sunlit water. A polished table holds an ice bucket, a folded linen cloth, and a dish of sliced melon. Coiled mooring rope, water droplets on teak, and chrome cleats lend authentic luxury marine detail. The white yacht cabin curves left beneath an awning, while turquoise sea and coastal hills expand right. Afternoon sunlight flickers bright water caustics against cool shade, framed in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.27,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "polished side table with ice bucket and sliced melon dish",
+        "bbox": [
+          0.56,
+          0.6,
+          0.8,
+          0.82
+        ]
+      },
+      {
+        "caption": "chrome yacht cleat beside coiled white mooring line on teak",
+        "bbox": [
+          0.68,
+          0.12,
+          0.84,
+          0.28
+        ]
+      },
+      {
+        "caption": "white yacht cabin edge shaded beneath sleek canvas awning",
+        "bbox": [
+          0.1,
+          0.03,
+          0.48,
+          0.24
+        ]
+      }
+    ]
   }
 }

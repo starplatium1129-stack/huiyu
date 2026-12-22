@@ -1,43 +1,95 @@
 {
   "kind": "blueprint",
   "id": "ao_lighthouse_railing_sea_breeze_longing",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2577,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "ao_lighthouse_railing_sea_breeze_longing",
-    "title": "空门苍 · 白色灯塔护栏边的夏风憧憬",
+    "title": "白色灯塔护栏边的夏风",
     "category": "假日出行",
     "outfitId": "torishiro_casual_vest",
-    "description": "鸟白岛陡峭海角上的白色灯塔观景台上，海风呼啸。苍身穿校服针织背心双手抓着铁栏杆远眺海天相接之处，双马尾高高扬起，眼中闪动着向往。",
-    "location": "high lighthouse observation balcony overlooking endless sapphire ocean under blue summer sky",
-    "action": "苍身穿校服针织背心双手抓着铁栏杆远眺海天相接之处，双马尾高高扬起，眼中闪动着向往",
+    "description": "晴朗白天的高处灯塔观景台上，她双手轻扶白色铁栏杆俯身向前，迎着清爽海风远眺无尽蔚蓝海天。",
+    "location": "白色灯塔高处观景阳台",
+    "action": "倚靠在白色铁栏杆前双手轻扶栏顶，侧首远眺湛蓝海面与远处白云。",
     "timeOfDay": "白天",
-    "lighting": "海角烈日高照与海面反射强光",
-    "camera": "wide shot, landscape composition",
-    "mood": "明快飒爽",
-    "promptProse": "Ao leans eagerly against the lighthouse railing high above the blue sea, sea winds whipping her blue twintails as she gazes across the horizon.",
+    "lighting": "清澈盛夏阳光照亮白漆塔身与深蓝海面，海风带来轻盈通透的光影。",
+    "camera": "低角度斜侧广角取景，深邃景深",
+    "mood": "开阔、清爽、向往",
+    "promptProse": "She leans forward gently against the painted white iron railing of a high lighthouse balcony, looking away across the sparkling sapphire sea toward piled summer clouds. A weathered canvas daypack rests against the concrete curb beside a capped plastic water bottle and a folded paper ferry map. Flakes of salt-worn paint, a small brass anemometer bracket, and coiled signal twine cluster along the deck corner near her feet. On the left curves the sunlit white tower wall with a heavy riveted hatch door, while endless turquoise swells and a faint distant island line stretch across the right horizon. Crisp coastal sunlight meets cool blue sky shadows as hair drifts in sea breeze across a candid low-angle wide shot, depth of field.",
     "promptTokens": [
+      "leaning",
+      "looking away",
+      "iron railing",
       "lighthouse balcony",
-      "railing",
-      "ocean view",
-      "open sea",
-      "horizon",
-      "leaning on railing",
-      "holding railing",
-      "wind blown hair",
-      "bright sunlight",
-      "summer sky",
-      "wide shot"
+      "sapphire sea",
+      "summer clouds",
+      "canvas daypack",
+      "water bottle",
+      "ferry map",
+      "concrete curb",
+      "peeling paint",
+      "brass bracket",
+      "coiled twine",
+      "curved white wall",
+      "riveted hatch",
+      "distant island",
+      "turquoise waves",
+      "ocean horizon",
+      "coastal sunlight",
+      "sea breeze",
+      "crisp shadows",
+      "bright daylight",
+      "open sky",
+      "summertime",
+      "depth of field",
+      "low-angle wide shot",
+      "candid angled framing",
+      "photo background"
     ],
-    "animaCaption": "Strong coastal winds sweep her twintails as she leans toward the sparkling ocean panorama.",
+    "animaCaption": "She leans against a white lighthouse balcony railing, looking away across the deep blue sea and summer clouds. A canvas daypack, water bottle, and folded ferry map rest beside the concrete curb. Weathered paint flakes, a brass bracket, and coiled twine sit nearby. The curved white tower wall rises on the left, while ocean waves and a distant island stretch on the right. Bright coastal sun cuts through breezy air in a candid low-angle wide shot, depth of field.",
     "characterId": "sorakado_ao",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "canvas daypack and water bottle by curb",
+        "bbox": [
+          0.64,
+          0.14,
+          0.88,
+          0.32
+        ]
+      },
+      {
+        "caption": "curved white lighthouse wall and hatch door",
+        "bbox": [
+          0.1,
+          0.04,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "sapphire ocean horizon with distant island",
+        "bbox": [
+          0.16,
+          0.62,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

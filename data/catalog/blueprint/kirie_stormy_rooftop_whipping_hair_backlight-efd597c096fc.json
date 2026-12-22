@@ -1,42 +1,94 @@
 {
   "kind": "blueprint",
   "id": "kirie_stormy_rooftop_whipping_hair_backlight",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2365,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kirie_stormy_rooftop_whipping_hair_backlight",
     "characterId": "kagari_no_kirie",
     "outfitId": "kirie_private_academy",
-    "title": "篝之雾枝 · 午后天台上的逆光回眸",
+    "title": "暴雨前夕的天台逆光",
     "category": "校园日常",
-    "description": "旧校舍无人的天台铁丝网旁，狂风卷起雾枝拖曳至小腿的乌黑长发。黑色的制服裙摆在风中烈烈作响，她微微侧过苍白精致的脸颊，红瞳在刺目的逆光中闪烁着生人勿近的幽光。",
-    "recommendedSize": "832x1216",
-    "location": "abandoned high school rooftop next to rusted chainlink fencing against stormy dark skies",
-    "action": "黑色的制服裙摆在风中烈烈作响，她微微侧过苍白精致的脸颊",
+    "description": "暮色沉沉的废弃学园天台铁网旁，她轻倚在锈蚀铁栏边迎着烈风侧首望向乌云翻滚的天际，逆光勾勒清冷侧颜。",
+    "recommendedSize": "1536x960",
+    "location": "乌云压境的废弃天台锈蚀铁网旁",
+    "action": "倚靠在铁网护栏边，侧首静望翻涌雷云与天际微弱裂光。",
     "timeOfDay": "dusk",
-    "lighting": "dramatic backlit silver rim lighting from stormy clouds highlighting sheer black hair strands",
-    "camera": "cowboy_shot",
-    "mood": "雪景与幽邃",
-    "promptProse": "Against a dark stormy sky on a school rooftop, Kirie floor-length black hair whips in the wind as she turns with piercing ruby eyes.",
+    "lighting": "暴雨前阴沉深蓝乌云背后透出冷银色破云光线，强风吹扬发丝与尘埃。",
+    "camera": "低角度仰拍斜侧广角，深邃景深",
+    "mood": "孤冷、张力、凛冽",
+    "promptProse": "She leans calmly against a rusted chain-link fence atop an abandoned school rooftop under gathering storm clouds, looking away toward a bright silver break in the turbulent dusk sky. Beside a cracked concrete block sit an overturned plastic bucket, a rusted watering can, and a windblown crumpled newspaper sheet. Scattered dry twigs, shallow dark rain puddles, and flaking iron rust litter the weathered concrete deck near her feet. On the left, leaning ventilation pipes stand dark against brooding slate clouds, while dramatic wind-driven mist sweeps over distant quiet rooftops on the right. Cool silver backlighting cuts through heavy charcoal shadows as fierce gusts toss loose hair in a candid low-angle wide shot, depth of field.",
     "promptTokens": [
-      "rooftop",
-      "chainlink fence",
-      "strong wind",
-      "hair flapping",
-      "black skirt",
-      "black thighhighs",
-      "overcast sky",
-      "cold gaze",
-      "backlight",
-      "cowboy shot"
+      "leaning",
+      "looking away",
+      "chain-link fence",
+      "rusted metal",
+      "abandoned rooftop",
+      "storm clouds",
+      "overturned bucket",
+      "watering can",
+      "crumpled newspaper",
+      "concrete block",
+      "dry twigs",
+      "dark puddles",
+      "weathered deck",
+      "ventilation pipes",
+      "distant rooftops",
+      "wind-driven mist",
+      "silver backlighting",
+      "charcoal shadows",
+      "strong breeze",
+      "windswept hair",
+      "dusk sky",
+      "moody atmosphere",
+      "overcast",
+      "dramatic light",
+      "depth of field",
+      "low-angle wide shot",
+      "candid angled framing"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kirie standing against the stormy sky on a school roof, immense black hair whipping in the wind.",
+    "animaCaption": "She leans against a rusted chain-link fence on an abandoned rooftop, looking away at a silver break in storm clouds. An overturned bucket, rusted watering can, and crumpled newspaper rest by a cracked concrete block. Dry twigs and dark puddles spot the weathered deck. Ventilation pipes rise against brooding clouds on the left, while mist rolls across distant rooftops on the right. Cool silver backlighting slices charcoal shadows in a candid low-angle wide shot, depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "overturned bucket and rusted watering can",
+        "bbox": [
+          0.64,
+          0.14,
+          0.88,
+          0.34
+        ]
+      },
+      {
+        "caption": "ventilation pipes against dark storm clouds",
+        "bbox": [
+          0.1,
+          0.04,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "bright silver break in distant dusk sky",
+        "bbox": [
+          0.12,
+          0.64,
+          0.46,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "marcille_donato_sfw_b9_07",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1726,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "marcille_donato_sfw_b9_07",
-    "title": "玛露希尔 · 学院古籍的书签",
+    "title": "玛露希尔 · 学院古籍的叶脉书签",
     "category": "学园日常",
     "characterId": "marcille_donato",
     "outfitId": "sfw_academy",
-    "description": "玛露希尔穿着蓝色学院夹克坐在高窗边，为一本古籍制作叶脉书签；她把完成的书签夹进书页，抬头时尖耳和绿瞳都因为找到合适的魔法材料而闪亮。",
-    "location": "elven academy library",
-    "action": "高窗边为古籍制作叶脉书签，材料干透后尖耳和绿瞳一起亮起来",
+    "description": "午后的精灵学院图书馆高窗旁，她坐在宽大橡木长桌边俯身端详干透的叶脉书签，眼底映出透过玻璃的翡翠光影。",
+    "location": "精灵学院图书馆高窗长桌",
+    "action": "坐在高背木椅上微微俯身，指尖轻拈一枚透明叶脉书签凑近窗光细看",
     "timeOfDay": "日间",
-    "lighting": "dusty afternoon light through the high window",
-    "camera": "medium shot, vertical framing",
-    "mood": "把魔法研究变成书页间的心动",
+    "lighting": "高窗倾泻的柔和日光穿过古籍书架与彩色玻璃，在桌面投下温暖斑驳的光斑",
+    "camera": "微俯四分之三宽幅构图，展现高耸书架与桌面器物层次",
+    "mood": "专注、明澈、充满求知喜悦",
     "sceneTags": [
       "academy_library",
       "ancient_book",
@@ -30,20 +30,38 @@
       "scholarly_delight",
       "afternoon_light"
     ],
-    "promptProse": "Marcille holds the dried leaf-vein bookmark above an open book, smiling as high-window light reveals its pattern.",
+    "promptProse": "She sits leaning over a broad oak reading table beside tall arched library windows, looking down happily at a dried leaf-vein bookmark held carefully between her fingertips. An open leather-bound grimoire, a brass magnifying glass, and a ceramic tray of pressed botanicals rest right before her. Scattered ink bottles, trimmed parchment strips, and stray quill shavings clutter the weathered wooden grain. On the left, towering stone window mullions admit golden afternoon light through climbing ivy, while on the right, multi-tiered wooden bookshelves and a rolling ladder stretch deep into the shadowed hall. Luminous sunbeams contrast with cool emerald shelf shadows as floating dust motes drift slowly in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "leaf bookmark",
-      "old book",
-      "library window",
-      "afternoon",
       "sitting",
-      "holding bookmark",
-      "smile",
-      "afternoon light",
-      "medium shot"
+      "leaning forward",
+      "looking down",
+      "leaf-vein bookmark",
+      "oak reading table",
+      "leather grimoire",
+      "brass magnifying glass",
+      "pressed botanicals",
+      "ceramic tray",
+      "ink bottles",
+      "parchment strips",
+      "quill shavings",
+      "arched window",
+      "stone mullions",
+      "climbing ivy",
+      "tall bookshelves",
+      "rolling ladder",
+      "golden sunbeams",
+      "emerald shadows",
+      "dust motes",
+      "elven library",
+      "fantasy academy",
+      "afternoon daylight",
+      "warm wood grain",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -51,6 +69,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She raises the dried leaf-vein bookmark above the open book toward the window light."
+    "animaCaption": "She sits leaning at an oak library table beside tall arched windows, looking down at a dried leaf-vein bookmark held near the light. An open leather grimoire, a brass magnifier, and pressed botanicals in a tray sit nearby. Ink bottles, parchment scraps, and quill trimmings clutter the wood surface. Stone windows framed by ivy brighten the left side, while tall bookshelves and a rolling ladder recede rightward. Golden sunbeams contrast with deep library shadows and drifting dust in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Open leather grimoire, brass magnifier, and pressed botanical tray",
+        "bbox": [
+          0.58,
+          0.34,
+          0.86,
+          0.68
+        ]
+      },
+      {
+        "caption": "Tall arched stone window with climbing ivy and bright daylight",
+        "bbox": [
+          0.1,
+          0.04,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "Multi-tiered wooden bookshelves and rolling ladder in shadow",
+        "bbox": [
+          0.12,
+          0.7,
+          0.84,
+          0.96
+        ]
+      }
+    ]
   }
 }

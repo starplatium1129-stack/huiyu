@@ -1,44 +1,58 @@
 {
   "kind": "blueprint",
   "id": "mayuri_stargazing_shrine_starry_reach",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2567,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "mayuri_stargazing_shrine_starry_reach",
-    "title": "椎名真由理 · 神社参道长阶的星尘握手",
+    "title": "椎名真由理 · 神社高阶的星河仰望",
     "category": "日常陪伴",
     "outfitId": "pale_blue_sundress",
-    "description": "秋叶原古老神社高耸的石阶之巅，满天璀璨银河倒垂。真由理身着浅空蓝吊带裙仰起脸庞，向着夜空星辰伸出双手，眼神纯净而充满对未来的眷恋。",
+    "description": "静谧夏夜的神社高处石阶平台上，她并膝坐在冰凉青石台阶上，微微仰起侧脸，朝着繁星闪烁的银河轻抬指尖，神情纯净而充满憧憬。",
     "location": "high shrine stone staircase landing looking out over starry galaxy night sky",
-    "action": "真由理身着浅空蓝吊带裙仰起脸庞，向着夜空星辰伸出双手，眼神纯净而充满对未来的眷恋",
+    "action": "并膝坐在高处石阶平台的边缘，侧身微微抬手朝向璀璨银河，静静凝望深邃夜空与远处闪烁的山脚灯火。",
     "timeOfDay": "夜晚",
-    "lighting": "璀璨银河星光与石灯笼暖黄烛光",
-    "camera": "wide shot, landscape composition",
-    "mood": "纯真唯美",
-    "promptProse": "Mayuri reaches both hands high toward the brilliant Milky Way on a quiet shrine overlook, her face illuminated by starry celestial light.",
+    "lighting": "璀璨清冷的银河星光与石阶两侧暖橙石灯笼辉映，在青苔石面与木质鸟居边勾出细腻轮廓。",
+    "camera": "略低斜侧广角构图，将辽阔星河、高耸石阶与神社灯影融为一体。",
+    "mood": "纯净、梦幻、辽阔",
+    "promptProse": "She sits quietly upon the weathered stone landing at the top of a high shrine staircase, looking upward and to the side toward a bright sweeping galaxy while gently lifting one hand toward the night sky. A small painted paper lantern, a tiny wooden charm box, and a folded linen cloth rest neatly on the step beside her. Fallen cedar needles, damp moss patches, and faint rainwater pools dot the worn edges of the ancient stone slabs. A mossy stone lantern glows warmly along the left, a dark vermilion torii gate frames the right, and layered mountain silhouettes rest beneath dense stars in the distant background. Soft amber lantern light balances cool silvery starlight as fireflies drift lazily past a low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "shrine steps",
-      "torii gate",
-      "milky way",
-      "starry sky",
-      "shooting star",
-      "stone lantern",
-      "reaching towards sky",
-      "arms up",
+      "sitting on steps",
       "looking up",
-      "innocent smile",
-      "starlight",
-      "lantern light",
-      "wide shot",
-      "stone lantern light",
-      "warm ambient light",
-      "soft fill light"
+      "looking to the side",
+      "off-camera gaze",
+      "raised hand",
+      "shrine staircase",
+      "stone landing",
+      "paper lantern",
+      "wooden charm box",
+      "folded linen cloth",
+      "cedar needles",
+      "mossy stone",
+      "stone lantern",
+      "torii gate",
+      "starry galaxy",
+      "milky way",
+      "mountain silhouettes",
+      "night sky",
+      "amber lantern light",
+      "silvery starlight",
+      "warm and cool contrast",
+      "fireflies",
+      "summer night",
+      "magic shrine atmosphere",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "peaceful wonder",
+      "detailed stonework"
     ],
-    "animaCaption": "Starlight sparkles in her wide innocent eyes as she reaches upward into the night sky. The shrine lantern lights her face and the stone steps under the stars.",
+    "animaCaption": "Sitting on a high shrine stone staircase landing, she looks up to the side toward a starry galaxy while gently raising one hand. A paper lantern, a wooden charm box, and a folded cloth sit beside her on the steps. Cedar needles, moss patches, and worn stone seams mark the ancient stairs. A glowing stone lantern anchors the left, a torii pillar frames the right, and dark mountains stretch beneath stars behind. Warm amber glow meets silvery starlight as fireflies drift in a low-angle candid wide shot.",
     "characterId": "shiina_mayuri",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [
       "underexposed",
       "silhouette"
@@ -46,6 +60,41 @@
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.23,
+      0.31,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "mossy carved stone lantern emitting warm amber glow on left",
+        "bbox": [
+          0.36,
+          0.04,
+          0.86,
+          0.25
+        ]
+      },
+      {
+        "caption": "small painted paper lantern and wooden charm box on stone step",
+        "bbox": [
+          0.64,
+          0.63,
+          0.87,
+          0.82
+        ]
+      },
+      {
+        "caption": "vermilion wooden torii pillar framing the far right stairs",
+        "bbox": [
+          0.02,
+          0.78,
+          0.76,
+          0.96
+        ]
+      }
+    ]
   }
 }

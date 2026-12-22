@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_r18_white_thighhighs",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 441,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "rem_rezero_r18_white_thighhighs",
-    "title": "雷姆 · 白丝袜足",
+    "title": "雷姆 · 宅邸窗边的静谧夜读",
     "category": "成人",
     "characterId": "rem_rezero",
-    "description": "卧房大床上，雷姆坐在床沿，将包裹着纯白过膝袜的修长美腿优雅地交叠在一起，足尖在灯光下轻轻勾动。她低下头羞怯地抓着裙摆——「听说昴君很喜欢看这双白色长袜……如果这样能让昴君感到开心，雷姆愿意一直穿给昴君看。」",
-    "location": "宅邸房间",
-    "action": "白丝长腿交叠坐在床边",
+    "description": "静谧的欧式宅邸卧房夜晚，她安静坐在松软床沿望向窗外月色与轻摆的薄帘，床头茶具泛着暖光。",
+    "location": "古典欧式宅邸安静客房床边",
+    "action": "安静坐在铺有柔软毛毯的床沿，双手交叠身前望向侧方窗外夜色。",
     "timeOfDay": "夜晚",
-    "lighting": "warm candlelight and moonbeams",
-    "camera": "full body, low angle, crossed legs and stocking visible",
-    "mood": "温柔献媚",
+    "lighting": "柔和壁灯与月光斜洒在雕花床柱与木地板上，氛围宁静典雅。",
+    "camera": "略微抬高的四分之三广角抓拍，保持优雅舒展的空间比例。",
+    "mood": "温婉、安宁、充满古典宅邸夜色的恬静。",
     "sceneTags": [
       "maid_bedroom",
       "bed",
@@ -26,24 +26,39 @@
       "night",
       "intimate"
     ],
-    "promptProse": "Adult Rem sits with crossed legs and both white stockings in place, hands gathering her skirt. She looks down shyly as candlelight meets moonlight on the stockings.",
+    "promptProse": "She sits gracefully along the side of a plush European bed lined with a soft blanket, folding her hands on her lap while looking out the arched window toward the moonlit garden. On the polished walnut nightstand rest a glowing brass bedside lamp, a porcelain tea mug, and a folded linen cloth stacked beside a silver pocket watch. Quiet domestic details complete the space, including an open leather-bound journal, a glass vase holding dried lavender stems, and moonlight dust along the dark floorboards. To the left open sheer-trimmed drapes framing indigo evergreen hedges outside, while cream wainscoted walls, a wooden wardrobe, and a framed oil landscape stretch across the background right. Warm amber lamplight offsets silver moonbeams across carved wood trim as the window drapery stirs gently, framed in a slightly elevated three-quarter view, candid shot with soft depth of field.",
     "promptTokens": [
-      "adult",
-      "open blouse",
-      "topless",
-      "skirt",
-      "white thighhighs",
-      "crossed legs",
-      "holding skirt",
-      "bed",
-      "warm lighting",
-      "looking down",
-      "shy",
-      "candlelight",
-      "moonlight"
+      "european manor bedroom",
+      "soft blanket",
+      "sitting on bed edge",
+      "looking out window",
+      "arched window",
+      "walnut nightstand",
+      "brass bedside lamp",
+      "porcelain tea mug",
+      "folded linen cloth",
+      "silver pocket watch",
+      "leather-bound journal",
+      "dried lavender vase",
+      "dark wood floor",
+      "moonlit garden hedges",
+      "tall window drapes",
+      "cream wainscoting",
+      "wooden wardrobe",
+      "oil landscape painting",
+      "amber lamplight",
+      "silver moonbeams",
+      "gentle night breeze",
+      "classical elegance",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "fantasy mansion interior",
+      "quiet night atmosphere",
+      "soft shadows"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -55,6 +70,41 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Both white stockings stay in place beneath the gathered skirt."
+    "animaCaption": "She sits gracefully on a plush bed with a soft blanket, looking out a tall arched window toward moonlit hedges. A brass bedside lamp, a porcelain mug, and a folded linen cloth beside a pocket watch rest on walnut wood. An open journal, dried lavender stems, and faint moonlight reflections enrich the quiet bedroom floor. Tall curtains frame dark evergreens on the left, while cream wainscoting and a wooden wardrobe fill the background right. Warm amber lamplight balances silver moonbeams as drapes stir softly, shot in a slightly elevated three-quarter candid wide angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.89,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "walnut nightstand with glowing brass bedside lamp",
+        "bbox": [
+          0.46,
+          0.62,
+          0.78,
+          0.82
+        ]
+      },
+      {
+        "caption": "tall arched window with moonlight over evergreen hedges",
+        "bbox": [
+          0.1,
+          0.03,
+          0.58,
+          0.21
+        ]
+      },
+      {
+        "caption": "glass vase filled with dried lavender stems on table",
+        "bbox": [
+          0.34,
+          0.76,
+          0.48,
+          0.85
+        ]
+      }
+    ]
   }
 }

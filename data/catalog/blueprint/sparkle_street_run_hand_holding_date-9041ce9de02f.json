@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "sparkle_street_run_hand_holding_date",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1044,
   "createdAt": null,
-  "updatedAt": "2026-11-26T12:32:20.825991500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "sparkle_street_run_hand_holding_date",
-    "title": "花火 · 霓虹街角的回眸疾走约会",
+    "title": "花火 · 霓虹巷口的栏边回眸",
     "category": "街头约会",
     "characterId": "sparkle_hsr",
-    "description": "流光溢彩的匹诺康尼商业步行街上，到处都是欢笑的游客与悬浮的气球。花火一只小手紧紧拽着你的手掌在人群中快步奔跑穿梭，系着红缎带的黑色双马尾在气流中飞扬。她转过身拉着你冲进一条安静的樱花小巷，双眸晶莹剔透，喘着微气笑得如同偷吃到糖果的小狐狸——「快跑快跑！刚才顺手把猎犬家系巡逻官的帽子给变没了，再不跑就要被抓住啦，哈哈哈！」",
-    "location": "璀璨霓虹与飘带飞舞的梦境商业街小巷口",
-    "action": "牵着视角手掌向前疾走奔跑并突然回眸，双马尾飞扬，脸上洋溢着恶作剧得逞的灿烂大笑",
+    "description": "飘带与霓虹灯牌交织的梦境商业街巷口，她狡黠地半坐上发光护栏石墩，脚尖轻晃，偏头笑着望向飘落漫天的彩色纸屑。",
+    "location": "璀璨霓虹与彩带飞舞的梦境商业街小巷口",
+    "action": "轻盈坐栖在巷口发光石墩上微微倾斜身躯，一手撑石、目光灵动望向霓虹灯牌与漫天彩带",
     "timeOfDay": "夜幕狂欢",
-    "lighting": "商业街两侧流光溢彩的霓虹暖光与街灯",
-    "camera": "cowboy shot, dynamic running perspective, intimate handholding",
-    "mood": "心动奔放",
+    "lighting": "洋红与明黄霓虹交替闪耀照亮地面倒影，深紫夜空与彩色光斑形成狂欢对比",
+    "camera": "略低仰角侧斜宽幅取景，借飘动彩带与灯牌凸显热闹张力",
+    "mood": "顽皮、炫目、仿佛梦境庆典般的失控欢愉",
     "sceneTags": [
       "street",
       "neon_lights",
@@ -29,20 +29,37 @@
       "mini_kimono",
       "dynamic_motion"
     ],
-    "promptProse": "Sparkle pulls the viewer by one hand toward the cherry-blossom alley, grinning back; her twintails and red ribbons trail in warm neon light.",
+    "promptProse": "She perches mischievously sideways atop a glowing stone bollard at the entrance of a vibrant neon shopping alley, looking playfully away upward toward fluttering festive streamers while bracing one palm casually against the polished edge. A glowing wooden fox mask sits tilted beside her on a ledge near a discarded paper festival lantern and bright drink cup. Scattered colorful confetti scraps, damp neon-tinted puddles, and fallen paper ribbons clutter the textured cobblestone walkway below. Towering pink and amber arcade signs crowd the left facade, while deep purple alleyway lights cascade into dazzling blurred bokeh on the right. Electric magenta and golden signage collide sharply against indigo night shadows as swirling confetti flashes in midair, captured in a low-angle candid wide shot.",
     "promptTokens": [
-      "holding hands",
-      "running",
-      "street",
-      "cherry blossoms",
-      "night",
-      "cowboy shot",
-      "looking back",
-      "laughing",
-      "neon light"
+      "perching",
+      "sitting on bollard",
+      "looking away",
+      "looking up",
+      "off-camera gaze",
+      "glowing stone bollard",
+      "neon shopping alley",
+      "festive streamers",
+      "painted fox mask",
+      "paper festival lantern",
+      "drink cup",
+      "colorful confetti",
+      "neon-tinted puddles",
+      "fallen ribbons",
+      "cobblestone walkway",
+      "pink neon signs",
+      "amber arcade lights",
+      "indigo night shadows",
+      "magenta glow",
+      "dazzling bokeh",
+      "swirling midair confetti",
+      "low-angle view",
+      "candid wide shot",
+      "depth of field",
+      "dreamy carnival mood",
+      "vibrant night"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "casual_street_hoodie",
     "coverageTags": [
       "date",
@@ -50,6 +67,41 @@
       "dynamic"
     ],
     "compositionIntent": "single",
-    "animaCaption": "One hand pulls the viewer toward the cherry-blossom alley as she grins back."
+    "animaCaption": "She perches mischievously on a glowing stone bollard at a neon alley entrance, looking playfully away toward fluttering streamers with one hand braced on the stone. A painted fox mask sits beside a paper festival lantern and bright drink cup. Colorful confetti, neon puddles, and fallen ribbons clutter the cobblestones below. Pink and amber signs tower left while blurred alley lights fade right. Electric magenta and gold collide with indigo night shadows through swirling confetti, framed in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "painted wooden fox mask resting beside small paper festival lantern",
+        "bbox": [
+          0.58,
+          0.66,
+          0.84,
+          0.9
+        ]
+      },
+      {
+        "caption": "vibrant pink and amber glowing arcade signs stacked up left wall",
+        "bbox": [
+          0.09,
+          0.02,
+          0.56,
+          0.26
+        ]
+      },
+      {
+        "caption": "wet cobblestone puddle reflecting bright magenta lights and confetti",
+        "bbox": [
+          0.76,
+          0.14,
+          0.94,
+          0.42
+        ]
+      }
+    ]
   }
 }

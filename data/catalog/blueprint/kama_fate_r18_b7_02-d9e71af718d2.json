@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "kama_fate_r18_b7_02",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 314,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kama_fate_r18_b7_02",
-    "title": "迦摩 · 爱欲灵泉金砂水光湿身独奏",
+    "title": "迦摩 · 金砂灵泉的静夜水光",
     "category": "水光湿身",
     "characterId": "kama_fate",
-    "description": "流淌着金色光粒的神圣泉水。迦摩斜倚在池边的白玉阶上，薄如烟雾的红色神纱浸水紧贴在她娇小的身躯上。单手在金色的泉水下抚摸着自己滚烫喷涌的花核，眼神迷离喘息——「说什么为全人类带来爱……其实我真正想要的……只有Master一个人的注视而已……」",
+    "description": "夜幕低垂的神域金砂浴池边，她侧倚在温热池岸的雕花石阶上，指尖轻拨泛着碎金涟漪的泉水，目光安静垂落在漂浮的花瓣与水纹间。",
     "location": "神域金砂浴池·夜",
-    "action": "斜靠金砂泉池红纱湿透贴身，单手探入泉水自抚，红眸迷离",
+    "action": "斜倚在温热池畔的平滑大理石边缘，一手轻入水面拨动漂浮莲瓣，微垂眼眸望向随涟漪散开的金色光点。",
     "timeOfDay": "night",
-    "lighting": "liquid_reflection_lighting",
-    "camera": "intimate vertical medium shot",
-    "mood": "湿身水光与私密自持",
+    "lighting": "幽暗星空下金砂池底泛出暖金色微光，与水面冷蓝月影、悬浮香炉青烟交融。",
+    "camera": "略高斜侧广角构图，突出圆形金砂泉池与环绕白玉廊柱。",
+    "mood": "氤氲、神秘、静谧",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,27 +30,43 @@
       "golden_water",
       "steam"
     ],
-    "promptProse": "Kama reclines on the pearl spring steps, touching herself beneath the glowing water while her wet crimson veil clings to her body.",
+    "promptProse": "She reclines gracefully along the smooth marble rim of a steaming golden-sand spring pool at night, looking down toward the shimmering ripples while trailing her fingertips through the warm water. A small brass incense burner, floating pale lotus blossoms, and a folded linen cloth rest on the flat carved stone ledge beside her. Scattered flower petals, shimmering droplets across the veined marble, and tiny pools of warm mist cling to the stepped bath edge. Fluted sandstone pillars rise along the left gallery, glowing golden water stretches wide to the right, and dark arched sanctuaries recede beneath a starry sky in the background. Warm golden subsurface light collides with cool indigo moonlight as wispy steam curls past a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "wet clothes",
-      "see-through",
-      "hand between legs",
-      "masturbation",
       "reclining",
-      "spring",
-      "steam",
-      "golden light",
-      "gold edging",
-      "submerged steps",
-      "water reflection",
-      "medium shot"
+      "leaning against rim",
+      "looking down",
+      "off-camera gaze",
+      "fingertips in water",
+      "warm water",
+      "golden sand pool",
+      "marble rim",
+      "brass incense burner",
+      "floating lotus",
+      "folded linen cloth",
+      "fallen petals",
+      "water droplets",
+      "ripples",
+      "carved stone ledge",
+      "sandstone pillars",
+      "arched sanctuary",
+      "starry night sky",
+      "steaming water",
+      "golden glow",
+      "indigo moonlight",
+      "warm and cool contrast",
+      "wispy steam",
+      "mythic bath",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "tranquil night",
+      "ethereal light"
     ],
     "negativeTokens": [
       "horns"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -63,6 +79,41 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines on the pearl spring steps with one hand beneath the glowing water."
+    "animaCaption": "Reclining against the smooth marble rim of a golden-sand pool at night, she looks down at shimmering ripples while dipping her fingertips into warm water. A brass incense burner, floating lotus blossoms, and a folded linen cloth rest on the carved stone ledge. Fallen petals, glistening water droplets, and soft steam cling to the bath edge. Sandstone pillars rise on the left, glowing golden water expands to the right, and arched ruins fill the starry rear. Amber underwater glow meets cool moonlight as mist drifts in a candid elevated wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.87,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass incense burner releasing soft smoke on the marble ledge",
+        "bbox": [
+          0.56,
+          0.08,
+          0.78,
+          0.24
+        ]
+      },
+      {
+        "caption": "floating lotus blossoms on shimmering golden-sand warm water",
+        "bbox": [
+          0.64,
+          0.64,
+          0.92,
+          0.93
+        ]
+      },
+      {
+        "caption": "fluted sandstone gallery pillar rising along the left edge",
+        "bbox": [
+          0.02,
+          0.01,
+          0.62,
+          0.19
+        ]
+      }
+    ]
   }
 }

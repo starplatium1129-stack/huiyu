@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "medea_caster_r18_b7_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 312,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
   "data": {
     "id": "medea_caster_r18_b7_04",
-    "title": "美狄亚 · 榻榻米被单深处的誓约妻子独奏",
+    "title": "美狄亚 · 柳洞寺内室的静夜灯火",
     "category": "私密自持",
     "characterId": "medea_caster",
-    "description": "完全赤裸躺在和式被褥上的背叛魔女。美狄亚一手握紧了宗一郎的外套衣领，深邃的长腿大开，手指在温热泥泞的下身疯狂抽插。眼角划过动情的泪水，尖耳微颤——「神明的加护我全都不在乎……只要作为宗一郎大人的妻子……死在您的怀里……」",
+    "description": "深夜的柳洞寺安静内室内，她侧倚在厚实的榻榻米软枕与叠好的亚麻被褥上，指尖轻抚膝旁茶碗边缘，目光温柔投向昏暗纸灯。",
     "location": "柳洞寺内室榻榻米·深夜",
-    "action": "仰卧榻榻米手攥丈夫外套全裸自抚，双腿大开失神抽搐，蓝眸含泪柔情宣泄",
+    "action": "斜靠在折叠软垫与亚麻薄被间，单手轻触温润瓷杯，侧头安静看着室内摇曳的烛影",
     "timeOfDay": "night",
-    "lighting": "silver_moonlight",
-    "camera": "intimate vertical medium shot",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "暖橘色行灯微光铺洒在陈旧木柱与榻榻米上，与门外深沉山林夜色形成安稳对比",
+    "camera": "微俯四分之三宽幅构图，留出宽广和室与回廊空间感，宽画幅",
+    "mood": "温婉、静谧、柔情绵长",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,24 +30,37 @@
       "bare_breasts",
       "large_breasts"
     ],
-    "promptProse": "Medea holds Souichirou's jacket against her chest while fingering herself on the futon, her hair spread across the tatami.",
+    "promptProse": "She reclines softly against stacked cotton cushions across clean tatami mats inside a quiet temple chamber, looking away toward a warm glowing paper floor lamp. A folded soft linen blanket, a dark lacquered tray, and a simple ceramic teapot rest within arm's reach beside her. Scattered brass incense coils, a small wooden tea scoop, and dried plum blossoms clutter the corner table edge. On the left, dark sliding wooden panels frame glimpses of shadowed cedar trees under pale stars, while on the right, plain plaster walls and a neatly stacked scroll shelf fade into soft night gloom. Rich amber lamp light contrasts with cool indigo temple shadows as faint dust drifts slowly in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
-      "on back",
-      "spread legs",
-      "fingering",
-      "holding jacket",
-      "tears",
-      "futon",
-      "moonlight",
-      "hair spread out",
-      "tatami",
-      "medium shot"
+      "reclining",
+      "looking away",
+      "tatami room",
+      "cotton cushions",
+      "folded linen blanket",
+      "lacquered tray",
+      "ceramic teapot",
+      "incense coils",
+      "wooden tea scoop",
+      "dried blossoms",
+      "paper floor lamp",
+      "sliding wooden panels",
+      "cedar trees",
+      "starry night",
+      "plaster walls",
+      "scroll shelf",
+      "amber lamp light",
+      "indigo shadows",
+      "dust motes",
+      "temple chamber",
+      "traditional japanese interior",
+      "serene night",
+      "warm intimacy",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -63,6 +76,32 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Lying on her back with her legs parted, she holds the jacket against her chest with her hair spread over the tatami beside the futon."
+    "animaCaption": "She reclines softly on stacked cotton cushions across tatami matting inside a quiet temple room, looking away toward a glowing paper floor lamp. A folded linen blanket, dark lacquered tray, and ceramic teapot rest nearby. Incense coils, a wooden tea scoop, and dried blossoms clutter the table edge. Wooden panels open leftward to starry cedar trees, while plaster walls and scrolls recede rightward. Warm amber light balances cool indigo shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.32,
+      0.28,
+      0.84,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "Warm glowing paper floor lamp and lacquered tea tray",
+        "bbox": [
+          0.46,
+          0.7,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "Sliding dark wood panels framing starry night cedars",
+        "bbox": [
+          0.1,
+          0.04,
+          0.64,
+          0.28
+        ]
+      }
+    ]
   }
 }

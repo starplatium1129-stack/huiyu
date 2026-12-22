@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "medusa_rider_r18_b7_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 304,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
   "data": {
     "id": "medusa_rider_r18_b7_04",
-    "title": "美杜莎 Rider · 卫宫家和室床褥上的魔物情欲释放",
+    "title": "美杜莎 Rider · 深夜和室榻榻米的静谧书影",
     "category": "私密自持",
     "characterId": "medusa_rider",
-    "description": "封印了所有从者杀气的静谧之夜。美杜莎浑身赤裸躺在和式被褥上，紫发铺满了整间屋子。手指在湿热滑腻的穴口深处急速揉按抽送，长腿难耐地来回磨蹭，喉咙里溢出宛如蛇类嘶鸣般的甜腻高潮喘息——「Master……您的气味……在我的每一个角落里扩散……哈啊……」",
-    "location": "卫宫邸客房榻榻米·深夜",
-    "action": "仰卧榻榻米全裸自抚抽送，极长紫发铺满草席，双腿缠绕被单失神高潮",
+    "description": "深夜幽暗的和室客房内，她侧身倚卧在厚软被褥与草席边沿，身旁摊开着一本旧书，目光穿过半开的纸门缝隙凝望庭院夜色。",
+    "location": "深夜微光透入纸门的和室榻榻米客房",
+    "action": "侧卧倚靠在叠起的柔软枕边，一手轻压微卷书页，目光安静转向微亮障子门外庭院",
     "timeOfDay": "night",
-    "lighting": "silver_moonlight",
-    "camera": "intimate vertical medium shot",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "矮脚行灯晕开极淡暖橘光圈，庭院青灰月光透过障子纸映出竹叶剪影",
+    "camera": "略高侧角宽幅取景，借深邃榻榻米透视营造静谧夜意，宽画幅",
+    "mood": "沉静、幽雅、深夜和室的孤独与安宁",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,23 +30,37 @@
       "bare_breasts",
       "large_breasts"
     ],
-    "promptProse": "Medusa fingers herself on the futon with her back arched, her long hair spread across the floor and tears in her uncovered eyes.",
+    "promptProse": "She reclines sideways over neatly laid futon bedding across quiet woven tatami mats in a traditional room at night, looking away toward translucent shoji sliding doors while resting one hand softly beside an open vintage book. A low wooden floor lantern glows gently beside a small lacquer tray holding a ceramic teacup and a folded cloth. A resting wooden bookmark, gentle bedding creases, and fine tatami weave lines add quiet texture around the dark floorboards. Shadowed bamboo silhouettes sway across the moonlit right paper screen, while a dark timber alcove holding a ceramic vase anchors the left corner. Warm amber lantern light balances cool silver moonlight filtering through paper as faint breeze stirs shadows, captured in a slightly elevated candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
-      "on back",
-      "spread legs",
-      "arched back",
-      "fingering",
-      "tears",
-      "futon",
-      "moonlight",
-      "hair spread",
-      "medium shot"
+      "reclining",
+      "lying sideways",
+      "looking away",
+      "off-camera gaze",
+      "futon bedding",
+      "woven tatami mats",
+      "shoji sliding doors",
+      "open vintage book",
+      "wooden floor lantern",
+      "lacquer tray",
+      "ceramic teacup",
+      "folded cloth",
+      "wooden bookmark",
+      "timber alcove",
+      "ceramic vase",
+      "bamboo silhouettes",
+      "warm amber lantern",
+      "cool silver moonlight",
+      "paper screen glow",
+      "gentle shadow sway",
+      "slightly elevated angle",
+      "candid wide shot",
+      "depth of field",
+      "quiet traditional room",
+      "nocturnal serenity",
+      "soft contrast"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -62,6 +76,41 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Lying on her back with her legs parted, her uncovered eyes hold tears as her long hair spreads across the floor beside the futon."
+    "animaCaption": "She reclines sideways on futon bedding over woven tatami mats in a quiet room at night, looking away toward shoji doors with one hand resting near an open vintage book. A low wooden floor lantern glows beside a lacquer tray with a ceramic teacup. A bookmark and gentle creases texture the futon near dark timber borders. Bamboo leaf shadows sway on the right paper screen while an alcove vase sits left. Warm amber lantern light meets cool silver moonlight through shoji paper, framed in an elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.84,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "low wooden floor lantern glowing warmly beside a lacquer tea tray",
+        "bbox": [
+          0.56,
+          0.7,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "tall ceramic vase resting quietly inside a dark shadowed alcove",
+        "bbox": [
+          0.2,
+          0.04,
+          0.62,
+          0.24
+        ]
+      },
+      {
+        "caption": "moonlit shoji paper door cast with delicate bamboo leaf silhouettes",
+        "bbox": [
+          0.1,
+          0.72,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

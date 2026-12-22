@@ -1,46 +1,98 @@
 {
   "kind": "blueprint",
   "id": "aurora_blood_moon_magic_scythe",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2489,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "aurora_blood_moon_magic_scythe",
     "characterId": "aurora_shadow",
     "outfitId": "witch_crimson_dress",
-    "title": "奥萝拉 · 血月天穹下的血之狂舞",
+    "title": "奥萝拉 · 血月高空的赤色镰影",
     "category": "魔女降临",
-    "description": "夜幕天穹中悬挂着巨大红月，奥萝拉凌空而立，手中凝聚着如血般猩红的魔力长镰，黑发狂舞，神态妖艳凌厉而从容。",
-    "recommendedSize": "832x1216",
-    "location": "open midnight sky dominated by a massive ominous blood-red moon",
-    "action": "凌空而立，手中凝聚着如血般猩红的魔力长镰，黑发狂舞，神态妖艳凌厉而从容",
+    "description": "巨大的猩红血月低悬在午夜天穹，她单膝蹲倚在残破高耸的石塔尖端，手中握着凝聚成型的赤红魔力长镰，目光妖冶冷静地望向远方翻涌的暗云。",
+    "recommendedSize": "1024x1536",
+    "location": "血月高悬的午夜苍穹与残破高耸石塔尖端",
+    "action": "单膝蹲倚残破石塔尖端执赤红长镰，目光远望暗红血月。",
     "timeOfDay": "night",
-    "lighting": "巨大血月浩瀚绯红月华与暗红魔力暴涨光晕",
-    "camera": "full_body",
-    "mood": "威严霸气",
-    "promptProse": "Floating beneath a giant blood moon, witch Aurora brandishes a massive glowing red blood scythe as wind whips her black hair.",
+    "lighting": "巨型血月散发出浓烈猩红逆光，勾勒出长镰、石塔碎片与飘扬雾气",
+    "camera": "极低仰角竖幅广角构图，烘托血月巨大压迫感与高空纵深",
+    "mood": "妖冶、孤傲、充满末世降临般的压迫美感",
+    "promptProse": "She crouches balanced atop the crumbling gothic spire of a towering dark stone turret beneath a vast midnight sky, gripping the glowing shaft of a crimson magic scythe while looking away across churning night clouds. Shattered stone gargoyle fragments, swirling ribbons of translucent scarlet energy, and drifting ash flecks surround the narrow ledge near her feet. Deep fractures spider across weathered granite slabs, dark lichen clings to broken iron railings, and loose gravel tumbles silently into the misty abyss below. On the left jagged steeple silhouettes cut sharply against glowing red haze, while an enormous luminous blood-red moon dominates the upper right sky behind racing storm clouds. Intense crimson lunar backlight clashes dramatically with cold obsidian cliff shadows as magic embers whip upward, framed from a low-angle three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "holding giant scythe",
-      "blood red moon",
-      "massive moon in background",
-      "floating in air",
-      "red dress",
-      "crimson energy",
-      "night sky",
-      "sparkling red particles",
-      "rim light",
-      "volumetric lighting",
-      "atmospheric glow"
+      "crouching",
+      "on spire",
+      "looking away",
+      "off-camera gaze",
+      "crimson scythe",
+      "magic energy",
+      "blood moon",
+      "midnight sky",
+      "gothic turret",
+      "crumbling stone",
+      "gargoyle fragments",
+      "scarlet ribbons",
+      "drifting ash",
+      "iron railing",
+      "tumbling gravel",
+      "misty abyss",
+      "storm clouds",
+      "jagged steeples",
+      "crimson backlight",
+      "obsidian shadows",
+      "magic embers",
+      "dramatic rim light",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "vertical composition",
+      "dark fantasy"
     ],
     "negativeTokens": [
       "underexposed",
       "silhouette"
     ],
-    "animaCaption": "She floats gracefully against the colossal blood-red moon, her ornate violet scythe gleaming with crimson magical fire.",
+    "animaCaption": "She crouches atop a crumbling stone turret holding a crimson magic scythe, looking toward night clouds. Shattered stone fragments, scarlet energy ribbons, and drifting ash swirl near the narrow ledge. Weathered fractures, broken iron rails, and tumbling gravel detail the ancient spire. Jagged steeples cut left against red haze, while a massive blood moon fills the upper right. Intense crimson lunar backlight meets deep obsidian cliff shadows amidst whipping embers in a low-angle three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.38,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "enormous glowing blood-red moon behind storm clouds",
+        "bbox": [
+          0.09,
+          0.24,
+          0.42,
+          0.9
+        ]
+      },
+      {
+        "caption": "glowing crimson magic scythe blade held above spire",
+        "bbox": [
+          0.24,
+          0.14,
+          0.72,
+          0.44
+        ]
+      },
+      {
+        "caption": "crumbling iron railing and broken stone turret ledge",
+        "bbox": [
+          0.68,
+          0.64,
+          0.92,
+          0.94
+        ]
+      }
+    ]
   }
 }

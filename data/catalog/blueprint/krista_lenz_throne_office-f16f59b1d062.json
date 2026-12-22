@@ -1,40 +1,57 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_throne_office",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 989,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "桌前批阅政务",
-    "camera": "medium shot",
+    "action": "端坐在宽大的深色木质政务桌后，低头用鹅毛笔仔细审阅摊开的羊皮文件，身旁整齐码放着盖有火漆印的卷宗。",
+    "camera": "略高斜侧广角构图，囊括长桌文书、高窗光柱与远景石柱。",
     "category": "日常羁绊",
     "characterId": "krista_lenz",
     "coverageTags": [],
-    "description": "王座厅的政务桌前，希斯特里亚披着浅色大衣低头批阅文件，金色长发挽起，眉间带着超越年龄的沉稳——「王的职责，就是让墙内的人能好好活下去。」",
+    "description": "白昼采光通透的石砌王座办公厅内，她端坐在厚重胡桃木长桌后，右手执鹅毛笔批阅羊皮卷宗，左手轻按压纸铜镇，神情沉稳而专注。",
     "id": "krista_lenz_throne_office",
-    "lighting": "大厅日光",
-    "location": "王座厅",
-    "mood": "沉稳仁厚",
+    "lighting": "明亮日光自高耸彩窗斜射而下，照亮浮尘与满桌文书，石墙深处保留庄重暗部。",
+    "location": "王座厅办公长桌前",
+    "mood": "端庄、沉稳、专注",
     "negativeTokens": [],
     "outfitId": "queen_casual",
-    "promptProse": "She steadies the petitions with one hand and writes a marginal note with the other in the daylight of the throne hall.",
+    "promptProse": "She sits upright in a high-backed carved chair behind a broad walnut office desk, looking down intently at an open parchment decree while writing with a white quill pen. A brass wax seal stamp, a heavy crystal inkwell, and stacked ribbon-tied scrolls rest neatly across the dark timber surface. Scrap notes, cooled tea in a pewter cup, and a slightly crooked brass paperweight create realistic administrative clutter. Tall lancet windows pour daylight from the left, towering banner-draped stone columns frame the right, and the empty throne plinth rests quietly in the shadowed background. Crisp afternoon light streams through floating dust motes against cool stone gloom in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "sitting",
-      "hair up",
-      "desk",
-      "throne room",
-      "indoors",
-      "paperwork",
-      "holding pen",
+      "sitting at desk",
+      "looking down",
+      "off-camera gaze",
       "writing",
-      "focused",
-      "calm expression",
-      "daylight",
-      "window light",
-      "medium shot"
+      "quill pen",
+      "parchment decree",
+      "walnut desk",
+      "carved chair",
+      "brass seal stamp",
+      "crystal inkwell",
+      "ribbon-tied scrolls",
+      "paperweight",
+      "pewter teacup",
+      "loose notes",
+      "lancet windows",
+      "stone columns",
+      "hanging banners",
+      "throne plinth",
+      "royal office",
+      "afternoon sunlight",
+      "light beams",
+      "floating dust",
+      "cool stone shade",
+      "historic fantasy",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "regal interior",
+      "detailed desk"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "throne_room",
       "documents",
@@ -45,7 +62,42 @@
       "official"
     ],
     "timeOfDay": "白天",
-    "title": "希斯特里亚 · 王座理政",
-    "animaCaption": "Seated behind the throne-room desk with her blonde hair pinned up, Historia steadies a stack of petitions with one hand while jotting notes in the margin. Clear hall daylight softens her composed, thoughtful brow."
+    "title": "希斯特里亚 · 王座厅案前的理政午后",
+    "animaCaption": "Sitting upright in a carved chair behind a broad walnut desk, she looks down at an open parchment decree with a quill pen in hand. A brass seal stamp, crystal inkwell, and ribbon-tied scrolls sit across the desktop. Loose notes, a pewter teacup, and a brass paperweight add realistic clutter. Tall lancet windows brighten the left, stone columns rise on the right, and a throne plinth rests behind. Sharp daylight beams cut cool stone shadows as dust floats in a candid elevated wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.31,
+      0.86,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "stack of ribbon-tied parchment scrolls beside brass seal stamp",
+        "bbox": [
+          0.6,
+          0.08,
+          0.86,
+          0.29
+        ]
+      },
+      {
+        "caption": "crystal inkwell and pewter teacup on walnut desk corner",
+        "bbox": [
+          0.58,
+          0.66,
+          0.82,
+          0.86
+        ]
+      },
+      {
+        "caption": "tall lancet castle window pouring daylight along the left wall",
+        "bbox": [
+          0.04,
+          0.01,
+          0.56,
+          0.22
+        ]
+      }
+    ]
   }
 }

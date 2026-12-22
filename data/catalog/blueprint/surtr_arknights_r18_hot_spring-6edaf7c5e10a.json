@@ -1,45 +1,60 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_r18_hot_spring",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 523,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "泡在温泉中仰头望雪",
+    "action": "半沉在冒着白雾的温泉池水里，斜靠黑岩边仰头望向落雪夜空",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate medium shot",
+    "camera": "略高的斜侧三分之四广角抓拍，柔美浅景深",
     "category": "成人",
     "characterId": "surtr_arknights",
-    "description": "北境山谷被白雪覆盖的露天天然温泉中，史尔特尔将整个人浸泡在滚烫的泉水里，仰头凝望着漫天落雪。湿透的红发散落于泉面，雪白饱满的胸脯在水汽中起伏——「这池热水的温度勉强能让我感到舒服……别站在岸上吹冷风了，下来和我一起泡。」",
+    "description": "飘雪的北境露天温泉池中，她斜倚在覆雪的黑岩边缘，微仰起头静静望向夜空中缓缓飘落的细雪。",
     "id": "surtr_arknights_r18_hot_spring",
     "kreaStyleHint": "",
-    "lighting": "steam and moonlight",
-    "location": "北境温泉",
-    "mood": "松弛温热",
+    "lighting": "池畔木灯暖红火光映亮蒸汽，与北境清冷蓝白雪色形成鲜明反差",
+    "location": "覆雪北境露天温泉·夜",
+    "mood": "冷艳、静谧、冷暖交织的雪夜",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "topless"
     ],
     "outfitId": "black_camisole",
-    "promptProse": "Surtr tilts her head toward falling snow in the hot spring, wet red hair spreading beside her black satin camisole; moonlight catches steam above the rocks.",
+    "promptProse": "She reclines calmly inside a steaming outdoor volcanic hot spring surrounded by fresh snow, resting her arms lazily across a dark wet boulder while looking upward toward the softly falling flakes. Dense silver vapor rises from the warm mineral water past smooth basalt rocks dusted with crystalline rime. A cedar water bucket, a folded pale linen cloth, and a tiny wooden ladle rest together on a flat stone shelf near the edge. Snow-laden pine branches droop gently along the left ridge, while dark jagged northern peaks glow faintly under a star-dusted indigo sky in the right background. Warm amber lantern light cuts richly through cool sapphire snow shadows as fine snowflakes dissolve over the rippling pool, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "black satin camisole",
-      "wet clothes",
-      "onsen",
-      "rocks",
-      "steam",
-      "red piping",
-      "head back",
-      "falling snow",
-      "wet hair",
-      "moonlight",
-      "medium shot"
+      "reclining in hot spring",
+      "resting arms on boulder",
+      "looking up",
+      "calm expression",
+      "snowy outdoor hot spring",
+      "warm mineral water",
+      "dense rising steam",
+      "black basalt rocks",
+      "fresh snow",
+      "falling snowflakes",
+      "cedar water bucket",
+      "folded linen cloth",
+      "wooden ladle",
+      "snow-laden pines",
+      "jagged mountain peaks",
+      "starry indigo sky",
+      "warm amber lantern",
+      "cool sapphire shadows",
+      "rippling surface",
+      "thermal contrast",
+      "fantasy winter night",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "serene mood"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "hot_spring",
@@ -49,7 +64,7 @@
       "steam"
     ],
     "timeOfDay": "夜晚",
-    "title": "史尔特尔 · 北境温泉",
+    "title": "北境温泉的飞雪夜色",
     "identityProseOverride": "Surtr from Arknights, with long wine-red hair worn loose, a black headband, amber-orange eyes and curved black-red horns.",
     "identityTokensOverride": [
       "surtr (arknights)",
@@ -64,6 +79,41 @@
       "curved black-red horns",
       "arknights"
     ],
-    "animaCaption": "She tilts her head toward the falling snow as wet hair spreads beside the camisole in the spring."
+    "animaCaption": "She reclines in a steaming outdoor hot spring framed by snow-capped boulders, looking upward toward falling night snow. Warm rippling water, dense vapor, and smooth basalt rocks fill the foreground. A cedar bucket, folded linen cloth, and wooden ladle rest on a flat rock shelf. Snow-heavy pine branches lean from the left while dark mountain peaks rise beneath an indigo sky on the right. Warm amber lantern glow contrasts vividly with icy blue snow shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.78,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "cedar bucket and folded linen cloth on snow rock",
+        "bbox": [
+          0.6,
+          0.7,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "snow-covered pine branches along left ridge",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "distant jagged peaks under starry indigo sky",
+        "bbox": [
+          0.06,
+          0.62,
+          0.42,
+          0.98
+        ]
+      }
+    ]
   }
 }

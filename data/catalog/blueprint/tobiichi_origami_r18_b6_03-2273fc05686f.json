@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_r18_b6_03",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 102,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "tobiichi_origami_r18_b6_03",
-    "title": "鸢一折纸 · 婚纱反转灵装束缚带卡壳事故",
+    "title": "鸢一折纸 · 深夜月光床畔静谧",
     "category": "更衣事故",
     "characterId": "tobiichi_origami",
-    "description": "为了准备与士道的婚纱诱惑计划，试穿婚纱时搭配的束带不慎缠死在双手腕与腰扣上。折纸整个人被迫双手被缚反剪在身后，身体前倾趴在床上，短裙掀起露出没有任何遮拦的雪白私处，丰满的胸部被束带勒得深陷变形。她平静地回头——「士道，现在我已经无法抵抗了……请对我做任何你想做的事。」",
-    "location": "折纸房间·捕获士道专用准备",
-    "action": "趴床塌腰回眸双手被缚束带勒肉，白纱掀起露私处，三无平静发出诱捕邀请",
+    "description": "月光清冽的深夜静谧卧室内，她安然倚靠在松软床铺靠垫上，侧头安静望向窗外月色与轻轻摇曳的薄纱窗帘。",
+    "location": "月色柔和的深夜卧室床畔",
+    "action": "安静斜靠在床畔软垫上，侧头望向月光洒落的百叶窗帘",
     "timeOfDay": "night",
-    "lighting": "warm_cinematic_lighting",
-    "camera": "cowboy shot, three-quarter rear view",
-    "mood": "意外失控与羞赧",
+    "lighting": "清冷银白月光透过窗帘洒满床面，床头小夜灯泛出柔和暖意",
+    "camera": "略高斜侧广角，层次静谧克制",
+    "mood": "冷清幽静",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -30,27 +30,38 @@
       "hands_behind_back",
       "harness"
     ],
-    "promptProse": "Origami lies forward on the bed, arms accidentally caught behind her in the bridal straps, looking back as her veil trails across the sheets.",
+    "promptProse": "She reclines calmly against stacked soft pillows on a neatly made bed late at night, looking away toward the tall window where pale silver moonlight drifts across sheer curtains. On the crisp linen mattress nearby rest a folded soft blanket, a ceramic teacup on a round wooden saucer, and a slender brass reading lamp casting gentle amber glow. Quiet bedroom clutter includes a small glass vase holding one white lily, a closed small notebook on the nightstand, and subtle wind-stirred folds along the translucent drape. A smooth pale wall with a minimalist clock marks the left, while silver-lit rooftops and dark evening clouds fade into the right background window. Cool moonlight contrasts delicately against warm bedside lamplight as curtains sway gently, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "adult",
-      "short wedding dress",
-      "veil",
-      "harness",
-      "bound arms",
-      "hands behind back",
-      "skirt lift",
-      "bare hips",
-      "bent over",
-      "looking back",
-      "bed",
-      "cowboy shot",
-      "lying forward",
-      "arms behind back",
-      "veil on sheets",
-      "warm lighting"
+      "reclining",
+      "leaning against pillows",
+      "looking away",
+      "looking out window",
+      "tidy bed",
+      "soft pillows",
+      "folded soft blanket",
+      "ceramic teacup",
+      "wooden saucer",
+      "brass reading lamp",
+      "nightstand",
+      "glass vase",
+      "white lily",
+      "small notebook",
+      "minimalist wall clock",
+      "sheer curtains",
+      "silver moonlight",
+      "moonlit rooftops",
+      "night clouds",
+      "swaying drapes",
+      "cool and warm contrast",
+      "soft shadows",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "tranquil night mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -63,6 +74,41 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Her arms stay caught in the bridal straps behind her back."
+    "animaCaption": "She reclines calmly against soft pillows on a tidy bed at night, looking away toward the moonlit window. A folded soft blanket, a ceramic teacup on a wooden saucer, and a brass reading lamp anchor the foreground. A glass vase holding a single white lily and a closed notebook rest on the quiet nightstand. A minimalist clock hangs on the left wall, while moonlit rooftops show through swaying curtains in the right background. Silver moonlight meets warm bedside glow in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a brass bedside reading lamp beside a small glass flower vase",
+        "bbox": [
+          0.36,
+          0.06,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "a folded soft blanket neatly resting on the bed corner",
+        "bbox": [
+          0.64,
+          0.56,
+          0.9,
+          0.86
+        ]
+      },
+      {
+        "caption": "moonlit sheer curtains swaying beside the tall right window",
+        "bbox": [
+          0.06,
+          0.68,
+          0.6,
+          0.98
+        ]
+      }
+    ]
   }
 }

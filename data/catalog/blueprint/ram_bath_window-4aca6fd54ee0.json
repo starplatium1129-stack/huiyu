@@ -1,41 +1,54 @@
 {
   "kind": "blueprint",
   "id": "ram_bath_window",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2056,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "ram_bath_window",
-    "title": "拉姆 · 雨夜温泉",
+    "title": "拉姆 · 雨夜露天汤池试水",
     "category": "私密时光",
     "outfitId": "white_bath_wrap",
-    "description": "雨点落在露天浴池外的檐角。拉姆在池边裹着白色浴巾坐下，把脚尖探进温水，回头看了一眼。",
-    "location": "露天浴池边",
-    "action": "裹浴巾坐在池边试水",
+    "description": "雨丝轻敲屋檐的静谧夜晚，她安坐在温暖石砌露天浴池边缘，低头轻点水面感受温度，雾气袅袅升腾。",
+    "location": "雨夜木檐石砌露天浴池边",
+    "action": "坐在石砌池沿低头伸手轻触温热池水，静听窗外细雨",
     "timeOfDay": "雨夜",
-    "lighting": "檐下灯光穿过薄雾",
-    "camera": "medium shot",
-    "mood": "轻松",
-    "promptProse": "At a sheltered outdoor bath, Ram sits on the edge wrapped in a white towel, testing the water with her toes and glancing back.",
+    "lighting": "柔和暖黄纸灯照亮升腾水雾，与冷色雨夜竹林形成温润对比",
+    "camera": "略高斜侧广角，前景涟漪柔和虚化",
+    "mood": "静谧氤氲",
+    "promptProse": "She sits calmly on the smooth mossy stone rim of an outdoor cedar-roofed hot spring bath on a rainy night, looking down as her fingertips trace ripples across the steaming warm water. In the foreground, a hinoki wood bucket, a small folded linen cloth resting on dry slate, and two floating camellia petals drift gently near the edge. Natural atmospheric details include rain droplets beading along dark timber beams, wet stepping stones glistening beside the water, and faint mineral streaks along the rock border. A lattice shoji sliding panel glows softly on the left, while rain-soaked bamboo stalks and dark garden stones fade into mist across the right background. Amber paper lantern light diffuses through thick white steam against cool blue rainfall shadows, captured in a slightly elevated three-quarter candid wide shot with dreamy depth of field.",
     "promptTokens": [
-      "sitting",
-      "onsen",
-      "outdoor bath",
-      "poolside",
-      "feet in water",
-      "looking back",
-      "rain",
-      "steam",
-      "outdoors",
-      "night",
-      "lantern light",
-      "medium shot",
-      "three-quarter view"
+      "sitting on stone edge",
+      "looking down",
+      "touching water",
+      "outdoor hot spring",
+      "steaming warm water",
+      "mossy stone rim",
+      "hinoki wooden bucket",
+      "folded linen cloth",
+      "camellia petals",
+      "water ripples",
+      "rising steam",
+      "rain droplets",
+      "wet slate stones",
+      "dark cedar eaves",
+      "glowing shoji screen",
+      "bamboo garden",
+      "misty night rain",
+      "warm lantern glow",
+      "cool blue shadows",
+      "soft diffused light",
+      "atmospheric haze",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "tranquil rainy mood",
+      "photo background"
     ],
-    "animaCaption": "Wrapped only in a white bath towel along the steaming hot-spring ledge, she dips her bare toes into the warm water and glances back. Soft lantern light beneath the eaves glows over her damp shoulders in the night rain.",
+    "animaCaption": "She sits on the mossy stone rim of an outdoor hot spring bath, looking down while touching steaming water. A wooden hinoki bucket, a folded linen cloth, and two floating camellia petals rest in the foreground. Rain droplets cling to dark eaves, wet slate stones shine, and faint ripples spread across the warm pool. A glowing wooden sliding screen sits on the left, while misty bamboo stalks darken the right background. Warm lantern glow diffuses through rising steam against cool rainlight in a slightly elevated three-quarter candid wide shot.",
     "characterId": "ram",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": true,
     "isNsfw": true,
@@ -48,6 +61,41 @@
       "bare shoulders",
       "wet skin",
       "barefoot"
+    ],
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a wooden hinoki bucket and folded linen cloth on wet slate",
+        "bbox": [
+          0.6,
+          0.12,
+          0.88,
+          0.34
+        ]
+      },
+      {
+        "caption": "a softly glowing wooden lattice sliding screen on the left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "rain-soaked dark green bamboo stalks receding into mist",
+        "bbox": [
+          0.08,
+          0.7,
+          0.7,
+          0.98
+        ]
+      }
     ]
   }
 }

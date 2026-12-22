@@ -1,40 +1,59 @@
 {
   "kind": "blueprint",
   "id": "nana_alien_pet_park_cuddle_play",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1264,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "盘膝坐在草地上怀抱毛茸茸外星小宠贴脸蹭蹭，眼神充满纯洁宠爱，尾巴轻摆",
-    "camera": "medium shot, seated eye-level, intimate gentle depth of field",
+    "action": "盘膝坐在树荫下的格子野餐垫上，双手轻柔地抱着毛茸茸的小型异星生物贴近脸颊，微笑着看向它晃动的小尾巴。",
+    "camera": "略高斜侧广角抓拍，将树荫前景、野餐小物与明亮草坡自然串连。",
     "category": "日常萌宠",
     "characterId": "nana_asta_deviluke",
     "coverageTags": [
       "daily"
     ],
-    "description": "微风和畅的彩南街心公园绿草坪上，蒲公英在阳光下轻盈飞散。娜娜盘腿坐在树荫下的格纹野餐垫上，身穿休闲无袖短背心与牛仔短裤。她怀里正抱着一只长着毛茸茸大耳朵的外星小动物，正温柔地用脸颊蹭着小家伙，嘴角洋溢着与动物心灵相通时的纯真甜美笑意，尽显假小子外表下柔软的心灵。",
+    "description": "午后绿荫如盖的街心公园草坪上，她盘腿坐在格纹野餐垫中央，轻轻怀抱着圆滚滚的毛绒异星小宠贴脸嬉戏，目光充满柔和宠溺。",
     "id": "nana_alien_pet_park_cuddle_play",
-    "lighting": "树荫间透射出的斑驳金黄日光与草坪反射的清新绿意",
+    "lighting": "透过浓密树冠洒下的明亮斑驳阳光，在草地、野餐垫与绒毛间跳跃出轻快光点。",
     "location": "街心公园大树荫下草坪野餐垫",
-    "mood": "温馨治愈",
+    "mood": "纯真、明媚、欢快",
     "negativeTokens": [],
     "outfitId": "casual_denim_no_pet",
-    "promptProse": "Nana sits cross-legged on the picnic mat, holding the long-eared pet against her cheek; leaf-dappled sunlight crosses its fur and her smile.",
+    "promptProse": "She sits cross-legged on a checkered cotton picnic blanket beneath a broad park tree, looking down fondly while cradling a small fluffy pastel alien creature gently against her cheek. A woven lunch basket, two bright fruit juice boxes, and a porcelain treat dish rest near the corner of the patterned blanket. Clover blossoms, stray bread crumbs, and fallen oak leaves scatter across the sunlit turf surrounding the mat. Massive leafy branches arch across the left, a winding park path and distant wooden bench frame the right, and sunlit apartment rooftops peek above green hedges in the background. Bright afternoon sun dapples cool leafy shade as stray dandelion seeds drift past a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "cross-legged",
-      "holding animal",
-      "picnic blanket",
-      "park",
-      "summer",
-      "holding pet",
-      "cheek to cheek",
-      "gentle smile",
-      "swaying tail",
+      "sitting cross-legged",
+      "looking down",
+      "off-camera gaze",
+      "cradling creature",
+      "alien pet",
+      "fluffy creature",
+      "checkered blanket",
+      "picnic mat",
+      "woven basket",
+      "juice boxes",
+      "treat dish",
+      "clover blossoms",
+      "fallen leaves",
+      "green lawn",
+      "park tree",
+      "leafy branches",
+      "park path",
+      "wooden bench",
+      "distant hedges",
       "dappled sunlight",
-      "medium shot"
+      "cool tree shade",
+      "afternoon light",
+      "dandelion seeds",
+      "cheerful mood",
+      "light sci-fi slice of life",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "natural park"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "park",
       "grass",
@@ -46,9 +65,44 @@
       "gentle_smile"
     ],
     "timeOfDay": "下午",
-    "title": "娜娜 · 绿荫公园的异星小宠呢喃",
+    "title": "娜娜 · 公园树荫下的异星小宠",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She holds the long-eared pet against her cheek while seated cross-legged on the picnic mat."
+    "animaCaption": "Sitting cross-legged on a checkered picnic blanket under a shady tree, she looks down warmly while cradling a fluffy pastel alien creature. A woven basket, fruit juice boxes, and a small treat dish rest on the blanket edge. Clover blooms, loose leaves, and soft grass surround the picnic corner. Thick tree branches frame the left, a park path curves right, and green hedges hide distant buildings behind. Dappled afternoon light dances across cool shade as seeds drift in a candid elevated wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven picnic basket with fruit juice boxes on checkered blanket",
+        "bbox": [
+          0.58,
+          0.08,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "ceramic treat dish sitting near clover blossoms on grass edge",
+        "bbox": [
+          0.72,
+          0.65,
+          0.9,
+          0.84
+        ]
+      },
+      {
+        "caption": "broad leafy tree trunk rising along the shaded left border",
+        "bbox": [
+          0.02,
+          0.01,
+          0.62,
+          0.22
+        ]
+      }
+    ]
   }
 }

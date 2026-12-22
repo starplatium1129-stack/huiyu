@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_r18_b6_04",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1471,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
   "data": {
-    "action": "仰卧榻榻米全裸自抚抽送，巨乳狂颤，落樱沾染汗湿肌肤，娇啼高潮抽搐",
+    "action": "安静斜靠在松软软垫与被褥旁，低头轻看落在指尖附近的粉白樱瓣",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate vertical medium shot",
+    "camera": "略高斜侧广角，前景花瓣与茶具柔和虚化，宽画幅",
     "category": "私密自持",
     "characterId": "kanroji_mitsuri",
     "coverageTags": [
@@ -17,12 +17,12 @@
       "self_control",
       "special_nsfw"
     ],
-    "description": "飘落樱花瓣的榻榻米房间。蜜璃完全赤裸地仰躺在铺开的被单上，粗大的粉绿麻花辫散在身旁。双手狂乱地在泛滥成灾的私处急速抽弄，八倍肌肉密度的丰满肉体剧烈弓起，汗水与爱液交融，眼角涌出幸福又极乐的泪水——「啊啊……这就是恋之呼吸的奥义吗……全身上下……全部都在呼喊着你的名字啊！」",
+    "description": "春夜花瓣飘落的静谧和室榻榻米上，她安然斜靠在松软被褥靠垫旁，低头微笑着轻看飘入窗隙的粉白樱花。",
     "id": "kanroji_mitsuri_r18_b6_04",
     "kreaStyleHint": "",
-    "lighting": "silver_moonlight",
-    "location": "蝶屋敷偏院和室·春夜",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "庭院暖黄灯笼与清冷月光交错洒入纸门，粉樱泛起温柔微光",
+    "location": "春夜落樱轻拂的偏院和室榻榻米",
+    "mood": "温柔缱绻",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -30,24 +30,36 @@
       "pussy"
     ],
     "outfitId": "nsfw_boudoir",
-    "promptProse": "Mitsuri fingers herself on the blossom-covered futon, arching her back as tears gather in her eyes. Her braids spread across the tatami in the moonlight.",
+    "promptProse": "She reclines gently against plush pillows on a tidy tatami mat on a spring night, looking down as pink cherry blossom petals settle across the folded blanket beside her. On a low cedar tray sit a stoneware teapot, two glazed ceramic cups, and a glowing paper lantern. Seasonal details include damp petals along the wooden threshold, fresh woven straw matting, and a hanging wind chime. Open shoji screens reveal night cherry blossom branches along the left, while timber pillars and garden stones deepen the right background. Amber lantern glow meets pale silver moonlight as petals drift indoors, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
-      "on back",
-      "spread legs",
-      "arched back",
-      "fingering",
-      "tears",
-      "futon",
-      "cherry blossoms",
-      "moonlight",
-      "tatami",
-      "petals",
-      "medium shot"
+      "reclining",
+      "leaning against pillows",
+      "looking down",
+      "tatami room",
+      "cherry blossom petals",
+      "folded soft blanket",
+      "stoneware teapot",
+      "ceramic cups",
+      "paper lantern",
+      "cedar tray",
+      "wooden veranda",
+      "woven straw matting",
+      "wind chime",
+      "open shoji screens",
+      "night cherry blossom branches",
+      "timber pillars",
+      "garden stepping stones",
+      "drifting petals",
+      "amber lantern glow",
+      "silver moonlight",
+      "gentle warm contrast",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "tender spring mood",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R18",
     "sceneTags": [
       "self_control",
@@ -63,7 +75,42 @@
       "completely_nude"
     ],
     "timeOfDay": "night",
-    "title": "甘露寺蜜璃 · 樱花树下榻榻米被褥的春情大爆发",
-    "animaCaption": "Lying on her back with her legs parted, her braids spread across the tatami beside the blossom-covered futon."
+    "title": "甘露寺蜜璃 · 春夜樱下和室静憩",
+    "animaCaption": "She reclines against plush pillows on a tatami mat, looking down at pink cherry petals on a soft blanket. A stoneware teapot, glazed ceramic cups, and a glowing paper lantern rest neatly on the foreground tray. Scattered petals on the wooden threshold, woven straw textures, and a swaying wind chime enrich the scene. Open sliding screens reveal night cherry blossom branches on the left, while dark garden stones fill the right background. Warm lantern glow blends against silver moonlight in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing paper lantern beside a stoneware teapot tray",
+        "bbox": [
+          0.56,
+          0.14,
+          0.86,
+          0.4
+        ]
+      },
+      {
+        "caption": "blooming night cherry blossom branches framing open left sliding doors",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "pink cherry blossom petals scattered over dark wooden veranda",
+        "bbox": [
+          0.64,
+          0.62,
+          0.92,
+          0.94
+        ]
+      }
+    ]
   }
 }

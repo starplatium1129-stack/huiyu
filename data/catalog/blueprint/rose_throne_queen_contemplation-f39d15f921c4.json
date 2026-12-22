@@ -1,43 +1,83 @@
 {
   "kind": "blueprint",
   "id": "rose_throne_queen_contemplation",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2483,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-11-26T12:28:58.740024100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "rose_throne_queen_contemplation",
     "characterId": "rose_oriana",
     "outfitId": "coronation_queen_gown",
     "title": "萝丝 · 王座厅内的烛影沉思",
     "category": "女王加冕",
-    "description": "恢弘而清冷的王宫正殿内，已加冕为女王的萝丝独自倚坐在雕花王座上，佩剑竖立身侧，琥珀眼眸凝望着窗外夜空中的明月，思念着心中的少年。",
-    "recommendedSize": "832x1216",
-    "location": "grand royal throne room of Oriana Palace with marble columns and velvet carpets",
-    "action": "独自倚坐在雕花王座上，佩剑竖立身侧，琥珀眼眸凝望着窗外夜空中的明月，思念着心中的少年",
+    "description": "深夜宏伟的王宫王座厅内，她端庄斜倚在雕花金纹王座扶手上，佩剑斜倚于座椅一侧，微仰头望向高耸拱窗外的银白明月。",
+    "recommendedSize": "1536x960",
+    "location": "王宫宏伟王座厅·深夜",
+    "action": "独自倚坐在宽大的雕花王座上，单手轻抚扶手木雕，侧头望向高窗外的夜空明月",
     "timeOfDay": "night",
-    "lighting": "王座厅高耸烛台万点烛火与壁炉暖光",
-    "camera": "full_body",
-    "mood": "温存与神圣",
-    "promptProse": "Sitting on an ornate golden throne with her rapier, blonde Queen Rose gazes toward the moon with gentle longing.",
+    "lighting": "大厅两侧暖橙烛火沿着大理石巨柱铺开，与高窗倾泻的冷白月光交相辉映",
+    "camera": "略低角度四分之三宽幅构图，展现绒毯阶梯与穹顶宏大纵深",
+    "mood": "高贵、沉静、微带思念",
+    "promptProse": "She reclines thoughtfully against the carved velvet armrest of a grand royal throne, looking away up toward pale moonlight streaming through soaring arched windows while a sheathed sword rests upright beside her seat. Stepped stone dais risers, deep crimson velvet carpets, and tall gilded candelabras anchor the stately foreground. Scattered melted wax pools, faint dust motes drifting across light shafts, and fine brass filigree clutter the dark pedestal base. On the left, towering gothic panes reveal drifting night clouds around a bright crescent moon, while on the right, colossal marble columns and vaulted arches dissolve into shadowed hall depths. Rich amber candlelight contrasts dramatically against cool silver lunar beams in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "queen",
-      "sitting on ornate throne",
-      "golden crown",
-      "royal mantle",
-      "candelabra",
-      "warm candlelight",
-      "gilded pillars",
-      "velvet carpet",
-      "volumetric lighting",
-      "majestic glow",
-      "contemplative expression"
+      "reclining",
+      "looking away",
+      "carved royal throne",
+      "sheathed sword",
+      "stone dais",
+      "crimson velvet carpet",
+      "gilded candelabras",
+      "wax pools",
+      "brass filigree",
+      "gothic windows",
+      "crescent moon",
+      "night clouds",
+      "marble columns",
+      "vaulted arches",
+      "grand throne room",
+      "amber candlelight",
+      "silver lunar beams",
+      "dust motes",
+      "regal mood",
+      "quiet contemplation",
+      "gothic fantasy",
+      "majestic scale",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Tall golden candelabras cast a warm, solemn aura over Queen Rose as she rests in deep thought upon the royal seat.",
+    "animaCaption": "She reclines thoughtfully on a carved royal throne, looking away toward moonlight streaming through tall arched windows while a sheathed sword rests beside her. Stone steps, crimson carpets, and gilded candelabras frame the dais. Wax pools, dust motes, and brass details mark the dark pedestal. Gothic windows show clouds and moonlight on the left, while marble columns vanish rightward into deep shadow. Warm candle glow balances cool lunar beams in a low-angle three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Gilded tall candelabra glowing beside marble column",
+        "bbox": [
+          0.18,
+          0.7,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "Soaring arched gothic window with bright moonlight and clouds",
+        "bbox": [
+          0.1,
+          0.04,
+          0.58,
+          0.3
+        ]
+      }
+    ]
   }
 }

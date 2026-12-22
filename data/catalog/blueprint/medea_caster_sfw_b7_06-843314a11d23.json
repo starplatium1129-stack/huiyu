@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "medea_caster_sfw_b7_06",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 294,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "medea_caster_sfw_b7_06",
-    "title": "美狄亚 · 灯下修好的衣袖",
+    "title": "冬夜灯下的针线木盒",
     "category": "日常生活",
     "characterId": "medea_caster",
     "outfitId": "sfw_refined_daily",
-    "description": "冬夜灯下，美狄亚穿梅紫针织长裙坐在手作桌前，给一件外套的袖口缝好最后一针。她把线轴放回木盒，抚平修补处，蓝眼里露出只属于完成一件小事的满足。",
-    "location": "冬夜手作桌",
-    "action": "抚平缝好的袖口，把线轴放回木盒。",
+    "description": "寂静的冬夜工坊里，她端坐在暖黄台灯旁的木桌前，低头仔细抚平修补好的织物边缘，再把线轴放回雕花木盒。",
+    "location": "冬夜烛光与台灯亮起的手作木桌",
+    "action": "坐在木椅上微微俯身，指尖整理织物线头，目光专注落在木盒线轴上",
     "timeOfDay": "night",
-    "lighting": "warm shaded table lamp",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常",
+    "lighting": "桌面油灯洒出温润金色光圈，窗外飘落清冷夜雪",
+    "camera": "略高的斜侧三分之四广角抓拍，柔焦景深",
+    "mood": "沉静、细腻、带着古典温度的冬夜",
     "sceneTags": [
       "sewing",
       "mending",
@@ -30,24 +30,41 @@
       "winter_night",
       "medium_shot"
     ],
-    "promptProse": "Medea smooths the repaired cuff with one hand and returns the spool to its box with the other. Lamplight catches the stitches and her satisfied smile.",
+    "promptProse": "She sits calmly at a carved oak worktable beside a glowing brass oil lamp, gently smoothing a mended edge of folded cream linen while looking down at the neatly wound thread spools. A velvet pincushion, vintage iron shears, and an open inlaid wooden sewing box occupy the sunlit center of the desk. Tiny scraps of trimmed yarn, a ceramic button saucer, and a half-full cup of spiced tea add gentle workshop clutter near her wrist. Tall arched shelves lined with dusty scrolls fill the left background, while frosted lattice windows reveal soft falling snow outside to the right. Warm amber lamplight contrasts beautifully with frosty indigo night tones as faint steam drifts from the cup, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "cuff",
-      "thread spool",
-      "wooden box",
-      "lamplight",
-      "mending clothes",
-      "smile",
-      "table lamp",
-      "medium shot"
+      "sitting at worktable",
+      "leaning forward",
+      "looking down",
+      "focused serenity",
+      "carved oak table",
+      "brass oil lamp",
+      "wooden sewing box",
+      "thread spools",
+      "velvet pincushion",
+      "iron shears",
+      "folded linen cloth",
+      "yarn scraps",
+      "button saucer",
+      "ceramic teacup",
+      "rising steam",
+      "scroll shelves",
+      "frosted lattice window",
+      "falling snow",
+      "winter night",
+      "warm amber glow",
+      "cool indigo shadows",
+      "antique workshop",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "quiet craft"
     ],
     "negativeTokens": [
       "magic effects",
       "extra people"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -55,6 +72,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand smooths the repaired cuff while the other returns the spool to its wooden box."
+    "animaCaption": "She sits at an oak worktable under a brass oil lamp, looking down as she sets a thread spool inside a wooden box. Folded linen, iron shears, and a velvet pincushion rest cleanly across the foreground tabletop. Trimmed yarn scraps, a button dish, and a warm teacup scatter near her wrist. Scroll-filled shelves climb the left wall while frosted lattice windows overlook falling night snow on the right. Warm golden lamplight contrasts with chilly blue darkness in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.86,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "open inlaid wooden sewing box with thread spools",
+        "bbox": [
+          0.56,
+          0.36,
+          0.82,
+          0.64
+        ]
+      },
+      {
+        "caption": "glowing brass oil lamp on the wooden desk",
+        "bbox": [
+          0.16,
+          0.12,
+          0.5,
+          0.28
+        ]
+      },
+      {
+        "caption": "frosted lattice window with falling winter snow",
+        "bbox": [
+          0.1,
+          0.7,
+          0.64,
+          0.98
+        ]
+      }
+    ]
   }
 }

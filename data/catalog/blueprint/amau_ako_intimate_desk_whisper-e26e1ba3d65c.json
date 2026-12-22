@@ -1,47 +1,93 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_intimate_desk_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2098,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "amau_ako_intimate_desk_whisper",
     "characterId": "amau_ako",
     "outfitId": "slate_offduty_blouse_skirt",
-    "title": "天雨亚子 · 深夜办公室的项圈轻语",
+    "title": "天雨亚子 · 深夜办公室的安静休憩",
     "category": "私密温存",
-    "description": "只有月光与百叶窗影子的静谧办公室。亚子被轻柔地抵在厚重的办公桌边缘，双手下意识抓紧了老师的衬衫衣领。脖颈上的皮质项圈在急促起伏的呼吸中微微晃动，她眼眶湿润、脸颊绯红，平日里傲岸的行政官，在此刻彻底融化在近在咫尺的体温中。",
-    "recommendedSize": "832x1216",
-    "location": "locked prefect office beside wooden desk",
-    "action": "脖颈上的皮质项圈在急促起伏的呼吸中微微晃动，她眼眶湿润、脸颊绯红，平日里傲岸的行政官",
+    "description": "深夜锁门的风纪办公室里，她靠坐在厚重木质办公桌旁，低头轻揉眉心凝视桌面摊开的文件夹与台灯微光。",
+    "recommendedSize": "1536x960",
+    "location": "深夜寂静的风纪办公室木桌旁",
+    "action": "坐于办公椅微前倾倚着桌沿，目光低垂看着尚未收完的公文与暖光。",
     "timeOfDay": "night",
-    "lighting": "dramatic moonlight slanting through venetian blinds with warm shadows",
-    "camera": "close-up",
-    "mood": "动情与神圣",
-    "promptProse": "Cornered gently against her executive desk late at night, Amau Ako clutches the viewer's shirt collar with watery blue eyes and trembling flushed cheeks, her leather choker visible.",
+    "lighting": "单盏暖黄台灯照亮纸张堆叠的桌面，窗外蓝黑夜色静谧深沉。",
+    "camera": "略高四分之三广角抓拍，书架与台灯光圈形成压低而温馨的焦点。",
+    "mood": "疲惫而安宁、克制而细腻的深夜独处。",
+    "promptProse": "She rests seated beside a heavy dark-wood office desk late at night, leaning one forearm against a stack of bound reports while looking down toward a glowing brass desk lamp. Spread across the polished blotter sit a half-empty porcelain teacup, a sleek silver fountain pen, and a folded linen cloth tucked beside a file stamp. Authentic late-night clutter reveals a long day, including clipped memo notes, a glass ring on the wood grain, and a brass desk clock ticking past midnight. To the left stretch tall dark curtains partially framing cool blue city glow outside, while tall filing shelves lined with matching binders recede into shadow across the background right. Focused warm lamplight illuminates cream paper edges against indigo office gloom as dust floats softly, framed in a slightly elevated three-quarter view, candid wide shot with soft depth of field.",
     "promptTokens": [
-      "office",
-      "wooden desk",
-      "leaning back",
-      "grabbing collar",
-      "black choker",
-      "heavy blush",
-      "watery eyes",
-      "parted lips",
-      "looking up",
-      "venetian blinds",
-      "moonlight",
-      "window light",
-      "shadows",
-      "night",
-      "close-up",
-      "high angle"
+      "late night office",
+      "dark wood desk",
+      "leaning on desk",
+      "looking down",
+      "bound reports",
+      "brass desk lamp",
+      "porcelain teacup",
+      "silver fountain pen",
+      "folded linen cloth",
+      "file stamp",
+      "clipped memo notes",
+      "desk clock",
+      "dark window curtains",
+      "blue city glow",
+      "tall binder shelves",
+      "polished wood grain",
+      "warm amber pool",
+      "indigo gloom",
+      "floating dust",
+      "quiet exhaustion",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "restrained night mood",
+      "intricate paper clutter",
+      "calm solitude"
     ],
     "negativeTokens": [],
-    "animaCaption": "Pressed against the locked office desk edge, she clutches the viewer's shirt collar with watery eyes and parted lips. Slanted moonlight through venetian blinds lights her crimson blush and black choker.",
+    "animaCaption": "She sits leaning on a dark-wood office desk at night, resting beside bound reports while looking down at warm lamplight. A porcelain teacup, a silver fountain pen, and a folded linen cloth near a stamp sit across the blotter. Clipped memos, a glass condensation ring, and a brass midnight clock ground the long evening cleanly. Dark curtains frame faint blue city light on the left, while tall binder shelves fade into shadow right. Amber desk light contrasts indigo gloom quietly, captured in a slightly elevated three-quarter candid wide angle.",
     "isNsfw": false,
     "rating": "R15",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing brass desk lamp casting warm light over reports",
+        "bbox": [
+          0.36,
+          0.62,
+          0.64,
+          0.82
+        ]
+      },
+      {
+        "caption": "tall office shelving lined with matching archive binders",
+        "bbox": [
+          0.12,
+          0.72,
+          0.64,
+          0.94
+        ]
+      },
+      {
+        "caption": "porcelain teacup resting beside clipped memo notes on wood",
+        "bbox": [
+          0.64,
+          0.14,
+          0.78,
+          0.28
+        ]
+      }
+    ]
   }
 }

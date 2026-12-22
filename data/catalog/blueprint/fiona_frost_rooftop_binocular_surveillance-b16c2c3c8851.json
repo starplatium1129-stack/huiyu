@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "fiona_frost_rooftop_binocular_surveillance",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 817,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "fiona_frost_rooftop_binocular_surveillance",
     "characterId": "fiona_frost",
-    "title": "菲奥娜 · 寒夜天台的静默监视",
-    "description": "冬夜冷风呼啸的高耸钟楼天台之上，菲奥娜身披深蓝厚大衣隐匿于背光的阴影中。她戴着棕色皮质手套双手稳定托举战术双筒望远镜，镜头锁向远处街角亮着橘暖微光的福杰家公寓。风吹乱了她额前垂落的发丝，她如同雕塑般在零下风雪中静止伫立，无怨无悔地在暗夜中担任守护者。",
+    "title": "菲奥娜 · 寒夜钟楼天台的静默监视",
+    "description": "深夜城市高层钟楼天台上，她半蹲在冰冷石质女儿墙内侧，双手稳稳架着战术望远镜朝远处街区观察，周身融入夜色与冷风。",
     "outfitId": "wise_agent_trench",
     "category": "间谍日常",
     "location": "城市钟楼高层天台",
-    "action": "双手持战术望远镜俯瞰夜市与公寓",
+    "action": "屈膝靠在天台石质女儿墙边，双手架起双筒望远镜贴近眼侧，目光锁定下方灯火通明的夜市街区与对面楼宇。",
     "timeOfDay": "深夜",
-    "lighting": "冷冽月光与远方城市微光",
-    "camera": "cowboy shot",
-    "mood": "静谧守望",
+    "lighting": "清冷银白月光勾勒天台铁艺与石沿，远方城市霓虹与路灯洒出零星暖橙底光。",
+    "camera": "略低斜侧广角构图，透过石墙缺口纵览深夜都市天际线。",
+    "mood": "冷峻、警惕、克制",
     "sceneTags": [
       "rooftop",
       "binoculars",
@@ -28,26 +28,80 @@
       "surveillance",
       "snowflakes"
     ],
-    "promptProse": "She steadies the binoculars at her eyes with both hands in the clock-tower shadow, watching the distant warm windows through the snow.",
+    "promptProse": "She crouches behind a weathered concrete parapet on a high clocktower rooftop at night, looking away through a pair of matte black binoculars braced steadily on the ledge. A small steel thermos, a folded street map, and an open equipment case sit flush beside her knee on the damp gravel roof. Coiled antenna wire, scattered windblown leaves, and a half-filled coffee lid cling to the base of the stone wall. The towering iron clockface rises on the left, a glittering night market stretches far below to the right, and dense apartment blocks glow across the misty background. Cold silver moonlight clashes against warm amber streetglow as wispy night mist blows past a low-angle three-quarter candid wide shot.",
     "promptTokens": [
+      "crouching",
+      "looking away",
+      "off-camera gaze",
       "binoculars",
-      "rooftop",
-      "clock tower",
-      "snow",
-      "winter",
-      "night",
-      "cowboy shot",
-      "holding binoculars",
-      "both hands",
-      "moonlight",
-      "city lights"
+      "concrete parapet",
+      "clocktower rooftop",
+      "steel thermos",
+      "folded street map",
+      "equipment case",
+      "damp gravel",
+      "antenna wire",
+      "windblown leaves",
+      "rainwater puddle",
+      "iron clockface",
+      "city skyline",
+      "night market glow",
+      "apartment blocks",
+      "misty atmosphere",
+      "silver moonlight",
+      "amber streetglow",
+      "cool night contrast",
+      "urban night",
+      "windy rooftop",
+      "photo background",
+      "realistic texture",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "cinematic suspense"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Both hands steady the binoculars in the clock-tower shadow as she watches the distant windows."
+    "animaCaption": "Crouching beside a concrete parapet on a night rooftop, she looks away through black binoculars steadied along the stone ledge. A steel thermos, a folded city map, and an open equipment case rest on the gravel near her feet. Antenna wire, dry leaves, and faint rainwater puddles gather against the wall base. A dark clocktower frame climbs the left, glowing city streets span below right, and apartment towers fill the misty background. Cool moonlight contrasts distant amber glow as wind stirs mist in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.29,
+      0.89,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "open equipment case with folded map and steel thermos on gravel",
+        "bbox": [
+          0.64,
+          0.62,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "weathered iron clocktower frame rising on the left edge",
+        "bbox": [
+          0.02,
+          0.01,
+          0.68,
+          0.24
+        ]
+      },
+      {
+        "caption": "glowing urban skyline and street lights far below right",
+        "bbox": [
+          0.28,
+          0.68,
+          0.62,
+          0.97
+        ]
+      }
+    ]
   }
 }

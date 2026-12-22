@@ -1,40 +1,59 @@
 {
   "kind": "blueprint",
   "id": "cecilia_bakery_scone_lesson",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 842,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "认真地揉面团，鼻尖沾着面粉",
+    "action": "微俯身轻靠原木台面双手揉压面团，目光低垂专注观察面坯。",
     "adult": false,
-    "camera": "medium_portrait",
+    "camera": "略高斜侧广角抓拍，呈现木台、面粉与暖色烤炉的温馨层次",
     "category": "温馨日常",
     "characterId": "saint_cecilia",
     "coverageTags": [
       "daily"
     ],
-    "description": "小镇面包房充满黄油香气的工作台前，塞西莉亚系着大号围裙，两只小手沾满了面粉，正一本正经地揉搓着司康饼面团，小鼻尖上也蹭上了一点白粉——「我也想亲手给劳伦斯烤一次最好吃的司康饼！虽然比例好像有点搞混了……但爱心绝对是加倍的！」",
+    "description": "香气四溢的小镇面包店后厨，她微俯身轻靠在撒满面粉的原木操作台边，双手认真揉压柔软面团，目光安静落在圆润的面坯上。",
     "id": "cecilia_bakery_scone_lesson",
-    "lighting": "window_light",
-    "location": "小镇面包店",
-    "mood": "明媚欢欣",
+    "lighting": "斜照午后阳光穿过格子窗，照亮空中浮动的细碎面粉微尘",
+    "location": "阳光洒满的小镇手工面包店原木操作台旁",
+    "mood": "温暖、质朴、满溢黄油与小麦香气",
     "negativeTokens": [],
     "outfitId": "bakery_apron",
-    "promptProse": "She kneads scone dough with flour on her hands and nose. Window light reveals the dough creases on the workbench.",
+    "promptProse": "She leans gently over a flour-dusted oak counter inside a sunlit town bakery, pressing both palms softly into a pale mound of scone dough while looking down with quiet focus. A wooden rolling pin, a fluted metal biscuit cutter, and a stoneware bowl holding wooden measuring spoons sit right beside the dough patch. Stray flour handprints sweep across the wood grain, golden crumbs collect near a parchment baking sheet, and cracked eggshells sit neatly in a small chipped saucer. On the left stacked wicker bread baskets line a warm brick oven facade, while multi-pane sunlit windows frame climbing green ivy and quiet cobblestone lanes in the right background. Golden afternoon sunbeams illuminate floating flour dust against cool shaded oak cabinetry as oven steam drifts softly, framed from a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "bakery",
-      "kneading",
-      "dough",
-      "flour",
-      "medium shot",
-      "hands in dough",
-      "flour on nose",
-      "smile",
-      "window light",
-      "workbench"
+      "photo background",
+      "leaning over counter",
+      "looking down",
+      "off-camera gaze",
+      "oak counter",
+      "flour dust",
+      "scone dough",
+      "rolling pin",
+      "biscuit cutter",
+      "stoneware bowl",
+      "measuring spoons",
+      "parchment sheet",
+      "eggshells",
+      "chipped saucer",
+      "bread crumbs",
+      "wicker baskets",
+      "brick oven",
+      "multi-pane window",
+      "green ivy",
+      "cobblestone lane",
+      "afternoon sunbeams",
+      "floating dust",
+      "warm oak",
+      "cool shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "cozy bakery"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "bakery",
       "kneading_dough",
@@ -46,7 +65,42 @@
       "afternoon"
     ],
     "timeOfDay": "afternoon",
-    "title": "塞西莉亚 · 面包店学做司康",
-    "animaCaption": "Flour marks her hands and nose as she kneads the scone dough."
+    "title": "塞西莉亚 · 面包店的午后司康烘焙",
+    "animaCaption": "She leans over a flour-dusted oak counter kneading scone dough while looking down with quiet focus. A wooden rolling pin, a metal cutter, and a stoneware bowl rest beside her hands. Flour prints, crumbs on parchment, and eggshells in a saucer mark the warm counter. Wicker baskets and a brick oven sit left, while sunlit windows show ivy rightward. Golden afternoon sunbeams illuminate drifting flour dust against cool oak shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "flour-dusted rolling pin and biscuit cutter on oak",
+        "bbox": [
+          0.58,
+          0.56,
+          0.84,
+          0.86
+        ]
+      },
+      {
+        "caption": "stacked wicker bread baskets beside warm brick oven",
+        "bbox": [
+          0.14,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "stoneware mixing bowl holding wooden measuring spoons",
+        "bbox": [
+          0.46,
+          0.68,
+          0.7,
+          0.9
+        ]
+      }
+    ]
   }
 }

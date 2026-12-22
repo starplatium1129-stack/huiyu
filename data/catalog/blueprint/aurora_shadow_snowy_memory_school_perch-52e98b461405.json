@@ -1,43 +1,94 @@
 {
   "kind": "blueprint",
   "id": "aurora_shadow_snowy_memory_school_perch",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2560,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "aurora_shadow_snowy_memory_school_perch",
     "title": "奥萝拉 · 记忆苍雪中的单杠远眺",
     "category": "残响旧忆",
     "outfitId": "sanctuary_memory_sailor",
-    "description": "旧时代记忆幻境的雪原操场旁，老旧木制单杠被积雪覆盖。身穿朴素水手服的少女奥萝拉双手撑在单杠上晃荡双腿，仰望漫天大雪。",
-    "location": "snowy schoolyard clearing framed by weathered rustic wooden fences and pine trees",
-    "action": "双手撑在单杠上晃荡双腿，仰望漫天大雪",
+    "description": "落雪纷纷的旧式校园空地，她双手稳撑在覆着薄霜的铁质单杠上轻盈坐栖，仰望铅灰苍穹下缓缓飘落的雪花。",
+    "location": "木栅栏与松树环绕的积雪旧校园空地",
+    "action": "坐栖在覆雪铁制单杠上微微后仰，双手撑住冰凉横杆，目光仰望漫天落雪",
     "timeOfDay": "下午",
-    "lighting": "风雪漫射柔白光与雪原反光",
-    "camera": "wide shot, landscape composition",
-    "mood": "落寞怀古",
-    "promptProse": "Young Aurora in a vintage sailor uniform perches atop a wooden exercise bar in the snow, watching snowflakes drift down with quiet nostalgia.",
+    "lighting": "阴沉雪天柔白漫射光铺满雪地，松树与木栅栏投下清冷灰蓝暗影",
+    "camera": "略低仰角侧向宽幅取景，强调空旷雪景与漫天飞雪",
+    "mood": "怀旧、清冽、仿佛凝固在旧日记忆中的宁静",
+    "promptProse": "She perches seated atop a frost-dusted iron horizontal bar in a quiet snow-blanketed schoolyard, looking upward and away toward falling snow while bracing both palms lightly against the cold metal rail. A second lower practice bar stands buried halfway in fresh powder beside a weathered wooden equipment bench. Partial footprints, windswept snowdrifts, and a few dried pine cones break the smooth white ground near the metal posts. A tilted rustic wooden fence runs along the left perimeter, while snow-laden evergreen pines and a distant low school wall vanish into pale mist on the right. Overcast winter daylight casts soft slate-blue shadows beneath drifting snowflakes caught in motion, captured in a low-angle candid wide shot with gentle depth of field.",
     "promptTokens": [
-      "snowy field",
-      "playground",
-      "snowfall",
-      "pine trees",
-      "sitting on bars",
-      "legs swinging",
+      "perching",
+      "sitting on bar",
       "looking up",
+      "looking away",
+      "off-camera gaze",
+      "iron horizontal bar",
+      "frosted metal",
+      "snowy schoolyard",
+      "wooden bench",
+      "fresh snowdrift",
+      "footprints in snow",
+      "pine cones",
+      "rustic wooden fence",
+      "evergreen pine trees",
+      "winter mist",
+      "low school wall",
       "falling snowflakes",
-      "overcast",
-      "soft white light",
-      "wide shot"
+      "overcast winter daylight",
+      "soft blue shadows",
+      "muted white palette",
+      "transient motion",
+      "low-angle view",
+      "candid wide shot",
+      "depth of field",
+      "nostalgic atmosphere",
+      "photo background",
+      "cold air"
     ],
-    "animaCaption": "Snowflakes collect softly in her dark hair as she idly swings her legs.",
+    "animaCaption": "She perches seated on a frosted iron horizontal bar in a snowy schoolyard, looking upward toward falling snow with both hands braced on the cold rail. A lower iron bar and a weathered wooden bench sit partly buried in fresh snow nearby. Partial footprints, drifted powder, and scattered pine cones mark the open ground. A rustic wooden fence lines the left edge while snow-heavy pines fade into mist on the right. Soft overcast daylight casts pale blue shadows through drifting snow, framed in a low-angle candid wide shot.",
     "characterId": "aurora_shadow",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.32,
+      0.78,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered wooden bench partly buried under thick white snow",
+        "bbox": [
+          0.66,
+          0.68,
+          0.88,
+          0.94
+        ]
+      },
+      {
+        "caption": "lower frost-covered iron schoolyard bar set in deep snow",
+        "bbox": [
+          0.58,
+          0.12,
+          0.84,
+          0.31
+        ]
+      },
+      {
+        "caption": "snow-dusted rustic wooden fence along the quiet field edge",
+        "bbox": [
+          0.22,
+          0.05,
+          0.64,
+          0.24
+        ]
+      }
+    ]
   }
 }

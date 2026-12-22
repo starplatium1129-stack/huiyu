@@ -1,49 +1,59 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_r18_adventurer_campfire",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 481,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "跪在铺盖旁，双手拉动皮甲肩带。",
+    "action": "跪坐在温暖铺盖与营火旁，低头专注整理行囊与铁制水壶",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "full-length shot, full body view, bright morning forest sunlight",
+    "camera": "略高斜侧广角，前景营地道具清晰自然",
     "category": "成人",
     "characterId": "eris_greyrat",
     "coverageTags": [
       "intimate"
     ],
-    "description": "森林营地的敞开帐篷边，成年艾莉丝跪在解开扣带的皮甲与铺盖旁，双手拉动卡住的肩带；朝阳穿过树梢落在营具上。",
+    "description": "日出微光穿透薄雾的林间营地，她跪坐在温暖铺盖与余烬旁，低头认真整理木箱中的行囊与铁壶。",
     "id": "eris_greyrat_r18_adventurer_campfire",
     "kreaStyleHint": "",
-    "lighting": "旷野壮丽金色朝阳与天光",
-    "location": "魔大陆朝阳营地",
-    "mood": "野性心动",
+    "lighting": "金色日出斜光穿透树隙，与营火余烬橙光温暖融合",
+    "location": "魔大陆朝阳初升的林间营地",
+    "mood": "朝气坚实",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "travel_leather_armor",
-    "promptProse": "Kneeling beside the bedroll, she pulls the stubborn shoulder strap with both hands. Morning sun through the trees catches the unbuckled armor and camp gear.",
+    "promptProse": "She kneels briskly beside a folded wool bedroll inside a quiet woodland camp at sunrise, looking down carefully while checking a scuffed leather satchel and steel water canteen spread on the ground. In the foreground, glowing wood embers smolder inside a circle of river stones beneath a soot-darkened iron kettle releasing wisps of morning steam. Rugged traveler clutter includes split firewood scattered near a chopping stump, two coiled hemp ropes, and a tin cup resting sideways on a flat rock. A canvas shelter tent angled tightly against pine trunks marks the left edge, while sunlit misty hills and soaring tall trees deepen the right background. Crisp golden sunrise beams cut through cool blue forest shadows as drifting ash sparks catch the light, captured in a slightly elevated three-quarter candid wide shot with rich depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "adult",
-      "leather armor",
-      "open clothes",
-      "topless",
       "kneeling",
-      "tent",
-      "bedroll",
-      "morning light",
-      "blush",
-      "holding strap",
-      "both hands",
-      "forest",
-      "full body"
+      "looking down",
+      "woodland campsite",
+      "folded wool bedroll",
+      "leather satchel",
+      "steel canteen",
+      "stone campfire circle",
+      "smoldering embers",
+      "iron kettle",
+      "rising steam",
+      "split firewood",
+      "coiled hemp rope",
+      "tin cup",
+      "canvas tent",
+      "pine tree trunks",
+      "misty forest hills",
+      "drifting ash",
+      "golden sunrise beams",
+      "cool blue forest shadows",
+      "warm and cool contrast",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "fantasy adventure camp",
+      "crisp morning mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "tent",
@@ -60,7 +70,42 @@
       "daylight"
     ],
     "timeOfDay": "日出",
-    "title": "艾莉丝 · 林间营地帐篷晨光解甲",
-    "animaCaption": "Both hands pull the stubborn shoulder strap beside the bedroll."
+    "title": "艾莉丝 · 林间营地晨光整备",
+    "animaCaption": "She kneels beside a folded wool bedroll in a woodland camp at sunrise, looking down to check a scuffed satchel. Glowing embers in a stone campfire circle, a soot-darkened kettle, and a steel canteen occupy the foreground. Split firewood, coiled hemp ropes, and a tin cup on flat stone add authentic camp detail. A canvas tent sits beneath pine trunks on the left, while misty sunlit hills stretch across the right background. Golden sunrise beams cut through cool forest shadows in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a soot-darkened iron kettle over glowing camp embers",
+        "bbox": [
+          0.6,
+          0.14,
+          0.88,
+          0.4
+        ]
+      },
+      {
+        "caption": "a weathered canvas tent pitched beneath tall pine trunks",
+        "bbox": [
+          0.1,
+          0.02,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "misty sunlit hills beyond tall forest trees on the right",
+        "bbox": [
+          0.08,
+          0.66,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

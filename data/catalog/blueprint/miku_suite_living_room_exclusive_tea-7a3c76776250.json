@@ -1,46 +1,96 @@
 {
   "kind": "blueprint",
   "id": "miku_suite_living_room_exclusive_tea",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2215,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "miku_suite_living_room_exclusive_tea",
     "characterId": "izayoi_miku",
     "outfitId": "casual_diva_off_shoulder_knit",
-    "title": "诱宵美九 · 豪华套房的花草茶娇嗔",
+    "title": "诱宵美九 · 高空套房的花草茶黄昏",
     "category": "日常约会",
-    "description": "五星级酒店顶层全景套房内，美九捧着热气腾腾的花草茶轻依在你怀中。她把下巴抵在你的胸膛上，紫眸眨动，一口一个“达令”甜甜地撒着娇，索要摸头奖励。",
-    "recommendedSize": "832x1216",
-    "location": "skyline penthouse living room beside floor-to-ceiling glass",
-    "action": "她把下巴抵在你的胸膛上，紫眸眨动，一口一个",
+    "description": "落地窗外的城市灯海渐次亮起的豪华套房内，她轻倚在丝绒沙发宽大的扶手上，单手轻端透明玻璃花茶壶倒出温润茶汤，目光柔情望向窗外暮色天际线。",
+    "recommendedSize": "1536x960",
+    "location": "落地窗俯瞰城市夜景的顶层豪华套房客厅",
+    "action": "轻倚沙发扶手执玻璃花茶壶注茶，目光望向窗外渐亮的夜景。",
     "timeOfDay": "evening",
-    "lighting": "golden sunset twilight blending with soft indoor crystal lamp ambiance",
-    "camera": "medium_shot",
-    "mood": "温存与俏皮",
-    "promptProse": "Cuddling against partner on a penthouse couch holding tea, Miku Izayoi looks up lovingly with purple eyes, begging for headpats.",
+    "lighting": "室内琥珀色落地灯暖光与窗外靛蓝暮色及霓虹光点交织映照",
+    "camera": "略高斜侧广角构图，舒展呈现高空落地窗、茶几与都会灯海",
+    "mood": "奢华、慵懒、宛若悬于云端的黄昏私语",
+    "promptProse": "She leans gracefully against the curved velvet armrest of a plush penthouse sofa, tilting a clear glass teapot gently over a waiting teacup while looking out through floor-to-ceiling windows at sparkling evening skyline lights. Two blooming chamomile tea cups on brushed brass coasters, a small tiered pastry tray, and a silver honey dipper rest neatly across the veined marble coffee table. Soft cream knit cushions sit slightly indented beside her, a glossy art magazine rests partially open on the edge, and faint golden steam curls from the fresh pour. On the left sculpted plaster wall panels catch warm ambient glow from a minimalist arc lamp, while expansive glass panes reveal glowing skyscraper ribbons under deep violet dusk clouds in the right background. Amber interior light contrasts with indigo city reflections over marble, framed in a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "penthouse",
-      "couch",
-      "holding cup",
-      "tea",
-      "looking up",
-      "clinging closely",
-      "gentle smile",
-      "medium shot",
-      "sunset",
-      "golden hour",
-      "lamp",
-      "warm lighting",
-      "glowing",
-      "soft lighting"
+      "photo background",
+      "leaning on sofa",
+      "pouring tea",
+      "looking out window",
+      "off-camera gaze",
+      "penthouse sofa",
+      "glass teapot",
+      "chamomile tea",
+      "marble table",
+      "brass coasters",
+      "pastry tray",
+      "honey dipper",
+      "knit cushions",
+      "art magazine",
+      "rising steam",
+      "plaster wall",
+      "arc lamp",
+      "floor-to-ceiling glass",
+      "city skyline",
+      "skyscraper lights",
+      "violet dusk",
+      "amber glow",
+      "indigo reflections",
+      "bokeh lights",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "luxury suite"
     ],
     "negativeTokens": [],
-    "animaCaption": "Miku Izayoi cuddling on a penthouse sofa with a sweet loving gaze.",
+    "animaCaption": "She leans on a velvet penthouse sofa pouring herbal tea, looking out at sparkling skyline lights. Chamomile cups, a tiered pastry tray, and a honey dipper rest on the marble coffee table. Indented cushions, an open art magazine, and curling steam soften the refined living area. Sculpted plaster and an arc lamp sit left, while floor-to-ceiling glass frames violet dusk rightward. Amber interior warmth meets indigo city reflections in a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tiered pastry tray and teacups on marble coffee table",
+        "bbox": [
+          0.6,
+          0.44,
+          0.86,
+          0.72
+        ]
+      },
+      {
+        "caption": "floor-to-ceiling window overlooking dusk city skyline",
+        "bbox": [
+          0.09,
+          0.66,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "minimalist arc lamp beside sculpted plaster wall",
+        "bbox": [
+          0.1,
+          0.02,
+          0.66,
+          0.24
+        ]
+      }
+    ]
   }
 }

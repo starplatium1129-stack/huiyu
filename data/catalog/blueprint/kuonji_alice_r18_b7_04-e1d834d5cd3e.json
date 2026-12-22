@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "kuonji_alice_r18_b7_04",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1636,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kuonji_alice_r18_b7_04",
-    "title": "久远寺有珠 · 纯白高柱四柱床的冰雪融化独奏",
+    "title": "久远寺有珠 · 高柱四柱床畔的静夜沉思",
     "category": "私密自持",
     "characterId": "kuonji_alice",
-    "description": "重重帷幔掩映的古典大床。有珠褪去所有魔女的防具，赤裸地躺在厚重的天鹅绒被褥上。手指深陷在湿润滚烫的私处深处抽送，平日里沉静如古井的心跳彻底失控，眼泪静静划过白皙的脸颊——「母亲……童话里的魔女……终于也学会爱一个人了……」",
-    "location": "久远寺主卧四柱大床·深夜",
-    "action": "仰卧四柱床帷幔深处全裸自抚，黑发散落枕间，黑眸噙泪动情高潮",
+    "description": "深夜的欧式主卧内，她斜倚在垂落素白纱幔的高柱四柱床上，怀抱柔软抱枕，侧望窗外冷冽月色与庭院树影。",
+    "location": "久远寺宅邸主卧四柱床·深夜",
+    "action": "侧倚在厚实软枕与折叠亚麻薄被之间，指尖轻搭抱枕边缘，视线投向半掩的雕花木窗",
     "timeOfDay": "night",
-    "lighting": "深夜书斋复古煤油铜灯暖光与雨夜窗棂",
-    "camera": "intimate vertical medium shot",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "清冷月光穿过纱幔与窗棂，与床头暖黄烛台形成柔美冷暖对比",
+    "camera": "微俯侧前方三四分之三宽幅构图，柔和暗角与浅景深",
+    "mood": "清冷、典雅、寂静幽微",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,21 +30,39 @@
       "bare_breasts",
       "pink_nipples"
     ],
-    "promptProse": "Adult Alice lies across the velvet bedding and fingers herself within the four-poster bed’s heavy curtains.",
+    "promptProse": "She reclines sideways among thick pillows on a tall four-poster bed framed by sheer white canopy drapes, looking away toward the ice-rimmed window. A heavy folded linen quilt, a carved bedside candleholder, and an antique teacup rest quietly within the shadowed alcove. Scattered handwritten notes, a closed silver pocket watch, and a fallen dried camellia petal lie across the dark walnut nightstand. On the left, tall gothic casement panes admit pale moonlight through swaying winter branches, while on the right, dark wainscoting and a velvet armchair fade into deep indoor shadow. Cool silver moonbeams contrast against gentle amber candlelight as the canopy shifts slightly in a draft within a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "on armchair",
-      "legs spread",
-      "intimate touch",
-      "heavy blush",
-      "vintage brass lamp",
-      "study room",
-      "antique books",
-      "rain on window",
-      "soft amber lighting",
-      "volumetric lighting"
+      "reclining",
+      "looking away",
+      "four-poster bed",
+      "sheer canopy",
+      "soft pillows",
+      "folded linen quilt",
+      "walnut nightstand",
+      "brass candleholder",
+      "porcelain teacup",
+      "pocket watch",
+      "handwritten notes",
+      "dried blossom petal",
+      "tall casement window",
+      "pale moonlight",
+      "winter branches",
+      "dark wainscoting",
+      "velvet armchair",
+      "indoor shadows",
+      "silver moonbeams",
+      "amber candlelight",
+      "swaying curtains",
+      "dust motes",
+      "night interior",
+      "gothic mansion",
+      "quiet solitude",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -60,6 +78,41 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Soft amber light from the desktop brass lamp illuminates Alice's delicate shiver in the secluded rain-swept study."
+    "animaCaption": "She reclines sideways against plump pillows on a tall four-poster bed draped in sheer canopy curtains, looking away toward the window. A folded linen quilt, a brass candleholder, and a porcelain teacup sit nearby. Handwritten notes, a silver pocket watch, and a dried petal clutter the walnut nightstand. Leftward tall casements frame cold moonlight and winter branches, while shadowed wood paneling and an armchair fill the right background. Silver moonbeams meet faint candle glow across swaying curtains in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.26,
+      0.28,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "Walnut nightstand with brass candleholder, teacup, and pocket watch",
+        "bbox": [
+          0.54,
+          0.72,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "Tall arched casement window with silver moonlight and winter branches",
+        "bbox": [
+          0.1,
+          0.04,
+          0.62,
+          0.26
+        ]
+      },
+      {
+        "caption": "Sheer white canopy curtains hanging from carved bed post",
+        "bbox": [
+          0.1,
+          0.26,
+          0.44,
+          0.76
+        ]
+      }
+    ]
   }
 }

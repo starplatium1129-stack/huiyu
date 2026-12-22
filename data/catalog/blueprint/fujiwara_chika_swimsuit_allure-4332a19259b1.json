@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3407,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "fujiwara_chika_swimsuit_allure",
     "characterId": "fujiwara_chika",
-    "title": "藤原千花 · 浅水区巨大的黄色鸭子大进击",
+    "title": "浅水区大黄鸭的夏日狂欢",
     "category": "夏日海滩",
-    "action": "整个人跨坐在巨大的明黄色充气小鸭身上，两只手死死抓着鸭脖子，双腿在水面乱扑腾，开怀大笑",
-    "location": "人潮欢快的度假海滩平缓浅浪戏水区",
+    "action": "跨坐在巨大的明黄色充气小鸭上，双手紧抱鸭颈，侧脸望向飞溅浪花大笑",
+    "location": "度假海滩平缓浅浪戏水区",
     "timeOfDay": "盛夏上午",
-    "lighting": "明晃晃、充满活力的夏日纯白强日光，激起无数跳跃的水花光点与鲜艳的粉黄饱和色彩",
-    "camera": "medium full shot, slightly high angle, energetic anime comedy framing",
-    "mood": "搞怪喧闹、活力四射与学生会名誉侦探的放飞自我",
+    "lighting": "盛夏上午明亮阳光洒满海面，水花折射出晶莹彩虹光点",
+    "camera": "略高的斜侧三分之四广角抓拍，欢快抓拍景深",
+    "mood": "元气、闹腾、满满幸福感的夏日海滩",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "浅水区里浪花翻滚，充气大黄鸭随着浪涛高高翘起。千花书记整个人跨骑在鸭背上，粉色长发扎成可爱的双马尾在风里胡乱飞舞，两只白嫩小腿扑腾出漫天的白色水沫。她一边险险维持平衡一边冲你拼命招手大喊——「哇啊啊啊！大鸭子要被海浪冲走啦！救命啊——不对，是全速前进！书记号冲锋！快抓住鸭尾巴一起冲上岸，不然等下会长他们买完西瓜回来可就没位子啦！」",
+    "description": "盛夏阳光灿烂的度假海滩浅水区，她开心跨坐在巨大的明黄色充气小鸭身上，双手紧紧抓住鸭颈，迎着浪花偏头大笑。",
     "outfitId": "polka_dot_sweetheart_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,21 +37,74 @@
       "comedy"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "pink ruffled bikini",
-      "riding giant yellow inflatable duck",
-      "splashing water",
-      "hilarious happy laugh",
-      "sunny crowded beach",
-      "high saturation",
+      "sitting on inflatable duck",
+      "holding duck neck",
+      "looking to the side",
+      "bright laugh",
+      "giant yellow duck float",
+      "shallow beach surf",
+      "turquoise water",
+      "splashing seafoam",
+      "rippled sandbar",
+      "striped beach ball",
+      "plastic bucket",
+      "water droplets",
+      "colorful beach umbrellas",
+      "golden sandy shore",
+      "coastal hills",
+      "puffy white clouds",
+      "blue summer sky",
+      "bright morning sunlight",
+      "sparkling highlights",
+      "aquamarine shadows",
+      "frozen splash motion",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
       "depth of field",
-      "cinematic lighting"
+      "summer vacation",
+      "photo background",
+      "cheerful mood"
     ],
     "negativeTokens": [],
-    "promptProse": "Fujiwara Chika rides a giant yellow inflatable duck across the foamy shallow surf in her ruffled baby-pink polka-dot bikini, laughing uproariously while kicking up sparkling water splashes.",
-    "animaCaption": "Explosive bright waves froth beneath her giant inflatable duck as the chaotic secretary charges the shoreline.",
+    "promptProse": "She sits perched joyfully astride an oversized bright yellow inflatable duck bobbing in gentle coastal shallows, gripping its curved neck with both hands while laughing off to the side toward a splashing wave. Sparkling seafoam sprays upward around the buoyant float over rippled turquoise sandbars and sunlit shallows. A drifting striped beach ball, a tiny floating plastic bucket, and bright water droplets scatter across the rippling foreground. Colorful striped beach umbrellas dot the golden sand curve to the left, while sunlit rolling hills and puffy white clouds stretch across the right blue horizon. Bright morning sunlight ignites crisp sparkling highlights against cool aquamarine water shadows as splashes freeze mid-air, captured from a slightly elevated three-quarter wide shot with depth of field.",
+    "animaCaption": "She sits astride a giant yellow inflatable duck in shallow turquoise surf, holding its neck tightly while laughing to the side. Sparkling water splashes and gentle foam surround the bright float in the foreground. A striped beach ball and floating plastic bucket bob close by. Colorful beach umbrellas line the sandy shore on the left while blue waves and white clouds open to the right. Bright summer sunlight creates vivid water highlights in a slightly elevated three-quarter wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.8,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "giant bright yellow inflatable duck in surf",
+        "bbox": [
+          0.3,
+          0.18,
+          0.88,
+          0.78
+        ]
+      },
+      {
+        "caption": "striped beach ball bobbing on shallow waves",
+        "bbox": [
+          0.64,
+          0.76,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "colorful umbrellas along the sandy shoreline",
+        "bbox": [
+          0.1,
+          0.02,
+          0.44,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,43 +1,91 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_diplomatic_summit_speech",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1999,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "alice_sao_diplomatic_summit_speech",
     "characterId": "alice_sao",
-    "title": "爱丽丝 · 和平峰会殿堂的领袖风采",
+    "title": "爱丽丝 · 国际峰会席间的从容沉思",
     "outfitId": "ruler_formal_gown",
     "category": "现实使命",
-    "description": "现实世界庄严肃穆的国际峰会讲台前，爱丽丝身穿深蓝与纯白交织的金色刺绣高定礼服，挺拔站立面向闪光灯，展现跨界领袖的从容与智慧。",
-    "recommendedSize": "832x1216",
-    "location": "international conference hall",
-    "action": "身穿深蓝与纯白交织的金色刺绣高定礼服，挺拔站立面向闪光灯，展现跨界领袖的从容与智慧",
+    "description": "庄重宏伟的国际会议殿堂内，她端正坐在讲台侧旁的席位上，双手轻交叠翻阅桌前和平协议文本。",
+    "recommendedSize": "1536x960",
+    "location": "宏大庄重的国际会议大厅，长桌麦克风与柔光拱顶",
+    "action": "端正坐在讲台旁木质席位上，轻按桌面协议文件夹，视线垂向手边文稿",
     "timeOfDay": "day",
-    "lighting": "crystalline architectural lighting and soft camera flashes",
-    "camera": "cowboy_shot",
-    "mood": "典雅端庄",
-    "promptProse": "Addressing a grand modern international summit from behind a sleek podium, Alice looks out with commanding poise in her royal blue and gold embroidered ambassador gown.",
+    "lighting": "高挑穹顶天窗与暖色厅灯交映，勾勒出端庄清朗的光影轮廓",
+    "camera": "略微侧斜的四分之三广角取景，凸显大厅纵深与讲台沉稳构图",
+    "mood": "庄重、从容、充满使命感与优雅威仪",
+    "promptProse": "She sits poised at a polished mahogany delegate desk beside the main podium inside a grand international summit hall, resting her fingertips steadily on a cream briefing folder while looking down at the printed treaty pages. Two slender gooseneck microphones, a crystal water carafe, and a clear glass tumbler align neatly across the dark leather desk blotter. Small silver fountain pen notes, folded name cards, and subtle paper tabs add crisp official detail. Tiered curved rows of wooden seating fade across the left hall, while tall acoustic wood panels and soft banners soar toward the illuminated domed ceiling on the right background. Warm architectural chandeliers blend cleanly with cool skylight daylight as subtle dust gleams in a candid three-quarter wide shot with refined depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "braid",
-      "podium",
-      "conference hall",
-      "dignified",
-      "cowboy shot",
-      "glowing",
-      "soft lighting",
-      "overhead lighting",
-      "bright interior"
+      "sitting at desk",
+      "poised posture",
+      "looking down",
+      "off-camera gaze",
+      "international conference hall",
+      "mahogany desk",
+      "briefing folder",
+      "printed pages",
+      "gooseneck microphones",
+      "crystal water carafe",
+      "glass tumbler",
+      "silver fountain pen",
+      "leather desk blotter",
+      "tiered seating",
+      "wood acoustic panels",
+      "ceremonial banners",
+      "domed skylight ceiling",
+      "warm chandeliers",
+      "cool natural skylight",
+      "grand interior",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "formal atmosphere",
+      "photo background"
     ],
-    "animaCaption": "Alice addressing an international summit with regal diplomatic grace. The hall lighting clearly reveals her face, podium and conference room.",
+    "animaCaption": "She sits poised at a polished mahogany delegate desk in a grand summit hall, resting her hand on a cream briefing folder while looking down at the printed pages. Dual gooseneck microphones, a crystal carafe, and a water glass stand neatly on the dark desk pad. A silver fountain pen and subtle paper tabs mark the treaty text. Curved rows of wooden delegate seats recede along the left while tall timber panels and soft banners rise toward the lit dome on the right. Warm chandelier glow meets crisp cool skylight daylight in a candid three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "negativeTokens": []
+    "negativeTokens": [],
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "dual gooseneck microphones and crystal carafe",
+        "bbox": [
+          0.56,
+          0.62,
+          0.84,
+          0.86
+        ]
+      },
+      {
+        "caption": "curved tiered rows of conference seating",
+        "bbox": [
+          0.22,
+          0.04,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "tall timber panels beneath illuminated dome",
+        "bbox": [
+          0.09,
+          0.66,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,50 +1,63 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_bunny_change",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 878,
   "createdAt": null,
-  "updatedAt": "2026-11-01T06:42:08.449845+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "脚跟撑在凳上，双手伸到背后解开卡住的拉链。",
+    "action": "坐在圆形软垫高凳上安静休憩，目光侧望亮着暖灯的化妆镜。",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "full body, rear three-quarter view",
+    "camera": "略高斜侧广角构图，舒展呈现化妆台、灯泡镜与后台空间层次",
     "category": "成人私密",
     "characterId": "asuma_toki",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "潜入任务后的更衣室里，成年时把一只脚跟放在凳上，双手伸向背后处理卡住的兔女郎装拉链，镜前灯照着她微红的耳根。",
+    "description": "安静微光的咖啡厅后台休息室里，她坐在圆形软垫高凳上将脚跟轻抵横杆，指尖安静抚平桌角折叠的布料，目光平静侧望向挂满灯泡的化妆镜边缘。",
     "id": "asuma_toki_bunny_change",
     "kreaStyleHint": "",
-    "lighting": "更衣室暖灯",
-    "location": "兔女郎咖啡厅更衣室",
-    "mood": "冷色诱惑",
+    "lighting": "化妆镜环绕的暖白球形灯泡照亮台面与金属器物，后方角落偏冷灰",
+    "location": "灯泡明亮的咖啡厅后台化妆更衣室",
+    "mood": "冷淡、从容、带着幕后片刻独处的安静质感",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "bunny_suit",
-    "promptProse": "With one heel braced on a stool, she reaches behind with both hands to free the jammed zipper under vanity lights.",
+    "promptProse": "She sits poised on a cushioned circular barstool inside a quiet café backstage dressing room, resting one foot lightly along the chrome footrest while looking to the side toward a bright vanity mirror edged with round bulbs. A neatly folded soft linen cloth, a small glass water bottle, and a pair of rounded brass clips sit cleanly across the pale laminate counter. Tangled power cords coil quietly behind a hair tool mat, faint dust specks gleam beside the switch plate, and an empty paper tray rests near the corner wall. On the left metallic storage lockers line the narrow corridor, while a pale partition screen shields the quiet exit doorway in the right background. Warm glossy vanity bulb reflections balance cool muted overhead shadows as ambient quiet fills the room, framed from a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "dressing room",
-      "white satin bunny suit",
-      "blue bowtie",
-      "bunny hairband",
-      "white thighhighs",
-      "high heels",
-      "stuck zipper",
-      "topless",
-      "hands behind back",
-      "raised leg",
-      "stool",
-      "night",
-      "warm lighting",
-      "full body",
-      "rear three-quarter view"
+      "photo background",
+      "sitting",
+      "on stool",
+      "looking to the side",
+      "off-camera gaze",
+      "backstage room",
+      "circular barstool",
+      "chrome footrest",
+      "vanity mirror",
+      "round bulbs",
+      "folded linen cloth",
+      "water bottle",
+      "brass clips",
+      "laminate counter",
+      "power cords",
+      "switch plate",
+      "paper tray",
+      "metal lockers",
+      "partition screen",
+      "exit doorway",
+      "warm bulb light",
+      "cool shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "quiet interior",
+      "candid framing"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "locker_room",
@@ -53,7 +66,42 @@
       "intimate"
     ],
     "timeOfDay": "夜晚",
-    "title": "飞鸟马时 · 兔女郎更衣室拉链",
-    "animaCaption": "One heel braces on the stool as both hands free the jammed zipper."
+    "title": "飞鸟马时 · 后台更衣室的短憩时刻",
+    "animaCaption": "She sits poised on a circular stool in a backstage room, looking toward a bulb-lit vanity mirror. A folded linen cloth, a glass water bottle, and brass clips rest on the laminate counter. Coiled cords, dust near the switch plate, and an empty paper tray mark the quiet corner. Metal lockers line the left wall, while a pale partition shields the exit rightward. Warm vanity bulb light meets cool shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "bright bulb-edged vanity mirror over laminate counter",
+        "bbox": [
+          0.12,
+          0.56,
+          0.66,
+          0.94
+        ]
+      },
+      {
+        "caption": "row of metallic storage lockers along narrow corridor",
+        "bbox": [
+          0.1,
+          0.02,
+          0.8,
+          0.26
+        ]
+      },
+      {
+        "caption": "folded linen cloth and glass water bottle on counter",
+        "bbox": [
+          0.6,
+          0.6,
+          0.82,
+          0.84
+        ]
+      }
+    ]
   }
 }

@@ -1,47 +1,64 @@
 {
   "kind": "blueprint",
   "id": "yvonne_arknights_r18_workshop_night",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 742,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "工坊工作台上推墨镜晃尾坏笑",
+    "action": "斜坐金属工作台边缘轻扶桌面镜框，目光侧望精密机械装置。",
     "adult": true,
     "adultArtistHint": "@tsunako",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "cowboy shot",
+    "camera": "略低斜侧广角构图，展现高挑工坊桁架与琳琅满目的工具墙",
     "category": "成人",
     "characterId": "yvonne_arknights",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "工坊金属操作台上，伊冯头顶推着太阳镜，身着性感黑色细带比基尼，龙尾灵动摇曳，紧致小腹与饱满胸型在天窗明媚日光下散发着满分辣妹挑逗魅力。",
+    "description": "天窗洒下明亮光束的基地机械工坊里，她随意坐在宽大金属工作台边缘，指尖轻扶搁在手边的护目镜框，目光侧望台上嗡鸣运转的精密零件。",
     "id": "yvonne_arknights_r18_workshop_night",
     "kreaStyleHint": "",
-    "lighting": "天窗倾泻的明朗日光与金属反光",
-    "location": "基地天窗工坊",
-    "mood": "辣妹挑逗",
+    "lighting": "工业天窗冷白顶光与台灯暖橙聚焦光交织，金属台面泛出拉丝光泽",
+    "location": "天窗明亮的基地机械研发工坊工作台旁",
+    "mood": "不羁、俐落、充满工业朋克气息",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "black_string_bikini",
-    "promptProse": "Yvonne pushes her sunglasses up onto her pink twin tails with a grin while perched on the polished workbench.",
+    "promptProse": "She perches casually on the edge of a scratched steel workbench inside a sunlit skylight workshop, tipping her chin slightly while looking to the side toward an articulated mechanical arm resting on the table. A pair of tinted workshop shades, a glowing holographic caliper, and a heavy brass wrench lie arranged across a rubberized cutting mat. Curled metal shavings scatter around a disassembled servo housing, tangled soldering cords coil near a power strip, and coffee rings mark a stack of blueprinted schematics. On the left a perforated pegboard wall holds neatly hung torque drivers and pneumatic hoses, while soaring steel roof trusses and slanted glass skylights pour daylight into the right background. Crisp white skylight beams meet warm amber desk-lamp highlights across brushed aluminum as faint dust sparkles midair, framed from a low-angle three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "black string bikini",
-      "sunglasses on head",
-      "sitting",
-      "workbench",
-      "grin",
-      "workshop",
-      "skylight",
-      "sunlight",
-      "cowboy shot",
-      "adjusting sunglasses",
-      "swaying tail",
-      "metal reflection"
+      "perching",
+      "sitting on workbench",
+      "looking to the side",
+      "off-camera gaze",
+      "steel workbench",
+      "mechanical arm",
+      "tinted shades",
+      "brass wrench",
+      "caliper",
+      "cutting mat",
+      "metal shavings",
+      "servo housing",
+      "soldering cords",
+      "power strip",
+      "blueprinted schematics",
+      "tool pegboard",
+      "pneumatic hoses",
+      "steel trusses",
+      "glass skylight",
+      "brushed aluminum",
+      "dust motes",
+      "white daylight",
+      "amber desk lamp",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "sci-fi workshop",
+      "industrial aesthetic"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "workshop",
@@ -57,7 +74,42 @@
       "daylight"
     ],
     "timeOfDay": "白天",
-    "title": "伊冯 · 机械工坊操作台辣妹",
-    "animaCaption": "She pushes the sunglasses onto her twintails while perched on the polished workbench."
+    "title": "伊冯 · 天窗工坊的机械休憩",
+    "animaCaption": "She perches on a scratched steel workbench, looking to the side at an articulated mechanical arm. Tinted shades, a glowing caliper, and a brass wrench rest on a rubberized mat. Metal shavings, soldering cords, and coffee-ringed schematics clutter the working edge. A tool pegboard anchors the left, and soaring steel trusses rise beneath glass skylights rightward. Crisp white skylight beams meet warm amber lamp glow across brushed aluminum as faint dust sparkles in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "articulated mechanical arm on scratched workbench",
+        "bbox": [
+          0.34,
+          0.64,
+          0.72,
+          0.94
+        ]
+      },
+      {
+        "caption": "perforated pegboard wall hung with workshop tools",
+        "bbox": [
+          0.1,
+          0.02,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "brass wrench and schematics on rubberized mat",
+        "bbox": [
+          0.64,
+          0.08,
+          0.86,
+          0.32
+        ]
+      }
+    ]
   }
 }

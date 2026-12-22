@@ -1,42 +1,59 @@
 {
   "kind": "blueprint",
   "id": "cecilia_living_room_lazy_scone",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 836,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "蜷在起居室沙发抱枕间，望向厨房等待司康饼出炉",
+    "action": "蜷坐在布艺沙发一角，怀抱厚实抱枕，侧过头望向通往厨房的木门方向",
     "adult": false,
-    "camera": "medium shot, at sofa level",
+    "camera": "略低角度的斜侧方广角抓拍，前景茶几边缘自然入画",
     "category": "日常羁绊",
     "characterId": "saint_cecilia",
     "coverageTags": [
       "daily"
     ],
-    "description": "教堂后堂温馨的起居室内，卸下圣女光环的塞西莉亚整个人像只软绵绵的猫咪一样缩在沙发抱枕堆里，眼神望眼欲穿地盯着厨房方向——「劳伦斯——司康饼还没烤好吗？我已经饿得连一根手指头都抬不起来了……快用司康饼来拯救你的圣女吧！」",
+    "description": "阳光慵懒的午后起居室里，她蜷坐在柔软的沙发抱枕间，侧脸望向厨房门廊方向，等待刚烤好的司康饼散发香气。",
     "id": "cecilia_living_room_lazy_scone",
-    "lighting": "小镇午后暖洋洋的漫射日光，充满居家温馨慵懒感",
-    "location": "劳伦斯牧师的起居室",
-    "mood": "可爱慵懒",
+    "lighting": "柔和午后日光透过格窗洒入，尘埃微粒在暖光束中缓慢浮游",
+    "location": "温馨安静的乡村教会起居室",
+    "mood": "慵懒、安心且带着烘焙暖香的午后",
     "negativeTokens": [],
     "outfitId": "cozy_church_homewear",
-    "promptProse": "She curls among the cushions while watching the kitchen for the scones. Warm daylight reaches the sofa beside the open doorway.",
+    "promptProse": "Curled up comfortably among plump fabric cushions on a worn sofa, she rests her chin against a soft pillow while looking sideways toward an open kitchen doorway. A low oak coffee table before her holds a ceramic teapot, two mismatched teacups, and a small glass jar of pale honey. Around the room sit stacked recipe booklets, a knitted coaster left crookedly on the wood, and a small woven basket holding dried herbs. On the left, a mullioned window draped in sheer curtains filters bright afternoon daylight, while on the right a warm archway reveals steam drifting from a baking tray inside the kitchen. Soft sunbeams illuminate floating dust motes and warm timber grain across the floor, framed in a candid low-angle three-quarter wide shot with gentle depth of field.",
     "promptTokens": [
-      "living room",
-      "sofa",
-      "cushions",
+      "cozy living room",
+      "worn sofa",
       "curled up",
-      "waiting",
-      "afternoon",
-      "medium shot",
-      "looking away",
-      "doorway",
-      "window light",
-      "relaxed"
+      "looking to the side",
+      "fabric cushions",
+      "soft pillow",
+      "oak coffee table",
+      "ceramic teapot",
+      "teacups",
+      "honey jar",
+      "recipe booklets",
+      "knitted coaster",
+      "woven basket",
+      "dried herbs",
+      "mullioned window",
+      "sheer curtains",
+      "kitchen doorway",
+      "rising steam",
+      "hardwood floor",
+      "afternoon light",
+      "sunbeams",
+      "dust motes",
+      "warm tones",
+      "candid wide shot",
+      "low-angle view",
+      "three-quarter view",
+      "depth of field",
+      "cozy atmosphere"
     ],
     "recommendedEngine": "anima-miaomiao-v1.2",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "living_room",
       "couch",
@@ -48,7 +65,42 @@
       "blonde_hair"
     ],
     "timeOfDay": "午后",
-    "title": "塞西莉亚 · 起居室沙发·抱枕打滚与司康饼",
-    "animaCaption": "She watches the kitchen doorway from among the sofa cushions, waiting for the scones."
+    "title": "塞西莉亚 · 起居室沙发·抱枕与午后司康饼",
+    "animaCaption": "Curled up among plump cushions on a worn sofa, she rests her chin on a soft pillow while looking sideways toward the open kitchen doorway. A low oak coffee table holds a ceramic teapot, mismatched teacups, and a small honey jar. Stacked recipe booklets, a knitted coaster, and a woven basket of dried herbs sit nearby. A curtained mullioned window brightens the left side, while the kitchen archway on the right releases faint baking steam. Warm afternoon light highlights drifting dust motes and rich wood grain, captured in a candid low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic teapot and teacups on oak coffee table",
+        "bbox": [
+          0.64,
+          0.56,
+          0.84,
+          0.78
+        ]
+      },
+      {
+        "caption": "mullioned window with sheer curtains",
+        "bbox": [
+          0.1,
+          0.04,
+          0.58,
+          0.22
+        ]
+      },
+      {
+        "caption": "woven basket of dried herbs",
+        "bbox": [
+          0.72,
+          0.14,
+          0.9,
+          0.26
+        ]
+      }
+    ]
   }
 }

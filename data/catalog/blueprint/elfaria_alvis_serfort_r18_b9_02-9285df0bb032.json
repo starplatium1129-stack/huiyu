@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_r18_b9_02",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1696,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_r18_b9_02",
-    "title": "艾尔菲利亚 · 极寒冰窟温汤水光湿身透肉",
+    "title": "艾尔菲利亚 · 冰窟温汤的雾影静思",
     "category": "水光湿身",
     "characterId": "elfaria_alvis_serfort",
-    "description": "极寒与极热交融的隐秘汤池。艾尔菲利亚赤裸着倚靠在冰雕般的石壁上，身上的薄白丝绸湿透贴身，隐隐露出挺拔饱满的双乳与私处缝隙。单手在热水中缓缓揉抚着滚烫的花核，冰蓝双眸迷离出神——「在塔顶看着你在下面挥剑……每挥一次……我的身体就会变烫一分呢……」",
-    "location": "冰山秘境热泉·夜",
-    "action": "靠冰壁白丝浸水透肉，单手探入水底轻抚自持，冰蓝眼眸动情失神",
+    "description": "极寒冰山秘境的露天热泉中，她斜倚在晶莹剔透的冰壁池沿，指尖轻划过水面氤氲的白雾，目光安静望向折射星光的蓝冰拱顶。",
+    "location": "极寒冰窟深处蒸汽缭绕的秘境热泉池边",
+    "action": "斜倚冰壁池沿轻划水面蒸汽，目光微仰注视折射星光的冰晶。",
     "timeOfDay": "night",
-    "lighting": "liquid_reflection_lighting",
-    "camera": "intimate vertical medium shot",
-    "mood": "湿身水光与私密自持",
+    "lighting": "冰蓝色极光透入半透明冰壁，与水面升腾的暖白热雾形成冷暖奇观",
+    "camera": "略高斜侧广角构图，突出晶莹冰柱与温汤反光的层次",
+    "mood": "空灵、静谧、冷冽中透着柔和暖意",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,25 +30,40 @@
       "ice",
       "snow"
     ],
-    "promptProse": "She reclines in a spring carved into glacier ice, touching herself beneath the mineral water as steam rises around her.",
+    "promptProse": "She reclines against the smooth translucent ice ledge of a secluded glacial hot spring, trailing one hand through softly steaming water while looking up and to the side toward shimmering blue ice arches. A carved crystal cup, a neatly folded soft linen cloth resting on a frost-free flat boulder, and tiny blue snowflowers sit right beside the rim. Clear condensation beads drip slowly from overhead icicles, fine frost crystals edge the warm stone cracks, and wispy vapor drifts across glassy dark ripples. On the left massive faceted ice pillars refract faint silver light, while an open cavern fissure reveals dark starry night peaks and drifting snow outside in the right background. Icy cyan refraction contrasts with pale golden mineral warmth radiating beneath the pool as tiny snowflakes melt midair, framed in a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "white silk wrap",
-      "wet clothes",
-      "see-through",
-      "hot spring",
-      "ice",
-      "steam",
       "reclining",
-      "masturbation",
-      "blush",
-      "hand between legs",
-      "water reflection",
-      "ice wall",
-      "medium shot",
-      "soft lighting"
+      "leaning on ice",
+      "looking up",
+      "off-camera gaze",
+      "glacial hot spring",
+      "ice ledge",
+      "warm water",
+      "rising steam",
+      "blue ice arches",
+      "crystal cup",
+      "folded linen cloth",
+      "flat boulder",
+      "snowflowers",
+      "icicles",
+      "water drips",
+      "frost crystals",
+      "glassy ripples",
+      "faceted ice pillars",
+      "cavern fissure",
+      "starry sky",
+      "snowy peaks",
+      "drifting snow",
+      "cyan refraction",
+      "mineral warmth",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "fantasy cavern"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -61,6 +76,41 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She rests against the ice wall with one hand beneath the spring water."
+    "animaCaption": "She reclines against a translucent ice ledge inside a glacial hot spring, looking up at blue arches. A crystal cup, a folded linen cloth on stone, and tiny snowflowers rest beside the rim. Condensation drips from icicles while frost edges stone cracks above steaming ripples. Faceted ice pillars refract light left, and a cavern fissure opens to starry peaks rightward. Icy cyan refraction meets warm golden mineral light beneath the pool in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "massive faceted ice pillars glowing cyan",
+        "bbox": [
+          0.09,
+          0.02,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "crystal cup and folded linen cloth on flat boulder",
+        "bbox": [
+          0.62,
+          0.64,
+          0.86,
+          0.88
+        ]
+      },
+      {
+        "caption": "cavern fissure opening to starry night peaks",
+        "bbox": [
+          0.1,
+          0.66,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

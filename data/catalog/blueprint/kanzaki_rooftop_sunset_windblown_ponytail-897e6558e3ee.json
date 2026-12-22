@@ -1,42 +1,92 @@
 {
   "kind": "blueprint",
   "id": "kanzaki_rooftop_sunset_windblown_ponytail",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2300,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kanzaki_rooftop_sunset_windblown_ponytail",
     "characterId": "kanzaki_kaori",
     "outfitId": "saint_asymmetric_jeans_attire",
-    "title": "神裂火织 · 暮色天台上的晚风牵手",
+    "title": "神裂火织 · 暮色高楼天台晚风",
     "category": "假日出行",
-    "description": "高耸大厦天台边缘晚风猎猎，如瀑黑发马尾在漫天霞光中肆意飞扬。神裂火织侧身站立，十指与你紧扣，收起所有圣人的凌厉，眼神中流淌着毫无保留的信赖与温柔。",
-    "recommendedSize": "832x1216",
-    "location": "high-rise skyscraper rooftop terrace overlooking panoramic city sunset",
-    "action": "侧身站立，十指与你紧扣，收起所有圣人的凌厉，眼神中流淌着毫无保留的信赖与温柔",
+    "description": "暮色绚烂的高层天台露台上，她轻倚在金属观景护栏边，微侧头望向城市尽头的橙红夕照与掠过云层。",
+    "recommendedSize": "1536x960",
+    "location": "俯瞰全景落日的高层摩天楼天台露台",
+    "action": "单手轻扶金属观景护栏斜倚，侧目望向绚烂晚霞与远处高楼",
     "timeOfDay": "sunset",
-    "lighting": "magnificent golden hour sunset bathing skyline and silhouettes in crimson gold",
-    "camera": "wide_shot",
-    "mood": "温存与英气",
-    "promptProse": "Standing on a windy high-rise rooftop at golden sunset, Kaori Kanzaki holds hands with partner, black ponytail dancing in wind with a tender loving smile.",
+    "lighting": "浓烈橘红夕照洒满高楼轮廓，天台水泥地面拖出柔和长影",
+    "camera": "略低斜侧广角，全景天际线大气舒展",
+    "mood": "辽阔安然",
+    "promptProse": "She leans calmly against the sleek steel handrail of a high-rise rooftop terrace at sunset, looking away toward the vast golden horizon where soft amber clouds drift above the metropolitan skyline. In the foreground, weathered concrete floor tiles, an edge-mounted brass telescope, and a small warm thermos resting atop a square stone bench catch the fading rays. Authentic open-air details include faint wind-blown grit gathered along drainage channels, glowing reflections bouncing across low safety glass panels, and wispy dust dancing slowly overhead. Sleek glass railing panels stretch smoothly along the left edge, while dense overlapping skyscrapers and shimmering golden river bends fill the right background. Radiant tangerine sunlight clashes softly with cool violet urban shadows as evening wind sweeps across the terrace, framed in a slightly low three-quarter candid wide shot with sweeping depth of field.",
     "promptTokens": [
-      "rooftop",
-      "sunset",
-      "city skyline",
-      "holding hands",
-      "interlocked fingers",
-      "wind blown hair",
-      "high ponytail",
-      "gentle smile",
-      "golden hour",
-      "wide shot"
+      "leaning against rail",
+      "looking away",
+      "high-rise rooftop terrace",
+      "steel handrail",
+      "brass telescope",
+      "stone bench",
+      "thermos flask",
+      "concrete tiles",
+      "glass safety panels",
+      "drainage channel",
+      "wind-blown dust",
+      "metropolitan skyline",
+      "golden river bend",
+      "amber sunset clouds",
+      "evening wind",
+      "tangerine sunlight",
+      "cool violet shadows",
+      "long reflections",
+      "sweeping panorama",
+      "slightly low three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "peaceful vast mood",
+      "high altitude air",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kaori Kanzaki holding hands lovingly on windy sunset rooftop.",
+    "animaCaption": "She leans against the steel handrail of a high-rise rooftop at sunset, looking away across the golden skyline. Concrete tiles, a brass viewing telescope, and a thermos on a stone bench anchor the foreground. Fine wind-blown grit, reflections on glass safety panels, and drifting evening dust complete the setting. Glass railings stretch down the left, while dense skyscrapers and glowing river bends fill the right background. Tangerine sunset light meets cool violet shadows in a slightly low three-quarter candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.86,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "a brass rooftop viewing telescope beside glass safety panels",
+        "bbox": [
+          0.34,
+          0.08,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "vast overlapping skyscrapers beneath radiant tangerine clouds",
+        "bbox": [
+          0.06,
+          0.54,
+          0.68,
+          0.98
+        ]
+      },
+      {
+        "caption": "a stone rooftop bench holding a small thermos flask",
+        "bbox": [
+          0.66,
+          0.58,
+          0.9,
+          0.86
+        ]
+      }
+    ]
   }
 }

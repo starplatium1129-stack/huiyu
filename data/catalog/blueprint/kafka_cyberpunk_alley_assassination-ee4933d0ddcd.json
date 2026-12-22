@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "kafka_cyberpunk_alley_assassination",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1032,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kafka_cyberpunk_alley_assassination",
-    "title": "卡芙卡 · 霓虹雨巷交锋",
+    "title": "卡芙卡 · 赛博雨巷的伞下交锋",
     "category": "战斗潜行",
     "characterId": "kafka",
-    "description": "异星赛博都市阴雨绵绵的霓虹小巷深处，积水倒映着高耸摩天大楼的紫色全息招牌。卡芙卡单手撑着透明雨伞，另一手优雅举起特制冲锋枪果断射击，枪口喷吐出耀眼的枪火，黑色蛛网丝袜在水洼反光中格外妖娆——「目标清除。这场狩猎……比预想的还要无趣呢。」",
-    "location": "异星赛博都市霓虹雨巷",
-    "action": "单手撑着透明雨伞，另一手优雅举起冲锋枪射击，风衣在雨幕与火光中飞扬",
+    "description": "霓虹光影交错的异星雨巷中，她优雅侧倚在湿亮水泥墙角，单手稳稳撑着透明雨伞，另一手轻抬武器望向巷道尽头。",
+    "location": "全息霓虹与积水倒影遍布的异星赛博都市雨巷",
+    "action": "肩背微倚潮湿墙沿压低身姿，左手撑住透明长柄雨伞，目光冷淡锁定右侧巷口动静",
     "timeOfDay": "雨夜",
-    "lighting": "高饱和紫色粉色霓虹光与枪口赤红火光",
-    "camera": "cowboy shot, dynamic low angle",
-    "mood": "冷艳危险",
+    "lighting": "洋红与冰青全息招牌刺穿雨幕，地面水洼倒映火光与冷金属微光",
+    "camera": "略低侧斜宽幅纪实取景，强透视巷道增强戏剧张力",
+    "mood": "从容、危险、华丽暗冷的赛博谍战质感",
     "sceneTags": [
       "cyberpunk_city",
       "alley",
@@ -30,29 +30,77 @@
       "spider_web_tights",
       "high_heels"
     ],
-    "promptProse": "Kafka fires her submachine gun one-handed while holding a clear umbrella over the rain-soaked alley. Neon and muzzle flash reflect in the puddles.",
+    "promptProse": "She leans poised against a rain-slicked dark concrete corner beneath a glowing holographic overhang, looking off to the side down a narrow cyberpunk alley while steadying a clear dome umbrella above her shoulder. A sleek matte submachine gun rests low in her free hand beside scattered metallic casings glistening inside a shallow curb puddle. Tangled overhead utility cables, dripping air-conditioner vents, and torn neon posters clutter the damp textured masonry behind her. Vertical glowing signage climbs the left facade, while rain-veiled skyscrapers and pale drifting steam recede deep down the right alleyway. Sharp magenta and cyan neon glare slices across dense indigo shadows as rain streaks flash diagonally, framed in a low-angle candid wide shot.",
     "promptTokens": [
-      "transparent umbrella",
+      "leaning against wall",
+      "looking to the side",
+      "off-camera gaze",
+      "clear dome umbrella",
+      "wet concrete corner",
+      "cyberpunk alley",
       "submachine gun",
-      "muzzle flash",
-      "alley",
-      "rain",
-      "neon lights",
-      "cowboy shot",
-      "from below",
-      "holding umbrella",
-      "holding gun",
-      "shooting",
-      "windblown coat",
-      "puddles",
-      "reflection"
+      "metallic casings",
+      "shallow puddle",
+      "overhead cables",
+      "dripping vents",
+      "torn posters",
+      "vertical neon signs",
+      "holographic overhang",
+      "misty skyscrapers",
+      "drifting steam",
+      "diagonal rain streaks",
+      "magenta neon",
+      "cyan reflections",
+      "indigo shadows",
+      "specular wet surfaces",
+      "low-angle view",
+      "candid wide shot",
+      "depth of field",
+      "sci-fi noir",
+      "high contrast night",
+      "cinematic framing"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "official_hunter_coat",
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "One hand holds the clear umbrella while the other fires the gun across the rain-soaked alley."
+    "animaCaption": "She leans poised against a wet concrete corner beneath a glowing overhang, looking sideways down a narrow cyberpunk alley under a clear dome umbrella. A matte submachine gun rests low in her free hand near glistening metal casings. Overhead cables, dripping vents, and torn posters clutter the damp alley walls. Vertical neon signs climb the left facade while misty towers recede right. Sharp magenta and cyan glare contrasts indigo shadows through diagonal rain streaks, captured in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "clear dome umbrella glistening with beaded falling raindrops",
+        "bbox": [
+          0.1,
+          0.16,
+          0.34,
+          0.56
+        ]
+      },
+      {
+        "caption": "scattered brass metallic casings submerged in a neon curb puddle",
+        "bbox": [
+          0.76,
+          0.64,
+          0.92,
+          0.9
+        ]
+      },
+      {
+        "caption": "vertical glowing magenta and cyan holographic sign on masonry",
+        "bbox": [
+          0.12,
+          0.02,
+          0.66,
+          0.22
+        ]
+      }
+    ]
   }
 }

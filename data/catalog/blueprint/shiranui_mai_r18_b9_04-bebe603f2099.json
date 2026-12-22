@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "shiranui_mai_r18_b9_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1750,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
   "data": {
     "id": "shiranui_mai_r18_b9_04",
-    "title": "不知火舞 · 婚纱愿望床褥深处的火热豪情自持",
+    "title": "不知火舞 · 道场后院榻榻米的静夜灯影",
     "category": "私密自持",
     "characterId": "shiranui_mai",
-    "description": "幻想着穿上纯白婚纱的幸福之夜。舞完全赤裸地仰躺在红缎被褥上，将一条纯白的新娘头纱抱在胸口。健美丰满的长腿大开，两根手指带着狂热的不知火之炎在泛滥的爱液深处疯狂抽送，嘴里发出断断续续的娇媚高潮喘息——「安迪……新娘头纱我都准备好了……什么时候……才肯真正占有我啊……哈啊……」",
-    "location": "道场后院起居室榻榻米·深夜",
-    "action": "仰卧红缎榻榻米抱新娘头纱全裸自抚抽送，健美长腿大开，豪情与娇媚交织绝顶",
+    "description": "深夜的道场后院和室内，她优雅侧倚在铺展着素色薄被与折扇的榻榻米上，微侧头凝望纸拉门外摇曳的竹影与月光。",
+    "location": "道场后院和室榻榻米·深夜",
+    "action": "斜倚在叠好的软垫与折叠亚麻薄被间，一手轻握合拢的折扇置于榻榻米上，视线望向障子门外",
     "timeOfDay": "night",
-    "lighting": "silver_moonlight",
-    "camera": "full body, high angle",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "昏黄纸灯笼暖光铺满和室木格，与门外青冷月夜竹影形成优雅对比",
+    "camera": "微俯侧前方四分之三宽幅构图，强调纵深障子门与木质格栅，宽画幅",
+    "mood": "温婉、静谧、古雅深沉",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,21 +30,37 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "Mai holds a bridal veil across her chest while fingering herself on the scarlet futon under shoji-filtered moonlight.",
+    "promptProse": "She reclines gracefully across thick woven cushions on clean tatami flooring, looking away toward shifting bamboo shadows cast across the paper shoji screen. A folded linen blanket, a painted folding fan, and a low lacquered tea tray rest carefully beside her knees. Scattered brass incense ash, a ceramic teapot with one cup, and a fallen camellia blossom clutter the dark tray surface. On the left, translucent sliding doors reveal a stone garden bathed in quiet silver moonlight, while on the right, a hanging calligraphy scroll and wooden alcove post anchor the shadowed interior. Warm paper-lantern glow contrasts with cool blue lunar light drifting over gentle garden mist in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "bridal veil",
-      "on back",
-      "futon",
-      "tatami",
-      "moonlight",
-      "nude",
-      "masturbation",
-      "spread legs",
-      "full body",
-      "high angle"
+      "reclining",
+      "looking away",
+      "tatami room",
+      "woven cushions",
+      "folded linen blanket",
+      "painted folding fan",
+      "lacquered tea tray",
+      "ceramic teapot",
+      "incense ash",
+      "camellia blossom",
+      "paper shoji door",
+      "bamboo shadows",
+      "stone garden",
+      "silver moonlight",
+      "hanging scroll",
+      "wooden alcove",
+      "paper lantern glow",
+      "cool blue contrast",
+      "garden mist",
+      "traditional japanese interior",
+      "night tranquility",
+      "refined mood",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "depth of field",
+      "wood grain"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -60,6 +76,32 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Lying on her back with her legs parted, she holds the bridal veil across her chest beneath shoji-filtered moonlight."
+    "animaCaption": "She reclines across woven cushions on tatami matting, looking away toward bamboo shadows on the paper shoji door. A folded linen blanket, a painted folding fan, and a lacquered tea tray rest beside her. Incense ash, a ceramic teapot, and a fallen camellia sit on the tray. Sliding doors on the left open toward a moonlit stone garden, while a hanging scroll anchors the right alcove. Warm lantern light contrasts against cool silver moonlight in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.32,
+      0.26,
+      0.84,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "Translucent paper shoji door showing bamboo silhouettes in moonlight",
+        "bbox": [
+          0.1,
+          0.04,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "Dark wood alcove with hanging calligraphy scroll and warm lantern",
+        "bbox": [
+          0.12,
+          0.72,
+          0.76,
+          0.96
+        ]
+      }
+    ]
   }
 }

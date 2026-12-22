@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "sakura_emiya_garden_watering",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 185,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "sakura_emiya_garden_watering",
-    "title": "间桐樱 · 卫宫家庭院",
+    "title": "间桐樱 · 卫宫庭院的午后浇花",
     "category": "温馨日常",
     "characterId": "matou_sakura",
     "outfitId": "homurahara_uniform",
     "adult": false,
-    "description": "阳光和煦的卫宫宅庭院里，樱提着绿色洒水壶细心地浇灌着墙角的花草，清澈的水雾在阳光下泛着微光。微风扬起她的校服裙摆，她转头冲你温柔浅笑——「只要看着这些小花一天天健康长大，就觉得这个世界的每一天都充满希望呢。」",
+    "description": "阳光明澈的日式庭院小径边，她屈膝蹲在盛开的盆栽绣球花旁，双手稳稳倾斜绿漆铁皮洒水壶，静静注视细密水珠落在湿润叶片上。",
     "location": "卫宫家庭院",
-    "action": "提着洒水壶浇花，裙摆轻扬",
+    "action": "屈膝蹲在庭院青石小径旁，双手提着金属洒水壶轻轻倾倒细密水流浇灌盆栽花朵，神情温柔沉静。",
     "timeOfDay": "afternoon",
-    "lighting": "sunny",
-    "camera": "medium_portrait",
-    "mood": "温柔细腻",
+    "lighting": "柔和明亮的午后斜阳穿过庭院树梢，在飞溅的水丝与湿润花瓣间折射出晶莹光点。",
+    "camera": "略低斜侧广角构图，透过前景绿植自然望向缘侧木廊。",
+    "mood": "柔顺、明朗、安宁",
     "sceneTags": [
       "emiya_garden",
       "green_watering_can",
@@ -32,22 +32,79 @@
       "daylight",
       "medium_shot"
     ],
-    "promptProse": "Sakura smiles toward the viewer while supporting the watering can in both hands; sunlit spray falls on flowers beside the garden wall.",
+    "promptProse": "She crouches beside a neat row of blooming hydrangeas along a sunlit stepping-stone garden path, looking down softly while tilting a painted metal watering can so sparkling streams shower the damp soil. Two terracotta flower pots, a small wooden garden trowel, and a folded linen cloth rest on the mossy stone edge nearby. Dark wet earth splatters, stray fallen petals, and curled green leaves speckle the quiet border of the yard. A traditional wooden engawa veranda stretches along the left, blooming garden shrubs curve past the right fence, and tiled neighborhood roofs rise gently into the bright blue sky behind. Warm golden afternoon sunlight backlights shimmering water droplets against cool leaf shadows in a low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "watering can",
-      "garden",
-      "medium shot",
-      "watering flowers",
-      "both hands",
-      "gentle smile",
-      "water droplets",
-      "sunlight"
+      "crouching",
+      "looking down",
+      "off-camera gaze",
+      "pouring water",
+      "metal watering can",
+      "sparkling water",
+      "hydrangea blooms",
+      "stepping stones",
+      "terracotta pots",
+      "garden trowel",
+      "folded linen cloth",
+      "wet soil",
+      "fallen petals",
+      "wooden engawa",
+      "garden shrubs",
+      "wooden fence",
+      "tiled roofs",
+      "blue sky",
+      "afternoon sunlight",
+      "backlit droplets",
+      "cool leaf shadows",
+      "peaceful garden",
+      "japanese home",
+      "photo background",
+      "realistic foliage",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "warm serene"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Both hands support the watering can as she smiles toward the viewer above the sunlit spray."
+    "animaCaption": "Crouching beside blooming hydrangeas along a stepping-stone path, she looks down gently while pouring shimmering water from a metal watering can. Terracotta pots, a small garden trowel, and a folded linen cloth rest near the stones. Damp soil, scattered petals, and crisp green leaves line the garden bed. A wooden veranda borders the left, lush shrubs curve right, and sunlit roofs rise softly behind. Warm afternoon light catches sparkling droplets across cool shade in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.29,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "painted metal watering can pouring bright water arcs on hydrangeas",
+        "bbox": [
+          0.54,
+          0.61,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "pair of terracotta flower pots and garden trowel on stone edge",
+        "bbox": [
+          0.64,
+          0.08,
+          0.9,
+          0.27
+        ]
+      },
+      {
+        "caption": "traditional wooden engawa veranda bathed in afternoon light on left",
+        "bbox": [
+          0.06,
+          0.01,
+          0.56,
+          0.25
+        ]
+      }
+    ]
   }
 }

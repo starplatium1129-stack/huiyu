@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shiranui_mai_sfw_b9_03",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1739,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "shiranui_mai_sfw_b9_03",
-    "title": "不知火舞 · 发簪的传承",
+    "title": "不知火舞 · 清晨木梳妆台的传承",
     "category": "日常生活",
     "characterId": "shiranui_mai",
     "outfitId": "sfw_station",
-    "description": "她的房间，她对着镜子把祖母的发簪别进发间，动作郑重；簪子的光泽映着她少见的、安静的表情——流派与家族都别在这一枚簪子上。",
-    "location": "梳妆台家传发簪盒旁",
-    "action": "她的房间，她对着镜子把祖母的发簪别进发间，动作郑重",
+    "description": "清晨薄雾未散的和室里，她端坐于温润木质梳妆台前，垂眸打开漆器木盒中的旧日装饰，神色温柔郑重。",
+    "location": "清晨和室木质梳妆台前",
+    "action": "跪坐在梳妆台前低头开启漆器锦盒，指尖轻触木盒边缘",
     "timeOfDay": "清晨",
-    "lighting": "morning_light",
-    "camera": "medium shot, over-the-shoulder view",
-    "mood": "自然日常",
+    "lighting": "清透晨光穿过障子窗格子，在漆面与榻榻米上投下整齐光影",
+    "camera": "略高斜侧广角，木镜与锦盒形成前景引导",
+    "mood": "端庄温情",
     "sceneTags": [
       "dressing_table",
       "hairpin",
@@ -29,19 +29,37 @@
       "morning_light",
       "medium_shot"
     ],
-    "promptProse": "Seen over her shoulder, Mai steadies her grandmother's hairpin and checks it in the mirror; morning light catches the ornament above its open case.",
+    "promptProse": "She kneels gracefully before a low traditional wooden vanity in a sunlit tatami room at morning, looking down with gentle focus as her fingers lift the lid of a small crimson lacquer heirloom box. On the dark lacquered tabletop sit a framed bronze-backed mirror, a boxwood comb, and a folded linen cloth resting neatly beside two ceramic scent jars. Quiet daily details include a faint reflection across the glass mirror, a stray camellia petal resting on woven straw matting, and neat silk cords coiled inside the open box tray. Shoji paper screens filter bright daylight along the left wall, while a sliding cedar closet and warm hanging scroll anchor the right background. Golden morning rays contrast against cool shaded wood panels as tiny dust specks drift in the air, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "hairpin",
-      "mirror",
-      "wooden box",
-      "medium shot",
-      "styling hair",
-      "quiet expression",
-      "morning light",
-      "over-the-shoulder view"
+      "kneeling",
+      "looking down",
+      "wooden vanity",
+      "crimson lacquer box",
+      "heirloom box",
+      "framed mirror",
+      "boxwood comb",
+      "folded linen cloth",
+      "ceramic scent jars",
+      "tatami matting",
+      "camellia petal",
+      "coiled cords",
+      "shoji paper screens",
+      "cedar sliding door",
+      "hanging scroll",
+      "Japanese room",
+      "dust motes",
+      "morning sunlight",
+      "golden rays",
+      "cool timber shadows",
+      "lacquer reflections",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "dignified calm mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -49,6 +67,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She steadies her grandmother's hairpin and checks it in the mirror above its open case."
+    "animaCaption": "She kneels before a low wooden vanity in a morning tatami room, looking down while opening a crimson lacquer box. A framed mirror, a boxwood comb, and a folded linen cloth sit beside ceramic jars in the foreground. Woven straw matting, a fallen camellia petal, and neatly coiled decorative cords enrich the quiet setting. Sunlit shoji screens brighten the left wall, while cedar doors and a hanging scroll frame the right background. Golden morning rays meet cool timber shadows in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.36,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a traditional crimson lacquer box open on the low vanity",
+        "bbox": [
+          0.6,
+          0.24,
+          0.84,
+          0.44
+        ]
+      },
+      {
+        "caption": "a sunlit shoji paper sliding screen along the left wall",
+        "bbox": [
+          0.06,
+          0.02,
+          0.62,
+          0.24
+        ]
+      },
+      {
+        "caption": "a hanging calligraphy scroll and cedar door on the right",
+        "bbox": [
+          0.08,
+          0.72,
+          0.66,
+          0.96
+        ]
+      }
+    ]
   }
 }

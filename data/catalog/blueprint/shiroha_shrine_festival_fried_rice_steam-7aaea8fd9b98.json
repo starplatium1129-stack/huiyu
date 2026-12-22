@@ -1,43 +1,97 @@
 {
   "kind": "blueprint",
   "id": "shiroha_shrine_festival_fried_rice_steam",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2572,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "shiroha_shrine_festival_fried_rice_steam",
-    "title": "鸣濑白羽 · 夏夜神社祭典的特制炒饭",
+    "title": "鸣濑白羽 · 祭典摊前的炒饭烟火",
     "category": "校园日常",
     "outfitId": "torishiro_school_uniform",
-    "description": "鸣濑神社夏日祭典红灯笼高挂的夜市前，白羽系着白色围裙在铁板灶台前专注翻炒金黄炒饭，锅气蒸腾，小脸被炉火映得微红，认真得令人莞尔。",
+    "description": "红灯笼高挂的夏夜神社祭典院落里，她坐在灶台旁的小木凳上稍作前倾，手里稳稳握着铁铲轻拌铁板上滋滋作响的金黄炒饭，热气蒸腾。",
     "location": "night festival food stall courtyard beneath strung red paper lanterns and maple trees",
-    "action": "鸣濑神社夏日祭典红灯笼高挂的夜市前，白羽系着白色围裙在铁板灶台前专注翻炒金黄炒饭，锅气蒸腾",
+    "action": "坐在祭典铁板摊后的矮木凳上微微前倾，双手握住扁平铁铲认真翻拌金黄米饭，侧目注视着热气升腾的铁板与红色灯影。",
     "timeOfDay": "夜晚",
-    "lighting": "铁板灶火与上方红纸灯笼红晕",
-    "camera": "wide medium shot",
-    "mood": "认真娇憨",
-    "promptProse": "Shiroha in an apron over her uniform expertly works a festival griddle, tossing steaming fried rice under strings of warm red lanterns.",
+    "lighting": "头顶连串朱红纸灯笼与灶台暖橙火焰照亮升腾蒸汽，与深靛色夜空及枫树暗影相映。",
+    "camera": "略高斜侧广角抓拍，将蒸汽铁板、红灯笼串与热闹祭典夜色收入画幅。",
+    "mood": "热闹、温暖、烟火",
+    "promptProse": "She sits forward on a low wooden stool behind a glowing festival food stall counter, looking down with quiet focus while turning golden fried rice across a wide iron griddle using flat metal spatulas. Glass sauce bottles, stacked paper takeout boats, and a ceramic bowl of chopped green scallions line the narrow timber shelf beside the sizzling plate. Scattered grains of rice, stray droplets of oil, and rising plumes of fragrant steam soften the weathered stall edge. Strings of red paper lanterns glow brightly along the left eaves, dark maple branches overhang the right courtyard, and misty shrine stairs vanish into the night crowd behind. Rich warm lantern fire meets deep indigo summer night air as glowing steam drifts past a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "festival stall",
-      "paper lantern",
-      "cooking griddle",
-      "holding spatula",
+      "sitting on stool",
+      "leaning forward",
+      "looking down",
+      "off-camera gaze",
+      "metal spatulas",
+      "iron griddle",
       "fried rice",
-      "steam",
-      "focused eyes",
-      "rosy cheeks",
-      "fire glow",
-      "lantern light",
-      "wide shot"
+      "cooking steam",
+      "food stall",
+      "sauce bottles",
+      "paper boats",
+      "chopped scallions",
+      "timber counter",
+      "red paper lanterns",
+      "maple branches",
+      "shrine courtyard",
+      "night festival",
+      "crowd silhouettes",
+      "warm amber glow",
+      "indigo night sky",
+      "warm and cool contrast",
+      "drifting smoke",
+      "lively atmosphere",
+      "summer night",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "festive lighting",
+      "detailed props"
     ],
-    "animaCaption": "Lantern light and food steam drift around her serious expression as she tends the festival griddle.",
+    "animaCaption": "Sitting on a low stool behind a night festival stall, she looks down intently while turning golden fried rice on a hot iron griddle with metal spatulas. Sauce bottles, stacked paper boats, and chopped scallions crowd the narrow timber counter. Warm plumes of cooking steam and tiny rice specks detail the busy prep edge. Red paper lanterns glow across the left, maple branches hang right, and misty shrine grounds fill the rear. Warm amber glow clashes cool night sky in a candid elevated wide shot.",
     "characterId": "naruse_shiroha",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.22,
+      0.29,
+      0.88,
+      0.61
+    ],
+    "mossObjects": [
+      {
+        "caption": "sizzling iron griddle covered in golden fried rice and rising steam",
+        "bbox": [
+          0.56,
+          0.56,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "string of glowing vermilion festival paper lanterns along left eaves",
+        "bbox": [
+          0.04,
+          0.02,
+          0.36,
+          0.3
+        ]
+      },
+      {
+        "caption": "glass sauce bottles and stacked paper takeout boats on wooden shelf",
+        "bbox": [
+          0.58,
+          0.06,
+          0.86,
+          0.26
+        ]
+      }
+    ]
   }
 }

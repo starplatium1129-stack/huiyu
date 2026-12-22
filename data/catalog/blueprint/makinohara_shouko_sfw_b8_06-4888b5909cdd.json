@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "makinohara_shouko_sfw_b8_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 57,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "makinohara_shouko_sfw_b8_06",
     "title": "牧之原翔子 · 毕业季的樱花坡道",
     "category": "日常生活",
     "characterId": "makinohara_shouko",
     "outfitId": "sfw_school",
-    "description": "春日坡道，她穿着制服站在纷飞的樱花里，双手背在身后微微前倾；不是告别式的伤感，而是带着神秘微笑的「后会有期」，风把花瓣吹过她的肩线。",
-    "location": "春日樱花坡道",
-    "action": "春日坡道，她穿着制服站在纷飞的樱花里，双手背在身后微微前倾",
+    "description": "春风拂面的樱花坡道旁，她轻靠在木质护栏边微微前倾，目光追随着随风打转飞舞的淡粉樱花瓣，望向坡道下方蔚蓝辽阔的海港。",
+    "location": "落满淡粉花瓣的春日海滨樱花坡道护栏旁",
+    "action": "轻靠木质护栏微微前倾，目光追随飘落花瓣望向远海。",
     "timeOfDay": "日间",
-    "lighting": "afternoon_light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "明媚通透的春日午后阳光穿过繁密花枝，在路面洒下细碎光斑",
+    "camera": "略低斜侧广角构图，拉长樱花隧道与远方海天的空间层次",
+    "mood": "明澈、轻盈、充满告别与出发的春意",
     "sceneTags": [
       "spring_path",
       "cherry_petals",
@@ -29,21 +29,39 @@
       "afternoon_light",
       "medium_shot"
     ],
-    "promptProse": "Shouko leans toward the viewer, hands behind her back, smiling hopefully as sunlit cherry petals blow across the spring slope.",
+    "promptProse": "She leans gently forward against a painted cedar guardrail along a gently sloping cherry-blossom hill road, resting both palms casually on the sunlit rail while looking out toward drifting pink petals above the distant bay. A closed pocket notebook, a small canvas pouch, and a fallen sakura branch rest along the warm wooden post cap near her elbow. Thousands of delicate pink petals pool along concrete gutter edges, dappled leaf shadows dance across asphalt, and a weathered curve mirror reflects blossoms near the turn. On the left gnarled cherry trunks arch overhead into a dense blooming canopy, while sloping tiled neighborhood roofs step down toward sparkling blue harbor water in the right background. Bright spring sunlight filters softly through translucent blossoms against crisp cool shadows as petals stream through the breeze, framed from a low-angle three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "hands behind back",
-      "leaning forward",
+      "photo background",
+      "leaning against rail",
+      "looking out",
+      "off-camera gaze",
       "cherry blossoms",
-      "hill",
-      "smile",
-      "petals",
-      "afternoon light",
-      "medium shot"
+      "sloping road",
+      "cedar guardrail",
+      "drifting petals",
+      "pocket notebook",
+      "canvas pouch",
+      "sakura branch",
+      "concrete gutter",
+      "dappled shadows",
+      "curve mirror",
+      "gnarled tree trunks",
+      "blooming canopy",
+      "tiled roofs",
+      "blue harbor",
+      "spring sunlight",
+      "cool shadows",
+      "translucent petals",
+      "breeze",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "candid framing",
+      "springtime"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -51,6 +69,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She leans toward the viewer with both hands behind her back on the spring slope."
+    "animaCaption": "She leans forward against a cedar guardrail on a cherry-blossom slope, looking out toward the bay. A pocket notebook, a canvas pouch, and a fallen sakura branch rest on the rail post. Pink petals pool along concrete gutters beside dappled asphalt shadows and a curve mirror. Gnarled cherry trunks arch overhead left, while tiled roofs descend toward sparkling water rightward. Bright spring sunlight meets cool shadows among drifting petals in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "gnarled cherry tree arching overhead in full bloom",
+        "bbox": [
+          0.09,
+          0.02,
+          0.62,
+          0.34
+        ]
+      },
+      {
+        "caption": "weathered convex curve mirror beside blooming road",
+        "bbox": [
+          0.24,
+          0.68,
+          0.66,
+          0.86
+        ]
+      },
+      {
+        "caption": "distant sparkling blue harbor below sloped rooftops",
+        "bbox": [
+          0.34,
+          0.72,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

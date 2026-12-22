@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "togawa_sakiko_r18_b9_02",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1759,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "togawa_sakiko_r18_b9_02",
-    "title": "丰川祥子 · 廉价出租屋狭窄浴缸冷水浸泡水光湿身",
+    "title": "丰川祥子 · 窄小浴室的静夜微光",
     "category": "水光湿身",
     "characterId": "togawa_sakiko",
-    "description": "打完一整天客服兼职后的冰冷水洼。祥子赤裸着身体蜷缩在泛黄狭窄的塑料小浴缸里，水龙头滴答滴答漏水。她把头埋在膝盖间，单手在微凉的水流中自虐般抽弄着自己干涩的花径，咬破嘴唇哭出声——「什么大小姐……什么钢琴天才……连给爸爸买酒的钱都拿不出来……哈啊……」",
-    "location": "没落后的廉价破旧出租屋浴室·深夜",
-    "action": "蜷缩窄小浴缸冷水浸泡，单手探入腿间自虐自抚，咬唇哭泣泪水混杂水滴",
+    "description": "深夜旧公寓狭窄的浴室里，她蜷坐在微凉的搪瓷浴缸内，双臂环抱膝前静静低头，目光凝视水面上不断滴落形成的细小同心圆。",
+    "location": "深夜冷清的旧公寓瓷砖浴室",
+    "action": "蜷坐在狭窄浴缸内低头凝视水滴涟漪，姿态安静内敛。",
     "timeOfDay": "night",
-    "lighting": "liquid_reflection_lighting",
-    "camera": "intimate vertical medium shot",
-    "mood": "湿身水光与私密自持",
+    "lighting": "顶灯暗淡发白，泛出潮湿瓷砖的冷灰反光与细微水滴高光",
+    "camera": "略高俯倾斜角广角构图，强化狭小空间与人物安静情绪",
+    "mood": "冷冽、孤寂、克制而细腻",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,23 +30,40 @@
       "cold_water",
       "water_droplets"
     ],
-    "promptProse": "After her call-center shift, Sakiko huddles in the narrow bathtub, touching herself while crying beneath the flickering fluorescent tube.",
+    "promptProse": "She curls up inside a narrow aging enamel bathtub, tucking her chin near her forearms while looking down at faint concentric ripples spreading across the still water surface. A tarnished chrome faucet dripping slowly, a plain plastic washbasin, and a worn wooden soap dish rest along the chipped porcelain ledge beside the wall. Scuffed grout lines show faint mineral stains, a half-empty shampoo pump sits crookedly on the corner rack, and a small hand mirror leans against damp white tiles. On the left a cramped painted door frame sits next to a yellowed light switch plate, while a tiny high frosted vent window reveals dark blue midnight shadows in the right background. Muted overhead fluorescent light casts pale slate shadows across wet porcelain as a single drop breaks the surface, framed from a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "adult",
-      "1girl",
-      "solo",
-      "nude",
-      "huddled",
-      "masturbation",
-      "crying",
-      "plastic bathtub",
-      "cold water",
-      "apartment",
+      "photo background",
+      "curled up",
+      "sitting in tub",
+      "looking down",
+      "off-camera gaze",
+      "enamel bathtub",
+      "still water",
+      "water ripples",
+      "chrome faucet",
+      "water drop",
+      "plastic washbasin",
+      "wooden soap dish",
+      "chipped porcelain",
+      "grout lines",
+      "pump bottle",
+      "hand mirror",
+      "white tiles",
+      "door frame",
+      "light switch",
+      "frosted vent",
+      "midnight blue",
       "fluorescent light",
-      "medium shot"
+      "slate shadows",
+      "damp surfaces",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "moody lighting"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -62,6 +79,41 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "After the call-center shift, she huddles beneath the narrow bath's flickering fluorescent tube."
+    "animaCaption": "She curls up inside a narrow enamel bathtub, looking down at slow ripples across still water. A dripping chrome faucet, a plastic washbasin, and a wooden soap dish rest on the porcelain ledge. Stained grout lines, a crooked pump bottle, and a small leaning mirror fill the damp corner. A cramped door frame sits left, while a high frosted vent opens to dark midnight rightward. Muted fluorescent light casts pale slate shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "tarnished chrome faucet dripping into still tub water",
+        "bbox": [
+          0.34,
+          0.14,
+          0.56,
+          0.3
+        ]
+      },
+      {
+        "caption": "plastic washbasin and wooden soap dish on tile ledge",
+        "bbox": [
+          0.64,
+          0.68,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "high frosted vent window showing dark midnight sky",
+        "bbox": [
+          0.1,
+          0.68,
+          0.36,
+          0.92
+        ]
+      }
+    ]
   }
 }

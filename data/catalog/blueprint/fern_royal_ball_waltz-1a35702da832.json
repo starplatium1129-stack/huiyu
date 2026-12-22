@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "fern_royal_ball_waltz",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 124,
   "createdAt": null,
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "fern_royal_ball_waltz",
-    "title": "菲伦 · 王都舞会",
+    "title": "菲伦 · 王都舞会的廊边休憩",
     "category": "奇幻",
     "characterId": "fern_frieren",
     "outfitId": "noble_ball_dress",
     "adult": false,
-    "description": "灯火辉煌的王都宫廷舞厅内，换上华丽露肩晚礼服的菲伦在悠扬的华尔兹乐曲中轻轻提起裙摆，向你微微欠身施礼，紫眸中泛着少见的娇美——「我并不擅长跳舞，如果踩到您的脚……请务必提前原谅我。那么，能请您带我跳第一支舞吗？」",
-    "location": "王都舞会大厅",
-    "action": "提着裙摆微微欠身",
+    "description": "金碧辉煌的王都舞会大厅侧廊，她安坐于雕花大理石长椅边低头轻触手中的水晶杯，背景水晶吊灯闪烁着温暖华光。",
+    "location": "华美王都舞会大厅侧廊大理石长椅旁",
+    "action": "优雅坐于大厅边缘软垫长椅上，侧头安静望向舞池闪烁的金色吊灯。",
     "timeOfDay": "night",
-    "lighting": "chandelier_light",
-    "camera": "full-body shot, slight frontal angle, complete curtsy visible",
-    "mood": "优雅从容",
+    "lighting": "巨型水晶吊灯洒下璀璨琥珀暖光，与拱窗外夜蓝庭院形成典雅对比。",
+    "camera": "略高四分之三广角抓拍，利用大理石柱与人群虚化拉出景深。",
+    "mood": "宁静、典雅、盛大舞会中的一抹从容。",
     "sceneTags": [
       "ballroom",
       "curtsy",
@@ -31,21 +31,39 @@
       "chandelier_light",
       "full_body"
     ],
-    "promptProse": "Before the waltz, she gathers the gown in both gloved hands and curtsies toward the off-frame viewer; chandelier light spreads over the violet skirt and her shy face.",
+    "promptProse": "She sits poised along a plush-cushioned marble bench near the edge of a grand royal ballroom, resting one hand beside a fluted glass of sparkling cider while looking sideways toward swirling golden light. On a gilt pedestal table close by sit a porcelain floral arrangement, a folded linen cloth, and a silver program card embossed with crest ink. Refined evening details enrich the polished parquet floor, including gleaming reflections of chandeliers, a single fallen ivory soft petal, and mist clinging outside French doors. To the left rise soaring white fluted columns framing quiet heavy alcove drapes, while vast arched windows and glittering multi-tier crystal chandeliers span across the background right. Radiant golden chandelier warmth offsets indigo moonlight filtering through tall glass as dust shimmers overhead, captured in a slightly elevated three-quarter view, candid wide shot with opulent depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "curtsy",
-      "shy",
-      "ballroom",
-      "chandelier",
-      "full body",
-      "holding skirt",
-      "both hands",
-      "chandelier light"
+      "royal ballroom",
+      "marble bench",
+      "sitting poised",
+      "looking to the side",
+      "fluted glass",
+      "sparkling cider",
+      "gilt pedestal table",
+      "white floral arrangement",
+      "folded linen cloth",
+      "silver program card",
+      "polished parquet floor",
+      "ivory soft petal",
+      "french doors",
+      "fluted white columns",
+      "heavy drapes",
+      "crystal chandeliers",
+      "arched palace windows",
+      "golden warm light",
+      "indigo moonlight",
+      "shimmering dust",
+      "elegant serenity",
+      "fantasy palace",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "opulent interior",
+      "soft bokeh lights",
+      "warm cool contrast"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "identityProseOverride": "Fern from Frieren: Beyond Journey's End, with purple hair in a formal updo, straight bangs, long sidelocks and violet eyes.",
     "identityTokensOverride": [
       "fern (sousou no frieren)",
@@ -58,6 +76,41 @@
       "purple_eyes",
       "updo"
     ],
-    "animaCaption": "She gathers the gown in both hands and curtsies toward the off-frame viewer."
+    "animaCaption": "She sits poised on a marble bench beside a grand ballroom floor, looking sideways toward glittering chandelier light. A gilt pedestal table holds white flowers, a folded linen cloth, and a silver embossed program card. Polished parquet reflections, a fallen ivory petal, and mist outside French doors refine the festive edge. White fluted columns line the left alcove, while towering arched windows and crystal chandeliers fill background right. Golden chandelier warmth balances cool night window light cleanly, shot as a slightly elevated three-quarter candid wide angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.27,
+      0.89,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "gilt pedestal table with white floral arrangement and card",
+        "bbox": [
+          0.5,
+          0.6,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "caption": "glittering multi-tier crystal chandelier overhead",
+        "bbox": [
+          0.06,
+          0.6,
+          0.34,
+          0.9
+        ]
+      },
+      {
+        "caption": "soaring white fluted column beside heavy alcove drape",
+        "bbox": [
+          0.1,
+          0.03,
+          0.68,
+          0.2
+        ]
+      }
+    ]
   }
 }

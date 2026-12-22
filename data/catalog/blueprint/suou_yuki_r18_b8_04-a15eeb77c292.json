@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "suou_yuki_r18_b8_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 803,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "仰卧被褥深嗅白衬衫手探腿心自抚，双腿大开失神高潮，眼角带泪动情喘息",
+    "action": "蜷坐柔软被褥间抱着织物微微别脸，目光望向窗台琉璃瓶。",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "cowboy shot, high angle",
+    "camera": "略高斜侧广角构图，舒展呈现柔软床铺与精致室内陈设",
     "category": "私密自持",
     "characterId": "suou_yuki",
     "coverageTags": [
@@ -17,32 +17,49 @@
       "self_control",
       "special_nsfw"
     ],
-    "description": "把政近换洗下来的成年礼服白衬衫紧紧抱在怀里。有希完全赤裸下半身躺在羽绒被中，鼻尖深吸着衬衫领口的肥皂香气，手指在湿成一片的私处急速抽送，双腿剧烈颤抖——「政近君的衬衫……政近君的味道……哈啊……好想要哥哥……全部填满我……」",
+    "description": "深夜微凉的精致闺房里，她蜷坐在厚实柔软的米白被褥中央，抱紧怀里叠得整齐的柔软织物，耳根泛红微微别过脸望向窗台静立的琉璃瓶。",
     "id": "suou_yuki_r18_b8_04",
     "kreaStyleHint": "",
-    "lighting": "silver_moonlight",
-    "location": "有希闺房大床·深夜",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "床头暖金壁灯映照米白床品与深胡桃木墙板，窗外透出清浅夜蓝",
+    "location": "深夜微光柔和的精致少女卧房大床中央",
+    "mood": "静谧、含蓄、带着一丝小秘密的柔和夜意",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "undressed_state",
-    "promptProse": "Yuki holds her brother's discarded shirt to her face while touching herself beneath the silk sheets on her canopy bed.",
+    "promptProse": "She curls softly amidst pale layered cushions on a large canopy bed late at night, hugging a neatly folded soft cotton throw against her shoulder while turning her face aside to look toward a small glass vase on the windowsill. A dim brass reading lamp, a tiny porcelain trinket tray, and an open hardcover journal rest neatly on the carved walnut nightstand. Soft folded blankets cascade loosely across the mattress corner, a pressed dried flower peeks gently from the journal pages, and delicate curtain pleats shadow the wooden floorboard. On the left dark wainscoting carries a small framed watercolor landscape, while tall arched windowpanes frame cool indigo city mist and pale moonlight in the right background. Warm amber bedside light contrasts against crisp blue night reflections along glossy wood as curtains sway softly, framed in a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "adult",
-      "bottomless",
-      "on back",
-      "holding shirt",
-      "smelling clothes",
-      "masturbation",
-      "tears",
+      "photo background",
+      "curled up",
+      "on bed",
+      "looking away",
+      "off-camera gaze",
       "canopy bed",
-      "silk sheets",
+      "pale cushions",
+      "soft blanket",
+      "folded throw",
+      "glass vase",
+      "brass lamp",
+      "trinket tray",
+      "open journal",
+      "walnut nightstand",
+      "dried flower",
+      "curtain pleats",
+      "wainscoting",
+      "watercolor print",
+      "arched window",
+      "indigo mist",
       "moonlight",
-      "cowboy shot",
-      "shirt against face"
+      "warm amber light",
+      "blue reflections",
+      "swaying curtains",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "quiet bedroom"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "self_control",
@@ -58,7 +75,42 @@
       "bare_breasts"
     ],
     "timeOfDay": "night",
-    "title": "周防有希 · 偷藏哥哥衬衫床褥深处的深情自持",
-    "animaCaption": "She holds the discarded shirt against her face above the silk sheets."
+    "title": "周防有希 · 闺房深处的微光小憩",
+    "animaCaption": "She curls among pale cushions on a large bed hugging a folded throw, looking toward a window vase. A brass reading lamp, a trinket tray, and an open journal rest on the walnut nightstand. Soft folded blankets, a pressed dried flower, and curtain pleats soften the refined bedroom corner. A framed landscape hangs left, while tall windowpanes reveal indigo mist rightward. Warm amber light meets crisp night blue in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "dim brass reading lamp and open journal on nightstand",
+        "bbox": [
+          0.52,
+          0.06,
+          0.84,
+          0.28
+        ]
+      },
+      {
+        "caption": "tall arched window overlooking misty indigo night",
+        "bbox": [
+          0.09,
+          0.68,
+          0.64,
+          0.96
+        ]
+      },
+      {
+        "caption": "framed watercolor landscape on dark wainscoting wall",
+        "bbox": [
+          0.12,
+          0.04,
+          0.42,
+          0.24
+        ]
+      }
+    ]
   }
 }

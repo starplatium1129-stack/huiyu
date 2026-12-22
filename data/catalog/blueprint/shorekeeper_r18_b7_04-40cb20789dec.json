@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "shorekeeper_r18_b7_04",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1662,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "shorekeeper_r18_b7_04",
-    "title": "守岸人 · 彼岸神殿石床上的终极回响自持",
+    "title": "守岸人 · 彼岸神殿石榻的星蝶微光",
     "category": "私密自持",
     "characterId": "shorekeeper",
-    "description": "数据与肉体彻底融合的极乐时刻。守岸人赤裸着仰躺在黑色晶石床上，蓝色长发在虚空中漂浮。手指在滚烫泥泞的私密深处急速抽弄，整个神殿的黑白蝴蝶因为她的高潮而剧烈飞舞，眼角滑落神性的泪水——「漂泊者……这具为了等待你而诞生的身体……终于……有了真正的灵魂……哈啊……」",
-    "location": "彼岸神殿黑色石榻·深夜",
-    "action": "仰卧黑晶石榻全裸自抚抽送，长发浮空蝴蝶环绕，眼角流出神性泪水绝顶痉挛",
+    "description": "深夜幽静的彼岸神殿内，她静静仰靠在微凉的黑色晶石榻上，无数淡蓝光蝶环绕，目光望向漂浮星屑。",
+    "location": "彼岸神殿深处，黑色晶石榻与流动着星光的浅水石廊",
+    "action": "静卧倚靠在黑色晶石榻上，指尖微抬触碰低飞光蝶，目光静静望向半空星尘",
     "timeOfDay": "night",
-    "lighting": "彼岸神殿幽蓝终极回响荧光与黑曜石榻柔和漫射",
-    "camera": "intimate vertical medium shot",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "幽蓝星光与发光蝶翼在漆黑石材上投下梦幻涟漪",
+    "camera": "略高的四分之三广角取景，凸显黑晶石榻与环绕光蝶的空灵层次",
+    "mood": "神圣、孤寂、梦幻而深邃的静夜",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,20 +30,36 @@
       "glowing_butterflies",
       "completely_nude"
     ],
-    "promptProse": "She fingers herself on the obsidian altar, luminous butterflies rising above her in the dark dome. Her long blue hair floats above the black stone.",
+    "promptProse": "She reclines peacefully against the smooth dark edge of a black crystal stone daybed inside a serene ethereal temple, lifting one hand slightly while looking away toward luminous pale blue butterflies drifting overhead. Shallow reflective mirror water wraps the carved pedestal base beneath floating blossoms and translucent crystalline shards. Soft drifting stardust, a folded linen cloth resting neatly by the stone rim, and a small glowing lantern sphere adorn the quiet terrace floor. Slender pale marble pillars rise silently along the left colonnade, while an infinite vaulted night horizon shimmering with distant astral bands opens across the right background. Cool iridescent cyan starlight clashes softly against deep obsidian stone shadows as luminous butterfly wings blur gently in a slightly elevated three-quarter candid wide shot with dreamy depth of field.",
     "promptTokens": [
-      "lying on black stone altar",
-      "glowing blue patterns",
-      "temple interior",
-      "ambient blue light",
-      "warm accent glow",
-      "flowing white hair",
-      "blush",
-      "intimate devotion",
-      "volumetric lighting"
+      "reclining",
+      "resting",
+      "looking away",
+      "off-camera gaze",
+      "black crystal daybed",
+      "ethereal temple",
+      "glowing butterflies",
+      "floating stardust",
+      "mirror water",
+      "crystal shards",
+      "floating petals",
+      "folded linen cloth",
+      "orb lantern",
+      "slender marble pillars",
+      "obsidian stone",
+      "astral night sky",
+      "cyan starlight",
+      "iridescent glow",
+      "deep shadows",
+      "water reflections",
+      "mystical atmosphere",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -62,6 +78,41 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Soft azure celestial patterns pulse along the obsidian dais, illuminating the Shorekeeper's radiant silver silhouette."
+    "animaCaption": "She reclines gracefully upon a smooth black crystal daybed inside a vast temple, lifting one hand while looking away at drifting glowing butterflies. Mirror-still shallow water surrounds the stone plinth beneath floating petals and pale crystal shards. A folded linen cloth, drifting stardust, and a soft orb lantern rest along the calm stone rim. Slender marble pillars frame the left colonnade while shimmering astral bands fill the deep night sky on the right. Iridescent cyan starlight gleams against dark stone shadows as luminous particles rise in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.86,
+      0.7
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing pale blue butterflies drifting above stone",
+        "bbox": [
+          0.12,
+          0.62,
+          0.44,
+          0.9
+        ]
+      },
+      {
+        "caption": "crystal shards and orb lantern by water edge",
+        "bbox": [
+          0.64,
+          0.08,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "tall marble colonnade fading into astral horizon",
+        "bbox": [
+          0.09,
+          0.04,
+          0.56,
+          0.26
+        ]
+      }
+    ]
   }
 }

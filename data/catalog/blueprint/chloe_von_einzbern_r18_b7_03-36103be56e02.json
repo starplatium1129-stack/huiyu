@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "chloe_von_einzbern_r18_b7_03",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 307,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "chloe_von_einzbern_r18_b7_03",
-    "title": "克洛伊 · 成人研修院旧泳装拉伸崩裂的更衣事故",
+    "title": "克洛伊 · 泳池更衣室长椅的午后歇息",
     "category": "更衣事故",
     "characterId": "chloe_von_einzbern",
-    "description": "偷偷试穿伊莉雅的小号旧式深蓝连体泳衣，因为身材过于凹凸有致导致胸前缝线整条崩断。小黑双手撑在更衣长椅上，泳衣胸口大敞，雪白与褐色交界的饱满胸脯完全弹跳出来，下身泳衣被卡进股沟。她坏笑着回头眨眼——「哎呀呀……被士郎看到了呢……既然弄坏了衣服，就拿你的身体来赔偿吧？」",
-    "location": "学校室内泳池更衣室·放学后",
-    "action": "撑更衣长椅塌腰回眸泳装胸线崩断双乳弹出，下摆卡股沟，吐舌坏笑挑衅",
+    "description": "放学后安静的室内泳池更衣室内，她轻靠坐在木条长椅上，侧头望向磨砂高窗透进的碧蓝光影。",
+    "location": "明亮清新的室内泳池更衣室，木条长椅与淡蓝瓷砖墙",
+    "action": "斜坐在温润木条长椅上，一手轻撑椅面，侧眸望向高窗映出的柔和波光",
     "timeOfDay": "afternoon",
-    "lighting": "cool fluorescent locker-room lights",
-    "camera": "cowboy shot, eye level",
-    "mood": "意外失控与羞赧",
+    "lighting": "高处磨砂气窗透入明亮午后光束，在淡蓝瓷砖与水渍上反射清透涟漪",
+    "camera": "略高的四分之三广角取景，凸显长椅透视与清凉更衣室氛围",
+    "mood": "轻快、调皮、带着放学后松弛感的午后",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -29,23 +29,36 @@
       "clothes_pull",
       "dark_skin"
     ],
-    "promptProse": "Adult Chloe leans over the locker bench with both hands braced on it after the swimsuit's front seam splits, looking back beneath the cool fluorescent lights.",
+    "promptProse": "She sits relaxed at a slight angle along a slatted wooden locker room bench after an afternoon swim, propping one palm lightly on the smooth plank while looking sideways toward bright ripples cast from high frosted windows. A clear sports water bottle, a neatly rolled swim kickboard, and a small plastic storage pouch rest beside her on the warm wood. Faint damp droplets, a neatly folded linen cloth, and scattered hair ties dot the clean light-blue floor tiles near her feet. Rows of pastel steel lockers stretch down the left wall, while misted glass doors leading toward the bright pool deck glow cleanly in the right background. Crisp cool pool reflections mix gently with warm afternoon sunbeams as soft moisture shimmers in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "adult",
+      "sitting on bench",
+      "leaning on hand",
+      "looking to the side",
+      "off-camera gaze",
       "locker room",
-      "navy one-piece swimsuit",
-      "torn clothes",
-      "topless",
-      "bent over",
-      "looking back",
-      "wink",
-      "hands on bench",
-      "dark skin",
-      "fluorescent lighting",
-      "cowboy shot"
+      "wooden slatted bench",
+      "steel lockers",
+      "frosted high windows",
+      "clear water bottle",
+      "foam kickboard",
+      "plastic pouch",
+      "folded linen cloth",
+      "hair ties",
+      "pale blue tiles",
+      "water droplets",
+      "misty glass doors",
+      "pool light reflection",
+      "afternoon sunlight",
+      "cool indoor light",
+      "quiet interior",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -58,6 +71,41 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Both hands brace on the locker bench as she looks back after the swimsuit seam splits."
+    "animaCaption": "She sits angled along a wooden locker room bench, leaning lightly on one hand while looking sideways toward high frosted windows. A clear water bottle, foam kickboard, and plastic pouch rest nearby on the slats. Tiny water droplets, a folded linen cloth, and loose hair ties dot the pale blue tiles below. Neat steel locker doors line the left wall while misty glass doors open toward bright pool light on the right. Crisp cool aquatic reflections contrast with soft afternoon warmth in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "rows of pastel steel locker doors on left",
+        "bbox": [
+          0.1,
+          0.04,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "foam kickboard and water bottle on wood bench",
+        "bbox": [
+          0.6,
+          0.66,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "frosted glass door glowing with bright pool light",
+        "bbox": [
+          0.12,
+          0.68,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

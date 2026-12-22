@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "togawa_sakiko_r18_b9_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1761,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
   "data": {
     "id": "togawa_sakiko_r18_b9_04",
-    "title": "丰川祥子 · 破旧公寓单薄床褥上的崩溃绝顶独奏",
+    "title": "丰川祥子 · 深夜窄室窗畔孤灯",
     "category": "私密自持",
     "characterId": "togawa_sakiko",
-    "description": "醉鬼父亲在隔壁昏睡后的寂静时刻。祥子完全赤裸地仰躺在散发着潮湿气息的薄被单上，深蓝色的长发散落一地。手指带着绝望的疯狂在滚烫泥泞的私处剧烈抽送，身体弓起剧烈痉挛，眼泪如决堤般倾泻而出——「CRYCHIC也好……睦也好……为什么要把我一个人丢在这种地狱里……哈啊……快救我……谁来救救我……」",
-    "location": "破旧出租屋单人被褥·深夜",
-    "action": "仰卧破被全裸手指狂乱抽送，蓝发如瀑散落，双腿大开失声痛哭绝顶抽搐",
+    "description": "简朴安静的深夜出租屋内，她独自斜坐于铺开的薄褥边，垂眸望着膝旁散落的乐谱手稿与昏暗台灯。",
+    "location": "深夜微光的简朴出租屋榻榻米边",
+    "action": "斜坐在简朴被褥边缘，低头安静凝视散落手稿与木箱边缘",
     "timeOfDay": "night",
-    "lighting": "透过纸窗的微弱街灯光落在榻榻米边缘，室内保留低照度暗部",
-    "camera": "intimate vertical medium shot",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "孤单的暖橙旧台灯在昏暗房间内勾勒出淡淡轮廓与长影",
+    "camera": "略高斜侧广角，突显空间孤寂感，宽画幅",
+    "mood": "沉郁安静",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,24 +30,37 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "Sakiko lies crying on the worn futon and touches herself, her indigo hair spread over the tatami while streetlight enters through the paper window.",
+    "promptProse": "She sits quietly along the edge of a thin folded futon in a modest dimly lit apartment room at night, looking down toward loose sheets of handwritten music scores spread across the floor. Nearby sit an aged wooden tea table holding a plain ceramic mug, a small brass metronome paused at rest, and a folded soft blanket tucked beside the pillow. Realistic humble details include a scuffed cardboard moving box against the baseboard, two stubby graphite pencils beside an eraser, and peeling wallpaper edges near the floor outlet. A narrow sliding window with aluminum frames occupies the left wall, while shadowed plaster walls and a closed wooden door fill the right background. Lonely warm lamp light carves soft pools against deep slate-blue shadows as faint dust floats above the pages, framed in a slightly elevated three-quarter candid wide shot with quiet depth of field.",
     "promptTokens": [
-      "adult",
-      "1girl",
-      "solo",
-      "nude",
-      "on back",
-      "spread legs",
-      "masturbation",
-      "crying",
-      "futon",
-      "tatami",
-      "streetlight",
-      "night",
-      "medium shot"
+      "sitting on futon",
+      "looking down",
+      "thin futon",
+      "handwritten music scores",
+      "scattered paper sheets",
+      "small wooden table",
+      "ceramic mug",
+      "brass metronome",
+      "folded soft blanket",
+      "cardboard moving box",
+      "graphite pencils",
+      "rubber eraser",
+      "modest apartment room",
+      "aluminum window frame",
+      "plaster wall",
+      "wooden door",
+      "floating dust",
+      "single warm lamp",
+      "deep slate shadows",
+      "low-key lighting",
+      "melancholic atmosphere",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "quiet solitude",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -63,6 +76,41 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Lying on her back with her legs parted, her indigo hair spreads over the tatami beside the worn futon and paper window."
+    "animaCaption": "She sits on the edge of a thin futon in a dim apartment room, looking down at scattered music score pages. A aged wooden table holds a ceramic mug, a brass metronome, and a folded soft blanket in the foreground. A scuffed cardboard box, two graphite pencils, and subtle wall scuffs ground the modest living space. An aluminum window frame sits on the left, while shadowed plaster walls and a door close the right background. Lonely warm desk light meets deep blue shadows in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "scattered handwritten music score sheets on the wooden floor",
+        "bbox": [
+          0.64,
+          0.42,
+          0.92,
+          0.78
+        ]
+      },
+      {
+        "caption": "a brass metronome and ceramic mug on a low wooden table",
+        "bbox": [
+          0.54,
+          0.12,
+          0.84,
+          0.36
+        ]
+      },
+      {
+        "caption": "a scuffed cardboard box resting near the left wall",
+        "bbox": [
+          0.28,
+          0.02,
+          0.62,
+          0.2
+        ]
+      }
+    ]
   }
 }

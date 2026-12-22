@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "makinohara_shouko_sfw_b8_02",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 53,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "makinohara_shouko_sfw_b8_02",
-    "title": "牧之原翔子 · 梓川家玄关与猫",
+    "title": "牧之原翔子 · 暮色玄关的橘猫问候",
     "category": "日常生活",
     "characterId": "makinohara_shouko",
     "outfitId": "sfw_school",
-    "description": "她蹲在玄关地垫上，伸出手指让橘猫「疾风」嗅闻，书包还靠在门边；夕阳从门外斜照进来，她低着头，侧脸被猫的呼吸逗得微微发笑。",
+    "description": "日落暖光斜洒的家中玄关地垫旁，她轻巧蹲下身子，微笑着伸出指尖让蓬松橘猫轻嗅，目光温柔落在小猫竖起的耳朵与尾巴上。",
     "location": "家中玄关地垫",
-    "action": "她蹲在玄关地垫上，伸出手指让橘猫「疾风」嗅闻，书包还靠在门边",
+    "action": "屈膝蹲在温暖的玄关编织地垫上，伸出右手食指让橘猫轻轻嗅闻，侧首微笑注视着小猫的胡须与脚边安静靠放的皮质书包。",
     "timeOfDay": "日落时分",
-    "lighting": "sunset",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "夕阳余晖穿过门缝与磨砂玻璃窗，在木地板、地垫与橘猫绒毛间镀上一层温暖琥珀色。",
+    "camera": "低角度斜侧广角抓拍，以贴近地面的视角捕捉人与猫咪的温柔互动。",
+    "mood": "温暖、治愈、家常",
     "sceneTags": [
       "entrance_mat",
       "crouching",
@@ -30,21 +30,41 @@
       "sunset",
       "medium_shot"
     ],
-    "promptProse": "Crouching on the entrance mat, Shouko offers a finger for the orange cat to sniff; her schoolbag rests by the sunlit doorway.",
+    "promptProse": "She crouches lightly on a woven entryway mat beside a sunlit wooden doorstep, looking down warmly at a fluffy orange tabby cat sniffing her extended fingertips. A small dark satchel leans against the wall edge, paired with a ceramic umbrella holder and a neat brass key bowl on the low cabinet. A few stray golden hairs, a slipped paper flyer, and faint scuff marks detail the tiled genkan step. A frosted glass front door glows softly on the left, wooden shelving anchors the right corridor, and a bright hallway recedes into the quiet home background. Amber sunset beams paint cozy silhouettes across cool interior shadows in a low-angle three-quarter candid wide shot, depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
       "crouching",
-      "orange cat",
-      "schoolbag",
-      "entrance",
-      "outstretched finger",
-      "gentle laugh",
-      "sunset",
-      "medium shot"
+      "looking down",
+      "off-camera gaze",
+      "extended fingers",
+      "orange tabby cat",
+      "woven entryway mat",
+      "wooden doorstep",
+      "tiled genkan",
+      "leather satchel",
+      "umbrella holder",
+      "brass key bowl",
+      "paper flyer",
+      "frosted glass door",
+      "wooden shelving",
+      "quiet hallway",
+      "japanese home",
+      "sunset light",
+      "amber glow",
+      "warm backlight",
+      "soft shadows",
+      "cat whiskers",
+      "cozy atmosphere",
+      "everyday slice of life",
+      "photo background",
+      "realistic wood",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "gentle mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -52,6 +72,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She offers a finger for the orange cat to sniff beside the schoolbag at the doorway."
+    "animaCaption": "Crouching gently on a woven entryway mat, she looks down warmly as a fluffy orange cat sniffs her extended fingers. A leather satchel leans by the doorway beside a ceramic umbrella holder and key dish. A folded paper flyer and soft tile scuffs add gentle everyday clutter. A glowing frosted door borders the left, wooden shelves line the right, and a quiet hall stretches behind. Warm sunset light softens cool shadows in a tender low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.89,
+      0.61
+    ],
+    "mossObjects": [
+      {
+        "caption": "fluffy orange tabby cat sitting attentively on woven entryway mat",
+        "bbox": [
+          0.62,
+          0.62,
+          0.9,
+          0.82
+        ]
+      },
+      {
+        "caption": "ceramic umbrella holder and leaning leather satchel near doorway",
+        "bbox": [
+          0.46,
+          0.05,
+          0.89,
+          0.26
+        ]
+      },
+      {
+        "caption": "frosted glass entryway door glowing softly with amber sunset light",
+        "bbox": [
+          0.04,
+          0.01,
+          0.56,
+          0.22
+        ]
+      }
+    ]
   }
 }

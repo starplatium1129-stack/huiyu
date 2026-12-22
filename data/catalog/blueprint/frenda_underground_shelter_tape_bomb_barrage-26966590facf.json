@@ -1,46 +1,95 @@
 {
   "kind": "blueprint",
   "id": "frenda_underground_shelter_tape_bomb_barrage",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2615,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "frenda_underground_shelter_tape_bomb_barrage",
-    "title": "芙兰达 · 废弃核掩体的胶带炸弹连环暴烈",
+    "title": "芙兰达 · 地下掩体的红光布雷",
     "category": "现代日常",
     "outfitId": "item_black_turtleneck_beret",
-    "description": "学园都市地下废弃避难所回廊内，红色警报旋转嘶鸣。芙兰达双手各夹着数卷炸药胶带与引爆器凌空后翻，嘴角勾起“结果全搞定~”的标志性狡黠狞笑，身后火光冲天。",
-    "location": "dim industrial bunker blast corridor lit by flashing red emergency sirens and smoke",
-    "action": "双手各夹着数卷炸药胶带与引爆器凌空后翻，嘴角勾起",
+    "description": "红灯闪烁、烟雾翻涌的废弃核掩体走廊中，她敏捷蹲踞在厚重防爆钢门旁的碎石地上，双手飞快缠绕起炸药胶带与引爆线。",
+    "location": "红光警报闪烁与浓烟弥漫的废弃工业掩体走廊",
+    "action": "单膝跪蹲在防爆门掩体后，低头麻利地摆弄胶带卷与引爆器，嘴角带起自信锐气",
     "timeOfDay": "夜晚",
-    "lighting": "背后剧烈爆炸的赤红烈焰与警报红光",
-    "camera": "wide dynamic action shot",
-    "mood": "狡黠狂暴",
-    "promptProse": "Frenda leaps backward through an industrial blast corridor flinging rolls of explosive tape with a triumphant, fanged smirk as explosions erupt behind her.",
+    "lighting": "顶棚红色应急警报灯切裂浓重白烟，地面火花与冷灰混凝形成剧烈反差",
+    "camera": "略低仰角侧斜广角取景，凸显压抑隧道纵深与危险动势",
+    "mood": "狂野、紧迫、地下爆破战的躁动张力",
+    "promptProse": "She kneels crouched beside a heavy scarred blast door inside a smoke-filled underground bunker corridor, looking down intently at her hands as she tapes a compact detonator beside coiled rolls of adhesive explosive tape. An open weathered metal ammo case sits beside her knees next to a scuffed steel flashlight casting a narrow beam across cracked concrete. Loose rubble chunks, tangled copper wire clippings, and scattered empty tape cores litter the dusty grated floor. Thick warning-striped pipes hug the left concrete wall, while the long shadowed corridor vanishes into rolling haze and flashing red beacons on the right. Strobe crimson emergency lighting slices sharply through slate-gray smoke as drifting ash eddies past her feet, shot from a low-angle candid wide view.",
     "promptTokens": [
+      "kneeling",
+      "crouching",
+      "looking down",
+      "off-camera gaze",
+      "scarred blast door",
       "underground bunker",
-      "blast doors",
-      "midair backflip",
-      "leaping",
-      "holding tape bombs",
-      "detonator",
-      "fanged smirk",
-      "explosion",
-      "smoke",
-      "firelight",
-      "red emergency lighting",
-      "backlit",
-      "dutch angle",
-      "wide shot"
+      "concrete corridor",
+      "adhesive tape rolls",
+      "compact detonator",
+      "metal ammo case",
+      "steel flashlight",
+      "cracked concrete",
+      "loose rubble",
+      "copper wire",
+      "empty tape cores",
+      "grated floor",
+      "warning-striped pipes",
+      "red emergency beacon",
+      "rolling smoke",
+      "crimson lighting",
+      "slate-gray haze",
+      "high contrast shadows",
+      "drifting ash",
+      "low-angle view",
+      "candid wide shot",
+      "depth of field",
+      "tense action",
+      "industrial grit"
     ],
-    "animaCaption": "Vaulting backward down the smoky bunker corridor with explosive tape rolls and a detonator in hand, she flashes a sly fanged smirk. Fiery blast light and spinning red sirens blaze behind her flying blonde hair.",
+    "animaCaption": "She kneels crouched beside a scarred blast door in a smoky bunker corridor, looking down at her hands while securing a compact detonator with adhesive tape rolls. An open metal ammo case and a scuffed flashlight rest on cracked concrete beside her. Loose rubble, clipped copper wire, and empty tape cores scatter across the grated floor. Warning-striped pipes line the left wall while a hazy corridor vanishes toward red beacons right. Crimson emergency lights cut sharply through gray smoke and drifting ash, captured in a low-angle candid wide shot.",
     "characterId": "frenda_seivelun",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open weathered metal ammo case resting on cracked concrete",
+        "bbox": [
+          0.64,
+          0.66,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "coiled rolls of adhesive tape beside clipped copper wiring",
+        "bbox": [
+          0.7,
+          0.14,
+          0.88,
+          0.34
+        ]
+      },
+      {
+        "caption": "flashing red emergency beacon mounted along the smoky right wall",
+        "bbox": [
+          0.14,
+          0.76,
+          0.38,
+          0.94
+        ]
+      }
+    ]
   }
 }

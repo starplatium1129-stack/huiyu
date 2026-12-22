@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "kuonji_alice_r18_b7_02",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1634,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kuonji_alice_r18_b7_02",
-    "title": "久远寺有珠 · 古堡天鹅爪石缸的水光湿身独奏",
+    "title": "久远寺有珠 · 雪夜古堡铸铁浴缸",
     "category": "水光湿身",
     "characterId": "kuonji_alice",
-    "description": "雕花铜镜与天鹅足铸铁浴缸。有珠赤裸着沉浸在浮着草药精油的热水中，黑发湿漉漉地贴在削瘦的锁骨前。单手在静止的水波下抚弄着自己未被任何人涉足过的密境，唇间溢出微弱却动听的娇吟——「使魔罗宾……不准看……这是魔女最隐秘的仪式……」",
-    "location": "久远寺邸顶楼浴室·暴风雪夜",
-    "action": "斜坐铸铁浴缸黑发贴湿锁骨，单手探入水底轻抚密处，黑眸微阖红晕上脸",
+    "description": "暴风雪呼啸的深夜古堡顶楼浴室内，她安静倚靠在复古铸铁爪足浴缸沿，微阖眼眸听着窗外雪落声与温暖水汽。",
+    "location": "暴风雪深夜古堡顶楼复古浴室",
+    "action": "安静靠坐在复古铸铁浴缸内壁，低头凝望温热水面与上升白雾",
     "timeOfDay": "night",
-    "lighting": "liquid_reflection_lighting",
-    "camera": "intimate vertical medium shot",
-    "mood": "湿身水光与私密自持",
+    "lighting": "昏黄黄铜壁灯与窗外冷冽雪夜蓝光交错，氛围典雅幽静",
+    "camera": "略高斜侧广角，突显古典浴缸与雪窗对比",
+    "mood": "冷艳静谧",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,23 +30,37 @@
       "steam",
       "water_droplets"
     ],
-    "promptProse": "Adult Alice reclines in the herb-filled bath and touches herself underwater. The oil lamp glimmers across the ripples and steam beside the dark stained-glass window.",
+    "promptProse": "She leans calmly against the curved rim of an antique claw-foot cast-iron bathtub atop a gothic manor during a snowy midnight, looking down peacefully at faint steam swirling above the warm still water. On a dark mahogany stool beside the tub sit a brass candle holder with a steady flame, a neatly folded linen cloth, and a fluted glass bottle of amber bath oil. Timeless moody details include frosted fern patterns creeping across mullioned glass panes, tiny condensation beads on dark wainscot panels, and soft glowing droplets clinging near the antique faucet. Dark stone fireplace moldings anchor the left wall, while swirling white snowflakes sweep past deep sapphire night windows across the right background. Warm amber candlelight contrasts delicately against icy blue blizzard light as delicate vapor rises smoothly, framed in a slightly elevated three-quarter candid wide shot with soft bokeh.",
     "promptTokens": [
-      "nude",
-      "masturbation",
-      "hand between legs",
-      "clawfoot bathtub",
-      "steam",
-      "stained glass",
-      "oil lamp",
-      "reclining",
-      "herbs",
-      "water reflection",
-      "blush",
-      "medium shot"
+      "leaning back",
+      "sitting in bathtub",
+      "looking down",
+      "antique claw-foot tub",
+      "cast-iron bathtub",
+      "gothic manor bathroom",
+      "warm still water",
+      "rising steam",
+      "mahogany stool",
+      "brass candle holder",
+      "folded linen cloth",
+      "amber oil bottle",
+      "frosted window panes",
+      "dark wainscotting",
+      "antique faucet",
+      "condensation beads",
+      "stone moldings",
+      "falling snowflakes",
+      "snowy midnight window",
+      "amber candlelight",
+      "icy blue blizzard glow",
+      "rich contrast",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "serene gothic mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -61,6 +75,41 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines in the herb-filled bath with one hand beneath the water near the dark stained-glass window."
+    "animaCaption": "She leans calmly in an antique claw-foot bathtub during a snowy night, looking down at swirling warm steam. A brass candle holder, a folded linen cloth, and an amber oil bottle rest on a mahogany foreground stool. Frosted window panes, wall condensation, and gleaming antique brass faucets enrich the gothic bath. Dark stone moldings mark the left wall, while falling snowflakes drift past blue windows on the right. Amber candlelight contrasts against icy blizzard glow in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a brass candle holder and folded linen cloth on a dark stool",
+        "bbox": [
+          0.54,
+          0.12,
+          0.88,
+          0.34
+        ]
+      },
+      {
+        "caption": "frosted mullioned windows with falling white snow outside",
+        "bbox": [
+          0.06,
+          0.66,
+          0.62,
+          0.98
+        ]
+      },
+      {
+        "caption": "an antique brass faucet glistening near gentle water steam",
+        "bbox": [
+          0.46,
+          0.54,
+          0.72,
+          0.74
+        ]
+      }
+    ]
   }
 }

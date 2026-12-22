@@ -1,42 +1,57 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_sfw_b5_06",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1409,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "看着镜中剪短的头发，膝上的手指慢慢松开。",
+    "action": "端坐在美发沙龙座椅上，安静望向侧前镜面与台面落发",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot",
+    "camera": "略高斜侧广角，镜面反射形成空间层次",
     "category": "日常生活",
     "characterId": "hayasaka_ai",
     "coverageTags": [
       "daily"
     ],
-    "description": "（辞职篇）美发沙龙，她看着镜中长发被一缕缕剪短落地，手指在膝上微微收紧又松开；镜中表情从紧绷到如释重负，是角色弧线最重的一幕。",
+    "description": "日间明亮干净的美发沙龙座椅上，她安静端坐，目光略低望向大理石台面与镜中光影，神情释然坚定。",
     "id": "hayasaka_ai_sfw_b5_06",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "soft_lighting",
-    "location": "美发沙龙座椅",
-    "mood": "自然日常、细腻表情",
+    "lighting": "柔和明亮的自然窗光与环绕镜面暖灯叠加，色调通透清爽",
+    "location": "日间明亮现代的美发沙龙座椅前",
+    "mood": "释然清醒",
     "negativeTokens": [],
     "outfitId": "sfw_short",
-    "promptProse": "Hayasaka watches the last longer strands fall in the salon mirror, relaxing her hands on her knees as the new bob frames her relieved face.",
+    "promptProse": "She sits calmly in a sleek swivel chair inside a bright modern hair salon during midday, looking slightly down toward the polished marble counter while her fingers relax neatly near her lap. In the foreground, silver styling shears, a dark carbon comb, and a small glass spray bottle rest beside a neat porcelain tray holding brass clips. Authentic salon clutter includes wisps of freshly snipped hair scattered across the light oak floor, a rolled white cotton hand cloth near the mirror edge, and a faint magazine corner tucked beneath a coaster. A tall arched mirror illuminated by soft LED rim lights fills the left wall, while sunlit indoor plants and white sheer blinds brighten the right background. Crisp natural daylight balances gentle warm mirror reflections as floating dust gleams lightly, captured in a slightly elevated three-quarter candid wide shot with clean depth of field.",
     "promptTokens": [
-      "bob cut",
-      "haircut",
-      "mirror",
-      "salon",
-      "medium shot",
-      "hands on knees",
-      "relieved expression",
-      "falling hair",
-      "sunlight",
-      "soft lighting"
+      "sitting in chair",
+      "looking down",
+      "modern hair salon",
+      "swivel chair",
+      "marble counter",
+      "silver styling shears",
+      "carbon comb",
+      "glass spray bottle",
+      "porcelain tray",
+      "brass clips",
+      "oak floor",
+      "light hair wisps",
+      "arched mirror",
+      "LED mirror light",
+      "potted indoor plants",
+      "window blinds",
+      "clean daylight",
+      "soft warm reflections",
+      "airy bright atmosphere",
+      "minimalist interior",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "calm decisive mood",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "hair_salon",
@@ -52,10 +67,45 @@
       "soft_lighting"
     ],
     "timeOfDay": "日间",
-    "title": "早坂爱 · 美发沙龙的决断",
+    "title": "早坂爱 · 美发沙龙午后决断",
     "nsfwTokens": [],
     "nsfwProse": "",
     "allowRepeatedSubject": true,
-    "animaCaption": "She watches the last longer strands fall in the salon mirror."
+    "animaCaption": "She sits calmly in a modern hair salon chair, looking slightly down toward the sleek marble counter. Silver styling shears, a dark comb, and a glass spray bottle rest cleanly across the foreground ledge. Freshly snipped hair wisps on the oak floor, brass clips, and a stray magazine add authentic realism. An illuminated arched mirror dominates the left wall, while indoor plants and sunlit blinds fill the right background. Clean midday daylight balances warm mirror light in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "silver styling shears and a glass spray bottle on marble",
+        "bbox": [
+          0.58,
+          0.14,
+          0.84,
+          0.38
+        ]
+      },
+      {
+        "caption": "a tall illuminated arched salon mirror along the left wall",
+        "bbox": [
+          0.06,
+          0.02,
+          0.62,
+          0.26
+        ]
+      },
+      {
+        "caption": "sunlit indoor plants beside white window blinds on the right",
+        "bbox": [
+          0.16,
+          0.72,
+          0.74,
+          0.98
+        ]
+      }
+    ]
   }
 }

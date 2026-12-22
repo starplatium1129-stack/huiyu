@@ -1,40 +1,57 @@
 {
   "kind": "blueprint",
   "id": "viviana_knight_chapel_candle_prayer",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 687,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "单膝跪在圣坛红毯前双手合十闭目祈祷，细剑横放膝前，千盏烛火环绕",
-    "camera": "wide shot, low angle",
+    "action": "单膝跪于暗红长毯上低头双手合十，静穆凝视膝前横放的细剑与烛光。",
+    "camera": "略低角度广角对称偏斜抓拍，突出教堂穹顶与纵深感。",
     "category": "圣堂祈愿",
     "characterId": "viviana_arknights",
     "coverageTags": [
       "iconic"
     ],
-    "description": "古老庄严的骑士大教堂圣坛前，成百上千支白烛在幽暗的穹顶下汇聚成一片金色的光海。薇薇安娜身着骑士礼装战裙，优雅地单膝跪在红毯上，双手合十抵在胸前闭目祈祷，金色的细剑横放在膝前，鹿角散发着神圣祥和的光辉——「愿烛火不熄，愿正义长存，愿我手中的剑……永远只为守护而挥动。」",
+    "description": "破晓前的哥特式大教堂内，她单膝跪在圣坛前的暗红长毯上，低头双手轻合祈祷，千盏烛火与彩窗晨光交辉。",
     "id": "viviana_knight_chapel_candle_prayer",
-    "lighting": "成百上千支烛火汇聚的金色辉光与彩绘玻璃高窗晨曦",
-    "location": "古典哥特式骑士大教堂圣坛前",
-    "mood": "庄严神圣",
+    "lighting": "无数蜡烛投出温暖金橙色光海，高耸花窗透出清冷破晓蓝光。",
+    "location": "古典哥特式大教堂圣坛前红毯旁",
+    "mood": "庄严、圣洁、安静而充满信仰力量。",
     "negativeTokens": [],
     "outfitId": "candle_knight_armor",
-    "promptProse": "Viviana kneels on one knee and joins her hands before the altar with her rapier laid horizontally ahead, candles and stained-glass morning light above the red carpet.",
+    "promptProse": "She kneels on one knee along a faded crimson carpet runner before a grand stone altar, clasping her hands softly with bowed head while looking down toward a slender rapier resting cleanly beside her. Clusters of glowing beeswax candles line brass tiered holders flanking the altar steps, alongside a small silver censer and a leather-bound prayer book. Quiet ceremonial details scatter lightly across the cold flagstones, including melted wax drippings, a folded linen cloth near her feet, and delicate drifts of cooling incense smoke. To the left rise soaring ribbed gothic pillars bathed in tall amber candle tiers, while massive stained-glass lancet windows glowing faintly with pale blue dawn light tower across the background right. Warm golden candlelight cuts brightly against deep cobalt cathedral shadows as incense threads drift upward, framed in a low-angle three-quarter view, candid wide shot with majestic depth of field.",
     "promptTokens": [
-      "kneeling",
-      "praying",
-      "rapier",
-      "cathedral",
-      "low angle",
-      "wide shot",
-      "hands joined",
-      "altar",
-      "rapier on floor",
-      "candlelight",
-      "morning light"
+      "gothic cathedral",
+      "crimson carpet runner",
+      "kneeling on one knee",
+      "head bowed",
+      "looking down",
+      "slender rapier",
+      "stone altar",
+      "beeswax candles",
+      "brass candle holders",
+      "silver censer",
+      "prayer book",
+      "melted wax",
+      "folded linen cloth",
+      "incense smoke",
+      "ribbed stone pillars",
+      "stained-glass windows",
+      "blue dawn light",
+      "golden candle glow",
+      "cobalt shadows",
+      "solemn serenity",
+      "vertical architecture",
+      "fantasy chapel",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "majestic scale",
+      "warm cool contrast",
+      "stone flagstones"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "sceneTags": [
       "church",
       "cathedral",
@@ -49,7 +66,42 @@
       "sacred"
     ],
     "timeOfDay": "破晓黎明",
-    "title": "薇薇安娜 · 骑士圣堂中的烛光祷念",
-    "animaCaption": "The rapier lies horizontally ahead of her joined hands."
+    "title": "薇薇安娜 · 骑士圣堂的烛光祷念",
+    "animaCaption": "She kneels on a crimson runner before a stone altar, hands clasped and head bowed toward a slender rapier nearby. Tiered brass holders filled with beeswax candles flank the steps beside a silver censer and prayer book. Melted wax drops, a folded linen cloth near her feet, and curling incense smoke texture the flagstones. Ribbed gothic pillars rise left, while towering stained-glass windows glow pale blue in the upper background right. Golden candlelight meets deep cobalt dawn shadows as incense rises, captured in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.32,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tiered brass candelabra covered in glowing beeswax candles",
+        "bbox": [
+          0.36,
+          0.04,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "tall stained-glass lancet windows glowing with blue dawn light",
+        "bbox": [
+          0.06,
+          0.56,
+          0.36,
+          0.9
+        ]
+      },
+      {
+        "caption": "slender rapier resting horizontally beside crimson carpet edge",
+        "bbox": [
+          0.76,
+          0.14,
+          0.88,
+          0.42
+        ]
+      }
+    ]
   }
 }

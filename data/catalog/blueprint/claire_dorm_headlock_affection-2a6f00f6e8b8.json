@@ -1,46 +1,83 @@
 {
   "kind": "blueprint",
   "id": "claire_dorm_headlock_affection",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2485,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "claire_dorm_headlock_affection",
     "characterId": "claire_kagenou",
     "outfitId": "dorm_tank_top_shorts",
-    "title": "克莱尔 · 寝室门前的惯例锁喉",
+    "title": "克莱尔 · 寝室门前的晚间叮嘱",
     "category": "姐弟日常",
-    "description": "单人宿舍房间门前，身穿黑色贴身背心的克莱尔单臂锁住席德的脖颈，凶狠微眯的紫眸近在咫尺，微喘的气息扫在对方耳畔，嘴里虽在训斥，眼角却透着浓浓的眷恋。",
-    "recommendedSize": "832x1216",
-    "location": "academy student dormitory doorway with warm wooden floor",
-    "action": "单臂锁住席德的脖颈，凶狠微眯的紫眸近在咫尺，微喘的气息扫在对方耳畔，嘴里虽在训斥",
+    "description": "傍晚的学园宿舍木质走廊内，她侧靠在半开的寝室门框边微倾身体，抱臂侧睨着门廊地板，神情带着一丝别扭的关切。",
+    "recommendedSize": "1536x960",
+    "location": "学园宿舍门前暖色木走廊",
+    "action": "侧身靠在厚重雕花门框上，手指轻扣门边木棱，目光斜望向走廊尽头透入的晚霞微光",
     "timeOfDay": "evening",
-    "lighting": "warm hallway ceiling lamp casting intimate shadows on bare shoulders",
-    "camera": "close-up",
-    "mood": "傲娇与温存",
-    "promptProse": "In a dorm doorway, athletic black-haired ponytail Claire puts someone in a close headlock with a fierce blushing glare.",
+    "lighting": "柔和的琥珀壁灯与门外夕阳余晖交织，在温润木地板上拉出修长影子",
+    "camera": "微侧四分之三宽幅构图，展现宿舍长廊与半开房门纵深",
+    "mood": "傲娇、温暖、日常亲切",
+    "promptProse": "She leans casually against the carved wooden doorframe of a dormitory doorway, looking to the side down the warm corridor with her hand resting lightly on the brass knob. A neat woven floor mat, a brass umbrella holder, and a small wall-mounted key hook frame the immediate entrance. Stray mail envelopes, a pair of dropped pens, and tiny scuff marks clutter the polished oak threshold. On the left, tall arched hallway windows bathe the wooden wainscot in golden evening dusk, while on the right, the half-open bedroom reveals a tidy study desk and soft bed shadow. Rich amber hallway sconces contrast against cool twilight shadows as dust drifts softly in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "1boy",
-      "indoors",
-      "dormitory",
-      "doorway",
-      "headlock",
-      "angry",
-      "blush",
-      "narrowed eyes",
-      "evening",
-      "ceiling light",
-      "warm lighting",
-      "three-quarter view",
-      "close-up"
+      "leaning against doorframe",
+      "looking to the side",
+      "wooden doorframe",
+      "brass doorknob",
+      "woven floor mat",
+      "umbrella holder",
+      "key hook",
+      "mail envelopes",
+      "dropped pens",
+      "oak floorboards",
+      "arched windows",
+      "evening dusk",
+      "dormitory hallway",
+      "wooden wainscot",
+      "half-open door",
+      "study desk",
+      "amber sconce light",
+      "cool twilight shadow",
+      "dust motes",
+      "warm interior",
+      "fantasy academy",
+      "everyday mood",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "animaCaption": "Catching her brother in a playful one-armed headlock at the dorm doorway, she glares up close with a fierce blush that betrays her affection. Warm hallway ceiling light casts soft shadows across her bare shoulders.",
+    "animaCaption": "She leans against a carved dormitory doorframe, looking sideways down the hall with one hand on the brass knob. A woven mat, umbrella holder, and key hook border the entrance. Stray envelopes, dropped pens, and floor scuffs clutter the oak threshold. Arched windows flood the left wall with evening light, while a tidy desk sits inside the open room on the right. Warm sconce light contrasts with cool dusk shadows in a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Brass umbrella holder and woven floor mat beside oak door",
+        "bbox": [
+          0.58,
+          0.06,
+          0.86,
+          0.26
+        ]
+      },
+      {
+        "caption": "Half-open doorway revealing tidy study desk in soft shadow",
+        "bbox": [
+          0.22,
+          0.7,
+          0.78,
+          0.94
+        ]
+      }
+    ]
   }
 }

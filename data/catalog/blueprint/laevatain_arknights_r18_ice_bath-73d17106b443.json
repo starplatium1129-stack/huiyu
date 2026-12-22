@@ -1,44 +1,61 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_r18_ice_bath",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 733,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "仰靠在冰水边缘，水汽与寒气",
+    "action": "仰靠在冰水池边缘，目光垂向浮着碎冰的水面",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate close shot",
+    "camera": "略微俯拍的四分之三广角构图，前景水汽轻柔虚化",
     "category": "成人",
     "characterId": "laevatain_arknights",
-    "description": "堆满冰块的深水浴缸内，莱万汀赤裸着健美修长的身躯仰靠在冰水边缘，滚烫的体温将周围的冰块迅速融化蒸发成阵阵白汽。她咬着下唇眼神灼热——「冰水越冷，身体里的火焰就烧得越旺……管理员，敢跳进这池冰火交加的水里，和我融为一体吗？」",
+    "description": "终末地冷色调冰浴室内，她仰靠在低温水池边缘静静休息，白雾与寒气在水面缓缓升腾。",
     "id": "laevatain_arknights_r18_ice_bath",
     "kreaStyleHint": "",
-    "lighting": "cold blue light",
-    "location": "终末地冰浴室",
-    "mood": "冷冽炽热",
+    "lighting": "顶部冷白灯槽透过薄雾洒下，水面反射清澈幽蓝光晕",
+    "location": "终末地地下冰浴室，冷灰石池与磨砂玻璃隔断",
+    "mood": "清冷、静谧、克制而带有张力",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "nipples"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Laevatain reclines with her arms along the ice-filled bath rim. Cold blue light shines through floating ice, while steam softens the dark wall behind her.",
+    "promptProse": "She reclines against the cool stone rim of a sunken ice bath pool, resting her forearms on the wet ledge while looking down at drifting frost mist over the dark water. Translucent ice blocks bob gently near her shoulder alongside a brushed metal thermometer gauge and a ceramic bowl holding mineral salt. Condensation beads across the dark slate coping, a folded linen cloth sits neatly on a dry bench, and a spare glass vial rests by the drain channel. Recessed steel wall panels and frosted vertical slats frame the left side, while steam-softened glass partitions and an arched doorway recede into the dim background on the right. Crisp overhead strips clash with icy cyan water bounce as delicate vapor curls past a slightly elevated three-quarter candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "nude",
       "reclining",
-      "ice bath",
-      "ice cubes",
-      "steam",
-      "arms on rim",
-      "blue light",
-      "close up"
+      "leaning back",
+      "looking down",
+      "off-camera gaze",
+      "stone pool rim",
+      "cold water",
+      "floating ice blocks",
+      "frost mist",
+      "rising vapor",
+      "slate tile",
+      "brushed steel gauge",
+      "ceramic salt bowl",
+      "folded linen cloth",
+      "glass vial",
+      "condensation droplets",
+      "frosted glass partition",
+      "recessed wall panels",
+      "arched doorway",
+      "cool overhead strip light",
+      "cyan water reflection",
+      "high contrast lighting",
+      "dim interior",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "quiet atmosphere"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bath",
@@ -49,6 +66,41 @@
     ],
     "timeOfDay": "夜晚",
     "title": "莱万汀 · 冰浴",
-    "animaCaption": "Both arms rest along the bath rim above the floating ice."
+    "animaCaption": "She reclines against the stone rim of a cold immersion pool, looking down at swirling mist over floating ice. Pale ice cubes drift beside a steel thermometer gauge and a small ceramic bowl of coarse salt. Beads of condensation line the wet slate ledge next to a folded linen cloth and glass vial. Dark recessed wall panels border the left side while frosted partitions and a shadowy doorway occupy the background right. Cool overhead light contrasts with cyan water reflections as pale vapor rises through a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.86,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "translucent ice blocks floating in dark water",
+        "bbox": [
+          0.56,
+          0.1,
+          0.82,
+          0.34
+        ]
+      },
+      {
+        "caption": "folded linen cloth on dry stone bench",
+        "bbox": [
+          0.64,
+          0.73,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "frosted glass partition with steel frame",
+        "bbox": [
+          0.1,
+          0.7,
+          0.56,
+          0.95
+        ]
+      }
+    ]
   }
 }

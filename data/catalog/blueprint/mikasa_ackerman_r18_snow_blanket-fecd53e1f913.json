@@ -1,47 +1,62 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_r18_snow_blanket",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 991,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "温泉池边裹单薄浴巾回眸浅笑",
+    "action": "静坐温水池边平整岩石上，目光低垂看着水面飘散的热雾与浮冰。",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "intimate medium shot, bright sunshine, steam and snow",
+    "camera": "略微抬高的四分之三广角抓拍，远山雪林与蒸汽形成层次分明的景深。",
     "category": "成人",
     "characterId": "mikasa_ackerman",
     "coverageTags": [
       "intimate"
     ],
-    "description": "雪后放晴的露天温泉池畔，阳光明媚，三笠仅裹单薄浴巾倚靠池石，红围巾垂于肩头，温热泉水浸润着她曼妙优美的人体线条，水珠顺着精致锁骨滚落，雪景阳光映衬下双颊绯红。",
+    "description": "雪后放晴的清晨，她倚坐在积雪环绕的天然石砌温泉池畔，低头看着温热池水升起的白雾与水面落雪。",
     "id": "mikasa_ackerman_r18_snow_blanket",
     "kreaStyleHint": "",
-    "lighting": "雪地天然反光与晨阳金辉",
-    "location": "露天温泉雪景",
-    "mood": "雪泉柔情",
+    "lighting": "清冽清晨阳光照耀白雪反射冷白柔光，温热蒸汽中透出金色微光。",
+    "location": "雪后放晴的天然露天岩砌温水池畔",
+    "mood": "凛冽与温暖并存、澄澈而宁静的冬日晨光。",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "bath_towel",
-    "promptProse": "Mikasa leans on the pool stone, holding her towel at her chest and smiling back, red scarf over her shoulders. Sun and snow-reflected light brighten the steam.",
+    "promptProse": "She sits peacefully along a dark boulder at the rim of a steaming stone thermal pool, dipping her fingertips toward the warm water while looking down at the rippling surface. Nearby rest a cedar wooden bucket, a folded linen cloth stacked on a dry flat rock, and a bamboo water ladle laid across a mossy curb stone. Natural winter details gather close by, including glistening patches of fresh snow, wet stone droplets darkening the rim, and a stray fallen pine needle floating across the pool. To the left extends a rustic bamboo privacy fence capped with thick powder snow, while snow-laden cedar branches and distant sunlit mountain peaks rise in the right background. Crisp morning sun cuts through rising thermal vapor to create blue snow shadows against golden steam highlights, captured in a slightly elevated three-quarter view, candid shot with soft depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "wet towel",
-      "leaning",
-      "looking back",
-      "red scarf",
-      "hot spring",
-      "snow",
-      "holding towel",
-      "smile",
-      "snow reflections",
-      "sunlight",
-      "soft lighting"
+      "outdoor stone pool",
+      "thermal spring",
+      "snowy morning",
+      "sitting on boulder",
+      "looking down",
+      "warm water",
+      "rising steam",
+      "cedar wooden bucket",
+      "folded linen cloth",
+      "bamboo ladle",
+      "fresh snow",
+      "wet dark stone",
+      "pine needles",
+      "bamboo fence",
+      "snow-laden cedars",
+      "distant mountain peaks",
+      "clear winter sky",
+      "cool blue shadows",
+      "golden steam light",
+      "water ripples",
+      "tranquil winter mood",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "natural rock texture",
+      "photo background",
+      "crisp morning air",
+      "steam haze"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "hot_spring",
@@ -57,7 +72,42 @@
       "daylight"
     ],
     "timeOfDay": "清晨",
-    "title": "三笠 · 雪霁晴空露天温泉单薄浴巾",
-    "animaCaption": "She holds the towel at her chest with the scarf over her shoulders."
+    "title": "三笠 · 雪霁晴空的露天岩池",
+    "animaCaption": "She sits on a dark boulder beside a steaming outdoor stone pool, looking down as her fingers trace warm ripples. A cedar bucket, a folded linen cloth on a flat rock, and a bamboo ladle sit cleanly nearby. Fresh snow patches, wet stone droplets, and drifting pine needles bring winter texture to the pool rim. A snow-capped bamboo fence anchors the left, while cedar branches and bright mountain peaks rise across the background right. Morning sun illuminates rising steam against cool blue snow shadows, shot as a slightly elevated three-quarter candid wide frame.",
+    "mossCharacterBox": [
+      0.18,
+      0.27,
+      0.87,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "cedar wooden bucket with bamboo ladle on flat rock",
+        "bbox": [
+          0.58,
+          0.62,
+          0.78,
+          0.8
+        ]
+      },
+      {
+        "caption": "folded linen cloth resting on snow-dusted boulder",
+        "bbox": [
+          0.64,
+          0.12,
+          0.76,
+          0.25
+        ]
+      },
+      {
+        "caption": "snow-capped rustic bamboo privacy fence",
+        "bbox": [
+          0.14,
+          0.03,
+          0.54,
+          0.19
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "ereshkigal_underworld_throne_lancer",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 264,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "ereshkigal_underworld_throne_lancer",
-    "title": "埃列什基伽勒 · 冥界王座的孤独女王",
+    "title": "埃列什基伽勒 · 冥界王座的孤影",
     "category": "战斗高光",
     "characterId": "ereshkigal_fate",
-    "description": "幽蓝的灵魂之火在无垠的黑暗里漂浮，埃列什基伽勒端坐在巨大的王座上，金色的长发与王冠在幽光里泛着冷冽的美。枪型宝具发热神殿（Meslamtaea）立在身侧，她俯视着来客，红瞳里盛着千年孤独——「欢迎来到冥界。这里……就是我的全部国土。觉得阴森的话，现在退出还来得及哦。」",
+    "description": "永夜笼罩的库萨尔石殿深处，她端坐在高耸的黑曜石王座上，一手轻抚身侧立着的金纹长枪，另一手搭在雕花扶手上，目光沉静地望向幽蓝石灯。",
     "location": "冥界库萨尔王座厅",
-    "action": "端坐王座，一手轻扶立在身侧的枪型宝具发热神殿，另一手放扶手上",
+    "action": "端坐于黑曜石王座之上，一手轻握倚在身侧的长枪杆身，另一手自然搭在冷硬石质扶手上，偏首望向大殿侧面摇曳的灵魂灯火。",
     "timeOfDay": "冥界永夜",
-    "lighting": "冥界赤红神殿熔岩辉光与黄金权杖极光",
-    "camera": "wide shot",
-    "mood": "孤独女王、幽美威严",
+    "lighting": "幽蓝灵火与低矮青铜火盆交相辉映，照亮粗糙石纹与悬浮尘埃，衬托深邃黑曜石阴影。",
+    "camera": "低角度宏伟斜侧广角构图，凸显王座高度与殿堂压迫感。",
+    "mood": "庄严、孤寂、神圣",
     "sceneTags": [
       "underworld_throne",
       "sitting_upright",
@@ -29,22 +29,41 @@
       "soul_fire_light",
       "wide_shot"
     ],
-    "promptProse": "She sits upright amid floating blue soul-fire, one hand steadying Meslamtaea on the floor and the other resting on the throne arm.",
+    "promptProse": "She sits upright upon a towering obsidian throne carved with geometric reliefs, looking to the side toward a drifting row of pale blue spirit flames while resting one hand against the shaft of a tall gilded spear beside her. Two iron braziers, an ancient stone tablet, and a small brass lantern rest along the stepped dais at her feet. Fractured slate pebbles, thin windblown dust, and faded gold leaf flakes litter the worn dark stone stairs. Fluted sandstone pillars rise steeply on the left, a glowing teal chasm cuts past the right colonnade, and immense shadowed arches disappear into the high background. Cold spectral blue glow collides with warm bronze firelight as embers swirl through a dramatic low-angle three-quarter wide shot.",
     "promptTokens": [
-      "sitting on underworld throne",
-      "holding golden spear",
-      "red flowers",
-      "golden crown",
-      "glowing runes",
-      "magical spear",
-      "red cavern glow",
-      "volumetric lighting",
-      "majestic aura",
-      "golden highlights",
-      "stalactites"
+      "sitting on throne",
+      "looking to the side",
+      "off-camera gaze",
+      "resting hand",
+      "obsidian throne",
+      "gilded spear",
+      "geometric carvings",
+      "iron braziers",
+      "spirit flames",
+      "stone tablet",
+      "brass lantern",
+      "stepped dais",
+      "slate pebbles",
+      "blown dust",
+      "fluted pillars",
+      "teal chasm",
+      "shadowed arches",
+      "underworld hall",
+      "cavernous ceiling",
+      "spectral blue light",
+      "warm bronze firelight",
+      "dramatic contrast",
+      "swirling embers",
+      "ancient stonework",
+      "low-angle wide shot",
+      "three-quarter view",
+      "vertical composition",
+      "depth of field",
+      "mythic fantasy",
+      "monumental scale"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1024x1536",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -55,6 +74,41 @@
       "iconic",
       "signature"
     ],
-    "animaCaption": "Luminescent underworld runes and radiant spear-light crown her sovereign figure upon the obsidian throne."
+    "animaCaption": "Seated on a tall obsidian throne with geometric carvings, she looks to the side at floating spirit flames while resting one hand on a gilded spear. Iron braziers, a carved tablet, and a brass lantern sit on the stepped dais. Loose slate chips, fine dust, and worn stone seams mark the ancient stairs. Massive pillars line the left, a teal glow emerges beyond the right edge, and cavernous arches rise high behind. Blue spectral light meets warm bronze fire as sparks drift in a low-angle wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.29,
+      0.84,
+      0.71
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall ornate gilded spear resting beside the obsidian throne",
+        "bbox": [
+          0.18,
+          0.68,
+          0.82,
+          0.81
+        ]
+      },
+      {
+        "caption": "glowing bronze iron brazier on the left stone dais step",
+        "bbox": [
+          0.68,
+          0.08,
+          0.9,
+          0.27
+        ]
+      },
+      {
+        "caption": "ancient carved stone tablet resting near the bottom right stairs",
+        "bbox": [
+          0.74,
+          0.75,
+          0.92,
+          0.92
+        ]
+      }
+    ]
   }
 }

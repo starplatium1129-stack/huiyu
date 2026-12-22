@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "utaha_nsfw_desk_manuscript_rear",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1437,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "utaha_nsfw_desk_manuscript_rear",
-    "title": "霞之丘诗羽 · 稿纸桌上的截稿日",
+    "title": "霞之丘诗羽 · 截稿深夜的稿纸书桌",
     "category": "成人私密",
     "characterId": "kasumigaoka_utaha",
-    "description": "截稿日的压力被她转化成了完全不同的东西。诗羽双手撑在铺满稿纸的书桌上，黑丝长腿绷直，裙裾堆在腰际。她微微侧过头，红瞳水雾弥漫——「哈啊……这、这一段要写进书里哦……题目就叫……《被后辈欺负的学姐的一夜》……」",
+    "description": "深夜台灯微明的公寓书房内，她前倾倚靠在堆满打印稿纸的木质书桌边，指尖轻夹黑金钢笔在页边圈注修改，目光专注而沉着地停留在稿行之间。",
     "location": "公寓书房稿纸桌",
-    "action": "撑稿纸桌塌腰翘臀更衣整理受力，黑丝裤袜撕裂勒出肉痕，红瞳含水回眸戏谑喘息",
+    "action": "微微倚靠在铺满手稿的宽大书桌边缘，手持钢笔在打印稿上细致划出修改线，目光沉稳聚焦在散发台灯暖光的纸面上。",
     "timeOfDay": "截稿深夜",
-    "lighting": "书房台灯暖光洒在稿纸与肌肤",
-    "camera": "horizontal POV, leaning over manuscript desk, arched spine, torn black pantyhose, looking back",
-    "mood": "截稿发情、毒舌逞强",
+    "lighting": "暖黄护眼台灯汇聚成明亮光圈照亮稿纸与咖啡杯，四周书架与落地窗沉入清冷深蓝夜色。",
+    "camera": "略高斜侧广角抓拍，利用层叠稿纸与台灯明暗勾勒深夜创作氛围。",
+    "mood": "专注、知性、静谧",
     "sceneTags": [
       "nsfw",
       "bent_over",
@@ -27,24 +27,42 @@
       "exposed_pussy",
       "papers"
     ],
-    "promptProse": "Utaha braces both hands on the manuscript-covered desk and looks back over her shoulder with her skirt raised beneath the desk lamp.",
+    "promptProse": "She leans calmly forward against the edge of a broad wooden study desk during a late-night deadline, looking down intently at printed manuscript pages while holding a sleek black fountain pen. A dark ceramic mug of black coffee, a brass gooseneck desk lamp, and a neat stack of corrected chapter drafts sit beside a closed laptop. Crumpled outline sheets, bright sticky notes, and a small bottle of ink create realistic midnight writer clutter across the oak top. Tall bookshelves packed with paperbacks anchor the left wall, a dark rain-dusted window frames the right, and soft recessed gloom fills the quiet apartment background. Warm amber lamplight clashes sharply against cool midnight blue shadows in a slightly elevated three-quarter candid wide shot, depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "bent over",
-      "hands on desk",
-      "arched back",
-      "looking back",
-      "manuscript",
-      "desk",
-      "indoors",
-      "night",
-      "desk lamp",
-      "warm lighting",
-      "pov",
-      "cowboy shot"
+      "leaning on desk",
+      "leaning forward",
+      "looking down",
+      "off-camera gaze",
+      "fountain pen",
+      "manuscript pages",
+      "study desk",
+      "coffee mug",
+      "brass desk lamp",
+      "closed laptop",
+      "chapter drafts",
+      "crumpled notes",
+      "sticky notes",
+      "ink bottle",
+      "packed bookshelves",
+      "night window",
+      "apartment study",
+      "late night",
+      "amber lamplight",
+      "midnight blue shadows",
+      "high contrast",
+      "writer clutter",
+      "intellectual mood",
+      "photo background",
+      "realistic paper",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cinematic night"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -61,6 +79,41 @@
       "ass",
       "blush"
     ],
-    "animaCaption": "Bracing both hands on scattered manuscripts with her back arched, she hikes her skirt over torn black pantyhose and crotchless panties. Warm night lamplight catches her flushed, teasing glance back."
+    "animaCaption": "Leaning forward against a wooden study desk at night, she looks down intently at printed manuscript pages while holding a black fountain pen. A dark coffee mug, a brass desk lamp, and stacked draft chapters rest beside a closed laptop. Crumpled notes, sticky tabs, and an ink bottle clutter the busy writing surface. Packed bookshelves climb the left, a dark night window sits right, and deep shadow recedes behind. Amber lamplight cuts cool midnight shadows in a focused elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.29,
+      0.89,
+      0.61
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass gooseneck desk lamp illuminating stacked manuscript pages and pen",
+        "bbox": [
+          0.44,
+          0.6,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "dark ceramic coffee mug beside crumpled notes and ink bottle",
+        "bbox": [
+          0.6,
+          0.08,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "tall wooden bookshelves tightly packed with paperbacks on left",
+        "bbox": [
+          0.04,
+          0.01,
+          0.56,
+          0.24
+        ]
+      }
+    ]
   }
 }

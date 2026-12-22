@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "raphtalia_sfw_b6_01",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1563,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "raphtalia_sfw_b6_01",
-    "title": "拉芙塔莉雅 · 晨训后的擦剑",
+    "title": "拉芙塔莉雅 · 晨曦营地的长剑保养",
     "category": "日常生活",
     "characterId": "raphtalia",
     "outfitId": "sfw_travel",
-    "description": "营地清晨，她坐在木桩上保养爱剑，耳朵随着远处的鸟鸣轻轻转动；擦完收剑入鞘，尾巴满足地晃了一下——剑士的日常从保养开始。",
+    "description": "鸟鸣清脆的清晨林间营地中，她安静坐在粗圆的木桩上，双手握着沾油软布细细擦拭横置膝上的长剑剑身，神情认真而柔和。",
     "location": "清晨营地木桩旁",
-    "action": "营地清晨，她坐在木桩上保养爱剑，耳朵随着远处的鸟鸣轻轻转动",
+    "action": "端坐在露水未干的营地圆木桩上，将长剑平放膝前，双手捏着折叠棉布仔细擦亮钢面，耳尖微动倾听林间早鸟。",
     "timeOfDay": "清晨",
-    "lighting": "dawn_light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "淡金色晨光穿透松枝薄雾斜落营地，在钢制剑刃与沾露草梢间闪出清冷反光。",
+    "camera": "略低斜侧广角构图，兼顾木桩细节、剑身反光与后方林间帐篷。",
+    "mood": "踏实、宁静、坚韧",
     "sceneTags": [
       "sitting",
       "tree_stump",
@@ -31,21 +31,41 @@
       "dawn_light",
       "medium_shot"
     ],
-    "promptProse": "Seated on the stump, she holds the sword hilt and wipes the blade with her other hand, ears turned toward morning birds.",
+    "promptProse": "She sits upright upon a thick cut tree stump inside a quiet morning forest camp, looking down intently while wiping the flat blade of a steel sword across her lap with a folded oiled cloth. A small glass oil flask, a leather scabbard resting upright, and a rough sharpening stone sit cleanly on the flat bark edge beside her. Damp wood chips, flattened fern fronds, and cold gray ashes from last night's fire ring dot the clearing floor. A pitched canvas tent anchors the left edge, sunlit birch trunks rise on the right, and hazy pine forest fills the calm background. Crisp golden morning rays pierce cool blue forest mist as drifting dew glints across a low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "sword",
-      "cleaning",
-      "sitting",
-      "stump",
-      "camp",
-      "dawn",
-      "holding sword",
-      "cloth",
-      "dawn light",
-      "medium shot"
+      "sitting on stump",
+      "looking down",
+      "off-camera gaze",
+      "polishing sword",
+      "steel blade",
+      "folded oiled cloth",
+      "tree stump",
+      "oil flask",
+      "leather scabbard",
+      "whetstone",
+      "wood chips",
+      "dewy ferns",
+      "cold ashes",
+      "canvas tent",
+      "birch trunks",
+      "pine forest",
+      "morning mist",
+      "golden dawn rays",
+      "cool blue shade",
+      "metallic glint",
+      "quiet camp",
+      "fantasy wilderness",
+      "focused mood",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "natural light",
+      "crisp reflections",
+      "serene morning"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -56,6 +76,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One hand holds the sword hilt while the other wipes its blade, ears following distant birds."
+    "animaCaption": "Sitting on a thick tree stump in a morning forest camp, she looks down calmly while polishing a steel sword with a folded oiled cloth. A glass oil flask, a leather scabbard, and a whetstone rest nearby on the stump edge. Wood chips, dewy ferns, and cool fireplace ashes clutter the dirt clearing. A canvas tent sits on the left, sunlit birch trees rise right, and misty pines fill the rear. Warm dawn beams slice cool shade in a quiet low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.31,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "glass oil flask and whetstone resting beside leather scabbard on stump",
+        "bbox": [
+          0.6,
+          0.64,
+          0.88,
+          0.85
+        ]
+      },
+      {
+        "caption": "weathered canvas camp tent pitched beneath misty left pines",
+        "bbox": [
+          0.18,
+          0.02,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "cold stone-ringed campfire ashes scattered on damp earth",
+        "bbox": [
+          0.74,
+          0.14,
+          0.92,
+          0.32
+        ]
+      }
+    ]
   }
 }

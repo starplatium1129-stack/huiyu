@@ -1,46 +1,84 @@
 {
   "kind": "blueprint",
   "id": "belfast_harbor_walk",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2071,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "belfast_harbor_walk",
-    "title": "贝尔法斯特 · 港口散步",
+    "title": "贝尔法斯特 · 午后码头的海风小憩",
     "category": "港区日常",
     "outfitId": "harbor_coat",
-    "description": "短暂休息时，贝尔法斯特沿码头慢行。她把手放在大衣口袋里，看海鸟掠过停泊的船只。",
-    "location": "港口码头",
-    "action": "沿码头走并望向海鸟",
+    "description": "午后微风轻拂的港口石砌码头上，她轻倚在厚重的铸铁系缆柱旁，微微抬头望向碧蓝海面上盘旋飞翔的海鸟。",
+    "location": "港口石砌码头系缆柱旁",
+    "action": "微侧身倚靠在铸铁系缆柱边缘，双手轻搭在粗麻缆绳旁，目光斜望向远方翱翔的海鸥",
     "timeOfDay": "午后",
-    "lighting": "薄云下的海面反光",
-    "camera": "cowboy shot",
-    "mood": "闲适",
-    "promptProse": "Belfast walks along the pier with her hands in her coat pockets, watching seabirds pass above the moored ships.",
+    "lighting": "午后明亮海光与波浪粼粼的反光交错，将石板码头映照得通透清爽",
+    "camera": "略低角度的四分之三宽幅构图，拉出栈桥、海面与天空留白",
+    "mood": "明朗、舒展、微风徐来",
+    "promptProse": "She leans comfortably against a heavy cast-iron mooring bollard along a sunlit stone harbor pier, looking away across the sparkling bay where white seabirds glide effortlessly. Thick coiled hemp rope, a painted wooden cargo crate, and a brass dockside lantern rest neatly along the weathered pier edge. Stray salt puddles, tiny barnacle shells, and windblown paper stubs clutter the cracked granite flagstones near her feet. On the left, calm azure harbor water laps against docked wooden hulls, while on the right, red-brick customs warehouses and tall cranes rise into bright afternoon clouds. Crisp sunlit reflections contrast with cool dockside shadows as fine sea spray and distant sails drift in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "harbor",
-      "pier",
-      "walking",
-      "hands in pockets",
-      "looking up",
-      "gentle smile",
-      "seabirds",
-      "moored ships",
-      "ocean",
-      "cloudy sky",
-      "soft sea reflection",
-      "overcast light",
+      "leaning",
+      "looking away",
+      "iron bollard",
+      "stone pier",
+      "coiled hemp rope",
+      "wooden crate",
+      "dockside lantern",
+      "salt puddles",
+      "barnacle shells",
+      "granite flagstones",
+      "azure harbor",
+      "docked hulls",
+      "brick warehouses",
+      "port cranes",
+      "gliding seagulls",
+      "afternoon sunlight",
+      "cool dock shadows",
+      "sea breeze",
+      "bright clouds",
+      "distant sails",
+      "maritime atmosphere",
+      "crisp daylight",
+      "low-angle wide shot",
       "three-quarter view",
-      "cowboy shot"
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Strolling along the pier with gloved hands tucked inside her coat pockets, she watches seabirds glide past the moored ships. Soft overcast light shimmers off the calm harbor water behind her.",
+    "animaCaption": "She leans against a cast-iron bollard along a stone harbor pier, looking away toward gliding white seabirds. Coiled hemp rope, a wooden crate, and a dockside lantern sit nearby. Salt puddles, barnacle shells, and stray scraps clutter the granite slabs. Calm blue water borders docked hulls on the left, while brick warehouses and cranes fill the right background. Bright afternoon sun contrasts with cool pier shadows across gentle sea breeze in a low-angle three-quarter wide shot.",
     "characterId": "belfast_azur",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Thick coiled hemp rope and weathered wooden cargo crate",
+        "bbox": [
+          0.56,
+          0.66,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "Docked wooden hulls reflecting across azure harbor water",
+        "bbox": [
+          0.22,
+          0.04,
+          0.72,
+          0.28
+        ]
+      }
+    ]
   }
 }

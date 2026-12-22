@@ -1,41 +1,93 @@
 {
   "kind": "blueprint",
   "id": "nanami_convenience_store_night_shift_end_sigh",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2606,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "nanami_convenience_store_night_shift_end_sigh",
-    "title": "青山七海 · 便利店深夜换班的揉肩微笑",
+    "title": "青山七海 · 深夜便利店外的微凉歇息",
     "category": "现代日常",
     "outfitId": "suimei_school_uniform",
-    "description": "深夜空荡荡的便利店门前，白炽灯照亮结霜的玻璃橱窗。刚刚结束超长打工换下工装的七海轻轻揉捏着酸痛的肩膀，看见前来接她的你，眼神里满是释怀与纯粹的温柔。",
-    "location": "outside a brightly lit convenience store entrance at quiet midnight with glowing glass windows",
-    "action": "刚刚结束超长打工换下工装的七海轻轻揉捏着酸痛的肩膀，看见前来接她的你",
+    "description": "午夜安静的便利店玻璃门外，她靠着金属栏杆轻揉酸痛的肩膀，侧头望向路灯下的空旷街道。",
+    "location": "深夜灯火通明的便利店门外，反光柏油路面与静谧街角",
+    "action": "背靠金属护栏稍微歇息，一手轻按肩颈，侧目望向路灯照亮的静谧夜街",
     "timeOfDay": "夜晚",
-    "lighting": "便利店橱窗倾泻而出的白炽明光与夜色反差",
-    "camera": "cowboy shot",
-    "mood": "坚强温柔",
-    "promptProse": "Nanami rests a hand on her tired shoulder outside the glowing convenience store after a long shift, smiling softly as she recognizes the approaching viewer.",
+    "lighting": "店内冷白荧光与门外暖橙路灯在湿润地面上交错映照",
+    "camera": "略低的四分之三广角取景，拉伸便利店玻璃橱窗与寂静街道纵深",
+    "mood": "微倦、真实、带着安心释然的深夜日常",
+    "promptProse": "She leans gently back against a brushed steel guardrail outside a brightly lit convenience store at midnight, resting one hand on her shoulder while looking sideways down the empty street. A small canned warm drink sits beside her canvas tote atop a concrete bollard near the automatic glass doors. Stray flyers in a plastic rack, a damp umbrella stand, and faint floor scuffs mark the pale sidewalk tiles. Illuminated snack shelves and neat magazine racks glow crisply behind the glass on the left, while dark parked bicycles and an amber streetlamp recede into the quiet right background. Cool fluorescent storefront light contrasts vividly with warm sodium street glow as passing moths circle softly in a slightly low three-quarter candid wide shot with realistic depth of field.",
     "promptTokens": [
+      "leaning against rail",
+      "resting",
+      "looking to the side",
+      "off-camera gaze",
       "convenience store",
-      "illuminated windows",
-      "holding bag",
-      "massaging shoulder",
-      "relieved smile",
-      "tired smile",
-      "bright store lighting",
-      "night city",
-      "cowboy shot"
+      "glowing glass storefront",
+      "steel guardrail",
+      "concrete bollard",
+      "warm drink can",
+      "canvas tote bag",
+      "umbrella stand",
+      "magazine rack",
+      "parked bicycles",
+      "amber streetlamp",
+      "empty night street",
+      "asphalt pavement",
+      "sidewalk tiles",
+      "fluorescent interior light",
+      "warm sodium streetlight",
+      "cool warm color contrast",
+      "midnight atmosphere",
+      "slightly low angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Storefront fluorescent light spills across the night sidewalk, highlighting her hardworking smile.",
+    "animaCaption": "She leans lightly against a steel rail outside a glowing midnight convenience store, rubbing her shoulder while looking sideways down the quiet road. A warm drink can and canvas tote rest on a low concrete post near the glass doors. A flyer rack, empty umbrella stand, and pale sidewalk marks clutter the entrance edge. Brightly lit snack aisles shine behind the glass on the left while parked bicycles and an amber streetlamp fade into the dark right street. Cool white store light contrasts with warm streetlamp glow in a slightly low three-quarter candid wide shot.",
     "characterId": "aoyama_nanami",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing glass convenience store front with shelves",
+        "bbox": [
+          0.1,
+          0.04,
+          0.72,
+          0.3
+        ]
+      },
+      {
+        "caption": "parked bicycles beside amber streetlamp",
+        "bbox": [
+          0.28,
+          0.7,
+          0.78,
+          0.96
+        ]
+      },
+      {
+        "caption": "concrete bollard holding warm drink can",
+        "bbox": [
+          0.64,
+          0.64,
+          0.88,
+          0.82
+        ]
+      }
+    ]
   }
 }

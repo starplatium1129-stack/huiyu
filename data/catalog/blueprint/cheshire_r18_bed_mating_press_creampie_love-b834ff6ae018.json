@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "cheshire_r18_bed_mating_press_creampie_love",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1098,
   "createdAt": null,
-  "updatedAt": "2026-11-22T03:21:23.951428600+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "cheshire_r18_bed_mating_press_creampie_love",
-    "title": "柴郡 · 指挥官寝室大床半裹半透真丝粉纱睡裙与猫咪撒娇深抚",
+    "title": "柴郡 · 深夜寝室软毯上的安静依恋",
     "category": "深层欢愉",
     "characterId": "cheshire_azur",
     "outfitId": "pink_silk_negligee",
     "coverageTags": [
       "intimate_embrace"
     ],
-    "description": "指挥官寝室宽大柔软的纯白大床被褥间，全裸的柴郡身上仅裹着一袭薄如蝉翼的半透明粉白真丝吊带睡裙（sheer negligee）。如晨雾般的透光粉纱若隐若现贴在她极其丰满肉感的白皙娇躯上，饱满宏伟的巨大双峰与粉嫩乳晕呼之欲出。她像只粘人的温顺小猫咪般侧卧蜷缩在松软枕席间，头顶毛茸茸的猫耳发箍软软耷拉。柴郡双手一手托按着自己沉甸甸的玉乳揉抚，另一只小手在薄纱下摆深处缓慢而深情地自我抚弄，甜美小脸红透如熟苹果，眼角泛着感动幸福的泪光，把头埋在松软枕头间满足娇哼——「哈啊……好舒服……只要想着亲爱的……柴郡就觉得自己是世界上最幸福的小猫了喵……！」",
-    "location": "指挥官寝室宽大双人床纯白被褥正中央",
-    "action": "侧卧大床半裹半透粉纱睡裙若隐若现，猫耳轻耷，双手托胸与下身深层自抚，含泪撒娇娇喘",
+    "description": "深夜柔光弥漫的卧房大床上，她侧倚在蓬松的纯白软毯间低头轻抚怀中抱枕，暖黄床头灯映出安心柔和的轮廓。",
+    "location": "铺有纯白软毯的宽大卧房床铺中央",
+    "action": "侧卧于蓬松软毯与靠枕间，双手轻抱毛绒软枕，低垂眼眸安静小憩。",
     "timeOfDay": "深夜",
-    "lighting": "床头暖橙壁灯洒在纯白丝绸与半透明粉纱轻裹雪肌上的温馨浪漫光芒",
-    "camera": "from side, wide shot",
-    "mood": "极乐沉沦",
+    "lighting": "暖杏色床头灯柔和扩散，在褶皱床单与窗帘间投下温柔浅影。",
+    "camera": "略高四分之三角度广角抓拍，保持宁静舒展的构图。",
+    "mood": "柔软、安心、带着猫咪般慵懒撒娇的夜意。",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -36,25 +36,38 @@
       "teary_eyes",
       "heavy_blush"
     ],
-    "promptProse": "Viewed from the side across a soft white bed lit by a warm orange bedside lamp, Cheshire curls affectionately into the pillows with glistening tears and rosy cheeks.",
+    "promptProse": "She reclines softly on her side across a wide mattress draped in a soft blanket, hugging a plush plush cushion lightly while looking down peacefully toward the folds of bedding. On the curved walnut side table sit a warm parchment-shaded bedside lamp, a small porcelain saucer holding two striped candies, and a neatly folded linen cloth. Tender everyday details soften the corner, including a small glass bud vase with white baby's breath, a closed diary book, and faint dust sparkling in warm bedside rays. To the left hang soft cream drapes brushed by faint blue moonlight from the balcony glass, while warm upholstered headboards and framed watercolor sketches span the background right. Golden apricot lamplight wraps gently across deep blanket folds against cool twilight window tones as air stays calm, shot from a slightly elevated three-quarter view, candid wide shot with dreamy depth of field.",
     "promptTokens": [
-      "lying",
-      "on side",
-      "curled up",
-      "pillow",
-      "hand on chest",
-      "teary eyes",
-      "heavy blush",
-      "bedroom",
-      "white sheets",
-      "bedside lamp",
-      "warm lighting",
-      "night",
-      "from side",
-      "wide shot"
+      "cozy bedroom",
+      "wide mattress",
+      "soft blanket",
+      "reclining on side",
+      "looking down",
+      "plush cushion",
+      "walnut nightstand",
+      "parchment bedside lamp",
+      "porcelain saucer",
+      "striped candies",
+      "folded linen cloth",
+      "glass bud vase",
+      "baby's breath flowers",
+      "closed diary book",
+      "cream drapes",
+      "balcony glass",
+      "upholstered headboard",
+      "watercolor sketches",
+      "apricot lamplight",
+      "cool moonlight tint",
+      "dreamy calm",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "soft gentle shadows",
+      "tender night mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_passionate_love",
@@ -69,7 +82,42 @@
       "masturbation"
     ],
     "nsfwProse": "Wearing only a gossamer pink-and-ivory silk negligee with thin shoulder straps that leaves her breasts and nipples faintly visible through the fabric, she cups her chest with one hand while touching herself beneath the hem with the other.",
-    "animaCaption": "Curled on her side on the white bedroom sheets with her flushed face buried against the pillow, she cups her chest through a sheer pale-pink silk negligee while sliding her other hand beneath its translucent hem in the warm bedside lamplight.",
-    "compositionIntent": "single"
+    "animaCaption": "She reclines on her side atop a soft blanket, hugging a plush cushion while looking down peacefully at bedding folds. A walnut nightstand holds a warm shaded lamp, a porcelain candy saucer, and a folded linen cloth. A small vase of white baby's breath, a closed diary, and faint sparkling dust warm the room. Cream drapes brush cool moonlight on the left, while watercolor sketches and an upholstered headboard anchor right. Apricot lamplight meets soft twilight shadows calmly, captured in a slightly elevated three-quarter candid wide frame.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.26,
+      0.87,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "walnut nightstand holding warm parchment-shaded bedside lamp",
+        "bbox": [
+          0.42,
+          0.64,
+          0.78,
+          0.86
+        ]
+      },
+      {
+        "caption": "cream window drapes brushed softly by cool blue moonlight",
+        "bbox": [
+          0.1,
+          0.03,
+          0.62,
+          0.2
+        ]
+      },
+      {
+        "caption": "small glass bud vase holding delicate white baby's breath",
+        "bbox": [
+          0.34,
+          0.76,
+          0.48,
+          0.86
+        ]
+      }
+    ]
   }
 }

@@ -1,46 +1,98 @@
 {
   "kind": "blueprint",
   "id": "mayuri_sewing_cushions_sundress_down_ecstasy",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2333,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "mayuri_sewing_cushions_sundress_down_ecstasy",
     "characterId": "shiina_mayuri",
     "outfitId": "pale_blue_sundress",
-    "title": "椎名真由理 · 缝纫室里的悄然陷落",
+    "title": "椎名真由理 · 午后手作室的软垫小憩",
     "category": "私密温存",
-    "description": "散落着碎布与玩偶的缝纫桌旁，吊带裙的肩带滑落到臂弯。真由理仰躺在布匹堆砌的软垫上，双手无措地抓紧对方的肩膀，在纯真与动情的夹缝中彻底绽放。",
-    "recommendedSize": "832x1216",
+    "description": "五彩斑斓的手工缝纫室午后，她斜倚在堆叠松软的布卷与抱枕之间，一手轻捧彩色线轴，偏头静望窗边缝纫机上洒落的明亮阳光。",
+    "recommendedSize": "1536x960",
     "location": "colorful craft room with sewing machine, spools of thread, and soft fabric rolls",
-    "action": "真由理仰躺在布匹堆砌的软垫上，双手无措地抓紧对方的肩膀，在纯真与动情的夹缝中彻底绽放",
+    "action": "斜靠在铺着柔软棉布卷与抱枕的矮榻上稍作歇息，一手轻拿一只木质彩线轴，目光安静投向工作台上泛着金属光的缝纫机。",
     "timeOfDay": "afternoon",
-    "lighting": "golden sunset beams filtering through lace window curtains illuminating velvet fabrics",
-    "camera": "medium_shot",
-    "mood": "温存与柔媚",
-    "promptProse": "Lying amidst colorful fabric rolls in the craft room, Mayuri sundress is pulled down, eyes wide with tears of profound ecstatic pleasure.",
+    "lighting": "明媚午后日光透过高窗洒在五彩布料、纸样与桌面线轴上，光感柔和温暖。",
+    "camera": "略高斜侧广角抓拍，将缝纫台、布卷堆与暖阳窗景尽收眼底。",
+    "mood": "柔和、温馨、童趣",
+    "promptProse": "She reclines softly against stacked cotton cushions and rolled pastel fabrics inside a sunlit craft room, looking to the side toward a vintage sewing machine while cradling a wooden spool of pale blue thread. A small glass jar of brass buttons, a red tomato pincushion, and polished metal shears rest cleanly on the nearby oak worktable. Snipped thread wisps, chalk-marked paper patterns, and curled ribbon scraps scatter playfully across the floor mat. Bright sheer curtains frame the left window, tall shelves stacked with colorful bolts of cloth line the right, and a hanging cork inspiration board fills the tidy background. Warm afternoon daylight softens cool shadowed folds as floating lint glows in a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "fabric",
-      "cushions",
-      "sewing room",
-      "strap slip",
-      "bare breasts",
-      "bare shoulders",
-      "arched back",
-      "crying pleasure",
-      "medium shot",
-      "sunset",
-      "golden hour",
-      "window light",
-      "warm lighting"
+      "reclining",
+      "leaning on cushions",
+      "looking to the side",
+      "off-camera gaze",
+      "wooden thread spool",
+      "stacked cushions",
+      "fabric rolls",
+      "sewing machine",
+      "brass buttons",
+      "pincushion",
+      "metal shears",
+      "oak worktable",
+      "paper patterns",
+      "ribbon scraps",
+      "thread wisps",
+      "sheer curtains",
+      "sunlit window",
+      "fabric shelves",
+      "corkboard",
+      "craft room",
+      "afternoon daylight",
+      "warm highlights",
+      "soft shadows",
+      "floating lint",
+      "photo background",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cozy studio"
     ],
     "negativeTokens": [],
-    "animaCaption": "Mayuri lying among sewing cushions with parted dress, overwhelmed by sweet love.",
+    "animaCaption": "Reclining against stacked cushions and rolled pastel fabrics, she looks to the side toward a sewing machine while holding a wooden thread spool. A jar of brass buttons, a pincushion, and metal shears sit neatly on the oak table. Paper patterns, ribbon scraps, and tiny snipped threads clutter the mat. A sunlit window brightens the left, colorful fabric shelves fill the right, and a corkboard hangs behind. Soft afternoon sun warms cozy shadows as lint floats in a candid elevated wide shot.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.24,
+      0.29,
+      0.88,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "vintage sewing machine beside jar of buttons on oak worktable",
+        "bbox": [
+          0.46,
+          0.64,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "tall shelves neatly packed with colorful rolled cotton fabrics",
+        "bbox": [
+          0.06,
+          0.68,
+          0.5,
+          0.96
+        ]
+      },
+      {
+        "caption": "sunlit window draped with sheer white curtains on left wall",
+        "bbox": [
+          0.04,
+          0.01,
+          0.52,
+          0.23
+        ]
+      }
+    ]
   }
 }

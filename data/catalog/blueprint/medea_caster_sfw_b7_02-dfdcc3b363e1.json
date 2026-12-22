@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "medea_caster_sfw_b7_02",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 290,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "medea_caster_sfw_b7_02",
-    "title": "美狄亚 · 深夜的模型制作",
+    "title": "美狄亚 · 深夜桌灯模型精修",
     "category": "日常生活",
     "characterId": "medea_caster",
     "outfitId": "sfw_craft",
-    "description": "她的房间，台灯下摊着精密模型套件与镊子，她戴着细框眼镜用魔术微雕零件；完成一处的满足感，是她少数不设防的快乐。",
-    "location": "台灯下模型工作桌",
-    "action": "她的房间，台灯下摊着精密模型套件与镊子，她戴着细框眼镜用魔术微雕零件",
+    "description": "深夜温暖的台灯光圈下，她伏坐于模型工作桌前，低头凝神以细镊夹取微小零件，桌面铺开蓝图垫板与各类精细工具。",
+    "location": "深夜台灯照亮的模型工作桌",
+    "action": "伏坐在工作桌前低头专注操作精密镊子微调微小部件",
     "timeOfDay": "深夜",
-    "lighting": "desk_lamp",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "暖色台灯集中照射桌面，周围暗室环境沉静深邃",
+    "camera": "略高斜侧广角，近景工具柔和虚化",
+    "mood": "专注沉静",
     "sceneTags": [
       "scale_model",
       "tweezers",
@@ -30,22 +30,39 @@
       "desk_lamp",
       "medium_shot"
     ],
-    "promptProse": "Medea steadies a model part with tweezers, shaping it with magic from her free hand. The desk lamp lights her work beneath her glasses.",
+    "promptProse": "She leans forward over a cluttered hobby workbench late at night, looking down carefully as her fingers guide fine metal tweezers toward a tiny unpainted miniature piece. On the green self-healing cutting mat in the foreground sit a brass magnifying loupe, a partly assembled ship hull frame, and a row of small glass paint jars. Realistic workshop clutter includes clipped plastic sprue frames, a damp ceramic saucer holding tiny brushes, and a coiled desk lamp cord trailing beside curled paper instructions. A wooden organizer rack with labeled drawers dominates the left edge, while dark curtains and faint midnight city glow occupy the right background. Focused warm halogen desk light carves bright highlights against deep indigo shadows as faint dust motes drift upward, framed in a slightly elevated three-quarter candid wide shot with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "tweezers",
-      "scale model",
+      "leaning over table",
+      "looking down",
+      "fine tweezers",
+      "miniature model kit",
+      "hobby workbench",
+      "green cutting mat",
+      "magnifying loupe",
+      "ship hull frame",
+      "glass paint jars",
+      "plastic sprue frames",
+      "ceramic saucer",
+      "fine paintbrushes",
+      "instruction sheets",
+      "wooden drawer rack",
       "desk lamp",
-      "holding tweezers",
-      "tiny parts",
-      "magic",
-      "glasses",
-      "focused",
-      "medium shot"
+      "dark curtains",
+      "midnight window glow",
+      "dust motes",
+      "warm halogen light",
+      "deep room shadows",
+      "high contrast lighting",
+      "wood surface",
+      "metal tools",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "focused mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -53,6 +70,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand steadies the part with tweezers while magic from her free hand shapes its edge."
+    "animaCaption": "She leans over a hobby workbench at night, looking down while guiding metal tweezers toward a tiny miniature piece. A green cutting mat holds a magnifying loupe, an assembled hull frame, and neat glass paint jars in front. Clipped plastic sprues, damp paintbrushes in a saucer, and curled instruction sheets add everyday workshop clutter. A wooden drawer rack rises on the left, while dark curtains and dim window glow anchor the right background. Warm desk lamp light contrasts sharply with deep shadows in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "an articulated metal desk lamp casting warm downward light",
+        "bbox": [
+          0.06,
+          0.08,
+          0.44,
+          0.3
+        ]
+      },
+      {
+        "caption": "a green cutting mat with paint jars and miniature ship frame",
+        "bbox": [
+          0.6,
+          0.16,
+          0.9,
+          0.6
+        ]
+      },
+      {
+        "caption": "a wooden multi-drawer organizer rack on the far left",
+        "bbox": [
+          0.22,
+          0.02,
+          0.68,
+          0.24
+        ]
+      }
+    ]
   }
 }

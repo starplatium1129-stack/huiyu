@@ -1,41 +1,84 @@
 {
   "kind": "blueprint",
   "id": "shiroha_golden_hour_tide_wading_reverie",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2336,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "shiroha_golden_hour_tide_wading_reverie",
     "characterId": "naruse_shiroha",
     "outfitId": "crimson_school_swimsuit",
-    "title": "鸣濑白羽 · 黄昏潮汐中的孤岛凝望",
+    "title": "鸣濑白羽 · 黄昏潮汐中的浅湾静望",
     "category": "假日出行",
-    "description": "夕阳将海面染成了灿烂的金橙色。白羽浸泡在浅滩的温水中，深色泳装勾勒出少女纤细的腰身。她回首望向岸边，眼底的防备终于被温存彻底取代。",
-    "recommendedSize": "832x1216",
-    "location": "shallow ocean surf of a secluded cove reflecting molten copper sunset rays",
-    "action": "她回首望向岸边，眼底的防备终于被温存彻底取代",
+    "description": "夕阳沉落海平面的隐秘海湾里，她坐在退潮后露出水面的平坦礁石边缘，双脚浸在清浅温热的海水中，侧望远方熔金般的波浪。",
+    "recommendedSize": "1536x960",
+    "location": "熔金夕阳下的隐秘海湾浅礁",
+    "action": "坐在平坦潮湿的浅滩礁石上，双手轻撑身侧石面，目光越过泛金海面望向远方岸线",
     "timeOfDay": "sunset",
-    "lighting": "intense fiery orange sunset backlighting water ripples and translucent white hair",
-    "camera": "medium_shot",
-    "mood": "温存与独处",
-    "promptProse": "Wading through glowing sunset sea waves, Shiroha turns back with damp white twintails and soft affectionate crimson eyes.",
+    "lighting": "黄昏低垂的铜金色日光铺满海面与浅湾浪花，与暗紫暮色天际交融",
+    "camera": "低角度侧后方四分之三宽幅构图，拉出海湾弧线与天际留白",
+    "mood": "悠远、释然、温柔怀旧",
+    "promptProse": "She sits perched along a smooth flat rock surrounded by shallow lapping tidewater, looking away toward the distant sunlit shoreline as molten copper ripples sweep past her feet. Weathered driftwood pieces, pale sea shells, and wet dark pebbles rest neatly along the exposed stone curve. Tiny white foam trails, stray tangled kelp strands, and glistening salt crust clutter the damp rocky ledge. On the left, jagged cove cliffs soften into golden twilight mist, while on the right, the open ocean stretches toward a blazing sunset horizon. Rich amber dusk backlighting contrasts with deep violet-blue water troughs shifting continuously in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "ocean",
-      "sunset",
+      "sitting",
+      "looking away",
+      "coastal rock",
+      "shallow tidewater",
+      "molten copper ripples",
+      "driftwood",
+      "seashells",
+      "wet pebbles",
+      "sea foam",
+      "kelp strands",
+      "salt crust",
+      "cove cliffs",
+      "twilight mist",
+      "open ocean",
+      "sunset horizon",
+      "amber backlight",
+      "violet shadows",
+      "gentle waves",
+      "secluded cove",
       "golden hour",
-      "wading water",
-      "wet hair",
-      "looking back",
-      "gentle smile",
-      "water ripples",
-      "medium shot"
+      "tranquil nostalgia",
+      "water reflections",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shiroha standing in glowing sunset waves, looking back with a soft tender smile.",
+    "animaCaption": "She sits on a flat coastal rock inside shallow tidewater, looking away toward the warm shoreline as copper ripples brush near her feet. Driftwood, pale shells, and wet pebbles sit on the curved stone. White sea foam, kelp strands, and salt crust clutter the damp rock. Cove cliffs dissolve leftward into amber mist, while the vast sea meets a bright horizon on the right. Golden sunset backlight contrasts with deep violet waves in a low-angle three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.28,
+      0.32,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Smooth coastal boulders and shallow foaming copper surf",
+        "bbox": [
+          0.58,
+          0.04,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "Distant sunset horizon reflecting blazing copper waves",
+        "bbox": [
+          0.1,
+          0.66,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_sfw_b6_01",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1373,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "asada_shino_sfw_b6_01",
-    "title": "朝田诗乃 · 图书馆的角落",
+    "title": "朝田诗乃 · 雨天图书馆内侧角落",
     "category": "日常生活",
     "characterId": "asada_shino",
     "outfitId": "sfw_school",
-    "description": "现实中的图书馆，她坐在最里面的座位读军事纪实，眼镜稍稍滑下；窗外下雨，她伸手把书页上的光挡住一点——安静的下午是她的充电器。",
-    "location": "雨天图书馆内侧座位",
-    "action": "现实中的图书馆，她坐在最里面的座位读军事纪实，眼镜稍稍滑下",
+    "description": "雨天静谧的公共图书馆深处，她安坐在最内侧的木质阅览桌旁，低头专注翻阅厚重历史纪实书籍，窗外雨珠顺着玻璃滑落。",
+    "location": "雨天静谧的图书馆内侧木桌角落",
+    "action": "坐在图书馆内侧木桌前低头专注阅读厚重书籍，手指轻按页脚",
     "timeOfDay": "日间",
-    "lighting": "overcast_light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "阴雨天柔和清冷天光与绿色阅览台灯暖光形成宁静对比",
+    "camera": "略高斜侧广角，高耸书架构成纵深",
+    "mood": "静谧专注",
     "sceneTags": [
       "library",
       "reading",
@@ -31,24 +31,37 @@
       "overcast_light",
       "medium_shot"
     ],
-    "promptProse": "She shades a page of military nonfiction with one hand at the window seat. Overcast light reaches the desk between the shelves and rain-streaked glass.",
+    "promptProse": "She sits quietly in the tucked-away corner of a calm public library on a rainy afternoon, looking down intently at an open thick hardcover chronicle spread across the aged oak reading table. In the foreground sit a brass-base reading lamp casting soft amber light, a closed paperback stacked beside a notebook, and a capped black pen resting diagonally. Realistic study clutter includes a small laminated bookmark peeking from the page, faint dust streaks across sunlit shelf trim, and raindrops sliding slowly down the nearby window glass. Towering dark wood bookshelves lined with multicolored spines rise tightly along the left, while damp green courtyard trees blur softly beyond the right background window. Cool overcast daylight balances gentle warm desk light in quiet harmony, framed in a slightly elevated three-quarter candid wide shot with soft layered depth of field.",
     "promptTokens": [
-      "library",
-      "bookshelves",
-      "sitting",
-      "reading",
-      "open book",
-      "hand over page",
-      "glasses",
-      "rain",
-      "rainy window",
-      "overcast light",
-      "window light",
-      "medium shot",
-      "three-quarter view"
+      "sitting at desk",
+      "looking down",
+      "reading book",
+      "public library",
+      "oak reading table",
+      "open hardcover book",
+      "brass reading lamp",
+      "stacked paperbacks",
+      "notebook",
+      "black pen",
+      "bookmark",
+      "wooden bookshelves",
+      "colorful book spines",
+      "rainy window glass",
+      "sliding raindrops",
+      "courtyard trees",
+      "cool overcast daylight",
+      "warm desk lamp glow",
+      "quiet color contrast",
+      "wood grain",
+      "dust particles",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "peaceful study mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,6 +70,41 @@
       "iconic",
       "daily"
     ],
-    "animaCaption": "Deep in the quietest library window corner, she holds one hand lightly to shade her open book while her glasses slip slightly down her nose. Cool overcast light filters through rain-streaked glass."
+    "animaCaption": "She sits in a tucked-away library corner on a rainy afternoon, looking down intently at an open hardcover book. A brass reading lamp, stacked paperbacks, and a black pen sit cleanly across the aged oak foreground table. A laminated bookmark, subtle dust along shelf ledges, and glass raindrops enrich the calm study atmosphere. Tall wooden bookshelves anchor the left, while damp green trees blur softly outside the right background window. Cool rainy daylight meets warm amber lamp light in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a tall dark wooden bookshelf packed with colorful book spines",
+        "bbox": [
+          0.04,
+          0.02,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "an open thick hardcover book beside a brass reading lamp",
+        "bbox": [
+          0.58,
+          0.42,
+          0.88,
+          0.74
+        ]
+      },
+      {
+        "caption": "raindrops trailing down a window overlooking damp green trees",
+        "bbox": [
+          0.06,
+          0.68,
+          0.6,
+          0.98
+        ]
+      }
+    ]
   }
 }

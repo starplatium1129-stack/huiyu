@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "zero_two_r18_b6_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1586,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "zero_two_r18_b6_04",
-    "title": "02 · 绘本床单上叫龙本能觉醒的深情狂野独奏",
+    "title": "深夜卧房绘本旁的静谧梦境",
     "category": "私密自持",
     "characterId": "zero_two",
-    "description": "抱着染血童话绘本的思念之夜。02浑身赤裸躺在柔软的被褥上，头顶的红角发出妖异的血色强光。双腿大开，手指在温热如火的蜜穴深处狂暴抽动，身体剧烈痉挛弓起，眼角滑落野性而纯真的泪珠——「达令……好想要你……好想吸食你的血液和骨髓……把你全部融进我的身体里……哈啊……」",
-    "location": "13部队个人卧房·深夜",
-    "action": "仰卧被褥抱绘本全裸自抚，红角血光流转，双腿大开野性抽搐绝顶高潮",
+    "description": "深夜个人卧房的柔软床褥上，她安静倚卧在蓬松被枕间，怀中抱着一本摊开的彩绘故事书，低头注视纸页微光。",
+    "location": "科幻宿舍个人卧房床榻",
+    "action": "半倚在柔软被枕之间双手捧着绘本，低头安静阅读泛黄纸页。",
     "timeOfDay": "night",
-    "lighting": "红角发出的红色微光照亮近处被褥和绘本，卧房其余区域较暗",
-    "camera": "intimate vertical medium shot",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "床头温暖小夜灯照亮绘本纸页，与窗外清冷星蓝夜色交织出柔和对比。",
+    "camera": "略高俯拍斜侧广角，柔和浅景深",
+    "mood": "安静、柔软、眷恋",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,26 +30,38 @@
       "red_horns",
       "glowing_horns"
     ],
-    "promptProse": "Zero Two clutches the illustrated beast-princess book to her chest while touching herself on the bed, her glowing red horns lighting the sheets.",
+    "promptProse": "She reclines against stacked soft pillows on a wide unmade bed, looking down softly at an open illustrated storybook cradled in her hands. On the low bedside locker sits a frosted glass water tumbler, a tiny porcelain dish holding bright red candy wrappers, and a warm glowing reading lamp. A folded soft blanket piles across the foot of the bed beside a stray pencil and a small brass hair pin. On the left, pale paneled cabin walls reflect faint amber light, while a tall narrow window on the right opens onto cool dark blue twilight hills. Warm bedside illumination contrasts with indigo night shadows as quiet curtains sway in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "adult",
-      "1girl",
-      "solo",
-      "nude",
-      "glowing horns",
-      "fangs",
-      "on back",
-      "arched back",
-      "picture book",
-      "masturbation",
-      "tears",
-      "bed",
-      "night",
-      "holding book",
-      "medium shot"
+      "reclining",
+      "looking down",
+      "soft pillows",
+      "unmade bed",
+      "open storybook",
+      "illustrated pages",
+      "bedside locker",
+      "glass tumbler",
+      "porcelain dish",
+      "candy wrappers",
+      "reading lamp",
+      "folded blanket",
+      "stray pencil",
+      "brass pin",
+      "paneled walls",
+      "tall window",
+      "twilight hills",
+      "swaying curtains",
+      "warm bedside light",
+      "indigo shadows",
+      "quiet bedroom",
+      "late night",
+      "soft textures",
+      "gentle glow",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -65,6 +77,41 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She clutches the beast-princess picture book to her chest beneath the red glow of her horns."
+    "animaCaption": "She reclines against soft pillows on a wide bed, looking down at an open illustrated storybook. A bedside locker holds a glass tumbler, a dish with candy wrappers, and a glowing lamp. A folded blanket, stray pencil, and brass pin rest nearby. Paneled walls glow warmly on the left, while a tall window frames cool dark hills on the right. Soft bedside light meets indigo night shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "bedside locker with reading lamp and tumbler",
+        "bbox": [
+          0.36,
+          0.72,
+          0.74,
+          0.94
+        ]
+      },
+      {
+        "caption": "narrow window framing dark twilight hills",
+        "bbox": [
+          0.1,
+          0.04,
+          0.56,
+          0.22
+        ]
+      },
+      {
+        "caption": "folded soft blanket at bed corner",
+        "bbox": [
+          0.68,
+          0.16,
+          0.9,
+          0.44
+        ]
+      }
+    ]
   }
 }

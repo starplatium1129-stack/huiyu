@@ -1,46 +1,85 @@
 {
   "kind": "blueprint",
   "id": "belfast_dispatch_chart",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2070,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "belfast_dispatch_chart",
-    "title": "贝尔法斯特 · 出航前的图纸",
+    "title": "贝尔法斯特 · 出航前的海图研判",
     "category": "港区工作",
     "outfitId": "royal_maid",
-    "description": "出航前的办公室里，贝尔法斯特俯身查看桌上的航海图，一手按住卷起的纸角，另一手指向航线。",
-    "location": "港区办公室",
-    "action": "按住航海图标记航线",
+    "description": "上午的港区办公室内，她微俯坐在宽大的航海桌旁，修长指尖按住摊开的海图边缘，仔细标注即将启程的航线。",
+    "location": "港区办公室海图桌旁",
+    "action": "坐在高背木椅上微微前倾，左手压稳海图折角，右手握着黄铜分规轻点航道",
     "timeOfDay": "上午",
-    "lighting": "桌边窗光",
-    "camera": "medium shot",
-    "mood": "专注",
-    "promptProse": "Belfast leans over a nautical chart, holding its curling corner flat while indicating the route with her other hand.",
+    "lighting": "海港窗外斜射进来的清澈晨光在海图纸面与黄铜仪器间泛起温润光泽",
+    "camera": "微俯四分之三宽幅构图，展现航海桌与港区窗景的层次",
+    "mood": "沉着、专业、井井有条",
+    "promptProse": "She sits leaning gracefully over a broad mahogany chart table inside a sunlit harbor office, looking down closely while pinning an open nautical chart with one hand and tracing a route with brass dividers. A curled brass spyglass, a weighted glass compass, and an open logbook rest squarely beside the paper corner. Stray pencil shavings, red wax seal crumbs, and a ceramic teacup resting on a saucer clutter the blotter edge. On the left, tall mullioned windows reveal calm harbor masts and drifting gulls, while on the right, dark oak bookshelves and framed maritime blueprints anchor the background wall. Bright morning sunbeams contrast with cool indoor corner shadows across gently stirring dust in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "office",
-      "wooden desk",
+      "sitting",
       "leaning forward",
-      "nautical chart",
-      "map",
-      "holding paper",
-      "pointing at map",
-      "compass",
       "looking down",
-      "focused",
-      "morning light",
-      "window light",
-      "slightly high angle",
-      "medium shot"
+      "nautical chart",
+      "mahogany desk",
+      "brass dividers",
+      "brass spyglass",
+      "compass",
+      "logbook",
+      "pencil shavings",
+      "wax seal crumbs",
+      "ceramic teacup",
+      "mullioned window",
+      "harbor masts",
+      "seagulls",
+      "oak bookshelves",
+      "maritime blueprints",
+      "morning sunbeams",
+      "indoor shadow",
+      "dust motes",
+      "harbor office",
+      "orderly workspace",
+      "classic aesthetic",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Leaning over the office desk, she pins down the curling corner of a nautical chart with one hand while tracing the sea route with the other. Crisp morning window light brightens the map and brass compass.",
+    "animaCaption": "She sits leaning over a mahogany chart table, looking down closely at an open nautical map while guiding brass dividers along a route. A brass spyglass, glass compass, and open logbook sit nearby. Pencil shavings, wax crumbs, and a ceramic teacup clutter the edge. Mullioned windows open leftward to harbor masts and gulls, while oak shelves and framed blueprints line the right background. Clear morning sunbeams meet soft corner shadows in a slightly elevated three-quarter wide shot.",
     "characterId": "belfast_azur",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Nautical chart, brass compass, and spyglass on mahogany desk",
+        "bbox": [
+          0.56,
+          0.24,
+          0.86,
+          0.6
+        ]
+      },
+      {
+        "caption": "Tall mullioned window overlooking harbor masts and seagulls",
+        "bbox": [
+          0.1,
+          0.04,
+          0.58,
+          0.28
+        ]
+      }
+    ]
   }
 }

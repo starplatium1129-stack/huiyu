@@ -1,48 +1,95 @@
 {
   "kind": "blueprint",
   "id": "rose_combat_rapier_flourish",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2484,
   "createdAt": "2026-10-28T03:13:40.166180700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "rose_combat_rapier_flourish",
     "characterId": "rose_oriana",
     "outfitId": "oriana_knight_uniform",
     "title": "萝丝 · 学院温室的白茶与点心",
     "category": "心海幻境",
-    "description": "米德加学园安静的玻璃温室花房内，白色铁艺圆桌上摆着冒着热气的花草茶与刚出炉的黄油司康。萝丝坐在藤椅上，双手捧着白瓷茶杯，微红着脸庞看向对面的少年，满心是纯真甜美的遐想。",
-    "recommendedSize": "832x1216",
-    "location": "serene sunlit academy botanical greenhouse beside glass panes",
-    "action": "坐在藤椅上，双手捧着白瓷茶杯，微红着脸庞看向对面的少年，满心是纯真甜美的遐想",
+    "description": "阳光明媚的学院植物温室中，她安坐于藤椅旁双手捧起白瓷茶杯，微偏视线望向玻璃穹顶下的绿植与点心架。",
+    "recommendedSize": "1536x960",
+    "location": "阳光洒满的学院植物温室藤椅旁",
+    "action": "坐于编织藤椅中双手捧着温热茶杯，侧头轻望桌面花茶与窗外阳光。",
     "timeOfDay": "afternoon",
-    "lighting": "bright warm sunlight filtering through leafy greenhouse vines and glass panes",
-    "camera": "cowboy shot",
-    "mood": "温存与动情",
-    "promptProse": "In a sunlit academy greenhouse parlor, blonde princess Rose Oriana sits gracefully at a garden table holding a cup of herbal tea, blushing with pure romantic affection.",
+    "lighting": "午后通透阳光穿透玻璃穹顶，在桌面与花盆间投下斑驳叶影。",
+    "camera": "略高四分之三角度广角抓拍，利用铁艺温室拱顶拉出层次。",
+    "mood": "明朗、甜美、静谧优雅的午后茶叙。",
+    "promptProse": "She sits comfortably in a curved wicker chair inside a sunlit botanical greenhouse, cradling a delicate white porcelain teacup while looking sideways toward the dappled green fronds. On the wrought-iron round table sit a tiered pastry tray, a small glass teapot steeped with pale tea, and a folded linen cloth tucked neatly beside a silver teaspoon. Charming afternoon details fill the tabletop, including a few scattered biscuit crumbs, a tiny terracotta herb pot, and condensation glistening along the pitcher spout. To the left rise soaring white iron glass panes lined with blooming camellias, while stone walkways, potted citrus trees, and hanging ivy baskets recede softly across the background right. Warm afternoon sunbeams cut through leafy canopy shadows as delicate tea vapor drifts upward, captured in a slightly elevated three-quarter view, candid wide shot with airy depth of field.",
     "promptTokens": [
-      "greenhouse",
-      "garden table",
-      "wrought iron chair",
-      "tea table",
-      "teacup",
-      "steam",
-      "pastry",
-      "sitting",
-      "holding cup",
-      "sweet smile",
-      "soft blush",
-      "starry eyes",
-      "sunbeams",
-      "sunlight",
-      "window light",
-      "cowboy shot"
+      "botanical greenhouse",
+      "wicker chair",
+      "sitting in chair",
+      "looking to the side",
+      "white porcelain teacup",
+      "wrought-iron table",
+      "tiered pastry tray",
+      "glass teapot",
+      "folded linen cloth",
+      "silver teaspoon",
+      "terracotta herb pot",
+      "blooming camellias",
+      "potted citrus trees",
+      "hanging ivy baskets",
+      "stone walkway",
+      "glass dome panes",
+      "dappled leaf shadows",
+      "warm afternoon sunlight",
+      "delicate tea steam",
+      "airy atmosphere",
+      "academy garden",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "classical ironwork",
+      "gentle serene mood",
+      "bright natural light",
+      "floral detail"
     ],
     "negativeTokens": [],
-    "animaCaption": "Holding a warm porcelain teacup at the sunlit greenhouse table, she smiles with sweet romantic daydreams.",
+    "animaCaption": "She sits in a curved wicker chair in a bright greenhouse, holding a white porcelain teacup while looking toward greenery. A round wrought-iron table displays a tiered pastry tray, a glass teapot, and a folded linen cloth. Tiny biscuit crumbs, a terracotta herb pot, and glistening glass condensation add natural afternoon texture. White iron glass walls glow left with blooming camellias, while stone paths and citrus trees recede into background right. Sunbeams stripe leafy shadows as faint tea steam rises, framed in a slightly elevated three-quarter candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.27,
+      0.89,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "tiered porcelain pastry tray on wrought-iron garden table",
+        "bbox": [
+          0.46,
+          0.6,
+          0.72,
+          0.82
+        ]
+      },
+      {
+        "caption": "potted blooming camellia bush beside white glass panes",
+        "bbox": [
+          0.36,
+          0.04,
+          0.74,
+          0.22
+        ]
+      },
+      {
+        "caption": "hanging green ivy basket suspended from iron dome",
+        "bbox": [
+          0.1,
+          0.68,
+          0.28,
+          0.86
+        ]
+      }
+    ]
   }
 }

@@ -1,42 +1,93 @@
 {
   "kind": "blueprint",
   "id": "misuzu_breakwater_azure_flight_run",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2583,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "misuzu_breakwater_azure_flight_run",
-    "title": "神尾观铃 · 苍穹长堤上的展翼飞奔",
+    "title": "神尾观铃 · 苍穹长堤上的迎风远眺",
     "category": "假日出行",
     "outfitId": "coastal_yellow_sundress",
-    "description": "海天一色的盛夏海岸长堤上，观铃张开双臂像雏鸟般摇晃奔跑，仿佛下一刻就要飞入那辽阔的长空。淡黄荷叶裙摆随海风高高翻卷，笑颜宛若天使。",
-    "location": "sunlit coastal seawall stretching toward an endless cerulean ocean and sky",
-    "action": "淡黄荷叶裙摆随海风高高翻卷，笑颜宛若天使",
+    "description": "伸向无尽碧海的阳光防波堤上，她舒展坐在微温水泥护堤边缘，张开双臂迎着炽烈海风，仰望高远澄澈的夏季积云。",
+    "location": "伸向无尽碧蓝大海与晴空的阳光防波堤",
+    "action": "坐在防波堤白石沿边微微后仰，双手轻撑温热石面迎风舒展，目光仰望洁白夏云",
     "timeOfDay": "白天",
-    "lighting": "盛夏纯白艳阳与波光反射",
-    "camera": "wide shot, landscape composition",
-    "mood": "向阳翱翔",
-    "promptProse": "Misuzu runs gleefully along the ocean breakwater with arms spread wide like wings, the sea breeze whipping around her beneath the open sky.",
+    "lighting": "盛夏烈阳直射海面泛出万点碎金，长堤石面与碧蓝海水形成清澈明快对比",
+    "camera": "略低仰角侧斜宽幅取景，强化长堤延伸感与壮阔天空",
+    "mood": "澄明、自由、略带淡淡怀旧的盛夏晴空",
+    "promptProse": "She sits perched along the broad sun-baked concrete ledge of a coastal seawall stretching toward an endless azure sea, looking up and away toward towering cumulus clouds while bracing both hands warmly behind her on rough stone. A woven straw basket rests weighted by a smooth white shell beside a half-finished glass bottle of chilled soda. Pale salt crusts, small wind-blown twigs, and glistening spray droplets scatter along the sunlit concrete lip near her feet. Rolling turquoise swells splash steadily against concrete tetrapods on the left, while a bright endless horizon line glows cleanly across the right expanse. Crisp summer daylight carves luminous bright highlights against cobalt shadows as sea breeze sweeps rapidly past, framed in a low-angle candid wide shot.",
     "promptTokens": [
-      "seawall",
-      "breakwater",
-      "ocean",
-      "horizon",
-      "arms outstretched",
-      "running",
-      "radiant smile",
-      "bright sunlight",
-      "summer sky",
-      "wide shot"
+      "sitting",
+      "perched on seawall",
+      "looking up",
+      "looking away",
+      "off-camera gaze",
+      "concrete seawall",
+      "azure ocean",
+      "cumulus clouds",
+      "smooth white shell",
+      "chilled soda bottle",
+      "salt crusts",
+      "sea spray droplets",
+      "concrete tetrapods",
+      "turquoise swells",
+      "endless horizon",
+      "bright summer sky",
+      "strong daylight",
+      "cobalt sea shadows",
+      "sunlit concrete",
+      "steady sea breeze",
+      "low-angle view",
+      "candid wide shot",
+      "depth of field",
+      "expansive freedom",
+      "nostalgic summer",
+      "photo background"
     ],
-    "animaCaption": "Dazzling summer sun illuminates her outstretched arms as she runs along the seawall toward the horizon.",
+    "animaCaption": "She sits on the sunlit concrete ledge of a seawall stretching into azure ocean, looking up toward towering summer clouds with both hands braced behind her. A straw object weighted by a white shell sits beside a chilled soda bottle. Salt crusts, small twigs, and sea spray dot the bright concrete ledge below. Turquoise swells hit concrete blocks on the left while an open horizon stretches right. Crisp summer daylight contrasts deep cobalt shadows in steady sea breeze, shot from a low-angle candid wide view.",
     "characterId": "kamio_misuzu",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.84,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "chilled glass soda bottle resting beside a smooth pale sea shell",
+        "bbox": [
+          0.64,
+          0.64,
+          0.86,
+          0.86
+        ]
+      },
+      {
+        "caption": "stacked gray concrete tetrapods hit by foaming turquoise swells",
+        "bbox": [
+          0.58,
+          0.04,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "towering bright white cumulus cloud mass over the sunlit right horizon",
+        "bbox": [
+          0.09,
+          0.68,
+          0.42,
+          0.96
+        ]
+      }
+    ]
   }
 }

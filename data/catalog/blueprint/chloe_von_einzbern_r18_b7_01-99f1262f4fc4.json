@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "chloe_von_einzbern_r18_b7_01",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 305,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "chloe_von_einzbern_r18_b7_01",
-    "title": "克洛伊 · 小黑小恶魔战袍的主控补魔跨坐",
+    "title": "古堡卧房的烛影休憩",
     "category": "主控骑乘",
     "characterId": "chloe_von_einzbern",
-    "description": "褐肤浅粉长发小恶魔的补魔特权。小黑穿着那套标志性的红黑开胸魔法战袍，跨坐在你的腰间。褐色纤细的身体贴紧你的胸膛，金红色的眸子里满溢着调皮与肉欲，主动俯身吻住你的唇瓣，小腰飞快扭动——「哈啊……魔力不够用了呢……大哥哥如果不把所有的精华都交出来……小黑可不会放你走哦！」",
-    "location": "爱因兹贝伦城堡卧房·深夜",
-    "action": "跨坐腰间褐肤浅粉长发，开胸战袍露雪白软肉，俯身吻唇小腰主动飞转",
+    "description": "深夜古老城堡的石造卧房中，她轻坐在厚实天鹅绒扶手床榻边缘，侧身撑着靠枕望向壁炉跳动的微弱火光。",
+    "location": "古堡石砌卧房床榻",
+    "action": "斜坐在古堡雕花床榻边缘，微倾上身轻扶软枕，侧首注视壁炉跃动的橙光。",
     "timeOfDay": "night",
-    "lighting": "城堡壁炉暖红炭火与蕾丝床幔柔光",
-    "camera": "intimate vertical medium shot",
-    "mood": "主动亲密与失神",
+    "lighting": "壁炉暖红火光跳跃在石墙与木梁上，与窗外寒夜蓝色雪影交相映照。",
+    "camera": "略低斜侧广角构图，深沉景深",
+    "mood": "静谧、暖融、复古",
     "sceneTags": [
       "cowgirl",
       "adult",
@@ -29,23 +29,38 @@
       "pink_hair",
       "long_hair"
     ],
-    "promptProse": "Adult Chloe straddles the viewer's lap on the antique bed and leans in for a kiss. A crimson magic circle glows beneath the bed.",
+    "promptProse": "She perches lazily across the tufted edge of a grand carved castle bed draped with deep plum blankets, looking away toward the flickering hearth across the dimly lit stone chamber. Beside the bedpost rests a gilt-edged side table holding a heavy brass candlestick, a crystal goblet, and a small velvet jewelry box left open. A stray gold key, two fallen wax drips, and a folded linen cloth cluster near the carved rug fringe. On the left, heavy brocade curtains frame tall arched stone windows dusted with winter frost, while glowing embers crackle warmly inside a dark stone fireplace on the right. Amber firelight contrasts dramatically with cool indigo window shadows as sparks curl up in a candid low-angle wide shot, depth of field.",
     "promptTokens": [
-      "straddling",
-      "succubus outfit",
-      "playful smirk",
-      "glowing command seal",
-      "bedroom",
-      "fireplace",
-      "warm glow",
-      "plush rug",
-      "silk bed",
-      "volumetric lighting",
-      "soft lighting",
-      "bokeh"
+      "perching",
+      "sitting",
+      "looking away",
+      "carved castle bed",
+      "plum blanket",
+      "gilt side table",
+      "brass candlestick",
+      "crystal goblet",
+      "jewelry box",
+      "gold key",
+      "wax drips",
+      "folded linen cloth",
+      "patterned rug",
+      "brocade curtains",
+      "frosted windows",
+      "arched stone",
+      "stone fireplace",
+      "glowing embers",
+      "rising sparks",
+      "amber firelight",
+      "indigo shadows",
+      "gothic chamber",
+      "late night",
+      "ancient masonry",
+      "depth of field",
+      "low-angle wide shot",
+      "candid angled framing"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -58,6 +73,41 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "Warm hearthfire dances across her tanned skin and mischievous smile as she leans close on the castle rug."
+    "animaCaption": "She perches on a carved castle bed draped with plum blankets, looking away at a flickering hearth. A gilt side table holds a brass candlestick, crystal goblet, and open jewelry box. A gold key, wax drips, and folded linen cloth rest near the rug fringe. Brocade curtains frame frosty arched windows on the left, while embers glow in a stone fireplace on the right. Warm firelight meets cool indigo shadows in a candid low-angle wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "gilt side table with candlestick and goblet",
+        "bbox": [
+          0.5,
+          0.12,
+          0.84,
+          0.34
+        ]
+      },
+      {
+        "caption": "glowing stone fireplace hearth on right",
+        "bbox": [
+          0.36,
+          0.68,
+          0.86,
+          0.96
+        ]
+      },
+      {
+        "caption": "frosty arched stone window with curtains",
+        "bbox": [
+          0.1,
+          0.04,
+          0.48,
+          0.24
+        ]
+      }
+    ]
   }
 }

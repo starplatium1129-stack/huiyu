@@ -1,43 +1,94 @@
 {
   "kind": "blueprint",
   "id": "frenda_district7_crepe_cream_nose_date",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2617,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "frenda_district7_crepe_cream_nose_date",
-    "title": "芙兰达 · 第7学区甜品街的奶油沾鼻尖",
+    "title": "芙兰达 · 甜品街喷泉边的草莓可丽饼",
     "category": "假日出行",
     "outfitId": "casual_sweet_hoodie_denim",
-    "description": "学园都市第7学区阳光明媚的林荫大道露天咖啡座旁，喷泉水花四溅。身穿休闲卫衣的芙兰达双手捧着巨型草莓可丽饼大咬一口，鼻尖沾上白奶油，单眼wink笑得狡黠灵动。",
-    "location": "sunlit tree-lined shopping plaza outdoor cafe beside a decorative fountain",
-    "action": "双手捧着巨型草莓可丽饼大咬一口，鼻尖沾上白奶油，单眼wink笑得狡黠灵动",
+    "description": "阳光和煦的树荫商业广场喷泉旁，她坐在露天咖啡椅上，捧着大号草莓可丽饼俏皮地低头笑看奶油。",
+    "location": "阳光明媚的树荫商业广场露天咖啡座，一旁是石雕喷泉",
+    "action": "轻松坐在户外藤编椅上，双手捧着巨型草莓可丽饼，低头欢快端详绵密奶油",
     "timeOfDay": "下午",
-    "lighting": "明丽午后日光与喷泉折射彩芒",
-    "camera": "wide shot, landscape composition",
-    "mood": "俏皮甜美",
-    "promptProse": "Frenda winks playfully at an outdoor cafe table clutching an overflowing strawberry crepe, a dab of white cream perched adorably on the tip of her nose.",
+    "lighting": "午后明亮暖阳透过街树洒下跳跃光斑，喷泉水花折射细碎星芒",
+    "camera": "略高的四分之三广角取景，完整收入喷泉水花、遮阳伞与咖啡桌",
+    "mood": "明快、狡黠、充满甜品午后的欢欣",
+    "promptProse": "She sits brightly forward in a woven outdoor cafe chair beside a sparkling plaza fountain, cradling an oversized strawberry crepe paper cone in both hands while looking down happily at the tall swirl of whipped cream. Two frosted iced coffee glasses, a small porcelain saucer holding stray paper napkins, and a bright shopping bag rest neatly atop the round marble tabletop. Tiny sparkling water droplets drift gently across pale plaza flagstones near a fallen green leaf. Sunlit stone fountain tiers and shimmering spray brighten the left midground, while tree-lined boutique awnings and cheerful umbrellas fade across the sunlit right background. Crisp afternoon sunlight dances brightly through cool leafy shadows as fountain mist shimmers in a slightly elevated three-quarter candid wide shot with soft bokeh.",
     "promptTokens": [
-      "shopping plaza",
-      "outdoor cafe",
-      "fountain",
-      "crepe",
+      "sitting in chair",
+      "leaning forward",
+      "looking down",
+      "off-camera gaze",
       "strawberry crepe",
-      "holding crepe",
-      "cream on nose",
-      "wink",
-      "playful smile",
-      "bright sunlight",
-      "wide shot"
+      "whipped cream",
+      "paper cone",
+      "outdoor cafe",
+      "woven cafe chair",
+      "round marble table",
+      "iced coffee glasses",
+      "paper napkins",
+      "shopping bag",
+      "stone fountain",
+      "spraying water",
+      "sunlit plaza",
+      "flagstone pavement",
+      "boutique umbrellas",
+      "leafy trees",
+      "fountain mist",
+      "afternoon sunlight",
+      "dappled shade",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Bright plaza sunlight sparkles on the cafe fountain as she winks with cream on her nose.",
+    "animaCaption": "She sits happily in a woven outdoor cafe chair near a plaza fountain, holding a large strawberry crepe while looking down at whipped cream. Two iced coffee glasses, paper napkins, and a shopping bag crowd the round marble table. Faint mist droplets sparkle over pale stone tiles near a fallen green leaf. A tiered stone fountain sprays bright water along the left side while sunlit boutique umbrellas and leafy trees line the right walkway. Warm afternoon sun glints off fountain mist against cool dappled shade in a slightly elevated three-quarter candid wide shot.",
     "characterId": "frenda_seivelun",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tiered stone plaza fountain spraying bright mist",
+        "bbox": [
+          0.14,
+          0.04,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "marble cafe table with iced coffee and bag",
+        "bbox": [
+          0.6,
+          0.62,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "sunlit boutique umbrellas beneath green trees",
+        "bbox": [
+          0.12,
+          0.66,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

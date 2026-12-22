@@ -1,39 +1,59 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_starlight_terrace",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 601,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "双手合十，仰望星空",
-    "camera": "medium shot",
+    "action": "坐在观景台木质长椅边，双手在身前轻轻交叠合十，侧首仰望高远星空与远处微弱的舰体航灯。",
+    "camera": "略低角度斜侧广角构图，将玻璃护栏与大片璀璨夜空纳入画面。",
     "category": "泰拉日常",
     "characterId": "goldenglow_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "深夜寂静的罗德岛顶层露台上，苏茜双手合十仰望着漫天璀璨的星空，猫尾巴在身后轻轻摇曳。她转过头看着身旁的你，眼眸中盛满了星光——「神明啊，请保佑母亲和弟弟妹妹们平安健康……还有，愿博士今晚也能做一个甜甜的美梦。」",
+    "description": "静谧的夜间观景台上，她坐在靠栏的金属长椅边缘，双手轻轻交叠在身前，微微仰起侧脸静静望向缀满繁星的深蓝夜空。",
     "id": "goldenglow_arknights_starlight_terrace",
-    "lighting": "starlight",
+    "lighting": "清透星光与地面嵌入式暖黄地灯交融，玻璃护栏上折射出点点星芒与柔和蓝光。",
     "location": "罗德岛观景台",
-    "mood": "静谧祈愿",
+    "mood": "纯净、温柔、澄澈",
     "negativeTokens": [],
     "outfitId": "sfw_pastel_tea_dress",
-    "promptProse": "She quietly wishes for her family and the Doctor, lifting her face toward the stars as tiny sparks illuminate her joined hands.",
+    "promptProse": "She sits gently on a slatted wooden bench beside the glass railing of an elevated observation terrace, looking upward and to the side toward a clear field of stars with her hands clasped quietly together. A small ceramic mug, a glowing pocket lantern, and a folded linen wrap rest beside her on the smooth bench slats. A brushed-metal thermos cap, a single fallen leaf, and faint dew beads sit scattered along the riveted steel deck plate. Curved bulkhead arches rise along the left, an illuminated glass balustrade spans the right, and a vast midnight starfield stretches across the open background. Soft amber deck lamps meet cool silvery starlight as high-altitude breeze ripples across a low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "clasped hands",
+      "sitting on bench",
       "looking up",
-      "stars",
-      "terrace",
-      "electricity",
-      "medium shot",
-      "night",
-      "starlight"
+      "looking to the side",
+      "off-camera gaze",
+      "hands clasped",
+      "wooden terrace bench",
+      "glass railing",
+      "ceramic mug",
+      "pocket lantern",
+      "folded linen cloth",
+      "thermos lid",
+      "dew drops",
+      "steel deck plate",
+      "curved bulkheads",
+      "observation terrace",
+      "starry night sky",
+      "clear stars",
+      "midnight blue",
+      "amber deck lamps",
+      "silvery starlight",
+      "glass reflections",
+      "subtle breeze",
+      "serene atmosphere",
+      "sci-fi architecture",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "peaceful night",
+      "atmospheric lighting"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "terrace",
       "stars",
@@ -42,7 +62,42 @@
       "wish"
     ],
     "timeOfDay": "夜晚",
-    "title": "澄闪 · 观景台",
-    "animaCaption": "Tiny sparks illuminate her joined hands as she lifts her face toward the stars."
+    "title": "澄闪 · 星光观景台的微风祈愿",
+    "animaCaption": "Sitting on a wooden bench beside a terrace glass railing, she looks up to the side toward bright stars with her hands clasped together. A ceramic mug, a small glowing lantern, and a folded linen cloth sit on the bench slats. A thermos lid, one fallen leaf, and tiny dew drops rest on the metal floor. Curved ship bulkheads line the left, the glass railing crosses the right, and starry sky fills the rear. Warm deck lights meet cool starlight in a serene low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.89,
+      0.65
+    ],
+    "mossObjects": [
+      {
+        "caption": "small glowing pocket lantern beside ceramic mug on wooden bench",
+        "bbox": [
+          0.6,
+          0.66,
+          0.8,
+          0.84
+        ]
+      },
+      {
+        "caption": "illuminated glass observation railing reflecting faint starlight",
+        "bbox": [
+          0.42,
+          0.68,
+          0.78,
+          0.96
+        ]
+      },
+      {
+        "caption": "curved steel architectural bulkhead rising on the left",
+        "bbox": [
+          0.04,
+          0.01,
+          0.76,
+          0.24
+        ]
+      }
+    ]
   }
 }

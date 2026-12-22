@@ -1,43 +1,93 @@
 {
   "kind": "blueprint",
   "id": "aurora_shadow_starlit_ruins_water_touch",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2559,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "aurora_shadow_starlit_ruins_water_touch",
-    "title": "奥萝拉 · 星穹回廊的赤足戏水",
+    "title": "奥萝拉 · 星穹回廊的静夜戏水",
     "category": "魂影留恋",
     "outfitId": "starlit_ruins_backless_gown",
-    "description": "远古圣域悬浮星海的白石回廊中央，清澈水幕倒映着浩瀚星云。身穿露背天衣的奥萝拉赤足踏入浅水，回眸伸出纤细手指，妩媚又落寞。",
-    "location": "floating ancient sanctuary colonnade over a vast cosmic nebula reflecting pool",
-    "action": "赤足踏入浅水，回眸伸出纤细手指，妩媚又落寞",
+    "description": "悬浮于浩瀚星云倒影池之上的古老圣殿回廊边，她优雅地蹲坐于浅水白石台沿，指尖轻点荡漾的星光水面，侧脸遥望远方星云。",
+    "location": "悬浮在星云倒影池上的古老星穹回廊遗迹",
+    "action": "安静蹲坐在浸泡于浅水的古老大理石台阶边，纤细指尖轻触星光水面，微微侧目遥望星穹",
     "timeOfDay": "夜晚",
-    "lighting": "星穹神殿漫天星云幽紫清辉与水面倒影粼粼波光",
-    "camera": "wide shot, landscape composition",
-    "mood": "空灵凄美",
-    "promptProse": "Witch Aurora glides barefoot across a cosmic reflecting pool in a backless gown, glancing over her shoulder with an enigmatic, beckoning smile.",
+    "lighting": "璀璨深紫与青蓝色星云倒影充盈整片水面，在古白石柱表面洒下梦幻冷光",
+    "camera": "略低角度的斜侧广角抓拍，将倒映银河的水面与宏伟断柱尽数纳入画框",
+    "mood": "空灵、妩媚而带有一丝孤寂沧桑感的星夜幻境",
+    "promptProse": "Kneeling gracefully on the shallowly submerged marble edge of a floating ancient sanctuary colonnade, she looks softly to the side while dipping her fingertips into a cosmic nebula reflecting pool. Smooth pale stone steps break gently beneath clear shimmering ripples carrying violet and silver starlight right near her feet. Mythical ruin details include weathered carved pillar fragments resting half-submerged, drifting translucent petals glowing faintly across the surface, and tiny beads of water shimmering along mossy stone cracks. To the left, broken fluted marble columns frame a breathtaking expanse of swirling violet and cyan galaxies overhead, while to the right curved sandstone arches vanish slowly into pale silver star-mist. Luminous cosmic reflections shine boldly against deep midnight shadows as faint iridescent ripples expand outward silently, captured in a low-angle three-quarter candid wide shot with sweeping depth of field.",
     "promptTokens": [
-      "barefoot",
-      "touching water",
+      "cosmic ruins",
+      "floating sanctuary",
+      "marble colonnade",
+      "kneeling",
+      "looking to the side",
       "reflecting pool",
-      "ancient sanctuary",
-      "colonnade",
-      "cosmic nebula",
-      "starry sky",
+      "warm water",
       "water ripples",
-      "celestial glow",
-      "volumetric lighting",
-      "ethereal atmosphere"
+      "pillar fragments",
+      "glowing petals",
+      "fluted columns",
+      "curved arches",
+      "swirling nebula",
+      "violet galaxy",
+      "cyan stars",
+      "silver mist",
+      "night",
+      "cosmic glow",
+      "midnight shadows",
+      "ethereal reflections",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "fantasy ruins",
+      "wistful mood"
     ],
-    "animaCaption": "Gentle ripples of starry nebula light shimmer across the shallow pool as her bare toes dip into the cosmic water.",
+    "animaCaption": "Kneeling on the submerged marble edge of a floating ancient colonnade, she looks sideways while dipping her fingertips into a cosmic reflecting pool. Smooth stone steps shimmer beneath clear ripples reflecting violet starlight. Carved pillar fragments, glowing drifting petals, and mossy stone cracks dot the shallow water. Broken fluted columns frame swirling violet and cyan galaxies on the left, while curved arches fade into silver mist on the right. Luminous cosmic glow dances against midnight shadows, framed in a low-angle candid wide shot.",
     "characterId": "aurora_shadow",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "broken fluted marble column rising from pool",
+        "bbox": [
+          0.06,
+          0.04,
+          0.68,
+          0.24
+        ]
+      },
+      {
+        "caption": "curved sandstone arch fading into star-mist",
+        "bbox": [
+          0.12,
+          0.72,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "cosmic nebula reflecting pool with ripples",
+        "bbox": [
+          0.68,
+          0.26,
+          0.9,
+          0.68
+        ]
+      }
+    ]
   }
 }

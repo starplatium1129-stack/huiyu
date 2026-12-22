@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "tatsumaki_sfw_b6_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1588,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "tatsumaki_sfw_b6_06",
-    "title": "战栗的龙卷 · 冬夜窗边的城市",
+    "title": "战栗的龙卷 · 冬夜高楼热可可",
     "category": "日常生活",
     "characterId": "tatsumaki",
     "outfitId": "sfw_winter",
-    "description": "高层公寓窗边，她盘腿悬浮在玻璃前看夜景，手里捧着热可可；城市的灯火映在绿瞳里——守护这座城市的理由，她从来不说。",
-    "location": "高层公寓冬夜窗边",
-    "action": "高层公寓窗边，她盘腿悬浮在玻璃前看夜景，手里捧着热可可",
+    "description": "冬夜万家灯火铺展在高层公寓落地窗外，她安然盘腿坐于宽阔窗台软垫上，双手捧着热可可望向玻璃外的繁华夜景。",
+    "location": "高层公寓冬夜全景落地窗边",
+    "action": "盘腿坐在落地窗台软垫上，双手捧着热可可静望窗外夜景",
     "timeOfDay": "傍晚或夜间",
-    "lighting": "city_lights, lamplight",
-    "camera": "horizontal medium shot",
-    "mood": "自然日常",
+    "lighting": "室内暖黄落地灯微光与窗外清冽蓝白城市霓虹形成鲜明对比",
+    "camera": "略低斜侧广角，突显高空城市景深",
+    "mood": "静谧暖意",
     "sceneTags": [
       "window",
       "hovering",
@@ -31,26 +31,36 @@
       "lamplight",
       "horizontal_composition"
     ],
-    "promptProse": "Tatsumaki floats cross-legged before the apartment window, holding cocoa in both hands. Lamplight warms the cup while city lights reflect in her green eyes.",
+    "promptProse": "She sits cross-legged on a cushioned high-rise window ledge during a crisp winter night, looking out through the floor-to-ceiling glass at the vast glowing city below while cradling a warm ceramic mug of hot cocoa. On the wide timber sill rest a small bowl of tiny marshmallows, a folded soft blanket, and faint rings of condensation along the cool window frame. Realistic homey details include light frost crystals blooming at the lower glass corners, a small closed hardcover book, and warm reflections of ceiling lamps mirrored across the pane. Dark minimalist curtains hang softly on the left, while stretching skyscraper ribbons and winding traffic lights blanket the right background. Amber interior warmth contrasts vividly against icy blue winter cityscapes as thin cocoa steam drifts upward, framed in a slightly low three-quarter candid wide shot with soft bokeh.",
     "promptTokens": [
-      "floating",
-      "cross-legged",
-      "holding mug",
-      "both hands",
-      "hot cocoa",
+      "sitting cross-legged",
       "looking out window",
-      "window",
-      "apartment",
-      "indoors",
-      "night",
-      "city lights",
-      "warm lighting",
-      "lamp light",
-      "medium shot",
-      "from side"
+      "cushioned window ledge",
+      "floor-to-ceiling window",
+      "ceramic mug",
+      "hot cocoa",
+      "rising steam",
+      "marshmallow bowl",
+      "folded soft blanket",
+      "hardcover book",
+      "window frost",
+      "glass reflections",
+      "dark curtains",
+      "high-rise skyline",
+      "city lights bokeh",
+      "traffic light ribbons",
+      "winter night",
+      "amber interior glow",
+      "icy blue cityscape",
+      "strong color contrast",
+      "slightly low three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "cozy winter mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -58,6 +68,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Floating cross-legged before the tall apartment window, she cradles a warm mug of cocoa in both hands while gazing over the winter skyline. Soft lamplight warms her sweater as night city lights glint on the glass."
+    "animaCaption": "She sits cross-legged on a cushioned window ledge at night, looking out over the city while holding hot cocoa. A small marshmallow bowl, a folded soft blanket, and a closed hardcover book rest along the foreground sill. Delicate frost crystals line the glass corners, accompanied by soft interior reflections on the dark pane. Minimalist curtains drape down the left, while twinkling skyscrapers fill the right night background. Warm amber room light contrasts with icy blue city lights as steam rises in a slightly low three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "a warm ceramic mug of hot cocoa with rising steam",
+        "bbox": [
+          0.46,
+          0.4,
+          0.66,
+          0.56
+        ]
+      },
+      {
+        "caption": "a folded soft blanket and closed book on the timber sill",
+        "bbox": [
+          0.68,
+          0.08,
+          0.9,
+          0.34
+        ]
+      },
+      {
+        "caption": "glittering winter city skyscrapers seen through tall glass",
+        "bbox": [
+          0.06,
+          0.54,
+          0.82,
+          0.98
+        ]
+      }
+    ]
   }
 }

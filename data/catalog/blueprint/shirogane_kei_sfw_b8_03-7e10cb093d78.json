@@ -1,47 +1,60 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_sfw_b8_03",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1413,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "放学后学生会室，她把收据按日期排开贴进账本，动作精准得像机器",
+    "action": "端坐在木质办公椅上微微前倾，左手按住摊开的账本，右手拿着胶棒仔细粘贴收据",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot",
+    "camera": "微俯侧后方四分之三宽幅构图，突出秩序感与桌面细节",
     "category": "日常生活",
     "characterId": "shirogane_kei",
     "coverageTags": [
       "daily"
     ],
-    "description": "放学后学生会室，她把收据按日期排开贴进账本，动作精准得像机器；其他成员离开后，她对着平掉的账目轻轻舒一口气，露出小小的成就感。",
+    "description": "放学后的学生会室里，她坐在宽大的会计桌前低头翻阅账本，将整理好的收据按日期仔细粘贴归档。",
     "id": "shirogane_kei_sfw_b8_03",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "afternoon_light",
-    "location": "放学后学生会会计桌",
-    "mood": "自然日常",
+    "lighting": "夕阳斜照进教室长窗，在桌面与纸张上铺开暖橙色与室内冷影的过渡",
+    "location": "放学后的学生会会计桌",
+    "mood": "专注、利落、微暖宁静",
     "negativeTokens": [],
     "outfitId": "sfw_school",
-    "promptProse": "Kei pastes sorted receipts into the ledger after the council room empties, sunlight crossing the papers.",
+    "promptProse": "She sits leaning slightly forward at the student council accounting desk, looking down closely at an open ledger while neatly pressing a paper receipt onto the lined page. A metal calculator, a small stack of dated slips, and a wooden stamp box sit aligned beside her elbow. Stray paper clips, a half-empty glue stick lid, and a ceramic mug of cooled tea clutter the corner of the desk mat. On the left, tall classroom windows wash the cork bulletin board in slanted amber sunlight, while on the right, steel filing cabinets and neatly stacked archive boxes line the background wall. Warm late-afternoon sunbeams contrast with cool indoor fluorescent shadows over gently shifting curtains in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting at desk",
-      "student council room",
-      "ledger",
-      "receipts",
+      "sitting",
+      "leaning forward",
+      "looking down",
+      "open ledger",
+      "paper receipts",
+      "accounting desk",
+      "metal calculator",
+      "wooden stamp box",
       "glue stick",
-      "focused expression",
-      "slight smile",
-      "empty classroom",
-      "afternoon",
-      "slanting sunlight",
-      "window light",
-      "medium shot",
-      "three-quarter view"
+      "paper clips",
+      "ceramic mug",
+      "desk mat",
+      "student council room",
+      "classroom window",
+      "cork bulletin board",
+      "steel filing cabinet",
+      "archive boxes",
+      "afternoon sunlight",
+      "cool indoor shadow",
+      "fluttering curtains",
+      "warm amber light",
+      "wood grain",
+      "organized workspace",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "photo background",
+      "focused mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "student_council",
@@ -57,6 +70,41 @@
     ],
     "timeOfDay": "日间",
     "title": "白银圭 · 初中部学生会的决算",
-    "animaCaption": "Alone at the student council desk after school, she neatly pastes sorted receipts into the open ledger and exhales with quiet pride over the balanced accounts. Slanting afternoon sunlight crosses the tidy paperwork."
+    "animaCaption": "She sits leaning forward at the accounting desk, looking down at an open ledger while aligning a dated receipt. A calculator, stacked slips, and a wooden stamp box sit neatly nearby. Paper clips, a glue lid, and a ceramic tea mug clutter the desk mat corner. Slanted sunlight enters leftward windows past a corkboard, while steel cabinets and archive boxes fill the right background. Warm amber dusk meets cool classroom shadow across fluttering curtains in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.85,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "Open accounting ledger, calculator, and aligned paper receipts",
+        "bbox": [
+          0.58,
+          0.24,
+          0.86,
+          0.56
+        ]
+      },
+      {
+        "caption": "Tall classroom window with slanted amber light and curtains",
+        "bbox": [
+          0.1,
+          0.04,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "Steel filing cabinets and stacked cardboard archive boxes",
+        "bbox": [
+          0.22,
+          0.72,
+          0.84,
+          0.96
+        ]
+      }
+    ]
   }
 }

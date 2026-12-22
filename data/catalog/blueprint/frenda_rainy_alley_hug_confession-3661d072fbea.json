@@ -1,48 +1,94 @@
 {
   "kind": "blueprint",
   "id": "frenda_rainy_alley_hug_confession",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2306,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "frenda_rainy_alley_hug_confession",
     "characterId": "frenda_seivelun",
     "outfitId": "rainy_tartan_trench_coat",
-    "title": "芙兰达 · 雨天屋檐下的飞扑搂颈索吻",
+    "title": "芙兰达 · 雨天屋檐下的倚栏小憩",
     "category": "现代日常",
-    "description": "暴雨如注的街巷屋檐下，浑身微湿的芙兰达一把丢掉雨伞扑入你的怀里，双手死死搂住你的脖子。贝雷帽微歪，金发少女眼角含泪、带着急促的喘息大喊：“结果……要是你敢离开我，我就用炸弹把你炸上天！”",
-    "recommendedSize": "832x1216",
-    "location": "rainy city alleyway under narrow shop eaves",
-    "action": "一把丢掉雨伞扑入你的怀里，双手死死搂住你的脖子，贝雷帽微歪",
+    "description": "夕照与暴雨交织的窄巷屋檐下，她轻吐一口气侧倚在微湿木柱边，低头看向脚边收起的彩色雨伞与积水倒影，雨滴沿铁皮檐角连成水帘。",
+    "recommendedSize": "1536x960",
+    "location": "狭窄店铺屋檐下的雨天黄昏都市小巷",
+    "action": "肩背倚靠在木质店柱旁微微前倾，双手轻收指尖雨水，目光垂向屋檐外碎裂的水洼",
     "timeOfDay": "sunset",
-    "lighting": "cool rainy dusk lights mingled with neon shop reflections",
-    "camera": "cowboy_shot",
-    "mood": "浪漫温存",
-    "promptProse": "Under rainy shop eaves, blonde Frenda Seivelun leaps into partner arms, clinging around his neck with wet hair and tearful passionate blue eyes.",
+    "lighting": "夕阳余晖穿破云层染暖巷尾湿墙，檐下冷灰蓝阴凉与水珠反光层次分明",
+    "camera": "略低侧斜宽幅取景，沿湿漉石板小巷拉出雨幕纵深",
+    "mood": "心跳、雀跃、雨天傍晚的青涩温情",
+    "promptProse": "She leans her shoulder against a weathered wooden pillar under narrow shop eaves during a heavy sunset shower, looking downward toward splashing puddles while resting both hands loosely together near her side. A closed wet umbrella leans against a stacked blue plastic delivery crate beside a glowing vintage storefront sign. Scattered soggy leaflets, dripping drainpipe water, and dark damp stone seams clutter the narrow sheltered walkway near her feet. Shuttered storefronts and hanging cloth banners edge the left wall, while a rain-blurred narrow alley glows amber under low sunset clouds on the right. Warm apricot dusk light breaks across cool slate rain shadows as droplets stream rapidly off rusted metal eaves, captured in a low-angle candid wide shot.",
     "promptTokens": [
-      "alley",
-      "rain",
-      "under eaves",
-      "jumping hug",
-      "embracing",
-      "wet skin",
-      "wet hair",
-      "tears in eyes",
-      "blushing",
-      "cowboy shot",
-      "sunset",
-      "golden hour",
-      "neon lights",
-      "overcast",
-      "water reflection",
-      "soft lighting"
+      "leaning against pillar",
+      "looking down",
+      "off-camera gaze",
+      "wooden shop pillar",
+      "narrow shop eaves",
+      "rainy city alley",
+      "closed wet umbrella",
+      "blue plastic crate",
+      "vintage storefront sign",
+      "splashing puddles",
+      "soggy leaflets",
+      "dripping drainpipe",
+      "damp stone walkway",
+      "shuttered storefronts",
+      "rusted metal eaves",
+      "falling rain streaks",
+      "sunset clouds",
+      "warm apricot light",
+      "cool slate shadows",
+      "wet reflections",
+      "transient rain",
+      "low-angle view",
+      "candid wide shot",
+      "depth of field",
+      "moody dusk",
+      "photo background",
+      "urban shelter"
     ],
     "negativeTokens": [],
-    "animaCaption": "Frenda Seivelun leaping into partner arms under rain eaves.",
+    "animaCaption": "She leans against a weathered wooden pillar under narrow shop eaves in heavy sunset rain, looking down toward splashing puddles with her hands relaxed near her side. A closed wet umbrella rests beside a blue plastic crate and a glowing shop sign. Soggy leaflets, a dripping drainpipe, and damp stone seams clutter the walkway. Shuttered storefronts line the left while a rain-blurred alley glows amber right. Warm dusk light clashes against cool rain shadows as water streams off eaves, framed in a low-angle candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "closed wet umbrella leaning beside a blue plastic delivery crate",
+        "bbox": [
+          0.56,
+          0.64,
+          0.89,
+          0.88
+        ]
+      },
+      {
+        "caption": "warm glowing vintage shopfront sign under dark metal eaves",
+        "bbox": [
+          0.12,
+          0.04,
+          0.42,
+          0.28
+        ]
+      },
+      {
+        "caption": "bright puddle reflecting sunset sky along the narrow stone curb",
+        "bbox": [
+          0.76,
+          0.66,
+          0.94,
+          0.96
+        ]
+      }
+    ]
   }
 }

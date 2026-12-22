@@ -1,44 +1,97 @@
 {
   "kind": "blueprint",
   "id": "izumi_drawing_tablet_monitor_intense_focus",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2620,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "izumi_drawing_tablet_monitor_intense_focus",
-    "title": "波岛出海 · 数位屏前的神速线稿觉醒",
+    "title": "波岛出海 · 数位屏前的专注线稿",
     "category": "现代日常",
     "outfitId": "otaku_artist_casual_tshirt_skirt",
-    "description": "工作室乱中有序的书桌前，散落着原稿纸与色卡。出海握着电磁压感笔在发光的超大数位屏上运笔如飞，天才画师的双眸倒映着绚丽屏幕荧光，专注得令人屏息。",
+    "description": "深夜温暖的个人画室内，她前倾坐在人体工学椅上，手握压感笔在发光数位屏上飞速勾勒线稿，四周环绕参考画册、马克笔与台灯微光。",
     "location": "cozy artist studio workspace surrounded by reference books, markers, and glowing drawing monitor",
-    "action": "出海握着电磁压感笔在发光的超大数位屏上运笔如飞，天才画师的双眸倒映着绚丽屏幕荧光",
+    "action": "前倾坐在书桌前的软椅上，一手握着压感笔在倾斜的发光数位屏上细致落笔，另一手轻搭桌面快捷键盘，双眼专注凝视屏幕画布。",
     "timeOfDay": "夜晚",
-    "lighting": "数位绘图屏幕冰蓝强光与案头暖黄台灯",
-    "camera": "wide medium shot",
-    "mood": "天才觉醒",
-    "promptProse": "Izumi sketches with blazing speed on a luminous pen display tablet in her cozy studio, her amber eyes reflecting pure creative brilliance.",
+    "lighting": "数位屏透出的冷白清亮辉光与桌面暖黄护眼台灯交织，照亮指尖、笔杆与满桌纸页。",
+    "camera": "略高斜侧广角抓拍，利用屏幕发光体与层层参考书形成紧凑景深。",
+    "mood": "专注、热血、沉浸",
+    "promptProse": "She leans forward in a swivel desk chair before a wide illuminated drawing monitor, looking down intently at fine digital line art while moving a black stylus across the angled glass screen. A compact shortcut keypad, a ceramic cup brimming with alcohol markers, and an open spiral sketchbook sit arranged across the oak tabletop. Stacked reference artbooks, a half-empty iced tea bottle, and curled eraser shavings add authentic midnight studio clutter. A cork inspiration board covered in pinned sketches fills the left wall, a warm swing-arm lamp curves from the right, and dark bookshelves fade into the cozy background. Cool cyan screen glow clashes with warm amber lamp light as fine dust hangs inside a slightly elevated three-quarter candid wide shot.",
     "promptTokens": [
-      "artist studio",
-      "drawing tablet",
-      "stylus",
-      "sketching",
-      "computer monitor",
-      "desk lamp",
-      "sitting",
-      "focused eyes",
-      "sparkling eyes",
-      "screen glow",
-      "warm lamp light",
-      "wide shot"
+      "leaning forward",
+      "sitting in chair",
+      "looking down",
+      "off-camera gaze",
+      "stylus pen",
+      "drawing monitor",
+      "digital line art",
+      "shortcut keypad",
+      "alcohol markers",
+      "ceramic cup",
+      "spiral sketchbook",
+      "oak desk",
+      "reference artbooks",
+      "iced tea bottle",
+      "eraser shavings",
+      "corkboard",
+      "pinned sketches",
+      "swing-arm lamp",
+      "bookshelves",
+      "cozy studio",
+      "cool cyan glow",
+      "warm amber lamp",
+      "lighting contrast",
+      "night workspace",
+      "photo background",
+      "slightly elevated view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "realistic clutter"
     ],
-    "animaCaption": "Vivid screen light washes across her face and bouncing twintails as the stylus dances across the glass.",
+    "animaCaption": "Leaning forward in a desk chair before a glowing drawing monitor, she looks down at her digital canvas while guiding a stylus across the glass. A shortcut keypad, a cup of markers, and an open sketchbook sit on the oak desk. Stacked artbooks, an iced tea bottle, and paper scraps clutter the busy workspace. A pinned corkboard lines the left wall, a warm desk lamp frames the right, and bookshelves recede behind. Cool screen glow contrasts warm lamp light in a candid elevated three-quarter wide shot.",
     "characterId": "hashima_izumi",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.89,
+      0.61
+    ],
+    "mossObjects": [
+      {
+        "caption": "wide illuminated digital drawing monitor displaying line art",
+        "bbox": [
+          0.46,
+          0.56,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "ceramic mug brimming with alcohol markers beside open sketchbook",
+        "bbox": [
+          0.58,
+          0.08,
+          0.86,
+          0.26
+        ]
+      },
+      {
+        "caption": "corkboard filled with pinned paper sketches on the left wall",
+        "bbox": [
+          0.06,
+          0.01,
+          0.52,
+          0.22
+        ]
+      }
+    ]
   }
 }

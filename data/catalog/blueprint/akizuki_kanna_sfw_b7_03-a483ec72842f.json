@@ -1,44 +1,60 @@
 {
   "kind": "blueprint",
   "id": "akizuki_kanna_sfw_b7_03",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1154,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "擦亮最后一只杯子，检查杯沿后放回架上。",
+    "action": "斜倚在水槽台面旁，低头轻擦手中透明玻璃杯并审视杯沿。",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot, environmental portrait",
+    "camera": "侧后方略高三分之二广角，自然景深",
     "category": "日常生活",
     "characterId": "akizuki_kanna",
     "coverageTags": [
       "daily"
     ],
-    "description": "打烊后换上藏蓝清洁连体服，栞那站在咖啡馆水槽边，用干净布巾擦亮最后一只杯子。她听见杯碟轻碰的声音，停下来确认杯沿，再带着轻松笑意把它放回架上。",
+    "description": "夜晚打烊后的咖啡馆吧台水槽旁，她倚着台面低头用洁净布擦亮最后一只玻璃杯，仔细检查杯沿光泽。",
     "id": "akizuki_kanna_sfw_b7_03",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "soft counter lighting",
-    "location": "打烊后的咖啡馆水槽",
-    "mood": "自然日常",
+    "lighting": "吧台上方暖黄色吊灯照亮晶莹玻璃与水珠，后方大厅浸入安静的暗蓝色夜影。",
+    "location": "打烊后的咖啡馆吧台水槽旁",
+    "mood": "安静、细致、舒缓",
     "negativeTokens": [],
     "outfitId": "sfw_refined_daily",
-    "promptProse": "After closing, she checks the rim of the last cup while polishing it beside the sink and drying rack. Counter light catches the porcelain.",
+    "promptProse": "She leans lightly against the brushed stainless steel counter beside a deep cafe sink, looking down attentively as she polishes a clear glass cup with a clean cloth. A wooden drying rack beside the faucet holds stacked porcelain saucers, two upside-down ceramic mugs, and a neat row of teaspoons. A small bottle of dish soap, a damp sponge in a ceramic dish, and a folded kitchen ledger sit near the edge of the tile backsplash. On the left, open oak shelves display glass jars of roasted coffee beans, while darkened tables and stacked chairs stretch into the quiet hall on the right. Warm pendant lights shimmer on wet glass against cool blue shadows as droplets gleam in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "cafe",
-      "sink",
-      "cup",
-      "cloth",
-      "smile",
-      "medium shot",
-      "holding cup",
-      "cleaning",
-      "dishcloth",
-      "night",
-      "warm lighting",
-      "drying rack"
+      "leaning",
+      "looking down",
+      "steel counter",
+      "cafe sink",
+      "glass cup",
+      "polishing cloth",
+      "wooden drying rack",
+      "porcelain saucers",
+      "ceramic mugs",
+      "teaspoons",
+      "dish soap bottle",
+      "damp sponge",
+      "folded ledger",
+      "tile backsplash",
+      "oak shelves",
+      "coffee bean jars",
+      "darkened tables",
+      "stacked chairs",
+      "pendant lights",
+      "water droplets",
+      "warm amber light",
+      "cool blue shadows",
+      "quiet cafe",
+      "late night",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "cafe",
@@ -53,7 +69,42 @@
       "medium_shot"
     ],
     "timeOfDay": "night",
-    "title": "明月栞那 · 打烊后的杯碟轻响",
-    "animaCaption": "She checks the last cup's rim while polishing it beside the sink."
+    "title": "打烊后的杯碟轻响",
+    "animaCaption": "She leans against a stainless steel cafe counter by a sink, looking down while polishing a clear glass cup. A wooden drying rack holds stacked saucers, mugs, and teaspoons. Dish soap, a damp sponge, and a folded ledger sit near the tile backsplash. Oak shelves with coffee bean jars stand on the left, while darkened cafe tables recede on the right. Warm pendant light glistens off wet glass in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden drying rack with saucers and mugs",
+        "bbox": [
+          0.46,
+          0.12,
+          0.68,
+          0.34
+        ]
+      },
+      {
+        "caption": "oak shelves holding glass coffee jars",
+        "bbox": [
+          0.1,
+          0.04,
+          0.48,
+          0.28
+        ]
+      },
+      {
+        "caption": "darkened cafe dining tables and chairs",
+        "bbox": [
+          0.34,
+          0.68,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

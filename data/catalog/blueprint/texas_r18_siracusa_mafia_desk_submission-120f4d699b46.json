@@ -1,52 +1,64 @@
 {
   "kind": "blueprint",
   "id": "texas_r18_siracusa_mafia_desk_submission",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 667,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "西装大衣敞开露蕾丝内衣与酥胸，陷坐沙发单腿搭扶手，狼尾轻扫单手自抚低吟娇喘",
+    "action": "慵懒陷坐在深色真皮沙发里，一手搭在扶手，偏头静望百叶窗光影",
     "adult": true,
     "adultArtistHint": "@asakura shou",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "intimate wide shot, lounging sofa perspective, focus on unbuttoned shirt and soft wolf ears",
+    "camera": "略低的斜侧三分之四广角抓拍，电影感暗调景深",
     "category": "深层欢愉",
     "characterId": "texas_arknights",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "叙拉古家族隐秘密室内，壁炉烛火在静谧中噼啪作响。德克萨斯笔挺华贵的深黑黑帮双排扣大衣纽扣全开，白色丝绸衬衫微敞露出成熟雪白的起伏酥胸与精致的黑色吊袜带内衣边缘（black lace lingerie）。平日里冷峻少言的家族首领，整个人深陷在柔软的真皮沙发深处。她修长的黑色狼耳向后贴附，毛茸茸的蓬松狼尾在沙发上无意识地轻扫。德克萨斯单手扯松领带，另一只手探入西裤下摆缝隙深处自我抚弄，卸下所有家族与杀戮的沉重枷锁，深褐色眼眸泛着动情的水雾与化不开的柔情，咬唇发出低沉性感的娇喘——「呼……在没有任务的这个房间里……终于可以只做属于你的德克萨斯了……哈啊……」",
+    "description": "深夜安静的复古密室里，她陷坐在深色真皮大沙发中，轻搭扶手偏过头，安静望着雨后街灯映入百叶窗的斑驳光影。",
     "id": "texas_r18_siracusa_mafia_desk_submission",
     "kreaStyleHint": "r18_passionate_love",
-    "lighting": "壁炉跳跃的暖橙火光与室内复古暗调形成的奢华深沉光晕",
-    "location": "叙拉古家族密室真皮大沙发深处",
-    "mood": "极乐沉沦",
+    "lighting": "墨绿玻璃台灯洒下幽暗暖光，百叶窗条纹切过深红木书架",
+    "location": "复古家族密室真皮大沙发深处",
+    "mood": "冷峻、沉静、带着黑帮电影氛围的深夜",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "hand under clothes"
     ],
     "outfitId": "omertosa_mafia",
-    "promptProse": "Texas loosens her red ascot and touches herself beneath her trousers while reclining on the leather sofa before the fireplace, one leg draped over its arm.",
+    "promptProse": "She reclines deeply into a tufted dark leather sofa inside a wood-paneled private study, resting one arm leisurely across the curved bolster while looking away toward the striped moonlight across the floor. A polished mahogany low table stands in front of her holding a heavy crystal tumbler, a leather dossier folder, and a small brass ashtray. Stray paper clips, a vintage fountain pen, and a folded linen cloth add realistic noir clutter along the table corner. Tall bookshelves filled with leather-bound ledgers rise against the left wall beneath a glowing green banker lamp, while tall wooden blinds slice cool silver street haze across the right window. Warm amber desk glow clashes richly against deep espresso shadows as faint rain mist clings outside the glass, captured from a low-angle three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "suit",
-      "open white shirt",
-      "black lingerie",
-      "red ascot",
-      "sofa",
-      "fireplace",
-      "open charcoal overcoat",
-      "crimson lining",
-      "black pinstripe vest",
-      "reclining",
-      "leg on sofa arm",
-      "loosening tie",
-      "masturbation",
-      "firelight",
-      "wide shot"
+      "reclining on sofa",
+      "resting arm on bolster",
+      "looking away",
+      "cool expression",
+      "tufted leather sofa",
+      "private wood study",
+      "mahogany low table",
+      "crystal tumbler",
+      "leather dossier",
+      "brass ashtray",
+      "fountain pen",
+      "paper clips",
+      "folded linen cloth",
+      "tall bookshelves",
+      "ledger books",
+      "green banker lamp",
+      "wooden venetian blinds",
+      "sliced light beams",
+      "noir atmosphere",
+      "warm amber glow",
+      "espresso shadows",
+      "rainy street haze",
+      "low-angle view",
+      "three-quarter view",
+      "cinematic wide shot",
+      "shallow depth of field",
+      "quiet midnight"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "mafia_office",
@@ -64,7 +76,42 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "德克萨斯 · 家族密室沙发深黑西装半敞露蕾丝与独处真情深抚",
-    "animaCaption": "One leg drapes over the sofa arm as she loosens the red ascot before the fireplace."
+    "title": "家族密室沙发的深夜余温",
+    "animaCaption": "She reclines into a tufted dark leather sofa, resting one arm on the bolster while looking away toward the venetian blinds. A mahogany table with a heavy crystal glass and leather dossier anchors the foreground. A vintage fountain pen, paper clips, and folded linen cloth sit lightly near the edge. Leather-bound bookshelves and a green banker lamp stand left while sliced street haze enters through the right blinds. Warm amber light contrasts with deep espresso shadows in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "mahogany low table with crystal glass and dossier",
+        "bbox": [
+          0.58,
+          0.14,
+          0.9,
+          0.56
+        ]
+      },
+      {
+        "caption": "glowing green banker lamp on side cabinet",
+        "bbox": [
+          0.24,
+          0.06,
+          0.52,
+          0.22
+        ]
+      },
+      {
+        "caption": "wooden venetian blinds casting striped light",
+        "bbox": [
+          0.06,
+          0.68,
+          0.64,
+          0.98
+        ]
+      }
+    ]
   }
 }

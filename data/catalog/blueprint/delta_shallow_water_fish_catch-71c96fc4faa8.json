@@ -1,46 +1,94 @@
 {
   "kind": "blueprint",
   "id": "delta_shallow_water_fish_catch",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2516,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "delta_shallow_water_fish_catch",
     "characterId": "delta_shadow",
     "outfitId": "leopard_hunt_bikini",
-    "title": "德尔塔 · 溪涧跃水的丰收欢呼",
+    "title": "溪涧跃水的丰收欢呼",
     "category": "猎手本能",
-    "description": "清凉的山涧溪流中水花四溅。德尔塔光着脚丫站在滑溜溜的溪石上，双手高高举着刚徒手抓到的大青鱼，狼耳竖得笔直，蓬松的大尾巴在身后疯狂摇摆，兴奋地向老大邀功：“老大看！德尔塔抓到了！！”",
-    "recommendedSize": "832x1216",
-    "location": "sunlit forest mountain stream with cascading water rapids and smooth river rocks",
-    "action": "光着脚丫站在滑溜溜的溪石上，双手高高举着刚徒手抓到的大青鱼，狼耳竖得笔直",
+    "description": "清晨阳光穿过翠绿树冠照亮林间清澈山溪，她蹲踞在圆滑溪石上，双手高高捧起一条银鳞溪鱼，神情得意。",
+    "recommendedSize": "1536x960",
+    "location": "阳光洒落的森林清澈山溪",
+    "action": "蹲踞在湿润光滑的溪石上，低头欢喜端详刚捧起的大溪鱼。",
     "timeOfDay": "morning",
-    "lighting": "sparkling morning sun filtering through lush green canopy creating dancing caustic reflections",
-    "camera": "full_body",
-    "mood": "神圣与默契",
-    "promptProse": "Delta in a leopard bikini splashes through a forest river stream, proudly lifting a giant caught fish over her head with perked wolf ears.",
+    "lighting": "明亮晨光透过林叶洒下碎金波光，清凉水花在逆光中晶莹飞溅。",
+    "camera": "低角度斜侧广角取景，通透浅景深",
+    "mood": "野性、欢快、清透",
+    "promptProse": "She crouches balanced on a broad smooth river boulder inside a sparkling forest mountain stream, looking down triumphantly at a plump silver river fish held firmly in both hands. Nearby on a dry mossy bank rock rest a woven willow basket, a wooden canteen, and a neat bundle of dried kindling tied with cord. Sparkling splashed droplets, smooth dark pebbles, and drifting green pine needles swirl through clear shallow ripples around the boulder near her feet. On the left, rushing white rapids tumble over terraced mossy rocks beneath dense ferns, while soaring cedar trees filter bright morning shafts across distant misty slopes on the right. Crisp golden sunlight cuts through cool emerald shade as water sprays lightly in a candid low-angle wide shot, depth of field.",
     "promptTokens": [
-      "river",
-      "stream",
-      "forest",
-      "water splash",
-      "holding fish",
-      "fish",
-      "triumph",
-      "wagging tail",
-      "excited",
-      "full body",
-      "morning sunlight",
-      "glowing",
-      "soft lighting",
-      "water reflection"
+      "crouching",
+      "looking down",
+      "river boulder",
+      "mountain stream",
+      "silver fish",
+      "shallow water",
+      "water ripples",
+      "water splashes",
+      "willow basket",
+      "wooden canteen",
+      "dried kindling",
+      "mossy rocks",
+      "dark pebbles",
+      "pine needles",
+      "white rapids",
+      "forest ferns",
+      "cedar trees",
+      "misty slopes",
+      "morning sunbeams",
+      "emerald shade",
+      "clear water",
+      "golden reflections",
+      "wilderness",
+      "refreshing morning",
+      "depth of field",
+      "low-angle wide shot",
+      "candid angled framing"
     ],
     "negativeTokens": [],
-    "animaCaption": "Standing in the sparkling stream shallows, morning sunlight sparkles on water droplets as she hoists her fresh catch.",
+    "animaCaption": "She crouches on a smooth boulder in a clear forest stream, looking down happily at a large silver fish held in both hands. A willow basket, wooden canteen, and bundle of kindling rest on a mossy bank. Splash droplets, dark pebbles, and pine needles swirl through shallow ripples. Rushing white rapids tumble past ferns on the left, while cedar trees filter morning shafts on the right. Bright sunlight pierces cool emerald shade in a candid low-angle wide shot, depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven willow basket and canteen on mossy bank",
+        "bbox": [
+          0.58,
+          0.68,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "rushing white stream rapids over rocks",
+        "bbox": [
+          0.46,
+          0.04,
+          0.84,
+          0.34
+        ]
+      },
+      {
+        "caption": "soaring cedar trees filtering morning rays",
+        "bbox": [
+          0.1,
+          0.64,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

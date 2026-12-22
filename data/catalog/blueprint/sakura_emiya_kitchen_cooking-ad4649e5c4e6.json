@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "sakura_emiya_kitchen_cooking",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 175,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "sakura_emiya_kitchen_cooking",
     "characterId": "matou_sakura",
-    "title": "间桐樱 · 卫宫家厨房·热汤升腾与贤淑微笑",
-    "description": "清晨卫宫宅明亮的厨房里，砂锅里的味噌豆腐汤正咕嘟咕嘟冒着香浓的热气。系着干净白色围裙的樱回过头，紫色的长发被发带温柔地束在肩侧，向你露出治愈而满足的温婉笑容——「学长，早安！早餐和便当都已经准备好了，快去洗手坐下趁热吃吧。」",
+    "title": "间桐樱 · 卫宫家厨房的晨间热汤",
+    "description": "清晨阳光透入的卫宫家厨房里，她坐在灶台旁的高脚木凳上微笑侧望刚盛好的味增汤，手里轻将木勺放回陶瓷勺托，热气袅袅升腾。",
     "outfitId": "kitchen_apron_homewear",
     "sceneTags": [
       "emiya_kitchen",
@@ -24,17 +24,35 @@
       "morning_light",
       "medium_shot"
     ],
-    "promptProse": "Sakura turns toward the doorway after placing the ladle on its holder, morning light reaching the steaming breakfast dishes.",
+    "promptProse": "She sits comfortably on a tall wooden stool beside the sunlit kitchen counter, looking down warmly as she places a carved wooden ladle cleanly onto its ceramic rest beside a pot of simmering soup. Two neat lacquer soup bowls, a small ceramic salt dish, and a folded linen dishcloth sit aligned along the counter edge. Stray sliced scallions, fine steam droplets along the stainless backsplash, and a small glass measuring jug clutter the worktop corner. On the left, bright kitchen windows look out onto sunlit green garden foliage, while on the right, warm oak cupboards and neatly stacked plates settle into soft indoor shadow. Radiant morning sunlight contrasts with cool clean counter shadows across swirling white steam in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "miso soup",
-      "kitchen",
-      "medium shot",
-      "side ponytail",
-      "looking back",
-      "gentle smile",
-      "steam",
-      "ladle on holder",
-      "morning light"
+      "sitting",
+      "looking down",
+      "wooden stool",
+      "kitchen counter",
+      "simmering soup",
+      "wooden ladle",
+      "ceramic rest",
+      "lacquer bowls",
+      "salt dish",
+      "folded linen cloth",
+      "sliced scallions",
+      "steam droplets",
+      "measuring jug",
+      "stainless backsplash",
+      "kitchen window",
+      "green garden foliage",
+      "oak cupboards",
+      "stacked plates",
+      "morning sunlight",
+      "cool indoor shadows",
+      "swirling steam",
+      "home kitchen",
+      "warm domesticity",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "ladle in hand"
@@ -42,17 +60,43 @@
     "adult": false,
     "recommendedEngine": "anima-miaomiao-v1.2",
     "category": "日常羁绊",
-    "location": "卫宫家厨房",
-    "action": "汤煮好后将木勺放在勺托，回头向同行者微笑，侧束发避开炉火",
+    "location": "卫宫家明亮清晨厨房",
+    "action": "轻坐在厨房吧台边的高木凳上，手掌轻放木勺在瓷勺托上，目光温暖落在升起白汽的汤锅上",
     "timeOfDay": "morning",
-    "lighting": "warm_kitchen_light",
-    "camera": "medium_portrait",
-    "mood": "温存暖意",
-    "recommendedSize": "1152x1536",
+    "lighting": "清晨明媚日光穿过玻璃窗映亮水汽与瓷碗，整间厨房弥漫温暖纯净的金色气息",
+    "camera": "微俯四分之三宽幅构图，展现整洁灶台、木橱与窗外庭院绿意",
+    "mood": "温馨、贤淑、清晨幸福感",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic",
       "daily"
     ],
-    "animaCaption": "She turns toward the doorway after setting the ladle on its holder beside the steaming dishes."
+    "animaCaption": "She sits on a tall wooden stool beside a sunlit kitchen counter, looking down fondly as she sets a wooden ladle onto its ceramic rest next to steaming soup. Lacquer bowls, a salt dish, and a folded linen cloth sit aligned nearby. Sliced scallions, steam droplets, and a measuring jug clutter the corner. Bright windows overlook green foliage on the left, while oak cupboards and stacked plates fill the right background. Clear morning sun contrasts with cool kitchen shadows over rising steam in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Bright kitchen window overlooking sunlit green garden foliage",
+        "bbox": [
+          0.1,
+          0.04,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "Oak cupboards and neatly stacked ceramic plates in background",
+        "bbox": [
+          0.14,
+          0.7,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

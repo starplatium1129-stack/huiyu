@@ -1,43 +1,97 @@
 {
   "kind": "blueprint",
   "id": "kirie_misty_rose_labyrinth_dewy_dawn",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2366,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kirie_misty_rose_labyrinth_dewy_dawn",
     "characterId": "kagari_no_kirie",
     "outfitId": "crimson_silk_peignoir",
-    "title": "篝之雾枝 · 深红玫瑰园的拂晓凝视",
+    "title": "篝之雾枝 · 迷雾玫瑰园的拂晓凝望",
     "category": "假日出行",
-    "description": "雾气未散的古堡庭院内，带刺的深红玫瑰在朝露中绽放。雾枝裹着真丝长袍漫步其间，指尖轻抚一片沾着露水的花瓣，平日里傲慢的神情在清晨的微光中化为一丝罕见的落寞。",
-    "recommendedSize": "832x1216",
+    "description": "拂晓地雾弥漫的古堡玫瑰园内，她坐在长满青苔的雕花石凳边缘，指尖轻触一朵沾满露水的深红玫瑰，目光越过铁艺拱门望向薄雾深处。",
+    "recommendedSize": "1536x960",
     "location": "ancient overgrown castle rose garden shrouded in ethereal morning ground mist",
-    "action": "雾枝裹着真丝长袍漫步其间，指尖轻抚一片沾着露水的花瓣",
+    "action": "坐在石砌玫瑰园长凳上，指尖轻扶身旁盛开的露水玫瑰花瓣，微偏侧脸静望萦绕着晨雾的迷宫花径。",
     "timeOfDay": "dawn",
-    "lighting": "cool pearlescent dawn mist illuminated by faint rosy morning sunbeams",
-    "camera": "medium_shot",
-    "mood": "幽微清冷",
-    "promptProse": "Strolling through a misty rose garden at dawn, Kirie touches dark roses in her red silk robe with a serene, wistful expression.",
+    "lighting": "清冷淡紫破晓天光穿透低垂薄雾，为湿润花瓣、铁艺花架与青石板染上银灰微光。",
+    "camera": "略低斜侧广角构图，透过前景带露玫瑰枝叶构筑柔美层次。",
+    "mood": "幽静、梦幻、凄美",
+    "promptProse": "She sits quietly upon a weathered mossy stone bench inside an overgrown castle rose garden at dawn, looking away into the swirling ground mist while her fingertips brush a dewy crimson rose blossom. A small brass watering can, a pair of rusted pruning shears, and a woven trug sit along the damp cobblestone edge near her feet. Fallen dark petals, glistening spiderwebs strung between thorns, and damp lichen patches cover the carved bench base. Climbing rose trellises tower on the left, a winding gravel labyrinth path curves toward the right, and gothic castle spires vanish into pale blue fog in the background. Cool silver dawn light pierces misty shadow as stray dewdrops tremble across a low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "rose garden",
-      "red roses",
-      "morning mist",
-      "dawn",
-      "dew drops",
-      "touching flower",
-      "melancholy",
-      "bare shoulders",
-      "medium shot",
-      "morning sunlight",
-      "soft lighting"
+      "sitting on bench",
+      "looking away",
+      "off-camera gaze",
+      "touching rose",
+      "crimson rose",
+      "morning dew",
+      "mossy stone bench",
+      "brass watering can",
+      "pruning shears",
+      "woven basket",
+      "cobblestone path",
+      "fallen petals",
+      "spiderweb",
+      "lichen",
+      "rose trellis",
+      "garden labyrinth",
+      "gothic spires",
+      "castle background",
+      "ground mist",
+      "dawn fog",
+      "cool silver light",
+      "pale blue shadows",
+      "ethereal morning",
+      "dark romanticism",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "overgrown garden",
+      "soft atmosphere"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kirie wandering an overgrown misty rose garden at dawn in her crimson silk robe.",
+    "animaCaption": "Sitting on a mossy stone bench in an overgrown rose garden at dawn, she looks away into low mist while brushing a dewy crimson rose. A brass watering can, pruning shears, and a woven basket rest on cobblestones near her feet. Fallen petals, dewy cobwebs, and damp lichen dot the carved stone base. Tall rose trellises rise on the left, a misty gravel path curves right, and gothic spires dissolve behind. Pale dawn light filters through blue fog in a serene low-angle candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.23,
+      0.31,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass watering can and pruning shears resting on mossy cobblestones",
+        "bbox": [
+          0.68,
+          0.64,
+          0.91,
+          0.85
+        ]
+      },
+      {
+        "caption": "dewy crimson rose bush climbing a weathered iron trellis on left",
+        "bbox": [
+          0.16,
+          0.02,
+          0.72,
+          0.25
+        ]
+      },
+      {
+        "caption": "distant gothic castle spire fading into pale blue dawn mist",
+        "bbox": [
+          0.06,
+          0.68,
+          0.44,
+          0.92
+        ]
+      }
+    ]
   }
 }

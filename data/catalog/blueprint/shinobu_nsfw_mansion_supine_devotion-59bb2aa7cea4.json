@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shinobu_nsfw_mansion_supine_devotion",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1458,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
   "data": {
-    "action": "仰卧榻榻米双腿轻微分开自抚，渐变发丝散落，紫瞳含泪不再伪装微笑",
+    "action": "安静仰靠在柔软的棉褥与低枕上，轻偏过头凝望纸拉门上柔和晃动的月下树影",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "vertical POV, supine, touching own body, futon bedding, lantern glow, emotional tears",
+    "camera": "略高角度的斜侧广角抓拍，呈现克制幽静的寝室层次与纸窗花影，宽画幅",
     "category": "成人私密",
     "characterId": "kochou_shinobu",
     "coverageTags": [
@@ -17,27 +17,45 @@
       "sensual_solo",
       "special_nsfw"
     ],
-    "description": "永远微笑的虫柱，在床上第一次收起了笑容。忍仰卧在大床上，黑紫渐变发丝散开，紫瞳湿润地仰视着你。没有了平日公式化的假笑，泪从眼角滑落，喉咙里溢出最真实的声音——「哈啊……呐、你知道吗……只有在你面前……我才、才不用一直笑……」",
+    "description": "静谧微凉的蝶屋敷深夜寝室内，她安静地侧靠在宽大软垫与榻榻米床褥上，目光轻垂向庭院纸窗上晃动的紫藤花影。",
     "id": "shinobu_nsfw_mansion_supine_devotion",
     "kreaStyleHint": "r18_explicit_h_cg",
-    "lighting": "纸灯笼暖光在肌肤上流淌",
-    "location": "蝶屋敷寝室大床",
-    "mood": "卸下微笑、真心沉沦",
+    "lighting": "庭院清冷月色穿过半透纸拉门洒落银白微光，与室内角落暖黄夜灯形成静谧反差",
+    "location": "深夜静谧的蝶屋敷传统寝室与榻榻米",
+    "mood": "静谧、微凉且卸下防备后流露真实柔软的深夜",
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "nsfw_nude",
-    "promptProse": "Shinobu touches herself while lying on the futon, her usual smile absent as loose black-purple hair spreads beneath warm lantern light.",
+    "promptProse": "Reclining quietly against stacked plump cushions on a neatly spread tatami bedding mat, she looks away thoughtfully toward pale wisteria shadows swaying across the translucent paper shoji screen. A folded soft blanket rests gently beside her near the polished cedar frame of the sleeping alcove. Quiet room clutter includes a tiny porcelain incense saucer, a lacquered apothecary box tucked neatly against the wall, and a round ceramic night lamp casting a modest pool of amber light. To the left, tall wooden lattice doors reveal shimmering moonlight drifting over a misty traditional courtyard garden, while to the right a minimalist tokonoma alcove displays a subtle hanging scroll and a single dark vase. Cool silvery moonlight contrasts delicately against faint warm indoor amber as night wind stirs the outside leaves, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "on back",
-      "loose hair",
-      "crying",
-      "futon",
-      "lantern",
-      "japanese room",
-      "masturbation",
-      "from above"
+      "traditional bedroom",
+      "tatami mat",
+      "reclining",
+      "looking away",
+      "soft blanket",
+      "plump cushions",
+      "shoji screen",
+      "wisteria shadows",
+      "cedar frame",
+      "incense saucer",
+      "lacquered box",
+      "ceramic night lamp",
+      "courtyard garden",
+      "tokonoma alcove",
+      "hanging scroll",
+      "dark vase",
+      "night",
+      "silver moonlight",
+      "amber lamplight",
+      "cool warm contrast",
+      "gentle mist",
+      "slightly elevated",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "vulnerable quiet mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -50,11 +68,46 @@
       "tears"
     ],
     "timeOfDay": "深夜",
-    "title": "蝴蝶忍 · 蝶屋寝室的真话夜",
+    "title": "蝴蝶忍 · 蝶屋寝室的深夜心语",
     "nsfwTokens": [
       "hand between legs",
       "topless"
     ],
-    "animaCaption": "From above, she lies on her back and her loose hair spreads across the futon beneath the lantern as tears gather without her usual smile."
+    "animaCaption": "Reclining against plump cushions on a tatami bedding mat, she looks away toward wisteria shadows drifting across the paper shoji screen. A folded soft blanket lies beside her near the polished cedar alcove. A porcelain incense saucer, a lacquered apothecary box, and a small ceramic night lamp rest along the wall. Wooden lattice doors reveal moonlit courtyard mist on the left, while a tokonoma alcove holds a hanging scroll and vase on the right. Cool silver moonlight contrasts with gentle amber lamplight, framed in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.28,
+      0.24,
+      0.8,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing round ceramic night lamp",
+        "bbox": [
+          0.56,
+          0.72,
+          0.76,
+          0.86
+        ]
+      },
+      {
+        "caption": "shoji paper screen with wisteria shadows",
+        "bbox": [
+          0.06,
+          0.04,
+          0.62,
+          0.3
+        ]
+      },
+      {
+        "caption": "lacquered apothecary box on wooden floor",
+        "bbox": [
+          0.72,
+          0.14,
+          0.88,
+          0.28
+        ]
+      }
+    ]
   }
 }

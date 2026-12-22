@@ -1,44 +1,94 @@
 {
   "kind": "blueprint",
   "id": "delta_shadow_sunny_reef_tuna_triumph",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2545,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "delta_shadow_sunny_reef_tuna_triumph",
-    "title": "德尔塔 · 艳阳礁石上的巨鱼战利品",
+    "title": "德尔塔 · 艳阳礁石上的巨鱼欢呼",
     "category": "夏日清凉",
     "outfitId": "leopard_hunt_bikini",
-    "description": "碧海蓝天的阳光珊瑚礁石上，海浪飞溅。身穿豹纹泳装的德尔塔高高举起刚徒手抓到的大鱼，浑身水珠闪闪发光，仰天欢呼。",
-    "location": "sun-drenched ocean coral reef with crashing turquoise sea waves",
-    "action": "高高举起刚徒手抓到的大鱼，浑身水珠闪闪发光，仰天欢呼",
+    "description": "阳光炙热的海岸珊瑚礁石上，她稳稳踩蹲在湿滑浅礁岩盘上高举刚捕获的巨大海鱼，仰头朝碧蓝天际咧嘴大笑，水珠四溅折射烈日光芒。",
+    "location": "浪花拍打的艳阳碧海珊瑚礁石浅滩",
+    "action": "屈膝半蹲在粗粝海岸礁石上，双手高举沉重银蓝巨鱼仰望海空放声欢呼",
     "timeOfDay": "白天",
-    "lighting": "热带烈阳直射与水面耀斑",
-    "camera": "wide shot, landscape composition",
-    "mood": "元气狂放",
-    "promptProse": "Delta stands triumphant atop a sunlit ocean reef holding an enormous freshly caught fish overhead, laughing jubilantly as sea spray splashes around her.",
+    "lighting": "盛夏烈日直射碧海与浪花，飞溅水滴与鱼鳞泛起刺目银白高光",
+    "camera": "略低仰角侧斜宽幅取景，强化海天辽阔与动感水花",
+    "mood": "野性、奔放、充满原始生命力的夏日豪情",
+    "promptProse": "She crouches balanced atop a sun-warmed jagged coral reef boulder surrounded by foaming surf, looking up and away toward the open horizon while hoisting a massive glistening silver tuna overhead. Bright white spray bursts against the mossy lower rocks beside a stranded knotted rope and a woven straw catch basket. Small tidal pools, scattered pale seashells, and wet green seaweed cling to the uneven stone ledges near her feet. Crashing turquoise swells rise along the left reef edge, while distant coastal cliffs melt under towering cumulus clouds across the right horizon. Dazzling summer sunlight glints sharply off flying water droplets and slick fish scales against deep sea shadows, captured in a dynamic low-angle candid wide shot.",
     "promptTokens": [
-      "ocean",
-      "coral reef",
-      "waves",
-      "splashing water",
-      "standing on rock",
-      "holding fish",
-      "lifting overhead",
-      "wet skin",
-      "laughing",
-      "sunlight",
-      "water droplets",
-      "wide shot"
+      "crouching",
+      "balanced on rock",
+      "looking up",
+      "looking away",
+      "off-camera gaze",
+      "coral reef boulder",
+      "huge silver tuna",
+      "hoisting overhead",
+      "foaming surf",
+      "crashing waves",
+      "coiled rope",
+      "woven catch basket",
+      "tidal pools",
+      "pale seashells",
+      "wet seaweed",
+      "turquoise ocean",
+      "coastal cliffs",
+      "cumulus clouds",
+      "bright summer sunlight",
+      "glinting fish scales",
+      "flying water droplets",
+      "high contrast daylight",
+      "low-angle view",
+      "candid wide shot",
+      "depth of field",
+      "dynamic action",
+      "vibrant coastal colors"
     ],
-    "animaCaption": "Bright tropical sunlight glistens on her wet shoulders as she hoists her marine catch.",
+    "animaCaption": "She crouches on a sun-warmed coral reef boulder amid foaming surf, looking up toward the bright sky while hoisting a huge silver tuna overhead. White waves crash against dark rocks beside a coiled rope and a woven catch basket. Tidal pools, seashells, and wet seaweed cling to rough ledges near her feet. Turquoise swells surge on the left while distant cliffs sit under summer clouds right. Bright sunlight sparkles across flying water spray and slick scales, captured in a low-angle candid wide shot.",
     "characterId": "delta_shadow",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "massive glistening silver tuna lifted high with dripping seawater",
+        "bbox": [
+          0.09,
+          0.32,
+          0.34,
+          0.68
+        ]
+      },
+      {
+        "caption": "woven straw catch basket wedged inside a mossy rock ledge",
+        "bbox": [
+          0.66,
+          0.68,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "small reflective tidal pool holding wet seashells and seaweed",
+        "bbox": [
+          0.74,
+          0.12,
+          0.92,
+          0.38
+        ]
+      }
+    ]
   }
 }

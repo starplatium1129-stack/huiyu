@@ -1,40 +1,58 @@
 {
   "kind": "blueprint",
   "id": "cecilia_town_market_summer_walk",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 837,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "向日葵花摊前回眸一笑",
+    "action": "微倚在花摊的木质货架旁，双手轻扶着牛皮纸包扎的向日葵花束，低眉微笑",
     "adult": false,
-    "camera": "medium shot, eye level at a sunflower stall",
+    "camera": "略偏侧面的街头广角抓拍，前景花桶形成自然景深层次",
     "category": "日常羁绊",
     "characterId": "saint_cecilia",
     "coverageTags": [
       "daily"
     ],
-    "description": "阳光明媚的小镇夏日市集上，塞西莉亚站在盛开的金黄色向日葵花摊前，双手按着被微风吹拂的白色草帽，回过头对你露出毫无防备的明媚笑容——「劳伦斯你看！这朵向日葵开得多漂亮！今天能和你一起出来散步，真的太幸福了！」",
+    "description": "喧闹而明亮的夏日小镇市集上，她停下脚步微倚着花摊木箱，目光温柔地垂向一束盛开的向日葵。",
     "id": "cecilia_town_market_summer_walk",
-    "lighting": "sunny",
-    "location": "小镇夏日市集",
-    "mood": "明媚欢欣",
+    "lighting": "明亮通透的夏日正午阳光，帆布遮阳棚投下斑驳凉影",
+    "location": "石板铺就的夏日小镇露天市集",
+    "mood": "明媚、鲜活且充满夏日市集气息",
     "negativeTokens": [],
     "outfitId": "town_summer_sundress",
-    "promptProse": "She holds her hat in both hands, smiling toward off-frame Lawrence as sunlight passes through the sunflower petals and hat weave.",
+    "promptProse": "Leaning gently against a rustic wooden flower stall, she looks down with a soft smile at a freshly wrapped bouquet of bright sunflowers resting against her arms. Galvanized metal buckets overflowing with yellow blooms, eucalyptus sprigs, and daisies line the narrow tiered counter in front of her. Everyday market clutter includes damp brown kraft paper rolls, a small wicker coin basket, and a handwritten chalkboard price sign smudged with white dust. To the left, sunlit cobblestone pavement winds past striped canvas awnings and timber-framed storefronts, while to the right leafy street trees cast dappled shade over stacked produce crates. Crisp summer sunlight glints off water droplets clinging to the petals as warm air stirs loose ribbons, shot in a candid angled wide view with rich depth of field.",
     "promptTokens": [
-      "market",
-      "holding hat",
-      "sunflowers",
-      "smile",
-      "summer",
-      "medium shot",
-      "both hands",
+      "summer town market",
       "flower stall",
-      "sunlight"
+      "leaning against counter",
+      "looking down",
+      "sunflower bouquet",
+      "galvanized buckets",
+      "eucalyptus sprigs",
+      "daisies",
+      "kraft paper",
+      "wicker basket",
+      "chalkboard sign",
+      "cobblestone street",
+      "canvas awning",
+      "wooden crates",
+      "timber storefronts",
+      "leafy trees",
+      "dappled shade",
+      "water droplets",
+      "bright sunlight",
+      "summer day",
+      "warm highlights",
+      "gentle breeze",
+      "candid wide shot",
+      "three-quarter view",
+      "depth of field",
+      "vibrant yellow",
+      "lively mood"
     ],
     "recommendedEngine": "anima-miaomiao-v1.2",
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "market",
       "flower_stall",
@@ -45,7 +63,42 @@
       "sunny_day"
     ],
     "timeOfDay": "day",
-    "title": "塞西莉亚 · 小镇市集·向日葵花摊与明媚回眸",
-    "animaCaption": "She holds the hat with both hands and smiles toward her offscreen companion by the sunflower stall."
+    "title": "塞西莉亚 · 小镇市集·向日葵花摊与明媚侧影",
+    "animaCaption": "Leaning against a rustic wooden flower stall, she looks down with a soft smile at a wrapped bouquet of bright sunflowers. Galvanized buckets of yellow blooms, eucalyptus sprigs, and daisies fill the tiered wooden counter before her. Damp kraft paper rolls, a wicker coin basket, and a smudged chalkboard price sign clutter the edge. Sunlit cobblestones and striped awnings stretch along the left, while leafy trees shade produce crates on the right. Bright summer daylight catches droplets on the petals as a breeze stirs the foliage, framed in a candid angled wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.36,
+      0.89,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "galvanized buckets filled with sunflowers",
+        "bbox": [
+          0.56,
+          0.14,
+          0.9,
+          0.34
+        ]
+      },
+      {
+        "caption": "handwritten chalkboard price sign",
+        "bbox": [
+          0.5,
+          0.68,
+          0.72,
+          0.82
+        ]
+      },
+      {
+        "caption": "striped canvas awning overhead",
+        "bbox": [
+          0.06,
+          0.08,
+          0.24,
+          0.92
+        ]
+      }
+    ]
   }
 }

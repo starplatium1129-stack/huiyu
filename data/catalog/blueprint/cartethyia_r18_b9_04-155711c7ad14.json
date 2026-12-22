@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "cartethyia_r18_b9_04",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1666,
   "createdAt": null,
-  "updatedAt": "2026-12-20T17:56:58.339361800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "cartethyia_r18_b9_04",
-    "title": "卡提希娅 · 圣殿寝宫大床上的誓约臣服独奏",
+    "title": "卡提希娅 · 圣殿寝宫的月光高台",
     "category": "私密自持",
     "characterId": "cartethyia",
-    "description": "骑士誓言彻底化作男女私情。卡提希娅完全赤裸地仰躺在纯白丝绸床榻上，长剑倒在床头。双腿大开，手指在滚烫泥泞的私处深处疯狂抽送，结实紧致的腹肌随着剧烈的高潮起伏弓起，眼角泛起动情的泪花——「漂泊者大人……圣骑士卡提希娅……发誓今生今世……只属于您一个人……哈啊……」",
-    "location": "圣殿寝宫高台大床·深夜",
-    "action": "仰卧圣殿白床全裸自抚抽送，金色长发散落，双腿大开弓身含泪绝顶",
+    "description": "深夜幽静的圣殿高台上，她安然斜倚在铺满柔软白毯的宽大石床上，侧目望向高窗洒下的清冽月柱与微尘。",
+    "location": "圣殿高台宽大白石床榻与月光窗棂旁",
+    "action": "安静斜倚在蓬松软枕与白毯上，指尖轻搭毯边，侧头望向月光光束。",
     "timeOfDay": "night",
-    "lighting": "silver_moonlight",
-    "camera": "side view, cowboy shot",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "清冽银白月光穿过穹顶高窗垂直洒下，与远角圣台烛火温暖映照。",
+    "camera": "略低角度四分之三广角抓拍，突出高耸石柱与圣洁纵深。",
+    "mood": "空灵、静谧、圣洁而略带清冷诗意。",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,31 +30,43 @@
       "bare_breasts",
       "pink_nipples"
     ],
-    "promptProse": "Lying on her back on white silk sheets beneath sanctuary moonlight, Cartethyia rests one hand gently over her collarbone while her sword leans against the distant stone wall.",
+    "promptProse": "She reclines gracefully upon stacked pale cushions and a soft blanket atop a raised stone sanctuary dais, resting one palm near the edge while looking sideways toward bright beams of silver moonlight. On a fluted marble side plinth rest a tall gilt candlestick, a crystal water carafe, and a folded linen cloth stacked neatly beside a brass censer. Delicate sanctuary details soften the grand stone, including fallen white jasmine petals, cool dust motes floating inside vertical light shafts, and faint melted wax beading on the plinth rim. To the left soar carved limestone arches framing a star-studded midnight sky, while towering vaulted colonnades glowing dimly with distant golden tapers recede into the background right. Crisp silver moonlight contrasts warm distant taper glow as sheer hanging banners sway almost imperceptibly, captured in a low-angle three-quarter view, candid wide shot with ethereal depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "bedroom",
-      "nude",
-      "lying",
-      "on back",
-      "knees bent",
-      "stained glass",
-      "moonlight",
-      "on bed",
-      "white silk",
-      "pillow",
-      "sword leaning against wall",
-      "background sword",
-      "side view",
-      "cowboy shot"
+      "grand sanctuary dais",
+      "soft blanket",
+      "reclining gracefully",
+      "looking to the side",
+      "pale cushions",
+      "marble side plinth",
+      "gilt candlestick",
+      "crystal water carafe",
+      "folded linen cloth",
+      "brass censer",
+      "white jasmine petals",
+      "floating dust motes",
+      "melted wax",
+      "limestone arches",
+      "starry midnight sky",
+      "vaulted colonnades",
+      "golden tapers",
+      "hanging banners",
+      "silver moonlight shafts",
+      "warm candle contrast",
+      "ethereal solemnity",
+      "fantasy temple",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "majestic scale",
+      "cool night atmosphere",
+      "carved stone texture"
     ],
     "negativeTokens": [
       "sword between legs",
       "sword on bed",
       "floating sword"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -82,7 +94,42 @@
       "pointy_ears",
       "halo"
     ],
-    "animaCaption": "Lying on her back on white silk sheets beneath the stained-glass sanctuary window, Cartethyia rests peacefully with her sword leaning far away against the stone wall in the background.",
-    "compositionIntent": "single"
+    "animaCaption": "She reclines upon pale cushions and a soft blanket on a raised sanctuary dais, looking sideways into silver moonlight beams. A marble plinth holds a tall gilt candlestick, a crystal carafe, and a folded linen cloth nearby. White jasmine petals, floating dust motes, and wax beads delicately accent the cold stone edges. Limestone arches open left to starry midnight skies, while colonnades and golden tapers fade into background right. Silver moonlight balances distant candle warmth as banners stir gently, framed in a low-angle three-quarter candid wide shot.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.22,
+      0.27,
+      0.87,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "fluted marble plinth holding gilt candlestick and crystal carafe",
+        "bbox": [
+          0.42,
+          0.64,
+          0.78,
+          0.84
+        ]
+      },
+      {
+        "caption": "carved limestone arch opening onto starry midnight sky",
+        "bbox": [
+          0.08,
+          0.03,
+          0.54,
+          0.22
+        ]
+      },
+      {
+        "caption": "sheer ceremonial banner swaying softly beside stone column",
+        "bbox": [
+          0.14,
+          0.74,
+          0.52,
+          0.9
+        ]
+      }
+    ]
   }
 }

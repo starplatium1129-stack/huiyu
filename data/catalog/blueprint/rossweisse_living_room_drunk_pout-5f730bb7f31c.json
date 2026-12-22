@@ -1,41 +1,94 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_living_room_drunk_pout",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2227,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "rossweisse_living_room_drunk_pout",
     "characterId": "rossweisse",
     "outfitId": "sheer_indigo_silk_nightgown",
-    "title": "罗丝薇瑟 · 客厅榻榻米的微醺撒娇",
+    "title": "客厅矮桌旁的微醺夜晚",
     "category": "现代日常",
-    "description": "客厅暖黄灯光下，刚喝了一小盅清酒的罗丝薇瑟双颊酡红，迷迷糊糊地跪坐在地毯上。她小手拉住你的领带，带着软糯的小哭腔撅嘴撒娇，急切询问到底什么时候娶她回家。",
-    "recommendedSize": "832x1216",
-    "location": "cozy evening living room with low wooden table",
-    "action": "双颊酡红，迷迷糊糊地跪坐在地毯上，小手拉住你的领带，带着软糯的小哭腔撅嘴撒娇",
+    "description": "夜晚温馨的日式客厅里，她双颊微红地跪坐在松软地毯上，轻靠着低矮木桌边缘，低头鼓腮望着桌上的半空酒杯。",
+    "recommendedSize": "1536x960",
+    "location": "暖灯亮起的居家客厅矮桌旁",
+    "action": "跪坐在矮桌旁的地毯上，一手轻撑桌沿，偏头望着空了一半的玻璃杯撅嘴",
     "timeOfDay": "night",
-    "lighting": "warm amber indoor lamp casting soft tender glows on blushing skin",
-    "camera": "cowboy_shot",
-    "mood": "温存与反差",
-    "promptProse": "Kneeling on carpet with flushed cheeks, slightly drunk Rossweisse tugs partner tie with a sake cup in hand, whining for marriage with a desperate cute pout.",
+    "lighting": "暖黄顶灯洒满榻榻米与木桌，窗外深蓝夜色安静衬托",
+    "camera": "略高的斜侧三分之四广角抓拍，生活感柔焦景深",
+    "mood": "俏皮、微醺、温暖放松的居家深夜",
+    "promptProse": "She kneels softly beside a low walnut living-room table on a plush woven rug, leaning one cheek lightly on her palm while pouting down at a half-empty glass tumbler. Chilled ceramic snack bowls, a frosted soda bottle, and a folded linen cloth sit scattered warmly across the polished tabletop. Small paper coasters, a wooden chopstick rest, and a slightly tilted cushion add honest late-night clutter near her knee. Along the left stands a soft fabric sofa draped with a throw blanket, while sliding glass balcony doors show dark night rooftops and faint city bokeh to the right. Cozy amber overhead light blends smoothly against cool indigo evening tones outside as gentle ice clinks inside the glass, captured from a slightly elevated three-quarter wide shot with soft depth of field.",
     "promptTokens": [
-      "living room",
-      "kneeling",
-      "blushing",
-      "sake cup",
-      "drunk",
-      "pulling clothes",
-      "pouting",
-      "amber lighting",
-      "cowboy shot"
+      "kneeling on rug",
+      "resting cheek on palm",
+      "looking down",
+      "pouting expression",
+      "blushing cheeks",
+      "cozy living room",
+      "low walnut table",
+      "glass tumbler",
+      "ceramic snack bowls",
+      "frosted bottle",
+      "folded linen cloth",
+      "paper coasters",
+      "chopstick rest",
+      "plush woven rug",
+      "tilted floor cushion",
+      "fabric sofa",
+      "throw blanket",
+      "sliding balcony doors",
+      "night city bokeh",
+      "warm amber lighting",
+      "cool indigo night",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "soft depth of field",
+      "photo background",
+      "relaxed evening"
     ],
     "negativeTokens": [],
-    "animaCaption": "Rossweisse slightly drunk and pouting adorably on carpet holding a sake cup.",
+    "animaCaption": "She kneels on a plush rug beside a low wooden table, resting her cheek on one palm while pouting down at a glass tumbler. Ceramic snack bowls, a frosted bottle, and a folded linen cloth anchor the tabletop foreground. Paper coasters, a chopstick rest, and a tilted floor cushion add lived-in clutter. A soft sofa with a blanket rests left while dark balcony glass and city bokeh appear on the right. Warm amber room light contrasts with cool night glass in a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.19,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "low wooden table with glass tumbler and snack bowls",
+        "bbox": [
+          0.54,
+          0.14,
+          0.88,
+          0.56
+        ]
+      },
+      {
+        "caption": "plush floor cushion tilted near the rug edge",
+        "bbox": [
+          0.64,
+          0.66,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "dark balcony glass showing faint city bokeh",
+        "bbox": [
+          0.08,
+          0.68,
+          0.58,
+          0.98
+        ]
+      }
+    ]
   }
 }

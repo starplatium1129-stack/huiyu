@@ -1,41 +1,56 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_electric_battle",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 393,
   "createdAt": null,
-  "updatedAt": "2026-11-08T13:58:20.007874500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "指尖弹出硬币，电光贯穿夜空",
-    "camera": "full body, from below",
+    "action": "单膝低伏跪在碎石路面，侧望前方夜空弹出闪耀电光的硬币",
+    "camera": "低角度动态斜侧广角，景深带电弧拖尾",
     "category": "学园都市",
     "characterId": "misaka_mikoto",
     "coverageTags": [
       "iconic"
     ],
-    "description": "被刺目雷光彻底照亮的夜间高架桥上，狂暴的十亿伏特高压电流撕裂黑暗。美琴大拇指将一枚游戏机特制硬币高高弹向夜空，橙红色的超电磁炮光束贯穿虚空轰然爆发——「敢在我的面前伤害无辜的人……做好被电成焦炭的觉悟了吗？超电磁炮（Railgun）——！」",
+    "description": "夜间受损的学园都市高架桥上，她半跪低伏于水泥碎石间，侧身凝望前方夜空，指尖跃动着耀眼的蓝白电弧与金色硬币光影。",
     "id": "misaka_mikoto_electric_battle",
-    "lighting": "蓝白电光",
-    "location": "学园都市受损高架桥",
-    "mood": "热血激昂",
+    "lighting": "刺目蓝白电弧照亮周围混凝土烟尘，与远方城市橙红灯海形成剧烈对比",
+    "location": "夜间受损的学园都市高架桥面",
+    "mood": "凌厉震撼",
     "negativeTokens": [],
     "outfitId": "tokiwadai_uniform",
-    "promptProse": "The coin leaves Mikoto's fingertips at the front of an orange-red railgun beam; blue-white arcs light her stance and the damaged overpass at night.",
+    "promptProse": "She crouches low on one knee across fractured asphalt atop a damaged elevated highway at night, looking to the side toward a bright arc of crackling energy streaking away from her outstretched hand. Sharp blue-white lightning bolts illuminate shattered concrete slabs, twisted steel guardrails, and a glowing metallic coin suspended mid-air in the foreground. Debris details scatter naturally around the deck, including broken amber reflector shards, drifting gravel dust, and scorched tire skid marks. A snapped streetlight pole tilts inward along the left edge, while distant illuminated high-rise towers rise through drifting haze across the right background. Blinding electric blue highlights clash against warm orange city reflections as sparks streak forward across dark smoke, shot in a dynamic low-angle candid wide view with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "coin",
-      "railgun",
-      "lightning",
+      "crouching",
+      "kneeling",
+      "looking to the side",
+      "cracked asphalt",
       "damaged overpass",
-      "night",
-      "blue lightning",
-      "orange beam",
-      "full body",
-      "from below",
-      "soft lighting"
+      "blue-white lightning",
+      "electric arcs",
+      "glowing coin",
+      "shattered concrete",
+      "bent steel guardrail",
+      "reflector shards",
+      "gravel dust",
+      "scorch marks",
+      "tilted streetlight pole",
+      "distant skyscrapers",
+      "drifting smoke",
+      "flying sparks",
+      "dramatic energy flash",
+      "orange city glow",
+      "strong lighting contrast",
+      "concrete debris",
+      "metallic gleam",
+      "low-angle wide shot",
+      "dynamic candid framing",
+      "motion blur sparks",
+      "depth of field",
+      "tense action mood"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "electricity",
       "sparks",
@@ -47,7 +62,42 @@
       "city"
     ],
     "timeOfDay": "夜晚",
-    "title": "御坂美琴 · 电光战场",
-    "animaCaption": "The coin leaves her fingertips at the front of the railgun beam beneath the damaged overpass."
+    "title": "御坂美琴 · 高架桥电光交锋",
+    "animaCaption": "She crouches low on fractured asphalt atop a damaged overpass at night, looking to the side at crackling energy. Bright blue-white lightning arcs highlight broken concrete slabs, bent steel guardrails, and a glowing coin mid-air. Shattered reflector shards, swirling gravel dust, and dark scorch marks litter the foreground roadway. A bent streetlight pole leans on the left, while misty city towers glow faintly in the right background. Electric blue flashes contrast with warm city lights as sparks drift through smoke in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "crackling blue-white electric arcs streaking across the right sky",
+        "bbox": [
+          0.16,
+          0.54,
+          0.56,
+          0.96
+        ]
+      },
+      {
+        "caption": "a bent steel guardrail beside shattered concrete slabs",
+        "bbox": [
+          0.62,
+          0.06,
+          0.92,
+          0.44
+        ]
+      },
+      {
+        "caption": "a tilted broken streetlight pole on the left edge",
+        "bbox": [
+          0.06,
+          0.02,
+          0.62,
+          0.22
+        ]
+      }
+    ]
   }
 }

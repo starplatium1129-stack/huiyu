@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "raphtalia_sfw_b6_06",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1568,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "raphtalia_sfw_b6_06",
-    "title": "拉芙塔莉雅 · 冬夜壁炉前的信",
+    "title": "拉芙塔莉雅 · 冬夜壁炉前的未寄之信",
     "category": "日常生活",
     "characterId": "raphtalia",
     "outfitId": "sfw_winter",
-    "description": "旅馆壁炉前，她就着火光给故乡方向写一封没有收件人的信，耳朵低垂；写完后把信纸仔细折好收进怀里——有些思念不需要寄出。",
-    "location": "旅馆壁炉边书桌",
-    "action": "旅馆壁炉前，她就着火光给故乡方向写一封没有收件人的信，耳朵低垂",
+    "description": "木屋旅馆温馨的冬夜里，她伏坐在壁炉旁的旧橡木书桌前，手握羽毛笔就着跳跃火光安静书写一封没有收件人的信，耳尖微垂望向纸面。",
+    "location": "燃着石砌壁炉的木屋旅馆旧橡木书桌前",
+    "action": "坐在壁炉旁书桌前执羽毛笔书写信件，耳尖微垂注视纸页。",
     "timeOfDay": "冬夜",
-    "lighting": "firelight",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "暖红炉火跳跃着映照粗糙木纹与信纸，窗外夜雪透入幽冷深蓝",
+    "camera": "略高斜侧广角构图，兼顾壁炉暖意、旧木书桌与飘雪小窗",
+    "mood": "思念、安静、在严寒冬夜里透出温柔微光",
     "sceneTags": [
       "letter",
       "writing",
@@ -31,26 +31,40 @@
       "firelight",
       "medium_shot"
     ],
-    "promptProse": "Beside the inn hearth, she folds the finished letter carefully in both hands, ears lowered as firelight warms the paper.",
+    "promptProse": "She sits hunched thoughtfully at a scarred oak writing desk beside a crackling inn hearth, guiding a feathered quill carefully across thick parchment while looking down at the quiet rows of fresh ink. A small square glass inkwell, a brass sealing stamp resting next to red wax sticks, and a steaming earthenware mug sit neatly within the warm pool of firelight. Curled shavings from trimmed quill tips scatter near the edge, a folded map corner peeks beneath the ink blotter, and dried pine resin crackles inside the grate. On the left a rough stone hearth throws deep amber glow across stacked firewood, while a small frosted shuttered window shows heavy winter snowfall beneath deep indigo night in the right background. Golden hearth light contrasts with icy frost blue along the sill as embers drift, framed in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
       "sitting",
-      "holding letter",
-      "letter",
-      "folding paper",
-      "wooden desk",
-      "fireplace",
-      "inn",
+      "at desk",
+      "writing letter",
       "looking down",
-      "gentle expression",
-      "indoors",
-      "night",
-      "firelight",
-      "warm lighting",
-      "medium shot",
-      "three-quarter view"
+      "off-camera gaze",
+      "oak desk",
+      "feathered quill",
+      "parchment letter",
+      "glass inkwell",
+      "brass stamp",
+      "wax sticks",
+      "earthenware mug",
+      "quill shavings",
+      "folded map",
+      "stone fireplace",
+      "crackling fire",
+      "stacked firewood",
+      "embers",
+      "shuttered window",
+      "frosted glass",
+      "winter snowfall",
+      "indigo night",
+      "amber hearth light",
+      "icy blue contrast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "fantasy inn"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -60,6 +74,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Near a crackling inn hearth on a winter night, she lowers her ears and carefully creases an unaddressed letter to her homeland with both hands. Soft amber firelight warms the folded paper and her quiet, wistful gaze."
+    "animaCaption": "She sits thoughtfully at a scarred oak desk writing with a quill, looking down at ink lines. A glass inkwell, a brass stamp beside wax sticks, and an earthenware mug sit near her. Quill shavings, a peeking map corner, and crackling pine firewood add lived-in hearth clutter. A rough stone fireplace glows left, while a frosted window frames winter snowfall rightward. Golden hearth light contrasts with icy frost blue in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "rough stone hearth glowing with stacked firewood",
+        "bbox": [
+          0.14,
+          0.02,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "glass inkwell and wax sticks on scarred oak desk",
+        "bbox": [
+          0.58,
+          0.56,
+          0.82,
+          0.86
+        ]
+      },
+      {
+        "caption": "frosted shuttered window showing winter night snowfall",
+        "bbox": [
+          0.1,
+          0.68,
+          0.48,
+          0.96
+        ]
+      }
+    ]
   }
 }

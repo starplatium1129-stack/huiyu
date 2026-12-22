@@ -1,44 +1,60 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_r18_marley_hotel",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 990,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "落地窗边软椅上半解白衬衫斜倚",
+    "action": "斜倚在窗边单人软椅上，双手轻搭扶手，侧脸静望窗外晨光",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "medium shot, eye level, seated figure and both hands visible",
+    "camera": "略高的侧前方三分之四广角抓拍，柔润景深",
     "category": "成人",
     "characterId": "mikasa_ackerman",
     "coverageTags": [],
-    "description": "马莱旅店落地窗旁明媚的阳光下，三笠坐在软椅上，宽松的白衬衫纽扣半解，红围巾轻搭在膝际，充沛日光将她瓷白细腻的肌肤、平坦小腹与挺拔饱满的胸型勾勒得格外动人。",
+    "description": "清晨安静的旅店套房内，她静静斜倚在落地窗旁的软椅里，侧头望向窗外苏醒的街景与柔和晨雾。",
     "id": "mikasa_ackerman_r18_marley_hotel",
     "kreaStyleHint": "",
-    "lighting": "落地窗明亮漫射光与白纱柔光",
-    "location": "明亮旅店套房",
-    "mood": "静谧温存",
+    "lighting": "清冽晨光穿过纱帘斜照室内，在木地板上铺开明亮光斑",
+    "location": "明亮的旅店套房落地窗边",
+    "mood": "克制、静谧、略带沉思的异国清晨",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "hotel_white_shirt",
-    "promptProse": "Mikasa rests in the hotel armchair, white shirt partly unbuttoned and red scarf on her lap. Morning light through the sheer curtain softens the chair shadow.",
+    "promptProse": "She reclines quietly in an upholstered armchair beside tall floor-to-ceiling windows, resting one forearm along the velvet armrest while looking out through the sheer curtains toward the waking city. A round marble side table stands beside her knee holding a clear glass carafe, a ceramic coffee cup, and a folded linen cloth. Small everyday details including an opened city map, a brass room key, and a tiny saucer of sugar cubes rest on the marble surface. Along the left lies the neat edge of a pale sunlit bed, while pale stucco buildings and drifting morning haze glow beyond the right glass panes. Crisp golden morning sunlight cuts through cool interior shadows as sheer fabric sways gently in the draft, framed from a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "open white shirt",
-      "bare breasts",
-      "sitting",
-      "armchair",
-      "red scarf on lap",
-      "hotel window",
-      "morning light",
-      "loose shirt",
-      "partly unbuttoned shirt",
-      "scarf on lap"
+      "reclining in armchair",
+      "resting on armrest",
+      "looking out window",
+      "quiet expression",
+      "hotel suite",
+      "floor-to-ceiling window",
+      "sheer curtains",
+      "velvet armchair",
+      "marble side table",
+      "glass carafe",
+      "ceramic coffee cup",
+      "folded linen cloth",
+      "open city map",
+      "brass room key",
+      "sugar saucer",
+      "sunlit bed corner",
+      "wooden floorboards",
+      "distant rooftops",
+      "morning haze",
+      "golden sunrise light",
+      "cool interior shadows",
+      "swaying fabric",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "calm morning"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "hotel",
@@ -54,7 +70,42 @@
       "daylight"
     ],
     "timeOfDay": "清晨",
-    "title": "三笠 · 马莱旅店落地窗晨光白衬衫",
-    "animaCaption": "Her red scarf lies on her lap beside the sheer curtain."
+    "title": "马莱旅店落地窗前的晨光",
+    "animaCaption": "She reclines in a velvet armchair near tall hotel windows, looking out to the side toward the morning skyline. A round marble table with a carafe, ceramic cup, and folded linen cloth sits beside her. An open city map, brass key, and sugar saucer clutter the tabletop lightly. The bright corner of a hotel bed sits left while sunlit rooftops appear beyond the right glass. Soft morning rays contrast with cool room shadows as sheer curtains sway in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.19,
+      0.3,
+      0.85,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall sunlit hotel window with sheer curtains",
+        "bbox": [
+          0.06,
+          0.64,
+          0.84,
+          0.98
+        ]
+      },
+      {
+        "caption": "marble side table with coffee cup and carafe",
+        "bbox": [
+          0.54,
+          0.14,
+          0.86,
+          0.34
+        ]
+      },
+      {
+        "caption": "corner of sunlit bed in left foreground",
+        "bbox": [
+          0.56,
+          0.02,
+          0.92,
+          0.18
+        ]
+      }
+    ]
   }
 }

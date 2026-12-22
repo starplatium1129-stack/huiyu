@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "changli_wuthering_r18_b7_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1658,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "changli_wuthering_r18_b7_04",
-    "title": "长离 · 听涛别院云丝大床上的离火焚身自持",
+    "title": "听涛别院的红烛夜栖",
     "category": "私密自持",
     "characterId": "changli_wuthering",
-    "description": "彻底卸下谋士面具后的真情爆发。长离浑身赤裸仰躺在红绸云丝大床上，粉色长发如火焰般铺满被褥。手指在滚烫泥泞的私处深处疯狂抽插，身上泛起离火的高温红晕，凤眸中溢出压抑多年的深情泪水——「什么天下大势……什么今州安危……如果不能与你共白头……这一切又有什么意义……哈啊……」",
-    "location": "今州长离私邸主卧·深夜",
-    "action": "仰卧红绸大床全裸自抚抽送，长发如焰散落，巨乳剧烈起伏含泪娇啼绝顶",
+    "description": "深夜安静的古风别院卧房中，她斜倚在铺着软绸被褥的雕花木榻边，目光低垂望向案头摇曳的红烛微光。",
+    "location": "古风私邸主卧雕花木榻",
+    "action": "斜倚在铺着深红软毯的雕花木榻上，一手轻托下颌，低眸凝望烛火。",
     "timeOfDay": "night",
-    "lighting": "warm_firelight",
-    "camera": "intimate vertical medium shot",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "雕花窗前暖红烛影映照屏风金纹，与窗外深蓝月夜形成温润而幽静的反差。",
+    "camera": "略高斜侧广角取景，柔焦浅景深",
+    "mood": "典雅、幽静、温暖",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,22 +30,38 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "She lies across the silk bed with one hand between her legs. Her long pink hair spreads over the pillows beneath the phoenix glow.",
+    "promptProse": "She reclines gracefully against stacked embroidered bolsters atop a carved dark wood canopy bed, looking down calmly at flickering warm reflections across the crimson bedspread. On a low carved side stand sit a slender celadon incense burner trailing pale smoke, a painted folding fan, and a small white porcelain teacup. Scattered dry tea leaves, a brass candle snuffer, and two fallen red maple petals rest near the lacquer tray edge. On the left, delicate wooden lattice screens glow warmly beside hanging paper lanterns, while dark pine silhouettes frame a silver moonlit courtyard beyond open shutters on the right. Rich amber candlelight contrasts with deep sapphire night as incense drifts slowly in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "bedroom",
-      "red silk sheets",
-      "nude",
-      "lying",
-      "on back",
-      "masturbation",
-      "tears",
-      "firelight",
-      "on bed",
-      "pillow",
-      "medium shot"
+      "reclining",
+      "looking down",
+      "carved canopy bed",
+      "crimson bedspread",
+      "embroidered bolsters",
+      "celadon burner",
+      "incense smoke",
+      "painted fan",
+      "porcelain teacup",
+      "lacquer tray",
+      "brass snuffer",
+      "maple petals",
+      "lattice screen",
+      "paper lanterns",
+      "pine silhouettes",
+      "moonlit courtyard",
+      "wooden shutters",
+      "amber candlelight",
+      "sapphire night",
+      "warm glow",
+      "deep shadows",
+      "eastern pavilion",
+      "late night",
+      "serene mood",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -71,6 +87,41 @@
       "orange_eyes"
     ],
     "identityProseOverride": "Changli from Wuthering Waves, with long pink hair worn loose, an ahoge and orange eyes.",
-    "animaCaption": "Her long hair spreads over the pillows beneath the phoenix glow."
+    "animaCaption": "She reclines against embroidered bolsters on a carved dark wood bed, looking down at warm candlelight across a crimson bedspread. A celadon incense burner trails smoke beside a painted fan and porcelain teacup. A brass snuffer and maple petals rest near the lacquer tray. Lattice screens and paper lanterns glow on the left, while moonlit pines frame the right courtyard. Warm amber candlelight meets deep night shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "celadon incense burner and painted fan on stand",
+        "bbox": [
+          0.46,
+          0.68,
+          0.78,
+          0.92
+        ]
+      },
+      {
+        "caption": "glowing wooden lattice screen and lantern",
+        "bbox": [
+          0.1,
+          0.04,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "moonlit pine branches beyond open shutters",
+        "bbox": [
+          0.12,
+          0.68,
+          0.46,
+          0.96
+        ]
+      }
+    ]
   }
 }

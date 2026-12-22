@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "makinohara_shouko_sfw_b8_03",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 54,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "makinohara_shouko_sfw_b8_03",
-    "title": "牧之原翔子 · 借书卡里的海风",
+    "title": "借书卡里的午后海风",
     "category": "日常生活",
     "characterId": "makinohara_shouko",
     "outfitId": "sfw_refined_daily",
-    "description": "周末的社区图书馆，翔子穿浅蓝衬衫裙和白针织背心，坐在靠窗桌前，把贝壳形书签放进借来的书里。她用指腹压平书页，望着窗帘被风吹起的一角，蓝眼含着安静笑意。",
-    "location": "社区图书馆窗边",
-    "action": "放入贝壳书签，压平书页后看向微动的窗帘。",
+    "description": "午后阳光洒落安静的社区图书馆窗边，她端坐在原木阅读桌前，轻轻压平书页放入贝壳书签，侧首望向微动的窗帘。",
+    "location": "安静的社区图书馆靠窗阅读桌",
+    "action": "坐在阅读桌前将贝壳书签夹入书页，随后侧首望向微动的白色窗帘。",
     "timeOfDay": "afternoon",
-    "lighting": "diffuse afternoon light",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常",
+    "lighting": "明亮午后阳光穿透半透明白帘，在泛黄书页与桌面木纹上投下柔和光影。",
+    "camera": "略高斜侧广角构图，清爽浅景深",
+    "mood": "温柔、清透、静好",
     "sceneTags": [
       "library",
       "sitting",
@@ -29,27 +29,41 @@
       "afternoon",
       "medium_shot"
     ],
-    "promptProse": "Shouko holds the page flat beside its shell bookmark and glances at the wind-lifted curtain. Afternoon light falls on the book and her hands.",
+    "promptProse": "She sits gracefully at a quiet oak reading table beside tall community library windows, looking to the side softly toward gently billowing white curtains after tucking a pale seashell bookmark inside her open book. Across the warm wood tabletop rest a stamped paper checkout card, a slim brass pencil, and a closed pair of hardcover novels neatly stacked. A worn canvas tote rests beside the chair leg near a tiny glass vase holding a single dried blue flower. On the left, towering oak bookshelves stretch inward lined neatly with faded book spines, while green park trees sway brightly beyond the open sash window on the right. Soft filtered afternoon light balances cool indoor wood shadows as faint dust floats in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "shell bookmark",
-      "book",
       "sitting",
-      "table",
-      "window",
-      "library",
-      "afternoon",
-      "curtains",
-      "wind",
-      "gentle smile",
-      "afternoon light",
-      "medium shot"
+      "looking to the side",
+      "oak reading table",
+      "open book",
+      "seashell bookmark",
+      "checkout card",
+      "brass pencil",
+      "hardcover novels",
+      "canvas tote",
+      "tiny glass vase",
+      "dried flower",
+      "library bookshelves",
+      "faded spines",
+      "tall windows",
+      "billowing curtains",
+      "park trees",
+      "filtered sunlight",
+      "wood grain",
+      "dust motes",
+      "cool shadows",
+      "quiet library",
+      "afternoon breeze",
+      "nostalgic mood",
+      "peaceful study",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "photo background"
     ],
     "negativeTokens": [
       "readable writing"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,6 +71,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand holds the page flat beside the shell bookmark as she watches the curtain."
+    "animaCaption": "She sits at an oak library table beside tall windows, looking to the side at gently swaying curtains beside a book with a seashell bookmark. A paper checkout card, brass pencil, and stacked hardcover novels rest nearby. A canvas tote and tiny vase holding a dried flower add quiet detail. Tall oak bookshelves stretch left, while green trees sway beyond the window on the right. Filtered afternoon light meets soft shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "stacked novels, checkout card, and dried flower",
+        "bbox": [
+          0.54,
+          0.54,
+          0.78,
+          0.82
+        ]
+      },
+      {
+        "caption": "tall oak bookshelves filled with books",
+        "bbox": [
+          0.1,
+          0.04,
+          0.76,
+          0.26
+        ]
+      },
+      {
+        "caption": "billowing white curtains at open window",
+        "bbox": [
+          0.1,
+          0.68,
+          0.58,
+          0.96
+        ]
+      }
+    ]
   }
 }

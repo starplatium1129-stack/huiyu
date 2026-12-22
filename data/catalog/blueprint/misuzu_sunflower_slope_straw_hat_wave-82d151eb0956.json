@@ -1,41 +1,84 @@
 {
   "kind": "blueprint",
   "id": "misuzu_sunflower_slope_straw_hat_wave",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2586,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "misuzu_sunflower_slope_straw_hat_wave",
-    "title": "神尾观铃 · 向日葵坡道的夏之招手",
+    "title": "神尾观铃 · 向日葵坡道的夏日休憩",
     "category": "校园日常",
     "outfitId": "air_summer_uniform",
-    "description": "通往海滨小镇的向日葵斜坡石阶上，两旁盛开着一人高的金黄花朵。观铃身穿名作经典夏日高腰水手制服，扶着草帽向走上坡道的你用力挥手，笑容澄澈动人。",
-    "location": "sunlit cobblestone slope flanked by tall blooming sunflowers leading to sea",
-    "action": "观铃身穿名作经典夏日高腰水手制服，扶着草帽向走上坡道的你用力挥手，笑容澄澈动人",
+    "description": "晴朗白昼通向大海的石子坡道旁，她轻坐在低矮的石砌护墙边缘，身旁搁着一只草编篮，侧头望向阳光下摇曳的金黄向日葵花海与蔚蓝海面。",
+    "location": "向日葵夹道的通海石板坡道",
+    "action": "安然坐在低矮石墙边缘，手掌轻撑温热石面，侧脸望向坡道尽头波光闪烁的蔚蓝大海",
     "timeOfDay": "白天",
-    "lighting": "坡道上方倾泻而下的明澈阳光",
-    "camera": "cowboy shot",
-    "mood": "纯粹热烈",
-    "promptProse": "Misuzu waves energetically from a sunflower-lined coastal slope holding her straw hat, greeting the viewer with an open-hearted smile.",
+    "lighting": "盛夏明亮日光毫无保留洒满花海与白云，对比石墙内侧清爽阴凉",
+    "camera": "略低角度四分之三宽幅构图，拉出花海坡道与海天一线的开阔纵深",
+    "mood": "澄澈、灿烂、温暖怀念",
+    "promptProse": "She sits cheerfully atop a low sunlit stone wall bordering a cobblestone slope lined with towering sunflowers, looking away toward the glittering blue sea beyond the hill crest. A woven picnic basket, a glass soda bottle, and fallen yellow flower petals rest quietly along the flat stone edge beside her. Stray dry grass stalks, tiny pale pebbles, and dappled leaf shadows clutter the weathered path margins. On the left, dense rows of golden sunflower blooms sway gently in warm coastal wind, while on the right, distant tiled rooftops descend toward shimmering horizon water under lofty cumulus clouds. Vivid summer daylight contrasts with crisp dark foliage shadows in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "sunflower slope",
-      "sunflowers",
-      "cobblestone path",
-      "straw hat",
-      "holding hat",
-      "waving",
-      "beaming smile",
-      "bright sunlight",
-      "cowboy shot"
+      "sitting",
+      "looking away",
+      "stone wall",
+      "cobblestone slope",
+      "tall sunflowers",
+      "woven basket",
+      "glass soda bottle",
+      "fallen petals",
+      "dry grass stalks",
+      "small pebbles",
+      "dappled shadows",
+      "tiled rooftops",
+      "blue sea",
+      "cumulus clouds",
+      "coastal wind",
+      "golden blooms",
+      "summer daylight",
+      "dark foliage shadows",
+      "nostalgic summer",
+      "wide horizon",
+      "bright palette",
+      "serene joy",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Golden sunflower petals gleam in the bright morning sunlight as she waves excitedly.",
+    "animaCaption": "She sits on a low stone wall along a cobblestone slope flanked by tall sunflowers, looking away toward the glittering blue sea. A woven basket, soda bottle, and fallen petals rest along the stone ledge. Dry grass, small pebbles, and dappled shadows clutter the path. Golden sunflowers sway in breeze on the left, while distant rooftops meet bright ocean clouds on the right. Vivid summer sun contrasts with crisp leaf shadows in a low-angle three-quarter wide shot.",
     "characterId": "kamio_misuzu",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Towering golden sunflowers swaying along sunlit cobblestone edge",
+        "bbox": [
+          0.12,
+          0.04,
+          0.72,
+          0.3
+        ]
+      },
+      {
+        "caption": "Sparkling blue sea and bright cumulus clouds beyond hill",
+        "bbox": [
+          0.1,
+          0.66,
+          0.46,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,45 +1,60 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_sfw_b5_04",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 971,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "调整一次呼吸后抬头，将泪水准确凝在眼眶里。",
+    "action": "坐在片场折叠椅上轻抬下颌望向侧上方灯光，眼眶泛起清澈水光。",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "close-up, shoulders upward, single continuous face portrait",
+    "camera": "低角度斜侧广角构图，浅景深",
     "category": "日常生活",
     "characterId": "arima_kana",
     "coverageTags": [
       "daily"
     ],
-    "description": "拍摄现场，导演喊开始后她低头调整呼吸，再抬头时眼泪已经精准挂在眼眶里；画面捕捉情绪到位的一瞬间，是她职业能力的最高光。",
+    "description": "日间影视拍摄现场中，她坐在折叠帆布椅边缘微微仰头望向侧上方柔光板，眼神清亮而微润，凝神酝酿情绪。",
     "id": "arima_kana_sfw_b5_04",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "studio_light",
-    "location": "影视拍摄现场",
-    "mood": "自然日常、细腻表情",
+    "lighting": "片场大型柔光灯打下温暖聚光，后方器材区隐入冷蓝色阴影，空气中浮动微尘。",
+    "location": "日间影视拍摄现场布景区",
+    "mood": "专注、动人、纯粹",
     "negativeTokens": [],
     "outfitId": "sfw_school",
-    "promptProse": "She lifts her head as the scene begins, holding tears at the edges of her eyes. Studio light catches them against the subdued background.",
+    "promptProse": "She sits upright on a worn black canvas folding chair on an indoor film set, looking upward to the side toward a bright studio diffuser with glistening eyes. A coiled cable bundle and a wooden apple box holding a paper script and a highlighter rest beside her seat. Gaffer tape marks criss-cross the dusty concrete floor near a capped plastic water bottle and a folded soft linen cloth. On the left, tall metal light stands support glowing softbox frames, while blurred painted backdrop flats and shadowy trusses fill the background on the right. Crisp warm key lighting contrasts sharply with cool slate backstage shadows as dust drifts softly in a candid low-angle wide shot, depth of field.",
     "promptTokens": [
-      "film set",
+      "sitting",
       "looking up",
-      "tears",
-      "teary eyes",
-      "emotional",
-      "closed mouth",
-      "studio light",
-      "soft lighting",
-      "blurry background",
+      "looking to the side",
+      "folding chair",
+      "film set",
+      "studio diffuser",
+      "apple box",
+      "paper script",
+      "highlighter pen",
+      "coiled cables",
+      "gaffer tape",
+      "concrete floor",
+      "water bottle",
+      "folded linen cloth",
+      "light stands",
+      "glowing softbox",
+      "backdrop flats",
+      "metal trusses",
+      "dust motes",
+      "warm key light",
+      "cool shadows",
+      "backstage",
+      "glistening eyes",
+      "focused mood",
       "depth of field",
-      "close-up",
-      "portrait",
-      "eye level"
+      "low-angle wide shot",
+      "candid angled framing",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "arima_kana",
@@ -58,7 +73,42 @@
       "blurry_background"
     ],
     "timeOfDay": "日间",
-    "title": "有马加奈 · 10 秒落泪的现场",
-    "animaCaption": "Raising her head on cue under the film set lights, she holds shimmering tears right at the rims of her eyes without letting them spill. Focused studio light isolates her poised expression against the blurred set."
+    "title": "片场光束下的微光落泪",
+    "animaCaption": "She sits on a canvas folding chair on a film set, looking up to the side toward a bright studio light with glistening eyes. A wooden apple box holds a paper script and highlighter beside coiled cables. Gaffer tape marks, a water bottle, and a folded linen cloth clutter the floor. Tall softbox stands glow on the left, while painted backdrops and trusses fade on the right. Warm key light meets cool backstage shadows in a candid low-angle wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden apple box with paper script",
+        "bbox": [
+          0.58,
+          0.62,
+          0.84,
+          0.84
+        ]
+      },
+      {
+        "caption": "glowing studio softbox on light stand",
+        "bbox": [
+          0.1,
+          0.04,
+          0.56,
+          0.26
+        ]
+      },
+      {
+        "caption": "coiled studio cables and gaffer tape",
+        "bbox": [
+          0.74,
+          0.14,
+          0.9,
+          0.36
+        ]
+      }
+    ]
   }
 }

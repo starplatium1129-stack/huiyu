@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_r18_b9_02",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 805,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "斜靠木桶浴池雪落巨乳融化，单手探入水底轻抚丰腴身段，仰头呼出白汽",
+    "action": "靠坐在温热的桧木桶内壁，手臂轻搭在覆着薄雪的木缘上，侧头静看夜空中缓缓飘落的雪花",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate vertical medium shot",
+    "camera": "略低角度四分之三宽幅构图，拉出积雪松枝与远山夜雾",
     "category": "水光湿身",
     "characterId": "maria_mikhailovna_kujou",
     "coverageTags": [
@@ -17,34 +17,47 @@
       "wet",
       "special_nsfw"
     ],
-    "description": "飘着鹅毛大雪的露天汤池。玛夏整个丰腴饱满的身躯浸在滚烫的温泉中，雪花落在她雪白宏伟的乳丘上瞬间化成水珠。单手在热气弥漫的水底缓缓抚弄着丰润的私处，棕眸迷醉地仰望着夜空——「小萨夏……要是知道姐姐在这里想你……一定会害羞得说俄语吧……」",
+    "description": "深夜飘雪的山间温泉旅馆内，她斜靠在热气蒸腾的露天桧木圆桶边缘，仰头微偏看着漫天轻盈落雪融化在木沿上。",
     "id": "maria_mikhailovna_kujou_r18_b9_02",
     "kreaStyleHint": "",
-    "lighting": "liquid_reflection_lighting",
-    "location": "雪山温泉旅馆·深夜",
-    "mood": "湿身水光与私密自持",
+    "lighting": "昏黄纸灯笼暖光穿过浓密蒸汽，与冷蓝雪夜松林形成极致的冷暖交映",
+    "location": "雪山温泉旅馆露天木桶池·深夜",
+    "mood": "温润、宁静、冬夜治愈",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "nsfw_boudoir",
-    "promptProse": "Adult Masha touches herself beneath the hot-spring water and tilts her head back as snow falls through the steam.",
+    "promptProse": "She reclines comfortably against the smooth cypress edge of a steaming outdoor wooden bath tub, looking up to the side as silent winter snowflakes drift gently past the eaves. A small wooden tray holding a ceramic sake flask, one tiny cup, and a folded linen cloth rest right on the rim beside her arm. Melting snow patches, droplets beaded across dark cedar grain, and stray fallen pine needles clutter the wet lip. On the left, a glowing amber paper lantern hangs beneath snow-laden pine boughs, while on the right, misty dark mountain peaks rise quietly under deep indigo skies. Warm lantern glow contrasts with cool sapphire twilight as thick white steam curls upward in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "topless",
-      "masturbation",
-      "hand between legs",
-      "head back",
-      "onsen",
-      "steam",
-      "snow",
-      "night",
       "reclining",
+      "looking away",
+      "wooden bath tub",
+      "outdoor hot spring",
+      "warm water",
+      "steaming mist",
       "falling snow",
-      "water reflection",
-      "medium shot",
-      "moonlight",
-      "soft lighting"
+      "cypress tray",
+      "ceramic flask",
+      "folded linen cloth",
+      "melting snow",
+      "pine needles",
+      "beaded water",
+      "paper lantern",
+      "snowy pine boughs",
+      "misty mountains",
+      "indigo night sky",
+      "amber lantern glow",
+      "cool sapphire twilight",
+      "rising steam",
+      "winter night",
+      "tranquil retreat",
+      "hot spring inn",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "wet",
@@ -60,7 +73,33 @@
       "snowfall"
     ],
     "timeOfDay": "night",
-    "title": "玛夏 · 飘雪露天木桶汤池的水光湿身独奏",
-    "animaCaption": "She tilts her head back as snow falls through the steam above the bathwater."
+    "title": "玛夏 · 飘雪露天木桶汤池的静夜",
+    "animaCaption": "She reclines inside a steaming cypress outdoor bath, looking upward sideways at snowflakes drifting past the wooden eaves. A tray with a ceramic flask, tiny cup, and folded linen cloth rests on the rim. Melting snow, beaded water, and pine needles clutter the damp lip. A warm lantern glows beneath snowy pines on the left, while misty mountains rise rightward under dark blue sky. Amber light meets cool winter snow through rising steam in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Warm hanging paper lantern beneath snow-laden pine branches",
+        "bbox": [
+          0.1,
+          0.04,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "Wooden rim tray holding ceramic flask and folded linen cloth",
+        "bbox": [
+          0.54,
+          0.68,
+          0.82,
+          0.9
+        ]
+      }
+    ]
   }
 }

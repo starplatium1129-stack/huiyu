@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "yui_r18_bathroom_warm_tub",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 357,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "yui_r18_bathroom_warm_tub",
-    "title": "由比滨结衣 · 结衣家浴缸的泡泡歌谣",
+    "title": "由比滨结衣 · 暖雾浴缸里的泡泡歌谣",
     "category": "私密写真",
     "characterId": "yuigahama_yui",
     "outfitId": "nsfw_nude",
     "adult": true,
-    "description": "二十岁以上成年后的结衣独自在暖黄灯光的浴缸里哼歌。她让一条腿屈膝露出泡沫，一手托住丰满裸胸，另一手在大腿上堆出一只歪歪的泡泡小狗；水珠沿桃色发丝和肩颈滚落，浴室音箱闪着节拍灯。她发现自己又唱跑调，红着脸笑道——「这首只有我听见……所以跑调和现在的样子都不准外传。」",
-    "location": "由比滨家浴室",
-    "action": "独自斜倚浴缸屈膝露出泡沫，一手托胸、一手在大腿上堆泡泡小狗并哼歌",
+    "description": "夜晚温暖的家庭浴室里，她安坐于满是绵密泡沫的温水浴缸边缘，低头笑着把泡沫堆成小狗形状。",
+    "location": "明亮温馨的现代家庭浴室温水浴缸旁",
+    "action": "安静斜倚浴缸边沿，指尖轻拨蓬松白沫，目光低垂望向水面泡泡。",
     "timeOfDay": "夜晚",
-    "lighting": "warm bathroom lamp glow, glistening water reflections, soft steam haze",
-    "camera": "medium shot, eye level, raised knee and both hands visible",
-    "mood": "松弛微醺",
+    "lighting": "柔和暖白吸顶灯映照乳白瓷砖与绵密泡沫，水雾散发温和光晕。",
+    "camera": "略高四分之三广角抓拍，利用瓷砖反光与泡沫质感营造轻快氛围。",
+    "mood": "轻松、治愈、充满居家温暖感。",
     "sceneTags": [
       "bathroom",
       "bathtub",
@@ -27,22 +27,38 @@
       "warm_light",
       "steam"
     ],
-    "promptProse": "Yui shapes a bubble dog on her raised thigh with one hand and cups a breast with the other; a speaker and towel sit beside the tub.",
+    "promptProse": "She reclines comfortably against the curved rim of a warm bubble-filled porcelain tub, shaping a playful mound of white foam with her fingertips while looking down with a focus. On the tiled shelf next to the tub sit a yellow rubber duck, a folded linen cloth stacked away from splashes, and a frosted pump bottle of citrus wash. Cozy household details dot the rim, including glistening condensation beads, a plastic scoop cup, and drifting rainbow-tinted foam bubbles hovering near her hand. To the left extends a frosted glass window catching dim blue twilight from outside, while cream ceramic tiles, a brushed chrome faucet, and a neat hanging rack fill the background right. Warm bathroom lighting softens window twilight across glossy tile surfaces as steam curls upward, shot from a slightly elevated three-quarter view, candid shot with soft depth of field.",
     "promptTokens": [
-      "adult",
-      "nude",
-      "bubble bath",
-      "knee up",
-      "hand on own breast",
-      "foam",
-      "bathtub",
-      "warm lighting",
-      "speaker beside tub",
-      "towel",
-      "steam"
+      "home bathroom",
+      "porcelain bathtub",
+      "reclining calmly",
+      "looking down",
+      "warm water",
+      "fluffy white foam",
+      "floating soap bubbles",
+      "yellow rubber duck",
+      "folded linen cloth",
+      "frosted wash bottle",
+      "condensation beads",
+      "plastic scoop cup",
+      "frosted glass window",
+      "cream ceramic tiles",
+      "chrome faucet",
+      "hanging rack",
+      "warm ceiling light",
+      "cool twilight tint",
+      "gentle steam",
+      "cozy atmosphere",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "bright clean palette",
+      "glossy tile reflection",
+      "cheerful calm"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "nsfwProse": "",
     "nsfwTokens": [
       "nipples"
@@ -51,6 +67,41 @@
     "animaStyleHint": "r18_sensual_cg",
     "adultArtistHint": "@rella",
     "sampleRating": "R15",
-    "animaCaption": "One hand shapes a bubble dog on her raised thigh while the other rests at her chest."
+    "animaCaption": "She reclines inside a warm bubble-filled porcelain tub, shaping white foam gently while looking down at drifting bubbles. A yellow rubber duck, a folded linen cloth, and a frosted wash bottle sit cleanly along the tiled shelf. Condensation beads, a small scoop cup, and iridescent floating bubbles give authentic cozy home texture. A frosted window glows pale blue left, while cream tiles, chrome fixtures, and a neat rack frame background right. Warm light meets cool twilight through gentle rising steam, shot in a slightly elevated three-quarter candid wide angle.",
+    "mossCharacterBox": [
+      0.2,
+      0.27,
+      0.87,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "yellow rubber duck sitting beside frosted citrus wash bottle",
+        "bbox": [
+          0.48,
+          0.62,
+          0.66,
+          0.8
+        ]
+      },
+      {
+        "caption": "frosted bathroom window glowing softly with twilight blue",
+        "bbox": [
+          0.12,
+          0.04,
+          0.48,
+          0.22
+        ]
+      },
+      {
+        "caption": "brushed chrome faucet and glossy cream ceramic tile wall",
+        "bbox": [
+          0.34,
+          0.72,
+          0.58,
+          0.88
+        ]
+      }
+    ]
   }
 }

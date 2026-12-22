@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_night_rooftop",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 75,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "tokisaki_kurumi_night_rooftop",
-    "title": "时崎狂三 · 黑夜天台",
+    "title": "时崎狂三 · 黑夜天台的持枪静坐",
     "category": "哥特暗黑",
     "characterId": "tokisaki_kurumi",
-    "description": "夜幕下的都市天台被阴冷的气流席卷，狂三双手优雅地反握着长短两柄复古燧发枪，枪口处缭绕着尚未散尽的紫色灵力微光。她轻歪着头凝视着你，宛如黑夜中漫步的梦魇——「真是个好奇心过剩的人呢。不过……能够走到这一步的你，已经没有逃跑的退路了哦。」",
-    "location": "城市屋顶",
-    "action": "持双燧发枪站在天台边缘",
+    "description": "夜色沉沉的城市高楼天台上，她侧身坐在低矮的铁制护栏水泥基座上，双手各握一柄古雅燧发枪轻搭膝侧，目光斜望向远方霓虹。",
+    "location": "城市高楼夜色天台",
+    "action": "半坐在天台边缘的混凝土基座上，指尖轻抚古铜燧发枪枪身，侧脸望向城市灯火",
     "timeOfDay": "夜晚",
-    "lighting": "城市灯光与冷月",
-    "camera": "full body",
-    "mood": "冷酷决绝",
+    "lighting": "暗蓝夜空下，天台远方升起的绯红霓虹与冷白月光交错出锐利轮廓光",
+    "camera": "低角度侧前方四分之三宽幅构图，拉出城市峡谷的宏大纵深",
+    "mood": "冷峻、优雅、暗流涌动",
     "sceneTags": [
       "city_rooftop",
       "school_uniform",
@@ -31,26 +31,68 @@
       "head_tilt",
       "full_body"
     ],
-    "promptProse": "Kurumi lowers a weapon in each reversed grip at the rooftop edge, violet energy curling around their muzzles.",
+    "promptProse": "She perches sideways atop a narrow concrete ledge bordering the rooftop railing, looking away toward distant neon towers while resting antique flintlock pistols neatly across her lap. A weathered metal ventilation duct, a coiled steel rope, and a shadowed stairwell door sit behind her on the flat asphalt. Scattered windblown leaves, shallow rain puddles catching skyline glare, and rusted pipe brackets clutter the rooftop corner. On the left, stepped office blocks plunge into glowing urban canyons, while on the right, blinking red aviation beacons and drifting indigo clouds dominate the night sky. Crisp moonlight contrasts with distant crimson neon haze as faint wind stirs rising vapor in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "musket",
-      "flintlock pistol",
-      "dual wielding",
-      "rooftop",
-      "night",
-      "full body",
-      "reverse grip",
-      "violet energy",
-      "moonlight",
-      "city lights"
+      "perching",
+      "looking away",
+      "flintlock pistols",
+      "rooftop ledge",
+      "iron railing",
+      "ventilation duct",
+      "coiled steel rope",
+      "stairwell door",
+      "windblown leaves",
+      "rain puddles",
+      "rusted brackets",
+      "office skyscrapers",
+      "urban canyon",
+      "aviation beacons",
+      "indigo clouds",
+      "moonlight rim",
+      "crimson neon haze",
+      "night wind",
+      "rising vapor",
+      "gothic mood",
+      "cool blue night",
+      "dramatic skyline",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "gunfire",
       "weapons aimed at viewer",
       "cropped weapons"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "outfitId": "school_uniform",
-    "animaCaption": "Both weapons point down at the rooftop edge beneath the curling violet energy."
+    "animaCaption": "She perches sideways on a concrete ledge beside the rooftop railing, looking away across night towers while holding antique flintlock pistols steadily. A metal vent, coiled rope, and stairwell door sit behind her. Windblown leaves, shallow rain puddles, and rusted brackets clutter the asphalt. Office towers drop leftward into bright canyons, while red beacons and dark clouds fill the right sky. Cool moonlight contrasts with distant crimson neon mist in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Metal ventilation duct and shadowed stairwell door on roof",
+        "bbox": [
+          0.32,
+          0.68,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "Glowing skyscrapers and neon haze across night skyline",
+        "bbox": [
+          0.1,
+          0.04,
+          0.54,
+          0.32
+        ]
+      }
+    ]
   }
 }

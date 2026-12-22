@@ -1,45 +1,55 @@
 {
   "kind": "blueprint",
   "id": "kanzaki_london_cathedral_rainy_steps_compassion",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2613,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kanzaki_london_cathedral_rainy_steps_compassion",
-    "title": "神裂火织 · 伦敦大教堂雨阶的圣人孤影",
+    "title": "神裂火织 · 大教堂雨阶的静默驻足",
     "category": "假日出行",
     "outfitId": "saint_asymmetric_jeans_attire",
-    "description": "伦敦圣保罗大教堂巍峨哥特拱柱前，夜雨磅礴。神裂单手握着长鞘巨剑走下湿漉的大理石长阶，雨水冲刷刀镡，圣人悲悯又孤独的心声藏于如秋水般的紫瞳深处。",
-    "location": "massive gothic cathedral stone portico in heavy London night rainstorm with street reflections",
-    "action": "神裂单手握着长鞘巨剑走下湿漉的大理石长阶，雨水冲刷刀镡",
+    "description": "伦敦暴雨倾盆的哥特大教堂石阶上，她单膝半跪倚靠湿冷石栏，右手轻扶长鞘刀柄，目光垂向被雨水反复冲刷的大理石台阶。",
+    "location": "暴雨如注的伦敦哥特大教堂宏伟石门长阶",
+    "action": "屈膝靠坐在湿透大理石石阶护栏旁，低头看着被雨水冲刷的刀镡与泛光街面",
     "timeOfDay": "夜晚",
-    "lighting": "大教堂柱廊射灯与湿滑石阶倒影",
-    "camera": "wide shot, landscape composition",
-    "mood": "悲悯孤高",
-    "promptProse": "Kaori Kanzaki descends the rain-drenched steps of a London cathedral holding her long nodachi, gazing into the deluge with deep, sorrowful Saint compassion.",
+    "lighting": "暖黄煤气路灯透过密集雨幕勾勒石雕与刀鞘，高耸哥特穹门隐没在深蓝雷云中",
+    "camera": "略低仰角竖幅广角取景，强调宏伟哥特石柱与漫长雨阶",
+    "mood": "肃穆、孤寂、滂沱雨夜中的慈悲与坚守",
+    "promptProse": "She kneels resting against a wet carved stone balustrade along the grand marble steps of a gothic cathedral in heavy night rain, looking downward silently while gripping the rain-slick hilt of a long sheathed blade resting diagonally beside her. A tall wrought-iron streetlamp flares with soft amber halo beside ornate pointed archways soaked dark from the storm. Flooded stair treads, drifting wet leaves, and tiny silver splash crowns clutter the shadowed granite foreground near her feet. Massive buttresses rise up the left side into misty clouds, while rain-glossed city cobblestones curve down past dim windows on the right. Warm amber lamp glow fractures cool indigo storm shadows as torrential sheets of rain fall vertically, captured in a low-angle candid vertical wide shot.",
     "promptTokens": [
-      "cathedral steps",
-      "gothic pillars",
-      "rainstorm",
-      "puddles",
-      "holding scabbard",
-      "nodachi",
-      "walking down stairs",
-      "wet skin",
-      "compassionate expression",
-      "rainy reflections",
-      "dramatic lighting",
-      "wide shot",
-      "cathedral lighting",
-      "stone steps",
-      "reflected light",
-      "diffused light",
-      "soft front lighting"
+      "kneeling",
+      "leaning on balustrade",
+      "looking down",
+      "off-camera gaze",
+      "gothic cathedral steps",
+      "carved stone balustrade",
+      "long sheathed blade",
+      "marble stairs",
+      "wrought-iron streetlamp",
+      "pointed stone arch",
+      "flooded stair treads",
+      "wet leaves",
+      "rain splashes",
+      "stone buttresses",
+      "wet cobblestones",
+      "heavy night rain",
+      "misty thunderclouds",
+      "amber lamp halo",
+      "cool indigo shadows",
+      "vertical rain streaks",
+      "low-angle view",
+      "vertical wide shot",
+      "candid framing",
+      "depth of field",
+      "solemn gothic mood",
+      "dramatic night lighting",
+      "wet stone reflections"
     ],
-    "animaCaption": "Sheets of rain wash down the stone cathedral steps around her solitary, powerful figure. Soft reflected light reveals her face and the wet cathedral steps.",
+    "animaCaption": "She kneels beside a wet stone balustrade on gothic cathedral steps in heavy rain, looking down while gripping the hilt of a long sheathed blade beside her. A wrought-iron streetlamp glows amber near dark soaked pointed archways. Flooded marble treads, wet leaves, and silver splash crowns cover the stairs below. Huge stone buttresses climb the left side while wet cobblestones descend right. Warm amber lamp glow contrasts cold indigo storm shadows through heavy rain, shot from a low-angle vertical wide view.",
     "characterId": "kanzaki_kaori",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1024x1536",
     "negativeTokens": [
       "underexposed",
       "silhouette"
@@ -47,6 +57,41 @@
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.42,
+      0.24,
+      0.9,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "long sheathed blade resting diagonally along rain-slick marble steps",
+        "bbox": [
+          0.68,
+          0.56,
+          0.92,
+          0.88
+        ]
+      },
+      {
+        "caption": "tall glowing wrought-iron streetlamp haloed in heavy falling rain",
+        "bbox": [
+          0.16,
+          0.72,
+          0.56,
+          0.94
+        ]
+      },
+      {
+        "caption": "flooded carved stone stair tread catching amber street reflection",
+        "bbox": [
+          0.76,
+          0.08,
+          0.94,
+          0.34
+        ]
+      }
+    ]
   }
 }

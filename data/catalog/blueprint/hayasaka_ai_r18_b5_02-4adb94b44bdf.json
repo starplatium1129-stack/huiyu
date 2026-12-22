@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_r18_b5_02",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1426,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "靠泳池浮标湿透高叉泳衣贴身，单手探入水下深处自抚，水光勾勒结实腰臀",
+    "action": "单臂搭在浮标绳索上倚靠于池边浅水区，微垂眼帘望向荡漾的池水",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "intimate vertical medium shot",
+    "camera": "贴近水面的略高俯角斜侧广角，突出水面涟漪与瓷砖倒影",
     "category": "水光湿身",
     "characterId": "hayasaka_ai",
     "coverageTags": [
@@ -17,32 +17,47 @@
       "wet",
       "special_nsfw"
     ],
-    "description": "执行完所有保密任务后的极度疲惫。早坂爱靠在泳池水线浮标边，身上的黑色高叉特工连体泳衣湿透贴身，勾勒出没有一丝赘肉的完美特工腰线。单手潜入水底在自己滚烫的私处缓缓揉动，蓝瞳倒映着幽蓝的池水——「整天伺候那个恋爱脑大小姐……我也想……被人狠狠抱住啊……」",
+    "description": "深夜静谧的私宅室内泳池里，她靠在池边漂浮的分隔浮标上，低头凝视着水面碎裂的波光与池底冷蓝倒影。",
     "id": "hayasaka_ai_r18_b5_02",
     "kreaStyleHint": "",
-    "lighting": "liquid_reflection_lighting",
-    "location": "四宫本邸后院室内泳池·深夜",
-    "mood": "湿身水光与私密自持",
+    "lighting": "水下冷青色照明自下而上折射出晃动水纹，顶部玻璃天窗透入微弱月色",
+    "location": "深夜静谧的宅邸室内恒温泳池",
+    "mood": "静谧、幽微且富有湿润水光质感的深夜氛围",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "black_agent_swimsuit",
-    "promptProse": "She holds the lane divider while her other hand reaches beneath her swimsuit underwater. Blue pool spotlights shine through the ripples.",
+    "promptProse": "Resting her forearms along a row of tethered floating lane buoys in the quiet indoor pool, she looks down thoughtfully at the rippling surface where silver reflections drift past. Smooth wet ceramic coping tiles and a brushed stainless-steel pool ladder anchor the immediate edge beside her. Everyday poolside details include a small clear water bottle, a folded linen cloth set well back from the splash line, and a pair of frosted goggles resting on the marble ledge. On the left, floor-to-ceiling glass panes reveal darkened garden foliage drenched in cool moonlight, while on the right pale mosaic pillars reflect wavering turquoise patterns from the pool below. Glowing underwater lamps cast rhythmic caustic ripples across the ceiling as faint steam curls above the warm water, shot in a slightly elevated candid wide angle with shallow depth of field.",
     "promptTokens": [
-      "adult",
-      "indoor pool",
-      "black one-piece swimsuit",
-      "highleg swimsuit",
-      "wet clothes",
-      "see-through",
-      "masturbation",
-      "tears",
+      "indoor swimming pool",
+      "lane buoys",
+      "leaning on buoy",
+      "looking down",
+      "warm water",
+      "water ripples",
+      "ceramic tiles",
+      "steel pool ladder",
+      "water bottle",
+      "folded linen cloth",
+      "goggles",
+      "marble ledge",
+      "glass panes",
+      "garden foliage",
+      "mosaic pillars",
+      "caustic reflections",
+      "rising steam",
       "night",
-      "holding lane divider",
-      "hand underwater",
-      "blue spotlights"
+      "underwater lighting",
+      "turquoise glow",
+      "cool moonlight",
+      "wet reflections",
+      "slightly elevated",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "quiet mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "wet",
@@ -58,7 +73,42 @@
       "competitive_swimsuit"
     ],
     "timeOfDay": "night",
-    "title": "早坂爱 · 四宫家私人泳池的水光湿身潜伏",
-    "animaCaption": "One hand holds the lane divider while the other remains underwater."
+    "title": "早坂爱 · 私人室内泳池的水光静夜",
+    "animaCaption": "Resting her forearms along floating lane buoys in a quiet indoor pool, she looks down at the rippling water surface. Smooth wet ceramic coping tiles and a stainless-steel ladder line the immediate pool edge. A clear water bottle, a folded linen cloth, and frosted goggles rest back on the marble ledge. Tall glass panes on the left frame dark garden foliage, while mosaic pillars on the right shimmer with turquoise reflections. Underwater lamps cast moving caustic light as soft steam drifts above the warm water, framed in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.8,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "floating lane buoys tethered across water",
+        "bbox": [
+          0.56,
+          0.08,
+          0.72,
+          0.36
+        ]
+      },
+      {
+        "caption": "stainless-steel pool ladder along edge",
+        "bbox": [
+          0.26,
+          0.74,
+          0.68,
+          0.9
+        ]
+      },
+      {
+        "caption": "water bottle and goggles on marble ledge",
+        "bbox": [
+          0.68,
+          0.72,
+          0.82,
+          0.88
+        ]
+      }
+    ]
   }
 }

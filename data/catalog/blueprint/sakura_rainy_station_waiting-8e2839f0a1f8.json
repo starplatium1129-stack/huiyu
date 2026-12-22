@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "sakura_rainy_station_waiting",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 176,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "sakura_rainy_station_waiting",
     "characterId": "matou_sakura",
-    "title": "间桐樱 · 雨中车站·伞下守候与安静侧颜",
-    "description": "淅淅沥沥的冬雨中，樱撑着一把淡粉色的雨伞静静伫立在车站出站口。雨水溅湿了她的裙摆，但看到你走出闸机的那一瞬间，她清澈的紫眸里立刻盈满了全部的光彩——「学长！太好了，我一直很担心你没带伞……只要能等到学长，无论等多久都不冷。」",
+    "title": "间桐樱 · 雨夜车站伞下静候",
+    "description": "冬雨微凉的傍晚车站出站口外，她倚靠在金属栏杆旁撑起淡粉雨伞，安静垂眸望向湿润地面上的霓虹倒影。",
     "outfitId": "winter_outfit",
     "sceneTags": [
       "station_exit",
@@ -23,31 +23,85 @@
       "overcast_light",
       "medium_shot"
     ],
-    "promptProse": "Beneath her pink umbrella outside the station exit, Sakura smiles with relief toward the approaching viewer; overcast evening light reflects in the rain-darkened pavement.",
+    "promptProse": "She leans gently against a wet stainless barrier outside a commuter train station entrance during an evening rain, holding a pale pink umbrella tilted overhead while looking down at shimmering puddle reflections. Raindrops bounce sharply off the curved umbrella canopy, nearby bicycle rack bars, and the damp concrete curb lining the foreground. Realistic street details include two wet fallen leaves stuck near a storm grate, a scuffed yellow tactile paving line, and glowing ticket-gate glass doors clouded by faint mist. Illuminated station signage and vending machines glow warmly along the left, while blurred umbrellas and passing headlight streaks dissolve into rain along the right background. Warm amber awning lights contrast with crisp indigo evening rain as falling streaks drift sideways, framed in a slightly low three-quarter candid wide shot with soft bokeh.",
     "promptTokens": [
-      "rain",
-      "station",
-      "medium shot",
-      "pink umbrella",
-      "holding umbrella",
-      "relieved smile",
-      "puddles",
-      "overcast light"
+      "leaning against barrier",
+      "looking down",
+      "pale pink umbrella",
+      "train station entrance",
+      "evening rain",
+      "falling raindrops",
+      "puddle reflections",
+      "wet asphalt",
+      "tactile yellow paving",
+      "storm grate",
+      "fallen leaves",
+      "bicycle rack",
+      "misted glass doors",
+      "vending machines",
+      "station signage",
+      "headlight streaks",
+      "distant umbrellas",
+      "warm awning light",
+      "cool indigo twilight",
+      "wet surface glare",
+      "color contrast",
+      "bokeh streetlights",
+      "slightly low three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "quiet waiting mood",
+      "photo background"
     ],
     "negativeTokens": [],
     "adult": false,
     "recommendedEngine": "anima-miaomiao-v1.2",
     "category": "日常羁绊",
-    "location": "车站出站口外的冬雨中",
-    "action": "撑淡粉伞在出站口外等候，看到同行者出闸机后抬眼微笑",
+    "location": "冬雨绵绵的傍晚车站出站口外",
+    "action": "撑起淡粉雨伞轻倚金属栏杆，微垂眼眸望向积水倒影",
     "timeOfDay": "evening",
-    "lighting": "overcast",
-    "camera": "medium_shot",
-    "mood": "恬淡平静",
-    "recommendedSize": "1152x1536",
+    "lighting": "车站暖白灯箱与街灯在湿漉柏油路上折射柔和光晕",
+    "camera": "略低斜侧广角，雨丝与背景光斑清晰分明",
+    "mood": "安静守候",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She smiles toward the approaching viewer beneath her pink umbrella outside the station exit."
+    "animaCaption": "She leans against a wet steel barrier outside a rainy station entrance, looking down under a pale pink umbrella. Raindrops bounce across the curved canopy, glistening pavement puddles, and wet metal rack bars in front. Fallen leaves beside a drain grate, yellow tactile paving, and misted glass doors add everyday realism. Glowing vending machines and signs line the left, while distant umbrellas and car headlights blur in the right background. Warm awning lights contrast with cool indigo rain in a slightly low three-quarter candid wide shot with bokeh.",
+    "mossCharacterBox": [
+      0.1,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a pale pink umbrella canopy glistening with raindrops",
+        "bbox": [
+          0.09,
+          0.24,
+          0.38,
+          0.72
+        ]
+      },
+      {
+        "caption": "glowing vending machines along the left station walkway",
+        "bbox": [
+          0.22,
+          0.02,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "rainy pavement puddles reflecting distant amber streetlights",
+        "bbox": [
+          0.7,
+          0.56,
+          0.96,
+          0.98
+        ]
+      }
+    ]
   }
 }

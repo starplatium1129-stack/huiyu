@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "iroha_nsfw_apartment_bed_solo",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 368,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
   "data": {
     "id": "iroha_nsfw_apartment_bed_solo",
-    "title": "一色彩羽 · 借宿公寓被单里的失神自抚",
+    "title": "客房被褥间的深夜静思",
     "category": "私密自持",
     "characterId": "isshiki_iroha",
-    "description": "借宿的夜晚，彩羽蜷缩在大号棉被里。平日里八面玲珑的防线全部卸下，睡衣扣子全部崩开，手指浸润在爱液中无法自拔。她咬住枕巾，发出断断续续的甜腻呜咽——「八幡前辈……大笨蛋……明明那么别扭……却让人……停不下来……」",
-    "location": "八幡公寓客房·深夜",
-    "action": "仰卧棉被睡衣敞开自抚，咬枕巾眼角泛泪，双腿分开展露湿润",
+    "description": "深夜安静的公寓客房内，她半倚在松软蓬松的棉被软枕间，怀中抱着浅色抱枕，低眸静看窗帘缝隙透入的微光。",
+    "location": "深夜公寓安静客房床榻",
+    "action": "半倚在柔软棉被与抱枕间，侧首静看墙面柔和的夜灯倒影。",
     "timeOfDay": "深夜",
-    "lighting": "柔和暖光与唯美阴影交错",
-    "camera": "cowboy shot, from above",
-    "mood": "唯美动情、私密深情",
+    "lighting": "走廊外微弱暖光从半掩门缝渗入，与窗外冷淡街灯在素白被褥上交织。",
+    "camera": "略高俯拍斜侧广角，柔和浅景深，宽画幅",
+    "mood": "安静、松软、微醺",
     "sceneTags": [
       "apartment",
       "bedroom",
@@ -25,30 +25,40 @@
       "hugging_pillow",
       "cowboy_shot"
     ],
-    "promptProse": "Adult Iroha lies on the spare futon with one hand between her thighs, biting the corner of a pillow beneath the warm floor lamp.",
+    "promptProse": "She reclines gently against stacked pale cushions on a snug apartment guest bed, looking down softly to the side while hugging a plump linen throw pillow against her chest. On a compact wooden bedside stool sit a round ceramic alarm clock, a glass of water, and a folded paper memo pad beside a small capped pen. A soft folded blanket drapes smoothly off the footboard near a stray charging cord and a pair of small glasses. On the left, pale wallpaper catches warm amber light spilling faintly around a slightly ajar doorway, while thin blue-gray curtains filter cool streetlamp glow through the window on the right. Soft warm doorway light contrasts with quiet slate shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "cowboy shot",
-      "apartment",
-      "bedroom",
-      "night",
-      "warm lighting",
-      "hugging pillow",
-      "adult",
-      "futon",
-      "pastel pajamas",
-      "open clothes",
-      "topless",
-      "on back",
-      "spread legs",
-      "masturbation",
-      "biting pillow",
-      "tears",
-      "floor lamp",
-      "from above"
+      "reclining",
+      "looking down",
+      "looking to the side",
+      "pale cushions",
+      "guest bed",
+      "linen throw pillow",
+      "wooden stool",
+      "alarm clock",
+      "glass of water",
+      "memo pad",
+      "capped pen",
+      "folded blanket",
+      "charging cord",
+      "eyeglasses",
+      "pale wallpaper",
+      "ajar doorway",
+      "sheer curtains",
+      "streetlamp glow",
+      "warm amber light",
+      "slate shadows",
+      "quiet apartment",
+      "late night",
+      "soft bedding",
+      "calm stillness",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -59,6 +69,41 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "Lying on her back with her legs parted, she bites the pillow corner beneath the warm floor lamp beside the spare futon."
+    "animaCaption": "She reclines against pale cushions on a snug guest bed, looking down softly while cradling a linen throw pillow. A wooden stool holds a ceramic alarm clock, glass of water, memo pad, and pen. A folded blanket drapes off the bed near a charging cord. Pale walls catch warm light from an ajar door on the left, while curtains filter cool streetlamp glow on the right. Soft amber light meets quiet shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden stool with alarm clock and water glass",
+        "bbox": [
+          0.48,
+          0.68,
+          0.78,
+          0.9
+        ]
+      },
+      {
+        "caption": "ajar doorway spilling soft warm light",
+        "bbox": [
+          0.1,
+          0.04,
+          0.8,
+          0.22
+        ]
+      },
+      {
+        "caption": "window curtains glowing with cool streetlamp light",
+        "bbox": [
+          0.1,
+          0.68,
+          0.46,
+          0.96
+        ]
+      }
+    ]
   }
 }

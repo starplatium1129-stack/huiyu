@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "yor_moonlit_rooftop_stiletto",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 804,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "yor_moonlit_rooftop_stiletto",
     "characterId": "yor_forger",
-    "title": "约尔·福杰 · 月下屋顶·荆棘双针与冷艳杀气",
-    "description": "清冷孤月高悬的都市钟楼屋顶之上，代号「荆棘公主」的顶级暗杀者身着一袭优雅性感的露背黑礼裙。她反握着泛着寒光的金色锥针，眼底凌厉的杀气如极北寒冰——「为了守护劳埃德先生与阿尼亚的和平生活……阻碍于此的害虫们，就由我彻底打扫干净吧。」",
+    "title": "约尔·福杰 · 月下屋顶的沉思剪影",
+    "description": "夜色笼罩的高楼屋顶边缘，她单膝跪坐在冰冷的混凝土女儿墙内侧，指尖轻抵一对纤细的金属细针，视线越过城市灯海望向远方。",
     "outfitId": "thorn_princess_dress",
     "sceneTags": [
       "rooftop",
@@ -21,32 +21,77 @@
       "intense_eyes",
       "castle"
     ],
-    "promptProse": "Yor holds both golden needle weapons in reverse grip on the clock-tower roof, moonlight catching their points.",
+    "promptProse": "She kneels on one knee beside the weathered concrete parapet of a high rooftop, looking away across the distant skyline while her fingertips lightly balance a pair of slender steel needles. A dark metallic chimney vent, an iron access hatch, and coiled maintenance cable rest just behind her on the gravel membrane. Scattered windblown scraps of paper, tiny puddles catching moonlight, and rusted bolt heads clutter the rooftop ledge. On the left, stepped brick gables descend toward glowing city streets far below, while on the right, tall wireless spires and drifting silver clouds stretch across the deep night background. Crisp lunar backlighting contrasts with warm amber glow rising from the avenue as faint mist shifts over the parapet in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "Yor",
-      "needles",
-      "rooftop",
-      "moonlight",
-      "medium shot",
-      "holding weapons",
-      "both hands",
-      "reverse grip"
+      "kneeling",
+      "looking away",
+      "rooftop parapet",
+      "concrete ledge",
+      "slender steel needles",
+      "metal vent",
+      "iron access hatch",
+      "coiled cable",
+      "gravel roof",
+      "rainwater puddles",
+      "rusted bolts",
+      "windblown scraps",
+      "brick gables",
+      "city skyline",
+      "glowing streets",
+      "wireless spires",
+      "silver clouds",
+      "lunar backlighting",
+      "moonlight rim",
+      "amber glow",
+      "night mist",
+      "cool blue palette",
+      "cinematic tension",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
     "adult": false,
     "recommendedEngine": "anima-miaomiao-v1.2",
     "category": "战斗高光",
-    "location": "月光下的屋顶",
-    "action": "荆棘公主装束立于月下，杀气凛然",
+    "location": "月光下的高层屋顶边缘",
+    "action": "单膝半跪在混凝土女儿墙旁，前臂轻搭墙沿，侧脸望向夜空中浮动的薄云与远方尖塔",
     "timeOfDay": "night",
-    "lighting": "moonlight",
-    "camera": "medium_shot",
-    "mood": "紧绷肃杀",
-    "recommendedSize": "1152x1536",
+    "lighting": "清冽银蓝的月光勾勒出人物与屋顶轮廓，下方街区透出微弱琥珀色灯晕",
+    "camera": "低角度侧后方四分之三宽幅构图，拉大城市天际线的空间张力",
+    "mood": "冷艳、凛冽、静待时机",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "iconic",
       "combat"
     ],
-    "animaCaption": "Both golden needle weapons rest in reverse grip above the clock-tower roof beneath the moon."
+    "animaCaption": "She kneels on one knee along a high concrete rooftop parapet, looking away over the city skyline while balancing slender steel needles in her fingers. A metal vent, an iron hatch, and coiled cable sit behind her on the gravel roof. Windblown scraps, shallow rainwater puddles, and rusted bolts clutter the ledge. Brick gables drop leftward toward glowing avenues, while wireless spires and silver clouds fill the right background. Sharp moonlight meets distant amber street glow in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Dark metallic chimney vent and coiled maintenance cable",
+        "bbox": [
+          0.46,
+          0.68,
+          0.84,
+          0.94
+        ]
+      },
+      {
+        "caption": "Distant glowing city skyline and drifting silver clouds",
+        "bbox": [
+          0.1,
+          0.04,
+          0.5,
+          0.34
+        ]
+      }
+    ]
   }
 }

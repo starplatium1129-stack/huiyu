@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_frozen_ruins",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 76,
   "createdAt": null,
-  "updatedAt": "2026-10-31T01:36:41.952851900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "tokisaki_kurumi_frozen_ruins",
     "title": "时崎狂三 · 时间停止的废墟",
     "category": "哥特暗黑",
     "characterId": "tokisaki_kurumi",
-    "description": "破败的断壁残垣与悬停在半空的碎石尘埃被静止的时间彻底冻结。狂三撑着黑色蕾丝遮阳伞漫步在灰白废墟中，宛如游览私家花园般从容，向你投来神秘莫测的笑容——「在属于我的时间领域里，万物皆已停滞。唯有我和你的心跳声，依然在此处回响呢。」",
-    "location": "破碎的都市废墟",
-    "action": "行走在静止时间中的废墟街道",
+    "description": "夜色下的破碎都市废墟中，她蹲坐在半倾塌的混凝土石阶上，侧眼注视悬浮在半空中的静止碎石与金色齿轮残影。",
+    "location": "静止时间中的都市废墟",
+    "action": "屈膝坐在断裂的石阶边缘，指尖轻抵下巴，视线斜向半空中凝固的怀表碎屑",
     "timeOfDay": "夜晚",
-    "lighting": "时间停滞空间中金色时钟法阵漫射光晕与幽蓝废墟月辉",
-    "camera": "wide shot",
-    "mood": "寂灭美学",
+    "lighting": "幽暗青灰的夜空被悬浮时钟微弱的金红辉光切开，形成强烈的冷暖反差",
+    "camera": "微低角度的四分之三宽幅构图，强调纵深街道与静止碎片",
+    "mood": "诡谲、寂静、超现实",
     "sceneTags": [
       "city_ruins",
       "walking",
@@ -29,24 +29,76 @@
       "half_smile",
       "wide_shot"
     ],
-    "promptProse": "Kurumi walks through suspended debris under her parasol, a golden clock lighting the nearest stone fragment.",
+    "promptProse": "She crouches atop a fractured concrete step amid ruined city pavement, looking to the side at jagged rubble and luminous clock gears frozen mid-air. Shattered glass shards, a tilted streetlamp pole, and a cracked iron railing frame the immediate foreground around her feet. Scattered fallen leaflets, loose masonry pebbles, and tangled copper cables clutter the dusty asphalt crevices. On the left, collapsed storefront facades recede into silver-blue fog, while on the right, a colossal shadowed clock tower looms over the silent avenue in the background. Pale moonlight contrasts sharply with amber metallic reflections across the motionless suspended debris in a low-angle three-quarter wide shot with atmospheric depth.",
     "promptTokens": [
-      "astral dress",
-      "gothic lolita",
-      "holding flintlock pistol",
-      "floating giant clock face",
-      "golden clock gears",
-      "bright moonlight",
-      "ruined city",
-      "clock eye glowing",
-      "dramatic lighting",
-      "volumetric rays"
+      "crouching",
+      "looking to the side",
+      "frozen time",
+      "urban ruins",
+      "cracked concrete step",
+      "floating debris",
+      "clock gears",
+      "shattered glass",
+      "tilted streetlamp",
+      "iron railing",
+      "fallen leaflets",
+      "masonry pebbles",
+      "copper cables",
+      "collapsed storefront",
+      "silver-blue fog",
+      "clock tower silhouette",
+      "silent avenue",
+      "pale moonlight",
+      "amber reflections",
+      "crimson glow",
+      "motionless dust",
+      "gothic atmosphere",
+      "surreal stillness",
+      "deep shadows",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field"
     ],
     "negativeTokens": [
       "readable lettering"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "outfitId": "gothic_dress",
-    "animaCaption": "A colossal golden clock face radiates luminous astral energy, illuminating Kurumi amidst the frozen temporal ruins."
+    "animaCaption": "She crouches on a cracked concrete step inside ruined city streets, looking sideways at rubble and glowing clock gears frozen overhead. Broken glass shards, a bent streetlamp, and a twisted railing border the foreground. Stray leaflets, loose pebbles, and snapped wires clutter the dusty asphalt. Collapsed storefronts fade into leftward fog while a towering clock silhouette anchors the right background. Cold moonlight meets faint crimson-gold reflections on motionless floating dust in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.32,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "Suspended translucent clock gears and shattered glass shards",
+        "bbox": [
+          0.14,
+          0.06,
+          0.48,
+          0.32
+        ]
+      },
+      {
+        "caption": "Bent iron streetlamp and cracked concrete railing edge",
+        "bbox": [
+          0.48,
+          0.04,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "Towering clock silhouette emerging through night fog",
+        "bbox": [
+          0.1,
+          0.68,
+          0.68,
+          0.95
+        ]
+      }
+    ]
   }
 }

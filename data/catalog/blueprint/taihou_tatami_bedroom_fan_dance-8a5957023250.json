@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "taihou_tatami_bedroom_fan_dance",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1080,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "taihou_tatami_bedroom_fan_dance",
-    "title": "大凤 · 和风寝殿的红扇雅舞",
+    "title": "金箔屏风前的红扇雅坐",
     "category": "重樱乐舞",
     "characterId": "taihou_azur",
     "outfitId": "sfw_fan_dance_kimono_barefoot",
     "coverageTags": [
       "dance"
     ],
-    "description": "弥漫着沉香气息的重樱传统大寝殿内，朱红金漆屏风绘满了翔舞凤凰。大凤赤足踩在温润细密的草席上，凤凰织锦和服下摆飞旋如浪。她双手执赤金绘扇优雅舒展身姿，漆黑长发与朱红长袖在空中曼妙缠绕，为心爱之人献上唯有主君方可得见的绝世神乐舞。",
+    "description": "华美和风寝殿的金箔屏风前，她轻跪坐在榻榻米边缘，双手舒展一柄绯红折扇微掩半面，侧眸望向摇曳烛光。",
     "location": "重樱华美寝殿金箔屏风前",
-    "action": "手执双扇翩跹旋转起舞，振袖与及膝长发飞扬，赤足踩在榻榻米上",
+    "action": "轻跪坐在榻榻米软垫上，双手轻举绯红折扇，侧脸望向廊下灯笼微光",
     "timeOfDay": "夜晚",
-    "lighting": "宫灯烛台在金箔屏风上映照出流光溢彩的金红光晕",
-    "camera": "full body, dancing figure and feet visible",
-    "mood": "华美曼妙",
+    "lighting": "低矮蜡烛与和纸灯笼映亮金箔屏风，投下温润辉煌的暗金光晕",
+    "camera": "略高的斜侧三分之四广角抓拍，柔焦景深",
+    "mood": "华贵、典雅、韵味悠长的和风之夜",
     "sceneTags": [
       "tatami",
       "byobu_screen",
@@ -31,28 +31,73 @@
       "twintails",
       "graceful"
     ],
-    "promptProse": "Taihou turns barefoot on tatami, an open red-and-gold fan in each hand and wide sleeves following her movement; lamplight shimmers on the phoenix screen behind her.",
+    "promptProse": "She kneels poised on a dark woven tatami mat before a towering gilded folding screen, gently lifting a painted crimson folding fan while looking to the side toward the flickering candlelight. Gleaming gold leaf panels depict drifting pine branches behind a low lacquered table holding a ceramic incense burner and a pair of small sake cups. A folded pale linen cloth, a tiny scattered camellia blossom, and a spare closed fan rest neatly near the woven mat border. Tall vermilion timber columns and crimson silk cords frame the left alcove, while dimly lit veranda corridors open out to a tranquil night garden to the right. Warm amber candle reflections dance across the metallic screen against deep shadow tones as incense smoke curls slowly upward, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "dancing",
-      "holding fan",
-      "folding fan",
-      "dual fans",
-      "barefoot",
-      "flowing hair",
-      "wide sleeves",
-      "tatami",
-      "folding screen",
-      "japanese room",
-      "indoors",
-      "night",
-      "candlelight",
-      "lantern light",
-      "warm lighting",
-      "full body",
-      "three-quarter view"
+      "kneeling on tatami",
+      "holding crimson fan",
+      "looking to the side",
+      "graceful expression",
+      "japanese ornate chamber",
+      "gilded folding screen",
+      "gold leaf panels",
+      "low lacquered table",
+      "ceramic incense burner",
+      "curling smoke",
+      "small sake cups",
+      "folded linen cloth",
+      "camellia blossom",
+      "spare closed fan",
+      "vermilion timber columns",
+      "crimson silk cords",
+      "woven tatami mats",
+      "shadowed veranda",
+      "night garden",
+      "warm candlelight",
+      "deep golden shadows",
+      "traditional elegance",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "serene night"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
-    "animaCaption": "Spinning barefoot on woven tatami before a gilded phoenix screen, she sweeps an open red-and-gold fan in each hand as her scarlet sleeves billow wide. Warm lantern and candlelight shimmers across the dark room."
+    "recommendedSize": "1536x960",
+    "animaCaption": "She kneels gracefully on tatami mats before a golden folding screen, holding an open crimson fan while looking to the side toward the warm candles. A low lacquered table with an incense burner and sake cups anchors the foreground. A spare closed fan, folded linen cloth, and fallen camellia rest near the mat border. Vermilion pillars stand left while a shadowed veranda overlooks a quiet night garden on the right. Warm amber candle glow illuminates metallic gold shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open crimson painted folding fan held gently",
+        "bbox": [
+          0.34,
+          0.44,
+          0.56,
+          0.64
+        ]
+      },
+      {
+        "caption": "gilded gold-leaf folding screen behind her",
+        "bbox": [
+          0.06,
+          0.08,
+          0.72,
+          0.72
+        ]
+      },
+      {
+        "caption": "lacquered low table with ceramic incense burner",
+        "bbox": [
+          0.62,
+          0.66,
+          0.9,
+          0.92
+        ]
+      }
+    ]
   }
 }

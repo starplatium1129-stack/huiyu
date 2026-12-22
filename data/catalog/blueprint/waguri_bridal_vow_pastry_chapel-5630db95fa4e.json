@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "waguri_bridal_vow_pastry_chapel",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1508,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "waguri_bridal_vow_pastry_chapel",
     "title": "和栗薰子 · 白花礼堂里的轻声道谢",
     "category": "圣洁花嫁",
     "characterId": "waguri_kaoruko",
     "outfitId": "bridal_wedding_dress",
-    "description": "白花装点的小礼堂里，薰子穿有蓬袖和层叠长裙的白色婚纱，花朵头纱覆在黑紫色长发上。她双手捧住带草莓装饰的花束，低头看见其中的小白花后温柔微笑，蓝眼清澈，姿态安静而郑重。",
-    "location": "白花装点的小礼堂",
-    "action": "双手捧着花束，低头看小白花时露出温柔笑容。",
+    "description": "洒满午后柔光的白花小礼堂内，她轻坐在饰有绿叶缎带的前排长椅边缘，双手安静捧着一束纯白小花，低头凝视花瓣时露出一抹温柔浅笑。",
+    "location": "白花与自然光环绕的温馨白色小礼堂",
+    "action": "轻坐前排木椅双手捧着白花花束，低头露出温柔笑容。",
     "timeOfDay": "afternoon",
-    "lighting": "soft reflected chapel window light",
-    "camera": "medium shot",
-    "mood": "甜蜜梦圆、一生相守",
+    "lighting": "柔和明亮的午后自然光穿透高大拱窗，洒满白花、浅木长椅与地毯",
+    "camera": "略高斜侧广角抓拍，保持礼堂通透感与纯净柔和的暖白色调",
+    "mood": "纯净、温柔、充满祝福与安静幸福感",
     "sceneTags": [
       "chapel",
       "white_flowers",
@@ -31,19 +31,40 @@
       "window_light",
       "medium_shot"
     ],
-    "promptProse": "Holding the strawberry-decorated bouquet in both hands, she smiles down at a tiny white bloom beneath the chapel window light.",
+    "promptProse": "She sits delicately on the end of a pale oak chapel pew wrapped with fresh white blossoms, cradling a compact bouquet of baby's breath and garden roses in both hands while looking down with a gentle smile. A cream paper program booklet, a small glass votive candle, and a tiny woven ring pillow rest neatly beside her along the sunlit wooden rail. Stray white petals scatter softly along the woven aisle runner, faint sunlight patterns trace grain lines across the floor, and trailing eucalyptus sprigs curl down brass sconces. On the left pale linen drapes frame tall arched windows opening onto sunlit courtyard trees, while a simple floral arch and quiet white stone altar recede softly into the right background. Airy daylight balances cool plaster shadows as pollen shimmers across beams, framed in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "strawberry bouquet",
-      "chapel",
-      "medium shot",
-      "holding bouquet",
-      "both hands",
+      "photo background",
+      "sitting",
+      "on pew",
       "looking down",
-      "smile",
-      "window light"
+      "off-camera gaze",
+      "white chapel",
+      "oak pew",
+      "white bouquet",
+      "garden roses",
+      "paper booklet",
+      "votive candle",
+      "woven pillow",
+      "white petals",
+      "aisle runner",
+      "eucalyptus sprigs",
+      "brass sconces",
+      "linen drapes",
+      "arched windows",
+      "courtyard trees",
+      "floral arch",
+      "stone altar",
+      "pollen motes",
+      "golden daylight",
+      "plaster shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "gentle atmosphere"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -51,6 +72,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She smiles down at the small bloom beneath the strawberry-decorated bouquet."
+    "animaCaption": "She sits on a pale oak chapel pew cradling a white bouquet, looking down with a gentle smile. A cream booklet, a glass votive candle, and a tiny woven pillow sit along the rail. White petals dot the aisle runner beside soft floor shadows and trailing eucalyptus sprigs. Linen drapes and sunlit windows frame trees left, while a floral arch recedes rightward. Airy afternoon daylight meets cool plaster shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "compact bouquet of white roses and baby's breath",
+        "bbox": [
+          0.46,
+          0.34,
+          0.68,
+          0.56
+        ]
+      },
+      {
+        "caption": "tall arched window framed by sunlit linen drapes",
+        "bbox": [
+          0.09,
+          0.02,
+          0.68,
+          0.26
+        ]
+      },
+      {
+        "caption": "simple white floral arch beside stone chapel altar",
+        "bbox": [
+          0.18,
+          0.66,
+          0.72,
+          0.96
+        ]
+      }
+    ]
   }
 }

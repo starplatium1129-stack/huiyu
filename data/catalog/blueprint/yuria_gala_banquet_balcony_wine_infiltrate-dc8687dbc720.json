@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "yuria_gala_banquet_balcony_wine_infiltrate",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1200,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "yuria_gala_banquet_balcony_wine_infiltrate",
-    "title": "春寺由梨亚 · 海滨露台餐厅的晚装烛光与浪漫小酌",
+    "title": "海滨露台烛光下的晚风小酌",
     "category": "浪漫私享",
     "characterId": "harudera_yuria",
     "outfitId": "gala_evening_gown",
     "coverageTags": [
       "gala"
     ],
-    "description": "高档沿海观海露天餐厅内，夜风吹拂着纯白纱幔，古典小提琴曲在夜色中流淌。难得请下年假享受二人约会的由梨亚，早早收起了红框眼镜，换上一袭大胆露背的深蓝真丝高叉晚礼服，将她完美无瑕的白皙脊背与高挑身段展露无遗。她单手托着高脚红酒杯倚靠在观海汉白玉栏杆旁，侧过微红的美艳脸庞含笑回眸，摘下眼镜后的深蓝美眸在烛光下宛如星海，右眼下的泪痣更添万种风情——「看惯了平日穿西装的由梨亚……今晚为了你特意挑选的这条裙子，好看吗，雄二？」",
-    "location": "海边露天观海餐厅汉白玉观景露台",
-    "action": "摘掉眼镜身穿露背深蓝长裙倚靠栏杆，手执红酒杯回眸浅笑，深蓝眸子满是浪漫爱意",
+    "description": "夜晚的海边露天餐厅汉白玉露台上，她轻倚在石栏边，手执高脚酒杯低眉注视杯中晃动的红光，身后是温暖烛光与幽蓝海面。",
+    "location": "海边露天观景露台",
+    "action": "斜倚在汉白玉栏杆旁，手执高脚杯轻轻晃动，侧首静看远处海面灯影。",
     "timeOfDay": "夜晚",
-    "lighting": "露台烛台金光与海面月色波光交织的奢华浪漫光韵",
-    "camera": "cowboy shot, three-quarter rear view",
-    "mood": "浪漫温存",
+    "lighting": "桌面摇曳的暖金色烛光映亮石栏，与夜空和海面的深蓝月色形成冷暖对照。",
+    "camera": "低角度斜侧广角，层次景深",
+    "mood": "优雅、惬意、浪漫",
     "sceneTags": [
       "balcony",
       "restaurant",
@@ -32,27 +32,78 @@
       "glasses_removed",
       "bare_face"
     ],
-    "promptProse": "With her wine glass at her side, she looks back toward the offscreen Yuuji beside the marble rail, candlelight meeting the moonlit sea.",
+    "promptProse": "She leans lightly against a carved white marble balustrade on a seaside terrace, looking to the side toward shimmering moonlight across the dark bay while swirling a crystal stem glass. A round linen-covered bistro table beside her holds a flickering brass hurricane candle, a small porcelain saucer, and a slender glass water carafe. Nearby rest a folded printed menu, a pair of delicate eyeglasses resting folded by a tiny vase of white blossoms, and scattered fallen petals on the stone tiles. On the left, warm arched terrace doorways glow with soft chandelier light, while dark waves and distant harbor beacons stretch outward on the right. Golden candlelight contrasts with deep sapphire night as a sea breeze ripples the flame in a candid low-angle wide shot, depth of field.",
     "promptTokens": [
-      "red wine",
-      "wine glass",
-      "blush",
-      "marble railing",
-      "ocean",
-      "terrace",
-      "candlelight",
-      "cowboy shot",
-      "holding glass",
-      "looking back",
-      "moonlight",
-      "water reflection"
+      "leaning",
+      "looking to the side",
+      "marble balustrade",
+      "seaside terrace",
+      "crystal wine glass",
+      "bistro table",
+      "brass candle",
+      "hurricane lamp",
+      "water carafe",
+      "porcelain saucer",
+      "folded menu",
+      "eyeglasses",
+      "small vase",
+      "white blossoms",
+      "stone tiles",
+      "arched doorways",
+      "chandelier glow",
+      "moonlit sea",
+      "harbor beacons",
+      "dark waves",
+      "warm candlelight",
+      "sapphire night",
+      "sea breeze",
+      "night sky",
+      "depth of field",
+      "low-angle wide shot",
+      "candid angled framing",
+      "photo background"
     ],
     "negativeTokens": [
       "glasses worn"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She turns toward her offscreen companion beside the marble rail, the wine glass at her side."
+    "animaCaption": "She leans against a white marble balustrade on a seaside terrace, looking to the side at moonlit water while swirling a wine glass. A bistro table holds a flickering brass candle, small saucer, and glass carafe. A folded menu, resting eyeglasses, and white flowers clutter the table beside fallen petals. Glowing arched doorways line the left, while dark ocean waves stretch out on the right. Warm candlelight meets deep blue night in a candid low-angle wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "bistro table with brass candle and carafe",
+        "bbox": [
+          0.54,
+          0.14,
+          0.84,
+          0.36
+        ]
+      },
+      {
+        "caption": "glowing arched terrace doorway",
+        "bbox": [
+          0.12,
+          0.04,
+          0.56,
+          0.22
+        ]
+      },
+      {
+        "caption": "moonlit ocean bay and harbor lights",
+        "bbox": [
+          0.16,
+          0.64,
+          0.54,
+          0.96
+        ]
+      }
+    ]
   }
 }

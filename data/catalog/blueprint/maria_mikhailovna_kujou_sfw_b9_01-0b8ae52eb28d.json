@@ -1,43 +1,61 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_sfw_b9_01",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 790,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "学生会室，她跪坐在矮柜前为大家沏茶，文件在膝边码得整整齐齐",
+    "action": "跪坐在矮柜前低头倾倒温热茶水，目光专注在壶口与茶杯",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot",
+    "camera": "略高三分之二侧角广角，浅景深",
     "category": "日常生活",
     "characterId": "maria_mikhailovna_kujou",
     "coverageTags": [
       "iconic",
       "daily"
     ],
-    "description": "学生会室，她跪坐在矮柜前为大家沏茶，文件在膝边码得整整齐齐；递出茶杯时笑容温暖，却在转身的瞬间对某份文件上的名字露出若有所思的一瞥。",
+    "description": "午后阳光洒满安静的学生会室，她在低矮木质茶柜前跪坐，低头专注地倾倒清茶，身旁整齐叠放着待审的纸质文件与陶瓷茶杯。",
     "id": "maria_mikhailovna_kujou_sfw_b9_01",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "afternoon_light",
-    "location": "学生会室茶具矮柜",
-    "mood": "自然日常",
+    "lighting": "斜射午后暖阳穿过百叶窗，在木纹桌面与瓷面拉出柔和阴影",
+    "location": "学生会室木质茶具矮柜前",
+    "mood": "宁静温润",
     "negativeTokens": [],
     "outfitId": "sfw_school",
-    "promptProse": "Maria kneels by the low cabinet, offering a cup and saucer to the off-frame council member. Afternoon light crosses the documents beside her knees.",
+    "promptProse": "She kneels gracefully beside a low wooden tea cabinet inside a quiet council room, looking down at a porcelain teapot as warm amber tea pours steadily into a small ceramic cup. In the foreground, three matching teacups, a bamboo tea tray, and a neat stack of cream paper folders rest cleanly across the polished grain. Everyday clutter nearby includes a wooden clipboard with loose meeting sheets, two capped gel pens, and a small tin caddy of dried tea leaves. Along the left wall rise filled bookshelves and a cork bulletin board, while tall blinds line the right background over a muted tiled floor. Warm afternoon sunbeams cut diagonally against cool indoor shadows as thin steam curls upward, framed in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
       "kneeling",
-      "tea",
-      "cup",
-      "saucer",
-      "documents",
-      "council room",
-      "offering cup",
-      "gentle smile",
-      "afternoon light",
-      "medium shot"
+      "looking down",
+      "pouring tea",
+      "porcelain teapot",
+      "ceramic teacup",
+      "bamboo tea tray",
+      "low wooden cabinet",
+      "stacked paper folders",
+      "wooden clipboard",
+      "gel pens",
+      "tea caddy",
+      "bookshelves",
+      "cork bulletin board",
+      "window blinds",
+      "tiled floor",
+      "student council room",
+      "rising steam",
+      "amber tea",
+      "wood grain",
+      "afternoon sunlight",
+      "diagonal sunbeams",
+      "soft indoor shadows",
+      "warm and cool contrast",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "quiet atmosphere",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "student_council",
@@ -52,7 +70,42 @@
       "medium_shot"
     ],
     "timeOfDay": "日间",
-    "title": "玛夏 · 学生会书记的午后",
-    "animaCaption": "She offers the cup and saucer toward the offscreen council member, documents stacked beside her knees."
+    "title": "玛夏 · 学生会室茶台午后",
+    "animaCaption": "She kneels beside a low wooden tea cabinet, looking down as she pours amber tea into a ceramic cup. A bamboo tray, stacked cream folders, and three matching porcelain teacups sit across the polished foreground table. Nearby sit a wooden clipboard, two capped gel pens, and a tin caddy holding loose tea leaves. Bookshelves and a cork board fill the left side, while sunlit window blinds brighten the right background. Slanted afternoon light meets soft room shadows as delicate steam rises in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a porcelain teapot resting over a bamboo tea tray with ceramic cups",
+        "bbox": [
+          0.56,
+          0.14,
+          0.86,
+          0.42
+        ]
+      },
+      {
+        "caption": "a neat stack of cream paper folders and wooden clipboard",
+        "bbox": [
+          0.62,
+          0.64,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "tall sunlit window blinds along the right wall",
+        "bbox": [
+          0.06,
+          0.68,
+          0.62,
+          0.98
+        ]
+      }
+    ]
   }
 }

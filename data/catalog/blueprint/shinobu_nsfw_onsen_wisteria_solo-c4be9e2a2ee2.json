@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shinobu_nsfw_onsen_wisteria_solo",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1461,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:35:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
   "data": {
-    "action": "斜倚池边湿身白浴衣，水下手指自抚，紫瞳失神望花影",
+    "action": "斜倚温热池边石沿，轻拨水面花瓣，目光侧移注视水中花影。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "medium shot, misty onsen, wet translucent yukata, sensual solo framing",
+    "camera": "略高斜侧广角构图，前景蒸汽轻柔虚化，保留完整池畔与花棚空间，宽画幅",
     "category": "单人成人",
     "characterId": "kochou_shinobu",
     "coverageTags": [
@@ -17,31 +17,49 @@
       "solo",
       "special_nsfw"
     ],
-    "description": "为杀鬼磨砺的身体，今夜只为自己松开。忍斜倚在紫藤花影下的温泉池边，队服换成了一件湿透的白浴衣，布料贴出小巧的轮廓。她的指尖在水下轻轻描过最敏感的地方，紫瞳失神地望着花影——「忍、忍术要日日精进……这种事……呜……今夜、今夜请允许我贪心一次……」",
+    "description": "夜雾缭绕的紫藤露天温泉旁，她斜倚在温热的石阶池沿，指尖轻拨漂浮的淡紫花瓣，目光安静望向水面上摇曳的灯影。",
     "id": "shinobu_nsfw_onsen_wisteria_solo",
     "kreaStyleHint": "r18_explicit_h_cg",
-    "lighting": "紫藤花影与温泉白雾的柔光",
-    "location": "紫藤温泉池边",
-    "mood": "向死而生、贪心一夜",
+    "lighting": "暖色和纸灯笼微光穿透薄雾，在深色水面映出紫藤与冷月银辉的对比",
+    "location": "夜雾笼罩的紫藤露天石砌温泉池边",
+    "mood": "幽静、雾气朦胧、克制而唯美",
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "white_bath_yukata",
-    "promptProse": "Shinobu rests against the hot-spring rim and touches herself beneath the water, her soaked yukata translucent beneath wisteria shadows.",
+    "promptProse": "She reclines against the warm mossy stone rim of an open-air hot spring pool, resting one forearm on the damp ledge while looking to the side at wisteria reflections drifting across the water. A wooden hinoki ladle, a folded linen cloth set neatly on a flat slate slab, and a small ceramic sake cup rest near the pool edge. Fallen violet wisteria petals gather along the wet stone cracks, condensation beads across a bamboo water spout, and wispy steam curls above smooth river pebbles. On the left a dark timber pillar supports drooping wisteria vines heavy with blossoms, while stepped basalt rocks, a stone lantern, and misty cedar trunks recede into the right background. Warm amber lantern light slices through cool moonlight mist over gently rippling water, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "white yukata",
-      "wet clothes",
-      "onsen",
-      "wisteria",
-      "steam",
       "reclining",
-      "hand between legs",
-      "masturbation",
-      "see through",
-      "flower shadow",
-      "medium shot",
-      "soft lighting"
+      "leaning on stone",
+      "looking to the side",
+      "off-camera gaze",
+      "hot spring",
+      "mossy stone rim",
+      "warm water",
+      "water reflections",
+      "rising steam",
+      "wisteria blossoms",
+      "wooden ladle",
+      "folded linen cloth",
+      "slate slab",
+      "ceramic cup",
+      "violet petals",
+      "bamboo spout",
+      "river pebbles",
+      "timber pillar",
+      "basalt rocks",
+      "stone lantern",
+      "cedar trees",
+      "night mist",
+      "amber lantern light",
+      "cool moonlight",
+      "rippling water",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "atmospheric lighting"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -54,8 +72,43 @@
       "steam"
     ],
     "timeOfDay": "夜雾",
-    "title": "蝴蝶忍 · 紫藤温泉的湿身独处",
+    "title": "蝴蝶忍 · 紫藤夜雾中的温泉独处",
     "nsfwTokens": [],
-    "animaCaption": "She rests against the spring rim with one hand underwater, wisteria shadows crossing the soaked yukata."
+    "animaCaption": "She reclines against the mossy stone rim of a hot spring, looking to the side at drifting wisteria reflections. A wooden ladle, a folded linen cloth on slate, and a ceramic cup sit beside the water. Violet petals gather in stone cracks while condensation beads along a bamboo spout over river pebbles. A timber pillar draped in wisteria anchors the left, and stepped rocks with a lantern recede on the right. Warm lantern glow contrasts with cool moonlight mist in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden ladle and folded linen cloth on flat slate",
+        "bbox": [
+          0.64,
+          0.66,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "stone lantern glowing softly through night mist",
+        "bbox": [
+          0.26,
+          0.74,
+          0.6,
+          0.94
+        ]
+      },
+      {
+        "caption": "dark timber pillar draped with drooping wisteria vines",
+        "bbox": [
+          0.1,
+          0.04,
+          0.72,
+          0.28
+        ]
+      }
+    ]
   }
 }

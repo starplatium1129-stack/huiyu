@@ -1,39 +1,56 @@
 {
   "kind": "blueprint",
   "id": "yoshino_ancestral_curse_dog_ears_flustered",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1143,
   "createdAt": null,
-  "updatedAt": "2026-11-26T10:59:06.195656700+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "双手试图捂住头顶突然长出的白色犬耳，眼含泪花，满面通红娇嗔求饶",
-    "camera": "medium shot",
+    "action": "跪坐在软垫上微低着头，双手轻捂头顶白色耳尖，神情窘迫羞怯。",
+    "camera": "略高斜侧广角取景，柔焦浅景深",
     "category": "反差萌动",
     "characterId": "tomotake_yoshino",
     "coverageTags": [
       "dog_ears"
     ],
-    "description": "仪式后静谧无人的神社寝殿深处，祖先的古老血脉诅咒突然被情绪引动。芳乃双手捂住自己的头顶，一对毛茸茸、柔软雪白的犬耳从她银白秀发间探出并微微颤动。她身穿金绣神服，满面通红如烈火灼烧，泪光在美丽的深蓝眸子里打转，羞耻得几乎无地自容——「请、请不要看……！为什么偏偏在这个时候长出来了……太羞耻了……！」",
+    "description": "傍晚的神社内室中，她跪坐在屏风前的软垫上，双手略显慌乱地护住耳侧，低头避开视线，神情羞怯又不知所措。",
     "id": "yoshino_ancestral_curse_dog_ears_flustered",
-    "lighting": "昏暗寝殿内和纸行灯透射出的温润暖黄侧光",
-    "location": "神社内室屏风前软垫上",
-    "mood": "极度羞怯",
+    "lighting": "木格窗透进橘红夕阳，照亮屏风金箔与飘浮微尘，室内角落隐入温润阴影。",
+    "location": "神社内室绘屏风前软垫",
+    "mood": "慌乱、羞怯、可爱",
     "negativeTokens": [],
     "outfitId": "ceremonial_dance",
-    "promptProse": "She cups both newly appeared ears with her hands, looking flustered as the paper lamp casts warm side light through their white fur.",
+    "promptProse": "She kneels tightly on a thick woven floor cushion before a painted folding screen, looking down shyly while raising both hands near the white fluffy ears atop her head. A low lacquered tea table nearby holds a speckled ceramic teapot, two small teacups, and a wooden tray with half-eaten sweet dumplings. A neatly folded paper charm, a stray wooden comb, and a pale porcelain dish rest beside the tatami seam. On the left, a sliding paper door glows softly with warm sunset hues, while dark cedar pillars and a hanging scroll frame the quiet alcove on the right. Rich amber dusk light meets soft indigo shadows as tiny dust motes float past in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "white dog ears",
-      "hands on own head",
-      "embarrassed",
-      "teary eyes",
-      "shrine",
-      "lamplight",
-      "medium shot",
-      "blush",
-      "flustered",
-      "side lighting"
+      "kneeling",
+      "looking down",
+      "woven cushion",
+      "folding screen",
+      "white ears",
+      "lacquered low table",
+      "ceramic teapot",
+      "two teacups",
+      "sweet dumplings",
+      "wooden tray",
+      "paper charm",
+      "wooden comb",
+      "porcelain dish",
+      "tatami mat",
+      "sliding paper door",
+      "cedar pillars",
+      "hanging scroll",
+      "shrine interior",
+      "gold leaf screen",
+      "dust motes",
+      "amber dusk light",
+      "indigo shadows",
+      "quiet alcove",
+      "traditional wood",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "dog_ears",
       "animal_ears",
@@ -45,9 +62,44 @@
       "shinto"
     ],
     "timeOfDay": "傍晚",
-    "title": "朝武芳乃 · 犬耳初现的羞耻悸动",
+    "title": "神社内室的突然悸动",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both hands cup the newly appeared white ears beneath the paper lamp's warm side light."
+    "animaCaption": "She kneels on a woven cushion before a painted folding screen, looking down shyly with both hands raised beside her fluffy white ears. A lacquered low table holds a ceramic teapot, two teacups, and sweet dumplings. A paper charm, wooden comb, and small dish rest along the tatami seam. A sunlit paper door glows on the left, while cedar pillars and a scroll frame the right alcove. Warm amber dusk meets cool shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "lacquered tea table with teapot and sweets",
+        "bbox": [
+          0.58,
+          0.62,
+          0.84,
+          0.88
+        ]
+      },
+      {
+        "caption": "painted gold folding screen",
+        "bbox": [
+          0.1,
+          0.22,
+          0.56,
+          0.78
+        ]
+      },
+      {
+        "caption": "sunlit sliding paper door",
+        "bbox": [
+          0.12,
+          0.04,
+          0.72,
+          0.22
+        ]
+      }
+    ]
   }
 }

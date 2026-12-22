@@ -1,47 +1,64 @@
 {
   "kind": "blueprint",
   "id": "byakuya_r18_bedroom_soles_shackled",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 832,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "盘腿坐在旧床铺上，双手抱住硬币罐，低头看铺在被褥上的硬币；星尘与暖灯共同照明。",
+    "action": "盘腿坐于柔软旧被褥上，双手捧着玻璃硬币罐低头细数闪烁的硬币。",
     "adult": false,
     "adultArtistHint": "@rella",
     "adultEligibility": "adult",
     "animaStyleHint": "",
-    "camera": "medium shot, eye-level with the seated subject",
+    "camera": "略高四分之三广角抓拍，突出小空间内的细腻温柔感。",
     "category": "温馨日常",
     "characterId": "mimori_byakuya",
     "coverageTags": [
       "daily",
       "warm_daily"
     ],
-    "description": "狭小的出租屋里，白夜盘腿坐在旧床铺上，用自己的星尘光点充当夜灯，一点一点地数着今天打工挣来的硬币。她打了个小小的哈欠，把硬币罐抱在怀里，脸上带着疲惫又满足的浅笑——「……今天的饭钱和电费都够了。星星说，明天也会是好天气。」",
+    "description": "狭小温馨的深夜出租屋内，她盘腿坐在旧床铺上双手抱住透明硬币罐，低头望着被褥上散落的硬币与星光投影。",
     "id": "byakuya_r18_bedroom_soles_shackled",
     "kreaStyleHint": "",
-    "lighting": "soft starlight particles, dim warm ceiling bulb, cozy cramped glow",
-    "location": "狭小出租屋床铺",
-    "mood": "清贫温馨",
+    "lighting": "星光投影灯洒下点点蓝紫星尘，与床头暖黄小灯交融温暖。",
+    "location": "铺有星光夜灯的狭小出租屋床铺",
+    "mood": "朴素、温馨、闪烁着微小希望的夜晚。",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "tattered_oversized_jersey",
-    "promptProse": "Byakuya sits cross-legged, hugging the coin jar and smiling tiredly at the coins on the futon. Stardust lights the coins; the warm ceiling bulb reveals the cramped room.",
+    "promptProse": "She sits cross-legged atop a soft blanket covering a compact rented apartment bed, hugging a clear glass coin jar loosely against her lap while looking down at gleaming coins scattered nearby. On a wooden crate beside the mattress sit a glowing amber desk lamp, a spherical star projector casting soft constellations, and a folded linen cloth. Everyday humble details fill the cozy corner, including a paperback savings log, a scuffed pencil stub, and twinkling star reflections glittering across the plastic jar lid. To the left sits a narrow painted window draped with patterned cotton cloth against night street glow, while plaster walls speckled with blue starlight dots span the background right. Warm amber lamp glow blends with indigo starlight projections as gentle night breezes stir the window edge, framed in a slightly elevated three-quarter view, candid shot with cozy depth of field.",
     "promptTokens": [
-      "bedroom",
-      "futon",
-      "cross-legged",
-      "coins",
-      "coin jar",
-      "stardust",
-      "night",
-      "hugging jar",
-      "tired smile",
-      "ceiling light"
+      "compact apartment bedroom",
+      "soft blanket",
+      "sitting cross-legged",
+      "looking down",
+      "glass coin jar",
+      "scattered metal coins",
+      "wooden crate table",
+      "amber desk lamp",
+      "star projector light",
+      "folded linen cloth",
+      "paperback notebook",
+      "short pencil",
+      "starlight wall dots",
+      "patterned window curtain",
+      "plaster wall",
+      "warm amber glow",
+      "indigo starlight",
+      "twinkling reflections",
+      "humble cozy mood",
+      "night solitude",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "tender night vibe",
+      "warm cool contrast",
+      "lived-in texture"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "bed",
@@ -54,6 +71,41 @@
     ],
     "timeOfDay": "深夜",
     "title": "深森白夜 · 出租屋的星光夜灯",
-    "animaCaption": "She holds the coin jar against her while looking at the coins on the futon."
+    "animaCaption": "She sits cross-legged on a soft blanket on a small bed, holding a glass coin jar while looking down at scattered coins. A wooden crate holds an amber lamp, a glowing star projector, and a folded linen cloth nearby. A paperback savings log, a short pencil, and twinkling jar reflections enrich the humble corner. A patterned curtained window anchors the left, while star-speckled plaster walls stretch across background right. Warm amber light mixes with blue starlight projections in calm air, shot in a slightly elevated three-quarter candid wide frame.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.87,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden crate with glowing amber lamp and star projector",
+        "bbox": [
+          0.46,
+          0.62,
+          0.78,
+          0.84
+        ]
+      },
+      {
+        "caption": "patterned cotton curtain over narrow night window",
+        "bbox": [
+          0.1,
+          0.03,
+          0.58,
+          0.2
+        ]
+      },
+      {
+        "caption": "scattered gleaming metal coins resting beside notebook",
+        "bbox": [
+          0.66,
+          0.14,
+          0.8,
+          0.28
+        ]
+      }
+    ]
   }
 }

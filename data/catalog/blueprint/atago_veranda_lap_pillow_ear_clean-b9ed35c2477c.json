@@ -1,42 +1,93 @@
 {
   "kind": "blueprint",
   "id": "atago_veranda_lap_pillow_ear_clean",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2155,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "atago_veranda_lap_pillow_ear_clean",
     "characterId": "atago_azur",
     "outfitId": "white_ceremony_uniform",
-    "title": "爱宕 · 缘侧廊下的惬意掏耳",
+    "title": "爱宕 · 缘侧廊下的午后掏耳",
     "category": "日常约会",
-    "description": "夏日午后的和风走廊，微风拂动庭院竹叶。爱宕端坐于木地板上让你枕在大腿上，手中轻捏细长竹掏耳勺，金眸专注而柔和地垂视着你，黑色犬耳随微风轻颤。",
-    "recommendedSize": "832x1216",
-    "location": "traditional wooden veranda overlooking Japanese garden",
-    "action": "端坐于木地板上让你枕在大腿上，手中轻捏细长竹掏耳勺，金眸专注而柔和地垂视着你",
+    "description": "俯瞰日式庭院的木质缘侧上，她温婉地端坐在软垫旁，手持细长竹制掏耳勺，垂眸专注地注视着膝前的竹制托盘。",
+    "recommendedSize": "1536x960",
+    "location": "俯瞰绿意盎然庭院的传统日式木质缘侧",
+    "action": "端坐于光滑木廊软垫上，双手轻捏细长竹制掏耳勺，目光柔和地低垂向膝边竹托盘",
     "timeOfDay": "afternoon",
-    "lighting": "soft dappled garden shade with warm sunlight on deck",
-    "camera": "cowboy_shot",
-    "mood": "温存与宁静",
-    "promptProse": "Giving a relaxing lap pillow on a wooden veranda, Atago gently cleans partner ears with focused affection as a summer breeze blows.",
+    "lighting": "温和午后阳光洒入廊檐深处，庭院竹林叶片在地板投出摇曳暗影",
+    "camera": "略偏侧面的平缓广角抓拍，将缘侧木柱、青石灯笼与绿荫串联成景",
+    "mood": "温婉、惬意且充满安心陪伴感的午后日常",
+    "promptProse": "Sitting serenely on a smooth woven cushion along a traditional wooden veranda, she looks down tenderly while holding a slender bamboo ear pick delicately between her fingers. A small dark wooden lacquer tray resting beside her knee holds a folded linen cloth and two soft white cotton puffs. Quiet domestic clutter includes a cast-iron teapot seated on a straw trivet, a shallow ceramic cup of cooling green tea, and a paper folding fan laid crookedly across the timber grain. To the left, sunlit courtyard moss and a stone garden basin glisten beneath lush maple branches, while to the right open sliding wooden doors reveal shadowed tatami mats fading into the quiet house interior. Warm afternoon light drifts under the eaves as leaf shadows cross the floor, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "engawa",
-      "sitting seiza",
-      "lap pillow",
-      "ear cleaning",
-      "gentle smile",
-      "summer breeze",
-      "cowboy shot",
-      "dappled sunlight",
-      "warm lighting",
-      "soft lighting"
+      "wooden veranda",
+      "Japanese garden",
+      "woven cushion",
+      "sitting",
+      "looking down",
+      "bamboo ear pick",
+      "lacquer tray",
+      "folded linen cloth",
+      "cotton puffs",
+      "cast-iron teapot",
+      "green tea cup",
+      "folding fan",
+      "courtyard moss",
+      "stone basin",
+      "maple branches",
+      "sliding doors",
+      "tatami mats",
+      "afternoon sunlight",
+      "warm wood tones",
+      "dappled shadows",
+      "slightly elevated",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "gentle mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Atago giving a soothing lap pillow on a traditional veranda in summer breeze.",
+    "animaCaption": "Sitting serenely on a woven cushion along a wooden veranda, she looks down softly while holding a slender bamboo ear pick. A lacquer tray beside her holds a folded linen cloth and cotton puffs. A cast-iron teapot, a cup of green tea, and a folding fan rest nearby. Sunlit courtyard moss and a stone basin shine under maple branches on the left, while sliding doors reveal quiet tatami mats on the right. Warm afternoon sunlight glides beneath the eaves with swaying shadows, framed in a slightly elevated candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "cast-iron teapot and green tea cup",
+        "bbox": [
+          0.64,
+          0.66,
+          0.86,
+          0.88
+        ]
+      },
+      {
+        "caption": "stone water basin beneath maple branches",
+        "bbox": [
+          0.42,
+          0.04,
+          0.74,
+          0.24
+        ]
+      },
+      {
+        "caption": "lacquer tray with folded linen cloth",
+        "bbox": [
+          0.68,
+          0.28,
+          0.82,
+          0.44
+        ]
+      }
+    ]
   }
 }

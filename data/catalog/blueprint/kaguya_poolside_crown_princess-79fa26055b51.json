@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kaguya_poolside_crown_princess",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1398,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "躺椅上递防晒霜别脸傲娇，肩头微红发梢滴水",
+    "action": "坐在躺椅边缘，手指轻推一瓶白色防晒霜，害羞别过脸望向池水反光",
     "adult": false,
     "animaStyleHint": "anime_slice_of_life",
-    "camera": "medium shot, lounging under parasol, pool sparkle, tsundere mood",
+    "camera": "略高的斜侧三分之四广角抓拍，清新雅致景深",
     "category": "海滨度假",
     "characterId": "shinomiya_kaguya",
     "coverageTags": [
@@ -17,34 +17,47 @@
       "summer",
       "beach"
     ],
-    "description": "她穿着系海军蓝小结的白棉连衣裙，辉夜坐在遮阳伞下的躺椅上，把防晒霜递给你的时候别着脸——「裙、裙子有什么好看的……但是晒伤了就失礼了，所以……勉为其难让你涂吧。」白皙的肩膀在阳光下泛着微红，折叠马尾的发梢滴着水珠，大小姐的第一次度假笨拙又可爱。",
+    "description": "阳光明媚的避暑山庄泳池畔，她端坐在遮阳躺椅边缘，轻递出一瓶防晒乳液，耳尖微红地别过脸望向碧蓝池水。",
     "id": "kaguya_poolside_crown_princess",
     "kreaStyleHint": "anime_slice_of_life",
-    "lighting": "炽白阳光与泳池水光反射",
-    "location": "避暑山庄泳池畔",
-    "mood": "别扭可爱、千金反差",
+    "lighting": "午后明亮日光穿透绿植遮棚，水面波光映亮白色藤编躺椅",
+    "location": "避暑山庄露天泳池畔",
+    "mood": "傲娇、清新、带着夏日优雅感的午后",
     "negativeTokens": [
       "bikini"
     ],
     "outfitId": "casual_summer_dress",
-    "promptProse": "From the shaded lounger, Kaguya offers the sunscreen toward the viewer while turning her face aside. Reflected pool light shimmers over her outstretched hand and damp hair.",
+    "promptProse": "She sits primly along a cushioned rattan poolside lounger beneath a crisp cream pergola, extending a small white bottle of sunscreen slightly outward while looking away shyly toward the shimmering blue water. Clear sunlight sparkles over the mosaic tile edge beside a tall glass of iced lemon water and a folded pale linen cloth. Scattered stray blossoms, a tiny porcelain coaster, and an open hardcover novel rest neatly on the wicker side table nearby. Tall manicured cypress hedges line the left villa terrace, while calm turquoise pool lanes and sunlit stone balustrades stretch cleanly across the right background. Crisp afternoon daylight contrasts gracefully against cool pergola shadows as slight wind ripples the surface, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "medium shot",
-      "eye level",
-      "three-quarter view",
-      "sitting",
-      "deck chair",
-      "holding sunscreen",
+      "sitting on lounger",
+      "holding sunscreen bottle",
       "looking away",
-      "blush",
-      "wet hair",
-      "parasol",
-      "poolside",
-      "water reflection",
-      "sunlight",
-      "afternoon"
+      "shy blush",
+      "villa poolside",
+      "rattan lounger",
+      "cream pergola",
+      "mosaic pool edge",
+      "iced lemon water",
+      "folded linen cloth",
+      "open hardcover novel",
+      "porcelain coaster",
+      "wicker side table",
+      "stray blossoms",
+      "cypress hedges",
+      "turquoise pool water",
+      "stone balustrade",
+      "afternoon daylight",
+      "cool pergola shadows",
+      "rippling surface",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "refined summer",
+      "photo background",
+      "quiet elegance"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "pool",
@@ -55,7 +68,42 @@
       "summer"
     ],
     "timeOfDay": "午后",
-    "title": "四宫辉夜 · 泳池畔的千金休暇",
-    "animaCaption": "Beneath a poolside parasol with damp hair tips, she offers a bottle of sunscreen while averting her blushing face in guarded pride. Afternoon sunlight and shimmering pool reflections brighten her white sundress."
+    "title": "避暑山庄泳池畔的防晒瓶",
+    "animaCaption": "She sits neatly on a white rattan lounger under a villa pergola, holding out a sunscreen bottle while looking away shyly toward the pool. Mosaic pool tiles, iced lemon water, and a folded linen cloth rest on the foreground table. An open novel, porcelain coaster, and stray blossoms add quiet luxury clutter. Manicured cypress hedges border the left while calm turquoise water and stone balustrades stretch right. Bright daylight contrasts with crisp pergola shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "white sunscreen bottle held slightly outward",
+        "bbox": [
+          0.4,
+          0.44,
+          0.56,
+          0.58
+        ]
+      },
+      {
+        "caption": "wicker side table with iced lemon water and book",
+        "bbox": [
+          0.58,
+          0.66,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "manicured cypress hedges along villa terrace",
+        "bbox": [
+          0.06,
+          0.02,
+          0.58,
+          0.26
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "caren_summer_poolside_white_swimsuit",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 276,
   "createdAt": null,
-  "updatedAt": "2026-11-01T06:42:08.449845+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "caren_summer_poolside_white_swimsuit",
-    "title": "卡莲 · 盛夏泳池白泳装的休日午后",
+    "title": "盛夏泳池畔的晴光午后",
     "category": "夏日休日",
     "characterId": "caren_hortensia",
     "outfitId": "sacred_white_swimsuit",
-    "description": "盛夏休日的教会学校泳池，蝉鸣与水声交织。卡莲罕见地换下了庄重的祭服，穿着圣洁纯白的高开叉竞速泳装坐在池边，把白皙的脚尖轻轻浸在波光里。侧腰的开衩勾勒出她纤细又匀称的身段，银白短发用发夹别在耳后。她单手撑着池畔回眸，琥珀色的眼眸里带着一丝促狭的笑意——「难得的休日哦。要不要陪我一起泡水？放心，今天的布道……改成了水中的告白。」",
-    "location": "盛夏骄阳下的教会学校泳池池畔",
-    "action": "坐在池畔单手撑地回眸，脚尖点水漾起涟漪，泳装侧衩勾勒身段促狭浅笑",
+    "description": "盛夏骄阳下的学校露天泳池畔，她坐在温热的池边石砖上，脚尖轻点水面漾开银亮涟漪，低头看着荡开的水纹。",
+    "location": "盛夏晴阳下的露天泳池池畔",
+    "action": "坐在泳池边缘微倾上身，足尖轻点池水漾开圈圈波纹，低头浅笑。",
     "timeOfDay": "盛夏午后",
-    "lighting": "高照度夏日阳光在池面折射的粼粼光斑",
-    "camera": "full body, eye level",
-    "mood": "清冷中带着休日的松弛",
+    "lighting": "清澈午后阳光将水波纹理折射在池边白砖上，树荫投下清爽凉意。",
+    "camera": "略高俯拍斜侧广角，明亮景深",
+    "mood": "明快、清爽、悠闲",
     "sceneTags": [
       "swimming_pool",
       "summer",
@@ -29,27 +29,39 @@
       "teasing_smile",
       "looking_back"
     ],
-    "promptProse": "She supports herself with one palm behind her and turns back, both feet making small ripples. Sunlight reflects from the water onto the tiles.",
+    "promptProse": "She sits casually on the warm pale stone coping at the edge of a sparkling outdoor swimming pool, looking down softly as silver ripples radiate gently from her toes dipping into the clear water. Beside her sit a small frosted water bottle, a neatly folded striped linen cloth, and a pair of rounded tinted sunglasses resting on a blue kickboard. Wet splash marks, a stray whistle cord, and a few pale summer petals cling along the bright tile gutter near her feet. On the left, stainless pool ladders and red lane dividers float in sunlit lanes, while shaded chain-link fencing and lush green trees frame the far deck on the right. Bright summer sunlight dances off cyan water caustics against cool tree shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "white one-piece swimsuit",
-      "highleg",
-      "high collar",
-      "crossed back straps",
-      "side cutouts",
-      "poolside",
       "sitting",
-      "feet in water",
-      "looking back",
-      "summer",
-      "hand on ground",
-      "teasing smile",
+      "looking down",
+      "pool edge",
+      "stone coping",
       "water ripples",
-      "sunlight",
-      "water reflection",
-      "full body"
+      "clear water",
+      "outdoor pool",
+      "water bottle",
+      "folded linen cloth",
+      "sunglasses",
+      "blue kickboard",
+      "splash marks",
+      "tile gutter",
+      "stainless ladder",
+      "lane dividers",
+      "chain-link fence",
+      "green trees",
+      "cyan caustics",
+      "summer sunlight",
+      "cool shade",
+      "bright afternoon",
+      "sparkling surface",
+      "clean concrete",
+      "refreshing mood",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -59,6 +71,41 @@
       "summer",
       "poolside"
     ],
-    "animaCaption": "One palm supports her from behind while both feet make small ripples in the pool."
+    "animaCaption": "She sits on the pale stone edge of a sunny outdoor pool, looking down at silver ripples spreading across clear water. A frosted water bottle, folded linen cloth, and sunglasses rest on a blue kickboard. Wet splash marks and stray petals dot the tile edge. Stainless ladders and lane ropes float on the left, while green trees shade the far fence on the right. Bright summer sunlight shimmers across cyan caustics in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "blue kickboard with sunglasses and linen cloth",
+        "bbox": [
+          0.58,
+          0.62,
+          0.84,
+          0.88
+        ]
+      },
+      {
+        "caption": "stainless steel pool ladder in water",
+        "bbox": [
+          0.24,
+          0.08,
+          0.66,
+          0.24
+        ]
+      },
+      {
+        "caption": "shady trees beyond far pool fence",
+        "bbox": [
+          0.1,
+          0.66,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

@@ -1,43 +1,93 @@
 {
   "kind": "blueprint",
   "id": "michiru_school_rooftop_watertower_popsicle_bite",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2625,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "michiru_school_rooftop_watertower_popsicle_bite",
-    "title": "冰堂美智留 · 椿姬校舍天台水箱下的冰棒抢食",
+    "title": "冰堂美智留 · 天台水箱阴凉下的冰棒时刻",
     "category": "校园日常",
     "outfitId": "tsubaki_sleeveless_sailor_uniform",
-    "description": "烈日炎炎的高中教学楼天台水箱阴凉下，美智留身穿无袖水手服短裙豪爽地坐在铁管栏杆上，大口咬碎苏打冰棒，海风拂过短发，向你展示毫无防备的元气青春。",
-    "location": "sun-baked school rooftop under vast summer sky in the shade of a water tank tower",
-    "action": "烈日炎炎的高中教学楼天台水箱阴凉下，美智留身穿无袖水手服短裙豪爽地坐在铁管栏杆上",
+    "description": "烈日晴朗的学校天台水箱阴凉处，她轻松坐在金属栏杆旁的混凝土矮墙上，侧头望着远方夏云。",
+    "location": "盛夏阳光照耀的学校天台，高耸水箱塔与铁丝网围栏",
+    "action": "坐在水箱阴凉下的矮墙边，指尖拿着融化微滴的冰棒，侧头看远方云海",
     "timeOfDay": "白天",
-    "lighting": "盛夏暴晒强光与天台水箱投下的深蓝阴凉",
-    "camera": "wide shot, landscape composition",
-    "mood": "洒脱夏日",
-    "promptProse": "Michiru sits perched on the sunny school rooftop railing swinging her legs while chomping on an ice popsicle, smiling carefree in the summer sea breeze.",
+    "lighting": "水箱投影的清凉蓝影与周围耀眼的盛夏阳光形成鲜明反差",
+    "camera": "低角度广角构图，借助水箱钢铁支架与云朵强化开阔感",
+    "mood": "爽朗、轻快、充满夏日光影的自在感",
+    "promptProse": "She perches relaxed on a low concrete ledge inside the cool shadow of a rooftop water tank, holding a wooden-stick popsicle while looking away across the wide summer sky. Condensation drips down a spare unopened ice wrapper beside a plastic vending drink and her resting canvas bag. Scattered chalk dust, small dry leaves, and a faint puddle line cling to the weathered concrete floor near the drainage groove. Tall chain-link fencing runs along the left edge above distant town rooftops, while steel water-tower legs and towering white cumulus clouds fill the bright right background. Bright midday sun blazes across concrete beyond crisp cool blue shadow lines as heat shimmer softens the horizon in a low-angle candid wide shot.",
     "promptTokens": [
+      "perching on ledge",
+      "sitting",
+      "looking away",
+      "off-camera gaze",
       "school rooftop",
-      "watertower",
-      "rooftop railing",
-      "blue sky",
-      "cumulonimbus",
+      "water tank tower",
+      "concrete ledge",
       "popsicle",
-      "eating popsicle",
-      "sitting on railing",
-      "carefree smile",
-      "bright sunlight",
-      "wide shot"
+      "wooden stick",
+      "plastic drink bottle",
+      "canvas bag",
+      "chain-link fence",
+      "steel support beams",
+      "dry leaves",
+      "drainage groove",
+      "cumulus clouds",
+      "blue summer sky",
+      "distant rooftops",
+      "cool blue shadow",
+      "bright midday sunlight",
+      "high contrast outdoor light",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "photo background"
     ],
-    "animaCaption": "Deep rooftop shadow contrasts with the blinding sky as she munches on her popsicle.",
+    "animaCaption": "She sits on a low concrete wall under a rooftop water tower's shade, holding a popsicle and looking away at summer clouds. A spare ice wrapper, chilled plastic bottle, and canvas bag rest beside her on the rough ledge. Small dry leaves and faint dust gather along the concrete drainage groove below. Chain-link fencing stretches down the left side overlooking rooftops while towering steel supports and bright clouds rise on the right. Crisp blue shade contrasts with blinding midday sun in a low-angle candid wide shot with broad depth of field.",
     "characterId": "hyoudou_michiru",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall chain-link fence overlooking town rooftops",
+        "bbox": [
+          0.12,
+          0.06,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "steel water tank supports casting deep shade",
+        "bbox": [
+          0.09,
+          0.68,
+          0.64,
+          0.96
+        ]
+      },
+      {
+        "caption": "chilled drink bottle and canvas bag on concrete",
+        "bbox": [
+          0.68,
+          0.66,
+          0.88,
+          0.88
+        ]
+      }
+    ]
   }
 }

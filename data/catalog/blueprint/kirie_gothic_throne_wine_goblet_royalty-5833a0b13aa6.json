@@ -1,44 +1,58 @@
 {
   "kind": "blueprint",
   "id": "kirie_gothic_throne_wine_goblet_royalty",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2591,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kirie_gothic_throne_wine_goblet_royalty",
-    "title": "篝之雾枝 · 古堡王座上的深红审视",
+    "title": "篝之雾枝 · 古堡王座的深红夜宴",
     "category": "日常陪伴",
     "outfitId": "gothic_vampire_gown",
-    "description": "幽暗宏大的古堡石质王座厅内，哥特玫瑰彩窗将血月的光芒洒在大理石台阶上。雾枝高踞黑色雕花王座，单手摇晃装满深红酒液的高脚杯，居高临下俯视，女王气场慑人心魄。",
+    "description": "猩红血月映照的宏伟哥特王座厅内，她斜倚在黑色雕花高背王座上，指尖轻晃盛着深红酒液的银质高脚杯，目光冷淡望向玫瑰花窗方向。",
     "location": "vast gothic castle throne room with towering rose window under crimson blood moon",
-    "action": "雾枝高踞黑色雕花王座，单手摇晃装满深红酒液的高脚杯，居高临下俯视，女王气场慑人心魄",
+    "action": "斜坐于黑色雕花王座上，单手轻摇银质高脚杯中的深红酒液，另一手搭在雕饰扶手，侧首遥望血月透入的巨型玫瑰花窗。",
     "timeOfDay": "夜晚",
-    "lighting": "血月玫瑰窗赤红光与烛台昏黄火影",
-    "camera": "wide shot, landscape composition",
-    "mood": "孤高霸道",
-    "promptProse": "Kirie sits atop an ornate black stone throne in her layered gothic gown swirling a wineglass, gazing downward with supreme vampire majesty.",
+    "lighting": "绯红血月穿透彩绘玻璃投射出艳丽光柱，与王座两侧冰冷银质烛台火光形成强烈对比。",
+    "camera": "低角度斜侧广角构图，凸显哥特尖拱与巨型玫瑰花窗的压迫美感。",
+    "mood": "冷艳、威严、幽邃",
+    "promptProse": "She reclines sideways upon a towering black carved oak throne inside a gothic castle hall, looking away toward a massive stained-glass rose window while gently swirling crimson liquid inside a silver goblet. A heavy candelabra dripping pale wax, an antique crystal decanter, and a velvet-bound ledger rest on a slender iron side table nearby. Shattered wax beads, dusty carpet fringes, and faint cobwebs cling along the stepped stone dais near her feet. Tall pointed arch pillars march down the left nave, sweeping red light beams slice across the right flagstones, and the crimson moon blazes squarely through the distant rose window. Blood-red moonlight clashes against cool flickering taper flames as dust motes drift across a dramatic low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "gothic throne room",
-      "stone throne",
-      "rose window",
-      "blood moon",
-      "wine glass",
-      "red wine",
+      "reclining",
       "sitting on throne",
-      "legs crossed",
-      "regal smirk",
-      "dramatic lighting",
-      "crimson glow",
-      "wide shot",
+      "looking away",
+      "off-camera gaze",
+      "silver goblet",
+      "crimson wine",
+      "black carved throne",
+      "gothic castle",
+      "rose window",
+      "stained glass",
+      "blood moon",
       "candelabra",
-      "candlelight",
-      "warm ambient light",
-      "soft front lighting"
+      "dripping wax",
+      "crystal decanter",
+      "iron side table",
+      "stone dais",
+      "pointed arches",
+      "flagstone floor",
+      "carpet fringe",
+      "velvet ledger",
+      "scarlet moonlight",
+      "flickering candles",
+      "dramatic light beams",
+      "dust motes",
+      "dark fantasy",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "regal gothic"
     ],
-    "animaCaption": "Blood-red light through the rose window outlines her throne silhouette as she holds the wine glass. Candlelight reaches her face, goblet and the stone throne.",
+    "animaCaption": "Reclining on a towering black carved gothic throne, she looks away toward a giant rose window while swirling red liquid inside a silver goblet. A tall candelabra, a crystal decanter, and an old ledger sit on an iron side table nearby. Melted wax drops and faint dust detail the stone dais steps near her feet. Pointed arch pillars line the left, crimson rays cross the right floor, and the blood moon glows behind. Scarlet moonlight meets flickering taper glow in a dramatic low-angle candid wide shot.",
     "characterId": "kagari_no_kirie",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [
       "underexposed",
       "silhouette"
@@ -46,6 +60,41 @@
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.22,
+      0.29,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "silver candelabra dripping wax beside antique crystal decanter",
+        "bbox": [
+          0.46,
+          0.68,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "towering gothic rose window glowing with crimson blood moon",
+        "bbox": [
+          0.06,
+          0.56,
+          0.44,
+          0.84
+        ]
+      },
+      {
+        "caption": "carved dark stone gothic arch pillar framing the left",
+        "bbox": [
+          0.02,
+          0.01,
+          0.82,
+          0.2
+        ]
+      }
+    ]
   }
 }

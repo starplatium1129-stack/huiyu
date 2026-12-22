@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_r18_b8_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1677,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "yanami_anna_r18_b8_04",
-    "title": "八奈见杏菜 · 假装不在意后的被单失恋独奏",
+    "title": "八奈见杏菜 · 深夜被单间的安静失眠",
     "category": "私密自持",
     "characterId": "yanami_anna",
-    "description": "白天在大家面前笑嘻嘻地吃着特盛芭菲，夜晚回到房间终于忍不住崩溃。她脱光了所有衣服躺在被窝里，手指带着暴食过后的悔恨与失落用力抽插着湿热的下体。眼泪把枕头哭得透湿——「草介那个笨蛋……我明明陪了他那么多年……温水……你也不会突然不要我吧……」",
-    "location": "杏菜房间大床·深夜",
-    "action": "仰卧床褥赤裸自抚抽送，双腿大开失神高潮，泪流满面哽咽自语",
+    "description": "深夜静悄悄的卧室大床上，她斜倚在微微凌乱的浅色被褥与软枕间，双臂抱着圆滚滚的玩偶抱枕，目光微垂呆呆望向床头柜上空了的汽水罐。",
+    "location": "深夜柔和微光的少女卧室大床",
+    "action": "斜倚被褥抱紧玩偶抱枕，目光呆呆望向床头空罐。",
     "timeOfDay": "night",
-    "lighting": "silver_moonlight",
-    "camera": "intimate vertical medium shot",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "暖橙色床头小夜灯柔和照亮乱糟糟的被角，与窗外深蓝夜色呼应",
+    "camera": "略高斜侧广角构图，保留生活气息浓郁的卧室桌面与窗帘",
+    "mood": "微酸、呆萌、带着深夜失眠的真实少女感",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,23 +30,40 @@
       "large_breasts",
       "pink_nipples"
     ],
-    "promptProse": "Yanami lies on the mattress and touches herself while crying over romantic disappointment, moonlight crossing the discarded snack wrappers nearby.",
+    "promptProse": "She leans back sideways against bunched pale pillows on a lived-in bedroom bed late at night, hugging a plump round plush cushion close while looking away toward an empty soda can resting quietly on the bedside shelf. A glowing warm moon-shaped night lamp, a half-eaten box of biscuit sticks, and a folded paper memo rest neatly on the cluttered wooden nightstand. Crumpled soft blankets fold irregularly across the mattress edge, a stray hair clip sparkles near the pillow crease, and a small charging cable coils off the lower drawer. On the left corkboards pinned with instant photo strips hang beside hanging greenery, while patterned curtains frame muted blue streetlights outside in the right background. Soft amber night-lamp warmth contrasts with cool slate window shadows as faint curtains ripple softly, framed in a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "adult",
-      "1girl",
-      "solo",
-      "nude",
-      "on back",
-      "arched back",
-      "masturbation",
-      "crying",
-      "bed",
-      "snack wrappers",
-      "moonlight",
-      "lying"
+      "photo background",
+      "reclining",
+      "on bed",
+      "hugging cushion",
+      "looking away",
+      "off-camera gaze",
+      "bedroom bed",
+      "plush cushion",
+      "soft blanket",
+      "soda can",
+      "moon night lamp",
+      "biscuit box",
+      "paper memo",
+      "wooden nightstand",
+      "hair clip",
+      "charging cable",
+      "corkboard",
+      "photo strips",
+      "hanging greenery",
+      "patterned curtains",
+      "streetlights",
+      "slate night blue",
+      "amber warmth",
+      "cool shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "lived-in bedroom"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -62,6 +79,41 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Moonlight crosses the discarded snack wrappers beside the mattress."
+    "animaCaption": "She leans against bunched pillows hugging a plump plush cushion, looking toward an empty soda can. A moon-shaped night lamp, biscuit sticks, and a paper memo sit on the wooden nightstand. Crumpled soft blankets, a stray hair clip, and a coiled cable add casual clutter. A photo corkboard hangs left, while patterned curtains frame muted blue streetlights rightward. Warm amber night-lamp light meets cool blue window shadows across bedding in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing moon night lamp and empty soda can on nightstand",
+        "bbox": [
+          0.48,
+          0.66,
+          0.82,
+          0.9
+        ]
+      },
+      {
+        "caption": "corkboard pinned with instant photo strips on wall",
+        "bbox": [
+          0.12,
+          0.04,
+          0.48,
+          0.28
+        ]
+      },
+      {
+        "caption": "patterned curtains framing muted blue night streetlights",
+        "bbox": [
+          0.09,
+          0.68,
+          0.56,
+          0.96
+        ]
+      }
+    ]
   }
 }

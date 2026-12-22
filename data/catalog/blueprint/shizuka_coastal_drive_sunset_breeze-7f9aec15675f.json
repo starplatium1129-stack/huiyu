@@ -1,42 +1,97 @@
 {
   "kind": "blueprint",
   "id": "shizuka_coastal_drive_sunset_breeze",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2245,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "shizuka_coastal_drive_sunset_breeze",
     "characterId": "shizuka_hiratsuka",
     "outfitId": "sports_car_drive_leather_jacket",
-    "title": "平冢静 · 沿海公路的副驾落日吹风",
+    "title": "平冢静 · 沿海公路的落日兜风",
     "category": "假日出行",
-    "description": "千叶沿海悬崖公路上敞篷跑车飞驰，暮色晚霞将天际染成金红。黑色长发在海风中肆意飞扬，平冢静一手握着方向盘，另一只手紧紧扣住你的手，笑容肆意洒脱又无比深情。",
-    "recommendedSize": "832x1216",
-    "location": "coastal cliff highway overlooking the shimmering Pacific Ocean at dusk",
-    "action": "一手握着方向盘，另一只手紧紧扣住你的手，笑容肆意洒脱又无比深情",
+    "description": "落日熔金的海岸悬崖公路旁，她放松地靠在驾驶座皮革座椅上，单手轻搭方向盘下沿，另一手撑在降下的车窗边，侧首望向灿烂海面晚霞。",
+    "recommendedSize": "1536x960",
+    "location": "coastal cliff highway overlooking the shimmering Pacific Ocean at sunset",
+    "action": "微倚在停驻观景处的车座上，一手轻搭方向盘，另一手搁在敞开的车窗框边感受温暖海风，嘴角含笑望向海平线落日。",
     "timeOfDay": "sunset",
-    "lighting": "brilliant crimson and gold sunset reflecting on the car hood and waves",
-    "camera": "wide_shot",
-    "mood": "温存与快意",
-    "promptProse": "Driving an open convertible along coastal cliffs at sunset, Shizuka laughs freely with windblown black hair, holding partner hand with glowing joy.",
+    "lighting": "浓郁金橙落日余晖斜射车窗与仪表盘，在皮革内饰与发梢镀上耀眼暖光，海面泛着碎金。",
+    "camera": "略低斜侧广角构图，透过副驾侧视角将车内氛围与壮阔海岸线相连。",
+    "mood": "洒脱、炽热、惬意",
+    "promptProse": "She sits relaxed in the contoured driver seat of a parked convertible coupe along a coastal cliff highway at sunset, looking out to the side over the shimmering ocean while resting one hand casually on the bottom rim of the steering wheel. A small steel travel mug, a folded road map, and tortoiseshell sunglasses sit neatly inside the center console tray nearby. Light dashboard dust, a fluttering parking stub, and warm glare streaks add lived-in road trip authenticity across the cabin. The open side window frames glittering amber waves on the left, curved road guardrails stretch right, and dramatic purple-gold evening clouds gather over distant headlands behind. Blazing sunset rays slice cool shadowed car leather as ocean breeze stirs stray air in a low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "car",
-      "convertible",
-      "driving",
-      "ocean",
-      "sunset",
-      "holding hands",
-      "laughing",
-      "wind blown hair",
-      "golden hour",
-      "wide shot"
+      "sitting in car",
+      "relaxed posture",
+      "looking out window",
+      "off-camera gaze",
+      "steering wheel",
+      "coastal highway",
+      "convertible coupe",
+      "travel mug",
+      "folded road map",
+      "sunglasses",
+      "center console",
+      "dashboard glare",
+      "leather seat",
+      "open car window",
+      "cliff guardrail",
+      "shimmering ocean",
+      "distant headlands",
+      "evening clouds",
+      "golden sunset",
+      "amber sunbeams",
+      "cool cabin shadows",
+      "ocean breeze",
+      "road trip mood",
+      "photo background",
+      "realistic interior",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "cinematic sunset"
     ],
     "negativeTokens": [],
-    "animaCaption": "Shizuka Hiratsuka driving convertible happily along sunset coast.",
+    "animaCaption": "Sitting relaxed in the driver seat of a parked car along a coastal road at sunset, she looks out toward the ocean with one hand resting on the steering wheel. A travel mug, folded map, and sunglasses sit in the center console tray. Light glare and a small paper stub add realistic road trip detail. Glowing ocean waves frame the left window, cliff guardrails curve right, and evening clouds tower behind. Warm amber sunbeams cut cool leather shadows in a low-angle candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.88,
+      0.63
+    ],
+    "mossObjects": [
+      {
+        "caption": "steering wheel and glowing sunset dashboard instruments on left",
+        "bbox": [
+          0.46,
+          0.08,
+          0.86,
+          0.31
+        ]
+      },
+      {
+        "caption": "center console holding steel travel mug, road map, and sunglasses",
+        "bbox": [
+          0.62,
+          0.64,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "glittering sunset ocean horizon visible through open side window",
+        "bbox": [
+          0.06,
+          0.02,
+          0.44,
+          0.3
+        ]
+      }
+    ]
   }
 }

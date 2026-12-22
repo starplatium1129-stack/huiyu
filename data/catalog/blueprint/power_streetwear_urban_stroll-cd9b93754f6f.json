@@ -1,43 +1,92 @@
 {
   "kind": "blueprint",
   "id": "power_streetwear_urban_stroll",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1995,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "power_streetwear_urban_stroll",
     "characterId": "power",
-    "title": "帕瓦 · 涩谷街头的霸道迈步",
+    "title": "帕瓦 · 涩谷街头的栏边得意小憩",
     "outfitId": "streetwear_denim_jacket",
     "category": "都市行动",
-    "description": "涩谷繁忙的十字路口斑马线上，身穿宽松牛仔夹克与短裤的帕瓦双手叉腰大摇大摆迈步，高昂着下颌，吸引了整条街所有行人的目光。",
-    "recommendedSize": "832x1216",
-    "location": "shibuya pedestrian crossing",
-    "action": "双手叉腰大摇大摆迈步，高昂着下颌，吸引了整条街所有行人的目光",
+    "description": "喧嚣明媚的涩谷十字路口边沿，她大喇喇斜靠在街角不锈钢护栏上仰起下颌，单手晃着冰饮纸杯，目光斜睨向闪烁的巨大电子屏幕。",
+    "recommendedSize": "1536x960",
+    "location": "阳光明快、巨屏与斑马线交错的涩谷街头",
+    "action": "单手叉腰斜倚在街角金属护栏上高昂下颌，偏头得意洋洋望向路口川流的人群与巨屏",
     "timeOfDay": "day",
-    "lighting": "bright midday city sunlight reflecting off surrounding billboards",
-    "camera": "full_body",
-    "mood": "自信张扬",
-    "promptProse": "Striding confidently across a bustling Shibuya crosswalk, Power sports an oversized denim jacket and shorts, hands on hips with an unapologetic, proud swagger.",
+    "lighting": "明朗午后日光洒满宽阔斑马线，玻璃幕墙与电子屏映出鲜明冷暖色块",
+    "camera": "略低仰角侧斜广角取景，凸显都市喧嚣与傲然气场",
+    "mood": "张扬、鲜活、喧闹都市里的自信锋芒",
+    "promptProse": "She leans cockily sideways against a polished steel crosswalk rail at a bustling sunlit city intersection, looking away upward toward glowing billboard screens while tilting her chin proudly with one hand on her hip. A tall iced soda cup with a striped straw rests balanced on a flat concrete planter rim beside a crumpled snack bag. Scuffed white crosswalk stripes, dropped paper receipts, and blurred shadows of passing commuters clutter the bright asphalt foreground. Massive glass department facades rise cleanly on the left side, while crowded pedestrian lanes and green traffic signals stretch into deep perspective on the right. Bright crisp midday sun cuts sharp cobalt shadows beneath towering urban screens as bustling motion sweeps past, framed in a low-angle candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "horns",
-      "red horns",
-      "sharp teeth",
-      "walking",
-      "crossing",
-      "city",
-      "day",
-      "full body",
-      "sunlight"
+      "leaning against rail",
+      "hand on hip",
+      "looking away",
+      "looking up",
+      "off-camera gaze",
+      "steel crosswalk rail",
+      "sunlit intersection",
+      "billboard screens",
+      "iced soda cup",
+      "striped straw",
+      "concrete planter",
+      "crumpled snack bag",
+      "crosswalk stripes",
+      "paper receipts",
+      "passing commuters",
+      "glass building facade",
+      "traffic signal",
+      "busy asphalt street",
+      "midday sunlight",
+      "cobalt shadows",
+      "motion blur crowd",
+      "low-angle view",
+      "candid wide shot",
+      "depth of field",
+      "energetic urban vibe",
+      "photo background"
     ],
-    "animaCaption": "Power strutting proudly across a busy city crosswalk in casual streetwear.",
+    "animaCaption": "She leans sideways against a steel crosswalk rail at a bustling city intersection, looking away toward bright billboards with her chin tilted proudly. An iced soda cup sits balanced on a concrete planter beside a crumpled snack bag. Scuffed crosswalk paint, receipts, and commuter shadows clutter the sunlit asphalt. Glass building facades rise left while crowded lanes and green signals extend right. Bright midday sun casts crisp cobalt shadows through moving street crowds, captured in a low-angle candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "negativeTokens": []
+    "negativeTokens": [],
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall iced soda cup resting beside crumpled snack bag on concrete",
+        "bbox": [
+          0.58,
+          0.66,
+          0.84,
+          0.88
+        ]
+      },
+      {
+        "caption": "glowing giant urban billboard mounted across the glass right facade",
+        "bbox": [
+          0.09,
+          0.68,
+          0.42,
+          0.96
+        ]
+      },
+      {
+        "caption": "sleek steel pedestrian crosswalk rail reflecting bright midday light",
+        "bbox": [
+          0.64,
+          0.06,
+          0.88,
+          0.28
+        ]
+      }
+    ]
   }
 }

@@ -1,41 +1,94 @@
 {
   "kind": "blueprint",
   "id": "kamome_secluded_beach_crystal_splash",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2348,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kamome_secluded_beach_crystal_splash",
     "characterId": "kushima_kamome",
     "outfitId": "marine_striped_bikini",
-    "title": "久岛鸥 · 白色沙滩上的水花嬉戏",
+    "title": "久岛鸥 · 白沙浅湾的水花嬉戏",
     "category": "校园日常",
-    "description": "无人的隐秘海滩上，阳光将细沙烤得发烫。鸥在浅水区踢起一片晶莹的水花，转过身来双手叉腰，条纹比基尼勾勒出娇俏可人的身段，笑声如同风铃般清脆。",
-    "recommendedSize": "832x1216",
-    "location": "remote pristine white sand cove with crystal clear shallow turquoise water",
-    "action": "鸥在浅水区踢起一片晶莹的水花，转过身来双手叉腰，条纹比基尼勾勒出娇俏可人的身段",
+    "description": "清澈见底的白沙浅海湾里，她坐在浅水边缘轻拍着浪花，低头看着被阳光照得晶莹剔透的飞溅水珠。",
+    "recommendedSize": "1536x960",
+    "location": "远离喧嚣的白沙浅海湾与清澈碧水",
+    "action": "坐在浅水白沙上单手轻撑水面，另一只手扬起一捧晶莹水花，偏头望向折射出彩虹光晕的浪花",
     "timeOfDay": "noon",
-    "lighting": "dazzling tropical sunshine creating caustic light patterns through transparent seawater",
-    "camera": "medium_shot",
-    "mood": "俏皮灵动",
-    "promptProse": "Splashing crystal clear ocean water with bare feet, Kamome laughs freely in her striped bikini under the bright midday tropical sky.",
+    "lighting": "盛夏正午明亮而清透的阳光，浅海碧波在水底白沙上投出晃动光网",
+    "camera": "略高角度的斜侧广角抓拍，将澄澈浅滩与远海地平线完整铺展",
+    "mood": "明快、清爽且充满夏日海岛自由气息",
+    "promptProse": "Sitting playfully in the crystalline shallows of a secluded white-sand cove, she looks to the side at a sparkling arc of water kicked up near her feet. Smooth coral pebbles and faint rippled sandbars glimmer beneath the clear turquoise surface around her hands. Beachside clutter includes a woven reed tote bag, a weathered piece of driftwood, and a pair of colorful sea glass shards tucked near the dry tide line. To the left, sunlit limestone cliffs draped in green coastal shrubs curve outward into the bay, while to the right gentle ocean swells fade into a crisp azure horizon beneath drifting cumulus clouds. Bright noon sunlight turns every flying droplet into diamond sparks above dancing underwater caustics, captured in a slightly elevated candid wide shot with vivid depth of field.",
     "promptTokens": [
-      "beach",
-      "ocean",
-      "standing in water",
+      "secluded beach",
+      "white sand",
+      "shallow turquoise water",
+      "sitting in water",
+      "looking to the side",
       "water splash",
-      "striped bikini",
-      "hands on hips",
-      "laughing",
-      "sunlight",
-      "medium shot"
+      "coral pebbles",
+      "sandbars",
+      "woven tote bag",
+      "driftwood",
+      "sea glass",
+      "limestone cliffs",
+      "coastal shrubs",
+      "ocean horizon",
+      "cumulus clouds",
+      "caustic light",
+      "water droplets",
+      "noon sunlight",
+      "bright clear sky",
+      "vivid turquoise",
+      "crisp shadows",
+      "slightly elevated",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "refreshing mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kamome kicking up sea spray playfully in her striped bikini on a sunny beach.",
+    "animaCaption": "Sitting in the clear shallows of a secluded white-sand cove, she looks sideways at a sparkling splash of water near her feet. Smooth coral pebbles and rippled sandbars glimmer beneath the turquoise tide. A woven reed tote, weathered driftwood, and bright sea glass rest near the dry tide line. Sunlit limestone cliffs curve along the left, while ocean swells stretch to an azure horizon on the right. Bright noon sunlight catches airborne water droplets above shifting underwater caustics, framed in a slightly elevated candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "sparkling splash of clear seawater",
+        "bbox": [
+          0.56,
+          0.14,
+          0.8,
+          0.34
+        ]
+      },
+      {
+        "caption": "woven reed tote bag and driftwood on dry sand",
+        "bbox": [
+          0.68,
+          0.72,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "sunlit limestone cliff along cove edge",
+        "bbox": [
+          0.06,
+          0.02,
+          0.44,
+          0.24
+        ]
+      }
+    ]
   }
 }

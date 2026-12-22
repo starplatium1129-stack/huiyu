@@ -1,44 +1,93 @@
 {
   "kind": "blueprint",
   "id": "misuzu_railroad_sunset_crossing_soda_wait",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2585,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "misuzu_railroad_sunset_crossing_soda_wait",
-    "title": "神尾观铃 · 临海平交道的落日电车与冰饮",
+    "title": "神尾观铃 · 临海平交道落日冰饮",
     "category": "校园日常",
     "outfitId": "air_summer_uniform",
-    "description": "海边平交道栏杆旁，夕阳将铁轨和整个海湾染成醉人的绯金。观铃提着刚从自动贩卖机买来的冰镇蜜桃汁等待电车驶过，晚风拂过水手服缎带，眼眸映照着晚霞。",
-    "location": "coastal railway level crossing barrier overlooking a sparkling sunset ocean bay",
-    "action": "观铃提着刚从自动贩卖机买来的冰镇蜜桃汁等待电车驶过，晚风拂过水手服缎带，眼眸映照着晚霞",
+    "description": "黄昏时分的临海铁道平交道口，她安静坐在低矮水泥路桩上，低头轻握凝结水珠的冰镇罐装蜜桃饮，远方海面泛着碎金霞光。",
+    "location": "俯瞰晚霞海湾的临海铁道平交道",
+    "action": "坐在平交道旁低矮水泥路桩上，望向海面落日轻握冰饮罐",
     "timeOfDay": "黄昏",
-    "lighting": "晚霞将海面与铁轨染透的赤金逆光",
-    "camera": "wide shot, landscape composition",
-    "mood": "诗意唯美",
-    "promptProse": "Misuzu stands by a coastal railroad crossing gate holding a cold drink, watching the sunset train pass as evening sea winds flutter her uniform.",
+    "lighting": "金色低角度夕阳洒在铁轨与海面，警示灯泛起暖红反光",
+    "camera": "略低斜侧广角，铁轨向远方延伸",
+    "mood": "怀旧柔和",
+    "promptProse": "She perches quietly on a low concrete bollard beside a coastal railway crossing at sunset, looking away across the sparkling bay while holding a chilled aluminum peach drink between her palms. In the foreground, yellow-and-black crossing bars, gleaming steel rails, and condensation droplets sliding down the cold can catch the fading light. Everyday roadside clutter includes a faded metal vending machine decal, two small seashells resting by the gravel edge, and dry summer grass poking through asphalt cracks. A striped crossing signal box rises on the left, while the glowing orange ocean horizon and a distant silhouette train occupy the right background. Rich golden hour sunlight contrasts with cool violet track shadows as warm coastal wind lifts fine mist, framed in a slightly low three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "railroad crossing",
-      "railway tracks",
-      "ocean view",
-      "sunset",
-      "golden hour",
-      "canned drink",
-      "holding drink",
-      "sailor collar",
-      "wind blown hair",
-      "evening glow",
-      "water reflection",
-      "wide shot"
+      "perching",
+      "sitting on bollard",
+      "looking away",
+      "coastal railway crossing",
+      "concrete bollard",
+      "peach soda can",
+      "water condensation",
+      "crossing barrier",
+      "steel rails",
+      "gravel ballast",
+      "dry summer grass",
+      "asphalt cracks",
+      "signal box",
+      "ocean bay",
+      "sunset horizon",
+      "distant train silhouette",
+      "sea mist",
+      "golden hour sunlight",
+      "orange reflections",
+      "violet shadows",
+      "warm and cool contrast",
+      "slightly low three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "nostalgic mood",
+      "photo background"
     ],
-    "animaCaption": "Golden evening light sparkles across the coastal tracks as she waits quietly with her drink.",
+    "animaCaption": "She perches on a low concrete bollard near a coastal railway crossing, looking away toward the sunset bay. Yellow-and-black crossing bars, steel tracks, and a chilled peach drink glistening with droplets anchor the foreground. Small roadside gravel stones, wild dry grass, and faded painted markings scatter along the asphalt edge. A striped signal box marks the left, while the golden ocean horizon stretches across the right background. Warm sunset glow meets cool violet shadows as breeze stirs the grass in a slightly low three-quarter candid wide shot.",
     "characterId": "kamio_misuzu",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "a yellow and black striped railway crossing barrier",
+        "bbox": [
+          0.28,
+          0.04,
+          0.68,
+          0.36
+        ]
+      },
+      {
+        "caption": "a glistening golden sunset ocean bay along the horizon",
+        "bbox": [
+          0.24,
+          0.6,
+          0.64,
+          0.98
+        ]
+      },
+      {
+        "caption": "steel railway tracks receding across gravel stones",
+        "bbox": [
+          0.68,
+          0.38,
+          0.96,
+          0.96
+        ]
+      }
+    ]
   }
 }

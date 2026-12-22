@@ -1,47 +1,59 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_sfw_b8_02",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1412,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "家中矮桌，她盘腿坐着核对家计簿，计算器、超市传单和笔袋一字排开",
+    "action": "盘腿坐在坐垫上俯身对着矮桌，一手按住计算器按键，一手捏着圆珠笔核对传单数字",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "horizontal medium shot",
+    "camera": "略微俯视的四分之三宽幅构图，完整呈现桌面整齐的物件布局",
     "category": "日常生活",
     "characterId": "shirogane_kei",
     "coverageTags": [
       "daily"
     ],
-    "description": "家中矮桌，她盘腿坐着核对家计簿，计算器、超市传单和笔袋一字排开；发现本月结余比预期多时，嘴角忍不住上扬，又立刻收敛成「理所当然」的表情。",
+    "description": "白昼的居家客厅里，她盘腿坐在矮木桌前认真核对摊开的家计簿，周围整齐排开计算器、超市传单与彩色笔袋。",
     "id": "shirogane_kei_sfw_b8_02",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "afternoon_light",
-    "location": "家中矮桌账本旁",
-    "mood": "自然日常",
+    "lighting": "柔和窗光洒满客厅木地板与纸面，形成清亮朴实的日常质感",
+    "location": "家中矮木桌账本旁",
+    "mood": "认真、踏实、温暖日常",
     "negativeTokens": [],
     "outfitId": "sfw_home",
-    "promptProse": "Kei checks the household budget at the low table, an unexpected surplus drawing a smile in afternoon light.",
+    "promptProse": "She sits cross-legged on a flat floor cushion at a low wooden table, looking down intently at an open household ledger while tapping figures into a small silver calculator. Folded grocery flyers, a zippered canvas pencil pouch, and a stack of neatly clipped receipts sit lined neatly in front of her. Stray ballpoint pens, an eraser crumb dusting, and a half-full glass of barley tea clutter the table margin. On the left, sunlit balcony curtains sway gently beside potted houseplants, while on the right, a plain upholstered sofa and low TV shelf settle into soft indoor shadow. Clean natural daylight contrasts with gentle cool room corners in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
       "sitting",
       "cross-legged",
-      "low table",
-      "ledger",
-      "calculator",
-      "flyers",
-      "holding pen",
-      "pleased smile",
-      "living room",
-      "afternoon",
-      "warm window light",
-      "medium shot",
-      "eye level"
+      "looking down",
+      "low wooden table",
+      "floor cushion",
+      "household ledger",
+      "silver calculator",
+      "grocery flyers",
+      "pencil pouch",
+      "clipped receipts",
+      "ballpoint pens",
+      "eraser crumbs",
+      "glass of tea",
+      "balcony curtains",
+      "potted houseplants",
+      "upholstered sofa",
+      "low shelf",
+      "natural daylight",
+      "indoor shadow",
+      "swaying curtains",
+      "quiet home",
+      "tidy workspace",
+      "warm atmosphere",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "low_table",
@@ -56,7 +68,33 @@
       "horizontal_composition"
     ],
     "timeOfDay": "日间",
-    "title": "白银圭 · 白银家的家计簿",
-    "animaCaption": "Cross-legged at the low table with a calculator and supermarket flyers lined beside her open ledger, she lets a proud little smile slip at the monthly surplus. Soft afternoon window light warms the quiet room."
+    "title": "白银圭 · 家中矮桌的家计簿",
+    "animaCaption": "She sits cross-legged on a cushion at a low wooden table, looking down at an open ledger while using a silver calculator. Grocery flyers, a canvas pencil pouch, and clipped receipts sit aligned before her. Ballpoint pens, eraser crumbs, and a glass of barley tea clutter the corner. Bright balcony curtains and houseplants line the left, while a upholstered sofa and low shelf sit rightward in shadow. Soft daylight fills the quiet home interior in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "Silver calculator, grocery flyers, and open ledger on low table",
+        "bbox": [
+          0.56,
+          0.22,
+          0.86,
+          0.56
+        ]
+      },
+      {
+        "caption": "Sunlit balcony curtains swaying beside potted green plants",
+        "bbox": [
+          0.1,
+          0.04,
+          0.62,
+          0.26
+        ]
+      }
+    ]
   }
 }

@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "yuria_tactical_stealth_monocular_mission",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1199,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "yuria_tactical_stealth_monocular_mission",
-    "title": "春寺由梨亚 · 私寓清晨的围裙煎蛋与早安轻唤",
+    "title": "春寺由梨亚 · 私寓清晨的暖光早餐",
     "category": "居家私享",
     "characterId": "harudera_yuria",
     "outfitId": "sfw_morning_pink_apron",
     "coverageTags": [
       "daily"
     ],
-    "description": "阳光透过白纱帘洒满现代私寓厨房，平底锅里培根煎蛋滋滋作响，手冲现磨黑咖啡香气四溢。摘下眼镜的由梨亚彻底卸下了平日所有的干练防备，长长的蜂蜜金卷发用发夹松松挽起，身上穿一件宽松的大号白衬衫与浅粉色棉质围裙，露出光洁纤细的脚踝与白皙大腿。她手持木质锅铲侧身回头，眼角泪痣微弯，满脸幸福宠溺的笑意轻声唤道——「雄二，醒了吗？快去洗脸漱口，早餐马上就做好了哦。」",
-    "location": "明亮温馨的现代私寓厨房大理石吧台中岛旁",
-    "action": "摘下眼镜系着粉色围裙手持锅铲煎蛋，大号白衬衫挽发，回头温柔微笑注视",
+    "description": "明亮温馨的现代厨房中岛旁，她微倚大理石台面低头手持锅铲轻翻煎蛋，晨光斜照在温热平底锅与咖啡杯上。",
+    "location": "阳光通透的现代私寓厨房大理石中岛旁",
+    "action": "轻倚大理石料理台，单手握着锅铲低头照看滋滋作响的煎蛋与热锅。",
     "timeOfDay": "早晨",
-    "lighting": "清晨温润阳光穿透白纱帘的明亮晨光与咖啡热气光晕",
-    "camera": "medium shot",
-    "mood": "温馨宠溺",
+    "lighting": "清爽晨光穿过落地窗漫过白大理石台面，热气在光线中晶莹透明。",
+    "camera": "略高四分之三角度广角抓拍，利用中岛台拉出纵深。",
+    "mood": "明快、温柔、充满烟火气的清晨时光。",
     "sceneTags": [
       "kitchen",
       "cooking",
@@ -34,28 +34,79 @@
       "bare_face",
       "gentle_smile"
     ],
-    "promptProse": "She pauses with the wooden spatula above the breakfast pan and smiles toward the doorway, morning light filtering through the sheer curtains beside the freshly brewed coffee.",
+    "promptProse": "She leans softly against a sunlit white marble kitchen island, steadying a wooden spatula beside a sizzling skillet while looking down warmly at two golden fried eggs. Set across the bright countertop are a speckled ceramic coffee mug, a small wooden breadboard holding toasted slices, and a folded linen cloth near her elbow. Subtle morning clutter adds life, including a tiny glass butter dish, a silver salt shaker, and wisps of savory oil vapor rising cleanly above the pan. To the left open tall pale-curtained dining windows flooding the floor with morning sun, while clean matte cabinets, potted rosemary, and hanging brass utensils line the background right. Crisp natural daylight balances warm interior reflections across polished marble as breakfast steam curls upward, framed in a slightly elevated three-quarter view, candid wide shot with soft depth of field.",
     "promptTokens": [
-      "hair up",
-      "spatula",
-      "bacon",
-      "eggs",
-      "kitchen",
-      "morning",
-      "medium shot",
-      "holding spatula",
-      "smile",
-      "looking back",
-      "morning light",
-      "coffee steam"
+      "modern kitchen island",
+      "white marble countertop",
+      "leaning against counter",
+      "looking down",
+      "wooden spatula",
+      "sizzling skillet",
+      "golden fried eggs",
+      "ceramic coffee mug",
+      "wooden breadboard",
+      "toasted bread",
+      "folded linen cloth",
+      "glass butter dish",
+      "salt shaker",
+      "morning steam",
+      "tall dining windows",
+      "pale curtains",
+      "matte cabinets",
+      "potted rosemary",
+      "brass utensils",
+      "bright morning sunlight",
+      "polished stone reflection",
+      "cozy domestic warmth",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "fresh clean mood",
+      "soft shadows"
     ],
     "negativeTokens": [
       "glasses worn",
       "tactical equipment"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She pauses with the spatula above the breakfast pan and smiles toward the doorway."
+    "animaCaption": "She leans against a white marble kitchen island, holding a wooden spatula while looking down at golden fried eggs. A speckled coffee mug, a wooden breadboard with toast, and a folded linen cloth rest cleanly on marble. A glass butter dish, a salt shaker, and thin savory steam wisps complete the cozy morning setup. Tall sunlit windows brighten the left edge, while matte cabinets, rosemary, and brass utensils span the background right. Morning sunlight glistens across polished stone against gentle interior warmth, shot in a slightly elevated three-quarter candid wide angle.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "cast-iron skillet with golden eggs on white marble island",
+        "bbox": [
+          0.56,
+          0.58,
+          0.72,
+          0.78
+        ]
+      },
+      {
+        "caption": "wooden breadboard with toast and speckled coffee mug",
+        "bbox": [
+          0.64,
+          0.12,
+          0.8,
+          0.28
+        ]
+      },
+      {
+        "caption": "potted green rosemary beside hanging brass kitchen utensils",
+        "bbox": [
+          0.24,
+          0.72,
+          0.48,
+          0.9
+        ]
+      }
+    ]
   }
 }

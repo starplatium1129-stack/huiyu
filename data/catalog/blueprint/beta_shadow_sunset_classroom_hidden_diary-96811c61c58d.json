@@ -1,45 +1,95 @@
 {
   "kind": "blueprint",
   "id": "beta_shadow_sunset_classroom_hidden_diary",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2538,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "beta_shadow_sunset_classroom_hidden_diary",
-    "title": "贝塔 · 黄昏课桌间的藏匿手札",
+    "title": "黄昏课桌间的藏匿手札",
     "category": "学院日常",
     "outfitId": "student_disguise_uniform",
-    "description": "空无一人的学院教室后排窗边，橙红夕照拉长课桌阴影。学妹装扮的贝塔将写满暗影大人的秘密日记慌乱藏入书包，脸颊绯红。",
-    "location": "empty sunlit classroom by tall wooden framed window overlooking courtyard",
-    "action": "将写满暗影大人的秘密日记慌乱藏入书包，脸颊绯红",
+    "description": "黄昏金光洒满空教室的木质课桌，她坐在靠窗座位上慌忙合起皮面手札并侧身护住书包，神情羞怯又警觉。",
+    "location": "黄昏阳光斜照的空教室靠窗课桌",
+    "action": "坐在课桌前低头慌忙将皮面手札收进包内，微侧身避免他人窥见。",
     "timeOfDay": "黄昏",
-    "lighting": "窗棂透入的浓郁黄昏暖金光",
-    "camera": "medium shot",
-    "mood": "羞怯慌乱",
-    "promptProse": "In a golden sunset classroom, Beta disguised as an academy student hurriedly conceals her secret diary in her bag, blushing heavily with startled eyes.",
+    "lighting": "夕阳低角度穿过高大木框窗，在桌面与地面投下浓郁金红与深蓝长影。",
+    "camera": "略高斜侧广角取景，浅景深",
+    "mood": "慌张、羞怯、温馨",
+    "promptProse": "She sits twisted slightly at a wooden classroom desk beside tall timber-framed windows, looking down nervously as she slips a thick ribbon-bound diary hastily inside her open canvas satchel. A brass mechanical pencil, a folded scrap of lined note paper, and a small bottle of blue ink sit crowded across the scratched desktop. Beneath the chair rests a stray textbook bundle beside a small pocket mirror gleaming faintly near her feet. On the left, empty wooden rows recede into dusty chalk haze toward the front wall, while golden courtyard trees sway outside the tall sunlit panes on the right. Deep amber sunset rays contrast strongly with cool dusk shadows as dust specks glow in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "classroom",
-      "school desk",
-      "window",
-      "sunset",
-      "golden hour",
-      "holding book",
-      "leather journal",
-      "tucking in bag",
-      "blushing",
-      "flustered",
-      "warm lighting",
-      "window light",
-      "medium shot"
+      "sitting",
+      "looking down",
+      "wooden desk",
+      "leather diary",
+      "canvas satchel",
+      "brass pencil",
+      "note paper",
+      "ink bottle",
+      "scratched wood",
+      "textbook bundle",
+      "pocket mirror",
+      "empty desks",
+      "chalkboard",
+      "chalk dust",
+      "timber windows",
+      "courtyard trees",
+      "amber sunset",
+      "long shadows",
+      "dusk light",
+      "dust motes",
+      "quiet classroom",
+      "warm glow",
+      "cool shade",
+      "nostalgic mood",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "photo background"
     ],
-    "animaCaption": "Warm sunset through the window catches her flushed cheeks as she hides her journal.",
+    "animaCaption": "She sits at a wooden classroom desk, looking down nervously while tucking a bound diary into her open canvas satchel. A brass pencil, note scrap, and small ink bottle rest on the scratched desk. A textbook bundle and pocket mirror sit beneath the chair. Empty desks fade toward a chalkboard on the left, while sunlit courtyard trees sway outside the right window. Warm sunset rays pierce cool dusk shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "characterId": "beta_shadow",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "open satchel with tucked diary on desk",
+        "bbox": [
+          0.54,
+          0.44,
+          0.72,
+          0.66
+        ]
+      },
+      {
+        "caption": "tall timber window framing sunset trees",
+        "bbox": [
+          0.1,
+          0.68,
+          0.6,
+          0.96
+        ]
+      },
+      {
+        "caption": "empty classroom desks receding on left",
+        "bbox": [
+          0.22,
+          0.04,
+          0.72,
+          0.3
+        ]
+      }
+    ]
   }
 }

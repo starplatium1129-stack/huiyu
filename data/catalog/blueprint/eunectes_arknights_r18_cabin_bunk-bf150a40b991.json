@@ -1,42 +1,59 @@
 {
   "kind": "blueprint",
   "id": "eunectes_arknights_r18_cabin_bunk",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 594,
   "createdAt": null,
-  "updatedAt": "2026-11-26T12:06:35.024069500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "盘腿坐在床上裹着干毛巾擦头发，尾巴轻拍",
+    "action": "盘腿坐于柔软床垫上，双手轻抚身旁的亚麻布低头休憩。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "medium shot, three-quarter view",
+    "camera": "略高四分之三广角抓拍，将生活床铺与机械角落巧妙并置。",
     "category": "成人",
     "characterId": "eunectes_arknights",
-    "description": "私人舱室温暖的床铺上，盘腿坐着的森蚺赤身裹着一条干毛巾擦拭着头发，强健有力的尾巴在被单上不安分地轻轻拍打。她大大方方地张开怀抱——「在雨林里长大的孩子可不习惯扭扭捏捏！博士，快过来躺在我的尾巴上睡觉，超级软和哦！」",
+    "description": "夜晚整洁的舰船私人舱室内，她盘腿坐在柔软床铺上低头擦拭发梢，一旁工作台堆着精密齿轮与暖灯。",
     "id": "eunectes_arknights_r18_cabin_bunk",
     "kreaStyleHint": "",
-    "lighting": "warm lamp",
-    "location": "罗德岛·森蚺私人舱室",
-    "mood": "清爽放松",
+    "lighting": "工作台暖橙台灯与床头微光交织，冷灰舱壁映出细腻金属反光。",
+    "location": "现代舰船私人舱室软床铺旁",
+    "mood": "朴实、惬意、带有机械匠人独处时的安心。",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "cabin_bath_towel",
-    "promptProse": "She sits cross-legged on the bunk, wrapped in a dry towel as she dries her hair; her tail taps the sheet. A warm cabin lamp lights the bedding.",
+    "promptProse": "She sits cross-legged atop a neatly made bunk bed draped with a soft blanket inside a cozy industrial cabin, patting a folded linen cloth calmly while looking down toward a shiny steel wrench resting beside her knee. On the nearby riveted metal desk sit an adjustable warm work lamp, a ceramic tray containing small brass gears, and a dark oil-smudged mug. Authentic workshop clutter fills the corner, including coiled rubber cables, scattered precision screws, and a battered blueprint cylinder near her feet. To the left sits a dark circular bulkhead window showing dim hangar lights outside, while bolted gray wall plates and stacked metal toolboxes rise neatly across the background right. Warm tungsten desk light highlights oily brass edges against cool steel cabin shadows as faint dust floats gently, framed in a slightly elevated three-quarter view, candid wide shot with crisp depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "towel",
-      "cross-legged",
-      "drying hair",
-      "bunk bed",
-      "cabin",
-      "night",
-      "tail",
-      "warm lamp"
+      "ship cabin bunk",
+      "soft blanket",
+      "sitting cross-legged",
+      "looking down",
+      "folded linen cloth",
+      "steel wrench",
+      "riveted metal desk",
+      "warm work lamp",
+      "brass gears tray",
+      "ceramic mug",
+      "coiled cables",
+      "precision screws",
+      "blueprint cylinder",
+      "circular bulkhead window",
+      "bolted wall plates",
+      "metal toolboxes",
+      "tungsten desk light",
+      "cool steel shadows",
+      "floating dust",
+      "relaxed craft mood",
+      "sci-fi cabin interior",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "authentic workshop clutter",
+      "crisp metal texture"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -46,7 +63,42 @@
       "lamp"
     ],
     "timeOfDay": "夜晚",
-    "title": "森蚺 · 舱室床铺",
-    "animaCaption": "The dry towel stays wrapped around her as she dries her hair."
+    "title": "森蚺 · 舱室床铺的机械夜话",
+    "animaCaption": "She sits cross-legged on a cabin bunk with a soft blanket, patting a folded linen cloth while looking down at a wrench. A riveted desk holds a warm work lamp, a tray of brass gears, and a dark ceramic mug nearby. Coiled cables, tiny precision screws, and a blueprint tube near her feet add workshop authenticity. A circular bulkhead window glows dimly left, while bolted wall plates and toolboxes line background right. Warm tungsten light meets cool steel shadows cleanly, captured in a slightly elevated three-quarter candid wide angle.",
+    "mossCharacterBox": [
+      0.18,
+      0.27,
+      0.87,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "riveted metal desk holding warm work lamp and brass gears",
+        "bbox": [
+          0.44,
+          0.62,
+          0.78,
+          0.86
+        ]
+      },
+      {
+        "caption": "circular ship bulkhead window glowing with dim hangar lights",
+        "bbox": [
+          0.16,
+          0.04,
+          0.42,
+          0.22
+        ]
+      },
+      {
+        "caption": "stacked metal toolboxes along bolted gray cabin wall",
+        "bbox": [
+          0.58,
+          0.12,
+          0.84,
+          0.26
+        ]
+      }
+    ]
   }
 }

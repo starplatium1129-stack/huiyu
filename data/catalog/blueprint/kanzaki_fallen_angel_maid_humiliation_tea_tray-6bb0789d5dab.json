@@ -1,43 +1,95 @@
 {
   "kind": "blueprint",
   "id": "kanzaki_fallen_angel_maid_humiliation_tea_tray",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2612,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kanzaki_fallen_angel_maid_humiliation_tea_tray",
-    "title": "神裂火织 · 堕天使女仆装的极致羞愤端茶",
+    "title": "神裂火织 · 洋馆会客室的红茶托盘",
     "category": "现代日常",
     "outfitId": "fallen_angel_maid_uniform",
-    "description": "高级常盘台公馆客厅内，被迫穿上天草式特制“堕天使女仆装”的神裂火织双手端着红茶托盘，低着头从耳根一直红到脖颈，咬紧红唇羞耻得几乎想要自刎。",
-    "location": "luxurious western parlor room with ornate carpet, sofa, and crystal chandelier",
-    "action": "双手端着红茶托盘，低着头从耳根一直红到脖颈，咬紧红唇羞耻得几乎想要自刎",
+    "description": "华丽典雅的西式会客室里，她坐在天鹅绒单人沙发边缘，双手小心端稳银质红茶托盘，微微低头盯着摇曳的茶面。",
+    "location": "铺设华丽地毯与吊灯的西式古典会客室",
+    "action": "拘谨地端坐在天鹅绒扶手椅边缘，双手平稳托着银质红茶托盘，垂眼注视杯中微颤的红茶",
     "timeOfDay": "下午",
-    "lighting": "客厅水晶吊灯暖光与窗外斜阳",
-    "camera": "wide medium shot",
-    "mood": "反差羞耻",
-    "promptProse": "Kaori Kanzaki stands rigidly holding a tea tray in her backless Fallen Angel maid attire, head bowed in agonizing, mortified embarrassment.",
+    "lighting": "下午斜阳穿透高大落地窗，水晶吊灯折射出细碎金色光斑",
+    "camera": "略偏侧面的高视角广角，突出繁复地毯与宽敞洋馆纵深",
+    "mood": "略带窘迫却庄重优雅的古典洋馆午后",
+    "promptProse": "Sitting stiffly near the edge of a tufted velvet armchair in a grand parlor, she looks down intently at a polished silver tea tray balanced carefully across her hands. A porcelain teapot, two gilt-rimmed cups filled with amber tea, and a tiny silver sugar tong glisten on the tray surface. Nearby parlor details include a folded linen napkin draped awkwardly over the armrest, an open hardcover etiquette book on the side table, and a crystal vase holding wilting white lilies. To the left, tall draped bay windows allow crisp afternoon daylight across the ornate crimson carpet, while to the right a marble mantelpiece sits beneath an ornate gilded mirror and a sparkling chandelier. Soft window light meets warm indoor reflections as faint steam curls upward from the teacups, shot in a slightly elevated three-quarter candid wide view with deep focus.",
     "promptTokens": [
-      "parlor",
-      "chandelier",
-      "holding tray",
-      "teacup",
-      "tea tray",
-      "standing stiffly",
-      "extreme blush",
-      "biting lip",
-      "embarrassed",
-      "warm lighting",
-      "wide shot"
+      "western parlor room",
+      "velvet armchair",
+      "sitting rigidly",
+      "looking down",
+      "silver tea tray",
+      "porcelain teapot",
+      "gilt teacups",
+      "amber tea",
+      "sugar tongs",
+      "folded linen cloth",
+      "hardcover book",
+      "crystal vase",
+      "white lilies",
+      "bay windows",
+      "crimson carpet",
+      "marble mantelpiece",
+      "gilded mirror",
+      "crystal chandelier",
+      "rising steam",
+      "afternoon light",
+      "warm reflections",
+      "rich shadows",
+      "slightly elevated",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "formal mood"
     ],
-    "animaCaption": "Chandelier light glints on the silver tea tray as crimson blushes cover her face down to her neck.",
+    "animaCaption": "Sitting stiffly on the edge of a velvet armchair in a grand parlor, she looks down intently at a silver tea tray held in both hands. A porcelain teapot, gilt-rimmed cups of amber tea, and silver tongs rest neatly on the tray. A folded linen napkin, an open hardcover book, and a crystal vase of lilies sit nearby. Tall bay windows illuminate the crimson carpet on the left, while a marble fireplace and gilded mirror anchor the right. Afternoon sunlight mingles with faint rising tea steam, framed in a slightly elevated candid wide shot.",
     "characterId": "kanzaki_kaori",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "polished silver tea tray with porcelain teapot",
+        "bbox": [
+          0.54,
+          0.38,
+          0.68,
+          0.58
+        ]
+      },
+      {
+        "caption": "crystal vase with white lilies on side table",
+        "bbox": [
+          0.44,
+          0.72,
+          0.72,
+          0.86
+        ]
+      },
+      {
+        "caption": "sparkling crystal chandelier overhead",
+        "bbox": [
+          0.06,
+          0.38,
+          0.2,
+          0.62
+        ]
+      }
+    ]
   }
 }

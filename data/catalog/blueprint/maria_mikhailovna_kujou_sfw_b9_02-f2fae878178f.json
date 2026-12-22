@@ -1,42 +1,58 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_sfw_b9_02",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 791,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "坐在藤椅上，双手轻合夹着落花的笔记本，抬眼看向花枝",
+    "action": "舒适坐在编织藤椅中，双手平稳合拢夹着落花的笔记，微仰脸庞静望阳光中的花枝",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot, environmental portrait",
+    "camera": "略高侧角宽幅取景，借花架与前景绿植构筑通透景深",
     "category": "日常生活",
     "characterId": "maria_mikhailovna_kujou",
     "coverageTags": [
       "daily"
     ],
-    "description": "午后的花房里，玛夏穿鼠尾草绿长裙和奶油色短开衫，把一朵掉落的小花夹进随身笔记本。她坐在藤椅上轻轻合拢书页，抬头确认枝上的花仍好好开着，眼中带着温柔满足。",
+    "description": "绿意盎然的玻璃温室藤椅上，她安静坐定轻合夹满干花的笔记本，抬眸温柔望向垂落窗棂的浅粉花枝与碎金午光。",
     "id": "maria_mikhailovna_kujou_sfw_b9_02",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "filtered greenhouse daylight",
-    "location": "温室藤椅旁",
-    "mood": "自然日常",
+    "lighting": "温润午后阳光透过玻璃穹顶铺洒藤编纹理，层叠绿叶投出柔软碎影",
+    "location": "玻璃天顶透光的静谧温室花房藤椅旁",
+    "mood": "柔美、恬淡、宛如静止时光里的午后花香",
     "negativeTokens": [],
     "outfitId": "sfw_refined_daily",
-    "promptProse": "Maria holds a blossom between the nearly closed notebook pages in her wicker chair, looking toward the flowering branch beneath filtered greenhouse light.",
+    "promptProse": "She sits comfortably in a cushioned woven rattan armchair inside a bright glasshouse conservatory, looking gently up and away toward hanging pink blossoms while closing both hands smoothly over a flower-pressed notebook. A small round iron side table holds a white ceramic teapot, a matching teacup, and a brass pair of trimming scissors. Loose dried petals, tiny soil specks, and a soft ribbon bookmark scatter along the sunlit table edge beside terracotta pots. Arching glass wall panes and lush potted ferns frame the left gallery, while sun-drenched hanging ivy trails down the warm right corner. Golden afternoon rays filter softly through cool emerald leaf shadows as floating pollen glints gently, captured from a slightly elevated candid wide shot.",
     "promptTokens": [
-      "wicker chair",
-      "notebook",
-      "flower",
-      "greenhouse",
       "sitting",
-      "holding notebook",
+      "rattan armchair",
       "looking up",
-      "gentle smile",
-      "filtered sunlight",
-      "medium shot"
+      "looking away",
+      "off-camera gaze",
+      "glasshouse conservatory",
+      "pressed-flower notebook",
+      "iron side table",
+      "white ceramic teapot",
+      "teacup",
+      "brass scissors",
+      "dried flower petals",
+      "terracotta pots",
+      "bookmark",
+      "arched glass panes",
+      "potted ferns",
+      "hanging ivy",
+      "pink blossoms",
+      "golden afternoon sunlight",
+      "emerald leaf shadows",
+      "floating pollen",
+      "slightly elevated angle",
+      "candid wide shot",
+      "depth of field",
+      "serene botanical mood",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "greenhouse",
@@ -51,7 +67,42 @@
       "medium_shot"
     ],
     "timeOfDay": "afternoon",
-    "title": "玛夏 · 花房里的压花书页",
-    "animaCaption": "Both hands nearly close the notebook around the fallen blossom as she looks toward the flowering branch."
+    "title": "玛夏 · 阳光花房的压花书页",
+    "animaCaption": "She sits comfortably in a woven rattan chair inside a bright glasshouse, looking gently up toward hanging pink blossoms while closing a pressed-flower notebook. An iron side table holds a white teapot, a teacup, and brass scissors nearby. Dried petals, soil specks, and a bookmark scatter near terracotta flowerpots. Arched glass panes and ferns frame the left while hanging ivy drapes right. Golden afternoon light filters through emerald leaf shadows and floating pollen, framed in an elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "white ceramic teapot and teacup resting on a round iron side table",
+        "bbox": [
+          0.56,
+          0.66,
+          0.82,
+          0.88
+        ]
+      },
+      {
+        "caption": "cluster of terracotta flowerpots sitting among lush green ferns",
+        "bbox": [
+          0.62,
+          0.08,
+          0.88,
+          0.3
+        ]
+      },
+      {
+        "caption": "sunlit hanging green ivy vines draping across arched glass panes",
+        "bbox": [
+          0.09,
+          0.72,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

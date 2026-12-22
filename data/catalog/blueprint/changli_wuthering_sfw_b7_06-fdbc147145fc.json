@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "changli_wuthering_sfw_b7_06",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1638,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "changli_wuthering_sfw_b7_06",
-    "title": "长离 · 晨起的对镜束发",
+    "title": "长离 · 晨光梳妆台前的理发时刻",
     "category": "日常生活",
     "characterId": "changli_wuthering",
     "outfitId": "sfw_morning",
-    "description": "清晨镜前，她耐心地将粉发束成环形发束，每一下都精确优雅；镜中的眼神从刚醒的柔软逐渐聚焦成军师——新的一天，新的棋局。",
-    "location": "清晨梳妆台",
-    "action": "清晨镜前，她耐心地将粉发束成环形发束，每一下都精确优雅",
+    "description": "晨光轻洒的木质梳妆台前，她端坐在软垫矮凳上，抬手轻拢长发绕指整理，目光安静凝视着雕花铜镜里微微晃动的木格窗光影。",
+    "location": "晨光透入的古雅木质梳妆台铜镜前",
+    "action": "端坐软垫矮凳轻拢长发，目光侧望雕花铜镜里的晨光。",
     "timeOfDay": "清晨",
-    "lighting": "sunrise",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "柔和金白晨光透过雕花木格窗洒满台面，映出温润瓷光与暗木层次",
+    "camera": "略高斜侧广角构图，兼顾铜镜倒影、木格窗与精致器物",
+    "mood": "雅致、从容、充满晨间宁静韵律",
     "sceneTags": [
       "dressing_table",
       "styling_hair",
@@ -30,25 +30,39 @@
       "sunrise",
       "medium_shot"
     ],
-    "promptProse": "She uses both hands to arrange her hair before the morning mirror. Sunrise catches the reflected eyes and held strands.",
+    "promptProse": "She sits poised on a cushioned rosewood stool before a carved vanity table, lifting slender fingers to coil a smooth loop of hair while looking to the side into an antique oval bronze mirror. A painted sandalwood comb, a small celadon hairpin tray, and an open porcelain ointment jar rest neatly across the dark lacquered tabletop. A single stray wooden pin lies beside a coiled braided red cord, faint powder dust marks the lacquer corner, and a tiny dried osmanthus twig sits near the base of a tea bowl. On the left folding paper screens glow with soft translucent warmth, while lattice wood windows frame pale morning mist drifting past bamboo silhouettes in the right background. Soft golden morning rays cut across cool shaded timber as fine dust drifts beside the mirror rim, captured in a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "bedroom",
-      "vanity table",
-      "mirror",
-      "reflection",
       "sitting",
-      "tying hair",
-      "arms up",
-      "hairpin",
-      "comb",
-      "calm expression",
-      "sunrise",
-      "morning light",
+      "on stool",
+      "looking to the side",
+      "off-camera gaze",
+      "bronze mirror",
+      "vanity table",
+      "rosewood stool",
+      "lacquered tabletop",
+      "sandalwood comb",
+      "celadon tray",
+      "porcelain jar",
+      "wooden pin",
+      "braided cord",
+      "powder dust",
+      "osmanthus twig",
+      "tea bowl",
+      "paper screen",
+      "lattice window",
+      "morning mist",
+      "bamboo silhouettes",
+      "dust motes",
+      "golden morning light",
+      "cool wood shadows",
+      "slightly elevated angle",
       "three-quarter view",
-      "medium shot"
+      "wide shot",
+      "depth of field",
+      "elegant interior"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,6 +71,41 @@
       "daily"
     ],
     "allowRepeatedSubject": true,
-    "animaCaption": "Seated before the bedroom vanity at dawn, she lifts both hands to coil her long hair neatly into place beside a comb and jade hairpin. Soft sunrise light touches her reflection as her eyes settle into quiet focus."
+    "animaCaption": "She sits on a rosewood stool before a carved vanity, looking to the side into a bronze mirror. A sandalwood comb, a celadon tray, and a porcelain jar rest on the dark lacquer table. A stray wooden pin, a braided cord, and a dried osmanthus twig mark the tabletop. Folding paper screens glow left, while lattice windows frame misty bamboo rightward. Soft golden morning light crosses shaded timber in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "antique oval bronze mirror on carved vanity table",
+        "bbox": [
+          0.22,
+          0.56,
+          0.68,
+          0.86
+        ]
+      },
+      {
+        "caption": "sandalwood comb and celadon tray on lacquer surface",
+        "bbox": [
+          0.64,
+          0.56,
+          0.84,
+          0.88
+        ]
+      },
+      {
+        "caption": "lattice wooden window framing misty morning bamboo",
+        "bbox": [
+          0.09,
+          0.02,
+          0.62,
+          0.28
+        ]
+      }
+    ]
   }
 }

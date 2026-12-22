@@ -1,41 +1,94 @@
 {
   "kind": "blueprint",
   "id": "stella_veranda_sunset_stargaze",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2186,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "stella_veranda_sunset_stargaze",
     "characterId": "stella_vermillion",
     "outfitId": "vermillion_royal_gown",
-    "title": "史黛菈 · 宿所阳台的落日许诺",
+    "title": "史黛菈 · 宿所阳台的落日微风",
     "category": "浪漫约会",
-    "description": "黄昏落日将天际烧成金红，身穿绯红晚礼服的史黛菈轻轻把头靠在你的肩膀上。晚风吹拂着双马尾，她轻声诉说着想要与你并肩踏上世界巅峰、一生相随的心愿。",
-    "recommendedSize": "832x1216",
-    "location": "dormitory suite terrace at golden dusk",
-    "action": "轻轻把头靠在你的肩膀上，晚风吹拂着双马尾",
+    "description": "金色黄昏浸染的宿舍阳台上，她放松地倚靠在阳台栏杆边的藤编椅里，微偏头望向橘红暮色与初显星点的远方天际。",
+    "recommendedSize": "1536x960",
+    "location": "铺满晚霞暖光的宿所套房露台阳台",
+    "action": "安静靠坐在阳台藤编躺椅上，手臂轻搭金属扶手，侧过头远眺渐暗天幕中的第一颗星",
     "timeOfDay": "sunset",
-    "lighting": "rich fiery sunset orange glow washing over gown and skin",
-    "camera": "medium_shot",
-    "mood": "浪漫温存",
-    "promptProse": "Leaning her head on partner shoulder on a dusk balcony, Stella gazes at the crimson sunset with a serene, devoted smile.",
+    "lighting": "浓郁落日余晖将阳台石栏染成琥珀金，天顶渐次过渡至静谧暮蓝",
+    "camera": "略低角度的斜侧广角抓拍，将露台植物与辽阔暮色城市景深展开",
+    "mood": "浪漫、微醺且带着安静承诺感的黄昏时分",
+    "promptProse": "Leaning comfortably back into a cushioned wicker chair on the dormitory suite terrace, she looks out peacefully toward the glowing sunset horizon where the earliest evening star appears. A small wrought-iron side table beside her holds two tall glasses of iced amber tea and a small brass candle holder awaiting dusk. Everyday veranda clutter includes a lightweight folded blanket draped across the armrest, a paperback poetry book resting open with fluttering pages, and terracotta pots sprouting rosemary herbs along the tiled floor. To the left, tall iron balcony railings frame warm crimson clouds fading over distant dark hills, while to the right sliding glass suite doors cast soft golden lamplight out onto the ceramic terrace tiles. Rich sunset amber meets cool twilight blue as evening wind ripples the curtains behind her, framed in a low-angle three-quarter candid wide shot with depth of field.",
     "promptTokens": [
+      "dormitory terrace",
       "balcony",
-      "leaning on shoulder",
+      "wicker chair",
+      "leaning back",
+      "looking away",
+      "wrought-iron table",
+      "iced tea glasses",
+      "brass candle holder",
+      "soft blanket",
+      "open book",
+      "terracotta pots",
+      "rosemary herbs",
+      "iron railings",
+      "glass doors",
+      "ceramic tiles",
       "sunset",
-      "golden hour",
-      "gentle smile",
-      "dusk",
-      "medium shot",
-      "golden reflected light",
-      "soft fill light"
+      "crimson clouds",
+      "first star",
+      "twilight blue",
+      "amber lamplight",
+      "evening breeze",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "romantic dusk"
     ],
     "negativeTokens": [],
-    "animaCaption": "Stella resting her head on partner shoulder watching the crimson sunset. Sunset light reflected from the terrace illuminates her face and gown.",
+    "animaCaption": "Leaning back into a cushioned wicker chair on a dormitory terrace, she looks out toward the sunset horizon and the first evening star. A wrought-iron side table holds two glasses of iced tea and a small brass candle holder. A folded blanket, an open poetry book, and terracotta herb pots clutter the tiled corner. Iron railings frame crimson clouds and distant hills on the left, while sliding glass doors spill warm indoor light on the right. Rich sunset amber blends with cool twilight blue in the gentle breeze, framed in a low-angle candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wrought-iron side table with iced tea glasses",
+        "bbox": [
+          0.58,
+          0.64,
+          0.82,
+          0.8
+        ]
+      },
+      {
+        "caption": "terracotta pots with rosemary along balcony railing",
+        "bbox": [
+          0.64,
+          0.12,
+          0.9,
+          0.28
+        ]
+      },
+      {
+        "caption": "open poetry book with fluttering pages",
+        "bbox": [
+          0.68,
+          0.4,
+          0.78,
+          0.56
+        ]
+      }
+    ]
   }
 }

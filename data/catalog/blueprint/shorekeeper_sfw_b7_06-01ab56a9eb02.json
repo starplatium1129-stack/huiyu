@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shorekeeper_sfw_b7_06",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1644,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "shorekeeper_sfw_b7_06",
-    "title": "守岸人 · 与贝壳的对话",
+    "title": "潮退浅滩的贝壳低语",
     "category": "日常生活",
     "characterId": "shorekeeper",
     "outfitId": "sfw_rest",
-    "description": "浅滩上，她蹲下身捡起一枚贝壳举到耳边，认真地听；然后微笑着把它放回原处——她比谁都清楚里面没有海的声音，但仪式感本身值得尊重。",
+    "description": "退潮后的莹蓝浅滩上，她安静蹲在湿润沙面旁，把一枚螺旋白贝壳轻举至耳畔，微侧过头聆听远方海浪。",
     "location": "潮退后的贝壳浅滩",
-    "action": "浅滩上，她蹲下身捡起一枚贝壳举到耳边，认真地听",
+    "action": "蹲在浅水细沙边，手持白贝壳贴近耳廓，安静侧耳倾听潮声",
     "timeOfDay": "日间",
-    "lighting": "afternoon light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "通透晴光洒满浅滩，水洼倒映着淡青天穹与微光云影",
+    "camera": "略高的斜侧三分之四广角抓拍，澄澈浅景深",
+    "mood": "空灵、宁静、宛如梦境的海岸日间",
     "sceneTags": [
       "beach",
       "shell",
@@ -31,20 +31,38 @@
       "afternoon_light",
       "medium_shot"
     ],
-    "promptProse": "Shorekeeper crouches in the shallows, shell to one ear and free hand on her knee, listening with a faint smile as afternoon light crosses the ripples.",
+    "promptProse": "She crouches gently along a glistening tidal flat carpeted with pale sand and tiny shells, lifting a pearlescent spiral conch to her ear while looking to the side toward the receding waves. Crystal-clear shallow water mirrors the bright pastel sky around smooth wet pebbles and delicate ripples. Scattered coral fragments, a translucent sea-glass shard, and faint footprints trail near the wet shoreline near her feet. Along the left rises a pale limestone outcrop draped with faint mist, while an endless shimmering horizon of soft azure water meets drifting white clouds to the right. Luminous diffused daylight casts delicate silver reflections across cool cerulean shadows as gentle foam curls back across the sand, framed from a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "shell",
-      "crouching",
-      "shallows",
-      "afternoon",
-      "medium shot",
-      "shell to ear",
-      "hand on knee",
-      "slight smile",
-      "afternoon light"
+      "crouching on sand",
+      "holding seashell to ear",
+      "looking to the side",
+      "serene expression",
+      "tidal flat beach",
+      "spiral conch shell",
+      "shallow clear water",
+      "mirror reflections",
+      "wet smooth pebbles",
+      "coral fragments",
+      "sea glass",
+      "faint footprints",
+      "pale sand",
+      "limestone outcrop",
+      "soft sea mist",
+      "azure horizon",
+      "drifting white clouds",
+      "receding seafoam",
+      "diffused daylight",
+      "silver highlights",
+      "cool cerulean shadows",
+      "ethereal fantasy coast",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "peaceful silence"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -52,6 +70,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She holds the shell to one ear while her free hand rests on her knee above the shallows."
+    "animaCaption": "She crouches on a wet tidal flat holding a pearlescent spiral shell to her ear, looking to the side toward the soft sea. Shallow mirror-like water, wet pebbles, and pale shells fill the foreground shore. Coral fragments, sea glass, and faint footprints mark the damp sand. A misty limestone rock rises left while an endless azure horizon and soft clouds open to the right. Bright diffused daylight creates shimmering silver reflections across gentle waves in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "pearlescent spiral shell lifted near ear",
+        "bbox": [
+          0.28,
+          0.42,
+          0.44,
+          0.56
+        ]
+      },
+      {
+        "caption": "shallow tide pool reflecting sky and pebbles",
+        "bbox": [
+          0.68,
+          0.14,
+          0.94,
+          0.84
+        ]
+      },
+      {
+        "caption": "misty pale limestone outcrop along left edge",
+        "bbox": [
+          0.1,
+          0.02,
+          0.62,
+          0.24
+        ]
+      }
+    ]
   }
 }

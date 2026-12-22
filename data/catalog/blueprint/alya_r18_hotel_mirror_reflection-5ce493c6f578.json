@@ -1,45 +1,57 @@
 {
   "kind": "blueprint",
   "id": "alya_r18_hotel_mirror_reflection",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 787,
   "createdAt": null,
-  "updatedAt": "2026-11-01T06:42:08.449845+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "对镜练习俄语情话，说完瞬间捂脸",
+    "action": "坐在软垫方凳上轻倚镜台，双手轻掩微热双颊，视线偏往镜旁灯光",
     "adult": true,
     "adultArtistHint": "@rella",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "medium shot",
+    "camera": "略微侧斜的四分之三广角取景，兼顾镜面反射与柔和室内层次",
     "category": "成人",
     "characterId": "alisa_mikhailovna_kujou",
-    "description": "温泉旅馆的更衣室里，艾莉莎对着落地镜一遍遍练习那句俄语。她清了清嗓子，声音越来越小——「Я люблю тебя……不行！太害羞了！换一句换一句！」她抓起浴巾捂住发烫的脸，镜子里映出她红透的耳尖和散开的银发。",
+    "description": "深夜安静的旅馆梳妆镜前，她坐在软垫方凳上双手轻掩脸颊，微微偏头羞涩望向镜旁暖灯。",
     "id": "alya_r18_hotel_mirror_reflection",
     "kreaStyleHint": "",
-    "lighting": "warm bathhouse lantern glow, soft steam haze, gentle mirror reflections",
-    "location": "旅馆更衣镜前",
-    "mood": "羞恼可爱",
+    "lighting": "镜前两侧暖黄壁灯照亮细腻质感，房间后景浸在柔和暗蓝夜色中",
+    "location": "柔和暖光的旅馆房间梳妆镜前，精致木框镜映出微光",
+    "mood": "青涩、微羞、柔和而安静的夜晚",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "nsfw_nude",
-    "promptProse": "She hides her flushed face behind a bath towel; the mirror reflects her red ears and loose hair. Warm lantern light diffuses through the bathhouse steam.",
+    "promptProse": "She sits comfortably on a cushioned vanity stool before a broad illuminated hotel mirror, resting one elbow lightly on the marble edge while looking sideways toward the warm bedside lamp with a shy gentle hand raised near her cheek. A slim porcelain tray holds a delicate glass perfume bottle, a small brass room key card, and a pale ceramic teacup. Stray hairpins, a folded linen cloth, and an open travel brochure rest neatly along the cool polished marble surface. Crisp sheer window drapes anchor the left wall, while the warm bedhead and dimmed entryway corridor reflect softly inside the mirror on the right background. Golden vanity bulbs contrast softly against cool blue twilight curtains as delicate warmth fills a candid three-quarter wide shot with creamy depth of field.",
     "promptTokens": [
-      "bathhouse",
-      "dressing room",
-      "mirror",
-      "towel held over face",
-      "holding towel",
-      "blush",
-      "night",
-      "medium shot",
-      "blushing ears",
+      "sitting on stool",
+      "leaning slightly",
+      "looking to the side",
+      "off-camera gaze",
+      "hotel vanity mirror",
+      "marble tabletop",
+      "glass perfume bottle",
+      "porcelain tray",
+      "ceramic teacup",
+      "room key card",
+      "hairpins",
+      "folded linen cloth",
+      "travel brochure",
+      "sheer curtains",
+      "warm vanity bulbs",
+      "bedside lamp",
       "mirror reflection",
-      "steam",
-      "lantern light",
-      "loose hair"
+      "cool twilight shadows",
+      "dim hotel room",
+      "intimate atmosphere",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "soft lighting",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "mirror",
@@ -51,7 +63,7 @@
       "steam"
     ],
     "timeOfDay": "夜晚",
-    "title": "艾莉莎·九条 · 镜前练习的俄语情话",
+    "title": "艾莉莎 · 旅馆镜前的微羞静语",
     "identityTokensOverride": [
       "alisa_mikhailovna_kujou",
       "tokidoki_bosotto_roshia-go_de_dereru_tonari_no_alya-san",
@@ -63,6 +75,41 @@
       "hair_down"
     ],
     "identityProseOverride": "Alisa Mikhailovna Kujou (Alya) from Alya Sometimes Hides Her Feelings in Russian, with loose long silver hair, blue eyes and no hair ribbons.",
-    "animaCaption": "The towel hides her face while the mirror reveals her red ears and loose hair."
+    "animaCaption": "She sits on a cushioned stool before a warmly lit hotel mirror, looking sideways toward a glowing lamp with one hand raised near her cheek. A porcelain tray holds a glass perfume bottle, room key card, and ceramic teacup along the marble vanity. Small hairpins, a folded linen cloth, and a travel brochure rest beside the tray. Sheer window drapes border the left wall while dim room shadows reflect peacefully across the right mirror pane. Warm golden vanity light contrasts with cool blue night curtains in a candid three-quarter wide shot with soft bokeh.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "illuminated hotel vanity mirror reflecting room",
+        "bbox": [
+          0.1,
+          0.6,
+          0.64,
+          0.94
+        ]
+      },
+      {
+        "caption": "porcelain tray with perfume bottle and teacup",
+        "bbox": [
+          0.6,
+          0.08,
+          0.86,
+          0.3
+        ]
+      },
+      {
+        "caption": "sheer twilight curtains beside warm lamp",
+        "bbox": [
+          0.1,
+          0.04,
+          0.52,
+          0.24
+        ]
+      }
+    ]
   }
 }

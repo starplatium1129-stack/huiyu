@@ -1,41 +1,95 @@
 {
   "kind": "blueprint",
   "id": "astraea_kitchen_rice_ball_feast",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2208,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "astraea_kitchen_rice_ball_feast",
     "characterId": "astraea",
     "outfitId": "cozy_domestic_fluffy_knit",
-    "title": "阿斯特蕾亚 · 厨房里的特大号饭团分享",
+    "title": "晨光厨房里的饭团时光",
     "category": "日常约会",
-    "description": "明亮通透的厨房里，两腮塞得鼓鼓囊囊像小松鼠一样的阿斯特蕾亚双手捧着一个超大号饭团。她蓝宝石般的眼睛闪闪发光，开心地把热腾腾的饭团递到你嘴边邀你共享。",
-    "recommendedSize": "832x1216",
-    "location": "bright domestic kitchen in the morning",
-    "action": "两腮鼓鼓双手捧着大号饭团，开心地递到对方嘴边投喂邀其共享",
+    "description": "清晨阳光洒满温暖明亮的厨房，她坐在木质高脚凳上，双手捧着一颗饱满的大号饭团，满脸满足地低头咬上一口。",
+    "recommendedSize": "1536x960",
+    "location": "清晨阳光洒落的明亮家用厨房",
+    "action": "坐在厨房高脚凳上双手捧着大号饭团，低头满足地端详并准备品尝。",
     "timeOfDay": "morning",
-    "lighting": "cheerful morning sunlight pouring over kitchen table",
-    "camera": "cowboy_shot",
-    "mood": "治愈与明媚",
-    "promptProse": "Standing in a sunny kitchen in a knit sweater, Astraea happily shares a giant rice ball with partner, her cheeks puffed like a hamster.",
+    "lighting": "晨光穿透百叶窗洒在原木台面与瓷盘上，蒸汽在逆光里泛起柔和金边。",
+    "camera": "略高斜侧广角构图，清爽浅景深",
+    "mood": "明快、温馨、饱满",
+    "promptProse": "She perches happily on a round wooden stool at a bright kitchen island, looking down eagerly at a generously sized seaweed-wrapped rice ball held in both hands. Across the pale butcher-block counter sit a ceramic platter piled with extra rice balls, a bowl of pickled plums, and a steaming earthenware kettle. A stray dusting of toasted sesame seeds, a wooden rice paddle resting on a dish, and a folded linen napkin add cozy morning clutter. On the left, open white cabinets display neatly stacked bowls beside hanging copper ladles, while a sunlit window overlooks fresh green leaves on the right. Crisp morning sunbeams slice across gentle shadows as steam curls upward in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "kitchen",
-      "holding onigiri",
+      "perching",
+      "sitting",
+      "looking down",
+      "wooden stool",
+      "kitchen island",
       "rice ball",
-      "cheeks puffed",
-      "eating",
-      "sweet smile",
-      "angel wings",
-      "morning sunlight",
-      "cowboy shot"
+      "seaweed wrap",
+      "ceramic platter",
+      "pickled plums",
+      "steaming kettle",
+      "rising steam",
+      "sesame seeds",
+      "wooden paddle",
+      "linen napkin",
+      "butcher-block counter",
+      "white cabinets",
+      "copper ladles",
+      "stacked bowls",
+      "sunlit window",
+      "green leaves",
+      "morning sunbeams",
+      "soft shadows",
+      "cozy kitchen",
+      "bright daylight",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Astraea happily sharing a giant rice ball with puffed cheeks in the kitchen.",
+    "animaCaption": "She perches on a wooden stool at a sunlit kitchen island, looking down happily at a large rice ball in both hands. A ceramic platter holds more rice balls, pickled plums, and a steaming kettle. Sesame seeds, a wooden paddle, and a folded linen napkin clutter the counter. White cabinets and copper ladles line the left, while a bright window frames green leaves on the right. Morning sunbeams light rising steam in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "ceramic platter of rice balls and kettle",
+        "bbox": [
+          0.54,
+          0.56,
+          0.8,
+          0.88
+        ]
+      },
+      {
+        "caption": "white kitchen cabinets and hanging ladles",
+        "bbox": [
+          0.1,
+          0.04,
+          0.54,
+          0.26
+        ]
+      },
+      {
+        "caption": "sunlit window with green garden leaves",
+        "bbox": [
+          0.12,
+          0.68,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

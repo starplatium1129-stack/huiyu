@@ -1,40 +1,58 @@
 {
   "kind": "blueprint",
   "id": "cecilia_garden_watering_flowers",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 841,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "提着水壶浇花，阳光洒落",
+    "action": "屈膝蹲在花坛石缘旁，双手稳提水壶倾斜浇水，低头安静注视浸湿的花瓣与泥土",
     "adult": false,
-    "camera": "medium shot, watering rose bushes with brass watering can",
+    "camera": "略低侧斜宽幅取景，借前景虚化花枝营造庭院呼吸感",
     "category": "温馨日常",
     "characterId": "saint_cecilia",
     "coverageTags": [
       "daily"
     ],
-    "description": "清晨阳光洒满教堂后院的花园，塞西莉亚提着小铜水壶笨拙却认真地给白玫瑰花丛浇水，几缕薄荷绿发在阳光下熠熠生辉。她擦了擦额头的小汗珠转过脸甜甜一笑——「花儿喝饱水之后开得真精神呢！劳伦斯，今天早上的浇花任务我可是超额完成了哦！」",
+    "description": "阳光清澈的教堂庭院花圃旁，她轻蹲在青石小径边缘，微微倾起铜色长嘴水壶浇灌白色花丛，眼神柔和地落在晶莹水珠上。",
     "id": "cecilia_garden_watering_flowers",
-    "lighting": "morning_sunlight",
-    "location": "教堂庭院",
-    "mood": "宁静祥和",
+    "lighting": "清透晨阳斜穿橄榄树冠，细密水弧折射碎金亮点，石廊背阴温润凉爽",
+    "location": "晨光洒满的石砌教堂庭院与花圃小径",
+    "mood": "圣洁、温煦、宁静愉悦的清晨日常",
     "negativeTokens": [],
     "outfitId": "saint_nun_habit",
-    "promptProse": "She supports the brass can in both hands, watering the white roses while smiling toward off-frame Lawrence; sunlit spray falls above shaded soil.",
+    "promptProse": "She crouches lightly along a sunlit cobblestone garden border outside a quiet stone chapel, looking downward with gentle focus as she tilts a brass watering can over blooming white lilies. A woven wicker basket filled with garden shears and a folded linen cloth rests beside clay flowerpots along the low stone curb. Damp dark soil, fallen green leaves, and small splashed puddles darken the worn flagstones near her feet. Sun-warmed ivy climbs the left stone archway, while manicured flowerbeds and a wooden courtyard bench lead toward pale morning mist on the right. Crisp morning sunbeams catch sparkling water droplets against cool shaded stone walls as petals sway gently, captured in a low-angle candid wide shot with soft foreground bokeh.",
     "promptTokens": [
-      "church garden",
-      "watering can",
-      "white roses",
-      "morning",
-      "medium shot",
-      "watering plants",
-      "holding watering can",
-      "both hands",
-      "gentle smile",
-      "sunlight"
+      "crouching",
+      "looking down",
+      "off-camera gaze",
+      "brass watering can",
+      "pouring water",
+      "sparkling droplets",
+      "white lilies",
+      "cobblestone path",
+      "stone garden curb",
+      "wicker basket",
+      "garden shears",
+      "clay flowerpots",
+      "folded linen cloth",
+      "damp soil",
+      "fallen leaves",
+      "ivy stone archway",
+      "chapel courtyard",
+      "wooden garden bench",
+      "morning sunbeams",
+      "cool stone shadow",
+      "dappled light",
+      "swaying petals",
+      "low-angle view",
+      "candid wide shot",
+      "depth of field",
+      "foreground bokeh",
+      "serene morning",
+      "warm sunlight"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "church_garden",
       "watering_can",
@@ -46,7 +64,42 @@
       "gentle_smile"
     ],
     "timeOfDay": "morning",
-    "title": "塞西莉亚 · 教堂庭院浇花",
-    "animaCaption": "Both hands support the brass can as she smiles toward her offscreen companion."
+    "title": "塞西莉亚 · 晨光庭院的俯身浇花",
+    "animaCaption": "She crouches on a sunlit cobblestone border in a stone chapel garden, looking down as she pours water from a brass can onto white lilies. A wicker basket, garden shears, a folded cloth, and clay pots sit along the low curb. Damp soil, fallen leaves, and small water splashes darken stones near her feet. Ivy-covered stone arches rise on the left while flowerbeds and a bench open right. Bright morning sunbeams glint through falling water droplets against cool shade, shot from a low-angle candid wide view.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tilted brass watering can pouring a sparkling stream over white lilies",
+        "bbox": [
+          0.46,
+          0.56,
+          0.72,
+          0.78
+        ]
+      },
+      {
+        "caption": "woven wicker basket holding metal garden shears and folded cloth",
+        "bbox": [
+          0.64,
+          0.14,
+          0.86,
+          0.34
+        ]
+      },
+      {
+        "caption": "cluster of terracotta clay flowerpots resting on the stone curb",
+        "bbox": [
+          0.66,
+          0.72,
+          0.88,
+          0.94
+        ]
+      }
+    ]
   }
 }

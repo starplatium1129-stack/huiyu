@@ -1,47 +1,62 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_lace_bedroom",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 902,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "跪坐蕾丝床品中央，白色睡裙半褪，向画面外同伴张开双臂。",
+    "action": "跪坐在床榻柔软靠垫间，双手轻搭床单褶皱，侧脸望向窗外月光",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium shot, slightly low angle",
+    "camera": "略高的斜侧三分之四广角抓拍，梦幻浅景深",
     "category": "成人私密",
     "characterId": "misono_mika",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "圣三一顶层铺满蕾丝软垫的大床上，未花跪坐在床中央，纯白睡裙半褪露出优美动人的曲线。她张开双臂，金瞳中满是深情与依赖——「老师是属于未花一个人的大英雄……今晚，就请留在未花的身边，一直陪着我吧☆」",
+    "description": "深夜幽静的高塔私密寝室内，她跪坐在铺满蕾丝软垫的大床中央，微偏过头望向高窗外的银白月色，神态轻柔。",
     "id": "misono_mika_lace_bedroom",
     "kreaStyleHint": "",
-    "lighting": "暖色床头灯",
-    "location": "崔尼蒂高塔私密卧室",
-    "mood": "支配诱惑",
+    "lighting": "银蓝月光透过彩绘高窗洒入，与床头暖金烛光温柔交织",
+    "location": "高塔私密寝室的软床中央",
+    "mood": "华美、梦幻、私密而安静的深夜",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_lace_nightgown",
-    "promptProse": "Mika kneels on the lace bed in her loosened white nightgown, arms open toward the off-frame viewer. Lamplight warms her face against the dark tower room.",
+    "promptProse": "She kneels softly amid layered lace pillows at the center of an ornate canopy bed, resting both palms gently on the quilted blanket while looking out to the side toward the moonlit window. Delicate sheer canopy drapes hang around carved mahogany posts beside a tall brass bedside candelabrum casting gentle warmth. A crystal perfume bottle, an open ribbon-bound journal, and two scattered silk flowers rest neatly on the carved nightstand nearby. To the left stands a gilded vanity mirror flanked by soft stacked cushions, while arched stained-glass windows reveal a deep indigo night sky and drifting clouds to the right. Cool silvery moonlight blends softly against warm amber candlelight as sheer bed drapes stir subtly, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "white nightgown",
-      "lace trim",
-      "open clothes",
-      "bare breasts",
-      "kneeling",
-      "open arms",
-      "wings",
-      "bed",
-      "loosened nightgown",
-      "warm lamp"
+      "kneeling on bed",
+      "resting palms on blanket",
+      "looking out window",
+      "soft expression",
+      "ornate canopy bed",
+      "layered lace pillows",
+      "quilted blanket",
+      "sheer canopy drapes",
+      "carved mahogany posts",
+      "brass candelabrum",
+      "warm candlelight",
+      "crystal perfume bottle",
+      "ribbon-bound journal",
+      "silk flowers",
+      "carved nightstand",
+      "gilded vanity mirror",
+      "stacked cushions",
+      "arched stained-glass window",
+      "silver moonlight",
+      "indigo night sky",
+      "drifting clouds",
+      "fantasy gothic chamber",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "tranquil midnight"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -51,7 +66,42 @@
       "intimate"
     ],
     "timeOfDay": "深夜",
-    "title": "圣园未花 · 蕾丝寝所的公主时刻",
-    "animaCaption": "Her open arms reach toward the off-frame viewer in the tower room."
+    "title": "高塔寝室的蕾丝月光",
+    "animaCaption": "She kneels gently on layered pillows in a canopy bed, looking out to the side toward a tall moonlit window. Carved wood posts, sheer drapes, and a brass candelabrum frame the foreground bed. A crystal perfume bottle, ribboned journal, and silk flowers sit on the nightstand. A gilded mirror stands left while arched stained-glass panes glow with night sky to the right. Cool silver moonlight contrasts with warm candlelight as sheer drapes drift in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass bedside candelabrum with warm flames",
+        "bbox": [
+          0.22,
+          0.1,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "carved nightstand with crystal perfume bottle",
+        "bbox": [
+          0.56,
+          0.08,
+          0.88,
+          0.28
+        ]
+      },
+      {
+        "caption": "arched stained-glass window glowing in moonlight",
+        "bbox": [
+          0.06,
+          0.7,
+          0.64,
+          0.98
+        ]
+      }
+    ]
   }
 }

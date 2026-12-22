@@ -1,43 +1,97 @@
 {
   "kind": "blueprint",
   "id": "shiroha_island_seawall_summer_horizon_solitude",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2571,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "shiroha_island_seawall_summer_horizon_solitude",
-    "title": "鸣濑白羽 · 鸟白岛防波堤的碧海孤影",
+    "title": "鸣濑白羽 · 防波堤的盛夏碧海",
     "category": "假日出行",
     "outfitId": "island_white_sundress",
-    "description": "鸟白岛湛蓝无垠的海岸线防波堤上，海风吹拂。白羽单手按着白色草帽走在长长的堤坝边缘，纯白吊带棉裙轻拂小腿，身后是辽阔的大海与洁白浪花。",
+    "description": "晴朗通透的夏日午后，她安静坐在长长的水泥防波堤边缘，双手轻撑身旁温暖石面，偏头远眺无边无际的碧蓝海面与洁白浪花。",
     "location": "long concrete ocean breakwater surrounded by glittering turquoise sea waters under open summer sky",
-    "action": "白羽单手按着白色草帽走在长长的堤坝边缘，纯白吊带棉裙轻拂小腿，身后是辽阔的大海与洁白浪花",
+    "action": "侧坐在被阳光晒暖的白色防波堤石台上，双手轻撑身体两侧，微风轻拂间安静远眺海平面上的点点帆影与浪花。",
     "timeOfDay": "白天",
-    "lighting": "盛夏明丽艳阳与海面波光粼粼",
-    "camera": "wide shot, landscape composition",
-    "mood": "孤寂清澈",
-    "promptProse": "Shiroha walks along the ocean seawall holding her straw hat, looking out over the turquoise island waters with calm wistful purple eyes.",
+    "lighting": "明朗通透的盛夏正午日光直照蔚蓝海面与水泥堤岸，海浪反射出耀眼碎钻波光。",
+    "camera": "低角度斜侧广角构图，防波堤笔直延伸向海天相接的远方。",
+    "mood": "澄净、微寂、辽阔",
+    "promptProse": "She sits quietly along the sun-warmed edge of a long concrete ocean breakwater, looking away toward the shimmering summer horizon with her palms pressed lightly against the pale rough stone. A small woven canvas tote, a half-drunk glass lemonade bottle, and a folded linen cloth rest cleanly beside her knee. White sea-salt crust, damp splash marks, and a tiny dried crab shell dot the weathered ledge along the water drop. Sparkling turquoise waves splash gently on the left, concrete tetrapods tumble down the right side, and towering white cumulus clouds fill the vast blue sky background. Crisp brilliant summer sunlight creates clean high-key contrast as fine sea spray sparkles across a low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "seawall",
-      "breakwater",
-      "ocean",
-      "horizon",
-      "waves",
-      "straw hat",
-      "holding hat",
-      "fluttering",
-      "sunlight",
-      "water glare",
-      "wide shot"
+      "sitting on ledge",
+      "looking away",
+      "off-camera gaze",
+      "palms on stone",
+      "concrete breakwater",
+      "woven canvas tote",
+      "lemonade bottle",
+      "folded linen cloth",
+      "salt crust",
+      "weathered concrete",
+      "turquoise waves",
+      "ocean horizon",
+      "concrete tetrapods",
+      "cumulus clouds",
+      "blue summer sky",
+      "sparkling water",
+      "sea spray",
+      "bright sunlight",
+      "high-key daylight",
+      "crisp shadows",
+      "summer breeze",
+      "solitude mood",
+      "island coast",
+      "photo background",
+      "realistic sea",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "vast landscape"
     ],
-    "animaCaption": "Sparkling sea glare and ocean wind whip her white sundress along the edge of the seawall.",
+    "animaCaption": "Sitting on the warm ledge of a long concrete breakwater, she looks away toward the shimmering horizon with palms resting on the stone. A woven canvas tote, a lemonade bottle, and a folded linen cloth sit beside her. Salt crust, faint splash stains, and rough concrete texture edge the seawall. Turquoise waves lap the left, weathered tetrapods line the right, and giant summer clouds fill the rear sky. Bright coastal sunlight illuminates sea spray in a serene low-angle candid wide shot.",
     "characterId": "naruse_shiroha",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.89,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven canvas tote and glass lemonade bottle resting on concrete ledge",
+        "bbox": [
+          0.64,
+          0.63,
+          0.89,
+          0.84
+        ]
+      },
+      {
+        "caption": "weathered gray concrete tetrapods lining the right coastal edge",
+        "bbox": [
+          0.46,
+          0.68,
+          0.88,
+          0.96
+        ]
+      },
+      {
+        "caption": "glittering turquoise ocean waves meeting towering summer cumulus clouds",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.3
+        ]
+      }
+    ]
   }
 }

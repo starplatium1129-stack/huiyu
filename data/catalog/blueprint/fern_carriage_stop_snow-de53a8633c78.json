@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "fern_carriage_stop_snow",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 125,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "fern_carriage_stop_snow",
-    "title": "菲伦 · 驿站雪中",
+    "title": "菲伦 · 雪中驿站的温热汤罐",
     "category": "奇幻",
     "characterId": "fern_frieren",
     "outfitId": "winter_coat",
     "adult": false,
-    "description": "漫天飞雪的驿站木屋屋檐下，菲伦双手捧着热气腾腾的瓦罐热汤，轻轻呵出的白雾在冷风中飘散。她将热汤递向冻得发抖的你，眼神温和如长姐——「天太冷了，先喝一口热汤暖暖身子吧。马车还要等暴风雪停歇后才会出发。」",
-    "location": "雪中驿站",
-    "action": "屋檐下双手托住热汤陶罐递向同行者，围巾抵御冷风，等待雪停发车",
+    "description": "冬日飘雪的奇幻木质驿站屋檐下，她安静坐在长木凳上双手捧着温热陶罐，静静望向屋檐外纷扬落雪。",
+    "location": "雪中木质驿站温暖屋檐长凳旁",
+    "action": "安静坐于木质长凳上，双手拢着冒热气的陶罐望向檐外飘雪。",
     "timeOfDay": "day",
-    "lighting": "overcast",
-    "camera": "medium_portrait",
-    "mood": "恬淡平静",
+    "lighting": "驿站门灯暖黄光芒映照飞雪，与外面冷蓝雪原形成柔和暖意。",
+    "camera": "略低角度四分之三广角抓拍，马车与雪松隐入风雪远景。",
+    "mood": "沉静、温馨、冬日旅途中的片刻慰藉。",
     "sceneTags": [
       "carriage_stop",
       "wooden_eaves",
@@ -34,24 +34,73 @@
       "warm_lantern",
       "medium_shot"
     ],
-    "promptProse": "Under the carriage stop's eaves, she offers the soup pot level in both hands toward the viewer; lantern light catches the rising steam against the cold, snow-filled daylight.",
+    "promptProse": "She sits composed on a thick timber bench beneath the eaves of a snowy waystation, cradling a steaming earthenware soup pot with both hands while looking out at drifting winter flakes. On the weathered plank seat beside her rest a wooden ladle, a folded linen cloth, and a dark travel pack dusted with fresh powder. Realistic winter travel details gather close by, including wet damp prints melting near the porch step, hanging icicles along the shingle rim, and wisps of fragrant steam curling upward. To the left sits a flickering wrought-iron porch lantern warming piled firewood, while snow-covered evergreen pines and a halted wooden carriage fade into white flurry across the background right. Golden lantern glow clashes warmly against blue snow shadows as wind swirls loose snowflakes across the eaves, captured in a low-angle three-quarter view, candid shot with atmospheric depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "holding pot",
-      "soup",
-      "steam",
-      "shelter",
-      "snow",
-      "lantern",
-      "medium shot",
-      "both hands",
-      "offering soup",
-      "eaves",
-      "snowy daylight"
+      "snowy waystation",
+      "timber bench",
+      "sitting calmly",
+      "looking out at snow",
+      "earthenware soup pot",
+      "rising soup steam",
+      "wooden ladle",
+      "folded linen cloth",
+      "travel pack",
+      "hanging icicles",
+      "melting porch water",
+      "stacked firewood",
+      "iron porch lantern",
+      "snow-covered pines",
+      "wooden carriage",
+      "drifting snowflakes",
+      "golden lantern glow",
+      "cool blue snow shadows",
+      "winter travel mood",
+      "fantasy roadside",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "cozy warmth",
+      "warm cool contrast",
+      "natural wood grain",
+      "soft snowfall"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
-    "animaCaption": "She holds the soup pot level toward the viewer beneath the eaves."
+    "recommendedSize": "1536x960",
+    "animaCaption": "She sits calmly on a timber bench beneath snowy waystation eaves, holding a warm soup pot while watching drifting snow. A wooden ladle, a folded linen cloth, and a powder-dusted travel pack sit cleanly beside her. Wet porch prints, hanging icicles, and warm soup steam lend crisp authentic winter realism. A glowing iron lantern warms stacked firewood left, while snow-covered pines and a wooden carriage fade right. Golden lantern warmth balances cool blue snow shadows in swirling flakes, shot in a low-angle candid wide angle.",
+    "mossCharacterBox": [
+      0.17,
+      0.27,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "flickering wrought-iron porch lantern warming stacked firewood",
+        "bbox": [
+          0.24,
+          0.04,
+          0.62,
+          0.22
+        ]
+      },
+      {
+        "caption": "halted wooden carriage parked softly amidst snowy pines",
+        "bbox": [
+          0.34,
+          0.64,
+          0.68,
+          0.92
+        ]
+      },
+      {
+        "caption": "folded linen cloth and wooden ladle resting on timber bench",
+        "bbox": [
+          0.64,
+          0.58,
+          0.8,
+          0.78
+        ]
+      }
+    ]
   }
 }

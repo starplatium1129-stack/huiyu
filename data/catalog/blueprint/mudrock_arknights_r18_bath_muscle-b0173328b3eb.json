@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_r18_bath_muscle",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 583,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:35:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
   "data": {
-    "action": "单膝跪在石池边，一手提木桶朝抬起的大腿浇水，另一手顺着水流，身后装甲放在干燥处",
+    "action": "单膝跪在石池边缘，一手提着木水桶，低头注视水流落入石槽",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "medium shot, side view",
+    "camera": "略低的四分之三广角取景，凸显石池轮廓与木桶水流的质感，宽画幅",
     "category": "成人",
     "characterId": "mudrock_arknights",
-    "description": "水雾弥漫的淋浴间内，滚烫的热水冲刷着泥岩被汗水打湿的银发。水珠沿着她线条紧致优美、充满健康力量感的身躯流淌而下。她转过身用手臂半遮着胸前饱满的雪峰——「战斗后的身体总是充满肌肉酸痛……博士，能进来帮我放松一下紧绷的肌肉吗？」",
+    "description": "粗犷沉静的石池整备间内，她单膝跪在温热石池边，俯身用木勺舀起温水清洗溅落的水痕。",
     "id": "mudrock_arknights_r18_bath_muscle",
     "kreaStyleHint": "",
-    "lighting": "warm steam light",
-    "location": "罗德岛整备间淋浴",
-    "mood": "松弛舒展",
+    "lighting": "暖黄工矿壁灯穿透蒸腾水汽，照亮深灰石壁与水滴高光",
+    "location": "整备间石砌淋浴区，干燥石台一侧安静摆放着厚重金属护具箱",
+    "mood": "沉稳、质朴、充满力量与安静的休憩感",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -26,20 +26,36 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "Mudrock pours water over her raised thigh from a wooden bucket, following the stream with her free hand while her armor stays dry behind her.",
+    "promptProse": "She kneels on one knee beside the edge of a carved dark stone bath basin, lifting a damp cedar bucket slightly while looking down at warm water spilling over the slate rim. A heavy wooden ladle floats gently inside the clear basin beside a coarse bar of soap resting on a ribbed ceramic tray. Wet footprints, dark puddle sheen, and a folded linen cloth clutter the dry stone bench nearby alongside a coiled hose. Rugged bolted metal storage crates and neatly stowed gear boxes sit high and dry along the left wall, while steam-clouded pipes and frosted industrial glass recede into the dim right background. Warm amber work lamps cut through cool slate shadows as falling water ripples across a slightly low three-quarter candid wide shot with rich depth of field.",
     "promptTokens": [
-      "adult",
-      "nude",
-      "muscular",
       "kneeling",
-      "knee up",
-      "wooden bucket",
-      "hand between legs",
-      "steam",
-      "stone bath",
-      "warm lighting"
+      "crouching",
+      "looking down",
+      "off-camera gaze",
+      "dark stone basin",
+      "cedar wooden bucket",
+      "warm water",
+      "pouring water",
+      "wooden ladle",
+      "ceramic soap tray",
+      "folded linen cloth",
+      "wet slate floor",
+      "coiled rubber hose",
+      "metal storage crates",
+      "industrial pipes",
+      "frosted glass",
+      "rising steam",
+      "amber wall lamps",
+      "cool slate shadows",
+      "rough stone wall",
+      "slightly low angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "quiet utility room",
+      "cinematic contrast"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -50,7 +66,42 @@
       "horns"
     ],
     "timeOfDay": "夜晚",
-    "title": "泥岩 · 整备间浴水",
-    "animaCaption": "Kneeling nude by the stone bath with one knee up, she tips a wooden bucket over her muscular thigh while her free hand slides between her legs. Warm steam clings to her bare nipples and pussy, her armor dry behind her."
+    "title": "泥岩 · 整备间石池浴水",
+    "animaCaption": "She kneels beside a dark stone wash basin, steadying a wet wooden bucket while looking down at pouring warm water. A floating cedar ladle and a ceramic soap tray rest neatly by the rim. Damp patches, a coiled hose, and a folded linen cloth clutter the adjacent stone bench. Heavy metal storage crates sit stacked safely along the dry left wall while industrial pipes and frosted glass soften behind steam on the right. Warm amber wall lamps contrast with cool dark slate as water droplets glisten in a slightly low three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.28,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "heavy bolted metal crates stacked on dry shelf",
+        "bbox": [
+          0.16,
+          0.06,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "cedar wooden bucket pouring water near basin",
+        "bbox": [
+          0.58,
+          0.64,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "frosted industrial window and steamy steel pipes",
+        "bbox": [
+          0.09,
+          0.68,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

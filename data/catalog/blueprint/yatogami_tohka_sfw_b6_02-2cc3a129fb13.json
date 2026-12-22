@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "yatogami_tohka_sfw_b6_02",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 85,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "yatogami_tohka_sfw_b6_02",
-    "title": "夜刀神十香 · 第一次的章鱼烧",
+    "title": "夜刀神十香 · 夏祭章鱼烧初尝",
     "category": "日常生活",
     "characterId": "yatogami_tohka",
     "outfitId": "sfw_festival",
-    "description": "祭典摊位，她对着章鱼烧又吹又扇，被烫得直呼气却舍不得吐出来；终于咽下去后高举竹签宣布「人类的食物是宝物」，是最典型的十香式感动。",
-    "location": "夏祭章鱼烧摊",
-    "action": "祭典摊位，她对着章鱼烧又吹又扇，被烫得直呼气却舍不得吐出来",
+    "description": "热闹的夜间夏祭摊位前，她安坐在木制长凳上，低头轻轻吹凉竹签上的滚烫章鱼烧，眼眸满是新奇欢喜。",
+    "location": "夜间夏祭暖灯章鱼烧木摊前",
+    "action": "坐在木凳上低头轻吹竹签挑起的滚烫章鱼烧，神态灿烂期待",
     "timeOfDay": "傍晚或夜间",
-    "lighting": "lantern",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "摊位暖红灯笼光芒温暖热烈，映照夜晚人潮与热气",
+    "camera": "略低斜侧广角，前景灯笼与纸船柔和虚化",
+    "mood": "热闹欢快",
     "sceneTags": [
       "festival",
       "takoyaki",
@@ -30,21 +30,37 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "Holding the tray in one hand and a bamboo pick in the other, she blows on the hot takoyaki bite beneath the festival lanterns.",
+    "promptProse": "She sits eagerly on a wooden stool beside a lively summer festival stall at night, looking down carefully while gently blowing cool air onto a steaming takoyaki ball balanced on a bamboo pick. In the foreground, a curved wooden boat tray holds sizzling golden takoyaki topped with dancing bonito flakes, alongside a small bottle of savory dark sauce and paper napkins. Festive clutter includes scattered wooden toothpicks in a tin cup, stray droplets of sauce on the dark counter edge, and glowing paper fan menus pinned beneath warm bulbs. Bright crimson lanterns and a cast-iron griddle steam softly along the left, while blurred festival silhouettes and twinkling string lights dissolve into the right background. Rich golden lantern glow clashes against deep indigo night skies as wispy steam curls upward, framed in a slightly low three-quarter candid wide shot with festive bokeh.",
     "promptTokens": [
-      "takoyaki",
+      "sitting on stool",
+      "looking down",
+      "summer festival stall",
+      "takoyaki tray",
       "bamboo pick",
-      "festival",
-      "medium shot",
-      "holding tray",
-      "blowing",
-      "steam",
-      "puffed cheeks",
-      "lantern light",
-      "night"
+      "rising steam",
+      "bonito flakes",
+      "sauce bottle",
+      "paper napkins",
+      "toothpick tin cup",
+      "paper menus",
+      "wooden counter",
+      "crimson paper lanterns",
+      "cast-iron griddle",
+      "festival string lights",
+      "distant blurred crowd",
+      "warm amber glow",
+      "indigo night sky",
+      "festive bokeh",
+      "steam highlights",
+      "color contrast",
+      "slightly low three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "lively joyful mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -52,6 +68,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand holds the tray while the other holds the pick as she blows on the hot bite."
+    "animaCaption": "She sits on a wooden stool at a summer festival stall, looking down to blow cool air onto steaming takoyaki. A wooden boat tray, dancing bonito flakes, and a dark sauce bottle rest along the foreground counter. Wooden toothpicks in a tin cup, sauce spots, and pinned paper menus add cheerful stall clutter. Crimson lanterns and a sizzling griddle shine on the left, while distant festival lights blur in the right background. Warm lantern glow contrasts with dark night skies as steam rises in a slightly low three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a wooden boat tray filled with steaming golden takoyaki",
+        "bbox": [
+          0.58,
+          0.4,
+          0.86,
+          0.68
+        ]
+      },
+      {
+        "caption": "glowing crimson paper lanterns above the left food stall",
+        "bbox": [
+          0.06,
+          0.04,
+          0.48,
+          0.28
+        ]
+      },
+      {
+        "caption": "a sizzling iron griddle releasing soft wisps of steam",
+        "bbox": [
+          0.52,
+          0.06,
+          0.86,
+          0.3
+        ]
+      }
+    ]
   }
 }

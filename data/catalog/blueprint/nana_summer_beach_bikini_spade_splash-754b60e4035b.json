@@ -1,38 +1,56 @@
 {
   "kind": "blueprint",
   "id": "nana_summer_beach_bikini_spade_splash",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1266,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "单脚踢起浪花水花嬉闹，珊瑚粉比基尼衬托紧致身材，小虎牙绽放灿烂笑容",
-    "camera": "full body, three-quarter view, splashing water foreground",
+    "action": "坐在退潮的细白沙滩上，单手挥动彩色小铁铲扬起水花，偏头朝着浪花方向开怀微笑",
+    "camera": "略高角度的斜侧广角抓拍，将绵延海岸线与透明海浪层次收入画面",
     "category": "盛夏海滨",
     "characterId": "nana_asta_deviluke",
     "coverageTags": [
       "summer"
     ],
-    "description": "阳光明媚的热带海岛白沙滩浅水区，碧蓝清澈的波浪层层卷来。娜娜身穿一套亮眼的珊瑚粉分体运动比基尼，虽然身材娇小纤细，但充满青春少女的紧致活力。她单脚轻快地踢起一串晶莹剔透的水珠飞向镜头，小虎牙伴随着欢笑闪烁，爱心尾巴在身后激动拍水，将夏日海滩的热烈气氛推至顶点。",
+    "description": "热带海岛细白沙滩与蔚蓝浅浪之间，她坐在湿润沙地上扬起小铲子拨溅起洁白浪花，偏过头望向翻涌的亮蓝色海水。",
     "id": "nana_summer_beach_bikini_spade_splash",
-    "lighting": "澄澈热带阳光直射与海面跳跃的耀眼水纹光斑",
-    "location": "热带海岛细白沙滩浅海浪花间",
-    "mood": "元气活力",
+    "lighting": "正午炽热通透的热带阳光，浅海泡沫与飞溅水滴闪耀刺目白光",
+    "location": "热带海岛细白沙滩与清澈浅海浪花间",
+    "mood": "充满活力、明亮炽热且洋溢夏日欢乐的海滨",
     "negativeTokens": [],
     "outfitId": "summer_bikini",
-    "promptProse": "Nana kicks water toward the viewer with one foot planted, sunlight catching the splash; her tail leaves a small ripple behind.",
+    "promptProse": "Sitting energetically along the glistening wet shoreline of a tropical island beach, she looks to the side with a bright smile while scooping up a sparkling splash of foaming surf. A small plastic beach spade and a tiny sandcastle ridge sit right beside her hand in the damp white sand. Casual coastal clutter includes a slightly buried conch shell, a bright orange bucket tipped sideways, and a pair of rounded driftwood sticks marking the tide line. To the left, emerald palm fronds sway above bright white dry sand dunes, while to the right layered cerulean waves roll gently toward a distant coral reef under crisp tropical clouds. Intense noon sunlight turns airborne water droplets into radiant bursts of white above deep turquoise shadows, captured in a slightly elevated three-quarter candid wide shot with bright depth of field.",
     "promptTokens": [
-      "laughing",
-      "kicking",
-      "splash",
-      "shallow water",
-      "beach",
-      "summer",
-      "full body",
-      "sunlight",
-      "water ripples"
+      "tropical beach",
+      "white sand",
+      "shallow waves",
+      "sitting on sand",
+      "looking to the side",
+      "water splash",
+      "plastic spade",
+      "sandcastle",
+      "conch shell",
+      "orange bucket",
+      "driftwood",
+      "palm fronds",
+      "sand dunes",
+      "coral reef",
+      "cerulean ocean",
+      "foam surf",
+      "water droplets",
+      "noon sunlight",
+      "tropical clouds",
+      "vivid turquoise",
+      "bright contrast",
+      "slightly elevated",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "playful mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "beach",
       "ocean_waves",
@@ -44,9 +62,44 @@
       "athletic"
     ],
     "timeOfDay": "正午",
-    "title": "娜娜 · 蔚蓝浪花的珊瑚粉活力踢水",
+    "title": "娜娜 · 蔚蓝浪花的浅滩欢笑",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "One foot stays planted while the other kicks water toward the viewer, her tail leaving a ripple behind."
+    "animaCaption": "Sitting along the wet shoreline of a tropical beach, she looks sideways with a bright smile while scooping a sparkling splash of surf. A small plastic spade and a sandcastle ridge rest in damp sand beside her. A conch shell, a tipped orange bucket, and driftwood sticks clutter the tide line. Palm fronds sway above dry dunes on the left, while cerulean waves roll from a coral reef on the right. Intense noon sunlight catches airborne water droplets over turquoise shadows, framed in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "sparkling splash of foaming ocean surf",
+        "bbox": [
+          0.54,
+          0.62,
+          0.78,
+          0.82
+        ]
+      },
+      {
+        "caption": "orange beach bucket and plastic spade",
+        "bbox": [
+          0.68,
+          0.14,
+          0.88,
+          0.32
+        ]
+      },
+      {
+        "caption": "emerald palm fronds over white dunes",
+        "bbox": [
+          0.06,
+          0.02,
+          0.42,
+          0.24
+        ]
+      }
+    ]
   }
 }

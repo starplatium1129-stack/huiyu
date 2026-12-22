@@ -1,42 +1,92 @@
 {
   "kind": "blueprint",
   "id": "kurisu_manseibashi_autumn_sunset_walk",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2323,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kurisu_manseibashi_autumn_sunset_walk",
     "characterId": "makise_kurisu",
     "outfitId": "tokyo_date_turtleneck",
-    "title": "牧濑红莉栖 · 万世桥畔的秋日私语",
+    "title": "牧濑红莉栖 · 万世桥畔秋日暮色",
     "category": "假日出行",
-    "description": "秋叶原车站旁的长风吹乱了她的发梢。红莉栖双手插在高领毛衣的口袋里，停在桥栏前看着电车驶过。当掌心被悄悄握住的瞬间，她睫毛轻颤，没有把手抽开。",
-    "recommendedSize": "832x1216",
-    "location": "historic brick arch bridge over Kanda River with passing commuter trains",
-    "action": "当掌心被悄悄握住的瞬间，她睫毛轻颤，没有把手抽开",
+    "description": "秋日夕阳染红神田川水面的复古红砖拱桥旁，她轻倚在石质栏杆边，侧目望着缓缓驶过的电车与河面金波。",
+    "recommendedSize": "1536x960",
+    "location": "电车驶过的神田川红砖拱桥河畔",
+    "action": "单手轻扶红砖拱桥栏杆侧倚，侧头望向河面落日与驶过电车",
     "timeOfDay": "sunset",
-    "lighting": "dazzling orange-gold dusk sunlight reflecting on river waves and red brickwork",
-    "camera": "cowboy_shot",
-    "mood": "温存与幽微",
-    "promptProse": "Standing on an autumn bridge during golden hour, Kurisu looks down at intertwined hands with soft flushed cheeks as commuter trains cross in the distance.",
+    "lighting": "温润秋日夕照映亮复古红砖与粼粼水波，晚风轻拂",
+    "camera": "略低斜侧广角，红砖拱门延伸构图",
+    "mood": "知性温柔",
+    "promptProse": "She leans lightly against the stone parapet of a historic red-brick arch bridge overlooking a calm Tokyo canal at autumn sunset, looking away toward a passing commuter train reflecting warmly across the golden water. In the foreground, weathered terracotta masonry, two fallen amber maple leaves resting on the stone coping, and a warm paper cup of coffee catch low amber rays. Authentic riverside details include soft ripples fanning along moss-rimmed bridge piers, tiny iron bolts darkened by age, and a quiet bicycle parked beside the distant rail fence. Curving brick railway arches anchor the left edge, while glittering urban offices and crimson autumn clouds line the right background horizon. Warm burnt-orange sunset glow balances cool indigo water shadows as light breeze skims the river, captured in a slightly low three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "bridge",
-      "railing",
-      "train tracks",
-      "sunset",
-      "golden hour",
-      "holding hands",
-      "blush",
-      "autumn leaves",
-      "wind blown hair",
-      "cowboy shot"
+      "leaning against parapet",
+      "looking away",
+      "red-brick arch bridge",
+      "stone parapet",
+      "passing commuter train",
+      "calm canal water",
+      "fallen maple leaves",
+      "paper coffee cup",
+      "terracotta brickwork",
+      "mossy bridge piers",
+      "water ripples",
+      "iron bolts",
+      "brick railway arches",
+      "distant city offices",
+      "autumn sunset clouds",
+      "evening breeze",
+      "burnt-orange sunlight",
+      "indigo water shadows",
+      "golden water reflections",
+      "slightly low three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "nostalgic autumn mood",
+      "aged masonry",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Kurisu standing on a Tokyo bridge at sunset holding hands with windblown hair.",
+    "animaCaption": "She leans against a historic red-brick bridge parapet at sunset, looking away toward a passing commuter train. Weathered terracotta brick, two fallen maple leaves, and a warm paper coffee cup rest in the foreground. Soft canal ripples, mossy stone piers, and aged iron bolts texture the peaceful autumn riverside. Curving brick arches frame the left, while glowing offices and crimson clouds fill the right background. Burnt-orange sunset light meets cool indigo shadows in a slightly low three-quarter candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.86,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "historic red-brick railway arches rising along the left",
+        "bbox": [
+          0.06,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "a warm paper coffee cup beside fallen autumn maple leaves",
+        "bbox": [
+          0.6,
+          0.14,
+          0.84,
+          0.34
+        ]
+      },
+      {
+        "caption": "a passing commuter train reflected over golden canal water",
+        "bbox": [
+          0.22,
+          0.54,
+          0.78,
+          0.98
+        ]
+      }
+    ]
   }
 }

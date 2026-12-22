@@ -1,40 +1,54 @@
 {
   "kind": "blueprint",
   "id": "iori_summer_beach_tanlines_patrol",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 926,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "站在海浪浅水区单手叉腰，另一手扛着特制水枪，微抬下巴傲娇侧视",
-    "camera": "cowboy shot, low angle",
+    "action": "坐在湿润浅海礁石上侧头望向蔚蓝海浪，轻扶身旁特制水枪",
+    "camera": "略低斜侧广角，前景浪花与贝壳清晰",
     "category": "海滨度假",
     "characterId": "shiromi_iori",
     "coverageTags": [
       "daily"
     ],
-    "description": "阳光炽热的蔚蓝海滩上，白色的浪花拍打着金色细沙。伊织穿着惹眼的黑白绑带比基尼，戴着遮阳镜，小麦色的肌肤在阳光下闪耀着健康的光泽，身上清晰的浅色晒痕更是诱人至极。她手里端着特制水枪，有些害羞地叉着腰巡视——「看什么看！我可是在认真执行海滩风纪巡逻！才不是特意穿泳装给老师看的……！」",
+    "description": "正午骄阳闪耀的海滨浅水滩头，她惬意坐在被海浪打湿的平滑礁石上，侧目望向蔚蓝海面与身旁鲜艳的玩具水枪。",
     "id": "iori_summer_beach_tanlines_patrol",
-    "lighting": "明媚阳光直射与碧蓝海水反射光",
-    "location": "学园都市海滨沙滩浅水区",
-    "mood": "热烈傲娇",
+    "lighting": "明朗正午阳光洒满海面与细白沙滩，水波折射耀眼碎金光点",
+    "location": "正午阳光灿烂的海滨沙滩浅水区",
+    "mood": "明快骄阳",
     "negativeTokens": [],
     "outfitId": "swimsuit",
-    "promptProse": "In shallow surf, she rests one hand on her hip, water gun over the opposite shoulder and sunglasses pushed up; sea reflections light her face.",
+    "promptProse": "She perches casually on a smooth wave-washed boulder along a sunlit sandy beach at noon, looking away across the sparkling turquoise shallows while resting one hand on a bright plastic water blaster. In the foreground, frothy white surf curls over golden wet sand scattered with tiny seashells, smooth pebbles, and bright lens-flare reflections across clear water. Lively seaside details include a colorful folded beach umbrella resting open up the shore, a small plastic bucket tipped sideways, and drifting sea foam tracing jagged tide lines. Bright green coastal cliffs rise gently along the left distance, while shimmering open ocean waves and fluffy white clouds fill the right background sky. Crisp midday sunlight contrasts against cool translucent aquamarine water shadows as ocean breeze flings tiny droplets, framed in a slightly low three-quarter candid wide shot with bright depth of field.",
     "promptTokens": [
-      "water gun",
-      "hand on hip",
-      "sunglasses",
-      "beach",
-      "sunlight",
-      "cowboy shot",
-      "from below",
-      "standing in water",
-      "holding water gun",
-      "dark skin",
-      "water reflection"
+      "perching on boulder",
+      "looking away",
+      "sunny beach",
+      "wave-washed rock",
+      "plastic water blaster",
+      "turquoise shallows",
+      "white sea foam",
+      "wet golden sand",
+      "seashells",
+      "smooth pebbles",
+      "plastic beach bucket",
+      "beach umbrella",
+      "coastal cliffs",
+      "sparkling ocean",
+      "white summer clouds",
+      "splashing droplets",
+      "midday sunlight",
+      "aquamarine water shadows",
+      "bright glare reflections",
+      "refreshing color contrast",
+      "slightly low three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "lively summer mood",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "beach",
       "ocean",
@@ -49,7 +63,42 @@
       "demon_tail"
     ],
     "timeOfDay": "正午",
-    "title": "银镜伊织 · 灼热沙滩的风纪巡查",
-    "animaCaption": "One hand rests on her hip while the water gun balances over the opposite shoulder."
+    "title": "银镜伊织 · 正午海滨浅滩巡察",
+    "animaCaption": "She perches on a smooth wet boulder at a sunlit beach, looking away over turquoise water beside a water blaster. White surf, golden wet sand, seashells, and smooth pebbles decorate the shimmering foreground shoreline. A tilted plastic bucket, open distant beach umbrella, and drifting foam lines enrich the lively coast. Green coastal cliffs frame the left, while sparkling open ocean and white clouds fill the right background. Crisp noon sun meets cool aquamarine shadows in a slightly low three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.86,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "a bright plastic water blaster resting against the wet boulder",
+        "bbox": [
+          0.54,
+          0.14,
+          0.82,
+          0.34
+        ]
+      },
+      {
+        "caption": "sparkling turquoise ocean waves receding toward white clouds",
+        "bbox": [
+          0.1,
+          0.58,
+          0.68,
+          0.98
+        ]
+      },
+      {
+        "caption": "white sea foam and seashells along wet golden sand",
+        "bbox": [
+          0.72,
+          0.36,
+          0.96,
+          0.92
+        ]
+      }
+    ]
   }
 }

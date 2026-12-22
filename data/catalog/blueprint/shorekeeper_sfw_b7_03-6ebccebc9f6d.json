@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shorekeeper_sfw_b7_03",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1641,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "shorekeeper_sfw_b7_03",
-    "title": "守岸人 · 平台上的第一杯热茶",
+    "title": "守岸人 · 临海平台上的第一杯热茶",
     "category": "日常生活",
     "characterId": "shorekeeper",
     "outfitId": "sfw_refined_daily",
-    "description": "临海平台的安全栏内，守岸人穿海蓝针织衫，双手围着一只温热陶杯，低头观察杯口升起的白汽。一只发光蝴蝶停在栏杆上，她慢慢抬眼望过去，像将新的日常感受认真记住。",
-    "location": "临海平台栏内",
-    "action": "捧着热陶杯观察蒸汽，再看向栏杆上的蝴蝶。",
+    "description": "清晨海风拂过的临海石砌平台上，她倚靠栏杆双手捧起热陶杯，安静注视停在石栏上的淡蓝蝴蝶与辽阔海面。",
+    "location": "晨光轻洒的临海石砌平台栏内",
+    "action": "微倚石栏双手轻捧温热陶杯，目光安静转向栏杆上停驻的蝴蝶。",
     "timeOfDay": "morning",
-    "lighting": "soft morning fill light",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常",
+    "lighting": "清透破晓海光柔和铺展，浅金晨曦在海面波纹上跃动闪烁。",
+    "camera": "略微低角度四分之三广角抓拍，海天一线在背景舒展。",
+    "mood": "空灵、安宁、充满海风与晨露气息。",
     "sceneTags": [
       "platform",
       "railing",
@@ -29,23 +29,41 @@
       "morning",
       "medium_shot"
     ],
-    "promptProse": "Shorekeeper warms both hands around a cup on the seaside platform, watching a glowing butterfly on the railing; steam rises in morning light above the calm water.",
+    "promptProse": "She leans against a stone coastal balustrade at dawn, holding a warm handmade ceramic mug in both hands while looking to the side at a tiny luminous butterfly perched on the rail. On the wide stone coping sit a matching earthenware saucer, a folded linen cloth, and a piece of driftwood smoothed round by sea spray. Delicate morning details dot the terrace tiles, including beads of fresh sea dew, a fallen white coastal blossom, and chalky salt marks along the balustrade base. To the left rise curved arches supporting wind chimes, while an endless shimmering azure sea and low golden horizon clouds expand across the background right. Soft sunrise warmth gilds the rising tea steam against cerulean sea shadows as the butterfly flutters its wings lightly, captured in a low-angle three-quarter view, candid wide shot with airy depth of field.",
     "promptTokens": [
-      "cup",
-      "butterfly",
-      "railing",
-      "morning",
-      "medium shot",
-      "holding mug",
-      "both hands",
-      "steam",
-      "looking down",
-      "morning light"
+      "coastal terrace",
+      "pale stone balustrade",
+      "leaning against rail",
+      "looking to the side",
+      "ceramic mug",
+      "perched butterfly",
+      "earthenware saucer",
+      "folded linen cloth",
+      "smooth driftwood",
+      "morning dew",
+      "coastal blossom",
+      "salt residue",
+      "curved stone arches",
+      "wind chimes",
+      "shimmering azure sea",
+      "golden horizon clouds",
+      "sunrise glow",
+      "rising tea steam",
+      "cool sea shadows",
+      "sea breeze",
+      "ethereal atmosphere",
+      "fantasy coast",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "calm solitude",
+      "pastel dawn sky",
+      "clean stone texture"
     ],
     "negativeTokens": [
       "veil"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -53,6 +71,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Both hands warm around the cup as she watches the glowing butterfly on the seaside railing."
+    "animaCaption": "She leans softly against a pale coastal stone rail, holding a ceramic mug while looking sideways at a perched butterfly. An earthenware saucer, a folded linen cloth, and smooth driftwood sit across the wide balustrade ledge. Morning sea dew, a white blossom, and faint salt marks texture the pale stone terrace. Curved white arches rise on the left, while shimmering azure water and golden horizon clouds stretch across the right background. Sunrise light warms delicate tea steam against cool sea tones, framed in a low-angle three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.27,
+      0.89,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "small blue butterfly perched gently on stone balustrade",
+        "bbox": [
+          0.4,
+          0.62,
+          0.54,
+          0.74
+        ]
+      },
+      {
+        "caption": "curved pale stone arch holding delicate wind chimes",
+        "bbox": [
+          0.1,
+          0.03,
+          0.56,
+          0.2
+        ]
+      },
+      {
+        "caption": "folded linen cloth beside smooth driftwood on rail",
+        "bbox": [
+          0.64,
+          0.6,
+          0.78,
+          0.8
+        ]
+      }
+    ]
   }
 }

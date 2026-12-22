@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "ubel_frieren_r18_b6_04",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 136,
   "createdAt": null,
-  "updatedAt": "2026-12-07T07:30:00.000000000+00:00",
+  "updatedAt": "2026-12-22T18:57:48.611975800+00:00",
   "data": {
     "id": "ubel_frieren_r18_b6_04",
-    "title": "尤贝尔 · 迷宫毛毯上的狂气共鸣宣泄",
+    "title": "尤贝尔 · 迷宫营帐里的烛火夜色",
     "category": "私密自持",
     "characterId": "ubel_frieren",
-    "description": "同调了兰托的心智之后。尤贝尔赤裸着仰躺在粗糙的羊毛毯上，绿色马尾散落在沙石间。手指在泛滥的爱液中疯狂抽插，身体因为共鸣到的庞大情感而剧烈抽搐，紫眸失焦流出狂喜的泪水——「原来你的心里……一直藏着这种软弱的感情啊……哈啊……好想要……好想把这颗心完全切碎吞下去……」",
-    "location": "迷宫帐篷内·深夜",
-    "action": "仰卧迷宫营帐内的旅行毯，一手自抚，另一手抓住毯边，背部拱起",
+    "description": "深夜的迷宫营帐内，她慵懒倚靠在旅行毛毯与行囊上，低头凝望摇曳的黄铜提灯与地图上的墨迹。",
+    "location": "幽深迷宫中的帆布营帐毛毯旁",
+    "action": "微仰斜倚毛毯与行囊，指尖轻拽毛毯边缘，目光偏望摇曳灯火。",
     "timeOfDay": "night",
-    "lighting": "帐内低处提灯照亮旅行毯近端，帐布与远侧地面逐渐落入暗部",
-    "camera": "full body, high angle",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "帐内单盏黄铜提灯投出摇晃暖影，帐帘缝隙渗入幽暗石窟冷光。",
+    "camera": "略低角度四分之三广角抓拍，帆布褶皱与灯影强化密闭感。，宽画幅",
+    "mood": "松弛、幽暗、带着些许危险而静谧的迷宫夜息。",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,22 +30,39 @@
       "bare_breasts",
       "pink_nipples"
     ],
-    "promptProse": "Ubel fingers herself on a blanket inside the maze campsite tent, her free hand gripping the blanket edge and her back arched beneath a low lantern's glow.",
+    "promptProse": "She reclines loosely on a thick woven travel blanket inside a quiet dungeon canvas tent, curling one hand into the blanket edge while looking sideways toward a flickering brass lantern. On the uneven stone floor beside her lie a rolled parchment map pinned by pebbles, a leather pouch, and a dented tin canteen catching the amber flame. Authentic camping clutter populates the ground, including a folded linen cloth near her feet, charred incense ash on a flat slate, and stray dry moss blown under the tent flap. To the left hang dark tied canvas flaps parting slightly to reveal damp cavern masonry, while wooden support poles and stacked supply packs recede into shadows across the background right. Flickering golden lantern warmth fights dungeon gloom as warm air drifts past the hanging lamp, captured in a low-angle three-quarter view, candid shot with depth of field.",
     "promptTokens": [
-      "on back",
-      "travel blanket",
-      "tent",
-      "crying",
-      "arched back",
-      "nude",
-      "masturbation",
-      "spread legs",
-      "full body",
-      "hand on blanket",
-      "lantern light"
+      "canvas dungeon tent",
+      "woven travel blanket",
+      "reclining on blanket",
+      "looking to the side",
+      "brass oil lantern",
+      "parchment map",
+      "stone paperweights",
+      "leather pouch",
+      "tin canteen",
+      "folded linen cloth",
+      "incense ash",
+      "cave moss",
+      "tent flap",
+      "damp cavern wall",
+      "wooden tent poles",
+      "stacked supply packs",
+      "flickering amber light",
+      "cool cavern shadows",
+      "chiaroscuro",
+      "rugged texture",
+      "fantasy expedition",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "quiet tension",
+      "warm flame glow",
+      "underground gloom",
+      "natural stone"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -61,6 +78,41 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Lying on her back with her legs parted, her free hand grips the blanket edge inside the campsite tent."
+    "animaCaption": "She reclines on a woven travel blanket inside a canvas dungeon tent, looking sideways at a flickering brass lantern. A rolled parchment map, a leather pouch, and a dented tin canteen rest across the uneven stone floor. A folded linen cloth near her feet, incense ash, and stray cave moss add rugged camp clutter. Parted tent flaps show damp cavern stone on the left, while support poles and packs fill background right. Warm lantern glow clashes with deep cool gloom, framed as a low-angle three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.26,
+      0.87,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "flickering brass oil lantern glowing on uneven dungeon stone",
+        "bbox": [
+          0.46,
+          0.64,
+          0.76,
+          0.82
+        ]
+      },
+      {
+        "caption": "rolled parchment map pinned down with smooth cave pebbles",
+        "bbox": [
+          0.64,
+          0.12,
+          0.82,
+          0.28
+        ]
+      },
+      {
+        "caption": "wooden tent support pole beside stacked canvas supply packs",
+        "bbox": [
+          0.12,
+          0.68,
+          0.56,
+          0.94
+        ]
+      }
+    ]
   }
 }

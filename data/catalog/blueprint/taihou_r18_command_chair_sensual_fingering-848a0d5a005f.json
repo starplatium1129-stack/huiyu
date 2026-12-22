@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "taihou_r18_command_chair_sensual_fingering",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1089,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "taihou_r18_command_chair_sensual_fingering",
-    "title": "大凤 · 指挥官专座上的私密情愫自抚",
+    "title": "大凤 · 深夜指挥室的真皮专座",
     "category": "私密探索",
     "characterId": "taihou_azur",
     "outfitId": "forbidden_banquet",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "夜深人静的提督室内，大凤悄悄坐在还残留着指挥官体温的真皮高背椅上。深红露背晚礼服被轻撩至大腿上方，她一边深情地嗅着椅背上指挥官的外套，一边将修长的手指探入湿热敏感的花径深处轻柔抚摸。纤细指尖在花褶间缓缓摸索，两颊染上浓郁的绯红与水雾——「哈啊……指挥官大人的椅子……残留着这么浓郁的气味……光是坐在这里……大凤的心里就已经被填满了……」",
-    "location": "深夜指挥官办公室高背真皮专座",
-    "action": "坐在指挥官专座上撩裙自抚，手指轻触私处自我探索，深情嗅闻外套娇喘",
+    "description": "深夜万籁俱寂的指挥官办公室里，她安静蜷坐在宽大的高背真皮专座上，指尖轻搭着厚实扶手边缘，目光带着幽深眷恋垂落在桌角静置的怀表上。",
+    "location": "深夜微光的指挥官办公室高背真皮专座",
+    "action": "蜷坐高背真皮座椅轻搭扶手，目光低垂注视桌角怀表。",
     "timeOfDay": "深夜",
-    "lighting": "窗外皎洁月光斜射在真皮皮椅与泛红脸颊上的静谧光晕",
-    "camera": "medium shot, seated intimacy, focus on emotional blushing face, twintails, and lifted gown",
-    "mood": "极乐沉沦",
+    "lighting": "黄铜桌灯散发出浓郁琥珀光晕，高背皮革泛起深沉光泽，窗外港口微蓝",
+    "camera": "略低斜侧广角构图，突出高背真皮椅的环抱感与宽大办公室纵深",
+    "mood": "执着、静谧、充满深夜独自守候的浓郁氛围",
     "sceneTags": [
       "masturbation",
       "fingering",
@@ -31,26 +31,39 @@
       "large_breasts",
       "heavy_blush"
     ],
-    "promptProse": "Taihou presses the Commander's folded jacket to her face while fingering herself beneath her gathered gown in the office chair.",
+    "promptProse": "She curls gracefully inside a tall tufted leather executive chair behind a grand dark desk late at night, resting her fingertips lightly along the padded armrest while looking down toward an open brass pocket watch beside her hand. A glowing warm amber desk lamp, a crystal decanter with a single glass, and a neatly tied bundle of naval logbooks sit cleanly on the lacquered tabletop. A faint reflection of brass instruments glimmers on polished wood, a stray ink blot sits near an old fountain pen, and a delicate red paper fan rests half-folded near the desk blotter. On the left dark mahogany bookshelves frame rolled harbor charts, while wide venetian blinds filter distant cool blue dockyard beacon lights in the right background. Golden lamp glow contrasts with deep leather shadows and cool harbor light, framed in a low-angle three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "backless dress",
-      "black lace trim",
-      "red velvet gown",
-      "stockings",
-      "chair",
-      "holding jacket",
-      "office",
-      "night",
-      "sitting",
-      "jacket against face",
-      "skirt lift",
-      "fingering",
-      "heavy blush",
-      "moonlight",
-      "medium shot"
+      "photo background",
+      "curled up",
+      "in leather chair",
+      "looking down",
+      "off-camera gaze",
+      "executive chair",
+      "tufted leather",
+      "mahogany desk",
+      "pocket watch",
+      "amber desk lamp",
+      "crystal decanter",
+      "naval logbooks",
+      "fountain pen",
+      "red paper fan",
+      "desk blotter",
+      "bookshelves",
+      "harbor charts",
+      "venetian blinds",
+      "dockyard lights",
+      "dust motes",
+      "golden lamp glow",
+      "deep leather shadows",
+      "cool blue night",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "moody office"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -61,6 +74,41 @@
       "hand under clothes"
     ],
     "nsfwProse": "",
-    "animaCaption": "She presses the folded jacket to her face from the office chair, the gown gathered over her knees."
+    "animaCaption": "She curls inside a tall leather executive chair late at night, looking down at a brass pocket watch. An amber desk lamp, a crystal decanter, and tied logbooks rest cleanly on dark wood. Brass instrument reflections, a fountain pen, and a folded red fan mark the tidy desk edge. Mahogany shelves hold harbor charts left, while blinds filter blue dock lights rightward. Rich golden light meets deep leather shadows in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "amber desk lamp and crystal decanter on dark tabletop",
+        "bbox": [
+          0.46,
+          0.04,
+          0.8,
+          0.28
+        ]
+      },
+      {
+        "caption": "venetian blinds filtering distant blue harbor lights",
+        "bbox": [
+          0.1,
+          0.68,
+          0.64,
+          0.96
+        ]
+      },
+      {
+        "caption": "open brass pocket watch and folded red fan",
+        "bbox": [
+          0.64,
+          0.56,
+          0.84,
+          0.82
+        ]
+      }
+    ]
   }
 }

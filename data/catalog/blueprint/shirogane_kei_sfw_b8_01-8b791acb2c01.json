@@ -1,47 +1,61 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_sfw_b8_01",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1411,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "清晨五点半的住宅区，她骑着自行车穿梭在还亮着路灯的街道，车筐里整齐码着卷好的报纸",
+    "action": "微弯腰斜倚自行车把，双手整理前筐报纸，目光低垂注视信箱。",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot",
+    "camera": "低角度斜侧广角抓拍，纵向延伸的住宅巷道带来空间纵深",
     "category": "日常生活",
     "characterId": "shirogane_kei",
     "coverageTags": [
       "iconic",
       "daily"
     ],
-    "description": "清晨五点半的住宅区，她骑着自行车穿梭在还亮着路灯的街道，车筐里整齐码着卷好的报纸；呼出的白气与渐亮的天色，是她不为人知的日常开头。",
+    "description": "清晨五点半的住宅区安静无声，她斜倚在停稳的自行车旁整理前筐里成卷的报纸，目光专注落在手中待投递的金属信箱上。",
     "id": "shirogane_kei_sfw_b8_01",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "dawn",
-    "location": "清晨住宅区报箱旁",
-    "mood": "自然日常",
+    "lighting": "破晓前的蓝调晨光与暖橘色街灯交织，水泥墙面泛起微弱露水反光",
+    "location": "路灯未熄的清晨住宅区报箱旁",
+    "mood": "清醒、微寒、带着晨间烟火气",
     "negativeTokens": [],
     "outfitId": "sfw_delivery",
-    "promptProse": "Kei pedals down the residential street with newspapers in the front basket, her breath visible beneath the remaining streetlights.",
+    "promptProse": "She leans against the curved handlebar of a parked commuter bicycle beside a row of suburban mailboxes, looking down as she lifts a neatly rolled newspaper bound with a thin paper band. A wire front basket packed with extra folded bundles, a brushed steel letterbox mounted on a low brick post, and a clipped route sheet sit right beside her hand. Morning dew glints on painted curb stones, a stray milk crate rests by a garden gate, and faint tire tracks curve through damp concrete shadows. On the left a trimmed hedge lines pale stucco houses under glowing amber streetlamps, while the narrow paved lane bends rightward toward a pastel pre-dawn horizon in the background. Crisp blue-hour light balances warm tungsten streetlamp pools as a light breeze flutters loose newsprint corners, framed in a low-angle three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "riding bicycle",
-      "bicycle basket",
-      "newspapers",
-      "residential street",
-      "visible breath",
-      "determined expression",
-      "dawn",
-      "cool dawn light",
-      "streetlights",
-      "medium shot",
+      "photo background",
+      "leaning on bicycle",
+      "looking down",
+      "off-camera gaze",
+      "commuter bicycle",
+      "wire basket",
+      "rolled newspapers",
+      "steel mailbox",
+      "brick post",
+      "route sheet",
+      "morning dew",
+      "milk crate",
+      "garden gate",
+      "concrete lane",
+      "trimmed hedge",
+      "stucco house",
+      "streetlamp",
+      "blue hour",
+      "pre-dawn sky",
+      "amber light",
+      "cool shadows",
+      "tire tracks",
+      "fluttering paper",
+      "low angle",
       "three-quarter view",
-      "depth of field"
+      "wide shot",
+      "depth of field",
+      "candid framing"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "bicycle",
@@ -58,6 +72,41 @@
     ],
     "timeOfDay": "清晨",
     "title": "白银圭 · 清晨的报纸配送路线",
-    "animaCaption": "Pedaling down the quiet residential street with neatly rolled newspapers filling her front basket, she exhales a thin plume of breath in the chilly air. Fading streetlights and pale dawn light guide her morning route."
+    "animaCaption": "She leans against a parked bicycle beside suburban mailboxes, looking down at a rolled newspaper in her hand. A wire basket holds stacked paper bundles beside a steel letterbox and a clipped route sheet. Morning dew coats the curb near a milk crate and damp tire tracks across concrete. Hedges and stucco houses line the left under amber lamps while the lane curves toward dawn on the right. Cool blue-hour light meets warm streetlamps in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wire bicycle basket packed with rolled newspapers",
+        "bbox": [
+          0.36,
+          0.44,
+          0.62,
+          0.68
+        ]
+      },
+      {
+        "caption": "brushed steel letterbox mounted on brick post",
+        "bbox": [
+          0.34,
+          0.08,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "glowing amber streetlamp over narrow dawn lane",
+        "bbox": [
+          0.1,
+          0.7,
+          0.56,
+          0.88
+        ]
+      }
+    ]
   }
 }

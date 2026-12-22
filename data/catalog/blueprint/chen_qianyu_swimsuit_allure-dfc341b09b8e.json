@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3403,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "chen_qianyu_swimsuit_allure",
     "characterId": "chen_qianyu",
@@ -14,21 +14,21 @@
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
     "outfitId": "endfield_tactical_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "title": "陈千语 · 碎石海湾的战术涉水演练",
-    "action": "单脚踩在半淹没的黑色潮石上保持核心平衡，双臂虚握呈格斗架势，凌厉黑发在湿润海风中猎猎作响",
-    "location": "地貌奇峻的黑色火山玄武岩碎石滩与浪花拍岸区",
+    "title": "玄武岩碎石滩的清晨涉水",
+    "action": "半蹲在半淹没的黑色潮石上保持平衡，双手虚握，目光锐利望向远方浪峰",
+    "location": "黑色火山玄武岩碎石海湾",
     "timeOfDay": "清晨",
-    "lighting": "清冷料峭的灰蓝晨光穿过薄雾，给湿滑礁石与健美身躯覆上一层冷冽的高反差质感",
-    "camera": "medium full shot, low angle, dynamic combat-stance framing, high-energy realism",
-    "mood": "锐意进取、严谨专注与新锐开拓者的坚毅",
-    "description": "火山石海滩的浪涛轰鸣不断。陈千语踏在湿滑的玄武岩上，重心沉稳如钉，灰黑相间的机能泳衣紧贴肌肤，展现出毫无赘肉的爆发性体魄。她深吸了一口带着咸味的冷冽海雾，利落地收式站定，向走来的管理员致意——「水流阻力是常规地面的三倍以上，这片浅滩非常适合作为近战下盘训练场。管理员，我已经完成了热身，随时可以配合您进行下一阶段的水域侦查。」",
+    "lighting": "破晓金光穿过淡紫云层，在黑亮湿石与雪白浪花上拉出硬朗轮廓",
+    "camera": "略低的斜侧三分之四广角抓拍，动态海浪景深",
+    "mood": "飒爽、坚毅、充满张力的清晨海湾",
+    "description": "清晨薄雾微散的黑色火山碎石海湾，她半蹲在被海浪打湿的玄武岩潮石上，双手虚握保持平衡，侧脸迎向呼啸而来的海风。",
     "sceneTags": [
       "volcanic_beach",
       "basalt_rocks",
@@ -40,22 +40,70 @@
       "disciplined"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "chen qianyu (arknights)",
-      "dragon horns",
-      "charcoal bikini",
-      "orange straps",
-      "standing on sea rock",
-      "combat stance",
-      "crashing waves",
-      "misty dawn lighting",
-      "firm athletic body",
-      "disciplined expression",
-      "depth of field",
-      "cinematic lighting"
+      "crouching on boulder",
+      "balancing pose",
+      "looking away",
+      "focused gaze",
+      "volcanic basalt cove",
+      "black wet rocks",
+      "crashing seafoam",
+      "incoming waves",
+      "tide pool pebbles",
+      "barnacles",
+      "driftwood",
+      "coiled rope",
+      "shell fragments",
+      "steep basalt cliffs",
+      "open ocean horizon",
+      "sunrise clouds",
+      "sea spray",
+      "golden dawn light",
+      "slate-blue shadows",
+      "sharp rim highlights",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "morning breeze",
+      "photo background",
+      "coastal energy"
     ],
-    "promptProse": "Chen Qianyu balances with martial poise upon a wave-lashed basalt reef in her tactical charcoal and hazard-orange swimsuit, meeting the morning sea spray with steady, unwavering discipline.",
-    "animaCaption": "Cold dawn sea mist swirls around the dark volcanic reef as the determined young operator finishes her morning drills."
+    "promptProse": "She crouches sharply on a wave-washed black basalt boulder along a rugged volcanic cove, balancing smoothly with open palms hovering near her knees while looking away toward the incoming white surf. Crashing seafoam swirls around glistening dark pebbles and clustered tide-pool barnacles across the wet rocky shelf. A small coiled rope, a smooth piece of driftwood, and scattered white shell fragments sit nestled between damp stones nearby. Steep layered basalt cliffs rise dramatically along the left shoreline, while wide open azure waves meet glowing sunrise clouds across the right horizon. Crisp golden dawn rays pierce cool slate-blue sea shadows as salty spray bursts lightly into the air, captured from a low-angle three-quarter wide shot with shallow depth of field.",
+    "animaCaption": "She crouches balanced on a dark wet basalt boulder, looking away sharply across the breaking morning waves. Swirling white seafoam, wet volcanic pebbles, and glossy rocks fill the immediate foreground. Driftwood, coiled rope, and shell chips rest tucked between the stones. Rugged black cliffs rise steeply along the left edge while open ocean and glowing dawn clouds stretch across the right horizon. Warm sunrise highlights cut sharply through cool blue shadows as sea spray rises in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "wet black basalt rocks washed by white seafoam",
+        "bbox": [
+          0.64,
+          0.12,
+          0.94,
+          0.84
+        ]
+      },
+      {
+        "caption": "steep volcanic cliffs rising along left shoreline",
+        "bbox": [
+          0.06,
+          0.02,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "glowing dawn horizon over ocean waves",
+        "bbox": [
+          0.12,
+          0.64,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

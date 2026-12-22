@@ -1,38 +1,54 @@
 {
   "kind": "blueprint",
   "id": "hina_black_gown_recital_rehearsal",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 945,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "characterId": "sorasaki_hina",
     "outfitId": "evening_dress",
     "id": "hina_black_gown_recital_rehearsal",
-    "title": "日奈 · 黑礼服的钢琴排练",
+    "title": "空席音乐厅的钢琴排练",
     "category": "舞台演出",
-    "location": "空着座席的音乐厅",
+    "location": "空着座席的音乐厅舞台",
     "timeOfDay": "夜晚",
-    "mood": "认真平静",
-    "description": "演出前的音乐厅还没有观众，日奈穿着带褶边的黑色晚礼服和长手套，珍珠项链在琴灯下泛着柔光。她端坐在钢琴前，双手落在琴键上，反复练习同一小段旋律——「这里再来一次。正式演出之前，想把每个音都弹稳。」",
-    "action": "端坐钢琴凳上，双手弹奏琴键，视线专注于琴谱",
-    "promptProse": "Hina plays with both hands on the keys, gaze on the score; the piano lamp lights her pearls, with soft stage light toward the empty seats.",
+    "mood": "静谧、专注、略带孤寂的排练夜色",
+    "description": "夜晚空荡的音乐厅里，她端坐在钢琴凳上专注弹奏黑白琴键，视线低垂落在翻开的乐谱上。",
+    "action": "端坐在钢琴凳上，双手轻落于琴键，目光安静停留在乐谱架上",
+    "promptProse": "She sits poised on a cushioned wooden bench at a grand piano, leaning slightly forward with both hands resting on the ivory keys while looking down at the open sheet music. A brass music stand holds annotated paper pages beside a heavy lidded piano body reflecting the warm stage lights. Along the edge of the polished platform sit a closed leather music case, a glass water bottle, and a stray wooden pencil. To the left stretches the dark expanse of empty velvet seats, while heavy pleated curtains frame the far right backdrop under high acoustic ceiling panels. Warm overhead spotlights carve soft rim highlights across her profile against cool blue ambient shadows as faint dust drifts downward, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "piano",
-      "sheet music",
-      "music hall",
-      "from side",
-      "sitting",
-      "playing piano",
-      "both hands",
-      "looking at sheet music",
-      "piano lamp",
-      "spotlight",
-      "medium shot"
+      "sitting on piano bench",
+      "leaning forward",
+      "looking down",
+      "focused on sheet music",
+      "grand piano",
+      "ivory piano keys",
+      "open music score",
+      "brass music rack",
+      "empty concert hall",
+      "velvet auditorium seats",
+      "wooden stage floor",
+      "heavy stage curtains",
+      "leather music case",
+      "water bottle",
+      "wooden pencil",
+      "acoustic ceiling panels",
+      "warm spotlight",
+      "cool blue shadows",
+      "floating dust motes",
+      "night rehearsal",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "cinematic lighting",
+      "photo background",
+      "polished reflections"
     ],
-    "camera": "medium shot from the piano side, score and both hands on keys visible",
-    "lighting": "琴灯与柔和舞台追光",
-    "recommendedSize": "1152x1536",
+    "camera": "略微抬高的侧后方三分之四角度，广角自然抓拍，浅景深",
+    "lighting": "暖黄聚光灯斜照钢琴漆面，空旷座席隐入深蓝暗影",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "All",
     "coverageTags": [
@@ -56,6 +72,41 @@
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Both hands rest on the keys while her gaze stays on the score above them."
+    "animaCaption": "She sits on a wooden piano bench with both hands over the keys, looking down at open sheet music. A glossy grand piano and brass music rack occupy the center foreground. Beside the bench rest a closed music case, a half-full water bottle, and a sharpened pencil. Rows of empty velvet seats recede to the left, while tall stage curtains close the right side under wooden panels. Warm amber spotlights contrast with deep blue hall shadows as dust drifts slowly in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.84,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "open sheet music resting on the piano rack",
+        "bbox": [
+          0.22,
+          0.44,
+          0.42,
+          0.58
+        ]
+      },
+      {
+        "caption": "glossy black grand piano body and keys",
+        "bbox": [
+          0.36,
+          0.14,
+          0.88,
+          0.72
+        ]
+      },
+      {
+        "caption": "closed leather music case near the bench",
+        "bbox": [
+          0.68,
+          0.7,
+          0.89,
+          0.88
+        ]
+      }
+    ]
   }
 }

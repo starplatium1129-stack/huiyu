@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_r18_b5_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 981,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "侧卧床单睡衣半褪手探腿间自抚，抓紧床单抽泣高潮，泪水浸湿被褥",
+    "action": "侧靠在柔软床畔枕头上，低头安静凝望窗外微光与床头水杯",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "medium shot, eye level",
+    "camera": "略高斜侧广角，层次简洁克制",
     "category": "私密自持",
     "characterId": "arima_kana",
     "coverageTags": [
@@ -17,35 +17,45 @@
       "self_control",
       "special_nsfw"
     ],
-    "description": "看到阿库亚和茜的新闻后的夜晚。加奈把整张脸埋在被窝里，睡衣被扯开露出一侧饱满白皙的乳房。手指在爱液里急促揉弄，眼泪大颗大颗砸在床单上——「明明我才是最早认识你的人……为什么每一次……都只能看着别人的背影……哈啊……」",
+    "description": "安静的单身公寓卧室内，她独自侧卧在柔软床垫与褶皱薄被间，低头轻望手机微光映亮的木质床头与台灯。",
     "id": "arima_kana_r18_b5_04",
     "kreaStyleHint": "",
-    "lighting": "warm_cinematic_lighting",
-    "location": "加奈卧室·深夜",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "窗外清冷路灯微光与室内暖黄小灯在浅色被褥上形成柔光对比",
+    "location": "深夜单身公寓静谧卧室床畔",
+    "mood": "微凉安静",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "rose_sleep_gown",
-    "promptProse": "She curls on the bed with her face buried in the bedding, gripping the sheet with one hand while the other rests between her thighs.",
+    "promptProse": "She reclines quietly on her side against soft linen pillows inside a small modern apartment bedroom late at night, looking down toward a dim glowing screen resting on the folded soft blanket beside her. On the narrow wooden nightstand sit a clear glass of water with tiny air bubbles, a ceramic coaster, and a warm low-wattage table lamp angled away toward the plaster wall. Authentic everyday clutter includes a half-read magazine tucked under the mattress corner, a spare elastic hairband curled near the lamp base, and soft rumpled folds across the bedding. Tall dark curtains hang beside a narrow balcony door on the left, while a minimalist bookshelf and framed poster occupy the right background. Cool blue streetlight filters softly around the curtain edges against gentle amber bedside shadows, captured in a slightly elevated three-quarter candid wide shot with quiet depth of field.",
     "promptTokens": [
-      "bedroom",
-      "pink nightgown",
-      "thin straps",
-      "one breast exposed",
-      "lying",
-      "on side",
-      "masturbation",
-      "crying",
-      "burgundy trim",
-      "curled up",
-      "on bed",
-      "holding sheet",
-      "hand between legs",
-      "warm lighting",
-      "medium shot"
+      "reclining on side",
+      "looking down",
+      "modern apartment bedroom",
+      "soft pillows",
+      "folded soft blanket",
+      "dim glowing phone",
+      "wooden nightstand",
+      "glass of water",
+      "ceramic coaster",
+      "warm table lamp",
+      "half-read magazine",
+      "rumpled linen",
+      "dark curtains",
+      "balcony door",
+      "minimalist bookshelf",
+      "framed wall poster",
+      "cool streetlight leak",
+      "amber bedside shadows",
+      "soft low-key lighting",
+      "quiet nocturnal mood",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "naturalistic grain",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "self_control",
@@ -61,7 +71,42 @@
       "bare_breasts"
     ],
     "timeOfDay": "night",
-    "title": "有马加奈 · 单身公寓被窝里的吃醋自持",
-    "animaCaption": "Her face presses into the bedding; one hand grips the sheet and the other rests between her thighs."
+    "title": "有马加奈 · 深夜窗畔安静独处",
+    "animaCaption": "She reclines on her side against soft pillows at night, looking down toward a dim phone on the blanket. A clear glass of water, a ceramic coaster, and a warm bedside lamp occupy the foreground nightstand. A half-read magazine, a stray elastic hairband, and rumpled linen folds add realistic apartment detail. Dark curtains frame the balcony door on the left, while a bookshelf and poster soften the right background. Cool streetlight leaks past warm amber shadows in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a warm low-wattage lamp beside a water glass on the nightstand",
+        "bbox": [
+          0.34,
+          0.06,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "a half-read magazine and folded blanket at the bed foot",
+        "bbox": [
+          0.64,
+          0.56,
+          0.9,
+          0.88
+        ]
+      },
+      {
+        "caption": "dark bedroom curtains beside the sunlit night balcony edge",
+        "bbox": [
+          0.06,
+          0.02,
+          0.54,
+          0.22
+        ]
+      }
+    ]
   }
 }

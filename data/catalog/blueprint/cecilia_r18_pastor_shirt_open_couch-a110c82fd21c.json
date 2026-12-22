@@ -1,49 +1,59 @@
 {
   "kind": "blueprint",
   "id": "cecilia_r18_pastor_shirt_open_couch",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 844,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "牧师黑衬衫敞开，双腿并拢微颤",
+    "action": "微倚着长椅软垫安静坐下，低眉垂眼注视着膝头微颤的暖黄烛光倒影",
     "adult": true,
     "adultArtistHint": "@rella",
     "adultEligibility": "adult",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "medium_shot",
+    "camera": "略高角度的斜侧广角抓拍，将长椅、矮茶几与格窗暮色收于一体",
     "category": "私密写真",
     "characterId": "saint_cecilia",
-    "description": "起居室的长木椅上，塞西莉亚偷穿了劳伦斯的宽大黑色牧师衬衫，纽扣完全敞开露出雪白如凝脂的饱满双乳与平坦小腹。她双腿并拢微颤，眼神湿润而依赖——「穿上劳伦斯的衣服……就好像整个人都被你包裹着一样。抱紧我……不要松开。」",
+    "description": "傍晚微凉的教会起居室里，她安静地侧坐在软垫木长椅边缘，微垂着头轻抚膝头厚实的亚麻软毯，窗外暮光柔和洒落肩侧。",
     "id": "cecilia_r18_pastor_shirt_open_couch",
     "kreaStyleHint": "",
-    "lighting": "warm_lamp_light",
-    "location": "教会起居室长椅",
-    "mood": "柔媚诱人",
+    "lighting": "傍晚西斜的暗金暮光透过格窗，与室内壁桌上的暖黄烛光交织出柔和层次",
+    "location": "傍晚灯光柔和的安静教会起居室长椅",
+    "mood": "静谧、克制而带有一丝私密温暖感的教会傍晚",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "oversized_pastor_shirt",
-    "promptProse": "Cecilia sits with legs together on the rectory bench, holding the borrowed black shirt collar and looking toward Lawrence in warm lamplight.",
+    "promptProse": "Sitting quietly near the edge of a cushioned timber church parlor bench, she looks down gently with folded hands resting against a warm soft blanket draped across the seat. A low walnut side table beside her holds a flickering beeswax candle inside a brass holder and a small leather-bound prayer book. Quiet evening clutter includes a porcelain teacup nearly empty on its saucer, a neatly folded linen cloth laid across the bench arm, and a woven basket tucked discreetly underneath. To the left, tall mullioned windows frame dusky rose and amber twilight clouds above silent parish rooftops, while to the right dark paneled wainscoting catches soft wavering candlelight along framed etchings. Rich golden evening shadows mingle delicately with cool twilight tones as faint candle smoke curls upward peacefully, captured in a slightly elevated three-quarter candid wide shot with intimate depth of field.",
     "promptTokens": [
-      "adult",
-      "rectory",
-      "wooden bench",
-      "oversized black shirt",
-      "open clothes",
-      "topless",
-      "legs together",
-      "warm lamp light",
-      "stand collar",
-      "long sleeves",
-      "sleeves past wrists",
+      "church parlor",
+      "cushioned bench",
       "sitting",
-      "holding collar",
-      "looking at another",
-      "blush",
-      "medium shot"
+      "looking down",
+      "soft blanket",
+      "walnut table",
+      "beeswax candle",
+      "brass holder",
+      "prayer book",
+      "porcelain teacup",
+      "folded linen cloth",
+      "woven basket",
+      "mullioned window",
+      "twilight clouds",
+      "wainscoting",
+      "framed etchings",
+      "evening",
+      "warm candlelight",
+      "dusky rose sky",
+      "soft shadows",
+      "intimate stillness",
+      "slightly elevated",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "quiet mood"
     ],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "couch",
@@ -58,7 +68,42 @@
       "legs_together"
     ],
     "timeOfDay": "evening",
-    "title": "塞西莉亚 · 起居室长椅·牧师黑衬衫敞开与私处显露",
-    "animaCaption": "She holds the borrowed shirt collar and looks toward her companion from the wooden bench."
+    "title": "塞西莉亚 · 教会起居室长椅的暮色",
+    "animaCaption": "Sitting near the edge of a cushioned timber parlor bench, she looks down gently with hands resting against a soft blanket. A walnut side table holds a flickering beeswax candle and a leather prayer book. A porcelain teacup, a folded linen cloth, and a woven basket underneath clutter the corner. Tall mullioned windows frame dusky twilight clouds on the left, while dark wainscoting glows softly with candlelight on the right. Warm evening shadows blend with cool dusk tones as gentle smoke rises, framed in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "flickering beeswax candle and prayer book on table",
+        "bbox": [
+          0.54,
+          0.68,
+          0.8,
+          0.88
+        ]
+      },
+      {
+        "caption": "tall mullioned window with twilight clouds",
+        "bbox": [
+          0.06,
+          0.04,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "woven basket tucked beneath parlor bench",
+        "bbox": [
+          0.76,
+          0.18,
+          0.92,
+          0.34
+        ]
+      }
+    ]
   }
 }

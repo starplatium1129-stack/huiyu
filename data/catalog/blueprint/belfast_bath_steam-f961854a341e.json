@@ -1,47 +1,94 @@
 {
   "kind": "blueprint",
   "id": "belfast_bath_steam",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2074,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "belfast_bath_steam",
-    "title": "贝尔法斯特 · 浴室的热雾",
+    "title": "贝尔法斯特 · 港区浴室氤氲热雾",
     "category": "私密时光",
     "outfitId": "white_bath_wrap",
-    "description": "温水将浴室镜面熏得朦胧。贝尔法斯特裹着白色浴巾坐在镜前，用毛巾擦拭垂在肩侧的湿发。",
-    "location": "港区浴室",
-    "action": "裹浴巾擦湿发",
+    "description": "夜间温暖湿润的欧式瓷砖浴室内，她优雅安坐在石台边缘，低头轻扶温热的陶瓷水杯与叠放整齐的亚麻布巾。",
+    "location": "夜间水雾氤氲的港区瓷砖浴室",
+    "action": "安静坐在石质浴台边缘，低头整理叠放整齐的温热亚麻布巾",
     "timeOfDay": "夜晚",
-    "lighting": "镜前暖光与水汽",
-    "camera": "medium shot",
-    "mood": "放松",
-    "promptProse": "Wrapped in a white bath towel, Belfast sits by the fogged bathroom mirror and dries the wet hair over one shoulder with a second towel.",
+    "lighting": "黄铜壁灯散发出柔和暖光，在升腾白雾与瓷砖表面形成细腻反光",
+    "camera": "略高斜侧广角，前景雾气与器皿层次柔和",
+    "mood": "典雅温润",
+    "promptProse": "She sits poised along the smooth marble rim of an elegant tiled bathroom late at night, looking down calmly while resting her hands beside a neatly folded linen cloth placed near a warm brass fixture. On the polished stone ledge in the foreground sit a crystal decanter of clear water, a small ceramic soap dish, and an ivory porcelain mug releasing delicate steam. Refined realistic details include fine condensation droplets beading across pale wall tiles, faint mist softening the gold-framed mirror, and a tiny wooden brush resting sideways. Antique brass wall sconces cast soft golden halos on the left, while tall frosted arched glass panels darken into calm midnight blue across the right background. Warm amber lamplight diffuses gracefully through curling white steam against cool slate tile shadows, captured in a slightly elevated three-quarter candid wide shot with soft bokeh.",
     "promptTokens": [
-      "bathroom",
-      "sitting",
-      "towel around body",
-      "white bath towel",
-      "bare shoulders",
-      "wet hair",
-      "drying hair",
-      "holding towel",
-      "fogged mirror",
-      "steam",
-      "warm mirror light",
-      "soft lighting",
-      "three-quarter view",
-      "medium shot"
+      "sitting on marble edge",
+      "looking down",
+      "elegant tiled bathroom",
+      "marble rim",
+      "folded linen cloth",
+      "crystal decanter",
+      "ceramic soap dish",
+      "ivory porcelain mug",
+      "rising steam",
+      "wooden brush",
+      "condensation droplets",
+      "pale ceramic tiles",
+      "misted gold mirror",
+      "brass wall sconces",
+      "frosted arched glass",
+      "midnight blue tint",
+      "soft glowing mist",
+      "warm amber light",
+      "cool slate shadows",
+      "refined contrast",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "soft bokeh",
+      "depth of field",
+      "serene elegant mood",
+      "photo background"
     ],
-    "animaCaption": "Wrapped in a thick white bath towel that leaves her shoulders bare, she sits before the fogged mirror drying wet hair draped over one shoulder. Warm vanity light softens the rising steam around her damp skin.",
+    "animaCaption": "She sits along the smooth marble rim of an elegant tiled bathroom, looking down beside a folded linen cloth. A crystal water decanter, a ceramic soap dish, and a steaming ivory mug sit on the foreground ledge. Condensation beads on pale tiles, a misted gold-framed mirror, and a small wooden brush enrich the scene. Brass wall sconces glow on the left, while frosted arched glass deepens into midnight blue on the right. Warm amber light diffuses through soft rising steam in a slightly elevated three-quarter candid wide shot.",
     "characterId": "belfast_azur",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": true,
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "sampleRating": "R15"
+    "sampleRating": "R15",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a brass wall sconce casting warm light across misted tiles",
+        "bbox": [
+          0.12,
+          0.04,
+          0.46,
+          0.24
+        ]
+      },
+      {
+        "caption": "a crystal decanter and steaming ivory mug on the marble ledge",
+        "bbox": [
+          0.58,
+          0.56,
+          0.88,
+          0.86
+        ]
+      },
+      {
+        "caption": "tall frosted arched glass glowing cool blue on the right",
+        "bbox": [
+          0.06,
+          0.7,
+          0.58,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,42 +1,92 @@
 {
   "kind": "blueprint",
   "id": "komari_stationery_corner_hamster_curled",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2602,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "komari_stationery_corner_hamster_curled",
-    "title": "小鞠知花 · 旧文具店角落的仓鼠式蜷缩",
+    "title": "小鞠知花 · 旧文具店角落小憩",
     "category": "日常陪伴",
     "outfitId": "literary_club_cozy_cardigan",
-    "description": "下课后拥挤温馨的旧文具店内，各色笔记本与笔架环绕。小鞠穿着宽松大开衫，整个人像小仓鼠一样蜷缩在角落小圆凳上，双手捧着刚挑好的橡皮擦，胆怯又依恋。",
-    "location": "cramped warm stationery shop aisle surrounded by colorful pen racks and paper goods",
-    "action": "小鞠穿着宽松大开衫，整个人像小仓鼠一样蜷缩在角落小圆凳上，双手捧着刚挑好的橡皮擦",
+    "description": "温馨拥挤的旧文具店彩色货架角落里，她像小动物般蜷坐在矮圆木凳上，双手捧着刚挑好的彩色橡皮低头端详。",
+    "location": "满排彩色笔架与纸品的温馨旧文具店",
+    "action": "蜷坐在角落小圆木凳上，低头双手小心捧着刚选好的橡皮擦",
     "timeOfDay": "下午",
-    "lighting": "文具店暖黄吊灯与柔和室内光",
-    "camera": "cowboy shot",
-    "mood": "娇小治愈",
-    "promptProse": "Chika Komari curls up small on a wooden stool in a cozy stationery shop, clutching a novel to her chest with a shy hamster-like gaze.",
+    "lighting": "暖黄老式吊灯照亮木架与五彩纸品，氛围温馨治愈",
+    "camera": "略高斜侧广角，前景笔架形成柔和框景",
+    "mood": "软萌治愈",
+    "promptProse": "She curls up neatly on a small round wooden stool tucked into the cozy corner of an old neighborhood stationery shop, looking down happily while cradling a pastel boxed eraser between both hands. Surrounding the foreground sit tilted wooden racks brimming with colored fountain pens, tied bundles of cream kraft notebooks, and a tiny brass desk bell. Charming everyday clutter includes handwritten discount price tags clipped to bins, stray confetti strips of washi tape, and faint sunlight dust drifting across patterned floor tiles. Crowded shelves packed with crisp watercolor sets dominate the left side, while warm glass display cases and street-facing panes glow softly across the right background. Golden vintage tungsten lighting contrasts gently against cool window daylight as dust specks shimmer overhead, captured in a slightly elevated three-quarter candid wide shot with soft bokeh.",
     "promptTokens": [
-      "stationery shop",
-      "shelves",
-      "notebooks",
+      "curling up",
       "sitting on stool",
-      "curled up",
-      "hugging knees",
-      "holding eraser",
-      "shy peeking",
-      "warm lighting",
-      "cowboy shot"
+      "looking down",
+      "old stationery shop",
+      "round wooden stool",
+      "pastel eraser box",
+      "colored pen racks",
+      "kraft notebooks",
+      "brass desk bell",
+      "handwritten price tags",
+      "washi tape strips",
+      "patterned floor tiles",
+      "watercolor sets",
+      "glass display case",
+      "street-facing window",
+      "dust specks",
+      "warm tungsten lighting",
+      "cool window daylight",
+      "cozy nostalgic palette",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "soft bokeh",
+      "depth of field",
+      "gentle comforting mood",
+      "photo background"
     ],
-    "animaCaption": "Warm shop lamps cast a protective glow around her small curled figure in the oversized cardigan.",
+    "animaCaption": "She curls up on a round wooden stool in a cozy stationery shop, looking down at a pastel eraser box. Tilted racks of colored pens, stacked kraft notebooks, and a brass bell occupy the warm foreground. Handwritten price tags, curled washi tape strips, and patterned tiles add charming shop clutter. Shelves of watercolor sets crowd the left wall, while sunlit display cases brighten the right background. Warm vintage tungsten light meets cool daylight in a slightly elevated three-quarter candid wide shot.",
     "characterId": "komari_chika",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "tilted wooden racks overflowing with colorful pens and markers",
+        "bbox": [
+          0.1,
+          0.02,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "tied bundles of kraft notebooks beside a brass bell",
+        "bbox": [
+          0.6,
+          0.5,
+          0.88,
+          0.84
+        ]
+      },
+      {
+        "caption": "warm sunlit glass display cases lining the right shopfront",
+        "bbox": [
+          0.12,
+          0.7,
+          0.6,
+          0.98
+        ]
+      }
+    ]
   }
 }

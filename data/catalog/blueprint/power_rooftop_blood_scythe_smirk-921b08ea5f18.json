@@ -1,47 +1,93 @@
 {
   "kind": "blueprint",
   "id": "power_rooftop_blood_scythe_smirk",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1992,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "power_rooftop_blood_scythe_smirk",
     "characterId": "power",
-    "title": "帕瓦 · 雨夜天台的血镰狂笑",
+    "title": "雨夜天台的绯红镰影",
     "outfitId": "public_safety_devil_hunter_suit",
     "category": "战斗高光",
-    "description": "风雨交加的摩天大厦楼顶，帕瓦踩在水泥边缘，单手扛着翻腾不休的鲜血大镰刀，露出尖牙肆意大笑，绯红双角在闪电中分外耀眼。",
-    "recommendedSize": "832x1216",
-    "location": "rainy skyscraper rooftop",
-    "action": "踩在水泥边缘，单手扛着翻腾不休的鲜血大镰刀，露出尖牙肆意大笑，绯红双角在闪电中分外耀眼",
+    "description": "暴雨倾盆的摩天楼天台边缘，她半蹲在湿滑水泥护栏上，单手扶住扛在肩侧的鲜血巨镰，偏头望向闪电劈开的夜空肆意冷笑。",
+    "recommendedSize": "1536x960",
+    "location": "暴雨雷电交加的摩天楼天台",
+    "action": "半蹲在积水护栏边缘，单手扛着绯红巨镰，侧脸望向闪电照亮的云层",
     "timeOfDay": "night",
-    "lighting": "dramatic lightning flash and vibrant neon glow cutting through rain",
-    "camera": "cowboy_shot",
-    "mood": "狂放霸气",
-    "promptProse": "Atop a rainy skyscraper ledge amid flashing lightning, Power balances effortlessly while hoisting a giant glowing crimson scythe, her fangs bared in a wild, triumphant grin.",
+    "lighting": "冷白闪电瞬间划破墨蓝暴雨，巨镰泛出浓烈猩红反光",
+    "camera": "低仰角度的三分之四广角抓拍，强烈动感景深",
+    "mood": "张狂、凌厉、充满压迫感的暴雨战斗高光",
+    "promptProse": "She crouches precariously along a rain-slick concrete parapet high atop a skyscraper, bracing a massive jagged crimson scythe across her shoulder while looking away toward the lightning-split clouds. Splashing rainwater pools across cracked asphalt tiles beside a tilted metal vent duct and tangled rooftop cables. Torn caution tape, a rusted iron bolt tray, and scattered empty cans rattle across the wet floor near her feet. Industrial water towers loom sharply along the left skyline, while dark soaring office spires dissolve into sweeping diagonal rain and glowing red beacons to the right. Brilliant cyan lightning bolts slash harshly against deep obsidian storm shadows and crimson weapon glow as rain streaks sideways, captured from a dramatic low-angle wide shot with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "long hair",
-      "horns",
-      "red horns",
-      "sharp teeth",
-      "cross-pupils",
-      "scythe",
-      "weapon",
-      "rain",
-      "lightning",
-      "rooftop",
-      "night",
-      "cowboy shot",
-      "neon lights",
-      "glow"
+      "crouching on parapet",
+      "holding crimson scythe",
+      "looking away",
+      "fierce smirk",
+      "rainy skyscraper rooftop",
+      "wet concrete ledge",
+      "jagged red scythe",
+      "pouring rain",
+      "lightning bolt",
+      "storm clouds",
+      "rain puddles",
+      "metal vent duct",
+      "tangled cables",
+      "caution tape",
+      "water tower silhouette",
+      "distant skyscrapers",
+      "red aviation beacons",
+      "cyan lightning flash",
+      "crimson glow",
+      "obsidian shadows",
+      "diagonal rain streaks",
+      "battle highlight",
+      "low-angle view",
+      "three-quarter view",
+      "dramatic wide shot",
+      "shallow depth of field",
+      "dynamic action"
     ],
-    "animaCaption": "Power laughing wildly while wielding a crimson blood scythe atop a skyscraper.",
+    "animaCaption": "She crouches on a wet concrete rooftop parapet, holding a jagged crimson scythe over her shoulder while looking away toward the stormy sky. Deep rain puddles, cracked asphalt, and a metal vent fill the immediate foreground. Torn caution tape, tangled cables, and loose metal debris clutter the wet edge. Industrial water towers rise left while distant rain-blurred skyscrapers glow with red beacons on the right. Stark cyan lightning contrasts with obsidian storm clouds and red glow in a dramatic low-angle wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "negativeTokens": []
+    "negativeTokens": [],
+    "mossCharacterBox": [
+      0.14,
+      0.3,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "massive jagged crimson scythe glowing in rain",
+        "bbox": [
+          0.1,
+          0.06,
+          0.56,
+          0.42
+        ]
+      },
+      {
+        "caption": "cracked concrete parapet and rippling rain puddles",
+        "bbox": [
+          0.68,
+          0.14,
+          0.94,
+          0.86
+        ]
+      },
+      {
+        "caption": "distant skyscraper silhouettes under storm lightning",
+        "bbox": [
+          0.06,
+          0.68,
+          0.62,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,47 +1,95 @@
 {
   "kind": "blueprint",
   "id": "frenda_item_safehouse_mackerel_triumph_lounge",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2616,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "frenda_item_safehouse_mackerel_triumph_lounge",
-    "title": "芙兰达 · ITEM安全屋的鲭鱼罐头大宴",
+    "title": "安全屋吧台的鲭鱼小宴",
     "category": "现代日常",
     "outfitId": "item_black_turtleneck_beret",
-    "description": "暗部ITEM奢华昏暗的地下安全屋内，霓虹吧台旁。芙兰达坐在高脚凳上晃着黑丝包裹的纤细小腿，手里举着刚撬开的珍藏鲭鱼罐头得意洋洋地吃着，像偷吃成功的小金猫。",
-    "location": "stylish dim underground safehouse bar lounge with leather sofas and neon accents",
-    "action": "坐在高脚凳上晃着黑丝包裹的纤细小腿，手里举着刚撬开的珍藏鲭鱼罐头得意洋洋地吃着",
+    "description": "夜晚微醺霓虹映照的安全屋吧台里，她坐在皮质高脚凳上，手捧刚撬开的金属罐头得意低看，一旁亮着暖橙吊灯。",
+    "location": "地下安全屋霓虹吧台",
+    "action": "坐在高脚凳上轻晃双腿，低头端详手中刚撬开的鲭鱼罐头。",
     "timeOfDay": "夜晚",
-    "lighting": "吧台暖光射灯与霓虹背景光",
-    "camera": "wide medium shot",
-    "mood": "得意可爱",
-    "promptProse": "Frenda kicks her legs happily from a safehouse barstool while eating straight from a tin of gourmet canned mackerel with an adorable cat-like grin.",
+    "lighting": "吧台暖色吊灯照亮桌面金属罐头与酒杯，背景紫红色霓虹灯管渲染慵懒夜色。",
+    "camera": "略低角度斜侧广角，层次景深",
+    "mood": "惬意、得意、复古",
+    "promptProse": "She perches brightly on a tall burgundy leather barstool at a sleek underground lounge counter, looking down with glee at a freshly pried-open metal tin of mackerel held carefully in one hand. Beside a small brass opener on the dark walnut bar sit a cold soda bottle, a ceramic dish of citrus wedges, and a folded paper napkin. A couple of stray cocktail stirrers, a glowing glass coaster, and a worn magazine corner clutter the counter edge. On the left, dark tufted sofa booths glow softly under violet neon wall accents, while backlit glass shelves of amber bottles shimmer cleanly behind the counter on the right. Warm pendant spotlighting contrasts vividly with cool magenta ambient glow in a candid low-angle wide shot, depth of field.",
     "promptTokens": [
-      "safehouse lounge",
-      "bar counter",
-      "barstool",
-      "canned food",
-      "mackerel can",
-      "eating",
-      "holding fork",
-      "proud smile",
-      "cat smile",
-      "neon lighting",
-      "warm spotlight",
-      "wide shot",
-      "bar lighting",
-      "warm ambient light",
-      "leather sofa"
+      "perching",
+      "sitting",
+      "looking down",
+      "leather barstool",
+      "walnut counter",
+      "mackerel tin",
+      "brass opener",
+      "soda bottle",
+      "citrus wedges",
+      "ceramic dish",
+      "paper napkin",
+      "cocktail stirrers",
+      "glass coaster",
+      "worn magazine",
+      "sofa booths",
+      "violet neon",
+      "backlit shelves",
+      "amber bottles",
+      "underground lounge",
+      "pendant light",
+      "magenta glow",
+      "moody shadows",
+      "nighttime",
+      "cozy bar",
+      "depth of field",
+      "low-angle wide shot",
+      "candid angled framing",
+      "photo background"
     ],
-    "animaCaption": "Warm lounge lighting highlights her tilted beret as she savors her favorite canned mackerel. Warm bar lighting reveals her face, the can and the surrounding lounge.",
+    "animaCaption": "She perches on a burgundy leather barstool at a dim lounge counter, looking down happily at an open metal mackerel tin. A brass opener, cold soda bottle, citrus dish, and folded napkin rest on the walnut bar. Cocktail stirrers, a glass coaster, and a magazine clutter the edge. Leather booths glow beneath violet neon on the left, while backlit shelves of bottles shine on the right. Warm pendant light meets magenta glow in a candid low-angle wide shot, depth of field.",
     "characterId": "frenda_seivelun",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "soda bottle, opener, and citrus dish on counter",
+        "bbox": [
+          0.54,
+          0.58,
+          0.78,
+          0.86
+        ]
+      },
+      {
+        "caption": "backlit glass shelves of amber bottles",
+        "bbox": [
+          0.1,
+          0.64,
+          0.5,
+          0.96
+        ]
+      },
+      {
+        "caption": "dark leather booths under violet neon strip",
+        "bbox": [
+          0.22,
+          0.04,
+          0.74,
+          0.28
+        ]
+      }
+    ]
   }
 }

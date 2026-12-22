@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "jalter_rainy_rooftop_neon",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 183,
   "createdAt": null,
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "jalter_rainy_rooftop_neon",
-    "title": "贞德[Alter] · 雨夜天台",
+    "title": "贞德[Alter] · 雨夜天台霓虹",
     "category": "现代日常",
     "characterId": "jeanne_alter",
     "outfitId": "shinjuku_jacket_casual",
     "adult": false,
-    "description": "大雨倾盆的都市高楼天台边缘，黑贞倚在湿冷的铁栏杆旁，任由雨水打湿面颊，眼底倒映着下方如梦似幻的霓虹光海。她伸手抹去眼角的雨滴——「从这里看下去，整座城市渺小得像堆积木呢。……不过，能和你一起站在这里，感觉还不赖。」",
-    "location": "新宿高楼天台",
-    "action": "一手扶湿栏杆，另一手抹去眼角雨滴，无遮挡地望向夜色中的城市",
+    "description": "绵密细雨笼罩的新宿高楼天台上，她倚靠在湿漉漉的铁栏杆旁，微微抬手拂去脸侧雨珠，目光越过护栏望向霓虹闪烁的雨夜都市。",
+    "location": "新宿高楼顶层雨夜天台",
+    "action": "单肘倚靠在湿冷的天台护栏上，另一手轻抬拂去雨珠，侧过脸遥望城市霓虹灯火",
     "timeOfDay": "night",
-    "lighting": "雨夜天台霓虹倒影与远方楼宇灯火",
-    "camera": "medium_shot",
-    "mood": "清冷从容",
+    "lighting": "红紫与青蓝色的都市霓虹在湿滑地面交错反射，雨丝在逆光中闪闪发亮",
+    "camera": "略低角度的斜后侧广角抓拍，将雨夜城市天际线与天台水洼尽收眼底",
+    "mood": "冷峻、潮湿而带有一丝孤寂浪漫的赛博雨夜",
     "sceneTags": [
       "rainy_rooftop",
       "hand_on_railing",
@@ -31,28 +31,78 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "Jeanne Alter wipes rain from the corner of her eye while holding the rooftop railing, looking down toward the neon city.",
+    "promptProse": "Leaning her forearm along the rain-slicked iron railing of a Shinjuku skyscraper rooftop, she looks out across the glowing city horizon while brushing stray raindrops from her temple. Dark puddles mirror blurred magenta and cyan neon signs directly beside the concrete parapet at her knees. Realistic rooftop clutter includes a rust-streaked ventilation box, a wet plastic folding stool tucked near the wall, and a tangle of rain-darkened utility cables snaking along the floor edge. To the left, stacked distant office towers vanish into drifting low mist, while to the right a caged rooftop ladder rises beside a flickering red aviation beacon. Shimmering neon reflections cut sharply through slanting rain streaks in the humid night air, framed in a low-angle three-quarter candid wide shot with cinematic depth of field.",
     "promptTokens": [
-      "standing on rooftop",
-      "rain",
-      "wet hair",
-      "black coat",
+      "city rooftop",
+      "rainy night",
+      "iron railing",
+      "leaning on railing",
+      "looking away",
+      "concrete parapet",
+      "dark puddles",
       "neon reflections",
-      "puddle",
-      "city skyline",
-      "night sky",
-      "rim light",
-      "backlighting",
-      "distant skyscrapers",
-      "cloudy night"
+      "ventilation box",
+      "folding stool",
+      "utility cables",
+      "skyline",
+      "office towers",
+      "caged ladder",
+      "aviation beacon",
+      "low mist",
+      "slanting rain",
+      "magenta neon",
+      "cyan light",
+      "wet concrete",
+      "high contrast",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "moody night"
     ],
     "negativeTokens": [
       "umbrella"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Raindrops catch the colorful neon glare of the sprawling city skyline as she looks out from the wet rooftop."
+    "animaCaption": "Leaning along the rain-slicked iron railing of a city rooftop, she looks out over the glowing skyline while brushing raindrops from her temple. Dark puddles mirror blurred magenta and cyan neon lights beside the concrete parapet. A rusted ventilation box, a wet folding stool, and utility cables clutter the floor edge. Distant office towers fade into mist on the left, while a caged ladder and red beacon stand on the right. Neon glow illuminates slanting rain streaks across the night air, framed in a low-angle three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.36,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "rain-slicked iron railing and concrete parapet",
+        "bbox": [
+          0.46,
+          0.04,
+          0.66,
+          0.42
+        ]
+      },
+      {
+        "caption": "rusted ventilation box with coiled cables",
+        "bbox": [
+          0.58,
+          0.7,
+          0.9,
+          0.94
+        ]
+      },
+      {
+        "caption": "glowing rooftop aviation beacon on right",
+        "bbox": [
+          0.14,
+          0.78,
+          0.34,
+          0.88
+        ]
+      }
+    ]
   }
 }

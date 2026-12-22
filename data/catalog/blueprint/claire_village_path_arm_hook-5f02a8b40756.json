@@ -1,40 +1,97 @@
 {
   "kind": "blueprint",
   "id": "claire_village_path_arm_hook",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2526,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "claire_village_path_arm_hook",
     "characterId": "claire_kagenou",
     "outfitId": "baron_daughter_sundress",
-    "title": "克莱尔 · 归乡林荫的锁臂同行",
+    "title": "克莱尔 · 归乡林荫的矮墙小憩",
     "category": "长姐日常",
-    "description": "卡盖诺男爵领地的绿荫大道上。微风吹过紫罗兰连身裙。克莱尔双手紧紧挽住席德的胳膊不肯放开，鼓起腮帮子侧头严厉说教学园纪律，眼神深处却满是生怕弟弟离开视线的溺爱与固执。",
-    "recommendedSize": "832x1216",
+    "description": "乡间橡树荫下的土路边，她侧身倚靠在长满青苔的矮石墙上，轻按身旁的藤编篮，目光温柔望向蜿蜒小路远处的村舍炊烟。",
+    "recommendedSize": "1536x960",
     "location": "rustic shaded dirt country path flanked by tall oak trees and stone fences",
-    "action": "男爵领地的绿荫大道上，微风吹过紫罗兰连身裙，克莱尔双手紧紧挽住席德的胳膊不肯放开",
+    "action": "侧倚在覆满苔藓的乡间矮石墙旁，一手轻搭石墙边缘，一手扶着放在墙头上的编织野餐篮，偏头望向林荫大道尽头。",
     "timeOfDay": "morning",
-    "lighting": "dappled sunlight filtering through lush leafy branches overhead",
-    "camera": "cowboy_shot",
-    "mood": "温存与神圣",
-    "promptProse": "Claire in a lavender sundress tightly hooks both arms around viewers arm, scolding with an authoritative frown along a tree-lined rural path.",
+    "lighting": "穿过浓密橡树枝叶的斑驳晨光洒在泥土小路与石墙表面，明暗柔和对比自然。",
+    "camera": "低角度斜侧广角构图，沿石墙与树影向远处自然延伸。",
+    "mood": "怀念、宁静、温暖",
+    "promptProse": "She leans sideways against a mossy low stone fence along a shaded dirt country path, looking away down the winding lane while resting one hand on a woven picnic basket beside her. A small bunch of wildflowers, a tied brown paper parcel, and a ceramic bottle sit along the flat top stones. Fallen oak leaves, wheel ruts in dry earth, and tufts of roadside nettle scatter along the verge. Tall gnarled oak trunks rise on the left, the sunlit stone wall curves into the right foreground, and tiled village rooftops appear faintly in the far background. Dappled morning sunlight flickers across cool leafy shade as stray leaves drift across a low-angle three-quarter view, candid wide shot.",
     "promptTokens": [
-      "countryside",
-      "tree path",
+      "leaning against wall",
+      "looking away",
+      "side profile",
+      "off-camera gaze",
+      "resting hand",
+      "mossy stone fence",
+      "woven picnic basket",
+      "wildflowers",
+      "brown paper parcel",
+      "ceramic bottle",
+      "dirt country path",
+      "wagon ruts",
+      "fallen oak leaves",
+      "roadside grass",
+      "tall oak trees",
+      "tiled rooftops",
+      "distant village",
+      "morning light",
       "dappled sunlight",
-      "holding arm",
-      "arm hook",
-      "scolding",
-      "pout",
-      "cowboy shot"
+      "soft shadows",
+      "leafy shade",
+      "drifting leaves",
+      "breeze",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "rustic countryside",
+      "european fantasy",
+      "natural light"
     ],
     "negativeTokens": [],
-    "animaCaption": "Clinging possessively to partner's arm while strolling along a quiet country path.",
+    "animaCaption": "Leaning against a mossy low stone fence beside a country lane, she looks away down the shaded road with one hand resting on a woven basket. Wildflowers, a brown paper bundle, and a ceramic flask sit neatly on the rough stone ledge. Dry oak leaves, faint wagon ruts, and roadside weeds clutter the dusty earth edge. Thick oak trees line the left, the curving fence anchors the right, and distant rooftops rest behind. Dappled morning light dances in cool shade as breeze stirs foliage in a candid low-angle wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.9,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven picnic basket with paper parcel on top of mossy stone fence",
+        "bbox": [
+          0.55,
+          0.62,
+          0.74,
+          0.8
+        ]
+      },
+      {
+        "caption": "bunch of fresh wildflowers resting beside ceramic bottle on stone wall",
+        "bbox": [
+          0.57,
+          0.19,
+          0.72,
+          0.34
+        ]
+      },
+      {
+        "caption": "tall gnarled oak tree trunk framing the left edge",
+        "bbox": [
+          0.02,
+          0.01,
+          0.88,
+          0.22
+        ]
+      }
+    ]
   }
 }

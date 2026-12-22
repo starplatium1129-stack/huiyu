@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yuzuriha_inori_r18_navel",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 337,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "yuzuriha_inori_r18_navel",
-    "title": "楪祈 · 晨光中的虚空脐环",
+    "title": "楪祈 · 晨光中的避难所静隅",
     "category": "成人",
     "characterId": "yuzuriha_inori",
-    "description": "重建东京的清晨，二十岁后的祈独自跪坐在柔软床褥上练习呼吸。短款睡衣被她掀到胸口，指尖沿成熟纤细的腰线围住肚脐；当她轻压最敏感的一点，淡青虚空光纹像脐环般向下腹扩散，另一只手撑在身后让腰背自然拱起。粉橙长发被晨风吹过泛红的脸颊，她望着光纹轻声喘息——「这里记得每一次心跳……原来只用我的手，也能让虚空回应。」",
-    "location": "末世东京避难公寓卧室",
-    "action": "跪坐床褥后仰支撑，睡衣掀至胸口，指尖按压肚脐敏感点并引出向下腹扩散的虚空光纹",
+    "description": "破败末世中的安静避难公寓卧室里，她安静地跪坐在铺着薄被的床褥中央，微微侧脸低眉凝视着晨光中飘散着晶莹微光的空气。",
+    "location": "阳光透过裂隙窗帘洒入的末世东京避难公寓",
+    "action": "安静跪坐在柔和床褥边缘，微仰起肩背轻轻倚向软枕，目光低垂望向洒落床单的淡蓝晨光",
     "timeOfDay": "清晨",
-    "lighting": "bright morning light through curtains",
-    "camera": "medium shot, kneeling diagonal with arched waist, face and navel centered",
-    "mood": "成年晨醒、敏感共鸣与安静自我探索",
+    "lighting": "清冷破晓天光从高窗穿透尘雾，在灰白墙壁与柔和床单上形成圣洁微光反差",
+    "camera": "略高角度的斜侧广角抓拍，呈现废土都市外景与室内微弱生机的对比",
+    "mood": "脆弱、空灵且带着静谧救赎感的末世清晨",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -26,24 +26,37 @@
       "curtains",
       "intimate"
     ],
-    "promptProse": "Inori braces on one hand and circles her navel with the other fingertip, a cyan Void ring blooming beneath the touch.",
+    "promptProse": "Kneeling gently atop a modest cotton mattress inside a quiet shelter apartment bedroom, she looks down softly while resting one hand lightly against the folded edge of a soft blanket. Pale morning sunlight spills directly across the weathered white wall behind her, mingling with faint drifting dust motes. Everyday survival clutter includes a scuffed metal radio set silently on a wooden crate, two small glass water bottles, and a folded linen cloth stacked neatly beside an unlit lantern. To the left, tall window panes crossed with faint dust streaks look out over hazy distant city ruins at dawn, while to the right peeling plaster walls reveal a quiet doorway leading into a shadowed hallway. Cool silver sunrise contrasts with warm rose hues across bedding folds as motes glide upward, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "adult",
-      "lifted cropped sleep top",
-      "topless",
+      "shelter apartment",
+      "cotton mattress",
       "kneeling",
-      "leaning back",
-      "arched back",
-      "navel",
-      "glowing markings",
-      "bed",
-      "morning",
-      "supporting hand",
-      "finger on navel",
-      "cyan ring"
+      "looking down",
+      "soft blanket",
+      "metal radio",
+      "wooden crate",
+      "water bottles",
+      "folded linen cloth",
+      "unlit lantern",
+      "dusty window",
+      "city ruins",
+      "peeling plaster",
+      "shadowed hallway",
+      "dawn light",
+      "silver sunrise",
+      "rose highlights",
+      "dust motes",
+      "muted palette",
+      "quiet interior",
+      "slightly elevated",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "sci-fi mood",
+      "ethereal stillness"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -55,6 +68,41 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "One hand supports her while the other fingertip traces the glowing ring."
+    "animaCaption": "Kneeling gently atop a cotton mattress in a quiet shelter bedroom, she looks down softly with one hand on a folded soft blanket. Pale morning light spills across the weathered white wall behind her. A scuffed metal radio on a crate, glass water bottles, and a folded linen cloth sit beside an unlit lantern. Dusty window panes overlook hazy city ruins at dawn on the left, while peeling walls border a shadowed hallway on the right. Cool silver dawn light meets delicate rose hues across the sheets, framed in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.82,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "scuffed metal radio and lantern on crate",
+        "bbox": [
+          0.58,
+          0.7,
+          0.86,
+          0.88
+        ]
+      },
+      {
+        "caption": "dusty window overlooking hazy dawn ruins",
+        "bbox": [
+          0.06,
+          0.04,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "folded linen cloth beside soft blanket",
+        "bbox": [
+          0.68,
+          0.18,
+          0.84,
+          0.34
+        ]
+      }
+    ]
   }
 }

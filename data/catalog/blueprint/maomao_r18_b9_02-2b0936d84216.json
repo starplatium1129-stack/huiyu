@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "maomao_r18_b9_02",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1716,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "maomao_r18_b9_02",
-    "title": "猫猫 · 后宫药草温泉水雾中的水光湿身独奏",
+    "title": "猫猫 · 后宫药草温泉的雾中沉思",
     "category": "水光湿身",
     "characterId": "maomao",
-    "description": "飘散着浓郁药草苦香的热泉。猫猫穿着薄透的白色中衣浸在深褐色药汤中，衣料被药水染透贴在娇嫩的躯体上。单手在热气腾腾的药汤深处抚摸着自己湿热的私密处，小舌舔过嘴唇上微苦的药汁，神情古怪又沉醉——「春药的成分已经渗透进血液了……哈啊……壬氏大人那张美丽的脸……为什么老在眼前晃来晃去……」",
-    "location": "后宫深处药草温泉池·夜",
-    "action": "斜坐药草汤池薄衣湿透贴身，手探水底自抚，舔唇尝药汁眼神迷离娇喘",
+    "description": "深夜的后宫药草温泉池内，她安静斜坐在温热的青石池阶上，指尖轻拈一瓣飘浮的干药草细闻香气，目光微垂看着水雾弥漫的池面。",
+    "location": "后宫深处药草温泉池·深夜",
+    "action": "斜靠在青石池壁内沿，一手轻舀起浮着药草花瓣的温水，目光专注落在水面纹路上",
     "timeOfDay": "night",
-    "lighting": "liquid_reflection_lighting",
-    "camera": "intimate vertical medium shot",
-    "mood": "湿身水光与私密自持",
+    "lighting": "暖红宫灯穿透袅袅水雾洒在水面，与青灰假山夜影形成幽雅冷暖对照",
+    "camera": "微俯四分之三宽幅构图，展现石灯、竹篱与水汽层次",
+    "mood": "静谧、古雅、药香弥漫",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,25 +30,36 @@
       "medicinal_herbs",
       "steam"
     ],
-    "promptProse": "Maomao touches herself beneath the herbal bathwater, tasting residue on her lips as the soaked linen clings to her.",
+    "promptProse": "She reclines calmly on a smooth submerged rock ledge inside a steaming herbal hot spring pool, looking down curiously at a floating pale blossom lifted between her fingertips. A floating cedar tray holding a ceramic medicine bowl, a small bamboo ladle, and bundled dried herbs drift quietly nearby. Scattered soaked flower petals, smooth river pebbles, and curling steam wisps clutter the glossy dark waterline. On the left, carved mossy rocks frame a warm glowing stone lantern, while on the right, tall bamboo fencing and dark plum silhouettes retreat into hushed night mist. Warm amber lantern light contrasts against cool jade water ripples shifting slowly through dense steam in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
       "reclining",
-      "hot spring",
-      "herbal bath",
-      "steam",
-      "herbs",
-      "white linen undergarment",
-      "crossed collar",
-      "wet clothes",
-      "licking lips",
-      "dazed expression",
-      "night",
-      "dim lighting",
-      "water reflection",
-      "medium shot"
+      "looking down",
+      "herbal hot spring",
+      "warm water",
+      "steaming pool",
+      "floating cedar tray",
+      "ceramic bowl",
+      "bamboo ladle",
+      "dried herbs",
+      "floating blossoms",
+      "river pebbles",
+      "mossy rocks",
+      "stone lantern",
+      "bamboo fencing",
+      "plum branches",
+      "dense steam mist",
+      "amber lantern light",
+      "jade water ripples",
+      "night courtyard",
+      "ancient aesthetic",
+      "quiet curiosity",
+      "herbal aroma",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "depth of field"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -67,6 +78,32 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "Soaking in the steaming palace herbal bath with her wet white linen undergarment clinging transparently to her nipples, Maomao fingers herself beneath the dark water while licking bitter drops from her lips in a flushed daze. Dim nightlight ripples softly off the fragrant surface."
+    "animaCaption": "She reclines against a rock ledge inside a steaming herbal hot spring, looking down closely at a floating blossom on her fingertips. A cedar tray with a ceramic bowl, bamboo ladle, and dried herb bundles drifts nearby. Wet petals, river pebbles, and thick steam mark the dark waterline. Mossy rocks and a glowing stone lantern anchor the left, while bamboo fencing and plum branches vanish rightward into mist. Warm amber light meets cool jade water in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Floating cedar tray holding ceramic bowl and bundled herbs",
+        "bbox": [
+          0.58,
+          0.66,
+          0.84,
+          0.9
+        ]
+      },
+      {
+        "caption": "Mossy garden rocks and glowing warm stone lantern",
+        "bbox": [
+          0.18,
+          0.04,
+          0.68,
+          0.28
+        ]
+      }
+    ]
   }
 }

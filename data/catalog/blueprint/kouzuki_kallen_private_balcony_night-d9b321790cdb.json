@@ -1,45 +1,91 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_private_balcony_night",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1990,
   "createdAt": "2026-10-27T13:05:59.563Z",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kouzuki_kallen_private_balcony_night",
     "characterId": "kouzuki_kallen",
-    "title": "红月卡莲 · 清凉夜风中的依偎坦诚",
+    "title": "红月卡莲 · 高楼露台夜风轻语",
     "outfitId": "silk_camisole_nightwear",
     "category": "私密温存",
-    "description": "静谧高楼露台上，卡莲身穿真丝吊带背心倚靠着扶手，城市万家灯火在脚下流淌，回过头时双颊微红，流露出褪去防备后的依赖与深情。",
-    "recommendedSize": "832x1216",
-    "location": "high-rise apartment balcony",
-    "action": "静谧高楼露台上，卡莲身穿真丝吊带背心倚靠着扶手，城市万家灯火在脚下流淌，回过头时双颊微红",
+    "description": "万家灯火流淌于脚下的高层公寓露台，她安静斜倚着金属扶手，侧头望向灯火璀璨的都市夜景与温柔夜色。",
+    "recommendedSize": "1536x960",
+    "location": "万家灯火尽收眼底的高楼公寓露台",
+    "action": "安静斜倚露台金属扶手，侧目望向都市万家灯火享受清凉夜风",
     "timeOfDay": "night",
-    "lighting": "阿什弗德学园钟楼阳台柔和月色与校园灯火",
-    "camera": "close-up",
-    "mood": "温存与动情",
-    "promptProse": "On a quiet high-rise balcony overlooking the glittering night city, Kallen Kouzuki turns with a gentle blush and tender, unguarded eyes in a crimson camisole.",
+    "lighting": "室内暖黄门廊灯光与下方蔚蓝霓虹灯海形成冷暖呼应",
+    "camera": "略低斜侧广角，突显夜空与城市灯海层次",
+    "mood": "柔和坦诚",
+    "promptProse": "She leans softly against the sleek iron railing of a quiet high-rise apartment balcony at night, looking away toward the glittering city horizon stretching endlessly beneath clear dark skies. On a narrow metal cafe table beside her sit two half-filled glass cups catching faint amber glow, a folded soft blanket draped across a chair back, and a tiny terracotta herb pot. Realistic evening details include light condensation streaks across the dark railing top, tiny fallen balcony leaf crumbs near the floor drain, and warm hallway glow spilling past a sliding glass door. Potted lavender planters line the left balcony corner, while twinkling skyscrapers and curving glowing expressways span the right background. Cozy golden doorway light contrasts against cool indigo city illumination as night breeze drifts steadily past, framed in a slightly low three-quarter candid wide shot with dreamy bokeh.",
     "promptTokens": [
-      "leaning on railing",
-      "balcony",
-      "night",
+      "leaning against rail",
+      "looking away",
+      "high-rise balcony",
+      "iron railing",
+      "metal cafe table",
+      "glass cups",
+      "folded soft blanket",
+      "terracotta herb pot",
+      "potted lavender",
+      "sliding glass door",
+      "floor drain",
+      "fallen leaves",
+      "glittering skyscrapers",
+      "expressway light trails",
+      "clear night sky",
       "night breeze",
-      "city skyline",
-      "city lights",
-      "moonlight",
-      "rim light",
-      "soft lighting",
-      "looking over shoulder",
-      "blush",
-      "gentle smile",
-      "portrait",
-      "three-quarter view"
+      "warm doorway glow",
+      "cool indigo city light",
+      "color contrast",
+      "bokeh lights",
+      "slightly low three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "quiet calm mood",
+      "photo background"
     ],
-    "animaCaption": "Resting her forearms along the high-rise balcony railing, Kallen turns her head in the cool night breeze with a warm blush and tender eyes. Pale moonlight and the glittering city skyline frame her crimson silk camisole.",
+    "animaCaption": "She leans against the iron railing of a quiet high-rise balcony at night, looking away over city lights. Two glass cups on a cafe table, a folded soft blanket, and a terracotta pot rest in the foreground. Damp railing highlights, tiny fallen leaves near a drain, and glowing glass doors add realism. Potted lavender lines the left edge, while glittering skyscrapers and expressways fill the right background. Warm doorway glow meets cool indigo city light in a slightly low three-quarter candid wide shot.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
-    "negativeTokens": []
+    "negativeTokens": [],
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.86,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "a narrow metal cafe table holding two glass cups",
+        "bbox": [
+          0.58,
+          0.12,
+          0.88,
+          0.34
+        ]
+      },
+      {
+        "caption": "potted lavender planters glowing beside the left glass door",
+        "bbox": [
+          0.22,
+          0.02,
+          0.62,
+          0.24
+        ]
+      },
+      {
+        "caption": "glittering city skyscrapers and highway lights in the night",
+        "bbox": [
+          0.1,
+          0.54,
+          0.72,
+          0.98
+        ]
+      }
+    ]
   }
 }

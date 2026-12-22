@@ -1,46 +1,62 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_r18_b9_01",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 804,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "跪坐壁炉旁地毯，身体前倾，向画外伸手邀请拥抱",
+    "action": "跪坐在柔软的浅色绒毯上，身体微前倾，单手轻捧温热陶杯，视线投向炉膛火光",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "intimate vertical medium shot",
+    "camera": "微低角度四分之三宽幅构图，烘托居家冬夜的治愈感",
     "category": "私密依偎",
     "characterId": "maria_mikhailovna_kujou",
     "coverageTags": [
       "nsfw",
       "special_nsfw"
     ],
-    "description": "冬夜公寓客厅里，成年玛夏跪坐在壁炉旁的地毯上，开襟毛衣松开。她微微前倾，向画面外伸出手臂，露出温柔的拥抱邀请。",
+    "description": "冬夜的公寓客厅内，她跪坐在壁炉前厚实的羊毛地毯上，双手轻搭矮几边缘，微微侧头望向跳跃的琥珀炉火。",
     "id": "maria_mikhailovna_kujou_r18_b9_01",
     "kreaStyleHint": "",
-    "lighting": "warm_firelight",
-    "location": "九重家公寓客厅·冬夜",
-    "mood": "主动亲密与失神",
+    "lighting": "温暖跳跃的橘红壁炉光影包裹前景，与窗外深蓝飘雪夜色形成柔和对比",
+    "location": "冬夜公寓客厅壁炉地毯",
+    "mood": "温暖、柔和、治愈安逸",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "cream_hearth_cardigan",
-    "promptProse": "Adult Masha kneels on the hearthside rug with her sweater parted, reaching toward the viewer for an embrace.",
+    "promptProse": "She kneels comfortably on a thick woven rug before a crackling stone fireplace, looking to the side toward the dancing amber flames while cradling a warm ceramic mug. A folded wool throw blanket, a brass poker holder, and stacked birch logs rest beside the brick hearth. Scattered pine cones, a small dish of dried orange slices, and an open paperback book clutter the low wooden coffee table edge. On the left, tall double-glazed windows show gentle snowfall drifting past frosted glass, while on the right, cream armchairs and a softly lit bookshelf settle into quiet dusk shadow. Rich orange firelight contrasts against cool slate-blue winter night outside as tiny embers drift upward in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "cream cardigan",
-      "open clothes",
-      "topless",
       "kneeling",
-      "leaning forward",
-      "reaching out",
-      "rug",
-      "fireplace",
-      "winter",
-      "firelight",
-      "medium shot"
+      "looking to the side",
+      "stone fireplace",
+      "crackling flames",
+      "woven rug",
+      "ceramic mug",
+      "folded wool blanket",
+      "birch logs",
+      "brass fire tools",
+      "wooden coffee table",
+      "pine cones",
+      "dried orange slices",
+      "open paperback",
+      "frosted window",
+      "falling snow",
+      "cream armchair",
+      "bookshelf",
+      "orange firelight",
+      "slate-blue night",
+      "rising embers",
+      "winter evening",
+      "cozy living room",
+      "soft shadows",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "adult",
@@ -55,7 +71,42 @@
       "rug"
     ],
     "timeOfDay": "night",
-    "title": "玛夏 · 俄式暖炉客厅大号毛衣温暖依偎",
-    "animaCaption": "She leans forward from the hearthside rug, reaching toward the viewer for an embrace."
+    "title": "玛夏 · 冬夜壁炉地毯旁的暖意依偎",
+    "animaCaption": "She kneels on a plush woven rug before a lit stone fireplace, looking sideways at amber flames while holding a ceramic mug. A folded wool blanket, brass fire tools, and birch logs rest beside the hearth. Pine cones, dried orange slices, and a paperback book clutter the low coffee table. Frosty windows on the left reveal quiet falling snow, while armchairs and bookshelves recede rightward. Warm firelight contrasts with cool blue winter dusk as glowing sparks rise gently in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.28,
+      0.3,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "Stone hearth with glowing birch logs and brass fire tools",
+        "bbox": [
+          0.22,
+          0.7,
+          0.82,
+          0.96
+        ]
+      },
+      {
+        "caption": "Frosted double-glazed window overlooking drifting night snow",
+        "bbox": [
+          0.1,
+          0.04,
+          0.56,
+          0.26
+        ]
+      },
+      {
+        "caption": "Low wooden coffee table holding book and ceramic dish",
+        "bbox": [
+          0.64,
+          0.08,
+          0.88,
+          0.3
+        ]
+      }
+    ]
   }
 }

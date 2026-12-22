@@ -1,43 +1,60 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_sfw_b5_10",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1410,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "散着头发靠栏杆喝黑咖啡，望向宅邸灯光放松下来。",
+    "action": "斜倚在黑色铁栏杆边双手轻托黑咖啡杯，侧首远眺远方微暖灯影。",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "medium shot",
+    "camera": "略低角度斜侧广角，层次景深",
     "category": "日常生活",
     "characterId": "hayasaka_ai",
     "coverageTags": [
       "daily"
     ],
-    "description": "四宫宅佣人区的窄阳台，结束一天工作的她靠着栏杆喝黑咖啡，发圈已经取下、头发散着；望着宅邸灯火，脸上是只属于凌晨一点的、没有观众的疲惫。",
+    "description": "夜晚静谧的宅邸阳台栏杆边，她散着长发轻倚在黑色铁栏上，双手捧着温热咖啡杯，远眺灯火闪烁的庭园。",
     "id": "hayasaka_ai_sfw_b5_10",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "window_light",
-    "location": "四宫宅佣人区阳台",
-    "mood": "自然日常、细腻表情",
+    "lighting": "远处宅邸窗户透出柔和暖金光芒，映照在幽蓝夜空与凉爽铁栏表面。",
+    "location": "宅邸二楼静谧夜间阳台",
+    "mood": "松弛、释然、宁静",
     "negativeTokens": [],
     "outfitId": "sfw_night",
-    "promptProse": "She leans one forearm on the narrow balcony rail and raises her coffee with the other hand, looking tiredly toward the mansion's lit windows.",
+    "promptProse": "She leans calmly against the sleek black iron railing of a quiet mansion balcony at night, looking away toward warm distant lights across the manicured garden while cradling a dark ceramic mug of black coffee. On a small folding round patio table beside her rest a silver spoon saucer, a closed pocket notebook, and a small glass ashtray. Stray autumn leaves and faint dew droplets cling across the pale concrete balcony tiles near her feet. On the left, a sliding glass door casts muted amber interior light onto potted boxwood shrubs, while dark treetops frame glowing mansion windows beneath a deep navy sky on the right. Warm distant golden lights balance cool midnight air as faint steam curls upward in a candid low-angle wide shot, depth of field.",
     "promptTokens": [
-      "hair down",
-      "coffee",
       "leaning",
-      "balcony",
-      "night",
-      "medium shot",
-      "forearm on railing",
-      "holding coffee",
-      "tired expression",
-      "lit windows",
-      "window light"
+      "looking away",
+      "iron railing",
+      "night balcony",
+      "ceramic mug",
+      "black coffee",
+      "rising steam",
+      "patio table",
+      "pocket notebook",
+      "glass ashtray",
+      "autumn leaves",
+      "dew droplets",
+      "concrete tiles",
+      "sliding glass door",
+      "potted shrubs",
+      "dark treetops",
+      "mansion windows",
+      "navy night sky",
+      "warm amber glow",
+      "cool blue shadows",
+      "quiet garden",
+      "late night",
+      "serene mood",
+      "breeze",
+      "depth of field",
+      "low-angle wide shot",
+      "candid angled framing",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "hayasaka_ai",
@@ -55,9 +72,44 @@
       "close_view"
     ],
     "timeOfDay": "夜晚",
-    "title": "早坂爱 · 深夜阳台的黑咖啡",
+    "title": "深夜阳台的黑咖啡",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She raises the coffee while looking toward the mansion's lit windows."
+    "animaCaption": "She leans against a black iron balcony railing at night, looking away at distant garden lights while holding a mug of black coffee. A small patio table holds a saucer, pocket notebook, and glass ashtray. Autumn leaves and dew spot the concrete tiles. A glowing glass door sits beside potted shrubs on the left, while dark trees frame lit mansion windows on the right. Warm golden lights balance cool night air in a candid low-angle wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "small patio table with saucer and notebook",
+        "bbox": [
+          0.58,
+          0.64,
+          0.86,
+          0.86
+        ]
+      },
+      {
+        "caption": "glowing glass door and potted shrub",
+        "bbox": [
+          0.14,
+          0.04,
+          0.72,
+          0.24
+        ]
+      },
+      {
+        "caption": "lit mansion windows beyond dark trees",
+        "bbox": [
+          0.18,
+          0.64,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

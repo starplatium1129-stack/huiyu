@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "dorothy_nikke_r18_b9_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1740,
   "createdAt": null,
-  "updatedAt": "2026-11-21T08:07:55.624345300+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "dorothy_nikke_r18_b9_04",
-    "title": "桃乐丝 · 废弃王座被单上复仇天使的哭泣自持",
+    "title": "寂静王座卧榻的羽落泪光",
     "category": "私密自持",
     "characterId": "dorothy_nikke",
-    "description": "孤立无援的复仇女神。桃乐丝浑身赤裸仰躺在破损的红色天鹅绒床单上，巨大的白翼无力散落在身旁。手指在湿热泥泞的下身深处狂乱抽弄，整个身体因为极度的高潮与心碎而剧烈痉挛，泪水彻底淹没了美丽的面庞——「指挥官……求求你……不要像方舟那样抛弃我……抱紧我……快抱紧我……哈啊……」",
-    "location": "地表王座寝宫·深夜",
-    "action": "仰卧天鹅绒大床全裸自抚抽送，白羽翼散落，长发凌乱泪流满面抽搐绝顶",
+    "description": "深夜空旷宏伟的废弃王座寝殿里，她斜倚在深色天鹅绒大床软枕间，低头望向散落床畔的洁白羽毛与微光。",
+    "location": "地表宏伟王座寝殿天鹅绒床榻",
+    "action": "斜倚在天鹅绒软枕之间，低头轻抚床面飘落的洁白羽毛，神情寂寥脆弱。",
     "timeOfDay": "night",
-    "lighting": "silver_moonlight",
-    "camera": "intimate vertical medium shot",
-    "mood": "独处沉沦与情绪释放",
+    "lighting": "高窗冷月照亮空旷石殿与散落羽翼，床边暖色灯盏投下孤寂金边。",
+    "camera": "略高俯拍斜侧广角，层次浅景深",
+    "mood": "凄美、孤寂、破碎",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,25 +30,38 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "She lies on the velvet bed with her wings spread beside her and one hand between her legs. Moonlight enters through the cracked skylights.",
+    "promptProse": "She reclines weakly against dark velvet pillows on a grand canopy bed inside a vast forgotten palace chamber, looking down quietly at delicate white feathers scattered around her hands. A chipped gilt bedside pedestal holds a sputtering tall taper candle, an overturned silver goblet, and a cracked porcelain dish. Fallen plaster dust, torn parchment pages, and pale petals cling across the worn marble steps near her feet. On the left, towering shattered columns vanish into cool indigo moonlight streaming through broken arches, while dark gilded drapery hangs motionless beside dusty mirrors on the right. Soft warm candlelight contrasts starkly with pale silver moonlight as dust drifts across a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "ruined bedroom",
-      "red velvet bed",
-      "nude",
-      "white wings",
-      "lying",
-      "on back",
-      "masturbation",
-      "crying",
-      "moonlight",
-      "spread wings",
-      "hair spread out",
-      "hand between legs",
-      "skylight",
-      "medium shot"
+      "reclining",
+      "looking down",
+      "velvet pillows",
+      "canopy bed",
+      "white feathers",
+      "gilt pedestal",
+      "taper candle",
+      "silver goblet",
+      "porcelain dish",
+      "plaster dust",
+      "parchment scraps",
+      "pale petals",
+      "marble steps",
+      "shattered columns",
+      "broken arches",
+      "gilded drapery",
+      "dusty mirrors",
+      "palace chamber",
+      "moonlight beams",
+      "warm candlelight",
+      "indigo shadows",
+      "late night",
+      "melancholic mood",
+      "dust motes",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -64,6 +77,41 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Her wings lie spread beside her on the velvet bed beneath the cracked skylights."
+    "animaCaption": "She reclines against dark velvet pillows on a grand palace bed, looking down at white feathers scattered near her hands. A gilt pedestal holds a flickering taper candle, overturned silver goblet, and cracked dish. Plaster dust, parchment scraps, and petals litter the marble steps. Shattered columns rise in cold moonlight on the left, while dark drapery hangs by dusty mirrors on the right. Warm candlelight meets pale moonlight in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.22,
+      0.28,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "gilt pedestal with taper candle and goblet",
+        "bbox": [
+          0.46,
+          0.68,
+          0.78,
+          0.9
+        ]
+      },
+      {
+        "caption": "shattered stone column in cold moonlight",
+        "bbox": [
+          0.1,
+          0.04,
+          0.76,
+          0.26
+        ]
+      },
+      {
+        "caption": "marble steps dusted with plaster and petals",
+        "bbox": [
+          0.74,
+          0.14,
+          0.92,
+          0.42
+        ]
+      }
+    ]
   }
 }

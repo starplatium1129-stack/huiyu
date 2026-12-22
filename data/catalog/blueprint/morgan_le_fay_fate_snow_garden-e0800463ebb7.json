@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "morgan_le_fay_fate_snow_garden",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 194,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "negativeTokens": [
       "extra people"
     ],
     "id": "morgan_le_fay_fate_snow_garden",
-    "title": "摩根 · 冬宫雪庭",
+    "title": "摩根 · 冬宫雪庭的寂静凝望",
     "category": "哥特暗黑",
     "characterId": "morgan_le_fay_fate",
-    "description": "冬宫的雪庭里，摩根独自立于漫天飞雪之中，黑蓝长裙与银发几乎融进雪光，只有王冠与冰瞳仍是触目的冷色——「雪落无声，正如王座之上的岁月。」",
-    "location": "冬宫雪庭",
-    "action": "独自站在雪庭空地，双手轻合在身前，抬眼看落雪",
+    "description": "静谧白雪覆盖的冬宫庭院内，她独自轻坐在冰冷的雕花大理石长椅边缘，双手轻叠置于膝前，侧头安静凝望漫天纷飞的雪花。",
+    "location": "冬宫覆雪石砌庭院",
+    "action": "端坐在覆盖薄雪的雕花石椅上，双手轻合在身前，侧脸仰望落雪飘拂的苍白庭院",
     "timeOfDay": "白天",
-    "lighting": "雪地反光",
-    "camera": "full-body frontal shot, solitary standing figure in open snowy garden",
-    "mood": "孤高静默",
+    "lighting": "冷白冬日天光与庭院深邃冷蓝阴影交织，呈现极致清冷高贵的氛围",
+    "camera": "微低角度四分之三宽幅构图，强调哥特廊柱与雪地留白",
+    "mood": "清冷、孤高、典雅寂静",
     "sceneTags": [
       "snowy_palace_garden",
       "standing",
@@ -32,25 +32,65 @@
       "reflected_snowlight",
       "full_body"
     ],
-    "promptProse": "Morgan watches falling snow, hands joined before her. Snow-reflected light softens her silver hair against the shaded palace walls.",
+    "promptProse": "She sits composed upon a carved white marble bench inside a hushed snow-covered royal courtyard, looking away thoughtfully toward slow snowflakes drifting past dark iron gates. Frosted stone urns, neat boxwood hedges topped with thick snow pillows, and slender icy twigs frame her immediate space. Scattered crisp ice crystals, tiny wind-carved snow drifts, and dry fallen leaves clutter the quiet gravel ground near her feet. On the left, towering pale castle arches fade gracefully into wintry mist, while on the right, sculpted cypress trees cast soft blue shadows over the untouched garden. Cool overcast silver light contrasts subtly with faint amber glow from distant palace windows as flurries drift sideways in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "hands together",
-      "garden",
-      "snow",
-      "full body",
-      "hands joined",
-      "watching snow",
-      "snow reflections",
-      "sunlight",
-      "soft lighting"
+      "sitting",
+      "looking away",
+      "marble bench",
+      "snowy courtyard",
+      "falling snowflakes",
+      "iron gates",
+      "frosted urns",
+      "snow-capped hedges",
+      "icy twigs",
+      "ice crystals",
+      "snow drifts",
+      "fallen leaves",
+      "gravel ground",
+      "castle arches",
+      "winter mist",
+      "cypress trees",
+      "blue snow shadows",
+      "overcast silver light",
+      "distant window glow",
+      "regal solitude",
+      "gothic winter",
+      "calm majesty",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "frost_velvet_cloak",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her joined hands rest before her against the shaded palace wall."
+    "animaCaption": "She sits gracefully on a carved marble bench inside a snowy palace courtyard, looking away toward drifting snowflakes past tall iron gates. Ice-dusted urns, snow-capped hedges, and icy twigs surround her. Sparkling ice crystals, small snow drifts, and dry leaves clutter the gravel. Pale castle arches fade leftward into winter mist, while cypress trees cast blue shadows rightward. Cool silver daylight balances faint distant window glow amid falling snow in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Pale gothic castle arches vanishing into soft winter mist",
+        "bbox": [
+          0.1,
+          0.04,
+          0.62,
+          0.3
+        ]
+      },
+      {
+        "caption": "Frosted stone urns and snow-capped hedges in courtyard",
+        "bbox": [
+          0.46,
+          0.68,
+          0.86,
+          0.94
+        ]
+      }
+    ]
   }
 }

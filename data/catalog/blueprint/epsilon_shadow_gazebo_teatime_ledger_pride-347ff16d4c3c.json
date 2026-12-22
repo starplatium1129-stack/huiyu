@@ -1,46 +1,94 @@
 {
   "kind": "blueprint",
   "id": "epsilon_shadow_gazebo_teatime_ledger_pride",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2548,
   "createdAt": "2026-10-28T17:14:16.489731500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "epsilon_shadow_gazebo_teatime_ledger_pride",
-    "title": "厄普西隆 · 四越顶层花园的账目呈阅",
+    "title": "顶层花园亭阁的账目呈阅",
     "category": "社交名媛",
     "outfitId": "piano_teacher_blouse",
-    "description": "商会顶层空中花园藤蔓凉亭下，白瓷茶具与三层点心架齐备。厄普西隆双手捧着装帧精致的商会盈利账本，微昂下巴向暗影自豪汇报。",
-    "location": "rooftop greenhouse conservatory terrace covered in blooming wisteria and roses",
-    "action": "双手捧着装帧精致的商会盈利账本，微昂下巴向暗影自豪汇报",
+    "description": "午后阳光洒落紫藤与白玫瑰环绕的顶层玻璃亭阁，她端坐在白色铁艺椅上，双手捧着精致账本低头仔细核对。",
+    "location": "紫藤与玫瑰环绕的顶层花园亭阁",
+    "action": "端坐在白色铁艺椅上，双手轻捧装帧精致的账本，微低着头神情自豪。",
     "timeOfDay": "下午",
-    "lighting": "花藤筛落的明媚午后阳光",
-    "camera": "wide medium shot",
-    "mood": "傲娇得色",
-    "promptProse": "Epsilon in a ruffled tea dress presents an ornate financial ledger at a sun-dappled rooftop garden table, tilting her chin up in smug devotion.",
+    "lighting": "温和午后日光穿透紫藤花架，在白桌布与瓷器上洒下梦幻斑驳花影。",
+    "camera": "略高斜侧广角取景，浅景深",
+    "mood": "雅致、自信、明媚",
+    "promptProse": "She sits poised on a delicate white wrought-iron chair beneath a blooming garden gazebo, looking down proudly at an ornate leather-bound ledger held carefully open in both hands. Across the round lace-edged tea table rest a gilt-trimmed porcelain teapot, two matching teacups, and a tiered tray holding delicate citrus tarts. A brass fountain pen, a stray dried wisteria petal, and a small velvet ribbon bookmark rest along the table margin. On the left, cascading violet wisteria vines drape smoothly over sunlit stone railings, while lush white rosebushes and trimmed hedges border the bright sky horizon on the right. Warm golden sunlight weaves dappled leaf shadows across cool ivory stone in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [
-      "rooftop garden",
-      "gazebo",
-      "wisteria",
-      "tea table",
-      "teacup",
-      "tiered cake stand",
-      "holding ledger",
-      "gold foil book",
       "sitting",
-      "proud smirk",
-      "head tilt",
+      "looking down",
+      "wrought-iron chair",
+      "garden gazebo",
+      "open ledger",
+      "leather binding",
+      "tea table",
+      "porcelain teapot",
+      "two teacups",
+      "tiered tray",
+      "citrus tarts",
+      "brass pen",
+      "dried petals",
+      "wisteria vines",
+      "stone railings",
+      "white roses",
+      "trimmed hedges",
+      "bright sky",
       "dappled sunlight",
-      "afternoon sun",
-      "wide shot"
+      "flower shadows",
+      "ivory stone",
+      "afternoon tea",
+      "elegant terrace",
+      "gentle breeze",
+      "depth of field",
+      "slightly elevated three-quarter view",
+      "candid wide shot"
     ],
-    "animaCaption": "Sunlight filtering through wisteria blooms gleams on her teacup and gold-embossed ledger.",
+    "animaCaption": "She sits on a white wrought-iron chair inside a blooming gazebo, looking down proudly at an ornate open ledger. A round tea table holds a porcelain teapot, two teacups, and citrus tarts on a tiered tray. A brass pen, dried petal, and bookmark clutter the table edge. Cascading wisteria vines drape over left stone railings, while white roses meet blue sky on the right. Warm dappled sunlight illuminates ivory stone in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "characterId": "epsilon_shadow",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "round tea table with porcelain set and tarts",
+        "bbox": [
+          0.54,
+          0.56,
+          0.86,
+          0.88
+        ]
+      },
+      {
+        "caption": "cascading violet wisteria over stone railing",
+        "bbox": [
+          0.1,
+          0.04,
+          0.58,
+          0.28
+        ]
+      },
+      {
+        "caption": "blooming white rosebushes in garden",
+        "bbox": [
+          0.24,
+          0.72,
+          0.6,
+          0.96
+        ]
+      }
+    ]
   }
 }

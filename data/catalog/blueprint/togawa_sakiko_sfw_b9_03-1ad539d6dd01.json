@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "togawa_sakiko_sfw_b9_03",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1750,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "togawa_sakiko_sfw_b9_03",
-    "title": "丰川祥子 · 客服电话结束的一秒",
+    "title": "丰川祥子 · 客服工位的静默一秒",
     "category": "日常生活",
     "characterId": "togawa_sakiko",
     "outfitId": "sfw_work",
-    "description": "客服办公区里，祥子穿浅蓝衬衫与工作开衫，坐在电脑显示器前结束一通电话。她抬手将耳麦的麦克风移开，另一只手停在普通鼠标上，职业微笑慢慢放松；屏幕只有模糊表格，桌面便签和水杯整齐排好。",
-    "location": "客服办公室电脑工位",
-    "action": "结束客服来电后移开耳麦话筒，手停在电脑鼠标上。",
+    "description": "白天冷调办公室内，她静静坐在电脑工位椅上，指尖轻放鼠标停顿片刻，视线微微垂向桌面。",
+    "location": "光线通透却略显冷静的现代化客服办公室电脑工位",
+    "action": "静坐在旋转办公椅上，一手轻移开耳麦话筒，另一手停在鼠标上低头沉思",
     "timeOfDay": "day",
-    "lighting": "soft cool office lighting",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常",
+    "lighting": "冷白荧光灯与窗外柔和阴天日光交错，凸显简洁理性的职场氛围",
+    "camera": "略高的四分之三广角取景，收入隔板工位、显示器与窗外楼景",
+    "mood": "冷静、克制、带着轻微疲惫与自持的日常",
     "sceneTags": [
       "call_center",
       "office_cubicle",
@@ -32,30 +32,41 @@
       "office_lighting",
       "medium_shot"
     ],
-    "promptProse": "After the call, Sakiko moves the headset microphone aside with one hand, the other on the mouse, her professional smile relaxing under cool office lights.",
+    "promptProse": "She sits composed on an ergonomic swivel chair at a tidy customer-service cubicle desk, nudging a headset microphone slightly aside while looking down at her quiet hand resting over a black computer mouse. Dual slim monitors displaying softened call sheets sit beside a spiral desk notepad and a tall ceramic mug of cool tea. Sticky notes lined along the fabric partition, a stray ballpoint pen, and a folded linen cloth add grounded everyday detail. Gray fabric cubicle dividers and neighboring empty desks stretch across the left interior, while tall glass office windows reveal pale overcast sky and distant city towers on the right background. Even cool fluorescent lighting meets soft gray window daylight as faint monitor glow reflects off the desk edge in a slightly elevated three-quarter candid wide shot with crisp depth of field.",
     "promptTokens": [
-      "sitting",
-      "headset",
-      "hand on mouse",
-      "computer monitor",
-      "office desk",
+      "sitting at desk",
+      "looking down",
+      "off-camera gaze",
+      "office cubicle",
+      "swivel chair",
+      "headset microphone",
+      "computer mouse",
+      "dual monitors",
+      "spiral notepad",
+      "ceramic tea mug",
       "sticky notes",
-      "tired",
-      "relaxed expression",
-      "office",
-      "indoors",
-      "daylight",
-      "cool lighting",
-      "office lighting",
-      "medium shot",
-      "three-quarter view"
+      "ballpoint pen",
+      "folded linen cloth",
+      "fabric partition",
+      "adjacent empty desks",
+      "tall glass windows",
+      "overcast sky",
+      "distant city towers",
+      "fluorescent office light",
+      "cool daylight",
+      "quiet workplace",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [
       "piano",
       "musical keyboard",
       "concert stage"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -63,6 +74,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "At her call-center desk right after ending a call, she pushes her headset mic aside with one hand while the other rests on the mouse. Cool office lighting catches her guarded smile easing into quiet fatigue."
+    "animaCaption": "She sits composed at a tidy office cubicle desk, shifting a headset microphone aside while looking down at her hand on the mouse. Dual slim monitors, a spiral notepad, and a ceramic tea mug occupy the smooth matte desk. Neat sticky notes, a stray pen, and a folded linen cloth bring quiet lived-in realism. Gray fabric partitions and empty adjacent desks recede down the left side while tall office windows frame overcast city towers on the right. Cool fluorescent overhead light blends softly with diffused window daylight in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "dual slim monitors glowing softly on matte desk",
+        "bbox": [
+          0.34,
+          0.62,
+          0.68,
+          0.9
+        ]
+      },
+      {
+        "caption": "gray fabric cubicle partitions with sticky notes",
+        "bbox": [
+          0.14,
+          0.04,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "tall office windows showing overcast city towers",
+        "bbox": [
+          0.09,
+          0.68,
+          0.44,
+          0.96
+        ]
+      }
+    ]
   }
 }

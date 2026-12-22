@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "utaha_night_balcony_author_dress",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1425,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "utaha_night_balcony_author_dress",
-    "title": "霞之丘诗羽 · 深夜阳台的黑裙作家",
+    "title": "霞之丘诗羽 · 深夜阳台的都市夜话",
     "category": "都市夜话",
     "characterId": "kasumigaoka_utaha",
-    "description": "完稿的深夜，诗羽倚在阳台栏杆上，黑色晚礼服的开衩里露出一条黑丝裹着的修长长腿。城市的灯火在她红瞳里明明灭灭，她把烟一样的长发拢到耳后，朝你举起酒杯——「毒舌作家霞诗子的下一章已经想好了。恶役的角色……嗯，就用今晚偷看我稿子的你来写吧。」",
-    "location": "公寓阳台栏杆边",
-    "action": "倚栏举杯，黑裙开衩黑丝长腿，红瞳含笑宣判",
+    "description": "深夜高层公寓的露台栏杆旁，她倚栏轻晃玻璃高脚杯，侧身望向脚下繁华的都市霓虹与远方车流。",
+    "location": "高层公寓观景阳台金属栏杆边",
+    "action": "倚靠阳台栏杆单手轻托玻璃杯，微偏视线望向远方都市霓虹夜景。",
     "timeOfDay": "深夜",
-    "lighting": "深夜阳台清冷月华与手提电脑屏幕微光",
-    "camera": "medium shot, balcony railing, city night glow, teasing mood",
-    "mood": "毒舌优雅、成熟妖艳",
+    "lighting": "室内暖光透过落地窗洒出，与远处城市青紫霓虹交汇于栏杆边缘。",
+    "camera": "略低角度斜侧四分之三广角抓拍，霓虹散景在背景层叠晕开。",
+    "mood": "成熟、慵懒、略带知性与微醺夜意的都市情调。",
     "sceneTags": [
       "balcony",
       "night",
@@ -27,21 +27,39 @@
       "city_lights",
       "iconic"
     ],
-    "promptProse": "Utaha leans on the balcony rail and raises her wine glass toward the viewer after finishing the manuscript. Moonlight outlines her figure above the changing city lights.",
+    "promptProse": "She leans effortlessly against a sleek dark steel balcony rail high above the city, swirling a slender glass goblet slowly while looking out across shimmering distant towers. On the compact round iron table beside her rest an uncorked dark glass bottle, a folded linen cloth, and a closed hardcover manuscript notebook. Subtle late-night clutter adds warmth, including a delicate condensation ring on the glass top, a silver pen clipped to a bookmark, and stray rainwater beading along the handrail. To the left slide open floor-to-ceiling balcony doors glowing softly with warm apartment lamplight, while a sprawling sea of amber and violet city bokeh fills the background right. Cool midnight skyline light meets warm interior radiance as faint breezes stir the terrace curtains behind, framed in a low-angle three-quarter view, candid wide shot with lush bokeh depth.",
     "promptTokens": [
-      "black dress",
-      "balcony railing",
-      "bright moonlight",
-      "laptop screen glow",
-      "coffee mug",
-      "windblown dark hair",
-      "smirk",
-      "city lights",
-      "rim light",
-      "night view"
+      "high-rise balcony",
+      "dark steel rail",
+      "leaning against rail",
+      "looking out over city",
+      "glass goblet",
+      "iron side table",
+      "dark glass bottle",
+      "folded linen cloth",
+      "manuscript notebook",
+      "silver pen",
+      "condensation ring",
+      "rainwater beads",
+      "glass sliding doors",
+      "warm apartment light",
+      "city skyline bokeh",
+      "neon reflections",
+      "midnight breeze",
+      "terrace curtains",
+      "urban nightscape",
+      "warm cool contrast",
+      "sophisticated mood",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "photo background",
+      "sleek modern architecture",
+      "quiet evening",
+      "soft bokeh"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -52,6 +70,41 @@
       "iconic",
       "signature"
     ],
-    "animaCaption": "Cool moonbeams and the soft glow of her laptop screen highlight Utaha's confident gaze on the midnight balcony."
+    "animaCaption": "She leans against a dark steel balcony rail above the city, swirling a glass goblet while looking across distant towers. A round iron table holds a dark glass bottle, a folded linen cloth, and a closed manuscript notebook. Condensation rings, a silver pen, and rainwater beads along the railing ground the quiet scene. Warm apartment doors glow softly on the left, while shimmering amber and violet city bokeh spans background right. Midnight skyline tones blend with warm interior light, captured as a low-angle three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.27,
+      0.89,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "round iron table holding dark glass bottle and notebook",
+        "bbox": [
+          0.54,
+          0.6,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "caption": "open glass balcony doors glowing with warm apartment light",
+        "bbox": [
+          0.12,
+          0.03,
+          0.62,
+          0.2
+        ]
+      },
+      {
+        "caption": "shimmering distant skyscraper skyline bokeh at midnight",
+        "bbox": [
+          0.16,
+          0.64,
+          0.48,
+          0.94
+        ]
+      }
+    ]
   }
 }

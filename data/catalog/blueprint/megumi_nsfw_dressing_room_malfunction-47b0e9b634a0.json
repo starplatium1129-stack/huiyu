@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "megumi_nsfw_dressing_room_malfunction",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 1449,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "megumi_nsfw_dressing_room_malfunction",
-    "title": "加藤惠 · 服装店试衣间的白裙拉链卡壳事故",
+    "title": "加藤惠 · 隔间镜前的安静歇息",
     "category": "更衣事故",
     "characterId": "katou_megumi",
-    "description": "白色连衣裙的后背拉链卡在腰部软肉处，惠双手反剪在身后拼命够拉链，胸口布料被挤压勒出深邃弧度。门帘被悄悄掀开一条缝，她转过通红的脸——「唔……卡住了动不了……伦也君，不许只在外面偷看……快进来帮我弄好啦……」",
-    "location": "服装店试衣间·周末",
-    "action": "肩背倚住试衣镜，双手绕到背后够拉链，隔着帘隙回头求助。",
+    "description": "周末午后的精致门店隔间内，她侧身倚靠木框落地镜边的软凳休息，目光望向垂落的厚重布帘与地面光斑。",
+    "location": "柔和暖光的精品店隔间与落地镜旁",
+    "action": "坐于软垫方凳微靠镜框，侧头安静望向微风轻拂的帘隙。",
     "timeOfDay": "深夜",
-    "lighting": "柔和暖光与唯美阴影交错",
-    "camera": "wide shot, first-person view, from behind",
-    "mood": "唯美动情、私密深情",
+    "lighting": "顶置暖白射灯与镜周柔光灯带均匀铺陈，营造明亮柔和的木质空间感。",
+    "camera": "微斜的四分之三角度广角抓拍，利用镜面反射延伸空间纵深。",
+    "mood": "淡然、安静、轻松愉悦的周末午后。",
     "sceneTags": [
       "indoors",
       "bedroom",
@@ -24,31 +24,40 @@
       "warm_lighting",
       "wide_shot"
     ],
-    "promptProse": "Adult Megumi rests her shoulder against the fitting-room mirror and reaches both hands behind for the jammed zipper, looking back toward the viewer through the curtain gap.",
+    "promptProse": "She perches casually on a cushioned wooden ottoman beside a tall oak-framed mirror, resting her wrist on her knee while looking to the side toward the parted doorway curtain. On the narrow brass shelf rest a small ceramic tray, a folded linen cloth, and a frosted glass vase holding a single white camellia. Subtle everyday details gather near her feet, including a minimalist canvas tote resting on the plush carpet, a small paper receipt sticking out of the bag pocket, and a dropped wooden clip. To the left hang heavy cream canvas curtains drawn halfway across the entrance, while warm slatted oak paneling and soft mirror reflections fill the right background. Even overhead track lighting blends with soft recessed mirror glow as the curtain edge sways faintly, shot from a slightly elevated three-quarter view, candid wide shot with crisp depth of field.",
     "nsfwProse": "",
     "promptTokens": [
-      "wide shot",
-      "indoors",
-      "bedroom",
-      "night",
-      "warm lighting",
-      "white dress",
-      "stuck zipper",
-      "sideboob",
-      "bare back",
-      "skirt lift",
-      "black pantyhose",
-      "bent over",
-      "hands behind back",
-      "fitting room",
-      "adult",
-      "shoulder against mirror",
-      "looking back",
-      "curtain gap",
-      "soft lighting"
+      "boutique interior",
+      "fitting alcove",
+      "perching on ottoman",
+      "looking to the side",
+      "oak framed mirror",
+      "parted curtain",
+      "brass shelf",
+      "ceramic tray",
+      "folded linen cloth",
+      "frosted glass vase",
+      "white camellia",
+      "canvas tote bag",
+      "plush carpet",
+      "paper receipt",
+      "wooden clip",
+      "heavy cream curtains",
+      "slatted oak wall",
+      "mirror reflection",
+      "warm track lighting",
+      "recessed glow",
+      "soft neutral palette",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "quiet weekend mood",
+      "photo background",
+      "natural wood texture",
+      "clean minimalism"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -59,6 +68,41 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "Both hands reach for the jammed zipper beside the fitting-room mirror."
+    "animaCaption": "She perches on a cushioned wooden ottoman beside a tall mirror, looking quietly to the side toward the parted curtain. A narrow brass shelf holds a ceramic tray, a folded linen cloth, and a frosted vase with a white camellia. A canvas tote bag, a tucked paper receipt, and a wooden clip rest naturally near her feet on plush carpet. Heavy cream curtains frame the left side, while slatted oak paneling and mirror reflections extend across the background right. Warm track lighting mixes with gentle mirror glow as the curtain sways, captured in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.17,
+      0.29,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall oak-framed mirror reflecting slatted wood wall",
+        "bbox": [
+          0.12,
+          0.62,
+          0.78,
+          0.88
+        ]
+      },
+      {
+        "caption": "canvas tote bag resting on plush neutral carpet",
+        "bbox": [
+          0.68,
+          0.14,
+          0.87,
+          0.28
+        ]
+      },
+      {
+        "caption": "frosted glass vase holding single white camellia on shelf",
+        "bbox": [
+          0.36,
+          0.78,
+          0.5,
+          0.86
+        ]
+      }
+    ]
   }
 }

@@ -1,48 +1,93 @@
 {
   "kind": "blueprint",
   "id": "rose_dream_chapel_bridal_approach",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2524,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "rose_dream_chapel_bridal_approach",
     "characterId": "rose_oriana",
     "outfitId": "illusion_bridal_gown",
-    "title": "萝丝 · 彩窗圣堂的脑补婚约",
+    "title": "萝丝 · 彩窗圣堂的静谧花束",
     "category": "心海幻境",
-    "description": "宏大彩绘玻璃大教堂的长廊尽头。阳光在圣坛前洒下七彩光斑。萝丝双手捧着白玫瑰捧花，在幻想中与席德步入婚姻殿堂，白纱掩映下的面容绯红而陶醉，完全沉溺在属于自己的浪漫狂想世界中。",
-    "recommendedSize": "832x1216",
-    "location": "grand sunlit cathedral nave with soaring vaulted ceiling and brilliant stained glass windows",
-    "action": "双手捧着白玫瑰捧花，在幻想中与席德步入婚姻殿堂，白纱掩映下的面容绯红而陶醉",
+    "description": "阳光洒满的高耸圣堂中殿里，她温柔地坐在长椅末端，双手轻捧洁白玫瑰花束，低眉凝视花瓣上流动的彩色光影。",
+    "recommendedSize": "1024x1536",
+    "location": "拥有高耸拱顶与绚丽彩绘玻璃窗的宏伟圣堂",
+    "action": "端坐在雕刻木长椅边缘，双手轻护着洁白玫瑰捧花，微垂眼眸陶醉地注视花瓣",
     "timeOfDay": "afternoon",
-    "lighting": "kaleidoscopic rainbow lightbeams streaming through stained glass onto white lace",
-    "camera": "full_body",
-    "mood": "温存与神圣",
-    "promptProse": "Rose in a magnificent lace wedding gown walks down a cathedral aisle holding white roses, blushing ecstatically under rainbow stained-glass sunlight.",
+    "lighting": "绚丽彩绘玻璃将午后阳光滤成红蓝金三色光柱，洒满大理石过道",
+    "camera": "略低角度的竖构图广角抓拍，凸显穹顶高度与恢宏彩色光柱",
+    "mood": "圣洁、浪漫且宛如梦境般温柔璀璨的圣堂午后",
+    "promptProse": "Sitting gracefully near the end of a polished walnut cathedral pew, she looks down with a serene smile at a lush bouquet of white roses cradled gently in both hands. Carved Gothic stonework and gleaming brass candle stands rise quietly along the grand nave aisle beside her. Subtle chapel details include scattered loose white petals on the flagstones, a leather-bound hymnal tucked into the pew rack, and a small satin ribbon resting neatly beside her wrist. To the left, soaring lancet stained-glass windows cast brilliant ruby and sapphire beams across the marble floor, while to the right towering ribbed pillars arch upward toward the sunlit vaulted ceiling. Shimmering multicolored light illuminates drifting dust motes and soft petal edges, captured in a vertical low-angle three-quarter candid wide shot with sweeping depth of field.",
     "promptTokens": [
-      "walking",
-      "holding bouquet",
-      "white roses",
-      "blush",
-      "happy",
-      "tears",
-      "cathedral",
+      "grand cathedral",
       "stained glass",
-      "aisle",
-      "flower petals",
-      "indoors",
-      "afternoon",
-      "sunlight",
-      "light rays",
-      "full body",
-      "from below"
+      "vaulted ceiling",
+      "wooden pew",
+      "sitting",
+      "looking down",
+      "white roses bouquet",
+      "gothic stonework",
+      "brass candle stands",
+      "marble floor",
+      "fallen petals",
+      "leather hymnal",
+      "satin ribbon",
+      "stone pillars",
+      "sunbeams",
+      "ruby light",
+      "sapphire light",
+      "dust motes",
+      "afternoon sunlight",
+      "sacred atmosphere",
+      "vertical framing",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "dreamy mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Walking down the grand cathedral aisle in her lace bridal gown, she holds a bouquet of white roses with flushed cheeks and a tearful, radiant smile. Afternoon sunbeams pour through stained glass onto her veil.",
+    "animaCaption": "Sitting gracefully near the end of a polished cathedral pew, she looks down softly at a bouquet of white roses cradled in both hands. Carved Gothic stonework and brass candle stands line the grand aisle beside her. Loose white petals, a leather hymnal, and a small ribbon rest along the pew. Soaring stained-glass windows cast ruby and sapphire light across the marble on the left, while towering stone pillars curve upward on the right. Multicolored sunbeams glow through drifting dust motes, framed in a vertical low-angle candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.36,
+      0.34,
+      0.8,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "bouquet of fresh white roses",
+        "bbox": [
+          0.56,
+          0.4,
+          0.68,
+          0.58
+        ]
+      },
+      {
+        "caption": "soaring lancet stained-glass windows",
+        "bbox": [
+          0.06,
+          0.04,
+          0.54,
+          0.32
+        ]
+      },
+      {
+        "caption": "gleaming brass candle stand along aisle",
+        "bbox": [
+          0.44,
+          0.72,
+          0.84,
+          0.86
+        ]
+      }
+    ]
   }
 }

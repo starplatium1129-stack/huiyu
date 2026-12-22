@@ -1,40 +1,57 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_hotspring_inn",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 459,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "坐在木质檐廊喝茶",
-    "camera": "medium shot",
+    "action": "盘腿坐在旅馆木质檐廊软垫上，双手稳托温热茶碗，目光安静落在庭院池塘与石灯间",
+    "camera": "微俯四分之三宽幅构图，拉出檐廊、庭院水池与竹林纵深",
     "category": "现代日常",
     "characterId": "roxy_migurdia",
     "coverageTags": [
       "daily"
     ],
-    "description": "日式温泉旅馆安静的木质檐廊下，刚泡完汤的洛琪希穿着宽松的浴衣盘腿坐在榻榻米上，双手捧着热绿茶小口啜饮。被热水蒸透的脸庞粉扑扑的——「呼啊……热温泉真是一种伟大的发明呢。全身的疲惫都好像被彻底洗净了。」",
+    "description": "傍晚柔暮笼罩的温泉旅馆木质檐廊上，她安适坐在光滑木阶边缘，双手捧着温热陶杯轻啜热茶，侧头静赏庭院渐亮的小石灯。",
     "id": "roxy_migurdia_hotspring_inn",
-    "lighting": "暖黄灯笼光",
-    "location": "温泉旅馆",
-    "mood": "惬意放松",
+    "lighting": "暮色低垂的青蓝余晖与檐下暖黄灯笼交融，在湿地石块与木柱间映出温润光晕",
+    "location": "傍晚的温泉旅馆木质檐廊",
+    "mood": "宁静、安逸、微凉治愈",
     "negativeTokens": [
       "long ears"
     ],
     "outfitId": "summer_yukata",
-    "promptProse": "Roxy holds her tea in both hands on the inn veranda, with a twilight pond beyond the lantern-lit railing.",
+    "promptProse": "She sits relaxed on a flat woven cushion along the smooth timber veranda of a tranquil hot spring inn, looking away across the twilight courtyard while cradling a warm ceramic teacup. A low bamboo tray, a dark cast-iron kettle, and a small dish of folded sweets rest neatly beside her knees. Scattered damp maple leaves, faint condensation droplets, and smooth moss flecks clutter the wet garden stone below. On the left, a glowing amber stone lantern illuminates quiet pond ripples, while on the right, dark sliding wooden screens and misty cedar woods recede into calm evening blue. Warm lantern glow contrasts with cool twilight shadows as thin wisps of steam curl upward in a slightly elevated three-quarter wide shot.",
     "promptTokens": [
-      "cross-legged",
-      "tea",
-      "veranda",
-      "lantern",
-      "medium shot",
-      "holding cup",
-      "both hands",
-      "pond",
-      "dusk"
+      "sitting",
+      "looking away",
+      "wooden veranda",
+      "woven cushion",
+      "ceramic teacup",
+      "bamboo tray",
+      "cast-iron kettle",
+      "folded sweets",
+      "maple leaves",
+      "moss flecks",
+      "garden stone",
+      "stone lantern",
+      "pond ripples",
+      "sliding screens",
+      "misty cedar woods",
+      "twilight blue",
+      "amber lantern glow",
+      "tea steam",
+      "hot spring inn",
+      "evening calm",
+      "traditional japanese architecture",
+      "cozy stillness",
+      "slightly elevated three-quarter view",
+      "wide shot",
+      "depth of field",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "hot_spring_inn",
       "veranda",
@@ -44,7 +61,33 @@
       "indoor"
     ],
     "timeOfDay": "傍晚",
-    "title": "洛琪希 · 温泉旅馆",
-    "animaCaption": "Both hands hold her tea above the veranda railing, with the twilight pond beyond."
+    "title": "洛琪希 · 温泉旅馆檐廊的晚茶",
+    "animaCaption": "She sits on a woven cushion along the wooden veranda of a hot spring inn, looking away across the twilight garden while holding a warm teacup. A bamboo tray, iron kettle, and sweet dish rest nearby. Maple leaves, moisture droplets, and moss flecks dot the wet stone below. A glowing lantern lights pond ripples leftward, while wooden screens and misty cedars fade rightward. Warm dusk light balances cool blue shadows over rising tea steam in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Glowing stone lantern reflecting across twilight pond ripples",
+        "bbox": [
+          0.38,
+          0.04,
+          0.84,
+          0.28
+        ]
+      },
+      {
+        "caption": "Cast-iron kettle and bamboo tea tray resting on veranda",
+        "bbox": [
+          0.56,
+          0.66,
+          0.84,
+          0.88
+        ]
+      }
+    ]
   }
 }

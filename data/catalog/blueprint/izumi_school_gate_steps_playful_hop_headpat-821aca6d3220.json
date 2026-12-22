@@ -1,42 +1,94 @@
 {
   "kind": "blueprint",
   "id": "izumi_school_gate_steps_playful_hop_headpat",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2622,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "izumi_school_gate_steps_playful_hop_headpat",
-    "title": "波岛出海 · 初中校门石阶的欢快飞跃",
+    "title": "波岛出海 · 校门石阶的午后驻足",
     "category": "校园日常",
     "outfitId": "junior_school_sailor_cardigan",
-    "description": "阳光明丽的初中正门石阶上，出海双手抱着装满原稿的书包轻盈跳下两级台阶，双马尾在半空中飞扬，回眸仰头满脸期待地等待前辈的摸头奖励。",
-    "location": "sunlit brick stairs outside school main gate framed by green hedges and blooming flowers",
-    "action": "阳光明丽的初中正门石阶上，出海双手抱着装满原稿的书包轻盈跳下两级台阶，双马尾在半空中飞扬",
+    "description": "阳光明媚的校门砖阶上，她怀抱装满画稿的厚实帆布包轻巧地坐在石阶转角，侧过头望向花圃旁随风摇曳的小花。",
+    "location": "绿篱与鲜花环绕的学校正门红砖台阶",
+    "action": "坐在阳光照耀的校门砖阶上，双手抱紧鼓鼓的帆布包，微微歪头望向一旁盛开的花丛",
     "timeOfDay": "下午",
-    "lighting": "校门正上方倾泻而下的清澈午后阳光",
-    "camera": "cowboy shot",
-    "mood": "娇憨灵动",
-    "promptProse": "Izumi hops down the school gate steps with her bag clutched tight, turning with an eager, sparkling smile waiting for headpats.",
+    "lighting": "明朗通透的午后阳光，行道树叶片在红砖台阶上印出清透光斑",
+    "camera": "略低角度的斜侧面广角，前景花篱增添校园层次感",
+    "mood": "轻快、青涩且充满青春活力的校园午后",
+    "promptProse": "Perched cheerfully on the sunlit red-brick steps outside the school main gate, she hugs a thick canvas bag stuffed with sketchbooks while looking to the side toward blooming flower beds. Two neat bundles of pencil-marked manuscript sheets peek from the open flap of her bag alongside a wooden clipboard. Around the steps sit a pair of discarded chalk stubs, a small fallen camellia blossom, and a forgotten plastic ruler resting against the curb edge. To the left, trimmed green hedges and iron gateposts frame the quiet schoolyard facade, while to the right leafy street trees cast playful dappled shadows down the sloping sidewalk. Bright afternoon sunshine illuminates drifting dandelion fluff across the bricks as a warm breeze rustles the leaves, captured in a low-angle three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
       "school gate",
-      "brick stairs",
-      "holding bag",
-      "schoolbag",
-      "jumping pose",
-      "midair hop",
-      "expectant smile",
-      "sparkling eyes",
-      "bright sunlight",
-      "cowboy shot"
+      "red-brick steps",
+      "perching",
+      "looking to the side",
+      "canvas bag",
+      "sketchbooks",
+      "manuscript sheets",
+      "wooden clipboard",
+      "camellia blossom",
+      "plastic ruler",
+      "green hedges",
+      "iron gateposts",
+      "schoolyard facade",
+      "leafy trees",
+      "sidewalk",
+      "dappled shadows",
+      "dandelion fluff",
+      "afternoon sunlight",
+      "clear sky",
+      "warm breeze",
+      "bright tones",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "cheerful mood"
     ],
-    "animaCaption": "Bright afternoon sunlight catches her floating twintails as she lands lightly on the stairs.",
+    "animaCaption": "Perched on sunlit red-brick steps outside the school gate, she hugs a thick canvas bag filled with sketchbooks while looking sideways toward blooming flowers. Manuscript sheets peek from the bag beside a wooden clipboard. A fallen camellia blossom, chalk stubs, and a plastic ruler lie near the curb. Trimmed green hedges and iron gateposts stand on the left, while leafy street trees shade the sidewalk on the right. Bright afternoon light catches drifting dandelion fluff in the breeze, framed in a low-angle three-quarter candid wide shot.",
     "characterId": "hashima_izumi",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.84,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "canvas bag stuffed with sketchbooks and manuscripts",
+        "bbox": [
+          0.54,
+          0.38,
+          0.72,
+          0.58
+        ]
+      },
+      {
+        "caption": "iron gatepost and trimmed green hedge",
+        "bbox": [
+          0.1,
+          0.04,
+          0.76,
+          0.24
+        ]
+      },
+      {
+        "caption": "blooming flower bed along brick curb",
+        "bbox": [
+          0.64,
+          0.68,
+          0.9,
+          0.94
+        ]
+      }
+    ]
   }
 }

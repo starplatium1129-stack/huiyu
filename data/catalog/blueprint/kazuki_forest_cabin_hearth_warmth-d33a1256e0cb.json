@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "kazuki_forest_cabin_hearth_warmth",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1168,
   "createdAt": null,
-  "updatedAt": "2026-11-26T12:31:57.687955200+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kazuki_forest_cabin_hearth_warmth",
-    "title": "风见一姬 · 避难木屋的炉火温存",
+    "title": "深山木屋的炉火温存",
     "category": "深山逆境",
     "characterId": "kazami_kazuki",
     "outfitId": "cabin_knit_sweater",
     "coverageTags": [
       "cabin"
     ],
-    "description": "风雨交加的夜晚，深山简陋原木避难小屋内，壁炉中燃烧着劈啪作响的橘红柴火。一姬抱膝蜷坐在厚厚的毛毯堆上，火光将她雪白的肌肤与连身裙镀上一层暖金色的光晕。她静静凝视着跳动的炭火，单手轻拨着发梢，在狂风呼啸的孤岛中，展现出能融化一切严寒的心灵坚韧。",
+    "description": "深夜寂静的深山避难原木小屋里，她抱膝蜷坐在壁炉旁的厚软毛毯上，侧脸安静凝望跃动柴火，眼神温柔坚定。",
     "location": "深山避难原木小屋柴火壁炉前",
-    "action": "抱膝蜷坐在火炉旁毛毯上，火光映照侧脸，眼神温柔而坚定",
+    "action": "抱膝蜷坐在壁炉旁的厚毛毯上，轻靠木箱边缘，静望跃动的橘红柴火",
     "timeOfDay": "深夜",
-    "lighting": "壁炉木柴燃烧的炽热橙红暖光与小屋外漆黑风雨的强烈冷暖反差",
-    "camera": "medium shot, eye level",
-    "mood": "坚毅温暖",
+    "lighting": "壁炉柴火散发浓烈暖橙光晕，窗外深山夜雪泛着冷蓝暗影",
+    "camera": "略高的斜侧三分之四广角抓拍，电影感暖调景深",
+    "mood": "沉静、坚韧、令人安心的深山避难夜",
     "sceneTags": [
       "cabin",
       "fireplace",
@@ -31,21 +31,73 @@
       "white_dress",
       "red_eyes"
     ],
-    "promptProse": "Kazuki sits curled on the blanket with her knees held close, watching the shelter fireplace. Orange firelight warms her profile against the dark rain beyond the cabin.",
+    "promptProse": "She sits curled up hugging her knees upon a thick folded wool blanket before a crackling stone hearth inside a rustic timber cabin, resting her chin lightly on her arms while looking to the side toward the dancing orange flames. Glowing split logs hiss warmly inside the soot-darkened fireplace beside a cast-iron poker stand and a stack of dry firewood. A tin camping mug, a small metal lantern, and a weathered leather notebook rest quietly along the timber plank floor nearby. Rough-hewn pine walls and hanging coiled ropes frame the left corner, while a small frosted cabin window reveals dark snowy spruce silhouettes under midnight blue to the right. Intense amber firelight contrasts richly against deep indigo forest shadows as tiny glowing embers drift slowly up the chimney, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "hugging knees",
-      "blanket",
-      "fireplace",
-      "cabin",
-      "storm",
-      "night",
-      "medium shot",
-      "sitting",
-      "looking at fire",
-      "firelight"
+      "sitting hugging knees",
+      "curled on blanket",
+      "looking to the side",
+      "calm determined gaze",
+      "rustic log cabin",
+      "stone fireplace",
+      "crackling firewood",
+      "warm orange flames",
+      "folded wool blanket",
+      "stacked dry logs",
+      "iron poker stand",
+      "tin camping mug",
+      "metal lantern",
+      "leather notebook",
+      "timber plank floor",
+      "coiled rope",
+      "frosted cabin window",
+      "snowy pine silhouettes",
+      "deep midnight blue",
+      "amber firelight",
+      "drifting embers",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "refuge warmth"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
-    "animaCaption": "She holds her knees close on the blanket and watches the fireplace against the dark rainy window."
+    "recommendedSize": "1536x960",
+    "animaCaption": "She sits hugging her knees on a thick blanket before a stone fireplace, looking to the side into the dancing flames. Crackling logs, an iron poker stand, and stacked firewood anchor the warm cabin foreground. A tin mug, small metal lantern, and leather notebook sit nearby on the plank floor. Timber walls and coiled rope stand left while a frosted window reveals dark snowy pines on the right. Rich amber firelight balances deep indigo night shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.2,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "crackling stone fireplace with glowing orange logs",
+        "bbox": [
+          0.16,
+          0.04,
+          0.78,
+          0.34
+        ]
+      },
+      {
+        "caption": "tin mug and metal lantern on wooden floor",
+        "bbox": [
+          0.64,
+          0.64,
+          0.88,
+          0.86
+        ]
+      },
+      {
+        "caption": "frosted cabin window showing snowy pines",
+        "bbox": [
+          0.06,
+          0.68,
+          0.5,
+          0.98
+        ]
+      }
+    ]
   }
 }

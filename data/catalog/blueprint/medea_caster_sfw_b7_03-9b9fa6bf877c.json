@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "medea_caster_sfw_b7_03",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 291,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "medea_caster_sfw_b7_03",
-    "title": "美狄亚 · 连帽长袍的街市采购",
+    "title": "美狄亚 · 商店街晨间的鲜蔬采买",
     "category": "日常生活",
     "characterId": "medea_caster",
     "outfitId": "sfw_travel",
-    "description": "商店街，她以兜帽深罩的装束提着菜篮穿行，引来侧目也毫不在意；在鱼摊前停下认真挑选今晚食材的样子，恶名与烟火气同框。",
-    "location": "商店街生鲜摊",
-    "action": "商店街，她以兜帽深罩的装束提着菜篮穿行，引来侧目也毫不在意",
+    "description": "清晨热闹的商店街生鲜摊前，她微微弯腰蹲靠在木箱旁，专注挑选篮中的新鲜蔬果。",
+    "location": "清晨阳光刚落下的商店街生鲜摊，木箱与手写价签排列整齐",
+    "action": "屈膝半蹲在木质菜箱旁，单手扶着藤编菜篮低头检查鲜蔬",
     "timeOfDay": "清晨",
-    "lighting": "morning_light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "柔和晨光斜照遮阳篷边缘，在石板地与菜叶上投出通透光影",
+    "camera": "低角度四分之三广角取景，沿着摊位通道展现深远街景",
+    "mood": "平实、温润、充满烟火气的清晨",
     "sceneTags": [
       "market",
       "food_stall",
@@ -30,21 +30,37 @@
       "morning_light",
       "medium_shot"
     ],
-    "promptProse": "Medea carries the wicker grocery basket through the morning market with her hood drawn low. Sunlight touches the basket rim while her face remains shaded.",
+    "promptProse": "She crouches lightly beside a row of tilted wooden produce crates outside a morning market stall, resting one hand on a woven wicker basket while looking down at crisp leafy greens. Handwritten cardboard price tags stick up from baskets of tomatoes, pale radishes, and glossy eggplants resting on damp brown paper liners. A folded linen cloth, a coiled twine spool, and a small brass hanging scale clutter the weathered counter corner near her feet. Striped canvas awnings and stacked plastic crates line the left walkway, while shuttered shopfronts and a narrow sunlit alley fade into soft morning mist on the right background. Golden early sunlight cuts diagonally under cool awning shade as faint mist rises from damp paving stones in a low-angle candid wide shot with soft depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
+      "crouching",
+      "kneeling slightly",
+      "looking down",
+      "off-camera gaze",
       "wicker basket",
-      "market",
-      "holding basket",
-      "walking",
-      "food stalls",
-      "sunlight",
-      "shaded face",
-      "medium shot"
+      "wooden produce crates",
+      "leafy greens",
+      "fresh tomatoes",
+      "handwritten price tags",
+      "brass hanging scale",
+      "twine spool",
+      "folded linen cloth",
+      "brown paper liner",
+      "striped canvas awning",
+      "damp stone pavement",
+      "narrow shopping street",
+      "shuttered shopfront",
+      "morning mist",
+      "golden early sunlight",
+      "cool awning shade",
+      "natural shadows",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -52,6 +68,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She carries the basket through the market with her hood low, sunlight catching its rim beneath her shaded face."
+    "animaCaption": "She crouches beside tilted wooden produce crates, steadying a wicker basket while looking down at fresh greens. Handwritten price cards rise from baskets filled with tomatoes, radishes, and eggplants on brown paper liners. A folded linen cloth, twine roll, and small brass scale clutter the wooden stall corner nearby. Striped canvas awnings extend down the left side while narrow streetfronts recede into pale morning mist on the right. Soft sunrise warmth contrasts with cool awning shade over damp pavement in a low-angle candid wide shot with gentle depth of field.",
+    "mossCharacterBox": [
+      0.24,
+      0.34,
+      0.88,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden crates packed with tomatoes and greens",
+        "bbox": [
+          0.54,
+          0.06,
+          0.88,
+          0.34
+        ]
+      },
+      {
+        "caption": "woven wicker basket on stone ground",
+        "bbox": [
+          0.62,
+          0.66,
+          0.88,
+          0.88
+        ]
+      },
+      {
+        "caption": "striped canvas market awning overhead",
+        "bbox": [
+          0.09,
+          0.08,
+          0.28,
+          0.56
+        ]
+      }
+    ]
   }
 }

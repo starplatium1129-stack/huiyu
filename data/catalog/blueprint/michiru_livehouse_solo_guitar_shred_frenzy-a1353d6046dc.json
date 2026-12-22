@@ -1,47 +1,94 @@
 {
   "kind": "blueprint",
   "id": "michiru_livehouse_solo_guitar_shred_frenzy",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2623,
   "createdAt": "2026-10-28T17:22:27.857664300+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "michiru_livehouse_solo_guitar_shred_frenzy",
-    "title": "冰堂美智留 · 地下Livehouse的吉他Solo狂飙",
+    "title": "冰堂美智留 · 地下Livehouse的吉他热奏",
     "category": "现代日常",
     "outfitId": "rock_guitarist_tank_top_jeans",
-    "description": "烟雾缭绕的地下摇滚Livehouse舞台正中，彩色频闪聚光灯交错撕裂黑暗。美智留肩挎电吉他屈膝后仰狂飙吉他Solo，汗珠顺着锁骨飞溅，撕边牛仔裤尽显摇滚少女狂放野性。",
-    "location": "dim underground rock concert livehouse stage filled with theatrical fog and colored laser lights",
-    "action": "美智留肩挎电吉他屈膝后仰狂飙吉他Solo，汗珠顺着锁骨飞溅，撕边牛仔裤尽显摇滚少女狂放野性",
+    "description": "迷离烟雾与彩色光束交织的地下Livehouse舞台上，她单膝屈靠在返听音箱旁全神贯注地扫弦，眼神狂热地锁在电吉他指板上。",
+    "location": "充满烟雾与彩色光束的地下摇滚Livehouse舞台",
+    "action": "单脚踩在返听音箱边缘微蹲倾斜身体，双手激烈弹奏电吉他，目光紧盯着飞速移动的琴颈指板",
     "timeOfDay": "夜晚",
-    "lighting": "舞台各色频闪聚光射灯与烟雾背光",
-    "camera": "wide dynamic concert shot",
-    "mood": "狂野摇滚",
-    "promptProse": "Michiru shreds a blazing guitar solo under strobe lights on a smoke-filled Livehouse stage, wild ecstasy radiating through her rock performance.",
+    "lighting": "青红交错的聚光灯穿透舞台干冰烟雾，在金属琴弦与木质琴身上炸开炫目高光",
+    "camera": "极低角度的斜侧仰拍广角，增强摇滚演出的冲击力与现场临场感",
+    "mood": "炽热、释放且充满现场噪响张力的夜晚",
+    "promptProse": "Crouching dynamically with one knee braced near a scuffed stage monitor wedge, she looks down fiercely at the fretboard of an electric guitar as her fingers fly across the steel strings. Thick coiled audio cables and a row of glowing effects pedals litter the dark stage floor right beside her. Authentic livehouse clutter includes a crumpled handwritten setlist taped to the planks, a plastic water bottle knocked onto its side, and spare guitar picks scattered near the microphone base. To the left, stacked amplifier cabinets glow with tiny amber pilot lights inside swirling blue haze, while to the right sharp crimson spotlights slice diagonally across the brick venue wall. Dramatic stage beams cut through dense theatrical fog as fine sweat mist catches shimmering highlights, captured in a low-angle three-quarter candid wide shot with energetic depth of field.",
     "promptTokens": [
-      "livehouse",
-      "stage",
-      "amplifiers",
+      "underground livehouse",
+      "concert stage",
+      "crouching",
+      "looking down",
       "electric guitar",
-      "holding guitar",
-      "guitar solo",
-      "stage lights",
-      "spotlight",
-      "colored lights",
-      "smoke",
-      "sweat droplet",
-      "ripped jeans",
-      "wild smile",
-      "action shot",
-      "wide shot"
+      "steel strings",
+      "monitor wedge",
+      "audio cables",
+      "effects pedals",
+      "setlist paper",
+      "guitar picks",
+      "mic stand",
+      "amplifier cabinets",
+      "brick wall",
+      "theatrical fog",
+      "crimson spotlights",
+      "blue haze",
+      "amber lights",
+      "high contrast",
+      "dramatic rim light",
+      "night concert",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "energetic mood"
     ],
-    "animaCaption": "Stage laser lights pierce through the smoke haze as sweat flies from her furious guitar strumming.",
+    "animaCaption": "Crouching dynamically near a scuffed stage monitor wedge, she looks down intensely at the fretboard of an electric guitar while playing. Coiled audio cables and glowing effects pedals clutter the dark floor beside her. A taped handwritten setlist, a tipped water bottle, and spare picks scatter near the mic stand. Stacked amplifier cabinets glow through blue haze on the left, while crimson spotlights sweep the brick wall on the right. High-contrast stage lights pierce swirling theatrical fog, framed in a low-angle three-quarter candid wide shot.",
     "characterId": "hyoudou_michiru",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "row of glowing guitar effects pedals",
+        "bbox": [
+          0.74,
+          0.16,
+          0.9,
+          0.42
+        ]
+      },
+      {
+        "caption": "stacked amplifier cabinets in blue haze",
+        "bbox": [
+          0.18,
+          0.04,
+          0.72,
+          0.26
+        ]
+      },
+      {
+        "caption": "microphone stand with taped setlist",
+        "bbox": [
+          0.24,
+          0.74,
+          0.88,
+          0.9
+        ]
+      }
+    ]
   }
 }

@@ -1,46 +1,97 @@
 {
   "kind": "blueprint",
   "id": "ram_market_basket",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2051,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "ram_market_basket",
-    "title": "拉姆 · 集市归途",
+    "title": "拉姆 · 黄昏石桥的归途整理",
     "category": "外出日常",
     "outfitId": "rose_cardigan",
-    "description": "集市收摊时，拉姆提着装有面包和苹果的篮子走过石桥，低头检查纸袋是否系紧。",
+    "description": "夕照温暖的小镇石桥栏杆旁，她轻倚在微凉青石护栏上，低头仔细清点放在身旁藤篮里的纸袋食材，目光专注而井井有条。",
     "location": "小镇石桥",
-    "action": "提篮查看纸袋",
+    "action": "侧倚在石桥雕花矮墙边，双手在藤编提篮里仔细核对牛皮纸袋装的新鲜蔬菜与面包，目光落在篮内清单纸条上。",
     "timeOfDay": "黄昏",
-    "lighting": "夕阳照亮石桥边缘",
-    "camera": "cowboy shot",
-    "mood": "轻快",
-    "promptProse": "Ram crosses a stone bridge with a basket of bread and apples, checking the tied paper bag in the warm evening light.",
+    "lighting": "金色黄昏斜阳横扫石桥拱栏与镇中屋瓦，河面泛起琥珀色波光，暗部带柔和冷紫。",
+    "camera": "略低斜侧广角构图，沿石桥栏杆透视至远方暮色小镇。",
+    "mood": "惬意、认真、黄昏",
+    "promptProse": "She leans lightly against the low parapet of an old stone town bridge at twilight, looking down carefully while checking brown paper parcels nestled inside a woven market basket resting on the ledge. A crusty baguette peeking from waxed paper, a bunch of fresh carrots with leafy tops, and a folded linen cloth fill the top of the basket. Scattered crumbs, tiny bits of dry moss, and worn grooves soften the ancient stone bridge rail. Timber-framed town shops glow warmly on the left bank, a shimmering twilight canal flows beneath the right arch, and tiled medieval rooftops gather under rose-gold clouds in the background. Warm sunset light strikes cool twilight shadow as drifting swallows glide past a low-angle three-quarter candid wide shot.",
     "promptTokens": [
-      "walking",
-      "holding basket",
-      "wicker basket",
-      "paper bag",
-      "bread",
-      "apple",
+      "leaning against wall",
       "looking down",
+      "off-camera gaze",
+      "checking basket",
+      "woven market basket",
+      "brown paper bags",
+      "baguette",
+      "fresh carrots",
+      "folded linen cloth",
       "stone bridge",
-      "town",
-      "outdoors",
-      "sunset",
-      "golden hour",
-      "cowboy shot",
-      "three-quarter view"
+      "mossy parapet",
+      "timber shops",
+      "canal water",
+      "medieval rooftops",
+      "rose-gold clouds",
+      "golden evening",
+      "sunset light",
+      "cool twilight shadows",
+      "warm reflections",
+      "distant swallows",
+      "town square",
+      "european fantasy",
+      "cozy errand",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
+      "depth of field",
+      "rich stone texture",
+      "evening glow",
+      "calm mood"
     ],
-    "animaCaption": "Crossing the town's old stone bridge as the market winds down, she carries a woven basket packed with bread and apples while peering down to check the tied paper bag. Warm sunset light gilds the stone balustrade.",
+    "animaCaption": "Leaning against the stone rail of a town bridge at twilight, she looks down intently while inspecting paper bags inside a woven market basket. A wrapped baguette, leafy carrots, and a folded linen cloth fill the basket top. Faint moss patches and weathered cracks mark the rough stonework. Timber shops glow softly on the left, twilight water runs right, and medieval rooftops recede behind. Amber sunset meets cool evening shadows in a serene low-angle candid wide shot.",
     "characterId": "ram",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.21,
+      0.3,
+      0.89,
+      0.61
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven market basket filled with baguette, carrots, and paper parcels",
+        "bbox": [
+          0.54,
+          0.61,
+          0.82,
+          0.87
+        ]
+      },
+      {
+        "caption": "glowing timber-framed town shopfronts lining the left river bank",
+        "bbox": [
+          0.16,
+          0.02,
+          0.56,
+          0.25
+        ]
+      },
+      {
+        "caption": "shimmering twilight canal water passing beneath stone bridge edge",
+        "bbox": [
+          0.56,
+          0.72,
+          0.9,
+          0.96
+        ]
+      }
+    ]
   }
 }

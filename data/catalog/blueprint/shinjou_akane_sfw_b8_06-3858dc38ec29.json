@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_sfw_b8_06",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1544,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "shinjou_akane_sfw_b8_06",
-    "title": "新条茜 · 文化祭的忙碌身影",
+    "title": "新条茜 · 文化祭摊位后的片刻歇息",
     "category": "日常生活",
     "characterId": "shinjou_akane",
     "outfitId": "sfw_festival",
-    "description": "文化祭班级摊位，她系着围裙熟练地招呼客人，笑容亲切、动作麻利，完美履行「班级人气王」的职责；忙完躲到器材室后墙边，靠着墙滑坐下来发了五秒钟的呆。",
-    "location": "文化祭摊位后方",
-    "action": "忙完摊位服务后，系着围裙靠器材室后墙坐下，短暂放空",
+    "description": "日间的文化祭摊位后方，她背靠器材室斑驳的外墙坐在木箱上，微仰头望向天边浮云，手里握着喝剩一半的冰饮纸杯。",
+    "location": "文化祭摊位后方器材室墙边",
+    "action": "曲膝坐在矮木箱上，后背轻靠水泥外墙，单手搭在膝盖上拿着饮料纸杯，目光望向侧方空处放空",
     "timeOfDay": "日间",
-    "lighting": "stall_light",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "明亮午后阳光被遮阳棚切成几何光影，在地面与墙面间形成清透冷暖对比",
+    "camera": "微侧低角度四分之三宽幅构图，保留走廊与操场的延伸感",
+    "mood": "慵懒、放松、喧嚣后的短暂宁静",
     "sceneTags": [
       "school_festival",
       "stall",
@@ -31,25 +31,38 @@
       "stall_light",
       "medium_shot"
     ],
-    "promptProse": "Akane sits against the equipment-room wall after serving at the festival, stall light spilling through the doorway.",
+    "promptProse": "She sits resting on a weathered wooden crate against the concrete wall behind a school festival booth, looking away toward the open yard with a half-empty paper drink cup in hand. A cardboard supply box, a folded plastic tarp, and an overturned bucket sit clustered beside her feet. Stray colorful streamers, flattened paper cups, and lengths of masking tape clutter the concrete ground around the booth corner. On the left, canvas canopy poles lead toward sunlit festival tents and blurred passersby, while on the right, stacked folding chairs and a metal locker door fill the shaded alley. Crisp overhead daylight contrasts against deep canopy shadows as loose paper flags sway gently in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting on floor",
+      "sitting",
       "leaning against wall",
-      "school festival",
-      "storage room",
-      "open doorway",
-      "resting",
-      "distant gaze",
-      "relaxed",
-      "indoor lighting",
-      "doorway light",
-      "medium shot",
-      "eye level"
+      "looking away",
+      "wooden crate",
+      "paper drink cup",
+      "concrete wall",
+      "festival booth",
+      "cardboard boxes",
+      "folded tarp",
+      "plastic bucket",
+      "colorful streamers",
+      "masking tape",
+      "flattened cups",
+      "canvas canopy",
+      "school festival tents",
+      "stacked folding chairs",
+      "metal door",
+      "shaded alley",
+      "bright afternoon sunlight",
+      "cool canopy shadow",
+      "fluttering flags",
+      "breeze motion",
+      "quiet break",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -57,6 +70,32 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "After the festival rush, she leans back against the quiet equipment-room wall in her cafe apron, letting her gaze drift in a brief rest. Warm hallway light spills across the floor through the open doorway."
+    "animaCaption": "She sits on a wooden crate leaning against a shaded concrete wall behind a festival booth, looking away across the yard while holding a paper cup. Cardboard boxes, a folded tarp, and a bucket sit near her feet. Stray streamers, paper cups, and masking tape clutter the ground. Canvas canopy poles open leftward to bright festival tents, while stacked chairs and a metal door anchor the right background. Sharp afternoon sun meets cool shade as bunting flags flutter in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.26,
+      0.3,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "Cardboard supply boxes and folded tarp beside booth wall",
+        "bbox": [
+          0.56,
+          0.68,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "Sunlit festival canopy poles and fluttering paper streamers",
+        "bbox": [
+          0.1,
+          0.04,
+          0.56,
+          0.3
+        ]
+      }
+    ]
   }
 }

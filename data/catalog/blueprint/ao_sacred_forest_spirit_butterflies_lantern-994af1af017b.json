@@ -1,42 +1,93 @@
 {
   "kind": "blueprint",
   "id": "ao_sacred_forest_spirit_butterflies_lantern",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2575,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "ao_sacred_forest_spirit_butterflies_lantern",
     "title": "空门苍 · 幽夜古林与七影蝶之引",
     "category": "日常陪伴",
     "outfitId": "miko_shrine_garb",
-    "description": "鸟白岛后山幽深的神社古木深处，成百上千只泛着幽蓝荧光的“七影蝶”在空中盘旋。身着巫女服的苍手执提灯静静走过古树根，神情专注而庄严。",
-    "location": "mystical nocturnal forest clearing surrounded by giant mossy roots and glowing blue spirit butterflies",
-    "action": "身着巫女服的苍手执提灯静静走过古树根，神情专注而庄严",
+    "description": "萤火与蓝色灵蝶轻舞的幽深古林空地上，她安静地跪坐在铺满青苔的巨树根旁，手提纸灯笼微光，侧眸静静注视停在树梢的灵蝶。",
+    "location": "被巨型苔藓树根与发光蓝蝶环绕的幽夜古林",
+    "action": "安静跪坐在厚实苔藓覆盖的巨树根盘旁，一手轻提微光纸灯笼，侧首仰望飞舞的蓝蝶",
     "timeOfDay": "夜晚",
-    "lighting": "幽夜古林中手中暖木提灯与漫天幽蓝七影蝶荧光",
-    "camera": "wide cinematic landscape",
-    "mood": "神秘幽邃",
-    "promptProse": "Ao walks along a mossy forest trail in traditional miko robes holding a glowing lantern as luminous blue butterflies swirl around her.",
+    "lighting": "暖黄纸灯笼微光与无数发光蓝色灵蝶交织出奇幻冷暖对比",
+    "camera": "略低角度的斜侧广角抓拍，将参天古木与飘舞灵蝶铺展成梦境画卷",
+    "mood": "神秘、空灵、静谧而充满幻想诗意的夜晚",
+    "promptProse": "Kneeling serenely upon mossy coils of an ancient cedar tree root inside a nocturnal forest clearing, she looks up to the side while lifting a glowing warm paper lantern toward drifting blue spirit butterflies. Soft luminous wings flicker delicately across velvety dark bark and dewy ferns directly beside her resting knee. Enchanted forest clutter includes fallen translucent pine needles, scattered small white mushrooms sprouting along the root seam, and tiny droplets gleaming across low spiderwebs. To the left, colossal shadowed tree trunks climb out of pale blue ground mist, while to the right a narrow mossy stone path winds deeper into shimmering clusters of hovering spirit lights. Warm amber lantern glow meets cool sapphire butterfly luminescence across the humid night air, captured in a low-angle three-quarter candid wide shot with magical depth of field.",
     "promptTokens": [
-      "holding wooden lantern",
-      "warm lantern light",
       "mystical forest",
-      "giant mossy roots",
+      "night",
+      "ancient tree roots",
+      "kneeling",
+      "looking up",
+      "paper lantern",
       "glowing blue butterflies",
-      "magical forest clearing",
-      "night sky",
-      "gentle smile",
-      "volumetric glow",
-      "fairy lights"
+      "moss",
+      "ferns",
+      "pine needles",
+      "white mushrooms",
+      "spiderwebs",
+      "colossal tree trunks",
+      "blue mist",
+      "stone path",
+      "spirit lights",
+      "amber lantern glow",
+      "sapphire luminescence",
+      "cool warm contrast",
+      "magical atmosphere",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "fantasy forest",
+      "serene mood"
     ],
-    "animaCaption": "A warm hand-held lantern and scores of glowing blue butterflies bathe Ao in fairytale illumination within the ancient grove.",
+    "animaCaption": "Kneeling serenely upon mossy cedar roots in a nocturnal forest clearing, she looks sideways while lifting a warm paper lantern toward glowing blue spirit butterflies. Luminous wings flicker across dark bark and dewy ferns beside her. Fallen pine needles, tiny white mushrooms, and glistening spiderwebs dot the ground. Colossal tree trunks rise from pale blue mist on the left, while a mossy stone path leads deeper into spirit lights on the right. Warm amber lantern glow contrasts with sapphire butterfly luminescence, framed in a low-angle candid wide shot.",
     "characterId": "sorakado_ao",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.84,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glowing warm paper lantern held aloft",
+        "bbox": [
+          0.36,
+          0.56,
+          0.56,
+          0.68
+        ]
+      },
+      {
+        "caption": "swarm of glowing blue spirit butterflies",
+        "bbox": [
+          0.14,
+          0.64,
+          0.44,
+          0.9
+        ]
+      },
+      {
+        "caption": "colossal mossy tree trunk in mist",
+        "bbox": [
+          0.06,
+          0.04,
+          0.86,
+          0.28
+        ]
+      }
+    ]
   }
 }

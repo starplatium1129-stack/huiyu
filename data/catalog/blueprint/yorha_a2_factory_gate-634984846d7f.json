@@ -1,39 +1,56 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_factory_gate",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 2083,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "yorha_a2_factory_gate",
-    "title": "A2 · 工厂门前",
+    "title": "A2 · 废厂门前的夜色守望",
     "category": "废土战影",
     "outfitId": "damaged_combat",
-    "description": "废弃工厂的大门半开，A2 站在门外，长剑垂在身侧。她隔着门缝观察里面亮起的一盏灯。",
-    "location": "废弃工厂入口",
-    "action": "持剑观察半开的门",
+    "description": "荒凉的废弃工厂入口前，她低身单膝跪在锈蚀钢梁旁，手按沉重长刃的剑柄，冷静地目光斜向半掩的巨大铁门缝隙。",
+    "location": "锈迹斑斑的废弃工业厂房铁门入口",
+    "action": "单膝跪地手按长刃剑柄，警惕地目光侧向半开的工厂铁门。",
     "timeOfDay": "夜晚",
-    "lighting": "门缝里透出的冷光",
-    "camera": "cowboy shot",
-    "mood": "紧张",
-    "promptProse": "A2 stands outside the half-open factory gate with her sword lowered at her side, studying a single light inside.",
+    "lighting": "清冷月光穿过碎裂屋架，与门缝内漏出的暗橙色警戒微光形成强烈对比",
+    "camera": "低角度斜侧广角构图，突出巨型厂门压迫感与废土空间纵深",
+    "mood": "冷峻、孤绝、蓄势待发的废土质感",
+    "promptProse": "She kneels on one knee beside a rusted steel I-beam outside a derelict factory entrance, resting one hand on the wrapped hilt of a heavy broadsword while looking to the side through the narrow gap of the half-open iron gate. Collapsed corrugated panels, a weathered caution bollard, and coiled hydraulic cables lie scattered across the cracked concrete slab near her feet. Fine dust drifts across faded hazard stripes, chipped rivets gather in oil-stained puddles, and tufts of dry grass force through pavement fissures. On the left crumbling masonry pillars flank stacked rusted drums, while the towering sliding steel gate and darkened cavernous assembly hall recede deep into the right background. Cold silver moonlight clashes with a faint dying amber warning lamp inside as ash flakes float through the draft, framed in a low-angle three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "abandoned factory gate",
-      "half-open door",
-      "holding sword down",
-      "light through doorway",
-      "night",
-      "cowboy shot",
-      "doorway light",
-      "reflected light",
-      "factory interior",
-      "industrial lighting",
-      "soft front lighting"
+      "kneeling",
+      "one knee down",
+      "looking to the side",
+      "off-camera gaze",
+      "heavy broadsword",
+      "rusted steel beam",
+      "factory entrance",
+      "half-open iron gate",
+      "corrugated panels",
+      "caution bollard",
+      "hydraulic cables",
+      "cracked concrete",
+      "hazard stripes",
+      "oil puddle",
+      "dry grass",
+      "masonry pillars",
+      "rusted drums",
+      "assembly hall",
+      "drifting ash",
+      "silver moonlight",
+      "amber warning lamp",
+      "cold shadows",
+      "low angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "post-apocalyptic",
+      "industrial ruin"
     ],
-    "animaCaption": "A single light shows through the gate. Factory lighting reveals her face and the machinery around the open gate.",
+    "animaCaption": "She kneels beside a rusted steel beam before a derelict factory, looking to the side through a half-open gate. Collapsed panels, a caution bollard, and coiled hydraulic cables litter the cracked concrete. Dust drifts over faded hazard stripes, oil-stained puddles, and dry grass in cracks. Crumbling pillars and rusted drums anchor the left, and the towering iron gate looms rightward. Cold moonlight clashes with an amber warning lamp over drifting ash in a low-angle three-quarter wide shot.",
     "characterId": "yorha_a2",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [
       "underexposed",
       "silhouette"
@@ -41,6 +58,41 @@
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.24,
+      0.22,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "towering half-open rusted iron factory gate",
+        "bbox": [
+          0.1,
+          0.58,
+          0.82,
+          0.96
+        ]
+      },
+      {
+        "caption": "collapsed corrugated panels and coiled cables",
+        "bbox": [
+          0.64,
+          0.04,
+          0.88,
+          0.26
+        ]
+      },
+      {
+        "caption": "weathered caution bollard on cracked concrete",
+        "bbox": [
+          0.46,
+          0.62,
+          0.78,
+          0.76
+        ]
+      }
+    ]
   }
 }

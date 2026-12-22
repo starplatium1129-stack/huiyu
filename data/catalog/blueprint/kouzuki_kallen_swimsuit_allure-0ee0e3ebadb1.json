@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_swimsuit_allure",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3414,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kouzuki_kallen_swimsuit_allure",
     "characterId": "kouzuki_kallen",
-    "title": "红月卡莲 · 隐秘海湾岩壁下的体能战术拉伸",
+    "title": "红月卡莲 · 隐秘海湾晨间热身",
     "category": "夏日海滩",
-    "action": "双足稳踏在微湿岩石上进行深度弓步压腿拉伸，短发沾着海浪水雾，双眸充满敏锐警惕与爆发力",
-    "location": "巨岩环绕、避开敌军侦查的天然隐秘海蚀石壁浅湾",
+    "action": "低姿屈膝蹲靠在微湿礁石上进行晨间拉伸热身，侧目警觉望向海面",
+    "location": "巨岩环绕的天然隐秘海蚀石壁浅湾",
     "timeOfDay": "清晨",
-    "lighting": "晨光透过巨岩裂缝斜射而入，在健美平坦的腹肌与充满张力的腿部肌肉上投下坚毅刚健的光影",
-    "camera": "medium full shot, low angle, action-heroine dynamic composition, physical intensity",
-    "mood": "机警戒备、坚韧不屈与王牌驾驶员的铁血自信",
+    "lighting": "清冷破晓海风配合低角度金色日出，浪花泛起碎钻般反光",
+    "camera": "低角度斜侧广角，突显海蚀岩壁险峻感",
+    "mood": "敏锐刚毅",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
-    "description": "海蚀崖底的潮水声掩盖了外界的一切喧嚣。卡莲踩在岩滩上进行深弓步拉伸，赤红色的机能泳装勾勒出长期严苛训练磨练出的紧致线条，短发迎风散落。察觉到脚步声，她目光瞬间如鹰隼般锐利地扫去，看清是你后才吐出一口气收起架势——「……是你啊，鲁路修。脚步声太沉重了，在战场上这可是致命破绽。不过在这片隐秘海湾，勉强算你及格。红莲圣天八极星的整备完成了，等我做完最后这组体能拉伸就出发。」",
+    "description": "巨岩环绕、朝阳微亮的海蚀浅湾内，她在微湿平滑岩石上低伏压腿热身，侧目警觉望向浪花翻涌的海面。",
     "outfitId": "azure_summer_bikini",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
@@ -37,24 +37,71 @@
       "ace_pilot"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "short spiky red hair",
-      "red competition swimsuit",
-      "black trim",
-      "front zipper",
-      "deep lunge stretching pose",
-      "ocean rock cove",
-      "morning mist rays",
-      "toned athletic body",
-      "sharp focused gaze",
+      "crouching low",
+      "stretching",
+      "looking to the side",
+      "secluded coastal cove",
+      "wet tidal rock",
+      "shallow tidepool",
+      "dark pebbles",
+      "canvas pack",
+      "kelp ribbons",
+      "basalt cracks",
+      "white foaming waves",
+      "sea spray mist",
+      "eroded sea cliffs",
+      "golden sunrise",
+      "open ocean horizon",
+      "splashing surf",
+      "cool cyan shadows",
+      "warm orange dawn light",
+      "high contrast coast",
+      "low-angle wide shot",
+      "three-quarter view",
+      "candid framing",
       "depth of field",
-      "cinematic lighting"
+      "alert energetic mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Kallen Kouzuki performs a deep combat lunge stretch upon seaside boulders at dawn in her flame-red athletic racing swimsuit, turning with sharp, disciplined blue eyes.",
-    "animaCaption": "Piercing dawn sunlight glints off the damp sea rocks as the ace pilot maintains her peak physical readiness.",
+    "promptProse": "She crouches into a focused low stretch atop flat wet tidal rock inside a secluded coastal cove at dawn, looking alertly to the side across white foaming waves rolling around jagged stone pillars. Bright morning glare glistens across clear shallow tidepools, scattered dark pebbles, and a small canvas hydration pack tucked neatly inside a dry rock crevice in the foreground. Raw seaside details include clinging wet kelp ribbons, salt-crusted cracks running through smooth basalt slabs, and light spray mist hanging close to the water. Towering eroded sea cliffs darken the left side, while golden sunrise streaks illuminate open horizons across the right background. Crisp cool cyan shadows contrast vividly with warm orange dawn highlights as ocean surf splashes upward, captured in a low-angle three-quarter candid wide shot with sharp depth of field.",
+    "animaCaption": "She crouches in a focused low stretch on wet rock in a secluded cove, looking sideways across foaming waves. Clear tidepools, smooth dark pebbles, and a tucked canvas pack ground the damp rocky foreground. Clinging kelp ribbons, salt-crusted basalt cracks, and hovering sea spray enrich the natural coast. Towering sea cliffs darken the left edge, while golden sunrise breaks over the open right horizon. Cool cyan shadows clash with warm orange dawn light in a low-angle three-quarter candid wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.86,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "towering dark eroded sea cliffs rising on the left",
+        "bbox": [
+          0.04,
+          0.02,
+          0.72,
+          0.28
+        ]
+      },
+      {
+        "caption": "golden sunrise glowing above white foaming ocean waves",
+        "bbox": [
+          0.1,
+          0.56,
+          0.66,
+          0.98
+        ]
+      },
+      {
+        "caption": "clear shallow tidepools and pebbles in wet basalt rock",
+        "bbox": [
+          0.68,
+          0.24,
+          0.94,
+          0.78
+        ]
+      }
+    ]
   }
 }

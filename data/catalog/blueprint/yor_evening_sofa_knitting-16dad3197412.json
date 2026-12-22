@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "yor_evening_sofa_knitting",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 812,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "yor_evening_sofa_knitting",
-    "title": "约尔·福杰 · 终于织平整的一段围巾",
+    "title": "约尔·福杰 · 阅读灯下的温柔编织",
     "category": "温馨日常",
     "characterId": "yor_forger",
     "outfitId": "off_shoulder_red_sweater",
     "adult": false,
-    "description": "夜晚的福杰家，约尔穿红色露肩毛衣与不透的黑色连裤袜坐在沙发上，双膝并拢。她双手分别捏住浅绿围巾上缘的左右两角，在膝头轻轻展开，低头检查终于织平整的针脚，紧张的眉眼渐渐舒展开来。绿色线团放在身旁的编织篮中，阅读灯把手部和面庞照得温暖明亮。",
-    "location": "福杰家阅读灯旁的沙发",
-    "action": "两手捏住围巾上缘的左右两角，在膝头展开检查针脚，双膝并拢。",
+    "description": "温暖安静的夜晚客厅沙发上，她认真地并膝端坐在立式阅读灯旁，双手捏起刚织平整的针织段落在膝头细细检查针脚。",
+    "location": "夜晚亮着暖黄阅读灯的家庭客厅沙发",
+    "action": "并膝端坐在布艺沙发上低着头，双手展开刚织好的一段针织毛线片，专注而温柔地检查针脚",
     "timeOfDay": "night",
-    "lighting": "warm reading light on face and hands",
-    "camera": "medium shot, three-quarter view, seated environmental portrait",
-    "mood": "温馨惬意",
+    "lighting": "暖黄色立式阅读灯集中照亮沙发与手中毛线纹理，背景客厅柔和隐入暗影",
+    "camera": "略高角度的斜侧广角抓拍，凸显柔和的夜间居家光影氛围",
+    "mood": "温馨、认真且满溢家庭暖意的平静夜晚",
     "sceneTags": [
       "holding_fabric",
       "green_scarf",
@@ -33,23 +33,76 @@
       "sitting",
       "indoors"
     ],
-    "promptProse": "With knees together, Yor holds the pale-green scarf's upper corners over her lap and checks the stitches beneath the reading lamp.",
+    "promptProse": "Sitting neatly on a soft patterned living room sofa, she looks down attentively while lifting both corners of a freshly knitted wool panel to check the stitches. A woven yarn basket filled with cream and moss-green skeins rests beside her. Cozy evening clutter includes wooden knitting needles on a stitched pouch, brass thread snips on the side table, and a porcelain teacup on a cork coaster. To the left, a tall arched brass floor lamp pours a focused cone of warm amber reading light downward, while to the right dark draped curtains conceal the quiet city night beyond framed family silhouettes along the sideboard. Rich golden lamplight illuminates fine wool fibers and floating dust motes against cozy deep shadows, captured in a slightly elevated three-quarter candid wide shot with intimate depth of field.",
     "promptTokens": [
-      "Yor",
-      "holding pale-green scarf",
+      "living room",
+      "night",
       "sofa",
-      "knitting basket",
-      "medium shot",
-      "sitting",
-      "knees together",
+      "sitting neatly",
       "looking down",
-      "reading lamp"
+      "knitted wool panel",
+      "yarn basket",
+      "cream skeins",
+      "wooden knitting needles",
+      "brass snips",
+      "porcelain teacup",
+      "cork coaster",
+      "brass floor lamp",
+      "side table",
+      "dark curtains",
+      "sideboard",
+      "amber reading light",
+      "warm glow",
+      "cozy shadows",
+      "wool fibers",
+      "dust motes",
+      "slightly elevated",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "warm domestic mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Each hand holds an upper corner of the scarf as she checks the stitches above her lap."
+    "animaCaption": "Sitting neatly on a soft living room sofa, she looks down while lifting both corners of a freshly knitted wool panel to inspect the stitches. A woven basket of cream and green yarn skeins rests beside her. Wooden knitting needles, brass thread snips, and a porcelain teacup sit on the side table. A tall brass floor lamp pours focused amber light from the left, while dark curtains hide the quiet night on the right. Warm golden glow highlights delicate wool fibers against cozy shadows, framed in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall arched brass floor lamp",
+        "bbox": [
+          0.08,
+          0.08,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "freshly knitted wool panel in hands",
+        "bbox": [
+          0.54,
+          0.4,
+          0.7,
+          0.58
+        ]
+      },
+      {
+        "caption": "woven basket holding yarn skeins",
+        "bbox": [
+          0.6,
+          0.66,
+          0.84,
+          0.84
+        ]
+      }
+    ]
   }
 }

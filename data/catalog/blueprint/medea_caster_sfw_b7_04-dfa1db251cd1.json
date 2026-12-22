@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "medea_caster_sfw_b7_04",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 292,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "medea_caster_sfw_b7_04",
-    "title": "美狄亚 · 柳洞寺后院的蓝色誓约",
+    "title": "美狄亚 · 柳洞寺梅林的蓝色花环",
     "category": "圣洁花嫁",
     "characterId": "medea_caster",
     "outfitId": "sfw_bridal",
-    "description": "美狄亚穿着深蓝长袖婚纱站在石灯笼与白梅之间，侧辫用银线束好；她将亲手做的蓝色花环放在掌心，面对镜头时古老魔女的严肃神情化作温柔而专注的祝福。",
-    "location": "Ryuudou Temple plum garden",
-    "action": "梅树下检查亲手编的蓝花环，确认无误后温柔递向镜头",
+    "description": "清晨静谧的柳洞寺后院梅林里，她坐在青石阶上低头仔细检查亲手编织的蓝色花环。",
+    "location": "古寺后院梅林，青苔石阶与落瓣铺满庭院",
+    "action": "静坐在青石台阶上，双手轻捧编好的蓝花环，低头细看花瓣脉络",
     "timeOfDay": "清晨",
-    "lighting": "clear morning light across stone lanterns",
-    "camera": "medium full shot, vertical framing",
-    "mood": "魔女亲手准备的温柔祝福",
+    "lighting": "淡金色晨光穿透梅树枝丫，在石阶与蓝花上落下斑驳碎影",
+    "camera": "略微侧仰的四分之三广角取景，凸显梅枝花雨与古寺屋檐的层叠感",
+    "mood": "澄澈、安宁、带着温柔誓愿的清晨",
     "sceneTags": [
       "wedding_dress",
       "bridal_veil",
@@ -28,21 +28,36 @@
       "protective_smile",
       "morning_light"
     ],
-    "promptProse": "Medea offers the blue wreath toward the viewer beneath white plum blossoms in morning light; the stone lantern casts a short shadow across the path.",
+    "promptProse": "She sits quietly on a mossy stone step in a secluded temple plum garden, cradling a handwoven blue flower wreath in both hands while looking down at the delicate petals. Fallen white blossoms gather around a smooth cedar tray and a small ceramic water bowl resting beside her knee. Snipped stem trimmings, a spool of pale blue thread, and a folded linen cloth scatter across the worn stone slab. Gnarled plum branches and a weathered wooden lantern anchor the left garden edge, while dark tiled temple eaves and rising hillside mist fill the distant background on the right. Crisp golden dawn light filters through cool shadowed foliage as drifting petals float across a slightly low three-quarter candid wide shot with soft depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "side braid",
-      "blue wreath",
-      "plum tree",
-      "offering flowers",
-      "gentle smile",
-      "sunlight",
+      "sitting on stone steps",
+      "looking down",
+      "off-camera gaze",
+      "blue flower wreath",
+      "plum blossoms",
+      "drifting petals",
+      "mossy stone steps",
+      "cedar wooden tray",
+      "ceramic water bowl",
+      "spool of thread",
+      "snipped flower stems",
+      "folded linen cloth",
+      "gnarled plum tree",
       "stone lantern",
-      "cowboy shot"
+      "dark tiled temple roof",
+      "hillside morning mist",
+      "traditional temple garden",
+      "golden dawn sunlight",
+      "dappled branch shadows",
+      "cool ambient shade",
+      "three-quarter view",
+      "slightly low angle",
+      "candid wide shot",
+      "depth of field",
+      "serene mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -52,6 +67,41 @@
       "bridal",
       "daily"
     ],
-    "animaCaption": "She offers the blue wreath toward the viewer beneath the white plum blossoms."
+    "animaCaption": "She sits on a mossy stone step beneath blooming plum trees, examining a woven blue flower wreath with downward gaze. Fallen petals surround a cedar tray and a shallow ceramic bowl beside her on the stone. Snipped stems, pale thread, and a folded linen cloth lie scattered near the tray. Gnarled plum branches and an old stone lantern frame the left side while dark temple roofs disappear into soft mist on the right. Golden dawn rays filter through shaded branches as petals drift past in a three-quarter candid wide shot with gentle depth of field.",
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.86,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "weathered stone lantern beside gnarled plum trunk",
+        "bbox": [
+          0.16,
+          0.06,
+          0.66,
+          0.28
+        ]
+      },
+      {
+        "caption": "cedar tray with ceramic bowl and thread",
+        "bbox": [
+          0.68,
+          0.68,
+          0.88,
+          0.92
+        ]
+      },
+      {
+        "caption": "dark tiled temple eaves framed in mist",
+        "bbox": [
+          0.1,
+          0.64,
+          0.38,
+          0.96
+        ]
+      }
+    ]
   }
 }

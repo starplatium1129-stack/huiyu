@@ -1,44 +1,83 @@
 {
   "kind": "blueprint",
   "id": "kamome_pirate_ship_deck_treasure_declaration",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2579,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kamome_pirate_ship_deck_treasure_declaration",
-    "title": "久岛鸥 · 废弃海盗船甲板的宝藏宣誓",
+    "title": "久岛鸥 · 古海盗船甲板的藏宝图",
     "category": "假日出行",
     "outfitId": "traveler_bohemian_dress",
-    "description": "鸟白岛隐秘海湾内搁浅的木质古海盗船甲板上，鸥踩在缆绳木桶上，一手高举泛黄羊皮纸藏宝图，一手扶着海盗羽毛帽，英姿飒爽地宣布大冒险启程。",
-    "location": "weathered wooden shipwreck deck stranded in secluded rocky island cove under sunny sky",
-    "action": "鸟白岛隐秘海湾内搁浅的木质古海盗船甲板上，鸥踩在缆绳木桶上，一手高举泛黄羊皮纸藏宝图",
+    "description": "晴朗海湾内搁浅的古木帆船甲板上，她坐在堆叠的旧木桶与缆绳卷上，高举泛黄的羊皮纸藏宝图，侧眼望向远方碧海礁岩。",
+    "location": "海湾搁浅的古木海盗船甲板",
+    "action": "坐在旧橡木桶上微微前倾，单手展开泛黄藏宝图，目光投向甲板前方透出光亮的海湾出口",
     "timeOfDay": "白天",
-    "lighting": "海湾蔚蓝日光与木甲板反光",
-    "camera": "wide shot, landscape composition",
-    "mood": "冒险豪气",
-    "promptProse": "Kamome stands triumphantly on a stranded shipwreck deck holding aloft a weathered treasure map, laughing with bold adventurous glee.",
+    "lighting": "正午海风吹拂，炽热明亮的阳光在风化甲板与破旧帆布间洒下清脆阴影",
+    "camera": "低角度四分之三宽幅构图，拉高桅杆与广阔海面纵深",
+    "mood": "冒险、昂扬、怀旧浪漫",
+    "promptProse": "She perches boldly atop a weathered oak barrel on the tilted deck of a stranded wooden shipwreck, looking away toward the rocky cove entrance while lifting a yellowed parchment treasure map against the sky. Thick coiled rigging ropes, an oxidized brass compass box, and a rusted iron anchor chain sit anchored beside the mast base. Scattered dry wood splinters, pale barnacle crusts, and loose stray pebbles clutter the bleached plank seams. On the left, broken railing timbers frame sparkling emerald seawater below, while on the right, towering sunlit masts and ragged canvas scraps rise into bright blue summer sky. Crisp tropical daylight contrasts against dark hull shadows as salty breeze stirs loose map corners in a low-angle three-quarter wide shot.",
     "promptTokens": [
-      "shipwreck",
-      "wooden deck",
-      "cove",
-      "coastal rocks",
-      "holding map",
-      "treasure map",
-      "standing on barrel",
-      "pirate hat",
-      "sparkling eyes",
-      "laughing",
-      "bright sunlight",
-      "wide shot"
+      "perching",
+      "looking away",
+      "oak barrel",
+      "shipwreck deck",
+      "parchment treasure map",
+      "coiled rigging",
+      "brass compass box",
+      "iron anchor chain",
+      "wood splinters",
+      "barnacle crust",
+      "bleached planks",
+      "broken railing",
+      "emerald seawater",
+      "sunlit masts",
+      "ragged canvas",
+      "summer sky",
+      "rocky cove",
+      "tropical daylight",
+      "dark hull shadows",
+      "sea breeze",
+      "adventure mood",
+      "weathered timber",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field"
     ],
-    "animaCaption": "Brilliant coastal sunshine bathes the pirate ship deck as she hoists her treasure map.",
+    "animaCaption": "She perches atop an oak barrel on a weathered wooden shipwreck deck, looking away toward the cove opening while holding up a yellowed parchment map. Coiled rigging ropes, a brass compass box, and an iron chain sit near the mast. Wood splinters, barnacles, and pebbles clutter the plank seams. Broken railings reveal emerald water on the left, while tall sunlit masts and ragged canvas climb the right sky. Bright daylight contrasts with dark hull shadows in a low-angle three-quarter wide shot.",
     "characterId": "kushima_kamome",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "Coiled rigging ropes and rusted iron chain beside mast",
+        "bbox": [
+          0.54,
+          0.68,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "Broken wooden railing overlooking sparkling emerald cove",
+        "bbox": [
+          0.22,
+          0.04,
+          0.72,
+          0.28
+        ]
+      }
+    ]
   }
 }

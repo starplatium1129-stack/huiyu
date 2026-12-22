@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kaguya_morning_hair_down_bedroom",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1396,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "抱枕坐在床中央，散发披肩红瞳惺忪，傲娇别脸又偷瞄",
+    "action": "抱枕坐在大床中央微微别脸，目光望向飘动的浅色窗帘。",
     "adult": false,
     "animaStyleHint": "anime_slice_of_life",
-    "camera": "medium shot, seated on bed, morning softness, intimate atmosphere",
+    "camera": "略高斜侧广角构图，舒展呈现宽大床铺与通透窗景",
     "category": "居家日常",
     "characterId": "shinomiya_kaguya",
     "coverageTags": [
@@ -17,28 +17,47 @@
       "girlfriend",
       "morning"
     ],
-    "description": "难得的假日清晨，辉夜卸下了折叠马尾，黑发如绸缎般披散过肩——那是只有『冰』融化时才允许出现的柔软。她抱着枕头坐在大床中央，晨光穿过蕾丝窗帘落在发梢，红瞳带着刚睡醒的湿润，傲娇地别过脸去——「……只、只准看一秒哦？……才、才不是特意为你散开的呢。」",
+    "description": "清透晨光洒入的宽敞寝室里，她抱着软绵绵的白色羽绒枕坐在大床中央，发丝披散肩头，带着惺忪睡意轻轻别过脸望向飘动的窗纱。",
     "id": "kaguya_morning_hair_down_bedroom",
     "kreaStyleHint": "anime_slice_of_life",
-    "lighting": "蕾丝窗帘过滤的柔白晨光",
-    "location": "四宫家寝室大床",
-    "mood": "冰融反差、娇软日常",
+    "lighting": "柔和金白晨光透过浅色窗帘铺满被面，阴影处保留淡雅天青色",
+    "location": "晨光洒满的宽敞寝室大床中央",
+    "mood": "柔美、惺忪、带着微甜的晨间静谧",
     "negativeTokens": [],
     "outfitId": "casual_summer_dress",
-    "promptProse": "Kaguya hugs the pillow, face turned aside but sleepy eyes glancing at the viewer; lace-filtered light reaches her loose hair.",
+    "promptProse": "She sits in the center of a plush wide bed hugging a soft white feather pillow close to her chest, turning her chin softly aside while looking out toward gently billowing sheer curtains. A porcelain morning teacup on a lacquered side tray, a tiny brass alarm clock, and a closed ribbon-bound book sit neatly along the dark walnut nightstand. Soft folded blankets tumble into relaxed peaks across the mattress, a stray paper bookmark rests near the bedpost, and faint sunbeams trace textured linen weaves. On the left dark paneled wall sconces stay unlit beside a framed botanical print, while tall floor-to-ceiling windows open toward sunlit garden maples and clear blue morning sky in the right background. Warm translucent morning sunlight balances cool sky-blue interior shadows as sheer fabric sways smoothly, framed from a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "loose hair",
-      "hugging pillow",
+      "photo background",
       "sitting",
-      "bed",
-      "medium shot",
-      "sleepy",
-      "looking aside",
-      "blush",
-      "curtains",
-      "morning light"
+      "on bed",
+      "hugging pillow",
+      "looking out window",
+      "off-camera gaze",
+      "wide bed",
+      "white pillow",
+      "soft blanket",
+      "sheer curtains",
+      "porcelain teacup",
+      "brass alarm clock",
+      "closed book",
+      "walnut nightstand",
+      "bookmark",
+      "linen texture",
+      "sunbeams",
+      "botanical print",
+      "tall windows",
+      "garden maples",
+      "blue morning sky",
+      "warm sunlight",
+      "cool shadows",
+      "swaying fabric",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "peaceful morning"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "bedroom",
@@ -62,6 +81,41 @@
       "hair down",
       "red eyes"
     ],
-    "animaCaption": "Her face turns aside while her sleepy eyes glance toward the viewer."
+    "animaCaption": "She sits on a wide bed hugging a soft pillow, turning aside to watch billowing sheer curtains. A porcelain teacup, a brass alarm clock, and a closed book rest on the walnut nightstand. Soft blankets pile smoothly beside a stray bookmark and textured linen caught in bright sunbeams. A framed botanical print hangs left, and tall windows reveal sunlit maples rightward. Translucent morning sunlight meets cool sky shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall window with billowing sheer curtains in morning sun",
+        "bbox": [
+          0.09,
+          0.68,
+          0.72,
+          0.96
+        ]
+      },
+      {
+        "caption": "brass alarm clock and porcelain teacup on nightstand",
+        "bbox": [
+          0.54,
+          0.06,
+          0.84,
+          0.28
+        ]
+      },
+      {
+        "caption": "framed botanical print mounted on dark paneled wall",
+        "bbox": [
+          0.14,
+          0.04,
+          0.44,
+          0.24
+        ]
+      }
+    ]
   }
 }

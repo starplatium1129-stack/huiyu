@@ -1,44 +1,94 @@
 {
   "kind": "blueprint",
   "id": "ao_candy_store_engawa_ramune_nap",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2576,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "ao_candy_store_engawa_ramune_nap",
-    "title": "空门苍 · 粗点心店缘侧的波子汽水微醺梦",
+    "title": "空门苍 · 点心店缘侧的波子汽水午睡",
     "category": "校园日常",
     "outfitId": "dagashiya_apron_casual",
-    "description": "阳光温暖的粗点心店木质缘侧上，苍系着兼职小围裙，抱着抱枕趴在木桌上打着哈欠昏昏欲睡，桌上倒映着喝了一半的波子汽水和风铃微光。",
-    "location": "sun-drenched rustic sweet shop wooden veranda porch overlooking green island garden",
-    "action": "阳光温暖的粗点心店木质缘侧上，苍系着兼职小围裙，抱着抱枕趴在木桌上打着哈欠昏昏欲睡",
+    "description": "阳光慵懒的粗点心店木质缘侧上，她抱着柔软抱枕惬意地趴在矮木桌上打盹，桌角搁着喝了一半的蓝色玻璃波子汽水瓶。",
+    "location": "俯瞰郁郁葱葱夏日庭院的粗点心店木质缘侧",
+    "action": "抱着软抱枕侧趴在温暖的木质矮桌上，双眸轻闭进入香甜午睡，面朝庭院阳光",
     "timeOfDay": "下午",
-    "lighting": "庭院筛落的明媚午后树影金光",
-    "camera": "wide medium shot",
-    "mood": "慵懒治愈",
-    "promptProse": "Ao lounges lazily across a sunlit candy store porch hugging a cushion beside a glass ramune bottle, yawning with sleepy amber eyes.",
+    "lighting": "明朗午后阳光穿透庭院紫阳花与绿叶，在木地板上铺开温暖斑驳的光影",
+    "camera": "略偏侧面的平缓广角抓拍，前景玻璃风铃与波子汽水带来浓郁夏日气息",
+    "mood": "惬意、怀旧且弥漫着夏日蝉鸣与汽水清凉感的午后",
+    "promptProse": "Resting her head comfortably atop a soft cushion folded over a low wooden table along a rustic sweet-shop veranda, she naps peacefully with her eyes closed facing the sunlit garden. A glistening pale-blue glass ramune soda bottle with a rattling marble neck sits right beside her arm on a cork coaster. Nostalgic shop clutter includes a bamboo mosquito-coil pig burning faintly near the post, colorful paper pinwheels propped inside an enamel cup, and a wooden tray holding wrapped hard candies. To the left, lush green island garden foliage and blooming blue hydrangeas glow brightly beneath clear summer skies, while to the right dark cedar sliding doors reveal dim shelves packed with glass candy jars. Warm sunlight dapples the timber planks as a glass wind chime sways gently, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "veranda",
+      "sweet shop veranda",
       "engawa",
-      "wind chime",
+      "wooden table",
+      "resting head",
+      "eyes closed",
+      "soft cushion",
       "ramune bottle",
-      "snack shop",
-      "lying on table",
-      "hugging pillow",
-      "yawning",
-      "sleepy eyes",
+      "cork coaster",
+      "mosquito coil",
+      "paper pinwheels",
+      "candy tray",
+      "garden foliage",
+      "blue hydrangeas",
+      "sliding doors",
+      "glass candy jars",
+      "glass wind chime",
+      "timber planks",
       "dappled sunlight",
-      "afternoon sun",
-      "wide shot"
+      "summer afternoon",
+      "warm shadows",
+      "gentle breeze",
+      "slightly elevated",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "nostalgic mood"
     ],
-    "animaCaption": "Dappled garden sunlight warms the wooden porch as she yawns peacefully over her cushion.",
+    "animaCaption": "Resting her head on a soft cushion across a low wooden table on a sweet-shop veranda, she naps with closed eyes facing the sunlit garden. A pale-blue glass ramune bottle sits beside her on a cork coaster. A mosquito-coil burner, paper pinwheels, and a tray of wrapped candies clutter the porch. Lush garden foliage and blue hydrangeas brighten the left side, while sliding doors show candy jars inside on the right. Warm dappled sunlight illuminates swaying wind chimes above timber planks, framed in a slightly elevated candid wide shot.",
     "characterId": "sorakado_ao",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.24,
+      0.3,
+      0.8,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "pale-blue glass ramune soda bottle",
+        "bbox": [
+          0.48,
+          0.64,
+          0.66,
+          0.74
+        ]
+      },
+      {
+        "caption": "glass wind chime hanging beneath eaves",
+        "bbox": [
+          0.06,
+          0.14,
+          0.24,
+          0.24
+        ]
+      },
+      {
+        "caption": "wooden tray of colorful wrapped candies",
+        "bbox": [
+          0.64,
+          0.7,
+          0.84,
+          0.9
+        ]
+      }
+    ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "caren_snowy_street_hot_chocolate_stroll",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 211,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "caren_snowy_street_hot_chocolate_stroll",
     "title": "卡莲 · 冬日雪街的热可可小憩",
     "category": "冬日漫步",
     "characterId": "caren_hortensia",
-    "description": "白雪覆盖的商店街长椅旁，卡莲双手捧着热可可纸杯，在啜饮后停下脚步回头。短短的银白发梢露在毛线帽边，红色大衣挡住寒风；她的琥珀色眼眸在路灯下泛起一丝安宁的笑意。",
+    "description": "华灯初上的冬日商店街角，她坐在覆着薄雪的木质长椅边沿，双手捧着冒着白气的纸杯热可可，静静望向街灯亮起的远方。",
     "location": "银装素裹、华灯初上的冬日商店街街角长椅",
-    "action": "啜饮后双手稳住纸杯，停在长椅旁回头微笑",
+    "action": "坐在木质长椅上微微前倾，双手拢住温热纸杯，侧目凝望积雪街灯与飘雪",
     "timeOfDay": "冬日黄昏",
-    "lighting": "街边暖黄路灯与初雪反光的清冽微芒",
-    "camera": "cowboy shot, eye level, peaceful winter street view",
-    "mood": "静谧纯情",
+    "lighting": "暖橙街灯与橱窗柔光烘暖双手与白雾，积雪街道与黄昏天空呈清冷钴蓝",
+    "camera": "略低侧斜四分之三角度宽幅取景，灯串散景铺满背景",
+    "mood": "温润、恬静、寒冬黄昏里的一抹暖意",
     "sceneTags": [
       "snowy_shopping_street",
       "bench",
@@ -30,28 +30,79 @@
       "streetlamp_light",
       "medium_shot"
     ],
-    "promptProse": "She pauses beside the bench, cupping hot chocolate beneath her chin. Streetlight warms her face while snow reflects cool light onto her coat.",
+    "promptProse": "She sits on the cleared edge of a snow-dusted wooden street bench outside glowing winter storefronts, looking to the side down the quiet lane while cupping a warm paper drink cup in both hands. Steam curls upward from the lid beside a brown bakery paper bag and a folded cloth resting near her hip. Melted slush patches, drifted snow along cast-iron bench legs, and a stray fallen pine twig gather around her feet on the brick pavement. Warm illuminated shop windows and hanging string lights line the left arcade, while snowy rooftops and amber streetlamps recede into dusk haze on the right. Rich golden lamp glow contrasts brisk cobalt winter twilight as delicate snowflakes drift past drifting steam, framed in a candid angled wide shot.",
     "promptTokens": [
-      "snowy street",
-      "hot chocolate",
-      "bench",
-      "evening",
-      "holding cup",
-      "both hands",
-      "looking back",
-      "smile",
-      "streetlight",
-      "reflected light",
-      "cowboy shot"
+      "sitting",
+      "seated on bench",
+      "looking to the side",
+      "off-camera gaze",
+      "wooden street bench",
+      "paper drink cup",
+      "rising steam",
+      "bakery paper bag",
+      "folded cloth",
+      "snowy brick pavement",
+      "slush patches",
+      "cast-iron legs",
+      "glowing shop windows",
+      "string lights",
+      "amber streetlamps",
+      "snowy rooftops",
+      "winter twilight",
+      "falling snowflakes",
+      "cobalt blue dusk",
+      "warm golden glow",
+      "temperature contrast",
+      "transient steam",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "bokeh lights",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "casual_winter_duffle_coat",
     "coverageTags": [
       "date",
       "winter",
       "romantic"
     ],
-    "animaCaption": "She pauses beside the bench with the hot-chocolate cup held beneath her chin."
+    "animaCaption": "She sits on a cleared wooden bench along a snowy shopping street at dusk, looking to the side while holding a steaming paper cup in both hands. A brown bakery paper bag and a folded cloth rest beside her on the slats. Slush patches, drifted snow, and fallen pine twigs mark the brick pavement below. Glowing shop windows and string lights line the left arcade while snowy roofs fade right. Warm amber streetlamps contrast cobalt winter twilight as snow and steam drift, captured in a candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "steaming paper cup held softly above the wooden bench slats",
+        "bbox": [
+          0.42,
+          0.44,
+          0.56,
+          0.56
+        ]
+      },
+      {
+        "caption": "small brown paper bakery bag resting on a cleared bench seat",
+        "bbox": [
+          0.6,
+          0.64,
+          0.78,
+          0.82
+        ]
+      },
+      {
+        "caption": "warm glowing winter storefront window with draped string lights",
+        "bbox": [
+          0.1,
+          0.04,
+          0.58,
+          0.3
+        ]
+      }
+    ]
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "haruno_balcony_wine_night_city",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 370,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "haruno_balcony_wine_night_city",
-    "title": "雪之下阳乃 · 深夜高层公寓阳台的红酒杯",
+    "title": "雪之下阳乃 · 深夜阳台的霓虹与酒杯",
     "category": "都市日常",
     "characterId": "yukinoshita_haruno",
     "outfitId": "elegant_evening_gown",
-    "description": "俯瞰千叶港夜景的独处时刻。阳乃穿着一袭高开衩黑色丝绒晚礼服，单手晃动着盛着勃艮第红酒的郁金香杯。夜风吹拂着她乌黑的发丝，城市的霓虹倒映在她眼底，平日里玩世不恭的假面裂开缝隙，流露出深沉的孤独与复杂情愫。",
-    "location": "豪华高层公寓观景阳台",
-    "action": "单手持红酒杯轻晃，黑丝绒开衩长裙被夜风轻拂，凤眸倒映霓虹怅惘",
+    "description": "深夜豪华高层公寓的观景阳台上，她微倚玻璃护栏轻晃高脚杯，侧身望向脚下流动的霓虹灯海。",
+    "location": "豪华高层公寓玻璃观景阳台旁",
+    "action": "微倚玻璃阳台护栏单手轻摇红酒杯，侧目望向远方城市霓虹。",
     "timeOfDay": "深夜",
-    "lighting": "千叶高层公寓阳台繁华霓虹倒影与红酒杯流光",
-    "camera": "medium shot, balcony railing, wine glass, evening gown, city skyline",
-    "mood": "孤高落寞、醉意真心",
+    "lighting": "室内暖白灯带透过玻璃门映出柔光，城市蓝紫霓虹在杯壁折射星点。",
+    "camera": "略低角度四分之三广角抓拍，霓虹光斑在远景大面积柔焦。",
+    "mood": "洒脱、通透、带着深夜都市独有的微凉与张力。",
     "sceneTags": [
       "balcony",
       "night",
@@ -30,21 +30,38 @@
       "mature_female",
       "melancholy"
     ],
-    "promptProse": "Haruno holds the wine glass just above the balcony rail, looking wistfully over Chiba's coastal lights. Cool moonlight outlines her hair while the city glows through the wine.",
+    "promptProse": "She leans effortlessly against a frameless glass terrace guardrail high above the sleeping metropolis, tilting a crystal goblet gently while looking sideways across dazzling neon skylines. On a sleek dark-slate side table sit a dark vintage bottle, a folded linen cloth, and a polished stainless ice bucket gleaming softly in night glow. Crisp modern details texture the balcony tiles, including light moisture beading on the glass rim, a round condensation ring on slate, and distant red taillight trails far below. To the left slide open dark-framed balcony doors glowing with restrained amber living-room light, while towering illuminated skyscrapers scatter violet and gold bokeh across the background right. Cool midnight neon reflections play vividly across crystal glass against warm interior highlights as high-altitude breezes drift softly, shot from a low-angle three-quarter view, candid wide shot with cinematic bokeh depth.",
     "promptTokens": [
-      "holding wine glass",
-      "wine glass reflection",
-      "balcony railing",
-      "night city view",
-      "city lights",
-      "evening dress",
-      "smirk",
-      "rim light",
-      "soft bokeh",
-      "windblown hair"
+      "luxury high-rise balcony",
+      "frameless glass rail",
+      "leaning against rail",
+      "looking out over city",
+      "crystal goblet",
+      "dark slate table",
+      "dark glass bottle",
+      "folded linen cloth",
+      "stainless ice bucket",
+      "moisture beads",
+      "condensation ring",
+      "distant taillights",
+      "glass balcony doors",
+      "warm living-room glow",
+      "neon skyscrapers",
+      "violet gold bokeh",
+      "high-altitude breeze",
+      "urban nightscape",
+      "cool neon reflection",
+      "warm interior contrast",
+      "sophisticated cool mood",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "photo background",
+      "modern architecture",
+      "crisp reflections"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -55,6 +72,41 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "The vibrant neon skyline of the bay sparkles through her crystal wine glass as Haruno wears her enigmatic midnight smile."
+    "animaCaption": "She leans against a frameless glass terrace rail above the city, tilting a crystal goblet while watching neon skylines. A dark-slate table holds a vintage bottle, a folded linen cloth, and a stainless ice bucket nearby. Glass moisture beads, slate condensation rings, and distant taillight trails enrich the sleek overlook. Amber living-room doors glow on the left, while illuminated skyscrapers scatter violet bokeh across background right. Midnight neon glints off crystal against warm interior light, captured in a low-angle three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.27,
+      0.89,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "dark-slate table holding vintage bottle and stainless ice bucket",
+        "bbox": [
+          0.54,
+          0.6,
+          0.8,
+          0.82
+        ]
+      },
+      {
+        "caption": "amber-lit living-room balcony doors glowing behind glass",
+        "bbox": [
+          0.12,
+          0.03,
+          0.6,
+          0.2
+        ]
+      },
+      {
+        "caption": "illuminated skyscraper skyline melting into violet bokeh",
+        "bbox": [
+          0.16,
+          0.64,
+          0.48,
+          0.94
+        ]
+      }
+    ]
   }
 }

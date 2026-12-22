@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "caren_cloister_sunlit_breeze_smile",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 214,
   "createdAt": null,
-  "updatedAt": "2026-11-01T06:42:08.449845+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "caren_cloister_sunlit_breeze_smile",
-    "title": "卡莲 · 修道院回廊的微风回眸",
+    "title": "修道院回廊的午后微风",
     "category": "午后漫步",
     "characterId": "caren_hortensia",
-    "description": "春日明媚的修道院石柱长廊外，微风吹拂着庭院盛开的花草。卡莲身着无裙祭服漫步于石柱之间，微风吹动她长长的红色抹大拉圣骸布饰带与银白发丝，勾勒出修长挺拔的腿部线条。她停下脚步微微侧过身回眸，嘴角扬起一抹罕见而清澈的浅笑——「今天的风很舒服呢。如果是和你一起漫步的话，我倒是不介意走得更远一点。」",
-    "location": "阳光穿透哥特拱廊的古老修道院回廊石柱间",
-    "action": "漫步于石柱长廊间手扶石柱侧身回眸，红丝带随风轻扬，神情清冷温柔",
+    "description": "午后阳光穿透哥特式拱廊的古老修道院回廊石柱间，她轻倚在石柱旁侧身望向中庭繁茂的草木与花圃。",
+    "location": "哥特式古老修道院石柱回廊",
+    "action": "斜倚在温暖的雕花石柱上，侧首静看庭院洒满阳光的绿地与石泉。",
     "timeOfDay": "午后晴天",
-    "lighting": "拱门透射进来的明朗金色阳光与石柱长影",
-    "camera": "cowboy shot, eye level, elegant cloister portrait",
-    "mood": "圣洁清冷",
+    "lighting": "晴朗阳光穿过尖拱洒下清晰菱形光斑，石柱背阴处泛起静谧冷蓝。",
+    "camera": "低角度斜侧广角取景，深邃景深",
+    "mood": "宁静、清澈、圣洁",
     "sceneTags": [
       "cloister",
       "colonnade",
@@ -29,28 +29,38 @@
       "gentle_smile",
       "looking_back"
     ],
-    "promptProse": "She rests a hand against the column and turns back toward the viewer. Shroud ribbons move beside her as sunlight bands the stone walkway.",
+    "promptProse": "She leans gracefully against a weathered carved limestone pillar along a sunlit Gothic cloister walkway, looking away toward the quiet herb courtyard bathed in afternoon breeze. Resting on the stone bench base nearby sit a worn leather-bound hymnal, a slender wooden rosary, and a small clay pot of white blossoms. Fallen dried petals, fine mortar dust, and dappled leaf shadows scatter across the smooth flagstone floor near her feet. On the left, repeating pointed stone arches stretch down the vaulted corridor into cool indigo depth, while lush trimmed hedges surround a mossy stone fountain on the right. Bright golden sunlight slices through slate archway shadows as leaves flutter softly in a candid low-angle wide shot, depth of field.",
     "promptTokens": [
-      "black and white clerical vestments",
-      "gold embroidery",
-      "no skirt",
-      "detached sleeves",
-      "white cross collar",
-      "black thighhighs",
-      "cloister",
-      "column",
-      "crimson shroud ribbons",
-      "looking back",
-      "smile",
-      "afternoon",
-      "hand on pillar",
-      "wind",
-      "sunlight",
-      "long shadow",
-      "cowboy shot"
+      "leaning",
+      "looking away",
+      "limestone pillar",
+      "gothic cloister",
+      "pointed arches",
+      "stone bench",
+      "leather hymnal",
+      "wooden rosary",
+      "clay flower pot",
+      "white blossoms",
+      "fallen petals",
+      "flagstone floor",
+      "vaulted corridor",
+      "herb courtyard",
+      "trimmed hedges",
+      "mossy fountain",
+      "dappled light",
+      "leaf shadows",
+      "golden sunlight",
+      "slate shade",
+      "afternoon breeze",
+      "ancient masonry",
+      "peaceful atmosphere",
+      "clear sky",
+      "depth of field",
+      "low-angle wide shot",
+      "candid angled framing"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "outfitId": "official_exorcist_habit",
     "coverageTags": [
       "daily",
@@ -59,6 +69,41 @@
     ],
     "adult": true,
     "sampleRating": "All",
-    "animaCaption": "Her hand rests against the column as the Shroud ribbons move beside her."
+    "animaCaption": "She leans against a carved limestone pillar along a Gothic cloister, looking away at a sunlit courtyard garden. A leather hymnal, wooden rosary, and clay flower pot rest on a low stone bench. Fallen petals and dappled leaf shadows scatter across the flagstones. Vaulted pointed arches recede down the corridor on the left, while trimmed hedges surround a mossy fountain on the right. Bright afternoon light contrasts with cool archway shadows in a candid low-angle wide shot, depth of field.",
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "stone bench with leather hymnal and rosary",
+        "bbox": [
+          0.6,
+          0.14,
+          0.86,
+          0.34
+        ]
+      },
+      {
+        "caption": "repeating gothic stone arches down corridor",
+        "bbox": [
+          0.1,
+          0.04,
+          0.64,
+          0.28
+        ]
+      },
+      {
+        "caption": "mossy stone fountain in sunlit courtyard",
+        "bbox": [
+          0.28,
+          0.66,
+          0.68,
+          0.96
+        ]
+      }
+    ]
   }
 }

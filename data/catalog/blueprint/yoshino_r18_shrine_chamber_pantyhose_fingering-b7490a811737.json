@@ -1,48 +1,61 @@
 {
   "kind": "blueprint",
   "id": "yoshino_r18_shrine_chamber_pantyhose_fingering",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1155,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "靠坐更衣长凳，一手捂住脸颊，另一手留在腿间",
+    "action": "靠坐在光滑长木凳边缘，一手轻托发热脸颊，垂眸静望地面木纹",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "cowboy shot",
+    "camera": "略高的斜侧三分之四广角抓拍，静谧浅景深",
     "category": "私密探索",
     "characterId": "tomotake_yoshino",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "深夜反锁的神社神职更衣室内，芳乃靠坐在更衣长凳边。身上的行灯红袴被轻轻褪下，仅穿着的大袖白衣下，她一只手捂住发烫的娇艳面颊，另一只玉手的手指颤抖着探入湿热敏感的花径深处轻柔抚弄。在幽暗纸灯笼下自我探索，银白双马尾垂散，嘴角溢出甜软微喘——「唔……哈啊……明明是神圣的巫女……脑海里却全是将臣先生的手指……身体怎么会这么想念你……」",
+    "description": "深夜寂静的神社内殿更衣室里，她微低着头靠坐在打磨光滑的长木凳上，一手轻捂微红的脸颊，神情羞怯安静。",
     "id": "yoshino_r18_shrine_chamber_pantyhose_fingering",
     "kreaStyleHint": "",
-    "lighting": "更衣室昏暗纸灯笼透出的暖调光芒打在泛红脸颊与雪白身段上",
-    "location": "神职更衣室长木凳坐姿",
-    "mood": "极乐沉沦",
+    "lighting": "高悬的纸灯笼洒下低柔暖黄光影，深处木格窗透进清冷月辉",
+    "location": "神社内殿更衣室长木凳上",
+    "mood": "内敛、静谧、略带羞涩古风的深夜",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "shrine_changing_layers",
-    "promptProse": "Yoshino sits on the changing-room bench, one hand at her flushed cheek, the other between her legs beneath the white shrine blouse, in warm paper-lantern light.",
+    "promptProse": "She sits quietly along a smooth cedar bench inside a secluded shrine dressing chamber, resting one palm lightly against her warm cheek while looking down shyly at the polished floor grain. A wooden storage cabinet stands open slightly beside her shoulder next to a folded pale linen cloth and a tiny lacquered comb box. Scattered ceramic hairpins, a small brass mirror, and a silk ribbon rest quietly near the end of the long bench. Traditional wooden lattice partitions painted with muted cranes line the left wall, while high papered windows frame the pale glow of midnight pines to the right. Soft amber lantern light contrasts delicately against cool slate shadows as quiet dust motes drift slowly, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "adult",
-      "white kimono",
-      "open robe",
-      "topless",
-      "black pantyhose",
-      "sitting",
-      "masturbation",
-      "shrine room",
-      "cowboy shot",
-      "bench",
+      "sitting on wooden bench",
       "hand on cheek",
-      "heavy blush",
-      "teary eyes",
-      "warm lighting"
+      "looking down",
+      "shy expression",
+      "shrine dressing chamber",
+      "smooth cedar bench",
+      "wooden storage cabinet",
+      "folded linen cloth",
+      "lacquered comb box",
+      "ceramic hairpins",
+      "small brass mirror",
+      "silk ribbon",
+      "polished floor",
+      "lattice partitions",
+      "papered windows",
+      "moonlit pines",
+      "paper lantern",
+      "warm amber glow",
+      "cool slate shadows",
+      "floating dust",
+      "quiet midnight",
+      "traditional interior",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "serene calm"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "masturbation",
@@ -54,7 +67,42 @@
       "teary_eyes"
     ],
     "timeOfDay": "深夜",
-    "title": "朝武芳乃 · 内殿长凳神职更衣私密自抚",
-    "animaCaption": "One hand covers her flushed cheek as she sits on the changing-room bench."
+    "title": "内殿更衣木凳的深夜静坐",
+    "animaCaption": "She sits on a smooth cedar bench in a quiet shrine chamber, holding one palm against her cheek while looking down shyly at the timber floor. A wooden cabinet, folded linen cloth, and lacquered comb box anchor the foreground bench. Small ceramic hairpins, a brass mirror, and a ribbon rest neatly beside her. Painted lattice panels close the left wall while tall papered windows reveal moonlit pines to the right. Soft amber lantern light balances cool blue shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "folded linen cloth and lacquered box on bench",
+        "bbox": [
+          0.6,
+          0.64,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "hanging paper lantern glowing softly",
+        "bbox": [
+          0.06,
+          0.12,
+          0.38,
+          0.28
+        ]
+      },
+      {
+        "caption": "tall papered window with shadowy pine silhouettes",
+        "bbox": [
+          0.08,
+          0.68,
+          0.56,
+          0.98
+        ]
+      }
+    ]
   }
 }

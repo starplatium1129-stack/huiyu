@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kaguya_shiromuku_bridal_vow",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1399,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "白无垢端坐神前捧扇，闻誓词睫毛颤动落泪红瞳",
+    "action": "端正跪坐在光滑草席上，双手轻轻合拢素白折扇，微垂眼帘倾听殿前静风",
     "adult": false,
     "animaStyleHint": "anime_portrait_sharp",
-    "camera": "wide shot, formal portrait, seated bride, shrine ceremony, sacred mood",
+    "camera": "略低斜角宽幅取景，借层层木廊与垂帘拓展仪式纵深",
     "category": "圣洁花嫁",
     "characterId": "shinomiya_kaguya",
     "coverageTags": [
@@ -17,28 +17,45 @@
       "iconic",
       "romance"
     ],
-    "description": "纯白无垢的婚纱衬着辉夜挺直的背脊，白色角隐覆在折叠马尾上，她双手捧着扇子端坐于神前。当你说出誓词，她的睫毛颤了颤，红瞳里终于蓄不住泪光——那个把『先告白的人就输了』挂在嘴边的大小姐，此刻放下所有胜负，轻声说：这次，换我先说。我爱你。",
+    "description": "静谧庄严的神社正殿前，她安静跪坐在深色榻榻米席面上，双手端捧素雅折扇，垂眸凝视着地板上晃动的阳光树影。",
     "id": "kaguya_shiromuku_bridal_vow",
     "kreaStyleHint": "anime_portrait_sharp",
-    "lighting": "神社檐下柔光与白无垢相映的圣洁光",
-    "location": "东京大神宫神前",
-    "mood": "放下胜负、泪光倾城",
+    "lighting": "正午柔和天光斜穿廊下纸窗，朱红廊柱与素雅木纹映出温润冷暖对比",
+    "location": "日影清朗、红柱与御帘环绕的传统神社正殿",
+    "mood": "圣洁、庄重、克制中蕴藏深沉欢喜",
     "negativeTokens": [],
     "outfitId": "white_shiromuku",
-    "promptProse": "Kaguya holds the ceremonial fan in both hands before the shrine, tearful as she listens to vows; eave-filtered light reveals the woven robes.",
+    "promptProse": "She kneels serenely upright upon woven tatami mats inside a sunlit traditional wooden shrine sanctuary, looking downward with quiet emotion while cupping a delicately folded paper fan gently between both hands. A carved cedar offering table holding tiny sake cups, a ceramic vase with fresh sakaki branches, and white folded paper streamers stands nearby. Fine golden dust specks, polished timber seams, and a neatly placed silk cushion edge anchor the quiet foreground space. Vermilion wooden columns and hanging bamboo blinds line the left veranda, while sunlit garden maple leaves shimmer softly beyond open sliding doors on the right. Soft midday daylight filters across warm cedar shadows as gentle breeze trembles hanging paper tassels, captured in a low-angle candid wide shot.",
     "promptTokens": [
-      "folding fan",
-      "sitting",
-      "shrine",
-      "wedding",
-      "wide shot",
-      "holding fan",
-      "both hands",
-      "tears",
-      "smile",
-      "soft lighting"
+      "kneeling",
+      "seated upright",
+      "looking down",
+      "off-camera gaze",
+      "woven tatami mats",
+      "wooden shrine hall",
+      "folded paper fan",
+      "cedar offering table",
+      "sake cups",
+      "sakaki branches",
+      "white paper streamers",
+      "polished timber",
+      "cushion edge",
+      "vermilion pillars",
+      "bamboo blinds",
+      "sliding wooden doors",
+      "garden maple leaves",
+      "paper tassels",
+      "midday daylight",
+      "warm cedar shadows",
+      "soft natural contrast",
+      "gentle breeze motion",
+      "low-angle view",
+      "candid wide shot",
+      "depth of field",
+      "sacred calm",
+      "traditional sanctuary"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "SFW",
     "sceneTags": [
       "shiromuku",
@@ -51,7 +68,42 @@
       "smile"
     ],
     "timeOfDay": "婚礼正午",
-    "title": "四宫辉夜 · 白无垢的花嫁誓言",
-    "animaCaption": "Both hands hold the ceremonial fan as she listens to vows before the shrine."
+    "title": "四宫辉夜 · 神前正午的捧扇静誓",
+    "animaCaption": "She kneels serenely on woven tatami mats inside a sunlit wooden shrine hall, looking down quietly while holding a folded paper fan in both hands. A cedar table holds tiny sake cups, green sakaki branches, and white paper streamers. Fine sunlit dust, timber seams, and a neat cushion edge mark the foreground. Vermilion pillars and bamboo blinds line the left while garden maples shimmer right. Warm midday daylight filters across calm cedar shadows as paper tassels tremble softly, framed in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.32,
+      0.86,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "carved cedar offering table holding tiny white ceramic sake cups",
+        "bbox": [
+          0.58,
+          0.68,
+          0.86,
+          0.94
+        ]
+      },
+      {
+        "caption": "ceramic vase holding fresh green sakaki branches and paper streamers",
+        "bbox": [
+          0.34,
+          0.72,
+          0.62,
+          0.92
+        ]
+      },
+      {
+        "caption": "tall vermilion wooden shrine pillar beside lowered bamboo blinds",
+        "bbox": [
+          0.09,
+          0.04,
+          0.76,
+          0.24
+        ]
+      }
+    ]
   }
 }

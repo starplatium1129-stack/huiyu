@@ -1,47 +1,94 @@
 {
   "kind": "blueprint",
   "id": "renge_mangekyou_recline_pipe_smoke_screen",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2587,
   "createdAt": "2026-10-28T17:18:25.856155900+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "renge_mangekyou_recline_pipe_smoke_screen",
     "title": "莲华 · 屏风红榻前的青烟万华",
     "category": "日常陪伴",
     "outfitId": "vermilion_mangekyou_kimono",
-    "description": "幽暗古朴的和室榻榻米深处，金泥彩绘屏风散发着微光。莲华慵懒侧卧在深绯丝绒软垫上，修长指尖执着烟斗吐出缭绕青烟，万华镜在她膝前流转着奇诡光斑。",
-    "location": "dim traditional Japanese room with antique painted folding screens and velvet zabuton floor cushions",
-    "action": "慵懒侧卧在深绯丝绒软垫上，修长指尖执着烟斗吐出缭绕青烟，万华镜在她膝前流转着奇诡光斑",
+    "description": "昏暗典雅的和风室内，她慵懒地侧卧在深绯色丝绒软垫上，目光微垂看着膝前折射出奇诡彩光的万华镜，指尖轻执古旧烟管。",
+    "location": "陈列古董彩绘屏风与绯红软垫的幽暗和室",
+    "action": "慵懒侧卧于深绯色软垫上，一手轻握细长烟管，另一手拨动万华镜，低眸凝视流转光斑",
     "timeOfDay": "夜晚",
-    "lighting": "屏风微光与烛台纸灯笼暖影",
-    "camera": "wide shot, landscape composition",
-    "mood": "妖冶神秘",
-    "promptProse": "Renge reclines languidly against a gilded Japanese folding screen holding a slender smoking pipe, watching the viewer through curling blue smoke.",
+    "lighting": "昏黄纸灯笼透出温暖琥珀光晕，万华镜碎光在漆面矮桌上流转跳跃",
+    "camera": "略低角度的斜侧广角抓拍，将折屏山水画与袅袅青烟层次收入画框",
+    "mood": "慵懒、复古而带有一丝迷幻神秘感的和室夜晚",
+    "promptProse": "Reclining languidly on her side across plush crimson velvet floor cushions, she looks down thoughtfully at a brass kaleidoscope glowing faintly near her knee while holding a slender antique pipe. A low black-lacquered table holds a stoneware ashtray tray, an incense dish, and a small folding hand fan. Quiet interior clutter includes a loose matchbook left crookedly on the tatami border, a porcelain teacup resting on a wooden saucer, and a folded silk-textured paper box. To the left, antique painted folding screens depict misty gold pines glowing in amber lantern light, while to the right dark cedar pillars border a shadowed sliding shoji door. Warm low lamplight weaves gently through drifting blue smoke ribbons and scattered prism spots, captured in a low-angle three-quarter candid wide shot with lush depth of field.",
     "promptTokens": [
-      "tatami",
+      "traditional Japanese room",
       "folding screen",
-      "zabuton",
-      "kiseru",
-      "smoking pipe",
-      "curling smoke",
+      "velvet cushions",
       "reclining",
-      "wide sleeves",
-      "mysterious smile",
-      "lantern light",
-      "soft lighting",
-      "wide shot",
+      "looking down",
+      "brass kaleidoscope",
+      "antique pipe",
+      "lacquered table",
+      "incense dish",
+      "folding fan",
+      "stoneware tray",
+      "porcelain teacup",
+      "matchbook",
+      "tatami mat",
+      "cedar pillars",
+      "shoji door",
       "paper lantern",
-      "warm ambient light",
-      "gold folding screen"
+      "smoke ribbons",
+      "prism light",
+      "amber glow",
+      "deep shadows",
+      "night",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "mysterious mood"
     ],
-    "animaCaption": "Faint lantern glow illuminates the curling pipe smoke against the gold folding screen. The lantern illuminates her face, pipe and the painted folding screen.",
+    "animaCaption": "Reclining on her side across crimson velvet floor cushions, she looks down at a brass kaleidoscope near her knee while holding a slender antique pipe. A black-lacquered table holds a stoneware tray, an incense dish, and a folding fan. A matchbook, a porcelain teacup, and a decorative paper box clutter the tatami border. Antique painted folding screens glow in lantern light on the left, while dark cedar pillars border shoji doors on the right. Warm amber light curls through drifting smoke ribbons and tiny prism reflections, framed in a low-angle candid wide shot.",
     "characterId": "renge_mangekyou",
-    "recommendedSize": "1216x832",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.28,
+      0.24,
+      0.8,
+      0.68
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass kaleidoscope reflecting colorful prism light",
+        "bbox": [
+          0.64,
+          0.56,
+          0.78,
+          0.72
+        ]
+      },
+      {
+        "caption": "antique painted folding screen with gold pines",
+        "bbox": [
+          0.06,
+          0.04,
+          0.62,
+          0.34
+        ]
+      },
+      {
+        "caption": "low black-lacquered table with teacup and tray",
+        "bbox": [
+          0.62,
+          0.72,
+          0.88,
+          0.94
+        ]
+      }
+    ]
   }
 }

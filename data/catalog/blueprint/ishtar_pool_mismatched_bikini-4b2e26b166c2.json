@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "ishtar_pool_mismatched_bikini",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 256,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "ishtar_pool_mismatched_bikini",
-    "title": "伊什塔尔 · 泳池女王的不对称裁定",
+    "title": "池畔躺椅的骄傲裁定",
     "category": "海滨度假",
     "characterId": "ishtar_fate",
-    "description": "不对称设计的黑金比基尼衬得女王蜂般的身段愈发张扬。伊什塔尔从水里跃出，水花在阳光下炸成金粉，落进躺椅时还在笑——「评、评审结果呢？本女神特意挑的不对称设计……才、才不是穿错了！没品味的人类，这可是美索不达米亚最新的流行！」",
-    "location": "夏日泳池",
-    "action": "出水后坐稳在池畔躺椅，一手搭扶手、另一手摊掌邀请评审，湿发贴脸",
+    "description": "正午阳光炙热的泳池畔，她优雅坐稳在遮阳躺椅上，一手搭扶手、另一手微摊掌心，略微偏头望向闪烁池面。",
+    "location": "阳光明媚的夏日泳池畔",
+    "action": "坐在白色泳池躺椅边缘，一手轻搭扶手，侧脸望向晃动水波神态得意",
     "timeOfDay": "正午",
-    "lighting": "正午烈阳与池水金光",
-    "camera": "medium shot, eye level",
-    "mood": "女神显摆、可爱要强",
+    "lighting": "正午耀眼日光洒满湛蓝池水，躺椅旁椰影清凉立体",
+    "camera": "略高的斜侧三分之四广角抓拍，通透高反差景深",
+    "mood": "明艳、自信、骄傲又轻松的盛夏午后",
     "sceneTags": [
       "pool",
       "swimsuit",
@@ -27,24 +27,38 @@
       "summer",
       "day"
     ],
-    "promptProse": "Seated diagonally in the pool chair, she rests one hand on its arm and raises the other palm toward the viewer, wet hair catching the reflected sunlight.",
+    "promptProse": "She sits poised along the edge of a cushioned white poolside lounger, resting one forearm lazily across the timber armrest while gesturing lightly with an open palm and looking to the side toward the sparkling pool. Clear turquoise ripples shimmer vividly beside wet travertine tiles and a tall glass of chilled citrus drink resting on the low side table. Scattered water droplets, folded pale linen cloth, and a pair of dark sunglasses add relaxed resort clutter beside her elbow. A wide canvas parasol and lush potted palms shade the left terrace corner, while glowing sunlit pool lanes and white resort arches stretch across the right background. Crisp midday sunlight carves dazzling highlights across cool umbrella shadows as shimmering water reflections dance upward, captured from a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "sitting",
-      "deck chair",
-      "wet hair",
-      "poolside",
-      "sunlight",
-      "medium shot",
-      "black and gold bikini",
-      "asymmetrical bikini",
-      "red sarong",
-      "gold tiara",
-      "hand on armrest",
-      "open palm",
-      "water reflections"
+      "sitting on lounger",
+      "resting on armrest",
+      "open palm gesture",
+      "looking to the side",
+      "confident smirk",
+      "outdoor swimming pool",
+      "white poolside lounger",
+      "timber armrest",
+      "travertine tiles",
+      "chilled citrus drink",
+      "side table",
+      "folded linen cloth",
+      "dark sunglasses",
+      "water droplets",
+      "canvas parasol",
+      "potted palm trees",
+      "turquoise pool water",
+      "resort arches",
+      "water caustics",
+      "midday sunlight",
+      "crisp terrace shadows",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "luxury summer"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "anime_slice_of_life",
@@ -55,6 +69,41 @@
       "summer",
       "beach"
     ],
-    "animaCaption": "One hand rests on the chair arm as the other opens toward the viewer."
+    "animaCaption": "She sits comfortably on a white poolside lounger with one arm on the armrest, gesturing gracefully while looking to the side toward the bright water. Wet stone tiles, a chilled citrus glass, and a low table anchor the immediate foreground. Water droplets, folded linen cloth, and sunglasses rest neatly beside her. A wide parasol and potted palms shade the left terrace while glowing blue pool lanes and resort arches stretch right. Bright midday sunlight contrasts with crisp shade shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "side table with chilled citrus glass and sunglasses",
+        "bbox": [
+          0.58,
+          0.66,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "wide canvas parasol and potted palms",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.28
+        ]
+      },
+      {
+        "caption": "sparkling turquoise pool water reflecting sunlight",
+        "bbox": [
+          0.16,
+          0.66,
+          0.54,
+          0.98
+        ]
+      }
+    ]
   }
 }

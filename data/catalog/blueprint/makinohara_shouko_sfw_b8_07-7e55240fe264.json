@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "makinohara_shouko_sfw_b8_07",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 72,
   "createdAt": null,
-  "updatedAt": "2026-10-26T02:47:00.644585500+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "makinohara_shouko_sfw_b8_07",
-    "title": "牧之原翔子 · 厨房里系好的围裙",
+    "title": "牧之原翔子 · 晨光厨房的花样便当",
     "category": "日常羁绊",
     "characterId": "makinohara_shouko",
     "outfitId": "sfw_kitchen",
-    "description": "翔子把长发束成侧辫，穿着素雅围裙准备便当，先把每一块水果摆成整齐的小花，再把写好祝福的便签压在盒盖下。",
-    "location": "Azusagawa family kitchen",
-    "action": "准备便当把水果摆成小花，将祝福便签压在盒盖下",
+    "description": "洒满清晨暖阳的家庭厨房料理台前，她微微前倾身子倚靠台面，双手小心摆弄着便当盒里的花朵形水果，目光柔和落在贴好的祝福便签上。",
+    "location": "晨光清澈、木质温润的家庭厨房料理台",
+    "action": "轻靠在木质料理台边缘俯身微笑，双手轻摆新鲜水果切片与便签纸，神情温柔安静",
     "timeOfDay": "清晨",
-    "lighting": "soft morning light over a clean counter",
-    "camera": "medium shot, vertical framing",
-    "mood": "把照料写进每一个便当细节",
+    "lighting": "清晨淡金阳光斜照瓷砖与玻璃调料罐，台面升起淡淡温水蒸气",
+    "camera": "略高侧角宽幅取景，借近景食材与远景餐桌构筑家的温度",
+    "mood": "温煦、恬静、细水长流的日常守护",
     "sceneTags": [
       "kitchen",
       "lunch_box",
@@ -28,23 +28,39 @@
       "calm_smile",
       "morning_light"
     ],
-    "promptProse": "Shouko arranges fruit into a flower in the lunch box; a note is tucked beneath the lid beside it on the morning-lit counter.",
+    "promptProse": "She leans softly forward against a clean wooden kitchen counter bathed in soft morning light, looking downward with gentle warmth as she arranges sliced strawberry petals inside an open bento box beside a small note. A wooden cutting board holds a paring knife, freshly washed orange wedges, and a neat glass jar of toothpicks. Tiny juice droplets, folded cloth scraps, and a ceramic tea mug clutter the polished corner near the white sink basin. Sunlight streams through a small curtained sink window on the left, while warm wooden cabinets and a neatly cleared dining table fade gently into the right background. Bright morning sunbeams illuminate drifting warm mist against soft sage shadows as a kettle simmers quietly, framed in a slightly elevated candid wide shot.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "side braid",
-      "lunch box",
-      "fruit",
-      "kitchen",
-      "handwritten note",
-      "calm smile",
-      "morning light",
-      "medium shot"
+      "leaning on counter",
+      "looking down",
+      "off-camera gaze",
+      "wooden kitchen counter",
+      "open bento box",
+      "sliced strawberries",
+      "small paper note",
+      "wooden cutting board",
+      "paring knife",
+      "orange wedges",
+      "glass jar",
+      "folded cloth",
+      "ceramic tea mug",
+      "white sink basin",
+      "curtained kitchen window",
+      "wooden cabinets",
+      "dining table",
+      "gentle kettle steam",
+      "morning sunbeams",
+      "soft sage shadows",
+      "warm domestic light",
+      "slightly elevated angle",
+      "candid wide shot",
+      "depth of field",
+      "cozy home interior",
+      "photo background"
     ],
     "negativeTokens": [
       "readable note"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -52,6 +68,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She arranges fruit into a flower with a note tucked beneath the lunch-box lid."
+    "animaCaption": "She leans softly against a sunlit wooden kitchen counter in early morning, looking down warmly while arranging sliced strawberries inside an open bento box. A cutting board holds a paring knife, orange wedges, and a jar of toothpicks nearby. Juice drops, a folded cloth, and a ceramic mug clutter the corner near the sink. A curtained window shines on the left while cabinets and a dining table sit right. Soft golden sunbeams warm sage shadows beside gentle kettle steam, captured in an elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "open bento box with sliced strawberry petals beside a tiny paper note",
+        "bbox": [
+          0.56,
+          0.44,
+          0.76,
+          0.68
+        ]
+      },
+      {
+        "caption": "wooden cutting board holding paring knife and fresh orange wedges",
+        "bbox": [
+          0.6,
+          0.68,
+          0.86,
+          0.92
+        ]
+      },
+      {
+        "caption": "bright small curtained kitchen window glowing with morning sunshine",
+        "bbox": [
+          0.1,
+          0.04,
+          0.48,
+          0.26
+        ]
+      }
+    ]
   }
 }

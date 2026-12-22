@@ -1,48 +1,62 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_winter_change",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 888,
   "createdAt": null,
-  "updatedAt": "2026-11-02T08:01:21.818803200+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "解开风衣腰带侧目",
+    "action": "安静坐于实木长凳上微偏视线，凝望高窗玻璃上的凝霜与暖灯倒影。",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "medium shot, eye level",
+    "camera": "略高四分之三广角抓拍，金属储物柜排成规整透视。",
     "category": "成人私密",
     "characterId": "tsukatsuki_rio",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "研讨会专属更衣室里，莉音解开风衣腰带，被透肉黑丝紧紧包裹的高挑长腿优雅交叠。她回过头，血色红瞳在昏暗暖光下显得格外妖冶——「这身丝袜在低温环境下保暖率最高……怎么，老师的视线一直停留在我的腿上，是有什么需要现场确认的物理参数吗？」",
+    "description": "冬夜寂静的休憩室内，她安静坐在长木凳上侧头望向磨砂高窗外的雪花，台面摆放着热饮与整齐折好的亚麻布。",
     "id": "tsukatsuki_rio_winter_change",
     "kreaStyleHint": "",
-    "lighting": "更衣室低照度暖灯",
-    "location": "研讨会冬季更衣室",
-    "mood": "冷艳危险",
+    "lighting": "柔和暖白嵌灯与窗外冷蓝雪夜光形成克制而高级的冷暖平衡。",
+    "location": "整洁安静的现代冬季休憩室木凳旁",
+    "mood": "冷静、克制、优雅而略带冬夜孤寂。",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "coat_fitting_ensemble",
-    "promptProse": "Rio loosens her coat belt and looks back toward the viewer, stockinged legs crossed beside the fitting-room chair; dim warm light catches the belt and coat folds.",
+    "promptProse": "She sits composed on a oak bench in a quiet modern locker alcove, resting her clasped fingers against the wood edge while looking to the side toward the frosted glass window. On the bench beside her sit a steaming stainless coffee tumbler, a sleek dark tablet displaying minimal graphs, and a folded linen cloth. Everyday quiet details scatter slightly, including frost droplets across the windowpane, a spare magnetic locker key on a lanyard, and a matte-black umbrella leaning near her feet. To the left align tall brushed-gray steel lockers marked with crisp stencil numbers, while warm recessed ceiling lights and frosted winter glass open across the background right. Cool blue snowlight diffuses across sleek metallic surfaces against soft warm overhead lighting as breath steam disperses, framed in a slightly elevated three-quarter view, candid wide shot with crisp depth of field.",
     "promptTokens": [
-      "adult",
-      "1girl",
-      "solo",
-      "open black coat",
-      "crossed legs",
-      "high heels",
-      "chair",
-      "fitting room",
-      "black pantyhose",
-      "untying belt",
-      "looking back",
-      "warm lighting",
-      "medium shot"
+      "modern locker room",
+      "oak wooden bench",
+      "sitting on bench",
+      "looking to the side",
+      "frosted glass window",
+      "coffee tumbler",
+      "dark tablet",
+      "folded linen cloth",
+      "frost droplets",
+      "locker key lanyard",
+      "black umbrella",
+      "gray steel lockers",
+      "stencil numbers",
+      "recessed ceiling lights",
+      "winter night",
+      "cool blue snowlight",
+      "warm overhead glow",
+      "minimalist aesthetic",
+      "calm solitude",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "clean metallic texture",
+      "quiet interior",
+      "crisp geometry",
+      "restrained mood"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "locker_room",
@@ -52,7 +66,42 @@
       "intimate"
     ],
     "timeOfDay": "夜晚",
-    "title": "调月莉音 · 冬季更衣室风衣与黑丝",
-    "animaCaption": "She loosens the coat belt while her stockinged legs stay crossed beside the fitting-room chair."
+    "title": "调月莉音 · 冬夜休憩室的微光静思",
+    "animaCaption": "She sits calmly on an oak bench in a quiet locker room, looking sideways toward a frosted winter window. A stainless coffee tumbler, a dark tablet, and a folded linen cloth rest neatly beside her. Frost droplets, a magnetic locker key, and a dark umbrella leaning near her feet provide subtle realism. Tall gray steel lockers line the left wall, while recessed lights and frosted panes anchor the background right. Cool blue winter light meets warm overhead tones cleanly, shot in a slightly elevated three-quarter candid wide frame.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall brushed-gray steel lockers with crisp stencil numbers",
+        "bbox": [
+          0.1,
+          0.03,
+          0.72,
+          0.22
+        ]
+      },
+      {
+        "caption": "frosted glass window catching cool blue winter snowlight",
+        "bbox": [
+          0.14,
+          0.68,
+          0.48,
+          0.9
+        ]
+      },
+      {
+        "caption": "stainless coffee tumbler and folded linen cloth on bench",
+        "bbox": [
+          0.62,
+          0.59,
+          0.78,
+          0.78
+        ]
+      }
+    ]
   }
 }

@@ -1,40 +1,97 @@
 {
   "kind": "blueprint",
   "id": "stella_rooftop_lunch_jealous_feed",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2184,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "stella_rooftop_lunch_jealous_feed",
     "characterId": "stella_vermillion",
     "outfitId": "hagun_academy_uniform",
-    "title": "史黛菈 · 天台长椅的霸道投喂",
+    "title": "史黛菈 · 天台长椅的午间便当",
     "category": "日常约会",
-    "description": "天台长椅上微风拂动红发双马尾，史黛菈气鼓鼓地鼓着脸颊。她用筷子夹着肉丸递到你唇边，红眸中满是吃醋的小委屈，命令你必须一口吃掉并夸奖她。",
-    "recommendedSize": "832x1216",
-    "location": "school rooftop beside chain link fence",
-    "action": "气鼓鼓地鼓着脸颊，用筷子夹着肉丸递到你唇边，红眸中满是吃醋的小委屈",
+    "description": "晴朗正午的学校天台上，她坐在木质长椅边鼓起脸颊，用竹筷夹起便当盒里的食物递向身侧空处，目光微微撇向铁丝网外的天空。",
+    "recommendedSize": "1536x960",
+    "location": "铁丝网围栏旁的学校天台木质长椅",
+    "action": "坐在天台长椅边，用竹筷夹起便当食物，目光微恼地撇向一侧。",
     "timeOfDay": "noon",
-    "lighting": "bright high-noon sun casting sharp clear shadows",
-    "camera": "cowboy_shot",
-    "mood": "傲娇与温存",
-    "promptProse": "Sitting on a rooftop bench, Stella Vermillion pouts adorably as she feeds partner with chopsticks, blushing with fierce love.",
+    "lighting": "明快正午阳光穿过菱形铁丝网在水泥地面投下清爽斜影",
+    "camera": "略高斜侧广角抓拍，将长椅、便当与开阔云天纳入画面",
+    "mood": "明快、带着小情绪的轻松日常",
+    "promptProse": "She sits angled on a weathered wooden rooftop bench beside a tall chain-link fence, puffing her cheeks slightly while holding wooden chopsticks over an open lacquered lunchbox and looking away toward the horizon. Two ceramic-lidded side dishes, a chilled metal thermos, and a folded checkered cloth spread neatly across the slatted wood between her and the fence post. A stray plastic cap, faint chalk marks on the concrete slab, and a crumpled paper napkin tucked beneath the lunchbox corner add casual everyday clutter. On the left the geometric diamond mesh frames sunlit apartment blocks and drifting cumulus clouds, while a painted metal stairwell door and rooftop vent pipes occupy the right background. Bright midday sunlight casts crisp fence-wire shadows across warm timber as a light breeze shifts loose strands of hair, framed from a slightly elevated three-quarter wide shot with depth of field.",
     "promptTokens": [
-      "rooftop",
-      "bench",
-      "holding chopsticks",
-      "feeding viewer",
-      "pouting",
-      "blushing",
-      "bright sunlight",
-      "cowboy shot"
+      "photo background",
+      "sitting",
+      "on bench",
+      "looking away",
+      "off-camera gaze",
+      "wooden bench",
+      "school rooftop",
+      "chain-link fence",
+      "wooden chopsticks",
+      "lacquered lunchbox",
+      "metal thermos",
+      "checkered cloth",
+      "paper napkin",
+      "concrete slab",
+      "chalk marks",
+      "plastic cap",
+      "stairwell door",
+      "vent pipes",
+      "apartment blocks",
+      "cumulus clouds",
+      "midday sunlight",
+      "fence shadows",
+      "warm wood",
+      "cool sky",
+      "gentle breeze",
+      "slightly elevated angle",
+      "three-quarter view",
+      "wide shot",
+      "depth of field",
+      "candid framing"
     ],
     "negativeTokens": [],
-    "animaCaption": "Stella pouting with flushed cheeks while feeding partner on the school rooftop.",
+    "animaCaption": "She sits on a wooden rooftop bench, holding chopsticks over an open lunchbox while looking away toward the sky. Side dishes, a metal thermos, and a checkered cloth rest neatly along the slatted bench. A plastic cap, faint chalk marks, and a tucked paper napkin clutter the concrete edge. On the left chain-link mesh frames city blocks and clouds, while a stairwell door sits rightward. Crisp midday sunlight casts wire shadows in a slightly elevated three-quarter wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.3,
+      0.88,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "open lacquered lunchbox with chopsticks on wooden bench",
+        "bbox": [
+          0.56,
+          0.42,
+          0.78,
+          0.7
+        ]
+      },
+      {
+        "caption": "tall chain-link fence framing distant skyline",
+        "bbox": [
+          0.09,
+          0.02,
+          0.72,
+          0.3
+        ]
+      },
+      {
+        "caption": "metal stairwell door and rooftop vent pipes",
+        "bbox": [
+          0.2,
+          0.72,
+          0.78,
+          0.96
+        ]
+      }
+    ]
   }
 }

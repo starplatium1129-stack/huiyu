@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "changli_wuthering_sfw_b7_03",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1635,
   "createdAt": null,
-  "updatedAt": "2026-10-24T08:42:57.123153+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "changli_wuthering_sfw_b7_03",
-    "title": "长离 · 茶馆里听到的妙着",
+    "title": "夜市茶馆的棋局妙着",
     "category": "日常生活",
     "characterId": "changli_wuthering",
     "outfitId": "sfw_refined_daily",
-    "description": "夜市茶馆里，长离穿青金绣边长袍，用合拢的折扇轻点桌上的一枚棋子。听到故事里意料之外的解法，她稍抬眉，再以扇遮住忍不住的笑，茶杯安稳放在手边。",
-    "location": "夜市茶馆",
-    "action": "用折扇轻点棋子，听到妙着后抬眉掩笑。",
+    "description": "灯火通明的夜市茶馆二楼，她轻坐在木质圆凳上，手持折扇轻点棋盘上的黑白棋子，眉梢轻扬掩唇淡笑。",
+    "location": "灯火阑珊的夜市古风茶馆",
+    "action": "端坐在棋盘木桌旁，用折扇轻点落子处，微抬眉梢望向窗外夜市灯笼",
     "timeOfDay": "night",
-    "lighting": "warm soft lantern light",
-    "camera": "medium shot, environmental portrait",
-    "mood": "自然日常",
+    "lighting": "红纸灯笼暖光透进雕花木窗，与桌心温润茶雾交融",
+    "camera": "略高的斜侧三分之四广角抓拍，诗意浅景深",
+    "mood": "从容、聪慧、风韵悠然的古风夜市",
     "sceneTags": [
       "tea_house",
       "sitting",
@@ -29,22 +29,38 @@
       "lantern_light",
       "medium_shot"
     ],
-    "promptProse": "She raises her fan to hide a laugh after tapping the chess piece, which rests beside her untouched tea. Lantern light reaches the tabletop and carved screen.",
+    "promptProse": "She sits poised on a carved wooden stool beside a polished go board in an upper-story teahouse, lightly tapping a white stone with the tip of a folded fan while looking to the side toward the glowing street lanterns. A steaming celadon teapot, two porcelain cups, and wooden stone bowls rest cleanly across the inlaid table edge. Scattered roasted tea leaves, a brass tray coaster, and a small bamboo scroll add warm everyday texture near her wrist. Lattice timber screens and hanging calligraphy scrolls enclose the left corner, while carved balcony windows open out over bustling warm-lit market eaves and drifting lantern glow to the right. Rich amber lantern warmth blends against deep indigo twilight shadows as fragrant tea vapor curls upward, captured from a slightly elevated three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "teahouse",
-      "folding fan",
-      "chess piece",
-      "laughing",
-      "lantern",
-      "night",
-      "sitting",
-      "raised eyebrows",
-      "teacup",
-      "warm lighting",
-      "medium shot"
+      "sitting on stool",
+      "tapping game piece",
+      "holding folded fan",
+      "looking to the side",
+      "amused smile",
+      "traditional teahouse",
+      "wooden go board",
+      "black and white stones",
+      "celadon teapot",
+      "rising steam",
+      "porcelain teacups",
+      "wooden bowls",
+      "brass coasters",
+      "bamboo scroll",
+      "lattice timber screen",
+      "calligraphy scroll",
+      "open balcony window",
+      "night market lanterns",
+      "curved tiled eaves",
+      "warm amber glow",
+      "indigo twilight shadows",
+      "eastern fantasy",
+      "slightly elevated angle",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "tranquil evening"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -52,6 +68,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "Her fan hides the laugh above the chess piece and untouched tea."
+    "animaCaption": "She sits on a carved wooden stool beside a go board, lightly tapping a game piece with a folded fan while looking to the side toward street lanterns. A steaming celadon teapot, porcelain cups, and wooden stone bowls anchor the tabletop. Brass coasters, dry tea leaves, and a small bamboo scroll add realistic clutter. Lattice screens line the left wall while open windows overlook warm glowing night market eaves to the right. Amber lantern glow balances cool twilight shadows in a slightly elevated three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "wooden go board and stone bowls on table",
+        "bbox": [
+          0.56,
+          0.28,
+          0.86,
+          0.64
+        ]
+      },
+      {
+        "caption": "steaming celadon teapot and porcelain cups",
+        "bbox": [
+          0.46,
+          0.08,
+          0.78,
+          0.28
+        ]
+      },
+      {
+        "caption": "open window showing warm night market lanterns",
+        "bbox": [
+          0.06,
+          0.66,
+          0.58,
+          0.98
+        ]
+      }
+    ]
   }
 }

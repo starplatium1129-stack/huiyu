@@ -1,41 +1,93 @@
 {
   "kind": "blueprint",
   "id": "aurora_night_market_cider_toast",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2530,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "aurora_night_market_cider_toast",
     "characterId": "aurora_shadow",
     "outfitId": "modern_trench_date",
     "title": "奥萝拉 · 异界夜市的苹果糖香",
     "category": "现世漫游",
-    "description": "灯火璀璨的热闹异域夜市小吃街上。热气蒸腾，人潮熙攘。奥萝拉裹着风衣，双手捧着裹着透明糖浆的苹果糖咬下一小口，眼睛亮晶晶地偏过头看向身旁的席德，流露出重获自由漫步人间的新奇与快活。",
-    "recommendedSize": "832x1216",
-    "location": "bustling night market alley filled with food stall lanterns, steam, and colorful carnival lights",
-    "action": "裹着风衣，双手捧着裹着透明糖浆的苹果糖咬下一小口，眼睛亮晶晶地偏过头看向身旁的席德",
+    "description": "灯火辉煌的异界夜市小巷里，她兴致勃勃地坐在小吃摊边的矮木凳上，双手捧着晶莹剔透的苹果糖轻咬一口，侧目欣赏摇曳的灯笼。",
+    "recommendedSize": "1536x960",
+    "location": "挂满暖色灯笼与蒸汽缭绕的繁华夜市小巷",
+    "action": "坐在木质摊位矮凳上，双手捧着红亮透明的苹果糖轻轻品尝，眼眸亮晶晶地侧望灯笼街景",
     "timeOfDay": "night",
-    "lighting": "warm festive red and gold paper lantern lights reflecting in glossy candied apple",
-    "camera": "cowboy_shot",
-    "mood": "温存与释怀",
-    "promptProse": "Aurora in a stylish camel trench coat strolls through a vibrant night market, eating a red candied apple with lively sparkling eyes.",
+    "lighting": "暖橙与绯红的灯笼光辉穿透升腾白汽，糖衣苹果折射出宝石般耀眼高光",
+    "camera": "略低角度的斜侧广角抓拍，凸显熙攘深邃的异界夜市景深",
+    "mood": "热闹、新奇而洋溢着烟火甜香的奇幻之夜",
+    "promptProse": "Sitting playfully on a worn wooden stool beside a bustling night market stall, she looks to the side with bright curiosity while cradling a glossy crimson candied apple in both hands. A small ceramic saucer and a shiny folded paper napkin rest directly on the narrow timber counter before her. Lively market clutter includes stacked bamboo steamer baskets puffing white clouds, a rusted brass ladle hanging from a hook, and a glowing glass jar filled with amber syrup bottles. To the left, rows of ornate crimson and saffron paper lanterns sway gently over cobblestone alleys filled with soft evening bokeh, while to the right rising steam from grilling stalls reflects warm copper light along wooden eaves. Rich lantern glow contrasts with indigo shadows overhead as sparks and steam curl upward, framed in a low-angle three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "night market",
-      "food stalls",
-      "lanterns",
-      "steam",
-      "holding food",
+      "fantasy night market",
+      "cobblestone alley",
+      "wooden stool",
+      "sitting",
+      "looking to the side",
       "candied apple",
-      "joyful",
-      "sparkling eyes",
-      "cowboy shot"
+      "timber counter",
+      "paper napkin",
+      "bamboo steamers",
+      "brass ladle",
+      "syrup jars",
+      "crimson lanterns",
+      "saffron lanterns",
+      "rising steam",
+      "evening bokeh",
+      "wooden eaves",
+      "night",
+      "warm orange glow",
+      "indigo shadows",
+      "vivid contrast",
+      "festive mood",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "lively atmosphere"
     ],
     "negativeTokens": [],
-    "animaCaption": "Aurora enjoying a candied apple on a lively evening festival date in a warm trench coat.",
+    "animaCaption": "Sitting on a wooden stool beside a lively night market stall, she looks sideways curiously while cradling a glossy crimson candied apple. A small saucer and folded paper napkin rest on the narrow timber counter. Bamboo steamer baskets, a hanging brass ladle, and amber syrup jars clutter the edge. Ornate crimson and saffron lanterns sway above cobblestone alleys on the left, while rising grill steam gleams copper on the right. Warm lantern glow contrasts sharply with indigo night shadows overhead, framed in a low-angle candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "glossy crimson candied apple in hands",
+        "bbox": [
+          0.42,
+          0.44,
+          0.56,
+          0.56
+        ]
+      },
+      {
+        "caption": "bamboo steamer baskets puffing white steam",
+        "bbox": [
+          0.54,
+          0.68,
+          0.84,
+          0.92
+        ]
+      },
+      {
+        "caption": "glowing crimson and saffron paper lanterns",
+        "bbox": [
+          0.06,
+          0.04,
+          0.26,
+          0.72
+        ]
+      }
+    ]
   }
 }

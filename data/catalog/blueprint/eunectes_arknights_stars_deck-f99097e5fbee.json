@@ -1,41 +1,55 @@
 {
   "kind": "blueprint",
   "id": "eunectes_arknights_stars_deck",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 591,
   "createdAt": null,
-  "updatedAt": "2026-10-28T15:50:22.440360200+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "躺在图纸上翘着腿看星星",
-    "camera": "wide shot, side view",
+    "action": "舒适仰卧在铺平的蓝图卷上，一手枕在脑后，安静仰望无垠夜空星轨",
+    "camera": "略高俯斜侧角宽幅取景，将辽阔星空与甲板机械线条收入画面",
     "category": "泰拉日常",
     "characterId": "eunectes_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "深夜安静的罗德岛顶层甲板上，森蚺直接四仰八叉地躺在摊开的巨幅机甲设计图纸上，双腿翘在栏杆边缘仰望漫天银河，眼神里充满了对星空的憧憬——「雨林的长者说星星是神明的眼睛……但在我看来，未来我们一定能造出飞向星星的巨大钢铁飞船。」",
+    "description": "夜风轻拂的钢铁甲板上，她仰躺在一卷摊开的厚重工程图纸与帆布垫上，双腿舒展放松，眼神静静望向满天繁星。",
     "id": "eunectes_arknights_stars_deck",
-    "lighting": "starlight",
-    "location": "罗德岛甲板",
-    "mood": "惬意浪漫",
+    "lighting": "清冷银色星光与甲板微弱橙红警示灯交织，金属铆钉泛起暗哑反光",
+    "location": "星光铺满的舰船金属外甲板",
+    "mood": "松弛、辽阔、夜航间歇的机械浪漫",
     "negativeTokens": [],
     "outfitId": "gala_night_evening_dress",
-    "promptProse": "She lies on the unfolded mecha blueprint with her legs supported by the low railing, watching the Milky Way above the dark deck.",
+    "promptProse": "She reclines on her back across large unrolled engineering blueprints spread over a steel ship deck, looking straight up at the glittering night sky while resting one arm lazily behind her head. A dented metal toolbox, a heavy adjustable wrench, and a warm glowing portable lantern anchor the curled corners of the thick drafting sheets. Scattered brass bolts, smudged graphite pencils, and a half-empty oil rag clutter the riveted plates beside her outstretched legs. A thick painted guardrail and coiled mooring cables border the left edge against empty night air, while bulky vent stacks rise on the right under dense starfields. Soft amber lantern light clashes gently with cool indigo starlight as drifting clouds pass overhead, shot from a slightly elevated oblique candid wide angle.",
     "promptTokens": [
       "reclining",
-      "legs up",
-      "blueprint",
-      "railing",
-      "ship deck",
-      "milky way",
-      "wide shot",
-      "from side",
-      "lying",
-      "stargazing",
-      "night",
-      "starlight"
+      "lying on back",
+      "looking up",
+      "off-camera gaze",
+      "steel ship deck",
+      "riveted plates",
+      "unrolled blueprints",
+      "metal toolbox",
+      "adjustable wrench",
+      "portable lantern",
+      "brass bolts",
+      "graphite pencils",
+      "guardrail",
+      "mooring cables",
+      "vent stacks",
+      "starry night sky",
+      "drifting clouds",
+      "warm amber lantern",
+      "cool indigo starlight",
+      "subtle metal reflections",
+      "slightly elevated angle",
+      "oblique view",
+      "candid wide shot",
+      "depth of field",
+      "sci-fi industrial",
+      "peaceful night"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "deck",
       "stars",
@@ -44,7 +58,42 @@
       "lying"
     ],
     "timeOfDay": "夜晚",
-    "title": "森蚺 · 甲板观星",
-    "animaCaption": "Her legs rest on the low railing above the unfolded blueprint."
+    "title": "森蚺 · 舰船甲板的星空图纸夜",
+    "animaCaption": "She reclines on unrolled engineering blueprints across a riveted steel ship deck, looking upward at the starry sky with one arm resting behind her head. A metal toolbox, a heavy wrench, and a small glowing lantern weigh down the paper corners. Brass bolts, graphite pencils, and an oil rag scatter along the metal plates nearby. A steel guardrail borders the left edge while heavy vent stacks rise right beneath stars. Warm lantern light contrasts cool indigo starlight as faint clouds drift, framed in an elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.28,
+      0.24,
+      0.8,
+      0.72
+    ],
+    "mossObjects": [
+      {
+        "caption": "dented metal toolbox resting beside a heavy steel adjustable wrench",
+        "bbox": [
+          0.58,
+          0.72,
+          0.82,
+          0.94
+        ]
+      },
+      {
+        "caption": "compact glowing portable lantern weighting down curled blueprint paper",
+        "bbox": [
+          0.34,
+          0.12,
+          0.56,
+          0.26
+        ]
+      },
+      {
+        "caption": "coiled thick mooring cables stacked near the steel deck guardrail",
+        "bbox": [
+          0.14,
+          0.04,
+          0.42,
+          0.22
+        ]
+      }
+    ]
   }
 }

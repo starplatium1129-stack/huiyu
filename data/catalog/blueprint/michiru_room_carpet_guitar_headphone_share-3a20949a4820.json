@@ -1,42 +1,95 @@
 {
   "kind": "blueprint",
   "id": "michiru_room_carpet_guitar_headphone_share",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2316,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "michiru_room_carpet_guitar_headphone_share",
     "characterId": "hyoudou_michiru",
     "outfitId": "oversized_boyfriend_white_shirt",
-    "title": "冰堂美智留 · 地毯上的男友衬衫与耳机分享",
+    "title": "冰堂美智留 · 地毯上的吉他与耳机",
     "category": "现代日常",
-    "description": "同居房间的地毯上，刚洗完澡的美智留穿着你的宽大白衬衫，双腿交叠坐在你身边。她将一侧耳机塞进你的耳朵里，抱起电吉他弹奏副歌，侧头咬着拨片对你灿烂坏笑。",
-    "recommendedSize": "832x1216",
-    "location": "lived-in anime bedroom floor with carpet and guitar amplifiers",
-    "action": "她将一侧耳机塞进你的耳朵里，抱起电吉他弹奏副歌，侧头咬着拨片对你灿烂坏笑",
+    "description": "夜晚温暖的卧房绒毯上，她抱起电吉他低头轻拨琴弦，一旁放着头戴式耳机与小型音箱，昏黄台灯洒满房间。",
+    "recommendedSize": "1536x960",
+    "location": "铺有厚地毯与吉他音箱的温馨卧房地板",
+    "action": "盘腿坐于地毯上怀抱电吉他轻拨琴弦，侧头望向乐谱与耳机。",
     "timeOfDay": "night",
-    "lighting": "warm cozy ambient bedroom lamp casting soft golden glows on bare legs",
-    "camera": "medium_shot",
-    "mood": "温存与治愈",
-    "promptProse": "Sitting on carpet in an oversized white shirt, short-haired Michiru Hyoudou shares headphones with partner, holding a guitar pick in teeth with a sexy beauty mark smirk.",
+    "lighting": "床头暖橘台灯照亮木地板与琴身反光，窗外微弱城市蓝光作辅色。",
+    "camera": "低角度四分之三广角抓拍，音箱与线缆在前景形成生活感层次。",
+    "mood": "随性、热烈、充满音乐气息的夜晚。",
+    "promptProse": "She sits cross-legged on a shaggy bedroom rug, cradling a glossy sunburst electric guitar while looking down intently at the fretboard. Resting beside her knee sit a coiled black instrument cable, a pair of studio headphones, and a tortoiseshell guitar pick balanced atop a compact practice amp. Lived-in clutter covers the floor nearby, including scribbled chord sheets, a half-empty soda can on a cork coaster, and a folded linen cloth near her feet. To the left sits a low wooden bed frame bathed in dim blue street glow from a curtained window, while poster-covered walls and a leaning acoustic case occupy the right background. Warm amber bedside lamplight glints off polished chrome tuning pegs against cool twilight window tones as a guitar strap sways slightly, shot from a low-angle three-quarter view, candid wide shot with soft depth of field.",
     "promptTokens": [
-      "bedroom",
-      "carpet",
-      "sitting",
-      "guitar",
-      "headphones",
-      "open shirt",
-      "bare legs",
-      "beauty mark",
-      "warm lighting",
-      "medium shot"
+      "lived-in bedroom",
+      "shaggy rug",
+      "sitting cross-legged",
+      "looking down",
+      "electric guitar",
+      "sunburst wood finish",
+      "studio headphones",
+      "coiled instrument cable",
+      "practice amplifier",
+      "guitar pick",
+      "chord sheets",
+      "soda can",
+      "cork coaster",
+      "folded linen cloth",
+      "low wooden bed",
+      "curtained window",
+      "acoustic guitar case",
+      "wall posters",
+      "chrome tuning pegs",
+      "warm amber lamp",
+      "cool blue twilight",
+      "light contrast",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "photo background",
+      "cozy music room",
+      "relaxed night mood"
     ],
     "negativeTokens": [],
-    "animaCaption": "Michiru Hyoudou sharing headphones in oversized shirt on bedroom carpet.",
+    "animaCaption": "She sits cross-legged on a shaggy rug, holding a sunburst electric guitar while looking down closely at the fretboard. Studio headphones, a coiled instrument cable, and a compact practice amp with a pick rest beside her. Scribbled chord sheets, a soda can on a coaster, and a folded linen cloth add natural floor clutter. A low wooden bed sits beneath cool window light on the left, while poster walls and an acoustic case fill the background right. Warm bedside lamplight gleams across chrome pegs against blue twilight, framed as a low-angle three-quarter candid wide shot.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.2,
+      0.28,
+      0.9,
+      0.6
+    ],
+    "mossObjects": [
+      {
+        "caption": "compact black practice guitar amplifier on carpet",
+        "bbox": [
+          0.56,
+          0.66,
+          0.82,
+          0.86
+        ]
+      },
+      {
+        "caption": "studio over-ear headphones resting on shaggy rug",
+        "bbox": [
+          0.68,
+          0.14,
+          0.82,
+          0.27
+        ]
+      },
+      {
+        "caption": "wooden bed frame beside cool glowing curtained window",
+        "bbox": [
+          0.18,
+          0.04,
+          0.56,
+          0.24
+        ]
+      }
+    ]
   }
 }

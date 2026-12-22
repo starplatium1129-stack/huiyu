@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "alice_r18_mating_press_thermal_heat_squirt",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1810,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-20T17:25:47.195552800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "alice_r18_mating_press_thermal_heat_squirt",
-    "title": "爱丽丝 · 恒温过载折叠按压的滚烫潮吹",
+    "title": "爱丽丝 · 粉色微光静室夜憩",
     "category": "极乐沉沦",
     "characterId": "alice_nikke",
     "outfitId": "nsfw_nude",
     "adult": true,
-    "description": "被梦幻粉色小夜灯笼罩的卧室大床上，完全赤裸的爱丽丝被指挥官将双腿高高对折压向胸口（折叠传教士位）。妮姬机体内部的高热让她的雪白肌肤泛着滚烫灼人的诱人绯红，沉甸甸的饱满巨乳被大腿紧紧挤压变形，粉嫩充血的乳头微颤。指挥官粗大的肉棒一记重顶直贯最深处的宫房，极度滚烫而紧缩的粉嫩花径仿佛要将肉棒熔化一般。在快感过载的瞬间，爱丽丝湛蓝的大眼睛失焦泛起白雾泪水，张大嘴无声喘息，娇嫩的花穴深处骤然剧烈痉挛喷射出大量滚烫清澈的高潮潮吹爱液，将两人交合的腹部与床单彻底淋透。",
-    "location": "夜深人静、童话粉色微光流转的极温私人卧室",
-    "action": "双腿被折叠压向胸口深顶承受撞击，浑身滚烫通红，在绝顶潮吹中失神呜咽尖叫",
+    "description": "深夜柔和粉色微光流转的私人卧室内，她安静蜷靠在松软靠垫与暖灯床畔，垂眸轻看玻璃灯罩中的温润光影。",
+    "location": "深夜粉色微光流转的静谧卧室",
+    "action": "蜷坐在松软靠垫旁轻倚床畔，低头凝望暖色夜灯与茶杯热气",
     "timeOfDay": "深夜",
-    "lighting": "床头梦幻粉紫色童话小夜灯与两人汗津津肌肤上的湿滑反光",
-    "camera": "close-up, upper body, from above",
-    "mood": "极度融化",
-    "recommendedSize": "1152x1536",
+    "lighting": "温润粉橘氛围灯晕染白墙，与窗外深邃午夜蓝形成梦幻对比",
+    "camera": "略高斜侧广角，前景纱帘与枕面柔和虚化",
+    "mood": "梦幻温馨",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "sensual",
       "character_featured"
@@ -43,23 +43,34 @@
       "blue_eyes"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "lying",
-      "on back",
-      "pillow",
-      "bed",
-      "nude",
-      "sweat",
-      "tears",
-      "heavy blush",
-      "parted lips",
-      "pink lighting",
-      "from above",
-      "upper body",
-      "close-up"
+      "curling up",
+      "leaning against cushions",
+      "looking down",
+      "cozy bedroom",
+      "plush cushions",
+      "rose-tinted glass lamp",
+      "porcelain mug",
+      "rising steam",
+      "folded soft blanket",
+      "ceramic saucer",
+      "open storybook",
+      "crystal coaster",
+      "linen creases",
+      "sheer drapes",
+      "arched night window",
+      "indigo night sky",
+      "dust motes",
+      "warm rose-amber glow",
+      "cool twilight shadows",
+      "dreamy bokeh",
+      "soft atmospheric contrast",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "gentle dreamlike mood",
+      "photo background"
     ],
-    "promptProse": "Seen closely from above across the pink-lit bed pillows, Alice lies on her back with flushed cheeks, glistening sweat, and misty tear-bright eyes gazing upward.",
+    "promptProse": "She curls comfortably against plush velvet cushions beside a cozy wooden bed late at night, looking down quietly at a warm rose-tinted glass lamp glowing softly on her nightstand. In the foreground sit a delicate porcelain mug emitting gentle steam, a folded soft blanket layered across the mattress edge, and a small folded silk cord resting neatly beside a ceramic saucer. Lived-in calm details include an open fairy-tale storybook with turned pages, faint light sparkles bouncing off a crystal coaster, and soft creases gathered across crisp bed linens. Sheer pink-washed drapes frame the left wall, while a tall arched window reveals deep indigo night skies across the right background. Warm rose-amber glow blends softly against cool twilight shadows as delicate dust motes drift upward, framed in a slightly elevated three-quarter candid wide shot with dreamy bokeh.",
     "negativeTokens": [
       "1boy",
       "lower body",
@@ -73,7 +84,42 @@
       "collarbone"
     ],
     "nsfwProse": "Framed cleanly from the chest up on soft pink-lit bedding, bare shoulders and collarbone glow under warm lamplight.",
-    "animaCaption": "Framed closely from above on the soft pink-lit bed pillows, nude Alice lies on her back flushed and damp with sweat, looking up with misty eyes and parted lips.",
-    "compositionIntent": "single"
+    "animaCaption": "She curls against plush cushions beside a cozy bed at night, looking down at a glowing rose-tinted glass lamp. A steaming porcelain mug, a folded soft blanket, and a ceramic saucer rest cleanly across the foreground. An open storybook, a crystal coaster, and soft linen creases add tender lived-in atmosphere. Pink-washed sheer drapes frame the left wall, while an arched window shows indigo night skies on the right. Warm rose-amber light meets cool twilight shadows in a slightly elevated three-quarter candid wide shot with soft bokeh.",
+    "compositionIntent": "single",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "a glowing rose-tinted glass lamp on the bedside table",
+        "bbox": [
+          0.34,
+          0.08,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "a folded soft blanket and open storybook on the bed",
+        "bbox": [
+          0.64,
+          0.44,
+          0.92,
+          0.84
+        ]
+      },
+      {
+        "caption": "an arched night window framing deep indigo twilight sky",
+        "bbox": [
+          0.06,
+          0.7,
+          0.6,
+          0.98
+        ]
+      }
+    ]
   }
 }

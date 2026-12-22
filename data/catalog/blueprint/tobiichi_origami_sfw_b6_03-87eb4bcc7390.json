@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_sfw_b6_03",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 92,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "tobiichi_origami_sfw_b6_03",
-    "title": "鸢一折纸 · 练习后的完整午餐",
+    "title": "鸢一折纸 · 体育馆外长椅的整齐午餐",
     "category": "日常生活",
     "characterId": "tobiichi_origami",
     "outfitId": "sfw_refined_daily",
-    "description": "练习结束，折纸穿浅青运动外套坐在体育馆外长椅上，把能量棒放回包里，打开认真准备的饭盒。她逐一摆好筷子和水瓶，检查齐全后才夹起第一口，平静表情中有一点不易察觉的满意。",
-    "location": "体育馆外长椅",
-    "action": "收起能量棒，摆齐餐具后认真吃第一口便当。",
+    "description": "正午体育馆外的木质长椅上，她端正坐好将餐具与便当盒摆放得一丝不苟，低头安静享用午餐。",
+    "location": "正午阳光明亮的学校体育馆外，树荫下的木质长椅",
+    "action": "端正坐在长椅上，双手握持筷子低头专注享用摆齐的便当",
     "timeOfDay": "noon",
-    "lighting": "bright open shade",
-    "camera": "medium shot",
-    "mood": "自然日常",
+    "lighting": "正午阳光穿过树梢形成清爽斑驳影迹，空气通透而明净",
+    "camera": "略微侧斜的四分之三广角取景，凸显长椅秩序感与背景体育馆建筑",
+    "mood": "克制、清爽、充满秩序感的午间",
     "sceneTags": [
       "bench",
       "bento",
@@ -30,21 +30,36 @@
       "gym",
       "medium_shot"
     ],
-    "promptProse": "On the gym’s outside bench, she lifts a first bite from her lunch box with chopsticks, water bottle neatly beside it in bright open shade.",
+    "promptProse": "She sits upright with calm precision on a shaded wooden bench outside the school gymnasium, holding wooden chopsticks neatly while looking down at an open neatly packed bento box. A small insulated tea flask, a folded linen cloth serving as a mat, and a neatly tucked energy bar wrapper sit aligned with geometric care beside her. Stray dry tree needles and faint chalk marks dust the pale concrete sidewalk near the bench legs. The broad brick gymnasium wall and metal bicycle racks anchor the left side, while sunlit green hedges and a bright open track field stretch across the right background. Crisp midday sunlight contrasts cleanly with cool leaf shade as gentle breeze stirs distant foliage in a candid three-quarter wide shot with natural depth of field.",
     "promptTokens": [
-      "lunch box",
-      "chopsticks",
-      "gym bench",
-      "medium shot",
-      "sitting",
-      "eating",
-      "water bottle",
-      "open shade",
-      "sunlight",
-      "soft lighting"
+      "sitting upright",
+      "looking down",
+      "off-camera gaze",
+      "wooden park bench",
+      "open bento box",
+      "wooden chopsticks",
+      "insulated tea flask",
+      "folded linen cloth",
+      "energy bar wrapper",
+      "concrete sidewalk",
+      "dry pine needles",
+      "school gymnasium",
+      "brick wall",
+      "bicycle racks",
+      "green hedges",
+      "sunlit track field",
+      "dappled leaf shade",
+      "midday sunlight",
+      "clean crisp shadows",
+      "orderly composition",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "peaceful noon",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": false,
     "sampleRating": "SFW",
     "kreaStyleHint": "anime_portrait_sharp",
@@ -52,6 +67,41 @@
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "The water bottle stands beside the lunch box on the outside bench."
+    "animaCaption": "She sits upright on a shaded wooden bench outside a school gym, holding chopsticks while looking down at an open bento box. A compact tea flask, folded linen cloth, and tucked snack wrapper sit precisely aligned beside the tray. Fine pine needles and faint chalk dust rest along the concrete paving underneath. Red brick gym walls and bicycle racks frame the left side while trimmed green hedges and a sunlit track extend across the right background. Bright midday sun contrasts with cool dappled shade in a candid three-quarter wide shot with crisp depth of field.",
+    "mossCharacterBox": [
+      0.2,
+      0.32,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "open bento box and tea flask on linen mat",
+        "bbox": [
+          0.6,
+          0.62,
+          0.86,
+          0.86
+        ]
+      },
+      {
+        "caption": "brick gymnasium wall and metal bicycle racks",
+        "bbox": [
+          0.12,
+          0.04,
+          0.62,
+          0.28
+        ]
+      },
+      {
+        "caption": "sunlit hedges bordering school track field",
+        "bbox": [
+          0.22,
+          0.68,
+          0.5,
+          0.96
+        ]
+      }
+    ]
   }
 }

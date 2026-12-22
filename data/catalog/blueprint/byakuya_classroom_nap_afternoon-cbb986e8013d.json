@@ -1,44 +1,57 @@
 {
   "kind": "blueprint",
   "id": "byakuya_classroom_nap_afternoon",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 830,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "趴在课桌上睡着了",
+    "action": "趴伏在靠窗木质课桌上熟睡，脸侧向一旁背离门边，呼吸轻匀",
     "adult": false,
-    "camera": "medium shot, resting cheek on arms atop classroom desk",
+    "camera": "略高侧角宽幅取景，沿一排空课桌延伸纵深",
     "category": "现代校园",
     "characterId": "mimori_byakuya",
     "coverageTags": [
       "daily"
     ],
-    "description": "午后微风轻拂的安静教室内，打工疲惫不堪的白夜趴在课桌上沉沉睡去，几缕铂白色长发散落在书本间，睫毛在阳光下投下柔和的阴影。察觉到你在她身上披了件外套，她迷迷糊糊地轻声梦呓——「唔……还要去送报纸……」",
+    "description": "阳光斜照的空教室里，她俯身伏在微温木课桌上安静小憩，脸颊枕着交叠的双臂，目光闭拢沉入金色尘埃漂浮的午梦。",
     "id": "byakuya_classroom_nap_afternoon",
-    "lighting": "window_light",
-    "location": "学校教室",
-    "mood": "静谧安详",
+    "lighting": "低垂午后暖阳穿过白色纱帘切开桌椅，在黑板方向拖出柔和长影",
+    "location": "午后斜阳穿透百叶窗的现代高校教室",
+    "mood": "慵懒、安宁、温暖又带点怀旧气息",
     "negativeTokens": [],
     "outfitId": "poor_school_uniform",
-    "promptProse": "She sleeps on folded arms with a coat over her shoulders. Afternoon light touches the scattered books and her hair beside the window.",
+    "promptProse": "She rests her head down on folded arms across a scratched wooden school desk beside tall sunlit windows, her eyes closed and face turned quietly away toward the bright glass panes. An open spiral notebook, a clear pencil case, and a small plastic water bottle occupy the far corner of her desk beside a draped canvas tote. Scattered eraser shavings, a capped highlighter, and a neatly tucked wooden chair crowd the narrow aisle beside her feet. Breezy white curtains billow beside the window bay on the left, while empty rows of desks and a dusty green chalkboard stretch back into warm shadow on the right. Golden afternoon sunlight stripes the floor with drifting dust motes as sheer curtains ripple softly, captured from a slightly elevated candid wide shot.",
     "promptTokens": [
-      "classroom",
-      "sitting",
-      "desk",
-      "books",
+      "head down on desk",
       "sleeping",
-      "closed eyes",
-      "head on arms",
+      "eyes closed",
+      "face turned away",
+      "off-camera gaze",
+      "wooden school desk",
       "folded arms",
-      "coat over shoulders",
-      "afternoon",
-      "window light",
-      "warm sunlight",
-      "slightly high angle",
-      "medium shot"
+      "open spiral notebook",
+      "pencil case",
+      "water bottle",
+      "canvas tote bag",
+      "eraser shavings",
+      "highlighter pen",
+      "empty classroom chairs",
+      "tall windows",
+      "sheer white curtains",
+      "green chalkboard",
+      "wooden floorboards",
+      "golden afternoon sunlight",
+      "long shadows",
+      "dust motes",
+      "billowing curtain",
+      "slightly elevated angle",
+      "candid wide shot",
+      "depth of field",
+      "warm nostalgic mood",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "classroom",
       "desk",
@@ -50,7 +63,42 @@
       "school"
     ],
     "timeOfDay": "afternoon",
-    "title": "深森白夜 · 教室午睡",
-    "animaCaption": "Resting her cheek on folded arms atop the classroom desk, she sleeps deeply beneath a coat draped gently over her shoulders. Warm afternoon window light softens her pale hair across open textbooks."
+    "title": "深森白夜 · 教室午后的伏案小憩",
+    "animaCaption": "She rests her head on folded arms over a wooden school desk by sunlit windows, her eyes closed and face turned away toward the glass. An open notebook, a pencil case, and a water bottle sit on the desk corner beside a canvas tote. Eraser shavings, a highlighter, and empty wooden chairs line the narrow aisle. Billowing sheer curtains frame the left windows while rows of desks and a chalkboard recede right. Golden afternoon sun stripes the room with drifting dust motes, shot from a slightly elevated candid wide angle.",
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.8,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "open spiral notebook and small clear pencil case on wood desk",
+        "bbox": [
+          0.56,
+          0.58,
+          0.72,
+          0.76
+        ]
+      },
+      {
+        "caption": "small plastic water bottle resting beside a canvas tote bag",
+        "bbox": [
+          0.64,
+          0.74,
+          0.86,
+          0.9
+        ]
+      },
+      {
+        "caption": "dusty green classroom chalkboard across the shadowed right wall",
+        "bbox": [
+          0.16,
+          0.68,
+          0.52,
+          0.96
+        ]
+      }
+    ]
   }
 }

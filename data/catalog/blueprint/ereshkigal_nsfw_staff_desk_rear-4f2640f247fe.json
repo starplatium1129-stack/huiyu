@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "ereshkigal_nsfw_staff_desk_rear",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 272,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "ereshkigal_nsfw_staff_desk_rear",
-    "title": "埃列什基伽勒 · 王座厅的深夜裁决",
+    "title": "埃列什基伽勒 · 王座厅石阶的深夜沉思",
     "category": "成人私密",
     "characterId": "ereshkigal_fate",
-    "description": "「根据冥法第……第几条来着……算了！」法律的严谨在动情中心慌意乱，埃列什基伽勒双手撑在王座台阶上，长杖倒在一边，黑色的裙裾堆在腰际——「哈啊……判决、判决下来了……与你、与你永远羁绊……这、这种判决……啊嗯、连本王都觉得……太重了……」",
-    "location": "王座厅台阶",
-    "action": "撑王座台阶塌腰翘臀更衣整理受力，长杖侧置黑裙微掀，红瞳含泪回眸神性娇羞",
+    "description": "空旷宏伟的幽暗王座厅内，她安静跪坐在冰凉黑曜石台阶旁，手掌轻扶石沿，目光垂向静置在一旁的金色长杖与跳跃的冥火灯盏。",
+    "location": "石柱高耸、幽火轻燃的深夜王座厅石阶",
+    "action": "跪坐在冷暗石阶中段微微倚靠阶沿，侧首低望身旁静置的华丽长杖与摇曳烛影",
     "timeOfDay": "深夜",
-    "lighting": "魂火幽光在肌肤上流转",
-    "camera": "wide shot, from the side",
-    "mood": "女王溃散、永恒判决",
+    "lighting": "低处青金冥火与壁灯向上映亮石阶边缘，高耸拱顶沉入厚重冷影",
+    "camera": "略低侧斜宽幅取景，借层叠台阶与巨柱营造庄严空间感",
+    "mood": "庄肃、静谧、幽深神殿中的短暂松弛",
     "sceneTags": [
       "nsfw",
       "bent_over",
@@ -27,26 +27,39 @@
       "exposed_pussy",
       "biting_lip"
     ],
-    "promptProse": "She braces both hands on the marble steps below the throne, her staff set aside as blue soul light reaches her gathered dress.",
+    "promptProse": "She kneels resting one arm calmly against a wide carved obsidian step inside a vast shadowed throne hall, looking downward and to the side toward an ornate golden staff laid horizontally across the cold stone riser. A tall bronze brazier flickers with pale amber embers beside a low stone pedestal holding a wax-stained scroll cylinder. Scattered ash flecks, chipped stone dust, and a small fallen blossom clutter the shadowed grooves along the base of the stairs. Colossal fluted pillars recede up the left gallery, while a distant darkened dais and heavy arched doorways fade into deep cavern gloom on the right. Low golden firelight carves crisp warm rims across cool slate architecture as embers drift lazily upward, framed in a candid low-angle wide shot with deep perspective.",
     "nsfwProse": "",
     "promptTokens": [
-      "black dress",
-      "skirt lift",
-      "crotchless panties",
-      "bent over",
-      "looking back",
-      "biting lip",
-      "blush",
-      "throne",
-      "wide shot",
-      "hands on steps",
-      "marble steps",
-      "weapon set aside",
-      "blue light",
-      "from side"
+      "kneeling",
+      "resting on step",
+      "looking down",
+      "looking to the side",
+      "off-camera gaze",
+      "obsidian stone steps",
+      "ornate golden staff",
+      "throne hall",
+      "bronze brazier",
+      "glowing embers",
+      "stone pedestal",
+      "scroll cylinder",
+      "ash flecks",
+      "stone dust",
+      "fallen petal",
+      "fluted pillars",
+      "darkened dais",
+      "arched doorway",
+      "warm firelight",
+      "cool slate shadows",
+      "rim lighting",
+      "rising embers",
+      "low-angle view",
+      "candid wide shot",
+      "depth of field",
+      "grand hall",
+      "solemn fantasy mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x1152",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -57,6 +70,41 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "Both hands brace on the marble steps below the throne, her staff set aside."
+    "animaCaption": "She kneels resting one arm on a wide obsidian step in a vast throne hall, looking down to the side at an ornate golden staff lying across the stone. A bronze brazier glows nearby beside a pedestal holding a sealed scroll cylinder. Fine ash flecks, stone dust, and a tiny fallen petal rest along the stair grooves. Massive fluted pillars climb the left gallery while a dark dais recedes right. Low golden firelight outlines cool slate stone as embers drift upward, captured in a low-angle candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.3,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "ornate golden staff resting diagonally across dark obsidian stone steps",
+        "bbox": [
+          0.64,
+          0.6,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "tall bronze brazier burning with warm glowing embers and faint ash",
+        "bbox": [
+          0.22,
+          0.1,
+          0.68,
+          0.28
+        ]
+      },
+      {
+        "caption": "low carved stone pedestal holding a wax-sealed parchment scroll",
+        "bbox": [
+          0.58,
+          0.76,
+          0.82,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "jalter_shinjuku_night_street",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 170,
   "createdAt": null,
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "jalter_shinjuku_night_street",
     "characterId": "jeanne_alter",
-    "title": "贞德[Alter] · 新宿雨夜·霓虹街角与傲娇侧影",
-    "description": "被淅沥冷雨浇湿的新宿街头，闪烁的霓虹灯倒映在积水之中。换上帅气黑色皮夹克与短裙的黑贞单手插兜倚靠在墙角，金色眼眸斜睨着你，别扭地轻哼一声——「别自作多情了！我只是顺路经过这里而已……喂，你那把伞太小了，还不快点靠过来一点！」",
+    "title": "贞德[Alter] · 新宿雨夜霓虹街角",
+    "description": "新宿雨夜霓虹交错的街角墙边，她懒散地侧倚在微湿瓷砖墙面，目光轻偏望向积水路面折射出的绚烂光影。",
     "outfitId": "shinjuku_jacket_skirt",
     "sceneTags": [
       "shinjuku_corner",
@@ -24,20 +24,33 @@
       "night",
       "medium_shot"
     ],
-    "promptProse": "Jeanne Alter leans against a Shinjuku street wall with one hand in her pocket, turning reluctantly toward the viewer. Neon reflects across the wet pavement.",
+    "promptProse": "She leans lazily sideways against the damp tiled corner wall of a rain-slicked Shinjuku alley at night, looking away toward colorful neon reflections rippling smoothly across dark asphalt puddles. In the foreground, glowing red crosswalk reflections, wet concrete curb stones, and a small black folded umbrella leaning near a metal bollard ground the slick urban street. Authentic midnight details include scattered neon-lit cigarette wrappers beside a gutter, steam drifting out from a steel vent grate, and raindrops sparkling along tangled storefront signage wires. Tall vertical kanji neon signs blaze warmly along the left building edge, while blurred headlights and dense crowded street mist recede into the right background. Vivid crimson and electric cyan neon clash boldly against deep charcoal shadows as light rain drizzles downward, captured in a slightly low three-quarter candid wide shot with lush bokeh.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "leaning",
-      "wall",
-      "street",
-      "rain",
-      "neon lights",
-      "medium shot",
-      "hand in pocket",
-      "reluctant smile",
-      "night",
-      "wet pavement"
+      "leaning against wall",
+      "looking away",
+      "rainy night alley",
+      "wet tiled wall",
+      "asphalt puddles",
+      "neon reflections",
+      "folded black umbrella",
+      "metal bollard",
+      "vent grate steam",
+      "raindrops",
+      "tangled wires",
+      "vertical neon signs",
+      "crosswalk glare",
+      "blurred headlights",
+      "urban mist",
+      "crimson neon glow",
+      "electric cyan light",
+      "deep charcoal shadows",
+      "cinematic wet textures",
+      "bokeh streetlights",
+      "slightly low three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "moody urban atmosphere",
+      "photo background"
     ],
     "negativeTokens": [
       "readable signs"
@@ -45,16 +58,51 @@
     "adult": false,
     "recommendedEngine": "anima-miaomiao-v1.2",
     "category": "日常羁绊",
-    "location": "新宿霓虹雨夜街道",
-    "action": "穿黑夹克短裙靠在街角墙边，一手插兜，侧头望向同行者",
+    "location": "霓虹闪烁的新宿雨夜街角墙边",
+    "action": "懒散侧倚湿润街角墙面，偏头冷峻望向雨后地面折射的霓虹倒影",
     "timeOfDay": "night",
-    "lighting": "neon_light",
-    "camera": "medium_shot",
-    "mood": "清冷从容",
-    "recommendedSize": "1152x1536",
+    "lighting": "鲜红与电蓝霓虹招牌照亮雨后湿墙，地面反光丰富迷离",
+    "camera": "略低斜侧广角，突显都市雨夜电影感",
+    "mood": "桀骜迷离",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She turns reluctantly toward the viewer from the Shinjuku street wall."
+    "animaCaption": "She leans lazily against a damp tiled street corner at night, looking away toward glowing puddle reflections. Wet concrete curbs, red crosswalk glare, and a folded black umbrella anchor the sleek foreground. Steam rising from a vent grate, sparkling rain droplets, and tangled signage wires add realistic city detail. Bright vertical neon signs illuminate the left, while blurred traffic lights dissolve into the misty right background. Crimson and cyan neon clash with charcoal shadows in a slightly low three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.3,
+      0.88,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "tall glowing vertical neon signs along the left building wall",
+        "bbox": [
+          0.04,
+          0.02,
+          0.62,
+          0.24
+        ]
+      },
+      {
+        "caption": "a folded black umbrella leaning beside a wet metal bollard",
+        "bbox": [
+          0.62,
+          0.14,
+          0.9,
+          0.3
+        ]
+      },
+      {
+        "caption": "vivid crimson and cyan reflections rippling on wet asphalt",
+        "bbox": [
+          0.66,
+          0.56,
+          0.96,
+          0.98
+        ]
+      }
+    ]
   }
 }

@@ -1,46 +1,93 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_flower_ledge",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 2082,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "yorha_a2_flower_ledge",
-    "title": "A2 · 瓦砾里的白花",
+    "title": "A2 · 瓦砾里的倔强白花",
     "category": "废土行旅",
     "outfitId": "wasteland_cloak",
-    "description": "一朵白花从裂开的水泥缝里长出来。A2 在旁边蹲下，没有摘它，只伸手拨开压在花旁的碎石。",
-    "location": "长满植物的城市废墟",
-    "action": "蹲下拨开花旁碎石",
+    "description": "藤蔓与青苔覆盖的城市废墟高处石台边，她安静地蹲在断裂混凝土块旁，微微伸手轻拨碎石，垂眸凝视缝隙中盛开的小白花。",
+    "location": "长满野生植物与碎石的废土城市断垣平台",
+    "action": "单膝微蹲在布满青苔的水泥碎石边，一手轻拨碎石保护嫩芽，低头安静注视那朵小白花",
     "timeOfDay": "上午",
-    "lighting": "废墟间的柔和日光",
-    "camera": "medium shot",
-    "mood": "克制的温柔",
-    "promptProse": "A2 crouches by a white flower growing through cracked concrete, moving a small piece of rubble away without touching the flower.",
+    "lighting": "阴云微开的上午柔和天光洒下清透光束，照亮灰暗瓦砾间那抹脆弱的纯白",
+    "camera": "极低角度的斜侧广角抓拍，将破败高楼轮廓与微小白花形成鲜明尺度对比",
+    "mood": "冷峻、苍凉却又透出一丝温柔生机的废土上午",
+    "promptProse": "Crouching quietly beside a cracked concrete ledge in an overgrown ruined city, she looks down gently while brushing loose gray pebbles away from a single blooming white flower. Thick emerald moss, shattered brick chunks, and rusting rebar rods frame the fragile blossom right beside her fingers. Post-apocalyptic clutter includes a cracked ceramic tile shard, tufts of wild clover pushing through concrete joints, and a weathered metal canteen resting untouched near her foot. To the left, crumbling skyscraper shells draped in hanging ivy fade into pale morning haze, while to the right broken overpass pillars frame wide silent stretches of windblown dust. Soft diffused daylight breaking through high silver clouds highlights delicate white petals against somber charcoal stone as loose ash drifts slowly past, captured in a low-angle three-quarter candid wide shot with evocative depth of field.",
     "promptTokens": [
+      "ruined city",
+      "overgrown concrete",
       "crouching",
-      "ruins",
-      "cracked concrete",
-      "white flower",
-      "reaching",
       "looking down",
-      "gentle expression",
-      "overgrown",
-      "outdoors",
-      "morning",
-      "soft sunlight",
-      "soft lighting",
-      "medium shot",
-      "three-quarter view"
+      "white flower",
+      "moss",
+      "broken pebbles",
+      "shattered bricks",
+      "rusted rebar",
+      "wild clover",
+      "ceramic shard",
+      "metal canteen",
+      "crumbling skyscrapers",
+      "hanging ivy",
+      "overpass pillars",
+      "morning haze",
+      "drifting dust",
+      "overcast daylight",
+      "soft silver light",
+      "charcoal stone",
+      "muted palette",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "melancholic mood"
     ],
-    "animaCaption": "Crouching by a lone white flower pushing through cracked concrete, she gently clears a stone aside without touching its petals. Soft morning sunlight warms the overgrown city ruins around her.",
+    "animaCaption": "Crouching beside a cracked concrete ledge in an overgrown ruined city, she looks down while brushing loose pebbles away from a lone white flower. Thick moss, shattered bricks, and rusted rebar frame the delicate bloom. A cracked tile shard, wild clover, and a weathered metal canteen rest near her foot. Crumbling ivy-draped skyscrapers fade into morning haze on the left, while broken overpass pillars stand on the right. Soft diffused daylight brightens white petals against somber stone as fine dust drifts past, framed in a low-angle candid wide shot.",
     "characterId": "yorha_a2",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "negativeTokens": [],
     "adult": false,
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.86,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "single white flower growing through cracked concrete",
+        "bbox": [
+          0.68,
+          0.56,
+          0.82,
+          0.68
+        ]
+      },
+      {
+        "caption": "weathered metal canteen beside pebbles",
+        "bbox": [
+          0.74,
+          0.16,
+          0.9,
+          0.28
+        ]
+      },
+      {
+        "caption": "crumbling ivy-draped skyscraper in distance",
+        "bbox": [
+          0.06,
+          0.04,
+          0.52,
+          0.26
+        ]
+      }
+    ]
   }
 }

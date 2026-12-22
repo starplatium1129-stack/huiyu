@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "raphtalia_r18_b6_02",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1574,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "raphtalia_r18_b6_02",
-    "title": "拉芙塔莉雅 · 森林清泉水雾中的兽耳水光湿身",
+    "title": "拉芙塔莉雅 · 晨雾溪流岩石畔",
     "category": "水光湿身",
     "characterId": "raphtalia",
-    "description": "野外扎营的清晨。拉芙塔莉雅赤裸着身躯坐在溪水岩石上，单薄的白布浸湿后贴在丰满的胸部。单手在清澈的水流中轻抚着被晨光照耀的秘处，蓬松的尾巴在水面甩出细小的水珠——「尚文大人还在睡觉呢……要是被看到我在做这种事……好丢脸……」",
-    "location": "森林深处清凉溪流·清晨",
-    "action": "斜坐溪流岩石白布湿透贴身，尾巴浮水甩珠，手探水底自抚娇羞轻喘",
+    "description": "破晓时分的森林深处，她静坐于清澈溪流旁的平滑岩石上，低头拨弄清冽流水与漂浮落叶，晨雾在树干间缓缓流动。",
+    "location": "森林深处清凉溪流光滑岩石旁",
+    "action": "斜坐于溪边湿润大石上，指尖轻触清澈水面，低头注视荡开的波纹。",
     "timeOfDay": "dawn",
-    "lighting": "liquid_reflection_lighting",
-    "camera": "intimate vertical medium shot",
-    "mood": "湿身水光与私密自持",
+    "lighting": "柔和晨曦穿过茂密树冠洒下金色光柱，与幽蓝溪水形成通透对比。",
+    "camera": "略低角度的四分之三广角抓拍，前景溪水苔石自然虚化。",
+    "mood": "清新、空灵、充满自然生命力的森林清晨。",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,25 +30,39 @@
       "forest",
       "water_droplets"
     ],
-    "promptProse": "Seated on a rock in the forest brook, adult Raphtalia touches herself beneath a wet white covering, her tail moving across the water in the dawn light.",
+    "promptProse": "She sits perched upon a smooth moss-edged boulder beside a crystal forest stream, letting her fingertips trail across the cool surface while looking down at widening water ripples. On the dry stone shelf nearby sit a folded linen cloth, a woven reed basket holding fresh forest berries, and a carved wooden canteen capped with cork. Delicate riverside details enrich the scene, including slick rounded pebbles beneath shallow water, wet ferns brushing the boulder flank, and two amber leaves circling softly in an eddy. To the left flows the winding brook over polished gravel bars, while towering ancient cedar trunks and pale drifting morning mist fill the background right. Soft dawn sunlight shafts pierce cool canopy shadows to sparkle across the flowing water droplets, captured in a low-angle three-quarter view, candid wide shot with lush depth of field.",
     "promptTokens": [
-      "nude",
-      "wet cloth",
-      "see-through",
-      "masturbation",
-      "hand between legs",
-      "stream",
-      "forest",
-      "dawn",
-      "sitting",
-      "rock",
-      "water reflection",
-      "medium shot",
-      "sunlight",
-      "soft lighting"
+      "forest stream",
+      "smooth boulder",
+      "sitting on rock",
+      "looking down",
+      "warm sunlight shafts",
+      "clear rippling water",
+      "mossy edges",
+      "folded linen cloth",
+      "woven reed basket",
+      "wooden canteen",
+      "rounded river pebbles",
+      "damp green ferns",
+      "floating autumn leaves",
+      "ancient cedar trunks",
+      "morning mist",
+      "forest canopy",
+      "sparkling droplets",
+      "cool forest shadows",
+      "golden dawn rays",
+      "serene nature",
+      "fantasy forest",
+      "low-angle wide shot",
+      "three-quarter view",
+      "depth of field",
+      "organic texture",
+      "tranquil morning",
+      "soft atmospheric haze",
+      "flowing brook"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -61,6 +75,41 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She sits on the brook rock with her tail moving across the dawn-lit water."
+    "animaCaption": "She sits on a moss-edged boulder beside a clear forest stream, trailing her fingers while looking down at gentle ripples. A folded linen cloth, a woven berry basket, and a corked wooden canteen rest on dry stone nearby. Rounded river pebbles, damp ferns, and circling amber leaves fill the shallow water edge. The clear brook bends left over gravel bars, while ancient cedar trunks and pale mist recede into the right background. Dawn light shafts glitter across cool shaded water, framed as a low-angle three-quarter candid wide shot with deep focus.",
+    "mossCharacterBox": [
+      0.17,
+      0.27,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "woven reed basket filled with wild berries on dry rock",
+        "bbox": [
+          0.6,
+          0.62,
+          0.78,
+          0.8
+        ]
+      },
+      {
+        "caption": "folded linen cloth placed beside carved wooden canteen",
+        "bbox": [
+          0.64,
+          0.12,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "tall ancient cedar trunks shrouded in pale morning mist",
+        "bbox": [
+          0.1,
+          0.68,
+          0.54,
+          0.94
+        ]
+      }
+    ]
   }
 }

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_r18_b8_04",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1424,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "穿白色棉质吊带睡衣躺在薄被褥上，抱紧枕头，侧耳听地板声",
+    "action": "侧卧趴在柔软薄被褥上双手轻揽抱枕，眼神悄悄转向木格纸门外寂静的暗色走廊",
     "adult": true,
     "animaStyleHint": "",
-    "camera": "vertical medium shot",
+    "camera": "略高侧角宽幅取景，紧凑私密空间展现真实生活感",
     "category": "私密自持",
     "characterId": "shirogane_kei",
     "coverageTags": [
@@ -17,32 +17,46 @@
       "self_control",
       "special_nsfw"
     ],
-    "description": "成年白银圭穿着白色棉质吊带睡衣躺在薄被褥上，双手抱着枕头，听见地板轻响后侧耳留意。月光透过纸拉门落在榻榻米上。",
+    "description": "狭窄温馨的隔间薄被褥上，她安静趴伏在软枕上侧耳倾听窗外微风与远处走廊动静，台灯暖光轻柔笼罩翻开一半的书页。",
     "id": "shirogane_kei_r18_b8_04",
     "kreaStyleHint": "",
-    "lighting": "silver_moonlight",
-    "location": "白银家隔间床褥·深夜",
-    "mood": "夜间独处与轻微警觉",
+    "lighting": "低矮小夜灯洒出微弱琥珀暖光，门缝透入一线清冷银灰暗光",
+    "location": "深夜微光透亮的狭小榻榻米隔间床褥",
+    "mood": "安静、警觉、少女私密空间里的微小悸动",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_camisole",
-    "promptProse": "Kei lies on her thin futon in a white cotton camisole, clutching a pillow and listening to creaking floorboards beneath moonlit paper screens.",
+    "promptProse": "She lies comfortably sideways across a thin folded futon laid over compact tatami mats in a quiet narrow partition room, looking attentively away toward the shadowed sliding door while hugging a soft cotton pillow tightly against her arms. A compact plastic desk lamp glows warmly beside an open school notebook, a small alarm clock, and a neat mug on a low shelf. Tangled headphone cords, scattered hair ties, and faint creases along the thin quilt clutter the modest bedside corner. A thin crack of cool hallway light outlines the right wooden door frame, while neatly stacked textbooks line the tight left wall. Warm amber bedside glow balances cool charcoal room shadows as dust drifts lazily in still night air, shot from a slightly elevated candid wide angle.",
     "promptTokens": [
-      "adult",
-      "1girl",
-      "solo",
-      "white camisole",
-      "lying",
-      "futon",
-      "pillow",
-      "tatami",
-      "shoji",
-      "moonlight",
+      "lying sideways",
       "hugging pillow",
-      "paper screens"
+      "looking away",
+      "off-camera gaze",
+      "thin folded futon",
+      "tatami mats",
+      "narrow room",
+      "cotton pillow",
+      "plastic desk lamp",
+      "open notebook",
+      "small alarm clock",
+      "ceramic mug",
+      "headphone cords",
+      "hair ties",
+      "quilt creases",
+      "sliding wooden door",
+      "stacked textbooks",
+      "warm amber glow",
+      "cool charcoal shadows",
+      "hallway light crack",
+      "slightly elevated angle",
+      "candid wide shot",
+      "depth of field",
+      "quiet modest interior",
+      "photo background",
+      "late night calm"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "adult",
@@ -56,7 +70,42 @@
       "moonlight"
     ],
     "timeOfDay": "night",
-    "title": "白银圭 · 狭窄榻榻米被窝里的咬枕宣泄",
-    "animaCaption": "She holds the pillow on the thin futon beneath the moonlit screens."
+    "title": "白银圭 · 隔间榻榻米的深夜读书角",
+    "animaCaption": "She lies sideways on a thin futon over compact tatami mats in a narrow room, looking away toward the sliding door while hugging a soft cotton pillow. A small glowing desk lamp sits beside an open notebook, clock, and mug. Headphone cords, hair ties, and quilt creases clutter the modest bedside corner. A slim crack of hallway light edges the right door while textbooks stack left. Warm amber lamp glow contrasts cool charcoal shadows in still night air, captured in an elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.24,
+      0.24,
+      0.84,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "compact glowing desk lamp beside an open notebook and alarm clock",
+        "bbox": [
+          0.46,
+          0.06,
+          0.78,
+          0.26
+        ]
+      },
+      {
+        "caption": "neat vertical stacks of worn school textbooks against left wall",
+        "bbox": [
+          0.16,
+          0.04,
+          0.48,
+          0.24
+        ]
+      },
+      {
+        "caption": "narrow sliding wooden door leaking a cool vertical crack of light",
+        "bbox": [
+          0.1,
+          0.74,
+          0.82,
+          0.96
+        ]
+      }
+    ]
   }
 }

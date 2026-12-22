@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_r18_b8_02",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1422,
   "createdAt": null,
-  "updatedAt": "2026-11-21T06:50:52.075059900+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "斜坐浴池边银发盘团子头，湿透小毛巾半贴胸口，单手探入水下抚弄",
+    "action": "坐在石砌池沿低头看水面倒影，手指轻划水面激起细涟漪",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "intimate vertical medium shot",
+    "camera": "略高斜侧广角，前景木桶与水面层次分明",
     "category": "水光湿身",
     "characterId": "shirogane_kei",
     "coverageTags": [
@@ -17,33 +17,46 @@
       "wet",
       "special_nsfw"
     ],
-    "description": "银白色的秀发用发圈扎成小团子。圭斜倚在水汽氤氲的瓷砖池壁上，一条微小的湿毛巾贴在丰润的雪白胸脯上。指尖在温热的泉水中悄悄向下摸索，蓝眸迷茫又羞怯——「明明每天都在烦恼生活费……为什么闭上眼睛……满脑子都是那家伙的脸啊……」",
+    "description": "黄昏斜阳照入水雾氤氲的木石私人浴池，她安坐在温暖池沿，低头轻拨泛着金光的水波，神色宁静舒缓。",
     "id": "shirogane_kei_r18_b8_02",
     "kreaStyleHint": "",
-    "lighting": "liquid_reflection_lighting",
-    "location": "公共澡堂包厢·黄昏",
-    "mood": "湿身水光与私密自持",
+    "lighting": "夕阳余晖穿过磨砂高窗照亮水雾，形成通透金色光束",
+    "location": "黄昏水雾萦绕的木石私人汤室",
+    "mood": "柔和氤氲",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "nsfw_boudoir",
-    "promptProse": "Kei sits partly submerged in the neighborhood bath, a wet towel across her chest while one hand moves between her thighs beneath the ripples.",
+    "promptProse": "She sits quietly along the warm tiled edge of a private bathhouse pool during late afternoon, looking down as she trails one hand gently across rippling turquoise water shrouded in soft mist. On the wet slate ledge in the foreground sit a small cedar water bucket, a neat folded linen cloth, and a frosted glass bottle of bath salts. Realistic details include beaded condensation trickling down ceramic wall tiles, tiny steam halos glowing near the drain rim, and a stray wooden ladle resting sideways. Frosted sliding glass windows glow warmly along the left, while dark slate masonry and a potted fern sit quietly in the right background. Low golden sunset beams slice through milky white steam against cool blue water shadows, captured in a slightly elevated three-quarter candid wide shot with soft bokeh.",
     "promptTokens": [
-      "adult",
-      "1girl",
-      "solo",
-      "wet towel",
-      "see-through",
-      "hair bun",
-      "sitting",
-      "hand between legs",
-      "biting lip",
-      "public bath",
-      "steam",
-      "sunset",
-      "hand underwater"
+      "sitting on pool edge",
+      "looking down",
+      "trailing fingers in water",
+      "private bathhouse",
+      "warm turquoise water",
+      "rising steam",
+      "tiled ledge",
+      "cedar wooden bucket",
+      "folded linen cloth",
+      "glass bath salt bottle",
+      "wooden ladle",
+      "wall condensation",
+      "water ripples",
+      "frosted glass window",
+      "dark slate masonry",
+      "potted fern",
+      "golden sunset beams",
+      "milky steam glow",
+      "cool water reflections",
+      "warm and cool contrast",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "soft bokeh",
+      "depth of field",
+      "peaceful afternoon mood",
+      "photo background"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "wet",
@@ -59,7 +72,7 @@
       "water_droplets"
     ],
     "timeOfDay": "afternoon",
-    "title": "白银圭 · 团子头浴池水雾中的水光湿身",
+    "title": "白银圭 · 黄昏浴池水雾微光",
     "identityTokensOverride": [
       "shirogane_kei",
       "kaguya-sama wa kokurasetai ~tensai-tachi no renai zunousen~",
@@ -70,6 +83,41 @@
       "black hairband"
     ],
     "identityProseOverride": "Kei Shirogane from Kaguya-sama: Love Is War, with silver-grey hair tied into a small bun, blue eyes and a black headband.",
-    "animaCaption": "The wet towel stays across her chest above the ripples."
+    "animaCaption": "She sits along the tiled edge of a private bathhouse pool, looking down while trailing fingers through warm misty water. A cedar bucket, a folded linen cloth, and a frosted bottle of bath salts rest across the foreground slate. Condensation beads on wall tiles, gentle water ripples, and a sideways wooden ladle add realistic texture. Glowing frosted windows line the left wall, while dark stone tiles and a potted fern anchor the right background. Golden sunset beams pierce soft steam against cool blue reflections in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.18,
+      0.34,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "a cedar wooden bucket beside a folded linen cloth",
+        "bbox": [
+          0.6,
+          0.14,
+          0.88,
+          0.34
+        ]
+      },
+      {
+        "caption": "frosted glass windows glowing with warm sunset light",
+        "bbox": [
+          0.06,
+          0.02,
+          0.56,
+          0.24
+        ]
+      },
+      {
+        "caption": "a small potted green fern beside dark slate tiles",
+        "bbox": [
+          0.42,
+          0.74,
+          0.74,
+          0.96
+        ]
+      }
+    ]
   }
 }

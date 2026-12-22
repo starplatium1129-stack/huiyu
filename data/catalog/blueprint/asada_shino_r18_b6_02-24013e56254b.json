@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_r18_b6_02",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1384,
   "createdAt": null,
-  "updatedAt": "2026-12-01T15:14:14.482671800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "asada_shino_r18_b6_02",
-    "title": "朝田诗乃 · 现实单身公寓浴室水雾中的战栗水光湿身",
+    "title": "朝田诗乃 · 公寓浴室水雾中的静夜",
     "category": "水光湿身",
     "characterId": "asada_shino",
-    "description": "现实世界中戴黑框眼镜的脆弱成年女性。诗乃赤裸着坐在温水浴缸中，灰棕发湿透贴在苍白的面颊上。单手在热水中剧烈颤抖着抚摸着自己的花核，眼泪顺着下巴滴入水中——「现实里的我明明那么懦弱……只要一闭上眼睛……就全都是桐人的声音在保护我……」",
-    "location": "诗乃现实公寓浴室·夜",
-    "action": "蜷缩浴缸灰棕发贴湿面颊，手探水底自抚，身体颤抖泛泪寻找安全感",
+    "description": "水雾氤氲的现代单身公寓浴室里，她安静地屈膝靠坐在温热浴缸中，微垂眼眸望向水面泛起的涟漪与磨砂玻璃上的水珠。",
+    "location": "深夜雾气缭绕的现代公寓瓷砖浴室",
+    "action": "屈膝靠坐在注满温水的白色浴缸边缘，单臂搭在池壁上休息，垂眼凝视轻晃的水波",
     "timeOfDay": "night",
-    "lighting": "liquid_reflection_lighting",
-    "camera": "intimate vertical medium shot",
-    "mood": "湿身水光与私密自持",
+    "lighting": "柔和暖黄顶灯被乳白水雾柔化，冷白瓷砖边缘反射出清微幽蓝暗影",
+    "camera": "略高角度的斜侧广角抓拍，前景沐浴瓶与雾气玻璃营造私密而安静的空间感",
+    "mood": "静谧、微凉且富有水雾治愈气息的深夜独处",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,27 +30,37 @@
       "water_droplets",
       "wet_skin"
     ],
-    "promptProse": "She sits curled in the small bath with one hand beneath the water between her thighs. Dim bathroom light crosses the steam.",
+    "promptProse": "Sitting quietly curled up inside a warm ceramic bathtub shrouded in soft evening steam, she looks down thoughtfully at gentle ripples crossing the calm surface of the warm water. Smooth white square wall tiles and a brushed chrome faucet gleam faintly through drifting condensation behind her. Everyday apartment bath clutter includes two frosted shampoo pump bottles on the corner ledge, a small wooden bath stool tucked near the drain, and a neatly folded linen cloth kept safely away on the dry shelf edge. To the left, a misted frosted window lets in faint slate-blue city night light, while to the right a small wall mirror blurred completely with fog catches soft amber reflections from the ceiling fixture. Warm diffused light blends through rising steam as beads slide down glass, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
     "promptTokens": [
-      "bathroom",
-      "bathtub",
-      "nude",
-      "sitting",
-      "knees up",
-      "black-rimmed glasses",
-      "wet hair",
-      "wet skin",
-      "steam",
-      "masturbation",
-      "hand underwater",
-      "tears",
-      "dim lighting",
-      "water reflection",
-      "medium shot",
-      "high angle"
+      "apartment bathroom",
+      "night",
+      "ceramic bathtub",
+      "sitting curled up",
+      "looking down",
+      "warm water",
+      "soft steam",
+      "water ripples",
+      "white tiles",
+      "chrome faucet",
+      "shampoo bottles",
+      "wooden bath stool",
+      "folded linen cloth",
+      "frosted window",
+      "fogged mirror",
+      "condensation beads",
+      "warm ceiling light",
+      "slate-blue night",
+      "soft diffused light",
+      "intimate stillness",
+      "slightly elevated",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "quiet mood"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -67,6 +77,41 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "Curled nude in the steaming tub with damp hair clinging near her glasses, she shivers as one hand rubs underwater between her thighs. Dim bathroom light ripples across the water and her tear-streaked cheeks."
+    "animaCaption": "Sitting curled up inside a warm ceramic bathtub filled with gentle steam, she looks down at quiet ripples crossing the warm water. Smooth white wall tiles and a chrome faucet gleam through the mist. Frosted shampoo bottles, a wooden bath stool, and a folded linen cloth on a dry shelf clutter the corner. A misted window brings slate-blue night light from the left, while a fogged mirror glows amber on the right. Soft diffused lighting wraps around rising steam wisps and sliding water beads, framed in a slightly elevated candid wide shot.",
+    "mossCharacterBox": [
+      0.22,
+      0.34,
+      0.8,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "frosted shampoo bottles along tiled corner ledge",
+        "bbox": [
+          0.56,
+          0.72,
+          0.78,
+          0.88
+        ]
+      },
+      {
+        "caption": "misted frosted window glowing slate-blue",
+        "bbox": [
+          0.08,
+          0.04,
+          0.48,
+          0.24
+        ]
+      },
+      {
+        "caption": "wooden bath stool beside tiled drain floor",
+        "bbox": [
+          0.72,
+          0.14,
+          0.9,
+          0.3
+        ]
+      }
+    ]
   }
 }

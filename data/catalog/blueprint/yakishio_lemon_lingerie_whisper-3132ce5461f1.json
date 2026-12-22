@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "yakishio_lemon_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3471,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-11-08T17:40:57.147763+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "yakishio_lemon_lingerie_whisper",
     "characterId": "yakishio_lemon",
-    "title": "烧盐柠檬 · 塑胶跑道旁的柠檬汗香",
+    "title": "烧盐柠檬 · 夜晚看台边的柠檬水歇息",
     "category": "私密内衣",
-    "action": "坐在体育馆看台木阶上，一手用毛巾擦着脖颈上的晶莹汗珠，健康的小麦色肌肤在灯下发亮，短发扬起，大口喝着柠檬水，冲你露出阳光灿烂的元气笑脸。",
-    "location": "夜晚熄灯后的学校田径场看台，操场塑胶跑道延伸至夜色中",
+    "action": "轻松坐在木质看台台阶上，双手轻捧冰凉柠檬水瓶，侧头望向静谧跑道",
+    "location": "夜晚安静的学校田径场看台，红色塑胶跑道隐入微凉夜色",
     "timeOfDay": "深夜加练田径冲刺之后",
-    "lighting": "操场远处一盏未关的高杆水银探照灯投下清朗白光，在小麦色肌肤上勾勒出透亮的高光",
-    "camera": "medium shot, low angle, 田径场看台微仰中景，塑胶跑道夜色与运动少女的健康汗香",
-    "mood": "运动系败犬少女的健康活力与纯真直率，汗水与柠檬水交织的青春荷尔蒙",
+    "lighting": "远端一盏体育场高杆灯投下清冷白光，与夜空深蓝形成明暗层次",
+    "camera": "略低的四分之三广角取景，凸显木阶线条与延伸向夜色的跑道弧度",
+    "mood": "畅快、清凉、挥洒汗水后的自在夜晚",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "夜晚熄灯后的学校田径场看台，操场塑胶跑道延伸至夜色中。坐在体育馆看台木阶上，一手用毛巾擦着脖颈上的晶莹汗珠，健康的小麦色肌肤在灯下发亮，短发扬起，大口喝着柠檬水，冲你露出阳光灿烂的元气笑脸。 她微微抬眸轻语——“呼哈——！跑得好过瘾！温水，快看我这身新买的运动内衣！很帅气对吧？来，分你一口柠檬水！”",
+    "description": "深夜熄灯后的学校田径场看台木阶上，她轻松坐着端起柠檬水瓶，目光望向微光延伸的塑胶跑道。",
     "outfitId": "crimson_lace_lingerie",
-    "recommendedSize": "832x1216",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,21 +41,71 @@
       "low_angle"
     ],
     "promptTokens": [
-      "medium shot",
-      "low angle",
-      "sitting on athletic field bleachers",
-      "rubber running track stretching into darkness",
-      "towel around neck",
-      "plastic sports bottle",
-      "stadium floodlight rim",
-      "light glistening sweat",
-      "healthy athletic tan",
-      "bright energetic smile"
+      "sitting on bleachers",
+      "resting",
+      "looking away",
+      "off-camera gaze",
+      "wooden bleachers",
+      "running track",
+      "lemon water bottle",
+      "folded linen cloth",
+      "stopwatch",
+      "concrete steps",
+      "dry grass blades",
+      "chalk flecks",
+      "stadium floodlight",
+      "indigo night sky",
+      "empty athletic field",
+      "cool silver light",
+      "deep night shadows",
+      "high contrast night",
+      "post-workout rest",
+      "slightly low angle",
+      "three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "refreshing mood",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Lemon sits on the stadium bleachers catching her breath after late-night sprint drills, wiping sweat with a sports towel while offering an unpretentious, sunny grin.",
-    "animaCaption": "Catching her breath on stadium bleachers beside the dark running track, smiling with energetic athletic charm.",
+    "promptProse": "She sits relaxed on the weathered wooden bleachers overlooking an empty school track at night, cradling a chilled plastic bottle of lemon water while looking away toward the faintly gleaming lanes. A spare ceramic sports cup, a small wooden stopwatch box, and a folded linen cloth rest neatly beside her hip on the broad plank. Stray dry grass blades, faint dust tracks, and tiny white chalk speckles dust the concrete steps near her feet. Shadowed bleacher tiers climb upward along the left edge, while the curving terracotta running track and distant glowing stadium light mast fade into deep indigo night on the right background. Crisp silver floodlight cuts across deep cool shadows as slight vapor curls softly from the cold bottle in a slightly low three-quarter candid wide shot with soft depth of field.",
+    "animaCaption": "She sits relaxed on wooden trackside bleachers at night, holding a chilled bottle of lemon water while looking away down the lanes. A folded linen cloth and small stopwatch rest neatly beside her on the weathered plank. Dry grass tips and faint chalk flecks mark the concrete step near her feet. Dim wooden bleacher rows rise silently on the left while curving running lanes and a distant floodlight tower fade into dark indigo night on the right. Crisp cool stadium lighting contrasts against deep night shadows in a slightly low three-quarter candid wide shot.",
     "nsfwTokens": [],
-    "nsfwProse": ""
+    "nsfwProse": "",
+    "mossCharacterBox": [
+      0.2,
+      0.3,
+      0.88,
+      0.66
+    ],
+    "mossObjects": [
+      {
+        "caption": "distant high floodlight illuminating empty lanes",
+        "bbox": [
+          0.1,
+          0.66,
+          0.42,
+          0.94
+        ]
+      },
+      {
+        "caption": "chilled lemon water bottle and folded linen cloth",
+        "bbox": [
+          0.6,
+          0.64,
+          0.86,
+          0.88
+        ]
+      },
+      {
+        "caption": "shadowed rows of weathered wooden bleachers",
+        "bbox": [
+          0.16,
+          0.04,
+          0.72,
+          0.28
+        ]
+      }
+    ]
   }
 }

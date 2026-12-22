@@ -1,40 +1,93 @@
 {
   "kind": "blueprint",
   "id": "kurodate_haruna_street_gourmet_explosion",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2119,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "kurodate_haruna_street_gourmet_explosion",
     "characterId": "kurodate_haruna",
     "outfitId": "gourmet_executive_fur_coat",
-    "title": "黑馆晴奈 · 街角美馔爆发的决然风度",
+    "title": "黑馆晴奈 · 街角余烬前的从容回坐",
     "category": "战术爆破",
-    "description": "喧嚣街区拐角处，伴随着轰然巨响与冲天黑烟，一家粗制滥造的黑心快餐店化作华丽火海。晴奈手提重型狙击步枪，迈着优雅从容的步伐从浓烟与烈焰中信步走出，皮草斗篷在热浪中翻飞。她神色自若地回眸望向赶来的老师，露出毫无悔意的潇洒绝美微笑。",
-    "recommendedSize": "832x1216",
-    "location": "city street corner before explosive fire and smoke",
-    "action": "她神色自若地回眸望向赶来的老师，露出毫无悔意的潇洒绝美微笑",
+    "description": "火光与烟柱升腾的街角餐馆外，她从容地半坐在完好的石墩护栏上，侧颜微笑望向远方弥漫的烟尘，指尖轻抚尚带余温的陶瓷茶杯。",
+    "recommendedSize": "1536x960",
+    "location": "后方升起火光与浓烟的欧风石砌街角",
+    "action": "悠然斜坐在路边矮石柱上，侧头远望升腾的橘红火光与烟雾，神情淡定从容",
     "timeOfDay": "day",
-    "lighting": "vivid fiery orange explosion glow and dramatic backlighting",
-    "camera": "cowboy_shot",
-    "mood": "张扬桀骜",
-    "promptProse": "Striding effortlessly away from a blazing cinematic kitchen explosion, Kurodate Haruna carries her sniper rifle with poised aristocratic composure and a fearless smile.",
+    "lighting": "背后爆裂橘金火光打亮石柱与轮廓，前方街面沉入清晰冷灰白昼阴影",
+    "camera": "略低侧斜宽幅取景，强化前景优雅静谧与后景浓烟反差",
+    "mood": "洒脱、狂气、荒诞剧般的优雅戏剧感",
+    "promptProse": "She perches casually atop a low stone street bollard across from a burning corner shop, looking calmly away toward drifting embers while balancing a delicate porcelain teacup in one hand. A small wrought-iron cafe table stands upright nearby holding an untouched pastry plate and a tipped metal sugar bowl. Shattered glass chips, scorched paper menus, and drifting gray ash flakes litter the sunlit cobblestone curb near her feet. Thick billowing black smoke and bright orange flames rise behind the right storefront, while quiet intact awnings line the shadowed left arcade. Hot amber firelight clashes sharply against cool midday street shadows as ash spirals gently sideways, framed in a low-angle candid wide shot.",
     "promptTokens": [
-      "holding gun",
-      "sniper rifle",
-      "explosion",
-      "smoke",
-      "street",
-      "confident smile",
-      "dramatic lighting",
-      "day",
-      "cowboy shot"
+      "perching",
+      "sitting on bollard",
+      "looking away",
+      "off-camera gaze",
+      "low stone bollard",
+      "porcelain teacup",
+      "wrought-iron cafe table",
+      "pastry plate",
+      "tipped sugar bowl",
+      "shattered glass",
+      "scorched paper menus",
+      "gray ash flakes",
+      "cobblestone street",
+      "burning corner shop",
+      "black smoke plume",
+      "orange flames",
+      "intact cafe awnings",
+      "shaded left arcade",
+      "hot firelight",
+      "cool midday shadow",
+      "high contrast lighting",
+      "drifting ash",
+      "low-angle view",
+      "candid wide shot",
+      "depth of field",
+      "theatrical poise",
+      "dramatic street scene"
     ],
     "negativeTokens": [],
-    "animaCaption": "Haruna striding calmly with her sniper rifle before a dramatic kitchen explosion.",
+    "animaCaption": "She perches calmly on a low stone bollard across from a burning corner shop, looking away toward drifting embers while holding a porcelain teacup. A wrought-iron cafe table holds a pastry plate and a tipped sugar bowl nearby. Shattered glass, scorched menus, and gray ash flakes litter the cobblestones below. Black smoke and orange flames rise right while intact shaded awnings line the left street. Hot firelight contrasts cool midday shadows as ash spirals upward, captured in a low-angle candid wide shot.",
     "isNsfw": false,
     "rating": "All",
-    "mature": false
+    "mature": false,
+    "mossCharacterBox": [
+      0.18,
+      0.24,
+      0.86,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "wrought-iron cafe table holding pastry plate and tipped sugar bowl",
+        "bbox": [
+          0.56,
+          0.08,
+          0.86,
+          0.28
+        ]
+      },
+      {
+        "caption": "bright orange flames and black smoke billowing from storefront",
+        "bbox": [
+          0.1,
+          0.64,
+          0.64,
+          0.96
+        ]
+      },
+      {
+        "caption": "scorched paper menu and shattered glass specks on cobblestones",
+        "bbox": [
+          0.76,
+          0.62,
+          0.94,
+          0.88
+        ]
+      }
+    ]
   }
 }

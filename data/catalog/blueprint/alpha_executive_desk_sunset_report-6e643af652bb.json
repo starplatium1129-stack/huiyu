@@ -1,41 +1,94 @@
 {
   "kind": "blueprint",
   "id": "alpha_executive_desk_sunset_report",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2508,
   "createdAt": "2026-10-28T03:47:58.391980+00:00",
-  "updatedAt": "2026-12-01T14:33:12.934295+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "alpha_executive_desk_sunset_report",
     "characterId": "alpha_shadow",
     "outfitId": "business_suit",
-    "title": "阿尔法 · 暮色落地窗前的商会部署",
+    "title": "暮色高窗前的商会密卷",
     "category": "幕后主理",
-    "description": "四越商会顶层密室内夕阳漫卷。阿尔法站在全景落地窗前，单手翻阅着刚封蜡的密信卷宗，另一只手优雅整理西装领口，夕阳余晖为她从容的面容镀上一层冷峻的金辉。",
-    "recommendedSize": "832x1216",
-    "location": "opulent executive corner office with high ceilings and arched panoramic windows overlooking a sprawling fantasy capital",
-    "action": "站在全景落地窗前，单手翻阅着刚封蜡的密信卷宗，另一只手优雅整理西装领口",
+    "description": "黄昏光线洒满挑高的奢华执事书房，她斜倚在宽大的雕花红木书桌边缘，低头翻阅刚封蜡的密信卷宗。",
+    "recommendedSize": "1536x960",
+    "location": "挑高穹顶执事书房拱形全景窗前",
+    "action": "斜倚在宽大红木书桌边缘，低头翻阅封蜡卷宗，神情沉静笃定。",
     "timeOfDay": "golden_hour",
-    "lighting": "dramatic amber sunset streaming across polished mahogany parquet and dark fabric",
-    "camera": "upper_body",
-    "mood": "宁静与端庄",
-    "promptProse": "In a grand high-rise corner office bathed in sunset glow, Alpha in a dark business suit holds leather dossiers, her expression calm and sharp.",
+    "lighting": "落日余晖透过高大拱窗泼洒金橙光辉，在深色木地板与铜器上拉出修长阴影。",
+    "camera": "略低角度广角构图，倾斜三分之二视角，深景深",
+    "mood": "沉着、典雅、运筹",
+    "promptProse": "She leans gracefully against the corner of a massive carved mahogany desk in a lofty executive office, looking down quietly at an unsealed parchment dossier bearing a crimson wax mark. Beside her hand rests a brass inkwell with a white quill, a folded leather ledger, and a small gilded compass. Scattered quill clippings, a porcelain tea saucer, and two rolled map tubes cluster along the blotter edge. On the left, floor-to-ceiling bookshelves rise beside warm wall sconces, while tall arched panoramic windows on the right overlook the spires of a sprawling twilight capital. Rich golden-hour sunlight cuts across cool slate shadows as dust motes float steadily in a low-angle wide shot, candid three-quarter framing, depth of field.",
     "promptTokens": [
-      "office",
-      "panoramic window",
-      "city view",
-      "sunset",
+      "leaning",
+      "looking down",
+      "mahogany desk",
+      "parchment dossier",
+      "crimson wax seal",
+      "brass inkwell",
+      "white quill",
+      "leather ledger",
+      "gilded compass",
+      "rolled maps",
+      "tea saucer",
+      "leather blotter",
+      "tall bookshelves",
+      "wall sconces",
+      "arched windows",
+      "fantasy capital",
+      "distant spires",
       "golden hour",
-      "holding document",
-      "suit",
-      "upper body",
-      "composed"
+      "volumetric light",
+      "dust motes",
+      "long shadows",
+      "polished wood",
+      "executive office",
+      "warm sunlight",
+      "depth of field",
+      "low-angle wide shot",
+      "three-quarter view"
     ],
     "negativeTokens": [],
-    "animaCaption": "Reviewing documents by the high-rise panoramic window, golden-hour light casts warm reflections across the desk.",
+    "animaCaption": "She leans gracefully against a carved mahogany desk corner, looking down quietly at a parchment dossier marked with crimson wax. A brass inkwell, white quill, folded ledger, and gilded compass sit nearby. Rolled map tubes, a tea saucer, and stray clippings clutter the leather blotter. Towering bookshelves line the left wall, while tall arched windows frame a twilight capital on the right. Rich golden-hour rays slice through cool shadows in a low-angle wide shot, depth of field.",
     "isNsfw": false,
     "rating": "All",
     "mature": false,
-    "adult": false
+    "adult": false,
+    "mossCharacterBox": [
+      0.18,
+      0.28,
+      0.88,
+      0.64
+    ],
+    "mossObjects": [
+      {
+        "caption": "brass inkwell, quill, and rolled map tubes",
+        "bbox": [
+          0.54,
+          0.14,
+          0.72,
+          0.36
+        ]
+      },
+      {
+        "caption": "arched panoramic window overlooking twilight city",
+        "bbox": [
+          0.1,
+          0.62,
+          0.62,
+          0.96
+        ]
+      },
+      {
+        "caption": "tall wooden bookshelves with warm sconce",
+        "bbox": [
+          0.12,
+          0.04,
+          0.7,
+          0.26
+        ]
+      }
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yor_city_hall_desk_work",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 810,
   "createdAt": null,
-  "updatedAt": "2026-11-21T07:41:14.119214800+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "yor_city_hall_desk_work",
     "title": "约尔·福杰 · 午后归档的小小成就",
@@ -12,13 +12,13 @@
     "characterId": "yor_forger",
     "outfitId": "city_hall_uniform",
     "adult": false,
-    "description": "午后的市政厅办公室，约尔穿橄榄绿制服外套、白衬衫和同色直裙，坐在档案桌旁。她一手按平打开的文件夹，另一手把最后一张纸对齐放入，确认纸角整齐后微微扬起嘴角。桌边一摞已经整理好的文件夹与窗台绿植映着柔和日光，黑发与金色耳饰轮廓清晰。",
-    "location": "市政厅靠窗档案桌",
-    "action": "坐在桌边，一手压住文件夹，另一手将最后一张纸对齐放入。",
+    "description": "午后安静的市政厅靠窗档案桌旁，她端坐木椅上低头整齐压住牛皮纸文件夹，斜射阳光洒满整齐的纸页。",
+    "location": "市政厅靠窗木质档案办公桌旁",
+    "action": "坐于办公椅微前倾，一手轻压文件夹，一手将最后一页文件对齐塞入。",
     "timeOfDay": "afternoon",
-    "lighting": "diffused office window light",
-    "camera": "medium shot, three-quarter view, seated environmental portrait",
-    "mood": "从容自若",
+    "lighting": "柔和午后自然光从侧窗洒入，与桌面上淡绿复古台灯相映。",
+    "camera": "略高四分之三角度广角抓拍，书柜与百叶窗形成舒适景深。",
+    "mood": "踏实、温柔、带着些许日常满足感。",
     "sceneTags": [
       "sitting_at_desk",
       "open_folder",
@@ -33,22 +33,77 @@
       "small_smile",
       "window_light"
     ],
-    "promptProse": "Seated at the archive desk, Yor holds the open folder flat with one hand and aligns the final sheet with the other, smiling in diffuse afternoon light.",
+    "promptProse": "She sits at an oak municipal desk beside a sunlit window, pressing one palm flat over a thick manila folder while looking down carefully as she aligns the final sheet inside. On the tidy blotter sit a green-shaded banker lamp, a heavy metal ink stamp, and a neat wooden inbox tray piled with bound files. Everyday office clutter grounds the desk, including a white ceramic mug, a dish of brass paperclips, and a folded linen cloth tucked beside a desk calendar. To the left rise tall windows lined with partially opened vertical blinds casting warm stripes, while rows of dark metal filing cabinets and potted ficus plants fill the background right. Warm afternoon sunbeams soften shaded aisles as a dust mote drifts above the sorted papers, captured in a slightly elevated three-quarter view, candid wide shot with depth of field.",
     "promptTokens": [
-      "Yor",
-      "folders",
-      "office",
-      "medium shot",
-      "sitting",
-      "sorting papers",
-      "small smile",
-      "window light"
+      "city hall office",
+      "oak desk",
+      "sitting at desk",
+      "looking down",
+      "manila folder",
+      "aligned paper sheets",
+      "green banker lamp",
+      "metal ink stamp",
+      "wooden inbox tray",
+      "white ceramic mug",
+      "brass paperclips",
+      "folded linen cloth",
+      "desk calendar",
+      "tall office windows",
+      "vertical blinds",
+      "metal filing cabinets",
+      "potted ficus plant",
+      "afternoon sunbeams",
+      "striped window shadows",
+      "quiet satisfaction",
+      "orderly workspace",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "warm natural light",
+      "vintage desk vibe",
+      "clean wood grain"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "One hand holds the folder flat while the other aligns the final sheet with its stack."
+    "animaCaption": "She sits at an oak office desk beside a sunny window, pressing a manila folder while looking down to align papers. A green banker lamp, a metal ink stamp, and a wooden inbox tray occupy the center blotter. A white mug, brass paperclips, and a folded linen cloth beside a calendar add authentic everyday clutter. Tall windows with vertical blinds stripe warm light on the left, while metal filing cabinets line background right. Afternoon sun balances cool office shade as dust floats, framed in a slightly elevated three-quarter candid wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.28,
+      0.88,
+      0.56
+    ],
+    "mossObjects": [
+      {
+        "caption": "green-shaded banker lamp glowing softly on oak desk",
+        "bbox": [
+          0.36,
+          0.62,
+          0.62,
+          0.8
+        ]
+      },
+      {
+        "caption": "rows of dark metal filing cabinets along office wall",
+        "bbox": [
+          0.14,
+          0.72,
+          0.66,
+          0.94
+        ]
+      },
+      {
+        "caption": "tall sunny window framed with pale vertical blinds",
+        "bbox": [
+          0.1,
+          0.03,
+          0.58,
+          0.22
+        ]
+      }
+    ]
   }
 }

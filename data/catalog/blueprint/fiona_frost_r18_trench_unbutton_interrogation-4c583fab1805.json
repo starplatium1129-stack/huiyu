@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "fiona_frost_r18_trench_unbutton_interrogation",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 824,
   "createdAt": null,
-  "updatedAt": "2026-11-03T07:57:17.446071100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
     "id": "fiona_frost_r18_trench_unbutton_interrogation",
     "characterId": "fiona_frost",
-    "title": "菲奥娜 · 安全屋大衣解扣",
-    "description": "绝密安全屋内反锁的铁门后，执行完潜入任务的菲奥娜终于支撑不住理智的伪装。她倚靠在冰凉的铁皮储物柜前，双手颤抖着解开深蓝大衣的全部排扣，又把紫色高领毛衣向上推挤到锁骨之上，白皙丰挺的饱满双乳与挺立的粉红乳头赫然暴露于微凉夜气中。她面泛潮红喘息微张，冰山面具彻底崩塌。",
+    "title": "安全屋地下室的冷光对峙",
+    "description": "深夜安静的安全屋地下室里，她冷峻地斜倚在冰凉的铁皮更衣柜旁，微偏过头望向高处铁窗透下的惨白路灯。",
     "outfitId": "wise_agent_trench",
     "category": "成人",
     "location": "安全屋地下室铁皮更衣柜前",
-    "action": "倚在储物柜前解开大衣排扣、把高领毛衣推到锁骨上，露出丰满双乳与挺立粉尖",
+    "action": "斜倚在金属更衣柜边缘，双臂轻抱于前，视线冷峻投向侧上方通风窗",
     "timeOfDay": "深夜",
-    "lighting": "工业防爆顶灯自上而下的强烈聚光",
-    "camera": "cowboy shot",
-    "mood": "羞耻失控",
+    "lighting": "头顶高悬冷白灯泡洒下硬朗阴影，柜面金属光泽冷冽锐利",
+    "camera": "略低的斜侧三分之四广角抓拍，硬派悬疑景深",
+    "mood": "冷冽、克制、紧绷安静的谍战深夜",
     "sceneTags": [
       "adult_only",
       "safehouse",
@@ -30,28 +30,41 @@
       "night",
       "lamp"
     ],
-    "promptProse": "She leans against the safehouse lockers with her sweater raised above her chest and leather trousers still fastened. An industrial ceiling lamp casts a concentrated beam downward.",
+    "promptProse": "She leans composedly against a row of dented olive-gray metal lockers inside a quiet concrete safehouse basement, resting one shoulder firmly on the cool steel while looking away toward the narrow ceiling vent. Overhead, a single suspended industrial lamp throws stark highlights across a scarred steel interrogation table and two folded chairs. A manila dossier folder, a small metal key ring, and a cold ceramic mug rest carefully on the tabletop edge. Thick exposed pipes and cinderblock shelving climb the left concrete wall, while dark basement stairs recede into shadowed silhouettes along the right background. Harsh cool tungsten glare carves deep graphite shadows across the floor as tiny dust motes drift beneath the bulb, captured from a low-angle three-quarter wide shot with shallow depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "dark blue pea coat",
-      "open coat",
-      "purple turtleneck",
-      "sweater lift",
-      "topless",
-      "black leather pants",
-      "brown gloves",
-      "leaning",
-      "lockers",
-      "blush",
-      "cowboy shot",
-      "spotlight",
-      "overhead lighting"
+      "leaning against lockers",
+      "calm composed pose",
+      "looking away",
+      "cool serious expression",
+      "basement safehouse",
+      "metal lockers",
+      "concrete walls",
+      "suspended industrial lamp",
+      "steel interrogation table",
+      "folding chairs",
+      "manila dossier folder",
+      "metal key ring",
+      "ceramic mug",
+      "exposed utility pipes",
+      "cinderblock shelving",
+      "narrow ceiling vent",
+      "shadowed basement stairs",
+      "harsh overhead light",
+      "deep graphite shadows",
+      "metallic reflections",
+      "floating dust",
+      "noir thriller",
+      "low-angle view",
+      "three-quarter view",
+      "candid wide shot",
+      "shallow depth of field",
+      "photo background",
+      "tense midnight"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "negativeTokens": [],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -59,6 +72,41 @@
     "coverageTags": [
       "intimate"
     ],
-    "animaCaption": "She leans against the lockers with her sweater raised and her leather trousers still fastened."
+    "animaCaption": "She leans against olive-gray metal lockers in a concrete basement safehouse, looking away coolly toward a high vent window. A scarred steel table, folding chairs, and stark overhead lamp fill the foreground. A manila folder, brass key ring, and ceramic mug sit lightly on the tabletop. Exposed pipes and cinderblock shelves line the left wall while shadowed stairs climb away on the right. Crisp tungsten glare contrasts with deep graphite shadows in a low-angle three-quarter wide shot.",
+    "mossCharacterBox": [
+      0.16,
+      0.34,
+      0.86,
+      0.62
+    ],
+    "mossObjects": [
+      {
+        "caption": "dented metal lockers along the back wall",
+        "bbox": [
+          0.1,
+          0.06,
+          0.82,
+          0.36
+        ]
+      },
+      {
+        "caption": "steel table with manila dossier and ceramic mug",
+        "bbox": [
+          0.58,
+          0.6,
+          0.88,
+          0.9
+        ]
+      },
+      {
+        "caption": "suspended industrial lamp glowing overhead",
+        "bbox": [
+          0.06,
+          0.44,
+          0.22,
+          0.58
+        ]
+      }
+    ]
   }
 }

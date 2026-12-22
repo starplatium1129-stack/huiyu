@@ -1,45 +1,62 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_r18_morning_bed",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 524,
   "createdAt": null,
-  "updatedAt": "2026-11-27T10:25:21.334879100+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "裹着薄被侧卧回眸",
+    "action": "侧倚柔软床榻一手轻撑床垫，微偏视线望向舱窗外的清晨光线。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "medium shot, side view, face and reaching hand visible",
+    "camera": "略高四分之三广角抓拍，突出舱室金属线条与柔软床品的反差。",
     "category": "成人",
     "characterId": "surtr_arknights",
-    "description": "清晨第一缕阳光洒在凌乱的被单上，史尔特尔裹着薄薄的丝被侧卧在床铺中央，慵懒回眸看着醒来的你。她伸出白皙的手臂拉住你的手腕——「哈啊……天亮得真快。今天罗德岛没有紧急出击任务吧？那就再陪我躺一个小时。」",
+    "description": "清晨的私人舱室内，她半倚在铺着柔软薄毯的卧榻上侧目望向窗外云隙，床头冰饮融水折射出淡淡红金晨光。",
     "id": "surtr_arknights_r18_morning_bed",
     "kreaStyleHint": "",
-    "lighting": "soft pale morning light",
-    "location": "罗德岛·史尔特尔私人舱室",
-    "mood": "慵懒缱绻",
+    "lighting": "斜射晨光穿透百叶窗在深灰墙面拉出光栅，暖金与冷灰对比利落。",
+    "location": "整洁的现代舰船私人舱室软榻旁",
+    "mood": "慵懒、安静、略带疏离感的清晨气息。",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "topless"
     ],
     "outfitId": "morning_shirt",
-    "promptProse": "Surtr lies on her side beneath a thin sheet, reaching for the viewer’s wrist and glancing back; pale morning light crosses the bedding and her shirt cuff.",
+    "promptProse": "She reclines loosely against piled pillows draped with a soft blanket inside a quiet shipboard cabin, propping her chin on one palm while looking away toward the morning slats on the window. On the matte-black metal side cabinet rest a glass bowl with a metal spoon, an alarm clock glowing dimly, and a folded linen cloth stacked beside a coaster. Subtle lived-in details populate the room, including a sleek wireless earbud case, a scuffed silver thermos, and a paperback novel splayed face down near her feet. To the left sits a narrow horizontal porthole lined with tilted aluminum blinds admitting morning streaks, while clean steel wall panels and a compact wall shelf span the background right. Golden dawn shafts slice across slate cabin shadows as dust drifts through the beams, captured in a slightly elevated three-quarter view, candid shot with depth of field.",
     "promptTokens": [
-      "black cotton shirt",
-      "on side",
-      "sheet",
-      "bed",
-      "reaching",
-      "dawn",
-      "red cuff piping",
-      "holding wrist",
-      "looking back",
-      "morning light",
-      "medium shot"
+      "modern ship cabin",
+      "soft blanket",
+      "reclining on pillows",
+      "looking away",
+      "horizontal porthole",
+      "aluminum blinds",
+      "matte-black cabinet",
+      "glass bowl",
+      "metal spoon",
+      "digital alarm clock",
+      "folded linen cloth",
+      "earbud case",
+      "silver thermos",
+      "paperback novel",
+      "steel wall panels",
+      "wall shelf",
+      "morning light streaks",
+      "slate shadows",
+      "floating dust",
+      "calm solitude",
+      "minimalist sci-fi interior",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "warm cool contrast",
+      "photo background",
+      "crisp metallic texture",
+      "lazy morning"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sampleRating": "R15",
     "sceneTags": [
       "bed",
@@ -49,7 +66,42 @@
       "soft_light"
     ],
     "timeOfDay": "清晨",
-    "title": "史尔特尔 · 晨光床榻",
-    "animaCaption": "She reaches for the viewer's wrist from beneath the thin sheet and glances back from the bed."
+    "title": "史尔特尔 · 晨光舱室的慵懒小憩",
+    "animaCaption": "She reclines loosely against pillows and a soft blanket inside a quiet cabin, looking away toward sunlit window blinds. A matte-black cabinet holds a glass dessert bowl, a dim alarm clock, and a folded linen cloth. An earbud case, a silver thermos, and a face-down paperback novel add authentic everyday clutter near her feet. A horizontal porthole with aluminum blinds glows left, while steel wall panels and shelves frame the right background. Golden morning rays cut through cool slate cabin shadows, shot in a slightly elevated three-quarter candid wide angle.",
+    "mossCharacterBox": [
+      0.22,
+      0.26,
+      0.87,
+      0.58
+    ],
+    "mossObjects": [
+      {
+        "caption": "matte-black metal cabinet with dim alarm clock and bowl",
+        "bbox": [
+          0.46,
+          0.64,
+          0.78,
+          0.86
+        ]
+      },
+      {
+        "caption": "horizontal cabin porthole with tilted aluminum blinds",
+        "bbox": [
+          0.16,
+          0.04,
+          0.44,
+          0.24
+        ]
+      },
+      {
+        "caption": "paperback novel resting face down near edge of mattress",
+        "bbox": [
+          0.68,
+          0.58,
+          0.82,
+          0.74
+        ]
+      }
+    ]
   }
 }

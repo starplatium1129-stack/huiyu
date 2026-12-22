@@ -1,37 +1,54 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_overpass",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 391,
   "createdAt": null,
-  "updatedAt": "2026-12-01T14:36:40.457716300+00:00",
+  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
   "data": {
-    "action": "站在天桥上俯瞰轨道",
-    "camera": "cowboy shot, resting one hand on pedestrian overpass railing",
+    "action": "双肘倚靠天桥金属护栏，侧头望向远方驶来的电车与夕霞天际。",
+    "camera": "略低角度斜侧广角抓拍，铁轨与高楼透视强烈。",
     "category": "学园都市",
     "characterId": "misaka_mikoto",
-    "description": "夕阳斜照在学园都市空旷的高架天桥上，微风吹拂着常盘台的校服裙摆与茶色短发。美琴单手扶着栏杆俯瞰着下方疾驰而过的单轨列车，指尖跃动着微弱的蓝白色电火花——「今天也被风纪委员和黑子唠叨了一整天……不过像这样站在天桥上吹吹风，总算能稍微喘口气了。」",
+    "description": "傍晚的学园都市天桥上，她倚靠钢制护栏侧身望向桥下飞驰而过的电车轨道与夕阳染红的城市楼群。",
     "id": "misaka_mikoto_overpass",
-    "lighting": "夕照与都市光",
-    "location": "天桥与电车轨道",
-    "mood": "英气日常",
+    "lighting": "夕阳余晖斜射在玻璃幕墙与钢梁上，橘红晚霞与轨道冷灰形成鲜明反差。",
+    "location": "学园都市高架天桥与电车轨道上方",
+    "mood": "青春、开阔、带着都市傍晚风声的爽朗感。",
     "negativeTokens": [],
     "outfitId": "tokiwadai_uniform",
-    "promptProse": "Mikoto rests one hand on the overpass rail and watches the monorail below. Small blue sparks flicker at her free fingertips against the warm evening city light.",
+    "promptProse": "She leans her forearms over the brushed steel railing of an elevated pedestrian overpass, looking sideways down the rail corridor as evening sunlight warms her profile. On the weathered concrete walkway nearby rest a compact metal drink can, a canvas shoulder strap resting beside a low bollard, and a vinyl commuter pass holder. Subtle urban details dot the bridge deck, including scuffed yellow tactile paving tiles, rain stains near the drain grate, and a fluttering paper flyer caught at the rail base. To the left stretch gleaming silver train tracks framed by overhead power catenaries, while modern glass skyscrapers and a row of sleek wind turbines rise against the amber horizon in the background right. Rich sunset orange contrasts steel shadow lines as distant train lights streak below, captured in a slightly elevated three-quarter view, candid shot with cinematic depth of field.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "railing",
-      "sparks",
-      "overpass",
-      "sunset",
-      "hand on railing",
-      "looking down",
-      "cityscape",
-      "evening glow",
-      "cowboy shot"
+      "pedestrian overpass",
+      "steel railing",
+      "leaning against rail",
+      "looking to the side",
+      "train tracks",
+      "power catenaries",
+      "concrete walkway",
+      "metal drink can",
+      "commuter pass holder",
+      "tactile yellow tiles",
+      "drain grate",
+      "glass skyscrapers",
+      "wind turbines",
+      "sunset horizon",
+      "amber sky",
+      "cool steel shadows",
+      "distant train lights",
+      "urban breeze",
+      "modern cityscape",
+      "late afternoon",
+      "slightly elevated three-quarter view",
+      "candid wide shot",
+      "depth of field",
+      "photo background",
+      "strong perspective",
+      "crisp architectural lines",
+      "warm cool contrast",
+      "open air"
     ],
-    "recommendedSize": "1152x1536",
+    "recommendedSize": "1536x960",
     "sceneTags": [
       "overpass",
       "railway",
@@ -42,7 +59,42 @@
       "academy_city"
     ],
     "timeOfDay": "傍晚",
-    "title": "御坂美琴 · 学园都市天桥",
-    "animaCaption": "One hand rests on the rail while sparks flicker at her free fingertips above the monorail below."
+    "title": "御坂美琴 · 学园都市黄昏天桥",
+    "animaCaption": "She leans on the steel railing of an elevated overpass, looking sideways along distant train tracks beneath evening skies. A metal drink can, a low bollard, and a vinyl pass holder rest near her on concrete. Yellow tactile tiles, drain stains, and a fluttering flyer add authentic street texture along the bridge edge. Overhead power lines and tracks curve left, while glass skyscrapers and sleek wind turbines meet the amber sky right. Warm sunset orange cuts across cool steel shadows as train lights streak below, shot in a candid wide three-quarter angle.",
+    "mossCharacterBox": [
+      0.15,
+      0.25,
+      0.89,
+      0.54
+    ],
+    "mossObjects": [
+      {
+        "caption": "gleaming overhead power lines and railway tracks below",
+        "bbox": [
+          0.55,
+          0.04,
+          0.88,
+          0.24
+        ]
+      },
+      {
+        "caption": "sleek white wind turbines rising between skyscrapers",
+        "bbox": [
+          0.14,
+          0.68,
+          0.52,
+          0.9
+        ]
+      },
+      {
+        "caption": "metal drink can resting near yellow tactile paving edge",
+        "bbox": [
+          0.72,
+          0.6,
+          0.84,
+          0.7
+        ]
+      }
+    ]
   }
 }
