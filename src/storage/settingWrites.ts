@@ -1,4 +1,5 @@
 import { readonly, shallowRef, type ShallowRef } from 'vue'
+import { apiErrorsText } from '@/i18n/apiErrors'
 import { getRejectedSettingDiscard, profileLocalStorage, writeProfileLocal, type ProfileWriteReceipt } from '@/platform/web/profileStorage'
 import { getDesktopRuntime } from '@/platform/desktop/runtime'
 import { isDefinitiveProfileWriteRejection } from '@/platform/desktop/profileQueryCache'
@@ -37,7 +38,7 @@ function attempt(write: Write): Promise<boolean> {
   if (feedback) feedback.state.value = 'saving'
   write.flight = (async () => {
     try {
-      if (owner() !== write.owner) { write.notice = 'settingsWorkspace'; throw new Error('设置属于原工作区，请恢复原连接后重试保存。') }
+      if (owner() !== write.owner) { write.notice = 'settingsWorkspace'; throw new Error(apiErrorsText('settingsOtherWorkspace')) }
       if (!write.receipt && write.edits) {
         // Rebase only edits that never reached storage. Another window may
         // have saved other models since a synchronous failure.
@@ -55,7 +56,7 @@ function attempt(write: Write): Promise<boolean> {
       if (!write.receipt || getRejectedSettingDiscard(write.receipt)) write.receipt = writeProfileLocal(write.key, write.value)
       // A synchronous browser write flushed on beforeunload needs no prompt.
       if (!feedback || write.receipt.state !== 'confirmed') await write.receipt.confirm()
-      if (owner() !== write.owner) { write.notice = 'settingsWorkspaceChanged'; throw new Error('设置保存期间工作区已变化，请核对原工作区。') }
+      if (owner() !== write.owner) { write.notice = 'settingsWorkspaceChanged'; throw new Error(apiErrorsText('settingsWorkspaceChanged')) }
       if (writes.get(write.key) === write) {
         writes.delete(write.key)
         if (feedback) feedback.state.value = 'saved'
@@ -66,13 +67,13 @@ function attempt(write: Write): Promise<boolean> {
       if (quota) write.notice = 'settingsQuota'
       else if (!(error instanceof Error)) write.notice = 'settingsSaveFailed'
       write.error = quota
-        ? '本机存储空间不足，绘图参数尚未保存。请释放空间后重试。'
-        : error instanceof Error ? error.message : '设置尚未保存，请重试。'
+        ? apiErrorsText('settingsStorageFull')
+        : error instanceof Error ? error.message : apiErrorsText('settingsUnsavedRetry')
       if (feedback && writes.get(write.key) === write) {
         const failed = !write.receipt || getRejectedSettingDiscard(write.receipt)
         feedback.state.value = failed ? 'failed' : 'unconfirmed'
         if (owner() === write.owner) {
-          write.error = feedback.label + (failed ? '未保存，可重试或在设置面板放弃更改。' : '保存尚未确认，请重试。')
+          write.error = feedback.label + (failed ? apiErrorsText('settingsUnsavedDiscardable') : apiErrorsText('settingsSaveUnconfirmed'))
           write.notice = { key: failed ? 'namedSaveFailed' : 'namedSaveUnconfirmed', label: feedback.label, appearance: feedback.appearance }
         }
       }
@@ -161,7 +162,7 @@ export function prepareSettingRetry(key: string, value: string) {
   }
 }
 registerMaintenanceParticipant(async () => {
-  if (!await retrySettingWrites()) throw new Error('设置尚未保存，请先重试保存。')
+  if (!await retrySettingWrites()) throw new Error(apiErrorsText('settingsSaveFirst'))
 })
 function flushStaged() {
   for (const write of writes.values()) if (write.timer !== undefined) void attempt(write)

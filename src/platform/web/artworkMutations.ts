@@ -15,6 +15,7 @@ import { ARTWORK_HISTORY_KEY, ARTWORK_PROJECTS_KEY, ARTWORK_TRASH_KEY, ArtworkDe
 import { imgGetRecord, imgPutRecord } from './imageStore.ts'
 import { kvGet, kvSetMany } from './kvStore.ts'
 import { assertWebArtworkWritable } from './migrationBarrier.ts'
+import { tPlatformRuntime } from '../../i18n/platformRuntime.ts'
 
 interface Dependencies {
   kv: ArtworkKvAdapter
@@ -67,13 +68,13 @@ export function createArtworkOrganization({ kv, enqueue }: Dependencies) {
     return enqueue(async () => {
       const { history, projects } = await read()
       const project = request.projectId == null ? null : projects.map(record).find(value => comparableId(value?.id) === comparableId(request.projectId))
-      if (request.projectId != null && !project) throw new Error('画册已不存在，请重新读取后选择')
-      if (project && Object.hasOwn(project, 'smartRule')) throw new Error('智能画册按条件收录，请修改画册条件')
+      if (request.projectId != null && !project) throw new Error(tPlatformRuntime('wmAlbumMissing'))
+      if (project && Object.hasOwn(project, 'smartRule')) throw new Error(tPlatformRuntime('wmSmartRuleEdit'))
       const receipt: ArtworkOrganizationReceipt = { operationId: `organize-${crypto.randomUUID()}`, changes: [] }
       const updatedAt = Date.now()
       for (const id of request.ids) {
         const source = history.map(record).find(value => comparableId(value?.id) === comparableId(id))
-        if (!source) throw new Error('部分作品已不在作品册，请重新读取后选择')
+        if (!source) throw new Error(tPlatformRuntime('repoPartialMissing'))
         const before = state(source, projects, request)
         if (request.projectId !== undefined) {
           if (project) source.project = comparableId(project.id)!
@@ -86,7 +87,7 @@ export function createArtworkOrganization({ kv, enqueue }: Dependencies) {
         if (request.collectionTags) {
           const remove = new Set(request.collectionTags.remove)
           source.collectionTags = [...new Set([...collectionTags(source.collectionTags).filter(tag => !remove.has(tag)), ...request.collectionTags.add!])]
-          if ((source.collectionTags as string[]).length > COLLECTION_TAG_LIMIT) throw new Error('每幅作品最多保留 64 个整理标签')
+          if ((source.collectionTags as string[]).length > COLLECTION_TAG_LIMIT) throw new Error(tPlatformRuntime('wmTagLimit'))
         }
         const after = state(source, projects, request)
         if (!equal(before, after)) {
@@ -107,7 +108,7 @@ export function createArtworkOrganization({ kv, enqueue }: Dependencies) {
     const operationId = receipt.operationId
     return enqueue(async () => {
       const original = receipts.get(operationId)
-      if (!original) throw new Error('本次整理的撤销记录已不可用')
+      if (!original) throw new Error(tPlatformRuntime('wmUndoUnavailable'))
       const { history, projects } = await read()
       let restored = 0, skipped = 0, projectsChanged = false
       const updatedAt = Date.now()
@@ -157,7 +158,7 @@ export function createArtworkProjects(kv: ArtworkKvAdapter, enqueue: <T>(work: (
       const projects: unknown[] = structuredClone(Array.isArray(raw) ? raw : [])
       const existing = projects.map(record).find(value => comparableId(value?.id) === project.id)
       if (existing) {
-        if (Object.hasOwn(existing, 'smartRule') || existing.title !== project.title) throw new Error('画册编号已被使用，请重新读取')
+        if (Object.hasOwn(existing, 'smartRule') || existing.title !== project.title) throw new Error(tPlatformRuntime('wmAlbumIdUsed'))
         return structuredClone(existing) as ArtworkProjectRecord
       }
       try { await kv.set(ARTWORK_PROJECTS_KEY, [...projects, project]) }
@@ -177,12 +178,12 @@ export function createArtworkProjects(kv: ArtworkKvAdapter, enqueue: <T>(work: (
       const raw = await kv.get(ARTWORK_PROJECTS_KEY)
       const projects: unknown[] = structuredClone(Array.isArray(raw) ? raw : [])
       const index = projects.findIndex(value => comparableId(record(value)?.id) === draft.id)
-      if (projects.filter(value => comparableId(record(value)?.id) === draft.id).length > 1) throw new Error('画册编号存在冲突，请重新读取')
+      if (projects.filter(value => comparableId(record(value)?.id) === draft.id).length > 1) throw new Error(tPlatformRuntime('wmAlbumIdConflict'))
       const existing = index < 0 ? null : record(projects[index])
       if (!shouldWriteSmartAlbum(existing, draft)) return structuredClone(existing!) as ArtworkProjectRecord
       if (draft.rule.projectId) {
         const manual = projects.map(record).find(value => comparableId(value?.id) === draft.rule.projectId)
-        if (!manual || Object.hasOwn(manual, 'smartRule') || draft.rule.projectId === draft.id) throw new Error('智能画册只能筛选已有的手动画册')
+        if (!manual || Object.hasOwn(manual, 'smartRule') || draft.rule.projectId === draft.id) throw new Error(tPlatformRuntime('repoSmartManualOnly'))
       }
       const originalId = existing?.id
       const id = typeof originalId === 'string' || (typeof originalId === 'number' && Number.isFinite(originalId)) ? originalId : draft.id
@@ -199,7 +200,7 @@ export function createArtworkProjects(kv: ArtworkKvAdapter, enqueue: <T>(work: (
       const raw = await kv.get(ARTWORK_PROJECTS_KEY)
       const projects: unknown[] = structuredClone(Array.isArray(raw) ? raw : [])
       const matches = projects.map(record).filter(value => comparableId(value?.id) === removal.id)
-      if (matches.length > 1) throw new Error('画册编号存在冲突，请重新读取')
+      if (matches.length > 1) throw new Error(tPlatformRuntime('wmAlbumIdConflict'))
       const existing = matches[0]
       if (!shouldDeleteSmartAlbum(existing, removal)) return { deleted: false }
       await write(projects.filter(value => comparableId(record(value)?.id) !== removal.id))
@@ -219,20 +220,20 @@ export async function importWebArtwork(input: ArtworkImportInput, command: Artwo
   check()
   const history = arrayValue(historyValue), trash = arrayValue(trashValue)
   if (historyValue != null && !history || trashValue != null && !trash)
-    throw new Error('原作品或回收站记录无法读取，已停止导入；原数据未改动')
+    throw new Error(tPlatformRuntime('wmImportReadFailed'))
   const records = history ?? []
   const existing = records.find(item => recordId(item) === String(input.artwork.id))
   const expectedReceipt = { operationId: input.operationId, id: input.artwork.id, imageId: input.media.alias, inputHash }
   const savedReceipt = record(receipt)
   if (receipt !== null && receipt !== undefined && (!savedReceipt || (savedReceipt.state !== 'committed' && savedReceipt.state !== 'aborted')
     || Object.entries(expectedReceipt).some(([key, value]) => savedReceipt[key] !== value)))
-    throw new Error('图片导入回执身份无效，原记录已保留')
+    throw new Error(tPlatformRuntime('wmImportReceiptInvalid'))
   if (existing) {
     if (imageId(existing) !== input.media.alias) {
       if (command.kind === 'abort' && savedReceipt) return 'superseded'
       throw new Error(savedReceipt
-        ? '原作品编号对应的图片已变化，未覆盖当前作品；可选择“结束待办”仅结束原导入恢复记录'
-        : '原作品编号已对应另一张图片，已停止恢复')
+        ? tPlatformRuntime('wmImportImageChanged')
+        : tPlatformRuntime('trImportIdConflict'))
     }
     if (!receipt) { await kvSetMany([{ key: receiptKey, value: { ...expectedReceipt, state: 'committed' } }], check); check() }
     return 'saved'
@@ -247,10 +248,10 @@ export async function importWebArtwork(input: ArtworkImportInput, command: Artwo
   const stored = await imgGetRecord(input.media.alias)
   check()
   const original = stored?.blob ?? command.blob
-  if (!original) throw new Error('原图片尚未保存，请重新选择原文件继续导入')
+  if (!original) throw new Error(tPlatformRuntime('wmImportUnsaved'))
   const digest = await imageBlobDigest(original, check)
   if (digest.sha256 !== input.media.sha256 || original.size !== input.media.bytes || original.type !== input.media.mime)
-    throw new Error('所选文件或原图片与导入记录不一致；原记录已保留，不会另建作品')
+    throw new Error(tPlatformRuntime('wmImportMismatch'))
   if (!stored) {
     await imgPutRecord({ id: input.media.alias, blob: original, type: input.media.mime, created_at: Number(input.artwork.timestamp) }, check)
     check()
@@ -298,6 +299,6 @@ export async function purgeWebTrash(kv: ArtworkKvAdapter, images: ArtworkImageAd
       await callSafely(() => thumbnail == null ? kv.remove(thumbKey(id)) : kv.set(thumbKey(id), thumbnail), failures)
     }
     if (recordsAttempted) await callSafely(() => kv.set(ARTWORK_TRASH_KEY, trash), failures)
-    throw new ArtworkDeletionError(error, failures, '回收站清理')
+    throw new ArtworkDeletionError(error, failures, tPlatformRuntime('wmTrashCleanup'))
   }
 }

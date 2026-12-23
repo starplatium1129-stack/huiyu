@@ -1,4 +1,5 @@
 import type { ArtworkDerivativeLease } from '../../application/artwork/artworkRepository.ts'
+import { tPlatformRuntime } from '../../i18n/platformRuntime.ts'
 import { IMAGE_RESULT_RETRY_BYTES, readImageResultBody } from '../../api/imageResultBody'
 import { desktopRuntimeFetch, desktopRuntimeIdentity } from './runtime.ts'
 import { assertWorkspaceMediaAuthority, rememberWorkspaceMedia, workspaceMediaAuthority } from './workspaceMediaSource.ts'
@@ -28,7 +29,7 @@ function readShared<T>(reads: Map<string, SharedRead<T>>, key: string,
     let timer: ReturnType<typeof setTimeout>
     const refreshDeadline = () => {
       clearTimeout(timer)
-      if (!controller.signal.aborted) timer = setTimeout(() => controller.abort(new DOMException('作品读取超时', 'TimeoutError')), 35_000)
+      if (!controller.signal.aborted) timer = setTimeout(() => controller.abort(new DOMException(tPlatformRuntime('mediaReadTimeout'), 'TimeoutError')), 35_000)
     }
     refreshDeadline()
     const cleanup = () => {
@@ -126,7 +127,7 @@ export function createDesktopArtworkMedia(requireAuthority: () => void, readThum
   }
 
   async function getImageDerivative(id: string, width?: number, signal?: AbortSignal): Promise<ArtworkDerivativeLease | null> {
-    if (width !== undefined && (!Number.isSafeInteger(width) || width < 1 || width > 8192)) throw new Error('作品预览宽度无效')
+    if (width !== undefined && (!Number.isSafeInteger(width) || width < 1 || width > 8192)) throw new Error(tPlatformRuntime('mediaPreviewWidthInvalid'))
     const variant = width === undefined ? 0 : [560, 1120, 1680, 2240, 3360, 4480, 8192].find(bucket => bucket >= width) ?? 8192
     return readImageDerivative(id, variant ? `?width=${variant}` : '', signal)
   }
@@ -142,12 +143,12 @@ export function createDesktopArtworkMedia(requireAuthority: () => void, readThum
       const response = await desktopRuntimeFetch(path + query, { signal: readSignal, cache: 'no-cache' })
       try {
         if (response.status === 404) return null
-        if (!response.ok) throw new Error('作品预览读取未完成')
+        if (!response.ok) throw new Error(tPlatformRuntime('mediaPreviewIncomplete'))
         const mime = response.headers.get('content-type')
-        if (mime !== 'image/jpeg' && mime !== 'image/webp') throw new Error('作品预览格式无效')
+        if (mime !== 'image/jpeg' && mime !== 'image/webp') throw new Error(tPlatformRuntime('mediaPreviewFormatInvalid'))
         const blob = await response.blob()
         readSignal.throwIfAborted()
-        if (blob.type !== mime || !blob.size) throw new Error('作品预览内容不完整')
+        if (blob.type !== mime || !blob.size) throw new Error(tPlatformRuntime('mediaPreviewPartial'))
         const value = { blob, url: '', readers: 0 }
         derivatives.set(identity, value)
         return value
@@ -156,7 +157,7 @@ export function createDesktopArtworkMedia(requireAuthority: () => void, readThum
       }
     }, signal)
     signal?.throwIfAborted()
-    if (key(id) !== authority) throw new Error('作品库连接已变化，请重新读取')
+    if (key(id) !== authority) throw new Error(tPlatformRuntime('mediaConnChanged'))
     if (!entry || derivatives.get(identity) !== entry) return null
     const current = entry
     derivatives.delete(identity)
@@ -191,7 +192,7 @@ export function createDesktopArtworkMedia(requireAuthority: () => void, readThum
       signal.throwIfAborted()
       assertWorkspaceMediaAuthority(authority)
       response = await desktopRuntimeFetch(path, { signal })
-      if (!response.ok) throw new Error('作品原图读取未完成')
+      if (!response.ok) throw new Error(tPlatformRuntime('mediaOriginalIncomplete'))
       return response
     }
     const receipt = (result: Response) => {
@@ -200,7 +201,7 @@ export function createDesktopArtworkMedia(requireAuthority: () => void, readThum
       const mime = result.headers.get('X-Workspace-Media-Mime')
       const sha256 = result.headers.get('X-Workspace-Media-Sha256')
       if (!totalHeader || !Number.isSafeInteger(bytes) || bytes < 0 || !mime || !sha256
-        || result.headers.get('X-Workspace-Media-Offset') !== '0') throw new Error('作品原图信息不完整')
+        || result.headers.get('X-Workspace-Media-Offset') !== '0') throw new Error(tPlatformRuntime('mediaOriginalInfoIncomplete'))
       return { alias: id, sha256, bytes, mime }
     }
     try {
@@ -225,13 +226,13 @@ export function createDesktopArtworkMedia(requireAuthority: () => void, readThum
             const result = await read()
             const next = receipt(result)
             if (next.sha256 !== media.sha256 || next.bytes !== media.bytes || next.mime !== media.mime) {
-              throw new Error('作品原图来源信息不一致，请重新读取')
+              throw new Error(tPlatformRuntime('mediaOriginalMismatch'))
             }
             return result
           })
         : await initial.blob()
       signal.throwIfAborted()
-      if (blob.size !== media.bytes) throw new Error('作品原图读取未完成')
+      if (blob.size !== media.bytes) throw new Error(tPlatformRuntime('mediaOriginalIncomplete'))
       const original = blob.type === media.mime ? blob : new Blob([blob], { type: media.mime })
       rememberWorkspaceMedia(original, media, authority)
       return original
@@ -251,7 +252,7 @@ export function createDesktopArtworkMedia(requireAuthority: () => void, readThum
     const identity = key(id)
     const value = await readShared(images, identity, (readSignal, refreshDeadline) => fetchImage(id, readSignal, refreshDeadline), signal)
     signal?.throwIfAborted()
-    if (key(id) !== identity) throw new Error('作品库连接已变化，请重新读取')
+    if (key(id) !== identity) throw new Error(tPlatformRuntime('mediaConnChanged'))
     return value
   }
   async function getThumbnail(id: string): Promise<string | null> {
@@ -265,7 +266,7 @@ export function createDesktopArtworkMedia(requireAuthority: () => void, readThum
     }
     try {
       const value = await pending
-      if (key(id) !== identity) throw new Error('作品库连接已变化，请重新读取')
+      if (key(id) !== identity) throw new Error(tPlatformRuntime('mediaConnChanged'))
       // Explicit publication wins over an earlier read; a released read cannot
       // repopulate memory after deleteImage has removed it from the pending map.
       const latest = thumbnails.get(identity)

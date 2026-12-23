@@ -30,6 +30,7 @@ import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import { COMPOSITION, LIGHTING, SHOT } from '@/config/promptConstants'
 import { catalogShowcaseId } from '@/utils/showcaseManifest'
 import { useShowcaseAssets } from '@/composables/scene/useShowcaseAssets'
+import { localizeBlueprintDescription, localizeBlueprintTitle, localizeCoreSceneDetail, localizeSceneTitle } from '@/i18n/dataDisplay'
 
 defineProps<{ size?: string }>()
 const pb = usePromptBuilderStore()
@@ -42,16 +43,16 @@ const scene = computed(() => {
     const blueprint = pb.sceneBlueprints.find(item => item.id === subject.blueprintId && item.characterId === subject.characterId)
     return blueprint
       ? {
-          title: blueprint.title,
-          story: blueprint.description || pb.story || '',
+          title: localizeBlueprintTitle(blueprint.id, blueprint.title),
+          story: localizeBlueprintDescription(blueprint.id, blueprint.description || '') || pb.story || '',
           id: catalogShowcaseId({ kind: 'blueprint', characterId: subject.characterId, id: blueprint.id }),
         }
       : null
   }
   return pb.activeScene
     ? {
-        title: pb.activeScene.title,
-        story: pb.activeScene.story || pb.story || '',
+        title: localizeSceneTitle(pb.activeScene.id, pb.activeScene.title),
+        story: localizeCoreSceneDetail(pb.activeScene.id)?.story || pb.activeScene.story || pb.story || '',
         id: pb.activeScene.id,
       }
     : null

@@ -67,16 +67,16 @@
               :to="`/showcase?scene=${sample.id}`"
               class="lora-sample-thumb"
               :class="{ 'sample-r18': entryFor(sample.id)?.rating === 'R18' }"
-              :aria-label="modelCatalogText('viewSample', { title: sample.title })"
+              :aria-label="modelCatalogText('viewSample', { title: localizeSceneTitle(sample.id, sample.title) })"
             >
               <RuntimeImage :src="thumbUrl(sample.id)" v-slot="{ image, failed }">
                 <span v-if="image.src && !failed" class="lora-sample-art">
-                  <img v-bind="image" :alt="sample.title" width="56" height="72" loading="lazy" decoding="async" />
+                  <img v-bind="image" :alt="localizeSceneTitle(sample.id, sample.title)" width="56" height="72" loading="lazy" decoding="async" />
                   <SensitivePreviewVeil v-if="entryFor(sample.id)?.rating === 'R18'" :src="image.src" :crossorigin="image.crossorigin" />
                 </span>
                 <span v-else class="lora-sample-fallback"><ArchiveIcon name="image" /></span>
               </RuntimeImage>
-              <span class="lora-sample-caption">{{ sample.title }}</span>
+              <span class="lora-sample-caption">{{ localizeSceneTitle(sample.id, sample.title) }}</span>
             </RouterLink>
           </div>
         </div>
@@ -84,7 +84,7 @@
         <details class="model-details">
           <StudioDisclosureSummary>{{ modelCatalogText('details') }}</StudioDisclosureSummary>
           <div class="model-details-body" data-disclosure-content>
-            <p v-if="l.description" class="lora-desc">{{ l.description }}</p>
+            <p v-if="l.description" class="lora-desc">{{ localizeLoraEntry(l.id)?.description || l.description }}</p>
             <dl class="model-facts">
               <div><dt>{{ modelCatalogText('file') }}</dt><dd><code class="model-file">{{ l.name }}</code></dd></div>
               <div v-if="l.baseModel"><dt>{{ modelCatalogText('base') }}</dt><dd>{{ l.baseModel }}</dd></div>
@@ -128,6 +128,7 @@
 
 <script setup lang="ts">
 import { modelCatalogText } from '@/i18n/modelCatalog'
+import { localizeLoraEntry, localizeSceneTitle } from '@/i18n/dataDisplay'
 
 import { sampleTitles, portraitNames, unspecifiedEngineId } from '@/utils/curatedCatalogExamples'
 import CreativeLibraryHeader from '@/components/library/CreativeLibraryHeader.vue'

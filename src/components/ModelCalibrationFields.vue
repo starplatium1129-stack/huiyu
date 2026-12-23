@@ -1,16 +1,16 @@
 <template>
   <fieldset class="model-calibration-fields" :disabled="disabled || !parameters.length">
     <legend>{{ title }}</legend>
-    <label>{{ title }}参数
-      <StudioSelect :model-value="binding.id" :disabled="disabled || !parameters.length" :label="`${title}参数`"
+    <label>{{ tStageAvatarControls('calibrationParamLabel', { title }) }}
+      <StudioSelect :model-value="binding.id" :disabled="disabled || !parameters.length" :label="tStageAvatarControls('calibrationParamLabel', { title })"
         :options="parameterOptions"
         @update:model-value="(value) => $emit('update', { ...binding, id: String(value) }, true)" />
     </label>
     <template v-if="binding.id">
-      <p v-if="range">实际范围 {{ range.min }} ～ {{ range.max }} · 默认 {{ range.default }}</p>
+      <p v-if="range">{{ tStageAvatarControls('calibrationRange', { min: range.min, max: range.max, default: range.default }) }}</p>
       <div class="model-endpoints">
-        <label>闭合值 <input class="input" :value="binding.closed" type="number" step="any" :min="range?.min" :max="range?.max" :aria-label="`${title}闭合值`" @input="$emit('update', { ...binding, closed: ($event.target as HTMLInputElement).valueAsNumber }, false)" /></label>
-        <label>张开值 <input class="input" :value="binding.open" type="number" step="any" :min="range?.min" :max="range?.max" :aria-label="`${title}张开值`" @input="$emit('update', { ...binding, open: ($event.target as HTMLInputElement).valueAsNumber }, false)" /></label>
+        <label>{{ tStageAvatarControls('calibrationClosed') }} <input class="input" :value="binding.closed" type="number" step="any" :min="range?.min" :max="range?.max" :aria-label="tStageAvatarControls('calibrationClosedAria', { title })" @input="$emit('update', { ...binding, closed: ($event.target as HTMLInputElement).valueAsNumber }, false)" /></label>
+        <label>{{ tStageAvatarControls('calibrationOpen') }} <input class="input" :value="binding.open" type="number" step="any" :min="range?.min" :max="range?.max" :aria-label="tStageAvatarControls('calibrationOpenAria', { title })" @input="$emit('update', { ...binding, open: ($event.target as HTMLInputElement).valueAsNumber }, false)" /></label>
       </div>
     </template>
   </fieldset>
@@ -19,9 +19,10 @@
 import { computed } from 'vue'
 import type { CalibrationBinding, ModelParameter } from '@/live2d/modelInspector'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
+import { tStageAvatarControls } from '@/i18n/stageAvatarControls'
 const props = defineProps<{ title: string; binding: CalibrationBinding; parameters: ModelParameter[]; disabled?: boolean }>()
 defineEmits<{ update: [value: CalibrationBinding, select: boolean] }>()
-const parameterOptions = computed(() => [{ value: '', label: '不覆写，保留作者动画' },
+const parameterOptions = computed(() => [{ value: '', label: tStageAvatarControls('calibrationKeepAuthor') },
   ...props.parameters.map(parameter => ({ value: parameter.id, label: parameter.id }))])
 const range = computed(() => props.parameters.find(item => item.id === props.binding.id))
 </script>

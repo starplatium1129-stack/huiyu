@@ -6,6 +6,7 @@ import type { CompanionToolResult as ToolCallResult } from './executeCompanionTo
 import type { ChatToolTraceEntry } from './chatStorageState'
 import type { createChatTurnConnection } from './chatTurnConnection'
 import type { ChatConnectionSnapshot, ChatConversationOptions, ChatTurn, PendingToolCall, TurnSpeechState, VoiceTurnMeta } from './chatTurnTypes'
+import { tComposablesChatLazy } from '@/i18n/composablesChatLazy'
 
 export const MAX_TOOL_ROUNDS = 4
 
@@ -23,14 +24,14 @@ export async function submitMuseDrawing(params: {
   try {
     const { generateCompanionDrawingBatch } = await import('./companionDrawingBatch')
     checkCurrent()
-    if (!connectionMatches(connection) || !options.companionTools.value) throw new Error('房间工具或连接已改变')
-    report('正在提交出图…')
+    if (!connectionMatches(connection) || !options.companionTools.value) throw new Error(tComposablesChatLazy('roomToolsOrConnChanged'))
+    report(tComposablesChatLazy('submittingDrawing'))
     const batch = await generateCompanionDrawingBatch({ ...drawing, action: 'generate' }, toolContext, { background: true })
     checkCurrent()
     if (batch.output && canPresent()) options.onError(batch.output, 'info')
   } catch (error) {
     checkCurrent()
-    if (canPresent()) options.onError(`出图提交未确认：${error instanceof Error ? error.message : '请稍后重试。'}`)
+    if (canPresent()) options.onError(tComposablesChatLazy('drawingSubmitUnconfirmed', { detail: error instanceof Error ? error.message : tComposablesChatLazy('pleaseRetryLater') }))
   }
 }
 
@@ -59,7 +60,7 @@ export async function executeChatToolRound(params: {
     streamedSpeech, speechState, voiceTurn, report, checkCurrent, canPresent,
   } = params
   if (toolCalls.some(call => call.name === 'search_web' ? !searchEnabled : !toolsEnabled)) {
-    throw new Error('请求的工具当前未启用，已停止执行。')
+    throw new Error(tComposablesChatLazy('requestedToolDisabled'))
   }
   roundMessages.push({
     role: 'assistant',
@@ -111,13 +112,13 @@ export async function executeChatToolRound(params: {
   }
 
   for (const call of toolCalls) {
-    if (call.name !== 'search_web' && !options.companionTools.value) throw new Error('房间工具已关闭，已停止后续调用。')
+    if (call.name !== 'search_web' && !options.companionTools.value) throw new Error(tComposablesChatLazy('roomToolsClosedStopped'))
   }
 
   const parallelReadOnly = toolCalls.length > 1 && toolCalls.every(call => isReadOnlyCompanionTool(call.name))
   let results: ToolCallResult[]
   if (parallelReadOnly) {
-    report(`正在并行执行 ${toolCalls.length} 项查询…`)
+    report(tComposablesChatLazy('runningParallelQueries', { count: toolCalls.length }))
     results = await Promise.all(toolCalls.map((call, idx) => runCall(call, traceEntries[idx]!)))
   } else {
     results = []
@@ -125,8 +126,8 @@ export async function executeChatToolRound(params: {
       checkCurrent()
       const call = toolCalls[idx]!
       const entry = traceEntries[idx]!
-      if (call.name !== 'search_web' && !options.companionTools.value) throw new Error('房间工具已关闭，已停止后续调用。')
-      report(`正在${entry.label}${entry.detail ? `（${entry.detail}）` : ''}…`)
+      if (call.name !== 'search_web' && !options.companionTools.value) throw new Error(tComposablesChatLazy('roomToolsClosedStopped'))
+      report(entry.detail ? tComposablesChatLazy('runningToolWithDetail', { label: entry.label, detail: entry.detail }) : tComposablesChatLazy('runningToolPlain', { label: entry.label }))
       results.push(await runCall(call, entry))
     }
   }
@@ -154,7 +155,8 @@ export async function executeChatToolRound(params: {
       roundMessages.push({
         role: 'user',
         content: [
-          { type: 'text', text: `（这是 ${call.name} 返回的图片，请结合它回答）` },
+          // i18n-ignore: LLM tool-result image instruction sent to model, not shown in UI
+        { type: 'text', text: `（这是 ${call.name} 返回的图片，请结合它回答）` },
           { type: 'image_url', image_url: { url: result.imageDataUrl } },
         ],
       })

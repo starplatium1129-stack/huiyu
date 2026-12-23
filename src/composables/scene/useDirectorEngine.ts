@@ -16,6 +16,7 @@ import {
   settingsRepository,
   type DrawEngine,
 } from '@/storage/settingsRepository'
+import { tComposablesScene } from '@/i18n/composablesScene'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
 type SDGenerate = ReturnType<typeof useLegacySdTasks>
@@ -100,11 +101,11 @@ export function useDirectorEngine(input: UseDirectorEngineInput) {
     if (v === 'sd') {
       // Restore an already loaded result without selecting SD for new work.
       if (options.restoreExistingResult && sd.resultUrl.value) { drawEngine.value = 'sd'; return }
-      flash('SD 新生成已退役，旧作品与配方仍可查看；请选择 Anima 或 Krea 2')
+      flash(tComposablesScene('sdRetiredNotice'))
       return
     }
     if (!supportsDualCharacter(v) && pb.char === 'triad' && !pb.isPopular) {
-      flash('当前绘图路径暂不支持旧双角色配置，请重新选择单个角色')
+      flash(tComposablesScene('dualUnsupported'))
       return
     }
     if (drawEngine.value === v) {
@@ -113,7 +114,7 @@ export function useDirectorEngine(input: UseDirectorEngineInput) {
     try {
       settingsRepository.set(DRAW_ENGINE_SETTING, v)
     } catch {
-      flash('绘图引擎设置保存失败')
+      flash(tComposablesScene('saveEngineFailed'))
       return
     }
     drawEngine.value = v
@@ -121,8 +122,8 @@ export function useDirectorEngine(input: UseDirectorEngineInput) {
     void refreshAnimaBackend()
     syncAnimaCharacter(pb.char)
     if (!options.silent) flash(v === 'anima'
-      ? (pb.isUnbound || !pb.isPopular && animaState.value.characterLoraEnabled === false ? '已切换到 Anima（无角色 LoRA）' : '已切换到 Anima（按角色配置加载 LoRA）')
-      : '已切换到 Krea 2（自然语言、无角色 LoRA，身份不保证）')
+      ? (pb.isUnbound || !pb.isPopular && animaState.value.characterLoraEnabled === false ? tComposablesScene('switchedAnimaNoLora') : tComposablesScene('switchedAnimaLora'))
+      : tComposablesScene('switchedKrea2'))
   }
 
   /** 保留底模支持的尺寸，超出范围时按画幅比例选择预设。 */
@@ -151,7 +152,7 @@ export function useDirectorEngine(input: UseDirectorEngineInput) {
   const generationStatusText = computed(() => drawEngine.value === 'sd' ? sd.statusText.value
     : ['submitting', 'running'].includes(animaState.value.phase) ? animaState.value.progressText || animaState.value.statusText : animaState.value.statusText)
   const generationRunningText = computed(() => drawEngine.value !== 'sd' && animaState.value.provider === 'native'
-    ? generationStatusText.value : '正在绘制…')
+    ? generationStatusText.value : tComposablesScene('drawingInProgress'))
   const engineOnline = computed(() => {
     const ready = animaState.value.online || animaState.value.managedStartAvailable === true
     if (drawEngine.value === 'anima') {
@@ -170,13 +171,13 @@ export function useDirectorEngine(input: UseDirectorEngineInput) {
     : animaState.value.progress)
   const generationPreview = computed(() => drawEngine.value === 'sd' ? null : animaState.value.previewDataUrl)
   const generationError = computed(() => drawEngine.value === 'sd' ? sd.errorMsg.value : animaState.value.errorMsg)
-  const generationStopped = computed(() => drawEngine.value === 'sd' ? sd.statusText.value === '已停止' : animaState.value.phase === 'cancelled')
+  const generationStopped = computed(() => drawEngine.value === 'sd' ? sd.statusText.value === tComposablesScene('sdStopped') : animaState.value.phase === 'cancelled')
   const generationPhase = computed<AnimaPhase>(() => drawEngine.value !== 'sd' ? animaState.value.phase
     : sd.generating.value ? 'running' : sd.errorMsg.value ? 'failed' : generationStopped.value ? 'cancelled' : 'idle')
   const generationNeedsReview = computed(() => drawEngine.value !== 'sd' && animaState.value.phase === 'failed' && animaState.value.backendStatus === 'unknown')
   const engineStatusText = computed(() => {
-    if (drawEngine.value === 'sd') return 'SD 未连接'
-    return animaState.value.checkMsg || `${drawEngineLabel.value} 未连接`
+    if (drawEngine.value === 'sd') return tComposablesScene('sdDisconnected')
+    return animaState.value.checkMsg || tComposablesScene('engineDisconnected', { engine: drawEngineLabel.value })
   })
 
   let connectionCheck = 0
@@ -185,7 +186,7 @@ export function useDirectorEngine(input: UseDirectorEngineInput) {
     if (drawEngine.value === 'sd') {
       const ok = await sd.checkStatus()
       if (check !== connectionCheck || drawEngine.value !== engine) return
-      flash(ok ? 'SD 已重新连接' : 'SD 仍未连接，请检查控制面板')
+      flash(ok ? tComposablesScene('sdReconnected') : tComposablesScene('sdStillDisconnected'))
       return
     }
     await refreshAnimaBackend()
@@ -197,7 +198,7 @@ export function useDirectorEngine(input: UseDirectorEngineInput) {
       const hires = pb.sdParams.hiresFix
         ? ` · Hires ${upscaler} ${pb.sdParams.hiresScale}× / ${pb.sdParams.hiresSteps} steps / ${pb.sdParams.hiresDenoise}`
         : ''
-      return `${pb.sdParams.steps} steps · CFG ${pb.sdParams.cfg} · ${pb.sdParams.sampler || '自动采样'} · ${sdSize.value}${hires}`
+      return `${pb.sdParams.steps} steps · CFG ${pb.sdParams.cfg} · ${pb.sdParams.sampler || tComposablesScene('autoSampler')} · ${sdSize.value}${hires}`
     }
     return `${animaState.value.steps} steps · CFG ${animaState.value.cfg} · ${animaState.value.sampler} / ${animaState.value.scheduler} · ${animaState.value.width}×${animaState.value.height}`
   })
@@ -229,7 +230,7 @@ export function useDirectorEngine(input: UseDirectorEngineInput) {
       if (!preview) updateAnimaPromptState()
       return request
     } catch (error) {
-      if (!preview) flash(error instanceof Error ? error.message : '当前绘图配置无法生成')
+      if (!preview) flash(error instanceof Error ? error.message : tComposablesScene('configCannotGenerate'))
       return null
     }
   }

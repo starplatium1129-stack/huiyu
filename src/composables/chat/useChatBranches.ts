@@ -9,6 +9,7 @@ import { cloneStorySummary, invalidateStorySummaryCoverage } from '@/utils/chatS
 import { cloneStoredChatSceneState } from '@/utils/chatSceneState'
 import type { CompanionChatImage } from '@/types/companion'
 import type { ChatMessage, ChatState } from './chatStorageState'
+import { tComposablesChat } from '@/i18n/composablesChat'
 
 export function useChatBranches(state: ChatState, canWrite: () => boolean, refresh: () => boolean, save: (merge: boolean, char: string) => ChatHistoryWrite | undefined,
   copyArchive: (source: string, target: string, forkMessageId: string, followingMessageIds: string[]) => void) {
@@ -62,7 +63,7 @@ export function useChatBranches(state: ChatState, canWrite: () => boolean, refre
     const before = snapshot(char), id = `branch-${crypto.randomUUID()}`
     state.conversations[char] = JSON.parse(JSON.stringify(before.conversation))
     const current = conversation(char), parentId = current.activeId
-    const name = `剧情分支 ${current.branches.filter(branch => branch.id !== 'main').length + 1}`
+    const name = tComposablesChat('storyBranchDefaultName', { index: current.branches.filter(branch => branch.id !== 'main').length + 1 })
     const messages = cloneChatMessages(history.slice(0, index + 1)), forkMessageId = chatMessageKey(history[index])
     current.branches.push({ id, name, createdAt: Date.now(), parentId, forkMessageId, messages: cloneChatMessages(messages) })
     current.activeId = id; current.selectionRevision = Math.max(current.selectionRevision + 1, Date.now())

@@ -15,9 +15,15 @@ import type {
 import type { ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 import { assertRequestOwner, clearRequestDraft, initialRequestWriteRejected, writeRequestDraft } from '@/storage/requestDraft'
 import { newTaskRequestDraft, readTaskRequestDraft, type TaskRequestDraft } from '@/storage/taskRequestDraft'
+import { tComposablesMedia } from '@/i18n/composablesMedia'
 
 export type StudioMode = VideoMode | 'shots'
-export const h3StepLabels = { 2: 'pi-H3 DWD · 2 步', 4: 'Turbo · 4 步', 8: 'Turbo · 8 步', 20: '标准 · 20 步' }
+export const h3StepLabels = {
+  get 2() { return tComposablesMedia('h3Step2') },
+  get 4() { return tComposablesMedia('h3Step4') },
+  get 8() { return tComposablesMedia('h3Step8') },
+  get 20() { return tComposablesMedia('h3Step20') },
+}
 const needsFourSteps = (attention?: VideoAttention) => attention === 'h3-sla' || attention === 'h3-fused'
 
 /** Keep the user's choice separate from the default resolved for this machine. */
@@ -46,8 +52,8 @@ export function useNativeH3Recipe(model: Readonly<Ref<VideoModelStatus | null>>,
         attention.value = 'auto'
       }
       notice.value = value === 2
-        ? `已启用 DWD 两步解码。${resetAttention ? '注意力改为自动。' : ''}`
-        : resetAttention ? '注意力改为自动，以匹配所选步数。' : ''
+        ? tComposablesMedia('h3DwdEnabled', { extra: resetAttention ? tComposablesMedia('h3AttentionAutoShort') : '' })
+        : resetAttention ? tComposablesMedia('h3AttentionAutoMatch') : ''
     },
   })
   const steps = computed(() => hd.value ? 4 : choice.value === 'auto' ? defaultSteps.value : choice.value)
@@ -56,7 +62,7 @@ export function useNativeH3Recipe(model: Readonly<Ref<VideoModelStatus | null>>,
     notice.value = ''
     if (needsFourSteps(value) && steps.value !== 4) {
       preferredSteps.value = 4
-      notice.value = '所选注意力需要 4 步 Turbo，已调整采样。'
+      notice.value = tComposablesMedia('h3AttentionNeeds4')
     }
     attention.value = value
   }
@@ -66,22 +72,22 @@ export function useNativeH3Recipe(model: Readonly<Ref<VideoModelStatus | null>>,
     if (attention && (current.attentionModes && !current.attentionModes.includes(attention.value)
       || attention.value.startsWith('h3-') && !current.attentionModes?.includes(attention.value))) {
       attention.value = 'auto'
-      changes.push('注意力改为自动')
+      changes.push(tComposablesMedia('h3AttentionAutoChange'))
     }
     if (current.available && packed.value && preferredSteps.value !== 'auto' && !supportsSteps(preferredSteps.value)) {
       preferredSteps.value = 'auto'
-      changes.push(`采样改为${h3StepLabels[defaultSteps.value]}`)
+      changes.push(tComposablesMedia('h3StepsChangedTo', { steps: h3StepLabels[defaultSteps.value] }))
     }
     if (fourOnly.value && preferredSteps.value !== 'auto' && preferredSteps.value !== 4) {
       preferredSteps.value = 4
-      changes.push('采样调为 4 步 Turbo')
+      changes.push(tComposablesMedia('h3StepsSetTo4'))
     }
-    if (changes.length) notice.value = `${changes.join('，')}。`
+    if (changes.length) notice.value = tComposablesMedia('h3ChangesJoin', { items: changes.join('，') })
   })
   const issue = computed(() => {
     if (!packed.value || hd.value) return ''
-    if (fourOnly.value && steps.value !== 4) return '当前稀疏注意力需要 4 步 Turbo，请切换采样配方或注意力。'
-    if (!supportsSteps(steps.value)) return `${h3StepLabels[steps.value]}尚未就绪，请选择已安装的配方。`
+    if (fourOnly.value && steps.value !== 4) return tComposablesMedia('h3SparseNeeds4')
+    if (!supportsSteps(steps.value)) return tComposablesMedia('h3RecipeNotReady', { steps: h3StepLabels[steps.value] })
     return ''
   })
   const input = computed<{ steps?: H3Steps; h3Decoder?: H3Decoder }>(() => {
@@ -94,11 +100,11 @@ export function useNativeH3Recipe(model: Readonly<Ref<VideoModelStatus | null>>,
   // Only display a concrete decoder when this exact recipe is sent.
   const summary = computed(() => {
     if (!packed.value) return ''
-    if (issue.value) return '采样配方未就绪'
+    if (issue.value) return tComposablesMedia('h3SummaryNotReady')
     const { steps, h3Decoder } = input.value
-    if (!steps) return '自动采样 · 运行时决定'
+    if (!steps) return tComposablesMedia('h3SummaryAuto')
     if (h3Decoder === 'dwd') return h3StepLabels[steps]
-    return `${h3StepLabels[steps]} · ${h3Decoder === 'lightvae' ? 'LightVAE' : '原版解码'}`
+    return tComposablesMedia('h3SummaryDecoder', { steps: h3StepLabels[steps], decoder: h3Decoder === 'lightvae' ? 'LightVAE' : tComposablesMedia('h3DecoderOriginal') })
   })
   return { choice, chooseAttention, lightVae, steps, defaultSteps, issue, notice, input, summary }
 }
@@ -110,28 +116,28 @@ export function useVideoModeOptions(
 ) {
   const wan = computed(() => activeModel.value?.id === WAN_A14B_VIDEO_MODEL)
   const modes: Array<{ id: StudioMode; label: string; icon: ArchiveIconName }> = [
-    { id: 'text', label: '文字成片', icon: 'play' },
-    { id: 'image', label: '图片动起来', icon: 'image' },
-    { id: 'first-last-frame', label: '首尾帧过渡', icon: 'gallery' },
-    { id: 'reference', label: '参考图生视频', icon: 'image' },
-    { id: 'shots', label: '分镜短片', icon: 'gallery' },
+    { id: 'text', get label() { return tComposablesMedia('videoModeText') }, icon: 'play' },
+    { id: 'image', get label() { return tComposablesMedia('videoModeImage') }, icon: 'image' },
+    { id: 'first-last-frame', get label() { return tComposablesMedia('videoModeFirstLast') }, icon: 'gallery' },
+    { id: 'reference', get label() { return tComposablesMedia('videoModeReference') }, icon: 'image' },
+    { id: 'shots', get label() { return tComposablesMedia('videoModeShots') }, icon: 'gallery' },
   ]
 
   const motionOptions: Array<{ id: VideoDefaults['motion']; label: string }> = [
-    { id: 'subtle', label: '细微运动 · 最稳' },
-    { id: 'natural', label: '自然动作' },
-    { id: 'expressive', label: '表现动作' },
+    { id: 'subtle', get label() { return tComposablesMedia('videoMotionSubtle') } },
+    { id: 'natural', get label() { return tComposablesMedia('videoMotionNatural') } },
+    { id: 'expressive', get label() { return tComposablesMedia('videoMotionExpressive') } },
   ]
 
   const aspectOptions = computed(() => {
     const base: Array<{ id: VideoDefaults['aspectRatio']; label: string }> = [
-      { id: 'landscape', label: '横屏' },
-      { id: 'portrait', label: '竖屏' },
-      { id: 'square', label: '方形' },
+      { id: 'landscape', label: tComposablesMedia('videoAspectLandscape') },
+      { id: 'portrait', label: tComposablesMedia('videoAspectPortrait') },
+      { id: 'square', label: tComposablesMedia('videoAspectSquare') },
     ]
     if (activeModel.value?.canvases) return base.filter(option => activeModel.value?.canvases?.[option.id])
     if (selectedMode.value === 'image' || selectedMode.value === 'first-last-frame') {
-      base.push({ id: 'original', label: '跟随原图' })
+      base.push({ id: 'original', label: tComposablesMedia('videoAspectOriginal') })
     }
     return base
   })
@@ -139,13 +145,13 @@ export function useVideoModeOptions(
   const qualities = computed(() => (status.value?.qualities ?? []).filter(item =>
     (!activeModel.value?.qualities || activeModel.value.qualities.includes(item.id)) && (!wan.value || item.id !== 'fast'))
     .map(item => activeModel.value?.h3HdCanvases && item.id === 'fine'
-      ? { ...item, label: '高清 · 768p', sizes: Object.fromEntries(Object.entries(activeModel.value.h3HdCanvases)
+      ? { ...item, label: tComposablesMedia('videoQualityHd768'), sizes: Object.fromEntries(Object.entries(activeModel.value.h3HdCanvases)
         .map(([key, size]) => [key, size.join(' × ')])) }
       : item))
   const activeQuality = computed(() => qualities.value.find(item => item.id === quality.value))
 
   const aspectSize = computed(() => (id: string) => {
-    if (id === 'original') return '自动匹配'
+    if (id === 'original') return tComposablesMedia('videoAspectAutoMatch')
     if (wan.value) {
       const short = wanResolution.value, long = short === 720 ? 1280 : 832, square = short === 720 ? 960 : 624
       if (id === 'square') return `${square} × ${square}`
@@ -201,13 +207,13 @@ export function useVideoRequest(kind: 'video' | 'batch', slot: string, onRetired
   const request = shallowRef<TaskRequestDraft | null>(null), verified = shallowRef<Result | null>(null), issue = ref('')
   try {
     request.value = readTaskRequestDraft(slot)
-    if (request.value && request.value.kind !== kind) throw new Error('原视频请求类型不符，已保留记录')
+    if (request.value && request.value.kind !== kind) throw new Error(tComposablesMedia('videoReqTypeMismatch'))
     const draft = request.value, tokens = draft?.details?.tokens
     if (draft?.kind === 'batch' && !draft.details?.retrySource && (!Array.isArray(tokens) || !tokens.length
       || !Array.isArray(draft.input.shots) || tokens.length !== draft.input.shots.length
       || tokens.some(token => typeof token !== 'string' || !token) || new Set(tokens).size !== tokens.length))
-      throw new Error('原镜头来源凭据无效，已保留请求；请在任务中心核对')
-  } catch (error) { issue.value = error instanceof Error ? error.message : '原视频请求无法读取' }
+      throw new Error(tComposablesMedia('videoShotSourceInvalid'))
+  } catch (error) { issue.value = error instanceof Error ? error.message : tComposablesMedia('videoReqUnread') }
   const adopting = computed(() => Boolean(request.value && Array.isArray(request.value.details?.tokens) && request.value.details?.adopted !== true))
   const unconfirmed = computed(() => Boolean(issue.value || adopting.value || request.value && (!verified.value || verified.value.unknown || verified.value.needsReview)))
   const pending = computed(() => Boolean(unconfirmed.value || request.value && !videoRequestSettled(verified.value)))
@@ -217,7 +223,7 @@ export function useVideoRequest(kind: 'video' | 'batch', slot: string, onRetired
   }
   function guard(owned: TaskRequestDraft, signal: AbortSignal, version: number) {
     signal.throwIfAborted()
-    if (version !== commandVersion || request.value?.key !== owned.key) throw new DOMException('原视频读取已由新操作接管', 'AbortError')
+    if (version !== commandVersion || request.value?.key !== owned.key) throw new DOMException(tComposablesMedia('videoReadTakenOver'), 'AbortError')
     check(); assertRequestOwner(owned, hasRuntimeTasks())
   }
   function keepTerminal(value: Result): Result | null {
@@ -277,7 +283,7 @@ export function useVideoRequest(kind: 'video' | 'batch', slot: string, onRetired
     const observation = observeSignal(signal), version = commandVersion, read = ++readVersion
     const current = () => {
       guard(owned, observation, version)
-      if (read !== readVersion) throw new DOMException('已收到更新的视频状态', 'AbortError')
+      if (read !== readVersion) throw new DOMException(tComposablesMedia('videoNewerStatusReceived'), 'AbortError')
     }
     try {
       current()
@@ -293,7 +299,7 @@ export function useVideoRequest(kind: 'video' | 'batch', slot: string, onRetired
     check()
     const observation = observeSignal(signal)
     observation.throwIfAborted()
-    if (pending.value) throw new Error('请先核对原视频请求，不能重复提交')
+    if (pending.value) throw new Error(tComposablesMedia('videoCheckPrevReqFirst'))
     const version = ++commandVersion
     if (request.value) {
       const previous = request.value
@@ -310,8 +316,8 @@ export function useVideoRequest(kind: 'video' | 'batch', slot: string, onRetired
       check()
       if (request.value !== owned || !initialRequestWriteRejected(slot, error)) throw error
       request.value = null
-      const reason = error instanceof DOMException ? '本地存储空间不足' : '视频请求记录未保存'
-      throw new Error(reason + '，未提交生成，请重试。', { cause: error })
+      const reason = error instanceof DOMException ? tComposablesMedia('videoStorageFull') : tComposablesMedia('videoReqNotSaved')
+      throw new Error(tComposablesMedia('videoNotSubmittedReason', { reason }), { cause: error })
     }
     try {
       current()

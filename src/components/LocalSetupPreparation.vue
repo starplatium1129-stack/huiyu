@@ -47,7 +47,7 @@
           </div>
           <ul class="preparation-models">
             <li v-for="model in models" :key="model.id">
-              <div class="model-heading"><strong>{{ model.label }}</strong><span :data-state="state(model)">{{ stateLabel(model) }}</span></div>
+              <div class="model-heading"><strong>{{ setupModelLabel(model) }}</strong><span :data-state="state(model)">{{ stateLabel(model) }}</span></div>
               <code>{{ model.path }}</code>
               <a v-if="model.preparation?.upstreamLicenseUrl" :href="model.preparation.upstreamLicenseUrl" target="_blank" rel="noopener noreferrer">{{ t('upstreamLicense') }}</a>
               <p v-if="model.preparation">{{ t('expectedSize', { value: formatBytes(model.preparation.expectedBytes) }) }}<span v-if="model.bytes !== null">{{ t('actualSize', { value: formatBytes(model.bytes) }) }}</span></p>
@@ -68,10 +68,10 @@
             <ol>
               <li v-for="model in models" :key="model.id">
                 <template v-if="model.preparation">
-                  <strong>{{ model.label }}</strong>
+                  <strong>{{ setupModelLabel(model) }}</strong>
                   <div class="verification-actions">
                     <StudioProgressDownload
-                      :label="model.label"
+                      :label="setupModelLabel(model)"
                       :size="formatBytes(model.preparation.expectedBytes)"
                       :busy="downloadId === model.id"
                       :phase-label="downloadPhaseLabel"
@@ -116,6 +116,9 @@ import type {
 } from '../../types/local-setup.ts'
 import { modelPreparationState as state, formatSetupBytes as formatBytes } from '../utils/localSetupPreparation.ts'
 import { copyText } from '../utils/clipboard.ts'
+import { localizeSetupModel } from '@/i18n/dataDisplay'
+
+const setupModelLabel = (model: LocalSetupModel) => localizeSetupModel(model.id)?.label || model.label
 
 function useLocalSetupVerification(models: Ref<LocalSetupModel[]>) {
   const activeId = ref(''), bytesRead = ref(0), expectedBytes = ref(0)

@@ -6,6 +6,7 @@ import {
   normalizeChatMessages,
 } from './chatStorageSchema'
 import type { ChatConversation, ChatMessage, ChatState } from '@/composables/chat/chatStorageState'
+import { tUtilsChatCompanion } from '../i18n/utilsChatCompanion.ts'
 
 /**
  * 聊天记忆归档 —— 纯逻辑核心。
@@ -45,14 +46,14 @@ export function emptyChatArchive(characterIds: string[]): ChatArchive {
 export function normalizeChatArchive(value: unknown, characterIds: string[]): ChatArchive {
   assertChatVersion(value, CHAT_ARCHIVE_VERSION)
   const raw = isRecord(value) ? value : {}
-  if (raw.archived !== undefined && !isRecord(raw.archived)) throw new Error('聊天归档格式损坏，原件已保留。')
-  if (raw.revisions !== undefined && !isRecord(raw.revisions)) throw new Error('聊天归档修订号损坏，原件已保留。')
+  if (raw.archived !== undefined && !isRecord(raw.archived)) throw new Error(tUtilsChatCompanion('archiveFormatCorrupted'))
+  if (raw.revisions !== undefined && !isRecord(raw.revisions)) throw new Error(tUtilsChatCompanion('archiveRevisionCorrupted'))
   const revisions = isRecord(raw.revisions) ? raw.revisions : {}
   const archived = isRecord(raw.archived) ? raw.archived : {}
   const archive = emptyChatArchive([...new Set([...characterIds, ...Object.keys(archived)])])
   for (const id of Object.keys(archive.archived)) {
     archive.revisions![id] = text(revisions[id], 160)
-    if (Object.hasOwn(archived, id) && !Array.isArray(archived[id])) throw new Error('聊天归档角色记录损坏，原件已保留。')
+    if (Object.hasOwn(archived, id) && !Array.isArray(archived[id])) throw new Error(tUtilsChatCompanion('archiveCharRecordCorrupted'))
     archive.archived[id] = normalizeMessages(archived[id]).slice(-CHAT_ARCHIVE_MAX_PER_CHAR)
   }
   return archive
@@ -153,7 +154,7 @@ export function mergeChatArchives(current: ChatArchive, incoming: ChatArchive): 
 const object = (value: unknown): Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value) ? value as Record<string, unknown> : {}
 const revision = (value: unknown) => Number.isSafeInteger(value) && Number(value) >= 0 ? Number(value) : 0
 export function emptyChatConversation(messages: ChatMessage[] = []): ChatConversation {
-  return { activeId: 'main', selectionRevision: 0, branches: [{ id: 'main', name: '主线', createdAt: 0, messages: cloneChatMessages(messages) }] }
+  return { activeId: 'main', selectionRevision: 0, branches: [{ id: 'main', name: tUtilsChatCompanion('branchMain'), createdAt: 0, messages: cloneChatMessages(messages) }] }
 }
 export function normalizeChatConversations(value: unknown, histories: Record<string, ChatMessage[]>, ids: string[], createId: () => string) {
   const conversations: Record<string, ChatConversation> = {}, raw = object(value)
@@ -165,7 +166,7 @@ export function normalizeChatConversations(value: unknown, histories: Record<str
         const branch = object(item), id = text(branch.id, 160)
         if (!id || seen.has(id)) continue
         seen.add(id)
-        const parsed = { id, name: text(branch.name, 80) || (id === 'main' ? '主线' : '剧情分支'), createdAt: revision(branch.createdAt),
+        const parsed = { id, name: text(branch.name, 80) || (id === 'main' ? tUtilsChatCompanion('branchMain') : tUtilsChatCompanion('branchDefault')), createdAt: revision(branch.createdAt),
           ...(text(branch.parentId, 160) ? { parentId: text(branch.parentId, 160) } : {}),
           ...(text(branch.forkMessageId, 160) ? { forkMessageId: text(branch.forkMessageId, 160) } : {}),
           messages: normalizeChatMessages(branch.messages, Number.MAX_SAFE_INTEGER, createId) }
@@ -252,7 +253,7 @@ export function registerArchivedChatBranches(state: ConversationState, keys: str
     if (separator < 1 || !Object.hasOwn(state.histories, char) || !id || id.length > 160 || id.includes('::')) continue
     const conversation = state.conversations[char] ||= emptyChatConversation(state.histories[char])
     if (conversation.branches.some(branch => branch.id === id)) continue
-    conversation.branches.push({ id, name: `导入剧情 ${conversation.branches.length}`, createdAt: Date.now(), messages: [] })
+    conversation.branches.push({ id, name: tUtilsChatCompanion('importedStoryBranch', { index: conversation.branches.length }), createdAt: Date.now(), messages: [] })
     changed = true
   }
   return changed

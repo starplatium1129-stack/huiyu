@@ -1,3 +1,4 @@
+import { tShellUtils } from '../i18n/shellUtils.ts'
 /**
  * 本地存储键统一登记 —— 备份/恢复与死键清理的唯一白名单来源。
  *
@@ -282,33 +283,33 @@ function isQuotaError(error: unknown): boolean {
 }
 
 /** 给用户的失败文案：配额满与「其他写失败」区分开，前者有明确补救动作 */
-export function storageWriteMessage(error: unknown, subject = '草稿'): string {
+export function storageWriteMessage(error: unknown, subject = tShellUtils('defaultDraftSubject')): string {
   return isQuotaError(error)
-    ? `本地空间已满，${subject}没能保存，建议先导出备份再清理旧数据`
-    : `${subject}保存失败，这次改动刷新后可能不会保留`
+    ? tShellUtils('storageQuotaFull', { subject })
+    : tShellUtils('storageSaveFailed', { subject })
 }
 
 /** One byte limit for both directions; never offer a file this version rejects. */
 export const MAX_BACKUP_BYTES = 512 * 1024 * 1024
-export const BACKUP_SIZE_MESSAGE = '备份文件超过 512 MB，暂不支持直接恢复；请先分批导出原图'
+export function getBackupSizeMessage(): string { return tShellUtils('backupSizeLimitMessage') }
 
 /** Missing versions are the supported pre-version format; numbered formats
  * migrate through the existing field allowlists. Never coerce version strings. */
 export function assertChatVersion(value: unknown, current: number): void {
   if (value == null) return
-  if (typeof value !== 'object' || Array.isArray(value)) throw new Error('聊天数据格式损坏，原件已保留，无法安全修改。')
+  if (typeof value !== 'object' || Array.isArray(value)) throw new Error(tShellUtils('chatDataCorruptedSafe'))
   const version = (value as Record<string, unknown>).version
   if (version === undefined) return
   if (typeof version !== 'number' || !Number.isSafeInteger(version) || version < 1) {
-    throw new Error('聊天数据版本无效，原件已保留，无法安全修改。')
+    throw new Error(tShellUtils('chatDataVersionInvalid'))
   }
-  if (version > current) throw new Error('聊天数据来自更新版本，原件已保留，请升级后再发送或修改。')
+  if (version > current) throw new Error(tShellUtils('chatDataFromNewerVersion'))
 }
 
 export function assertChatJsonVersion(raw: string | null, current: number): void {
   if (raw === null) return
   const value: unknown = JSON.parse(raw)
-  if (value === null) throw new Error('聊天数据格式损坏，原件已保留。')
+  if (value === null) throw new Error(tShellUtils('chatDataCorruptedKept'))
   assertChatVersion(value, current)
 }
 

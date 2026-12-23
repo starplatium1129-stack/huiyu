@@ -7,6 +7,7 @@ import {
 export type { MuseRelayStatus } from '../../types/runtime-http.generated.ts'
 import { isInferenceSettingsReply, isInferenceStatusReply } from './inferenceStatusRead.ts'
 import { isRecord as object } from '../utils/dataRecords.ts'
+import { tApiRuntime } from '../i18n/apiRuntime.ts'
 import catalog from '#contracts/setup-models.json'
 import type {
   InferenceSettings, InferenceProbeResponse, InferenceStatusResponse, InferenceSettingsResponse,
@@ -22,7 +23,7 @@ interface InferenceSettingsApi {
   save(settings: InferenceSettings, signal?: AbortSignal): Promise<InferenceSettingsResponse>
 }
 export const inferenceSettingKeys = ['engine', 'videoEngine', 'acceleration', 'memoryPolicy', 'adapterMemoryPolicy', 'modelsRoot', 'lorasRoot', 'python', 'adapterPython', 'worker', 'remoteUrl', 'remoteKey', 'remoteServe', 'remotePort'] as const
-function requireLocalSettings() { if (!isLocalStudioHost()) throw new Error('推理引擎设置仅限本机访问') }
+function requireLocalSettings() { if (!isLocalStudioHost()) throw new Error(tApiRuntime('inferenceSettingsLocalOnly')) }
 export async function readMuseToken(signal: AbortSignal) {
   requireLocalSettings()
   return apiClient.request<MuseTokenReply>('/api/inference/muse-token', {
@@ -332,11 +333,11 @@ export function isInferenceSetupOperation(value: unknown): value is InferenceSet
     && (value.phase === undefined || typeof value.phase === 'string')
     && (value.currentFile === undefined || typeof value.currentFile === 'string')
 }
-function localOnly() { if (!isLocalStudioHost()) throw new Error('独立引擎准备仅限本机访问') }
-function knownModel(modelId: string) { if (!modelIds.has(modelId)) throw new Error('请选择已登记的 Anima 模型') }
+function localOnly() { if (!isLocalStudioHost()) throw new Error(tApiRuntime('engineSetupLocalOnly')) }
+function knownModel(modelId: string) { if (!modelIds.has(modelId)) throw new Error(tApiRuntime('selectAnimaModel')) }
 function reviewedPlan(body: ManagedInferenceInput) {
   localOnly()
-  if (!body.reviewed || !nonempty(body.workspacePath) || !nonempty(body.planId)) throw new Error('请先核对当前工作区、下载清单与使用条件')
+  if (!body.reviewed || !nonempty(body.workspacePath) || !nonempty(body.planId)) throw new Error(tApiRuntime('reviewWorkspaceManifest'))
 }
 async function managedOperation(path: string, body: ManagedInferenceInput, kind: InferenceSetupOperation['kind']) {
   reviewedPlan(body)
@@ -369,7 +370,7 @@ export const inferenceSetupApi: InferenceSetupApi = {
     localOnly()
     if (!body.reviewed || !nonempty(body.workspacePath) || !nonempty(body.planId)
       || !isNativeRunnerId(body.runnerId)) {
-      throw new Error('请先核对当前工作区与运行库清单')
+      throw new Error(tApiRuntime('reviewRunnerManifest'))
     }
     return apiClient.request<InferenceSetupResult>('/api/inference/runners/install', {
       method: 'POST', body, timeoutMs: 15_000,
@@ -384,7 +385,7 @@ export const inferenceSetupApi: InferenceSetupApi = {
     localOnly()
     if (!body.reviewed || !nonempty(body.workspacePath) || !nonempty(body.planId)
       || !isNativeRunnerId(body.runnerId) || body.runnerId === 'onnx-runtime') {
-      throw new Error('请先核对当前工作区与回滚目标')
+      throw new Error(tApiRuntime('reviewRollbackTarget'))
     }
     return apiClient.request<RunnerRollbackResult>('/api/inference/runners/rollback', {
       method: 'POST', body, signal, timeoutMs: 30_000,
@@ -396,7 +397,7 @@ export const inferenceSetupApi: InferenceSetupApi = {
   downloadResource: body => managedOperation('/api/inference/resources/download', body, 'download-native-resource'),
   async activate(body, signal, engineKey = 'engine') {
     reviewedPlan(body)
-    if (!nonempty(body.modelId)) throw new Error('请选择已完整校验的原生模型')
+    if (!nonempty(body.modelId)) throw new Error(tApiRuntime('selectVerifiedNativeModel'))
     return apiClient.request<NativeActivationResult>('/api/inference/setup/activate', {
       method: 'POST', body, signal, timeoutMs: 185_000,
       validate: value => value.ok === true && typeof value.restartRequired === 'boolean'
@@ -407,7 +408,7 @@ export const inferenceSetupApi: InferenceSetupApi = {
   },
   async prepareRuntime(body) {
     localOnly()
-    if (body.reviewed !== true) throw new Error('请先确认可信 Python 与离线依赖来源')
+    if (body.reviewed !== true) throw new Error(tApiRuntime('confirmPythonSource'))
     return apiClient.request<InferenceSetupResult>('/api/inference/runtime/prepare', {
       method: 'POST', body, timeoutMs: 15_000,
       validate: value => value.ok === true && isInferenceSetupOperation(value.operation)
@@ -426,7 +427,7 @@ export const inferenceSetupApi: InferenceSetupApi = {
   },
   async importModel(body) {
     localOnly(); knownModel(body.modelId)
-    if (body.reviewed !== true) throw new Error('请先检查并确认模型复制计划')
+    if (body.reviewed !== true) throw new Error(tApiRuntime('confirmCopyPlan'))
     return apiClient.request<InferenceSetupResult>('/api/inference/models/import', {
       method: 'POST', body, timeoutMs: 15_000,
       validate: value => value.ok === true && isInferenceSetupOperation(value.operation) && value.operation.kind === 'import-inference-model',
@@ -496,7 +497,7 @@ export function isInterrogateSetupOperation(value: unknown): value is Interrogat
     && typeof value.cancelAllowed === 'boolean' && (value.phase === undefined || typeof value.phase === 'string')
     && (value.currentFile === undefined || typeof value.currentFile === 'string')
 }
-function requireLocalInterrogate() { if (!isLocalStudioHost()) throw new Error('图片反推准备仅限本机使用') }
+function requireLocalInterrogate() { if (!isLocalStudioHost()) throw new Error(tApiRuntime('interrogateSetupLocalOnly')) }
 
 export const interrogateSetupApi = {
   getPlan(signal?: AbortSignal): Promise<InterrogateSetupPlan> {
@@ -507,7 +508,7 @@ export const interrogateSetupApi = {
   },
   prepare(input: InterrogateSetupInput, signal?: AbortSignal): Promise<{ ok: true; operation: InterrogateSetupOperation }> {
     requireLocalInterrogate()
-    if (!nonempty(input.workspacePath) || !nonempty(input.planId) || input.reviewed !== true || !optionalBoolean(input.upgradeToOnnx)) throw new Error('请先读取当前准备计划')
+    if (!nonempty(input.workspacePath) || !nonempty(input.planId) || input.reviewed !== true || !optionalBoolean(input.upgradeToOnnx)) throw new Error(tApiRuntime('readCurrentPlanFirst'))
     return apiClient.request<{ ok: true; operation: InterrogateSetupOperation }>('/api/interrogate/setup/prepare', {
       method: 'POST', body: input, signal, timeoutMs: 15_000,
       validate: value => value.ok === true && isInterrogateSetupOperation(value.operation)
@@ -524,7 +525,7 @@ export const interrogateSetupApi = {
   },
   cancel(operationId: string, signal?: AbortSignal): Promise<{ ok: true }> {
     requireLocalInterrogate()
-    if (!nonempty(operationId)) throw new Error('准备操作尚未确认')
+    if (!nonempty(operationId)) throw new Error(tApiRuntime('setupOpUnconfirmed'))
     return apiClient.request<{ ok: true }>('/api/local-setup/environment-cancel', {
       method: 'POST', body: { operationId }, signal, timeoutMs: 15_000, validate: value => value.ok === true,
     })
@@ -601,7 +602,7 @@ export function isVoiceSetupOperation(value: unknown): value is VoiceSetupOperat
     && optionalBoolean(value.cancelAllowed) && optionalBoolean(value.cancelled)
     && bytes(value.downloadedBytes) && bytes(value.totalBytes)
 }
-function requireLocalVoiceSetup() { if (!isLocalStudioHost()) throw new Error('原生语音准备仅限本机使用') }
+function requireLocalVoiceSetup() { if (!isLocalStudioHost()) throw new Error(tApiRuntime('voiceSetupLocalOnly')) }
 
 export const voiceSetupApi = {
   getPlan(signal?: AbortSignal): Promise<VoiceSetupPlan> {
@@ -613,7 +614,7 @@ export const voiceSetupApi = {
   prepare(input: VoiceSetupInput, signal?: AbortSignal): Promise<{ ok: true; operation: VoiceSetupOperation }> {
     requireLocalVoiceSetup()
     if (!nonempty(input.operationId) || !nonempty(input.workspacePath) || !nonempty(input.planId)
-      || !isVoiceEngine(input.engine) || input.reviewed !== true) throw new Error('请先读取当前语音准备计划')
+      || !isVoiceEngine(input.engine) || input.reviewed !== true) throw new Error(tApiRuntime('readVoicePlanFirst'))
     return apiClient.request<{ ok: true; operation: VoiceSetupOperation }>('/api/voice/setup/prepare', {
       method: 'POST', body: input, signal, timeoutMs: 15_000,
       validate: value => value.ok === true && isVoiceSetupOperation(value.operation)
@@ -632,7 +633,7 @@ export const voiceSetupApi = {
   },
   cancel(operationId: string, signal?: AbortSignal): Promise<{ ok: true }> {
     requireLocalVoiceSetup()
-    if (!nonempty(operationId)) throw new Error('准备操作尚未确认')
+    if (!nonempty(operationId)) throw new Error(tApiRuntime('setupOpUnconfirmed'))
     return apiClient.request<{ ok: true }>('/api/local-setup/environment-cancel', {
       method: 'POST', body: { operationId }, signal, timeoutMs: 15_000, validate: value => value.ok === true,
     })

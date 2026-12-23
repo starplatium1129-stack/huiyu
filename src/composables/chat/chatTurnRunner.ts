@@ -10,6 +10,7 @@ import { hasRuntimeTaskSession } from '@/platform/desktop/runtime'
 import { sameChatTurnOwner, type ChatTurnEvent, type ChatTurnOwner, type ChatTurnTicket } from './chatTurnState'
 import { captureCompanionImageSource, createChatTurnConnection, startTurnWatchdog } from './chatTurnConnection'
 import type { ChatConnectionSnapshot, ChatConversationOptions, ChatTurn, PendingToolCall, TurnFallbackState, TurnSpeechState } from './chatTurnTypes'
+import { tComposablesChatLazy } from '@/i18n/composablesChatLazy'
 
 export interface ChatTurnRequest { ticket: ChatTurnTicket; controller: AbortController }
 
@@ -96,7 +97,7 @@ export function createChatTurnRunner(options: ChatConversationOptions, access: C
         if (!controller.signal.aborted) throw new DOMException('Chat turn superseded', 'AbortError')
       }
       controller.signal.throwIfAborted()
-      if (screen && !screen.current()) throw new Error('角色或视觉连接已改变，请重新确认看屏。')
+      if (screen && !screen.current()) throw new Error(tComposablesChatLazy('characterOrVisionChanged'))
     }
     const enter = (type: 'stream' | 'tool') => { checkCurrent(); dispatch({ type, ticket }) }
     const report = (message: string) => { watchdog.touch(); if (canPresent()) options.onToolActivity?.(message) }
@@ -174,7 +175,7 @@ export function createChatTurnRunner(options: ChatConversationOptions, access: C
       }
       if (originalImages) {
         if (/\[图片\]\s*$/.test(turn.user.content) && !turn.user.images?.length) {
-          throw new Error('原消息没有保存图片，无法重新生成；请重新发送原图。')
+          throw new Error(tComposablesChatLazy('originalMessageNoImage'))
         }
         imageUrls = await originalImages.read()
         checkCurrent()
@@ -199,7 +200,7 @@ export function createChatTurnRunner(options: ChatConversationOptions, access: C
         return
       }
       if (connection.provider === 'api' && connection.apiModel === 'huiyu-local' && !connection.hostConfig && isLocalStudioHost()) {
-        if (imageUrls.length) throw new Error('这套起步本地模型尚未准备视觉投影，请先用文字聊天，或选择支持图片的 API')
+        if (imageUrls.length) throw new Error(tComposablesChatLazy('starterLocalNoVision'))
         const { localSetupApi } = await abortableTask(() => import('@/api/localSetupApi'), controller.signal)
         const result = await localSetupApi.ensureLlama(connection.baseUrl, controller.signal)
         if (!result.ready) {
@@ -222,7 +223,8 @@ export function createChatTurnRunner(options: ChatConversationOptions, access: C
         roundMessages.push({
           role: 'user',
           content: [
-            { type: 'text', text: text || '（这是发送给你的图片，请结合你的性格给出锐评）' },
+            // i18n-ignore: LLM image-turn fallback instruction sent to model, not shown in UI
+      { type: 'text', text: text || '（这是发送给你的图片，请结合你的性格给出锐评）' },
             ...imageUrls.map(url => ({ type: 'image_url', image_url: { url } })),
           ],
         })
@@ -231,13 +233,13 @@ export function createChatTurnRunner(options: ChatConversationOptions, access: C
         // The dialogue may have refreshed a new grant before this writer.
         // Recheck the grant here; checkCurrent pins the recipient separately.
         const policy = await loadCompanionToolPermissions(controller.signal)
-        if (!companionToolAllowed('capture_screen', policy)) throw new Error('屏幕截图权限已关闭，截图未发送。')
+        if (!companionToolAllowed('capture_screen', policy)) throw new Error(tComposablesChatLazy('screenCaptureDisabledNotSent'))
       }
       while (true) {
         checkCurrent()
         if (usedTools.size) {
           const policy = await loadCompanionToolPermissions(controller.signal)
-          if (!connectionMatches(connection) || [...usedTools].some(name => !companionToolAllowed(name, policy))) throw new Error('工具权限或 API 配置已改变，已停止发送工具结果。')
+          if (!connectionMatches(connection) || [...usedTools].some(name => !companionToolAllowed(name, policy))) throw new Error(tComposablesChatLazy('toolPermOrApiChanged'))
           checkCurrent()
         }
         const hostMode = fallbackState.activeConnection.provider === 'api' && fallbackState.activeConnection.hostConfig
@@ -272,7 +274,7 @@ export function createChatTurnRunner(options: ChatConversationOptions, access: C
             tracker.reset()
             if (canPresent()) {
               options.onThinking?.(null)
-              options.onToolActivity?.(`当前模型暂不可用，正在切换至 ${nextCandidate.label} 重试…`)
+              options.onToolActivity?.(tComposablesChatLazy('switchingFallbackModel', { label: nextCandidate.label }))
             }
             watchdog.stop()
             controller.signal.removeEventListener('abort', forwardAbort)
@@ -299,7 +301,7 @@ export function createChatTurnRunner(options: ChatConversationOptions, access: C
           break
         }
         toolRounds += 1
-        if (toolRounds > MAX_TOOL_ROUNDS) throw new Error('本次工具调用已达到上限，已停止。请缩小任务范围后继续。')
+        if (toolRounds > MAX_TOOL_ROUNDS) throw new Error(tComposablesChatLazy('toolRoundsLimitReached'))
         enter('tool')
         visionRound = await executeChatToolRound({
           toolCalls, roundReasoning: roundResult.roundReasoning, searchEnabled, toolsEnabled, roundMessages,
@@ -316,9 +318,9 @@ export function createChatTurnRunner(options: ChatConversationOptions, access: C
       }
       turn.assistant.content = turn.assistant.content.trim()
       if (turn.continuePrefix && turn.assistant.content === turn.continuePrefix.trim()) {
-        throw new Error('模型没有返回续写内容，请重试；已有回复已保留。')
+        throw new Error(tComposablesChatLazy('modelNoContinuation'))
       }
-      if (turn.restricted && !turn.assistant.content) throw new Error('模型没有返回回复，请重试；已有回复已保留。')
+      if (turn.restricted && !turn.assistant.content) throw new Error(tComposablesChatLazy('modelNoReply'))
       if (!turn.assistant.drawingBatchId) turn.assistant.content ||= '……'
       if (turn.assistant.content && turn.assistant.content !== '……') {
         const currentScore = options.affection?.getScore(turn.characterId)
@@ -341,9 +343,9 @@ export function createChatTurnRunner(options: ChatConversationOptions, access: C
           options.onStreamEmotion?.(statusUpdate.mood)
         }
       }
-      if (canPresent() && turn.assistant.content) replyAnnouncement.value = `${turn.character.name}说：${turn.assistant.content}`
+      if (canPresent() && turn.assistant.content) replyAnnouncement.value = tComposablesChatLazy('replyAnnouncement', { name: turn.character.name, content: turn.assistant.content })
       if (canPresent() && fallbackState.activeFallbackLabel) {
-        options.onError(`原模型暂不可用，已自动切换至 ${fallbackState.activeFallbackLabel} 完成本次回复。`, 'info', 4500)
+        options.onError(tComposablesChatLazy('autoSwitchedFallbackDone', { label: fallbackState.activeFallbackLabel }), 'info', 4500)
       }
       options.voice.finishTurn()
       turnCompleted = true
@@ -358,7 +360,7 @@ export function createChatTurnRunner(options: ChatConversationOptions, access: C
         if (index >= 0 && !turn.regeneration && !turn.assistant.content) list.splice(index, 1)
         if (failed) {
           options.voice.stop({ preserveMessageAudio: true, silent: true })
-          if (canPresent()) options.onError(watchdog.idleTimedOut ? '对话等待超时（长时间未开始），请重试。' : '聊天暂不可用，请稍后重试。')
+          if (canPresent()) options.onError(watchdog.idleTimedOut ? tComposablesChatLazy('chatTimeoutWaitStart') : tComposablesChatLazy('chatUnavailableRetryLater'))
         }
       }
     } finally {

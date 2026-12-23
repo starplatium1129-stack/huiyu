@@ -54,6 +54,7 @@ const messages = {
   retrySave: "重试保存",
   export: "导出当前草稿",
   importHint: "可在数据工具中重新导入。",
+  modelDefault: "底模默认",
 } as const
 
 export type DrawingHistoryMessageKey = keyof typeof messages

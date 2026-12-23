@@ -4,6 +4,7 @@ import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue
 import SchemaField from './SchemaField.vue'
 import { fillUiFormDefaults, isUiFieldVisible, isUiFormSchema, readFormValue } from './schemaForm'
 import type { UiField, UiFieldValue, UiFormSchema, UiFormValues } from '../../../types/uiSchema'
+import { tSchemaUi } from '@/i18n/schemaUi'
 
 const props = defineProps<{
   schema: UiFormSchema
@@ -36,7 +37,7 @@ function change(field: UiField, value: UiFieldValue) {
 </script>
 
 <template>
-  <p v-if="!validSchema" class="field-help" role="status">表单配置无效，现有设置未更改。</p>
+  <p v-if="!validSchema" class="field-help" role="status">{{ tSchemaUi('invalidSchema') }}</p>
   <template v-for="row in rows" :key="row.key">
     <template v-if="row.kind === 'group'">
       <details v-if="row.collapsible" :class="groupClass" :open="row.initiallyOpen || undefined">

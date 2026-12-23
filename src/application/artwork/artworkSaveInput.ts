@@ -61,8 +61,10 @@ export function isArtworkCommitIdentity(value: unknown): value is ArtworkCommitI
     && pending.operationId === `artwork:${String(entry.id)}` && !('blob' in entry) && !entry.image_data
     && (!entry.image_url || !/^(blob:|data:)/.test(entry.image_url)))
 }
+import { tAppArtwork } from '../../i18n/appArtwork.ts'
+
 export class ArtworkSaveSupersededError extends Error {
-  constructor(readonly releaseImage: boolean) { super('当前画面已变化，已停止尚未提交的入册'); this.name = 'AbortError' }
+  constructor(readonly releaseImage: boolean) { super(tAppArtwork('saveSuperseded')); this.name = 'AbortError' }
 }
 const snapshots = new WeakMap<GeneratedArtworkInput, ArtworkSaveSnapshot>()
 

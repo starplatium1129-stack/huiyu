@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { characterRelationsText as t, groupDisplay } from '@/i18n/characterRelations'
+import { localizeCharacterName, localizeFranchiseName } from '@/i18n/dataDisplay'
 import { computed, nextTick, onDeactivated, ref, toRef, useId, watch } from 'vue'
 import { VueFlow, useVueFlow, type Edge, type EdgeChange } from '@vue-flow/core'
 import { useElementSize } from '@vueuse/core'
@@ -82,7 +83,7 @@ const fullscreenButton = ref<HTMLButtonElement | null>(null)
 const { open: openFullscreen, close: closeFullscreen } = useFluidDialog(fullscreenDialog)
 
 const name = (id: string) => id.startsWith('territory:') ? t('groupName', { group: groupDisplay(id.slice('territory:'.length)) })
-  : graph.value?.people.find(person => person.id === id)?.name || ''
+  : localizeCharacterName(id, graph.value?.people.find(person => person.id === id)?.name || '')
 const viewKey = computed(() => `${graph.value?.work}:${props.characterId}:${mode.value}:${dimension.value}:${groupId.value}:${page.value}:${scope.value}:${centerPerson.value?.id}:${pendingOnly.value}:${showSpoilers.value}:${canvasNodes.value.filter(node => !node.data.portal).map(node => node.id).join(',')}`)
 const duration = () => prefersReducedMotion() ? 0 : cssTimeToMilliseconds(getComputedStyle(document.documentElement).getPropertyValue('--motion-control'))
 
@@ -214,7 +215,7 @@ function keyboardPan(event: KeyboardEvent) {
       <header class="relations-heading">
         <div>
           <span class="page-kicker">{{ t('atlas') }}</span>
-          <h2>{{ graph.work }}</h2>
+          <h2>{{ localizeFranchiseName(graph.work) }}</h2>
         </div>
         <div class="relations-heading-actions">
           <span class="relations-summary">{{ t('canonCount', { count: pendingPeople.length }) }}</span>
@@ -259,7 +260,7 @@ function keyboardPan(event: KeyboardEvent) {
         <div v-if="personQuery.trim()" class="relations-finder-results" :aria-label="t('results')">
           <span v-if="!matchingPeople.length" role="status">{{ t('noMatch') }}</span>
           <button v-for="person in matchingPeople" :key="person.id" class="btn btn-ghost btn-sm" type="button" @click="locate(person.id)">
-            {{ person.name }}<ArchiveIcon name="search" />
+            {{ localizeCharacterName(person.id, person.name) }}<ArchiveIcon name="search" />
           </button>
         </div>
       </div>
@@ -277,7 +278,7 @@ function keyboardPan(event: KeyboardEvent) {
               <span>{{ activeGroup ? t('members', { count: members.length }) : t('groupSummary', { groups: groups.length, dimension: dimensionLabel, people: circlePeople.length }) }}</span>
             </template>
             <template v-else>
-              <strong>{{ scope === 'nearby' ? t('personRelations', { name: centerPerson?.name || '' }) : selectedRelation ? t('selectedRelation') : selectedPair ? t('selectedPair') : t('personEdges', { name: selectedPerson?.name || centerPerson?.name || '' }) }}</strong>
+              <strong>{{ scope === 'nearby' ? t('personRelations', { name: localizeCharacterName(centerPerson?.id || '', centerPerson?.name || '') }) : selectedRelation ? t('selectedRelation') : selectedPair ? t('selectedPair') : t('personEdges', { name: localizeCharacterName((selectedPerson || centerPerson)?.id || '', (selectedPerson || centerPerson)?.name || '') }) }}</strong>
               <span>{{ t('mapSummary', { people: visiblePeople.length, relations: visibleRelations.length }) }}</span>
             </template>
           </div>
@@ -394,12 +395,12 @@ function keyboardPan(event: KeyboardEvent) {
                 <ArchiveIcon name="minus" />
               </button>
             </div>
-            <h3>{{ selectedPerson.name }}</h3>
+            <h3>{{ localizeCharacterName(selectedProfile?.id || selectedPerson.id, selectedPerson.name) }}</h3>
             <span v-if="selectedPerson.role" class="relation-person-role">{{ selectedPerson.role }}</span>
             <p v-if="!selectedProfile" class="relation-person-summary">
-              {{ selectedPerson.summary || t('unknownBio', { work: graph.work }) }}
+              {{ selectedPerson.summary || t('unknownBio', { work: localizeFranchiseName(graph.work) }) }}
             </p>
-            <p v-else>{{ t('characterHint', { name: selectedPerson.name }) }}</p>
+            <p v-else>{{ t('characterHint', { name: localizeCharacterName(selectedProfile?.id || selectedPerson.id, selectedPerson.name) }) }}</p>
             <div class="relation-person-actions">
               <button class="btn btn-ghost btn-sm" type="button" @click="explorePerson(selectedPerson.id)">{{ t('centerPerson') }}</button>
               <button v-if="selectedProfile" class="btn btn-primary btn-sm" type="button" @click="emit('openProfile', selectedProfile.id)">{{ t('openProfile') }}</button>
@@ -419,7 +420,7 @@ function keyboardPan(event: KeyboardEvent) {
           </section>
 
           <section class="relation-list" :aria-label="t('visibleRelationships')">
-            <div class="relation-list-heading"><h3>{{ selectedPair ? pairIncludesGroup ? t('related') : t('pairRelationships') : selectedPerson && !selectedRelation ? t('personRelations', { name: selectedPerson.name }) : circlesEnabled ? t('localRelationships') : t('allRelationships') }}</h3><span>{{ inspectorRelations.length }}</span></div>
+            <div class="relation-list-heading"><h3>{{ selectedPair ? pairIncludesGroup ? t('related') : t('pairRelationships') : selectedPerson && !selectedRelation ? t('personRelations', { name: localizeCharacterName(selectedProfile?.id || selectedPerson.id, selectedPerson.name) }) : circlesEnabled ? t('localRelationships') : t('allRelationships') }}</h3><span>{{ inspectorRelations.length }}</span></div>
             <button v-if="!circlesEnabled && (selectedPair || selectedPerson || selectedRelation)" class="btn btn-ghost btn-sm" type="button" @click="clearSelection">{{ t('showAll') }}</button>
             <p v-if="!inspectorRelations.length">{{ circlesEnabled ? t('noLocalRelationships') : t('noRelationships') }}</p>
             <button
@@ -437,7 +438,7 @@ function keyboardPan(event: KeyboardEvent) {
               <small>{{ relation.stage }}</small>
             </button>
             <template v-if="circlesEnabled && !selectedPair && inspectorOutside.length"><h3 class="relations-outside-title">{{ t('external', { dimension: dimensionLabel }) }}</h3>
-              <button v-for="connection in inspectorOutside" :key="connection.relation.id" class="relation-list-item" type="button" @click="locate(connection.person.id)"><span>{{ groupDisplay(connection.group) }} · {{ connection.person.name }}<ArchiveIcon name="search" /></span><strong>{{ connection.relation.label }}</strong></button>
+              <button v-for="connection in inspectorOutside" :key="connection.relation.id" class="relation-list-item" type="button" @click="locate(connection.person.id)"><span>{{ groupDisplay(connection.group) }} · {{ localizeCharacterName(connection.person.id, connection.person.name) }}<ArchiveIcon name="search" /></span><strong>{{ connection.relation.label }}</strong></button>
             </template>
           </section>
         </aside>

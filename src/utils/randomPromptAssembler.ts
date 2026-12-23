@@ -13,6 +13,7 @@ import { COLOR_MOODS, COMPOSITION, EMOTION, LIGHTING, SHOT } from '../config/pro
 import { mutualGroupWithCategory, normalizeKey, tokenize } from './promptPolicy.ts'
 import { RANDOM_SETTINGS } from './randomSceneSettings.ts'
 import { isGarmentToken, isOutfitToken, isWardrobeContextTag, wardrobeTokens } from './wardrobeContent.ts'
+import { tUtilsDrawing } from '../i18n/utilsDrawing.ts'
 
 function randomTokens(value: string): string[] {
   return tokenize(value).map(token => token.trim().replace(/\s+/g, '_')).filter(Boolean)
@@ -371,12 +372,12 @@ export function randomPromptPlan(options: RandomInspirationOptions): RandomDraw 
   return {
     directorSources,
     kept: options.scene ? [
-      '地点与时段', ...(options.scene.prose || options.scene.action ? ['核心动作'] : []),
-      ...(!(options.allowClothing ?? !explicitIdentity) || !canVarySceneOutfit(options.scene) ? ['服装'] : []),
-      ...(options.scene.prose ? ['原文表情'] : []),
-      ...(options.scene.prose && !hasVariableCamera(options.scene.prose) ? ['原文镜头'] : []),
-      ...(directorSources.lighting === 'scene' ? ['原文光源'] : []),
-    ] : reference.length ? ['已采用的参考图词条'] : [],
+      tUtilsDrawing('randLockLocationTime'), ...(options.scene.prose || options.scene.action ? [tUtilsDrawing('randLockAction')] : []),
+      ...(!(options.allowClothing ?? !explicitIdentity) || !canVarySceneOutfit(options.scene) ? [tUtilsDrawing('randLockOutfit')] : []),
+      ...(options.scene.prose ? [tUtilsDrawing('randLockExpression')] : []),
+      ...(options.scene.prose && !hasVariableCamera(options.scene.prose) ? [tUtilsDrawing('randLockCamera')] : []),
+      ...(directorSources.lighting === 'scene' ? [tUtilsDrawing('randLockLighting')] : []),
+    ] : reference.length ? [tUtilsDrawing('randLockReference')] : [],
     variation: { ...sceneVariationOverlay(options.scene, outfit, options.tags, !!shot && !inheritedShot, !!composition && !keepComposition), context: options.context ?? '' },
     emotions,
     shot,
@@ -397,7 +398,7 @@ export interface RandomRecipe {
   config: Omit<RandomInspirationOptions, 'rng' | 'identityExclude'> & { identityExclude?: string[] }
 }
 function validateSeed(seed: number) {
-  if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new Error('种子须为 0–4294967295 的整数')
+  if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new Error(tUtilsDrawing('randErrSeedRange'))
 }
 function seededRandom(seed: number) {
   validateSeed(seed)
@@ -417,11 +418,11 @@ function randomRecipe(options: RandomInspirationOptions, seed: number): RandomRe
   }
 }
 function replayRandomRecipe(recipe: RandomRecipe) {
-  if (recipe.schemaVersion !== 1 || recipe.poolVersion !== pools.version || recipe.algorithm !== 'huiyu-random-v3') throw new Error('随机配方版本不兼容')
+  if (recipe.schemaVersion !== 1 || recipe.poolVersion !== pools.version || recipe.algorithm !== 'huiyu-random-v3') throw new Error(tUtilsDrawing('randErrVersion'))
   return randomPromptPlan({ ...recipe.config, identityExclude: recipe.config.identityExclude ? new Set(recipe.config.identityExclude) : undefined, rng: seededRandom(recipe.seed) })
 }
 export function randomCandidates(options: RandomInspirationOptions, seed: number, count: number) {
-  if (!Number.isInteger(count) || count < 1 || count > MAX_RANDOM_CANDIDATES) throw new Error(`候选数量须为 1–${MAX_RANDOM_CANDIDATES}`)
+  if (!Number.isInteger(count) || count < 1 || count > MAX_RANDOM_CANDIDATES) throw new Error(tUtilsDrawing('randErrCountRange', { max: MAX_RANDOM_CANDIDATES }))
   validateSeed(seed)
   return Array.from({ length: count }, (_, i) => {
     const recipe = randomRecipe(options, (seed + i) >>> 0)

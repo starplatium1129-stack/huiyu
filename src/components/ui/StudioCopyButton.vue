@@ -3,15 +3,17 @@
 import { computed, onActivated, onDeactivated, onScopeDispose, ref, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { useMotionPreference } from '@/composables/useMotionPreference'
+import { tUiControls } from '@/i18n/uiControls'
 
 const props = defineProps<{ action: () => Promise<boolean>; label: string; contentKey: string; disabled?: boolean }>()
 const reduced = useMotionPreference()
 const state = ref<'idle' | 'pending' | 'copied' | 'error'>('idle')
-const feedback = computed(() => state.value === 'pending' ? '正在复制' : state.value === 'copied' ? '已复制' : state.value === 'error' ? '重试复制' : props.label)
-const notice = ref('')
+const feedback = computed(() => state.value === 'pending' ? tUiControls('copying') : state.value === 'copied' ? tUiControls('copied') : state.value === 'error' ? tUiControls('retryCopy') : props.label)
+const noticeKey = ref<'copied' | 'copyIncomplete' | null>(null)
+const notice = computed(() => noticeKey.value ? tUiControls(noticeKey.value) : '')
 let timer: ReturnType<typeof setTimeout> | undefined
 let revision = 0, active = true
-function reset() { revision++; clearTimeout(timer); state.value = 'idle'; notice.value = '' }
+function reset() { revision++; clearTimeout(timer); state.value = 'idle'; noticeKey.value = null }
 watch(() => props.contentKey, reset)
 onActivated(() => { active = true })
 onDeactivated(() => { active = false; reset() })
@@ -20,27 +22,27 @@ async function copy() {
   if (state.value === 'pending' || props.disabled) return
   const request = ++revision
   clearTimeout(timer)
-  state.value = 'pending'; notice.value = ''
+  state.value = 'pending'; noticeKey.value = null
   try {
     const success = await props.action()
     if (!active || request !== revision) return
     state.value = success ? 'copied' : 'error'
-    notice.value = success ? '已复制' : '复制未完成，请重试'
-    if (success) timer = setTimeout(() => { state.value = 'idle'; notice.value = '' }, 1800)
+    noticeKey.value = success ? 'copied' : 'copyIncomplete'
+    if (success) timer = setTimeout(() => { state.value = 'idle'; noticeKey.value = null }, 1800)
   } catch {
-    if (active && request === revision) { state.value = 'error'; notice.value = '复制未完成，请重试' }
+    if (active && request === revision) { state.value = 'error'; noticeKey.value = 'copyIncomplete' }
   }
 }
 </script>
 
 <template>
-  <button class="u008" :class="{ 'btn-copied-success': state === 'copied' }" type="button" :data-state="state" :data-reduced-motion="reduced" :disabled="disabled" :aria-disabled="state === 'pending' || undefined" :aria-label="state === 'idle' ? label : `${feedback}：${label}`" :aria-busy="state === 'pending'" @click="copy">
+  <button class="u008" :class="{ 'btn-copied-success': state === 'copied' }" type="button" :data-state="state" :data-reduced-motion="reduced" :disabled="disabled" :aria-disabled="state === 'pending' || undefined" :aria-label="state === 'idle' ? label : tUiControls('copyAria', { feedback, label })" :aria-busy="state === 'pending'" @click="copy">
     <span class="u008-icons" aria-hidden="true">
       <ArchiveIcon class="u008-cp" name="copy" /><ArchiveIcon class="u008-ok" name="success" />
       <ArchiveIcon class="u008-wait" name="refresh" /><ArchiveIcon class="u008-error" name="warning" />
     </span>
     <span class="u008-label" aria-hidden="true">
-      <span class="u008-measure">{{ label }}</span><span class="u008-measure">正在复制</span><span class="u008-measure">重试复制</span><span class="u008-measure">已复制</span>
+      <span class="u008-measure">{{ label }}</span><span class="u008-measure">{{ tUiControls('copying') }}</span><span class="u008-measure">{{ tUiControls('retryCopy') }}</span><span class="u008-measure">{{ tUiControls('copied') }}</span>
       <span :key="state" class="u008-feedback">{{ feedback }}</span>
     </span>
     <span class="u008-live" role="status">{{ notice }}</span>

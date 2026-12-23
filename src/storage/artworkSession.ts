@@ -1,4 +1,5 @@
 import { withArtworkMutation } from './artworkMutation.ts'
+import { apiErrorsText } from '../i18n/apiErrors.ts'
 
 /** A document keeps a shared lease before mounting the app. Destructive orphan
  * cleanup requires the only open document, because sessionStorage drafts cannot
@@ -14,7 +15,7 @@ function createArtworkSession(locks: LockManager | undefined) {
 
   function start(): Promise<void> {
     if (held) return held.ready
-    if (!locks) return Promise.reject(new Error('当前环境不支持跨窗口安全清理，请使用本机地址或 HTTPS 并更新浏览器'))
+    if (!locks) return Promise.reject(new Error(apiErrorsText('noCrossWindowCleanup')))
     let enter!: () => void, fail!: (error: unknown) => void, release!: () => void
     const ready = new Promise<void>((resolve, reject) => { enter = resolve; fail = reject })
     const released = new Promise<void>(resolve => { release = resolve })
@@ -48,7 +49,7 @@ function createArtworkSession(locks: LockManager | undefined) {
       await releaseLease()
       try {
         return await locks!.request(ARTWORK_SESSION_LOCK, { mode: 'exclusive', ifAvailable: true }, async lock => {
-          if (!lock) throw new Error('其他绘遇窗口或图片保存操作仍在使用图库，可能含未入册草稿。请先完成保存并关闭其他窗口，再清理；本次未删除图片')
+          if (!lock) throw new Error(apiErrorsText('otherWindowUsingGallery'))
           return work()
         })
       } finally { if (stopVersion === version) await start() }

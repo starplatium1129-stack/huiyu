@@ -5,6 +5,7 @@ import {
 import { isSpeechInputReady, normalizeSpeechInputConfig, type SpeechInputConfig } from '@/utils/speechInputConfig'
 import { useSpeechInputConfig } from '@/composables/useSpeechInputConfig'
 import type { CharacterConfig } from '@/config/characters'
+import { tComposablesChat } from '@/i18n/composablesChat'
 
 interface UseChatSpeechInteractionOptions {
   currentCharacter: Ref<CharacterConfig>
@@ -55,15 +56,15 @@ export function useChatSpeechInteraction({
   const speechButtonText = computed(() => {
     switch (speechState.value) {
       case 'acquiring':
-        return '启动中…'
+        return tComposablesChat('speechStarting')
       case 'capturing':
-        return '松开结束'
+        return tComposablesChat('speechReleaseToFinish')
       case 'recognizing':
-        return '识别中…'
+        return tComposablesChat('speechRecognizing')
       case 'error':
-        return '重试'
+        return tComposablesChat('speechRetry')
       default:
-        return '按住说话'
+        return tComposablesChat('speechHoldToTalk')
     }
   })
 
@@ -116,7 +117,7 @@ export function useChatSpeechInteraction({
 
   function onSpeechSessionEnd(): void {
     speechSession.endSession()
-    speechNotice.value = '已结束连续对话'
+    speechNotice.value = tComposablesChat('continuousChatEnded')
     reconcileAutoListen()
   }
 

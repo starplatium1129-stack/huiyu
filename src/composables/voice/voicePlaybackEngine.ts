@@ -6,6 +6,7 @@ import type { VoicePcmStream } from '../voicePcmStream.ts'
 import type { IrodoriTiming } from './irodoriPauses.ts'
 import { playSystemSpeech, playVoiceAudio, removeAudioSource, type AudioWithSource, type AudioEndReason } from '../voiceSpeechSynthesis.ts'
 import { voiceErrorMessage, type VoiceDelivery } from '../useVoicePreparation.ts'
+import { tComposablesMedia } from '../../i18n/composablesMedia.ts'
 
 // Only WAV blobs are bounded; lightweight /api/tts URLs remain replayable.
 // The backend may synthesize again once its own bounded cache evicts a clip.
@@ -95,11 +96,11 @@ interface QueuedClip extends SynthesizedClip {
 type AudioContextConstructor = new (options?: AudioContextOptions) => AudioContext
 
 function playbackError(reason: AudioEndReason): string {
-  if (reason === 'load-timeout') return '语音生成超时，请点击重播再试。'
-  if (reason === 'play-timeout') return '语音播放超时，请点击重播再试。'
-  if (reason === 'blocked') return '浏览器阻止了声音播放，请点击消息下方的重播。'
-  if (reason === 'load-error') return '语音加载失败，请点击重播再试。'
-  if (reason === 'play-error') return '语音播放中断，请点击重播再试。'
+  if (reason === 'load-timeout') return tComposablesMedia('voiceLoadTimeout')
+  if (reason === 'play-timeout') return tComposablesMedia('voicePlayTimeout')
+  if (reason === 'blocked') return tComposablesMedia('voiceBlocked')
+  if (reason === 'load-error') return tComposablesMedia('voiceLoadError')
+  if (reason === 'play-error') return tComposablesMedia('voicePlayError')
   return ''
 }
 
@@ -224,7 +225,7 @@ export function createVoicePlaybackEngine(options: {
       audio.volume = 1 // The connected GainNode owns volume; avoid applying it twice.
     } catch {
       removeAudioSource(audio)
-      if (!_warnedAnalyser) { _warnedAnalyser = true; onError('浏览器阻止了音频分析，口型同步本次不可用。') }
+      if (!_warnedAnalyser) { _warnedAnalyser = true; onError(tComposablesMedia('voiceAnalyserBlocked')) }
     }
   }
 
@@ -297,7 +298,7 @@ export function createVoicePlaybackEngine(options: {
     // never signalled completion. Don't dispatch the queued tail over it.
     stopForReplay()
     onStatus('')
-    if (reason !== 'cancelled') onError('系统朗读超时，已停止播放。请检查系统语音包后重试。')
+    if (reason !== 'cancelled') onError(tComposablesMedia('voiceSystemTimeout'))
     return true
   }
 
@@ -319,24 +320,24 @@ export function createVoicePlaybackEngine(options: {
         volume,
         onStarted: () => {
           if (sess === getSession() && current === item) {
-            onExpression(item.emotion); onSpeaking(true, item.mid); onStatus('系统朗读中…')
+            onExpression(item.emotion); onSpeaking(true, item.mid); onStatus(tComposablesMedia('voiceSystemSpeaking'))
           }
         },
         onMouth,
         onAudioLevel,
       })
       cancelPlayback = speech.cancel
-      onStatus('系统朗读中…'); notifyActivity()
+      onStatus(tComposablesMedia('voiceSystemSpeaking')); notifyActivity()
       void speech.result.then(reason => {
         if (sess !== getSession() || current !== item) return
         cancelPlayback = null; current = null
         if (systemSpeechInterrupted(reason)) return
         settleReplayTail(reason === 'ended', item)
-        if (reason === 'play-error') onError('系统朗读失败，可在聊天页或控制室「语音配置」切换语音引擎。')
+        if (reason === 'play-error') onError(tComposablesMedia('voiceSystemFailedGuide'))
         if (!queue.length || reason !== 'ended') {
           lastSpokenMid = ''
           stopLipSync()
-          onSpeaking(false, item.mid); onExpression('neutral'); onStatus(hasPending() ? '语音合成中…' : '')
+          onSpeaking(false, item.mid); onExpression('neutral'); onStatus(hasPending() ? tComposablesMedia('voiceSynthesizing') : '')
         }
         pump(sess); prefetch(); notifyActivity()
       })
@@ -349,11 +350,11 @@ export function createVoicePlaybackEngine(options: {
       let prepareNext: ReturnType<typeof setTimeout> | undefined
       currentPcm = stream; observeStream(item)
       cancelPlayback = () => stream.cancel()
-      onStatus('语音合成中…'); notifyActivity()
+      onStatus(tComposablesMedia('voiceSynthesizing')); notifyActivity()
       void stream.play(audioContext, analyser, () => {
         if (sess !== getSession() || currentPcm !== stream) return
         streamStarted = true
-        onExpression(item.emotion); onSpeaking(true, item.mid, stream.speculativeHit); onStatus('播放中…'); startLipSync()
+        onExpression(item.emotion); onSpeaking(true, item.mid, stream.speculativeHit); onStatus(tComposablesMedia('voicePlaying')); startLipSync()
         // Collect as much context as possible while this clip is playing.
         // Only request the next complete sentences if the queue would run dry.
         if (item.timing) void stream.start().then(() => {
@@ -374,7 +375,7 @@ export function createVoicePlaybackEngine(options: {
           return
         }
         streamFailed = true
-        onError('一句配音失败：' + voiceErrorMessage(e))
+        onError(tComposablesMedia('voiceOneLineFailed', { error: voiceErrorMessage(e) }))
       })
         .finally(() => {
           clearTimeout(prepareNext)
@@ -384,7 +385,7 @@ export function createVoicePlaybackEngine(options: {
           if (!degradedToFull) settleReplayTail(!streamFailed, item)
           if (!queue.length && !degradedToFull) {
             lastSpokenMid = ''
-            onSpeaking(false, item.mid); onExpression('neutral'); onStatus(hasPending() ? '语音合成中…' : '')
+            onSpeaking(false, item.mid); onExpression('neutral'); onStatus(hasPending() ? tComposablesMedia('voiceSynthesizing') : '')
           }
           pump(sess); prefetch(); notifyActivity()
         })
@@ -409,11 +410,11 @@ export function createVoicePlaybackEngine(options: {
   function playWhole(item: QueuedClip, sess: number) {
     const audio = item.audio || createAudio(item.url)
     currentAudio = audio; attachAnalyser(audio)
-    onStatus('语音合成中…'); notifyActivity()
+    onStatus(tComposablesMedia('voiceSynthesizing')); notifyActivity()
     const playback = playVoiceAudio(audio, {
       loadTimeoutMs: item.source?.delivery.engineId === IRODORI_ENGINE ? IRODORI_REQUEST_TIMEOUT_MS : undefined,
-      onStarted: () => { if (sess === getSession() && currentAudio === audio) { onExpression(item.emotion); onSpeaking(true, item.mid); onStatus('播放中…'); startLipSync() } },
-      onSlow: extension => { if (sess === getSession() && currentAudio === audio) onStatus(extension === 1 ? '语音生成较慢，继续等待…' : '语音生成很慢，还在排队…') },
+      onStarted: () => { if (sess === getSession() && currentAudio === audio) { onExpression(item.emotion); onSpeaking(true, item.mid); onStatus(tComposablesMedia('voicePlaying')); startLipSync() } },
+      onSlow: extension => { if (sess === getSession() && currentAudio === audio) onStatus(extension === 1 ? tComposablesMedia('voiceSlowWait') : tComposablesMedia('voiceVerySlowWait')) },
     })
     cancelPlayback = playback.cancel
     void playback.result.then(async reason => {
@@ -421,7 +422,7 @@ export function createVoicePlaybackEngine(options: {
       // Media elements do not expose an HTTP 409. Verify that this turn
       // still owns the selected engine before requesting a second copy.
       if (reason === 'load-error' && item.retryLeft !== 0) {
-        onStatus('正在核对当前语音方式…')
+        onStatus(tComposablesMedia('voiceCheckingMode'))
         await options.refreshAvailability()
         if (sess !== getSession() || currentAudio !== audio) return
       }
@@ -431,7 +432,7 @@ export function createVoicePlaybackEngine(options: {
       // that already started must never be synthesized and spoken from the top.
       if (reason === 'load-error' && item.retryLeft !== 0) {
         stopLipSync()
-        onStatus('语音加载失败，重试…')
+        onStatus(tComposablesMedia('voiceLoadRetry'))
         queue.unshift({ ...item, audio: undefined, retryLeft: (item.retryLeft ?? 1) - 1 })
       } else {
         if (reason === 'ended') rememberEnd(item.mid, item.timing)
@@ -441,7 +442,7 @@ export function createVoicePlaybackEngine(options: {
         if (!queue.length || reason !== 'ended') {
           lastSpokenMid = ''
           stopLipSync()
-          onSpeaking(false, item.mid); onExpression('neutral'); onStatus(hasPending() ? '语音合成中…' : '')
+          onSpeaking(false, item.mid); onExpression('neutral'); onStatus(hasPending() ? tComposablesMedia('voiceSynthesizing') : '')
         }
       }
       pump(sess); prefetch(); notifyActivity()
@@ -490,7 +491,7 @@ export function createVoicePlaybackEngine(options: {
     for (const clip of clips) {
       if (!ownsReplay()) return false
       if (clip.speechText) {
-        onSpeaking(false); onExpression('neutral'); stopLipSync(); onStatus('重播系统朗读…'); notifyActivity()
+        onSpeaking(false); onExpression('neutral'); stopLipSync(); onStatus(tComposablesMedia('voiceReplayingSystem')); notifyActivity()
         const speech = playSystemSpeech({
           text: clip.speechText,
           voice: clip.speechVoice || 'nene',
@@ -498,7 +499,7 @@ export function createVoicePlaybackEngine(options: {
           volume,
           onStarted: () => {
             if (ownsReplay()) {
-              onExpression(clip.emotion || 'neutral'); onSpeaking(true, mid); onStatus('重播中…')
+              onExpression(clip.emotion || 'neutral'); onSpeaking(true, mid); onStatus(tComposablesMedia('voiceReplaying'))
             }
           },
           onMouth,
@@ -509,7 +510,7 @@ export function createVoicePlaybackEngine(options: {
         if (!ownsReplay()) return false
         cancelReplay = null
         if (systemSpeechInterrupted(reason)) return false
-        if (reason !== 'ended') { succeeded = false; if (reason === 'play-error') onError('系统朗读失败。'); break }
+        if (reason !== 'ended') { succeeded = false; if (reason === 'play-error') onError(tComposablesMedia('voiceSystemFailed')); break }
         continue
       }
       const wait = speechDeadline(mid, clip.timing) - performance.now() - (clip.timing?.leadingMs ?? 0)
@@ -526,11 +527,11 @@ export function createVoicePlaybackEngine(options: {
       audio.src = resolveRuntimeUrl(clip.url)
       const release = replayCache.pin(clip)
       replayAudio = audio; attachAnalyser(audio)
-      onSpeaking(false); onExpression('neutral'); stopLipSync(); onStatus('正在加载重播语音…'); notifyActivity()
+      onSpeaking(false); onExpression('neutral'); stopLipSync(); onStatus(tComposablesMedia('voiceReplayLoading')); notifyActivity()
       const playback = playVoiceAudio(audio, {
         loadTimeoutMs: clip.source?.delivery.engineId === IRODORI_ENGINE ? IRODORI_REQUEST_TIMEOUT_MS : undefined,
-        onStarted: () => { if (ownsReplay() && replayAudio === audio) { onExpression(clip.emotion || 'neutral'); onSpeaking(true, mid); onStatus('重播中…'); startLipSync() } },
-        onSlow: () => { if (ownsReplay() && replayAudio === audio) onStatus('重播语音加载较慢，继续等待…') },
+        onStarted: () => { if (ownsReplay() && replayAudio === audio) { onExpression(clip.emotion || 'neutral'); onSpeaking(true, mid); onStatus(tComposablesMedia('voiceReplaying')); startLipSync() } },
+        onSlow: () => { if (ownsReplay() && replayAudio === audio) onStatus(tComposablesMedia('voiceReplaySlowWait')) },
         onCleanup: release,
       })
       cancelReplay = playback.cancel
@@ -539,7 +540,7 @@ export function createVoicePlaybackEngine(options: {
       // A replay URL may now refer to an obsolete voice configuration.
       // Recheck it without resending the old text or retrying recorded blobs.
       if (reason === 'load-error' && !clip.url.startsWith('blob:')) {
-        onStatus('正在核对重播声线…')
+        onStatus(tComposablesMedia('voiceReplayChecking'))
         await options.refreshAvailability()
         if (!ownsReplay()) return false
       }
@@ -549,7 +550,7 @@ export function createVoicePlaybackEngine(options: {
     }
     if (!ownsReplay()) return false
     replayClips = null; replayAudio = null; onSpeaking(false, mid); onExpression('neutral')
-    onStatus(hasPending() ? '语音合成中…' : ''); stopLipSync()
+    onStatus(hasPending() ? tComposablesMedia('voiceSynthesizing') : ''); stopLipSync()
     const last = queue.at(-1)?.recorded
     const result = succeeded && last ? new Promise<boolean>(resolve => { replayTail = { last, resolve } }) : succeeded
     pump(rs); prefetch(); notifyActivity()

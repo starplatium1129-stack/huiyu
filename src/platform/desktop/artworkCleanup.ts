@@ -1,4 +1,5 @@
 import { nextTick } from 'vue'
+import { tPlatformRuntime } from '../../i18n/platformRuntime'
 import { installArtworkCleanupCoordinator, startArtworkSession, stopArtworkSession } from '../../storage/artworkSession'
 import { collectImageReferences } from '../../storage/artworkMutation'
 import { readSessionImageReferences } from '../../utils/localImageReferences'
@@ -13,7 +14,7 @@ const COORDINATOR = 'huiyu:desktop-artwork-cleanup'
 const INPUT_EVENTS = ['beforeinput', 'input', 'change', 'click', 'dblclick', 'pointerdown', 'mousedown', 'keydown', 'keyup', 'submit', 'paste', 'cut', 'drop', 'wheel']
 type Message = { type: 'pause' | 'ack' | 'resume'; requestId: string; scope: string; participant?: string; references?: string[]; error?: string; deadlineAt?: number }
 type Paused = { request: Message; timer: ReturnType<typeof setTimeout>; stopping?: Promise<void>; restoring?: Promise<void> }
-const busyMessage = '其他绘遇窗口仍有未保存编辑或进行中的操作，请先完成保存再清理；本次未删除图片'
+const busyMessage = tPlatformRuntime('dcOtherWindowEditing')
 type Options = { isBusy: () => boolean; waitForSync?: () => Promise<unknown> }
 function identity() {
   const state = getDesktopRuntime(), bootstrap = state.bootstrap
@@ -68,7 +69,7 @@ async function installScope(selected: NonNullable<ReturnType<typeof identity>>, 
   const compositionStart = () => { composing = true }, compositionEnd = () => { composing = false }
   function check() {
     const current = identity()
-    if (current?.scope !== selected!.scope || current.role !== selected!.role || disposed) throw new Error('桌面连接已变化，请重新读取后清理')
+    if (current?.scope !== selected!.scope || current.role !== selected!.role || disposed) throw new Error(tPlatformRuntime('dcDesktopConnChanged'))
   }
   function guard() {
     check(); assertMigrationWritable()
@@ -140,9 +141,9 @@ async function installScope(selected: NonNullable<ReturnType<typeof identity>>, 
       setArtworkCleanupPhase('preparing')
       const requestId = crypto.randomUUID(), epoch = new AbortController()
       activeRequest = requestId
-      cancelCleanup = () => epoch.abort(new Error('已取消清理'))
+      cancelCleanup = () => epoch.abort(new Error(tPlatformRuntime('dcCleanupCancelled')))
       const combined = signal ? AbortSignal.any([signal, epoch.signal]) : epoch.signal
-      const removeRuntime = onDesktopRuntime(() => { if (identity()?.scope !== selected.scope) epoch.abort(new Error('桌面连接已变化，请重新读取后清理')) })
+      const removeRuntime = onDesktopRuntime(() => { if (identity()?.scope !== selected.scope) epoch.abort(new Error(tPlatformRuntime('dcDesktopConnChanged'))) })
       const references = new Set<string>()
       try {
         const held = await locks.query(), prefix = REGISTRY + selected.scope + ':'

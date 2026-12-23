@@ -1,6 +1,7 @@
 import { storySummaryBatch } from '@/utils/chatStorySummaryBatch'
 import type { ChatMessage, ChatProvider } from '@/composables/chat/chatStorageState'
 import type { useChatStorage } from '@/composables/chat/useChatStorage'
+import { tComposablesChatLazy } from '@/i18n/composablesChatLazy'
 
 export interface AutoSummaryRequestContext {
   provider: ChatProvider
@@ -63,10 +64,10 @@ export async function runAutoSummarize(params: {
     await write.receipt.confirm()
   } catch {
     if (signal.aborted || !isCurrent()) return
-    const rejected = '本机未保存本次自动摘要，下次对话后将重试。'
+    const rejected = tComposablesChatLazy('autoSummaryNotSavedRetryNext')
     if (write.receipt.retired) setLastError(rejected)
     else {
-      setLastError('前情提要保存尚未确认，请检查本机资料保存状态。')
+      setLastError(tComposablesChatLazy('recapSaveUnconfirmed'))
       onRecoveryListener(write.receipt.onSettled(() => {
         if (isCurrent()) setLastError(write.receipt.retired ? rejected : '')
       }))
@@ -77,7 +78,7 @@ export async function runAutoSummarize(params: {
   const confirmed = getStorySummary(charId, completedBranchId)
   if (!confirmed.autoEnabled || confirmed.text !== write.entry.text || confirmed.summarizedThroughMid !== batch.throughMid) return
   setLastError('')
-  setError('已自动滚动更新前情提要。', 'info', 2500)
+  setError(tComposablesChatLazy('recapAutoUpdated'), 'info', 2500)
 }
 
 export async function runIllustrateMessage(params: {

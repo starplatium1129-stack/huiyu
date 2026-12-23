@@ -1,4 +1,5 @@
 import { readPsd, type Layer } from 'ag-psd'
+import { tAnime25d } from '../i18n/anime25d'
 import {
   ATLAS_PADDING,
   EditorDocument,
@@ -278,13 +279,13 @@ export function buildIkiFromPsd(buffer: ArrayBuffer): IkiBuildResult {
   const width = psd.width
   const height = psd.height
   if (!width || !height) {
-    throw new Error('PSD 画布尺寸无效，无法解析。')
+    throw new Error(tAnime25d('psdInvalidSize'))
   }
 
   const rawLayers: RawLayerEntry[] = []
   collectVisibleLayers(psd.children, 1, rawLayers)
   if (!rawLayers.length) {
-    throw new Error('这份 PSD 中没有可用的可见像素图层。')
+    throw new Error(tAnime25d('psdNoVisibleLayers'))
   }
 
   return buildIkiFromLayers(width, height, rawLayers, 'psd')
@@ -347,19 +348,22 @@ export function buildIkiFromLayers(
   if (!roleBuffers.has('arm_R')) roleBuffers.delete('forearm_pose_R')
   if (!roleBuffers.has('hair_front')) {
     if (roleBuffers.has('hair_side_L') || roleBuffers.has('hair_side_R')) {
-      warnings.push('缺少 hair_front 图层，侧发图层已跳过。')
+      warnings.push(tAnime25d('warnMissingHairFront'))
       roleBuffers.delete('hair_side_L')
       roleBuffers.delete('hair_side_R')
     }
   }
 
   const missing: string[] = []
-  if (!roleBuffers.has('face')) missing.push('face（脸部）')
-  if (!roleBuffers.has('eye_L')) missing.push('eye_L（左眼）')
-  if (!roleBuffers.has('eye_R')) missing.push('eye_R（右眼）')
-  if (!roleBuffers.has('mouth') && !hasLipSet) missing.push('mouth（嘴巴）')
+  if (!roleBuffers.has('face')) missing.push(tAnime25d('layerFace'))
+  if (!roleBuffers.has('eye_L')) missing.push(tAnime25d('layerEyeL'))
+  if (!roleBuffers.has('eye_R')) missing.push(tAnime25d('layerEyeR'))
+  if (!roleBuffers.has('mouth') && !hasLipSet) missing.push(tAnime25d('layerMouth'))
   if (missing.length) {
-    throw new Error(`${sourceKind === 'psd' ? 'PSD' : '拆件包'}缺少 Iki 必需图层：${missing.join('、')}。请补齐图层，或直接导入 .iki 模型。`)
+    throw new Error(tAnime25d('missingRequiredLayers', {
+      source: sourceKind === 'psd' ? tAnime25d('sourcePsd') : tAnime25d('sourceRig'),
+      layers: missing.join('、'),
+    }))
   }
 
   const measurer = createLayerSetMeasurer({ width, height })
@@ -373,7 +377,7 @@ export function buildIkiFromLayers(
 
   if (!measuredByRole.has('face') || !measuredByRole.has('eye_L') || !measuredByRole.has('eye_R')
     || (!measuredByRole.has('mouth') && !(measuredByRole.has('mouth_inner') && measuredByRole.has('lip_lower') && measuredByRole.has('lip_upper')))) {
-    throw new Error('必需图层（face / eye_L / eye_R / mouth）存在空白像素，无法自动绑骨。')
+    throw new Error(tAnime25d('emptyRequiredLayer'))
   }
 
   const measurement = measurer.finish()
@@ -385,14 +389,14 @@ export function buildIkiFromLayers(
   }
   const layout = packAtlas(atlasSources, ATLAS_PADDING, MAX_ATLAS_SIDE)
   if (layout.pageWidth > MAX_ATLAS_SIDE || layout.pageHeight > MAX_ATLAS_SIDE) {
-    throw new Error(`图层纹理图集尺寸超出 ${MAX_ATLAS_SIDE}px 上限，请先缩小 PSD 分辨率后再导入。`)
+    throw new Error(tAnime25d('psdAtlasOverflow', { maxSide: MAX_ATLAS_SIDE }))
   }
 
   const atlasCanvas = document.createElement('canvas')
   atlasCanvas.width = layout.pageWidth
   atlasCanvas.height = layout.pageHeight
   const ctx = atlasCanvas.getContext('2d')
-  if (!ctx) throw new Error('无法创建 2D 画布以打包纹理图集。')
+  if (!ctx) throw new Error(tAnime25d('psdCanvasFailed'))
 
   const assignments: AtlasAssignment[] = []
   const page = { width: layout.pageWidth, height: layout.pageHeight }
@@ -424,7 +428,11 @@ export function buildIkiFromLayers(
 
   if (skippedNames.length) {
     const sample = skippedNames.slice(0, 4).join('、')
-    warnings.push(`已忽略 ${skippedNames.length} 个未匹配图层（${sample}${skippedNames.length > 4 ? ' 等' : ''}）。`)
+    warnings.push(tAnime25d('warnSkippedLayers', {
+      count: skippedNames.length,
+      sample,
+      more: skippedNames.length > 4 ? tAnime25d('warnSkippedMore') : '',
+    }))
   }
 
   return {

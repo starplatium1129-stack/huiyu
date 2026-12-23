@@ -12,6 +12,7 @@ import { scheduleBackgroundSteps } from './utils/taskScheduler'
 import { installDesktopZoom } from './composables/useDesktopZoom'
 import { contentMotion, installContentMotion } from './directives/contentMotion'
 import { shellText } from './i18n/shell'
+import { preloadLocaleBook, preloadRouteLocales, uiLocale } from './i18n/runtime'
 
 
 // 入口只加载主题、utilities 和跨页面材质。场景卡片、色彩卡和查看器
@@ -108,6 +109,18 @@ void (async () => {
     startArtworkSession().catch(error => console.warn('作品清理保护不可用', error)),
   ])
   if (!router || disposed) return
+  // Prevent first-frame flash of Chinese fallback when booting in en or ja.
+  if (uiLocale.value !== 'zh-CN') {
+    const initialName = typeof router.currentRoute.value.name === 'string' ? router.currentRoute.value.name : ''
+    await Promise.race([
+      Promise.allSettled([
+        preloadLocaleBook(shellText),
+        initialName ? preloadRouteLocales(initialName) : Promise.resolve(),
+      ]),
+      new Promise<void>(resolve => setTimeout(resolve, 1500)),
+    ])
+    if (disposed) return
+  }
   root = shell.default
   app.mount('#app')
   // Native companion controls and provider wiring are not speculative: don't

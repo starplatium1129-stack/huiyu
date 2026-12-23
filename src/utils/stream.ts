@@ -1,6 +1,7 @@
 import type { ChatEmotion } from './emotionRuntime'
 import { stripChatMarkupForSpeech } from './chatMessageFormat'
 import { createStreamLineReader } from './streamLines'
+import { tUtilsDrawing } from '../i18n/utilsDrawing.ts'
 
 /**
  * 情绪标签协议解析（纯 TS，无 DOM）。
@@ -149,7 +150,7 @@ function parseChatStreamEvent(value: unknown): ChatStreamEvent | null {
   }
 }
 
-const EMOTION_NEGATION = '(?:不|没|别|没有|并不|不会|不用|不必|无需|不要|从不|毫不)(?:太|再|那么|这么|有点|有些|觉得|感到|是|算){0,2}'
+const EMOTION_NEGATION = '(?:不|没|别|没有|并不|不会|不用|不必|无需|不要|从不|毫不)(?:太|再|那么|这么|有点|有些|觉得|感到|是|算){0,2}' // i18n-ignore: Chinese emotion negation regex
 const NEGATED_SHY = new RegExp(`${EMOTION_NEGATION}(?:害羞|羞涩|羞怯|羞赧|脸红|红着脸|红了脸|羞红|面红耳赤)`, 'g')
 const NEGATED_HAPPY = new RegExp(`${EMOTION_NEGATION}(?:开心|高兴|快乐|兴奋|雀跃|大笑|笑起来|笑出声|笑我|笑)`, 'g')
 const NEGATED_SAD = new RegExp(`${EMOTION_NEGATION}(?:难过|伤心|寂寞|失落|委屈|哭|对不起|抱歉)`, 'g')
@@ -402,8 +403,8 @@ async function errorFromResponse(response: Response, fallback: string): Promise<
 }
 
 export async function parseNdjsonResponse(response: Response, onEvent: (event: ChatStreamEvent) => Promise<void> | void): Promise<void> {
-  if (!response.ok) throw await errorFromResponse(response, '聊天请求失败')
-  if (!response.body || typeof response.body.getReader !== 'function') throw new Error('当前浏览器不支持流式聊天')
+  if (!response.ok) throw await errorFromResponse(response, tUtilsDrawing('streamChatFailed'))
+  if (!response.body || typeof response.body.getReader !== 'function') throw new Error(tUtilsDrawing('streamNotSupported'))
   const reader = response.body.getReader()
   const decoder = new TextDecoder()
   const lines = createStreamLineReader()
@@ -414,15 +415,15 @@ export async function parseNdjsonResponse(response: Response, onEvent: (event: C
   const consume = async (line: string) => {
     if (!line.trim()) return
     let parsed: unknown
-    try { parsed = JSON.parse(line) } catch { throw new Error('聊天流返回了无效数据') }
+    try { parsed = JSON.parse(line) } catch { throw new Error(tUtilsDrawing('streamInvalidData')) }
     if (isRecord(parsed) && parsed.type === 'error') {
       const code = typeof parsed.code === 'string' ? parsed.code : ''
-      const message = typeof parsed.error === 'string' && parsed.error ? parsed.error : '聊天流中断'
+      const message = typeof parsed.error === 'string' && parsed.error ? parsed.error : tUtilsDrawing('streamInterrupted')
       throw Object.assign(new Error(message), code ? { code } : {},
         isRecord(parsed.upstream) ? { upstream: parsed.upstream } : {})
     }
     const event = parseChatStreamEvent(parsed)
-    if (!event) throw new Error('聊天流返回了无效事件')
+    if (!event) throw new Error(tUtilsDrawing('streamInvalidEvent'))
     if (event.type === 'done') sawTerminal = true
     await onEvent(event)
   }
@@ -437,7 +438,7 @@ export async function parseNdjsonResponse(response: Response, onEvent: (event: C
       if (result.done) break
     }
     if (!sawTerminal) await consume(lines.takeTail(decoder.decode()))
-    if (!sawTerminal) throw new Error('聊天流意外中断（未收到完成事件）')
+    if (!sawTerminal) throw new Error(tUtilsDrawing('streamUnexpectedEnd'))
   } finally {
     // 完成事件或消费失败后立即释放连接，不等待服务端继续关闭流。
     void reader.cancel().catch(() => {})

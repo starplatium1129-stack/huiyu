@@ -6,6 +6,7 @@
  */
 
 import { imageMediaSession } from '@/platform/imageMediaSession'
+import { tStudioLiveBridge } from '../i18n/studioLiveBridge.ts'
 
 export type StudioLiveEvent =
   | {
@@ -72,7 +73,7 @@ export function takeStudioRoomHandoff(character?: string): StudioRoomHandoff | n
       character: typeof parsed.character === 'string' ? parsed.character : '',
       image: {
         path: parsed.image.path,
-        name: typeof parsed.image.name === 'string' ? parsed.image.name : '画室成片',
+        name: typeof parsed.image.name === 'string' ? parsed.image.name : tStudioLiveBridge('liveArtworkFallback'),
         ...(typeof parsed.image.imageId === 'string' ? { imageId: parsed.image.imageId } : {}),
       },
       ...(typeof parsed.sceneTitle === 'string' && parsed.sceneTitle ? { sceneTitle: parsed.sceneTitle } : {}),
@@ -163,55 +164,55 @@ export function buildStudioReactionLine(activeChar: string, event: StudioLiveEve
   if (event.kind === 'inspiration-rolled') {
     if (activeChar === 'nene') {
       return pick([
-        '灵感笔记翻到新点子啦？快画出来给我看看！',
-        '这个组合听起来很有意思呢，我在这边等你出图哦。',
+        tStudioLiveBridge('liveNeneIdea1'),
+        tStudioLiveBridge('liveNeneIdea2'),
       ])
     }
     if (activeChar === 'natsume') {
       return pick([
-        '我的灵感笔记派上用场了？选好就动笔吧。',
-        '唔，这次抽到的氛围不错，很期待成片。',
+        tStudioLiveBridge('liveNatsumeIdea1'),
+        tStudioLiveBridge('liveNatsumeIdea2'),
       ])
     }
     return pick([
-      '抽到新灵感了，试试把它画出来吧！',
-      '这组灵感配方看起来不错，期待新画面。',
+      tStudioLiveBridge('liveOtherIdea1'),
+      tStudioLiveBridge('liveOtherIdea2'),
     ])
   }
 
   if (event.refined) {
     if (activeChar === 'nene') {
       return pick([
-        `${scene ? `${scene}的` : ''}精修完成啦，细节一下子精致了好多！`,
-        '哇，精修升格之后的光影和质感好漂亮！',
+        scene ? tStudioLiveBridge('liveNeneRefineScene', { scene }) : tStudioLiveBridge('liveNeneRefinePlain'),
+        tStudioLiveBridge('liveNeneRefine2'),
       ])
     }
     if (activeChar === 'natsume') {
       return pick([
-        `${scene ? `${scene}` : '这张图'}精修得很干净，比草稿更有味道了。`,
-        '细节提上来了，这张值得收进作品册。',
+        scene ? tStudioLiveBridge('liveNatsumeRefineScene', { scene }) : tStudioLiveBridge('liveNatsumeRefinePlain'),
+        tStudioLiveBridge('liveNatsumeRefine2'),
       ])
     }
     return pick([
-      `${scene ? `${scene}` : '作品'}精修升格完成啦，快去看看细节！`,
-      '精修后的成片已经就绪，效果很棒。',
+      scene ? tStudioLiveBridge('liveOtherRefineScene', { scene }) : tStudioLiveBridge('liveOtherRefinePlain'),
+      tStudioLiveBridge('liveOtherRefine2'),
     ])
   }
 
   if (activeChar === 'nene') {
     return pick([
-      `${scene || '新的一幕'}画好啦！要不要先收进作品册？`,
-      `出图完成～${scene ? `${scene}的氛围` : '这次的光影'}我好喜欢！`,
+      scene ? tStudioLiveBridge('liveNeneGenScene', { scene }) : tStudioLiveBridge('liveNeneGenPlain'),
+      scene ? tStudioLiveBridge('liveNeneGen2Scene', { scene }) : tStudioLiveBridge('liveNeneGen2Plain'),
     ])
   }
   if (activeChar === 'natsume') {
     return pick([
-      `${scene || '新成片'}出来了，构图和气氛都挺顺眼。`,
-      `刚画好的${scene || '这一张'}不错，要带进房间聊聊吗？`,
+      scene ? tStudioLiveBridge('liveNatsumeGenScene', { scene }) : tStudioLiveBridge('liveNatsumeGenPlain'),
+      scene ? tStudioLiveBridge('liveNatsumeGen2Scene', { scene }) : tStudioLiveBridge('liveNatsumeGen2Plain'),
     ])
   }
   return pick([
-    `${scene || '新画面'}已经画好了，快回画室看看吧。`,
-    `画室刚完成${scene || '一张新作品'}，要不要收进作品册？`,
+    scene ? tStudioLiveBridge('liveOtherGenScene', { scene }) : tStudioLiveBridge('liveOtherGenPlain'),
+    scene ? tStudioLiveBridge('liveOtherGen2Scene', { scene }) : tStudioLiveBridge('liveOtherGen2Plain'),
   ])
 }

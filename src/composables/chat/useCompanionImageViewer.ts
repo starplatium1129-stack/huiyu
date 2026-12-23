@@ -6,6 +6,7 @@ import { isRuntimeResultPath } from '@/application/artwork/taskResultIdentity'
 import { onDesktopRuntime } from '@/platform/desktop/runtime'
 import { useOriginalImage } from '../useOriginalImage'
 import { imageMediaSession as mediaSession } from '@/platform/imageMediaSession'
+import { tComposablesCompanionLazy } from '@/i18n/composablesCompanionLazy'
 
 const DRAG_THRESHOLD_PX = 4
 const VIEWPORT_PADDING_PX = 8
@@ -86,7 +87,7 @@ export function useDraggableDialog(
 
   function recenter() {
     reset()
-    announce('预览窗口已居中')
+    announce(tComposablesCompanionLazy('previewCentered'))
   }
 
   function shouldIgnoreBackdropClick() {
@@ -168,10 +169,10 @@ export function useDraggableDialog(
     }
     const step = event.shiftKey ? 64 : 24
     let dx = 0, dy = 0, label = ''
-    if (event.key === 'ArrowLeft') { dx = -step; label = '预览窗口已向左移动' }
-    else if (event.key === 'ArrowRight') { dx = step; label = '预览窗口已向右移动' }
-    else if (event.key === 'ArrowUp') { dy = -step; label = '预览窗口已向上移动' }
-    else if (event.key === 'ArrowDown') { dy = step; label = '预览窗口已向下移动' }
+    if (event.key === 'ArrowLeft') { dx = -step; label = tComposablesCompanionLazy('previewMovedLeft') }
+    else if (event.key === 'ArrowRight') { dx = step; label = tComposablesCompanionLazy('previewMovedRight') }
+    else if (event.key === 'ArrowUp') { dy = -step; label = tComposablesCompanionLazy('previewMovedUp') }
+    else if (event.key === 'ArrowDown') { dy = step; label = tComposablesCompanionLazy('previewMovedDown') }
     else return
     event.preventDefault()
     const rect = dialog.value.getBoundingClientRect()
@@ -231,7 +232,7 @@ export function useCompanionImageMedia(isActive: () => boolean, onSessionChange:
     // A generated task can still own its result after the optional album alias is gone.
     if (!blob && isRuntimeResultPath(image.path)) blob = await fetchRuntimeResult(image.path, signal)
     signal.throwIfAborted()
-    if (!blob?.size || !blob.type.startsWith('image/')) throw new Error('图片暂时无法读取')
+    if (!blob?.size || !blob.type.startsWith('image/')) throw new Error(tComposablesCompanionLazy('imageTempUnreadable'))
     return blob
   }
 
@@ -311,7 +312,7 @@ export function useCompanionImageMedia(isActive: () => boolean, onSessionChange:
   function originalFailed() {
     if (!originalUrl.value) return
     releaseOriginal()
-    originalError.value = '原图暂时无法显示，请重新读取。'
+    originalError.value = tComposablesCompanionLazy('originalDisplayFailed')
   }
   function release() { releaseThumbnails(); releaseOriginal(); rejectedThumbnails.clear() }
   let session = mediaSession()

@@ -1,4 +1,11 @@
 <script setup lang="ts">
+import {
+  localizeBlueprintDescription,
+  localizeBlueprintLocation,
+  localizeBlueprintTitle,
+  localizeOutfitName,
+  localizeSceneCategory,
+} from '@/i18n/dataDisplay'
 import { popularPickersText as t } from '@/i18n/popularPickers'
 import { computed, nextTick, ref, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -33,7 +40,9 @@ function retry() {
   emit('retry')
 }
 function outfitLabel(blueprint: SceneBlueprint): string {
-  return blueprint.outfitId ? props.outfitNames?.[blueprint.outfitId] || '' : ''
+  if (!blueprint.outfitId) return ''
+  const fallback = props.outfitNames?.[blueprint.outfitId] || ''
+  return localizeOutfitName(blueprint.characterId, blueprint.outfitId, fallback)
 }
 watch([() => props.dataReady, () => props.loading, () => props.error, () => props.pool], async () => {
   const region = results.value, origin = document.activeElement
@@ -52,7 +61,7 @@ const categoryChips = computed(() => {
       const adult = name === '成人'
       return {
         id: name,
-        label: adult ? t('adultCategory') : name,
+        label: adult ? t('adultCategory') : localizeSceneCategory(name),
         count: props.pool.filter(bp => (bp.adult ? '成人' : bp.category) === name).length,
         adult,
       }
@@ -103,17 +112,17 @@ const categoryChips = computed(() => {
           :aria-pressed="props.selectedBlueprintId === blueprint.id"
           @click="emit('select', blueprint)">
           <span class="blueprint-card-head">
-            <span class="blueprint-title">{{ blueprint.title }}</span>
+            <span class="blueprint-title">{{ localizeBlueprintTitle(blueprint.id, blueprint.title) }}</span>
             <span class="blueprint-badges">
               <span v-if="blueprint.adult" class="blueprint-rating-pill">R18</span>
               <span v-if="props.selectedBlueprintId === blueprint.id" class="blueprint-check-pill" aria-hidden="true"><ArchiveIcon name="success" class="blueprint-check" /></span>
             </span>
           </span>
-          <span class="blueprint-desc">{{ blueprint.description }}</span>
+          <span class="blueprint-desc">{{ localizeBlueprintDescription(blueprint.id, blueprint.description) }}</span>
           <span class="blueprint-meta">
-            <span class="blueprint-tag">{{ blueprint.category }}</span>
+            <span class="blueprint-tag">{{ localizeSceneCategory(blueprint.category) }}</span>
             <span v-if="outfitLabel(blueprint)" class="blueprint-tag blueprint-outfit"><ArchiveIcon name="wardrobe" class="blueprint-outfit-icon" aria-hidden="true" />{{ outfitLabel(blueprint) }}</span>
-            <span v-if="blueprintContext(blueprint).source === 'location'" class="blueprint-tag">{{ blueprintContext(blueprint).text }}</span>
+            <span v-if="blueprintContext(blueprint).source === 'location'" class="blueprint-tag">{{ localizeBlueprintLocation(blueprint.id, blueprintContext(blueprint).text) }}</span>
             <span class="blueprint-size">{{ blueprint.recommendedSize.replace('x', ' × ') }}</span>
           </span>
         </button>

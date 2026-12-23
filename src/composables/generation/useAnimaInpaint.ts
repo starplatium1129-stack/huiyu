@@ -7,6 +7,7 @@ import type { InpaintSubmissionSnapshot } from './animaInpaintSubmit'
 import { automaticMaskBlocker, nativeAnimaRequestBlocker } from './animaRequest'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import type { SubscribeRuntimeChange } from '@/platform/desktop/connection'
+import { tComposablesGeneration } from '@/i18n/composablesGeneration'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
 type AnimaSession = ReturnType<typeof useAnimaSession>
@@ -51,13 +52,13 @@ export function useAnimaInpaint(deps: AnimaInpaintDeps) {
   function cancelInpaintPreparation(silent = false): boolean {
     if (!controller) return false
     controller.abort(); controller = null; preparing.value = false
-    if (!silent) pb.flash('已取消换装准备')
+    if (!silent) pb.flash(tComposablesGeneration('uaiCancelledPrep'))
     return true
   }
   function invalidatePreparation() {
     if (!controller || preparedMediaSession === imageMediaSession()) return
     cancelInpaintPreparation(true)
-    pb.flash('图片连接已变化，请重新确认后换装')
+    pb.flash(tComposablesGeneration('uaiConnChanged'))
   }
   const stopRuntime = deps.subscribeRuntime(invalidatePreparation)
   watch(imageMediaSession, invalidatePreparation, { flush: 'sync' })
@@ -81,13 +82,13 @@ export function useAnimaInpaint(deps: AnimaInpaintDeps) {
   async function handleInpaintSubmit(payload: InpaintSubmitPayload) {
     if (disposed || controller || ['submitting', 'running', 'cancelling'].includes(deps.animaState.value.phase)) return
     if (drawEngine.value !== 'anima') {
-      pb.flash('局部换装目前专属于 Anima 引擎')
+      pb.flash(tComposablesGeneration('uaiAnimaOnly'))
       return
     }
     const maskBlocker = payload.editMode !== 'whole' && !payload.maskBlob && automaticMaskBlocker(deps.animaState.value)
     if (maskBlocker) { pb.flash(maskBlocker); return }
     const submission = deps.captureAnimaSubmission()
-    if (!submission || submission.family !== 'anima') { pb.flash('当前 Anima 配方尚未就绪，请重新确认后换装'); return }
+    if (!submission || submission.family !== 'anima') { pb.flash(tComposablesGeneration('uaiRecipeNotReady')); return }
     const nativeBlocker = deps.animaState.value.provider === 'native' && nativeAnimaRequestBlocker(deps.animaState.value.models, submission.request)
     if (nativeBlocker) { pb.flash(nativeBlocker); return }
     submission.context = { ...submission.context, parentId: payload.sourceHistoryId }
@@ -115,7 +116,7 @@ export function useAnimaInpaint(deps: AnimaInpaintDeps) {
     } catch (error: unknown) {
       if (!current()) return
       const message = error instanceof Error ? error.message : String(error)
-      pb.flash(`换装失败：${message}`)
+      pb.flash(tComposablesGeneration('uaiFailed', { error: message }))
     } finally {
       if (controller === active) { controller = null; preparing.value = false }
     }

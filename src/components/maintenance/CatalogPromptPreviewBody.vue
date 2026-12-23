@@ -16,6 +16,7 @@ import { sceneDirectorSources } from '@/utils/promptPrimitives'
 import { artistStyleProse, artistTagsForEngine } from '@/config/artistStyles'
 import { COLOR_MOODS, EMOTION } from '@/config/promptConstants'
 import type { PopularCharacter } from '@/types/character'
+import { localizeBlueprintTitle, localizeCharacterName, localizeOutfitName, localizeSceneTitle } from '@/i18n/dataDisplay'
 
 type Data = Record<string, unknown>
 type Engine = 'anima' | 'krea2'
@@ -229,7 +230,7 @@ function useCatalogPromptPreview(
         const activeLoras = id === 'nene' || id === 'natsume'
           ? { [id]: recipe ? recipe.parameters.loraId || '' : ANIMA_LORA_BY_CHARACTER[id] } : {}
         sources.push({ label: promptPreviewDetailsText('person'), value: id === 'nene' ? promptPreviewDetailsText('neneIdentity') : id === 'natsume' ? promptPreviewDetailsText('natsumeIdentity') : id === 'triad' ? promptPreviewDetailsText('both') : promptPreviewDetailsText('unspecified') })
-        sources.push({ label: promptPreviewDetailsText('appearance'), value: scene ? promptPreviewDetailsText('editingTitle', { title: scene.title }) : promptPreviewDetailsText('noOutfit') })
+        sources.push({ label: promptPreviewDetailsText('appearance'), value: scene ? promptPreviewDetailsText('editingTitle', { title: localizeSceneTitle(scene.id, scene.title) }) : promptPreviewDetailsText('noOutfit') })
         if (engine.value === 'anima' && Object.values(activeLoras).some(Boolean))
           sources.push({ label: promptPreviewDetailsText('characterLora'), value: Object.values(activeLoras).filter(Boolean).join('、') })
         const result = compilePromptRecipe({ kind: 'studio', character: id, scene, engine: engine.value, profile, activeLoras, loraMeta, ...commonParameters() })
@@ -242,11 +243,11 @@ function useCatalogPromptPreview(
         : blueprint?.outfitId || outfitId.value
       const outfit = selectedOutfit ? character.outfits.find(item => item.id === selectedOutfit) : defaultOutfit(character)
       if (!outfit) throw new Error(promptPreviewDetailsText('invalidOutfit'))
-      sources.push({ label: promptPreviewDetailsText('person'), value: `${character.displayName} · ${sourceLabel('character', id)}` })
+      sources.push({ label: promptPreviewDetailsText('person'), value: `${localizeCharacterName(id, character.displayName)} · ${sourceLabel('character', id)}` })
       sources.push({ label: promptPreviewDetailsText('sourceOutfit'), value: blueprint?.adult ? promptPreviewDetailsText('blueprintOutfit')
         : record.value.kind === 'character' && !outfitId.value ? promptPreviewDetailsText('noOutfit')
-          : `${outfit.name} · ${sourceLabel('outfit', `${id}/${outfit.id}`)}${!selectedOutfit ? promptPreviewDetailsText('defaultOutfit') : ''}` })
-      if (blueprint) sources.push({ label: promptPreviewDetailsText('image'), value: promptPreviewDetailsText('editingTitle', { title: blueprint.title }) })
+          : `${localizeOutfitName(id, outfit.id, outfit.name)} · ${sourceLabel('outfit', `${id}/${outfit.id}`)}${!selectedOutfit ? promptPreviewDetailsText('defaultOutfit') : ''}` })
+      if (blueprint) sources.push({ label: promptPreviewDetailsText('image'), value: promptPreviewDetailsText('editingTitle', { title: localizeBlueprintTitle(blueprint.id, blueprint.title) }) })
       const result = compilePromptRecipe({ kind: 'popular', character, outfit, blueprint, engine: engine.value, profile,
         outfitExplicit: record.value.kind === 'outfit' || !!outfitId.value, ...commonParameters() })
       return { result, sources, error: '' }

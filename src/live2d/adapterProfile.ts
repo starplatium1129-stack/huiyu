@@ -1,5 +1,6 @@
 import type { Live2DBackendKind } from './types.ts'
 import { NATSUME_RUNTIME_CONFIG, NENE_RUNTIME_CONFIG } from '../utils/emotionRuntime.ts'
+import { tLive2dRuntime } from '../i18n/live2dRuntime.ts'
 
 /**
  * Live2D 角色纯数据常量。所有事故注释都是实机实证记录，禁止改动数值与分组语义。
@@ -11,25 +12,25 @@ export interface Live2DInteraction {
 }
 
 const INTERACTION_MOTIONS: Record<string, Live2DInteraction> = {
-  Hair: { group: 'TapHair', hint: '摸了摸呆毛', duration: 5_000 },
-  Head: { group: 'TapHead', hint: '摸了摸头顶', duration: 5_000 },
-  Face: { group: 'TapFace', hint: '轻碰了脸颊', duration: 5_000 },
-  LeftChest: { group: 'TapLeftChest', hint: '碰到了画面左侧胸前，宁宁有点生气', duration: 3_500 },
-  RightChest: { group: 'TapRightChest', hint: '碰到了画面右侧胸前，宁宁有点生气', duration: 3_500 },
-  Skirt: { group: 'TapSkirt', hint: '触发了裙摆互动', duration: 9_000 },
-  Body: { group: 'TapBody', hint: '轻碰了身体', duration: 5_000 },
+  Hair: { group: 'TapHair', get hint() { return tLive2dRuntime('hintHair') }, duration: 5_000 },
+  Head: { group: 'TapHead', get hint() { return tLive2dRuntime('hintHead') }, duration: 5_000 },
+  Face: { group: 'TapFace', get hint() { return tLive2dRuntime('hintFace') }, duration: 5_000 },
+  LeftChest: { group: 'TapLeftChest', get hint() { return tLive2dRuntime('hintLeftChest') }, duration: 3_500 },
+  RightChest: { group: 'TapRightChest', get hint() { return tLive2dRuntime('hintRightChest') }, duration: 3_500 },
+  Skirt: { group: 'TapSkirt', get hint() { return tLive2dRuntime('hintSkirt') }, duration: 9_000 },
+  Body: { group: 'TapBody', get hint() { return tLive2dRuntime('hintBody') }, duration: 5_000 },
 }
 
 // 夏目模型（Live2DViewerEX 工坊解包）的互动区：头/手/胸/裙/腿/脚/外框。
 // 动作分组已由 natsume-live2d-import.py 重命名为宁宁同款英文名。
 const NATSUME_INTERACTIONS: Record<string, Live2DInteraction> = {
-  Head: { group: 'TapHead', hint: '摸了摸夏目的头', duration: 11_750 },
-  Hand: { group: 'TapHand', hint: '握了握夏目的手', duration: 6_317 },
-  Chest: { group: 'TapChest', hint: '夏目微微皱眉，咖啡差点洒了', duration: 6_150 },
-  Skirt: { group: 'TapSkirt', hint: '触发了裙摆互动', duration: 7_717 },
-  Leg: { group: 'TapLeg', hint: '夏目别开了视线', duration: 5_333 },
-  Foot: { group: 'TapFoot', hint: '夏目轻轻缩了缩脚', duration: 6_333 },
-  Frame: { group: 'TapFrame', hint: '夏目抬眼看了你一下', duration: 5_633 },
+  Head: { group: 'TapHead', get hint() { return tLive2dRuntime('hintNatsumeHead') }, duration: 11_750 },
+  Hand: { group: 'TapHand', get hint() { return tLive2dRuntime('hintNatsumeHand') }, duration: 6_317 },
+  Chest: { group: 'TapChest', get hint() { return tLive2dRuntime('hintNatsumeChest') }, duration: 6_150 },
+  Skirt: { group: 'TapSkirt', get hint() { return tLive2dRuntime('hintNatsumeSkirt') }, duration: 7_717 },
+  Leg: { group: 'TapLeg', get hint() { return tLive2dRuntime('hintNatsumeLeg') }, duration: 5_333 },
+  Foot: { group: 'TapFoot', get hint() { return tLive2dRuntime('hintNatsumeFoot') }, duration: 6_333 },
+  Frame: { group: 'TapFrame', get hint() { return tLive2dRuntime('hintNatsumeFrame') }, duration: 5_633 },
 }
 // 夏目 model3.json 的 HitAreas 是中文名（解包保留），映射到互动键
 const NATSUME_HIT_AREA_MAP: Record<string, string> = {
@@ -215,7 +216,7 @@ export const NENE_BUILTIN_PROFILE: Live2DAdapterProfile = Object.freeze({
     { interactionId: 'Skirt', minY: 0.42, maxY: 0.57 },
     { interactionId: 'Body', minY: 0.57, maxY: 1 },
   ],
-  interactionHint: '移动鼠标可跟随视线；点击呆毛、头部、脸、身体、两侧或裙摆可互动',
+  get interactionHint() { return tLive2dRuntime('neneStageHint') },
   emotionParams: NENE_RUNTIME_CONFIG.emotionParams,
   layout: {
     leaveGroup: LEAVE_GROUP,
@@ -241,6 +242,7 @@ export const NATSUME_BUILTIN_PROFILE: Live2DAdapterProfile = Object.freeze({
     focus: POINTER_FOCUS_PARAMS,
   },
   hitAreaMap: NATSUME_HIT_AREA_MAP,
+  // i18n-ignore: raw Natsume model3.json HitArea name matched against hitTest results
   hitAreaFallbacks: ['外框'],
   interactions: NATSUME_INTERACTIONS,
   defaultInteractionId: 'Head',
@@ -252,7 +254,7 @@ export const NATSUME_BUILTIN_PROFILE: Live2DAdapterProfile = Object.freeze({
     { interactionId: 'Leg', minY: 0.55, maxY: 0.72 },
     { interactionId: 'Foot', minY: 0.72, maxY: 1 },
   ],
-  interactionHint: '移动鼠标可跟随视线；点击头部、手、胸前、裙子、腿或脚可互动',
+  get interactionHint() { return tLive2dRuntime('natsumeStageHint') },
   emotionParams: NATSUME_RUNTIME_CONFIG.emotionParams,
   overlaySettle: {
     settleMs: OVERLAY_SETTLE_MS,
@@ -399,13 +401,13 @@ function adapterCapabilityReport(
   const mouth = profile.parameterBindings.mouth
   const blink = profile.parameterBindings.blink || []
   const items: Live2DAdapterCapabilityItem[] = [
-    { id: 'mouth', status: mapped(Boolean(mouth?.id)), reason: mouth?.id || '未配置口型参数；语音仍可播放，嘴部保持静止' },
-    { id: 'blink', status: mapped(blink.length > 0), reason: blink.join(', ') || '未配置眨眼覆写；保留模型作者动作' },
-    { id: 'focus', status: mapped(Boolean(profile.parameterBindings.focus?.length)), reason: profile.parameterBindings.focus?.join(', ') || '未配置视线跟随参数' },
-    { id: 'emotions', status: mapped(Boolean(profile.emotionParams && Object.keys(profile.emotionParams).length)), reason: profile.emotionParams ? `${Object.keys(profile.emotionParams).length} 组情绪参数映射` : '未配置参数级情绪映射' },
-    { id: 'interactions', status: mapped(Boolean(profile.interactions && Object.keys(profile.interactions).length)), reason: profile.interactions ? `${Object.keys(profile.interactions).length} 组互动动作映射` : '未配置点击互动' },
-    { id: 'hit-areas', status: mapped(Boolean((profile.hitAreaMap && Object.keys(profile.hitAreaMap).length) || profile.stageHitZones?.length)), reason: profile.hitAreaMap && Object.keys(profile.hitAreaMap).length ? `${Object.keys(profile.hitAreaMap).length} 个原生命中区映射` : profile.stageHitZones?.length ? `${profile.stageHitZones.length} 个舞台点击分区` : '未配置命中区或舞台分区' },
-    { id: 'overlay-reset', status: mapped(Boolean(profile.overlaySettle && Object.keys(profile.overlaySettle.resetDefaults).length)), reason: profile.overlaySettle ? `${Object.keys(profile.overlaySettle.resetDefaults).length} 个叠层复位参数` : '未需要或未配置叠层复位' },
+    { id: 'mouth', status: mapped(Boolean(mouth?.id)), reason: mouth?.id || tLive2dRuntime('capNoMouth') },
+    { id: 'blink', status: mapped(blink.length > 0), reason: blink.join(', ') || tLive2dRuntime('capNoBlink') },
+    { id: 'focus', status: mapped(Boolean(profile.parameterBindings.focus?.length)), reason: profile.parameterBindings.focus?.join(', ') || tLive2dRuntime('capNoFocus') },
+    { id: 'emotions', status: mapped(Boolean(profile.emotionParams && Object.keys(profile.emotionParams).length)), reason: profile.emotionParams ? tLive2dRuntime('capEmotionsCount', { count: Object.keys(profile.emotionParams).length }) : tLive2dRuntime('capNoEmotions') },
+    { id: 'interactions', status: mapped(Boolean(profile.interactions && Object.keys(profile.interactions).length)), reason: profile.interactions ? tLive2dRuntime('capInteractionsCount', { count: Object.keys(profile.interactions).length }) : tLive2dRuntime('capNoInteractions') },
+    { id: 'hit-areas', status: mapped(Boolean((profile.hitAreaMap && Object.keys(profile.hitAreaMap).length) || profile.stageHitZones?.length)), reason: profile.hitAreaMap && Object.keys(profile.hitAreaMap).length ? tLive2dRuntime('capHitAreasCount', { count: Object.keys(profile.hitAreaMap).length }) : profile.stageHitZones?.length ? tLive2dRuntime('capStageZonesCount', { count: profile.stageHitZones.length }) : tLive2dRuntime('capNoHitAreas') },
+    { id: 'overlay-reset', status: mapped(Boolean(profile.overlaySettle && Object.keys(profile.overlaySettle.resetDefaults).length)), reason: profile.overlaySettle ? tLive2dRuntime('capOverlayCount', { count: Object.keys(profile.overlaySettle.resetDefaults).length }) : tLive2dRuntime('capNoOverlay') },
   ]
   const errors = [...validation.errors]
   return {
@@ -440,7 +442,7 @@ export function compileAdapterProfile(
       hitAreaFallbacks: profile.hitAreaFallbacks || [],
       stageHitZones: profile.stageHitZones || [],
       defaultInteractionId: profile.defaultInteractionId,
-      interactionHint: profile.interactionHint || '移动鼠标可跟随视线；当前模型未配置点击互动',
+      interactionHint: profile.interactionHint || tLive2dRuntime('defaultStageHint'),
       emotionParams: profile.emotionParams || {},
       overlaySettle: profile.overlaySettle,
       entranceGroup: profile.layout?.entranceGroup,

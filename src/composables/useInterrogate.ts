@@ -4,6 +4,7 @@ import { useTrackedTask } from './useTaskCenter.ts'
 import { abortableTask } from '@/utils/abortableTask'
 import { getCurrentScope, getCurrentInstance, onActivated, onDeactivated, onScopeDispose, ref } from 'vue'
 import type { InterrogateMode, InterrogateResult, InterrogateSubjectMode } from '../types/generation.ts'
+import { tComposablesRoot } from '@/i18n/composablesRoot'
 export type { InterrogateResult, InterrogateSubjectMode } from '../types/generation.ts'
 
 // Requests write the same reference draft within an application. The latest
@@ -16,7 +17,7 @@ export interface InterrogateTarget {
   current(): boolean
   apply(result: InterrogateResult, current: () => boolean): Promise<{ message: string; review?: string } | void>
 }
-const TARGET_CHANGED = '画室或连接已切换，请重新选择图片'
+const TARGET_CHANGED = tComposablesRoot('intContextSwitched')
 
 export function useInterrogate(capture: () => InterrogateTarget, onDraftApplied: () => void) {
   const readiness = useInterrogateReadiness()
@@ -119,7 +120,7 @@ export function useInterrogate(capture: () => InterrogateTarget, onDraftApplied:
         } finally { controller.signal.removeEventListener('abort', abortLoading) }
       } else if (typeof source === 'string') {
         const response = await runtimeFetch(source, { signal: controller.signal })
-        if (!response.ok) throw new Error('获取当前成片失败，请重试或上传图片')
+        if (!response.ok) throw new Error(tComposablesRoot('intFetchCurrentFailed'))
         const blob = await response.blob()
         file = new File([blob], 'current_result.png', { type: blob.type || 'image/png' })
       } else file = source
@@ -133,7 +134,7 @@ export function useInterrogate(capture: () => InterrogateTarget, onDraftApplied:
       if (!checkTarget()) return null
       if (!unchanged) onDraftApplied()
       review.value = unchanged?.review ?? ''
-      receipt.value = unchanged?.message ?? '反推结果已送回工作台'
+      receipt.value = unchanged?.message ?? tComposablesRoot('intSentToWorkbench')
       lastResult.value = data
       return data
     } catch (e: unknown) {
@@ -142,13 +143,13 @@ export function useInterrogate(capture: () => InterrogateTarget, onDraftApplied:
       // "Failed to fetch"，同样属于「看不懂」，在这里一并换成可读文案。
       const isNetwork = e instanceof TypeError
       const message = controller.signal.aborted
-        ? applying ? '反推结果写回超时，请重试' : '反推超时，请重试'
+        ? applying ? tComposablesRoot('intWriteTimeout') : tComposablesRoot('intTimeout')
         : applying
-        ? '反推结果未能写回工作台，请重试'
+        ? tComposablesRoot('intWriteFailed')
         : isNetwork
-        ? '无法连接反推服务，请重试'
+        ? tComposablesRoot('intServiceUnavailable')
         : (e instanceof Error ? e.message : String(e))
-      error.value = message || '反推失败'
+      error.value = message || tComposablesRoot('intFailed')
       throw new Error(error.value)
     } finally {
       clearTimeout(timeout)
@@ -160,6 +161,6 @@ export function useInterrogate(capture: () => InterrogateTarget, onDraftApplied:
     }
   }
 
-  useTrackedTask(() => ({ kind: 'interrogate', title: '图片反推', route: '/prompt-builder', status: busy.value ? 'running' : cancelled.value ? 'cancelled' : error.value ? 'failed' : lastResult.value ? 'succeeded' : 'idle', message: error.value || (busy.value ? '正在反推图片…' : cancelled.value ? '图片反推已取消' : receipt.value) }), { cancel })
+  useTrackedTask(() => ({ kind: 'interrogate', title: tComposablesRoot('intTitle'), route: '/prompt-builder', status: busy.value ? 'running' : cancelled.value ? 'cancelled' : error.value ? 'failed' : lastResult.value ? 'succeeded' : 'idle', message: error.value || (busy.value ? tComposablesRoot('intRunning') : cancelled.value ? tComposablesRoot('intCancelled') : receipt.value) }), { cancel })
   return { busy, error, lastResult, review, interrogate, cancel }
 }

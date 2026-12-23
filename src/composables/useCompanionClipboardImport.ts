@@ -7,6 +7,7 @@ import type { CompanionDesktopBridge } from '@/types/desktop'
 import type { ImportSourceFile, localImageImportStatus as LocalImageImportStatusFn } from '@/utils/desktopImport'
 import { imageMediaSession } from '../platform/imageMediaSession'
 import { onDesktopRuntime } from '../platform/desktop/runtime'
+import { tComposablesCompanion } from '@/i18n/composablesCompanion'
 
 type LocalImageImportStatus = ReturnType<typeof LocalImageImportStatusFn>
 const EMPTY_IMPORT_STATUS: LocalImageImportStatus = { items: [], error: '', busy: false }
@@ -39,20 +40,20 @@ function useLocalImageImportRecovery(onSaved: () => void) {
     action = controller
     const stopRuntime = onDesktopRuntime(() => { if (imageMediaSession() !== session) controller.abort() })
     try {
-      if (kind === 'abort' && !await confirmAction({ title: '结束这条图片导入待办？',
-        message: '仅在确认原导入已结束后移除待办。已入册作品和已有图片不会删除；尚未入册的原图将不再由此入口保留。结果无法确认时，待办会继续保留。',
-        confirmLabel: '结束待办', signal: controller.signal })) return
+      if (kind === 'abort' && !await confirmAction({ title: tComposablesCompanion('cciDismissTitle'),
+        message: tComposablesCompanion('cciDismissBody'),
+        confirmLabel: tComposablesCompanion('cciDismissConfirm'), signal: controller.signal })) return
       if (controller.signal.aborted) return
       const { retryLocalImageImport, endLocalImageImport, localImageImportStatus } = await loadDesktopImport()
       readStatus = localImageImportStatus
       if (!alive || controller.signal.aborted) return
       const outcome = await (kind === 'save' ? retryLocalImageImport(id, file) : endLocalImageImport(id))
       if (!alive || controller.signal.aborted) return
-      if (outcome === 'saved') { feedback.value = '原图片已确认存入作品册，没有重复创建作品。'; onSaved() }
-      else if (outcome === 'superseded') feedback.value = '原导入已确认结束；该编号当前对应的图片已变化。本次仅结束恢复记录，未覆盖或删除当前作品及图片，也未重复入册。'
-      else feedback.value = outcome === 'not-live' ? '原作品已删除或在回收站中，未重新创建；恢复记录已结束。' : '原导入已终止，恢复记录已结束。'
+      if (outcome === 'saved') { feedback.value = tComposablesCompanion('cciConfirmedNoDup'); onSaved() }
+      else if (outcome === 'superseded') feedback.value = tComposablesCompanion('cciChangedDismissed')
+      else feedback.value = outcome === 'not-live' ? tComposablesCompanion('cciDeletedDismissed') : tComposablesCompanion('cciTerminatedDismissed')
     } catch (error) {
-      if (alive) feedback.value = error instanceof Error ? error.message : '导入尚未确认，原图片和编号已保留。'
+      if (alive) feedback.value = error instanceof Error ? error.message : tComposablesCompanion('cciPendingKept')
     } finally { stopRuntime(); action = undefined; workingId.value = ''; if (alive) refresh() }
   }
   const retry = (id: string, file?: Blob) => resolve(id, 'save', file)
@@ -71,7 +72,7 @@ function useLocalImageImportRecovery(onSaved: () => void) {
     if (input.value) input.value.value = ''
     selection = undefined; selected?.stop()
     if (!selected || !file) return
-    if (selected.invalid) { feedback.value = '选择文件期间连接或页面已变化，请重新选择原文件；原导入已保留。'; return }
+    if (selected.invalid) { feedback.value = tComposablesCompanion('cciConnectionChangedRetry'); return }
     void retry(selected.id, file)
   }
   function cancelInteraction() {
@@ -143,7 +144,7 @@ export function useCompanionClipboardImport(deps: CompanionClipboardImportDeps) 
   let picker: { invalid: boolean; stop(): void } | undefined
   const importRecovery = useLocalImageImportRecovery(() => {
     if (!alive) return
-    deps.noteReturnPlain('原图片已经确认放进作品册啦，没有重复导入。')
+    deps.noteReturnPlain(tComposablesCompanion('cciAlreadyImported'))
   })
   const active = () => alive && (deps.isActive?.() ?? true)
   function importFeedbackAccess() {
@@ -162,7 +163,7 @@ export function useCompanionClipboardImport(deps: CompanionClipboardImportDeps) 
   }
 
   function clipboardPngBlob(png: Uint8Array | number[]): Blob | null {
-    if (!png.length || png.length > 15 * 1024 * 1024) { deps.onError?.('剪贴板图片超过 15 MB，请缩小图片后重试。'); return null }
+    if (!png.length || png.length > 15 * 1024 * 1024) { deps.onError?.(tComposablesCompanion('cciClipboardTooLarge')); return null }
     try {
       const copy = png instanceof Uint8Array ? new Uint8Array(png) : new Uint8Array(png)
       return new Blob([copy.buffer as ArrayBuffer], { type: 'image/png' })
@@ -183,7 +184,7 @@ export function useCompanionClipboardImport(deps: CompanionClipboardImportDeps) 
 
   function onClipboardText(text: string) {
     if (!active() || !text.trim()) return
-    showClipboardCard({ kind: 'text', text: text.slice(0, 1200), ...(text.length > 1200 ? { error: '仅填入前 1200 字，较长内容请分段发送。' } : {}) })
+    showClipboardCard({ kind: 'text', text: text.slice(0, 1200), ...(text.length > 1200 ? { error: tComposablesCompanion('cciTruncated1200') } : {}) })
   }
 
   function dismissClipboardCard() {
@@ -199,7 +200,7 @@ export function useCompanionClipboardImport(deps: CompanionClipboardImportDeps) 
     if (card.kind === 'image' && card.imageBlob) {
       const blob = card.imageBlob
       clearTimeout(clipboardCardTimer)
-      if (!blob) { card.error = '图片暂时无法读取，请重新复制后重试。'; return }
+      if (!blob) { card.error = tComposablesCompanion('cciImageUnreadable'); return }
       card.saving = true; card.error = ''
       const feedback = importFeedbackAccess()
       try {
@@ -210,29 +211,29 @@ export function useCompanionClipboardImport(deps: CompanionClipboardImportDeps) 
           const outcome = await retryLocalImageImport(card.importId, blob)
           if (outcome !== 'saved') {
             if (clipboardCard.value === card) dismissClipboardCard()
-            if (feedback.current()) deps.noteReturnPlain('原导入已结束，未重新创建作品。')
+            if (feedback.current()) deps.noteReturnPlain(tComposablesCompanion('cciOriginalEnded'))
             return
           }
           imported = 1
         }
         else {
-          const result = await importLocalImages([{ name: `剪贴板-${Date.now()}.${extension}`, size: blob.size, type: blob.type, blob }])
+          const result = await importLocalImages([{ name: tComposablesCompanion('cciClipboardFilename', { timestamp: Date.now(), extension }), size: blob.size, type: blob.type, blob }])
           imported = result.imported
           card.importId = result.pending[0]
         }
         if (!feedback.current()) return
         if (imported > 0) {
           if (clipboardCard.value === card) dismissClipboardCard()
-          deps.noteReturnPlain('收到剪贴板里的图片，已经放进作品册啦。')
-          if (desktopBridge) desktopBridge.notify(deps.currentCharacterName(), '图片已存入作品册')
-        } else if (clipboardCard.value === card) card.error = card.importId ? '原导入编号已保留，可从图片导入恢复入口继续；不会重复创建作品。' : '图片未导入，请检查图片格式与大小后重试。'
+          deps.noteReturnPlain(tComposablesCompanion('cciClipboardSavedLine'))
+          if (desktopBridge) desktopBridge.notify(deps.currentCharacterName(), tComposablesCompanion('cciSavedNotify'))
+        } else if (clipboardCard.value === card) card.error = card.importId ? tComposablesCompanion('cciPendingResumeHint') : tComposablesCompanion('cciImportFailedCheck')
       } catch (error) {
-        if (alive && clipboardCard.value === card) card.error = error instanceof Error ? error.message : '图片尚未确认入册，请使用图片导入恢复入口继续原导入。'
+        if (alive && clipboardCard.value === card) card.error = error instanceof Error ? error.message : tComposablesCompanion('cciUnconfirmedResume')
       } finally { feedback.stop(); if (clipboardCard.value === card) card.saving = false }
     } else if (card.kind === 'text' && card.text) {
       const text = card.text
       const combined = deps.inputText.value.trim() ? `${deps.inputText.value.trimEnd()}\n${text}` : text
-      if (combined.length > 1200) { clearTimeout(clipboardCardTimer); card.error = '输入框剩余空间不足，请先发送或清理现有草稿，再填入剪贴板内容。'; return }
+      if (combined.length > 1200) { clearTimeout(clipboardCardTimer); card.error = tComposablesCompanion('cciInputFull'); return }
       dismissClipboardCard()
       deps.inputText.value = combined
       deps.persistDraft(deps.inputText.value)
@@ -249,13 +250,13 @@ export function useCompanionClipboardImport(deps: CompanionClipboardImportDeps) 
       const { imported, skipped, pending } = await importLocalImages(files)
       if (!feedback.current()) return
       if (imported > 0) {
-        const line = `收到 ${imported} 张图片，已经放进作品册啦${skipped > 0 ? `（${skipped} 张未导入）` : ''}。${pending.length ? `还有 ${pending.length} 张待确认，请从图片导入恢复入口继续。` : ''}`
+        const line = skipped > 0 && pending.length ? tComposablesCompanion('cciBatchImportedSkippedPending', { imported, skipped, pending: pending.length }) : skipped > 0 ? tComposablesCompanion('cciBatchImportedSkipped', { imported, skipped }) : pending.length ? tComposablesCompanion('cciBatchImportedPending', { imported, pending: pending.length }) : tComposablesCompanion('cciBatchImported', { imported })
         deps.noteReturn(() => line)
         if (desktopBridge) desktopBridge.notify(deps.currentCharacterName(), line)
-      } else if (pending.length) deps.noteReturnPlain(`${pending.length} 张图片待确认，原编号已保留；请从图片导入恢复入口继续。`)
-      else if (skipped > 0) deps.noteReturnPlain('这些文件未导入，请检查图片格式与大小；每批最多 8 张，每张不超过 24 MB。')
+      } else if (pending.length) deps.noteReturnPlain(tComposablesCompanion('cciBatchPendingOnly', { pending: pending.length }))
+      else if (skipped > 0) deps.noteReturnPlain(tComposablesCompanion('cciBatchSkippedOnly'))
     } catch (error) {
-      if (alive) deps.noteReturnPlain(error instanceof Error ? error.message : '图片尚未确认入册，请使用图片导入恢复入口继续原导入。')
+      if (alive) deps.noteReturnPlain(error instanceof Error ? error.message : tComposablesCompanion('cciUnconfirmedResume'))
     } finally {
       feedback.stop()
       importBusy = false
@@ -269,7 +270,7 @@ export function useCompanionClipboardImport(deps: CompanionClipboardImportDeps) 
     const files = input?.files ? Array.from(input.files) : []
     if (input) input.value = ''
     if (!selected || selected.invalid) {
-      if (files.length) deps.noteReturnPlain('选择文件期间资料连接已变化，请重新选择；尚未开始导入。')
+      if (files.length) deps.noteReturnPlain(tComposablesCompanion('cciSourceChangedPickAgain'))
       return
     }
     void handleImportedFiles(files.map(file => ({ name: file.name, size: file.size, type: file.type, blob: file })))
@@ -306,7 +307,7 @@ export function useCompanionClipboardImport(deps: CompanionClipboardImportDeps) 
     if (!active() || capturingScreen.value || clipboardCard.value?.saving || deps.busy.value || maintenanceFrozen()) return
     const character = activeChar.value, target = deps.screenTarget.value
     if (!target || !deps.chatReady.value) {
-      deps.onError?.('请在角色房间连接支持图片的聊天模型，确认接收地址后再看屏。')
+      deps.onError?.(tComposablesCompanion('cciNeedVisionModel'))
       return
     }
     capturingScreen.value = true
@@ -317,14 +318,14 @@ export function useCompanionClipboardImport(deps: CompanionClipboardImportDeps) 
       const dataUrl = await captureScreenFrame(target.origin, controller.signal)
       if (!dataUrl || !active() || controller.signal.aborted || maintenanceFrozen()) return
       if (deps.busy.value || !deps.chatReady.value) {
-        deps.onError?.('当前对话已变化，截图未发送。请等对话空闲后重试。')
+        deps.onError?.(tComposablesCompanion('cciChatChangedNoShot'))
         return
       }
       await deps.sendScreen(getCharacterInspectionPrompt(character), dataUrl, target, controller.signal)
     } catch (error) {
       if (!controller.signal.aborted && active()) deps.onError?.(error instanceof DOMException && error.name === 'NotAllowedError'
-        ? '分享屏幕已取消或未获允许。' : error instanceof DOMException && error.name === 'TimeoutError'
-          ? '看屏等待超时，请检查连接后重试。' : error instanceof Error ? error.message : '看屏幕失败，请重试。')
+        ? tComposablesCompanion('cciScreenShareCancelled') : error instanceof DOMException && error.name === 'TimeoutError'
+          ? tComposablesCompanion('cciScreenWatchTimeout') : error instanceof Error ? error.message : tComposablesCompanion('cciScreenWatchFailed'))
     } finally {
       unregister()
       if (captureController === controller) { capturingScreen.value = false; captureController = null }
@@ -332,7 +333,7 @@ export function useCompanionClipboardImport(deps: CompanionClipboardImportDeps) 
   }
 
   async function inspectClipboardImage() {
-    if (!active() || capturingScreen.value || deps.busy.value || !deps.chatReady.value) { deps.onError?.('请先连接支持图片的聊天模型，并等待当前操作完成。'); return }
+    if (!active() || capturingScreen.value || deps.busy.value || !deps.chatReady.value) { deps.onError?.(tComposablesCompanion('cciConnectVisionWait')); return }
     const revision = characterRevision
     const card = clipboardCard.value
     if (!card || card.saving || card.kind !== 'image' || !card.imageBlob) return
@@ -346,9 +347,9 @@ export function useCompanionClipboardImport(deps: CompanionClipboardImportDeps) 
       const { imageForInspection } = await import('@/utils/companionVision')
       const dataUrl = await imageForInspection(blob, controller.signal)
       if (!current() || deps.busy.value || !deps.chatReady.value) return
-      await deps.handleSend('（这是我复制的图片）请结合画面回答。', dataUrl)
+      await deps.handleSend(tComposablesCompanion('cciClipboardVisionPrompt'), dataUrl)
       if (current()) dismissClipboardCard()
-    } catch (error) { if (current()) card.error = error instanceof Error ? error.message : '图片发送失败，请重试。' }
+    } catch (error) { if (current()) card.error = error instanceof Error ? error.message : tComposablesCompanion('cciImageSendFailed') }
     finally {
       if (inspectionController === controller) inspectionController = null
       if (clipboardCard.value === card) card.saving = false

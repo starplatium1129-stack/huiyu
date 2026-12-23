@@ -8,6 +8,7 @@ function inpaintCanvasSize(sourceWidth: number, sourceHeight: number): { width: 
   return { width: Math.max(512, Math.floor((sourceWidth * scale) / 16) * 16), height: Math.max(512, Math.floor((sourceHeight * scale) / 16) * 16) }
 }
 import { useToast } from '../../composables/useToast.ts'
+import { tInpaintRuntime } from '../../i18n/inpaintRuntime.ts'
 
 export interface InpaintSource {
   url: string | null | undefined
@@ -65,7 +66,7 @@ export function useInpaintImageSource(deps: InpaintImageSourceDeps) {
 
   function processUploadedFile(file: File) {
     if (!file.type.startsWith('image/')) {
-      useToast().error('请选择有效的图片文件 (PNG, JPG, WebP)')
+      useToast().error(tInpaintRuntime('invalidImageFile'))
       return
     }
     uploadedBlob.value = file

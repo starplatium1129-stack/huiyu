@@ -2,7 +2,10 @@
 //! Never give a mirror the manifest, signing key selection or installer arguments.
 use reqwest::{header, redirect::Policy, Url};
 
-const MIRRORS: [(&str, &str); 2] = [("gh-proxy.org", "备用源 1"), ("ghfast.top", "备用源 2")];
+const MIRRORS: [(&str, (&str, &str, &str)); 2] = [
+    ("gh-proxy.org", ("备用源 1", "Mirror 1", "ミラー 1")),
+    ("ghfast.top", ("备用源 2", "Mirror 2", "ミラー 2")),
+];
 
 fn mirror_host(url: &Url) -> bool {
     MIRRORS
@@ -46,7 +49,7 @@ pub(super) struct Source {
 pub(super) fn sources(url: &Url, version: &str, headers: &header::HeaderMap) -> Vec<Source> {
     let mut list = vec![Source {
         url: url.clone(),
-        label: "官方源",
+        label: crate::i18n::tr("官方源", "Official Source", "公式ソース"),
         primary: true,
     }];
     // The release publisher creates exactly these versioned URLs. Do not
@@ -74,11 +77,11 @@ pub(super) fn sources(url: &Url, version: &str, headers: &header::HeaderMap) -> 
     }
     // Same two public mirrors already used for this project's release assets
     // by huiyu-core; deliberately no environment/manifest-provided proxy URL.
-    for (host, label) in MIRRORS {
+    for (host, (zh, en, ja)) in MIRRORS {
         if let Ok(mirror) = Url::parse(&format!("https://{host}/{url}")) {
             list.push(Source {
                 url: mirror,
-                label,
+                label: crate::i18n::tr(zh, en, ja),
                 primary: false,
             });
         }

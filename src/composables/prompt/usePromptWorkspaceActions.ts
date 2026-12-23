@@ -27,6 +27,7 @@ import { isCustomCastOutfit } from '@/utils/promptCast'
 import { normalizeKey, tokenize } from '@/utils/promptPolicy'
 import type { usePromptSdQueue } from './usePromptSdQueue'
 import { promptWorkspaceEntry } from './promptWorkspaceEntry'
+import { tComposablesPrompt } from '@/i18n/composablesPrompt'
 
 const FREE_INTERROGATE_MIN_WINNING_SCORE = 0.6
 const FREE_INTERROGATE_MIN_SCORE_GAP = 0.2
@@ -174,23 +175,23 @@ async function applyInterrogateResult(pb: Store, result: InterrogateResult, curr
   before: string | null, canReplaceScene: () => boolean) {
   if (!current()) return
   if ((result as { engine?: string }).engine === 'heuristic') {
-    pb.flash('反推暂不可用，请稍后重试')
-    return { message: '反推暂不可用，未改动草稿' }
+    pb.flash(tComposablesPrompt('pwaInterrogateUnavailable'))
+    return { message: tComposablesPrompt('pwaInterrogateUnavailableDraft') }
   }
   const payload = result
   function flash(message: string, captionAdopted = false, boundAssist = false) {
     const model = payload.assistModel?.trim()
     const assistLabel = payload.assistProvider === 'chatgpt' ? (model ? ` ChatGPT（${model}）` : ' ChatGPT')
-      : model ? ` ${model}（房间 API）` : '房间 API'
+      : model ? tComposablesPrompt('pwaRoomApiModel', { model }) : tComposablesPrompt('pwaRoomApi')
     const assistNote = payload.assistUsed && captionAdopted
-      ? `；已通过${assistLabel}协同补全${boundAssist ? '动作与环境描述' : '描述'}`
+      ? boundAssist ? tComposablesPrompt('pwaAssistBoundSuffix', { assist: assistLabel }) : tComposablesPrompt('pwaAssistGenericSuffix', { assist: assistLabel })
       : ''
     if (payload.warning) pb.flash(`${payload.warning}；${message}`, 5200, 'warning')
     else pb.flash(`${message}${assistNote}`)
   }
   function unchanged(message: string) {
     flash(message)
-    return { message: '反推完成，未改动草稿：' + message }
+    return { message: tComposablesPrompt('pwaInterrogateUnchanged', { message }) }
   }
   const strings = (value: unknown): string[] => Array.isArray(value) ? value.filter((tag): tag is string => typeof tag === 'string' && Boolean(tag.trim())).map(tag => tag.trim()) : []
   const rawTags = strings(payload.tags), characterTags = strings(payload.characterTags)
@@ -217,10 +218,10 @@ async function applyInterrogateResult(pb: Store, result: InterrogateResult, curr
     const tags = source.filter(tag => !isCensorTag(tag))
     const caption = (payload.mode === 'caption' || payload.assistUsed) && !payload.captionDerived && typeof payload.caption === 'string' ? payload.caption.trim() : ''
     const layout = payload.assistUsed ? parseAssistLayout(payload.assistLayout) : null
-    if (!tags.length && !caption && !layout) return unchanged('未找到可采用的反推内容，请调整阈值后重试')
+    if (!tags.length && !caption && !layout) return unchanged(tComposablesPrompt('pwaNoAdoptableContent'))
     if (tagMetadata && rating && tags.length) tags.unshift(rating === 'general' ? 'safe' : rating)
     if (before !== freeReferenceDraft(pb)) {
-      const message = '已保留你的修改。可在「图像 → 图片反推」查看本次结果。'
+      const message = tComposablesPrompt('pwaKeptEditsViewInPanel')
       flash(message)
       return { message, review: [caption, tags.join(', '), layout && JSON.stringify(layout, null, 2)].filter(Boolean).join('\n\n') }
     }
@@ -239,8 +240,13 @@ async function applyInterrogateResult(pb: Store, result: InterrogateResult, curr
     pb.visualDescription = usingMoss ? handwritten : caption
     pb.concise = false
     const filtered = source.filter(isCensorTag).length
-    const adopted = [caption && '原图描述', tags.length && `${tags.length} 个原图词条`].filter(Boolean).join('和') || '原图布局'
-    flash(`已采用${adopted}${usingMoss && layout ? `；已识别 ${layout.items.length} 个布局区域` : ''}${handwritten.trim() ? '；已保留手写说明' : ''}${filtered ? `；已去除 ${filtered} 个马赛克、遮挡或噪点词条` : ''}${resolved.removed.length ? `；已略去 ${resolved.removed.length} 个置信度明显较低的冲突词条` : ''}`, Boolean(caption))
+    const summaryHead = caption && tags.length ? tComposablesPrompt('pwaAdoptedDescAndTags', { count: tags.length }) : caption ? tComposablesPrompt('pwaAdoptedDesc') : tags.length ? tComposablesPrompt('pwaAdoptedTags', { count: tags.length }) : tComposablesPrompt('pwaAdoptedLayout')
+    const clauses = [summaryHead]
+    if (usingMoss && layout) clauses.push(tComposablesPrompt('pwaClauseLayoutRegions', { count: layout.items.length }))
+    if (handwritten.trim()) clauses.push(tComposablesPrompt('pwaClauseKeptHandwritten'))
+    if (filtered) clauses.push(tComposablesPrompt('pwaClauseFilteredCensor', { count: filtered }))
+    if (resolved.removed.length) clauses.push(tComposablesPrompt('pwaClauseDroppedConflicts', { count: resolved.removed.length }))
+    flash(clauses.join(tComposablesPrompt('pwaClauseJoiner')), Boolean(caption))
     return
   }
   const { isReferenceWardrobeTag, splitReferenceTags } = await import('@/utils/interrogateReference')
@@ -267,10 +273,10 @@ async function applyInterrogateResult(pb: Store, result: InterrogateResult, curr
   // and bound-mode de-identified assist prose/layout enter the transferable layer;
   // never overwrite the user's own prose.
   if (!reference.tags.length && !artistTags.length && !assistCaption && !assistLayout) {
-    return unchanged('未找到可安全套用的非身份词条；人物特征与无法拆分的描述未写入，请核对后手动补充衣服、姿势或背景')
+    return unchanged(tComposablesPrompt('pwaNoSafeNonIdTags'))
   }
   if (!canReplaceScene()) {
-    const message = '已保留你刚选择的场景。可在「图像 → 图片反推」查看本次结果。'
+    const message = tComposablesPrompt('pwaKeptSceneViewInPanel')
     flash(message)
     return { message, review: [assistCaption, [...reference.tags, ...artistTags].join(', '),
       assistLayout && JSON.stringify(assistLayout, null, 2)].filter(Boolean).join('\n\n') }
@@ -330,7 +336,7 @@ async function applyInterrogateResult(pb: Store, result: InterrogateResult, curr
   for (const tag of accepted) if (!referenceOutfit.includes(tag)) next.add(tag)
   for (const tag of referenceArtists) next.add(tag)
   if (!accepted.size && !referenceOutfit.length && !referenceArtists.length && !assistCaption && !assistLayout && !singleOutfit) {
-    return unchanged('参考词条与现有设置重复或冲突，已保留当前手动设置')
+    return unchanged(tComposablesPrompt('pwaRefTagsDuplicate'))
   }
   // A reference replaces inherited rendering input in both subject modes.
   // Detach the studio scene only after accepting transferable tags; retain
@@ -372,29 +378,29 @@ async function applyInterrogateResult(pb: Store, result: InterrogateResult, curr
     ...castCharacters.flatMap(character => character.aliases)])
   const adoptedTagCount = new Set([...accepted, ...referenceOutfit, ...referenceArtists]).size
   const parts = [adoptedTagCount
-    ? `已采用 ${adoptedTagCount} 个参考词条，可连续切换角色；人物身份跟随目标角色`
-    : `已采用参考${assistCaption ? '画面描述' : '画面布局'}，可连续切换角色；人物身份跟随目标角色`]
-  if (usingMoss && assistLayout) parts.push(`已识别 ${assistLayout.items.length} 个布局区域`)
+    ? tComposablesPrompt('pwaAdoptedRefTags', { count: adoptedTagCount })
+    : assistCaption ? tComposablesPrompt('pwaAdoptedRefDesc') : tComposablesPrompt('pwaAdoptedRefLayout')]
+  if (usingMoss && assistLayout) parts.push(tComposablesPrompt('pwaClauseLayoutRegions', { count: assistLayout.items.length }))
   const castSize = pb.cast.length
   if (usingMoss && characterBoxes > castSize && castSize) {
-    parts.push(`参考图有 ${characterBoxes} 位人物，可添加同框角色替换其余位置`)
+    parts.push(tComposablesPrompt('pwaRefCharBoxes', { count: characterBoxes }))
   } else if (castSize > 1 && characterBoxes < castSize) {
-    parts.push(usingMoss ? '将保留参考图氛围并为演员表重新站位' : '保留参考图氛围，各角色使用自己的服装')
+    parts.push(usingMoss ? tComposablesPrompt('pwaRefMossReposition') : tComposablesPrompt('pwaRefKeepOwnOutfits'))
   }
   if (dressedActors) parts.push(referenceOutfits.length > 1
-    ? '已按参考图从左到右替换 ' + dressedActors + ' 位角色的服装'
-    : '已给 ' + dressedActors + ' 位自定义服装角色套用同一套参考服装')
-  if (referenceOutfit.length) parts.push('参考服装已独立保留')
-  if (referenceArtists.length) parts.push('反推画师已放入画师段')
-  if (reference.excludedIdentity.length) parts.push(`已排除参考人物特征 ${reference.excludedIdentity.length} 项`)
-  if (reference.uncertain.length) parts.push(`另有 ${reference.uncertain.length} 项描述无法可靠区分，未自动套用`)
+    ? tComposablesPrompt('pwaRefReplacedOutfitsLR', { count: dressedActors })
+    : tComposablesPrompt('pwaRefAppliedSameOutfit', { count: dressedActors }))
+  if (referenceOutfit.length) parts.push(tComposablesPrompt('pwaRefOutfitKept'))
+  if (referenceArtists.length) parts.push(tComposablesPrompt('pwaRefArtistsPlaced'))
+  if (reference.excludedIdentity.length) parts.push(tComposablesPrompt('pwaRefExcludedId', { count: reference.excludedIdentity.length }))
+  if (reference.uncertain.length) parts.push(tComposablesPrompt('pwaRefUncertain', { count: reference.uncertain.length }))
   if (assistCaption) {
-    if (pb.visualDescription.trim()) parts.push('已保留手写画面描述')
+    if (pb.visualDescription.trim()) parts.push(tComposablesPrompt('pwaRefKeptHandwritten'))
   } else if (payload.mode === 'caption') {
-    parts.push('已采用结构化标签，原始散文未覆盖手写画面描述')
+    parts.push(tComposablesPrompt('pwaRefStructuredNoOverwrite'))
   }
-  if (merged.conflicts.length) parts.push(`保留现有设置，跳过冲突词条 ${merged.conflicts.length} 项：${merged.conflicts[0].reason}`)
-  if (merged.filtered.length) parts.push(`过滤噪点或元数据 ${merged.filtered.length} 项`)
+  if (merged.conflicts.length) parts.push(tComposablesPrompt('pwaRefSkippedConflicts', { count: merged.conflicts.length, reason: merged.conflicts[0].reason }))
+  if (merged.filtered.length) parts.push(tComposablesPrompt('pwaRefFilteredNoise', { count: merged.filtered.length }))
   if (note) parts.push(note)
   flash(parts.join('；'), Boolean(assistCaption), true)
 }
@@ -404,7 +410,7 @@ async function prepareResultUpscale(source: HiresSource, method: AnimaPixelUpsca
   const recipe = source.anima?.request ?? metadata
   if (!recipe.prompt || !recipe.modelId || !Number.isSafeInteger(recipe.seed) || recipe.seed! < 0
     || !Number.isInteger(recipe.steps) || recipe.steps < 1 || !Number.isFinite(recipe.cfg)) {
-    throw new Error('当前成片缺少原始采样配方，请先重新出图')
+    throw new Error(tComposablesPrompt('pwaMissingSamplingRecipe'))
   }
   const bitmap = await createImageBitmap(blob)
   const { width, height } = bitmap
@@ -413,7 +419,7 @@ async function prepareResultUpscale(source: HiresSource, method: AnimaPixelUpsca
   const uploaded = await apiClient.request<{ ok: boolean; name: string }>('/api/anima/images/raw', {
     method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: blob, signal, timeoutMs: 30_000,
   })
-  if (!uploaded.ok || !uploaded.name) throw new Error('放大原图上传失败')
+  if (!uploaded.ok || !uploaded.name) throw new Error(tComposablesPrompt('pwaUpscaleUploadFailed'))
   return {
     family: 'anima' as const,
     context: source.anima?.context ?? source.context,
@@ -476,13 +482,13 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
   }
 
   function handleInterrogateError(message: string) {
-    pb.flash('反推失败：' + message)
+    pb.flash(tComposablesPrompt('pwaInterrogateFailed', { message }))
   }
 
   /** 分类恢复：对应旧版 runSDRecovery */
   async function copyPrompt() {
     const copied = await copyText(previewPromptView.value)
-    pb.flash(copied ? 'Prompt 已复制' : '复制失败，请手动选取')
+    pb.flash(copied ? tComposablesPrompt('pwaPromptCopied') : tComposablesPrompt('pwaCopyFailed'))
     return copied
   }
 
@@ -499,7 +505,7 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
    * toast——画师网格在折叠面板里，提示有可能被滚出视野。
    */
   function onArtistLimitReached(max: number) {
-    pb.flash(`最多同时选 ${max} 位画师，先取消一位再选`)
+    pb.flash(tComposablesPrompt('pwaArtistLimit', { max }))
   }
 
   /**
@@ -512,7 +518,7 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
   const queuePausedReason = computed(() => {
     if (!sdQueue.paused.value) return ''
     if (sdErrorReport.value) return `${sdErrorReport.value.title}：${sdErrorReport.value.message}`
-    if (restoredCount > 0) return '这些任务来自上次离开时的队列，确认参数后点「继续」'
+    if (restoredCount > 0) return tComposablesPrompt('pwaRestoredQueueHint')
     return ''
   })
 
@@ -528,7 +534,7 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
   function onRestoreStashed() {
     if (animaSession.restoreStashedResult()) {
       resultRevealUrl.value = ''
-      pb.flash('已恢复上一张未入册的成片，可存入作品册或继续新作')
+      pb.flash(tComposablesPrompt('pwaRestoredUnarchived'))
     }
   }
 
@@ -544,12 +550,12 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
   function reuseLastSeed() {
     const seed = engine.displayResultSeed.value ?? pb.lastSeed
     if (seed == null || seed < 0) {
-      pb.flash('还没有可复用的 seed')
+      pb.flash(tComposablesPrompt('pwaNoSeedToReuse'))
       return
     }
     pb.sdParams.seed = seed
     pb.sdParams.seedLock = true
-    pb.flash(`已锁定 seed ${seed}`)
+    pb.flash(tComposablesPrompt('pwaLockedSeed', { seed }))
   }
 
   async function callGenerate(): Promise<void> {
@@ -557,7 +563,7 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
     if (animaSession.hasPending.value) { await animaSession.recover(); return }
     const activeEngine = drawEngine.value
     if (!isActiveDrawEngine(activeEngine)) {
-      pb.flash('历史 SD 配方仅供查看；请选择 Anima 或 Krea 2 开始新创作')
+      pb.flash(tComposablesPrompt('pwaLegacySdHint'))
       return
     }
     const subject = pb.subject, attempt = ++generationPreparation
@@ -567,7 +573,7 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
     try {
       if (pb.isUnbound) await pb.loadPopularCatalog()
       if (!current() || activeEngine !== drawEngine.value) return
-      if (!livePrompt.value) { pb.flash('请先选择场景或填写故事'); return }
+      if (!livePrompt.value) { pb.flash(tComposablesPrompt('pwaNeedSceneOrStory')); return }
       generationPreparing.value = false
       if (activeEngine === 'anima') {
         const stopPrepWatch = watch(
@@ -590,7 +596,7 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
       }
       await animaSession.generate()
     } catch (error) {
-      if (current()) pb.flash(error instanceof Error ? error.message : '绘图准备失败，请重试')
+      if (current()) pb.flash(error instanceof Error ? error.message : tComposablesPrompt('pwaPrepFailed'))
     } finally {
       if (generationPreparation === attempt) generationPreparing.value = false
     }
@@ -598,7 +604,7 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
 
   async function upscaleCurrentResult(method: AnimaPixelUpscaler, classic = false): Promise<void> {
     if (generationBusy.value || restore.isDisposed() || drawEngine.value !== 'anima') return
-    if (animaSession.hasPending.value) { pb.flash('请先恢复或取消上一张任务'); return }
+    if (animaSession.hasPending.value) { pb.flash(tComposablesPrompt('pwaResolvePendingFirst')); return }
     const result = animaSession.state.value.result
     if (!result || engine.displayResultUrl.value !== result.url) return
     const source: HiresSource = {
@@ -618,7 +624,7 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
       cancelHiresPreparation()
       await animaSession.generate({}, submission)
     } catch (error) {
-      if (current()) pb.flash(error instanceof Error ? error.message : '成片放大失败')
+      if (current()) pb.flash(error instanceof Error ? error.message : tComposablesPrompt('pwaUpscaleFailed'))
     } finally {
       if (hiresPreparation === preparation) cancelHiresPreparation()
     }

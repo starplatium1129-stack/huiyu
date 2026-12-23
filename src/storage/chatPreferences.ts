@@ -5,6 +5,7 @@ import {
 import { CHAT_PREFERENCES_KEY, CHAT_USER_PROFILE_KEY, CHAT_ROOM_BG_KEY } from '../utils/storageKeys.ts'
 import { normalizeChatConnection, type ChatStorageOptions } from '@/utils/chatStorageCore'
 import { STORAGE_VERSION } from '@/config/characters'
+import { tStorageChat } from '@/i18n/storageChat'
 import type { ChatState } from '@/types/chatState'
 import {
   parseChatPreferences, chatPreferencesFromState, type ChatPreferences, parseCompanionChatImage,
@@ -39,7 +40,7 @@ export function createChatPreferences(state: ChatState, options: ChatStorageOpti
     const current = readChatPreferences() || chatPreferencesFromState(state, configured, apiRevision)
     const next = { ...current, ...patch, live2dOutfits: { ...current.live2dOutfits, ...patch.live2dOutfits } }
     const written = receipt = writeProfileLocal(CHAT_PREFERENCES_KEY, JSON.stringify(next))
-    void written.confirm().catch(() => { if (receipt === written) onError('聊天偏好尚未保存，请保留窗口并恢复资料连接后重试。') })
+    void written.confirm().catch(() => { if (receipt === written) onError(tStorageChat('chatPrefsUnsaved')) })
     return written
   }
   return { connection, overlay, save, confirm: () => receipt?.confirm() }
@@ -54,10 +55,10 @@ export interface ChatUserProfile {
 }
 
 export const CHAT_RELATIONSHIPS: ReadonlyArray<{ id: ChatRelationship; label: string }> = [
-  { id: 'atelier_owner', label: '工坊主人' },
-  { id: 'friend', label: '朋友' },
-  { id: 'confidant', label: '知己' },
-  { id: 'lover', label: '恋人' },
+  { id: 'atelier_owner', get label() { return tStorageChat('relOwner') } },
+  { id: 'friend', get label() { return tStorageChat('relFriend') } },
+  { id: 'confidant', get label() { return tStorageChat('relConfidant') } },
+  { id: 'lover', get label() { return tStorageChat('relLover') } },
 ]
 
 export const EMPTY_CHAT_USER_PROFILE: ChatUserProfile = {

@@ -1,3 +1,4 @@
+import { tUtilsDrawing } from '../i18n/utilsDrawing.ts'
 export type ShowcaseRating = 'All' | 'R15' | 'R18'
 export type ShowcaseEntryType = 'scene' | 'artist' | 'popular' | 'lora'
 
@@ -200,7 +201,7 @@ function parseEntry(value: unknown): ShowcaseEntry | null {
     type,
   }
   // Older artist samples can retain the display name of the subject they replaced.
-  const displayName = type === 'artist' && char === 'original' ? '原创人物' : optionalString(value.displayName)
+  const displayName = type === 'artist' && char === 'original' ? tUtilsDrawing('showcaseOriginalChar') : optionalString(value.displayName)
   if (displayName) entry.displayName = displayName
   const artistId = optionalString(value.artistId)
   if (type === 'artist' && artistId) entry.artistId = artistId
@@ -238,7 +239,7 @@ function entryOrder(entry: ShowcaseEntry): number {
 
 export function parseShowcaseManifest(value: unknown): ShowcaseManifest {
   if (!isRecord(value) || !Array.isArray(value.entries)) {
-    throw new Error('样张 manifest 格式无效')
+    throw new Error(tUtilsDrawing('showcaseManifestInvalid'))
   }
   const entries: ShowcaseEntry[] = []
   const order = new Map<string, number>()
@@ -253,7 +254,7 @@ export function parseShowcaseManifest(value: unknown): ShowcaseManifest {
     counts[entry.rating]++
   }
   entries.sort((a, b) => order.get(a.id)! - order.get(b.id)! || a.id.localeCompare(b.id))
-  if (!entries.length && value.entries.length) throw new Error('样张 manifest 没有有效条目')
+  if (!entries.length && value.entries.length) throw new Error(tUtilsDrawing('showcaseManifestNoEntries'))
 
   return {
     // 一律由条目推导：sceneCount 语义为「场景数」，旧 v14 manifest 全为 scene

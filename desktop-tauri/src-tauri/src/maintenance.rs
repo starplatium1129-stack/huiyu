@@ -140,8 +140,15 @@ pub(crate) fn request_atelier_quit(app: &AppHandle) {
             }
             Err(error) if error != "MAINTENANCE_BUSY" => {
                 use tauri_plugin_dialog::DialogExt;
-                app.dialog().message("当前编辑尚未保存或窗口正在处理操作。请保存或等待操作完成后再退出。")
-                    .title("绘遇 · 尚未退出").show(|_| {});
+                app.dialog().message(crate::i18n::tr(
+                    "当前编辑尚未保存或窗口正在处理操作。请保存或等待操作完成后再退出。",
+                    "Unsaved edits or an active operation are in progress. Please save or wait for completion before quitting.",
+                    "未保存の編集または実行中の処理があります。保存または完了を待ってから終了してください。",
+                )).title(crate::i18n::tr(
+                    "绘遇 · 尚未退出",
+                    "HUIYU · Not Ready to Quit",
+                    "HUIYU · 終了できません",
+                )).show(|_| {});
             }
             Err(_) => {}
         }

@@ -6,6 +6,7 @@ import {
   CHAT_USER_PROFILE_KEY, RETIRED_COMPANION_CHAT_KEY, CHAT_RESET_KEY,
 } from '../utils/storageKeys.ts'
 import { STORAGE_VERSION } from '../config/characters'
+import { tStorageRuntime } from '../i18n/storageRuntime.ts'
 import { assertStoredChatVersion } from './chatMaintenance'
 
 /** Exact content ownership; configuration, credentials and artwork are retained. */
@@ -25,7 +26,7 @@ export async function clearStoredChatContent(): Promise<{ failed: string[] }> {
       archive.archived[id] = []
       archive.revisions[id] = crypto.randomUUID()
     }
-    try { await writeChatArchive(archive) } catch { failed.push('聊天归档') }
+    try { await writeChatArchive(archive) } catch { failed.push(tStorageRuntime('scopeChatArchive')) }
     const keys = [
       CHAT_MEMORY_KEY,
       CHAT_STORY_SUMMARY_KEY,
@@ -46,7 +47,7 @@ export async function clearStoredChatContent(): Promise<{ failed: string[] }> {
       raw.historiesRevisions = {}
       if (raw.settings) raw.settings.drafts = {}
       localStorage.setItem('aics_chat_v1', JSON.stringify(raw))
-    } catch { failed.push('对话及旧草稿') }
+    } catch { failed.push(tStorageRuntime('scopeChatAndDrafts')) }
     for (const key of keys) {
       try { localStorage.removeItem(key) } catch { failed.push(key) }
     }

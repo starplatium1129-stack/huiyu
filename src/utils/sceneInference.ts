@@ -126,9 +126,9 @@ export function sceneComposition(scene: unknown): CompositionId | null {
   return null
 }
 
-const PORTRAIT_TAGS = new Set(['vertical', 'portrait', '竖图', '手机壁纸', '手机'])
-const LANDSCAPE_TAGS = new Set(['landscape', 'wide', 'widescreen', 'panorama', '横图', '横幅'])
-const SQUARE_TAGS = new Set(['square', '方图'])
+const PORTRAIT_TAGS = new Set(['vertical', 'portrait', '竖图', '手机壁纸', '手机']) // i18n-ignore: Chinese aspect-ratio tag keywords
+const LANDSCAPE_TAGS = new Set(['landscape', 'wide', 'widescreen', 'panorama', '横图', '横幅']) // i18n-ignore: Chinese aspect-ratio tag keywords
+const SQUARE_TAGS = new Set(['square', '方图']) // i18n-ignore: Chinese aspect-ratio tag keywords
 
 /**
  * 画幅优先读场景显式 recommendedSize 字段；没有时才按精确标签判断。

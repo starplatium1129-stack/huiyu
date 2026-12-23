@@ -7,6 +7,7 @@ import type { GenerationStage } from '@/utils/generationTask'
 import { hasRuntimeTasks } from '@/platform/desktop/runtime'
 import { runtimeTaskActiveCount, runtimeTasksEnabled } from '@/stores/runtimeTaskState'
 import { registerTaskActivity } from '@/platform/maintenanceParticipants'
+import { tShellUtils } from '@/i18n/shellUtils'
 export { approveTaskReload, consumeTaskReloadApproval } from '@/platform/maintenanceParticipants'
 
 const readTaskHistory = (): Promise<unknown> => kvGet(TASK_CENTER_KV_KEY)
@@ -85,7 +86,7 @@ function mergeSnapshot(remote: { records: TaskRecord[]; deleted: Map<string, num
   const localIds = new Set(tasks.value.map(task => task.id))
   for (const record of remote.records) {
     byId.set(record.id, !localIds.has(record.id) && record.status === 'running'
-      ? { ...record, status: 'interrupted', message: '这是其他页面会话留下的记录，请回工作台检查进度或已保存结果。' }
+      ? { ...record, status: 'interrupted', message: tShellUtils('tcOtherSessionRecord') }
       : record)
   }
   for (const record of tasks.value) {
@@ -156,7 +157,7 @@ export function hydrateTasks(): Promise<void> {
       if (existing.has(item.id) || tasks.value.some(task => task.backend?.kind === item.backend?.kind && task.backend?.id === item.backend?.id && item.backend)) continue
       existing.add(item.id)
       tasks.value.push({ ...item, status: item.status === 'running' ? 'interrupted' : item.status,
-        message: item.status === 'running' ? '这是其他页面会话留下的记录，请回工作台检查进度或已保存结果。' : item.message })
+        message: item.status === 'running' ? tShellUtils('tcOtherSessionRecord') : item.message })
     }
     tasks.value = mergeSnapshot({ records: tasks.value, deleted: snapshot.deleted }).records
     storageErrorKey.value = null
@@ -202,7 +203,7 @@ export function useTrackedTask(source: () => TaskSummary, controls: TaskControls
   function release() {
     const task = tasks.value.find(task => task.id === id)
     if (actions.get(id) === controls && task?.status === 'running' && !task.backend)
-      updateTask(id, { status: 'interrupted', message: '工作台已关闭，请检查已接收任务或返回重试。' })
+      updateTask(id, { status: 'interrupted', message: tShellUtils('tcWorkbenchClosed') })
     forgetTaskControls(id, controls)
   }
   watch(() => {
@@ -217,7 +218,7 @@ export function useTrackedTask(source: () => TaskSummary, controls: TaskControls
     if (prior?.backend && (!summary.backend || summary.backend.id !== prior.backend.id || summary.backend.kind !== prior.backend.kind)) {
       forgetTaskControls(id, controls); id = ''; previous = 'idle'
     }
-    if (summary.status === 'idle') { if (id && previous === 'running' && !prior?.backend) updateTask(id, { status: 'interrupted', message: summary.message || '任务未返回完成状态，请回工作台检查。' }); if (id) forgetTaskControls(id, controls); id = ''; previous = 'idle'; return }
+    if (summary.status === 'idle') { if (id && previous === 'running' && !prior?.backend) updateTask(id, { status: 'interrupted', message: summary.message || tShellUtils('tcIncompleteStatus') }); if (id) forgetTaskControls(id, controls); id = ''; previous = 'idle'; return }
     const restored = findBackendTask(summary)
     if (restored && restored.id !== id) {
       // Admission can have a temporary page summary before its backend ID is

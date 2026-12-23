@@ -15,6 +15,7 @@ import { chatResetRevision } from '@/storage/chatMaintenance'
 import { loadChatUserProfile, saveChatUserProfile, type ChatUserProfile } from '@/storage/chatPreferences'
 import { CHAT_MEMORY_KEY, CHAT_USER_PROFILE_KEY, CHAT_TURN_KEY, CHAT_RESET_KEY } from '@/utils/storageKeys'
 import type { ChatMessage, useChatStorage } from '@/composables/chat/useChatStorage'
+import { tComposablesChat } from '@/i18n/composablesChat'
 
 /**
  * 角色设定记忆（2026-08-28 路线图第 6 条 · 最小闭环）。
@@ -143,21 +144,31 @@ function characterSettingCard(id: string): CharacterSettingRecord | null {
 function buildCharacterSettingEntries(card: CharacterSettingRecord): string[] {
   const entries: string[] = []
   if (card.bgStory) {
+    // i18n-ignore: LLM character setting prompt injection, not UI
     entries.push(`背景：${card.bgStory.slice(0, MAX_ITEM_TEXT)}`)
   }
+  // i18n-ignore: LLM character setting prompt injection, not UI
   if (card.personality.length) entries.push(`性格：${card.personality.join('、')}`)
+  // i18n-ignore: LLM character setting prompt injection, not UI
   if (card.likes.length) entries.push(`喜好：${card.likes.join('、')}`)
+  // i18n-ignore: LLM character setting prompt injection, not UI
   if (card.speech) entries.push(`说话风格：${card.speech}`)
   const identity = card.identity
   if (identity) {
     const parts = [
+      // i18n-ignore: LLM character setting prompt injection, not UI
       identity.role ? `身份 ${identity.role}` : '',
+      // i18n-ignore: LLM character setting prompt injection, not UI
       identity.age ? `年龄 ${identity.age}` : '',
+      // i18n-ignore: LLM character setting prompt injection, not UI
       identity.occupation ? `职业 ${identity.occupation}` : '',
+      // i18n-ignore: LLM character setting prompt injection, not UI
       identity.faction ? `所属 ${identity.faction}` : '',
     ].filter(Boolean)
+    // i18n-ignore: LLM character setting prompt injection, not UI
     if (parts.length) entries.push(`设定：${parts.join('；')}`)
   }
+  // i18n-ignore: LLM character setting prompt injection, not UI
   for (let start = MAX_ITEM_TEXT; start < card.bgStory.length; start += MAX_ITEM_TEXT) entries.push(`背景：${card.bgStory.slice(start, start + MAX_ITEM_TEXT)}`)
   return entries
 }
@@ -264,11 +275,11 @@ export function useRoomMemory(options: UseRoomMemoryOptions) {
       if (reset !== chatResetRevision()) { resetMemoryState(); return false }
       userProfile.value = loadChatUserProfile(true)
       if (!storage.canWrite()) return false
-      setError('用户档案已保存', 'info', 3000)
+      setError(tComposablesChat('userProfileSaved'), 'info', 3000)
       return true
     } catch {
       if (reset !== chatResetRevision()) { resetMemoryState(); return false }
-      setError('用户档案保存尚未确认，请保留当前修改并重试。', 'warning')
+      setError(tComposablesChat('userProfileSaveUnconfirmed'), 'warning')
       return false
     }
   }
@@ -306,7 +317,7 @@ export function useRoomMemory(options: UseRoomMemoryOptions) {
         memoryWriteUnconfirmed = true
         chatMemory.value = confirmedMemory
       }
-      setError(error instanceof Error ? error.message : '长期记忆保存尚未确认，请保留修改并重试。', 'warning')
+      setError(error instanceof Error ? error.message : tComposablesChat('longTermMemorySaveUnconfirmed'), 'warning')
       return false
     }
   }
@@ -318,16 +329,16 @@ export function useRoomMemory(options: UseRoomMemoryOptions) {
       .replace(/\s+/g, ' ')
       .trim()
     if (!cleaned) return
-    const text = message.role === 'assistant' ? `（角色曾提到）${cleaned}` : cleaned
-    changeMemory(state => Boolean(rememberChatFact(state, memoryCharacter(), text, message.mid)), '已加入长期记忆')
+    const text = message.role === 'assistant' ? tComposablesChat('characterMentionedPrefix', { text: cleaned }) : cleaned
+    changeMemory(state => Boolean(rememberChatFact(state, memoryCharacter(), text, message.mid)), tComposablesChat('addedLongTermMemory'))
   }
 
   function updateMemory(id: string, text: string, topic = '') {
-    return changeMemory(state => editChatFact(state, memoryCharacter(), id, text, topic), '长期记忆已更新')
+    return changeMemory(state => editChatFact(state, memoryCharacter(), id, text, topic), tComposablesChat('updatedLongTermMemory'))
   }
 
   function deleteMemory(id: string) {
-    return changeMemory(state => removeChatFact(state, memoryCharacter(), id), '已删除长期记忆')
+    return changeMemory(state => removeChatFact(state, memoryCharacter(), id), tComposablesChat('removedLongTermMemory'))
   }
 
   function messageRemembered(mid: string) {

@@ -2,6 +2,7 @@ import type { Ref } from 'vue'
 import type { VadSegmenter } from '@/utils/vadSegmenter'
 import { normalizeSpeechInputConfig, isSpeechInputReady, type SpeechInputConfig } from '@/utils/speechInputConfig'
 import { encodeWav16k, resampleTo16k } from '@/composables/voicePcmStream'
+import { tComposablesVoice } from '@/i18n/composablesVoice'
 
 export type VoiceInputState = 'idle' | 'acquiring' | 'capturing' | 'recognizing' | 'error'
 export type VoiceInputMode = 'manual' | 'auto'
@@ -73,7 +74,7 @@ export function createVoiceInputRecorder(options: UseVoiceInputOptions, refs: Pi
   }
 
   function fail(message: string) { cancel(); setState('error', message); options.onError?.(message) }
-  function onTrackEnded() { if (capturing) fail('麦克风已断开或被系统停止，请检查设备后重试。') }
+  function onTrackEnded() { if (capturing) fail(tComposablesVoice('virMicDisconnected')) }
 
   function recognizeSegment(segment: Float32Array, voiceSource: VoiceTextSource) {
     const token = generation, controller = new AbortController()
@@ -93,7 +94,7 @@ export function createVoiceInputRecorder(options: UseVoiceInputOptions, refs: Pi
         if (capturing && mode === 'auto') { setState('capturing'); drainAutoQueue() }
         else setState('idle')
       })
-      .catch(error => { if (current()) fail(error instanceof Error ? error.message : '语音识别失败，请重试。') })
+      .catch(error => { if (current()) fail(error instanceof Error ? error.message : tComposablesVoice('virRecognitionFailed')) })
   }
 
   function drainAutoQueue() {
@@ -105,9 +106,9 @@ export function createVoiceInputRecorder(options: UseVoiceInputOptions, refs: Pi
   async function start(nextMode: VoiceInputMode = 'manual', prepared?: { context: AudioContext; resumed: Promise<void> }) {
     if (disposed || ['capturing', 'recognizing'].includes(state.value)) return
     context = prepared?.context ?? null
-    if (!supported) { fail('当前页面无法使用麦克风，请在桌面客户端或本机浏览器中打开。'); return }
+    if (!supported) { fail(tComposablesVoice('scMicUnavailable')); return }
     captureConfig = normalizeSpeechInputConfig(options.config())
-    if (!isSpeechInputReady(captureConfig)) { fail('请先启用语音输入并保存有效的识别服务地址。'); return }
+    if (!isSpeechInputReady(captureConfig)) { fail(tComposablesVoice('scEnableSpeechFirst')); return }
     const token = ++generation
     const current = () => !disposed && token === generation
     mode = nextMode; pendingSegments.length = 0; manualFrames.length = 0; manualSamples = 0; manualPeak = 0
@@ -118,7 +119,7 @@ export function createVoiceInputRecorder(options: UseVoiceInputOptions, refs: Pi
     try {
       const policyDocument = document as Document & { permissionsPolicy?: { allowsFeature(name: string): boolean }; featurePolicy?: { allowsFeature(name: string): boolean } }
       if ((policyDocument.permissionsPolicy ?? policyDocument.featurePolicy)?.allowsFeature('microphone') === false) {
-        throw new Error('当前页面禁止使用麦克风，请重新加载聊天页面后重试。')
+        throw new Error(tComposablesVoice('virMicBlocked'))
       }
       // Resume within the user's gesture, before waiting for microphone permission.
       const audioContext = prepared?.context ?? new AudioContext()
@@ -134,7 +135,7 @@ export function createVoiceInputRecorder(options: UseVoiceInputOptions, refs: Pi
       }, () => {})
       const [acquired, detection] = await Promise.all([
         Promise.race([acquisition, new Promise<never>((_, reject) => {
-          acquisitionTimer = setTimeout(() => reject(new Error('等待麦克风授权超时，请允许麦克风访问后重试。')), 30_000)
+          acquisitionTimer = setTimeout(() => reject(new Error(tComposablesVoice('virAuthTimeout'))), 30_000)
         })]),
         import('@/utils/vadSegmenter'),
       ])
@@ -143,10 +144,10 @@ export function createVoiceInputRecorder(options: UseVoiceInputOptions, refs: Pi
       stream = acquired
       vad = mode === 'auto' ? detection.createVadSegmenter({ sampleRate: TARGET_RATE }) : null
       await Promise.race([resumed, new Promise<never>((_, reject) => {
-        resumeTimer = setTimeout(() => reject(new Error('音频采集未启动，请重新按住说话。')), 5000)
+        resumeTimer = setTimeout(() => reject(new Error(tComposablesVoice('virCaptureNotStarted'))), 5000)
       })])
       if (!current()) return
-      if (audioContext.state !== 'running') throw new Error('音频采集未启动，请重新按住说话。')
+      if (audioContext.state !== 'running') throw new Error(tComposablesVoice('virCaptureNotStarted'))
       source = audioContext.createMediaStreamSource(acquired)
       processor = audioContext.createScriptProcessor(4096, 1, 1)
       muted = audioContext.createGain(); muted.gain.value = 0
@@ -177,10 +178,10 @@ export function createVoiceInputRecorder(options: UseVoiceInputOptions, refs: Pi
     } catch (error) {
       if (!current()) return
       const name = error instanceof DOMException ? error.name : ''
-      fail(name === 'NotAllowedError' ? '麦克风权限被拒绝，请允许桌面客户端或浏览器使用麦克风后重试。'
-        : name === 'NotFoundError' ? '未找到麦克风，请连接设备并检查系统输入设置。'
-        : name === 'NotReadableError' ? '无法读取麦克风，请检查设备是否被其他程序独占。'
-        : error instanceof Error ? error.message : '无法启动麦克风，请检查设备后重试。')
+      fail(name === 'NotAllowedError' ? tComposablesVoice('virPermissionDenied')
+        : name === 'NotFoundError' ? tComposablesVoice('virNoMicFound')
+        : name === 'NotReadableError' ? tComposablesVoice('virMicBusy')
+        : error instanceof Error ? error.message : tComposablesVoice('virStartFailed'))
     } finally { clearTimeout(acquisitionTimer); clearTimeout(resumeTimer) }
   }
 
@@ -188,7 +189,7 @@ export function createVoiceInputRecorder(options: UseVoiceInputOptions, refs: Pi
     if (!capturing) return
     if (mode === 'auto') { cancel(); return }
     cleanup()
-    if (!manualSamples || manualPeak <= 0.00001) { fail('没有收到麦克风声音，请检查系统输入设备和音量后重试。'); return }
+    if (!manualSamples || manualPeak <= 0.00001) { fail(tComposablesVoice('virNoAudio')); return }
     const segment = new Float32Array(manualSamples)
     let offset = 0
     for (const frame of manualFrames) { segment.set(frame, offset); offset += frame.length }

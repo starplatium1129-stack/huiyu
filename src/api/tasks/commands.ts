@@ -1,4 +1,5 @@
 import { TaskSubmissionRejected } from '../../application/artwork/taskResultIdentity'
+import { tApiTasks } from '../../i18n/apiTasks'
 import { ApiClientError } from '../client'
 import { readTaskStatus } from '../taskStatusRead'
 import { assertRuntimeTaskSession } from '../../platform/desktop/runtime.ts'
@@ -17,7 +18,7 @@ async function acceptedTaskRequest(path: string, body: unknown, key: string, obs
   let submitting = false
   const expected = epoch()
   const received = (task: TaskRecord) => {
-    if (task.requestKey !== key) throw new Error('接收记录与原操作编号不符，请到任务中心核对')
+    if (task.requestKey !== key) throw new Error(tApiTasks('receiptMismatch'))
     validate(task)
     return remember(task)
   }
@@ -37,19 +38,19 @@ async function acceptedTaskRequest(path: string, body: unknown, key: string, obs
     const found = await request<TaskRecord | null>('/by-key/' + encodeURIComponent(key), 'GET', undefined, observation.signal).catch(() => null)
     if (observation.signal?.aborted || expected !== epoch()) throw error
     if (found) return received(found)
-    throw new ApiClientError('接收结果尚未确认。请在任务中心查询，避免重复生成。', { kind: 'network', code: 'TASK_ACCEPTANCE_UNKNOWN' })
+    throw new ApiClientError(tApiTasks('acceptanceUnconfirmed'), { kind: 'network', code: 'TASK_ACCEPTANCE_UNKNOWN' })
   }
 }
 export function submitRuntimeTask(kind: TaskRecord['kind'], input: Record<string, unknown>, key: string, context?: Record<string, unknown>,
   observation: TaskObservation = {}): Promise<TaskRecord> {
   return acceptedTaskRequest('', { kind, input, requestKey: key, context } satisfies TaskSubmission, key, observation,
-    task => { if (task.kind !== kind) throw new Error('接收记录与任务类型不符，请到任务中心核对') })
+    task => { if (task.kind !== kind) throw new Error(tApiTasks('receiptKindMismatch')) })
 }
 async function readTask<T extends TaskSummary>(id: string, query: string, signal?: AbortSignal) {
   const expected = epoch()
   const task = await readTaskStatus(() => request<T>('/' + encodeURIComponent(id) + query, 'GET', undefined, signal), signal, () => assertTaskEpoch(expected))
   assertTaskEpoch(expected)
-  if (task?.taskId !== id) throw new ApiClientError('任务编号与原记录不符', { kind: 'invalid-response' })
+  if (task?.taskId !== id) throw new ApiClientError(tApiTasks('taskIdMismatch'), { kind: 'invalid-response' })
   assertRuntimeTaskSession(task)
   return task
 }
@@ -58,7 +59,7 @@ export async function retryRuntimeMangaTask(source: TaskSummary, signal?: AbortS
   assertRuntimeTaskSession(source)
   const key = runtimeMangaRetryKey(source)
   return acceptedTaskRequest(`/${encodeURIComponent(source.taskId)}/retry`, {}, key, { signal }, task => {
-    if (task.kind !== source.kind || task.metadata.retryOfTaskId !== source.taskId) throw new Error('重试记录与原任务不符，请重新核对')
+    if (task.kind !== source.kind || task.metadata.retryOfTaskId !== source.taskId) throw new Error(tApiTasks('retryMismatch'))
   })
 }
 export async function getRuntimeTaskSummary(id: string, signal?: AbortSignal, binary = false): Promise<TaskSummary> {
@@ -69,7 +70,7 @@ export async function getRuntimeTaskSummary(id: string, signal?: AbortSignal, bi
 async function requestTaskByKey(key: string, method: 'GET' | 'DELETE', signal?: AbortSignal): Promise<TaskRecord | null> {
   const task = await request<TaskRecord | null>('/by-key/' + encodeURIComponent(key), method, undefined, signal)
   if (task === null) return null
-  if (task?.requestKey !== key) throw new Error('请求编号回执无效，原请求状态仍待核对')
+  if (task?.requestKey !== key) throw new Error(tApiTasks('keyReceiptInvalid'))
   return remember(task)
 }
 export function getRuntimeTaskByKey(key: string, signal?: AbortSignal): Promise<TaskRecord | null> {
@@ -98,10 +99,10 @@ export async function recoverRuntimeTaskRequest(key: string, signal?: AbortSigna
   const expected = epoch()
   const existing = await getRuntimeTaskByKey(key, signal)
   if (existing !== null) return existing
-  if (expected !== epoch()) throw new Error('原请求状态仍待核对，请恢复原连接后重试')
+  if (expected !== epoch()) throw new Error(tApiTasks('requestPendingReconnect'))
   const cancelled = await cancelRuntimeTaskKey(key, signal)
   if (cancelled) return cancelled
-  throw new TaskSubmissionRejected(key, '原请求已保存取消意图并安全结算，可重试或重置。', 'TASK_REQUEST_CANCELLED')
+  throw new TaskSubmissionRejected(key, tApiTasks('requestCancelledSettled'), 'TASK_REQUEST_CANCELLED')
 }
 export async function cancelRuntimeTask(id: string, signal?: AbortSignal) {
   const task = await getRuntimeTask(id, signal)
@@ -116,7 +117,7 @@ export async function confirmWebuiTaskStopped(id: string, expectedRevision: numb
   catch (error) {
     if (error instanceof ApiClientError && error.code === 'REVISION_CONFLICT') {
       await getRuntimeTask(id).catch(() => {})
-      throw new Error('任务状态已经变化，请重新核对后再确认解除占用。')
+      throw new Error(tApiTasks('taskStateChanged'))
     }
     throw error
   }

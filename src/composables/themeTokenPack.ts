@@ -1,3 +1,5 @@
+import { tShellUtils } from '@/i18n/shellUtils'
+
 /** V1 is deliberately decorative: packs cannot replace contrast-critical
  * colors, disable focus cues, load assets or re-enable a material filter. */
 const tokenRules = {
@@ -22,19 +24,19 @@ const plainRecord = (value: unknown): value is Record<string, unknown> => {
 }
 
 export function parseThemeTokenPack(input: unknown): ThemeTokenPack {
-  if (typeof input === 'string' && input.length > 8192) throw new Error('主题令牌包超过大小限制')
+  if (typeof input === 'string' && input.length > 8192) throw new Error(tShellUtils('ttpTooLarge'))
   const data: unknown = typeof input === 'string' ? JSON.parse(input) : input
   if (!plainRecord(data) || data.version !== 1 || !plainRecord(data.tokens)
     || Object.keys(data).some(key => key !== 'version' && key !== 'tokens')) {
-    throw new Error('不支持的主题令牌包格式')
+    throw new Error(tShellUtils('ttpUnsupportedFormat'))
   }
   const tokens: Partial<Record<ThemeToken, string>> = Object.create(null)
   for (const [name, value] of Object.entries(data.tokens)) {
-    if (!Object.hasOwn(tokenRules, name)) throw new Error(`不支持的主题令牌：${name}`)
+    if (!Object.hasOwn(tokenRules, name)) throw new Error(tShellUtils('ttpUnsupportedToken', { name }))
     const rule = tokenRules[name as ThemeToken]
     if (typeof value !== 'string' || value.length > 16 || !rule.test(value)
       || (name === '--motion-atmosphere' && Number.parseInt(value) > 620)) {
-      throw new Error(`主题令牌值无效：${name}`)
+      throw new Error(tShellUtils('ttpInvalidValue', { name }))
     }
     tokens[name as ThemeToken] = value
   }

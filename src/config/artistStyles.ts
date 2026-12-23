@@ -1,5 +1,6 @@
 import type { ArchiveIconName } from '../components/visual/icons/types.ts'
 import { resolveDrawCapabilities } from '../utils/drawCapabilities.ts'
+import { tConfigCatalog } from '../i18n/configCatalog.ts'
 
 // Curated artist tags verified against the current Danbooru artist records and
 // the Illustrious/Anima model tag indexes. WAI consumes canonical Danbooru tags;
@@ -51,11 +52,11 @@ interface ParsedArtistStyle {
 export type { ArtistComboPreset } from './artistComboPresets.ts'
 
 export const ARTIST_CATEGORIES: ReadonlyArray<{ id: 'all' | ArtistCategory; label: string; icon: ArchiveIconName }> = [
-  { id: 'all', label: '全部', icon: 'palette' },
-  { id: 'cinematic', label: '电影光影', icon: 'wideshot' },
-  { id: 'pure', label: '清透少女', icon: 'flower' },
-  { id: 'trend', label: '潮流先锋', icon: 'lightning' },
-  { id: 'grand', label: '华丽厚涂', icon: 'manager' },
+  { id: 'all', get label() { return tConfigCatalog('artistGroupAll') }, icon: 'palette' },
+  { id: 'cinematic', get label() { return tConfigCatalog('artistGroupCinematic') }, icon: 'wideshot' },
+  { id: 'pure', get label() { return tConfigCatalog('artistGroupPure') }, icon: 'flower' },
+  { id: 'trend', get label() { return tConfigCatalog('artistGroupTrend') }, icon: 'lightning' },
+  { id: 'grand', get label() { return tConfigCatalog('artistGroupGrand') }, icon: 'manager' },
 ] as const
 
 const ARTIST_STYLE_IDS = new Set(

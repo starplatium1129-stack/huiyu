@@ -4,6 +4,8 @@ import type { CompanionChatImage } from '@/types/companion'
 import type { ChatMessage, ChatProvider } from '@/composables/chat/chatStorageState'
 import { runtimeFetch } from '@/platform/runtimeUrl'
 import { plainEnglish } from '@/utils/promptCompiler'
+import { tComposablesChat } from '@/i18n/composablesChat'
+import { tComposablesChatLazy } from '@/i18n/composablesChatLazy'
 
 const EMOTION_VISUAL: Record<string, string> = {
   happy: 'warm happy smile, bright expressive eyes',
@@ -61,7 +63,7 @@ async function requestEnglishVisualPrompt(args: {
       chatgptClientId: ctx?.chatgptClientId || undefined,
       strataProfile: ctx?.strataProfile || undefined,
       characterName: args.characterName,
-      userName: ctx?.userName || '用户',
+      userName: ctx?.userName || tComposablesChat('defaultUserName'),
       targetText: args.targetText,
       appearanceTags: args.appearanceTags || '',
       sceneState: args.sceneState
@@ -84,12 +86,12 @@ async function requestEnglishVisualPrompt(args: {
       ? payload.msg
       : typeof payload?.error === 'string' && payload.error
         ? payload.error
-        : `英文画面描述构思失败（HTTP ${response.status}）`
+        : tComposablesChatLazy('visualPromptFailedHttp', { status: response.status })
     throw new Error(msg)
   }
   const visual = normalizeAsciiSegment(payload.visualDescription)
   if (!visual || !plainEnglish(visual)) {
-    throw new Error('聊天模型未返回有效的英文画面描述，请重试或切换可用聊天模型。')
+    throw new Error(tComposablesChatLazy('visualPromptInvalidResponse'))
   }
   return visual
 }
@@ -152,7 +154,7 @@ export async function illustrateChatMessage(options: {
 
   const spriteRecord = characterId.startsWith('card-') ? getCardSpriteRecord(characterId) : undefined
   if (unbound && !spriteRecord?.appearanceTags) {
-    throw new Error('这张未绑定的角色卡还没有外观标签，请先在「表情差分」中反推或填写英文外观特征，再生成剧情插画。')
+    throw new Error(tComposablesChatLazy('unboundCardMissingAppearance'))
   }
 
   const cleanText = stripChatMarkupForSpeech(targetMessage.content).slice(0, 600)
@@ -176,12 +178,12 @@ export async function illustrateChatMessage(options: {
   }
 
   const sceneLines = [
-    effectiveScene.location ? `地点：${effectiveScene.location}` : '',
-    effectiveScene.outfit ? `穿着：${effectiveScene.outfit}` : '',
+    effectiveScene.location ? tComposablesChatLazy('sceneLocationLine', { location: effectiveScene.location }) : '',
+    effectiveScene.outfit ? tComposablesChatLazy('sceneOutfitLine', { outfit: effectiveScene.outfit }) : '',
     recentSummary || cleanText,
   ].filter(Boolean)
 
-  report?.('正在提取剧情画面并转换为英文视觉描述…')
+  report?.(tComposablesChatLazy('extractingStoryVisual'))
   let sceneVisual = ''
   const rawAlreadyAscii = Boolean(
     cleanText
@@ -208,8 +210,8 @@ export async function illustrateChatMessage(options: {
         cleanText.slice(0, 260),
       ].filter(Boolean).join(', '))
     } else {
-      const reason = error instanceof Error && error.message ? error.message : '当前聊天模型暂不可用'
-      throw new Error(`无法将这段中文剧情转换为英文画面描述：${reason}。请确认聊天模型（API / ChatGPT / 本地模型）已连接后再试。`)
+      const reason = error instanceof Error && error.message ? error.message : tComposablesChatLazy('chatModelUnavailable')
+      throw new Error(tComposablesChatLazy('cannotConvertStoryToVisual', { reason }))
     }
   }
 
@@ -219,14 +221,14 @@ export async function illustrateChatMessage(options: {
     emotion,
   })
   if (!plainEnglish(visualDescription)) {
-    throw new Error('未能整理出纯英文画面描述，请检查聊天模型连接或角色卡外观标签后重试。')
+    throw new Error(tComposablesChatLazy('failedPureEnglishVisual'))
   }
 
-  report?.('正在为这段剧情绘制插画…')
+  report?.(tComposablesChatLazy('drawingStoryIllustration'))
   const result = await generateCompanionImage(
     {
       character: drawCharacter,
-      description: `${characterName} 剧情插画：${sceneLines.join('；')}`.slice(0, 1200),
+      description: tComposablesChatLazy('storyIllustrationDesc', { characterName, scene: sceneLines.join('; ') }).slice(0, 1200),
       visualDescription,
       allowUnbound: unbound,
     },
@@ -239,7 +241,7 @@ export async function illustrateChatMessage(options: {
 
   const image: CompanionChatImage = {
     path: result.resultPath,
-    name: `${characterName} · 剧情插画`,
+    name: tComposablesChatLazy('storyIllustrationName', { characterName }),
     taskId: result.taskId,
     ...(result.imageId ? { imageId: result.imageId } : {}),
     ...(result.artworkId ? { artworkId: result.artworkId } : {}),
@@ -248,7 +250,7 @@ export async function illustrateChatMessage(options: {
   signal.throwIfAborted()
   const written = storage.attachMessageImage(characterId, branchId, targetMessage.mid, image)
   if (!written) {
-    throw new Error('插画已生成，但未能写入该条消息记录，请到作品册查看。')
+    throw new Error(tComposablesChatLazy('illustrationAttachFailed'))
   }
   await retainCompanionImageMessage(written, {
     characterId, branch: branchId, targetMid: targetMessage.mid, checkCurrent: () => signal.throwIfAborted(),

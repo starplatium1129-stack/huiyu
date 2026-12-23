@@ -75,11 +75,13 @@ export function indexGalleryFilters(items: ArtworkRecord[], tagsFor: (item: Artw
   }
   return { ...fields, tags }
 }
+import { tAppArtwork } from '../../i18n/appArtwork.ts'
+
 export function generationConditionLabel(field: GenerationFilterField, selected: string): string {
-  if (selected === UNRECORDED_CONDITION) return '未记录'
+  if (selected === UNRECORDED_CONDITION) return tAppArtwork('condUnrecorded')
   const value = conditionText(selected)
   if (field === 'engine') return ({ sd: 'SD WebUI', anima: 'Anima', krea2: 'Krea 2' } as Record<string, string>)[value] || value
-  if (field === 'reviewState') return ({ candidate: '候选', preferred: '已选定', rejected: '未选中' } as Record<string, string>)[value] || value
+  if (field === 'reviewState') return ({ candidate: tAppArtwork('condCandidate'), preferred: tAppArtwork('condPreferred'), rejected: tAppArtwork('condRejected') } as Record<string, string>)[value] || value
   if (field === 'outfit') {
     try {
       const pair = JSON.parse(value)

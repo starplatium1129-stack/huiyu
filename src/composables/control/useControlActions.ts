@@ -11,6 +11,7 @@ import type { ControlConfigPayload, ControlStatus, VoiceProfileView } from '@/ty
 import type { useControlStatus } from './useControlStatus'
 import type { VoiceEdit } from '@/application/control/voiceConfiguration'
 import { mergeVoiceEdits } from '@/application/control/voiceConfiguration'
+import { tComposablesControl } from '@/i18n/composablesControl'
 
 type StatusApi = ReturnType<typeof useControlStatus>
 
@@ -52,9 +53,9 @@ export function useControlActions(
       await localSetupApi.cancelEnvironment(id)
       if (!stillRunning()) return
       cancellationRequested.value = id
-      showToast('正在取消，已下载文件保留')
+      showToast(tComposablesControl('caCancellingKeepFiles'))
     } catch (cause) {
-      if (stillRunning()) showToast(errorMessage(cause, '取消未确认，请重试'), true)
+      if (stillRunning()) showToast(errorMessage(cause, tComposablesControl('caCancelUnconfirmed')), true)
     } finally {
       cancellingOperations.value.delete(id)
       if (operationId.value === id) await status.pollStatus(true)
@@ -68,7 +69,7 @@ export function useControlActions(
       await controlApi.dismissOperation(id)
       if (operationId.value === id) status.operation.value = null
     } catch (cause) {
-      if (operationId.value === id) showToast(errorMessage(cause, '关闭记录失败，请重试'), true)
+      if (operationId.value === id) showToast(errorMessage(cause, tComposablesControl('caDismissFailed')), true)
     } finally {
       dismissingOperations.value.delete(id)
       if (!status.operation.value || operationId.value === id) await status.pollStatus(true)
@@ -84,7 +85,7 @@ export function useControlActions(
     return cause instanceof ApiClientError && cause.kind === 'http' && cause.status >= 400 && cause.status < 500 && cause.status !== 408
   }
   async function buildConfigPayload(identity: string) {
-    if (importedVoiceIdentity !== null && importedVoiceIdentity !== identity) throw new Error('工作区已切换，请重新读取声线配置')
+    if (importedVoiceIdentity !== null && importedVoiceIdentity !== identity) throw new Error(tComposablesControl('caWorkspaceSwitchedVoice'))
     const payload: ControlConfigPayload = {}
     const edited = status.hasConfigEdit
     if (edited(status.comfyHost)) payload.comfyHost = status.comfyHost.value.trim()
@@ -128,9 +129,9 @@ export function useControlActions(
     readingVoices.value = true
     try {
       const identity = runtimeResourceIdentity()
-      if (importedVoiceIdentity !== null && importedVoiceIdentity !== identity) throw new Error('工作区已切换，请刷新后重新读取声线配置')
+      if (importedVoiceIdentity !== null && importedVoiceIdentity !== identity) throw new Error(tComposablesControl('caWorkspaceSwitchedRefreshVoice'))
       const { voices } = await controlApi.existingVoiceProfiles()
-      if (identity !== runtimeResourceIdentity()) throw new Error('工作区已切换，请重新读取声线配置')
+      if (identity !== runtimeResourceIdentity()) throw new Error(tComposablesControl('caWorkspaceSwitchedVoice'))
       const fill = (field: { value: string }, value: unknown) => {
         if (!field.value.trim() && typeof value === 'string') field.value = value
       }
@@ -157,9 +158,9 @@ export function useControlActions(
         adopted++
       }
       if (adopted) importedVoiceIdentity = identity
-      showToast(adopted ? `已读取 ${adopted} 套声线，请确认后保存` : '没有可填入的完整声线，现有内容已保留', !adopted)
+      showToast(adopted ? tComposablesControl('caVoicesReadCount', { count: adopted }) : tComposablesControl('caNoCompleteVoices'), !adopted)
     } catch (error) {
-      showToast(errorMessage(error, '未能读取已有声线'), true)
+      showToast(errorMessage(error, tComposablesControl('caReadVoicesFailed')), true)
     } finally { readingVoices.value = false }
   }
 
@@ -170,14 +171,14 @@ export function useControlActions(
     if (irodori) for (const field of snapshot.keys()) { if (field !== status.comfyHost) snapshot.delete(field) }
     const payload = await buildConfigPayload(identity)
     if (identity !== runtimeResourceIdentity() || irodori !== (status.ttsEngine.value === IRODORI_ENGINE)) {
-      throw new Error('工作区或语音方式已切换，请重新核对后保存')
+      throw new Error(tComposablesControl('caWorkspaceOrVoiceChanged'))
     }
     if (!Object.keys(payload).length) return null
     const result = await controlApi.saveConfig(payload).catch(cause => {
       if (actionRejected(cause)) throw cause
-      throw new Error('保存结果尚未确认：' + errorMessage(cause, '连接中断') + '。请核对设置后再试。')
+      throw new Error(tComposablesControl('caSaveUnconfirmed', { error: errorMessage(cause, tComposablesControl('caConnLost')) }))
     })
-    if (identity !== runtimeResourceIdentity()) throw new Error('工作区已切换，请核对原工作区中的保存结果')
+    if (identity !== runtimeResourceIdentity()) throw new Error(tComposablesControl('caWorkspaceSwitchedVerifySave'))
     const hasNewerEdits = status.acknowledgeConfigEdits(snapshot)
     if (!hasNewerEdits && payload.voices) {
       importedVoices.value = {}
@@ -195,7 +196,7 @@ export function useControlActions(
   watch(status.configRevision, () => {
     configSaved.value = false
     configIssue.value = ''
-    configNotice.value = '有修改尚未保存'
+    configNotice.value = tComposablesControl('caUnsavedChanges')
   }, { flush: 'sync' })
   async function saveConfig(event?: Event) {
     if (event instanceof KeyboardEvent && (event.isComposing || event.keyCode === 229)) return
@@ -207,16 +208,16 @@ export function useControlActions(
     try {
       const saved = await saveConfigDraft()
       if (!saved) {
-        configNotice.value = '当前没有未保存的修改'
+        configNotice.value = tComposablesControl('caNoUnsavedChanges')
         return
       }
       const { result, hasNewerEdits } = saved
       configSaved.value = !hasNewerEdits
-      const message = result?.restartRequired ? (result.message || '配置已保存，重新启动应用后生效') : '生成服务配置已保存'
-      configNotice.value = hasNewerEdits ? message + '；后续修改尚未保存' : message
+      const message = result?.restartRequired ? (result.message || tComposablesControl('caSavedRestartRequired')) : tComposablesControl('caServiceConfigSaved')
+      configNotice.value = hasNewerEdits ? tComposablesControl('caSubsequentUnsaved', { message }) : message
       showToast(configNotice.value)
     } catch (e) {
-      configIssue.value = errorMessage(e, '保存失败，请检查设置后重试')
+      configIssue.value = errorMessage(e, tComposablesControl('caSaveFailedRetry'))
       showToast(configIssue.value, true)
       void status.pollStatus(true)
     } finally { savingConfig.value = false }
@@ -230,13 +231,13 @@ export function useControlActions(
     status.autoStartVoice.value = requested
     try {
       const result = await controlApi.savePreference(requested)
-      if (typeof result.autoStartVoice !== 'boolean') throw new Error('未收到偏好设置回执')
+      if (typeof result.autoStartVoice !== 'boolean') throw new Error(tComposablesControl('caNoPrefReceipt'))
       status.autoStartVoice.value = result.autoStartVoice
-      showToast(result.autoStartVoice ? '已保存语音自动启动偏好：开启' : '已保存语音自动启动偏好：关闭')
+      showToast(result.autoStartVoice ? tComposablesControl('caAutoVoiceOn') : tComposablesControl('caAutoVoiceOff'))
     } catch (cause) {
       // A disconnected recheck must not leave an optimistic switch looking saved.
       status.autoStartVoice.value = previous
-      if (actionRejected(cause)) status.autoStartVoiceIssue.value = '未能保存：' + errorMessage(cause, '请检查设置后重试')
+      if (actionRejected(cause)) status.autoStartVoiceIssue.value = tComposablesControl('caSavePrefFailed', { error: errorMessage(cause, tComposablesControl('caCheckSettingsRetry')) })
       else status.pendingAutoStartVoice.value = requested
     } finally {
       status.savingAutoStartVoice.value = false
@@ -246,38 +247,38 @@ export function useControlActions(
 
   function checkServiceSubmission(cause: unknown, fallback: string) {
     const reason = errorMessage(cause, fallback)
-    showToast(actionRejected(cause) ? reason : '提交结果尚未确认，正在核对服务状态。' + reason, true)
+    showToast(actionRejected(cause) ? reason : tComposablesControl('caSubmitUnconfirmed', { reason }), true)
     void status.pollStatus(true)
   }
 
   async function serviceAction(service: ControlService, action: ControlServiceAction) {
-    if (!status.canSubmitService.value) { showToast('请等待服务状态确认后重试', true); return }
+    if (!status.canSubmitService.value) { showToast(tComposablesControl('caWaitServiceConfirm'), true); return }
     status.operationSubmitting.value = true
-    showToast((action === 'start' ? '正在启动' : action === 'stop' ? '正在停止' : '正在处理') + '…')
+    showToast(action === 'start' ? tComposablesControl('caStarting') : action === 'stop' ? tComposablesControl('caStopping') : tComposablesControl('caProcessing'))
     try {
       const data = await controlApi.serviceAction(service, action)
       const admitted = status.applyOperationAdmission(data.operation)
-      if (admitted) showToast(data.message || '已提交')
+      if (admitted) showToast(data.message || tComposablesControl('caSubmitted'))
       void status.pollStatus(true)
       if (admitted) void status.pollLogs(true)
-    } catch (e) { checkServiceSubmission(e, '操作失败') }
+    } catch (e) { checkServiceSubmission(e, tComposablesControl('caOpFailed')) }
     finally { status.operationSubmitting.value = false }
   }
 
   async function switchMode(mode: 'draw' | 'chat') {
-    if (!status.canSubmitService.value) { showToast('请等待服务状态确认后重试', true); return }
+    if (!status.canSubmitService.value) { showToast(tComposablesControl('caWaitServiceConfirm'), true); return }
     status.operationSubmitting.value = true
-    showToast(mode === 'draw' ? '切换到绘图优先…' : '切换到聊天优先…')
+    showToast(mode === 'draw' ? tComposablesControl('caSwitchDrawMode') : tComposablesControl('caSwitchChatMode'))
     try {
       const data = await controlApi.switchMode(mode)
       const admitted = status.applyOperationAdmission(data.operation)
       if (admitted) {
         status.modeBusy.value = !data.operation || data.operation.status === 'running'
-        showToast(data.message || '模式切换已开始')
+        showToast(data.message || tComposablesControl('caModeSwitchStarted'))
       }
       void status.pollStatus(true)
       if (admitted) void status.pollLogs(true)
-    } catch (e) { checkServiceSubmission(e, '模式切换失败') }
+    } catch (e) { checkServiceSubmission(e, tComposablesControl('caModeSwitchFailed')) }
     finally { status.operationSubmitting.value = false }
   }
 
@@ -294,7 +295,7 @@ export function useControlActions(
     if (shareAction.value) return
     shareAction.value = action
     const starting = action === 'start'
-    const verb = starting ? '开启' : '停止'
+    const verb = starting ? tComposablesControl('caActionStart') : tComposablesControl('caActionStop')
     let issue = ''
     let rejected = false
     try {
@@ -308,7 +309,7 @@ export function useControlActions(
       }
     } catch (cause) {
       rejected = actionRejected(cause)
-      issue = errorMessage(cause, '未收到明确回执')
+      issue = errorMessage(cause, tComposablesControl('caNoClearReceipt'))
     }
 
     // A lost receipt does not tell us whether public access is still open.
@@ -317,24 +318,24 @@ export function useControlActions(
     try { await status.pollStatus(true) }
     finally { shareAction.value = null }
     if (rejected) {
-      showToast(verb + '请求被拒绝：' + issue, true)
+      showToast(tComposablesControl('caShareRejected', { verb, issue }), true)
       return
     }
     if (!status.statusLoaded.value || status.statusError.value || status.serviceChecking.value) {
-      const result = issue ? verb + '结果尚未确认' : '已收到' + verb + '回执'
-      showToast(result + '，请重新连接核对好友试玩的公网访问状态。', true)
+      const result = issue ? tComposablesControl('caShareUnconfirmedTitle', { verb }) : tComposablesControl('caShareReceiptTitle', { verb })
+      showToast(tComposablesControl('caShareReconnectCheck', { result }), true)
       return
     }
     const active = status.tunnelActive.value
-    const current = !active ? '未开启' : status.tunnelStatus.value === 'connecting' ? '正在连接' : '公网可访问'
+    const current = !active ? tComposablesControl('caShareOffline') : status.tunnelStatus.value === 'connecting' ? tComposablesControl('caShareConnecting') : tComposablesControl('caShareOnline')
     if (active !== starting) {
-      const retry = starting ? '请检查后重试。' : '请再次停止。'
-      const detail = issue ? '（' + issue + '）' : ''
-      showToast('已核对：好友试玩当前' + current + detail + '。' + retry, true)
+      const retry = starting ? tComposablesControl('caShareRetryStart') : tComposablesControl('caShareRetryStop')
+      const detail = issue ? `（${issue}）` : ''
+      showToast(tComposablesControl('caShareMismatch', { state: current, detail, retry }), true)
     } else if (issue) {
-      showToast('未收到明确回执。已核对：好友试玩当前' + current + '。')
+      showToast(tComposablesControl('caShareUnconfirmedVerified', { state: current }))
     } else {
-      showToast(starting ? '好友试玩' + current + '。' : '好友试玩已停止，邀请链接已失效')
+      showToast(starting ? tComposablesControl('caShareStarted', { state: current }) : tComposablesControl('caShareStopped'))
     }
   }
 
@@ -342,7 +343,7 @@ export function useControlActions(
   async function exportDiag() {
     if (exportingDiag.value) return
     exportingDiag.value = true
-    showToast('正在整理诊断包…')
+    showToast(tComposablesControl('caPreparingDiag'))
     try {
       const data = await controlApi.getDiagnostics()
       const [{ buildDiagnosticExport }, { version }, { DATA_VERSION }] = await Promise.all([
@@ -351,8 +352,8 @@ export function useControlActions(
       const report = buildDiagnosticExport(data, version, DATA_VERSION)
       const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 16)
       downloadBlob(new Blob([JSON.stringify(report, null, 2)], { type: 'application/json;charset=utf-8' }), 'huiyu-diagnostics-' + stamp + '.json')
-      showToast('已发起脱敏诊断包下载，请在下载列表确认')
-    } catch (e) { showToast(errorMessage(e, '诊断包导出失败'), true) }
+      showToast(tComposablesControl('caDiagDownloadStarted'))
+    } catch (e) { showToast(errorMessage(e, tComposablesControl('caDiagExportFailed')), true) }
     finally { exportingDiag.value = false }
   }
 
@@ -363,18 +364,18 @@ export function useControlActions(
     if (getDesktopCapabilities()) {
       try {
         if (await getDesktopCapabilities()!.isPackaged()) {
-          showToast('桌面应用模式不支持重建前端（源码不在安装包内）', true)
+          showToast(tComposablesControl('caDesktopNoRebuild'), true)
           buildingWeb.value = false
           return
         }
       } catch { /* 查询失败继续走服务端，501 兜底 */ }
     }
-    showToast('正在构建前端，约需 10-30 秒…')
+    showToast(tComposablesControl('caBuildingWeb'))
     try {
       const data = await maintenanceApi.buildWeb()
-      showToast(`前端已重建（${Math.round(data.durationMs / 1000)} 秒），分享内容已更新`)
+      showToast(tComposablesControl('caWebRebuilt', { seconds: Math.round(data.durationMs / 1000) }))
     } catch (e) {
-      showToast('构建失败：' + errorMessage(e, '未知原因'), true)
+      showToast(tComposablesControl('caBuildFailed', { error: errorMessage(e, tComposablesControl('caUnknownReason')) }), true)
     } finally {
       buildingWeb.value = false
       status.pollStatus(true)

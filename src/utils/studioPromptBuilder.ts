@@ -45,6 +45,7 @@ function studioDualSubject(template: string): {
 import { sanitizeOutfitOverride, wardrobeProse, wardrobeTokens } from './wardrobeContent.ts'
 import type { InterrogateAssistLayout } from '../types/generation.ts'
 import { studioSceneWithOutfit, withoutSuppressedOutfitTags } from './outfitReplacement.ts'
+import { tUtilsDrawing } from '../i18n/utilsDrawing.ts'
 
 export interface PromptLoraMetadata {
   id?: string
@@ -114,7 +115,7 @@ export function buildStudioPromptPlan(options: StudioPromptOptions) {
   const manualAdult = isManualR18Tags([...manual, ...(override?.tokens || [])], options.matureTokens)
   const supported = options.scene && sceneSupportsCharacter(options.scene, character) ? options.scene : null
   const originalScene: Scene | null = manualAdult
-    ? { ...(supported || { id: 'custom_r18', title: '自定义 R18', prompt: '', tags: [], negative: '' }), rating: 'R18', mature: true }
+    ? { ...(supported || { id: 'custom_r18', title: tUtilsDrawing('customR18Title'), prompt: '', tags: [], negative: '' }), rating: 'R18', mature: true }
     : supported
   const activeLoras = engine === 'anima' ? options.activeLoras || {} : {}
   const profile = engine === 'moss' ? null : studioPromptProfile(options.profile ?? null, engine, activeLoras, options.loraMeta)

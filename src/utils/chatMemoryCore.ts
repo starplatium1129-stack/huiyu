@@ -3,6 +3,7 @@ import {
   isCompanionCharacterId,
   listCompanionCharacterIds,
 } from './companionRegistry.ts'
+import { tUtilsChatCompanion } from '../i18n/utilsChatCompanion.ts'
 
 export type ChatMemoryCharacter = string
 
@@ -133,7 +134,7 @@ export function rememberChatFact(
     existing.pinned = true
     return existing
   }
-  if (list.length >= MAX_ITEMS) throw new Error('长期记忆已满 200 条，请先整理已有记忆；本次未覆盖旧内容。')
+  if (list.length >= MAX_ITEMS) throw new Error(tUtilsChatCompanion('longTermMemoryFull'))
   const now = Date.now()
   const item: ChatMemoryItem = {
     id: memoryId(), character, text, sourceMid: cleanText(sourceMid), createdAt: now, updatedAt: now, pinned: true,
@@ -162,20 +163,33 @@ export function removeChatFact(state: ChatMemoryState, character: ChatMemoryChar
 }
 
 const recallConcepts = [
+  // i18n-ignore: NLP memory recall synonym table, not UI
   ['生日', '生辰', 'birthday', '出生日期'],
+  // i18n-ignore: NLP memory recall synonym table, not UI
   ['喜欢吃', '最爱吃', '爱喝', '爱好', '偏好', 'favorite', 'favourite', 'hobby'],
+  // i18n-ignore: NLP memory recall synonym table, not UI
   ['讨厌', '不喜欢', '厌恶', 'dislike', 'hate'],
+  // i18n-ignore: NLP memory recall synonym table, not UI
   ['工作', '职业', '上班', 'job', 'career'],
+  // i18n-ignore: NLP memory recall synonym table, not UI
   ['住址', '居住', '住在', '家乡', 'address', 'hometown'],
+  // i18n-ignore: NLP memory recall synonym table, not UI
   ['过敏', '忌口', '不能吃', 'allergy', 'allergic'],
+  // i18n-ignore: NLP memory recall synonym table, not UI
   ['称呼', '名字', '姓名', '叫我', 'name', 'nickname'],
+  // i18n-ignore: NLP memory recall synonym table, not UI
   ['约定', '承诺', '答应', '说好', 'promise'],
 ] as const
 const recallStopWords = new Set([
+  // i18n-ignore: NLP memory recall stopword table, not UI
   '什么', '怎么', '知道', '记得', '可以', '这个', '那个', '我们', '你们', '的是', '我的', '你的',
+  // i18n-ignore: NLP memory recall stopword table, not UI
   '今天', '明天', '昨天', '现在', '刚才', '一下', '一点', '有点', '还是', '就是', '感觉', '觉得',
+  // i18n-ignore: NLP memory recall stopword table, not UI
   '其实', '真的', '已经', '如果', '因为', '所以', '不是', '没有', '不要', '一直', '一起', '这里',
+  // i18n-ignore: NLP memory recall stopword table, not UI
   '那里', '这样', '那样', '时候', '事情', '然后', '但是', '不过', '或者', '而且', '虽然', '应该',
+  // i18n-ignore: NLP memory recall stopword table, not UI
   '可能', '好像', '哈哈', '嗯嗯', '好的', '行吧', '没事', '算了', 'the', 'and', 'you', 'what', 'that',
 ])
 const recallSegmenter = new Intl.Segmenter('zh-CN', { granularity: 'word' })

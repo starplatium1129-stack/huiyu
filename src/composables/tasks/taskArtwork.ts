@@ -4,13 +4,14 @@ import { saveTaskResult } from '@/application/artwork/saveTaskResult'
 import { fetchRuntimeResult, getRuntimeTask, markRuntimeTask, runtimeResultPath } from '@/api/runtimeTasks'
 import { onRuntimeChange } from '@/platform/desktop/connection'
 import { imageMediaSession } from '@/platform/imageMediaSession'
+import { tComposablesMedia } from '@/i18n/composablesMedia'
 
 export async function archiveTaskResult(taskId: string, index = 0, repository: ArtworkRepository = artworkRepository, signal?: AbortSignal) {
   const expected = imageMediaSession(), controller = new AbortController()
   const requestSignal = signal ? AbortSignal.any([signal, controller.signal]) : controller.signal
   const checkOwner = () => {
     if (repository !== artworkRepository || imageMediaSession() !== expected)
-      controller.abort(new Error('作品库或任务会话已变化，请回到原工作区核对入册'))
+      controller.abort(new Error(tComposablesMedia('taskSessionChangedArchive')))
   }
   const stopRuntime = onRuntimeChange(checkOwner)
   const check = () => {
@@ -35,7 +36,7 @@ export function blobArtworkResult(blob: Blob, record: ArtworkRecord, checkInput:
   let imageId = '', saving: Promise<ArtworkRecord> | null = null
   const check = () => {
     checkInput()
-    if (repository !== artworkRepository || authority !== imageMediaSession()) throw new Error('作品库连接已变化，请回到原工作区保存；也可导出 PNG')
+    if (repository !== artworkRepository || authority !== imageMediaSession()) throw new Error(tComposablesMedia('taskLibraryChangedSave'))
   }
   async function save(): Promise<ArtworkRecord> {
     if (saving) return saving
@@ -47,7 +48,7 @@ export function blobArtworkResult(blob: Blob, record: ArtworkRecord, checkInput:
       if (previous) {
         const identity = (record.postprocess as Record<string, unknown> | undefined)?.directJobId
         const previousIdentity = (previous.postprocess as Record<string, unknown> | undefined)?.directJobId
-        if ((!imageId || previous.image_id !== imageId) && !(identity && identity === previousIdentity)) throw new Error('作品编号已占用，请核对作品册')
+        if ((!imageId || previous.image_id !== imageId) && !(identity && identity === previousIdentity)) throw new Error(tComposablesMedia('taskIdOccupied'))
         return structuredClone(previous)
       }
       if (!imageId) { imageId = await repository.putImage(blob); check() }

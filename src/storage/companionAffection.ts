@@ -1,4 +1,5 @@
 import { profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
+import { tStorageChat } from '../i18n/storageChat.ts'
 import {
   COMPANION_AFFECTION_KEY,
 } from '@/utils/storageKeys'
@@ -23,7 +24,7 @@ export function loadInitialState(strict = false): AffectionStoreState {
           ? [[key, { score: Math.max(0, Math.min(100, item.score)), lastInteractedAt: Number(item.lastInteractedAt) || undefined }]] : []
       }))
     }
-    if (strict) throw new Error('好感度存储格式无效')
+    if (strict) throw new Error(tStorageChat('affectionInvalid'))
   } catch (err) {
     if (strict) throw err
     console.warn('[useCompanionAffection] Failed to load affection state:', err)

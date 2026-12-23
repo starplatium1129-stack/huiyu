@@ -1,6 +1,7 @@
 import type { PromptPlan, DrawCapabilities } from '../types/prompt'
 import { QUALITY_OR_SCORE_RE } from './promptDiagnostics.ts'
 import { splitBreaks, tokenize } from './promptPrimitives.ts'
+import { tUtilsDrawing } from '../i18n/utilsDrawing.ts'
 
 /** Classification only: preserve original spelling, literal parentheses and weights in output. */
 export function tagKey(token: string): string {
@@ -76,7 +77,7 @@ export interface PromptPreviewLayer {
  * present; preview grouping never adds, reformats or reorders the sent prompt. */
 export function promptPreviewScopes(positive: string, context: PromptPreviewContext): PromptPreviewLayer[][] {
   if (context.format === 'natural-language') return [[{
-    id:'prose', number:'01', label:'画面描述', empty:'尚未添加画面描述', groups:[], prose:positive,
+    id:'prose', number:'01', label: tUtilsDrawing('animaProseLabel'), empty: tUtilsDrawing('animaProseEmpty'), groups:[], prose:positive,
   }]]
   const [tagLine = '', ...caption] = positive.split('\n')
   const characters = new Set(context.characterTokens.map(tagKey))
@@ -98,13 +99,13 @@ export function promptPreviewScopes(positive: string, context: PromptPreviewCont
       else visualTags.push(token)
     }
     return [
-      { id:'quality', number:'01', label:'质量 / 分级', empty:'未使用', groups:[{ tokens:qualityTags }] },
-      { id:'identity', number:'02', label:'角色与作品', empty:'未指定', groups:[
-        { label:'角色', kind:'character', tokens:characterTags }, { label:'作品', kind:'copyright', tokens:copyrightTags },
+      { id:'quality', number:'01', label: tUtilsDrawing('animaQualityLabel'), empty: tUtilsDrawing('animaQualityEmpty'), groups:[{ tokens:qualityTags }] },
+      { id:'identity', number:'02', label: tUtilsDrawing('animaIdentityLabel'), empty: tUtilsDrawing('animaIdentityEmpty'), groups:[
+        { label: tUtilsDrawing('animaCharacterLabel'), kind:'character', tokens:characterTags }, { label: tUtilsDrawing('animaCopyrightLabel'), kind:'copyright', tokens:copyrightTags },
       ] },
-      { id:'artist', number:'03', label:'画师', empty:'未选择画师', groups:[{ tokens:artistTags }] },
-      { id:'visual', number:'04', label:'画面标签', empty:'待添加', groups:[{ tokens:visualTags }] },
-      { id:'prose', number:'05', label:'自然语言', empty:'可按需补充', groups:[],
+      { id:'artist', number:'03', label: tUtilsDrawing('animaArtistLabel'), empty: tUtilsDrawing('animaArtistEmpty'), groups:[{ tokens:artistTags }] },
+      { id:'visual', number:'04', label: tUtilsDrawing('animaVisualLabel'), empty: tUtilsDrawing('animaVisualEmpty'), groups:[{ tokens:visualTags }] },
+      { id:'prose', number:'05', label: tUtilsDrawing('animaNaturalLabel'), empty: tUtilsDrawing('animaNaturalEmpty'), groups:[],
         prose:scopeIndex === scopes.length - 1 ? caption.join('\n').trim() : '' },
     ]
   })

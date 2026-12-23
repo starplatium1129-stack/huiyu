@@ -1,4 +1,5 @@
 import { resolveModelProfile, type ModelProfile, normalizeKey } from '@/utils/promptPolicy'
+import { tAppArtwork } from '@/i18n/appArtwork'
 import {
   type SDParams, isSDParamKey, type DraftRandomVariation,
 } from '@/utils/promptBuilderPersistence'
@@ -135,7 +136,7 @@ function usePromptCatalogData(sceneStore: ReturnType<typeof useSceneStore>, appl
     if (dataRequest && dataRequestVersion === version) return dataRequest
     dataRequestVersion = version
     const current = () => version === sceneStore.version
-    const check = () => { if (!current()) throw new Error('创作资料来源已更新，请重新读取。') }
+    const check = () => { if (!current()) throw new Error(tAppArtwork('pbSourceUpdated')) }
     dataReady.value = false; dataLoading.value = true
     dataRequest = (async () => {
       try {
@@ -149,7 +150,7 @@ function usePromptCatalogData(sceneStore: ReturnType<typeof useSceneStore>, appl
         applyModelProfile()
         dataError.value = ''; dataReady.value = true
       } catch (cause) {
-        if (current()) dataError.value = '创作资料暂时无法读取，请检查连接后重试。'
+        if (current()) dataError.value = tAppArtwork('pbLoadFailed')
         throw cause
       } finally { if (current()) { dataLoading.value = false; dataRequest = null } }
     })()
@@ -282,7 +283,7 @@ export const usePromptBuilderStore = defineStore('promptBuilder', () => {
   watch(isUnbound, (unbound, wasUnbound) => {
     if (wasUnbound && !unbound && referenceInput.value?.subjectMode === 'free' && warnedFreeReference !== referenceInput.value) {
       warnedFreeReference = referenceInput.value
-      flash('参考图含原人物外观。可重新反推，仅提取动作、服装和环境。', 4400)
+      flash(tAppArtwork('pbFreeRefWarning'), 4400)
     }
   })
 

@@ -1,8 +1,8 @@
 <template>
   <SceneArtworkViewer ref="viewer" v-model="selectedId" :items="scene ? previews : []" :source-image="sourceImage" @after-close="releaseStory">
     <template v-if="displayedScene" #info>
-      <div class="viewer-meta">{{ sceneCharacterName(displayedScene) }} · {{ sceneSeasonLabel(displayedScene.season) }} · {{ sceneTimeLabel(displayedScene.timeOfDay) }} · {{ displayedScene.emotion }}</div>
-      <section class="viewer-section"><h3>{{ t('sceneStory') }}</h3><p class="viewer-story scene-story">{{ displayedScene.story || '' }}</p></section>
+      <div class="viewer-meta">{{ sceneCharacterName(displayedScene) }} · {{ sceneSeasonLabel(displayedScene.season) }} · {{ sceneTimeLabel(displayedScene.timeOfDay) }} · {{ localizeCoreSceneDetail(displayedScene.id)?.emotion || displayedScene.emotion }}</div>
+      <section class="viewer-section"><h3>{{ t('sceneStory') }}</h3><p class="viewer-story scene-story">{{ localizeCoreSceneDetail(displayedScene.id)?.story || displayedScene.story || '' }}</p></section>
       <div class="viewer-actions">
         <RouterLink class="btn btn-primary" :to="'/prompt-builder?scene=' + encodeURIComponent(displayedScene.id)"><ArchiveIcon name="spark" />{{ t('drawThisScene') }}</RouterLink>
         <RouterLink class="btn btn-ghost" :to="quickCreateUrl(displayedScene.id)"><ArchiveIcon name="lightning" />{{ t('quickDraw') }}</RouterLink>
@@ -18,6 +18,7 @@ import SceneArtworkViewer from './SceneArtworkViewer.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { sceneCharacterName, sceneSeasonLabel, sceneTimeLabel, type ExplorerScene } from '@/composables/scene/useSceneExplorerFilters'
 import { quickCreateUrl } from '@/utils/artworkNavigation'
+import { localizeCoreSceneDetail, localizeSceneTitle } from '@/i18n/dataDisplay'
 
 const props = withDefaults(defineProps<{ scenes?: ExplorerScene[] }>(), { scenes: () => [] })
 const emit = defineEmits<{ 'after-close': [] }>()
@@ -44,7 +45,7 @@ const selectedId = computed({
 })
 const previews = computed(() => available.value.map(item => {
   const id = item.id.toLowerCase().replace(/[^a-z0-9_-]/g, '')
-  return { id: item.id, title: item.title || t('untitledScene'), src: `/scene-showcase/images/${id}.jpg`,
+  return { id: item.id, title: localizeSceneTitle(item.id, item.title || t('untitledScene')), src: `/scene-showcase/images/${id}.jpg`,
     previewSrc: `/scene-showcase/thumbs/${id}.jpg` }
 }))
 function releaseStory() {

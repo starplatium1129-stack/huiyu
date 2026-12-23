@@ -1,4 +1,5 @@
 import { decodeStoryChapter, type StoryChapter } from '@/application/story/storyChapter'
+import { tStorageRuntime } from '@/i18n/storageRuntime'
 import { sameTempResultOwner, tempResultOwner } from '@/utils/tempResult'
 import { trackMaintenanceWrite } from '@/platform/maintenanceParticipants'
 
@@ -16,7 +17,7 @@ function db() {
       req.result.createObjectStore('chapters', { keyPath: 'k' })
       req.result.createObjectStore('cards', { keyPath: 'k' }).createIndex('owner', 'owner')
     }
-    req.onerror = () => reject(req.error ?? new Error('本地章节收藏打不开'))
+    req.onerror = () => reject(req.error ?? new Error(tStorageRuntime('storyAlbumOpenFailed')))
     req.onsuccess = () => {
       req.result.onversionchange = () => { req.result.close(); opened = undefined }
       accept(req.result)
@@ -26,14 +27,14 @@ function db() {
 function read<T>(request: IDBRequest<T>) {
   return new Promise<T>((accept, reject) => {
     request.onsuccess = () => accept(request.result)
-    request.onerror = () => reject(request.error ?? new Error('读取章节失败'))
+    request.onerror = () => reject(request.error ?? new Error(tStorageRuntime('storyReadFailed')))
   })
 }
 function committed(tx: IDBTransaction): Promise<void> {
   return new Promise((accept, reject) => {
     tx.oncomplete = () => accept()
-    tx.onabort = () => reject(tx.error ?? new Error('章节保存未完成'))
-    tx.onerror = () => reject(tx.error ?? new Error('章节保存失败'))
+    tx.onabort = () => reject(tx.error ?? new Error(tStorageRuntime('storySaveIncomplete')))
+    tx.onerror = () => reject(tx.error ?? new Error(tStorageRuntime('storySaveFailed')))
   })
 }
 export function captureStoryAlbum() {
@@ -43,7 +44,7 @@ export function captureStoryAlbum() {
     : ['web', access.origin, access.sourceProfileId || ''])
   const key = (id: string) => JSON.stringify([owner, id])
   function assertCurrent() {
-    if (!sameTempResultOwner(access)) throw new Error('资料来源已切换，请回到原会话所在工作区。')
+    if (!sameTempResultOwner(access)) throw new Error(tStorageRuntime('storySourceSwitched'))
   }
   async function list(): Promise<ChapterCard[]> {
     const database = await db()
@@ -59,9 +60,9 @@ export function captureStoryAlbum() {
     assertCurrent()
     const row = await read<LocalChapter | undefined>(database.transaction('chapters').objectStore('chapters').get(key(id)))
     assertCurrent()
-    if (!row) throw new Error('找不到这篇本地章节。')
+    if (!row) throw new Error(tStorageRuntime('storyNotFound'))
     const chapter = decodeStoryChapter(row.chapter)
-    if (chapter.id !== id) throw new Error('章节编号与收藏记录不符。')
+    if (chapter.id !== id) throw new Error(tStorageRuntime('storyIdMismatch'))
     return chapter
   }
   async function save(value: StoryChapter) {
@@ -82,7 +83,7 @@ export function captureStoryAlbum() {
           const bytes = chapter.media.reduce((n, item) => n + item.blob.size, 0)
             + new TextEncoder().encode(JSON.stringify(chapter.lines)).byteLength
           if (old.length >= MAX_ALBUM_CHAPTERS || bytes + old.reduce((n, card) => n + card.bytes, 0) > MAX_ALBUM_BYTES)
-            throw new Error('本地章节收藏已满。请先导出或移除不需要的章节。')
+            throw new Error(tStorageRuntime('storyAlbumFull'))
           const k = key(chapter.id)
           const metadata: LocalCard = { owner, k, id: chapter.id, title: chapter.title, createdAt: chapter.createdAt,
             characterId: chapter.characterId, lines: chapter.lines.length, bytes }

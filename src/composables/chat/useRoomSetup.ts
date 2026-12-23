@@ -3,6 +3,7 @@ import { IRODORI_ENGINE, irodoriRuntimeReady } from '@/application/voice/engineP
 import { usePolling } from '@/composables/usePolling'
 import type { useVoice } from '@/composables/useVoice'
 import type { CharacterConfig } from '@/config/characters'
+import { tComposablesChat } from '@/i18n/composablesChat'
 
 interface UseRoomSetupOptions {
   chatProvider: Ref<string>
@@ -32,77 +33,77 @@ export function useRoomSetup(options: UseRoomSetupOptions) {
   } = options
 
   const voiceCapabilityState = ref('offline')
-  const voiceCapabilityText = ref('检查语音…')
+  const voiceCapabilityText = ref(tComposablesChat('checkingVoice'))
   const showVoiceRecovery = ref(false)
 
   function updateVoiceCapability() {
     const voiceId = currentCharacter.value.voice
     const engineId = voice.availability.value.engineId
     if (!voiceId) {
-      voiceCapabilityText.value = '文字聊天'
+      voiceCapabilityText.value = tComposablesChat('voiceTextChat')
       voiceCapabilityState.value = 'text-only'
       showVoiceRecovery.value = false
     } else if (engineId === 'off') {
-      voiceCapabilityText.value = '语音已关闭'
+      voiceCapabilityText.value = tComposablesChat('voiceOff')
       voiceCapabilityState.value = 'text-only'
       showVoiceRecovery.value = true
     } else if (engineId === 'system') {
       const ok = voice.readyFor(voiceId)
-      voiceCapabilityText.value = ok ? '系统朗读就绪' : '浏览器不支持系统朗读'
+      voiceCapabilityText.value = ok ? tComposablesChat('systemTtsReady') : tComposablesChat('systemTtsUnsupported')
       voiceCapabilityState.value = ok ? 'ready' : 'warning'
       showVoiceRecovery.value = !ok
     } else if (engineId === 'openai-tts') {
       const ok = voice.readyFor(voiceId)
-      voiceCapabilityText.value = ok ? '云端语音就绪' : '云端语音未配置'
+      voiceCapabilityText.value = ok ? tComposablesChat('cloudVoiceReady') : tComposablesChat('cloudVoiceUnconfigured')
       voiceCapabilityState.value = ok ? 'ready' : 'warning'
       showVoiceRecovery.value = !ok
     } else if (engineId === IRODORI_ENGINE) {
       const ok = voice.readyFor(voiceId)
       const verified = voice.availability.value.online && irodoriRuntimeReady(voice.availability.value.irodori)
       voiceCapabilityText.value = ok
-        ? (verified ? 'Irodori 日语就绪' : 'Irodori 日语按需加载')
-        : verified ? 'Irodori 声线尚未启用' : 'Irodori 本机待核对'
+        ? (verified ? tComposablesChat('irodoriJaReady') : tComposablesChat('irodoriJaOnDemand'))
+        : verified ? tComposablesChat('irodoriVoiceNotEnabled') : tComposablesChat('irodoriPendingCheck')
       voiceCapabilityState.value = ok && verified ? 'ready' : ok || verified ? 'warning' : 'offline'
       showVoiceRecovery.value = !ok
     } else if (voice.readyFor(voiceId)) {
-      voiceCapabilityText.value = voice.availability.value.online ? 'AI 声线就绪' : 'AI 声线按需加载'
+      voiceCapabilityText.value = voice.availability.value.online ? tComposablesChat('aiVoiceReady') : tComposablesChat('aiVoiceOnDemand')
       voiceCapabilityState.value = voice.availability.value.online ? 'ready' : 'warning'
       showVoiceRecovery.value = false
     } else if (voice.availability.value.online || voice.availability.value.available) {
-      voiceCapabilityText.value = '声线未配置'
+      voiceCapabilityText.value = tComposablesChat('voiceUnconfigured')
       voiceCapabilityState.value = 'warning'
       showVoiceRecovery.value = true
     } else {
-      voiceCapabilityText.value = '语音未启动'
+      voiceCapabilityText.value = tComposablesChat('voiceNotStarted')
       voiceCapabilityState.value = 'offline'
       showVoiceRecovery.value = true
     }
   }
 
   const preparingRoom = ref(false)
-  const roomSetupText = ref('一键切到聊天优先：释放受管绘图显存，并启动角色语音服务。')
+  const roomSetupText = ref(tComposablesChat('roomSetupDefaultText'))
 
   const setupTitle = computed(() => {
-    if (preparingRoom.value) return '正在准备角色房间'
-    if (chatProvider.value === 'strata' && !options.chatReady.value) return '本地千问尚未就绪'
-    if (chatProvider.value === 'muse' && !options.chatReady.value) return '等待连接 Muse 收件箱'
-    if (chatProvider.value === 'chatgpt' && !options.chatReady.value) return '先连接 ChatGPT 订阅'
-    if (chatProvider.value === 'api' && !apiConfigured.value) return '先选一个聊天模型'
-    if (chatProvider.value === 'local' && !ollamaOnline.value) return '本地聊天模型还没有就绪'
-    return '角色语音还没有就绪'
+    if (preparingRoom.value) return tComposablesChat('preparingRoomTitle')
+    if (chatProvider.value === 'strata' && !options.chatReady.value) return tComposablesChat('strataNotReadyTitle')
+    if (chatProvider.value === 'muse' && !options.chatReady.value) return tComposablesChat('waitingMuseInboxTitle')
+    if (chatProvider.value === 'chatgpt' && !options.chatReady.value) return tComposablesChat('connectChatGptFirstTitle')
+    if (chatProvider.value === 'api' && !apiConfigured.value) return tComposablesChat('pickChatModelFirstTitle')
+    if (chatProvider.value === 'local' && !ollamaOnline.value) return tComposablesChat('localChatNotReadyTitle')
+    return tComposablesChat('charVoiceNotReadyTitle')
   })
 
   const setupDescription = computed(() => {
     if (preparingRoom.value) return roomSetupText.value
-    if (chatProvider.value === 'strata') return '在角色房间的聊天设置中手动启停本地千问。'
-    if (chatProvider.value === 'muse') return '在聊天设置中查看 Muse 的收信状态。'
+    if (chatProvider.value === 'strata') return tComposablesChat('strataManualDesc')
+    if (chatProvider.value === 'muse') return tComposablesChat('museStatusDesc')
     if (chatProvider.value === 'chatgpt') return options.chatReady.value
-      ? 'ChatGPT 订阅对话已经可用；准备本地语音后可以继续使用逐句配音。'
-      : '在聊天设置中登录 ChatGPT 并选择可用模型。'
+      ? tComposablesChat('chatgptReadyDesc')
+      : tComposablesChat('chatgptSignInDesc')
     if (chatProvider.value === 'api' && !apiConfigured.value) {
-      return '选择服务商和模型，按需填写密钥。'
+      return tComposablesChat('apiPickProviderDesc')
     }
-    if (chatProvider.value === 'api') return 'API 对话已经可用；准备本地语音后可以继续使用逐句配音。'
+    if (chatProvider.value === 'api') return tComposablesChat('apiReadyDesc')
     return roomSetupText.value
   })
 
@@ -120,12 +121,12 @@ export function useRoomSetup(options: UseRoomSetupOptions) {
   }
 
   function readinessMessage() {
-    if (chatProvider.value === 'muse' && !options.chatReady.value) return '请在聊天设置中重新检测 Muse 收件箱。'
-    if (chatProvider.value === 'chatgpt' && !options.chatReady.value) return '请在聊天设置中登录 ChatGPT 订阅并选择可用模型。'
-    if (chatProvider.value === 'local' && !ollamaOnline.value) return '聊天优先切换已完成；本地聊天模型仍未就绪，请在控制面板检查 Ollama 和模型。'
-    if (chatProvider.value === 'api' && !apiConfigured.value) return '聊天优先切换已完成；请确认 API 配置和聊天连接。'
-    if (!voice.readyFor(currentCharacter.value.voice)) return '聊天服务已连接；角色语音仍未就绪，请检查语音服务与声线配置。'
-    return '聊天环境已就绪。'
+    if (chatProvider.value === 'muse' && !options.chatReady.value) return tComposablesChat('recheckMuseInbox')
+    if (chatProvider.value === 'chatgpt' && !options.chatReady.value) return tComposablesChat('signInChatGptPickModel')
+    if (chatProvider.value === 'local' && !ollamaOnline.value) return tComposablesChat('chatPriorityDoneLocalPending')
+    if (chatProvider.value === 'api' && !apiConfigured.value) return tComposablesChat('chatPriorityDoneApiPending')
+    if (!voice.readyFor(currentCharacter.value.voice)) return tComposablesChat('chatConnectedVoicePending')
+    return tComposablesChat('chatEnvReady')
   }
 
   let roomPollOperationId = ''
@@ -146,35 +147,35 @@ export function useRoomSetup(options: UseRoomSetupOptions) {
         if (!current()) return false
         const operation = data.operation
         if (!operation || operation.id !== roomPollOperationId) {
-          if (!data.ok) { roomSetupText.value = '准备结果尚未确认；状态暂时无法读取。'; return }
+          if (!data.ok) { roomSetupText.value = tComposablesChat('setupResultUnconfirmedReadFailed'); return }
           roomPoll.stop()
           roomPollOperationId = ''
-          roomSetupText.value = '准备结果尚未确认；正在重新检查服务。'
+          roomSetupText.value = tComposablesChat('setupResultUnconfirmedRechecking')
           setError(roomSetupText.value)
           await Promise.allSettled([refreshChatStatus(), refreshVoiceStatus()])
           if (!current()) return false
           preparingRoom.value = false
-          roomSetupText.value = '准备结果尚未确认；服务状态已重新检查，可再次尝试准备。'
+          roomSetupText.value = tComposablesChat('setupResultUnconfirmedRetry')
           return false
         }
-        roomSetupText.value = operation.message || '正在准备本地服务…'
+        roomSetupText.value = operation.message || tComposablesChat('preparingLocalServices')
         if (operation.status === 'running') return // void = 继续，完成本次后由底座排下一次
         if (operation.status === 'failed') {
           preparingRoom.value = false
-          setError(operation.error || '聊天环境准备失败，请到控制面板查看。')
-          roomSetupText.value = '准备失败；可以到控制面板查看服务状态。'
+          setError(operation.error || tComposablesChat('chatEnvPrepareFailedPanel'))
+          roomSetupText.value = tComposablesChat('setupFailedCheckPanel')
           return false
         }
-        roomSetupText.value = '准备步骤已完成，正在核对聊天与语音服务…'
+        roomSetupText.value = tComposablesChat('setupDoneCheckingServices')
         const checks = await Promise.allSettled([refreshChatStatus(), refreshVoiceStatus()])
         if (!current()) return false
         preparingRoom.value = false
         roomSetupText.value = checks.some(check => check.status === 'rejected')
-          ? '准备步骤已完成，但服务状态尚未确认，请到控制面板重新检查。' : readinessMessage()
+          ? tComposablesChat('setupDoneStatusUnconfirmed') : readinessMessage()
         return false
       } catch {
         if (!current()) return false
-        roomSetupText.value = '仍在后台准备；状态暂时无法读取。'
+        roomSetupText.value = tComposablesChat('stillPreparingInBackground')
         return // 瞬时网络抖动：完成本次查询后再安排下一次
       } finally {
         if (roomPollRequest === controller) roomPollRequest = null
@@ -192,7 +193,7 @@ export function useRoomSetup(options: UseRoomSetupOptions) {
     if (preparingRoom.value || isDisposed()) return
     preparingRoom.value = true
     setError('')
-    roomSetupText.value = '正在提交聊天优先切换…'
+    roomSetupText.value = tComposablesChat('submittingChatPriority')
     roomActionRequest?.abort()
     const controller = new AbortController()
     roomActionRequest = controller
@@ -202,12 +203,12 @@ export function useRoomSetup(options: UseRoomSetupOptions) {
       const data = await controlApi.switchMode('chat', { signal: controller.signal })
       if (roomActionRequest !== controller || controller.signal.aborted || isDisposed()) return
       const operationId = String(data.operation?.id || '')
-      roomSetupText.value = data.message || '正在准备聊天环境…'
+      roomSetupText.value = data.message || tComposablesChat('preparingChatEnv')
       if (!operationId) {
         await Promise.allSettled([refreshChatStatus(), refreshVoiceStatus()])
         if (roomActionRequest !== controller || controller.signal.aborted || isDisposed()) return
         preparingRoom.value = false
-        roomSetupText.value = '准备结果尚未确认；服务状态已重新检查，请到控制面板核对。'
+        roomSetupText.value = tComposablesChat('setupResultRecheckedPanel')
         return
       }
       roomPollRequest?.abort()
@@ -218,8 +219,8 @@ export function useRoomSetup(options: UseRoomSetupOptions) {
     } catch (error) {
       if (controller.signal.aborted || isDisposed()) return
       preparingRoom.value = false
-      roomSetupText.value = '准备失败；可以到控制面板手动处理。'
-      setError(error instanceof Error && error.message ? error.message : '聊天环境准备失败')
+      roomSetupText.value = tComposablesChat('setupFailedManualPanel')
+      setError(error instanceof Error && error.message ? error.message : tComposablesChat('chatEnvPrepareFailed'))
     } finally {
       if (roomActionRequest === controller) roomActionRequest = null
     }

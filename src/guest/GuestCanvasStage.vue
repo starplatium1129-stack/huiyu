@@ -9,6 +9,7 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import BorderBeam from '@/components/visual/BorderBeam.vue'
 import { getGuestCharacterAmbience } from './guestPresets'
 import type { GuestHistoryItem } from './useGuestHistory'
+import { tGuestStudio } from '@/i18n/guestStudio'
 import './guestCanvas.css'
 
 const props = defineProps<{
@@ -103,23 +104,23 @@ const progressPercent = computed(() => {
             type="button"
             @click="emit('download', current)"
           >
-            <ArchiveIcon name="download" />下载原图
+            <ArchiveIcon name="download" />{{ tGuestStudio('downloadOriginal') }}
           </button>
           <button
             class="btn btn-ghost btn-sm"
             type="button"
             @click="emit('openLightbox')"
           >
-            <ArchiveIcon name="expand" />放大查看
+            <ArchiveIcon name="expand" />{{ tGuestStudio('zoomView') }}
           </button>
-          <StudioTooltip anchor :content="busy ? '正在绘制中' : !ready ? '等待房主画室就绪' : '按当前设定再画一张新图'">
+          <StudioTooltip anchor :content="busy ? tGuestStudio('redrawTipBusy') : !ready ? tGuestStudio('redrawTipWait') : tGuestStudio('redrawTipReady')">
             <button
               class="btn btn-ghost btn-sm"
               type="button"
               :disabled="!canDraw || busy"
               @click="emit('redraw')"
             >
-              <ArchiveIcon name="refresh" />再来一张
+              <ArchiveIcon name="refresh" />{{ tGuestStudio('redraw') }}
             </button>
           </StudioTooltip>
           <button
@@ -128,7 +129,7 @@ const progressPercent = computed(() => {
             :disabled="busy"
             @click="emit('clearCanvas')"
           >
-            <ArchiveIcon name="close" />清空
+            <ArchiveIcon name="close" />{{ tGuestStudio('clearPrompt') }}
           </button>
         </div>
       </header>
@@ -138,16 +139,16 @@ const progressPercent = computed(() => {
           v-if="current"
           type="button"
           class="guest-artButton"
-          aria-label="放大查看作品细节"
+          :aria-label="tGuestStudio('zoomArtAria')"
           @click="emit('openLightbox')"
         >
           <img
             :src="current.url"
-            :alt="current.title || '生成的画面'"
+            :alt="current.title || tGuestStudio('generatedArtworkAlt')"
             class="guest-result"
           />
           <span class="guest-artZoomHint" aria-hidden="true">
-            <ArchiveIcon name="expand" />点击放大看细节
+            <ArchiveIcon name="expand" />{{ tGuestStudio('clickToZoom') }}
           </span>
         </button>
 
@@ -169,10 +170,10 @@ const progressPercent = computed(() => {
           <div class="guest-emptyActions">
             <template v-if="!hasPromptOrSelection">
               <button class="btn btn-primary" type="button" @click="emit('pickCharacter')">
-                <ArchiveIcon name="character" />挑选角色
+                <ArchiveIcon name="character" />{{ tGuestStudio('pickCharacter') }}
               </button>
               <button class="btn btn-ghost" type="button" @click="emit('tryExample')">
-                <ArchiveIcon name="book" />试试雨夜书店
+                <ArchiveIcon name="book" />{{ tGuestStudio('tryRainyBookshop') }}
               </button>
               <button
                 class="btn btn-quiet"
@@ -180,7 +181,7 @@ const progressPercent = computed(() => {
                 :disabled="!canDraw"
                 @click="emit('drawNow')"
               >
-                <ArchiveIcon name="spark" />直接试画一张
+                <ArchiveIcon name="spark" />{{ tGuestStudio('drawOneNow') }}
               </button>
             </template>
             <template v-else>
@@ -190,10 +191,10 @@ const progressPercent = computed(() => {
                 :disabled="!canDraw"
                 @click="emit('drawNow')"
               >
-                <ArchiveIcon name="spark" />{{ checking ? '正在连接…' : hasAttempt ? '继续读取原图' : '开始绘制' }}
+                <ArchiveIcon name="spark" />{{ checking ? tGuestStudio('actionConnecting') : hasAttempt ? tGuestStudio('actionResume') : tGuestStudio('actionDraw') }}
               </button>
               <button class="btn btn-ghost" type="button" @click="emit('pickCharacter')">
-                <ArchiveIcon name="character" />{{ activeCharacterId ? '换个角色' : '挑选角色' }}
+                <ArchiveIcon name="character" />{{ activeCharacterId ? tGuestStudio('changeCharacter') : tGuestStudio('pickCharacter') }}
               </button>
             </template>
           </div>
@@ -209,33 +210,33 @@ const progressPercent = computed(() => {
           <div class="guest-busyCard">
             <StudioOrbitSpinner />
             <div class="guest-busyCopy">
-              <strong>{{ notice || '正在向房主发送绘制请求…' }}</strong>
+              <strong>{{ notice || tGuestStudio('sendingRequest') }}</strong>
               <div class="guest-busyNumbers">
                 <span v-if="progressPercent">{{ progressPercent }}</span>
-                <span>已用时 {{ elapsedSeconds }} 秒</span>
+                <span>{{ tGuestStudio('elapsedSeconds', { seconds: elapsedSeconds }) }}</span>
               </div>
             </div>
-            <progress :value="progress" max="1" aria-label="出图进度" />
+            <progress :value="progress" max="1" :aria-label="tGuestStudio('progressAria')" />
             <button
               class="btn btn-danger btn-sm"
               type="button"
               :disabled="cancelling"
               @click="emit('cancel')"
             >
-              <ArchiveIcon name="stop" />{{ cancelling ? '正在停止…' : '停止绘制' }}
+              <ArchiveIcon name="stop" />{{ cancelling ? tGuestStudio('actionStopping') : tGuestStudio('actionStop') }}
             </button>
           </div>
         </div>
       </div>
     </div>
 
-    <section v-if="history.length" class="guest-filmstrip" aria-label="本次试玩作品">
+    <section v-if="history.length" class="guest-filmstrip" :aria-label="tGuestStudio('filmstripAria')">
       <div class="guest-filmstripHead">
         <div class="guest-filmstripTitle">
           <ArchiveIcon name="gallery" />
-          <strong>本次画作</strong>
+          <strong>{{ tGuestStudio('filmstripTitle') }}</strong>
           <span class="guest-filmstripCount">{{ history.length }}</span>
-          <small>仅存于当前页，刷新会清空，请及时下载</small>
+          <small>{{ tGuestStudio('filmstripNote') }}</small>
         </div>
         <button
           v-if="current"
@@ -243,7 +244,7 @@ const progressPercent = computed(() => {
           type="button"
           @click="emit('applyHistory', current)"
         >
-          <ArchiveIcon name="refresh" />套用此图设定
+          <ArchiveIcon name="refresh" />{{ tGuestStudio('applySettings') }}
         </button>
       </div>
 
@@ -260,7 +261,7 @@ const progressPercent = computed(() => {
               type="button"
               class="guest-filmThumb"
               :aria-pressed="current?.id === item.id"
-              :aria-label="`查看作品：${item.title}`"
+              :aria-label="tGuestStudio('viewWorkAria', { title: item.title })"
               @click="emit('selectHistory', item)"
             >
               <img :src="item.url" :alt="item.title" loading="lazy" />
@@ -269,11 +270,11 @@ const progressPercent = computed(() => {
               </span>
             </button>
           </StudioTooltip>
-          <StudioTooltip content="移除这张记录">
+          <StudioTooltip :content="tGuestStudio('removeRecordTip')">
             <button
               type="button"
               class="guest-filmRemove"
-              :aria-label="`移除作品：${item.title}`"
+              :aria-label="tGuestStudio('removeWorkAria', { title: item.title })"
               @click.stop="emit('removeHistory', item)"
             >
               <ArchiveIcon name="close" />

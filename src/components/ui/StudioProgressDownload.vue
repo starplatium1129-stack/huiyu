@@ -3,6 +3,7 @@
 import { computed, onActivated, onDeactivated, onMounted, onScopeDispose, ref, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPreference'
+import { tUiControls } from '@/i18n/uiControls'
 
 const props = withDefaults(defineProps<{
   label: string
@@ -20,25 +21,26 @@ const props = withDefaults(defineProps<{
   completeActionLabel?: string
 }>(), {
   size: '',
-  phaseLabel: '进行中',
   disabled: false,
   retry: false,
-  actionLabel: '下载',
-  retryLabel: '重试下载',
-  cancelHint: '点击取消',
-  completeLabel: '已保存并校验',
-  completeActionLabel: '重新下载',
 })
+
+const resolvedPhaseLabel = computed(() => props.phaseLabel ?? tUiControls('dlPhaseDefault'))
+const resolvedActionLabel = computed(() => props.actionLabel ?? tUiControls('dlActionDefault'))
+const resolvedRetryLabel = computed(() => props.retryLabel ?? tUiControls('dlRetryDefault'))
+const resolvedCancelHint = computed(() => props.cancelHint ?? tUiControls('dlCancelHintDefault'))
+const resolvedCompleteLabel = computed(() => props.completeLabel ?? tUiControls('dlCompleteDefault'))
+const resolvedCompleteActionLabel = computed(() => props.completeActionLabel ?? tUiControls('dlCompleteActionDefault'))
 
 const emit = defineEmits<{ download: []; cancel: [] }>()
 const state = ref<'idle' | 'run' | 'fold' | 'done'>('idle')
 const reducedMotion = ref(prefersReducedMotion())
 const percent = computed(() => Math.max(0, Math.min(100, Math.floor(props.progress))))
 const successful = computed(() => state.value === 'fold' || state.value === 'done')
-const sizeSuffix = computed(() => props.size ? `（${props.size}）` : '')
+const sizeSuffix = computed(() => props.size ? tUiControls('dlSizeSuffix', { size: props.size }) : '')
 const accessibleLabel = computed(() => props.busy
-  ? `取消 ${props.label}；${props.phaseLabel}，${percent.value}%`
-  : `${successful.value ? `${props.completeLabel}；${props.completeActionLabel}` : props.retry ? props.retryLabel : props.actionLabel} ${props.label}${sizeSuffix.value}`)
+  ? tUiControls('dlAriaCancel', { label: props.label, phase: resolvedPhaseLabel.value, percent: percent.value })
+  : `${successful.value ? `${resolvedCompleteLabel.value} / ${resolvedCompleteActionLabel.value}` : props.retry ? resolvedRetryLabel.value : resolvedActionLabel.value} ${props.label}${sizeSuffix.value}`)
 let foldTimer: ReturnType<typeof setTimeout> | undefined
 let resetTimer: ReturnType<typeof setTimeout> | undefined
 let stopListening: (() => void) | undefined
@@ -101,17 +103,17 @@ onScopeDispose(stopMotion)
         <span class="u004-track"><span class="u004-bar" :style="{ transform: `scaleX(${percent / 100})` }" /></span>
         <span class="u004-idle">
           <span class="u004-arw"><ArchiveIcon name="download" /></span>
-          <b>{{ retry ? retryLabel : actionLabel }}</b><small v-if="size">{{ size }}</small>
+          <b>{{ retry ? resolvedRetryLabel : resolvedActionLabel }}</b><small v-if="size">{{ size }}</small>
         </span>
         <span class="u004-run">
-          <b>{{ percent }}%</b><small><span>{{ phaseLabel }}</span><span>{{ cancelHint }}</span></small>
+          <b>{{ percent }}%</b><small><span>{{ resolvedPhaseLabel }}</span><span>{{ resolvedCancelHint }}</span></small>
         </span>
         <span class="u004-ok">
-          <i><ArchiveIcon name="success" /></i><span>{{ completeLabel }}</span>
+          <i><ArchiveIcon name="success" /></i><span>{{ resolvedCompleteLabel }}</span>
         </span>
       </span>
     </button>
-    <span v-if="busy" class="u004-live" role="progressbar" :aria-label="`${label}：${phaseLabel}`" :aria-valuenow="percent" :aria-valuemin="0" :aria-valuemax="100" />
+    <span v-if="busy" class="u004-live" role="progressbar" :aria-label="tUiControls('dlAriaProgress', { label, phase: resolvedPhaseLabel })" :aria-valuenow="percent" :aria-valuemin="0" :aria-valuemax="100" />
   </div>
 </template>
 

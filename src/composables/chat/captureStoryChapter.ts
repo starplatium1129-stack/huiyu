@@ -7,6 +7,7 @@ import { stripChatMarkupForSpeech } from '@/utils/chatMessageFormat'
 import type { CompanionChatImage } from '@/types/companion'
 import type { ChatMessage } from './chatStorageState'
 import { storyMediaType, decodeStoryChapter, STORY_MAX_ASSET_BYTES, STORY_MAX_BYTES, type StoryChapter, type StoryLine, type StoryMedia, type StoryMediaKind } from '@/application/story/storyChapter'
+import { tComposablesChatLazy } from '@/i18n/composablesChatLazy'
 
 interface CaptureStoryInput {
   title: string
@@ -77,7 +78,7 @@ export async function captureStoryChapter(input: CaptureStoryInput): Promise<Sto
   const source = artworkRepository, runtime = runtimeResourceIdentity()
   const ensure = () => {
     input.signal.throwIfAborted(); input.assertCurrent()
-    if (source !== artworkRepository || runtime !== runtimeResourceIdentity()) throw new Error('媒体来源已切换，请重新打开回放。')
+    if (source !== artworkRepository || runtime !== runtimeResourceIdentity()) throw new Error(tComposablesChatLazy('mediaSourceSwitched'))
   }
   ensure()
   const sprites = input.characterId.startsWith('card-') ? getCardSpriteRecord(input.characterId).sprites : {}

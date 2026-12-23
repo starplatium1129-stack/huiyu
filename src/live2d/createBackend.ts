@@ -1,4 +1,5 @@
 import { getNativeLive2dCapabilities } from '../platform/desktop/nativeLive2d.ts'
+import { tLive2dRuntime } from '../i18n/live2dRuntime.ts'
 /**
  * 后端工厂与回退逻辑。
  *
@@ -46,6 +47,6 @@ export function selectLive2DBackend(
   return {
     backend: createBrowserLive2DBackend(),
     effectiveKind: 'browser',
-    fallbackReason: '原生 Live2D 桥不可用，已回退到浏览器渲染',
+    fallbackReason: tLive2dRuntime('nativeFallback'),
   }
 }

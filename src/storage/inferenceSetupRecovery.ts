@@ -1,4 +1,5 @@
 import type { VoiceSetupEngineId } from '@/api/inferenceSetupApi'
+import { tStorageRuntime } from '@/i18n/storageRuntime'
 import { settingsRepository, type SettingDefinition } from './settingsRepository'
 import { LOCAL_SETUP_DRAFT_KEY } from '../utils/storageKeys'
 import { flushProfileWrites, profileLocalStorage, writeProfileLocal } from '@/platform/web/profileStorage'
@@ -48,7 +49,7 @@ function readRecovery(storageKey: string) {
   if (!value || typeof value !== 'object' || !('id' in value) || !('workspace' in value) || !('runtimeId' in value)
     || typeof value.id !== 'string' || !value.id || typeof value.workspace !== 'string'
     || !value.workspace || typeof value.runtimeId !== 'string' || !value.runtimeId) {
-    throw new Error('原生准备恢复编号无法读取，请保留原记录并检查资料存储')
+    throw new Error(tStorageRuntime('nativeRecoveryUnreadable'))
   }
   return { id: value.id, workspace: value.workspace, runtimeId: value.runtimeId, raw: value }
 }
@@ -63,7 +64,7 @@ export function saveSetupRecovery(workspace: string, value: SetupRecovery | null
 async function storeRecovery(storageKey: string, value: SetupRecovery | null) {
   const owner = tempResultOwner()
   await writeProfileLocal(storageKey, value ? JSON.stringify(value) : null).confirm()
-  if (!sameTempResultOwner(owner)) throw new Error('保存恢复编号期间资料来源已变化，请回到原工作区检查')
+  if (!sameTempResultOwner(owner)) throw new Error(tStorageRuntime('recoverySourceChanged'))
 }
 
 // A one-click voice preparation also selects an engine. A separate runner
@@ -82,7 +83,7 @@ export function readVoiceSetupRecovery(workspace: string): VoiceSetupRecovery | 
   if (record.workspace !== workspace || !('engine' in raw) || (raw.engine !== 'voxcpm2' && raw.engine !== 'gpt-sovits-native')
     || !('planId' in raw) || typeof raw.planId !== 'string' || !raw.planId
     || ('startedAt' in raw && (!Number.isSafeInteger(raw.startedAt) || Number(raw.startedAt) < 0))) {
-    throw new Error('语音准备恢复编号无法读取，请保留原记录并核对工作区')
+    throw new Error(tStorageRuntime('voiceRecoveryUnreadable'))
   }
   return { id, workspace, runtimeId, engine: raw.engine, planId: raw.planId,
     startedAt: 'startedAt' in raw ? Number(raw.startedAt) : undefined }
@@ -91,7 +92,7 @@ export function readVoiceSetupRecovery(workspace: string): VoiceSetupRecovery | 
 export async function saveVoiceSetupRecovery(workspace: string, value: VoiceSetupRecovery | null, previousId?: string) {
   const current = readVoiceSetupRecovery(workspace)
   if (current?.id !== previousId || (value && value.workspace !== workspace)) {
-    throw new Error('语音准备记录已变化，请重新核对进度。')
+    throw new Error(tStorageRuntime('voiceRecoveryChanged'))
   }
   await storeRecovery(voiceKey(workspace), value)
 }
@@ -107,14 +108,14 @@ export function readIrodoriSetupRecovery(workspace: string): IrodoriSetupRecover
   const { id, runtimeId, raw } = record
   if (record.workspace !== workspace || !('planId' in raw) || typeof raw.planId !== 'string' || !raw.planId
     || ('startedAt' in raw && (!Number.isSafeInteger(raw.startedAt) || Number(raw.startedAt) < 0))) {
-    throw new Error('Irodori 原安装编号无法读取，已保留原记录。')
+    throw new Error(tStorageRuntime('irodoriRecoveryUnreadable'))
   }
   return { id, workspace, runtimeId, planId: raw.planId, startedAt: 'startedAt' in raw ? Number(raw.startedAt) : undefined }
 }
 
 export async function saveIrodoriSetupRecovery(workspace: string, value: IrodoriSetupRecovery | null, previousId?: string) {
   if (readIrodoriSetupRecovery(workspace)?.id !== previousId || (value && value.workspace !== workspace)) {
-    throw new Error('Irodori 安装记录已变化，请刷新核对。')
+    throw new Error(tStorageRuntime('irodoriRecoveryChanged'))
   }
   await storeRecovery(irodoriKey(workspace), value)
 }

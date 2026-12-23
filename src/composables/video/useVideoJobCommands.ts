@@ -10,6 +10,7 @@ import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import type { useVideoStore } from '@/stores/videoStore'
 import type { VideoPromptSource } from '../../../types/videoPrompt'
 import { videoRequestSettled, type StudioMode, type useVideoRequest } from './useVideoRequest'
+import { tComposablesMedia } from '@/i18n/composablesMedia'
 
 type ReadMode = 'selected' | 'recovery' | 'poll'
 
@@ -71,7 +72,7 @@ export function useVideoJobObservation(options: {
         return true
       } catch (error) {
         if (!current()) return false
-        const message = error instanceof Error ? error.message : '原视频状态暂时无法读取'
+        const message = error instanceof Error ? error.message : tComposablesMedia('videoStatusUnread')
         if (selectedMode === 'selected') selectedJobError.value = message
         else if (selectedMode === 'recovery') {
           reconnectState.value = options.hasRecovery() ? 'failed' : 'idle'
@@ -213,7 +214,7 @@ export function useVideoJobCommands(deps: VideoJobCommandsDeps) {
       if (deps.isDisposed() || !deps.isPageActive() || selection !== deps.getSelectionVersion()) return
       deps.checkOwner()
       if (deps.videoStore.videoTask) {
-        if (!videoRequestSettled(previousJob) || previousJob?.id !== deps.videoStore.videoTask.jobId) throw new Error('请先读取并核对旧视频任务')
+        if (!videoRequestSettled(previousJob) || previousJob?.id !== deps.videoStore.videoTask.jobId) throw new Error(tComposablesMedia('videoCheckOldFirst'))
         deps.videoStore.clearVideoTask()
         await flushVideoWrites()
       }
@@ -221,7 +222,7 @@ export function useVideoJobCommands(deps: VideoJobCommandsDeps) {
       controller.signal.throwIfAborted()
       deps.checkOwner()
       const accepted = await deps.submission.submit({ ...request, ...frames }, controller.signal, undefined, { mode })
-      if ('shots' in accepted) throw new Error('视频请求返回了错误的任务类型')
+      if ('shots' in accepted) throw new Error(tComposablesMedia('videoWrongTaskType'))
       if (deps.isDisposed() || !deps.isPageActive() || selection !== deps.getSelectionVersion()) return
       deps.job.value = accepted
       deps.observation.pollError.value = ''
@@ -232,13 +233,13 @@ export function useVideoJobCommands(deps: VideoJobCommandsDeps) {
       // 按当前引擎给出中文恢复建议，未知错误保留原始消息。
       const report = classifySDError(error, deps.nativeVideo.value ? 'native' : 'comfy')
       const submissionError = report.kind === 'unknown'
-        ? (error instanceof Error ? error.message : '视频任务提交失败')
+        ? (error instanceof Error ? error.message : tComposablesMedia('videoSubmitFailed'))
         : `${report.title}：${report.message}`
       if (deps.submission.pending.value) deps.observation.reconnectState.value = 'failed'
       else deps.unboundTaskStatus.value = 'failed'
       await deps.loadStatus()
       if (!deps.isDisposed() && deps.isPageActive() && selection === deps.getSelectionVersion()) {
-        deps.statusError.value = deps.submission.pending.value ? '原视频接收状态待核对，已阻止重复提交。' + submissionError : submissionError
+        deps.statusError.value = deps.submission.pending.value ? tComposablesMedia('videoAcceptancePending', { error: submissionError }) : submissionError
       }
     } finally {
       if (submitRequest === controller) submitRequest = null
@@ -257,7 +258,7 @@ export function useVideoJobCommands(deps: VideoJobCommandsDeps) {
       if (preparing) {
         deps.bumpSelectionVersion()
         deps.unboundTaskStatus.value = 'cancelled'
-        deps.statusError.value = '视频准备已停止，尚未提交任务'
+        deps.statusError.value = tComposablesMedia('videoPrepStopped')
       }
       return
     }
@@ -280,12 +281,12 @@ export function useVideoJobCommands(deps: VideoJobCommandsDeps) {
         deps.observation.reconnectState.value = 'idle'
         deps.observation.pollError.value = ''
         deps.observation.recoveryError.value = ''
-        deps.statusError.value = value ? '' : '取消意图已保存，原请求不会再执行'
+        deps.statusError.value = value ? '' : tComposablesMedia('videoCancelSaved')
         if (!value && !deps.job.value) deps.unboundTaskStatus.value = 'cancelled'
       }
     } catch (error) {
       if (!deps.isDisposed() && deps.isPageActive() && selection === deps.getSelectionVersion()) {
-        deps.statusError.value = error instanceof Error ? error.message : '视频任务取消失败'
+        deps.statusError.value = error instanceof Error ? error.message : tComposablesMedia('videoCancelFailed')
       }
     } finally {
       deps.cancelling.value = false

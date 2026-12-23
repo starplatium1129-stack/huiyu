@@ -11,6 +11,7 @@ import {
 } from '@/composables/live2d/motionFrame'
 import { createInteractionController } from '@/composables/live2d/interactions'
 import { createLifecycleController } from '@/composables/live2d/lifecycle'
+import { tComposablesLive2d } from '@/i18n/composablesLive2d'
 
 interface OverlayRectCss { left: number; top: number; width: number; height: number }
 interface OverlayWindowBounds { x: number; y: number; width: number; height: number }
@@ -101,7 +102,7 @@ function createLayoutFitController(
       const scale = Math.min(sw / nw, sh / nh) * profile.scale * view.zoom
       const anchorY = profile.anchorY ?? (nw > nh ? 0.5 : 1)
       ctx.model.applyFit(scale, (sw - nw * scale) * profile.anchorX + sw * view.x, (sh - nh * scale) * anchorY + profile.bottomOffset + sh * view.y)
-    } catch (e) { hooks.fallback('Live2D 布局失败', e instanceof Error ? e.message : String(e)) }
+    } catch (e) { hooks.fallback(tComposablesLive2d('layoutFailed'), e instanceof Error ? e.message : String(e)) }
   }
 
   function layout() {
@@ -265,18 +266,18 @@ export function useLive2D(onStatus: (s: Live2DStatus) => void = () => {}) {
   async function setExpression(name: string): Promise<boolean> {
     const request = ++expressionRequest
     if (!ctx.ready.value || ctx.loadedCharacter.value !== ctx.character.value) {
-      ctx.interactionHint.value = '动态立绘尚未就绪，加载完成后再试'
+      ctx.interactionHint.value = tComposablesLive2d('modelNotReadyYet')
       return false
     }
     if (prefersReducedMotion()) {
-      ctx.interactionHint.value = '已启用减少动态效果；在设置中恢复动态效果后可切换表情'
+      ctx.interactionHint.value = tComposablesLive2d('reducedMotionExpression')
       return false
     }
     const config = resolveCompanionAvatar(ctx.character.value)
     const options = config?.avatar.expressions || []
     const parameterExpression = profileExpressionOptions(config?.profile).some(option => option.id === name)
     if (name && !parameterExpression && !options.some(option => option.id === name)) return false
-    if (parameterExpression && !ctx.emotionRuntime) { ctx.interactionHint.value = '当前角色的情绪参数尚未就绪，请重新加载立绘'; return false }
+    if (parameterExpression && !ctx.emotionRuntime) { ctx.interactionHint.value = tComposablesLive2d('emotionParamNotReady'); return false }
     const model = ctx.model, session = ctx.session, character = ctx.character.value
     try {
       // Clearing a face must retain the selected outfit, whose exp3 can share
@@ -296,10 +297,10 @@ export function useLive2D(onStatus: (s: Live2DStatus) => void = () => {}) {
         lifecycle.resumeRendering()
         emotionClock.syncIntent()
       }
-      else ctx.interactionHint.value = '模型没有接受这次表情切换，请重新加载立绘后再试'
+      else ctx.interactionHint.value = tComposablesLive2d('expressionRejectedHint')
       return result === true
     } catch {
-      if (request === expressionRequest && model === ctx.model) ctx.interactionHint.value = '表情暂时不可用，请重新加载立绘后再试'
+      if (request === expressionRequest && model === ctx.model) ctx.interactionHint.value = tComposablesLive2d('expressionUnavailable')
       return false
     }
   }

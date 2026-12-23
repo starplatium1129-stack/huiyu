@@ -1,4 +1,5 @@
 import { createImageReadSlot } from '../utils/imageMedia'
+import { tLive2dRuntime } from '../i18n/live2dRuntime'
 import { validateAdapterProfile, type Live2DAdapterProfile } from './adapterProfile'
 import { selectLive2DBackend } from './createBackend'
 import type { Live2DModelHandle, Live2DStageSession } from './types'
@@ -116,15 +117,15 @@ export async function inspectModelFiles(files: readonly File[], signal: AbortSig
   let started = false
   // Waiting for an earlier real read is part of the same 30-second budget.
   const timer = setTimeout(() => controller.abort(new Error(started
-    ? '模型检查超时，请减少资源数量后重试。'
-    : '上次文件读取或指纹计算尚未结束，本次等待已超时，请稍后重新选择文件夹。')), MODEL_IMPORT_LIMITS.inspectionTimeoutMs)
+    ? tLive2dRuntime('inspectTimeout')
+    : tLive2dRuntime('inspectWaitTimeout'))), MODEL_IMPORT_LIMITS.inspectionTimeoutMs)
   try {
     const result = await inspectionSlot.read(async currentSignal => {
       started = true
-      return inspectFiles(selectedFiles, entryPath, currentSignal, () => controller.abort(new Error('资源读取超时，请稍后重新选择文件夹。')))
+      return inspectFiles(selectedFiles, entryPath, currentSignal, () => controller.abort(new Error(tLive2dRuntime('readTimeout'))))
     }, { signal: controller.signal, current: () => !controller.signal.aborted })
     controller.signal.throwIfAborted()
-    if (!result) throw new DOMException('文件检查已被更新的选择替代。', 'AbortError')
+    if (!result) throw new DOMException(tLive2dRuntime('inspectSuperseded'), 'AbortError')
     return result
   } finally { clearTimeout(timer); signal.removeEventListener('abort', cancel) }
 }
@@ -139,11 +140,11 @@ async function inspectFiles(files: readonly File[], entryPath: string | undefine
     report.issues.push({ severity, code, message, ...(path ? { path } : {}) })
   }
   if (!files.length || files.length > MODEL_IMPORT_LIMITS.files) {
-    issue('file-count', '请选择包含 1–512 个文件的模型文件夹。'); return report
+    issue('file-count', tLive2dRuntime('fileCount')); return report
   }
   const rawPaths = files.map(file => file.webkitRelativePath || file.name)
   if (rawPaths.some(path => !normalizeModelPath(path))) {
-    issue('unsafe-path', '文件路径包含不安全或不可移植的片段。'); return report
+    issue('unsafe-path', tLive2dRuntime('unsafePath')); return report
   }
   const root = rawPaths[0]!.split('/')[0]!
   const stripRoot = files.every(file => file.webkitRelativePath) && rawPaths.every(path => path.startsWith(`${root}/`))
@@ -152,19 +153,19 @@ async function inspectFiles(files: readonly File[], entryPath: string | undefine
   for (const [index, file] of files.entries()) {
     const path = stripRoot ? rawPaths[index]!.slice(root.length + 1) : rawPaths[index]!
     const folded = path.toLowerCase()
-    if (casePaths.has(folded)) issue('duplicate-path', '存在重复或大小写冲突的文件路径。', path)
+    if (casePaths.has(folded)) issue('duplicate-path', tLive2dRuntime('duplicatePath'), path)
     casePaths.add(folded)
-    if (!/\.(json|moc3|png|jpe?g|webp|wav|mp3|ogg)$/i.test(path)) issue('unsupported-file', '文件夹包含不支持的资源类型；请仅选择模型资源。', path)
-    if (!Number.isSafeInteger(file.size) || file.size <= 0 || file.size > MODEL_IMPORT_LIMITS.fileBytes) issue('file-size', '资源为空或超过单文件 64 MiB 限制。', path)
+    if (!/\.(json|moc3|png|jpe?g|webp|wav|mp3|ogg)$/i.test(path)) issue('unsupported-file', tLive2dRuntime('unsupportedFile'), path)
+    if (!Number.isSafeInteger(file.size) || file.size <= 0 || file.size > MODEL_IMPORT_LIMITS.fileBytes) issue('file-size', tLive2dRuntime('fileSize'), path)
     report.totalBytes += file.size
     entries.set(path, file)
   }
-  if (report.totalBytes > MODEL_IMPORT_LIMITS.totalBytes) issue('total-size', '模型超过总资源 256 MiB 限制。')
+  if (report.totalBytes > MODEL_IMPORT_LIMITS.totalBytes) issue('total-size', tLive2dRuntime('totalSize'))
   const models = [...entries.keys()].filter(path => /\.model3\.json$/i.test(path))
   const selected = entryPath && stripRoot && entryPath.startsWith(`${root}/`) ? entryPath.slice(root.length + 1) : entryPath
-  if (selected && (!normalizeModelPath(selected) || !models.includes(selected))) issue('entry-invalid', '选择的入口不在合法 model3.json 清单内。')
+  if (selected && (!normalizeModelPath(selected) || !models.includes(selected))) issue('entry-invalid', tLive2dRuntime('entryInvalid'))
   report.entryPath = selected || (models.length === 1 ? models[0]! : '')
-  if (!report.entryPath) issue('entry-required', models.length > 1 ? '发现多个模型，请明确选择入口。' : '未发现 model3.json 模型入口。')
+  if (!report.entryPath) issue('entry-required', models.length > 1 ? tLive2dRuntime('entryMultiple') : tLive2dRuntime('entryMissing'))
   if (report.issues.length) return report
 
   const jsonFiles = new Map<string, Record<string, unknown>>()
@@ -172,52 +173,52 @@ async function inspectFiles(files: readonly File[], entryPath: string | undefine
   for (const [path, file] of [...entries.entries()].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)) {
     signal.throwIfAborted()
     if (Date.now() - inspectionStarted > MODEL_IMPORT_LIMITS.inspectionTimeoutMs) {
-      issue('inspection-timeout', '模型检查超时，请减少资源数量后重试。'); return report
+      issue('inspection-timeout', tLive2dRuntime('inspectTimeout')); return report
     }
     try {
-      if (/\.json$/i.test(path) && file.size > MODEL_IMPORT_LIMITS.jsonBytes) { issue('json-size', 'JSON 超过 4 MiB 限制。', path); continue }
+      if (/\.json$/i.test(path) && file.size > MODEL_IMPORT_LIMITS.jsonBytes) { issue('json-size', tLive2dRuntime('jsonSize'), path); continue }
       const buffer = await boundedRead(file, signal, onReadTimeout)
       signal.throwIfAborted()
-      if (buffer.byteLength !== file.size) { issue('read-size', '读取的资源大小与清单不一致。', path); continue }
+      if (buffer.byteLength !== file.size) { issue('read-size', tLive2dRuntime('readSize'), path); continue }
       const fingerprint = await sha256(buffer, signal)
       signal.throwIfAborted()
       report.entries.push({ path, file, sha256: fingerprint })
       if (/\.json$/i.test(path)) {
         const parsed: unknown = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(buffer))
-        if (!record(parsed) || !checkJsonDepth(parsed)) issue('json-shape', 'JSON 必须为对象，且不能超过深度限制或包含危险键。', path)
+        if (!record(parsed) || !checkJsonDepth(parsed)) issue('json-shape', tLive2dRuntime('jsonShape'), path)
         else jsonFiles.set(path, parsed as Record<string, unknown>)
       }
       if (/\.(png|jpe?g|webp)$/i.test(path)) {
         const size = textureDimensions(new Uint8Array(buffer))
         if (!size || size.some(side => !side || side > MODEL_IMPORT_LIMITS.textureSide) || size[0] * size[1] > MODEL_IMPORT_LIMITS.texturePixels)
-          issue('texture-size', '纹理头无效，或尺寸超过 8192 边长／32M 像素限制。', path)
+          issue('texture-size', tLive2dRuntime('textureSize'), path)
       }
-      if (/\.moc3$/i.test(path) && (buffer.byteLength < 8 || new TextDecoder().decode(buffer.slice(0, 4)) !== 'MOC3')) issue('moc-header', 'moc3 文件头无效。', path)
+      if (/\.moc3$/i.test(path) && (buffer.byteLength < 8 || new TextDecoder().decode(buffer.slice(0, 4)) !== 'MOC3')) issue('moc-header', tLive2dRuntime('mocHeader'), path)
     } catch (error) {
       signal.throwIfAborted()
       if (error instanceof Error && error.name === 'AbortError') throw error
-      issue('read-failed', '资源读取、指纹计算或 JSON 解析失败。', path)
+      issue('read-failed', tLive2dRuntime('readFailed'), path)
     }
   }
   report.modelJson = jsonFiles.get(report.entryPath) || null
   const model = report.modelJson
-  if (!model) { issue('model-json', '模型入口无法解析。'); return report }
-  if (model.Version !== 3) issue('model-version', '仅支持 Cubism model3 格式 Version 3。')
+  if (!model) { issue('model-json', tLive2dRuntime('modelJsonUnparsed')); return report }
+  if (model.Version !== 3) issue('model-version', tLive2dRuntime('modelVersion'))
   const refs = record(model.FileReferences)
-  if (!refs) { issue('references', '模型入口缺少 FileReferences。'); return report }
-  for (const field of ['Expressions']) if (refs[field] !== undefined && !Array.isArray(refs[field])) issue('reference-shape', '表情引用必须为数组。')
-  if (refs.Motions !== undefined && !record(refs.Motions)) issue('reference-shape', '动作引用必须为分组对象。')
-  for (const field of ['Groups', 'HitAreas']) if (model[field] !== undefined && !Array.isArray(model[field])) issue('model-shape', '参数分组和命中区域必须为数组。')
+  if (!refs) { issue('references', tLive2dRuntime('missingFileReferences')); return report }
+  for (const field of ['Expressions']) if (refs[field] !== undefined && !Array.isArray(refs[field])) issue('reference-shape', tLive2dRuntime('expressionsArray'))
+  if (refs.Motions !== undefined && !record(refs.Motions)) issue('reference-shape', tLive2dRuntime('motionsObject'))
+  for (const field of ['Groups', 'HitAreas']) if (model[field] !== undefined && !Array.isArray(model[field])) issue('model-shape', tLive2dRuntime('groupsArray'))
   const directory = report.entryPath.includes('/') ? report.entryPath.slice(0, report.entryPath.lastIndexOf('/') + 1) : ''
   const reference = (value: unknown, extension: RegExp): string | null => {
-    if (typeof value !== 'string' || !normalizeModelPath(value)) { issue('unsafe-reference', '模型引用缺失或含越界／远程路径。'); return null }
+    if (typeof value !== 'string' || !normalizeModelPath(value)) { issue('unsafe-reference', tLive2dRuntime('unsafeReference')); return null }
     const path = `${directory}${value}`
-    if (!extension.test(path)) { issue('reference-type', '模型引用资源类型不受支持。', path); return null }
-    if (!entries.has(path)) { issue('missing-reference', '找不到模型引用的资源。', path); return null }
+    if (!extension.test(path)) { issue('reference-type', tLive2dRuntime('referenceType'), path); return null }
+    if (!entries.has(path)) { issue('missing-reference', tLive2dRuntime('missingReference'), path); return null }
     return path
   }
   reference(refs.Moc, /\.moc3$/i)
-  if (!Array.isArray(refs.Textures) || !refs.Textures.length) issue('textures-required', '模型至少需要一张纹理。')
+  if (!Array.isArray(refs.Textures) || !refs.Textures.length) issue('textures-required', tLive2dRuntime('texturesRequired'))
   for (const texture of list(refs.Textures)) reference(texture, /\.(png|jpe?g|webp)$/i)
   for (const field of ['Physics', 'Pose', 'UserData']) if (refs[field] !== undefined) reference(refs[field], /\.json$/i)
   const parameterMap = new Map<string, ModelParameterCandidate>()
@@ -246,10 +247,10 @@ async function inspectFiles(files: readonly File[], entryPath: string | undefine
     if (path && identifier(item?.Name)) {
       report.candidates.expressions.push({ name: item.Name, path })
       for (const value of list(jsonFiles.get(path)?.Parameters)) parameter(record(value)?.Id, 'expression')
-    } else if (path) issue('expression-name', '表情缺少合法名称。', path)
+    } else if (path) issue('expression-name', tLive2dRuntime('expressionName'), path)
   }
   for (const [group, motions] of Object.entries(record(refs.Motions) || {})) {
-    if (!identifier(group) || !Array.isArray(motions)) { issue('motion-group', '动作组定义无效。'); continue }
+    if (!identifier(group) || !Array.isArray(motions)) { issue('motion-group', tLive2dRuntime('motionGroup')); continue }
     for (const [index, value] of motions.entries()) {
       const motion = record(value)
       const path = reference(motion?.File, /\.motion3\.json$/i)
@@ -276,9 +277,9 @@ async function inspectFiles(files: readonly File[], entryPath: string | undefine
   } catch (error) {
     signal.throwIfAborted()
     if (error instanceof Error && error.name === 'AbortError') throw error
-    issue('fingerprint-failed', '无法生成资源指纹；请在本地安全环境中重新导入。')
+    issue('fingerprint-failed', tLive2dRuntime('fingerprintFailed'))
   }
-  issue('runtime-required', '文件检查通过后，请加载预览，确认模型能正确显示，并逐项观察参数与动作的实际效果。', undefined, 'warning')
+  issue('runtime-required', tLive2dRuntime('runtimeRequired'), undefined, 'warning')
   report.valid = !report.issues.some(item => item.severity === 'error')
   return report
 }
@@ -293,21 +294,21 @@ export function calibratedBinding(binding: CalibrationBinding, parameters: reado
   if (!parameter || ![parameter.min, parameter.max, parameter.default].every(Number.isFinite)
     || parameter.min > parameter.max || parameter.default < parameter.min || parameter.default > parameter.max
     || ![binding.closed, binding.open].every(value => Number.isFinite(value) && value >= parameter.min && value <= parameter.max)
-    || binding.closed === binding.open) throw new Error(`参数 ${binding.id} 的端点无效，请按实际范围校准`)
+    || binding.closed === binding.open) throw new Error(tLive2dRuntime('paramEndpointInvalid', { id: binding.id }))
   return { closed: binding.closed, open: binding.open, range: [parameter.min, parameter.max] as [number, number] }
 }
 
 export function buildCalibratedProfile(id: string, parameters: readonly ModelParameter[], mouth: CalibrationBinding,
   eyes: readonly CalibrationBinding[], previous?: Live2DAdapterProfile): Live2DAdapterProfile {
-  if (!/^[a-z0-9][a-z0-9_-]{0,79}$/.test(id)) throw new Error('请先填写有效的角色 ID')
+  if (!/^[a-z0-9][a-z0-9_-]{0,79}$/.test(id)) throw new Error(tLive2dRuntime('invalidCharacterId'))
   const channels = [mouth, ...eyes].filter(binding => binding.id).map(binding => binding.id)
-  if (new Set(channels).size !== channels.length) throw new Error('口型和双眼不能重复控制同一参数')
+  if (new Set(channels).size !== channels.length) throw new Error(tLive2dRuntime('duplicateChannel'))
   const profile: Live2DAdapterProfile = previous ? structuredClone(previous) : {
     schemaVersion: 1, profileId: `profile-${id}-local-v1`, avatarId: `avatar-${id}-local`, profileVersion: '1.0.0',
     backendCompatibility: ['browser'], parameterBindings: {}, verification: { status: 'needs-confirmation' },
   }
   profile.backendCompatibility = ['browser']
-  profile.verification = { status: 'needs-confirmation', reason: '已保存本机校准；真实音画同步和原生设备仍待验收' }
+  profile.verification = { status: 'needs-confirmation', reason: tLive2dRuntime('calibrationNote') }
   delete profile.parameterBindings.mouth
   if (mouth.id) profile.parameterBindings.mouth = { id: mouth.id, scale: 1, ...calibratedBinding(mouth, parameters) }
   profile.parameterBindings.blink = eyes.filter(item => item.id).map(item => item.id)
@@ -318,7 +319,7 @@ export function buildCalibratedProfile(id: string, parameters: readonly ModelPar
 }
 
 export function calibrationValue(binding: CalibrationBinding, level: number): number {
-  if (![binding.closed, binding.open, level].every(Number.isFinite)) throw new Error('校准端点和电平必须为有效数字')
+  if (![binding.closed, binding.open, level].every(Number.isFinite)) throw new Error(tLive2dRuntime('calibrationFinite'))
   return binding.closed + Math.max(0, Math.min(1, level)) * (binding.open - binding.closed)
 }
 
@@ -333,22 +334,22 @@ function dataUrl(file: File, type: string, signal: AbortSignal): Promise<string>
       reader.onload = reader.onerror = reader.onabort = null
       if (error) reject(error); else resolve(result!)
     }
-    const abort = () => { reader.abort(); finish(new Error('预览已取消')) }
-    const timer = setTimeout(() => { reader.abort(); finish(new Error('预览资源读取超时')) }, 10000)
-    reader.onload = () => typeof reader.result === 'string' ? finish(undefined, reader.result) : finish(new Error('预览资源读取失败'))
-    reader.onerror = () => finish(new Error('预览资源读取失败'))
-    reader.onabort = () => finish(new Error('预览已取消'))
+    const abort = () => { reader.abort(); finish(new Error(tLive2dRuntime('previewCancelled'))) }
+    const timer = setTimeout(() => { reader.abort(); finish(new Error(tLive2dRuntime('previewReadTimeout'))) }, 10000)
+    reader.onload = () => typeof reader.result === 'string' ? finish(undefined, reader.result) : finish(new Error(tLive2dRuntime('previewReadFailed')))
+    reader.onerror = () => finish(new Error(tLive2dRuntime('previewReadFailed')))
+    reader.onabort = () => finish(new Error(tLive2dRuntime('previewCancelled')))
     signal.addEventListener('abort', abort, { once: true })
-    try { reader.readAsDataURL(new Blob([file], { type })) } catch { finish(new Error('预览资源读取失败')) }
+    try { reader.readAsDataURL(new Blob([file], { type })) } catch { finish(new Error(tLive2dRuntime('previewReadFailed'))) }
   })
 }
 
 /** Only the manifest uses an owned blob URL. data: dependencies survive legacy URL resolution. */
 export async function createModelPreviewUrls(inspection: ModelInspection, signal = new AbortController().signal) {
-  if (!inspection.valid || !inspection.modelJson) throw new Error('请先通过文件检查')
+  if (!inspection.valid || !inspection.modelJson) throw new Error(tLive2dRuntime('previewCheckFirst'))
   signal.throwIfAborted()
   const files = new Map(inspection.entries.map(entry => [entry.path, entry.file]))
-  if (!normalizeModelPath(inspection.entryPath) || !files.has(inspection.entryPath)) throw new Error('模型入口不在文件清单中')
+  if (!normalizeModelPath(inspection.entryPath) || !files.has(inspection.entryPath)) throw new Error(tLive2dRuntime('previewEntryMissing'))
   const model = structuredClone(inspection.modelJson)
   const base = inspection.entryPath.slice(0, inspection.entryPath.lastIndexOf('/') + 1)
   const slots: { target: Record<string, unknown> | unknown[]; key: string | number; path: string; type: string }[] = []
@@ -356,15 +357,15 @@ export async function createModelPreviewUrls(inspection: ModelInspection, signal
   let encodedBytes = files.get(inspection.entryPath)!.size
   const include = (target: Record<string, unknown> | unknown[], key: string | number) => {
     const reference = (target as Record<string | number, unknown>)[key]
-    if (typeof reference !== 'string' || !normalizeModelPath(reference)) throw new Error('无效模型引用')
+    if (typeof reference !== 'string' || !normalizeModelPath(reference)) throw new Error(tLive2dRuntime('previewInvalidRef'))
     const path = base + reference, file = files.get(path)
-    if (!file) throw new Error(`缺少引用：${reference}`)
+    if (!file) throw new Error(tLive2dRuntime('previewMissingRef', { ref: reference }))
     const extension = path.split('.').at(-1)!.toLowerCase()
     const type = ({ json: 'application/json', moc3: 'application/octet-stream', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp' } as Record<string, string>)[extension]
-    if (!type) throw new Error('预览引用了不支持的文件类型')
+    if (!type) throw new Error(tLive2dRuntime('previewUnsupportedType'))
     dependencies.set(path, file)
     encodedBytes += Math.ceil(file.size / 3) * 4 + type.length + 32
-    if (encodedBytes > MODEL_PREVIEW_LIMITS.encodedBytes) throw new Error('预览编码超过 128 MiB 限制，请精简模型资源')
+    if (encodedBytes > MODEL_PREVIEW_LIMITS.encodedBytes) throw new Error(tLive2dRuntime('previewEncodedLimit'))
     slots.push({ target, key, path, type })
   }
   const refs = model.FileReferences as Record<string, unknown>
@@ -374,7 +375,7 @@ export async function createModelPreviewUrls(inspection: ModelInspection, signal
   for (const group of Object.values(refs.Motions || {}) as Record<string, unknown>[][]) {
     for (const entry of group) { include(entry, 'File'); delete entry.Sound }
   }
-  if ([...dependencies.values()].reduce((total, file) => total + file.size, 0) > MODEL_PREVIEW_LIMITS.dependencyBytes) throw new Error('浏览器预览仅支持最多 96 MiB 的模型依赖，请精简资源')
+  if ([...dependencies.values()].reduce((total, file) => total + file.size, 0) > MODEL_PREVIEW_LIMITS.dependencyBytes) throw new Error(tLive2dRuntime('previewDepLimit'))
   delete model.Controllers; delete model.Options
   const encoded = new Map<string, string>()
   for (const slot of slots) {
@@ -383,7 +384,7 @@ export async function createModelPreviewUrls(inspection: ModelInspection, signal
   }
   signal.throwIfAborted()
   const json = JSON.stringify(model)
-  if (json.length > MODEL_PREVIEW_LIMITS.encodedBytes) throw new Error('预览配置超过内存限制')
+  if (json.length > MODEL_PREVIEW_LIMITS.encodedBytes) throw new Error(tLive2dRuntime('previewConfigLimit'))
   const modelUrl = URL.createObjectURL(new Blob([json], { type: 'application/json' }))
   let released = false
   const release = () => {
@@ -402,7 +403,7 @@ export async function connectModelPreview(selector: string, modelUrl: string, si
   // Local preview uses the same lazy browser backend as the character stage.
   const session = await selectLive2DBackend('browser').backend.connect({ selector, modelUrl,
     character: 'preview', canvasWidth: initialSize.width, canvasHeight: initialSize.height, signal })
-  if (signal.aborted) { session.destroy(); throw new Error('预览已取消') }
+  if (signal.aborted) { session.destroy(); throw new Error(tLive2dRuntime('previewCancelled')) }
   let disposed = false
   let currentModel: Live2DModelHandle | null = null
   let observer: ResizeObserver | null = null
@@ -418,7 +419,7 @@ export async function connectModelPreview(selector: string, modelUrl: string, si
   const fit = () => {
     if (disposed || !currentModel) return
     const size = currentModel.getNaturalSize(), canvas = dimensions()
-    if (![size.width, size.height].every(value => Number.isFinite(value) && value > 0)) throw new Error('模型尺寸无效')
+    if (![size.width, size.height].every(value => Number.isFinite(value) && value > 0)) throw new Error(tLive2dRuntime('modelSizeInvalid'))
     session.resizeCanvas?.(canvas.width, canvas.height)
     const scale = Math.min(Math.max(1, canvas.width - 40) / size.width, Math.max(1, canvas.height - 40) / size.height)
     // Pixi Live2DModel defaults to top-left anchor (0, 0), matching layoutFit.ts.
@@ -432,11 +433,11 @@ export async function connectModelPreview(selector: string, modelUrl: string, si
       try {
         currentModel = model; fit()
         loaded(model)
-      } catch (error) { fail(error instanceof Error ? error : new Error('预览初始化失败')) }
+      } catch (error) { fail(error instanceof Error ? error : new Error(tLive2dRuntime('previewInitFailed'))) }
     })
     if (!disposed && host && typeof ResizeObserver !== 'undefined') {
       observer = new ResizeObserver(() => {
-        try { fit() } catch (error) { fail(error instanceof Error ? error : new Error('预览尺寸更新失败')) }
+        try { fit() } catch (error) { fail(error instanceof Error ? error : new Error(tLive2dRuntime('previewResizeFailed'))) }
       })
       observer.observe(host)
     }

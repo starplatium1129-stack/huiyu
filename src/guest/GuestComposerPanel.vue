@@ -15,6 +15,7 @@ import {
   type GuestSection,
 } from './guestPresets'
 import type { CatalogItem, GuestRatingFilter } from './useGuestCatalog'
+import { tGuestStudio } from '@/i18n/guestStudio'
 import './guestCatalog.css'
 import './guestComposer.css'
 
@@ -82,17 +83,17 @@ const activeIdeaId = computed(() => {
 })
 
 const primaryActionLabel = computed(() => {
-  if (props.cancelling) return '正在停止…'
-  if (props.busy) return '停止绘制'
-  if (props.checking) return '正在连接…'
-  if (props.hasAttempt) return '继续读取原图'
-  return '开始绘制'
+  if (props.cancelling) return tGuestStudio('actionStopping')
+  if (props.busy) return tGuestStudio('actionStop')
+  if (props.checking) return tGuestStudio('actionConnecting')
+  if (props.hasAttempt) return tGuestStudio('actionResume')
+  return tGuestStudio('actionDraw')
 })
 
 const promptPlaceholder = computed(() => {
-  if (props.scene) return '想给这一幕微调动作、表情或光影，可以写在这里（中英文均可）'
-  if (props.character) return `想让 ${props.character.title} 穿什么、在哪里、做什么，可以写在这里（留空将画默认造型）`
-  return '写下你想画的画面，例如：黄昏微雨中的温暖小书店（留空将直接试画「雨夜暖灯书店」）'
+  if (props.scene) return tGuestStudio('placeholderScene')
+  if (props.character) return tGuestStudio('placeholderCharacter', { name: props.character.title })
+  return tGuestStudio('placeholderFree')
 })
 
 function onPromptKeydown(event: KeyboardEvent) {
@@ -104,7 +105,7 @@ function onPromptKeydown(event: KeyboardEvent) {
 }
 
 function characterMonogram(title: string): string {
-  return title.trim().slice(0, 1) || '角'
+  return title.trim().slice(0, 1) || tGuestStudio('characterMonogramFallback')
 }
 
 function focusSearch() {
@@ -125,7 +126,7 @@ defineExpose({ focusSearch, focusPrompt })
 </script>
 
 <template>
-  <section class="material-drawer guest-composer" aria-label="创作台">
+  <section class="material-drawer guest-composer" :aria-label="tGuestStudio('composerAria')">
     <div class="guest-targetBar">
       <div class="guest-targetSummary">
         <span
@@ -135,10 +136,10 @@ defineExpose({ focusSearch, focusPrompt })
         />
         <div class="guest-targetText">
           <strong>{{ contextTitle }}</strong>
-          <small v-if="scene && character">已选角色「{{ character.title }}」与当前场景</small>
-          <small v-else-if="scene">已选场景蓝图</small>
-          <small v-else-if="character">将使用默认造型绘制，也可继续挑她的场景</small>
-          <small v-else>{{ prompt.trim() ? '按下方描述自由绘制' : '不选角色也能直接画，点下方灵感或试画一张' }}</small>
+          <small v-if="scene && character">{{ tGuestStudio('selectedCharAndScene', { name: character.title }) }}</small>
+          <small v-else-if="scene">{{ tGuestStudio('selectedSceneOnly') }}</small>
+          <small v-else-if="character">{{ tGuestStudio('selectedCharOnly') }}</small>
+          <small v-else>{{ prompt.trim() ? tGuestStudio('freePromptActive') : tGuestStudio('freePromptEmpty') }}</small>
         </div>
       </div>
       <button
@@ -147,23 +148,23 @@ defineExpose({ focusSearch, focusPrompt })
         type="button"
         @click="emit('clearSelection')"
       >
-        清除
+        {{ tGuestStudio('clear') }}
       </button>
     </div>
 
     <TabsRoot v-model="section" class="guest-tabsRoot">
-      <TabsList class="workbench-tabs guest-tabsList" aria-label="创作起点">
+      <TabsList class="workbench-tabs guest-tabsList" :aria-label="tGuestStudio('creationStartAria')">
         <AnimatedSelection variant="underline" tone="character" />
         <TabsTrigger value="character" as-child>
           <button type="button" @click="browsingCharacterScenes && emit('backToCharacterGrid')">
-            <ArchiveIcon name="character" />选角色
+            <ArchiveIcon name="character" />{{ tGuestStudio('tabCharacter') }}
           </button>
         </TabsTrigger>
         <TabsTrigger value="scene" as-child>
-          <button type="button"><ArchiveIcon name="scene" />挑场景</button>
+          <button type="button"><ArchiveIcon name="scene" />{{ tGuestStudio('tabScene') }}</button>
         </TabsTrigger>
         <TabsTrigger value="free" as-child>
-          <button type="button"><ArchiveIcon name="spark" />自由画</button>
+          <button type="button"><ArchiveIcon name="spark" />{{ tGuestStudio('tabFree') }}</button>
         </TabsTrigger>
       </TabsList>
 
@@ -186,9 +187,9 @@ defineExpose({ focusSearch, focusPrompt })
             :selected-scene-id="scene?.id"
             :selected-character="character"
             show-back
-            search-label="搜索该角色的场景"
-            search-placeholder="搜关键词，例如：雨夜、校园、海边"
-            :empty-hint="`${catalogCharacter.title}暂时没有符合条件的场景，可直接用默认造型绘制。`"
+            :search-label="tGuestStudio('searchCharScenesLabel')"
+            :search-placeholder="tGuestStudio('searchCharScenesPlaceholder')"
+            :empty-hint="tGuestStudio('charScenesEmpty', { name: catalogCharacter.title })"
             @update:search="emit('update:catalogSearch', $event)"
             @update:rating="emit('update:catalogRating', $event)"
             @load-page="emit('loadCatalogPage', $event)"
@@ -204,8 +205,8 @@ defineExpose({ focusSearch, focusPrompt })
               ref="characterSearchBox"
               v-model="characterSearchModel"
               size="sm"
-              label="搜索角色"
-              placeholder="搜角色名或作品，例如：宁宁、夏目"
+              :label="tGuestStudio('searchCharacterLabel')"
+              :placeholder="tGuestStudio('searchCharacterPlaceholder')"
             >
               <template #input="{ inputProps }">
                 <input v-bind="inputProps" v-model="characterSearchModel" maxlength="160" />
@@ -213,13 +214,13 @@ defineExpose({ focusSearch, focusPrompt })
             </StudioSearch>
 
             <div v-if="character" class="guest-selectedBanner">
-              <span>已选 <strong>{{ character.title }}</strong></span>
+              <span>{{ tGuestStudio('selectedPrefix') }} <strong>{{ character.title }}</strong></span>
               <button
                 class="btn btn-ghost btn-sm"
                 type="button"
                 @click="emit('openCharacterScenes', character)"
               >
-                挑她的场景
+                {{ tGuestStudio('pickHerScenes') }}
               </button>
             </div>
 
@@ -227,28 +228,28 @@ defineExpose({ focusSearch, focusPrompt })
               <StudioSkeleton v-for="n in 6" :key="n" variant="line" height="52px" />
             </div>
             <div v-else-if="!connected" class="guest-inlineState">
-              <p>连上房主画室后即可浏览全部角色与场景蓝图。</p>
+              <p>{{ tGuestStudio('offlineCharsHint') }}</p>
               <div class="guest-inlineActions">
-                <button class="btn btn-ghost btn-sm" type="button" @click="emit('reconnect')">重新连接</button>
-                <button class="btn btn-quiet btn-sm" type="button" @click="section = 'free'">先看自由画灵感</button>
+                <button class="btn btn-ghost btn-sm" type="button" @click="emit('reconnect')">{{ tGuestStudio('reconnect') }}</button>
+                <button class="btn btn-quiet btn-sm" type="button" @click="section = 'free'">{{ tGuestStudio('seeFreeIdeasFirst') }}</button>
               </div>
             </div>
             <div v-else-if="catalogError" class="guest-inlineState is-error" role="alert">
               <p>{{ catalogError }}</p>
-              <button class="btn btn-ghost btn-sm" type="button" @click="emit('loadCatalogPage', catalogPage)">重试</button>
+              <button class="btn btn-ghost btn-sm" type="button" @click="emit('loadCatalogPage', catalogPage)">{{ tGuestStudio('retry') }}</button>
             </div>
             <div v-else-if="catalogLoading" class="guest-skeletonGrid">
               <StudioSkeleton v-for="n in 6" :key="n" variant="line" height="52px" />
             </div>
             <div v-else-if="!catalogItems.length" class="guest-inlineState">
-              <p>没有找到匹配的角色。</p>
+              <p>{{ tGuestStudio('emptyCharsHint') }}</p>
               <button
                 v-if="catalogSearch"
                 class="btn btn-quiet btn-sm"
                 type="button"
                 @click="emit('update:catalogSearch', '')"
               >
-                清空搜索
+                {{ tGuestStudio('clearSearch') }}
               </button>
             </div>
             <div v-else class="guest-characterGrid">
@@ -277,7 +278,7 @@ defineExpose({ focusSearch, focusPrompt })
             <StudioPagination
               v-if="catalogPages > 1"
               compact
-              label="角色分页"
+              :label="tGuestStudio('characterPaginationAria')"
               :model-value="catalogPage"
               :pages="catalogPages"
               :disabled="catalogLoading"
@@ -303,8 +304,8 @@ defineExpose({ focusSearch, focusPrompt })
             :selected-scene-id="scene?.id"
             :selected-character="character"
             allow-character-scope-toggle
-            search-label="搜索场景蓝图"
-            search-placeholder="搜场景关键词，例如：夜景、雨天、咖啡馆"
+            :search-label="tGuestStudio('searchScenesLabel')"
+            :search-placeholder="tGuestStudio('searchScenesPlaceholder')"
             @update:search="emit('update:catalogSearch', $event)"
             @update:rating="emit('update:catalogRating', $event)"
             @load-page="emit('loadCatalogPage', $event)"
@@ -318,9 +319,9 @@ defineExpose({ focusSearch, focusPrompt })
 
         <TabsContent value="free" class="guest-tabPane">
           <div class="guest-paneBar">
-            <span class="guest-paneHint">点一下就能填入高质量画面描述</span>
+            <span class="guest-paneHint">{{ tGuestStudio('freeIdeaHint') }}</span>
             <button class="btn btn-quiet btn-sm" type="button" @click="emit('pickRandomIdea', activeIdeaId)">
-              <ArchiveIcon name="dice" />随机灵感
+              <ArchiveIcon name="dice" />{{ tGuestStudio('randomIdea') }}
             </button>
           </div>
 
@@ -337,8 +338,8 @@ defineExpose({ focusSearch, focusPrompt })
                 <ArchiveIcon :name="idea.icon" />
               </span>
               <span class="guest-ideaCopy">
-                <strong>{{ idea.title }}</strong>
-                <small>{{ idea.caption }}</small>
+                <strong>{{ tGuestStudio(idea.titleKey) }}</strong>
+                <small>{{ tGuestStudio(idea.captionKey) }}</small>
               </span>
             </button>
           </div>
@@ -348,7 +349,7 @@ defineExpose({ focusSearch, focusPrompt })
 
     <div class="guest-promptSection">
       <div class="guest-promptHeader">
-        <label for="guest-description">{{ hasSelection ? '补充画面细节（可选）' : '画面描述' }}</label>
+        <label for="guest-description">{{ hasSelection ? tGuestStudio('promptLabelExtra') : tGuestStudio('promptLabelDefault') }}</label>
         <div class="guest-promptMeta">
           <span class="guest-charCount">{{ prompt.length }} / 4000</span>
           <button
@@ -357,7 +358,7 @@ defineExpose({ focusSearch, focusPrompt })
             type="button"
             @click="prompt = ''"
           >
-            清空
+            {{ tGuestStudio('clearPrompt') }}
           </button>
         </div>
       </div>
@@ -374,8 +375,8 @@ defineExpose({ focusSearch, focusPrompt })
       />
 
       <div class="guest-moodSection">
-        <span class="guest-moodLabel">一键加氛围</span>
-        <div class="guest-moodRow" role="group" aria-label="快捷氛围词">
+        <span class="guest-moodLabel">{{ tGuestStudio('moodTitle') }}</span>
+        <div class="guest-moodRow" role="group" :aria-label="tGuestStudio('moodGroupAria')">
           <button
             v-for="chip in GUEST_MOOD_CHIPS"
             :key="chip.id"
@@ -384,7 +385,7 @@ defineExpose({ focusSearch, focusPrompt })
             :aria-pressed="hasMoodSnippet(prompt, chip.snippet)"
             @click="emit('toggleMood', chip.snippet)"
           >
-            <ArchiveIcon :name="chip.icon" />{{ chip.label }}
+            <ArchiveIcon :name="chip.icon" />{{ tGuestStudio(chip.labelKey) }}
           </button>
         </div>
       </div>
@@ -400,17 +401,17 @@ defineExpose({ focusSearch, focusPrompt })
           type="button"
           @click="emit('reconnect')"
         >
-          重连
+          {{ tGuestStudio('reconnectShort') }}
         </button>
       </div>
       <div v-else-if="hasAttempt && !busy && !cancelling" class="guest-statusBanner" role="status">
         <ArchiveIcon name="info" />
-        <span>还有未取回的上一张图，可直接读取或取消。</span>
-        <button class="btn btn-quiet btn-sm" type="button" @click="emit('cancelAttempt')">取消原任务</button>
+        <span>{{ tGuestStudio('pendingAttemptHint') }}</span>
+        <button class="btn btn-quiet btn-sm" type="button" @click="emit('cancelAttempt')">{{ tGuestStudio('cancelOriginalTask') }}</button>
       </div>
       <div v-else-if="connected && !ready && !busy" class="guest-statusBanner" role="status">
         <ArchiveIcon name="info" />
-        <span>房主正在准备 MiaoMiao Anima 1.6，就绪后即可开始绘制。</span>
+        <span>{{ tGuestStudio('hostPreparingHint') }}</span>
       </div>
 
       <button
@@ -425,9 +426,9 @@ defineExpose({ focusSearch, focusPrompt })
       </button>
 
       <p class="guest-submitHint">
-        <template v-if="busy">正在实时绘制中，可随时点上方「停止绘制」</template>
-        <template v-else-if="!hasPromptOrSelection">不填写描述也可直接点击「开始绘制」，默认画雨夜书店</template>
-        <template v-else>已准备好「{{ contextTitle }}」，在输入框按 Ctrl + Enter 也能开画</template>
+        <template v-if="busy">{{ tGuestStudio('submitHintBusy') }}</template>
+        <template v-else-if="!hasPromptOrSelection">{{ tGuestStudio('submitHintDefault') }}</template>
+        <template v-else>{{ tGuestStudio('submitHintReady', { title: contextTitle }) }}</template>
       </p>
     </footer>
   </section>

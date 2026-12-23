@@ -9,12 +9,13 @@ import type {
 } from '@/anime25d/types'
 import { observeWindowResourceIdle } from '@/platform/windowVisibility'
 import { useMotionPreference } from '@/composables/useMotionPreference'
+import { tComposablesRoot } from '@/i18n/composablesRoot'
 
 const DB_NAME = 'huiyu-anime25d'
 const DB_VERSION = 3
 const MODEL_STORE = 'models'
 
-const blockedMessage = '2.5D 模型库正在被旧窗口占用，请关闭旧窗口后重试。'
+const blockedMessage = tComposablesRoot('a25DbOccupied')
 let blockedOpen: IDBOpenDBRequest | undefined
 
 function openDb(): Promise<IDBDatabase> {
@@ -46,7 +47,7 @@ function openDb(): Promise<IDBDatabase> {
     }
     request.onerror = () => {
       if (blockedOpen === request) blockedOpen = undefined
-      reject(request.error || new Error('无法打开 2.5D 本地模型库。'))
+      reject(request.error || new Error(tComposablesRoot('a25DbOpenFailed')))
     }
   })
 }
@@ -64,8 +65,8 @@ async function modelRequest<T>(
       const tx = db.transaction(MODEL_STORE, mode)
       const request = issue(tx.objectStore(MODEL_STORE))
       tx.oncomplete = () => resolve(request.result)
-      tx.onabort = () => reject(tx.error || new Error('2.5D 模型库操作已中止，请重试。'))
-      tx.onerror = () => reject(tx.error || request.error || new Error('2.5D 模型库操作失败，请重试。'))
+      tx.onabort = () => reject(tx.error || new Error(tComposablesRoot('a25DbAborted')))
+      tx.onerror = () => reject(tx.error || request.error || new Error(tComposablesRoot('a25DbFailed')))
     })
   } finally {
     db.close()
@@ -78,7 +79,7 @@ function isV3Record(record: Anime25DModelRecord | LegacyAnime25DRecord | null): 
 
 function formatError(err: unknown): string {
   if (err instanceof Error && err.message) return err.message
-  return '2.5D 模型加载失败，请检查文件格式。'
+  return tComposablesRoot('a25LoadFailed')
 }
 
 export function useAnime25DStage(
@@ -189,7 +190,7 @@ export function useAnime25DStage(
       const { createIkiStageRuntime } = await import('@/anime25d/ikiPlayerRuntime')
       if (!current()) return false
       const container = host.value
-      if (!container) throw new Error('角色舞台暂不可用，请重试。')
+      if (!container) throw new Error(tComposablesRoot('a25StageUnavailable'))
       container.appendChild(nextCanvas)
       const nextRuntime = await createIkiStageRuntime(nextCanvas, container, next.ikiJson, {
         captureFrame,
@@ -199,7 +200,7 @@ export function useAnime25DStage(
         onContextRestored: () => {
           if (canvas !== nextCanvas) return
           recovering.value = false
-          if (busy.value) error.value = '2.5D 图形连接已恢复，请重试。'
+          if (busy.value) error.value = tComposablesRoot('a25ContextRestored')
           else void retry()
         },
       })
@@ -270,7 +271,7 @@ export function useAnime25DStage(
 
       return await saveModel(target, name, built)
     } catch (err) {
-      if (current()) settingsError.value = `导入失败：${formatError(err)}`
+      if (current()) settingsError.value = tComposablesRoot('a25ImportFailed', { reason: formatError(err) })
       return false
     } finally {
       if (pendingImport === controller) pendingImport = null
@@ -286,7 +287,7 @@ export function useAnime25DStage(
   }
 
   function uploadBananaFolder(files: readonly File[]): Promise<boolean> {
-    const name = files[0]?.webkitRelativePath.split('/')[0] || 'Banana 3 拆件包'
+    const name = files[0]?.webkitRelativePath.split('/')[0] || tComposablesRoot('a25BananaPack')
     return installImport(name, async signal => {
       const { importBananaRigFolder } = await import('@/anime25d/bananaRigImport')
       return importBananaRigFolder(files, signal)
@@ -314,18 +315,18 @@ export function useAnime25DStage(
 
       // Migrate legacy PSD data only for the character still on stage.
       if (!(stored.file instanceof ArrayBuffer)) {
-        error.value = '无法识别旧版 2.5D 模型，请检查文件后重新导入。'
+        error.value = tComposablesRoot('a25LegacyUnknown')
         return
       }
       try {
         const { buildIkiFromPsd } = await import('@/anime25d/ikiLoader')
         if (!current()) return
-        await saveModel(target, stored.name || '已迁移模型.psd', buildIkiFromPsd(stored.file))
+        await saveModel(target, stored.name || tComposablesRoot('a25MigratedPsd'), buildIkiFromPsd(stored.file))
       } catch (err) {
-        if (current()) error.value = `旧版 PSD 无法自动迁移到 Iki：${formatError(err)}`
+        if (current()) error.value = tComposablesRoot('a25LegacyMigrateFailed', { reason: formatError(err) })
       }
     } catch (err) {
-      if (current()) error.value = `读取 2.5D 立绘失败：${formatError(err)}`
+      if (current()) error.value = tComposablesRoot('a25ReadFailed', { reason: formatError(err) })
     } finally {
       if (current()) operation.value = null
     }
@@ -358,7 +359,7 @@ export function useAnime25DStage(
       error.value = ''
       updateCapabilities(ANIME_EXPRESSIONS, ANIME_MOTIONS)
     } catch (err) {
-      if (current()) settingsError.value = `切回原立绘失败，已保留当前选择：${formatError(err)}`
+      if (current()) settingsError.value = tComposablesRoot('a25RestoreFailed', { reason: formatError(err) })
     } finally {
       if (current()) operation.value = null
     }

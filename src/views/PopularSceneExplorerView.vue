@@ -9,17 +9,17 @@
     </header>
     <div class="library-layout">
       <BrowsingCharacterDirectory :items="directoryItems" :selected-id="selectedId" @select="selectCharacter" />
-      <div ref="sceneContent" class="library-detail" tabindex="-1" role="region" :aria-label="popularScenesText('scenesOf', { value: selectedCharacter?.displayName || popularScenesText('current') })" :aria-busy="loading">
+      <div ref="sceneContent" class="library-detail" tabindex="-1" role="region" :aria-label="popularScenesText('scenesOf', { value: selectedCharacterName || popularScenesText('current') })" :aria-busy="loading">
     <section class="pop-hero" data-route-arrive v-content-motion:fade="selectedId" :aria-label="popularScenesText('currentScenes')">
       <figure v-if="selectedCharacter" class="pop-character-art">
         <RuntimeImage :src="portraitSrc(selectedId)" v-slot="{ image, loaded, failed }">
-          <img v-if="image.src && !failed" v-bind="image" :alt="selectedCharacter.displayName" decoding="async" :class="{ 'pop-character-ready': loaded || isPortraitWarmed(image.src) }" />
+          <img v-if="image.src && !failed" v-bind="image" :alt="selectedCharacterName" decoding="async" :class="{ 'pop-character-ready': loaded || isPortraitWarmed(image.src) }" />
           <ArchiveIcon v-if="!loaded && !isPortraitWarmed(image.src)" class="pop-character-placeholder" name="image" />
         </RuntimeImage>
       </figure>
       <div class="pop-hero-copy">
         <div class="page-kicker">{{ franchiseLabel(franchiseKey(selectedCharacter?.franchise || '')) }}</div>
-        <h2>{{ selectedCharacter?.displayName || popularScenesText('choose') }}</h2>
+        <h2>{{ selectedCharacterName || popularScenesText('choose') }}</h2>
         <p v-if="characterJpOrnament" class="pop-hero-jp" :lang="characterJpLang">{{ characterJpOrnament }}</p>
         <p v-if="selectedCharacter" class="pop-hero-note">{{ characterChapterQuote }}</p>
       </div>
@@ -74,7 +74,7 @@
           <!-- 样张缩略图：与灵感场景一致的真实样张预览；仅角色专属蓝图有样张 -->
           <ShowcasePreviewSource v-if="thumbSrc(blueprint)" :src="thumbSrc(blueprint)" :full-src="imageUrl(showcaseId(blueprint))" responsive-landscape v-slot="{ image, loaded, failed, preview, previewReady }" @load="measurePreview(blueprint, $event)">
           <button class="pop-thumb" :class="{ 'is-missing': failed, 'is-r18': visibleSampleRating(blueprint) === 'R18' }" type="button"
-            :aria-label="popularScenesText('viewScene', { title: blueprint.title })" @click="openPreview(blueprint, $event)">
+            :aria-label="popularScenesText('viewScene', { title: localizeBlueprintTitle(blueprint.id, blueprint.title) })" @click="openPreview(blueprint, $event)">
             <span class="pop-thumb-skeleton" :class="{ visible: !loaded && !failed }" aria-hidden="true"></span>
             <img v-if="image.src" v-bind="image" alt="" :loading="index < 6 ? 'eager' : 'lazy'" :fetchpriority="index < 6 ? undefined : 'low'" decoding="async"
               :class="{
@@ -92,8 +92,8 @@
           </ShowcasePreviewSource>
           <div v-else class="pop-thumb is-missing"><span class="pop-preview-missing"><ArchiveIcon name="gallery" /><strong>{{ assetsLoading ? popularScenesText('loadingImage') : assetsError ? popularScenesText('imageUnavailable') : popularScenesText('noSample') }}</strong></span></div>
           <div class="pop-card-body">
-            <div class="pop-card-category"><span>{{ blueprint.category }}</span><span v-if="visibleSampleRating(blueprint) !== 'All'" class="pop-rating" :class="'rating-' + visibleSampleRating(blueprint)">{{ visibleSampleRating(blueprint) }}</span></div>
-            <header class="pop-card-head"><h3>{{ blueprint.title }}</h3></header>
+            <div class="pop-card-category"><span>{{ localizeSceneCategory(blueprint.category) }}</span><span v-if="visibleSampleRating(blueprint) !== 'All'" class="pop-rating" :class="'rating-' + visibleSampleRating(blueprint)">{{ visibleSampleRating(blueprint) }}</span></div>
+            <header class="pop-card-head"><h3>{{ localizeBlueprintTitle(blueprint.id, blueprint.title) }}</h3></header>
             <p v-if="blueprint.description" class="pop-card-excerpt">{{ displayBlueprintDescription(blueprint) }}</p>
             <div class="pop-meta"><span>{{ blueprintContext(blueprint).text }}</span><span>{{ timeLabel(blueprint.timeOfDay) }}</span><span v-if="outfitLabel(blueprint)">{{ outfitLabel(blueprint) }}</span></div>
             <footer>
@@ -125,7 +125,7 @@
     </div>
     <SceneArtworkViewer ref="previewViewer" v-model="previewId" :items="previewId ? previewItems : []" :source-image="previewSource" @after-close="previewBlueprint = null">
       <template v-if="previewBlueprint" #info>
-        <div class="viewer-meta">{{ selectedCharacter?.displayName }} · {{ previewBlueprint.category }} · {{ timeLabel(previewBlueprint.timeOfDay) }}</div>
+        <div class="viewer-meta">{{ selectedCharacterName }} · {{ localizeSceneCategory(previewBlueprint.category) }} · {{ timeLabel(previewBlueprint.timeOfDay) }}</div>
         <section class="viewer-section"><h3>{{ popularScenesText('setting') }}</h3><p class="viewer-story">{{ displayBlueprintDescription(previewBlueprint) }}</p></section>
         <dl class="viewer-record">
           <div v-if="blueprintContext(previewBlueprint).source === 'location'"><dt>{{ popularScenesText('place') }}</dt><dd>{{ blueprintContext(previewBlueprint).text || popularScenesText('unspecified') }}</dd></div>
@@ -186,6 +186,11 @@ import { franchiseLabel, franchiseKey } from '@/utils/franchiseLabel'
 import { catalogShowcaseId } from '@/utils/showcaseManifest'
 import { useShowcaseAssets } from '@/composables/scene/useShowcaseAssets'
 import { useBlueprintOutfitNames } from '@/composables/scene/useCharacterBlueprints'
+import {
+  localizeBlueprintLocation, localizeBlueprintTitle, localizeCharacterName,
+  localizeOutfitName, localizeSceneCategory,
+} from '@/i18n/dataDisplay'
+import { uiLocale } from '@/i18n/runtime'
 
 const route = useRoute()
 const router = useRouter()
@@ -248,11 +253,15 @@ const selectedCharacter = computed(() => {
   return (id && characters.value.find(character => character.id === id)) || characters.value[0]
 })
 const selectedId = computed(() => selectedCharacter.value?.id ?? '')
+const selectedCharacterName = computed(() => selectedCharacter.value ? localizeCharacterName(selectedCharacter.value.id, selectedCharacter.value.displayName) : '')
 const loading = ref(!sceneStore.hasBlueprintCharacter(selectedId.value))
 
 function portraitSrc(id: string) { return popularPortraitSrc(id, sceneStore.version || 3) }
 const directoryItems = computed(() => characters.value.map(character => ({
-  id: character.id, name: character.displayName, source: character.franchise, aliases: character.aliases,
+  id: character.id,
+  name: localizeCharacterName(character.id, character.displayName),
+  source: character.franchise,
+  aliases: [character.displayName, ...(character.aliases ?? [])],
   image: portraitSrc(character.id),
 })))
 
@@ -287,7 +296,8 @@ watch(selectedId, id => {
 }, { immediate: true })
 const outfitName = useBlueprintOutfitNames(() => inLibrary.value && pool.value.some(bp => bp.outfitId) ? selectedId.value : '')
 function outfitLabel(blueprint: SceneBlueprint | null): string {
-  return outfitName(blueprint?.outfitId)
+  if (!blueprint?.outfitId) return ''
+  return localizeOutfitName(selectedId.value, blueprint.outfitId, outfitName(blueprint.outfitId))
 }
 const HAS_KANA = /[\u3040-\u30ff]/
 const characterJpOrnament = computed(() => {
@@ -295,7 +305,7 @@ const characterJpOrnament = computed(() => {
   if (!character) return ''
   const kanaAlias = character.aliases?.find(alias => HAS_KANA.test(alias))
   const name = (HAS_KANA.test(character.originalName || '') ? character.originalName : kanaAlias || character.originalName || '').trim()
-  const source = (character.franchise || '').trim()
+  const source = franchiseLabel(franchiseKey(character.franchise || '')).trim()
   return [name, source && source !== name ? source : ''].filter(Boolean).join(' · ')
 })
 const characterJpLang = computed(() => HAS_KANA.test(characterJpOrnament.value) ? 'ja' : undefined)
@@ -304,11 +314,12 @@ const characterChapterQuote = computed(() => {
   if (!character) return ''
   const lead = pool.value.find(bp => !bp.adult && bp.description) || pool.value.find(bp => bp.description)
   if (lead) {
-    const firstSentence = displayBlueprintDescription(lead).split(/[。！？\n]/, 1)[0]?.trim()
-    if (firstSentence) return `「${firstSentence}。」`
+    const firstSentence = displayBlueprintDescription(lead).split(/[。！？.!?\n]/, 1)[0]?.trim()
+    if (firstSentence) return uiLocale.value === 'en' ? `“${firstSentence}.”` : `「${firstSentence}。」`
   }
   const work = franchiseLabel(franchiseKey(character.franchise || ''))
-  return work ? popularScenesText('quote', { work, displayName: character.displayName }) : popularScenesText('characterBlueprints', { displayName: character.displayName })
+  const displayName = selectedCharacterName.value
+  return work ? popularScenesText('quote', { work, displayName }) : popularScenesText('characterBlueprints', { displayName })
 })
 
 // 统计口径统一为「当前角色的可浏览池」，与成人数量同源（header 不再显示全局 336 与
@@ -321,8 +332,13 @@ const pageSize = 24
 // One page of local cards can be filtered on input. URL writes still wait for typing to settle.
 const listQuery = computed(() => pool.value.length <= pageSize ? query.value : settledQuery.value)
 const searchIndex = computed(() => new Map(pool.value.map(blueprint => [blueprint.id,
-  [blueprint.title, blueprint.description, blueprint.location, blueprint.promptProse, blueprint.category, blueprint.mood]
-    .filter(Boolean).map(text => String(text).toLowerCase()),
+  [
+    blueprint.title, localizeBlueprintTitle(blueprint.id, blueprint.title),
+    blueprint.description, displayBlueprintDescription(blueprint),
+    blueprint.location, localizeBlueprintLocation(blueprint.id, blueprint.location || ''),
+    blueprint.promptProse, blueprint.category, localizeSceneCategory(blueprint.category),
+    outfitLabel(blueprint), blueprint.mood,
+  ].filter(Boolean).map(text => String(text).toLowerCase()),
 ])))
 
 const filtered = computed(() => {
@@ -373,7 +389,7 @@ const previewBlueprint = ref<SceneBlueprint | null>(null)
 watch(previewId, id => { if (id) previewBlueprint.value = filtered.value.find(item => item.id === id) ?? null }, { flush: 'sync' })
 const previewItems = computed(() => filtered.value.map(blueprint => {
   const [width, height] = blueprint.recommendedSize.split('x').map(Number)
-  return { id: blueprint.id, title: blueprint.title, width, height,
+  return { id: blueprint.id, title: localizeBlueprintTitle(blueprint.id, blueprint.title), width, height,
     src: imageUrl(showcaseId(blueprint)), previewSrc: thumbSrc(blueprint) }
 }))
 function sceneCard(id: string) {

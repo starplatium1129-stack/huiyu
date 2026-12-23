@@ -3,6 +3,7 @@ import { computed, ref, shallowReactive, watch } from 'vue'
 import { catalogApi } from '@/api/catalogApi'
 import { useSceneStore } from '@/stores/sceneStore'
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
+import { tComposablesScene } from '@/i18n/composablesScene'
 
 /** Each view owns its selection and retry state; the store shares the character read. */
 export function useCharacterBlueprints(characterId: () => string) {
@@ -28,7 +29,7 @@ async function localOutfitNames(id: string, signal: AbortSignal) {
   const names = new Map<string, string>()
   for (let page = 1; ; page++) {
     const result = await catalogApi.query({ kind: 'outfit', character: id, page, pageSize: 100 }, signal)
-    if (result.page !== page || result.pageSize < 1) throw new Error('服装目录分页无效')
+    if (result.page !== page || result.pageSize < 1) throw new Error(tComposablesScene('outfitPageInvalid'))
     for (const item of result.items) {
       if (item.characterId === id && item.id.startsWith(id + '/')) names.set(item.id.slice(id.length + 1), item.title)
     }

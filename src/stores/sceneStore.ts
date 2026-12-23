@@ -12,6 +12,7 @@ export type { SceneRecord as Scene } from '../types/scene.ts'
 import { defineStore } from 'pinia'
 import { nextTick, ref, shallowRef, toRaw, watch } from 'vue'
 import { DATA_VERSION } from 'virtual:data-version'
+import { tAppArtwork } from '@/i18n/appArtwork'
 import { requireDataRecords, requireDataCollection } from '../utils/dataRecords.ts'
 import {
   characterDirectoryEntry, parsePopularCharactersAsync,
@@ -73,12 +74,12 @@ async function fetchJson<T>(file: string, version: number, onMissing?: () => Pro
     const response = await runtimeFetch(`/data/${file}?v=${version}`, init)
     if (response.status === 404 && onMissing) return onMissing()
     if (!response.ok) {
-      if (response.status === 403) throw new Error('此内容尚未审核为远程可用，请在本机工作室查看。')
+      if (response.status === 403) throw new Error(tAppArtwork('sceneRemoteForbidden'))
       throw new Error(`${file} HTTP ${response.status}`)
     }
     return (await response.json()) as T
   } catch (error) {
-    if (signal.aborted) throw new Error(`${file} 请求超时`, { cause: error })
+    if (signal.aborted) throw new Error(tAppArtwork('sceneRequestTimeout', { file }), { cause: error })
     throw error
   }
 }
@@ -157,7 +158,7 @@ export const useSceneStore = defineStore('scenes', () => {
   const META_SPECS: MetaSpec[] = [
     { file: 'curation.json', required: false, parse: (raw) => raw ?? {}, apply: (d) => { cachedCuration = d as CurationData; curation.value = structuredClone(cachedCuration) } },
     { file: 'characters.json', required: true, parse: (raw) => requireDataRecords(raw, 'characters.json'), apply: (d) => { characters.value = d as Array<Record<string, unknown>>; adoptCatalogPendingPortraits(d) } },
-    { file: 'loras.json', required: false, parse: (raw) => requireDataRecords(raw, 'LoRA资料'), apply: (d) => { loras.value = d as LoraMeta[] } },
+    { file: 'loras.json', required: false, parse: (raw) => requireDataRecords(raw, tAppArtwork('datasetLoras')), apply: (d) => { loras.value = d as LoraMeta[] } },
     { file: 'tags.json', required: false, parse: (raw) => (Array.isArray(raw) ? raw : []), apply: (d) => { tags.value = d as TagMeta[] } },
     { file: 'presets.json', required: false, parse: (raw) => raw ?? [], apply: (d) => { presets.value = d as Record<string, unknown> | unknown[] } },
     {
@@ -179,7 +180,7 @@ export const useSceneStore = defineStore('scenes', () => {
       const fallback = () => fetchJson<unknown>('popular-characters.json', version)
       return isLocalStudioHost() ? fetchJson('popular-directory.json', version, fallback) : fallback()
     },
-    parse: raw => requireDataRecords(requireDataCollection(raw, 'characters'), '角色目录').map(characterDirectoryEntry),
+    parse: raw => requireDataRecords(requireDataCollection(raw, 'characters'), tAppArtwork('datasetDirectory')).map(characterDirectoryEntry),
     apply: data => { directoryCharacters.value = data as CharacterDirectoryEntry[]; adoptCatalogPendingPortraits(data) },
   }
   const archiveSpec: MetaSpec = {
@@ -193,7 +194,7 @@ export const useSceneStore = defineStore('scenes', () => {
       return metaOk.has('characters.json') || !isLocalStudioHost()
         ? fullProfiles() : fetchJson('character-archive.json', version, fullProfiles)
     },
-    parse: raw => requireDataRecords(raw, '角色档案'),
+    parse: raw => requireDataRecords(raw, tAppArtwork('datasetArchive')),
     apply: data => {
       const profiles = data as Array<Record<string, unknown>>
       archiveProfiles.value = profiles
@@ -216,7 +217,7 @@ export const useSceneStore = defineStore('scenes', () => {
       return metaOk.has('characters.json') || !isLocalStudioHost()
         ? fullProfiles() : fetchJson('character-drawing.json', version, fullProfiles)
     },
-    parse: raw => requireDataRecords(raw, '绘制角色'),
+    parse: raw => requireDataRecords(raw, tAppArtwork('datasetDrawingChars')),
     apply: data => { drawingProfiles.value = data as Array<Record<string, unknown>> },
   }
   const drawingScenesSpec: MetaSpec = {
@@ -230,7 +231,7 @@ export const useSceneStore = defineStore('scenes', () => {
         .map(shard => loadShard(shard, epoch, version))).then(lists => mergeScenes(...lists))
       return isLocalStudioHost() ? fetchJson('scenes.json', version, shards) : shards()
     },
-    parse: raw => sortScenes(requireDataRecords(raw, '工作台场景') as Scene[]),
+    parse: raw => sortScenes(requireDataRecords(raw, tAppArtwork('datasetScenes')) as Scene[]),
     apply: data => {
       const all = data as Scene[]
       scenes.value = all
@@ -250,7 +251,7 @@ export const useSceneStore = defineStore('scenes', () => {
         .map(shard => loadShard(shard, epoch, version))).then(lists => mergeScenes(...lists))
       return isLocalStudioHost() ? fetchJson('scene-titles.json', version, fallback) : fallback()
     },
-    parse: raw => new Map(requireDataRecords(raw, '场景标题').map(row => [row.id as string, typeof row.title === 'string' ? row.title : ''])),
+    parse: raw => new Map(requireDataRecords(raw, tAppArtwork('datasetSceneTitles')).map(row => [row.id as string, typeof row.title === 'string' ? row.title : ''])),
     apply: data => { sceneTitles.value = data as Map<string, string> },
   }
 
@@ -343,7 +344,7 @@ export const useSceneStore = defineStore('scenes', () => {
       .filter((result) => result.required && !result.ok)
       .map((result) => `${result.file}: ${(result.error as Error)?.message ?? result.error}`)
     if (requiredFailures.length) {
-      throw new Error(`必需数据加载失败：${requiredFailures.join('；')}`)
+      throw new Error(tAppArtwork('sceneRequiredFailed', { details: requiredFailures.join('；') }))
     }
   }
 
@@ -438,7 +439,7 @@ export const useSceneStore = defineStore('scenes', () => {
       loadMetaSpec(metadata('curation.json'), epoch, requestVersion),
       Promise.all([...new Set(files)].map(file => loadShard(file, epoch, requestVersion))),
     ])
-    if (epoch !== loadEpoch) throw new Error('场景目录已更新，请重新读取。')
+    if (epoch !== loadEpoch) throw new Error(tAppArtwork('sceneCatalogUpdated'))
     if (!curationResult.ok) throw curationResult.error
     // Merge creates a view-owned list of read-only catalog records.
     return { scenes: mergeScenes(...lists), curation: structuredClone(cachedCuration) }

@@ -1,5 +1,6 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch, type Ref } from 'vue'
 import type { CompanionDesktopBridge } from '@/types/desktop'
+import { tComposablesCompanionLazy } from '@/i18n/composablesCompanionLazy'
 
 /** A click in the title bar must never persist a change to the window's dock. */
 export function useCompanionChatDock(bridge: CompanionDesktopBridge | undefined, visible: Ref<boolean>, report: (message: string) => void) {
@@ -28,7 +29,7 @@ export function useCompanionChatDock(bridge: CompanionDesktopBridge | undefined,
     try {
       const value = await bridge.setChatDocked(!docked.value)
       if (alive) preference.value = value
-    } catch { if (alive) report('贴靠未能完成，请重试。') }
+    } catch { if (alive) report(tComposablesCompanionLazy('dockFailedRetry')) }
     finally { docking.value = false }
   }
 
@@ -73,7 +74,7 @@ export function useCompanionChatDock(bridge: CompanionDesktopBridge | undefined,
             if (previous && !value && bridge.setChatDocked) preference.value = await bridge.setChatDocked(true)
             return
           }
-          if (value) { report('贴靠未解除，请重试。'); return }
+          if (value) { report(tComposablesCompanionLazy('undockFailedRetry')); return }
         }
         if (!released) {
           const handled = await move({ kind: 'pointer', grab })
@@ -82,7 +83,7 @@ export function useCompanionChatDock(bridge: CompanionDesktopBridge | undefined,
           if (!released) { waitingForRelease = true; return }
         }
         await move({ kind: 'released', grab, end: released })
-      } catch { if (alive) report('无法移动聊天窗，请重试。') }
+      } catch { if (alive) report(tComposablesCompanionLazy('moveChatWindowFailed')) }
       finally {
         docking.value = false
         if (!waitingForRelease) cancel()

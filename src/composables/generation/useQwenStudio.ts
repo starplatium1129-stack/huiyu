@@ -19,8 +19,9 @@ import { createQwenDraftStorage, qwenParentId, type QwenDraftState } from '@/sto
 import { directModelSlot, readDirectModelMemory, saveDirectModelMemory, type DirectModelMemory } from '@/storage/directModelMemory'
 import { artworkRepository } from '@/storage/artworkRepository'
 import { usePromptHistoryStore } from '@/stores/promptHistoryStore'
+import { tComposablesGeneration } from '@/i18n/composablesGeneration'
 
-const message = (cause: unknown) => cause instanceof Error && cause.message.trim() ? cause.message : '操作未完成，请重试'
+const message = (cause: unknown) => cause instanceof Error && cause.message.trim() ? cause.message : tComposablesGeneration('uqsOpIncomplete')
 export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   const moss = mode === 'moss'
   const { family, label, modelOptions, alignment, maxSize } = directImageEngines[mode]
@@ -166,8 +167,8 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     }
     rememberDirectSlot(form.modelId, form.mossSampler, true)
     notice.value = moss
-      ? `已恢复 ${form.mossSampler === 'er-sde' ? 'ER-SDE' : 'Euler'} 的推荐参数`
-      : '已恢复当前模型的推荐参数'
+      ? tComposablesGeneration('uqsRestoredSampler', { sampler: form.mossSampler === 'er-sde' ? 'ER-SDE' : 'Euler' })
+      : tComposablesGeneration('uqsRestoredModel')
     return true
   }
   // A failed status read must not erase the only link to a saved result on autosave.
@@ -207,7 +208,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   watch(imageMediaSession, invalidateSource, { flush: 'sync' })
   const check = () => {
     lifetime.signal.throwIfAborted()
-    if (sourceChanged.value || imageMediaSession() !== owner) throw new Error('工作区或运行时连接已变化，请重新打开页面；原任务仍保留在任务中心')
+    if (sourceChanged.value || imageMediaSession() !== owner) throw new Error(tComposablesGeneration('uqsWorkspaceChanged'))
   }
   const session = useImageTaskSession({ slot, family: mode, kinds: [mode], signal: lifetime.signal, check, validate: validateTask })
   const archiveImage = createImageTaskArchiver(check, lifetime.signal)
@@ -260,11 +261,11 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     target.value = blob ? URL.createObjectURL(blob) : ''
   }
   function validateTask(value: ImageTask) {
-    if (value.kind !== mode || value.provider !== 'native' || value.input.family !== family) throw new Error(`任务类型与 ${label} 创作不符`)
+    if (value.kind !== mode || value.provider !== 'native' || value.input.family !== family) throw new Error(tComposablesGeneration('uqsKindMismatch', { label }))
     const context = value.metadata.context
-    if (context !== undefined && context !== null && (typeof context !== 'object' || Array.isArray(context))) throw new Error('图像任务来源信息无效')
+    if (context !== undefined && context !== null && (typeof context !== 'object' || Array.isArray(context))) throw new Error(tComposablesGeneration('uqsSourceInvalid'))
     const parent = (context as Record<string, unknown> | null | undefined)?.parentId
-    if (parent !== undefined && parent !== null && !qwenParentId(parent)) throw new Error('来源作品身份无效')
+    if (parent !== undefined && parent !== null && !qwenParentId(parent)) throw new Error(tComposablesGeneration('uqsParentInvalid'))
   }
   async function refresh() {
     if (checking.value) return
@@ -291,7 +292,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       const updated = await releaseVoiceForMoss(lifetime.signal); check()
       if (updated) mossRuntime.value = updated
       else await refresh()
-      notice.value = '已释放本地语音显存，MOSS 档位已刷新'
+      notice.value = tComposablesGeneration('uqsVoiceReleased')
     } catch (cause) {
       if (!lifetime.signal.aborted) error.value = message(cause)
     } finally {
@@ -322,7 +323,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     if (index < 0 || destination < 0 || destination >= references.value.length) return
     const next = [...references.value], [value] = next.splice(index, 1)
     next.splice(destination, 0, value!); references.value = next
-    notice.value = `参考图已移至图 ${destination + 2}`
+    notice.value = tComposablesGeneration('uqsRefMoved', { index: destination + 2 })
   }
   async function restoreTaskInputs(value: ImageTask) {
     if (!value.input.initImage || value.input.mossUpscaleScale) {
@@ -333,14 +334,14 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     restoredInputMissing.value = true
     if (!value.runtimeTask) {
       if (source.value && references.value.length === (Array.isArray(value.input.referenceImages) ? value.input.referenceImages.length : 0)) { restoredInputMissing.value = false; return }
-      throw new Error('请重新导入原图及参考图；原任务和结果保留')
+      throw new Error(tComposablesGeneration('uqsReimportInputs'))
     }
     const images: DrawingImage[] = []
     const count = 1 + (Array.isArray(value.input.referenceImages) ? value.input.referenceImages.length : 0)
-    if (count > 4) throw new Error('原任务输入数量无效')
+    if (count > 4) throw new Error(tComposablesGeneration('uqsInputCountInvalid'))
     for (let index = 0; index < count; index++) {
       const blob = await readQwenTaskInput(value.runtimeTask, index, lifetime.signal); check()
-      images.push(await inspectDrawingImage(blob, index === 0 ? '原任务原图' : `原任务参考图 ${index}`)); check()
+      images.push(await inspectDrawingImage(blob, index === 0 ? tComposablesGeneration('uqsOrigTaskImg') : tComposablesGeneration('uqsOrigTaskRef', { index }))); check()
     }
     for (const item of references.value) URL.revokeObjectURL(item.url)
     source.value = images[0]!; setUrl(sourceUrl, source.value.blob)
@@ -350,7 +351,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
   async function retryInputs() {
     if (!task.value || importing.value || busy.value) return
     importing.value = true; error.value = ''
-    try { check(); await restoreTaskInputs(task.value); draftActive = !draftRecoveryNeeded.value; void persistDraft(); notice.value = '已恢复原任务的原图及参考图' }
+    try { check(); await restoreTaskInputs(task.value); draftActive = !draftRecoveryNeeded.value; void persistDraft(); notice.value = tComposablesGeneration('uqsInputsRestored') }
     catch (cause) { if (!lifetime.signal.aborted) error.value = message(cause) }
     finally { importing.value = false }
   }
@@ -358,12 +359,12 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     if (moss || locked.value || !result.value || !resultBlob.value) return
     importing.value = true; error.value = ''
     try {
-      check(); const output = result.value, image = await inspectDrawingImage(resultBlob.value, '上一轮编辑结果'); check()
+      check(); const output = result.value, image = await inspectDrawingImage(resultBlob.value, tComposablesGeneration('uqsPrevEditResult')); check()
       await releaseRequest(); check()
       for (const value of references.value) URL.revokeObjectURL(value.url)
       references.value = []; source.value = image; setUrl(sourceUrl, image.blob); restoredInputMissing.value = false
       draftActive = !draftRecoveryNeeded.value; parentId.value = imageTaskArtworkId(output); form.prompt = ''; task.value = null; resize.value = false
-      notice.value = '已将当前结果作为新原图，请填写下一步指令；上一轮结果仍可导出或入册'
+      notice.value = tComposablesGeneration('uqsContinuedNotice')
     } catch (cause) { if (!lifetime.signal.aborted) error.value = message(cause) }
     finally { importing.value = false }
   }
@@ -372,7 +373,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     importing.value = true; error.value = ''
     try {
       check()
-      if (files.length + references.value.length > 3) throw new Error('最多添加三张参考图，加上原图共四张；请减少选择后重试')
+      if (files.length + references.value.length > 3) throw new Error(tComposablesGeneration('uqsRefLimit'))
       const images: DrawingImage[] = []
       for (const file of files) { images.push(await inspectDrawingImage(file, file.name)); check() }
       references.value = [...references.value, ...images.map(image => ({ id: crypto.randomUUID(), image, url: URL.createObjectURL(image.blob) }))]
@@ -404,7 +405,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     const found = await session.load(previous)
     check(); validateTask(found)
     if (found.taskId !== previous || !terminal(found) || found.status !== 'succeeded' || !found.resultAvailable) {
-      throw new Error('上次任务没有已确认的成片')
+      throw new Error(tComposablesGeneration('uqsNoConfirmedOutput'))
     }
     return found
   }
@@ -434,7 +435,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       const completed = await canvasResultTask()
       check()
       if (reportRemoval(completed)) return
-      if (completed.runtimeTask?.deliveryState === 'discarded' || !completed.outputs.includes(0)) throw new Error('任务尚无完整 PNG 结果')
+      if (completed.runtimeTask?.deliveryState === 'discarded' || !completed.outputs.includes(0)) throw new Error(tComposablesGeneration('uqsNoCompletePng'))
       let blob: Blob
       try {
         blob = await fetchImageTaskResult(completed, lifetime.signal)
@@ -453,16 +454,16 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       }
       check()
       if (reportRemoval(completed)) return
-      if (!blob.size || blob.type.split(';')[0] !== 'image/png') throw new Error('结果不是有效的 PNG 图片')
+      if (!blob.size || blob.type.split(';')[0] !== 'image/png') throw new Error(tComposablesGeneration('uqsInvalidPng'))
       // Commit the canvas only after the original task's PNG has been read.
       if (result.value?.taskId !== completed.taskId) saved.value = false
       result.value = structuredClone(completed)
       resultBlob.value = blob; setUrl(resultUrl, blob)
-      notice.value = completed.taskId === previousMossResult ? '本次未出图，已恢复上一张成片' : '可导出或存入我的作品'
+      notice.value = completed.taskId === previousMossResult ? tComposablesGeneration('uqsRestoredPrevOutput') : tComposablesGeneration('uqsReadyToExport')
       previousMossResult = null; pendingDraftResult.value = null
     } catch (cause) {
       if (!lifetime.signal.aborted) {
-        if (pendingDraftResult.value) notice.value = '上次成片暂未读取，已保留原任务编号：' + message(cause)
+        if (pendingDraftResult.value) notice.value = tComposablesGeneration('uqsPrevUnread', { error: message(cause) })
         else if (!reportRemoval(task.value)) {
           resultReadFailed.value = task.value?.status === 'succeeded' && terminal(task.value)
           error.value = message(cause)
@@ -481,9 +482,9 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     cancelling.value = true; error.value = ''
     try {
       const value = await session.cancel()
-      if (value) { notice.value = '取消请求已记录，等待后端确认'; if (!observing.value) void observe() }
-      else notice.value = '取消意图已保存，原请求不会再执行'
-    } catch (cause) { if (!lifetime.signal.aborted) error.value = '取消尚未确认：' + message(cause) }
+      if (value) { notice.value = tComposablesGeneration('uqsCancelWaiting'); if (!observing.value) void observe() }
+      else notice.value = tComposablesGeneration('uqsCancelSaved')
+    } catch (cause) { if (!lifetime.signal.aborted) error.value = tComposablesGeneration('uqsCancelUnconfirmed', { error: message(cause) }) }
     finally { cancelling.value = false }
   }
   async function run(recipe?: { negative: string; context: Record<string, unknown> }) {
@@ -509,7 +510,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
         }
         if (names.length) input.referenceImages = names
       }
-      if (cancelled) { notice.value = '已取消，尚未提交任务'; return }
+      if (cancelled) { notice.value = tComposablesGeneration('uqsCancelledUnsubmitted'); return }
       await session.submit(mode, input, { ...structuredClone(recipe?.context ?? {}), parentId: parentId.value, editor: !!source.value }, undefined, () => cancelled)
       if (cancelled) await cancel()
       void observe()
@@ -539,10 +540,10 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
         const entry = await archiveImage(output, blob)
         check()
         history.rememberArtwork(entry)
-        if (isCurrent()) { saved.value = true; notice.value = '已存入我的作品' }
+        if (isCurrent()) { saved.value = true; notice.value = tComposablesGeneration('uqsSavedToLibrary') }
       } else if (blob) {
-        const downloaded = await downloadDrawingPng(blob, `绘遇-${label}-${output.taskId}.png`); check()
-        if (downloaded && isCurrent()) notice.value = 'PNG 已导出'
+        const downloaded = await downloadDrawingPng(blob, tComposablesGeneration('uqsDownloadName', { label, id: output.taskId })); check()
+        if (downloaded && isCurrent()) notice.value = tComposablesGeneration('uqsPngExported')
       }
     } catch (cause) { if (!lifetime.signal.aborted && isCurrent()) error.value = message(cause) }
     finally { saving.value = false }
@@ -555,9 +556,9 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       check()
       const bitmap = await createImageBitmap(blob)
       const width = bitmap.width, height = bitmap.height; bitmap.close()
-      if ([width, height].some(value => value < 512 || value > 1536 || value % 16)) throw new Error('Remacri 原图每边需为 512–1536 像素且是 16 的倍数')
+      if ([width, height].some(value => value < 512 || value > 1536 || value % 16)) throw new Error(tComposablesGeneration('uqsRemacriSizeInvalid'))
       const uploaded = await uploadQwenImage(blob, lifetime.signal); check()
-      if (cancelled) { notice.value = '已取消，原图保留'; return }
+      if (cancelled) { notice.value = tComposablesGeneration('uqsCancelledKeepOrig'); return }
       await releaseRequest(); task.value = null
       const context = original.metadata.context
       await session.submit('moss', { modelId: original.input.modelId, prompt: String(original.input.prompt || ''), negative: '',
@@ -588,7 +589,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
     importing.value = true; draftActive = false
     try {
       check(); const draft = await draftStorage.restore(lifetime.signal); check()
-      if (!draft) throw new Error('旧草稿记录不存在，可保留恢复槽后保存当前创作')
+      if (!draft) throw new Error(tComposablesGeneration('uqsOldDraftMissing'))
       await releaseRequest(); task.value = null; result.value = null; resultBlob.value = null; setUrl(resultUrl, null)
       applyDraft(draft); draftRecoveryNeeded.value = false; draftRecoveryError.value = ''; draftActive = true
       pendingDraftResult.value = draft.resultTaskId
@@ -644,7 +645,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
       if (taskId && !request.value) {
         const found = await session.load(taskId); check(); accept(found)
       } else if (taskId && taskId !== task.value?.taskId) {
-        notice.value = '上次操作尚未确认，已恢复原请求；其他结果可在任务中心查看'
+        notice.value = tComposablesGeneration('uqsPrevUnconfirmedRestored')
       }
       const input = request.value && !terminal(task.value) ? request.value.input
         : taskId || !draft ? task.value?.input : undefined
@@ -682,15 +683,15 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
         } else if (input.initImage && !input.mossUpscaleScale && !source.value) restoredInputMissing.value = true
       }
       if (artworkId && !moss) {
-        if (unresolved.value) notice.value = '上次操作尚未确认，已恢复原请求；结束后可从作品册再次打开编辑'
+        if (unresolved.value) notice.value = tComposablesGeneration('uqsPrevUnconfirmedEditLater')
         else {
           try {
             const artwork = await artworkRepository.readArtwork(artworkId); check()
-            if (!artwork?.image_id) throw new Error('作品原图不可用，请重新导入本地图片')
-            if (!qwenParentId(artwork.id)) throw new Error('来源作品身份无效，请在作品册核对')
+            if (!artwork?.image_id) throw new Error(tComposablesGeneration('uqsArtworkOrigUnavailable'))
+            if (!qwenParentId(artwork.id)) throw new Error(tComposablesGeneration('uqsArtworkIdInvalid'))
             const blob = await artworkRepository.getImage(artwork.image_id, lifetime.signal); check()
-            if (!blob) throw new Error('作品原图无法读取，请重新导入本地图片')
-            source.value = await inspectDrawingImage(blob, artwork.sceneTitle || '作品原图'); check()
+            if (!blob) throw new Error(tComposablesGeneration('uqsArtworkOrigUnread'))
+            source.value = await inspectDrawingImage(blob, artwork.sceneTitle || tComposablesGeneration('uqsArtworkOrigLabel')); check()
             for (const value of references.value) URL.revokeObjectURL(value.url)
             references.value = []; parentId.value = artwork.id
             setUrl(sourceUrl, source.value.blob); restoredInputMissing.value = false; form.prompt = ''; task.value = null
@@ -701,7 +702,7 @@ export function useQwenStudio(mode: 'qwen' | 'moss' = 'qwen', editor = false) {
               // otherwise restore this model's controls before the first autosave.
               if (checkpoint !== draft?.form.modelId && !draftRecoveryNeeded.value) applyDirectSlot(checkpoint, form.mossSampler)
             }
-            notice.value = '已导入作品副本，请填写编辑指令；原作品保持不变'
+            notice.value = tComposablesGeneration('uqsArtworkImported')
           } catch (cause) { check(); error.value = message(cause) }
         }
       }

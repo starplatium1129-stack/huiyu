@@ -1,7 +1,7 @@
 <template>
   <section id="control-inference" class="panel-card inference-settings" aria-labelledby="inference-settings-title">
     <header class="inference-heading">
-      <h2 id="inference-settings-title" tabindex="-1">{{ videoSetupRequested ? '视频引擎设置' : '原生绘图' }}</h2>
+      <h2 id="inference-settings-title" tabindex="-1">{{ videoSetupRequested ? tInferenceSettingsPanel('titleVideo') : tInferenceSettingsPanel('titleNative') }}</h2>
       <div v-if="snapshot" class="inference-status-strip">
         <span class="inference-chip">
           <ArchiveIcon name="gear" />
@@ -14,14 +14,14 @@
       </div>
     </header>
 
-    <p v-if="!isLocal" class="inference-muted">请在运行绘遇的电脑上修改引擎设置。</p>
+    <p v-if="!isLocal" class="inference-muted">{{ tInferenceSettingsPanel('localOnlyHint') }}</p>
 
     <template v-else>
       <p v-if="error" role="alert" class="inference-banner inference-banner--error">
         <ArchiveIcon name="warning" />
         <span>{{ error }}</span>
       </p>
-      <button v-if="error && !snapshot" class="btn btn-ghost btn-sm" type="button" :disabled="loading" @click="retrySettings">重新读取推理设置</button>
+      <button v-if="error && !snapshot" class="btn btn-ghost btn-sm" type="button" :disabled="loading" @click="retrySettings">{{ tInferenceSettingsPanel('retrySettings') }}</button>
       <p v-if="notice" role="status" class="inference-banner">
         <ArchiveIcon name="info" />
         <span>{{ notice }}</span>
@@ -30,9 +30,9 @@
       <template v-if="snapshot">
         <div v-if="setupFeedbackHidden && (setup.error.value || setup.operationUncertain.value)" class="inference-banner inference-banner--error inference-recovery">
           <ArchiveIcon name="warning" />
-          <span role="alert">{{ setup.error.value || '上次准备进度尚未确认。' }}</span>
+          <span role="alert">{{ setup.error.value || tInferenceSettingsPanel('setupUnconfirmed') }}</span>
           <button v-if="setup.operationUncertain.value" class="btn btn-ghost btn-sm" type="button" :disabled="setup.checking.value" @click="setup.reconcile">
-            {{ setup.checking.value ? '核对中…' : '继续核对进度' }}
+            {{ setup.checking.value ? tInferenceSettingsPanel('reconciling') : tInferenceSettingsPanel('continueReconcile') }}
           </button>
         </div>
         <InferenceCoreCard v-if="!videoSetupRequested" :setup="setup" :core-attempted="coreAttempted"
@@ -40,30 +40,30 @@
           @attempt="coreAttempted = true" @manage="openSetupDrawer(true)" />
         <MuseRelayConnection v-if="snapshot.museRelayUrl" :key="snapshot.museRelayUrl" :url="snapshot.museRelayUrl" />
 
-        <section v-if="snapshot.active.remoteServe" class="inference-connection" aria-label="本机远程绘图">
+        <section v-if="snapshot.active.remoteServe" class="inference-connection" :aria-label="tInferenceSettingsPanel('remoteDrawAria')">
           <div v-if="snapshot.remoteAddress" class="inference-actions">
             <div class="inference-address">
-              <span class="inference-kicker">本机远程绘图地址</span>
+              <span class="inference-kicker">{{ tInferenceSettingsPanel('remoteAddressLabel') }}</span>
               <code>{{ snapshot.remoteAddress }}</code>
             </div>
             <div class="inference-inline-actions">
-              <StudioCopyButton class="btn btn-ghost btn-sm" label="复制地址"
+              <StudioCopyButton class="btn btn-ghost btn-sm" :label="tInferenceSettingsPanel('copyAddress')"
                 :content-key="snapshot.remoteAddress" :action="() => copyText(snapshot?.remoteAddress ?? '')" />
-              <StudioCopyButton class="btn btn-quiet btn-sm" label="复制连接密钥"
+              <StudioCopyButton class="btn btn-quiet btn-sm" :label="tInferenceSettingsPanel('copyKey')"
                 :content-key="snapshot.active.remoteKey" :action="() => copyText(snapshot?.active.remoteKey ?? '')" />
             </div>
           </div>
           <template v-else>
             <p role="status">
-              {{ !snapshot.remoteListening ? '远程绘图端口未监听，请检查端口占用。'
-                : loading ? '正在读取远程地址…'
-                : snapshot.remoteAddress === undefined ? '当前网关未提供远程地址。'
-                : `端口 ${snapshot.active.remotePort} 已监听，配置 Tailscale 转发后刷新。` }}
+              {{ !snapshot.remoteListening ? tInferenceSettingsPanel('remoteNotListening')
+                : loading ? tInferenceSettingsPanel('loadingRemoteAddr')
+                : snapshot.remoteAddress === undefined ? tInferenceSettingsPanel('remoteAddrUnavailable')
+                : tInferenceSettingsPanel('remotePortListening', { port: snapshot.active.remotePort }) }}
             </p>
             <div v-if="snapshot.remoteListening && snapshot.remoteAddress === null" class="inference-actions">
-              <StudioCopyButton class="btn btn-ghost btn-sm" label="复制转发命令"
+              <StudioCopyButton class="btn btn-ghost btn-sm" :label="tInferenceSettingsPanel('copyForwardCmd')"
                 :content-key="remoteForwardCommand" :action="() => copyText(remoteForwardCommand)" />
-              <button class="btn btn-quiet btn-sm" type="button" :disabled="loading || saving" @click="refresh">刷新地址</button>
+              <button class="btn btn-quiet btn-sm" type="button" :disabled="loading || saving" @click="refresh">{{ tInferenceSettingsPanel('refreshAddr') }}</button>
             </div>
           </template>
         </section>
@@ -72,7 +72,7 @@
 
         <!-- First-time / video / remote-override setup stays prominent at the top -->
         <div v-if="localPreparationVisited && setupProminent" v-show="showLocalSetup" ref="setupLanding" tabindex="-1">
-          <AsyncPanel :loader="loadInferenceSetup" label="原生引擎准备" v-slot="{ component }">
+          <AsyncPanel :loader="loadInferenceSetup" :label="tInferenceSettingsPanel('nativePrepLabel')" v-slot="{ component }">
             <component :is="component" :configured="snapshot.configured" :setup="setup" :core-progress-at-top="coreProgressAtTop" @prepared="fillPreparedPaths" />
           </AsyncPanel>
         </div>
@@ -88,22 +88,22 @@
         <!-- Contextual commit / restart bar: only surfaces when action is needed -->
         <div v-if="dirty || snapshot.restartRequired || blocked || snapshot.environmentOverrides.length" class="inference-commit-bar" role="status">
           <div class="inference-commit-copy">
-            <span v-if="blocked">模型准备中，完成后可修改设置</span>
-            <span v-else-if="dirty">有未保存修改 · 保存后重启生效</span>
-            <span v-else-if="snapshot.restartRequired">新设置已保存，重启后生效</span>
+            <span v-if="blocked">{{ tInferenceSettingsPanel('blockedHint') }}</span>
+            <span v-else-if="dirty">{{ tInferenceSettingsPanel('dirtyHint') }}</span>
+            <span v-else-if="snapshot.restartRequired">{{ tInferenceSettingsPanel('restartRequiredHint') }}</span>
             <span v-if="snapshot.environmentOverrides.length" class="inference-override-note">
-              启动项固定：{{ snapshot.environmentOverrides.join(' · ') }}
+              {{ tInferenceSettingsPanel('envOverrideNote', { items: snapshot.environmentOverrides.join(' · ') }) }}
             </span>
           </div>
           <div class="inference-inline-actions">
-            <button v-if="dirty" class="btn btn-quiet btn-sm" type="button" :disabled="saving || restarting" @click="resetDraft">撤销</button>
+            <button v-if="dirty" class="btn btn-quiet btn-sm" type="button" :disabled="saving || restarting" @click="resetDraft">{{ tInferenceSettingsPanel('discard') }}</button>
             <button v-if="dirty" class="btn btn-primary btn-sm" type="button" :disabled="controlsLocked" @click="saveSettings">
-              {{ saving ? '保存中…' : '保存设置' }}
+              {{ saving ? tInferenceSettingsPanel('saving') : tInferenceSettingsPanel('saveSettings') }}
             </button>
             <button v-else-if="snapshot.restartRequired && desktop?.restartForSetup" class="btn btn-primary btn-sm" type="button"
               :disabled="blocked || loading || setupBusy || restarting" @click="restartSetup">
               <ArchiveIcon name="refresh" />
-              {{ restarting ? '正在重启…' : remoteRestart ? '重启并检查远端' : '立即重启生效' }}
+              {{ restarting ? tInferenceSettingsPanel('restarting') : remoteRestart ? tInferenceSettingsPanel('restartAndCheckRemote') : tInferenceSettingsPanel('restartNow') }}
             </button>
           </div>
         </div>
@@ -111,11 +111,11 @@
         <!-- Secondary disclosures -->
         <details v-if="showLocalSetup && !setupProminent" ref="setupDrawer" class="inference-drawer" :open="setupDrawerOpen" @toggle="onSetupDrawerToggle">
           <StudioDisclosureSummary>
-            <span>安装与管理模型</span>
-            <span class="inference-summary-meta">底模 · 蒙版 · 放大 · LoRA</span>
+            <span>{{ tInferenceSettingsPanel('installModelsTitle') }}</span>
+            <span class="inference-summary-meta">{{ tInferenceSettingsPanel('installModelsMeta') }}</span>
           </StudioDisclosureSummary>
           <div class="inference-drawer-body" data-disclosure-content>
-            <AsyncPanel v-if="localPreparationVisited" :loader="loadInferenceSetup" label="原生引擎准备" v-slot="{ component }">
+            <AsyncPanel v-if="localPreparationVisited" :loader="loadInferenceSetup" :label="tInferenceSettingsPanel('nativePrepLabel')" v-slot="{ component }">
               <component :is="component" :configured="snapshot.configured" :setup="setup" :core-progress-at-top="coreProgressAtTop" @prepared="fillPreparedPaths" />
             </AsyncPanel>
           </div>
@@ -123,7 +123,7 @@
 
         <details id="control-remote" ref="remoteDetails" class="inference-drawer" :open="videoSetupRequested">
           <StudioDisclosureSummary>
-            <span>{{ videoSetupRequested ? '视频与绘图引擎' : '引擎与远程连接' }}</span>
+            <span>{{ videoSetupRequested ? tInferenceSettingsPanel('engineDrawerVideo') : tInferenceSettingsPanel('engineDrawerRemote') }}</span>
             <span class="inference-summary-meta">{{ engineSummaryMeta }}</span>
           </StudioDisclosureSummary>
           <InferenceEngineFields :draft="draft" :controls-locked="controlsLocked" :engine-overridden="isOverridden('engine')"
@@ -141,14 +141,14 @@
 
         <details class="inference-drawer" :open="diagnosticsOpen" @toggle="diagnosticsOpen = ($event.target as HTMLDetailsElement).open">
           <StudioDisclosureSummary>
-            <span>诊断与依赖详情</span>
+            <span>{{ tInferenceSettingsPanel('diagnosticsTitle') }}</span>
             <span v-if="diagnosticsSummaryMeta" class="inference-summary-meta">{{ diagnosticsSummaryMeta }}</span>
           </StudioDisclosureSummary>
           <div class="inference-drawer-body" data-disclosure-content>
             <div class="inference-actions">
               <button class="btn btn-ghost btn-sm" type="button" :disabled="probing" @click="runDiagnose">
                 <ArchiveIcon name="health" />
-                {{ probing ? '检查中…' : '检查 Anima 依赖与设备' }}
+                {{ probing ? tInferenceSettingsPanel('probing') : tInferenceSettingsPanel('probeDeps') }}
               </button>
             </div>
             <p v-if="diagnostics && diagnostics.configuration !== 'valid'" role="alert" class="inference-inline-error">{{ diagnostics.message }}</p>
@@ -163,7 +163,7 @@
         </details>
       </template>
 
-      <p v-else-if="loading" class="inference-muted" role="status">正在读取推理设置…</p>
+      <p v-else-if="loading" class="inference-muted" role="status">{{ tInferenceSettingsPanel('loadingSettings') }}</p>
     </template>
   </section>
 </template>
@@ -190,6 +190,7 @@ import InferenceEngineFields from './control/InferenceEngineFields.vue'
 import InferencePerformanceForm from './control/InferencePerformanceForm.vue'
 import InferenceResourceDrawer from './control/InferenceResourceDrawer.vue'
 import { accelerationShortLabel, inferenceDeviceLabel } from './control/inferenceHardwareLabels'
+import { tInferenceSettingsPanel } from '@/i18n/inferenceSettingsPanel'
 
 const loadInferenceSetup = () => import('./InferenceSetupPanel.vue')
 const { isLocal, draft, snapshot, diagnostics, discovery, adoptionChanges, adopt, adoptPython, canAdoptPython, loading, saving, error, notice, dirty, refresh, save, resetDraft, probe, probing, probeError, diagnose } = useInferenceSettings()
@@ -320,7 +321,7 @@ async function restartSetup() {
     await flushProfileWrites()
     await desktop.restartForSetup()
   } catch (cause) {
-    error.value = cause instanceof Error ? cause.message : '重启未完成，请退出后重新打开绘遇'
+    error.value = cause instanceof Error ? cause.message : tInferenceSettingsPanel('restartIncomplete')
   } finally { restarting.value = false }
 }
 
@@ -362,7 +363,7 @@ function retrySettings(event: MouseEvent) {
 function fillPreparedPaths(paths: PreparedInferencePaths) {
   for (const key of ['python', 'worker', 'modelsRoot', 'lorasRoot'] as const) draft[key] = paths[key]
   advancedOpen.value = true
-  notice.value = '已填入准备好的路径，保存并重启后生效。'
+  notice.value = tInferenceSettingsPanel('preparedPathsFilled')
 }
 
 watch(() => draft.engine, engine => { if (engine !== 'native') draft.remoteServe = false })
@@ -372,24 +373,24 @@ const activeAccelerationBadge = computed(() => {
   if (!active) return ''
   if (active === 'auto') {
     const resolved = probe.value?.probe.acceleration
-    if (resolved && resolved !== 'auto') return `自动 · ${accelerationShortLabel(resolved)}`
+    if (resolved && resolved !== 'auto') return tInferenceSettingsPanel('accelAutoResolved', { label: accelerationShortLabel(resolved) })
   }
   return accelerationShortLabel(active)
 })
 
-const engineLabel = (engine: string) => engine === 'native' ? '本机原生' : engine === 'remote' ? '远程原生' : 'ComfyUI'
+const engineLabel = (engine: string) => engine === 'native' ? tInferenceSettingsPanel('engineNative') : engine === 'remote' ? tInferenceSettingsPanel('engineRemote') : tInferenceSettingsPanel('engineComfy')
 
 const engineSummaryMeta = computed(() => {
   const active = snapshot.value?.active
   if (!active) return ''
   const parts = [engineLabel(active.engine)]
-  if (active.remoteServe) parts.push('远程共享开')
+  if (active.remoteServe) parts.push(tInferenceSettingsPanel('remoteServeOn'))
   return parts.join(' · ')
 })
 
 const diagnosticsSummaryMeta = computed(() => {
   if (probe.value) return probe.value.probe.deviceName || inferenceDeviceLabel(probe.value)
-  if (diagnostics.value?.configuration === 'invalid') return '配置待检查'
+  if (diagnostics.value?.configuration === 'invalid') return tInferenceSettingsPanel('diagnosticsNeedsCheck')
   return ''
 })
 

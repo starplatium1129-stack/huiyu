@@ -2,83 +2,83 @@
   <div class="model-studio-content">
       <div class="model-studio-scroll">
         <div class="model-studio-grid">
-          <section class="model-preview-panel" aria-label="模型预览">
+          <section class="model-preview-panel" :aria-label="tModelStudio('previewAria')">
             <div class="model-preview-frame" :class="{ 'is-ready': studio.ready.value }" :aria-busy="studio.previewLoading.value">
               <div :id="hostId" class="model-preview-host" :aria-hidden="!studio.ready.value"></div>
               <div v-if="!studio.ready.value" class="model-preview-feedback" role="status">
                 <ArchiveIcon name="model" />
-                <strong>{{ studio.previewLoading.value ? '正在载入模型…' : studio.previewFailed.value ? '预览暂未载入' : '等待角色入画' }}</strong>
-                <span>{{ studio.previewLoading.value ? '正在读取模型与贴图，可随时取消加载。' : studio.previewFailed.value ? '请检查下方提示，修正后重新加载。' : studio.busy.value ? '正在读取模型资料…' : '选择模型并加载预览，校准口型与眨眼。' }}</span>
+                <strong>{{ studio.previewLoading.value ? tModelStudio('previewLoadingTitle') : studio.previewFailed.value ? tModelStudio('previewFailedTitle') : tModelStudio('previewIdleTitle') }}</strong>
+                <span>{{ studio.previewLoading.value ? tModelStudio('previewLoadingHint') : studio.previewFailed.value ? tModelStudio('previewFailedHint') : studio.busy.value ? tModelStudio('previewBusyHint') : tModelStudio('previewIdleHint') }}</span>
               </div>
             </div>
-            <div class="model-actions" aria-label="预览操作" role="group">
+            <div class="model-actions" :aria-label="tModelStudio('previewActionsAria')" role="group">
               <button class="btn" :class="previewOpen ? 'btn-ghost' : 'btn-primary'" type="button" :disabled="previewDisabled" @click="togglePreview">{{ previewLabel }}</button>
-              <button v-if="studio.ready.value" class="btn btn-ghost" type="button" @click="resetPreview">停止测试并复位</button>
+              <button v-if="studio.ready.value" class="btn btn-ghost" type="button" @click="resetPreview">{{ tModelStudio('resetPreview') }}</button>
             </div>
             <p role="status" class="model-status">{{ studio.message.value }}</p>
-            <p v-if="studio.saved.value && studio.dirty.value">有未保存的校准修改；保存草稿可保留进度，保存配置后才会应用。</p>
+            <p v-if="studio.saved.value && studio.dirty.value">{{ tModelStudio('dirtyNotice') }}</p>
           </section>
-          <section class="model-config-panel" aria-label="模型配置">
+          <section class="model-config-panel" :aria-label="tModelStudio('configAria')">
             <section class="model-card-section" aria-labelledby="model-select-heading">
               <div class="model-card-header">
-                <h3 id="model-select-heading" class="model-card-title">模型来源</h3>
-                <span class="model-card-subtitle">Cubism 3 · 本机</span>
+                <h3 id="model-select-heading" class="model-card-title">{{ tModelStudio('sourceTitle') }}</h3>
+                <span class="model-card-subtitle">{{ tModelStudio('sourceSubtitle') }}</span>
               </div>
-              <div v-if="existing.length" class="model-actions" role="group" aria-label="选择模型来源">
+              <div v-if="existing.length" class="model-actions" role="group" :aria-label="tModelStudio('sourceAria')">
                 <button v-for="option in sourceOptions" :key="option.id" class="btn btn-ghost model-mode" type="button"
                   :aria-pressed="source === option.id" :disabled="studio.busy.value" @click="source = option.id">{{ option.label }}</button>
               </div>
-              <label v-if="source === 'existing'">已导入角色
-                <StudioSelect v-model="selected" placeholder="选择本机角色" label="已导入角色"
+              <label v-if="source === 'existing'">{{ tModelStudio('importedCharLabel') }}
+                <StudioSelect v-model="selected" :placeholder="tModelStudio('importedCharPlaceholder')" :label="tModelStudio('importedCharLabel')"
                   :disabled="studio.busy.value"
                   :options="existing.map(character => ({ value: character.id, label: character.name }))"
                   @update:model-value="(value) => studio.openExisting(String(value))" />
               </label>
               <template v-else>
-                <label>导入新模型文件夹<input type="file" webkitdirectory multiple aria-label="模型文件夹" :disabled="studio.busy.value" @change="chooseFolder" /></label>
-                <p>请选择包含模型、贴图及相关资源的完整文件夹。最多 512 个文件、总计 256 MiB；浏览器预览资源不超过 96 MiB。</p>
+                <label>{{ tModelStudio('importFolderLabel') }}<input type="file" webkitdirectory multiple :aria-label="tModelStudio('importFolderAria')" :disabled="studio.busy.value" @change="chooseFolder" /></label>
+                <p>{{ tModelStudio('importFolderHint') }}</p>
               </template>
             </section>
             <details v-if="studio.inspection.value" open>
-              <StudioDisclosureSummary>文件检查 · {{ studio.inspection.value.valid ? '通过' : '需要修正' }}</StudioDisclosureSummary><div data-disclosure-content>
-              <p>{{ studio.inspection.value.entries.length }} 个文件 · {{ (studio.inspection.value.totalBytes / 1048576).toFixed(1) }} MiB</p>
+              <StudioDisclosureSummary>{{ studio.inspection.value.valid ? tModelStudio('inspectSummaryPassed') : tModelStudio('inspectSummaryNeedsFix') }}</StudioDisclosureSummary><div data-disclosure-content>
+              <p>{{ tModelStudio('inspectFileStats', { count: studio.inspection.value.entries.length, size: (studio.inspection.value.totalBytes / 1048576).toFixed(1) }) }}</p>
               <ul><li v-for="(issue, index) in studio.inspection.value.issues" :key="index">{{ issue.message }} {{ issue.path || '' }}</li></ul>
-              <p v-if="studio.inspection.value.candidates.parameters.length">发现 {{ studio.inspection.value.candidates.parameters.length }} 个声明或名称候选；实际范围以预览读取为准。</p>
+              <p v-if="studio.inspection.value.candidates.parameters.length">{{ tModelStudio('inspectCandidates', { count: studio.inspection.value.candidates.parameters.length }) }}</p>
             </div></details>
             <section v-if="!studio.saved.value && studio.inspection.value?.valid" class="model-card-section" aria-labelledby="model-identity-heading">
               <div class="model-card-header">
-                <h3 id="model-identity-heading" class="model-card-title">角色与来源</h3>
-                <span class="model-card-subtitle">身份档案与署名记录</span>
+                <h3 id="model-identity-heading" class="model-card-title">{{ tModelStudio('identityTitle') }}</h3>
+                <span class="model-card-subtitle">{{ tModelStudio('identitySubtitle') }}</span>
               </div>
-              <label>角色 ID<input class="input" v-model.trim="studio.identity.id" maxlength="80" placeholder="my_character" :disabled="studio.busy.value" /></label>
-              <label>角色名称<input class="input" v-model.trim="studio.identity.name" maxlength="80" :disabled="studio.busy.value" /></label>
-              <label>独立角色设定<textarea class="input" v-model="studio.identity.persona" rows="3" maxlength="8000" :disabled="studio.busy.value" /></label>
-              <label>作者或来源<input class="input" v-model.trim="studio.identity.author" maxlength="500" :disabled="studio.busy.value" /></label>
-              <label>许可与使用范围<textarea class="input" v-model="studio.identity.terms" rows="2" maxlength="2000" placeholder="记录来源及获准的使用、修改、展示或分发范围" :disabled="studio.busy.value" /></label>
+              <label>{{ tModelStudio('idLabel') }}<input class="input" v-model.trim="studio.identity.id" maxlength="80" placeholder="my_character" :disabled="studio.busy.value" /></label>
+              <label>{{ tModelStudio('nameLabel') }}<input class="input" v-model.trim="studio.identity.name" maxlength="80" :disabled="studio.busy.value" /></label>
+              <label>{{ tModelStudio('personaLabel') }}<textarea class="input" v-model="studio.identity.persona" rows="3" maxlength="8000" :disabled="studio.busy.value" /></label>
+              <label>{{ tModelStudio('authorLabel') }}<input class="input" v-model.trim="studio.identity.author" maxlength="500" :disabled="studio.busy.value" /></label>
+              <label>{{ tModelStudio('termsLabel') }}<textarea class="input" v-model="studio.identity.terms" rows="2" maxlength="2000" :placeholder="tModelStudio('termsPlaceholder')" :disabled="studio.busy.value" /></label>
             </section>
             <section v-if="studio.ready.value" class="model-card-section" aria-labelledby="model-tools-heading">
-              <div class="model-card-header"><h3 id="model-tools-heading" class="model-card-title">预览与校准</h3></div>
-              <div class="model-actions model-tool-modes" role="group" aria-label="选择预览工具">
+              <div class="model-card-header"><h3 id="model-tools-heading" class="model-card-title">{{ tModelStudio('toolsTitle') }}</h3></div>
+              <div class="model-actions model-tool-modes" role="group" :aria-label="tModelStudio('toolsAria')">
                 <button v-for="option in toolOptions" :key="option.id" type="button" class="btn btn-ghost model-mode"
                   :aria-pressed="tool === option.id" @click="selectTool(option.id)">{{ option.label }}</button>
               </div>
               <div v-if="tool === 'mouth'">
-              <ModelCalibrationFields title="口型" :binding="studio.mouth" :parameters="studio.parameters.value" :disabled="studio.busy.value" @update="(value, select) => updateBinding(studio.mouth, value, select)" />
+              <ModelCalibrationFields :title="tModelStudio('toolMouth')" :binding="studio.mouth" :parameters="studio.parameters.value" :disabled="studio.busy.value" @update="(value, select) => updateBinding(studio.mouth, value, select)" />
               <div class="model-slider-field">
-                <div class="model-slider-head"><span>模拟语音电平</span><span class="model-slider-val">{{ Math.round(studio.level.value * 100) }}%</span></div>
-                <StudioSlider v-model="studio.level.value" :min="0" :max="1" :step="0.02" compact :disabled="!studio.ready.value" aria-label="模拟语音电平" @update:model-value="() => studio.test('mouth')" />
+                <div class="model-slider-head"><span>{{ tModelStudio('mockVoiceLevel') }}</span><span class="model-slider-val">{{ Math.round(studio.level.value * 100) }}%</span></div>
+                <StudioSlider v-model="studio.level.value" :min="0" :max="1" :step="0.02" compact :disabled="!studio.ready.value" :aria-label="tModelStudio('mockVoiceLevel')" @update:model-value="() => studio.test('mouth')" />
               </div>
               </div>
               <div v-else-if="tool === 'blink'">
-              <ModelCalibrationFields title="左眼" :binding="studio.leftEye" :parameters="studio.parameters.value" :disabled="studio.busy.value" @update="(value, select) => updateBinding(studio.leftEye, value, select)" />
-              <ModelCalibrationFields title="右眼" :binding="studio.rightEye" :parameters="studio.parameters.value" :disabled="studio.busy.value" @update="(value, select) => updateBinding(studio.rightEye, value, select)" />
+              <ModelCalibrationFields :title="tModelStudio('calLeftEye')" :binding="studio.leftEye" :parameters="studio.parameters.value" :disabled="studio.busy.value" @update="(value, select) => updateBinding(studio.leftEye, value, select)" />
+              <ModelCalibrationFields :title="tModelStudio('calRightEye')" :binding="studio.rightEye" :parameters="studio.parameters.value" :disabled="studio.busy.value" @update="(value, select) => updateBinding(studio.rightEye, value, select)" />
               <div class="model-slider-field">
-                <div class="model-slider-head"><span>眨眼开合</span><span class="model-slider-val">{{ Math.round(studio.blinkLevel.value * 100) }}%</span></div>
-                <StudioSlider v-model="studio.blinkLevel.value" :min="0" :max="1" :step="0.02" compact :disabled="!studio.ready.value" aria-label="眨眼开合" @update:model-value="() => studio.test('blink')" />
+                <div class="model-slider-head"><span>{{ tModelStudio('blinkOpenClose') }}</span><span class="model-slider-val">{{ Math.round(studio.blinkLevel.value * 100) }}%</span></div>
+                <StudioSlider v-model="studio.blinkLevel.value" :min="0" :max="1" :step="0.02" compact :disabled="!studio.ready.value" :aria-label="tModelStudio('blinkOpenClose')" @update:model-value="() => studio.test('blink')" />
               </div>
               </div>
               <div v-else-if="tool === 'motion'">
-              <div class="model-expression-grid" role="group" aria-label="表情与动作预设">
+              <div class="model-expression-grid" role="group" :aria-label="tModelStudio('presetsAria')">
                 <button
                   v-for="name in studio.expressions.value"
                   :key="name"
@@ -90,7 +90,7 @@
                   <span class="model-expression-icon"><ArchiveIcon name="spark" /></span>
                   <span class="model-expression-copy">
                     <strong>{{ name }}</strong>
-                    <small>表情预设</small>
+                    <small>{{ tModelStudio('expressionPreset') }}</small>
                   </span>
                 </button>
                 <button
@@ -104,46 +104,46 @@
                   <span class="model-expression-icon"><ArchiveIcon name="wand" /></span>
                   <span class="model-expression-copy">
                     <strong>{{ motion.group }} {{ motion.index + 1 }}</strong>
-                    <small>动作片段</small>
+                    <small>{{ tModelStudio('motionClip') }}</small>
                   </span>
                 </button>
               </div>
-              <p v-if="!studio.expressions.value.length && !studio.motions.value.length">该模型未声明可测试的作者动作或表情。</p>
+              <p v-if="!studio.expressions.value.length && !studio.motions.value.length">{{ tModelStudio('noMotionNotice') }}</p>
               </div>
               <div v-else>
               <div class="model-slider-field">
-                <div class="model-slider-head"><span>视线左右</span><span class="model-slider-val">{{ studio.focusX.value.toFixed(2) }}</span></div>
-                <StudioSlider v-model="studio.focusX.value" :min="-1" :max="1" :step="0.05" compact aria-label="视线左右" @update:model-value="() => studio.test('focus')" />
+                <div class="model-slider-head"><span>{{ tModelStudio('focusX') }}</span><span class="model-slider-val">{{ studio.focusX.value.toFixed(2) }}</span></div>
+                <StudioSlider v-model="studio.focusX.value" :min="-1" :max="1" :step="0.05" compact :aria-label="tModelStudio('focusX')" @update:model-value="() => studio.test('focus')" />
               </div>
               <div class="model-slider-field">
-                <div class="model-slider-head"><span>视线上下</span><span class="model-slider-val">{{ studio.focusY.value.toFixed(2) }}</span></div>
-                <StudioSlider v-model="studio.focusY.value" :min="-1" :max="1" :step="0.05" compact aria-label="视线上下" @update:model-value="() => studio.test('focus')" />
+                <div class="model-slider-head"><span>{{ tModelStudio('focusY') }}</span><span class="model-slider-val">{{ studio.focusY.value.toFixed(2) }}</span></div>
+                <StudioSlider v-model="studio.focusY.value" :min="-1" :max="1" :step="0.05" compact :aria-label="tModelStudio('focusY')" @update:model-value="() => studio.test('focus')" />
               </div>
               </div>
             </section>
             <details v-if="studio.fingerprint.value">
-              <StudioDisclosureSummary>草稿、配置与诊断</StudioDisclosureSummary><div data-disclosure-content>
+              <StudioDisclosureSummary>{{ tModelStudio('advancedTitle') }}</StudioDisclosureSummary><div data-disclosure-content>
               <div class="model-actions">
-                <button class="btn btn-ghost" type="button" :disabled="studio.busy.value || studio.draftSaving.value" @click="studio.saveDraft">{{ studio.draftSaving.value ? '正在保存草稿…' : '保存校准草稿' }}</button>
-                <button class="btn btn-ghost" type="button" :disabled="studio.busy.value" @click="studio.restoreDraft">恢复草稿</button>
-                <button class="btn btn-ghost" type="button" :disabled="studio.busy.value" @click="studio.undo">撤销未保存修改</button>
-                <button class="btn btn-ghost" type="button" :disabled="studio.busy.value" @click="studio.exportProfile">导出配置</button>
+                <button class="btn btn-ghost" type="button" :disabled="studio.busy.value || studio.draftSaving.value" @click="studio.saveDraft">{{ studio.draftSaving.value ? tModelStudio('savingDraft') : tModelStudio('saveDraft') }}</button>
+                <button class="btn btn-ghost" type="button" :disabled="studio.busy.value" @click="studio.restoreDraft">{{ tModelStudio('restoreDraft') }}</button>
+                <button class="btn btn-ghost" type="button" :disabled="studio.busy.value" @click="studio.undo">{{ tModelStudio('undoChanges') }}</button>
+                <button class="btn btn-ghost" type="button" :disabled="studio.busy.value" @click="studio.exportProfile">{{ tModelStudio('exportProfile') }}</button>
               </div>
-              <label>载入口型与眨眼配置<input type="file" accept="application/json,.json" :disabled="studio.busy.value" @change="chooseProfile" /></label>
-              <p>配置绑定当前模型指纹，不能跨模型复用；草稿不包含模型文件。</p>
+              <label>{{ tModelStudio('importProfileLabel') }}<input type="file" accept="application/json,.json" :disabled="studio.busy.value" @change="chooseProfile" /></label>
+              <p>{{ tModelStudio('profileFingerprintHint') }}</p>
               <code v-if="studio.fingerprint.value">{{ studio.fingerprint.value }}</code>
-              <div class="model-parameter-list"><p v-for="parameter in studio.parameters.value" :key="parameter.id">{{ parameter.id }}：{{ parameter.min }} ～ {{ parameter.max }}，默认 {{ parameter.default }}</p></div>
-              <button v-if="studio.saved.value" class="btn btn-ghost" type="button" :disabled="studio.busy.value || studio.saved.value.disabled || studio.saved.value.canRollback === false" @click="studio.rollback">恢复上一份已保存配置</button>
+              <div class="model-parameter-list"><p v-for="parameter in studio.parameters.value" :key="parameter.id">{{ tModelStudio('paramRangeLine', { id: parameter.id, min: parameter.min, max: parameter.max, default: parameter.default }) }}</p></div>
+              <button v-if="studio.saved.value" class="btn btn-ghost" type="button" :disabled="studio.busy.value || studio.saved.value.disabled || studio.saved.value.canRollback === false" @click="studio.rollback">{{ tModelStudio('rollbackBtn') }}</button>
               <template v-if="studio.saved.value">
-                <p>停用会在重新载入页面后移出角色列表；模型文件、聊天和角色记忆均保留。</p>
-                <button class="btn btn-ghost" type="button" :disabled="studio.busy.value || studio.saved.value.disabled" @click="studio.deactivate">{{ studio.saved.value.disabled ? '模型已停用' : '停用此模型，保留文件与记忆' }}</button>
+                <p>{{ tModelStudio('deactivateHint') }}</p>
+                <button class="btn btn-ghost" type="button" :disabled="studio.busy.value || studio.saved.value.disabled" @click="studio.deactivate">{{ studio.saved.value.disabled ? tModelStudio('modelDisabled') : tModelStudio('deactivateBtn') }}</button>
               </template>
             </div></details>
           </section>
         </div>
       </div>
       <footer class="model-studio-footer">
-        <button class="btn btn-primary" type="button" :disabled="studio.busy.value || !studio.ready.value || studio.needsReload.value || Boolean(studio.saved.value) && !studio.dirty.value" @click="studio.save">{{ studio.saved.value ? '保存校准配置' : '保存并加入角色列表' }}</button>
+        <button class="btn btn-primary" type="button" :disabled="studio.busy.value || !studio.ready.value || studio.needsReload.value || Boolean(studio.saved.value) && !studio.dirty.value" @click="studio.save">{{ studio.saved.value ? tModelStudio('saveCalibration') : tModelStudio('saveAndAdd') }}</button>
       </footer>
   </div>
 </template>
@@ -158,25 +158,31 @@ import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioSlider from '@/components/ui/StudioSlider.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import { tModelStudio } from '@/i18n/modelStudio'
 const hostId = `model-preview-${crypto.randomUUID()}`
 const studio = useModelStudio(hostId)
 const selected = ref('')
 const activePreset = ref('')
 const existing = listCompanionUiCharacters().filter(character => character.tags?.includes('local-import'))
-const sourceOptions = [{ id: 'new', label: '导入文件夹' }, { id: 'existing', label: '已导入角色' }] as const
-const source = ref<(typeof sourceOptions)[number]['id']>(existing.length ? 'existing' : 'new')
-const toolOptions = [
-  { id: 'mouth', label: '口型' }, { id: 'blink', label: '眨眼' },
-  { id: 'motion', label: '表情与动作' }, { id: 'focus', label: '视线' },
-] as const
-type PreviewTool = (typeof toolOptions)[number]['id']
+const sourceOptions = computed(() => [
+  { id: 'new' as const, label: tModelStudio('sourceNew') },
+  { id: 'existing' as const, label: tModelStudio('sourceExisting') },
+])
+const source = ref<'new' | 'existing'>(existing.length ? 'existing' : 'new')
+const toolOptions = computed(() => [
+  { id: 'mouth' as const, label: tModelStudio('toolMouth') },
+  { id: 'blink' as const, label: tModelStudio('toolBlink') },
+  { id: 'motion' as const, label: tModelStudio('toolMotion') },
+  { id: 'focus' as const, label: tModelStudio('toolFocus') },
+])
+type PreviewTool = 'mouth' | 'blink' | 'motion' | 'focus'
 const tool = ref<PreviewTool>('mouth')
 const previewOpen = computed(() => studio.ready.value || studio.previewLoading.value)
 const previewDisabled = computed(() => previewOpen.value
   ? studio.busy.value && !studio.previewLoading.value
   : studio.busy.value || !!studio.saved.value?.disabled || (!studio.inspection.value?.valid && !studio.saved.value))
-const previewLabel = computed(() => studio.previewLoading.value ? '取消加载'
-  : studio.ready.value ? '释放预览' : studio.previewFailed.value ? '重新加载预览' : '加载预览')
+const previewLabel = computed(() => studio.previewLoading.value ? tModelStudio('previewCancel')
+  : studio.ready.value ? tModelStudio('previewRelease') : studio.previewFailed.value ? tModelStudio('previewRetry') : tModelStudio('previewLoad'))
 function playExpression(name: string) {
   activePreset.value = `exp:${name}`
   studio.play('expression', name)

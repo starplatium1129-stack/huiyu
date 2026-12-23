@@ -1,4 +1,5 @@
 import type { ChatState } from '@/types/chatState'
+import { tStorageChat } from '@/i18n/storageChat'
 import {
   profileRuntimeActive, readProfileJson, subscribeProfileKey, writeProfileChatHistory,
 } from '../platform/web/profileStorage.ts'
@@ -10,7 +11,7 @@ export function createChatHistorySource(key: string) {
     if (!profileRuntimeActive()) return localStorage.getItem(key)
     const value = readProfileJson(key)
     if (value === null) return null
-    if (typeof value !== 'object' || Array.isArray(value)) throw new Error('聊天记录格式无效，原件已保留。')
+    if (typeof value !== 'object' || Array.isArray(value)) throw new Error(tStorageChat('chatHistoryInvalid'))
     return value as Record<string, unknown>
   }
   function decode(marker: unknown): unknown {

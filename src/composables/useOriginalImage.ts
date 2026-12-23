@@ -67,6 +67,7 @@ export function useOriginalImage() {
     const timer = setTimeout(() => {
       if (active !== controller) return
       if (current()) errorKey.value = 'originalReadTimeout'
+      // i18n-ignore: internal DOMException abort reason; UI renders errorKey
       controller.abort(new DOMException('原图读取超时', 'TimeoutError'))
       reads.stop(); active = null; loading.value = false
     }, 35_000)
@@ -75,6 +76,7 @@ export function useOriginalImage() {
       if (!current()) return
       // Legacy Web originals may have no MIME; the viewer owns actual decoding.
       // Sources with stricter transport contracts validate those in their reader.
+      // i18n-ignore: internal sentinel error caught immediately and mapped to errorKey
       if (!result || result instanceof Blob && !result.size) throw new Error('原图不可用')
       const next = typeof result === 'string' ? result : URL.createObjectURL(result)
       clearImage()

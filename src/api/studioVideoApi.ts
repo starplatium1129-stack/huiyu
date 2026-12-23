@@ -1,22 +1,41 @@
 import { gpuQueue, type GpuQueue } from './gpuQueue'
 import { isRecord as object } from '../utils/dataRecords.ts'
 import { apiClient } from './client'
+import { tApiVideo } from '../i18n/apiVideo'
 import {
   hasRuntimeTasks, desktopRuntimeFetch, desktopRuntimeIdentity, getDesktopRuntime,
 } from '../platform/desktop/runtime'
 import { trackMaintenanceWrite } from '@/platform/maintenanceParticipants'
 
-export const videoModes = { 'first-last': '首尾帧', first: '仅首帧', dialogue: '角色对白' } as const
-export const videoCameras = { fixed: '固定', push: '推近', pull: '拉远', pan: '摇镜', track: '移动' } as const
-export const videoMotions = { low: '轻微', medium: '适中', high: '明显' } as const
-export const videoQualities = { fast: '快速', standard: '标准', quality: '画质优先' } as const
+export const videoModes = {
+  get 'first-last'() { return tApiVideo('modeFirstLast') },
+  get first() { return tApiVideo('modeFirst') },
+  get dialogue() { return tApiVideo('modeDialogue') },
+} as const
+export const videoCameras = {
+  get fixed() { return tApiVideo('camFixed') },
+  get push() { return tApiVideo('camPush') },
+  get pull() { return tApiVideo('camPull') },
+  get pan() { return tApiVideo('camPan') },
+  get track() { return tApiVideo('camTrack') },
+} as const
+export const videoMotions = {
+  get low() { return tApiVideo('motionLow') },
+  get medium() { return tApiVideo('motionMedium') },
+  get high() { return tApiVideo('motionHigh') },
+} as const
+export const videoQualities = {
+  get fast() { return tApiVideo('qualityFast') },
+  get standard() { return tApiVideo('qualityStandard') },
+  get quality() { return tApiVideo('qualityHigh') },
+} as const
 export const runStatuses = {
-  queued: '排队中',
-  running: '生成中',
-  succeeded: '已完成',
-  failed: '失败',
-  cancelled: '已取消',
-  interrupted: '已中断',
+  get queued() { return tApiVideo('runQueued') },
+  get running() { return tApiVideo('runRunning') },
+  get succeeded() { return tApiVideo('runSucceeded') },
+  get failed() { return tApiVideo('runFailed') },
+  get cancelled() { return tApiVideo('runCancelled') },
+  get interrupted() { return tApiVideo('runInterrupted') },
 } as const
 export interface StudioFramePlan {
   modelId: 'flux-kontext-dev' | 'minimax-h3-image-q4'
@@ -346,7 +365,7 @@ export function decodeStudioVideoBoard(value: unknown, projectId: string): Studi
     ) ||
     !value.runs.every((run) => validRun(run, projectId))
   )
-    throw new Error('分镜视频记录与当前项目不符，请重新读取。')
+    throw new Error(tApiVideo('boardProjectMismatch'))
   return value as unknown as StudioVideoBoard
 }
 
@@ -360,7 +379,7 @@ export function captureStudioVideoApi(projectId: string): StudioVideoPort | null
   function current(signal: AbortSignal) {
     signal.throwIfAborted()
     if (getDesktopRuntime().connection !== 'ready' || desktopRuntimeIdentity() !== identity)
-      throw new Error('工作区连接已变化，请重新打开原项目。')
+      throw new Error(tApiVideo('workspaceConnChanged'))
   }
   async function projectRequest(path: string, signal: AbortSignal, method = 'GET', body?: unknown) {
     current(signal)
@@ -374,7 +393,7 @@ export function captureStudioVideoApi(projectId: string): StudioVideoPort | null
     })
     current(signal)
     if (response.ok !== true || response.runtimeEpoch !== workspace!.runtimeEpoch)
-      throw new Error('分镜视频来自另一运行时，请重新打开项目。')
+      throw new Error(tApiVideo('boardRuntimeMismatch'))
     return decodeStudioVideoBoard(response.result, projectId)
   }
   async function queue(signal: AbortSignal, paused?: boolean) {
@@ -387,17 +406,17 @@ export function captureStudioVideoApi(projectId: string): StudioVideoPort | null
     current(signal)
     const path = runPath(run.id) + '/preview'
     if (run.projectId !== projectId || run.liveProgress?.previewUrl?.split('?')[0] !== path)
-      throw new Error('预览地址与当前镜头不符。')
+      throw new Error(tApiVideo('previewUrlMismatch'))
     const response = await desktopRuntimeFetch(run.liveProgress.previewUrl, {
       signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)]),
       cache: 'no-store',
       redirect: 'error',
     })
-    if (!response.ok) throw new Error('中间帧暂未就绪。')
+    if (!response.ok) throw new Error(tApiVideo('previewNotReady'))
     const blob = await response.blob()
     current(signal)
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(blob.type) || !blob.size)
-      throw new Error('中间帧格式无效。')
+      throw new Error(tApiVideo('previewInvalidFormat'))
     return blob
   }
   return {

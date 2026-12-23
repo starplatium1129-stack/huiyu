@@ -23,6 +23,7 @@ import {
 } from './animaSessionContract'
 export { ANIMA_LORA_BY_CHARACTER, closestSupportedSize, resolveInpaintRequestBinding } from './animaSessionContract'
 export type { AnimaRequest } from './animaSessionContract'
+import { tComposablesGeneration } from '@/i18n/composablesGeneration'
 
 /**
  * Anima / Krea 2 生成会话 —— 生成、进度、取消和错误的会话内聚实现。
@@ -34,7 +35,7 @@ export type { AnimaRequest } from './animaSessionContract'
 
 const BUSY_PHASES = ['submitting', 'running', 'cancelling']
 const INITIAL_STATE: AnimaGenerationState = {
-  phase: 'idle', progress: null, elapsedSeconds: 0, progressText: '', currentNode: null, online: false, checkMsg: 'Anima 状态检查中…', models: [], loras: [], styleLoras: [], ...kreaStyleState([]), kreaStyleRecipeId: '',
+  phase: 'idle', progress: null, elapsedSeconds: 0, progressText: '', currentNode: null, online: false, checkMsg: '', models: [], loras: [], styleLoras: [], ...kreaStyleState([]), kreaStyleRecipeId: '',
   prompt: '', negative: '', modelId: 'anima-miaomiao-v1.6', loraId: 'L_NENE_V21_ANIMA', characterLoraEnabled: true,
   loraStrength: 0.85, width: 832, height: 1216, steps: 30, cfg: 4.5,
   family: 'anima',
@@ -45,7 +46,7 @@ const INITIAL_STATE: AnimaGenerationState = {
 }
 
 export function initialAnimaState(family: 'anima' | 'krea2'): AnimaGenerationState {
-  return { ...INITIAL_STATE, ...(family === 'anima' ? ANIMA_HIRES_PRESET : {}), ...readDrawingSettings(family), family, models: [], loras: [], styleLoras: [] }
+  return { ...INITIAL_STATE, checkMsg: tComposablesGeneration('uasChecking'), ...(family === 'anima' ? ANIMA_HIRES_PRESET : {}), ...readDrawingSettings(family), family, models: [], loras: [], styleLoras: [] }
 }
 
 export function useAnimaSession(options: AnimaSessionOptions) {
@@ -70,7 +71,7 @@ export function useAnimaSession(options: AnimaSessionOptions) {
   async function persistSettings() {
     rememberCurrentModel()
     try { await saveDrawingSettings(state.value) }
-    catch { options.flash('绘图参数尚未保存，桌宠暂时无法同步这次设置，请检查本机资料连接') }
+    catch { options.flash(tComposablesGeneration('uasSettingsUnsaved')) }
   }
   const editableKeys = ['family', 'modelId', 'loraId', 'characterLoraEnabled', 'loraStrength', 'styleLoraId', 'styleLoraStrength', 'secondaryStyleLoraId', 'secondaryStyleLoraStrength', 'kreaStyleRecipeId', 'width', 'height',
     'steps', 'cfg', 'sampler', 'scheduler', 'seed', 'hiresFix', 'hiresScale', 'hiresDenoise', 'hiresSteps', 'hiresCfg', 'hiresUpscaler', 'teaCache', 'teaCacheThresh'] as const
@@ -325,7 +326,7 @@ export function useAnimaSession(options: AnimaSessionOptions) {
     if (BUSY_PHASES.includes(state.value.phase)) return false
     const model = state.value.models.find(item => item.id === state.value.modelId)
     if (!model) {
-      options.flash('当前底模尚未加载完成，暂无法恢复推荐参数')
+      options.flash(tComposablesGeneration('uasModelNotLoaded'))
       return false
     }
     const targetFamily: 'anima' | 'krea2' = model.family === 'krea2' ? 'krea2' : 'anima'
@@ -351,7 +352,7 @@ export function useAnimaSession(options: AnimaSessionOptions) {
         : { hiresFix: false, ...kreaStyleState([]), kreaStyleRecipeId: '' }),
       ...(Number.isInteger(width) && Number.isInteger(height) ? { width, height } : {}),
     })
-    options.flash(`已恢复 ${model.label || model.id} 的推荐参数`)
+    options.flash(tComposablesGeneration('uasDefaultsRestored', { model: model.label || model.id }))
     return true
   }
 
@@ -451,7 +452,7 @@ export function useAnimaSession(options: AnimaSessionOptions) {
     } catch (error) {
       if (statusRequest !== controller || controller.signal.aborted) return latest()
       if (error instanceof ApiClientError && error.kind === 'aborted') return false
-      patchState({ online: false, managedStartAvailable: false, automaticMaskAvailable: false, automaticMaskStatus: undefined, autoHiresModel: undefined, checkMsg: error instanceof Error ? `绘图状态未确认：${error.message}` : '绘图状态未确认，请重新检测' })
+      patchState({ online: false, managedStartAvailable: false, automaticMaskAvailable: false, automaticMaskStatus: undefined, autoHiresModel: undefined, checkMsg: error instanceof Error ? tComposablesGeneration('uasStatusUnconfirmedErr', { error: error.message }) : tComposablesGeneration('uasStatusUnconfirmed') })
       return true
     } finally {
       if (statusRequest === controller) statusRequest = null
@@ -538,7 +539,7 @@ export function useAnimaSession(options: AnimaSessionOptions) {
       resultContext: stashed.context,
       phase: 'succeeded',
       progress: 1,
-      statusText: '已恢复上一张未入册的成片',
+      statusText: tComposablesGeneration('uasRestoredStashed'),
       errorMsg: '',
       errorReport: null,
     })
@@ -568,7 +569,7 @@ export function useAnimaSession(options: AnimaSessionOptions) {
             : 'idle'
     return {
       kind: 'image',
-      title: modelLabel ? `${engineLabel} 绘图 · ${modelLabel}` : `${engineLabel} 绘图`,
+      title: modelLabel ? tComposablesGeneration('uasTaskTitleModel', { engine: engineLabel, model: modelLabel }) : tComposablesGeneration('uasTaskTitle', { engine: engineLabel }),
       status,
       message: current.errorMsg || current.progressText || current.statusText || '',
       progress: typeof current.progress === 'number' && Number.isFinite(current.progress) ? Math.round(current.progress * 100) : null,

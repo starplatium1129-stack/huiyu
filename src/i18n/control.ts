@@ -53,7 +53,7 @@ const messages = {
   runtimeReady: ["运行库就绪", "Runtime ready", "ランタイム準備済み"],
   setupNeeded: ["待准备", "Setup needed", "準備が必要"],
   prepareLocal: ["一键准备本机绘图", "Set up local drawing", "ローカルのイラスト生成をセットアップ"],
-  nativeRuntime: ["Anima 原生运行库 · 底模 · 断点续传", "Native Anima runtime · Base models · Resumable downloads", "Anima ネイティブランタイム · ベースモデル · ダウンロードの再開"],
+  nativeRuntime: ["Anima 原生运行库 · 底模 · 断点续传", "Native Anima runtime · Base models · Resumable downloads", "Anima ランタイム · ベースモデル · DL再開対応"],
   voiceFeatures: ["系统朗读 · 云端接口 · 本地语音包", "System speech · Cloud APIs · Local voice packs", "システム読み上げ · クラウド API · ローカル音声パック"],
   configureVoice: ["语音配置", "Configure voice", "音声を設定"],
   localChat: ["本地聊天与进阶", "Local chat & advanced setup", "ローカルチャットと詳細設定"],

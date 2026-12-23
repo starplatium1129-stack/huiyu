@@ -1,0 +1,51 @@
+import type { ApiTasksMessageKey } from '../apiTasks'
+
+export default {
+  receiptMismatch: 'Receipt does not match the original request ID. Check Task Center.',
+  acceptanceUnconfirmed: 'Acceptance is unconfirmed. Check Task Center before retrying to avoid duplicate jobs.',
+  receiptKindMismatch: 'Receipt task type does not match. Check Task Center.',
+  taskIdMismatch: 'Task ID does not match the original record.',
+  retryMismatch: 'Retry record does not match the original task. Please recheck.',
+  keyReceiptInvalid: 'Invalid request ID receipt. Original request status still needs verification.',
+  requestPendingReconnect: 'Original request status still needs verification. Restore the connection and retry.',
+  requestCancelledSettled: 'Cancellation intent saved and safely settled. You can retry or reset.',
+  taskStateChanged: 'Task state has changed. Recheck before confirming release.',
+
+  statusSucceeded: 'Completed',
+  statusFailed: 'Failed',
+  statusCancelled: 'Cancelled',
+  statusQueued: 'Queued',
+  statusProcessing: 'Processing…',
+  imageOutputMissing: 'This task does not have that image yet.',
+  workspaceNotConnected: 'Private workspace is not connected yet.',
+  batchWorkspaceChanged: 'Batch workspace changed. Return to the original connection.',
+  batchReceiptInvalid: 'Invalid batch receipt. Verify the original batch.',
+
+  stopObserving: 'Stopped watching',
+  runtimeChanged: 'Runtime connection changed.',
+  observeTimeout: 'Observation timed out. The task remains in Task Center — reconnect to check.',
+  progressUnreachable: 'Temporarily unable to read task progress. The task is kept and will not be resubmitted.',
+
+  resultUrlInvalid: 'Invalid result URL.',
+  resultSourceMismatch: 'Task result source does not match the requested URL.',
+  resultSourceIncomplete: 'Incomplete task result metadata. Please reload.',
+  videoStalled: 'Video download received no data for two minutes. Please retry.',
+  resultUnavailable: 'Task result is temporarily unavailable.',
+  resultSourceInconsistent: 'Inconsistent task result metadata. Please reload.',
+  videoNoBody: 'Video result has no readable body.',
+  videoSizeMismatch: 'Video result size does not match the original record.',
+  videoIncomplete: 'Video download was incomplete. Please retry.',
+  unsupportedResultFormat: 'Downloading this result format is not supported ({mime}).',
+  unknownMime: 'unknown',
+  defaultResultFilename: 'Huiyu-result',
+
+  listReadFailed: 'Tasks are temporarily unavailable.',
+  listWorkspaceChanged: 'Task workspace changed.',
+  listPageInvalid: 'Invalid task pagination response.',
+  listRuntimeChanged: 'Runtime changed. Reload tasks.',
+  eventStreamDisconnected: 'Task event stream disconnected.',
+  eventStreamInvalid: 'Task event does not match the current workspace or is invalid.',
+
+  runtimeDisconnected: 'Local runtime disconnected. Task records are preserved — reconnect and retry.',
+  queueDisconnected: 'Local task queue is not connected. Restart Huiyu and retry.',
+} satisfies Record<ApiTasksMessageKey, string>

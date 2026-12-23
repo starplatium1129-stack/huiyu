@@ -28,6 +28,7 @@ import type { SDQueueJob } from '../generation/useSDQueue.ts'
 import { useTrackedTask } from '../useTaskCenter.ts'
 import { batchHistoryFromMetadata, createPromptBatchRecipe, readPreparedBatch, runtimeBatchInput } from './promptBatchRecipe'
 import { type ComputedRef, ref } from 'vue'
+import { tComposablesPrompt } from '@/i18n/composablesPrompt'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
 type AnimaSession = ReturnType<typeof useAnimaSession>
@@ -86,7 +87,7 @@ async function persistBatchArtwork(input: BatchDrawRunnerInput, pending: Pending
   pendingBatchSaves.set(key, pending)
   updateArtworkSource()
   const changed = () => ({ ok: false, unresolved: true, pendingImage: true,
-    error: '作品库身份已变化，原图和请求编号已保留；请回到原工作区继续入册' })
+    error: tComposablesPrompt('pbrunRepoChanged') })
   if (!ownsPendingSave(pending)) return changed()
   // A remount waits for the old flight; it cannot authorize that worker with a new callback.
   if (pending.flight) await pending.flight
@@ -126,7 +127,7 @@ async function persistBatchArtwork(input: BatchDrawRunnerInput, pending: Pending
       } catch { /* The durable task remains recoverable without preview bytes. */ }
     }
     if (!ownsPendingSave(pending)) return changed()
-    return { ok: false, unresolved: true, pendingImage: true, error: '图片已生成，入册失败；继续会重新保存，不重复出图' }
+    return { ok: false, unresolved: true, pendingImage: true, error: tComposablesPrompt('pbrunArchiveFailedResume') }
   }
   pendingBatchSaves.delete(key)
   updateArtworkSource()
@@ -136,6 +137,7 @@ async function persistBatchArtwork(input: BatchDrawRunnerInput, pending: Pending
 function pause(ms: number, signal: AbortSignal) {
   return new Promise<void>((resolve, reject) => {
     signal.throwIfAborted()
+    // i18n-ignore: internal AbortError reason
     const stop = () => { clearTimeout(timer); signal.removeEventListener('abort', stop); reject(new DOMException('停止查看', 'AbortError')) }
     const timer = setTimeout(() => { signal.removeEventListener('abort', stop); resolve() }, ms)
     signal.addEventListener('abort', stop, { once: true })
@@ -147,7 +149,7 @@ function createBatchAnimaTransport() {
   let observer: AbortController | null = null, disposed = false
   async function run(request: AnimaRequest, context: Record<string, unknown>, cancelled: () => boolean,
     report: ((message: string) => void) | undefined, options: BatchAnimaOptions): Promise<{ taskId: string } | { blob: Blob; seed?: number; metadata: AnimaJobMetadata }> {
-    if (disposed) throw new DOMException('工作台已关闭', 'AbortError')
+    if (disposed) throw new DOMException('工作台已关闭', 'AbortError') // i18n-ignore: internal AbortError reason
     observer = new AbortController()
     const signal = AbortSignal.any([observer.signal, options.signal])
     const payload = animaRequestPayload(request), selected = options.family
@@ -157,7 +159,7 @@ function createBatchAnimaTransport() {
         const kind = selected === 'krea2' ? 'creative' : 'anima'
         const { submitRuntimeTask } = await import('../../api/runtimeTasks')
         signal.throwIfAborted()
-        if (options.reconnect) throw new Error('原任务必须沿批次按键恢复入口查询，不能重新提交。')
+        if (options.reconnect) throw new Error(tComposablesPrompt('pbrunReconnectOnly'))
         const task = await submitRuntimeTask(kind, payload, options.requestKey, context, { signal, onSubmitting: options.onSubmitting })
         await options.onAccepted?.(task.taskId)
         signal.throwIfAborted()
@@ -169,7 +171,7 @@ function createBatchAnimaTransport() {
       let submitted = Boolean(options.reconnect), jobId = options.resumeId
       const admissionDeadline = Date.now() + 120_000
       while (!jobId && Date.now() < admissionDeadline) {
-        if (cancelled()) throw new DOMException('批量已停止', 'AbortError')
+        if (cancelled()) throw new DOMException('批量已停止', 'AbortError') // i18n-ignore: internal AbortError reason
         try {
           jobId = (await acceptDirectImageRequest(family, payload, options.requestKey, {
             signal, resume: submitted,
@@ -178,16 +180,16 @@ function createBatchAnimaTransport() {
         } catch (error) {
           if (!(error instanceof DirectRequestRejected) || error.status !== 429) throw error
           submitted = false
-          report?.('队列暂满，等待空位…可点停止结束等待')
+          report?.(tComposablesPrompt('pbrunQueueFullWait'))
           await pause(5000, signal)
         }
       }
-      if (!jobId) throw new ApiClientError('队列持续繁忙，请稍后重试本项', { kind: 'http', status: 429 })
+      if (!jobId) throw new ApiClientError(tComposablesPrompt('pbrunQueueBusyRetry'), { kind: 'http', status: 429 })
       await options.onAccepted?.(jobId)
       const job = await waitForDirectImageJob(family, jobId, signal, {
         timeoutMs: 10 * 60 * 1000,
-        update: job => report?.(job.status === 'queued' ? '已接收，等待生成…' : '正在生成…'),
-        reconnecting: () => report?.('连接暂时中断，正在重连同一任务…'),
+        update: job => report?.(job.status === 'queued' ? tComposablesPrompt('pbrunQueuedWaiting') : tComposablesPrompt('pbrunGenerating')),
+        reconnecting: () => report?.(tComposablesPrompt('pbrunReconnectingSame')),
       })
       const blob = await fetchResultImage(job.resultUrl, signal)
       const metadata = metadataFromJob(job, request, selected === 'krea2' ? 'krea2' : 'anima')
@@ -208,7 +210,7 @@ async function recoverBatchTask(input: BatchDrawRunnerInput): Promise<{ taskId: 
 
 /** Only a definite rejection or runtime-settled failure permits a later new attempt. */
 async function batchFailure(input: BatchDrawRunnerInput, error: unknown, runtimeOwned: boolean): Promise<BatchDrawRunnerResult> {
-  const message = error instanceof Error ? error.message : '生成状态暂时无法核对'
+  const message = error instanceof Error ? error.message : tComposablesPrompt('pbrunStatusUnverifiable')
   if (error instanceof TaskSubmissionRejected && error.requestKey === input.requestKey) return { ok: false, cancelled: error.code === 'TASK_REQUEST_CANCELLED', error: message }
   if (error instanceof DirectRequestRejected) return { ok: false, cancelled: error.code === 'IMAGE_REQUEST_CANCELLED', error: message }
   if (!runtimeOwned) {
@@ -281,7 +283,7 @@ export function usePromptBatchRunners(deps: PromptBatchRunnersDeps) {
   let planOwner: { repository: typeof artworkRepository; authority: string; owner?: TempResultOwner } = { repository: artworkRepository, authority: batchSaveAuthority() }
   const checkPlanOwner = () => {
     planOwner.owner ??= tempResultOwner()
-    if (!ownsPendingSave(planOwner)) throw new Error('批次所属作品库已变化，请回到原工作区继续；原计划未写入其他资料库')
+    if (!ownsPendingSave(planOwner)) throw new Error(tComposablesPrompt('pbrunPlanRepoChanged'))
   }
   const batchStorage = createBatchDrawPlanStorage()
   const batchDraw = useBatchDraw({
@@ -290,7 +292,7 @@ export function usePromptBatchRunners(deps: PromptBatchRunnersDeps) {
       async write(plan) { checkPlanOwner(); await batchStorage.write(plan) },
       async clear() { checkPlanOwner(); await batchStorage.clear() },
       read() {
-        if (planOwner.repository !== artworkRepository || planOwner.authority !== batchSaveAuthority()) throw new Error('批次资料来源已更换，请回到原工作区读取计划')
+        if (planOwner.repository !== artworkRepository || planOwner.authority !== batchSaveAuthority()) throw new Error(tComposablesPrompt('pbrunPlanSourceChanged'))
         const plan = batchStorage.read()
         planOwner.owner = plan?.owner
         if (plan?.version === 1) plan.jobs.forEach(job => { if (pendingSaves.has(job.requestKey)) { job.pendingImage = true; job.status = 'unknown' } })
@@ -298,7 +300,7 @@ export function usePromptBatchRunners(deps: PromptBatchRunnersDeps) {
       },
     },
     prepare: input => {
-      if (!recipe) throw new Error('批次参数快照尚未准备')
+      if (!recipe) throw new Error(tComposablesPrompt('pbrunSnapshotNotReady'))
       return clone(recipe.prepare(input)) as unknown as Record<string, unknown>
     },
     onFlash: (message) => pb.flash(message),
@@ -306,8 +308,8 @@ export function usePromptBatchRunners(deps: PromptBatchRunnersDeps) {
       try { checkPlanOwner() }
       catch (error) { return { ok: false, unresolved: true, error: error instanceof Error ? error.message : String(error) } }
       const plan = readPreparedBatch(input.snapshot)
-      if (!plan) return { ok: false, unresolved: input.reconnect, error: '原批次参数快照不可用；请核对任务中心中的原任务。' }
-      if (hasRuntimeTasks() !== batchDraw.runtimeOwned()) return { ok: false, unresolved: true, error: '原批次生成环境已改变，请恢复原工作区后核对任务。' }
+      if (!plan) return { ok: false, unresolved: input.reconnect, error: tComposablesPrompt('pbrunSnapshotUnavailable') }
+      if (hasRuntimeTasks() !== batchDraw.runtimeOwned()) return { ok: false, unresolved: true, error: tComposablesPrompt('pbrunEnvChanged') }
       const saved = pendingSaves.get(input.requestKey)
       if (saved) return persistBatchArtwork(input, saved, pb.commitHistoryEntry)
       const owner = { ...planOwner, runtimeOwned: batchDraw.runtimeOwned() }
@@ -316,7 +318,7 @@ export function usePromptBatchRunners(deps: PromptBatchRunnersDeps) {
         if (input.pendingCommit) {
           const blob = await owner.repository.getImage(input.pendingCommit.entry.image_id!, input.signal)
           checkPlanOwner()
-          if (!blob?.size) return { ok: false, unresolved: true, error: '原入册图片暂不可读，原记录与媒体身份已保留；不会重新生成' }
+          if (!blob?.size) return { ok: false, unresolved: true, error: tComposablesPrompt('pbrunImageUnreadable') }
           return save({ kind: 'image', entry: { ...input.pendingCommit.entry, blob, pendingCommit: input.pendingCommit } })
         }
         if (input.reconnect && batchDraw.runtimeOwned()) {
@@ -324,8 +326,8 @@ export function usePromptBatchRunners(deps: PromptBatchRunnersDeps) {
           return save({ kind: 'task', taskId: result.taskId })
         }
         if (plan.engine === 'sd') {
-          if (!input.reconnect) return { ok: false, error: 'SD 新生成已退役；仅核对原批次中已接收的任务。' }
-          if (input.reconnect && !input.taskId) return { ok: false, unresolved: true, error: '当前生成环境未提供可恢复的 SD 接收编号；请核对原任务，本批不会重新提交。' }
+          if (!input.reconnect) return { ok: false, error: tComposablesPrompt('pbrunSdRetiredReconnect') }
+          if (input.reconnect && !input.taskId) return { ok: false, unresolved: true, error: tComposablesPrompt('pbrunSdNoRecoverId') }
           let generationError: unknown
           const url = await runJob(plan.job, {
             disableLora: plan.disableLora, requestKey: input.requestKey, signal: input.signal,
@@ -333,10 +335,10 @@ export function usePromptBatchRunners(deps: PromptBatchRunnersDeps) {
             onError: error => { generationError = error },
             onAccepted: task => input.accepted(task.taskId),
           })
-          if (!url) return batchFailure(input, generationError || new Error(sd.errorMsg.value || 'SD 生成失败'), batchDraw.runtimeOwned())
+          if (!url) return batchFailure(input, generationError || new Error(sd.errorMsg.value || tComposablesPrompt('pbrunSdFailed')), batchDraw.runtimeOwned())
           input.signal.throwIfAborted()
           const response = await runtimeFetch(url, { cache: 'no-store', signal: input.signal })
-          if (!response.ok || !response.headers.get('content-type')?.startsWith('image/')) throw new Error('成片响应不是图片')
+          if (!response.ok || !response.headers.get('content-type')?.startsWith('image/')) throw new Error(tComposablesPrompt('pbrunNotImageResponse'))
           const blob = await response.blob()
           return save({
             kind: 'image', entry: {
@@ -376,16 +378,16 @@ export function usePromptBatchRunners(deps: PromptBatchRunnersDeps) {
   async function onBatchStart(payload: { sceneIds: string[]; count: number }) {
     startError.value = ''
     if (batchDraw.running.value || batchDraw.resetting.value) return
-    if (batchDraw.progress.value.unresolved) return rejectStart('请先核对本批已接收任务，再开启新计划。')
+    if (batchDraw.progress.value.unresolved) return rejectStart(tComposablesPrompt('pbrunCheckPendingFirst'))
     const captured = captureBatch('scene', payload.sceneIds)
     try {
       const scenes = captured.sceneTargets(payload.sceneIds)
-      if (!scenes.length) return rejectStart('所选场景没有可用的描述')
+      if (!scenes.length) return rejectStart(tComposablesPrompt('pbrunNoValidScenes'))
       const baseSeed = captured.selectedSeed()
       planOwner = { repository: artworkRepository, authority: batchSaveAuthority(), owner: tempResultOwner() }
       // The persisted transport lane is Anima; each prepared recipe retains its Anima/Krea family.
       const previousJobs = batchDraw.jobs.value
-      await batchDraw.start(scenes, payload.count, baseSeed, '个场景', { engine: 'anima', runtimeOwned: hasRuntimeTasks() })
+      await batchDraw.start(scenes, payload.count, baseSeed, tComposablesPrompt('pbrunUnitScenes'), { engine: 'anima', runtimeOwned: hasRuntimeTasks() })
       return batchDraw.jobs.value !== previousJobs
     } finally {
       // Resume/retry use prepared job snapshots, not the captured catalog/editor graph.
@@ -397,17 +399,17 @@ export function usePromptBatchRunners(deps: PromptBatchRunnersDeps) {
   async function onBatchStartCharacters(payload: { characterIds: string[]; count: number; basePrompt?: string }) {
     startError.value = ''
     if (batchDraw.running.value || batchDraw.resetting.value) return
-    if (batchDraw.progress.value.unresolved) return rejectStart('请先核对本批已接收任务，再开启新计划。')
+    if (batchDraw.progress.value.unresolved) return rejectStart(tComposablesPrompt('pbrunCheckPendingFirst'))
     const captured = captureBatch('character', payload.characterIds)
     try {
       let targets: ReturnType<typeof captured.characterTargets>
       try { targets = captured.characterTargets(payload.characterIds, payload.basePrompt) }
       catch (error) { return rejectStart(error instanceof Error ? error.message : String(error)) }
-      if (!targets.length) return rejectStart('所选角色无效')
+      if (!targets.length) return rejectStart(tComposablesPrompt('pbrunInvalidChars'))
       const baseSeed = captured.selectedSeed()
       planOwner = { repository: artworkRepository, authority: batchSaveAuthority(), owner: tempResultOwner() }
       const previousJobs = batchDraw.jobs.value
-      await batchDraw.start(targets, payload.count, baseSeed, '位角色', { engine: 'anima', runtimeOwned: hasRuntimeTasks() })
+      await batchDraw.start(targets, payload.count, baseSeed, tComposablesPrompt('pbrunUnitChars'), { engine: 'anima', runtimeOwned: hasRuntimeTasks() })
       return batchDraw.jobs.value !== previousJobs
     } finally {
       if (recipe === captured) recipe = undefined
@@ -424,6 +426,6 @@ export function usePromptBatchRunners(deps: PromptBatchRunnersDeps) {
     await batchDraw.retryFailed()
   }
 
-  useTrackedTask(() => ({ kind: 'batch', title: `批量出图 · ${batchDraw.progress.value.total} 张`, route: '/prompt-builder?taskCenter=batch', resultRoute: batchDraw.progress.value.succeeded ? '/gallery?batch=' + encodeURIComponent(String(batchDraw.jobs.value.filter(job => job.historyId != null).at(-1)?.historyId || '')) : undefined, status: batchDraw.running.value ? 'running' : !batchDraw.jobs.value.length ? 'idle' : batchDraw.progress.value.unresolved || batchDraw.progress.value.remaining ? 'interrupted' : batchDraw.progress.value.failed ? 'failed' : batchDraw.progress.value.cancelled ? 'cancelled' : 'succeeded', progress: batchDraw.progress.value.total ? batchDraw.progress.value.done / batchDraw.progress.value.total * 100 : null, message: `${batchDraw.jobs.value.find(job => job.status === 'running' || job.status === 'accepted')?.message || ''} ${batchDraw.progress.value.succeeded} 张成功 · ${batchDraw.progress.value.failed} 张失败 · ${batchDraw.progress.value.remaining} 张未执行 · ${batchDraw.progress.value.unresolved} 张待核对` }), { cancel: batchDraw.cancel, retry: () => batchDraw.progress.value.unresolved || batchDraw.progress.value.remaining ? batchDraw.resume() : onRetryFailed() })
+  useTrackedTask(() => ({ kind: 'batch', title: tComposablesPrompt('pbrunTaskTitle', { total: batchDraw.progress.value.total }), route: '/prompt-builder?taskCenter=batch', resultRoute: batchDraw.progress.value.succeeded ? '/gallery?batch=' + encodeURIComponent(String(batchDraw.jobs.value.filter(job => job.historyId != null).at(-1)?.historyId || '')) : undefined, status: batchDraw.running.value ? 'running' : !batchDraw.jobs.value.length ? 'idle' : batchDraw.progress.value.unresolved || batchDraw.progress.value.remaining ? 'interrupted' : batchDraw.progress.value.failed ? 'failed' : batchDraw.progress.value.cancelled ? 'cancelled' : 'succeeded', progress: batchDraw.progress.value.total ? batchDraw.progress.value.done / batchDraw.progress.value.total * 100 : null, message: tComposablesPrompt('pbrunTaskSummary', { status: batchDraw.jobs.value.find(job => job.status === 'running' || job.status === 'accepted')?.message || '', succeeded: batchDraw.progress.value.succeeded, failed: batchDraw.progress.value.failed, remaining: batchDraw.progress.value.remaining, unresolved: batchDraw.progress.value.unresolved }) }), { cancel: batchDraw.cancel, retry: () => batchDraw.progress.value.unresolved || batchDraw.progress.value.remaining ? batchDraw.resume() : onRetryFailed() })
   return { batchDraw, startError, onBatchStart, onBatchStartCharacters, onRetryFailed, pendingImage: pendingBatchImage }
 }

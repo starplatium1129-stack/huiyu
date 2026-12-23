@@ -4,7 +4,7 @@ import { VIDEO_SHOTS_DRAFT_KEY } from '@/utils/storageKeys'
 import type { captureStudioProjectRepository, StudioProjectSnapshot } from '@/storage/studioProjectRepository'
 
 // New shot titles become editable project content; preserve the established default in every UI language.
-export const freshShotTitle = (index: number): string => `镜头 ${index}`
+export const freshShotTitle = (index: number): string => `镜头 ${index}` // i18n-ignore: persisted editable default shot title in studio project DB
 
 async function importId(parts: unknown[]): Promise<string> {
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(parts)))
@@ -66,17 +66,17 @@ export async function importStoryboard(
     occurrences.set(provenance, occurrence + 1)
     const id = await importId(['storyboard', data.project.id, provenance, occurrence])
     if (existing.has(id)) continue
-    const title = `分镜 ${index + 1}`
+    const title = `分镜 ${index + 1}` // i18n-ignore: persisted editable default storyboard shot title in studio project DB
     let firstVersionId: string | undefined
     if (shot.imageId) {
       firstVersionId = await importId(['storyboard-frame', data.project.id, shot.imageId])
       if (!versions.has(firstVersionId)) {
         await repo.importAsset({
-          title: title + ' 首帧',
+          title: title + ' 首帧', // i18n-ignore: persisted editable default asset title in studio project DB
           kind: 'keyframe',
           mediaAlias: shot.imageId,
           versionId: firstVersionId,
-          source: { kind: 'file', name: '旧分镜首帧' },
+          source: { kind: 'file', name: '旧分镜首帧' }, // i18n-ignore: persisted source name metadata in studio project DB
         })
         versions.add(firstVersionId)
       }

@@ -1,6 +1,7 @@
 import { watchEffect } from 'vue'
 import { installNativeRouteTransitions } from './nativeRouteTransition'
 import { shellText } from '@/i18n/shell'
+import { preloadLocaleBooks, preloadRouteLocales, registerRouteLocalePreloader } from '@/i18n/runtime'
 import { routeTitle } from './routeTitle'
 import { useTaskCenter, approveTaskReload } from '@/composables/useTaskCenter'
 import { closeGlobalSearch } from '@/router/navigationRequests'
@@ -79,7 +80,7 @@ const router = createRouter({
         { path: 'moss-studio', redirect: to => ({ path: '/prompt-builder', query: { ...to.query, engine: 'moss' }, hash: to.hash }) },
         { path: 'video-studio',  name: 'video',         meta: { titleKey: 'video' }, component: () => import('@/views/VideoStudioView.vue') },
         { path: 'studio-projects', name: 'studio-projects', meta: { titleKey: 'projects' }, component: () => import('@/views/StudioProjectsView.vue') },
-        { path: 'chat',           name: 'chat',          meta: { titleKey: 'room' }, component: () => import('@/views/RoomRouteView.vue'), props: { page: 'chat', label: '角色房间' } },
+        { path: 'chat',           name: 'chat',          meta: { titleKey: 'room' }, component: () => import('@/views/RoomRouteView.vue'), props: { page: 'chat', label: '角色房间' } }, // i18n-ignore: unused legacy prop; RoomRouteView uses shellText(titleKey)
         { path: 'showcase',       name: 'showcase',      meta: { titleKey: 'navLookbook' }, component: () => import('@/views/ShowcaseView.vue') },
         { path: 'gallery',        name: 'gallery',       meta: { titleKey: 'navWorks' }, component: () => import('@/views/GalleryView.vue') },
         { path: 'character',      name: 'character',     meta: { titleKey: 'characters' }, component: () => import('@/views/CharacterView.vue') },
@@ -90,9 +91,9 @@ const router = createRouter({
       ]
     },
     // 桌宠与控制面板都有独立完整布局，不套 AppLayout。
-    { path: '/companion', name: 'companion', meta: { titleKey: 'companion' }, component: () => import('@/views/RoomRouteView.vue'), props: { page: 'companion', label: '桌面陪伴' } },
+    { path: '/companion', name: 'companion', meta: { titleKey: 'companion' }, component: () => import('@/views/RoomRouteView.vue'), props: { page: 'companion', label: '桌面陪伴' } }, // i18n-ignore: unused legacy prop; RoomRouteView uses shellText(titleKey)
     // 真双窗口：独立聊天窗（无 Live2D，严格 CSP，不进 LIVE2D_PATHS）
-    { path: '/companion-chat', name: 'companion-chat', meta: { titleKey: 'companionChat' }, component: () => import('@/views/RoomRouteView.vue'), props: { page: 'companion-chat', label: '陪伴聊天' } },
+    { path: '/companion-chat', name: 'companion-chat', meta: { titleKey: 'companionChat' }, component: () => import('@/views/RoomRouteView.vue'), props: { page: 'companion-chat', label: '陪伴聊天' } }, // i18n-ignore: unused legacy prop; RoomRouteView uses shellText(titleKey)
     { path: '/control', name: 'control', meta: { titleKey: 'control' }, component: () => import('@/views/ControlView.vue') }
   ],
   // 路由切换回到顶部；带 hash 时定位到锚点，浏览器前进/后退时还原原位置
@@ -130,9 +131,68 @@ const router = createRouter({
 })
 
 const ROOM_RESOURCE_PATHS = new Set(['/chat', '/companion', '/companion-chat'])
+registerRouteLocalePreloader('home', async locale => {
+  const [{ homeText }, { preloadDataDisplay }] = await Promise.all([
+    import('@/i18n/home'),
+    import('@/i18n/dataDisplay'),
+  ])
+  await Promise.all([preloadLocaleBooks([homeText], locale), preloadDataDisplay(locale)])
+})
+registerRouteLocalePreloader('control', async locale => {
+  const [{ tInferenceSettingsPanel }, { tInterrogateSetupPanel }, { preloadStudioCatalogL10n }] = await Promise.all([
+    import('@/i18n/inferenceSettingsPanel'),
+    import('@/i18n/interrogateSetupPanel'),
+    import('@/i18n/dataDisplay'),
+  ])
+  await Promise.all([preloadLocaleBooks([tInferenceSettingsPanel, tInterrogateSetupPanel], locale), preloadStudioCatalogL10n(locale)])
+})
+registerRouteLocalePreloader('scene', async locale => {
+  const { preloadDataDisplay, preloadProfileL10n } = await import('@/i18n/dataDisplay')
+  await Promise.all([preloadDataDisplay(locale), preloadProfileL10n(locale)])
+})
+registerRouteLocalePreloader('popular-scenes', async locale => {
+  const { preloadDataDisplay, preloadOutfitL10n, preloadBlueprintL10n } = await import('@/i18n/dataDisplay')
+  await Promise.all([preloadDataDisplay(locale), preloadOutfitL10n(locale), preloadBlueprintL10n(locale)])
+})
+registerRouteLocalePreloader('character', async locale => {
+  const { preloadDataDisplay, preloadProfileL10n } = await import('@/i18n/dataDisplay')
+  await Promise.all([preloadDataDisplay(locale), preloadProfileL10n(locale)])
+})
+registerRouteLocalePreloader('showcase', async locale => {
+  const { preloadDataDisplay, preloadProfileL10n } = await import('@/i18n/dataDisplay')
+  await Promise.all([preloadDataDisplay(locale), preloadProfileL10n(locale)])
+})
+registerRouteLocalePreloader('director', async locale => {
+  const {
+    preloadDataDisplay, preloadTagL10n, preloadOutfitL10n,
+    preloadProfileL10n, preloadBlueprintL10n, preloadStudioCatalogL10n,
+  } = await import('@/i18n/dataDisplay')
+  await Promise.all([
+    preloadDataDisplay(locale),
+    preloadTagL10n(locale),
+    preloadOutfitL10n(locale),
+    preloadProfileL10n(locale),
+    preloadBlueprintL10n(locale),
+    preloadStudioCatalogL10n(locale),
+  ])
+})
+for (const routeKey of ['video', 'lora'] as const) {
+  registerRouteLocalePreloader(routeKey, async locale => {
+    const { preloadDataDisplay, preloadStudioCatalogL10n } = await import('@/i18n/dataDisplay')
+    await Promise.all([preloadDataDisplay(locale), preloadStudioCatalogL10n(locale)])
+  })
+}
+registerRouteLocalePreloader('gallery', async locale => {
+  const [{ galleryAlbumsText }, { galleryOrganizationText }] = await Promise.all([
+    import('@/i18n/galleryAlbums'),
+    import('@/i18n/galleryOrganization'),
+  ])
+  await preloadLocaleBooks([galleryAlbumsText, galleryOrganizationText], locale)
+})
 // Start data and page imports together, without holding up route commitment.
 // The room panel owns history admission so an unloaded history is never writable.
 router.beforeEach((to, from) => {
+  if (typeof to.name === 'string') void preloadRouteLocales(to.name)
   if (!ROOM_RESOURCE_PATHS.has(to.path)) return
   if (from.matched.length && !hasUnifiedDocumentPolicy() && needsDocumentReload(from.path, to.path)) return
   void loadRoom(to.path.slice(1) as RoomPage, typeof to.query.character === 'string' ? to.query.character : '').catch(() => {})

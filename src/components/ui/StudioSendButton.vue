@@ -1,9 +1,10 @@
 <!-- Lucian UX/UI Prompt #005 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#005 -->
 <script setup lang="ts">
-import { nextTick, onActivated, onDeactivated, onScopeDispose, ref, watch } from 'vue'
+import { computed, nextTick, onActivated, onDeactivated, onScopeDispose, ref, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { useMotionPreference } from '@/composables/useMotionPreference'
 import { suppressAccidentalStop } from '@/utils/drawingFeedback'
+import { tUiControls } from '@/i18n/uiControls'
 
 const props = withDefaults(defineProps<{
   busy: boolean
@@ -20,9 +21,10 @@ const props = withDefaults(defineProps<{
   completed: false,
   context: 'chat',
   messageHost: null,
-  sendLabel: '发送消息',
-  stopLabel: '停止回复或语音',
 })
+
+const resolvedSendLabel = computed(() => props.sendLabel ?? tUiControls('sendMessage'))
+const resolvedStopLabel = computed(() => props.stopLabel ?? tUiControls('stopReplyOrVoice'))
 
 const emit = defineEmits<{ send: []; stop: [] }>()
 
@@ -124,7 +126,7 @@ onScopeDispose(deactivate)
     :data-feedback="feedback"
     :data-reduced-motion="reduced"
     :disabled="!busy && disabled"
-    :aria-label="busy ? stopLabel : sendLabel"
+    :aria-label="busy ? resolvedStopLabel : resolvedSendLabel"
     @click="handleClick"
   >
     <span class="u005-idle" aria-hidden="true"><ArchiveIcon name="send" /></span>

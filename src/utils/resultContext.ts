@@ -8,6 +8,7 @@ import { parseReferenceInput, readArtworkCastSnapshot } from './promptBuilderPer
 import { normalizeDirectorSources } from './promptPrimitives'
 import { readStoryOrigin } from '@/utils/artworkNavigation'
 import type { StoryOrigin } from '@/types/scene'
+import { tUtilsDrawing } from '../i18n/utilsDrawing.ts'
 
 /** 页面适配传入当前需要的创作字段；普通对象即可，不要求 Store/Pinia。 */
 export interface ResultContextInput {
@@ -53,7 +54,7 @@ export function captureResultContext(pb: ResultContextInput, kreaStyleRecipeId?:
     ? pb.popularCharacters?.find(character => character.id === subject.characterId)?.displayName : null
   const sceneTitle = subject.kind === 'popular'
     ? (pb.sceneBlueprints?.find(scene => scene.id === subject.blueprintId)?.title
-      || (popularName ? popularName + ' 创作' : '热门角色作品'))
+      || (popularName ? tUtilsDrawing('resultPopularCreation', { name: popularName }) : tUtilsDrawing('resultPopularFallback')))
     : (pb.activeScene?.title ?? (pb.story ? pb.story.slice(0, 20) : null))
   return {
     characterId: subject.kind === 'popular' ? subject.characterId : '',

@@ -36,6 +36,7 @@ import { animaArtistTag } from '@/config/artistStyles'
 import { sceneDirectorSources } from '@/utils/promptPrimitives'
 import { CARD_SPRITE_EMOTIONS, type CardSpriteEmotion } from '@/utils/chatCardSprites'
 import type { CompanionChatImage } from '@/types/companion'
+import { tComposablesCompanionLazy } from '@/i18n/composablesCompanionLazy'
 
 interface CompanionImageArgs {
   character: string; description: string; visualDescription?: string; outfit?: string; mature?: boolean
@@ -49,10 +50,10 @@ function validateCompanionImageArgs(args: CompanionImageArgs, reference: boolean
     || typeof args.description !== 'string' || !args.description.trim() || args.description.length > 1200
     || (args.outfit !== undefined && (typeof args.outfit !== 'string' || !args.outfit.trim() || args.outfit.length > 100))
     || (args.mature !== undefined && typeof args.mature !== 'boolean')
-    || (args.visualDescription !== undefined && (typeof args.visualDescription !== 'string' || args.visualDescription.length > 8000))) throw new Error('绘图参数无效，请重新描述角色与画面')
+    || (args.visualDescription !== undefined && (typeof args.visualDescription !== 'string' || args.visualDescription.length > 8000))) throw new Error(tComposablesCompanionLazy('drawArgsInvalid'))
   const visual = args.visualDescription?.trim() || ''
-  if (visual && !plainEnglish(visual)) throw new Error('画面描述需要使用英文，请让桌宠重新整理描述')
-  if (!reference && !visual) throw new Error('缺少英文画面描述，请让桌宠重新整理描述')
+  if (visual && !plainEnglish(visual)) throw new Error(tComposablesCompanionLazy('visualMustBeEnglish'))
+  if (!reference && !visual) throw new Error(tComposablesCompanionLazy('visualMissingEnglish'))
 }
 
 /** A detached compiler input: generating in chat never changes the workbench's handwritten draft. */
@@ -61,12 +62,12 @@ function companionPromptDraft(pb: ReturnType<typeof usePromptBuilderStore>, args
   const studio = args.character === 'nene' || args.character === 'natsume'
   const character = studio ? null : findCharacter(pb.popularCharacters, args.character)
   const unbound = !studio && !character && args.allowUnbound === true
-  if (!studio && !character && !unbound) throw new Error('该桌宠尚未绑定工作台角色，请先补齐角色配置')
+  if (!studio && !character && !unbound) throw new Error(tComposablesCompanionLazy('companionUnboundCharacter'))
   const requestedOutfit = args.outfit?.trim() || 'default'
   const outfit = character ? requestedOutfit === 'default' ? defaultOutfit(character)
     : findOutfit(character, requestedOutfit) || character.outfits.find(item => item.name === requestedOutfit) : null
-  if (character && !outfit) throw new Error('这套服装未在当前角色目录中找到，请选择已配置的服装')
-  if ((studio || unbound) && requestedOutfit !== 'default' && !/^[a-z0-9_ -]+$/i.test(requestedOutfit)) throw new Error('工作室角色服装需要使用英文服装词条')
+  if (character && !outfit) throw new Error(tComposablesCompanionLazy('outfitNotFoundInCatalog'))
+  if ((studio || unbound) && requestedOutfit !== 'default' && !/^[a-z0-9_ -]+$/i.test(requestedOutfit)) throw new Error(tComposablesCompanionLazy('studioOutfitMustBeEnglish'))
   const matureTokens = new Set(pb.tags.filter(tag => tag.cat === 'Mature').map(tag => normalizeKey(tag.en)))
   const visual = args.visualDescription?.trim() || (plainEnglish(args.description) ? args.description.trim() : '')
   const mature = args.mature === true || requestedOutfit === 'nsfw_nude'
@@ -113,8 +114,8 @@ function companionPromptDraft(pb: ReturnType<typeof usePromptBuilderStore>, args
   if (state.family === 'anima' && !pb.artistStyleIds.length) {
     for (const tag of inferred.styleTags) draft.manualTags.add(animaArtistTag(tag))
   }
-  if (!merged.accepted.length && !referenceOutfit.length) throw new Error('参考图没有可安全采用的服装、姿势或背景词条，请重新提供图片或描述')
-  report?.(`已反推参考图并采用 ${merged.accepted.length + referenceOutfit.filter(tag => !merged.accepted.includes(tag)).length} 个画面词条，人物身份跟随 ${character?.displayName || (char === 'nene' ? '宁宁' : '夏目')}`)
+  if (!merged.accepted.length && !referenceOutfit.length) throw new Error(tComposablesCompanionLazy('refImageNoUsableTags'))
+  report?.(tComposablesCompanionLazy('refImageTagsAdopted', { count: merged.accepted.length + referenceOutfit.filter(tag => !merged.accepted.includes(tag)).length, name: character?.displayName || (char === 'nene' ? tComposablesCompanionLazy('charNene') : tComposablesCompanionLazy('charNatsume')) }))
   return referenceOutfit.length ? { ...draft, outfitOverride: { tokens: referenceOutfit, replaced: outfit?.name ?? null } } : draft
 }
 
@@ -126,7 +127,7 @@ interface CompanionImageResult {
 async function prepare(args: CompanionImageArgs, options: { referenceImage?: string | Readonly<MediaSource>; signal: AbortSignal; report?: (message: string) => void }): Promise<AnimaSubmission> {
   const { signal, report } = options
   const pb = usePromptBuilderStore()
-  report?.('正在读取工作台的绘图设置…')
+  report?.(tComposablesCompanionLazy('readingStudioDrawSettings'))
   const [, status] = await Promise.all([
     Promise.all([chatProfile.refresh(), pb.dataReady ? Promise.resolve() : pb.loadData()]),
     apiClient.request<AnimaStatusResponse>('/api/creative/status', { cache: 'no-store', cachePolicy: 'bypass', timeoutMs: 10_000, signal, validate: value => value.ok === true }),
@@ -138,8 +139,8 @@ async function prepare(args: CompanionImageArgs, options: { referenceImage?: str
   const models = (status.models || []).filter(model => model.family === family)
   const desired = saved?.modelId || (family === 'anima' ? settingsRepository.get(STARTER_MODEL_SETTING) : null)
   const model = desired ? models.find(item => item.id === desired) : models.find(item => item.available !== false)
-  if (!model || model.available === false) throw new Error('工作台选中的绘图模型尚未准备好，请先到绘图页准备模型')
-  if (!status.online && status.managedStartAvailable !== true) throw new Error('绘图服务尚未连接，请先到控制面板连接绘图服务')
+  if (!model || model.available === false) throw new Error(tComposablesCompanionLazy('studioModelNotReady'))
+  if (!status.online && status.managedStartAvailable !== true) throw new Error(tComposablesCompanionLazy('drawServiceNotConnected'))
   state.models = models; state.loras = status.loras || []; state.styleLoras = status.styleLoras || []
   state.modelId = model.id; state.provider = status.provider === 'native' ? 'native' : 'comfy'
   if (!saved) {
@@ -168,20 +169,20 @@ async function prepare(args: CompanionImageArgs, options: { referenceImage?: str
   if (state.loraId) {
     await useSceneStore().loadLoraCatalog()
     signal.throwIfAborted()
-    if (!pb.loraMeta.some(meta => meta.id === state.loraId || meta.name === state.loraId)) throw new Error('角色 LoRA 的提示词资料尚未准备好，请先在绘图页重新读取模型资料')
+    if (!pb.loraMeta.some(meta => meta.id === state.loraId || meta.name === state.loraId)) throw new Error(tComposablesCompanionLazy('charLoraMetaNotReady'))
   }
   if (args.noArtist) Object.assign(state, kreaStyleState([]), { kreaStyleRecipeId: '' })
   for (const row of kreaStylesFromState(state)) {
-    if (!state.styleLoras.some(style => style.id === row.id && style.available !== false)) throw new Error(`风格 LoRA ${row.id} 尚未准备好，请在绘图页重新选择`)
+    if (!state.styleLoras.some(style => style.id === row.id && style.available !== false)) throw new Error(tComposablesCompanionLazy('styleLoraNotReady', { id: row.id }))
   }
-  const inferred = options.referenceImage ? (report?.('正在反推参考图片的服装、姿势与背景…'), await interrogateImage(options.referenceImage, signal)) : undefined
+  const inferred = options.referenceImage ? (report?.(tComposablesCompanionLazy('interrogatingRefImage')), await interrogateImage(options.referenceImage, signal)) : undefined
   signal.throwIfAborted()
   const draft = companionPromptDraft(pb, args, state, inferred, report)
   const engine = ref(family), modelId = ref(state.modelId), loraId = ref(state.loraId)
   const assembly = useUnifiedPromptAssembly(draft, ref(''), engine, modelId, loraId, ref(state.kreaStyleRecipeId))
   const request = buildAnimaRequest({ subject: draft.subject, char: draft.char, state, profile: assembly.modelProfile.value,
     prompt: assembly.positivePrompt.value, negative: assembly.negativePrompt.value })
-  if (!request.prompt.trim()) throw new Error('没有可生成的画面描述，请补充描述后再试')
+  if (!request.prompt.trim()) throw new Error(tComposablesCompanionLazy('emptyVisualPrompt'))
   if (state.provider === 'native') {
     const blocked = nativeAnimaRequestBlocker(state.models, request)
     if (blocked) throw new Error(blocked)
@@ -204,9 +205,9 @@ export async function generateCompanionImage(args: CompanionImageArgs, options: 
   character: string; referenceImage?: () => Promise<string | Readonly<MediaSource> | undefined>
   signal: AbortSignal; report?: (message: string) => void
 }): Promise<CompanionImageResult> {
-  if (!isLocalStudioHost()) throw new Error('桌宠绘图工具仅限本机直连使用')
+  if (!isLocalStudioHost()) throw new Error(tComposablesCompanionLazy('companionDrawLocalOnly'))
   const slot = runtimeTaskDraftSlot(COMPANION_IMAGE_REQUEST_KEY)
-  if (companionImageBusy.value) throw new Error('桌宠正在处理上一张图片，请等待完成或先停止')
+  if (companionImageBusy.value) throw new Error(tComposablesCompanionLazy('companionDrawBusyPrev'))
   options.signal.throwIfAborted()
   companionImageBusy.value = true
   syncCompanionImageReceipt()
@@ -216,11 +217,11 @@ export async function generateCompanionImage(args: CompanionImageArgs, options: 
   let confirmedStop: string | undefined
   let labels = [options.character, args.character, args.description]
   const checkOwner = () => {
-    if (slot !== runtimeTaskDraftSlot(COMPANION_IMAGE_REQUEST_KEY)) throw new Error('绘图所属工作区已变化，请回到原连接')
+    if (slot !== runtimeTaskDraftSlot(COMPANION_IMAGE_REQUEST_KEY)) throw new Error(tComposablesCompanionLazy('drawWorkspaceChanged'))
     if (draft) assertRequestOwner(draft, true)
-    else if (!preparingOwner || !sameTempResultOwner(preparingOwner)) throw new Error('绘图准备所属工作区已变化，请回到原连接')
+    else if (!preparingOwner || !sameTempResultOwner(preparingOwner)) throw new Error(tComposablesCompanionLazy('drawPrepWorkspaceChanged'))
   }
-  const recoveryPlace = getDesktopWindowRole() === 'companion' ? '桌宠设置的「更多」页' : '任务中心'
+  const recoveryPlace = getDesktopWindowRole() === 'companion' ? tComposablesCompanionLazy('recoveryCompanionMore') : tComposablesCompanionLazy('recoveryTaskCenter')
   const forget = async () => { if (draft) await clearRequestDraft(slot, draft) }
   const requestCancel = () => {
     // Leaving, switching characters and observation timeouts do not cancel execution.
@@ -242,15 +243,15 @@ export async function generateCompanionImage(args: CompanionImageArgs, options: 
       resumed = true
       checkOwner()
       const saved: unknown = JSON.parse(draft.signature || 'null')
-      if (!Array.isArray(saved) || saved.length !== 3 || !saved.every(value => typeof value === 'string')) throw new Error('原聊天图片身份无法读取，已保留记录')
+      if (!Array.isArray(saved) || saved.length !== 3 || !saved.every(value => typeof value === 'string')) throw new Error(tComposablesCompanionLazy('chatImageIdentityUnreadable'))
       labels = saved
-      if (labels[0] !== options.character) throw new Error('上一张图片仍待核对，请回到原角色对话继续绘图；不会另起任务')
-      options.report?.('正在恢复上一张图片；本次新要求尚未提交…')
+      if (labels[0] !== options.character) throw new Error(tComposablesCompanionLazy('prevImagePendingCheck'))
+      options.report?.(tComposablesCompanionLazy('recoveringPrevImage'))
     } else {
       validateCompanionImageArgs(args, Boolean(options.referenceImage))
       const referenceImage = await options.referenceImage?.()
       signal.throwIfAborted()
-      if (typeof referenceImage === 'string' && !/^data:image\/(png|jpeg|webp);base64,/.test(referenceImage)) throw new Error('参考图片引用无效，请重新发送图片')
+      if (typeof referenceImage === 'string' && !/^data:image\/(png|jpeg|webp);base64,/.test(referenceImage)) throw new Error(tComposablesCompanionLazy('refImageInvalid'))
       if (referenceImage && typeof referenceImage !== 'string') assertWorkspaceMediaAuthority(referenceImage.authority)
       const submission = await prepare(args, { ...options, signal, referenceImage })
       signal.throwIfAborted(); checkOwner()
@@ -262,20 +263,20 @@ export async function generateCompanionImage(args: CompanionImageArgs, options: 
     let task: TaskRecord
     if (draft.submitted) {
       const existing = await getRuntimeTaskByKey(draft.key, signal)
-      if (!existing) throw new Error(`原请求接收状态尚未确认，请先在${recoveryPlace}核对；不会重复生成`)
+      if (!existing) throw new Error(tComposablesCompanionLazy('origRequestUnconfirmedCheckFirst', { place: recoveryPlace }))
       task = existing
     } else {
       draft.submitted = true
       await writeRequestDraft(slot, draft)
       signal.throwIfAborted(); checkOwner()
-      options.report?.('正在提交绘图任务…')
+      options.report?.(tComposablesCompanionLazy('submittingDrawTask'))
       try {
         task = await submitRuntimeTask(draft.submission.family === 'krea2' ? 'creative' : 'anima',
           animaRequestPayload(draft.submission.request), draft.key, draft.submission.context as Record<string, unknown>, { signal, onSubmitting: checkOwner })
       } catch (error) {
         if (!signal.aborted && error instanceof TaskSubmissionRejected && error.requestKey === draft.key) await forget()
         if (getDesktopWindowRole() === 'companion' && error instanceof Error && 'code' in error && error.code === 'TASK_ACCEPTANCE_UNKNOWN') {
-          throw new Error(`原请求接收状态尚未确认，请在${recoveryPlace}核对；不会重复生成。`, { cause: error })
+          throw new Error(tComposablesCompanionLazy('origRequestUnconfirmedCheck', { place: recoveryPlace }), { cause: error })
         }
         throw error
       }
@@ -291,7 +292,7 @@ export async function generateCompanionImage(args: CompanionImageArgs, options: 
     checkCompanionImageTask(draft, done)
     draft.resultId = done.taskId
     await writeRequestDraft(slot, draft)
-    options.report?.('图片已生成，正在保存到作品册…')
+    options.report?.(tComposablesCompanionLazy('imageGeneratedSavingGallery'))
     let imageId = done.resultRefs.find(output => output.index === 0)?.alias
     let artworkId: string | undefined
     try {
@@ -299,22 +300,23 @@ export async function generateCompanionImage(args: CompanionImageArgs, options: 
       imageId = artwork.image_id; artworkId = String(artwork.id)
     } catch {
       signal.throwIfAborted(); checkOwner()
-      options.report?.('作品册保存尚未确认；先将原任务结果送回对话…')
+      options.report?.(tComposablesCompanionLazy('gallerySaveUnconfirmedSendingBack'))
     }
     signal.throwIfAborted(); checkOwner()
     return { taskId: done.taskId, resultPath: runtimeResultPath(done), imageId, artworkId,
       character: labels[1], description: labels[2],
-      output: (resumed ? '已找回上次图片，本次新要求尚未提交。' : '')
-        + (artworkId ? '图片已生成，并保存到作品册。' : '图片已生成，原图已送回对话。作品册保存尚未确认。') }
+      output: (resumed ? tComposablesCompanionLazy('recoveredPrevImageNotSubmitted') : '')
+        + (artworkId ? tComposablesCompanionLazy('imageGeneratedSavedGallery') : tComposablesCompanionLazy('imageGeneratedGalleryUnconfirmed')) }
   } catch (error) {
     if (signal.aborted) {
       requestCancel()
       if (draft && !draft.submitted) await forget()
       if (cancellation) {
         try { await cancellation }
-        catch { throw new Error(`已停止等待，但取消状态尚未确认，请到${recoveryPlace}核对原任务`) }
+        catch { throw new Error(tComposablesCompanionLazy('stoppedWaitCancelUnconfirmed', { place: recoveryPlace })) }
       }
-      throw new DOMException('已停止查看，原图片请求身份仍会在下次绘图时核对', 'AbortError')
+      // i18n-ignore: internal AbortError reason
+    throw new DOMException('已停止查看，原图片请求身份仍会在下次绘图时核对', 'AbortError')
     }
     if (error instanceof AcceptedTaskTerminalError && error.taskId === confirmedStop && !draft?.resultId) await forget()
     throw error
@@ -329,7 +331,7 @@ const EXCLUDE_SPRITE_TAG_PATTERN = /\b(smile|grin|blush|shy|cry|tears|sad|angry|
 
 export async function inferCardAppearanceTags(avatarUrl: string, signal: AbortSignal): Promise<string> {
   if (!avatarUrl || avatarUrl.endsWith('/logo.svg')) {
-    throw new Error('当前角色卡没有可用的参考头像，请手动填写英文外观特征。')
+    throw new Error(tComposablesCompanionLazy('cardNoReferenceAvatar'))
   }
   const result = await interrogateImage(avatarUrl, signal)
   const filtered = result.tags
@@ -337,7 +339,7 @@ export async function inferCardAppearanceTags(avatarUrl: string, signal: AbortSi
     .filter(tag => tag && !EXCLUDE_SPRITE_TAG_PATTERN.test(tag))
     .slice(0, 18)
   if (!filtered.length) {
-    throw new Error('未能从头像中提取外观词条，请手动填写英文外观特征（例如 silver hair, violet eyes）。')
+    throw new Error(tComposablesCompanionLazy('failedExtractAppearanceFromAvatar'))
   }
   return filtered.join(', ')
 }
@@ -353,19 +355,19 @@ export async function generateCardEmotionSprite(options: {
 }): Promise<CompanionChatImage> {
   const { cardId, cardName, catalogId, appearanceTags, emotion, signal, onProgress } = options
   const meta = CARD_SPRITE_EMOTIONS.find(item => item.id === emotion)
-  if (!meta) throw new Error('未知的表情差分类型')
+  if (!meta) throw new Error(tComposablesCompanionLazy('unknownExpressionType'))
   const targetCharacter = catalogId || cardId
   const unbound = !catalogId && cardId !== 'nene' && cardId !== 'natsume'
   const tags = appearanceTags.trim()
   if (unbound && !tags) {
-    throw new Error('这张角色卡未绑定素材库角色，请先点击“自动反推外观”或填写英文外观词条。')
+    throw new Error(tComposablesCompanionLazy('cardUnboundAutoInterrogateFirst'))
   }
   const visualDescription = [tags, meta.prompt].filter(Boolean).join(', ')
-  onProgress?.(`正在生成「${meta.label}」差分立绘…`)
+  onProgress?.(tComposablesCompanionLazy('generatingExpressionSprite', { label: meta.label }))
   const result = await generateCompanionImage(
     {
       character: targetCharacter,
-      description: `${cardName} ${meta.label} 表情立绘`,
+      description: tComposablesCompanionLazy('expressionSpriteDesc', { cardName, label: meta.label }),
       visualDescription,
       allowUnbound: unbound,
       noArtist: true,
@@ -379,7 +381,7 @@ export async function generateCardEmotionSprite(options: {
   await acknowledgeCompanionImage(result.taskId)
   return {
     path: result.resultPath,
-    name: `${cardName} · ${meta.label}立绘`,
+    name: tComposablesCompanionLazy('expressionSpriteName', { cardName, label: meta.label }),
     taskId: result.taskId,
     ...(result.imageId ? { imageId: result.imageId } : {}),
     ...(result.artworkId ? { artworkId: result.artworkId } : {}),
@@ -401,7 +403,7 @@ export async function generateCardSpriteSet(options: {
     options.signal.throwIfAborted()
     const emotion = options.emotions[index]
     const meta = CARD_SPRITE_EMOTIONS.find(item => item.id === emotion)
-    options.onProgress?.(`正在生成 ${meta?.label || emotion}（${index + 1}/${options.emotions.length}）…`)
+    options.onProgress?.(tComposablesCompanionLazy('generatingExpressionProgress', { label: meta?.label || emotion, current: index + 1, total: options.emotions.length }))
     const image = await generateCardEmotionSprite({
       cardId: options.cardId,
       cardName: options.cardName,

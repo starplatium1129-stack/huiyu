@@ -10,6 +10,7 @@ import {
   GAZE_AND_EYE_DETAIL_TOKENS,
   QUALITY_TOKENS,
 } from './promptPolicy.ts'
+import { tUtilsDrawing } from '../i18n/utilsDrawing.ts'
 
 /**
  * 反推词条合并器（2026-08-29，随机灵感/反推优化）。
@@ -48,11 +49,11 @@ interface IdentityDomain {
 }
 
 const IDENTITY_DOMAINS: IdentityDomain[] = [
-  { name: 'hairColor', label: '发色', test: key => HAIR_COLOR_RE.test(key) },
-  { name: 'eyeColor', label: '瞳色', test: key => EYE_COLOR_RE.test(key) },
-  { name: 'hairStyle', label: '发型', test: key => HAIR_STYLE_RE.test(key) },
-  { name: 'hairLength', label: '发长', test: key => HAIR_LENGTH_RE.test(key) },
-  { name: 'subjectCount', label: '主体数量', test: key => SUBJECT_COUNT_RE.test(key) },
+  { name: 'hairColor', get label() { return tUtilsDrawing('imDomainHairColor') }, test: key => HAIR_COLOR_RE.test(key) },
+  { name: 'eyeColor', get label() { return tUtilsDrawing('imDomainEyeColor') }, test: key => EYE_COLOR_RE.test(key) },
+  { name: 'hairStyle', get label() { return tUtilsDrawing('imDomainHairStyle') }, test: key => HAIR_STYLE_RE.test(key) },
+  { name: 'hairLength', get label() { return tUtilsDrawing('imDomainHairLength') }, test: key => HAIR_LENGTH_RE.test(key) },
+  { name: 'subjectCount', get label() { return tUtilsDrawing('imDomainSubjectCount') }, test: key => SUBJECT_COUNT_RE.test(key) },
 ]
 
 // ── 马赛克/打码/元数据与噪点词条：反推命中即自动过滤（2026-08-29 / 2026-09 优化） ─────────────
@@ -221,27 +222,27 @@ export function mergeInterrogatedTags(input: InterrogateMergeInput): Interrogate
       const incompatible = values.filter(value => !(domain.name === 'subjectCount'
         && ((key === 'solo' && ['1girl', '1boy'].includes(value)) || (value === 'solo' && ['1girl', '1boy'].includes(key)))))
       if (incompatible.length) {
-        conflict(key, domain.label, `${domain.label}与当前角色固有特征（${incompatible.slice(0, 3).join('、')}）冲突`)
+        conflict(key, domain.label, tUtilsDrawing('imIdentityConflict', { domain: domain.label, traits: incompatible.slice(0, 3).join(', ') }))
         continue
       }
     }
     const framing = resolveFramingMode(null, [key])
     if (framing) {
       const fixed = selectedFraming || [...occupied].map(value => resolveFramingMode(null, [value])).find(Boolean)
-      if (fixed && fixed !== framing) { conflict(key, '镜头', '景别与当前镜头或已采用词条冲突，已保留当前构图'); continue }
+      if (fixed && fixed !== framing) { conflict(key, tUtilsDrawing('imCameraDomain'), tUtilsDrawing('imCameraFramingConflict')); continue }
     }
 
     // ── 镜头可见性：特写镜头下不可见脚部/鞋袜部件 ──
     const currentFraming = selectedFraming || [...occupied].map(value => resolveFramingMode(null, [value])).find(Boolean)
     if (currentFraming === 'close' && FOOTWEAR_AND_LEG_TOKENS.has(key)) {
-      conflict(key, '镜头可见性', '特写镜头下脚部与鞋袜不可见，已自动忽略')
+      conflict(key, tUtilsDrawing('imCameraVisibilityDomain'), tUtilsDrawing('imCloseupFootwearIgnored'))
       continue
     }
 
     // ── 立绘纯色背景过滤：当前已有具体场景时，自动忽略立绘白底/纯色背景词以保护场景环境 ──
     const hasActiveScene = Boolean(input.sceneTokens && input.sceneTokens.length > 0)
     if (hasActiveScene && STANDALONE_BG_TAGS.has(key)) {
-      conflict(key, '场景背景', '当前已选具体场景，已自动忽略参考图立绘留白背景')
+      conflict(key, tUtilsDrawing('imSceneBgDomain'), tUtilsDrawing('imBlankBgIgnored'))
       continue
     }
 
@@ -260,32 +261,32 @@ export function mergeInterrogatedTags(input: InterrogateMergeInput): Interrogate
 
     // ── 视线与闭眼：只替换可移除的手动词条，保留固定场景约束 ──
     if (CLOSED_EYES_TOKENS.has(key) && hasRemainingConflict(token => GAZE_AND_EYE_DETAIL_TOKENS.has(token))) {
-      conflict(key, '眼神', '闭眼状态与当前角色/场景设定的直视镜头冲突')
+      conflict(key, tUtilsDrawing('imGazeDomain'), tUtilsDrawing('imClosedEyesConflict'))
       continue
     }
     if (GAZE_AND_EYE_DETAIL_TOKENS.has(key) && hasRemainingConflict(token => CLOSED_EYES_TOKENS.has(token))) {
-      conflict(key, '眼神', '眼神细节与当前闭眼状态冲突')
+      conflict(key, tUtilsDrawing('imGazeDomain'), tUtilsDrawing('imEyeDetailConflict'))
       continue
     }
 
     // ── 赤脚与穿鞋：参考图穿戴优先，清理 manualTags 中的冲突旧词 ──
     if (BAREFOOT_TOKENS.has(key) && hasRemainingConflict(token => SHOE_TOKENS.has(token))
       && (input.replaceOutfit === false || [...protectedManual].some(token => SHOE_TOKENS.has(token)))) {
-      conflict(key, '穿戴状态', '赤脚与当前穿鞋状态冲突')
+      conflict(key, tUtilsDrawing('imWearDomain'), tUtilsDrawing('imBarefootConflict'))
       continue
     }
     if (SHOE_TOKENS.has(key) && hasRemainingConflict(token => BAREFOOT_TOKENS.has(token))) {
-      conflict(key, '穿戴状态', '穿鞋与当前赤脚状态冲突')
+      conflict(key, tUtilsDrawing('imWearDomain'), tUtilsDrawing('imShoesConflict'))
       continue
     }
 
     // ── 嘴部表情互斥 ──
     if (key === 'closed_mouth' && hasRemainingConflict(token => token === 'open_mouth')) {
-      conflict(key, '面部表情', '闭嘴与当前张嘴表情冲突')
+      conflict(key, tUtilsDrawing('imFaceDomain'), tUtilsDrawing('imClosedMouthConflict'))
       continue
     }
     if (key === 'open_mouth' && hasRemainingConflict(token => token === 'closed_mouth')) {
-      conflict(key, '面部表情', '张嘴与当前闭嘴表情冲突')
+      conflict(key, tUtilsDrawing('imFaceDomain'), tUtilsDrawing('imOpenMouthConflict'))
       continue
     }
 
@@ -293,13 +294,13 @@ export function mergeInterrogatedTags(input: InterrogateMergeInput): Interrogate
     if (hit) {
       if (hit.category === 'outfit') {
         if (incomingOutfit && incomingOutfit !== hit.group) {
-          conflict(key, hit.label, `反推结果包含多套服装，已优先采用「${incomingOutfit}」`)
+          conflict(key, hit.label, tUtilsDrawing('imMultiOutfit', { outfit: incomingOutfit }))
           continue
         }
       } else {
         const priorIncoming = incomingGroupByCat.get(hit.category)
         if (priorIncoming && priorIncoming !== hit.group) {
-          conflict(key, hit.label, `反推结果包含多个${hit.label}，已优先还原首选「${priorIncoming}」`)
+          conflict(key, hit.label, tUtilsDrawing('imMultiGroup', { label: hit.label, group: priorIncoming }))
           continue
         }
       }
@@ -311,7 +312,7 @@ export function mergeInterrogatedTags(input: InterrogateMergeInput): Interrogate
         const protectedConflict = [...protectedManual].map(mutualGroupWithCategory)
           .some(value => value?.category === hit.category && value.group !== hit.group)
         if (protectedConflict) {
-          conflict(key, hit.label, `${hit.label}与手动设置冲突，已保留手动词条`)
+          conflict(key, hit.label, tUtilsDrawing('imManualConflict', { label: hit.label }))
           continue
         }
         if (hit.category === 'outfit') {
@@ -321,7 +322,7 @@ export function mergeInterrogatedTags(input: InterrogateMergeInput): Interrogate
             replacedOutfitGroup = foreign.group
             continue
           } else {
-            conflict(key, hit.label, `${hit.label}冲突：反推出「${hit.group}」，当前已定为「${foreign.group}」`)
+            conflict(key, hit.label, tUtilsDrawing('imGroupConflict', { label: hit.label, incoming: hit.group, existing: foreign.group }))
             continue
           }
         } else if (hit.category === 'pose' || hit.category === 'viewpoint' || hit.category === 'angle') {
@@ -340,10 +341,10 @@ export function mergeInterrogatedTags(input: InterrogateMergeInput): Interrogate
             }
           }
           if (!restorations.some(r => r.includes(hit.label))) {
-            restorations.push(`已还原参考图${hit.label}「${hit.group}」（替换原「${foreign.group}」）`)
+            restorations.push(tUtilsDrawing('imGroupRestored', { label: hit.label, incoming: hit.group, existing: foreign.group }))
           }
         } else {
-          conflict(key, hit.label, `${hit.label}冲突：反推出「${hit.group}」，当前已定为「${foreign.group}」`)
+          conflict(key, hit.label, tUtilsDrawing('imGroupConflict', { label: hit.label, incoming: hit.group, existing: foreign.group }))
           continue
         }
       }
@@ -397,7 +398,7 @@ export function characterConflictNote(
     return !isSameCharacterKey(key, identityKeys, aliasKeys)
   })
   if (!foreign.length) return null
-  return `图中识别到其他角色：${foreign.slice(0, 3).join('、')}${foreign.length > 3 ? ' 等' : ''}，已按当前角色作画，角色名词条未叠加`
+  return foreign.length > 3 ? tUtilsDrawing('imForeignCharactersMore', { names: foreign.slice(0, 3).join(', ') }) : tUtilsDrawing('imForeignCharacters', { names: foreign.slice(0, 3).join(', ') })
 }
 
 /** WD14/Danbooru 角色词条的作品后缀（_(blue_archive) 等，下划线+括号段）。 */

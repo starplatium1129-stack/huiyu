@@ -1,4 +1,5 @@
 import { apiClient, type ApiResponseObject } from './client'
+import { apiErrorsText } from '../i18n/apiErrors'
 import { invokeHost, isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { isRecord } from '@/utils/dataRecords'
 
@@ -51,11 +52,11 @@ function validQueue(v: ApiResponseObject) {
       && bytes(r.attempts) && bytes(r.nextAt) && typeof r.reason === 'string')
 }
 async function request<T extends object>(action: 'queue' | 'plan' | 'media-index' | Command, assistant: boolean, validate: (v: ApiResponseObject) => boolean, signal?: AbortSignal) {
-  if (!isLocalStudioHost()) throw new Error('此功能仅限本机画室')
+  if (!isLocalStudioHost()) throw new Error(apiErrorsText('localStudioOnly'))
   if (assistant) {
     const key = typeof action !== 'string' && 'key' in action ? action.key : undefined
     const raw = await invokeHost<unknown>('resource_assistant_sync', { action: typeof action === 'string' ? action : action.action, key })
-    if (!isRecord(raw) || !validate(raw)) throw new Error('无法确认本机资源状态')
+    if (!isRecord(raw) || !validate(raw)) throw new Error(apiErrorsText('localResourceUnknown'))
     return raw as T
   }
   const path = typeof action === 'string' ? action : 'queue'

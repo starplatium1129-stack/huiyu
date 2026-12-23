@@ -1,4 +1,5 @@
 import { GENERATION_FILTER_FIELDS, normalizeGalleryFilterSnapshot, type GalleryFilterSnapshot } from '@/application/artwork/galleryGenerationConditions'
+import { tStorageRuntime } from '@/i18n/storageRuntime'
 
 export interface GalleryFilterPreset { id: string; name: string; filters: GalleryFilterSnapshot }
 export const GALLERY_FILTER_NAME_LIMIT = 60
@@ -34,7 +35,7 @@ function parsePreset(id: string, entry: unknown): GalleryFilterPreset | null {
 }
 
 export function decodeGalleryPresets(raw: string | null) {
-  const invalid = new Error('已保存的筛选组合格式无法读取，请先核对本机资料。')
+  const invalid = new Error(tStorageRuntime('filterPresetUnreadable'))
   if (raw !== null && !withinPresetBudget(raw)) throw invalid
   let rows: unknown
   try { rows = raw === null ? {} : JSON.parse(raw) } catch { throw invalid }
@@ -59,6 +60,6 @@ export function updateGalleryPreset(rows: Row, { id, name, filters }: GalleryFil
 
 export function encodeGalleryPresets(rows: Row) {
   const raw = JSON.stringify(rows)
-  if (!withinPresetBudget(raw)) throw new Error('筛选组合资料过大，请缩短搜索条件后重试。')
+  if (!withinPresetBudget(raw)) throw new Error(tStorageRuntime('filterPresetTooLarge'))
   return raw
 }

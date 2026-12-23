@@ -42,4 +42,5 @@ export default {
   changes: "Changed: {value1}{value2}",
   stepsValue: "{steps} steps",
   styleValue: "Style · {styleText}",
+  compareFilename: "HUIYU-compare-{side}-{suffix}.png",
 } satisfies Readonly<Record<DrawingComparisonMessageKey, string>>

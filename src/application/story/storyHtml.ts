@@ -1,4 +1,6 @@
 import { decodeStoryChapter, storyMediaType, storyReadingTime, type StoryChapter } from './storyChapter.ts'
+import { tAppStudio } from '../../i18n/appStudio.ts'
+import { uiLocale } from '../../i18n/runtime.ts'
 
 const safeJson = (value: unknown) => JSON.stringify(value).replace(/[<>&\u2028\u2029]/g, char =>
   '\\u' + char.charCodeAt(0).toString(16).padStart(4, '0'),
@@ -40,7 +42,7 @@ function render(){
   speaker.textContent=item.speaker;line.textContent=item.text
   progress.textContent=(index+1)+' / '+data.lines.length
   place.textContent=item.note;back.disabled=index===0;next.disabled=index===data.lines.length-1
-  play.disabled=!item.audio.length;auto.textContent=automatic?'暂停自动播放':'自动播放'
+  play.disabled=!item.audio.length;auto.textContent=automatic?data.labels.pause:data.labels.auto
   show(portrait,item.portrait)
   artwork.replaceChildren(...item.images.map(url=>{const image=document.createElement('img');image.alt='';image.src=url;return image}))
 }
@@ -115,15 +117,16 @@ export function renderStoryHtml(chapter: StoryChapter, assets: Readonly<Record<s
     }
   }
   const payload = { title: verified.title, background: verified.backgroundId && data[verified.backgroundId],
+    labels: { auto: tAppStudio('storyAutoPlay'), pause: tAppStudio('storyAutoPause') },
     shared: shared.length ? shared : undefined,
     lines: verified.lines.map(item => ({
       speaker: item.speaker, text: item.text, portrait: item.portraitId && data[item.portraitId],
       images: item.imageIds.map(key => data[key]).filter(Boolean), audio: item.audioIds.map(key => data[key]).filter(Boolean),
       delay: storyReadingTime(item.text),
-      note: [item.location, item.outfit, item.mood, item.affectionScore === undefined ? '' : `当时好感 ${item.affectionScore}`, item.affectionDelta === undefined ? '' : `好感变化 ${item.affectionDelta >= 0 ? '+' : ''}${item.affectionDelta}`].filter(Boolean).join(' · '),
+      note: [item.location, item.outfit, item.mood, item.affectionScore === undefined ? '' : tAppStudio('storyAffectionScore', { score: item.affectionScore }), item.affectionDelta === undefined ? '' : tAppStudio('storyAffectionDelta', { delta: `${item.affectionDelta >= 0 ? '+' : ''}${item.affectionDelta}` })].filter(Boolean).join(' · '),
     })) }
   return `<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="${escape(uiLocale.value)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>${escape(verified.title)}</title><style>
 *{box-sizing:border-box}body{margin:0;background:#17151e;color:#fff6ec;font:16px/1.65 system-ui,sans-serif}
@@ -146,8 +149,8 @@ body[data-style=terraria][data-theme=dark]{background:#11201a;color:#f5efce}
 body[data-style=terraria][data-theme=dark] :is(.stage,.panel,.actions button,details button){background:#23372c;border-color:#b89155}
 </style></head>
 <body data-style="${style}" data-theme="${theme}"><main><header><h1></h1></header><div class="stage"><img id="background" alt="" hidden><img id="portrait" alt="" hidden><div id="artwork"></div>
-<button class="page" id="page" type="button" aria-label="下一句"><span class="panel"><strong id="speaker"></strong><span id="line" class="line"></span><small id="place" class="meta"></small></span></button></div>
-<nav class="actions" aria-label="回放操作"><button id="back">上一句</button><button id="next">下一句</button><button id="auto">自动播放</button><button id="play">本句语音</button><button id="hide">隐藏界面（Esc 恢复）</button><span id="progress" aria-live="polite"></span></nav>
-<details><summary>历史对白</summary><ol id="history"></ol></details></main>
+<button class="page" id="page" type="button" aria-label="${escape(tAppStudio('storyNextLine'))}"><span class="panel"><strong id="speaker"></strong><span id="line" class="line"></span><small id="place" class="meta"></small></span></button></div>
+<nav class="actions" aria-label="${escape(tAppStudio('storyReplayActionsAria'))}"><button id="back">${escape(tAppStudio('storyPrevLine'))}</button><button id="next">${escape(tAppStudio('storyNextLine'))}</button><button id="auto">${escape(tAppStudio('storyAutoPlay'))}</button><button id="play">${escape(tAppStudio('storyPlayVoice'))}</button><button id="hide">${escape(tAppStudio('storyHideUi'))}</button><span id="progress" aria-live="polite"></span></nav>
+<details><summary>${escape(tAppStudio('storyHistoryTitle'))}</summary><ol id="history"></ol></details></main>
 <script id="chapter-data" type="application/json">${safeJson(payload)}</script><script>${playerData}${shared.length ? restoreSharedMedia : ''}${player}</script></body></html>`
 }

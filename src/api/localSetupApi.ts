@@ -1,4 +1,5 @@
 import { isRecord as object } from '../utils/dataRecords.ts'
+import { tApiRuntime } from '../i18n/apiRuntime.ts'
 import catalog from '#contracts/setup-models.json'
 import { runtimeFetch } from '../platform/runtimeUrl.ts'
 import { isLocalStudioHost } from '../platform/desktop/hostApi.ts'
@@ -17,13 +18,13 @@ const localSetupModelIds=new Set(catalog.files.map(file=>file.id))
 async function readLocalSetupStream<T>(response: Response, signal: AbortSignal, consume: (event: unknown) => T | undefined): Promise<T> {
   if (!response.ok) {
     const body: unknown = await response.json().catch(() => null)
-    throw new Error(body && typeof body === 'object' && 'error' in body && typeof body.error === 'string' ? body.error : `模型操作请求失败（${response.status}）`)
+    throw new Error(body && typeof body === 'object' && 'error' in body && typeof body.error === 'string' ? body.error : tApiRuntime('modelOpHttpFailed', { status: response.status }))
   }
-  if (!response.body || !response.headers.get('content-type')?.includes('application/x-ndjson')) throw new Error('模型操作返回了无效响应')
+  if (!response.body || !response.headers.get('content-type')?.includes('application/x-ndjson')) throw new Error(tApiRuntime('modelOpInvalidResponse'))
   const reader = response.body.getReader(), decoder = new TextDecoder()
   let buffer = '', terminal: T | undefined
   const line = (value: string) => {
-    if (value.length > 64 * 1024) throw new Error('模型操作响应过大')
+    if (value.length > 64 * 1024) throw new Error(tApiRuntime('modelOpResponseTooLarge'))
     if (value.trim()) terminal = consume(JSON.parse(value))
   }
   const cancelReader = () => { void reader.cancel().catch(() => {}) }
@@ -36,10 +37,10 @@ async function readLocalSetupStream<T>(response: Response, signal: AbortSignal, 
       buffer += decoder.decode(part.value, { stream: !part.done })
       const lines = buffer.split('\n'); buffer = lines.pop()!
       for (const value of lines) { line(value); if (terminal !== undefined) break }
-      if (terminal === undefined && buffer.length > 64 * 1024) throw new Error('模型操作响应过大')
+      if (terminal === undefined && buffer.length > 64 * 1024) throw new Error(tApiRuntime('modelOpResponseTooLarge'))
       if (part.done) { if (terminal === undefined && buffer.trim()) line(buffer); break }
     }
-    if (terminal === undefined) throw new Error('模型操作意外中断，未收到完整结果')
+    if (terminal === undefined) throw new Error(tApiRuntime('modelOpInterrupted'))
     return terminal
   } finally {
     signal.removeEventListener('abort', cancelReader)
@@ -55,9 +56,9 @@ export interface DownloadOptions {
 }
 const integer = (value: unknown): value is number => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
 function downloadRequest(modelIds: readonly string[], options: DownloadOptions, batch = false) {
-  if (!isLocalStudioHost()) throw new Error('模型下载仅限本机使用')
+  if (!isLocalStudioHost()) throw new Error(tApiRuntime('modelDownloadLocalOnly'))
   if (!modelIds.length || new Set(modelIds).size !== modelIds.length || !modelIds.every(id => localSetupModelIds.has(id))) {
-    throw new Error('模型不在已登记的下载清单中，或清单存在重复')
+    throw new Error(tApiRuntime('modelNotInDownloadList'))
   }
   options.signal.throwIfAborted()
   const url = batch ? '/api/local-setup/download-batch' : `/api/local-setup/download/${encodeURIComponent(modelIds[0]!)}`
@@ -68,7 +69,7 @@ function downloadRequest(modelIds: readonly string[], options: DownloadOptions, 
 }
 
 function downloadEvent(event: unknown, pending: ReadonlySet<string>): LocalSetupDownloadProgress | LocalSetupDownloadResult {
-  if (!object(event) || typeof event.modelId !== 'string' || !pending.has(event.modelId)) throw new Error('模型下载返回了不匹配的数据')
+  if (!object(event) || typeof event.modelId !== 'string' || !pending.has(event.modelId)) throw new Error(tApiRuntime('modelDownloadMismatch'))
   if (event.type === 'progress' && ['checking', 'connecting', 'downloading', 'retrying', 'verifying'].includes(String(event.phase))
     && (event.message === undefined || typeof event.message === 'string')
     && (event.source === undefined || typeof event.source === 'string')
@@ -83,7 +84,7 @@ function downloadEvent(event: unknown, pending: ReadonlySet<string>): LocalSetup
     && (event.state === 'failed' || (integer(event.bytes) && event.bytes > 0 && event.sha256 !== null && event.code === null))) {
     return event as unknown as LocalSetupDownloadResult
   }
-  throw new Error('模型下载返回了无效数据')
+  throw new Error(tApiRuntime('modelDownloadInvalid'))
 }
 
 async function downloadLocalSetupModel(modelId: string, options: DownloadOptions): Promise<LocalSetupDownloadResult> {
@@ -104,7 +105,7 @@ export async function downloadLocalSetupBatch(
   const pending = new Set(modelIds)
   await readLocalSetupStream(response, options.signal, value => {
     if (object(value) && value.type === 'complete') {
-      if (pending.size) throw new Error('模型下载批次未收到所有文件结果')
+      if (pending.size) throw new Error(tApiRuntime('modelBatchIncomplete'))
       return true
     }
     const event = downloadEvent(value, pending)
@@ -123,12 +124,12 @@ interface VerificationOptions {
 
 /** This explicit request has no cache and must receive a terminal result. */
 async function verifyLocalSetupModel(modelId: string, options: VerificationOptions): Promise<LocalSetupVerificationResult> {
-  if (!isLocalStudioHost()) throw new Error('模型校验仅限本机使用')
-  if (!localSetupModelIds.has(modelId)) throw new Error('模型不在已登记的校验清单中')
+  if (!isLocalStudioHost()) throw new Error(tApiRuntime('modelVerifyLocalOnly'))
+  if (!localSetupModelIds.has(modelId)) throw new Error(tApiRuntime('modelNotInVerifyList'))
   options.signal.throwIfAborted()
   const response = await runtimeFetch(`/api/local-setup/verify/${encodeURIComponent(modelId)}`, { method: 'POST', cache: 'no-store', signal: options.signal })
   return readLocalSetupStream<LocalSetupVerificationResult>(response, options.signal, event => {
-    if (!object(event) || event.modelId !== modelId) throw new Error('模型校验返回了不匹配的数据')
+    if (!object(event) || event.modelId !== modelId) throw new Error(tApiRuntime('modelVerifyMismatch'))
     if (event.type === 'progress' && integer(event.bytesRead) && integer(event.expectedBytes) && event.expectedBytes > 0 && event.bytesRead <= event.expectedBytes) {
       options.onProgress(event as unknown as LocalSetupVerificationProgress)
     } else if (event.type === 'result' && typeof event.path === 'string' && typeof event.message === 'string'
@@ -137,7 +138,7 @@ async function verifyLocalSetupModel(modelId: string, options: VerificationOptio
       && (event.sha256 === null || (typeof event.sha256 === 'string' && /^[a-f0-9]{64}$/.test(event.sha256)))
       && (!['sha256-match', 'hash-mismatch'].includes(String(event.state)) || event.sha256 !== null)) {
       return event as unknown as LocalSetupVerificationResult
-    } else throw new Error('模型校验返回了无效数据')
+    } else throw new Error(tApiRuntime('modelVerifyInvalid'))
   })
 }
 
@@ -197,7 +198,7 @@ export const localSetupApi = {
   downloadModel: downloadLocalSetupModel,
   verifyModel: verifyLocalSetupModel,
   async getStatus(options: { signal?: AbortSignal; modelId?:string } = {}): Promise<LocalSetupResponse> {
-    if (!isLocalStudioHost()) throw new Error('首次配置检查仅限本机使用')
+    if (!isLocalStudioHost()) throw new Error(tApiRuntime('firstSetupLocalOnly'))
     return apiClient.request<LocalSetupResponse>(`/api/local-setup${options.modelId?'?model='+encodeURIComponent(options.modelId):''}`, {
       method: 'GET', cache: 'no-store', cachePolicy: 'bypass', signal: options.signal,
       timeoutMs: 15_000, validate: validSetup,

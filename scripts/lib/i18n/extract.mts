@@ -1,13 +1,45 @@
 import { basename, extname } from 'node:path'
 import { NodeTypes, type ElementNode, type TemplateChildNode } from '@vue/compiler-dom'
 import ts from 'typescript'
-import { han, scriptFile, slots, staticName, unbox, type Document, type Script } from './source.mts'
+import { han, scriptFile, slots, staticName, unbox, type Document, type Problem, type Script } from './source.mts'
 
 export interface Hit {
   file: string; line: number; column: number; offset: number; kind: string; text: string
   suggestedKey: string; placeholders: string[]
 }
+export interface IgnoredHit extends Hit { reason: string }
 export type Range = readonly [number, number]
+
+const DIRECTIVE_RE = /(?:<!--\s*(i18n-ignore)(?::\s*(.*?))?\s*-->|\/\*\s*(i18n-ignore)(?::\s*(.*?))?\s*\*\/|(?<!:)\/\/\s*(i18n-ignore)(?::\s*(.*))?$)/i
+
+/**
+ * Parse single-line non-UI exemptions:
+ *   // i18n-ignore: <reason>
+ *   /* i18n-ignore: <reason> *\/
+ *   <!-- i18n-ignore: <reason> -->
+ * Inline directives apply only to that line; standalone comment lines apply only to the next line.
+ * Bare directives without a non-empty reason are reported as errors and never suppress hits.
+ */
+export function parseIgnoreDirectives(doc: Document, problem?: Problem): Map<number, string> {
+  const map = new Map<number, string>()
+  const lines = doc.text.split('\n')
+  for (let i = 0; i < lines.length; i++) {
+    const raw = lines[i]!.replace(/\r$/, '')
+    if (!raw.includes('i18n-ignore')) continue
+    const match = raw.match(DIRECTIVE_RE)
+    if (!match) continue
+    const lineNo = i + 1
+    const reason = (match[2] ?? match[4] ?? match[6] ?? '').trim()
+    if (!reason) {
+      problem?.(doc.path, lineNo, 'i18n-ignore requires a non-empty reason (use "i18n-ignore: <reason>")')
+      continue
+    }
+    const before = raw.slice(0, match.index ?? 0).trim()
+    const targetLine = before.length > 0 ? lineNo : lineNo + 1
+    map.set(targetLine, reason)
+  }
+  return map
+}
 const normalize = (s: string) => s.trim()
 const displayAttrs = new Set(['title', 'placeholder', 'alt', 'label', 'message', 'description', 'hint', 'caption',
   'tooltip', 'eyebrow', 'heading', 'subtitle', 'summary', 'text', 'aria-label', 'aria-description', 'aria-valuetext'])

@@ -7,6 +7,7 @@ import type { TaskRecord } from '../../../types/tasks'
 import { classifySDError } from '@/utils/sdError'
 import { drawingPreviewUrl, drawingStageLabel, isStaleDrawingUpdate, nextDrawingProgress, nextDrawingStage } from '@/utils/drawingFeedback'
 import { metadataFromJob, animaRequestPayload, type AnimaRequest } from './animaSessionContract'
+import { tComposablesGeneration } from '@/i18n/composablesGeneration'
 
 export function imageFailurePatch(error: unknown, statusText: string, provider: SDBackend) {
   const report = classifySDError(error, provider)
@@ -52,13 +53,13 @@ export async function runDirectAnima(options: DirectOwner & { request: AnimaRequ
   if (!current()) return
   const accepted = options.accepted ?? await acceptDirectImageRequest(family, animaRequestPayload(request), options.requestKey, { client, signal, resume: options.resume })
   if (!current()) return
-  if (options.canUpdateProgress()) patch({ phase: 'running', backendStatus: accepted.status, statusText: '生成中…', progressText: accepted.progressText || drawingStageLabel(accepted.currentNode, accepted.status), job: metadataFromJob(accepted, request, family) })
+  if (options.canUpdateProgress()) patch({ phase: 'running', backendStatus: accepted.status, statusText: tComposablesGeneration('aitGenerating'), progressText: accepted.progressText || drawingStageLabel(accepted.currentNode, accepted.status), job: metadataFromJob(accepted, request, family) })
   const fast = family === 'anima' && accepted.provider === 'native'
   const job = await waitForDirectImageJob(family, accepted.id, signal, {
     client, timeoutMs: 10 * 60 * 1000, immediate: !!options.accepted,
     get intervalMs() { return imagePollInterval(fast, options.state.value.progress, options.state.value.currentNode) },
     reconnecting: () => {
-      const progressText = '连接暂时中断，正在重新读取任务进度…'
+      const progressText = tComposablesGeneration('aitReconnecting')
       if (options.canUpdateProgress() && options.state.value.progressText !== progressText) patch({ progressText })
     },
     update: job => {
@@ -76,7 +77,7 @@ export async function runDirectAnima(options: DirectOwner & { request: AnimaRequ
       const progressText = stale ? state.progressText
         : job.progressText || drawingStageLabel(currentNode, backendStatus)
       const phase = backendStatus === 'cancelling' ? 'cancelling' : state.phase
-      const statusText = backendStatus === 'cancelling' ? '取消中…' : state.statusText
+      const statusText = backendStatus === 'cancelling' ? tComposablesGeneration('aitCancelling') : state.statusText
       const metadata = job.metadata
       const provider = job.provider === 'comfy' || job.provider === 'native' ? job.provider : undefined
       const metadataChanged = metadata && !equalMetadata(state.job, { ...metadata, provider, resultUrl: job.resultUrl || metadata.resultUrl || null })
@@ -87,7 +88,7 @@ export async function runDirectAnima(options: DirectOwner & { request: AnimaRequ
       else patch(progressPatch)
     },
   })
-  if (options.canUpdateProgress()) patch({ progressText: '正在呈现画面…', currentNode: 'presenting' })
+  if (options.canUpdateProgress()) patch({ progressText: tComposablesGeneration('aitPresenting'), currentNode: 'presenting' })
   const blob = await fetchResultImage(job.resultUrl, signal)
   if (!current()) return
   const facts = metadataFromJob(job, request, family)
@@ -96,7 +97,7 @@ export async function runDirectAnima(options: DirectOwner & { request: AnimaRequ
   const result: AnimaResult = { url, blob, metadata: facts }
   if (options.state.value.result) URL.revokeObjectURL(options.state.value.result.url)
   options.discardStashed()
-  patch({ result, job: facts, resultContext: options.context, phase: 'succeeded', progress: 1, previewDataUrl: null, progressText: '生成完成', currentNode: null, statusText: '生成完成', errorMsg: '', errorReport: null })
+  patch({ result, job: facts, resultContext: options.context, phase: 'succeeded', progress: 1, previewDataUrl: null, progressText: tComposablesGeneration('aitCompleted'), currentNode: null, statusText: tComposablesGeneration('aitCompleted'), errorMsg: '', errorReport: null })
   await options.onResult(result)
 }
 
@@ -106,7 +107,7 @@ async function runRuntimeImage(kind: 'anima' | 'creative', input: Record<string,
   getState?: () => { progress: number | null; currentNode: string | null }) {
   signal.throwIfAborted()
   const accepted = receipt ?? (resume ? await getRuntimeTaskByKey(key, signal) : await submitRuntimeTask(kind, input, key, context, { signal, onSubmitting }))
-  if (!accepted) throw new Error('原请求接收状态尚未确认，已保留身份；不会重复生成')
+  if (!accepted) throw new Error(tComposablesGeneration('aitReqUnconfirmed'))
   signal.throwIfAborted()
   const fast = kind === 'anima' && accepted.provider === 'native'
   const task = await waitForRuntimeTask(accepted.taskId, signal, update, {
@@ -161,6 +162,6 @@ export async function runRuntimeAnima(options: {
   if (options.state.value.result) URL.revokeObjectURL(options.state.value.result.url)
   options.discardStashed()
   options.state.value = { ...options.state.value, result, job: metadata, resultContext: context, phase: 'succeeded', progress: 1, previewDataUrl: null,
-    statusText: '生成完成 · 已保存在收件箱', progressText: '生成完成', errorMsg: '', errorReport: null }
+    statusText: tComposablesGeneration('aitCompletedInbox'), progressText: tComposablesGeneration('aitCompleted'), errorMsg: '', errorReport: null }
   await options.onResult(result)
 }

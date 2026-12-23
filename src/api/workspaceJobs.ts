@@ -1,4 +1,5 @@
 import { getDesktopRuntime } from '@/platform/desktop/runtime'
+import { tApiRuntime } from '@/i18n/apiRuntime'
 import { WorkspaceRequestError } from './workspace'
 
 export interface WorkspaceJobProgress { phase: string; completed: number; total: number }
@@ -35,7 +36,7 @@ export async function runWorkspaceJob<T>(request: <R>(command: Record<string, un
   const session = getDesktopRuntime().bootstrap?.runtime?.workspace
   const current = () => {
     const next = getDesktopRuntime().bootstrap?.runtime?.workspace
-    if (!session || next?.workspaceId !== session.workspaceId || next.runtimeEpoch !== session.runtimeEpoch || next.principalId !== session.principalId) throw new Error('工作区连接已变化，请回到原工作区续做。')
+    if (!session || next?.workspaceId !== session.workspaceId || next.runtimeEpoch !== session.runtimeEpoch || next.principalId !== session.principalId) throw new Error(tApiRuntime('workspaceJobConnChanged'))
   }
   let job: WorkspaceJob<T>
   let cancelRequested = false
@@ -57,7 +58,7 @@ export async function runWorkspaceJob<T>(request: <R>(command: Record<string, un
     if (!job || job.operationId !== command.operationId || job.kind !== command.kind
       || !['running', 'cancelling', 'succeeded', 'failed', 'cancelled'].includes(job.state)
       || !job.progress || typeof job.progress.phase !== 'string' || !Number.isSafeInteger(job.progress.completed) || job.progress.completed < 0
-      || !Number.isSafeInteger(job.progress.total) || job.progress.total < 0) throw new Error('工作区长任务回执身份无效。')
+      || !Number.isSafeInteger(job.progress.total) || job.progress.total < 0) throw new Error(tApiRuntime('workspaceJobReceiptInvalid'))
     const { state, progress } = job
     if (state !== lastState || !lastProgress || progress.phase !== lastProgress.phase
       || progress.completed !== lastProgress.completed || progress.total !== lastProgress.total) {
@@ -69,14 +70,14 @@ export async function runWorkspaceJob<T>(request: <R>(command: Record<string, un
     if (job.state === 'succeeded') return job.result as T
     if (job.state === 'failed' || job.state === 'cancelled') {
       if (signal?.aborted) throw signal.reason
-      throw Object.assign(new Error(job.error || '工作区任务未完成，可继续原操作。'), { code: job.code, operationId: command.operationId })
+      throw Object.assign(new Error(job.error || tApiRuntime('workspaceJobIncomplete')), { code: job.code, operationId: command.operationId })
     }
     const cancelling = cancelRequested || state === 'cancelling'
     const stallDeadline = lastChange + (cancelling ? CANCEL_STALL_MS : STALL_MS)
     const pollSignal = cancelRequested ? undefined : signal
     const stalled = () => Object.assign(new Error(cancelling
-      ? '工作区任务取消长时间无进展，可重试原操作以核对结果。'
-      : '工作区任务长时间无进展，可重试原操作以核对结果。'), { code: 'workspace_job_stalled', operationId: command.operationId })
+      ? tApiRuntime('workspaceJobCancelStalled')
+      : tApiRuntime('workspaceJobStalled')), { code: 'workspace_job_stalled', operationId: command.operationId })
     for (let failures = 0; ; failures++) {
       await waitForPoll(Math.min(POLL_MS * 2 ** failures, Math.max(0, stallDeadline - Date.now())), pollSignal)
       if (pollSignal?.aborted) {

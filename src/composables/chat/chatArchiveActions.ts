@@ -6,6 +6,8 @@ import {
 import { withChatTurn } from './chatWindowHelpers'
 import type { ChatMessage, ChatState } from './chatStorageState'
 import type { useChatArchiveStorage } from './chatArchiveStorage'
+import { tComposablesChat } from '@/i18n/composablesChat'
+import { tComposablesChatLazy } from '@/i18n/composablesChatLazy'
 
 export async function importChatArchive(text: string, characters: string[], state: ChatState, access: {
   current: () => boolean
@@ -14,14 +16,14 @@ export async function importChatArchive(text: string, characters: string[], stat
   saveArchive: () => Promise<boolean>
   save: () => boolean
 }): Promise<number> {
-  if (!access.current() || !access.canWrite()) throw new Error('聊天状态已变化，请重新选择归档文件。')
+  if (!access.current() || !access.canWrite()) throw new Error(tComposablesChatLazy('chatStateChangedReselectArchive'))
   const incoming = normalizeChatArchive(JSON.parse(text), characters)
   await access.archiveStorage.refresh()
-  if (!access.current() || !access.canWrite()) throw new Error('聊天状态已变化，请重新选择归档文件。')
+  if (!access.current() || !access.canWrite()) throw new Error(tComposablesChatLazy('chatStateChangedReselectArchive'))
   const before = archiveCounts(access.archiveStorage.archive.value, characters)
   for (const [char, messages] of Object.entries(incoming.archived)) access.archiveStorage.add(char, messages, true)
-  if (!await access.saveArchive() || !access.current()) throw new Error('归档尚未保存，请重新选择文件后重试。')
-  if (registerArchivedChatBranches(state, Object.keys(incoming.archived)) && !access.save()) throw new Error('归档已保存，但剧情目录尚未保存，请重试导入。')
+  if (!await access.saveArchive() || !access.current()) throw new Error(tComposablesChatLazy('archiveNotSavedRetry'))
+  if (registerArchivedChatBranches(state, Object.keys(incoming.archived)) && !access.save()) throw new Error(tComposablesChatLazy('archiveSavedBranchesPending'))
   await chatProfile.flush()
   const after = archiveCounts(access.archiveStorage.archive.value, characters)
   return Object.keys(after).reduce((sum, id) => sum + Math.max(0, after[id] - (before[id] || 0)), 0)
@@ -39,7 +41,7 @@ export async function restoreChatArchive(access: {
   const reset = chatResetRevision(), runtime = chatProfile.active()
   const current = () => access.current() && reset === chatResetRevision() && runtime === chatProfile.active()
   const refresh = () => {
-    if (!current() || !access.refresh() || !current()) throw new Error('当前剧情或聊天资料已变化，请重新并入归档。')
+    if (!current() || !access.refresh() || !current()) throw new Error(tComposablesChat('storyChangedReimportArchive'))
   }
   let added = 0
   await withChatTurn(async () => {
@@ -56,13 +58,13 @@ export async function restoreChatArchive(access: {
       const restoring = access.history()
       if (!access.save()) {
         if (access.history() === restoring) access.replaceHistory(history)
-        throw new Error('并入的对话尚未保存，原归档已保留，请重试。')
+        throw new Error(tComposablesChatLazy('mergedChatNotSaved'))
       }
     }
     // save() publishes synchronously before this await. The existing profile
     // outbox owns confirmation and retry; a failed flush retains retryable state.
     await chatProfile.flush()
-    if (!current()) throw new Error('当前剧情或聊天资料已变化，请重新并入归档。')
-  }, () => { throw new Error('聊天正在回复或整理剧情，请等当前操作结束后再并入归档。') })
+    if (!current()) throw new Error(tComposablesChat('storyChangedReimportArchive'))
+  }, () => { throw new Error(tComposablesChatLazy('chatBusyWaitBeforeMerge')) })
   return added
 }

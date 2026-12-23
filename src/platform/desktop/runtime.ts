@@ -1,4 +1,5 @@
 import { configureApiTransport, configureCatalogSliceReader, type FetchImplementation } from '../../api/client.ts'
+import { tPlatformCore } from '../../i18n/platformCore.ts'
 import {
   dropShmPreviewToken,
   isLiveShmPreviewToken,
@@ -35,16 +36,16 @@ export function getDesktopWindowRole() {
 }
 export const desktopRuntimeFetch: FetchImplementation = async (input, init = {}) => {
   const bootstrap = state.bootstrap
-  if (!bootstrap?.runtime || state.connection !== 'ready') throw new Error('本地运行时尚未连接')
+  if (!bootstrap?.runtime || state.connection !== 'ready') throw new Error(tPlatformCore('runtimeNotConnected'))
   const rawUrl = input instanceof Request ? input.url : String(input)
   const url = resolveRuntimeUrl(rawUrl)
-  if (!url) throw new Error('资源地址不属于已验证的运行时')
+  if (!url) throw new Error(tPlatformCore('runtimeUrlUnverified'))
   const headers = new Headers(init.headers)
   const { pathname, origin } = new URL(url)
   const privateRequest = pathname.startsWith('/api/workspace/') || pathname === '/api/tasks/v1' || pathname.startsWith('/api/tasks/v1/')
   if (privateRequest) {
     const session = bootstrap.runtime.workspace
-    if (!session || session.expiresAt <= Date.now()) { void refreshDesktopRuntime(); throw new Error('工作区会话已过期，请重新读取') }
+    if (!session || session.expiresAt <= Date.now()) { void refreshDesktopRuntime(); throw new Error(tPlatformCore('workspaceSessionExpired')) }
     headers.set('x-aics-workspace-session', session.token)
   }
   const signal = AbortSignal.any([epochController.signal, ...(init.signal ? [init.signal] : [])])
@@ -69,7 +70,7 @@ export function refreshDesktopRuntime(force = false): Promise<void> {
     let timer: ReturnType<typeof setTimeout> | undefined
     try {
       const bootstrap = await Promise.race([readDesktopBootstrap(), new Promise<never>((_, reject) => {
-        timer = setTimeout(() => reject(new Error('桌面握手超时')), 4000)
+        timer = setTimeout(() => reject(new Error(tPlatformCore('desktopHandshakeTimeout'))), 4000)
       })])
       if (sequence !== refreshSequence) return refreshPending ?? undefined
       const next = { connection: bootstrap.connection, bootstrap }
@@ -194,7 +195,7 @@ export function hasRuntimeTaskSession(): boolean {
 }
 export function runtimeTaskDraftSlot(slot: string): string {
   const workspace = getDesktopRuntime().bootstrap?.runtime?.workspace
-  if (!workspace || !hasRuntimeTaskSession()) throw new Error('本机任务队列暂未连接，请重启绘遇后重试。')
+  if (!workspace || !hasRuntimeTaskSession()) throw new Error(tPlatformCore('queueNotConnected'))
   return workspace.domains.includes('artwork') ? slot : `${COMPANION_TASK_DRAFT_PREFIX}${workspace.workspaceId}:${slot}`
 }
 export const isRuntimeTaskId = (id: string) => /^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(id)
@@ -202,5 +203,5 @@ export const isRuntimeTaskId = (id: string) => /^[0-9a-f]{8}-[0-9a-f-]{27}$/i.te
 export function assertRuntimeTaskSession(task: TaskSummary): void {
   const workspace = getDesktopRuntime().bootstrap?.runtime?.workspace
   if (!workspace || task.runtimeEpoch !== workspace.runtimeEpoch || task.workspaceId !== workspace.workspaceId
-    || task.principalId !== workspace.principalId) throw new Error('任务工作区或运行时已更换，请重新读取原任务')
+    || task.principalId !== workspace.principalId) throw new Error(tPlatformCore('taskWorkspaceChanged'))
 }

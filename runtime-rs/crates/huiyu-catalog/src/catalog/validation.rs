@@ -165,6 +165,38 @@ pub(super) fn data(kind: &str, id: &str, value: &Value) -> Result<()> {
             }) {
                 return Err(ApiError::invalid("蓝图构图类型无效"));
             }
+            let valid_box = |box_val: &Value| -> bool {
+                box_val.as_array().is_some_and(|arr| {
+                    arr.len() == 4
+                        && arr.iter().all(|n| n.as_f64().is_some_and(|f| f.is_finite() && (0.0..=1.0).contains(&f)))
+                        && arr[0].as_f64().unwrap_or(1.0) < arr[2].as_f64().unwrap_or(0.0)
+                        && arr[1].as_f64().unwrap_or(1.0) < arr[3].as_f64().unwrap_or(0.0)
+                })
+            };
+            if let Some(char_box) = value.get("mossCharacterBox")
+                && !char_box.is_null()
+                && !valid_box(char_box)
+            {
+                return Err(ApiError::invalid("蓝图 mossCharacterBox 必须为归一化 [y1, x1, y2, x2]"));
+            }
+            if let Some(objects) = value.get("mossObjects")
+                && !objects.is_null()
+            {
+                let Some(arr) = objects.as_array() else {
+                    return Err(ApiError::invalid("蓝图 mossObjects 必须为数组"));
+                };
+                if arr.len() > 8 {
+                    return Err(ApiError::invalid("蓝图 mossObjects 最多支持 8 个道具框"));
+                }
+                for obj in arr {
+                    let ok = obj.is_object()
+                        && obj["caption"].as_str().is_some_and(|s| !s.trim().is_empty())
+                        && valid_box(&obj["bbox"]);
+                    if !ok {
+                        return Err(ApiError::invalid("蓝图 mossObjects 条目需包含非空 caption 与归一化 bbox"));
+                    }
+                }
+            }
             for key in ["category", "description", "recommendedSize"] {
                 if !has(key) {
                     return Err(ApiError::invalid(format!("蓝图缺少 {key}")));

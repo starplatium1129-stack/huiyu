@@ -35,23 +35,25 @@ export function collectionTags(value: unknown): string[] {
     : []
 }
 
+import { tAppArtwork } from '../../i18n/appArtwork.ts'
+
 /** Validate before either platform takes its mutation lock or serializes a request. */
 export function normalizeArtworkOrganization(input: ArtworkOrganizationRequest): ArtworkOrganizationRequest {
   const id = (value: unknown): value is ArtworkOrganizationId => typeof value === 'string' && !!value.trim()
     || typeof value === 'number' && Number.isFinite(value)
   if (!Array.isArray(input.ids) || !input.ids.length || input.ids.length > ARTWORK_ORGANIZATION_BATCH_SIZE || !input.ids.every(id)) {
-    throw new Error('作品整理批次须包含 1–200 个有效作品编号')
+    throw new Error(tAppArtwork('orgBatchInvalid'))
   }
-  if (input.projectId !== undefined && input.projectId !== null && !id(input.projectId)) throw new Error('画册编号无效')
+  if (input.projectId !== undefined && input.projectId !== null && !id(input.projectId)) throw new Error(tAppArtwork('albumIdInvalid'))
   const tags = (values: unknown) => {
     if (values === undefined) return []
     if (!Array.isArray(values) || values.length > COLLECTION_TAG_LIMIT || values.some(value => typeof value !== 'string' || [...value.trim()].length > 64 || !value.trim())) {
-      throw new Error('整理标签须为 1–64 字的文字，每次最多 64 个')
+      throw new Error(tAppArtwork('orgTagsInvalid'))
     }
     return collectionTags(values)
   }
   const change = input.collectionTags ? { add: tags(input.collectionTags.add), remove: tags(input.collectionTags.remove) } : undefined
-  if (input.projectId === undefined && !change?.add.length && !change?.remove.length) throw new Error('请先选择画册或填写整理标签')
+  if (input.projectId === undefined && !change?.add.length && !change?.remove.length) throw new Error(tAppArtwork('orgSelectRequired'))
   return { ids: [...new Map(input.ids.map(value => [String(value).trim(), value])).values()],
     ...(input.projectId !== undefined ? { projectId: input.projectId } : {}), ...(change ? { collectionTags: change } : {}) }
 }

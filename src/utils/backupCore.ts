@@ -1,4 +1,5 @@
 import { parseChatPreferences } from './chatStorageSchema'
+import { tUtilsChatCompanion } from '../i18n/utilsChatCompanion.ts'
 const BACKUP_APP = 'ai-cg-studio'
 const BACKUP_TYPE = 'aics-personal-backup'
 const BACKUP_SCHEMA_VERSION = 2
@@ -67,7 +68,7 @@ function stableLegacyId(record: BackupRecord, kind: 'history' | 'projects'): str
     hash = Math.imul(hash, 16777619)
   }
   const timestamp = finite(record.timestamp ?? record.updatedAt ?? record.createdAt)
-  if (!timestamp) throw new Error(`备份 ${kind} 含缺少稳定 ID 的记录，已停止恢复`)
+  if (!timestamp) throw new Error(tUtilsChatCompanion('backupMissingStableId', { kind }))
   return `legacy_${kind}_${timestamp}_${(hash >>> 0).toString(36)}`
 }
 
@@ -76,14 +77,14 @@ function records(value: unknown, kind: 'history' | 'projects', allowLegacyIds: b
   const seen = new Set<string>()
   return value.map((item, index) => {
     if (!item || typeof item !== 'object' || Array.isArray(item)) {
-      throw new Error(`备份 ${kind} 第 ${index + 1} 条记录不可展示，已停止恢复`)
+      throw new Error(tUtilsChatCompanion('backupRecordUnrenderable', { kind, index: index + 1 }))
     }
     const source = item as BackupRecord
     const existingId = recordId(source.id)
     const id = existingId ?? (allowLegacyIds ? stableLegacyId(source, kind) : null)
-    if (id === null) throw new Error(`备份 ${kind} 第 ${index + 1} 条记录缺少有效 ID，已停止恢复`)
+    if (id === null) throw new Error(tUtilsChatCompanion('backupRecordMissingId', { kind, index: index + 1 }))
     const key = String(id)
-    if (seen.has(key)) throw new Error(`备份 ${kind} 含重复记录 ID：${key}`)
+    if (seen.has(key)) throw new Error(tUtilsChatCompanion('backupDuplicateRecordId', { kind, key }))
     seen.add(key)
     return existingId === null ? { ...source, id } : source
   })
@@ -112,33 +113,33 @@ function image(value: unknown): BackupImage | null {
 }
 
 export function normalizeBackup(raw: unknown): BackupFile {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('备份文件不是有效对象')
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error(tUtilsChatCompanion('backupInvalidObject'))
   const source = raw as Record<string, unknown>
-  if (source.schemaVersion !== undefined && (typeof source.schemaVersion !== 'number' || !Number.isSafeInteger(source.schemaVersion) || source.schemaVersion < 0)) throw new Error('备份版本无效，请保留原件并确认格式')
+  if (source.schemaVersion !== undefined && (typeof source.schemaVersion !== 'number' || !Number.isSafeInteger(source.schemaVersion) || source.schemaVersion < 0)) throw new Error(tUtilsChatCompanion('backupInvalidSchemaVersion'))
   const version = source.schemaVersion === undefined ? 0 : source.schemaVersion as number
-  if (version > BACKUP_SCHEMA_VERSION) throw new Error('该备份来自更新版本，请先升级网站')
-  if (source.type != null && source.type !== BACKUP_TYPE) throw new Error('该文件不是绘遇备份')
-  if (source.app != null && source.app !== BACKUP_APP) throw new Error('该文件不是绘遇备份')
+  if (version > BACKUP_SCHEMA_VERSION) throw new Error(tUtilsChatCompanion('backupFromNewerVersion'))
+  if (source.type != null && source.type !== BACKUP_TYPE) throw new Error(tUtilsChatCompanion('backupNotHuiyuFile'))
+  if (source.app != null && source.app !== BACKUP_APP) throw new Error(tUtilsChatCompanion('backupNotHuiyuFile'))
 
   const hasLegacyData = ['history', 'projects', 'settings', 'images']
     .some(key => Object.prototype.hasOwnProperty.call(source, key))
   const hasNestedData = Object.prototype.hasOwnProperty.call(source, 'data')
     && Boolean(source.data && typeof source.data === 'object' && !Array.isArray(source.data))
   const nested = object(source.data)
-  if (!hasNestedData && !hasLegacyData) throw new Error('该文件不包含可恢复的绘遇数据')
+  if (!hasNestedData && !hasLegacyData) throw new Error(tUtilsChatCompanion('backupNoRestorableHuiyuData'))
 
   const data = hasNestedData ? nested : source
   for (const key of ['history', 'projects']) {
     if (data[key] !== undefined && !Array.isArray(data[key])) {
-      throw new Error(`备份 ${key} 数据损坏，已停止恢复`)
+      throw new Error(tUtilsChatCompanion('backupSectionCorrupted', { key }))
     }
   }
-  if (source.images !== undefined && !Array.isArray(source.images)) throw new Error('备份图片列表格式无效')
-  if (data.settings !== undefined && (!data.settings || typeof data.settings !== 'object' || Array.isArray(data.settings))) throw new Error('备份设置格式无效')
+  if (source.images !== undefined && !Array.isArray(source.images)) throw new Error(tUtilsChatCompanion('backupInvalidImagesList'))
+  if (data.settings !== undefined && (!data.settings || typeof data.settings !== 'object' || Array.isArray(data.settings))) throw new Error(tUtilsChatCompanion('backupInvalidSettingsFormat'))
   const rawImages = Array.isArray(source.images) ? source.images : []
   const images = rawImages.map(image)
-  if (images.some(item => !item)) throw new Error('备份含无效图片，没有可恢复的完整图片集；请重新导出备份')
-  if (new Set(images.map(item => item!.id)).size !== images.length) throw new Error('备份包含重复图片 ID')
+  if (images.some(item => !item)) throw new Error(tUtilsChatCompanion('backupInvalidImageSet'))
+  if (new Set(images.map(item => item!.id)).size !== images.length) throw new Error(tUtilsChatCompanion('backupDuplicateImageId'))
   const normalized: BackupFile = {
     app: String(source.app || BACKUP_APP),
     appVersion: String(source.appVersion || ''),
@@ -154,7 +155,7 @@ export function normalizeBackup(raw: unknown): BackupFile {
   }
   if (!normalized.data.history.length && !normalized.data.projects.length
       && !normalized.images.length && !Object.keys(normalized.data.settings).length) {
-    throw new Error('备份文件里没有可恢复的数据')
+    throw new Error(tUtilsChatCompanion('backupEmptyData'))
   }
   return normalized
 }

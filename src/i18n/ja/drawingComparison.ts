@@ -42,4 +42,5 @@ export default {
   changes: "変更あり：{value1}{value2}",
   stepsValue: "{steps}ステップ",
   styleValue: "画風 · {styleText}",
+  compareFilename: "HUIYU-比較-{side}-{suffix}.png",
 } satisfies Readonly<Record<DrawingComparisonMessageKey, string>>

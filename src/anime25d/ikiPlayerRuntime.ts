@@ -1,5 +1,6 @@
 import { IkiMotion, IkiPlayer } from '@ikijs/engine'
 import { loadIkiModel, StandardParameter } from '@ikijs/format'
+import { tAnime25d } from '../i18n/anime25d'
 import {
   formatIkiExpressionLabel,
   formatIkiMotionLabel,
@@ -40,8 +41,8 @@ export async function createIkiStageRuntime(
   const gl = canvas.getContext('webgl2')
   try {
     const loadResult = await player.load(model)
-    if (loadResult.superseded) throw new Error('模型加载已被新请求中断。')
-    if (loadResult.failedTextures.length) throw new Error('Iki 图集未能完整加载，请检查拆件包尺寸或图形环境。')
+    if (loadResult.superseded) throw new Error(tAnime25d('loadSuperseded'))
+    if (loadResult.failedTextures.length) throw new Error(tAnime25d('atlasLoadFailed'))
   } catch (error) {
     player.destroy()
     throw error

@@ -104,7 +104,11 @@ pub fn show(app: &AppHandle, focus: bool, menu: bool) {
                             presentation.pending = None;
                             drop(presentation);
                             crate::tray::refresh_tray_menu(app);
-                            crate::bridge::notify(app.clone(), "绘遇 · 桌宠暂未就绪".into(), "请从系统托盘重新打开桌宠。".into());
+                            crate::bridge::notify(
+                                app.clone(),
+                                crate::i18n::tr("绘遇 · 桌宠暂未就绪", "HUIYU · Companion Not Ready", "HUIYU · コンパニオン準備中").into(),
+                                crate::i18n::tr("请从系统托盘重新打开桌宠。", "Please reopen Companion from the system tray.", "システムトレイからコンパニオンを開き直してください。").into(),
+                            );
                         }
                     });
                 }
@@ -194,7 +198,11 @@ fn reveal_if_ready(app: &AppHandle) {
     live2d_overlay::set_revealed(app, true);
     if !ready {
         state.warn("companion first frame unavailable");
-        crate::bridge::notify(app.clone(), "绘遇 · 桌宠暂未就绪".into(), "请在桌宠窗口重试，或从系统托盘打开画室。".into());
+        crate::bridge::notify(
+            app.clone(),
+            crate::i18n::tr("绘遇 · 桌宠暂未就绪", "HUIYU · Companion Not Ready", "HUIYU · コンパニオン準備中").into(),
+            crate::i18n::tr("请在桌宠窗口重试，或从系统托盘打开画室。", "Please retry in the Companion window or open Atelier from the system tray.", "コンパニオンウィンドウで再試行するか、システムトレイからアトリエを開いてください。").into(),
+        );
         let _ = window.emit("aics:companion-startup-timeout", ());
     }
     let _ = window.emit("aics:shown", ());

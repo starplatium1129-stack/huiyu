@@ -15,6 +15,9 @@ const messages = {
   needComposition: "请至少选一种构图。",
   alreadyClean: "这张角色立绘已经整理好了。",
   unsupported: "本地模型暂不支持这组参考图或画幅。",
+  defaultCharacterName: "角色",
+  cleanPortraitTitle: "{name} · 干净立绘",
+  customPartsLabel: "自选搭配",
 } as const
 
 export type GuideFeedbackMessageKey = keyof typeof messages

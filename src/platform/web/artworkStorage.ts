@@ -1,4 +1,5 @@
 import { preferenceHistoryRows } from '../../application/artwork/preferenceHistory.ts'
+import { tPlatformCore } from '../../i18n/platformCore.ts'
 import { searchArtworkRecords } from '../../application/artwork/searchIndex.ts'
 import {
   type ArtworkProjectRecord, artworkTimestamp, parseArtworkRecords,
@@ -34,11 +35,11 @@ export class ArtworkDeletionError extends Error {
   readonly originalError: unknown
   readonly rollbackErrors: unknown[]
 
-  constructor(originalError: unknown, rollbackErrors: unknown[] = [], operation = '作品删除') {
+  constructor(originalError: unknown, rollbackErrors: unknown[] = [], operation = tPlatformCore('opArtworkDelete')) {
     const detail = originalError instanceof Error ? originalError.message : String(originalError)
     super(rollbackErrors.length
-      ? `${operation}失败，补偿回滚也失败：${detail}`
-      : `${operation}失败，已补偿回滚：${detail}`)
+      ? tPlatformCore('opRollbackAlsoFailed', { op: operation, detail })
+      : tPlatformCore('opRollbackDone', { op: operation, detail }))
     this.name = 'ArtworkDeletionError'
     this.originalError = originalError
     this.rollbackErrors = rollbackErrors
@@ -143,7 +144,7 @@ export function createArtworkReads(kv: ArtworkKvAdapter,
   async function readArtwork(id: string | number, signal?: AbortSignal) {
     signal?.throwIfAborted()
     const key = comparableId(id)
-    if (key === null) throw new Error('作品编号无效')
+    if (key === null) throw new Error(tPlatformCore('artworkNumInvalid'))
     const raw = await kv.get(ARTWORK_HISTORY_KEY)
     signal?.throwIfAborted()
     const found = Array.isArray(raw) ? raw.find((item): item is ArtworkRecord => recordId(item) === key) : undefined
@@ -196,7 +197,7 @@ export function createArtworkReads(kv: ArtworkKvAdapter,
   }
 
   async function readRecentHistory(signal?: AbortSignal, limit = 3) {
-    if (!Number.isSafeInteger(limit) || limit < 1 || limit > 200) throw new Error('最近作品数量无效')
+    if (!Number.isSafeInteger(limit) || limit < 1 || limit > 200) throw new Error(tPlatformCore('recentArtworkCountInvalid'))
     const recent = (raw: unknown) => {
       const selected: Array<{ item: ArtworkRecord; time: number }> = []
       for (const item of parseArtworkRecords(raw)) {

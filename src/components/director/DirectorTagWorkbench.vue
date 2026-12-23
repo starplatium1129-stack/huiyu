@@ -92,7 +92,7 @@
           @mouseenter="activeSuggestionIndex = index"
         >
           <span class="tag-suggest-copy">
-            <strong>{{ tag.cn || displayTag(tag.en) }}</strong>
+            <strong>{{ tag.meaning || displayTag(tag.en) }}</strong>
             <small>{{ displayTag(tag.en) }}</small>
           </span>
           <ArchiveIcon v-if="pb.manualTags.has(tag.en)" name="success" class="tag-suggest-check" />
@@ -124,6 +124,7 @@
 </template>
 
 <script setup lang="ts">
+import { localizeTagCategory, localizeTagMeaning } from '@/i18n/dataDisplay'
 import { drawingTagsText as t } from '@/i18n/drawingTags'
 import { ref, computed, useId, watch } from 'vue'
 import { useBrowseSearch } from '@/composables/useBrowseSearch'
@@ -163,8 +164,9 @@ const manualRows = computed(() => Array.from(pb.manualTags, tag => {
   return { tag, meaning, label: tagLabel(tag, meaning) }
 }))
 const dictionaryTags = computed(() => pb.tagDictionary.entries.map(tag => {
-  const meaning = tag.zhLabel || tag.canonicalTag.replace(/_/g, ' ')
-  const searchKeys = [tag.canonicalTag, tag.zhLabel, ...tag.aliases, tag.description].map(lookupKey)
+  const localized = localizeTagMeaning(tag.canonicalTag, tag.zhLabel || '')
+  const meaning = localized || tag.zhLabel || tag.canonicalTag.replace(/_/g, ' ')
+  const searchKeys = [tag.canonicalTag, tag.zhLabel, localized, ...tag.aliases, tag.description].filter(Boolean).map(lookupKey)
   return {
     en: tag.canonicalTag, cn: tag.zhLabel, cat: tag.category, desc: tag.description,
     aliases: tag.aliases, source: tag.source, verification: tag.verification,
@@ -237,7 +239,7 @@ const tagCategory = ref('all')
 const isOutfitLibrary = computed(() => tagCategory.value === 'Clothing')
 
 function applySuggestion(tag: IndexedTag) {
-  if (pb.addManualTag(tag.en) === 'duplicate') pb.flash(t('alreadyPresent', { value1: tag.cn || displayTag(tag.en) }))
+  if (pb.addManualTag(tag.en) === 'duplicate') pb.flash(t('alreadyPresent', { value1: tag.meaning || displayTag(tag.en) }))
   tagInputText.value = ''
   activeSuggestionIndex.value = -1
   suggestDismissed.value = false
@@ -338,7 +340,7 @@ const tagCategories = computed(() => {
   const found = new Set(tagCatalog.value.map(categoryForTag).filter(Boolean))
   found.add('Clothing')
   const ordered = categoryOrder.filter(id => found.delete(id))
-  return ['all', ...ordered, ...found].map(id => ({ id, label: id === 'all' ? t('allTags') : labels[id] || id }))
+  return ['all', ...ordered, ...found].map(id => ({ id, label: id === 'all' ? t('allTags') : labels[id] || localizeTagCategory(id) }))
 })
 
 /** 一次最多渲染多少条：目录基数远大于此，硬截断必须如实告知（见 hiddenTagCount）。 */

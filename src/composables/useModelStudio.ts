@@ -13,6 +13,7 @@ import type { Live2DModelHandle, Live2DStageSession } from '../live2d/types.ts'
 import { getCompanionCharacter, resolveCompanionAvatar } from '../utils/companionRegistry.ts'
 import { isLocalStudioHost } from '../platform/desktop/hostApi.ts'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
+import { tComposablesRoot } from '@/i18n/composablesRoot'
 
 interface SavedModel { id: string; revision: string; fingerprint: string; profile: Live2DAdapterProfile; disabled?: boolean; canRollback?: boolean }
 const errorText = (error: unknown) => error instanceof Error ? error.message : String(error)
@@ -32,7 +33,7 @@ function profileBindings(profile?: Live2DAdapterProfile): [CalibrationBinding, C
 export function useModelStudio(hostId: string) {
   const inspection = shallowRef<ModelInspection | null>(null)
   const parameters = ref<ModelParameter[]>([])
-  const busy = ref(false), ready = ref(false), message = ref('选择完整的 Cubism 3 模型文件夹，或打开已导入的角色。')
+  const busy = ref(false), ready = ref(false), message = ref(tComposablesRoot('msInitHint'))
   const previewLoading = ref(false), previewFailed = ref(false)
   const saved = shallowRef<SavedModel | null>(null)
   const needsReload = ref(false)
@@ -89,7 +90,7 @@ export function useModelStudio(hostId: string) {
   }
   function releasePreview() {
     const loading = previewLoading.value
-    stopPreview(); message.value = loading ? '已取消预览加载，可重新加载。' : '预览已释放，校准内容仍保留。'
+    stopPreview(); message.value = loading ? tComposablesRoot('msPreviewCancelled') : tComposablesRoot('msPreviewReleased')
   }
   function failPreview(token: number, error: unknown) {
     if (token !== generation) return
@@ -132,14 +133,14 @@ export function useModelStudio(hostId: string) {
   }
   function test(channel: 'mouth' | 'blink' | 'focus') {
     try {
-      if (!ready.value) throw new Error('请先加载预览')
+      if (!ready.value) throw new Error(tComposablesRoot('msLoadPreviewFirst'))
       stopTest()
       for (const binding of channel === 'mouth' ? [mouth] : channel === 'blink' ? [leftEye, rightEye] : []) {
         if (binding.id) calibratedBinding(binding, parameters.value)
       }
       previewChannel.value = channel
       if (channel === 'focus') {
-        if (![focusX.value, focusY.value].every(Number.isFinite)) throw new Error('凝视坐标必须为有效数字')
+        if (![focusX.value, focusY.value].every(Number.isFinite)) throw new Error(tComposablesRoot('msGazeInvalidNumber'))
         model?.focus(Math.max(-1, Math.min(1, focusX.value)), Math.max(-1, Math.min(1, focusY.value)))
       }
       applyTest()
@@ -170,7 +171,7 @@ export function useModelStudio(hostId: string) {
       inspection.value = result
       expressions.value = result.candidates.expressions.map(item => item.name)
       motions.value = result.candidates.motions
-      message.value = result.valid ? '文件检查通过。加载预览后才能读取真实参数并校准。' : '文件检查未通过，请补齐或修正下列文件。'
+      message.value = result.valid ? tComposablesRoot('msInspectPassed') : tComposablesRoot('msInspectFailed')
     } catch (error) { if (token === generation && !controller.signal.aborted) message.value = errorText(error) }
     finally { if (token === generation) busy.value = false; if (inspectionRequest === controller) inspectionRequest = null }
   }
@@ -182,32 +183,32 @@ export function useModelStudio(hostId: string) {
       const value = await apiClient.request<SavedModel>(`/api/live2d-import/${encodeURIComponent(id)}`, { cache: 'no-store', signal: controller.signal })
       if (token !== generation || controller.signal.aborted) return
       const character = getCompanionCharacter(id)
-      if (value.id !== id || !validateAdapterProfile(value.profile).valid || !value.fingerprint) throw new Error('已保存的模型配置无效')
+      if (value.id !== id || !validateAdapterProfile(value.profile).valid || !value.fingerprint) throw new Error(tComposablesRoot('msSavedConfigInvalid'))
       saved.value = value
       Object.assign(identity, { id, name: character?.name || id, persona: character?.personaPrompt || '', author: '', terms: '' })
       restoreBindings(value.profile); savedForm.value = formSnapshot()
       const avatar = resolveCompanionAvatar(id)?.avatar
       expressions.value = avatar?.expressions?.map(item => item.id) || []
       motions.value = Object.values(value.profile.interactions || {}).map(item => ({ group: item.group, index: 0 }))
-      message.value = value.disabled ? '该模型已停用，文件和角色记忆仍保留。重新载入页面后角色列表会更新。' : '已读取当前配置。加载预览后可重新校准；保存时会检查版本冲突。'
+      message.value = value.disabled ? tComposablesRoot('msModelDisabled') : tComposablesRoot('msConfigLoaded')
     } catch (error) { if (token === generation && !controller.signal.aborted) message.value = errorText(error) }
     finally { if (token === generation) busy.value = false; if (request === controller) request = null }
   }
   async function preview() {
     if (busy.value) return
-    if (saved.value?.disabled) { message.value = '该模型已停用，请重新载入页面更新角色列表'; return }
+    if (saved.value?.disabled) { message.value = tComposablesRoot('msDisabledReloadHint'); return }
     stopPreview(); const token = generation; busy.value = true; previewLoading.value = true
-    message.value = '正在载入模型与贴图，可随时取消加载。'
+    message.value = tComposablesRoot('msLoadingModel')
     try {
       const controller = new AbortController(); abort = controller
-      loadTimer = setTimeout(() => failPreview(token, new Error('模型加载超时，可修正文件后重试')), 30000)
+      loadTimer = setTimeout(() => failPreview(token, new Error(tComposablesRoot('msLoadTimeout'))), 30000)
       let modelUrl = saved.value ? resolveCompanionAvatar(identity.id)?.avatar.modelPath : undefined
       if (!saved.value && inspection.value) {
         const urls = await createModelPreviewUrls(inspection.value, controller.signal)
         if (token !== generation) { urls.release(); return }
         modelUrl = urls.modelUrl; releaseUrls = urls.release
       }
-      if (!modelUrl) throw new Error('尚未选择可预览的模型')
+      if (!modelUrl) throw new Error(tComposablesRoot('msNoPreviewableModel'))
       // Connecting creates a session; only the model callbacks complete this load.
       const connected = await connectModelPreview(`#${hostId}`, modelUrl, controller.signal, value => {
         if (token !== generation) return
@@ -217,7 +218,7 @@ export function useModelStudio(hostId: string) {
         baseline = new Map(parameters.value.map(item => [item.id, item.value ?? item.default]))
         value.onBeforeModelUpdate(() => { if (token === generation && model === value) applyTest() })
         clearTimeout(loadTimer); ready.value = true; previewLoading.value = false; busy.value = false
-        message.value = parameters.value.length ? `预览已加载，读取到 ${parameters.value.length} 个真实参数。候选需要逐项确认。` : '预览已加载，但运行库未提供参数枚举；不能保存猜测的参数绑定。'
+        message.value = parameters.value.length ? tComposablesRoot('msPreviewLoadedParams', { count: parameters.value.length }) : tComposablesRoot('msPreviewNoParamEnum')
       }, error => failPreview(token, error))
       if (token !== generation) connected.destroy()
       else session = connected
@@ -226,8 +227,8 @@ export function useModelStudio(hostId: string) {
   async function play(kind: 'expression' | 'motion', name: string, index = 0) {
     stopTest(); const current = model, token = generation, playbackToken = playbackVersion
     try {
-      if (!current || !ready.value) throw new Error('请先加载预览')
-      if (kind === 'expression' ? !expressions.value.includes(name) : !motions.value.some(item => item.group === name && item.index === index)) throw new Error('该项不在模型候选清单中')
+      if (!current || !ready.value) throw new Error(tComposablesRoot('msLoadPreviewFirst'))
+      if (kind === 'expression' ? !expressions.value.includes(name) : !motions.value.some(item => item.group === name && item.index === index)) throw new Error(tComposablesRoot('msItemNotInCandidates'))
       if (kind === 'motion') playback = { group: name, started: false }
       playbackTimer = setTimeout(() => {
         if (token === generation && playbackToken === playbackVersion) stopTest()
@@ -235,10 +236,10 @@ export function useModelStudio(hostId: string) {
       const result = kind === 'expression' ? await current?.expression(name) : await current?.motion(name, index, 3)
       if (token !== generation || current !== model || playbackToken !== playbackVersion) return
       if (!result) stopTest()
-      message.value = result ? '正在预览，请观察实际效果；结束后恢复。' : '运行库未能播放该项'
+      message.value = result ? tComposablesRoot('msPreviewPlaying') : tComposablesRoot('msPreviewPlayFailed')
     } catch (error) { if (token === generation && playbackToken === playbackVersion) { stopTest(); message.value = errorText(error) } }
   }
-  function draftKey() { if (!fingerprint.value) throw new Error('请先选择模型'); return `aics-model-draft-${fingerprint.value}` }
+  function draftKey() { if (!fingerprint.value) throw new Error(tComposablesRoot('msSelectModelFirst')); return `aics-model-draft-${fingerprint.value}` }
   async function saveDraft() {
     if (draftSaving.value || busy.value || disposed) return
     const token = generation
@@ -248,52 +249,52 @@ export function useModelStudio(hostId: string) {
       draftReceipt = writeProfileLocal(key, snapshot)
       await draftReceipt.confirm()
       if (token === generation && !disposed) message.value = snapshot === formSnapshot()
-        ? '校准草稿已保存，角色配置仍需单独保存；新导入的模型文件不包含在草稿中。'
-        : '上一份校准草稿已保存，当前还有更新的修改。'
-    } catch (error) { if (token === generation && !disposed) message.value = `草稿保存失败：${errorText(error)}` }
+        ? tComposablesRoot('msDraftSaved')
+        : tComposablesRoot('msPrevDraftSaved')
+    } catch (error) { if (token === generation && !disposed) message.value = tComposablesRoot('msDraftSaveFailed', { reason: errorText(error) }) }
     finally { draftSaving.value = false }
   }
   function restoreDraft() {
     try {
-      const text = localStorage.getItem(draftKey()); if (!text) throw new Error('该模型没有草稿')
-      if (!ready.value || !parameters.value.length) throw new Error('请先加载预览，才能按实际参数校验草稿')
-      if (text.length > 65536) throw new Error('草稿过大')
+      const text = localStorage.getItem(draftKey()); if (!text) throw new Error(tComposablesRoot('msNoDraft'))
+      if (!ready.value || !parameters.value.length) throw new Error(tComposablesRoot('msLoadPreviewForDraft'))
+      if (text.length > 65536) throw new Error(tComposablesRoot('msDraftTooLarge'))
       const value = JSON.parse(text)
       const readBinding = (binding: unknown): CalibrationBinding => {
-        if (!binding || typeof binding !== 'object') throw new Error('草稿绑定无效')
+        if (!binding || typeof binding !== 'object') throw new Error(tComposablesRoot('msDraftBindingsInvalid'))
         const b = binding as CalibrationBinding
-        if (typeof b.id !== 'string' || ![b.closed, b.open].every(Number.isFinite)) throw new Error('草稿绑定无效')
+        if (typeof b.id !== 'string' || ![b.closed, b.open].every(Number.isFinite)) throw new Error(tComposablesRoot('msDraftBindingsInvalid'))
         return { id: b.id, closed: b.closed, open: b.open }
       }
       const bindings = [readBinding(value.mouth), readBinding(value.leftEye), readBinding(value.rightEye)] as const
       const candidateIdentity = { ...identity }
       if (!saved.value) for (const key of Object.keys(candidateIdentity) as (keyof typeof identity)[]) {
-        if (typeof value.identity?.[key] !== 'string' || value.identity[key].length > 8000) throw new Error('草稿角色资料无效')
+        if (typeof value.identity?.[key] !== 'string' || value.identity[key].length > 8000) throw new Error(tComposablesRoot('msDraftProfileInvalid'))
         candidateIdentity[key] = value.identity[key]
       }
       buildCalibratedProfile(candidateIdentity.id, parameters.value, bindings[0], bindings.slice(1), saved.value?.profile)
       stopTest(); Object.assign(identity, candidateIdentity)
       for (const [index, binding] of [mouth, leftEye, rightEye].entries()) Object.assign(binding, bindings[index])
-      message.value = '已恢复草稿，保存前仍需校验真实参数范围'
+      message.value = tComposablesRoot('msDraftRestored')
     } catch (error) { message.value = errorText(error) }
   }
-  function undo() { stopTest(); restoreBindings(saved.value?.profile); message.value = '已撤销未保存的校准，模型文件未修改' }
+  function undo() { stopTest(); restoreBindings(saved.value?.profile); message.value = tComposablesRoot('msCalibrationReverted') }
   async function save() {
     if (!isLocalStudioHost() || busy.value || saved.value?.disabled) return
     const token = generation, controller = new AbortController(), previous = saved.value
     busy.value = true; request = controller
     try {
-      if (!ready.value || !parameters.value.length) throw new Error('请先加载模型并读取真实参数')
-      if (!/^[a-z0-9][a-z0-9_-]{0,79}$/.test(identity.id) || ['nene', 'natsume'].includes(identity.id)) throw new Error('请输入独立的角色 ID（小写字母、数字、短横线或下划线）')
+      if (!ready.value || !parameters.value.length) throw new Error(tComposablesRoot('msLoadModelBeforeSave'))
+      if (!/^[a-z0-9][a-z0-9_-]{0,79}$/.test(identity.id) || ['nene', 'natsume'].includes(identity.id)) throw new Error(tComposablesRoot('msInvalidCharId'))
       const profile = rawProfile()
       if (previous) {
-        if (identity.id !== previous.id) throw new Error('已导入角色的 ID 不能在校准中更改')
+        if (identity.id !== previous.id) throw new Error(tComposablesRoot('msCannotRenameId'))
         const result = await apiClient.request<SavedModel>(endpoint(), { method: 'PUT', signal: controller.signal, body: { profile, revision: previous.revision, fingerprint: previous.fingerprint } })
         if (token !== generation || controller.signal.aborted) return
         saved.value = { ...previous, ...result, profile }
       } else {
-        if (!identity.name.trim() || !identity.persona.trim() || !identity.author.trim() || !identity.terms.trim()) throw new Error('请填写角色名称、独立设定、来源与许可说明')
-        if (!inspection.value?.valid) throw new Error('文件检查未通过')
+        if (!identity.name.trim() || !identity.persona.trim() || !identity.author.trim() || !identity.terms.trim()) throw new Error(tComposablesRoot('msMissingProfileFields'))
+        if (!inspection.value?.valid) throw new Error(tComposablesRoot('msInspectNotPassed'))
         const form = new FormData()
         for (const item of inspection.value.entries) form.append('files', item.file, item.file.name)
         form.append('paths', JSON.stringify(inspection.value.entries.map(item => item.path)))
@@ -303,12 +304,12 @@ export function useModelStudio(hostId: string) {
         const result = await response.json()
         signal.throwIfAborted()
         if (token !== generation || controller.signal.aborted) return
-        if (!response.ok) throw new Error(result.error || '导入失败')
+        if (!response.ok) throw new Error(result.error || tComposablesRoot('msImportFailed'))
         saved.value = { ...result, profile, fingerprint: result.fingerprint || fingerprint.value }
       }
-      needsReload.value = true; message.value = '已保存。结束当前对话后重新载入页面，即可在角色列表使用。'
+      needsReload.value = true; message.value = tComposablesRoot('msSavedReloadHint')
       savedForm.value = formSnapshot()
-    } catch (error) { if (token === generation) message.value = `${error instanceof Error && error.name === 'TimeoutError' ? '模型导入等待超时' : errorText(error)}。请先重新读取配置确认结果，勿直接重复导入。` }
+    } catch (error) { if (token === generation) message.value = tComposablesRoot('msImportUnconfirmed', { reason: error instanceof Error && error.name === 'TimeoutError' ? tComposablesRoot('msImportTimeout') : errorText(error) }) }
     finally { if (token === generation) busy.value = false; if (request === controller) request = null }
   }
   async function rollback() {
@@ -318,9 +319,9 @@ export function useModelStudio(hostId: string) {
     try {
       const value = await apiClient.request<SavedModel>(`${endpoint()}/rollback`, { method: 'POST', signal: controller.signal, body: { revision: previous.revision, fingerprint: previous.fingerprint } })
       if (token !== generation || controller.signal.aborted) return
-      if (!validateAdapterProfile(value.profile).valid) throw new Error('返回的历史配置无效')
+      if (!validateAdapterProfile(value.profile).valid) throw new Error(tComposablesRoot('msHistoryConfigInvalid'))
       stopTest(); saved.value = { ...previous, ...value }; restoreBindings(saved.value.profile); savedForm.value = formSnapshot(); needsReload.value = true
-      message.value = '已恢复上一份配置；重新载入页面后生效'
+      message.value = tComposablesRoot('msHistoryRestored')
     } catch (error) { if (token === generation) message.value = errorText(error) }
     finally { if (token === generation) busy.value = false; if (request === controller) request = null }
   }
@@ -336,11 +337,11 @@ export function useModelStudio(hostId: string) {
     try {
       const value = await apiClient.request<SavedModel>(endpoint(), { method: 'DELETE', signal: controller.signal, body: { revision: previous.revision, fingerprint: previous.fingerprint } })
       if (token !== generation || controller.signal.aborted) return
-      if (value.disabled !== true || value.id !== previous.id) throw new Error('服务器未确认模型停用，请重新读取配置')
+      if (value.disabled !== true || value.id !== previous.id) throw new Error(tComposablesRoot('msDisableUnconfirmed'))
       stopPreview(); saved.value = { ...previous, ...value }; needsReload.value = true
-      message.value = '模型已停用。文件、聊天和角色记忆均保留；完成当前对话后重新载入页面，角色列表更新生效。'
+      message.value = tComposablesRoot('msDisabledSuccess')
     } catch (error) {
-      if (token === generation) message.value = `${errorText(error)}。若连接中断，请重新读取配置确认停用结果。`
+      if (token === generation) message.value = tComposablesRoot('msDisableError', { reason: errorText(error) })
     } finally { if (token === generation) busy.value = false; if (request === controller) request = null }
   }
   async function importProfile(file: File) {
@@ -348,17 +349,17 @@ export function useModelStudio(hostId: string) {
     busy.value = true
     const token = generation, expectedFingerprint = fingerprint.value
     try {
-      if (!ready.value || !parameters.value.length || !expectedFingerprint) throw new Error('请先加载预览，才能校验配置的真实参数')
-      if (file.size > 65536) throw new Error('配置文件过大')
+      if (!ready.value || !parameters.value.length || !expectedFingerprint) throw new Error(tComposablesRoot('msLoadPreviewForConfig'))
+      if (file.size > 65536) throw new Error(tComposablesRoot('msConfigTooLarge'))
       const data = JSON.parse(await file.text())
       if (token !== generation || expectedFingerprint !== fingerprint.value) return
-      if (data.fingerprint !== expectedFingerprint || !validateAdapterProfile(data.profile).valid) throw new Error('配置与模型指纹不匹配，或配置无效')
+      if (data.fingerprint !== expectedFingerprint || !validateAdapterProfile(data.profile).valid) throw new Error(tComposablesRoot('msConfigFingerprintMismatch'))
       const p = data.profile as Live2DAdapterProfile
       const expected = saved.value?.profile
-      if (expected && (p.avatarId !== expected.avatarId || p.profileId !== expected.profileId)) throw new Error('配置属于另一外观')
+      if (expected && (p.avatarId !== expected.avatarId || p.profileId !== expected.profileId)) throw new Error(tComposablesRoot('msConfigOtherVariant'))
       const [candidateMouth, ...candidateEyes] = profileBindings(p)
       buildCalibratedProfile(identity.id, parameters.value, candidateMouth, candidateEyes, expected)
-      stopTest(); restoreBindings(p); message.value = '已载入口型与眨眼校准，保存后生效'
+      stopTest(); restoreBindings(p); message.value = tComposablesRoot('msCalibrationLoaded')
     } catch (error) { if (token === generation) message.value = errorText(error) }
     finally { if (token === generation) busy.value = false }
   }

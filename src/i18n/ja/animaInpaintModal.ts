@@ -40,7 +40,7 @@ export default {
   loraAssist: "キャラクターモデル補助（LoRA）",
   neneShort: "寧々",
   natsumeShort: "ナツメ",
-  both: "宁宁と夏目",
+  both: "寧々とナツメ",
   generic: "汎用",
   followCharacter: "現在のキャラクターに合わせる（{value}）",
   genericMode: "汎用モード（LoRA なし・任意のアニメ画像）",

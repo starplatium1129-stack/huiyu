@@ -22,6 +22,7 @@ import { hasVideoPromptContent } from '@/components/video/videoPromptReadiness'
 import type { VideoPromptDrafts, VideoPromptMode, VideoPromptPreviewRequest, VideoPromptRecipe, VideoPromptSource } from '../../../types/videoPrompt'
 import { useNativeH3Recipe, useVideoModeOptions, useVideoRequest, watchVideoDiscard, type StudioMode } from './useVideoRequest'
 import { useVideoJobCommands, useVideoJobObservation } from './useVideoJobCommands'
+import { tComposablesMedia } from '@/i18n/composablesMedia'
 
 export function formatSeconds(total: number) {
   const safe = Math.max(0, Math.round(total))
@@ -59,13 +60,13 @@ function useVideoDriver(kind: Readonly<Ref<DrivingInput | undefined>>, checkOwne
     error.value = ''
     try {
       checkOwner()
-      if (!file.size || file.size > 20 * 1024 * 1024) throw new Error('请选择 20 MiB 以内的素材')
+      if (!file.size || file.size > 20 * 1024 * 1024) throw new Error(tComposablesMedia('videoDriverSizeLimit'))
       const result = await uploadVideoDriver(file, inputKind, controller.signal)
       controller.signal.throwIfAborted()
       checkOwner()
       source.value = { kind: inputKind, name: result.name, label: file.name }
     } catch (cause) {
-      if (!controller.signal.aborted) error.value = cause instanceof Error ? cause.message : '素材上传失败'
+      if (!controller.signal.aborted) error.value = cause instanceof Error ? cause.message : tComposablesMedia('videoDriverUploadFailed')
     } finally {
       if (pending === controller) stop()
     }
@@ -108,7 +109,7 @@ export function useVideoWorkspace() {
   const pageOwner = tempResultOwner()
   const requestPending = submission.pending
   const requestUnconfirmed = submission.unconfirmed
-  const checkOwner = () => { submission.check(); if (!sameTempResultOwner(pageOwner)) throw new Error('视频所属工作区已变化，请回到原连接核对') }
+  const checkOwner = () => { submission.check(); if (!sameTempResultOwner(pageOwner)) throw new Error(tComposablesMedia('videoWorkspaceChanged')) }
 
   // Route selections and local submissions share ownership; clearing a consumed
   // deep link must not count as a newer selection than the submission itself.
@@ -320,9 +321,9 @@ export function useVideoWorkspace() {
   async function appendReference(expected: VideoReferenceImage[], entry: VideoReferenceImage, validated: Blob) {
     checkOwner()
     if (disposed || !pageActive || selectedMode.value !== 'reference' || submitting.value || references.busy.value
-      || expected !== referenceImages.value) throw new Error('视频草稿已变化，请从历史重新添加参考图。')
-    if (expected.some(item => item.imageId === entry.imageId)) throw new Error('参考图已在列表中。')
-    if (expected.length >= MAX_VIDEO_REFERENCES) throw new Error('已满 9 张，请先移除一张再从历史添加。')
+      || expected !== referenceImages.value) throw new Error(tComposablesMedia('videoDraftChangedRef'))
+    if (expected.some(item => item.imageId === entry.imageId)) throw new Error(tComposablesMedia('videoRefAlreadyAdded'))
+    if (expected.length >= MAX_VIDEO_REFERENCES) throw new Error(tComposablesMedia('videoRefLimitReached'))
     const preview = referencePreview.value = { imageId: entry.imageId, blob: validated }
     referenceImages.value = [...expected, { imageId: entry.imageId, name: entry.name }]
     try { await videoDraftTools.persistAndConfirm() }
@@ -339,7 +340,7 @@ export function useVideoWorkspace() {
       if (videoStore.videoTaskIssue) throw new Error(videoStore.videoTaskIssue)
       const value = submission.request.value ? await submission.observe(signal)
         : videoStore.videoTask ? (await fetchVideoJob(videoStore.videoTask.jobId, signal)).job : null
-      if (value && 'shots' in value) throw new Error('视频请求返回了错误的任务类型')
+      if (value && 'shots' in value) throw new Error(tComposablesMedia('videoWrongTaskType'))
       return value
     },
     update: value => submission.update(value),
@@ -429,7 +430,7 @@ export function useVideoWorkspace() {
       selectModelForMode()
     } catch (error) {
       if (statusRequest !== controller || controller.signal.aborted || disposed) return
-      statusReadError.value = error instanceof Error ? error.message : '视频环境检测失败'
+      statusReadError.value = error instanceof Error ? error.message : tComposablesMedia('videoEnvCheckFailed')
     } finally {
       if (statusRequest === controller) { statusRequest = null; statusLoading.value = false }
     }
@@ -567,7 +568,7 @@ export function useVideoWorkspace() {
     const unknown = unconfirmed || current?.needsReview
     const state = generationTask(submitting.value ? 'submitting' : current?.status || 'idle')
     return {
-      kind: 'video', title: '视频创作', backend: current ? { kind: 'video', id: current.id } : undefined,
+      kind: 'video', title: tComposablesMedia('videoTaskTitle'), backend: current ? { kind: 'video', id: current.id } : undefined,
       route: current ? '/video-studio?job=' + encodeURIComponent(current.id) : '/video-studio',
       resultRoute: current?.resultAvailable ? '/video-studio?job=' + encodeURIComponent(current.id) : undefined,
       status: submitting.value ? 'running' : !current ? unboundTaskStatus.value : unknown ? 'interrupted' : state.taskStatus,

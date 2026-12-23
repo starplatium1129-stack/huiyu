@@ -17,6 +17,7 @@ import { tempResultOwner, sameTempResultOwner, type TempResultOwner } from '@/ut
 import { storageWriteMessage } from '@/utils/storageKeys'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 import type { DrawSubject } from '@/utils/popularContent'
+import { tComposablesPrompt } from '@/i18n/composablesPrompt'
 
 export interface PromptDraftState {
   storyOrigin: Ref<StoryOrigin | undefined>
@@ -68,16 +69,16 @@ export function usePromptDraft(state: PromptDraftState) {
   const draftSaveState = ref<'idle' | 'pending' | 'saved' | 'failed'>('idle')
   const draftSaveError = ref('')
   function failed(error: unknown) {
-    draftSaveState.value = 'failed'; draftSaveError.value = storageWriteMessage(error, '草稿')
+    draftSaveState.value = 'failed'; draftSaveError.value = storageWriteMessage(error, tComposablesPrompt('pdDraftLabel'))
     if (!disposed) flash(draftSaveError.value)
   }
   function persistDraft(): Promise<void> {
     if (draftTimer) clearTimeout(draftTimer)
     draftTimer = null
     try {
-      if (restoreFailed) throw new Error('原草稿尚未恢复，请先重新打开页面，或明确重试保存当前输入')
+      if (restoreFailed) throw new Error(tComposablesPrompt('pdOrigNotRestored'))
       draftOwner ??= tempResultOwner()
-      if (!sameTempResultOwner(draftOwner)) throw new Error('草稿资料来源已变化，请回到原工作区保存或导出当前输入')
+      if (!sameTempResultOwner(draftOwner)) throw new Error(tComposablesPrompt('pdSourceChanged'))
       // A failed/unknown write keeps its original operation. New edits alone
       // admit a successor; an older acknowledgement cannot mark them saved.
       if (!latestWrite || latestWrite.revision !== editRevision) {
@@ -202,14 +203,14 @@ export function usePromptDraft(state: PromptDraftState) {
       if (disposed || revision !== restoreRevision || !isCurrent() || !sameTempResultOwner(owner)
         || readPromptDraft() !== raw || fingerprint() !== before) return false
       const restored = restorePromptDraft(state, raw)
-      if (!restored) throw new Error('已有草稿的结构无法恢复')
+      if (!restored) throw new Error(tComposablesPrompt('pdCorruptStructure'))
       draftOwner = owner; editRevision++; latestWrite = undefined
       restoreFailed = false; draftSaveState.value = 'idle'; draftSaveError.value = ''
       return true
     } catch {
       if (raw && !disposed && revision === restoreRevision && isCurrent()) {
         restoreFailed = true; draftSaveState.value = 'failed'
-        draftSaveError.value = '草稿恢复未成功，原记录已保留。请重新打开页面；重试保存会用当前输入替换旧草稿。'
+        draftSaveError.value = tComposablesPrompt('pdRestoreFailedKeepOrig')
       }
       return false
     }

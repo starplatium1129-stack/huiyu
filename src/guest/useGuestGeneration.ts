@@ -1,5 +1,6 @@
-import { onScopeDispose, ref } from 'vue'
+import { computed, onScopeDispose, ref } from 'vue'
 import { AcceptedTaskTerminalError } from '@/application/artwork/taskResultIdentity'
+import { tGuestStudio, type GuestStudioMessageKey } from '@/i18n/guestStudio'
 import { apiClient, ApiClientError } from '@/api/client'
 import {
   jobPath, fetchResultImage, waitForDirectImageJob, acceptDirectImageRequest,
@@ -47,13 +48,20 @@ function entryRejection(error: unknown) {
   ].includes(error.code || '')
 }
 
-function messageFor(error: unknown) {
-  if (error instanceof AcceptedTaskTerminalError || error instanceof DirectRequestRejected) return error.message
-  if (error instanceof ApiClientError && error.status === 401) return '会话已失效，请重新打开邀请链接。'
-  if (error instanceof ApiClientError && error.status === 429) return '请求太频繁了，请稍等几秒再试。'
-  if (ended(error)) return '原任务已过期，或房主的服务已重启，可以重新生成。'
-  if (entryRejection(error) && error instanceof Error) return error.message
-  return '暂时无法读取原任务，连接恢复后可点击「继续读取原图」。'
+type GuestMessageState = { key: GuestStudioMessageKey } | { text: string } | null
+
+function errorStateFor(error: unknown): Exclude<GuestMessageState, null> {
+  if (error instanceof AcceptedTaskTerminalError || error instanceof DirectRequestRejected) return { text: error.message }
+  if (error instanceof ApiClientError && error.status === 401) return { key: 'errSessionExpired' }
+  if (error instanceof ApiClientError && error.status === 429) return { key: 'errRateLimited' }
+  if (ended(error)) return { key: 'errTaskExpired' }
+  if (entryRejection(error) && error instanceof Error) return { text: error.message }
+  return { key: 'errCannotReadTask' }
+}
+
+function resolveMessage(state: GuestMessageState): string {
+  if (!state) return ''
+  return 'key' in state ? tGuestStudio(state.key) : state.text
 }
 
 async function readResult(path: string, signal: AbortSignal, reconnecting: () => void) {
@@ -77,8 +85,10 @@ export function useGuestGeneration(onResult: (payload: GuestResultPayload) => vo
   const connected = ref(false)
   const ready = ref(false)
   const phase = ref<GuestGenerationPhase>('idle')
-  const notice = ref('')
-  const error = ref('')
+  const noticeState = ref<GuestMessageState>(null)
+  const errorState = ref<GuestMessageState>(null)
+  const notice = computed(() => resolveMessage(noticeState.value))
+  const error = computed(() => resolveMessage(errorState.value))
   const progress = ref<number>()
   const elapsedSeconds = ref(0)
   const life = new AbortController()
@@ -118,7 +128,7 @@ export function useGuestGeneration(onResult: (payload: GuestResultPayload) => vo
   async function connect() {
     if (checking.value) return false
     checking.value = true
-    error.value = ''
+    errorState.value = null
     try {
       if (invite) {
         await apiClient.request('/api/guest/session', {
@@ -136,9 +146,9 @@ export function useGuestGeneration(onResult: (payload: GuestResultPayload) => vo
     } catch (cause) {
       connected.value = ready.value = false
       if (!life.signal.aborted) {
-        error.value = cause instanceof ApiClientError && cause.status === 401
-          ? '请重新打开房主发来的邀请链接。'
-          : '暂时连不上房主的电脑，请确认对方保持绘遇运行后点「重新连接」。'
+        errorState.value = cause instanceof ApiClientError && cause.status === 401
+          ? { key: 'errReopenInvite' }
+          : { key: 'errHostOffline' }
       }
       return false
     } finally { checking.value = false }
@@ -153,47 +163,47 @@ export function useGuestGeneration(onResult: (payload: GuestResultPayload) => vo
     busy.value = true
     phase.value = 'submitting'
     progress.value = undefined
-    error.value = ''
+    errorState.value = null
     startTimer()
     const key = submission ? crypto.randomUUID() : attempt.value
-    notice.value = submission ? '正在向房主提交绘制请求…' : '正在查找原任务…'
+    noticeState.value = submission ? { key: 'noticeSubmitting' } : { key: 'noticeFindingTask' }
     try {
       const accepted = await acceptDirectImageRequest('anima', { ...submission }, key, {
         signal, resume: !submission, onSubmitting: () => keep(key),
       })
       const job = await waitForDirectImageJob('anima', accepted.id, signal, {
         immediate: true, timeoutMs: 20 * 60_000, intervalMs: 1500,
-        reconnecting: () => { notice.value = '网络波动，正在重新连接原任务…' },
+        reconnecting: () => { noticeState.value = { key: 'noticeReconnectingTask' } },
         update: job => {
           if (job.status === 'queued') {
             phase.value = 'queued'
-            notice.value = '正在排队等候房主出图…'
+            noticeState.value = { key: 'noticeQueued' }
           } else if (job.status === 'cancelling') {
             phase.value = 'cancelling'
-            notice.value = '正在停止绘制…'
+            noticeState.value = { key: 'noticeCancelling' }
           } else {
             phase.value = 'running'
-            notice.value = '房主正在为你绘制画面…'
+            noticeState.value = { key: 'noticeRunning' }
           }
           progress.value = typeof job.progress === 'number' ? Math.max(0, Math.min(1, job.progress)) : undefined
         },
       })
       const path = jobPath('anima', job.id) + '/result'
-      if (job.resultUrl !== path) throw new Error('图片地址与原任务不符')
+      if (job.resultUrl !== path) throw new Error(tGuestStudio('errResultUrlMismatch'))
       phase.value = 'reading'
-      notice.value = '画好了，正在把成品传到你的屏幕…'
-      const blob = await readResult(path, signal, () => { notice.value = '正在重新读取这张图…' })
+      noticeState.value = { key: 'noticeReading' }
+      const blob = await readResult(path, signal, () => { noticeState.value = { key: 'noticeRetryingImage' } })
       signal.throwIfAborted()
       const seed = typeof job.seed === 'number' && Number.isFinite(job.seed) ? job.seed : undefined
       onResult({ blob, seed, elapsedMs: Date.now() - startedAt })
       keep()
-      notice.value = '绘制完成，点击画面可放大查看。'
+      noticeState.value = { key: 'noticeComplete' }
     } catch (cause) {
       if (signal.aborted) return
       if (cause instanceof AcceptedTaskTerminalError || cause instanceof DirectRequestRejected || ended(cause)
         || (submission && entryRejection(cause))) keep()
-      notice.value = ''
-      error.value = messageFor(cause)
+      noticeState.value = null
+      errorState.value = errorStateFor(cause)
     } finally {
       if (run === current) {
         run = undefined
@@ -209,25 +219,25 @@ export function useGuestGeneration(onResult: (payload: GuestResultPayload) => vo
     if (cancelling.value) return
     run?.abort()
     const key = attempt.value
-    if (!key) { notice.value = ''; return }
+    if (!key) { noticeState.value = null; return }
     cancelling.value = true
     phase.value = 'cancelling'
-    notice.value = '正在停止绘制…'
-    error.value = ''
+    noticeState.value = { key: 'noticeCancelling' }
+    errorState.value = null
     try {
       const job = await cancelDirectImageRequest('anima', key, runtimeResourceIdentity())
       if (life.signal.aborted) return
       if (!job || (job.upstreamSettled === true && job.unknown === false && ['failed', 'cancelled'].includes(job.status))) {
         keep()
-        notice.value = '已停止这次绘制。'
+        noticeState.value = { key: 'noticeStopped' }
       } else {
-        notice.value = job.status === 'succeeded' ? '图片其实已经画好了，可点击「继续读取原图」。' : '已发送停止请求，可稍后查看状态。'
+        noticeState.value = job.status === 'succeeded' ? { key: 'noticeAlreadyDone' } : { key: 'noticeCancelSent' }
       }
     } catch (cause) {
       if (life.signal.aborted) return
       if (ended(cause)) keep()
-      notice.value = ''
-      error.value = messageFor(cause)
+      noticeState.value = null
+      errorState.value = errorStateFor(cause)
     } finally {
       cancelling.value = false
       if (!busy.value) phase.value = 'idle'

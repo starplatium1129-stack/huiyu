@@ -10,6 +10,7 @@ import type { InpaintSubmitPayload } from '@/components/AnimaInpaintModal.vue'
 import { automaticMaskBlocker, nativeAnimaRequestBlocker } from './animaRequest'
 import type { ComfyNodeReadiness } from '@/types/anima'
 import { assertWorkspaceMediaAuthority, workspaceMediaSource } from '@/platform/desktop/workspaceMediaSource'
+import { tComposablesGeneration } from '@/i18n/composablesGeneration'
 
 export type InpaintSubmissionSnapshot = {
   provider?: 'comfy' | 'native'
@@ -43,14 +44,14 @@ export async function submitAnimaInpaint(snapshot: InpaintSubmissionSnapshot, co
   const { signal, flash } = context
   signal.throwIfAborted()
   const wholeImage = snapshot.payload.editMode === 'whole'
-  if (wholeImage && snapshot.payload.maskBlob) throw new Error('整图重绘不能同时提交遮罩，请重新确认重绘区域')
+  if (wholeImage && snapshot.payload.maskBlob) throw new Error(tComposablesGeneration('aisWholeWithMask'))
   const maskBlocker = !wholeImage && !snapshot.payload.maskBlob && automaticMaskBlocker(snapshot)
   if (maskBlocker) throw new Error(maskBlocker)
   const source = workspaceMediaSource(snapshot.payload.imageBlob)
-  flash(wholeImage ? '正在准备原图与整图重绘…' : '正在准备原图与智能换装…')
-  const initImage = await uploadAnimaImage(snapshot.payload.imageBlob, signal, '原图上传失败')
+  flash(wholeImage ? tComposablesGeneration('aisPrepWhole') : tComposablesGeneration('aisPrepOutfit'))
+  const initImage = await uploadAnimaImage(snapshot.payload.imageBlob, signal, tComposablesGeneration('aisOrigUploadFailed'))
   const maskImage = snapshot.payload.maskBlob
-    ? await uploadAnimaImage(snapshot.payload.maskBlob, signal, '遮罩上传失败', true)
+    ? await uploadAnimaImage(snapshot.payload.maskBlob, signal, tComposablesGeneration('aisMaskUploadFailed'), true)
     : undefined
 
   // All values below come from the submission snapshot. Uploading the source
@@ -100,7 +101,7 @@ export async function submitAnimaInpaint(snapshot: InpaintSubmissionSnapshot, co
     ? `${snapshot.payload.negativePrompt}, face, head, hair, duplicate person, extra person`
     : snapshot.payload.negativePrompt
   if (!binding) {
-    flash('当前没有可用的无 LoRA Anima 底模，无法处理外部通用图片')
+    flash(tComposablesGeneration('aisNoNoLoraModel'))
     return
   }
   const nativeBlocker = snapshot.provider === 'native' && nativeAnimaRequestBlocker(snapshot.model.models, { ...context.submission.request, modelId: binding.modelId })
@@ -113,7 +114,7 @@ export async function submitAnimaInpaint(snapshot: InpaintSubmissionSnapshot, co
   // Popular characters retain their own identity even when the binding uses a LoRA.
   if (!snapshot.isPopular) context.submission.context = { ...context.submission.context, char: charLocked ?? 'none' }
   context.begin(URL.createObjectURL(snapshot.payload.imageBlob))
-  flash(wholeImage ? '正在执行整图重绘，人物与背景均可能变化…' : snapshot.provider === 'native' ? (maskImage ? '正在执行手绘局部重绘（实验性）…' : '正在执行本地自动识别与局部重绘（实验性）…') : maskImage ? '正在执行手绘局部换装…' : '正在执行自动识别与局部换装，节点的模型加载仍需验证…')
+  flash(wholeImage ? tComposablesGeneration('aisRunningWhole') : snapshot.provider === 'native' ? (maskImage ? tComposablesGeneration('aisRunningNativeManual') : tComposablesGeneration('aisRunningNativeAuto')) : maskImage ? tComposablesGeneration('aisRunningManual') : tComposablesGeneration('aisRunningAuto'))
   let pending: Promise<void>
   try { pending = context.generate({
     prompt: promptText,

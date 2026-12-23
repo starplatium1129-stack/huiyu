@@ -18,6 +18,7 @@ import {
 import { parseOutfitOverride } from '@/utils/wardrobeContent'
 import { defaultOutfit, findBlueprint, findCharacter, findOutfit, type SceneBlueprint } from '@/utils/popularContent'
 import type { DrawEngine } from '@/storage/settingsRepository'
+import { tComposablesPrompt } from '@/i18n/composablesPrompt'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
 type AnimaSession = ReturnType<typeof useAnimaSession>
@@ -103,14 +104,14 @@ function selection(value: unknown, allowed: ReadonlySet<string>): string | null 
 /** Versioned, allowlisted blueprint import. Legacy v1 objects without schema remain readable. */
 export async function loadBlueprint(raw: Record<string, unknown>, ctx: BlueprintContext): Promise<BlueprintLoadResult> {
   const { pb } = ctx
-  const interrupted = (): BlueprintLoadResult => ({ applied: false, message: '载入已中断，已应用部分保留；当前草稿未继续覆盖', warnings: [] })
+  const interrupted = (): BlueprintLoadResult => ({ applied: false, message: tComposablesPrompt('pbaInterrupted'), warnings: [] })
   if (ctx.isCurrent && !ctx.isCurrent()) return interrupted()
   if (raw.schema !== undefined && raw.schema !== SCHEMA) {
-    return { applied: false, message: '蓝图版本不受支持', warnings: [] }
+    return { applied: false, message: tComposablesPrompt('pbaUnsupportedVersion'), warnings: [] }
   }
   const draft = parsePromptBuilderDraft({ ...raw, updatedAt: raw.updatedAt ?? raw.exportedAt ?? Date.now() })
-  if (!draft) return { applied: false, message: '蓝图缺少可恢复的角色、场景或描述', warnings: [] }
-  if(draft.char==='triad')return {applied:false,message:'旧双角色配置依赖已退役的 SD 路径，原蓝图保留；请重新选择角色',warnings:[]}
+  if (!draft) return { applied: false, message: tComposablesPrompt('pbaMissingContent'), warnings: [] }
+  if(draft.char==='triad')return {applied:false,message:tComposablesPrompt('pbaLegacyTriad'),warnings:[]}
   const retiredSD=raw.drawEngine==='sd'
 
   const warnings: string[] = []
@@ -125,9 +126,9 @@ export async function loadBlueprint(raw: Record<string, unknown>, ctx: Blueprint
       ? (findOutfit(character, draft.outfitId || '') ?? (!draft.outfitId ? defaultOutfit(character) : null))
       : null
     const blueprint = draft.blueprintId ? findBlueprint(pb.sceneBlueprints, draft.blueprintId) : null
-    if (!character || !outfit) return { applied: false, message: '蓝图引用的热门角色或服装已不可用', warnings }
+    if (!character || !outfit) return { applied: false, message: tComposablesPrompt('pbaPopularUnavailable'), warnings }
     if (draft.blueprintId && (!blueprint || (blueprint.characterId && blueprint.characterId !== character.id))) {
-      return { applied: false, message: '蓝图引用的角色场景已不可用或归属不一致', warnings }
+      return { applied: false, message: tComposablesPrompt('pbaSceneUnavailable'), warnings }
     }
     // Reusing the same character may not trigger a context change. Retire
     // the previous wardrobe before adopting any matching saved tags.
@@ -145,7 +146,7 @@ export async function loadBlueprint(raw: Record<string, unknown>, ctx: Blueprint
     if (scene && !pb.isUnbound) ctx.selectScene(scene)
     else {
       pb.clearScene({ keepStory: true })
-      if (draft.sceneId) warnings.push(`原场景 ${draft.sceneId} 当前不可用，已保留其余自定义内容`)
+      if (draft.sceneId) warnings.push(tComposablesPrompt('pbaSceneMissingKeepCustom', { sceneId: draft.sceneId }))
     }
   }
 
@@ -155,7 +156,7 @@ export async function loadBlueprint(raw: Record<string, unknown>, ctx: Blueprint
   if (draft.visualDescription !== undefined) pb.visualDescription = draft.visualDescription
   if (draft.selections) {
     const validEmotions = draft.selections.emotion?.filter(id => EMOTION_IDS.has(id)) ?? []
-    if (validEmotions.length !== (draft.selections.emotion?.length ?? 0)) warnings.push('部分未知情绪选项已跳过')
+    if (validEmotions.length !== (draft.selections.emotion?.length ?? 0)) warnings.push(tComposablesPrompt('pbaUnknownEmotionsSkipped'))
     pb.selections.emotion = validEmotions
   }
   pb.restoreDirectorState({
@@ -183,7 +184,7 @@ export async function loadBlueprint(raw: Record<string, unknown>, ctx: Blueprint
   const source = pb.subject.kind === 'popular'
     ? findBlueprint(pb.sceneBlueprints, pb.subject.blueprintId ?? '') : pb.activeScene
   pb.randomVariation = activeRandomVariation(draft.randomVariation ?? null, pb, source)
-  if (draft.randomVariation && !pb.randomVariation) warnings.push('原灵感场景已变更，未套用旧场景改写')
+  if (draft.randomVariation && !pb.randomVariation) warnings.push(tComposablesPrompt('pbaInspirationChanged'))
 
   if(!retiredSD){
     const sdParams = safeSDParams(draft.sdParams)
@@ -193,7 +194,7 @@ export async function loadBlueprint(raw: Record<string, unknown>, ctx: Blueprint
   }
 
   const engine: DrawEngine = raw.drawEngine === 'krea2' ? 'krea2' : 'anima'
-  if(retiredSD)warnings.push('已沿用文本与构图，SD 生成参数未跨引擎迁移；请核对当前 Anima 条件')
+  if(retiredSD)warnings.push(tComposablesPrompt('pbaRetiredSdNoMigrate'))
   ctx.setDrawEngine(engine)
 
   const size = validSize(raw.size)
@@ -212,7 +213,7 @@ export async function loadBlueprint(raw: Record<string, unknown>, ctx: Blueprint
       || ctx.getDrawEngine && ctx.getDrawEngine() !== engine
       || settingsBefore !== ctx.getAnimaSettingsRevision?.() || sizeBefore !== ctx.sdSize.value) return interrupted()
     if (requestedModel && ctx.animaState.value.modelId !== requestedModel) {
-      warnings.push(`原底模 ${requestedModel} 当前不可用，已回落到可用底模`)
+      warnings.push(tComposablesPrompt('pbaModelFallback', { model: requestedModel }))
     }
     const patch: Parameters<AnimaSession['patchState']>[0] = {}
     const loraId = text(anima.loraId)
@@ -222,14 +223,14 @@ export async function loadBlueprint(raw: Record<string, unknown>, ctx: Blueprint
     else if (engine === 'anima' && typeof anima.characterLoraEnabled === 'boolean') {
       patch.characterLoraEnabled = anima.characterLoraEnabled
       patch.loraId = anima.characterLoraEnabled && loraId && ctx.animaState.value.loras.some(item => item.id === loraId && item.available !== false) ? loraId : ''
-      if (anima.characterLoraEnabled && loraId && !patch.loraId) warnings.push(`原 LoRA ${loraId} 当前不可用，未恢复`)
+      if (anima.characterLoraEnabled && loraId && !patch.loraId) warnings.push(tComposablesPrompt('pbaLoraUnavailable', { loraId }))
     }
     else if (loraId && ctx.animaState.value.loras.some(item => item.id === loraId)) { patch.loraId = loraId; if (engine === 'anima') patch.characterLoraEnabled = true }
-    else if (loraId) warnings.push(`原 LoRA ${loraId} 当前不可用，未恢复`)
+    else if (loraId) warnings.push(tComposablesPrompt('pbaLoraUnavailable', { loraId }))
     if (engine === 'krea2') {
       const styles = readKreaStyles(anima).filter(row => {
         const ready = ctx.animaState.value.styleLoras.some(item => item.id === row.id && item.available)
-        if (!ready) warnings.push(`原风格 LoRA ${row.id} 当前不可用，未恢复`)
+        if (!ready) warnings.push(tComposablesPrompt('pbaStyleLoraUnavailable', { id: row.id }))
         return ready
       })
       Object.assign(patch, kreaStyleState(styles), { kreaStyleRecipeId: text(anima.kreaStyleRecipeId) || '' })
@@ -263,7 +264,7 @@ export async function loadBlueprint(raw: Record<string, unknown>, ctx: Blueprint
     if (animaSize) ctx.applyRecommendedSize(animaSize)
   }
 
-  return { applied: true, message: '蓝图配置已完整载入', warnings }
+  return { applied: true, message: tComposablesPrompt('pbaLoadedFull'), warnings }
 }
 
 // Draft compatibility keeps its original permissive string/list rules. Blueprint

@@ -1,4 +1,6 @@
 import { shallowRef } from 'vue'
+import { setDataDisplayFetch } from '../i18n/dataDisplay.ts'
+import { tPlatformCore } from '../i18n/platformCore.ts'
 import type { FetchImplementation } from '../api/client.ts'
 import { isNativeDesktopOrigin } from './desktop/hostApi.ts'
 import { remapCharacterArt } from './characterArtState.ts'
@@ -18,9 +20,10 @@ export function runtimeResourceCors(): 'anonymous' | undefined { return desktopM
 /** Explicit application-resource fetch; it does not replace the browser global. */
 export const runtimeFetch: FetchImplementation = (input, init) => {
   if (!desktopMode || /^(blob:|data:)/.test(String(input))) return globalThis.fetch(input, init)
-  if (!transport) return Promise.reject(new Error('本地服务尚未连接'))
+  if (!transport) return Promise.reject(new Error(tPlatformCore('localServiceNotConnected')))
   return transport(input, init)
 }
+setDataDisplayFetch((input, init) => runtimeFetch(input, init))
 
 /** Resolves known application resources, never an arbitrary upstream download. */
 export function resolveRuntimeUrl(value: string | null | undefined): string {

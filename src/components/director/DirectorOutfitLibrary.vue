@@ -64,6 +64,7 @@
 </template>
 
 <script setup lang="ts">
+import { localizeCharacterName, localizeOutfitName } from '@/i18n/dataDisplay'
 import { drawingOutfitsText as panelText } from '@/i18n/drawingOutfits'
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import { useSceneStore } from '@/stores/sceneStore'
@@ -192,10 +193,18 @@ function useOutfitPresetLibrary(
   const limit = ref(48), type = ref('all'), source = ref('all')
   const canApply = computed(() => pb.isPopular || (!pb.isUnbound && pb.char !== 'triad'))
   const catalogItems = computed<CatalogOutfit[]>(() =>
-    catalogWardrobe(scenes.drawingProfiles, pb.popularCharacters).map(recipe => ({
-      ...recipe, kind: 'catalog', search: searchText(recipe.searchWords.join(' ')),
-      types: outfitTypes([recipe.outfitId, recipe.name, ...recipe.tokens].join(' ')),
-    })),
+    catalogWardrobe(scenes.drawingProfiles, pb.popularCharacters).map(recipe => {
+      const name = localizeOutfitName(recipe.sourceId, recipe.outfitId, recipe.name)
+      const sourceName = localizeCharacterName(recipe.sourceId, recipe.sourceName)
+      return {
+        ...recipe,
+        name,
+        sourceName,
+        kind: 'catalog',
+        search: searchText([...recipe.searchWords, name, sourceName].join(' ')),
+        types: outfitTypes([recipe.outfitId, recipe.name, name, ...recipe.tokens].join(' ')),
+      }
+    }),
   )
   const clothingTagItems = computed<ClothingTag[]>(() =>
     tags.value.map(tag => {

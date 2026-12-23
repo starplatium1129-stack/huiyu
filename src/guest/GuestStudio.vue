@@ -18,6 +18,7 @@ import { useGuestTheme } from './guestTheme'
 import { useGuestCatalog, type CatalogItem } from './useGuestCatalog'
 import { useGuestGeneration, type GuestResultPayload } from './useGuestGeneration'
 import { useGuestHistory, type GuestArtworkMeta, type GuestHistoryItem } from './useGuestHistory'
+import { tGuestStudio } from '@/i18n/guestStudio'
 
 const { theme, toggleTheme } = useGuestTheme()
 
@@ -68,7 +69,7 @@ const activeCharacterTitle = computed(() => {
   }
   return undefined
 })
-const contextTitle = computed(() => scene.value?.title || character.value?.title || '自由创作')
+const contextTitle = computed(() => scene.value?.title || character.value?.title || tGuestStudio('freeCreation'))
 const hasPromptOrSelection = computed(() => Boolean(character.value || scene.value || prompt.value.trim()))
 const canDraw = computed(() => !cancelling.value && !checking.value && (ready.value || Boolean(attempt.value)))
 
@@ -113,7 +114,7 @@ async function generate() {
   const effectivePrompt = description || (recipe || character.value ? '' : DEFAULT_GUEST_EXAMPLE)
 
   pendingMeta = {
-    title: scene.value?.title || character.value?.title || (description ? '自由创作' : '雨夜暖灯书店'),
+    title: scene.value?.title || character.value?.title || (description ? tGuestStudio('freeCreation') : tGuestStudio('rainyBookshopTitle')),
     prompt: effectivePrompt,
     character: character.value,
     scene: scene.value,
@@ -329,9 +330,9 @@ function applyHistorySettings(item: GuestHistoryItem) {
       </main>
 
       <footer class="guest-footer">
-        <span>绘遇 · 好友试玩画室</span>
+        <span>{{ tGuestStudio('footerTitle') }}</span>
         <span aria-hidden="true">·</span>
-        <span>画面由房主电脑实时生成，关闭页面后记录不保留</span>
+        <span>{{ tGuestStudio('footerNote') }}</span>
       </footer>
 
       <GuestHelpDialog v-model:open="helpOpen" :character-id="activeCharacterId" />

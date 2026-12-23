@@ -7,6 +7,7 @@ import { parseCompanionChatImage } from '@/utils/chatStorageSchema'
 import { artworkRepository } from '@/storage/artworkRepository'
 import { onRuntimeChange } from '@/platform/desktop/connection'
 import { imageMediaSession } from '@/platform/imageMediaSession'
+import { tComposablesChatLazy } from '@/i18n/composablesChatLazy'
 
 export interface ChatConnectionOptions {
   storage: Pick<ReturnType<typeof useChatStorage>, 'setApiSettings' | 'setModel'>
@@ -58,7 +59,7 @@ export function createChatTurnConnection(options: ChatConnectionOptions) {
       options.apiModel.value = connection.apiModel
       void Promise.resolve(options.storage.setApiSettings({
         baseUrl: connection.baseUrl, model: connection.apiModel, apiKey: connection.apiKey,
-      }, 'model')).catch(() => { if (canPresent() && connectionMatches(connection)) options.onError('模型配置未能安全保存，当前回复不受影响，请稍后重试。') })
+      }, 'model')).catch(() => { if (canPresent() && connectionMatches(connection)) options.onError(tComposablesChatLazy('modelConfigSaveFailed')) })
     } else if (connection.provider !== 'api' || hostMode) {
       connection.currentModel = String(rawModel)
       if (!ownsDraft) return

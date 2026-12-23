@@ -1,4 +1,5 @@
 import { apiClient } from './client'
+import { tApiRuntime } from '../i18n/apiRuntime'
 
 export interface GpuQueue {
   paused: boolean
@@ -48,6 +49,6 @@ export async function gpuQueue(signal: AbortSignal, paused?: boolean): Promise<G
     ) ||
     typeof value.blocked !== 'boolean'
   )
-    throw new Error('本机 GPU 队列状态无效。')
+    throw new Error(tApiRuntime('gpuQueueInvalid'))
   return value
 }

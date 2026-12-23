@@ -15,4 +15,7 @@ export default {
   needComposition: "Choose at least one composition.",
   alreadyClean: "This character portrait is already prepared.",
   unsupported: "The local model does not support this combination of references or image size.",
+  defaultCharacterName: "Character",
+  cleanPortraitTitle: "{name} · Clean portrait",
+  customPartsLabel: "Custom pieces",
 } satisfies Readonly<Record<GuideFeedbackMessageKey, string>>

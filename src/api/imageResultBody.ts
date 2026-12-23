@@ -1,15 +1,16 @@
 // The native PNG and Muse relay result limit. Only the memory-backed retry
 // uses this budget; successful browser-managed downloads keep their old limits.
+import { tApiRuntime } from '../i18n/apiRuntime'
 export const IMAGE_RESULT_RETRY_BYTES = 32 * 1024 * 1024
 
 async function readResultChunks(response: Response, signal: AbortSignal): Promise<Blob> {
   const encoded = response.headers.get('content-encoding')
   const declared = response.headers.get('content-length')
   const expected = (!encoded || encoded === 'identity') && declared !== null ? Number(declared) : null
-  const tooLarge = () => new Error('成片超过 32 MiB，无法用备用方式读取。原成片仍在任务中。')
+  const tooLarge = () => new Error(tApiRuntime('resultOver32M'))
   if (expected !== null && expected > IMAGE_RESULT_RETRY_BYTES) throw tooLarge()
   const reader = response.body?.getReader()
-  if (!reader) throw new Error('成片数据暂不可读，请重新读取原任务')
+  if (!reader) throw new Error(tApiRuntime('resultTempUnreadable'))
   const chunks: BlobPart[] = []
   let bytes = 0, complete = false
   try {
@@ -22,7 +23,7 @@ async function readResultChunks(response: Response, signal: AbortSignal): Promis
       chunks.push(value)
     }
     signal.throwIfAborted()
-    if (expected !== null && expected !== bytes) throw new Error('成片未完整接收，请重新读取原任务')
+    if (expected !== null && expected !== bytes) throw new Error(tApiRuntime('resultIncomplete'))
     return new Blob(chunks, { type: response.headers.get('content-type') ?? '' })
   } finally {
     if (!complete) await reader.cancel().catch(() => {})

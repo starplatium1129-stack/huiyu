@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { localizeCharacterName, localizeOutfitName } from '@/i18n/dataDisplay'
 import { popularPickersText as t } from '@/i18n/popularPickers'
 import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
 
@@ -28,7 +29,13 @@ const browser = ref<InstanceType<typeof CharacterDirectoryDialog> | null>(null)
 const directoryOpened = ref(false)
 const searchProxy = computed({ get: () => props.search, set: value => emit('update:search', value) })
 const directoryItems = computed(() => directoryOpened.value
-  ? props.characters.map(character => ({ id: character.id, name: character.displayName, source: character.franchise, aliases: character.aliases, image: popularPortraitSrc(character.id) }))
+  ? props.characters.map(character => ({
+      id: character.id,
+      name: localizeCharacterName(character.id, character.displayName),
+      source: character.franchise,
+      aliases: [...character.aliases, character.displayName],
+      image: popularPortraitSrc(character.id),
+    }))
   : [])
 function prewarmBrowser() {
   if (!props.characters.length) return
@@ -70,10 +77,10 @@ const sourceLabel = computed(() => {
          不再让卡片和浏览按钮各自成框、各自打开同一个弹窗。 -->
     <button type="button" class="character-browse-button tw:grid tw:gap-0 tw:w-full tw:min-w-0 tw:p-0 tw:rounded-lg tw:overflow-hidden tw:text-left tw:cursor-pointer" aria-haspopup="dialog" @pointerenter.once="prewarmBrowser" @focusin.once="prewarmBrowser" @click="openBrowser">
       <span class="character-browse-trigger tw:flex tw:items-center tw:gap-s-3 tw:min-w-0 tw:p-s-3">
-        <CharacterPortrait :src="resolveRuntimeUrl(selectedCharacter ? popularPortraitSrc(selectedCharacter.id) : undefined)" :name="selectedCharacter?.displayName || t('characterFallback')" />
+        <CharacterPortrait :src="resolveRuntimeUrl(selectedCharacter ? popularPortraitSrc(selectedCharacter.id) : undefined)" :name="selectedCharacter ? localizeCharacterName(selectedCharacter.id, selectedCharacter.displayName) : t('characterFallback')" />
         <span v-content-motion:fade="selectedCharacterId" class="character-current-text tw:min-w-0 tw:grid tw:gap-s-2">
           <small class="character-current-kicker">{{ t('leadKicker') }}</small>
-          <strong>{{ selectedCharacter?.displayName || t('selectCharacterPrompt') }}</strong>
+          <strong>{{ selectedCharacter ? localizeCharacterName(selectedCharacter.id, selectedCharacter.displayName) : t('selectCharacterPrompt') }}</strong>
           <StudioTooltip :content="sourceLabel">
             <small>{{ sourceLabel }}</small>
           </StudioTooltip>
@@ -97,7 +104,7 @@ const sourceLabel = computed(() => {
           :aria-pressed="selectedOutfit?.id === outfit.id"
           @click="emit('select-outfit', outfit.id)">
           <ArchiveIcon :name="selectedOutfit?.id === outfit.id ? 'success' : 'wardrobe'" aria-hidden="true" />
-          <span>{{ outfit.name }}</span>
+          <span>{{ localizeOutfitName(selectedCharacter.id, outfit.id, outfit.name) }}</span>
         </button>
       </div>
     </div>

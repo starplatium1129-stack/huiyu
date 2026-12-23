@@ -1,4 +1,5 @@
 import { isSystemSpeechSupported } from './voice/systemSpeechSupport.ts'
+import { tComposablesVoice } from '@/i18n/composablesVoice'
 export { isSystemSpeechSupported }
 
 export interface AudioWithSource extends HTMLAudioElement {
@@ -97,7 +98,7 @@ function pickSystemVoice(language: 'zh' | 'ja'): SpeechSynthesisVoice | null {
 export function playSystemSpeech(request: SystemSpeechRequest): SystemSpeechPlayback {
   let utterance: SpeechSynthesisUtterance
   try {
-    if (!isSystemSpeechSupported()) throw new Error('系统朗读不可用')
+    if (!isSystemSpeechSupported()) throw new Error(tComposablesVoice('vssUnavailable'))
     utterance = new SpeechSynthesisUtterance(request.text)
     utterance.lang = request.language === 'ja' ? 'ja-JP' : 'zh-CN'
     utterance.volume = Math.max(0, Math.min(1, request.volume))

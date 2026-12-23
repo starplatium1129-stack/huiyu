@@ -1,4 +1,5 @@
 import { createStreamLineReader } from './streamLines'
+import { tShellUtils } from '../i18n/shellUtils.ts'
 
 /** Rebuild complete snapshots before publishing them. A new subscription
  * never inherits pixels from the previous connection, task or workspace. */
@@ -7,7 +8,7 @@ export function createPreviewReader() {
   return (progress: { previewDataUrl?: string | null } | null | undefined, reuse: unknown) => {
     if (reuse === true) {
       if (!progress || !previous || progress.previewDataUrl !== undefined)
-        throw new Error('预览帧缺失，请重新读取任务状态。')
+        throw new Error(tShellUtils('sseMissingPreview'))
       progress.previewDataUrl = previous
     } else {
       previous = typeof progress?.previewDataUrl === 'string' ? progress.previewDataUrl : undefined

@@ -2,6 +2,7 @@ import type { GalleryCatalog, GalleryCounts, GalleryCursor, GalleryPage, Gallery
 import type { ArtworkImportAccess, ArtworkImportCommand, ArtworkImportInput, ArtworkImportOutcome } from '../../application/artwork/localImageImport.ts'
 import { PendingMediaUploadError } from '../../application/artwork/mediaUpload.ts'
 import { WorkspaceRequestError } from '../../api/workspace.ts'
+import { tPlatformRuntime } from '../../i18n/platformRuntime.ts'
 import { artworkTimestamp } from '../../application/artwork/artworkRepository.ts'
 import type { ArtworkRecord } from '../../types/artwork.ts'
 import { imageBlobDigest } from '../../utils/imageMedia.ts'
@@ -15,7 +16,7 @@ type Request = <T>(command: Record<string, unknown>, signal?: AbortSignal) => Pr
 /** Both media-only uploads and atomic artwork saves use the same bounded chunks. */
 async function uploadArtworkChunks(blob: Blob, writtenBytes: number, operationId: string,
   kind: 'uploadMediaChunk' | 'uploadChunk', request: (command: Record<string, unknown>) => Promise<unknown>, check: () => void): Promise<void> {
-  if (!Number.isSafeInteger(writtenBytes) || writtenBytes < 0 || writtenBytes > blob.size) throw new Error('图片上传位置无效')
+  if (!Number.isSafeInteger(writtenBytes) || writtenBytes < 0 || writtenBytes > blob.size) throw new Error(tPlatformRuntime('trUploadOffsetInvalid'))
   for (let offset = writtenBytes; offset < blob.size; offset += 1024 * 1024) {
     check()
     await request({ kind, operationId, offset, data: blob.slice(offset, offset + 1024 * 1024) })
@@ -29,36 +30,36 @@ export function createDesktopGalleryReads(request: Request, session: () => strin
   let recent: { session: string; version: number; history: ArtworkRecord[] } | undefined
   function record(raw: unknown): ArtworkRecord {
     const id = (raw as { id?: unknown })?.id
-    if (typeof id !== 'string' && typeof id !== 'number') throw new Error('作品摘要无效')
+    if (typeof id !== 'string' && typeof id !== 'number') throw new Error(tPlatformRuntime('trSummaryInvalid'))
     const row = parseArtworkRow(raw, id)
-    if (!row || row.deletedAt !== null) throw new Error('作品摘要无效')
+    if (!row || row.deletedAt !== null) throw new Error(tPlatformRuntime('trSummaryInvalid'))
     return { ...row.body, _galleryRevision: row.revision }
   }
   async function read<T>(command: Record<string, unknown>, signal: AbortSignal): Promise<T> {
     const identity = session(), value = await request<T>(command, signal)
     signal.throwIfAborted()
-    if (session() !== identity) throw new Error('作品库连接已变化，请重新读取')
+    if (session() !== identity) throw new Error(tPlatformRuntime('mediaConnChanged'))
     return value
   }
   function version(value: { revision: number; projectsVersion: string }) {
-    if (!Number.isSafeInteger(value.revision) || value.revision < 0 || typeof value.projectsVersion !== 'string') throw new Error('作品库修订号无效')
+    if (!Number.isSafeInteger(value.revision) || value.revision < 0 || typeof value.projectsVersion !== 'string') throw new Error(tPlatformRuntime('repoRevisionInvalid'))
   }
   async function readGalleryPage(query: GalleryQuery, cursor: GalleryCursor | null, signal: AbortSignal, limit = 24): Promise<GalleryPage> {
     const page = await read<Omit<GalleryPage, 'items'> & { items: unknown[] }>({ kind: 'readGalleryPage', query, cursor, limit }, signal)
     version(page)
-    if (!Array.isArray(page.items) || page.items.length > limit || !Number.isSafeInteger(page.total) || page.total < 0) throw new Error('作品分页无效')
+    if (!Array.isArray(page.items) || page.items.length > limit || !Number.isSafeInteger(page.total) || page.total < 0) throw new Error(tPlatformRuntime('trPageInvalid'))
     const next = page.nextCursor
     if (next !== null && (!next || typeof next.key !== 'string' || !Number.isFinite(next.time) || next.revision !== page.revision
-      || next.projects !== page.projectsVersion || typeof next.query !== 'string' || cursor && next.query !== cursor.query || cursor && !(next.time < cursor.time || next.time === cursor.time && compareArtworkKeys(next.key, cursor.key) > 0))) throw new Error('作品翻页游标无效')
-    if (cursor && (cursor.revision !== page.revision || cursor.projects !== page.projectsVersion)) throw new Error('作品库在翻页期间发生变更，请重新读取')
+      || next.projects !== page.projectsVersion || typeof next.query !== 'string' || cursor && next.query !== cursor.query || cursor && !(next.time < cursor.time || next.time === cursor.time && compareArtworkKeys(next.key, cursor.key) > 0))) throw new Error(tPlatformRuntime('trPageCursorInvalid'))
+    if (cursor && (cursor.revision !== page.revision || cursor.projects !== page.projectsVersion)) throw new Error(tPlatformRuntime('trPageChanged'))
     const items = page.items.map(record)
-    if (new Set(items.map(item => String(item.id).trim())).size !== items.length) throw new Error('作品分页含重复记录')
+    if (new Set(items.map(item => String(item.id).trim())).size !== items.length) throw new Error(tPlatformRuntime('trPageDuplicate'))
     return { ...page, items }
   }
   async function readGalleryCounts(signal: AbortSignal): Promise<GalleryCounts> {
     const { total, characters } = await read<GalleryCounts>({ kind: 'readGalleryCatalog', projection: 'counts' }, signal)
     if (!Number.isSafeInteger(total) || total < 0 || !Array.isArray(characters)
-      || characters.some(row => typeof row?.id !== 'string' || !Number.isSafeInteger(row.count) || row.count < 0)) throw new Error('作品统计无效')
+      || characters.some(row => typeof row?.id !== 'string' || !Number.isSafeInteger(row.count) || row.count < 0)) throw new Error(tPlatformRuntime('trStatsInvalid'))
     return { total, characters }
   }
   async function readGalleryCatalog(signal: AbortSignal, projection?: 'filters'): Promise<GalleryCatalog> {
@@ -69,11 +70,11 @@ export function createDesktopGalleryReads(request: Request, session: () => strin
       || buckets.some(items => !Array.isArray(items) || items.some(item => typeof item.value !== 'string' || !Number.isSafeInteger(item.count) || item.count < 0))
       || [catalog.albums, catalog.characters].some(items => !Array.isArray(items) || items.some(item => typeof item.id !== 'string'
         || !Number.isSafeInteger(item.count) || item.count < 0 || !Array.isArray(item.coverIds) || item.coverIds.length > 3
-        || item.coverIds.some(id => typeof id !== 'string' && typeof id !== 'number')))) throw new Error('作品目录统计无效')
+        || item.coverIds.some(id => typeof id !== 'string' && typeof id !== 'number')))) throw new Error(tPlatformRuntime('trCatalogStatsInvalid'))
     return { ...catalog, covers: catalog.covers.map(record) }
   }
   async function readRecentHistory(signal?: AbortSignal, limit = 3) {
-    if (!Number.isSafeInteger(limit) || limit < 1 || limit > 200) throw new Error('最近作品数量无效')
+    if (!Number.isSafeInteger(limit) || limit < 1 || limit > 200) throw new Error(tPlatformRuntime('trRecentCountInvalid'))
     signal?.throwIfAborted()
     const identity = session(), version = mutationVersion()
     const offline = recent?.session === identity && recent.version === version ? recent.history : historyCache()
@@ -89,10 +90,10 @@ export function createDesktopGalleryReads(request: Request, session: () => strin
     const rows = combined.every(row => row && Object.hasOwn(row, 'body'))
       ? combined : await request<unknown>({ kind: 'getArtworks', ids: selected.map(row => row.id) }, signal)
     signal?.throwIfAborted()
-    if (!Array.isArray(rows) || rows.length !== selected.length) throw new Error('最近作品响应无效')
+    if (!Array.isArray(rows) || rows.length !== selected.length) throw new Error(tPlatformRuntime('trRecentRespInvalid'))
     const parsed = rows.map((row, index) => parseArtworkRow(row, selected[index].id))
-    if (parsed.some((row, index) => !row || row.deletedAt !== null || row.revision !== selected[index].revision)) throw new Error('作品库在读取期间发生变更，请重新读取')
-    if (session() !== identity) throw new Error('作品库连接已变化，请重新读取')
+    if (parsed.some((row, index) => !row || row.deletedAt !== null || row.revision !== selected[index].revision)) throw new Error(tPlatformRuntime('repoLibraryChangedRead'))
+    if (session() !== identity) throw new Error(tPlatformRuntime('mediaConnChanged'))
     const history = parsed.map(row => row!.body)
     if (version === mutationVersion()) recent = { session: identity, version, history }
     return structuredClone(history)
@@ -101,7 +102,7 @@ export function createDesktopGalleryReads(request: Request, session: () => strin
     const identity = session()
     const preview = await request<string | null>({ kind: 'readThumbnail', alias: id, width }, signal)
     signal?.throwIfAborted()
-    if (session() !== identity) throw new Error('作品库连接已变化，请重新读取')
+    if (session() !== identity) throw new Error(tPlatformRuntime('mediaConnChanged'))
     return preview
   }
   return { readGalleryPage, readGalleryCatalog, readGalleryCounts, readRecentHistory, getPreview }
@@ -127,21 +128,21 @@ export async function importDesktopArtwork(input: ArtworkImportInput, command: A
       || !['prepared', 'committed', 'aborted'].includes(raw.state) || !raw.media
       || Object.entries(input.media).some(([key, value]) => raw.media[key as keyof typeof raw.media] !== value)
       || !Number.isSafeInteger(raw.media.writtenBytes) || raw.media.writtenBytes < 0 || raw.media.writtenBytes > input.media.bytes) {
-      throw new Error('图片导入恢复响应身份无效，原记录已保留')
+      throw new Error(tPlatformRuntime('trImportRecoveryInvalid'))
     }
     if (raw.state === 'committed') {
       const receipt = raw.receipt
       const row = receipt && parseArtworkRow(receipt.artwork, input.artwork.id)
       if (!receipt || receipt.operationId !== input.operationId || receipt.kind !== 'saveArtwork'
         || !Number.isSafeInteger(receipt.revision) || receipt.revision < 0 || !row
-        || row.body.image_id !== input.media.alias || row.deletedAt !== null) throw new Error('图片导入回执无效，原记录已保留')
+        || row.body.image_id !== input.media.alias || row.deletedAt !== null) throw new Error(tPlatformRuntime('trImportReceiptInvalid'))
     }
     return raw
   }
   async function committed(): Promise<ArtworkImportOutcome> {
     const row = parseArtworkRow(await send({ kind: 'getArtwork', id: input.artwork.id }), input.artwork.id)
     if (!row || row.deletedAt !== null) return 'not-live'
-    if (row.body.image_id !== input.media.alias) throw new Error('原作品编号已对应另一张图片，已停止恢复')
+    if (row.body.image_id !== input.media.alias) throw new Error(tPlatformRuntime('trImportIdConflict'))
     if (blob && verifiedBlob) rememberWorkspaceMedia(blob, input.media, authority)
     return 'saved'
   }
@@ -155,18 +156,18 @@ export async function importDesktopArtwork(input: ArtworkImportInput, command: A
       const ended = validate(await send<ImportOperation>({ kind: 'abortSave', operationId: input.operationId }))
       if (ended.state === 'committed') return committed()
       if (ended.state === 'aborted') return 'aborted'
-      throw new Error('原导入尚未确认终止，恢复记录已保留')
+      throw new Error(tPlatformRuntime('trImportNotSettled'))
     }
     if (blob) {
       const digest = await imageBlobDigest(blob, check)
       if (digest.sha256 !== input.media.sha256 || blob.size !== input.media.bytes || blob.type !== input.media.mime)
-        throw new Error('所选文件不是原导入图片，请选择原文件；不会另建作品')
+        throw new Error(tPlatformRuntime('trImportWrongFile'))
       verifiedBlob = true
     }
     if (blob) await uploadArtworkChunks(blob, state.media.writtenBytes, input.operationId, 'uploadChunk', send, check)
     await send({ kind: 'commitSave', operationId: input.operationId })
     const confirmed = await send<ImportOperation | null>({ kind: 'getOperation', operationId: input.operationId })
-    if (!confirmed || validate(confirmed).state !== 'committed') throw new Error('图片导入仍待确认，请重试原导入')
+    if (!confirmed || validate(confirmed).state !== 'committed') throw new Error(tPlatformRuntime('trImportPending'))
     return committed()
   } catch (error) {
     check()
@@ -203,7 +204,7 @@ export async function putDesktopArtworkImage(blob: Blob, request: <T>(command: R
     const send = async <T,>(command: Record<string, unknown>): Promise<T> => { assertCurrent(); return request<T>(command) }
     const { sha256 } = await imageBlobDigest(blob, assertCurrent)
     const key = WORKSPACE_MEDIA_PENDING_PREFIX + JSON.stringify([workspaceId, principalId, sha256, blob.size, blob.type])
-    if (!navigator.locks?.request) throw new Error('当前环境不支持跨窗口安全上传，请使用新版桌面应用。')
+    if (!navigator.locks?.request) throw new Error(tPlatformRuntime('trNoCrossWindowUpload'))
     return await navigator.locks.request(key, { signal: controller.signal }, async () => {
       assertCurrent()
       const stored = localStorage.getItem(key)
@@ -212,7 +213,7 @@ export async function putDesktopArtworkImage(blob: Blob, request: <T>(command: R
         pending = stored === null ? { operationId: crypto.randomUUID(), imageId: `image-${crypto.randomUUID()}` } : JSON.parse(stored)
         if (!pending || typeof pending.operationId !== 'string' || !/^[0-9a-f-]{36}$/.test(pending.operationId)
           || typeof pending.imageId !== 'string' || !/^image-[0-9a-f-]{36}$/.test(pending.imageId)) throw new Error('invalid marker')
-      } catch { throw new Error('图片上传恢复标记异常，原标记已保留。') }
+      } catch { throw new Error(tPlatformRuntime('trUploadMarkerCorrupt')) }
       const marker = JSON.stringify(pending)
       if (stored === null) localStorage.setItem(key, marker)
       const { operationId, imageId } = pending
@@ -223,7 +224,7 @@ export async function putDesktopArtworkImage(blob: Blob, request: <T>(command: R
         && ['prepared', 'committed'].includes(operation.state)
       const handoff = () => {
         assertCurrent()
-        if (localStorage.getItem(key) !== (stored ?? marker)) throw new Error('图片上传恢复标记已变化，请重新读取。')
+        if (localStorage.getItem(key) !== (stored ?? marker)) throw new Error(tPlatformRuntime('trUploadMarkerChanged'))
         localStorage.removeItem(key)
         rememberWorkspaceMedia(blob, media, authority)
         return imageId
@@ -234,15 +235,15 @@ export async function putDesktopArtworkImage(blob: Blob, request: <T>(command: R
         if (!state || !validOperation(state) || !state.media
           || Object.entries(media).some(([field, value]) => state.media![field as keyof typeof media] !== value)
           || !Number.isSafeInteger(state.media.writtenBytes) || state.media.writtenBytes < 0 || state.media.writtenBytes > blob.size) {
-          throw new Error('图片上传恢复响应身份无效。')
+          throw new Error(tPlatformRuntime('trUploadRecoveryInvalid'))
         }
         prepared = true
         if (state.state === 'committed') {
-          if (!validReceipt(state.receipt)) throw new Error('图片上传回执身份无效。')
+          if (!validReceipt(state.receipt)) throw new Error(tPlatformRuntime('trUploadReceiptInvalid'))
         } else {
           await uploadArtworkChunks(blob, state.media.writtenBytes, operationId, 'uploadMediaChunk', send, assertCurrent)
           const receipt = await send<UploadReceipt>({ kind: 'commitMedia', operationId })
-          if (!validReceipt(receipt)) throw new Error('图片上传回执身份无效。')
+          if (!validReceipt(receipt)) throw new Error(tPlatformRuntime('trUploadReceiptInvalid'))
         }
         return handoff()
       } catch (error) {

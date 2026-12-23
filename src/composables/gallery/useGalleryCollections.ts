@@ -22,6 +22,7 @@ import {
 } from './galleryStorage'
 import { artworkIdKey, characterName as artworkCharacterName, safeImageUrl, searchHaystack } from './galleryHelpers'
 import type { useGalleryWorkspace } from './useGalleryWorkspace'
+import { tComposablesGallery } from '@/i18n/composablesGallery'
 
 export interface GalleryProjectAlbum {
   id: string
@@ -126,7 +127,7 @@ function useGalleryProjectAlbums(options: {
   })
   const characterMembers = computed<AlbumMembership[]>(() => {
     if (options.catalog?.value) return options.catalog.value.characters.map<AlbumMembership>(album => ({ id: `character:${encodeURIComponent(album.id)}`,
-      title: album.id === UNASSIGNED_CHARACTER_ID ? '未标注角色' : options.characterName?.(album.id) || artworkCharacterName(album.id, undefined, []),
+      title: album.id === UNASSIGNED_CHARACTER_ID ? tComposablesGallery('gsUnassigned') : options.characterName?.(album.id) || artworkCharacterName(album.id, undefined, []),
       kind: 'character', characterId: album.id, count: album.count, items: catalogItems(album.coverIds) })).sort((a, b) => (b.items[0] ? artworkTimestamp(b.items[0]) : 0) - (a.items[0] ? artworkTimestamp(a.items[0]) : 0))
     const groups = new Map<string, ArtworkRecord[]>()
     for (const item of sortedHistory.value) {
@@ -138,7 +139,7 @@ function useGalleryProjectAlbums(options: {
       }
     }
     return [...groups].map(([id, items]): AlbumMembership => ({ id: `character:${encodeURIComponent(id)}`,
-      title: id === UNASSIGNED_CHARACTER_ID ? '未标注角色'
+      title: id === UNASSIGNED_CHARACTER_ID ? tComposablesGallery('gsUnassigned')
         : options.characterName?.(id) || artworkCharacterName(id, undefined, []),
       kind: 'character', characterId: id, items }))
   })
@@ -199,12 +200,13 @@ export function useGalleryCollections(options: Options) {
   }, { immediate: true })
   const selectedProject = computed(() => options.projects.value.find(project => project.id === options.projectFilter.value))
   const collectionTitle = computed(() => selectedProject.value?.title || (options.characterFilter.value === UNASSIGNED_CHARACTER_ID
+    // i18n-ignore: internal album title seed preserved verbatim
     ? '未标注角色' : options.characterFilter.value ? options.characterName(options.characterFilter.value) : '作品展墙'))
   // Display-only: the original collectionTitle also seeds new album names.
   const displayCollectionTitle = computed(() => selectedProject.value?.title || (options.characterFilter.value === UNASSIGNED_CHARACTER_ID
     ? g('unassignedCharacter') : options.characterFilter.value ? options.characterName(options.characterFilter.value) : g('galleryWall')))
   const manualProjects = computed(() => options.projects.value.filter(project => !project.smartRule))
-  const characterOptions = computed(() => characterAlbums.value.map(album => ({ value: album.characterId!, label: `${album.title} · ${album.countPending ? '数量待确认' : album.count}` })))
+  const characterOptions = computed(() => characterAlbums.value.map(album => ({ value: album.characterId!, label: `${album.title} · ${album.countPending ? tComposablesGallery('gcCountPending') : album.count}` })))
   const currentSmartRule = computed(() => selectedProject.value?.smartRule)
   const editorOpen = ref(false), saving = ref(false), error = ref('')
   const editing = ref<GalleryProject | null>(null)
@@ -227,6 +229,7 @@ export function useGalleryCollections(options: Options) {
     editorRule.value = { characterId: options.characterFilter.value, tags: options.tagFilter.value ? [options.tagFilter.value] : [],
       tagMatch: 'all', favoriteOnly: options.favoriteOnly.value, search: options.searchQuery.value,
       projectId: selectedProject.value && !selectedProject.value.smartRule ? selectedProject.value.id : '' }
+    // i18n-ignore: default smart album name suffix seed
     editorTitle.value = options.characterFilter.value ? `${collectionTitle.value}${options.tagFilter.value ? ` · ${options.tagFilter.value}` : '精选'}`
       : options.tagFilter.value || ''
     editorOpen.value = true
@@ -286,19 +289,19 @@ export function useGalleryCollections(options: Options) {
     const revision = viewRevision
     const source = editorSource
     if (!source.isCurrent()) {
-      error.value = '作品库连接已变化，当前输入已保留；请核对来源后重新打开智能画册'
+      error.value = tComposablesGallery('gcConnChangedKeep')
       return
     }
     const ownsView = () => isCurrentView(revision) && source.isCurrent()
     saving.value = true; error.value = ''
     try {
-      if (editing.value && !editorBaseline) throw new Error('智能画册缺少编辑基线，请重新打开')
+      if (editing.value && !editorBaseline) throw new Error(tComposablesGallery('gcMissingBaseline'))
       const draft: SmartAlbumDraft = { id: draftId, title: editorTitle.value, rule: normalizeSmartAlbumRule(editorRule.value),
         ...(editing.value ? { mode: 'edit', baseline: editorBaseline! } : { mode: 'create' }) }
       const saved = await source.repository.saveSmartAlbum(draft)
       // Publish the authoritative current state, including a no-write equal-state retry.
       const project = galleryProjects([saved])[0]
-      if (!project) throw new Error('智能画册保存响应无效')
+      if (!project) throw new Error(tComposablesGallery('gcSaveRespInvalid'))
       if (disposed || !source.isCurrent()) return
       publishGalleryProjectChange(options.projects, source, project.id, project)
       // Persistence survives KeepAlive deactivation; old UI work must not navigate a newer visit.
@@ -307,11 +310,11 @@ export function useGalleryCollections(options: Options) {
       albumSection.value = 'albums'
       await openCollection(project.id)
       if (!ownsView()) return
-      options.showToast('智能画册当前内容已与本次设置一致', 'success')
+      options.showToast(tComposablesGallery('gcSmartSynced'), 'success')
     } catch (cause) {
       if (isCurrentView(revision) && editorSource === source) error.value = !source.isCurrent()
-        ? '作品库连接已变化，当前输入已保留；请核对来源后重新打开智能画册'
-        : cause instanceof SmartAlbumConflictError ? cause.message : storageWriteMessage(cause, '智能画册')
+        ? tComposablesGallery('gcConnChangedKeep')
+        : cause instanceof SmartAlbumConflictError ? cause.message : storageWriteMessage(cause, tComposablesGallery('gcSmartLabel'))
       // Only the list advances: keep this editor's input and opening baseline intact.
       if (cause instanceof SmartAlbumConflictError) await refreshProjects(source).catch(() => {})
     } finally { saving.value = false; if (!editorOpen.value || disposed) releaseEditorSource() }
@@ -325,10 +328,10 @@ export function useGalleryCollections(options: Options) {
     const ownsView = () => isCurrentView(revision) && source.isCurrent()
     let admitted = false
     try {
-      const confirmed = await confirmAction({ title: '移除智能画册？', message: `移除「${project.title}」的筛选规则，作品仍保存在全部作品中。`, confirmLabel: '移除画册', danger: false })
+      const confirmed = await confirmAction({ title: tComposablesGallery('gcRemoveTitle'), message: tComposablesGallery('gcRemoveMsg', { title: project.title }), confirmLabel: tComposablesGallery('gcRemoveConfirm'), danger: false })
       if (!confirmed || !ownsView() || saving.value) return
       if (options.projects.value.find(value => value.id === id) !== project) {
-        options.showToast('画册信息已变化，请重新核对后移除', 'warning')
+        options.showToast(tComposablesGallery('gcAlbumChangedRemove'), 'warning')
         return
       }
       admitted = true; saving.value = true
@@ -337,11 +340,11 @@ export function useGalleryCollections(options: Options) {
       publishGalleryProjectChange(options.projects, source, id, null)
       if (!ownsView()) return
       if (options.projectFilter.value === id) options.resetGalleryFilters()
-      options.showToast(result.deleted ? '智能画册已移除' : '智能画册当前已不存在', 'success')
+      options.showToast(result.deleted ? tComposablesGallery('gcRemoved') : tComposablesGallery('gcAlreadyGone'), 'success')
       await nextTick()
       if (ownsView()) navigation.albumRoot.value?.focus({ preventScroll: true })
     } catch (cause) {
-      if (ownsView()) options.showToast(cause instanceof SmartAlbumConflictError ? cause.message : storageWriteMessage(cause, '智能画册'), 'error')
+      if (ownsView()) options.showToast(cause instanceof SmartAlbumConflictError ? cause.message : storageWriteMessage(cause, tComposablesGallery('gcSmartLabel')), 'error')
       if (admitted) await refreshProjects(source).catch(() => {})
     } finally { source.release(); if (admitted) saving.value = false }
   }

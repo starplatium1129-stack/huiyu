@@ -19,6 +19,7 @@ fn main() {
                 "get_state",
                 "get_startup_mode",
                 "set_startup_mode",
+                "set_ui_locale",
                 "desktop_shell_preferences",
                 "desktop_shell_set_preferences",
                 "desktop_shell_autostart",

@@ -15,16 +15,6 @@ import { clothingParts, expressionTags, framingTags, poseTags, settingTags } fro
 import { projectAssetIndex, referenceIssue, versionLabel } from './projectAssets'
 
 const startingOutfits = ['sailor_uniform', 'evening_dress', 'casual_trench', 'yukata_floral']
-const commonOutfits = [
-  ...startingOutfits.flatMap(id => OUTFIT_PRESETS.filter(preset => preset.id === id)),
-  ...OUTFIT_PRESETS.filter(preset => !startingOutfits.includes(preset.id)),
-].map(preset => ({ id: preset.id, label: preset.label, directive: wardrobeProse(preset.prompt) }))
-const universal: readonly KeyframeTag[] = [
-  ...commonOutfits,
-  ...UNIVERSAL_WARDROBE_PRESETS.map(preset => ({
-    id: `universal/${preset.id}`, label: preset.label, directive: wardrobeProse('', wardrobeTokens(preset.tags)),
-  })),
-]
 const scenePrefix = 'scene/'
 const presetPrefix = 'preset/'
 const originOf = (version?: StudioAssetVersion) => version?.source.kind === 'generation' ? version.source.keyframe : undefined
@@ -37,6 +27,15 @@ export function useGuidedKeyframes(
   locked: Readonly<Ref<boolean>>, visited: Readonly<Ref<boolean>>,
 ) {
   const sceneStore = useSceneStore()
+  const universal = computed<readonly KeyframeTag[]>(() => [
+    ...[
+      ...startingOutfits.flatMap(id => OUTFIT_PRESETS.filter(preset => preset.id === id)),
+      ...OUTFIT_PRESETS.filter(preset => !startingOutfits.includes(preset.id)),
+    ].map(preset => ({ id: preset.id, label: preset.label, directive: wardrobeProse(preset.prompt) })),
+    ...UNIVERSAL_WARDROBE_PRESETS.map(preset => ({
+      id: `universal/${preset.id}`, label: preset.label, directive: wardrobeProse('', wardrobeTokens(preset.tags)),
+    })),
+  ])
   const guide = computed(() => draft.value.guide)
   const assets = computed(() => projectAssetIndex(data()).assets)
   const versions = computed(() => projectAssetIndex(data()).versions)
@@ -142,11 +141,11 @@ export function useGuidedKeyframes(
     base.canvas = activeModel ? canvases.find(canvas => canvasSupported(activeModel, canvas)) ?? desired : desired
     const options = guide.value
     const garmentVersionId = garmentOptions.value.some(option => option.value === options.garmentVersionId) ? options.garmentVersionId : ''
-    const title = kind === 'character' ? `${assets.value.get(character.value!.assetId)?.title ?? '角色'} · 干净立绘` : ''
+    const title = kind === 'character' ? guideFeedbackText('cleanPortraitTitle', { name: assets.value.get(character.value!.assetId)?.title ?? guideFeedbackText('defaultCharacterName') }) : ''
     let choices: KeyframeTag[] = []
     let editPartsOnly = false
     if (kind === 'outfit') {
-      const picked = withChoices([...characterOutfits.value, ...universal], options.outfitIds)
+      const picked = withChoices([...characterOutfits.value, ...universal.value], options.outfitIds)
       const parts = withChoices(clothingParts, options.partIds)
       const mix = parts.map(tag => tag.directive).join(', ')
       choices = picked.map(tag => ({
@@ -155,7 +154,7 @@ export function useGuidedKeyframes(
       }))
       if (!choices.length && mix) {
         editPartsOnly = true
-        choices = [{ id: 'parts', label: '自选搭配', directive: `Outfit pieces to change: ${mix}.` }]
+        choices = [{ id: 'parts', label: guideFeedbackText('customPartsLabel'), directive: `Outfit pieces to change: ${mix}.` }]
       }
     } else if (kind === 'expression' || kind === 'pose') {
       choices = withChoices(differences.value, options.differenceIds)

@@ -3,6 +3,7 @@ import {
 } from '../application/artwork/interrogateLayout.ts'
 import type { InterrogateMode, InterrogateResult, InterrogateSubjectMode } from '../types/generation.ts'
 import { runtimeFetch } from '@/platform/runtimeUrl'
+import { tApiRuntime } from '@/i18n/apiRuntime'
 import { readInterrogateReadiness } from './generationApi'
 import { assertWorkspaceMediaAuthority, type MediaSource } from '@/platform/desktop/workspaceMediaSource'
 import type { CastMember, PromptPlan, DraftReferenceInput } from '@/types/prompt'
@@ -20,7 +21,7 @@ function tags(value: unknown, limit = Infinity): value is string[] {
 function decodeInterrogateResult(value: unknown, mode: InterrogateMode): InterrogateResult {
   const data = interrogateRecord(value)
   if (data?.engine === 'heuristic') {
-    throw new Error('反推暂不可用，请稍后重试')
+    throw new Error(tApiRuntime('interrogateRetryLater'))
   }
   const scores = interrogateRecord(data?.scores)
   const rating = interrogateRecord(data?.rating)
@@ -47,7 +48,7 @@ function decodeInterrogateResult(value: unknown, mode: InterrogateMode): Interro
     || (data.assistLayout !== undefined && !assistLayout)
     || (data.cacheHit !== undefined && typeof data.cacheHit !== 'boolean')
     || (data.cachedAt !== undefined && (typeof data.cachedAt !== 'number' || !Number.isFinite(data.cachedAt)))) {
-    throw new Error('反推结果异常，请重试')
+    throw new Error(tApiRuntime('interrogateBadResult'))
   }
   return {
     engine: 'pixai', model: 'pixai-tagger-v1.0', mode, threshold: data.threshold,
@@ -76,12 +77,12 @@ interface InterrogateRequestOptions {
 }
 
 function interrogateFailure(status: number): string {
-  return status === 413 ? '图片过大，请换一张较小的图片'
-    : status === 429 ? '操作太频繁，请稍后再试'
-    : status === 400 ? '无法读取这张图片，请换一张重试'
-    : status === 403 ? '请在本机使用图片反推'
-    : status === 404 || status >= 500 ? '反推服务暂不可用，请稍后重试'
-    : '反推失败，请重试'
+  return status === 413 ? tApiRuntime('imageTooLarge')
+    : status === 429 ? tApiRuntime('rateLimited')
+    : status === 400 ? tApiRuntime('imageUnreadable')
+    : status === 403 ? tApiRuntime('interrogateLocalOnly')
+    : status === 404 || status >= 500 ? tApiRuntime('interrogateServiceDown')
+    : tApiRuntime('interrogateFailed')
 }
 
 /** Both callers have checked readiness and own cancellation before reaching image I/O. */
@@ -89,9 +90,9 @@ export async function interrogateImageFile(file: Blob, signal: AbortSignal,
   mode: InterrogateMode = 'tag', threshold = 0.17, assist = false,
   options: InterrogateRequestOptions = {}): Promise<InterrogateResult> {
   signal.throwIfAborted()
-  if (!file.size) throw new Error('请选择图片')
-  if (file.size > 20 * 1024 * 1024) throw new Error('图片超过 20MB 限制')
-  if (!file.type.startsWith('image/')) throw new Error('仅支持图片文件')
+  if (!file.size) throw new Error(tApiRuntime('selectImage'))
+  if (file.size > 20 * 1024 * 1024) throw new Error(tApiRuntime('imageOver20Mb'))
+  if (!file.type.startsWith('image/')) throw new Error(tApiRuntime('imagesOnly'))
   const query = new URLSearchParams({ mode, threshold: String(threshold) })
   const personal = assist ? await (await import('./interrogateChatSettings')).interrogateRoomHeaders(signal, true) : {}
   signal.throwIfAborted()
@@ -108,7 +109,7 @@ export async function interrogateImageFile(file: Blob, signal: AbortSignal,
     headers: { 'Content-Type': 'application/octet-stream', ...personal }, body: file })
   const result = await readResult(response, signal, mode)
   if (assist && !result.assistUsed && !result.warning) {
-    return { ...result, warning: '未使用房间 AI 精读，已保留本地 PixAI 结果；若运行时版本较旧，请先更新' }
+    return { ...result, warning: tApiRuntime('assistFallbackWarning') }
   }
   return result
 }
@@ -143,11 +144,11 @@ export async function interrogateImage(source: string | Readonly<MediaSource>, s
       return result
     }
     const response = await runtimeFetch(source, { signal: active })
-    if (!response.ok) throw new Error('参考图片无法读取，请重新发送')
+    if (!response.ok) throw new Error(tApiRuntime('refImageUnreadable'))
     const blob = await response.blob()
     return await interrogateImageFile(blob, active)
   } catch (error) {
-    if (active.aborted && !signal.aborted) throw new Error('图片反推等待超时，请检查反推服务后重试')
+    if (active.aborted && !signal.aborted) throw new Error(tApiRuntime('interrogateTimeout'))
     throw error
   }
 }
@@ -223,7 +224,7 @@ export async function fuseMossCastPrompt(params: {
   const { draftPrompt, plan, cast, interaction, userDescription, reference } = params
   const timeout = AbortSignal.timeout(18_000)
   const signal = params.signal ? AbortSignal.any([params.signal, timeout]) : timeout
-  const fallback: FuseCastResult = { fused: false, prompt: draftPrompt, warning: 'API 协调未完成，已使用工作台的构图与动作。' }
+  const fallback: FuseCastResult = { fused: false, prompt: draftPrompt, warning: tApiRuntime('fuseFallback') }
   try {
     const { interrogateChatHeaders } = await import('./interrogateChatSettings')
     const personal = await interrogateChatHeaders(signal, true).catch(() => ({}))
@@ -253,7 +254,7 @@ export async function fuseMossCastPrompt(params: {
     }
   } catch {
     if (params.signal?.aborted) return { fused: false, prompt: draftPrompt }
-    if (timeout.aborted) return { ...fallback, warning: 'API 协调超时，已使用工作台的构图与动作。' }
+    if (timeout.aborted) return { ...fallback, warning: tApiRuntime('fuseTimeout') }
   }
   return fallback
 }

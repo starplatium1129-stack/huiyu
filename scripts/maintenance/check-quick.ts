@@ -201,7 +201,9 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
   };
   const pythonBin = process.platform === 'win32' ? 'python' : 'python3';
 
-  const i18nAudit = single({ name: 'i18n:audit', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/i18n-audit.mts'), '--check'] });
+  const i18nAudit = single({ name: 'i18n:audit', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/i18n-audit.mts'), '--check', '--all'] });
+  const i18nAuditChanged = single({ name: 'i18n:audit', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/i18n-audit.mts'), '--check', '--all'] });
+  const dataL10nCheck = single({ name: 'data-l10n:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/build-data-l10n.ts'), '--check'] });
   if (all) {
     return {
       scopeNote: '全量静态检查 (--all)',
@@ -218,6 +220,7 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
         single({ name: 'audit:dead-code', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/audit-dead-code.ts'), '--check'] }),
         single({ name: 'scenes:pin', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/pin-scene-prompts.ts'), '--check'] }),
         single({ name: 'tags:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/build-tags.ts'), '--check'] }),
+        dataL10nCheck,
         i18nAudit,
         contractTests,
         single({ name: 'docs:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-doc-links.ts')] }),
@@ -262,7 +265,8 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
   }
   if (lintFiles.length) tasks.push(single({ name: `eslint(${lintFiles.length})`, cmd: node, args: [eslintBin, '-c', 'eslint.config.mts', ...eslintCache, ...lintFiles] }));
   if (pyFiles.length) tasks.push(single({ name: `python(${pyFiles.length})`, cmd: pythonBin, args: ['-I', '-B', path.join(ROOT, 'scripts/maintenance/check-python.py'), ...pyFiles] }));
-  if (changed.some(f => /^src\/.+\.(?:vue|[cm]?tsx?)$|^scripts\/(?:lib\/i18n\/|maintenance\/i18n-audit\.)/.test(f))) tasks.push(i18nAudit);
+  if (changed.some(f => /^src\/.+\.(?:vue|[cm]?tsx?)$|^scripts\/(?:lib\/i18n\/|maintenance\/i18n-audit\.)/.test(f))) tasks.push(i18nAuditChanged);
+  if (changed.some(f => /^data\/|^scripts\/maintenance\/build-data-l10n\.ts$|^src\/i18n\/dataDisplay\.ts$/.test(f))) tasks.push(dataL10nCheck);
   if (srcStyled) {
     tasks.push(single({ name: 'lint:contrast', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-contrast.ts'), '--check'] }));
     tasks.push(single({ name: 'lint:animations', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-animations.ts'), '--check'] }));

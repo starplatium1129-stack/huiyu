@@ -1,4 +1,5 @@
 import { CHAT_ARCHIVE_KV_KEY, type collectLiveLocalSettings } from '../utils/storageKeys.ts'
+import { apiErrorsText } from '../i18n/apiErrors.ts'
 
 /** One lock for the library across tabs, including compensating image operations.
  * Do not nest this lock or fall back to a tab-local queue: that would silently lose writes.
@@ -6,7 +7,7 @@ import { CHAT_ARCHIVE_KV_KEY, type collectLiveLocalSettings } from '../utils/sto
  */
 export async function withArtworkMutation<T>(work: () => Promise<T>): Promise<T> {
   const locks = globalThis.navigator?.locks
-  if (!locks) throw new Error('当前环境不支持跨窗口安全保存，请使用本机地址或 HTTPS，并更新浏览器后重试')
+  if (!locks) throw new Error(apiErrorsText('noCrossWindowSave'))
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 30_000)
   try {
@@ -15,7 +16,7 @@ export async function withArtworkMutation<T>(work: () => Promise<T>): Promise<T>
       return work()
     })
   } catch (error) {
-    if (controller.signal.aborted) throw new Error('其他窗口仍在整理作品，请稍后重试；本次尚未写入')
+    if (controller.signal.aborted) throw new Error(apiErrorsText('otherWindowOrganizing'))
     throw error
   } finally { clearTimeout(timer) }
 }
@@ -48,7 +49,7 @@ export async function readBrowserImageReferences(storage: Parameters<typeof coll
     // Keep raw archive refs, including records not shown by the current UI.
     if (archive !== null && (typeof archive !== 'object' || Array.isArray(archive)
       || !('archived' in archive) || !archive.archived || typeof archive.archived !== 'object' || Array.isArray(archive.archived))) {
-      throw new Error('聊天归档无法核对，已停止清理以保护原图')
+      throw new Error(apiErrorsText('archiveUnverifiedStopCleanup'))
     }
     return [...reader.readLocalImageReferences(storage), ...reader.readSessionImageReferences(session), archive]
   })

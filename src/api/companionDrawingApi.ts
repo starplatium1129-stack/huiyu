@@ -1,4 +1,5 @@
 import { isRecord as object } from '../utils/dataRecords.ts'
+import { tApiRuntime } from '../i18n/apiRuntime'
 import { apiClient } from './client'
 import { desktopRuntimeFetch, getDesktopRuntime } from '@/platform/desktop/runtime'
 
@@ -42,13 +43,13 @@ export interface CompanionBatch {
 async function request<T extends object>(path: string, method: string, validate: (value: unknown) => boolean,
   signal?: AbortSignal, body?: Record<string, unknown>, timeoutMs?: number): Promise<T | null> {
   const epoch = getDesktopRuntime().bootstrap?.runtime?.workspace?.runtimeEpoch
-  if (!epoch) throw new Error('私人工作区尚未连接')
+  if (!epoch) throw new Error(tApiRuntime('workspaceNotConnected'))
   const reply = await apiClient.request<{ result: T | null; runtimeEpoch: string }>(base + path, {
     method, signal, body, timeoutMs, cachePolicy: 'bypass',
     validate: value => value.ok === true && typeof value.runtimeEpoch === 'string' && validate(value.result),
   })
   if (epoch !== reply.runtimeEpoch || epoch !== getDesktopRuntime().bootstrap?.runtime?.workspace?.runtimeEpoch) {
-    throw new Error('对话绘图所属工作区已变化，请回到原连接')
+    throw new Error(tApiRuntime('drawWorkspaceChanged'))
   }
   return reply.result
 }
@@ -57,7 +58,7 @@ export async function searchDrawingCatalog(args: Record<string, unknown>, signal
   const query = new URLSearchParams()
   for (const [key, value] of Object.entries(args)) {
     if (typeof value !== 'string' && !(typeof value === 'number' && Number.isSafeInteger(value))) {
-      throw new Error('素材查询参数须为文字或整数')
+      throw new Error(tApiRuntime('catalogQueryInvalid'))
     }
     query.set(key, String(value))
   }
@@ -79,14 +80,14 @@ export function callSharedDrawingTool(args: Record<string, unknown>, signal: Abo
 
 export async function fetchSharedDrawingImage(family: string, jobId: string, signal?: AbortSignal): Promise<Blob> {
   const epoch = getDesktopRuntime().bootstrap?.runtime?.workspace?.runtimeEpoch
-  if (!epoch) throw new Error('私人工作区尚未连接')
+  if (!epoch) throw new Error(tApiRuntime('workspaceNotConnected'))
   const response = await desktopRuntimeFetch(
     `${base}/agent-image/${encodeURIComponent(family)}/${encodeURIComponent(jobId)}`,
     { cache: 'no-store', signal },
   )
-  if (!response.ok) throw new Error('无法读取绘图结果')
+  if (!response.ok) throw new Error(tApiRuntime('drawResultReadFailed'))
   const blob = await response.blob()
-  if (!blob.size || !blob.type.startsWith('image/')) throw new Error('绘图结果不是有效图片')
+  if (!blob.size || !blob.type.startsWith('image/')) throw new Error(tApiRuntime('drawResultNotImage'))
   return blob
 }
 

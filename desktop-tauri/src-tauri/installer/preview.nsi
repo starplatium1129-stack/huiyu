@@ -1,4 +1,4 @@
-Unicode true
+﻿Unicode true
 ManifestDPIAware true
 RequestExecutionLevel user
 !include MUI2.nsh
@@ -54,6 +54,9 @@ Page custom GameUninstallFinish
 Page custom GameFinish GameFinishLeave
 !endif
 !insertmacro MUI_LANGUAGE "SimpChinese"
+!insertmacro MUI_LANGUAGE "English"
+!insertmacro MUI_LANGUAGE "Japanese"
+!include "${__FILEDIR__}\game-i18n.nsh"
 Function SkipIfPassive
 FunctionEnd
 Function un.SkipIfPassive

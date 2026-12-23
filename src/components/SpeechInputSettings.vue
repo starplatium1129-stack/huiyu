@@ -1,89 +1,89 @@
 <template>
   <form class="speech-settings" :aria-labelledby="titleId" @submit.prevent="save">
     <header class="speech-settings-head">
-      <h3 :id="titleId">语音输入</h3>
-      <button class="btn btn-quiet btn-icon" type="button" aria-label="关闭语音输入设置" @click="close"><ArchiveIcon name="close" /></button>
+      <h3 :id="titleId">{{ tSpeechInputSettings('title') }}</h3>
+      <button class="btn btn-quiet btn-icon" type="button" :aria-label="tSpeechInputSettings('closeAria')" @click="close"><ArchiveIcon name="close" /></button>
     </header>
-    <div ref="settingsBody" class="speech-settings-body" role="region" aria-label="语音配置" tabindex="-1">
-      <p class="speech-storage-note"><ArchiveIcon name="lock" />配置保存在本机</p>
+    <div ref="settingsBody" class="speech-settings-body" role="region" :aria-label="tSpeechInputSettings('regionAria')" tabindex="-1">
+      <p class="speech-storage-note"><ArchiveIcon name="lock" />{{ tSpeechInputSettings('localNote') }}</p>
       <template v-if="loadError">
-        <p class="speech-test-status" data-state="fail" role="status" aria-label="配置读取状态">
-          无法读取语音配置；原配置未被覆盖。请重试读取后再保存应用。
+        <p class="speech-test-status" data-state="fail" role="status" :aria-label="tSpeechInputSettings('loadStatusAria')">
+          {{ tSpeechInputSettings('loadError') }}
         </p>
       </template>
       <template v-else>
-        <ToggleSwitch v-model="draft.enabled" class="speech-toggle-row" label="启用语音输入">
+        <ToggleSwitch v-model="draft.enabled" class="speech-toggle-row" :label="tSpeechInputSettings('enableLabel')">
           <span class="speech-toggle-copy">
-            <strong>启用语音输入</strong>
+            <strong>{{ tSpeechInputSettings('enableLabel') }}</strong>
           </span>
         </ToggleSwitch>
 
         <div class="speech-settings-grid">
           <label class="speech-field">
-            <span>服务地址</span>
+            <span>{{ tSpeechInputSettings('endpointLabel') }}</span>
             <input v-model.trim="draft.endpoint" class="input" type="url" maxlength="500" :required="draft.enabled"
               placeholder="http://127.0.0.1:8000/v1" autocomplete="url" />
           </label>
           <label class="speech-field">
-            <span>模型</span>
-            <input v-model.trim="draft.model" class="input" maxlength="200" aria-label="识别模型"
+            <span>{{ tSpeechInputSettings('modelLabel') }}</span>
+            <input v-model.trim="draft.model" class="input" maxlength="200" :aria-label="tSpeechInputSettings('modelAria')"
               placeholder="whisper-1" autocomplete="off" />
           </label>
           <div class="speech-field">
-            <label :for="titleId + '-key'">API 密钥（本地服务可留空）</label>
+            <label :for="titleId + '-key'">{{ tSpeechInputSettings('apiKeyLabel') }}</label>
             <div class="speech-key-field">
               <input :id="titleId + '-key'" v-model.trim="draft.apiKey" class="input" :type="showApiKey ? 'text' : 'password'"
                 maxlength="1000" placeholder="sk-…" autocomplete="off" spellcheck="false" />
-              <button class="btn btn-quiet btn-sm" type="button" :aria-label="showApiKey ? '隐藏密钥' : '显示密钥'" :aria-pressed="showApiKey" @click="showApiKey = !showApiKey">{{ showApiKey ? '隐藏' : '显示' }}</button>
+              <button class="btn btn-quiet btn-sm" type="button" :aria-label="showApiKey ? tSpeechInputSettings('hideKeyAria') : tSpeechInputSettings('showKeyAria')" :aria-pressed="showApiKey" @click="showApiKey = !showApiKey">{{ showApiKey ? tSpeechInputSettings('hide') : tSpeechInputSettings('show') }}</button>
             </div>
           </div>
           <label class="speech-field">
-            <span>语种提示（可留空）</span>
-            <input v-model.trim="draft.language" class="input" maxlength="20" aria-label="识别语种"
-              placeholder="ja / zh / 留空自动判断" autocomplete="off" />
+            <span>{{ tSpeechInputSettings('languageLabel') }}</span>
+            <input v-model.trim="draft.language" class="input" maxlength="20" :aria-label="tSpeechInputSettings('languageAria')"
+              :placeholder="tSpeechInputSettings('languagePlaceholder')" autocomplete="off" />
           </label>
         </div>
 
         <div class="speech-options">
-          <ToggleSwitch v-model="draft.autoSend" class="speech-toggle-row" label="识别后直接发送">
+          <ToggleSwitch v-model="draft.autoSend" class="speech-toggle-row" :label="tSpeechInputSettings('autoSendLabel')">
             <span class="speech-toggle-copy">
-              <strong>识别后直接发送</strong>
+              <strong>{{ tSpeechInputSettings('autoSendLabel') }}</strong>
             </span>
           </ToggleSwitch>
 
-          <ToggleSwitch v-model="draft.wakeEnabled" class="speech-toggle-row" label="自动监听唤醒词">
+          <ToggleSwitch v-model="draft.wakeEnabled" class="speech-toggle-row" :label="tSpeechInputSettings('wakeEnabledLabel')">
             <span class="speech-toggle-copy">
-              <strong>自动监听唤醒词</strong>
-              <small>唤醒词开始对话 · 结束词退出</small>
+              <strong>{{ tSpeechInputSettings('wakeEnabledLabel') }}</strong>
+              <small>{{ tSpeechInputSettings('wakeEnabledHint') }}</small>
             </span>
           </ToggleSwitch>
 
           <div v-if="draft.wakeEnabled" v-content-motion="draft.wakeEnabled" class="speech-settings-grid">
             <label class="speech-field">
-              <span>唤醒词（逗号分隔）</span>
-              <input v-model="wakeWordsInput" class="input" maxlength="200" aria-label="唤醒词（逗号分隔）"
-                placeholder="宁宁（留空按角色名）" autocomplete="off" @blur="commitWakeWords" />
+              <span>{{ tSpeechInputSettings('wakeWordsLabel') }}</span>
+              <input v-model="wakeWordsInput" class="input" maxlength="200" :aria-label="tSpeechInputSettings('wakeWordsLabel')"
+                :placeholder="tSpeechInputSettings('wakeWordsPlaceholder')" autocomplete="off" @blur="commitWakeWords" />
             </label>
             <label class="speech-field">
-              <span>结束词（逗号分隔）</span>
-              <input v-model="endWordsInput" class="input" maxlength="200" aria-label="结束词（逗号分隔）"
-                placeholder="结束对话" autocomplete="off" @blur="commitEndWords" />
+              <span>{{ tSpeechInputSettings('endWordsLabel') }}</span>
+              <input v-model="endWordsInput" class="input" maxlength="200" :aria-label="tSpeechInputSettings('endWordsLabel')"
+                :placeholder="tSpeechInputSettings('endWordsPlaceholder')" autocomplete="off" @blur="commitEndWords" />
             </label>
           </div>
         </div>
         <div v-if="saving || saveMessage || testMessage" class="speech-http-hint">
           <p v-if="saving || saveMessage" class="speech-test-status" :data-state="saving ? 'idle' : 'fail'"
-            role="status" aria-label="配置保存状态">{{ saving ? '正在保存配置…' : saveMessage }}</p>
-          <p v-if="testMessage" class="speech-test-status" :data-state="testState" role="status" aria-label="地址检测状态">{{ testMessage }}</p>
+            role="status" :aria-label="tSpeechInputSettings('saveStatusAria')">{{ saving ? tSpeechInputSettings('savingConfig') : saveMessage }}</p>
+          <p v-if="testMessage" class="speech-test-status" :data-state="testState" role="status" :aria-label="tSpeechInputSettings('testStatusAria')">{{ testMessage }}</p>
         </div>
       </template>
     </div>
     <footer class="speech-settings-actions">
-      <button class="btn btn-quiet" type="button" @click="close">取消</button>
-      <button v-if="loadError" class="btn btn-primary" type="button" @click="retryLoad">重试读取</button>
+      <button class="btn btn-quiet" type="button" @click="close">{{ tSpeechInputSettings('cancel') }}</button>
+      <button v-if="loadError" class="btn btn-primary" type="button" @click="retryLoad">{{ tSpeechInputSettings('retryLoad') }}</button>
       <template v-else>
-        <button class="btn btn-ghost" type="button" :disabled="!canTest" :aria-disabled="testing || saving || undefined" :aria-busy="testing" @click="testConnection">{{ testing ? '检测中…' : '检测地址' }}</button>
-        <button class="btn btn-primary" type="submit" :aria-disabled="saving || undefined" :aria-busy="saving">{{ saving ? '保存中…' : '保存' }}</button>
+        <button class="btn btn-ghost" type="button" :disabled="!canTest" :aria-disabled="testing || saving || undefined" :aria-busy="testing" @click="testConnection">{{ testing ? tSpeechInputSettings('testingBtn') : tSpeechInputSettings('testBtn') }}</button>
+        <button class="btn btn-primary" type="submit" :aria-disabled="saving || undefined" :aria-busy="saving">{{ saving ? tSpeechInputSettings('savingBtn') : tSpeechInputSettings('saveBtn') }}</button>
       </template>
     </footer>
   </form>
@@ -98,12 +98,14 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { useSpeechInputConfig } from '@/composables/useSpeechInputConfig'
 import {
   isSpeechInputReady,
+  normalizeSpeechInputConfig,
   speechInputEndpointError,
   loadSpeechInputConfig,
   saveSpeechInputConfig,
   type SpeechInputConfig,
 } from '@/utils/speechInputConfig'
 import { probeSpeechService } from '@/api/speechInputApi'
+import { tSpeechInputSettings } from '@/i18n/speechInputSettings'
 
 const emit = defineEmits<{ save: [config: SpeechInputConfig]; close: [] }>()
 const titleId = useId()
@@ -146,7 +148,7 @@ function commitWakeWords(): void {
 
 function commitEndWords(): void {
   draft.value.endWords = splitWords(endWordsInput.value)
-  if (draft.value.endWords.length === 0) draft.value.endWords = ['结束对话']
+  if (draft.value.endWords.length === 0) draft.value.endWords = normalizeSpeechInputConfig({}).endWords
   endWordsInput.value = draft.value.endWords.join('，')
 }
 
@@ -174,12 +176,12 @@ async function testConnection(): Promise<void> {
   const controller = new AbortController()
   probeController = controller
   testState.value = 'testing'
-  testMessage.value = '正在检测地址响应…'
+  testMessage.value = tSpeechInputSettings('testingMsg')
   probeTimer = setTimeout(() => {
     if (generation !== probeGeneration) return
     invalidateProbe()
     testState.value = 'fail'
-    testMessage.value = '地址检测超时（10 秒），请重试。'
+    testMessage.value = tSpeechInputSettings('testTimeout')
   }, 10_000)
   try {
     const result = await probeSpeechService(draft.value, controller.signal)
@@ -189,7 +191,7 @@ async function testConnection(): Promise<void> {
   } catch (error) {
     if (generation !== probeGeneration || disposed) return
     testState.value = 'fail'
-    testMessage.value = error instanceof Error ? error.message : '无法连接语音服务，请检查地址和网络。'
+    testMessage.value = error instanceof Error ? error.message : tSpeechInputSettings('testFailed')
   } finally {
     controller.abort()
     if (generation === probeGeneration) {
@@ -219,7 +221,7 @@ async function save(): Promise<void> {
     acknowledged = true
     if (disposed) return
     if (JSON.stringify([draft.value, wakeWordsInput.value, endWordsInput.value]) !== submitted) {
-      saveMessage.value = '提交时的设置已保存；当前修改尚未保存，请再次保存。'
+      saveMessage.value = tSpeechInputSettings('saveChangedMeanwhile')
       return
     }
     // 权威端可能合并其他窗口的字段；读取结果也须成功，才能让父页面应用。
@@ -227,8 +229,8 @@ async function save(): Promise<void> {
   } catch {
     if (!disposed) {
       saveMessage.value = acknowledged
-        ? '配置已保存，但无法读取应用结果；请保留当前设置并重试。'
-        : '配置保存尚未确认，请保留当前设置并重试。'
+        ? tSpeechInputSettings('saveReadbackFailed')
+        : tSpeechInputSettings('saveUnconfirmed')
     }
   } finally { saving.value = false }
 }

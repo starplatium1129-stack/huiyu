@@ -1,21 +1,22 @@
 import type { ArtworkRecord } from '@/types/artwork'
 import type { StoryOrigin } from '@/types/scene'
+import { tUtilsDrawing } from '../i18n/utilsDrawing.ts'
 
 export function quickCreateUrl(sceneId: unknown): string {
   return `/prompt-builder?scene=${encodeURIComponent(String(sceneId || ''))}&quick=1`
 }
 
-const continueLabels = {
-  mossJob: '查看 MOSS 原任务',
-  qwenJob: '查看 Qwen 原任务',
-  qwenEdit: '用 Qwen 编辑',
-  remix: '沿用配方',
-  continueArtwork: '继续创作',
-  galleryItem: '在作品册查看',
+const continueLabelKeys = {
+  mossJob: 'navMossJob',
+  qwenJob: 'navQwenJob',
+  qwenEdit: 'navQwenEdit',
+  remix: 'navRemix',
+  continueArtwork: 'navContinueArtwork',
+  galleryItem: 'navGalleryItem',
 } as const
 
 export function artworkContinueTarget(item: ArtworkRecord, mode: 'regen' | 'remix' = 'regen',
-  translate: (key: keyof typeof continueLabels) => string = key => continueLabels[key]) {
+  translate: (key: keyof typeof continueLabelKeys) => string = key => tUtilsDrawing(continueLabelKeys[key])) {
   if (item.engine === 'moss-image' && typeof item.taskId === 'string' && item.taskId.trim())
     return { to: `/prompt-builder?engine=moss&job=${encodeURIComponent(item.taskId)}`, label: translate('mossJob') }
   if (item.engine === 'qwen-image') {

@@ -21,18 +21,18 @@
       <div ref="list" v-content-motion:fade="series" class="directory-list tw:min-h-[120px] tw:overflow-y-auto" role="group" :aria-label="t('characterList')" @keydown="onListKeys">
         <MeasuredVirtualRows ref="characterRows" :items="visibleResults" :item-key="item => item.id" :estimate="catalog ? (compactCatalog ? 68 : 230) : 72" :threshold="24" :keep-keys="tabStopId ? [tabStopId] : []" v-slot="{ item }">
         <button v-if="catalog" type="button" class="directory-item" :data-character="item.id" :tabindex="tabStopId === item.id ? 0 : -1" @focus="focusedId = item.id" :aria-pressed="selectedId === item.id" @click="emit('select', item.id)">
-          <CharacterPortrait :src="resolveRuntimeUrl(item.image)" :name="item.name" :eager="Boolean(pageSize)" />
+          <CharacterPortrait :src="resolveRuntimeUrl(item.image)" :name="localizeCharacterName(item.id, item.name)" :eager="Boolean(pageSize)" />
           <span class="directory-label">
-            <strong>{{ item.name }}</strong>
+            <strong>{{ localizeCharacterName(item.id, item.name) }}</strong>
               <small>{{ labelForSource(item.source) }}</small>
           </span>
           <span v-if="selectedId === item.id" class="directory-selected tw:ml-auto tw:text-primary" aria-hidden="true"><ArchiveIcon name="success" /></span>
         </button>
         <StudioTooltip v-else :content="labelForSource(item.source)">
         <button type="button" class="directory-item" :data-character="item.id" :tabindex="tabStopId === item.id ? 0 : -1" @focus="focusedId = item.id" :aria-pressed="selectedId === item.id" @click="emit('select', item.id)">
-          <CharacterPortrait :src="resolveRuntimeUrl(item.image)" :name="item.name" />
+          <CharacterPortrait :src="resolveRuntimeUrl(item.image)" :name="localizeCharacterName(item.id, item.name)" />
           <span class="directory-label">
-            <strong>{{ item.name }}</strong>
+            <strong>{{ localizeCharacterName(item.id, item.name) }}</strong>
               <small>{{ labelForSource(item.source) }}</small>
           </span>
           <span v-if="selectedId === item.id" class="directory-selected tw:ml-auto tw:text-primary" aria-hidden="true"><ArchiveIcon name="success" /></span>
@@ -46,23 +46,18 @@
         <label class="directory-page-jump"><StudioSelect v-model.number="page" :label="t('jump')" inline size="sm" :options="pageOptions" /><span>/ {{ pageCount }}</span></label>
         <button class="directory-page-turn directory-page-next" type="button" :aria-label="t('next')" :disabled="page === pageCount" @click="page++"><ArchiveIcon name="chevron-down" /></button>
       </nav>
-      <div class="directory-current tw:text-label-xs tw:text-secondary tw:shrink-0"><span>{{ t('currentSelection', { name: selected?.name || t('none') }) }}</span><button v-if="selected" type="button" @click="locateSelected">{{ t('locate') }}</button></div>
+      <div class="directory-current tw:text-label-xs tw:text-secondary tw:shrink-0"><span>{{ t('currentSelection', { name: selected ? localizeCharacterName(selected.id, selected.name) : t('none') }) }}</span><button v-if="selected" type="button" @click="locateSelected">{{ t('locate') }}</button></div>
     </div>
   </aside>
 </template>
 <script lang="ts">
 import { franchiseKey, franchiseLabel } from '@/utils/franchiseLabel'
+import { localizeCharacterName } from '@/i18n/dataDisplay'
 
 const sharedZhCollator = new Intl.Collator('zh-CN')
-const sharedSourceLabelCache = new Map<string, string>()
 
 function labelForSource(source: string): string {
-  let cached = sharedSourceLabelCache.get(source)
-  if (cached === undefined) {
-    cached = franchiseLabel(franchiseKey(source))
-    sharedSourceLabelCache.set(source, cached)
-  }
-  return cached
+  return franchiseLabel(franchiseKey(source))
 }
 </script>
 <script setup lang="ts">

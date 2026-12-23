@@ -16,6 +16,7 @@
   <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-1b1f2a?style=flat-square" alt="Windows 10/11 x64">
   <img src="https://img.shields.io/badge/%E6%8A%80%E6%9C%AF%E6%A0%88-Tauri%202%20%C2%B7%20Rust%20%C2%B7%20Vue%203-262230?style=flat-square" alt="Tauri 2 · Rust · Vue 3">
   <img src="https://img.shields.io/badge/%E6%9E%B6%E6%9E%84-%E9%9B%B6%20Python%20%E5%8E%9F%E7%94%9F%E6%8E%A8%E7%90%86-3a2835?style=flat-square&color=c46d86" alt="零 Python 原生推理">
+  <img src="https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E4%B8%AD%E6%96%87%20%C2%B7%20EN%20%C2%B7%20%E6%97%A5%E6%9C%AC%E8%AA%9E-1f2a38?style=flat-square" alt="完整中英日三语界面">
   <img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT%20%2F%20AGPL--3.0-1b1f2a?style=flat-square" alt="MIT / AGPL-3.0">
 </p>
 
@@ -42,7 +43,7 @@
 
 ## 绘遇有什么不同
 
-通用生图工具常从提示词或节点开始，角色聊天工具则停留在角色卡与文字对话。**绘遇把这两条创作链路融进同一座本地画室**，让同一组喜欢的角色在插画、Live2D 房间对话与分镜短片之间自然延续。
+通用生图工具常从提示词或节点开始，角色聊天工具则停留在角色卡与文字对话。**绘遇把这两条创作链路融进同一座本地画室**——从界面、离线词条到原生托盘、报错提示与 Windows 安装器完整支持**简体中文 / English / 日本語**——让同一组喜欢的角色在插画、Live2D 房间对话与分镜短片之间自然延续。
 
 <table>
   <tr>
@@ -65,7 +66,7 @@
 
 ## 三套视觉主题，一键切换
 
-按心情随时切换界面气质：柔和通透的**液态玻璃**、分镜张力拉满的**独立漫画**，以及专为核显轻薄本手绘打造的**零毛玻璃泰拉瑞亚像素冒险**，满帧 60 FPS 轻快运行。
+按心情随时切换界面气质：融合 WebGL2 折射与 120Hz 弹性动效的**液态玻璃**、分镜张力拉满的**独立漫画**，以及专为核显轻薄本手绘打造的**零毛玻璃泰拉瑞亚像素冒险**，满帧 60 FPS 轻快运行。
 
 <table>
   <tr>
@@ -113,7 +114,7 @@
 
 ### <img src="docs/images/icons/character.svg" width="20" alt=""> &nbsp;01 · 选角与取景
 
-在作品书架中浏览 **310+ 位角色**，点进档案翻看高清立绘与人物设定，再从 **3,800+ 条场景蓝图**里挑出心动构图。场景模式会自动推荐参数，专业模式可微调画师风格、编辑提示词，或用蒙版局部换装。
+在作品书架中浏览 **319 位角色**，点进档案翻看高清立绘与人物设定，再从 **3,880 条横竖均衡、衣着解耦且内置 MOSS 道具空间锚点的场景蓝图**里挑出心动构图。场景模式会自动推荐参数，专业模式可微调画师风格、管理自定义 Anima 底模与 LoRA（自动探测架构兼容性）、编辑提示词，或用蒙版局部换装。
 
 <table>
   <tr>
@@ -147,11 +148,11 @@
   </tr>
 </table>
 
-写长篇剧情时，可在[酒馆工作台](docs/guides/tavern-workbench.md)导入或导出 Tavern V2 角色卡（JSON / PNG），用世界书管理设定、切换身份并用滚动摘要记录前情。桌面陪伴窗还支持无边框 Live2D 桌宠与 Rust 原生看屏。
+写长篇剧情时，可在[酒馆工作台](docs/guides/tavern-workbench.md)导入或导出 Tavern V2 角色卡（JSON / PNG），用世界书管理设定、切换身份并用滚动摘要记录前情。桌面陪伴窗还支持无边框 Live2D 桌宠与支持隐身避让的 Rust 原生看屏。
 
 ### <img src="docs/images/icons/gallery.svg" width="20" alt=""> &nbsp;03 · 把今晚的画，留给下一幕
 
-在「我的作品」按角色或画册归档、检索与收藏，在立体观画里放大检视原图与完整配方。下次想重画同一座车站的清晨，载入旧作配方改掉光色，用**配方检查**逐项对照改动——载入配方本身不会误触生成。
+在「我的作品」按角色或画册归档、检索与收藏，支持选中多张作品**一键批量打包下载（ZIP）**，并在立体观画里放大检视原图与完整配方。下次想重画同一座车站的清晨，载入旧作配方改掉光色，用**配方检查**逐项对照改动——载入配方本身不会误触生成。
 
 <table>
   <tr>
@@ -170,9 +171,9 @@
 
 ## 快速上手
 
-**桌面版无需安装 Node.js、Rust 或 Python。** 安装包内置角色缩略图与原生推理引擎，模型权重可在控制室按需下载；本地作品与已下载素材完全支持离线浏览。
+**桌面版无需安装 Node.js、Rust 或 Python。** 精简后的 **~41 MiB** Windows 安装包原生支持**简体中文 / English / 日本語**，内置角色缩略图与原生推理引擎；模型权重与高清素材可在控制室按需下载，本地作品与已下载素材完全支持离线浏览。
 
-1. **安装绘遇** — 前往 [Windows 发布页](https://github.com/starplatium1129-stack/huiyu/releases/latest)下载 `_x64-full-setup.exe` 完整安装包（已有安装可用轻量升级包）。
+1. **安装绘遇** — 前往 [Windows 发布页](https://github.com/starplatium1129-stack/huiyu/releases/latest)下载 `_x64-full-setup.exe` 完整安装包（已有 `0.1.0+` 安装可直接使用内置更新或 `_x64-upgrade-setup.exe` 轻量升级包）。
 2. **准备绘图环境** — 按[首启向导](docs/guides/minimal-first-run.md)选定 AI 工作区并准备原生 Anima Base v1.0 绘图包；也可直接连接[另一台绘遇电脑](docs/guides/independent-inference.md#在另一台绘遇上使用原生绘图)或已有的 ComfyUI。
 3. **画第一张图** — 打开「角色灵感」挑一张场景卡，点「绘制这一幕」即可生成；成图与配方会自动归档至「我的作品」。
 
@@ -208,9 +209,9 @@
 
 | 创作能力 | 支持的引擎与模块 |
 | :--- | :--- |
-| **本地绘图** | **Anima**（零 Python 原生 CUDA）、**Krea 2**、**Qwen-Image 2.1**、**MOSS** |
+| **本地绘图** | **Anima**（零 Python 原生 CUDA、自定义底模/LoRA 管理、多 LoRA 热切换池与统一显存回收）、**Krea 2**、**Qwen-Image 2.1**、**MOSS** |
 | **故事短片** | **MiniMax H3**（原生）、**Wan 2.2**（5B / 14B）、**HunyuanVideo 1.5**、**LTX-2.3 / 2.5**、**Kandinsky 6**、**Wan-Animate-2**、**LongCat** |
-| **对话与配音** | **llama.cpp（GGUF）**、**Ollama**、兼容 API · 原生 **Irodori-TTS**（高表现力日语）、**VoxCPM2**（原生 CUDA）、**GPT-SoVITS** |
+| **对话与配音** | **llama.cpp（GGUF）**、**Ollama**、兼容 API · 原生 **Irodori-TTS**（零 Python Vulkan 加速情感日语）、**VoxCPM2**（原生 CUDA）、**GPT-SoVITS** |
 | **后期工具** | **PixAI** 本地反推提示词、**MangaScreen** 漫画网点与线稿提取、**Remacri** / **UltraSharp** 超分放大 |
 
 <details>
@@ -218,7 +219,7 @@
 
 <br>
 
-- **Anima 底模**：Base 1.0、Aesthetic 1.1、Yume 1.0、MiaoMiao 1.2、MiaoMiao Harem 1.6、2.9B。
+- **Anima 底模**：Base 1.0、Aesthetic 1.1、Yume 1.0、MiaoMiao 1.2、MiaoMiao Harem 1.6、2.9B，并支持自主登记自定义 Anima 底模与 LoRA（自动探测权重文件头架构兼容性）。
 - **角色 LoRA**：适配作者训练的绫地宁宁与四季夏目 Anima v21，以及终末地角色合集。
 - **兼容说明**：SD / WAI 不再支持新生图，历史任务与作品仍可正常查看。
 
@@ -267,6 +268,7 @@ npm run start:run
 
 <p align="center">
   <a href="docs/INDEX.md">文档索引</a> &nbsp;·&nbsp;
+  <a href="docs/releases/v0.2.0.md">v0.2.0 更新说明</a> &nbsp;·&nbsp;
   <a href="https://github.com/starplatium1129-stack/huiyu/releases">发行记录</a> &nbsp;·&nbsp;
   <a href="https://github.com/starplatium1129-stack/huiyu/issues">问题反馈</a>
 </p>

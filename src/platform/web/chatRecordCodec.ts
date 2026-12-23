@@ -1,3 +1,5 @@
+import { tPlatformRuntime } from '../../i18n/platformRuntime.ts'
+
 const FORMAT = 'huiyu-chat-archive-chunks-v1'
 const CHUNK_CHARS = 64 * 1024
 
@@ -8,7 +10,7 @@ const CHUNK_CHARS = 64 * 1024
 export async function prepareChatArchiveChunks(value: unknown, expectedReset: string,
   request: <T>(command: Record<string, unknown>) => Promise<T>): Promise<unknown> {
   const archive = typeof value === 'string' ? JSON.parse(value) : value
-  if (!archive || typeof archive !== 'object' || !archive.archived || typeof archive.archived !== 'object') throw new Error('聊天归档结构不完整，原件已保留。')
+  if (!archive || typeof archive !== 'object' || !archive.archived || typeof archive.archived !== 'object') throw new Error(tPlatformRuntime('ccArchiveIncomplete'))
   const chunks = new Map<string, string>()
   async function encode(serialized: string): Promise<string[]> {
     const hashes: string[] = []
@@ -25,7 +27,7 @@ export async function prepareChatArchiveChunks(value: unknown, expectedReset: st
   }
   const branches: Record<string, string[][]> = Object.create(null)
   for (const [id, messages] of Object.entries(archive.archived)) {
-    if (!Array.isArray(messages)) throw new Error('聊天归档分支格式异常。')
+    if (!Array.isArray(messages)) throw new Error(tPlatformRuntime('ccBranchInvalid'))
     const groups: string[][] = []
     let parts: string[] = [], chars = 2
     for (const message of messages) {
@@ -46,7 +48,7 @@ export async function prepareChatArchiveChunks(value: unknown, expectedReset: st
   for (let offset = 0; offset < hashes.length; offset += 1000) {
     const batch = hashes.slice(offset, offset + 1000)
     const missing = await request<string[]>({ kind: 'profile.archiveMissing', operationId: crypto.randomUUID(), hashes: batch, expectedReset })
-    if (!Array.isArray(missing) || missing.some(hash => !batch.includes(hash))) throw new Error('聊天归档分块回执无效。')
+    if (!Array.isArray(missing) || missing.some(hash => !batch.includes(hash))) throw new Error(tPlatformRuntime('ccChunkReceiptInvalid'))
     for (const hash of missing) await request({ kind: 'profile.archiveChunk', hash, data: chunks.get(hash), expectedReset })
   }
   return { storageFormat: FORMAT, manifest }
@@ -70,9 +72,9 @@ function split(value: unknown, characters?: Set<string>) {
     const list = owner[field]
     if (!Array.isArray(list)) return
     const ids = list.map(message => {
-      if (!object(message) || typeof message.mid !== 'string' || !message.mid) throw new Error('聊天消息缺少稳定编号，原记录已保留。')
+      if (!object(message) || typeof message.mid !== 'string' || !message.mid) throw new Error(tPlatformRuntime('ccMsgMissingId'))
       const id = JSON.stringify([...path, message.mid])
-      if (seen.has(id)) throw new Error('聊天消息编号重复，原记录已保留。')
+      if (seen.has(id)) throw new Error(tPlatformRuntime('ccMsgDuplicateId'))
       seen.add(id)
       if (!characters || characters.has(path[1])) records.set(id, message)
       return id
@@ -83,7 +85,7 @@ function split(value: unknown, characters?: Set<string>) {
   if (object(header.conversations)) for (const [character, conversation] of Object.entries(header.conversations)) {
     if (!object(conversation) || !Array.isArray(conversation.branches)) continue
     for (const branch of conversation.branches) {
-      if (!object(branch) || typeof branch.id !== 'string') throw new Error('聊天分支缺少稳定编号。')
+      if (!object(branch) || typeof branch.id !== 'string') throw new Error(tPlatformRuntime('ccBranchMissingId'))
       messages(branch, 'messages', ['branch', character, branch.id])
     }
   }

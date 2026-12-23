@@ -7,6 +7,7 @@ import { useSDQueue, type SDQueueJob } from '@/composables/generation/useSDQueue
 import type { GeneratedArtworkInput } from '@/application/artwork/artworkSaveInput'
 import { hasRuntimeTasks } from '@/platform/desktop/runtime'
 import { runtimeFetch } from '@/platform/runtimeUrl'
+import { tComposablesPrompt } from '@/i18n/composablesPrompt'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
 type SdResultSnapshot = Omit<SDQueueJob, 'id'> & { context: AnimaResultContext; taskId?: string }
@@ -52,13 +53,13 @@ async function removePendingSdJob(job: SDQueueJob, save: Checkpoint): Promise<vo
 }
 
 async function preparePendingSdAttempt(job: SDQueueJob, save: Checkpoint): Promise<RuntimeSdAttempt> {
-  if (job.removeRequested) throw new Error('这项任务正在移出队列，请重试移出')
+  if (job.removeRequested) throw new Error(tComposablesPrompt('psqRemovingRetry'))
   if (job.attempt?.cancelRequested) await cancelPendingSdAttempt(job, save)
-  if (!job.attempt?.submitted) throw new Error('SD 新生成已退役；未提交的旧项可移出，已接收项只查询原编号。')
+  if (!job.attempt?.submitted) throw new Error(tComposablesPrompt('psqSdRetiredRemove'))
   const attempt = job.attempt
   const { getRuntimeTaskByKey } = await import('@/api/runtimeTasks')
   const task = await getRuntimeTaskByKey(attempt.key)
-  if (!task) throw new Error('上次提交尚未确认，已暂停；请先查询或移出这项任务，不会重复生成')
+  if (!task) throw new Error(tComposablesPrompt('psqPrevUnconfirmedPaused'))
   return { key: attempt.key, task, cancel: () => cancelPendingSdAttempt(job, save) }
 }
 
@@ -67,9 +68,9 @@ async function archiveSdResult(job: SdResultSnapshot, url: string,
   commit: (entry: GeneratedArtworkInput) => Promise<HistoryEntry | null>): Promise<HistoryEntry | null> {
   const response = await runtimeFetch(url)
   const contentType = response.headers.get('content-type') || ''
-  if (!response.ok || !contentType.startsWith('image/')) throw new Error('成片响应不是图片')
+  if (!response.ok || !contentType.startsWith('image/')) throw new Error(tComposablesPrompt('pbrunNotImageResponse'))
   const blob = await response.blob()
-  if (!blob.size) throw new Error('成片数据已失效')
+  if (!blob.size) throw new Error(tComposablesPrompt('psqOutputDataExpired'))
   const history = JSON.parse(JSON.stringify(job.context.history || {})) as Partial<HistoryEntry>
   return commit({
     taskId: job.taskId,
@@ -97,7 +98,7 @@ export function usePromptSdQueue(deps: PromptSdQueueDeps) {
   function readQueueSnapshot(): SDQueueJob[] {
     if (durable) {
       try { return queueStorage!.read() }
-      catch (error) { queueReadError = error; pb.flash(error instanceof Error ? error.message : '队列暂时无法读取'); return [] }
+      catch (error) { queueReadError = error; pb.flash(error instanceof Error ? error.message : tComposablesPrompt('psqQueueReadFailed')); return [] }
     }
     return readWebQueue()
   }
@@ -193,10 +194,10 @@ export function usePromptSdQueue(deps: PromptSdQueueDeps) {
         try {
           const saved = await commitJobResult(job, url)
           if (!saved) {
-            return { status: 'success-with-warning' as const, error: '生成完成，但成片未能入册；请从当前结果保存或重试。' }
+            return { status: 'success-with-warning' as const, error: tComposablesPrompt('psqCompletedArchiveMissing') }
           }
         } catch {
-          return { status: 'success-with-warning' as const, error: '生成完成，但成片入册失败；请从当前结果保存或重试。' }
+          return { status: 'success-with-warning' as const, error: tComposablesPrompt('psqCompletedArchiveFailed') }
         }
         return { status: 'success' as const }
       }
@@ -244,9 +245,9 @@ export function usePromptSdQueue(deps: PromptSdQueueDeps) {
         await cancelPendingSdAttempt(job, sdQueue.checkpoint)
       }
     }
-  })().catch(error => { sdQueue.pause(); pb.flash(error instanceof Error ? error.message : '取消尚未确认，请重试') })
+  })().catch(error => { sdQueue.pause(); pb.flash(error instanceof Error ? error.message : tComposablesPrompt('psqCancelUnconfirmed')) })
   if (restoredCount > 0) {
-    pb.flash(`已恢复 ${restoredCount} 个排队任务（已暂停，点「继续」逐张生成）`)
+    pb.flash(tComposablesPrompt('psqRestoredPaused', { count: restoredCount }))
   }
 
   return {

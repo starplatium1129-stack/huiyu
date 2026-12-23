@@ -1,5 +1,6 @@
 import { isGenerationRequestRejection } from '../../types/runtime-http.generated'
 import { apiClient, ApiClientError, type ApiClient } from './client'
+import { tApiRuntime } from '../i18n/apiRuntime'
 import { AcceptedTaskTerminalError } from '../application/artwork/taskResultIdentity'
 import { resolveRuntimeUrl, runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import type { AnimaPublicJob } from '@/types/anima'
@@ -13,7 +14,7 @@ export function jobPath(family: DirectImageFamily, id?: string): string {
   return id ? `${base}/${encodeURIComponent(id)}` : base
 }
 export function assertDirectImageRuntime(owner: string): void {
-  if (owner !== runtimeResourceIdentity()) throw new ApiClientError('运行时连接已更换，请核对原任务', { kind: 'aborted', code: 'RUNTIME_EPOCH_CHANGED' })
+  if (owner !== runtimeResourceIdentity()) throw new ApiClientError(tApiRuntime('runtimeChangedCheck'), { kind: 'aborted', code: 'RUNTIME_EPOCH_CHANGED' })
 }
 
 export function imageJob(value: Record<string, unknown>, id: string): AnimaPublicJob {
@@ -23,7 +24,7 @@ export function imageJob(value: Record<string, unknown>, id: string): AnimaPubli
     || typeof job.resultAvailable !== 'boolean' || !(job.resultUrl === null || typeof job.resultUrl === 'string')
     || job.upstreamSettled !== undefined && typeof job.upstreamSettled !== 'boolean'
     || job.unknown !== undefined && typeof job.unknown !== 'boolean') {
-    throw new ApiClientError('图片任务响应与原编号或状态不符，请核对原任务', { kind: 'invalid-response' })
+    throw new ApiClientError(tApiRuntime('imageJobMismatch'), { kind: 'invalid-response' })
   }
   return job
 }
@@ -45,8 +46,8 @@ function handleDirectImageJobState(
   update?.(job)
   if (job.status === 'failed' || job.status === 'cancelled') {
     if (job.upstreamSettled !== true || job.unknown !== false)
-      throw new ApiClientError('上游接收或终止状态尚未确认，请核对原请求；不会重复生成。', { kind: 'network', code: 'IMAGE_JOB_OUTCOME_UNKNOWN' })
-    throw new AcceptedTaskTerminalError(id, job.status, job.error || (job.status === 'failed' ? '图片生成失败' : '任务已取消'))
+      throw new ApiClientError(tApiRuntime('upstreamUnconfirmed'), { kind: 'network', code: 'IMAGE_JOB_OUTCOME_UNKNOWN' })
+    throw new AcceptedTaskTerminalError(id, job.status, job.error || (job.status === 'failed' ? tApiRuntime('imageGenFailed') : tApiRuntime('taskCancelled')))
   }
   if (job.status === 'succeeded' && job.resultAvailable && job.resultUrl) return { ...job, resultUrl: job.resultUrl }
   return null
@@ -64,7 +65,7 @@ function observeDirectImageJobSse(
   return new Promise((resolve, reject) => {
     const remaining = deadline - Date.now()
     if (remaining <= 0) {
-      reject(new ApiClientError('等待结果超时，原任务仍保留；请核对后继续。', { kind: 'timeout', code: 'IMAGE_JOB_OBSERVATION_TIMEOUT' }))
+      reject(new ApiClientError(tApiRuntime('waitResultTimeout'), { kind: 'timeout', code: 'IMAGE_JOB_OBSERVATION_TIMEOUT' }))
       return
     }
     let settled = false
@@ -101,7 +102,7 @@ function observeDirectImageJobSse(
       settled = true; cleanup(); reject(err)
     }
     const onAbort = () => finishReject(signal.reason)
-    const timer = setTimeout(() => finishReject(new ApiClientError('等待结果超时，原任务仍保留；请核对后继续。', { kind: 'timeout', code: 'IMAGE_JOB_OBSERVATION_TIMEOUT' })), remaining)
+    const timer = setTimeout(() => finishReject(new ApiClientError(tApiRuntime('waitResultTimeout'), { kind: 'timeout', code: 'IMAGE_JOB_OBSERVATION_TIMEOUT' })), remaining)
     signal.addEventListener('abort', onAbort, { once: true })
     try {
       es = new EventSource(resolveRuntimeUrl(`${jobPath(family, id)}/events?preview=delta&binary=1`))
@@ -166,7 +167,7 @@ export async function waitForDirectImageJob(family: DirectImageFamily, id: strin
       }
       immediate = false
       assertDirectImageRuntime(owner)
-      if (Date.now() >= deadline) throw new ApiClientError('等待结果超时，原任务仍保留；请核对后继续。', { kind: 'timeout', code: 'IMAGE_JOB_OBSERVATION_TIMEOUT' })
+      if (Date.now() >= deadline) throw new ApiClientError(tApiRuntime('waitResultTimeout'), { kind: 'timeout', code: 'IMAGE_JOB_OBSERVATION_TIMEOUT' })
       let data: Record<string, unknown>
       const binary = !options.client && supportsBinarySamplerPolling()
       try { data = await client.request(binary ? path + '?binary=1' : path, { cache: 'no-store', signal, timeoutMs: 15_000 }) }
@@ -190,8 +191,8 @@ export async function waitForDirectImageJob(family: DirectImageFamily, id: strin
 }
 
 function assertImageResult(response: Response): void {
-  if (!response.ok) throw new Error(`图片读取失败（HTTP ${response.status}）`)
-  if (!response.headers.get('content-type')?.startsWith('image/')) throw new Error('网关返回的结果不是图片')
+  if (!response.ok) throw new Error(tApiRuntime('imageReadHttpFailed', { status: response.status }))
+  if (!response.headers.get('content-type')?.startsWith('image/')) throw new Error(tApiRuntime('gatewayNotImage'))
 }
 
 /** Read original bytes; a browser Blob read failure does not resubmit the job. */
@@ -213,17 +214,17 @@ export async function fetchResultImage(url: string, signal: AbortSignal): Promis
       assertImageResult(response)
       const current = response.headers
       if (['etag', 'x-result-sha256'].some(name => previous.has(name) && previous.get(name) !== current.get(name))) {
-        throw new Error('两次读取的成片凭证不一致，请重新核对原任务')
+        throw new Error(tApiRuntime('resultTokenMismatch'))
       }
       return response
     })
     signal.throwIfAborted()
     assertDirectImageRuntime(owner)
-    if (!blob.size) throw new Error('生成结果为空')
+    if (!blob.size) throw new Error(tApiRuntime('resultEmpty'))
     return blob
   } catch (error) {
     signal.throwIfAborted()
-    if (request.signal.aborted) throw new Error('图片读取超时（30 秒）')
+    if (request.signal.aborted) throw new Error(tApiRuntime('imageReadTimeout'))
     throw error
   } finally {
     clearTimeout(deadline)
@@ -254,15 +255,15 @@ interface DirectRequest<T extends object> {
 }
 function readReceipt<T extends object>(request: DirectRequest<T>, value: Record<string, unknown>): T | null {
   if (value.ok !== true || value.requestKey !== request.key)
-    throw new ApiClientError('接收凭据与原请求不符，请核对原任务。', { kind: 'invalid-response' })
+    throw new ApiClientError(tApiRuntime('receiptMismatch'), { kind: 'invalid-response' })
   if (value.rejected && typeof value.rejected === 'object') {
     const rejected = value.rejected
     if (!isGenerationRequestRejection(rejected) || rejected.status < 400 || rejected.status > 599)
-      throw new ApiClientError('接收拒绝凭据无效', { kind: 'invalid-response' })
+      throw new ApiClientError(tApiRuntime('rejectionInvalid'), { kind: 'invalid-response' })
     throw new DirectRequestRejected(rejected.message, rejected.code, rejected.status)
   }
   if (value[request.field]) return request.decode(value)
-  if (value[request.field] !== null) throw new ApiClientError('接收记录无效', { kind: 'invalid-response' })
+  if (value[request.field] !== null) throw new ApiClientError(tApiRuntime('receiptRecordInvalid'), { kind: 'invalid-response' })
   return null
 }
 /** Exactly one POST; a lost response or an existing attempt permits only GET.
@@ -292,7 +293,7 @@ export async function acceptDirectGenerationRequest<T extends object>(request: D
       const accepted = readReceipt(request, data)
       if (accepted) return accepted
     }
-    if (Date.now() >= deadline) throw new ApiClientError('接收状态尚未确认，请重新查询原请求；不会重复生成。', { kind: 'network', code: 'GENERATION_ACCEPTANCE_UNKNOWN' })
+    if (Date.now() >= deadline) throw new ApiClientError(tApiRuntime('acceptUnconfirmed'), { kind: 'network', code: 'GENERATION_ACCEPTANCE_UNKNOWN' })
     if (data !== undefined || !options.resume) {
       // Missing POST replies and network failures keep the normal 1500ms backoff.
       // Confirmed pending receipts poll progressively fast so admission finishes in <50ms.
@@ -317,7 +318,7 @@ export async function cancelDirectGenerationRequest<T extends object>(request: D
   const value = await (options.client ?? apiClient).request<Record<string, unknown>>(request.receiptPath, { method: 'DELETE', signal: options.signal, timeoutMs: 15_000 })
   options.signal?.throwIfAborted(); assertDirectImageRuntime(owner)
   if (value.ok !== true || value.requestKey !== request.key || value.cancelRequested !== true)
-    throw new ApiClientError('取消意图尚未确认，请重新核对原请求。', { kind: 'invalid-response' })
+    throw new ApiClientError(tApiRuntime('cancelUnconfirmed'), { kind: 'invalid-response' })
   return value[request.field] === null ? null : request.decode(value)
 }
 
@@ -327,7 +328,7 @@ function imageRequest(family: Family, key: string, input: Record<string, unknown
   return { key, submitPath: jobPath(family), receiptPath: imageRequestPath(family, key), body: input, field: 'job' as const,
     decode: (value: Record<string, unknown>) => {
       const id = (value.job as Record<string, unknown> | undefined)?.id
-      if (typeof id !== 'string' || !id) throw new ApiClientError('图片接收任务编号无效', { kind: 'invalid-response' })
+      if (typeof id !== 'string' || !id) throw new ApiClientError(tApiRuntime('imageTaskIdInvalid'), { kind: 'invalid-response' })
       return imageJob(value, id)
     } }
 }

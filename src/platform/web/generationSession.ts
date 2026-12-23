@@ -1,6 +1,7 @@
 import { ApiClientError } from '@/api/client'
 import { generationApi, type GenerationJobEnvelope, mediaStatusApi } from '@/api/generationApi'
 import { AcceptedTaskTerminalError } from '@/application/artwork/taskResultIdentity'
+import { tPlatformRuntime } from '@/i18n/platformRuntime'
 interface SDStatus { online: boolean; checkpoint: string; samplers: string[]; models: string[]; schedulers: string[]; upscalers: string[] }
 const isSdRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null
 function sdOptionName(value: unknown, fields: string[]): string {
@@ -55,9 +56,9 @@ export async function observeWebGeneration(id: string, options: {
 }) {
   const { signal } = options
   signal.throwIfAborted()
-  if (!id) throw new Error('旧 SD 任务缺少原接收编号，不能创建新任务。')
+  if (!id) throw new Error(tPlatformRuntime('gsMissingId'))
   const accepted = await generationApi.getJob(id, { signal })
-  if (accepted.job.id !== id) throw new Error('原任务编号与响应不一致，请核对原任务。')
+  if (accepted.job.id !== id) throw new Error(tPlatformRuntime('gsIdMismatch'))
   signal.throwIfAborted()
   const provider = accepted.job.provider === 'comfy' ? 'comfy' : 'webui'
   await options.accepted(accepted.job.id, provider)
@@ -68,8 +69,8 @@ export async function observeWebGeneration(id: string, options: {
   while (Date.now() < deadline) {
     signal.throwIfAborted()
     options.progress({ status: job.status === 'succeeded' ? 'running' : job.status })
-    if (job.status === 'failed') throw new AcceptedTaskTerminalError(job.id, 'failed', job.error || '生成失败')
-    if (job.status === 'cancelled') throw new AcceptedTaskTerminalError(job.id, 'cancelled', '任务已取消')
+    if (job.status === 'failed') throw new AcceptedTaskTerminalError(job.id, 'failed', job.error || tPlatformRuntime('gsFailed'))
+    if (job.status === 'cancelled') throw new AcceptedTaskTerminalError(job.id, 'cancelled', tPlatformRuntime('gsCancelled'))
     if (job.status === 'succeeded' && job.resultUrl) break
     await new Promise(resolve => setTimeout(resolve, 700)); signal.throwIfAborted()
     let state: GenerationJobEnvelope
@@ -80,26 +81,26 @@ export async function observeWebGeneration(id: string, options: {
       // a transient disconnect must not expose a new-generation retry as failure.
       if (error instanceof ApiClientError && (error.kind === 'network' || error.kind === 'timeout'
         || error.kind === 'http' && error.status >= 500)) {
-        options.progress({ status: job.status, progress: null, text: '连接暂时中断，正在重新读取原任务状态…' })
+        options.progress({ status: job.status, progress: null, text: tPlatformRuntime('gsReconnecting') })
         continue
       }
       throw error
     }
     signal.throwIfAborted()
-    if (!state.job) throw new Error('生成状态无效')
-    if (state.job.id !== accepted.job.id) throw new Error('原任务编号与响应不一致，请核对原任务。')
+    if (!state.job) throw new Error(tPlatformRuntime('gsStatusInvalid'))
+    if (state.job.id !== accepted.job.id) throw new Error(tPlatformRuntime('gsIdMismatch'))
     job = state.job
     const elapsed = Date.now() - started
     options.progress({ status: job.status === 'succeeded' ? 'running' : job.status,
       progress: job.status === 'succeeded' ? 100 : typeof job.progress === 'number' ? Math.round(job.progress * 100) : null,
-      text: (job.progressText || (provider === 'comfy' ? 'ComfyUI 生成中' : 'SD WebUI 生成中'))
-        + ` · 已等待 ${Math.max(0, Math.round(elapsed / 1000))}s`
-        + (elapsed > Math.max(120000, estimated * 2.5) ? ' · 耗时异常，请核对原任务状态，必要时取消' : '') })
+      text: (job.progressText || (provider === 'comfy' ? tPlatformRuntime('gsComfyRunning') : tPlatformRuntime('gsWebuiRunning')))
+        + tPlatformRuntime('gsWaited', { seconds: Math.max(0, Math.round(elapsed / 1000)) })
+        + (elapsed > Math.max(120000, estimated * 2.5) ? tPlatformRuntime('gsSlowWarn') : '') })
   }
-  if (job.status !== 'succeeded' || !job.resultUrl) throw new Error('观察超时，原任务仍由服务端管理；请核对原任务。')
+  if (job.status !== 'succeeded' || !job.resultUrl) throw new Error(tPlatformRuntime('gsObserveTimeout'))
   const response = await runtimeFetch(job.resultUrl, { cache: 'no-store', signal }); signal.throwIfAborted()
-  if (!response.ok || !String(response.headers.get('content-type') || '').startsWith('image/')) throw new Error('生成结果不是图片')
+  if (!response.ok || !String(response.headers.get('content-type') || '').startsWith('image/')) throw new Error(tPlatformRuntime('gsNotImage'))
   const blob = await response.blob(); signal.throwIfAborted()
-  if (!blob.size) throw new Error('生成结果为空')
+  if (!blob.size) throw new Error(tPlatformRuntime('gsEmpty'))
   return { blob, seed: job.metadata?.seed ?? job.seed ?? null }
 }

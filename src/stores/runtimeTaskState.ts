@@ -1,4 +1,5 @@
 import type { TaskLiveProgress, TaskRecord, TaskSummary } from '../../types/tasks'
+import { apiErrorsText } from '../i18n/apiErrors'
 import { computed, ref, shallowRef, toRaw } from 'vue'
 
 export function summarizeTask(task: TaskRecord | TaskSummary): TaskSummary {
@@ -17,7 +18,7 @@ export function summarizeTask(task: TaskRecord | TaskSummary): TaskSummary {
   }
 }
 
-// Revision snapshots are immutable here; merges replace the root array.
+  // Revision snapshots are immutable here; merges replace the root array.
 const taskRecords = shallowRef<TaskSummary[]>([])
 const copyTask = <T extends TaskSummary>(task: T): T => structuredClone(toRaw(task))
 const viewCopies = new WeakMap<TaskSummary, TaskSummary>()
@@ -62,7 +63,7 @@ export function mergeTasks(incoming: readonly (TaskRecord | TaskSummary)[], expe
   // Validate the whole response before publishing any partial state. Revisions
   // identify immutable runtime snapshots; unchanged polling must not clone and
   // re-sort every task or invalidate all derived UI snapshots every 2.5 seconds.
-  if (incoming.some(task => task.runtimeEpoch !== expected)) throw new Error('运行时已更换，请重新读取任务')
+  if (incoming.some(task => task.runtimeEpoch !== expected)) throw new Error(apiErrorsText('runtimeEpochChanged'))
   let next: TaskSummary[] | undefined
   if (!replace && incoming.length === 1) {
     // A live progress update normally carries the same durable revision.

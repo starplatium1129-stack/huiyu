@@ -1,6 +1,7 @@
 import { ref, computed, readonly, getCurrentScope, onScopeDispose } from 'vue'
 import type { SDQueueJob } from '@/types/sdQueue'
 export type { SDQueueJob } from '@/types/sdQueue'
+import { tComposablesGeneration } from '@/i18n/composablesGeneration'
 
 /**
  * 已接收 SD 任务的串行核对队列；只恢复已有记录，不创建新意图。
@@ -39,7 +40,7 @@ export function useSDQueue(options: {
   }
   function saveFailed(error: unknown) {
     paused.value = true
-    onFlash(error instanceof Error ? error.message : '队列尚未保存，已暂停，请保持窗口打开并重试')
+    onFlash(error instanceof Error ? error.message : tComposablesGeneration('usqSaveFailedPaused'))
   }
 
   /**
@@ -108,15 +109,15 @@ export function useSDQueue(options: {
         done.value += 1
       } else if (outcome?.status === 'success-with-warning') {
         done.value += 1
-        onFlash(String(outcome.error || '任务完成，但结果未能写入作品册'))
+        onFlash(String(outcome.error || tComposablesGeneration('usqCompletedNotSaved')))
       } else {
         retain(outcome?.status === 'cancelled'
-          ? '队列已停止并暂停，当前任务已保留'
-          : '队列已暂停，失败任务已保留在队首')
+          ? tComposablesGeneration('usqStoppedPaused')
+          : tComposablesGeneration('usqFailedPaused'))
       }
     } catch (e) {
       console.error('queue task failed unexpectedly', e)
-      retain(e instanceof Error ? e.message : '队列已暂停，失败任务已保留在队首')
+      retain(e instanceof Error ? e.message : tComposablesGeneration('usqFailedPaused'))
     } finally {
       activeJob.value = null
       if (options.persist && !disposed) { try { await checkpoint() } catch (error) { saveFailed(error) } }

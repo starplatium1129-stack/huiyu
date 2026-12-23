@@ -54,4 +54,5 @@ export default {
   retrySave: "Retry save",
   export: "Export current draft",
   importHint: "You can import it again using the data tools.",
+  modelDefault: "Model default",
 } satisfies Readonly<Record<DrawingHistoryMessageKey, string>>

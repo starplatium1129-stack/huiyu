@@ -1,3 +1,5 @@
+import { tAppStudio } from '../../i18n/appStudio.ts'
+
 export const STORY_CHAPTER_VERSION = 1
 export const STORY_MAX_LINES = 800
 export const STORY_MAX_BYTES = 32 * 1024 * 1024
@@ -45,7 +47,7 @@ const id = (value: unknown): value is string => text(value, 160) && /^[\w:.-]+$/
 const validScore = (value: unknown): value is number => typeof value === 'number' && Number.isInteger(value) && value >= -5 && value <= 5
 
 export function decodeStoryChapter(value: unknown): StoryChapter {
-  const fail = (): never => { throw new Error('章节格式无效或超出大小限制，原记录已保留。') }
+  const fail = (): never => { throw new Error(tAppStudio('chapterInvalid')) }
   if (!object(value) || value.version !== STORY_CHAPTER_VERSION || !id(value.id)
     || !text(value.title, 120) || !text(value.characterId, 160)
     || typeof value.createdAt !== 'number' || !Number.isFinite(value.createdAt) || value.createdAt < 0
@@ -92,11 +94,11 @@ export function decodeStoryChapter(value: unknown): StoryChapter {
 
 /** Use stable message IDs: a branch mutation never silently shifts the requested interval. */
 export function storyMessageRange<T extends { mid: string }>(messages: readonly T[], from: string, to: string): T[] {
-  if (!messages.length) throw new Error('这段会话还没有可以成册的消息。')
+  if (!messages.length) throw new Error(tAppStudio('storyEmpty'))
   const first = from ? messages.findIndex(item => item.mid === from) : 0
   const last = to ? messages.findIndex(item => item.mid === to) : messages.length - 1
-  if (first < 0 || last < first) throw new Error('所选区间已变化，请重新选取起止消息。')
-  if (last - first + 1 > STORY_MAX_LINES) throw new Error(`请选取不超过 ${STORY_MAX_LINES} 条消息的区间。`)
+  if (first < 0 || last < first) throw new Error(tAppStudio('storyRangeChanged'))
+  if (last - first + 1 > STORY_MAX_LINES) throw new Error(tAppStudio('storyRangeTooLong', { max: STORY_MAX_LINES }))
   return messages.slice(first, last + 1)
 }
 export function storyReadingTime(text: string): number {

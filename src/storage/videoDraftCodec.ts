@@ -1,4 +1,5 @@
 import type { VideoCtxPayload, VideoDraftPayload, StagedScenarioAct, ShotsDraftPayload, ShotsDraftShot } from '@/types/videoDraft'
+import { tStorageRuntime } from '@/i18n/storageRuntime'
 import { readFirstFrameRequest, validVideoDriverName } from '@/application/studio/videoInputs'
 import type { FirstFrameRequest, VideoDriver } from '@/types/generation'
 import { readStoryOrigin } from '@/utils/artworkNavigation'
@@ -6,42 +7,42 @@ import { videoPromptDraftModes, videoVisualSlots, type VideoPromptDrafts, type V
 
 type RecordValue = Record<string, unknown>
 function object(value: unknown): RecordValue {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('记录结构无效')
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error(tStorageRuntime('vdInvalidRecord'))
   return value as RecordValue
 }
 function text(value: unknown, fallback = ''): string {
   if (value === undefined) return fallback
-  if (typeof value !== 'string') throw new Error('文字字段无效')
+  if (typeof value !== 'string') throw new Error(tStorageRuntime('vdInvalidText'))
   return value
 }
 function number(value: unknown, fallback: number): number {
   if (value === undefined) return fallback
-  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0) throw new Error('时间字段无效')
+  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0) throw new Error(tStorageRuntime('vdInvalidTime'))
   return value
 }
 function choice<T extends string | number>(value: unknown, values: readonly T[], fallback: T): T {
   if (value === undefined) return fallback
-  if (!values.includes(value as T)) throw new Error('选项已无法识别')
+  if (!values.includes(value as T)) throw new Error(tStorageRuntime('vdUnknownOption'))
   return value as T
 }
 function list(value: unknown): unknown[] {
-  if (!Array.isArray(value)) throw new Error('列表结构无效')
+  if (!Array.isArray(value)) throw new Error(tStorageRuntime('vdInvalidList'))
   return value
 }
 function origin(value: unknown) {
   if (value !== undefined) {
     const v = object(value)
     for (const [key, limit] of [['outfitId', 200], ['outfitProse', 2000]] as const) {
-      if (v[key] !== undefined && (typeof v[key] !== 'string' || v[key].length > limit)) throw new Error('剧本服装来源无效')
+      if (v[key] !== undefined && (typeof v[key] !== 'string' || v[key].length > limit)) throw new Error(tStorageRuntime('vdInvalidCostumeSource'))
     }
   }
   const result = readStoryOrigin(value)
-  if (value !== undefined && !result) throw new Error('剧本来源无效')
+  if (value !== undefined && !result) throw new Error(tStorageRuntime('vdInvalidScriptSource'))
   return result
 }
 function identity(value: unknown): string {
   const id = text(value)
-  if (!id) throw new Error('请求或来源编号缺失')
+  if (!id) throw new Error(tStorageRuntime('vdMissingId'))
   return id
 }
 const nullableText = (value: unknown) => value == null ? null : text(value)
@@ -55,7 +56,7 @@ function dimensions(v: RecordValue) {
 }
 function referenceImages(value: unknown, limit: number) {
   const images = list(value)
-  if (images.length > limit) throw new Error('草稿参考图数量超过上限')
+  if (images.length > limit) throw new Error(tStorageRuntime('vdTooManyRefs'))
   return images.map(value => {
     const image = object(value)
     return { imageId: identity(image.imageId), name: text(image.name) }
@@ -74,7 +75,7 @@ function promptRecipes(value: unknown): VideoPromptDrafts {
     if (source.audio !== undefined) {
       const audio = object(source.audio)
       const dialogue = text(audio.dialogue)
-      if (dialogue.length > 300) throw new Error('视频对白过长')
+      if (dialogue.length > 300) throw new Error(tStorageRuntime('vdDialogueTooLong'))
       const language = choice(audio.language, ['', 'en', 'zh', 'ja'], '')
       recipe.audio = {
         ...(audio.sound === undefined ? {} : { sound: identity(audio.sound) }),
@@ -90,7 +91,7 @@ function promptRecipes(value: unknown): VideoPromptDrafts {
 function shot(value: unknown): ShotsDraftShot {
   const v = object(value)
   const submission = v.submission === undefined ? undefined : object(v.submission)
-  if (submission && (!text(submission.batchId) || !Number.isSafeInteger(submission.shotIndex) || Number(submission.shotIndex) < 0)) throw new Error('镜头任务编号无效')
+  if (submission && (!text(submission.batchId) || !Number.isSafeInteger(submission.shotIndex) || Number(submission.shotIndex) < 0)) throw new Error(tStorageRuntime('vdInvalidShotId'))
   return {
     prompt: text(v.prompt), dialogue: text(v.dialogue), shotSize: choice(v.shotSize, ['', 'wide', 'medium', 'closeup'], ''),
     camera: choice(v.camera, cameras, 'still'), motion: choice(v.motion, motions, 'subtle'),
@@ -105,7 +106,7 @@ function shot(value: unknown): ShotsDraftShot {
 export const videoDraftCodec = {
   context(value: unknown): VideoCtxPayload {
     const v = object(value), imageId = text(v.imageId)
-    if (!imageId) throw new Error('原图编号缺失')
+    if (!imageId) throw new Error(tStorageRuntime('vdMissingImageId'))
     return { imageId, prompt: text(v.prompt), story: text(v.story), characterId: text(v.characterId),
       blueprintId: nullableText(v.blueprintId), outfitId: nullableText(v.outfitId), sceneId: nullableText(v.sceneId), storyOrigin: origin(v.storyOrigin) }
   },
@@ -113,7 +114,7 @@ export const videoDraftCodec = {
   acts(value: unknown): StagedScenarioAct[] {
     return list(value).map(value => {
       const v = object(value)
-      if (!text(v.characterId)) throw new Error('角色编号缺失')
+      if (!text(v.characterId)) throw new Error(tStorageRuntime('vdMissingCharacterId'))
       return { prompt: text(v.prompt), characterId: text(v.characterId), dialogue: text(v.dialogue),
         shotSize: choice(v.shotSize, ['wide', 'medium', 'closeup'], 'medium'),
         camera: choice(v.camera, cameras, 'still'), motion: choice(v.motion, motions, 'subtle'),
@@ -123,12 +124,12 @@ export const videoDraftCodec = {
   },
   video(value: unknown): VideoDraftPayload {
     const v = object(value)
-    if (typeof v.mode !== 'string' || typeof v.prompt !== 'string') throw new Error('视频草稿缺少模式或画面描述')
+    if (typeof v.mode !== 'string' || typeof v.prompt !== 'string') throw new Error(tStorageRuntime('vdMissingModeOrPrompt'))
     let driver: VideoDriver | undefined
     if (v.driver !== undefined) {
       const source = object(v.driver)
       if ((source.kind !== 'audio' && source.kind !== 'video') || !validVideoDriverName(source.kind, text(source.name))) {
-        throw new Error('驱动素材引用无效')
+        throw new Error(tStorageRuntime('vdInvalidDriverRef'))
       }
       driver = { kind: source.kind, name: text(source.name), label: text(source.label) }
     }
@@ -150,7 +151,7 @@ export const videoDraftCodec = {
   },
   shots(value: unknown): ShotsDraftPayload {
     const v = object(value)
-    if (v.linkLastFrame !== undefined && typeof v.linkLastFrame !== 'boolean') throw new Error('尾帧衔接选项无效')
+    if (v.linkLastFrame !== undefined && typeof v.linkLastFrame !== 'boolean') throw new Error(tStorageRuntime('vdInvalidLinkOption'))
     return { ...dimensions(v), linkLastFrame: v.linkLastFrame !== false, identityCard: text(v.identityCard),
       nativeH3Steps: choice(v.nativeH3Steps, ['auto', 2, 4, 8] as const, 'auto'),
       h3LightVae: v.h3LightVae !== false,
@@ -165,7 +166,7 @@ export const videoDraftCodec = {
 export function decodeVideoDraft<T>(raw: string, decode: (value: unknown) => T): T {
   const value: unknown = JSON.parse(raw)
   if (value && typeof value === 'object' && !Array.isArray(value) && '_videoDraftVersion' in value) {
-    if (value._videoDraftVersion !== 1) throw new Error('草稿版本较新，请更新应用')
+    if (value._videoDraftVersion !== 1) throw new Error(tStorageRuntime('vdNewerVersion'))
   }
   return decode(value)
 }

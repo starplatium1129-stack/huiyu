@@ -1,14 +1,16 @@
 import type { StoredImageRecord } from '@/platform/web/imageStore'
 import { createBackup, normalizeBackup, summarizeBackup } from './backupCore'
 import { withImageMime } from './imageMedia'
-import { BACKUP_SIZE_MESSAGE, MAX_BACKUP_BYTES } from './storageKeys'
+import { getBackupSizeMessage, MAX_BACKUP_BYTES } from './storageKeys'
+import { tUtilsChatCompanion } from '../i18n/utilsChatCompanion.ts'
 
 export interface BackupExportProgress { completed: number; total: number }
 
 function checkSize(bytes: number, limit: number) {
-  if (!Number.isSafeInteger(bytes) || bytes < 0 || bytes > limit) throw new Error(BACKUP_SIZE_MESSAGE + '；本次未生成无法恢复的备份')
+  if (!Number.isSafeInteger(bytes) || bytes < 0 || bytes > limit) throw new Error(tUtilsChatCompanion('backupOversizeAborted', { base: getBackupSizeMessage() }))
 }
 function checkAbort(signal?: AbortSignal) {
+  // i18n-ignore: internal AbortError reason
   if (signal?.aborted) throw new DOMException('已取消备份', 'AbortError')
 }
 
@@ -17,9 +19,11 @@ function readImageDataUrl(blob: Blob, signal?: AbortSignal): Promise<string> {
     checkAbort(signal)
     const reader = new FileReader()
     const cleanup = () => { signal?.removeEventListener('abort', abort); reader.onload = reader.onerror = reader.onabort = null }
+    // i18n-ignore: internal AbortError reason
     const abort = () => { reader.abort(); cleanup(); reject(new DOMException('已取消备份', 'AbortError')) }
     reader.onload = () => { const result = String(reader.result || ''); cleanup(); resolve(result) }
-    reader.onerror = () => { const error = reader.error ?? new Error('读取图片失败'); cleanup(); reject(error) }
+    reader.onerror = () => { const error = reader.error ?? new Error(tUtilsChatCompanion('backupReadImageFailed')); cleanup(); reject(error) }
+    // i18n-ignore: internal AbortError reason
     reader.onabort = () => { cleanup(); reject(new DOMException('已取消备份', 'AbortError')) }
     signal?.addEventListener('abort', abort, { once: true })
     try { reader.readAsDataURL(blob) } catch (error) { cleanup(); reject(error) }
@@ -46,15 +50,15 @@ export async function buildBackupBlob(
   const preparedImages: StoredImageRecord[] = []
   for (const record of images) {
     checkAbort(options.signal)
-    if (!(record.blob instanceof Blob) || !record.blob.size) throw new Error(`图片 ${record.id} 无法读取，未生成不完整备份`)
+    if (!(record.blob instanceof Blob) || !record.blob.size) throw new Error(tUtilsChatCompanion('backupImageUnreadable', { id: record.id }))
     let blob: Blob
     try { blob = await withImageMime(record.blob) }
     catch {
       checkAbort(options.signal)
-      throw new Error(`图片 ${record.name || record.id}（${record.id}，${record.blob.type || '类型未标注'}）无法读取或识别，请先用“导出作品图片”核对原件；本次未生成备份。`)
+      throw new Error(tUtilsChatCompanion('backupImageUnrecognized', { name: record.name || record.id, id: record.id, type: record.blob.type || tUtilsChatCompanion('backupUnknownMimeType') }))
     }
     if (!/^image\/(?:png|jpeg|webp|gif|bmp|avif)$/i.test(blob.type)) {
-      throw new Error(`备份含不支持或无效图片格式：${record.name || record.id}（${record.id}，${blob.type}）。请先用“导出作品图片”保留原件，再转换为 PNG/JPEG 等支持格式；本次未生成备份。`)
+      throw new Error(tUtilsChatCompanion('backupUnsupportedImageFormat', { name: record.name || record.id, id: record.id, type: blob.type }))
     }
     preparedImages.push(blob === record.blob ? record : { ...record, blob, type: blob.type })
   }

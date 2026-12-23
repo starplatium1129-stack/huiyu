@@ -7,6 +7,7 @@ import { downloadDrawingPng, inspectDrawingImage, type DrawingImage } from '../.
 import { blobArtworkResult } from '../tasks/taskArtwork'
 import type { ArtworkRecord } from '@/types/artwork'
 import { createImageTaskArchiver } from '@/composables/tasks/useImageTaskSession'
+import { tComposablesMedia } from '@/i18n/composablesMedia'
 
 /** Local import preview only. Raw bytes and polarity are sent separately to the native worker. */
 async function previewMangaLines(image: DrawingImage, polarity: MangaLinePolarity, signal: AbortSignal): Promise<Blob> {
@@ -21,7 +22,7 @@ async function previewMangaLines(image: DrawingImage, polarity: MangaLinePolarit
     signal.throwIfAborted()
     const canvas = document.createElement('canvas'); canvas.width = image.width; canvas.height = image.height
     const ctx = canvas.getContext('2d')
-    if (!ctx) throw new Error('无法预览导入线稿，请重新打开窗口')
+    if (!ctx) throw new Error(tComposablesMedia('mangaLinePreviewFailed'))
     ctx.fillStyle = polarity === 'black-on-white' ? '#fff' : '#000'
     ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.drawImage(bitmap, 0, 0)
     return await normalizeMangaPreview(canvas, ctx, polarity !== 'black-on-white')
@@ -31,11 +32,12 @@ async function previewMangaLines(image: DrawingImage, polarity: MangaLinePolarit
 function mangaLineResult(blob: Blob, details: {id:string; width:number; height:number; metadata:Record<string, unknown>; name?:string}, checkInput: () => void, source?: ArtworkRecord) {
   const record: ArtworkRecord = {
     id: `manga-lineart-${details.id}`, timestamp: Date.now(), engine: 'manga-screen', provider: 'local', artifactKind: 'lineart',
-    sceneTitle: `${source?.sceneTitle || details.name || '图片'} · 线稿`, parent_id: source?.id ?? null,
+    sceneTitle: tComposablesMedia('mangaLineTitle', { title: source?.sceneTitle || details.name || tComposablesMedia('mangaImageFallback') }), parent_id: source?.id ?? null,
     character: source?.character ?? '', characterId: source?.characterId, subject: source?.subject,
     outfitId: source?.outfitId, blueprintId: source?.blueprintId, project: source?.project ?? '',
     width: details.width, height: details.height,
     size: `${details.width} × ${details.height}`, image_url: '', favorite: false, version: 1,
+    // i18n-ignore: persisted artwork tag identifier
     prompt: '', manual_tags: ['线稿'], postprocess: structuredClone(details.metadata),
   }
   return blobArtworkResult(blob, record, checkInput)
@@ -48,7 +50,7 @@ interface ImportedPreview {
 }
 
 export type MangaLineMode = 'none' | 'auto' | 'external'
-const message = (e: unknown) => e instanceof Error ? e.message : '线稿操作失败'
+const message = (e: unknown) => e instanceof Error ? e.message : tComposablesMedia('mangaLineOpFailed')
 export function useMangaLines(options: { signal: AbortSignal; check: () => void; checkInput: () => void; locked: () => boolean; outputSaveLocked: () => boolean; loading: Ref<boolean>; exporting: Ref<boolean>;
   source: () => ArtworkRecord | undefined; onSaved: () => void }) {
   const archiveImage = createImageTaskArchiver(options.check, options.signal)
@@ -72,11 +74,11 @@ export function useMangaLines(options: { signal: AbortSignal; check: () => void;
   const saveDisabled = computed(() => !saveReady.value || saved.value || (selected.value === 'output' ? options.outputSaveLocked() : options.locked()))
   const unsaved = computed(() => [...inputs.values()].some(input => input.saveState.value === 'pending'))
   const caption = computed(() => selected.value === 'input' ? imported.value
-    ? `导入预览 · ${imported.value.name} · ${imported.value.width} × ${imported.value.height}` : '尚未导入线稿'
-    : expected.value?.lineart ? `${expected.value.operation === 'lineart' ? '独立提取' : '任务线稿 · 裁框前'} · ${expected.value.lineart.width} × ${expected.value.lineart.height}` : '尚无线稿结果')
+    ? tComposablesMedia('mangaLineImportPreviewMeta', { name: imported.value.name, width: imported.value.width, height: imported.value.height }) : tComposablesMedia('mangaLineNoImport')
+    : expected.value?.lineart ? tComposablesMedia('mangaLineResultMeta', { label: expected.value.operation === 'lineart' ? tComposablesMedia('mangaLineExtractedLabel') : tComposablesMedia('mangaLineTaskLabel'), width: expected.value.lineart.width, height: expected.value.lineart.height }) : tComposablesMedia('mangaLineNoResult'))
   const choices = computed(() => [
-    ...(imported.value ? [{value:'input',label:'导入预览'}] : []),
-    ...(expected.value ? [{value:'output',label:expected.value.operation === 'lineart' ? '独立提取结果' : '任务线稿'}] : []),
+    ...(imported.value ? [{value:'input',label:tComposablesMedia('mangaLineChoiceImport')}] : []),
+    ...(expected.value ? [{value:'output',label:expected.value.operation === 'lineart' ? tComposablesMedia('mangaLineChoiceExtracted') : tComposablesMedia('mangaLineChoiceTask')}] : []),
   ])
   function setUrl(target: Ref<string>, blob: Blob | null) {
     if (target.value) URL.revokeObjectURL(target.value)
@@ -97,13 +99,14 @@ export function useMangaLines(options: { signal: AbortSignal; check: () => void;
       const image = file ? await inspectDrawingImage(file, file.name) : imported.value
       if (!image) return false
       if (Math.max(image.width, image.height) > mangaManifest.maxInputSide || image.width * image.height > mangaManifest.maxInputPixels)
-        throw new Error('线稿宽高不得超过 4096，总像素不超过 2097152；请先缩小后再导入')
+        throw new Error(tComposablesMedia('mangaLineSizeLimit'))
       const selectedPolarity = polarity.value
       if (file || !inputs.has(selectedPolarity)) {
         const blob = await previewMangaLines(image, selectedPolarity, options.signal)
         options.checkInput(); if (current !== sequence) return false
         const result = mangaLineResult(blob, {id:`import-${crypto.randomUUID()}`, width:image.width, height:image.height, name:image.name,
           metadata:{operation:'lineart-import', sourceName:image.name, sourcePolarity:selectedPolarity,
+            // i18n-ignore: persisted postprocess metadata marker
             polarity:'black-on-white', stage:'import-preview', processorVersion:mangaManifest.schemaVersion, validation:'导入预览'}}, options.checkInput, options.source())
         const url = URL.createObjectURL(blob)
         // Do not discard a usable preview if a replacement failed to load.
@@ -131,12 +134,12 @@ export function useMangaLines(options: { signal: AbortSignal; check: () => void;
     try {
       options.check()
       const blob = await fetchMangaTaskResult(current, options.signal, 'lineart')
-      const image = await inspectDrawingImage(blob, '任务线稿')
+      const image = await inspectDrawingImage(blob, tComposablesMedia('mangaLineTaskName'))
       options.check()
       if (expected.value?.id !== current.id) return
-      if (image.width !== current.lineart!.width || image.height !== current.lineart!.height) throw new Error('线稿实际尺寸与任务元数据不符')
+      if (image.width !== current.lineart!.width || image.height !== current.lineart!.height) throw new Error(tComposablesMedia('mangaLineSizeMismatch'))
       outputBlob.value = blob; setUrl(outputUrl, blob)
-    } catch (e) { if (!options.signal.aborted) error.value = `${message(e)}；可重新读取线稿，无需重新处理漫画` }
+    } catch (e) { if (!options.signal.aborted) error.value = tComposablesMedia('mangaLineReadRetry', { error: message(e) }) }
     finally { options.loading.value = false }
   }
   function accept(job: MangaJob) {
@@ -162,9 +165,9 @@ export function useMangaLines(options: { signal: AbortSignal; check: () => void;
       else await input!.result.save()
       options.check()
       if (isCurrent()) { if (output) outputSaved.value = true; else input!.saveState.value = 'saved' }
-      if (isSelected()) notice.value = '线稿已存入我的作品，带有「线稿」标签与来源信息'
+      if (isSelected()) notice.value = tComposablesMedia('mangaLineSavedNotice')
       options.onSaved()
-    } catch (e) { if (!options.signal.aborted && isSelected()) error.value = `${message(e)}；可重试保存同一张线稿，或先导出 PNG` }
+    } catch (e) { if (!options.signal.aborted && isSelected()) error.value = tComposablesMedia('mangaLineSaveRetry', { error: message(e) }) }
     finally { options.exporting.value = false }
   }
   async function download() {
@@ -178,11 +181,11 @@ export function useMangaLines(options: { signal: AbortSignal; check: () => void;
     options.exporting.value = true; error.value = ''; notice.value = ''
     try {
       options.check()
-      const id = output ? current!.id.slice(0, 8) : '导入副本'
-      if (await downloadDrawingPng(blob, `绘遇-线稿-${id}.png`)) {
+      const id = output ? current!.id.slice(0, 8) : tComposablesMedia('mangaLineImportCopyId')
+      if (await downloadDrawingPng(blob, tComposablesMedia('mangaLineFileName', { id }))) {
         options.check()
         if (output && isCurrent()) downloaded.value = true
-        if (isSelected()) notice.value = '已发起线稿 PNG 保存（黑线白底）'
+        if (isSelected()) notice.value = tComposablesMedia('mangaLineDownloadedNotice')
       }
     } catch (e) { if (!options.signal.aborted && isSelected()) error.value = message(e) }
     finally { options.exporting.value = false }

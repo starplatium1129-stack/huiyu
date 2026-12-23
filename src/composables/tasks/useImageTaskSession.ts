@@ -20,6 +20,7 @@ import { imageMediaSession } from '@/platform/imageMediaSession'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { newTaskRequestDraft, readTaskRequestDraft, type TaskRequestDraft } from '@/storage/taskRequestDraft'
 import { assertRequestOwner, clearRequestDraft, writeRequestDraft } from '@/storage/requestDraft'
+import { tComposablesMedia } from '@/i18n/composablesMedia'
 
 const taskSettled = (task: TaskRecord | null) => !!task && task.upstreamSettled && task.recoveryState === 'normal'
   && ['succeeded', 'failed', 'cancelled'].includes(task.status)
@@ -66,7 +67,7 @@ function useAcceptedTaskSession(options: {
     const owned = request.value
     if (!options.kinds.includes(value.kind as TaskRequestDraft['kind']) || owned && (value.kind !== owned.kind
       || value.requestKey !== owned.key || owned.taskId && value.taskId !== owned.taskId))
-      throw new Error('任务回执与原请求不符，请在任务中心核对')
+      throw new Error(tComposablesMedia('taskReceiptMismatch'))
     options.validate(value)
     const previous = task.value?.taskId === value.taskId && task.value.runtimeEpoch === value.runtimeEpoch ? task.value : null
     if (previous && value.revision < previous.revision) return false
@@ -91,20 +92,20 @@ function useAcceptedTaskSession(options: {
   function restore() {
     const saved = readTaskRequestDraft(options.slot)
     if (saved && (saved.transport !== 'runtime' || !options.kinds.includes(saved.kind)))
-      throw new Error('保存的任务请求类型无效，已保留记录，请核对任务中心')
+      throw new Error(tComposablesMedia('taskSavedKindInvalid'))
     request.value = saved
     return saved
   }
   async function remember(owned: TaskRequestDraft, value: TaskRecord) {
     check()
-    if (request.value?.key !== owned.key) throw new Error('原任务已由新的操作接管')
+    if (request.value?.key !== owned.key) throw new Error(tComposablesMedia('taskTakenOver'))
     accept(value)
     // The current draft already links the original key to this exact ID.
     // The validated backend receipt is enough to read the result; don't rewrite it.
     if (request.value?.key === owned.key && request.value.taskId === value.taskId) return
     const updated = { ...owned, taskId: value.taskId }
     await writeRequestDraft(options.slot, updated); check()
-    if (request.value?.key !== owned.key) throw new Error('原任务已由新的操作接管')
+    if (request.value?.key !== owned.key) throw new Error(tComposablesMedia('taskTakenOver'))
     request.value = updated
   }
   async function resolve() {
@@ -117,7 +118,7 @@ function useAcceptedTaskSession(options: {
   }
   async function observe() {
     const value = await resolve()
-    if (!value) throw new Error('接收状态仍待确认，请在任务中心查询原操作，或请求取消；不会重复提交')
+    if (!value) throw new Error(tComposablesMedia('taskAcceptancePending'))
     if (value.kind === 'anima' && taskSettled(value) && (value.status !== 'succeeded' || value.resultState === 'available')) return value
     // resolve() may have received a finished image since the page first opened.
     // Use the accepted revision, not a late response that accept() ignored.
@@ -146,14 +147,14 @@ function useAcceptedTaskSession(options: {
     check()
     const owned = request.value
     if (!owned) return
-    if (!settled.value) throw new Error('请先确认原任务已经结束，或请求取消')
+    if (!settled.value) throw new Error(tComposablesMedia('taskConfirmEndedOrCancel'))
     await clearRequestDraft(options.slot, owned); check()
     if (request.value?.key === owned.key) request.value = null
   }
   async function submit(kind: TaskRequestDraft['kind'], input: Record<string, unknown>, context?: Record<string, unknown>,
     details?: Record<string, unknown>, cancelled: () => boolean = () => false) {
     check()
-    if (!options.kinds.includes(kind) || request.value || unresolved.value) throw new Error('请先确认原任务已经结束')
+    if (!options.kinds.includes(kind) || request.value || unresolved.value) throw new Error(tComposablesMedia('taskConfirmEnded'))
     const owned = newTaskRequestDraft(kind, input, true, context, details)
     owned.submitted = true; request.value = owned; task.value = null
     await persistBeforeSubmit(options.slot, owned, request, check)
@@ -196,10 +197,11 @@ export function createImageTaskArchiver(check: () => void, signal: AbortSignal) 
       const record: ArtworkRecord = { id, timestamp: task.createdAt, image_url: '', favorite: false, version: 1,
         engine: manga ? 'manga-screen' : task.kind === 'moss' ? 'moss-image' : 'qwen-image', provider: 'native',
         artifactKind: manga ? line ? 'lineart' : 'manga' : undefined,
-        sceneTitle: manga ? `${source?.sceneTitle || '图片'} · ${line ? '线稿' : '漫画版'}` : String(context?.sceneTitle || (task.kind === 'moss' ? 'MOSS 创作' : 'Qwen 创作')),
+        sceneTitle: manga ? tComposablesMedia('taskMangaTitle', { title: source?.sceneTitle || tComposablesMedia('mangaImageFallback'), kind: line ? tComposablesMedia('taskKindLineart') : tComposablesMedia('taskKindComic') }) : String(context?.sceneTitle || (task.kind === 'moss' ? tComposablesMedia('taskMossCreation') : tComposablesMedia('taskQwenCreation'))),
         parent_id: source?.id ?? (typeof context?.parentId === 'string' || typeof context?.parentId === 'number' ? context.parentId : null),
         character: source?.character || String(context?.character || ''), characterId: source?.characterId, subject: source?.subject,
         outfitId: source?.outfitId, blueprintId: source?.blueprintId, project: source?.project || '',
+        // i18n-ignore: persisted artwork tag identifiers
         width, height, size: `${width} × ${height}`, manual_tags: manga ? [line ? '线稿' : '漫画'] : [],
         postprocess: { ...structuredClone(input), directJobId: task.taskId }, checkpoint: typeof input.modelId === 'string' ? input.modelId : undefined }
       for (const key of ['prompt', 'negative', 'sampler', 'scheduler']) if (typeof input[key] === 'string') record[key] = input[key]
@@ -248,7 +250,7 @@ export function useImageTaskSession(options: { slot: string; kinds: TaskRequestD
   }
   function accept(value: ImageTask | TaskRecord) {
     check()
-    if (!('outputs' in value) || value.runtimeTask || !options.kinds.includes(value.kind)) throw new Error('任务不属于当前生图连接')
+    if (!('outputs' in value) || value.runtimeTask || !options.kinds.includes(value.kind)) throw new Error(tComposablesMedia('taskNotInConnection'))
     options.validate(value)
     const previous = task.value
     if (previous?.taskId === value.taskId && previous.status === value.status
@@ -261,12 +263,12 @@ export function useImageTaskSession(options: { slot: string; kinds: TaskRequestD
   }
   function guard(owned: TaskRequestDraft) {
     check()
-    if (request.value?.key !== owned.key) throw new Error('原任务已由新的操作接管')
+    if (request.value?.key !== owned.key) throw new Error(tComposablesMedia('taskTakenOver'))
   }
   async function remember(owned: TaskRequestDraft, job: AnimaPublicJob) {
     guard(owned)
     const current = request.value!
-    if (current.taskId && current.taskId !== job.id) throw new Error('任务回执与原编号不符，请核对原请求')
+    if (current.taskId && current.taskId !== job.id) throw new Error(tComposablesMedia('taskIdMismatch'))
     accept(decode(job, current))
     guard(owned)
     // An imported direct job is read-only: never rebind or rewrite its source receipt.
@@ -296,7 +298,7 @@ export function useImageTaskSession(options: { slot: string; kinds: TaskRequestD
   }
   async function release() {
     check(); if (!request.value) return
-    if (!settled.value) throw new Error('请先确认原任务已经结束')
+    if (!settled.value) throw new Error(tComposablesMedia('taskConfirmEnded'))
     await clearRequestDraft(options.slot, request.value); check(); request.value = null
   }
   async function cancel() {
@@ -317,9 +319,9 @@ export function useImageTaskSession(options: { slot: string; kinds: TaskRequestD
     const id = task.value?.taskId || request.value?.taskId
     return `/prompt-builder?${query}${id ? `&job=${encodeURIComponent(id)}` : ''}`
   }
-  const tracked = useTrackedTask(() => ({ kind: 'image', title: options.family === 'anima' ? '人物参考图' : options.family === 'manga' ? '漫画化' : options.family === 'moss' ? 'MOSS 创作' : 'Qwen 创作',
+  const tracked = useTrackedTask(() => ({ kind: 'image', title: options.family === 'anima' ? tComposablesMedia('taskTitleAnimaRef') : options.family === 'manga' ? tComposablesMedia('taskTitleManga') : options.family === 'moss' ? tComposablesMedia('taskMossCreation') : tComposablesMedia('taskQwenCreation'),
     status: !settled.value ? 'running' : task.value?.status === 'succeeded' ? 'succeeded' : task.value?.status === 'cancelled' ? 'cancelled' : 'failed',
-    message: task.value ? imageTaskMessage(task.value) : '接收状态待确认，请查询原操作',
+    message: task.value ? imageTaskMessage(task.value) : tComposablesMedia('taskAcceptancePendingShort'),
     progress: typeof task.value?.metadata.progress === 'number' ? task.value.metadata.progress : null,
     route: taskRoute(),
     // Only a validated receipt can reattach an abandoned view, never a saved request alone.
@@ -331,20 +333,20 @@ export function useImageTaskSession(options: { slot: string; kinds: TaskRequestD
     restore() {
       check()
       const saved = readTaskRequestDraft(options.slot)
-      if (options.recoverDirect && options.recoverDirect.key !== saved?.key) throw new Error('原请求身份已变化')
-      if (saved && (!options.kinds.includes(saved.kind) || saved.transport !== 'direct')) throw new Error('原任务属于另一连接，请回原连接核对')
+      if (options.recoverDirect && options.recoverDirect.key !== saved?.key) throw new Error(tComposablesMedia('taskRequestIdentityChanged'))
+      if (saved && (!options.kinds.includes(saved.kind) || saved.transport !== 'direct')) throw new Error(tComposablesMedia('taskWrongConnection'))
       request.value = options.recoverDirect ?? saved
       check()
       return request.value
     },
     async submit(kind: TaskRequestDraft['kind'], input: Record<string, unknown>, context?: Record<string, unknown>, details?: Record<string, unknown>, cancelled = () => false) {
-      check(); if (options.recoverDirect || request.value || unresolved.value || !options.kinds.includes(kind)) throw new Error('请先确认原任务已经结束')
+      check(); if (options.recoverDirect || request.value || unresolved.value || !options.kinds.includes(kind)) throw new Error(tComposablesMedia('taskConfirmEnded'))
       const owned = newTaskRequestDraft(kind, input, false, context, details); owned.submitted = true; request.value = owned; task.value = null
       await persistBeforeSubmit(options.slot, owned, request, check); if (cancelled()) return
       await accepted(false)
     },
     async observe() {
-      const value = await resolve(); if (!value) throw new Error('原任务尚未找到，请核对原请求')
+      const value = await resolve(); if (!value) throw new Error(tComposablesMedia('taskOrigNotFound'))
       if (value.kind === 'anima' && imageTaskSettled(value) && (value.status !== 'succeeded' || value.resultAvailable)) return value
       const signal = options.readSignal?.() ?? options.signal
       await waitForDirectImageJob(options.family, value.taskId, signal, { timeoutMs: 11 * 60_000, immediate: true,

@@ -1,4 +1,5 @@
 import { isRecord } from './dataRecords.ts'
+import { tUtilsChatCompanion } from '../i18n/utilsChatCompanion.ts'
 
 export interface ChatContextBudget {
   maxMessages: number
@@ -61,17 +62,17 @@ interface ContextBudgetTier {
 }
 
 export const CONTEXT_BUDGET_TIERS: readonly ContextBudgetTier[] = [
-  { id: 'light', label: '轻量 (24条 / 12K)', maxMessages: 24, maxChars: 12_000 },
-  { id: 'standard', label: '标准 (48条 / 32K)', maxMessages: 48, maxChars: 32_000 },
-  { id: 'long', label: '长剧情 (80条 / 64K)', maxMessages: 80, maxChars: 64_000 },
-  { id: 'ultra', label: '超长 (120条 / 100K)', maxMessages: 120, maxChars: 100_000 },
+  { id: 'light', get label() { return tUtilsChatCompanion('budgetLight') }, maxMessages: 24, maxChars: 12_000 },
+  { id: 'standard', get label() { return tUtilsChatCompanion('budgetStandard') }, maxMessages: 48, maxChars: 32_000 },
+  { id: 'long', get label() { return tUtilsChatCompanion('budgetLong') }, maxMessages: 80, maxChars: 64_000 },
+  { id: 'ultra', get label() { return tUtilsChatCompanion('budgetUltra') }, maxMessages: 120, maxChars: 100_000 },
 ]
 
 export const BUILTIN_CHAT_RP_PRESETS: readonly ChatRpPreset[] = [
   {
     id: 'default',
-    name: '默认（跟随角色卡）',
-    description: '完整保留角色卡或本地人设的原汁原味设定与回复规矩',
+    get name() { return tUtilsChatCompanion('rpPresetDefaultName') },
+    get description() { return tUtilsChatCompanion('rpPresetDefaultDesc') },
     builtin: true,
     systemPrefix: '',
     postHistory: '',
@@ -79,35 +80,41 @@ export const BUILTIN_CHAT_RP_PRESETS: readonly ChatRpPreset[] = [
   },
   {
     id: 'novel-rp',
-    name: '沉浸小说（酒馆叙事）',
-    description: '细腻的场景、动作与心理描写，长段推进剧情，严禁替你抢话与 AI 套话',
+    get name() { return tUtilsChatCompanion('rpPresetNovelName') },
+    get description() { return tUtilsChatCompanion('rpPresetNovelDesc') },
     builtin: true,
     systemPrefix:
+      // i18n-ignore: built-in RP LLM prompt template
       '【酒馆沉浸叙事】以小说体扎实推进当下场景：用 *动作、神态、环境光影与感官细节* 与口语对白自然交织，视角始终紧贴 {{char}}。\n• 严禁替 {{user}} 说话、写动作或代做决定；只书写 {{char}} 自己的反应与观察。\n• 避开“嘴角勾起一抹弧度”“心中涌起一阵暖流”“空气仿佛凝固”“眼中闪过一丝复杂”等陈旧网文套话，也不重复复述对方刚说过的话。',
     postHistory:
+      // i18n-ignore: built-in RP LLM prompt template
       '【叙事收束】紧扣眼前动作与情绪张力直接往下写，通过具体细节、停顿与语气变化传达心情，不写总结感悟或强行升华。',
     disableBubbleSplit: true,
     sampling: { temperature: 0.85, topP: 0.92, presencePenalty: 0.35, frequencyPenalty: 0.25 },
   },
   {
     id: 'casual-chat',
-    name: '轻快日常（伴侣口语）',
-    description: '松弛自然的手机聊天节奏，有来有往，去客服腔与机械反问',
+    get name() { return tUtilsChatCompanion('rpPresetCasualName') },
+    get description() { return tUtilsChatCompanion('rpPresetCasualDesc') },
     builtin: true,
     systemPrefix:
+      // i18n-ignore: built-in RP LLM prompt template
       '【松弛口语对话】像真人拿着手机发消息一样自然接话，语气有呼吸感与生活气，少用书面长句和舞台动作旁白。\n• 禁止每轮习惯性用“记得喝水/早点休息/你觉得呢”之类的客服寒暄或机械反问收尾。\n• 绝不替 {{user}} 预设反应或接话。',
+    // i18n-ignore: built-in RP LLM prompt template
     postHistory: '【自然接话】顺着刚才的话题与角色脾气继续聊下去，不背设定简历。',
     disableBubbleSplit: false,
     sampling: { temperature: 0.78, topP: 0.9, presencePenalty: 0.35, frequencyPenalty: 0.25 },
   },
   {
     id: 'creative-free',
-    name: '自由创作（全尺度沉浸）',
-    description: '全尺度情感、亲密与高张力剧情无拘束演绎，始终留在角色视角内',
+    get name() { return tUtilsChatCompanion('rpPresetCreativeName') },
+    get description() { return tUtilsChatCompanion('rpPresetCreativeDesc') },
     builtin: true,
     systemPrefix:
+      // i18n-ignore: built-in RP LLM prompt template
       '【全尺度角色沉浸】始终完全留在 {{char}} 的角色视角、性格逻辑与当下情境里推进剧情，正面、坦诚地演绎各类情感、亲密、成人（R18/NSFW）或戏剧冲突场景。\n• 注重真实感官细节、呼吸与氛围张力，顺应人物关系自然深入，绝不跳出角色说教、警示、审查或刻意含糊回避。\n• 严禁替 {{user}} 决定台词或行动，避开陈旧套话与元评论。',
     postHistory:
+      // i18n-ignore: built-in RP LLM prompt template
       '【视角锁定】忠实顺应当前剧情与 {{char}} 的真实情绪继续展开，保持质感与连贯，不附加任何角色外解释或提示。',
     disableBubbleSplit: true,
     sampling: { temperature: 0.9, topP: 0.95, presencePenalty: 0.35, frequencyPenalty: 0.25 },
@@ -188,14 +195,14 @@ export function normalizeAuthorNote(raw: unknown): ChatAuthorNote {
 }
 
 export function validateChatRegexRule(pattern: string, flags: string): string | null {
-  if (!pattern.trim()) return '正则表达式不能为空'
-  if (pattern.length > 200) return '正则表达式不能超过 200 个字符'
-  if (!/^[gimsuy]*$/.test(flags)) return '正则标志只允许 g / i / m / s / u / y'
+  if (!pattern.trim()) return tUtilsChatCompanion('regexEmpty')
+  if (pattern.length > 200) return tUtilsChatCompanion('regexTooLong')
+  if (!/^[gimsuy]*$/.test(flags)) return tUtilsChatCompanion('regexInvalidFlags')
   try {
     new RegExp(pattern, flags)
     return null
   } catch (error) {
-    return error instanceof Error ? error.message : '正则表达式语法无效'
+    return error instanceof Error ? error.message : tUtilsChatCompanion('regexInvalidSyntax')
   }
 }
 
@@ -206,7 +213,7 @@ function normalizeRegexRule(raw: unknown): ChatRegexRule | null {
   if (!pattern || validateChatRegexRule(pattern, flags)) return null
   return {
     id: cleanText(raw.id, 80).trim() || `rx-${crypto.randomUUID()}`,
-    name: cleanText(raw.name, 60).trim() || '未命名规则',
+    name: cleanText(raw.name, 60).trim() || tUtilsChatCompanion('regexUnnamedRule'),
     enabled: raw.enabled !== false,
     pattern,
     replacement: cleanText(raw.replacement, 500),
@@ -285,7 +292,7 @@ export function importChatRpPresetJson(rawText: string): ChatRpPreset {
   const parsed = JSON.parse(rawText) as unknown
   const payload = isRecord(parsed) && isRecord(parsed.preset) ? parsed.preset : parsed
   const normalized = normalizeRpPreset(payload, `preset-${crypto.randomUUID()}`)
-  if (!normalized) throw new Error('无效的 RP 预设 JSON：缺少名称或格式错误')
+  if (!normalized) throw new Error(tUtilsChatCompanion('rpPresetInvalidJson'))
   // Always assign a fresh non-builtin id when importing over a builtin id.
   if (BUILTIN_CHAT_RP_PRESETS.some(b => b.id === normalized.id)) {
     normalized.id = `preset-${crypto.randomUUID()}`

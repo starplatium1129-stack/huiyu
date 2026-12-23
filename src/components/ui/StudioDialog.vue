@@ -2,6 +2,7 @@
 import { computed, nextTick, onMounted, ref, useId, useSlots, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { useFluidDialog } from '@/composables/useFluidDialog'
+import { tUiControls } from '@/i18n/uiControls'
 import '@/assets/css/components/studio-dialog.css'
 
 /**
@@ -33,7 +34,6 @@ const props = withDefaults(defineProps<{
   size: 'md',
   closedby: 'any',
   showClose: true,
-  closeLabel: '关闭对话框',
   closeAutofocus: false,
   tone: 'default',
   character: '',
@@ -55,6 +55,7 @@ const titleId = useId()
 const dialogEl = ref<HTMLDialogElement | null>(null)
 const fluid = useFluidDialog(dialogEl)
 
+const resolvedCloseLabel = computed(() => props.closeLabel ?? tUiControls('closeDialog'))
 const hasHeader = computed(() => Boolean(slots.header || props.title || props.subtitle || props.showClose))
 const labelledBy = computed(() => (slots.header || props.title) ? titleId : undefined)
 const accessibleLabel = computed(() => labelledBy.value ? undefined : (props.ariaLabel || props.title || undefined))
@@ -192,7 +193,7 @@ defineExpose({
           v-if="showClose"
           class="btn btn-quiet btn-icon studio-dialog-close"
           type="button"
-          :aria-label="closeLabel"
+          :aria-label="resolvedCloseLabel"
           :autofocus="closeAutofocus || undefined"
           @click="closeDialog('')"
         >

@@ -91,13 +91,18 @@ pub fn get_startup_mode(state: State<AppState>) -> StartupMode {
 }
 
 #[tauri::command]
+pub fn set_ui_locale(app: AppHandle, locale: String) {
+    crate::i18n::apply_locale_to_shell(&app, &locale);
+}
+
+#[tauri::command]
 pub fn set_startup_mode(state: State<AppState>, mode: StartupMode) -> Result<(), String> {
     let mut preferences = state.preferences.recover_lock();
     if preferences.startup_mode == mode { return Ok(()); }
     let mut next = preferences.clone();
     next.startup_mode = mode;
     if !crate::window_state::save_companion_preferences(&state.paths.preferences_file, &next) {
-        return Err("保存启动方式失败，请重试".into());
+        return Err(crate::i18n::tr("保存启动方式失败，请重试", "Failed to save startup mode. Please try again.", "起動モードの保存に失敗しました。再試行してください。").into());
     }
     *preferences = next;
     Ok(())
@@ -289,7 +294,7 @@ pub fn restart_for_setup(app: AppHandle, state: State<AppState>) -> Result<(), S
 #[tauri::command]
 pub async fn pick_workspace(window: tauri::WebviewWindow, root: Option<String>) -> Result<Option<String>, String> {
     use tauri_plugin_dialog::DialogExt;
-    let mut dialog = window.dialog().file().set_parent(&window).set_title("选择 AI 工作区目录");
+    let mut dialog = window.dialog().file().set_parent(&window).set_title(crate::i18n::tr("选择 AI 工作区目录", "Choose AI Workspace Folder", "AI ワークスペースフォルダを選択"));
     if let Some(root) = root.filter(|root| std::path::Path::new(root).is_dir()) {
         dialog = dialog.set_directory(root);
     }

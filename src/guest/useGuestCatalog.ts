@@ -1,5 +1,6 @@
-import { onScopeDispose, ref, watch } from 'vue'
+import { computed, onScopeDispose, ref, watch } from 'vue'
 import { apiClient } from '@/api/client'
+import { tGuestStudio } from '@/i18n/guestStudio'
 
 const PAGE_SIZE = 16
 
@@ -24,7 +25,11 @@ export function useGuestCatalog(active: () => boolean) {
   const page = ref(1)
   const pages = ref(1)
   const loading = ref(false)
-  const error = ref('')
+  const errorState = ref<{ text: string } | 'default' | null>(null)
+  const error = computed(() => {
+    if (!errorState.value) return ''
+    return errorState.value === 'default' ? tGuestStudio('catalogLoadFailed') : errorState.value.text
+  })
   let request: AbortController | undefined
   let loadedSignature = ''
 
@@ -43,7 +48,7 @@ export function useGuestCatalog(active: () => boolean) {
     const controller = new AbortController()
     request = controller
     loading.value = true
-    error.value = ''
+    errorState.value = null
     const params = new URLSearchParams({
       kind: kind.value,
       search: search.value.trim(),
@@ -67,7 +72,7 @@ export function useGuestCatalog(active: () => boolean) {
       loadedSignature = querySignature(which)
     } catch (cause) {
       if (controller.signal.aborted) return
-      error.value = cause instanceof Error ? cause.message : '素材暂时无法加载。'
+      errorState.value = cause instanceof Error ? { text: cause.message } : 'default'
     } finally {
       if (request === controller) {
         request = undefined

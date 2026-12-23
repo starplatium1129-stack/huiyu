@@ -1,4 +1,5 @@
 import type { BatchDrawPlan, BatchDrawJob, BatchTargetItem } from '@/types/batchDraw'
+import { tStorageRuntime } from '@/i18n/storageRuntime'
 import { BATCH_DRAW_PLAN_KEY } from '@/utils/storageKeys'
 import { profileDraftStorage, writeProfileDraft } from '@/platform/web/profileStorage'
 import { isArtworkCommitIdentity } from '@/application/artwork/artworkSaveInput'
@@ -70,11 +71,11 @@ export function createBatchDrawPlanStorage(): BatchDrawPlanStorage {
       const raw = profileDraftStorage.getItem(BATCH_DRAW_PLAN_KEY)
       if (!raw) return null
       const plan = parseBatchDrawPlan(JSON.parse(raw))
-      if (!plan) throw new Error('上次批次计划格式无效，未恢复或重新提交任务。')
+      if (!plan) throw new Error(tStorageRuntime('batchPlanInvalid'))
       return plan
     },
     async write(plan) {
-      if (plan.owner && !sameTempResultOwner(plan.owner)) throw new Error('批次所属资料来源已变化，原计划已保留')
+      if (plan.owner && !sameTempResultOwner(plan.owner)) throw new Error(tStorageRuntime('batchPlanSourceChanged'))
       const saved = plan.version === 2 ? plan : { ...plan, jobs: plan.jobs.map(({ pendingImage: _pending, message: _message, ...job }) => job) }
       // The stable identity must be durable before admitting a model request.
       await writeProfileDraft(BATCH_DRAW_PLAN_KEY, JSON.stringify(saved)).confirm()

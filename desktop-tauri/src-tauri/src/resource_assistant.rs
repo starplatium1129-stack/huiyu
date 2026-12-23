@@ -29,7 +29,7 @@ pub fn open(app: &AppHandle) -> Result<(), String> { open_with_locale(app, None)
 fn open_with_locale(app: &AppHandle, opener: Option<&str>) -> Result<(), String> {
     // Opening can arrive from the UI and the single-instance launcher at once.
     let host = app.state::<ResourceAssistant>();
-    let _opening = host.1.lock().map_err(|_| "无法打开资源安装助手，请重新启动绘遇。".to_string())?;
+    let _opening = host.1.lock().map_err(|_| crate::i18n::tr("无法打开资源安装助手，请重新启动绘遇。", "Unable to open Resource Installer. Please restart HUIYU.", "リソースインストーラーを開けません。HUIYU を再起動してください。").to_string())?;
     if let Some(window) = app.get_webview_window("resource-assistant") {
         let _ = window.unminimize(); let _ = window.show(); let _ = window.set_focus(); return Ok(());
     }
@@ -42,14 +42,20 @@ fn open_with_locale(app: &AppHandle, opener: Option<&str>) -> Result<(), String>
     // local snapshot. Never consult this machine's snapshot for an external host.
     let state = app.state::<AppState>();
     let managed = app.try_state::<crate::gateway::GatewaySupervisor>().is_some_and(|g| g.owns_gateway());
-    let locale = opener.filter(|s| matches!(*s, "zh-CN" | "en" | "ja")).or_else(|| {
+    let locale = opener.and_then(|s| match s {
+        "zh-CN" => Some("zh-CN"),
+        "en" => Some("en"),
+        "ja" => Some("ja"),
+        _ => None,
+    }).or_else(|| {
         if state.bundled_ui || managed {
             crate::atelier_boot::offline_ui_locale(&state.paths.config_root, &state.paths.source_profile_id, state.bundled_ui)
         } else { None }
-    });
+    }).unwrap_or_else(crate::i18n::ui_locale_code);
+    crate::i18n::set_ui_locale(locale);
     let (title, script) = match locale {
-        Some("en") => ("HUIYU · Resource installer", "window.__HUIYU_RESOURCE_LOCALE__='en'"),
-        Some("ja") => ("HUIYU · リソースインストーラー", "window.__HUIYU_RESOURCE_LOCALE__='ja'"),
+        "en" => ("HUIYU · Resource Installer", "window.__HUIYU_RESOURCE_LOCALE__='en'"),
+        "ja" => ("HUIYU · リソースインストーラー", "window.__HUIYU_RESOURCE_LOCALE__='ja'"),
         _ => ("绘遇 · 资源安装助手", "window.__HUIYU_RESOURCE_LOCALE__='zh-CN'"),
     };
     builder = builder.title(title).initialization_script(script);
@@ -103,10 +109,10 @@ fn cancel(job: &mut Job) {
 #[tauri::command]
 pub async fn resource_assistant_sync(app: AppHandle, action: String, key: Option<String>) -> Result<Value, String> {
     let state = app.state::<AppState>();
-    if crate::maintenance::active(&app) { return Err("画室正准备离线导入；在线同步已暂停。".into()); }
-    let port = state.gateway_endpoint.recover_lock().origin.ok_or("画室运行时尚未连接")?.0;
+    if crate::maintenance::active(&app) { return Err(crate::i18n::tr("画室正准备离线导入；在线同步已暂停。", "Studio is preparing for offline import; online sync is paused.", "スタジオはオフラインインポートを準備中です。オンライン同期は一時停止されています。").into()); }
+    let port = state.gateway_endpoint.recover_lock().origin.ok_or_else(|| crate::i18n::tr("画室运行时尚未连接", "Studio runtime is not connected yet.", "スタジオランタイムがまだ接続されていません。"))?.0;
     let client = reqwest::Client::builder().no_proxy().redirect(reqwest::redirect::Policy::none())
-        .timeout(std::time::Duration::from_secs(20)).build().map_err(|_|"无法连接本机资源服务")?;
+        .timeout(std::time::Duration::from_secs(20)).build().map_err(|_| crate::i18n::tr("无法连接本机资源服务", "Unable to connect to local resource service.", "ローカルリソースサービスに接続できません。"))?;
     let url = format!("http://127.0.0.1:{port}/api/first-run/");
     let request = match action.as_str() {
         "queue" | "plan" if key.is_none() => client.get(format!("{url}{action}")),
@@ -114,17 +120,17 @@ pub async fn resource_assistant_sync(app: AppHandle, action: String, key: Option
             .body(json!({"action":action}).to_string()),
         "priority" | "retry" if key.as_ref().is_some_and(|k| (1..=150).contains(&k.len()) && k.bytes().all(|c|c.is_ascii_alphanumeric() || b":._-".contains(&c))) =>
             client.post(format!("{url}queue")).header("content-type","application/json").body(json!({"action":action,"key":key}).to_string()),
-        _ => return Err("不支持的资源助手操作".into()),
+        _ => return Err(crate::i18n::tr("不支持的资源助手操作", "Unsupported Resource Installer action.", "サポートされていないリソースインストーラー操作です。").into()),
     };
-    let mut response=request.send().await.map_err(|_|"无法连接画室；离线安装仍可使用")?;
+    let mut response=request.send().await.map_err(|_| crate::i18n::tr("无法连接画室；离线安装仍可使用", "Unable to reach Studio; offline installation is still available.", "スタジオに接続できません。オフラインインストールは引き続き利用できます。"))?;
     let success=response.status().is_success();
     let mut body=Vec::new();
-    while let Some(chunk)=response.chunk().await.map_err(|_|"读取资源状态中断")? {
-        if body.len()+chunk.len()>256*1024 {return Err("资源状态超过大小限制".into());}
+    while let Some(chunk)=response.chunk().await.map_err(|_| crate::i18n::tr("读取资源状态中断", "Interrupted while reading resource status.", "リソース状態の読み取りが中断されました。"))? {
+        if body.len()+chunk.len()>256*1024 {return Err(crate::i18n::tr("资源状态超过大小限制", "Resource status exceeded size limit.", "リソース状態がサイズ上限を超えました。").into());}
         body.extend_from_slice(&chunk);
     }
-    let value:Value=serde_json::from_slice(&body).map_err(|_| "资源状态不可用")?;
-    if !success || value["ok"]!=true {return Err(value["error"].as_str().unwrap_or("无法确认同步状态").chars().take(512).collect());}
+    let value:Value=serde_json::from_slice(&body).map_err(|_| crate::i18n::tr("资源状态不可用", "Resource status unavailable.", "リソース状態を利用できません。"))?;
+    if !success || value["ok"]!=true {return Err(value["error"].as_str().unwrap_or_else(|| crate::i18n::tr("无法确认同步状态", "Unable to verify sync status.", "同期状態を確認できません。")).chars().take(512).collect());}
     Ok(value)
 }
 #[tauri::command]
@@ -144,7 +150,7 @@ pub async fn resource_assistant_pick(window: WebviewWindow, directory: Option<bo
     let app = window.app_handle().clone();
     {
         let host = app.state::<ResourceAssistant>(); let mut job = host.0.recover_lock();
-        if job.busy || job.paused { return Err("请先完成当前安装，或返回画室后重新选择。".into()); }
+        if job.busy || job.paused { return Err(crate::i18n::tr("请先完成当前安装，或返回画室后重新选择。", "Please finish the current installation or return to Studio before selecting again.", "現在のインストールを完了するか、スタジオに戻ってから再選択してください。").into()); }
         job.busy = true; job.cancelled = false;
         job.snapshot["phase"] = "choosing".into();
     }
@@ -152,9 +158,11 @@ pub async fn resource_assistant_pick(window: WebviewWindow, directory: Option<bo
         use tauri_plugin_dialog::DialogExt;
         let dialog = window.dialog().file().set_parent(&window);
         let picked = if directory.unwrap_or(false) {
-            dialog.set_title("选择已解压的绘遇素材文件夹").blocking_pick_folder()
+            dialog.set_title(crate::i18n::tr("选择已解压的绘遇素材文件夹", "Choose Extracted HUIYU Asset Folder", "展開済みの HUIYU 素材フォルダを選択")).blocking_pick_folder()
         } else {
-            dialog.set_title("选择绘遇资源包").add_filter("绘遇资源 ZIP", &["zip"]).blocking_pick_file()
+            dialog.set_title(crate::i18n::tr("选择绘遇资源包", "Choose HUIYU Resource Package", "HUIYU リソースパッケージを選択"))
+                .add_filter(crate::i18n::tr("绘遇资源 ZIP", "HUIYU Resource ZIP", "HUIYU リソース ZIP"), &["zip"])
+                .blocking_pick_file()
         };
         picked
             .map(|file| file.into_path().map_err(|error| error.to_string())).transpose()
@@ -178,9 +186,9 @@ pub async fn resource_assistant_install(app: AppHandle) -> Result<(), String> {
     let paused = {
         let host = app.state::<ResourceAssistant>(); let mut job = host.0.recover_lock();
         if job.busy || job.archive.is_none() || !job.snapshot["preview"].is_object() || job.snapshot["stage"] == "completed" {
-            return Err("请先选择并识别资源包。".into());
+            return Err(crate::i18n::tr("请先选择并识别资源包。", "Please select and inspect a resource package first.", "先にリソースパッケージを選択して確認してください。").into());
         }
-        if job.paused && !job.drained { return Err("画室暂停未确认，请先返回画室后重试。".into()); }
+        if job.paused && !job.drained { return Err(crate::i18n::tr("画室暂停未确认，请先返回画室后重试。", "Studio pause was not confirmed. Return to Studio and try again.", "スタジオの一時停止が確認できませんでした。スタジオに戻って再試行してください。").into()); }
         job.busy = true; job.cancelled = false;
         job.snapshot["stage"] = "preparing".into(); job.snapshot["phase"] = "preparing".into();
         job.snapshot["error"] = Value::Null;
@@ -285,11 +293,11 @@ fn run(app: &AppHandle, apply: bool) -> Result<(), String> {
 #[tauri::command]
 pub fn resource_assistant_finish(app: AppHandle) -> Result<(), String> {
     let host = app.state::<ResourceAssistant>(); let job = host.0.recover_lock();
-    if job.busy { return Err("请等待安装或取消完成。".into()); }
+    if job.busy { return Err(crate::i18n::tr("请等待安装或取消完成。", "Please wait for installation or cancellation to finish.", "インストールまたはキャンセルが完了するまでお待ちください。").into()); }
     if job.paused {
         let state = app.state::<AppState>();
         if state.paths.runtime_root.join("offline-install-pending.json").exists() {
-            return Err("安装尚待恢复，请用同一资源包继续安装。".into());
+            return Err(crate::i18n::tr("安装尚待恢复，请用同一资源包继续安装。", "Installation is pending recovery. Resume with the same resource package.", "インストールは復旧待ちです。同じリソースパッケージで再開してください。").into());
         }
         crate::maintenance_protocol::write_json(&state.paths.config_root.join("resource-restart.json"), &true)?;
         state.quitting.store(true, std::sync::atomic::Ordering::SeqCst);

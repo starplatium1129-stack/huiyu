@@ -18,6 +18,7 @@ import { confirmShotHandoff } from '@/storage/videoDraftStorage'
 import { artworkRepository } from '@/storage/artworkRepository'
 import { tempResultOwner } from '@/utils/tempResult'
 import { runtimeFetch } from '@/platform/runtimeUrl'
+import { tComposablesPrompt } from '@/i18n/composablesPrompt'
 
 export type CompareSide = 'previous' | 'current'
 
@@ -274,8 +275,8 @@ export function snapshotResult(ctx: {
     cfg: upscaleOnly ? (ultraSharp ? metadata?.hiresCfg ?? ANIMA_HIRES_PRESET.hiresCfg : 0) : isComfy ? (metadata?.cfg ?? animaState.value.cfg) : pb.sdParams.cfg,
     steps: upscaleOnly ? (ultraSharp ? metadata?.hiresSteps ?? ANIMA_HIRES_PRESET.hiresSteps : 0) : isComfy ? (metadata?.steps ?? animaState.value.steps) : pb.sdParams.steps,
     hires: isComfy ? (metadata?.hiresFix === true
-      ? (typeof metadata.hiresScale === 'number' ? `×${metadata.hiresScale}` : '开')
-      : metadata?.hiresFix === false ? '关' : '—') : (pb.sdParams.hiresFix ? `×${pb.sdParams.hiresScale ?? 1.5}` : '关'),
+      ? (typeof metadata.hiresScale === 'number' ? `×${metadata.hiresScale}` : tComposablesPrompt('ndSwitchOn'))
+      : metadata?.hiresFix === false ? tComposablesPrompt('ndSwitchOff') : '—') : (pb.sdParams.hiresFix ? `×${pb.sdParams.hiresScale ?? 1.5}` : tComposablesPrompt('ndSwitchOff')),
     at: new Date().toLocaleTimeString(),
     archived: ctx.archivedHistoryId != null,
     historyId: ctx.archivedHistoryId ?? null,
@@ -324,11 +325,11 @@ async function loadGeneratedSceneCapture(facts: CapturedSceneFacts, url: string,
   }
   if (!image) {
     const response = await runtimeFetch(url, { signal })
-    if (!response.ok) throw new Error('读取成片失败，请重试')
+    if (!response.ok) throw new Error(tComposablesPrompt('praReadOutputFailed'))
     image = await response.blob()
   }
   if (signal.aborted) return null
-  if (!image.size || !image.type.startsWith('image/')) throw new Error('成片图片已失效')
+  if (!image.size || !image.type.startsWith('image/')) throw new Error(tComposablesPrompt('praOutputImageExpired'))
   return { recipe, image }
 }
 
@@ -357,7 +358,7 @@ export function useGeneratedSceneCapture(deps: SceneCaptureDeps) {
     const prompt = engine === 'sd' ? deps.sdPrompt.value : meta?.prompt
     // Never substitute current panel settings for missing result facts.
     if (!context || !prompt || (engine !== 'sd' && (!result || !meta))) {
-      deps.flash('这张图缺少完整的生成记录，请使用新生成的成片创建场景')
+      deps.flash(tComposablesPrompt('praMissingRecordForScene'))
       return
     }
     // Freeze before async capture; panel edits during fetch must not change the selected result's identity or recipe.
@@ -372,7 +373,7 @@ export function useGeneratedSceneCapture(deps: SceneCaptureDeps) {
       if (!captured || abort.signal.aborted) return
       capturedScene.value = { ...captured, previewUrl: URL.createObjectURL(captured.image) }
     } catch (error) {
-      if (controller === abort) deps.flash(error instanceof Error ? error.message : '无法读取成片')
+      if (controller === abort) deps.flash(error instanceof Error ? error.message : tComposablesPrompt('praCannotReadOutput'))
     } finally {
       clearTimeout(timeout)
       if (controller === abort) controller = null
@@ -408,24 +409,24 @@ async function createPromptVideoActions(flash: PromptVideoBridgeDeps['flash'], s
     if (!destination) return false
     checkVideoTransfer(owner)
     shotsPending.value = readShotsCount()
-    flash('原' + (destination === 'video' ? '视频首帧' : '分镜') + '交接已确认；本次新要求尚未执行，请再次操作')
+    flash(destination === 'video' ? tComposablesPrompt('praOrigVideoFrameHandoffConfirmed') : tComposablesPrompt('praOrigStoryboardHandoffConfirmed'))
     return true
   }
   async function goToVideo(snapshot: PromptVideoSnapshot, push: (path: string) => Promise<unknown> | void, owner: VideoTransferOwner) {
     const result = await transfer.publish({ ...snapshot, prompt: tagsToVideoProse(snapshot.prompt) }, 'video', owner)
     checkVideoTransfer(owner)
-    if (result.reused) flash('已接回上次待带入的首帧；确认原导入后可继续添加新图片')
+    if (result.reused) flash(tComposablesPrompt('praReusedPendingFrame'))
     await push('/video-studio')
   }
   async function addToShots(snapshot: PromptVideoSnapshot, owner: VideoTransferOwner) {
     const result = await transfer.publish({ ...snapshot, prompt: tagsToVideoProse(snapshot.prompt) }, 'shots', owner)
     checkVideoTransfer(owner)
     shotsPending.value = result.count
-    flash('已加入分镜短片（当前 ' + result.count + ' 个镜头）')
+    flash(tComposablesPrompt('praAddedToStoryboard', { count: result.count }))
   }
   async function goToShots(push: (path: string) => Promise<unknown> | void, owner: VideoTransferOwner) {
     checkVideoTransfer(owner)
-    if (!readShotsCount()) { flash('还没有加入任何镜头：先出图，再点「加入分镜」'); return }
+    if (!readShotsCount()) { flash(tComposablesPrompt('praNoShotsYet')); return }
     await confirmShotHandoff()
     checkVideoTransfer(owner)
     await push('/video-studio?mode=shots')
@@ -434,7 +435,7 @@ async function createPromptVideoActions(flash: PromptVideoBridgeDeps['flash'], s
     checkVideoTransfer(owner)
     const blob = await owner.repository.getImage(entry.image_id || '', owner.signal)
     checkVideoTransfer(owner)
-    if (!blob?.size) throw new Error('历史图片暂不可读取，未加入分镜')
+    if (!blob?.size) throw new Error(tComposablesPrompt('praHistoryUnreadable'))
     return {
       blob, prompt: tagsToVideoProse(entry.prompt || entry.story || ''), story: entry.story || '', storyOrigin: entry.storyOrigin,
       blueprintId: entry.blueprintId ?? null, characterId: entry.characterId || entry.storyOrigin?.characterId || '',
@@ -445,7 +446,7 @@ async function createPromptVideoActions(flash: PromptVideoBridgeDeps['flash'], s
     const result = await transfer.publish(await historyImage(entry, owner), 'shots', owner)
     checkVideoTransfer(owner)
     shotsPending.value = result.count
-    flash('已加入分镜短片（当前 ' + result.count + ' 个镜头）')
+    flash(tComposablesPrompt('praAddedToStoryboard', { count: result.count }))
   }
   async function handleHistoryToShotsBatch(entries: ReadonlyArray<HistoryVideoSnapshot>, owner: VideoTransferOwner) {
     if (!entries.length) return
@@ -461,13 +462,13 @@ async function createPromptVideoActions(flash: PromptVideoBridgeDeps['flash'], s
         checkVideoTransfer(owner)
         shotsPending.value = result.count
       } catch (error) {
-        throw new Error('已确认加入 ' + added + ' 张；当前交接待核对或未写入，其余未处理。' + (error instanceof Error ? error.message : ''), { cause: error })
+        throw new Error(tComposablesPrompt('praBatchPartialError', { added, reason: error instanceof Error ? error.message : '' }), { cause: error })
       }
       added++
     }
     checkVideoTransfer(owner)
     shotsPending.value = readShotsCount()
-    flash(unreadable ? '已加入分镜 ' + added + ' 张，' + unreadable + ' 张暂不可读取' : '已加入分镜 ' + added + ' 张（当前共 ' + shotsPending.value + ' 镜）')
+    flash(unreadable ? tComposablesPrompt('praBatchAddedWithUnreadable', { added, unreadable }) : tComposablesPrompt('praBatchAddedTotal', { added, total: shotsPending.value }))
   }
   return { resumePending, goToVideo, addToShots, goToShots, handleHistoryToShots, handleHistoryToShotsBatch }
 }
@@ -498,16 +499,16 @@ export function usePromptVideoBridge(deps: PromptVideoBridgeDeps) {
       await work(owner, loadActions())
     } catch (error) {
       if (!owner || owner.current()) {
-        deps.flash(error instanceof Error ? error.message : '图片交接失败，原图片已保留')
+        deps.flash(error instanceof Error ? error.message : tComposablesPrompt('praHandoffFailed'))
         console.warn(error)
       }
     } finally { controller.abort(); transferBusy.value = false }
   }
   async function captureResult(owner: VideoTransferOwner): Promise<PromptVideoSnapshot | null> {
     const displayUrl = deps.displayResultUrl.value, engine = deps.drawEngine.value
-    if (!displayUrl) { deps.flash('暂无可转视频的成片'); return null }
+    if (!displayUrl) { deps.flash(tComposablesPrompt('praNoOutputForVideo')); return null }
     const result = engine === 'sd' ? null : deps.animaState.value.result
-    if (engine !== 'sd' && !result) { deps.flash('成片暂不可读取，请恢复原图片后重试'); return null }
+    if (engine !== 'sd' && !result) { deps.flash(tComposablesPrompt('praOutputUnreadableRestore')); return null }
     const subject = deps.subject(), context = deps.resultContext()
     const snapshot = {
       prompt: (engine === 'sd' ? deps.sdResultPrompt.value : result?.metadata?.prompt) || deps.livePrompt.value || '',
@@ -525,13 +526,13 @@ export function usePromptVideoBridge(deps: PromptVideoBridgeDeps) {
       const signal = AbortSignal.any([owner.signal, AbortSignal.timeout(30_000)])
       const response = await runtimeFetch(displayUrl, { cache: 'no-store', signal })
       if (!owner.current()) return null
-      if (!response.ok || !response.headers.get('content-type')?.startsWith('image/')) throw new Error('成片响应暂不可读取')
+      if (!response.ok || !response.headers.get('content-type')?.startsWith('image/')) throw new Error(tComposablesPrompt('praOutputRespUnreadable'))
       const blob = await response.blob()
       if (!owner.current()) return null
-      if (!blob.size) throw new Error('成片数据暂不可读取')
+      if (!blob.size) throw new Error(tComposablesPrompt('praOutputDataUnreadable'))
       return { ...snapshot, blob }
     } catch (error) {
-      if (owner.current()) { deps.flash('成片处理失败，请恢复原图片后重试'); console.warn(error) }
+      if (owner.current()) { deps.flash(tComposablesPrompt('praOutputProcessFailed')); console.warn(error) }
       return null
     }
   }

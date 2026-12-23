@@ -81,7 +81,7 @@
             <Transition name="stage-copy-swap">
               <div :key="`${emptyStageTitle}:${emptyStageQuote}`" class="stage-idle-copy-frame">
                 <div class="stage-placeholder-title">{{ emptyStageTitle }}</div>
-                <p class="stage-character-quote">「{{ emptyStageQuote }}」</p>
+                <p class="stage-character-quote">{{ t('quoteWrap', { text: emptyStageQuote }) }}</p>
               </div>
             </Transition>
           </div>
@@ -207,6 +207,7 @@ import { flushDeferredPreviewDispose } from '@/utils/samplerPreviewCanvas'
 import { isShmPreviewToken } from '@/utils/webviewShmProtocol'
 import { useInterrogate } from '@/composables/useInterrogate'
 import type { InterrogateResult, InterrogateSubjectMode, InterrogateTarget } from '@/composables/useInterrogate'
+import { localizeCharacterName } from '@/i18n/dataDisplay'
 
 const props = defineProps<{
   sceneTitle?: string
@@ -246,13 +247,13 @@ const activePopularChar = computed(() => {
     : null
 })
 const emptyStageTitle = computed(() => {
-  if (activePopularChar.value) return t('emptyPopular', { name: activePopularChar.value.displayName })
+  if (activePopularChar.value) return t('emptyPopular', { name: localizeCharacterName(activePopularChar.value.id, activePopularChar.value.displayName) })
   if (pb.char === 'natsume') return t('emptyNatsume')
   if (pb.char === 'triad') return t('emptyPair')
   return t('emptyNene')
 })
 const emptyStageQuote = computed(() => {
-  if (activePopularChar.value) return t('quotePopular', { name: activePopularChar.value.displayName })
+  if (activePopularChar.value) return t('quotePopular', { name: localizeCharacterName(activePopularChar.value.id, activePopularChar.value.displayName) })
   if (pb.char === 'natsume') return t('quoteNatsume')
   if (pb.char === 'triad') return t('quotePair')
   return t('quoteNene')

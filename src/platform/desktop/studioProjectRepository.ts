@@ -1,4 +1,5 @@
 import type { ArtworkRepository } from '../../application/artwork/artworkRepository'
+import { tPlatformRuntime } from '../../i18n/platformRuntime'
 import {
   type StudioProjectRepository, checkedImport, studioShotEdit, studioText, studioWorkbench,
 } from '../../application/studio/projectRepository'
@@ -74,7 +75,7 @@ export function createDesktopStudioRepository(artwork: ArtworkRepository, check:
       const blob = await artwork.getImage(version.mediaAlias, signal)
       check(); signal?.throwIfAborted()
       if (!blob || blob.size !== version.bytes || blob.type !== version.mime
-        || (await imageBlobDigest(blob, check)).sha256 !== version.sha256) throw new Error('素材原件与保存版本不一致')
+        || (await imageBlobDigest(blob, check)).sha256 !== version.sha256) throw new Error(tPlatformRuntime('studioBlobMismatch'))
       signal?.throwIfAborted()
       return blob
     },

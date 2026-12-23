@@ -19,6 +19,7 @@ import { profileEmotionConfig, profileExpressionOptions } from '@/live2d/compani
 import type { Live2DBackendKind } from '@/live2d/types'
 import type { CompanionReadyKind } from '@/types/desktop'
 import { useCompanionInput } from '@/composables/chat/useCompanionInput'
+import { tComposablesChatLazy } from '@/i18n/composablesChatLazy'
 
 type StageSurface = 'room' | 'immersive' | 'companion'
 
@@ -64,7 +65,7 @@ function useCharacterPetControls(character: () => string, runtime: PetRuntime) {
       motions: Object.entries(config?.profile?.interactions || {}).map(([id, motion]) => ({ id, label: motion.hint || motion.group })),
       expressions: [...(config?.avatar.expressions || []).map(({ id, label }) => ({ id, label })), ...profileExpressionOptions(config?.profile)],
       hint: !runtime.ready.value || runtime.loadedCharacter.value !== character()
-        ? runtime.enabled.value ? '动态立绘尚未就绪，加载完成后再试；加载失败可在设置中重试。' : '先在设置中加载动态立绘，再试试表情和动作。'
+        ? runtime.enabled.value ? tComposablesChatLazy('dynamicAvatarNotReady') : tComposablesChatLazy('loadDynamicAvatarFirst')
         : runtime.interactionHint.value,
     }
   })
@@ -156,7 +157,7 @@ export function useCharacterStageBridge(deps: CharacterStageBridgeDeps) {
   watch(() => props.presence, value => anime.setPresence(value || 'available'), { immediate: true })
 
   const emotion = ref('neutral')
-  const avatarText = ref('检测 Live2D…')
+  const avatarText = ref(tComposablesChatLazy('checkingLive2d'))
   const avatarState = ref('checking')
   const avatarDetail = ref('')
   const avatarRetryable = ref(false)
@@ -176,7 +177,7 @@ export function useCharacterStageBridge(deps: CharacterStageBridgeDeps) {
   const activeOutfitLabel = computed(() => {
     const list = outfitOptions.value
     const found = list.find(option => option.id === currentOutfitId())
-    return found?.label ?? list[0]?.label ?? '无可用服装'
+    return found?.label ?? list[0]?.label ?? tComposablesChatLazy('noAvailableOutfit')
   })
 
   const live2d = useLive2D((status) => {
@@ -247,9 +248,9 @@ export function useCharacterStageBridge(deps: CharacterStageBridgeDeps) {
   )
 
   const avatarActionTitle = computed(() => {
-    if (avatarState.value === 'loading') return '正在加载 Live2D 动态模型'
-    if (!live2d.enabled.value) return '按需下载并启用 Live2D 动态模型'
-    if (live2d.ready.value) return '切换回静态立绘并释放 Live2D 资源'
+    if (avatarState.value === 'loading') return tComposablesChatLazy('loadingLive2dModel')
+    if (!live2d.enabled.value) return tComposablesChatLazy('enableLive2dOnDemand')
+    if (live2d.ready.value) return tComposablesChatLazy('switchBackStaticAvatar')
     return avatarDetail.value
   })
 
@@ -442,7 +443,7 @@ export function useCharacterStageBridge(deps: CharacterStageBridgeDeps) {
 
   const pet = useCharacterPetControls(() => props.activeId, live2d)
   const petControls = computed(() => anime.active.value
-    ? { ready: true, motions: anime.motions, expressions: anime.expressions, hint: '试试表情和互动动作；移动鼠标，角色会先看向你，再轻轻转头。' }
+    ? { ready: true, motions: anime.motions, expressions: anime.expressions, hint: tComposablesChatLazy('anime25dHint') }
     : pet.petControls.value)
   const playPetMotion = (id: string) => anime.active.value ? anime.playMotion(id) : pet.playPetMotion(id)
   const setPetExpression = (id: string) => anime.active.value ? anime.setExpression(id) : pet.setPetExpression(id)

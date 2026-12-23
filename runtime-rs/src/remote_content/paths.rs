@@ -13,6 +13,18 @@ pub const PUBLIC_DATA_FILES: &[&str] = &[
     "popular-characters.json",
     "scene-blueprints.json",
     "character-reference-view.json",
+    "l10n/display-en.json",
+    "l10n/display-ja.json",
+    "l10n/tags-en.json",
+    "l10n/tags-ja.json",
+    "l10n/outfits-en.json",
+    "l10n/outfits-ja.json",
+    "l10n/profiles-en.json",
+    "l10n/profiles-ja.json",
+    "l10n/blueprints-en.json",
+    "l10n/blueprints-ja.json",
+    "l10n/studio-en.json",
+    "l10n/studio-ja.json",
 ];
 
 fn normalized(raw: &str) -> Option<String> {

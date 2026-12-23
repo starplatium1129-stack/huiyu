@@ -1,6 +1,6 @@
 {
   "name": "huiyu",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "author": "绘遇 HUIYU",
   "description": "绘遇 AI CG 创作工作台，支持多角色同框、深度酒馆、Live2D、图片与视频生成及多引擎独立推理",
@@ -70,6 +70,8 @@
     "blueprints:build": "node scripts/maintenance/build-blueprints.ts",
     "tags:build": "node scripts/maintenance/build-tags.ts",
     "tags:check": "node scripts/maintenance/build-tags.ts --check",
+    "data-l10n:build": "node scripts/maintenance/build-data-l10n.ts",
+    "data-l10n:check": "node scripts/maintenance/build-data-l10n.ts --check",
     "lint:colors": "node scripts/maintenance/lint-colors.ts --check",
     "precompress": "node scripts/maintenance/precompress.ts",
     "visual:smoke": "node scripts/maintenance/verify-visual-smoke.ts",

@@ -1,6 +1,7 @@
 import { runtimeFetch } from '../platform/runtimeUrl.ts'
 import { IRODORI_REQUEST_TIMEOUT_MS } from '../application/voice/enginePolicy.ts'
 import { SpeechEdges, type IrodoriTiming } from './voice/irodoriPauses.ts'
+import { tComposablesVoice } from '@/i18n/composablesVoice'
 
 /** Mono PCM16 WAV encoding shared by microphone input and synthesized speech. */
 function createPcm16MonoWavHeader(dataSize: number, sampleRate: number): ArrayBuffer {
@@ -81,7 +82,7 @@ export class VoicePcmStream {
   private resolvePlayback: (() => void) | null = null
   private rejectPlayback: ((error: unknown) => void) | null = null
   private onContextStateChange = () => {
-    if (this.context?.state === 'closed') { this.fail(new Error('声音播放已中断，请点击重播。')); return }
+    if (this.context?.state === 'closed') { this.fail(new Error(tComposablesVoice('vpsPlaybackInterrupted'))); return }
     if (this.context?.state === 'running') {
       try { this.schedule() } catch (error) { this.fail(error) }
     }
@@ -108,13 +109,13 @@ export class VoicePcmStream {
   }
 
   private async read(): Promise<Blob> {
-    const timer = setTimeout(() => this.fail(new Error('语音生成超时，请点击重播再试。')),
+    const timer = setTimeout(() => this.fail(new Error(tComposablesVoice('vpsGenTimeout'))),
       this.wholeWave ? IRODORI_REQUEST_TIMEOUT_MS : 180_000)
     try {
       const response = await runtimeFetch(this.url, { signal: this.abort.signal })
       if (!response.ok) {
         const value = await response.json().catch(() => null)
-        throw new Error(value?.error || `语音请求失败 (${response.status})`)
+        throw new Error(value?.error || tComposablesVoice('vpsRequestFailed', { status: response.status }))
       }
       const spec = response.headers.get('X-Tts-Speculative')
       if (spec === 'hit' || spec === 'inflight-hit' || spec === 'miss') {
@@ -125,7 +126,7 @@ export class VoicePcmStream {
         || response.headers.get('X-Audio-Channels') !== '1'
         || !Number.isInteger(this.rate) || this.rate < 8000 || this.rate > 96000
       if (!response.body || (!this.wholeWave && invalidPcm)) {
-        throw new Error('语音分片格式无效')
+        throw new Error(tComposablesVoice('vpsInvalidChunk'))
       }
       const reader = response.body.getReader()
       // Cold Irodori uses /api/tts and the runtime's fixed 44-byte PCM WAV header.
@@ -143,7 +144,7 @@ export class VoicePcmStream {
             data = data.subarray(prefix.length)
           }
           bytes += value.length
-          if (bytes > 128 * 1024 * 1024) throw new Error('语音分片超过播放上限')
+          if (bytes > 128 * 1024 * 1024) throw new Error(tComposablesVoice('vpsChunkTooLong'))
           if (!data.length) continue
           // One owned PCM chunk serves both replay and pending playback. Decode
           // into the actual AudioBuffer only when the graph can schedule it.
@@ -164,9 +165,9 @@ export class VoicePcmStream {
       if (header) {
         bytes -= header.length
         const expected = new Uint8Array(createPcm16MonoWavHeader(bytes, this.rate))
-        if (bytes <= 0 || !header.every((v, i) => v === expected[i])) throw new Error('Irodori WAV 格式无效')
+        if (bytes <= 0 || !header.every((v, i) => v === expected[i])) throw new Error(tComposablesVoice('vpsInvalidWav'))
       }
-      if (!bytes || tail !== null) throw new Error('语音分片不完整')
+      if (!bytes || tail !== null) throw new Error(tComposablesVoice('vpsIncompleteChunk'))
       const wave = this.wave(bytes)
       this.parts = []
       this.complete = true
@@ -189,16 +190,16 @@ export class VoicePcmStream {
     })
     // resume() may remain pending under autoplay restrictions. The playback
     // deadline also bounds a suspended/interrupted context after download ends.
-    this.playbackTimer = setTimeout(() => this.fail(new Error('语音播放超时，请点击重播再试。')),
+    this.playbackTimer = setTimeout(() => this.fail(new Error(tComposablesVoice('vpsPlayTimeout'))),
       this.wholeWave ? IRODORI_REQUEST_TIMEOUT_MS + 270_000 : 270_000)
     const begin = () => {
       if (this.cancelled) return
-      if (context.state !== 'running') { this.fail(new Error('浏览器尚未启用声音，请点击重播。')); return }
+      if (context.state !== 'running') { this.fail(new Error(tComposablesVoice('vpsAudioLocked'))); return }
       try { this.schedule() } catch (error) { this.fail(error); return }
       void this.start().then(() => this.finishIfIdle(), error => this.fail(error))
     }
     if (context.state === 'running') begin()
-    else void context.resume().then(begin, () => this.fail(new Error('浏览器阻止了声音播放，请点击重播。')))
+    else void context.resume().then(begin, () => this.fail(new Error(tComposablesVoice('vpsAutoplayBlocked'))))
     return result
   }
 

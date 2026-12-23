@@ -321,7 +321,32 @@ export function renderMossDrawingPrompt(plan: PromptPlan | null, description: st
                 return { label: 'character', caption: combined || localCaption, bbox }
               })
             })()
-          : placement ? [{ label: mainCharacter ? 'character' : 'object', caption: subjectCaption, bbox: mossSubjectBox(size, placement) }] : []
+          : (() => {
+              const blueprintObjects = singleSubject && intent !== 'triptych' && panels === undefined
+                && !explicitSide && !manualPlacement
+                ? (plan?.mossLayout?.objects ?? []).filter(obj => cleanProse(obj.caption))
+                : []
+              if (blueprintObjects.length) {
+                const charBox = plan?.mossLayout?.characterBox
+                  ? mossNormalizedBox(size, plan.mossLayout.characterBox)
+                  : mossSubjectBox(size, placement)
+                // Keep the character region focused on identity, outfit, and the character's
+                // action sentence so background/prop details stay anchored to summary + object boxes.
+                const characterAction = (authored || cleanScene).split(/(?<=[.!?。！？])\s+/)[0]?.trim() || ''
+                const layoutSubjectCaption = mainCharacter
+                  ? [subjectAppearance, characterAction].filter(Boolean).join('\n') || subjectCaption
+                  : subjectCaption
+                return [
+                  { label: mainCharacter ? 'character' : 'object', caption: layoutSubjectCaption, bbox: charBox },
+                  ...blueprintObjects.map(obj => ({
+                    label: 'object' as const,
+                    caption: cleanProse(obj.caption),
+                    bbox: mossNormalizedBox(size, obj.bbox),
+                  })),
+                ]
+              }
+              return placement ? [{ label: mainCharacter ? 'character' : 'object', caption: subjectCaption, bbox: mossSubjectBox(size, placement) }] : []
+            })()
     if (primaryRefOutfit && subjectProse) {
       const boundSummary = `${subjectProse.replace(/[.!?]+$/, '')}, ${primaryRefOutfit}.`
       caption = caption.includes(subjectProse) ? caption.replace(subjectProse, boundSummary) : `${boundSummary}\n${caption}`

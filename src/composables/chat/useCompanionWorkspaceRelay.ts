@@ -8,6 +8,7 @@ import { loadActiveCompanion } from '@/router/companionResources'
 import type { CompanionChatCommand } from '@/types/companion'
 import type { useCharacterRoomSession } from './useCharacterRoomSession'
 import type { useCompanionScreenTarget } from './useCompanionScreenTarget'
+import { tComposablesCompanion } from '@/i18n/composablesCompanion'
 
 interface RelayControls {
   desktop: boolean
@@ -96,9 +97,9 @@ export function useCompanionWorkspaceRelay(
       void loadActiveCompanion(character).then(() => {
         if (!controls.isAlive() || revision !== switchRevision || current !== activeChar.value) return
         switchCharacter(character)
-        if (character !== activeChar.value) room.setError('没有找到这个角色，请重新选择。', 'warning')
+        if (character !== activeChar.value) room.setError(tComposablesCompanion('charNotFoundReselect'), 'warning')
       }).catch(() => {
-        if (controls.isAlive() && revision === switchRevision && current === activeChar.value) room.setError('角色未能加载，请重新选择。', 'warning')
+        if (controls.isAlive() && revision === switchRevision && current === activeChar.value) room.setError(tComposablesCompanion('charLoadFailedReselect'), 'warning')
       })
     } else if (payload.command === 'stop') {
       controls.cancelCapture()

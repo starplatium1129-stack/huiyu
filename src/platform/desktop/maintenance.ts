@@ -1,4 +1,5 @@
 import { nextTick } from 'vue'
+import { tPlatformRuntime } from '../../i18n/platformRuntime'
 import { invokeHost, onHostEvent, offHostEvent } from './hostApi'
 import { flushProfileWrites, hasPendingProfileWrites, hasProfileRecoveryData } from '../web/profileStorage'
 import { maintenanceParticipants, setMaintenancePhase } from '../maintenanceParticipants'
@@ -44,7 +45,7 @@ export function installDesktopMaintenance(options: { isBusy: () => boolean; wait
     if (active !== entry || entry.blocked) return
     entry.ack ||= value
     try { await invokeHost('desktop_maintenance_ack', { ...entry.ack }) }
-    catch { if (active === entry) message('维护确认未送达，正在等待宿主取消；当前编辑仍保留。') }
+    catch { if (active === entry) message(tPlatformRuntime('mntUnconfirmedCancel')) }
   }
   async function prepare(entry: Active) {
     let timer: ReturnType<typeof setTimeout> | undefined
@@ -73,12 +74,12 @@ export function installDesktopMaintenance(options: { isBusy: () => boolean; wait
         })(),
         new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error('FLUSH_TIMEOUT')), Math.max(0, entry.request.deadlineAt - Date.now())) }),
       ])
-      message('资料已保存，正在等待桌面维护完成。')
+      message(tPlatformRuntime('mntWaitingFinish'))
       await acknowledge(entry, { requestId: entry.request.requestId, ok: true })
     } catch (error) {
       if (active !== entry || entry.blocked) return
       const code = error instanceof Error && /^[A-Z_]{1,48}$/.test(error.message) ? error.message : 'SAVE_FAILED'
-      message('仍有未保存编辑或进行中的操作，维护未获确认，正在等待取消。')
+      message(tPlatformRuntime('mntStillEditing'))
       await acknowledge(entry, { requestId: entry.request.requestId, ok: false, error: code })
     } finally { clearTimeout(timer) }
   }
@@ -89,7 +90,7 @@ export function installDesktopMaintenance(options: { isBusy: () => boolean; wait
       return
     }
     active = { request, blocked: false }; setMaintenancePhase('preparing')
-    message('正在保存当前编辑，请稍候…')
+    message(tPlatformRuntime('mntSavingEdits'))
     void prepare(active)
   })
   const result = onHostEvent<Result>('aics:maintenance-result', response => {
@@ -97,7 +98,7 @@ export function installDesktopMaintenance(options: { isBusy: () => boolean; wait
     if (response.state === 'cancelled' && !active.blocked) thaw()
     else if (response.state === 'blocked') {
       active.blocked = true; setMaintenancePhase('sealed')
-      message('维护尚未完成，编辑已暂停。可从托盘选择“退出 Companion”正常退出后重启并检查维护结果；确认前请勿继续安装。')
+      message(tPlatformRuntime('mntPausedExit'))
     }
   })
   for (const event of INPUT_EVENTS) window.addEventListener(event, blockInput, { capture: true, passive: false })

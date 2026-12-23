@@ -1,3 +1,4 @@
+import { tUtilsDrawing } from '../i18n/utilsDrawing.ts'
 export type CampCharacter = 'nene' | 'natsume'
 export type CampMetric = 'artworks' | 'characters' | 'affection' | 'clips'
 export type CampStats = Record<CampMetric, number | null>
@@ -21,12 +22,12 @@ export interface CampActiveTaskInfo {
 }
 
 export const CAMP_BADGES = [
-  { id: 'first-art', metric: 'artworks', threshold: 1, label: '初点灯火', icon: 'spark' },
-  { id: 'art-ten', metric: 'artworks', threshold: 10, label: '满墙画作', icon: 'image' },
-  { id: 'meet-three', metric: 'characters', threshold: 3, label: '三位访客', icon: 'character' },
-  { id: 'affection-fifty', metric: 'affection', threshold: 50, label: '篝火知己', icon: 'spark' },
-  { id: 'first-clip', metric: 'clips', threshold: 1, label: '初映短片', icon: 'clap' },
-  { id: 'five-clips', metric: 'clips', threshold: 5, label: '营地放映员', icon: 'clap' },
+  { id: 'first-art', metric: 'artworks', threshold: 1, get label() { return tUtilsDrawing('campBadgeFirstArt') }, icon: 'spark' },
+  { id: 'art-ten', metric: 'artworks', threshold: 10, get label() { return tUtilsDrawing('campBadgeArtTen') }, icon: 'image' },
+  { id: 'meet-three', metric: 'characters', threshold: 3, get label() { return tUtilsDrawing('campBadgeMeetThree') }, icon: 'character' },
+  { id: 'affection-fifty', metric: 'affection', threshold: 50, get label() { return tUtilsDrawing('campBadgeAffectionFifty') }, icon: 'spark' },
+  { id: 'first-clip', metric: 'clips', threshold: 1, get label() { return tUtilsDrawing('campBadgeFirstClip') }, icon: 'clap' },
+  { id: 'five-clips', metric: 'clips', threshold: 5, get label() { return tUtilsDrawing('campBadgeFiveClips') }, icon: 'clap' },
 ] as const satisfies ReadonlyArray<{id: string; metric: CampMetric; threshold: number; label: string; icon: string}>
 
 export type CampBadge = typeof CAMP_BADGES[number]
@@ -88,7 +89,7 @@ export function resolveCampActiveTask(
     : null
   return {
     kind: video ? 'video' : 'drawing',
-    title: picked.title?.trim() || (video ? '短片合成中' : '画架绘制中'),
+    title: picked.title?.trim() || (video ? tUtilsDrawing('campTaskVideo') : tUtilsDrawing('campTaskDrawing')),
     progress,
   }
 }

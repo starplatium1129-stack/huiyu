@@ -2,7 +2,7 @@
   <figure class="glass-preview">
     <component :is="liquid ? 'button' : 'div'" ref="stage" class="glass-preview-stage"
       :class="{ 'is-webgl': liquid && webglReady }"
-      :type="liquid ? 'button' : undefined" :aria-label="liquid ? '移动玻璃透镜' : undefined"
+      :type="liquid ? 'button' : undefined" :aria-label="liquid ? appearanceText('moveGlassLens') : undefined"
       :aria-describedby="liquid ? helpId : undefined" @pointerdown="start" @pointermove="move"
       @pointerup="finish" @pointercancel="cancel" @lostpointercapture="cancel" @keydown="key" @click="activate">
       <canvas v-if="liquid" ref="canvasRef" class="glass-preview-canvas" aria-hidden="true" />
@@ -11,7 +11,7 @@
         <span v-else class="glass-preview-painted" />
       </span>
     </component>
-    <figcaption v-if="liquid" :id="helpId">拖动透镜，或用方向键移动，观察窗框的弯折。</figcaption>
+    <figcaption v-if="liquid" :id="helpId">{{ appearanceText('glassLensHint') }}</figcaption>
   </figure>
 </template>
 
@@ -22,6 +22,7 @@ import StudioGlass from '@/components/ui/StudioGlass.vue'
 import { listenGlassChanges } from '@/utils/fluidGlass'
 import { prefersReducedMotion } from '@/utils/motionPreference'
 import { createLiquidLensSurface, type LiquidLensController } from '@/utils/liquidGlassShader'
+import { appearanceText } from '@/i18n/appearance'
 import cafeBackdropUrl from '@/assets/illustrations/natsume-rainy-cafe-header-1024.webp'
 
 const props = defineProps<{ liquid: boolean }>()

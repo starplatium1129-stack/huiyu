@@ -106,7 +106,7 @@
             />
           </div>
         </div>
-        <p v-if="!dialogue && form.resolution === 720" class="studio-caption" role="status">{{ WAN_720_DURATION_LIMIT }}</p>
+        <p v-if="!dialogue && form.resolution === 720" class="studio-caption" role="status">{{ wan720DurationLimit() }}</p>
         <div v-if="dialogue" class="studio-actions">
           <span class="studio-caption">{{ shotVideoText('dialogueHint') }}</span>
           <button type="button" class="btn btn-ghost btn-sm" :disabled="busy || !inputShot" @click="editInputs">{{ shotVideoText('chooseInputs') }}</button>
@@ -228,7 +228,7 @@
 import { shotVideoText } from '@/i18n/shotVideo'
 
 import { computed, nextTick, reactive, ref, watch } from 'vue'
-import { WAN_720_DURATION_LIMIT, WAN_720_MAX_SECONDS } from '@/api/videoApi'
+import { wan720DurationLimit, WAN_720_MAX_SECONDS } from '@/api/videoApi'
 import { videoModes, videoCameras, videoMotions, videoQualities } from './videoPresentation'
 import {
   type StudioFramePlan,

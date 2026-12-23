@@ -1,6 +1,7 @@
 import type { CompanionAlphaMask, CompanionDesktopBridge, CompanionReadyKind, CompanionRect } from '../../types/desktop.d.ts'
 import { hostApi, invokeCommand, invokeHost as invoke, onHostEvent as on, offHostEvent as off } from './hostApi.ts'
 import { getDesktopWindowRole } from './runtime.ts'
+import { tPlatformCore } from '../../i18n/platformCore.ts'
 
 function decodeClipboardImage(value: unknown): Uint8Array | undefined {
   if (typeof value !== 'string' || !value.length || value.length > 4 * 1024 * 1024) return
@@ -34,7 +35,7 @@ const capabilities: CompanionDesktopBridge = {
   isPackaged: () => invokeCommand('is_packaged'),
   saveImage: payload => {
     const host = hostApi()
-    if (!host) return Promise.reject(new Error('桌面能力不可用'))
+    if (!host) return Promise.reject(new Error(tPlatformCore('desktopUnavailable')))
     const headers: Record<string, string> = {}
     if (payload.name !== undefined) headers['x-aics-image-name'] = btoa(String.fromCharCode(...new TextEncoder().encode(payload.name)))
     return host.core.invoke('save_image', payload.data, { headers })
@@ -42,7 +43,7 @@ const capabilities: CompanionDesktopBridge = {
   pickExportDirectory: () => invoke('pick_export_directory'),
   saveImageToExportDir: payload => {
     const host = hostApi()
-    if (!host) return Promise.reject(new Error('桌面能力不可用'))
+    if (!host) return Promise.reject(new Error(tPlatformCore('desktopUnavailable')))
     const encodeHeader = (value: string) => btoa(String.fromCharCode(...new TextEncoder().encode(value)))
     return host.core.invoke('save_image_to_export_dir', payload.data, {
       headers: {

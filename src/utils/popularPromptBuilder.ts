@@ -380,6 +380,8 @@ export function buildPopularPromptPlan(options: PopularPromptOptions): PopularPr
   if (engine === 'moss') {
     plan.mossLayout = {
       compositionIntent: compositionSource?.compositionIntent,
+      ...(blueprint?.mossCharacterBox ? { characterBox: blueprint.mossCharacterBox } : {}),
+      ...(blueprint?.mossObjects?.length ? { objects: blueprint.mossObjects } : {}),
       ...(options.referenceLayout ? { referenceLayout: { layout: options.referenceLayout, boundSubject: true, explicitOutfit: Boolean(options.outfitExplicit && !overridden) || Boolean(options.outfitOverrideProse) } } : {}),
     }
     const rendered = renderMossDrawingPrompt(plan, userVisual, '')

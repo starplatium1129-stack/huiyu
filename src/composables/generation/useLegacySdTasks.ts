@@ -6,17 +6,18 @@ import { hasRuntimeTasks } from '@/platform/desktop/runtime'
 import type { TaskRecord } from '../../../types/tasks'
 import type { AnimaResultContext } from '@/types/anima'
 import { AcceptedTaskTerminalError } from '@/application/artwork/taskResultIdentity'
+import { tComposablesGeneration } from '@/i18n/composablesGeneration'
 
 /** Display projection of one runtime attempt; the runtime's task state stays authoritative. */
 function runtimeSdFailure(error: unknown, stopped: boolean, accepted: boolean, cancelRequested: boolean) {
   if (error instanceof AcceptedTaskTerminalError) return {
-    message: error.status === 'cancelled' ? '任务已取消' : '生成失败', error: error.status === 'failed' ? error.message : '' }
+    message: error.status === 'cancelled' ? tComposablesGeneration('uatTaskCancelled') : tComposablesGeneration('uatFailed'), error: error.status === 'failed' ? error.message : '' }
   if (stopped || error instanceof Error && error.name === 'AbortError') {
     return {
-      message: cancelRequested ? '已请求取消，请在任务中心核对' : '已停止查看，任务仍由运行时管理', error: '' }
+      message: cancelRequested ? tComposablesGeneration('usdCancelRequested') : tComposablesGeneration('usdStoppedViewing'), error: '' }
   }
   const rejected = !accepted && error instanceof ApiClientError && error.kind === 'http' && error.status < 500
-  return { message: rejected ? '生成失败' : '请在任务中心核对接收与结果状态', error: error instanceof Error ? error.message : String(error) }
+  return { message: rejected ? tComposablesGeneration('uatFailed') : tComposablesGeneration('usdCheckTaskCenter'), error: error instanceof Error ? error.message : String(error) }
 }
 
 export interface RuntimeSdAttempt {
@@ -33,7 +34,7 @@ async function observeRuntimeSd(key: string, signal: AbortSignal,
   const { getRuntimeTaskByKey, waitForRuntimeTask, fetchRuntimeResult, runtimeResultPath, taskMessage } = await import('@/api/runtimeTasks')
   signal.throwIfAborted()
   const accepted = attempt?.task ?? await getRuntimeTaskByKey(key, signal)
-  if (!accepted) throw new Error('原请求接收状态尚未确认；保留原编号核对，不会重新提交。')
+  if (!accepted) throw new Error(tComposablesGeneration('usdOrigUnconfirmed'))
   await onAccepted?.(accepted)
   signal.throwIfAborted()
   const task = await waitForRuntimeTask(accepted.taskId, signal, value => {
@@ -49,7 +50,7 @@ async function observeRuntimeSd(key: string, signal: AbortSignal,
   fields.resultUrl.value = url; fields.resultSeed.value = recipe.seed ?? null
   fields.resultTaskId.value = task.taskId; fields.resultPrompt.value = recipe.prompt ?? ''
   fields.resultContext.value = resultContext
-  fields.statusText.value = '生成完成 · 已保存在收件箱'
+  fields.statusText.value = tComposablesGeneration('aitCompletedInbox')
   return url
 }
 
@@ -131,14 +132,14 @@ export function useLegacySdTasks() {
       return null
     }
     if (!options.attempt?.key && !options.requestKey && !options.resumeId) {
-      const error = new Error('SD 新生成已退役；只能核对已有任务编号。')
+      const error = new Error(tComposablesGeneration('usdSdRetiredVerifyOnly'))
       errorMsg.value = error.message; statusText.value = error.message
       options.onError?.(error)
       return null
     }
     generating.value = true
     progress.value   = null
-    statusText.value = '正在核对旧任务…'
+    statusText.value = tComposablesGeneration('usdCheckingOld')
     errorMsg.value   = ''
     // 观察旧任务时不清掉上一张成片；旧图在等待期间保持可见，
     // 新图落地时才由下方 revoke+替换接管；失败/取消时旧图从未离开，自然还在。
@@ -157,7 +158,7 @@ export function useLegacySdTasks() {
     try {
       params = JSON.parse(JSON.stringify(params)) as LegacySdResultInput
       if (durableAttempt) {
-        if (!durableKey) throw new Error('旧 SD 任务缺少原请求编号，不能创建新任务。')
+        if (!durableKey) throw new Error(tComposablesGeneration('usdMissingReqId'))
 
         const url = await observeRuntimeSd(durableKey, controller.signal,
           { statusText, progress, provider, resultUrl, resultSeed, resultTaskId, resultPrompt, resultContext },
@@ -165,7 +166,7 @@ export function useLegacySdTasks() {
         lastLoras.value = resultContext.value?.history?.loras?.map(lora => ({ ...lora })) ?? []
         return url
       }
-      if (!options.resumeId) throw new Error('旧浏览器任务没有接收编号，请在任务中心核对；不会重新提交。')
+      if (!options.resumeId) throw new Error(tComposablesGeneration('usdNoAcceptId'))
       activeJobId = options.resumeId
       // Frozen legacy parameters supply result facts, never a new request.
       const result = legacySdResultFacts(params)
@@ -185,7 +186,7 @@ export function useLegacySdTasks() {
       resultSeed.value = seed
       resultPrompt.value = result.prompt
       lastLoras.value = result.loras
-      statusText.value = '生成完成'
+      statusText.value = tComposablesGeneration('aitCompleted')
       return url
     } catch (e) {
       options.onError?.(e)
@@ -196,11 +197,11 @@ export function useLegacySdTasks() {
         return null
       }
       if (isAbortError(e) || controller.signal.aborted) {
-        statusText.value = cancelRequested ? '已停止' : '已停止查看，原任务仍由服务端管理'
+        statusText.value = cancelRequested ? tComposablesGeneration('usdStopped') : tComposablesGeneration('usdStoppedViewingServer')
         return null
       }
       errorMsg.value = e instanceof AcceptedTaskTerminalError && e.status === 'cancelled' ? '' : errorMessage(e)
-      statusText.value = e instanceof AcceptedTaskTerminalError ? (e.status === 'cancelled' ? '任务已取消' : '任务失败') : '原任务状态尚未确认，请继续核对'
+      statusText.value = e instanceof AcceptedTaskTerminalError ? (e.status === 'cancelled' ? tComposablesGeneration('uatTaskCancelled') : tComposablesGeneration('usdFailedShort')) : tComposablesGeneration('usdOrigUnconfirmedCheck')
       return null
     } finally {
       options.signal?.removeEventListener('abort', stopObservation)
@@ -222,8 +223,8 @@ export function useLegacySdTasks() {
         const cancellation = queueAttempt ? queueAttempt.cancel() : import('@/api/runtimeTasks').then(api => api.cancelRuntimeTaskKey(key))
         void cancellation.then(task => {
           if (!task || serial !== requestSerial || !task.upstreamSettled) return
-          statusText.value = task.status === 'cancelled' ? '任务已取消' : '任务已经结束，请在收件箱核对结果'
-        }).catch(() => { if (serial === requestSerial) errorMsg.value = '取消尚未确认，请到任务中心核对' })
+          statusText.value = task.status === 'cancelled' ? tComposablesGeneration('uatTaskCancelled') : tComposablesGeneration('usdEndedCheckInbox')
+        }).catch(() => { if (serial === requestSerial) errorMsg.value = tComposablesGeneration('usdCancelUnconfirmed') })
       }
       return
     }
@@ -256,7 +257,7 @@ export function useLegacySdTasks() {
     // Restored images do not inherit LoRAs from an unrelated local result.
     lastLoras.value = []
     errorMsg.value = ''
-    statusText.value = '已找回上次未入册的成片'
+    statusText.value = tComposablesGeneration('usdRecoveredUnlisted')
   }
 
   /** Unmount stops observation and releases owned URLs; explicit cancel owns DELETE. */

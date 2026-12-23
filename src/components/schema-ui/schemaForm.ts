@@ -1,4 +1,5 @@
 import type { UiField, UiFieldValue, UiFormSchema, UiFormValues, UiOption, UiScalar, UiVisibility } from '../../../types/uiSchema.ts'
+import { tSchemaUi } from '../../i18n/schemaUi.ts'
 
 const KINDS = new Set(['number', 'slider', 'select', 'toggle', 'text', 'textarea', 'segmented', 'chips'])
 const SAFE_KEY = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$/
@@ -57,24 +58,24 @@ export function isUiFieldVisible(rules: UiVisibility | undefined, values: UiForm
 export function uiFieldError(field: UiField, value: unknown): string | undefined {
   switch (field.kind) {
     case 'number': case 'slider': {
-      if (!validBound(value)) return '请输入有效的数字。'
-      if (value < field.min || value > field.max) return `请输入 ${field.min} 到 ${field.max} 之间的数字。`
+      if (!validBound(value)) return tSchemaUi('errInvalidNumber')
+      if (value < field.min || value > field.max) return tSchemaUi('errNumberRange', { min: field.min, max: field.max })
       const steps = (value - field.min) / field.step
       const tolerance = Math.min(1e-6, Number.EPSILON * Math.max(1, Math.abs(steps)) * 8)
-      if (!Number.isFinite(steps) || Math.abs(steps - Math.round(steps)) > tolerance) return `请按 ${field.step} 的步长输入。`
+      if (!Number.isFinite(steps) || Math.abs(steps - Math.round(steps)) > tolerance) return tSchemaUi('errNumberStep', { step: field.step })
       return undefined
     }
     case 'toggle':
-      return typeof value === 'boolean' ? undefined : '请选择开启或关闭。'
+      return typeof value === 'boolean' ? undefined : tSchemaUi('errInvalidBoolean')
     case 'text': case 'textarea':
-      if (typeof value !== 'string') return '请输入文字。'
-      return field.maxLength !== undefined && value.length > field.maxLength ? `最多输入 ${field.maxLength} 个字符。` : undefined
+      if (typeof value !== 'string') return tSchemaUi('errInvalidText')
+      return field.maxLength !== undefined && value.length > field.maxLength ? tSchemaUi('errMaxLength', { maxLength: field.maxLength }) : undefined
     case 'segmented': case 'select':
-      return field.options.some(option => option.value === value && !option.disabled) ? undefined : '请选择一个可用项。'
+      return field.options.some(option => option.value === value && !option.disabled) ? undefined : tSchemaUi('errInvalidOption')
     case 'chips':
       if (!Array.isArray(value) || new Set(value).size !== value.length ||
-        !value.every(item => field.options.some(option => option.value === item && !option.disabled))) return '请选择不重复的可用项。'
-      return field.maxSelected !== undefined && value.length > field.maxSelected ? `最多选择 ${field.maxSelected} 项。` : undefined
+        !value.every(item => field.options.some(option => option.value === item && !option.disabled))) return tSchemaUi('errInvalidChips')
+      return field.maxSelected !== undefined && value.length > field.maxSelected ? tSchemaUi('errMaxSelected', { maxSelected: field.maxSelected }) : undefined
   }
 }
 

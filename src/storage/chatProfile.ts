@@ -8,6 +8,7 @@ import {
 } from '../utils/storageKeys.ts'
 import { CHAT_ARCHIVE_KEY } from '../utils/chatArchive'
 import { STORAGE_KEY, STORAGE_VERSION } from '../config/characters'
+import { tStorageChat } from '../i18n/storageChat.ts'
 import type { ChatState } from '../types/chatState'
 
 export const chatProfile = {
@@ -23,7 +24,7 @@ export const chatProfile = {
   onLegacyArchive: (listener: () => void) => subscribeProfileKey(CHAT_ARCHIVE_CHANGED_KEY, listener),
   legacyModel: () => localStorage.getItem('aics_chat_model') || '',
   writePreference(key: string, value: string) {
-    if (key !== CHAT_VOLUME_KEY && !key.startsWith(CHAT_DRAFT_PREFIX)) throw new Error('未知的聊天偏好')
+    if (key !== CHAT_VOLUME_KEY && !key.startsWith(CHAT_DRAFT_PREFIX)) throw new Error(tStorageChat('unknownChatProfile'))
     localStorage.setItem(key, value)
   },
 }

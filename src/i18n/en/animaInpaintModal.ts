@@ -40,7 +40,7 @@ export default {
   loraAssist: "Character assistance (LoRA)",
   neneShort: "Nene",
   natsumeShort: "Natsume",
-  both: "宁宁 and 夏目",
+  both: "Nene and Natsume",
   generic: "General",
   followCharacter: "Follow current character ({value})",
   genericMode: "General mode (no LoRA; use any anime image)",

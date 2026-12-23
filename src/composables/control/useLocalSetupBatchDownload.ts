@@ -1,6 +1,7 @@
 import { onScopeDispose, shallowRef, watch, type Ref } from 'vue'
 import type { LocalSetupDownloadProgress, LocalSetupModel, LocalSetupDownloadResult } from '../../../types/local-setup'
 import { downloadLocalSetupBatch } from '@/api/localSetupApi'
+import { tComposablesControl } from '@/i18n/composablesControl'
 
 interface DownloadRow {
   model: LocalSetupModel
@@ -19,7 +20,7 @@ export function useLocalSetupBatchDownload(workspace: Ref<string>, onResult: (re
 
   async function run(models: LocalSetupModel[], confirmedWorkspace: string) {
     if (!models.length) return
-    if (controller || confirmedWorkspace !== workspace.value) throw new Error('AI 工作区或下载状态已改变，请重新检查')
+    if (controller || confirmedWorkspace !== workspace.value) throw new Error(tComposablesControl('lbWorkspaceChanged'))
     const request = new AbortController()
     controller = request
     rows.value = models.map(model => ({
@@ -36,7 +37,7 @@ export function useLocalSetupBatchDownload(workspace: Ref<string>, onResult: (re
         signal: request.signal,
         onProgress(event) {
           if (event.expectedBytes !== manifest.get(event.modelId)?.preparation?.expectedBytes) {
-            throw new Error('下载进度与固定清单不一致，请重新检查')
+            throw new Error(tComposablesControl('lbProgressMismatch'))
           }
           update(event.modelId, {
             phase: event.phase, bytesRead: event.bytesRead, source: event.source,
@@ -46,11 +47,11 @@ export function useLocalSetupBatchDownload(workspace: Ref<string>, onResult: (re
         onResult(event) {
           const model = manifest.get(event.modelId)!
           if (event.path !== model.path || workspace.value !== confirmedWorkspace) {
-            throw new Error('下载结果与当前工作区不一致，请重新检查')
+            throw new Error(tComposablesControl('lbResultMismatch'))
           }
           const failed = event.state === 'failed'
           if (!failed && (event.bytes !== model.preparation?.expectedBytes || event.sha256 !== model.preparation.sha256)) {
-            throw new Error('下载完整性结果与固定清单不一致，请重新检查')
+            throw new Error(tComposablesControl('lbIntegrityMismatch'))
           }
           update(model.id, {
             phase: failed ? 'failed' : 'ready', bytesRead: event.bytes ?? 0,

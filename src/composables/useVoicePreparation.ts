@@ -6,6 +6,7 @@ import { isLocalStudioHost } from '../platform/desktop/hostApi.ts'
 import { runtimeResourceIdentity } from '../platform/runtimeUrl.ts'
 import { isSystemSpeechSupported } from './voice/systemSpeechSupport.ts'
 import { isAbortError } from '../utils/abortError.ts'
+import { tComposablesVoice } from '@/i18n/composablesVoice'
 
 export interface VoiceAvailability {
   online: boolean; available?: boolean
@@ -49,7 +50,7 @@ export function voiceErrorMessage(error: unknown): string {
 function isRecord(value: unknown): value is Record<string, unknown> { return typeof value === 'object' && value !== null }
 
 function readVoiceAvailability(value: unknown): VoiceAvailability {
-  if (!isRecord(value)) throw new Error('语音状态响应格式无效')
+  if (!isRecord(value)) throw new Error(tComposablesVoice('vpInvalidStatus'))
   const voices = isRecord(value.voices)
     ? Object.fromEntries(Object.entries(value.voices).map(([key, available]) => [key, Boolean(available)]))
     : {}
@@ -157,7 +158,7 @@ export function useVoicePreparation(enabled: () => boolean, onStatus: (text: str
     prepareController?.abort()
     prepareController = new AbortController()
     prepareKey = key
-    if (!background) onStatus('正在准备语音播放…')
+    if (!background) onStatus(tComposablesVoice('vpPreparingPlayback'))
     const current = () => !destroyed && revision === prepareRevision && delivery.runtime === runtimeResourceIdentity()
     const engineChanged = () => {
       if (!current()) return false
@@ -166,7 +167,7 @@ export function useVoicePreparation(enabled: () => boolean, onStatus: (text: str
       observation = 'unknown'
       availability.value = { online: false, voices: {} }
       onAvailabilityChange()
-      if (!background) onError('语音方式或声线配置已更改，本次朗读已停止，文字回复不受影响。')
+      if (!background) onError(tComposablesVoice('vpConfigChangedStop'))
       void refreshAvailability()
       return false
     }
@@ -186,7 +187,7 @@ export function useVoicePreparation(enabled: () => boolean, onStatus: (text: str
       if (e instanceof ApiClientError && e.code === 'VOICE_ENGINE_CHANGED') return engineChanged()
       if (!background && current() && !isAbortError(e)) {
         if (e instanceof ApiClientError && ['COMFY_RELEASE_UNCONFIRMED', 'DRAWING_BUSY', 'VOICE_BUSY', 'TTS_UNAVAILABLE', 'TTS_FAILED', 'TERMINATION_UNCONFIRMED'].includes(e.code || '')) onError(e.message)
-        else onStatus('声线会在首次播放时加载')
+        else onStatus(tComposablesVoice('vpLazyLoadHint'))
       }
       return false
     }).finally(() => { if (revision === prepareRevision) { preparing = null; prepareController = null } })

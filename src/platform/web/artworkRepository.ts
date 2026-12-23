@@ -1,4 +1,5 @@
 import { kvGet, kvSet, kvSetMany } from './kvStore.ts'
+import { tPlatformCore } from '../../i18n/platformCore.ts'
 import { withArtworkMutation, readBrowserImageReferences } from '../../storage/artworkMutation.ts'
 import { assertArtworkCleanupCurrent, withArtworkCleanup, withArtworkStaging } from '../../storage/artworkSession.ts'
 import { imgDeleteMany, imgGetRecord, imgPutRecord } from './imageStore.ts'
@@ -45,8 +46,8 @@ export function createWebArtworkRepository(): ArtworkRepository {
   }
 
   async function softDeleteArtworksNow(ids: Array<string | number>): Promise<ArtworkSoftDeleteResult[]> {
-    if (!ids.length || ids.length > ARTWORK_DELETE_BATCH_SIZE) throw new Error('作品删除批次大小无效')
-    const targets = new Set(ids.map(id => { const key = comparableId(id); if (!key) throw new Error('作品 ID 无效'); return key }))
+    if (!ids.length || ids.length > ARTWORK_DELETE_BATCH_SIZE) throw new Error(tPlatformCore('artworkDeleteBatchInvalid'))
+    const targets = new Set(ids.map(id => { const key = comparableId(id); if (!key) throw new Error(tPlatformCore('artworkIdInvalid')); return key }))
     const [historySnapshot, projectsSnapshot, trash] = await Promise.all([
       kv.get(ARTWORK_HISTORY_KEY),
       kv.get(ARTWORK_PROJECTS_KEY),
@@ -100,7 +101,7 @@ export function createWebArtworkRepository(): ArtworkRepository {
 
   async function restoreArtworkNow(id: string | number): Promise<{ restored: boolean; missingImageIds?: string[] }> {
     const targetId = comparableId(id)
-    if (!targetId) throw new Error('作品 ID 无效')
+    if (!targetId) throw new Error(tPlatformCore('artworkIdInvalid'))
 
     const trash = await readTrash()
     const entry = trash.find(item => item.id === targetId)
@@ -122,7 +123,7 @@ export function createWebArtworkRepository(): ArtworkRepository {
     }
     if (missingImageIds.length) return { restored: false, missingImageIds }
     const restoredId = record(entry.historyEntries.find(item => recordId(item) === targetId))?.id
-    if (typeof restoredId !== 'string' && typeof restoredId !== 'number') throw new Error('回收站快照缺少有效作品编号，无法恢复')
+    if (typeof restoredId !== 'string' && typeof restoredId !== 'number') throw new Error(tPlatformCore('trashIdMissing'))
 
     // 项目引用增量补回：只把「快照里有引用、现在没有」的 project 加回该 id，
     // 不整体回写旧快照——恢复期间新建/修改过的 project 不受影响。
@@ -190,7 +191,7 @@ export function createWebArtworkRepository(): ArtworkRepository {
 
   function restoreArtworks(ids: Array<string | number>): Promise<ArtworkRestoreResult[]> {
     if (!Array.isArray(ids) || !ids.length || ids.length > ARTWORK_RESTORE_BATCH_SIZE
-      || parseArtworkRecords(ids.map(id => ({ id }))).length !== ids.length) throw new Error('作品恢复批次无效')
+      || parseArtworkRecords(ids.map(id => ({ id }))).length !== ids.length) throw new Error(tPlatformCore('artworkRestoreBatchInvalid'))
     const snapshot = ids.slice()
     return enqueue(async () => {
       if (snapshot.length === 1) {
@@ -333,7 +334,7 @@ export function createWebArtworkRepository(): ArtworkRepository {
     patch: Record<string, unknown>,
   ): Promise<{ updated: boolean }> {
     const targetId = comparableId(id)
-    if (!targetId) throw new Error('作品 ID 无效')
+    if (!targetId) throw new Error(tPlatformCore('artworkIdInvalid'))
 
     const snapshot = await kv.get(ARTWORK_HISTORY_KEY)
     const history = arrayValue(snapshot) ?? []
@@ -367,7 +368,7 @@ export function createWebArtworkRepository(): ArtworkRepository {
     return enqueue(async () => {
       const history = arrayValue(await kv.get(ARTWORK_HISTORY_KEY)) ?? []
       const byId = new Map(snapshots.map(item => [comparableId(item.id), item.patch]))
-      if ([...byId.keys()].some(id => !history.some(item => recordId(item) === id))) throw new Error('部分作品已不在作品册')
+      if ([...byId.keys()].some(id => !history.some(item => recordId(item) === id))) throw new Error(tPlatformCore('artworkNotInLibrary'))
       const updatedAt = Date.now()
       const next = history.map(item => { const patch = byId.get(recordId(item)); return patch ? { ...record(item), ...patch, updatedAt } : item })
       await kv.set(ARTWORK_HISTORY_KEY, next)
@@ -378,7 +379,7 @@ export function createWebArtworkRepository(): ArtworkRepository {
     const snapshot = structuredClone(entry)
     return enqueue(async () => {
       const history = arrayValue(await kv.get(ARTWORK_HISTORY_KEY)) ?? []
-      if (history.some(item => recordId(item) === comparableId(snapshot.id))) throw new Error('作品编号已存在')
+      if (history.some(item => recordId(item) === comparableId(snapshot.id))) throw new Error(tPlatformCore('artworkIdExists'))
       const next = [...history, snapshot]
       await kv.set(ARTWORK_HISTORY_KEY, next)
     })

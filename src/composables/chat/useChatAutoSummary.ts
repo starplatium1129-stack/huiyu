@@ -3,6 +3,7 @@ import type { ChatMessage } from '@/composables/chat/chatStorageState'
 import type { useChatStorage } from '@/composables/chat/useChatStorage'
 import type { useChatRpSettings, useChatSceneState } from '@/composables/chat/useChatRpSettings'
 import type { useChatProvider } from '@/composables/chat/useChatProvider'
+import { tComposablesChat } from '@/i18n/composablesChat'
 
 type ChatProviderKind = ReturnType<typeof useChatProvider>['chatProvider']['value']
 type ChatSceneStateEntry = ReturnType<ReturnType<typeof useChatSceneState>['getSceneState']>
@@ -82,7 +83,7 @@ export function useChatAutoSummary(options: UseChatAutoSummaryOptions) {
       : undefined,
     chatgptClientId: chatProvider.value === 'chatgpt' ? chatGptClientId.value || undefined : undefined,
     strataProfile: chatProvider.value === 'strata' ? strataProfile?.value || undefined : undefined,
-    userName: userProfile.value.callName || '用户',
+    userName: userProfile.value.callName || tComposablesChat('defaultUserName'),
     messages: currentMessages.value.map(m => ({ mid: m.mid, role: m.role, content: m.content })),
   }))
 
@@ -124,7 +125,7 @@ export function useChatAutoSummary(options: UseChatAutoSummaryOptions) {
       })
     } catch (error) {
       if (!controller.signal.aborted && isCurrent()) {
-        lastAutoSummaryError.value = error instanceof Error ? error.message : '自动摘要暂未成功，下次对话后将重试。'
+        lastAutoSummaryError.value = error instanceof Error ? error.message : tComposablesChat('autoSummaryFailedRetryNext')
       }
     } finally {
       if (autoSummarizeAbort === controller) autoSummarizeAbort = null
@@ -136,7 +137,7 @@ export function useChatAutoSummary(options: UseChatAutoSummaryOptions) {
   const illustrateStatus = computed(() => {
     const task = illustration.value
     if (!task) return ''
-    return task.branch === branchId.value ? task.status : '正在为另一剧情分支绘制插画…'
+    return task.branch === branchId.value ? task.status : tComposablesChat('drawingOtherBranchIllustration')
   })
   let illustrateController: AbortController | null = null
   function cancelIllustration() {
@@ -163,7 +164,7 @@ export function useChatAutoSummary(options: UseChatAutoSummaryOptions) {
     const originIsVisible = () => activeChar.value === characterId && branchId.value === originBranch
     const controller = new AbortController()
     illustrateController = controller
-    illustration.value = { branch: originBranch, mid: message.mid, status: '正在理解剧情并构思英文画面描述…' }
+    illustration.value = { branch: originBranch, mid: message.mid, status: tComposablesChat('understandingStoryForVisual') }
     try {
       const { runIllustrateMessage } = await import('./chatAutoSummaryActions')
       controller.signal.throwIfAborted()
@@ -179,10 +180,10 @@ export function useChatAutoSummary(options: UseChatAutoSummaryOptions) {
         signal: controller.signal,
         report: text => { if (illustrateController === controller && illustration.value) illustration.value.status = text },
       })
-      if (illustrateController === controller && originIsVisible()) setError('剧情插画已生成并附在消息下方。', 'info', 3500)
+      if (illustrateController === controller && originIsVisible()) setError(tComposablesChat('storyIllustrationAttached'), 'info', 3500)
     } catch (error) {
       if (illustrateController === controller && !controller.signal.aborted && originIsVisible()) {
-        setError(error instanceof Error ? error.message : '剧情插画生成失败，请重试。', 'warning', 6000)
+        setError(error instanceof Error ? error.message : tComposablesChat('storyIllustrationFailed'), 'warning', 6000)
       }
     } finally {
       if (illustrateController === controller) {

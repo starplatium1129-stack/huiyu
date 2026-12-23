@@ -1,3 +1,4 @@
+import { tUtilsChatCompanion } from '../i18n/utilsChatCompanion.ts'
 export type ChatInlineToken =
   | { type: 'text'; text: string }
   | { type: 'link'; text: string; href: string }
@@ -174,7 +175,7 @@ function parseChatMessageBlocks(source: string, paragraphBlock = parseParagraphB
     if (start > offset) blocks.push(...parseTextLines(source.slice(offset, start), paragraphBlock))
     const tag = match[1].toLowerCase()
     let body = match[2].trim()
-    let title = tag === 'status' ? '当前状态' : tag === 'details' ? '展开详情' : '内心思考'
+    let title = tag === 'status' ? tUtilsChatCompanion('tagTitleStatus') : tag === 'details' ? tUtilsChatCompanion('tagTitleDetails') : tUtilsChatCompanion('tagTitleThought')
     const kind: 'status' | 'think' | 'details' =
       tag === 'status' ? 'status' : tag === 'details' ? 'details' : 'think'
 

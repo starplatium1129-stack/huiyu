@@ -5,6 +5,7 @@ import { artworkTimestamp, parseArtworkRecords } from '@/application/artwork/art
 import type { ArtworkRecord } from '@/types/artwork'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { onDesktopRuntime } from '@/platform/desktop/runtime'
+import { tAppArtwork } from '@/i18n/appArtwork'
 
 let lastHistoryId = 0
 function historyIdSeq(now: number): number {
@@ -44,14 +45,14 @@ export const usePromptHistoryStore = defineStore('promptHistory', () => {
       const raw = await repository.readRecentHistory(abort.signal, 12)
       if (current()) history.value = parseArtworkRecords(raw)
     } catch {
-      if (current()) historyError.value = '最近作品暂时无法读取，请重试。'
+      if (current()) historyError.value = tAppArtwork('historyLoadFailed')
     } finally { if (current()) { historyLoading.value = false; controller = undefined } }
   }
 
   async function readHistoryEntry(id: string | number) {
     const repository = artworkRepository, session = imageMediaSession()
     const entry = await repository.readArtwork(id)
-    if (repository !== artworkRepository || session !== imageMediaSession()) throw new Error('作品库连接已变化，请重新读取')
+    if (repository !== artworkRepository || session !== imageMediaSession()) throw new Error(tAppArtwork('historySourceChanged'))
     return entry
   }
 

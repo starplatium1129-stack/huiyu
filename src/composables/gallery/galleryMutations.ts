@@ -18,6 +18,7 @@ import { formatA1111Parameters, injectPngMetadata } from '@/utils/pngMetadata';
 import { imageFormat } from '@/utils/imageMedia';
 import { buildStoreZip, type ZipStoreEntry } from '@/utils/zipStore';
 import type { useGalleryWorkspace } from './useGalleryWorkspace';
+import { tComposablesGallery } from '@/i18n/composablesGallery';
 type Context = Pick<ReturnType<typeof useGalleryWorkspace>, "showToast" | "deleting" | "deletingIds" | "viewerIndex" | "visible" | "indexOf" | "history" | "projects" | "releaseCardResources" | "pendingDeleteId" | "closeViewer" | "openViewer" | "bulkDeleting" | "selectedIds" | "loadGalleryStorage"> & {
     onDeleted?: (ids: Array<string | number>) => void;
     isCurrentView?: () => boolean;
@@ -100,7 +101,7 @@ export async function toggleFavoriteAction(ctx: Pick<Context, 'history' | 'showT
             const result = await source.repository.patchArtwork(item.id, { favorite: desired });
             if (!source.isCurrent()) return;
             if (!result.updated)
-                throw new Error('没找到这幅作品，收藏没能保存');
+                throw new Error(tComposablesGallery('gmNotFoundFavorite'));
             currentWrite.confirmed = desired;
             currentWrite.unconfirmed = false;
             recordGalleryMutation(ctx.history, item.id, { favorite: desired });
@@ -112,7 +113,7 @@ export async function toggleFavoriteAction(ctx: Pick<Context, 'history' | 'showT
             if (currentWrite.unconfirmed) {
                 // An older confirmed value is not a rollback target after a lost
                 // commit. Re-read only for the latest click; never replay its write.
-                ctx.showToast('收藏结果尚未确认，请以重新读取的作品册为准，核对后再操作', 'warning');
+                ctx.showToast(tComposablesGallery('gmFavoriteUnconfirmed'), 'warning');
                 if (revision === currentWrite.revision) {
                     clearIntent();
                     await ctx.loadGalleryStorage();
@@ -121,7 +122,7 @@ export async function toggleFavoriteAction(ctx: Pick<Context, 'history' | 'showT
                 clearIntent();
                 updateFavorite(currentWrite.confirmed);
             }
-            if (!currentWrite.unconfirmed) ctx.showToast(storageWriteMessage(error, '收藏状态'), 'error');
+            if (!currentWrite.unconfirmed) ctx.showToast(storageWriteMessage(error, tComposablesGallery('gmFavoriteField')), 'error');
         }
         finally {
             if (revision === currentWrite.revision) {
@@ -151,7 +152,7 @@ export async function confirmDeleteAction(ctx: Context, item: ArtworkRecord): Pr
         const result = await source.repository.softDeleteArtwork(item.id);
         if (!source.isCurrent()) return;
         if (!result.deleted) {
-            showToast('这幅作品已不在作品册，请刷新后重试', 'warning');
+            showToast(tComposablesGallery('gmMissingFromLibrary'), 'warning');
             return;
         }
         removeConfirmedArtworks(ctx, [item.id], source);
@@ -162,8 +163,8 @@ export async function confirmDeleteAction(ctx: Context, item: ArtworkRecord): Pr
             else
                 openViewer(Math.min(Math.max(removedIndex, 0), visible.value.length - 1));
         }
-        showToast('已移入回收站，30 天内可撤销', 'info', 5000, {
-            label: '撤销',
+        showToast(tComposablesGallery('gmMovedToTrash'), 'info', 5000, {
+            label: tComposablesGallery('gmUndo'),
             onClick: () => { void undoDeleteAction(ctx, item, source); },
         });
         if (paged) await ctx.loadGalleryStorage();
@@ -172,10 +173,10 @@ export async function confirmDeleteAction(ctx: Context, item: ArtworkRecord): Pr
         if (!source.isCurrent()) return;
         console.warn('delete artwork failed', e);
         if (e instanceof ArtworkMutationUnconfirmedError) {
-            showToast('移入回收站的结果尚未确认，请核对重新读取的作品册和回收站，不要重复删除', 'warning');
+            showToast(tComposablesGallery('gmTrashUnconfirmed'), 'warning');
             if (ctx.isCurrentView?.() !== false) await ctx.loadGalleryStorage();
         } else if (e instanceof ArtworkTrashConflictError) showToast(e.message, 'warning');
-        else showToast('删除失败，请重试');
+        else showToast(tComposablesGallery('gmDeleteFailed'));
     }
     finally {
         source.release();
@@ -197,9 +198,9 @@ export async function bulkDeleteAction(ctx: Context): Promise<void> {
     let conflicts = 0;
     try {
         const ok = await confirmAction({
-            title: `把 ${ids.length} 幅作品移入回收站？`,
-            message: '保存完成后，作品会从展墙移入回收站。原图保留 30 天，可在提示里一键撤销。',
-            confirmLabel: '移入回收站',
+            title: tComposablesGallery('gmBulkDeleteTitle', { count: ids.length }),
+            message: tComposablesGallery('gmBulkDeleteMsg'),
+            confirmLabel: tComposablesGallery('gmMoveToTrash'),
             danger: true,
         });
         if (!ok || !source.isCurrent() || ctx.isCurrentView?.() === false)
@@ -236,23 +237,23 @@ export async function bulkDeleteAction(ctx: Context): Promise<void> {
         if (!source.isCurrent()) return;
         if (conflicts) {
             const outcomes: string[] = [];
-            if (done) outcomes.push(`${done} 幅已移入回收站`);
-            if (conflicts) outcomes.push(`${conflicts} 幅所在批次因同编号冲突未删除，请先核对；现有作品与回收站快照均保留`);
-            if (failed.length) outcomes.push(`${failed.length} 幅未确认成功，请重新读取后重试`);
+            if (done) outcomes.push(tComposablesGallery('gmBulkMoved', { count: done }));
+            if (conflicts) outcomes.push(tComposablesGallery('gmBulkConflict', { count: conflicts }));
+            if (failed.length) outcomes.push(tComposablesGallery('gmBulkFailed', { count: failed.length }));
             const undoIds = Object.freeze(confirmed.slice());
             showToast(outcomes.join('；'), 'warning', 5000, done ? {
-                label: '撤销',
+                label: tComposablesGallery('gmUndo'),
                 onClick: () => { void undoBulkDeleteAction(ctx, [...undoIds], source); },
             } : undefined);
         }
         else if (failed.length) {
             showToast(done
-                ? `${done} 幅已移入回收站，${failed.length} 幅未确认成功，请重新读取后重试`
-                : `尚未确认作品已移入回收站，请重新读取后重试`, 'warning', 5000);
+                ? tComposablesGallery('gmBulkPartial', { done, failed: failed.length })
+                : tComposablesGallery('gmBulkNone'), 'warning', 5000);
         }
         else {
-            showToast(`${done} 幅已移入回收站，30 天内可撤销`, 'info', 6000, {
-                label: '撤销',
+            showToast(tComposablesGallery('gmBulkMovedUndo', { count: done }), 'info', 6000, {
+                label: tComposablesGallery('gmUndo'),
                 onClick: () => { void undoBulkDeleteAction(ctx, ids, source); },
             });
         }
@@ -294,11 +295,11 @@ async function undoBulkDeleteAction(ctx: Context, ids: (string | number)[], sour
     if (!source.isCurrent()) return;
     await loadGalleryStorage();
     const outcomes: string[] = [];
-    if (restored) outcomes.push(`已把 ${restored} 幅放回展墙`);
-    if (missingImages) outcomes.push(`${missingImages} 幅原图已缺失，无法完整恢复；回收站快照仍保留`);
-    if (missingEntries) outcomes.push(`${missingEntries} 幅已不在回收站`);
-    if (conflicts) outcomes.push(`${conflicts} 幅已有同编号作品，请先核对；现有作品与回收站快照均保留`);
-    if (unconfirmed) outcomes.push(`${unconfirmed} 幅恢复尚未确认，请重新查看回收站后重试`);
+    if (restored) outcomes.push(tComposablesGallery('gmUndoRestored', { count: restored }));
+    if (missingImages) outcomes.push(tComposablesGallery('gmUndoMissingImg', { count: missingImages }));
+    if (missingEntries) outcomes.push(tComposablesGallery('gmUndoGone', { count: missingEntries }));
+    if (conflicts) outcomes.push(tComposablesGallery('gmUndoConflict', { count: conflicts }));
+    if (unconfirmed) outcomes.push(tComposablesGallery('gmUndoUnconfirmed', { count: unconfirmed }));
     showToast(outcomes.join('；'), restored === requested.length ? 'success' : 'warning');
 }
 async function undoDeleteAction(ctx: Context, item: ArtworkRecord, source: ReturnType<typeof captureGallerySource>): Promise<void> {
@@ -309,21 +310,21 @@ async function undoDeleteAction(ctx: Context, item: ArtworkRecord, source: Retur
         if (!source.isCurrent()) return;
         if (!result.restored) {
             showToast(result.missingImageIds?.length
-                ? '原图已缺失，无法完整恢复；回收站快照仍保留'
-                : '这条作品已不在回收站，无法恢复', 'warning');
+                ? tComposablesGallery('gmMissingOriginalSingle')
+                : tComposablesGallery('gmGoneSingle'), 'warning');
             return;
         }
         await loadGalleryStorage();
-        showToast('已恢复到作品册');
+        showToast(tComposablesGallery('gmRestoredLibrary'));
     }
     catch (e) {
         if (!source.isCurrent()) return;
         console.warn('restore artwork failed', e);
         if (e instanceof ArtworkMutationUnconfirmedError) {
-            showToast('恢复结果尚未确认，正在重新读取；请核对作品册和回收站后再操作', 'warning');
+            showToast(tComposablesGallery('gmRestoreUnconfirmed'), 'warning');
             await loadGalleryStorage();
         } else if (e instanceof ArtworkTrashConflictError) showToast(e.message, 'warning');
-        else showToast('恢复失败，请重试');
+        else showToast(tComposablesGallery('gmRestoreFailed'));
     }
 }
 
@@ -372,7 +373,7 @@ export function useGalleryTrash({ trashMode, trashItems, trashBusy, showToast, l
             entriesSource = source;
             trashItems.value = entries;
         } catch (e) {
-            if (current()) trashError.value = '暂时无法读取回收站，请重新读取。';
+            if (current()) trashError.value = tComposablesGallery('gmTrashReadFailed');
             console.warn('[gallery] load trash failed', e);
         } finally {
             source.release();
@@ -391,23 +392,23 @@ export function useGalleryTrash({ trashMode, trashItems, trashBusy, showToast, l
             if (result.restored) {
                 // A list started before this restore must not republish the removed entry.
                 restoreVersion++;
-                showToast('已恢复，放回展墙', 'success');
+                showToast(tComposablesGallery('gmRestoredWall'), 'success');
                 trashItems.value = trashItems.value.filter(entry => artworkIdKey(entry.id) !== artworkIdKey(id));
                 await loadGalleryStorage();
             } else {
                 showToast(result.missingImageIds?.length
-                    ? '原图已缺失，无法完整恢复；回收站快照仍保留'
-                    : '这条作品已不在回收站，无法恢复', 'warning');
+                    ? tComposablesGallery('gmMissingOriginalSingle')
+                    : tComposablesGallery('gmGoneSingle'), 'warning');
                 await loadTrash();
             }
         } catch (e) {
             if (!source.isCurrent()) return;
             console.warn('[gallery] restore trash failed', e);
             if (e instanceof ArtworkMutationUnconfirmedError) {
-                showToast('恢复结果尚未确认，正在重新读取；请核对展墙和回收站后再操作', 'warning');
+                showToast(tComposablesGallery('gmRestoreTrashUnconfirmed'), 'warning');
                 restoreVersion++;
                 await Promise.all([loadGalleryStorage(), loadTrash()]);
-            } else showToast(e instanceof ArtworkTrashConflictError ? e.message : '恢复失败，请重试', 'warning');
+            } else showToast(e instanceof ArtworkTrashConflictError ? e.message : tComposablesGallery('gmRestoreFailed'), 'warning');
         } finally {
             trashBusy.value = null;
         }
@@ -423,9 +424,9 @@ export function useGalleryTrash({ trashMode, trashItems, trashBusy, showToast, l
         let accepted = false;
         try {
             const confirmed = await confirmAction({
-                title: `清空回收站中的 ${entries.length} 幅作品？`,
-                message: '清空后无法从回收站恢复。仍在其他作品或草稿中使用的图片会保留。',
-                confirmLabel: '永久清空', danger: true,
+                title: tComposablesGallery('gmClearTrashTitle', { count: entries.length }),
+                message: tComposablesGallery('gmClearTrashMsg'),
+                confirmLabel: tComposablesGallery('gmClearTrashConfirm'), danger: true,
             });
             if (!confirmed || !source.isCurrent() || disposed || !active || !trashMode.value || revision !== viewRevision) return;
             accepted = true;
@@ -433,11 +434,11 @@ export function useGalleryTrash({ trashMode, trashItems, trashBusy, showToast, l
             restoreVersion++;
             const { purged } = await source.repository.purgeTrash(entries);
             if (!source.isCurrent()) return;
-            showToast(purged ? `已永久清理 ${purged} 幅回收站作品` : '回收站已变化，未删除新的作品', purged ? 'success' : 'info');
+            showToast(purged ? tComposablesGallery('gmPurgedCount', { count: purged }) : tComposablesGallery('gmPurgedNone'), purged ? 'success' : 'info');
         } catch (error) {
             if (!source.isCurrent()) return;
             console.warn('[gallery] clear trash failed', error);
-            showToast('清理未完成，请重新查看回收站后重试', 'warning');
+            showToast(tComposablesGallery('gmPurgeIncomplete'), 'warning');
         } finally {
             trashClearing.value = false;
             if (accepted || !source.isCurrent() || revision !== viewRevision) await loadTrash();
@@ -538,7 +539,7 @@ export function useGalleryExports({ current, visible, history, selectedIds, stam
     async function copyPrompt() {
         const item = current.value;
         if (!item?.prompt) return false;
-        return await showCopyResult(copyText(item.prompt), 'Prompt 已复制') && !disposed && viewActive && current.value?.id === item.id;
+        return await showCopyResult(copyText(item.prompt), tComposablesGallery('gmPromptCopied')) && !disposed && viewActive && current.value?.id === item.id;
     }
 
     async function prepareArtworkDownload(
@@ -551,7 +552,7 @@ export function useGalleryExports({ current, visible, history, selectedIds, stam
         if (item._gallerySummary) {
             const complete = await repository.readArtwork(item.id, signal);
             check();
-            if (!complete) throw new Error('这幅作品已不在作品册');
+            if (!complete) throw new Error(tComposablesGallery('gmArtworkMissing'));
             item = { ...complete };
         }
         let rawBlob: Blob | null = null;
@@ -559,15 +560,15 @@ export function useGalleryExports({ current, visible, history, selectedIds, stam
         try { rawBlob = item.image_id ? await repository.getImage(String(item.image_id), signal) : null; }
         catch (error) {
             check();
-            readError = error instanceof Error ? error : new Error('原图暂时无法读取，请重试');
+            readError = error instanceof Error ? error : new Error(tComposablesGallery('gmOriginalUnread'));
         }
         check();
         if (!rawBlob) {
             const source = safeImageUrl(item.image_url) || (item.image_data?.startsWith('data:image/') ? item.image_data : '');
-            if (!source) throw readError ?? new Error('原图已丢失，无法下载；缩略图不能替代原图');
+            if (!source) throw readError ?? new Error(tComposablesGallery('gmOriginalLost'));
             const response = await runtimeFetch(source, { signal: AbortSignal.any([signal, AbortSignal.timeout(30_000)]) });
             check();
-            if (!response.ok) throw new Error(`原图读取失败（${response.status}），请稍后重试`);
+            if (!response.ok) throw new Error(tComposablesGallery('gmOriginalHttpFail', { status: response.status }));
             rawBlob = await response.blob();
         }
         check();
@@ -613,7 +614,7 @@ export function useGalleryExports({ current, visible, history, selectedIds, stam
         function checkSource() {
             if (!controller.signal.aborted && (repository !== artworkRepository || session !== imageMediaSession())) {
                 sourceChanged = true;
-                controller.abort(new Error('图片连接已变化，请重新下载原图'));
+                controller.abort(new Error(tComposablesGallery('gmConnChangedRedownload')));
             }
         }
         const stopRuntime = onRuntimeChange(checkSource);
@@ -623,29 +624,29 @@ export function useGalleryExports({ current, visible, history, selectedIds, stam
         try {
             check();
             const prepared = await prepareArtworkDownload(selected, repository, check, controller.signal);
-            const detail = prepared.metadataWritten ? '（已嵌入生成参数）' : '（保留原始格式）';
+            const detail = prepared.metadataWritten ? tComposablesGallery('gmMetaEmbedded') : tComposablesGallery('gmMetaOriginal');
             check();
             if (desktop) {
                 try {
                     const result = await desktop.saveImage({ data: prepared.data, name: prepared.fileName });
                     if (!canNotify()) return;
-                    if (result.saved) showToast(`已保存到 ${result.filePath || '所选位置'}${detail}`);
-                    else if (result.error) showToast(`保存失败：${result.error}`, 'warning');
+                    if (result.saved) showToast(tComposablesGallery('gmSavedToPath', { path: result.filePath || tComposablesGallery('gmSelectedLocation'), detail }));
+                    else if (result.error) showToast(tComposablesGallery('gmSaveFailed', { error: result.error }), 'warning');
                     return;
                 } catch {
                     checkSource();
                     if (controller.signal.aborted) {
-                        if (canNotify() && sourceChanged) showToast('本机保存回执尚未确认；图片连接已变化，请先核对所选位置', 'warning');
+                        if (canNotify() && sourceChanged) showToast(tComposablesGallery('gmDesktopSaveUnconfirmed'), 'warning');
                         return;
                     }
                 }
             }
             check();
             triggerBlobDownload(new Blob([prepared.data as Uint8Array<ArrayBuffer>], { type: prepared.mime }), prepared.fileName, controller.signal);
-            showToast(`已发起原图下载${detail}`);
+            showToast(tComposablesGallery('gmDownloadStarted', { detail }));
         } catch (error) {
             if (canNotify() && (!controller.signal.aborted || sourceChanged))
-                showToast(error instanceof Error ? error.message : '原图下载失败，请重试', 'warning');
+                showToast(error instanceof Error ? error.message : tComposablesGallery('gmDownloadFailed'), 'warning');
         } finally {
             stopRuntime(); stopResources();
             if (downloadController === controller) downloadController = null;
@@ -694,7 +695,7 @@ export function useGalleryExports({ current, visible, history, selectedIds, stam
         function checkSource() {
             if (!controller.signal.aborted && (repository !== artworkRepository || session !== imageMediaSession())) {
                 sourceChanged = true;
-                controller.abort(new Error('图片连接已变化，批量下载已停止'));
+                controller.abort(new Error(tComposablesGallery('gmConnChangedBulkStop')));
             }
         }
         const stopRuntime = onRuntimeChange(checkSource);
@@ -712,12 +713,12 @@ export function useGalleryExports({ current, visible, history, selectedIds, stam
                 const picked = await desktop.pickExportDirectory();
                 check();
                 if (!picked.picked) {
-                    if (picked.error && canNotify()) showToast(`选择导出文件夹失败：${picked.error}`, 'warning');
+                    if (picked.error && canNotify()) showToast(tComposablesGallery('gmPickDirFailed', { error: picked.error }), 'warning');
                     return;
                 }
-                if (!picked.token) throw new Error('未获得导出目录授权凭证，请重试');
+                if (!picked.token) throw new Error(tComposablesGallery('gmNoDirToken'));
                 exportToken = picked.token;
-                desktopDirPath = picked.dirPath || '所选文件夹';
+                desktopDirPath = picked.dirPath || tComposablesGallery('gmSelectedFolder');
             } else if (!desktop && typeof window !== 'undefined') {
                 const picker = (window as Window & { showDirectoryPicker?: (opts?: { mode?: string }) => Promise<WritableDirectoryHandle> }).showDirectoryPicker;
                 if (typeof picker === 'function') {
@@ -746,7 +747,7 @@ export function useGalleryExports({ current, visible, history, selectedIds, stam
                     if (exportToken && desktop?.saveImageToExportDir) {
                         const result = await desktop.saveImageToExportDir({ token: exportToken, data: prepared.data, name: prepared.fileName });
                         check();
-                        if (!result.saved) throw new Error(result.error || '保存失败');
+                        if (!result.saved) throw new Error(result.error || tComposablesGallery('gmSaveFailedShort'));
                         savedCount++;
                     } else if (dirHandle) {
                         const fileName = uniqueDirectoryFileName(prepared.fileName, usedBrowserNames);
@@ -772,7 +773,7 @@ export function useGalleryExports({ current, visible, history, selectedIds, stam
 
             check();
             if (!savedCount) {
-                if (canNotify()) showToast('选中的作品原图暂时都无法读取，未导出任何文件', 'warning');
+                if (canNotify()) showToast(tComposablesGallery('gmBulkAllFailed'), 'warning');
                 return;
             }
 
@@ -782,8 +783,8 @@ export function useGalleryExports({ current, visible, history, selectedIds, stam
                 if (canNotify()) {
                     showToast(
                         failedCount
-                            ? `已打包下载 ${savedCount} 幅原图（${failedCount} 幅原图缺失已跳过）`
-                            : `已打包下载 ${savedCount} 幅原图`,
+                            ? tComposablesGallery('gmZipDoneSkipped', { saved: savedCount, failed: failedCount })
+                            : tComposablesGallery('gmZipDone', { saved: savedCount }),
                         failedCount ? 'warning' : 'success',
                     );
                 }
@@ -791,17 +792,17 @@ export function useGalleryExports({ current, visible, history, selectedIds, stam
             }
 
             if (canNotify()) {
-                const target = desktopDirPath ? `到 ${desktopDirPath}` : '到所选文件夹';
+                const target = desktopDirPath ? tComposablesGallery('gmExportTarget', { path: desktopDirPath }) : tComposablesGallery('gmExportTargetDefault');
                 showToast(
                     failedCount
-                        ? `已导出 ${savedCount} 幅原图${target}（${failedCount} 幅原图缺失已跳过）`
-                        : `已导出 ${savedCount} 幅原图${target}`,
+                        ? tComposablesGallery('gmExportDoneSkipped', { saved: savedCount, target, failed: failedCount })
+                        : tComposablesGallery('gmExportDone', { saved: savedCount, target }),
                     failedCount ? 'warning' : 'success',
                 );
             }
         } catch (error) {
             if (canNotify() && (!controller.signal.aborted || sourceChanged)) {
-                showToast(error instanceof Error ? error.message : '批量下载失败，请重试', 'warning');
+                showToast(error instanceof Error ? error.message : tComposablesGallery('gmBulkDownloadFailed'), 'warning');
             }
         } finally {
             if (exportToken) {

@@ -2,15 +2,16 @@ import type { ArtworkRecord } from '@/types/artwork'
 import { kreaStyleSnapshot, readKreaStyles, describeKreaStyles } from './kreaStyleSelection'
 import { KREA_STYLE_RECIPES, findStyleRecipe } from '@/config/kreaStyleRecipes'
 import type { KreaStyleLoraSelection } from '@/types/generation'
+import { tUtilsDrawing, type UtilsDrawingMessageKey } from '../i18n/utilsDrawing.ts'
 
 type ScalarFields = Partial<Record<'engine' | 'model' | 'seed' | 'size' | 'steps' | 'cfg' | 'sampler' | 'scheduler' | 'lora' | 'styleLoraId' | 'kreaStyleRecipeId' | 'hiresFix' | 'hiresScale' | 'hiresDenoise' | 'faceDetailer' | 'prompt' | 'negative', string | number | boolean | null>>
 export type RecipeSnapshot = ScalarFields & { styleLoraStrength?: number; styleLoras?: readonly KreaStyleLoraSelection[] }
 export interface RecipeRestoreReport { title: string; notes: string[]; original?: RecipeSnapshot }
-const fields: Array<[keyof ScalarFields, string]> = [
-  ['engine', '引擎'], ['model', '底模'], ['seed', '种子'], ['size', '画幅'], ['steps', '步数'], ['cfg', 'CFG'],
-  ['sampler', '采样器'], ['scheduler', '调度器'], ['lora', '角色 LoRA'], ['styleLoraId', '风格 LoRA'], ['kreaStyleRecipeId', '画风配方'],
-  ['hiresFix', '高清修复'], ['hiresScale', '放大倍数'], ['hiresDenoise', '重绘幅度'], ['faceDetailer', '脸部修复'],
-  ['prompt', '正向提示词'], ['negative', '负向提示词'],
+const fields: Array<[keyof ScalarFields, UtilsDrawingMessageKey | null, string?]> = [
+  ['engine', 'cmpEngine'], ['model', 'cmpModel'], ['seed', 'cmpSeed'], ['size', 'cmpSize'], ['steps', 'cmpSteps'], ['cfg', null, 'CFG'],
+  ['sampler', 'cmpSampler'], ['scheduler', 'cmpScheduler'], ['lora', 'cmpLora'], ['styleLoraId', 'cmpStyleLora'], ['kreaStyleRecipeId', 'cmpStyleRecipe'],
+  ['hiresFix', 'cmpHiresFix'], ['hiresScale', 'cmpHiresScale'], ['hiresDenoise', 'cmpHiresDenoise'], ['faceDetailer', 'cmpFaceDetailer'],
+  ['prompt', 'cmpPrompt'], ['negative', 'cmpNegative'],
 ]
 /** Keep generation facts only; image data, current defaults and editable records never enter the report. */
 export function snapshotHistoricalRecipe(record: ArtworkRecord): RecipeSnapshot {
@@ -35,16 +36,17 @@ export function snapshotHistoricalRecipe(record: ArtworkRecord): RecipeSnapshot 
 }
 function valueText(key: keyof ScalarFields, source: RecipeSnapshot | null, historical: boolean): string {
   const value = source?.[key]
-  if (value === undefined) return historical ? '未记录' : '未就绪'
-  if (key === 'kreaStyleRecipeId') return findStyleRecipe(KREA_STYLE_RECIPES, String(value))?.name ?? (value || '跟随场景').toString()
-  if (value === null || value === '') return key === 'negative' ? '空' : '无'
-  if (typeof value === 'boolean') return value ? '开启' : '关闭'
-  if (key === 'seed' && Number(value) < 0) return '随机'
-  if (key === 'styleLoraId') return describeKreaStyles(readKreaStyles(source)) || '无'
+  if (value === undefined) return historical ? tUtilsDrawing('cmpUnrecorded') : tUtilsDrawing('cmpNotReady')
+  if (key === 'kreaStyleRecipeId') return findStyleRecipe(KREA_STYLE_RECIPES, String(value))?.name ?? (value || tUtilsDrawing('cmpFollowScene')).toString()
+  if (value === null || value === '') return key === 'negative' ? tUtilsDrawing('cmpEmpty') : tUtilsDrawing('cmpNone')
+  if (typeof value === 'boolean') return value ? tUtilsDrawing('cmpOn') : tUtilsDrawing('cmpOff')
+  if (key === 'seed' && Number(value) < 0) return tUtilsDrawing('cmpRandom')
+  if (key === 'styleLoraId') return describeKreaStyles(readKreaStyles(source)) || tUtilsDrawing('cmpNone')
   return String(value)
 }
 export function compareRecipes(original: RecipeSnapshot, current: RecipeSnapshot | null) {
-  return fields.map(([key, label]) => {
+  return fields.map(([key, labelKey, literalLabel]) => {
+    const label = labelKey ? tUtilsDrawing(labelKey) : (literalLabel ?? key)
     const before = original[key], after = current?.[key]
     const numeric = ['seed', 'steps', 'cfg', 'hiresScale', 'hiresDenoise'].includes(key)
     const equal = key === 'styleLoraId'

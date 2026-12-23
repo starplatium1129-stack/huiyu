@@ -98,7 +98,7 @@ export async function galleryOriginal(
   const work = await repository.readArtwork(id, signal)
   if (!work) throw new Error(projectAssetsUiText('workMissing'))
   const base = {
-    title: work.sceneTitle || work.subject || work.scene || '作品原图',
+    title: work.sceneTitle || work.subject || work.scene || '作品原图', // i18n-ignore: persisted StudioAssetImport fallback title
     kind,
     source: { kind: 'artwork' as const, artworkId: work.id },
   }

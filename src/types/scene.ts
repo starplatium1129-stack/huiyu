@@ -35,6 +35,15 @@ export interface Scene {
 // Shared scene contract: keep independent of frontend runtime modules.
 export type BlueprintCompositionIntent = 'single' | 'group' | 'triptych'
 
+/** Normalized [y1, x1, y2, x2] bounding box in 0..1 canvas space (matches MOSS yxyx order). */
+export type NormalizedBox = [number, number, number, number]
+
+/** Optional foreground/midground prop anchor rendered as a MOSS `label: 'object'` region. */
+export interface BlueprintMossObject {
+  caption: string
+  bbox: NormalizedBox
+}
+
 export interface SceneBlueprint {
   generatedRecipe?: import('./prompt').GeneratedRecipe
   compositionIntent?: BlueprintCompositionIntent
@@ -84,6 +93,10 @@ export interface SceneBlueprint {
    *  iconic=名场面 / daily=日常生活 / special_nsfw=特殊NSFW。
    *  不作为可选场景、衣装绑定的类别配额。 */
   coverageTags?: string[]
+  /** 可选：MOSS 单人场景主角色归一化位置框 [y1, x1, y2, x2]（0..1），与 mossObjects 搭配使用。 */
+  mossCharacterBox?: NormalizedBox
+  /** 可选：MOSS 场景前景/中景具象道具区域框（仅 MOSS 布局模式生效，Anima/Krea 自动忽略）。 */
+  mossObjects?: BlueprintMossObject[]
 }
 
 /** Stable provenance shared by drawing drafts, artworks and storyboard rows. */

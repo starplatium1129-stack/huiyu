@@ -416,6 +416,10 @@ function lifecycleChunks(root: string) {
           [SCENE]:'scene-browser',[LORA]:'lora-browser'})[route]!)
         continue
       }
+      // Feature i18n catalogs that are not imported by the app shell (MAIN/FRAME/LAYOUT)
+      // must not be merged into shell-foundation/shell-controls/shell-room merely because
+      // HomeView and another lazy surface share a dictionary file.
+      if (id.includes('/src/i18n/') && !(owner & (MAIN | FRAME | LAYOUT))) continue
       if (owner & ASSISTANT) result.set(id, 'shell-foundation')
       else if (owner & MAIN) result.set(id, owner & ROOM ? 'shell-core' : owner & (LIB | OTHER) ? 'shell-navigation' : 'shell-start')
       else if (owner & ROOM) result.set(id, owner & LIB ? 'shell-controls' : 'shell-room')
@@ -593,7 +597,7 @@ export default defineConfig(async ({ mode }): Promise<UserConfig> => {
           includeDependenciesRecursively: false,
           experimentalInlineCommonChunks: {
             maxSize: 8 * 1024,
-            exclude: /\.(css|scss|sass|less|styl|stylus|pcss|postcss|sss)(\?|$)/,
+            exclude: /\.(css|scss|sass|less|styl|stylus|pcss|postcss|sss)(\?|$)|[\\/]src[\\/]i18n[\\/]/,
           },
           groups: [
             { name: 'vendor', test: (id: string) => id === RUNTIME_MODULE_ID || id.includes('vite/preload-helper') || /[\\/]node_modules[\\/](?:@vue[\\/]|vue[\\/]|vue-router[\\/]|pinia[\\/])/.test(id), priority: 110 },

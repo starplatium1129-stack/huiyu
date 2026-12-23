@@ -42,6 +42,7 @@ const messages = {
   changes: "{value1}{value2}变化",
   stepsValue: "{steps} 步",
   styleValue: "风格 · {styleText}",
+  compareFilename: "绘遇-对比-{side}-{suffix}.png",
 } as const
 
 export type DrawingComparisonMessageKey = keyof typeof messages

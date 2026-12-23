@@ -3,6 +3,7 @@ import { registerMaintenanceParticipant } from '../platform/maintenanceParticipa
 import { profileLocalStorage as localStorage, flushProfileWrites } from '../platform/web/profileStorage.ts'
 import { ref } from 'vue'
 import { CHAT_API_VENDOR_IDS } from '../config/chatProviderIdentity.ts'
+import { tUtilsChatCompanion } from '../i18n/utilsChatCompanion.ts'
 
 const session = new Map<string, string>()
 const writes = new Map<string, Promise<void>>()
@@ -16,7 +17,7 @@ export function createChatCredentials() {
   const bridge = getDesktopCapabilities()
   function requireBridge() {
     if (!bridge?.readChatCredential || !bridge.writeChatCredential) {
-      throw new Error('当前桌面版本不支持安全凭据，请更新后重试；原配置已保留。')
+      throw new Error(tUtilsChatCompanion('desktopNoSecureCreds'))
     }
     return { read: bridge.readChatCredential.bind(bridge), write: bridge.writeChatCredential.bind(bridge) }
   }
@@ -24,16 +25,16 @@ export function createChatCredentials() {
     if (bridge) {
       const secure = requireBridge()
       await secure.write(endpoint, secret)
-      if ((await secure.read(endpoint) || '') !== secret) throw new Error('安全凭据读回验证失败；原配置已保留。')
+      if ((await secure.read(endpoint) || '') !== secret) throw new Error(tUtilsChatCompanion('secureCredVerifyFailed'))
     } else {
       if (secret) session.set(endpoint, secret)
       else session.delete(endpoint)
-      if ((session.get(endpoint) || '') !== secret) throw new Error('会话凭据保存失败。')
+      if ((session.get(endpoint) || '') !== secret) throw new Error(tUtilsChatCompanion('sessionCredSaveFailed'))
     }
   }
   async function locked<T>(endpoint: string, action: () => Promise<T>): Promise<T> {
     if (navigator.locks?.request) return navigator.locks.request(`huiyu-chat-credential:${endpoint.replace(/\/+$/, '')}`, action)
-    if (bridge) throw new Error('此桌面环境不支持安全迁移锁，原配置已保留，请更新后重试。')
+    if (bridge) throw new Error(tUtilsChatCompanion('desktopNoMigrationLock'))
     return action()
   }
   async function save(endpoint: string, secret: string, commit?: () => void) {

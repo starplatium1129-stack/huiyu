@@ -5,6 +5,7 @@ import {
   emptyChatMemoryState as emptyState, normalizeChatMemoryState as normalizeState,
   mergeChatMemoryStates as mergeStates, type ChatMemoryState,
 } from './chatMemoryCore.ts'
+import { tUtilsChatCompanion } from '../i18n/utilsChatCompanion.ts'
 export type { ChatMemoryCharacter, ChatMemoryItem, ChatMemoryState } from './chatMemoryCore.ts'
 export { rememberChatFact, editChatFact, removeChatFact, recallChatFacts } from './chatMemoryCore.ts'
 
@@ -29,7 +30,7 @@ export function loadChatMemoryState(): ChatMemoryState {
 
 function saveChatMemoryState(state: ChatMemoryState): void {
   const revision = Reflect.get(state, resetStamp)
-  if (revision !== undefined && revision !== chatResetRevision()) throw new Error('聊天内容已清空，旧记忆修改已停止。')
+  if (revision !== undefined && revision !== chatResetRevision()) throw new Error(tUtilsChatCompanion('chatClearedMemoryStopped'))
   assertStoredChatVersion(CHAT_MEMORY_KEY, 1)
   localStorage.setItem(CHAT_MEMORY_KEY, JSON.stringify(normalizeChatMemoryState(state)))
 }

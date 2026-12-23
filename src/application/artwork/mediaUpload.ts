@@ -5,10 +5,12 @@ export interface PendingMediaUpload {
   workspaceId: string
   principalId: string
 }
+import { tAppArtwork } from '../../i18n/appArtwork.ts'
+
 export class PendingMediaUploadError extends Error {
   readonly pending: Readonly<PendingMediaUpload>
   constructor(pending: PendingMediaUpload, cause: unknown) {
-    super(`图片上传结果尚未确认，请重试同一张图片（操作 ${pending.operationId}）`, { cause })
+    super(tAppArtwork('mediaUploadUnconfirmed', { operationId: pending.operationId }), { cause })
     this.name = 'PendingMediaUploadError'
     this.pending = Object.freeze({ ...pending })
   }

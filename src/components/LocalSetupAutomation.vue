@@ -197,7 +197,7 @@ watch(automation.error, async value => {
 })
 watch(automation.modelId, model => emit('model-selected', model), { immediate: true })
 watch([automation.busy, automation.completed], () => emit('phase', automation.busy.value ? 'preparing' : automation.completed.value ? 'ready' : 'selection'), { immediate: true })
-const recommendationMarker = '\u63a8\u8350'
+const recommendationMarker = '\u63a8\u8350' // i18n-ignore: backend label substring marker check, not rendered UI text
 const imageOptions = computed(() => automation.imageModels.value.toSorted((a, b) => Number(b.id === props.snapshot.recommendedModel) - Number(a.id === props.snapshot.recommendedModel))
   .map(model => ({ value: model.id, label: model.id === props.snapshot.recommendedModel && !model.label.includes(recommendationMarker) ? t('recommendedModel', { label: model.label }) : model.label })))
 const selectedImage = computed(() => automation.imageModels.value.find(model => model.id === automation.modelId.value))

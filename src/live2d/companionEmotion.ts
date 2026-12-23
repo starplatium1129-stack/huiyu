@@ -1,7 +1,14 @@
 import type { EmotionRuntimeConfig } from '../utils/emotionRuntime'
+import { tLive2dRuntime } from '../i18n/live2dRuntime'
 import type { Live2DAdapterProfile } from './adapterProfile'
 
-const MANUAL_EMOTIONS = { happy: '开心', gentle: '温柔', shy: '害羞', sad: '难过', serious: '认真' } as const
+const MANUAL_EMOTIONS = {
+  get happy() { return tLive2dRuntime('emotionHappy') },
+  get gentle() { return tLive2dRuntime('emotionGentle') },
+  get shy() { return tLive2dRuntime('emotionShy') },
+  get sad() { return tLive2dRuntime('emotionSad') },
+  get serious() { return tLive2dRuntime('emotionSerious') },
+} as const
 
 /** Parameter expressions stay separate from authored exp3 files used for outfits. */
 export function profileExpressionOptions(profile?: Live2DAdapterProfile): { id: string; label: string }[] {

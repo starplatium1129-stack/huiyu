@@ -3,6 +3,7 @@ import { characterArtEntry } from '@/platform/characterArtState'
 import { isLocalStudioHost } from '../platform/desktop/hostApi'
 import { forgetChatCard, listCompanionCharacterIds, registerCompanionCharacter } from './companionRegistry'
 import { loadChatCharacterProfiles } from './chatCardApi'
+import { tUtilsChatCompanion } from '../i18n/utilsChatCompanion.ts'
 
 export interface ChatCard {
   id: string
@@ -23,9 +24,9 @@ let profiles: Promise<Map<string, CatalogProfile>> | undefined
 let profilesOwner: string | undefined
 async function directoryRows(file: string) {
   const response = await runtimeFetch(`/data/${file}`, { signal: AbortSignal.timeout(5000) })
-  if (!response.ok) throw new Error('角色目录暂不可用')
+  if (!response.ok) throw new Error(tUtilsChatCompanion('charCatalogUnavailable'))
   const rows = await response.json()
-  if (!Array.isArray(rows)) throw new Error('角色目录格式错误')
+  if (!Array.isArray(rows)) throw new Error(tUtilsChatCompanion('charCatalogInvalidFormat'))
   return rows
 }
 const names = (value: unknown): string[] => Array.isArray(value) ? value.filter((name): name is string => typeof name === 'string') : []
@@ -68,13 +69,13 @@ function catalogProfiles() {
 function registerCard(card: ChatCard, owner: string, profiles?: ReadonlyMap<string, CatalogProfile>) {
   if (!card || !/^card-[a-f0-9]{64}$/.test(card.id) || typeof card.name !== 'string' || !card.name.trim()
     || typeof card.greeting !== 'string' || typeof card.description !== 'string'
-    || (card.avatarUrl !== '' && card.avatarUrl !== `/api/chat/cards/${card.id}/avatar`)) throw new Error('角色卡目录格式错误')
+    || (card.avatarUrl !== '' && card.avatarUrl !== `/api/chat/cards/${card.id}/avatar`)) throw new Error(tUtilsChatCompanion('cardCatalogInvalidFormat'))
   const catalogId = typeof card.catalogId === 'string' && /^[a-z0-9_-]{1,80}$/.test(card.catalogId) ? card.catalogId : undefined
   const customVoiceId = typeof card.voiceId === 'string' && /^[a-z0-9][a-z0-9_-]{0,63}$/.test(card.voiceId) ? card.voiceId : ''
   const voice = customVoiceId || (catalogId === 'roxy_migurdia' ? 'roxy' : '')
   const profile = catalogId ? profiles?.get(catalogId) : undefined
   const image = card.avatarUrl || (catalogId && characterArtEntry(catalogId)?.portraitUrl) || profile?.image || '/assets/logo.svg'
-  if (owner !== runtimeResourceIdentity()) throw new Error('工作区已切换，请重新打开角色卡')
+  if (owner !== runtimeResourceIdentity()) throw new Error(tUtilsChatCompanion('workspaceSwitchedReopenCard'))
   const rawGreetings = [
     ...(Array.isArray(card.greetings) ? card.greetings : []),
     card.greeting,
@@ -104,7 +105,7 @@ export async function loadChatCard(id: string): Promise<void> {
   if (!isLocalStudioHost() || !/^card-[a-f0-9]{64}$/.test(id)) return
   const owner = runtimeResourceIdentity()
   const response = await runtimeFetch(`/api/chat/cards?id=${encodeURIComponent(id)}`, { signal: AbortSignal.timeout(5000) })
-  if (!response.ok) throw new Error('未能读取当前角色卡')
+  if (!response.ok) throw new Error(tUtilsChatCompanion('readCurrentCardFailed'))
   const { cards } = await response.json()
   const card = Array.isArray(cards) && cards.find(card => card?.id === id)
   if (card) registerCard(card, owner, card.catalogId && !card.avatarUrl ? await catalogProfiles() : undefined)
@@ -128,9 +129,9 @@ export function loadChatCards(): Promise<void> {
   const previous = listCompanionCharacterIds().filter(id => id.startsWith('card-'))
   const current = (async () => {
     const response = await runtimeFetch('/api/chat/cards', { signal: AbortSignal.timeout(10000) })
-    if (!response.ok) throw new Error(`无法读取本机角色卡，请重试（HTTP ${response.status}）`)
+    if (!response.ok) throw new Error(tUtilsChatCompanion('readLocalCardsFailedHttp', { status: response.status }))
     const { cards } = await response.json()
-    if (!Array.isArray(cards)) throw new Error('本机角色卡目录格式错误')
+    if (!Array.isArray(cards)) throw new Error(tUtilsChatCompanion('localCardsInvalidFormat'))
     const directory = cards.some(card => typeof card?.catalogId === 'string') ? await catalogProfiles() : undefined
     const ids = new Set(cards.map(card => registerCard(card, owner, directory)))
     if (owner === runtimeResourceIdentity()) previous.forEach(id => { if (!ids.has(id)) forgetChatCard(id) })
@@ -144,7 +145,7 @@ export async function importChatCard(file: File, signal: AbortSignal) {
   data.append('file', file)
   const response = await runtimeFetch('/api/chat/cards', { method: 'POST', body: data, signal })
   const result = await response.json()
-  if (!response.ok) throw new Error(result.message || result.error?.message || (typeof result.error === 'string' && result.error) || `角色卡导入失败（HTTP ${response.status}）`)
+  if (!response.ok) throw new Error(result.message || result.error?.message || (typeof result.error === 'string' && result.error) || tUtilsChatCompanion('importCardFailedHttp', { status: response.status }))
   return registerCard(result.card, owner, result.card?.catalogId ? await catalogProfiles() : undefined)
 }
 

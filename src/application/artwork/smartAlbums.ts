@@ -1,4 +1,5 @@
 import { ARTWORK_PROJECT_TITLE_LIMIT, normalizeNewArtworkProject } from './projects.ts'
+import { tAppArtwork } from '../../i18n/appArtwork.ts'
 
 /** Saved metadata only. All fields combine with AND; tagMatch applies to tags. */
 export interface SmartAlbumRule {
@@ -25,20 +26,20 @@ export interface SmartAlbumRemoval { id: string; baseline: SmartAlbumFields }
 export class SmartAlbumConflictError extends Error {}
 
 function text(value: unknown, limit: number): string {
-  if (typeof value !== 'string' || value.trim().length > limit) throw new Error('智能画册条件无效')
+  if (typeof value !== 'string' || value.trim().length > limit) throw new Error(tAppArtwork('smartRuleInvalid'))
   return value.trim()
 }
 
 export function normalizeSmartAlbumRule(input: unknown): SmartAlbumRule {
-  if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('智能画册条件无效')
+  if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error(tAppArtwork('smartRuleInvalid'))
   const rule = input as Record<string, unknown>
   if (!Array.isArray(rule.tags) || rule.tags.length > 64
     || (rule.tagMatch !== 'all' && rule.tagMatch !== 'any') || typeof rule.favoriteOnly !== 'boolean') {
-    throw new Error('智能画册条件无效')
+    throw new Error(tAppArtwork('smartRuleInvalid'))
   }
   const tags = rule.tags.map(value => {
     const tag = text(value, 64)
-    if (!tag) throw new Error('智能画册标签不能为空')
+    if (!tag) throw new Error(tAppArtwork('smartTagEmpty'))
     return tag
   })
   return { characterId: text(rule.characterId, 200), tags: [...new Set(tags)],
@@ -52,7 +53,7 @@ export function parseSmartAlbumRule(input: unknown): SmartAlbumRule | null {
 
 function normalizeBaseline(input: unknown): SmartAlbumFields {
   if (!input || typeof input !== 'object' || Array.isArray(input) || typeof (input as SmartAlbumFields).title !== 'string') {
-    throw new Error('智能画册缺少有效的原始内容，请重新打开')
+    throw new Error(tAppArtwork('smartBaselineMissing'))
   }
   const baseline = input as SmartAlbumFields
   return { title: baseline.title, rule: normalizeSmartAlbumRule(baseline.rule) }
@@ -60,16 +61,16 @@ function normalizeBaseline(input: unknown): SmartAlbumFields {
 
 export function normalizeSmartAlbumDraft(input: SmartAlbumDraft): SmartAlbumDraft {
   if (!input || typeof input !== 'object' || Array.isArray(input) || (input.mode !== 'create' && input.mode !== 'edit')) {
-    throw new Error('智能画册保存方式无效')
+    throw new Error(tAppArtwork('smartSaveModeInvalid'))
   }
   // Existing portable/legacy IDs need not follow the new-project ID format.
   const project = input.mode === 'create' ? normalizeNewArtworkProject(input)
     : { id: typeof input.id === 'string' ? input.id.trim() : '', title: text(input.title, ARTWORK_PROJECT_TITLE_LIMIT) }
-  if (!project.id) throw new Error('画册编号无效')
-  if (!project.title) throw new Error('请填写画册名称')
+  if (!project.id) throw new Error(tAppArtwork('albumIdInvalid'))
+  if (!project.title) throw new Error(tAppArtwork('albumTitleRequired'))
   const fields = { id: project.id, title: project.title, rule: normalizeSmartAlbumRule(input.rule) }
   if (input.mode === 'create') {
-    if (Object.hasOwn(input, 'baseline')) throw new Error('新建智能画册不能携带编辑基线')
+    if (Object.hasOwn(input, 'baseline')) throw new Error(tAppArtwork('smartCreateHasBaseline'))
     return { ...fields, mode: 'create' }
   }
   return { ...fields, mode: 'edit', baseline: normalizeBaseline(input.baseline) }
@@ -77,7 +78,7 @@ export function normalizeSmartAlbumDraft(input: SmartAlbumDraft): SmartAlbumDraf
 
 export function normalizeSmartAlbumRemoval(input: SmartAlbumRemoval): SmartAlbumRemoval {
   if (!input || typeof input !== 'object' || Array.isArray(input) || typeof input.id !== 'string' || !input.id.trim()) {
-    throw new Error('画册编号无效')
+    throw new Error(tAppArtwork('albumIdInvalid'))
   }
   return { id: input.id.trim(), baseline: normalizeBaseline(input.baseline) }
 }
@@ -91,13 +92,13 @@ function matchesFields(current: Record<string, unknown>, fields: SmartAlbumField
 /** Returning false observes the desired state; it does not confirm an earlier operation. */
 export function shouldWriteSmartAlbum(current: Record<string, unknown> | null | undefined, draft: SmartAlbumDraft): boolean {
   if (!current) {
-    if (draft.mode === 'edit') throw new SmartAlbumConflictError('智能画册已被移除，当前输入已保留；请核对后另行新建')
+    if (draft.mode === 'edit') throw new SmartAlbumConflictError(tAppArtwork('smartDeleted'))
     return true
   }
-  if (!Object.hasOwn(current, 'smartRule')) throw new SmartAlbumConflictError('画册编号已被手动画册使用，当前输入已保留')
+  if (!Object.hasOwn(current, 'smartRule')) throw new SmartAlbumConflictError(tAppArtwork('smartIdUsedByManual'))
   if (matchesFields(current, draft)) return false
-  if (draft.mode === 'create') throw new SmartAlbumConflictError('画册编号已存在且内容不同，当前输入已保留；请核对后重新新建')
-  if (!matchesFields(current, draft.baseline)) throw new SmartAlbumConflictError('智能画册已在其他位置修改，当前输入已保留；请核对最新内容后重新打开')
+  if (draft.mode === 'create') throw new SmartAlbumConflictError(tAppArtwork('smartIdExistsDifferent'))
+  if (!matchesFields(current, draft.baseline)) throw new SmartAlbumConflictError(tAppArtwork('smartModifiedElsewhere'))
   return true
 }
 
@@ -105,7 +106,7 @@ export function shouldWriteSmartAlbum(current: Record<string, unknown> | null | 
 export function shouldDeleteSmartAlbum(current: Record<string, unknown> | null | undefined, removal: SmartAlbumRemoval): boolean {
   if (!current) return false
   if (!Object.hasOwn(current, 'smartRule') || !matchesFields(current, removal.baseline)) {
-    throw new SmartAlbumConflictError('画册内容已变化，请重新核对后移除')
+    throw new SmartAlbumConflictError(tAppArtwork('smartDeleteChanged'))
   }
   return true
 }

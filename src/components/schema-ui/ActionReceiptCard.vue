@@ -3,13 +3,18 @@ import { computed, useId } from 'vue'
 import { ProgressIndicator, ProgressRoot } from 'reka-ui'
 import { RouterLink } from 'vue-router'
 import type { UiActionReceipt, UiPlanStep } from '../../../types/uiSchema'
+import { tSchemaUi } from '@/i18n/schemaUi'
 
 const props = defineProps<{ receipt: UiActionReceipt; disabled?: boolean }>()
 const emit = defineEmits<{ confirm: []; cancel: []; retry: [] }>()
 const titleId = useId()
-const stepStates: Record<NonNullable<UiPlanStep['status']>, string> = {
-  waiting: '待执行', running: '执行中', succeeded: '已完成', failed: '失败', cancelled: '已取消',
-}
+const stepStates = computed((): Record<NonNullable<UiPlanStep['status']>, string> => ({
+  waiting: tSchemaUi('stepWaiting'),
+  running: tSchemaUi('stepRunning'),
+  succeeded: tSchemaUi('stepSucceeded'),
+  failed: tSchemaUi('stepFailed'),
+  cancelled: tSchemaUi('stepCancelled'),
+}))
 const progress = computed(() => {
   const value = props.receipt.phase === 'running' ? props.receipt.progress : undefined
   return typeof value === 'number' && Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : null
@@ -34,23 +39,23 @@ const result = computed(() => {
     </ol>
     <slot />
     <div v-if="receipt.phase === 'confirm'" class="receipt-actions">
-      <button class="btn btn-primary" type="button" :disabled="disabled" @click="emit('confirm')">{{ receipt.confirmLabel || '确认执行' }}</button>
-      <button class="btn btn-ghost" type="button" :disabled="disabled" @click="emit('cancel')">{{ receipt.cancelLabel || '取消' }}</button>
+      <button class="btn btn-primary" type="button" :disabled="disabled" @click="emit('confirm')">{{ receipt.confirmLabel || tSchemaUi('confirmAction') }}</button>
+      <button class="btn btn-ghost" type="button" :disabled="disabled" @click="emit('cancel')">{{ receipt.cancelLabel || tSchemaUi('cancel') }}</button>
     </div>
     <template v-else-if="receipt.phase === 'running'">
-      <ProgressRoot v-if="progress !== null" class="receipt-progress" :model-value="progress" aria-label="执行进度">
+      <ProgressRoot v-if="progress !== null" class="receipt-progress" :model-value="progress" :aria-label="tSchemaUi('progressAria')">
         <ProgressIndicator class="receipt-progress-value" :style="{ width: progress + '%' }" />
       </ProgressRoot>
-      <p v-else role="status">正在执行…</p>
-      <button v-if="receipt.canCancel" class="btn btn-ghost" type="button" :disabled="disabled" @click="emit('cancel')">停止执行</button>
+      <p v-else role="status">{{ tSchemaUi('running') }}</p>
+      <button v-if="receipt.canCancel" class="btn btn-ghost" type="button" :disabled="disabled" @click="emit('cancel')">{{ tSchemaUi('stopAction') }}</button>
     </template>
     <div v-else-if="receipt.phase === 'succeeded'" class="receipt-actions">
-      <span role="status">已完成</span>
+      <span role="status">{{ tSchemaUi('stepSucceeded') }}</span>
       <RouterLink v-if="result" class="btn btn-primary" :to="result.to">{{ result.label }}</RouterLink>
     </div>
     <template v-else>
       <p class="receipt-error" role="alert">{{ receipt.error.message }}<span v-if="receipt.error.code">（{{ receipt.error.code }}）</span></p>
-      <button v-if="receipt.error.retryable" class="btn btn-primary" type="button" :disabled="disabled" @click="emit('retry')">重试</button>
+      <button v-if="receipt.error.retryable" class="btn btn-primary" type="button" :disabled="disabled" @click="emit('retry')">{{ tSchemaUi('retry') }}</button>
     </template>
   </section>
 </template>

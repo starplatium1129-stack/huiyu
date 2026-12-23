@@ -102,10 +102,15 @@ async fn notify_if_update_available(app: &AppHandle) -> Result<(), String> {
     let version = update.version.clone();
     if notice::suppressed(app, &version) { return Ok(()); }
     let _ = app.emit("desktop-update-found", version.clone());
+    let body = match crate::i18n::current_ui_locale() {
+        crate::i18n::UiLocale::En => format!("Version {version} is available. Open Control Panel to upgrade in one click."),
+        crate::i18n::UiLocale::Ja => format!("バージョン {version} が見つかりました。コントロールパネルからワンクリックで更新できます。"),
+        crate::i18n::UiLocale::ZhCn => format!("发现 {version}，到控制面板可一键升级。"),
+    };
     app.notification()
         .builder()
-        .title("绘遇 · HUIYU 有新版本")
-        .body(format!("发现 {version}，到控制面板可一键升级。"))
+        .title(crate::i18n::tr("绘遇 · HUIYU 有新版本", "HUIYU Update Available", "HUIYU の新しいバージョンがあります"))
+        .body(body)
         .show()
         .map_err(|error| error.to_string())?;
     Ok(())
@@ -121,8 +126,8 @@ async fn check(app: &AppHandle) -> Result<Option<tauri_plugin_updater::Update>, 
         .map_err(|error| error.to_string())?;
     tokio::time::timeout(Duration::from_secs(30), updater.check())
         .await
-        .map_err(|_| "检查更新超时，请检查网络与系统代理，或在浏览器打开发布页。".to_string())?
-        .map_err(|_| "无法连接更新服务，请检查 GitHub 连通性与系统代理。".to_owned())
+        .map_err(|_| crate::i18n::tr("检查更新超时，请检查网络与系统代理，或在浏览器打开发布页。", "Update check timed out. Check your network/proxy or open the releases page in your browser.", "アップデートの確認がタイムアウトしました。ネットワークとプロキシを確認するか、ブラウザでリリースページを開いてください。").to_string())?
+        .map_err(|_| crate::i18n::tr("无法连接更新服务，请检查 GitHub 连通性与系统代理。", "Unable to reach the update service. Check GitHub connectivity and system proxy settings.", "アップデートサービスに接続できません。GitHub への接続とプロキシ設定を確認してください。").to_owned())
 }
 
 #[derive(serde::Serialize)]
@@ -166,7 +171,7 @@ pub fn desktop_update_release_page(window: tauri::WebviewWindow) -> Result<(), S
     crate::bootstrap::require_atelier(&window)?;
     window.app_handle().opener().open_url(
         "https://github.com/starplatium1129-stack/huiyu/releases/latest", None::<&str>,
-    ).map_err(|_| "无法在浏览器打开发布页".to_owned())
+    ).map_err(|_| crate::i18n::tr("无法在浏览器打开发布页", "Unable to open the releases page in your browser.", "ブラウザでリリースページを開けません。").to_owned())
 }
 
 /// Current process session; querying it never starts a network check or download.
@@ -186,13 +191,18 @@ pub async fn desktop_update_install(window: tauri::WebviewWindow) -> Result<bool
     let result = async {
         let download = async {
             let Some(update) = check(&app).await? else {
-                return Err("当前已是最新版本".to_string());
+                return Err(crate::i18n::tr("当前已是最新版本", "You are already on the latest version.", "すでに最新バージョンです。").to_string());
+            };
+            let connect_msg = match crate::i18n::current_ui_locale() {
+                crate::i18n::UiLocale::En => format!("Connecting to download {}, waiting for server response...", update.version),
+                crate::i18n::UiLocale::Ja => format!("{} のダウンロードに接続中、サーバー応答を待機しています…", update.version),
+                crate::i18n::UiLocale::ZhCn => format!("正在连接下载 {}，等待服务器响应…", update.version),
             };
             session.report(
                 &app,
                 UpdatePhase::Downloading,
                 Some(&update.version),
-                format!("正在连接下载 {}，等待服务器响应…", update.version),
+                connect_msg,
                 None,
             );
             let started = Instant::now();
@@ -203,7 +213,7 @@ pub async fn desktop_update_install(window: tauri::WebviewWindow) -> Result<bool
                     .0
                     .get("updater")
                     .cloned()
-                    .ok_or("缺少更新配置")?,
+                    .ok_or_else(|| crate::i18n::tr("缺少更新配置", "Missing updater configuration.", "アップデート設定が見つかりません。"))?,
             )
             .map_err(|error| error.to_string())?;
             let identity_bytes = serde_json::to_vec(&(
@@ -234,7 +244,7 @@ pub async fn desktop_update_install(window: tauri::WebviewWindow) -> Result<bool
                     &app,
                     UpdatePhase::Downloading,
                     None,
-                    "正在检查已下载缓存并尝试续传…".into(),
+                    crate::i18n::tr("正在检查已下载缓存并尝试续传…", "Checking cached download and attempting resume...", "ダウンロード済みキャッシュを確認して再開を試みています…").into(),
                     None,
                 );
             }
@@ -244,8 +254,12 @@ pub async fn desktop_update_install(window: tauri::WebviewWindow) -> Result<bool
                 &update.headers,
                 &mut cache,
                 |source| {
-                    session.report(&app, UpdatePhase::Downloading, None,
-                        format!("正在连接{source}，校验规则不变…"), None);
+                    let mirror_msg = match crate::i18n::current_ui_locale() {
+                        crate::i18n::UiLocale::En => format!("Connecting to {source} (same signature verification)..."),
+                        crate::i18n::UiLocale::Ja => format!("{source} に接続中（署名検証ルールは同一）…"),
+                        crate::i18n::UiLocale::ZhCn => format!("正在连接{source}，校验规则不变…"),
+                    };
+                    session.report(&app, UpdatePhase::Downloading, None, mirror_msg, None);
                 },
                 |downloaded, total, transferred| {
                     if let Some(text) =
@@ -262,7 +276,7 @@ pub async fn desktop_update_install(window: tauri::WebviewWindow) -> Result<bool
                 &app,
                 UpdatePhase::Verifying,
                 None,
-                "下载完成，正在校验完整安装包签名…".into(),
+                crate::i18n::tr("下载完成，正在校验完整安装包签名…", "Download complete. Verifying full installer signature...", "ダウンロード完了。インストーラーの署名を検証しています…").into(),
                 Some(1.0),
             );
             let signature = update.signature.clone();

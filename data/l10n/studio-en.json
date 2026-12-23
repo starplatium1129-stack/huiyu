@@ -1,0 +1,1238 @@
+{
+  "version": 1,
+  "locale": "en",
+  "artistStyles": {
+    "traitFilters": {
+      "cel": "Cel-shaded",
+      "semi-impasto": "Semi-impasto",
+      "impasto": "Rich Impasto",
+      "watercolor": "Translucent Watercolor",
+      "luminous": "Luminous Highlights",
+      "dramatic": "Dramatic Lighting",
+      "vivid": "Vivid Color Blocking",
+      "crisp-line": "Crisp Lineart"
+    },
+    "traitLabels": {
+      "cel": "Cel-shaded",
+      "semi-impasto": "Semi-impasto",
+      "impasto": "Rich Impasto",
+      "watercolor": "Translucent Watercolor",
+      "luminous": "Luminous Highlights",
+      "dramatic": "Dramatic Lighting",
+      "vivid": "Vivid Color Blocking",
+      "crisp-line": "Crisp Lineart"
+    },
+    "artists": {
+      "yoneyama_mai": {
+        "description": "Cinematic color grading, loose flowing linework, and emotionally charged lighting",
+        "masterpiece": "Cyberpunk: Edgerunners ED, official Evangelion posters, RADIO EVA",
+        "bestFor": "Emotional cinematic shots, fluid dynamic linework, and high-contrast neon or sunset palettes"
+      },
+      "rella": {
+        "description": "Dreamy night-scene luminescence, ethereal colors, and cinematic illumination",
+        "masterpiece": "Miku Symphony, official VOCALOID key visuals",
+        "bestFor": "Starry night glow, grand ethereal costumes, and crystalline light-flare reflections"
+      },
+      "swav": {
+        "description": "High-impact fantasy key visuals, magical lighting, and sweeping spatial depth",
+        "masterpiece": "Arknights anniversary key illustrations, Girls' Frontline visual art",
+        "bestFor": "Monumental architectural perspective, volumetric magical light, and epic poster-scale depth"
+      },
+      "hidulume": {
+        "description": "Strong leading-line perspective, rich environmental depth, and airy translucent lighting",
+        "masterpiece": "Dragon Quest III HD-2D Remake concept art, Honkai: Star Rail, Genshin Impact",
+        "bestFor": "Wide-angle perspective with strong sightlines, airy expansive scenes, and drifting light motes"
+      },
+      "kantoku": {
+        "description": "Clear Japanese bishoujo style, soft warm sunlight, and clean linework",
+        "masterpiece": "The \"Hentai\" Prince and the Stony Cat., A Sister's All You Need. (original character design)",
+        "bestFor": "Soft luminous sunlight, flowing long hair, and classic polished slice-of-life bishoujo art"
+      },
+      "momoco_haru": {
+        "description": "Alya Sometimes Hides Her Feelings in Russian LN illustrator; dewy eyes and bright fair-skinned charm",
+        "masterpiece": "Alya Sometimes Hides Her Feelings in Russian light novel illustrations",
+        "bestFor": "Glossy gem-like eyes, luminous fair skin, and irresistible light-novel cover appeal"
+      },
+      "ponkan8": {
+        "description": "Oregairu LN illustrator; crisp watercolor-cel finish with bright youthful charm",
+        "masterpiece": "My Teen Romantic Comedy SNAFU (Oregairu) light novel illustrations",
+        "bestFor": "Layered watercolor transparency, airy fine lines, and literary school-life youthfulness"
+      },
+      "shirotaka": {
+        "description": "Mushoku Tensei LN illustrator; delicate fantasy adventure and soft dewy sheen",
+        "masterpiece": "Mushoku Tensei: Jobless Reincarnation light novel illustrations",
+        "bestFor": "Warm fantasy adventure atmospheres, intricate fabric folds, and gentle natural light"
+      },
+      "abe_tsukasa": {
+        "description": "Frieren manga artist; dignified classical weight and quiet cinematic poise",
+        "masterpiece": "Frieren: Beyond Journey's End manga",
+        "bestFor": "Serene classical fantasies, understated journeys, and cinematic negative space"
+      },
+      "fujiwara_cocoa": {
+        "description": "Inu x Boku SS creator; soulful, cool gothic elegance blended with soft cuteness",
+        "masterpiece": "Inu x Boku SS, The Magical Girl and the Evil Lieutenant Used to Be Archenemies",
+        "bestFor": "Ornate gothic attire, expressive aloof eyes, and vintage shoujo-manga grace"
+      },
+      "kazutake_hazano": {
+        "description": "Saint Cecilia and Pastor Lawrence creator; warm healing vibes and soft pure linework",
+        "masterpiece": "Saint Cecilia and Pastor Lawrence manga",
+        "bestFor": "Warm comforting soft light, gentle pastel palettes, and fluffy delicate lineart"
+      },
+      "azuuru": {
+        "description": "Wandering Witch LN illustrator; ethereal watercolor hair and airy travel vibes",
+        "masterpiece": "Wandering Witch: The Journey of Elaina, The Genius Prince's Guide to Raising a Nation Out of Debt",
+        "bestFor": "Ethereal watercolor hair strands, clear blue-and-gold halos, and storybook travel charm"
+      },
+      "hiten_(hitenkei)": {
+        "description": "Soft-lit Japanese bishoujo, delicate facial features, and pure soothing atmosphere",
+        "masterpiece": "Days with My Stepsister, Sankaku no Kyori wa Kagirinai Zero light novel illustrations",
+        "bestFor": "Backlit warm-sun atmosphere, velvety soft skin, and tender healing close-ups"
+      },
+      "tiv": {
+        "description": "Light-novel cover polish, delicate ambient lighting, and wind-tousled hair",
+        "masterpiece": "Masamune-kun's Revenge manga, The Idolmaster Million Live! illustrations",
+        "bestFor": "Breezy glance-back poses, refined LN-cover compositions, and soft luminous ambient light"
+      },
+      "anmi": {
+        "description": "Airy macaron pastels, dewy watercolor texture, and graceful silhouettes",
+        "masterpiece": "Girls' Frontline (Suomi, RFB, etc.), Wish Upon the Pleiades",
+        "bestFor": "Airy macaron pastels, translucent summer watercolors, and poised fluid poses"
+      },
+      "tsunako": {
+        "description": "Date A Live character designer; vibrant cute heroines and bright cheerful palettes",
+        "masterpiece": "Date A Live, Hyperdimension Neptunia, Engage Kiss (original character designs)",
+        "bestFor": "Sparkling jewel-like eyes, upbeat sweet palettes, and lively glamorous anime heroines"
+      },
+      "morikura_en": {
+        "description": "Bright commercial character art, natural everyday lighting, and upbeat charm",
+        "masterpiece": "Kizuna AI official character design, Marui Group commercial animation",
+        "bestFor": "Energetic modern fashion, fresh commercial daylight, and clean youthful appeal"
+      },
+      "paryi": {
+        "description": "Top-tier bishoujo illustrator known for silky hair strands and sparkling youthful charm",
+        "masterpiece": "Paryi Project VTuber designs (Kagura Mea, etc.) and personal artbooks",
+        "bestFor": "Ultra-silky hair rendering, luminous expressive eyes, and polished idol-grade character art"
+      },
+      "muririn": {
+        "description": "Yuzusoft's soft luminous cel shading, rounded faces, and dewy transparent charm",
+        "masterpiece": "Yuzusoft titles: Sabbat of the Witch, Senren * Banka, Café Stella and the Reaper's Butterflies",
+        "bestFor": "Signature Yuzusoft soft cel shading, sweet rounded faces, and luminous moe slice-of-life"
+      },
+      "kobuichi": {
+        "description": "Yuzusoft's crisp character art, clean outlines, and bright vivid palettes",
+        "masterpiece": "Yuzusoft titles: RIDDLE JOKER, Sabbat of the Witch, Tenshi☆Souzou RE-BOOT!",
+        "bestFor": "Crisp clean silhouettes, vivid galgame standing sprites, and lively expressions"
+      },
+      "nekotomi_chao": {
+        "description": "Doga Kobo key animator/storyboarder on Alya; lively fine lineart and airy cel shading",
+        "masterpiece": "Alya Sometimes Hides Her Feelings in Russian (Doga Kobo key animation)",
+        "bestFor": "Lively fine lineart, high-budget TV-anime translucent cel shading, and subtle micro-expressions"
+      },
+      "atdan": {
+        "description": "Sensual yet innocent bishoujo style, delicate skin tones, and shy alluring expressions",
+        "masterpiece": "Azur Lane (Taihou, Hermione, etc.) fanart collections and glamorous illustrations",
+        "bestFor": "Luminous delicate skin, glossy silk and water highlights, and coy sensual character art"
+      },
+      "jazz_jack": {
+        "description": "Fresh clean bishoujo style, crisp linework, and bright energetic charm",
+        "masterpiece": "Popular Azur Lane and Blue Archive chibi and energetic fanart",
+        "bestFor": "Crisp clean lines, upbeat airy palettes, and lively game fanart"
+      },
+      "hisasi": {
+        "description": "Veteran R-18 illustrator with velvety shading and sweet, bashful sensuality",
+        "masterpiece": "Hybrid x Heart Magias Academy Ataraxia light novel character design & illustrations",
+        "bestFor": "Smooth velvety skin rendering, warm sweet shy moods, and refined mature bishoujo art"
+      },
+      "suimya": {
+        "description": "Soft-erotic atmospheric style with dewy luster and languid intimate moods",
+        "masterpiece": "Touhou Project and Azur Lane watercolor and intimate atmospheric artbooks",
+        "bestFor": "Warm dewy highlights, cozy dim interior light, and dreamy tipsy intimacy"
+      },
+      "mignon": {
+        "description": "Masterful skin-tone gradients, supple luminous sheen, and crisp lineart",
+        "masterpiece": "Artbooks YUMMY TUMMY and Secrets of Skin Painting (Hadanuri no Hiketsu)",
+        "bestFor": "Top-tier skin gradients, supple translucent texture, and crisp radiant highlights"
+      },
+      "rucarachi": {
+        "description": "NIKKE anniversary key-visual artist; delicate lines and soft-toned game fanart",
+        "masterpiece": "NIKKE 2.5th Anniversary key visual; Genshin Impact (Raiden Shogun, Yae Miko) & Zenless Zone Zero fanart",
+        "bestFor": "Soft refined game character art, graceful color transitions, and delicate expressions"
+      },
+      "misaka_12003-gou": {
+        "description": "High-polish commercial bishoujo art with dewy translucent light and fine skin/material rendering",
+        "masterpiece": "Popular fanart and artbooks for Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, and Azur Lane",
+        "bestFor": "High-polish heroines, dewy translucent lighting, and glossy skin, stocking, and fabric highlights"
+      },
+      "maccha_(mochancc)": {
+        "description": "Textured painterly semi-impasto, warm-cool hue-shifted lighting, and voluminous layered hair",
+        "masterpiece": "Popular fanart and original art for Azur Lane, Genshin Impact, Wuthering Waves, and Hatsune Miku",
+        "bestFor": "Textured paper-grain semi-impasto, warm-cool soft light shifts, lush layered hair, and dreamy portraits"
+      },
+      "uof": {
+        "description": "Arknights fanart focused on character interactions and ship/pairing moments",
+        "masterpiece": "Arknights fan illustrations",
+        "bestFor": "Lively character chemistry, natural everyday expressions, and relaxed clean fanart vibes"
+      },
+      "okkimon": {
+        "description": "Blue Archive fanart highlighting expressive faces and everyday school scenes",
+        "masterpiece": "Blue Archive fanart (Aru Rikuhachima, Problem Solver 68, etc.)",
+        "bestFor": "Playful lively expressions, breezy campus slice-of-life, and bright clean cel shading"
+      },
+      "oouso": {
+        "description": "Character illustrations and manga excelling at legs, hosiery, and expressive faces",
+        "masterpiece": "Original OL-chan Who Doesn't Want to Go to Work series, Touhou Project fanart",
+        "bestFor": "Detailed legs and tights/socks, vivid micro-expressions, and mature everyday scenes"
+      },
+      "dairi": {
+        "description": "Standing character sprites with rich expression variants",
+        "masterpiece": "Touhou Project standing-sprite fanart series",
+        "bestFor": "Clean flat-shaded sprites, strong character readability, and varied expression sets"
+      },
+      "ebifurya": {
+        "description": "KanColle casual-outfit and character illustrations",
+        "masterpiece": "Kantai Collection (KanColle) fan illustrations",
+        "bestFor": "Soft everyday outfits, warm endearing character interactions, and light cel shading"
+      },
+      "hammer_(sunset_beach)": {
+        "description": "Touhou character and slice-of-life scene illustrations",
+        "masterpiece": "Touhou Project fanart (Nazrin, Patchouli Knowledge, etc.)",
+        "bestFor": "Crisp retro-tinged lineart, playful cute expressions, and breezy everyday scenes"
+      },
+      "haruyama_kazunori": {
+        "description": "Anime character design and bishoujo illustration",
+        "masterpiece": "Battle Athletes Victory ReSTART! character design",
+        "bestFor": "Classic anime design lines, slender proportions, and bright healthy vitality"
+      },
+      "ruu_(tksymkw)": {
+        "description": "Touhou character and scenic illustrations",
+        "masterpiece": "Touhou Project fanart (Tenshi Hinanawi, etc.)",
+        "bestFor": "Soft fresh palettes, airy fairytale Eastern fantasy, and cute girl aesthetics"
+      },
+      "itomugi-kun": {
+        "description": "Touhou character manga and illustrations",
+        "masterpiece": "Touhou Project fanworks featuring Fujiwara no Mokou",
+        "bestFor": "Warm gentle linework, candid everyday framing, and inviting manga texture"
+      },
+      "yaegashi_nan": {
+        "description": "Game character design and glamorous bishoujo illustration",
+        "masterpiece": "Senran Kagura series character design",
+        "bestFor": "Iconic game heroine art, supple curvaceous builds, and vivid colorful palettes"
+      },
+      "mizuki_hitoshi": {
+        "description": "Touhou characters and lighthearted slice-of-life manga",
+        "masterpiece": "Ganbare Kogasa-san Touhou fan manga",
+        "bestFor": "Soft heartwarming comedy, relaxed manga linework, and approachable cute expressions"
+      },
+      "kouji_(campus_life)": {
+        "description": "KanColle characters and everyday slice-of-life manga",
+        "masterpiece": "Kantai Collection Suzuya fan manga",
+        "bestFor": "Bright cute school/daily vibes, clean cel shading, and cheeky expressions"
+      },
+      "kanon_(kurogane_knights)": {
+        "description": "KanColle character and costume-swap illustrations",
+        "masterpiece": "Kantai Collection fanart (Shigure, etc.)",
+        "bestFor": "Detailed outfit variants, soft translucent palettes, and gentle endearing charm"
+      },
+      "lam_(ramdayo)": {
+        "description": "Ultra-saturated neon palettes, sharp trendy eye makeup, and avant-garde graphics",
+        "masterpiece": "takt op. Destiny, Tokyo Offline character design",
+        "bestFor": "Ultra-saturated neon clashes, razor-sharp fashion eye makeup, and bold poster impact"
+      },
+      "mika_pikazo": {
+        "description": "High-saturation pop colors, daring geometric color blocking, and explosive energy",
+        "masterpiece": "Fire Emblem Engage character design, Kaguya Luna, Hakos Baelz",
+        "bestFor": "Bold geometric pop color blocking, flashy trendy fashion, and bursting vitality"
+      },
+      "bunbun": {
+        "description": "Dynamic game key visuals, sharp costume design, and high-tension action",
+        "masterpiece": "Sword Art Online (SAO) and Yuki Yuna Is a Hero original character designs",
+        "bestFor": "Stylish combat poses, crisply layered outfits, and light-novel key-visual drama"
+      },
+      "fujimoto_tatsuki": {
+        "description": "Chainsaw Man creator; raw gritty storyboarding, intense cinematic tension, and rebellious edge",
+        "masterpiece": "Chainsaw Man, Fire Punch, Look Back",
+        "bestFor": "Gritty film-grain framing, high-tension compositions, and stark absurdist manga brushwork"
+      },
+      "takeuchi_takashi": {
+        "description": "Lead TYPE-MOON artist; classic Tsukihime/Fate resolute eyes and iconic Servant portraits",
+        "masterpiece": "Fate/stay night, Tsukihime, The Garden of Sinners, Fate/Grand Order",
+        "bestFor": "Dignified heroic presence, sharp focal eyes, and solemn backlit ceremonial mood"
+      },
+      "shirabi": {
+        "description": "Crisp bold linework, strong silhouettes, and dramatic key visuals",
+        "masterpiece": "86 -Eighty Six-, The Ryuo's Work Is Never Done!, Myriad Colors Phantom World",
+        "bestFor": "Bold crisp lineart, striking dramatic lighting, and high-polish light-novel key art"
+      },
+      "ask_(askzy)": {
+        "description": "Cool aristocratic elegance, silky smooth rendering, and restrained luxury",
+        "masterpiece": "Arknights (Skadi, Saileach, Ebenholz), Fate/Grand Order",
+        "bestFor": "Aloof noble poise, silk-smooth painterly shading, and refined red-white-cool palettes"
+      },
+      "hxxg": {
+        "description": "Extreme wide-angle dynamic perspective, iridescent backlighting, and vast spatial depth",
+        "masterpiece": "Black Rock Shooter FRAGMENT character design, FGO Craft Essence illustrations",
+        "bestFor": "Extreme wide-angle action perspective, prismatic chromatic light effects, and grand depth"
+      },
+      "nardack": {
+        "description": "Jewel-toned fantasy, ornate costumes, and sparkling luminous accents",
+        "masterpiece": "Oreshura, World's End Chronicle (Sekai no Owari no Sekairoku) LN illustrations",
+        "bestFor": "Gem-bright ornate gowns, fine gold embroidery, and dreamy magical glow"
+      },
+      "fuzichoco": {
+        "description": "Traditional Japanese fantasy worlds, intricate layered watercolors, and rich ornament",
+        "masterpiece": "The 8th Son? Are You Kidding Me? LN illustrations, official Touhou Project artbooks",
+        "bestFor": "Opulent Japanese fantasy, kaleidoscopic floral/architectural layers, and radiant watercolor halos"
+      },
+      "lack": {
+        "description": "Rich fantasy impasto, mature weighty colors, and epic atmosphere",
+        "masterpiece": "Fate/Grand Order (Okada Izo, etc.), Hololive (Shiranui Flare)",
+        "bestFor": "Substantial fantasy impasto, fierce firelight-and-dusk chiaroscuro, and gritty epic weight"
+      },
+      "so-bin": {
+        "description": "Dark gothic oil-impasto painting, heavy drapery, and solemn epic grandeur",
+        "masterpiece": "Overlord light novel illustrations",
+        "bestFor": "Dark gothic oil impasto, deep black-gold-crimson palettes, and sacred solemn majesty"
+      },
+      "kousaki_rui": {
+        "description": "FGO key-visual polish, refined elegant rendering, and stately glamour",
+        "masterpiece": "Popular Fate/Grand Order fan artbook CHALDEA GLAMOUR",
+        "bestFor": "Stately glamorous gowns, silk and metallic sheen, and FGO key-visual refinement"
+      },
+      "xinzoruo": {
+        "description": "Alluring dark-toned mature aesthetic, deep shadows, and dangerous tension",
+        "masterpiece": "Popular Genshin Impact fan comics and art (Alhaitham, Kaveh, Kamisato Ayato)",
+        "bestFor": "Deep moody darkness, high-contrast seductive lighting, and glamorous nocturnal danger"
+      },
+      "gweda": {
+        "description": "Polished Korean-style impasto bishoujo, glossy glass-like textures, and vibrant colors",
+        "masterpiece": "Popular fanart for Arknights, NIKKE, and Honkai: Star Rail (Danbooru ID 176025, 2000+ works)",
+        "bestFor": "Refined Korean semi-impasto, glass-clear eyes, and soft pearlescent heroines"
+      },
+      "eufoniuz": {
+        "description": "Mature soft-moe fanart with smooth skin tones and sweet intimate mood",
+        "masterpiece": "Mature fanart for Chainsaw Man, Oshi no Ko, and more (Patreon/Fantia)",
+        "bestFor": "Smooth warm skin rendering, golden soft-focus light, and sweet intimate close-ups"
+      },
+      "solar_(happymonk)": {
+        "description": "Alluring game-character fanart with radiant skin and seductive expressions",
+        "masterpiece": "Popular FGO (Mash, Yang Guifei) and Blue Archive (Asuna, Karin) fanart (@SOLar_Bim)",
+        "bestFor": "Glossy vivid skin, rich saturated colors, and high-tension alluring expressions"
+      },
+      "alllisso": {
+        "description": "Danbooru-indexed artist tag (189 works) featuring game character fanart",
+        "bestFor": "Clean crisp fine lines, bright clear colors, and fresh natural game fanart"
+      },
+      "mesilmen": {
+        "description": "Danbooru-indexed artist tag (73 works) featuring mature game character fanart",
+        "bestFor": "Smooth supple texture, warm rim backlighting, and soft intimate close-ups"
+      },
+      "betanonbeet": {
+        "description": "Game character illustrations and fanart in anon's distinct style",
+        "bestFor": "Clear clean lineart, harmonious bright palettes, and airy modern game aesthetics"
+      },
+      "namie-kun": {
+        "description": "Arknights designer for Goldenglow, Mizuki, and Pepe; soft colors and delicate expressions",
+        "masterpiece": "Arknights (Goldenglow, Mizuki, Pepe)",
+        "bestFor": "Dreamy pastel gem tones, plush soft brushwork, and deeply soothing cute character art"
+      },
+      "ryuuzaki_ichi": {
+        "description": "Arknights designer for Pramanix and Blemishine; intricate outfits and cool refined hues",
+        "masterpiece": "Arknights (Pramanix, Blemishine, Ptilopsis, Virtuosa)",
+        "bestFor": "Cool refined silver-gray tones, meticulously tailored outfits, and restrained dark-fantasy elegance"
+      },
+      "sho_(sho_lwlw)": {
+        "description": "Arknights designer for Vulpisfoglia and Suzuran; fine clothing detail and soft light",
+        "masterpiece": "Arknights (Vulpisfoglia, Suzuran, Sussurro)",
+        "bestFor": "Delicate soft-lit fabric layers, gentle serene poise, and refined storybook character art"
+      },
+      "banban_(vvvviiiiiia)": {
+        "description": "Arknights designer for Ines and Narantuya; striking silhouettes and dramatic lighting",
+        "masterpiece": "Arknights (Ines, Narantuya)",
+        "bestFor": "High-fashion silhouettes, bold warm-cool dramatic lighting, and sleek modern poise"
+      },
+      "norizc": {
+        "description": "Arknights designer for Muelsyse; luminous colors and nature-inspired themes",
+        "masterpiece": "Arknights (Muelsyse)",
+        "bestFor": "Ethereal water-elf ambiance, airy sheer fabrics, and crisp sunlit nature vibes"
+      },
+      "yuji_(fantasia)": {
+        "description": "Arknights designer for Nymph; bright vivid hues and intricate fantasy attire",
+        "masterpiece": "Arknights (Nymph)",
+        "bestFor": "Jewel-bright lucid colors, elaborate fantasy dresses, and playful dappled sunlight"
+      },
+      "lm7_(op-center)": {
+        "description": "Arknights designer for Ho'olheyak and Ceobe; crisp unmistakable silhouettes",
+        "masterpiece": "Arknights (Ho'olheyak, Ceobe, Angelina)",
+        "bestFor": "Sharp stylish silhouettes, lightly weathered concept texture, and cool sleek design"
+      },
+      "cenm0": {
+        "description": "Arknights designer for Ray; vivid character expressions and rich outfit detail",
+        "masterpiece": "Arknights (Ray)",
+        "bestFor": "Energetic expressive faces, richly layered techwear, and crisp modern linework"
+      },
+      "chuzenji": {
+        "description": "Arknights designer for Pozyomka; delicate lines and quiet contemplative mood",
+        "masterpiece": "Arknights (Pozyomka, Gladiia)",
+        "bestFor": "Ultra-fine graceful lines, hushed twilight ambiance, and restrained cinematic portraits"
+      },
+      "skade": {
+        "description": "Arknights designer for Rosa, Nightingale, and Specter; elegant slender silhouettes",
+        "masterpiece": "Arknights (Rosa, Nightingale, Specter)",
+        "bestFor": "Elongated noble silhouettes, cool blue-silver mist, and melancholic painterly elegance"
+      },
+      "wenquangua": {
+        "description": "Arknights collab artist for Mutsumi Wakaba; fine outfit detail and poised expressions",
+        "masterpiece": "Arknights (Mutsumi Wakaba collab art, Qiubai)",
+        "bestFor": "Pearlescent soft gradients, serene dignified expressions, and airy Eastern grace"
+      },
+      "infukun": {
+        "description": "Arknights designer for Hoshiguma; strong posture and architectural garment structure",
+        "masterpiece": "Arknights (Hoshiguma, Projekt Red)",
+        "bestFor": "Crisp structural silhouettes, bold dark color accents, and commanding gallant presence"
+      },
+      "m9nokuro": {
+        "description": "Arknights designer for Horn; restrained colors and grounded uniform design",
+        "masterpiece": "Arknights (Horn)",
+        "bestFor": "Monochrome palettes with jewel accents, crisp military tailoring, and grounded weight"
+      },
+      "starshadowmagician": {
+        "description": "Arknights designer for Reed; delicate rendering of figures and flowing garments",
+        "masterpiece": "Arknights (Reed, Reed the Flame Shadow)",
+        "bestFor": "Stardust light motes, flowing blue-gold drapery, and poetic romantic fantasy art"
+      },
+      "five-fall": {
+        "description": "Arknights designer for Mon3tr; bold graphic outlines and striking shapes",
+        "masterpiece": "Arknights (Mon3tr, Quartz)",
+        "bestFor": "Sharp graphic silhouettes, confident dynamic linework, and sleek high-contrast palettes"
+      },
+      "xiayehongming": {
+        "description": "Arknights designer for Ling, Weedy, and Saileach; lineless color-blocking and classical Eastern flair",
+        "masterpiece": "Arknights (Ling, Weedy, Saileach, Swire, and dozens of operators and skins)",
+        "bestFor": "Color-blocked Chinese-style elegance, bold warm-cool light cuts, and breezy ink-like grandeur"
+      },
+      "huanxiang_heitu": {
+        "description": "Arknights designer for Dusk and Exusiai; opulent mythic fantasy and fine ornament",
+        "masterpiece": "Arknights (Dusk, Exusiai), Girls' Frontline illustrator",
+        "bestFor": "Lavish Eastern mythic fantasy, gold-and-jade ornaments, and sweeping silken ribbons"
+      },
+      "liduke": {
+        "description": "Arknights designer for Eunectes and Podenco; soft semi-impasto and gentle warm light",
+        "masterpiece": "Arknights (Eunectes, Podenco)",
+        "bestFor": "Silky warm impasto, refined muted warm-gray palettes, and tranquil tender portraiture"
+      },
+      "alchemaniac": {
+        "description": "Arknights designer for Skadi; cool melancholic ambiance and deep-sea motifs",
+        "masterpiece": "Arknights (Skadi)",
+        "bestFor": "Deep-sea blue and silver-white palettes, flowing ink-like lines, and hushed underwater light"
+      },
+      "asano_kyoji": {
+        "description": "Attack on Titan Seasons 1–3 chief animation director & character designer; heavy dark outlines and dynamic tension",
+        "masterpiece": "Attack on Titan Seasons 1–3 (character design / CAD), PSYCHO-PASS",
+        "bestFor": "Bold heavy ink contours, fierce eye close-ups, and high-velocity prestige-anime key visuals"
+      },
+      "isayama_hajime": {
+        "description": "Attack on Titan manga creator; raw emotional intensity and epic expressions of despair and resolve",
+        "masterpiece": "Attack on Titan manga",
+        "bestFor": "Rough gritty cross-hatching, heavy epic lighting, and shattering resolute close-ups"
+      },
+      "yokoyari_mengo": {
+        "description": "Oshi no Ko manga artist; luminous starry eyes and nuanced emotional storytelling",
+        "masterpiece": "Oshi no Ko manga, Scum's Wish",
+        "bestFor": "Sparkling crystal star-eyes, magenta-and-cyan stage lights, and dramatic emotional close-ups"
+      },
+      "wei_at_w": {
+        "description": "Arknights art director & lead character designer; tactical mecha concepts and sharp cool elegance",
+        "masterpiece": "Arknights (Amiya, Ch'en, Perlica, and core world/visual direction)",
+        "bestFor": "Crisp futuristic techwear aesthetics, precise architectural lines, and hardcore sci-fi concept art"
+      },
+      "yabuki_kentarou": {
+        "description": "To Love Ru & Ayakashi Triangle creator; lush luminous cel shading and ultra-sweet delicate lines",
+        "masterpiece": "To Love Ru, To Love Ru Darkness, Ayakashi Triangle, Black Cat",
+        "bestFor": "Ultra-sweet delicate linework, dewy translucent skin, and breezy soft Japanese bishoujo art"
+      }
+    }
+  },
+  "videoPrompts": {
+    "presetCategories": {
+      "portrait": "Subtle Portrait",
+      "dance": "Dance & Groove",
+      "narrative": "Everyday Story",
+      "atmosphere": "Light & Mood",
+      "intimate": "Intimate Portrait"
+    },
+    "slots": {
+      "framing": {
+        "label": "Framing",
+        "options": {
+          "wide": "Wide Shot",
+          "medium": "Medium Shot",
+          "medium-closeup": "Medium Close-Up",
+          "close": "Close Shot",
+          "closeup": "Face Close-Up",
+          "low-angle": "Low Angle",
+          "high-angle": "High Angle",
+          "over-shoulder": "Over-the-Shoulder",
+          "back-silhouette": "Rear Side Silhouette",
+          "pov": "First-Person POV"
+        }
+      },
+      "subject": {
+        "label": "Opening Subject",
+        "options": {
+          "traveler": "Rain-Wet Platform",
+          "reader": "Sunlit Study",
+          "lantern": "Stone Alley Lantern",
+          "bookshop": "Used Bookshop",
+          "adult-couple": "Adult Couple by Window",
+          "private-sitter": "Portrait Model in Morning Light",
+          "rooftop-dusk": "Girl on Sunset Rooftop",
+          "cafe-window": "Cafe Window Seat",
+          "sakura-path": "Cherry Blossom Path Stroll",
+          "ginkgo-avenue": "Autumn Ginkgo Avenue",
+          "train-window": "Dusk Train Window",
+          "starry-terrace": "Starlit Rooftop Bench",
+          "tatami-veranda": "Tatami Veranda Afternoon",
+          "library-aisle": "Quiet Library Aisle",
+          "beach-sunset": "Dusk Coastline Silhouette",
+          "neon-crosswalk": "Girl in Neon Night Street",
+          "snow-lamp": "Under a Snowy Streetlamp",
+          "stage-idol-dancer": "Spotlight Stage Solo Dancer",
+          "flowing-hanfu-dancer": "Moonlit Corridor Wide-Sleeve Dancer",
+          "ballet-studio-dancer": "Morning Studio Ballet Dancer",
+          "cyber-popping-dancer": "Cyber Neon Street Dancer",
+          "onsen-mist": "Open-Air Hot Spring Mist",
+          "jazz-club-dancer": "Neon Studio Jazz Dancer",
+          "moonlit-bath": "Moonlit Private Bath Edge",
+          "bedroom-silk": "Warm-Lit Bedside Silk",
+          "midnight-wine-sofa": "Tipsy Silk Sofa at Night"
+        }
+      },
+      "action": {
+        "label": "Main Action",
+        "options": {
+          "raise-umbrella": "Raise Umbrella Toward the Bend",
+          "look-up-from-letter": "Look Up from Letter",
+          "swaying-lantern": "Lantern Swaying Gently",
+          "reach-for-book": "Reach for the Same Book",
+          "blink": "Natural Blink",
+          "glance-back": "Slow Glance Back",
+          "breeze": "Hair & Hem in the Breeze",
+          "two-steps": "Take Two Easy Steps",
+          "tuck-hair": "Tuck Hair Behind Ear",
+          "gentle-smile": "Gentle Soft Smile",
+          "shy-blush": "Shy Look Away & Pressed Lips",
+          "sip-warm-cup": "Hold Cup & Sip Warm Drink",
+          "catch-petal": "Reach Out to Catch Falling Petal",
+          "turn-in-wind": "Turn Back in the Wind",
+          "look-up-sky": "Tilt Head Up to the Sky",
+          "adjust-scarf": "Pull Scarf & Collar Closer",
+          "turn-page": "Fingertips Turning a Page",
+          "lean-window": "Rest Chin by the Window",
+          "hair-flip-breeze": "Hair Sweeps Up on Turn",
+          "tiptoe-water": "Barefoot Ripple in Shallow Water",
+          "lift-hem-step": "Lift Skirt Hem & Turn Slowly",
+          "reach-lens": "Raise Hand Toward the Camera",
+          "stretch-waking": "Gentle Shoulder & Back Stretch",
+          "turn-dress-sway": "Light Half-Turn Swishing Skirt",
+          "idol-step-wink": "On-Beat Step, Wave & Wink",
+          "finger-heart-sway": "Side-to-Side Sway with Finger Hearts",
+          "waltz-spin-skirt": "Tiptoe Twirl with Flowing Skirt",
+          "ribbon-sleeve-dance": "Sweeping Wide-Sleeve Dance Turn",
+          "shoulder-groove-hair": "Beat-Synced Shoulder Groove & Hair Toss",
+          "hand-gesture-beat": "On-Beat Fingertip Gesture Dance",
+          "ballet-pirouette": "Ballet Pointe Spin & Extension",
+          "cyber-popping-hit": "Popping Chest Hits & Arm Waves",
+          "fan-turn-grace": "Graceful Turn Behind Folding Fan",
+          "latin-hip-spin": "Latin Hip Twist & Skirt Whip Spin",
+          "wrist-shuffle-groove": "Smooth Wrist-Roll Shuffle Dance",
+          "cute-wiggle-bounce": "Cute Bouncy Wiggle Dance",
+          "forehead-touch": "Slowly Touch Foreheads",
+          "lean-on-shoulder": "Slowly Lean on Shoulder",
+          "near-kiss": "Draw Close & Softly Shut Eyes",
+          "onsen-soak": "Fingertips Trailing Hot Spring Water",
+          "alluring-hip-sway": "Slow-Beat Alluring Hip Sway",
+          "jazz-body-roll": "Jazz S-Curve Body Roll & Hair Whip",
+          "wipe-glass-sway": "On-Beat Window-Wipe Sway Dance",
+          "robe-edge": "Fingertips Smooth Robe Edge",
+          "profile-light": "Profile Slowly Enters the Light",
+          "slip-shoulder-strap": "Gently Slip Shoulder Strap Down",
+          "unfasten-ribbon": "Slowly Untie Silk Ribbon",
+          "finger-collarbone": "Trace Collarbone & Neck Side",
+          "drape-shoulder-silk": "Turn Aside as Sheer Shawl Slips",
+          "trace-waist-lace": "Brush Fingers Along Waist Ribbon",
+          "sensual-slow-dance": "Dim-Lit Slow Shoulder & Waist Sway",
+          "intimate-chair-sway": "Close Lazy Chair-Side Slow Dance",
+          "shift-weight": "Shift Weight to End Frame",
+          "depth-transition": "Gradual Foreground/Background Parallax",
+          "soft-breath": "Breath Carrying the Transition",
+          "profile-shift": "Profile Gradually Opens Up",
+          "eyes-open-fl": "Closed Eyes Slowly Open to Light",
+          "dusk-to-lamps-fl": "Dusk Deepens as Warm Lamps Turn On",
+          "back-to-turn-fl": "Turn Back from Behind & Lock Gaze",
+          "skirt-settle-fl": "Hair & Hem Settle Gracefully",
+          "shared-lean": "Two Gradually Lean Together",
+          "smile-bloom": "Expression Blooms into End-Frame Smile",
+          "turn-to-camera": "Turn from Profile to Face Camera",
+          "step-closer": "Step Closer to Narrow Depth",
+          "dance-pose-bridge": "Dance Spin Bridges to End Pose",
+          "robe-loosen-transition": "Collar & Light Ease into End Frame",
+          "focused": "Focused & Calm",
+          "bright": "Bright & Lively",
+          "soft-eye-contact": "Relaxed Eye Contact",
+          "gentle-warm": "Warm with a Soft Smile",
+          "thoughtful-calm": "Quiet & Thoughtful",
+          "whispering-lips": "Soft Whisper & Smile",
+          "shy-glance": "Shy & Reserved",
+          "playful-lively": "Playful & Expressive",
+          "stage-idol-expression": "Lively On-Beat Stage Expression",
+          "tender-gaze": "Tender Gaze",
+          "motion-jazz-charm": "Alluring Jazz Stage Gaze",
+          "intimate-haze": "Relaxed & Slightly Tipsy"
+        }
+      },
+      "camera": {
+        "label": "Camera",
+        "options": {
+          "still": "Locked",
+          "push": "Push In",
+          "zoom-slow-in": "Slow Zoom In",
+          "pull": "Pull Back",
+          "pan": "Pan",
+          "orbit": "Orbit",
+          "tilt-up": "Slow Tilt Up",
+          "tilt-down": "Slow Tilt Down",
+          "follow": "Smooth Follow",
+          "low-glide": "Low Glide",
+          "handheld": "Subtle Handheld Breath"
+        }
+      },
+      "atmosphere": {
+        "label": "Environment & Light",
+        "options": {
+          "tram-lights": "Headlights on Wet Pavement",
+          "sheer-curtain": "Morning Light Through Sheer Curtain",
+          "lantern-shadows": "Warm Shadows Swaying on Wall",
+          "neon-rain": "Fine Rain Reflecting Neon",
+          "depth-parallax": "Foreground Passing By",
+          "rising-light": "Light Gradually Spreading",
+          "warm-window": "Warm Window Light",
+          "cool-fill": "Soft Cool Fill",
+          "dusk-softness": "Soft Dusk Window Light",
+          "linen-light": "Diffused Side Light Through Linen",
+          "sakura-drift": "Drifting Cherry Blossoms",
+          "ginkgo-leaves": "Falling Golden Autumn Leaves",
+          "golden-sunset": "Flowing Golden Sunset Glow",
+          "snow-fall": "Gently Falling Fine Snow",
+          "moonlit-mist": "Drifting Moonlit Mist",
+          "firefly-night": "Summer Night Fireflies",
+          "fireworks-glow": "Distant Fireworks Glow",
+          "blinds-stripes": "Diagonal Venetian Blind Stripes",
+          "warm-steam": "Rising Hot Spring Steam",
+          "pool-caustics": "Flowing Water Caustics",
+          "dappled-shade": "Swaying Dappled Tree Shade",
+          "sea-breeze": "Sea Breeze & Golden Ripples",
+          "candle-bokeh": "Flickering Warm Candle Bokeh",
+          "stage-spotlight": "Stage Spotlight & Stardust",
+          "neon-beat-glow": "Pulsing Neon Beat Glow",
+          "sunlit-dance-studio": "Morning Sunlit Studio Windows",
+          "velvet-club-glow": "Crimson & Warm Gold Club Side Light",
+          "dim-amber-glow": "Dim Amber Rim Light"
+        }
+      },
+      "ending": {
+        "label": "Ending",
+        "options": {
+          "settle-gaze": "Gaze Settles",
+          "rest": "Motion Gradually Settles",
+          "offer-book": "Offer the Book",
+          "match-first": "Return to Start Expression",
+          "match-last": "Align with End Frame",
+          "hold-contact": "Hold Forehead Touch",
+          "smile-hold": "Hold Gentle Smile",
+          "slow-fade": "Slow-Motion Lingering Fade",
+          "look-into-lens": "Hold Gaze on Camera",
+          "turn-away-calm": "Turn Gaze Away Quietly",
+          "eyes-flutter-rest": "Soft Blink into Light & Shadow",
+          "dance-pose-hold": "Hold Final Dance Pose",
+          "dance-camera-smile": "Smile at Camera on Final Beat",
+          "loop-ready-sway": "Seamless Loop to Start Frame",
+          "close-warm-embrace": "Shared Breath in Warm Light",
+          "soft-breath-close": "Eyes Closed, Soft Exhale"
+        }
+      }
+    },
+    "sounds": {
+      "room": "Quiet Room",
+      "rain-glass": "Rain on Glass",
+      "wet-platform": "Light Rain on Platform",
+      "paper": "Soft Paper Rustle",
+      "alley-wind": "Alleyway Breeze",
+      "footsteps": "Soft Footsteps",
+      "autumn-leaves": "Crisp Leaves & Autumn Wind",
+      "train-hum": "Low Train & Rail Hum",
+      "cicada-chime": "Summer Cicadas & Wind Chime",
+      "library-hush": "Quiet Library Page Turns",
+      "fireplace-crackle": "Crackling Fireplace",
+      "breath-and-knit": "Soft Breath & Knitwear",
+      "silk-rustle": "Soft Silk Rustle",
+      "sea-waves": "Ocean Waves & Breeze",
+      "sakura-breeze": "Breeze Through Leaves",
+      "cafe-murmur": "Soft Cafe Murmur",
+      "onsen-water": "Hot Spring Water Ripples",
+      "city-night": "Night Street Hum",
+      "snow-quiet": "Quiet Snowy Night",
+      "warm-heartbeat": "Quiet Room Soft Breath",
+      "dance-floor-steps": "On-Beat Stage Footsteps",
+      "sleeve-and-chime": "Swishing Sleeves & Jade Chimes",
+      "finger-snap-clap": "Finger Snaps & Claps",
+      "studio-pointe-floor": "Wood Floor Pointe Steps"
+    },
+    "music": {
+      "none": "No Music",
+      "piano": "Sparse Piano",
+      "strings": "Soft Strings",
+      "guitar": "Warm Acoustic Guitar",
+      "piano-guitar": "Guitar & Piano Duet",
+      "music-box": "Clear Music Box",
+      "harp-dream": "Ethereal Harp",
+      "ambient-pad": "Soft Ambient Pad",
+      "jazz-night": "Late-Night Jazz Bass",
+      "bright-anime": "Bright Cheerful Melody",
+      "idol-pop-beat": "Upbeat Idol Pop Beat",
+      "waltz-strings": "Triple-Meter Waltz Strings",
+      "synth-dance-groove": "Neon Synth Dance Groove",
+      "hiphop-bass-hit": "Heavy Bass Hip-Hop Beat",
+      "latin-guitar-percussion": "Fiery Latin Guitar & Percussion",
+      "viral-phonk-groove": "Catchy Short-Video Phonk Beat"
+    },
+    "presets": {
+      "living-portrait": {
+        "title": "Living Portrait",
+        "summary": "Keep the opening pose, adding only gentle breathing and blinking."
+      },
+      "look-back": {
+        "title": "Slow Look-Back Push",
+        "summary": "The subject slowly turns her head as the camera gently pushes in."
+      },
+      "hair-tuck-smile": {
+        "title": "Hair Tuck & Smile",
+        "summary": "Tuck a strand of hair behind the ear and reveal a soft smile."
+      },
+      "shy-blush-closeup": {
+        "title": "Shy Blush Close-Up",
+        "summary": "Eyes dart away slightly with flushed cheeks before looking into the lens."
+      },
+      "hair-flip-sunlight": {
+        "title": "Sunlit Hair Flip",
+        "summary": "Tilt the head to fan out long hair, gaze settling in warm golden light."
+      },
+      "dress-turn": {
+        "title": "Twirling Dress Turn",
+        "summary": "A light half-turn as skirt and hair sweep in a soft arc."
+      },
+      "breeze": {
+        "title": "Passing Breeze",
+        "summary": "Stay in place as wind lifts hair strands and clothing edges."
+      },
+      "idol-beat-wink": {
+        "title": "Idol Beat Wave Dance",
+        "summary": "Steady camera as she bounces on beat, waves playfully, and winks with a lively skirt."
+      },
+      "finger-heart-bounce": {
+        "title": "Beat Sway Finger Hearts",
+        "summary": "Sway side to side with the neon beat, forming finger hearts with a sweet smile."
+      },
+      "waltz-skirt-spin": {
+        "title": "Waltz Skirt Spin",
+        "summary": "Spin on tiptoe with open arms as the dress blooms like petals in sunset gold."
+      },
+      "hanfu-sleeve-dance": {
+        "title": "Moonlit Wide-Sleeve Dance",
+        "summary": "Sweep wide sleeves and twirl lightly as hair and robes drift through moonlit mist."
+      },
+      "groove-hair-sway": {
+        "title": "Street Groove Hair Whip",
+        "summary": "Crisp shoulder grooves and on-beat hair flips designed to loop seamlessly."
+      },
+      "velvet-hip-sway": {
+        "title": "Club Slow Hip Sway",
+        "summary": "Adult character sways hips under crimson club lighting, eyes tracking the camera."
+      },
+      "amber-slow-dance": {
+        "title": "Amber Room Silk Slow Dance",
+        "summary": "Under warm amber light, an adult character sways shoulders, waist, and silk hem to a slow beat."
+      },
+      "hand-gesture-closeup": {
+        "title": "Sweet Fingertip Gesture Dance",
+        "summary": "Ideal for medium/close opening frames; steady camera switching hand gestures and wrist taps on beat."
+      },
+      "ballet-studio-spin": {
+        "title": "Studio Ballet Pointe Spin",
+        "summary": "Pointe pirouette into a graceful extension on sunlit wood floor, tracked with a soft pan."
+      },
+      "cyber-popping-groove": {
+        "title": "Cyber Street Popping Groove",
+        "summary": "Chest hits and robotic arm waves in neon light, captured with a slow low-angle glide."
+      },
+      "classical-fan-turn": {
+        "title": "Classical Folding Fan Turn",
+        "summary": "Flick the fan across the face and spin open sleeves and skirt amid drifting cherry blossoms."
+      },
+      "latin-fiery-spin": {
+        "title": "Fiery Latin Hip Twist Spin",
+        "summary": "Sharp syncopated hip twists and head whip under stage spotlights, flaring the skirt outward."
+      },
+      "viral-shuffle-dance": {
+        "title": "Viral Wrist-Roll Shuffle",
+        "summary": "Smooth circular wrist rolls with bouncy side-to-side shuffles, looping cleanly back to start."
+      },
+      "cute-wiggle-pet": {
+        "title": "Cute Chibi Wiggle Dance",
+        "summary": "Great for pets, chibis, or cute characters: hip wiggles, waving hands, head tilts, and winks."
+      },
+      "jazz-body-roll-stage": {
+        "title": "Jazz S-Curve Body Roll",
+        "summary": "Adult dancer performs fluid body rolls and on-beat hair whips under club side lighting."
+      },
+      "wipe-glass-viral": {
+        "title": "Viral Window-Wipe Sway",
+        "summary": "For adult half- or full-body frames: circular chest-level wipes with hip sways and teasing gaze."
+      },
+      "velvet-chair-dance": {
+        "title": "Velvet Chair Slow Dance",
+        "summary": "Adult woman stays seated, rolling shoulders, neck, and waist to the beat as amber light pushes in."
+      },
+      "walking": {
+        "title": "Side Tracking Walk",
+        "summary": "The subject takes two steps as foreground and background slowly shift in parallax."
+      },
+      "window-lean-daydream": {
+        "title": "Window Daydream",
+        "summary": "Afternoon blind stripes drift across her shoulder as she leans quietly and gazes outside."
+      },
+      "cafe-sip": {
+        "title": "Cafe Window Sip",
+        "summary": "Lift a warm cup for a gentle sip to acoustic guitar and soft cafe murmur."
+      },
+      "scarf-autumn-walk": {
+        "title": "Autumn Scarf Look-Back",
+        "summary": "Pull her scarf closer as golden ginkgo leaves drift through the air behind her."
+      },
+      "sakura-catch": {
+        "title": "Catching Sakura Petals",
+        "summary": "Pause and open a palm to catch a falling petal as a light breeze follows."
+      },
+      "rainy-look-back": {
+        "title": "Rainy Night Glance Back",
+        "summary": "Best for opening frames with rain-streaked glass or neon reflections."
+      },
+      "sunset-wind": {
+        "title": "Sunset Wind Turn",
+        "summary": "Golden light washes over hair tips as she turns into the sea breeze and camera pulls back."
+      },
+      "summer-fireworks-gaze": {
+        "title": "Summer Fireworks Gaze",
+        "summary": "Colorful bursts light up her hair and eyes as she gazes up into the night sky."
+      },
+      "snow-breath": {
+        "title": "Snowy Night Look-Up",
+        "summary": "Slowly lift her head toward falling snow and soft glow with a gentle upward tilt."
+      },
+      "intimate-image": {
+        "title": "Forehead Touch Hold",
+        "summary": "Use an adult couple opening frame; slowly draw close and hold."
+      },
+      "shoulder-lean-dusk": {
+        "title": "Dusk Shoulder Lean",
+        "summary": "An adult couple leans softly together by dusk window light with eyes closed."
+      },
+      "pool-ripple-play": {
+        "title": "Water Caustic Play",
+        "summary": "Bare feet ripple the pool surface as shimmering light flows across shoulders and neck."
+      },
+      "private-image": {
+        "title": "Portrait into Side Light",
+        "summary": "Use an adult portrait opening frame, preserving outfit and original setting."
+      },
+      "sheer-shoulder-slip": {
+        "title": "Sheer Shawl Slip",
+        "summary": "A sheer outer wrap slips off the shoulder into the arm crook under soft diffused side light."
+      },
+      "silk-collarbone-glow": {
+        "title": "Dim-Lit Collarbone Trace",
+        "summary": "Fingertips glide down the neck to the collarbone with a low-angle amber push-in."
+      },
+      "stage-idol-solo": {
+        "title": "Spotlight Idol Solo",
+        "summary": "Under a mirrored stage spotlight, she hits upbeat idol steps and ends on a wave."
+      },
+      "moonlit-pavilion-dance": {
+        "title": "Moonlit Corridor Sleeve Dance",
+        "summary": "In a misty wooden corridor, a wide-sleeved dancer sweeps and spins gracefully to a finish."
+      },
+      "ballet-sunlit-studio": {
+        "title": "Sunlit Studio Ballet",
+        "summary": "On a sunlit wooden studio floor, a ballerina spins on pointe into an elegant extension."
+      },
+      "cyber-street-popping": {
+        "title": "Cyber District Popping",
+        "summary": "In a neon cyber street, a techwear dancer hits sharp pops and electric arm waves."
+      },
+      "jazz-rehearsal-roll": {
+        "title": "Studio Jazz Body Roll",
+        "summary": "In a crimson neon studio, an adult dancer flows through S-curve body rolls and hair whips."
+      },
+      "rain-platform": {
+        "title": "Rainy Station Wait",
+        "summary": "Raise the umbrella as distant headlights illuminate the wet platform."
+      },
+      "window-letter": {
+        "title": "Reading by the Window",
+        "summary": "Finish the letter and look up into the morning light."
+      },
+      "bookstore-meeting": {
+        "title": "Bookshop Encounter",
+        "summary": "Two hands reach for the same book and their eyes meet."
+      },
+      "library-page-turn": {
+        "title": "Library Page Turn",
+        "summary": "Fingertips turn a page beside tall shelves as quiet afternoon light shifts."
+      },
+      "tatami-summer-nap": {
+        "title": "Tatami Veranda Summer Noon",
+        "summary": "Tree shadows fall across the veranda while stretching to cicadas and wind chimes."
+      },
+      "cafe-afternoon": {
+        "title": "Afternoon Cafe",
+        "summary": "Leaf shadows rest on the wooden table as she sips warmly by the window."
+      },
+      "train-dusk-journey": {
+        "title": "Dusk Train Window",
+        "summary": "Fields drift past in afterglow as she rests her chin thoughtfully by the window."
+      },
+      "rooftop-sunset": {
+        "title": "Sunset Rooftop Breeze",
+        "summary": "Evening wind lifts her hair as the camera subtly orbits in golden light."
+      },
+      "lantern-street": {
+        "title": "Lantern Alley Entrance",
+        "summary": "Lanterns sway gently as the camera pulls back to reveal the stone alley."
+      },
+      "sakura-walk": {
+        "title": "Cherry Blossom Stroll",
+        "summary": "Petals sweep diagonally across the frame as she opens her hand to catch one."
+      },
+      "ginkgo-autumn-stroll": {
+        "title": "Ginkgo Avenue Breeze",
+        "summary": "On a tree-lined street of falling gold leaves, she adjusts her scarf and glances back."
+      },
+      "starry-firefly-bench": {
+        "title": "Starlit Terrace Fireflies",
+        "summary": "Cool moonlight mist and drifting fireflies rise as the camera pulls back under the night sky."
+      },
+      "beach-dusk": {
+        "title": "Dusk Beach Silhouette",
+        "summary": "Golden water ripples glitter behind her as the camera pulls back to the tide."
+      },
+      "neon-rain-night": {
+        "title": "Neon Rain Street",
+        "summary": "Night neon reflects on wet glass as she tucks her hair and meets the camera."
+      },
+      "snow-streetlamp": {
+        "title": "Snowy Streetlamp Glow",
+        "summary": "Fine snow swirls under a winter streetlamp as she tilts her face toward the night sky."
+      },
+      "intimate-slow": {
+        "title": "Intimate Slow Motion",
+        "summary": "An adult couple slowly brings their foreheads together in soft dusk light."
+      },
+      "onsen-mist-relax": {
+        "title": "Open-Air Onsen Mist",
+        "summary": "Warm white steam rises as fingertips part gentle ripples across the water."
+      },
+      "moonlit-stone-bath": {
+        "title": "Moonlit Stone Bath",
+        "summary": "Moonlit ripples shimmer across the bath as breathing stays calm and unhurried."
+      },
+      "private-portrait": {
+        "title": "Morning Sheer Portrait",
+        "summary": "An adult model alone as morning light brushes across shoulders and silk robe."
+      },
+      "bedroom-silk-ribbon": {
+        "title": "Warm Room Silk Ribbon",
+        "summary": "Under warm amber light, fingertips gently untie a silk sash as the camera pushes in."
+      },
+      "midnight-wine-lounge": {
+        "title": "Midnight Tipsy Silk",
+        "summary": "Between late-night jazz mood and warm candle bokeh, a thin strap slips softly."
+      },
+      "pose-transition": {
+        "title": "Pose Morph",
+        "summary": "Shift body weight first, then settle into the end-frame gaze."
+      },
+      "eyes-open-transition": {
+        "title": "Eyes Opening Slowly",
+        "summary": "Begin with eyes quietly closed, eyelashes fluttering open to meet the end-frame gaze."
+      },
+      "smile-bloom-fl": {
+        "title": "Blooming Smile",
+        "summary": "Expression eases from calm into a gentle smile while pushing toward the end frame."
+      },
+      "turn-face-fl": {
+        "title": "Profile Turn to Front",
+        "summary": "Turn smoothly from profile to front along a short arc to match the end frame."
+      },
+      "back-to-turn-fl-preset": {
+        "title": "Rear-to-Front Turn Hold",
+        "summary": "Slowly turn shoulders from behind to look back as clothing settles into the end frame."
+      },
+      "dance-pose-transition": {
+        "title": "Arc Dance Pose Bridge",
+        "summary": "Transition smoothly from opening dance pose through a waist spin and arm lift to the end pose."
+      },
+      "framing-transition": {
+        "title": "Wide-to-Close Push",
+        "summary": "Push smoothly from a wider start frame into a tighter end frame."
+      },
+      "walk-closer-fl": {
+        "title": "Step Closer Reframe",
+        "summary": "Walk forward into the foreground, naturally tightening the frame amid drifting petals."
+      },
+      "skirt-settle-preset": {
+        "title": "Hair & Hem Settle",
+        "summary": "Lifted hair and skirt gently settle in the breeze into the calm end frame."
+      },
+      "light-transition": {
+        "title": "Lights Rising",
+        "summary": "Keep the camera locked while letting light gradually fill into the end frame."
+      },
+      "dusk-to-lamps-preset": {
+        "title": "Dusk to Warm Lamps",
+        "summary": "Transition smoothly from cool twilight to warm evening lamps glowing in the end frame."
+      },
+      "arc-transition": {
+        "title": "Arc to the Other Side",
+        "summary": "Move along a short arc to arrive at the end-frame angle."
+      },
+      "intimate-transition": {
+        "title": "From Gaze to Embrace",
+        "summary": "The same adult couple shares a gaze before slowly drawing close."
+      },
+      "private-transition": {
+        "title": "Shifting Portrait Light",
+        "summary": "With the same adult portrait set, soft light gradually shifts to the end frame."
+      },
+      "silk-unfold-fl": {
+        "title": "Warm Light Unfold",
+        "summary": "In warm amber light, strap and posture ease gradually with each breath into the end frame."
+      },
+      "motion-playful": {
+        "title": "Clear Playful Expression",
+        "summary": "Lively eyes and brows paired with breezy swaying tree shadows."
+      },
+      "motion-thoughtful": {
+        "title": "Quiet Blind Stripes",
+        "summary": "Preserves focused, serene micro-expressions inside diagonal afternoon light."
+      },
+      "motion-stage-idol": {
+        "title": "Stage Idol Motion Transfer",
+        "summary": "Paired with dance reference video, keeping bright expressions in spotlight and stardust."
+      },
+      "motion-neon-groove": {
+        "title": "Neon Groove Motion Transfer",
+        "summary": "Pink-purple neon rim light tracks the motion with upbeat, beat-synced expression."
+      },
+      "motion-jazz-studio": {
+        "title": "Jazz Studio Expression Transfer",
+        "summary": "Paired with dance reference video, keeping confident alluring eye contact in crimson side light."
+      },
+      "motion-whisper": {
+        "title": "Soft Whisper Smile",
+        "summary": "Gentle conversational expression at the lips under golden autumn light."
+      },
+      "motion-warm": {
+        "title": "Warm Window Motion",
+        "summary": "Soft side lighting with a calm, focused expression."
+      },
+      "motion-cool": {
+        "title": "Cool Light Motion",
+        "summary": "Crisp facial features with lighting that stays consistent through motion."
+      },
+      "motion-sunset": {
+        "title": "Sunset Golden Groove",
+        "summary": "Warm sunset glow outlines the silhouette while smiling eyes follow the reference motion."
+      },
+      "motion-fireworks": {
+        "title": "Fireworks Night Afterglow",
+        "summary": "Shifting sky colors highlight lively eyes following the motion changes."
+      },
+      "intimate-motion": {
+        "title": "Dusk Close Shot",
+        "summary": "Adult character preserves driving motion with a soft gaze."
+      },
+      "intimate-motion-tender": {
+        "title": "Onsen Mist Tender Gaze",
+        "summary": "Maintains a focused, lingering close-up gaze through soft steam light."
+      },
+      "private-motion": {
+        "title": "Portrait Side-Light Motion",
+        "summary": "Soft sheer-curtain light frames the reference motion for an adult portrait."
+      },
+      "voice-gentle": {
+        "title": "Sunset Gentle Confession",
+        "summary": "Warm sunset light with tender smiling eyes, creating an intimate spoken mood."
+      },
+      "voice-whisper": {
+        "title": "Candlelit Night Whisper",
+        "summary": "Gentle whispering expression amid flickering warm candle bokeh."
+      },
+      "voice-playful": {
+        "title": "Bright Lively Dialogue",
+        "summary": "Crisp dappled light with expressive brows following the voice rhythm."
+      },
+      "voice-autumn-talk": {
+        "title": "Autumn Shade Murmur",
+        "summary": "Quiet speaking under warm ginkgo sunlight with a calm, natural flow."
+      },
+      "voice-warm": {
+        "title": "Window-Side Chat",
+        "summary": "Relaxed expression and focused gaze bathed in warm light."
+      },
+      "voice-cool": {
+        "title": "Cool-Light Dialogue",
+        "summary": "Cool lighting preserves facial depth with a bright, upbeat expression."
+      },
+      "voice-moonlit": {
+        "title": "Moonlit Mist Confession",
+        "summary": "Moonlit mist rim light highlighting a shy, reserved gaze."
+      },
+      "intimate-voice": {
+        "title": "Dusk Whisper",
+        "summary": "Soft spoken lines for an adult character, with gentle light preserving expression."
+      },
+      "intimate-voice-tender": {
+        "title": "Water-Ripple Close Confession",
+        "summary": "Flowing water light with a tender gaze synced to the voice track."
+      },
+      "private-voice": {
+        "title": "Portrait Close Monologue",
+        "summary": "Adult portrait atmosphere with expressions driven by the original voice track."
+      }
+    }
+  },
+  "setupModels": {
+    "anima-miaomiao-v1.6": {
+      "label": "MiaoMiao Harem Anima 1.6",
+      "purpose": "Primary pick · All-round anime aesthetics, character CG, and atmosphere"
+    },
+    "anima-base-v1.0": {
+      "label": "Anima Base v1.0",
+      "purpose": "Secondary pick · More freedom for artist styles, aesthetics, and LoRA control"
+    },
+    "anima-miaomiao-v1.2": {
+      "label": "MiaoMiao Harem Anima 1.2",
+      "purpose": "Legacy aesthetic · Keep consistency with existing works and personal taste"
+    },
+    "anima-yume-v1.0": {
+      "label": "Anima Yume v1.0 final",
+      "purpose": "Candidate · Alternative fine-tune route pinned to the currently adapted version"
+    },
+    "anima-miaomiao-2.9b-beta1.1": {
+      "label": "MiaoMiao Harem Anima 2.9B Beta 1.1",
+      "purpose": "Advanced · 2.9B aesthetic fine-tune, no character LoRAs; requires more runtime headroom"
+    },
+    "anima-miaomiao-realskin-2.9b-v1.0": {
+      "label": "MiaoMiao RealSkin Anima 2.9B 1.0",
+      "purpose": "Realistic skin texture · 40-layer Anima; no character LoRAs, pending on-device image QA"
+    },
+    "L_NENE_V21_ANIMA": {
+      "label": "Ayachi Nene · Anima v21",
+      "purpose": "Trained personally by the Huiyu author · Character image LoRA"
+    },
+    "L_NAT_V21_ANIMA": {
+      "label": "Shiki Natsume · Anima v21",
+      "purpose": "Trained personally by the Huiyu author · Character image LoRA"
+    },
+    "L_ENDFIELD_ALL_V1_ANIMA": {
+      "label": "Endfield Character Pack · Anima v1.0",
+      "purpose": "Dedicated to Endfield characters · Download source requires Civitai login"
+    },
+    "chat-qwen-4b": {
+      "label": "Lightweight · Qwen3.5 4B",
+      "purpose": "6–8 GB VRAM tier candidate · Lightweight text chat, leaves runtime headroom"
+    },
+    "chat-qwen-9b": {
+      "label": "Balanced · Qwen3.5 9B",
+      "purpose": "Optional for 8 GB, standard pick for 10–16 GB · Balances quality and resource usage"
+    },
+    "chat-qwen-27b-iq3": {
+      "label": "Performance · Qwen3.8 27B IQ3",
+      "purpose": "16 GB VRAM tier candidate · Pick 9B if headroom is tight; short context by default"
+    },
+    "chat-qwen-27b-q4": {
+      "label": "High Precision · Qwen3.8 27B Q4",
+      "purpose": "24 GB+ VRAM tier candidate · Higher precision; actual peak depends on context length"
+    },
+    "runtime-llama-cuda": {
+      "label": "llama.cpp cuda",
+      "purpose": "Local chat runtime environment"
+    },
+    "runtime-llama-cudart": {
+      "label": "llama.cpp cudart",
+      "purpose": "Local chat runtime environment"
+    },
+    "runtime-llama-vulkan": {
+      "label": "llama.cpp vulkan",
+      "purpose": "Local chat runtime environment"
+    },
+    "runtime-comfy-nvidia": {
+      "label": "ComfyUI Portable CUDA 13.0",
+      "purpose": "Image generation runtime · Standalone Python"
+    },
+    "runtime-comfy-amd": {
+      "label": "ComfyUI Portable AMD · Experimental",
+      "purpose": "AMD ROCm image generation runtime · Radeon 880M candidate; requires compatible drivers and on-device QA"
+    },
+    "runtime-comfy-cu126": {
+      "label": "ComfyUI Portable CUDA 12.6",
+      "purpose": "Image generation runtime · Standalone Python"
+    },
+    "runtime-kjnodes": {
+      "label": "ComfyUI-KJNodes",
+      "purpose": "Required custom node for Anima image generation"
+    },
+    "runtime-anima-teacache": {
+      "label": "ComfyUI-Anima-TeaCache",
+      "purpose": "Required custom node for Anima image generation"
+    },
+    "L_SI_ANIMA_BASE_V1": {
+      "label": "Si · Anima Base LoRA v1",
+      "purpose": "Si character image LoRA · Recommended weight 0.8"
+    },
+    "L_ARCANE_ANIMA_V2": {
+      "label": "Jue · Anima LoRA v2",
+      "purpose": "Jue (Li Zhiyan) character image LoRA · Recommended weight 0.95"
+    }
+  },
+  "loras": {
+    "L_ENDFIELD_ALL_V1_ANIMA": {
+      "name": "Endfield Character Pack · Anima v1.0"
+    },
+    "L_NENE_V18_WD14": {
+      "name": "ayachi_nene_v18_wd14",
+      "description": "Ayachi Nene character LoRA v18. Trained on WAI Illustrious v17 using 55 unique images auto-tagged with WD14 and manually reviewed one by one; unified SFW and R18 identity, nene_r18 triggers adult content, prioritizing facial likeness."
+    },
+    "L_NAT_V18_WD14": {
+      "name": "shiki_natsume_v18_wd14",
+      "description": "Shiki Natsume character LoRA v18. Trained on WAI Illustrious v17 using 40 current unique images auto-tagged with WD14 and manually reviewed one by one; face-first priority, natsume_r18 controls adult state, and natsume_official_qipao controls the official cheongsam."
+    },
+    "L_NAT_V21_ANIMA": {
+      "name": "shiki_natsume_v21_anima",
+      "description": "Shiki Natsume character LoRA v21 (Anima unified). Implements the 08-13 decision of \"unified training without isolating quality priors\": R18 samples retain the natsume_r18 rating tag without rendering isolation, so all samples share a unified high-quality learning signal. Two-stage render matrix + finals + owner review: preliminaries of 126 images (6 candidates × 7 scenes × 3 seeds, Base+24s/CFG3) placed e16 first in average score (53.7); official group of 126 images (Aesthetic + official params 30s/CFG4.5/er_sde) placed e04 first in average score (63.3); finals of 42 images (Base+24s/CFG3, e16 vs e04 across all scenes) were won by e16 (60 on close-up identity, 2/3 pass on complex low-light, strengths covering v19 hard gate), and final owner review promoted e16 (e04 kept as fallback). Aesthetic v1.1 is the production default base model."
+    },
+    "L_NENE_V21_ANIMA": {
+      "name": "ayachi_nene_v21_anima",
+      "description": "Ayachi Nene character LoRA v21 (Anima unified). Implements the 08-13 decision of \"unified training without isolating quality priors\": R18 samples no longer carry rendering isolation tags, so all samples share a unified high-quality learning signal while rating is handled by explicit/safe tags. Two-stage render matrix + tiebreaker + owner review: preliminaries of 126 images (6 candidates × 7 scenes × 3 seeds, Base+24s/CFG3) gave e12 the highest average score; finals of 63 images (Aesthetic + official params 30s/CFG4.5/er_sde) gave e12 the fewest failures; tiebreaker (witch outfit sc105/sc300 + face close-ups, 28 images) showed e16 outperforming e12 at both scales for facial expression and witch-outfit scenes, and owner review reversed the call to promote e16 (e12 kept as fallback). Aesthetic v1.1 base model + official parameters are recommended for production."
+    }
+  }
+}

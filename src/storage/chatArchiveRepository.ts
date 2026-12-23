@@ -1,4 +1,5 @@
 import { profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
+import { tStorageChat } from '../i18n/storageChat.ts'
 import { kvGet, kvSet } from '@/platform/web/kvStore'
 import { CHAT_ARCHIVE_KEY, normalizeChatArchive, type ChatArchive } from '@/utils/chatArchive'
 import { listCompanionCharacterIds } from '@/utils/companionRegistry'
@@ -8,7 +9,7 @@ import { CHAT_ARCHIVE_CHANGED_KEY, CHAT_ARCHIVE_KV_KEY } from '@/utils/storageKe
 export { CHAT_ARCHIVE_KV_KEY } from '@/utils/storageKeys'
 
 export async function withChatArchiveMutation<T>(work: () => Promise<T>): Promise<T> {
-  if (!navigator.locks?.request) return Promise.reject(new Error('当前浏览器不支持安全的多窗口归档保存，请使用桌面版或新版浏览器。'))
+  if (!navigator.locks?.request) return Promise.reject(new Error(tStorageChat('noMultiWindowArchive')))
   return await navigator.locks.request(CHAT_ARCHIVE_KEY, work)
 }
 
@@ -19,12 +20,12 @@ export async function readChatArchive(characterIds = listCompanionCharacterIds()
   signal?.throwIfAborted()
   const stored = profileRuntimeActive() ? await readProfileChatArchive() : await kvGet(CHAT_ARCHIVE_KV_KEY)
   signal?.throwIfAborted()
-  if (stored !== null && (typeof stored !== 'object' || Array.isArray(stored))) throw new Error('聊天归档格式异常，原件已保留。')
-  if (stored !== null && !Object.hasOwn(stored, 'archived')) throw new Error('聊天归档结构不完整，原件已保留。')
+  if (stored !== null && (typeof stored !== 'object' || Array.isArray(stored))) throw new Error(tStorageChat('archiveAbnormal'))
+  if (stored !== null && !Object.hasOwn(stored, 'archived')) throw new Error(tStorageChat('archiveIncomplete'))
   if (stored !== null) return normalizeChatArchive(stored, characterIds)
   const legacyText = localStorage.getItem(CHAT_ARCHIVE_KEY)
   const legacy: unknown = legacyText === null ? null : JSON.parse(legacyText)
-  if (legacyText !== null && legacy === null) throw new Error('聊天归档格式损坏，原件已保留。')
+  if (legacyText !== null && legacy === null) throw new Error(tStorageChat('archiveCorrupt'))
   return normalizeChatArchive(legacy, characterIds)
 }
 

@@ -19,6 +19,7 @@ import {
   type TempResultOwner,
   type TempResultRecord,
 } from '@/utils/tempResult'
+import { tComposablesPrompt } from '@/i18n/composablesPrompt'
 
 interface TempRestoreObserver extends ResultRestoreOwner {
   publish(url: string, adopt: () => void): boolean
@@ -36,8 +37,8 @@ export async function captureTempResult(input: {
     let imageId = ''
     try {
       const previous = readTempResult()
-      if (previous?.pendingCommit) { observer.flash('上次入册回执尚未核对，原恢复指针已保留；可恢复原图继续入册或显式清除'); return }
-      if (repository !== artworkRepository || !sameTempResultOwner(owner)) throw new Error('原图属于另一资料来源，请恢复原工作区')
+      if (previous?.pendingCommit) { observer.flash(tComposablesPrompt('trPendingCommitKept')); return }
+      if (repository !== artworkRepository || !sameTempResultOwner(owner)) throw new Error(tComposablesPrompt('trOtherSourceRestore'))
       imageId = await repository.putImage(input.blob)
       if (!observer.current()) { void repository.deleteImage(imageId).catch(() => {}); return }
       const record = { ...input.partial, imageId, savedAt: Date.now(), owner, pendingCommit: observer.pending() }
@@ -56,7 +57,7 @@ export async function captureTempResult(input: {
         } catch { /* An unreadable pointer cannot prove that this alias is unreferenced. */ }
       }
       console.warn('[temp-result] capture failed', error)
-      if (observer.current()) observer.flash('临时成片保存失败：请入册，或下载原图后明确清除，再离开')
+      if (observer.current()) observer.flash(tComposablesPrompt('trSaveFailedKeepCanvas'))
     }
   })
 }
@@ -70,7 +71,7 @@ export async function releaseTempResult(input: {
   if (revision !== state.mutation() || repository !== artworkRepository || !sameTempResultOwner(owner)
     || latest?.imageId !== record?.imageId || latest?.pendingCommit?.operationId !== record?.pendingCommit?.operationId) return
   const mutation = state.claim()
-  if (!clearTempResult()) throw new Error('临时成片清除尚未写入，恢复指针已保留')
+  if (!clearTempResult()) throw new Error(tComposablesPrompt('trClearNotSaved'))
   await confirmTempResult()
   if (repository !== artworkRepository || !sameTempResultOwner(owner)) return
   if (mutation === state.mutation() && !readTempResult()) state.cleared()
@@ -116,15 +117,15 @@ export async function finishManualTempSave(outcome: Promise<{ entry: HistoryEntr
   const result = await outcome
   if ('error' in result) throw result.error
   const entry = result.entry
-  if (!entry) { if (view.current()) view.pb.flash('入册未成功，画面仍在画布上，请重试或下载原图'); return }
+  if (!entry) { if (view.current()) view.pb.flash(tComposablesPrompt('trArchiveFailedKeepCanvas')); return }
   // A completed save belongs to the clicked image, not a newer canvas result.
   if (view.current()) {
     view.displayedResultHistoryId.value = entry.id
     try { await view.releaseTemp(entry) }
-    catch { view.pb.flash('画面已入册，临时标记清除尚未确认；恢复连接后可继续核对'); view.forget(); return }
+    catch { view.pb.flash(tComposablesPrompt('trArchivedTempClearPending')); view.forget(); return }
   }
   view.forget()
-  if (view.current()) view.pb.flash('画面已存入本地作品册')
+  if (view.current()) view.pb.flash(tComposablesPrompt('trSavedLocalGallery'))
 }
 
 interface ResultActionOwner {
@@ -160,18 +161,18 @@ export async function handleAnimaResultAction(input: AnimaAutomaticInput, owner:
     return
   }
   try {
-    if (!result.blob.size) throw new Error('成片数据为空')
+    if (!result.blob.size) throw new Error(tComposablesPrompt('trEmptyOutput'))
     const saved = await owner.commitResult(input.artwork)
-    if (!saved) throw new Error('作品册写入失败')
+    if (!saved) throw new Error(tComposablesPrompt('trGalleryWriteFailed'))
     if (current()) {
       displayedResultHistoryId.value = saved.id
-      try { await releaseTemp(saved); pb.flash('已自动存入作品册') }
-      catch { pb.flash('图片已自动入册，临时标记清除尚未确认；恢复连接后可继续核对') }
+      try { await releaseTemp(saved); pb.flash(tComposablesPrompt('trAutoSaved')) }
+      catch { pb.flash(tComposablesPrompt('trAutoSavedClearPending')) }
     }
   } catch (e) {
     console.warn('anima direct autosave failed', e)
     if (!current()) return
-    pb.flash('自动入册失败：成片已保留在临时缓冲，可手动点「存入作品册」')
+    pb.flash(tComposablesPrompt('trAutoSaveFailedKeepTemp'))
     await captureTemp({
       engine: result.metadata.engine,
       prompt: result.metadata.prompt,
@@ -231,10 +232,10 @@ export async function restorePendingAnimaSource(source: PendingAnimaSource, deps
     // Publication has its own result owner. Losing this read's visit must not
     // interrupt the only Blob's already-authorized durable handoff.
     if (!source.intent) await observer.capture(source)
-    if (observer.current()) deps.pb.flash('已找回未落稳原图，可继续保存或明确清除；入册编号保持原身份')
+    if (observer.current()) deps.pb.flash(tComposablesPrompt('trRecoveredUnsettled'))
     return true
   } catch (error) {
-    if (observer.current()) deps.pb.flash(error instanceof Error ? error.message : '原图来源暂时无法核对，图片仍保留')
+    if (observer.current()) deps.pb.flash(error instanceof Error ? error.message : tComposablesPrompt('trSourceCheckFailed'))
     return false
   }
 }
@@ -283,15 +284,15 @@ export async function restoreUnarchivedResult(deps: TempResultDeps, storedResult
   }
   let record: TempResultRecord | null, owner: TempResultOwner | undefined
   try { record = readTempResult(); if (record) owner = resolveTempResultOwner(record) }
-  catch (error) { if (current()) pb.flash(error instanceof Error ? error.message : '临时成片身份暂时无法核对'); return false }
+  catch (error) { if (current()) pb.flash(error instanceof Error ? error.message : tComposablesPrompt('trIdentityCheckFailed')); return false }
   if (!record || !current()) return false
   const repository = artworkRepository
   let blob: Blob | null = null
   try { blob = await repository.getImage(record.imageId, signal) }
-  catch { if (current()) pb.flash('临时成片暂时无法读取，恢复指针已保留，请恢复原工作区后重试'); return false }
+  catch { if (current()) pb.flash(tComposablesPrompt('trReadFailedRestoreWorkspace')); return false }
   if (!current() || repository !== artworkRepository || !owner || !sameTempResultOwner(owner)) return false
-  if (!blob || !blob.size) { pb.flash('临时成片原图暂时不可用，恢复指针已保留'); return false }
-  if (record.engine !== 'sd' && !record.animaMetadata) { pb.flash('临时成片元数据不完整，原记录已保留'); return false }
+  if (!blob || !blob.size) { pb.flash(tComposablesPrompt('trOrigUnavailableKept')); return false }
+  if (record.engine !== 'sd' && !record.animaMetadata) { pb.flash(tComposablesPrompt('trMetaIncompleteKept')); return false }
   const samePointer = () => {
     const latest = readTempResult()
     return latest?.imageId === record.imageId && latest.savedAt === record.savedAt
@@ -300,7 +301,7 @@ export async function restoreUnarchivedResult(deps: TempResultDeps, storedResult
   }
   if (!samePointer()) return false
   try { await writeTempResultDurable({ ...record, owner }) }
-  catch { if (current()) pb.flash('临时成片来源尚未写稳，恢复指针已保留'); return false }
+  catch { if (current()) pb.flash(tComposablesPrompt('trSourceUnsettledKept')); return false }
   if (!current() || repository !== artworkRepository || !sameTempResultOwner(owner) || !samePointer()) return false
   const url = publishBlob(blob, deps, observer, url => {
     if (record.engine === 'sd' && pb.isPopular) pb.setStudioSubject()
@@ -322,6 +323,6 @@ export async function restoreUnarchivedResult(deps: TempResultDeps, storedResult
   })
   if (!url) return false
   storedResultUrl.value = url; adoptLegacy({ ...record, owner }, url)
-  if (current()) pb.flash('已找回上次未入册的成片：可点「存入作品册」，或点「清除」丢弃')
+  if (current()) pb.flash(tComposablesPrompt('trRecoveredUnarchived'))
   return true
 }

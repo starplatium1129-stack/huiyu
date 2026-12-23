@@ -3,6 +3,7 @@ import type { StudioProjectRepository } from '../../application/studio/projectRe
 import { getDesktopRuntime } from '../desktop/runtime'
 import { createWebStudioRepository } from './studioProjectRepository'
 import { kvGet } from './kvStore'
+import { tPlatformRuntime } from '../../i18n/platformRuntime'
 
 export const browserStudioVideoKey = (projectId: string, sourceProfileId?: string) =>
   'aics-model-draft-studio-video-web-' + (sourceProfileId || 'browser') + '-' + projectId
@@ -89,7 +90,7 @@ export async function prepareLegacyStudioMigration(
       profile !== getDesktopRuntime().bootstrap?.sourceProfileId ||
       (profile && profile !== sourceProfileId)
     )
-      throw new Error('创作项目的来源资料已改变，请重新开始迁移。')
+      throw new Error(tPlatformRuntime('lcSourceChanged'))
   }
   check()
   const repo = createWebStudioRepository(check)

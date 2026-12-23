@@ -1,5 +1,6 @@
 import { artworkTimestamp, parseArtworkRecords } from './artworkRepository.ts'
 import type { ArtworkRecord, ArtworkSearchSummary } from '../../types/artwork.ts'
+import { apiErrorsText } from '../../i18n/apiErrors.ts'
 
 /** Saved metadata shared by full-text search and exact gallery filters. */
 export function artworkTags(item: ArtworkRecord): string[] {
@@ -38,7 +39,7 @@ export function searchArtworkRecords(raw: unknown, query: string): ArtworkSearch
 
 export function parseArtworkSearchSummaries(raw: unknown): ArtworkSearchSummary[] {
   if (!Array.isArray(raw) || raw.length > 205 || parseArtworkRecords(raw).length !== raw.length) {
-    throw new Error('作品搜索响应无效')
+    throw new Error(apiErrorsText('searchResponseInvalid'))
   }
   return raw.map(({ id, title, sceneTitle, scene, timestamp, size }) => ({ id, title, sceneTitle, scene, timestamp, size }))
 }

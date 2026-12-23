@@ -61,6 +61,8 @@ export interface PromptPlan {
     castLayout?: boolean
     formation?: CastFormation
     interaction?: string
+    characterBox?: import('./scene').NormalizedBox
+    objects?: readonly import('./scene').BlueprintMossObject[]
     referenceIdentityTerms?: string[]
     referenceLayout?: {
       layout: import('./generation').InterrogateAssistLayout

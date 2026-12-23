@@ -1,4 +1,5 @@
 import { desktopRuntimeIdentity, desktopRuntimeFetch, getDesktopRuntime } from '@/platform/desktop/runtime'
+import { apiErrorsText } from '@/i18n/apiErrors'
 import { publishProfileChange } from '@/platform/desktop/profileChanges'
 import { abortableTask } from '@/utils/abortableTask'
 import type { WorkspaceJobProgress } from './workspaceJobs'
@@ -88,19 +89,19 @@ function resource(command: Record<string, unknown>): [string, string] {
     case 'profile.resetChat': return ['POST', '/profile/chat/reset']
     case 'profile.readDrafts': return ['GET', `/profile/drafts?windowId=${encode(command.windowId)}` + (command.ifVersion === undefined ? '' : `&ifVersion=${encode(command.ifVersion)}`)]
     case 'profile.saveDraft': return ['PUT', '/profile/drafts']
-    default: throw new Error('不支持的工作区操作')
+    default: throw new Error(apiErrorsText('workspaceOpUnsupported'))
   }
 }
 async function requestOnce<T>(command: Record<string, unknown>, signal?: AbortSignal): Promise<T> {
   const runtime = getDesktopRuntime(), session = runtime.bootstrap?.runtime?.workspace
-  if (runtime.connection !== 'ready' || !session) throw new Error('私人工作区尚未连接')
+  if (runtime.connection !== 'ready' || !session) throw new Error(apiErrorsText('workspaceNotConnected'))
   const identity = desktopRuntimeIdentity(runtime.bootstrap)
   const [method, path] = resource(command)
   const deadline = AbortSignal.timeout(command.kind === 'restoreArtworks' ? 125_000 : 35_000)
   const requestSignal = signal ? AbortSignal.any([signal, deadline]) : deadline
   const checkSession = () => {
     requestSignal.throwIfAborted()
-    if (getDesktopRuntime().connection !== 'ready' || desktopRuntimeIdentity() !== identity) throw new Error('工作区连接已变化，请重新读取')
+    if (getDesktopRuntime().connection !== 'ready' || desktopRuntimeIdentity() !== identity) throw new Error(apiErrorsText('workspaceConnChangedReload'))
   }
   requestSignal.throwIfAborted()
   if (method !== 'GET') command = structuredClone(command)
@@ -111,8 +112,8 @@ async function requestOnce<T>(command: Record<string, unknown>, signal?: AbortSi
     ...payload })
   const result = await response.json()
   checkSession()
-  if (!response.ok) throw new WorkspaceRequestError(result.error || result.message || '工作区操作未完成', result.code, command.operationId, response.status)
-  if (result.workspaceId !== session.workspaceId || result.runtimeEpoch !== session.runtimeEpoch) throw new Error('工作区连接已变化，请重新读取')
+  if (!response.ok) throw new WorkspaceRequestError(result.error || result.message || apiErrorsText('workspaceOpIncomplete'), result.code, command.operationId, response.status)
+  if (result.workspaceId !== session.workspaceId || result.runtimeEpoch !== session.runtimeEpoch) throw new Error(apiErrorsText('workspaceConnChangedReload'))
   if (command.kind === 'profile.saveSetting') publishProfileChange('settings')
   else if (command.kind === 'profile.saveChatRecord') publishProfileChange('chat')
   else if (command.kind === 'profile.saveDraft') publishProfileChange('draft')

@@ -1,4 +1,4 @@
-; Product-only integration. Never stop a process from an installer: its owner
+﻿; Product-only integration. Never stop a process from an installer: its owner
 ; must save work and exit normally. Unknown Restart Manager state also refuses.
 Var GamePreviousInstallDirectory
 !macro GameTrackFile target
@@ -53,7 +53,7 @@ Var GamePreviousInstallDirectory
   ${If} $R3 != 0
     SetErrorLevel $R3
     ${IfNot} ${Silent}
-      MessageBox MB_ICONEXCLAMATION "绘遇或资源任务仍在运行，或无法确认程序已退出。请先保存工作，从托盘菜单完全退出绘遇，断开正在使用的绘遇 MCP，等待命令行和资源任务结束后重试。程序和个人内容尚未替换。"
+      MessageBox MB_ICONEXCLAMATION "$(GameErrStillRunning)"
     ${EndIf}
     Pop $R3
     Pop $R2
@@ -92,7 +92,7 @@ Function GameCheckPreviousStopped
   ${EndIf}
   ${If} $GamePreviousInstallDirectory == ""
     SetErrorLevel 1603
-    MessageBox MB_ICONEXCLAMATION "无法确认旧版安装位置。请先保存工作并完全退出绘遇，再从 Windows 设置中卸载旧版；默认保留应用数据，然后重新安装。"
+    MessageBox MB_ICONEXCLAMATION "$(GameErrLegacyLocation)"
     Abort
   ${EndIf}
   !insertmacro GameRequireStopped "$GamePreviousInstallDirectory"

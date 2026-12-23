@@ -8,6 +8,7 @@ import { readGalleryDerivative, safeImageUrl, sameArtworkMedia } from './gallery
 import type { RouteLocationNormalizedLoaded, Router } from 'vue-router';
 import type { ArtworkRecord } from '@/types/artwork';
 import type { ArtworkDerivativeLease } from '@/application/artwork/artworkRepository';
+import { tComposablesGallery } from '@/i18n/composablesGallery';
 
 interface UseGalleryComparisonOptions {
   history: Ref<ArtworkRecord[]>;
@@ -168,7 +169,7 @@ export function useGalleryComparison(options: UseGalleryComparisonOptions) {
     parentLoading.value = true; parentError.value = '';
     const timer = setTimeout(() => {
       if (!isCurrent()) return;
-      parentError.value = '修改前原图读取超时。';
+      parentError.value = tComposablesGallery('gcmpTimeout');
       controller.abort(); parentRead = null; parentLoading.value = false; readingOriginal = false;
     }, 35_000);
     parentTimer = timer;
@@ -194,11 +195,11 @@ export function useGalleryComparison(options: UseGalleryComparisonOptions) {
         if (fallback) await publishOriginal(fallback);
       }
     } catch {
-      if (isCurrent()) parentError.value = '修改前原图暂时无法读取。';
+      if (isCurrent()) parentError.value = tComposablesGallery('gcmpUnread');
     } finally {
       clearTimeout(timer);
       if (isCurrent()) {
-        if (readingOriginal && !parentOriginal.value && !parentError.value) parentError.value = '修改前原图暂时无法读取。';
+        if (readingOriginal && !parentOriginal.value && !parentError.value) parentError.value = tComposablesGallery('gcmpUnread');
         parentLoading.value = false; parentRead = null; readingOriginal = false;
       }
     }
@@ -231,11 +232,11 @@ export function useGalleryComparison(options: UseGalleryComparisonOptions) {
       return false;
     return Boolean(parentArtwork.value || parentImageUrl.value || thumbUrls.get(String(current.value.id)));
   });
-  const parentImageLabel = computed(() => parentOriginal.value ? '修改前原图' : parentImageUrl.value ? '修改前预览' : '缩略图预览');
+  const parentImageLabel = computed(() => parentOriginal.value ? tComposablesGallery('gcmpLabelOriginal') : parentImageUrl.value ? tComposablesGallery('gcmpLabelPreview') : tComposablesGallery('gcmpLabelThumb'));
   const parentImageStatus = computed(() => ({
     failed: Boolean(parentError.value),
-    message: parentLoading.value ? `正在读取修改前原图${parentImageUrl.value ? '，当前保留预览' : ''}…`
-      : parentError.value ? `${parentError.value}${parentImageUrl.value ? '当前显示预览，可重新读取原图。' : '可重新读取修改前原图。'}` : '',
+    message: parentLoading.value ? tComposablesGallery('gcmpLoading', { keep: parentImageUrl.value ? tComposablesGallery('gcmpKeepPreview') : '' })
+      : parentError.value ? tComposablesGallery(parentImageUrl.value ? 'gcmpErrKeep' : 'gcmpErrRetry', { err: parentError.value }) : '',
   }));
   async function retryParentImage() { if (!parentLoading.value) await loadParent(); }
   function setComparisonMediaSuspended(suspended: boolean) {
@@ -381,10 +382,10 @@ export function useGalleryComparisonFlow(options: UseGalleryComparisonFlowOption
 
   const comparisonMarksMessage = computed(() => {
     if (comparisonMarkPending.value) return '';
-    if (comparisonMetadataReady()) return comparisonMarkOutcome.value === 'unconfirmed' ? '已重新读取作品册，请核对当前标记；此前操作未全部确认。' : '';
-    if (comparisonMarkOutcome.value === 'saved') return '标记已保存，但作品信息尚未重新读取。请先重新读取，不要重复保存。';
-    if (comparisonMarkOutcome.value === 'unconfirmed') return '标记结果未全部确认，请先重新读取作品册后核对，不要重复提交。';
-    return '作品信息尚未就绪，请重新读取后再标记。';
+    if (comparisonMetadataReady()) return comparisonMarkOutcome.value === 'unconfirmed' ? tComposablesGallery('gcmpRereadCheck') : '';
+    if (comparisonMarkOutcome.value === 'saved') return tComposablesGallery('gcmpSavedReread');
+    if (comparisonMarkOutcome.value === 'unconfirmed') return tComposablesGallery('gcmpUnconfirmedReread');
+    return tComposablesGallery('gcmpNotReady');
   });
 
   async function retryComparisonMarks() {

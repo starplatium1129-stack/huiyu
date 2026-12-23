@@ -92,12 +92,12 @@
           <span class="scene-card-body">
             <span class="scene-card-title">
               <ArchiveIcon v-if="pb.sceneId === scene.id" name="success" class="scene-selection-check" />
-              <span class="scene-card-name">{{ scene.title }}</span>
+              <span class="scene-card-name">{{ localizeSceneTitle(scene.id, scene.title) }}</span>
             </span>
-            <span v-if="scene.story" class="scene-card-story">{{ scene.story }}</span>
+            <span v-if="scene.story" class="scene-card-story">{{ localizeCoreSceneDetail(scene.id)?.story || scene.story }}</span>
             <span class="scene-card-meta">
               <span v-if="personaCoreIds.has(scene.id)" class="scene-core-mark">{{ panelText('core') }}</span>
-              <span v-if="scene.category" class="scene-cat-tag">{{ scene.category }}</span>
+              <span v-if="scene.category" class="scene-cat-tag">{{ localizeSceneCategory(scene.category) }}</span>
               <span v-if="scene.rating && scene.rating !== 'All'" class="scene-rating-tag">{{ scene.rating }}</span>
             </span>
           </span>
@@ -125,6 +125,7 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import ArchiveStatePanel from '@/components/visual/ArchiveStatePanel.vue'
 import PopularBlueprintPicker from '@/components/popular/PopularBlueprintPicker.vue'
 import { useShowcaseAssets } from '@/composables/scene/useShowcaseAssets'
+import { localizeCoreSceneDetail, localizeOutfitName, localizeSceneCategory, localizeSceneTitle } from '@/i18n/dataDisplay'
 import type { Scene } from '@/stores/promptBuilderStore'
 import type { SceneBlueprint } from '@/utils/popularContent'
 
@@ -144,7 +145,7 @@ const popularOutfitNames = computed<Record<string, string>>(() => {
   if (subject.kind !== 'popular') return {}
   const character = pb.popularCharacters.find(item => item.id === subject.characterId)
   if (!character) return {}
-  return Object.fromEntries(character.outfits.map(outfit => [outfit.id, outfit.name]))
+  return Object.fromEntries(character.outfits.map(outfit => [outfit.id, localizeOutfitName(character.id, outfit.id, outfit.name)]))
 })
 function retryBlueprints() {
   if (pb.subject.kind === 'popular') void pb.loadPopularCharacter(pb.subject.characterId).catch(() => {})

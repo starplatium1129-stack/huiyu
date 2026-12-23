@@ -223,7 +223,7 @@ pub fn open_atelier(app: &AppHandle, gateway_url: &str, target: Option<&str>) {
             }
         }
         match builder
-            .title("绘遇 · HUIYU")
+            .title(crate::i18n::atelier_title())
             // The controlled bridge clamps and persists Ctrl±/0 and Ctrl+wheel.
             .zoom_hotkeys_enabled(false)
             .inner_size(bounds.width as f64, bounds.height as f64)
@@ -271,7 +271,7 @@ pub fn create_companion_window(app: &AppHandle, gateway_url: &str) -> tauri::Res
     // WebView creation waits for the UI thread, which also reads preferences.
     let always_on_top = state.preferences.recover_lock().always_on_top;
     let win = webview_builder(app, "companion", source)
-        .title("绘遇 Companion")
+        .title(crate::i18n::companion_title())
         .inner_size(bounds.width as f64, bounds.height as f64)
         .position(bounds.x as f64, bounds.y as f64)
         .min_inner_size(
@@ -343,7 +343,7 @@ pub fn open_companion_chat(app: &AppHandle, gateway_url: &str) {
         let always_on_top = state.preferences.recover_lock().always_on_top;
         save_window_bounds(&state.paths.companion_chat_window_file, bounds, Some(&placement.physical));
         match webview_builder(&app, "companion-chat", source)
-            .title("绘遇对白")
+            .title(crate::i18n::companion_chat_title())
             .zoom_hotkeys_enabled(false)
             .inner_size(bounds.width as f64, bounds.height as f64)
             .position(bounds.x as f64, bounds.y as f64)

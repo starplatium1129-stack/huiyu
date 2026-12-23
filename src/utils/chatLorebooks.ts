@@ -1,5 +1,6 @@
 import { profileLocalStorage as localStorage } from '@/platform/web/profileStorage'
 import { CHAT_LOREBOOKS_KEY } from './storageKeys'
+import { tUtilsChatCompanion } from '../i18n/utilsChatCompanion.ts'
 
 export type LorebookPosition = 'before_char' | 'after_char' | 'at_depth'
 
@@ -62,7 +63,7 @@ function normalizePosition(value: unknown): LorebookPosition {
 export function createBlankLoreEntry(order = 100): LorebookEntry {
   return {
     id: makeId('lore-entry'),
-    comment: '新条目',
+    comment: tUtilsChatCompanion('loreNewEntry'),
     keys: [],
     secondaryKeys: [],
     content: '',
@@ -78,10 +79,10 @@ export function createBlankLoreEntry(order = 100): LorebookEntry {
   }
 }
 
-export function createBlankLorebook(name = '新建世界书', characterId?: string): Lorebook {
+export function createBlankLorebook(name = tUtilsChatCompanion('loreNewBook'), characterId?: string): Lorebook {
   return {
     id: makeId('lorebook'),
-    name: name.trim().slice(0, 64) || '新建世界书',
+    name: name.trim().slice(0, 64) || tUtilsChatCompanion('loreNewBook'),
     description: '',
     enabled: true,
     scope: characterId ? 'characters' : 'global',
@@ -93,7 +94,7 @@ export function createBlankLorebook(name = '新建世界书', characterId?: stri
 
 /** Record names are persisted and exported, independently of the interface language. */
 export function createNumberedLorebook(number: number): Lorebook {
-  return createBlankLorebook(`世界书 ${number}`)
+  return createBlankLorebook(tUtilsChatCompanion('loreNumberedBook', { number }))
 }
 
 function normalizeEntry(raw: unknown, fallbackOrder = 100): LorebookEntry | null {
@@ -134,7 +135,7 @@ function normalizeBook(raw: unknown): Lorebook | null {
     .slice(0, 200)
   return {
     id: typeof r.id === 'string' && r.id.trim() ? r.id.trim().slice(0, 80) : makeId('lorebook'),
-    name: String(r.name ?? '未命名世界书').trim().slice(0, 64) || '未命名世界书',
+    name: String(r.name ?? tUtilsChatCompanion('loreUntitledBook')).trim().slice(0, 64) || tUtilsChatCompanion('loreUntitledBook'),
     description: String(r.description ?? '').trim().slice(0, 200),
     enabled: r.enabled !== false,
     scope: r.scope === 'characters' ? 'characters' : 'global',
@@ -174,7 +175,7 @@ export function saveLorebookStore(store: LorebookStore): LorebookStore {
     recursive: Boolean(store.recursive),
     books: store.books.slice(0, 40).map(book => ({
       ...book,
-      name: book.name.trim().slice(0, 64) || '未命名世界书',
+      name: book.name.trim().slice(0, 64) || tUtilsChatCompanion('loreUntitledBook'),
       description: book.description.trim().slice(0, 200),
       entries: book.entries.slice(0, 200),
       updatedAt: Date.now(),
@@ -184,14 +185,14 @@ export function saveLorebookStore(store: LorebookStore): LorebookStore {
   return normalized
 }
 
-export function importTavernLorebookJson(raw: unknown, fallbackName = '导入的世界书'): Lorebook {
+export function importTavernLorebookJson(raw: unknown, fallbackName = tUtilsChatCompanion('loreImportedBook')): Lorebook {
   if (!raw || typeof raw !== 'object') {
-    throw new Error('世界书 JSON 格式无效')
+    throw new Error(tUtilsChatCompanion('loreInvalidJson'))
   }
   const obj = raw as Record<string, unknown>
   const entriesSource = obj.entries
   if (!entriesSource || (typeof entriesSource !== 'object' && !Array.isArray(entriesSource))) {
-    throw new Error('未找到 World Info entries 字段')
+    throw new Error(tUtilsChatCompanion('loreMissingEntries'))
   }
   const normalized = normalizeBook({
     name: typeof obj.name === 'string' && obj.name.trim() ? obj.name : fallbackName.replace(/\.json$/i, ''),
@@ -202,7 +203,7 @@ export function importTavernLorebookJson(raw: unknown, fallbackName = '导入的
     entries: entriesSource,
   })
   if (!normalized || !normalized.entries.length) {
-    throw new Error('该世界书中没有可识别的条目')
+    throw new Error(tUtilsChatCompanion('loreNoRecognizableEntries'))
   }
   return normalized
 }

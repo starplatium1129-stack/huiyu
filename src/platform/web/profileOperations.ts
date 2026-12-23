@@ -1,6 +1,7 @@
 import type { ProfileDomain, ProfileRecord, ProfileSnapshot } from '../../../types/profile'
 import { CHAT_DRAFT_PREFIX, SD_PENDING_QUEUE_KEY } from '../../utils/storageKeys'
 import type { ProfilePort } from './profileStorage'
+import { tPlatformRuntime } from '../../i18n/platformRuntime'
 
 export interface ProfileWriteOperation {
   domain: ProfileDomain
@@ -79,7 +80,7 @@ export async function runProfileWrite(write: ProfileWriteOperation, access: Writ
       write.operationId = crypto.randomUUID()
     }
   }
-  throw new Error('其他窗口正在修改同一资料，请稍后重试；当前编辑已保留。')
+  throw new Error(tPlatformRuntime('poOtherWindowEdit'))
 }
 
 interface ChatActionState { epoch: number; writes: number; reset: string; pending: boolean; archiveLoaded: boolean; archiveVersion?: string }
@@ -109,7 +110,7 @@ export async function readArchive(access: ChatActions): Promise<unknown> {
   if (before.epoch !== after.epoch || before.writes !== after.writes || after.pending
     || (snapshot.unchanged && access.values.get(ARCHIVE_IDENTITY) !== cached)
     || before.archiveVersion !== after.archiveVersion && snapshot.version !== after.archiveVersion
-    || snapshot.resetRevision !== after.reset || (record?.revision ?? 0) < (access.revisions.get(ARCHIVE_IDENTITY) ?? 0)) throw new Error('聊天资料已变化，请重新读取归档。')
+    || snapshot.resetRevision !== after.reset || (record?.revision ?? 0) < (access.revisions.get(ARCHIVE_IDENTITY) ?? 0)) throw new Error(tPlatformRuntime('poChatChanged'))
   if (!snapshot.unchanged) {
     if (record) { access.values.set(ARCHIVE_IDENTITY, structuredClone(record)); access.revisions.set(ARCHIVE_IDENTITY, record.revision) }
     else { access.values.delete(ARCHIVE_IDENTITY); access.revisions.delete(ARCHIVE_IDENTITY) }
@@ -131,7 +132,7 @@ export async function resetChat(access: ChatActions): Promise<void> {
   const before = access.state()
   const snapshot = await access.port.resetChat({ operationId: crypto.randomUUID(), expectedReset: before.reset })
   const after = access.state()
-  if (before.epoch !== after.epoch || before.writes !== after.writes || after.pending) throw new Error('聊天清除已交接，资料在等待期间变化，请重新读取。')
+  if (before.epoch !== after.epoch || before.writes !== after.writes || after.pending) throw new Error(tPlatformRuntime('poChatClearHandoff'))
   for (const [key, record] of access.values) if (access.isChat(record.key)
     || record.key.startsWith('aics_chat_draft_v1:')
     || record.key === 'aics_chat_story_summary_v1'

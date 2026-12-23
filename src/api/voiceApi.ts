@@ -1,4 +1,5 @@
 import { IRODORI_ENGINE, IRODORI_REQUEST_TIMEOUT_MS } from '../application/voice/enginePolicy.ts'
+import { tApiRuntime } from '../i18n/apiRuntime.ts'
 import { isRecord as isObject } from '../utils/dataRecords.ts'
 import type { TranslateRequest, TtsRequest, VoiceBinding, VoicePrepareRequest } from '../../types/voice.ts'
 import { ApiClientError, apiClient, type ApiResponseObject } from './client.ts'
@@ -30,7 +31,7 @@ interface VoiceAudioResult { blob: Blob; extension: string; queueWaitMs: number 
 async function synthesizeVoice(payload: VoiceSynthesisPayload, options: VoiceCallOptions): Promise<VoiceAudioResult> {
   const controller = new AbortController()
   const abort = () => controller.abort()
-  if (options.signal?.aborted) throw new ApiClientError('请求已取消', { kind: 'aborted' })
+  if (options.signal?.aborted) throw new ApiClientError(tApiRuntime('voiceRequestCancelled'), { kind: 'aborted' })
   options.signal?.addEventListener('abort', abort, { once: true })
   let timedOut = false
   const timeout = payload.expectedEngineId === IRODORI_ENGINE ? IRODORI_REQUEST_TIMEOUT_MS : VOICE_API_TIMEOUTS.synthesize
@@ -45,25 +46,25 @@ async function synthesizeVoice(payload: VoiceSynthesisPayload, options: VoiceCal
       const error = isObject(body) ? body : {}
       const detail = typeof error.detail === 'string' ? error.detail : ''
       const message = response.status === 502 && /ECONNREFUSED|9880/.test(detail)
-        ? '角色语音服务未启动。到控制面板点「启动语音」。'
-        : [typeof error.error === 'string' ? error.error : '', detail].filter(Boolean).join('：') || `语音生成失败 (${response.status})`
+        ? tApiRuntime('voiceServiceStopped')
+        : [typeof error.error === 'string' ? error.error : '', detail].filter(Boolean).join('：') || tApiRuntime('voiceGenFailedStatus', { status: response.status })
       throw new ApiClientError(message, {
         kind: 'http', status: response.status, detail, responseBody: error,
         code: typeof error.code === 'string' ? error.code : undefined,
       })
     }
     const blob = await response.blob()
-    if (!blob.size) throw new ApiClientError('语音服务返回了空音频', { kind: 'invalid-response', status: response.status })
+    if (!blob.size) throw new ApiClientError(tApiRuntime('voiceEmptyAudio'), { kind: 'invalid-response', status: response.status })
     const media = await readVoiceMedia(blob)
     controller.signal.throwIfAborted()
-    if (!media) throw new ApiClientError('配音服务没有返回音频，请检查语音配置。', { kind: 'invalid-response', status: response.status })
+    if (!media) throw new ApiClientError(tApiRuntime('voiceNoAudio'), { kind: 'invalid-response', status: response.status })
     const wait = Number(response.headers.get('X-Voice-Queue-Wait'))
     return { ...media, queueWaitMs: Number.isFinite(wait) && wait > 0 ? wait : 0 }
   } catch (error) {
-    if (timedOut) throw new ApiClientError('语音生成超时，请稍后重试', { kind: 'timeout' })
-    if (options.signal?.aborted) throw new ApiClientError('请求已取消', { kind: 'aborted' })
+    if (timedOut) throw new ApiClientError(tApiRuntime('voiceGenTimeout'), { kind: 'timeout' })
+    if (options.signal?.aborted) throw new ApiClientError(tApiRuntime('voiceRequestCancelled'), { kind: 'aborted' })
     if (error instanceof ApiClientError) throw error
-    throw new ApiClientError('语音服务连接失败', { kind: 'network', detail: error instanceof Error ? error.message : String(error) })
+    throw new ApiClientError(tApiRuntime('voiceConnectFailed'), { kind: 'network', detail: error instanceof Error ? error.message : String(error) })
   } finally {
     clearTimeout(timer)
     options.signal?.removeEventListener('abort', abort)

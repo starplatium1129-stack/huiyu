@@ -46,7 +46,7 @@ function invalidResponse(
   detail: string,
   responseBody: ApiResponseObject | null = null,
 ): ApiClientError {
-  return new ApiClientError(`服务器返回了无效响应：${detail}`, {
+  return new ApiClientError(apiErrorsText('invalidResponseDetail', { detail }), {
     kind: 'invalid-response',
     status,
     detail,
@@ -89,18 +89,18 @@ export async function readResponse(response: Response, signal: AbortSignal): Pro
     text = await response.text()
   } catch {
     signal.throwIfAborted()
-    throw await invalidBody('响应正文未能完整读取')
+    throw await invalidBody(apiErrorsText('bodyReadFailed'))
   }
   signal.throwIfAborted()
-  if (!text.trim()) throw await invalidBody('响应正文为空')
+  if (!text.trim()) throw await invalidBody(apiErrorsText('bodyEmpty'))
 
   let parsed: unknown
   try {
     parsed = JSON.parse(text)
   } catch {
-    throw await invalidBody('响应正文不是完整、有效的 JSON')
+    throw await invalidBody(apiErrorsText('bodyInvalidJson'))
   }
-  if (!isResponseObject(parsed)) throw await invalidBody('JSON 顶层必须是对象')
+  if (!isResponseObject(parsed)) throw await invalidBody(apiErrorsText('bodyTopLevelObject'))
   if (!response.ok || parsed.ok === false) {
     await preloadApiErrorsLocale()
     throw httpFailure(response, parsed)
@@ -124,7 +124,7 @@ function applyResponseContract<T extends object>(
   validate: ((value: ApiResponseObject) => boolean) | undefined,
 ): T {
   if (validate && !validate(value)) {
-    throw invalidResponse(status, '响应对象不符合预期格式', value)
+    throw invalidResponse(status, apiErrorsText('bodyContractMismatch'), value)
   }
   return value as T
 }
@@ -199,11 +199,11 @@ interface CacheEntry extends TransportedResponse {
 }
 
 function transportError(kind: 'aborted' | 'network', error?: unknown): ApiClientError {
-  return new ApiClientError(kind === 'aborted' ? '请求已取消' : '网络请求失败', { kind, detail: errorDetail(error) })
+  return new ApiClientError(kind === 'aborted' ? apiErrorsText('requestAborted') : apiErrorsText('networkFailed'), { kind, detail: errorDetail(error) })
 }
 
 function timeoutError(timeoutMs: number, error?: unknown): ApiClientError {
-  return new ApiClientError(`请求超时（${Math.ceil(timeoutMs / 1000)} 秒）`, { kind: 'timeout', detail: errorDetail(error) })
+  return new ApiClientError(apiErrorsText('requestTimeoutSeconds', { seconds: Math.ceil(timeoutMs / 1000) }), { kind: 'timeout', detail: errorDetail(error) })
 }
 
 function createApiClient(fetchImplementation: FetchImplementation = browserFetch): ApiClient {
@@ -338,7 +338,7 @@ function createApiClient(fetchImplementation: FetchImplementation = browserFetch
         try {
           serializedBody = body instanceof Blob ? body : JSON.stringify(body)
         } catch (error) {
-          throw new ApiClientError('请求数据无法序列化', {
+          throw new ApiClientError(apiErrorsText('bodySerializeFailed'), {
             kind: 'network',
             detail: errorDetail(error),
           })
@@ -509,7 +509,7 @@ export const apiClient: ApiClient = {
   async request<T extends object>(url: string, options?: ApiRequestOptions): Promise<T> {
     const generation = runtimeGeneration
     const result = await runtimeClient.request<T>(url, options)
-    if (generation !== runtimeGeneration) throw new ApiClientError('运行时连接已更新，请重新读取', { kind: 'aborted', code: 'RUNTIME_EPOCH_CHANGED' })
+    if (generation !== runtimeGeneration) throw new ApiClientError(apiErrorsText('runtimeConnectionUpdated'), { kind: 'aborted', code: 'RUNTIME_EPOCH_CHANGED' })
     return result
   },
 }

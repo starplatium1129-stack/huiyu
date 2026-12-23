@@ -1,5 +1,6 @@
 /** AICGImageStore 的 TypeScript 替代：IndexedDB 图片 Blob 存储 */
 import { withMigrationWrite, assertWebArtworkWritable } from './migrationBarrier.ts'
+import { tPlatformCore } from '../../i18n/platformCore.ts'
 
 export const studioStores = ['studioProjects', 'studioAssets', 'studioVersions', 'studioShots'] as const
 export type StudioStore = typeof studioStores[number]
@@ -46,7 +47,7 @@ function openDb(): Promise<IDBDatabase> {
   if (dbPromise) return dbPromise
   dbPromise = new Promise<IDBDatabase>((resolve, reject) => {
     const idb = globalThis.indexedDB
-    if (!idb) { reject(new Error('当前浏览器不支持 IndexedDB')); return }
+    if (!idb) { reject(new Error(tPlatformCore('noIndexedDb'))); return }
     const req = idb.open(DB_NAME, DB_VERSION)
     req.onupgradeneeded = event => {
       if (!req.result.objectStoreNames.contains(STORE_NAME))
@@ -58,7 +59,7 @@ function openDb(): Promise<IDBDatabase> {
       db.onversionchange = () => { db.close(); dbPromise = null }
       resolve(db)
     }
-    req.onerror = () => reject(req.error ?? new Error('图片数据库打开失败'))
+    req.onerror = () => reject(req.error ?? new Error(tPlatformCore('imageDbOpenFailed')))
   }).catch(error => {
     dbPromise = null
     throw error
@@ -85,13 +86,13 @@ function transact<T>(mode: IDBTransactionMode, action: (store: IDBObjectStore) =
     let result: IDBRequest | undefined
     try { action(store) } catch (e) { transaction.abort(); reject(e); return }
     transaction.oncomplete = () => resolve(result?.result as T | undefined)
-    transaction.onerror   = () => reject(transaction.error ?? new Error('图片数据库事务失败'))
-    transaction.onabort   = () => reject(transaction.error ?? new Error('图片数据库事务已取消'))
+    transaction.onerror   = () => reject(transaction.error ?? new Error(tPlatformCore('imageTxFailed')))
+    transaction.onabort   = () => reject(transaction.error ?? new Error(tPlatformCore('imageTxAborted')))
   }))
 }
 
 export async function imgPut(file: Blob): Promise<string> {
-  if (!(file instanceof Blob) || !file.size) throw new Error('图片文件为空')
+  if (!(file instanceof Blob) || !file.size) throw new Error(tPlatformCore('imageFileEmpty'))
   const id = createId()
   await tx('readwrite', store => store.put({
     id,
@@ -105,9 +106,9 @@ export async function imgPut(file: Blob): Promise<string> {
 }
 
 export async function imgPutRecord(record: ImageRecordInput, check?: () => void): Promise<string> {
-  if (!record?.id?.trim()) throw new Error('图片记录缺少 ID')
-  if (record.id.trim().startsWith(studioMediaPrefix)) throw new Error('创作资产原件由版本库保存')
-  if (!(record.blob instanceof Blob) || !record.blob.size) throw new Error('图片记录为空')
+  if (!record?.id?.trim()) throw new Error(tPlatformCore('imageMissingId'))
+  if (record.id.trim().startsWith(studioMediaPrefix)) throw new Error(tPlatformCore('studioAssetManaged'))
+  if (!(record.blob instanceof Blob) || !record.blob.size) throw new Error(tPlatformCore('imageRecordEmpty'))
   const n = { id: record.id.trim(), blob: record.blob, name: record.name ?? '', type: record.type ?? record.blob.type, size: record.blob.size, created_at: record.created_at ?? Date.now() }
   // A source-bound import may invalidate while the database/lock is opening.
   await tx('readwrite', store => { check?.(); store.put(n) })
@@ -122,7 +123,7 @@ export async function imgGetRecord(id: string): Promise<StoredImageRecord | null
     try { transaction = db.transaction(STORE_NAME, 'readonly') } catch (e) { reject(e); return }
     const req = transaction.objectStore(STORE_NAME).get(id.trim())
     req.onsuccess = () => resolve(req.result?.blob instanceof Blob ? req.result as StoredImageRecord : null)
-    req.onerror   = () => reject(req.error ?? new Error('图片读取失败'))
+    req.onerror   = () => reject(req.error ?? new Error(tPlatformCore('imageReadFailed')))
   })
 }
 
@@ -147,13 +148,13 @@ export async function imgList(): Promise<StoredImageRecord[]> {
     const before = store.getAll(IDBKeyRange.upperBound(studioMediaPrefix,true))
     const after = store.getAll(IDBKeyRange.lowerBound(studioMediaEnd))
     transaction.oncomplete = () => resolve([...before.result,...after.result])
-    transaction.onabort = () => reject(transaction.error ?? new Error('图片列表读取失败'))
+    transaction.onabort = () => reject(transaction.error ?? new Error(tPlatformCore('imageListFailed')))
   })
 }
 
 /** Includes temporary and trash media; migration must never infer the set from history. */
 export async function imgPage(after?: string, limit = 20, includeStudio = false): Promise<{ entries: StoredImageRecord[]; nextCursor: string | null }> {
-  if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new Error('无效的图片迁移分页大小')
+  if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new Error(tPlatformCore('invalidImagePageSize'))
   const db = await openDb()
   return new Promise((resolve, reject) => {
     const entries: StoredImageRecord[] = []
@@ -178,6 +179,6 @@ export async function imgCount(): Promise<number> {
     const store = transaction.objectStore(STORE_NAME)
     const total = store.count(), studio = store.count(IDBKeyRange.bound(studioMediaPrefix,studioMediaEnd,false,true))
     transaction.oncomplete = () => resolve(total.result - studio.result)
-    transaction.onabort = () => reject(transaction.error ?? new Error('图片计数失败'))
+    transaction.onabort = () => reject(transaction.error ?? new Error(tPlatformCore('imageCountFailed')))
   })
 }

@@ -5,6 +5,7 @@ import {
 } from '@/composables/useSpeechConversation'
 import { isSpeechInputReady, normalizeSpeechInputConfig, type SpeechInputConfig } from '@/utils/speechInputConfig'
 import { useSpeechInputConfig } from '@/composables/useSpeechInputConfig'
+import { tComposablesCompanion } from '@/i18n/composablesCompanion'
 
 interface CompanionSpeechInputDeps {
   busy: Ref<boolean>
@@ -63,15 +64,15 @@ export function useCompanionSpeechInput(deps: CompanionSpeechInputDeps) {
     || speechState.value === 'recognizing')
   const speechHold = useManualSpeechHold(speechInput, () => !speechButtonDisabled.value)
   const speechButtonText = computed(() => {
-    if (speechState.value === 'acquiring') return '启动中…'
-    if (speechState.value === 'capturing') return '松开结束'
-    if (speechState.value === 'recognizing') return '识别中…'
-    if (speechState.value === 'error') return '重试'
-    return '按住说话'
+    if (speechState.value === 'acquiring') return tComposablesCompanion('csiStarting')
+    if (speechState.value === 'capturing') return tComposablesCompanion('csiReleaseToStop')
+    if (speechState.value === 'recognizing') return tComposablesCompanion('csiRecognizing')
+    if (speechState.value === 'error') return tComposablesCompanion('csiRetry')
+    return tComposablesCompanion('csiHoldToTalk')
   })
   const speechStateText = computed(() => {
-    if (speechState.value === 'capturing') return '聆听中…'
-    if (speechState.value === 'recognizing') return '正在识别…'
+    if (speechState.value === 'capturing') return tComposablesCompanion('csiListening')
+    if (speechState.value === 'recognizing') return tComposablesCompanion('csiRecognizingActive')
     if (speechState.value === 'error') return speechError.value
     return speechNotice.value
   })
@@ -121,7 +122,7 @@ export function useCompanionSpeechInput(deps: CompanionSpeechInputDeps) {
 
   function onSpeechSessionEnd() {
     speechSession.endSession()
-    speechNotice.value = '已结束连续对话'
+    speechNotice.value = tComposablesCompanion('csiEndedContinuous')
     reconcileAutoListen()
   }
 

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { useAnime25DStage } from '@/composables/useAnime25DStage'
+import { tStageAvatarControls } from '@/i18n/stageAvatarControls'
 
 const props = defineProps<{ runtime: ReturnType<typeof useAnime25DStage> }>()
 const input = ref<HTMLInputElement | null>(null)
@@ -23,7 +24,7 @@ function choose(el: HTMLInputElement | null) {
 </script>
 
 <template>
-  <section class="anime25d-settings" aria-label="Iki 2.5D 立绘">
+  <section class="anime25d-settings" :aria-label="tStageAvatarControls('ikiAria')">
     <input
       ref="input"
       type="file"
@@ -31,31 +32,31 @@ function choose(el: HTMLInputElement | null) {
       hidden
     />
     <input ref="folderInput" type="file" webkitdirectory multiple hidden />
-    <p>导入 Iki 编辑器导出的 .iki 模型，或带标准分层命名的 .psd 文件，由本地 WebGL2 引擎实时驱动眨眼、眼神追踪与口型同步。</p>
+    <p>{{ tStageAvatarControls('ikiIntro') }}</p>
     <div class="anime25d-actions">
       <button
         class="btn btn-ghost"
         type="button"
         :disabled="runtime.busy.value"
         @click="choose(input)"
-      >{{ runtime.operation.value === 'upload' ? '正在解析与绑骨…' : (runtime.selected.value ? '更换 .iki / PSD' : '导入 .iki / 分层 PSD') }}</button>
-      <button class="btn btn-ghost" type="button" :disabled="runtime.busy.value" @click="choose(folderInput)">导入 Banana 3 拆件包</button>
+      >{{ runtime.operation.value === 'upload' ? tStageAvatarControls('ikiParsing') : (runtime.selected.value ? tStageAvatarControls('ikiReplace') : tStageAvatarControls('ikiImport')) }}</button>
+      <button class="btn btn-ghost" type="button" :disabled="runtime.busy.value" @click="choose(folderInput)">{{ tStageAvatarControls('ikiImportBanana') }}</button>
       <button
         v-if="runtime.selected.value"
         class="btn btn-ghost"
         type="button"
         :disabled="runtime.busy.value"
         @click="runtime.remove()"
-      >{{ runtime.operation.value === 'remove' ? '正在切回…' : '切回原立绘' }}</button>
+      >{{ runtime.operation.value === 'remove' ? tStageAvatarControls('ikiRemoving') : tStageAvatarControls('ikiRemove') }}</button>
     </div>
     <span v-if="runtime.modelName.value" class="anime25d-filename">
       {{ runtime.modelName.value }}
-      <template v-if="runtime.layerCount.value">（{{ runtime.sourceKind.value === 'banana' ? '拆件包自动绑骨 · ' : runtime.sourceKind.value === 'psd' ? 'PSD 自动绑骨 · ' : '' }}{{ runtime.layerCount.value }} 个部件）</template>
+      <template v-if="runtime.layerCount.value">（{{ tStageAvatarControls('ikiLayerCount', { source: runtime.sourceKind.value === 'banana' ? tStageAvatarControls('ikiSourceBanana') : runtime.sourceKind.value === 'psd' ? tStageAvatarControls('ikiSourcePsd') : '', count: runtime.layerCount.value }) }}）</template>
     </span>
     <p v-for="(warn, idx) in runtime.warnings.value" :key="idx" class="anime25d-warning">{{ warn }}</p>
     <p v-if="runtime.settingsError.value || runtime.error.value" role="alert">{{ runtime.settingsError.value || runtime.error.value }}</p>
     <p class="anime25d-hint">
-      可在 <a href="https://zeikar.dev/iki/" target="_blank" rel="noopener noreferrer">Iki 在线编辑器</a> 精调网格与物理参数后导出 .iki 直接导入。
+      {{ tStageAvatarControls('ikiHintBefore') }} <a href="https://zeikar.dev/iki/" target="_blank" rel="noopener noreferrer">{{ tStageAvatarControls('ikiEditorLink') }}</a> {{ tStageAvatarControls('ikiHintAfter') }}
     </p>
   </section>
 </template>

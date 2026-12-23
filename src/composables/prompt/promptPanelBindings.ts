@@ -21,8 +21,9 @@ import type { AnimaPhase } from '@/types/anima'
 import type { PromptBatchRunnersDeps } from './usePromptBatchRunners'
 import type { usePromptMaterials, VoiceStudioHandle } from './usePromptLifecycle'
 import type { usePromptSdQueue } from './usePromptSdQueue'
+import { tComposablesPrompt } from '@/i18n/composablesPrompt'
 
-export const BUSY_HINT = '生成中，请稍候'
+export const BUSY_HINT = computed(() => tComposablesPrompt('ppbBusyHint'))
 
 // ── Drawing Navigation Injection ─────────────────────────────────────────────
 
@@ -42,7 +43,7 @@ export const drawingNavigationKey: InjectionKey<DrawingNavigation> = Symbol('dra
 
 export function useDrawingNavigation() {
   const navigation = inject(drawingNavigationKey)
-  if (!navigation) throw new Error('绘图工具需在绘图画室内使用')
+  if (!navigation) throw new Error(tComposablesPrompt('ppbStudioOnly'))
   return navigation
 }
 
@@ -132,11 +133,11 @@ export function useGenerationPresentation(
     const needsReview = !preparing && engine.generationNeedsReview.value
     const value = engine.generationProgress.value
     // Native stages and step counts are product copy; other provider node names stay diagnostic.
-    const runningMessage = phase === 'running' && !needsReview ? engine.generationRunningText.value || '正在绘制…' : ''
+    const runningMessage = phase === 'running' && !needsReview ? engine.generationRunningText.value || tComposablesPrompt('ppbDrawing') : ''
     return {
       phase, needsReview, review, completed: !preparing && phase === 'succeeded' && completed(),
       canRetryCancellation: phase === 'cancelling' && Boolean(engine.generationError.value),
-      message: preparing || runningMessage || engine.generationStatusText.value || ({ submitting: '正在提交生成…', cancelling: '正在停止，等待确认…' } as Partial<Record<AnimaPhase, string>>)[phase as AnimaPhase] || '',
+      message: preparing || runningMessage || engine.generationStatusText.value || ({ submitting: tComposablesPrompt('ppbSubmitting'), cancelling: tComposablesPrompt('ppbCancelling') } as Partial<Record<AnimaPhase, string>>)[phase as AnimaPhase] || '',
       progress: phase === 'running' && typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : null,
       previewUrl: phase === 'running' ? engine.generationPreview.value : null,
     }
@@ -180,7 +181,7 @@ export interface PromptRenderBindings extends
   resetAnimaDefaults: Anima['resetModelDefaults']
   refreshAnimaBackend: Anima['refreshBackend']
   engineTitle: (engine: DrawEngine) => string | undefined
-  BUSY_HINT: string
+  BUSY_HINT: Readonly<Ref<string>>
   reuseSuccessfulRecipe: (id: string | number) => Promise<void>
   reuseLastSeed: () => void
   resetSdParams: () => void
@@ -212,7 +213,7 @@ export interface PromptDeliveryBindings extends Pick<Engine, 'generationBusy'> {
   animaOnline: Readonly<Ref<boolean>>
   scenes: Readonly<Ref<ReturnType<PromptBatchRunnersDeps['sceneBlueprints']>>>
   sdQueue: Pick<Queue['sdQueue'], 'total' | 'done' | 'paused' | 'activeJob' | 'queue' | 'pause' | 'resume' | 'clear' | 'remove'>
-  BUSY_HINT: string
+  BUSY_HINT: Readonly<Ref<string>>
   autoSaveToGallery: Ref<boolean>
   batchRunning: Ref<boolean>
   batchOpen: Ref<boolean>

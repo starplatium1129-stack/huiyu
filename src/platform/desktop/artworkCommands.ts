@@ -1,4 +1,5 @@
 import { WorkspaceRequestError } from '../../api/workspace.ts'
+import { tPlatformRuntime } from '../../i18n/platformRuntime.ts'
 import { ArtworkMutationUnconfirmedError } from '../../application/artwork/artworkMutationOutcome.ts'
 import { parseArtworkSearchSummaries } from '../../application/artwork/searchIndex.ts'
 import { parseArtworkRecords } from '../../application/artwork/artworkRepository.ts'
@@ -12,7 +13,7 @@ function record(value: unknown): value is Record<string, unknown> {
 }
 function receipt<T>(value: unknown, command: Command, decode?: (value: Record<string, unknown>) => T): T {
   if (!record(value) || value.operationId !== command.operationId || value.kind !== command.kind
-    || !Number.isSafeInteger(value.revision) || Number(value.revision) < 0) throw new Error('作品操作回执身份无效')
+    || !Number.isSafeInteger(value.revision) || Number(value.revision) < 0) throw new Error(tPlatformRuntime('cmdReceiptInvalid'))
   return decode ? decode(value) : structuredClone(value) as T
 }
 
@@ -23,7 +24,7 @@ function receipt<T>(value: unknown, command: Command, decode?: (value: Record<st
 export function createArtworkCommandWriter(request: Request, authority: () => string, invalidate: () => void) {
   return async function write<T>(input: Command, decode?: (value: Record<string, unknown>) => T): Promise<T> {
     const command = structuredClone(input), owner = authority()
-    const check = () => { if (authority() !== owner) throw new Error('作品操作的工作区连接已变化') }
+    const check = () => { if (authority() !== owner) throw new Error(tPlatformRuntime('cmdWorkspaceChanged')) }
     try {
       try {
         const result = await request<unknown>(command)
@@ -60,10 +61,10 @@ export function compareArtworkKeys(a: string | number, b: string | number): numb
 }
 
 export function parseArtworkSearchPage(raw: unknown) {
-  if (!raw || typeof raw !== 'object') throw new Error('作品搜索响应无效')
+  if (!raw || typeof raw !== 'object') throw new Error(tPlatformRuntime('cmdSearchInvalid'))
   const page = raw as { items: unknown; artworkRevision: unknown; nextCursor: unknown }
   if (!revision(page.artworkRevision) || !(page.nextCursor === null || typeof page.nextCursor === 'string' && page.nextCursor.trim())) {
-    throw new Error('作品搜索响应无效')
+    throw new Error(tPlatformRuntime('cmdSearchInvalid'))
   }
   return { items: parseArtworkSearchSummaries(page.items), revision: page.artworkRevision, nextCursor: page.nextCursor as string | null }
 }
@@ -72,27 +73,27 @@ export interface ArtworkRow { id: string | number; body: ArtworkRecord; revision
 interface ArtworkRecentEntry { id: string | number; timestamp: unknown; revision: number }
 
 export function parseArtworkRow(raw: unknown, expectedId: string | number): ArtworkRow | null {
-  if (!parseArtworkRecords([{ id: expectedId }]).length) throw new Error('作品编号无效')
+  if (!parseArtworkRecords([{ id: expectedId }]).length) throw new Error(tPlatformRuntime('cmdArtworkIdInvalid'))
   if (raw === null) return null
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('作品响应无效')
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error(tPlatformRuntime('cmdArtworkRespInvalid'))
   const row = raw as ArtworkRow
   if (!parseArtworkRecords([row]).length || key(row.id) !== key(expectedId) || !revision(row.revision)
     || !(row.deletedAt === null || typeof row.deletedAt === 'number' && Number.isFinite(row.deletedAt))
-    || !parseArtworkRecords([row.body]).length || key(row.body.id) !== key(row.id)) throw new Error('作品响应无效')
+    || !parseArtworkRecords([row.body]).length || key(row.body.id) !== key(row.id)) throw new Error(tPlatformRuntime('cmdArtworkRespInvalid'))
   return row
 }
 
 /** Validate the complete atomic projection before publishing or selecting any rows. */
 export function parseArtworkRecentIndex(raw: unknown): ArtworkRecentEntry[] {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('最近作品索引无效')
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error(tPlatformRuntime('cmdRecentIndexInvalid'))
   const result = raw as { items: unknown; revision: unknown }
-  if (!Array.isArray(result.items) || !revision(result.revision)) throw new Error('最近作品索引无效')
+  if (!Array.isArray(result.items) || !revision(result.revision)) throw new Error(tPlatformRuntime('cmdRecentIndexInvalid'))
   const ids = new Set<string>()
   const parsed: ArtworkRecentEntry[] = []
   for (const rawItem of result.items as unknown[]) {
     const item = parseArtworkRecords([rawItem])[0]
     if (!item || !revision(item.revision) || item.revision > result.revision || ids.has(key(item.id))) {
-      throw new Error('最近作品索引无效')
+      throw new Error(tPlatformRuntime('cmdRecentIndexInvalid'))
     }
     ids.add(key(item.id))
     parsed.push({ id: item.id, timestamp: item.timestamp, revision: item.revision })

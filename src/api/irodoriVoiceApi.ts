@@ -5,6 +5,7 @@ import {
 import { isLocalStudioHost } from '../platform/desktop/hostApi.ts'
 import type { IrodoriProfileCandidate, IrodoriRuntimeStatus } from '../types/api.ts'
 import { isRecord } from '../utils/dataRecords.ts'
+import { tApiRuntime } from '../i18n/apiRuntime.ts'
 import { apiClient, type ApiResponseObject } from './client.ts'
 
 interface IrodoriSource { url: string; license: string; bytes: number }
@@ -39,7 +40,7 @@ export interface IrodoriInstallOperation extends ControlOperationView {
 const bytes = (value: unknown) => Number.isSafeInteger(value) && Number(value) >= 0
 const nonempty = (value: unknown) => typeof value === 'string' && value.trim().length > 0
 const requireLocal = () => {
-  if (!isLocalStudioHost()) throw new Error('Irodori 原生语音设置仅限本机使用。')
+  if (!isLocalStudioHost()) throw new Error(tApiRuntime('irodoriLocalOnly'))
 }
 function officialSource(value: unknown, publisher: string): boolean {
   if (!isRecord(value) || typeof value.url !== 'string' || !nonempty(value.license) || !bytes(value.bytes)) return false
@@ -94,7 +95,7 @@ export const irodoriVoiceApi = {
   },
   setProfile(id: string, input: { enabled: boolean; expectedRevision: string }, signal?: AbortSignal) {
     requireLocal()
-    if (!isVoiceProfileId(id) || !nonempty(input.expectedRevision)) throw new Error('未能核对原声线，请刷新后再试。')
+    if (!isVoiceProfileId(id) || !nonempty(input.expectedRevision)) throw new Error(tApiRuntime('irodoriProfileUnverified'))
     return apiClient.request<{ ok: true; candidate: IrodoriProfileCandidate }>('/api/voice/irodori/profiles/' + encodeURIComponent(id), {
       method: 'POST', body: input, signal, timeoutMs: 30_000,
       validate: value => value.ok === true && isIrodoriProfileCandidate(value.candidate) && value.candidate.enabled === input.enabled,

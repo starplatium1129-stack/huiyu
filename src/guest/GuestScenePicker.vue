@@ -5,12 +5,14 @@ import StudioSearch from '@/components/ui/StudioSearch.vue'
 import StudioSkeleton from '@/components/ui/StudioSkeleton.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import type { CatalogItem, GuestRatingFilter } from './useGuestCatalog'
+import { tGuestStudio } from '@/i18n/guestStudio'
+import { formatPlural } from '@/i18n/runtime'
 
-const RATING_FILTERS: readonly { value: GuestRatingFilter; label: string }[] = [
-  { value: '', label: '全部' },
-  { value: 'SFW', label: '全年龄' },
-  { value: 'R18', label: 'R18' },
-]
+const ratingFilters = computed((): readonly { value: GuestRatingFilter; label: string }[] => [
+  { value: '', label: tGuestStudio('ratingAll') },
+  { value: 'SFW', label: tGuestStudio('ratingSfw') },
+  { value: 'R18', label: tGuestStudio('ratingR18') },
+])
 
 const props = withDefaults(defineProps<{
   items: readonly CatalogItem[]
@@ -35,9 +37,10 @@ const props = withDefaults(defineProps<{
 }>(), {
   showBack: false,
   allowCharacterScopeToggle: false,
-  emptyHint: '没有找到匹配的场景蓝图。',
-  offlineHint: '连上房主画室后可挑现成的场景蓝图。',
 })
+
+const resolvedEmptyHint = computed(() => props.emptyHint ?? tGuestStudio('emptyScenesDefault'))
+const resolvedOfflineHint = computed(() => props.offlineHint ?? tGuestStudio('offlineScenesDefault'))
 
 const emit = defineEmits<{
   'update:search': [value: string]
@@ -60,6 +63,9 @@ const searchModel = computed({
 const hasActiveFilter = computed(() =>
   Boolean(props.search || props.rating || (props.allowCharacterScopeToggle && props.filterCharacter)),
 )
+const sceneCountLabel = computed(() => props.showBack
+  ? formatPlural(props.total, { one: tGuestStudio('countTotalScenesOne'), other: tGuestStudio('countTotalScenes') })
+  : formatPlural(props.total, { one: tGuestStudio('countScenesOne'), other: tGuestStudio('countScenes') }))
 
 defineExpose({
   focusSearch: () => searchBox.value?.focus({ preventScroll: true }),
@@ -73,9 +79,9 @@ defineExpose({
       type="button"
       @click="emit('back')"
     >
-      <ArchiveIcon name="chevron-down" />全部角色
+      <ArchiveIcon name="chevron-down" />{{ tGuestStudio('allCharacters') }}
     </button>
-    <span class="guest-paneTitle">{{ filterCharacter.title }}的场景</span>
+    <span class="guest-paneTitle">{{ tGuestStudio('characterScenesTitle', { name: filterCharacter.title }) }}</span>
   </div>
 
   <StudioSearch
@@ -90,9 +96,9 @@ defineExpose({
     </template>
   </StudioSearch>
 
-  <div class="guest-ratingRow" role="group" aria-label="场景筛选">
+  <div class="guest-ratingRow" role="group" :aria-label="tGuestStudio('sceneFilterAria')">
     <button
-      v-for="option in RATING_FILTERS"
+      v-for="option in ratingFilters"
       :key="option.value || 'all'"
       type="button"
       class="guest-pillFilter"
@@ -108,37 +114,37 @@ defineExpose({
       :aria-pressed="filterCharacter?.id === selectedCharacter.id"
       @click="emit('toggleCharacterScope')"
     >
-      仅看{{ selectedCharacter.title }}
+      {{ tGuestStudio('onlyCharacter', { name: selectedCharacter.title }) }}
     </button>
-    <span v-if="total > 0" class="guest-countHint">{{ showBack ? `共 ${total} 幕` : `${total} 幕` }}</span>
+    <span v-if="total > 0" class="guest-countHint">{{ sceneCountLabel }}</span>
   </div>
 
   <div v-if="!connected && checking" class="guest-skeletonList">
     <StudioSkeleton v-for="n in 5" :key="n" variant="line" height="44px" />
   </div>
   <div v-else-if="!connected" class="guest-inlineState">
-    <p>{{ offlineHint }}</p>
+    <p>{{ resolvedOfflineHint }}</p>
     <div class="guest-inlineActions">
-      <button class="btn btn-ghost btn-sm" type="button" @click="emit('reconnect')">重新连接</button>
-      <button class="btn btn-quiet btn-sm" type="button" @click="emit('switchToFree')">看自由画灵感</button>
+      <button class="btn btn-ghost btn-sm" type="button" @click="emit('reconnect')">{{ tGuestStudio('reconnect') }}</button>
+      <button class="btn btn-quiet btn-sm" type="button" @click="emit('switchToFree')">{{ tGuestStudio('viewFreeIdeas') }}</button>
     </div>
   </div>
   <div v-else-if="error" class="guest-inlineState is-error" role="alert">
     <p>{{ error }}</p>
-    <button class="btn btn-ghost btn-sm" type="button" @click="emit('loadPage', page)">重试</button>
+    <button class="btn btn-ghost btn-sm" type="button" @click="emit('loadPage', page)">{{ tGuestStudio('retry') }}</button>
   </div>
   <div v-else-if="loading" class="guest-skeletonList">
     <StudioSkeleton v-for="n in 5" :key="n" variant="line" height="44px" />
   </div>
   <div v-else-if="!items.length" class="guest-inlineState">
-    <p>{{ emptyHint }}</p>
+    <p>{{ resolvedEmptyHint }}</p>
     <button
       v-if="hasActiveFilter"
       class="btn btn-quiet btn-sm"
       type="button"
       @click="emit('resetFilters')"
     >
-      {{ showBack ? '显示全部场景' : '重置筛选' }}
+      {{ showBack ? tGuestStudio('showAllScenes') : tGuestStudio('resetFilters') }}
     </button>
   </div>
   <div v-else class="guest-sceneList">
@@ -170,7 +176,7 @@ defineExpose({
   <StudioPagination
     v-if="pages > 1"
     compact
-    label="场景分页"
+    :label="tGuestStudio('scenePaginationAria')"
     :model-value="page"
     :pages="pages"
     :disabled="loading"

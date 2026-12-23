@@ -1,4 +1,5 @@
 import type { DirectImageDraftForm as QwenForm } from '@/types/directImageForm'
+import { tStorageRuntime } from '@/i18n/storageRuntime'
 import { profileLocalStorage, writeProfileLocal } from '@/platform/web/profileStorage'
 import { sameTempResultOwner, tempResultOwner, type TempResultOwner } from '@/utils/tempResult'
 import { artworkRepository } from './artworkRepository'
@@ -12,7 +13,7 @@ let pendingWrites = Promise.resolve()
 function activeKey(key: string, selectionKey: string, recoveryKey: string) {
   const selected = profileLocalStorage.getItem(selectionKey)
   if (selected === null) return key
-  if (selected !== key && selected !== recoveryKey) throw new Error('Qwen 草稿入口无法读取，原记录已保留')
+  if (selected !== key && selected !== recoveryKey) throw new Error(tStorageRuntime('qwenDraftEntryUnreadable'))
   return selected
 }
 export interface QwenDraftState {
@@ -62,7 +63,7 @@ function read(selectedKey: string, models: readonly { value: string }[]): Stored
     || value.resultTaskId !== null && (typeof value.resultTaskId !== 'string' || !/^(?:[0-9a-f]{32}|[0-9a-f]{8}-[0-9a-f-]{27})$/i.test(value.resultTaskId))
     || typeof value.randomSeed !== 'boolean' || typeof value.resize !== 'boolean' || value.parentId !== null && !qwenParentId(value.parentId)
     || value.source !== null && !imageRef(value.source) || !Array.isArray(value.references) || value.references.length > 3
-    || !value.references.every(imageRef) || value.references.length > 0 && !value.source) throw new Error('Qwen 草稿来源或内容无法核对，原草稿已保留')
+    || !value.references.every(imageRef) || value.references.length > 0 && !value.source) throw new Error(tStorageRuntime('qwenDraftUnverified'))
   return value as unknown as StoredDraft
 }
 
@@ -77,7 +78,7 @@ export function createQwenDraftStorage(mode: 'qwen' | 'moss' = 'qwen', editor = 
   const releasedTemporary = new Set<string>()
   const check = () => {
     owner ??= tempResultOwner()
-    if (!sameTempResultOwner(owner) || repository !== artworkRepository) throw new Error('草稿所属工作区已变化')
+    if (!sameTempResultOwner(owner) || repository !== artworkRepository) throw new Error(tStorageRuntime('draftWorkspaceChanged'))
   }
   let selectedKey = key, previous: StoredDraft | null = null
   async function restore(signal: AbortSignal): Promise<QwenDraftState | null> {
@@ -85,10 +86,10 @@ export function createQwenDraftStorage(mode: 'qwen' | 'moss' = 'qwen', editor = 
     do { pending = pendingWrites; await pending.catch(() => {}); check(); signal.throwIfAborted() } while (pending !== pendingWrites)
     selectedKey = activeKey(key, selectionKey, recoveryKey)
     const draft = read(selectedKey, models); previous = draft; if (!draft) return null
-    if (mode === 'moss' && (draft.source || draft.references.length)) throw new Error('MOSS 草稿只支持文生图，原草稿已保留')
+    if (mode === 'moss' && (draft.source || draft.references.length)) throw new Error(tStorageRuntime('mossTextOnlyDraft'))
     const load = async (ref: ImageRef) => {
       const blob = await repository.getImage(ref.imageId, signal); check(); signal.throwIfAborted()
-      if (!blob) throw new Error('草稿图片不可用，原草稿已保留；请恢复工作区后重试')
+      if (!blob) throw new Error(tStorageRuntime('draftImageUnavailable'))
       const image = await inspectDrawingImage(blob, ref.name); check(); signal.throwIfAborted()
       aliases.set(image.blob, ref.imageId); return image
     }
@@ -102,7 +103,7 @@ export function createQwenDraftStorage(mode: 'qwen' | 'moss' = 'qwen', editor = 
     const work = pendingWrites.catch(() => {}).then(async () => {
       check()
       const destination = preservePrevious ? selectedKey === key ? recoveryKey : key : selectedKey
-      if (!validForm(snapshot.form, models)) throw new Error('请补全数值参数后保存草稿；上一份草稿仍保留')
+      if (!validForm(snapshot.form, models)) throw new Error(tStorageRuntime('draftNumericIncomplete'))
       const store = async (image: DrawingImage, id: string): Promise<ImageRef> => {
         let imageId = aliases.get(image.blob)
         if (!imageId) { imageId = await repository.putImage(image.blob); check(); aliases.set(image.blob, imageId) }

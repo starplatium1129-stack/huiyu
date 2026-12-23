@@ -1,4 +1,5 @@
 import { desktopRuntimeFetch, desktopRuntimeIdentity, getDesktopRuntime, hasRuntimeTaskSession } from '../../platform/desktop/runtime.ts'
+import { tApiTasks } from '../../i18n/apiTasks'
 import type { TaskLiveProgress } from '../../../types/tasks'
 import { createSseLineBlocks } from '../../utils/sseFrames'
 import { base } from './transport'
@@ -26,7 +27,7 @@ export async function consumeTaskListEvents(signal: AbortSignal, receive: (frame
     if ([404, 405, 501].includes(response.status) || response.ok && !response.headers.get('content-type')?.includes('text/event-stream')) {
       throw new ListEventsUnsupported()
     }
-    if (!response.ok || !response.body) throw new Error('任务事件流未连接')
+    if (!response.ok || !response.body) throw new Error(tApiTasks('eventStreamDisconnected'))
     reader = response.body.getReader()
     const decoder = new TextDecoder(), readBlocks = createSseLineBlocks()
     let first = true
@@ -44,7 +45,7 @@ export async function consumeTaskListEvents(signal: AbortSignal, receive: (frame
           || !Array.isArray(frame.progress) || frame.progress.length > 32 || frame.progress.some(p => !p || typeof p.taskId !== 'string'
             || !Number.isSafeInteger(p.revision) || p.revision <= 0 || p.liveProgress !== null && (!p.liveProgress || typeof p.liveProgress.message !== 'string'
               || !(p.liveProgress.value === null || Number.isFinite(p.liveProgress.value)) || p.liveProgress.previewDataUrl != null))) {
-          throw new Error('任务事件与当前工作区不符或数据无效')
+          throw new Error(tApiTasks('eventStreamInvalid'))
         }
         first = false
         expectFrame(35_000)

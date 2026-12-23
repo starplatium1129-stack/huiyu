@@ -1,4 +1,5 @@
 import type { UpdateCheck } from '../../../types/runtime.generated'
+import { tPlatformRuntime } from '../../i18n/platformRuntime.ts'
 import { hostApi, invokeCommand, invokeHost, onHostEvent, offHostEvent } from './hostApi.ts'
 
 const phases = ['idle', 'checking', 'downloading', 'verifying', 'cancelling', 'installing', 'cancelled', 'failed'] as const
@@ -18,7 +19,7 @@ function updateState(value: unknown): DesktopUpdateState {
   if (!state || !Number.isSafeInteger(state.revision) || state.revision! < 0
     || !phases.includes(state.phase!) || typeof state.version !== 'string'
     || typeof state.statusText !== 'string' || typeof state.errorText !== 'string'
-    || typeof state.canCancel !== 'boolean') throw new Error('桌面更新状态无效')
+    || typeof state.canCancel !== 'boolean') throw new Error(tPlatformRuntime('updStateInvalid'))
   return { revision: state.revision!, phase: state.phase!, version: state.version,
     currentVersion: typeof state.currentVersion === 'string' ? state.currentVersion : '',
     statusText: state.statusText, errorText: state.errorText, canCancel: state.canCancel,
@@ -33,7 +34,7 @@ function decodeUpdateCheck(value: unknown): UpdateCheck {
   const data = value as Partial<UpdateCheck> | undefined
   if (!data || typeof data.currentVersion !== 'string' || data.available !== null
     && (typeof data.available?.version !== 'string' || typeof data.available.notes !== 'string')) {
-    throw new Error('桌面更新信息无效')
+    throw new Error(tPlatformRuntime('updInfoInvalid'))
   }
   return { currentVersion: data.currentVersion, available: data.available ?? null }
 }

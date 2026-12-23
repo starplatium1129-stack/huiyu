@@ -1,4 +1,5 @@
 import { artworkRepository } from './artworkRepository'
+import { tStorageRuntime } from '../i18n/storageRuntime'
 import { imageMediaSession } from '../platform/imageMediaSession'
 import { createDesktopStudioRepository } from '../platform/desktop/studioProjectRepository'
 import { createWebStudioRepository } from '../platform/web/studioProjectRepository'
@@ -10,7 +11,7 @@ export type { StudioProjectRepository, StudioAssetImport, StudioShotInitial } fr
 export function captureStudioProjectRepository(): StudioProjectRepository {
   const artwork = artworkRepository, session = imageMediaSession()
   function assertCurrent() {
-    if (artwork !== artworkRepository || session !== imageMediaSession()) throw new Error('创作工作区已切换，请重新打开项目')
+    if (artwork !== artworkRepository || session !== imageMediaSession()) throw new Error(tStorageRuntime('studioWorkspaceSwitched'))
   }
   return artwork.getWorkspaceMediaReference ? createDesktopStudioRepository(artwork, assertCurrent) : createWebStudioRepository(assertCurrent)
 }

@@ -24,14 +24,22 @@ import { useListTransition } from '@/composables/useListTransition'
 import { useBrowseSearch } from '@/composables/useBrowseSearch'
 import { canFeatureArtist, useFeaturedArtists } from '@/composables/useFeaturedArtists'
 import { useToast } from '@/composables/useToast'
+import { tComposablesRoot } from '@/i18n/composablesRoot'
+import { localizeCharacterName, localizeFranchiseName } from '@/i18n/dataDisplay'
 
 const PAGE_SIZE = 24
 const zhCollator = new Intl.Collator('zh-CN')
 export const SCOPE_OPTS = [{ v: 'all', get l() { return t('all') } }, { v: 'featured', get l() { return t('featured') } }] as const
 const TYPE_OPTS = [{ v: 'all', get l() { return t('allTypes') } }, { v: 'scene', get l() { return t('scene') } }, { v: 'popular', get l() { return t('popular') } }, { v: 'artist', get l() { return t('artist') } }, { v: 'lora', l: 'LoRA' }] as const
-const CHAR_OPTS = [{ v: 'all', get l() { return t('allCharacters') } }, { v: 'nene', l: '宁宁' }, { v: 'natsume', l: '夏目' }, { v: 'triad', get l() { return t('duo') } }] as const
+const CHAR_OPTS = [{ v: 'all', get l() { return t('allCharacters') } }, { v: 'nene', get l() { return tComposablesRoot('charNeneShort') } }, { v: 'natsume', get l() { return tComposablesRoot('charNatsumeShort') } }, { v: 'triad', get l() { return t('duo') } }] as const
 export const RATING_OPTS = [{ v: 'all', get l() { return t('allRatings') } }, { v: 'All', get l() { return t('allAges') } }, { v: 'R15', l: 'R15' }, { v: 'R18', l: 'R18' }] as const
-const LABELS: Record<string, string> = { nene: '绫地宁宁', natsume: '四季夏目', triad: '宁宁×夏目', R15: 'R15', R18: 'R18' }
+function labelFor(value: string): string {
+  if (value === 'nene') return tComposablesRoot('charNeneFull')
+  if (value === 'natsume') return tComposablesRoot('charNatsumeFull')
+  if (value === 'triad') return tComposablesRoot('charDuoLabel')
+  if (value === 'R15' || value === 'R18') return value
+  return ''
+}
 const TYPE_LABELS = { scene: 'sceneSample', artist: 'artistStyle', popular: 'popular', lora: 'loraSample' } as const
 
 export function useShowcaseView() {
@@ -130,14 +138,14 @@ export function useShowcaseView() {
   // Chinese uses the default Unicode case mapping; avoid resolving a locale
   // for every field on the first search and when stories arrive.
   function norm(s: string) { return s.trim().toLowerCase() }
-  function ratingLabel(v: string) { return v === 'All' ? t('allAges') : (LABELS[v] || v || t('unrated')) }
+  function ratingLabel(v: string) { return v === 'All' ? t('allAges') : (labelFor(v) || v || t('unrated')) }
   function typeLabel(v: ShowcaseEntryType) { return t(TYPE_LABELS[v] || 'scene') }
   const characterLabels = computed(() => {
-    const labels = new Map(sceneStore.directoryCharacters.map(character => [character.id, character.displayName]))
-    for (const entry of entries.value) if (entry.displayName && !labels.has(entry.char)) labels.set(entry.char, entry.displayName)
+    const labels = new Map(sceneStore.directoryCharacters.map(character => [character.id, localizeCharacterName(character.id, character.displayName)]))
+    for (const entry of entries.value) if (entry.displayName && !labels.has(entry.char)) labels.set(entry.char, localizeCharacterName(entry.char, entry.displayName))
     return labels
   })
-  function sourceCharacterName(value: string) { return LABELS[value] || characterLabels.value.get(value) || value }
+  function sourceCharacterName(value: string) { return labelFor(value) || characterLabels.value.get(value) || value }
   function charLabel(value: string) { return sourceCharacterName(value) || t('character') }
   const filterSummary = computed(() => [
     typeFilter.value === 'all' ? '' : typeLabel(typeFilter.value),
@@ -245,9 +253,9 @@ export function useShowcaseView() {
         const entry = byId.get(option.v)
         return {
           id: option.v,
-          name: entry?.displayName || option.l,
-          source: entry?.franchise || '',
-          aliases: entry?.aliases,
+          name: entry ? localizeCharacterName(entry.id, entry.displayName) : option.l,
+          source: entry?.franchise ? localizeFranchiseName(entry.franchise) : '',
+          aliases: entry ? [...(entry.aliases ?? []), entry.displayName, entry.franchise] : undefined,
           image: popularPortraitSrc(option.v, portraitVersion),
         }
       })

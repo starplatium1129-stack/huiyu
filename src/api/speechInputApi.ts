@@ -5,6 +5,7 @@
 
 import { speechInputEndpointError, type SpeechInputConfig } from '@/utils/speechInputConfig'
 import { runtimeFetch } from '@/platform/runtimeUrl'
+import { tApiRuntime } from '@/i18n/apiRuntime'
 import { apiClient } from '@/api/client'
 
 export async function probeSpeechService(config: SpeechInputConfig, signal?: AbortSignal): Promise<{ state: 'ok' | 'unknown'; message: string }> {
@@ -42,7 +43,7 @@ export async function recognizeWithAsr(
   wavBytes: Uint8Array,
   signal?: AbortSignal,
 ): Promise<AsrResult> {
-  if (signal?.aborted) throw asrError('canceled', '语音识别已取消')
+  if (signal?.aborted) throw asrError('canceled', tApiRuntime('asrCancelled'))
   const configError = speechInputEndpointError(config.endpoint)
   if (configError) throw asrError('payload', configError)
   const started = Date.now()
@@ -63,31 +64,31 @@ export async function recognizeWithAsr(
         signal: controller.signal,
       })
     } catch (error) {
-      throw asrError('network', `无法连接语音识别服务：${error instanceof Error ? error.message : String(error)}`)
+      throw asrError('network', tApiRuntime('asrConnectFailed', { error: error instanceof Error ? error.message : String(error) }))
     }
 
     let payload: unknown
     try {
       payload = await response.json()
     } catch {
-      throw asrError('payload', '语音识别服务返回了无法解析的内容')
+      throw asrError('payload', tApiRuntime('asrInvalidPayload'))
     }
 
     const value = payload && typeof payload === 'object' ? payload as Record<string, unknown> : null
     if (!response.ok || value?.ok === false) {
-      const message = typeof value?.error === 'string' ? value.error : `语音识别服务返回 ${response.status}`
+      const message = typeof value?.error === 'string' ? value.error : tApiRuntime('asrHttpStatus', { status: response.status })
       throw asrError(value?.code === 'SPEECH_TIMEOUT' ? 'timeout' : 'http', message, response.status)
     }
     const text = (payload && typeof payload === 'object' && 'text' in payload
       ? (payload as { text?: unknown }).text
       : null) as string | null
     if (typeof text !== 'string' || !text.trim()) {
-      throw asrError('payload', '没有识别到文字，请靠近麦克风说话后重试。')
+      throw asrError('payload', tApiRuntime('asrNoText'))
     }
     return { text: text.trim(), latencyMs: Date.now() - started }
   } catch (error) {
-    if (signal?.aborted) throw asrError('canceled', '语音识别已取消')
-    if (timedOut) throw asrError('timeout', '语音识别超时，请稍后重试')
+    if (signal?.aborted) throw asrError('canceled', tApiRuntime('asrCancelled'))
+    if (timedOut) throw asrError('timeout', tApiRuntime('asrTimeout'))
     throw error
   } finally {
     clearTimeout(timer)

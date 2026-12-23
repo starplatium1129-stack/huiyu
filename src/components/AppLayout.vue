@@ -31,13 +31,13 @@
             stroke-linejoin="round"
           />
           <rect x="5.2" y="5.2" width="17.6" height="17.6" rx="2" stroke="currentColor" stroke-width="0.7" opacity="0.48" />
-          <text x="14" y="13.2" text-anchor="middle" fill="currentColor" font-size="8.6" font-weight="700" class="seal-kanji">綾</text>
-          <text x="14" y="21.7" text-anchor="middle" fill="currentColor" font-size="8.6" font-weight="700" class="seal-kanji">季</text>
+          <text x="14" y="13.2" text-anchor="middle" fill="currentColor" font-size="8.6" font-weight="700" class="seal-kanji">綾</text> <!-- i18n-ignore: decorative aria-hidden hanko seal kanji -->
+          <text x="14" y="21.7" text-anchor="middle" fill="currentColor" font-size="8.6" font-weight="700" class="seal-kanji">季</text> <!-- i18n-ignore: decorative aria-hidden hanko seal kanji -->
         </svg>
       </span>
       <!-- 页脚保留独立文档入口。 -->
       <p>
-        © {{ currentYear }} 绘遇 HUIYU
+        © {{ currentYear }} 绘遇 HUIYU <!-- i18n-ignore: brand copyright wordmark -->
         <span class="site-footer-sep tw:text-disabled" aria-hidden="true">·</span>
         <RouterLink class="site-footer-link tw:text-secondary tw:underline-offset-[3px]" to="/guide">{{ t('guide') }}</RouterLink>
         <span class="site-footer-sep tw:text-disabled" aria-hidden="true">·</span>

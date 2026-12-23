@@ -228,6 +228,7 @@ import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue
 import { useFocusTrap } from '@/composables/useFocusTrap'
 import { confirmAction } from '@/composables/useConfirm'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
+import { localizeCharacterName, localizeOutfitName } from '@/i18n/dataDisplay'
 const props = defineProps<{ source: GeneratedSceneCapture }>()
 const emit = defineEmits<{ close: [] }>()
 const { title, story, rating, composition, compositionEdited, attachImage, popular, loading, saving, previewing, error,
@@ -257,10 +258,16 @@ async function close() {
 onBeforeRouteLeave(canClose)
 useFocusTrap(dialog, () => true, { onEscape: () => { void close() } })
 async function openMaintenance() { const id = savedId.value; emit('close'); await router.push({ path: '/scene-manager', query: { created: id } }) }
-const characterName = computed(() => store.popularCharacters.find(item => item.id === props.source.recipe.characterId)?.displayName
-  || ((portraitNames as Readonly<Record<string, string>>)[props.source.recipe.character || ''] || props.source.recipe.characterId || saveSceneText('original')))
-const outfitName = computed(() => store.popularCharacters.find(item => item.id === props.source.recipe.characterId)?.outfits
-  .find(item => item.id === props.source.recipe.outfitId)?.name || props.source.recipe.outfitId)
+const characterName = computed(() => {
+  const found = store.popularCharacters.find(item => item.id === props.source.recipe.characterId)
+  if (found) return localizeCharacterName(found.id, found.displayName)
+  return (portraitNames as Readonly<Record<string, string>>)[props.source.recipe.character || ''] || props.source.recipe.characterId || saveSceneText('original')
+})
+const outfitName = computed(() => {
+  const charId = props.source.recipe.characterId || ''
+  const outfit = store.popularCharacters.find(item => item.id === charId)?.outfits.find(item => item.id === props.source.recipe.outfitId)
+  return outfit ? localizeOutfitName(charId, outfit.id, outfit.name) : props.source.recipe.outfitId
+})
 const engineName = ({ anima: 'Anima', krea2: 'Krea 2', sd: 'SD' }[props.source.recipe.engine || 'sd'])
 const ratingOptions = [{ value: '', get label() { return saveSceneText('selectRating') } }, { value: 'All', get label() { return saveSceneText('allAges') } }, { value: 'R15', label: 'R15' }, { value: 'R18', label: 'R18' }]
 const compositionOptions = [{ value: 'single', get label() { return saveSceneText('solo') } }, { value: 'group', get label() { return saveSceneText('group') } }, { value: 'triptych', get label() { return saveSceneText('triptych') } }]

@@ -1,11 +1,12 @@
 import { profileLocalStorage, subscribeProfileKey } from '../platform/web/profileStorage.ts'
+import { tStorageRuntime } from '@/i18n/storageRuntime'
 import { STAGE_FRAMING_KEY } from '@/utils/storageKeys'
 
 export type Framing = { zoom: number; x: number; y: number }
 
 function savedFrames(): Record<string, Partial<Framing>> {
   const value: unknown = JSON.parse(profileLocalStorage.getItem(STAGE_FRAMING_KEY) || '{}')
-  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('角色取景资料无法读取，原记录已保留')
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error(tStorageRuntime('framingUnreadable'))
   return value as Record<string, Partial<Framing>>
 }
 

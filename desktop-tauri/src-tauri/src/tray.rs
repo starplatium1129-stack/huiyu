@@ -30,7 +30,7 @@ pub fn create_tray(app: &AppHandle) -> tauri::Result<TrayIcon> {
     let icon = tauri::image::Image::new(rgba.as_raw().as_slice(), rgba.width(), rgba.height());
     let tray = TrayIconBuilder::with_id("main")
         .icon(icon)
-        .tooltip("绘遇 · 桌面陪伴")
+        .tooltip(crate::i18n::tray_tooltip())
         .show_menu_on_left_click(false)
         .on_tray_icon_event(|tray, event| {
             if let TrayIconEvent::Click { button: MouseButton::Left, button_state: tauri::tray::MouseButtonState::Up, .. } = event {
@@ -101,6 +101,7 @@ pub fn create_tray(app: &AppHandle) -> tauri::Result<TrayIcon> {
 
 pub fn refresh_tray_menu(app: &AppHandle) {
     if let Some(tray) = app.tray_by_id("main") {
+        let _ = tray.set_tooltip(Some(crate::i18n::tray_tooltip()));
         if let Ok(menu) = build_menu(app) {
             let _ = tray.set_menu(Some(menu));
         }
@@ -115,34 +116,41 @@ fn build_menu(app: &AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
     let passthrough = state.ignore_mouse_events.load(std::sync::atomic::Ordering::Relaxed);
     let autostart = app.autolaunch().is_enabled().unwrap_or(false);
 
-    let show_companion = MenuItem::with_id(app, MENU_SHOW_COMPANION, if companion_open { "隐藏桌面角色" } else { "显示桌面角色" }, true, None::<&str>)?;
-    let open_chat = MenuItem::with_id(app, MENU_OPEN_CHAT, "打开聊天", true, None::<&str>)?;
-    let open_atelier = MenuItem::with_id(app, MENU_OPEN_ATELIER, "打开绘图画室", true, None::<&str>)?;
-    let companion_settings = MenuItem::with_id(app, MENU_COMPANION_SETTINGS, "切换桌面角色与设置", true, None::<&str>)?;
-    let reset_companion_bounds = MenuItem::with_id(app, MENU_RESET_COMPANION_BOUNDS, "重置桌面角色位置与大小", true, None::<&str>)?;
+    use crate::i18n::tr;
+    let show_companion = MenuItem::with_id(
+        app,
+        MENU_SHOW_COMPANION,
+        if companion_open { tr("隐藏桌面角色", "Hide Desktop Companion", "デスクトップキャラを隠す") } else { tr("显示桌面角色", "Show Desktop Companion", "デスクトップキャラを表示") },
+        true,
+        None::<&str>,
+    )?;
+    let open_chat = MenuItem::with_id(app, MENU_OPEN_CHAT, tr("打开聊天", "Open Chat", "チャットを開く"), true, None::<&str>)?;
+    let open_atelier = MenuItem::with_id(app, MENU_OPEN_ATELIER, tr("打开绘图画室", "Open Drawing Studio", "描画スタジオを開く"), true, None::<&str>)?;
+    let companion_settings = MenuItem::with_id(app, MENU_COMPANION_SETTINGS, tr("切换桌面角色与设置", "Companion & Settings", "キャラ切替・設定"), true, None::<&str>)?;
+    let reset_companion_bounds = MenuItem::with_id(app, MENU_RESET_COMPANION_BOUNDS, tr("重置桌面角色位置与大小", "Reset Companion Position & Size", "キャラの位置とサイズをリセット"), true, None::<&str>)?;
     let separator = PredefinedMenuItem::separator(app)?;
     let toggle_top = MenuItem::with_id(
         app,
         MENU_TOGGLE_ALWAYS_ON_TOP,
-        if always_on_top { "取消置顶桌面角色" } else { "置顶桌面角色" },
+        if always_on_top { tr("取消置顶桌面角色", "Unpin Companion", "キャラの最前面表示を解除") } else { tr("置顶桌面角色", "Pin Companion on Top", "キャラを最前面に固定") },
         true,
         None::<&str>,
     )?;
     let toggle_passthrough = CheckMenuItem::with_id(
         app,
         MENU_TOGGLE_PASSTHROUGH,
-        "锁定整身鼠标穿透（空白自动穿透）",
+        tr("锁定整身鼠标穿透（空白自动穿透）", "Lock Click-Through (Auto on Empty Area)", "クリック透過を固定（空白は自動透過）"),
         true,
         passthrough,
         None::<&str>,
     )?;
-    let toggle_autostart = CheckMenuItem::with_id(app, MENU_TOGGLE_AUTOSTART, "开机启动", true, autostart, None::<&str>)?;
-    let open_workspace = MenuItem::with_id(app, MENU_OPEN_WORKSPACE, "打开 AI 工作区", true, None::<&str>)?;
-    let open_runtime = MenuItem::with_id(app, MENU_OPEN_RUNTIME, "打开运行时目录", true, None::<&str>)?;
-    let open_log = MenuItem::with_id(app, MENU_OPEN_LOG, "查看日志文件", true, None::<&str>)?;
-    let check_updates = MenuItem::with_id(app, MENU_CHECK_UPDATES, "检查更新", true, None::<&str>)?;
-    let export_diagnostics = MenuItem::with_id(app, MENU_EXPORT_DIAGNOSTICS, "导出诊断包", true, None::<&str>)?;
-    let quit = MenuItem::with_id(app, MENU_QUIT, "退出绘遇", true, None::<&str>)?;
+    let toggle_autostart = CheckMenuItem::with_id(app, MENU_TOGGLE_AUTOSTART, tr("开机启动", "Launch at Startup", "スタートアップ起動"), true, autostart, None::<&str>)?;
+    let open_workspace = MenuItem::with_id(app, MENU_OPEN_WORKSPACE, tr("打开 AI 工作区", "Open AI Workspace", "AI ワークスペースを開く"), true, None::<&str>)?;
+    let open_runtime = MenuItem::with_id(app, MENU_OPEN_RUNTIME, tr("打开运行时目录", "Open Runtime Folder", "ランタイムフォルダを開く"), true, None::<&str>)?;
+    let open_log = MenuItem::with_id(app, MENU_OPEN_LOG, tr("查看日志文件", "View Log File", "ログファイルを表示"), true, None::<&str>)?;
+    let check_updates = MenuItem::with_id(app, MENU_CHECK_UPDATES, tr("检查更新", "Check for Updates", "アップデートを確認"), true, None::<&str>)?;
+    let export_diagnostics = MenuItem::with_id(app, MENU_EXPORT_DIAGNOSTICS, tr("导出诊断包", "Export Diagnostics", "診断パッケージをエクスポート"), true, None::<&str>)?;
+    let quit = MenuItem::with_id(app, MENU_QUIT, tr("退出绘遇", "Quit HUIYU", "HUIYU を終了"), true, None::<&str>)?;
 
     MenuBuilder::new(app)
         .item(&show_companion)

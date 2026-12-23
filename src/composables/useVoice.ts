@@ -1,5 +1,5 @@
 import { watch } from 'vue'
-import { IRODORI_ENGINE, IRODORI_JAPANESE_ONLY, IRODORI_LOCAL_ONLY, irodoriSynthesisIssue } from '../application/voice/enginePolicy.ts'
+import { IRODORI_ENGINE, irodoriJapaneseOnly, irodoriLocalOnly, irodoriSynthesisIssue } from '../application/voice/enginePolicy.ts'
 import { isAbortError } from '../utils/abortError.ts'
 import { isLocalStudioHost } from '../platform/desktop/hostApi.ts'
 import { runtimeResourceIdentity } from '../platform/runtimeUrl.ts'
@@ -10,6 +10,7 @@ import type { createVoicePlaybackEngine, SynthesizedClip, VoiceMessageSource } f
 
 export type { VoiceAvailability } from './useVoicePreparation.ts'
 import { useVoicePreparation, voiceErrorMessage, type VoiceDelivery } from './useVoicePreparation.ts'
+import { tComposablesVoice } from '@/i18n/composablesVoice'
 
 const loadVoicePcm = () => import('./voicePcmStream.ts')
 const loadVoicePlaybackEngine = () => import('./voice/voicePlaybackEngine.ts')
@@ -149,7 +150,7 @@ export function useVoice(options: {
     }).catch(e => {
       if (turnSession === session) {
         pendingTurnOps = []
-        if (!isAbortError(e)) onError('语音模块加载失败（不影响聊天）：' + voiceErrorMessage(e))
+        if (!isAbortError(e)) onError(tComposablesVoice('voiceModuleLoadFailed', { reason: voiceErrorMessage(e) }))
       }
     }).finally(() => {
       if (flushingSession === turnSession) flushingSession = -1
@@ -280,7 +281,7 @@ export function useVoice(options: {
     const replayUnavailable = Boolean(engine && !engine.replayAvailable())
     if ((turn?.delivery && !deliveryFor(turn)) || replayUnavailable) {
       stop({ preserveMessageAudio: true })
-      if (replayUnavailable && enabled()) onError('原声线已更改或暂时不可用，已停止重播。')
+      if (replayUnavailable && enabled()) onError(tComposablesVoice('voiceProfileChangedStop'))
     }
   }
 
@@ -327,11 +328,11 @@ export function useVoice(options: {
     // Overlap foreground voice engine warmup with the chat request so the first spoken chunk does not wait on cold load.
     if (!meta.deferPreparation) void prepare(meta.voice, translate, false)
     if (enabled() && !readyFor(meta.voice)) {
-      if (availability.value.engineId === 'off') onStatus('语音朗读已关闭')
+      if (availability.value.engineId === 'off') onStatus(tComposablesVoice('voiceMuted'))
       else if (availability.value.engineId === IRODORI_ENGINE) {
-        onStatus(!isLocalStudioHost() ? IRODORI_LOCAL_ONLY : irodoriSynthesisIssue(availability.value, meta.voice, 'ja'))
+        onStatus(!isLocalStudioHost() ? irodoriLocalOnly() : irodoriSynthesisIssue(availability.value, meta.voice, 'ja'))
       }
-      else onStatus(availability.value.online || availability.value.available ? '当前角色声线未配置' : '语音服务未启动')
+      else onStatus(availability.value.online || availability.value.available ? tComposablesVoice('voiceNotConfigured') : tComposablesVoice('voiceServiceNotRunning'))
     }
   }
 
@@ -427,7 +428,7 @@ export function useVoice(options: {
     if (!activeTurn || !delivery) return
     if (delivery.engineId === IRODORI_ENGINE && activeTurn.irodoriSpeech === 'ignored-chinese') {
       activeTurn.irodoriSpeech = 'reported'
-      onError('本次没有日文配音稿，未朗读；中文回复已保留。')
+      onError(tComposablesVoice('voiceNoJaScript'))
     }
     sentenceBuffer.push('', true, delivery.engineId === IRODORI_ENGINE ? 'collect' : undefined)
       .forEach(s => enqueue(s, activeTurn, delivery, activeTurn.bufferedLanguage === 'ja'))
@@ -445,7 +446,7 @@ export function useVoice(options: {
     if (turnMetrics && turnMetrics.mid === meta.mid && turnMetrics.firstSentenceAt === null) {
       turnMetrics.firstSentenceAt = performance.now()
     }
-    pending++; if (!engine?.isPlaying()) onStatus('语音合成中…'); notifyActivity()
+    pending++; if (!engine?.isPlaying()) onStatus(tComposablesVoice('voiceSynthesizing')); notifyActivity()
     const prepared = prepareResolvedSentence(resolved, directJapanese)
     synthChain = synthChain.then(async () => {
       if (signal.aborted || !deliveryFor(meta)) return null
@@ -458,7 +459,7 @@ export function useVoice(options: {
       if (!result) return
       if (!deliveryFor(meta)) { result.item.stream?.cancel(); return }
       result.activeEngine.enqueueSynthesized(result.item, meta.mid, sess)
-    }).catch(e => { if (!isAbortError(e) && sess === session) onError('一句配音失败（不影响聊天）：' + voiceErrorMessage(e)) })
+    }).catch(e => { if (!isAbortError(e) && sess === session) onError(tComposablesVoice('voiceLineFailed', { reason: voiceErrorMessage(e) })) })
       .finally(() => {
         if (sess !== session) return; pending = Math.max(0, pending - 1)
         if (pending === 0 && !engine?.isPlayingOrQueued()) onStatus('')
@@ -543,7 +544,7 @@ export function useVoice(options: {
 
   async function resolveSpeechRequest(request: PreparedSentence, signal: AbortSignal, delivery: VoiceDelivery): Promise<PreparedSentence> {
     if (delivery.engineId === IRODORI_ENGINE) {
-      if (request.language !== 'ja') throw new Error(IRODORI_JAPANESE_ONLY)
+      if (request.language !== 'ja') throw new Error(irodoriJapaneseOnly())
       return request
     }
     if (!delivery.needsTranslation || request.language === 'ja') return request
@@ -558,7 +559,7 @@ export function useVoice(options: {
     const translated = await voiceApi.translate(translateRequest, { signal })
     signal.throwIfAborted()
     const cleaned = tools.extractSpokenDialogue(translated.translation).text.replace(/[「」『』"""']/g, '').trim()
-    if (!cleaned) throw new Error('未能得到日语配音文本，已跳过中文直读')
+    if (!cleaned) throw new Error(tComposablesVoice('voiceSkippedZhRead'))
     return { ...request, text: cleaned, language: 'ja' }
   }
 

@@ -1,3 +1,4 @@
+import { tUtilsChatCompanion } from '../i18n/utilsChatCompanion.ts'
 /** Copy only after an explicit user action; never read the clipboard. */
 export async function copyText(text: string): Promise<boolean> {
   if (!text || typeof document === 'undefined') return false
@@ -13,7 +14,7 @@ export async function copyText(text: string): Promise<boolean> {
   const field = document.createElement('textarea')
   field.value = text
   field.readOnly = true
-  field.setAttribute('aria-label', '待复制内容')
+  field.setAttribute('aria-label', tUtilsChatCompanion('clipboardAriaLabel'))
   field.style.position = 'fixed'
   field.style.left = '-10000px'
   // Keep the fallback in the active modal: the rest of the document may be inert.

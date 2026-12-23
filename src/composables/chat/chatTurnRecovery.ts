@@ -5,6 +5,7 @@ import { isAbortError, streamErrorCode, streamErrorMessage } from '../../utils/s
 import type { ChatProvider } from './chatStorageState'
 import type { CompanionChatSendOptions } from '@/types/companion'
 import type { ChatConnectionSnapshot, ChatConversationOptions, ChatFallbackCandidate, ChatTurn, TurnFallbackState, TurnWatchdog } from './chatTurnTypes'
+import { tComposablesChatLazy } from '@/i18n/composablesChatLazy'
 
 interface PrimaryConnectionSnapshot {
   provider: ChatProvider
@@ -91,7 +92,7 @@ async function buildChatFallbackCandidates(
       seen.add(key)
       candidates.push({
         kind: 'host',
-        label: `${formatApiLabel(host.baseUrl, host.model)}（托管）`,
+        label: tComposablesChatLazy('managedHostLabel', { label: formatApiLabel(host.baseUrl, host.model) }),
         baseUrl: host.baseUrl.trim(),
         model: host.model.trim(),
         apiKey: '',
@@ -176,7 +177,7 @@ export function handleChatTurnError(params: {
   const { error, controller, attemptController, sendOptions, turn, options, watchdog, connection, fallbackState, canPresent } = params
   const aborted = controller.signal.aborted || attemptController.signal.aborted || isAbortError(error)
   if (sendOptions.action === 'generate-from-image' && !aborted && !turn.assistant.content) {
-    turn.assistant.content = `这次未能生成图片：${error instanceof Error ? error.message : '请检查绘图和反推服务后重试。'}`
+    turn.assistant.content = tComposablesChatLazy('imageGenFailedPrefix', { detail: error instanceof Error ? error.message : tComposablesChatLazy('checkDrawAndInterrogate') })
   }
   // 中断时保留已收到的内容，避免读到一半的回复突然消失。
   turn.assistant.content = turn.assistant.content.trim()
@@ -189,10 +190,10 @@ export function handleChatTurnError(params: {
     options.voice.stop({ preserveMessageAudio: true, silent: true, cancelSpeculativeReason: 'client-cancel' })
     if (watchdog.idleTimedOut) {
       // 超时中断：与用户主动停止不同，按失败处理并给出可理解的提示。
-      const prefix = fallbackState.triedModels > 1 ? `已尝试 ${fallbackState.triedModels} 个可用模型，均响应超时：` : ''
+      const multi = fallbackState.triedModels > 1
       if (canPresent()) options.onError(watchdog.sawFirstEvent
-        ? `${prefix}对话长时间无响应，已中断，请重试。`
-        : `${prefix}对话等待超时（长时间未开始），请重试。`)
+        ? (multi ? tComposablesChatLazy('triedModelsTimeoutNoResponse', { count: fallbackState.triedModels }) : tComposablesChatLazy('chatTimeoutNoResponse'))
+        : (multi ? tComposablesChatLazy('triedModelsTimeoutWaitStart', { count: fallbackState.triedModels }) : tComposablesChatLazy('chatTimeoutWaitStart')))
     }
     return
   }
@@ -204,13 +205,13 @@ export function handleChatTurnError(params: {
   }
   const detail = streamErrorMessage(
     error,
-    fallbackState.activeConnection.provider === 'muse' ? 'Muse 暂时无法回复，请在聊天设置中检查收信状态。'
-      : fallbackState.activeConnection.provider === 'strata' ? '本地千问暂不可用，请在聊天设置中重新启动。'
-      : fallbackState.activeConnection.provider === 'chatgpt' ? 'ChatGPT 订阅对话暂不可用，请检查账号状态与用量限额。'
+    fallbackState.activeConnection.provider === 'muse' ? tComposablesChatLazy('museUnavailable')
+      : fallbackState.activeConnection.provider === 'strata' ? tComposablesChatLazy('strataUnavailable')
+      : fallbackState.activeConnection.provider === 'chatgpt' ? tComposablesChatLazy('chatgptUnavailable')
         : fallbackState.activeConnection.provider === 'api'
-          ? 'API 对话暂不可用，请检查地址、模型名和密钥。'
-          : '聊天暂不可用，请检查 Ollama。',
+          ? tComposablesChatLazy('apiChatUnavailable')
+          : tComposablesChatLazy('ollamaChatUnavailable'),
   )
-  const finalMessage = fallbackState.triedModels > 1 ? `已尝试 ${fallbackState.triedModels} 个可用模型，均暂不可用：${detail}` : detail
+  const finalMessage = fallbackState.triedModels > 1 ? tComposablesChatLazy('triedModelsAllUnavailable', { count: fallbackState.triedModels, detail }) : detail
   if (canPresent()) options.onError(finalMessage, 'error', sticky && fallbackState.triedModels === 1 ? 0 : 7000, code)
 }

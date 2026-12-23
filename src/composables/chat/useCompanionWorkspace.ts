@@ -16,20 +16,21 @@ import { scrollBehavior } from '../../utils/motionPreference.ts'
 import { savedCompanionCharacter } from '@/router/companionResources'
 import { useWorkspaceDirectorySettings } from './useWorkspaceDirectorySettings'
 import { useCompanionWorkspaceRelay } from './useCompanionWorkspaceRelay'
+import { tComposablesCompanion, type ComposablesCompanionMessageKey } from '@/i18n/composablesCompanion'
 
 export { usePetGestures } from './usePetGestures'
 
 type CompanionPresence = 'quiet' | 'available' | 'reaching-out' | 'attentive' | 'listening' | 'thinking' | 'speaking'
 interface CompanionPresenceInput { visible: boolean; dnd: boolean; quietHours: boolean; speaking: boolean; listening: boolean; thinking: boolean; composing: boolean; hasReminder: boolean }
-const PRESENCE_LABELS: Record<CompanionPresence, string> = {
-  quiet: '安静陪着你', available: '我在这里', 'reaching-out': '有件事想告诉你',
-  attentive: '在听你说', listening: '正在认真听', thinking: '正在想怎么回答', speaking: '正在和你说话',
+const PRESENCE_LABEL_KEYS: Record<CompanionPresence, ComposablesCompanionMessageKey> = {
+  quiet: 'presenceQuiet', available: 'presenceAvailable', 'reaching-out': 'presenceReachingOut',
+  attentive: 'presenceAttentive', listening: 'presenceListening', thinking: 'presenceThinking', speaking: 'presenceSpeaking',
 }
 function resolveCompanionPresence(input: CompanionPresenceInput) {
   const kind: CompanionPresence = !input.visible || input.dnd || input.quietHours ? 'quiet'
     : input.speaking ? 'speaking' : input.listening ? 'listening' : input.thinking ? 'thinking'
       : input.composing ? 'attentive' : input.hasReminder ? 'reaching-out' : 'available'
-  return { kind, label: PRESENCE_LABELS[kind], live: kind !== 'quiet' && kind !== 'available' }
+  return { kind, label: tComposablesCompanion(PRESENCE_LABEL_KEYS[kind]), live: kind !== 'quiet' && kind !== 'available' }
 }
 
 /** Owns workspace state and lifecycle; the view only binds presentation. */
@@ -124,7 +125,7 @@ export function useCompanionWorkspace() {
         sendScreen: (text, imageUrl, target, signal) => new Promise<void>((resolve, reject) => {
             const current = () => !signal.aborted && screenTarget.value === target && desktopWindowVisible.value && pageVisible.value;
             handleSend(text, imageUrl, accepted => {
-                if (!accepted || !current()) { reject(new Error('当前对话无法接收截图，请等对话空闲后重试。')); return false; }
+                if (!accepted || !current()) { reject(new Error(tComposablesCompanion('chatBusyCannotAcceptScreen'))); return false; }
                 resolve();
                 return true;
             }, { screen: { origin: target.origin, native: Boolean(getDesktopCapabilities()), current } });

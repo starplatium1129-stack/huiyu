@@ -15,6 +15,7 @@ import {
 import { cancelSpeculative } from '@/api/speculativeApi'
 import type { createChatTurnRunner, ChatTurnRequest } from './chatTurnRunner'
 import type { ChatConversationOptions, ChatTurn, TurnMessages } from './chatTurnTypes'
+import { tComposablesChat } from '@/i18n/composablesChat'
 
 export { useChatConversationClear } from './useChatConversationClear'
 
@@ -56,7 +57,7 @@ export function useChatConversation(options: ChatConversationOptions) {
     dispatch({ type: 'cancel', ticket: request.ticket }, () => request.controller.abort(cancelImage ? 'user-cancel' : undefined))
     options.voice.stop({ preserveMessageAudio: true, silent: true, cancelSpeculativeReason: 'client-cancel' })
     cancelSpeculative({ lane: 'voice', reason: 'client-cancel' })
-    if (!silent) options.onError('已停止本次回复。', 'info', 2500)
+    if (!silent) options.onError(tComposablesChat('stoppedCurrentReply'), 'info', 2500)
     return true
   }
 
@@ -80,7 +81,7 @@ export function useChatConversation(options: ChatConversationOptions) {
     if (!wasBusy && !wasSpeaking) return false
     abortCurrentRequest(true)
     options.voice.stop({ preserveMessageAudio: true, silent: true })
-    options.onError(wasBusy ? '已停止本次回复。' : '已停止语音播放。', 'info', 2500)
+    options.onError(wasBusy ? tComposablesChat('stoppedCurrentReply') : tComposablesChat('stoppedVoicePlayback'), 'info', 2500)
     return true
   }
 
@@ -122,7 +123,7 @@ export function useChatConversation(options: ChatConversationOptions) {
     const greeting = options.selectedGreeting?.() || options.currentCharacter.value.greeting
     const greetingMid = !messages.length && greeting ? createMessageId() : undefined
     if (greetingMid) messages.push({ role: 'assistant', content: greeting, mid: greetingMid, stopped: false })
-    const user: ChatMessage = { role: 'user', content: imageUrl || sendOptions.image ? `${text || '（发送了图片）'} [图片]` : text,
+    const user: ChatMessage = { role: 'user', content: imageUrl || sendOptions.image ? tComposablesChat('sentImageMessageFormat', { text: text || tComposablesChat('sentImageFallbackText') }) : text,
       mid: createMessageId(), stopped: false, ...(sendOptions.image ? { images: [{ ...sendOptions.image }] } : {}) }
     messages.push(user)
     options.storage.trim(characterId)
@@ -132,14 +133,14 @@ export function useChatConversation(options: ChatConversationOptions) {
     const current = () => !disposed && canAdvanceChatTurn(turnState, ticket)
       && sameChatTurnOwner(ticket.owner, ownerFor(options.activeChar.value)) && chatResetRevision() === reset
     try {
-      if (!written) throw new Error('聊天记录未能写入')
+      if (!written) throw new Error(tComposablesChat('chatWriteFailed'))
       if (written.receipt.state !== 'confirmed') {
         options.setBusy(true)
         await abortableTask(() => written.receipt.confirm(), controller.signal)
       }
       if (!current() || !options.storage.messages(characterId).includes(assistant)
         || !written.committedMessages(characterId, ticket.owner.branch)?.some(item => item.mid === user.mid)) {
-        throw new Error('对话已变化')
+        throw new Error(tComposablesChat('conversationChanged'))
       }
     } catch {
       // Roll back only this attempt, never a newer turn or another room's draft.
@@ -147,7 +148,7 @@ export function useChatConversation(options: ChatConversationOptions) {
         const mid = messages[i].mid
         if (mid === greetingMid || mid === user.mid || mid === assistant.mid) messages.splice(i, 1)
       }
-      if (current()) options.onError('对话尚未确认保存，未发送给模型，请检查后重试。')
+      if (current()) options.onError(tComposablesChat('chatNotSavedNotSent'))
       options.setBusy(false)
       return
     }
@@ -197,19 +198,19 @@ export function useChatConversation(options: ChatConversationOptions) {
     try {
       try { await options.storage.refresh() }
       catch {
-        if (canAdvanceChatTurn(turnState, ticket)) options.onError('对话未能同步，请重试；原回复已保留。')
+        if (canAdvanceChatTurn(turnState, ticket)) options.onError(tComposablesChat('chatSyncFailedKept'))
         return
       }
       if (disposed || controller.signal.aborted || !canAdvanceChatTurn(turnState, ticket)
         || !sameChatTurnOwner(ticket.owner, ownerFor(options.activeChar.value)) || !options.storage.canWrite()) return
       const history = options.storage.messages(characterId), target = history.at(-1)
       if (!target || target.mid !== mid || (keepWriting && (target.role !== 'assistant' || !target.content.trim()))) {
-        options.onError('请先切换到这条消息所在的剧情末尾。', 'info'); return
+        options.onError(tComposablesChat('switchToBranchEndFirst'), 'info'); return
       }
       const userIndex = target.role === 'user' ? history.length - 1
         : history.map(message => message.role).lastIndexOf('user', history.length - 2)
       const user = history[userIndex] ?? (keepWriting ? target : undefined)
-      if (!user) { options.onError('找不到这条回复对应的问题，请重新发送消息。'); return }
+      if (!user) { options.onError(tComposablesChat('cannotFindPromptForReply')); return }
       if (keepWriting) {
         const prepared = options.storage.prepareContinue(characterId, mid)
         if (!prepared) return
@@ -221,7 +222,7 @@ export function useChatConversation(options: ChatConversationOptions) {
         return
       }
       if (textOnlyChatProvider(options.chatProvider.value, options.strataVision?.value) && (user.images?.length || /\[图片\]\s*$/.test(user.content))) {
-        options.onError('当前聊天模型只接收文字，请用文字描述图片。', 'info')
+        options.onError(tComposablesChat('modelTextOnlyDescribeImage'), 'info')
         return
       }
       const regeneration = target.role === 'assistant' ? { replyId: target.replyId || target.mid, previousMid: target.mid } : undefined
@@ -229,7 +230,7 @@ export function useChatConversation(options: ChatConversationOptions) {
       if (!assistant) return
       if (!regeneration) {
         history.push(assistant)
-        if (!options.storage.save(true, true, [characterId])) { history.pop(); options.onError('对话未能保存，请重试。'); return }
+        if (!options.storage.save(true, true, [characterId])) { history.pop(); options.onError(tComposablesChat('chatSaveFailedRetry')); return }
       }
       const turn = captureTurn(characterId, user, assistant, true, regeneration)
       turn.messages = [...history.slice(0, userIndex + 1), assistant]

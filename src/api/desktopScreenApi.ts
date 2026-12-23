@@ -1,4 +1,5 @@
 import { runtimeFetch } from '@/platform/runtimeUrl'
+import { tApiRuntime } from '@/i18n/apiRuntime'
 
 export interface NativeScreenSource {
   id: string
@@ -35,10 +36,10 @@ export async function listNativeScreenSources(signal?: AbortSignal): Promise<Nat
     signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(8_000)]) : AbortSignal.timeout(8_000),
   })
   const raw: unknown = await response.json()
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new NativeScreenError('屏幕列表响应格式无效。')
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new NativeScreenError(tApiRuntime('screenListInvalid'))
   const value = raw as { ok?: boolean; sources?: unknown; error?: string; output?: string; code?: string }
   if (!response.ok || !value.ok || !Array.isArray(value.sources)) {
-    throw new NativeScreenError(value.error || value.output || '无法读取当前屏幕与窗口列表。', value.code)
+    throw new NativeScreenError(value.error || value.output || tApiRuntime('screenListFailed'), value.code)
   }
   return value.sources.filter((item): item is NativeScreenSource => (
     Boolean(item) && typeof item === 'object'
@@ -75,7 +76,7 @@ export async function captureNativeScreenFrame(
     }),
   })
   const raw: unknown = await response.json()
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new NativeScreenError('屏幕画面响应格式无效。')
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new NativeScreenError(tApiRuntime('screenFrameInvalid'))
   const value = raw as {
     ok?: boolean
     width?: number
@@ -90,14 +91,14 @@ export async function captureNativeScreenFrame(
     code?: string
   }
   if (!response.ok || !value.ok || typeof value.luma !== 'string') {
-    throw new NativeScreenError(value.error || value.output || '截取屏幕画面失败。', value.code)
+    throw new NativeScreenError(value.error || value.output || tApiRuntime('screenCaptureFailed'), value.code)
   }
   return {
     width: typeof value.width === 'number' ? value.width : 0,
     height: typeof value.height === 'number' ? value.height : 0,
     changed: value.changed === true,
     luma: value.luma,
-    sourceTitle: typeof value.sourceTitle === 'string' ? value.sourceTitle : '主屏幕',
+    sourceTitle: typeof value.sourceTitle === 'string' ? value.sourceTitle : tApiRuntime('primaryMonitor'),
     ...(typeof value.activeWindowTitle === 'string' && value.activeWindowTitle.trim()
       ? { activeWindowTitle: value.activeWindowTitle.trim() } : {}),
     ...(typeof value.imageDataUrl === 'string' && value.imageDataUrl.startsWith('data:image/')

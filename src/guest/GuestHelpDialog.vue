@@ -1,40 +1,42 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import StudioDialog from '@/components/ui/StudioDialog.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import { tGuestStudio } from '@/i18n/guestStudio'
 
 const open = defineModel<boolean>('open', { default: false })
 const props = defineProps<{ characterId?: string }>()
 
-const steps = [
+const steps = computed(() => [
   {
     number: '1',
-    icon: 'character',
-    title: '挑选起点（不选也能画）',
-    body: '在「选角色」中挑一位角色，可以直接画她的默认造型，也可以继续挑她的场景蓝图；如果想自己发挥，切到「自由画」点一张现成灵感卡片即可。',
+    icon: 'character' as const,
+    title: tGuestStudio('helpStep1Title'),
+    body: tGuestStudio('helpStep1Body'),
   },
   {
     number: '2',
-    icon: 'spark',
-    title: '写画面或点氛围标签',
-    body: '描述框支持中文或英文，选了角色或场景后也可以额外补充细节。不会写也没关系，直接点下方的氛围小标签就能一键加料，或留空直接点「开始绘制」试画一张。',
+    icon: 'spark' as const,
+    title: tGuestStudio('helpStep2Title'),
+    body: tGuestStudio('helpStep2Body'),
   },
   {
     number: '3',
-    icon: 'download',
-    title: '放大欣赏并下载保存',
-    body: '画面由房主的电脑实时绘制。点击成品图可以无损放大看细节，底部会保留本次试玩的作品胶片；关闭或刷新页面后记录会清空，喜欢的作品记得点「下载原图」。',
+    icon: 'download' as const,
+    title: tGuestStudio('helpStep3Title'),
+    body: tGuestStudio('helpStep3Body'),
   },
-] as const
+])
 </script>
 
 <template>
   <StudioDialog
     v-model:open="open"
-    title="三步上手好友试玩"
-    subtitle="无需配置参数或记忆英文词条，挑个灵感就能画"
+    :title="tGuestStudio('helpTitle')"
+    :subtitle="tGuestStudio('helpSubtitle')"
     size="md"
     :character="props.characterId"
-    close-label="关闭玩法说明"
+    :close-label="tGuestStudio('helpClose')"
   >
     <ol class="guest-helpList">
       <li v-for="step in steps" :key="step.number" class="guest-helpItem">
@@ -48,11 +50,11 @@ const steps = [
 
     <div class="guest-helpShortcut">
       <ArchiveIcon name="lightning" />
-      <span>小技巧：在描述框内按 <kbd>Ctrl</kbd> + <kbd>Enter</kbd>（Mac 按 <kbd>⌘</kbd> + <kbd>Enter</kbd>）可直接开始绘制。</span>
+      <span>{{ tGuestStudio('helpShortcutPrefix') }} <kbd>Ctrl</kbd> + <kbd>Enter</kbd>{{ tGuestStudio('helpShortcutMac') }} <kbd>⌘</kbd> + <kbd>Enter</kbd>{{ tGuestStudio('helpShortcutSuffix') }}</span>
     </div>
 
     <template #footer="{ close }">
-      <button class="btn btn-primary" type="button" autofocus @click="close('')">知道了，去创作</button>
+      <button class="btn btn-primary" type="button" autofocus @click="close('')">{{ tGuestStudio('helpConfirm') }}</button>
     </template>
   </StudioDialog>
 </template>

@@ -72,7 +72,7 @@
 @media (hover:hover) and (pointer:fine) { .pb .workbench-tabs button:hover { color:var(--text-primary); } }
 @media (max-width: 1023px) {
   .pb.journal-workspace .drawing-jump-links { @apply tw:flex tw:gap-s-2 tw:mb-s-3; border-bottom: 1px solid var(--border-soft); }
-  .pb.journal-workspace .drawing-jump-links a { @apply tw:flex tw:items-center tw:justify-center; flex: 1; @apply tw:min-h-[44px] tw:text-center tw:p-s-2 tw:rounded-md tw:text-secondary tw:text-label; }
+  .pb.journal-workspace .drawing-jump-links a { @apply tw:flex tw:items-center tw:justify-center; flex: 1 0 auto; white-space: nowrap; padding-inline: var(--s-3); @apply tw:min-h-[44px] tw:text-center tw:py-s-2 tw:rounded-md tw:text-secondary tw:text-label; }
   .pb.journal-workspace .drawing-jump-links a:hover { background: var(--bg-hover); @apply tw:text-primary; }
   .pb.journal-workspace .drawing-jump-links a:focus-visible { outline: none; box-shadow: var(--focus-shadow); }
 }

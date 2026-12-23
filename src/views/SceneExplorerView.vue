@@ -179,11 +179,11 @@
           data-reveal :data-reveal-key="`scene:${s.id}`"
           :thumb-url="thumbUrl(s.id)" :image-url="imageUrl(s.id)" :preview-pending="samplesPending" :preview-dimensions="thumbDimensions(s.id)" :sample-rating="entryFor(s.id)?.rating"
           :class="{ 'scene-selected': drawerScene?.id === s.id }" :data-scene-id="s.id" :data-list-key="s.id"
-          :aria-label="t('readSceneStory', { title: s.title || t('untitled') })" :aria-expanded="drawerScene?.id === s.id" @pick="drawerScene = s">
+          :aria-label="t('readSceneStory', { title: localizeSceneTitle(s.id, s.title || t('untitled')) })" :aria-expanded="drawerScene?.id === s.id" @pick="drawerScene = s">
           <template #body="{ scene: s2 }">
             <div class="ex-scene-line">
               <span><strong>{{ charName(s2) }}</strong></span>
-              <span>{{ s2.category }}</span>
+              <span>{{ localizeSceneCategory(s2.category || '') }}</span>
               <span>{{ [seasonLabel(s2.season), timeLabel(s2.timeOfDay)].filter(Boolean).join(' · ') || t('anyTime') }}</span>
               <span v-if="usageFor(s2)" class="scene-curation-note">{{ t('frequent') }} {{ usageFor(s2)?.uses }}</span>
               <span v-else-if="isCore(s2)" class="scene-curation-note">{{ t('core') }}</span>
@@ -197,7 +197,7 @@
                   class="btn btn-quiet btn-sm btn-icon scene-fav"
                   :class="{ saved: favs.has(s2.id) }"
                   :active="favs.has(s2.id)"
-                  :label="t(favs.has(s2.id) ? 'removeNamedFavorite' : 'addNamedFavorite', { title: s2.title || t('untitled') })"
+                  :label="t(favs.has(s2.id) ? 'removeNamedFavorite' : 'addNamedFavorite', { title: localizeSceneTitle(s2.id, s2.title || t('untitled')) })"
                   @click.stop="toggleFav(s2.id)"
                 />
               </StudioTooltip>
@@ -205,7 +205,7 @@
             <details class="ex-more" @click.stop @toggle="rememberDetails(s2.id, $event)"><StudioDisclosureSummary>{{ t('shotDetails') }}</StudioDisclosureSummary>
               <div data-disclosure-content>
               <DeferredPanel :active="openedDetails.has(s2.id)">
-              <div v-if="personalReason(s2)" class="ex-curation">{{ personalReason(s2) }}</div>
+              <div v-if="personalReason(s2)" class="ex-curation">{{ localizeCurationReason('personaCore', s2.id, localizeCurationReason('recommendation', s2.id, personalReason(s2))) }}</div>
               <div class="ex-decision">
                 <span>{{ t('shot') }} <strong>{{ t(dv(s2).shot) }}</strong></span>
                 <span>{{ t('light') }} <strong>{{ t(dv(s2).lighting) }}</strong></span>
@@ -235,6 +235,7 @@
 
 <script setup lang="ts">
 import { sceneExplorerText as t } from '@/i18n/sceneExplorer'
+import { localizeCharacterName, localizeCurationReason, localizeSceneCategory, localizeSceneTitle } from '@/i18n/dataDisplay'
 import { computed, defineAsyncComponent, ref, reactive, watch } from 'vue'
 import { useShowcaseAssets } from '@/composables/scene/useShowcaseAssets'
 import { useCharacterAtmosphere } from '@/composables/useCharacterAtmosphere'
@@ -304,8 +305,8 @@ function rememberDetails(id: string, event: Event) {
 }
 const companions = ['nene', 'natsume'] as const
 const companionArtwork = reactive({
-  nene: { name: CHARACTERS.nene.name, get description() { return t('neneArtwork') }, illustration: neneCompanion, avatar: neneAvatar, failed: false, avatarFailed: false },
-  natsume: { name: CHARACTERS.natsume.name, get description() { return t('natsumeArtwork') }, illustration: natsumeCompanion, avatar: natsumeAvatar, failed: false, avatarFailed: false },
+  nene: { get name() { return localizeCharacterName('nene', CHARACTERS.nene.name) }, get description() { return t('neneArtwork') }, illustration: neneCompanion, avatar: neneAvatar, failed: false, avatarFailed: false },
+  natsume: { get name() { return localizeCharacterName('natsume', CHARACTERS.natsume.name) }, get description() { return t('natsumeArtwork') }, illustration: natsumeCompanion, avatar: natsumeAvatar, failed: false, avatarFailed: false },
 })
 // A new selection may retry its bundled illustration; failures never trigger a loop.
 watch(companionId, id => { companionArtwork[id].failed = false; companionArtwork[id].avatarFailed = false })

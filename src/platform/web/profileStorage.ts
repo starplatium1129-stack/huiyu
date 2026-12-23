@@ -1,4 +1,5 @@
 import { isDesktopHost } from '../desktop/hostApi.ts'
+import { tPlatformCore } from '../../i18n/platformCore.ts'
 import type { ProfileDomain, ProfilePort, ProfileRecord, ProfileSnapshot } from '../../../types/profile'
 import { createProfileWriteReceipt, type ProfileWriteReceipt } from './profileWriteReceipt.ts'
 export type { ProfileWriteReceipt } from './profileWriteReceipt.ts'
@@ -52,7 +53,7 @@ export function getRejectedSettingDiscard(receipt: ProfileWriteReceipt) {
   return rejectedSettings.get(receipt)
 }
 const queueConflictError = () => Object.assign(
-  new Error('待处理队列已被其他窗口更新。请先导出未保存的内容，再刷新页面读取最新队列。'),
+  new Error(tPlatformCore('psQueueConflict')),
   { code: 'REVISION_CONFLICT' },
 )
 const cacheKey = (key: string, session: boolean) => `${session ? 'session' : 'local'}:${key}`
@@ -64,11 +65,11 @@ function take(snapshot: ProfileSnapshot, session = false) {
 /** Bootstrap hydrates small records before mounting; once selected, runtime failures
  * never select the old browser records as an alternate writable authority. */
 async function installProfilePort(next: ProfilePort, id: string): Promise<void> {
-  if (outbox.length) throw new Error('仍有未确认的资料保存，请先完成保存。')
+  if (outbox.length) throw new Error(tPlatformCore('psUnconfirmedWrites'))
   const current = ++generation, epoch = next.cacheEpoch?.() ?? ''
   const [settings, chat, drafts] = await Promise.all([next.readSettings(), next.readChat(undefined, undefined, 'bootstrap'), next.readDrafts(id)])
-  if (current !== generation || epoch !== (next.cacheEpoch?.() ?? '')) throw new Error('本机资料已更换，请重新连接。')
-  if (settings.resetRevision !== chat.resetRevision || drafts.resetRevision !== chat.resetRevision) throw new Error('聊天资料在同步期间被清空，请重新读取。')
+  if (current !== generation || epoch !== (next.cacheEpoch?.() ?? '')) throw new Error(tPlatformCore('psProfileChanged'))
+  if (settings.resetRevision !== chat.resetRevision || drafts.resetRevision !== chat.resetRevision) throw new Error(tPlatformCore('psChatClearedDuringSync'))
   values.clear(); query.confirmed.clear(); take(settings); take(chat)
   for (const record of drafts.records) query.setConfirmed(cacheKey(record.key, !record.key.startsWith('aics_chat_draft_v1:') && !record.key.startsWith('aics-model-draft-') && record.key !== 'aics_pb_last_draft'), record)
   resetRevision = chat.resetRevision
@@ -82,7 +83,7 @@ export function profileRuntimeActive(): boolean { return port !== null }
  * never serialized archives or checks of caller-owned optimistic values. */
 export function assertProfileChatVersion(key: string, current: number): boolean {
   if (!port || profileDomainForKey(key) !== 'chat') return false
-  if (key === 'aics_chat_v1' && !historyLoaded) throw new Error('聊天记录尚未加载，请稍后重试。')
+  if (key === 'aics_chat_v1' && !historyLoaded) throw new Error(tPlatformCore('psChatNotLoaded'))
   const record = values.get(cacheKey(key, false))
   if (!record || checkedChatVersions.get(record) === current) return true
   assertChatVersion(query.json(cacheKey(key, false)), current)
@@ -96,11 +97,11 @@ export function setProfileConnectionBlocked(blocked: boolean): void {
 }
 export function setProfileLegacyImportIncomplete(incomplete: boolean): void { legacyImportIncomplete = incomplete }
 export function profileLegacyImportNotice(): string {
-  return legacyImportIncomplete ? '部分旧资料暂未迁入本机工作区，原件已保留。可重启后重试，或使用原有备份迁移。' : ''
+  return legacyImportIncomplete ? tPlatformCore('psLegacyIncomplete') : ''
 }
 export function hasPendingProfileWrites(): boolean { return outbox.length > 0 || draining }
 export function profileWriteStatus(): { blocked: boolean; pending: boolean; error: string } {
-  return { blocked: connectionBlocked, pending: hasPendingProfileWrites(), error: failure instanceof Error ? failure.message : failure ? '本机资料尚未保存。' : '' }
+  return { blocked: connectionBlocked, pending: hasPendingProfileWrites(), error: failure instanceof Error ? failure.message : failure ? tPlatformCore('psNotSaved') : '' }
 }
 export function profileRecoveryReason(): 'writeRejected' | 'queueConflict' | 'chatCleared' | null {
   if ([...recovery.values()].some(entry => entry.reason === 'write-rejected')) return 'writeRejected'
@@ -109,19 +110,19 @@ export function profileRecoveryReason(): 'writeRejected' | 'queueConflict' | 'ch
 }
 export function profileRecoveryMessage(): string {
   const reason = profileRecoveryReason()
-  if (reason === 'writeRejected') return '本机拒绝了一项资料保存，已恢复上次确认的版本。未保存内容可以导出，其他资料仍可保存。'
-  if (reason === 'queueConflict') return '待处理队列已被其他窗口更新，其他资料仍可保存。请先导出未保存的内容，再刷新页面读取最新队列。'
-  return reason ? '另一窗口已清空聊天，旧内容未重新写入。本页未保存的草稿可以单独导出。' : ''
+  if (reason === 'writeRejected') return tPlatformCore('psWriteRejected')
+  if (reason === 'queueConflict') return tPlatformCore('psQueueConflictPartial')
+  return reason ? tPlatformCore('psChatClearedOther') : ''
 }
 export function hasProfileRecoveryData(): boolean { return recovery.size > 0 }
 export function exportProfileRecovery(): Blob { return new Blob([JSON.stringify({ format: 'huiyu-unsaved-profile', version: 1, records: [...recovery.values()] }, null, 2)], { type: 'application/json' }) }
 function assertProfileWritable() {
   assertMaintenanceWritable()
-  if (connectionBlocked) throw new Error('本机资料连接尚未确认，已暂停保存；请保持窗口打开并等待重连。')
+  if (connectionBlocked) throw new Error(tPlatformCore('psConnBlockedPause'))
   assertMigrationWritable()
 }
 export async function flushProfileWrites(): Promise<void> {
-  if (connectionBlocked && outbox.length) throw new Error('本机资料连接尚未确认，待保存资料已保留。')
+  if (connectionBlocked && outbox.length) throw new Error(tPlatformCore('psConnBlockedKeep'))
   resumeWrites()
   await pending
   if (failure) throw failure
@@ -129,7 +130,7 @@ export async function flushProfileWrites(): Promise<void> {
 function resumeWrites() {
   if (failure && draining) { for (const entry of outbox) entry.delivery.block(failure); return }
   if (connectionBlocked) {
-    const error = new Error('本机资料连接尚未确认，待保存资料已保留。')
+    const error = new Error(tPlatformCore('psConnBlockedKeep'))
     for (const entry of outbox) entry.delivery.block(error)
     return
   }
@@ -137,11 +138,11 @@ function resumeWrites() {
 }
 function publishError(error: unknown) {
   failure = error
-  window.dispatchEvent(new CustomEvent('huiyu:profile-write-error', { detail: '本机资料尚未保存，请保持窗口打开并重新连接。' }))
+  window.dispatchEvent(new CustomEvent('huiyu:profile-write-error', { detail: tPlatformCore('psNotSavedReconnect') }))
 }
 function queueWrite(domain: ProfileDomain, key: string, value: unknown, session: boolean,
   changedCharacters?: readonly string[], historyCommit?: { value: unknown }): ProfileWriteReceipt {
-  if (key === 'aics_chat_v1' && !historyLoaded || key === 'aics_chat_archive_v1' && !archiveLoaded) throw new Error('聊天资料尚未加载，原记录已保留。')
+  if (key === 'aics_chat_v1' && !historyLoaded || key === 'aics_chat_archive_v1' && !archiveLoaded) throw new Error(tPlatformCore('psChatUnloadedKeep'))
   changedCharacters = changedCharacters && [...changedCharacters]
   assertMaintenanceWritable()
   // Confirmed runtime authority can retain offline edits in memory. Unknown
@@ -252,7 +253,7 @@ function drain() {
         }
         outbox.shift()
         if (outcome === 'confirmed') entry.delivery.confirmed()
-        else if (outcome === 'recovered') entry.delivery.failed(new Error('另一窗口已清空聊天；本次内容保留在恢复草稿中，未重新写入。'), true)
+        else if (outcome === 'recovered') entry.delivery.failed(new Error(tPlatformCore('psChatClearedRecover')), true)
         else {
           // The server definitively rejected this queue revision. No queued
           // successor for this key may dispatch against the superseded body.
@@ -304,13 +305,13 @@ async function readProfileStorage(domains: readonly ProfileDomain[]): Promise<vo
     domains.includes('chat') ? port.readChat(known.chat, undefined, projection) : unchanged('chat'),
     domains.includes('draft') ? port.readDrafts(windowId, known.draft) : unchanged('draft'),
   ])
-  if (current !== generation || epoch !== (port.cacheEpoch?.() ?? '')) throw new Error('资料来源在读取期间变化，请重新连接。')
+  if (current !== generation || epoch !== (port.cacheEpoch?.() ?? '')) throw new Error(tPlatformCore('psSourceChangedRead'))
   // Only an actual concurrent write invalidates this read. Catch up after that
   // write instead of discarding another consumer's history admission silently.
   if (writes !== writeVersion || known !== snapshotVersions || outbox.length) return readProfileStorage(domains)
   // Never pair pre-reset chat drafts with a newer chat reset fence. Explicit
   // reconciliation reads the whole snapshot without publishing partial data.
-  if (settings.resetRevision !== chat.resetRevision || drafts.resetRevision !== chat.resetRevision) throw new Error('聊天资料在同步期间被清空，请重新读取。')
+  if (settings.resetRevision !== chat.resetRevision || drafts.resetRevision !== chat.resetRevision) throw new Error(tPlatformCore('psChatClearedDuringSync'))
   if (settings.unchanged && chat.unchanged && drafts.unchanged) return
   const archiveIdentity = cacheKey('aics_chat_archive_v1',false)
   const staleArchive = chat.archiveVersion !== undefined && chat.archiveVersion !== (values.get(archiveIdentity)?.version ?? archiveVersion)
@@ -367,7 +368,7 @@ export async function ensureProfileChatHistory(): Promise<void> {
   chatProjection = 'history'; snapshotVersions = { ...snapshotVersions, chat: undefined }
   const current = generation
   const loading = refreshProfileStorage(['chat']).then(() => {
-    if (current !== generation || !historyLoaded) throw new Error('聊天资料在加载期间发生变化，请重新读取。')
+    if (current !== generation || !historyLoaded) throw new Error(tPlatformCore('psChatChangedLoad'))
   }).finally(() => { if (historyFlight === loading) historyFlight = undefined })
   historyFlight = loading
   return loading
@@ -394,7 +395,7 @@ function createStorage(session: boolean): Storage {
       // not to model routing or an on-screen preference. A confirmed legacy web host may read it.
       if (!port && connectionBlocked && !session && isProfileSelectionKey(key)) return null
       if (!port || !profileDomainForKey(key)) return native().getItem(key)
-      if (key === 'aics_chat_v1' && !historyLoaded) throw new Error('聊天记录尚未加载，请稍后重试。')
+      if (key === 'aics_chat_v1' && !historyLoaded) throw new Error(tPlatformCore('psChatNotLoaded'))
       return query.text(cacheKey(key, session))
     },
     setItem(key, value) {
@@ -407,7 +408,7 @@ function createStorage(session: boolean): Storage {
       if (!port || !domain) { writeBrowserProfile(key, null, session); return }
       queueWrite(domain, key, null, session)
     },
-    clear() { assertProfileWritable(); if (port) throw new Error('请使用对应资料领域的清除功能。'); native().clear(); query.notifySubscribers() },
+    clear() { assertProfileWritable(); if (port) throw new Error(tPlatformCore('psUseDomainClear')); native().clear(); query.notifySubscribers() },
   }
 }
 export const profileLocalStorage = createStorage(false)
@@ -435,7 +436,7 @@ export function subscribeProfileKey(key: string, changed: () => void): () => voi
  * history to retrieve the current snapshot or notice its revision changed. */
 export function readProfileJson(key: string): unknown {
   if (!port || !profileDomainForKey(key)) return JSON.parse(globalThis.localStorage.getItem(key) || 'null')
-  if (key === 'aics_chat_v1' && !historyLoaded) throw new Error('聊天记录尚未加载，请稍后重试。')
+  if (key === 'aics_chat_v1' && !historyLoaded) throw new Error(tPlatformCore('psChatNotLoaded'))
   return query.json(cacheKey(key, false))
 }
 

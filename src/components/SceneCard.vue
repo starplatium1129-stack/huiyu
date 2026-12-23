@@ -33,13 +33,13 @@
       <span v-if="thumbId" class="sc-id">{{ archiveCode }}</span>
       <slot name="band" :scene="scene" />
       <button v-if="clickable" class="sc-pick" type="button"
-        :aria-label="ariaLabel || t('viewScene', { title: scene.title || t('untitled') })" :aria-expanded="ariaExpanded"
+        :aria-label="ariaLabel || t('viewScene', { title: displayTitle })" :aria-expanded="ariaExpanded"
         @click.stop="emit('pick', scene)" />
     </div>
 
     <div class="sc-body">
-      <div class="sc-title">{{ scene.title || t('untitled') }}</div>
-      <div v-if="mode !== 'strip'" class="sc-story">{{ scene.story || '' }}</div>
+      <div class="sc-title">{{ displayTitle }}</div>
+      <div v-if="mode !== 'strip'" class="sc-story">{{ displayStory }}</div>
       <div v-if="!suppressTags" class="sc-tags">
         <span v-for="t in tags" :key="t" class="sc-tag">{{ t }}</span>
       </div>
@@ -54,6 +54,7 @@
 
 <script setup lang="ts">
 import { sceneExplorerText as t } from '@/i18n/sceneExplorer'
+import { localizeCoreSceneDetail, localizeSceneCategory, localizeSceneTitle } from '@/i18n/dataDisplay'
 import SensitivePreviewVeil from '@/components/visual/SensitivePreviewVeil.vue'
 import CardEdgeLight from '@/components/visual/CardEdgeLight.vue'
 import ShowcasePreviewSource from '@/components/showcase/ShowcasePreviewSource.vue'
@@ -147,8 +148,15 @@ const tags = computed(() => {
   if (props.scene.emotion && list.length < limit) list.push(props.scene.emotion)
   return list
 })
+const sceneDetail = computed(() => localizeCoreSceneDetail(props.scene.id))
+const displayTitle = computed(() => localizeSceneTitle(props.scene.id, props.scene.title || t('untitled')))
+const displayStory = computed(() => sceneDetail.value?.story || props.scene.story || '')
 const metaText = computed(() =>
-  props.meta ?? [props.mode === 'grid' ? (props.scene.category || '') : '', props.scene.season || '', props.scene.weather || ''].filter(Boolean).join(' · ')
+  props.meta ?? [
+    props.mode === 'grid' && props.scene.category ? localizeSceneCategory(props.scene.category) : '',
+    sceneDetail.value?.season || props.scene.season || '',
+    sceneDetail.value?.weather || props.scene.weather || '',
+  ].filter(Boolean).join(' · ')
 )
 </script>
 <style src="@/assets/css/scene-card.css"></style>

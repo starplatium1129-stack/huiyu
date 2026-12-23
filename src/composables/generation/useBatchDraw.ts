@@ -11,6 +11,7 @@ import { sameTempResultOwner, tempResultOwner, type TempResultOwner } from '@/ut
 import { imageBatchRequest, type RuntimeImageBatch, type RuntimeImageBatchInput } from '@/api/runtimeTasks'
 import { dispatchTransition } from '../../utils/stateMachine.ts'
 import { initialStudioQueueState, ownsQueueCommand, ownsQueueView, transitionStudioQueue, type QueueCommand, type QueueStatus, type QueueTicket, type StudioQueueEvent } from '../../utils/studioQueueState.ts'
+import { tComposablesGeneration } from '../../i18n/composablesGeneration.ts'
 
 type BatchEngine = 'sd' | 'anima'
 export interface BatchDrawRunnerInput {
@@ -108,10 +109,10 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
       // A saved reference has no second copy of the recipe. Keep its ID.
       observe('unverified')
       readError.value = ''
-      pauseReason.value = '后台已确认的批次暂不可读取，请恢复原工作区或备份后重新核对。'
+      pauseReason.value = tComposablesGeneration('ubdRemoteLost')
     } else {
       observe('queued')
-      readError.value = '批次尚未接收，可点“继续剩余”重新交接原计划'
+      readError.value = tComposablesGeneration('ubdNotAcceptedYet')
     }
   }
   async function observeRemote() {
@@ -129,7 +130,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
     } catch (error) {
       if (current()) {
         remoteConsecutiveFailures += 1
-        readError.value = error instanceof Error ? error.message : '后台批次暂不可读取，原计划已保留'
+        readError.value = error instanceof Error ? error.message : tComposablesGeneration('ubdRemoteUnread')
         if (remoteConsecutiveFailures >= REMOTE_DISCONNECT_THRESHOLD) {
           observe('unverified')
           jobs.value.forEach(job => {
@@ -165,14 +166,14 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
       const existing = await imageBatchRequest(id, undefined, undefined, signal)
       if (!current()) return
       if (!existing && (backendAccepted || verifyOnly || action === 'retry')) { missingRemote(); return }
-      if (!existing && action === 'pause') { storageError.value = '批次尚未接收，请先核对原计划'; return }
+      if (!existing && action === 'pause') { storageError.value = tComposablesGeneration('ubdNotAcceptedCheck'); return }
       if (existing && verifyOnly) {
         applyRemote(existing)
         return
       }
       if (existing && action === 'retry' && existing.revision !== retryRevision) {
         applyRemote(existing)
-        onFlash('已更新本批结果，本次未重试。请核对后再选择。')
+        onFlash(tComposablesGeneration('ubdUpdatedNoRetry'))
         return
       }
       sentRetry = action === 'retry'
@@ -185,15 +186,15 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
       if (sentRetry) {
         observe('unverified')
         pauseReason.value = error instanceof Error && 'code' in error && error.code === 'BATCH_RETRY_STALE'
-          ? '批次结果已变化，本次未重试。请重新核对后再选择。'
-          : '重试回执尚未确认。请重新核对原批次，不会重复提交。'
+          ? tComposablesGeneration('ubdRetryStale')
+          : tComposablesGeneration('ubdRetryUnconfirmed')
         onFlash(pauseReason.value)
-      } else storageError.value = error instanceof Error ? error.message : '批次操作尚未确认，请重新读取原批次'
+      } else storageError.value = error instanceof Error ? error.message : tComposablesGeneration('ubdOpUnconfirmed')
     } finally {
       if (remoteCommand === controller) { remoteCommand = null; dispatch({ type: 'settle', ticket }) }
     }
   }
-  const checkOwner = () => { if (owner && !sameTempResultOwner(owner)) throw new Error('原批次所属资料来源已变化，请恢复原连接') }
+  const checkOwner = () => { if (owner && !sameTempResultOwner(owner)) throw new Error(tComposablesGeneration('ubdOwnerChanged')) }
   // A local stop parks untouched items for Resume, not a fresh retry key.
   const isParked = (job: BatchDrawJob) => job.status === 'cancelled' && !job.taskId && job.submitted === false
   const progress = computed(() => {
@@ -220,7 +221,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
     const write = persistenceTail.then(() => storage.write(plan))
     persistenceTail = write.then(() => {}, () => {})
     try { await write; if (plan.version === 2 && backendId === plan.backendId) referenceSaved = true; storageError.value = ''; return true }
-    catch (error) { storageError.value = error instanceof Error ? error.message : '批次计划尚未保存'; onFlash(storageError.value); return false }
+    catch (error) { storageError.value = error instanceof Error ? error.message : tComposablesGeneration('ubdPlanUnsaved'); onFlash(storageError.value); return false }
   }
   function restorePlan() {
     const ticket = begin('recovering')
@@ -234,7 +235,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
       }
       unreadable = false; storageError.value = ''
       if (plan) observe(backendId ? 'running' : jobs.value.length ? 'queued' : 'idle', ticket)
-    } catch (error) { unreadable = true; storageError.value = error instanceof Error ? error.message : '上次批次计划暂时无法读取' }
+    } catch (error) { unreadable = true; storageError.value = error instanceof Error ? error.message : tComposablesGeneration('ubdPlanUnread') }
     finally { dispatch({ type: 'settle', ticket }) }
   }
   restorePlan()
@@ -255,7 +256,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
       admit: async () => {
         check()
         job.submitted = true
-        if (!await persist()) throw new Error('请求身份尚未写稳，尚未提交；请恢复连接后查询原请求')
+        if (!await persist()) throw new Error(tComposablesGeneration('ubdIdNotPersisted'))
         check()
       },
       pendingCommit: job.pendingCommit,
@@ -263,7 +264,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
         check()
         job.pendingCommit = JSON.parse(JSON.stringify(pending)) as ArtworkCommitIdentity
         input.pendingCommit = job.pendingCommit
-        if (!await persist()) throw new Error('原入册身份尚未写稳，图片和请求已保留')
+        if (!await persist()) throw new Error(tComposablesGeneration('ubdCommitNotPersisted'))
         check()
       },
       report: message => { if (owns()) job.message = message },
@@ -273,7 +274,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
         input.taskId = taskId
         submissionStarted = true
         job.taskId = taskId; job.status = 'accepted'
-        if (!await persist()) throw new Error('任务已接收，计划更新尚未保存；请先恢复资料连接。')
+        if (!await persist()) throw new Error(tComposablesGeneration('ubdTaskAcceptedUnsaved'))
       },
     }
     return input
@@ -291,7 +292,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
         activeJobId = job.id; submissionStarted = false
         const reconnect = job.submitted !== false && (job.status === 'unknown' || job.status === 'accepted')
         if (engine.value === 'sd' && !reconnect) {
-          job.status = 'failed'; job.error = 'SD 新生成已退役；未提交项已保留，不能创建替代任务。'
+          job.status = 'failed'; job.error = tComposablesGeneration('ubdSdRetiredSkip')
           if (!await persist()) break
           continue
         }
@@ -311,7 +312,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
         if (result.imageId) job.imageId = result.imageId
         job.pendingImage = result.pendingImage === true
         job.status = result.unresolved ? 'unknown' : result.cancelled ? 'cancelled' : result.ok ? 'succeeded' : 'failed'
-        job.error = result.ok || result.cancelled ? undefined : result.error || '生成失败'
+        job.error = result.ok || result.cancelled ? undefined : result.error || tComposablesGeneration('uatFailed')
         if (!await persist() || result.unresolved || isDisposed()) break
       }
       if (cancelRequested.value && !isDisposed()) {
@@ -327,12 +328,12 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
     }
     if (isDisposed()) return
     const { total, succeeded, failed, cancelled, remaining, unresolved } = progress.value
-    onFlash(unresolved ? '批次已暂停：先核对已接收任务，再继续剩余项。' : remaining
-      ? `批次已暂停：${succeeded} 张成功，${remaining} 张未执行`
-      : failed || cancelled ? `批量结束：${succeeded}/${total} 张成功，${failed} 张失败，${cancelled} 张已取消` : `批量完成：${succeeded}/${total} 张全部入册`)
+    onFlash(unresolved ? tComposablesGeneration('ubdPausedUnresolved') : remaining
+      ? tComposablesGeneration('ubdPausedRemaining', { succeeded, remaining })
+      : failed || cancelled ? tComposablesGeneration('ubdFinishedMixed', { succeeded, total, failed, cancelled }) : tComposablesGeneration('ubdFinishedAll', { succeeded, total }))
   }
 
-  async function start(items: BatchTargetItem[], count: number, baseSeed: number, unitLabel = '个项目',
+  async function start(items: BatchTargetItem[], count: number, baseSeed: number, unitLabel = tComposablesGeneration('ubdDefaultUnit'),
     planOptions: { engine?: Exclude<BatchEngine, 'sd'>; runtimeOwned?: boolean } = {}): Promise<void> {
     if (running.value || resetting.value || isDisposed() || remoteCommand || !items.length) return
     if (unreadable) {
@@ -340,8 +341,8 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
       if (unreadable) { onFlash(storageError.value); return }
       if (backendId) { void observeRemote(); return }
     }
-    if (planOptions.engine && planOptions.engine !== 'anima') { onFlash('SD 新生成已退役，请使用当前 Anima/Krea 2 配方'); return }
-    if (progress.value.unresolved) { onFlash('请先核对本批已接收任务，再开启新计划。'); return }
+    if (planOptions.engine && planOptions.engine !== 'anima') { onFlash(tComposablesGeneration('ubdSdRetiredUseNew')); return }
+    if (progress.value.unresolved) { onFlash(tComposablesGeneration('ubdCheckAcceptedFirst')); return }
     const ticket = begin('submitting')
     if (!ticket) return
     try {
@@ -372,7 +373,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
       }
       observer = null
       if (runtimeOwned) {
-        if (jobs.value.some(job => job.status === 'failed')) { await persist(); onFlash('部分配方无法准备，请调整后重新开始，尚未提交生成'); return }
+        if (jobs.value.some(job => job.status === 'failed')) { await persist(); onFlash(tComposablesGeneration('ubdRecipePrepFailed')); return }
         backendId = crypto.randomUUID()
         remoteRevision = 0; observe('running', ticket)
         let createAttempted = false
@@ -381,14 +382,14 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
           if (!ownsQueueView(operations.value, ticket)) return
           if (pendingRemotePause.value) {
             observe('queued', ticket)
-            onFlash('已取消启动，尚未提交到后台')
+            onFlash(tComposablesGeneration('ubdStartCancelled'))
             return
           }
           createAttempted = true
           const plan = await imageBatchRequest(backendId, 'create', runtimePlan(snapshot()))
           if (ownsQueueView(operations.value, ticket) && plan) applyRemote(plan)
         } catch (error) {
-          if (ownsQueueView(operations.value, ticket)) storageError.value = error instanceof Error ? error.message : '批次接收尚未确认，请核对原批次'
+          if (ownsQueueView(operations.value, ticket)) storageError.value = error instanceof Error ? error.message : tComposablesGeneration('ubdAcceptUnconfirmed')
         } finally {
           const deferredPause = createAttempted && pendingRemotePause.value && ownsQueueView(operations.value, ticket)
           dispatch({ type: 'settle', ticket })
@@ -398,7 +399,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
         void observeRemote()
         return
       }
-      await execute(jobs.value.filter(job => job.status === 'pending'), `批量出图开始：${jobs.value.length} 张（${items.length} ${unitLabel}）`, 'submitting', ticket)
+      await execute(jobs.value.filter(job => job.status === 'pending'), tComposablesGeneration('ubdStartBanner', { count: jobs.value.length, items: items.length, unit: unitLabel }), 'submitting', ticket)
       if (!jobs.value.some(job => job.status !== 'failed')) await persist()
     }
   }
@@ -412,13 +413,13 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
     }
     const unresolved = jobs.value.filter(job => job.status === 'unknown' || job.status === 'accepted')
     const remaining = jobs.value.filter(job => job.status === 'pending' || isParked(job))
-    await execute([...unresolved, ...remaining], '正在核对原任务，继续本批剩余项…', 'recovering')
+    await execute([...unresolved, ...remaining], tComposablesGeneration('ubdResumingBanner'), 'recovering')
   }
   async function retryFailed(): Promise<void> {
     if (backendId) { await controlRemote('retry'); return }
     if (running.value || resetting.value || isDisposed()) return
-    if (engine.value === 'sd') { onFlash('旧 SD 批次只核对已接收任务，不能重新生成失败项'); return }
-    if (progress.value.unresolved) { onFlash('请先核对本批已接收任务，再重试失败项。'); return }
+    if (engine.value === 'sd') { onFlash(tComposablesGeneration('ubdSdBatchVerifyOnly')); return }
+    if (progress.value.unresolved) { onFlash(tComposablesGeneration('ubdCheckAcceptedRetry')); return }
     const list = jobs.value.filter(job => job.status === 'failed' || (job.status === 'cancelled' && !isParked(job)))
     if (!list.length) return
     const ticket = begin('retrying')
@@ -429,7 +430,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
         job.requestKey = crypto.randomUUID(); job.taskId = undefined
         job.status = 'pending'; job.error = undefined; job.submitted = false
       })
-      await execute(list, `重跑 ${list.length} 张失败 / 未执行任务`, 'retrying', ticket)
+      await execute(list, tComposablesGeneration('ubdRetryBanner', { count: list.length }), 'retrying', ticket)
     } finally {
       if (ownsQueueCommand(operations.value, ticket)) dispatch({ type: 'settle', ticket })
     }
@@ -443,7 +444,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
     }
     if (!running.value || !('ticket' in state) || state.type === 'cancelling') return
     if (!dispatch({ type: 'requestCancel', ticket: state.ticket })) return
-    onFlash('正在停止批量…（当前张完成后停止）')
+    onFlash(tComposablesGeneration('ubdStoppingBanner'))
   }
   async function reset() {
     if (running.value || resetting.value || isDisposed() || remoteCommand || progress.value.unresolved || unreadable) return
@@ -457,7 +458,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
       backendId = undefined; backendAccepted = false; referenceSaved = false; remoteRevision = 0; remoteConsecutiveFailures = 0; observe('idle'); remoteRead?.abort(); remoteRead = null; if (remoteTimer) clearTimeout(remoteTimer)
       targets.clear(); jobs.value = []; restored.value = false
     }
-    catch (error) { storageError.value = error instanceof Error ? error.message : '旧批次计划暂时无法清除'; return }
+    catch (error) { storageError.value = error instanceof Error ? error.message : tComposablesGeneration('ubdClearFailed'); return }
     finally { dispatch({ type: 'settle', ticket }) }
   }
   function dispose() {

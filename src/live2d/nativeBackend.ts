@@ -1,4 +1,5 @@
 import { getNativeLive2dCapabilities } from '../platform/desktop/nativeLive2d.ts'
+import { tLive2dRuntime } from '../i18n/live2dRuntime.ts'
 /**
  * 原生渲染后端 —— Rust overlay 窗口 + Cubism Native（路径 B）。
  *
@@ -95,7 +96,7 @@ async function connectCharacter(bridge: Live2DNativeBridge, options: Live2DConne
     cancel = () => {
       // 立即把清理排在当前加载之后、新连接之前；迟到的响应不再销毁新模型。
       void bridge.destroy().catch(() => {})
-      reject(signal?.reason ?? new Error('Live2D 连接已取消'))
+      reject(signal?.reason ?? new Error(tLive2dRuntime('connCancelled')))
     }
     signal?.addEventListener('abort', cancel, { once: true })
   })
@@ -124,7 +125,7 @@ export function createNativeLive2DBackend(): Live2DStageBackend {
       }
       const result = await connectCharacter(bridge, options)
       if (!result.ok) {
-        throw new Error(`原生 Live2D 加载失败：${result.error ?? '未知错误'}`)
+        throw new Error(tLive2dRuntime('nativeLoadFailed', { error: result.error ?? tLive2dRuntime('unknownError') }))
       }
 
       let destroyed = false
@@ -197,7 +198,7 @@ export function createNativeLive2DBackend(): Live2DStageBackend {
       // 转发给 useLive2D 的错误回调；重试会重新拉起线程（ensure_overlay）。
       subscriptions.push(bridge.onStopped((info) => {
         if (destroyed) return
-        const error = new Error(`原生渲染线程已停止：${info?.reason ?? '未知原因'}`)
+        const error = new Error(tLive2dRuntime('nativeStopped', { reason: info?.reason ?? tLive2dRuntime('unknownReason') }))
         error.name = NATIVE_RENDER_STOPPED
         for (const listener of errorListeners) listener(error)
       }))

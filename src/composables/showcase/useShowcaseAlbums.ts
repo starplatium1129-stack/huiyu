@@ -3,6 +3,7 @@ import { computed, type Ref } from 'vue'
 import { canonicalShowcaseId, catalogShowcaseId, type ShowcaseEntry, type ShowcaseEntryType, type ShowcaseRating } from '@/utils/showcaseManifest'
 import type { PopularCharacter } from '@/types/character'
 import { franchiseKey, franchiseLabel } from '@/utils/franchiseLabel'
+import { tComposablesScene } from '@/i18n/composablesScene'
 
 export interface ShowcaseAlbum {
   id: string
@@ -23,7 +24,14 @@ function overviewAlbums(): Pick<ShowcaseAlbum, 'type' | 'title' | 'description'>
     { type: 'lora', title: t('loraSample'), description: t('loraAlbumHint') },
   ]
 }
+// i18n-ignore: internal scene category match keys
 const SCENE_THEMES = ['校园', '日常', '恋爱', '旅行', '祭典・节日', '亲密', '官方CG灵感', '战斗']
+const SCENE_THEME_KEYS: Record<string, Parameters<typeof tComposablesScene>[0]> = {
+  // i18n-ignore: internal scene category match keys
+  校园: 'themeSchool', 日常: 'themeDaily', 恋爱: 'themeRomance', 旅行: 'themeTravel',
+  // i18n-ignore: internal scene category match keys
+  '祭典・节日': 'themeFestival', 亲密: 'themeIntimate', 官方CG灵感: 'themeOfficialCg', 战斗: 'themeAction',
+}
 type AlbumCharacter = Pick<PopularCharacter, 'id' | 'franchise'>
 
 function collection(id: string, group: ShowcaseAlbum['group'], album: Pick<ShowcaseAlbum, 'type' | 'title' | 'description'>, members: readonly ShowcaseEntry[]): ShowcaseAlbum {
@@ -46,6 +54,7 @@ function buildShowcaseAlbums(entries: readonly ShowcaseEntry[], characters: read
   }
   for (const entry of entries) {
     add(types, entry.type, entry)
+    // i18n-ignore: internal category alias normalization
     if (entry.type === 'scene') add(categories, entry.category.split('/')[0].replace('日常生活', '日常'), entry)
     if (entry.type === 'popular') {
       const work = sources.get(entry.char)
@@ -58,7 +67,7 @@ function buildShowcaseAlbums(entries: readonly ShowcaseEntry[], characters: read
   })
   const themes = SCENE_THEMES.flatMap(theme => {
     const members = categories.get(theme)
-    return members ? [collection(`theme:${theme}`, 'theme', { type: 'scene', title: theme, description: t('themeGroup') }, members)] : []
+    return members ? [collection(`theme:${theme}`, 'theme', { type: 'scene', title: SCENE_THEME_KEYS[theme] ? tComposablesScene(SCENE_THEME_KEYS[theme]) : theme, description: t('themeGroup') }, members)] : []
   })
   const franchises = [...series].map(([source, members]) => collection(`franchise:${source}`, 'franchise', {
     type: 'popular', title: franchiseLabel(source), description: t('franchiseSize', { count: new Set(members.map(entry => entry.char)).size }),

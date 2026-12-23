@@ -8,6 +8,7 @@ import { workspaceMediaAuthority } from '@/platform/desktop/workspaceMediaSource
 import { imageFormat, withImageMime } from '@/utils/imageMedia'
 import { useCompanionClipboardImport } from '@/composables/useCompanionClipboardImport'
 import { relayChatTurn, screenRelayAuthority } from '@/utils/companionChatRelay'
+import { tComposablesCompanionLazy } from '@/i18n/composablesCompanionLazy'
 
 interface SelectedImage {
   blob: Blob; name: string; previewUrl: string
@@ -45,12 +46,12 @@ function useCompanionChatImageInput(options: ImageInputOptions) {
     stopSending()
     removeSelectedImage()
   }
-  function selectImage(blob: Blob, name = '聊天图片.png') {
+  function selectImage(blob: Blob, name = tComposablesCompanionLazy('defaultChatImageName')) {
     if (!alive || !options.visible.value || preparingImage.value) return
-    if (!supported(blob)) { options.error('请选择 PNG、JPG 或 WebP 图片。'); return }
-    if (!blob.size || blob.size > MAX_BYTES) { options.error('图片需小于 15 MB，请缩小后重试。'); return }
+    if (!supported(blob)) { options.error(tComposablesCompanionLazy('selectPngJpgWebp')); return }
+    if (!blob.size || blob.size > MAX_BYTES) { options.error(tComposablesCompanionLazy('imageMustBeUnder15Mb')); return }
     removeSelectedImage()
-    selectedImage.value = { blob, name: (name.trim() || '聊天图片.png').slice(0, 160), previewUrl: URL.createObjectURL(blob) }
+    selectedImage.value = { blob, name: (name.trim() || tComposablesCompanionLazy('defaultChatImageName')).slice(0, 160), previewUrl: URL.createObjectURL(blob) }
   }
   function pickImage() { if (!preparingImage.value) imageInputRef.value?.click() }
   function onImageInputChange() {
@@ -61,28 +62,28 @@ function useCompanionChatImageInput(options: ImageInputOptions) {
   function onImagePaste(event: ClipboardEvent) {
     const file = Array.from(event.clipboardData?.files || []).find(supported)
     if (!file) return
-    event.preventDefault(); event.stopPropagation(); selectImage(file, file.name || '粘贴图片.png')
+    event.preventDefault(); event.stopPropagation(); selectImage(file, file.name || tComposablesCompanionLazy('defaultPastedImageName'))
   }
   function onImageDrop(event: DragEvent) {
     const files = Array.from(event.dataTransfer?.files || [])
     if (!files.length) return
     event.preventDefault(); event.stopPropagation()
     const file = files.find(supported)
-    if (!file) { options.error('请选择 PNG、JPG 或 WebP 图片。'); return }
+    if (!file) { options.error(tComposablesCompanionLazy('selectPngJpgWebp')); return }
     selectImage(file, file.name)
-    if (files.length > 1) options.notice('已选择第一张图片，每次可发送一张。')
+    if (files.length > 1) options.notice(tComposablesCompanionLazy('selectedFirstImageOnly'))
   }
 
   async function persistImage(selected: SelectedImage, repository: ArtworkRepository, authority: string, ownerRevision: number, check: () => void): Promise<CompanionChatImage> {
     check()
     if (selected.stored) {
       if (selected.stored.repository !== repository || selected.stored.authority !== authority || selected.stored.revision !== ownerRevision)
-        throw new Error('附件所属连接已变化，原图仍保留；请重新选择图片后发送。')
+        throw new Error(tComposablesCompanionLazy('attachmentConnChanged'))
       return selected.stored.image
     }
     const format = imageFormat(await selected.blob.slice(0, 12).arrayBuffer())
     check()
-    if (!['image/png', 'image/jpeg', 'image/webp'].includes(format.mime)) throw new Error('请选择真实的 PNG、JPG 或 WebP 图片。')
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(format.mime)) throw new Error(tComposablesCompanionLazy('selectRealPngJpgWebp'))
     const blob = await withImageMime(selected.blob, format.mime)
     check()
     // Chat owns the original for previews and reverse prompting; sending creates no gallery record.
@@ -95,13 +96,14 @@ function useCompanionChatImageInput(options: ImageInputOptions) {
   async function sendPendingImage(action?: 'generate-from-image') {
     const selected = selectedImage.value, bridge = options.bridge
     if (!alive || !options.visible.value || !selected || !bridge || options.busy.value || options.writeBlocked?.value || preparingImage.value) return
-    if (!action && !options.chatReady.value) { options.error('请先连接支持图片的聊天模型。'); return }
+    if (!action && !options.chatReady.value) { options.error(tComposablesCompanionLazy('connectVisionModelFirst')); return }
     const ownerRevision = revision, character = options.activeChar.value, repository = artworkRepository, session = imageMediaSession()
-    const input = options.inputText.value, text = input.trim() || (action ? '请反推这张图片并生成一张新图' : '请看看这张图片。')
+    const input = options.inputText.value, text = input.trim() || (action ? tComposablesCompanionLazy('defaultInterrogatePrompt') : tComposablesCompanionLazy('defaultLookImagePrompt'))
     const controller = new AbortController(); activeController = controller; preparingImage.value = true
     const current = () => alive && !controller.signal.aborted && activeController === controller && revision === ownerRevision
       && options.visible.value && selectedImage.value === selected && options.activeChar.value === character
       && repository === artworkRepository && session === imageMediaSession()
+    // i18n-ignore: internal AbortError reason
     const check = () => { if (!current()) throw new DOMException('附件准备已停止', 'AbortError') }
     try {
       const authority = workspaceMediaAuthority()
@@ -113,10 +115,10 @@ function useCompanionChatImageInput(options: ImageInputOptions) {
       if (!current()) return
       if (selectedImage.value === selected) removeSelectedImage()
       if (options.inputText.value === input) { options.inputText.value = ''; options.persistDraft('') }
-      options.notice(action ? '图片已送给桌宠，正在反推并生成。' : '图片已发送给桌宠。')
+      options.notice(action ? tComposablesCompanionLazy('imageSentInterrogating') : tComposablesCompanionLazy('imageSentToCompanion'))
     } catch (error) {
       if (current()) options.error(error instanceof Error && error.message !== 'chat turn not accepted'
-        ? error.message : '桌宠尚未接收图片，附件已保留。请等当前操作完成后重试。')
+        ? error.message : tComposablesCompanionLazy('companionDidNotReceiveImage'))
     } finally {
       if (activeController === controller) { activeController = null; preparingImage.value = false }
     }
@@ -138,7 +140,7 @@ function useCompanionChatImageInput(options: ImageInputOptions) {
     if (options.bridge) clipboardSubscription = options.bridge.onClipboardImage(png => {
       if (!png.length || png.length > MAX_BYTES) return
       const data = new Uint8Array(png)
-      selectImage(new Blob([data.buffer], { type: 'image/png' }), '剪贴板图片.png')
+      selectImage(new Blob([data.buffer], { type: 'image/png' }), tComposablesCompanionLazy('defaultClipboardImageName'))
     })
   })
   onUnmounted(() => {
@@ -163,20 +165,20 @@ export function useCompanionChatAttachments(options: {
     listenClipboard: false, importOnDrop: false,
     screenTarget: options.screenTarget,
     sendScreen: async (text, imageUrl, target, signal) => {
-      if (!options.bridge || options.writeBlocked?.value) throw new Error('当前对话不可写，截图未发送。')
+      if (!options.bridge || options.writeBlocked?.value) throw new Error(tComposablesCompanionLazy('chatReadOnlyScreenNotSent'))
       try {
         await relayChatTurn(options.bridge, text, options.activeChar.value, imageUrl, signal, {
           imageAuthority: screenRelayAuthority(target),
         })
-      } catch { throw new Error('角色窗未确认接收截图，请检查聊天连接后重试。') }
+      } catch { throw new Error(tComposablesCompanionLazy('roomDidNotAckScreen')) }
     },
     busy: options.busy, chatReady: options.chatReady, currentCharacterName: options.characterName,
     isActive: () => options.visible.value, persistDraft: options.persistDraft, scrollChatToBottom: () => {},
     noteReturn: pick => options.notice(pick(0)), noteReturnPlain: options.notice, onError: options.error,
     handleSend: async (text, imageUrl) => {
-      if (!options.bridge || !options.chatReady.value || options.busy.value) throw new Error('请先连接支持图片的聊天模型。')
+      if (!options.bridge || !options.chatReady.value || options.busy.value) throw new Error(tComposablesCompanionLazy('connectVisionModelFirst'))
       const controller = new AbortController(); relayController?.abort(); relayController = controller; imagePending.value = true
-      try { await relayChatTurn(options.bridge, text || '请看看这张图片。', options.activeChar.value, imageUrl, controller.signal) }
+      try { await relayChatTurn(options.bridge, text || tComposablesCompanionLazy('defaultLookImagePrompt'), options.activeChar.value, imageUrl, controller.signal) }
       finally { if (relayController === controller) { relayController = null; imagePending.value = false } }
     },
   })

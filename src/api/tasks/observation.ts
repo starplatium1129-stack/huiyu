@@ -1,4 +1,5 @@
 import { AcceptedTaskTerminalError } from '../../application/artwork/taskResultIdentity'
+import { tApiTasks } from '../../i18n/apiTasks'
 import { ApiClientError } from '../client'
 import { desktopRuntimeFetch, assertRuntimeTaskSession, getDesktopRuntime } from '../../platform/desktop/runtime.ts'
 import type { TaskRecord, TaskSummary } from '../../../types/tasks'
@@ -27,7 +28,7 @@ function isComplete(task: TaskSummary): boolean {
 function waitForPoll(signal: AbortSignal, interval = 1000) {
   signal.throwIfAborted()
   return new Promise<void>((resolve, reject) => {
-    const stop = () => { clearTimeout(timer); reject(new DOMException('停止查看', 'AbortError')) }
+    const stop = () => { clearTimeout(timer); reject(new DOMException(tApiTasks('stopObserving'), 'AbortError')) }
     const timer = setTimeout(() => { signal.removeEventListener('abort', stop); resolve() }, interval)
     signal.addEventListener('abort', stop, { once: true })
   })
@@ -85,7 +86,7 @@ async function tryWaitViaSse(
       const { value, done } = await reader.read()
       signal.throwIfAborted()
       if (expected !== epoch()) {
-        throw new ApiClientError('运行时连接已更换', { kind: 'aborted', code: 'RUNTIME_EPOCH_CHANGED' })
+        throw new ApiClientError(tApiTasks('runtimeChanged'), { kind: 'aborted', code: 'RUNTIME_EPOCH_CHANGED' })
       }
       const text = value ? decoder.decode(value, { stream: !done }) : done ? decoder.decode() : ''
       const blocks = readBlocks(text)
@@ -100,11 +101,11 @@ async function tryWaitViaSse(
         if (eventName !== 'task' || dataLines.length === 0) continue
         const frame = JSON.parse(dataLines.join('\n')) as { result?: TaskSummary | TaskRecord; runtimeEpoch?: string; reusePreview?: boolean }
         if (expected !== epoch() || frame.runtimeEpoch !== expected) {
-          throw new ApiClientError('运行时连接已更换', { kind: 'aborted', code: 'RUNTIME_EPOCH_CHANGED' })
+          throw new ApiClientError(tApiTasks('runtimeChanged'), { kind: 'aborted', code: 'RUNTIME_EPOCH_CHANGED' })
         }
         const task = frame.result
         if (!task || task.taskId !== id) {
-          throw new ApiClientError('任务编号与原记录不符', { kind: 'invalid-response' })
+          throw new ApiClientError(tApiTasks('taskIdMismatch'), { kind: 'invalid-response' })
         }
         assertRuntimeTaskSession(task)
         readPreview(task.liveProgress, frame.reusePreview)
@@ -148,7 +149,7 @@ export async function waitForRuntimeTask(id: string, signal: AbortSignal, update
   if (options.timeoutMs === undefined || !Number.isFinite(options.timeoutMs)) return observeRuntimeTask(id, signal, update, options)
   // One observation budget covers both transports and all retry delays.
   // Expiry stops reading only; it never sends a cancellation for the task.
-  const timeout = new Error('本次查看已超时，任务仍保留在任务中心，可重新连接')
+  const timeout = new Error(tApiTasks('observeTimeout'))
   if (options.timeoutMs <= 0) throw timeout
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(timeout), options.timeoutMs)
@@ -193,7 +194,7 @@ async function pollRuntimeTask(id: string, signal: AbortSignal, update: (task: T
         // Only successful delivery needs the full recipe/checkpoint. Recheck the
         // newer detail below so a concurrent discard cannot return stale success.
         detail = await getRuntimeTask(id, signal)
-        if (detail.runtimeEpoch !== task.runtimeEpoch) throw new ApiClientError('运行时连接已更换', { kind: 'aborted', code: 'RUNTIME_EPOCH_CHANGED' })
+        if (detail.runtimeEpoch !== task.runtimeEpoch) throw new ApiClientError(tApiTasks('runtimeChanged'), { kind: 'aborted', code: 'RUNTIME_EPOCH_CHANGED' })
         task = detail
       }
     } catch (error) {
@@ -205,7 +206,7 @@ async function pollRuntimeTask(id: string, signal: AbortSignal, update: (task: T
       if (++consecutiveFailures >= MAX_CONSECUTIVE_STATUS_FAILURES) {
         // Stop observing, not the already accepted job. Its original key remains
         // the only identity used when the user reconnects.
-        throw new Error('暂时无法读取任务进度。原任务已保留，连接恢复后可继续查看，不会重复提交。', { cause: error })
+        throw new Error(tApiTasks('progressUnreachable'), { cause: error })
       }
       await waitForPoll(signal)
       continue

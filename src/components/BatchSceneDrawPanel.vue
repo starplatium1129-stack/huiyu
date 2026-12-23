@@ -248,6 +248,7 @@ import BatchArtworkPreview from '@/components/gallery/BatchArtworkPreview.vue'
 import { portraitNames } from '@/utils/curatedCatalogExamples'
 import { franchiseLabel } from '@/utils/franchiseLabel'
 import { popularPortraitSrc } from '@/utils/popularPortraitSource'
+import { localizeCharacterName, localizeFranchiseName } from '@/i18n/dataDisplay'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioSearch from '@/components/ui/StudioSearch.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
@@ -334,7 +335,7 @@ const progressPercent = computed(() => {
 // ── 场景蓝图筛选 ──
 const categories = computed(() =>
   [...new Set(props.scenes.map(scene => scene.category).filter(Boolean))].sort())
-const sceneOwners = computed(() => new Map(props.deps.pb.popularCharacters.map(character => [character.id, character.displayName])))
+const sceneOwners = computed(() => new Map(props.deps.pb.popularCharacters.map(character => [character.id, localizeCharacterName(character.id, character.displayName)])))
 const sceneSearchIndex = computed(() => props.scenes.map(scene => ({
   scene,
   terms: [scene.title, scene.location, scene.category, sceneOwners.value.get(scene.characterId ?? '')]
@@ -390,8 +391,8 @@ const allCharacters = computed<CharacterOption[]>(() => {
     if (pop.id !== 'nene' && pop.id !== 'natsume') {
       list.push({
         id: pop.id,
-        displayName: pop.displayName,
-        franchise: pop.franchise || '',
+        displayName: localizeCharacterName(pop.id, pop.displayName),
+        franchise: pop.franchise ? localizeFranchiseName(pop.franchise) : '',
         avatarUrl: popularPortraitSrc(pop.id),
       })
     }

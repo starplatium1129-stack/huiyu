@@ -18,6 +18,7 @@ import {
 } from '@/utils/companionBehavior'
 import { buildStudioReactionLine, subscribeStudioLiveEvents } from '@/utils/studioLiveBridge'
 import { COMPANION_BEHAVIOR_KEY } from '@/utils/storageKeys'
+import { tComposablesCompanion } from '@/i18n/composablesCompanion'
 
 interface PerformanceDeps {
   activeChar: Ref<string>
@@ -130,7 +131,7 @@ function createCompanionTaskReader() {
       return copy()
     }
     if (isNativeDesktopOrigin(location.origin) || hostApi() && getDesktopRuntime().connection !== 'ready')
-      throw new Error('任务资料来源尚未确认，请恢复原工作区连接。')
+      throw new Error(tComposablesCompanion('cbrSourceUnconfirmed'))
     const { readBrowserTaskRecords } = await import('./useTaskCenter')
     const records = await readBrowserTaskRecords()
     signal.throwIfAborted()
@@ -171,7 +172,7 @@ export function useCompanionBehaviorRuntime(deps: CompanionBehaviorRuntimeDeps) 
   const inQuietHours = ref(behavior.inQuietHours())
   const quietHoursText = computed(() => {
     const { quietStartHour, quietEndHour } = config.value
-    return `安静时段 ${quietStartHour}:00 – ${quietEndHour}:00 不主动问候`
+    return tComposablesCompanion('cbrQuietHours', { start: quietStartHour, end: quietEndHour })
   })
 
   const eventDetector = createCompanionEventDetector()
@@ -207,7 +208,7 @@ export function useCompanionBehaviorRuntime(deps: CompanionBehaviorRuntimeDeps) 
 
   function showGreeting(reminder: CompanionReminder) {
     syncReminders()
-    desktopBridge?.notify('绘遇 · 桌面陪伴', reminder.line)
+    desktopBridge?.notify(tComposablesCompanion('cbrAppTitle'), reminder.line)
   }
 
   function noteActivity() {

@@ -14,6 +14,7 @@ import {
 import type { useChatRpSettings, useChatSceneState } from '@/composables/chat/useChatRpSettings'
 import type { useCompanionAffection } from '@/composables/useCompanionAffection'
 import type { useChatRoomBackground } from '@/composables/chat/useChatRoomPanels'
+import { tComposablesChatLazy } from '@/i18n/composablesChatLazy'
 
 interface ChatRpPanelProps {
   rp: ReturnType<typeof useChatRpSettings>
@@ -196,7 +197,7 @@ export function useChatRpPanel(props: ChatRpPanelProps, emit: ChatRpPanelEmit) {
     regexError.value = ''
     props.rp.upsertRegexRule({
       id: `rx-${crypto.randomUUID()}`,
-      name: regexDraft.name.trim() || '显示规则',
+      name: regexDraft.name.trim() || tComposablesChatLazy('displayRuleDefaultName'),
       enabled: true,
       pattern: regexDraft.pattern,
       replacement: regexDraft.replacement,

@@ -16,6 +16,7 @@ const loadPopularCharacterPicker = () => import('@/components/popular/PopularCha
 const POPULAR_PICKER_CACHE_KEY = 'director:popular-picker'
 import { DIRECTOR_LAYOUT_KEY } from '@/utils/storageKeys'
 import { confirmAction } from '@/composables/useConfirm'
+import { tComposablesPrompt } from '@/i18n/composablesPrompt'
 
 const loadDataTools = () => import('@/components/PromptDataTools.vue')
 
@@ -175,7 +176,7 @@ export function useDrawingWorkspaceControls(params: {
       await nextTick()
       dataToolsOpen.value = true
     } catch {
-      pb.flash('数据工具暂未加载，请刷新页面后重试。')
+      pb.flash(tComposablesPrompt('dlDataToolsLoading'))
     } finally {
       dataToolsLoading.value = false
     }
@@ -233,7 +234,7 @@ export function useDrawingWorkspaceControls(params: {
   async function clearCanvasResult() {
     const source = workspace.displayResultUrl.value
     if (!source || generationBusy.value) return
-    if (!workspace.resultArchived.value && !await confirmAction({ title: '清除这张未入册的成片？', message: '清除后，画布和临时结果会一起移除。', confirmLabel: '清除成片' })) return
+    if (!workspace.resultArchived.value && !await confirmAction({ title: tComposablesPrompt('dlClearTitle'), message: tComposablesPrompt('dlClearMessage'), confirmLabel: tComposablesPrompt('dlClearConfirm') })) return
     if (source !== workspace.displayResultUrl.value || generationBusy.value || route.path !== '/prompt-builder') return
     stagePanel.value?.playClear()
     onClearResult()
@@ -344,7 +345,7 @@ export function useDirectorLayout(root: Ref<HTMLElement | null>) {
       const handle = activePointer.element
       const value = Math.round(fit[activePointer.side])
       handle.setAttribute('aria-valuenow', String(value))
-      handle.setAttribute('aria-valuetext', `${value} 像素`)
+      handle.setAttribute('aria-valuetext', tComposablesPrompt('dlPixels', { value }))
     }
   }
   watch([root, settledWidths], paintWidths, { flush: 'post' })

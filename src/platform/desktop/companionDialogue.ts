@@ -1,10 +1,11 @@
 import { invokeHost, onHostEvent, offHostEvent } from './hostApi'
+import { tPlatformRuntime } from '../../i18n/platformRuntime'
 
 export type CompanionDialogueSide = 'left' | 'right'
 
 export async function resizeCompanionDialogue(width: number, height: number): Promise<number> {
   const limit = await invokeHost<unknown>('resize_companion_dialogue', { width, height })
-  if (typeof limit !== 'number' || !Number.isFinite(limit) || limit <= 0) throw new Error('对白可用高度无效')
+  if (typeof limit !== 'number' || !Number.isFinite(limit) || limit <= 0) throw new Error(tPlatformRuntime('dlgHeightInvalid'))
   return limit
 }
 

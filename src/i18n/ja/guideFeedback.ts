@@ -15,4 +15,7 @@ export default {
   needComposition: "構図を1つ以上選択してください。",
   alreadyClean: "この立ち絵はすでに調整済みです。",
   unsupported: "ローカルモデルはこの参照画像の組み合わせまたは画像サイズに対応していません。",
+  defaultCharacterName: "キャラクター",
+  cleanPortraitTitle: "{name} · クリーン立ち絵",
+  customPartsLabel: "カスタムパーツ",
 } satisfies Readonly<Record<GuideFeedbackMessageKey, string>>

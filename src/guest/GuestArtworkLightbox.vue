@@ -4,6 +4,7 @@ import StudioDialog from '@/components/ui/StudioDialog.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import ZoomableImageViewer from '@/components/visual/ZoomableImageViewer.vue'
 import type { GuestHistoryItem } from './useGuestHistory'
+import { tGuestStudio } from '@/i18n/guestStudio'
 
 const open = defineModel<boolean>('open', { default: false })
 const props = defineProps<{
@@ -19,8 +20,8 @@ const metaSummary = computed(() => {
   if (!item) return ''
   const parts: string[] = []
   if (item.width && item.height) parts.push(`${item.width} × ${item.height}`)
-  if (typeof item.seed === 'number') parts.push(`种子 ${item.seed}`)
-  if (item.elapsedMs > 0) parts.push(`用时 ${Math.max(1, Math.round(item.elapsedMs / 1000))} 秒`)
+  if (typeof item.seed === 'number') parts.push(tGuestStudio('metaSeed', { seed: item.seed }))
+  if (item.elapsedMs > 0) parts.push(tGuestStudio('metaElapsed', { seconds: Math.max(1, Math.round(item.elapsedMs / 1000)) }))
   return parts.join(' · ')
 })
 </script>
@@ -31,15 +32,15 @@ const metaSummary = computed(() => {
     size="lg"
     borderless-header
     :character="characterId"
-    :title="artwork?.title || '作品细节预览'"
+    :title="artwork?.title || tGuestStudio('lightboxTitle')"
     :subtitle="metaSummary || undefined"
-    close-label="关闭大图查看器"
+    :close-label="tGuestStudio('lightboxClose')"
     dialog-class="guest-lightboxDialog"
   >
     <div v-if="artwork" class="guest-lightboxStage">
       <ZoomableImageViewer
         :src="artwork.url"
-        :alt="artwork.title || '生成的画面'"
+        :alt="artwork.title || tGuestStudio('generatedArtworkAlt')"
         :image-key="artwork.id"
       />
     </div>
@@ -48,14 +49,14 @@ const metaSummary = computed(() => {
       <div class="guest-lightboxFooter">
         <p v-if="artwork?.prompt" class="guest-lightboxPrompt">{{ artwork.prompt }}</p>
         <div class="guest-lightboxActions">
-          <button class="btn btn-quiet" type="button" @click="close('')">关闭</button>
+          <button class="btn btn-quiet" type="button" @click="close('')">{{ tGuestStudio('close') }}</button>
           <button
             v-if="artwork"
             class="btn btn-primary"
             type="button"
             @click="emit('download', artwork)"
           >
-            <ArchiveIcon name="download" />下载原图
+            <ArchiveIcon name="download" />{{ tGuestStudio('downloadOriginal') }}
           </button>
         </div>
       </div>

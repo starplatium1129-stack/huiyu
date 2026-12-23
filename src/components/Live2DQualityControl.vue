@@ -1,14 +1,14 @@
 <template>
   <fieldset class="live2d-quality-control">
     <legend>
-      <span>Live2D 画质</span>
+      <span>{{ tStageAvatarControls('qualityTitle') }}</span>
       <small>{{ qualityHint }}</small>
     </legend>
-    <StudioTooltip content="切换后重新加载模型，原始资源保持不变">
+    <StudioTooltip :content="tStageAvatarControls('qualityTip')">
       <div
         class="live2d-quality-options"
         role="radiogroup"
-        aria-label="Live2D 画质"
+        :aria-label="tStageAvatarControls('qualityTitle')"
         :data-value="quality"
       >
         <button
@@ -33,14 +33,15 @@
 import { computed } from 'vue'
 import { useLive2DPreferences } from '@/composables/live2d/preferences'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
+import { tStageAvatarControls } from '@/i18n/stageAvatarControls'
 
 const { quality, setQuality } = useLive2DPreferences()
-const options = [
-  { value: 'original', label: '原始', caption: '高清' },
-  { value: 'standard', label: '标准', caption: '省内存' },
-  { value: 'compact', label: '节能', caption: '小窗' },
-] as const
-const qualityHint = computed(() => options.find(option => option.value === quality.value)?.caption || '高清')
+const options = computed(() => [
+  { value: 'original' as const, label: tStageAvatarControls('qualityOriginal'), caption: tStageAvatarControls('qualityOriginalCaption') },
+  { value: 'standard' as const, label: tStageAvatarControls('qualityStandard'), caption: tStageAvatarControls('qualityStandardCaption') },
+  { value: 'compact' as const, label: tStageAvatarControls('qualityCompact'), caption: tStageAvatarControls('qualityCompactCaption') },
+])
+const qualityHint = computed(() => options.value.find(option => option.value === quality.value)?.caption || tStageAvatarControls('qualityOriginalCaption'))
 </script>
 
 <style scoped>

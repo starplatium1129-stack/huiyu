@@ -7,6 +7,7 @@ import { nextTick, onMounted, onUnmounted, ref, shallowRef, type Component } fro
 import { useRoute } from 'vue-router'
 import { useToast } from '@/composables/useToast'
 import { beginDialogOpening } from '@/composables/pendingDialog'
+import { appearanceText } from '@/i18n/appearance'
 
 type Section = 'appearance' | 'keyboard'
 const panel = shallowRef<Component>()
@@ -27,7 +28,7 @@ async function open(section: Section) {
     await nextTick()
     if (!request.signal.aborted) preferences.value?.open(section, trigger)
   } catch {
-    if (!request.signal.aborted) toast.warning('外观设置暂时无法打开，请重试。')
+    if (!request.signal.aborted) toast.warning(appearanceText('openSettingsFailed'))
   } finally {
     request.finish()
     if (pending === request) pending = undefined

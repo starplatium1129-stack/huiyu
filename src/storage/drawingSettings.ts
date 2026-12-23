@@ -2,6 +2,7 @@ import { kreaStylesFromState, kreaStyleState } from '@/utils/kreaStyleSelection'
 import { KREA_STYLE_RECIPES } from '@/config/kreaStyleRecipes'
 import type { AnimaGenerationState } from '@/types/anima'
 import { saveSettingSlot } from './settingWrites'
+import { tStorageRuntime } from '@/i18n/storageRuntime'
 import { profileLocalStorage } from '@/platform/web/profileStorage'
 
 // Registered model-draft prefix: shared by every desktop window and stored by the profile runtime.
@@ -113,5 +114,5 @@ export async function saveDrawingSettings(state: AnimaGenerationState): Promise<
     }
     return JSON.stringify({ ...all, [family]: next, byModel: nextByModel })
   })
-  if (!saved) throw new Error('绘图参数尚未保存')
+  if (!saved) throw new Error(tStorageRuntime('drawingSettingsUnsaved'))
 }

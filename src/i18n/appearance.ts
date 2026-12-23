@@ -57,6 +57,9 @@ const messages = {
   tintedGlass: ["加色", "Tinted", "色付き"],
   glassTintValue: ["玻璃色调 {value}%，越低越通透", "Glass tint {value}%; lower is clearer", "ガラスの色合い {value}%。値が低いほど透明になります"],
   assistedDisplay: ["辅助显示已启用", "Accessible display mode is enabled", "アクセシビリティ表示が有効です"],
+  openSettingsFailed: ["外观设置暂时无法打开，请重试。", "Couldn't open appearance settings. Please retry.", "外観設定を開けませんでした。再試行してください。"],
+  moveGlassLens: ["移动玻璃透镜", "Move glass lens", "ガラスレンズを移動"],
+  glassLensHint: ["拖动透镜，或用方向键移动，观察窗框的弯折。", "Drag the lens or use arrow keys to see how the window frame refracts.", "レンズをドラッグまたは矢印キーで動かし、窓枠の屈折を確認できます。"],
 } as const
 
 export const appearanceText = createTranslator(messages)

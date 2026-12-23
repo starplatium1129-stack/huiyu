@@ -1,5 +1,8 @@
 import type { SceneBlueprint } from '../types/scene'
 import { inferBlueprintLighting } from './promptDirection.ts'
+import { tUtilsDrawing } from '../i18n/utilsDrawing.ts'
+import { localizeBlueprintDescription, localizeBlueprintLocation, localizeBlueprintTitle, localizeSceneCategory } from '../i18n/dataDisplay.ts'
+import { uiLocale } from '../i18n/runtime.ts'
 
 interface PopularBlueprintDecision {
   shot: string | null
@@ -73,15 +76,15 @@ export function inferBlueprintDecisions(blueprint: SceneBlueprint | null): Popul
 }
 
 export const RATING_OPTS = [
-  { v: 'all', l: '全部分级' },
-  { v: 'All', l: '全年龄' },
+  { v: 'all', get l() { return tUtilsDrawing('ratingAllFilter') } },
+  { v: 'All', get l() { return tUtilsDrawing('ratingAllAges') } },
   { v: 'R15', l: 'R15' },
   { v: 'R18', l: 'R18' },
 ] as const
 
-const CATEGORY_ORDER = ['全部', '现代日常', '温馨日常', '和风奇幻', '奇幻', '泰拉日常', '泰拉都市', '泰拉自然']
+const CATEGORY_ORDER = ['all', '现代日常', '温馨日常', '和风奇幻', '奇幻', '泰拉日常', '泰拉都市', '泰拉自然'] // i18n-ignore: canonical data category ids for sort order
 
-export const adultCategoryId = '成人'
+export const adultCategoryId = '成人' // i18n-ignore: canonical data category id
 export function popularCategoryId(blueprint: SceneBlueprint) { return blueprint.adult ? adultCategoryId : blueprint.category }
 
 export function buildPopularCategories(pool: SceneBlueprint[]) {
@@ -92,19 +95,19 @@ export function buildPopularCategories(pool: SceneBlueprint[]) {
     counts.set(key, (counts.get(key) || 0) + 1)
   }
   return [...counts.entries()]
-    .map(([key, count]) => ({ id: key === 'all' ? 'all' : key, label: key === 'all' ? '全部' : key, count }))
+    .map(([key, count]) => ({ id: key === 'all' ? 'all' : key, label: key === 'all' ? tUtilsDrawing('categoryAll') : localizeSceneCategory(key), count }))
     .sort((a, b) => {
-      if (a.label === '成人' || a.id === '成人') return 1
-      if (b.label === '成人' || b.id === '成人') return -1
-      const indexA = CATEGORY_ORDER.indexOf(a.label)
-      const indexB = CATEGORY_ORDER.indexOf(b.label)
+      if (a.id === adultCategoryId) return 1
+      if (b.id === adultCategoryId) return -1
+      const indexA = CATEGORY_ORDER.indexOf(a.id)
+      const indexB = CATEGORY_ORDER.indexOf(b.id)
       if (indexA >= 0 || indexB >= 0) {
         const rankA = indexA >= 0 ? indexA : Number.MAX_SAFE_INTEGER
         const rankB = indexB >= 0 ? indexB : Number.MAX_SAFE_INTEGER
         if (rankA !== rankB) return rankA - rankB
       }
       if (a.count !== b.count) return b.count - a.count
-      return a.label.localeCompare(b.label, 'zh-CN')
+      return a.label.localeCompare(b.label, uiLocale.value)
     })
 }
 
@@ -113,11 +116,20 @@ export function artistLabel(blueprint: SceneBlueprint): string {
 }
 
 export function displayBlueprintDescription(blueprint: SceneBlueprint): string {
-  const prefix = `[${blueprint.title}]`
-  return blueprint.description.startsWith(prefix) ? blueprint.description.slice(prefix.length).trim() : blueprint.description
+  const desc = localizeBlueprintDescription(blueprint.id, blueprint.description)
+  const title = localizeBlueprintTitle(blueprint.id, blueprint.title)
+  const prefix = `[${title}]`
+  const zhPrefix = `[${blueprint.title}]`
+  if (desc.startsWith(prefix)) return desc.slice(prefix.length).trim()
+  if (desc.startsWith(zhPrefix)) return desc.slice(zhPrefix.length).trim()
+  return desc
 }
 
 export function blueprintContext(blueprint: SceneBlueprint): { source: 'location' | 'description'; text: string } {
+  if (uiLocale.value !== 'zh-CN') {
+    const localizedLoc = localizeBlueprintLocation(blueprint.id, blueprint.location.trim())
+    return { source: 'location', text: localizedLoc }
+  }
   const location = blueprint.location.trim()
   const hasChinese = (value: string) => /[\u3400-\u9fff]/.test(value)
   if (!/[a-z]/i.test(location) || hasChinese(location)) return { source: 'location', text: location }

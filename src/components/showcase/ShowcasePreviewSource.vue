@@ -5,6 +5,7 @@
 <script lang="ts">
 import { computed, onActivated, onDeactivated, onScopeDispose, ref, toValue, watch, type MaybeRefOrGetter } from 'vue'
 import { resolveRuntimeUrl, runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl'
+import { tUiControls } from '@/i18n/uiControls'
 
 interface ImageObserver {
   visible: (value: boolean) => void
@@ -115,7 +116,7 @@ async function createPreview(source: string, width: number, signal: AbortSignal)
     const url = new URL(source, window.location.href)
     url.searchParams.set('preview', String(Math.min(width, MAX_PREVIEW_WIDTH)))
     const response = await runtimeFetch(url.href, { signal: bounded, priority: 'low' } as RequestInit)
-    if (!response.ok) throw new Error('样张预览暂不可用')
+    if (!response.ok) throw new Error(tUiControls('previewUnavailable'))
     const providedWidth = Number(response.headers.get('X-Huiyu-Preview-Width'))
     // Older/static-only gateways may ignore the range of display sizes.
     // Keep the existing thumbnail without pulling the original into a card.

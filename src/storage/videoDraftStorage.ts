@@ -1,4 +1,5 @@
 import { VIDEO_CONTEXT_KEY, VIDEO_DRAFT_KEY, VIDEO_SHOTS_DRAFT_KEY, VIDEO_SHOTS_CONTEXT_KEY } from '@/utils/storageKeys'
+import { tStorageRuntime } from '@/i18n/storageRuntime'
 import { ref } from 'vue'
 import { profileDraftStorage, writeProfileDraft, flushProfileWrites, confirmProfileKeys, hasPendingProfileWrites, type ProfileWriteReceipt } from '@/platform/web/profileStorage'
 import { decodeVideoDraft } from './videoDraftCodec'
@@ -53,11 +54,11 @@ export function createVideoDraftStorage() {
   const isEditor = (key: string) => key === VIDEO_DRAFT_KEY || key === VIDEO_SHOTS_DRAFT_KEY
   async function confirmWrite(key: string, entry: PendingVideoDraft, retry = false) {
     try {
-      if (entry.owner !== owner()) throw new Error('草稿所属工作区已变化，请回到原工作区后重试')
+      if (entry.owner !== owner()) throw new Error(tStorageRuntime('vsWorkspaceChanged'))
       if (!entry.receipt || (retry && isEditor(key) && isDefinitiveProfileWriteRejection(entry.receipt.error))) {
         if (issues.value[key]) throw new Error(issues.value[key])
         if (entry.receipt && editorBase.get(key) !== profileDraftStorage.getItem(key)) {
-          throw new Error('原草稿已变化，请先导出未保存草稿，再重新读取')
+          throw new Error(tStorageRuntime('vsDraftChangedExport'))
         }
         entry.receipt = writeProfileDraft(key, entry.raw)
       }
@@ -65,7 +66,7 @@ export function createVideoDraftStorage() {
       if (isEditor(key)) editorBase.set(key, entry.raw)
       if (writes.get(key) === entry) { writes.delete(key); delete writeErrors.value[key] }
     } catch (error) {
-      if (writes.get(key) === entry) writeErrors.value[key] = error instanceof Error ? error.message : '草稿尚未保存'
+      if (writes.get(key) === entry) writeErrors.value[key] = error instanceof Error ? error.message : tStorageRuntime('vsDraftUnsaved')
       throw error
     }
   }
@@ -81,7 +82,7 @@ export function createVideoDraftStorage() {
     let raw: string | null = null
     try {
       const deletion = pendingDeletion(key)
-      if (deletion && deletion.state !== 'confirmed') throw new Error('清除回执尚未确认，请重试清除')
+      if (deletion && deletion.state !== 'confirmed') throw new Error(tStorageRuntime('vsClearUnconfirmed'))
       if (deletion) deletions.delete(key)
       raw = profileDraftStorage.getItem(key)
       const value = raw === null ? null : decodeVideoDraft(raw, decode)
@@ -90,7 +91,7 @@ export function createVideoDraftStorage() {
       return value
     } catch (error) {
       if (raw !== null) { originals.set(key, raw); owners.set(key, owner()) }
-      issues.value[key] = error instanceof Error ? error.message : '草稿读取失败'
+      issues.value[key] = error instanceof Error ? error.message : tStorageRuntime('vsReadFailed')
       return null
     }
   }
@@ -109,7 +110,7 @@ export function createVideoDraftStorage() {
       // (e.g. session storage quota). Keep those bytes, not failed handoffs.
       if (retainEditorSnapshot) {
         writes.set(key, entry)
-        writeErrors.value[key] = error instanceof Error ? error.message : '草稿尚未保存'
+        writeErrors.value[key] = error instanceof Error ? error.message : tStorageRuntime('vsDraftUnsaved')
         retainEditorSnapshot(snapshot)
       }
       return null
@@ -123,15 +124,15 @@ export function createVideoDraftStorage() {
     // in memory until the deletion acknowledgement arrives.
     const keys = Object.keys(issues.value)
     for (const key of keys) {
-      if (!originals.has(key) || owners.get(key) !== owner()) throw new Error('无法确认原草稿所属工作区，请重新读取')
-      if (!pendingDeletion(key) && profileDraftStorage.getItem(key) !== originals.get(key)) throw new Error('草稿已变化，请重新读取后再决定')
+      if (!originals.has(key) || owners.get(key) !== owner()) throw new Error(tStorageRuntime('vsOwnerUnknown'))
+      if (!pendingDeletion(key) && profileDraftStorage.getItem(key) !== originals.get(key)) throw new Error(tStorageRuntime('vsDraftChangedRecheck'))
     }
     await Promise.all(keys.map(async key => {
       const receipt = deletions.get(key) ?? writeProfileDraft(key, null)
       deletions.set(key, receipt)
       await receipt.confirm()
       if (deletions.get(key) !== receipt) return
-      if (owners.get(key) !== owner()) throw new Error('工作区已变化，请回到原工作区确认清除')
+      if (owners.get(key) !== owner()) throw new Error(tStorageRuntime('vsWorkspaceChangedClear'))
       if (isEditor(key)) editorBase.set(key, null)
       delete issues.value[key]; originals.delete(key); owners.delete(key); deletions.delete(key)
     }))
@@ -145,7 +146,7 @@ export function createVideoDraftStorage() {
     for (const [key, entry] of writes) {
       if (key in writeErrors.value && entry.owner === source) records[key] = entry.raw
     }
-    if (!Object.keys(records).length) throw new Error('当前工作区没有可导出的待保存草稿')
+    if (!Object.keys(records).length) throw new Error(tStorageRuntime('vsNoDraftToExport'))
     return new Blob([JSON.stringify({ format: 'huiyu-video-draft-recovery', records }, null, 2)], { type: 'application/json' })
   }
   async function retryFailedWrites() {
@@ -168,7 +169,7 @@ export function readVideoTaskHistory<T>(key: string, validate: (value: unknown) 
     const parsed: unknown = JSON.parse(raw)
     if (!validate(parsed)) throw new Error('invalid')
     return { record: parsed, issue: '' }
-  } catch { return { record: null, issue: '旧任务身份无法读取，记录已保留；请核对原任务，不能重复提交' } }
+  } catch { return { record: null, issue: tStorageRuntime('vsLegacyIdUnreadable') } }
 }
 
 export function removeVideoTaskHistory(key: string): void {

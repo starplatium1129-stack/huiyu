@@ -1,3 +1,4 @@
+import { tShellUtils } from '../i18n/shellUtils.ts'
 export type GenerationStage = 'idle' | 'submitting' | 'queued' | 'loading' | 'generating' | 'cancelling' | 'completed' | 'failed' | 'cancelled' | 'unknown'
 export type GenerationStatus = 'idle' | 'pending' | 'running' | 'completed' | 'failed' | 'cancelled' | 'unknown'
 const stages: Record<string, GenerationStage> = {
@@ -6,8 +7,16 @@ const stages: Record<string, GenerationStage> = {
   succeeded: 'completed', completed: 'completed', failed: 'failed', cancelled: 'cancelled',
 }
 export const GENERATION_STAGE_LABELS: Record<GenerationStage, string> = {
-  idle: '待开始', submitting: '提交中', queued: '排队中', loading: '模型加载中', generating: '生成中',
-  cancelling: '正在停止', completed: '已完成', failed: '失败', cancelled: '已停止', unknown: '待检查',
+  get idle() { return tShellUtils('taskStageIdle') },
+  get submitting() { return tShellUtils('taskStageSubmitting') },
+  get queued() { return tShellUtils('taskStageQueued') },
+  get loading() { return tShellUtils('taskStageLoading') },
+  get generating() { return tShellUtils('taskStageGenerating') },
+  get cancelling() { return tShellUtils('taskStageCancelling') },
+  get completed() { return tShellUtils('taskStageCompleted') },
+  get failed() { return tShellUtils('taskStageFailed') },
+  get cancelled() { return tShellUtils('taskStageCancelled') },
+  get unknown() { return tShellUtils('taskStageUnknown') },
 }
 
 /** Backend phase is authoritative; never infer model loading from elapsed time. */

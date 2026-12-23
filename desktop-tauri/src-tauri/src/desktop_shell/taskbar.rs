@@ -102,33 +102,43 @@ pub fn desktop_shell_notify_task(
     kind: TaskKind,
 ) -> Result<(), String> {
     authorize(&window)?;
+    use crate::i18n::tr;
     if task_id.is_empty()
         || task_id.len() > 160
         || !task_id
             .bytes()
             .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'_' | b'-'))
     {
-        return Err("无效的任务标识。".into());
+        return Err(tr("无效的任务标识。", "Invalid task ID.", "無効なタスク ID です。").into());
     }
     if window.is_focused().unwrap_or(false) || crate::ui_entry::isolated_profile().is_some() {
         return Ok(());
     }
     let (title, destination) = match kind {
         TaskKind::Moss => (
-            "绘图已完成",
+            tr("绘图已完成", "Image Generation Complete", "画像生成が完了しました"),
             format!("/prompt-builder?engine=moss&job={task_id}"),
         ),
         TaskKind::Qwen => (
-            "绘图已完成",
+            tr("绘图已完成", "Image Generation Complete", "画像生成が完了しました"),
             format!("/prompt-builder?editor=qwen&job={task_id}"),
         ),
-        TaskKind::Video => ("视频已完成", format!("/video-studio?job={task_id}")),
+        TaskKind::Video => (
+            tr("视频已完成", "Video Generation Complete", "動画生成が完了しました"),
+            format!("/video-studio?job={task_id}"),
+        ),
         TaskKind::Batch => (
-            "任务已完成",
+            tr("任务已完成", "Task Complete", "タスクが完了しました"),
             format!("/video-studio?mode=shots&batch={task_id}"),
         ),
-        TaskKind::Keyframe => ("关键帧已完成", "/studio-projects".into()),
-        _ => ("绘图已完成", "/gallery?tasks=inbox".into()),
+        TaskKind::Keyframe => (
+            tr("关键帧已完成", "Keyframe Complete", "キーフレームが完了しました"),
+            "/studio-projects".into(),
+        ),
+        _ => (
+            tr("绘图已完成", "Image Generation Complete", "画像生成が完了しました"),
+            "/gallery?tasks=inbox".into(),
+        ),
     };
     let id = shell.notifications.next_id.fetch_add(1, Ordering::Relaxed);
     let app = window.app_handle();
@@ -144,12 +154,12 @@ pub fn desktop_shell_notify_task(
         .builder()
         .id(id)
         .title(title)
-        .body("点击回到绘遇查看结果")
+        .body(tr("点击回到绘遇查看结果", "Click to return to HUIYU and view the result", "クリックして HUIYU に戻り結果を確認"))
         .show()
         .is_err()
     {
         lock(&shell.notifications.destinations).retain(|(key, _)| *key != id);
-        return Err("无法显示系统通知。".into());
+        return Err(tr("无法显示系统通知。", "Unable to display system notification.", "システム通知を表示できません。").into());
     }
     Ok(())
 }

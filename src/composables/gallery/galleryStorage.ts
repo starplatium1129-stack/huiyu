@@ -8,6 +8,7 @@ import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import type { ArtworkRecord } from '@/types/artwork'
 import type { ArtworkLibrarySnapshot, ArtworkProjectRecord } from '@/application/artwork/artworkRepository'
 import { artworkIdKey, artworkTags, characterName as artworkCharacterName, searchHaystack } from './galleryHelpers'
+import { tComposablesGallery } from '@/i18n/composablesGallery'
 
 export const UNASSIGNED_CHARACTER_ID = '__unassigned__'
 
@@ -54,15 +55,15 @@ export function createSmartAlbumMatcher(rule: SmartAlbumRule, projects: readonly
 export function smartAlbumSummary(rule: SmartAlbumRule, characterName?: (id: string) => string): string {
   const parts: string[] = []
   if (rule.characterId) {
-    const title = rule.characterId === UNASSIGNED_CHARACTER_ID ? '未标注角色'
+    const title = rule.characterId === UNASSIGNED_CHARACTER_ID ? tComposablesGallery('gsUnassigned')
       : characterName?.(rule.characterId) || artworkCharacterName(rule.characterId, undefined, [])
-    parts.push(`角色：${title}`)
+    parts.push(tComposablesGallery('gsCharPrefix', { name: title }))
   }
-  if (rule.tags.length) parts.push(`${rule.tagMatch === 'any' ? '任一标签' : '全部标签'}：${rule.tags.join('、')}`)
-  if (rule.favoriteOnly) parts.push('仅收藏')
-  if (rule.search) parts.push(`搜索：${rule.search}`)
-  if (rule.projectId) parts.push('指定画册内')
-  return parts.join(' · ') || '全部作品，自动更新'
+  if (rule.tags.length) parts.push(tComposablesGallery('gsTagsPrefix', { label: rule.tagMatch === 'any' ? tComposablesGallery('gsAnyTag') : tComposablesGallery('gsAllTags'), tags: rule.tags.join('、') }))
+  if (rule.favoriteOnly) parts.push(tComposablesGallery('gsFavoriteOnly'))
+  if (rule.search) parts.push(tComposablesGallery('gsSearchPrefix', { q: rule.search }))
+  if (rule.projectId) parts.push(tComposablesGallery('gsWithinAlbum'))
+  return parts.join(' · ') || tComposablesGallery('gsAllAuto')
 }
 
 export interface GalleryProject {

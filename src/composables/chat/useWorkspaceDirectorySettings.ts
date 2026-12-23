@@ -1,5 +1,6 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import type { CompanionDesktopBridge } from '../../types/desktop'
+import { tComposablesChat } from '@/i18n/composablesChat'
 
 /** Companion keeps a draft locally; the desktop bridge owns the saved directory. */
 export function useWorkspaceDirectorySettings(
@@ -11,9 +12,9 @@ export function useWorkspaceDirectorySettings(
   const workspaceSavedRoot = ref(''), workspaceRestartRequired = ref(false)
   let alive = true, readRevision = 0, draftRevision = 0
   const workspaceTooltip = computed(() => workspaceRestartRequired.value
-    ? `AI 工作区已保存：${workspaceSavedRoot.value}；完全退出并重启绘遇后生效`
-    : workspaceExists.value ? `AI 工作区：${workspaceSavedRoot.value || '已配置'}`
-      : '未配置 AI 工作区：样张预览与训练不可用，点击设置')
+    ? tComposablesChat('workspaceSavedRestart', { root: workspaceSavedRoot.value })
+    : workspaceExists.value ? tComposablesChat('workspaceActive', { root: workspaceSavedRoot.value || tComposablesChat('workspaceConfigured') })
+      : tComposablesChat('workspaceUnconfigured'))
 
   watch(workspaceInput, () => { draftRevision++ }, { flush: 'sync' })
   watch(workspaceOpen, open => {
@@ -37,7 +38,7 @@ export function useWorkspaceDirectorySettings(
       workspaceRestartRequired.value = workspace.restartRequired
     } catch {
       if (alive && revision === readRevision && workspaceOpen.value)
-        workspaceError.value = '当前工作区状态读取失败，请重新打开设置，或手动指定目录后保存。'
+        workspaceError.value = tComposablesChat('workspaceReadFailed')
     }
   }
   async function saveWorkspace() {
@@ -53,10 +54,10 @@ export function useWorkspaceDirectorySettings(
       workspaceExists.value = result.exists
       workspaceRestartRequired.value = result.restartRequired
       workspaceOpen.value = false
-      feedback(result.restartRequired ? 'AI 工作区已保存，完全退出并重启绘遇后生效。' : 'AI 工作区已保存，当前目录已生效。', 'info')
+      feedback(result.restartRequired ? tComposablesChat('workspaceSavedRestartNotice') : tComposablesChat('workspaceSavedActiveNotice'), 'info')
     } catch (error) {
       if (!alive) return
-      workspaceError.value = error instanceof Error ? error.message : '工作区设置失败'
+      workspaceError.value = error instanceof Error ? error.message : tComposablesChat('workspaceSaveFailed')
       feedback(workspaceError.value, 'error')
     } finally { workspaceSaving.value = false }
   }

@@ -23,16 +23,17 @@ pub(crate) async fn desktop_export_diagnostics(window: WebviewWindow) -> Result<
 }
 
 pub(crate) async fn request_export(app: AppHandle) -> Result<bool, String> {
-    if EXPORTING.swap(true, Ordering::AcqRel) { return Err("已有诊断导出正在进行".into()); }
+    use crate::i18n::tr;
+    if EXPORTING.swap(true, Ordering::AcqRel) { return Err(tr("已有诊断导出正在进行", "A diagnostic export is already in progress.", "診断パッケージのエクスポートがすでに進行中です。").into()); }
     let _guard = ExportGuard;
     let (send, receive) = tokio::sync::oneshot::channel();
     app.dialog().file()
-        .set_title("保存脱敏诊断包")
+        .set_title(tr("保存脱敏诊断包", "Save Sanitized Diagnostics Package", "匿名化済み診断パッケージを保存"))
         .set_file_name("huiyu-diagnostics.zip")
         .add_filter("ZIP", &["zip"])
         .save_file(move |path| { let _ = send.send(path); });
-    let Some(path) = receive.await.map_err(|_| "无法打开诊断包保存窗口")? else { return Ok(false); };
-    let path = path.into_path().map_err(|_| "无法使用选择的诊断包保存位置")?;
+    let Some(path) = receive.await.map_err(|_| tr("无法打开诊断包保存窗口", "Unable to open the diagnostics save dialog.", "診断パッケージの保存ダイアログを開けません。"))? else { return Ok(false); };
+    let path = path.into_path().map_err(|_| tr("无法使用选择的诊断包保存位置", "Unable to use the selected save location.", "選択した保存先を使用できません。"))?;
     let state = app.state::<AppState>();
     let paths = state.paths.clone();
     let preferences = state.preferences.recover_lock().clone();
@@ -56,8 +57,8 @@ pub(crate) async fn request_export(app: AppHandle) -> Result<bool, String> {
                 "clipboardAwareness": preferences.clipboard_awareness,
             }
         });
-        write_archive(&path, &paths, &device).map_err(|_| "无法写入诊断包，请检查保存位置与剩余空间".to_owned())
-    }).await.map_err(|_| "诊断包导出已中断".to_owned())??;
+        write_archive(&path, &paths, &device).map_err(|_| tr("无法写入诊断包，请检查保存位置与剩余空间", "Failed to write diagnostics archive. Check the location and free disk space.", "診断パッケージを書き込めませんでした。保存先と空き容量を確認してください。").to_owned())
+    }).await.map_err(|_| tr("诊断包导出已中断", "Diagnostics export was interrupted.", "診断パッケージのエクスポートが中断されました。").to_owned())??;
     Ok(true)
 }
 

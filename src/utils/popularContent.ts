@@ -9,6 +9,7 @@ import type { GeneratedRecipe, HistorySnapshot } from '@/types/prompt'
 import { parseOutfitOverride } from './wardrobeContent.ts'
 import { normalizeDirectorSources } from './promptPrimitives.ts'
 import type { AdultEligibility, CharacterDirectoryEntry, PopularOutfit, PopularCharacter } from '../types/character'
+import { tUtilsDrawing } from '../i18n/utilsDrawing.ts'
 
 interface GeneratedSceneSource {
   recipe: HistorySnapshot
@@ -55,7 +56,7 @@ export function parseGeneratedRecipe(value: unknown): GeneratedRecipe {
   if (!isRecord(value) || value.version !== 1 || !['sd', 'anima', 'krea2'].includes(String(value.engine))
     || typeof value.prompt !== 'string' || !value.prompt.trim() || typeof value.negative !== 'string'
     || !isRecord(value.parameters) || (value.engine === 'krea2' && value.negative !== '')) {
-    throw new Error('生成配方不完整，请重新生成后保存场景')
+    throw new Error(tUtilsDrawing('popularRecipeIncomplete'))
   }
   return { version: 1, engine: value.engine as GeneratedRecipe['engine'], prompt: value.prompt,
     negative: value.negative, parameters: parameters(value.parameters) }
@@ -64,18 +65,18 @@ export function parseGeneratedRecipe(value: unknown): GeneratedRecipe {
 export function buildGeneratedSceneDraft(source: GeneratedSceneSource, details: GeneratedSceneDetails):
   { kind: 'scene'; draft: SceneDraft } | { kind: 'blueprint'; draft: SceneBlueprint } {
   if (!details.id.trim() || !details.title.trim() || !details.story.trim()
-    || !['All', 'R15', 'R18'].includes(details.rating)) throw new Error('请填写名称、画面说明和分级')
+    || !['All', 'R15', 'R18'].includes(details.rating)) throw new Error(tUtilsDrawing('popularDetailsRequired'))
   const input = source.recipe
   const recipe = parseGeneratedRecipe({ version: 1, engine: input.engine, prompt: input.prompt,
     negative: input.negative, parameters: input })
-  const category = details.category?.trim() || '我的场景'
+  const category = details.category?.trim() || tUtilsDrawing('popularMyScenesCategory')
   const size = typeof input.size === 'string' ? input.size.replace('×', 'x') : ''
   const recommendedSize = /^\d{3,4}x\d{3,4}$/.test(size) ? size : ''
   if (!recommendedSize || recommendedSize.split('x').some(part => Number(part) < 512 || Number(part) > 4096 || Number(part) % 8 !== 0)) {
-    throw new Error('生成结果缺少有效画幅记录，请重新生成后保存')
+    throw new Error(tUtilsDrawing('popularInvalidSize'))
   }
   if (input.subject === 'popular') {
-    if (!input.characterId || !input.outfitId) throw new Error('生成结果缺少角色或服装记录，请重新生成后保存')
+    if (!input.characterId || !input.outfitId) throw new Error(tUtilsDrawing('popularMissingCharOutfit'))
     const base = source.blueprint
     const draft: SceneBlueprint = {
       id: details.id, title: details.title.trim(), category, description: details.story.trim(),
@@ -94,9 +95,9 @@ export function buildGeneratedSceneDraft(source: GeneratedSceneSource, details: 
     }
     return { kind: 'blueprint', draft }
   }
-  if (input.subject !== undefined && input.subject !== 'studio') throw new Error('生成结果的角色类型无效')
+  if (input.subject !== undefined && input.subject !== 'studio') throw new Error(tUtilsDrawing('popularInvalidSubject'))
   const char = input.characterId || input.character
-  if (char !== 'nene' && char !== 'natsume' && char !== 'triad') throw new Error('生成结果缺少工作室角色记录')
+  if (char !== 'nene' && char !== 'natsume' && char !== 'triad') throw new Error(tUtilsDrawing('popularMissingStudioChar'))
   const base = source.scene
   const draft: SceneDraft = {
     id: details.id, title: details.title.trim(), category, char,
@@ -117,7 +118,7 @@ export type { AdultEligibility, PopularOutfit, PopularCharacter } from '../types
 // 热门角色无 LoRA 创作模式 —— 数据解析、资格门控与结构化输入构建。
 // 纯 TS 无 DOM：数据经 sceneStore 单例加载后传入，本模块只做派生与门控。
 
-export type { SceneBlueprint } from '../types/scene'
+export type { SceneBlueprint, BlueprintMossObject, NormalizedBox } from '../types/scene'
 
 export type DrawSubject =
   | { kind: 'studio' }
@@ -241,7 +242,7 @@ function finalizePopularCharacters(list: PopularCharacter[]): PopularCharacter[]
 }
 
 export function parsePopularCharacters(value: unknown): PopularCharacter[] {
-  return finalizePopularCharacters(parsePopularList(catalogRows(value, 'characters'), parsePopularCharacter, '角色'))
+  return finalizePopularCharacters(parsePopularList(catalogRows(value, 'characters'), parsePopularCharacter, tUtilsDrawing('popularCharactersLabel')))
 }
 
 async function yieldToMainThread(): Promise<void> {
@@ -255,7 +256,7 @@ async function yieldToMainThread(): Promise<void> {
 
 /** 分片解析热门角色目录，每 ~50ms 主动让出主线程以防冷切换卡顿。 */
 export async function parsePopularCharactersAsync(value: unknown): Promise<PopularCharacter[]> {
-  return finalizePopularCharacters(await parsePopularListAsync(catalogRows(value, 'characters'), parsePopularCharacter, '角色'))
+  return finalizePopularCharacters(await parsePopularListAsync(catalogRows(value, 'characters'), parsePopularCharacter, tUtilsDrawing('popularCharactersLabel')))
 }
 
 function sameStringList(raw: unknown, expected: readonly string[]): boolean {
@@ -264,6 +265,25 @@ function sameStringList(raw: unknown, expected: readonly string[]): boolean {
     if (raw[i] !== expected[i]) return false
   }
   return true
+}
+
+function parseNormalizedBox(value: unknown): import('../types/scene').NormalizedBox | undefined {
+  if (!Array.isArray(value) || value.length !== 4) return undefined
+  if (!value.every(n => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 1)) return undefined
+  const [y1, x1, y2, x2] = value as [number, number, number, number]
+  return y1 < y2 && x1 < x2 ? [y1, x1, y2, x2] : undefined
+}
+
+function parseBlueprintMossObjects(value: unknown): import('../types/scene').BlueprintMossObject[] | undefined {
+  if (!Array.isArray(value) || !value.length) return undefined
+  const items: import('../types/scene').BlueprintMossObject[] = []
+  for (const entry of value.slice(0, 8)) {
+    if (!isRecord(entry)) continue
+    const caption = stringValue(entry.caption)
+    const bbox = parseNormalizedBox(entry.bbox)
+    if (caption && bbox) items.push({ caption, bbox })
+  }
+  return items.length ? items : undefined
 }
 
 export function parseSceneBlueprint(value: unknown): SceneBlueprint | null {
@@ -276,7 +296,7 @@ export function parseSceneBlueprint(value: unknown): SceneBlueprint | null {
     const tokens = generatedRecipe.engine === 'krea2' ? [] : [generatedRecipe.prompt]
     const negative = generatedRecipe.negative ? [generatedRecipe.negative] : []
     if (value.promptProse !== prose || !sameStringList(value.promptTokens, tokens)
-      || !sameStringList(value.negativeTokens, negative)) throw new Error('生成场景提示词与保存配方不一致')
+      || !sameStringList(value.negativeTokens, negative)) throw new Error(tUtilsDrawing('popularPromptMismatch'))
   }
   return {
     id,
@@ -314,6 +334,8 @@ export function parseSceneBlueprint(value: unknown): SceneBlueprint | null {
     outfitId: stringValue(value.outfitId),
     // 2026-08-23 场景库二次优化：验收覆盖标注（iconic/daily/special_nsfw）。
     coverageTags: stringList(value.coverageTags),
+    ...(parseNormalizedBox(value.mossCharacterBox) ? { mossCharacterBox: parseNormalizedBox(value.mossCharacterBox) } : {}),
+    ...(parseBlueprintMossObjects(value.mossObjects) ? { mossObjects: parseBlueprintMossObjects(value.mossObjects) } : {}),
     ...(generatedRecipe ? { generatedRecipe } : {}),
   }
 }
@@ -328,12 +350,12 @@ function finalizeSceneBlueprints(list: SceneBlueprint[]): SceneBlueprint[] {
 }
 
 export function parseSceneBlueprints(value: unknown): SceneBlueprint[] {
-  return finalizeSceneBlueprints(parsePopularList(catalogRows(value, 'blueprints'), parseSceneBlueprint, '场景蓝图'))
+  return finalizeSceneBlueprints(parsePopularList(catalogRows(value, 'blueprints'), parseSceneBlueprint, tUtilsDrawing('popularBlueprintsLabel')))
 }
 
 /** 分片解析场景蓝图全量文件，每 ~50ms 主动让出主线程以防远程回退或全量载入掉帧。 */
 export async function parseSceneBlueprintsAsync(value: unknown): Promise<SceneBlueprint[]> {
-  return finalizeSceneBlueprints(await parsePopularListAsync(catalogRows(value, 'blueprints'), parseSceneBlueprint, '场景蓝图'))
+  return finalizeSceneBlueprints(await parsePopularListAsync(catalogRows(value, 'blueprints'), parseSceneBlueprint, tUtilsDrawing('popularBlueprintsLabel')))
 }
 
 // ── 查询 ──────────────────────────────────────────────────────────────────

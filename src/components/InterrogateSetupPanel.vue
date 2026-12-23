@@ -1,56 +1,56 @@
 <template>
   <section ref="panel" class="panel-card interrogate-setup" aria-labelledby="interrogate-setup-title">
     <div class="interrogate-heading">
-      <div><h2 id="interrogate-setup-title" ref="title" class="panel-heading" tabindex="-1">图片反推 · PixAI</h2></div>
-      <button class="btn btn-ghost btn-sm" type="button" :disabled="checking || submitting" @click="refresh">{{ checking ? '检查中…' : '重新检查' }}</button>
+      <div><h2 id="interrogate-setup-title" ref="title" class="panel-heading" tabindex="-1">{{ tInterrogateSetupPanel('title') }}</h2></div>
+      <button class="btn btn-ghost btn-sm" type="button" :disabled="checking || submitting" @click="refresh">{{ checking ? tInterrogateSetupPanel('checking') : tInterrogateSetupPanel('recheck') }}</button>
     </div>
     <div class="interrogate-status" :data-ready="ready" role="status" aria-live="polite">
       <ArchiveIcon :name="ready ? 'success' : 'info'" />
-      <span>{{ ready ? runtimeStatus : checking ? '正在检查环境…' : running ? '正在准备图片反推…' : readiness.status.value.message }}</span>
+      <span>{{ ready ? runtimeStatus : checking ? tInterrogateSetupPanel('checkingEnv') : running ? tInterrogateSetupPanel('preparingStatus') : readiness.status.value.message }}</span>
     </div>
     <template v-if="plan">
-      <div class="interrogate-location"><span>AI 工作区</span><code>{{ plan.workspacePath }}</code></div>
-      <p v-if="workspacePending" class="interrogate-warning" role="status">AI 工作区已更改，请先在<RouterLink :to="{ query: $route.query, hash: '#control-setup' }">首次配置</RouterLink>完成目录切换后再检查。</p>
+      <div class="interrogate-location"><span>{{ tInterrogateSetupPanel('workspaceLabel') }}</span><code>{{ plan.workspacePath }}</code></div>
+      <p v-if="workspacePending" class="interrogate-warning" role="status">{{ tInterrogateSetupPanel('workspacePendingBefore') }}<RouterLink :to="{ query: $route.query, hash: '#control-setup' }">{{ tInterrogateSetupPanel('workspacePendingLink') }}</RouterLink>{{ tInterrogateSetupPanel('workspacePendingAfter') }}</p>
       <ul v-if="!plan.supported && plan.reasons.length" class="interrogate-reasons"><li v-for="reason in plan.reasons" :key="reason">{{ reason }}</li></ul>
-      <p v-else-if="!plan.supported" class="interrogate-warning">当前环境暂不支持自动准备，请检查工作区与设备。</p>
+      <p v-else-if="!plan.supported" class="interrogate-warning">{{ tInterrogateSetupPanel('unsupportedFallback') }}</p>
       <template v-if="!ready">
         <dl class="interrogate-budget">
-          <div><dt>最多下载</dt><dd>{{ formatSetupBytes(plan.downloadBytes) }}</dd></div>
-          <div><dt>所需空间</dt><dd>{{ formatSetupBytes(plan.requiredBytes) }}</dd></div>
-          <div><dt>可用空间</dt><dd>{{ plan.freeBytes === null ? '未知' : formatSetupBytes(plan.freeBytes) }}</dd></div>
-          <div><dt>运行设备</dt><dd>GPU (WebGPU) / CPU 自动切换</dd></div>
+          <div><dt>{{ tInterrogateSetupPanel('maxDownload') }}</dt><dd>{{ formatSetupBytes(plan.downloadBytes) }}</dd></div>
+          <div><dt>{{ tInterrogateSetupPanel('requiredSpace') }}</dt><dd>{{ formatSetupBytes(plan.requiredBytes) }}</dd></div>
+          <div><dt>{{ tInterrogateSetupPanel('freeSpace') }}</dt><dd>{{ plan.freeBytes === null ? tInterrogateSetupPanel('unknown') : formatSetupBytes(plan.freeBytes) }}</dd></div>
+          <div><dt>{{ tInterrogateSetupPanel('runtimeDevice') }}</dt><dd>{{ tInterrogateSetupPanel('deviceAutoSwitch') }}</dd></div>
         </dl>
-        <p v-if="plan.supported && !enoughSpace" class="interrogate-warning" role="status">空间不足，请释放空间或更换可写目录。</p>
-        <p class="interrogate-hint">ONNX Runtime WebGPU（DX12）· 无需 Python、CUDA 或重启</p>
+        <p v-if="plan.supported && !enoughSpace" class="interrogate-warning" role="status">{{ tInterrogateSetupPanel('insufficientSpace') }}</p>
+        <p class="interrogate-hint">{{ tInterrogateSetupPanel('onnxHint') }}</p>
       </template>
       <details class="interrogate-details">
-        <StudioDisclosureSummary>下载位置与来源</StudioDisclosureSummary>
+        <StudioDisclosureSummary>{{ tInterrogateSetupPanel('locationsTitle') }}</StudioDisclosureSummary>
         <div class="interrogate-detail-content">
           <dl class="interrogate-paths">
-            <dt>{{ plan.runtime.label }}</dt><dd>{{ plan.runtime.installed ? '已安装' : formatSetupBytes(plan.runtime.downloadBytes) }}</dd>
-            <dt>{{ plan.model.label }}</dt><dd>{{ plan.model.installed ? '已就绪' : formatSetupBytes(plan.model.downloadBytes) }}</dd>
+            <dt>{{ plan.runtime.label }}</dt><dd>{{ plan.runtime.installed ? tInterrogateSetupPanel('installed') : formatSetupBytes(plan.runtime.downloadBytes) }}</dd>
+            <dt>{{ plan.model.label }}</dt><dd>{{ plan.model.installed ? tInterrogateSetupPanel('readyLabel') : formatSetupBytes(plan.model.downloadBytes) }}</dd>
             <template v-for="item in paths" :key="item.label"><dt>{{ item.label }}</dt><dd><code>{{ item.path }}</code></dd></template>
-            <dt>模型版本</dt><dd><code>{{ plan.model.revision }}</code></dd>
+            <dt>{{ tInterrogateSetupPanel('modelRevision') }}</dt><dd><code>{{ plan.model.revision }}</code></dd>
           </dl>
-          <ul class="interrogate-sources"><li v-for="source in plan.sources" :key="source.url"><a :href="source.url" target="_blank" rel="noopener noreferrer" :aria-label="`${source.label}来源，在新窗口打开`">{{ source.label }}</a><a v-if="source.licenseUrl" :href="source.licenseUrl" target="_blank" rel="noopener noreferrer" :aria-label="`${source.label}许可，在新窗口打开`">许可</a></li></ul>
-          <small>优先国内镜像 · 断流自动重试并支持续传</small>
+          <ul class="interrogate-sources"><li v-for="source in plan.sources" :key="source.url"><a :href="source.url" target="_blank" rel="noopener noreferrer" :aria-label="tInterrogateSetupPanel('sourceAria', { label: source.label })">{{ source.label }}</a><a v-if="source.licenseUrl" :href="source.licenseUrl" target="_blank" rel="noopener noreferrer" :aria-label="tInterrogateSetupPanel('licenseAria', { label: source.label })">{{ tInterrogateSetupPanel('license') }}</a></li></ul>
+          <small>{{ tInterrogateSetupPanel('mirrorHint') }}</small>
         </div>
       </details>
     </template>
-    <SetupTransferProgress v-if="running" :title="operation?.stages[operation.stageIndex] || '正在准备图片反推'"
+    <SetupTransferProgress v-if="running" :title="operation?.stages[operation.stageIndex] || tInterrogateSetupPanel('defaultStageTitle')"
       :phase="setupTransferPhase(operation)" :received="operation?.downloadedBytes" :total="operation?.totalBytes"
-      :current-file="operation?.currentFile" :message="cancelState === 'accepted' ? '已请求取消，等待后台结束。' : operation?.message">
-      <p v-if="operation?.cancelAllowed === false" class="interrogate-hint">{{ operation.phase === 'activating' ? '正在保存并启用反推配置，请等待完成。' : '正在完成系统安装步骤，请在 Windows 安装器中继续或取消。' }}</p>
+      :current-file="operation?.currentFile" :message="cancelState === 'accepted' ? tInterrogateSetupPanel('cancelAccepted') : operation?.message">
+      <p v-if="operation?.cancelAllowed === false" class="interrogate-hint">{{ operation.phase === 'activating' ? tInterrogateSetupPanel('activatingHint') : tInterrogateSetupPanel('installerHint') }}</p>
     </SetupTransferProgress>
-    <p v-if="otherBusy" role="status">控制室另有操作正在进行，结束后即可准备图片反推。</p>
+    <p v-if="otherBusy" role="status">{{ tInterrogateSetupPanel('otherBusy') }}</p>
     <p v-if="error" class="interrogate-error" role="alert">{{ error }}</p>
     <p v-if="message && !running" role="status">{{ message }}</p>
-    <div ref="actions" class="interrogate-actions" tabindex="-1" role="group" aria-label="图片反推操作">
-      <button v-if="operationUncertain" class="btn btn-primary" type="button" :disabled="submitting || checking" @click="reconcile">继续核对进度</button>
-      <button v-else-if="retryAvailable" class="btn btn-primary" type="button" :disabled="busy || checking || otherBusy || workspacePending" @click="retry"><ArchiveIcon name="download" />{{ checking || submitting ? '正在核对…' : '重试并继续下载' }}</button>
-      <button v-else-if="!ready && plan" class="btn btn-primary" type="button" :disabled="!canPrepare" @click="prepare()"><ArchiveIcon name="download" />{{ busy ? '正在准备…' : '一键准备' }}</button>
-      <button v-if="running" class="btn btn-quiet" type="button" :disabled="!canCancel" @click="cancel">{{ cancelState === 'pending' || cancelState === 'accepted' ? '正在取消…' : '取消准备' }}</button>
-      <small v-if="running">可以离开此页，后台会继续准备。</small>
+    <div ref="actions" class="interrogate-actions" tabindex="-1" role="group" :aria-label="tInterrogateSetupPanel('actionsAria')">
+      <button v-if="operationUncertain" class="btn btn-primary" type="button" :disabled="submitting || checking" @click="reconcile">{{ tInterrogateSetupPanel('continueReconcile') }}</button>
+      <button v-else-if="retryAvailable" class="btn btn-primary" type="button" :disabled="busy || checking || otherBusy || workspacePending" @click="retry"><ArchiveIcon name="download" />{{ checking || submitting ? tInterrogateSetupPanel('reconciling') : tInterrogateSetupPanel('retryDownload') }}</button>
+      <button v-else-if="!ready && plan" class="btn btn-primary" type="button" :disabled="!canPrepare" @click="prepare()"><ArchiveIcon name="download" />{{ busy ? tInterrogateSetupPanel('preparingBtn') : tInterrogateSetupPanel('prepareNow') }}</button>
+      <button v-if="running" class="btn btn-quiet" type="button" :disabled="!canCancel" @click="cancel">{{ cancelState === 'pending' || cancelState === 'accepted' ? tInterrogateSetupPanel('cancelling') : tInterrogateSetupPanel('cancelPrep') }}</button>
+      <small v-if="running">{{ tInterrogateSetupPanel('canLeaveHint') }}</small>
     </div>
   </section>
 </template>
@@ -68,6 +68,7 @@ import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import SetupTransferProgress from '@/components/control/SetupTransferProgress.vue'
 import { setupTransferPhase, formatSetupBytes } from '@/utils/localSetupPreparation'
+import { tInterrogateSetupPanel } from '@/i18n/interrogateSetupPanel'
 
 function useInterrogateSetup() {
   const readiness = useInterrogateReadiness()
@@ -93,7 +94,7 @@ function useInterrogateSetup() {
   let pending: { input: InterrogateSetupInput; previousId: string | null } | null = null
   let planRead: Promise<void> | null = null
   let timer: ReturnType<typeof setTimeout> | undefined, wake: (() => void) | undefined
-  const causeText = (cause: unknown) => cause instanceof Error ? cause.message : '操作未完成，请重新检查'
+  const causeText = (cause: unknown) => cause instanceof Error ? cause.message : tInterrogateSetupPanel('errActionFailed')
   const matchesPlan = (value: InterrogateSetupOperation) => !!plan.value && value.workspacePath === plan.value.workspacePath && value.planId === plan.value.planId
 
   async function refreshPlan() {
@@ -108,7 +109,7 @@ function useInterrogateSetup() {
       plan.value = next
       await readiness.refresh(life.signal)
     } catch (cause) {
-      if (!disposed && version === planVersion) { plan.value = null; error.value = '读取反推准备计划失败：' + causeText(cause) }
+      if (!disposed && version === planVersion) { plan.value = null; error.value = tInterrogateSetupPanel('errReadPlanFailed', { cause: causeText(cause) }) }
     } finally { if (!disposed && version === planVersion) checking.value = false } })()
     planRead = read
     try { await read } finally { if (planRead === read) planRead = null; if (!disposed) checking.value = false }
@@ -127,17 +128,17 @@ function useInterrogateSetup() {
           // already be gone; release observation without inventing success.
           pending = null; operation.value = null; operationUncertain.value = false
           otherBusy.value = value?.status === 'running'; operationChecked.value = true
-          error.value = ''; message.value = '原准备操作已结束，结果未保留；正在重新检查组件。'
+          error.value = ''; message.value = tInterrogateSetupPanel('msgOldOpEnded')
           return true
         }
         const upgradeConfirmed = !pending?.input.upgradeToOnnx || plan.value?.runtime.id.includes('webgpu')
         if (ready.value && upgradeConfirmed) {
           pending = null; operation.value = null; operationUncertain.value = false
           otherBusy.value = value?.status === 'running'; operationChecked.value = true
-          error.value = ''; message.value = '反推已就绪，可以直接使用。'
+          error.value = ''; message.value = tInterrogateSetupPanel('msgAlreadyReady')
           return false
         }
-        throw new Error('尚未确认本次准备的后台状态，请继续核对进度；不会重复提交。')
+        throw new Error(tInterrogateSetupPanel('errStatusUnconfirmed'))
       }
     } else if (!own) {
       otherBusy.value = value?.status === 'running'
@@ -152,8 +153,8 @@ function useInterrogateSetup() {
     settledId = own.id; pending = null
     if (own.status === 'failed') {
       error.value = own.error || own.message
-      message.value = '已完成文件与下载进度保留，点击重试可继续准备。'
-    } else { error.value = ''; message.value = '准备完成，正在检查反推是否就绪。' }
+      message.value = tInterrogateSetupPanel('msgRetryKept')
+    } else { error.value = ''; message.value = tInterrogateSetupPanel('msgPrepDoneChecking') }
     return true
   }
 
@@ -175,7 +176,7 @@ function useInterrogateSetup() {
       if (finished || wasOtherBusy && !otherBusy.value) {
         await refreshPlan()
         if (disposed) return
-        if (operation.value?.status === 'completed') message.value = ready.value ? '反推已准备好，可以直接使用，无需重启。' : '后台准备已结束，请重新检查反推状态。'
+        if (operation.value?.status === 'completed') message.value = tInterrogateSetupPanel(ready.value ? 'msgReadyNoRestart' : 'msgBackendDoneRecheck')
       }
     } catch (cause) {
       if (disposed || version !== operationVersion) return
@@ -203,7 +204,7 @@ function useInterrogateSetup() {
     if (!disposed) await reconcile()
   }
   async function initialize() {
-    if (!isLocalStudioHost()) { error.value = '请在本机控制室准备图片反推。'; return }
+    if (!isLocalStudioHost()) { error.value = tInterrogateSetupPanel('errLocalOnly'); return }
     await refresh()
     if (!disposed) void poll()
   }
@@ -225,13 +226,13 @@ function useInterrogateSetup() {
       if (disposed) return
       if (binding && (binding.restartRequired || binding.activeRoot !== input.workspacePath)) {
         workspacePending.value = true
-        throw new Error('AI 工作区已改变，请先在首次配置中完成目录切换，再重新检查。')
+        throw new Error(tInterrogateSetupPanel('errWorkspaceChanged'))
       }
       const before = await interrogateSetupApi.getOperation(life.signal)
       if (disposed) return
       if (before.operation?.status === 'running') {
         receive(before.operation)
-        message.value = otherBusy.value ? '控制室另有操作正在进行，请等待结束。' : '已恢复后台准备进度。'
+        message.value = tInterrogateSetupPanel(otherBusy.value ? 'msgOtherBusyWait' : 'msgResumedProgress')
         return
       }
       pending = { input, previousId: before.operation?.id ?? null }; operation.value = null; posted = true
@@ -240,14 +241,14 @@ function useInterrogateSetup() {
         receive(result.operation)
         if (result.operation.status !== 'running') {
           await refreshPlan()
-          if (!disposed && result.operation.status === 'completed') message.value = ready.value ? '反推已准备好，可以直接使用，无需重启。' : '后台准备已结束，请重新检查反推状态。'
+          if (!disposed && result.operation.status === 'completed') message.value = tInterrogateSetupPanel(ready.value ? 'msgReadyNoRestart' : 'msgBackendDoneRecheck')
         }
       }
     } catch (cause) {
       if (disposed) return
       if (posted && !(cause instanceof ApiClientError && cause.kind === 'http' && cause.status < 500)) {
         operationUncertain.value = true
-        error.value = '接收结果尚未确认，正在核对后台进度；请勿重复提交。'
+        error.value = tInterrogateSetupPanel('errSubmitUnconfirmed')
       } else { pending = null; error.value = causeText(cause) }
     } finally {
       if (!disposed) { submitting.value = false; operationVersion++; await reconcile() }
@@ -259,9 +260,9 @@ function useInterrogateSetup() {
     cancelState.value = 'pending'
     try {
       await interrogateSetupApi.cancel(id, life.signal)
-      if (!disposed && operation.value?.id === id) { cancelState.value = 'accepted'; message.value = '已请求取消，等待后台结束。' }
+      if (!disposed && operation.value?.id === id) { cancelState.value = 'accepted'; message.value = tInterrogateSetupPanel('cancelAccepted') }
     } catch (cause) {
-      if (!disposed) { cancelState.value = 'failed'; error.value = '取消尚未确认：' + causeText(cause) }
+      if (!disposed) { cancelState.value = 'failed'; error.value = tInterrogateSetupPanel('errCancelUnconfirmed', { cause: causeText(cause) }) }
     } finally { if (!disposed) await reconcile() }
   }
   function workspaceChanged() { workspacePending.value = true; planVersion++; void refreshPlan().then(reconcile) }
@@ -279,13 +280,15 @@ const { plan, operation, readiness, checking, submitting, running, busy, ready, 
   otherBusy, workspacePending, operationUncertain, cancelState, error, message, initialize, refresh, reconcile, prepare, cancel, retryAvailable, retry } = useInterrogateSetup()
 const runtimeStatus = computed(() => {
   const id = plan.value?.runtime.id
-  if (id?.includes('webgpu')) return '已就绪 · 免 Python GPU（WebGPU ONNX）· 首次使用时加载'
-  if (id?.includes('1.24.4')) return '已就绪 · 免 Python CPU（旧版 ONNX 1.24.4）'
-  return '已就绪 · 首次使用时加载'
+  if (id?.includes('webgpu')) return tInterrogateSetupPanel('runtimeReadyWebgpu')
+  if (id?.includes('1.24.4')) return tInterrogateSetupPanel('runtimeReadyCpu')
+  return tInterrogateSetupPanel('runtimeReadyDefault')
 })
 const paths = computed(() => plan.value ? [
-  { label: '运行库', path: plan.value.paths.runtimeRoot }, { label: '反推模型', path: plan.value.paths.modelRoot },
-  { label: '模型依赖', path: plan.value.paths.depsRoot }, { label: '下载缓存', path: plan.value.paths.cacheRoot },
+  { label: tInterrogateSetupPanel('pathRuntimeRoot'), path: plan.value.paths.runtimeRoot },
+  { label: tInterrogateSetupPanel('pathModelRoot'), path: plan.value.paths.modelRoot },
+  { label: tInterrogateSetupPanel('pathDepsRoot'), path: plan.value.paths.depsRoot },
+  { label: tInterrogateSetupPanel('pathCacheRoot'), path: plan.value.paths.cacheRoot },
 ] : [])
 const route = useRoute()
 const panel = ref<HTMLElement | null>(null), title = ref<HTMLElement | null>(null), actions = ref<HTMLElement | null>(null)

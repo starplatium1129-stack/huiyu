@@ -5,6 +5,7 @@ import type { ArtworkRecord } from '@/types/artwork'
 import { artworkIndexById, readGalleryThumbnail, safeImageUrl, sameArtworkMedia } from './galleryHelpers'
 import type { ArtworkDerivativeLease } from '@/application/artwork/artworkRepository'
 import { forgetDecodedImageUrl, markImageUrlDecoded } from '@/composables/useImageViewport'
+import { tComposablesGallery } from '@/i18n/composablesGallery'
 
 // Original prefetch is optional; foreground reads must not compete with a hover sweep.
 const MAX_ORIGINAL_PREFETCH_READS = 2
@@ -249,7 +250,7 @@ export function useGalleryViewer(options: {
         if (detailsPromise) {
           const complete = await detailsPromise
           signal.throwIfAborted()
-          if (!complete) throw new Error('这幅作品已不在作品册')
+          if (!complete) throw new Error(tComposablesGallery('gmArtworkMissing'))
         }
         const fallback = safeImageUrl(item.image_url) || (item.image_data?.startsWith('data:image/') ? item.image_data : '')
         try { return (item.image_id ? await repository.getImage(item.image_id, signal) : null) || fallback }

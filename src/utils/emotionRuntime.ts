@@ -6,9 +6,10 @@ import type {
   NativeAnimationDirective,
   SoullinkRuntime,
 } from '@soullink-emotion/engine'
+import { tUtilsCompanion } from '../i18n/utilsCompanion.ts'
 
 const NENE_SOULLINK_PROFILE: ModelProfile = {
-  modelId: 'nene', displayName: '绫地宁宁', version: '1', schemaVersion: 2,
+  modelId: 'nene', get displayName() { return tUtilsCompanion('fullNene') }, version: '1', schemaVersion: 2,
   modelPath: '/assets/live2d-current/nene/nene.model3.json',
   parameterMap: {
     browInnerUp: { targets: ['ParamBrowLY', 'ParamBrowRY'], scale: 0.28, min: -1, max: 1 },
@@ -48,7 +49,7 @@ const NENE_SOULLINK_MOTION_STYLE: MotionStyleOptions = {
 }
 
 const NATSUME_SOULLINK_PROFILE: ModelProfile = {
-  modelId: 'natsume', displayName: '四季夏目', version: '1', schemaVersion: 2,
+  modelId: 'natsume', get displayName() { return tUtilsCompanion('fullNatsume') }, version: '1', schemaVersion: 2,
   modelPath: '/assets/live2d-current/natsume/natsume.model3.json',
   parameterMap: {
     browInnerUp: { targets: ['ParamBrowLY', 'ParamBrowRY'], scale: 0.18, min: -1, max: 1 },

@@ -25,6 +25,7 @@ import {
   type GalleryFilterSnapshot, type GalleryMatches, type GenerationOptions,
 } from '@/application/artwork/galleryGenerationConditions';
 import { useBrowseSearch } from '@/composables/useBrowseSearch';
+import { tComposablesGallery } from '@/i18n/composablesGallery';
 
 const QUERY_PAGE_SIZE = 24;
 const QUERY_MAX_PAGE_SIZE = 200;
@@ -67,7 +68,7 @@ function useGalleryQuery(options: {
   function invalidate() {
     enabled.value = !!artworkRepository.readGalleryPage;
     if (identity === imageMediaSession()) return;
-    identity = imageMediaSession(); cancel(); options.loading.value = false; options.error.value = '作品库连接已变化，请重新读取'; catalog.value = null; cursor.value = null; total.value = 0; options.history.value = []; options.projects.value = [];
+    identity = imageMediaSession(); cancel(); options.loading.value = false; options.error.value = tComposablesGallery('gfConnChanged'); catalog.value = null; cursor.value = null; total.value = 0; options.history.value = []; options.projects.value = [];
   }
   const stopRuntime = onRuntimeChange(invalidate);
   watch(imageMediaSession, invalidate, { flush: 'sync' });
@@ -112,7 +113,7 @@ function useGalleryQuery(options: {
         const [directory, projects] = initial ?? (stale ? await readDirectory() : []);
         if (!current()) return false;
         if (directory && (directory.revision !== page.revision || directory.projectsVersion !== page.projectsVersion))
-          throw new Error('作品库在读取期间发生变更，请重新读取');
+          throw new Error(tComposablesGallery('gfLibraryChangedRead'));
         // Refresh and select-all share one ID check and publish only a complete set.
         const previous = reset ? [] : options.history.value;
         const ids = new Set(previous.map(item => String(item.id).trim()));
@@ -121,7 +122,7 @@ function useGalleryQuery(options: {
         for (;;) {
           for (const item of chunk.items) {
             const id = String(item.id).trim();
-            if (ids.has(id)) throw new Error('作品分页含重复记录，请重新读取');
+            if (ids.has(id)) throw new Error(tComposablesGallery('gfDuplicatePage'));
             ids.add(id);
             items.push(item);
           }
@@ -210,8 +211,8 @@ export function useGalleryFilters(options: UseGalleryFiltersOptions) {
   const projectFilter = ref('');
   const projectUnavailable = computed(() => !!projectFilter.value && !projects.value.some(project => project.id === projectFilter.value));
   const projectOptions = computed(() => [
-    { value: '', label: '全部画册' }, ...projects.value.map(project => ({ value: project.id, label: project.smartRule ? `${project.title} · 智能` : project.title })),
-    ...(projectUnavailable.value ? [{ value: projectFilter.value, label: `画册未找到 · ${projectFilter.value}` }] : []),
+    { value: '', label: tComposablesGallery('gfAllAlbums') }, ...projects.value.map(project => ({ value: project.id, label: project.smartRule ? tComposablesGallery('gfSmartAlbumOption', { title: project.title }) : project.title })),
+    ...(projectUnavailable.value ? [{ value: projectFilter.value, label: tComposablesGallery('gfAlbumMissing', { id: projectFilter.value }) }] : []),
   ]);
   const characterFilter = ref('');
   const { query: searchQuery, settledQuery, restoreQuery } = useBrowseSearch();

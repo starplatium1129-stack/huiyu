@@ -35,12 +35,12 @@
             </AsyncPanel>
           </div>
           <div v-else v-content-motion:[profileMotionDir]="`${archiveSection}:${current?.id}`">
-      <section v-if="current" :aria-label="t('namedProfile', { name: current.name })" class="character-hero">
-        <CharacterParticleStage :character-id="current.id" :name="current.name" :initial-original="preferOriginal">
+      <section v-if="current" :aria-label="t('namedProfile', { name: currentName })" class="character-hero">
+        <CharacterParticleStage :character-id="current.id" :name="currentName" :initial-original="preferOriginal">
           <div class="portrait" :class="{ natsume: current.id === 'natsume' }" :data-portrait-state="paintedPortrait?.state || portraitView.state" :aria-busy="portraitPending">
             <img v-for="frame in portraitFrames" :key="frame.token" :crossorigin="frame.crossorigin" class="portrait-image"
               :src="frame.src" :data-attempt-token="frame.token" :class="{ 'is-loaded': frame.token === paintedPortrait?.token, 'is-candidate': frame.token !== paintedPortrait?.token, 'is-continuous': frame.continued }"
-              :alt="frame.token === paintedPortrait?.token ? (portraitPending || portraitError ? t('lastPortraitAlt', { name: current.name }) : current.portrait?.alt || current.name) : ''" :aria-hidden="frame.token !== paintedPortrait?.token ? 'true' : undefined"
+              :alt="frame.token === paintedPortrait?.token ? (portraitPending || portraitError ? t('lastPortraitAlt', { name: currentName }) : (uiLocale === 'zh-CN' ? current.portrait?.alt || currentName : currentName)) : ''" :aria-hidden="frame.token !== paintedPortrait?.token ? 'true' : undefined"
               loading="eager" decoding="async" @load="measurePortrait"
               @error="onPortraitError" />
             <span v-if="!paintedPortrait && showPortraitLoading" class="portrait-loading" role="status"><ArchiveIcon name="image" />{{ t('portraitLoading') }}</span>
@@ -57,19 +57,19 @@
           <template #plate-meta>
             <RouterLink v-if="isLocalStudioHost()" class="btn btn-ghost btn-sm" :to="{ path: '/scene-manager', query: { tab: 'portraits', character: current.id } }"><ArchiveIcon name="image" />{{ t('changePortrait') }}</RouterLink>
             <span class="portrait-badge"><ArchiveIcon name="image" /> {{ paintedPortrait && (portraitPending || portraitError) ? t('lastPortrait') : characterArtEntry(current.id) ? t('customPortrait') : isPopularPortraitPending(current.id) ? t('pendingPortrait') : isPopular ? t('sceneSample') : t('portrait') }}</span>
-            <StudioTooltip :content="current.source">
+            <StudioTooltip :content="franchiseLabel(franchiseKey(current.source))">
               <span class="portrait-source" tabindex="0">{{ franchiseLabel(franchiseKey(current.source)) }}</span>
             </StudioTooltip>
           </template>
         </CharacterParticleStage>
         <div class="character-reading-column">
         <div class="character-profile">
-          <h2 class="character-name">{{ current.name }}</h2>
+          <h2 class="character-name">{{ currentName }}</h2>
           <div v-if="hasIdentity" class="identity-row">
-            <span v-if="current.identity?.role" class="item role">{{ current.identity.role }}</span>
-            <span v-if="current.identity?.age" class="item">{{ current.identity.age }}</span>
-            <span v-if="current.identity?.occupation" class="item">{{ current.identity.occupation }}</span>
-            <span v-if="current.identity?.faction" class="item">{{ current.identity.faction }}</span>
+            <span v-if="displayIdentity.role" class="item role">{{ displayIdentity.role }}</span>
+            <span v-if="displayIdentity.age" class="item">{{ displayIdentity.age }}</span>
+            <span v-if="displayIdentity.occupation" class="item">{{ displayIdentity.occupation }}</span>
+            <span v-if="displayIdentity.faction" class="item">{{ displayIdentity.faction }}</span>
           </div>
           <div v-if="current.alias?.length" class="character-alias">{{ current.alias.join(' / ') }}</div>
           <dl v-if="dossierSpecs.length" class="character-specs" :aria-label="t('profileFacts')">
@@ -92,28 +92,28 @@
                 :aria-label="t('searchAnimeGardenAria', { work: animeResourceWork })"><ArchiveIcon name="search" /><span class="anime-resource-title">{{ animeResourceWork }}</span></a>
             </StudioTooltip>
           </div>
-          <figure v-if="characterConfig?.officialQuote || characterConfig?.officialQuoteCn || current.voice" class="voice-block">
+          <figure v-if="characterConfig?.officialQuote || characterConfig?.officialQuoteCn || displayVoice" class="voice-block">
             <div class="voice-block-inner">
               <figcaption class="voice-label">
                 <ArchiveIcon name="chat" />
                 <span>{{ characterConfig?.officialQuote ? t('signatureQuote') : t('speechExample') }}</span>
               </figcaption>
-              <p class="voice-line">{{ characterConfig?.officialQuoteCn || current.voice }}</p>
+              <p v-if="displayVoicePrimary" class="voice-line">{{ displayVoicePrimary }}</p>
               <blockquote v-if="characterConfig?.officialQuote" class="voice-jp" lang="ja">{{ characterConfig.officialQuote }}</blockquote>
-              <p v-if="characterConfig?.officialQuoteCn && current.voice && current.voice !== characterConfig.officialQuoteCn" class="voice-tone">{{ current.voice }}</p>
+              <p v-if="displayVoiceTone" class="voice-tone">{{ displayVoiceTone }}</p>
             </div>
           </figure>
-          <div v-if="current.tags.length" class="tags-grid">
-            <span v-for="t in current.tags" :key="t" class="tag-chip">{{ t }}</span>
+          <div v-if="displayTags.length" class="tags-grid">
+            <span v-for="tag in displayTags" :key="tag" class="tag-chip">{{ tag }}</span>
           </div>
-          <section v-if="current.bg_story" class="character-story" :aria-label="t('story')">
+          <section v-if="displayStory" class="character-story" :aria-label="t('story')">
             <h3 class="lab">{{ t('story') }}</h3>
-            <p id="character-background" class="profile-story" :class="{ expanded: bgExpanded }">{{ current.bg_story }}</p>
+            <p id="character-background" class="profile-story" :class="{ expanded: bgExpanded }">{{ displayStory }}</p>
             <button class="profile-story-toggle" type="button" :aria-expanded="bgExpanded" aria-controls="character-background" @click="bgExpanded = !bgExpanded">{{ bgExpanded ? t('collapse') : t('expand') }}<StudioToggleIcon :active="bgExpanded" /></button>
           </section>
-          <div v-if="current.personality.length || current.likes.length" class="detail-grid">
-            <section v-if="current.personality.length" class="detail-section profile-detail-card"><div class="lab"><ArchiveIcon name="star" />{{ t('personality') }}</div><div class="chips"><span v-for="p in current.personality" :key="p" class="chip trait">{{ p }}</span></div></section>
-            <section v-if="current.likes.length" class="detail-section profile-detail-card"><div class="lab"><ArchiveIcon name="love" />{{ t('likes') }}</div><div class="chips"><span v-for="l in current.likes" :key="l" class="chip">{{ l }}</span></div></section>
+          <div v-if="displayPersonality.length || displayLikes.length" class="detail-grid">
+            <section v-if="displayPersonality.length" class="detail-section profile-detail-card"><div class="lab"><ArchiveIcon name="star" />{{ t('personality') }}</div><div class="chips"><span v-for="p in displayPersonality" :key="p" class="chip trait">{{ p }}</span></div></section>
+            <section v-if="displayLikes.length" class="detail-section profile-detail-card"><div class="lab"><ArchiveIcon name="love" />{{ t('likes') }}</div><div class="chips"><span v-for="l in displayLikes" :key="l" class="chip">{{ l }}</span></div></section>
           </div>
         </div>
 
@@ -153,11 +153,11 @@
               <span v-if="isRecommendSensitive(s)" class="cg-rating-badge">R18</span>
             </div>
             <div class="cg-body">
-              <h3 class="cg-title">{{ s.title }}</h3>
-              <div v-if="recommendationReason(s.id)" class="cg-reason">{{ recommendationReason(s.id) }}</div>
-              <p class="cg-story">{{ s.story }}</p>
+              <h3 class="cg-title">{{ displayRecommendationTitle(s) }}</h3>
+              <div v-if="displayRecommendationReason(s.id)" class="cg-reason">{{ displayRecommendationReason(s.id) }}</div>
+              <p class="cg-story">{{ displayRecommendationStory(s) }}</p>
               <footer class="cg-actions">
-                <button v-if="s.story" class="btn btn-quiet btn-sm" type="button" :aria-label="t('fullStory', { title: s.title })" @click="openRecommendationStory(s, $event)">{{ t('readStory') }}</button>
+                <button v-if="displayRecommendationStory(s)" class="btn btn-quiet btn-sm" type="button" :aria-label="t('fullStory', { title: displayRecommendationTitle(s) })" @click="openRecommendationStory(s, $event)">{{ t('readStory') }}</button>
                 <RouterLink class="btn btn-ghost btn-sm" :to="recommendationDrawUrl(s)">{{ t('drawScene') }}</RouterLink>
               </footer>
             </div>
@@ -174,10 +174,10 @@
       <dialog ref="recommendationDialog" class="recommendation-story-dialog" aria-labelledby="recommendation-story-title"
         @cancel.prevent.stop="recommendationStoryDialog.close()" @keydown.esc.stop @click="closeRecommendationBackdrop">
         <header class="recommendation-story-head">
-          <div><h2 id="recommendation-story-title">{{ activeStory?.title }}</h2></div>
+          <div><h2 id="recommendation-story-title">{{ activeStory ? displayRecommendationTitle(activeStory) : '' }}</h2></div>
           <button class="btn btn-ghost btn-sm btn-icon" type="button" :aria-label="t('closeStory')" autofocus @click="recommendationStoryDialog.close()"><ArchiveIcon name="close" /></button>
         </header>
-        <p ref="recommendationStoryBody" class="recommendation-story-body" tabindex="0">{{ activeStory?.story }}</p>
+        <p ref="recommendationStoryBody" class="recommendation-story-body" tabindex="0">{{ activeStory ? displayRecommendationStory(activeStory) : '' }}</p>
         <footer class="recommendation-story-actions">
           <RouterLink v-if="activeStory" class="btn btn-primary" :to="recommendationDrawUrl(activeStory)"><ArchiveIcon name="spark" />{{ t('drawScene') }}</RouterLink>
         </footer>
@@ -229,6 +229,11 @@ import {
   parseCharacterProfiles, popularPortraitSrc, isPopularPortraitPending,
 } from '@/utils/characterProfiles'
 import { prefetchAsyncPanel } from '@/utils/asyncPanelCache'
+import {
+  localizeBlueprintDescription, localizeBlueprintTitle, localizeCharacterName,
+  localizeCharacterProfile, localizeCoreSceneDetail, localizeCurationReason, localizeSceneTitle,
+} from '@/i18n/dataDisplay'
+import { uiLocale } from '@/i18n/runtime'
 
 const sceneStore = useSceneStore()
 const characters = computed(() => parseCharacterProfiles(sceneStore.archiveProfiles))
@@ -282,17 +287,50 @@ onActivated(() => {
 const preferOriginal = ref(false)
 const portraitPalette = computed(() => characterParticleTheme(current.value?.id || '', current.value?.source))
 const characterConfig = computed(() => (current.value ? CHARACTERS[current.value.id] : undefined))
+const currentName = computed(() => current.value ? localizeCharacterName(current.value.id, current.value.name) : '')
+const profileL10n = computed(() => current.value ? localizeCharacterProfile(current.value.id) : undefined)
+const displayIdentity = computed(() => {
+  const raw = current.value?.identity
+  const loc = profileL10n.value?.identity
+  return {
+    role: loc?.role || raw?.role || '',
+    age: loc?.age || raw?.age || '',
+    occupation: loc?.occupation || raw?.occupation || '',
+    faction: loc?.faction || raw?.faction || '',
+    school: loc?.school || raw?.school || '',
+    region: loc?.region || raw?.region || '',
+    race: loc?.race || raw?.race || '',
+  }
+})
+const displayVoice = computed(() => profileL10n.value?.voice || current.value?.voice || '')
+const displayVoicePrimary = computed(() => {
+  if (uiLocale.value === 'zh-CN') return characterConfig.value?.officialQuoteCn || current.value?.voice || ''
+  if (characterConfig.value?.officialQuote) return uiLocale.value === 'ja' ? '' : displayVoice.value
+  return displayVoice.value
+})
+const displayVoiceTone = computed(() => {
+  if (uiLocale.value === 'zh-CN') {
+    return characterConfig.value?.officialQuoteCn && current.value?.voice && current.value.voice !== characterConfig.value.officialQuoteCn
+      ? current.value.voice : ''
+  }
+  return characterConfig.value?.officialQuote && uiLocale.value === 'ja' && displayVoice.value && displayVoice.value !== characterConfig.value.officialQuote
+    ? displayVoice.value : ''
+})
+const displayTags = computed(() => profileL10n.value?.tags?.length ? profileL10n.value.tags : (current.value?.tags ?? []))
+const displayStory = computed(() => profileL10n.value?.bg_story || current.value?.bg_story || '')
+const displayPersonality = computed(() => profileL10n.value?.personality?.length ? profileL10n.value.personality : (current.value?.personality ?? []))
+const displayLikes = computed(() => profileL10n.value?.likes?.length ? profileL10n.value.likes : (current.value?.likes ?? []))
 const dossierSpecs = computed(() => {
   const cfg = characterConfig.value
-  const identity = current.value?.identity
+  const identity = displayIdentity.value
   const rows: Array<{ label: string; value: string }> = []
   if (cfg?.birthday) rows.push({ label: t('birthday'), value: cfg.birthday })
   if (cfg?.height) rows.push({ label: t('height'), value: cfg.height })
   if (cfg?.bloodType) rows.push({ label: t('bloodType'), value: cfg.bloodType })
   if (cfg?.threeSizes) rows.push({ label: t('measurements'), value: cfg.threeSizes })
-  if (identity?.school) rows.push({ label: t('school'), value: identity.school })
-  if (identity?.region) rows.push({ label: t('region'), value: identity.region })
-  if (identity?.race) rows.push({ label: t('species'), value: identity.race })
+  if (identity.school) rows.push({ label: t('school'), value: identity.school })
+  if (identity.region) rows.push({ label: t('region'), value: identity.region })
+  if (identity.race) rows.push({ label: t('species'), value: identity.race })
   return rows
 })
 function selectCharacter(id: string) {
@@ -310,7 +348,10 @@ const shelfPortraits: Record<string, string> = {
   'nene-portrait.webp': neneShelfPortrait, 'natsume-portrait.webp': natsumeShelfPortrait,
 }
 const directoryItems = computed(() => characters.value.map(character => ({
-  id: character.id, name: character.name, source: character.source, aliases: character.alias,
+  id: character.id,
+  name: localizeCharacterName(character.id, character.name),
+  source: character.source,
+  aliases: [character.name, ...(character.alias ?? [])],
   image: character.type === 'popular' ? popularPortraitSrc(character.id)
     : characterArtEntry(character.id)?.thumbnailUrl
       || shelfPortraits[character.portrait?.image?.split('?')[0]?.split('/').at(-1) || '']
@@ -397,6 +438,20 @@ const {
   openRecommendationStory,
   closeRecommendationBackdrop,
 } = useCharacterRecommendations({ current, showShelf, isPopular })
+function displayRecommendationTitle(scene: { id: string; title: string }): string {
+  return isPopular.value ? localizeBlueprintTitle(scene.id, scene.title) : localizeSceneTitle(scene.id, scene.title)
+}
+function displayRecommendationStory(scene: { id: string; story?: string }): string {
+  if (!scene.story) return ''
+  return isPopular.value
+    ? localizeBlueprintDescription(scene.id, scene.story)
+    : (localizeCoreSceneDetail(scene.id)?.story || scene.story)
+}
+function displayRecommendationReason(sceneId: string): string {
+  const raw = recommendationReason(sceneId)
+  if (!raw) return ''
+  return localizeCurationReason('personaCore', sceneId, localizeCurationReason('recommendation', sceneId, raw))
+}
 
 const loadError = ref('')
 function retryProfiles() {

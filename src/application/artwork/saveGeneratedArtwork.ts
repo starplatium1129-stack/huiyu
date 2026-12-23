@@ -1,4 +1,5 @@
 import { kreaStyleSnapshot } from '@/utils/kreaStyleSelection'
+import { tAppArtwork } from '@/i18n/appArtwork'
 import { PendingMediaUploadError } from './mediaUpload.ts'
 import {
   ArtworkSaveSupersededError, type ArtworkCommitIdentity, type ArtworkSaveSnapshot,
@@ -100,7 +101,7 @@ export function saveArtworkSnapshot(snapshot: ArtworkSaveSnapshot, deps: SaveGen
     catch (error) { return failure(error, 'commit-unknown') }
     if (saved) {
       if (String(saved.id).trim() !== String(pending.entry.id).trim() || saved.image_id !== owned.imageId)
-        return failure(new Error('原作品编号对应另一张图片，已停止入册；请核对作品册'), 'commit-unknown')
+        return failure(new Error(tAppArtwork('saveIdMismatch')), 'commit-unknown')
       owned.saved = pending.entry; owned.phase = 'saved'
       return success()
     }

@@ -4,6 +4,7 @@ import {
   artworkTimestamp, parseArtworkRecords,
 } from '../../application/artwork/artworkRepository.ts'
 import type { ArtworkRecord, ArtworkSearchSummary } from '../../types/artwork.ts'
+import { tPlatformRuntime } from '../../i18n/platformRuntime.ts'
 import { artworkSearchTerms, searchArtworkRecords } from '../../application/artwork/searchIndex.ts'
 import { createDesktopArtworkMedia } from './artworkMedia.ts'
 import { workspaceRequest as request, WorkspaceRequestError } from '../../api/workspace.ts'
@@ -23,7 +24,7 @@ export function createDesktopArtworkRepository(): ArtworkRepository {
   let workspaceId = getDesktopRuntime().bootstrap?.runtime?.workspace?.workspaceId
   function requireAuthority() {
     const session = getDesktopRuntime().bootstrap?.runtime?.workspace
-    if (!session?.domains.includes('artwork') || (workspaceId && workspaceId !== session.workspaceId)) throw new Error('作品库身份尚未确认，请重新连接')
+    if (!session?.domains.includes('artwork') || (workspaceId && workspaceId !== session.workspaceId)) throw new Error(tPlatformRuntime('repoIdentityUnconfirmed'))
     workspaceId ??= session.workspaceId
   }
   const workspaceRequest = <T>(command: Record<string, unknown>, signal?: AbortSignal): Promise<T> => { requireAuthority(); return request<T>(command, signal) }
@@ -53,22 +54,22 @@ export function createDesktopArtworkRepository(): ArtworkRepository {
   function readSession() {
     const session = searchSession()
     if (snapshotSession !== session) {
-      if (snapshotSession && getDesktopRuntime().connection !== 'ready') throw new Error('工作区连接已变化，请重新连接后读取')
+      if (snapshotSession && getDesktopRuntime().connection !== 'ready') throw new Error(tPlatformRuntime('repoConnChangedReconnect'))
       historyLoaded = false; projectsLoaded = false; loadedPreferences = undefined
       historySearchSession = undefined; snapshotSession = session
     }
     return session
   }
   function checkReadSession(session: string) {
-    if (session !== searchSession()) throw new Error('工作区在读取期间发生变更，请重新读取')
+    if (session !== searchSession()) throw new Error(tPlatformRuntime('repoWorkspaceChangedRead'))
   }
   function writeSession() {
     requireAuthority()
-    if (getDesktopRuntime().connection !== 'ready') throw new Error('工作区尚未连接，请重新读取')
+    if (getDesktopRuntime().connection !== 'ready') throw new Error(tPlatformRuntime('repoWorkspaceDisconnected'))
     return desktopRuntimeIdentity()
   }
   function checkWriteSession(session: string) {
-    if (session !== writeSession()) throw new Error('工作区在操作期间发生变更，请重新读取')
+    if (session !== writeSession()) throw new Error(tPlatformRuntime('repoWorkspaceChangedOp'))
   }
   const writeArtworkCommand = createArtworkCommandWriter(workspaceRequest, writeSession, invalidateSnapshots)
 
@@ -80,10 +81,10 @@ export function createDesktopArtworkRepository(): ArtworkRepository {
       signal?.throwIfAborted()
       const page: Page = await workspaceRequest({ kind: 'listArtworks', limit: 200, ...(selection === 'deleted' ? { deletedOnly: true } : {}), ...(projection ? { projection } : {}), ...(cursor ? { cursor } : {}) }, signal)
       signal?.throwIfAborted()
-      if (!Number.isSafeInteger(page.revision) || page.revision < 0 || !Number.isSafeInteger(page.artworkRevision) || page.artworkRevision < 0) throw new Error('作品库修订号无效')
+      if (!Number.isSafeInteger(page.revision) || page.revision < 0 || !Number.isSafeInteger(page.artworkRevision) || page.artworkRevision < 0) throw new Error(tPlatformRuntime('repoRevisionInvalid'))
       // Artwork triggers cover every row, body and deletion change. Unrelated
       // chat/task writes must not invalidate an otherwise consistent page set.
-      if (artworkRevision !== undefined && artworkRevision !== page.artworkRevision) throw new Error('作品库在读取期间发生变更，请重新读取')
+      if (artworkRevision !== undefined && artworkRevision !== page.artworkRevision) throw new Error(tPlatformRuntime('repoLibraryChangedRead'))
       artworkRevision = page.artworkRevision; rows.push(...page.items); cursor = page.nextCursor
     } while (cursor)
     return { rows, artworkRevision: artworkRevision! }
@@ -96,8 +97,8 @@ export function createDesktopArtworkRepository(): ArtworkRepository {
       const status = await workspaceRequest<{ artworkRevision: number; writerEpoch: string }>({ kind: 'status' }, signal)
       signal?.throwIfAborted()
       checkReadSession(session)
-      if (status.writerEpoch !== getDesktopRuntime().bootstrap!.runtime!.workspace!.runtimeEpoch) throw new Error('工作区连接已变化，请重新读取')
-      if (!Number.isSafeInteger(status.artworkRevision) || status.artworkRevision < 0) throw new Error('作品库修订号无效')
+      if (status.writerEpoch !== getDesktopRuntime().bootstrap!.runtime!.workspace!.runtimeEpoch) throw new Error(tPlatformRuntime('repoConnChangedRead'))
+      if (!Number.isSafeInteger(status.artworkRevision) || status.artworkRevision < 0) throw new Error(tPlatformRuntime('repoRevisionInvalid'))
       // Revalidate through the live authority on every return. The existing owned
       // snapshot can skip bulk transfer; it never masks a failed status request.
       if (historyLoaded && version === mutationVersion && status.artworkRevision === historyArtworkRevision) return structuredClone(loadedHistory)
@@ -134,7 +135,7 @@ export function createDesktopArtworkRepository(): ArtworkRepository {
     const writerEpoch = getDesktopRuntime().bootstrap!.runtime!.workspace!.runtimeEpoch
     function checkRead() {
       signal?.throwIfAborted()
-      if (searchSession() !== session || searchSequence !== sequence) throw new Error('作品库在读取期间发生变更，请重新读取')
+      if (searchSession() !== session || searchSequence !== sequence) throw new Error(tPlatformRuntime('repoLibraryChangedRead'))
     }
     if (loadedSearchIndex?.query === queryKey) {
       const cached = loadedSearchIndex
@@ -142,7 +143,7 @@ export function createDesktopArtworkRepository(): ArtworkRepository {
       checkRead()
       if (status.writerEpoch !== writerEpoch) {
         invalidateSearchIndex(); historySearchSession = undefined
-        throw new Error('工作区连接已变化，请重新读取')
+        throw new Error(tPlatformRuntime('repoConnChangedRead'))
       }
       if (status.artworkRevision === cached.revision && status.writerEpoch === cached.writerEpoch) return structuredClone(cached.items)
     }
@@ -152,8 +153,8 @@ export function createDesktopArtworkRepository(): ArtworkRepository {
       const raw = await workspaceRequest<unknown>({ kind: 'searchArtworks', terms, ...(cursor === null ? {} : { cursor }) }, signal)
       checkRead()
       const page = parseArtworkSearchPage(raw)
-      if (revision !== undefined && page.revision !== revision) throw new Error('作品库在读取期间发生变更，请重新读取')
-      if (page.nextCursor !== null && cursor !== null && compareArtworkKeys(page.nextCursor, cursor) <= 0) throw new Error('作品搜索游标无效')
+      if (revision !== undefined && page.revision !== revision) throw new Error(tPlatformRuntime('repoLibraryChangedRead'))
+      if (page.nextCursor !== null && cursor !== null && compareArtworkKeys(page.nextCursor, cursor) <= 0) throw new Error(tPlatformRuntime('repoSearchCursorInvalid'))
       revision = page.revision
       items = [...items, ...page.items].sort((a, b) => artworkTimestamp(b) - artworkTimestamp(a) || compareArtworkKeys(a.id, b.id)).slice(0, 5)
       cursor = page.nextCursor
@@ -167,8 +168,8 @@ export function createDesktopArtworkRepository(): ArtworkRepository {
     if (loadedPreferences) {
       const status = await workspaceRequest<{ artworkRevision: number; writerEpoch: string }>({ kind: 'status' })
       checkReadSession(session)
-      if (status.writerEpoch !== getDesktopRuntime().bootstrap!.runtime!.workspace!.runtimeEpoch) throw new Error('工作区连接已变化，请重新读取')
-      if (!Number.isSafeInteger(status.artworkRevision) || status.artworkRevision < 0) throw new Error('作品库修订号无效')
+      if (status.writerEpoch !== getDesktopRuntime().bootstrap!.runtime!.workspace!.runtimeEpoch) throw new Error(tPlatformRuntime('repoConnChangedRead'))
+      if (!Number.isSafeInteger(status.artworkRevision) || status.artworkRevision < 0) throw new Error(tPlatformRuntime('repoRevisionInvalid'))
       // Reuse only this projection's confirmed rows: full history has different
       // filtering and order. A failed authority read must never become a cache hit.
       if (loadedPreferences && version === mutationVersion && status.artworkRevision === preferenceArtworkRevision) return structuredClone(loadedPreferences)
@@ -197,20 +198,20 @@ export function createDesktopArtworkRepository(): ArtworkRepository {
     checkWriteSession(session)
     if (!current) { invalidateSnapshots(); return null }
     return writeArtworkCommand({ ...snapshot, kind, id, operationId: crypto.randomUUID(), expectedRevision: current.revision }, value => {
-      if (typeof value.changed !== 'boolean') throw new Error('作品操作回执无效')
+      if (typeof value.changed !== 'boolean') throw new Error(tPlatformRuntime('repoOpReceiptInvalid'))
       const artwork = parseArtworkRow(value.artwork, id)
-      if (!artwork || (value.changed && artwork.revision !== value.revision)) throw new Error('作品操作回执无效')
+      if (!artwork || (value.changed && artwork.revision !== value.revision)) throw new Error(tPlatformRuntime('repoOpReceiptInvalid'))
       return structuredClone(value) as Receipt
     })
   }
   async function readArtworkRevisions(ids: Array<string | number>, session: string): Promise<Array<Row | null>> {
     const rows = await workspaceRequest<unknown>({ kind: 'getArtworks', ids, projection: 'revision' })
     checkWriteSession(session)
-    if (!Array.isArray(rows) || rows.length !== ids.length) throw new Error('作品响应无效')
+    if (!Array.isArray(rows) || rows.length !== ids.length) throw new Error(tPlatformRuntime('cmdArtworkRespInvalid'))
     return ids.map((id, index) => parseArtworkRow(rows[index], id))
   }
   async function softDeleteArtworks(ids: Array<string | number>): Promise<ArtworkSoftDeleteResult[]> {
-    if (!ids.length || ids.length > ARTWORK_DELETE_BATCH_SIZE) throw new Error('作品删除批次大小无效')
+    if (!ids.length || ids.length > ARTWORK_DELETE_BATCH_SIZE) throw new Error(tPlatformRuntime('repoDeleteBatchInvalid'))
     const session = writeSession()
     const requested = ids.slice()
     const uniqueIds = [...new Map(requested.map(id => [String(id).trim(), id])).values()]
@@ -221,10 +222,10 @@ export function createDesktopArtworkRepository(): ArtworkRepository {
     checkWriteSession(session)
     const deleted = await writeArtworkCommand({ kind: 'softDeleteArtworks', operationId: crypto.randomUUID(), items }, value => {
       const results = value.softDeleteResults
-      if (!Array.isArray(results) || results.length !== items.length) throw new Error('作品删除回执无效')
+      if (!Array.isArray(results) || results.length !== items.length) throw new Error(tPlatformRuntime('repoDeleteReceiptInvalid'))
       const ids = new Set<string>()
       for (const [index, result] of results.entries()) {
-        if (!result || result.id !== items[index].id || typeof result.deleted !== 'boolean') throw new Error('作品删除回执无效')
+        if (!result || result.id !== items[index].id || typeof result.deleted !== 'boolean') throw new Error(tPlatformRuntime('repoDeleteReceiptInvalid'))
         if (result.deleted) ids.add(String(result.id).trim())
       }
       return ids
@@ -233,7 +234,7 @@ export function createDesktopArtworkRepository(): ArtworkRepository {
   }
   async function restoreArtworks(ids: Array<string | number>): Promise<ArtworkRestoreResult[]> {
     if (!Array.isArray(ids) || !ids.length || ids.length > ARTWORK_RESTORE_BATCH_SIZE
-      || parseArtworkRecords(ids.map(id => ({ id }))).length !== ids.length) throw new Error('作品恢复批次无效')
+      || parseArtworkRecords(ids.map(id => ({ id }))).length !== ids.length) throw new Error(tPlatformRuntime('repoRestoreBatchInvalid'))
     const session = writeSession(), requested = ids.slice()
     const key = (id: string | number) => String(id).trim()
     const uniqueIds = [...new Map(requested.map(id => [key(id), id])).values()]
@@ -244,16 +245,16 @@ export function createDesktopArtworkRepository(): ArtworkRepository {
     if (!items.length) return requested.map(id => ({ id, restored: false }))
     checkWriteSession(session)
     const receipt = await writeArtworkCommand<{ restoreResults: unknown }>({ kind: 'restoreArtworks', operationId: crypto.randomUUID(), items })
-    if (!Array.isArray(receipt.restoreResults) || receipt.restoreResults.length !== items.length) throw new Error('作品恢复回执无效')
+    if (!Array.isArray(receipt.restoreResults) || receipt.restoreResults.length !== items.length) throw new Error(tPlatformRuntime('repoRestoreReceiptInvalid'))
     const outcomes = new Map<string, ArtworkRestoreResult>()
     receipt.restoreResults.forEach((raw: unknown, index: number) => {
-      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('作品恢复回执无效')
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error(tPlatformRuntime('repoRestoreReceiptInvalid'))
       const result = raw as ArtworkRestoreResult
       if (!parseArtworkRecords([result]).length || key(result.id) !== key(items[index].id)
         || typeof result.restored !== 'boolean' || outcomes.has(key(result.id))
         || (result.code !== undefined && (typeof result.code !== 'string' || !result.code))
         || (result.missingImageIds !== undefined && (!Array.isArray(result.missingImageIds) || result.missingImageIds.some(id => typeof id !== 'string')))
-        || (result.restored && (result.code !== undefined || result.missingImageIds?.length))) throw new Error('作品恢复回执无效')
+        || (result.restored && (result.code !== undefined || result.missingImageIds?.length))) throw new Error(tPlatformRuntime('repoRestoreReceiptInvalid'))
       outcomes.set(key(result.id), result)
     })
     return requested.map(id => structuredClone({ ...(outcomes.get(key(id)) ?? { restored: false }), id }))
@@ -262,7 +263,7 @@ export function createDesktopArtworkRepository(): ArtworkRepository {
     const normalized = normalizeArtworkOrganization(structuredClone(input)), session = writeSession()
     const rows = await readArtworkRevisions(normalized.ids, session)
     const expectedRevisions = rows.map(row => {
-      if (!row || row.deletedAt !== null) throw new Error('部分作品已不在作品册，请重新读取后选择')
+      if (!row || row.deletedAt !== null) throw new Error(tPlatformRuntime('repoPartialMissing'))
       return { id: row.id, revision: row.revision }
     })
     checkWriteSession(session)
@@ -277,7 +278,7 @@ export function createDesktopArtworkRepository(): ArtworkRepository {
       kind: 'saveProject', operationId: `create-project:${project.id}`, project, artworkIds: [], expectedRevision: null,
     })
     const saved = receipt?.project?.body
-    if (saved?.id !== project.id || saved.title !== project.title) throw new Error('画册创建响应无效，请重试本次创建')
+    if (saved?.id !== project.id || saved.title !== project.title) throw new Error(tPlatformRuntime('repoAlbumCreateInvalid'))
     return structuredClone(saved)
   }
   async function projectRows(): Promise<ProjectRow[]> {
@@ -286,15 +287,15 @@ export function createDesktopArtworkRepository(): ArtworkRepository {
       || Array.isArray(row.body) || !['string', 'number'].includes(typeof row.id)
       || !String(row.id).trim() || (typeof row.id === 'number' && !Number.isFinite(row.id))
       || String(row.body.id).trim() !== String(row.id).trim()
-      || !Number.isSafeInteger(row.revision) || row.revision < 0)) throw new Error('画册响应无效')
-    if (new Set(result.items.map(row => String(row.id).trim())).size !== result.items.length) throw new Error('画册响应无效')
+      || !Number.isSafeInteger(row.revision) || row.revision < 0)) throw new Error(tPlatformRuntime('repoAlbumInvalid'))
+    if (new Set(result.items.map(row => String(row.id).trim())).size !== result.items.length) throw new Error(tPlatformRuntime('repoAlbumInvalid'))
     return structuredClone(result.items)
   }
   function captureProjectWriteSession() {
     const session = writeSession()
     let current = true
     const check = () => {
-      if (!current || writeSession() !== session) throw new Error('工作区连接已变化，请重新核对画册')
+      if (!current || writeSession() !== session) throw new Error(tPlatformRuntime('repoAlbumConnChanged'))
     }
     const release = onDesktopRuntime(() => {
       try { check() } catch { current = false }
@@ -310,7 +311,7 @@ export function createDesktopArtworkRepository(): ArtworkRepository {
       if (!shouldWriteSmartAlbum(current?.body, draft)) return structuredClone(current!.body)
       if (draft.rule.projectId) {
         const manual = projects.find(row => String(row.id).trim() === draft.rule.projectId)
-        if (!manual || Object.hasOwn(manual.body, 'smartRule') || draft.rule.projectId === draft.id) throw new Error('智能画册只能筛选已有的手动画册')
+        if (!manual || Object.hasOwn(manual.body, 'smartRule') || draft.rule.projectId === draft.id) throw new Error(tPlatformRuntime('repoSmartManualOnly'))
       }
       const project = { ...current?.body, id: current?.id ?? draft.id, title: draft.title, history_ids: [], smartRule: draft.rule }
       const receipt = await writeArtworkCommand<{ project: ProjectRow }>({ kind: 'saveProject',
@@ -319,11 +320,11 @@ export function createDesktopArtworkRepository(): ArtworkRepository {
       if (!saved || String(receipt.project.id).trim() !== draft.id || !Number.isSafeInteger(receipt.project.revision)
         || receipt.project.revision < 0 || String(saved.id).trim() !== draft.id || saved.title !== draft.title
         || !Array.isArray(saved.history_ids) || saved.history_ids.length
-        || JSON.stringify(parseSmartAlbumRule(saved.smartRule)) !== JSON.stringify(draft.rule)) throw new Error('智能画册保存响应无效，请重新读取')
+        || JSON.stringify(parseSmartAlbumRule(saved.smartRule)) !== JSON.stringify(draft.rule)) throw new Error(tPlatformRuntime('repoSmartSaveInvalid'))
       return structuredClone(saved)
     } catch (cause) {
       if (cause instanceof WorkspaceRequestError && cause.status === 409 && cause.code === 'REVISION_CONFLICT') {
-        throw new SmartAlbumConflictError('智能画册已在其他位置修改，当前输入已保留；请核对最新内容后重新打开', { cause })
+        throw new SmartAlbumConflictError(tPlatformRuntime('repoSmartConflict'), { cause })
       }
       throw cause
     } finally { source.release() }
@@ -336,11 +337,11 @@ export function createDesktopArtworkRepository(): ArtworkRepository {
       if (!shouldDeleteSmartAlbum(current?.body, removal)) return { deleted: false }
       const receipt = await writeArtworkCommand<{ deleted: boolean; id: unknown }>({ kind: 'deleteSmartAlbum',
         id: current!.id, operationId: `delete-smart-album-${crypto.randomUUID()}`, expectedRevision: current!.revision })
-      if (typeof receipt?.deleted !== 'boolean' || String(receipt.id).trim() !== removal.id) throw new Error('智能画册删除响应无效，请重新读取')
+      if (typeof receipt?.deleted !== 'boolean' || String(receipt.id).trim() !== removal.id) throw new Error(tPlatformRuntime('repoSmartDeleteInvalid'))
       return { deleted: receipt.deleted }
     } catch (cause) {
       if (cause instanceof WorkspaceRequestError && cause.status === 409 && cause.code === 'REVISION_CONFLICT') {
-        throw new SmartAlbumConflictError('画册内容已变化，请重新核对后移除', { cause })
+        throw new SmartAlbumConflictError(tPlatformRuntime('repoAlbumChangedRemove'), { cause })
       }
       throw cause
     } finally { source.release() }
@@ -420,9 +421,9 @@ export function createDesktopArtworkRepository(): ArtworkRepository {
           operationId: crypto.randomUUID(),
           expectedRevision,
         }, value => {
-          if (typeof value.changed !== 'boolean') throw new Error('作品操作回执无效')
+          if (typeof value.changed !== 'boolean') throw new Error(tPlatformRuntime('repoOpReceiptInvalid'))
           const artwork = parseArtworkRow(value.artwork, item.id)
-          if (!artwork || (value.changed && artwork.revision !== value.revision)) throw new Error('作品操作回执无效')
+          if (!artwork || (value.changed && artwork.revision !== value.revision)) throw new Error(tPlatformRuntime('repoOpReceiptInvalid'))
           revisions.set(itemKey, artwork.revision)
           return value as Receipt
         })

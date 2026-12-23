@@ -6,6 +6,7 @@ import { mangaTaskArtwork } from './mangaTaskResult'
 import { qwenTaskArtwork } from './qwenTaskResult'
 import { taskArtworkId } from './taskResultIdentity'
 import { parseReferenceInput, readArtworkCastSnapshot } from '@/utils/promptBuilderPersistence'
+import { tAppArtwork } from '@/i18n/appArtwork'
 
 /** Save an artwork reference, copying the result only for the legacy library. */
 export async function saveTaskResult(task: TaskRecord, index: number, deps: {
@@ -21,9 +22,9 @@ export async function saveTaskResult(task: TaskRecord, index: number, deps: {
   }
   check()
   const manga = task.kind === 'manga' || task.kind === 'lineart'
-  if (manga && task.resultState !== 'available') throw new Error('漫画结果仍在保存，请稍后入册')
+  if (manga && task.resultState !== 'available') throw new Error(tAppArtwork('saveMangaPending'))
   const output = task.resultRefs.find(value => value.index === index)
-  if (!output?.mime.startsWith('image/')) throw new Error('请选择图片结果入册')
+  if (!output?.mime.startsWith('image/')) throw new Error(tAppArtwork('saveImageRequired'))
   const nativeImage = task.kind === 'qwen' || task.kind === 'moss'
   const context = nativeImage ? {} : runtimeTaskResultContext(task) as Record<string, unknown>
   const history = context.history as Record<string, unknown>
@@ -33,7 +34,7 @@ export async function saveTaskResult(task: TaskRecord, index: number, deps: {
     ? record.taskId === task.taskId && record.outputIndex === index && Boolean(record.image_id)
     : record.image_id === output.alias
   const existing = await readArtwork(id)
-  if (existing && !matches(existing)) throw new Error('作品编号已对应另一张图片，请核对作品册')
+  if (existing && !matches(existing)) throw new Error(tAppArtwork('saveExistingMismatch'))
   let saved = existing
   if (!existing) {
     const input = task.input

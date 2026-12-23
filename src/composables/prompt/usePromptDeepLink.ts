@@ -12,6 +12,7 @@ import { isCompanionDrawingPath, parseCompanionDrawingDraft } from '@/utils/chat
 import { defaultOutfit, findBlueprint as findPopularBlueprint, findCharacter as findPopularCharacter, findOutfit, type SceneBlueprint } from '@/utils/popularContent'
 import type { PromptDraftRecovery } from './usePromptDraftRecovery'
 import { promptWorkspaceEntry } from './promptWorkspaceEntry'
+import { tComposablesPrompt } from '@/i18n/composablesPrompt'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
 type SceneLinkAdoption = { receipt: string; entry: string; position: unknown }
@@ -42,28 +43,28 @@ interface PromptDeepLinkDeps {
 async function applyCompanionDraft(path: string, deps: PromptDeepLinkDeps, isCurrent: () => boolean): Promise<void> {
   const { pb } = deps
   try {
-    if (!isCompanionDrawingPath(path)) throw new Error('绘画草稿引用无效。')
+    if (!isCompanionDrawingPath(path)) throw new Error(tComposablesPrompt('pdlInvalidDraftRef'))
     const { executeCompanionTool } = await import('@/composables/chat/executeCompanionTool')
     if (!isCurrent()) return
     const result = await executeCompanionTool('read_file', { path }, AbortSignal.timeout(10_000))
     if (!isCurrent()) return
     if (!result.ok) throw new Error(result.output)
     const value: unknown = JSON.parse(result.output)
-    if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('绘画草稿内容无效。')
+    if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error(tComposablesPrompt('pdlInvalidDraftContent'))
     const draft = value as Record<string, unknown>
     const reference = parseCompanionDrawingDraft({ path, character: draft.character, description: draft.description })
     const visual = typeof draft.visualDescription === 'string' ? draft.visualDescription : draft.description
     if (!reference || draft.status !== 'draft' || typeof visual !== 'string' || !visual.trim() || /[^\x00-\x7F]/.test(visual) || visual.length > 8000) {
-      throw new Error('草稿缺少有效的英文画面描述，请在聊天中重新准备草稿；原文件已保留。')
+      throw new Error(tComposablesPrompt('pdlMissingEnVisual'))
     }
     const outfit = typeof draft.outfit === 'string' ? draft.outfit.trim() : 'default'
-    if (outfit.length > 100) throw new Error('草稿服装字段无效。')
+    if (outfit.length > 100) throw new Error(tComposablesPrompt('pdlInvalidOutfitField'))
     const mature = draft.mature === true || outfit === 'nsfw_nude'
     const studio = reference.character === 'nene' || reference.character === 'natsume'
     if (!studio) await pb.loadPopularCharacter(reference.character)
     if (!isCurrent()) return
     const character = studio ? null : findPopularCharacter(pb.popularCharacters, reference.character)
-    if (!studio && !character) throw new Error('这个本机陪伴角色尚未绑定工作台角色，草稿已保留，请先在工作台选择对应角色。')
+    if (!studio && !character) throw new Error(tComposablesPrompt('pdlUnboundCompanion'))
     const catalogOutfit = character ? findOutfit(character, outfit) || character.outfits.find(item => item.name === outfit) || defaultOutfit(character) : null
     if (studio) deps.selectPopularSource('studio')
     else deps.selectPopularSource('popular')
@@ -82,8 +83,8 @@ async function applyCompanionDraft(path: string, deps: PromptDeepLinkDeps, isCur
       else pb.manualTags = new Set([token])
     }
     if (mature) pb.manualTags = new Set([...pb.manualTags, 'nsfw'])
-    pb.flash('已载入桌宠绘画草稿，请核对角色、服装与画面描述，再点击生成。')
-  } catch (error) { if (isCurrent()) pb.flash(error instanceof Error ? error.message : '绘画草稿读取失败；原文件与当前编辑已保留。') }
+    pb.flash(tComposablesPrompt('pdlCompanionDraftLoaded'))
+  } catch (error) { if (isCurrent()) pb.flash(error instanceof Error ? error.message : tComposablesPrompt('pdlDraftReadFailed')) }
 }
 
 /** Applies explicit URL actions; the mounted owner retains request and disposal state. */
@@ -103,8 +104,8 @@ async function applyPromptDeepLink(q: Record<string, unknown>, deps: PromptDeepL
     try { historyEntry = targetId ? await pb.readHistoryEntry(targetId) : null }
     finally { stop() }
     if (!isCurrent()) return { handled: false, historyApplied: false }
-    if (edited || !inputsCurrent()) throw new Error('读取期间当前输入已改变，作品配方尚未载入。请确认当前草稿后重试。')
-    if (!historyEntry) throw new Error('这条作品已不在作品册，请重新选择作品。')
+    if (edited || !inputsCurrent()) throw new Error(tComposablesPrompt('pdlInputsChangedRecipe'))
+    if (!historyEntry) throw new Error(tComposablesPrompt('pdlArtworkMissing'))
   }
   let handled = false, historyApplied = false
   const scenarioId = typeof q.scenario === 'string' ? q.scenario : ''
@@ -119,7 +120,7 @@ async function applyPromptDeepLink(q: Record<string, unknown>, deps: PromptDeepL
     if (scenario && act) {
       const cast = typeof q.cast === 'string' ? pb.popularCharacters.find(character => character.id === q.cast) : undefined
       const outfit = cast?.outfits.find(outfit => typeof q.outfit === 'string' ? outfit.id === q.outfit : outfit.default) || (typeof q.outfit === 'string' ? undefined : cast?.outfits[0])
-      if (typeof q.cast === 'string' && (!cast || !outfit)) { pb.flash('故事角色或衣装不可用，当前草稿已保留'); return { handled: false, historyApplied: false } }
+      if (typeof q.cast === 'string' && (!cast || !outfit)) { pb.flash(tComposablesPrompt('pdlStoryCharUnavailable')); return { handled: false, historyApplied: false } }
       if (pb.isPopular && !cast) deps.selectPopularSource('studio')
       pb.clearScene()
       const char: ScenarioCharacter = q.char === 'nene' || q.char === 'natsume' ? q.char : 'nene'
@@ -139,7 +140,7 @@ async function applyPromptDeepLink(q: Record<string, unknown>, deps: PromptDeepL
         pb.lastRecommendedSize = dim.replace('×', 'x')
         sdSize.value = pb.lastRecommendedSize
       }
-      pb.flash(`已载入剧本《${scenario.name}》第 ${act.n} 幕 ${act.title}，可调整后生成`)
+      pb.flash(tComposablesPrompt('pdlScenarioLoaded', { name: scenario.name, n: act.n, title: act.title }))
       handled = true
     }
   }
@@ -156,7 +157,7 @@ async function applyPromptDeepLink(q: Record<string, unknown>, deps: PromptDeepL
     if (target) {
       const blueprintId = typeof q.blueprint === 'string' && q.blueprint ? q.blueprint : null
       const outfit = typeof q.outfit === 'string' ? target.outfits.find(outfit => outfit.id === q.outfit) : target.outfits.find(o => o.default) || target.outfits[0]
-      if (!outfit) { pb.flash('所选衣装已更新，请重新选择；当前草稿已保留'); return { handled: false, historyApplied: false } }
+      if (!outfit) { pb.flash(tComposablesPrompt('pdlOutfitUpdated')); return { handled: false, historyApplied: false } }
       deps.selectPopularSource('popular')
       pb.setPopularSubject(target.id, outfit.id, blueprintId, { outfitExplicit: typeof q.outfit === 'string' })
       if (blueprintId) {
@@ -187,7 +188,7 @@ async function applyPromptDeepLink(q: Record<string, unknown>, deps: PromptDeepL
     handled = await deps.draftRecovery.restoreDraft(() => isCurrent() && !deps.generationBusy.value)
     if (!isCurrent()) return { handled: false, historyApplied: false }
   } else if (q.quick === '1' && !pb.story) {
-    pb.setStory('用一张画面来讲今天想画的故事')
+    pb.setStory(tComposablesPrompt('pdlDefaultStory'))
     handled = true
   }
   // An explicit scene-link mood wins over inferred scene defaults; saved snapshots keep their own mood.
@@ -199,7 +200,7 @@ async function applyPromptDeepLink(q: Record<string, unknown>, deps: PromptDeepL
     const artists = normalizeArtistStyleIds(q.artists.split(','))
     if (artists.length) {
       pb.setArtistStyleIds(artists)
-      pb.flash('已载入画师风格配方，可直接绘制或微调权重')
+      pb.flash(tComposablesPrompt('pdlArtistStyleLoaded'))
       handled = true
     }
   }
@@ -315,7 +316,7 @@ export function usePromptDeepLink(deps: PromptDeepLinkDeps) {
       catch (error) {
         if (isCurrent()) {
           failedQuery = query
-          deepLinkError.value = `链接中的角色场景未载入，未启动自动生成。${error instanceof Error ? error.message : '场景资料读取失败。'}`
+          deepLinkError.value = tComposablesPrompt('pdlLinkedSceneFailed', { reason: error instanceof Error ? error.message : tComposablesPrompt('pdlSceneDataReadFailed') })
         }
         return false
       }
@@ -325,7 +326,7 @@ export function usePromptDeepLink(deps: PromptDeepLinkDeps) {
     // Check before committing; its own synchronous scene writes are then allowed.
     if (!inputsCurrent()) {
       failedQuery = query
-      deepLinkError.value = '读取期间当前输入已改变，链接场景尚未载入。请确认当前草稿后重试。'
+      deepLinkError.value = tComposablesPrompt('pdlInputsChangedScene')
       return false
     }
     try {
@@ -342,7 +343,7 @@ export function usePromptDeepLink(deps: PromptDeepLinkDeps) {
     } catch (error) {
       if (isCurrent()) {
         failedQuery = query
-        deepLinkError.value = error instanceof Error ? error.message : '作品暂时无法读取，请重试。'
+        deepLinkError.value = error instanceof Error ? error.message : tComposablesPrompt('pdlArtworkReadFailed')
       }
       return false
     }
@@ -350,7 +351,7 @@ export function usePromptDeepLink(deps: PromptDeepLinkDeps) {
 
   async function retryDeepLink() {
     if (!failedQuery || retryingDeepLink.value || deps.generationBusy.value) return
-    if (!deps.draftRecovery.initialized) { pb.flash('画室仍在恢复草稿，请稍后重试载入场景'); return }
+    if (!deps.draftRecovery.initialized) { pb.flash(tComposablesPrompt('pdlDraftStillRestoring')); return }
     const query = failedQuery, entry = entryKey(), request = historyRequest
     const current = () => !disposed && entry === entryKey() && request === historyRequest && !deps.generationBusy.value
     let edited = false
@@ -360,13 +361,13 @@ export function usePromptDeepLink(deps: PromptDeepLinkDeps) {
     retryingDeepLink.value = true
     try {
       const confirmed = await confirmAction({
-        title: '重新载入链接中的场景？',
-        message: '载入成功会替换当前角色、场景及相关创作设置。当前草稿中的修改可能被覆盖；不会自动生成图片。',
-        confirmLabel: '重新载入场景', cancelLabel: '保留当前草稿',
+        title: tComposablesPrompt('pdlReloadSceneTitle'),
+        message: tComposablesPrompt('pdlReloadSceneMsg'),
+        confirmLabel: tComposablesPrompt('pdlReloadSceneConfirm'), cancelLabel: tComposablesPrompt('pdlKeepCurrentDraft'),
       })
       if (!confirmed || !current()) return
       const inputsCurrent = () => !edited && revision === deps.getSettingsRevision()
-      if (!inputsCurrent()) { deepLinkError.value = '当前输入已改变，链接场景尚未载入。请确认当前草稿后重试。'; return }
+      if (!inputsCurrent()) { deepLinkError.value = tComposablesPrompt('pdlInputsChangedNow'); return }
       // applyDeepLink takes ownership of the request; keep only entry/busy checks here.
       const active = () => entry === entryKey() && !deps.generationBusy.value
       if (await applyDeepLink(query, active, inputsCurrent)) await confirmAppliedSceneLink(query, active)

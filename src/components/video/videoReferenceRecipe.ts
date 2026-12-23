@@ -18,7 +18,7 @@ export const referenceViews = [
   { value: 'ref_design_side', get label() { return t('refViewDesignSide') } },
   { value: 'ref_design_back', get label() { return t('refViewDesignBack') } },
 ]
-export const REFERENCE_TAG = '视频参考图'
+export const REFERENCE_TAG = '视频参考图' // i18n-ignore: persisted gallery tag queried by referenceLibrary.ts and stored by useVideoReferenceRequest.ts
 export interface ReferenceIdentity {
   key: string; label: string; characterId: string; outfitId: string; viewId: string; provider: string
 }

@@ -1,4 +1,5 @@
 import type { DesktopCommands } from '../../../types/runtime.generated'
+import { tPlatformCore } from '../../i18n/platformCore.ts'
 
 /** Exact bundled application origins; a hostname substring never grants access. */
 const NATIVE_DESKTOP_ORIGINS: readonly string[] = Object.freeze([
@@ -16,7 +17,7 @@ interface DesktopHostApi {
   }
   window: { getCurrentWindow(): { label: string; startDragging(): Promise<void> } }
 }
-const eventUnavailable = () => Promise.reject(new Error('桌面通知通道不可用'))
+const eventUnavailable = () => Promise.reject(new Error(tPlatformCore('desktopEventUnavailable')))
 const unavailableEvents: DesktopHostApi['event'] = { listen: eventUnavailable, emit: eventUnavailable }
 export function hostApi(): DesktopHostApi | undefined {
   if (typeof window === 'undefined') return undefined
@@ -32,7 +33,7 @@ export function isDesktopHost(): boolean {
 // Kept private to desktop adapters; application consumers import named capabilities.
 export function invokeHost<T>(command: string, args?: Record<string, unknown>): Promise<T> {
   const host = hostApi()
-  return host ? (args === undefined ? host.core.invoke<T>(command) : host.core.invoke<T>(command, args)) : Promise.reject(new Error('桌面能力不可用'))
+  return host ? (args === undefined ? host.core.invoke<T>(command) : host.core.invoke<T>(command, args)) : Promise.reject(new Error(tPlatformCore('desktopUnavailable')))
 }
 
 export const invokeCommand: <K extends keyof DesktopCommands>(

@@ -31,6 +31,7 @@ import {
   applyMossStyleModifiers, atmosphereBoostTokens, drawingAtmosphereBoosts,
   drawingStyleEra, stripEraConflictingNegative, stripPromptConflictingNegative, styleEraTokens,
 } from '@/storage/styleEra'
+import { tComposablesPrompt } from '@/i18n/composablesPrompt'
 
 function layoutHash(input: string) {
   let hash = 2166136261
@@ -73,7 +74,7 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
     const { width, height } = state?.form ?? { width: 768, height: 1280 }
     const maxSize = state?.maxSize ?? 1536, alignment = state?.alignment ?? 16
     if (![width, height].every(n => Number.isInteger(n) && n >= 512 && n <= maxSize && n % alignment === 0)) {
-      throw new Error(`MOSS 画幅宽高需为 512–${maxSize} 内的 ${alignment} 倍数`)
+      throw new Error(tComposablesPrompt('ndMossSizeRule', { maxSize, alignment }))
     }
     return { width, height }
   }
@@ -108,7 +109,7 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
         error: '',
       }
     }
-    catch (cause) { return { raw: workspace.pb.visualDescription, prompt: '', negative: '', error: cause instanceof Error ? cause.message : '提示词尚未准备好' } }
+    catch (cause) { return { raw: workspace.pb.visualDescription, prompt: '', negative: '', error: cause instanceof Error ? cause.message : tComposablesPrompt('ndPromptNotReady') } }
   })
   const busy = computed(() => !!preparingSubmission.value || !!session.value && (session.value.busy.value || session.value.unresolved.value || session.value.importing.value || session.value.cancelling.value))
   const locked = computed(() => !session.value || session.value.locked.value)
@@ -165,11 +166,11 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
   }
   function applyMossLayout(value: string) {
     const state = session.value
-    if (mode.value !== 'moss' || !state || locked.value) throw new Error('当前无法修改布局')
+    if (mode.value !== 'moss' || !state || locked.value) throw new Error(tComposablesPrompt('ndCannotEditLayout'))
     const source = value.trim()
     if (source) {
       const { prompt } = compileMossLayout(source, mossCanvas(), true)
-      if (source.length > 12000 || prompt.length > 12000) throw new Error('布局提示词超过 12000 字符，请精简描述')
+      if (source.length > 12000 || prompt.length > 12000) throw new Error(tComposablesPrompt('ndLayoutPromptTooLong'))
     }
     state.form.mossLayout = source
     state.form.mossLayoutContext = source ? layoutContext.value : undefined
@@ -177,15 +178,15 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
   }
   const blocked = computed(() => {
     const state = session.value
-    if (!state?.ready.value) return state?.error.value || '正在恢复绘图参数…'
-    if (!pb.dataReady || mode.value === 'moss' && !workspace.draftReady.value) return '正在读取创作素材…'
-    if (mode.value === 'moss' && staleMossLayout.value) return '手工布局需要重排或清除'
+    if (!state?.ready.value) return state?.error.value || tComposablesPrompt('ndRestoringParams')
+    if (!pb.dataReady || mode.value === 'moss' && !workspace.draftReady.value) return tComposablesPrompt('ndLoadingAssets')
+    if (mode.value === 'moss' && staleMossLayout.value) return tComposablesPrompt('ndStaleLayout')
     if (recipe.value.error) return recipe.value.error
-    if (state.saving.value) return '正在保存作品…'
-    if (state.observing.value && !state.unresolved.value) return '正在读取原任务与结果…'
-    if (state.draftRecoveryNeeded.value) return '请先处理未恢复的模型草稿'
-    if (state.source.value || state.restoredInputMissing.value) return '原任务含图片输入，请在 Qwen 编辑窗口继续'
-    if (!recipe.value.raw.trim()) return '选择场景，或填写画面描述'
+    if (state.saving.value) return tComposablesPrompt('ndSavingArtwork')
+    if (state.observing.value && !state.unresolved.value) return tComposablesPrompt('ndReadingTask')
+    if (state.draftRecoveryNeeded.value) return tComposablesPrompt('ndHandleDraftFirst')
+    if (state.source.value || state.restoredInputMissing.value) return tComposablesPrompt('ndContinueInQwen')
+    if (!recipe.value.raw.trim()) return tComposablesPrompt('ndPickSceneOrDesc')
     if (state.issue.value.startsWith('填写画面描述')) return ''
     return state.issue.value
   })
@@ -214,12 +215,12 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
     const stopError = !state?.cancelling.value && phase === 'cancelling' && !preparation ? state?.error.value : ''
     let message = state?.taskText.value || state?.notice.value || ''
     if (preparation) {
-      if (preparation.signal.aborted) message = '正在停止准备…'
-      else message = coordinatingCast.value ? '正在协调角色动作与构图…' : '正在保存绘图草稿…'
-    } else if (phase === 'cancelling') message = stopError || '正在等待停止确认…'
-    else if (resultRead === 'reading') message = '已完成，正在读取成片…'
-    else if (resultRead === 'retry') message = '生成已结束，可重新读取原成片，不会重新生成'
-    else if (needsReview) message = state?.error.value || '任务状态待确认，可重新查询原请求'
+      if (preparation.signal.aborted) message = tComposablesPrompt('ndStoppingPrep')
+      else message = coordinatingCast.value ? tComposablesPrompt('ndCoordinatingCast') : tComposablesPrompt('ndSavingDraft')
+    } else if (phase === 'cancelling') message = stopError || tComposablesPrompt('ndWaitingStop')
+    else if (resultRead === 'reading') message = tComposablesPrompt('ndReadingOutput')
+    else if (resultRead === 'retry') message = tComposablesPrompt('ndReadAgainNoRegen')
+    else if (needsReview) message = state?.error.value || tComposablesPrompt('ndTaskNeedsReview')
     return { phase, message, progress: phase === 'running' && state?.progress.value != null ? state.progress.value / 100 : null,
       previewUrl: phase === 'running' ? task?.runtimeTask?.liveProgress?.previewDataUrl ?? task?.directPreviewUrl : null,
       needsReview, resultRead,
@@ -346,7 +347,7 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
         if (preparingSubmission.value === preparation) {
           preparingSubmission.value = null
           coordinatingCast.value = false
-          if (preparation.signal.aborted) pb.flash('已取消准备')
+          if (preparation.signal.aborted) pb.flash(tComposablesPrompt('ndPrepCancelled'))
         }
       }
       if (preparation.signal.aborted || session.value !== state || locked.value || blocked.value || draftKey() !== before) return
@@ -382,9 +383,9 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
   async function saveBeforeSwitch() {
     const state = session.value
     if (!state?.ready.value) return true
-    if (state.draftRecoveryNeeded.value) throw new Error('请先恢复草稿，或保留旧草稿并保存当前参数，再切换引擎')
-    if (state.restoredInputMissing.value) throw new Error('原图尚未恢复，请在「继续编辑原图」中恢复输入，或转为文生图后再切换引擎')
-    if (!await state.persistDraft()) throw new Error(state.draftFailed.value ? state.draftStatus.value : '当前参数尚未保存，请稍后重试切换引擎')
+    if (state.draftRecoveryNeeded.value) throw new Error(tComposablesPrompt('ndDraftRecoverySwitch'))
+    if (state.restoredInputMissing.value) throw new Error(tComposablesPrompt('ndRestoreInputSwitch'))
+    if (!await state.persistDraft()) throw new Error(state.draftFailed.value ? state.draftStatus.value : tComposablesPrompt('ndParamsUnsavedSwitch'))
     return true
   }
   onDeactivated(() => { active.value = false; dispose() })
@@ -405,7 +406,7 @@ export function useDrawingCanvas(workspace: ReturnType<typeof usePromptWorkspace
   const mossCompare = useCompareSnapshots<ResultSnapshot>({
     build: url => {
       const task = state.value?.result.value
-      if (!task || task.kind !== 'moss') throw new Error('MOSS 结果尚未就绪')
+      if (!task || task.kind !== 'moss') throw new Error(tComposablesPrompt('ndMossNotReady'))
       const input = { ...task.input, ...task.metadata }
       return {
         url,
@@ -415,7 +416,7 @@ export function useDrawingCanvas(workspace: ReturnType<typeof usePromptWorkspace
         styleLoraId: null, size: `${input.width}x${input.height}`,
         sampler: typeof input.sampler === 'string' ? input.sampler : '—',
         cfg: Number(input.cfg), steps: Number(input.steps),
-        hires: input.mossUpscaleScale === 1.5 || input.mossUpscaleScale === 2 ? `Remacri ×${input.mossUpscaleScale}` : '关',
+        hires: input.mossUpscaleScale === 1.5 || input.mossUpscaleScale === 2 ? `Remacri ×${input.mossUpscaleScale}` : tComposablesPrompt('ndSwitchOff'),
         at: new Date(task.createdAt).toLocaleTimeString(),
         archived: Boolean(state.value?.saved.value),
         archive: { kind: 'moss', task: structuredClone(task) },
@@ -460,7 +461,7 @@ export function useDrawingCanvas(workspace: ReturnType<typeof usePromptWorkspace
         await state.value.exportResult('save')
         if (state.value.saved.value) {
           mossCompare.markSideArchived('current')
-          workspace.pb.flash('「当前画面」已存入我的作品')
+          workspace.pb.flash(tComposablesPrompt('ndCurrentSaved'))
         }
       } finally {
         mossCompareSaving.value = { ...mossCompareSaving.value, current: false }
@@ -469,22 +470,22 @@ export function useDrawingCanvas(workspace: ReturnType<typeof usePromptWorkspace
     }
     const archive = snap.archive
     if (!archive || archive.kind !== 'moss') {
-      workspace.pb.flash('该画面缺少完整生成记录，可先下载原图')
+      workspace.pb.flash(tComposablesPrompt('ndMissingGenRecord'))
       return
     }
     mossCompareSaving.value = { ...mossCompareSaving.value, [side]: true }
     try {
       const response = await runtimeFetch(snap.url, { cache: 'no-store' })
-      if (!response.ok) throw new Error('无法读取对比画面')
+      if (!response.ok) throw new Error(tComposablesPrompt('ndCompareReadFailed'))
       const blob = await response.blob()
-      if (!blob.size) throw new Error('对比画面数据已失效')
+      if (!blob.size) throw new Error(tComposablesPrompt('ndCompareDataExpired'))
       const saved = await state.value.archiveSnapshot(archive.task, blob)
       usePromptHistoryStore().rememberArtwork(saved)
       mossCompare.markSideArchived(side, saved.id)
-      workspace.pb.flash(side === 'previous' ? '「上一张」已存入我的作品' : '「当前画面」已存入我的作品')
+      workspace.pb.flash(side === 'previous' ? tComposablesPrompt('ndPrevSaved') : tComposablesPrompt('ndCurrentSaved'))
     } catch (cause) {
       console.warn('[moss-compare-save]', cause)
-      workspace.pb.flash('入册未成功，请重试或下载原图')
+      workspace.pb.flash(tComposablesPrompt('ndArchiveFailedRetry'))
     } finally {
       mossCompareSaving.value = { ...mossCompareSaving.value, [side]: false }
     }
@@ -498,7 +499,7 @@ export function useDrawingCanvas(workspace: ReturnType<typeof usePromptWorkspace
     const normalized = Math.round(seed)
     state.value.form.seed = normalized
     state.value.randomSeed.value = false
-    workspace.pb.flash(`已锁定${side === 'previous' ? '上一张' : '当前'}种子 ${normalized}`)
+    workspace.pb.flash(side === 'previous' ? tComposablesPrompt('ndLockedPrevSeed', { seed: normalized }) : tComposablesPrompt('ndLockedCurrentSeed', { seed: normalized }))
   }
   return {
     ...workspace, native,
@@ -513,17 +514,17 @@ export function useDrawingCanvas(workspace: ReturnType<typeof usePromptWorkspace
     engineNeedsPreparation: computed(() => enabled.value && !!state.value?.modelsChecked.value
       && !state.value.statusError.value && !state.value.selected.value?.available),
     engineConnected: computed(() => enabled.value ? !!state.value?.selected.value?.available : workspace.animaState.value.online),
-    engineStatusText: computed(() => !enabled.value ? (native.prewarming.value ? '正在预热，可直接生成' : workspace.engineStatusText.value)
-      : !state.value?.modelsChecked.value ? '正在检查绘图模型…'
+    engineStatusText: computed(() => !enabled.value ? (native.prewarming.value ? tComposablesPrompt('ndPrewarmingReady') : workspace.engineStatusText.value)
+      : !state.value?.modelsChecked.value ? tComposablesPrompt('ndCheckingModels')
         : state.value?.statusError.value || state.value?.selected.value?.unavailableReason
-        || (native.prewarming.value ? '正在预热，可直接生成' : state.value?.selected.value?.available ? '绘图模型已就绪' : '原生模型待准备')),
+        || (native.prewarming.value ? tComposablesPrompt('ndPrewarmingReady') : state.value?.selected.value?.available ? tComposablesPrompt('ndModelReady') : tComposablesPrompt('ndNativeModelPending'))),
     generationBusy: computed(() => workspace.generationBusy.value || native.busy.value),
     generationError: computed(() => enabled.value ? state.value?.error.value || '' : workspace.generationError.value),
     generationStopped: computed(() => enabled.value ? state.value?.task.value?.status === 'cancelled' : workspace.generationStopped.value),
     generationPresentation: computed(() => enabled.value ? native.presentation.value : workspace.generationPresentation.value),
     preparedModelPending,
     generateBlockReason: computed(() => enabled.value ? native.blocked.value : preparedModelPending.value
-      ? '请先确认刚准备的绘图模型' : workspace.generateBlockReason.value),
+      ? tComposablesPrompt('ndConfirmPreparedModel') : workspace.generateBlockReason.value),
     genBarSize: computed({
       get: () => enabled.value ? native.size.value : workspace.genBarSize.value,
       set: value => { if (enabled.value) native.size.value = value; else workspace.genBarSize.value = value },

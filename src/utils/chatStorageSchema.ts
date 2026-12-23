@@ -2,6 +2,7 @@ import { isRecord as object } from './dataRecords.ts'
 import type { PersistedChatState } from './chatStorageCore'
 import type { ChatState, ChatMessage, ChatReplyVariant, ChatToolTraceEntry } from '@/composables/chat/chatStorageState'
 import type { CompanionDrawingDraft, CompanionChatImage } from '@/types/companion'
+import { tUtilsChatCompanion } from '../i18n/utilsChatCompanion.ts'
 
 type Settings = Omit<PersistedChatState['settings'], 'apiKey' | 'drafts' | 'volume' | 'live2dOutfit'>
 export type ChatPreferences = Settings & { version: 1; active: string }
@@ -13,7 +14,7 @@ export function parseChatPreferences(input: unknown): ChatPreferences {
     || flags.some(key => typeof value[key] !== 'boolean') || !['local', 'api', 'chatgpt', 'muse', 'strata'].includes(value.provider)
     || !value.live2dOutfits || typeof value.live2dOutfits !== 'object' || Array.isArray(value.live2dOutfits)
     || Object.values(value.live2dOutfits).some(value => typeof value !== 'string' || value.length > 80))
-    throw new Error('聊天偏好版本不兼容或内容损坏，原记录已保留')
+    throw new Error(tUtilsChatCompanion('chatPrefIncompatible'))
   // Secret fields are never part of this record, including restored/foreign input.
   return { ...Object.fromEntries(['version', ...texts, ...flags].map(key => [key, value[key as keyof ChatPreferences]])),
     live2dOutfits: { ...value.live2dOutfits } } as ChatPreferences

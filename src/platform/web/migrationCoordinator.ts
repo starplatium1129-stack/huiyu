@@ -4,6 +4,7 @@ import { kvPage } from './kvStore'
 import { assertMigrationArtworkSourcesReady, freezeMigrationSource, migrationRecoveryPending, WRITE_LOCK, WINDOW_LOCK,
   type MigrationCandidatePort, type MigrationSourceSnapshot, type MigrationSourceAck, type MigrationSourcePreparedAck } from './migrationBarrier'
 import { classifyMigrationKey, credentialFields, parseMigrationValue } from './migrationClassification'
+import { tPlatformRuntime } from '../../i18n/platformRuntime'
 
 function canonical(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(canonical)
@@ -48,15 +49,15 @@ async function createMigrationDirectoryBackup(directory: FileSystemDirectoryHand
   }
   async function verify(envelope: MigrationEnvelope) {
     const saved = JSON.parse(await (await (await backup.getFileHandle('manifest.json')).getFile()).text()) as MigrationEnvelope
-    if (JSON.stringify(saved) !== JSON.stringify(envelope)) throw new Error('迁移备份清单读回不一致。')
+    if (JSON.stringify(saved) !== JSON.stringify(envelope)) throw new Error(tPlatformRuntime('mcManifestMismatch'))
     for (const record of envelope.records) {
       const value: unknown = JSON.parse(await (await (await records.getFileHandle(`${record.id}.json`)).getFile()).text())
-      if (await migrationFingerprint(value) !== record.sha256) throw new Error('迁移备份记录读回校验失败。')
+      if (await migrationFingerprint(value) !== record.sha256) throw new Error(tPlatformRuntime('mcRecordMismatch'))
     }
     for (const entry of envelope.media) {
       const file = await (await media.getFileHandle(await migrationFingerprint(entry.alias))).getFile()
       const hash = await migrationSha(new Uint8Array(await file.arrayBuffer()))
-      if (file.size !== entry.bytes || hash !== entry.sha256) throw new Error('迁移备份原图读回校验失败。')
+      if (file.size !== entry.bytes || hash !== entry.sha256) throw new Error(tPlatformRuntime('mcMediaMismatch'))
     }
   }
   return {
@@ -76,11 +77,11 @@ async function readMigrationDirectoryBackup(directory: FileSystemDirectoryHandle
   return {
     envelope,
     async readRecord(id: string) {
-      if (!envelope.records.some(record => record.id === id)) throw new Error('记录不在迁移清单中。')
+      if (!envelope.records.some(record => record.id === id)) throw new Error(tPlatformRuntime('mcRecordMissing'))
       return JSON.parse(await (await (await records.getFileHandle(`${id}.json`)).getFile()).text()) as MigrationRecord
     },
     async readMedia(alias: string, offset: number) {
-      if (!envelope.media.some(entry => entry.alias === alias)) throw new Error('媒体不在迁移清单中。')
+      if (!envelope.media.some(entry => entry.alias === alias)) throw new Error(tPlatformRuntime('mcMediaMissing'))
       const file = await (await media.getFileHandle(await migrationFingerprint(alias))).getFile()
       return new Uint8Array(await file.slice(offset, offset + 1024 * 1024).arrayBuffer())
     },
@@ -93,7 +94,7 @@ async function exportMigrationSource(options: {
   migrateCredential?: (reference: string, secret: string) => Promise<boolean>
   consume: (envelope: MigrationEnvelope) => Promise<void>
 }): Promise<void> {
-  if (!options.sourceProfileId || location.origin !== options.expectedOrigin) throw new Error('来源 profile 或 origin 不匹配，不能迁移。')
+  if (!options.sourceProfileId || location.origin !== options.expectedOrigin) throw new Error(tPlatformRuntime('mcSourceMismatch'))
   return freezeMigrationSource(async snapshot => {
     const source: MigrationIdentity = { sourceProfileId: options.sourceProfileId, origin: location.origin, windowIds: snapshot.windowIds }
     const records: MigrationRecordManifest[] = [], media: MigrationEnvelope['media'] = [], blockers: string[] = []
@@ -190,7 +191,7 @@ async function exportMigrationSource(options: {
 async function importMigrationBackup(envelope: MigrationEnvelope, reader: MigrationBackupReader, candidate: MigrationCandidatePort,
   options: { signal?: AbortSignal; onProgress?: (phase: 'import' | 'verify', completed: number, total: number) => void } = {}): Promise<MigrationStatus> {
   const { fingerprint, ...unsigned } = envelope
-  if (await migrationFingerprint(unsigned) !== fingerprint || envelope.blockers.length) throw new Error('迁移备份指纹不一致或有未解决的来源问题。')
+  if (await migrationFingerprint(unsigned) !== fingerprint || envelope.blockers.length) throw new Error(tPlatformRuntime('mcFingerprintMismatch'))
   const migrationId = envelope.migrationId
   const request = <T>(command: Record<string, unknown>) => candidate.request<T>(command, options.signal)
   const started = await request<MigrationStatus>({ kind: 'migration.begin', operationId: `${migrationId}:begin`, envelope })
@@ -228,8 +229,8 @@ export async function freezeMigrationWindows<T>(work: (snapshot: MigrationSource
   mark(requestId: string): void; clear(requestId: string): void
 }>, signal?: AbortSignal): Promise<T> {
   return navigator.locks.request('huiyu:migration:coordinator', { ifAvailable: true }, async lock => {
-    if (!lock) throw new Error('另一窗口正在迁移。')
-    if (migrationRecoveryPending()) throw new Error('上次激活结果尚未确认，请先执行只读核对。')
+    if (!lock) throw new Error(tPlatformRuntime('mcOtherWindowMigrating'))
+    if (migrationRecoveryPending()) throw new Error(tPlatformRuntime('mcPrevActivationPending'))
     return freeze()
   })
   async function freeze(): Promise<T> {
@@ -242,12 +243,12 @@ export async function freezeMigrationWindows<T>(work: (snapshot: MigrationSource
       await new Promise<void>((resolve, reject) => {
         const prepared = new Set<string>()
         let settled = false
-        const timeout = setTimeout(() => finish(new Error('有窗口尚未保存当前草稿，迁移未开始。')), 6000)
-        const abort = () => finish(signal?.reason || new Error('迁移已取消。'))
+        const timeout = setTimeout(() => finish(new Error(tPlatformRuntime('mcWindowUnsavedDraft'))), 6000)
+        const abort = () => finish(signal?.reason || new Error(tPlatformRuntime('mcCancelled')))
         const onMessage = (event: MessageEvent<MigrationSourcePreparedAck>) => {
           const ack = event.data
           if (ack.type !== 'prepared' || ack.requestId !== requestId || !expected.has(ack.windowId)) return
-          if (ack.ok !== true) { finish(new Error('有窗口尚未保存当前草稿或仍在操作，迁移未开始。')); return }
+          if (ack.ok !== true) { finish(new Error(tPlatformRuntime('mcWindowBusyOrUnsaved'))); return }
           prepared.add(ack.windowId)
           if (prepared.size === expected.size) finish()
         }
@@ -273,20 +274,20 @@ export async function freezeMigrationWindows<T>(work: (snapshot: MigrationSource
       source.channel.postMessage({ type: 'release', requestId })
     }
     async function snapshot(): Promise<T> {
-      if (!source.seal(requestId)) throw new Error('当前窗口尚未完成资料保存，迁移未开始。')
+      if (!source.seal(requestId)) throw new Error(tPlatformRuntime('mcCurrentUnsaved'))
       assertMigrationArtworkSourcesReady()
-      if (source.isBusy()) throw new Error('仍有生成或保存任务，请待任务安全结束后再迁移。')
+      if (source.isBusy()) throw new Error(tPlatformRuntime('mcPendingTasks'))
       const sessions: MigrationSourceSnapshot['sessions'] = { [source.windowId]: source.sessionSnapshot() }
       await new Promise<void>((resolve, reject) => {
-        const timeout = setTimeout(() => finish(new Error('有窗口未确认维护，迁移未开始。')), 5000)
-        const abort = () => finish(signal?.reason || new Error('迁移已取消。'))
+        const timeout = setTimeout(() => finish(new Error(tPlatformRuntime('mcWindowUnack'))), 5000)
+        const abort = () => finish(signal?.reason || new Error(tPlatformRuntime('mcCancelled')))
         const onMessage = (event: MessageEvent<MigrationSourceAck>) => {
           const ack = event.data
           if (ack.type !== 'ack' || ack.requestId !== requestId || !expected.has(ack.windowId)) return
-          if (ack.prepared !== true) { finish(new Error('其他窗口尚未完成草稿保存。请重新打开该窗口后再迁移。')); return }
-          if (typeof ack.pendingArtwork !== 'boolean') { finish(new Error('其他窗口尚未确认未入册成片是否落稳。请先入册，或下载原图后明确清除，重新打开该窗口后再迁移。')); return }
-          if (ack.pendingArtwork) { finish(new Error('其他窗口仍有生成任务或未落稳的成片。请等待生成结束并入册，或下载原图后明确清除，再迁移。')); return }
-          if (ack.busy) { finish(new Error('其他窗口仍有进行中的任务。')); return }
+          if (ack.prepared !== true) { finish(new Error(tPlatformRuntime('mcOtherUnsavedDraft'))); return }
+          if (typeof ack.pendingArtwork !== 'boolean') { finish(new Error(tPlatformRuntime('mcOtherUnsettledResult'))); return }
+          if (ack.pendingArtwork) { finish(new Error(tPlatformRuntime('mcOtherPendingTasks'))); return }
+          if (ack.busy) { finish(new Error(tPlatformRuntime('mcOtherRunningTasks'))); return }
           sessions[ack.windowId] = ack.session
           if (Object.keys(sessions).length === expected.size) finish()
         }
@@ -301,7 +302,7 @@ export async function freezeMigrationWindows<T>(work: (snapshot: MigrationSource
       })
       const now = await navigator.locks.query()
       const live = [...(now.held || []), ...(now.pending || [])].map(item => item.name || '').filter(name => name.startsWith(WINDOW_LOCK)).map(name => name.slice(WINDOW_LOCK.length))
-      if (live.some(id => !expected.has(id))) throw new Error('维护期间打开了新窗口，请重新盘点。')
+      if (live.some(id => !expected.has(id))) throw new Error(tPlatformRuntime('mcNewWindowOpened'))
       signal?.throwIfAborted()
       return work({ windowIds: [...expected].sort(), sessions })
     }
@@ -333,9 +334,9 @@ export async function migrateProfileToCandidate(options: {
   await exportMigrationSource({ sourceProfileId: options.sourceProfileId, expectedOrigin: options.expectedOrigin,
     signal: options.signal, sink, target: { workspaceId: candidate.workspaceId }, migrateCredential: options.migrateCredential,
     consume: async envelope => {
-      if (envelope.blockers.length) throw new Error('来源包含未分类资料或未迁移凭据，已保留独立备份，尚未激活。')
+      if (envelope.blockers.length) throw new Error(tPlatformRuntime('mcUnclassifiedSource'))
       const status = await importMigrationBackup(envelope, sink, candidate, options)
-      if (status.state !== 'verified' || status.blockers.length) throw new Error('迁移校验发现缺失或冲突，来源与备份已保留，尚未激活。')
+      if (status.state !== 'verified' || status.blockers.length) throw new Error(tPlatformRuntime('mcVerifyFailed'))
       options.signal?.throwIfAborted()
       await options.activate?.(status)
     },
@@ -346,21 +347,21 @@ export async function migrateProfileToCandidate(options: {
 async function resumeProfileMigration(options: Parameters<typeof migrateProfileToCandidate>[0]) {
   const reader = await readMigrationDirectoryBackup(options.backupDirectory)
   const { fingerprint, ...unsigned } = reader.envelope
-  if (await migrationFingerprint(unsigned) !== fingerprint || reader.envelope.blockers.length) throw new Error('迁移备份指纹不一致或有未解决的来源问题。')
+  if (await migrationFingerprint(unsigned) !== fingerprint || reader.envelope.blockers.length) throw new Error(tPlatformRuntime('mcFingerprintMismatch'))
   const sourceSnapshot = ({ source, records, media, credentials }: MigrationEnvelope) => ({ source, records, media, credentials })
   await exportMigrationSource({ sourceProfileId: options.sourceProfileId, expectedOrigin: options.expectedOrigin,
     signal: options.signal, migrateCredential: options.migrateCredential,
     sink: { record: async () => {}, media: async () => {}, manifest: async () => {}, verify: async () => {} },
     consume: async current => {
       if (current.blockers.length || await migrationFingerprint(sourceSnapshot(current)) !== await migrationFingerprint(sourceSnapshot(reader.envelope))) {
-        throw new Error('来源已变化，不能把旧检查点套用到新资料；已保留旧备份与候选，请重新选择“迁移至本机工作区”建立新候选。')
+        throw new Error(tPlatformRuntime('mcSourceChangedNewCandidate'))
       }
       options.signal?.throwIfAborted()
       assertMigrationArtworkSourcesReady()
       const candidate = await options.prepareCandidate({ mode: 'resume', workspaceId: reader.envelope.target?.workspaceId,
         migrationId: reader.envelope.migrationId, expectedFingerprint: reader.envelope.fingerprint })
       const status = await importMigrationBackup(reader.envelope, reader, candidate, options)
-      if (status.state !== 'verified' || status.blockers.length) throw new Error('迁移副本尚未通过完整性校验。')
+      if (status.state !== 'verified' || status.blockers.length) throw new Error(tPlatformRuntime('mcCopyIntegrityFailed'))
       options.signal?.throwIfAborted()
       await options.activate?.(status)
     },

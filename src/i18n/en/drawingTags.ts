@@ -15,7 +15,7 @@ export default {
   searchOutfits: "Search outfits",
   searchTags: "Search tags",
   outfitPlaceholder: "Search outfits, characters, or tags…",
-  tagPlaceholder: "Search Chinese meanings, English tags, or aliases…",
+  tagPlaceholder: "Search meanings, English tags, or aliases…",
   manualTags: "Custom tags",
   categories: "Tag and outfit categories",
   noMatches: "No tags match. Try another keyword or category.",

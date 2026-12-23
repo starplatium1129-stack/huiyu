@@ -7,6 +7,7 @@ import type {
   VideoShotSize, VideoStoryboard, CreateVideoBatchInput, VideoQuality,
 } from './videoApi'
 import { ApiClientError } from './client'
+import { tApiVideo } from '../i18n/apiVideo'
 import type { TaskRecord, TaskSummary } from '../../types/tasks'
 import {
   getRuntimeTask, getRuntimeTaskSummary, runtimeResultPath, taskMessage, hasRuntimeTasks,
@@ -94,8 +95,8 @@ export function isVideoStatusEnvelope(value: unknown): boolean {
     && isRecord(value.t8) && typeof value.t8.available === 'boolean' && isText(value.t8.reason)
 }
 
-const attentionBackends = { sdpa: 'SDPA', slicedSdpa: '分块 SDPA', flash2: 'FlashAttention 2', sage: 'SageAttention',
-  'h3-sol': 'Sol-Attn', 'h3-sla': 'Turbo-SLA', 'h3-fused': 'Fused Turbo 稀疏注意力' } as const
+const attentionBackends = { sdpa: 'SDPA', get slicedSdpa() { return tApiVideo('attnSlicedSdpa') }, flash2: 'FlashAttention 2', sage: 'SageAttention',
+  'h3-sol': 'Sol-Attn', 'h3-sla': 'Turbo-SLA', get 'h3-fused'() { return tApiVideo('attnH3Fused') } } as const
 
 function videoJobExecution(provider: string, status: string, metadata: unknown): VideoJob['execution'] {
   if (provider !== 'native' || status !== 'succeeded' || !isRecord(metadata) || !isRecord(metadata.nativeRuntime)) return
@@ -113,15 +114,15 @@ function videoJobExecution(provider: string, status: string, metadata: unknown):
   }
   const runtime = metadata.nativeRuntime
   const dwd = runtime.h3Decoder === 'dwd' && runtime.h3Sampler === 'pi-flow-v2' && runtime.h3Steps === 2
-  const decoder = dwd ? 'pi-H3 DWD · 2 步' : runtime.h3Decoder === 'lightvae-lite-fp16' ? 'LightVAE'
-    : runtime.h3Decoder === 'original' ? 'H3 原版' : undefined
+  const decoder = dwd ? tApiVideo('decoderDwd2Step') : runtime.h3Decoder === 'lightvae-lite-fp16' ? 'LightVAE'
+    : runtime.h3Decoder === 'original' ? tApiVideo('decoderOriginal') : undefined
   return { device: { cuda: 'CUDA', rocm: 'ROCm', xpu: 'XPU' }[device], attention, encoder, decoder,
     ...(dwd && isFiniteNumber(runtime.h3DwdDecodeMs) && runtime.h3DwdDecodeMs >= 0 ? { dwdDecodeMs: runtime.h3DwdDecodeMs } : {}) }
 }
 export function videoJobResponse(value: unknown, expectedId?: string): { ok: true; job: VideoJob } {
-  if (!isRecord(value) || value.ok !== true || !isVideoJob(value.job)) throw new ApiClientError('视频任务响应无效，请重新核对原请求。', { kind: 'invalid-response' })
+  if (!isRecord(value) || value.ok !== true || !isVideoJob(value.job)) throw new ApiClientError(tApiVideo('videoJobInvalid'), { kind: 'invalid-response' })
   const job = value.job
-  if (expectedId && job.id !== expectedId) throw new ApiClientError('视频任务编号与原请求不符。', { kind: 'invalid-response' })
+  if (expectedId && job.id !== expectedId) throw new ApiClientError(tApiVideo('videoJobIdMismatch'), { kind: 'invalid-response' })
   const upstreamSettled = job.upstreamSettled === true, unknown = job.unknown !== false
   const terminal = ['succeeded', 'failed', 'cancelled'].includes(job.status)
   return { ok: true, job: { ...job, upstreamSettled, unknown,
@@ -198,9 +199,9 @@ function isVideoBatchResponse(value: unknown): boolean {
   return isRecord(value) && value.ok === true && isVideoBatch(value.batch)
 }
 export function videoBatchResponse(value: unknown, expectedId?: string): { ok: true; batch: VideoBatch } {
-  if (!isRecord(value) || !isVideoBatchResponse(value)) throw new ApiClientError('分镜任务响应无效，请重新核对原请求。', { kind: 'invalid-response' })
+  if (!isRecord(value) || !isVideoBatchResponse(value)) throw new ApiClientError(tApiVideo('videoBatchInvalid'), { kind: 'invalid-response' })
   const batch = value.batch as VideoBatch
-  if (expectedId && batch.id !== expectedId) throw new ApiClientError('分镜任务编号与原请求不符。', { kind: 'invalid-response' })
+  if (expectedId && batch.id !== expectedId) throw new ApiClientError(tApiVideo('videoBatchIdMismatch'), { kind: 'invalid-response' })
   const upstreamSettled = batch.upstreamSettled === true, unknown = batch.unknown !== false
   return { ok: true, batch: { ...batch, shots: batch.shots.map(shot => ({ ...shot,
     execution: videoJobExecution('native', shot.status, shot) })), progress: { ...batch.progress },
@@ -325,7 +326,7 @@ export function taskVideoBatch(task: TaskRecord): VideoBatch {
   const input = task.input
   const entries = task.checkpoint?.shots ?? input.shots
   if (!isShotList(entries)) {
-    throw new ApiClientError('分镜列表为空或超出 30 镜，请在任务中心核对原任务。', { kind: 'invalid-response' })
+    throw new ApiClientError(tApiVideo('shotListInvalid'), { kind: 'invalid-response' })
   }
   const { unknown, needsReview, resultDiscarded } = runtimeVideoState(task)
   const shots = entries.map((value, position): VideoBatchShot => {
@@ -336,7 +337,7 @@ export function taskVideoBatch(task: TaskRecord): VideoBatch {
       prompt: text(shot.originalPrompt || shot.prompt), dialogue: text(shot.dialogue) || null,
       shotSize: (text(shot.shotSize) || null) as VideoBatchShot['shotSize'], camera: text(shot.camera) as VideoDefaults['camera'], motion: text(shot.motion) as VideoDefaults['motion'],
       duration: number(shot.duration), seed: number(shot.seed), attempts: number(item.attempts),
-      error: item.errorCode ? '镜头需要核对，可在任务中心查看。' : null, code: text(item.errorCode) || null,
+      error: item.errorCode ? tApiVideo('shotNeedsReview') : null, code: text(item.errorCode) || null,
       resultAvailable: result, resultUrl: result ? runtimeResultPath(task, position) : null }
   })
   const concatAvailable = !resultDiscarded && task.resultRefs.some(ref => ref.index === shots.length)
@@ -355,15 +356,15 @@ export async function prepareRuntimeVideoRetry(id: string, indices: number[], si
   const task = await getRuntimeTask(id, signal)
   signal?.throwIfAborted()
   assertRuntimeTaskSession(task)
-  if (task.deliveryState === 'discarded') throw new Error('原分镜已移出收件箱，请从草稿新建批次。')
+  if (task.deliveryState === 'discarded') throw new Error(tApiVideo('batchDiscarded'))
   if (task.kind !== 'batch' || !task.upstreamSettled || runtimeVideoState(task).needsReview)
-    throw new Error('原分镜尚未确认结束，请先在任务中心核对。')
+    throw new Error(tApiVideo('batchNotSettled'))
   const entries = task.checkpoint?.shots as Array<{ input: Record<string, unknown>; status: string }> | undefined
   if (!indices.length || new Set(indices).size !== indices.length || indices.some(index => !Number.isSafeInteger(index) || index < 1 || !entries?.[index - 1]))
-    throw new Error('重抽镜头编号无效，请重新读取原分镜。')
+    throw new Error(tApiVideo('retryIndexInvalid'))
   const shots = indices.map(index => {
     const source = entries![index - 1]
-    if (!['failed', 'cancelled'].includes(source.status)) throw new Error('仅能重新生成已确认失败或取消的镜头。')
+    if (!['failed', 'cancelled'].includes(source.status)) throw new Error(tApiVideo('retryOnlyFailed'))
     const input = source.input
     return { prompt: text(input.originalPrompt || input.prompt), seed: number(input.seed), duration: number(input.duration) as VideoDefaults['duration'],
       camera: text(input.camera) as VideoDefaults['camera'], motion: text(input.motion) as VideoDefaults['motion'],
@@ -385,30 +386,30 @@ interface RetrySource { batchId: string; indices: number[] }
 function retrySource(draft: TaskRequestDraft): RetrySource | null {
   const value = draft.details?.retrySource
   if (value === undefined) return null
-  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('原重抽来源无效，已保留请求身份')
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error(tApiVideo('retrySourceInvalid'))
   const source = value as Partial<RetrySource>
   if (draft.kind !== 'batch' || typeof source.batchId !== 'string' || !source.batchId
     || !Array.isArray(source.indices) || !source.indices.length || new Set(source.indices).size !== source.indices.length
-    || source.indices.some(index => !Number.isSafeInteger(index) || index < 1)) throw new Error('原重抽镜头编号无效，已保留请求身份')
+    || source.indices.some(index => !Number.isSafeInteger(index) || index < 1)) throw new Error(tApiVideo('retryIndicesInvalid'))
   return { batchId: source.batchId, indices: [...source.indices] }
 }
 function assertVideoRequest(draft: TaskRequestDraft) {
   assertRequestOwner(draft, hasRuntimeTasks())
-  if (draft.kind !== 'video' && draft.kind !== 'batch') throw new Error('原请求不是视频任务，已停止操作')
+  if (draft.kind !== 'video' && draft.kind !== 'batch') throw new Error(tApiVideo('notVideoRequest'))
 }
 function checkResult(draft: TaskRequestDraft, result: VideoRequestResult): VideoRequestResult {
   assertVideoRequest(draft)
   if (draft.taskId && draft.taskId !== result.id)
-    throw new ApiClientError('视频接收编号与原请求不符，请核对原任务。', { kind: 'invalid-response' })
+    throw new ApiClientError(tApiVideo('videoAcceptIdMismatch'), { kind: 'invalid-response' })
   return result
 }
 function runtimeResult(draft: TaskRequestDraft, task: TaskRecord): VideoRequestResult {
-  if (task.requestKey !== draft.key || task.kind !== draft.kind) throw new Error('视频接收记录与原请求不符')
+  if (task.requestKey !== draft.key || task.kind !== draft.kind) throw new Error(tApiVideo('videoAcceptMismatch'))
   const source = retrySource(draft)
   if (source) {
     const context = task.metadata.context as Record<string, unknown> | undefined
     if (context?.retriedTaskId !== source.batchId || JSON.stringify(context.stepIndices) !== JSON.stringify(source.indices.map(index => index - 1)))
-      throw new Error('重抽接收记录与原镜头不符，请在任务中心核对')
+      throw new Error(tApiVideo('retryAcceptMismatch'))
   }
   const result = checkResult(draft, draft.kind === 'video' ? taskVideoJob(task) : taskVideoBatch(task))
   if ('shots' in result && !source && task.status === 'running' && task.cancelRequestedAt === null
@@ -435,7 +436,7 @@ export async function acceptVideoRequest(draft: TaskRequestDraft, options: {
   if (draft.transport === 'direct') return acceptDirectGenerationRequest(directRequest(draft), options)
   const task = options.resume ? await getRuntimeTaskByKey(draft.key, options.signal)
     : await submitRuntimeTask(draft.kind as 'video' | 'batch', draft.input, draft.key, draft.context, options)
-  if (!task) throw new Error('原视频接收状态尚未确认，请再次查询原请求；不会重新提交。')
+  if (!task) throw new Error(tApiVideo('videoAcceptUnknown'))
   return runtimeResult(draft, task)
 }
 /** A missing task ID still permits cancellation of the original saved identity. */

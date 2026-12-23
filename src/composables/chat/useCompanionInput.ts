@@ -3,6 +3,7 @@ import { inject, onMounted, onUnmounted, provide, type InjectionKey } from 'vue'
 import { companionWindow, getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import { getDesktopWindowRole } from '@/platform/desktop/runtime'
 import type { CompanionAlphaMask, CompanionReadyKind, CompanionRect } from '@/types/desktop'
+import { tShellUtils } from '@/i18n/shellUtils'
 
 const inputKey: InjectionKey<ReturnType<typeof createInput>> = Symbol('companion-input')
 const panelsSelector = 'dialog[open], [data-companion-interactive], .orbit-wheel, .orbit-selection, .orbit-option, .orbit-feedback, [data-reka-popper-content-wrapper], .studio-select-content[data-state="open"]'
@@ -215,7 +216,7 @@ async function readPortraitAlpha(image: HTMLImageElement, draw: (source: CanvasI
   const url = new URL(image.currentSrc, location.href)
   if (image.crossOrigin || url.origin === location.origin || url.protocol === 'data:') return draw(image)
   const response = await browserFetch(url, { signal: AbortSignal.any([signal, AbortSignal.timeout(4000)]) })
-  if (!response.ok) throw new Error('桌宠立绘暂不可用')
+  if (!response.ok) throw new Error(tShellUtils('companionSpriteUnavailable'))
   const bitmap = await createImageBitmap(await response.blob())
   try { signal.throwIfAborted(); return draw(bitmap) }
   finally { bitmap.close() }
@@ -229,7 +230,7 @@ function drawAlpha(canvas: HTMLCanvasElement, source: CanvasImageSource, element
   if (canvas.width !== maskWidth) canvas.width = maskWidth
   if (canvas.height !== maskHeight) canvas.height = maskHeight
   const context = canvas.getContext('2d', { willReadFrequently: true })
-  if (!context) throw new Error('桌宠立绘透明度不可读')
+  if (!context) throw new Error(tShellUtils('companionAlphaUnreadable'))
   const style = getComputedStyle(element)
   const sourceWidth = element instanceof HTMLImageElement ? element.naturalWidth : element.width
   const sourceHeight = element instanceof HTMLImageElement ? element.naturalHeight : element.height

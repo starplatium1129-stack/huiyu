@@ -1,4 +1,5 @@
 import { endfieldAnimaBinding } from '@/utils/loraCatalog'
+import { tUtilsDrawing } from '../i18n/utilsDrawing.ts'
 
 type ManagedDrawEngine = 'sd' | 'anima' | 'krea2'
 type ManagedPromptFormat = 'danbooru' | 'anima-tags' | 'natural-language'
@@ -30,12 +31,12 @@ const STUDIO_LORA = Object.freeze({
   nene: Object.freeze({
     loraId: 'L_NENE_V21_ANIMA',
     generationCharacter: 'nene' as const,
-    label: '宁宁 V21',
+    get label() { return tUtilsDrawing('routeNeneV21') },
   }),
   natsume: Object.freeze({
     loraId: 'L_NAT_V21_ANIMA',
     generationCharacter: 'natsume' as const,
-    label: '夏目 V21',
+    get label() { return tUtilsDrawing('routeNatsumeV21') },
   }),
 })
 
@@ -56,12 +57,12 @@ export function recommendDrawingRoute(input: DrawingRouteInput): DrawingRouteRec
         loraId: '',
         generationCharacter: null,
         promptFormat: 'natural-language',
-        title: '热门角色细节增强路线',
-        summary: 'Krea 2 · 社区增强链路 · 细节补丁与锐化',
+        title: tUtilsDrawing('routePopularKreaTitle'),
+        summary: tUtilsDrawing('routePopularKreaSummary'),
         reasons: [
-          '按角色资料使用推荐底模，系统自动整理为自然语言画面描述',
-          '启用社区验证的 Krea2T-Enhancer 细节补丁与 RCAS 锐化',
-          'er_sde 配 8 步 Turbo，实测出图速度与原标准链路持平',
+          tUtilsDrawing('routePopularKreaR1'),
+          tUtilsDrawing('routePopularKreaR2'),
+          tUtilsDrawing('routePopularKreaR3'),
         ],
         experimental: true,
       }
@@ -74,11 +75,11 @@ export function recommendDrawingRoute(input: DrawingRouteInput): DrawingRouteRec
       loraId: binding?.loraId ?? '',
       generationCharacter: null,
       promptFormat: 'anima-tags',
-      title: binding ? '角色 LoRA 高质路线' : '热门角色通用高质路线',
-      summary: `MiaoMiao Harem v1.6 · 模型原生标签 · ${binding ? '角色专属 LoRA' : '无角色 LoRA'}`,
+      title: binding ? tUtilsDrawing('routePopularAnimaLoraTitle') : tUtilsDrawing('routePopularAnimaGeneralTitle'),
+      summary: binding ? tUtilsDrawing('routePopularAnimaLoraSummary') : tUtilsDrawing('routePopularAnimaNoLoraSummary'),
       reasons: [
-        binding ? '自动采用当前角色绑定的 LoRA' : '热门角色不混入宁宁或夏目的 LoRA',
-        '身份、服装和场景蓝图由系统组合',
+        binding ? tUtilsDrawing('routePopularAnimaLoraR1') : tUtilsDrawing('routePopularAnimaNoLoraR1'),
+        tUtilsDrawing('routePopularAnimaR2'),
       ],
       experimental: false,
     }
@@ -87,9 +88,9 @@ export function recommendDrawingRoute(input: DrawingRouteInput): DrawingRouteRec
   if (input.character === 'none') {
     return {
       id: 'unbound-anima', engine: 'anima', modelId: animaModelId, loraId: '',
-      generationCharacter: null, promptFormat: 'anima-tags', title: '自由画面',
-      summary: '不绑定角色 · 保留参考图内容',
-      reasons: ['不加载角色 LoRA，不添加角色与服装设定', '反推词条保留人物、人数、服装和背景'],
+      generationCharacter: null, promptFormat: 'anima-tags', title: tUtilsDrawing('routeFreeTitle'),
+      summary: tUtilsDrawing('routeFreeSummary'),
+      reasons: [tUtilsDrawing('routeFreeR1'), tUtilsDrawing('routeFreeR2')],
       experimental: false,
     }
   }
@@ -101,11 +102,11 @@ export function recommendDrawingRoute(input: DrawingRouteInput): DrawingRouteRec
       loraId: '',
       generationCharacter: null,
       promptFormat: 'danbooru',
-      title: '旧双人配方',
-      summary: 'WAI v17 · Danbooru 标签 · 宁宁/夏目双 LoRA',
+      title: tUtilsDrawing('routeDualTitle'),
+      summary: tUtilsDrawing('routeDualSummary'),
       reasons: [
-        '双角色身份需要同时加载两套 LoRA',
-        '可查看已有双人作品并沿用画风、镜头与提示词',
+        tUtilsDrawing('routeDualR1'),
+        tUtilsDrawing('routeDualR2'),
       ],
       experimental: false,
     }
@@ -120,19 +121,19 @@ export function recommendDrawingRoute(input: DrawingRouteInput): DrawingRouteRec
     loraId: useLora ? studio.loraId : '',
     generationCharacter: studio.generationCharacter,
     promptFormat: 'anima-tags',
-    title: '角色高质量路线',
-    summary: `MiaoMiao Harem v1.6 · ${useLora ? studio.label : '无角色 LoRA'} · 模型原生标签`,
+    title: tUtilsDrawing('routeSingleTitle'),
+    summary: tUtilsDrawing('routeSingleSummary', { lora: useLora ? studio.label : tUtilsDrawing('routeNoLora') }),
     reasons: [
-      useLora ? '优先使用当前角色已验证的高质量 LoRA' : '通过角色与作品标签描述人物身份',
-      '采用 MiaoMiao v1.6 对应的模型 profile 与角色设定',
-      '底模、Prompt 结构和稳定参数自动保持一致',
+      useLora ? tUtilsDrawing('routeSingleLoraR1') : tUtilsDrawing('routeSingleNoLoraR1'),
+      tUtilsDrawing('routeSingleR2'),
+      tUtilsDrawing('routeSingleR3'),
     ],
     experimental: false,
   }
 }
 
 export function promptFormatLabel(format: ManagedPromptFormat): string {
-  if (format === 'danbooru') return 'Danbooru 标签'
-  if (format === 'natural-language') return '自然语言画面描述'
-  return 'Anima 模型原生标签'
+  if (format === 'danbooru') return tUtilsDrawing('promptFormatDanbooru')
+  if (format === 'natural-language') return tUtilsDrawing('promptFormatNatural')
+  return tUtilsDrawing('promptFormatAnima')
 }

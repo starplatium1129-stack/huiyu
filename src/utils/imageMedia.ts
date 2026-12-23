@@ -1,5 +1,6 @@
 import { resolveRuntimeUrl, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { abortableTask } from './abortableTask'
+import { tUtilsDrawing } from '../i18n/utilsDrawing.ts'
 
 export function imageFormat(buffer: ArrayBuffer): { ext: string; mime: string } {
   if (isPng(buffer)) return { ext: 'png', mime: 'image/png' }
@@ -10,7 +11,7 @@ export function imageFormat(buffer: ArrayBuffer): { ext: string; mime: string } 
   if (/^GIF8[79]a/.test(text)) return { ext: 'gif', mime: 'image/gif' }
   if (text.startsWith('BM')) return { ext: 'bmp', mime: 'image/bmp' }
   if (text.slice(4, 8) === 'ftyp' && /^avi[fs]$/.test(text.slice(8, 12))) return { ext: 'avif', mime: 'image/avif' }
-  throw new Error('原图格式无法识别，请重新导入有效图片')
+  throw new Error(tUtilsDrawing('imgMediaFormatUnknown'))
 }
 
 /** Apply a detected MIME, or repair absent metadata, without changing image bytes. */

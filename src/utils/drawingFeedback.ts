@@ -1,4 +1,5 @@
 import { isSamplerPreview } from './samplerPreview.ts'
+import { tDrawingFeedback, type DrawingFeedbackMessageKey } from '../i18n/drawingFeedback.ts'
 export const DRAWING_HOVER_GRACE_MS = 200
 export const DRAWING_PREVIEW_DECODE_TIMEOUT_MS = 1200
 export const DRAWING_RESULT_WAIT_DELAY_MS = 120
@@ -23,15 +24,15 @@ const STATUS_RANK: Record<string, number> = {
   failed: 4,
 }
 
-const STAGE_LABEL: Record<string, string> = {
-  queued: '正在排队…',
-  preparing: '正在准备绘图…',
-  loading: '正在加载模型…',
-  encoding: '正在理解提示词…',
-  sampling: '正在绘制…',
-  decoding: '正在解码高清画面…',
-  saving: '正在保存成片…',
-  presenting: '正在呈现画面…',
+const STAGE_LABEL_KEY: Record<string, DrawingFeedbackMessageKey> = {
+  queued: 'stageQueued',
+  preparing: 'stagePreparing',
+  loading: 'stageLoading',
+  encoding: 'stageEncoding',
+  sampling: 'stageSampling',
+  decoding: 'stageDecoding',
+  saving: 'stageSaving',
+  presenting: 'stagePresenting',
 }
 
 export function drawingStageRank(node: string | null | undefined): number {
@@ -79,9 +80,9 @@ export function isStaleDrawingUpdate(
 
 /** Crisp stage-specific information scent when backend progressText is omitted. */
 export function drawingStageLabel(currentNode: string | null | undefined, status?: string | null): string {
-  if (status === 'cancelling') return '取消中…'
-  if (typeof currentNode === 'string' && STAGE_LABEL[currentNode]) return STAGE_LABEL[currentNode]
-  return status === 'queued' ? '正在排队…' : '正在绘制…'
+  if (status === 'cancelling') return tDrawingFeedback('stageCancelling')
+  if (typeof currentNode === 'string' && STAGE_LABEL_KEY[currentNode]) return tDrawingFeedback(STAGE_LABEL_KEY[currentNode])
+  return status === 'queued' ? tDrawingFeedback('stageQueued') : tDrawingFeedback('stageSampling')
 }
 
 export function nextDrawingProgress(previous: number | null, reported: unknown): number | null {

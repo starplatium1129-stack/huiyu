@@ -15,7 +15,7 @@ export default {
   searchOutfits: "衣装を検索",
   searchTags: "タグを検索",
   outfitPlaceholder: "衣装・キャラクター・タグを検索…",
-  tagPlaceholder: "中国語の意味・英語のタグ・別名を検索…",
+  tagPlaceholder: "日本語の意味・英語タグ・別名を検索…",
   manualTags: "手動タグ",
   categories: "タグと衣装のカテゴリ",
   noMatches: "一致するタグがありません。別のキーワードやカテゴリをお試しください。",

@@ -1,7 +1,8 @@
+import { tConfigCatalog } from '../i18n/configCatalog.ts'
 export type AnimaPixelUpscaler = '4x-UltraSharp' | 'Remacri'
 export const ANIMA_PIXEL_UPSCALERS = {
-  '4x-UltraSharp': { label: 'UltraSharp 放大并重绘', resource: 'ultrasharp-4x' },
-  Remacri: { label: 'Remacri 纯放大', resource: 'remacri-4x' },
+  '4x-UltraSharp': { get label() { return tConfigCatalog('hiresUltraSharp') }, resource: 'ultrasharp-4x' },
+  Remacri: { get label() { return tConfigCatalog('hiresRemacri') }, resource: 'remacri-4x' },
 } as const
 
 /** UltraSharp refinement settings. The first pass uses the selected model's sampling settings. */

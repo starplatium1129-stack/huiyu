@@ -54,4 +54,5 @@ export default {
   retrySave: "保存を再試行",
   export: "現在の下書きを書き出す",
   importHint: "データツールから再度読み込めます。",
+  modelDefault: "モデル既定",
 } satisfies Readonly<Record<DrawingHistoryMessageKey, string>>

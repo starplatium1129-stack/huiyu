@@ -1,4 +1,4 @@
-; Shared native surface. Keep actual NSIS buttons, focus rings and progress controls.
+﻿; Shared native surface. Keep actual NSIS buttons, focus rings and progress controls.
 !include nsDialogs.nsh
 Var GamePage
 Var GameImage
@@ -59,7 +59,7 @@ Function ${prefix}GameGuiInit
     StrCpy $GameLight 0
   !endif
   !ifdef GAME_PREVIEW_UNINSTALL
-    StrCpy $GameMode "卸载"
+    StrCpy $GameMode "$(GameModeUninstall)"
   !endif
   InitPluginsDir
   SetOutPath "$PLUGINSDIR"
@@ -99,7 +99,7 @@ Function ${prefix}GameGuiInit
   IntOp $2 $2 + $6
   System::Call 'user32::SetWindowPos(p $HWNDPARENT,p 0,i r1,i r2,i $GameWidth,i $GameHeight,i 0x14)'
   !insertmacro GameColors $HWNDPARENT Ink Surface
-  SendMessage $HWNDPARENT ${WM_SETTEXT} 0 "STR:绘遇 HUIYU · $GameMode"
+  SendMessage $HWNDPARENT ${WM_SETTEXT} 0 "STR:$(GameBrandTitle) · $GameMode"
   System::Call '*(i 0,i 0,i 0,i 0) p.r0'
   System::Call 'user32::GetClientRect(p $HWNDPARENT,p r0)'
   System::Call '*$0(i,i,i.r1,i.r2)'
@@ -124,24 +124,29 @@ Function ${prefix}GameGuiInit
 FunctionEnd
 
 Function ${prefix}GameFooter
-  IntOp $1 $GameWidth * 64
-  IntOp $1 $1 / 100
   IntOp $2 10 * $GameScale
   IntOp $2 $2 / 96
   IntOp $2 $2 + $GameHeight
-  IntOp $3 $GameWidth * 16
-  IntOp $3 $3 / 100
   IntOp $4 36 * $GameScale
   IntOp $4 $4 / 96
+  ; Primary button (wider for EN/JA labels like "Uninstall HUIYU" / "アンインストール")
+  IntOp $1 $GameWidth * 63
+  IntOp $1 $1 / 100
+  IntOp $3 $GameWidth * 19
+  IntOp $3 $3 / 100
   GetDlgItem $0 $HWNDPARENT 1
   System::Call 'user32::SetWindowPos(p r0,p 0,i r1,i r2,i r3,i r4,i 0x14)'
   SendMessage $0 ${WM_SETFONT} $GameFont 1
-  IntOp $1 $GameWidth * 82
+  ; Cancel button
+  IntOp $1 $GameWidth * 84
   IntOp $1 $1 / 100
+  IntOp $3 $GameWidth * 14
+  IntOp $3 $3 / 100
   GetDlgItem $0 $HWNDPARENT 2
   System::Call 'user32::SetWindowPos(p r0,p 0,i r1,i r2,i r3,i r4,i 0x14)'
   SendMessage $0 ${WM_SETFONT} $GameSmallFont 1
-  IntOp $1 $GameWidth * 46
+  ; Back button
+  IntOp $1 $GameWidth * 47
   IntOp $1 $1 / 100
   GetDlgItem $0 $HWNDPARENT 3
   System::Call 'user32::SetWindowPos(p r0,p 0,i r1,i r2,i r3,i r4,i 0x14)'
@@ -163,7 +168,7 @@ Function ${prefix}GameCreatePage
   Pop $GameImage
   ${NSD_AddStyle} $GameImage ${WS_CLIPSIBLINGS}
   SendMessage $GameImage 0x0172 0 $GameLeftBitmap
-  !insertmacro GameLabel 49% 7% 46% 5% "绘遇 HUIYU  /  $GameMode" $GameSmallFont Accent
+  !insertmacro GameLabel 49% 7% 46% 5% "$(GameBrandTitle)  /  $GameMode" $GameSmallFont Accent
   !insertmacro GameLabel 49% 16% 46% 5% "$GameStep" $GameSmallFont Muted
   !insertmacro GameLabel 49% 92% 46% 5% "${VERSION}  ·  Windows x64" $GameSmallFont Muted
   Call ${prefix}GameFooter
@@ -199,7 +204,7 @@ Function ${prefix}GameInstallShow
   IntOp $4 $4 / 100
   IntOp $5 70 * $GameScale
   IntOp $5 $5 / 96
-  System::Call 'user32::CreateWindowExW(i 0,w "STATIC",w "正在$GameMode绘遇",i 0x50000000,i r0,i r4,i r2,i r5,p $HWNDPARENT,p 0,p 0,p 0) p.s'
+  System::Call 'user32::CreateWindowExW(i 0,w "STATIC",w "$(GameProgressTitle)",i 0x50000000,i r0,i r4,i r2,i r5,p $HWNDPARENT,p 0,p 0,p 0) p.s'
   Pop $GameHeadline
   SendMessage $GameHeadline ${WM_SETFONT} $GameTitleFont 1
   !insertmacro GameColors $GameHeadline Ink Surface
@@ -239,7 +244,7 @@ Function ${prefix}GameInstallShow
 FunctionEnd
 
 Function ${prefix}GameFailed
-  SendMessage $GameHeadline ${WM_SETTEXT} 0 "STR:$GameMode未完成"
+  SendMessage $GameHeadline ${WM_SETTEXT} 0 "STR:$(GameProgressFailed)"
 FunctionEnd
 
 Function ${prefix}GameCleanup

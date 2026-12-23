@@ -3,6 +3,9 @@ import { videoVisualSlots, type VideoPromptMode, type VideoPromptRecipe, type Vi
 import type { ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 import { uiLocale } from '@/i18n/runtime'
 import { videoPromptToolsText as t, type VideoPromptToolsMessageKey } from '@/i18n/videoPromptTools'
+import {
+  localizeVideoAudioLabel, localizeVideoOptionLabel, localizeVideoPreset,
+} from '@/i18n/dataDisplay'
 import type { SceneRating } from '@/types/api'
 
 export type VideoPresetCategory = keyof typeof library.presetCategories
@@ -92,7 +95,17 @@ const slots = library.slots as Record<VideoVisualSlot, PromptOption & { options:
 const sounds = library.sounds as Record<string, { label: string; zh: string; en?: string }>
 const musicMap = library.music as Record<string, { label: string; zh: string; en?: string }>
 
-export const videoPromptPresets = library.presets as Record<VideoPromptMode, readonly VideoPromptPreset[]>
+const rawVideoPromptPresets = library.presets as Record<VideoPromptMode, readonly VideoPromptPreset[]>
+export const videoPromptPresets: Record<VideoPromptMode, readonly VideoPromptPreset[]> = Object.fromEntries(
+  Object.entries(rawVideoPromptPresets).map(([mode, list]) => [
+    mode,
+    list.map(preset => ({
+      ...preset,
+      get title() { return localizeVideoPreset(preset.id)?.title || preset.title },
+      get summary() { return localizeVideoPreset(preset.id)?.summary || preset.summary },
+    })),
+  ]),
+) as unknown as Record<VideoPromptMode, readonly VideoPromptPreset[]>
 export const videoPresetRatings = [
   { value: 'all', get label() { return t('ratingAll') } },
   { value: 'All', get label() { return t('ratingAllAges') } },
@@ -364,13 +377,13 @@ export function presetCategoriesFor(mode: VideoPromptMode, rating: string | numb
 
 const soundBlockOptions: readonly VideoPromptBlockOption[] = Object.entries(sounds).map(([value, option]) => ({
   value,
-  label: option.label,
+  get label() { return localizeVideoAudioLabel('sounds', value, option.label) },
   get text() { return localizedOptionText(option) },
 }))
 
 const musicBlockOptions: readonly VideoPromptBlockOption[] = Object.entries(musicMap).map(([value, option]) => ({
   value,
-  label: option.label,
+  get label() { return localizeVideoAudioLabel('music', value, option.label) },
   get text() { return localizedOptionText(option) },
 }))
 
@@ -417,7 +430,7 @@ export function videoPromptGroups(
     const selectableOptions: VideoPromptBlockOption[] = Object.entries(slots[slot].options)
       .filter(([value, option]) => supportsMode(option, mode)
         && (matchesBlockRating(option, ratingFilter) || currentRecipe?.[slot] === value))
-      .map(([value, option]) => ({ value, label: option.label, text: localizedOptionText(option), rating: option.rating }))
+      .map(([value, option]) => ({ value, label: localizeVideoOptionLabel(slot, value, option.label), text: localizedOptionText(option), rating: option.rating }))
 
     return {
       slot,
@@ -445,20 +458,20 @@ export function summarizeVideoRecipe(
     const id = recipe[slot]
     const option = id ? slots[slot].options[id] : undefined
     if (!option || !supportsMode(slots[slot], mode) || !supportsMode(option, mode)) continue
-    items.push({ key: slot, slot, slotLabel: slotDisplayLabel(slot, mode), label: option.label })
+    items.push({ key: slot, slot, slotLabel: slotDisplayLabel(slot, mode), label: localizeVideoOptionLabel(slot, id!, option.label) })
     const text = localizedOptionText(option)
     if (text) sentences.push(text)
   }
   if (supportsAudio && recipe.audio) {
     const sound = recipe.audio.sound ? sounds[recipe.audio.sound] : undefined
     if (sound && recipe.audio.sound) {
-      items.push({ key: 'audio:sound', audioKey: 'sound', slotLabel: t('audioSoundTitle'), label: sound.label })
+      items.push({ key: 'audio:sound', audioKey: 'sound', slotLabel: t('audioSoundTitle'), label: localizeVideoAudioLabel('sounds', recipe.audio.sound, sound.label) })
       sentences.push(localizedOptionText(sound))
     }
     if (supportsDialogueAndMusic) {
       const music = recipe.audio.music ? musicMap[recipe.audio.music] : undefined
       if (music && recipe.audio.music) {
-        items.push({ key: 'audio:music', audioKey: 'music', slotLabel: t('audioMusicTitle'), label: music.label })
+        items.push({ key: 'audio:music', audioKey: 'music', slotLabel: t('audioMusicTitle'), label: localizeVideoAudioLabel('music', recipe.audio.music, music.label) })
         sentences.push(localizedOptionText(music))
       }
       const dialogue = recipe.audio.dialogue?.trim()

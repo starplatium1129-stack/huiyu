@@ -1,6 +1,7 @@
 import { isRecord as record } from '../utils/dataRecords.ts'
 import { buildChatCompletionContext, type ChatCompletionConfig } from '../utils/chatTranslateRequest.ts'
 import { apiClient, ApiClientError } from './client'
+import { tApiVideo } from '../i18n/apiVideo'
 import type { VideoDefaults, VideoShotSize } from './videoApi'
 import { isVideoShotSize, isVideoCamera, isVideoMotion, isVideoDuration } from './videoRequests'
 
@@ -134,37 +135,37 @@ interface VideoAiScriptResponse {
 
 const text = (value: unknown): value is string => typeof value === 'string'
 function invalid(detail: string): never {
-  throw new ApiClientError(`AI 分镜响应无效：${detail}，原镜头已保留。`, { kind: 'invalid-response' })
+  throw new ApiClientError(tApiVideo('aiInvalidResponse', { detail }), { kind: 'invalid-response' })
 }
 const isVideoAiSource = (value: unknown): value is VideoAiSource =>
   value === 'api' || value === 'ollama' || value === 'chatgpt' || value === 'strata'
 
 function responseHeader(value: Record<string, unknown>): Pick<VideoAiRewriteResponse, 'ok' | 'source' | 'model'> {
-  if (value.ok !== true || !isVideoAiSource(value.source) || !text(value.model)) invalid('来源信息不完整')
+  if (value.ok !== true || !isVideoAiSource(value.source) || !text(value.model)) invalid(tApiVideo('aiHeaderIncomplete'))
   return { ok: true, source: value.source, model: value.model }
 }
 function responseList(value: unknown, field: string): unknown[] {
-  if (!Array.isArray(value)) invalid(`${field}不是列表`)
+  if (!Array.isArray(value)) invalid(tApiVideo('aiNotList', { field }))
   return value
 }
 function readShot(value: unknown): VideoAiRewriteResponse['shot'] {
   if (!record(value) || !text(value.prompt) || value.prompt.length > 4000
     || !(value.shotSize === null || isVideoShotSize(value.shotSize))
     || !isVideoCamera(value.camera) || !isVideoMotion(value.motion)
-    || !text(value.dialogue) || value.dialogue.length > 300) invalid('镜头字段不完整或超出范围')
+    || !text(value.dialogue) || value.dialogue.length > 300) invalid(tApiVideo('aiShotInvalid'))
   return { prompt: value.prompt, shotSize: value.shotSize, camera: value.camera, motion: value.motion, dialogue: value.dialogue }
 }
 function readPolishShot(value: unknown): VideoAiPolishShot {
   if (!record(value) || !(value.shotSize === null || isVideoShotSize(value.shotSize))
     || !(value.camera === null || isVideoCamera(value.camera))
     || !(value.motion === null || isVideoMotion(value.motion))
-    || !(value.dialogue === null || text(value.dialogue) && value.dialogue.length <= 300)) invalid('编排建议字段不完整或超出范围')
+    || !(value.dialogue === null || text(value.dialogue) && value.dialogue.length <= 300)) invalid(tApiVideo('aiPolishInvalid'))
   // null keeps the original field; an empty dialogue deliberately clears it.
   return { shotSize: value.shotSize, camera: value.camera, motion: value.motion, dialogue: value.dialogue }
 }
 function readDialogueOption(value: unknown): VideoAiDialogueOption {
   if (!record(value) || !text(value.text) || !value.text.trim() || value.text.length > 60
-    || !text(value.label) || value.label.length > 12) invalid('台词选项字段无效')
+    || !text(value.label) || value.label.length > 12) invalid(tApiVideo('aiDialogueInvalid'))
   return { text: value.text, label: value.label }
 }
 function readIssue(value: unknown, shotCount: number): VideoAiIssue {
@@ -173,12 +174,12 @@ function readIssue(value: unknown, shotCount: number): VideoAiIssue {
     || (value.field !== 'prompt' && value.field !== 'shotSize' && value.field !== 'camera'
       && value.field !== 'motion' && value.field !== 'dialogue' && value.field !== 'continuity')
     || !text(value.message) || !value.message.trim() || value.message.length > 120
-    || !text(value.suggestion) || value.suggestion.length > 120) invalid('质量建议字段或镜头编号无效')
+    || !text(value.suggestion) || value.suggestion.length > 120) invalid(tApiVideo('aiIssueInvalid'))
   return { index: value.index, severity: value.severity, field: value.field, message: value.message, suggestion: value.suggestion }
 }
 function readScriptShot(value: unknown): VideoAiScriptShot {
   const shot = readShot(value)
-  if (!shot.prompt.trim() || !record(value) || !isVideoDuration(value.duration)) invalid('脚本镜头描述或时长无效')
+  if (!shot.prompt.trim() || !record(value) || !isVideoDuration(value.duration)) invalid(tApiVideo('aiScriptInvalid'))
   return { ...shot, duration: value.duration }
 }
 
@@ -192,7 +193,7 @@ export async function fetchVideoAiStatus(signal?: AbortSignal): Promise<VideoAiS
   if (value.ok !== true || typeof value.available !== 'boolean'
     || !(value.source === null || isVideoAiSource(value.source))
     || (value.available && value.source === null) || !text(value.model) || !text(value.label)
-    || (value.reason !== undefined && !text(value.reason))) invalid('AI 状态字段无效')
+    || (value.reason !== undefined && !text(value.reason))) invalid(tApiVideo('aiStatusInvalid'))
   if (!value.available) {
     const personal = await resolveVideoChatConfig(signal)
     if (personal?.provider === 'api' && personal.api?.model) {
@@ -217,8 +218,8 @@ export async function polishVideoShots(input: VideoAiPolishInput, signal?: Abort
   const value = await apiClient.request<Record<string, unknown>>('/api/video-ai/polish', {
     method: 'POST', body: chatConfig ? { ...input, chatConfig } : input, signal, timeoutMs: 150_000,
   })
-  const header = responseHeader(value), suggestions = responseList(value.shots, '编排建议')
-  if (suggestions.length > shotCount) invalid('编排建议超出原镜头数量')
+  const header = responseHeader(value), suggestions = responseList(value.shots, tApiVideo('aiFieldPolish'))
+  if (suggestions.length > shotCount) invalid(tApiVideo('aiPolishOverflow'))
   return { ...header, shots: suggestions.map(readPolishShot) }
 }
 
@@ -227,7 +228,7 @@ export async function suggestDialogue(input: VideoAiDialogueInput, signal?: Abor
   const value = await apiClient.request<Record<string, unknown>>('/api/video-ai/dialogue', {
     method: 'POST', body: chatConfig ? { ...input, chatConfig } : input, signal, timeoutMs: 150_000,
   })
-  return { ...responseHeader(value), options: responseList(value.options, '台词选项').map(readDialogueOption) }
+  return { ...responseHeader(value), options: responseList(value.options, tApiVideo('aiFieldDialogue')).map(readDialogueOption) }
 }
 
 export async function reviewVideoShots(shots: VideoAiReviewShotInput[], signal?: AbortSignal): Promise<VideoAiReviewResponse> {
@@ -236,7 +237,7 @@ export async function reviewVideoShots(shots: VideoAiReviewShotInput[], signal?:
   const value = await apiClient.request<Record<string, unknown>>('/api/video-ai/review', {
     method: 'POST', body: chatConfig ? { shots, chatConfig } : { shots }, signal, timeoutMs: 150_000,
   })
-  return { ...responseHeader(value), issues: responseList(value.issues, '质量建议').map(issue => readIssue(issue, shotCount)) }
+  return { ...responseHeader(value), issues: responseList(value.issues, tApiVideo('aiFieldIssues')).map(issue => readIssue(issue, shotCount)) }
 }
 
 export async function generateVideoScript(input: VideoAiScriptInput, signal?: AbortSignal): Promise<VideoAiScriptResponse> {
@@ -244,5 +245,5 @@ export async function generateVideoScript(input: VideoAiScriptInput, signal?: Ab
   const value = await apiClient.request<Record<string, unknown>>('/api/video-ai/script', {
     method: 'POST', body: chatConfig ? { ...input, chatConfig } : input, signal, timeoutMs: 180_000,
   })
-  return { ...responseHeader(value), shots: responseList(value.shots, '脚本镜头').map(readScriptShot) }
+  return { ...responseHeader(value), shots: responseList(value.shots, tApiVideo('aiFieldScript')).map(readScriptShot) }
 }

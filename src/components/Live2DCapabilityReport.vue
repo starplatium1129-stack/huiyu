@@ -2,26 +2,38 @@
 import { computed } from 'vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import type { Live2DAdapterCapabilityItem, Live2DCapabilityStatus, Live2DAdapterCapabilityReport } from '@/live2d/adapterProfile'
+import { tStageAvatarControls } from '@/i18n/stageAvatarControls'
 
 const props = defineProps<{ report: Live2DAdapterCapabilityReport }>()
-const capabilityLabels: Record<Live2DAdapterCapabilityItem['id'], string> = {
-  mouth: '口型', blink: '眨眼', focus: '视线', emotions: '情绪', interactions: '互动',
-  'hit-areas': '点击区', 'overlay-reset': '叠层复位',
-}
-const capabilityStatusLabels: Record<Live2DCapabilityStatus, string> = {
-  detected: '已发现', 'needs-confirmation': '待实机', verified: '已验证',
-  unsupported: '未配置', invalid: '配置无效',
-}
+const capabilityLabels = computed((): Record<Live2DAdapterCapabilityItem['id'], string> => ({
+  mouth: tStageAvatarControls('capMouth'),
+  blink: tStageAvatarControls('capBlink'),
+  focus: tStageAvatarControls('capFocus'),
+  emotions: tStageAvatarControls('capEmotions'),
+  interactions: tStageAvatarControls('capInteractions'),
+  'hit-areas': tStageAvatarControls('capHitAreas'),
+  'overlay-reset': tStageAvatarControls('capOverlayReset'),
+}))
+const capabilityStatusLabels = computed((): Record<Live2DCapabilityStatus, string> => ({
+  detected: tStageAvatarControls('capDetected'),
+  'needs-confirmation': tStageAvatarControls('capNeedsConfirmation'),
+  verified: tStageAvatarControls('capVerified'),
+  unsupported: tStageAvatarControls('capUnsupported'),
+  invalid: tStageAvatarControls('capInvalid'),
+}))
 const capabilitySummary = computed(() => {
   const report = props.report
   const unavailable = report.items.filter(item => item.status === 'unsupported' || item.status === 'invalid').length
   const pending = report.items.filter(item => item.status === 'detected' || item.status === 'needs-confirmation').length
-  if (report.status === 'invalid') return '模型能力配置无效'
+  if (report.status === 'invalid') return tStageAvatarControls('capSummaryInvalid')
   if (unavailable || pending) {
-    const parts = [unavailable ? `${unavailable} 项未配置` : '', pending ? `${pending} 项待实机` : ''].filter(Boolean)
-    return `模型能力 · ${parts.join(' · ')}`
+    const parts = [
+      unavailable ? tStageAvatarControls('capSummaryUnavailable', { count: unavailable }) : '',
+      pending ? tStageAvatarControls('capSummaryPending', { count: pending }) : '',
+    ].filter(Boolean)
+    return tStageAvatarControls('capSummaryParts', { parts: parts.join(' · ') })
   }
-  return '模型能力 · 已验证'
+  return tStageAvatarControls('capSummaryVerified')
 })
 </script>
 

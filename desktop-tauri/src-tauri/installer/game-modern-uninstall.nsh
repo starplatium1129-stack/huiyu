@@ -1,4 +1,4 @@
-; Interactive removal uses the same WPF surface as setup. Silent/update removal
+﻿; Interactive removal uses the same WPF surface as setup. Silent/update removal
 ; remains NSIS-owned, including its file list, process guard and data roots.
 Function un.GameModernUninstall
   ${If} ${Silent}
@@ -21,7 +21,7 @@ Function un.GameModernUninstall
   ClearErrors
   CopyFiles /SILENT "$EXEPATH" "$PLUGINSDIR\UninstallCore.exe"
   ${If} ${Errors}
-    MessageBox MB_OK|MB_ICONEXCLAMATION "无法准备卸载界面，请重新打开卸载器。应用与个人数据尚未更改。"
+    MessageBox MB_OK|MB_ICONEXCLAMATION "$(GameModernUninstPrepErr)"
     SetErrorLevel 1603
     Quit
   ${EndIf}
@@ -29,7 +29,7 @@ Function un.GameModernUninstall
   ClearErrors
   ExecWait '"$PLUGINSDIR\HuiyuUninstaller.exe" "--core=$PLUGINSDIR\UninstallCore.exe" /D=$INSTDIR' $0
   ${If} ${Errors}
-    MessageBox MB_OK|MB_ICONEXCLAMATION "无法打开卸载界面，请检查 Windows .NET Framework 后重试。应用与个人数据尚未更改。"
+    MessageBox MB_OK|MB_ICONEXCLAMATION "$(GameModernUninstOpenErr)"
     SetErrorLevel 1603
   ${Else}
     SetErrorLevel $0

@@ -1,4 +1,5 @@
 import { ApiClientError } from '../client'
+import { tApiTasks } from '../../i18n/apiTasks'
 import { consumeTaskListEvents, ListEventsUnsupported, type TaskProgressHint } from './taskListEvents'
 import { readTaskStatus } from '../taskStatusRead'
 import { desktopRuntimeIdentity, onDesktopRuntime, hasRuntimeTasks, hasRuntimeTaskSession, assertRuntimeTaskSession } from '../../platform/desktop/runtime.ts'
@@ -50,7 +51,7 @@ export async function refreshRuntimeTasks(signal?: AbortSignal, snapshot = false
       break
     }
   } catch (error) {
-    if (current() && !signal?.aborted) runtimeTaskError.value = error instanceof Error ? error.message : '任务暂时无法读取'
+    if (current() && !signal?.aborted) runtimeTaskError.value = error instanceof Error ? error.message : tApiTasks('listReadFailed')
     throw error
   }
 }
@@ -64,10 +65,10 @@ async function requestTaskPage(scope: TaskListScope, options: TaskPageOptions): 
   const expected = epoch(), owner = desktopRuntimeIdentity()
   const page = await readTaskStatus(() => request<TaskPage>('?' + params, 'GET', undefined, options.signal, undefined, options.priority), options.signal, () => assertTaskEpoch(expected))
   assertTaskEpoch(expected)
-  if (owner !== desktopRuntimeIdentity() || !hasRuntimeTaskSession()) throw new Error('任务工作区已更换')
+  if (owner !== desktopRuntimeIdentity() || !hasRuntimeTaskSession()) throw new Error(tApiTasks('listWorkspaceChanged'))
   if (!page || !Array.isArray(page.items) || !Number.isSafeInteger(page.throughRevision) || page.throughRevision < (options.after ?? 0)
     || (options.through !== undefined && page.throughRevision !== options.through)
-    || (page.nextCursor !== null && (!Number.isSafeInteger(page.nextCursor) || page.nextCursor <= (options.after ?? 0) || (options.before !== undefined && page.nextCursor >= options.before)))) throw new InvalidTaskPage('任务分页响应无效')
+    || (page.nextCursor !== null && (!Number.isSafeInteger(page.nextCursor) || page.nextCursor <= (options.after ?? 0) || (options.before !== undefined && page.nextCursor >= options.before)))) throw new InvalidTaskPage(tApiTasks('listPageInvalid'))
   for (const task of page.items) assertRuntimeTaskSession(task)
   return page
 }
@@ -75,7 +76,7 @@ async function requestTaskPage(scope: TaskListScope, options: TaskPageOptions): 
 export async function readRuntimeTaskPage(scope: TaskListScope, options: TaskPageOptions = {}): Promise<TaskPage> {
   const page = await requestTaskPage(scope, options)
   const expected = epoch()
-  if (page.items.some(task => task?.runtimeEpoch !== expected)) throw new Error('运行时已更换，请重新读取任务')
+  if (page.items.some(task => task?.runtimeEpoch !== expected)) throw new Error(tApiTasks('listRuntimeChanged'))
   return { ...page, items: page.items.map(summarizeTask) }
 }
 /** One feed per window. Other windows receive hints only from the same

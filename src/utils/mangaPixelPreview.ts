@@ -1,3 +1,4 @@
+import { tUtilsDrawing } from '../i18n/utilsDrawing.ts'
 /** Display-only pixel passes; saved recipes and native inference are unchanged. */
 export function grayPixels(data: Uint8ClampedArray, invert: boolean) {
   for (let i = 0; i < data.length; i += 4) {
@@ -96,6 +97,6 @@ export async function normalizeMangaPreview(canvas: HTMLCanvasElement, ctx: Canv
   grayPixels(pixels.data, invert)
   ctx.putImageData(pixels, 0, 0)
   const blob = await encode(canvas)
-  if (!blob) throw new Error('线稿预览编码失败')
+  if (!blob) throw new Error(tUtilsDrawing('mangaLineartEncodeFailed'))
   return blob
 }

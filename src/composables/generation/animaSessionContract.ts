@@ -8,10 +8,11 @@ import type {
 } from '@/types/anima'
 import type { CharKey } from '@/stores/promptBuilderStore'
 import { ANIMA_HIRES_PRESET } from '@/config/animaHires'
+import { tComposablesGeneration } from '@/i18n/composablesGeneration'
 
 export function metadataFromJob(job: AnimaPublicJob, request: AnimaRequest, family: 'anima' | 'krea2'): AnimaJobMetadata {
   const supplied = job.metadata
-  if (supplied && supplied.id !== job.id) throw new Error('成片元数据与当前任务编号不一致，请核对任务')
+  if (supplied && supplied.id !== job.id) throw new Error(tComposablesGeneration('ascMetadataMismatch'))
   const metadata = supplied
     ? supplied
     : {

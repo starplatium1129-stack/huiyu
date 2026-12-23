@@ -4,6 +4,7 @@ import { Position, type Edge, type Node, type NodeChange, type ViewportTransform
 import type { CharacterProfile, CharacterRelation, RelationPerson } from '@/types/character'
 import { arrangeTerritories, atlasIdentity, atlasShape, atlasPortraitField, type AtlasShape } from '@/utils/characterProfiles'
 import { everyNonEmpty } from '@/utils/concurrencyContract'
+import { tComposablesRoot } from '@/i18n/composablesRoot'
 
 type CanvasSize = { width: number; height: number }
 
@@ -111,7 +112,8 @@ export function useRelationCircles(input: {
     ? dimensions.filter(item => input.classificationPeople.value.some(person => input.profileFor(person)?.identity?.[item.value])) : [])
   const enabled = computed(() => mode.value === 'circles' && options.value.length > 0)
   const dimensionLabel = computed(() => dimensions.find(item => item.value === dimension.value)!.label)
-  const groupFor = (person: RelationPerson) => input.profileFor(person)?.identity?.[dimension.value]?.trim() || '待整理'
+  const unsortedLabel = () => tComposablesRoot('relationUnsorted')
+  const groupFor = (person: RelationPerson) => input.profileFor(person)?.identity?.[dimension.value]?.trim() || unsortedLabel()
   const groups = computed(() => {
     const buckets = new Map<string, RelationPerson[]>()
     for (const person of input.people.value) {
@@ -120,7 +122,7 @@ export function useRelationCircles(input: {
       buckets.get(key)!.push(person)
     }
     return [...buckets].map(([id, people]) => ({ id, people })).sort((a, b) =>
-      a.id === '待整理' ? 1 : b.id === '待整理' ? -1 : b.people.length - a.people.length || a.id.localeCompare(b.id, 'zh-CN'))
+      a.id === unsortedLabel() ? 1 : b.id === unsortedLabel() ? -1 : b.people.length - a.people.length || a.id.localeCompare(b.id, 'zh-CN'))
   })
   const activeGroup = computed(() => groups.value.find(group => group.id === groupId.value))
   const members = computed(() => activeGroup.value?.people || [])

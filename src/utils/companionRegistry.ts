@@ -13,6 +13,7 @@ import {
   NATSUME_OUTFITS,
   type CharacterConfig,
 } from '../config/characters.ts'
+import { tUtilsCompanion } from '../i18n/utilsCompanion.ts'
 
 export const DEFAULT_COMPANION_CHARACTER_ID = 'nene'
 
@@ -63,8 +64,9 @@ function initBuiltins(): void {
   characters.set('nene', {
     id: nene.id,
     name: nene.name,
-    shortName: '宁宁',
+    get shortName() { return tUtilsCompanion('shortNene') },
     source: 'Sabbat of the Witch',
+    // i18n-ignore: multilingual character alias matching table
     aliases: ['Ayachi Nene', '綾地寧々'],
     defaultAvatarId: 'avatar-nene-default',
     presentation: nene,
@@ -75,7 +77,7 @@ function initBuiltins(): void {
   avatars.set('avatar-nene-default', {
     id: 'avatar-nene-default',
     characterId: 'nene',
-    name: '默认立绘',
+    get name() { return tUtilsCompanion('defaultPortraitName') },
     modelPath: '/assets/live2d-current/nene/nene.model3.json',
     version: '1.0.0',
     profileId: NENE_BUILTIN_PROFILE.profileId,
@@ -88,8 +90,9 @@ function initBuiltins(): void {
   characters.set('natsume', {
     id: natsume.id,
     name: natsume.name,
-    shortName: '夏目',
+    get shortName() { return tUtilsCompanion('shortNatsume') },
     source: "Cafe Stella and the Reapers' Butterflies",
+    // i18n-ignore: multilingual character alias matching table
     aliases: ['Shiki Natsume', '四季ナツメ'],
     defaultAvatarId: 'avatar-natsume-default',
     presentation: natsume,
@@ -100,7 +103,7 @@ function initBuiltins(): void {
   avatars.set('avatar-natsume-default', {
     id: 'avatar-natsume-default',
     characterId: 'natsume',
-    name: '默认立绘',
+    get name() { return tUtilsCompanion('defaultPortraitName') },
     modelPath: '/assets/live2d-current/natsume/natsume.model3.json',
     version: '1.0.0',
     profileId: NATSUME_BUILTIN_PROFILE.profileId,
@@ -144,7 +147,7 @@ export function forgetChatCard(id: string) {
 export function renderChatGreeting(config: CharacterConfig, callName: string): CharacterConfig {
   const replaceMacros = (text: string) =>
     text.includes('{{')
-      ? text.replace(/\{\{(char|user)\}\}/gi, (_, key: string) => key.toLowerCase() === 'char' ? config.name : callName.trim() || '对方')
+      ? text.replace(/\{\{(char|user)\}\}/gi, (_, key: string) => key.toLowerCase() === 'char' ? config.name : callName.trim() || tUtilsCompanion('defaultUserPronoun'))
       : text
   const greeting = replaceMacros(config.greeting)
   const greetings = config.greetings?.map(replaceMacros)

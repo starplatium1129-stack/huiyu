@@ -1,4 +1,5 @@
 import { isRecord as object } from '../utils/dataRecords.ts'
+import { tApiRuntime } from '../i18n/apiRuntime.ts'
 import { ApiClientError, type ApiResponseObject, apiClient } from './client.ts'
 import { generationTask } from '../utils/generationTask.ts'
 import type {
@@ -31,7 +32,7 @@ function decodeGenerationJobEnvelope(value: unknown): GenerationJobEnvelope {
   // The current Comfy serializer permits numeric upstream error codes.
   const job = rawJob ? { ...rawJob, code: finite(rawJob.code) ? String(rawJob.code) : rawJob.code } : null
   if (!object(value) || value.ok !== true || !isJob(job)) {
-    throw new ApiClientError('服务器返回了无效响应：生成任务字段不符合契约', { kind: 'invalid-response' })
+    throw new ApiClientError(tApiRuntime('genJobContractInvalid'), { kind: 'invalid-response' })
   }
   const task = generationTask(job.status, job.progress)
   return { ok: true, job: { ...job, progress: task.progress === null ? null : task.progress / 100 } }
@@ -157,14 +158,14 @@ function decodeInterrogateReadiness(value: unknown, followRoom: boolean): Interr
     || pixai?.engine !== 'pixai' || pixai.model !== 'pixai-tagger-v1.0'
     || ['available', 'modelPresent', 'dependencyPresent'].some(key => typeof pixai[key] !== 'boolean')
     || (pixai.reason !== null && typeof pixai.reason !== 'string')) {
-    throw new Error('反推状态返回无效，请更新本地网关后重新检查。')
+    throw new Error(tApiRuntime('interrogateStatusInvalid'))
   }
   const assist = !followRoom || envelope.assistPolicy === 'room' ? decodeAssist(envelope.assist) : undefined
   if (pixai.available === true && pixai.modelPresent === true && pixai.dependencyPresent === true) {
-    return { state: 'ready', message: '已找到本地模型', assist }
+    return { state: 'ready', message: tApiRuntime('interrogateModelFound'), assist }
   }
-  return { state: 'missing', message: pixai.modelPresent === false ? '尚未安装反推模型'
-    : pixai.dependencyPresent === false ? '反推组件未准备好' : '反推暂不可用，请重新检查',
+  return { state: 'missing', message: pixai.modelPresent === false ? tApiRuntime('interrogateModelMissing')
+    : pixai.dependencyPresent === false ? tApiRuntime('interrogateDepsMissing') : tApiRuntime('interrogateUnavailableRecheck'),
     assist }
 }
 

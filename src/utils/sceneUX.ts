@@ -1,4 +1,5 @@
 import { profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
+import { tUtilsDrawing } from '../i18n/utilsDrawing.ts'
 /** AICSceneUX 的 TypeScript 替代：纯场景工具函数，无副作用 */
 
 export interface SceneUXConfig {
@@ -135,9 +136,9 @@ export function tier(scene: { id: string }, config: SceneUXConfig | null | undef
 }
 
 function characterLabel(value: string): string {
-  if (value === 'nene' || value === 'ayachi_nene') return '宁宁'
-  if (value === 'natsume' || value === 'shiki_natsume') return '夏目'
-  if (value === 'triad' || value === 'both') return '双人'
+  if (value === 'nene' || value === 'ayachi_nene') return tUtilsDrawing('charShortNene')
+  if (value === 'natsume' || value === 'shiki_natsume') return tUtilsDrawing('charShortNatsume')
+  if (value === 'triad' || value === 'both') return tUtilsDrawing('charShortDual')
   return value || ''
 }
 
@@ -173,8 +174,8 @@ function detectInside(query: string, term: string): boolean {
   return query.includes(term)
 }
 
-const STOP_PHRASES = ['请帮我找','帮我找','我想画','想画一个','想画','想要一个','想要','给我一个','给我','来一个','来点','比较','有一点','有点','一幅','一张','一些','一个','这种','那种','感觉','风格','画面','场景'].sort((a, b) => b.length - a.length)
-const STOP_SINGLES = new Set(['我','的','地','得','在','把','请','找','画','想','要','个','张','些','点'])
+const STOP_PHRASES = ['请帮我找','帮我找','我想画','想画一个','想画','想要一个','想要','给我一个','给我','来一个','来点','比较','有一点','有点','一幅','一张','一些','一个','这种','那种','感觉','风格','画面','场景'].sort((a, b) => b.length - a.length) // i18n-ignore: Chinese search query stopwords
+const STOP_SINGLES = new Set(['我','的','地','得','在','把','请','找','画','想','要','个','张','些','点']) // i18n-ignore: Chinese search query single-char stopwords
 
 export function analyzeQuery(query: string, config: SceneUXConfig | null | undefined) {
   const normalized = normalizeQuery(query)
@@ -306,12 +307,12 @@ export function personalReason(scene: { id: string; char?: string }, profile: Pr
   if (!scene || !profile) return ''
   const ss = profile.scenes?.[scene.id]
   if (ss) {
-    if (ss.favorites) return '你收藏过这个场景'
-    if (ss.uses >= 2) return `你已经创作过 ${ss.uses} 次`
+    if (ss.favorites) return tUtilsDrawing('sceneReasonFavorited')
+    if (ss.uses >= 2) return tUtilsDrawing('sceneReasonUses', { uses: ss.uses })
   }
   const cs = profile.characters?.[normalizeChar(scene.char ?? '')]
   if (cs && cs.uses >= 3 && cs.favorites) {
-    return `符合你常画的${characterLabel(scene.char ?? '')}偏好`
+    return tUtilsDrawing('sceneReasonCharPref', { character: characterLabel(scene.char ?? '') })
   }
   return ''
 }

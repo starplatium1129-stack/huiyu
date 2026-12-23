@@ -86,14 +86,14 @@ impl UpdateSession {
     pub(super) fn begin(&self) -> Result<(SessionGuard<'_>, watch::Receiver<bool>), String> {
         let mut state = self.0.recover_lock();
         if state.active {
-            return Err("已有更新正在进行，请等待完成或取消下载".into());
+            return Err(crate::i18n::tr("已有更新正在进行，请等待完成或取消下载", "An update is already in progress. Wait for it to finish or cancel it first.", "すでにアップデートが進行中です。完了を待つかキャンセルしてください。").into());
         }
         let (cancel, receiver) = watch::channel(false);
         state.active = true;
         state.cancel = Some(cancel);
         state.revision += 1;
         state.phase = UpdatePhase::Checking;
-        state.status_text = "正在检查更新…".into();
+        state.status_text = crate::i18n::tr("正在检查更新…", "Checking for updates...", "アップデートを確認しています…").into();
         state.error_text.clear();
         state.progress = None;
         Ok((
@@ -114,7 +114,7 @@ impl UpdateSession {
         if accepted {
             state.revision += 1;
             state.phase = UpdatePhase::Cancelling;
-            state.status_text = "正在取消更新…".into();
+            state.status_text = crate::i18n::tr("正在取消更新…", "Cancelling update...", "アップデートをキャンセルしています…").into();
         }
         accepted
     }
@@ -154,7 +154,7 @@ impl SessionGuard<'_> {
         if accepted {
             state.revision += 1;
             state.phase = UpdatePhase::Installing;
-            state.status_text = "签名校验通过，正在启动安装器…".into();
+            state.status_text = crate::i18n::tr("签名校验通过，正在启动安装器…", "Signature verified. Launching installer...", "署名を検証しました。インストーラーを起動しています…").into();
         }
         accepted
     }
@@ -177,7 +177,7 @@ impl SessionGuard<'_> {
             }
             Ok(false) => {
                 state.phase = UpdatePhase::Cancelled;
-                state.status_text = "更新已取消；再次升级将尝试续传，缓存失效时重新下载".into();
+                state.status_text = crate::i18n::tr("更新已取消；再次升级将尝试续传，缓存失效时重新下载", "Update cancelled. Retrying will resume from cache when valid.", "アップデートをキャンセルしました。再実行時は有効なキャッシュから再開します。").into();
             }
             Ok(true) => {
                 state.phase = UpdatePhase::Idle;

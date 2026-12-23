@@ -2,6 +2,7 @@ import { onBeforeUnmount, reactive, ref } from 'vue'
 import { runtimeFetch } from '@/platform/runtimeUrl'
 import { downloadDrawingPng } from '@/utils/drawingImage'
 import type { CompareSide, ResultSnapshot } from '@/composables/prompt/usePromptResultActions'
+import { drawingComparisonText } from '@/i18n/drawingComparison'
 
 /** Both views operate on the same requests, saved-state receipts and transient feedback. */
 export function usePromptCompareActions(
@@ -42,9 +43,9 @@ export function usePromptCompareActions(
       if (!response.ok) return
       const blob = await response.blob()
       if (!blob.size) return
-      const tag = side === 'previous' ? '上一张' : '当前'
+      const tag = side === 'previous' ? drawingComparisonText('previous') : drawingComparisonText('current')
       const suffix = snap.seed !== null ? String(snap.seed) : 'snapshot'
-      const saved = await downloadDrawingPng(blob, `绘遇-对比-${tag}-${suffix}.png`)
+      const saved = await downloadDrawingPng(blob, drawingComparisonText('compareFilename', { side: tag, suffix }))
       if (saved && mounted) {
         downloadedSide.value = side
         clearTimeout(downloadTimer)

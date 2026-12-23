@@ -1,15 +1,15 @@
 <template>
-  <div class="image-compare-slider" role="group" :aria-label="`${beforeLabel}与${afterLabel}对比`">
+  <div class="image-compare-slider" role="group" :aria-label="tUiControls('compareGroupAria', { before: resolvedBeforeLabel, after: resolvedAfterLabel })">
   <div
     ref="containerRef"
     class="compare-surface tw:[container-type:inline-size] tw:relative tw:block tw:w-full tw:h-full tw:overflow-hidden tw:select-none tw:cursor-ew-resize tw:touch-none tw:rounded-md tw:[outline:0]"
     :class="{ 'is-dragging': isDragging }"
     role="slider"
     :aria-valuenow="Math.round(splitPos)"
-    :aria-valuetext="`对比位置 ${Math.round(splitPos)}%：${beforeLabel}与${afterLabel}`"
+    :aria-valuetext="tUiControls('compareValueText', { value: Math.round(splitPos), before: resolvedBeforeLabel, after: resolvedAfterLabel })"
     aria-valuemin="0"
     aria-valuemax="100"
-    aria-label="图像对比滑块，方向键调整，Home 和 End 查看单侧"
+    :aria-label="tUiControls('compareSliderAria')"
     aria-orientation="horizontal"
     tabindex="0"
     @keydown="onKeydown"
@@ -20,14 +20,14 @@
     @lostpointercapture="stopDrag"
   >
     <!-- 底层 (After: 高清/修复后) -->
-    <img v-if="after.src.value && !after.failed.value" v-bind="after.image.value" class="compare-img after-img tw:absolute tw:inset-0 tw:w-full tw:h-full tw:object-contain tw:pointer-events-none" :alt="afterLabel" decoding="async" draggable="false" />
-    <span class="compare-badge badge-after" data-fluid-glass="clear" data-liquid-only v-glass-optics>{{ afterLabel }}</span>
+    <img v-if="after.src.value && !after.failed.value" v-bind="after.image.value" class="compare-img after-img tw:absolute tw:inset-0 tw:w-full tw:h-full tw:object-contain tw:pointer-events-none" :alt="resolvedAfterLabel" decoding="async" draggable="false" />
+    <span class="compare-badge badge-after" data-fluid-glass="clear" data-liquid-only v-glass-optics>{{ resolvedAfterLabel }}</span>
 
     <!-- 顶层 (Before: 原图，根据 splitRatio 裁剪) -->
     <div ref="clippedLayer" class="compare-overlay tw:absolute tw:inset-0 tw:w-full tw:h-full tw:pointer-events-none">
       <div ref="clippedContent" class="compare-content tw:absolute tw:inset-0">
-      <img v-if="before.src.value && !before.failed.value" v-bind="before.image.value" class="compare-img before-img tw:absolute tw:inset-0 tw:w-full tw:h-full tw:object-contain tw:pointer-events-none" :alt="beforeLabel" decoding="async" draggable="false" />
-      <span class="compare-badge badge-before" data-fluid-glass="clear" data-liquid-only v-glass-optics>{{ beforeLabel }}</span>
+      <img v-if="before.src.value && !before.failed.value" v-bind="before.image.value" class="compare-img before-img tw:absolute tw:inset-0 tw:w-full tw:h-full tw:object-contain tw:pointer-events-none" :alt="resolvedBeforeLabel" decoding="async" draggable="false" />
+      <span class="compare-badge badge-before" data-fluid-glass="clear" data-liquid-only v-glass-optics>{{ resolvedBeforeLabel }}</span>
       </div>
     </div>
 
@@ -42,7 +42,7 @@
   <div v-if="feedback.length" class="compare-feedback" role="status">
     <p v-for="item in feedback" :key="item.side">
       <span>{{ item.message }}</span>
-      <button v-if="item.failed" type="button" @click="retry(item.side)">重新读取{{ item.label }}</button>
+      <button v-if="item.failed" type="button" @click="retry(item.side)">{{ tUiControls('compareRetry', { label: item.label }) }}</button>
     </p>
   </div>
   </div>
@@ -54,6 +54,7 @@ import { computed, onBeforeUnmount, onDeactivated, onMounted, ref } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { useRuntimeImage } from '@/composables/useRuntimeImage'
 import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
+import { tUiControls } from '@/i18n/uiControls'
 
 function clampPosition(value: number) {
   return Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : 50
@@ -150,21 +151,22 @@ const props = withDefaults(defineProps<{
   afterLabel?: string
   initialRatio?: number
 }>(), {
-  beforeLabel: '原图',
-  afterLabel: '高清放大',
   initialRatio: 0.5,
 })
 
+const resolvedBeforeLabel = computed(() => props.beforeLabel ?? tUiControls('compareBeforeDefault'))
+const resolvedAfterLabel = computed(() => props.afterLabel ?? tUiControls('compareAfterDefault'))
+
 const { position: splitPos, container: containerRef, clippedLayer, clippedContent, divider, isDragging, startDrag, onDrag, stopDrag, onKeydown } = useImageComparison(
-  props.initialRatio * 100, 'left', value => `对比位置 ${value}%：${props.beforeLabel}与${props.afterLabel}`,
+  props.initialRatio * 100, 'left', value => tUiControls('compareValueText', { value, before: resolvedBeforeLabel.value, after: resolvedAfterLabel.value }),
 )
 const before = useRuntimeImage(() => props.beforeSrc), after = useRuntimeImage(() => props.afterSrc)
 const feedback = computed(() => ([
-  { side: 'before' as const, label: props.beforeLabel, image: before },
-  { side: 'after' as const, label: props.afterLabel, image: after },
+  { side: 'before' as const, label: resolvedBeforeLabel.value, image: before },
+  { side: 'after' as const, label: resolvedAfterLabel.value, image: after },
 ]).flatMap(({ side, label, image }) => image.loaded.value ? [] : [{
   side, label, failed: image.failed.value,
-  message: image.failed.value ? `${label}暂时无法读取` : image.src.value ? `正在读取${label}…` : `${label}暂无可用图片`,
+  message: image.failed.value ? tUiControls('compareLoadFailed', { label }) : image.src.value ? tUiControls('compareLoading', { label }) : tUiControls('compareNoImage', { label }),
 }]))
 function retry(side: 'before' | 'after') {
   containerRef.value?.focus({ preventScroll: true })

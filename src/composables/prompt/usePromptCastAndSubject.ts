@@ -14,6 +14,7 @@ import { sceneDirectorSources, normalizeDirectorSources } from '@/utils/promptPr
 import { normalizeKey, sceneSupportsCharacter } from '@/utils/promptPolicy'
 import { castMemberKey, isCustomCastOutfit, parseCastMember, parseLeadPosition } from '@/utils/promptCast'
 import type { useSceneStore } from '@/stores/sceneStore'
+import { tComposablesPrompt } from '@/i18n/composablesPrompt'
 
 export function usePromptSceneOperations(params: {
   storyOrigin: Ref<StoryOrigin | undefined>
@@ -135,7 +136,7 @@ export function usePromptSceneOperations(params: {
     const popBlueprint = isPopular && currentSubject.blueprintId
       ? sceneBlueprints.value.find(b => b.id === currentSubject.blueprintId) : null
     const sceneTitle = isPopular
-      ? (popBlueprint?.title || (popChar ? `${popChar.displayName} 创作` : '热门角色作品'))
+      ? (popBlueprint?.title || (popChar ? tComposablesPrompt('pcsCharCreation', { name: popChar.displayName }) : tComposablesPrompt('pcsPopularWork')))
       : (activeScene.value?.title ?? (story.value ? story.value.slice(0, 20) : null))
     return {
       subject: currentSubject,
@@ -219,7 +220,7 @@ export function usePromptCastAndSubject(params: {
       // consumers may still need a character after this workspace switches away.
       await Promise.all([loadPopularCatalog(), sceneStore.loadBlueprintCharacter(id)])
     } catch (error) {
-      if (current()) popularBlueprintError.value = error instanceof Error ? error.message : '当前角色场景建议读取失败，请重新读取。'
+      if (current()) popularBlueprintError.value = error instanceof Error ? error.message : tComposablesPrompt('pcsBlueprintsReadFailed')
       throw error
     } finally { if (current()) popularBlueprintLoading.value = false }
   }

@@ -18,8 +18,9 @@ import { MANGA_REQUEST_DRAFT_KEY } from '@/utils/storageKeys'
 import { createImageTaskArchiver, useImageTaskSession } from '@/composables/tasks/useImageTaskSession'
 import { sameTempResultOwner, tempResultOwner } from '@/utils/tempResult'
 import { mangaTaskContext } from '@/application/artwork/mangaTaskResult'
+import { tComposablesMedia } from '@/i18n/composablesMedia'
 
-const message = (error: unknown) => error instanceof Error ? error.message : '操作失败，请稍后重试'
+const message = (error: unknown) => error instanceof Error ? error.message : tComposablesMedia('mangaOpFailedRetry')
 export function useMangaScreen(onSaved: () => void) {
   const parameters = reactive(defaultMangaParameters()), operation = ref<MangaOperation>('comic')
   const redraw = ref(true), randomSeed = ref(true)
@@ -48,7 +49,7 @@ export function useMangaScreen(onSaved: () => void) {
   const saveLocked = computed(() => loading.value || submitting.value || pending.value || cancelling.value || exporting.value || acceptanceUnknown.value)
   const check = () => {
     lifetime.signal.throwIfAborted()
-    if (owner !== imageMediaSession()) throw new Error('运行时或作品库连接已变化，请关闭窗口后重新打开')
+    if (owner !== imageMediaSession()) throw new Error(tComposablesMedia('mangaSessionChanged'))
   }
   const archiveImage = createImageTaskArchiver(check, lifetime.signal)
   const session = useImageTaskSession({ slot: MANGA_REQUEST_DRAFT_KEY, family: 'manga', kinds: ['manga', 'lineart'], signal: lifetime.signal, check,
@@ -58,7 +59,7 @@ export function useMangaScreen(onSaved: () => void) {
   const pending = session.unresolved
   const checkInput = () => {
     check()
-    if (!inputCurrent || inputOwner !== imageMediaSession()) throw new Error('原图所属会话已变化，请关闭窗口后重新导入；原任务可继续查询')
+    if (!inputCurrent || inputOwner !== imageMediaSession()) throw new Error(tComposablesMedia('mangaInputSessionChanged'))
   }
   const lines = useMangaLines({signal:lifetime.signal, check, checkInput, locked:() => locked.value, outputSaveLocked:() => saveLocked.value, loading:lineLoading, exporting, source:() => parent, onSaved})
   const autoLines = computed(() => lines.mode.value === 'auto')
@@ -78,21 +79,21 @@ export function useMangaScreen(onSaved: () => void) {
       && image.width * image.height <= mangaManifest.rewrite.maxSourcePixels
   })
   const extractionIssue = computed(() => {
-    if (!source.value) return '请先导入原图'
-    if (!status.value?.available) return '原生漫画服务尚未就绪'
-    if (!status.value.lineart.available) return status.value.lineart.unavailableReason || '自动线稿模型尚未就绪'
-    if (inputSize.value?.resized && !resize.value) return '请先勾选缩小处理副本'
+    if (!source.value) return tComposablesMedia('mangaNeedSource')
+    if (!status.value?.available) return tComposablesMedia('mangaServiceUnavailable')
+    if (!status.value.lineart.available) return status.value.lineart.unavailableReason || tComposablesMedia('mangaLineModelUnavailable')
+    if (inputSize.value?.resized && !resize.value) return tComposablesMedia('mangaNeedResizeCheck')
     return ''
   })
   const lineMismatch = computed(() => !!lines.imported.value && !!inputSize.value &&
     (lines.imported.value.width !== inputSize.value.width || lines.imported.value.height !== inputSize.value.height))
   const lineIssue = computed(() => {
-    if (autoLines.value && !status.value?.lineart.available) return '自动线稿模型尚未就绪，请查看上方原因'
+    if (autoLines.value && !status.value?.lineart.available) return tComposablesMedia('mangaLineModelUnavailableHint')
     if (lines.mode.value !== 'external') return ''
-    if (redraw.value) return '使用外部线稿前，请先关闭 Qwen 重绘，避免线稿与重绘画面错位'
-    if (!lines.imported.value) return '请导入线稿图片'
-    if (!lines.inputReady.value) return '线稿预览尚未就绪，请重新生成预览'
-    if (lineMismatch.value && !lines.stretch.value) return '线稿尺寸与处理图不同，请明确选择缩放对齐，或导入同尺寸线稿'
+    if (redraw.value) return tComposablesMedia('mangaDisableRedrawFirst')
+    if (!lines.imported.value) return tComposablesMedia('mangaImportLineImage')
+    if (!lines.inputReady.value) return tComposablesMedia('mangaLinePreviewNotReady')
+    if (lineMismatch.value && !lines.stretch.value) return tComposablesMedia('mangaLineSizeDiff')
     return ''
   })
   const recipe = computed(() => Object.fromEntries([
@@ -106,7 +107,7 @@ export function useMangaScreen(onSaved: () => void) {
   const reuseRedraw = computed(() => redraw.value && !!lastRedraw.value && lastRedraw.value.signature === redrawSignature.value)
   const modelIssue = computed(() => {
     const model = status.value?.rewrite.find(m => m.id === rewrite.modelId)
-    if (redraw.value && !model?.available) return model?.unavailableReason || '所选 Qwen 重绘模型尚未就绪'
+    if (redraw.value && !model?.available) return model?.unavailableReason || tComposablesMedia('mangaRedrawModelUnavailable')
     return ''
   })
   const dirty = computed(() => !!result.value && (recipeSignature.value !== resultRecipe || !!job.value && job.value.operation !== 'lineart' && result.value.id !== job.value.id))
@@ -114,13 +115,13 @@ export function useMangaScreen(onSaved: () => void) {
     || lines.expected.value.operation !== 'lineart' && recipeSignature.value !== lineRecipe))
   const progress = computed(() => submitting.value || job.value?.progress == null ? null : Math.round(job.value.progress * 100))
   const startIssue = computed(() => {
-    if (checking.value) return '正在读取服务状态…'
+    if (checking.value) return tComposablesMedia('mangaCheckingStatus')
     if (statusError.value) return statusError.value
-    if (!status.value?.available) return status.value?.unavailableReason || '漫画服务尚未就绪'
-    if (locked.value) return '请先完成或确认当前操作'
-    if (!source.value) return error.value || '请先导入原图'
+    if (!status.value?.available) return status.value?.unavailableReason || tComposablesMedia('mangaNotReady')
+    if (locked.value) return tComposablesMedia('mangaFinishCurrentFirst')
+    if (!source.value) return error.value || tComposablesMedia('mangaNeedSource')
     if (modelIssue.value || lineIssue.value) return modelIssue.value || lineIssue.value
-    if (inputSize.value?.resized && !resize.value) return '请勾选缩小处理副本后再处理'
+    if (inputSize.value?.resized && !resize.value) return tComposablesMedia('mangaNeedResizeBeforeRun')
     return ''
   })
   function setUrl(target: typeof sourceUrl, blob: Blob | null) {
@@ -137,9 +138,9 @@ export function useMangaScreen(onSaved: () => void) {
     catch (e) { if (!lifetime.signal.aborted) {
       status.value = null
       statusError.value = e instanceof ApiClientError && e.status === 404
-        ? '当前运行的后端尚未提供漫画接口，请更新并重启原生后端后重新检查。'
+        ? tComposablesMedia('mangaEndpointMissing')
         : e instanceof ApiClientError && e.code === 'NATIVE_ENGINE_REQUIRED'
-          ? '请在控制室启用原生后端并重启；漫画处理仅使用原生接口。' : message(e)
+          ? tComposablesMedia('mangaNativeRequired') : message(e)
     } }
     finally { checking.value = false }
   }
@@ -152,7 +153,7 @@ export function useMangaScreen(onSaved: () => void) {
       checkInput()
       const artwork = input instanceof File ? undefined : input.artwork
       const blob = input instanceof File ? input : await readDrawingSource(input.url, artwork, signal)
-      const image = await inspectDrawingImage(blob, input instanceof File ? input.name : artwork?.sceneTitle || '当前作品')
+      const image = await inspectDrawingImage(blob, input instanceof File ? input.name : artwork?.sceneTitle || tComposablesMedia('mangaCurrentArtwork'))
       signal.throwIfAborted(); checkInput()
       await session.release(); checkInput()
       source.value = image; parent = artwork ? structuredClone(artwork) : undefined; resize.value = false
@@ -178,11 +179,11 @@ export function useMangaScreen(onSaved: () => void) {
     if (lineIssue.value) throw new Error(lineIssue.value)
     if (modelIssue.value) throw new Error(modelIssue.value)
     if (redraw.value) {
-      if (!rewrite.prompt.trim() || rewrite.prompt.length > 12000) throw new Error('请填写不超过 12000 字符的重绘指令')
+      if (!rewrite.prompt.trim() || rewrite.prompt.length > 12000) throw new Error(tComposablesMedia('mangaRewritePromptInvalid'))
       const { minSize, maxSize, alignment, maxPixels } = mangaManifest.rewrite
       if (![rewrite.width, rewrite.height].every(v => Number.isInteger(v) && v >= minSize && v <= maxSize && v % alignment === 0)
-        || rewrite.width * rewrite.height > maxPixels) throw new Error(`重绘宽高需为 ${minSize}—${maxSize} 内的 ${alignment} 倍数，总像素不超过 ${maxPixels}`)
-      if (!randomSeed.value && (!Number.isInteger(rewrite.seed) || rewrite.seed < 0 || rewrite.seed > 2147483647)) throw new Error('种子需为 0—2147483647 的整数')
+        || rewrite.width * rewrite.height > maxPixels) throw new Error(tComposablesMedia('mangaRewriteSizeInvalid', { min: minSize, max: maxSize, align: alignment, maxPixels }))
+      if (!randomSeed.value && (!Number.isInteger(rewrite.seed) || rewrite.seed < 0 || rewrite.seed > 2147483647)) throw new Error(tComposablesMedia('mangaSeedInvalid'))
     }
     for (const group of mangaManifest.operations[operation.value]) {
       const rules = mangaManifest.parameters[group as keyof typeof parameters]
@@ -190,15 +191,15 @@ export function useMangaScreen(onSaved: () => void) {
         const value = parameters[group as keyof typeof parameters][key]
         if ('choices' in rule ? !(rule.choices as readonly unknown[]).includes(value) :
           typeof value !== 'number' || !Number.isFinite(value) || value < rule.min || value > rule.max || 'integer' in rule && !Number.isInteger(value))
-          throw new Error('有参数超出允许范围，请检查数值后再处理')
+          throw new Error(tComposablesMedia('mangaParamOutOfRange'))
       }
     }
     if (operation.value === 'levels' || operation.value === 'lite') {
-      if (Number(parameters.levels.white) <= Number(parameters.levels.black)) throw new Error('色阶白场需大于黑场')
+      if (Number(parameters.levels.white) <= Number(parameters.levels.black)) throw new Error(tComposablesMedia('mangaLevelsInvalid'))
     }
     if (mangaManifest.operations[operation.value].includes('finish')) {
-      if (Number(parameters.finish.white_point) <= Number(parameters.finish.black_point)) throw new Error('网点白场需大于黑场')
-      if (Number(parameters.finish.dark_tone) < Number(parameters.finish.light_tone)) throw new Error('暗部网点浓度不能小于亮部')
+      if (Number(parameters.finish.white_point) <= Number(parameters.finish.black_point)) throw new Error(tComposablesMedia('mangaHalftoneLevelsInvalid'))
+      if (Number(parameters.finish.dark_tone) < Number(parameters.finish.light_tone)) throw new Error(tComposablesMedia('mangaHalftoneDarkInvalid'))
     }
   }
   async function observe() {
@@ -216,11 +217,11 @@ export function useMangaScreen(onSaved: () => void) {
       }
       check()
       const current = job.value
-      if (!current) throw new Error('原任务身份尚未找到，请核对任务中心')
+      if (!current) throw new Error(tComposablesMedia('mangaOrigTaskMissing'))
       const mainReceived = current.operation !== 'lineart' && current.task.outputs.includes(0)
       if (mainReceived) {
         const width = current.metadata.width, height = current.metadata.height
-        if (typeof width !== 'number' || typeof height !== 'number' || width <= 0 || height <= 0) throw new Error('结果尺寸缺失，请更新原生后端')
+        if (typeof width !== 'number' || typeof height !== 'number' || width <= 0 || height <= 0) throw new Error(tComposablesMedia('mangaResultSizeMissing'))
         if (result.value?.id !== current.id) {
           resultBlob.value = null; setUrl(resultUrl, null); saved.value = false; downloaded.value = false
         }
@@ -230,17 +231,17 @@ export function useMangaScreen(onSaved: () => void) {
       }
       const lineReceived = lines.accept(current)
       if (lineReceived) lineRecipe = submittedRecipe
-      if (!mainReceived && !lineReceived) throw new Error(terminalIssue || '任务尚无可保存的图片，请在任务中心核对')
+      if (!mainReceived && !lineReceived) throw new Error(terminalIssue || tComposablesMedia('mangaNoSaveableResult'))
       preview.value = mainReceived ? 'result' : 'lineart'; error.value = terminalIssue
       if (lineReceived && !lines.outputBlob.value) { await lines.readOutput(); check() }
       if (mainReceived) {
         const blob = await fetchMangaTaskResult(current, lifetime.signal); check()
         resultBlob.value = blob; setUrl(resultUrl, blob)
       }
-      notice.value = '已接收的图片可入册；读取预览后可导出 PNG。'
+      notice.value = tComposablesMedia('mangaResultReceivedNotice')
     } catch (e) {
       if (!lifetime.signal.aborted) {
-        if (job.value?.status === 'cancelled' && !job.value.resultAvailable) notice.value = '后端已确认取消'
+        if (job.value?.status === 'cancelled' && !job.value.resultAvailable) notice.value = tComposablesMedia('mangaCancelConfirmed')
         else error.value = [terminalIssue, message(e)].filter(Boolean).join('；')
       }
     }
@@ -249,7 +250,7 @@ export function useMangaScreen(onSaved: () => void) {
   async function cancel() {
     cancelRequested = true
     if (cancelling.value) return
-    notice.value = '已请求取消，等待任务状态确认'
+    notice.value = tComposablesMedia('mangaCancelRequested')
     const owned = request.value
     if (!owned || requestSettled.value) return
     const current = () => !lifetime.signal.aborted && request.value?.key === owned.key
@@ -258,16 +259,16 @@ export function useMangaScreen(onSaved: () => void) {
       owner = imageMediaSession()
       const receipt = await session.cancel()
       if (!receipt) {
-        acceptanceUnknown.value = false; notice.value = '取消意图已写稳，原请求尚未接收且不会再执行'; return
+        acceptanceUnknown.value = false; notice.value = tComposablesMedia('mangaCancelSavedUnsubmitted'); return
       }
       if (requestSettled.value) {
-        if (job.value?.status === 'cancelled') notice.value = '后端已确认取消'
+        if (job.value?.status === 'cancelled') notice.value = tComposablesMedia('mangaCancelConfirmed')
         if (!observing.value && (job.value?.status !== 'cancelled' || job.value.resultAvailable)) void observe()
         return
       }
-      notice.value = '已请求取消，等待后端确认'; if (!observing.value) void observe()
+      notice.value = tComposablesMedia('mangaCancelWaitingBackend'); if (!observing.value) void observe()
     }
-    catch (e) { if (current() && !requestSettled.value) error.value = `取消尚未确认：${message(e)}` }
+    catch (e) { if (current() && !requestSettled.value) error.value = tComposablesMedia('mangaCancelUnconfirmed', { error: message(e) }) }
     finally { cancelling.value = false }
   }
   async function run(kind: 'manga' | 'lineart' = 'manga', newRedraw = false) {
@@ -278,7 +279,7 @@ export function useMangaScreen(onSaved: () => void) {
       checkInput()
       const sourceOwner = tempResultOwner()
       if (request.value) {
-        if (!requestSettled.value) throw new Error('请先查询原任务，确认结束后再处理')
+        if (!requestSettled.value) throw new Error(tComposablesMedia('mangaCheckPrevTaskFirst'))
         await session.release(); checkInput()
       }
       if (kind === 'lineart') { if (extractionIssue.value) throw new Error(extractionIssue.value) }
@@ -292,25 +293,25 @@ export function useMangaScreen(onSaved: () => void) {
         recipeSnapshot.rewrite.seed = seed
       }
       const blob = await prepareDrawingImage(source.value, resize.value, !!recipeSnapshot.rewrite && resizeInWorker.value, lifetime.signal); checkInput()
-      if (cancelRequested) { notice.value = '已取消，尚未提交任务'; return }
+      if (cancelRequested) { notice.value = tComposablesMedia('mangaCancelledBeforeSubmit'); return }
       const name = await uploadMangaImage(blob, lifetime.signal); checkInput()
-      if (cancelRequested) { notice.value = '已取消，尚未提交任务'; return }
+      if (cancelRequested) { notice.value = tComposablesMedia('mangaCancelledBeforeSubmit'); return }
       const payload: MangaRequest = { ...recipeSnapshot, initImage:name }
       if (kind !== 'lineart' && lines.mode.value === 'external' && lines.imported.value) {
         payload.penLines = await uploadMangaImage(lines.imported.value.blob, lifetime.signal); checkInput()
-        if (cancelRequested) { notice.value = '已取消，尚未提交任务'; return }
+        if (cancelRequested) { notice.value = tComposablesMedia('mangaCancelledBeforeSubmit'); return }
       }
       submittedRecipe = signature; task.value = null
       submittedRedraw = recipeSnapshot.rewrite ? { signature: redrawSignature.value, seed: recipeSnapshot.rewrite.seed } : null
       const input = {...payload}
-      if (!sameTempResultOwner(sourceOwner)) throw new Error('漫画输入所属工作区已改变，尚未提交')
+      if (!sameTempResultOwner(sourceOwner)) throw new Error(tComposablesMedia('mangaWorkspaceChanged'))
       await session.submit(kind, input, mangaTaskContext(parent), { recipe: signature }, () => cancelRequested)
       if (cancelRequested) await cancel()
       void observe()
     } catch (e) {
       if (!lifetime.signal.aborted) {
         acceptanceUnknown.value = Boolean(request.value && !requestSettled.value)
-        error.value = acceptanceUnknown.value ? `任务接收状态未知，已阻止重复提交。可查询原操作或到任务中心核对。详情：${message(e)}` : message(e)
+        error.value = acceptanceUnknown.value ? tComposablesMedia('mangaAcceptanceUnknown', { error: message(e) }) : message(e)
       }
     } finally { submitting.value = false }
   }
@@ -322,12 +323,12 @@ export function useMangaScreen(onSaved: () => void) {
       check()
       if (kind === 'save') {
         await archiveImage(current.task, blob, 0, parent); check()
-        if (result.value?.id === current.id) { saved.value = true; notice.value = '已另存漫画副本，可在我的作品中查看' }
+        if (result.value?.id === current.id) { saved.value = true; notice.value = tComposablesMedia('mangaSavedNotice') }
         onSaved()
       }
-      else if (await downloadDrawingPng(blob!, `绘遇-漫画-${current.id.slice(0, 8)}.png`)) {
+      else if (await downloadDrawingPng(blob!, tComposablesMedia('mangaFileName', { id: current.id.slice(0, 8) }))) {
         check()
-        if (result.value?.id === current.id) { downloaded.value = true; notice.value = '已发起 PNG 保存' }
+        if (result.value?.id === current.id) { downloaded.value = true; notice.value = tComposablesMedia('mangaDownloadedNotice') }
       }
       check()
     } catch (e) { if (!lifetime.signal.aborted && result.value?.id === current.id) error.value = message(e) }
@@ -350,7 +351,7 @@ export function useMangaScreen(onSaved: () => void) {
       if (!request.value) return false
       submittedRecipe = typeof request.value.details?.recipe === 'string' ? request.value.details.recipe : ''
       acceptanceUnknown.value = true
-      notice.value = '正在恢复原漫画或线稿任务；不会重新上传或提交'
+      notice.value = tComposablesMedia('mangaRestoringNotice')
     } catch (e) { acceptanceUnknown.value = true; error.value = message(e) }
     return true
   }
@@ -362,7 +363,7 @@ export function useMangaScreen(onSaved: () => void) {
       request.value = null; task.value = null; acceptanceUnknown.value = false
       lastRedraw.value = null; submittedRedraw = null
       result.value = null; resultBlob.value = null; setUrl(resultUrl, null); lines.reset(); preview.value = 'original'
-      notice.value = '原任务和结果仍保留在任务中心，可导入图片开始新的处理'
+      notice.value = tComposablesMedia('mangaNewTaskNotice')
     } catch (e) { error.value = message(e) }
   }
   return { parameters, operation, redraw, randomSeed, rewrite, reuseRedraw, modelIssue, lines, lineLoading, lineMismatch, lineIssue, lineDirty, extractionIssue, importLine, source, sourceUrl, resize, resizeInWorker, inputSize, result, resultBlob, resultUrl, status, statusError, checking,

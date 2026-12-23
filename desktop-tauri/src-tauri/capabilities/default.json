@@ -19,6 +19,7 @@
     "allow-get-state",
     "allow-get-startup-mode",
     "allow-set-startup-mode",
+    "allow-set-ui-locale",
     "allow-hide",
     "allow-set-ignore-mouse-events-cmd",
     "allow-toggle-always-on-top",

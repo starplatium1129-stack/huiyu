@@ -4,6 +4,7 @@ import type { AnimaJobMetadata, AnimaResultContext } from '@/types/anima'
 import type { DrawEngine } from '@/storage/settingsRepository'
 import { isArtworkCommitIdentity, type ArtworkCommitIdentity } from '@/application/artwork/artworkSaveInput'
 import { getDesktopRuntime } from '@/platform/desktop/runtime'
+import { tUtilsDrawing } from '../i18n/utilsDrawing.ts'
 
 /**
  * 未入册临时成片记录（2026-09-06 体验报告 F2）。
@@ -48,7 +49,7 @@ export function tempResultOwner(): TempResultOwner {
   const state = getDesktopRuntime(), workspace = state.bootstrap?.runtime?.workspace
   if (profileRuntimeActive() || workspace?.domains.includes('artwork')) {
     if (state.connection !== 'ready' || !profileRuntimeActive() || !workspace?.workspaceId || !workspace.principalId
-      || !['artwork', 'draft'].every(domain => workspace.domains.includes(domain as 'artwork' | 'draft'))) throw new Error('临时成片资料身份尚未确认，请恢复原工作区连接')
+      || !['artwork', 'draft'].every(domain => workspace.domains.includes(domain as 'artwork' | 'draft'))) throw new Error(tUtilsDrawing('tempIdentityUnconfirmed'))
     return { kind: 'workspace', workspaceId: workspace.workspaceId, principalId: workspace.principalId }
   }
   return { kind: 'web', origin: location.origin, sourceProfileId: state.bootstrap?.sourceProfileId }
@@ -68,7 +69,7 @@ export function resolveTempResultOwner(record: TempResultRecord): TempResultOwne
   if (record.owner.kind === 'web' && owner.kind === 'workspace' && bootstrap?.sourceOrigin === record.owner.origin
     && (!record.owner.sourceProfileId || record.owner.sourceProfileId === bootstrap.sourceProfileId)
     && bootstrap.runtime?.workspace?.activeMigrationId) return owner
-  throw new Error('临时成片属于另一资料来源，请回到原工作区恢复')
+  throw new Error(tUtilsDrawing('tempOwnerMismatch'))
 }
 
 /** Missing is empty; unreadable identities stop restoration and keep the pointer. */
@@ -77,13 +78,13 @@ export function readTempResult(): TempResultRecord | null {
     const raw = sessionStorage.getItem(TEMP_RESULT_KEY)
     if (!raw) return null
     const parsed: unknown = JSON.parse(raw)
-    if (!isRecord(parsed)) throw new Error('临时成片记录格式无效，原记录已保留')
+    if (!isRecord(parsed)) throw new Error(tUtilsDrawing('tempFormatInvalid'))
     if (parsed.owner && !(parsed.owner.kind === 'web' && typeof parsed.owner.origin === 'string'
       || parsed.owner.kind === 'workspace' && typeof parsed.owner.workspaceId === 'string' && typeof parsed.owner.principalId === 'string'))
-      throw new Error('临时成片来源身份无效，原记录已保留')
-    if (parsed.pendingCommit !== undefined && !isArtworkCommitIdentity(parsed.pendingCommit)) throw new Error('原入册身份无法核对，原记录已保留')
+      throw new Error(tUtilsDrawing('tempSourceInvalid'))
+    if (parsed.pendingCommit !== undefined && !isArtworkCommitIdentity(parsed.pendingCommit)) throw new Error(tUtilsDrawing('tempCommitInvalid'))
     return parsed
-  } catch (error) { throw error instanceof Error ? error : new Error('临时成片记录暂时无法读取') }
+  } catch (error) { throw error instanceof Error ? error : new Error(tUtilsDrawing('tempReadFailed')) }
 }
 
 /** 写入临时记录；存储失败返回 false（调用方负责提示，不静默吞）。 */
@@ -109,7 +110,7 @@ function writeTempResult(record: TempResultRecord): boolean {
 export const confirmTempResult = () => confirmProfileKeys([TEMP_RESULT_KEY], true)
 
 export async function writeTempResultDurable(record: TempResultRecord): Promise<void> {
-  if (!writeTempResult(record)) throw new Error('临时成片身份未写入，入册尚未提交；请检查空间与2MiB工作区正文限制后重试')
+  if (!writeTempResult(record)) throw new Error(tUtilsDrawing('tempWriteFailed'))
   await confirmTempResult()
 }
 

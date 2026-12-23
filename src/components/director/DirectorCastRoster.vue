@@ -111,6 +111,7 @@ import { singleReferenceCastOutfit } from '@/utils/mossCast'
 import { popularPortraitSrc } from '@/utils/popularPortraitSource'
 import { castMemberKey, isCustomCastOutfit, parseCastFormation } from '@/utils/promptCast'
 import { referenceCharacterCount } from '@/application/artwork/interrogateLayout'
+import { localizeCharacterName, localizeFranchiseName, localizeOutfitName } from '@/i18n/dataDisplay'
 
 const props = defineProps<{ engine: string; canvasSize: string; sizeManuallySet: boolean; customMossLayout: boolean }>()
 const pb = usePromptBuilderStore()
@@ -132,8 +133,8 @@ const formationOptions = computed(() => Object.entries(formations.value)
 const displayedFormation = computed(() => pb.effectiveCastFormation === 'staggered' && pb.cast.length < 4 ? 'row' : pb.effectiveCastFormation)
 const showRoster = computed(() => pb.cast.length > 1 || pb.cast.some(member => member.source === 'custom' || isCustomCastOutfit(member.outfitId)))
 const studioCharacters = computed(() => [
-  { id: 'nene', name: panelText('neneFull'), aliases: ['宁宁', '绫地宁宁', 'Ayachi Nene', '綾地寧々'] },
-  { id: 'natsume', name: panelText('natsumeFull'), aliases: ['夏目', '四季夏目', 'Shiki Natsume', '四季ナツメ'] },
+  { id: 'nene', name: panelText('neneFull'), aliases: ['宁宁', '绫地宁宁', 'Ayachi Nene', '綾地寧々'] }, // i18n-ignore: multilingual search aliases for Nene
+  { id: 'natsume', name: panelText('natsumeFull'), aliases: ['夏目', '四季夏目', 'Shiki Natsume', '四季ナツメ'] }, // i18n-ignore: multilingual search aliases for Natsume
 ] as const)
 const outfitNames = computed(() => ({
   neneWitch: panelText('witch'),
@@ -168,9 +169,9 @@ const catalog = computed<ActorDirectoryEntry[]>(() => [
     id: actorKey('popular', item.id),
     characterId: item.id,
     kind: 'popular' as const,
-    name: item.displayName,
-    source: item.franchise,
-    aliases: item.aliases,
+    name: localizeCharacterName(item.id, item.displayName),
+    source: localizeFranchiseName(item.franchise),
+    aliases: [...item.aliases, item.displayName, item.franchise],
     image: popularPortraitSrc(item.id),
   })),
 ])
@@ -183,7 +184,7 @@ const actors = computed(() => pb.cast.map((item, index) => {
   const person = catalog.value.find(entry => entry.id === key)
   const options = item.source === 'studio'
     ? Object.entries(outfitNames.value).filter(([id]) => id.startsWith(item.characterId)).map(([value, label]) => ({ value, label }))
-    : pb.popularCharacters.find(character => character.id === item.characterId)?.outfits.map(outfit => ({ value: outfit.id, label: outfit.name })) ?? []
+    : pb.popularCharacters.find(character => character.id === item.characterId)?.outfits.map(outfit => ({ value: outfit.id, label: localizeOutfitName(item.characterId, outfit.id, outfit.name) })) ?? []
   return {
     key,
     isLead: pb.castLead !== null && castMemberKey(pb.castLead) === key,

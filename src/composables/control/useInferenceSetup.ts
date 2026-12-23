@@ -14,6 +14,7 @@ import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import { setNativeRunnerMode, syncNativeRunnerModeFromModel } from '@/storage/nativeRunnerMode'
 import { readSetupRecovery, saveSetupRecovery, savedSetupModel, flushSetupBeforeRestart, type SetupRecovery } from '@/storage/inferenceSetupRecovery'
 import { initialInferenceModel, recommendedNativeModel } from '@/application/control/inferenceModels'
+import { tComposablesControl } from '@/i18n/composablesControl'
 
 type Submission = { kind: 'prepare-inference-runtime'; input: RuntimePreparationInput }
   | { kind: 'import-inference-model'; input: ModelImportInput }
@@ -122,15 +123,15 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
   let recovery: SetupRecovery | null = null
   let cancelRequest: Promise<void> | null = null
   const local = () => !disposed && isLocalStudioHost()
-  const causeText = (cause: unknown) => cause instanceof Error ? cause.message : '操作未完成，请查看控制室日志'
+  const causeText = (cause: unknown) => cause instanceof Error ? cause.message : tComposablesControl('isOpIncomplete')
   async function ensureCurrentWorkspace(input?: ManagedInferenceInput) {
     const binding = await desktop?.getWorkspace()
     if (binding && (binding.restartRequired || binding.activeRoot !== plan.value?.workspacePath)) {
       workspacePending.value = true; workspaceDraft.value = binding.root; reviewed.value = false; preparedPaths.value = null
-      throw new Error('AI 工作区已改变，请重启绘遇后重新检查；当前操作尚未提交')
+      throw new Error(tComposablesControl('isWorkspaceChangedRestart'))
     }
     if (input && (!currentPlan.value || input.workspacePath !== plan.value?.workspacePath || input.planId !== plan.value.planId)) {
-      throw new Error('工作区或下载清单已改变，请重新检查后再准备')
+      throw new Error(tComposablesControl('isPlanChanged'))
     }
   }
   function workspaceChanged() {
@@ -195,16 +196,16 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
     if (!target || target.id !== match.matchedModelId) return
     if (target.installed) {
       error.value = ''
-      message.value = `已自动识别并切换到「${target.label}」，该模型权重已就绪，无需重复导入。`
+      message.value = tComposablesControl('isAutoSwitchReady', { label: target.label })
       return
     }
     if (match.switched) {
       error.value = ''
       if (canSetup.value) {
-        message.value = `已自动识别为「${target.label}」，正在自动导入并启用…`
+        message.value = tComposablesControl('isAutoImporting', { label: target.label })
         await prepareEngine()
       } else {
-        message.value = `已自动识别并切换到「${target.label}」，确认下方信息后即可导入。`
+        message.value = tComposablesControl('isAutoSwitchConfirm', { label: target.label })
       }
     }
   }
@@ -220,14 +221,14 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
       const signal = planController.signal
       let [result, binding] = await Promise.all([inferenceSetupApi.getPlan(signal, modelId.value || undefined), desktop?.getWorkspace()])
       if (disposed || revision !== planVersion) return
-      if (binding && binding.activeRoot !== result.workspacePath) throw new Error('当前 AI 工作区与运行时目录不一致，请重启绘遇后重新检查')
+      if (binding && binding.activeRoot !== result.workspacePath) throw new Error(tComposablesControl('isWorkspaceMismatchRestart'))
       if (!configured) modelId.value = result.selectedModelId
       else if (!modelId.value) {
         const preferred = initialInferenceModel(result.models, videoRequested.value, requestedModel.value, savedSetupModel(result.workspacePath))
         if (preferred && preferred !== result.selectedModelId) {
           result = await inferenceSetupApi.getPlan(signal, preferred)
           if (disposed || revision !== planVersion) return
-          if (binding && binding.activeRoot !== result.workspacePath) throw new Error('当前 AI 工作区与运行时目录不一致，请重启绘遇后重新检查')
+          if (binding && binding.activeRoot !== result.workspacePath) throw new Error(tComposablesControl('isWorkspaceMismatchRestart'))
         }
         modelId.value = result.selectedModelId
       }
@@ -241,10 +242,10 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
       plan.value = result
       if (!result.resources.some(value => value.id === resourceId.value)) resourceId.value = result.resources[0]?.id ?? ''
       if (!result.models.some(model => model.id === modelId.value)) modelId.value = result.models[0]?.id ?? ''
-      if (error.value.startsWith('读取原生配置清单失败：')) error.value = ''
+      if (error.value.startsWith(tComposablesControl('isReadPlanPrefix'))) error.value = ''
       return true
     } catch (cause) {
-      if (!disposed && revision === planVersion) { plan.value = null; error.value = '读取原生配置清单失败：' + causeText(cause) }
+      if (!disposed && revision === planVersion) { plan.value = null; error.value = tComposablesControl('isReadPlanPrefix') + causeText(cause) }
     } finally { if (!disposed && revision === planVersion) checking.value = false }
   }
   function belongsToWorkspace(value: InferenceSetupOperation): boolean {
@@ -258,17 +259,17 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
       && configured.value.modelsRoot === plan.value.paths.modelsRoot
   }
   function complete(value: InferenceSetupOperation) {
-    if (!belongsToWorkspace(value)) throw new Error('此准备结果属于其他工作区，请重新检查当前目录')
+    if (!belongsToWorkspace(value)) throw new Error(tComposablesControl('isResultWrongWorkspace'))
     if (isPreparedInferencePaths(value.preparedPaths)) preparedPaths.value = { ...value.preparedPaths }
     if (value.kind === 'import-inference-model') invalidateInspection()
-    message.value = value.kind === 'prepare-inference-runtime' ? '离线运行库准备完成。可填入高级路径并保存；真实生成尚未验证。'
-      : value.kind === 'import-inference-model' ? '完整目录已复制。此导入仅检查布局，请继续核对组件与兼容性。'
-      : value.kind === 'prepare-native-engine' ? '准备完成，原生引擎设置已保存。'
-      : value.kind === 'install-native-runtime' ? '运行库已就绪。'
-      : value.kind === 'install-native-runner' ? value.message || '原生组件安装已结束。'
-      : value.kind === 'download-native-resource' ? `所选资源已完成完整文件校验${value.resourceRoot ? `，保存于 ${value.resourceRoot}` : ''}。回到创作页重新检测资源；若刚修改了模型目录，请先重启绘遇。实际生成效果仍待设备验收。`
-      : '原生模型已下载并完成组件校验，接下来启用原生引擎。'
-    if (cancelState.value === 'accepted') message.value += ' 取消请求前操作已完成，以此终态为准。'
+    message.value = value.kind === 'prepare-inference-runtime' ? tComposablesControl('isRuntimePrepared')
+      : value.kind === 'import-inference-model' ? tComposablesControl('isModelImported')
+      : value.kind === 'prepare-native-engine' ? tComposablesControl('isNativeEngineSaved')
+      : value.kind === 'install-native-runtime' ? tComposablesControl('isRuntimeReady')
+      : value.kind === 'install-native-runner' ? value.message || tComposablesControl('isRunnerInstalled')
+      : value.kind === 'download-native-resource' ? tComposablesControl('isResourceVerified', { location: value.resourceRoot ? tComposablesControl('isResourceLocation', { root: value.resourceRoot }) : '' })
+      : tComposablesControl('isModelVerified')
+    if (cancelState.value === 'accepted') message.value += tComposablesControl('isCancelledAfterDone')
     if (value.kind === 'prepare-native-engine' || value.kind === 'install-native-runner' || value.kind === 'install-native-runtime' && coreOperation.value) onActivated(value)
   }
   // Another window may have replaced this workspace's recovery record while
@@ -278,7 +279,7 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
     if (workspace === plan.value?.workspacePath && current?.workspace === expected?.workspace
       && current?.id === expected?.id && current?.runtimeId === expected?.runtimeId) return
     operation.value = null
-    throw new Error('准备记录或工作区已变化，请重新核对进度。')
+    throw new Error(tComposablesControl('isRecoveryChanged'))
   }
   async function observe(result: InferenceSetupResult) {
     if (disposed || observing) return
@@ -292,20 +293,20 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
         recoverJournal: true,
         // Disposing detaches this observer. Cancel only through the explicit operation-ID request.
         onOperation(value) {
-          if (disposed) throw new Error('停止观察')
-          if (!isInferenceSetupOperation(value) || value.id !== id || !belongsToWorkspace(value)) throw new Error('后台操作或工作区已改变，请重新核对状态')
+          if (disposed) throw new Error(tComposablesControl('isStopObserve'))
+          if (!isInferenceSetupOperation(value) || value.id !== id || !belongsToWorkspace(value)) throw new Error(tComposablesControl('isBgOpChanged'))
           operation.value = { ...value, preparedPaths: value.preparedPaths ?? operation.value?.preparedPaths }
         },
-        onMessage(value) { if (!disposed) message.value = cancelState.value === 'accepted' ? '已请求取消，等待后台确认结束：' + value : value },
+        onMessage(value) { if (!disposed) message.value = cancelState.value === 'accepted' ? tComposablesControl('isCancelWaitingBg', { msg: value }) : value },
       })
       if (!disposed && operation.value) { await cancelRequest; complete(operation.value); finished = true }
     } catch (cause) {
       if (!disposed) {
         if (operation.value?.status === 'failed') {
           error.value = causeText(cause)
-          message.value = operation.value.interrupted ? '上次准备因运行时退出而中断，已完成文件保留；确认原安装器退出后，可重新核对清单。' : '当前步骤已结束，已完成文件保留。核对错误后可重试此步骤。'
+          message.value = operation.value.interrupted ? tComposablesControl('isInterruptedNote') : tComposablesControl('isStepEndedNote')
           finished = true
-        } else { operationUncertain.value = true; error.value = '状态尚未确认，后台操作可能仍在运行。' + causeText(cause) }
+        } else { operationUncertain.value = true; error.value = tComposablesControl('isStatusUnconfirmed', { error: causeText(cause) }) }
       }
     } finally {
       observing = false
@@ -317,7 +318,7 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
             try {
               assertCurrentRecovery(recovery.workspace, recovery)
               await saveSetupRecovery(recovery.workspace, null); recovery = null
-            } catch (cause) { operationUncertain.value = true; error.value = '操作已结束，但恢复记录未能清除：' + causeText(cause) }
+            } catch (cause) { operationUncertain.value = true; error.value = tComposablesControl('isClearRecoveryFailed', { error: causeText(cause) }) }
           }
           await refreshPlan()
         }
@@ -331,30 +332,30 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
       const workspace = plan.value.workspacePath
       const requested = readSetupRecovery(workspace)
       recovery = requested
-      if (recovery && recovery.workspace !== workspace) throw new Error('原操作属于其他 AI 工作区，请切回原目录核对结果')
+      if (recovery && recovery.workspace !== workspace) throw new Error(tComposablesControl('isOpWrongWorkspace'))
       const result = await localSetupApi.getOperation(undefined, recovery?.id ?? operation.value?.id)
       if (disposed) return
       assertCurrentRecovery(workspace, requested)
       if (recovery && !result.operation && result.runtimeId !== recovery.runtimeId) {
         await saveSetupRecovery(recovery.workspace, null); recovery = null; operation.value = null
-        operationUncertain.value = false; busy.value = false; error.value = ''; message.value = '上次请求未被后台接收，可以重新确认清单。'; return
+        operationUncertain.value = false; busy.value = false; error.value = ''; message.value = tComposablesControl('isPrevNotReceived'); return
       }
       const value = result.operation
       if (!configured && (recovery || value?.status === 'running')
         && (!isInferenceSetupOperation(value) || !belongsToWorkspace(value))) {
-        throw new Error('另有准备任务待核对。请先在原安装入口确认结果，再重新检查语音环境。')
+        throw new Error(tComposablesControl('isOtherPrepPending'))
       }
       if (recovery && isInferenceSetupOperation(value) && value.id === recovery.id
         && belongsToWorkspace(value) && value.status !== 'running') {
         await saveSetupRecovery(recovery.workspace, null); recovery = null
         operation.value = null; operationUncertain.value = false; busy.value = false
         error.value = value.status === 'failed'
-          ? '上次准备未完成：' + (value.error.trim() || value.message.trim() || '请核对当前清单后再试。')
+          ? tComposablesControl('isPrevIncomplete', { error: value.error.trim() || value.message.trim() || tComposablesControl('isCheckManifestRetry') })
           : ''
         message.value = value.status === 'failed' ? ''
-          : '上次准备已结束，已重新读取当前安装状态。'
+          : tComposablesControl('isPrevFinished')
         if (!configured) {
-          if (value.status === 'failed') error.value = value.error || value.message || '上次语音修复未完成，请重新检查或重试。'
+          if (value.status === 'failed') error.value = value.error || value.message || tComposablesControl('isPrevVoiceRepairFailed')
           else onActivated(value)
         }
         return
@@ -369,10 +370,10 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
       const own = isInferenceSetupOperation(value) && belongsToWorkspace(value)
         && (operation.value ? value.id === operation.value.id : recovery ? value.id === recovery.id : true)
       if (!own) {
-        if (recovery || (operation.value?.status === 'running' && belongsToWorkspace(operation.value))) throw new Error('尚未找到原编号的记录；请勿重复提交。重新检查仍无记录时，完全退出并重启绘遇后再次检查')
+        if (recovery || (operation.value?.status === 'running' && belongsToWorkspace(operation.value))) throw new Error(tComposablesControl('isOrigIdMissing'))
         operation.value = null; operationUncertain.value = false; busy.value = false
         if (value?.status === 'running') {
-          error.value = ''; message.value = '另一项准备正在进行，可在对应入口查看进度。完成后再检查原生引擎。'
+          error.value = ''; message.value = tComposablesControl('isOtherPrepRunning')
         }
         return
       }
@@ -414,10 +415,10 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
       await ensureCurrentWorkspace(managed)
       const before = await localSetupApi.getOperation()
       if (disposed) return
-      if (before.operation?.status === 'running') throw new Error('控制室另有操作正在运行，请等待结束后重试')
-      if (!before.runtimeId) throw new Error('运行时版本尚不支持操作恢复，请更新并重启绘遇')
+      if (before.operation?.status === 'running') throw new Error(tComposablesControl('isControlOpRunning'))
+      if (!before.runtimeId) throw new Error(tComposablesControl('isRuntimeNoRecovery'))
       if (!configured && readSetupRecovery(workspacePath.value)) {
-        throw new Error('另有准备任务待核对，请先重新检查语音环境')
+        throw new Error(tComposablesControl('isVoicePrepPending'))
       }
       const id = crypto.randomUUID()
       recovery = { id, workspace: workspacePath.value, runtimeId: before.runtimeId }
@@ -433,13 +434,13 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
         : next.kind === 'install-native-runner' ? await inferenceSetupApi.installRunner(next.input)
         : next.kind === 'download-native-resource' ? await inferenceSetupApi.downloadResource(next.input) : await inferenceSetupApi.downloadModel(next.input)
       if ('hfToken' in next.input) delete next.input.hfToken
-      if (result.operation.id !== recovery?.id) throw new Error('返回的操作编号与提交编号不同，请核对原操作')
+      if (result.operation.id !== recovery?.id) throw new Error(tComposablesControl('isOpIdMismatch'))
       if (!disposed) await observe(result)
     } catch (cause) {
       if ('hfToken' in next.input) delete next.input.hfToken
       if (disposed) return
       if (posted && !(cause instanceof ApiClientError && cause.kind === 'http' && cause.status >= 400 && cause.status < 500 && cause.code !== 'OPERATION_EXISTS')) {
-        operationUncertain.value = true; error.value = '请求结果尚未确认，正在核对后台操作；请勿重复提交。'; await reconcile()
+        operationUncertain.value = true; error.value = tComposablesControl('isRequestUnconfirmed'); await reconcile()
       } else {
         error.value = causeText(cause)
         try { if (recovery) await saveSetupRecovery(recovery.workspace, null); recovery = null }
@@ -485,12 +486,12 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
         workspacePath: plan.value.workspacePath, planId: plan.value.planId, runnerId, reviewed: true,
       })
       if (!disposed) {
-        message.value = '已回滚至上一份通过校验的版本。'
+        message.value = tComposablesControl('isRollbackDone')
         onActivated()
         await refreshPlan()
       }
     } catch (cause) {
-      if (!disposed) error.value = '版本回滚未完成：' + causeText(cause)
+      if (!disposed) error.value = tComposablesControl('isRollbackFailed', { error: causeText(cause) })
     } finally {
       if (!disposed) rollingBackRunner.value = null
     }
@@ -520,11 +521,11 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
       hfToken.value = ''
       const engineKey = selectedModel.value?.family === 'video' ? 'videoEngine' : 'engine'
       const result = await inferenceSetupApi.activate(input, activationController.signal, engineKey).finally(() => { delete input.hfToken })
-      if (!disposed) { message.value = result.restartRequired ? '原生引擎设置已保存，重启绘遇后生效。' : '原生引擎设置已保存，正在重新检查。'; onActivated(); await refreshPlan() }
+      if (!disposed) { message.value = result.restartRequired ? tComposablesControl('isSavedRestart') : tComposablesControl('isSavedRechecking'); onActivated(); await refreshPlan() }
     } catch (cause) {
       if (!disposed) {
-        error.value = '启用请求结果尚未确认：' + causeText(cause)
-        message.value = '设置可能已保存。请根据重新读取的当前引擎与重启提示继续；当前引擎确认为原生前不视为启用完成。'
+        error.value = tComposablesControl('isActivateUnconfirmed', { error: causeText(cause) })
+        message.value = tComposablesControl('isActivateMaySaved')
         await refreshPlan(); if (!disposed) onActivated()
       }
     } finally { activationController = null; if (!disposed) activating.value = false }
@@ -553,10 +554,10 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
     cancelRequest = (async () => {
       try {
         await localSetupApi.cancelEnvironment(id)
-        if (!disposed && operation.value?.id === id) { cancelState.value = 'accepted'; if (hasRunningOperation.value) message.value = '已请求取消，等待后台确认结束…' }
+        if (!disposed && operation.value?.id === id) { cancelState.value = 'accepted'; if (hasRunningOperation.value) message.value = tComposablesControl('isCancelRequested') }
       } catch (cause) {
         if (!disposed && operation.value?.id === id && hasRunningOperation.value) {
-          cancelState.value = 'failed'; error.value = '取消结果未确认，可重试取消。' + causeText(cause)
+          cancelState.value = 'failed'; error.value = tComposablesControl('isCancelFailedRetry', { error: causeText(cause) })
         }
       }
       finally { cancelRequest = null }
@@ -593,7 +594,7 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
   }
   async function openFolder() {
     if (!desktop || disposed) return
-    try { if (!await desktop.openWorkspace()) throw new Error('打开工作区失败，请根据完整路径打开文件夹') }
+    try { if (!await desktop.openWorkspace()) throw new Error(tComposablesControl('isOpenFolderFailed')) }
     catch (cause) { if (!disposed) workspaceError.value = causeText(cause) }
   }
   async function restart() {
@@ -604,7 +605,7 @@ export function useInferenceSetup(configured: Ref<InferenceSettings> | null, blo
       if (disposed) return
       await desktop.restartForSetup()
     }
-    catch (cause) { if (!disposed) error.value = '重启未完成，请完全退出并重新打开绘遇。' + causeText(cause) }
+    catch (cause) { if (!disposed) error.value = tComposablesControl('isRestartFailed', { error: causeText(cause) }) }
     finally { if (!disposed) restarting.value = false }
   }
   // Aborting an activation observer only detaches the client; a submitted save

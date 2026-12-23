@@ -1,4 +1,5 @@
 import { localSetupApi } from './localSetupApi'
+import { tApiRuntime } from '../i18n/apiRuntime'
 import { readTaskStatus } from './taskStatusRead'
 import type { ControlActionResult } from '../types/api'
 
@@ -14,7 +15,7 @@ export async function waitLocalSetupOperation(result: ControlActionResult, optio
 } = {}) {
   const original=result.operation
   const id=original?.id
-  if(!id)throw new Error('准备操作尚未确认，请查看控制室')
+  if(!id)throw new Error(tApiRuntime('setupOpCheckControl'))
   const timeout = AbortSignal.timeout(options.timeoutMs ?? 210_000)
   const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout
   const read = (): ReturnType<typeof localSetupApi.getOperation> => localSetupApi.getOperation(signal, id)
@@ -26,12 +27,12 @@ export async function waitLocalSetupOperation(result: ControlActionResult, optio
       const status = await (options.recoverJournal ? readTaskStatus(read, signal) : read())
       signal.throwIfAborted()
       const operation = status.operation
-      if (operation?.id !== id) throw new Error('操作状态已改变，请查看控制室')
+      if (operation?.id !== id) throw new Error(tApiRuntime('opStateChangedControl'))
       if (runtimeId && runtimeId !== status.runtimeId) {
         // The install observer validates workspace ownership before it adopts a journal receipt.
         const terminal = operation.status === 'completed' || operation.status === 'failed'
         if (!options.recoverJournal || !terminal || operation.kind !== original.kind
-          || operation.startedAt !== original.startedAt) throw new Error('操作状态已改变，请查看控制室')
+          || operation.startedAt !== original.startedAt) throw new Error(tApiRuntime('opStateChangedControl'))
       }
       runtimeId = status.runtimeId
       options.onOperation?.(operation)
@@ -42,7 +43,7 @@ export async function waitLocalSetupOperation(result: ControlActionResult, optio
     }
   } catch (error) {
     if (options.signal?.aborted && !options.observeOnly) void localSetupApi.cancelEnvironment(id).catch(() => {})
-    if (timeout.aborted && !options.signal?.aborted) throw new Error('准备状态待确认，请到控制室重新查看')
+    if (timeout.aborted && !options.signal?.aborted) throw new Error(tApiRuntime('setupStatePendingControl'))
     throw error
   }
 }

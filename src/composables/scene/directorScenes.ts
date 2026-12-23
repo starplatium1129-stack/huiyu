@@ -9,6 +9,7 @@ import { supportsDrawingSize } from '@/composables/generation/animaSessionContra
 import { computed, type Ref } from 'vue'
 import { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import type { Scene } from '@/types/scene'
+import { tComposablesScene } from '@/i18n/composablesScene'
 
 /** Apply the recorded engine before its settings; unsupported resources are reported explicitly. */
 export function applyGeneratedSceneSettings(value: unknown, input: UseDirectorPopularInput): string[] {
@@ -20,7 +21,7 @@ export function applyGeneratedSceneSettings(value: unknown, input: UseDirectorPo
   const character = parameters.characterId || parameters.character
   if (!pb.isPopular && (character === 'nene' || character === 'natsume' || character === 'triad')) pb.setChar(character)
   setDrawEngine(recipe.engine, { silent: true })
-  if (input.drawEngine.value !== recipe.engine) return ['原引擎当前不可用，请先选择支持的角色与引擎']
+  if (input.drawEngine.value !== recipe.engine) return [tComposablesScene('origEngineUnavailable')]
   // The saved prompt already contains the original manual input. Leaving a previous
   // scene's extra layers here would silently add different clothes/actions on reuse.
   pb.manualTags = new Set()
@@ -37,12 +38,12 @@ export function applyGeneratedSceneSettings(value: unknown, input: UseDirectorPo
   const savedSize = parameters.size?.replace('×', 'x')
   const size = savedSize && /^\d{3,4}x\d{3,4}$/.test(savedSize)
     && savedSize.split('x').every(part => Number(part) >= 512 && Number(part) <= 4096 && Number(part) % 8 === 0) ? savedSize : undefined
-  if (savedSize && !size) notes.push('原画幅记录无效，保留当前画幅')
+  if (savedSize && !size) notes.push(tComposablesScene('origSizeInvalid'))
   if (recipe.engine === 'sd') {
     if (modelId && (sd.models.value.includes(modelId) || sd.checkpoint.value === modelId)) {
       pb.sdModelName = modelId
       pb.applyModelProfile(modelId, { applySize: false })
-    } else notes.push(modelId ? `原底模 ${modelId} 当前不可用，保留当前底模` : '未记录底模，保留当前底模')
+    } else notes.push(modelId ? tComposablesScene('origCheckpointUnavailable', { modelId }) : tComposablesScene('noCheckpointRecorded'))
     if (size) { input.sdSize.value = size; pb.sdParams.size = size; pb.markParamTouched('size') }
     for (const key of ['cfg', 'steps', 'hiresScale', 'hiresSteps', 'hiresDenoise'] as const) {
       const value = number(parameters[key])
@@ -61,12 +62,12 @@ export function applyGeneratedSceneSettings(value: unknown, input: UseDirectorPo
     if (modelId) {
       // applyModel records ownership of defaults, so the status refresh cannot reset a valid restored model's parameters.
       applyModel(modelId)
-      if (!model) notes.push(`原底模 ${modelId} 尚未确认可用，请核对后生成`)
-    } else notes.push('未记录底模，保留当前底模')
+      if (!model) notes.push(tComposablesScene('origCheckpointUnconfirmed', { modelId }))
+    } else notes.push(tComposablesScene('noCheckpointRecorded'))
     const patch: Partial<AnimaGenerationState> = { family: recipe.engine, styleLoraId: '' }
     if (size) {
       const [width, height] = size.split('x').map(Number)
-      if (!supportsDrawingSize(model, size)) notes.push(`原画幅 ${size} 不受当前底模支持，请调整后生成`)
+      if (!supportsDrawingSize(model, size)) notes.push(tComposablesScene('origSizeUnsupported', { size }))
       patch.width = width; patch.height = height
     }
     for (const key of ['cfg', 'steps', 'hiresScale', 'hiresDenoise', 'loraStrength'] as const) {
@@ -84,19 +85,19 @@ export function applyGeneratedSceneSettings(value: unknown, input: UseDirectorPo
     if (recipe.engine === 'anima' && loraId) {
       patch.loraId = loraId
       if (binding && parameters.loraStrength === undefined) patch.loraStrength = binding.loraStrength
-      if (!animaState.value.loras.some(lora => lora.id === loraId && lora.available !== false)) notes.push('原角色 LoRA 尚未确认可用，请核对后生成')
+      if (!animaState.value.loras.some(lora => lora.id === loraId && lora.available !== false)) notes.push(tComposablesScene('origCharLoraUnconfirmed'))
     } else patch.loraId = ''
     if (recipe.engine === 'krea2') {
       const styles = readKreaStyles(parameters)
       Object.assign(patch, kreaStyleState(styles), { kreaStyleRecipeId: parameters.kreaStyleRecipeId ?? '' })
       for (const row of styles) {
-        if (!animaState.value.styleLoras.some(lora => lora.id === row.id && lora.available)) notes.push(`原风格 LoRA ${row.id} 尚未确认可用，请核对后生成`)
+        if (!animaState.value.styleLoras.some(lora => lora.id === row.id && lora.available)) notes.push(tComposablesScene('origStyleLoraUnconfirmed', { id: row.id }))
       }
     }
     patchAnimaState(patch)
   }
   pb.setArtistStyleIds([...(parameters.artistStyleIds || [])])
-  notes.push('提示词将按当前规则重新编译，画面可能与原图不同')
+  notes.push(tComposablesScene('promptRecompileNote'))
   return notes
 }
 
@@ -169,17 +170,17 @@ export function useDirectorDerived(input: DirectorDerivedInput) {
   })
   const vramHint = computed(() => {
     const b = vramBudget.value
-    const base = `最终 ${b.width}×${b.height} · ${b.megapixels.toFixed(1)} MP`
-    if (vramLevel.value === 'danger') return base + ' · 16G 显存可能 OOM'
-    if (vramLevel.value === 'warn') return base + ' · 接近 16G 上限'
+    const base = tComposablesScene('vramBase', { width: b.width, height: b.height, mp: b.megapixels.toFixed(1) })
+    if (vramLevel.value === 'danger') return base + tComposablesScene('vramDanger')
+    if (vramLevel.value === 'warn') return base + tComposablesScene('vramWarn')
     return base
   })
   const baseResolutionHint = computed(() => {
     const [w, h] = sdSize.value.split('x').map(Number)
     const megapixels = ((w || 832) * (h || 1216)) / 1_000_000
-    const base = `基础 ${w}×${h} · ${megapixels.toFixed(1)} MP`
-    if (baseResolutionRisk.value === 'danger') return base + ' · SDXL 人物结构风险高'
-    return base + ' · SDXL 人物结构风险偏高'
+    const base = tComposablesScene('resBase', { width: w, height: h, mp: megapixels.toFixed(1) })
+    if (baseResolutionRisk.value === 'danger') return base + tComposablesScene('resDanger')
+    return base + tComposablesScene('resWarn')
   })
   const canUseFaceDetailer = computed(() => {
     const [w, h] = sdSize.value.split('x').map(Number)

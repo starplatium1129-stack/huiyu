@@ -46,7 +46,7 @@ function previewRecipeSubmission(context: RecipePreviewContext): RecipeSnapshot 
   if (!request) return null
   return {
     engine: context.engine.value, model: request.modelId, size: `${request.width}x${request.height}`, seed: request.seed ?? -1,
-    steps: request.steps, cfg: request.cfg, sampler: '底模默认', scheduler: '底模默认',
+    steps: request.steps, cfg: request.cfg, sampler: panelText('modelDefault'), scheduler: panelText('modelDefault'),
     lora: request.loraId ? `${request.loraId}${request.loraStrength == null ? '' : `:${request.loraStrength}`}` : null,
     ...kreaStyleSnapshot(request), ...(context.engine.value === 'krea2' ? { kreaStyleRecipeId: context.kreaStyleRecipeId() } : {}),
     hiresFix: Boolean(request.hiresFix), hiresScale: request.hiresScale ?? null,

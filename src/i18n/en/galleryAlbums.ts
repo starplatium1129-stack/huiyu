@@ -19,7 +19,7 @@ export default {
   editRule: "Edit criteria",
   removeNamed: "Remove smart album: {title}",
   removeAlbum: "Remove album",
-  workCount: "{count} artworks",
+  workCount: "{count} artwork(s)",
   filters: "Filter works by character and tag",
   character: "Character",
   byCharacter: "Filter by character",

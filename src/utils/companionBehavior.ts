@@ -1,3 +1,4 @@
+import { tUtilsCompanion, type UtilsCompanionMessageKey } from '../i18n/utilsCompanion.ts'
 /**
  * 陪伴事件检测器（纯 TS，无 DOM）。
  *
@@ -91,12 +92,12 @@ export const EVENT_ROUTE: Record<CompanionDetectedEvent, string> = {
 
 /** 事件 → 系统通知标题（供 desktopBridge.notify 使用）。 */
 export const EVENT_NOTIFY_TITLE: Record<CompanionDetectedEvent, string> = {
-  'image-ready': '图片生成完成',
-  'studio-inspiration': '画室灵感更新',
-  'service-back': '服务恢复',
-  'service-down': '服务掉线',
-  'image-files-ready': '原生绘图入口文件已准备',
-  'image-files-missing': '原生绘图入口文件待检查',
+  get 'image-ready'() { return tUtilsCompanion('evtImageReady') },
+  get 'studio-inspiration'() { return tUtilsCompanion('evtStudioInspiration') },
+  get 'service-back'() { return tUtilsCompanion('evtServiceBack') },
+  get 'service-down'() { return tUtilsCompanion('evtServiceDown') },
+  get 'image-files-ready'() { return tUtilsCompanion('evtImageFilesReady') },
+  get 'image-files-missing'() { return tUtilsCompanion('evtImageFilesMissing') },
 }
 
 /**
@@ -337,63 +338,63 @@ interface EnvironmentGreeting {
   line: string
 }
 
-const SLOT_LABEL: Record<EnvironmentTimeSlot, string> = {
-  'late-night': '深夜',
-  'early-morning': '清晨',
-  morning: '上午',
-  noon: '正午',
-  afternoon: '下午',
-  evening: '傍晚',
-  night: '夜晚',
+const SLOT_LABEL_KEYS: Record<EnvironmentTimeSlot, UtilsCompanionMessageKey> = {
+  'late-night': 'slotLateNight',
+  'early-morning': 'slotEarlyMorning',
+  morning: 'slotMorning',
+  noon: 'slotNoon',
+  afternoon: 'slotAfternoon',
+  evening: 'slotEvening',
+  night: 'slotNight',
 }
 
 function slotLabel(slot: EnvironmentTimeSlot): string {
-  return SLOT_LABEL[slot]
+  return tUtilsCompanion(SLOT_LABEL_KEYS[slot])
 }
 
 /** 角色环境台词表：每时间片若干句，周末优先取 weekend 条目。 */
-const ENVIRONMENT_LINES: Record<string, {
-  weekday: Record<EnvironmentTimeSlot, string[]>
-  weekend: Record<EnvironmentTimeSlot, string[]>
+const ENVIRONMENT_LINE_KEYS: Record<string, {
+  weekday: Record<EnvironmentTimeSlot, UtilsCompanionMessageKey[]>
+  weekend: Record<EnvironmentTimeSlot, UtilsCompanionMessageKey[]>
 }> = {
   nene: {
     weekday: {
-      'late-night': ['都这么晚啦……还不休息的话，我会担心的。', '夜深了。要是睡不着，我陪你聊聊天吧。'],
-      'early-morning': ['早上好。……昨晚睡得好吗？', '清晨的阳光很不错呢。今天也一起加油吧。'],
-      morning: ['上午好。有什么想做的事，都可以告诉我。', '今天上午的计划是什么？我帮你记着。'],
-      noon: ['中午啦。记得好好吃饭，别又凑合。', '午休时间……要一起休息一会儿吗？'],
-      afternoon: ['下午好。要不要喝点什么，歇一歇？', '下午的阳光有点懒洋洋的……你想做什么？'],
-      evening: ['傍晚了呢。今天辛苦了，剩下的时间放松一下吧。', '夕阳很好看……要一起看看吗？'],
-      night: ['晚上好。今天过得怎么样？', '夜晚最适合说悄悄话了。'],
+      'late-night': ['neneWdLate1', 'neneWdLate2'],
+      'early-morning': ['neneWdEarly1', 'neneWdEarly2'],
+      morning: ['neneWdMorn1', 'neneWdMorn2'],
+      noon: ['neneWdNoon1', 'neneWdNoon2'],
+      afternoon: ['neneWdAft1', 'neneWdAft2'],
+      evening: ['neneWdEve1', 'neneWdEve2'],
+      night: ['neneWdNight1', 'neneWdNight2'],
     },
     weekend: {
-      'late-night': ['周末的深夜……反而更睡不着了呢。', '明天不用早起，可以多聊一会儿。'],
-      'early-morning': ['周末的早上，想睡懒觉也完全可以哦。', '今天不用赶时间……慢慢来。'],
-      morning: ['周末上午好。今天有什么安排吗？', '难得的休息日，想怎么过呢？'],
-      noon: ['周末的正午……要不要一起做点什么？', '难得休息，午饭想吃什么？'],
-      afternoon: ['周末下午。想去哪里走走吗？', '休息日的午后最舒服了。'],
-      evening: ['周末的傍晚，感觉时间都变慢了。', '周末晚上，做点喜欢的事吧。'],
-      night: ['周末的夜晚，可以聊得晚一点。', '明天还有一天休息……今晚慢慢过。'],
+      'late-night': ['neneWeLate1', 'neneWeLate2'],
+      'early-morning': ['neneWeEarly1', 'neneWeEarly2'],
+      morning: ['neneWeMorn1', 'neneWeMorn2'],
+      noon: ['neneWeNoon1', 'neneWeNoon2'],
+      afternoon: ['neneWeAft1', 'neneWeAft2'],
+      evening: ['neneWeEve1', 'neneWeEve2'],
+      night: ['neneWeNight1', 'neneWeNight2'],
     },
   },
   natsume: {
     weekday: {
-      'late-night': ['这么晚还不睡？……咖啡我可不会给你续了。', '深夜了。工作是做不完的，去睡吧。'],
-      'early-morning': ['早。今天也照常营业。', '早班时间……你先坐，咖啡马上好。'],
-      morning: ['上午好。今天想喝什么？', '上午的店里很安静。'],
-      noon: ['中午了。要吃饭还是继续干活？……别饿着。', '午间休息，店里就我们俩。'],
-      afternoon: ['下午好。困的话，黑咖啡提神。', '下午的客人少了，正好清静。'],
-      evening: ['傍晚了。今天辛苦，收工吧。', '这个点最适合放空。'],
-      night: ['晚上好。打烊后的店，只为你开。', '夜里想聊什么？我听着。'],
+      'late-night': ['natWdLate1', 'natWdLate2'],
+      'early-morning': ['natWdEarly1', 'natWdEarly2'],
+      morning: ['natWdMorn1', 'natWdMorn2'],
+      noon: ['natWdNoon1', 'natWdNoon2'],
+      afternoon: ['natWdAft1', 'natWdAft2'],
+      evening: ['natWdEve1', 'natWdEve2'],
+      night: ['natWdNight1', 'natWdNight2'],
     },
     weekend: {
-      'late-night': ['周末深夜……难得清闲。', '明天休息，今晚可以晚点。'],
-      'early-morning': ['周末早上好啊。睡到自然醒了？', '难得的休息日，别急着起。'],
-      morning: ['周末上午。今天要出门吗？', '休息日想怎么安排？'],
-      noon: ['周末中午，想吃点什么？', '难得的假日，别又对着屏幕。'],
-      afternoon: ['周末下午。去晒晒太阳如何？', '下午茶时间到了。'],
-      evening: ['周末傍晚，风挺舒服的。', '难得的休息日，做点喜欢的事吧。'],
-      night: ['周末夜晚，可以放松了。', '明天还有一天，今晚慢慢来。'],
+      'late-night': ['natWeLate1', 'natWeLate2'],
+      'early-morning': ['natWeEarly1', 'natWeEarly2'],
+      morning: ['natWeMorn1', 'natWeMorn2'],
+      noon: ['natWeNoon1', 'natWeNoon2'],
+      afternoon: ['natWeAft1', 'natWeAft2'],
+      evening: ['natWeEve1', 'natWeEve2'],
+      night: ['natWeNight1', 'natWeNight2'],
     },
   },
 }
@@ -405,18 +406,18 @@ export function pickEnvironmentGreeting(
 ): EnvironmentGreeting {
   const slot = timeSlotOf(date)
   const weekend = isWeekend(date)
-  const table = ENVIRONMENT_LINES[characterId]
+  const table = ENVIRONMENT_LINE_KEYS[characterId]
   if (!table) {
     return {
       slot,
       weekend,
-      line: weekend ? '周末好。' : `${slotLabel(slot)}好。`,
+      line: weekend ? tUtilsCompanion('greetingWeekendFallback') : tUtilsCompanion('greetingSlotFallback', { slot: slotLabel(slot) }),
     }
   }
   const lines = (weekend ? table.weekend : table.weekday)[slot]
   if (!lines || !lines.length) {
-    return { slot, weekend, line: `${slotLabel(slot)}好。` }
+    return { slot, weekend, line: tUtilsCompanion('greetingSlotFallback', { slot: slotLabel(slot) }) }
   }
   const index = ((Math.abs(offset) % lines.length) + lines.length) % lines.length
-  return { slot, weekend, line: lines[index] }
+  return { slot, weekend, line: tUtilsCompanion(lines[index]) }
 }

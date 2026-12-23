@@ -14,6 +14,7 @@ import {
 import type { CompanionChatImage } from '@/types/companion'
 import type { ChatMessage } from './chatStorageState'
 import { chatRoomDismissGuardKey, useConversationReading, type ChatRoomDismissGuard } from './chatWindowHelpers'
+import { tComposablesChat } from '@/i18n/composablesChat'
 
 type RoomPanel = 'archive' | 'memory' | 'profile' | 'rp' | 'sprites' | 'cards' | 'lorebooks' | 'voice' | 'settings'
 
@@ -36,15 +37,15 @@ export const roomToolLoaders = {
 }
 
 export const roomPanelLabels: Record<RoomPanel, string> = {
-  archive: '对话归档',
-  memory: '记忆与前情摘要',
-  profile: '我的马甲与档案',
-  rp: 'RP 预设与参数',
-  sprites: '情绪差分立绘',
-  cards: '角色卡工作台',
-  lorebooks: '世界书与知识库',
-  voice: '角色语音输出配置',
-  settings: '聊天设置',
+  get archive() { return tComposablesChat('panelArchive') },
+  get memory() { return tComposablesChat('panelMemory') },
+  get profile() { return tComposablesChat('panelProfile') },
+  get rp() { return tComposablesChat('panelRp') },
+  get sprites() { return tComposablesChat('panelSprites') },
+  get cards() { return tComposablesChat('panelCards') },
+  get lorebooks() { return tComposablesChat('panelLorebooks') },
+  get voice() { return tComposablesChat('panelVoice') },
+  get settings() { return tComposablesChat('panelSettings') },
 }
 
 interface UseChatRoomPanelsOptions {
@@ -322,31 +323,31 @@ export function useChatCardImport(allowed: () => boolean, active: () => string, 
       const { importChatCard, announceChatCardsChanged } = await import('@/utils/chatCards')
       for (const [i, file] of files.entries()) {
         if (controller.signal.aborted || owner !== runtimeResourceIdentity()) break
-        progress.value = `正在导入 ${i + 1}/${files.length} · ${file.name}`
+        progress.value = tComposablesChat('importingCardProgress', { current: i + 1, total: files.length, name: file.name })
         try {
-          if (!/\.(png|json)$/i.test(file.name)) throw new Error('请选择 PNG 或 JSON 角色卡')
+          if (!/\.(png|json)$/i.test(file.name)) throw new Error(tComposablesChat('selectPngOrJsonCard'))
           const limit = /\.png$/i.test(file.name) ? 16 : 1
-          if (!file.size || file.size > limit * 1024 * 1024) throw new Error(`文件须非空且不超过 ${limit} MiB`)
+          if (!file.size || file.size > limit * 1024 * 1024) throw new Error(tComposablesChat('fileSizeLimitMib', { limit }))
           const id = await importChatCard(file, AbortSignal.any([controller.signal, AbortSignal.timeout(60000)]))
           first ||= id
           count++
         } catch (error) {
           if (controller.signal.aborted) break
-          failed.push(`${file.name}（${error instanceof Error ? error.message : '读取失败'}）`)
+          failed.push(`${file.name}（${error instanceof Error ? error.message : tComposablesChat('readFailedShort')}）`)
         }
       }
       if (owner !== runtimeResourceIdentity()) {
-        if (!disposed) notice('工作区已切换，已停止导入剩余角色卡。', 'info')
+        if (!disposed) notice(tComposablesChat('workspaceSwitchedStopImport'), 'info')
         return
       }
       if (count) announceChatCardsChanged()
       if (disposed) return
       if (first && active() === original && allowed() && !controller.signal.aborted) select(first)
-      const summary = `${controller.signal.aborted ? '已停止。' : ''}已导入 ${count} 张角色卡`
+      const summary = controller.signal.aborted ? tComposablesChat('stoppedImportedCardsCount', { count }) : tComposablesChat('importedCardsCount', { count })
       failures.value = failed
-      notice(failed.length ? `${summary}，${failed.length} 张失败。` : summary, failed.length ? 'warning' : 'info', failed.length ? 0 : 4000)
+      notice(failed.length ? tComposablesChat('importedCardsWithFailures', { summary, failed: failed.length }) : summary, failed.length ? 'warning' : 'info', failed.length ? 0 : 4000)
     } catch (error) {
-      if (!disposed) notice(error instanceof Error ? error.message : '导入失败，请重试', 'error')
+      if (!disposed) notice(error instanceof Error ? error.message : tComposablesChat('importFailedRetry'), 'error')
     } finally {
       operation = undefined
       pending.value = false

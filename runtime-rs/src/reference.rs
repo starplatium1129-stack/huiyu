@@ -113,7 +113,7 @@ async fn respond(
         Ok(Some(response)) => response,
         Ok(None) => (
             axum::http::StatusCode::NOT_FOUND,
-            Json(json!({"error":"角色参考档案尚未登记"})),
+            Json(json!({"code":"REFERENCE_NOT_FOUND","error":"角色参考档案尚未登记"})),
         )
             .into_response(),
         Err(error) => error.into_response(),

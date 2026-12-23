@@ -1,5 +1,6 @@
 import type { DesktopConnectionState } from '../desktop/runtime.ts'
 import { nextTick } from 'vue'
+import { tPlatformCore } from '../../i18n/platformCore.ts'
 import { assertMaintenanceWritable, maintenanceFrozen, maintenanceParticipants } from '../maintenanceParticipants.ts'
 import { abortableTask } from '../../utils/abortableTask.ts'
 import { VIDEO_REFERENCE_IMAGE_REQUEST_KEY } from '../../utils/storageKeys.ts'
@@ -22,7 +23,7 @@ export function assertMigrationAuthority(state: DesktopConnectionState, target: 
     || bootstrap.sourceOrigin !== target.sourceOrigin || workspace?.workspaceId !== target.workspaceId
     || workspace.activeMigrationId !== target.migrationId || workspace.generation <= target.generation
     || !target.domains.every(domain => workspace.domains.includes(domain as typeof workspace.domains[number]))) {
-    throw new Error('尚未确认迁移激活身份；请保持资料只读，连接支持激活核对的桌面版本后重试确认。')
+    throw new Error(tPlatformCore('migAuthorityUnconfirmed'))
   }
 }
 
@@ -30,11 +31,11 @@ export function assertMigrationAuthority(state: DesktopConnectionState, target: 
 export function bindMigrationCandidate(read: () => DesktopConnectionState, request: MigrationCandidatePort['request']): MigrationCandidatePort {
   const identity = () => {
     const state = read(), bootstrap = state.bootstrap, runtime = bootstrap?.runtime, candidate = runtime?.workspace
-    if (state.connection !== 'ready' || !bootstrap || !runtime || !candidate) throw new Error('迁移目标尚未连接。')
+    if (state.connection !== 'ready' || !bootstrap || !runtime || !candidate) throw new Error(tPlatformCore('migTargetDisconnected'))
     return JSON.stringify([bootstrap.sourceProfileId, bootstrap.sourceOrigin, bootstrap.windowId, runtime.origin, runtime.runtimeEpoch, candidate.workspaceId, candidate.runtimeEpoch, candidate.generation])
   }
   const captured = identity()
-  function check() { if (identity() !== captured) throw new Error('迁移目标已变化，已停止写入；请重新核对候选工作区。') }
+  function check() { if (identity() !== captured) throw new Error(tPlatformCore('migTargetChanged')) }
   return { async request<T>(command: Record<string, unknown>, signal?: AbortSignal): Promise<T> {
     signal?.throwIfAborted(); check()
     const result = await request<T>(command, signal)
@@ -72,8 +73,8 @@ export function assertMigrationArtworkSourcesReady(): void {
   // A closed video panel may still own a browser receipt. Migrating it into a
   // runtime-only draft slot would strand the original job on the old transport.
   if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem(VIDEO_REFERENCE_IMAGE_REQUEST_KEY))
-    throw new Error('请回到视频工作台的「参考图生视频」核对或取消原参考图任务，再迁移资料。')
-  if (hasPendingArtworkSource()) throw new Error('仍有生成任务或未落稳的成片。请等待生成结束并入册，或下载原图后明确清除，再迁移。')
+    throw new Error(tPlatformCore('migRefVideoPending'))
+  if (hasPendingArtworkSource()) throw new Error(tPlatformCore('migTasksPending'))
 }
 let artworkReadOnly = false
 let reconcileAuthority: ((target: MigrationAuthorityTarget) => Promise<void>) | undefined
@@ -83,7 +84,7 @@ const nativeRemove = typeof Storage === 'undefined' ? null : Storage.prototype.r
 
 export function retireWebArtworkWrites(): void { artworkReadOnly = true }
 export function assertWebArtworkWritable(): void {
-  if (artworkReadOnly) throw new Error('作品资料已由本机工作区管理，旧浏览器资料只读保留。')
+  if (artworkReadOnly) throw new Error(tPlatformCore('migArtworkReadOnly'))
 }
 
 export function assertMigrationWritable(): void {
@@ -92,7 +93,7 @@ export function assertMigrationWritable(): void {
   // finish accepted drafts before the source locks are acquired and sealed.
   const flushing = preparation?.flushing && !preparation.released && preparation.state === 'preparing' && preparation.requestId === marker
   if (marker && !flushing) {
-    throw new Error('数据迁移维护中，请等待完成后再保存。')
+    throw new Error(tPlatformCore('migInProgress'))
   }
 }
 export async function withMigrationWrite<T>(work: () => Promise<T>): Promise<T> {
@@ -121,12 +122,12 @@ function prepareSource(requestId: string, coordinator = false): Promise<void> {
     releasePreparation(previous.requestId)
     return previous.done.then(() => prepareSource(requestId, coordinator), () => prepareSource(requestId, coordinator))
   }
-  if (preparation) return preparation.requestId === requestId && !preparation.released ? preparation.done : Promise.reject(new Error('上次资料准备尚未结束，请稍后再迁移。'))
+  if (preparation) return preparation.requestId === requestId && !preparation.released ? preparation.done : Promise.reject(new Error(tPlatformCore('migPrevPrepPending')))
   const entry: Preparation = { requestId, state: 'preparing', released: false, flushing: false, done: Promise.resolve() }
   preparation = entry
   const current = () => {
-    if (preparation !== entry || entry.released || localStorage.getItem(BARRIER_KEY) !== requestId || maintenanceFrozen()) throw new Error('资料维护身份已变化，请重新开始迁移。')
-    if (composing) throw new Error('输入法仍在编辑，请完成输入后再迁移。')
+    if (preparation !== entry || entry.released || localStorage.getItem(BARRIER_KEY) !== requestId || maintenanceFrozen()) throw new Error(tPlatformCore('migIdentityChanged'))
+    if (composing) throw new Error(tPlatformCore('migImeComposing'))
   }
   entry.done = (async () => {
     current(); assertMigrationArtworkSourcesReady()
@@ -139,8 +140,8 @@ function prepareSource(requestId: string, coordinator = false): Promise<void> {
       }
       await nextTick(); current(); await flushProfileWrites(); current()
       assertMigrationArtworkSourcesReady()
-      if (busy() || hasProfileRecoveryData()) throw new Error('仍有进行中的操作或未保存资料，请先完成保存再迁移。')
-      if (!window.dispatchEvent(new Event('beforeunload', { cancelable: true }))) throw new Error('仍有未保存编辑，迁移未开始。')
+      if (busy() || hasProfileRecoveryData()) throw new Error(tPlatformCore('migOpsPending'))
+      if (!window.dispatchEvent(new Event('beforeunload', { cancelable: true }))) throw new Error(tPlatformCore('migUnsavedEdits'))
       current(); entry.state = 'ready'
     } finally { entry.flushing = false }
   })()
@@ -155,7 +156,7 @@ function sealSource(requestId: string): boolean {
 export function initializeMigrationParticipant(options: { windowId?: string; isBusy?: () => boolean; reconcileAuthority?: (target: MigrationAuthorityTarget) => Promise<void> } = {}): string {
   if (options.reconcileAuthority) reconcileAuthority = options.reconcileAuthority
   if (installed) { if (options.isBusy) busy = options.isBusy; return ownId }
-  if (!navigator.locks || typeof BroadcastChannel === 'undefined') throw new Error('当前环境不支持安全的跨窗口迁移。')
+  if (!navigator.locks || typeof BroadcastChannel === 'undefined') throw new Error(tPlatformCore('migUnsupported'))
   ownId = options.windowId || crypto.randomUUID()
   busy = options.isBusy || busy
   installed = true
@@ -242,19 +243,19 @@ export function watchMigrationRecovery(listener: () => void): () => void {
 }
 export function markMigrationActivation(target: MigrationAuthorityTarget): void {
   const requestId = localStorage.getItem(BARRIER_KEY)
-  if (!requestId || requestId.startsWith('{')) throw new Error('迁移维护身份已变化。')
+  if (!requestId || requestId.startsWith('{')) throw new Error(tPlatformCore('migMarkerChanged'))
   nativeSet!.call(localStorage, BARRIER_KEY, JSON.stringify({ version: 1, requestId, target }))
   window.dispatchEvent(new Event(RECOVERY_EVENT))
 }
 async function reconcileLocal(): Promise<void> {
   const record = recoveryRecord()
-  if (!record || !reconcileAuthority) throw new Error('激活核对尚不可用，请保持当前资料只读并联系维护人员；不要重新提交迁移。')
+  if (!record || !reconcileAuthority) throw new Error(tPlatformCore('migReconcileUnavailable'))
   await reconcileAuthority(record.target)
 }
 /** Caller already owns the coordinator/source locks. Success alone permits thaw. */
 export async function reconcileMigrationAuthority(): Promise<void> {
   const record = recoveryRecord(), marker = localStorage.getItem(BARRIER_KEY)
-  if (!record) throw new Error('激活记录无法核对，请保留备份并联系维护人员。')
+  if (!record) throw new Error(tPlatformCore('migRecordUnverifiable'))
   const liveWindows = async () => {
     const locks = await navigator.locks.query()
     return new Set([...(locks.held || []), ...(locks.pending || [])].map(lock => lock.name || '').filter(name => name.startsWith(WINDOW_LOCK)).map(name => name.slice(WINDOW_LOCK.length)))
@@ -263,14 +264,14 @@ export async function reconcileMigrationAuthority(): Promise<void> {
   const roundId = crypto.randomUUID(), acknowledged = new Set<string>()
   await new Promise<void>((resolve, reject) => {
     let settled = false
-    const timeout = setTimeout(() => finish(new Error('仍有窗口未完成激活核对。资料保持只读；关闭失联窗口后可再次只读核对。')), 6000)
+    const timeout = setTimeout(() => finish(new Error(tPlatformCore('migWindowTimeout'))), 6000)
     function finish(error?: Error) {
       if (settled) return
       settled = true; clearTimeout(timeout); channel!.removeEventListener('message', onMessage)
       if (error) reject(error); else resolve()
     }
     function accept(windowId: string, ok: boolean) {
-      if (!ok) { finish(new Error('有窗口尚未确认激活身份或资料连接。原资料保持只读；请检查桌面连接与备份，再重试核对。')); return }
+      if (!ok) { finish(new Error(tPlatformCore('migWindowUnconfirmed'))); return }
       acknowledged.add(windowId)
       if (acknowledged.size === expected.size) finish()
     }
@@ -280,10 +281,10 @@ export async function reconcileMigrationAuthority(): Promise<void> {
     }
     channel!.addEventListener('message', onMessage)
     channel!.postMessage({ type: 'reconcile', requestId: record.requestId, roundId })
-    void reconcileLocal().then(() => accept(ownId, true), error => finish(error instanceof Error ? error : new Error('激活核对失败。')))
+    void reconcileLocal().then(() => accept(ownId, true), error => finish(error instanceof Error ? error : new Error(tPlatformCore('migReconcileFailed'))))
   })
   const live = await liveWindows()
-  if ([...live].some(id => !acknowledged.has(id)) || localStorage.getItem(BARRIER_KEY) !== marker) throw new Error('核对期间窗口或维护身份发生变化，请再次执行只读核对。')
+  if ([...live].some(id => !acknowledged.has(id)) || localStorage.getItem(BARRIER_KEY) !== marker) throw new Error(tPlatformCore('migReconcileChanged'))
   nativeRemove!.call(localStorage, BARRIER_KEY)
   window.dispatchEvent(new Event(RECOVERY_EVENT))
 }
@@ -291,7 +292,7 @@ export async function reconcileMigrationAuthority(): Promise<void> {
 export async function recoverMigrationAuthority(): Promise<void> {
   initializeMigrationParticipant()
   await navigator.locks.request('huiyu:migration:coordinator', { ifAvailable: true }, async lock => {
-    if (!lock) throw new Error('迁移操作仍在完成中，请稍后再核对。')
+    if (!lock) throw new Error(tPlatformCore('migStillRunning'))
     const signal = AbortSignal.timeout(8000)
     await navigator.locks.request('huiyu-artwork-library', { signal }, () => navigator.locks.request('aics_chat_archive_v1', { signal }, () =>
       navigator.locks.request(WRITE_LOCK, { mode: 'exclusive', signal }, reconcileMigrationAuthority)))

@@ -27,7 +27,7 @@ function customizeTemplate(source: any, background: any, uiFile: any) {
   DetailPrint "$1"
   \${If} $0 != 0
     \${IfNot} \${Silent}
-      MessageBox MB_OK|MB_ICONEXCLAMATION "旧资源清理未完成，请检查安装目录后重试。"
+      MessageBox MB_OK|MB_ICONEXCLAMATION "$(GameErrResourceCleanup)"
     \${EndIf}
     SetErrorLevel 1604
     Quit
@@ -49,7 +49,8 @@ FunctionEnd
   output = replaceOnce(output, '  !ifmacrodef NSIS_HOOK_POSTINSTALL', '  Call GameReconcileResources\n  Call GameCreateResourceShortcut\n\n  !ifmacrodef NSIS_HOOK_POSTINSTALL');
   output = replaceOnce(output, '  ; Remove shortcuts if not updating\n  ${If} $UpdateMode <> 1', '  ; Remove shortcuts if not updating\n  ${If} $UpdateMode <> 1\n    Call un.GameRemoveResourceShortcut');
   output = replaceOnce(output, '  ; Delete uninstaller\n  Delete "$INSTDIR\\uninstall.exe"', '  ; Delete uninstaller and the installer-owned resource ledger\n  Delete "$INSTDIR\\uninstall.exe"\n  Delete "$INSTDIR\\System\\Manifests\\installed-resources.json"\n  RMDir "$INSTDIR\\System\\Manifests"\n  RMDir "$INSTDIR\\System"');
-  output = replaceOnce(output, 'Name "${PRODUCTNAME}"', 'Name "${PRODUCTNAME}"\nCaption "绘遇 HUIYU · 安装"');
+  output = replaceOnce(output, 'Name "${PRODUCTNAME}"', 'Name "${PRODUCTNAME}"\nCaption "$(GameBrandTitle) · $(GameModeInstall)"');
+  output = replaceOnce(output, '!insertmacro MUI_RESERVEFILE_LANGDLL', `!insertmacro MUI_RESERVEFILE_LANGDLL\n!include "${escapePath(path.join(path.dirname(uiFile), 'game-i18n.nsh'))}"`);
   output = replaceOnce(output, 'Function un.onInit', `!include "${escapePath(path.join(path.dirname(uiFile), 'game-modern-uninstall.nsh'))}"\n\nFunction un.onInit`);
   output = replaceOnce(output, 'FunctionEnd\n\nSection Uninstall', '  Call un.GameModernUninstall\nFunctionEnd\n\nSection Uninstall');
   // Keep PRODUCTNAME as the legacy registry key. RestorePreviousInstallLocation
@@ -118,7 +119,7 @@ UninstPage custom un.GameUninstallFinish
     .replaceAll('SetCtlColors $R2 "F6F0FA" "14192D"', '!insertmacro GameColors $R2 Ink Surface')
     .replaceAll('SetCtlColors $R3 "F6F0FA" "14192D"', '!insertmacro GameColors $R3 Ink Surface')
     .replaceAll('SetCtlColors $R1 "CED0DF" "14192D"', '!insertmacro GameColors $R1 Muted Surface')
-    .replace('"继续你的旅程" $GameTitleFont "F6F0FA"', '"管理现有安装" $GameTitleFont Ink');
+    .replace('"继续你的旅程" $GameTitleFont "F6F0FA"', '"$(GameMaintHeadline)" $GameTitleFont Ink');
   return output;
 }
 

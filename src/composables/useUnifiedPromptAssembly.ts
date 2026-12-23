@@ -29,6 +29,7 @@ import { referenceCharacterCount } from '@/application/artwork/interrogateLayout
 import { plainEnglish, renderCorePromptPlan as renderPromptPlan } from '@/utils/promptCompiler'
 import type { PromptPreviewContext } from '@/utils/animaPromptOrder'
 import type { PromptPlan } from '@/types/prompt'
+import { tComposablesRoot } from '@/i18n/composablesRoot'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
 type StudioPromptState = Pick<PromptBuilderStore, 'activeScene' | 'artistStyleIds' | 'char' | 'characters' | 'charPrompt'
@@ -71,7 +72,7 @@ function useStudioPromptInputs(
     const supported = scene && sceneSupportsCharacter(scene, pb.char) ? scene : null
     if (!supported) {
       return isManualR18
-        ? { id: 'custom_r18', title: '自定义 R18', rating: 'R18', mature: true, prompt: '', tags: [], negative: '' }
+        ? { id: 'custom_r18', title: tComposablesRoot('upaCustomR18'), rating: 'R18', mature: true, prompt: '', tags: [], negative: '' }
         : null
     }
     if (isManualR18 && supported.rating !== 'R18') {
@@ -413,7 +414,7 @@ export function useUnifiedPromptAssembly(
     if (negativePrompt.value || !boundReport) parts.push({ cls: 'n', text: negativePrompt.value })
     const report = analyzeParts(parts, legacyStudio ? 'sd' : engine.value, modelProfile.value)
     if (boundReport && !legacyStudio && pb.visualDescription && !plainEnglish(pb.visualDescription)) {
-      report.warnings.push('视觉描述含非 ASCII 字符，已按英文模型门控丢弃（请在画面描述里使用英文）')
+      report.warnings.push(tComposablesRoot('upaNonAsciiDropped'))
     }
     return report
   })

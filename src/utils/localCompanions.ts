@@ -2,6 +2,7 @@ import { runtimeFetch } from '../platform/runtimeUrl.ts'
 import { isLocalStudioHost } from '../platform/desktop/hostApi.ts'
 import { registerCompanionAvatar, registerCompanionCharacter, type CompanionAvatarDefinition, type CompanionCharacterDefinition } from './companionRegistry.ts'
 import { validateAdapterProfile, type Live2DAdapterProfile } from '../live2d/adapterProfile.ts'
+import { tUtilsCompanionLazy } from '../i18n/utilsCompanionLazy.ts'
 
 let loaded: Promise<void> | undefined
 
@@ -13,9 +14,9 @@ export function loadLocalCompanions(id?: string): Promise<void> {
   current = (async () => {
     const query = id ? `?id=${encodeURIComponent(id)}` : ''
     const response = await runtimeFetch(`/api/live2d-companions${query}`, { signal: AbortSignal.timeout(5000) })
-    if (!response.ok) throw new Error(`本机角色目录 HTTP ${response.status}`)
+    if (!response.ok) throw new Error(tUtilsCompanionLazy('localCompanionsHttpError', { status: response.status }))
     const entries: unknown = await response.json()
-    if (!Array.isArray(entries)) throw new Error('本机角色目录格式无效')
+    if (!Array.isArray(entries)) throw new Error(tUtilsCompanionLazy('localCompanionsInvalidFormat'))
     for (const value of entries) {
       const entry = value as { character: CompanionCharacterDefinition; avatar: CompanionAvatarDefinition; profile: Live2DAdapterProfile }
       if (!entry.character || id && entry.character.id !== id || ['nene', 'natsume'].includes(entry.character.id)

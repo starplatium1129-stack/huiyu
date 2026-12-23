@@ -1,4 +1,5 @@
 import { isRecord as object } from '../utils/dataRecords.ts'
+import { tApiRuntime } from '../i18n/apiRuntime'
 import manifest from '#contracts/manga-screen.json'
 import { apiClient, ApiClientError } from './client'
 import { type ImageTask, fetchImageTaskResult, imageTaskMessage, imageTaskProgress } from './runtimeTasks'
@@ -19,7 +20,7 @@ export interface MangaJob {
   resultAvailable: boolean; metadata: Record<string, unknown>; error: string | null
   lineart: { width: number; height: number } | null
 }
-const invalid = () => new ApiClientError('漫画处理服务版本不匹配，请更新并重启原生后端', { kind: 'invalid-response' })
+const invalid = () => new ApiClientError(tApiRuntime('mangaVersionMismatch'), { kind: 'invalid-response' })
 export function defaultMangaParameters(): MangaParameters {
   return Object.fromEntries(Object.entries(manifest.parameters).map(([name, fields]) =>
     [name, Object.fromEntries(Object.entries(fields).map(([key, rule]) => [key, rule.default]))])) as MangaParameters
@@ -60,14 +61,14 @@ export function mangaTaskView(task: ImageTask): MangaJob {
   const source = {...task.input, ...task.metadata}, operation = source.operation
   if (!['manga', 'lineart'].includes(task.kind) || task.provider !== 'native'
     || source.family !== 'manga-screen' || typeof operation !== 'string' || !Object.hasOwn(mangaManifest.operations, operation)
-    || (task.kind === 'lineart') !== (operation === 'lineart')) throw new Error('漫画任务格式无效，请更新原生后端')
+    || (task.kind === 'lineart') !== (operation === 'lineart')) throw new Error(tApiRuntime('mangaTaskInvalid'))
   const line = source.lineartResult
   let lineart: MangaJob['lineart'] = null
   if (line !== undefined) {
     if (!object(line) || line.polarity !== 'black-on-white' || line.stage !== (operation === 'lineart' ? 'extracted' : 'before-panel')
       || typeof line.width !== 'number' || typeof line.height !== 'number'
       || ![line.width, line.height].every(v => Number.isInteger(v) && v >= 128 && v <= 4096)
-      || line.width * line.height > (object(source.rewrite) ? mangaManifest.rewrite.maxPixels : mangaManifest.maxInputPixels)) throw new Error('任务线稿信息不完整，请在任务中心核对')
+      || line.width * line.height > (object(source.rewrite) ? mangaManifest.rewrite.maxPixels : mangaManifest.maxInputPixels)) throw new Error(tApiRuntime('mangaLineartIncomplete'))
     lineart = {width:line.width, height:line.height}
   }
   return {task:structuredClone(task), id:task.taskId, operation:operation as MangaRequest['operation'], status:task.status,
@@ -80,6 +81,6 @@ export const mangaLineIndex = (job: MangaJob) => job.operation === 'lineart' ? 0
 export async function fetchMangaTaskResult(job: MangaJob, signal: AbortSignal, kind: 'result' | 'lineart' = 'result'): Promise<Blob> {
   const index = kind === 'lineart' ? mangaLineIndex(job) : 0
   const blob = await fetchImageTaskResult(job.task, signal, index)
-  if (!blob.size || blob.type.split(';')[0] !== 'image/png') throw new Error('漫画结果格式无效')
+  if (!blob.size || blob.type.split(';')[0] !== 'image/png') throw new Error(tApiRuntime('mangaResultInvalid'))
   return blob
 }

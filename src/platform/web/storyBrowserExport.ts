@@ -1,8 +1,9 @@
 import { downloadBlob } from '@/utils/artworkDownload'
 import { decodeStoryChapter, storyMediaType, type StoryChapter, type StoryLine } from '@/application/story/storyChapter'
 import { renderStoryHtml, type StoryHtmlAppearance } from '@/application/story/storyHtml'
+import { tPlatformRuntime } from '@/i18n/platformRuntime'
 
-const fileTitle = (title: string) => title.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').trim().replace(/[. ]+$/g, '').slice(0,80) || '剧情章节'
+const fileTitle = (title: string) => title.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').trim().replace(/[. ]+$/g, '').slice(0,80) || tPlatformRuntime('sbDefaultTitle')
 function dataUri(blob: Blob, mime: string, signal: AbortSignal) {
   return new Promise<string>((resolve, reject) => {
     signal.throwIfAborted()
@@ -15,7 +16,7 @@ function dataUri(blob: Blob, mime: string, signal: AbortSignal) {
       const value = String(reader.result)
       resolve(`data:${mime};base64,${value.slice(value.indexOf(',') + 1)}`)
     }
-    reader.onerror = () => { finish(); reject(reader.error ?? new Error('本地素材暂时无法读取')) }
+    reader.onerror = () => { finish(); reject(reader.error ?? new Error(tPlatformRuntime('sbAssetUnreadable'))) }
     reader.onabort = () => { finish(); reject(signal.reason) }
     reader.readAsDataURL(blob)
   })
@@ -88,7 +89,7 @@ export async function downloadStoryComic(source: StoryChapter, signal: AbortSign
   const chapter = decodeStoryChapter(source)
   const canvas = document.createElement('canvas')
   const ctx = canvas.getContext('2d')
-  if (!ctx) throw new Error('当前设备未能创建连环画画布。')
+  if (!ctx) throw new Error(tPlatformRuntime('sbCanvasFailed'))
   const pages = comicPages(chapter, ctx), assets = new Map(chapter.media.map(item => [item.id, item.blob]))
   const skin = pixel ? { page:'#eee4bd', block:'#fff4d7', border:'#6e5535', ink:'#292217', muted:'#514631' }
     : { page:'#211e2a', block:'#302a3b', border:'#9f86aa', ink:'#fff6ed', muted:'#e2d6ec' }
@@ -101,7 +102,7 @@ export async function downloadStoryComic(source: StoryChapter, signal: AbortSign
     ctx.fillStyle = skin.ink; ctx.font = 'bold 30px system-ui, sans-serif'
     ctx.fillText(chapter.title, pad, 52, comicWidth - 2 * pad)
     ctx.fillStyle = skin.muted; ctx.font = '17px system-ui, sans-serif'
-    ctx.fillText(`剧情连环画 · ${page + 1}/${pages.length}`, pad, 79)
+    ctx.fillText(tPlatformRuntime('sbComicHeader', { page: page + 1, total: pages.length }), pad, 79)
     let y = 100
     for (const panel of panels) {
       signal.throwIfAborted()
@@ -124,13 +125,13 @@ export async function downloadStoryComic(source: StoryChapter, signal: AbortSign
       y += panel.height + 14
     }
     const image = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'))
-    if (!image?.size) throw new Error('连环画图片编码未成功。')
+    if (!image?.size) throw new Error(tPlatformRuntime('sbEncodeFailed'))
     exports.push(image)
   }
   signal.throwIfAborted(); check()
   for (const [i, image] of exports.entries()) {
-    if (exports.length === 1) downloadBlob(image, `${fileTitle(chapter.title)}-连环画.png`)
-    else downloadBlob(image, `${fileTitle(chapter.title)}-连环画-${i + 1}.png`)
+    if (exports.length === 1) downloadBlob(image, tPlatformRuntime('sbFileSingle', { title: fileTitle(chapter.title) }))
+    else downloadBlob(image, tPlatformRuntime('sbFilePaged', { title: fileTitle(chapter.title), page: i + 1 }))
   }
   return exports.length
 }

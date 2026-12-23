@@ -10,6 +10,7 @@ import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { onRuntimeChange } from '@/platform/desktop/connection'
 import { assertWorkspaceMediaAuthority, workspaceMediaSource } from '@/platform/desktop/workspaceMediaSource'
 import { maintenanceFrozen, registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
+import { tComposablesGeneration } from '@/i18n/composablesGeneration'
 
 type Sketch = { blob: Blob; name: string; url: string; width: number; height: number }
 export interface AnimaCompositionBindings {
@@ -22,7 +23,7 @@ export interface AnimaCompositionBindings {
   generate: ReturnType<typeof useAnimaSession>['generate']
   flash: (message: string) => void
 }
-const message = (error: unknown) => error instanceof Error ? error.message : '构图准备失败，请重试。'
+const message = (error: unknown) => error instanceof Error ? error.message : tComposablesGeneration('uacPrepFailed')
 const presets: Record<AnimaRegionPreset, Pick<AnimaPromptRegion, 'x' | 'y' | 'width' | 'height'>> = {
   left: { x: 0, y: 0, width: .5, height: 1 }, right: { x: .5, y: 0, width: .5, height: 1 },
   top: { x: 0, y: 0, width: 1, height: .5 }, bottom: { x: 0, y: .5, width: 1, height: .5 },
@@ -42,13 +43,13 @@ export function useAnimaComposition(bindings: AnimaCompositionBindings) {
     return state.models.find(model => model.id === state.modelId)?.capabilities as AnimaCompositionCapabilities | undefined
   })
   const baseIssue = computed(() => bindings.state.value.family !== 'anima' || bindings.state.value.provider === 'comfy'
-    ? '构图控制仅支持原生 Anima，请先选择原生绘图服务。'
-    : bindings.state.value.provider !== 'native' ? '请先连接原生 Anima 服务，再使用构图控制。' : '')
+    ? tComposablesGeneration('uacNativeAnimaOnly')
+    : bindings.state.value.provider !== 'native' ? tComposablesGeneration('uacConnectNativeFirst') : '')
   const sketchIssue = computed(() => baseIssue.value || (capabilities.value?.sketchControl !== true
     || capabilities.value?.sketchControlStatus?.available !== true
-    ? capabilities.value?.sketchControlStatus?.reason || '草图控制尚未就绪，请先检查本地模型与推理设置。' : ''))
+    ? capabilities.value?.sketchControlStatus?.reason || tComposablesGeneration('uacSketchNotReady') : ''))
   const regionIssue = computed(() => baseIssue.value || (capabilities.value?.regionalPrompting !== true
-    ? '当前模型尚未提供区域提示词，请先检查原生 Anima 服务。' : ''))
+    ? tComposablesGeneration('uacRegionsUnavailable') : ''))
   const selectedRegion = computed(() => regions.value.find(region => region.id === selectedId.value) ?? null)
   const locked = computed(() => bindings.busy.value || bindings.preparing.value || reading.value)
   const aspectRatio = computed(() => `${bindings.state.value.width} / ${bindings.state.value.height}`)
@@ -56,18 +57,18 @@ export function useAnimaComposition(bindings: AnimaCompositionBindings) {
     - bindings.state.value.width / bindings.state.value.height) > .01)
   const draftIssue = computed(() => {
     if (baseIssue.value) return baseIssue.value
-    if (!sketch.value && !regions.value.length) return '请导入草图，或添加至少一个区域。'
+    if (!sketch.value && !regions.value.length) return tComposablesGeneration('uacNeedSketchOrRegion')
     if (sketch.value && sketchIssue.value) return sketchIssue.value
     if (regions.value.length && regionIssue.value) return regionIssue.value
-    if (bindings.state.value.hiresFix) return '构图控制暂不支持高清修复，请先关闭高清。'
+    if (bindings.state.value.hiresFix) return tComposablesGeneration('arCompositionNoHires')
     if (sketch.value && (!Number.isFinite(sketchSettings.strength) || sketchSettings.strength < 0 || sketchSettings.strength > 2
       || !Number.isFinite(sketchSettings.start) || !Number.isFinite(sketchSettings.end)
-      || sketchSettings.start < 0 || sketchSettings.end > 1 || sketchSettings.start >= sketchSettings.end)) return '请确认草图强度为 0–2，起止比例满足 0 ≤ 开始 < 结束 ≤ 1。'
+      || sketchSettings.start < 0 || sketchSettings.end > 1 || sketchSettings.start >= sketchSettings.end)) return tComposablesGeneration('uacSketchParamInvalid')
     for (const [index, region] of regions.value.entries()) {
-      if (!region.prompt.trim() || region.prompt.length > ANIMA_REGION_PROMPT_LIMIT) return `请填写区域 ${index + 1} 的正向提示词（最多 ${ANIMA_REGION_PROMPT_LIMIT} 字符）。`
+      if (!region.prompt.trim() || region.prompt.length > ANIMA_REGION_PROMPT_LIMIT) return tComposablesGeneration('uacRegionPromptInvalid', { index: index + 1, limit: ANIMA_REGION_PROMPT_LIMIT })
       if (![region.x, region.y, region.width, region.height].every(Number.isFinite) || region.x < 0 || region.y < 0
         || region.width <= 0 || region.height <= 0 || region.x + region.width > 1 + 1e-6
-        || region.y + region.height > 1 + 1e-6) return `区域 ${index + 1} 超出画幅，请调整位置和大小。`
+        || region.y + region.height > 1 + 1e-6) return tComposablesGeneration('uacRegionOutOfBounds', { index: index + 1 })
     }
     return ''
   })
@@ -85,10 +86,10 @@ export function useAnimaComposition(bindings: AnimaCompositionBindings) {
     if (sketch.value) URL.revokeObjectURL(sketch.value.url)
     sketch.value = null; error.value = ''
   }
-  async function selectSketch(blob: Blob, name = '草图.png') {
+  async function selectSketch(blob: Blob, name = tComposablesGeneration('uacDefaultSketchName')) {
     if (disposed || !editorOpen.value || locked.value || maintenanceFrozen()) return
     if (!['image/png', 'image/jpeg', 'image/webp'].includes(blob.type) || !blob.size || blob.size > ANIMA_SKETCH_MAX_BYTES) {
-      error.value = '请选择不超过 16 MiB 的 PNG、JPEG 或 WebP 图片。'; return
+      error.value = tComposablesGeneration('uacSketchFileInvalid'); return
     }
     const revision = ++imageRevision, runtime = runtimeResourceIdentity(), context = bindings.contextKey.value
     reading.value = true; error.value = ''
@@ -97,7 +98,7 @@ export function useAnimaComposition(bindings: AnimaCompositionBindings) {
       const width = image.width, height = image.height; image.close()
       if (disposed || revision !== imageRevision || runtime !== runtimeResourceIdentity() || context !== bindings.contextKey.value) return
       if (source) assertWorkspaceMediaAuthority(source.authority)
-      if (!width || !height) throw new Error('图片无法读取，请更换草图。')
+      if (!width || !height) throw new Error(tComposablesGeneration('uacImageUnreadable'))
       const previous = sketch.value
       sketch.value = { blob, name: name.slice(0, 160), url: URL.createObjectURL(blob), width, height }
       if (previous) URL.revokeObjectURL(previous.url)
@@ -128,11 +129,11 @@ export function useAnimaComposition(bindings: AnimaCompositionBindings) {
     if (disposed || locked.value || maintenanceFrozen()) return
     if (draftIssue.value) { error.value = draftIssue.value; return }
     const captured = bindings.capture()
-    if (!captured || captured.family !== 'anima') { error.value = '当前 Anima 配方尚未就绪，请先确认模型与提示词。'; return }
+    if (!captured || captured.family !== 'anima') { error.value = tComposablesGeneration('uacRecipeNotReady'); return }
     const submission = JSON.parse(JSON.stringify(captured)) as typeof captured
-    if (submission.request.hiresFix) { error.value = '请先关闭高清修复，再按构图生成。'; return }
+    if (submission.request.hiresFix) { error.value = tComposablesGeneration('uacDisableHiresFirst'); return }
     if (submission.request.initImage || submission.request.maskImage || submission.request.maskPrompt) {
-      error.value = '构图控制暂不与图生图或局部重绘同时使用，请回到普通绘制配方。'; return
+      error.value = tComposablesGeneration('uacConflictImg2Img'); return
     }
     const selected = sketch.value, settings = { ...sketchSettings }
     const frozenRegions = regions.value.map(region => ({ ...region, prompt: region.prompt.trim() }))
@@ -144,7 +145,7 @@ export function useAnimaComposition(bindings: AnimaCompositionBindings) {
     try {
       const controls: AnimaCompositionRequest = {}
       if (selected) {
-        const image = await uploadAnimaImage(selected.blob, active.signal, '草图上传未完成，请重试。')
+        const image = await uploadAnimaImage(selected.blob, active.signal, tComposablesGeneration('uacSketchUploadFailed'))
         controls.sketchControl = { image, ...settings }
       }
       if (!current()) return
@@ -156,7 +157,7 @@ export function useAnimaComposition(bindings: AnimaCompositionBindings) {
       await bindings.generate({}, submission)
     } catch (cause) {
       if (current() || handedOff && !disposed && context === bindings.contextKey.value && runtime === runtimeResourceIdentity()) {
-        error.value = message(cause); bindings.flash(`${handedOff ? '构图生成' : '构图准备'}失败：${error.value}`)
+        error.value = message(cause); bindings.flash(tComposablesGeneration('uacOpFailedFlash', { stage: handedOff ? tComposablesGeneration('uacStageGenerate') : tComposablesGeneration('uacStagePrep'), error: error.value }))
       }
     } finally {
       if (controller === active) { controller = null; bindings.preparing.value = false }
@@ -165,7 +166,7 @@ export function useAnimaComposition(bindings: AnimaCompositionBindings) {
   const stopContext = watch(bindings.contextKey, () => { imageRevision++; reading.value = false; cancelPreparation() }, { flush: 'sync' })
   const stopRuntime = onRuntimeChange(() => { if (controller && preparedRuntime !== runtimeResourceIdentity()) cancelPreparation() })
   const releaseMaintenance = registerMaintenanceParticipant(() => {
-    if (reading.value || controller || sketch.value || regions.value.length) throw new Error('构图草稿仅保留在当前页面，请先移除草图与区域，再切换工作区。')
+    if (reading.value || controller || sketch.value || regions.value.length) throw new Error(tComposablesGeneration('uacDraftBlocksSwitch'))
   })
   onDeactivated(closeEditor)
   onScopeDispose(() => {

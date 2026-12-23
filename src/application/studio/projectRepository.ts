@@ -2,6 +2,7 @@ import {
   studioAssetKinds, type StudioAssetKind, type StudioAssetSource, type StudioAssetVersion,
   type StudioFrameSlot, type StudioProject, type StudioProjectSnapshot, type StudioShot
 } from '../../../types/studioProject'
+import { tAppStudio } from '@/i18n/appStudio'
 
 export interface StudioAssetImport {
   assetId?: string
@@ -30,7 +31,7 @@ export interface StudioProjectRepository {
 }
 export function studioText(value: string, limit: number, empty = false): string {
   if (typeof value !== 'string' || (!empty && !value.trim()) || value.includes('\0') || value.length > limit)
-    throw new Error('创作资料为空或超出长度限制')
+    throw new Error(tAppStudio('studioTextInvalid'))
   return empty ? value : value.trim()
 }
 export function studioShotEdit(patch: StudioShotEdit): StudioShotEdit {
@@ -51,7 +52,7 @@ export function studioSource(source: StudioAssetSource): StudioAssetSource {
       return { kind: source.kind, artworkId: studioText(source.artworkId as string, 256) }
     case 'catalog': {
       const { catalogRevision } = source
-      if (catalogRevision !== undefined && (!Number.isSafeInteger(catalogRevision) || catalogRevision < 0)) throw new Error('目录修订号无效')
+      if (catalogRevision !== undefined && (!Number.isSafeInteger(catalogRevision) || catalogRevision < 0)) throw new Error(tAppStudio('studioCatalogRevInvalid'))
       return {
         kind: source.kind, catalogKind: studioText(source.catalogKind, 64), catalogId: studioText(source.catalogId, 256),
         ...(catalogRevision === undefined ? {} : { catalogRevision })
@@ -59,18 +60,18 @@ export function studioSource(source: StudioAssetSource): StudioAssetSource {
     }
     case 'generation': {
       if (!Number.isSafeInteger(source.outputIndex) || source.outputIndex < 0 || !Array.isArray(source.inputVersionIds)
-        || source.inputVersionIds.length > 128) throw new Error('生成来源无效')
+        || source.inputVersionIds.length > 128) throw new Error(tAppStudio('studioGenSourceInvalid'))
       for (const key of ['seed', 'width', 'height'] as const) {
         const value = source[key]
         if (value !== undefined && (!Number.isSafeInteger(value) || value < (key === 'seed' ? 0 : 1)))
-          throw new Error('生成种子或画幅无效')
+          throw new Error(tAppStudio('studioGenParamsInvalid'))
       }
       const keyframe = source.keyframe
       if (keyframe !== undefined && (
         !keyframe || (keyframe.neutralAnchor !== undefined && keyframe.neutralAnchor !== true)
         || (keyframe.neutralAnchor && (source.inputVersionIds[0] !== keyframe.characterVersionId || keyframe.sceneVersionId !== undefined))
         || (keyframe.sceneVersionId !== undefined && !source.inputVersionIds.includes(keyframe.sceneVersionId))
-      )) throw new Error('关键帧来源无效')
+      )) throw new Error(tAppStudio('studioKeyframeInvalid'))
       return {
         kind: source.kind, taskId: studioText(source.taskId, 256), outputIndex: source.outputIndex,
         inputVersionIds: source.inputVersionIds.map(value => studioText(value, 160)),
@@ -86,17 +87,17 @@ export function studioSource(source: StudioAssetSource): StudioAssetSource {
         } } : {})
       }
     }
-    default: throw new Error('未知的素材来源')
+    default: throw new Error(tAppStudio('studioUnknownSource'))
   }
 }
 export function checkedImport(input: StudioAssetImport) {
-  if (!studioAssetKinds.includes(input.kind) || (!input.blob?.size && !input.mediaAlias)) throw new Error('请选择有效的素材原件')
+  if (!studioAssetKinds.includes(input.kind) || (!input.blob?.size && !input.mediaAlias)) throw new Error(tAppStudio('studioOriginalRequired'))
   const source = studioSource(input.source)
   if (source.kind === 'generation' && source.keyframe?.neutralAnchor && input.kind !== 'character')
-    throw new Error('干净基准立绘必须保存为角色立绘')
+    throw new Error(tAppStudio('studioCleanAnchorKind'))
   const versionId = studioText(input.versionId ?? crypto.randomUUID(), 160)
   if (input.assetId !== undefined && (!Number.isSafeInteger(input.expectedRevision) || (input.expectedRevision ?? 0) < 1))
-    throw new Error('更新素材版本需要当前素材修订号')
+    throw new Error(tAppStudio('studioRevisionRequired'))
   return {
     versionId, assetId: studioText(input.assetId ?? versionId, 160), title: studioText(input.title, 160),
     kind: input.kind, expectedRevision: input.assetId === undefined ? 0 : input.expectedRevision, source
@@ -109,8 +110,8 @@ export function studioMediaMatches(kind: StudioAssetKind, mime: string) {
 }
 export function studioWorkbench(value: StudioProject['workbench'], limit = 262_144) {
   if (value === null) return null
-  if (typeof value !== 'object' || Array.isArray(value)) throw new Error('工坊草稿无效')
+  if (typeof value !== 'object' || Array.isArray(value)) throw new Error(tAppStudio('studioWorkbenchInvalid'))
   const encoded = JSON.stringify(value)
-  if (new TextEncoder().encode(encoded).length > limit) throw new Error('创作记录过大，请拆分保存')
+  if (new TextEncoder().encode(encoded).length > limit) throw new Error(tAppStudio('studioRecordTooLarge'))
   return JSON.parse(encoded) as Record<string, unknown>
 }

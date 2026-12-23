@@ -2,6 +2,7 @@ import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipan
 import type { UseVoiceInput, UseVoiceInputOptions, VoiceInputMode, VoiceInputState, VoiceTextSource } from './voiceInputRecorder'
 import { type SpeechInputConfig, isSpeechInputReady } from '../utils/speechInputConfig'
 import { computed, onScopeDispose, ref, type Ref } from 'vue'
+import { tComposablesVoice } from '@/i18n/composablesVoice'
 
 type Hold = { kind: 'pointer'; id: number; target: Element } | { kind: 'key'; code: string }
 type ManualVoiceInput = Pick<UseVoiceInput, 'state' | 'autoListening' | 'start' | 'stop' | 'cancel'>
@@ -87,8 +88,8 @@ export function useVoiceInput(options: UseVoiceInputOptions): UseVoiceInput {
     const token = ++generation
     state.value = 'acquiring'; errorMessage.value = ''
     try {
-      if (!supported) throw new Error('当前页面无法使用麦克风，请在桌面客户端或本机浏览器中打开。')
-      if (!isSpeechInputReady(options.config())) throw new Error('请先启用语音输入并保存有效的识别服务地址。')
+      if (!supported) throw new Error(tComposablesVoice('scMicUnavailable'))
+      if (!isSpeechInputReady(options.config())) throw new Error(tComposablesVoice('scEnableSpeechFirst'))
       const context = new AudioContext()
       prepared = context
       const resumed = context.resume()
@@ -101,7 +102,7 @@ export function useVoiceInput(options: UseVoiceInputOptions): UseVoiceInput {
     } catch (error) {
       if (disposed || token !== generation) return
       cancel()
-      const message = error instanceof Error ? error.message : '无法启动语音输入，请重试。'
+      const message = error instanceof Error ? error.message : tComposablesVoice('scStartFailed')
       state.value = 'error'; errorMessage.value = message
       options.onStateChange?.('error', message); options.onError?.(message)
     }
@@ -176,7 +177,7 @@ export function createSpeechSession(): SpeechSessionHandle {
       }
       wakeWords = wake
       endWords = normalizeWords(next.endWords)
-      if (endWords.length === 0) endWords = ['结束对话']
+      if (endWords.length === 0) endWords = [tComposablesVoice('scEndConversation')]
       toWaiting()
     },
 
@@ -284,19 +285,19 @@ export function useSpeechConversation(options: SpeechConversationOptions) {
 
   function onSpeechText(text: string, source: VoiceTextSource) {
     if (source === 'manual') {
-      speechNotice.value = '识别文字已填入输入框。'
+      speechNotice.value = tComposablesVoice('scTextInserted')
       commitSpeechText(text)
       return
     }
     if (source === 'auto' && !speechSession.isSessionActive()) {
       if (speechSession.onWakeText(text))
-        speechNotice.value = `已唤醒${options.currentCharacterName()}，可以直接对话了`
+        speechNotice.value = tComposablesVoice('scWakeSuccess', { name: options.currentCharacterName() })
       return
     }
     const action = speechSession.onSessionText(text)
     if (action === 'end') {
       speechSession.endSession()
-      speechNotice.value = '已退出连续对话'
+      speechNotice.value = tComposablesVoice('scExitedContinuous')
     } else if (action === 'submit') {
       speechNotice.value = ''
       commitSpeechText(text)

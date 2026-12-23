@@ -2,6 +2,7 @@ import { computed, effectScope, onDeactivated, onScopeDispose, ref, shallowRef }
 import type { NativeScreenSource } from '@/api/desktopScreenApi'
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import type { createCompanionScreenWatchEngine, ScreenWatchOptions, ScreenWatchPace } from './companionScreenWatchEngine'
+import { tComposablesCompanion } from '@/i18n/composablesCompanion'
 
 export type { ScreenWatchPace }
 
@@ -64,7 +65,7 @@ export function useCompanionScreenWatch(options: ScreenWatchOptions) {
     activeSourceTitle: computed(() => engine.value?.activeSourceTitle.value ?? ''),
     origin,
     canInspect: computed(() => engine.value?.canInspect.value ?? false),
-    status: computed(() => engine.value?.status.value ?? (nativeMode.value ? '等待目标画面' : '等待共享画面')),
+    status: computed(() => engine.value?.status.value ?? (nativeMode.value ? tComposablesCompanion('screenStatusWaitingTarget') : tComposablesCompanion('screenStatusWaitingShare'))),
     inspecting: computed(() => engine.value?.inspecting.value ?? false),
     refreshSources: async () => (await ensureEngine()).refreshSources(),
     selectSource: (id: string) => {

@@ -12,6 +12,7 @@ import { LOCAL_SETUP_DRAFT_SETTING, clearSetupOperation, readSetupDraft, setupOp
 import { modelPreparationState, drawingSetupReadiness } from '../../utils/localSetupPreparation'
 import { useChatStorage } from '../chat/useChatStorage'
 import { settingsRepository, DRAW_ENGINE_SETTING, STARTER_MODEL_SETTING } from '../../storage/settingsRepository'
+import { tComposablesControl } from '../../i18n/composablesControl'
 
 export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, blocked: Ref<boolean>, onResult:(result:LocalSetupDownloadResult)=>void, refresh:()=>void, statusConfirmed:Ref<boolean>, onConfigured:()=>void) {
   const draft=readSetupDraft(snapshot.value.workspace.path)
@@ -67,7 +68,7 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
   const environmentRequired=computed(()=>drawing.value&&needsComfyPreparation.value&&!environment.value)
   function requireModel(id:string):LocalSetupModel {
     const model=snapshot.value.models.find(model=>model.id===id&&model.preparation)
-    if(!model) throw new Error('准备清单缺少 '+id+'，请重新检查')
+    if(!model) throw new Error(tComposablesControl('lsMissingModel', { id }))
     return model
   }
   const runtimeIds=computed(()=>{
@@ -99,10 +100,10 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
   const comfyDriverNote = computed(() => {
     if (!drawing.value || !needsComfyPreparation.value || !nvidiaDriverBelow580.value) return ''
     if (environment.value === 'comfy-cu126') {
-      return '检测到当前 NVIDIA 驱动低于 580，已自动选用兼容性更好的 CUDA 12.6（cu126）运行包。'
+      return tComposablesControl('lsCu126Auto')
     }
     if (environment.value === 'comfy-nvidia') {
-      return '当前 NVIDIA 驱动低于 580，CUDA 12.8 可能无法正常加载；建议改选 CUDA 12.6（cu126）或先升级显卡驱动。'
+      return tComposablesControl('lsCu128Warn')
     }
     return ''
   })
@@ -125,10 +126,10 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
       chatId.value = chatModels.value.some(m => m.id === candidate) ? candidate : (chatModels.value[0]?.id ?? '')
     }
   }
-  function checkpoint(){if(disposed||cancelled)throw new Error('准备已停止；已完成文件保留')}
+  function checkpoint(){if(disposed||cancelled)throw new Error(tComposablesControl('lsStoppedKeepFiles'))}
   async function waitOperation(result:ControlActionResult,confirmedWorkspace=workspace.value){
     const id=result.operation?.id
-    if(!id)throw new Error('准备操作尚未确认，请重新检查控制室')
+    if(!id)throw new Error(tComposablesControl('lsOpUnconfirmed'))
     const kind=result.operation?.kind
     operationWorkspace=confirmedWorkspace
     const lateCancellation=cancelled&&!activeOperation&&!recoveryRequest
@@ -136,7 +137,7 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
     // A recovered id is already persisted. Re-saving a mounted form here can
     // overwrite a newer selection or another window's draft.
     if(!recoveryRequest&&setupOperationKind(kind)&&confirmedWorkspace===workspace.value){
-      if (!await saveDraft({id,kind})) throw new Error('准备操作已开始，恢复编号尚未保存；请先重试保存设置。')
+      if (!await saveDraft({id,kind})) throw new Error(tComposablesControl('lsRecoveryNotSaved'))
       if(disposed)window.dispatchEvent(new Event('huiyu:setup-operation'))
     }
     if(disposed)checkpoint()
@@ -155,13 +156,13 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
         }
       },onMessage:value=>{
         if(disposed)checkpoint()
-        message.value=cancelState.value==='accepted'&&activeOperation?'已请求取消，等待当前步骤结束：'+value:value
+        message.value=cancelState.value==='accepted'&&activeOperation?tComposablesControl('lsCancelWaitingStep', { value }):value
       }})
-      if(cancelled)throw new Error('当前步骤已完成；后续准备已停止，已完成文件保留')
+      if(cancelled)throw new Error(tComposablesControl('lsStepDoneStopped'))
     }catch(cause){
       if(!disposed&&activeOperation){
         operationUncertain.value=true
-        throw new Error('当前准备状态尚未确认，请重新检查状态；后台操作可能仍在运行。' + (cause instanceof Error ? cause.message : ''), { cause })
+        throw new Error(tComposablesControl('lsStateUnconfirmed', { error: cause instanceof Error ? cause.message : '' }), { cause })
       }
       throw cause
     }finally{
@@ -171,21 +172,21 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
   }
   async function checkDrawing(confirmedWorkspace:string,selectedModel:string,externalDrawing=false){
     stage.value='validation'
-    message.value='正在检查所选模型、服务连接与工作流节点…'
+    message.value=tComposablesControl('lsValidatingDrawing')
     const checked=await localSetupApi.getStatus({modelId:selectedModel})
     checkpoint()
-    if(blocked.value||checked.workspace.path!==confirmedWorkspace)throw new Error('AI 工作区尚未确认或已改变，请重新检查后继续准备。')
-    if(externalDrawing&&checked.comfy.connection!=='online')throw new Error('模型文件已保留。此环境由外部管理，请从原入口启动，再回到绘遇重新检查；不会另装或接管该环境。')
+    if(blocked.value||checked.workspace.path!==confirmedWorkspace)throw new Error(tComposablesControl('lsWorkspaceInvalid'))
+    if(externalDrawing&&checked.comfy.connection!=='online')throw new Error(tComposablesControl('lsExternalOffline'))
     const readiness=drawingSetupReadiness(checked,selectedModel)
-    if(!readiness.complete)throw new Error('绘图准备尚未完成：'+readiness.nextStep)
+    if(!readiness.complete)throw new Error(tComposablesControl('lsDrawingIncomplete', { nextStep: readiness.nextStep }))
     const engine=await inferenceSettingsApi.getStatus()
     checkpoint()
-    if(engine.environmentOverrides.includes('engine')&&engine.active.engine!=='comfy')throw new Error('启动配置锁定了原生引擎，请在「原生绘图」的高级设置中核对启动配置，再启用 ComfyUI。模型文件已保留。')
+    if(engine.environmentOverrides.includes('engine')&&engine.active.engine!=='comfy')throw new Error(tComposablesControl('lsNativeEngineLocked'))
     const activated=engine.configured.engine==='comfy'?engine:await inferenceSettingsApi.save({...engine.configured,engine:'comfy'})
     checkpoint()
     engineRestartRequired.value=activated.active.engine!=='comfy'||activated.restartRequired
     const saved = await Promise.all([settingsRepository.set(DRAW_ENGINE_SETTING,'anima'), settingsRepository.set(STARTER_MODEL_SETTING,selectedModel)])
-    if (saved.some(ok => !ok)) throw new Error('模型已准备，绘图偏好尚未保存，请重试保存设置。')
+    if (saved.some(ok => !ok)) throw new Error(tComposablesControl('lsDrawingPrefNotSaved'))
     onConfigured()
   }
   function beginRun(){
@@ -198,11 +199,11 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
     beginRun()
     const confirmedWorkspace=workspace.value,selectedModel=modelId.value
     try{
-      stage.value='service';message.value='正在启动现有环境，不下载或切换运行包…'
+      stage.value='service';message.value=tComposablesControl('lsStartingExisting')
       await waitOperation(await controlApi.serviceAction('comfy','start'),confirmedWorkspace)
       await checkDrawing(confirmedWorkspace,selectedModel)
-      completed.value=true;message.value='现有绘图服务已连接，基础检查完成；可生成第一张图片验证实际效果。'
-    }catch(cause){if(!disposed)error.value=cause instanceof Error?cause.message:'启动未完成，请重试'}
+      completed.value=true;message.value=tComposablesControl('lsExistingConnected')
+    }catch(cause){if(!disposed)error.value=cause instanceof Error?cause.message:tComposablesControl('lsStartIncomplete')}
     finally{if(!disposed){busy.value=!!activeOperation;if(!activeOperation&&!cancelled)refresh()}}
   }
   async function run(){
@@ -246,12 +247,12 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
       checkpoint()
       completed.value=true
       message.value=prepareDrawing
-        ? '绘图服务已连接，所选模型与节点检查已完成。前往绘图画室生成第一张图片，确认实际效果。'
-        : '聊天环境与文件已准备。进入角色房间发送一条短消息，确认本机实际效果。'
+        ? tComposablesControl('lsDrawingReady')
+        : tComposablesControl('lsChatReady')
     }catch(cause){
       if(!disposed)error.value=cancelled&&!activeOperation
-        ? '准备已停止。已完成的文件保留，重新开始时会尝试续传。'
-        : cause instanceof Error?cause.message:'准备未完成，请重试'
+        ? tComposablesControl('lsStoppedKeepResume')
+        : cause instanceof Error?cause.message:tComposablesControl('lsPrepIncomplete')
     }
     finally{if(!disposed){busy.value=!!activeOperation;if(!activeOperation)refresh()}}
   }
@@ -265,9 +266,9 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
     cancelRequest=(async()=>{
       try{
         await localSetupApi.cancelEnvironment(id)
-        if(!disposed&&activeOperation===operation){cancelState.value='accepted';error.value='';message.value='已请求取消，等待当前步骤结束…'}
+        if(!disposed&&activeOperation===operation){cancelState.value='accepted';error.value='';message.value=tComposablesControl('lsCancelWaiting')}
       }catch{
-        if(!disposed&&activeOperation===operation){cancelState.value='failed';error.value='取消结果尚未确认，后台操作可能仍在运行；请重试取消。'}
+        if(!disposed&&activeOperation===operation){cancelState.value='failed';error.value=tComposablesControl('lsCancelUnconfirmedBg')}
       }finally{cancelRequest=null}
     })()
     await cancelRequest
@@ -281,7 +282,7 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
       // Do not let a mismatched reply enable cancellation or settle another step.
       activeOperation=null
       recoveryPending.value=true
-      throw new Error('准备记录或工作区已变化，请重新核对进度。')
+      throw new Error(tComposablesControl('isRecoveryChanged'))
     }
     return true
   }
@@ -298,7 +299,7 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
     if(!owned){recoveryPending.value=false;busy.value=false;return}
     recoveryRequest='reading';recoveryPending.value=true;busy.value=true;operationUncertain.value=false;error.value=''
     recoveryNotice.value=''
-    message.value='正在核对上次准备步骤…'
+    message.value=tComposablesControl('lsCheckingPrevStep')
     try{
       const result=await localSetupApi.getOperation(undefined,owned.id)
       // A manual recheck must neither resubmit cancellation nor unlock the
@@ -311,7 +312,7 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
       if(!current)return
       if(!op){
         clearSetupOperation(confirmedWorkspace,owned.id)
-        recoveryNotice.value='上次步骤已结束或改变，请确认当前检查与清单后继续。'
+        recoveryNotice.value=tComposablesControl('lsPrevStepGone')
         return
       }
       stage.value=owned.kind==='prepare-environment'?'environment':'service'
@@ -321,18 +322,18 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
         &&op.startedAt>0&&op.finishedAt>=op.startedAt&&typeof op.message==='string'&&typeof op.error==='string'
         &&(op.status==='completed'||op.status==='failed')){
         clearSetupOperation(confirmedWorkspace,owned.id)
-        if(op.status==='failed')throw new Error(op.error||op.message||'上次准备未完成，请重新检查。')
-        if(cancelled)throw new Error('当前步骤已完成；后续准备已停止，已完成文件保留')
+        if(op.status==='failed')throw new Error(op.error||op.message||tComposablesControl('lsPrevStepFailed'))
+        if(cancelled)throw new Error(tComposablesControl('lsStepDoneStopped'))
       }else{
         await waitOperation(result,confirmedWorkspace)
       }
       if(!disposed&&workspace.value===confirmedWorkspace){
-        recoveryNotice.value='上次准备步骤已完成。请核对当前清单，确认后再继续。'
+        recoveryNotice.value=tComposablesControl('lsPrevStepDone')
       }
     }catch(cause){
       if(!disposed&&workspace.value===confirmedWorkspace){
         operationUncertain.value=recoveryPending.value||!!activeOperation
-        error.value=cause instanceof Error?cause.message:'准备状态尚未确认'
+        error.value=cause instanceof Error?cause.message:tComposablesControl('lsStateNotConfirmed')
       }
     }finally{
       recoveryRequest=operationUncertain.value?'retry':null
@@ -352,8 +353,8 @@ export function useLocalSetupAutomation(snapshot: Ref<LocalSetupResponse>, block
 
     if(disposed||!operationUncertain.value||!activeOperation)return
     error.value=''
-    try{await waitOperation(activeOperation);message.value='当前步骤已完成，请重新检查后继续准备。'}
-    catch(cause){if(!disposed)error.value=cause instanceof Error?cause.message:'准备状态尚未确认'}
+    try{await waitOperation(activeOperation);message.value=tComposablesControl('lsCurrentStepDone')}
+    catch(cause){if(!disposed)error.value=cause instanceof Error?cause.message:tComposablesControl('lsStateNotConfirmed')}
     finally{if(!disposed){busy.value=!!activeOperation;if(!busy.value)refresh()}}
   }
   function recoverLateOperation(){if(!busy.value)void recoverOperation()}

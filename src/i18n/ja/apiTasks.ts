@@ -1,0 +1,51 @@
+import type { ApiTasksMessageKey } from '../apiTasks'
+
+export default {
+  receiptMismatch: '受付記録が元の操作 ID と一致しません。タスクセンターで確認してください。',
+  acceptanceUnconfirmed: '受付結果が未確認です。重複生成を避けるためタスクセンターで確認してください。',
+  receiptKindMismatch: '受付記録のタスク種別が一致しません。タスクセンターで確認してください。',
+  taskIdMismatch: 'タスク ID が元の記録と一致しません。',
+  retryMismatch: '再試行記録が元のタスクと一致しません。再確認してください。',
+  keyReceiptInvalid: 'リクエスト ID のレシートが無効です。元のリクエスト状態は確認待ちです。',
+  requestPendingReconnect: '元のリクエスト状態が確認待ちです。元の接続を復旧して再試行してください。',
+  requestCancelledSettled: 'キャンセル意図を保存して安全に精算しました。再試行またはリセットできます。',
+  taskStateChanged: 'タスク状態が変化しました。占有解除を確認する前に再確認してください。',
+
+  statusSucceeded: '完了',
+  statusFailed: '失敗',
+  statusCancelled: 'キャンセル済み',
+  statusQueued: '待機中',
+  statusProcessing: '処理中…',
+  imageOutputMissing: 'このタスクにはその画像がまだありません。',
+  workspaceNotConnected: 'プライベートワークスペースにまだ接続されていません。',
+  batchWorkspaceChanged: 'バッチのワークスペースが変更されました。元の接続に戻ってください。',
+  batchReceiptInvalid: 'バッチのレシートが無効です。元のバッチを確認してください。',
+
+  stopObserving: '監視を停止しました',
+  runtimeChanged: 'ランタイム接続が切り替わりました。',
+  observeTimeout: '監視がタイムアウトしました。タスクはタスクセンターに残っています。',
+  progressUnreachable: '進捗を一時的に読み取れません。元のタスクは保持され、再送信されません。',
+
+  resultUrlInvalid: '結果 URL が無効です。',
+  resultSourceMismatch: 'タスク結果の取得元が元のアドレスと一致しません。',
+  resultSourceIncomplete: 'タスク結果の取得元情報が不完全です。再読み込みしてください。',
+  videoStalled: '動画ダウンロードが 2 分間データを受信できませんでした。再試行してください。',
+  resultUnavailable: 'タスク結果を一時的に読み取れません。',
+  resultSourceInconsistent: 'タスク結果の取得元情報が一致しません。再読み込みしてください。',
+  videoNoBody: '動画結果に読み取り可能なデータがありません。',
+  videoSizeMismatch: '動画サイズが元の記録と一致しません。',
+  videoIncomplete: '動画を完全に受信できませんでした。再試行してください。',
+  unsupportedResultFormat: 'この結果形式のダウンロードは未対応です（{mime}）。',
+  unknownMime: '不明',
+  defaultResultFilename: 'Huiyu結果',
+
+  listReadFailed: 'タスクを一時的に読み取れません。',
+  listWorkspaceChanged: 'タスクのワークスペースが切り替わりました。',
+  listPageInvalid: 'タスクのページング応答が無効です。',
+  listRuntimeChanged: 'ランタイムが切り替わりました。タスクを再読み込みしてください。',
+  eventStreamDisconnected: 'タスクイベントストリームが未接続です。',
+  eventStreamInvalid: 'タスクイベントが現在のワークスペースと一致しないか無効です。',
+
+  runtimeDisconnected: 'ローカルランタイムが切断されました。タスク記録は保持されています。復旧後に再試行してください。',
+  queueDisconnected: 'ローカルタスクキューに接続できません。絵遇を再起動して再試行してください。',
+} satisfies Record<ApiTasksMessageKey, string>

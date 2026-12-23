@@ -1,4 +1,5 @@
 import { loadIkiModel } from '@ikijs/format'
+import { tAnime25d } from '../i18n/anime25d'
 import type { IkiBuildResult } from './types'
 
 export function parseIkiText(jsonText: string): IkiBuildResult {
@@ -20,5 +21,5 @@ export async function importIkiOrPsdFile(file: File): Promise<IkiBuildResult> {
     const [{ buildIkiFromPsd }, buffer] = await Promise.all([import('./ikiLoader'), file.arrayBuffer()])
     return buildIkiFromPsd(buffer)
   }
-  throw new Error('仅支持 .iki 模型文件或分层 .psd 文件。')
+  throw new Error(tAnime25d('unsupportedFileType'))
 }

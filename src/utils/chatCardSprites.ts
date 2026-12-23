@@ -3,6 +3,7 @@ import { profileLocalStorage as localStorage } from '../platform/web/profileStor
 import { parseCompanionChatImage } from '@/utils/chatStorageSchema'
 import type { CompanionChatImage } from '@/types/companion'
 import { CHAT_CARD_SPRITES_KEY } from './storageKeys.ts'
+import { tUtilsChatCompanion } from '../i18n/utilsChatCompanion.ts'
 
 export type CardSpriteEmotion = 'neutral' | 'happy' | 'gentle' | 'shy' | 'serious' | 'sad'
 
@@ -15,32 +16,32 @@ interface CardSpriteEmotionMeta {
 export const CARD_SPRITE_EMOTIONS: readonly CardSpriteEmotionMeta[] = [
   {
     id: 'neutral',
-    label: '常态',
+    get label() { return tUtilsChatCompanion('spriteEmotionNeutral') },
     prompt: 'upper body portrait, looking at viewer, calm natural expression, soft studio lighting, simple clean pastel background',
   },
   {
     id: 'happy',
-    label: '开心',
+    get label() { return tUtilsChatCompanion('spriteEmotionHappy') },
     prompt: 'upper body portrait, looking at viewer, bright warm smile, sparkling happy eyes, soft lighting, simple clean pastel background',
   },
   {
     id: 'gentle',
-    label: '温柔',
+    get label() { return tUtilsChatCompanion('spriteEmotionGentle') },
     prompt: 'upper body portrait, looking at viewer, gentle affectionate smile, relaxed tender gaze, warm soft lighting, simple clean pastel background',
   },
   {
     id: 'shy',
-    label: '害羞',
+    get label() { return tUtilsChatCompanion('spriteEmotionShy') },
     prompt: 'upper body portrait, looking at viewer, blushing cheeks, shy flustered expression, slightly averted bashful eyes, soft lighting, simple clean pastel background',
   },
   {
     id: 'serious',
-    label: '认真',
+    get label() { return tUtilsChatCompanion('spriteEmotionSerious') },
     prompt: 'upper body portrait, looking at viewer, serious focused expression, steady determined gaze, clean lighting, simple clean pastel background',
   },
   {
     id: 'sad',
-    label: '难过',
+    get label() { return tUtilsChatCompanion('spriteEmotionSad') },
     prompt: 'upper body portrait, looking at viewer, melancholic sad expression, glistening eyes, downcast vulnerable mood, soft lighting, simple clean pastel background',
   },
 ]

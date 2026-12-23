@@ -5,6 +5,7 @@ import type { Live2DCtx, Live2DStatus } from './context.ts'
 import { prefersReducedMotion } from './context.ts'
 import { resolveCompanionAvatar } from '../../utils/companionRegistry.ts'
 import { hasAffectionMotionRules } from '../../utils/companionAffection.ts'
+import { tComposablesLive2d } from '../../i18n/composablesLive2d.ts'
 
 /** 分区带映射：舞台归一化坐标（x/y ∈ [0,1]）→ 互动动作。 */
 function resolveStageInteraction(character: string, x: number, y: number): Live2DInteraction | null {
@@ -136,8 +137,8 @@ export function createInteractionController(
         ctx.activeInteraction = ''
       }
     }, interaction.duration + 600)
-    ctx.interactionHint.value = `正在播放：${customText || interaction.hint}`
-    hooks.setState('ready', 'Live2D 已连接')
+    ctx.interactionHint.value = tComposablesLive2d('playingHint', { text: customText || interaction.hint })
+    hooks.setState('ready', tComposablesLive2d('connected'))
     ctx.stageEl?.classList.remove('live2d-reacting')
     void ctx.stageEl?.offsetWidth
     ctx.stageEl?.classList.add('live2d-reacting')
@@ -186,24 +187,24 @@ export function createInteractionController(
   }
 
   function interactionFailed(interaction: Live2DInteraction) {
-    if (ctx.activeInteraction === interaction.group || ctx.interactionHint.value === '这个动作正在进行中') {
-      ctx.interactionHint.value = '这个动作正在进行中'
+    if (ctx.activeInteraction === interaction.group || ctx.interactionHint.value === tComposablesLive2d('motionInProgress')) {
+      ctx.interactionHint.value = tComposablesLive2d('motionInProgress')
       return
     }
-    ctx.interactionHint.value = '动作没有启动，请重试'
-    hooks.setState('degraded', 'Live2D 动作未启动', `未能启动 ${interaction.group}`, true)
+    ctx.interactionHint.value = tComposablesLive2d('motionStartFailed')
+    hooks.setState('degraded', tComposablesLive2d('motionNotStarted'), tComposablesLive2d('motionStartFailedDetail', { group: interaction.group }), true)
   }
 
   async function playInteraction(interaction: Live2DInteraction) {
     if (!ctx.ready.value || ctx.loadedCharacter.value !== ctx.character.value) {
-      ctx.interactionHint.value = ctx.enabled.value ? '动态立绘尚未加载完成，请稍后再试' : '先加载动态立绘，再试试互动动作'
+      ctx.interactionHint.value = ctx.enabled.value ? tComposablesLive2d('modelLoadingWait') : tComposablesLive2d('loadModelFirst')
       return
     }
-    if (!ctx.model?.visible) { ctx.interactionHint.value = '角色当前已暂停显示，恢复显示后再试'; return }
-    if (prefersReducedMotion()) { ctx.interactionHint.value = '已启用减少动态效果；在设置中恢复动态效果后可播放动作'; return }
-    if (ctx.speaking || ctx.mouthValue.value > 0) { ctx.interactionHint.value = '角色正在说话，等语音结束后再试'; return }
-    if (pendingMotion?.model === ctx.model && pendingMotion.session === ctx.session) { ctx.interactionHint.value = '动作正在启动，请稍等'; return }
-    if (ctx.activeInteraction === interaction.group) { ctx.interactionHint.value = '这个动作正在进行中'; return }
+    if (!ctx.model?.visible) { ctx.interactionHint.value = tComposablesLive2d('characterHidden'); return }
+    if (prefersReducedMotion()) { ctx.interactionHint.value = tComposablesLive2d('reducedMotionBlocked'); return }
+    if (ctx.speaking || ctx.mouthValue.value > 0) { ctx.interactionHint.value = tComposablesLive2d('characterSpeaking'); return }
+    if (pendingMotion?.model === ctx.model && pendingMotion.session === ctx.session) { ctx.interactionHint.value = tComposablesLive2d('motionStartingWait'); return }
+    if (ctx.activeInteraction === interaction.group) { ctx.interactionHint.value = tComposablesLive2d('motionInProgress'); return }
     // pixi-live2d-display uses the third argument as motion priority. Passing
     // null is treated as MotionPriority.NONE, which silently rejects the
     // motion while still letting the click hint update. FORCE interrupts idle
@@ -219,12 +220,12 @@ export function createInteractionController(
     const affection = useCompanionAffection()
     const dispatched = affection.dispatchInteractiveMotion(ctx.character.value, interaction.group)
     if (!dispatched && hasAffectionMotionRules(ctx.character.value, interaction.group)) {
-      ctx.interactionHint.value = '这个互动尚未解锁，先多陪伴她一会儿吧'
+      ctx.interactionHint.value = tComposablesLive2d('interactionLocked')
       return
     }
     const motionIndex = dispatched?.index
     const customText = dispatched?.entry?.text
-      ? `“${dispatched.entry.text}”${dispatched.bonusAwarded ? ` (好感度+${dispatched.bonusAwarded})` : ''}`
+      ? (dispatched.bonusAwarded ? tComposablesLive2d('affectionBonus', { text: dispatched.entry.text, bonus: dispatched.bonusAwarded }) : tComposablesLive2d('quotedLine', { text: dispatched.entry.text }))
       : interaction.hint
 
     const soundUrl = dispatched?.entry?.sound, soundRevision = audioRevision
@@ -233,20 +234,21 @@ export function createInteractionController(
     const current = () => ctx.model === model && ctx.session === session && ctx.character.value === character && ctx.ready.value && !ctx.destroyed.value
     const request = { model, session }
     pendingMotion = request
-    ctx.interactionHint.value = '正在启动动作…'
+    ctx.interactionHint.value = tComposablesLive2d('startingMotion')
     let timeout = 0
     try {
       const started = await Promise.race([
         Promise.resolve(model.motion(interaction.group, targetIndex, 3)),
-        new Promise<never>((_, reject) => { timeout = window.setTimeout(() => reject(new Error('动作启动超时')), 10_000) }),
+        new Promise<never>((_, reject) => { timeout = window.setTimeout(() => reject(new Error('MOTION_START_TIMEOUT')), 10_000) }),
       ])
       if (!current()) return
       if (started === true) markInteractionStarted(interaction, customText, soundRevision === audioRevision ? soundUrl : undefined)
       else interactionFailed(interaction)
     } catch (error) {
       if (!current()) return
-      ctx.interactionHint.value = errorMessage(error) === '动作启动超时' ? '动作启动超时，可在设置中重新加载动态立绘' : '动作暂时不可用，请重试'
-      hooks.setState('degraded', 'Live2D 动作暂不可用', errorMessage(error), true)
+      const isTimeout = errorMessage(error) === 'MOTION_START_TIMEOUT'
+      ctx.interactionHint.value = isTimeout ? tComposablesLive2d('motionStartTimeoutHint') : tComposablesLive2d('motionUnavailableHint')
+      hooks.setState('degraded', tComposablesLive2d('motionUnavailable'), isTimeout ? tComposablesLive2d('motionStartTimeout') : errorMessage(error), true)
     } finally {
       clearTimeout(timeout)
       if (pendingMotion === request) pendingMotion = null
@@ -264,7 +266,7 @@ export function createInteractionController(
     }
     if (ctx.nativeHitTestUnsubscribe) { ctx.nativeHitTestUnsubscribe(); ctx.nativeHitTestUnsubscribe = null }
     if (ctx.nativeMotionFailedUnsubscribe) { ctx.nativeMotionFailedUnsubscribe(); ctx.nativeMotionFailedUnsubscribe = null }
-    ctx.interactionHint.value = ctx.adapter?.interactionHint || '当前模型未配置点击互动'
+    ctx.interactionHint.value = ctx.adapter?.interactionHint || tComposablesLive2d('noClickInteraction')
     // 原生 overlay 位于透明 WebView 下方且不接收鼠标。舞台 DOM 保持完整交互，
     // 点击坐标归一化后交给 Rust 做 Cubism 原生 HitArea 命中。
     if (ctx.session?.capability.hitTestNative) {
@@ -281,10 +283,10 @@ export function createInteractionController(
       // 显示"动作进行中"（Rust 状态为准，前端 duration 计时可能已过期）。
       ctx.nativeMotionFailedUnsubscribe = ctx.session.onMotionFailed?.((info) => {
         if (/already playing/.test(info.reason)) {
-          ctx.interactionHint.value = '这个动作正在进行中'
+          ctx.interactionHint.value = tComposablesLive2d('motionInProgress')
         } else {
-          ctx.interactionHint.value = '动作暂时不可用，请重试'
-          hooks.setState('degraded', 'Live2D 动作暂不可用', info.reason, true)
+          ctx.interactionHint.value = tComposablesLive2d('motionUnavailableHint')
+          hooks.setState('degraded', tComposablesLive2d('motionUnavailable'), info.reason, true)
         }
       }) ?? null
       ctx.pointerClickHandler = (event) => {
@@ -311,12 +313,12 @@ export function createInteractionController(
 
   function playById(id: string) {
     if (!ctx.ready.value || ctx.loadedCharacter.value !== ctx.character.value) {
-      ctx.interactionHint.value = ctx.enabled.value ? '动态立绘尚未加载完成，请稍后再试' : '先加载动态立绘，再试试互动动作'
+      ctx.interactionHint.value = ctx.enabled.value ? tComposablesLive2d('modelLoadingWait') : tComposablesLive2d('loadModelFirst')
       return
     }
     const interaction = ctx.adapter?.interactions[id]
     if (interaction) void playInteraction(interaction)
-    else ctx.interactionHint.value = '当前角色没有这个动作，请选择菜单中的可用动作'
+    else ctx.interactionHint.value = tComposablesLive2d('motionMissing')
   }
 
   return { bind, stopAudio, beginOverlaySettle, playById }

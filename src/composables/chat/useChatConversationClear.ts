@@ -5,6 +5,7 @@ import { withChatTurn } from './chatWindowHelpers'
 import { confirmAction } from '@/composables/useConfirm'
 import { CHAT_RESET_KEY } from '@/utils/storageKeys'
 import type { useChatStorage } from './useChatStorage'
+import { tComposablesChat } from '@/i18n/composablesChat'
 
 interface ClearIntent { reset: string; revision: number; runtime: boolean }
 
@@ -22,8 +23,8 @@ export function useChatConversationClear(options: {
   const clearBusy = ref(false)
   const pending = shallowReactive(new Map<string, ClearIntent>())
   const key = (character: string, branch: string) => JSON.stringify([character, branch])
-  const clearLabel = computed(() => clearBusy.value ? '正在确认清空…'
-    : pending.has(key(activeChar.value, storage.branchId(activeChar.value))) ? '重试确认清空' : '新对话')
+  const clearLabel = computed(() => clearBusy.value ? tComposablesChat('confirmingClear')
+    : pending.has(key(activeChar.value, storage.branchId(activeChar.value))) ? tComposablesChat('retryConfirmClear') : tComposablesChat('newConversation'))
   let alive = true, visit = 0
   watch(activeChar, () => { visit++ }, { flush: 'sync' })
   const historyRevision = (character: string) => storage.state.historiesRevisions[character] ?? storage.state.historiesRevision
@@ -51,9 +52,9 @@ export function useChatConversationClear(options: {
     try {
       if (!intent) {
         const confirmed = await confirmAction({
-          title: '清空当前对话？',
-          message: '将清空当前剧情的对话记录并重新开始。其他剧情和历史归档会保留，此操作无法撤销。',
-          confirmLabel: '清空对话', danger: true, signal: confirmation.signal,
+          title: tComposablesChat('clearCurrentChatTitle'),
+          message: tComposablesChat('clearCurrentChatMessage'),
+          confirmLabel: tComposablesChat('clearCurrentChatConfirm'), danger: true, signal: confirmation.signal,
         })
         if (!confirmed || !viewingTarget() || reset !== chatResetRevision() || runtime !== chatProfile.active()) return
       }
@@ -63,7 +64,7 @@ export function useChatConversationClear(options: {
           if (!viewingTarget()) return
           const mids = storage.messages(character).map(message => message.mid).filter(Boolean)
           if (!storage.clear(character)) {
-            options.notice('清空未完成，请保持窗口打开并检查存储后重试。', 'warning', 0)
+            options.notice(tComposablesChat('clearNotFinishedCheckStorage'), 'warning', 0)
             return
           }
           intent = { reset, revision: historyRevision(character), runtime }
@@ -87,15 +88,15 @@ export function useChatConversationClear(options: {
         if (!storage.refresh()) { forgetSuperseded(); return }
         pending.delete(id)
         if (reset !== chatResetRevision() || runtime !== chatProfile.active() || historyRevision(character) !== intent.revision) { forgetSuperseded(); return }
-        if (viewingTarget()) options.notice('此前清空已确认，后续对话和输入已保留。', 'info', 3000)
+        if (viewingTarget()) options.notice(tComposablesChat('priorClearConfirmed'), 'info', 3000)
       }, () => {
-        if (viewingTarget()) options.notice('另一个聊天窗口正在回复，请等回复结束后再确认清空。', 'info')
+        if (viewingTarget()) options.notice(tComposablesChat('otherWindowReplyingClearLater'), 'info')
       })
     } catch {
       if (reset !== chatResetRevision()) forgetSuperseded()
       else if (viewingTarget()) options.notice(intent
-        ? '清空尚未确认，请保持窗口打开并点击“重试确认清空”；重试不会删除之后的新消息或输入。'
-        : '清空尚未接收，请检查存储后重试。', 'warning', 0)
+        ? tComposablesChat('clearUnconfirmedClickRetry')
+        : tComposablesChat('clearUnreceivedCheckStorage'), 'warning', 0)
     } finally { clearBusy.value = false }
   }
 

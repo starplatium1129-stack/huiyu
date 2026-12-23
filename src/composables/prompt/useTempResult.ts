@@ -19,6 +19,7 @@ import {
   type TempResultRecord,
   type TempResultOwner,
 } from '../../utils/tempResult.ts'
+import { tComposablesPrompt } from '@/i18n/composablesPrompt'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
 type AnimaSession = ReturnType<typeof useAnimaSession>
@@ -106,7 +107,7 @@ export function useTempResult(deps: TempResultDeps) {
     }
     ownedSources.add(source.key)
     legacyResultUrl = result.url
-    if (source.repository !== artworkRepository) throw new Error('原图所属作品库已变化，请回到原工作区保存')
+    if (source.repository !== artworkRepository) throw new Error(tComposablesPrompt('trRepoChangedSaveOrig'))
     source.owner ??= tempResultOwner()
     return source
   }
@@ -177,7 +178,7 @@ export function useTempResult(deps: TempResultDeps) {
     const mutation = ++tempMutation, source = sourceFor(url), repository = source?.repository ?? artworkRepository
     try {
       const owner = source?.owner ?? tempResultOwner(), snapshot = freeze(partial)
-      if (repository !== artworkRepository || !sameTempResultOwner(owner)) throw new Error('原图属于另一资料来源，请恢复原工作区')
+      if (repository !== artworkRepository || !sameTempResultOwner(owner)) throw new Error(tComposablesPrompt('trOtherSourceRestore'))
       if (source) source.owner ??= owner
       const { captureTempResult } = await import('./tempResultOperations')
       await captureTempResult({ partial: snapshot, blob, repository, owner }, {
@@ -187,7 +188,7 @@ export function useTempResult(deps: TempResultDeps) {
       })
     } catch (error) {
       console.warn('[temp-result] capture failed', error)
-      if (current()) pb.flash('临时成片保存失败：请入册，或下载原图后明确清除，再离开')
+      if (current()) pb.flash(tComposablesPrompt('trSaveFailedKeepCanvas'))
     }
   }
 
@@ -250,7 +251,7 @@ export function useTempResult(deps: TempResultDeps) {
     } }
   }
   function commitIntent(intent: SaveIntent) {
-    if (!sameTempResultOwner(intent.owner) || intent.repository !== artworkRepository) throw new Error('作品库身份已变化，请回到原工作区保存原画面')
+    if (!sameTempResultOwner(intent.owner) || intent.repository !== artworkRepository) throw new Error(tComposablesPrompt('trRepoIdentityChanged'))
     if (intent.flight) return intent.flight
     intent.admission = intent.binding
     return intent.flight = pb.commitHistoryEntry(intent.input, intent.repository).then(saved => {
@@ -269,7 +270,7 @@ export function useTempResult(deps: TempResultDeps) {
       const autoSave = deps.autoSaveToGallery.value
       const record = matchingLegacy(url, result.metadata.id, result.metadata.prompt)
       const repository = source?.repository ?? artworkRepository, owner = source?.owner ?? (record ? resolveTempResultOwner(record) : tempResultOwner())
-      if (!sameTempResultOwner(owner) || repository !== artworkRepository) throw new Error('原图所属资料来源已变化，请回到原工作区保存')
+      if (!sameTempResultOwner(owner) || repository !== artworkRepository) throw new Error(tComposablesPrompt('trSourceChangedSaveOrig'))
       const active = () => current() && repository === artworkRepository && sameTempResultOwner(owner)
       const runtimeTaskId = !source && !record && legacyResultUrl !== url && hasRuntimeTasks() && isRuntimeTaskId(result.metadata.id) ? result.metadata.id : undefined
       if (!autoSave) {
@@ -294,7 +295,7 @@ export function useTempResult(deps: TempResultDeps) {
         } })
     } catch (error) {
       console.warn('[temp-result] completion capture failed', error)
-      if (current()) pb.flash('原图尚未落稳，迁移已暂停；请恢复连接后保存，或下载原图后明确清除')
+      if (current()) pb.flash(tComposablesPrompt('trMigrationPaused'))
     }
   }
 
@@ -304,7 +305,7 @@ export function useTempResult(deps: TempResultDeps) {
     savingResult.value = true
     try {
       const url = deps.displayResultUrl.value
-      if (!url) { pb.flash('暂无可保存的成片'); return }
+      if (!url) { pb.flash(tComposablesPrompt('trNoResultToSave')); return }
       const current = ownsResult(url)
       const cached = sourceFor(url)
       if ((!saveIntent || saveIntent.url !== url) && cached?.intent) {
@@ -316,17 +317,17 @@ export function useTempResult(deps: TempResultDeps) {
         const engine = deps.drawEngine.value
         const animaResult = engine !== 'sd' ? cached?.result ?? deps.animaState.value.result : null
         const record = matchingLegacy(url, animaResult?.metadata.id, animaResult?.metadata.prompt)
-        if (stored?.pendingCommit && !record) { pb.flash('上次入册回执尚未核对，原恢复指针已保留；请先恢复原成片或显式清除'); return }
-        if (record && legacyRecord && record.imageId !== legacyRecord.imageId) throw new Error('临时成片指针已变化，请先恢复原记录')
+        if (stored?.pendingCommit && !record) { pb.flash(tComposablesPrompt('trPendingCommitRestoreFirst')); return }
+        if (record && legacyRecord && record.imageId !== legacyRecord.imageId) throw new Error(tComposablesPrompt('trPointerChanged'))
         const repository = cached?.repository ?? artworkRepository, owner = cached?.owner ?? (record ? resolveTempResultOwner(record) : tempResultOwner())
-        if (repository !== artworkRepository || !sameTempResultOwner(owner)) throw new Error('原图所属资料来源已变化，请回到原工作区保存')
+        if (repository !== artworkRepository || !sameTempResultOwner(owner)) throw new Error(tComposablesPrompt('trSourceChangedSaveOrig'))
         if (cached) cached.owner ??= owner
         const frozen = freeze(cached ? cached.context : currentContext())
         const taskId = !record && legacyResultUrl !== url && hasRuntimeTasks()
           ? engine === 'sd' ? sd.resultTaskId?.value : isRuntimeTaskId(animaResult?.metadata.id || '') ? animaResult?.metadata.id : undefined : undefined
         let input: GeneratedArtworkInput
         if (engine !== 'sd') {
-          if (!animaResult) { pb.flash('成片数据已失效，请重新生成'); return }
+          if (!animaResult) { pb.flash(tComposablesPrompt('trOutputExpired')); return }
           input = captureAnimaArtworkInput(animaResult, frozen, {}, taskId)
         } else {
           const snapshot = freeze({
@@ -340,12 +341,12 @@ export function useTempResult(deps: TempResultDeps) {
           const response = await runtimeFetch(url, { cache: 'no-store', signal: AbortSignal.timeout(30_000) })
           const contentType = response.headers.get('content-type') || ''
           if (!response.ok || !contentType.startsWith('image/')) {
-            pb.flash('成片响应无效，请重新生成')
+            pb.flash(tComposablesPrompt('trOutputResponseInvalid'))
             return
           }
           input = { ...snapshot, blob: await response.blob() }
         }
-        if (!input.blob.size) { pb.flash('成片数据已失效，请重新生成'); return }
+        if (!input.blob.size) { pb.flash(tComposablesPrompt('trOutputExpired')); return }
         if (!current()) return
         const partial = freeze({ engine, prompt: input.prompt, negative: input.negative ?? '', seed: input.seed ?? null,
           size: input.size || '', animaMetadata: animaResult?.metadata ?? null, context: frozen })
@@ -362,7 +363,7 @@ export function useTempResult(deps: TempResultDeps) {
         pb, displayedResultHistoryId, releaseTemp,
         forget: () => { if (saveIntent === intent) saveIntent = null },
       })
-    } catch (e) { if (!disposed && deps.displayResultUrl.value) pb.flash('入册未成功，画面仍在画布上，请重试或下载原图'); console.warn(e) }
+    } catch (e) { if (!disposed && deps.displayResultUrl.value) pb.flash(tComposablesPrompt('trArchiveFailedKeepCanvas')); console.warn(e) }
     finally { savingResult.value = false }
   }
 
@@ -391,7 +392,7 @@ export function useTempResult(deps: TempResultDeps) {
         }
         let restoreActions: typeof import('./tempResultOperations')
         try { restoreActions = await import('./tempResultOperations') }
-        catch { if (active()) pb.flash('成片恢复模块暂时无法读取，原图与恢复身份已保留'); return false }
+        catch { if (active()) pb.flash(tComposablesPrompt('trRecoveryModuleFailed')); return false }
         if (!active()) return false
         const candidates = [...pendingAnimaSources.values()].filter(source => source.repository === repository
           && (!source.owner || sameTempResultOwner(source.owner)))
@@ -417,7 +418,7 @@ export function useTempResult(deps: TempResultDeps) {
         return restoreActions.restoreUnarchivedResult(deps, storedResultUrl, { signal, current: active, publish },
           (record, url) => { legacyResultUrl = url; legacyRecord = record })
       }, { signal, current }) ?? false
-    } catch (error) { if (current()) pb.flash(error instanceof Error ? error.message : '原图来源暂时无法核对，图片仍保留'); return false }
+    } catch (error) { if (current()) pb.flash(error instanceof Error ? error.message : tComposablesPrompt('trSourceCheckFailed')); return false }
     finally { if (restoreController === controller) restoreController = null }
   }
 
@@ -431,13 +432,13 @@ export function useTempResult(deps: TempResultDeps) {
     const taskId = !legacy && hasRuntimeTasks() ? deps.drawEngine.value === 'sd' ? sd.resultTaskId?.value : animaResult?.metadata.id : undefined
     resultRevision += 1
     if (animaResult) void deps.onResultDiscarded(animaResult)
-      .catch(() => pb.flash('原图片请求清除尚未确认，恢复身份已保留，请恢复连接后核对'))
+      .catch(() => pb.flash(tComposablesPrompt('trClearRequestPending')))
     ownedSources.forEach(key => settleAnimaSource(pendingAnimaSources.get(key)))
     ownedSources.clear()
     releaseSaveIntent(); legacyRecord = null; legacyResultUrl = ''
-    void releaseTemp(undefined, true).catch(() => pb.flash('临时成片清除尚未确认，恢复指针已保留，请恢复连接后重试'))
+    void releaseTemp(undefined, true).catch(() => pb.flash(tComposablesPrompt('trTempClearPendingRetry')))
     if (taskId && isRuntimeTaskId(taskId)) void import('@/api/runtimeTasks').then(api => api.markRuntimeTask(taskId, 'discarded'))
-      .catch(() => pb.flash('清除尚未同步到收件箱，请在任务中心核对'))
+      .catch(() => pb.flash(tComposablesPrompt('trClearInboxUnsynced')))
   }
 
   return {

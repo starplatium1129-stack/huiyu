@@ -1,9 +1,10 @@
 import { LIVE_ANIMA_MODEL } from '@/config/animaPreview'
 import { directModels } from '../../../types/direct-models.mts'
-import { onDeactivated, onScopeDispose, ref, watch } from 'vue'
+import { computed, onDeactivated, onScopeDispose, ref, watch } from 'vue'
 import { uploadAnimaImage } from '@/api/animaImageUpload'
 import { acceptDirectImageRequest, cancelDirectImageRequest, fetchResultImage, waitForDirectImageJob } from '@/api/directImageApi'
 import { useSdCppPrewarm } from '@/composables/prompt/useSdCppPrewarm'
+import { tInpaintRuntime, type InpaintRuntimeMessageKey } from '@/i18n/inpaintRuntime'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { PreviewQueue } from './previewQueue'
@@ -36,7 +37,7 @@ interface PreviewDeps {
 }
 
 function upload(blob: Blob, signal: AbortSignal) {
-  return uploadAnimaImage(blob, signal, '预览图片准备失败')
+  return uploadAnimaImage(blob, signal, tInpaintRuntime('liveUploadFailed'))
 }
 
 // Turn the stroke alpha into ink for image-to-image guidance. The original
@@ -46,7 +47,7 @@ async function sketch(base: Blob, mask: Blob, size: Draft): Promise<Blob> {
   canvas.width = size.width
   canvas.height = size.height
   const ctx = canvas.getContext('2d')
-  if (!ctx) throw new Error('无法创建草图画布')
+  if (!ctx) throw new Error(tInpaintRuntime('liveSketchCanvasError'))
   const strokes = await createImageBitmap(mask)
   try { ctx.drawImage(strokes, 0, 0, size.width, size.height) } finally { strokes.close() }
   ctx.globalCompositeOperation = 'source-in'
@@ -55,13 +56,19 @@ async function sketch(base: Blob, mask: Blob, size: Draft): Promise<Blob> {
   ctx.globalCompositeOperation = 'destination-over'
   const source = await createImageBitmap(base)
   try { ctx.drawImage(source, 0, 0, size.width, size.height) } finally { source.close() }
-  return new Promise((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('导出草图失败')), 'image/png'))
+  return new Promise((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error(tInpaintRuntime('liveSketchExportError'))), 'image/png'))
 }
+
+type LiveMessageState = { key: InpaintRuntimeMessageKey } | { text: string } | null
+const resolveLive = (state: LiveMessageState) => !state ? '' : 'key' in state ? tInpaintRuntime(state.key) : state.text
 
 export function useLiveInpaintPreview(deps: PreviewDeps) {
   const enabled = ref(false), sketchMode = ref(false), compare = ref(false)
-  const previewUrl = ref(''), status = ref(''), busy = ref(false)
-  const failure = ref('')
+  const previewUrl = ref(''), busy = ref(false)
+  const statusState = ref<LiveMessageState>(null)
+  const failureState = ref<LiveMessageState>(null)
+  const status = computed(() => resolveLive(statusState.value))
+  const failure = computed(() => resolveLive(failureState.value))
   let result: Blob | null = null
   let lastUsedLora = false
   let source: { revision: number; session: string; name: string } | null = null
@@ -90,29 +97,29 @@ export function useLiveInpaintPreview(deps: PreviewDeps) {
   const queue = new PreviewQueue<Blob | null>(blob => {
     busy.value = false
     release()
-    if (!blob) { status.value = '画一笔，松开后预览'; return }
+    if (!blob) { statusState.value = { key: 'liveDrawHint' }; return }
     result = blob
     previewUrl.value = URL.createObjectURL(blob)
-    status.value = lastUsedLora ? '已更新 · 8 步试画（含角色 LoRA）' : '已更新 · 8 步试画'
+    statusState.value = { key: lastUsedLora ? 'liveUpdatedLora' : 'liveUpdated' }
   }, error => {
     busy.value = false
     release()
     source = null
-    failure.value = error instanceof Error && error.message ? error.message : '没有收到可用的预览图片'
-    status.value = sketchMode.value ? '试画失败，草图已保留。可继续修改或切回局部重绘。' : '试画失败，原图和遮罩已保留，可继续重绘。'
+    failureState.value = error instanceof Error && error.message ? { text: error.message } : { key: 'liveNoImage' }
+    statusState.value = { key: sketchMode.value ? 'liveFailedSketch' : 'liveFailedInpaint' }
   })
 
   function reset() {
     queue.clear()
-    failure.value = ''
+    failureState.value = null
     release()
     source = null
     busy.value = false
-    status.value = ''
+    statusState.value = null
   }
 
   async function render(draft: Draft, draw: boolean, signal: AbortSignal) {
-    status.value = draw ? '正在准备草图…' : '正在准备原图和遮罩…'
+    statusState.value = { key: draw ? 'livePreparingSketch' : 'livePreparingMask' }
     const session = imageMediaSession(), revision = deps.revision()
     const mask = await deps.mask()
     signal.throwIfAborted()
@@ -122,12 +129,12 @@ export function useLiveInpaintPreview(deps: PreviewDeps) {
     let initImage: string, maskImage: string | undefined
     if (draw) {
       const original = await deps.original(signal)
-      if (!original) throw new Error('无法读取草图底图')
+      if (!original) throw new Error(tInpaintRuntime('liveReadSketchBaseError'))
       initImage = await upload(await sketch(original, mask, draft), signal)
     } else {
       if (!source || source.revision !== revision || source.session !== session) {
         const original = await deps.original(signal)
-        if (!original) throw new Error('无法读取重绘原图')
+        if (!original) throw new Error(tInpaintRuntime('liveReadOriginalError'))
         const name = await upload(original, signal)
         signal.throwIfAborted()
         source = { revision, session, name }
@@ -136,11 +143,11 @@ export function useLiveInpaintPreview(deps: PreviewDeps) {
       maskImage = await upload(mask, signal)
     }
     signal.throwIfAborted()
-    if (session !== imageMediaSession() || owner !== runtimeResourceIdentity()) throw new Error('图片连接已更换')
+    if (session !== imageMediaSession() || owner !== runtimeResourceIdentity()) throw new Error(tInpaintRuntime('liveConnectionReplaced'))
     let submitted = false, settled = false
     lastUsedLora = Boolean(draft.loraId)
     try {
-      status.value = '正在提交试画…'
+      statusState.value = { key: 'liveSubmitting' }
       const job = await acceptDirectImageRequest('anima', {
         modelId: LIVE_ANIMA_MODEL, steps: 8, cfg, sampler, scheduler,
         width: draft.width, height: draft.height, prompt: draft.prompt, negative: draft.negative,
@@ -149,13 +156,13 @@ export function useLiveInpaintPreview(deps: PreviewDeps) {
         ...(draft.loraId ? { loraId: draft.loraId, ...(typeof draft.loraStrength === 'number' ? { loraStrength: draft.loraStrength } : {}) } : {}),
       }, key, { signal, interactive: true, onSubmitting: () => { submitted = true } })
       signal.throwIfAborted()
-      status.value = '试画已提交，等待出图…'
+      statusState.value = { key: 'liveQueued' }
       const complete = await waitForDirectImageJob('anima', job.id, signal, {
         timeoutMs: 180_000, intervalMs: 90, immediate: true,
       })
       settled = true
       signal.throwIfAborted()
-      status.value = '正在读取试画…'
+      statusState.value = { key: 'liveReading' }
       return await fetchResultImage(complete.resultUrl, signal)
     } finally {
       // Cancel by the original request key even if the submit reply was lost.
@@ -186,16 +193,16 @@ export function useLiveInpaintPreview(deps: PreviewDeps) {
 
   watch([enabled, sketchMode, deps.stroke, deps.painting, deps.draft], () => {
     queue.clear()
-    failure.value = ''
+    failureState.value = null
     release()
     busy.value = false
     if (!enabled.value || !deps.available()) return
-    if (deps.painting()) { status.value = '松笔后开始试画'; return }
+    if (deps.painting()) { statusState.value = { key: 'liveReleaseToPreview' }; return }
     const draft = deps.draft(), draw = sketchMode.value
-    if (!draft?.prompt) { status.value = '先写下希望看到的内容'; return }
-    if (!deps.stroke()) { status.value = '画一笔，松开后预览'; return }
+    if (!draft?.prompt) { statusState.value = { key: 'liveNeedPrompt' }; return }
+    if (!deps.stroke()) { statusState.value = { key: 'liveDrawHint' }; return }
     busy.value = true
-    status.value = '等待试画…'
+    statusState.value = { key: 'liveWaiting' }
     queue.schedule(signal => render(draft, draw, signal))
   }, { flush: 'sync' })
 

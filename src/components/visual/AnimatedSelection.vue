@@ -15,6 +15,7 @@
 <script setup lang="ts">
 import { onActivated, onDeactivated, onMounted, onUnmounted, ref, watch } from 'vue'
 import { frame, cancelFrame } from 'motion'
+import { uiLocale } from '@/i18n/runtime'
 import { createContentSpring, createFluidMotion, SELECTION_SPRING, type ContentSpring } from '@/utils/fluidSpring'
 import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPreference'
 import { canUseLiquidGlassMotion } from '@/utils/fluidGlass'
@@ -515,6 +516,7 @@ onMounted(() => {
   mutations = new MutationObserver(mutated)
   bindGlobalListeners()
   startObserving()
+  void document.fonts?.ready.then(() => { if (!suspended) refreshLayout() })
   parent.addEventListener('keydown', keyboard, true)
   parent.addEventListener('pointerdown', pointer, true)
   parent.addEventListener('click', onParentClickCapture, true)
@@ -535,7 +537,7 @@ onDeactivated(() => {
   setLiquidMoving(false)
   disposeMotion()
 })
-watch(() => props.target, refreshLayout, { flush: 'post' })
+watch([() => props.target, uiLocale], refreshLayout, { flush: 'post' })
 onUnmounted(() => {
   suspended = true
   stopScrub()

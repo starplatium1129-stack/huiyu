@@ -1,4 +1,5 @@
 import { ATLAS_PADDING, createGridMesh, EditorDocument, packAtlas, uvRectFor, type AtlasAssignment } from '@ikijs/editor'
+import { tAnime25d } from '../i18n/anime25d'
 import { IKI_FORMAT_VERSION, loadIkiModel, StandardParameter as P, type IkiBinding, type IkiModel, type IkiPart } from '@ikijs/format'
 import type { IkiBuildResult } from './types'
 
@@ -77,14 +78,17 @@ export async function buildBananaRigModel(
     ],
     physicsChains: [], physics: [], expressions: [],
     motions: {
+      // i18n-ignore: embedded Iki model JSON metadata; UI reads labels by id via capabilities.ts
       Nod: [{ description: '点头', duration: 1, curves: [
         { parameter: P.AngleY, keys: [[0,0],[0.35,-18],[0.72,5],[1,0]] },
         { parameter: P.BodyAngleY, keys: [[0,0],[0.35,-3],[0.75,1],[1,0]] },
       ] }],
+      // i18n-ignore: embedded Iki model JSON metadata; UI reads labels by id via capabilities.ts
       Shake: [{ description: '摇头', duration: 1.15, curves: [
         { parameter: P.AngleX, keys: [[0,0],[0.3,-23],[0.7,23],[1.15,0]] },
         { parameter: P.AngleZ, keys: [[0,0],[0.3,-16],[0.7,16],[1.15,0]] },
       ] }],
+      // i18n-ignore: embedded Iki model JSON metadata; UI reads labels by id via capabilities.ts
       Tilt: [{ description: '歪头', duration: 1.15, curves: [
         { parameter: P.AngleZ, keys: [[0,0],[0.36,24],[0.67,24],[1.15,0]] },
         { parameter: P.BodyAngleZ, keys: [[0,0],[0.36,6],[0.68,6],[1.15,0]] },
@@ -93,10 +97,12 @@ export async function buildBananaRigModel(
   }
   if (hasPout) {
     model.parameters.push({ id: POUT, min: 0, max: 1, default: 0 })
+    // i18n-ignore: embedded Iki model JSON metadata; UI reads labels by id via capabilities.ts
     model.expressions!.push({ id: 'pout', description: '嘟嘴', parameters: [{ parameter: POUT, value: 1, blend: 'overwrite' }] })
   }
   if (hasStars) {
     model.parameters.push({ id: STARS, min: 0, max: 1, default: 0 })
+    // i18n-ignore: embedded Iki model JSON metadata; UI reads labels by id via capabilities.ts
     model.expressions!.push({ id: 'starry', description: '星星眼', parameters: [{ parameter: STARS, value: 1, blend: 'overwrite' }] })
   }
   const jelly = new Map<string, readonly [string, string]>()
@@ -193,11 +199,11 @@ export async function buildBananaRigModel(
   }
 
   const layout = packAtlas(layers.map(layer => ({ id: layer.id, width: layer.w, height: layer.h })), ATLAS_PADDING, MAX_ATLAS)
-  if (layout.pageWidth > MAX_ATLAS || layout.pageHeight > MAX_ATLAS) throw new Error('拆件包纹理无法放入 4096px 图集，请缩小部件后再导入。')
+  if (layout.pageWidth > MAX_ATLAS || layout.pageHeight > MAX_ATLAS) throw new Error(tAnime25d('bananaAtlasOverflow'))
   const canvas = document.createElement('canvas')
   canvas.width = layout.pageWidth; canvas.height = layout.pageHeight
   const context = canvas.getContext('2d', { willReadFrequently: true })
-  if (!context) throw new Error('无法创建拆件包图集。')
+  if (!context) throw new Error(tAnime25d('bananaAtlasContextFailed'))
   const byId = new Map(layers.map(layer => [layer.id, layer]))
   const partTextureAssignments: AtlasAssignment[] = []
   try {
@@ -208,14 +214,14 @@ export async function buildBananaRigModel(
     }
     // Keep PNG encoding off the UI thread and release the atlas before base64.
     const png = await new Promise<Blob>((resolve, reject) => {
-      canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('拆件包图集编码失败。')), 'image/png')
+      canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error(tAnime25d('bananaAtlasEncodeFailed'))), 'image/png')
     })
     signal?.throwIfAborted()
     canvas.width = 0; canvas.height = 0
     const source = await new Promise<string>((resolve, reject) => {
       const reader = new FileReader()
-      reader.onload = () => typeof reader.result === 'string' ? resolve(reader.result) : reject(new Error('拆件包图集读取失败。'))
-      reader.onerror = () => reject(reader.error ?? new Error('拆件包图集读取失败。'))
+      reader.onload = () => typeof reader.result === 'string' ? resolve(reader.result) : reject(new Error(tAnime25d('bananaAtlasReadFailed')))
+      reader.onerror = () => reject(reader.error ?? new Error(tAnime25d('bananaAtlasReadFailed')))
       reader.readAsDataURL(png)
     })
     signal?.throwIfAborted()
@@ -225,7 +231,7 @@ export async function buildBananaRigModel(
     loadIkiModel(serialized)
     return {
       serialized, sourceKind: 'banana', layerCount: layers.length,
-      warnings: ['保留独立图层与局部遮罩；发丝、衣饰及手臂使用绘遇的多段摆动与待机弹簧，不是原项目逐帧复刻。'],
+      warnings: [tAnime25d('bananaRigWarning')],
     }
   } finally { canvas.width = 0; canvas.height = 0 }
 }

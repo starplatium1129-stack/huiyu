@@ -4,6 +4,7 @@ import { popularAnimaIssue } from '@/composables/generation/animaRequest'
 import { isNoLoraNativeAnimaModel } from '@/utils/loraCatalog'
 import type { DrawEngine } from '@/storage/settingsRepository'
 import { BUSY_HINT } from './promptPanelBindings'
+import { tComposablesPrompt } from '@/i18n/composablesPrompt'
 
 type RenderControlInputs = Pick<UseDirectorEngineInput, 'pb' | 'sdSize' | 'drawEngine' | 'animaState' | 'livePrompt'>;
 
@@ -31,26 +32,26 @@ export function usePromptRenderControls({ pb, sdSize, drawEngine, animaState, li
     function resetSdParams() {
         if (pb.resetParamsToProfile()) {
             applyRecommendedSize(pb.lastRecommendedSize);
-            pb.flash('已恢复这套底模的推荐参数');
+            pb.flash(tComposablesPrompt('prcRecommendedRestored'));
         } else {
-            pb.flash('当前底模没有对应的推荐参数档位，未能恢复');
+            pb.flash(tComposablesPrompt('prcNoRecommendedPreset'));
         }
     }
     function engineTitle(engineName: DrawEngine) {
-        if (generationBusy.value) return BUSY_HINT;
-        if (engineName === 'sd') return '旧 SD 成片仅供查看';
+        if (generationBusy.value) return BUSY_HINT.value;
+        if (engineName === 'sd') return tComposablesPrompt('prcLegacySdViewOnly');
         if (!pb.isPopular && pb.char === 'triad' && !supportsDualCharacter(engineName)) {
-            return '当前引擎不支持旧双角色配置，请重新选择角色';
+            return tComposablesPrompt('plEngineNoTriad');
         }
         return undefined;
     }
     const generateBlockReason = computed(() => {
-        if (drawEngine.value === 'sd') return '当前仅查看旧 SD 成片；新生成请切到 Anima 或 Krea 2';
-        if (!livePrompt.value) return '先选择场景或填写故事';
+        if (drawEngine.value === 'sd') return tComposablesPrompt('prcLegacySdSwitchEngine');
+        if (!livePrompt.value) return tComposablesPrompt('prcPickSceneOrStory');
         if (drawEngine.value === 'anima' && pb.castRequiresNoLora && !currentCapabilities.value.noLora)
-            return '同框创作需要支持无角色 LoRA 的 Anima 底模';
+            return tComposablesPrompt('prcMultiCastNeedsNoLora');
         if (!engineOnline.value) return engineStatusText.value;
-        if (pb.isUnbound && !currentCapabilities.value.noLora) return '当前底模不支持无角色创作，请主动选择支持无 LoRA 的底模';
+        if (pb.isUnbound && !currentCapabilities.value.noLora) return tComposablesPrompt('prcNoCharNeedsNoLora');
         if (pb.subject.kind === 'popular' && !pb.castRequiresNoLora) {
             const state = animaState.value;
             const model = state.models.find(item => item.id === state.modelId);
@@ -58,9 +59,9 @@ export function usePromptRenderControls({ pb, sdSize, drawEngine, animaState, li
             if (issue) return issue;
         }
         if (drawEngine.value === 'anima' && !pb.castRequiresNoLora && !pb.isPopular && !pb.isUnbound) {
-            if (pb.char === 'triad' && !currentCapabilities.value.dualCharacter) return '当前模型不支持双角色，请选择单个角色';
+            if (pb.char === 'triad' && !currentCapabilities.value.dualCharacter) return tComposablesPrompt('prcModelNoDual');
             if (currentCapabilities.value.lora && currentCapabilities.value.characterIdentity && (animaState.value.characterLoraEnabled === false ? !currentCapabilities.value.noLora : !animaState.value.loraId))
-                return animaState.value.characterLoraEnabled === false ? '当前底模不支持无角色 LoRA，请更换底模或启用角色 LoRA' : '缺少角色 LoRA，请准备角色包，或关闭角色 LoRA';
+                return animaState.value.characterLoraEnabled === false ? tComposablesPrompt('prcNoLoraUnsupported') : tComposablesPrompt('prcMissingCharLora');
         }
         return '';
     });

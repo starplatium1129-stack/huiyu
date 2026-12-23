@@ -4,6 +4,7 @@ import { useVideoStore, type VideoCtxPayload } from '@/stores/videoStore'
 import type { ArtworkRepository } from '@/storage/artworkRepository'
 import { VIDEO_CONTEXT_KEY, VIDEO_SHOTS_CONTEXT_KEY } from '@/utils/storageKeys'
 import { sameTempResultOwner, type TempResultOwner } from '@/utils/tempResult'
+import { tComposablesRoot } from '@/i18n/composablesRoot'
 
 export type VideoTransferImage = Readonly<Omit<VideoCtxPayload, 'imageId'> & { blob: Blob }>
 export interface VideoTransferOwner {
@@ -14,7 +15,7 @@ export interface VideoTransferOwner {
 }
 export function checkVideoTransfer(owner: VideoTransferOwner) {
   owner.signal.throwIfAborted()
-  if (!owner.current()) throw new Error('图片来源或页面已变化，请在原工作区重新确认')
+  if (!owner.current()) throw new Error(tComposablesRoot('vbSourceChanged'))
 }
 export function readShotsCount(): number { return useVideoStore().pendingShotCtxs.length }
 
@@ -72,18 +73,18 @@ export function createVideoTransfer() {
   async function confirm(owner: VideoTransferOwner) {
     checkVideoTransfer(owner)
     try { await useVideoStore().confirmDrafts([pending?.destination === 'shots' ? VIDEO_SHOTS_CONTEXT_KEY : VIDEO_CONTEXT_KEY]) }
-    catch (error) { throw new Error('图片交接尚未写稳，原待办与图片已保留；重试只确认原交接。', { cause: error }) }
+    catch (error) { throw new Error(tComposablesRoot('vbHandoffNotSaved'), { cause: error }) }
     checkVideoTransfer(owner)
   }
   async function resumePending(owner: VideoTransferOwner) {
     if (!pending) return null
     checkVideoTransfer(owner)
-    if (!sameTempResultOwner(pending.logicalOwner)) throw new Error('原图片交接属于另一资料来源，请回到原工作区核对')
+    if (!sameTempResultOwner(pending.logicalOwner)) throw new Error(tComposablesRoot('vbOtherSource'))
     const store = useVideoStore(), imageId = pending.ctx.imageId
     const retained = pending.destination === 'video'
       ? store.pendingImageCtx?.imageId === imageId || store.videoDraft?.importSourceImageId === imageId
       : store.pendingShotCtxs.some(ctx => ctx.imageId === imageId) || store.shotsDraft?.shots.some(shot => shot.importSourceImageId === imageId)
-    if (!retained) throw new Error('原图片交接尚无法核对，图片已保留；请在原故事短片页核对待办和草稿')
+    if (!retained) throw new Error(tComposablesRoot('vbCannotVerify'))
     const destination = pending.destination
     await confirm(owner)
     pending = null
@@ -91,7 +92,7 @@ export function createVideoTransfer() {
   }
   async function publish(image: VideoTransferImage, destination: Destination, owner: VideoTransferOwner) {
     checkVideoTransfer(owner)
-    if (pending) throw new Error('请先确认原图片交接')
+    if (pending) throw new Error(tComposablesRoot('vbConfirmFirst'))
     const store = useVideoStore()
     // A failed navigation must not overwrite the sole, unconsumed video inbox.
     if (destination === 'video' && store.pendingImageCtx) {
@@ -102,14 +103,14 @@ export function createVideoTransfer() {
       let imageId = '', published = false
       try {
         checkVideoTransfer(owner)
-        if (!image.blob.size) throw new Error('成片数据暂不可读取，请恢复原图片后重试')
+        if (!image.blob.size) throw new Error(tComposablesRoot('vbImageUnreadable'))
         imageId = await owner.repository.putImage(image.blob)
         checkVideoTransfer(owner)
         const ctx: VideoCtxPayload = { imageId, storyOrigin: readStoryOrigin(image.storyOrigin), prompt: image.prompt, story: image.story,
           blueprintId: image.blueprintId, characterId: image.characterId,
           outfitId: image.outfitId ?? null, sceneId: image.sceneId }
         published = destination === 'video' ? store.stageImageCtx(ctx) : store.appendShotCtx(ctx).ok
-        if (!published) throw new Error('图片待带入列表写入失败，请保留原图并检查存储空间')
+        if (!published) throw new Error(tComposablesRoot('vbQueueWriteFailed'))
         pending = { ctx, destination, logicalOwner: owner.logicalOwner }
         await confirm(owner)
         pending = null

@@ -2,6 +2,7 @@ import { profileLocalStorage as localStorage, subscribeProfileKey, writeProfileL
 import { runtimeFetch } from '@/platform/runtimeUrl'
 import type { ChatMessage, ChatProvider } from '@/composables/chat/chatStorageState'
 import { CHAT_STORY_SUMMARY_KEY } from './storageKeys'
+import { tUtilsChatCompanion } from '../i18n/utilsChatCompanion.ts'
 
 interface StorySummaryEntry {
   text: string
@@ -175,14 +176,14 @@ export async function requestStorySummary(params: {
   signal?: AbortSignal
 }): Promise<string> {
   if (params.provider === 'muse') {
-    throw new Error('Muse 通道暂不支持自动摘要，请切换至本地模型、自定义 API 或 ChatGPT。')
+    throw new Error(tUtilsChatCompanion('museNoAutoSummary'))
   }
   const cleanMessages = params.messages
     .filter(m => m.content && m.content.trim())
     .slice(-60)
     .map(m => ({ role: m.role, content: m.content.slice(0, 1000) }))
   if (!cleanMessages.length) {
-    throw new Error('当前对话尚无足够的文字消息可生成摘要。')
+    throw new Error(tUtilsChatCompanion('summaryNotEnoughMessages'))
   }
   const response = await runtimeFetch('/api/chat/summarize', {
     method: 'POST',
@@ -195,7 +196,7 @@ export async function requestStorySummary(params: {
       chatgptClientId: params.chatgptClientId || undefined,
       strataProfile: params.strataProfile || undefined,
       characterName: params.characterName,
-      userName: params.userName || '用户',
+      userName: params.userName || tUtilsChatCompanion('defaultUserLabel'),
       existingSummary: params.existingSummary || '',
       reconcileConflict: params.reconcileConflict || undefined,
       messages: cleanMessages,
@@ -208,10 +209,10 @@ export async function requestStorySummary(params: {
       ? payload.msg
       : typeof payload?.error === 'string' && payload.error
         ? payload.error
-        : `摘要生成失败（HTTP ${response.status}）`
+        : tUtilsChatCompanion('summaryFailedHttp', { status: response.status })
     throw new Error(msg)
   }
   const summary = payload.summary.trim().slice(0, 3000)
-  if (!summary) throw new Error('摘要没有返回文字，原进度未变。')
+  if (!summary) throw new Error(tUtilsChatCompanion('summaryEmptyResponse'))
   return summary
 }

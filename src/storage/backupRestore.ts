@@ -5,6 +5,7 @@ import {
   collectLiveLocalSettings, isDrawingProfileKey, assertChatVersion,
 } from '../utils/storageKeys'
 import { chatPreferencesFromState, parseChatPreferences, cloneChatMessages } from '../utils/chatStorageSchema'
+import { tStorageRuntime } from '../i18n/storageRuntime'
 import {
   CHAT_ARCHIVE_KEY, mergeChatArchives, normalizeChatArchive, serializeChatArchive,
   captureChatConversations, mergeChatConversationStates, emptyChatArchive,
@@ -187,10 +188,10 @@ async function restoreBackupDataNow(imported: BackupFile, replace: boolean, owne
   for (const image of imported.images) {
     check()
     const match = /^data:(image\/[^;,]+);base64,([\s\S]+)$/.exec(image.dataUrl)
-    if (!match) throw new Error(`图片 ${image.id} 编码无效`)
+    if (!match) throw new Error(tStorageRuntime('backupImageInvalid', { id: image.id }))
     const bytes = Uint8Array.from(atob(match[2]), character => character.charCodeAt(0))
-    if (!bytes.length) throw new Error(`图片 ${image.id} 为空`)
-    if (aliases.has(image.id)) throw new Error(`备份含重复图片 ID：${image.id}`)
+    if (!bytes.length) throw new Error(tStorageRuntime('backupImageEmpty', { id: image.id }))
+    if (aliases.has(image.id)) throw new Error(tStorageRuntime('backupImageDuplicate', { id: image.id }))
     const type = match[1].toLowerCase()
     const blob = new Blob([bytes], { type })
     const { sha256 } = await imageBlobDigest(blob, check)
@@ -205,7 +206,7 @@ async function restoreBackupDataNow(imported: BackupFile, replace: boolean, owne
     if (existing) {
       if (existing.blob.size !== blob.size || existing.blob.type !== type
         || (await imageBlobDigest(existing.blob, check)).sha256 !== sha256) {
-        throw new Error(`本地备份图片 ${id} 内容不匹配，已停止恢复，原图未改动`)
+        throw new Error(tStorageRuntime('backupImageMismatch', { id }))
       }
     } else images.set(id, { id, blob, name: image.name, type, created_at: image.created_at })
   }
@@ -228,7 +229,7 @@ async function restoreBackupDataNow(imported: BackupFile, replace: boolean, owne
     catch (cause) {
       if (!stagedIds.length && !settingsTouched && !commitStarted) throw cause
       console.warn('[backup-restore] source changed; compensation stopped', { operationId, imageIds: stagedIds, commitStarted, cause })
-      throw new Error(`恢复来源已变化，已停止后续恢复与补偿；请回到原资料核对本次写入（${operationId}）`)
+      throw new Error(tStorageRuntime('restoreSourceChanged', { operationId }))
     }
   }
   try {
@@ -288,18 +289,18 @@ async function restoreBackupDataNow(imported: BackupFile, replace: boolean, owne
       checkRecovery()
       if (!unchanged) {
         console.warn('[backup-restore] commit unknown; images retained', { operationId, imageIds: stagedIds, error })
-        throw new Error(`恢复结果暂时无法确认；原有作品与原图未删除，导入图片已保留。请先核对作品册再重试（${operationId}）`, { cause: error })
+        throw new Error(tStorageRuntime('restoreUnconfirmed', { operationId }), { cause: error })
       }
     }
     const cleanupErrors: string[] = []
     if (settingsTouched) {
-      try { rollbackSettings(rollbackBaseline, publishedSettings, replace, canClear, check) } catch { cleanupErrors.push('设置回滚失败') }
+      try { rollbackSettings(rollbackBaseline, publishedSettings, replace, canClear, check) } catch { cleanupErrors.push(tStorageRuntime('restoreRollbackFailed')) }
     }
     checkRecovery()
-    try { check(); await imgDeleteMany(stagedIds) } catch { cleanupErrors.push('临时图片清理失败') }
+    try { check(); await imgDeleteMany(stagedIds) } catch { cleanupErrors.push(tStorageRuntime('restoreTempCleanupFailed')) }
     checkRecovery()
     if (cleanupErrors.length) console.warn('[backup-restore] cleanup failed', { operationId, imageIds: stagedIds, cleanupErrors, error })
     const message = error instanceof Error ? error.message : String(error)
-    throw new Error(`${message}；原有作品与原图未删除${cleanupErrors.length ? `；${cleanupErrors.join('、')}` : ''}`, { cause: error })
+    throw new Error(tStorageRuntime('restoreFailedPreserved', { message, extras: cleanupErrors.length ? `；${cleanupErrors.join('、')}` : '' }), { cause: error })
   }
 }

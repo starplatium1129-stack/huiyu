@@ -1,0 +1,51 @@
+import { createLocaleBook } from './runtime'
+
+const messages = {
+  title: '语音输入',
+  closeAria: '关闭语音输入设置',
+  regionAria: '语音配置',
+  localNote: '配置保存在本机',
+  loadStatusAria: '配置读取状态',
+  loadError: '无法读取语音配置；原配置未被覆盖。请重试读取后再保存应用。',
+  enableLabel: '启用语音输入',
+  endpointLabel: '服务地址',
+  modelLabel: '模型',
+  modelAria: '识别模型',
+  apiKeyLabel: 'API 密钥（本地服务可留空）',
+  hideKeyAria: '隐藏密钥',
+  showKeyAria: '显示密钥',
+  hide: '隐藏',
+  show: '显示',
+  languageLabel: '语种提示（可留空）',
+  languageAria: '识别语种',
+  languagePlaceholder: 'ja / zh / 留空自动判断',
+  autoSendLabel: '识别后直接发送',
+  wakeEnabledLabel: '自动监听唤醒词',
+  wakeEnabledHint: '唤醒词开始对话 · 结束词退出',
+  wakeWordsLabel: '唤醒词（逗号分隔）',
+  wakeWordsPlaceholder: '宁宁（留空按角色名）',
+  endWordsLabel: '结束词（逗号分隔）',
+  endWordsPlaceholder: '结束对话',
+  saveStatusAria: '配置保存状态',
+  savingConfig: '正在保存配置…',
+  testStatusAria: '地址检测状态',
+  cancel: '取消',
+  retryLoad: '重试读取',
+  testingBtn: '检测中…',
+  testBtn: '检测地址',
+  savingBtn: '保存中…',
+  saveBtn: '保存',
+  testingMsg: '正在检测地址响应…',
+  testTimeout: '地址检测超时（10 秒），请重试。',
+  testFailed: '无法连接语音服务，请检查地址和网络。',
+  saveChangedMeanwhile: '提交时的设置已保存；当前修改尚未保存，请再次保存。',
+  saveReadbackFailed: '配置已保存，但无法读取应用结果；请保留当前设置并重试。',
+  saveUnconfirmed: '配置保存尚未确认，请保留当前设置并重试。',
+} as const
+
+export type SpeechInputSettingsMessageKey = keyof typeof messages
+
+export const tSpeechInputSettings = createLocaleBook('speechInputSettings', messages, {
+  en: () => import('./en/speechInputSettings'),
+  ja: () => import('./ja/speechInputSettings'),
+})

@@ -1,6 +1,7 @@
 import { ApiClientError, apiClient } from './client'
+import { tApiVideo } from '../i18n/apiVideo'
 import { acceptVideoRequest, cancelVideoRequest, videoJobResponse } from './videoRequests'
-import { fetchVideoStatus, uploadStudioDialogueAudio, uploadVideoImage, WAN_720_DURATION_LIMIT, WAN_720_MAX_SECONDS, WAN_A14B_VIDEO_MODEL, type VideoJob } from './videoApi'
+import { fetchVideoStatus, uploadStudioDialogueAudio, uploadVideoImage, wan720DurationLimit, WAN_720_MAX_SECONDS, WAN_A14B_VIDEO_MODEL, type VideoJob } from './videoApi'
 import { hasRuntimeTasks } from '../platform/desktop/runtime'
 import {
   decodeStudioVideoBoard,
@@ -23,12 +24,12 @@ const wan = WAN_A14B_VIDEO_MODEL
 const portrait = 'musetalk-1.5'
 const modelFor = (mode: StudioVideoRun['settings']['mode']) => (mode === 'dialogue' ? portrait : wan)
 const templates: StudioVideoTemplate[] = [
-  { id: 'wan22-flf', version: 1, label: 'Wan 2.2 首尾帧', mode: 'first-last' },
-  { id: 'wan22-i2v', version: 1, label: 'Wan 2.2 单图', mode: 'first' },
+  { id: 'wan22-flf', version: 1, get label() { return tApiVideo('tplWanFlf') }, mode: 'first-last' },
+  { id: 'wan22-i2v', version: 1, get label() { return tApiVideo('tplWanI2v') }, mode: 'first' },
   {
     id: 'dialogue-audio',
     version: 1,
-    label: '角色对白 · 配音驱动',
+    get label() { return tApiVideo('tplDialogue') },
     mode: 'dialogue',
     steps: { fast: 1, standard: 1, quality: 1 },
   },
@@ -56,12 +57,12 @@ export function captureBrowserStudioVideoApi(
     signal.throwIfAborted()
     repo.assertCurrent()
     if (hasRuntimeTasks() || !sameTempResultOwner(owner) || runtimeResourceIdentity() !== resource)
-      throw new Error('原浏览器资料或本机连接已变化，请重新打开原项目。')
+      throw new Error(tApiVideo('browserOwnerChanged'))
   }
   function rows(value: unknown): StudioVideoRun[] {
     if (value === null) return []
     if (!value || typeof value !== 'object' || !('version' in value) || value.version !== 1 || !('runs' in value))
-      throw new Error('这个项目的浏览器视频记录无法读取。')
+      throw new Error(tApiVideo('browserRunsUnreadable'))
     return decodeStudioVideoBoard({ templates, runs: value.runs }, projectId).runs
   }
   const read = async () => rows(await kvGet(key))
@@ -92,16 +93,16 @@ export function captureBrowserStudioVideoApi(
       const model = status.models.find((m) => m.id === modelId)
       const unavailable =
         status.provider !== 'native'
-          ? '请在本机视频设置启用原生引擎。'
+          ? tApiVideo('enableNativeEngine')
           : !model?.available || !model.executable
             ? model?.reason ||
-              (modelId === portrait ? '请先准备 MuseTalk 1.5 对白模型。' : '请先准备 Wan 2.2 A14B 图生视频模型。')
+              (modelId === portrait ? tApiVideo('prepareMuseTalk') : tApiVideo('prepareWanI2v'))
             : ''
       availability.set(modelId, { checkedAt: Date.now(), reason: unavailable })
       return unavailable
     } catch (e) {
       check(signal)
-      return e instanceof Error ? e.message : '本机视频模型暂时无法读取。'
+      return e instanceof Error ? e.message : tApiVideo('localModelUnreadable')
     }
   }
   async function settle(before: StudioVideoRun, next: StudioVideoRun, signal: AbortSignal) {
@@ -120,7 +121,7 @@ export function captureBrowserStudioVideoApi(
       current.map((r) => {
         if (r.id !== before.id || !active(r)) return r
         if (r.taskId && durable.taskId && r.taskId !== durable.taskId)
-          throw new Error('视频接收编号与已保存的记录不同。')
+          throw new Error(tApiVideo('receiptIdMismatch'))
         if (r.status === 'running' && durable.status === 'queued') return r
         return {
           ...durable,
@@ -141,7 +142,7 @@ export function captureBrowserStudioVideoApi(
       job.seed !== run.settings.seed ||
       (run.taskId && run.taskId !== job.id)
     )
-      throw new Error('视频与原镜头回执不一致。')
+      throw new Error(tApiVideo('jobShotMismatch'))
     const info = job as VideoJob & {
       previewDataUrl?: string
       progressText?: string
@@ -159,12 +160,12 @@ export function captureBrowserStudioVideoApi(
     if (job.needsReview || job.unknown)
       return settle(
         run,
-        { ...next, status: 'running', liveProgress: { ...next.liveProgress, message: '正在核对原任务' } },
+        { ...next, status: 'running', liveProgress: { ...next.liveProgress, message: tApiVideo('checkingOriginalTask') } },
         signal
       )
     if (job.status === 'succeeded') {
       const path = '/api/video/jobs/' + encodeURIComponent(job.id) + '/result'
-      if (!job.resultAvailable || job.resultUrl !== path) throw new Error('成片正在保存，稍后可继续取回。')
+      if (!job.resultAvailable || job.resultUrl !== path) throw new Error(tApiVideo('clipSaving'))
       const versionId = 'studio-clip-' + run.id
       const snapshot = await repo.getProject(projectId)
       const saved = snapshot.versions.find((v) => v.id === versionId)
@@ -174,23 +175,23 @@ export function captureBrowserStudioVideoApi(
           saved.source.taskId !== job.id ||
           (info.resultSha256 && saved.sha256 !== info.resultSha256))
       )
-        throw new Error('成片编号已被其他素材占用。')
+        throw new Error(tApiVideo('clipIdOccupied'))
       if (!saved) {
         const result = await runtimeFetch(path, {
           signal: AbortSignal.any([signal, AbortSignal.timeout(90_000)]),
           redirect: 'error',
         })
-        if (!result.ok) throw new Error('视频已生成，读取成片暂时失败。')
+        if (!result.ok) throw new Error(tApiVideo('clipReadFailed'))
         const blob = await result.blob()
         check(signal)
         if (
           (typeof info.resultBytes === 'number' && info.resultBytes !== blob.size) ||
           (info.resultSha256 && (await imageBlobDigest(blob, () => check(signal))).sha256 !== info.resultSha256)
         )
-          throw new Error('片段原件校验失败，稍后会重新取回。')
+          throw new Error(tApiVideo('clipDigestFailed'))
         await repo.importAsset({
           versionId,
-          title: run.shotTitle.slice(0, 65) + ' · 视频',
+          title: tApiVideo('clipTitle', { title: run.shotTitle.slice(0, 65) }),
           kind: 'clip',
           blob,
           source: {
@@ -248,7 +249,7 @@ export function captureBrowserStudioVideoApi(
       }
     )
     check(signal)
-    if (receipt.ok !== true || receipt.requestKey !== draft.key) throw new Error('视频接收凭据不匹配。')
+    if (receipt.ok !== true || receipt.requestKey !== draft.key) throw new Error(tApiVideo('receiptCredentialMismatch'))
     if (receipt.rejected && typeof receipt.rejected === 'object' && 'message' in receipt.rejected)
       return settle(
         run,
@@ -265,7 +266,7 @@ export function captureBrowserStudioVideoApi(
     if (receipt.job === null)
       return receipt.cancelRequested === true
         ? settle(run, { ...run, status: 'cancelled' }, signal)
-        : { ...run, statusLabel: '等待原请求回执' }
+        : { ...run, statusLabel: tApiVideo('waitingReceipt') }
     return applyJob(run, videoJobResponse(receipt, run.taskId || undefined).job, signal)
   }
   let recoveredLegacy = false
@@ -288,8 +289,8 @@ export function captureBrowserStudioVideoApi(
         check(signal)
         runs.push({
           ...run,
-          statusLabel: '等待核对',
-          liveProgress: { message: e instanceof Error ? e.message : '稍后会再读取任务。' },
+          statusLabel: tApiVideo('waitingCheck'),
+          liveProgress: { message: e instanceof Error ? e.message : tApiVideo('retryReadLater') },
         })
       }
     }
@@ -304,7 +305,7 @@ export function captureBrowserStudioVideoApi(
     const previous = (await read()).find((r) => r.batchId === batch.id)
     if (previous) return list(signal)
     if (batch.shots.length !== 1 || batch.shots[0]?.framePlan)
-      throw rejected('浏览器项目可逐镜生成。批量补帧与调度请使用桌面工作区。')
+      throw rejected(tApiVideo('browserSingleShotOnly'))
     const choice = batch.shots[0]!
     const modelId = modelFor(choice.mode)
     const reason = await modelStatus(signal, modelId)
@@ -318,15 +319,15 @@ export function captureBrowserStudioVideoApi(
       (choice.mode === 'first-last' && !shot.lastVersionId) ||
       (choice.mode === 'dialogue' && !shot.audioVersionId)
     )
-      throw rejected('镜头资料已改变，请重新核对首尾帧。')
+      throw rejected(tApiVideo('shotChangedRecheck'))
     const { mode, camera, motion, quality, resolution, seconds } = choice
-    if (mode !== 'dialogue' && resolution === 720 && seconds > WAN_720_MAX_SECONDS) throw rejected(WAN_720_DURATION_LIMIT)
+    if (mode !== 'dialogue' && resolution === 720 && seconds > WAN_720_MAX_SECONDS) throw rejected(wan720DurationLimit())
     const seed = choice.seed ?? crypto.getRandomValues(new Uint32Array(1))[0] >>> 1
     const prompt = choice.prompt?.trim() || shot.prompt.trim() || shot.title
     const lastId = mode === 'first-last' ? shot.lastVersionId : null
     const audioId = mode === 'dialogue' ? shot.audioVersionId : null
     const template = templates.find((t) => t.mode === mode && (!choice.templateId || t.id === choice.templateId))
-    if (!template) throw rejected('当前浏览器引擎未提供这个模板。')
+    if (!template) throw rejected(tApiVideo('templateUnavailable'))
     const names: string[] = []
     let audio: Awaited<ReturnType<typeof uploadStudioDialogueAudio>> | undefined
     try {
@@ -338,27 +339,27 @@ export function captureBrowserStudioVideoApi(
           !['image/png', 'image/jpeg', 'image/webp'].includes(version.mime) ||
           version.bytes > 20 * 1024 * 1024
         )
-          throw rejected('视频帧请绑定 20 MiB 以内的 PNG、JPEG 或 WebP。')
+          throw rejected(tApiVideo('frameImageLimit'))
         const original = await repo.readOriginal(version, signal)
         check(signal)
         const uploaded = await uploadVideoImage(original, 'studio-frame', signal)
-        if (uploaded.bytes !== original.size) throw rejected('上传后的帧图大小不一致。')
+        if (uploaded.bytes !== original.size) throw rejected(tApiVideo('frameSizeMismatch'))
         names.push(uploaded.name)
       }
       if (audioId) {
         const version = data.versions.find((v) => v.id === audioId)
         if (!version || version.mime !== 'audio/wav' || version.bytes > 20 * 1024 * 1024)
-          throw rejected('对白配音需要 20 MiB 以内的 PCM WAV。')
+          throw rejected(tApiVideo('dialogueAudioLimit'))
         const original = await repo.readOriginal(version, signal)
         check(signal)
         audio = await uploadStudioDialogueAudio(original, signal)
       }
     } catch (e) {
       check(signal)
-      throw rejected(e instanceof Error ? e.message : '镜头原件尚未准备好。')
+      throw rejected(e instanceof Error ? e.message : tApiVideo('shotMediaNotReady'))
     }
     const latest = (await repo.getProject(projectId)).shots.find((s) => s.id === shot.id)
-    if (latest?.revision !== shot.revision) throw rejected('准备原图期间镜头已改变，请刷新后重新选择。')
+    if (latest?.revision !== shot.revision) throw rejected(tApiVideo('shotChangedDuringPrep'))
     const run: StudioVideoRun = {
       id: batch.id,
       batchId: batch.id,
@@ -380,7 +381,7 @@ export function captureBrowserStudioVideoApi(
     let inserted = false
     await change(signal, (saved) => {
       if (saved.some((r) => r.batchId === batch.id)) return saved
-      if (saved.some((r) => r.shotId === shot.id && active(r))) throw rejected('这个镜头已经有一条在途任务。')
+      if (saved.some((r) => r.shotId === shot.id && active(r))) throw rejected(tApiVideo('shotHasActiveTask'))
       inserted = true
       return [run, ...saved]
     })
@@ -407,7 +408,7 @@ export function captureBrowserStudioVideoApi(
       try {
         check(signal)
         const job = await acceptVideoRequest(draft, { signal })
-        if ('shots' in job) throw new Error('镜头回执类型不匹配。')
+        if ('shots' in job) throw new Error(tApiVideo('shotReceiptTypeMismatch'))
         await applyJob(run, job, signal)
       } catch {
         check(signal) /* The saved identity is reconciled by list, including definitive rejections. */
@@ -426,11 +427,11 @@ export function captureBrowserStudioVideoApi(
         (item) => item.id === runId && item.shotId === shotId && item.status === 'succeeded'
       )
       if (!run?.clipVersionId || !run.taskId || !repo.selectBrowserClip)
-        throw new Error('这个镜头没有可恢复的成片。')
+        throw new Error(tApiVideo('noRecoverableClip'))
       const shot = (await repo.getProject(projectId)).shots.find((item) => item.id === shotId)
-      if (!shot) throw new Error('原镜头已失效。')
+      if (!shot) throw new Error(tApiVideo('originalShotMissing'))
       if (shot.currentClipVersionId !== run.clipVersionId) {
-        if (shot.revision !== expectedRevision) throw new Error('镜头资料已改变，请刷新后重新选择片段。')
+        if (shot.revision !== expectedRevision) throw new Error(tApiVideo('shotChangedReselect'))
         check(signal)
         await repo.selectBrowserClip(shot, run.clipVersionId, run.taskId)
       }
@@ -441,7 +442,7 @@ export function captureBrowserStudioVideoApi(
       const run = (await read()).find((r) => r.id === id)
       if (run && active(run)) {
         const job = await cancelVideoRequest(request(run), signal)
-        if (job && 'shots' in job) throw new Error('取消回执类型不匹配。')
+        if (job && 'shots' in job) throw new Error(tApiVideo('cancelReceiptTypeMismatch'))
         if (job) {
           const cancelling = await settle(run, { ...run, cancelRequested: true }, signal)
           if (active(cancelling)) await applyJob(cancelling, job, signal)
@@ -456,7 +457,7 @@ export function captureBrowserStudioVideoApi(
       return result
     },
     async preview() {
-      throw new Error('浏览器中间帧由原生服务直接返回。')
+      throw new Error(tApiVideo('browserPreviewInline'))
     },
   }
 }

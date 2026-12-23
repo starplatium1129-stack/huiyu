@@ -1,5 +1,6 @@
 import { profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
 import { SPEECH_INPUT_KEY } from './storageKeys.ts'
+import { tUtilsCompanion } from '../i18n/utilsCompanion.ts'
 /**
  * 语音输入（ASR）配置：load/save/normalize，localStorage 持久化。
  *
@@ -42,6 +43,7 @@ const DEFAULT_SPEECH_INPUT_CONFIG: SpeechInputConfig = {
   autoSend: false,
   wakeEnabled: false,
   wakeWords: [],
+  // i18n-ignore: default Chinese voice stop-phrase trigger
   endWords: ['结束对话'],
 }
 
@@ -81,10 +83,10 @@ export function speechInputEndpointError(endpoint: string): string {
   try {
     const url = new URL(endpoint)
     if (!['http:', 'https:'].includes(url.protocol) || !url.hostname || url.username || url.password || url.search || url.hash) {
-      return '请填写 HTTP(S) 服务地址，不要在地址中填写密钥、查询参数或片段。'
+      return tUtilsCompanion('speechUrlHttpOnly')
     }
     return ''
-  } catch { return '请填写有效的语音识别服务地址，例如 http://127.0.0.1:8000/v1。' }
+  } catch { return tUtilsCompanion('speechUrlInvalid') }
 }
 
 /** 读取并归一化配置；读取/解析失败交由调用方展示重试，不能当作未配置。 */

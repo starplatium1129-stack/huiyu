@@ -102,6 +102,7 @@ import StudioCheckbox from '@/components/ui/StudioCheckbox.vue'
 import { artworkTimestamp } from '@/application/artwork/artworkRepository'
 import type { ArtworkRecord } from '@/types/artwork'
 import { useSceneStore } from '@/stores/sceneStore'
+import { localizeCharacterName } from '@/i18n/dataDisplay'
 
 const sceneStore = useSceneStore()
 
@@ -214,7 +215,7 @@ function engineSummary(item: ArtworkRecord): string {
   const engineName = item.engine === 'krea2' ? 'Krea 2' : 'Anima'
   if (item.subject === 'popular' || item.characterId) {
     const popChar = sceneStore.popularCharacters.find(c => c.id === (item.characterId || item.character))
-    return `${engineName} · ${popChar?.displayName || t('historyPopularFallback')}`
+    return `${engineName} · ${popChar ? localizeCharacterName(popChar.id, popChar.displayName) : t('historyPopularFallback')}`
   }
   const charLabel = item.character === 'natsume' ? t('historyNatsumeShort') : item.character === 'triad' ? t('historyBothShort') : t('historyNeneShort')
   return `${engineName} · ${charLabel}`

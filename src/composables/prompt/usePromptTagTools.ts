@@ -7,6 +7,9 @@ import { mutualGroupWithCategory, normalizeKey } from '@/utils/promptPolicy'
 import { cloneReferenceInput } from '@/utils/promptBuilderPersistence'
 import { wardrobeTokens } from '@/utils/wardrobeContent'
 import { everyNonEmpty } from '@/utils/concurrencyContract'
+import { tComposablesPrompt } from '@/i18n/composablesPrompt'
+import { localizeTagMeaning } from '@/i18n/dataDisplay'
+import { uiLocale } from '@/i18n/runtime'
 
 /** All import paths (typing, random, WD14, drafts and Remix) share this state. */
 export function usePromptTags(catalog: () => readonly PromptTagSource[], flash: (message: string) => void,
@@ -52,7 +55,7 @@ export function usePromptTags(catalog: () => readonly PromptTagSource[], flash: 
         }
         if (conflicts.length) {
           replaced++
-          report(`已用「${tag}」替换冲突词条「${conflicts.join('、')}」`)
+          report(tComposablesPrompt('pttReplacedConflict', { tag, conflicts: conflicts.join(', ') }))
         }
       }
       next.add(tag)
@@ -92,29 +95,55 @@ export function usePromptTagTools(pb: PromptBuilderStore) {
   type TagMeaningFn = typeof import('@/utils/tagGlossary.mts')['glossaryMeaning']
   const tagMeaningLookup = ref<TagMeaningFn | null>(null)
   let tagMeaningRequested = false
+  function stripTagWeight(tag: string): string {
+    return tag.replace(/^[\(\{\[]+/, '').replace(/[\)\}\]]+$/, '').replace(/:\s*-?\d+(?:\.\d+)?$/, '').trim()
+  }
+
   function tagMeaning(tag: string, catalogLabel = ''): string {
+    const baseTag = stripTagWeight(tag)
+    if (uiLocale.value !== 'zh-CN') {
+      const localized = localizeTagMeaning(baseTag, '') || localizeTagMeaning(tag, '')
+      if (localized) return localized
+    }
     catalogLabel = pb.tagDictionary.lookup(tag)?.zhLabel || catalogLabel
     const supplied = suppliedTagMeaning(catalogLabel)
-    if (supplied) return supplied
+    if (supplied) {
+      if (uiLocale.value !== 'zh-CN') return localizeTagMeaning(baseTag, supplied)
+      return supplied
+    }
     if (!tagMeaningRequested) {
       tagMeaningRequested = true
       void import('@/utils/tagGlossary.mts').then(m => { tagMeaningLookup.value = m.glossaryMeaning }).catch(() => { tagMeaningRequested = false })
     }
     const lookup = tagMeaningLookup.value
-    if (!lookup) return catalogLabel || tag
-    return lookup(tag).meaning
+    if (!lookup) return uiLocale.value === 'zh-CN' ? (catalogLabel || tag) : baseTag.replace(/_/g, ' ')
+    const zhMeaning = lookup(tag).meaning
+    if (uiLocale.value !== 'zh-CN') {
+      const localized = localizeTagMeaning(baseTag, '')
+      if (localized) return localized
+      return /[\u4e00-\u9fa5]/.test(zhMeaning) ? baseTag.replace(/_/g, ' ') : zhMeaning
+    }
+    return zhMeaning
   }
 
-  /** chip 里的中文释义；完全未知的词条不占位（字典未就绪时同样不占位） */
+  /** chip 里的多语释义；完全未知的词条不占位，en 模式下与英文 tag 同名时不重复占位 */
   function tagLabel(tag: string, meaning = tagMeaning(tag)): string {
-    if (!/[\u4e00-\u9fa5]/.test(meaning)) return ''
-    return meaning
+    if (!meaning) return ''
+    if (uiLocale.value === 'zh-CN') return /[\u4e00-\u9fa5]/.test(meaning) ? meaning : ''
+    const norm = (s: string) => s.toLowerCase().replace(/[\s_-]+/g, '')
+    const baseNorm = norm(stripTagWeight(tag))
+    if (uiLocale.value === 'en') {
+      if (/[\u4e00-\u9fff]/.test(meaning)) return ''
+      return norm(meaning) === baseNorm ? '' : meaning
+    }
+    return /[\u3040-\u30ff\u4e00-\u9fff]/.test(meaning) || norm(meaning) !== baseNorm ? meaning : ''
   }
 
   // replaced 可能是被替换的旧服装族；提示始终描述当前 tokens，展示不回写生成词条。
   const outfitOverrideLabel = computed(() => {
-    const labels = (pb.outfitOverride?.tokens ?? []).map(tag => tagLabel(tag)).filter(label => label && !/[a-z_]/i.test(label))
-    return pb.outfitOverride?.label || [...new Set(labels)].slice(0, 3).join('、') || '新服装'
+    const labels = (pb.outfitOverride?.tokens ?? []).map(tag => tagLabel(tag)).filter(Boolean)
+    const sep = uiLocale.value === 'en' ? ', ' : '、'
+    return pb.outfitOverride?.label || [...new Set(labels)].slice(0, 3).join(sep) || tComposablesPrompt('pttNewOutfit')
   })
 
   /** 词条权重色彩热力等级（NovelAI 视觉分级：强增强、增强、弱化、标准） */
@@ -153,9 +182,9 @@ export function usePromptTagTools(pb: PromptBuilderStore) {
         ? tag.replace(/\s+/g, '_').toLowerCase() : resolved
     }), report)
     input.value = ''
-    if (replaced && parts.length > 1) report(`已处理 ${parts.length} 个输入，其中 ${replaced} 项替换了冲突词条，跳过重复 ${dup} 项；当前共 ${pb.manualTags.size} 个词条`)
-    else if (dup) report(`已添加 ${added} 个，跳过 ${dup} 个已存在`)
-    else if (added > 1) report(`已添加 ${added} 个词条`)
+    if (replaced && parts.length > 1) report(tComposablesPrompt('pttBatchProcessed', { total: parts.length, replaced, dup, size: pb.manualTags.size }))
+    else if (dup) report(tComposablesPrompt('pttAddedWithDup', { added, dup }))
+    else if (added > 1) report(tComposablesPrompt('pttAddedCount', { added }))
   }
 
   function toggleOutfitBundle(tags: string[]) {

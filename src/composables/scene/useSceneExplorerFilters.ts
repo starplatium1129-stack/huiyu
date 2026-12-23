@@ -1,4 +1,5 @@
 import { sceneExplorerText as t, sceneExplorerSource, type SceneExplorerMessageKey } from '@/i18n/sceneExplorer'
+import { tComposablesScene } from '@/i18n/composablesScene'
 import type { ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
 import type { Scene } from '@/stores/sceneStore'
 import neneHeader from '@/assets/illustrations/nene-moonlit-study-header-1024.webp'
@@ -32,23 +33,31 @@ export const THEME_DEFS: Array<{
   categories: string[]
 }> = [
   { id: 'all', get label() { return t('all') }, iconName: 'spark', categories: [] },
+  // i18n-ignore: internal scene category match keys
   { id: 'romance', get label() { return t('romance') }, iconName: 'love', categories: ['恋爱'] },
+  // i18n-ignore: internal scene category match keys
   { id: 'daily', get label() { return t('daily') }, iconName: 'coffee', categories: ['日常'] },
+  // i18n-ignore: internal scene category match keys
   { id: 'intimate', get label() { return t('intimate') }, iconName: 'moonlight', categories: ['亲密', 'R15'] },
+  // i18n-ignore: internal scene category match keys
   { id: 'school', get label() { return t('school') }, iconName: 'cap', categories: ['校园'] },
+  // i18n-ignore: internal scene category match keys
   { id: 'travel', get label() { return t('travel') }, iconName: 'plane', categories: ['旅行'] },
+  // i18n-ignore: internal scene category match keys
   { id: 'festival', get label() { return t('festival') }, iconName: 'flower', categories: ['祭典・节日'] },
+  // i18n-ignore: internal scene category match keys
   { id: 'story', get label() { return t('plot') }, iconName: 'clap', categories: ['战斗', 'Active Sync'] },
+  // i18n-ignore: internal scene category match keys
   { id: 'fanwork', get label() { return t('fanwork') }, iconName: 'spark', categories: ['同人'] },
 ]
 
 export const DEFAULT_RAILS = [
-  { character: 'nene', icon: 'moonlight', title: '宁宁的月光秘密', subtitle: '图书馆 · 樱色 · 魔女', query: 'nene library',
-    artwork: { src: neneHeader, alt: '宁宁在月光书房里写手帖，猫咪蜷在桌边' } },
-  { character: 'natsume', icon: 'coffee', title: '夏目的夜灯关心', subtitle: '咖啡馆 · 雨夜 · 琥珀', query: 'natsume cafe',
-    artwork: { src: natsumeHeader, alt: '夏目捧着热饮坐在雨夜咖啡馆里' } },
-  { character: 'shared', icon: 'goldenhour', title: '夏日远行', subtitle: '海风 · 黄昏 · 纪念', query: 'beach sunset',
-    artwork: { src: summerHeader, alt: '宁宁与夏目坐在夏日海边，分享手绘风景与饮料' } },
+  { character: 'nene', icon: 'moonlight', get title() { return tComposablesScene('railNeneTitle') }, get subtitle() { return tComposablesScene('railNeneSubtitle') }, query: 'nene library',
+    artwork: { src: neneHeader, get alt() { return tComposablesScene('railNeneAlt') } } },
+  { character: 'natsume', icon: 'coffee', get title() { return tComposablesScene('railNatsumeTitle') }, get subtitle() { return tComposablesScene('railNatsumeSubtitle') }, query: 'natsume cafe',
+    artwork: { src: natsumeHeader, get alt() { return tComposablesScene('railNatsumeAlt') } } },
+  { character: 'shared', icon: 'goldenhour', get title() { return tComposablesScene('railSummerTitle') }, get subtitle() { return tComposablesScene('railSummerSubtitle') }, query: 'beach sunset',
+    artwork: { src: summerHeader, get alt() { return tComposablesScene('railSummerAlt') } } },
 ]
 
 /** moodRails 数据兼容 emoji 旧值与本地 ArchiveIconName。 */
@@ -73,6 +82,7 @@ export function railIconName(icon: string | undefined): ArchiveIconName {
 }
 
 export function primaryCategory(scene: ExplorerScene): string {
+  // i18n-ignore: internal category fallback key
   const category = scene.category || '其他'
   return category === 'Active_Sync_Scenes' ? 'Active Sync' : category.split('/')[0]
 }
@@ -88,6 +98,7 @@ export function matchesTheme(scene: ExplorerScene, id: string): boolean {
 export function matchesSeries(scene: ExplorerScene, value: string): boolean {
   const category = scene.category || ''
   if (value === 'after') return /After_Story/i.test(category)
+  // i18n-ignore: internal category regex matcher
   if (value === 'fanwork') return /同人/.test(category)
   if (value === 'active') return category === 'Active_Sync_Scenes'
   return true
@@ -101,10 +112,11 @@ export function matchesTime(scene: ExplorerScene, value: string): boolean {
 
 export function sceneCharacterName(scene: ExplorerScene) {
   const character = scene.char || ''
-  return character === 'nene' || character === 'ayachi_nene' ? '宁宁' : character === 'natsume' || character === 'shiki_natsume' ? '夏目' : character === 'triad' ? t('duo') : character
+  return character === 'nene' || character === 'ayachi_nene' ? tComposablesScene('charNene') : character === 'natsume' || character === 'shiki_natsume' ? tComposablesScene('charNatsume') : character === 'triad' ? t('duo') : character
 }
 
 const seasonMessages: Readonly<Record<string, SceneExplorerMessageKey | undefined>> = {
+  // i18n-ignore: internal season data key mapping
   春: 'spring', 夏: 'summer', 秋: 'autumn', 冬: 'winter',
 }
 const timeMessages: Readonly<Record<string, SceneExplorerMessageKey | undefined>> = {
@@ -130,27 +142,38 @@ export function sceneTimeIndexLabel(value = '') {
 
 /** Cache only semantic keys: reading the labels at render time keeps cached cards in the chosen language. */
 export function sceneVisualLabels(scene: ExplorerScene): { shot: SceneExplorerMessageKey; lighting: SceneExplorerMessageKey; color: SceneExplorerMessageKey } {
+  // i18n-ignore: internal scene camera data key mapping
   const shotLabels: Readonly<Record<string, SceneExplorerMessageKey | undefined>> = { 半身中景: 'halfShot', 全身远景: 'wideShot', 全身中景: 'fullShot', 特写: 'closeUp', 特写镜头: 'closeUp', 面部特写: 'closeUp', 远景: 'wideShot', 中景: 'halfShot', 全身: 'fullShot', 半身: 'halfShot' }
+  // i18n-ignore: internal scene lighting data key mapping
   const lightLabels: Readonly<Record<string, SceneExplorerMessageKey | undefined>> = { 窗光: 'windowLight', 黄金时刻: 'sunsetLight', 逆光: 'backlight', 月光: 'moonlight', 夜灯: 'nightLight', 霓虹: 'neon', 烛光: 'candlelight', 阴天: 'overcast', 夕阳光: 'sunsetLight', 晨光: 'morningLight' }
   const camera = String(scene.camera || '')
+  // i18n-ignore: internal camera keyword classifier regexes
   const shot = shotLabels[scene.camera || ''] || (/第一人称|主观/i.test(camera) ? 'firstPerson' : /俯视|俯瞰/.test(camera) ? 'highAngle' : /仰视|微仰/.test(camera) ? 'lowAngle' : /侧面|侧方/.test(camera) ? 'sideView' : /近景|特写/.test(camera) ? 'closeUp' : /全身|远景/.test(camera) ? 'wideShot' : 'halfShot')
   const lightingKey = String(scene.lighting || '')
+  // i18n-ignore: internal lighting keyword classifier regexes
   const lighting = lightLabels[scene.lighting || ''] || (/夕阳|黄昏|黄金|落日/.test(lightingKey) ? 'sunsetLight' : /逆光|背光/.test(lightingKey) ? 'backlight' : /月光|星光/.test(lightingKey) ? 'moonlight' : /窗光|晨光|朝阳/.test(lightingKey) ? 'windowLight' : /阴天|雨天|漫射/.test(lightingKey) ? 'softLight' : /灯|烛|暖光|霓虹/.test(lightingKey) ? 'nightLight' : 'naturalLight')
   const tags = (scene.tags || []).join(',').toLowerCase()
   const emotion = (scene.emotion || '').toLowerCase()
   let color: SceneExplorerMessageKey = 'naturalTone'
+  // i18n-ignore: internal tag/emotion color classifier regexes
   if (/sunset|dusk|golden|黄昏|夕阳|浪漫/.test(tags) || /love|shy|恋爱|害羞/.test(emotion)) color = 'orange'
+  // i18n-ignore: internal tag color classifier regex
   else if (/night|月|夜|星空|moon/.test(tags)) color = 'blue'
+  // i18n-ignore: internal tag color classifier regex
   else if (/spring|cherry|花|樱花|春/.test(tags)) color = 'pink'
+  // i18n-ignore: internal tag color classifier regex
   else if (/autumn|red_leaves|秋/.test(tags)) color = 'amber'
+  // i18n-ignore: internal tag color classifier regex
   else if (/rain|雨|cloudy/.test(tags)) color = 'blueGray'
+  // i18n-ignore: internal tag color classifier regex
   else if (/winter|snow|雪|冬/.test(tags)) color = 'coolWhite'
   return { shot, lighting, color }
 }
 
 // The controls, URL validation and removable chips share one option vocabulary.
 export const SCENE_FILTER_OPTIONS = {
-  character: [{ value: 'all', get label() { return t('allCharacters') } }, { value: 'nene', label: '宁宁' }, { value: 'natsume', label: '夏目' }, { value: 'triad', get label() { return t('duo') } }],
+  character: [{ value: 'all', get label() { return t('allCharacters') } }, { value: 'nene', get label() { return tComposablesScene('charNene') } }, { value: 'natsume', get label() { return tComposablesScene('charNatsume') } }, { value: 'triad', get label() { return t('duo') } }],
+  // i18n-ignore: internal season query values (values are persisted in URLs/data)
   season: [{ value: 'all', get label() { return t('allSeasons') } }, { value: '春', get label() { return t('spring') } }, { value: '夏', get label() { return t('summer') } }, { value: '秋', get label() { return t('autumn') } }, { value: '冬', get label() { return t('winter') } }],
   time: [{ value: 'all', get label() { return t('allTimes') } }, { value: 'morning', get label() { return t('morning') } }, { value: 'afternoon', get label() { return t('afternoon') } }, { value: 'sunset', get label() { return t('sunset') } }, { value: 'night', get label() { return t('nightTimes') } }, { value: 'dawn', get label() { return t('dawn') } }],
   series: [{ value: 'all', get label() { return t('allSeries') } }, { value: 'after', label: 'After Story' }, { value: 'fanwork', get label() { return t('fanwork') } }, { value: 'active', label: 'Active Sync' }],

@@ -10,11 +10,12 @@ import { parseCompanionChatImages } from '@/utils/chatStorageSchema'
 import { archiveTaskResult } from '@/composables/tasks/taskArtwork'
 import type { CompanionToolContext } from './companionChatTools'
 import type { CompanionToolResult } from './executeCompanionTool'
+import { tComposablesCompanionLazy } from '@/i18n/composablesCompanionLazy'
 
 // This name is carried into saved room backgrounds. Locale changes must not
 // change image metadata; the drawing card formats a separate display caption.
 export function batchResultImageName(number: number, sceneTitle: string, original: boolean): string {
-  return `第 ${number} 张 · ${sceneTitle}${original ? ' · 原图' : ''}`.slice(0, 240)
+  return (original ? tComposablesCompanionLazy('batchImageLabelOriginal', { index: number, scene: sceneTitle }) : tComposablesCompanionLazy('batchImageLabel', { index: number, scene: sceneTitle })).slice(0, 240)
 }
 
 interface BatchDraft extends RequestDraft {
@@ -51,7 +52,7 @@ function readBatchDraft(slot: string): BatchDraft | null {
   if (!draft) return null
   if (typeof draft.character !== 'string' || typeof draft.branch !== 'string'
     || !draft.input || typeof draft.input !== 'object' || Array.isArray(draft.input)) {
-    throw new Error('原对话批次记录无法读取，已保留记录')
+    throw new Error(tComposablesCompanionLazy('batchRecordUnreadable'))
   }
   return draft as unknown as BatchDraft
 }
@@ -67,17 +68,17 @@ export async function acknowledgeCompanionBatch(id: string) {
 export async function generateCompanionDrawingBatch(args: Record<string, unknown>, context: CompanionToolContext,
   { background = false } = {}): Promise<CompanionToolResult> {
   const slot = runtimeTaskDraftSlot(COMPANION_DRAWING_BATCH_KEY)
-  if (busy) throw new Error('正在处理上一批对话绘图')
-  if (background && !context.onDrawingBatch) throw new Error('未连接出图卡的保存入口，未提交绘图。')
+  if (busy) throw new Error(tComposablesCompanionLazy('batchBusyProcessingPrev'))
+  if (background && !context.onDrawingBatch) throw new Error(tComposablesCompanionLazy('batchNoSaveEntry'))
   const { action = 'generate', ...input } = args
-  if (action !== 'generate' && action !== 'preview' && action !== 'resume' && action !== 'cancel') throw new Error('批次操作无效')
+  if (action !== 'generate' && action !== 'preview' && action !== 'resume' && action !== 'cancel') throw new Error(tComposablesCompanionLazy('batchInvalidAction'))
   const signal = AbortSignal.any([context.signal, AbortSignal.timeout(30 * 60_000)])
   signal.throwIfAborted()
   busy = true
   let draft: BatchDraft | null = null
   let cancellation: ReturnType<typeof companionDrawingBatch> | undefined
   const checkOwner = (original: BatchDraft) => {
-    if (slot !== runtimeTaskDraftSlot(COMPANION_DRAWING_BATCH_KEY)) throw new Error('出图批次所属工作区已变化，请回到原连接')
+    if (slot !== runtimeTaskDraftSlot(COMPANION_DRAWING_BATCH_KEY)) throw new Error(tComposablesCompanionLazy('batchWorkspaceChanged'))
     assertRequestOwner(original, true)
   }
   const stop = () => {
@@ -96,10 +97,10 @@ export async function generateCompanionDrawingBatch(args: Record<string, unknown
     if (draft) {
       checkOwner(draft)
       if (draft.character !== context.character || draft.branch !== context.branch) {
-        throw new Error('请回到原角色和原对话分支，继续或取消上次绘图')
+        throw new Error(tComposablesCompanionLazy('batchReturnToOriginalBranch'))
       }
     } else {
-      if (action !== 'generate' && action !== 'preview') return { ok: false, output: '当前对话没有待取回的绘图批次。' }
+      if (action !== 'generate' && action !== 'preview') return { ok: false, output: tComposablesCompanionLazy('batchNonePending') }
       draft = { ...newRequestDraft(true), character: context.character, branch: context.branch,
         input: { ...input, preview: action === 'preview' } }
       await writeRequestDraft(slot, draft)
@@ -111,7 +112,7 @@ export async function generateCompanionDrawingBatch(args: Record<string, unknown
     if (action === 'cancel') batch = await companionDrawingBatch(id, 'DELETE', signal)
     else if (action === 'resume' && batch?.state === 'paused') batch = await companionDrawingBatch(id, 'PATCH', signal)
     if (!batch) {
-      context.report(recovering ? '正在核对上一批绘图…' : '正在准备本机绘图配方…')
+      context.report(recovering ? tComposablesCompanionLazy('batchCheckingPrev') : tComposablesCompanionLazy('batchPreparingRecipe'))
       if (!draft.submitted) {
         draft = { ...draft, submitted: true }
         await writeRequestDraft(slot, draft)
@@ -133,39 +134,39 @@ export async function generateCompanionDrawingBatch(args: Record<string, unknown
       // onDrawingBatch 持久化原对话之后才释放冻结的提交记录。
       signal.throwIfAborted(); checkOwner(draft)
       await acknowledgeCompanionBatch(id)
-      return { ok: true, drawingBatchId: id, output: recovering ? '已取回上次出图，本次新要求尚未提交。' : '' }
+      return { ok: true, drawingBatchId: id, output: recovering ? tComposablesCompanionLazy('batchRecoveredNotSubmitted') : '' }
     }
     while (batch?.state === 'running' || batch?.state === 'cancelling') {
       const done = batch.jobs.filter(job => ['succeeded', 'failed', 'cancelled'].includes(job.status)).length
-      context.report(batch.state === 'cancelling' ? '正在停止这批图片…' : `本机绘图已处理 ${done}/${batch.jobs.length} 张…`)
+      context.report(batch.state === 'cancelling' ? tComposablesCompanionLazy('batchStoppingImages') : tComposablesCompanionLazy('localDrawProgress', { done, total: batch.jobs.length }))
       await abortableTask(() => new Promise<void>(resolve => setTimeout(resolve, 2000)), signal)
       checkOwner(draft)
       batch = await companionDrawingBatch(id, 'GET', signal)
     }
-    if (!batch) throw new Error('原批次回执暂不可用，请继续核对原批次')
+    if (!batch) throw new Error(tComposablesCompanionLazy('batchReceiptUnavailable'))
     signal.throwIfAborted()
     checkOwner(draft)
     if (batch.state === 'draft') {
-      const output = '出图方案已准备，请在卡片上查看或修改，点击开始后才会生成。'
+      const output = tComposablesCompanionLazy('batchPlanReady')
       return { ok: true, output, drawingBatchId: id }
     }
     batch = await archiveLegacyCompanionBatch(batch, signal)
     checkOwner(draft)
     const images = parseCompanionChatImages(batch.jobs.filter(job => job.status === 'succeeded').map(job => ({
       path: `/api/tasks/v1/${job.taskId}/results/0`,
-      name: `${job.sceneTitle} · 第 ${job.variant + 1} 张`.slice(0, 240),
+      name: tComposablesCompanionLazy('batchVariantLabel', { scene: job.sceneTitle, index: job.variant + 1 }).slice(0, 240),
       taskId: job.taskId, imageId: job.imageId, artworkId: job.historyId,
     })))
     const failures = [...new Set(batch.jobs.map(job => job.error).filter(Boolean))].join('；')
     const paused = batch.state === 'paused'
-    const status = paused ? `批次已暂停。${batch.error || '请核对原任务后再继续。'}`
-      : batch.state === 'cancelled' ? '批次已停止。' : ''
+    const status = paused ? tComposablesCompanionLazy('batchPausedStatus', { detail: batch.error || tComposablesCompanionLazy('batchCheckOriginalResume') })
+      : batch.state === 'cancelled' ? tComposablesCompanionLazy('batchStoppedStatus') : ''
     const saved = images.filter(image => image.artworkId).length
-    const archive = saved === images.length ? '，已保存到作品册。'
-      : `，其中 ${saved} 张已入册，其余可从出图卡查看原图。`
-    const output = (recovering && (action === 'generate' || action === 'preview') ? '已核对上一批绘图，本次新要求尚未提交。' : '')
-      + (images.length ? `已生成 ${images.length}/${batch.jobs.length} 张${archive}` : '这批没有可返回的图片。')
-      + status + (failures ? `部分任务未完成（${failures}）。` : '')
+    const archive = saved === images.length ? tComposablesCompanionLazy('batchArchiveAllSaved')
+      : tComposablesCompanionLazy('batchArchivePartialSaved', { saved })
+    const output = (recovering && (action === 'generate' || action === 'preview') ? tComposablesCompanionLazy('batchCheckedPrevNotSubmitted') : '')
+      + (images.length ? tComposablesCompanionLazy('batchGeneratedSummary', { done: images.length, total: batch.jobs.length, archive }) : tComposablesCompanionLazy('batchNoImagesReturned'))
+      + status + (failures ? tComposablesCompanionLazy('batchPartialFailures', { failures }) : '')
     if (!images.length && !paused) await clearRequestDraft(slot, draft)
     return { ok: images.length > 0, output, images, ...(!paused ? { drawingBatchId: id } : {}) }
   } catch (error) {
@@ -174,7 +175,7 @@ export async function generateCompanionDrawingBatch(args: Record<string, unknown
       if (draft && !draft.submitted) await clearRequestDraft(slot, draft)
       if (cancellation) await cancellation
       if (signal.reason instanceof DOMException && signal.reason.name === 'TimeoutError') {
-        throw new Error('等待出图已超时，原批次仍保留，可以继续取回')
+        throw new Error(tComposablesCompanionLazy('batchWaitTimedOut'))
       }
     }
     throw error
@@ -219,13 +220,13 @@ export function useCompanionDrawingCard(batchId: string) {
       const latest = await companionDrawingBatch(batchId, 'GET', current.signal)
       if (current.signal.aborted) return
       batch.value = latest
-      error.value = latest ? '' : '原出图卡暂不可用'
+      error.value = latest ? '' : tComposablesCompanionLazy('batchCardUnavailable')
       if (latest && !drawingBatchActive(latest) && latest.jobs.some(job => job.status === 'succeeded')) {
         const archived = await archiveLegacyCompanionBatch(latest, current.signal)
         if (reading === current && !current.signal.aborted) batch.value = archived
       }
     } catch (reason) {
-      if (!current.signal.aborted) error.value = reason instanceof Error ? reason.message : '出图进度暂不可用'
+      if (!current.signal.aborted) error.value = reason instanceof Error ? reason.message : tComposablesCompanionLazy('batchProgressUnavailable')
     } finally {
       if (reading === current) {
         reading = undefined
@@ -244,7 +245,7 @@ export function useCompanionDrawingCard(batchId: string) {
       await operation(current.signal)
       return !current.signal.aborted
     } catch (reason) {
-      if (!current.signal.aborted) error.value = reason instanceof Error ? reason.message : '操作未确认，请刷新出图卡核对'
+      if (!current.signal.aborted) error.value = reason instanceof Error ? reason.message : tComposablesCompanionLazy('batchActionUnconfirmed')
       return false
     } finally {
       if (action === current) {

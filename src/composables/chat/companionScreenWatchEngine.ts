@@ -12,6 +12,8 @@ import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { maintenanceFrozen, registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 import { abortableTask } from '@/utils/abortableTask'
 import type { ChatEmotion } from '@/utils/emotionRuntime'
+import { tComposablesCompanion } from '@/i18n/composablesCompanion'
+import { tComposablesCompanionLazy } from '@/i18n/composablesCompanionLazy'
 
 const GRID_WIDTH = 48
 const GRID_HEIGHT = 27
@@ -51,10 +53,10 @@ function createBrowserScreenCapture(stream: MediaStream, audioContext: AudioCont
   thumbnail.width = GRID_WIDTH
   thumbnail.height = GRID_HEIGHT
   const smallContext = thumbnail.getContext('2d', { willReadFrequently: true })
-  if (!smallContext) throw new Error('当前窗口无法读取共享画面。')
+  if (!smallContext) throw new Error(tComposablesCompanionLazy('windowCannotReadSharedScreen'))
   const image = document.createElement('canvas')
   const track = stream.getVideoTracks()[0]
-  if (!track || track.readyState !== 'live') throw new Error('没有取得可用的共享画面。')
+  if (!track || track.readyState !== 'live') throw new Error(tComposablesCompanionLazy('noUsableSharedScreen'))
   let audioSource: MediaStreamAudioSourceNode | undefined
   let analyser: AnalyserNode | undefined
   let samples: Float32Array<ArrayBuffer> | undefined
@@ -92,7 +94,7 @@ function createBrowserScreenCapture(stream: MediaStream, audioContext: AudioCont
     image.width = Math.max(1, Math.round(video.videoWidth * scale))
     image.height = Math.max(1, Math.round(video.videoHeight * scale))
     const context = image.getContext('2d')
-    if (!context) throw new Error('共享画面暂时无法转换。')
+    if (!context) throw new Error(tComposablesCompanionLazy('sharedScreenConvertFailed'))
     context.drawImage(video, 0, 0, image.width, image.height)
     try { return image.toDataURL('image/jpeg', 0.78) }
     finally { image.width = 0 }
@@ -184,14 +186,14 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
   const origin = computed(() => options.connection()?.origin || '')
   const canInspect = computed(() => state.value === 'watching' && !inspecting.value && !options.chatting())
   const status = computed(() => {
-    if (state.value === 'paused') return '已暂停'
-    if (inspecting.value) return '正在看画面'
-    if (options.chatting()) return '等待对话空闲'
-    if (options.drafting()) return '编辑草稿中'
-    if (options.quiet()) return '勿扰中'
-    if (!frameAvailable.value) return nativeMode.value ? '等待目标画面' : '等待共享画面'
-    if (audioBusy.value) return '等待声音空档'
-    return '实时看屏中'
+    if (state.value === 'paused') return tComposablesCompanionLazy('screenStatusPaused')
+    if (inspecting.value) return tComposablesCompanionLazy('screenStatusInspecting')
+    if (options.chatting()) return tComposablesCompanionLazy('screenStatusWaitingChat')
+    if (options.drafting()) return tComposablesCompanionLazy('screenStatusDrafting')
+    if (options.quiet()) return tComposablesCompanionLazy('screenStatusDnd')
+    if (!frameAvailable.value) return nativeMode.value ? tComposablesCompanion('screenStatusWaitingTarget') : tComposablesCompanion('screenStatusWaitingShare')
+    if (audioBusy.value) return tComposablesCompanionLazy('screenStatusWaitingAudio')
+    return tComposablesCompanionLazy('screenStatusWatching')
   })
 
   let owner: AbortController | undefined
@@ -296,7 +298,7 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
       }
     } catch (error) {
       if (sourceListController === controller && !controller.signal.aborted && !sources.value.length) {
-        notice.value = error instanceof Error ? error.message : '无法获取屏幕列表，将默认看主屏幕。'
+        notice.value = error instanceof Error ? error.message : tComposablesCompanionLazy('screenListFailedFallbackPrimary')
       }
     } finally {
       if (sourceListController === controller) {
@@ -327,7 +329,7 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
       if (sourceId) selectedSourceId.value = sourceId
       const current = owner = new AbortController()
       const matched = sources.value.find(item => item.id === selectedSourceId.value)
-      activeSourceTitle.value = matched?.title || '主屏幕'
+      activeSourceTitle.value = matched?.title || tComposablesCompanionLazy('primaryDisplay')
       notice.value = ''
       comment.value = ''
       nativeBaselineLuma = undefined
@@ -368,9 +370,9 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
       browserCapture = createBrowserScreenCapture(stream, audio ?? null)
       pendingStream = undefined
       browserCapture.track.addEventListener('ended', () => {
-        if (owner === current) release('屏幕共享已结束。')
+        if (owner === current) release(tComposablesCompanionLazy('screenShareEnded'))
       }, { once: true, signal: current.signal })
-      if (browserCapture.track.readyState === 'ended') throw new Error('屏幕共享已结束。')
+      if (browserCapture.track.readyState === 'ended') throw new Error(tComposablesCompanionLazy('screenShareEnded'))
       await abortableTask(browserCapture.play, picking)
       picking.throwIfAborted()
       lastRequest = -Infinity
@@ -382,9 +384,9 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
     } catch (error) {
       for (const track of pendingStream?.getTracks() ?? []) track.stop()
       if (owner !== current) return
-      const message = error instanceof DOMException && error.name === 'NotAllowedError' ? '屏幕共享已取消或未获允许。'
-        : picking.reason instanceof DOMException && picking.reason.name === 'TimeoutError' ? '等待选择画面超时。'
-          : '当前窗口无法开始屏幕共享。'
+      const message = error instanceof DOMException && error.name === 'NotAllowedError' ? tComposablesCompanionLazy('screenShareDenied')
+        : picking.reason instanceof DOMException && picking.reason.name === 'TimeoutError' ? tComposablesCompanionLazy('screenPickTimedOut')
+          : tComposablesCompanionLazy('windowCannotStartScreenShare')
       release(message)
     }
   }
@@ -417,7 +419,7 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
     lastAudio = performance.now()
     void audio?.resume().catch(() => {})
     void browserCapture?.pause(false)?.catch(() => {
-      if (owner === current && state.value === 'watching') pause('共享画面还未恢复，请检查共享窗口。')
+      if (owner === current && state.value === 'watching') pause(tComposablesCompanionLazy('sharedScreenNotResumed'))
     })
     startAudioMeter()
     if (nativeMode.value) {
@@ -453,7 +455,7 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
     if (signal.aborted || owner !== current || state.value !== 'watching' || options.chatting() || (!manual && (options.quiet() || options.drafting()))) return
     const line = result.text
     if (!line) {
-      if (manual) notice.value = '这次没有收到可展示的短评。'
+      if (manual) notice.value = tComposablesCompanionLazy('noScreenCommentReceived')
       return
     }
     const normalized = line.toLowerCase().replace(/[\s\p{P}]/gu, '')
@@ -511,7 +513,7 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
       }
       if (!imageDataUrl) return
       const connection = options.connection()
-      if (!connection) { release('视觉聊天连接已改变，请重新开启看屏。'); return }
+      if (!connection) { release(tComposablesCompanionLazy('visionConnChangedRestartWatch')); return }
       nativeBaselineLuma = nextLuma
       changedSamples = 0
       lastRequest = now
@@ -525,7 +527,7 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
       if (owner !== current || current.signal.aborted || active?.signal.aborted) return
       if (error instanceof NativeScreenError) {
         if (error.code === 'SCREEN_SOURCE_GONE') {
-          pause('目标窗口已关闭，请切换画面或改看主屏幕。')
+          pause(tComposablesCompanionLazy('targetWindowClosed'))
           void refreshSources()
           return
         }
@@ -536,9 +538,9 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
         }
       }
       if (active) {
-        pause('视觉服务没有完成这次看屏。请确认聊天模型支持图片，或稍后继续。')
+        pause(tComposablesCompanionLazy('visionServiceIncomplete'))
       } else if (manual) {
-        notice.value = error instanceof Error ? error.message : '屏幕画面暂时无法读取，请重试。'
+        notice.value = error instanceof Error ? error.message : tComposablesCompanionLazy('screenFrameReadFailed')
       }
     } finally {
       if (owner === current && (!active || request === active)) {
@@ -554,14 +556,14 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
     if (!source) return
     let active: AbortController | undefined
     try {
-      if (source.track.readyState !== 'live') { release('屏幕共享已结束。'); return }
+      if (source.track.readyState !== 'live') { release(tComposablesCompanionLazy('screenShareEnded')); return }
       if (options.chatting() || !manual && options.drafting()) return
       const now = performance.now()
       trackAudio()
       const frame = source.sample()
       frameAvailable.value = frame !== null
       if (!frame) {
-        if (manual) notice.value = '画面暂不可用，请恢复共享窗口后重试。'
+        if (manual) notice.value = tComposablesCompanionLazy('screenUnavailableRestoreWindow')
         return
       }
       if (!browserBaseline) browserBaseline = frame
@@ -570,7 +572,7 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
       const cooldown = PACE_MS[pace.value] * (1 + Math.min(2, unanswered) * 0.25)
       if (!manual && (options.quiet() || changedSamples < 2 || now - lastRequest < cooldown || audioBusy.value)) return
       const connection = options.connection()
-      if (!connection) { release('视觉聊天连接已改变，请重新选择共享画面。'); return }
+      if (!connection) { release(tComposablesCompanionLazy('visionConnChangedReselectShare')); return }
       const jpeg = source.jpeg()
       browserBaseline = frame
       changedSamples = 0
@@ -583,7 +585,7 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
       await requestComment(connection, jpeg, manual, current, active)
     } catch {
       if (owner === current && !active?.signal.aborted && !current.signal.aborted) {
-        pause('视觉服务没有完成这次看屏。请确认聊天模型支持图片，或稍后继续。')
+        pause(tComposablesCompanionLazy('visionServiceIncomplete'))
       }
     } finally {
       if (owner === current && (!active || request === active)) {
@@ -609,11 +611,11 @@ export function createCompanionScreenWatchEngine(options: ScreenWatchOptions, sh
   }
 
   function stopForChange() {
-    if (owner) release('角色或视觉连接已变化，请重新开启看屏。')
+    if (owner) release(tComposablesCompanionLazy('charOrVisionChangedRestartWatch'))
   }
   watch([() => connectionKey(options.connection()), options.character, runtimeResourceIdentity], stopForChange, { flush: 'sync' })
   watch(options.visible, visible => {
-    if (!visible && owner) release('桌宠已隐藏，实时看屏已结束。')
+    if (!visible && owner) release(tComposablesCompanionLazy('companionHiddenWatchEnded'))
   }, { flush: 'sync' })
   watch([options.chatting, options.drafting], ([busy, drafting]) => {
     if (!owner || !busy && (!drafting || manualRequest)) return

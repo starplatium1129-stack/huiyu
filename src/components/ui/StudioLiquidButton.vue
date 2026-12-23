@@ -1,8 +1,9 @@
 <!-- Lucian UX/UI Prompt #001 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#001 -->
 <script setup lang="ts">
-import { onDeactivated, onScopeDispose, ref, watch } from 'vue'
+import { computed, onDeactivated, onScopeDispose, ref, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { useMotionPreference } from '@/composables/useMotionPreference'
+import { tUiControls } from '@/i18n/uiControls'
 
 const props = withDefaults(defineProps<{
   label: string
@@ -13,9 +14,10 @@ const props = withDefaults(defineProps<{
   completeLabel?: string
 }>(), {
   disabled: false,
-  busyLabel: '正在保存',
-  completeLabel: '已保存',
 })
+
+const resolvedBusyLabel = computed(() => props.busyLabel ?? tUiControls('saving'))
+const resolvedCompleteLabel = computed(() => props.completeLabel ?? tUiControls('saved'))
 
 const reduced = useMotionPreference()
 const shownComplete = ref(false), glint = ref<HTMLElement | null>(null)
@@ -68,7 +70,7 @@ onScopeDispose(clear)
     :data-reduced-motion="reduced"
     :disabled="disabled || busy"
     :aria-busy="busy"
-    :aria-label="busy ? busyLabel : label"
+    :aria-label="busy ? resolvedBusyLabel : label"
     @pointerenter="enter"
     @pointermove="move"
     @pointerleave="leave"
@@ -79,8 +81,8 @@ onScopeDispose(clear)
     <span class="u001-highlight" aria-hidden="true"><i ref="glint" /><span class="u001-sheen" /></span>
     <span class="u001-text">{{ label }}</span>
     <span class="u001-spinner" aria-hidden="true"><ArchiveIcon name="refresh" /></span>
-    <span class="u001-done" aria-hidden="true"><ArchiveIcon name="success" />{{ completeLabel }}</span>
-    <span class="u001-live" role="status">{{ shownComplete ? completeLabel : busy ? busyLabel : '' }}</span>
+    <span class="u001-done" aria-hidden="true"><ArchiveIcon name="success" />{{ resolvedCompleteLabel }}</span>
+    <span class="u001-live" role="status">{{ shownComplete ? resolvedCompleteLabel : busy ? resolvedBusyLabel : '' }}</span>
   </button>
 </template>
 

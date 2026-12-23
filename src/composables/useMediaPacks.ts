@@ -4,6 +4,7 @@ import { mediaPacksApi, type MediaPackId, type MediaPackItem, type MediaPacksSta
 import { setDownloadedPortraitIdentity } from '@/platform/mediaPackPortraits'
 import { hostApi, isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
+import { tComposablesRoot } from '@/i18n/composablesRoot'
 
 type MediaPackPreset = 'full' | 'lite' | 'missing'
 
@@ -134,7 +135,7 @@ function reconcileInstall(owner: string, next: MediaPacksStatus) {
   if (request.rejection) return request.rejection
   if (!matchesInstall(request, next.task) || (next.task.state === 'completed' && !completedPackNames(next))) {
     if (!next.busy) statusOwner.value = null
-    return '本次下载结果尚未确认。请重新检查资源状态，不要重复提交。'
+    return tComposablesRoot('mpDownloadUnconfirmed')
   }
   request.id = next.task.id
   return ''
@@ -161,7 +162,7 @@ async function loadMediaPacksStatus(refreshRemote: boolean, owner: string, contr
   } catch (err) {
     if (isCurrent() && owner === runtimeResourceIdentity() && !(err instanceof DOMException && err.name === 'AbortError')) {
       statusOwner.value = null
-      error.value = err instanceof Error ? err.message : '无法读取在线资源包状态'
+      error.value = err instanceof Error ? err.message : tComposablesRoot('mpReadStatusFailed')
     }
     return null
   } finally {
@@ -224,12 +225,12 @@ export function useMediaPacks() {
   const canInstall = computed(() => !busy.value && !loading.value && statusOwner.value === runtimeResourceIdentity())
 
   const pauseAction = computed(() => {
-    if (task.value?.state === 'cancelling') return { disabled: true, label: '正在暂停…', phase: 'pausing' as const }
-    if (submitting.value) return { disabled: true, label: '正在请求暂停…', phase: 'requestingPause' as const }
+    if (task.value?.state === 'cancelling') return { disabled: true, label: tComposablesRoot('mpPausing'), phase: 'pausing' as const }
+    if (submitting.value) return { disabled: true, label: tComposablesRoot('mpRequestingPause'), phase: 'requestingPause' as const }
     if (statusOwner.value !== runtimeResourceIdentity() || !task.value?.id || task.value.state !== 'running') {
-      return { disabled: true, label: '等待确认当前任务…', phase: 'checkingTask' as const }
+      return { disabled: true, label: tComposablesRoot('mpConfirmingTask'), phase: 'checkingTask' as const }
     }
-    return { disabled: false, label: '暂停下载', phase: 'pause' as const }
+    return { disabled: false, label: tComposablesRoot('mpPauseDownload'), phase: 'pause' as const }
   })
 
   function retain({ onboarding = false } = {}) {
@@ -262,7 +263,7 @@ export function useMediaPacks() {
     try {
       const result = await mediaPacksApi.install(packs)
       if (owner !== runtimeResourceIdentity()) return false
-      if (!result.ok || !matchesInstall(request, result.task)) throw new Error('未收到匹配的下载任务')
+      if (!result.ok || !matchesInstall(request, result.task)) throw new Error(tComposablesRoot('mpNoMatchingTask'))
       request.id = result.task.id
       if (status.value) status.value = { ...status.value, busy: true, task: result.task }
       void readMediaPacksStatus(false)
@@ -277,11 +278,11 @@ export function useMediaPacks() {
       }
       if (rejected) request.rejection = err.message
       statusOwner.value = null
-      error.value = request.rejection ?? '下载请求尚未确认，正在核对当前任务…'
+      error.value = request.rejection ?? tComposablesRoot('mpDownloadChecking')
       const latest = await readMediaPacksStatus(false)
       if (!latest && owner === runtimeResourceIdentity()) {
         installRequest = null
-        error.value = request.rejection ?? '下载请求尚未确认。请重新检查资源状态，不要重复提交。'
+        error.value = request.rejection ?? tComposablesRoot('mpDownloadRequestUnconfirmed')
       }
       return false
     } finally {
@@ -320,7 +321,7 @@ export function useMediaPacks() {
       const latest = await readMediaPacksStatus(false)
       if (owner !== runtimeResourceIdentity()) return
       if (!latest) {
-        pauseIssue = { owner, id, message: '无法核对当前任务，本次暂停请求未发出。请确认进度后重试。' }
+        pauseIssue = { owner, id, message: tComposablesRoot('mpCannotVerifyPause') }
         error.value = pauseIssue.message
         return
       }
@@ -333,7 +334,7 @@ export function useMediaPacks() {
       void readMediaPacksStatus(false)
     } catch {
       if (owner !== runtimeResourceIdentity()) return
-      pauseIssue = { owner, id, message: '暂停尚未确认，下载可能仍在继续。请查看进度，必要时重试暂停。' }
+      pauseIssue = { owner, id, message: tComposablesRoot('mpPauseUnconfirmed') }
       error.value = pauseIssue.message
     } finally {
       endMutation()
@@ -353,7 +354,7 @@ export function useMediaPacks() {
     try {
       const result = await mediaPacksApi.uninstall(packId)
       if (owner !== runtimeResourceIdentity()) return false
-      if (!result.ok) throw new Error('未收到卸载回执')
+      if (!result.ok) throw new Error(tComposablesRoot('mpNoUninstallReceipt'))
       await readMediaPacksStatus(false)
       return true
     } catch (err) {
@@ -363,7 +364,7 @@ export function useMediaPacks() {
       if (rejectedByService(err)) error.value = err.message
       else if (latest?.packs.find(pack => pack.id === packId)?.canUninstall !== false) {
         statusOwner.value = null
-        error.value = '卸载结果尚未确认。请重新检查资源状态，不要重复提交。'
+        error.value = tComposablesRoot('mpUninstallUnconfirmed')
       }
       return false
     } finally {
@@ -389,7 +390,7 @@ export function useMediaPacks() {
     try {
       const result = await mediaPacksApi.updateSettings(patch)
       if (owner !== runtimeResourceIdentity()) return
-      if (!result.ok || typeof result.settings?.mirrorOrigin !== 'string') throw new Error('未收到下载源设置回执')
+      if (!result.ok || typeof result.settings?.mirrorOrigin !== 'string') throw new Error(tComposablesRoot('mpNoSourceReceipt'))
       // Saving and checking the remote index are separate outcomes.
       const latest = await readMediaPacksStatus(true)
       if (owner !== runtimeResourceIdentity()) return
@@ -406,7 +407,7 @@ export function useMediaPacks() {
         && (patch.manifestUrl === undefined || patch.manifestUrl.trim() === latest.settings.manifestUrl)) {
         return { saved: true as const, mirrorOrigin: latest.settings.mirrorOrigin, checked: latest.remoteReady && !latest.remoteError, matchedOnRead: true }
       }
-      return { saved: false as const, message: '保存结果尚未确认。已保留输入，请核对下载源设置后重试。' }
+      return { saved: false as const, message: tComposablesRoot('mpSourceSaveUnconfirmed') }
     } finally {
       endMutation()
       if (owner !== runtimeResourceIdentity()) void refreshMediaPacks(false)

@@ -74,6 +74,7 @@ import type { DrawEngine } from '@/storage/settingsRepository'
 import { applyGeneratedSceneSettings } from './directorScenes'
 import { endfieldAnimaBinding, isNoLoraNativeAnimaModel } from '@/utils/loraCatalog'
 import { resolveModelProfile } from '@/utils/promptPolicy'
+import { tComposablesScene } from '@/i18n/composablesScene'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
 type SDGenerate = ReturnType<typeof useLegacySdTasks>
@@ -174,14 +175,14 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
       return
     }
     if (source === 'studio' && (pb.isPopular || pb.isUnbound)) {
-      patchAnimaState({ online: false, checkMsg: '正在恢复工作室模型与 LoRA…' })
+      patchAnimaState({ online: false, checkMsg: tComposablesScene('restoringStudioModels') })
       if (!pb.referenceInput) pb.clearScene({ keepStory: true })
       pb.setStudioSubject()
       if (pb.char === 'none') pb.setChar('nene')
       // 立即恢复 nene/natsume 的 model/lora 白名单，不等 15s 状态轮询。
       void refreshAnimaBackend()
       syncManagedRoute()
-      flash(animaState.value.characterLoraEnabled === false ? '已切回工作室角色（无角色 LoRA）' : '已切回工作室角色（宁宁 / 夏目 LoRA 路径）')
+      flash(animaState.value.characterLoraEnabled === false ? tComposablesScene('switchedStudioNoLora') : tComposablesScene('switchedStudioLora'))
       return
     }
     if (source === 'popular' && !pb.isPopular) {
@@ -202,7 +203,7 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
       }
       void refreshAnimaBackend()
       syncManagedRoute()
-      flash('已切换到热门角色，保留当前底模')
+      flash(tComposablesScene('switchedPopular'))
     }
   }
 
@@ -229,7 +230,7 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
   }
 
   function selectBlueprint(blueprint: SceneBlueprint) {
-    if (generationBusy.value) { flash('生成进行中，完成或停止后再载入场景'); return }
+    if (generationBusy.value) { flash(tComposablesScene('busyWaitSceneLoad')); return }
     if (pb.subject.kind !== 'popular') return
     // 若蓝图本身绑定了专属服装形态（如泳池蓝图绑定 summer_swimsuit_night），
     // 则自动将当前角色的服装同步切换到该形态，确保生图与故事描述 100% 一致。
@@ -249,9 +250,9 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
     // 否则从工作室切热门后 story 框会残留上一个场景的故事。
     pb.setStory(blueprint.description)
     if (blueprint.generatedRecipe) {
-      try { flash(`已载入生成场景；${applyGeneratedSceneSettings(blueprint.generatedRecipe, input).join('；')}`) }
-      catch (error) { flash(error instanceof Error ? error.message : '生成配方无法载入') }
-    } else flash(`已选用场景「${blueprint.title}」，服装/镜头/光照已自动适配`)
+      try { flash(tComposablesScene('loadedGeneratedScene', { notes: applyGeneratedSceneSettings(blueprint.generatedRecipe, input).join('；') })) }
+      catch (error) { flash(error instanceof Error ? error.message : tComposablesScene('recipeLoadFailed')) }
+    } else flash(tComposablesScene('blueprintSelected', { title: blueprint.title }))
   }
 
   function rotateBlueprintSet() {
@@ -274,7 +275,7 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
     const family = pb.modelProfiles.find(profile => profile.model_id === modelId)?.engine
       ?? (resolveModelProfile(pb.modelProfiles, modelId, 'anima')?.model_id === modelId ? 'anima' : undefined)
     if (family !== 'anima' && family !== 'krea2') {
-      flash('准备的底模尚未登记，请回到控制室重新检查')
+      flash(tComposablesScene('preparedModelUnregistered'))
       return false
     }
     const revision = input.getAnimaSettingsRevision?.(), selection = JSON.stringify([pb.subject, pb.char, drawEngine.value])
@@ -287,7 +288,7 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
         cache: 'no-store', timeoutMs: 10_000, validate: value => value.ok === true,
       })
     } catch {
-      if (current()) flash('底模可用性检查未完成，当前选择已保留，请回到控制室重新检查')
+      if (current()) flash(tComposablesScene('modelCheckFailed'))
       return false
     }
     if (!current()) return false
@@ -296,7 +297,7 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
     const popularId = pb.subject.kind === 'popular' ? pb.subject.characterId : null
     if (!model || family === 'anima' && (pb.isUnbound && model.capabilities?.noLora !== true || (popularId && (model.capabilities?.noLora !== true
       || (endfieldAnimaBinding(popularId, 'anima') && !endfieldAnimaBinding(popularId, 'anima', modelId) && !isNoLoraNativeAnimaModel(model)))))) {
-      flash('准备的底模当前不可用或不适用于当前角色，请回到控制室重新检查')
+      flash(tComposablesScene('preparedModelUnavailable'))
       return false
     }
     setDrawEngine(family, { silent: true })
@@ -311,7 +312,7 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
       && !pb.isPopular && !pb.isUnbound) {
       patchAnimaState({ characterLoraEnabled: false })
     }
-    flash('已选用刚确认可用的绘图模型')
+    flash(tComposablesScene('preparedModelSelected'))
     return true
   }
   async function applyManagedRoute(): Promise<void> {
@@ -332,7 +333,7 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
     patchAnimaState({ loraId: route.loraId, styleLoraId: '',
       ...(binding && animaState.value.loraId !== binding.loraId ? { loraStrength: binding.loraStrength } : {}) })
     await refreshAnimaBackend()
-    flash(`已采用${route.title}`)
+    flash(tComposablesScene('routeAdopted', { title: route.title }))
   }
 
   function syncManagedRoute() { void refreshManagedRoute() }
@@ -353,7 +354,7 @@ export function useDirectorPopular(input: UseDirectorPopularInput) {
           // Draft choices may also be newer than the source scene's saved recipe.
           pb.restoreDirectorState(director, director.directorSources)
         }
-        catch (error) { flash(error instanceof Error ? error.message : '生成配方无法载入') }
+        catch (error) { flash(error instanceof Error ? error.message : tComposablesScene('recipeLoadFailed')) }
       }
       void refreshAnimaBackend()
       return

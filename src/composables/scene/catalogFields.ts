@@ -2,6 +2,7 @@ import { uiLocale } from '@/i18n/runtime'
 import { catalogFieldsText, type CatalogFieldsMessageKey } from '@/i18n/catalogFields'
 import type { CatalogKind, CatalogRecord } from '@/api/catalogApi'
 import { franchiseLabel } from '@/utils/franchiseLabel'
+import { tComposablesScene } from '@/i18n/composablesScene'
 
 export const CATALOG_LABELS: Record<CatalogKind, string> = {
   get character() { return catalogFieldsText('characters') }, get outfit() { return catalogFieldsText('outfits') }, get scene() { return catalogFieldsText('stories') }, get blueprint() { return catalogFieldsText('blueprints') }, get document() { return catalogFieldsText('tags') },
@@ -86,7 +87,7 @@ export function blankPopularCharacter(): CatalogRecord {
   const record = blankRecord('character')
   record.data = {
     id: '',
-    profile: { id: '', name: '', type: 'popular', source: '', speech: '', visual_dna: { signature: '' }, traits: [], portrait: { image: '../assets/characters/portrait-pending.svg', alt: '立绘待补' } },
+    profile: { id: '', name: '', type: 'popular', source: '', speech: '', visual_dna: { signature: '' }, traits: [], portrait: { image: '../assets/characters/portrait-pending.svg', get alt() { return tComposablesScene('portraitPending') } } },
     popular: { id: '', displayName: '', originalName: '', franchise: '', identityProse: '', identityTokens: [], negativeTokens: [],
       recommendedEngine: 'anima-miaomiao-v1.6', supportedEngines: ['anima-miaomiao-v1.6'], adultEligibility: 'adult' },
     draftDefaultOutfit: { id: '', name: '', prose: '', tokens: [] },

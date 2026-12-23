@@ -1,4 +1,5 @@
 import { computed, onScopeDispose, ref } from 'vue'
+import { tGuestStudio } from '@/i18n/guestStudio'
 import type { CatalogItem } from './useGuestCatalog'
 import type { GuestResultPayload } from './useGuestGeneration'
 
@@ -85,12 +86,13 @@ export function useGuestHistory(maxItems = 12) {
   }
 
   function downloadArtwork(item: GuestHistoryItem) {
+    const fallbackTitle = tGuestStudio('untitledArtwork')
     const safeTitle =
-      (item.title || '绘遇画作').replace(/[\\/:*?"<>|\s]+/g, '-').replace(/^-+|-+$/g, '') || '绘遇画作'
+      (item.title || fallbackTitle).replace(/[\\/:*?"<>|\s]+/g, '-').replace(/^-+|-+$/g, '') || fallbackTitle
     const suffix = typeof item.seed === 'number' ? String(item.seed) : String(item.createdAt)
     const link = document.createElement('a')
     link.href = item.url
-    link.download = `绘遇-${safeTitle}-${suffix}.png`
+    link.download = `${tGuestStudio('fileBrandPrefix')}-${safeTitle}-${suffix}.png`
     document.body.appendChild(link)
     link.click()
     link.remove()

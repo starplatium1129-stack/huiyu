@@ -1,21 +1,22 @@
 import type { IrodoriProfileCandidate, IrodoriRuntimeStatus, IrodoriVoiceSetupStatus, TtsEngine, TtsStatus } from '../../types/api'
 import { isRecord } from '../../utils/dataRecords.ts'
+import { tAppEngines } from '../../i18n/appEngines.ts'
 
 export const IRODORI_ENGINE = 'irodori-tts'
 // The runtime allows a bounded 360s cold load. Keep the client connected
 // through that deadline only for this engine, leaving the other timeouts alone.
 export const IRODORI_REQUEST_TIMEOUT_MS = 365_000
-export const IRODORI_LOCAL_ONLY = 'Irodori-TTS 日语发声仅限本机连接。'
-export const IRODORI_JAPANESE_ONLY = 'Irodori-TTS 只支持日文发声。中文原文保留，不会自动翻译或换用其他声线。'
+export const irodoriLocalOnly = () => tAppEngines('irodoriLocalOnly')
+export const irodoriJapaneseOnly = () => tAppEngines('irodoriJapaneseOnly')
 
 export const voiceEngineLabels: Readonly<Record<TtsEngine, string>> = {
-  off: '已关闭',
-  system: '系统朗读',
-  'openai-tts': '云端语音接口',
-  'gpt-sovits-native': 'GPT-SoVITS 本机',
+  get off() { return tAppEngines('voiceOff') },
+  get system() { return tAppEngines('voiceSystem') },
+  get 'openai-tts'() { return tAppEngines('voiceOpenAi') },
+  get 'gpt-sovits-native'() { return tAppEngines('voiceGptSovitsNative') },
   'gpt-sovits': 'GPT-SoVITS',
   voxcpm2: 'VoxCPM2',
-  [IRODORI_ENGINE]: 'Irodori-TTS 本机',
+  get [IRODORI_ENGINE]() { return tAppEngines('voiceIrodoriNative') },
 }
 
 export function isTtsEngine(value: unknown): value is TtsEngine {
@@ -49,17 +50,17 @@ export function irodoriSynthesisIssue(
   describe?: (issue: 'japaneseOnly' | 'unverifiedRuntime' | 'unconfiguredIrodori') => string,
 ): string {
   if (status.engineId !== IRODORI_ENGINE) return ''
-  if (language !== 'ja') return describe?.('japaneseOnly') ?? IRODORI_JAPANESE_ONLY
+  if (language !== 'ja') return describe?.('japaneseOnly') ?? irodoriJapaneseOnly()
   const runtime = readIrodoriRuntime(status.irodori)
   // The already selected engine releases its process when idle. "Cold" can
   // admit an explicit request; it must never be rendered as a live worker.
   const admitted = runtime?.runnerPresent && runtime.modelPresent && (status.online === true
     ? runtime.phase === 'ready' : runtime.phase === 'cold' || runtime.phase === 'starting')
   if (!admitted || status.available !== true || !status.voiceRevision?.trim()) {
-    return describe?.('unverifiedRuntime') ?? 'Irodori-TTS 尚未通过本机运行检查，请到「语音配置」核对。'
+    return describe?.('unverifiedRuntime') ?? tAppEngines('irodoriUnverified')
   }
   if (!voice || !Object.hasOwn(status.voices ?? {}, voice) || status.voices?.[voice] !== true) {
-    return describe?.('unconfiguredIrodori') ?? '这个角色尚未启用 Irodori 声线。可前往「语音配置」选择它的日语参考音频。'
+    return describe?.('unconfiguredIrodori') ?? tAppEngines('irodoriUnconfigured')
   }
   return ''
 }

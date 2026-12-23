@@ -4,6 +4,9 @@ import { storageWriteMessage } from '@/utils/storageKeys'
 import { cloneChatMessages } from '@/utils/chatStorageSchema'
 import type { PersistedChatMessage } from '@/utils/chatStorageCore'
 import { archiveMessages, emptyChatArchive, type ChatArchive } from '@/utils/chatArchive'
+import { tComposablesChat } from '@/i18n/composablesChat'
+import { tStorageChat } from '@/i18n/storageChat'
+import { tPlatformCore } from '@/i18n/platformCore'
 
 type ArchiveMutation = { character: string; revision: string; characterRevision?: string; all?: boolean; characterAll?: boolean; messages?: PersistedChatMessage[] }
 
@@ -94,7 +97,7 @@ export function useChatArchiveStorage(characterIds: string[], canWrite: () => bo
           return true
         })
       } catch (error) {
-        onError(error instanceof Error && error.message.includes('浏览器不支持') ? error.message : storageWriteMessage(error, '聊天归档') + '；内容保留在当前窗口，请重试保存。')
+        onError(error instanceof Error && (error.message === tStorageChat('noMultiWindowArchive') || error.message === tPlatformCore('noIndexedDb')) ? error.message : tComposablesChat('archiveWriteKeptInWindow', { message: storageWriteMessage(error, tComposablesChat('archiveName')) }))
         return false
       }
     }).finally(() => { running = undefined })

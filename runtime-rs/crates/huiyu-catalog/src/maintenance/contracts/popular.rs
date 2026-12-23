@@ -390,12 +390,19 @@ mod parse {
             "sampleRating",
             "nsfwProse",
             "outfitId",
+            "animaCaption",
         ] {
             if let Some(text) = value[field].as_str()
                 && !(field == "characterId" && text.is_empty())
             {
                 output[field] = json!(text);
             }
+        }
+        if value.get("mossCharacterBox").is_some_and(Value::is_array) {
+            output["mossCharacterBox"] = value["mossCharacterBox"].clone();
+        }
+        if value.get("mossObjects").is_some_and(Value::is_array) {
+            output["mossObjects"] = value["mossObjects"].clone();
         }
         Ok(Some(Cow::Owned(output)))
     }

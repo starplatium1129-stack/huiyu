@@ -2,6 +2,7 @@ import { computed, onScopeDispose, readonly, ref, watch } from 'vue'
 import { maintenanceApi } from '@/api/maintenanceApi'
 import type { HomeHeroCharacter, HomeHeroManifestEntry } from '@/types/api'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
+import { tComposablesRoot } from '@/i18n/composablesRoot'
 
 export interface HeroEntry {
   id: HomeHeroCharacter
@@ -38,7 +39,7 @@ export function useHomeHeroes(active: () => boolean = () => true, theme: () => '
         updatedAt: custom?.updatedAt ? new Date(custom.updatedAt).toLocaleString('zh-CN') : '',
       }
     }
-    return { nene: entry('nene', '宁宁'), natsume: entry('natsume', '夏目') }
+    return { nene: entry('nene', tComposablesRoot('charNeneShort')), natsume: entry('natsume', tComposablesRoot('charNatsumeShort')) }
   })
 
   async function reload() {

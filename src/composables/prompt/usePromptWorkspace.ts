@@ -33,6 +33,7 @@ import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import { useCharacterAtmosphere } from '@/composables/useCharacterAtmosphere';
+import { tComposablesPrompt } from '@/i18n/composablesPrompt'
 
 /** Owns workspace state and lifecycle; the view only binds presentation. */
 export function usePromptWorkspace() {
@@ -98,7 +99,7 @@ export function usePromptWorkspace() {
     });
     const { setDrawEngine, applyRecommendedSize, displayResultUrl, displayResultSeed, drawEngineLabel, generationStatusText, engineOnline, generationBusy: engineGenerationBusy, generationProgress, generationError, generationStopped, engineStatusText, recheckEngineConnection, generationPresetSummary, updateAnimaPromptState } = engine;
     const generationBusy = computed(() => engineGenerationBusy.value || generationPreparing.value || inpaintPreparing.value || hiresPreparing.value || compositionPreparing.value);
-    const generationPresentation = useGenerationPresentation(engine, () => generationPreparing.value ? '正在准备绘图…' : inpaintPreparing.value ? '正在准备换装…' : hiresPreparing.value ? '正在准备放大原图…' : compositionPreparing.value ? '正在准备构图…' : '',
+    const generationPresentation = useGenerationPresentation(engine, () => generationPreparing.value ? tComposablesPrompt('pwPrepDrawing') : inpaintPreparing.value ? tComposablesPrompt('pwPrepOutfit') : hiresPreparing.value ? tComposablesPrompt('pwPrepUpscale') : compositionPreparing.value ? tComposablesPrompt('pwPrepComposition') : '',
         () => Boolean(displayResultUrl.value && resultRevealUrl.value === displayResultUrl.value),
         () => { void animaSession.recover(); });
     const { genBarSize, animaBarSizes, resetSdParams, engineTitle, generateBlockReason } =

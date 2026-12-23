@@ -2,27 +2,36 @@
 import { dirname, resolve, sep } from 'node:path'
 import { completed } from '../lib/i18n/scopes.mts'
 import { auditCatalogs } from '../lib/i18n/catalogs.mts'
-import { extract, type Hit } from '../lib/i18n/extract.mts'
 import { collectFiles, displayPath, readDoc, type Problem } from '../lib/i18n/source.mts'
+import { extract, parseIgnoreDirectives, type Hit, type IgnoredHit } from '../lib/i18n/extract.mts'
+import { collectChangedLines } from '../lib/i18n/gitDiff.mts'
 
 const HELP = `Usage:
   node scripts/maintenance/i18n-audit.mts --extract <dir-or-file> [more ...]
-  node scripts/maintenance/i18n-audit.mts --check [--whitelist <dir-or-file> ...] [--all] [--json]
+  node scripts/maintenance/i18n-audit.mts --check [--whitelist <dir-or-file> ...] [--changed [--base <git-ref>]] [--all] [--json]
 Extract: deduplicated Chinese candidate text as JSON, retaining every source location.
 Check: scan all src, check catalog keys/values/placeholders and fail on hardcoded Chinese in protected scopes.
---whitelist adds finished scopes to the defaults; --all makes the entire src tree strict.
-Non-zero on invalid input, parse failure, unresolved/malformed catalogs or protected hardcoding.`
+--whitelist adds finished scopes to the defaults; --changed checks added/modified lines in git diff; --all makes the entire src tree strict.
+Non-UI literals may be explicitly annotated on the same or preceding line with "i18n-ignore: <reason>".
+Non-zero on invalid input, parse failure, unresolved/malformed catalogs, reasonless i18n-ignore or protected/changed hardcoding.`
 const sortText = (a: string,b: string) => a < b ? -1 : a > b ? 1 : 0
 function run(args: string[]): number {
   if (args.includes('--help') || args.includes('-h')) { console.log(HELP); return 0 }
   const mode = args.shift()
   if (mode !== '--extract' && mode !== '--check') throw Error(HELP)
   const input: string[] = [], extra: string[] = []
-  let all = false, json = false, whitelist = false
-  for (const [i,a] of args.entries()) {
+  let all = false, json = false, whitelist = false, changedOnly = false, baseRef = 'HEAD'
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i]!
     if (mode === '--check' && (a === '--whitelist' || a === '--allowlist')) {
       if (!args[i+1] || args[i+1].startsWith('--')) throw Error(`Expected at least one path after ${a}`)
       whitelist = true
+    } else if (mode === '--check' && a === '--changed') { changedOnly = true; whitelist = false }
+    else if (mode === '--check' && a === '--base') {
+      if (!args[i+1] || args[i+1].startsWith('--')) throw Error('Expected a git ref after --base')
+      baseRef = args[++i]!
+      changedOnly = true
+      whitelist = false
     } else if (mode === '--check' && a === '--all') { all = true; whitelist = false }
     else if (mode === '--check' && a === '--json') { json = true; whitelist = false }
     else if (!a.startsWith('-') && (whitelist || mode === '--extract')) (whitelist ? extra : input).push(a)
@@ -31,16 +40,25 @@ function run(args: string[]): number {
   if (mode === '--extract' && !input.length) throw Error('Pass at least one directory or source file to --extract.')
   const scopes = mode === '--check' ? Array.from(new Set([...completed,...extra,...(all ? ['src'] : [])])) : []
   const strict = new Set(scopes.flatMap(collectFiles))
+  const changedLines = mode === '--check' && changedOnly ? collectChangedLines(baseRef) : null
   const files = [...new Set(mode === '--extract' ? input.flatMap(collectFiles) : [...collectFiles('src'), ...strict])].sort()
   const errors = new Set<string>()
   const problem: Problem = (file,line,message) => { errors.add(`${file}:${line}: ${message}`) }
   const {ranges,books,parsed} = auditCatalogs(files,problem,mode === '--check')
   if (mode === '--check' && !books.length) problem('src/i18n',1,'No recognized translation catalogs')
   const hits: Hit[] = []
+  const ignoredHits: IgnoredHit[] = []
   const dirs = new Map<string,{ files: number; affectedFiles: number; occurrences: number }>()
   for (const file of files) {
     const doc = parsed.get(file) || readDoc(file,problem)
-    const found = extract(doc,ranges.get(file) || [])
+    const ignores = parseIgnoreDirectives(doc, mode === '--check' ? problem : undefined)
+    const allFound = extract(doc,ranges.get(file) || [])
+    const found: Hit[] = []
+    for (const h of allFound) {
+      const reason = ignores.get(h.line)
+      if (reason) ignoredHits.push({ ...h, reason })
+      else found.push(h)
+    }
     hits.push(...found)
     const dir = dirname(doc.path).split(sep).join('/')
     const row = dirs.get(dir) || { files:0, affectedFiles:0, occurrences:0 }
@@ -58,16 +76,22 @@ function run(args: string[]): number {
       return {file,line,text,suggestedKey,placeholders,locations:list.map(({file,line,column,kind}) => ({file,line,column,kind}))}
     }),null,2))
   } else {
-    const violations = hits.filter(h => strict.has(resolve(h.file)))
+    const violations = hits.filter(h => {
+      const abs = resolve(h.file)
+      return strict.has(abs) || Boolean(changedLines?.get(abs)?.has(h.line))
+    })
     const directories = Object.fromEntries([...dirs].sort(([a],[b]) => sortText(a,b)))
     const keyCount = books.reduce((total,book) => total+book.keys,0)
     const affectedFiles = [...dirs.values()].reduce((sum,d) => sum+d.affectedFiles,0)
-    if (json) console.log(JSON.stringify({scannedFiles:files.length, books, keys:keyCount, scopes:scopes.map(p=>displayPath(resolve(p))), strictFiles:strict.size, directories,
+    if (json) console.log(JSON.stringify({scannedFiles:files.length, books, keys:keyCount, scopes:scopes.map(p=>displayPath(resolve(p))),
+      changedMode:changedOnly ? { baseRef, files:changedLines?.size ?? 0 } : null,
+      strictFiles:strict.size, ignoredCount:ignoredHits.length, ignored:ignoredHits, directories,
       hardcoded:{occurrences:hits.length,affectedFiles,uniqueTexts:new Set(hits.map(h=>h.text)).size}, violations, errors:[...errors], ok:!violations.length&&!errors.size},null,2))
     else {
       console.log(`Catalogs: ${books.length} books / ${keyCount} entries (tuple, lazy and Chinese-key pair catalogs). Checked zh-CN / en / ja.\nRemaining Chinese candidates by directory (occurrences; affected/scanned files):`)
       for (const [dir,r] of Object.entries(directories)) console.log(`  ${dir}: ${r.occurrences}; ${r.affectedFiles}/${r.files} files`)
-      console.log(`Inventory: ${hits.length} occurrences, ${affectedFiles}/${files.length} files. Strict: ${strict.size} files; ${violations.length} hardcoded occurrences.\nProtected: ${scopes.join(', ')}`)
+      const changedNote = changedOnly ? ` Changed gate: ${changedLines?.size ?? 0} file(s) vs ${baseRef}.` : ''
+      console.log(`Inventory: ${hits.length} occurrences, ${affectedFiles}/${files.length} files (${ignoredHits.length} explicit i18n-ignore). Strict: ${strict.size} files; ${violations.length} hardcoded occurrences.${changedNote}\nProtected: ${scopes.join(', ')}`)
       for (const v of violations) console.error(`${v.file}:${v.line}:${v.column}: [${v.kind}] ${JSON.stringify(v.text)}`)
     }
     if (violations.length) { if (!json) for (const e of errors) console.error(e); return 1 }

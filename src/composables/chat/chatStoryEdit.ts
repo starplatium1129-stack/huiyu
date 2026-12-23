@@ -4,6 +4,7 @@ import { canRegenerateChatMessage } from '@/utils/chatStorageSchema'
 import { notifyChatPlayback } from '@/storage/chatWindowState'
 import type { useChatStorage } from '@/composables/chat/useChatStorage'
 import type { ChatStoryAction } from '@/types/companion'
+import { tComposablesChatLazy } from '@/i18n/composablesChatLazy'
 
 export interface StoryActionOptions {
   storage: ReturnType<typeof useChatStorage>
@@ -28,7 +29,7 @@ export async function editChatStory(options: StoryActionOptions, action: ChatSto
   const { character, branch, current, ownsOriginal, acknowledge } = context
   if (!current() || activeChar.value !== character || busy.value || !storage.refresh() || !ownsOriginal() || storage.branchId(character) !== branch) {
     acknowledge(false)
-    if (current()) options.notice('当前剧情已变化，请在最新对话中重新选择。', 'info')
+    if (current()) options.notice(tComposablesChatLazy('storyChangedReselectLatest'), 'info')
     return
   }
   const messages = storage.messages(character)
@@ -56,18 +57,18 @@ export async function editChatStory(options: StoryActionOptions, action: ChatSto
     }
     if (changed && action.kind === 'select-variant') changed = storage.selectVariant(character, target!.mid, action.variantId)
   }
-  if (!changed) { options.notice('剧情操作未能保存，原内容已保留，请重试。', 'warning'); return }
+  if (!changed) { options.notice(tComposablesChatLazy('storyActionNotSaved'), 'warning'); return }
   await chatProfile.flush()
   if (!current() || activeChar.value !== character) return
   if (action.kind === 'regenerate') await options.regenerateMessage(target!.mid)
   else if (action.kind === 'continue') await options.continueMessage(target!.mid)
   else options.notice(
-    forked ? '已另开剧情，原剧情和后续对话已保留。'
-      : action.kind === 'switch-branch' ? '已切换剧情。'
-        : action.kind === 'edit' ? '消息已保存。'
-          : action.kind === 'delete' ? '已删除该条消息。'
-            : action.kind === 'truncate' ? '已回退到该条消息之前。'
-              : '已切换回复备选。',
+    forked ? tComposablesChatLazy('storyForked')
+      : action.kind === 'switch-branch' ? tComposablesChatLazy('storySwitched')
+        : action.kind === 'edit' ? tComposablesChatLazy('messageSaved')
+          : action.kind === 'delete' ? tComposablesChatLazy('messageDeleted')
+            : action.kind === 'truncate' ? tComposablesChatLazy('truncatedBeforeMessage')
+              : tComposablesChatLazy('replyAlternativeSwitched'),
     'info',
   )
   if (action.kind === 'regenerate' || action.kind === 'continue' || forked) { await nextTick(); if (current()) options.scrollBottom() }

@@ -2,6 +2,7 @@ import type { MossLayoutSide } from '../types/prompt.ts'
 export type { MossLayoutSide } from '../types/prompt.ts'
 import { isRecord as record } from './dataRecords.ts'
 import { withMossQuality } from './mossQuality.mts'
+import { tUtilsDrawing } from '../i18n/utilsDrawing.ts'
 export interface MossCanvasSize { width: number; height: number }
 type MossLayoutCanvas = 'single' | 'multi_panel' | 'collage'
 type Box = [number, number, number, number]
@@ -28,7 +29,7 @@ function readBox(value: unknown, index: number): Box {
   if (!Array.isArray(value) || value.length !== 4
     || !value.every(n => typeof n === 'number' && Number.isFinite(n))
     || !(value[0] < value[2] && value[1] < value[3])) {
-    throw new Error(`第 ${index + 1} 项的 bbox 需要四个有效坐标，且结束位置须大于起始位置`)
+    throw new Error(tUtilsDrawing('mossBboxInvalid', { index: index + 1 }))
   }
   return value as Box
 }
@@ -42,42 +43,42 @@ export function compileMossLayout(source: string, size?: MossCanvasSize, addQual
   const json = source.trim().replace(/^```(?:json)?\s*([\s\S]+?)\s*```$/i, '$1')
   let layout: unknown
   try { layout = JSON.parse(json) }
-  catch (cause) { throw new Error('布局 JSON 无法解析，请检查引号、逗号和括号', { cause }) }
+  catch (cause) { throw new Error(tUtilsDrawing('mossJsonParseFailed'), { cause }) }
   if (!record(layout) || !record(layout.summary) || !nonempty(layout.summary.caption)) {
-    throw new Error('布局需要填写 summary.caption 来描述整体画面')
+    throw new Error(tUtilsDrawing('mossSummaryCaptionRequired'))
   }
   const canvasKind = layout.summary.canvas
   if (canvasKind !== undefined && !['single', 'multi_panel', 'collage'].some(canvas => canvas === canvasKind)) {
-    throw new Error('summary.canvas 支持 single、multi_panel 或 collage')
+    throw new Error(tUtilsDrawing('mossSummaryCanvasInvalid'))
   }
   if (!Array.isArray(layout.items) || !layout.items.length) {
-    throw new Error('布局的 items 至少需要一个画面元素')
+    throw new Error(tUtilsDrawing('mossItemsEmpty'))
   }
 
   const draft = layout.bbox_coord_space === 'abs' && layout.bbox_format === 'xyxy'
   if (!draft && (layout.bbox_coord_space !== centered || layout.bbox_format !== modelOrder)) {
-    throw new Error('布局坐标须为 abs_centralized / yxyx，或使用 abs / xyxy 草稿')
+    throw new Error(tUtilsDrawing('mossCoordModeInvalid'))
   }
   const { width, height } = layout
   if (draft && Object.keys(layout).some(key => !['width', 'height', 'summary', 'items', 'bbox_coord_space', 'bbox_format'].includes(key))) {
-    throw new Error('像素草稿包含无法编译的顶层字段，请保留画幅、summary、items 和坐标声明')
+    throw new Error(tUtilsDrawing('mossUnknownTopFields'))
   }
   if (draft && (typeof width !== 'number' || typeof height !== 'number'
     || ![width, height].every(n => Number.isSafeInteger(n) && n > 0 && n % 16 === 0))) {
-    throw new Error('像素草稿的 width 和 height 须为正的 16 倍数')
+    throw new Error(tUtilsDrawing('mossCanvasMultipleOf16'))
   }
   if (draft && size && (width !== size.width || height !== size.height)) {
-    throw new Error(`布局草稿为 ${width}×${height}，请将画幅与草稿尺寸对齐`)
+    throw new Error(tUtilsDrawing('mossCanvasSizeMismatch', { width: String(width), height: String(height) }))
   }
   const canvas = draft ? { width: width as number, height: height as number } : size
   let hasText = false
   const items = layout.items.map((item: unknown, index: number) => {
     if (!record(item) || !['character', 'object', 'text'].some(label => label === item.label)
       || !nonempty(item.caption)) {
-      throw new Error(`第 ${index + 1} 项需要有效的 label 和 caption`)
+      throw new Error(tUtilsDrawing('mossItemLabelCaption', { index: index + 1 }))
     }
     if (item.label === 'text' && !nonempty(item.text)) {
-      throw new Error(`第 ${index + 1} 项须在 text 中填写画面文字原文`)
+      throw new Error(tUtilsDrawing('mossItemTextRequired', { index: index + 1 }))
     }
     hasText ||= nonempty(item.text)
     const box = readBox(item.bbox, index)
@@ -86,7 +87,7 @@ export function compileMossLayout(source: string, size?: MossCanvasSize, addQual
       Math.ceil(box[3]) - canvas.height / 2, Math.ceil(box[2]) - canvas.width / 2,
     ] : box
     if (canvas && !inBounds(bbox, canvas)) {
-      throw new Error(`第 ${index + 1} 项的 bbox 超出 ${canvas.width}×${canvas.height} 画幅`)
+      throw new Error(tUtilsDrawing('mossBboxOutOfBounds', { index: index + 1, width: canvas.width, height: canvas.height }))
     }
     return { ...item, bbox }
   })

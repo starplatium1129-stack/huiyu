@@ -13,6 +13,12 @@ export function applyUiLocale(value: unknown): void {
   if (currentLocale.value !== locale) selection++
   currentLocale.value = locale
   if (typeof document !== 'undefined' && document.documentElement.lang !== locale) document.documentElement.lang = locale
+  if (typeof window !== 'undefined') {
+    const tauri = (window as { __TAURI__?: { core?: { invoke?: (cmd: string, args?: Record<string, unknown>) => Promise<unknown> } } }).__TAURI__
+    if (tauri?.core?.invoke) {
+      void tauri.core.invoke('set_ui_locale', { locale }).catch(() => {})
+    }
+  }
 }
 
 type Message = readonly [zhCN: string, en?: string, ja?: string]
@@ -41,6 +47,75 @@ const preloaders = new WeakMap<object, LocalePreloader>()
 
 export function preloadLocaleBook(book: object, locale?: UiLocale): Promise<void> {
   return preloaders.get(book)?.(locale) ?? Promise.resolve()
+}
+
+export function preloadLocaleBooks(books: readonly object[], locale: UiLocale = currentLocale.value): Promise<void> {
+  if (locale === 'zh-CN' || !books.length) return Promise.resolve()
+  return Promise.allSettled(books.map(book => preloadLocaleBook(book, locale))).then(() => undefined)
+}
+
+type RouteLocalePreloader = (locale: UiLocale) => Promise<void>
+const routePreloaders = new Map<string, RouteLocalePreloader[]>()
+
+/** Register lazy locale book preloading for a route name/key without bundling catalogs eagerly. */
+export function registerRouteLocalePreloader(routeKey: string, loader: RouteLocalePreloader): () => void {
+  const list = routePreloaders.get(routeKey)
+  if (list) list.push(loader)
+  else routePreloaders.set(routeKey, [loader])
+  return () => {
+    const active = routePreloaders.get(routeKey)
+    if (!active) return
+    const idx = active.indexOf(loader)
+    if (idx >= 0) active.splice(idx, 1)
+    if (!active.length) routePreloaders.delete(routeKey)
+  }
+}
+
+/** Fire registered locale preloaders for a route; safe no-op for zh-CN or unregistered routes. */
+export function preloadRouteLocales(routeKey: string, locale: UiLocale = currentLocale.value): Promise<void> {
+  if (locale === 'zh-CN') return Promise.resolve()
+  const list = routePreloaders.get(routeKey)
+  if (!list?.length) return Promise.resolve()
+  return Promise.allSettled(list.map(loader => loader(locale))).then(() => undefined)
+}
+
+const INTL_CACHE_LIMIT = 24
+function cachedIntl<T>(cache: Map<string, T>, key: string, create: () => T): T {
+  const existing = cache.get(key)
+  if (existing) return existing
+  const value = create()
+  if (cache.size >= INTL_CACHE_LIMIT) cache.delete(cache.keys().next().value!)
+  cache.set(key, value)
+  return value
+}
+const pluralRulesCache = new Map<string, Intl.PluralRules>()
+const numberFormatCache = new Map<string, Intl.NumberFormat>()
+const dateFormatCache = new Map<string, Intl.DateTimeFormat>()
+
+export type PluralForms = { other: string } & Partial<Record<Exclude<Intl.LDMLPluralRule, 'other'>, string>>
+
+/** Reactive number formatting bound to the active UI locale. */
+export function formatNumber(value: number, options?: Intl.NumberFormatOptions, locale: UiLocale = currentLocale.value): string {
+  if (!Number.isFinite(value)) return ''
+  const key = options ? `${locale}:${JSON.stringify(options)}` : locale
+  return cachedIntl(numberFormatCache, key, () => new Intl.NumberFormat(locale, options)).format(value)
+}
+
+/** Reactive plural message selector using Intl.PluralRules; replaces `{count}` with localized number. */
+export function formatPlural(count: number, forms: PluralForms, locale: UiLocale = currentLocale.value, values?: Values): string {
+  const rule = count === 0 && forms.zero !== undefined
+    ? 'zero'
+    : cachedIntl(pluralRulesCache, locale, () => new Intl.PluralRules(locale)).select(count)
+  const template = forms[rule] ?? forms.other
+  return format(template, { ...values, count: values && Object.hasOwn(values, 'count') ? values.count : formatNumber(count, undefined, locale) })
+}
+
+/** Reactive date/time formatting; returns empty string for invalid inputs. */
+export function formatDate(value: Date | number | string, options?: Intl.DateTimeFormatOptions, locale: UiLocale = currentLocale.value): string {
+  const date = value instanceof Date ? value : new Date(value)
+  if (Number.isNaN(date.getTime())) return ''
+  const key = options ? `${locale}:${JSON.stringify(options)}` : locale
+  return cachedIntl(dateFormatCache, key, () => new Intl.DateTimeFormat(locale, options)).format(date)
 }
 
 /**

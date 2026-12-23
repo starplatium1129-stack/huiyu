@@ -15,6 +15,7 @@ import { promptWorkspaceEntry } from './promptWorkspaceEntry';
 import type { PromptDraftRecovery } from './usePromptDraftRecovery';
 import type { useTempResult } from './useTempResult';
 import type { usePromptVideoBridge } from './usePromptResultActions';
+import { tComposablesPrompt } from '@/i18n/composablesPrompt'
 
 type SceneCollection = 'core' | 'curated' | 'all';
 export type VoiceStudioHandle = { setSuggestedCaption?: (caption: string) => void };
@@ -48,7 +49,7 @@ export function usePromptMaterials(input: PromptMaterialsInput) {
         sceneLimit.value = 20;
     }
     function selectScene(scene: Scene) {
-        if (generationBusy.value) { pb.flash('生成进行中，完成或停止后再载入场景'); return; }
+        if (generationBusy.value) { pb.flash(tComposablesPrompt('plBusyScene')); return; }
         // Refresh the studio model whitelist immediately when leaving a popular character.
         if (pb.isPopular) void refreshAnimaBackend();
         pb.loadScene(scene);
@@ -61,8 +62,8 @@ export function usePromptMaterials(input: PromptMaterialsInput) {
         sceneLimit.value = 20;
         popular.syncManagedRoute();
         if (scene.generatedRecipe) {
-            try { pb.flash(`已载入生成场景；${applyGeneratedSceneSettings(scene.generatedRecipe, input).join('；')}`, 9000); }
-            catch (error) { pb.flash(error instanceof Error ? error.message : '生成配方无法载入', 9000, 'warning'); }
+            try { pb.flash(tComposablesPrompt('plLoadedGenScene', { summary: applyGeneratedSceneSettings(scene.generatedRecipe, input).join(tComposablesPrompt('pwaClauseJoiner')) }), 9000); }
+            catch (error) { pb.flash(error instanceof Error ? error.message : tComposablesPrompt('plGenRecipeLoadFailed'), 9000, 'warning'); }
         }
     }
     const currentBlueprintData = computed(() => ({
@@ -93,7 +94,7 @@ export function usePromptMaterials(input: PromptMaterialsInput) {
         const revision = ++blueprintRevision;
         const current = () => blueprintActive && revision === blueprintRevision && !signal?.aborted && !generationBusy.value;
         if (!blueprintActive || signal?.aborted) return;
-        if (generationBusy.value) { pb.flash('生成进行中，完成或停止后再载入蓝图'); return; }
+        if (generationBusy.value) { pb.flash(tComposablesPrompt('plBusyBlueprint')); return; }
         const fingerprint = () => { const { updatedAt: _updatedAt, ...draft } = currentBlueprintData.value; return JSON.stringify(draft); };
         const before = fingerprint();
         try {
@@ -112,8 +113,8 @@ export function usePromptMaterials(input: PromptMaterialsInput) {
             if (!current()) return;
             pb.flash(result.applied
                 ? `${result.message}${result.warnings.length ? `（${result.warnings.join('；')}）` : ''}`
-                : `蓝图未载入：${result.message}`);
-        } catch { if (current()) pb.flash('蓝图载入中断，请核对当前草稿后重试'); }
+                : tComposablesPrompt('plBlueprintNotLoaded', { message: result.message }));
+        } catch { if (current()) pb.flash(tComposablesPrompt('plBlueprintInterrupted')); }
     }
 
     return {
@@ -231,14 +232,14 @@ export function usePromptLifecycle({ draftRecovery, router, generationBusy, appl
     async function runLinkedDrawing(query: Record<string, unknown>, current: () => boolean) {
         const quick = query.quick === '1';
         if (typeof query.companionDraft === 'string' || !quick && query.generate !== '1') return;
-        if (drawEngine.value === 'sd') { pb.flash('当前正在查看旧 SD 成片，请切换绘图引擎后生成'); return; }
+        if (drawEngine.value === 'sd') { pb.flash(tComposablesPrompt('plViewingLegacySd')); return; }
         await nextTick();
         if (!current() || generationBusy.value) return;
         if (!engineOnline.value) {
             const model = drawEngine.value === 'anima' ? 'Anima' : 'Krea 2';
-            pb.flash(quick ? `快速出图未启动：${model} 当前未连接，提示词已保留` : `${model} 未连接，场景与词条已就位，可稍后生成`);
+            pb.flash(quick ? tComposablesPrompt('plQuickOffline', { model }) : tComposablesPrompt('plModelOfflineReady', { model }));
         } else if (livePrompt.value) {
-            pb.flash(quick ? '正在使用当前推荐参数快速出图' : '正在按调整后的场景生成');
+            pb.flash(quick ? tComposablesPrompt('plQuickStarting') : tComposablesPrompt('plAdjustedStarting'));
             await callGenerate();
         }
     }
@@ -251,8 +252,8 @@ export function usePromptLifecycle({ draftRecovery, router, generationBusy, appl
         if (!current() || !auto) return;
         if (!confirmed || editedWhileLoading || generationBusy.value || inputs() !== originalInputs) {
             if (!generationBusy.value && (confirmed || !isAppliedSceneLink(query))) pb.flash(applied
-                ? '未自动出图：场景尚未写稳或当前输入已改变。请核对后手动生成。'
-                : '链接场景未找到，未自动出图。当前草稿已保留。');
+                ? tComposablesPrompt('plAutoGenSkippedChanged')
+                : tComposablesPrompt('plAutoGenSkippedMissing'));
             return;
         }
         await runLinkedDrawing(query, () => current() && inputs() === originalInputs);
@@ -384,7 +385,7 @@ export function usePromptLifecycle({ draftRecovery, router, generationBusy, appl
             syncAnimaCharacter(char);
             void refreshAnimaBackend();
             if (char === 'triad') {
-                pb.flash('当前引擎不支持旧双角色配置，请重新选择角色');
+                pb.flash(tComposablesPrompt('plEngineNoTriad'));
             }
         }
         else

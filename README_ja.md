@@ -16,6 +16,7 @@
   <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-1b1f2a?style=flat-square" alt="Windows 10/11 x64">
   <img src="https://img.shields.io/badge/Stack-Tauri%202%20%C2%B7%20Rust%20%C2%B7%20Vue%203-262230?style=flat-square" alt="Tauri 2 · Rust · Vue 3">
   <img src="https://img.shields.io/badge/Runtime-Zero--Python%20Native-3a2835?style=flat-square&color=c46d86" alt="Python 不要ネイティブ推論">
+  <img src="https://img.shields.io/badge/%E5%AF%BE%E5%BF%9C%E8%A8%80%E8%AA%9E-%E4%B8%AD%E6%96%87%20%C2%B7%20EN%20%C2%B7%20%E6%97%A5%E6%9C%AC%E8%AA%9E-1f2a38?style=flat-square" alt="中国語・英語・日本語の3言語完全対応">
   <img src="https://img.shields.io/badge/License-MIT%20%2F%20AGPL--3.0-1b1f2a?style=flat-square" alt="ライセンス MIT / AGPL-3.0">
 </p>
 
@@ -42,7 +43,7 @@
 
 ## なぜ HUIYU なのか
 
-一般的な画像生成ツールは生のプロンプトやノードグラフから始まり、キャラクターチャットアプリはカードとテキスト会話にとどまります。**HUIYU はその両方をひとつのローカルアトリエに統合**し、同じお気に入りのキャラクターたちがイラスト、Live2D 会話、絵コンテ動画のあいだを自然に行き来できるようにしました。
+一般的な画像生成ツールは生のプロンプトやノードグラフから始まり、キャラクターチャットアプリはカードとテキスト会話にとどまります。**HUIYU はその両方をひとつのローカルアトリエに統合**し、UI・オフライン辞書・ネイティブトレイ・インストーラーまで**日本語・英語・中国語の 3 言語に完全対応**。同じお気に入りのキャラクターたちがイラスト、Live2D 会話、絵コンテ動画のあいだを自然に行き来できます。
 
 <table>
   <tr>
@@ -65,7 +66,7 @@
 
 ## 3つのビジュアルテーマをワンクリックで
 
-気分に合わせて画面の雰囲気をいつでも切り替えられます。柔らかな透明感の **Liquid Glass**、大胆な網点とコマ割りの **Indie Manga**、そして内蔵 GPU でも滑らかに 60 FPS で動くゼロブラー手描き **Terraria ピクセル冒険** を収録しています。
+気分に合わせて画面の雰囲気をいつでも切り替えられます。WebGL2 屈折と 120Hz スプリングモーションを備えた洗練の **Liquid Glass**、大胆な網点とコマ割りの **Indie Manga**、そして内蔵 GPU でも滑らかに 60 FPS で動くゼロブラー手描き **Terraria ピクセル冒険** を収録しています。
 
 <table>
   <tr>
@@ -113,7 +114,7 @@
 
 ### <img src="docs/images/icons/character.svg" width="20" alt=""> &nbsp;01 · 配役とシーン選び
 
-作品の本棚から **310 人以上のキャラクター**を眺め、キャラクター資料で立ち絵や背景設定を確認しながら、**3,800 件以上のシーン設計図**から心惹かれる構図を選べます。シーンモードはバランスの良い画角とパラメータを自動提案し、エキスパートモードでは画風、プロンプト編集、マスクによる部分的な衣装チェンジまで解放されます。
+作品の本棚から **319 人以上のキャラクター**を眺め、キャラクター資料で立ち絵や背景設定を確認しながら、**横構図・縦構図バランス設計＆MOSS 空間アンカー対応の 3,880 件のシーン設計図**から心惹かれる構図を選べます。シーンモードはバランスの良い画角とパラメータを自動提案し、エキスパートモードでは画風、カスタム Anima モデル／LoRA 管理（アーキテクチャ自動判定）、プロンプト編集、マスクによる部分的な衣装チェンジまで解放されます。
 
 <table>
   <tr>
@@ -147,11 +148,11 @@
   </tr>
 </table>
 
-長編のインタラクティブ小説には[酒場ワークベンチ（Tavern Workbench）](docs/guides/tavern-workbench.md)を用意しており、Tavern V2 カード（JSON / PNG）、ワールド設定書、ペルソナ切替、ローリング要約に対応します。さらにデスクトップコンパニオンでは、枠なし Live2D ペットと Rust ネイティブの画面認識も利用できます。
+長編のインタラクティブ小説には[酒場ワークベンチ（Tavern Workbench）](docs/guides/tavern-workbench.md)を用意しており、Tavern V2 カード（JSON / PNG）、ワールド設定書、ペルソナ切替、ローリング要約に対応します。さらにデスクトップコンパニオンでは、枠なし Live2D ペットとステルス回避対応の Rust ネイティブ画面認識も利用できます。
 
 ### <img src="docs/images/icons/gallery.svg" width="20" alt=""> &nbsp;03 · 今夜の一枚を、次の幕のレシピに
 
-「作品」でキャラクターやアルバムごとに整理・検索し、3D ギャラリービューアで原画とレシピを細部まで確認できます。同じ駅の夜明けを描き直したくなったら、保存済みレシピを読み込んでライティングだけを調整し、**レシピ比較**で差分を確認できます——レシピの読み込みだけで誤って生成が走ることはありません。
+「作品」でキャラクターやアルバムごとに整理・検索し、選択した作品を**一括 ZIP ダウンロード**でまとめて書き出せます。3D ギャラリービューアで原画とレシピを細部まで確認でき、同じ駅の夜明けを描き直したくなったら保存済みレシピを読み込んでライティングだけを調整し、**レシピ比較**で差分を確認できます——レシピの読み込みだけで誤って生成が走ることはありません。
 
 <table>
   <tr>
@@ -170,9 +171,9 @@
 
 ## クイックスタート
 
-**デスクトップ版の利用に Node.js・Rust・Python は不要です。** Windows インストーラーにはキャラクターのサムネイルとネイティブ推論エンジンが同梱されており、モデル重みはコントロールパネルから必要なものだけ取得できます。ローカル作品やダウンロード済みパックは完全オフラインで閲覧可能です。
+**デスクトップ版の利用に Node.js・Rust・Python は不要です。** 約 **41 MiB** まで軽量化された Windows インストーラーは**日本語・英語・中国語**にそのまま対応し、キャラクターのサムネイルとネイティブ推論エンジンを同梱しています。モデル重みや高解像度素材はコントロールパネルから必要なものだけ取得でき、ローカル作品や取得済みパックは完全オフラインで閲覧可能です。
 
-1. **HUIYU をインストール** — [Windows リリースページ](https://github.com/starplatium1129-stack/huiyu/releases/latest)から `_x64-full-setup.exe` をダウンロードしてインストールします（導入済みの方は軽量アップグレード版も利用できます）。
+1. **HUIYU をインストール** — [Windows リリースページ](https://github.com/starplatium1129-stack/huiyu/releases/latest)から `_x64-full-setup.exe` をダウンロードしてインストールします（`0.1.0+` を導入済みの方はアプリ内自動更新または `_x64-upgrade-setup.exe` を利用できます）。
 2. **生成環境を準備** — [初回セットアップガイド](docs/guides/minimal-first-run.md)に沿って AI ワークスペースを選び、ネイティブ Anima Base v1.0 パックを準備します。[LAN 内の別 PC の HUIYU](docs/guides/independent-inference.md#在另一台绘遇上使用原生绘图)や既存の ComfyUI サーバーへ接続することもできます。
 3. **最初の一枚を描く** — **シーンのアイデア**を開いて好きなカードを選び、**このシーンを描く**をクリックして生成します。完成した画像とレシピは自動で**作品**に保存されます。
 
@@ -208,9 +209,9 @@ VRAM が限られたノート PC でも、薄型端末側でキャラクター�
 
 | 領域 | 対応エンジン・機能 |
 | :--- | :--- |
-| **イラスト生成** | **Anima**（Python 不要ネイティブ CUDA）、**Krea 2**、**Qwen-Image 2.1**、**MOSS** |
+| **イラスト生成** | **Anima**（Python 不要ネイティブ CUDA、カスタムモデル／LoRA 管理、複数 LoRA ホットスワップ、統合 VRAM 回収）、**Krea 2**、**Qwen-Image 2.1**、**MOSS** |
 | **ショート動画・絵コンテ** | **MiniMax H3**（ネイティブ）、**Wan 2.2**（5B / 14B）、**HunyuanVideo 1.5**、**LTX-2.3 / 2.5**、**Kandinsky 6**、**Wan-Animate-2**、**LongCat** |
-| **会話・音声合成** | **llama.cpp（GGUF）**、**Ollama**、OpenAI 互換 API · ネイティブ **Irodori-TTS**（表現力豊かな日本語音声）、**VoxCPM2**（ネイティブ CUDA）、**GPT-SoVITS** |
+| **会話・音声合成** | **llama.cpp（GGUF）**、**Ollama**、OpenAI 互換 API · ネイティブ **Irodori-TTS**（Python 不要 Vulkan 加速・感情豊かな日本語音声）、**VoxCPM2**（ネイティブ CUDA）、**GPT-SoVITS** |
 | **画像ツール** | ローカル **PixAI** 画像解析タグ抽出、**MangaScreen** 網点・線画抽出、**Remacri** / **UltraSharp** 超解像拡大 |
 
 <details>
@@ -218,7 +219,7 @@ VRAM が限られたノート PC でも、薄型端末側でキャラクター�
 
 <br>
 
-- **Anima ベースモデル：** Base 1.0、Aesthetic 1.1、Yume 1.0、MiaoMiao 1.2、MiaoMiao Harem 1.6、2.9B。
+- **Anima ベースモデル：** Base 1.0、Aesthetic 1.1、Yume 1.0、MiaoMiao 1.2、MiaoMiao Harem 1.6、2.9B に加え、重みヘッダから互換性を自動判定するカスタム Anima モデル／LoRA 登録に対応。
 - **キャラクター LoRA：** 作者学習済みの綾地寧々・四季ナツメ向け Anima v21 LoRA、およびエンドフィールド（Endfield）キャラクターコレクションに対応。
 - **旧モデルについて：** SD / WAI での新規生成は終了していますが、過去のタスクや作品は引き続き閲覧できます。
 
@@ -267,6 +268,7 @@ HUIYU は個人制作および友人との共有を目的とした非商用ホ�
 
 <p align="center">
   <a href="docs/INDEX.md">ドキュメント一覧</a> &nbsp;·&nbsp;
-  <a href="https://github.com/starplatium1129-stack/huiyu/releases">リリースノート</a> &nbsp;·&nbsp;
+  <a href="docs/releases/v0.2.0.md">v0.2.0 リリースノート</a> &nbsp;·&nbsp;
+  <a href="https://github.com/starplatium1129-stack/huiyu/releases">リリース一覧</a> &nbsp;·&nbsp;
   <a href="https://github.com/starplatium1129-stack/huiyu/issues">不具合報告・要望</a>
 </p>

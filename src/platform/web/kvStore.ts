@@ -1,5 +1,6 @@
 /** AICKVStore 的 TypeScript 替代：IndexedDB KV 存储（history / projects 等） */
 import { withMigrationWrite, assertWebArtworkWritable } from './migrationBarrier.ts'
+import { tPlatformCore } from '../../i18n/platformCore.ts'
 import { ARTWORK_HISTORY_KV_KEY, ARTWORK_PROJECTS_KV_KEY, ARTWORK_TRASH_KV_KEY, ARTWORK_HISTORY_QUARANTINE_KEY } from '../../utils/storageKeys.ts'
 const artworkKeys = new Set<string>([ARTWORK_HISTORY_KV_KEY, ARTWORK_PROJECTS_KV_KEY, ARTWORK_TRASH_KV_KEY, ARTWORK_HISTORY_QUARANTINE_KEY])
 
@@ -12,7 +13,7 @@ let dbPromise: Promise<IDBDatabase> | null = null
 function openDb(): Promise<IDBDatabase> {
   if (dbPromise) return dbPromise
   dbPromise = new Promise<IDBDatabase>((resolve, reject) => {
-    if (!globalThis.indexedDB) { reject(new Error('当前浏览器不支持 IndexedDB')); return }
+    if (!globalThis.indexedDB) { reject(new Error(tPlatformCore('noIndexedDb'))); return }
     const req = indexedDB.open(DB_NAME, DB_VERSION)
     req.onupgradeneeded = () => {
       if (!req.result.objectStoreNames.contains(STORE_NAME))
@@ -23,7 +24,7 @@ function openDb(): Promise<IDBDatabase> {
       db.onversionchange = () => { db.close(); dbPromise = null }
       resolve(db)
     }
-    req.onerror = () => reject(req.error ?? new Error('KV 数据库打开失败'))
+    req.onerror = () => reject(req.error ?? new Error(tPlatformCore('kvDbOpenFailed')))
   }).catch(error => {
     dbPromise = null
     throw error
@@ -72,7 +73,7 @@ async function commitEntries(entries: Array<{ key: string; value: unknown }>, ch
     const tx = db.transaction(STORE_NAME, 'readwrite')
     tx.oncomplete = () => resolve()
     tx.onerror = () => reject(tx.error)
-    tx.onabort = () => reject(tx.error ?? new Error('KV 事务已取消'))
+    tx.onabort = () => reject(tx.error ?? new Error(tPlatformCore('kvTxAborted')))
     try {
       for (const entry of snapshot) tx.objectStore(STORE_NAME).put(entry)
     } catch (error) { tx.abort(); reject(error) }
@@ -92,7 +93,7 @@ async function updateEntry<T>(key: string, update: (current: unknown) => T): Pro
     let result: T
     tx.oncomplete = () => resolve(result)
     tx.onerror = () => reject(tx.error)
-    tx.onabort = () => reject(tx.error ?? new Error('KV 事务已取消'))
+    tx.onabort = () => reject(tx.error ?? new Error(tPlatformCore('kvTxAborted')))
     const request = store.get(key)
     request.onsuccess = () => {
       try {
@@ -105,7 +106,7 @@ async function updateEntry<T>(key: string, update: (current: unknown) => T): Pro
 
 /** Cursor pages preserve unregistered keys for the migration classification gate. */
 export async function kvPage(after?: string, limit = 100): Promise<{ entries: Array<{ key: string; value: unknown }>; nextCursor: string | null }> {
-  if (!Number.isInteger(limit) || limit < 1 || limit > 200) throw new Error('无效的迁移分页大小')
+  if (!Number.isInteger(limit) || limit < 1 || limit > 200) throw new Error(tPlatformCore('invalidKvPageSize'))
   const db = await openDb()
   return new Promise((resolve, reject) => {
     const entries: Array<{ key: string; value: unknown }> = []

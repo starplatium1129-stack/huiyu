@@ -8,6 +8,7 @@ import { artworkCharacterIds } from '@/composables/gallery/galleryStorage'
 import { useArtworkViewerSurface } from '@/composables/useArtworkViewerSurface'
 import { useToast } from '@/composables/useToast'
 import { characterParticleTheme } from '@/utils/characterTheme'
+import { tComposablesGallery } from '@/i18n/composablesGallery'
 
 type GestureViewerHost = Pick<ReturnType<typeof useGalleryWorkspace>, 'current' | 'viewerIndex' | 'viewerEl' | 'closeBtn' | 'compareMode'>
 
@@ -153,7 +154,7 @@ export function useGalleryViewController() {
     prefetchViewerImage(item)
     try { await ensureReady?.() }
     catch {
-      if (current()) showToast('作品查看器未能加载，请刷新页面后重试。', 'warning')
+      if (current()) showToast(tComposablesGallery('gvcViewerLoadFailed'), 'warning')
       return
     }
     if (!current()) return

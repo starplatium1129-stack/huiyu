@@ -9,6 +9,7 @@ import { usePromptHistoryStore } from '@/stores/promptHistoryStore'
 import type { HistoryEntry } from '@/types/prompt'
 import { measureImageBlob } from '@/utils/imageThumb'
 import { storeToRefs } from 'pinia'
+import { tComposablesPrompt } from '@/i18n/composablesPrompt'
 
 function artworkOwner(repository: ArtworkRepository, expectedAuthority?: string) {
   const authority = () => {
@@ -17,7 +18,7 @@ function artworkOwner(repository: ArtworkRepository, expectedAuthority?: string)
   }
   const expected = expectedAuthority ?? authority()
   const current = () => repository === artworkRepository && authority() === expected
-  const check = () => { if (!current()) throw new Error('作品库身份已变化，请回到原工作区保存这张图片') }
+  const check = () => { if (!current()) throw new Error(tComposablesPrompt('pahRepoChanged')) }
   return { current, check }
 }
 
@@ -56,10 +57,10 @@ async function persistPromptArtwork(snapshot: ArtworkSaveSnapshot, historyStore:
     try {
       const { useToast } = await import('@/composables/useToast')
       useToast().show(result.cleanup.status === 'identity-pending'
-        ? result.error instanceof Error ? result.error.message : '入册身份尚未写稳，尚未提交；请恢复连接后重试同一张图片。'
+        ? result.error instanceof Error ? result.error.message : tComposablesPrompt('pahIdentityUnsettled')
         : result.cleanup.status === 'upload-pending'
-        ? '图片上传尚未确认，恢复标记已保留。连接恢复后请重试保存同一张图片。'
-        : '保存结果暂时无法确认，原图已保留。请先到作品册核对，再决定是否重新保存。', 'warning')
+        ? tComposablesPrompt('pahUploadUnconfirmed')
+        : tComposablesPrompt('pahSaveUnconfirmed'), 'warning')
     } catch { /* Optional feedback cannot change the persistence outcome. */ }
   }
   return result.ok ? result.entry : null

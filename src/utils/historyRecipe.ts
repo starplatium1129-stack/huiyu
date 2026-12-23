@@ -4,16 +4,17 @@ import { parseOutfitOverride } from './wardrobeContent'
 import { parseReferenceInput, readPromptCastSnapshot } from './promptBuilderPersistence'
 import { normalizeDirectorSources } from './promptPrimitives'
 import { readStoryOrigin } from '@/utils/artworkNavigation'
+import { tUtilsDrawing } from '../i18n/utilsDrawing.ts'
 
 /** Read-only projection for recipe restoration. Never fills or rewrites the stored record. */
 export function parseHistoryRecipe(record: ArtworkRecord) {
   const notes: string[] = []
-  if (record.sketchControl || Array.isArray(record.regions) && record.regions.length) notes.push('原作使用了构图控制；已恢复基础配方，请在图像工具中重新导入草图、设置区域后生成')
+  if (record.sketchControl || Array.isArray(record.regions) && record.regions.length) notes.push(tUtilsDrawing('recipeControlNote'))
   const text = (key: string) => {
     const value = record[key]
     if (value === undefined || value === null) return undefined
     if (typeof value === 'string') return value
-    notes.push(`${key} 格式无效，未恢复`)
+    notes.push(tUtilsDrawing('recipeInvalidField', { key }))
     return undefined
   }
   const number = (key: string) => {
@@ -21,30 +22,30 @@ export function parseHistoryRecipe(record: ArtworkRecord) {
     if (value === undefined || value === null || value === '') return undefined
     const parsed = typeof value === 'number' ? value : typeof value === 'string' && value.trim() ? Number(value) : NaN
     if (Number.isFinite(parsed)) return parsed
-    notes.push(`${key} 格式无效，未恢复`)
+    notes.push(tUtilsDrawing('recipeInvalidField', { key }))
     return undefined
   }
   const boolean = (key: string) => {
     const value = record[key]
     if (value === undefined || value === null) return undefined
     if (typeof value === 'boolean') return value
-    notes.push(`${key} 格式无效，未恢复`)
+    notes.push(tUtilsDrawing('recipeInvalidField', { key }))
     return undefined
   }
   const strings = (key: string): string[] | undefined => {
     const value = record[key]
     if (value === undefined || value === null) return undefined
     if (Array.isArray(value) && value.every(item => typeof item === 'string')) return [...value]
-    notes.push(`${key} 格式无效，未恢复`)
+    notes.push(tUtilsDrawing('recipeInvalidField', { key }))
     return undefined
   }
   const nullableText = (key: string) => record[key] === null ? null : text(key)
   const engine = record.engine
   if (engine !== undefined && engine !== 'sd' && engine !== 'anima' && engine !== 'krea2' && engine !== 'moss-image') {
-    return { ok: false as const, error: `未知引擎 ${String(engine)}，当前草稿已保留` }
+    return { ok: false as const, error: tUtilsDrawing('recipeUnknownEngine', { engine: String(engine) }) }
   }
-  if (record.seed === undefined || record.seed === null) notes.push('未记录种子，无法精确复现')
-  if (!record.prompt) notes.push('未记录完整提示词，无法精确复现')
+  if (record.seed === undefined || record.seed === null) notes.push(tUtilsDrawing('recipeMissingSeed'))
+  if (!record.prompt) notes.push(tUtilsDrawing('recipeMissingPrompt'))
   const recipe = {
     ...readPromptCastSnapshot(record),
     referenceInput: record.referenceInput === undefined ? undefined : parseReferenceInput(record.referenceInput),

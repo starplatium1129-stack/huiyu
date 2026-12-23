@@ -23,6 +23,7 @@ import { observeWindowVisibility } from '@/platform/windowVisibility'
 import { usePolling } from '@/composables/usePolling'
 import { dispatchTransition } from '@/utils/stateMachine'
 import { canAdvanceChatTurn, initialChatTurnState, sameChatTurnOwner, transitionChatTurn, type ChatTurnEvent, type ChatTurnTicket } from './chatTurnState'
+import { tComposablesChat } from '@/i18n/composablesChat'
 
 const connectionMessage = deferredChatText(chatRoomConnectionText)
 
@@ -69,11 +70,11 @@ export function useChatStoryActions(options: StoryActionOptions) {
         ownsOriginal: () => sameChatTurnOwner(ticket.owner, currentOwner()) })
     }, () => {
       acknowledge(false)
-      if (current()) options.notice('另一个聊天窗口正在回复，请等回复结束后再切换剧情。', 'info')
+      if (current()) options.notice(tComposablesChat('otherWindowReplyingSwitchLater'), 'info')
     }).catch(() => {
       failed = true
       if (!acknowledged) acknowledge(false)
-      if (current()) options.notice('剧情操作尚未保存，请保留当前窗口并重试。', 'warning')
+      if (current()) options.notice(tComposablesChat('storyOpNotSavedKeepWindow'), 'warning')
     }).finally(() => {
       if (action?.ticket === ticket) dispatch({ type: failed ? 'fail' : 'finish', ticket }, () => { action = undefined })
     })
@@ -268,14 +269,14 @@ export function useCharacterRoomLifecycle(options: {
       if (isDisposed() || chatMutationBusy.value || activeChar.value !== character || busy.value || !storage.canWrite() || (!chatReady.value && sendOptions.action !== 'generate-from-image') || !(text ?? inputText.value).trim()) { acknowledge(false); return }
       if (textOnlyChatProvider(chatProvider.value, strataVision?.value) && (imageUrl || sendOptions.image) && sendOptions.action !== 'generate-from-image') {
         acknowledge(false)
-        setError('当前聊天模型只接收文字，请用文字描述图片。', 'info')
+        setError(tComposablesChat('modelTextOnlyDescribeImage'), 'info')
         return
       }
-      if (acknowledge(true) === false) { setError('未能接收，请检查连接。'); return }
+      if (acknowledge(true) === false) { setError(tComposablesChat('receiveFailedCheckConn')); return }
       notifyChatPlayback()
       await sendMessage(text, imageUrl, sendOptions)
-    }, () => { acknowledge(false); if (!isDisposed()) setError('另一个聊天窗口正在回复，草稿已保留。请等回复结束，或在那个窗口停止。', 'info') })
-      .catch(() => { if (!acknowledged) acknowledge(false); if (!isDisposed()) setError('本次对话未能完成，请保留当前内容并重试。') })
+    }, () => { acknowledge(false); if (!isDisposed()) setError(tComposablesChat('otherWindowReplyingDraftKept'), 'info') })
+      .catch(() => { if (!acknowledged) acknowledge(false); if (!isDisposed()) setError(tComposablesChat('turnFailedKeepContent')) })
   }
 
   function stopEverything() {
@@ -305,9 +306,9 @@ export function useCharacterRoomLifecycle(options: {
   async function clearAllMemory() {
     if (isDisposed() || chatMutationBusy.value || !storage.canWrite()) return
     const confirmed = await confirmAction({
-      title: '清空本机聊天内容与个人档案？',
-      message: '清除所有当前及退休角色的对话、归档、事实记忆、草稿、个人称呼与备注和本会话语音缓存。保留 API 连接、凭据、外观、音量及行为偏好。已导出的文件和第三方记录不受影响。此操作无法撤销。',
-      confirmLabel: '清空聊天内容',
+      title: tComposablesChat('clearAllChatDataTitle'),
+      message: tComposablesChat('clearAllChatDataMessage'),
+      confirmLabel: tComposablesChat('clearAllChatDataConfirm'),
       danger: true,
       signal: confirmationController.signal,
     })
@@ -328,10 +329,10 @@ export function useCharacterRoomLifecycle(options: {
       if (isDisposed()) return
       resetMemoryState()
       forgetSuperseded()
-      if (result.failed.length) setError(`部分聊天内容未清除（${result.failed.length} 项），请重试清空；已删除内容不会恢复。`, 'warning', 0)
-      else setError('本机聊天内容与个人档案已清空；连接和偏好已保留。', 'info', 5000)
+      if (result.failed.length) setError(tComposablesChat('clearPartialFailed', { count: result.failed.length }), 'warning', 0)
+      else setError(tComposablesChat('clearAllSuccess'), 'info', 5000)
     } catch {
-      if (!isDisposed()) setError('清空未完成，存储不可写或数据版本不兼容；请排除问题后重试。', 'warning', 0)
+      if (!isDisposed()) setError(tComposablesChat('clearIncompleteStorageIssue'), 'warning', 0)
     } finally { resettingChat.value = false }
   }
 

@@ -1,12 +1,12 @@
 <template>
   <div v-if="extension && extension.state !== 'ready'" class="live2d-ext-notice" role="status">
-    <p v-if="extension.state === 'restart-required'" class="live2d-ext-copy">角色包已通过校验。请重启绘遇加载，无需重新下载。</p>
+    <p v-if="extension.state === 'restart-required'" class="live2d-ext-copy">{{ tStageAvatarControls('extRestartRequired') }}</p>
     <template v-else>
       <p class="live2d-ext-copy">
         {{
           extension.state === 'invalid'
-            ? '角色文件缺失或校验未通过。请将匹配的角色包放入以下目录，重启后自动修复：'
-            : '下载角色包后重启绘遇即可自动安装。也可将压缩包放入以下目录：'
+            ? tStageAvatarControls('extInvalid')
+            : tStageAvatarControls('extMissing')
         }}
       </p>
       <code class="live2d-ext-dir">{{ extension.directory }}</code>
@@ -16,10 +16,10 @@
           :href="extension.downloadUrl"
           target="_blank"
           rel="noopener noreferrer"
-        >下载 Live2D 扩展 {{ extension.version }}</a>
+        >{{ tStageAvatarControls('extDownload', { version: extension.version }) }}</a>
         <StudioCopyButton
           class="btn btn-ghost btn-sm"
-          label="复制扩展目录"
+          :label="tStageAvatarControls('extCopyDir')"
           :content-key="extension.directory"
           :action="() => showCopyResult(copyText(extension!.directory))"
         />
@@ -33,6 +33,7 @@ import StudioCopyButton from '@/components/ui/StudioCopyButton.vue'
 import { copyText } from '@/utils/clipboard'
 import { showCopyResult } from '@/composables/useToast'
 import type { Live2DExtensionStatus } from '@/types/api'
+import { tStageAvatarControls } from '@/i18n/stageAvatarControls'
 
 defineProps<{ extension: Live2DExtensionStatus | null }>()
 </script>

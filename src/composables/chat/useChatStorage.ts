@@ -17,6 +17,7 @@ import { createChatNormalizeOptions, createChatStorageState, type ChatMessage, t
 import { useChatArchiveStorage } from './chatArchiveStorage'
 import { createChatHistorySync, clearActiveChatHistories } from './chatHistorySync'
 import { createChatPreferenceSetters } from './chatPreferenceSetters'
+import { tComposablesChat } from '@/i18n/composablesChat'
 export type { ChatMessage, ChatState } from './chatStorageState'
 
 /**
@@ -51,7 +52,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
         pendingPreferences.clear()
         archiveStorage.reset()
         for (const char of characterIds) { state.histories[char] = []; state.conversations[char] = emptyChatConversation(); state.settings.drafts[char] = '' }
-        onError('另一窗口已清空聊天内容；旧操作已停止，请重新输入。')
+        onError(tComposablesChat('otherWindowClearedChat'))
         return false
       }
       readChatPreferences()
@@ -65,7 +66,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
       return true
     } catch {
       writeBlocked.value = true
-      onError('聊天数据版本不兼容或已损坏，原件已保留；请升级或恢复兼容数据后再发送、清空或保存。')
+      onError(tComposablesChat('chatDataIncompatible'))
       return false
     }
   }
@@ -87,7 +88,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
     if (disposed) return
     mergeRemoteIntoState()
     void archiveStorage.refresh().catch(() => {
-      if (!disposed) onError('无法同步另一窗口的聊天归档，现有内容已保留，请稍后重试。')
+      if (!disposed) onError(tComposablesChat('syncArchiveOtherWindowFailed'))
     })
   }
   const stopHistory = historySource.subscribe(() => { if (!disposed) mergeRemoteIntoState() })
@@ -143,26 +144,26 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
   function savePreferences(patch: Partial<ChatPreferences>) {
     if (writeBlocked.value || resetRevision !== chatResetRevision() && !canWrite()) return null
     try { return preferences.save(patch, !neverConfigured.value, JSON.parse(connectionSnapshot || '{}').apiSettingsRevision || '') }
-    catch (error) { onError(error instanceof Error ? error.message : '聊天偏好尚未保存'); return null }
+    catch (error) { onError(error instanceof Error ? error.message : tComposablesChat('chatPrefsNotSaved')); return null }
   }
 
   async function load() {
     try { await chatProfile.loadHistory() }
-    catch (error) { if (!disposed) onError(error instanceof Error ? error.message : '聊天记录尚未加载，请重试。'); return }
+    catch (error) { if (!disposed) onError(error instanceof Error ? error.message : tComposablesChat('chatHistoryNotLoaded')); return }
     if (disposed || !canWrite()) return
     const revision = ++credentialRevision
     let stored: unknown, raw: unknown
     try {
       stored = historySource.token()
     } catch {
-      onError('无法读取本地聊天记录，请检查浏览器存储权限。')
+      onError(tComposablesChat('cannotReadLocalChatHistory'))
       return
     }
     try {
       raw = stored ? historySource.decode(stored) : {}
     } catch {
       writeBlocked.value = true
-      onError('本地聊天记录损坏，原件已保留，无法安全修改。')
+      onError(tComposablesChat('localChatHistoryCorrupted'))
       return
     }
     const loading = ++credentialLoad; credentialsLoading.value = true
@@ -206,7 +207,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
       }
         if (!await saveArchive()) throw new Error('Archive commit failed')
         if (stored && hasOverflow) writeHistory()
-      } catch { onError('无法读取聊天归档，请检查浏览器存储权限。') }
+      } catch { onError(tComposablesChat('cannotReadChatArchive')) }
       const endpoint = state.settings.apiBaseUrl
       try {
         await credentials.load(endpoint, pendingLegacyKey, {
@@ -225,10 +226,10 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
           },
         })
       } catch {
-        onError('安全凭据暂不可用，原配置已保留，请稍后重新加载或保存配置。')
+        onError(tComposablesChat('secureCredsUnavailable'))
       }
     } catch {
-      onError('浏览器存储不可用或空间不足，聊天记录保留在当前会话中，暂时无法保存。')
+      onError(tComposablesChat('storageQuotaChatHistory'))
     } finally { if (loading === credentialLoad) credentialsLoading.value = false }
   }
 
@@ -248,7 +249,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
       chatProfile.writePreference(key, value)
       pendingPreferences.delete(key)
     } catch {
-      onError('浏览器存储空间不足，聊天草稿或偏好暂时无法保存。')
+      onError(tComposablesChat('storageQuotaDraftPrefs'))
     }
   }
 
@@ -269,7 +270,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
       saveFailed = false; return written
     } catch {
       saveFailed = true
-      onError('浏览器存储空间不足，本轮聊天可能无法长期保存。')
+      onError(tComposablesChat('storageQuotaTurn'))
     }
   }
 
@@ -304,7 +305,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
     return true
   }
   async function setApiSettings(settings: { baseUrl: string; model: string; apiKey: string }, intent: 'user' | 'model' = 'user') {
-    if (!canWrite()) throw new Error('聊天配置受版本保护，无法安全修改。')
+    if (!canWrite()) throw new Error(tComposablesChat('chatConfigVersionProtected'))
     const endpoint = String(settings.baseUrl || '').trim().slice(0, 500)
     const secret = String(settings.apiKey || '').trim().slice(0, 1000)
     const revision = intent === 'user' ? ++credentialRevision : credentialRevision
@@ -321,7 +322,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
         state.settings.apiModel = String(settings.model || '').trim().slice(0, 200)
         written = savePreferences({ apiBaseUrl: endpoint, apiModel: state.settings.apiModel, apiConfiguredByUser: !neverConfigured.value,
           apiSettingsRevision: intent === 'user' ? crypto.randomUUID() : readConnection().apiSettingsRevision })
-        if (!written) throw new Error('聊天配置保存失败，请重试。')
+        if (!written) throw new Error(tComposablesChat('chatConfigSaveFailed'))
         connectionSnapshot = JSON.stringify(readConnection())
       }
       if (intent === 'model') await credentials.load(endpoint, '', { isCurrent: () => false, commit })
@@ -355,14 +356,14 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
   }
   /** 导入归档 JSON：合并去重后落盘，返回导入条数。 */
   async function importArchiveJson(textValue: string, isCurrent: () => boolean = () => true): Promise<number> {
-    if (!isCurrent() || !canWrite()) throw new Error('聊天归档受版本保护，无法安全修改。')
+    if (!isCurrent() || !canWrite()) throw new Error(tComposablesChat('chatArchiveVersionProtectedEdit'))
     const revision = resetRevision, current = () => !disposed && isCurrent() && revision === chatResetRevision()
     const { importChatArchive } = await import('./chatArchiveActions')
     return importChatArchive(textValue, characterIds, state, { current, canWrite, archiveStorage, saveArchive, save })
   }
   /** 把该角色归档并回当前对话；返回并入条数。 */
   async function restoreFromArchive(char = state.active, isCurrent: () => boolean = () => true): Promise<number> {
-    if (!canWrite()) throw new Error('聊天归档受版本保护，无法安全恢复。')
+    if (!canWrite()) throw new Error(tComposablesChat('chatArchiveVersionProtectedRestore'))
     if (!characterIds.includes(char)) return 0
     const branch = branchStorage.branchId(char), selection = state.conversations[char].selectionRevision
     const revision = state.historiesRevisions[char] ?? state.historiesRevision
@@ -371,7 +372,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
     const current = () => !disposed && isCurrent() && reset === chatResetRevision() && runtime === chatProfile.active()
       && branch === branchStorage.branchId(char) && selection === state.conversations[char].selectionRevision
       && revision === (state.historiesRevisions[char] ?? state.historiesRevision)
-    if (!current() || !canWrite()) throw new Error('当前剧情或聊天资料已变化，请重新并入归档。')
+    if (!current() || !canWrite()) throw new Error(tComposablesChat('storyChangedReimportArchive'))
     const { restoreChatArchive } = await import('./chatArchiveActions')
     return restoreChatArchive({
       current,

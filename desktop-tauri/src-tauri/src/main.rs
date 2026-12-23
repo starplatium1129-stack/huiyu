@@ -11,6 +11,7 @@ mod credentials;
 mod gateway;
 mod gateway_monitor;
 mod diagnostics;
+mod i18n;
 mod mutex;
 mod live2d_overlay;
 mod live2d_renderer;
@@ -133,6 +134,7 @@ fn main() {
             bridge::get_state,
             bridge::get_startup_mode,
             bridge::set_startup_mode,
+            bridge::set_ui_locale,
             desktop_shell::desktop_shell_preferences,
             desktop_shell::desktop_shell_set_preferences,
             desktop_shell::desktop_shell_autostart,
@@ -346,14 +348,32 @@ fn main() {
                             return;
                         }
                         use tauri_plugin_dialog::DialogExt;
-                        handle.dialog().message(format!(
-                            "本地网关未能启动，桌宠和画室暂时无法打开。请重新安装修复版；后台会继续尝试恢复。\n\n诊断日志：{}\n\n{}",
-                            s.paths.desktop_log.display(), e
-                        )).title("绘遇 · 启动未完成").show(|_| {});
+                        let msg = match crate::i18n::current_ui_locale() {
+                            crate::i18n::UiLocale::En => format!(
+                                "The local gateway failed to start, so Companion and Studio cannot open right now. Please reinstall the repair build; recovery will continue in the background.\n\nDiagnostic log: {}\n\n{}",
+                                s.paths.desktop_log.display(), e
+                            ),
+                            crate::i18n::UiLocale::Ja => format!(
+                                "ローカルゲートウェイを起動できなかったため、コンパニオンとスタジオを開けません。修復版を再インストールしてください。バックグラウンドで復旧を継続します。\n\n診断ログ: {}\n\n{}",
+                                s.paths.desktop_log.display(), e
+                            ),
+                            crate::i18n::UiLocale::ZhCn => format!(
+                                "本地网关未能启动，桌宠和画室暂时无法打开。请重新安装修复版；后台会继续尝试恢复。\n\n诊断日志：{}\n\n{}",
+                                s.paths.desktop_log.display(), e
+                            ),
+                        };
+                        handle.dialog().message(msg).title(crate::i18n::tr(
+                            "绘遇 · 启动未完成",
+                            "HUIYU · Startup Incomplete",
+                            "HUIYU · 起動未完了",
+                        )).show(|_| {});
                     }
                 }
             });
 
+            if let Some(locale) = atelier_boot::offline_ui_locale(&state.paths.config_root, &state.paths.source_profile_id, state.bundled_ui) {
+                i18n::set_ui_locale(locale);
+            }
             desktop_shell::initialize(app.handle());
             let _ = tray::create_tray(app.handle());
             if ui_entry::bundled(app.handle()) { main_shared::dispatch_startup(app.handle(), ""); }

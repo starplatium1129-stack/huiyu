@@ -2,6 +2,8 @@ import type { Scene } from '@/types/scene'
 import type { LoraMeta } from '../types/prompt'
 import type { PromptTagSource } from './promptTagDictionary'
 import type { CharacterLora } from '@/types/character'
+import { tUtilsDrawing } from '../i18n/utilsDrawing.ts'
+import { tShellUtils } from '../i18n/shellUtils.ts'
 
 interface PromptCharacter {
   id: string
@@ -60,14 +62,14 @@ function tag(value: unknown): value is PromptTagSource {
 
 /** Preserve valid records and extensions. Invalid catalogs must never look successfully empty. */
 function catalog<T>(value: unknown, label: string, guard: (item: unknown) => item is T): T[] {
-  if (!Array.isArray(value)) throw new Error(`${label} 必须是数组`)
+  if (!Array.isArray(value)) throw new Error(tShellUtils('errMustBeArray', { label }))
   return value.map((item: unknown, index) => {
-    if (!guard(item)) throw new Error(`${label} 第 ${index + 1} 条字段无效`)
+    if (!guard(item)) throw new Error(tUtilsDrawing('errInvalidItemFields', { label, index: index + 1 }))
     return item
   })
 }
 
-export const parsePromptScenes = (value: unknown) => catalog(value, '工作台场景', scene)
+export const parsePromptScenes = (value: unknown) => catalog(value, tUtilsDrawing('catalogPromptScenes'), scene)
 export function parsePromptCharacters(value: unknown): PromptCharacter[] {
   const projected = Array.isArray(value) ? value.map(item => {
     // Popular profiles describe a LoRA; they do not supply executable weights.
@@ -76,7 +78,7 @@ export function parsePromptCharacters(value: unknown): PromptCharacter[] {
     const { lora: metadata, ...rest } = item
     return { ...rest, profileLora: metadata }
   }) : value
-  return catalog(projected, '工作台角色', character)
+  return catalog(projected, tUtilsDrawing('catalogPromptCharacters'), character)
 }
-export const parsePromptLoras = (value: unknown) => catalog(value, '工作台 LoRA', lora)
-export const parsePromptTags = (value: unknown) => catalog(value, '工作台词条', tag).filter(tag => tag.status !== 'retired')
+export const parsePromptLoras = (value: unknown) => catalog(value, tUtilsDrawing('catalogPromptLoras'), lora)
+export const parsePromptTags = (value: unknown) => catalog(value, tUtilsDrawing('catalogPromptTags'), tag).filter(tag => tag.status !== 'retired')

@@ -3,6 +3,7 @@ import { captureAnimaArtworkInput } from '@/application/artwork/animaArtworkInpu
 import { runtimeFetch } from '@/platform/runtimeUrl'
 import { useTempResult, type TempResultDeps } from './useTempResult'
 import { snapshotResult, useCompareSnapshots, type CompareSide, type ResultSnapshot } from './usePromptResultActions'
+import { tComposablesPrompt } from '@/i18n/composablesPrompt'
 
 export function usePromptResults(deps: TempResultDeps & { sdSize: Ref<string> }) {
     const { pb, displayResultUrl, drawEngine, patchAnimaState } = deps
@@ -34,15 +35,15 @@ export function usePromptResults(deps: TempResultDeps & { sdSize: Ref<string> })
         }
         const archive = snap.archive;
         if (!archive || archive.kind === 'moss') {
-            pb.flash('该画面缺少完整生成记录，可先下载原图');
+            pb.flash(tComposablesPrompt('ndMissingGenRecord'));
             return;
         }
         compareSaving.value = { ...compareSaving.value, [side]: true };
         try {
             const response = await runtimeFetch(snap.url, { cache: 'no-store' });
-            if (!response.ok) throw new Error('无法读取对比画面');
+            if (!response.ok) throw new Error(tComposablesPrompt('ndCompareReadFailed'));
             const blob = await response.blob();
-            if (!blob.size) throw new Error('对比画面数据已失效');
+            if (!blob.size) throw new Error(tComposablesPrompt('ndCompareDataExpired'));
             const input = archive.kind === 'anima'
                 ? captureAnimaArtworkInput({ blob, metadata: archive.metadata }, archive.context,
                     { story: archive.story, scene: archive.scene }, archive.taskId)
@@ -51,20 +52,20 @@ export function usePromptResults(deps: TempResultDeps & { sdSize: Ref<string> })
             try {
                 saved = await pb.commitHistoryEntry(input);
             } catch {
-                if (!input.taskId) throw new Error('入册未成功');
+                if (!input.taskId) throw new Error(tComposablesPrompt('prArchiveFailed'));
             }
             if (!saved && input.taskId) {
                 saved = await pb.commitHistoryEntry({ ...input, taskId: undefined });
             }
             if (!saved) {
-                pb.flash('入册未成功，请重试或下载原图');
+                pb.flash(tComposablesPrompt('ndArchiveFailedRetry'));
                 return;
             }
             compare.markSideArchived(side, saved.id);
-            pb.flash(side === 'previous' ? '「上一张」已存入本地作品册' : '「当前画面」已存入本地作品册');
+            pb.flash(side === 'previous' ? tComposablesPrompt('prPrevSavedLocal') : tComposablesPrompt('prCurrentSavedLocal'));
         } catch (error) {
             console.warn('[compare-save]', error);
-            pb.flash('入册未成功，请重试或下载原图');
+            pb.flash(tComposablesPrompt('ndArchiveFailedRetry'));
         } finally {
             compareSaving.value = { ...compareSaving.value, [side]: false };
         }
@@ -79,7 +80,7 @@ export function usePromptResults(deps: TempResultDeps & { sdSize: Ref<string> })
             pb.sdParams.seedLock = true;
             pb.markParamTouched('seed');
         }
-        pb.flash(`已锁定${side === 'previous' ? '上一张' : '当前'}种子 ${normalized}`);
+        pb.flash(side === 'previous' ? tComposablesPrompt('ndLockedPrevSeed', { seed: normalized }) : tComposablesPrompt('ndLockedCurrentSeed', { seed: normalized }));
     }
     return { compare, tempResultTools, compareSaving, saveCompareSnapshot, applyCompareSeed }
 }

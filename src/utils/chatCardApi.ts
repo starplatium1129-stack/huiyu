@@ -1,6 +1,7 @@
 import { runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { isLocalStudioHost } from '../platform/desktop/hostApi'
 import type { ChatCard } from './chatCards'
+import { tUtilsChatCompanion } from '../i18n/utilsChatCompanion.ts'
 
 let owner: string | undefined
 let pending: Promise<Record<string, unknown>[]> | undefined
@@ -18,9 +19,9 @@ export function loadChatCharacterProfiles(force = false) {
     const fetchRows = (file: string) => runtimeFetch(`/data/${file}`, { signal, cache: 'no-cache' })
     let response = await fetchRows(isLocalStudioHost() ? 'character-chat.json' : 'characters.json')
     if (response.status === 404 && isLocalStudioHost()) response = await fetchRows('characters.json')
-    if (!response.ok) throw new Error('聊天角色资料暂不可用')
+    if (!response.ok) throw new Error(tUtilsChatCompanion('chatCharProfileUnavailable'))
     const rows: unknown = await response.json()
-    if (!Array.isArray(rows)) throw new Error('聊天角色资料格式错误')
+    if (!Array.isArray(rows)) throw new Error(tUtilsChatCompanion('chatCharProfileInvalidFormat'))
     return rows.filter((row): row is Record<string, unknown> => !!row && typeof row === 'object' && typeof row.id === 'string')
   }
   const current = read().catch(error => {
@@ -138,7 +139,7 @@ async function readApiError(response: Response, fallback: string): Promise<strin
 
 export async function listChatCardSummaries(signal?: AbortSignal): Promise<ChatCard[]> {
   const response = await runtimeFetch('/api/chat/cards', { cache: 'no-store', signal })
-  if (!response.ok) throw new Error(await readApiError(response, '读取角色卡列表失败'))
+  if (!response.ok) throw new Error(await readApiError(response, tUtilsChatCompanion('fetchCardListFailed')))
   const data = await response.json() as { cards?: ChatCard[] }
   return Array.isArray(data.cards) ? data.cards : []
 }
@@ -148,7 +149,7 @@ export async function fetchChatCardDetail(id: string, signal?: AbortSignal): Pro
     cache: 'no-store',
     signal,
   })
-  if (!response.ok) throw new Error(await readApiError(response, '读取角色卡详情失败'))
+  if (!response.ok) throw new Error(await readApiError(response, tUtilsChatCompanion('fetchCardDetailFailed')))
   return await response.json() as ChatCardDetail
 }
 
@@ -180,7 +181,7 @@ export async function createChatCard(
     ...request,
     signal,
   })
-  if (!response.ok) throw new Error(await readApiError(response, '创建角色卡失败'))
+  if (!response.ok) throw new Error(await readApiError(response, tUtilsChatCompanion('createCardFailed')))
   const data = await response.json() as { card: ChatCard }
   return data.card
 }
@@ -196,7 +197,7 @@ export async function updateChatCard(
     ...request,
     signal: options?.signal,
   })
-  if (!response.ok) throw new Error(await readApiError(response, '保存角色卡失败'))
+  if (!response.ok) throw new Error(await readApiError(response, tUtilsChatCompanion('saveCardFailed')))
   const data = await response.json() as { card: ChatCard }
   return data.card
 }
@@ -209,22 +210,22 @@ export async function deleteChatCard(
     method: 'DELETE',
     signal,
   })
-  if (!response.ok) throw new Error(await readApiError(response, '删除角色卡失败'))
+  if (!response.ok) throw new Error(await readApiError(response, tUtilsChatCompanion('deleteCardFailed')))
   const data = await response.json() as { restoredCatalog?: boolean }
   return { restoredCatalog: Boolean(data.restoredCatalog) }
 }
 
 export async function fetchChatCardExport(id: string, format: 'json' | 'png', signal?: AbortSignal): Promise<Blob> {
   const response = await runtimeFetch(`/api/chat/cards/${encodeURIComponent(id)}/export?format=${format}`, { signal })
-  if (!response.ok) throw new Error(await readApiError(response, '导出角色卡失败'))
+  if (!response.ok) throw new Error(await readApiError(response, tUtilsChatCompanion('exportCardFailed')))
   return response.blob()
 }
 
 export async function fetchVoiceOptions(signal?: AbortSignal): Promise<VoiceOption[]> {
   const defaults = new Map<string, string>([
-    ['nene', '绫地宁宁（内置）'],
-    ['natsume', '四季夏目（内置）'],
-    ['roxy', '洛琪希'],
+    ['nene', tUtilsChatCompanion('voiceBuiltinNene')],
+    ['natsume', tUtilsChatCompanion('voiceBuiltinNatsume')],
+    ['roxy', tUtilsChatCompanion('voiceRoxy')],
   ])
   try {
     const response = await runtimeFetch('/api/tts-status?scope=room', { cache: 'no-store', signal })

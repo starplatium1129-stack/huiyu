@@ -16,6 +16,7 @@
   <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-1b1f2a?style=flat-square" alt="Windows 10/11 x64">
   <img src="https://img.shields.io/badge/Stack-Tauri%202%20%C2%B7%20Rust%20%C2%B7%20Vue%203-262230?style=flat-square" alt="Tauri 2 · Rust · Vue 3">
   <img src="https://img.shields.io/badge/Runtime-Zero--Python%20Native-3a2835?style=flat-square&color=c46d86" alt="Zero-Python Native">
+  <img src="https://img.shields.io/badge/Languages-%E4%B8%AD%E6%96%87%20%C2%B7%20EN%20%C2%B7%20%E6%97%A5%E6%9C%AC%E8%AA%9E-1f2a38?style=flat-square" alt="Trilingual UI: Chinese, English, Japanese">
   <img src="https://img.shields.io/badge/License-MIT%20%2F%20AGPL--3.0-1b1f2a?style=flat-square" alt="License MIT / AGPL-3.0">
 </p>
 
@@ -42,7 +43,7 @@
 
 ## Why HUIYU?
 
-General-purpose image generators start from raw prompts or node graphs. Character chat apps start from cards and dialogue. **HUIYU unites both into one cohesive desktop atelier** so the same cast flows naturally across illustrations, Live2D conversations, and storyboard short films.
+General-purpose image generators start from raw prompts or node graphs. Character chat apps start from cards and dialogue. **HUIYU unites both into one cohesive desktop atelier** — fully localized in **Chinese, English, and Japanese** across the studio, native tray/windows, and installer — so the same cast flows naturally across illustrations, Live2D conversations, and storyboard short films.
 
 <table>
   <tr>
@@ -65,7 +66,7 @@ General-purpose image generators start from raw prompts or node graphs. Characte
 
 ## Three Themes, One Click
 
-Switch visual moods anytime — from translucent **Liquid Glass**, to bold halftone **Indie Manga**, to zero-blur hand-painted **Terraria Pixel Adventure** crafted for smooth 60 FPS even on integrated GPUs.
+Switch visual moods anytime — from refined **Liquid Glass** with WebGL2 refraction and 120Hz spring motion, to bold halftone **Indie Manga**, to zero-blur hand-painted **Terraria Pixel Adventure** crafted for smooth 60 FPS even on integrated GPUs.
 
 <table>
   <tr>
@@ -113,7 +114,7 @@ Switch visual moods anytime — from translucent **Liquid Glass**, to bold halft
 
 ### <img src="docs/images/icons/character.svg" width="20" alt=""> &nbsp;01 · Cast the Scene
 
-Browse **310+ characters** across series bookshelves, open a profile for portraits and backstory, and pick from **3,800+ scene blueprints**. Scene mode recommends balanced framing and parameters; Expert mode unlocks artist styles, prompt editing, and masked outfit swaps.
+Browse **319+ characters** across series bookshelves, open a profile for portraits and backstory, and pick from **3,880 candid, outfit-agnostic scene blueprints** (balanced across landscape &amp; portrait framing with MOSS spatial prop anchors). Scene mode recommends balanced framing and parameters; Expert mode unlocks artist styles, custom Anima checkpoints &amp; LoRAs (with automatic architecture detection), prompt editing, and masked outfit swaps.
 
 <table>
   <tr>
@@ -147,11 +148,11 @@ More views: [Series Bookshelf](docs/images/software-preview/character-library.jp
   </tr>
 </table>
 
-For longer interactive fiction, the [Tavern Workbench](docs/guides/tavern-workbench.md) supports Tavern V2 cards (JSON / PNG), lorebooks, persona switching, and rolling summaries. The desktop companion also adds a frameless Live2D pet with native screen-awareness.
+For longer interactive fiction, the [Tavern Workbench](docs/guides/tavern-workbench.md) supports Tavern V2 cards (JSON / PNG), lorebooks, persona switching, and rolling summaries. The desktop companion also adds a frameless Live2D pet with stealth-aware native screen watching.
 
 ### <img src="docs/images/icons/gallery.svg" width="20" alt=""> &nbsp;03 · Keep Every Recipe for Tomorrow
 
-Organize creations by character or album and inspect originals in the 3D coverflow viewer. Want to revisit the same station at dawn? Load the saved recipe, adjust the lighting, and compare changes with **Recipe Check** — loading a recipe never triggers an accidental render.
+Organize creations by character or album, export selections in one click via **batch ZIP download**, and inspect originals in the 3D coverflow viewer. Want to revisit the same station at dawn? Load the saved recipe, adjust the lighting, and compare changes with **Recipe Check** — loading a recipe never triggers an accidental render.
 
 <table>
   <tr>
@@ -170,9 +171,9 @@ Organize creations by character or album and inspect originals in the 3D coverfl
 
 ## Quick Start
 
-**No Node.js, Rust, or Python required for the desktop app.** The Windows installer bundles character thumbnails and native engines; model weights download on demand in the Control Room. Local artwork and downloaded packs work completely offline.
+**No Node.js, Rust, or Python required for the desktop app.** The compact **~41 MiB** Windows installer supports **Chinese, English, and Japanese** out of the box and bundles native engines plus character thumbnails; model weights and HD packs download on demand in the Control Room. Local artwork and downloaded packs work completely offline.
 
-1. **Install HUIYU** — Grab the `_x64-full-setup.exe` installer from [Windows Releases](https://github.com/starplatium1129-stack/huiyu/releases/latest) (existing users can use the compact upgrade package).
+1. **Install HUIYU** — Grab the `_x64-full-setup.exe` installer from [Windows Releases](https://github.com/starplatium1129-stack/huiyu/releases/latest) (existing `0.1.0+` users can update in-app or use `_x64-upgrade-setup.exe`).
 2. **Prepare an Engine** — Follow the [First-Run Guide](docs/guides/minimal-first-run.md) to pick an AI workspace and set up the native Anima Base v1.0 pack — or connect to [another HUIYU PC](docs/guides/independent-inference.md#在另一台绘遇上使用原生绘图) or an existing ComfyUI server.
 3. **Draw Your First Scene** — Open **Inspiration**, choose a card, click **Draw this scene**, and generate. Your result and full recipe appear automatically in **My Artwork**.
 
@@ -208,9 +209,9 @@ Low on VRAM? Compose characters and scenes on a thin laptop, then offload render
 
 | Domain | Supported Engines &amp; Capabilities |
 | :--- | :--- |
-| **Drawing** | **Anima** (native zero-Python CUDA), **Krea 2**, **Qwen-Image 2.1**, **MOSS** |
+| **Drawing** | **Anima** (native zero-Python CUDA, custom models &amp; LoRAs, hot-swap pool, unified VRAM reclamation), **Krea 2**, **Qwen-Image 2.1**, **MOSS** |
 | **Video &amp; Storyboard** | **MiniMax H3** (native), **Wan 2.2** (5B / 14B), **HunyuanVideo 1.5**, **LTX-2.3 / 2.5**, **Kandinsky 6**, **Wan-Animate-2**, **LongCat** |
-| **Chat &amp; Voice** | **llama.cpp (GGUF)**, **Ollama**, OpenAI-compatible APIs · Native **Irodori-TTS** (expressive JA), **VoxCPM2** (native CUDA), **GPT-SoVITS** |
+| **Chat &amp; Voice** | **llama.cpp (GGUF)**, **Ollama**, OpenAI-compatible APIs · Native **Irodori-TTS** (zero-Python Vulkan expressive JA), **VoxCPM2** (native CUDA), **GPT-SoVITS** |
 | **Image Tools** | Local **PixAI** reverse-prompt tagging, **MangaScreen** halftones &amp; line art, **Remacri** / **UltraSharp** upscaling |
 
 <details>
@@ -218,7 +219,7 @@ Low on VRAM? Compose characters and scenes on a thin laptop, then offload render
 
 <br>
 
-- **Anima checkpoints:** Base 1.0, Aesthetic 1.1, Yume 1.0, MiaoMiao 1.2, MiaoMiao Harem 1.6, and 2.9B.
+- **Anima checkpoints:** Base 1.0, Aesthetic 1.1, Yume 1.0, MiaoMiao 1.2, MiaoMiao Harem 1.6, 2.9B, plus custom user-registered checkpoints &amp; LoRAs with automatic weight-header compatibility probing.
 - **Character LoRAs:** Author-trained Anima v21 LoRAs for Ayachi Nene and Shiki Natsume, plus the Endfield character collection.
 - **Legacy note:** SD and WAI no longer accept new generations; historical tasks and artworks remain viewable.
 
@@ -267,6 +268,7 @@ HUIYU is a personal, non-commercial hobby project shared with friends, with no a
 
 <p align="center">
   <a href="docs/INDEX.md">Documentation</a> &nbsp;·&nbsp;
-  <a href="https://github.com/starplatium1129-stack/huiyu/releases">Release Notes</a> &nbsp;·&nbsp;
+  <a href="docs/releases/v0.2.0.md">v0.2.0 Release Notes</a> &nbsp;·&nbsp;
+  <a href="https://github.com/starplatium1129-stack/huiyu/releases">All Releases</a> &nbsp;·&nbsp;
   <a href="https://github.com/starplatium1129-stack/huiyu/issues">Report an Issue</a>
 </p>

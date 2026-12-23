@@ -15,6 +15,7 @@ import { readRecent } from '@/utils/sceneUX'
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import type { ShowcaseEntry } from '@/utils/showcaseManifest'
 import { readShowcaseDetails, readShowcaseEntries } from './scene/useShowcaseAssets'
+import { tComposablesRoot } from '@/i18n/composablesRoot'
 
 // Seed returning cards only after the repository has confirmed their current IDs.
 // The three bounded strings need no Blob URL lease while the home page is closed.
@@ -331,7 +332,7 @@ export function useHomeSceneHighlights(enabled: () => boolean) {
         await Promise.all(ids.map(async id => {
           if (records.has(id)) return
           const scene = known.get(id) ?? (await catalogApi.record('scene', id, undefined, signal)).record.data
-          if (!homeScene(scene) || scene.id !== id) throw new Error(`场景 ${id} 暂不可用`)
+          if (!homeScene(scene) || scene.id !== id) throw new Error(tComposablesRoot('haSceneUnavailable', { id }))
           if (current()) records.set(id, structuredClone(toRaw(scene)))
         }))
         if (!current()) return
@@ -369,7 +370,7 @@ export function useHomeSceneHighlights(enabled: () => boolean) {
           samplesRequest,
         ])
         if (!current()) return
-        if (!Array.isArray(index.orderedIds) || !index.orderedIds.every(id => typeof id === 'string')) throw new Error('场景索引不可用')
+        if (!Array.isArray(index.orderedIds) || !index.orderedIds.every(id => typeof id === 'string')) throw new Error(tComposablesRoot('haIndexUnavailable'))
         snapshot.metadata = { curation, index }
       }
       await samplesRequest

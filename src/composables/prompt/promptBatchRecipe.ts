@@ -46,6 +46,7 @@ import type { BatchDrawRunnerInput, BatchTargetItem, BatchDrawPlan } from '../ge
 import type { RuntimeImageBatchInput } from '@/api/runtimeTasks'
 import type { usePromptBuilderStore } from '@/stores/promptBuilderStore'
 import { withoutSuppressedOutfitTags } from '@/utils/outfitReplacement'
+import { tComposablesPrompt } from '@/i18n/composablesPrompt'
 
 type HistoryInput = Parameters<ReturnType<typeof usePromptBuilderStore>['commitHistoryEntry']>[0]
 type HistorySnapshot = Omit<HistoryInput, 'blob'>
@@ -90,7 +91,7 @@ export function readPreparedBatch(value: unknown): PreparedBatchImage | null {
 export function runtimeBatchInput(plan: BatchDrawPlan): RuntimeImageBatchInput {
   return { ...plan, jobs: plan.jobs.map(job => {
     const prepared = readPreparedBatch(job.snapshot)
-    if (!prepared || prepared.engine === 'sd' || job.status !== 'pending') throw new Error('批次中有不可执行的配方，请调整后重新开始')
+    if (!prepared || prepared.engine === 'sd' || job.status !== 'pending') throw new Error(tComposablesPrompt('pbrUnexecutableRecipe'))
     return { ...job, taskInput: animaRequestPayload(prepared.request) }
   }) }
 }
@@ -227,7 +228,7 @@ export function createPromptBatchRecipe(input: PromptBatchRecipeInput, selection
       const selected = !blueprint && pb.subject.kind === 'popular' && pb.subject.characterId === pop.id
         ? findOutfit(pop, pb.subject.outfitId) : null
       const outfit = (blueprint?.outfitId ? findOutfit(pop, blueprint.outfitId) : null) || selected || defaultOutfit(pop)
-      if (!outfit) throw new Error('目标角色没有可用服装')
+      if (!outfit) throw new Error(tComposablesPrompt('pbrNoOutfit'))
       const outfitExplicit = Boolean(selected && pb.subject.kind === 'popular'
         && (pb.subject.outfitExplicit ?? selected.id !== defaultOutfit(pop)?.id))
       const outfitOverride = detectOutfitOverrideFromContext()?.filter(tag => !/^(?:nene|natsume)_/i.test(tag)) || null
@@ -330,8 +331,8 @@ export function createPromptBatchRecipe(input: PromptBatchRecipeInput, selection
         style: { emotion: [...pb.selections.emotion], shot, lighting, composition, colorMood, directorSources } })
       return result.prompt
     }
-    if (target.kind === 'character') throw new Error('目标角色已不可用')
-    throw new Error('场景蓝图缺少有效的角色绑定')
+    if (target.kind === 'character') throw new Error(tComposablesPrompt('pbrTargetUnavailable'))
+    throw new Error(tComposablesPrompt('pbrBlueprintMissingChar'))
   }
 
   function batchSceneProse(blueprint: SceneBlueprint | undefined): string {
@@ -341,7 +342,7 @@ export function createPromptBatchRecipe(input: PromptBatchRecipeInput, selection
   }
   function prepareBatchAnima(input: BatchDrawRunnerInput): PreparedBatchImage {
     const prompt = buildTargetPrompt(input)
-    if (!prompt) throw new Error('出图描述或角色配置为空')
+    if (!prompt) throw new Error(tComposablesPrompt('pbrEmptyPromptOrChar'))
     const target = input.scene
     const charInfo = resolveTargetCharacter(target)
     const isTargetPopular = charInfo?.kind === 'popular'
@@ -442,13 +443,13 @@ export function createPromptBatchRecipe(input: PromptBatchRecipeInput, selection
       ? blueprints.find(item => item.id === (pb.subject.kind === 'popular' ? pb.subject.blueprintId : null)) : null
     const intent = sourcePlan?.scene?.compositionIntent || sourceBlueprint?.compositionIntent
     if (intent && intent !== 'single')
-      throw new Error('这个场景包含多人或分镜关系，请使用「按场景蓝图」保留原构图。')
+      throw new Error(tComposablesPrompt('pbrMultiCharUseBlueprint'))
     for (const id of ids) {
       if (id === sourceId) continue
       const target = findPopularCharacter(popularChars, id)
       const traits = target ? [...target.identityTokens, ...target.exactTokens] : tokenize(CHAR_PROMPT[id] || '')
       const references = roamingIdentityReferences(roamingContent.caption, names, traits)
-      if (references.length) throw new Error(`画面描述中的 ${references.slice(0, 3).join('、')} 仍指向原角色。请填写适用于所选角色的通用画面描述后重试。`)
+      if (references.length) throw new Error(tComposablesPrompt('pbrStillRefsOriginalChar', { refs: references.slice(0, 3).join(', ') }))
     }
 
     return ids.map(id => {
@@ -465,12 +466,12 @@ export function createPromptBatchRecipe(input: PromptBatchRecipeInput, selection
         }
       }
       if (id === 'nene' || id === 'natsume') {
-        const name = id === 'nene' ? '绫地宁宁' : '四季夏目'
+        const name = id === 'nene' ? tComposablesPrompt('pbrCharNene') : tComposablesPrompt('pbrCharNatsume')
         return {
           id,
           characterId: id,
           title: name,
-          subtitle: '星光咖啡馆与死神之蝶',
+          subtitle: tComposablesPrompt('pbrSeriesStella'),
           avatarUrl: popularPortraitSrc(id),
           prose: basePrompt,
           kind: 'character',

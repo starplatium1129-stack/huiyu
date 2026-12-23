@@ -1,4 +1,5 @@
 import { hostApi, invokeHost } from './hostApi'
+import { tPlatformRuntime } from '../../i18n/platformRuntime'
 import { desktopRuntimeIdentity, getDesktopRuntime, getDesktopWindowRole } from './runtime'
 
 export function hasNativeStudioVideoSave(): boolean {
@@ -19,11 +20,11 @@ export async function saveStudioVideo(
   signal: AbortSignal, progress: (completed: number, total: number) => void,
 ): Promise<boolean> {
   const state = getDesktopRuntime(), workspace = state.bootstrap?.runtime?.workspace
-  if (state.connection !== 'ready' || !workspace) throw new Error('工作区未连接，请重新打开成片。')
+  if (state.connection !== 'ready' || !workspace) throw new Error(tPlatformRuntime('svDisconnected'))
   const identity = desktopRuntimeIdentity(), operationId = crypto.randomUUID()
   const call = (action: string, extra = {}) =>
     invokeHost<Reply>('workspace_portable_backup', { action, operationId, ...extra }).catch((error: unknown) => {
-      throw error instanceof Error ? error : new Error(typeof error === 'string' ? error : '未能确认另存操作，请检查目标文件。')
+      throw error instanceof Error ? error : new Error(typeof error === 'string' ? error : tPlatformRuntime('svUnconfirmed'))
     })
   signal.throwIfAborted()
   let reply = await call('save-studio-video', {
@@ -35,10 +36,10 @@ export async function saveStudioVideo(
   for (;;) {
     const job = reply.job
     if (job?.operationId !== operationId || job.kind !== 'studio-video-save')
-      throw new Error('另存回执不匹配，请检查目标文件。')
+      throw new Error(tPlatformRuntime('svReceiptMismatch'))
     if (job.state === 'succeeded' && job.result?.saved === true) return true
     if (job.state === 'cancelled') return false
-    if (!['running', 'cancelling'].includes(job.state)) throw new Error(job.error || '未能确认成片已保存。')
+    if (!['running', 'cancelling'].includes(job.state)) throw new Error(job.error || tPlatformRuntime('svSaveUnconfirmed'))
     if (!cancelSent && (signal.aborted || desktopRuntimeIdentity() !== identity)) {
       cancelSent = true
       reply = await call('cancel')

@@ -8,7 +8,7 @@
     width="132"
     height="48"
     role="img"
-    aria-label="绘遇 · HUIYU"
+    :aria-label="shellText('brand')"
     focusable="false"
   >
     <g aria-hidden="true">
@@ -23,12 +23,16 @@
         />
       </g>
       <g class="brand-wordmark">
-        <text class="brand-title" x="58" y="30" font-size="29" font-weight="700" letter-spacing="3">绘遇</text>
+        <text class="brand-title" x="58" y="30" font-size="29" font-weight="700" letter-spacing="3">绘遇</text> <!-- i18n-ignore: brand logo SVG wordmark artwork -->
         <text class="brand-latin" x="60" y="44" font-size="9" font-weight="600" letter-spacing="4">HUIYU</text>
       </g>
     </g>
   </svg>
 </template>
+
+<script setup lang="ts">
+import { shellText } from '@/i18n/shell'
+</script>
 
 <style scoped>
 .brand-logo {

@@ -13,6 +13,7 @@ import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { loadChatCharacterProfiles } from '@/utils/chatCardApi'
 import type { StudioSelectGroup } from '@/components/ui/StudioSelect.vue'
 import type { TtsApiPatch, TtsEngine, VoicePackImportResult, VoiceSetupStatus } from '@/types/api'
+import { tComposablesVoice } from '@/i18n/composablesVoice'
 
 function base64ToBlobUrl(base64: string, contentType: string): string {
   const binary = atob(base64)
@@ -147,7 +148,7 @@ export function useVoiceConfigPanel(options?: {
     try {
       const data = await voiceApi.getSetupStatus({ signal: read.signal })
       if (read.signal.aborted || owner !== runtimeResourceIdentity()) return
-      if (receipt && receipt.workspacePath !== data.workspacePath) throw new Error('语音操作属于其他工作区，请切回原目录核对。')
+      if (receipt && receipt.workspacePath !== data.workspacePath) throw new Error(tComposablesVoice('vcpOtherWorkspace'))
       setupStatus.value = data
       if (receipt?.kind === 'install-native-runner') {
         // A repair only installs runtime files. It must not change the selected
@@ -155,22 +156,22 @@ export function useVoiceConfigPanel(options?: {
         const checks = data.checks
         if (receipt.runnerId === 'onnx-runtime' || receipt.runnerId === 'gsv-native') {
           if (!checks.gsvOrtRuntime || (receipt.runnerId === 'gsv-native' && !checks.gsvNativeBin)) {
-            setupError.value = '安装已结束，但未检测到所需的 GPT-SoVITS 原生组件。请核对工作区后重试。'
+            setupError.value = tComposablesVoice('vcpGsvMissing')
           } else {
             notice.value = checks.gsvNativeReady
-              ? '已核验 GPT-SoVITS 执行器、ONNX Runtime 和基础模型。声线和设置未改动，请试听确认。'
-              : '已核验 ONNX Runtime。请继续补齐下方列出的 GPT-SoVITS 组件。'
+              ? tComposablesVoice('vcpGsvVerified')
+              : tComposablesVoice('vcpOnnxOnlyVerified')
           }
         } else if (!checks.voxcpmNativeBin || !checks.sharedCudaRuntime) {
-          setupError.value = '安装已结束，但复查仍未找到原生执行器或共享 CUDA。请核对工作区后重试。'
+          setupError.value = tComposablesVoice('vcpNativeRunnerMissing')
         } else {
           notice.value = checks.voxcpmMissingModelFiles?.length || !checks.voxcpmBaseModel || !checks.voxcpmAudioVaeSafetensors
-            ? '已核验执行器和共享 CUDA。下方列出的模型文件仍需从原生模型包补齐。'
-            : '已核验原生执行器和共享 CUDA。声线和设置未改动，请试听确认。'
+            ? tComposablesVoice('vcpRunnerNeedModels')
+            : tComposablesVoice('vcpNativeVerified')
         }
         return
       }
-      if (!isTtsEngine(data.engineId)) throw new Error('未能确认当前语音方式，请刷新。')
+      if (!isTtsEngine(data.engineId)) throw new Error(tComposablesVoice('vcpConfirmEngineFailed'))
       engineKnown.value = true
       if (status) status.ttsEngine.value = data.engineId
       standaloneEngine.value = data.engineId
@@ -185,18 +186,18 @@ export function useVoiceConfigPanel(options?: {
           : checks.voxcpmNativeBin && checks.sharedCudaRuntime && checks.voxcpmBaseModel
             && checks.voxcpmAudioVaeSafetensors && !checks.voxcpmMissingModelFiles?.length
         if (receipt.voiceEngine !== data.engineId) {
-          setupError.value = '语音准备已结束，但当前使用的引擎与请求不一致，请刷新核对。'
+          setupError.value = tComposablesVoice('vcpPrepMismatch')
         } else if (!ready || !planVerified) {
-          setupError.value = '已收到语音准备回执，但尚未核实全部运行环境和声线，请刷新核对。'
+          setupError.value = tComposablesVoice('vcpPrepPartial')
         } else {
-          notice.value = '已核验并启用「' + ENGINE_LABELS[data.engineId] + '」，请在聊天中试听。'
+          notice.value = tComposablesVoice('vcpPrepEnabled', { engine: ENGINE_LABELS[data.engineId] })
         }
         return
       }
       syncApiFields(data.ttsApi)
       initialSynced = true
     } catch (error) {
-      if (!read.signal.aborted) setupError.value = readError(error, receipt ? '安装结束，语音环境复查失败，请刷新' : '读取语音环境状态失败')
+      if (!read.signal.aborted) setupError.value = readError(error, receipt ? tComposablesVoice('vcpRecheckFailed') : tComposablesVoice('vcpReadStatusFailed'))
     } finally {
       if (setupRead === read) setupLoading.value = false
     }
@@ -213,8 +214,8 @@ export function useVoiceConfigPanel(options?: {
             : check.refAudio.present
       )
       const missing = localEngine.value === 'voxcpm2' && !ready && (check.configured || check.loraWeights.path)
-        ? [!check.loraWeights.present && 'LoRA 权重', check.loraConfigPresent === false && 'lora_config.json',
-            !check.refAudio.present && '参考音频', !check.promptText && '参考文本'].filter(Boolean).join('、')
+        ? [!check.loraWeights.present && tComposablesVoice('vcpLoraWeights'), check.loraConfigPresent === false && 'lora_config.json',
+            !check.refAudio.present && tComposablesVoice('vcpRefAudio'), !check.promptText && tComposablesVoice('vcpRefText')].filter(Boolean).join('、')
         : ''
       return {
         id, missing,
@@ -232,18 +233,18 @@ export function useVoiceConfigPanel(options?: {
   const packTargetGroups = computed<StudioSelectGroup[]>(() => {
     const groups: StudioSelectGroup[] = [
       {
-        label: '自动与默认角色',
+        label: tComposablesVoice('vcpGroupDefault'),
         options: [
-          { value: 'auto', label: '自动识别（含 profiles.json 或目录名）' },
-          { value: 'nene', label: '导入为 绫地宁宁（nene）' },
-          { value: 'natsume', label: '导入为 四季夏目（natsume）' },
+          { value: 'auto', label: tComposablesVoice('vcpTargetAuto') },
+          { value: 'nene', label: tComposablesVoice('vcpTargetNene') },
+          { value: 'natsume', label: tComposablesVoice('vcpTargetNatsume') },
         ],
       },
     ]
     const extraProfiles = profileEntries.value.filter(item => !item.builtin)
     if (extraProfiles.length) {
       groups.push({
-        label: '已配置的额外声线',
+        label: tComposablesVoice('vcpGroupExtra'),
         options: extraProfiles.map(item => ({
           value: item.id,
           label: `${item.displayName}（${item.id}）`,
@@ -252,7 +253,7 @@ export function useVoiceConfigPanel(options?: {
     }
     if (catalogCharacters.value.length) {
       groups.push({
-        label: `项目角色卡（${catalogCharacters.value.length}）`,
+        label: tComposablesVoice('vcpGroupCatalog', { count: catalogCharacters.value.length }),
         options: catalogCharacters.value.map(item => ({
           value: `catalog:${item.id}`,
           label: item.source ? `${item.name} · ${item.source}（${item.id}）` : `${item.name}（${item.id}）`,
@@ -284,14 +285,14 @@ export function useVoiceConfigPanel(options?: {
     localError.value = ''
     try {
       if (engine === IRODORI_ENGINE) {
-        if (!isLocalStudioHost() || extraApi || imported) throw new Error('Irodori 声线只能在本机独立设置。')
+        if (!isLocalStudioHost() || extraApi || imported) throw new Error(tComposablesVoice('vcpIrodoriLocalOnly'))
         const previous = currentEngine.value
         const fresh = await reloadIrodoriStatus()
         if (owner !== runtimeResourceIdentity()) return
         const check = readIrodoriVoiceSetup(fresh?.irodori)
         if (!fresh || fresh.engineId !== previous || !irodoriRuntimeReady(check)
           || !Object.values(check?.profileCandidates ?? {}).some(profile => profile.enabled && profile.eligible)) {
-          localError.value = '尚未核对本机执行器及已启用的日语声线，未切换语音方式。'
+          localError.value = tComposablesVoice('vcpLocalNotVerified')
           return
         }
       }
@@ -304,7 +305,7 @@ export function useVoiceConfigPanel(options?: {
       })
       if (owner !== runtimeResourceIdentity()) return
       const confirmed = result.ttsEngine ?? (engine === IRODORI_ENGINE ? undefined : engine)
-      if (!isTtsEngine(confirmed)) throw new Error('无效的语音方式回执')
+      if (!isTtsEngine(confirmed)) throw new Error(tComposablesVoice('vcpInvalidReceipt'))
       receiptMissing.value = false
       engineKnown.value = true
       if (status) status.ttsEngine.value = confirmed
@@ -317,29 +318,29 @@ export function useVoiceConfigPanel(options?: {
       await syncAfterVoiceMutation()
       if (owner !== runtimeResourceIdentity()) return
       if (confirmed !== engine || currentEngine.value !== engine) {
-        localError.value = '当前语音方式与请求不一致，请刷新核对。'
+        localError.value = tComposablesVoice('vcpModeMismatch')
         return
       }
       if (engine === IRODORI_ENGINE && (setupError.value || !irodoriRuntimeReady(setupStatus.value?.irodori))) {
-        notice.value = '已选择 Irodori，但本机运行状态尚未确认。请重新检查；不会自动换用其他引擎。'
+        notice.value = tComposablesVoice('vcpIrodoriUnconfirmed')
         return
       }
       notice.value = imported
-        ? `已导入声线并切换到「${ENGINE_LABELS[engine]}」，无需重启。`
-        : `已切换为「${ENGINE_LABELS[engine]}」并立即生效，无需重启。`
-      if (extraApi && savedApiRevision !== apiRevision) notice.value += '后续修改尚未保存。'
+        ? tComposablesVoice('vcpImportedAndSwitched', { engine: ENGINE_LABELS[engine] })
+        : tComposablesVoice('vcpSwitchedImmediate', { engine: ENGINE_LABELS[engine] })
+      if (extraApi && savedApiRevision !== apiRevision) notice.value += tComposablesVoice('vcpUnsavedChanges')
     } catch (error) {
       if (owner !== runtimeResourceIdentity()) return
       if (error instanceof ApiClientError && error.kind === 'http' && error.responseBody?.ok === false) {
-        localError.value = readError(error, '保存语音配置失败')
+        localError.value = readError(error, tComposablesVoice('vcpSaveFailed'))
       } else {
         // A broken connection is not proof that the server rejected the write.
         setupRead?.abort()
         receiptMissing.value = true
-        localError.value = '未收到保存回执，请刷新核对当前语音方式。'
+        localError.value = tComposablesVoice('vcpNoSaveReceipt')
       }
       if (imported) {
-        localError.value = '声线已导入；' + localError.value
+        localError.value = tComposablesVoice('vcpImportedWithError', { error: localError.value })
         if (!engineUnconfirmed.value) await syncAfterVoiceMutation()
       }
     } finally {
@@ -359,13 +360,15 @@ export function useVoiceConfigPanel(options?: {
     notice.value = ''
     localError.value = ''
     if (!speechSupported) {
-      localError.value = '当前浏览器或桌面内核不支持系统朗读。'
+      localError.value = tComposablesVoice('vcpSystemSpeechUnsupported')
       return
     }
     systemPreview?.cancel()
     systemPreviewBusy.value = id
     const text = id === 'nene'
+      // i18n-ignore: Chinese system TTS test utterance (language: 'zh')
       ? '你好，我是绫地宁宁。现在的系统朗读已经准备好了。'
+      // i18n-ignore: Chinese system TTS test utterance (language: 'zh')
       : '你好，我是四季夏目。声音和语速都已经调好，可以直接聊天。'
     const speech = playSystemSpeech({
       text,
@@ -378,8 +381,8 @@ export function useVoiceConfigPanel(options?: {
       if (systemPreview !== speech) return
       systemPreview = null
       systemPreviewBusy.value = null
-      if (reason === 'play-error') localError.value = '系统朗读试听失败，请检查系统语音包。'
-      if (reason === 'load-timeout' || reason === 'play-timeout') localError.value = '系统朗读试听超时，请检查语音包后重试。'
+      if (reason === 'play-error') localError.value = tComposablesVoice('vcpSystemPreviewError')
+      if (reason === 'load-timeout' || reason === 'play-timeout') localError.value = tComposablesVoice('vcpSystemPreviewTimeout')
     })
   }
 
@@ -424,7 +427,7 @@ export function useVoiceConfigPanel(options?: {
   async function saveOpenAiTts() {
     if (apiTesting.value) return
     if (!apiBaseUrl.value.trim() || !apiModel.value.trim()) {
-      localError.value = '请填写语音接口地址（Base URL）和模型名称。'
+      localError.value = tComposablesVoice('vcpApiMissingFields')
       return
     }
     await applyEngine('openai-tts', collectApiPatch())
@@ -434,7 +437,7 @@ export function useVoiceConfigPanel(options?: {
     if (saving.value || apiTesting.value) return
     clearApiTest()
     if (!apiBaseUrl.value.trim() || !apiModel.value.trim()) {
-      apiTestError.value = '试听前请先填写接口地址与模型名称。'
+      apiTestError.value = tComposablesVoice('vcpApiTestMissingFields')
       return
     }
     const request = testRequest.value = new AbortController()
@@ -442,7 +445,7 @@ export function useVoiceConfigPanel(options?: {
       const result = await voiceApi.testApi({
         ...collectApiPatch(),
         voice: apiVoiceNene.value.trim() || apiDefaultVoice.value.trim() || 'alloy',
-        text: '你好，这是一段云端语音接口试听，听到这句话说明接口连接正常。',
+        text: tComposablesVoice('vcpApiTestUtterance'),
       }, { signal: request.signal })
       if (request.signal.aborted) return
       apiTestAudio.value = {
@@ -450,7 +453,7 @@ export function useVoiceConfigPanel(options?: {
         kb: Math.max(1, Math.round(result.bytes / 1024)),
       }
     } catch (error) {
-      if (!request.signal.aborted) apiTestError.value = readError(error, '云端语音接口测试失败')
+      if (!request.signal.aborted) apiTestError.value = readError(error, tComposablesVoice('vcpApiTestFailed'))
     } finally {
       if (testRequest.value === request) testRequest.value = undefined
     }
@@ -468,7 +471,7 @@ export function useVoiceConfigPanel(options?: {
   // while both the speaker and the exact reference recording still match.
   function showPackPreview(result: VoicePackImportResult, applying: boolean) {
     const entries = Object.entries(result.voices)
-    if (!entries.length) throw new Error('没有收到可识别的声线，请重新预览目录。')
+    if (!entries.length) throw new Error(tComposablesVoice('vcpNoRecognizedProfiles'))
     const previous = new Map(packPrompts.value.map(row => [row.id, row]))
     packPreview.value = result
     packPrompts.value = entries.flatMap(([id, profile]) => {
@@ -478,7 +481,7 @@ export function useVoiceConfigPanel(options?: {
       return [draft?.refAudioPath === refAudioPath ? draft : { id, refAudioPath, text: '' }]
     })
     if (applying && [...previous.values()].some(row => row.text.trim() && result.voices[row.id]?.refAudioPath !== row.refAudioPath)) {
-      throw new Error('参考音频已变更，请核对新预览并重新填写对应台词。')
+      throw new Error(tComposablesVoice('vcpRefAudioChanged'))
     }
   }
 
@@ -492,7 +495,7 @@ export function useVoiceConfigPanel(options?: {
         await scanOrApplyPack(false)
       }
     } catch (error) {
-      localError.value = readError(error, '打开文件夹选择器失败')
+      localError.value = readError(error, tComposablesVoice('vcpFolderPickerFailed'))
     }
   }
 
@@ -525,7 +528,7 @@ export function useVoiceConfigPanel(options?: {
     const stale = () => revision !== packRevision || owner !== runtimeResourceIdentity()
     const folderPath = packFolderPath.value.trim()
     if (!folderPath) {
-      localError.value = '请先选择或输入语音包所在文件夹路径。'
+      localError.value = tComposablesVoice('vcpPackPathRequired')
       return
     }
     let importState: 'scanning' | 'submitted' | 'applied' = 'scanning'
@@ -543,7 +546,7 @@ export function useVoiceConfigPanel(options?: {
         if (stale()) return
         showPackPreview(scan, apply)
         if (!apply) {
-          notice.value = `已识别 ${scan.detectedFiles.length} 个语音文件，确认后点击「导入并启用」。`
+          notice.value = tComposablesVoice('vcpScannedCount', { count: scan.detectedFiles.length })
           return
         }
       }
@@ -554,7 +557,7 @@ export function useVoiceConfigPanel(options?: {
         if (stale()) return
         const conflict = blank.find(({ id, refAudioPath }) =>
           voices[id]?.promptText?.trim() && voices[id]?.refAudioPath !== refAudioPath)
-        if (conflict) throw new Error(`请先为「${conflict.id}」的新参考音频补填台词，原声线未改动。`)
+        if (conflict) throw new Error(tComposablesVoice('vcpMissingTranscript', { id: conflict.id }))
       }
 
       const previewId = packPreview.value?.previewId
@@ -566,11 +569,11 @@ export function useVoiceConfigPanel(options?: {
         ...(previewId ? { expectedPreviewId: previewId, promptOverrides: prompts } : {}),
       })
       if (stale()) return
-      if (!result.applied) throw new Error('语音包尚未确认导入，请刷新核对。')
+      if (!result.applied) throw new Error(tComposablesVoice('vcpPackUnconfirmed'))
       importState = 'applied'
       if (previewId && (result.previewId !== previewId ||
         Object.entries(prompts).some(([id, text]) => result.voices[id]?.promptText !== text))) {
-        throw new Error('台词或语音包回执不一致，请刷新核对。')
+        throw new Error(tComposablesVoice('vcpPackMismatch'))
       }
       showPackPreview(result, true)
       // Only older runtimes need the separate transcript save. A reviewed
@@ -581,24 +584,24 @@ export function useVoiceConfigPanel(options?: {
         voices ??= (await controlApi.savedVoiceProfiles()).voices
         if (stale()) return
         const saved = voices[id]
-        if (!saved || saved.refAudioPath !== refAudioPath) throw new Error('声线已变更，未补写台词，请刷新核对。')
+        if (!saved || saved.refAudioPath !== refAudioPath) throw new Error(tComposablesVoice('vcpProfileChanged'))
         voices[id] = { ...saved, promptText: text.trim(), promptLang: saved.promptLang || 'ja' }
       }
       await applyEngine(engine, undefined, { voices })
       if (!stale() && notice.value && !setupError.value && !localError.value &&
         packPrompts.value.some(row => !row.text.trim() && setupStatus.value?.profiles[row.id]?.configured === false)) {
-        notice.value += '部分参考音频仍缺台词，请补填后重新导入对应声线。'
+        notice.value += tComposablesVoice('vcpSomeMissingTranscript')
       }
     } catch (error) {
       if (stale()) return
       const rejected = error instanceof ApiClientError && error.kind === 'http' && error.responseBody?.ok === false
       if (importState === 'submitted' && !rejected) {
-        localError.value = '未收到声线导入回执，未切换引擎。请核对下方声线状态，重试前重新预览目录。'
+        localError.value = tComposablesVoice('vcpNoImportReceipt')
         await syncAfterVoiceMutation()
         return
       }
-      const message = readError(error, apply ? '导入语音包失败' : '扫描语音包失败')
-      localError.value = importState === 'applied' ? '已收到声线导入回执，启用未完成。' + message : message
+      const message = readError(error, apply ? tComposablesVoice('vcpImportPackFailed') : tComposablesVoice('vcpScanPackFailed'))
+      localError.value = importState === 'applied' ? tComposablesVoice('vcpImportedEnableFailed', { message }) : message
       if (importState === 'applied') await syncAfterVoiceMutation()
     } finally {
       packBusy.value = false
@@ -613,9 +616,9 @@ export function useVoiceConfigPanel(options?: {
     try {
       await voiceApi.removeProfile(id)
       await syncAfterVoiceMutation()
-      notice.value = `已移除声线「${id}」，不会删除本地权重文件。`
+      notice.value = tComposablesVoice('vcpProfileRemoved', { id })
     } catch (error) {
-      localError.value = readError(error, '移除声线失败')
+      localError.value = readError(error, tComposablesVoice('vcpRemoveProfileFailed'))
     } finally {
       removingProfileId.value = ''
     }

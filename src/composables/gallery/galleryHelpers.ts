@@ -8,6 +8,8 @@ import { artworkSearchText, artworkTags } from '@/application/artwork/searchInde
 import { tagKey } from '@/utils/animaPromptOrder'
 import { splitBreaks, tokenize } from '@/utils/promptPrimitives'
 import { STUDIO_PROMPT_SUBJECTS } from '@/config/promptConstants'
+import { uiLocale } from '@/i18n/runtime'
+import { tComposablesGallery } from '@/i18n/composablesGallery'
 
 type ArtworkMediaIdentity = Pick<ArtworkRecord, 'id' | 'image_id' | 'image_url' | 'image_data'>
 
@@ -75,7 +77,12 @@ export function artworkIndexById(items: readonly ArtworkRecord[], id: string | n
 
 /** Prepare one immutable directory snapshot, not every card on each appended page. */
 export function createCharacterNameResolver(characters: readonly CharacterDirectoryEntry[]) {
-  const studioNames: Record<string, string> = { nene: '绫地宁宁', natsume: '四季夏目', triad: '宁宁与夏目', both: '宁宁与夏目' }
+  const studioNames: Record<string, string> = {
+    get nene() { return tComposablesGallery('ghNene') },
+    get natsume() { return tComposablesGallery('ghNatsume') },
+    get triad() { return tComposablesGallery('ghDuo') },
+    get both() { return tComposablesGallery('ghDuo') },
+  }
   type Name = { order: number; label: string }
   const ids = new Map<string, Name>(), aliases = new Map<string, Name>(), promptNames = new Map<string, Name[]>()
   characters.forEach((character, order) => {
@@ -118,7 +125,7 @@ export function createCharacterNameResolver(characters: readonly CharacterDirect
       for (const name of [...matches].sort((a, b) => a.order - b.order)) names.push(name.label)
       if (names.length) return [...new Set(names)].join('、')
     }
-    return identities[0] || '自由创作'
+    return identities[0] || tComposablesGallery('ghFreeCreation')
   }
 }
 
@@ -144,7 +151,7 @@ export function trashPrompt(entry: TrashEntry): string {
     const scene = typeof record.scene === 'string' ? record.scene : ''
     if (scene) return scene.length > 60 ? `${scene.slice(0, 60)}…` : scene
   }
-  return '（已删除作品）'
+  return tComposablesGallery('ghDeletedArtwork')
 }
 
 export function formatTrashTime(ts: number): string {
@@ -163,15 +170,15 @@ function loraName(id: string | null | undefined, loras: LoraMeta[]): string {
 /** 高清修复参数回显：旧条目无字段显示「—」，新条目精确显示倍率/放大器/步数。 */
 function hiresLabel(i: ArtworkRecord): string {
   if (i.hiresFix == null) return '—'
-  if (!i.hiresFix) return '关'
+  if (!i.hiresFix) return tComposablesGallery('ghHiresOff')
   const scale = i.hiresScale ? ` ×${i.hiresScale}` : ''
   const upscaler = i.hiresUpscaler ? ` · ${String(i.hiresUpscaler).split(/[\\/]/).pop()}` : ''
-  const steps = i.hiresSteps ? ` · ${i.hiresSteps}步` : ''
-  return `开${scale}${upscaler}${steps}`
+  const steps = i.hiresSteps ? tComposablesGallery('ghHiresSteps', { steps: String(i.hiresSteps) }) : ''
+  return `${tComposablesGallery('ghHiresOn')}${scale}${upscaler}${steps}`
 }
 
 function modelName(value: string | undefined): string {
-  if (!value) return 'WebUI 当前模型'
+  if (!value) return tComposablesGallery('ghWebuiModel')
   const name = String(value).split(/[\\/]/).pop()!.replace(/\s*\[[a-f0-9]+\]\s*$/i, '')
   return name.length > 42 ? name.slice(0, 39) + '…' : name
 }
@@ -187,27 +194,23 @@ export function sceneTitle(
   if (title) return title
   if (item?.subject === 'popular' || item?.characterId) {
     const popChar = popularCharacters.find(c => c.id === (item.characterId || item.character))
-    if (popChar) return `${popChar.displayName} 创作`
+    if (popChar) return tComposablesGallery('ghPopularCreation', { name: popChar.displayName })
   }
   if (item?.story) return item.story.slice(0, 20)
-  return id || '未命名作品'
+  return id || tComposablesGallery('ghUntitled')
 }
-
-const artworkDateFormatter = new Intl.DateTimeFormat('zh-CN', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
 
 export function formatDate(ts: number) {
         const d = new Date(ts);
         return Number.isFinite(d.getTime())
-            ? artworkDateFormatter.format(d)
-            : '时间未记录';
+            ? new Intl.DateTimeFormat(uiLocale.value, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(d)
+            : tComposablesGallery('ghTimeUnrecorded');
     }
-
-const CHINESE_MONTHS = ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'] as const
 
 export function dayGroup(ts: number) {
         const date = new Date(ts);
-        if (!Number.isFinite(date.getTime()) || ts <= 0) return '未记录日期';
-        const month = CHINESE_MONTHS[date.getMonth()] || `${date.getMonth() + 1}月`;
+        if (!Number.isFinite(date.getTime()) || ts <= 0) return tComposablesGallery('ghDateUnrecorded');
+        const month = new Intl.DateTimeFormat(uiLocale.value, { month: 'long' }).format(date);
         return `${date.getFullYear()} · ${month}`;
     }
 
@@ -226,19 +229,19 @@ export function safeImageUrl(v: string | undefined) {
 export function artworkFacts(item: ArtworkRecord | null | undefined, loras: LoraMeta[]): { label: string; value: string }[] {
   if (!item) return [];
   if (item.engine === 'manga-screen') return [
-    { label: '处理器', value: item.artifactKind === 'lineart'
-      ? item.provider === 'local' ? '漫画化 · 导入线稿' : '漫画化 · 原生任务线稿'
-      : 'MangaScreen · 原生漫画流程' },
-    { label: '尺寸', value: item.size || '' },
+    { label: tComposablesGallery('ghProcessor'), value: item.artifactKind === 'lineart'
+      ? item.provider === 'local' ? tComposablesGallery('ghMangaImportLine') : tComposablesGallery('ghMangaTaskLine')
+      : tComposablesGallery('ghMangaNative') },
+    { label: tComposablesGallery('ghSize'), value: item.size || '' },
   ];
   return [
-    { label: '尺寸', value: item.size || '' },
+    { label: tComposablesGallery('ghSize'), value: item.size || '' },
     { label: 'LoRA', value: loraName(item.lora, loras) },
-    { label: '模型', value: modelName(item.checkpoint) },
+    { label: tComposablesGallery('ghModel'), value: modelName(item.checkpoint) },
     { label: 'Seed', value: item.seed == null ? '' : String(item.seed) },
     { label: 'Sampler', value: item.sampler || '' },
-    { label: '高清修复', value: hiresLabel(item) },
+    { label: tComposablesGallery('ghHires'), value: hiresLabel(item) },
     { label: 'CFG', value: item.cfg == null ? '' : String(item.cfg) },
-    { label: '步数', value: item.steps == null ? '' : String(item.steps) },
+    { label: tComposablesGallery('ghSteps'), value: item.steps == null ? '' : String(item.steps) },
   ];
 }

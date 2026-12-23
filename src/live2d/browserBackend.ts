@@ -1,4 +1,5 @@
 import { resolveRuntimeUrl } from '../platform/runtimeUrl.ts'
+import { tLive2dRuntime } from '../i18n/live2dRuntime.ts'
 /**
  * 浏览器渲染后端 —— wl-live2d（Pixi + Cubism Web）。
  *
@@ -204,7 +205,7 @@ export function createBrowserLive2DBackend(): Live2DStageBackend {
     async connect(options: Live2DConnectOptions): Promise<Live2DStageSession> {
       const library = await loadLibrary()
       options.signal?.throwIfAborted()
-      if (typeof document === 'undefined') throw new Error('wl-live2d 需要浏览器 DOM')
+      if (typeof document === 'undefined') throw new Error(tLive2dRuntime('domRequired'))
       let app: WlLive2DApp
       let modelHandle: Live2DModelHandle | null = null
       let destroyed = false
@@ -429,8 +430,8 @@ async function loadLibrary(): Promise<WlLive2DLibrary> {
       live2DWindow['wl-live2d'] = library
       return library
     }
-    throw new Error('wl-live2d 导出中没有 wlLive2d')
+    throw new Error(tLive2dRuntime('missingExport'))
   } catch (e) {
-    throw new Error('wl-live2d 运行库导入失败：' + errorMessage(e))
+    throw new Error(tLive2dRuntime('loadFailed', { error: errorMessage(e) }))
   }
 }

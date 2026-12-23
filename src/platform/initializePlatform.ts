@@ -1,4 +1,5 @@
 import { readAtelierBoot } from './desktop/bootVisuals'
+import { tPlatformCore } from '../i18n/platformCore'
 import { configureArtworkRepository } from '@/storage/artworkRepository'
 import { createWebArtworkRepository } from './web/artworkRepository'
 import { assertMigrationAuthority, hasPendingArtworkSource, initializeMigrationParticipant, retireWebArtworkWrites } from './web/migrationBarrier'
@@ -73,10 +74,10 @@ export async function initializePlatform(): Promise<{ stop: () => void; afterMou
           const { windowId, sourceOrigin } = state.bootstrap!
           const check = () => {
             if (!alive || getDesktopRuntime().connection !== 'ready' || authorityKey() !== authority)
-              throw new Error('本机资料来源已变化，请重新连接。')
+              throw new Error(tPlatformCore('initSourceChanged'))
           }
           const attached = profileRuntimeActive()
-          if (attached && hasPendingProfileWrites()) throw new Error('原工作区仍有未确认修改，请先保存。')
+          if (attached && hasPendingProfileWrites()) throw new Error(tPlatformCore('initPendingWrites'))
           if (!attached && sourceOrigin === location.origin) {
             try {
               const { bootstrapLegacyProfile } = await import('./desktop/profileLegacyBootstrap')
@@ -91,7 +92,7 @@ export async function initializePlatform(): Promise<{ stop: () => void; afterMou
       if (alive && !profileWriteStatus().blocked) window.dispatchEvent(new Event('huiyu:profile-sync-complete'))
       return state
     }
-    const failure = () => { setProfileConnectionBlocked(true); window.dispatchEvent(new CustomEvent('huiyu:profile-write-error', { detail: '本机资料尚未连接，请重试连接并保持窗口打开。' })) }
+    const failure = () => { setProfileConnectionBlocked(true); window.dispatchEvent(new CustomEvent('huiyu:profile-write-error', { detail: tPlatformCore('initNotConnected') })) }
     let syncFailure: unknown
     const pendingDomains = new Set<ProfileDomain>()
     const queueSync = (domains: ProfileDomain[] = ['settings', 'chat', 'draft']) => {
@@ -115,13 +116,13 @@ export async function initializePlatform(): Promise<{ stop: () => void; afterMou
       connected = true
     })
     initializeMigrationParticipant({ reconcileAuthority: async target => {
-      if (!alive || maintenanceFrozen()) throw new Error('资料窗口正在维护或已关闭，请在活动窗口重新核对。')
+      if (!alive || maintenanceFrozen()) throw new Error(tPlatformCore('initMaintenanceWindow'))
       await refreshDesktopRuntime()
       assertMigrationAuthority(getDesktopRuntime(), target)
       queueSync()
       await syncing
       if (syncFailure) throw syncFailure
-      if (!alive || maintenanceFrozen() || syncedAuthority !== authorityKey()) throw new Error('资料适配器尚未完成激活同步，请稍后重新核对。')
+      if (!alive || maintenanceFrozen() || syncedAuthority !== authorityKey()) throw new Error(tPlatformCore('initAdapterNotSynced'))
       assertMigrationAuthority(getDesktopRuntime(), target)
     } })
     deferredDesktop = async () => {

@@ -23,6 +23,7 @@ import {
   normalizeCompanionOutfit,
   resolveCompanionAvatar,
 } from '@/utils/companionRegistry'
+import { tComposablesLive2d } from '@/i18n/composablesLive2d'
 
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error)
@@ -82,7 +83,7 @@ function createLifecycleCatalog(
       if (ctx.destroyed.value) return
       if (changed) {
         invalidate(); releaseRuntime()
-        failed('服务连接已变化；连接恢复后可重新检查模型资源。')
+        failed(tComposablesLive2d('connectionChanged'))
       }
       if (state.connection !== 'ready' || !changed && !reconnected || ctx.catalog) return
       const current = revision
@@ -141,7 +142,7 @@ async function recoverBrowserAfterNativeFailure(options: BrowserFallbackOptions)
   if (!isCurrent()) return null
   const message = errorMessage(error)
   if (ctx.backendKind.value !== 'native' || ctx.backend?.kind !== 'native') {
-    fallback('Live2D 初始化失败', message)
+    fallback(tComposablesLive2d('initFailed'), message)
     return null
   }
 
@@ -149,17 +150,17 @@ async function recoverBrowserAfterNativeFailure(options: BrowserFallbackOptions)
   ctx.backend = selection.backend
   ctx.backendKind.value = 'browser'
   if (!selectAdapter(char, 'browser')) {
-    fallback('Live2D 适配失败', '当前 Profile 不支持原生回退后的浏览器后端')
+    fallback(tComposablesLive2d('adaptFailed'), tComposablesLive2d('profileNoBrowserFallback'))
     return null
   }
-  ctx.backendFallback.value = `原生 Live2D 初始化失败，已回退到浏览器渲染：${message}`
+  ctx.backendFallback.value = tComposablesLive2d('nativeFallbackReason', { message })
   if (ctx.hostEl) ctx.hostEl.dataset.backend = 'browser-fallback'
   console.warn('[live2d]', ctx.backendFallback.value)
 
   try {
     return await connectSession({ ...options, preferOptimizedBrowserModel: true })
   } catch (browserError) {
-    if (isCurrent()) fallback('Live2D 初始化失败', errorMessage(browserError))
+    if (isCurrent()) fallback(tComposablesLive2d('initFailed'), errorMessage(browserError))
     return null
   }
 }
@@ -283,7 +284,7 @@ function bindStageContextEvents(ctx: Live2DCtx, fallback: (text: string, detail:
     // 销毁/卸载阶段（disable、角色切换）移除 canvas 也会触发该事件，
     // 此时模型已经下线，不能再用"图形上下文已暂停"覆盖退出提示。
     if (!ctx.ready.value || !ctx.model) return
-    fallback('Live2D 图形上下文已暂停', 'WebGL context lost')
+    fallback(tComposablesLive2d('contextLost'), 'WebGL context lost')
   })
   cvs.addEventListener('webglcontextrestored', () => retry())
 }
@@ -329,7 +330,7 @@ export function createLifecycleController(
   let pendingNativeConnection: Promise<void> | null = null
   let loadingCharacter: string | null = null
   let requestedBackendKind: Live2DBackendKind = 'browser'
-  const catalog = createLifecycleCatalog(ctx, recover, detail => fallback('Live2D 未就绪', detail), destroyRuntime)
+  const catalog = createLifecycleCatalog(ctx, recover, detail => fallback(tComposablesLive2d('notReady'), detail), destroyRuntime)
   function useBackend(kind: Live2DBackendKind, fallback?: string) {
     const selection = selectLive2DBackend(kind)
     ctx.backend = selection.backend
@@ -347,7 +348,7 @@ export function createLifecycleController(
     if (backendKind === 'native' && !resolved.profile.backendCompatibility.includes('native')
       && resolved.profile.backendCompatibility.includes('browser')) {
       destroyRuntime()
-      useBackend('browser', '此模型使用浏览器渲染')
+      useBackend('browser', tComposablesLive2d('useBrowserBackend'))
       backendKind = ctx.backendKind.value
     }
     const compiled = compileAdapterProfile(resolved.profile, backendKind)
@@ -380,18 +381,18 @@ export function createLifecycleController(
     if (!ctx.hostEl.id) ctx.hostEl.id = 'live2dHost'
     ctx.hostSelector = '#' + ctx.hostEl.id
     if (!resolveCompanionAvatar(char)) {
-      setState('static', '静态立绘', '角色或外观未在陪伴注册表登记')
+      setState('static', tComposablesLive2d('staticPortrait'), tComposablesLive2d('unregisteredCharacter'))
       return
     }
     ctx.character.value = char
     ctx.enabled.value = options.autoLoad === true
     controllers.pointerGaze.bind()
     ctx.outfit.value = normalizeCompanionOutfit(char, options.outfit || ctx.outfit.value)
-    setState('checking', '检查 Live2D…')
+    setState('checking', tComposablesLive2d('checking'))
     try {
       useBackend(requestedBackendKind)
       if (!selectAdapter(char)) {
-        setState('static', '静态立绘', `Live2D 适配配置不支持 ${ctx.backendKind.value} 后端`)
+        setState('static', tComposablesLive2d('staticPortrait'), tComposablesLive2d('backendUnsupported', { backend: ctx.backendKind.value }))
         return
       }
       if (ctx.backendFallback.value) console.warn('[live2d]', ctx.backendFallback.value)
@@ -405,11 +406,11 @@ export function createLifecycleController(
       if (ctx.enabled.value) { if (!isStageHidden(ctx)) await setCharacter(ctx.character.value) }
       else {
         setVisible(false)
-        setState('idle', '启用 Live2D', '点击后才下载并加载动态模型', true)
+        setState('idle', tComposablesLive2d('enable'), tComposablesLive2d('clickToDownload'), true)
       }
     } catch (e) {
       if (ctx.destroyed.value) return
-      fallback('Live2D 未就绪', errorMessage(e))
+      fallback(tComposablesLive2d('notReady'), errorMessage(e))
     }
   }
 
@@ -422,7 +423,7 @@ export function createLifecycleController(
       ctx.adapterReport.value = null
       setVisible(false)
       ctx.interactionHint.value = ''
-      setState('static', '静态立绘', '角色或外观未在陪伴注册表登记')
+      setState('static', tComposablesLive2d('staticPortrait'), tComposablesLive2d('unregisteredCharacter'))
       return
     }
     // Cancel both the connection and the first-frame wait for a superseded model.
@@ -431,7 +432,7 @@ export function createLifecycleController(
       destroyRuntime()
     }
     if (!ctx.catalog) {
-      setState('checking', '检查 Live2D 资源…')
+      setState('checking', tComposablesLive2d('checkingAssets'))
       if (!await catalog.load()) return
       if (ctx.destroyed.value || char !== ctx.character.value) return
       // Disabled stages still need the settled idle/fallback state below.
@@ -446,7 +447,7 @@ export function createLifecycleController(
       destroyRuntime()
       setVisible(false)
       ctx.interactionHint.value = ''
-      setState('static', '静态立绘', `Live2D 适配配置不支持 ${ctx.backendKind.value} 后端`)
+      setState('static', tComposablesLive2d('staticPortrait'), tComposablesLive2d('backendUnsupported', { backend: ctx.backendKind.value }))
       return
     }
     const info = catalog.modelInfo(char)
@@ -456,27 +457,27 @@ export function createLifecycleController(
       ctx.interactionHint.value = ''
       const ext = ctx.extension.value
       if (ext?.state === 'restart-required') {
-        setState('fallback', '重启后可用', 'Live2D 角色包已通过校验，请重启绘遇加载。')
+        setState('fallback', tComposablesLive2d('restartRequired'), tComposablesLive2d('restartRequiredDetail'))
       } else if (ext && ext.state !== 'ready') {
         setState(
           'fallback',
-          ext.state === 'invalid' ? 'Live2D 扩展需更新' : 'Live2D 扩展未安装',
-          '请在角色外观设置中下载并解压内置 Live2D 角色扩展包后重启绘遇。',
+          ext.state === 'invalid' ? tComposablesLive2d('extNeedsUpdate') : tComposablesLive2d('extMissing'),
+          tComposablesLive2d('extInstallGuide'),
           true,
         )
       } else {
-        setState('fallback', 'Live2D 资源未就绪', '模型资源缺失或尚未准备好；补齐后可点击重新检查。', true)
+        setState('fallback', tComposablesLive2d('assetsNotReady'), tComposablesLive2d('assetsNotReadyDetail'), true)
       }
       return
     }
     if (!ctx.enabled.value || desktopHidden()) {
       setVisible(false)
       ctx.interactionHint.value = ''
-      setState('idle', '启用 Live2D', '点击后才下载并加载动态模型', true)
+      setState('idle', tComposablesLive2d('enable'), tComposablesLive2d('clickToDownload'), true)
       return
     }
     if (ctx.ready.value && ctx.loadedCharacter.value === char) {
-      setVisible(true); setState('ready', 'Live2D 已连接')
+      setVisible(true); setState('ready', tComposablesLive2d('connected'))
       syncPause(); controllers.layoutFit.layout(); return
     }
     await load(char, info)
@@ -524,16 +525,16 @@ export function createLifecycleController(
       if (token !== ctx.lifecycleToken || ctx.enabled.value) return
       if (!ok) {
         destroyRuntime()
-        setState('idle', '启用 Live2D', '动态模型已释放；点击可重新加载', true)
+        setState('idle', tComposablesLive2d('enable'), tComposablesLive2d('releasedClickReload'), true)
         return
       }
       resumeRendering()
-      setState('idle', '正在道别…', '播放告别动作后释放资源', false)
+      setState('idle', tComposablesLive2d('leaving'), tComposablesLive2d('leavingDetail'), false)
       clearTimeout(ctx.timers.leave)
       ctx.timers.leave = window.setTimeout(() => {
         if (token !== ctx.lifecycleToken || ctx.enabled.value) return
         destroyRuntime()
-        setState('idle', '启用 Live2D', '动态模型已释放；点击可重新加载', true)
+        setState('idle', tComposablesLive2d('enable'), tComposablesLive2d('releasedClickReload'), true)
       }, LEAVE_PLAY_MS)
     })
   }
@@ -565,13 +566,13 @@ export function createLifecycleController(
         }
         finishPendingLoad = finish
         // 连接（含原生模型加载）与首帧共用截止时间，不能等 connect 返回后才计时。
-        ctx.timers.load = window.setTimeout(() => { destroyRuntime(); fallback('Live2D 加载超时', '模型在 20 秒内没有完成初始化') }, 20000)
+        ctx.timers.load = window.setTimeout(() => { destroyRuntime(); fallback(tComposablesLive2d('loadTimeout'), tComposablesLive2d('loadTimeoutDetail')) }, 20000)
         const isCurrent = () => !connection.signal.aborted && generation === runtimeGeneration && !ctx.destroyed.value
           && ctx.enabled.value && char === ctx.character.value
         ctx.hostEl?.replaceChildren()
         // 加载状态必须在 connect 之前显示：原生后端 setCharacter 在渲染线程
         // 加载模型与纹理可能耗时数秒，期间 UI 线程保持空闲，loading 立即可见。
-        setState('loading', 'Live2D 加载中…')
+        setState('loading', tComposablesLive2d('loading'))
         let nextSession: Live2DStageSession | null
         try {
           // Native sessions share an overlay. Release a stale native connection
@@ -624,7 +625,7 @@ export function createLifecycleController(
           nativeStoppedRetries = 0
           ctx.mouthValue.value = 0; ctx.mouthHooked = false
           controllers.parameterFrame.bindMouthOverride(); bindStageContextEvents(ctx, fallback, retry); controllers.interactions.bind(); controllers.layoutFit.fit(); controllers.layoutFit.scheduleNativeLayout()
-          setVisible(true); syncPause(); setState('ready', 'Live2D 已连接')
+          setVisible(true); syncPause(); setState('ready', tComposablesLive2d('connected'))
           // Absolute companion stages do not resize when a model arrives. Fit after
           // visibility is enabled, otherwise the hidden-stage guard skips centering.
           controllers.layoutFit.layout()
@@ -639,17 +640,17 @@ export function createLifecycleController(
           // 重试重新拉起线程（与"动作/换装失败但模型仍显示"的退化不同）。
           if (e.name === NATIVE_RENDER_STOPPED) {
             destroyRuntime()
-            setState('degraded', 'Live2D 渲染已停止', detail, true)
+            setState('degraded', tComposablesLive2d('renderStopped'), detail, true)
             scheduleNativeStoppedRetry()
             return
           }
           // wl-live2d 复用这一个回调报告初始载入和之后的 outfit/motion
           // 错误。后者不代表已经显示的模型失效，不能因此切回静态立绘。
           if (ctx.ready.value && ctx.loadedCharacter.value === char) {
-            setState('degraded', 'Live2D 动作或换装暂不可用', detail, true)
+            setState('degraded', tComposablesLive2d('motionOrOutfitUnavailable'), detail, true)
             return
           }
-          fallback('Live2D 模型加载失败', detail); finish(false)
+          fallback(tComposablesLive2d('modelLoadFailed'), detail); finish(false)
         })
       })()
     })
@@ -697,7 +698,7 @@ export function createLifecycleController(
     if (!ctx.ready.value || !ctx.model?.visible) return true
     const model = ctx.model, token = ctx.lifecycleToken
     if (typeof model.expression !== 'function') {
-      setState('degraded', 'Live2D 换装暂不可用', '当前运行库未提供 Expression 接口', true)
+      setState('degraded', tComposablesLive2d('outfitUnavailable'), tComposablesLive2d('noExpressionApi'), true)
       return false
     }
     const isCurrent = () => request === outfitRequest && generation === runtimeGeneration && token === ctx.lifecycleToken
@@ -707,14 +708,14 @@ export function createLifecycleController(
       const started = await Promise.resolve(model.expression(target.expression))
       if (!isCurrent()) return false
       if (started === false) {
-        setState('degraded', 'Live2D 换装未完成', `模型拒绝了 ${target.label} Expression`, true)
+        setState('degraded', tComposablesLive2d('outfitIncomplete'), tComposablesLive2d('expressionRejected', { label: target.label }), true)
         return false
       }
-      setState('ready', 'Live2D 已连接')
+      setState('ready', tComposablesLive2d('connected'))
       return true
     } catch (error) {
       if (!isCurrent()) return false
-      setState('degraded', 'Live2D 换装暂不可用', errorMessage(error), true)
+      setState('degraded', tComposablesLive2d('outfitUnavailable'), errorMessage(error), true)
       return false
     }
   }
@@ -722,7 +723,7 @@ export function createLifecycleController(
   function fallback(text: string, detail: string) {
     controllers.interactions.stopAudio()
     ctx.ready.value = false; ctx.mouthValue.value = 0; ctx.interactionHint.value = ''; setVisible(false)
-    setState('fallback', text || '静态立绘', detail || '', true)
+    setState('fallback', text || tComposablesLive2d('staticPortrait'), detail || '', true)
   }
 
   function destroyRuntime() {

@@ -1,5 +1,6 @@
 import { directModels as models } from '../../types/direct-models.mts'
 import { engineParameters } from '../../types/engine-manifest.mts'
+import { tConfigCatalog } from '../i18n/configCatalog.ts'
 
 export const directLimits = engineParameters.nativeImage
 export function validDirectSize(value: unknown, spec: { alignment: number; maxSize: number }): value is number {
@@ -15,7 +16,7 @@ export function validDirectCfg(value: unknown): value is number {
 
 function qwenOption<T extends keyof typeof models & `qwen-${string}`>(value: T, label: string) {
   const spec = models[value]
-  return { value, label: `${label} · ${spec.steps} 步`, fixedSampling: spec.distilled, spec }
+  return { value, label: tConfigCatalog('directModelStepsLabel', { label, steps: spec.steps }), fixedSampling: spec.distilled, spec }
 }
 export const qwenModels = [
   qwenOption('qwen-image-2.1-turbo', 'Qwen-Image 2.1 Turbo'),

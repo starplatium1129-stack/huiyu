@@ -1,5 +1,6 @@
 import { isVideoUploadReply, isVideoPromptPreviewReply, type VideoUploadReply } from '../../types/runtime-http.generated'
 import { apiClient } from './client'
+import { tApiVideo } from '../i18n/apiVideo'
 import type { VideoPromptPreview, VideoPromptPreviewRequest } from '../../types/videoPrompt'
 import { validVideoDriverName } from '@/application/studio/videoInputs'
 import type { DrivingInput } from '@/types/generation'
@@ -15,7 +16,7 @@ import type { VideoModelStatus, VideoDefaults, VideoQuality, VideoAttention, H3S
 export { REFERENCE_VIDEO_MODEL, WAN_A14B_VIDEO_MODEL } from '../application/studio/videoModels'
 export type { VideoMode, VideoDefaults, VideoModelStatus, VideoAttention, VideoQuality, H3Steps, H3StepChoice, WanResolution } from '../types/videoModels'
 export const WAN_720_MAX_SECONDS = 3
-export const WAN_720_DURATION_LIMIT = '720p 支持 2 或 3 秒，5 秒请选择 480p。'
+export const wan720DurationLimit = () => tApiVideo('wan720DurationLimit')
 type VideoJobStatus = 'queued' | 'running' | 'cancelling' | 'succeeded' | 'failed' | 'cancelled'
 export type H3Decoder = 'dwd' | 'lightvae' | 'original'
 
@@ -156,7 +157,7 @@ export function fetchVideoJob(id: string, signal?: AbortSignal): Promise<VideoJo
 }
 
 export function cancelVideoJob(id: string, signal?: AbortSignal): Promise<VideoJobResponse> {
-  if (isRuntimeTaskId(id)) return cancelRuntimeTask(id, signal).then(task => { if (!task) throw new Error('任务尚未找到'); return { ok: true, job: taskVideoJob(task) } })
+  if (isRuntimeTaskId(id)) return cancelRuntimeTask(id, signal).then(task => { if (!task) throw new Error(tApiVideo('taskNotFound')); return { ok: true, job: taskVideoJob(task) } })
   return apiClient.request<VideoJobResponse>(`/api/video/jobs/${encodeURIComponent(id)}`, {
     method: 'DELETE',
     signal,
@@ -288,7 +289,7 @@ export function fetchVideoBatch(id: string, signal?: AbortSignal): Promise<Video
 }
 
 export function cancelVideoBatch(id: string, signal?: AbortSignal): Promise<VideoBatchResponse> {
-  if (isRuntimeTaskId(id)) return cancelRuntimeTask(id, signal).then(task => { if (!task) throw new Error('任务尚未找到'); return { ok: true, batch: taskVideoBatch(task) } })
+  if (isRuntimeTaskId(id)) return cancelRuntimeTask(id, signal).then(task => { if (!task) throw new Error(tApiVideo('taskNotFound')); return { ok: true, batch: taskVideoBatch(task) } })
   return apiClient.request<VideoBatchResponse>(`/api/video/batches/${encodeURIComponent(id)}`, {
     method: 'DELETE',
     signal,

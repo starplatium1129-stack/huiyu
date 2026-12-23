@@ -1,4 +1,5 @@
 import type { ArtworkRecord } from '../../types/artwork.ts'
+import { tAppArtwork } from '../../i18n/appArtwork.ts'
 
 export type ImageImportOwner =
   | { kind: 'web'; origin: string; sourceProfileId?: string }
@@ -31,7 +32,7 @@ export function imageImportOwnerKey(owner: ImageImportOwner): string {
     : [owner.kind, owner.origin, owner.sourceProfileId ?? ''])
 }
 export function parseLocalImageImport(value: unknown): LocalImageImport {
-  const invalid = () => { throw new Error('图片导入恢复记录无效，原记录已保留；请勿重新导入同一批图片。') }
+  const invalid = () => { throw new Error(tAppArtwork('importRecordInvalid')) }
   if (!record(value) || value.version !== 1 || !text(value.name) || value.name.length > 1024
     || !record(value.owner) || !record(value.input)) return invalid()
   const { owner, input } = value

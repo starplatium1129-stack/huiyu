@@ -1,36 +1,37 @@
 import type { Anime25DCapabilityItem } from './types'
+import { tAnime25d } from '../i18n/anime25d'
 
 export const IKI_EXPRESSION_LABELS: Readonly<Record<string, string>> = {
-  smile: '微笑',
-  laugh: '大笑',
-  surprised: '惊讶',
-  relieved: '安心',
-  angry: '生气',
-  sad: '难过',
-  nervous: '紧张',
-  shy: '害羞',
+  get smile() { return tAnime25d('exprSmile') },
+  get laugh() { return tAnime25d('exprLaugh') },
+  get surprised() { return tAnime25d('exprSurprised') },
+  get relieved() { return tAnime25d('exprRelieved') },
+  get angry() { return tAnime25d('exprAngry') },
+  get sad() { return tAnime25d('exprSad') },
+  get nervous() { return tAnime25d('exprNervous') },
+  get shy() { return tAnime25d('exprShy') },
 }
 
 export const IKI_MOTION_LABELS: Readonly<Record<string, string>> = {
-  Nod: '点点头',
-  Shake: '摇摇头',
-  Tilt: '歪歪头',
-  Flinch: '吓一跳',
-  Bounce: '开心蹦跳',
-  Droop: '垂头丧气',
+  get Nod() { return tAnime25d('motionNod') },
+  get Shake() { return tAnime25d('motionShake') },
+  get Tilt() { return tAnime25d('motionTilt') },
+  get Flinch() { return tAnime25d('motionFlinch') },
+  get Bounce() { return tAnime25d('motionBounce') },
+  get Droop() { return tAnime25d('motionDroop') },
 }
 
-export const ANIME_EXPRESSIONS: Anime25DCapabilityItem[] = Object.entries(IKI_EXPRESSION_LABELS).map(
-  ([id, label]) => ({ id, label }),
+export const ANIME_EXPRESSIONS: Anime25DCapabilityItem[] = Object.keys(IKI_EXPRESSION_LABELS).map(
+  id => ({ id, get label() { return IKI_EXPRESSION_LABELS[id] || id } }),
 )
 
-export const ANIME_MOTIONS: Anime25DCapabilityItem[] = Object.entries(IKI_MOTION_LABELS).map(
-  ([id, label]) => ({ id, label }),
+export const ANIME_MOTIONS: Anime25DCapabilityItem[] = Object.keys(IKI_MOTION_LABELS).map(
+  id => ({ id, get label() { return IKI_MOTION_LABELS[id] || id } }),
 )
 
 export function formatIkiExpressionLabel(id: string): string {
-  if (id === 'starry') return '星星眼'
-  if (id === 'pout') return '嘟嘴'
+  if (id === 'starry') return tAnime25d('exprStarry')
+  if (id === 'pout') return tAnime25d('exprPout')
   return IKI_EXPRESSION_LABELS[id] || id
 }
 

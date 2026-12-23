@@ -1,4 +1,6 @@
 import { createApp, defineAsyncComponent, h } from 'vue'
+import { tShellUtils } from './i18n/shellUtils'
+import { shellText } from './i18n/shell'
 import { createPinia } from 'pinia'
 import { createMemoryHistory, createRouter, RouterView } from 'vue-router'
 import { TooltipProvider } from 'reka-ui'
@@ -27,7 +29,7 @@ else void start().catch(error => {
   const retry = document.createElement('button')
   retry.className = 'btn companion-startup-retry'
   retry.type = 'button'
-  retry.textContent = '桌宠暂未加载，重试'
+  retry.textContent = tShellUtils('companionRetry')
   retry.addEventListener('click', () => location.reload())
   root.replaceChildren(retry)
   const rect = retry.getBoundingClientRect()
@@ -47,7 +49,7 @@ async function start() {
   }))
   const router = createRouter({
     history: createMemoryHistory(),
-    routes: [{ path: '/companion', component: () => import('./views/RoomRouteView.vue'), props: { page: 'companion', label: '桌面陪伴' } }],
+    routes: [{ path: '/companion', component: () => import('./views/RoomRouteView.vue'), props: { page: 'companion', label: shellText('companion') } }],
   })
   const platform = initializePlatform()
   setStartupProfile(platform)

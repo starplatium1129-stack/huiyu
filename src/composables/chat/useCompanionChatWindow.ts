@@ -28,6 +28,8 @@ import { useCompanionChatAttachments } from './useCompanionChatAttachments'
 import { useCompanionChatDock } from './useCompanionChatDock'
 import { copyText } from '@/utils/clipboard'
 import { observeWindowVisibility } from '@/platform/windowVisibility'
+import { tComposablesChat } from '@/i18n/composablesChat'
+import { tComposablesCompanionLazy } from '@/i18n/composablesCompanionLazy'
 
 /** Inline settings replace their focused content; keep the persistent entry usable. */
 export function useInlinePanelFocus(open: Ref<boolean>, panel: () => HTMLElement | null, trigger: Ref<HTMLElement | null>) {
@@ -118,7 +120,7 @@ async function handleStoryAction(action: ChatStoryAction) {
   cancelSpeechActivity()
   try {
     await relayChatCommand(bridge, { command: 'story-action', character: activeChar.value, branchId: branchId.value, storyAction: action }, controller.signal)
-  } catch { if (alive && !controller.signal.aborted) listenerError('剧情操作未被接收，请检查角色窗后重试。') }
+  } catch { if (alive && !controller.signal.aborted) listenerError(tComposablesCompanionLazy('storyOpNotReceived')) }
   finally { if (storyRelay === controller) { storyRelay = null; storyBusy.value = false } }
 }
 const attachments = useCompanionChatAttachments({
@@ -154,11 +156,11 @@ const speechSessionActive = computed(() => {
   return speechSession.isSessionActive()
 })
 const speechButtonText = computed(() => {
-  if (speechState.value === 'acquiring') return '启动中…'
-  if (speechState.value === 'capturing') return '松开结束'
-  if (speechState.value === 'recognizing') return '识别中…'
-  if (speechState.value === 'error') return '重试'
-  return '按住说话'
+  if (speechState.value === 'acquiring') return tComposablesChat('speechStarting')
+  if (speechState.value === 'capturing') return tComposablesChat('speechReleaseToFinish')
+  if (speechState.value === 'recognizing') return tComposablesChat('speechRecognizing')
+  if (speechState.value === 'error') return tComposablesChat('speechRetry')
+  return tComposablesChat('speechHoldToTalk')
 })
 
 function readLive() {
@@ -184,7 +186,7 @@ async function onSend() {
       if (!current()) return
       if (inputText.value.trim() === text) inputText.value = ''
       if (storage.draft(character).trim() === text) storage.setDraft(character, '')
-    } catch { if (current()) listenerError('发送失败，草稿已保留，请重试。') }
+    } catch { if (current()) listenerError(tComposablesCompanionLazy('sendFailedDraftKept')) }
     finally {
       if (textRelay === controller) {
         textRelay = null; sending.value = false
@@ -192,7 +194,7 @@ async function onSend() {
       }
     }
   } else {
-    listenerError('桌宠桥未连接，无法发送（请在角色窗中打开聊天）。')
+    listenerError(tComposablesCompanionLazy('companionBridgeDisconnected'))
   }
 }
 function cancelTextRelay() { textRelay?.abort(); textRelay = null; sending.value = false; storyRelay?.abort(); storyRelay = null; storyBusy.value = false }
@@ -202,7 +204,7 @@ function onStop() {
   cancelTextRelay()
   if (attachments.capturingScreen.value) attachments.cancelCapture()
   else attachments.cancelAttachments()
-  if (bridge) void bridge.chatRelay({ command: 'stop' }).catch(() => listenerError('停止失败，请重试。'))
+  if (bridge) void bridge.chatRelay({ command: 'stop' }).catch(() => listenerError(tComposablesCompanionLazy('stopFailedRetry')))
 }
 
 function switchCharacter(id: string) {
@@ -210,7 +212,7 @@ function switchCharacter(id: string) {
   cancelTextRelay()
   attachments.cancelCapture()
   if (bridge) {
-    void bridge.chatRelay({ command: 'switch-character', character: id }).catch(() => listenerError('角色切换失败，请重试。'))
+    void bridge.chatRelay({ command: 'switch-character', character: id }).catch(() => listenerError(tComposablesCompanionLazy('switchCharFailedRetry')))
   } else {
     storage.setActive(id)
     liveState.activeChar = id
@@ -237,7 +239,7 @@ function closeWindow() {
   // WebView2 内容被卸载、再次打开显示空白白板。
   if (bridge?.hideChatWindow) {
     attachments.suspendAttachments()
-    void bridge.hideChatWindow().catch(() => listenerError('收起对白失败，请重试。'))
+    void bridge.hideChatWindow().catch(() => listenerError(tComposablesCompanionLazy('hideChatWindowFailed')))
     return
   }
   attachments.cancelAttachments()
@@ -265,13 +267,13 @@ function onSpeechText(text: string, source: string) {
     return
   }
   if (source === 'auto' && !speechSession.isSessionActive()) {
-    if (speechSession.onWakeText(text)) listenerNotice(`已唤醒${currentCharacter.value.name}，直接对话吧`)
+    if (speechSession.onWakeText(text)) listenerNotice(tComposablesCompanionLazy('wakeCharacterNotice', { name: currentCharacter.value.name }))
     return
   }
   const action = speechSession.onSessionText(text)
   if (action === 'end') {
     speechSession.endSession()
-    listenerNotice('已退出连续对话')
+    listenerNotice(tComposablesCompanionLazy('exitedContinuousChat'))
     return
   }
   if (action === 'submit') {
@@ -285,7 +287,7 @@ function commitSpeechText(text: string) {
   if (speechConfig.value.autoSend && canSend.value) void onSend()
   else {
     speechSession.markReplyIdle()
-    listenerNotice(liveState.chatReady ? '识别文字已填入输入框。' : '识别文字已保存，连接聊天后可发送。')
+    listenerNotice(liveState.chatReady ? tComposablesCompanionLazy('recognizedTextFilled') : tComposablesCompanionLazy('recognizedTextSavedConnect'))
   }
 }
 
@@ -339,7 +341,7 @@ watch([speechState, canCapture, speechSessionState, inputText], reconcileAutoLis
 
 function onSpeechSessionEnd() {
   speechSession.endSession()
-  listenerNotice('已结束连续对话')
+  listenerNotice(tComposablesChat('continuousChatEnded'))
   reconcileAutoListen()
 }
 function onSpeechSettingsSaved(config: SpeechInputConfig) {
@@ -402,8 +404,8 @@ const { showLatest: hasNew, latest } = useConversationReading(listRef, () => vis
 const { docked, docking, toggleDock, startWindowDrag, cancelWindowDrag } = useCompanionChatDock(bridge, windowVisible, listenerError)
 
 async function copyMessage(content: string) {
-  if (await copyText(content)) listenerNotice('已复制')
-  else listenerError('复制失败，可以选中文字后复制。')
+  if (await copyText(content)) listenerNotice(tComposablesCompanionLazy('copiedShort'))
+  else listenerError(tComposablesCompanionLazy('copyFailedManual'))
 }
 
 /* —— 生命周期 —— */

@@ -1,6 +1,7 @@
 import { ref, type Ref } from 'vue'
 import type { NativeAnimationDirective, NativeMotionPriority } from '@soullink-emotion/engine'
 import type { EmotionRuntime } from '@/utils/emotionRuntime'
+import { tComposablesLive2d } from '@/i18n/composablesLive2d'
 
 interface BlinkScheduler { update(deltaSeconds: number): number; reset(): void }
 type BlinkPhase = 'open' | 'closing' | 'closed' | 'opening'
@@ -114,7 +115,7 @@ function readLive2DExtension(value: unknown): Live2DExtensionStatus | undefined 
 }
 
 export function readLive2DCatalog(value: unknown): Live2DCatalog {
-  if (!isRecord(value) || !isRecord(value.models)) throw new Error('Live2D 状态响应格式无效')
+  if (!isRecord(value) || !isRecord(value.models)) throw new Error(tComposablesLive2d('catalogFormatInvalid'))
   const models: Record<string, Live2DModelInfo> = {}
   for (const [character, raw] of Object.entries(value.models)) {
     if (!isRecord(raw)) continue

@@ -5,6 +5,7 @@ import {
 } from '../../utils/storageKeys.ts'
 
 const HISTORY = 'aics_chat_v1', THEME = 'aics_theme'
+import { tPlatformRuntime } from '../../i18n/platformRuntime.ts'
 const BASE_KEYS = [HISTORY, CHAT_STORY_SUMMARY_KEY, CHAT_LOREBOOKS_KEY, CHAT_RP_SETTINGS_KEY, CHAT_SCENE_STATE_KEY,
   CHAT_PREFERENCES_KEY, CHAT_ROOM_BG_KEY, THEME, 'atelier-desktop-appearance-v1'] as const
 const KEYS = [...BASE_KEYS, ...PROFILE_SELECTION_KEYS] as const
@@ -33,10 +34,10 @@ function serialize(key: LegacyKey, raw: string): string {
       break
     }
   }
-  if (valid === false) throw new Error('旧选项格式无效')
+  if (valid === false) throw new Error(tPlatformRuntime('legOptInvalid'))
   if (valid) return raw
   const value: unknown = JSON.parse(raw)
-  if (!object(value)) throw new Error('旧资料格式无效')
+  if (!object(value)) throw new Error(tPlatformRuntime('legProfileInvalid'))
   if (key === HISTORY) {
     assertChatVersion(value, CHAT_HISTORY_STORAGE_VERSION)
     // Old web snapshots allowed id-only or unnumbered messages. Preserve the
@@ -45,7 +46,7 @@ function serialize(key: LegacyKey, raw: string): string {
       if (!Array.isArray(messages)) return
       const seen = new Set<string>()
       for (const message of messages) {
-        if (!object(message)) throw new Error('旧聊天消息格式无效')
+        if (!object(message)) throw new Error(tPlatformRuntime('legMsgInvalid'))
         const original = typeof message.mid === 'string' && message.mid || typeof message.id === 'string' && message.id
         const id = original && !seen.has(original) ? original : 'legacy-' + crypto.randomUUID()
         message.mid = id
@@ -78,7 +79,7 @@ export async function bootstrapLegacyProfile(
   // fields; intersect with our own allowlist, never copy a server-supplied key.
   const extended = object(reply) && reply.version === 2
   const missing = extended ? reply.missing : reply
-  if (!Array.isArray(missing) || missing.some(key => typeof key !== 'string')) throw new Error('旧资料迁移回执无效')
+  if (!Array.isArray(missing) || missing.some(key => typeof key !== 'string')) throw new Error(tPlatformRuntime('legReceiptInvalid'))
   const failed: LegacyKey[] = []
   for (const [key, raw] of present) {
     if (!extended && (PROFILE_SELECTION_KEYS as readonly string[]).includes(key)) { failed.push(key); continue }
@@ -88,7 +89,7 @@ export async function bootstrapLegacyProfile(
       const value = serialize(key, raw)
       check()
       const response = await request<{ imported: boolean }>({ kind: 'profile.importLegacy', operationId: crypto.randomUUID(), key, value })
-      if (typeof response?.imported !== 'boolean') throw new Error('旧资料迁移回执无效')
+      if (typeof response?.imported !== 'boolean') throw new Error(tPlatformRuntime('legReceiptInvalid'))
     } catch { failed.push(key) }
     check()
   }
