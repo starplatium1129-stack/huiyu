@@ -45,7 +45,6 @@ export default {
   prepareRunner: "Prepare the equivalent {value1} model",
   unconfirmed: "Readiness of the equivalent model is unconfirmed.",
   customBadge: "Custom",
-  customModelHint: "Custom base model",
   customAssets: "Anima custom assets",
   customAssetsSummary: "Local resources and compatibility",
   notAvailable: "No equivalent model is available for the other runtime. Choose another base model.",

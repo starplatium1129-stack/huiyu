@@ -13,13 +13,6 @@ pub(crate) fn is_anima(spec: &Value) -> bool {
         || spec["family"] == "anima"
 }
 
-fn capability(spec: &Value, name: &str, legacy: &str) -> bool {
-    spec["capabilities"][name]
-        .as_bool()
-        .or_else(|| spec[legacy].as_bool())
-        .unwrap_or(false)
-}
-
 fn supports_lora(spec: &Value) -> bool {
     // A missing capability is advisory metadata, not a hard incompatibility.
     // Explicit lora=false remains authoritative (current 2.9B manifests), while

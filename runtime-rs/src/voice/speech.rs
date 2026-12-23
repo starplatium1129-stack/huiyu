@@ -94,8 +94,6 @@ struct Active {
     gpt: String,
     sovits: String,
     voice: String,
-    #[allow(dead_code)]
-    lora: String,
 }
 #[derive(Default)]
 struct AudioCache {
@@ -476,7 +474,6 @@ impl Speech {
             voice: value.voice.clone(),
             gpt: value.profile.gpt_weights_path.clone(),
             sovits: value.profile.sovits_weights_path.clone(),
-            lora: value.profile.lora_weights_path.clone(),
         };
     }
     fn active_voice(&self, settings: &Settings) -> String {

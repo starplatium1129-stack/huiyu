@@ -16,7 +16,6 @@ export default {
   transparent: "Transparent background",
   opaque: "Opaque background",
   collapse: "Hide particle preview",
-  previewCurrent: "View current particle portrait",
   replacement: "Replacement preview",
   candidate: "Candidate in this window",
   checkOrigin: "Original source needs checking",

@@ -1,5 +1,5 @@
 mod chatgpt_http;
-use huiyu_chat::chat::{Client, Error, Result, compatible, local_persona, persona, request_body, responses, settings, stream, transport, validation};
+use huiyu_chat::chat::{Client, Error, Result, compatible, local_persona, persona, request_body, responses, settings, stream, validation};
 mod card_library;
 mod completion;
 pub(crate) use completion::strip_reasoning_tags;

@@ -29,34 +29,6 @@ impl Renderer {
         .expect("render image readback failed")
     }
 
-    /// Query the painted pixel, including texture alpha, masks and hidden parts.
-    /// Only clicks read back from the GPU; the normal frame loop is unchanged.
-    pub fn render_alpha_at(
-        &mut self,
-        model: &Model,
-        transform: &ViewTransform,
-        textures: &[Texture],
-        width: u32,
-        height: u32,
-        x: u32,
-        y: u32,
-    ) -> Result<u8, String> {
-        if x >= width || y >= height {
-            return Ok(0);
-        }
-        let pixel = self.render_region_to_image(
-            model,
-            transform,
-            textures,
-            width,
-            height,
-            false,
-            None,
-            (x, y, 1, 1),
-        )?;
-        Ok(pixel[3])
-    }
-
     fn render_region_to_image(
         &mut self,
         model: &Model,

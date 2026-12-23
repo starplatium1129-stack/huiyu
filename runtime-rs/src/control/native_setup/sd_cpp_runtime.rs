@@ -4,12 +4,10 @@ use crate::generation::native::adapters;
 use crate::sd_cpp_distribution;
 use std::fs::{self, File};
 pub(super) use huiyu_runtime_distribution::sd_cpp_install::{
-    SdCppVariant, accelerator, installed_for_variant, manifest_sha256, release, rename_with_retry,
+    SdCppVariant, accelerator, installed_for_variant, release,
     runtime_dir, select_variant, support_reasons,
 };
 use huiyu_runtime_distribution::sd_cpp_install::SdCppArchives;
-#[cfg(windows)]
-pub(super) use huiyu_runtime_distribution::sd_cpp_install::pin_directory_no_delete;
 
 pub(super) fn is_sd_cpp_model(model_id: &str) -> bool {
     adapters::is_sd_cpp_id(model_id) || adapters::prefers_sd_cpp(model_id)

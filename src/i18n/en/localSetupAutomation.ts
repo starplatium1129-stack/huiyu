@@ -1,7 +1,6 @@
 import type { LocalSetupAutomationMessageKey } from '../localSetupAutomation'
 
 export default {
-  recommendedWord: "Recommended",
   recommendedModel: "{label} · Recommended",
   olderNvidia: "Older NVIDIA GPUs",
   experimental: "Experimental",

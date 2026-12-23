@@ -78,24 +78,8 @@ pub(super) fn wai(frozen: Value, config: &Config) -> Result<ComfyPlan> {
     })
 }
 impl Service {
-    pub fn for_images(
-        config: Config,
-        transport: LocalUpstream,
-        shutdown: CancellationToken,
-    ) -> Result<Self> {
-        Ok(Self::image_scope(config, transport, shutdown)?.finish(RuntimePorts::default()))
-    }
-
     pub fn image_scope(config: Config, transport: LocalUpstream, shutdown: CancellationToken) -> Result<ScopeBuilder> {
         Self::with_scope(config, transport, shutdown, Scope::Images, None)
-    }
-    pub fn for_video(
-        config: Config,
-        transport: LocalUpstream,
-        shutdown: CancellationToken,
-        native: super::NativeBootstrap,
-    ) -> Result<Self> {
-        Self::video_with_ports(config, transport, shutdown, native, RuntimePorts::default())
     }
 
     pub fn video_with_ports(

@@ -169,9 +169,6 @@ const frameStyle = computed(() => !props.deferredPreviewRatio || duration.value 
 watch(previewVisible, visible => { if (!visible) pendingPlay.value = false })
 watch(mediaError, message => { if (message) pendingPlay.value = false })
 
-const progressPercent = computed(() =>
-  duration.value > 0 ? Math.min(100, Math.max(0, (currentTime.value / duration.value) * 100)) : 0)
-
 function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds <= 0) return '0:00'
   const total = Math.floor(seconds)

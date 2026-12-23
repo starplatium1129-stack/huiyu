@@ -1,7 +1,6 @@
 import type { LocalSetupAutomationMessageKey } from '../localSetupAutomation'
 
 export default {
-  recommendedWord: "推奨",
   recommendedModel: "{label} · 推奨",
   olderNvidia: "旧世代の NVIDIA",
   experimental: "試験版",

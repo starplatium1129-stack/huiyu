@@ -342,45 +342,6 @@ export function aggregateIsCurrent(): boolean {
   }
 }
 
-/** 从已有的 data/tags.json 拆分为各分类分片文件（按 Category 分组） */
-export function writeTagShards(): number {
-  (require('./catalog-snapshot.ts') as typeof import('./catalog-snapshot.ts')).assertLegacyWrite(root);
-  checkTagPath(root, aggregatePath);
-  const tags = readJson<TagEntry[]>(aggregatePath);
-  const previous = fs.existsSync(manifestPath) ? readManifest() : null;
-  buildTagDictionary(tags, previous?.dictionary);
-  const groups = new Map<string, TagEntry[]>();
-  for (const tag of tags) {
-    const items = groups.get(tag.cat) ?? [];
-    items.push(tag);
-    groups.set(tag.cat, items);
-  }
-  const manifest: TagManifest = previous
-    ? { ...previous, files: previous.files.filter(entry => groups.has(entry.category)).map(entry => ({ ...entry })) }
-    : { version: 1, description: '词条分片清单。按分类顺序合并为 data/tags.json。', files: [] };
-  for (const [category, items] of groups) {
-    let entry = manifest.files.find(item => item.category === category);
-    if (!entry) {
-      entry = { file: `${categorySlug(category)}.json`, category, label: CATEGORY_LABELS[category] || category };
-      manifest.files.push(entry);
-    }
-    entry.count = items.length;
-  }
-  validateTagManifest(manifest);
-  const files: Array<{ path: string; content: string | null }> = manifest.files.map(entry => ({
-    path: path.join(shardsDir, entry.file),
-    content: jsonText({ version: 1, category: entry.category, label: entry.label || entry.category, tags: groups.get(entry.category) }),
-  }));
-  for (const entry of previous?.files ?? []) {
-    if (!groups.has(entry.category)) files.push({ path: path.join(shardsDir, entry.file), content: null });
-  }
-  files.push({ path: manifestPath, content: jsonText(manifest) });
-  for (const file of files) checkTagPath(root, file.path, true);
-  fs.mkdirSync(shardsDir, { recursive: true });
-  writeTagFiles(root, files);
-  return tags.length;
-}
-
 export {
   aggregatePath,
   dictionaryPath,

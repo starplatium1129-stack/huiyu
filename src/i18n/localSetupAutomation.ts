@@ -1,7 +1,6 @@
 import { createLocaleBook } from './runtime'
 
 const messages = {
-  recommendedWord: "推荐",
   recommendedModel: "{label} · 推荐",
   olderNvidia: "旧款 NVIDIA",
   experimental: "实验性",

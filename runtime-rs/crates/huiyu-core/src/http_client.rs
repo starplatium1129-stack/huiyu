@@ -2,7 +2,6 @@ mod system_proxy;
 
 use std::sync::{Arc, RwLock};
 use std::time::Duration;
-use url::Url;
 
 pub use system_proxy::{SystemProxyConfig, system_proxy};
 
@@ -110,10 +109,4 @@ impl DynamicClient {
         }
         reqwest::Client::new()
     }
-}
-
-/// Resolve an HTTP(S)-only proxy URL for external engines that cannot handle SOCKS
-/// (e.g. `rustxng` on `reqwest 0.12`).
-pub fn resolve_http_proxy_for_url(target: &Url) -> Option<String> {
-    SystemProxyConfig::current().resolve_http_only_for_url(target)
 }

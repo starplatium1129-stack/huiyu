@@ -45,7 +45,6 @@ export default {
   prepareRunner: "同じモデルの{value1}版を準備",
   unconfirmed: "同じモデルの準備状況は未確認です。",
   customBadge: "カスタム",
-  customModelHint: "カスタムベースモデル",
   customAssets: "Anima カスタムリソース",
   customAssetsSummary: "ローカルリソースと互換性",
   notAvailable: "別の実行エンジン用に同じモデルはありません。ベースモデルから別のモデルを選択できます。",

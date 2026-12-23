@@ -117,17 +117,6 @@ impl SystemProxyConfig {
 
         None
     }
-
-    /// Resolve an HTTP(S)-only proxy URL (excluding SOCKS) for clients such as
-    /// `rustxng` (`reqwest 0.12` without the `socks` feature).
-    pub fn resolve_http_only_for_url(&self, target: &Url) -> Option<String> {
-        let url = self.resolve_for_url(target)?;
-        if matches!(url.scheme(), "http" | "https") {
-            Some(url.to_string())
-        } else {
-            None
-        }
-    }
 }
 
 pub fn system_proxy() -> reqwest::Proxy {

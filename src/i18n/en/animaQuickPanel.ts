@@ -8,7 +8,6 @@ export default {
   remacri: "Remacri · Upscale only",
   auto: "Auto",
   latent: "Latent · Second redraw pass",
-  fullSteps: "Off · All steps, no loss",
   emptyPrompt: "Not entered",
   bothLengths: "Characters: {pos} positive / {neg} negative",
   positiveLength: "Positive: {pos} characters",

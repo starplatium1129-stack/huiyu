@@ -16,7 +16,6 @@ export default {
   transparent: "透明な背景",
   opaque: "不透明な背景",
   collapse: "パーティクルプレビューを閉じる",
-  previewCurrent: "現在のパーティクル表示を見る",
   replacement: "置き換え後のプレビュー",
   candidate: "このウィンドウの候補",
   checkOrigin: "元の保存先を要確認",

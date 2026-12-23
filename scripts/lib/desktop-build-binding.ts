@@ -25,7 +25,7 @@ const uiFiles = new Set([
   'assets/favicon.svg', 'assets/logo.svg', 'assets/logo-light.svg', 'assets/theme-bootstrap.ts', 'assets/theme-bootstrap.js',
   'data/popular-onboarding.json', 'data/presets.json', 'data/tags-dictionary.json',
   'scripts/lib/data-version.ts', 'scripts/lib/precompressed-artifacts.ts', 'scripts/lib/route-byte-hints.mts',
-  'scripts/lib/chinese-font-subsets.mts', 'scripts/lib/studio-browser-catalogs.mts', 'scripts/maintenance/first-screen-deps.ts',
+  'scripts/lib/studio-browser-catalogs.mts', 'scripts/maintenance/first-screen-deps.ts',
   'scripts/maintenance/check-bundle-budget.ts', 'scripts/maintenance/precompress.ts', 'scripts/maintenance/prepare-tauri.ts',
   'scripts/lib/desktop-ui-stage.ts', 'scripts/lib/desktop-output-ownership.ts', 'scripts/lib/desktop-local-resource-stage.ts',
 ]);

@@ -175,62 +175,6 @@ struct Pipelines {
     mask: wgpu::RenderPipeline,
 }
 
-pub fn new_device() -> Result<(Arc<wgpu::Device>, Arc<wgpu::Queue>), String> {
-    let instance = wgpu::Instance::new(&wgpu::InstanceDescriptor {
-        backends: if cfg!(target_os = "windows") {
-            wgpu::Backends::DX12
-        } else {
-            wgpu::Backends::PRIMARY
-        },
-        ..Default::default()
-    });
-    let adapter = block_on(instance.request_adapter(&wgpu::RequestAdapterOptions {
-        power_preference: wgpu::PowerPreference::HighPerformance,
-        force_fallback_adapter: false,
-        compatible_surface: None,
-    }))
-    .map_err(|e| format!("no adapter available: {e}"))?;
-    let adapter_info = adapter.get_info();
-    if cfg!(target_os = "windows") && adapter_info.backend != wgpu::Backend::Dx12 {
-        return Err(format!(
-            "expected DX12 adapter, got {:?} ({})",
-            adapter_info.backend, adapter_info.name
-        ));
-    }
-    eprintln!(
-        "[live2d] offscreen adapter: {} backend={:?}",
-        adapter_info.name, adapter_info.backend
-    );
-    let (device, queue) = block_on(adapter.request_device(&wgpu::DeviceDescriptor {
-        label: Some("live2d-native"),
-        required_features: wgpu::Features::empty(),
-        required_limits: wgpu::Limits::default(),
-        experimental_features: wgpu::ExperimentalFeatures::disabled(),
-        memory_hints: wgpu::MemoryHints::default(),
-        trace: wgpu::Trace::Off,
-    }))
-    .map_err(|e| format!("no device: {e}"))?;
-    Ok((Arc::new(device), Arc::new(queue)))
-}
-
-fn block_on<F: std::future::Future>(future: F) -> F::Output {
-    use std::task::{Context, Poll, RawWaker, RawWakerVTable, Waker};
-    fn noop(_: *const ()) {}
-    fn clone(_: *const ()) -> RawWaker {
-        let vtable: &'static RawWakerVTable = &RawWakerVTable::new(clone, noop, noop, noop);
-        RawWaker::new(std::ptr::null(), vtable)
-    }
-    let waker = unsafe { Waker::from_raw(clone(std::ptr::null())) };
-    let mut cx = Context::from_waker(&waker);
-    let mut future = Box::pin(future);
-    loop {
-        match future.as_mut().poll(&mut cx) {
-            Poll::Ready(value) => return value,
-            Poll::Pending => std::thread::yield_now(),
-        }
-    }
-}
-
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum BlendKind {
     Normal = 0,

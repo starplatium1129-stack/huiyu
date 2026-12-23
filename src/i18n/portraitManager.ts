@@ -16,7 +16,6 @@ const messages = {
   transparent: "透明背景",
   opaque: "不透明背景",
   collapse: "收起粒子预览",
-  previewCurrent: "查看当前粒子形象",
   replacement: "替换预览",
   candidate: "本窗口候选",
   checkOrigin: "原来源待核对",

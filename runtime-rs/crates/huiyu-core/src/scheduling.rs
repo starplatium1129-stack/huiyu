@@ -1,7 +1,6 @@
 //! Priority policy for bounded, cooperative asynchronous work. This module does
 //! not launch or abort GPU/OS workers: an executor must own its work in the
 //! returned future and must not detach blocking work from that future.
-pub mod residency;
 
 use serde::{Deserialize, Serialize};
 use std::{

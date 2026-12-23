@@ -8,7 +8,6 @@ export default {
   remacri: "Remacri · 拡大のみ",
   auto: "自動",
   latent: "Latent · 2 回目の再描画",
-  fullSteps: "オフ · 全ステップを省略せず実行",
   emptyPrompt: "未入力",
   bothLengths: "ポジティブ {pos} 文字／ネガティブ {neg} 文字",
   positiveLength: "ポジティブ {pos} 文字",

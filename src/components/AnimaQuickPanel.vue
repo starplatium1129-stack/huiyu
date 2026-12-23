@@ -167,10 +167,6 @@ function onHiresScaleKeydown(event: KeyboardEvent) {
   const group = event.currentTarget as HTMLElement | null
   group?.querySelector<HTMLButtonElement>(`button[data-scale="${next}"]`)?.focus()
 }
-const cacheSummaryPill = computed(() => {
-  if (teaCache.value) return `${cacheName.value} · ${cacheThreshold.value}`
-  return isSdCppModel.value && props.state.family === 'anima' ? t('fullSteps') : t('offLevel')
-})
 const promptSummaryPill = computed(() => {
   const pos = props.state.prompt.trim().length
   const neg = capabilities.value.negative ? props.state.negative.trim().length : 0

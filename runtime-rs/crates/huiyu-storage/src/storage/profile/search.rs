@@ -471,18 +471,3 @@ pub(in crate::storage) fn memories(c: &Context, command: &Value) -> Result<Value
     }
     Ok(json!({"query":query,"expandedTerms":terms,"total":search.total,"items":search.hits}))
 }
-
-impl Storage {
-    /// Read a memory search on a cancellable, revision-consistent workspace reader.
-    pub async fn search_chat_memories(&self, command: Value, principal: &str) -> Result<Value> {
-        if principal.is_empty() {
-            return Err(ApiError::new(
-                401,
-                "UNAUTHORIZED",
-                "Desktop principal is required",
-            ));
-        }
-        validate_operation_id(&command)?;
-        self.read(move |c| memories(c, &command)).await
-    }
-}

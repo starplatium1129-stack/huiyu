@@ -8,7 +8,6 @@ const messages = {
   remacri: "Remacri · 纯放大",
   auto: "自动",
   latent: "Latent · 二次重绘",
-  fullSteps: "关闭 · 零损全步",
   emptyPrompt: "未填写",
   bothLengths: "正 {pos} / 负 {neg} 字",
   positiveLength: "正向 {pos} 字",
